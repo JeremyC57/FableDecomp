@@ -1,33 +1,22 @@
-class CCharString
-{ public:
-    char* m_data;
-    long m_length;
-    unsigned long m_flags;
-    unsigned char m_flagByte;
-
-    void AssignFromData(const char* data, int len);
-
-    CCharString* InitFromCStr(const char* s);
-};
-
-CCharString* CCharString::InitFromCStr(const char* s)
+// Leaf: ??0?$CBasicString@D@@QAE@PBD@Z
+#define FABLE_RETAIL_STLP_FILL_CHAR
+#define FABLE_RETAIL_CCHARSTRING_APPEND_TEXT
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_SPRINTF
+#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
+#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
+#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#include "fable_string.h"
+template<> CBasicString<char>::CBasicString(const char* text)
+    : PData(0), StringLength(0), DataLength(0), UseFastExtend(true)
 {
-    m_flags = m_flags & 0x80000000;
-    m_flagByte = m_flagByte | 1;
-    m_data = 0;
-    m_length = 0;
-
-    const char* p = s;
-    int len = 0;
-    if (*p != 0)
-    {
-        do
-        {
-            ++p;
-            ++len;
-        } while (*p != 0);
+    const char* cursor=text;
+    unsigned long length=0;
+    if (*cursor) {
+        do { ++cursor; ++length; } while (*cursor);
     }
-
-    AssignFromData(s, len);
-    return this;
+    SetString(text,length);
 }

@@ -6,12 +6,12 @@
 // Globals: the word-wrap flags 0x013CE760 (bit 0 enables the test).
 // Shape: one `||` chain in retail's comparison order (`cmp ax,imm ; je` to a shared `mov eax,1 ; ret`, fall-through
 //   `xor eax,eax ; ret`); the disabled case is a separate `xor al,al ; ret`.
-extern unsigned long g_WordWrapOptions;             // 0x013CE760
+extern unsigned int g_uOption;             // 0x013CE760
 #define WORDWRAP_IS_WHITE_SPACE(c) ((c) == 0x0009 || (c) == 0x000D || (c) == 0x0020 || (c) == 0x3000)
 
 static __declspec(noinline) bool IsNonBeginningChar(unsigned short ch)   // 0x00A0FE80
 {
-    if (!(g_WordWrapOptions & 1))
+    if (!(g_uOption & 1))
         return false;
     return
         ch == 0xFF0C || ch == 0xFF0E || ch == 0xFF1A || ch == 0xFE30 || ch == 0xFE50 || ch == 0x00B7 || ch == 0xFE56 || ch == 0xFF5D ||
@@ -28,7 +28,7 @@ static __declspec(noinline) bool IsNonBeginningChar(unsigned short ch)   // 0x00
 
 static __declspec(noinline) bool IsNonEndingChar(unsigned short c)        // 0x00A10170
 {
-    if (!(g_WordWrapOptions & 1))
+    if (!(g_uOption & 1))
         return false;
     return c == 0x3010 || c == 0x300C || c == 0xFE5D || c == 0x301D || c == 0x005B || c == 0x3014 || c == 0x3008
         || c == 0xFE59 || c == 0x2018 || c == 0x2035 || c == 0x007B || c == 0xFF5B || c == 0x300E || c == 0xFE5B
@@ -38,7 +38,7 @@ static __declspec(noinline) bool IsNonEndingChar(unsigned short c)        // 0x0
 
 static __declspec(noinline) bool IsEastAsianChar(unsigned short c)        // 0x00A10240
 {
-    if (g_WordWrapOptions & 4) {
+    if (g_uOption & 4) {
         if ((c >= 0x1100 && c <= 0x11FF) || (c >= 0x3130 && c <= 0x318F) || (c >= 0xAC00 && c <= 0xD7A3))
             return false;
     }

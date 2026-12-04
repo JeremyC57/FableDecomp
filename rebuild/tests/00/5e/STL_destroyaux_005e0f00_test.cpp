@@ -1,124 +1,66 @@
-// Behaviour test of std::__destroy_aux(pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* first, pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* last, const __false_type&) (retail 0x005E0F00)
-// The model and the function body are the source's own; the retail callees are given test bodies below.
-#include "fable_compiler.h"
-#include <cstdio>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __forceinline inline
-#endif
+#include <stdio.h>
+#include <stdlib.h>
+#include <new>
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FROM_RAW
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+#define FABLE_RETAIL_ANIMCOMPONENT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_VECTOR
 
-enum EAnimComponent { ANIM_COMPONENT_NONE = 0 };
-
-class CAnimComponentBase { public:                                // CIVCountedPointeeBase-derived: vptr, reference count at +4
-    virtual void v00();
-    virtual void Delete();                                 // slot 1 (+0x04): destroy on the last reference
-    long IVRefCount;                                       // +0x04
+#define FABLE_RETAIL_CDEFSTRING_TRANSFER
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#include "engine/CAnimationEntry.h"
+#include "engine/CDataInputStream.h"
+#include "engine/CAnimComponentBase.h"
+static unsigned released;
+void CIVCountedPointeeBase::Delete() const { ++released; }
+class Component : public CAnimComponentBase {
+public:
+    EAnimComponent GetType() const { return ANIM_COMPONENT_COMBAT_MISC; }
+    bool Initialise(CPersistContext&, const CCharString&) { abort(); return false; }
+    CAnimComponentBase* Alloc() const { abort(); return 0; }
+    CAnimComponentBase* Clone() const { abort(); return 0; }
+    void TransferBinaryIn(CMemoryDataInputStream&) { abort(); }
+    void TransferBinaryOut(CDataOutputStream&) const { abort(); }
+    void SetDefaultValue() { abort(); }
 };
+typedef CIVCountedPointer<CAnimComponentBase> Handle;
+typedef std::pair<EAnimComponent,Handle> Entry;
 
-template <class T> class CIVCountedPointer { public:              // one word: the intrusively counted object
-    T* Object;
-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->IVRefCount;
-    }
-    FABLE_FORCEINLINE void Release()
-    {
-        T* object = Object;
-        if (object) {
-            if (--object->IVRefCount == 0)
-                object->Delete();
-            Object = 0;
+// The original TransferBinaryIn compiland also contains input-stream callbacks.
+// The range operations tested below never read a stream or grow the registry.
+void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char*, long) { abort(); }
+void CDefString::TransferBinaryIn(CDataInputStream&) { abort(); }
+CVectorMap<EAnimComponent,Handle> CAnimationEntry::RegisteredComponentsByType;
+namespace std { template<> void vector<Entry>::reserve(unsigned int) { abort(); } }
+
+static void require(bool ok) { if (!ok) abort(); }
+int main() {
+    for (unsigned n = 0; n <= 12; ++n) {
+        Component component;
+        {
+            Handle owner(&component);
+            union Storage { unsigned long alignment; unsigned char bytes[sizeof(Entry)*16]; };
+            Storage firstStorage, secondStorage;
+            Entry* first = reinterpret_cast<Entry*>(firstStorage.bytes);
+            Entry* second = reinterpret_cast<Entry*>(secondStorage.bytes);
+            for (unsigned i = 0; i < n; ++i)
+                new(first+i) Entry(static_cast<EAnimComponent>(i), owner);
+            require(component.GetRefCount() == long(1+n));
+
+            std::__destroy_aux(first, first+n, std::__false_type());
+
+            require(component.GetRefCount() == 1);
         }
+        require(released == n+1);
     }
-    ~CIVCountedPointer() { Release(); }
-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
-    {
-        if (Object != other.Object) {
-            Release();
-            Object = other.Object;
-            if (Object)
-                ++Object->IVRefCount;
-        }
-        return *this;
-    }
-};
-
-template <class T1, class T2> struct pair {                // STLport pair: explicit memberwise copy constructor
-    T1 first;
-    T2 second;
-    pair(const pair& other) : first(other.first), second(other.second) { }
-};
-typedef pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > SAnimComponentPair;   // 8 bytes
-
-template <class K, class V> class CKeyPairCompareLess { public:   // empty, passed by value
-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
-};
-typedef CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > TAnimComponentLess;
-
-struct __false_type { };
-
-template <class T> inline void _Destroy(T* pointer)
-{
-    pointer->~T();
-}
-
-void __fastcall __destroy_aux(SAnimComponentPair* first, SAnimComponentPair* last, const __false_type&)
-{
-    for (; first != last; ++first)
-        _Destroy(&*first);
-}
-
-// ---- test bodies of the retail callees ----
-static int g_deleted = 0;                                  // components whose last reference went away
-void CAnimComponentBase::v00() { }
-void CAnimComponentBase::Delete() { ++g_deleted; }
-
-struct SRawP8 { EAnimComponent first; CAnimComponentBase* second; };   // the pair's layout, viewed as SAnimComponentPair
-static CAnimComponentBase g_comp[64];
-static SRawP8 g_rawp8[64];
-static SAnimComponentPair* ArrangePairs(const int* keys, int n)   // pair i = { keys[i], one reference to g_comp[keys[i]] }
-{
-    for (int i = 0; i < n; ++i) {
-        g_rawp8[i].first = (EAnimComponent)keys[i];
-        g_comp[keys[i]].IVRefCount = 1;
-        g_rawp8[i].second = &g_comp[keys[i]];
-    }
-    return (SAnimComponentPair*)g_rawp8;
-}
-static SAnimComponentPair* MakePairs(int n, int mul)       // a permutation of the keys 0..n-1 (gcd(mul, n) == 1)
-{
-    int keys[64];
-    for (int i = 0; i < n; ++i)
-        keys[i] = (i * mul + 5) % n;
-    return ArrangePairs(keys, n);
-}
-static int PKey(const SAnimComponentPair& p) { return (int)p.first; }
-static bool PairsIntact(const SAnimComponentPair* a, int n)    // a key permutation, each pair still owning its component once
-{
-    int seen[64] = { 0 };
-    for (int i = 0; i < n; ++i) {
-        int k = PKey(a[i]);
-        if (k < 0 || k >= n || seen[k] || a[i].second.Object != &g_comp[k] || g_comp[k].IVRefCount != 1)
-            return false;
-        seen[k] = 1;
-    }
-    return g_deleted == 0;
-}
-static bool PSorted(const SAnimComponentPair* a, int n) { for (int i = 1; i < n; ++i) if (PKey(a[i]) < PKey(a[i - 1])) return false; return true; }
-static bool PHeap(const SAnimComponentPair* a, int n) { for (int i = 1; i < n; ++i) if (PKey(a[(i - 1) / 2]) < PKey(a[i])) return false; return true; }
-
-int main()
-{
-    static const int keys[3] = { 0, 1, 2 };
-    SAnimComponentPair* a = ArrangePairs(keys, 3);
-    g_comp[1].IVRefCount = 2;                               // a second owner elsewhere: released, not deleted
-    __destroy_aux(a, a + 3, __false_type());
-    bool ok = g_deleted == 2 && g_comp[0].IVRefCount == 0 && g_comp[1].IVRefCount == 1 && g_comp[2].IVRefCount == 0;
-    __destroy_aux(a, a, __false_type());
-    ok = ok && g_deleted == 2;
-    if (!ok) { std::printf("005e0f00_TEST FAIL\n"); return 1; }
-    std::printf("005e0f00_TEST PASS\n");
+    printf("005e0f00_TEST PASS 13 typed animation component ranges\n");
     return 0;
 }

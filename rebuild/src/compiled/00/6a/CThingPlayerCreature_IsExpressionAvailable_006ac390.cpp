@@ -54,43 +54,16 @@ class CTCInventoryBase { public:
 }
 using NInventory::CTCInventoryBase;
 
-struct CInterfaceMap {                                // CVectorMap<ETCInterfaceType, CTCBase*>
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const unsigned long& type);    // 0x004365B0
-    FABLE_FORCEINLINE CTCBase* Find(long type)            // inline map find: end() when the key is absent
-    {
-        SEntry* it = LowerBound((unsigned long)type);
-        return ((it == last || type < it->type) ? last : it)->component;
-    }
-};
-#pragma auto_inline(off)
-// Same-TU body of the CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound instantiation 0x004365B0 (key by const
-// reference): binary search for the first entry whose type is not below the key.
-__declspec(noinline) CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const unsigned long& type)
-{
-    SEntry* it = first;
-    long count = last - first;
-    while (count > 0) {
-        long half = count / 2;
-        if (it[half].type < (long)type) {
-            it += half + 1;
-            count -= half + 1;
-        } else
-            count = half;
-    }
-    return it;
-}
-#pragma auto_inline(on)
-
-
+#include "engine/ETCInterfaceType.h"
+class CTCBase;
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CThingComponentMap;
 class CThing { public:
     unsigned char _pad0[0x20];
     unsigned long m_presentBits[9];                   // +0x20 interface-present bitset
-    CInterfaceMap m_interfaces;                       // +0x44
+    CThingComponentMap m_interfaces;                       // +0x44
     FABLE_FORCEINLINE unsigned long HasInterface(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
-    FABLE_FORCEINLINE CTCBase* GetInterface(long type) { return m_interfaces.Find(type); }
+    FABLE_FORCEINLINE CTCBase* GetInterface(long type) { const CThingComponentMap& components=m_interfaces; return components.Find((ETCInterfaceType)type)->second; }
 public:
     const CGameDefinitionManager& PeekDefinitionManager() const;   // 0x004C7990
 };

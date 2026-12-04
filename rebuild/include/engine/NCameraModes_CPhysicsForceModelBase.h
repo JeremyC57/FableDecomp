@@ -9,9 +9,14 @@
 #endif
 #include "engine/NCameraModes_CPhysicsState.h"
 #include "engine/CPhysicsCollisionPointsObject.h"
+#ifdef FABLE_RETAIL_CPHYSICSFORCEMODELBASE_ATTRACTORS
+class CGameCameraManager;
+class CWorldMap;
+#else
 #include "engine/CGameCameraManager.h"
 #include "engine/CWorld.h"
 #include "engine/NCameraModes_CBase.h"
+#endif
 // Original Ego_r full class244 bytes; three native collision objects36 replace donor60.
 extern const C3DVector UnitSet[4];
 extern double FABLE_FASTCALL GFCos(float);
@@ -61,6 +66,10 @@ protected:
 #endif
 #ifdef FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_SCAN_PASS30
  CBase& GetOwner() { return Owner; }
+#endif
+#ifdef FABLE_RETAIL_CPHYSICSFORCEMODELBASE_ATTRACTORS
+ const std::list<std::pair<C3DVector, float> >& GetAttractors() const { return LinkedState.Attractors; }
+ const std::list<std::pair<C3DVector, float> >& GetIncidentalAttractors() const { return LinkedState.IncidentalAttractors; }
 #endif
  C3DVector GetPosition(){return LinkedState.Position;}
  const CGameCameraManager& GetCameraManager() const {return CameraManager;}
@@ -128,7 +137,7 @@ protected:
         }
     }
  }
-#elif defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_CALLER_PASS30) || defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_SCAN_DECL_PASS30)
+#elif defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_CALLER_PASS30) || defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_SCAN_DECL_PASS30) || defined(FABLE_RETAIL_CPHYSICSFORCEMODELBASE_ATTRACTORS)
  template<class T> FABLE_FORCE_SCAN_NOINLINE void UpdateScan(CPhysicsCollisionPointsObject& phys_obj,T& collision_objects,const C3DVector& origin,long test_type,float scale);
 #else
  template<class T> FABLE_FORCE_SCAN_NOINLINE void UpdateScan(CPhysicsCollisionPointsObject& phys_obj,T& collision_objects,const C3DVector& origin,long test_type,float scale) {
@@ -165,6 +174,11 @@ protected:
   }
  }
 #endif
+#ifdef FABLE_RETAIL_CPHYSICSFORCEMODELBASE_ATTRACTORS
+ // The attraction calculation only needs the two lists. Keep the unrelated collision
+ // template declarations available without requiring bodies from their owning TU.
+ template<class T> void GetCollisionPoints(CPhysicsCollisionPointsObject&,const T&,const C3DVector&,long,float);
+#else
 #ifdef FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_CALLER_PASS30
  template<class T> void GetCollisionPoints(CPhysicsCollisionPointsObject& points, T& world, const C3DVector& pos, long type, float radius) {
 #else
@@ -172,6 +186,7 @@ protected:
 #endif
   UpdateScan<T>(points,world,pos,type,radius);points.GetPointsList();
  }
+#endif
  float PotentialField(const C3DVector& pos,const C3DVector& source,float scale,float r_prime) const {
   return (scale*0.1f)/((pos-source).GetMagnitude()-r_prime);
  }

@@ -143,7 +143,16 @@ public:
     // Inline-budget: all four by-value look targets expand this copy, including 00980e30.
     FABLE_FORCEINLINE
 #endif
+#ifdef FABLE_RETAIL_SHOP_POINTER_COPY_LOCAL
+    // The const-CThing shop heap copies the pointee through a local. Retail 00926690
+    // uses this form throughout its by-value comparisons and assignments.
+    CIntelligentPointer(const CIntelligentPointer& other) {
+        CBaseObject* item = other.GetPItem();
+        SetPItem(item);
+    }
+#else
     CIntelligentPointer(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); }
+#endif
 #endif
 #endif
 #ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
@@ -170,7 +179,13 @@ private:
     T* GetPointer()const{return static_cast<T*>(GetPItem());}
 #endif
 #if defined(FABLE_RETAIL_CTCTARGETINGAI_ATTACK) || defined(FABLE_RETAIL_CINTELLIGENTPOINTER_ORIGINAL_SETPTR_PASS22)
+#ifdef FABLE_RETAIL_GROUP_ACTION_FACING
+    void SetPointer(T* pointer) {
+        SetPItem(const_cast<CBaseObject*>(static_cast<const CBaseObject*>(pointer)));
+    }
+#else
     void SetPointer(T* pointer){SetPItem(pointer);}
+#endif
 #else
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
     void SetPointer(T* pointer) { SetPItem(const_cast<CBaseObject*>(static_cast<const CBaseObject*>(pointer))); }
@@ -179,6 +194,13 @@ private:
 #endif
 #endif
 };
+#ifdef FABLE_RETAIL_VILLAGER_INTERACTION_POINTER_OWNERS
+class CThing; class CThingAICreature;
+template<> inline CIntelligentPointer<const CThing>::CIntelligentPointer(const CThing* pointer);
+template<> inline CIntelligentPointer<CThingAICreature>::CIntelligentPointer(CThingAICreature* pointer);
+
+#endif
+
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(144, sizeof(CBaseIntelligentPointer)==8);
 // Retail opt-in (Codex pass 17): FableWin 01CD9DD0 original pointer/int
@@ -225,6 +247,9 @@ FABLE_STATIC_ASSERT_AT(178, sizeof(CBaseIntelligentPointer)==8);
 #ifdef FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
 // Original FableWin02179d3e: compare the two base GetPItem results.
 template<class T> inline bool FABLE_FASTCALL operator==(const CIntelligentPointer<T>& first,const CIntelligentPointer<T>& second){return first.GetPItem()==second.GetPItem();}
+#endif
+#ifdef FABLE_RETAIL_VILLAGER_INTERACTION_EVENT
+template<class T> inline bool FABLE_FASTCALL operator!=(const CBaseObject* item,const CIntelligentPointer<T>& pointer){return item!=pointer.GetPItem();}
 #endif
 #ifdef FABLE_RETAIL_CINTELLIGENTPOINTER_EQUAL_MIXED
 // wf15 row 0x007BF510: __find 0x007C2980 compares a CIntelligentPointer<const CThing> element with a CIntelligentPointer<CThing>

@@ -17,7 +17,15 @@ extern double VIRTUAL_SCREEN_HEIGHT;
 extern double VIRTUAL_SCREEN_WIDTH;
 extern bool GLeftAlignText;
 void FABLE_FASTCALL WordWrap_SetOption(unsigned int, unsigned int);
+#ifdef FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+void FABLE_FASTCALL WordWrap_SetCallback(unsigned int (FABLE_FASTCALL*)(FableWordWrapWideChar), unsigned int (FABLE_FASTCALL*)());
+#else
 void FABLE_FASTCALL WordWrap_SetCallback(unsigned int (FABLE_FASTCALL*)(unsigned short), unsigned int (FABLE_FASTCALL*)());
+#endif
+#ifdef FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+const FableWordWrapWideChar* FABLE_FASTCALL WordWrap_FindNextLineW(const FableWordWrapWideChar*, unsigned int, const FableWordWrapWideChar**);
+#else
 const wchar_t* FABLE_FASTCALL WordWrap_FindNextLineW(const wchar_t*, unsigned int, const wchar_t**);
+#endif
 #endif
 #endif

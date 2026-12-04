@@ -52,6 +52,9 @@ private:
     };
     void AddGraphic(const CModifierGraphic& graphic) { Graphics.push_back(graphic); }
     void UpdateGraphics();
+#ifdef FABLE_RETAIL_HERO_HIDDEN_MATERIALS
+    void UpdateHiddenMaterials();
+#endif
 #ifdef FABLE_RETAIL_HERO_MODIFIER_DRAW_PASS29
 public:
     virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance&,const NGraphicAppearance::CGraphicAppearanceDrawInfo&);

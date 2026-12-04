@@ -21,48 +21,23 @@
 //   +0x91 are retail offsets (the shared CThing header is the Ego_r layout, 0x10 off from +0x6c on); CThingSearchTools is the
 //   shared header layout renamed under a #define so the class can declare its member templates (header declares none).
 #include "fable_compiler.h"
-#include <new>
+
 #include <stdlib.h>
 #include "engine/CClass.h"
 #define CThingSearchTools CThingSearchTools_HeaderLayout
 #include "engine/CThingSearchTools.h"
 #undef CThingSearchTools
 class CTCBase;
-struct CTCInterfaceEntry {
-    long     type;
-    CTCBase* component;
-};
-class CTCInterfaceMap {
-public:
-    CTCInterfaceEntry* first;
-    CTCInterfaceEntry* last;
-    CTCInterfaceEntry* end;
-    CTCInterfaceEntry* LowerBound(const long& type) const;   // 0x004365B0
-};
-#pragma auto_inline(off)
-__declspec(noinline) CTCInterfaceEntry* CTCInterfaceMap::LowerBound(const long& type) const
-{
-    CTCInterfaceEntry* lo = first;
-    long count = (long)(last - first);
-    while (count > 0) {
-        long half = count / 2;
-        CTCInterfaceEntry* mid = lo + half;
-        if (mid->type < type) {
-            lo = mid + 1;
-            count -= half + 1;
-        } else {
-            count = half;
-        }
-    }
-    return lo;
-}
-#pragma auto_inline(on)
+#include "engine/ETCInterfaceType.h"
+class CTCBase;
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CThingComponentMap;
 class CThing : public CClass {
 public:
     unsigned char   Pad11[0x20 - 0x11];
     unsigned long   m_tcPresent[9];                     // +0x20
-    CTCInterfaceMap m_tcs;                              // +0x44
-    unsigned char   Pad50[0x6c - 0x50];
+    CThingComponentMap m_tcs;                              // +0x44
+    unsigned char   Pad54[0x6c - 0x54];
     unsigned long   ThingTypeFlags;                     // +0x6c
     unsigned char   Pad70[0x21];
     unsigned char   StateBits;                          // +0x91
@@ -71,10 +46,10 @@ public:
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long type) const
     {
         if (HasTC(type)) {
-            long key = type;
-            const CTCInterfaceMap* map = &m_tcs;
-            CTCInterfaceEntry* it = map->LowerBound(key);
-            *ppOut = (T*)((it == map->last || type < it->type) ? map->last : it)->component;
+            ETCInterfaceType key = (ETCInterfaceType)type;
+            const CThingComponentMap* map = &m_tcs;
+            CThingComponentMap::const_iterator it = map->LowerBound(key);
+            *ppOut = (T*)((it == map->end() || type < it->first) ? map->end() : it)->second;
             return true;
         }
         return false;
@@ -138,18 +113,6 @@ public:
         return (*PF1)(thing) && (*PF2)(thing) && (*PF3)(thing) && (*PF4)(thing);
     }
 };
-namespace std {
-template<class T>class allocator{};
-struct _List_node_base {_List_node_base* _M_next;_List_node_base* _M_prev;};template<class T>struct _List_node:public _List_node_base {T _M_data;};
-template<class T>struct _Const_traits {typedef const T& reference;};template<class T>struct _Nonconst_traits {typedef T& reference;};
-template<class T,class Traits>struct _List_iterator {typedef typename Traits::reference reference;_List_node_base* _M_node;_List_iterator(_List_node_base* p):_M_node(p){} _List_iterator(const _List_iterator& p):_M_node(p._M_node){}reference operator*()const{return ((_List_node<T>*)_M_node)->_M_data;} _List_iterator& operator++(){_M_node=_M_node->_M_next;return *this;}bool operator!=(const _List_iterator& p)const{return _M_node!=p._M_node;}};
-template<class T,class A=allocator<T> >class list {public:_List_node_base* _M_node;typedef _List_iterator<T,_Nonconst_traits<T> > iterator;typedef _List_iterator<T,_Const_traits<T> > const_iterator;
-iterator end(){return iterator(_M_node);}const_iterator begin()const{return const_iterator(_M_node->_M_next);}const_iterator end()const{return const_iterator(_M_node);}
-_List_node<T>* _M_create_node(const T& value){_List_node<T>* p=(_List_node<T>*)malloc(sizeof(_List_node<T>));new(&p->_M_data)T(value);return p;}
-iterator insert(iterator position,const T& value){_List_node<T>* tmp=_M_create_node(value);_List_node_base* n=position._M_node;_List_node_base* prev=n->_M_prev;tmp->_M_next=n;tmp->_M_prev=prev;prev->_M_next=tmp;n->_M_prev=tmp;return iterator(tmp);}
-void push_back(const T& value){insert(end(),value);}
-};
-}
 template<class T>inline bool IsThingOfType(const CThing* thing){unsigned long mask=T::ThingTypeMask;return (thing->ThingTypeFlags&mask)==mask;}
 class CThingSearchTools:public CThingSearchTools_HeaderLayout {protected:const std::list<CClass*>& PeekClassList()const;public:template<class TThing,class TContainer,class TFilter>void GetAllThings(const TFilter&,TContainer&)const;};
 template<class TThing,class TContainer,class TFilter>void CThingSearchTools::GetAllThings(const TFilter& filter,TContainer& result)const{const std::list<CClass*>& things=PeekClassList();for(std::list<CClass*>::const_iterator it=things.begin();it!=things.end();++it){CThing* thing=(CThing*)*it;if(thing->IsIncludedInThingScans() && IsThingOfType<TThing>(thing) && filter(*(TThing*)thing))result.push_back((TThing*)thing);}}

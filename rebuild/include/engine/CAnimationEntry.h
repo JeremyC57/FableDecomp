@@ -15,8 +15,15 @@
 #include "fable_string.h"
 #include "stlport/fable_map.h"
 class CAnimComponentMap;
+class CMemoryDataInputStream;
 class CAnimationEntry {
 public:
+#ifdef FABLE_RETAIL_CANIMATIONENTRY_TRANSFER_IN
+    void TransferBinaryIn(CMemoryDataInputStream&); // Ego_r and FableWin, retail 005DD090.
+#endif
+#ifdef FABLE_RETAIL_CANIMATIONENTRY_ADD_COMPONENT
+    void AddComponent(CAnimComponentBase*); // Ego_r 0063E060 / FableWin 01FA0980.
+#endif
 #ifdef FABLE_RETAIL_CANIMATIONENTRY_SEAT_ASSIGN_PASS27
     CAnimationEntry& operator=(const CAnimationEntry&);
 #endif

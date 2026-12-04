@@ -1,43 +1,39 @@
-// 0088a070 STL::Vector500_external::InsertGrow_0088a070
-// Flags: /O2 /Oy /Gr
-// Leaf: InsertGrow
-// Layout: element stride500 derived from retail pointer division and allocation; concrete identity uncertain except cited caller.
-#include "fable_compiler.h"
-extern "C" void* __cdecl malloc(unsigned int);
-extern "C" void __cdecl free(void*);
-inline void* operator new(unsigned int,void* p){return p;}
-struct Tag_0088a070 {Tag_0088a070(){}};
-struct Element_0088a070{int data[125];Element_0088a070(){}Element_0088a070(const Element_0088a070&);~Element_0088a070();};
-// Layout: retail STL vector object uses three contiguous pointer words at+0,+4,+8.
-template<class T> struct Vector_0088a070 {
- T* start;T* finish;T* end;
- unsigned int Size()const{return finish-start;}
- void Clear();
- void InsertGrow(T*,const T&,const Tag_0088a070&,unsigned int,bool);
-};
-#pragma auto_inline(off)
-__declspec(noinline) Element_0088a070* __fastcall UninitializedCopy(const Element_0088a070* first,const Element_0088a070* last,Element_0088a070* out,const Tag_0088a070&) {
- for(;first!=last;++first,++out)if(out)new(out)Element_0088a070(*first);
- return out;
-}
-#pragma auto_inline(on)
-FABLE_FORCEINLINE Element_0088a070* __fastcall UninitializedFill(Element_0088a070* out,unsigned int count,const Element_0088a070& value,const Tag_0088a070&) {
- for(;count>0;--count,++out)if(out)new(out)Element_0088a070(value);
- return out;
-}
-__declspec(noinline) void __fastcall DestroyRange(Element_0088a070* first,Element_0088a070* last,const Tag_0088a070&) {
- for(;first!=last;++first)first->~Element_0088a070();
-}
-#pragma auto_inline(on)
-template<class T> FABLE_FORCEINLINE const T& Max(const T&a,const T&b){return a<b?b:a;}
-template<class T> void Vector_0088a070<T>::InsertGrow(T* position,const T& value,const Tag_0088a070&,unsigned int count,bool atEnd) {
- const unsigned int oldSize=Size();const unsigned int length=oldSize+Max(oldSize,count);
- T* newStart=length ? (T*)malloc(length*sizeof(T)):0;
- T* newFinish=UninitializedCopy(start,position,newStart,Tag_0088a070());
- if(count==1){new(newFinish)T(value);++newFinish;}
- else newFinish=UninitializedFill(newFinish,count,value,Tag_0088a070());
- if(!atEnd)newFinish=UninitializedCopy(position,finish,newFinish,Tag_0088a070());
- DestroyRange(start,finish,Tag_0088a070());if(start)free(start);
- start=newStart;finish=newFinish;end=newStart+length;
-}
-template void Vector_0088a070<Element_0088a070>::InsertGrow(Element_0088a070*,const Element_0088a070&,const Tag_0088a070&,unsigned int,bool);
+// Leaf: ?_M_insert_overflow@?$vector@VCBlendedEnvironmentTheme@NEnvironmentInternal@@V?$allocator@VCBlendedEnvironmentTheme@NEnvironmentInternal@@@std@@@std@@IAEXPAVCBlendedEnvironmentTheme@NEnvironmentInternal@@ABV34@ABU__false_type@2@I_N@Z
+// Flags: /O2 /Oy /W3 /Gr
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_PALETTE_BUILD_PASS30
+#define FABLE_RETAIL_PALETTE_DAY_ASSIGNMENT
+#define FABLE_RETAIL_PALETTE_MUTABLE_VECTOR_COPY_PASS30
+#define FABLE_RETAIL_PALETTE_VECTOR_BASE_SIZE_PASS30
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#define FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
+#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF
+#define FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_ASSIGN
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR
+
+#include "fable_string.h"
+#include "engine/CEnvironmentThemeDaySetDef.h"
+#include "engine/CEnvironmentThemeResourcePallette.h"
+#include "engine/CGameDefinitionManager.h"
+
+template void std::vector<NEnvironmentInternal::CBlendedEnvironmentTheme>::_M_insert_overflow(NEnvironmentInternal::CBlendedEnvironmentTheme*,const NEnvironmentInternal::CBlendedEnvironmentTheme&,const std::__false_type&,unsigned int,bool);

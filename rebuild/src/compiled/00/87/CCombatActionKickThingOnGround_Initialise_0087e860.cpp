@@ -39,12 +39,8 @@ class CTCBase;
 
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-struct CHitLocation {
-    C3DVector GetClosestPointToPos2D(const C3DVector& position, const C3DVector& direction);   // 0x00815370
-};
-class CTCHitLocations { public:                                // interface 0x7F
-    CHitLocation* GetHitLocation() const;                     // 0x00814BF0
-};
+#include "engine/CTCHitLocations.h"
+#include "engine/NHitLocations_CHitLocation.h"
 #define VF(n) virtual void v##n();
 #define VF10(p) VF(p##0) VF(p##1) VF(p##2) VF(p##3) VF(p##4) VF(p##5) VF(p##6) VF(p##7) VF(p##8) VF(p##9)
 class CTCPhysicsBase { public:
@@ -133,7 +129,7 @@ void CCombatAction_KickThingOnGround::Initialise()
         position = PTarget.Get()->GetPos();
         const CTCHitLocations* hitLocations;
         if (PTarget.Get()->PeekTC(TCI_HIT_LOCATIONS, &hitLocations)) {
-            CHitLocation* location = hitLocations->GetHitLocation();
+            const NHitLocations::CHitLocation* location = hitLocations->GetPDefaultHitLocation();
             if (location)
                 position = location->GetClosestPointToPos2D(PCreature.Get()->GetPos(), direction);
         }

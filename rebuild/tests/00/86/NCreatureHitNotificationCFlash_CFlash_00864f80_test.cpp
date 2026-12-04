@@ -1,75 +1,39 @@
-// Behaviour test for 0x00864F80 NCreatureHitNotification::CFlash::CFlash(const CFlash&) (self-contained model: the list
-// copy is modelled with its own range insert)
+#define FABLE_RETAIL_CREATURE_HIT_FLASH_COPY
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCWEAPONTRAIL_UPDATE
+#define FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_PASS29
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_WEAPON_TRAIL_DRAW_PASS29
+#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/EEnginePrimitiveType.h"
+#include "engine/EEngineInterpolationSet.h"
+#include "engine/CTCCreatureHitNotification.h"
 #include <stdio.h>
-#include <stdlib.h>
-struct CWeaponTrailEntry { unsigned long m_data[7]; };
-struct SListNodeBase { SListNodeBase* m_next; SListNodeBase* m_prev; };
-struct SListNode : SListNodeBase { CWeaponTrailEntry m_data; };
-struct CWeaponTrailList {
-    SListNode* m_node;
-    CWeaponTrailList() : m_node(0)
-    {
-        SListNode* node = (SListNode*)malloc(sizeof(SListNode));
-        node->m_next = node; node->m_prev = node; m_node = node;
-    }
-    CWeaponTrailList(const CWeaponTrailList& x) : m_node(0)
-    {
-        SListNode* node = (SListNode*)malloc(sizeof(SListNode));
-        node->m_next = node;
-        node->m_prev = node;
-        m_node = node;
-        insert(m_node->m_next, x.m_node->m_next, x.m_node);
-    }
-    void insert(SListNodeBase* pos, SListNodeBase* first, SListNodeBase* last)
-    {
-        for (; first != last; first = first->m_next) {
-            SListNode* n = (SListNode*)malloc(sizeof(SListNode));
-            n->m_data = ((SListNode*)first)->m_data;
-            n->m_next = pos; n->m_prev = pos->m_prev;
-            pos->m_prev->m_next = n; pos->m_prev = n;
-        }
-    }
-    void push_back(unsigned long v)
-    {
-        CWeaponTrailEntry e;
-        int i = 0;
-        for (i = 0; i < 7; ++i) e.m_data[i] = v + i;
-        SListNode tmp; tmp.m_data = e;
-        tmp.m_next = m_node;
-        insert(m_node, &tmp, m_node);
-    }
-};
-namespace NCreatureHitNotification {
-class CFlash {
-public:
-    CWeaponTrailList FlashGeometry;
-    long             CreationFrame;
-    CFlash() : CreationFrame(0) { }
-    CFlash(const CFlash& other);
-};
-CFlash::CFlash(const CFlash& other)
-    : FlashGeometry(other.FlashGeometry), CreationFrame(other.CreationFrame)
-{
+typedef CEnginePrimitiveWeaponTrail::CWeaponTrailEntry Entry;
+typedef std::list<Entry> Geometry;
+static Entry makeEntry(float x) {
+    return Entry(C3DVector(x,x+1,x+2),C3DVector(x+3,x+4,x+5),x+6);
 }
-}
-using NCreatureHitNotification::CFlash;
-int main()
-{
-    int ok = 1;
-    CFlash a;
-    a.CreationFrame = 77;
-    a.FlashGeometry.push_back(10);
-    a.FlashGeometry.push_back(20);
-    CFlash b(a);
-    if (b.CreationFrame != 77) ok = 0;
-    if (b.FlashGeometry.m_node == a.FlashGeometry.m_node) ok = 0;
-    SListNode* n1 = (SListNode*)b.FlashGeometry.m_node->m_next;
-    SListNode* n2 = (SListNode*)n1->m_next;
-    if (n1 == b.FlashGeometry.m_node || n2 == b.FlashGeometry.m_node) ok = 0;
-    else {
-        if (n1->m_data.m_data[0] != 10 || n1->m_data.m_data[6] != 16 || n2->m_data.m_data[0] != 20) ok = 0;
-        if (n2->m_next != b.FlashGeometry.m_node || b.FlashGeometry.m_node->m_prev != n2) ok = 0;
+static bool check(const Geometry& points,int count,float start) {
+    int n=0;
+    for(Geometry::const_iterator it=points.begin();it!=points.end();++it,++n) {
+        const Entry& e=*it;
+        float x=start+n;
+        if(e.Top.X!=x || e.Top.Y!=x+1 || e.Top.Z!=x+2 || e.Bottom.X!=x+3 || e.Bottom.Y!=x+4 || e.Bottom.Z!=x+5 || e.CreationTime!=x+6) return false;
     }
-    printf(ok ? "00864f80_TEST PASS\n" : "00864f80_TEST FAIL\n");
-    return ok ? 0 : 1;
+    return n==count;
+}
+int main() {
+    for(int n=0;n<24;++n) {
+        NCreatureHitNotification::CFlash src; src.CreationFrame=-2048+n;
+        for(int j=0;j<n;++j) src.FlashGeometry.push_back(makeEntry((float)j+13));
+        NCreatureHitNotification::CFlash copied(src);
+        if(copied.CreationFrame!=src.CreationFrame || !check(copied.FlashGeometry,n,13))return 1;
+        if(n) (*copied.FlashGeometry.begin()).Top.X=123456.0f;
+        if(!check(src.FlashGeometry,n,13))return 2;
+    }
+    puts("00864f80_TEST PASS 24");
+    return 0;
 }

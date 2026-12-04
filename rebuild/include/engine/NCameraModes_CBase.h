@@ -96,7 +96,11 @@ public:
  // agentFAM04 (2026-11-11): Ego_r.pdb ?GetFOV@CBase@NCameraModes@@QBEMXZ, inline in retail (CRotateAround::GetDefaultFOV 0x0087BD40 reads CameraFOV +0x84 in place).
  float GetFOV() const { return CameraFOV; }
 #endif // FABLE_RETAIL_NCAMERAMODES_CBASE_INLINE_ACCESSORS
+#ifdef FABLE_RETAIL_SCRIPT_MODULE_SPLINE_UPDATE
+ void SetRollAngle(float value) { RollAngle = value; }
+#else
  void SetRollAngle(float p0);
+#endif
 #ifndef FABLE_RETAIL_NCAMERAMODES_CBASE_INLINE_ACCESSORS // agentFAM04 (2026-11-11)
  float GetRollAngle() const;
 #else // FABLE_RETAIL_NCAMERAMODES_CBASE_INLINE_ACCESSORS

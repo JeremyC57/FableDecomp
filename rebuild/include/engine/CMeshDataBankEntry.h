@@ -33,6 +33,9 @@ public:
 #else
     unsigned long GetDataType() const { return PeekBank()->GetEntryDataType(Index); }
 #endif
+#if defined(FABLE_RETAIL_PRIMITIVE_STAT_NAMES) && !defined(FABLE_RETAIL_C3DANIMATIONINFO_BUILD)
+    CCharString GetName() const { return PeekBank()->GetEntrySymbol(Index); }
+#endif
     unsigned long GetIndex() const { return Index; }
 protected:
     const CMeshDataBank* PeekBank() const { return Bank; }

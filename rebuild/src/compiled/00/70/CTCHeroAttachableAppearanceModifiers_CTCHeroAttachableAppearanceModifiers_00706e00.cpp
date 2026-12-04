@@ -68,33 +68,19 @@ struct CModifierEntryVectorVector {                         // vector<vector<CMo
     ~CModifierEntryVectorVector();                          // 0x00709580
 };
 
-struct CRetailTree_erase004aba70 {                          // set<CCharString>
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    unsigned long _comp;
-    void Erase(node* root);                                 // 0x004ABA70
-    ~CRetailTree_erase004aba70()
-    {
-        if (size) {
-            Erase(head->parent);
-            head->left = head;
-            head->parent = 0;
-            head->right = head;
-            size = 0;
-        }
-        if (head)
-            free(head);
-    }
-};
-
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_TREE_ERASE_NOINLINE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET
+#include "fable_string.h"
+#include "stlport/fable_map.h"
 class CTCHeroAttachableAppearanceModifiers : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent { public:   // vtables 0x01264F0C / 0x01264EF4
     unsigned long FrameLastChanged;                         // +0x10
     bool  Changed : 1;                                      // +0x14
     bool  RecreatePrimitives : 1;
     bool  AppearanceModifiersLoaded : 1;
     CPtrVector<NGraphicAppearance::CPrimitive> PrimHandles; // +0x18
-    CRetailTree_erase004aba70  HiddenMaterialNames;         // +0x24
+    std::set<CCharString> HiddenMaterialNames;         // +0x24
     CModifierEntryVectorVector Modifiers;                   // +0x30
     CModifierGraphicVector     Graphics;                    // +0x3c
     virtual ~CTCHeroAttachableAppearanceModifiers();

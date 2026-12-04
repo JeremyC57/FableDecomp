@@ -8,6 +8,18 @@
 class CCombatManager;class CMeshDataBank;class CMeleeCombatAbilityDef;class CThingGameObject;
 class CCombatActionBase:public CCreatureActionBase {
 public:class CStrikeEvent;
+#ifdef FABLE_RETAIL_COMBAT_POSSIBLE_STRIKE
+public:
+ class CStrikeEvent {
+ public:
+    bool Legacy, PrimaryLegacy, Weapon;
+    CCharString HelperPointName;
+    long StrikeEventIndex, StartFrame, EndFrame;
+    CIntelligentPointer<const CThing> PWeapon;
+    std::vector<CThingGameObject*> StruckThingList;
+ };
+ FABLE_STATIC_ASSERT_AT(711, offsetof(CStrikeEvent, StruckThingList)==0x1c);
+#endif
 public:
  CCombatActionBase(const CCombatActionBase & p0);
 protected:

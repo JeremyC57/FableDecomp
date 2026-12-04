@@ -1,0 +1,16 @@
+// Leaf: ?UpdateSize@CAnimationData@C3DAnimationInfo@@QAEXXZ
+#define FABLE_RETAIL_C3DANIMATIONINFO
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CMESHDATABANK
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CRESOURCE_SETRESOURCESIZE
+#include "engine/C3DAnimationInfo.h"
+
+
+void C3DAnimationInfo::CAnimationData::UpdateSize()
+{
+    SetResourceSize(Sizeof());
+}

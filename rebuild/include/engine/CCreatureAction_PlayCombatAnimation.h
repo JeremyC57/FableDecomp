@@ -5,7 +5,10 @@
 #include "engine/CCombatActionBase.h"
 class CCreatureAction_PlayCombatAnimation:public CCombatActionBase {
 public:CCreatureAction_PlayCombatAnimation(CThingCreatureBase&,const CCharString&,bool);
-#ifdef FABLE_RETAIL_JACK_STAGE1_UPDATE
+#ifdef FABLE_RETAIL_PLAY_COMBAT_ANIMATION_ENTRY
+ CCreatureAction_PlayCombatAnimation(CThingCreatureBase&, const CAnimationEntry&, bool);
+#endif
+#if defined(FABLE_RETAIL_JACK_STAGE1_UPDATE) || defined(FABLE_RETAIL_PLAY_COMBAT_ANIMATION_ENTRY)
  CCreatureAction_PlayCombatAnimation(CThingCreatureBase&,CThingCreatureBase&,const CCharString&,bool);
  virtual CCreatureActionBase* Clone()const;
  virtual bool IsToFaceTarget()const;

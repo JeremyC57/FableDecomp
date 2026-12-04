@@ -1,3 +1,7 @@
-// Empty member hook. __fastcall this=ecx.
-class CTCBase { public: void HandleMessage(int message); };
-void CTCBase::HandleMessage(int message) {}
+// Leaf: ?HandleMessage@CTCBase@@UAEXABVCMessageBase@NTCMessages@@@Z
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+
+void CTCBase::HandleMessage(const NTCMessages::CMessageBase&)
+{
+}

@@ -19,6 +19,10 @@ namespace NPlayerGui {
 // Layout: donor CDrawQuestInfo116 shrinks to92 with retail vector/list sizes.
 // Native nested element constructor00656caa and DrawAt00651273 prove40-byte tail.
 class CDrawQuestInfo : public CDrawBase {
+#ifdef FABLE_RETAIL_QUEST_MANAGER_DEACTIVATE
+public:
+    void RemoveElementsFromScript(long id);
+#endif
 public:
 #ifdef FABLE_RETAIL_CDRAWQUESTINFO_CTOR_PASS23
 // Both original PDBs, public original constructor; fixture normal lifetimes.

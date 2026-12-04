@@ -1,25 +1,23 @@
-// CEngineShadowRenderer::GetConsoleEnableFunctionName
-// Returns a CCharString by value, constructed from a constant C-string
-// literal with length -1 (i.e. strlen). The engine method never touches
-// 'this'; it just builds the constant name string in the hidden return
-// buffer and returns that buffer pointer.
-//
-// CCharString: only the (const char*, long) ctor is declared here, kept
-// out-of-line so the compiler emits it as the external call 0x99ebf0.
-class CCharString {
-public:
-    CCharString(const char* str, long len);
-private:
-    char* m_data;
-};
-
-// The renderer class. Enough virtuals that GetConsoleEnableFunctionName is
-// a real virtual member reached through the vtable; the body is constant.
-class CEngineShadowRenderer {
-public:
-    virtual CCharString GetConsoleEnableFunctionName();
-};
-
+// Leaf: ?GetConsoleEnableFunctionName@CEngineShadowRenderer@@UAE?AVCCharString@@XZ
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#define FABLE_RETAIL_CENGINESHADOWRENDERER_ONRELEASEDEFAULTPOOLRESOURCES
+#define FABLE_RETAIL_CENGINESHADOWRENDERER_CTOR_VTABLE
+#define FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINESHADOWRENDERER
+#define FABLE_RETAIL_CENGINESHADOWRENDERER_MEMBERS
+#define FABLE_RETAIL_CENGINESHADOWRENDERER_INITIALISETEXTURES
+#define FABLE_RETAIL_CSHADOWCLIPVOLUME_CTOR
+#define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_INLINE_CTOR
+#define FABLE_RETAIL_C3DBOUNDINGSPHERE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_SHADOW_BUF_ENUM_PASS27
+#ifndef _MSC_VER
+#include "engine/D3D9StateTypes.h"
+#endif
+#include "engine/CEngineShadowRenderer.h"
 CCharString CEngineShadowRenderer::GetConsoleEnableFunctionName() {
     return CCharString("EnableShadows", -1);
 }

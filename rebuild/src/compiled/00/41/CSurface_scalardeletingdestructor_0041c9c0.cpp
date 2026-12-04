@@ -1,14 +1,16 @@
-class CSurface { public: void* vftable; 
-public:
-    void Uninitialise();   // 0x009F2E20
-};
-extern const void* CSurface_vftable;
-void* __fastcall CSurface_scalar_deleting_destructor(CSurface* surface, int _edx, unsigned int flags)
+// Leaf: ??_GCSurface@@UAEPAXI@Z
+#define FABLE_RETAIL_CSURFACE_COPYFROMMEMORY
+#define FABLE_RETAIL_CSURFACE_TEXTUREMIPMAP
+#include "engine/Direct3DSurface9.h"
+#define FABLE_RETAIL_CSURFACE
+#include "engine/CSurface.h"
+
+CSurface::CSurface(const CSurface& other)
 {
-    surface->vftable = (void*)&CSurface_vftable;
-    ((CSurface*)(surface))->Uninitialise();
-    if (flags & 1) {
-        operator delete(surface);
-    }
-    return surface;
+    PD3DSurface = other.PD3DSurface;
+    AllocationSource = other.AllocationSource;
+    if (AllocationSource == 2)
+        PAllocatedMemory = other.PAllocatedMemory;
+    if (PD3DSurface)
+        PD3DSurface->AddRef();
 }

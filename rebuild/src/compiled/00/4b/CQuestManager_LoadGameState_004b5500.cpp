@@ -1,22 +1,34 @@
-// CQuestManager::LoadGameState(CStringParser& parser) -- reload the quest manager's text game state: clear every quest list, then parse the quest-card types, the active and completed quest cards (by thing UID), the saved quest persistence script, the active quests (activated together), the creature-generation-disabled and between-screens quest names and the between-screens quest count
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUEST
 // Leaf: ?LoadGameState@CQuestManager@@QAEXAAVCStringParser@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004B5500, 2525 bytes, `ret 4` (one ret). Called by the landed
-// CQuestManager::LoadGameState(CPersistContext&) 0x004B6380 (the text reader of SaveGameState 0x004B64E0).
-// Callees: the _List_base::clear instantiations 0x004B8050 (list<CIntelligentPointer<CThing> >), 0x004B8B70
-// (list<pair<CCharString, unsigned long> >), 0x004B8BB0 (list<CQuestManager::CQuestCard>), 0x004B8C00 (list<CBoast>);
-// vector<CCharString>::erase(first, last) 0x0043336A and _M_insert_overflow 0x00433530; CWorld::GetFrame 0x0049D870;
-// CStringParser SkipPastString 0x009B9BA0, SkipWhitespace 0x009B9C60, SkipPastNextItemIfIs 0x009B9E00,
-// ReadNextItemAsQuotedString 0x009BA1D0, ReadAsStringUntilString 0x009BA330, ReadAsStringUntilWhitespace 0x009BA4A0,
-// ReadAsInteger 0x009BA540, ReadAsUHUGE 0x009BA5B0, ReadAsString 0x009BA6F0; CCharString 0x0099E4B0 / 0x0099EBF0 /
-// 0x0099EC30 / operator= 0x0099EFB0 / operator!=(const char*) 0x0099E960 / ~ 0x0099EAE0; CBasicString<char>::operator==
-// (const char*) 0x004115A0; CWorld::GetThingManager (slot 3), CThingManager::RemapUIDForSerialisation 0x0051E210 and
-// GetPThingWithUID 0x0051ED80; CThing::SetInLimbo 0x004C8CF0; CBaseIntelligentPointer 0x00A01B10 / GetPItem 0x00A01B50 /
-// SetPItem 0x00A01B90 / ~ 0x00A01C10; NQuestManager::CRuntimeQuestPersistence::LoadFromGameStateScript 0x004B5080;
-// CQuestManager::ActivateMultipleQuests 0x004B4260; malloc 0x00BFEA0E, free 0x00BFEA14.
-// Layout: engine/CQuestManager.h retail branch + the FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE members (chunk 795).
-// Shape: the UID remap and the thing lookup are two statements (a named remapped UID): written as one nested expression VC7.1
-//   loads World for the outer GetThingManager before the inner call and keeps it, spilling the UID pair (2567 v 2525); split, it
-//   reloads +0x7C for each vcall and keeps the UID in esi:edi, as retail.
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CQUESTMANAGER_SECTIONNAMES_PASS29
+#define FABLE_RETAIL_QUEST_SECTION_OVERFLOW_PASS29
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_TREE_ERASE_NOINLINE
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CWORLD_GAMESCRIPTINTERFACE
+#define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND
+#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+#define FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE
+#define FABLE_RETAIL_CSCRIPTINFO_ACCESSORS
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST
+#define FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
+#define FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUESTS
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_LOADTHINGSWITHSECTIONNAMES
+#define FABLE_RETAIL_CWORLDMAP_UPDATENAVMAPS
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -31,6 +43,138 @@
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #define FABLE_RETAIL_CQUESTMANAGER
 #define FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
+
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CWorld.h"
+#include "engine/CScriptInfo.h"
+#include "engine/CScriptBase.h"
+#include "engine/CScriptDataBase.h"
+#include "engine/CMessageEventManager.h"
+#include "engine/CTBaseSingleton.h"
+#include "engine/CQuestManager.h"
+#include "engine/CWorldMap.h"
+
+#include "engine/CTCDayOrNightOnlySupport.h"
+#include "engine/CCodeSectionManager.h"
+namespace std { template<> inline 
+#ifdef _MSC_VER
+__declspec(noinline)
+#else
+__attribute__((noinline))
+#endif
+ void vector<CQuestManager::CActivateQuestInfo, allocator<CQuestManager::CActivateQuestInfo> >::push_back(const CQuestManager::CActivateQuestInfo& x) { if(this->_M_finish!=this->_M_end_of_storage._M_data) { _Construct(this->_M_finish,x); ++this->_M_finish; } else _M_insert_overflow(this->_M_finish,x,_IsPODType(),1,true); } }
+void CQuestManager::LoadResourcesForQuests(const CArray<CCharString>& quests)
+{
+    std::set<CCharString> sections;
+    for (unsigned int i = 0; i < quests.size(); ++i) {
+        const CCharString& section = quests[i];
+        sections.insert(section);
+        if (DayActive) {
+            CCharString day_name = section + "%" + CTCDayOrNightOnlySupport::DAY_ONLY_SUFFIX;
+            sections.insert(day_name);
+        }
+        if (NightActive) {
+            CCharString night_name = section + "%" + CTCDayOrNightOnlySupport::NIGHT_ONLY_SUFFIX;
+            sections.insert(night_name);
+        }
+    }
+    World->GetWorldMap().LoadThingsWithSectionNames(sections, CWorldMap::WAIT_FOR_LOAD);
+    World->GetWorldMap().UpdateNavMaps(sections, CWorldMap::WAIT_FOR_LOAD);
+}
+
+// Existing retail configuration switch at 01375454.
+extern bool g_QuestScriptsEnabled;
+
+void CQuestManager::ActivateQuests(const CArray<CActivateQuestInfo>& quests)
+{
+    CArray<CCharString> quests_to_load_resources_for;
+    unsigned int i = 0;
+    while (i < quests.size()) {
+        const CActivateQuestInfo& info = quests[i];
+        if (!IsQuestActive(info.QuestName) &&
+            QuestsWithResourcesLoadedThatAreNotActivated.find(info.QuestName) == QuestsWithResourcesLoadedThatAreNotActivated.end()) {
+            if (info.LoadResources) {
+                quests_to_load_resources_for.push_back(info.QuestName);
+                QuestsWithResourcesLoadedThatAreNotActivated.insert(info.QuestName);
+            }
+            CCodeSectionManager& sections = CCodeSectionManager::Get();
+            if (sections.IsSectionRegisteredLongName(info.QuestName)) {
+                sections.LoadSectionLongName(info.QuestName);
+            }
+        }
+        ++i;
+    }
+    if (!quests_to_load_resources_for.empty())
+        LoadResourcesForQuests(quests_to_load_resources_for);
+    unsigned int j = 0;
+    while (j < quests.size()) {
+        const CActivateQuestInfo& info = quests[j];
+        if (!IsQuestActive(info.QuestName)) {
+            const CCharString* persist_script = RuntimeQuestPersistence.GetQuestScriptPersistScript(info.QuestName);
+            if (info.PScriptInfo && g_QuestScriptsEnabled) {
+                long id = AllocateQuestID();
+                CScriptDataBase* script_data = 0;
+                CScriptDataBase* master_data;
+                if (info.PScriptInfo->IsMasterScript()) {
+                    script_data = info.PScriptInfo->GetMasterScriptDataAllocFunc()();
+                    script_data->Init();
+                    master_data = script_data;
+                    LoadMasterScriptDataFromGameState(*script_data, info.QuestName);
+                }
+                else
+                    master_data = GetMasterScriptDataForScript(*info.PScriptInfo);
+                CScriptBase* script = info.PScriptInfo->GetAllocFunc()(master_data, (CGameScriptInterfaceBase&)World->GetGameScriptInterface());
+                CCountedPointer<CActiveQuest> quest(new CActiveQuest(id, info.QuestName, *info.PScriptInfo, script, script_data, info.LoadResources));
+                ActiveQuests.push_back(quest);
+                QuestsWithResourcesLoadedThatAreNotActivated.erase(info.QuestName);
+                script->Activate();
+                if (persist_script)
+                    quest->LoadFromGameState(*persist_script);
+                World->PMessageEventManager_Data->AddMessage(MESSAGE_EVENT_QUEST_ACCEPTED, 50, C3DVector(0.0f, 0.0f, 0.0f), 0, 0, 0.0f, 0.0f,
+                                                           GetIndexFromRegisteredQuest(info.QuestName));
+            }
+            else {
+                long id = AllocateQuestID();
+                CCountedPointer<CActiveQuest> quest(new CActiveQuest(id, info.QuestName, info.LoadResources));
+                ActiveQuests.push_back(quest);
+                QuestsWithResourcesLoadedThatAreNotActivated.erase(info.QuestName);
+                if (persist_script)
+                    quest->LoadFromGameState(*persist_script);
+            }
+        }
+        ++j;
+    }
+}
+
+#include "engine/CScriptInfoManager.h"
+#include "engine/NProgressDisplay.h"
+
+bool CQuestManager::ActivateMultipleQuests(const CArray<CCharString>& quest_names, bool game_script, bool load_resources)
+{
+    CArray<CActivateQuestInfo> quests;
+    bool activated = false;
+    for (unsigned int i = 0; i < quest_names.size(); ++i) {
+        {
+            CCharString text("QuestManager: Activate Quest", -1);
+            NProgressDisplay::DisplayProgress(text, -1.0f, false, false);
+        }
+        const CCharString& name = quest_names[i];
+        if (IsQuestRegistered(name)) {
+            const CScriptInfo* info = ScriptInfoManager->GetPScriptInfo(name);
+            if (info) {
+                quests.push_back(CActivateQuestInfo(name, info, game_script, load_resources));
+                activated = true;
+            }
+            else {
+                quests.push_back(CActivateQuestInfo(name, 0, game_script, load_resources));
+                activated = true;
+            }
+        }
+    }
+    ActivateQuests(quests);
+    return activated;
+}
 #include "fable_string.h"
 #include "engine/CThing.h"
 #include "engine/CThingManager.h"
@@ -45,18 +189,12 @@ template <> void std::_List_base<std::pair<CCharString, unsigned long>, std::all
 template <> void std::_List_base<CQuestManager::CQuestCard, std::allocator<CQuestManager::CQuestCard> >::clear();
 template <> void std::_List_base<CQuestManager::CBoast, std::allocator<CQuestManager::CBoast> >::clear();
 
-// Same-TU stand-in for ActivateMultipleQuests 0x004B4260 (retail compiled its body in this TU, just before LoadGameState): it
-// reads the name array without keeping its address, so VC7.1 keeps the local array's words in registers in LoadGameState.
-bool ActivateMultipleQuestsStandIn(CQuestManager* manager, const CCharString* first, const CCharString* last, bool load_resources,
-                                   bool from_saved_game);
-#pragma auto_inline(off)
-__declspec(noinline) bool CQuestManager::ActivateMultipleQuests(const CArray<CCharString>& names, bool load_resources,
-                                                                bool from_saved_game)
+bool CQuestManager::ActivateQuest(const CCharString& quest_name, bool flag, bool load_resources)
 {
-    return ActivateMultipleQuestsStandIn(this, names.begin(), names.end(), load_resources, from_saved_game);
+    CArray<CCharString> quests;
+    quests.push_back(quest_name);
+    return ActivateMultipleQuests(quests, flag, load_resources);
 }
-#pragma auto_inline(on)
-
 void CQuestManager::LoadGameState(CStringParser& parser)
 {
     ActiveQuestCards.clear();

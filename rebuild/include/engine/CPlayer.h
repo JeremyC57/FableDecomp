@@ -427,6 +427,10 @@ public:
     void*                                                        __vftable; // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char                                                _pad_0x04[0x4]; // +0x04
 #endif
+#if defined(FABLE_RETAIL_PLAYER) && defined(FABLE_PORTABLE) && defined(__GNUC__) && !defined(_MSC_VER) && defined(__i386__)
+    // GCC can reuse three bytes at the end of CInitBaseClass. VC7.1 leaves them occupied.
+    unsigned char BaseTailPadding[3];
+#endif
     bool                                                         DrawingFreeCamDebug; // +0x08
     bool                                                         PlayerIsCharacter; // +0x09
     unsigned char                                                _pad_0x0a[0x2]; // +0x0a
@@ -601,6 +605,9 @@ public:
     CInputProcessPhotojournalCapture*                            InputProcessPhotojournalCapture_ptr; // +0x200 scoped_ptr<CInputProcessPhotojournalCapture>::ptr
     CInputProcessToggleViewHeroMode*                             InputProcessToggleViewHeroMode_ptr; // +0x204 scoped_ptr<CInputProcessToggleViewHeroMode>::ptr
 #endif // FABLE_RETAIL_PLAYER_INPUTPROCESSES
+#ifdef FABLE_RETAIL_READ_ACTION
+    bool IsLocal() const { return Local; }
+#endif
     bool                                                         Local; // +0x208
     bool                                                         ShowWorldThing; // +0x209
     bool                                                         ZTargeting; // +0x20a

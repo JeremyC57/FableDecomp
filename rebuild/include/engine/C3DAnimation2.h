@@ -36,6 +36,11 @@ public:
 C3DAnimation2(const C3DAnimation2&);
 C3DAnimation2();
 virtual ~C3DAnimation2();
+#ifdef FABLE_RETAIL_C3DANIMATION2_SIZEOF
+// Ego_r and FableWin name this public const member. FableWin calls it at
+// 031411AA. Retail 00A25B20 calls the original implementation at 00A4C1C0.
+unsigned long Sizeof() const;
+#endif
 #ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD
 // Retail opt-in (Codex pass19): original Ego_r/FableWin types and donor calls; native animation rows 00a24d70/00a26ad0. See NAMING_EVIDENCE.md.
 void SetMemoryPool(CMovableResourceMemoryPool*);

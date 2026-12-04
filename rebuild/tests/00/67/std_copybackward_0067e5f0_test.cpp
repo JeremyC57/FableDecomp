@@ -1,22 +1,41 @@
-// behaviour test for 0x0067E5F0 std::__copy_backward over 28-byte CDegradableInfo elements: [first, last) is copied back to front so that it ends at result (correct for an overlapping shift to the right), the start of the copy is returned, and an empty range returns result unchanged
-#include <cstdio>
-struct Elem { int W[7]; };
-static Elem* CopyBackward(Elem* first, Elem* last, Elem* result)   // the function under test (STLport 4.6 shape)
-{
-    for (int n = (int)(last - first); n > 0; --n)
-        *--result = *--last;
-    return result;
+#define FABLE_RETAIL_GROUP_REMAP_PASS29
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CDegradableInfo.h"
+#include "stlport/fable_containers.h"
+
+
+#include <stdio.h>
+namespace std {
+template<> CDegradableInfo* FABLE_FASTCALL __copy_backward(CDegradableInfo*,CDegradableInfo*,CDegradableInfo*,const random_access_iterator_tag&,int*);
 }
-int main()
-{
-    int fail = 0;
-    Elem a[8];
-    for (int i = 0; i < 8; ++i) for (int j = 0; j < 7; ++j) a[i].W[j] = i * 10 + j;
-    if (CopyBackward(a + 1, a + 5, a + 7) != a + 3) fail |= 1;          // overlapping shift right by two
-    for (int i = 3; i < 7; ++i) if (a[i].W[0] != (i - 2) * 10 || a[i].W[7 - 1] != (i - 2) * 10 + 7 - 1) fail |= 2;
-    if (a[7].W[0] != 70 || a[0].W[0] != 0) fail |= 4;
-    if (CopyBackward(a + 2, a + 2, a + 6) != a + 6) fail |= 8;          // empty range
-    if (fail) { std::printf("0067e5f0_TEST FAIL %d\n", fail); return 1; }
-    std::printf("0067e5f0_TEST PASS\n");
+CDegradableInfo::CDegradableInfo() {}
+static void set(CDegradableInfo& v,unsigned i) {
+    v.HealthPercentage=(float)i/4;
+    v.EngineGraphic.BankIndex=i+17;
+    v.EngineGraphic.AnimStep=-(float)i/2;
+    v.EngineGraphic.RenderSizeX=(float)i*3;
+    v.EngineGraphic.AdditiveAlpha=bool(i&2);
+    v.EngineGraphic.Type=(unsigned char)i;
+    v.SmashParticleEmitter=long(9*i)-87;
+    v.BlocksNavigation=bool(i&1);
+}
+static bool same(const CDegradableInfo& a,const CDegradableInfo& b) {
+    return a.HealthPercentage==b.HealthPercentage && a.EngineGraphic.BankIndex==b.EngineGraphic.BankIndex &&
+        a.EngineGraphic.AnimStep==b.EngineGraphic.AnimStep && a.EngineGraphic.RenderSizeX==b.EngineGraphic.RenderSizeX &&
+        a.EngineGraphic.AdditiveAlpha==b.EngineGraphic.AdditiveAlpha && a.EngineGraphic.Type==b.EngineGraphic.Type &&
+        a.SmashParticleEmitter==b.SmashParticleEmitter && a.BlocksNavigation==b.BlocksNavigation;
+}
+int main() {
+    CDegradableInfo items[16],destination[18],sentinel;
+    set(sentinel,156);
+    for(unsigned i=0;i<16;++i)set(items[i],i+1);
+    for(unsigned n=0;n<=16;++n) {
+        for (unsigned j=0;j<18;++j)destination[j]=sentinel;
+        if(std::__copy_backward(items,items+n,destination+n+1,std::random_access_iterator_tag(),static_cast<int*>(0))!=destination+1)return 1;
+        if(!same(destination[0],sentinel)||!same(destination[n+1],sentinel))return 2;
+        for(unsigned j=0;j<n;++j)if(!same(destination[j+1],items[j]))return 3;
+    }
+    puts("0067e5f0_TEST PASS");
     return 0;
 }

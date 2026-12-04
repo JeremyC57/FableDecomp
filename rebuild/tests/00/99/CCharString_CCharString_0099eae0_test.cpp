@@ -1,6 +1,8 @@
 #include <stdio.h>
 
+#define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"
+class Observer : public CCharString { public: static long& count() {return NoStrings;} };
 
 namespace
 {
@@ -8,7 +10,7 @@ namespace
     CCharStringData* g_observedStorage = 0;
 }
 
-fable_i32 g_CCharStringInstanceCount_013BD800 = 0;
+long CCharString::NoStrings = 0;
 
 void CCharString::UnassignString()
 {
@@ -20,22 +22,22 @@ void CCharString::UnassignString()
 
 static int VerifyStringRelease()
 {
-    CCharStringData storage = {};
+    unsigned char storage[sizeof(CCharStringData)] = {};
     fable_u32 objectStorage =
         reinterpret_cast<fable_u32>(&storage);
     CCharString* value =
         reinterpret_cast<CCharString*>(&objectStorage);
 
-    g_CCharStringInstanceCount_013BD800 = 1;
+    Observer::count() = 1;
     value->~CCharString();
 
     if (g_unassignCalls != 1)
         return 1;
-    if (g_observedStorage != &storage)
+    if (g_observedStorage != reinterpret_cast<CCharStringData*>(&storage))
         return 2;
     if (objectStorage != 0)
         return 3;
-    if (g_CCharStringInstanceCount_013BD800 != 0)
+    if (Observer::count() != 0)
         return 4;
     return 0;
 }

@@ -32,12 +32,17 @@ public:
     virtual long PlayEvent(const CSampleQueryLH& query, const LHA::CEventPlayOptions& options);                         // slot 16 (+0x40)
 #endif
 };
+class CSoundAtmosFactory;
 class CSoundSystem {
 public:
     virtual void v00();
     virtual void v01();
     virtual void v02();
+#ifdef FABLE_RETAIL_CSOUNDMANAGERLH_ATMOS_MAPS
+    virtual CSoundAtmosFactory* GetAtmosFactory();
+#else
     virtual void v03();
+#endif
     virtual void v04();                                                  // slot 4 (+0x10) initialise from the voice configuration (0x00A3EF00)
     virtual CSoundPlayer* GetPlayer();                                   // slot 5 (+0x14) 0x00C0A570
     virtual CSoundEventManager* GetEventManager();                       // slot 6 (+0x18) 0x00C0A590

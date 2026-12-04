@@ -1,104 +1,67 @@
-// Behaviour test for 0x007B90F0 CTCTavernTable::OnInitialActivate: a host copy of the row's logic over plain models (the named
-// action points, the per-seat vectors, the tankard factory and its components), checked with and without the def's AddTankards.
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
+// Exercises the original table OnInitialActivate with no free action points.
+// The production TU retains its physical LowerBound lookup and vector clear.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#pragma comment(linker,"/alternatename:@Activate@8=?OnInitialActivate@CTCTavernTable@@UAEXXZ")
+#pragma comment(linker,"/alternatename:??0CBaseIntelligentPointer@@QAE@XZ=_Unexpected")
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeName@16")
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@XZ=@MakeName@16")
+#pragma comment(linker,"/alternatename:??1CBaseIntelligentPointer@@UAE@XZ=@DropPtr@8")
+#pragma comment(linker,"/alternatename:??1CCharString@@QAE@XZ=@DropName@8")
+#pragma comment(linker,"/alternatename:??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:?GFCharStringToInt@@YIJABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:?GetFreeNamedActionPoint@CTCNamedUserActionPoints@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@VCCharString@@AAJJ_N@Z=@FreePoint@36")
+#pragma comment(linker,"/alternatename:?GetMainPlayer@CPlayerManager@@QBEABVCPlayer@@XZ=_Unexpected")
+#pragma comment(linker,"/alternatename:?GetName@CTCNamedUserActionPoints@@QAEXJAAVCCharString@@@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ=_Unexpected")
+#pragma comment(linker,"/alternatename:?GetSubString@CCharString@@QBE?AV1@KK@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:?GetTankardName@CTCTavernTable@@QAE?AVCCharString@@XZ=_Unexpected")
+#pragma comment(linker,"/alternatename:?GetWorld@CTCBase@@IBEAAVCWorld@@XZ=_Unexpected")
+#pragma comment(linker,"/alternatename:?PeekPlayerManager@CTCBase@@IBEABVCPlayerManager@@XZ=_Unexpected")
+#pragma comment(linker,"/alternatename:?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:?SetPOwner@CTCOwnedEntity@@QAEXPAVCThing@@@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:?_M_fill_insert@?$vector@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXPAPAVCThingAICreature@@IABQAV3@@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:?_M_fill_insert@?$vector@_NV?$allocator@_N@std@@@std@@QAEXPA_NIAB_N@Z=_Unexpected")
+#pragma comment(linker,"/alternatename:?resize@?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXI@Z=_Unexpected")
 
-struct Vec { float X, Y, Z; };
-struct RHSet { Vec Up, Forward; };
-
-struct ActionPoint { char Name[32]; Vec Pos; RHSet Set; bool Used; };
-struct ActionPoints {                        // CTCNamedUserActionPoints stand-in: hands out the free points with a name prefix
-    ActionPoint Points[8]; int Count;
-    bool GetFreeNamedActionPoint(Vec& pos, RHSet& set, const char* prefix, long& index)
-    {
-        for (int i = 0; i < Count; ++i)
-            if (!Points[i].Used && std::strncmp(Points[i].Name, prefix, std::strlen(prefix)) == 0) {
-                Points[i].Used = true; pos = Points[i].Pos; set = Points[i].Set; index = i; return true;
-            }
-        return false;
-    }
-};
-
-struct Tankard {                             // CThingObject + its components
-    Vec Pos; RHSet Set; RHSet PhysicsSet; bool CreatedByOwner; const void* Creator; const void* Owner; bool Alive;
-};
-
-struct Table {
-    const void* Parent;
-    bool BeingServed; long NumPeopleSeated;
-    long TankardStrlen;
-    // per-seat vectors (the four members), with an explicit size
-    Tankard* Tankards[16]; Tankard* Food[16]; bool Seats[16]; void* Occupants[16]; unsigned long Size;
-};
-
-static Tankard g_pool[16]; static int g_created;
-static Tankard* CreateTankard(const Vec& pos) { Tankard* t = &g_pool[g_created++]; std::memset(t, 0, sizeof(*t)); t->Pos = pos; t->Alive = true; return t; }
-
-static void Resize(Table& t, unsigned long n)
+extern "C" void __cdecl Unexpected() { abort(); }
+extern "C" void __fastcall Activate(void*,void*);
+struct Entry { int id; void* obj; };
+struct Str { const char* str; };
+struct Ptr { void* vt; void* obj; };
+static int failure,calls,strLive,dropped;
+#define CHECK(x) do{if(!(x)){++failure;printf("fail line %d\n",__LINE__);}}while(0)
+static unsigned long table[28], owner[64], points;
+static Ptr preallocated[3];static Entry key;
+extern "C" void* __fastcall MakeName(Str* result,void*,const char* value,long len) { CHECK(len==-1);result->str=value;++strLive;return result; }
+extern "C" void __fastcall DropName(Str*,void*) { --strLive; }
+extern "C" void __fastcall DropPtr(Ptr* p,void*) { CHECK(p>=preallocated && p<preallocated+3);++dropped; }
+extern "C" bool __fastcall FreePoint(void* self,void*,void* object,void*,void*,Str name,long*,long zero,bool reserve)
+{ CHECK(self==&points && object==owner && strcmp(name.str,"DUMMY_POINT_TANKARD_")==0 && zero==0 && !reserve);++calls;--strLive;return false;}
+static void* __fastcall DestroyElement(Ptr* item,void*,unsigned int flags)
 {
-    for (unsigned long i = t.Size; i < n; ++i) { t.Tankards[i] = 0; t.Food[i] = 0; t.Seats[i] = false; t.Occupants[i] = 0; }
-    t.Size = n;
+    CHECK(flags==0 && item>=preallocated && item<preallocated+3);
+    ++dropped;
+    return item;
 }
-
-// The row's logic (same tests and order as 0x007B90F0).
-static void OnInitialActivate(Table& t, ActionPoints* points, bool add_tankards)
-{
-    Vec pos; RHSet set; long index;
-    while (points->GetFreeNamedActionPoint(pos, set, "DUMMY_POINT_TANKARD_", index)) {
-        const char* name = points->Points[index].Name;
-        long seat = std::atol(name + t.TankardStrlen) - 1;
-        if (t.Size < (unsigned long)(seat + 1))
-            Resize(t, seat + 1);
-        if (add_tankards) {
-            Tankard* tankard = CreateTankard(pos);
-            tankard->Set = set; tankard->Pos = pos;           // the tankard component
-            t.Tankards[seat] = tankard;
-            tankard->PhysicsSet = set;
-            tankard->CreatedByOwner = true;
-            tankard->Creator = t.Parent;
-            tankard->Owner = t.Parent;
-        } else {
-            t.Tankards[seat] = 0;
-        }
-        t.Food[seat] = 0;
-        t.Seats[seat] = false;
-        t.Occupants[seat] = 0;
-    }
-    t.NumPeopleSeated = 0;
-    t.BeingServed = false;
-}
-
-static void SetPoint(ActionPoint& p, const char* name, float x)
-{
-    std::memset(&p, 0, sizeof(p)); std::strcpy(p.Name, name); p.Pos.X = x; p.Set.Up.Z = 1.0f; p.Set.Forward.Y = x;
-}
-
+static void* pointerVtable[] = { reinterpret_cast<void*>(&DestroyElement) };
 int main()
 {
-    int fails = 0;
-    ActionPoints points; Table t; int parent = 0;
-    std::memset(&points, 0, sizeof(points)); std::memset(&t, 0, sizeof(t));
-    SetPoint(points.Points[0], "DUMMY_POINT_TANKARD_3", 3.0f);
-    SetPoint(points.Points[1], "ACTION_POINT_SIT_1", 9.0f);
-    SetPoint(points.Points[2], "DUMMY_POINT_TANKARD_1", 1.0f);
-    points.Count = 3;
-    t.Parent = &parent; t.TankardStrlen = (long)std::strlen("DUMMY_POINT_TANKARD_"); t.BeingServed = true; t.NumPeopleSeated = 4;
-    t.Size = 1; t.Seats[0] = true; t.Occupants[0] = &parent;
-    OnInitialActivate(t, &points, true);
-    if (t.Size != 3 || g_created != 2) ++fails;
-    if (!t.Tankards[2] || t.Tankards[2]->Pos.X != 3.0f || t.Tankards[2]->PhysicsSet.Forward.Y != 3.0f || !t.Tankards[2]->CreatedByOwner
-        || t.Tankards[2]->Owner != &parent || t.Tankards[2]->Creator != &parent) ++fails;
-    if (!t.Tankards[0] || t.Tankards[0]->Pos.X != 1.0f || t.Seats[0] || t.Occupants[0]) ++fails;
-    if (t.Tankards[1] || t.NumPeopleSeated != 0 || t.BeingServed) ++fails;
-    if (!points.Points[0].Used || points.Points[1].Used || !points.Points[2].Used) ++fails;
-    // without AddTankards: the seats are still grown and cleared, no tankard made
-    std::memset(&t, 0, sizeof(t)); t.Parent = &parent; t.TankardStrlen = (long)std::strlen("DUMMY_POINT_TANKARD_");
-    points.Points[0].Used = points.Points[2].Used = false;
-    g_created = 0;
-    OnInitialActivate(t, &points, false);
-    if (t.Size != 3 || g_created != 0 || t.Tankards[0] || t.Tankards[2]) ++fails;
-    if (fails) { std::printf("007b90f0_TEST FAIL\n"); return 1; }
-    std::printf("007b90f0_TEST PASS\n");
-    return 0;
+    for(int i=0;i<=3;++i) {
+        memset(table,0,sizeof(table));memset(owner,0,sizeof(owner));calls=strLive=dropped=0;
+        key.id=46;key.obj=&points;owner[(0x20/4)+1]=1UL<<14;owner[0x44/4]=(unsigned long)&key;owner[0x48/4]=(unsigned long)(&key+1);
+        table[1]=(unsigned long)owner;((unsigned char*)table)[12]=1;table[0x40/4]=7;
+        table[0x1c/4]=(unsigned long)preallocated;table[0x20/4]=(unsigned long)(preallocated+i);table[0x24/4]=(unsigned long)(preallocated+3);
+        for(int j=0;j<i;++j) preallocated[j].vt=pointerVtable;
+        Activate(table,0);
+        CHECK(calls==1 && dropped==i && strLive==0 && !((unsigned char*)table)[12] && !table[0x40/4]);
+        CHECK(table[0x20/4]==(unsigned long)preallocated && table[0x24/4]==(unsigned long)(preallocated+3));
+    }
+    if(failure)return 1;puts("007b90f0_TEST PASS original table early exit, four prior tankard counts and owner lookup");return 0;
 }

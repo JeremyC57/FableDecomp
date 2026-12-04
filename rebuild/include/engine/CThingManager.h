@@ -38,6 +38,10 @@ class CThingSearchTools;                                        // chunk 765
 class CEnginePrimitivePrepareInfo;                              // chunk 734: PreparePrimitivesForEngine's parameter
 #endif
 class CThingManager : public CClassFactory {
+#ifdef FABLE_RETAIL_QUEST_MANAGER_DEACTIVATE
+public:
+    void DeleteThingsWithSectionName(const CCharString& section);
+#endif
 #ifdef FABLE_RETAIL_CTHINGMANAGER_ALLOCATEUID
 public:
     // Both donor PDBs agree with the out-of-line AllocateNewThingUID at 0x0051E100.
@@ -74,6 +78,17 @@ public:bool IsDrawingLinkedBuildingsDebug()const{return DrawLinkedBuildingsDebug
 public:
     CThingManager(const CMainGameComponent&,const CGameDefinitionManager&,CWorld&,CPlayerManager&,CNavigatorManager&,unsigned long*,unsigned long,unsigned long,unsigned long);
     virtual ~CThingManager();
+#ifdef FABLE_RETAIL_CTHINGMANAGER_ADDDEADLIST
+    // Ego_r 00529750 and FableWin 01D40000. The retail caller appends to DeadThingList at +0x48.
+    void AddToDeadList(CThing& thing);
+    // Ego_r 00527F20 and FableWin 01D40AE0. Native RemoveFromRenderList takes a CThing reference.
+    void RemoveFromRenderList(CThing& thing);
+#endif
+#ifdef FABLE_RETAIL_CTHINGMANAGER_SAVE_SCRIPT
+    void SaveMainPlayerCreatureState(CCharString&); // Ego_r 0052CB30 / FableWin 01D37A30.
+    // Ego_r 0052CA30 and FableWin 01D34510. The final argument is the original vector reference.
+    void SaveToScript(CCharString& script, long map, std::vector<CCharString>& entity_names);
+#endif
 #ifdef FABLE_RETAIL_CTHINGMANAGER_NPCNAMES
     // Retail opt-in (Codex pass18): Ego_r0052d760/FableWin01d45200; public original member.
     void SetNameForThing(unsigned __int64 uid,const CWideString& new_name);
@@ -89,6 +104,9 @@ public:
     void SaveEntitiesBinary(CMemoryDataOutputStream&,long,const std::vector<CThing*>&,std::vector<CCharString>&); // 0x00522160
 private:
     // Ego_r.pdb ?RuntimeSaveGamePersistentEntitiesInLoadedMaps@CThingManager@@AAEX_N@Z (private, 0x00523CF0).
+#ifdef FABLE_RETAIL_CTHINGMANAGER_HEROSAVE
+    void RuntimeSaveGameHero(bool binary);
+#endif
     void RuntimeSaveGamePersistentEntitiesInLoadedMaps(bool);           // 0x00523CF0
 public:
 #endif
@@ -281,7 +299,11 @@ private:
     CNavigatorManager& NavigationManager;
     const CEnvironment* PEnvironment;
     std::vector<CThingTypeInfo> ThingTypeInfo;                          // +3c
+#ifdef FABLE_RETAIL_CTHINGMANAGER_ADDDEADLIST
+    std::vector<CThing*> DeadThingList;
+#else
     unsigned long DeadThingList[3]; // std::vector<CThing*> +48
+#endif
     bool NonScriptedEntitesPauseMode;
     bool AllEntitesPauseMode;
     bool FirstRenderOfFrame;

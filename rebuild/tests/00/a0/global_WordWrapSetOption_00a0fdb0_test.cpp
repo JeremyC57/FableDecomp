@@ -1,3 +1,8 @@
+#ifdef _MSC_VER
+typedef __wchar_t WordWrapWideChar;
+#else
+typedef unsigned short WordWrapWideChar;
+#endif
 // Behaviour test for 0x00A0FDB0 WordWrap_SetOption: stores code page/options, records whether the OS is NT, and caches the code page's default character (wide and narrow).
 #include <cstdio>
 #include <cstring>
@@ -31,7 +36,7 @@ static int Stub_GetCPInfoExA(unsigned int codePage, unsigned long flags, _cpinfo
     info->UnicodeDefaultChar = (unsigned short)(codePage == 1252 ? '?' : 0x30FB);
     return 1;
 }
-static int Stub_WideCharToMultiByte(unsigned int codePage, unsigned long flags, const unsigned short* wide, int wideCount,
+static int Stub_WideCharToMultiByte(unsigned int codePage, unsigned long flags, const WordWrapWideChar* wide, int wideCount,
                                     char* multi, int multiSize, const char* defaultChar, int* usedDefault)
 {
     if (flags != 0 || wideCount != -1 || multiSize != 3 || defaultChar != 0) return 0;
@@ -41,11 +46,11 @@ static int Stub_WideCharToMultiByte(unsigned int codePage, unsigned long flags, 
     return 2;
 }
 
-unsigned int   g_WordWrapCodePage = 0;
-unsigned long  g_WordWrapOptions = 0;
-int            g_WordWrapIsNT = 0;
-unsigned short g_WordWrapDefaultCharW[2];
-char           g_WordWrapDefaultCharA[3];
+unsigned int   g_uCP = 0;
+unsigned int  g_uOption = 0;
+int            g_bIsNT = 0;
+WordWrapWideChar g_szUniErrChar[2];
+char           g_szMBErrChar[3];
 
 void __fastcall WordWrap_SetOption(unsigned int codePage, unsigned int options)
 {
@@ -53,33 +58,33 @@ void __fastcall WordWrap_SetOption(unsigned int codePage, unsigned int options)
     _OSVERSIONINFOA version;
     _cpinfoexA codePageInfo;
 
-    g_WordWrapCodePage = codePage;
-    g_WordWrapOptions = options;
+    g_uCP = codePage;
+    g_uOption = options;
     version.dwOSVersionInfoSize = sizeof(version);
     Stub_GetVersionExA(&version);
-    g_WordWrapIsNT = version.dwPlatformId == 2;
-    if (!Stub_GetCPInfoExA(g_WordWrapCodePage, 0, &codePageInfo))
+    g_bIsNT = version.dwPlatformId == 2;
+    if (!Stub_GetCPInfoExA(g_uCP, 0, &codePageInfo))
         codePageInfo.UnicodeDefaultChar = 0;
-    g_WordWrapDefaultCharW[0] = codePageInfo.UnicodeDefaultChar;
-    g_WordWrapDefaultCharW[1] = 0;
-    g_WordWrapDefaultCharA[0] = g_WordWrapDefaultCharA[1] = g_WordWrapDefaultCharA[2] = 0;
-    Stub_WideCharToMultiByte(g_WordWrapCodePage, 0, g_WordWrapDefaultCharW, -1, g_WordWrapDefaultCharA, 3, 0, &usedDefault);
+    g_szUniErrChar[0] = codePageInfo.UnicodeDefaultChar;
+    g_szUniErrChar[1] = 0;
+    g_szMBErrChar[0] = g_szMBErrChar[1] = g_szMBErrChar[2] = 0;
+    Stub_WideCharToMultiByte(g_uCP, 0, g_szUniErrChar, -1, g_szMBErrChar, 3, 0, &usedDefault);
 }
 
 int main()
 {
     WordWrap_SetOption(1252, 1);
-    if (g_WordWrapCodePage != 1252 || g_WordWrapOptions != 1 || g_WordWrapIsNT != 1 || g_sizeSeen != (int)sizeof(_OSVERSIONINFOA)
-        || g_WordWrapDefaultCharW[0] != '?' || g_WordWrapDefaultCharW[1] != 0 || std::strcmp(g_WordWrapDefaultCharA, "?") != 0)
+    if (g_uCP != 1252 || g_uOption != 1 || g_bIsNT != 1 || g_sizeSeen != (int)sizeof(_OSVERSIONINFOA)
+        || g_szUniErrChar[0] != '?' || g_szUniErrChar[1] != 0 || std::strcmp(g_szMBErrChar, "?") != 0)
         { std::printf("00a0fdb0_TEST FAIL\n"); return 1; }
     g_platform = 1;
     WordWrap_SetOption(932, 0);
-    if (g_WordWrapCodePage != 932 || g_WordWrapOptions != 0 || g_WordWrapIsNT != 0
-        || g_WordWrapDefaultCharW[0] != 0x30FB || std::strcmp(g_WordWrapDefaultCharA, "K") != 0)
+    if (g_uCP != 932 || g_uOption != 0 || g_bIsNT != 0
+        || g_szUniErrChar[0] != 0x30FB || std::strcmp(g_szMBErrChar, "K") != 0)
         { std::printf("00a0fdb0_TEST FAIL\n"); return 1; }
     g_cpOk = 0;
     WordWrap_SetOption(65001, 3);
-    if (g_WordWrapDefaultCharW[0] != 0 || g_WordWrapDefaultCharA[0] != 0 || g_WordWrapOptions != 3)
+    if (g_szUniErrChar[0] != 0 || g_szMBErrChar[0] != 0 || g_uOption != 3)
         { std::printf("00a0fdb0_TEST FAIL\n"); return 1; }
     std::printf("00a0fdb0_TEST PASS\n");
     return 0;

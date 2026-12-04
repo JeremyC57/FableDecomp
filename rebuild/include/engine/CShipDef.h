@@ -19,6 +19,9 @@ class CPersistContext;
 #pragma pack(push, 1)
 class CShipDef : public CSubDefClassBase {
 public:
+#ifdef FABLE_RETAIL_CSHIPDEF_STATGETTYPENAME
+    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CShipDef", -1); }
+#endif
     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DE782 ?Transfer@CShipDef@@UAEXAAVCPersistContext@@@Z
     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E0A67 ?Copy@CShipDef@@UAEXPBVCDefClassBase@@@Z
     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D489D ?GetSizeofClass@CShipDef@@UAEKXZ

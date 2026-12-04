@@ -80,7 +80,7 @@ public:
     virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
     virtual void UpdateMovement();              // slot 35 (+0x8c)
-    virtual void UpdateOrientation();           // slot 36 (+0x90)
+    virtual void UpdateFacingDirection();           // slot 36 (+0x90)
     virtual void CheckForCollisions(bool* collided);   // slot 37 (+0x94)
     virtual void PostUpdate();                  // slot 38 (+0x98)
     virtual void UpdateSound();                 // slot 39 (+0x9c)
@@ -113,7 +113,7 @@ void CTCShotDefinitionBase::Update()
         PassedTarget = true;
     }
     UpdateMovement();
-    UpdateOrientation();
+    UpdateFacingDirection();
     {
         HitThingsList.erase(remove(HitThingsList.begin(), HitThingsList.end(), CPtr(0)), HitThingsList.end());
     }

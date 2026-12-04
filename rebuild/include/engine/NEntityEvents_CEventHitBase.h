@@ -28,7 +28,14 @@ enum EEventType { };
 #endif // FABLE_RETAIL_NENTITYEVENTS_CEVENTBASE_VSLOTS3
 #ifdef FABLE_RETAIL_NENTITYEVENTS_BASE_ORIGINAL_PASS26
 class CEventBase {public:
- CEventBase();virtual ~CEventBase();
+#ifdef FABLE_RETAIL_VILLAGER_INTERACTION_EVENT
+ // Original constructor initializes WorldFrame. Frame reads in 00981410 address +4.
+ CEventBase() : WorldFrame(0) {}
+ long GetWorldFrame() const { return WorldFrame; }
+#else
+ CEventBase();
+#endif
+ virtual ~CEventBase();
  virtual EEventType GetType()const=0;
  virtual void OnAdd(const ::CTCEntityEvents&);
  virtual long GetLifeTime()const;virtual bool IsReadyToDie()const;

@@ -4,7 +4,14 @@
 #include "stlport/fable_map.h"
 // Both original PDBs: class key V, private Name/AlliedFactions/EnemyFactions.
 // Layout: native006B9510/006B9530 sets are12bytes, so offsets00/04/10 and size1C.
+#ifdef FABLE_RETAIL_CFACTION_PERSIST
+template<class T> class CPersistTraits;
+#endif
 class CFaction {
+#ifdef FABLE_RETAIL_CFACTION_PERSIST
+    // The original text reader transfers Name and the two private faction sets directly.
+    friend class CPersistTraits<CFaction>;
+#endif
 public:
 #ifdef FABLE_RETAIL_CFACTION_CTOR_OUTOFLINE
     // NF59 opt-in (row 0x006BAED0 CPersistContext::Transfer<CFaction>): Ego_r.pdb 0x006F64E0 ??0CFaction@@QAE@XZ is out of line, and

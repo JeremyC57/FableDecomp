@@ -10,7 +10,7 @@
 // Shape: STLport `for (; first != last; ++first) if (!pred(*first)) { *result = *first; ++result; } return
 // result;` over the 28-byte NPlayerTargeting::CTargetPoint (as in 0x00807B70). The 8-byte CFilter_Bind2
 // (Ego_r.pdb: F1 CThingFilter_IsInFOV* +0, F2 CTargetPointFilter_IsStealableStockItem* +4) is
-// `(*F1)(t) && (*F2)(t)`; the empty stock-item filter is inline: the thing's TC_STOCK_ITEM (0x54) component
+// `(*F1)(t) && (*F2)(t)`; the empty stock-item filter is inline: the thing's TCI_STOCK_ITEM (0x54) component
 // bit (retail CThing UsingComponents bitset<274> at +0x20, Ego_r +0x20: word 2 bit 20), then the inline
 // component lookup (CVectorMap at retail +0x44: LowerBound(&key), end read after it, `it == end || type < it->first`
 // -> end, ->second; the landed CThingDeadCreature HasTC/GetTC forms),
@@ -19,23 +19,19 @@
 // Label correction: catalog `_Remove_if<CTargetPoint*,CFilter_Bind2<...>>` is the remove_copy_if half (the
 // caller inlines find_if and calls this from the element after the hit).
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+class CTCBase;
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CThingComponentMap;
 namespace N00809d60 {
 struct CBaseObject;
-struct CTCBase;
 struct CTCShop;
-enum ETCInterfaceType { TC_STOCK_ITEM = 0x54, TC_FORCE_DWORD = 0x7fffffff };
-template <class K, class V> struct pair { K first; V second; };
-struct CTCMap {                                           // CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<...>>
-    typedef pair<ETCInterfaceType, CTCBase*> value_type;
-    value_type* _M_start;                                 // +0x0 (STLport vector)
-    value_type* _M_finish;                                // +0x4
-    value_type* _M_end_of_storage;                        // +0x8
-    value_type* LowerBound(const ETCInterfaceType* key) const;   // 0x004365B0 (const copy)
-};
+
+
 struct CThing {
     unsigned char _pad00[0x20];
     unsigned long UsingComponents[9];                     // +0x20 bitset<274>
-    CTCMap Components;                                    // +0x44
+    CThingComponentMap Components;                                    // +0x44
     FABLE_FORCEINLINE bool HasTC(ETCInterfaceType type) const
     {
         if (UsingComponents[type >> 5] & (1UL << (type & 31)))
@@ -45,9 +41,9 @@ struct CThing {
     FABLE_FORCEINLINE CTCBase* GetTC(ETCInterfaceType type) const
     {
         ETCInterfaceType key = type;
-        const CTCMap* map = &Components;
-        CTCMap::value_type* it = map->LowerBound(&key);
-        CTCMap::value_type* end = map->_M_finish;
+        const CThingComponentMap* map = &Components;
+        CThingComponentMap::const_iterator it = map->LowerBound(key);
+        CThingComponentMap::const_iterator end = map->end();
         return (it == end || type < it->first ? end : it)->second;
     }
 };
@@ -91,9 +87,9 @@ struct CTargetPointFilter_IsStealableStockItem {          // _anon_58ED6966
     FABLE_FORCEINLINE bool operator()(const CTargetPoint& tp) const
     {
         const CThing* thing = tp.PThing.GetPItem();
-        if (!thing->HasTC(TC_STOCK_ITEM))
+        if (!thing->HasTC(TCI_STOCK_ITEM))
             return false;
-        const CTCStockItem* item = (const CTCStockItem*)thing->GetTC(TC_STOCK_ITEM);
+        const CTCStockItem* item = (const CTCStockItem*)thing->GetTC(TCI_STOCK_ITEM);
         return item->GetShopTC() != 0 && item->Stealable;
     }
 };

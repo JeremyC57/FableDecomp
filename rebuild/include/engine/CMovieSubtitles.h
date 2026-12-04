@@ -68,7 +68,11 @@ protected:
 #ifdef FABLE_RETAIL_MOVIE_PARSE_PASS29
 public:
 #endif
+#ifdef FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+    static unsigned int __fastcall GetCharWidthW(FableWordWrapWideChar c);             // 0x009BCEF0
+#else
     static unsigned int __fastcall GetCharWidthW(unsigned short c);             // 0x009BCEF0
+#endif
 protected:
     static CCountedPointer<CFontBank> PFont;                             // 0x013CA7F8
 public:

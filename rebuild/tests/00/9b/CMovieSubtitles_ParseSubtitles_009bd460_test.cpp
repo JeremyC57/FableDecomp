@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <wchar.h>
@@ -57,13 +59,13 @@ struct CFontManager{int GetFont(const CCharString& s){check(s.s=="ENG_ARIAL_18")
 struct CSystemManager{CFontManager font;CFontManager* GetFontManager(){return &font;}int GetRetailSoundManager007C(){return 72;}} systemManager;
 static CSystemManager* GFGetSystemManager(){++systems;return &systemManager;}
 struct CMovieSubtitles{
- static unsigned __fastcall GetCharWidthW(unsigned short x){return x;}
+ static unsigned __fastcall GetCharWidthW(FableWordWrapWideChar x){return x;}
  long FrameCounter,Fps;bool IsSubtitleTime;int PFont,PSoundManager;NGameText::CDataBank* pTextBank;std::vector<CSubTitle> SubTitles;
  long GetFrameNumber(long mins,float secs){float t=mins*60+secs;return (long)(Fps*t);}
  void ParseSubtitles(const CWideString& path_name);
 };
 static void WordWrap_SetOption(unsigned a,unsigned b){check(a==0&&b==1);++opts;}
-static void WordWrap_SetCallback(unsigned (__fastcall*f)(unsigned short),void*p){check(f==CMovieSubtitles::GetCharWidthW&&!p);++callbacks;}
+static void WordWrap_SetCallback(unsigned (__fastcall*f)(FableWordWrapWideChar),void*p){check(f==CMovieSubtitles::GetCharWidthW&&!p);++callbacks;}
 void CMovieSubtitles::ParseSubtitles(const CWideString& path_name)
 {
     unsigned int flags = 1;

@@ -1,4 +1,4 @@
-// CTCBoastingCrowdControl::Startup() -- when boasting is enabled and the quest manager holds boasts: find the boasting podium thing (interface 0x72) in the hero's region, the "MK_BoastingCrowd" marker and the nearest village, take the renown-level crowd size (halved once while suppressed), spawn that many crowd members and mark the control active if any spawned
+// CTCBoastingCrowdControl::Startup() -- when boasting is enabled and the quest manager holds boasts: find the thing with the boasting area interface (0x72) in the hero's region, the "MK_BoastingCrowd" marker and the nearest village, take the renown-level crowd size (halved once while suppressed), spawn that many crowd members and mark the control active if any spawned
 // Leaf: ?Startup@CTCBoastingCrowdControl@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00783850, 443 bytes, thiscall, plain `ret`.
 // Identity (proven): Ego_r.pdb ?Startup@CTCBoastingCrowdControl@@QAEXXZ; the sole caller 0x00783A27 is the landed
@@ -36,23 +36,15 @@ class CCharString { public:
     CCharStringData* PStringData;
 };
 #include "engine/C3DVector.h"
-enum ETCInterfaceType { TC_INTERFACE_HERO_STATS = 4, TC_INTERFACE_BOASTING_PODIUM = 0x72 };   // GetInterfaceType values (0x72: the podium component this searches for)
-#include "stlport/fable_containers.h"                     // std::pair, std::bitset (STLport 4.6)
+#include "engine/ETCInterfaceType.h"
 class CTCBase;
-template <class K, class V> class CKeyPairCompareLess;
-template <class K, class V, class TCompare> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> SEntry;
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const ETCInterfaceType& type);       // 0x004365B0
-};
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> > CThingComponentMap;
 class CThing { public:
     unsigned char      _pad00[0x20];
     std::bitset<274>   UsingComponents;                     // +0x20
-    CInterfaceMap      Components;                          // +0x44 (first/last; the rest of the 0x10-byte map unused here)
-    unsigned char      _pad4c[0x6c - 0x4c];
+    CThingComponentMap Components;                          // +0x44 (first/last; the rest of the 0x10-byte map unused here)
+    unsigned char      _pad54[0x6c - 0x54];
     unsigned long      ThingTypeFlags;                      // +0x6c
     unsigned char      _pad70[0x8e - 0x70];
     short              CurrentMapNumber;                    // +0x8e (PDB +0x9e)
@@ -73,9 +65,9 @@ class CThing { public:
     FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
     {
         ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        CInterfaceMap* map = &Components;
-        CInterfaceMap::SEntry* it = map->LowerBound(type);
-        return (it == map->last || interfaceType < it->first ? map->last : it)->second;
+        const CThingComponentMap* map = &Components;
+        CThingComponentMap::const_iterator it = map->LowerBound(type);
+        return (it == map->end() || interfaceType < it->first ? map->end() : it)->second;
     }
     FABLE_FORCEINLINE CTCBase* GetTCIfPresent(long interfaceType)
     {
@@ -188,7 +180,7 @@ template <class T> T* CThingCompare_Nearest::operator()(T* a, T* b) const
 }
 #pragma auto_inline(on)
 class CTCHeroStats { public:
-    static ETCInterfaceType StatGetInterfaceType() { return TC_INTERFACE_HERO_STATS; }   // Ego_r ?StatGetInterfaceType@CTCHeroStats@@SI?AW4ETCInterfaceType@@XZ
+    static ETCInterfaceType StatGetInterfaceType() { return TCI_HERO_STATS; }   // Ego_r ?StatGetInterfaceType@CTCHeroStats@@SI?AW4ETCInterfaceType@@XZ
     long GetMaxBoastingCrowdForRenownLevel(long renownLevel) const;   // 0x0057AB6A
     long GetRenownLevel() const { return RenownLevel; }     // Ego_r ?GetRenownLevel@CTCHeroStats@@QBEJXZ
     unsigned char _pad00[0x70];
@@ -239,7 +231,7 @@ void CTCBoastingCrowdControl::Startup()
     if (CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().Boasts.empty())
         return;
     const CThing* podium;
-    if (!PeekThingSearchTools().GetPFirstThing(CThingFilter_HasTC(TC_INTERFACE_BOASTING_PODIUM), &podium))
+    if (!PeekThingSearchTools().GetPFirstThing(CThingFilter_HasTC(TCI_BOASTING_AREA), &podium))
         return;
     long heroMap = ParentThing->GetCurrentMapNumber();
     long heroRegion = GetWorldMap().GetRegionNumberMapIsIn(heroMap);
@@ -252,7 +244,7 @@ void CTCBoastingCrowdControl::Startup()
     CThingVillage* village = 0;
     if (!PeekThingSearchTools().GetPBestThing(CThingFilter_None(), CThingCompare_Nearest(marker->GetPos()), &village))
         return;
-    CTCHeroStats* stats = (CTCHeroStats*)ParentThing->GetTCIfPresent(TC_INTERFACE_HERO_STATS);
+    CTCHeroStats* stats = (CTCHeroStats*)ParentThing->GetTCIfPresent(TCI_HERO_STATS);
     long max = stats->GetMaxBoastingCrowdForRenownLevel(stats->GetRenownLevel());
     if (max <= 0)
         return;

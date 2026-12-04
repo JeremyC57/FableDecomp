@@ -1,3 +1,7 @@
-// Empty member hook. __fastcall this=ecx.
-class CTCBase { public: void DrawPreparePrimitivesForRendering(int prepareInfo); };
-void CTCBase::DrawPreparePrimitivesForRendering(int prepareInfo) {}
+// Leaf: ?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+
+void CTCBase::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&)
+{
+}

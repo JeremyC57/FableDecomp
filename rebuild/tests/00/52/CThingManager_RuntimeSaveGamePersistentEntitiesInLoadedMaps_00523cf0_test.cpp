@@ -1,81 +1,126 @@
-// Behaviour test for CThingManager::RuntimeSaveGamePersistentEntitiesInLoadedMaps (0x00523CF0): a copy of the row's logic over a
-// small model (maps with loaded flags, a class list of things, a hero, the runtime persistence slots per map).
-#include <cstdio>
-#include <vector>
-#include <list>
-#include <string>
+// The original neighboring serializers also reference these callbacks. The map fixture fails if any is invoked.
+#pragma comment(linker,"/alternatename:?IsForceNoSerialise@CThing@@QBE_NXZ=_unexpected")
+#pragma comment(linker,"/alternatename:?GFIntToCharString@@YI?AVCCharString@@J@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?GetInventoryOwner@CTCInventoryItem@@QBEPBVCThing@@XZ=_unexpected")
+#pragma comment(linker,"/alternatename:?SetCurrentMapNumber@CThing@@QAEXJ@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?IsLevelLess@CThing@@QBE_NXZ=_unexpected")
+#pragma comment(linker,"/alternatename:@run_maps@12=?RuntimeSaveGamePersistentEntitiesInLoadedMaps@CThingManager@@AAEX_N@Z")
+#pragma comment(linker,"/alternatename:??0CACompressor@@QAE@J@Z=_unexpected")
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@ABV0@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@PBDJ@Z=@from_string@16")
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@XZ=@construct@4")
+#pragma comment(linker,"/alternatename:??0CMemoryDataOutputStream@@QAE@XZ=@construct@4")
+#pragma comment(linker,"/alternatename:??1CCharString@@QAE@XZ=@destroy@4")
+#pragma comment(linker,"/alternatename:??1CCompressorZlib@@UAE@XZ=_unexpected")
+#pragma comment(linker,"/alternatename:??1CMemoryDataOutputStream@@UAE@XZ=@destroy@4")
+#pragma comment(linker,"/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:??H@YI?AVCCharString@@ABV0@PBD@Z=_unexpected")
+#pragma comment(linker,"/alternatename:??H@YI?AVCCharString@@PBDABV0@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:??YCCharString@@QAEABV0@ABV0@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:??YCCharString@@QAEABV0@PBD@Z=_unexpected")
+#pragma comment(linker,"/alternatename:??_ECCompressorZlib@@UAEPAXI@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?Compress@CACompressor@@UAEXPAXK0KAAVCCompressionInfo@@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?Compress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?CompressAsImage@CACompressor@@UAEXPAXK0KJJJAAVCCompressionInfo@@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?CompressAsImage@CCompressorZlib@@UAEXPBXKPAXKJJJAAVCCompressionInfo@@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?Decompress@CACompressor@@UAEXPAXK0KAAVCCompressionInfo@@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?GetLength@CMemoryDataOutputStream@@QBEKXZ=@stream_length@4")
+#pragma comment(linker,"/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=@get_player@4")
+#pragma comment(linker,"/alternatename:?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ=@get_creature@4")
+#pragma comment(linker,"/alternatename:?GetRequiredWorkspaceSize@CCompressorZlib@@SIKXZ=_unexpected")
+#pragma comment(linker,"/alternatename:?GetTypeName@CThing@@QBEABVCCharString@@XZ=_unexpected")
+#pragma comment(linker,"/alternatename:?Initialise@CCompressorZlib@@AAEXXZ=_unexpected")
+#pragma comment(linker,"/alternatename:?InternalCompress@CCompressorZlib@@QAEKPBXKAAV?$CArray@E@@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?IsGameStatePersisted@CThing@@QBE_NXZ=@persisted@4")
+#pragma comment(linker,"/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_game_component")
+#pragma comment(linker,"/alternatename:?PeekData@CMemoryDataOutputStream@@QBEPBXXZ=@stream_data@4")
+#pragma comment(linker,"/alternatename:?Reserve@CCharString@@QAEXJ@Z=@reserve_string@12")
+#pragma comment(linker,"/alternatename:?ReserveSize@CMemoryDataOutputStream@@QAEXK@Z=@reserve_stream@12")
+#pragma comment(linker,"/alternatename:?SaveBinary@CThing@@QAEXAAVCDataOutputStream@@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z=@set_script@16")
+#pragma comment(linker,"/alternatename:?SetQuality@CACompressor@@UAEXM@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?SetUseFastExtend@CCharString@@QAEX_N@Z=@fast_string@12")
+#pragma comment(linker,"/alternatename:?Write@CMemoryDataOutputStream@@UAEXPBXJ@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?WriteNullTerminatedString@CDataOutputStream@@QAEXABVCCharString@@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?WriteULONG@CDataOutputStream@@QAEXK@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?_M_erase@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCCharString@@@2@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?insert_unique@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@_N@2@ABVCCharString@@@Z=_unexpected")
+#pragma comment(linker,"/alternatename:?resize@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXI@Z=@resize_vector@12")
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-struct Thing { bool persisted; bool dead; long map; int id; bool IsGameStatePersisted() const { return persisted; } };
-struct Slot { std::string script; std::vector<int> data; long uncompressed; bool valid; Slot() : uncompressed(-1), valid(false) {} };
-struct Model {
-    std::vector<bool> loaded;          // index = map
-    std::list<Thing*> classList;
-    Thing* hero;
-    bool heroState;
-    bool serialising;
-    std::vector<Slot> slots;
-    long GetNoMaps() const { return (long)loaded.size(); }
-    void SetGamePersistentSaveData(long map, const std::vector<int>& data) {
-        unsigned long needed = map + 1;
-        slots.resize(needed > slots.size() ? needed : slots.size());
-        slots[map].uncompressed = (long)data.size();
-        slots[map].data = data;
-        slots[map].valid = true;
-    }
-    void SetGamePersistentScript(long map, const std::string& s) {
-        unsigned long needed = map + 1;
-        slots.resize(needed > slots.size() ? needed : slots.size());
-        slots[map].script = s;
-        slots[map].valid = true;
-    }
-    void Run(bool binary) {
-        for (long map = 1; map < GetNoMaps(); ++map) {
-            if (!loaded[map]) continue;
-            std::vector<Thing*> things;
-            things.clear();
-            if (heroState) {
-                if (hero && !hero->dead && hero->map == map) things.push_back(hero);
-            } else {
-                for (std::list<Thing*>::iterator it = classList.begin(); it != classList.end(); ++it) {
-                    Thing* t = *it;
-                    if (t->IsGameStatePersisted() && t && !t->dead && t->map == map) things.push_back(t);
-                }
-            }
-            serialising = true;
-            if (binary) {
-                std::vector<int> stream;
-                for (size_t i = 0; i < things.size(); ++i) stream.push_back(things[i]->id);
-                SetGamePersistentSaveData(map, stream);
-                SetGamePersistentScript(map, "");
-            } else {
-                std::string text;
-                for (size_t i = 0; i < things.size(); ++i) { char b[16]; std::sprintf(b, "T%d;", things[i]->id); text += b; }
-                SetGamePersistentScript(map, text);
-                SetGamePersistentSaveData(map, std::vector<int>());
-            }
-            serialising = false;
-        }
-    }
+struct ScriptSlot {
+    unsigned char previous[16];
+    unsigned size;
+    bool valid;
+    unsigned char padding[3];
 };
-
-int main()
-{
-    Thing a = { true, false, 1, 10 }, b = { true, true, 1, 11 }, c = { false, false, 1, 12 }, d = { true, false, 2, 13 }, e = { true, false, 3, 14 };
-    Thing h = { true, false, 2, 99 };
-    Model m;
-    m.loaded.push_back(true); m.loaded.push_back(true); m.loaded.push_back(true); m.loaded.push_back(false);
-    m.classList.push_back(&a); m.classList.push_back(&b); m.classList.push_back(&c); m.classList.push_back(&d); m.classList.push_back(&e);
-    m.hero = &h; m.heroState = false; m.serialising = false;
-    m.Run(false);
-    bool ok = m.slots.size() == 3 && m.slots[1].script == "T10;" && m.slots[2].script == "T13;" && m.slots[1].uncompressed == 0
-           && m.slots[1].valid && !m.slots[0].valid && !m.serialising;
-    Model n = m; n.slots.clear(); n.heroState = true;
-    n.Run(true);
-    ok = ok && n.slots.size() == 3 && n.slots[1].data.empty() && n.slots[2].data.size() == 1 && n.slots[2].data[0] == 99
-            && n.slots[2].script == "" && n.slots[2].uncompressed == 1;
-    h.dead = true; Model o = n; o.slots.clear(); o.Run(true);
-    ok = ok && o.slots.size() == 3 && o.slots[2].data.empty();
-    if (!ok) { std::printf("00523cf0_TEST FAIL\n"); return 1; }
-    std::printf("00523cf0_TEST PASS\n");
+struct Range {void *first,*end,*capacity;};
+struct Node {Node* next;Node* prev;void* thing;};
+static unsigned char manager[256],world[272],map[64],game[64],maps[72*7],thing[160],player[8];
+static ScriptSlot slots[7];
+static Node sentinel,entry;
+static void* methods[11];
+extern "C" {void* game_component=game;}
+static unsigned mask,seen,calls,scripts,lookups,persist_tests,resizes,string_reserves,stream_reserves;
+static bool serialising, hero, binary;
+static unsigned count;
+static void need(bool result){if(!result)exit(17);}
+extern "C" bool __fastcall is_loaded(void* self,void*,long index) {
+    need(self==map && index>0 && unsigned(index)<count && manager[0x9a]==0);
+    seen|=1u<<index; ++calls;return (mask&(1u<<index))!=0;
+}
+extern "C" void* __fastcall get_player(void* self){need(self==player);++lookups;return self;}
+extern "C" void* __fastcall get_creature(void* self){need(self==player);return 0;}
+extern "C" bool __fastcall persisted(void* self){need(self==thing);++persist_tests;return true;}
+extern "C" void* __fastcall construct(void* self){need(manager[0x9a]==1);*(unsigned*)self=0;return self;}
+extern "C" void* __fastcall from_string(void* self,void*,const char* text,long length){need(*text==0&&length==-1);return construct(self);}
+extern "C" void __fastcall destroy(void*){}
+extern "C" void __fastcall reserve_stream(void*,void*,unsigned n){need(n==0x2000);++stream_reserves;}
+extern "C" void __fastcall reserve_string(void*,void*,long n){need(n==0x8000);++string_reserves;}
+extern "C" void __fastcall fast_string(void*,void*,bool on){need(on);}
+extern "C" unsigned __fastcall stream_length(void*){return 0;}
+extern "C" void* __fastcall stream_data(void*){return 0;}
+extern "C" void __fastcall set_script(void* self,void*,long index,const void* script){
+    need(self==manager+0xa0 && manager[0x9a]==1 && !*(const unsigned*)script);
+    need(index>0 && unsigned(index)<count && (mask&(1u<<index)));scripts|=1u<<index;
+}
+extern "C" void __fastcall resize_vector(Range* vec,void*,unsigned n) {
+    need(vec==(Range*)(manager+0xac) && vec->first==slots && n==7); ++resizes;
+}
+extern "C" void __cdecl unexpected(){exit(88);}
+extern "C" void __fastcall run_maps(void*,void*,bool);
+int main(){
+    unsigned tests=0;
+    methods[10]=(void*)is_loaded;
+    for(count=0;count<=7;++count)for(unsigned mode=0;mode<8;++mode)for(unsigned shape=0;shape<4;++shape){
+        memset(manager,0,sizeof manager);memset(world,0,sizeof world);memset(slots,0,sizeof slots);
+        for(unsigned k=0;k<7;++k)slots[k].size=0x11110000+k;
+        mask=shape==0?0:shape==1?0x54:shape==2?0x2a:0xfe;
+        hero=(mode&1)!=0;binary=(mode&2)!=0;
+        sentinel.next=sentinel.prev=&sentinel;
+        if(mode&4){sentinel.next=sentinel.prev=&entry;entry.next=entry.prev=&sentinel;entry.thing=thing;thing[0x91]=1;}
+        *(Node**)(manager+0x18)=&sentinel;
+        *(void**)(manager+0x24)=world;*(void**)(manager+0x28)=map;
+        *(void***)(map)=methods;
+        Range& map_range=*(Range*)(map+0x20);map_range.first=maps;map_range.end=maps+count*72;
+        Range& slot_range=*(Range*)(manager+0xac);slot_range.first=slots;slot_range.end=slot_range.capacity=slots+7;
+        *(void**)(game+0x1c)=player;world[0x102]=hero;
+        seen=calls=scripts=lookups=resizes=persist_tests=stream_reserves=string_reserves=0;
+        run_maps(manager,0,binary);
+        unsigned expected=((1u<<count)-1)&~1u,loaded=0;
+        for(unsigned i=0;i<7;++i){
+            bool active=(expected&mask&(1u<<i))!=0;
+            need(slots[i].valid==active && slots[i].size==(active?0u:0x11110000u+i));
+            if(active)++loaded;
+        }
+        need(seen==expected && calls==(count>0?count-1:0) && scripts==(expected&mask) && !manager[0x9a]);
+        need(lookups==(hero?loaded:0) && resizes==loaded && persist_tests==((!hero&&(mode&4))?loaded:0));
+        need(stream_reserves==(binary?loaded:0) && string_reserves==(binary?0:loaded));
+        ++tests;
+    }
+    printf("00523cf0_TEST PASS %u map and serialisation scenarios\n",tests);
     return 0;
 }

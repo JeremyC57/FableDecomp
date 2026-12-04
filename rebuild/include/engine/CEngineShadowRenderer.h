@@ -62,12 +62,19 @@ public:
     // Both PDB method types and native00B4F390 call arguments; declaration only.
     void UpdateShadowScene(const CEngineCamera&,bool,const CEngineLightingManagerSpotlightParams&);
 #endif
+#ifdef FABLE_RETAIL_CENGINESHADOWRENDERER_CTOR_VTABLE
+    // Both PDBs and the original physical vtable at 012A2374, slots 5, 6 and 9.
+    virtual void PreLayerRender(const CEngineComponentRenderParams&);
+    virtual void PostLayerRender(const CEngineComponentRenderParams&);
+    virtual CCharString GetConsoleEnableFunctionName();
+    virtual ~CEngineShadowRenderer();
+#endif
     CEngineShadowRenderer();                   // 0x00B50370 ??0CEngineShadowRenderer@@QAE@XZ
 #ifdef FABLE_RETAIL_CENGINESHADOWRENDERER_ONRELEASEDEFAULTPOOLRESOURCES
     // NF152 opt-in (q5011, row 0x00B4FC10): the CEngineComponent override, Ego_r.pdb 0x009EBC80 / FableWin.pdb 0x02D78040
-    // ?OnReleaseDefaultPoolResources@CEngineShadowRenderer@@UAEXXZ (retail 0x00B4B830; called directly, so callers qualify it). The slot is
+    // ?OnReleaseDefaultPoolResources@CEngineShadowRenderer@@UAEXXZ (retail 0x00B4B880; the original virtual thunk jumps to the private UninitialiseTextures at 0x00B4B830). The slot is
     // the base's: declaring the override changes no layout. Declaration only.
-    virtual void OnReleaseDefaultPoolResources();                        // 0x00B4B830
+    virtual void OnReleaseDefaultPoolResources();                        // 0x00B4B880
 #endif
 #ifdef FABLE_RETAIL_CENGINESHADOWRENDERER_CHANGEVIDEOOPTIONSHADOWQUALITY
     // NF152 opt-in (q5011, row 0x00B4FC10): Ego_r.pdb 0x009EED40 / FableWin.pdb 0x02D73600
@@ -120,7 +127,7 @@ private:
 #ifdef FABLE_RETAIL_CENGINESHADOWRENDERER_INITIALISETEXTURES
     // Retail opt-in (Codex pass 24): both PDB names and call at 0x00B504FB.
     bool InitialiseTextures();
-#ifdef FABLE_RETAIL_SHADOW_BUFFERS_PASS27
+#if defined(FABLE_RETAIL_SHADOW_BUFFERS_PASS27) || defined(FABLE_RETAIL_CENGINESHADOWRENDERER_CTOR_VTABLE)
     void UninitialiseTextures();
 #endif
 #endif

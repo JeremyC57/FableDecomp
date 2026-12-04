@@ -1,0 +1,51 @@
+#pragma once
+#include <stdlib.h>
+
+// The string container tests link the complete CThingManager serializer translation unit.
+// Entering a serializer service from a container operation fails the fixture.
+class CMainGameComponent;
+extern "C" CMainGameComponent* fixture_main_game_component = 0;
+extern "C" void __cdecl fixture_unexpected_serializer_call() { abort(); }
+
+#pragma comment(linker,"/alternatename:??0CACompressor@@QAE@J@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@PBDJ@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@XZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:??0CMemoryDataOutputStream@@QAE@XZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:??1CCompressorZlib@@UAE@XZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:??1CMemoryDataOutputStream@@UAE@XZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:??H@YI?AVCCharString@@ABV0@PBD@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:??H@YI?AVCCharString@@PBDABV0@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:??YCCharString@@QAEABV0@ABV0@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:??YCCharString@@QAEABV0@PBD@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?Compress@CACompressor@@UAEXPAXK0KAAVCCompressionInfo@@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?Compress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?CompressAsImage@CACompressor@@UAEXPAXK0KJJJAAVCCompressionInfo@@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?CompressAsImage@CCompressorZlib@@UAEXPBXKPAXKJJJAAVCCompressionInfo@@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?Decompress@CACompressor@@UAEXPAXK0KAAVCCompressionInfo@@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?GFIntToCharString@@YI?AVCCharString@@J@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?GetInventoryOwner@CTCInventoryItem@@QBEPBVCThing@@XZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?GetLength@CMemoryDataOutputStream@@QBEKXZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?GetRequiredWorkspaceSize@CCompressorZlib@@SIKXZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?GetTypeName@CThing@@QBEABVCCharString@@XZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?Initialise@CCompressorZlib@@AAEXXZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?InternalCompress@CCompressorZlib@@QAEKPBXKAAV?$CArray@E@@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?IsForceNoSerialise@CThing@@QBE_NXZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?IsGameStatePersisted@CThing@@QBE_NXZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?IsLevelLess@CThing@@QBE_NXZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_fixture_main_game_component")
+#pragma comment(linker,"/alternatename:?PeekData@CMemoryDataOutputStream@@QBEPBXXZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?Reserve@CCharString@@QAEXJ@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?ReserveSize@CMemoryDataOutputStream@@QAEXK@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?SaveBinary@CThing@@QAEXAAVCDataOutputStream@@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?SetCurrentMapNumber@CThing@@QAEXJ@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?SetQuality@CACompressor@@UAEXM@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?SetUseFastExtend@CCharString@@QAEX_N@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?Write@CMemoryDataOutputStream@@UAEXPBXJ@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?WriteNullTerminatedString@CDataOutputStream@@QAEXABVCCharString@@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?WriteULONG@CDataOutputStream@@QAEXK@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?insert_unique@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@std@@_N@2@ABVCCharString@@@Z=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:?resize@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXI@Z=_fixture_unexpected_serializer_call")

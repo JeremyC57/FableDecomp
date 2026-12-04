@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // Behaviour test for 0x00540320 NUISystem::CEditBox::KeyPressed: the row's defines, includes and body verbatim over the shared
 // headers, run on a zeroed CEditBox image whose vptr points at a test table (slot 144 GetTextComponent, slot 147 UpdateDisplayText),
 // a fake text component (slot 148 GetTextWindow) and a fake CManager (slot 14 Action). CWideString is doubled with a small buffer
@@ -150,7 +152,7 @@ NUISystem::CIME& FABLE_FASTCALL NUISystem::CIME::Get() { return *(NUISystem::CIM
 bool NUISystem::CIME::IsIMEActive() const { return g_ime; }
 static unsigned int g_widths[64];
 static int g_widthCalls = 0;
-unsigned int FABLE_FASTCALL NUISystem::CText::GetCharWidthW(wchar_t c) { ++g_widthCalls; return g_widths[(unsigned short)c - 'a']; }
+unsigned int FABLE_FASTCALL NUISystem::CText::GetCharWidthW(FableWordWrapWideChar c) { ++g_widthCalls; return g_widths[(unsigned short)c - 'a']; }
 static C2DBoxF g_window;
 static int g_updates = 0, g_windowCalls = 0, g_actions = 0;
 static void* g_actionArg[8];

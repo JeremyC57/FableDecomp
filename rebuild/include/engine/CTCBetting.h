@@ -8,6 +8,10 @@ class CTCHeroStats;class CEnginePrimitiveHandle;
 // Original Ego_r339f4 public CTCBase base; native007e57c0 with 12-byte vectors.
 class CTCBetting:public CTCBase {
 public:
+#ifdef FABLE_RETAIL_BETTING_PROCESS_INPUT
+ virtual void ProcessInput(const class CInputEvent&, class CProcessedInput&, class CInputProcessBetting*);
+ unsigned long PlaySoundW(const CCharString&);
+#endif
  CWideString GetPlayersMoney();
  CWideString GetText(unsigned long);
  void GetHeroStats(CTCHeroStats**);

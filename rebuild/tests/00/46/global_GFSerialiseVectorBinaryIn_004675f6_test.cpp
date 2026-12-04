@@ -1,121 +1,101 @@
-// Behaviour test for 0x004675F6 GFSerialiseVectorBinaryIn<bool> (source body copied; stream, resize and overflow stubbed).
-#include "fable_compiler.h"
-#include <stdio.h>
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#include "engine/CMemoryDataInputStream.h"
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
 #include <string.h>
 #include <stdlib.h>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __stdcall
-#define __fastcall
-#define __forceinline inline
-#define __declspec(x)
-#define __int64 long long
+#include <stdio.h>
+static unsigned char serialized[64];
+static unsigned int streamLength, firstChunk, splits;
+CBaseClass::CBaseClass() {}
+CBaseClass::~CBaseClass() {}
+CBaseClassNonCopyable::CBaseClassNonCopyable() {}
+CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
+CDataStream::~CDataStream() {}
+CDataInputStream::CDataInputStream()
+    : StreamPos(0), StreamSize(streamLength), CurrentSourcePtr(serialized),
+      SourceChunkStreamPos(0), SourceChunkBytesRemaining(firstChunk) {}
+void CDataInputStream::Close() {}
+void CDataInputStream::SetPosition(unsigned long) { abort(); }
+void CDataInputStream::ReadCompressed(void*,long) { abort(); }
+void CDataInputStream::ReadZlibCompressed(void*,long) { abort(); }
+CCharString CDataInputStream::ReadNullTerminatedString() { abort(); }
+CWideString CDataInputStream::ReadNullTerminatedWString() { abort(); }
+void CDataInputStream::InternalReadNextSourceChunk(const unsigned char*&,long&) { abort(); }
+bool CDataInputStream::NeedsBufferedRead(long) { abort(); }
+void CDataInputStream::InternalReadUnbuffered(unsigned char*,long) { abort(); }
+void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char* dst, long n)
+{
+    if (n < 0 || StreamPos + n > streamLength) abort();
+    memcpy(dst, serialized + StreamPos, n);
+    StreamPos += n;
+    CurrentSourcePtr = serialized + StreamPos;
+    SourceChunkStreamPos = StreamPos;
+    SourceChunkBytesRemaining = streamLength - StreamPos;
+    ++splits;
+}
+void CMemoryDataInputStream::ReadCompressed(void*,long) { abort(); }
+CCharString CMemoryDataInputStream::ReadNullTerminatedString() { abort(); }
+CWideString CMemoryDataInputStream::ReadNullTerminatedWString() { abort(); }
+#ifndef FABLE_FIXTURE_LINKED_BOOL_RESIZE
+// The stock runner links one production object. Provide the separately registered resize at this boundary.
+namespace std {
+template<> void vector<bool>::resize(unsigned int count, const bool& value) {
+    const unsigned int previous = size();
+    if (count > (_M_start ? static_cast<unsigned int>(_M_end_of_storage._M_data - _M_start) : 0u)) {
+        bool* replacement = static_cast<bool*>(realloc(_M_start, count));
+        if (!replacement) abort();
+        _M_start = replacement;
+        _M_end_of_storage._M_data = replacement + count;
+    }
+    for (unsigned int i = previous; i < count; ++i) _M_start[i] = value;
+    _M_finish = _M_start ? _M_start + count : _M_start;
+}
+}
 #endif
-
-class CMemoryDataInputStream { public:
-    void* __vftable;
-    long  position;
-    long  sourceLength;
-    long  chunkBase;
-    long  chunkPosition;
-    long  chunkLength;
-    void* StreamSource;
-};
-static int g_overflow = 0, g_resize = 0;
-
-
-// (32-bit `long` of the source written as int so the g++ x64 build reads 4-byte counts)
-struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, int size);   // 0x00993CA0
-    FABLE_FORCEINLINE void Read(void* buffer, int size)
-    {
-        __int64 newPosition = (__int64)(unsigned int)(position + size);
-        if (newPosition < 0 || newPosition > 0x7fffffff)
-            return;
-        if (chunkLength >= size) {
-            memcpy(buffer, (const void*)chunkBase, size);
-            chunkBase += size;
-            chunkLength -= size;
-            position += size;
-        }
-        else
-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+template<class T> void FABLE_FASTCALL GFSerialiseVectorBinaryIn(CMemoryDataInputStream&,std::vector<T>&);
+class FixtureValues : public std::vector<bool> {
+public:
+    void allocate_fixture(unsigned int count,unsigned int capacity) {
+        if (!capacity) return;
+        _M_start=static_cast<bool*>(malloc(capacity));
+        _M_finish=_M_start+count;
+        _M_end_of_storage._M_data=_M_start+capacity;
+        for(unsigned int i=0;i<capacity;++i) _M_start[i]=true;
     }
 };
-
-namespace std {
-template <class _Tp> class vector {
-public:
-    typedef unsigned int size_type;
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _Tp* _M_end_of_storage;
-    void resize(size_type __new_size, const _Tp& __x);                  // 0x00467686 for bool
-    FABLE_FORCEINLINE void resize(size_type __new_size) { resize(__new_size, _Tp()); }
-    _Tp* begin() { return _M_start; }
-    _Tp& operator[](size_type __n) { return *(begin() + __n); }
-};
-}
-
-template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<bool> {
-    bool DefaultVal;                                                     // never initialised here
-    CPersistTraits() {}
-    void TransferBinaryIn(CMemoryDataInputStreamReader* stream, bool* out);
-};
-
-// The real CPersistTraits<bool>::TransferBinaryIn body, out of line in the TU (GOTCHAS: empty traits objects).
-__declspec(noinline) void CPersistTraits<bool>::TransferBinaryIn(CMemoryDataInputStreamReader* stream, bool* out)
-{
-    stream->Read(out, sizeof(bool));
-}
-
-FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, int* out)
-{
-    int value;
-    stream.Read(&value, sizeof(value));
-    *out = value;
-}
-
-template <class T>
-void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, std::vector<T>& out)
-{
-    CPersistTraits<T> traits;
-    int count;
-    ReadCount(stream, &count);
-    out.resize(count);
-    for (int i = 0; i < count; ++i)
-        traits.TransferBinaryIn(&stream, &out[i]);
-}
-
-template void __fastcall GFSerialiseVectorBinaryIn<bool>(CMemoryDataInputStreamReader& stream, std::vector<bool>& out);
-
-void CMemoryDataInputStreamReader::ReadWithSrcChunkOverflow(unsigned char* buffer, int size) { ++g_overflow; memset(buffer, 0, size); }
-namespace std {
-template <> void vector<bool>::resize(size_type n, const bool& x)
-{
-    ++g_resize;
-    _M_start = (bool*)malloc(n * sizeof(bool) + 1);
-    for (size_type i = 0; i < n; ++i) _M_start[i] = x;
-    _M_finish = _M_end_of_storage = _M_start + n;
-}
-}
-int main()
-{
-    unsigned char buf[64];
-    int count = 3;
-    bool vals[3] = { true, false, true };
-    memcpy(buf, &count, 4);
-    memcpy(buf + 4, vals, sizeof(vals));
-    CMemoryDataInputStreamReader s;
-    memset(&s, 0, sizeof s);
-    s.chunkBase = (long)buf; s.chunkLength = 4 + (long)sizeof(vals);
-    std::vector<bool> v; v._M_start = v._M_finish = v._M_end_of_storage = 0;
-    GFSerialiseVectorBinaryIn<bool>(s, v);
-    if (g_resize != 1 || g_overflow != 0 || v._M_finish - v._M_start != 3) { printf("004675f6_TEST FAIL 1\n"); return 1; }
-    for (int i = 0; i < 3; ++i) if (v._M_start[i] != vals[i]) { printf("004675f6_TEST FAIL 2\n"); return 1; }
-    if (s.position != 4 + (long)sizeof(vals) || s.chunkLength != 0 || s.chunkBase != (long)(buf + 4 + sizeof(vals))) { printf("004675f6_TEST FAIL 3\n"); return 1; }
-    printf("004675f6_TEST PASS\n");
+int main() {
+    unsigned int checked=0;
+    for(unsigned int count=0;count<13;++count) {
+        for(unsigned int initial=0;initial<10;++initial) {
+            for(unsigned int extra=0;extra<=4;extra+=2) {
+                for(unsigned int split=0;split<5;++split) {
+                    FixtureValues values;
+                    values.allocate_fixture(initial,initial+extra);
+                    const bool* old=values.begin();
+                    streamLength=4+count;
+                    firstChunk=split==4?streamLength:split;
+                    splits=0;
+                    memcpy(serialized,&count,4);
+                    for(unsigned int i=0;i<count;++i)
+                        serialized[4+i]=(i+initial)%3?static_cast<unsigned char>(128+i):0;
+                    CMemoryDataInputStream stream;
+                    GFSerialiseVectorBinaryIn(stream,values);
+                    if(values.size()!=count || stream.GetPosition()!=streamLength) return 1;
+                    if(count<=initial+extra && values.begin()!=old) return 2;
+                    if(splits!=(split<4?1u:0u)) return 3;
+                    for(unsigned int i=0;i<count;++i)
+                        if(values[i]!=(serialized[4+i]!=0)) return 4;
+                    ++checked;
+                }
+            }
+        }
+    }
+    printf("004675f6_TEST PASS %u cases\n",checked);
     return 0;
 }

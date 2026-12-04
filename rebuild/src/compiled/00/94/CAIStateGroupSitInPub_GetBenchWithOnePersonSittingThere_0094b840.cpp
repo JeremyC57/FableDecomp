@@ -1,3 +1,4 @@
+#define FABLE_RETAIL_STLP_LIST
 // CAIStateGroup_SitInPub::GetBenchWithOnePersonSittingThere(const CThingBuilding& building) const -- the first bench in the pub's owned-object list that has exactly one person sitting on it (find_if with CIsBenchWithOnePerson), or 0 when the building owns nothing (no thing-owner component) or no bench qualifies
 // Leaf: ?GetBenchWithOnePersonSittingThere@CAIStateGroup_SitInPub@@ABEPAVCThingObject@@ABVCThingBuilding@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0094B840, 100 bytes (+ int3 padding to 112), `ret 4`.
@@ -16,47 +17,24 @@
 //   ?GetBenchWithOnePersonSittingThere@CAIStateGroup_SitInPub@@ABEPAVCThingObject@@ABVCThingBuilding@@@Z.
 // Build: the lane defaults (/O2 /Oy /W3), no pragma.
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    const SEntry* LowerBound(const long* type) const;       // 0x004365B0
-};
-
-// Same-TU stand-in for the const CVectorMap::LowerBound (its retail body is 0x004365B0, outside these bytes).
-#pragma auto_inline(off)
-const CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
-{
-    const SEntry* it = first;
-    int len = int(last - first);
-    while (len > 0) {
-        int half = len / 2;
-        const SEntry* middle = it + half;
-        if (middle->type < *type) {
-            it = middle + 1;
-            len = len - half - 1;
-        } else
-            len = half;
-    }
-    return it;
-}
-#pragma auto_inline(on)
-
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CThingComponentMap;
 class CThing {
 public:
     unsigned char _pad00[0x20];
     unsigned long m_presentBits[9];                         // +0x20 presence bitset of the interface types
-    CInterfaceMap m_interfaces;                             // +0x44 sorted {type, component} vector map
+    CThingComponentMap m_interfaces;                             // +0x44 sorted {type, component} vector map
     template <class T> FABLE_FORCEINLINE bool GetInterface(T** out, long type) const
     {
         if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
-            long key = type;
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::SEntry* it = map->LowerBound(&key);
-            if (it == map->last || type < it->type)
-                it = map->last;
-            *out = (T*)it->component;
+            ETCInterfaceType key = (ETCInterfaceType)type;
+            const CThingComponentMap* map = &m_interfaces;
+            CThingComponentMap::const_iterator it = map->LowerBound(key);
+            if (it == map->end() || type < it->first)
+                it = map->end();
+            *out = (T*)it->second;
             return true;
         }
         return false;
@@ -82,31 +60,6 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { 
 };
 
 namespace std {
-struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
-template <class _Tp> struct _List_node : public _List_node_base { _Tp _M_data; };
-template <class _Tp> struct _Const_traits { typedef const _Tp& reference; typedef const _Tp* pointer; };
-struct _List_iterator_base {
-    _List_node_base* _M_node;
-    _List_iterator_base(_List_node_base* __x) : _M_node(__x) { }
-    void _M_incr() { _M_node = _M_node->_M_next; }
-};
-template <class _Tp, class _Traits> struct _List_iterator : public _List_iterator_base {
-    typedef typename _Traits::reference reference;
-    typedef typename _Traits::pointer pointer;
-    _List_iterator(_List_node_base* __x) : _List_iterator_base(__x) { }
-    reference operator*() const { return ((_List_node<_Tp>*)_M_node)->_M_data; }
-    pointer operator->() const { return &(operator*()); }
-    _List_iterator& operator++() { _M_incr(); return *this; }
-};
-inline bool operator==(const _List_iterator_base& __x, const _List_iterator_base& __y) { return __x._M_node == __y._M_node; }
-inline bool operator!=(const _List_iterator_base& __x, const _List_iterator_base& __y) { return __x._M_node != __y._M_node; }
-template <class _Tp> class list {
-public:
-    typedef _List_iterator<_Tp, _Const_traits<_Tp> > const_iterator;
-    _List_node_base* _M_node;                               // the header node
-    const_iterator begin() const { return const_iterator(_M_node->_M_next); }
-    const_iterator end() const { return const_iterator(_M_node); }
-};
 template <class _InputIter, class _Predicate>
 _InputIter __fastcall find_if(_InputIter __first, _InputIter __last, _Predicate __pred);   // 0x0094BA90
 }

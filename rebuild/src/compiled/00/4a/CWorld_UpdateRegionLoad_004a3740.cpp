@@ -236,6 +236,13 @@
 #include "engine/NProgressDisplay.h"
 #include "engine/NHeroInformationScreens_CManager.h"
 
+// The original CThing intelligent-pointer growth member has its own physical definition.
+namespace std {
+extern template void vector<CIntelligentPointer<CThing> >::_M_insert_overflow(
+    iterator, const value_type&, const __false_type&, size_type, bool);
+}
+
+
 namespace NGlobalConsole { extern bool GEnableRegionLockingSaveSystem; }                        // 0x01375741 ?GEnableRegionLockingSaveSystem@NGlobalConsole@@3_NA (Ego_r / FableWin / Ego_d publics; Codex p27 NAME_FIXES cross-reference); NF236: was g_bQuestFinishScreensEnabled
 static bool GAutoSaveQuestStartOnScreenFade;                     // 0x013B89D2 (Anniversary PDB S_LDATA32, CWorld.cpp file static)
 static long GExtraFramesToWaitBeforeProgressRender = 2;          // 0x01378880 (Anniversary PDB S_LDATA32 long; retail .data value 2)

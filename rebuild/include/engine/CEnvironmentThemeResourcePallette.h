@@ -6,6 +6,15 @@ namespace NEnvironmentInternal {
 class CEnvironmentThemeSetDay {
     CArray<CBlendedEnvironmentTheme> Themes;
 public:
+#ifdef FABLE_RETAIL_PALETTE_DAY_ASSIGNMENT
+    // FableWin 02A54C30 distinguishes the enclosing assignment from the vector member.
+    // The Ego_r and retail optimized instantiations inline this forwarding assignment.
+    FABLE_FORCEINLINE CEnvironmentThemeSetDay& operator=(const CEnvironmentThemeSetDay& other)
+    {
+        Themes = other.Themes;
+        return *this;
+    }
+#endif
     void Build(const CGameDefinitionManager&,const CEnvironmentDef&,const CEnvironmentLookupTexture&,const CEnvironmentThemeDaySetDef&);
     void GetBlendedTheme(CBlendedEnvironmentTheme&,float) const;
 };

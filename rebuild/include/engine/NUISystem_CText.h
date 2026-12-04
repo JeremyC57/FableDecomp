@@ -44,7 +44,11 @@ public:
 #ifdef FABLE_RETAIL_CTEXT_GETCHARWIDTHW
     // Retail opt-in (chunk Q21, row 0x00540320 CEditBox::KeyPressed): Ego_r.pdb ?GetCharWidthW@CText@NUISystem@@SII_W@Z (static
     // __fastcall, landed at 0x0054F4B0; needs /Zc:wchar_t for the _W spelling). Declaration only.
+#ifdef FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+    static unsigned int FABLE_FASTCALL GetCharWidthW(FableWordWrapWideChar c);                   // 0x0054F4B0
+#else
     static unsigned int FABLE_FASTCALL GetCharWidthW(wchar_t c);                   // 0x0054F4B0
+#endif
 #endif
 #ifdef FABLE_RETAIL_CTEXT_VSLOTS
 // agentFAM04 (2026-11-11): retail CComponent overrides of NUISystem::CText (vtable 0x01249CCC slots 94 / 95 / 111, Ego_r / FableWin

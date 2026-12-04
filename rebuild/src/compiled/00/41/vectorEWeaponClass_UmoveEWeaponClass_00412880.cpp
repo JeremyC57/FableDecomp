@@ -1,11 +1,8 @@
-struct EWeaponClass;
-
-struct AllocT {
-    EWeaponClass* construct_004122d0(EWeaponClass* p, char* local);
-};
-
-EWeaponClass* __fastcall vector_Umove(AllocT* self, int edx_unused, EWeaponClass* p)
-{
-    char local = 0;
-    return self->construct_004122d0(p, &local);
+// Leaf: ?resize@?$vector@DV?$allocator@D@std@@@std@@QAEXI@Z
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_STLP_VECTOR
+#include "stlport/fable_containers.h"
+namespace std {
+template<> void vector<char>::resize(unsigned int, const char&);
+template void vector<char>::resize(unsigned int);
 }

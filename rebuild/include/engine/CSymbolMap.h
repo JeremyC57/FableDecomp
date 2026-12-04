@@ -22,7 +22,12 @@ template<class V> class CCompareString { };
 #ifdef FABLE_RETAIL_CSYMBOLMAP_HP18_DECLS
 class CCharString;                                               // HP18 opt-in: FindSymbol's parameter type (declaration only)
 #endif
+// The 006FD040 and 00A2D710 destructor TUs omit their own vptr write before member teardown.
+#if defined(FABLE_RETAIL_STLP_NAMES_DTOR) && defined(_MSC_VER)
+class __declspec(novtable) CSymbolMap : public CBaseClassNonCopyable {
+#else
 class CSymbolMap : public CBaseClassNonCopyable {
+#endif
 public:
 #ifdef FABLE_RETAIL_SYMBOLMAP_ENUM_PASS29
 protected:
@@ -30,6 +35,11 @@ protected:
     bool ParseEnum(CStringParser& parser);
     // Ego_r 00B36950 / FableWin 03094E50; cdecl instance varargs, retail 009E4F80.
     void __cdecl Error(const CWideString&,long,const char*,...);
+public:
+#endif
+#ifdef FABLE_RETAIL_SYMBOLMAP_READ_BUFFER
+protected:
+    bool ParseBuffer(const char* buffer);
 public:
 #endif
     CSymbolMap();

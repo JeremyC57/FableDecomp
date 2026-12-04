@@ -74,9 +74,9 @@ private:
 
 void CTCLook::FrameUpdateHeadInterested()
 {
-    CTCTargetingBase* targeting;
+    const CTCTargetingBase* targeting;
     CThing* target = 0;
-    if (GetParentThing().GetTC(&targeting))
+    if (GetParentThing().PeekTC(&targeting))
         target = targeting->GetPNearestInterestingThing();
     if (target == 0 && !targeting->IsLookingAtCamera()) {
         CentreHead();
@@ -86,8 +86,8 @@ void CTCLook::FrameUpdateHeadInterested()
     if (targeting->IsLookingAtCamera()) {
         pos = GetWorld().GetGameCamera()->PeekCurrentPos();
     } else {
-        CTCLook* look;
-        if (target->GetTC(&look)) {
+        const CTCLook* look;
+        if (target->PeekTC(&look)) {
             pos = look->GetHeadPos();
         } else {
             NGraphicAppearance::CTCGraphicAppearance* appearance = target->GetTCGraphicAppearance();

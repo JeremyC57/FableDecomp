@@ -1,30 +1,32 @@
-// Behaviour test for 0x00670000 (NF33 2026-11-16): links the row; same class model as the row.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCCOOPSPIRIT_INTERFACE
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CTCCOOPSPIRIT_DEF
+#define FABLE_RETAIL_CCOOPSPIRITDEF_DEFINE_STAT_NAME
+#include "engine/CCoopSpiritDef.h"
+#undef FABLE_RETAIL_CTCCOOPSPIRIT_DEF
+#include "engine/CTCCoopSpirit.h"
 #include <stdio.h>
 #include <string.h>
-// Layout: Ego_r.pdb CTCCoopSpirit (NoMovementTimer +0x0C, Score +0x10, OffscreenCounter +0x14, MovementVector +0x18, Master +0x24,
-//   PCoopSpiritDef +0x28 (CDefPointer<const CCoopSpiritDef>, one pointer word in retail), PParticleEmitter +0x2C); CCoopSpiritDef
-//   MeleeTargetRange +0x38. No shared header for either class; modelled here (CTCBase words opaque).
-class CCoopSpiritDef { public:
-    unsigned char _pad00[0x38];
-    float MeleeTargetRange;                     // +0x38
-};
-class CTCCoopSpirit {
-    friend int main();
-public:
-    unsigned char _pad00[0x10];                 // CTCBase (+0x00..+0x0B), NoMovementTimer +0x0C
-    long Score;                                 // +0x10
-    unsigned char _pad14[0x28 - 0x14];          // OffscreenCounter, MovementVector, Master
-    const CCoopSpiritDef* PCoopSpiritDef;       // +0x28 CDefPointer<const CCoopSpiritDef>
-    float GetMeleeTargetRange() const;
-};
+
+union ComponentImage { double aligned; unsigned char bytes[sizeof(CTCCoopSpirit)]; };
+union DefinitionImage { double aligned; unsigned char bytes[sizeof(CCoopSpiritDef)]; };
 
 int main()
 {
-    int ok = 1;
-    CCoopSpiritDef d; d.MeleeTargetRange = 3.5f; CTCCoopSpirit s; memset(&s, 0, sizeof(s)); s.PCoopSpiritDef = &d;
-    ok &= s.GetMeleeTargetRange() == 3.5f;
-    d.MeleeTargetRange = -1.25f; ok &= s.GetMeleeTargetRange() == -1.25f;
-    if (!ok) { puts("FAIL"); return 1; }
-    puts("CTCPhysicsBase_00670000_TEST PASS");   // catalog PassPattern (the row is now CTCCoopSpirit::GetMeleeTargetRange)
+    ComponentImage image; DefinitionImage def;memset(&image,0xcd,sizeof(image));
+    const CTCCoopSpirit& c=*reinterpret_cast<const CTCCoopSpirit*>(&image);
+    CCoopSpiritDef* p=reinterpret_cast<CCoopSpiritDef*>(&def);
+    memcpy(image.bytes+40,&p,sizeof(p));
+    const float range[]={-2.5f,0,10.125f,2500.f};
+    for(unsigned i=0;i<4;++i) {memcpy(def.bytes+56,&range[i],4);if(c.GetMeleeTargetRange()!=range[i])return 1;}
+    puts("CTCPhysicsBase_00670000_TEST PASS");
     return 0;
 }

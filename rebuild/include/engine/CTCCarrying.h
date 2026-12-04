@@ -60,6 +60,11 @@ public:
     bool IsCarryingThing(long slot) const;
     CThing* GetCarriedThing(long slot) const;
 #endif
+#ifdef FABLE_RETAIL_CTCCARRYING_REMOVEALLPRIMARY
+    // Ego_r 006C6A50 and FableWin 022181E0. The result is the actual STLport vector reference.
+    void RemoveAllThingsInPrimarySlot(std::vector<CThing*>& removed, bool immediately);
+    bool IsCarriedThingInPrimarySlot(const CThing& thing) const;
+#endif
 #ifdef FABLE_RETAIL_CTCCARRYING_SLOTFREE
     // Opt-in (chunk 1010, row 0x00897FA0 CGameScriptInterface::MakeHeroCarryItemInHand): Ego_r.pdb / FableWin.pdb
     // ?IsCarrySlotFree@CTCCarrying@@QBE_NJ@Z, out of line in retail at 0x006A1230 (landed row; the slot map lookup, false when the slot

@@ -1,219 +1,78 @@
-// Behaviour test for 0x00927810 sort_heap: a heap sorted ascending by repeated pop_heap.
-#include <cstdio>
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_MINION_HEAP_ORIGINAL_ABI_PASS31
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_FORCEINLINE
+#define FABLE_RETAIL_AI_SPEECH_COPY_INLINE_PASS29
+#include "fable_compiler.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+class CThing;
+typedef CIntelligentPointer<const CThing> ConstThingPointer;
+typedef bool (FABLE_FASTCALL* ConstThingCompare)(ConstThingPointer, ConstThingPointer);
+namespace std { template<> void FABLE_FASTCALL sort_heap(ConstThingPointer*, ConstThingPointer*, ConstThingCompare); }
+#include <stdio.h>
+#include <stdlib.h>
 
-struct Item { int key; };
-
-static int g_live = 0;                       // live CIntelligentPointer copies (by-value arguments must be destroyed)
-class IPtr {                                 // CIntelligentPointer<const CThing> model
-public:
-    const Item* item;
-    IPtr() : item(0) { ++g_live; }
-    IPtr(const Item* p) : item(p) { ++g_live; }
-    IPtr(const IPtr& o) : item(o.item) { ++g_live; }
-    ~IPtr() { --g_live; }
-    IPtr& operator=(const IPtr& o) { item = o.item; return *this; }
-};
-typedef bool (*IPtrCompare)(IPtr, IPtr);
-static bool KeyLess(IPtr a, IPtr b) { return a.item->key < b.item->key; }
-
-struct random_access_iterator_tag { };
-
-template <class It, class Dist>
-It CopyBackward(It first, It last, It result, const random_access_iterator_tag&, Dist*)
-{
-    for (Dist n = last - first; n > 0; --n)
-        *--result = *--last;
-    return result;
+static unsigned cells[24], references[24], births, deaths;
+static int index_of(CBaseObject* item) {
+    if(!item) return -1;
+    unsigned* cell=reinterpret_cast<unsigned*>(item);
+    if(cell<cells || cell>=cells+24) abort();
+    return int(cell-cells);
 }
-
-template <class T> void Swap(T& a, T& b) { T tmp = a; a = b; b = tmp; }
-
-template <class It, class T, class Cmp>
-void UnguardedLinearInsert(It last, T val, Cmp comp)
-{
-    It next = last;
-    --next;
-    while (comp(val, *next)) {
-        *last = *next;
-        last = next;
-        --next;
+CBaseIntelligentPointer::CBaseIntelligentPointer() : PData(0) { ++births; }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { return reinterpret_cast<CBaseObject*>(PData); }
+void CBaseIntelligentPointer::SetPItem(CBaseObject* item) {
+    int from=index_of(GetPItem()), to=index_of(item);
+    if (from>=0 && references[from]--==0) abort();
+    if (to>=0) ++references[to];
+    PData=reinterpret_cast<CBaseObjectPointer*>(item);
+}
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { SetPItem(0); ++deaths; }
+static bool FABLE_FASTCALL ascending(ConstThingPointer a,ConstThingPointer b) {return cells[index_of(a.GetPItem())]<cells[index_of(b.GetPItem())];}
+static bool FABLE_FASTCALL descending(ConstThingPointer a,ConstThingPointer b) {return cells[index_of(a.GetPItem())]>cells[index_of(b.GetPItem())];}
+static int check(unsigned n,unsigned m,unsigned seed,bool desc) {
+    ConstThingPointer items[24];
+    unsigned reference[24], seen[24]={0};
+    for(unsigned i=0;i<n;++i) {
+        seed=1664525u*seed+1013904223u;
+        cells[i]=reference[i]=(seed>>16)%9;
+        items[i].SetPItem(reinterpret_cast<CBaseObject*>(cells+i));
     }
-    *last = val;
-}
-
-template <class It, class T, class Cmp>
-void LinearInsert(It first, It last, T val, Cmp comp)
-{
-    if (comp(val, *first)) {
-        CopyBackward(first, last, last + 1, random_access_iterator_tag(), (int*)0);
-        *first = val;
+    if(n>1) {
+        ConstThingCompare order=desc?&descending:&ascending;
+        std::__make_heap(items,items+n,order,static_cast<ConstThingPointer*>(0),static_cast<int*>(0));
+        unsigned previous=cells[index_of(items[0].GetPItem())];
+        std::__pop_heap(items,items+n-1,items+n-1,ConstThingPointer(items[n-1]),order,static_cast<int*>(0));
+        if(cells[index_of(items[n-1].GetPItem())]!=previous)return 4;
     }
-    else
-        UnguardedLinearInsert(last, val, comp);
-}
-
-template <class It, class Cmp>
-void InsertionSort(It first, It last, Cmp comp)
-{
-    if (first == last) return;
-    for (It i = first + 1; i != last; ++i)
-        LinearInsert(first, i, IPtr(*i), comp);
-}
-
-template <class It, class Dist, class T, class Cmp>
-void PushHeap(It first, Dist hole, Dist top, T val, Cmp comp)
-{
-    Dist parent = (hole - 1) / 2;
-    while (hole > top && comp(*(first + parent), val)) {
-        *(first + hole) = *(first + parent);
-        hole = parent;
-        parent = (hole - 1) / 2;
-    }
-    *(first + hole) = val;
-}
-
-template <class It, class Dist, class T, class Cmp>
-void AdjustHeap(It first, Dist hole, Dist len, T val, Cmp comp)
-{
-    Dist top = hole;
-    Dist second = 2 * hole + 2;
-    while (second < len) {
-        if (comp(*(first + second), *(first + (second - 1))))
-            second--;
-        *(first + hole) = *(first + second);
-        hole = second;
-        second = 2 * (second + 1);
-    }
-    if (second == len) {
-        *(first + hole) = *(first + (second - 1));
-        hole = second - 1;
-    }
-    PushHeap(first, hole, top, val, comp);
-}
-
-template <class It, class Cmp>
-void MakeHeap(It first, It last, Cmp comp)
-{
-    if (last - first < 2) return;
-    int len = last - first;
-    int parent = (len - 2) / 2;
-    for (;;) {
-        AdjustHeap(first, parent, len, IPtr(*(first + parent)), comp);
-        if (parent == 0) return;
-        parent--;
-    }
-}
-
-template <class It, class Cmp>
-void SortHeap(It first, It last, Cmp comp)
-{
-    while (last - first > 1) {
-        IPtr val(*(last - 1));
-        *(last - 1) = *first;
-        AdjustHeap(first, 0, int((last - 1) - first), val, comp);
-        --last;
-    }
-}
-
-template <class It, class Cmp>
-void PartialSort(It first, It middle, It last, Cmp comp)
-{
-    MakeHeap(first, middle, comp);
-    for (It i = middle; i < last; ++i)
-        if (comp(*i, *first)) {
-            IPtr val(*i);
-            *i = *first;
-            AdjustHeap(first, 0, int(middle - first), val, comp);
+    std::__partial_sort(items,items+m,items+n,static_cast<ConstThingPointer*>(0),desc?&descending:&ascending);
+    for(unsigned i=0;i<n;++i) {
+        for(unsigned j=i+1;j<n;++j) if(desc?reference[j]>reference[i]:reference[j]<reference[i]) {
+            unsigned tmp=reference[j];reference[j]=reference[i];reference[i]=tmp;
         }
-    SortHeap(first, middle, comp);
-}
-
-template <class T, class Cmp>
-const T& Median(const T& a, const T& b, const T& c, Cmp comp)
-{
-    if (comp(a, b)) {
-        if (comp(b, c)) return b;
-        else if (comp(a, c)) return c;
-        else return a;
+        int k=index_of(items[i].GetPItem());
+        if(k<0 || unsigned(k)>=n || ++seen[k]!=1 || references[k]!=1) return 1;
+        if(i<m && cells[k]!=reference[i]) return 2;
     }
-    else if (comp(a, c)) return a;
-    else if (comp(b, c)) return c;
-    else return b;
+    return 0;
 }
-
-template <class It, class T, class Cmp>
-It UnguardedPartition(It first, It last, T pivot, Cmp comp)
-{
-    for (;;) {
-        while (comp(*first, pivot)) ++first;
-        --last;
-        while (comp(pivot, *last)) --last;
-        if (!(first < last)) return first;
-        Swap(*first, *last);
-        ++first;
-    }
-}
-
-template <class It, class Cmp>
-void IntrosortLoop(It first, It last, int depth_limit, Cmp comp)
-{
-    It cut;
-    while (last - first > 16) {
-        if (depth_limit == 0) {
-            PartialSort(first, last, last, comp);
-            return;
+int main() {
+    unsigned cases=0;
+    for(unsigned s=0;s<6;++s) for(unsigned n=0;n<=18;++n)
+        for(unsigned m=0;m<=n;++m) for(int desc=0;desc<2;++desc) {
+            int result=check(n,m,s,desc!=0);
+            if(result || births!=deaths) return result?result:3;
+            ++cases;
         }
-        --depth_limit;
-        cut = UnguardedPartition(first, last, IPtr(Median(*first, *(first + (last - first) / 2), *(last - 1), comp)), comp);
-        IntrosortLoop(cut, last, depth_limit, comp);
-        last = cut;
-    }
-}
-
-static Item g_items[64];
-static void FillItems(int n, int seed)
-{
-    unsigned int s = (unsigned int)seed;
-    for (int i = 0; i < n; ++i) {
-        s = s * 1103515245u + 12345u;
-        g_items[i].key = (int)((s >> 16) % 100u);
-    }
-}
-static bool SortedByKey(IPtr* p, int n)
-{
-    for (int i = 1; i < n; ++i)
-        if (p[i].item->key < p[i - 1].item->key) return false;
-    return true;
-}
-static bool IsHeap(IPtr* p, int n)
-{
-    for (int i = 1; i < n; ++i)
-        if (p[(i - 1) / 2].item->key < p[i].item->key) return false;
-    return true;
-}
-static int KeySum(IPtr* p, int n)
-{
-    int s = 0;
-    for (int i = 0; i < n; ++i) s += p[i].item->key;
-    return s;
-}
-
-int main()
-{
-    int ok = 1;
-    {
-    for (int n = 0; n <= 20; ++n) {
-        FillItems(n, n + 11);
-        IPtr arr[20];
-        for (int i = 0; i < n; ++i) arr[i] = IPtr(&g_items[i]);
-        int sum = KeySum(arr, n);
-        MakeHeap(arr, arr + n, (IPtrCompare)KeyLess);
-        SortHeap(arr, arr + n, (IPtrCompare)KeyLess);
-        if (!SortedByKey(arr, n) || KeySum(arr, n) != sum) ok = 0;
-    }
-    }
-    if (g_live != 0) ok = 0;
-    if (!ok) { std::printf("00927810_TEST FAIL\n"); return 1; }
-    std::printf("00927810_TEST PASS\n");
+    printf("00927810_TEST PASS %u cases\n",cases);
     return 0;
 }

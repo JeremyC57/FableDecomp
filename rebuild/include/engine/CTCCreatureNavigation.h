@@ -1,6 +1,10 @@
 #ifndef FABLE_ENGINE_CTCCREATURENAVIGATION_H
 #define FABLE_ENGINE_CTCCREATURENAVIGATION_H
 #include "engine/CTCBase.h"
+#ifdef FABLE_RETAIL_GROUP_ACTION_NAVIGATION
+#include "engine/CIntelligentPointer.h"
+class CThing;
+#endif
 #ifdef FABLE_RETAIL_CTCCREATURENAVIGATION_NAVIGABLE
 #include "engine/ETCInterfaceType.h"
 #endif
@@ -33,6 +37,11 @@ class CNavigationInput;
 #include "engine/campfire_types.h"
 #endif
 class CTCCreatureNavigation : public CTCBase {
+#ifdef FABLE_RETAIL_GROUP_ACTION_NAVIGATION
+public:
+    void SetPThingToNotAvoid(const CThing*);
+    void SetProximityForDirectApproach(float proximity) { ProximityForDirectApproach = proximity; }
+#endif
 #ifdef FABLE_RETAIL_AI_CREATURE_UPDATE_PASS29
 public:
     class CCreatureNavOutput {
@@ -63,7 +72,12 @@ private:
     unsigned char   NavigationTarget[0x18];                  // +0x1c CNavigationInput
 #endif
     float           Speed;                                   // +0x34
-    unsigned char   PThingToNotAvoid[0x8];                   // +0x38 CIntelligentPointer<CThing_const_>
+#ifdef FABLE_RETAIL_GROUP_ACTION_NAVIGATION
+    CIntelligentPointer<const CThing> PThingToNotAvoid;
+#else
+    unsigned char   PThingToNotAvoid[0x8];
+#endif
+                   // +0x38 CIntelligentPointer<CThing_const_>
 #ifdef FABLE_RETAIL_CTCCREATURENAVIGATION_FRAMEUPDATE
     std::vector<const CSteeringAgent*> Agents;               // +0x40
 #else

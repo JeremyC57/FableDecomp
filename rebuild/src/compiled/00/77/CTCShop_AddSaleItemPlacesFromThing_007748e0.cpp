@@ -24,6 +24,11 @@
 //   call 0x00777F80), as retail. The lookup keys, the CCharString and the dead `thing` argument share one frame word; the
 //   same-TU bodies of reserve and assign keep the string's address from escaping (no dead constructor stores).
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+class CTCBase;
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> > CThingComponentMap;
+
 #include <string.h>
 
 extern "C" void* __cdecl malloc(unsigned int size);                                   // 0x00BFEA0E
@@ -34,11 +39,6 @@ extern "C" __declspec(noreturn) void __cdecl abort();                           
 
 namespace std {
 
-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
-
-struct input_iterator_tag { input_iterator_tag() { } };
-struct forward_iterator_tag : public input_iterator_tag { forward_iterator_tag() { } };
-
 template <class _CharT> struct char_traits;
 template <> struct char_traits<char> {
 public:
@@ -47,27 +47,6 @@ public:
     static unsigned int length(const char* __s) { return strlen(__s); }
 };
 
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    allocator(const allocator&) { }
-    _Tp* allocate(unsigned int __n, const void* = 0) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-};
-
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
-};
-
-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
-{
-    return (__last == __first) ? __result
-        : ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first))) +
-          ((const char*)__last - (const char*)__first);
-}
 inline char* uninitialized_copy(const char* __first, const char* __last, char* __result)
 {
     return (char*)__copy_trivial(__first, __last, __result);
@@ -222,44 +201,19 @@ public:
                         float scale) const;                     // 0x004C08C0
 };
 }
-struct CInterfaceMap {                                  // CVectorMap<ETCInterfaceType, CTCBase*>
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    const SEntry* LowerBound(const long* type) const;   // 0x004365B0
-};
-#pragma auto_inline(off)
-// Same-TU stand-in for CVectorMap::LowerBound const 0x004365B0 (STLport lower_bound over the 8-byte entries; the landed
-// 0x00848730 idiom): VC7.1 then knows the key's address does not escape and homes it in the dead argument slot like retail.
-const CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) const
-{
-    const SEntry* it = first;
-    int len = int(last - first);
-    while (len > 0) {
-        int half = len / 2;
-        const SEntry* middle = it + half;
-        if (middle->type < *type) {
-            it = middle + 1;
-            len = len - half - 1;
-        } else
-            len = half;
-    }
-    return it;
-}
-#pragma auto_inline(on)
 class CThing { public:
     unsigned char _pad00[0x20];
     unsigned long m_presentBits[9];                     // +0x20 interface-present bitset (bitset<274>)
-    CInterfaceMap m_interfaces;                         // +0x44 Components
-    unsigned char _pad4c[0x91 - 0x4c];
+    CThingComponentMap m_interfaces;                         // +0x44 Components
+    unsigned char _pad54[0x91 - 0x54];
     unsigned char Dead : 1;                             // +0x91 bit 0
     FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
     FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType) const
     {
-        long type = interfaceType;
-        const CInterfaceMap* map = &m_interfaces;
-        const CInterfaceMap::SEntry* it = map->LowerBound(&type);
-        return (it == map->last || interfaceType < it->type ? map->last : it)->component;
+        ETCInterfaceType type=(ETCInterfaceType)interfaceType;
+        const CThingComponentMap* map = &m_interfaces;
+        CThingComponentMap::const_iterator it=map->LowerBound(type);
+        return (it == map->end() || interfaceType < it->first ? map->end() : it)->second;
     }
 };
 class CBaseObject;

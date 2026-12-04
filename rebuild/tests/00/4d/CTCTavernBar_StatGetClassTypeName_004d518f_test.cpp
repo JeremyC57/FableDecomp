@@ -1,34 +1,33 @@
-#include <cstdio>
+// Standalone original-object ABI test. Unexercised game virtuals are fatal
+// tripwires. Only the indicated production member is defined by the row.
+#include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
+static int bad, calls;
+#define CHECK(v) do { if (!(v)) { ++bad; printf("failure line %d\n",__LINE__); } } while(0)
+struct Text { const char* text; };
+struct Object { unsigned long words[16]; };
+static Object owner;
+extern "C" void __cdecl Unexpected() { abort(); }
+#pragma comment(linker,"/alternatename:@StaticName@4=?StatGetClassTypeName@CTCTavernBar@@SI?AVCCharString@@XZ")
+extern "C" Text* __fastcall StaticName(Text*);
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeText@16")
 
-class CCharString
-{
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();
-};
-
-static const char* g_seenText = 0;
-static long g_seenLength = 0;
-static int g_ctorCount = 0;
-CCharString::CCharString(const char* text, long length) { PStringData = this; g_seenText = text; g_seenLength = length; ++g_ctorCount; }
-CCharString::~CCharString() {}
-
-class CTCTavernBar
-{
-public:
-    static CCharString __fastcall StatGetClassTypeName();
-};
-
+extern "C" void* __fastcall NewBar(Object* bar,void*,Object* parent) {
+    CHECK(parent==&owner);++calls;bar->words[0]=0xfedcu;return bar;
+}
+extern "C" Text* __fastcall MakeText(Text* out,void*,const char* text,long count) {
+    CHECK(count==-1); CHECK(strcmp(text,"CTCTavernBar")==0); ++calls; out->text=text; return out;
+}
+extern "C" Object* __fastcall InitBase(Object* self,void*,Object* parent) {
+    CHECK(parent==&owner); ++calls; self->words[0]=0;self->words[1]=(unsigned long)parent;self->words[2]=0;return self;
+}
+extern "C" void* __fastcall InitPointer(unsigned long* ptr,void*) {
+    ++calls;ptr[0]=0;ptr[1]=0;return ptr;
+}
 int main()
 {
-    {
-        CCharString name = CTCTavernBar::StatGetClassTypeName();
-        if (g_ctorCount != 1 || name.PStringData != &name) { std::printf("BAD_IDENTITY\n"); return 1; }
-        if (g_seenLength != -1) { std::printf("BAD_LEN\n"); return 1; }
-        if (g_seenText == 0 || strcmp(g_seenText, "CTCTavernBar") != 0) { std::printf("BAD_TEXT\n"); return 1; }
-    }
-    std::printf("GETACTIONNAME_004d518f_OK\n");
+    Text s; s.text=0; CHECK(StaticName(&s)==&s); CHECK(s.text && !strcmp(s.text,"CTCTavernBar") && calls==1);
+    if(bad) return 1; puts("GETACTIONNAME_004d518f_OK; 004d518f_TEST PASS original production interface and boundary state");
     return 0;
 }

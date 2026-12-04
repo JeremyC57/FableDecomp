@@ -1,36 +1,52 @@
-// Behaviour test for 0x004676BB std::vector<bool>::erase(first, last)
-// vector<bool> is a one-byte-per-element STLport vector in retail; the body only moves bytes, so the test drives it through
-// distinct byte patterns on an unsigned char view of the same storage.
-#include <cstdio>
-#include <cstring>
-struct ByteVector {
-    unsigned char* _M_start;
-    unsigned char* _M_finish;
-    unsigned char* _M_end_of_storage;
-};
-static void* CopyTrivial(const void* first, const void* last, void* result)
-{
-    return (last == first) ? result
-        : ((char*)std::memmove(result, first, (const char*)last - (const char*)first)) + ((const char*)last - (const char*)first);
-}
-static unsigned char* Erase(ByteVector* v, unsigned char* first, unsigned char* last)
-{
-    unsigned char* i = (unsigned char*)CopyTrivial(last, v->_M_finish, first);
-    v->_M_finish = i;
-    return first;
-}
-int main()
-{
-    unsigned char buf[8] = { 1, 2, 3, 4, 5, 6, 7, 8 };
-    ByteVector v = { buf, buf + 8, buf + 8 };
-    unsigned char* r = Erase(&v, buf + 2, buf + 5);       // drop 3,4,5
-    if (r != buf + 2 || v._M_finish != buf + 5 || buf[0] != 1 || buf[1] != 2 || buf[2] != 6 || buf[3] != 7 || buf[4] != 8) {
-        std::printf("004676bb_TEST FAIL\n"); return 1;
+// Behaviour test for the retail byte-vector range erase at 0x004676BB.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#include "stlport/fable_containers.h"
+#include <stdio.h>
+#include <stdlib.h>
+
+class EraseFixture : public std::vector<bool> {
+public:
+    void initialise(unsigned int count, unsigned int capacity, unsigned int pattern) {
+        _M_start = static_cast<bool*>(malloc(capacity * sizeof(bool)));
+        _M_finish = _M_start + count;
+        _M_end_of_storage._M_data = _M_start + capacity;
+        for (unsigned int index = 0; index < capacity; ++index)
+            _M_start[index] = ((index * 17 + pattern * 7) % 5) < 2;
     }
-    r = Erase(&v, buf + 3, buf + 5);                      // erase to the end: nothing to move
-    if (r != buf + 3 || v._M_finish != buf + 3) { std::printf("004676bb_TEST FAIL\n"); return 1; }
-    r = Erase(&v, buf + 3, buf + 3);                      // empty range at the end
-    if (r != buf + 3 || v._M_finish != buf + 3) { std::printf("004676bb_TEST FAIL\n"); return 1; }
-    std::printf("004676bb_TEST PASS\n");
+
+    const bool* storage_end() const { return _M_end_of_storage._M_data; }
+};
+
+int main() {
+    unsigned int checked = 0;
+    EraseFixture empty;
+    if (empty.erase(empty.begin(), empty.end()) != empty.begin() || empty.end() != empty.begin()) return 1;
+    ++checked;
+    for (unsigned int count = 0; count <= 12; ++count) {
+        for (unsigned int first = 0; first <= count; ++first) {
+            for (unsigned int last = first; last <= count; ++last) {
+                for (unsigned int pattern = 0; pattern < 5; ++pattern) {
+                    const unsigned int capacity = count + 1 + pattern;
+                    EraseFixture values;
+                    values.initialise(count, capacity, pattern);
+                    bool original[17];
+                    bool* const data = values.begin();
+                    for (unsigned int index = 0; index < capacity; ++index) original[index] = data[index];
+                    bool* result = values.erase(data + first, data + last);
+                    const unsigned int remaining = count - (last - first);
+                    if (result != data + first || values.begin() != data || values.end() != data + remaining || values.storage_end() != data + capacity) return 2;
+                    for (unsigned int index = 0; index < remaining; ++index) {
+                        if (data[index] != original[index < first ? index : index + last - first]) return 3;
+                    }
+                    for (unsigned int index = count; index < capacity; ++index) {
+                        if (data[index] != original[index]) return 4;
+                    }
+                    ++checked;
+                }
+            }
+        }
+    }
+    printf("004676bb_TEST PASS %u cases\n", checked);
     return 0;
 }

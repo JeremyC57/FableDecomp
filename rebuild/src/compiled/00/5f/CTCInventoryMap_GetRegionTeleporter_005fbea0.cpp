@@ -43,8 +43,8 @@ CThing* CTCInventoryMap::GetRegionTeleporter(const CRegion& region) const
         CThing* teleporter = 0;
         if (PeekWorld().PeekThingSearchTools().GetPFirstThing(
                 GFFilter_Bind2(CThingFilter_HasTC(TCI_TELEPORTER), CThingFilter_InMap(world_map, region.GetMaps()[i])), &teleporter)) {
-            CTCTeleporter* tc_teleporter;
-            teleporter->GetTC(&tc_teleporter);
+            const CTCTeleporter* tc_teleporter;
+            teleporter->PeekTC(&tc_teleporter);
             if (tc_teleporter && tc_teleporter->IsActive())
                 return teleporter;
         }

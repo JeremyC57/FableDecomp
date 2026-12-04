@@ -1,260 +1,123 @@
-// Standalone behavioral test for CGameScriptInterface::GiveHeroItem (retail 0x00898bb0).
-// Defines its own copy of the function plus recording stubs for every extern, then
-// exercises each control-flow path. Prints exactly one pass line on success.
-//
-// Build (VC7.1):  cl /nologo /O2 /Oy /W3 test_00898bb0.cpp
-#include "fable_compiler.h"
-#include <cstdio>
-#if !defined(_MSC_VER)
-#  define __fastcall
-#  define __forceinline inline
-#endif
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_PLAYER
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CThingObject.h"
+#include "engine/ThingAlive.h"
+#include "engine/CPlayerManager.h"
+#include "engine/CPlayer.h"
+#include "engine/CTCHeroReceiveItems.h"
+#include "engine/CScriptThing.h"
+#include "engine/CGameScriptInterface.h"
 
-// ---- struct layout (mirrors the reconstruction) ----------------------------
-struct HeroItemQuery;
 
-struct HeroItemQueryVtbl {
-    unsigned char pad_00[0x2c];
-    void* (__fastcall* GetItemDef)(HeroItemQuery*);           // +0x2c
-    unsigned char pad_30[0x12c - 0x2c - 4];
-    unsigned char (__fastcall* ShouldGive)(HeroItemQuery*);   // +0x12c
-};
-struct HeroItemQuery {
-    HeroItemQueryVtbl* vtbl;   // +0x0
-};
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-struct HeroThing {
-    unsigned char pad_00[0x38];
-    unsigned long flags38;       // +0x38
-    unsigned char pad_3c[0x44 - 0x38 - 4];
-    void*         mapRoot;       // +0x44
-    unsigned char pad_48[0x91 - 0x44 - 4];
-    unsigned char flags91;       // +0x91
-};
+static unsigned long interface_data[(sizeof(CGameScriptInterface) + 3) / 4];
+static unsigned long player_manager_data[(sizeof(CPlayerManager) + 3) / 4];
+static unsigned long player_data[(sizeof(CPlayer) + 3) / 4];
+static unsigned long hero_data[(sizeof(CThingPlayerCreature) + 3) / 4];
+static unsigned long script_data[(sizeof(CScriptThing) + 3) / 4];
+static unsigned long item_data[(sizeof(CThingObject) + 3) / 4];
+static unsigned long receive_data[(sizeof(CTCHeroReceiveItems) + 3) / 4];
+static unsigned long script_vtable[79];
+static unsigned long entry[2];
+static bool item_alive, hero_present;
+static unsigned checked_alive, requested_player, requested_creature, read_item, gave_item;
 
-struct MapNode {
-    long  key;       // +0x0
-    void* value;     // +0x4
-};
+static void require(bool ok) { if (!ok) abort(); }
 
-struct HeroMap {
-    void*    pad_00;                               // +0x0
-    void*    endNode;                              // +0x4
-    MapNode* lower_bound(const long* key);         // __fastcall
-    FABLE_FORCEINLINE void* Find(long kind)            // the inlined map find: end when the key is absent
+template<typename T>
+static void store(void* data, unsigned int offset, T value)
+{
+    memcpy(static_cast<char*>(data) + offset, &value, sizeof(value));
+}
+
+// Fidelity: scaffolding, not retail. The fixture populates only the two invoked script vtable slots.
+struct ScriptThingFixture {
+    bool IsAlive() const
     {
-        long key = kind;
-        MapNode* found = lower_bound(&key);
-        if (found == (MapNode*)endNode || found->key > kind)
-            found = (MapNode*)endNode;
-        return found->value;
+        require(this == reinterpret_cast<const ScriptThingFixture*>(script_data));
+        ++checked_alive;
+        return item_alive;
+    }
+    CThing* GetPThing() const
+    {
+        require(this == reinterpret_cast<const ScriptThingFixture*>(script_data));
+        ++read_item;
+        return reinterpret_cast<CThingObject*>(item_data);
     }
 };
 
-FABLE_FORCEINLINE void* GetTCIfPresent(HeroThing* thing, long kind)
+CPlayer& CPlayerManager::GetMainPlayer()
 {
-    void* tc;                                      // deliberately unset when the component is absent (retail reads a dead slot)
-    if (thing->flags38 & 0x0800)
-        tc = ((HeroMap*)((unsigned char*)thing + 0x44))->Find(kind);
-    return tc;
+    require(this == reinterpret_cast<CPlayerManager*>(player_manager_data));
+    ++requested_player;
+    return *reinterpret_cast<CPlayer*>(player_data);
 }
 
-struct GiveTarget {
-    void Give(void* itemDef, int zero);            // __fastcall
-};
-
-
-// ---- recording state -------------------------------------------------------
-static int   g_shouldGive_ret   = 1;
-static void* g_getItemDef_ret    = 0;
-static int   g_getItemDef_calls  = 0;
-
-static void* g_helperA_arg = 0;
-static void* g_helperA_ret = 0;
-static void* g_helperB_arg = 0;
-static HeroThing* g_helperB_ret = 0;
-
-static const long* g_lb_keyPtr = 0;
-static long        g_lb_keyVal = 0;
-static void*       g_lb_this   = 0;
-static MapNode*    g_lb_ret    = 0;
-
-static void* g_give_this    = 0;
-static void* g_give_itemDef = 0;
-static int   g_give_zero    = -1;
-static int   g_give_calls   = 0;
-
-// ---- extern stubs ----------------------------------------------------------
-void* __fastcall GiveHeroItem_HelperA(void* thisA) {
-    g_helperA_arg = thisA;
-    return g_helperA_ret;
-}
-HeroThing* __fastcall GiveHeroItem_HelperB(void* thisB) {
-    g_helperB_arg = thisB;
-    return g_helperB_ret;
-}
-MapNode* HeroMap::lower_bound(const long* key) {
-    g_lb_this   = this;
-    g_lb_keyPtr = key;
-    g_lb_keyVal = *key;              // capture the 0xcb the caller wrote
-    return g_lb_ret;
-}
-void GiveTarget::Give(void* itemDef, int zero) {
-    g_give_this    = this;
-    g_give_itemDef = itemDef;
-    g_give_zero    = zero;
-    ++g_give_calls;
-}
-
-static unsigned char __fastcall stub_ShouldGive(HeroItemQuery*) {
-    return (unsigned char)g_shouldGive_ret;
-}
-static void* __fastcall stub_GetItemDef(HeroItemQuery*) {
-    ++g_getItemDef_calls;
-    return g_getItemDef_ret;
-}
-
-// ---- the reconstructed function (verbatim copy) ----------------------------
-void __fastcall CGameScriptInterface_GiveHeroItem(void* thisPtr, unsigned long /*edx*/,
-                                                  HeroItemQuery* query)
+CThingPlayerCreature* CPlayer::GetPControlledCreature() const
 {
-    // push esi ; push edi ; mov edi,[esp+0xc] ; mov eax,[edi] ; mov esi,ecx ; mov ecx,edi
-    // call [eax+0x12c] ; test al,al ; je ret
-    if (!query->vtbl->ShouldGive(query))
-        return;
-
-    // mov ecx,[esi+0x14] ; call HelperA ; mov ecx,eax ; call HelperB
-    void* a = GiveHeroItem_HelperA(*(void**)((unsigned char*)thisPtr + 0x14));
-    HeroThing* h = GiveHeroItem_HelperB(a);
-
-    // test eax,eax ; je ret
-    if (h == 0)
-        return;
-
-    // test byte [eax+0x91],1 ; jne ret
-    if (h->flags91 & 0x1)
-        return;
-
-    void* target = GetTCIfPresent(h, 0xcb);   // left unset when the component is absent
-
-    // mov edx,[edi] ; mov ecx,edi ; call [edx+0x2c]
-    void* itemDef = query->vtbl->GetItemDef(query);
-
-    // push 0 ; push eax ; mov ecx,esi ; call sink ; ret 4
-    ((GiveTarget*)target)->Give(itemDef, 0);
+    require(this == reinterpret_cast<const CPlayer*>(player_data));
+    ++requested_creature;
+    return hero_present ? reinterpret_cast<CThingPlayerCreature*>(hero_data) : 0;
 }
 
-
-// ---- harness ---------------------------------------------------------------
-static void reset() {
-    g_getItemDef_calls = 0; g_getItemDef_ret = 0;
-    g_helperA_arg = g_helperA_ret = 0; g_helperB_arg = 0; g_helperB_ret = 0;
-    g_lb_keyPtr = 0; g_lb_keyVal = 0; g_lb_this = 0; g_lb_ret = 0;
-    g_give_this = 0; g_give_itemDef = 0; g_give_zero = -1; g_give_calls = 0;
+void CTCHeroReceiveItems::GiveItem(CThingObject& item, bool notify)
+{
+    require(this == reinterpret_cast<CTCHeroReceiveItems*>(receive_data));
+    require(&item == reinterpret_cast<CThingObject*>(item_data));
+    require(!notify);
+    ++gave_item;
 }
 
-int main() {
-    int fails = 0;
+int main()
+{
+    typedef bool (ScriptThingFixture::*AliveMethod)() const;
+    typedef CThing* (ScriptThingFixture::*ThingMethod)() const;
+    AliveMethod alive_slot = &ScriptThingFixture::IsAlive;
+    ThingMethod thing_slot = &ScriptThingFixture::GetPThing;
+    memcpy(&script_vtable[75], &alive_slot, sizeof(alive_slot));
+    memcpy(&script_vtable[11], &thing_slot, sizeof(thing_slot));
+    store(script_data, 0, script_vtable);
+    store(interface_data, 0x14, player_manager_data);
+    entry[0] = CTCHeroReceiveItems::StatGetInterfaceType();
+    entry[1] = reinterpret_cast<unsigned long>(receive_data);
+    store(hero_data, 0x38, 1u << (entry[0] & 31u));
+    store(hero_data, 0x44, entry);
+    store(hero_data, 0x48, entry + 2);
+    store(hero_data, 0x4c, entry + 2);
 
-    static HeroItemQueryVtbl vtbl;
-    for (int i = 0; i < (int)sizeof(vtbl); ++i) ((unsigned char*)&vtbl)[i] = 0;
-    vtbl.ShouldGive = stub_ShouldGive;
-    vtbl.GetItemDef = stub_GetItemDef;
-
-    HeroItemQuery query; query.vtbl = &vtbl;
-
-    unsigned char thisObj[0x20];
-    for (int i = 0; i < 0x20; ++i) thisObj[i] = 0;
-    void* thisPlus14 = (void*)0xDEADBEEF;
-    *(void**)(thisObj + 0x14) = thisPlus14;
-
-    // Case 1: ShouldGive returns 0 -> early return, no Give
-    reset();
-    g_shouldGive_ret = 0;
-    CGameScriptInterface_GiveHeroItem(thisObj, 0, &query);
-    if (g_give_calls != 0)            { printf("C1 give called\n");        ++fails; }
-    if (g_getItemDef_calls != 0)      { printf("C1 getItemDef called\n");  ++fails; }
-
-    // Case 2: HelperB returns null -> early return
-    reset();
-    g_shouldGive_ret = 1;
-    g_helperA_ret = (void*)0x1111;
-    g_helperB_ret = 0;
-    CGameScriptInterface_GiveHeroItem(thisObj, 0, &query);
-    if (g_helperA_arg != thisPlus14)  { printf("C2 helperA arg wrong\n");  ++fails; }
-    if (g_helperB_arg != (void*)0x1111){ printf("C2 helperB arg wrong\n"); ++fails; }
-    if (g_give_calls != 0)            { printf("C2 give called\n");        ++fails; }
-
-    // Case 3: flags91 bit0 set -> early return
-    reset();
-    HeroThing ht3;
-    for (int i = 0; i < (int)sizeof(ht3); ++i) ((unsigned char*)&ht3)[i] = 0;
-    ht3.flags91 = 0x1;
-    g_helperA_ret = (void*)0x2222;
-    g_helperB_ret = &ht3;
-    CGameScriptInterface_GiveHeroItem(thisObj, 0, &query);
-    if (g_give_calls != 0)            { printf("C3 give called\n");        ++fails; }
-
-    // Case 4 (no component 0xcb): the retail target is left unset (it reads a dead
-    // stack slot), so that path is not exercised.
-
-    // Case 5: map path, found valid, key == 0xcb -> target == found->value
-    reset();
-    HeroThing ht5;
-    for (int i = 0; i < (int)sizeof(ht5); ++i) ((unsigned char*)&ht5)[i] = 0;
-    ht5.flags38 = 0x0800;
-    ht5.flags91 = 0x0;
-    void* endNodeSentinel = (void*)0x9999;
-    ((HeroMap*)((unsigned char*)&ht5 + 0x44))->endNode = endNodeSentinel;
-    MapNode found5; found5.key = 0xcb; found5.value = (void*)0x5555;
-    g_lb_ret = &found5;
-    g_helperA_ret = (void*)0x4444;
-    g_helperB_ret = &ht5;
-    g_getItemDef_ret = (void*)0xBEEF;
-    CGameScriptInterface_GiveHeroItem(thisObj, 0, &query);
-    if (g_lb_keyVal != 0xcb)          { printf("C5 key not 0xcb\n");         ++fails; }
-    if (g_lb_this != (void*)((unsigned char*)&ht5 + 0x44)) { printf("C5 lb this wrong\n"); ++fails; }
-    if (g_give_calls != 1)            { printf("C5 give not called once\n"); ++fails; }
-    if (g_give_this != (void*)0x5555) { printf("C5 target != found value\n");++fails; }
-    if (g_give_itemDef != (void*)0xBEEF){ printf("C5 itemDef wrong\n");      ++fails; }
-
-    // Case 6: map path, found->key > 0xcb -> fall back to end node value
-    reset();
-    HeroThing ht6;
-    for (int i = 0; i < (int)sizeof(ht6); ++i) ((unsigned char*)&ht6)[i] = 0;
-    ht6.flags38 = 0x0800;
-    ht6.flags91 = 0x0;
-    MapNode endNode6; endNode6.key = 0x0; endNode6.value = (void*)0x7777;
-    ((HeroMap*)((unsigned char*)&ht6 + 0x44))->endNode = &endNode6;
-    MapNode found6; found6.key = 0x100; found6.value = (void*)0x6666;
-    g_lb_ret = &found6;
-    g_helperA_ret = (void*)0x4445;
-    g_helperB_ret = &ht6;
-    g_getItemDef_ret = (void*)0xCAFE;
-    CGameScriptInterface_GiveHeroItem(thisObj, 0, &query);
-    if (g_give_calls != 1)            { printf("C6 give not called once\n"); ++fails; }
-    if (g_give_this != (void*)0x7777) { printf("C6 target != endnode value\n");++fails; }
-
-    // Case 7: map path, found == end -> use end node value
-    reset();
-    HeroThing ht7;
-    for (int i = 0; i < (int)sizeof(ht7); ++i) ((unsigned char*)&ht7)[i] = 0;
-    ht7.flags38 = 0x0800;
-    ht7.flags91 = 0x0;
-    MapNode endNode7; endNode7.key = 0x0; endNode7.value = (void*)0x8888;
-    ((HeroMap*)((unsigned char*)&ht7 + 0x44))->endNode = &endNode7;
-    g_lb_ret = &endNode7;
-    g_helperA_ret = (void*)0x4446;
-    g_helperB_ret = &ht7;
-    g_getItemDef_ret = (void*)0xF00D;
-    CGameScriptInterface_GiveHeroItem(thisObj, 0, &query);
-    if (g_give_calls != 1)            { printf("C7 give not called once\n"); ++fails; }
-    if (g_give_this != (void*)0x8888) { printf("C7 target != endnode value\n");++fails; }
-
-    if (fails == 0) {
-        printf("FSE2_00898bb0_TEST PASS\n");
-        return 0;
+    for (unsigned seed = 0; seed < 64; ++seed) {
+        for (unsigned flags = 0; flags < 8; ++flags) {
+            item_alive = (flags & 1) != 0;
+            hero_present = (flags & 2) != 0;
+            const bool dead = (flags & 4) != 0;
+            store(hero_data, 0x91, static_cast<unsigned char>(dead));
+            checked_alive = requested_player = requested_creature = read_item = gave_item = 0;
+            const CGameScriptInterface* api = reinterpret_cast<const CGameScriptInterface*>(interface_data);
+            api->CGameScriptInterface::GiveHeroItem(*reinterpret_cast<const CScriptThing*>(script_data));
+            const bool give = item_alive && hero_present && !dead;
+            require(checked_alive == 1 && requested_player == static_cast<unsigned>(item_alive));
+            require(requested_creature == requested_player && read_item == static_cast<unsigned>(give));
+            require(gave_item == read_item);
+        }
     }
-    printf("FAILED: %d checks\n", fails);
-    return 1;
+    puts("FSE2_00898bb0_TEST PASS 512 native scripted hero delivery cases");
+    return 0;
 }

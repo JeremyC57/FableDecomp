@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // Behaviour test for 0x00498490 CProgressDisplay::DrawRetailDisplay: the same algorithm over a recording renderer (every
 // Draw2D* call is logged with its box / position, colour and texture or graphic), with the screen conversions modelled as
 // GFAXToVX(x) = 2x, GFAYToVY(y) = y / 2 and pixel rounding as floor(v + 0.5). Five frames are checked against values worked out

@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // NUISystem::CText::ForceWidth(float width) -- rebuilds the text value from its own characters, keeping only the leading run whose accumulated glyph widths stay within the given width, and sets it back through the virtual setter
 // Leaf: ?ForceWidth@CText@NUISystem@@UAEXM@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0054FB10, 173 bytes (+3 int3). `ret 4`.
@@ -21,10 +23,10 @@ public:
 public:
     long GetLength() const;   // 0x0099B220
 };
-unsigned long __fastcall GetCharWidthW(unsigned short c);   // 0x0054F4B0 (`mov si,cx`)
 namespace NUISystem {
 class CText {
 public:
+    static unsigned int __fastcall GetCharWidthW(FableWordWrapWideChar c);
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
     virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
     virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
@@ -54,7 +56,7 @@ void NUISystem::CText::ForceWidth(float width)
     CWideString fitted;
     float accumulated = 0.0f;
     for (unsigned long i = 0; i != Value.GetLength(); ++i) {
-        accumulated += (float)GetCharWidthW(Value[i]);
+        accumulated += (float)NUISystem::CText::GetCharWidthW(Value[i]);
         if (accumulated > width)
             break;
         fitted += Value[i];

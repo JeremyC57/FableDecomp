@@ -19,27 +19,26 @@
 #include "fable_compiler.h"
 extern void* operator new(unsigned int size);       // 0x00BFEA1A
 
+#include "engine/ETCInterfaceType.h"
+class CTCBase;
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CThingComponentMap;
 class CThing { public:
     unsigned char _pad00[0x20];
     unsigned long m_presentBits[9];       // +0x20
-    struct CInterfaceMap {
-        struct SEntry { long type; void* component; };
-        SEntry* first;
-        SEntry* last;
-        SEntry* LowerBound(const long* type);       // 0x004365B0
-    } m_interfaces;                       // +0x44
-    unsigned char _pad4c[0x45];
+    CThingComponentMap m_interfaces; // +0x44
+    unsigned char _pad54[0x91-0x54];
     unsigned char m_dead : 1;             // +0x91 bit 0
     unsigned char m_91_1 : 7;
     unsigned long HasTC(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }
     template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
     {
-        long type = interfaceType;
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::SEntry* it = map->LowerBound(&type);
-        if (it == map->last || interfaceType < it->type)
-            it = map->last;
-        return (T*)it->component;
+        ETCInterfaceType type = (ETCInterfaceType)interfaceType;
+        const CThingComponentMap* map = &m_interfaces;
+        CThingComponentMap::const_iterator it = map->LowerBound(type);
+        if (it == map->end() || interfaceType < it->first)
+            it = map->end();
+        return (T*)it->second;
     }
 };
 

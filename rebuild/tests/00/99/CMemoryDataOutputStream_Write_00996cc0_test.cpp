@@ -1,34 +1,51 @@
-#include <cstdio>
-#ifdef _MSC_VER
-typedef __int64 i64;
-#else
-typedef long long i64;
-#endif
-#include <cstring>
-static char g_store[64];
-struct Arr { char* start; char* finish; char* eos; unsigned long size() const { return finish - start; }
-    char* GetData() { return size() ? start : (char*)this; }
-    void resize(unsigned long n) { start = g_store; finish = g_store + n; eos = g_store + 64; } };
-struct Out { Arr Data; unsigned long pos;
-    void Write(const void* data, long size)
-    {
-        if (size > 0) {
-            i64 end = (i64)pos + size;
-            if (end >= 0 && end <= 0x7fffffff) {
-                unsigned long ne = pos + size;
-                if (ne > Data.size()) Data.resize(ne);
-                std::memcpy(Data.GetData() + pos, data, size);
-                pos += size;
-            }
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM
+#include "engine/CMemoryDataOutputStream.h"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+CBaseClass::CBaseClass() {}
+CBaseClass::~CBaseClass() {}
+CBaseClassNonCopyable::CBaseClassNonCopyable() {}
+CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
+CCharString::CCharString() : PStringData(0) {}
+CCharString::~CCharString() { if (PStringData) abort(); }
+CDataStream::~CDataStream() {}
+CDataOutputStream::~CDataOutputStream() {}
+CMemoryDataOutputStream::CMemoryDataOutputStream() : CurrentPosition(0) {}
+CMemoryDataOutputStream::~CMemoryDataOutputStream() {}
+void CMemoryDataOutputStream::SetPosition(unsigned long position) {CurrentPosition = position;}
+unsigned long CMemoryDataOutputStream::GetPosition() const {return CurrentPosition;}
+unsigned long CMemoryDataOutputStream::GetLength() const {return Data.size();}
+const void* CMemoryDataOutputStream::PeekData() const {return Data.GetAsCArray();}
+void CMemoryDataOutputStream::Close() {}
+template void std::vector<char>::resize(unsigned int, const char&);
+
+int main() {
+    unsigned char expected[96] = {0}, input[24];
+    unsigned high = 0;
+    CMemoryDataOutputStream out;
+    for (unsigned step = 0; step < 300; ++step) {
+        unsigned pos = (step * 29) % 65;
+        int bytes = int(step % 22) - 2;
+        unsigned taken = bytes > 0 ? bytes : 0;
+        for (unsigned i = 0; i < taken; ++i) input[i] = (unsigned char)(step - i * 11);
+        out.SetPosition(pos);
+        out.CMemoryDataOutputStream::Write(input, bytes);
+        if (taken) {
+            memcpy(expected + pos, input, taken);
+            if (pos + taken > high) high = pos + taken;
         }
-    } };
-int main()
-{
-    Out o; o.Data.start = o.Data.finish = o.Data.eos = 0; o.pos = 0;
-    o.Write("hello", 5); o.Write(" world", 6); o.Write("x", 0); o.Write("y", -3);
-    if (o.pos != 11 || o.Data.size() != 11 || std::memcmp(g_store, "hello world", 11) != 0) { std::printf("00996cc0_TEST FAIL\n"); return 1; }
-    o.pos = 0x7ffffff0; o.Write("zz", 0x20);
-    if (o.pos != 0x7ffffff0) { std::printf("00996cc0_TEST FAIL\n"); return 1; }
-    std::printf("00996cc0_TEST PASS\n");
+        if (out.GetPosition() != pos + taken || out.GetLength() != high) return 1;
+        if (high && memcmp(out.PeekData(), expected, high)) return 2;
+    }
+    out.SetPosition(0x7fffffff);
+    out.CMemoryDataOutputStream::Write(input, 1);
+    if (out.GetPosition() != 0x7fffffff || out.GetLength() != high) return 3;
+    puts("00996cc0_TEST PASS");
     return 0;
 }

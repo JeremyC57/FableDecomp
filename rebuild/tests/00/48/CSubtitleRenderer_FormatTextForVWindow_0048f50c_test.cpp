@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // 0048f50c behaviour test: CSubtitleRenderer::FormatTextForVWindow (match.cpp body, host-modelled)
 #include <stdio.h>
 #include <string>
@@ -37,7 +39,7 @@ public:
 static const CFontBank* g_pWordWrapFont = 0;
 static int g_opt = 0; static void* g_cb = 0;
 static void WordWrap_SetOption(long, long value) { g_opt = (int)value; }
-static void WordWrap_SetCallback(unsigned int (__fastcall* charWidth)(wchar), unsigned int (__fastcall*)()) { g_cb = (void*)charWidth; }
+static void WordWrap_SetCallback(unsigned int (__fastcall* charWidth)(FableWordWrapWideChar), unsigned int (__fastcall*)()) { g_cb = (void*)charWidth; }
 
 struct CWStringParser {
     const wchar* String; unsigned long StringPos;
@@ -57,7 +59,9 @@ static wstr g_wrapped;
 class CSubtitleRenderer {
 public:
     unsigned long DisplayFlags;
-    static unsigned int __fastcall GetCharWidthW(wchar) { return 1; }
+private:
+    static unsigned int __fastcall GetCharWidthW(FableWordWrapWideChar) { return 1; }
+public:
     CWideString WordWrapText(const C2DBoxF&, const CFontBank&, const CWideString&) const { return CWideString(g_wrapped); }
     void FormatTextForVWindow(const C2DBoxF& box, const CFontBank& font, const CWideString& text, CWideString& outText,
                               C2DBoxF& outBox) const

@@ -1,73 +1,27 @@
-#include <cstdio>
-#include <cstring>
-
-class CCharString
-{ public:
-    char* m_data;
-    long m_length;
-    unsigned long m_flags;
-    unsigned char m_flagByte;
-
-    void AssignFromData(const char* data, int len);
-
-    CCharString* InitFromCStr(const char* s);
-};
-
-int g_lastAssignLen = -1;
-const char* g_lastAssignData = 0;
-
-void CCharString::AssignFromData(const char* data, int len)
-{
-    g_lastAssignData = data;
-    g_lastAssignLen = len;
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#pragma pack(push,1)
+struct BufferLayout { char* text; unsigned long length; unsigned long capacity; unsigned char flags; };
+struct DataLayout { BufferLayout text; long refs; };
+#pragma pack(pop)
+static int failures;
+#define CHECK(x) do { if(!(x)) { ++failures; printf("failed line %d\n", __LINE__); } } while(0)
+#pragma comment(linker, "/alternatename:@Construct@12=??0?$CBasicString@D@@QAE@PBD@Z")
+#pragma comment(linker, "/alternatename:?SetString@?$CBasicString@D@@IAEXPBDK@Z=@Capture@16")
+static unsigned long passed, calls;
+static const char* pointer;
+extern "C" void __fastcall Capture(BufferLayout* object,void*,const char* text,unsigned long n) {
+    ++calls;passed=n;pointer=text;
+    CHECK(!object->text && !object->length && !(object->capacity&0x7fffffff) && (object->flags&1));
 }
-
-CCharString* CCharString::InitFromCStr(const char* s)
-{
-    m_flags = m_flags & 0x80000000;
-    m_flagByte = m_flagByte | 1;
-    m_data = 0;
-    m_length = 0;
-
-    const char* p = s;
-    int len = 0;
-    if (*p != 0)
-    {
-        do
-        {
-            ++p;
-            ++len;
-        } while (*p != 0);
+extern "C" void* __fastcall Construct(BufferLayout*,void*,const char*);
+int main() {
+    const char* samples[]={"","a","world","visible-prefix"};
+    for (int i=0;i<4;++i) {
+        BufferLayout instance;memset(&instance,0xa4,sizeof(instance));calls=0;
+        CHECK(Construct(&instance,0,samples[i])==&instance);
+        CHECK(calls==1 && pointer==samples[i] && passed==strlen(samples[i]));
     }
-
-    AssignFromData(s, len);
-    return this;
-}
-
-int main()
-{
-    CCharString str;
-    str.m_data = (char*)0x1234;
-    str.m_length = 999;
-    str.m_flags = 0x80000005;
-    str.m_flagByte = 0xF0;
-
-    const char* input = "hello world";
-    CCharString* ret = str.InitFromCStr(input);
-
-    bool ok = true;
-    if (ret != &str) ok = false;
-    if (str.m_data != 0) ok = false;
-    if (str.m_length != 0) ok = false;
-    if (str.m_flags != 0x80000000) ok = false;
-    if (str.m_flagByte != 0xF1) ok = false;
-    if (g_lastAssignData != input) ok = false;
-    if (g_lastAssignLen != (int)strlen(input)) ok = false;
-
-    if (ok)
-        printf("TEST_PASS_marker_InitFromCStr\n");
-    else
-        printf("TEST_FAIL\n");
-
-    return 0;
+    if (failures) return 1; puts("TEST_PASS_marker_InitFromCStr"); return 0;
 }

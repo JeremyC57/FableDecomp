@@ -1,3 +1,4 @@
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
 // CTCKraken::CreateTentacles() -- unless the editor is active, spawn one tentacle creature (the current phase's tentacle def) per
 // kraken carry slot: each is linked back to the kraken, kept out of the save, made non-targetable and undrawable, faced along its
 // slot's angle at the slot's dummy, and appended to the tentacle list; the kraken itself is made non-targetable and the

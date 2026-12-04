@@ -1,8 +1,3 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-class C3DAnimationInfo { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* C3DAnimationInfo::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// Leaf: ??_GC3DAnimationInfo@@UAEPAXI@Z
+// This function is emitted by the same original production translation unit.
+#include "../src/compiled/00/a2/CMeshDataBank_NotifyEntryAdded_00a26d40.cpp"

@@ -1,5 +1,7 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // CMovieSubtitles::GetCharWidthW(unsigned short c) -- word-wrap callback: the width of one character in the subtitle font, in whole virtual units
-// Leaf: ?GetCharWidthW@CMovieSubtitles@@SIIG@Z
+// Leaf: ?GetCharWidthW@CMovieSubtitles@@SII_W@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009BCEF0, 120 bytes, public static __fastcall (the character in cx), plain `ret`; its address
 //   is taken at 0x009BD47B (ParseSubtitles 0x009BD460, the word-wrap setup).
 // Identity: Ego_d.pdb lib_xmv_player.obj CMovieSubtitles::GetCharWidthW (locals c, char_text, unsigned int res), the second of the
@@ -22,7 +24,7 @@
 #include "engine/CFontBank.h"
 #include "engine/CMovieSubtitles.h"
 
-unsigned int __fastcall CMovieSubtitles::GetCharWidthW(unsigned short c)
+unsigned int __fastcall CMovieSubtitles::GetCharWidthW(FableWordWrapWideChar c)
 {
     CWideString char_text;
     char_text.Sprintf(L"%c", c);

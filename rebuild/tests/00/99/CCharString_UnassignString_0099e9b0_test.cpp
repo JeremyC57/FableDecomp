@@ -10,6 +10,8 @@
 #define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
 #include "fable_string.h"
 
+long CCharString::NoStrings=0;  // Original CCharString destructor counter in this fixture.
+
 static int g_deleteScalar = 0, g_deleteArray = 0;
 void* __cdecl operator new(size_t n) { return std::malloc(n ? n : 1); }
 void* __cdecl operator new[](size_t n) { return std::malloc(n ? n : 1); }

@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // 004900f5 CSubtitleRenderer::DrawTextPrimitives
 // Leaf: ?DrawTextPrimitives@CSubtitleRenderer@@AAE?AVC2DBoxF@@ABVCEnginePrimitivePrepareInfo@@ABV2@1@Z
 // Flags:
@@ -101,9 +103,9 @@ inline CWideString CSubtitleRenderer::WordWrapText(const C2DBoxF& box, const CFo
     const wchar_t* next;
     do {
         float left = box.GetTLX();
-        const wchar_t* lineEnd = 0;
+        const FableWordWrapWideChar* lineEnd = 0;
         float right = box.GetBRX();
-        next = WordWrap_FindNextLineW(line, (long)(right - left), &lineEnd);
+        next = reinterpret_cast<const wchar_t*>(WordWrap_FindNextLineW(reinterpret_cast<const FableWordWrapWideChar*>(line), (long)(right - left), &lineEnd));
         CWideString lineText;
         if (next)
             lineText.SetAsSubString(line, next - line);

@@ -76,6 +76,19 @@ public:
     CMeshDataBank();                                                     // 0x00A27030
 protected:
 #ifdef FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
+#ifdef FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+    // The original FableWin and Ego_r symbols name the typed CArray. This
+    // overrides the inherited CBankFile::NotifyBankSize virtual slot.
+    virtual void NotifyBankSize(unsigned long entryCount, const CArray<CBankFileDataTypeCount>& counts);
+    virtual void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data);
+    static bool FABLE_FASTCALL IsPhysicsMesh(unsigned long type) { return type == 3; }
+#endif
+#ifdef FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+public:
+    // Ego_r 00B61550, FableWin 03130480, retail slot 20 at 0129CEE4.
+    virtual unsigned long Sizeof() const;
+protected:
+#endif
     virtual void InitialiseEntry(unsigned long datatype, unsigned long index, const CArray<char>& info_buffer);
 public:
     static bool FABLE_FASTCALL IsRenderMesh(unsigned long type) { return type == 1 || type == 2 || type == 4 || type == 5; }
@@ -234,10 +247,17 @@ public:
 #else
     unsigned char                 MeshesAndAnimations[0xc];  // +0x380 CArray<CMeshDataBankEntry_*>
 #endif
+#ifdef FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+    CArray<C3DMeshInfo> MeshInfoBuffer;
+    CArray<class CPhysicsMeshInfo> PhysicsMeshInfoBuffer;
+    CArray<class C3DAnimationInfo> AnimationInfoBuffer;
+    CArray<CCountedPointer<CMeshDataBankEntry> > DynamicInfoBuffer;
+#else
     unsigned char                 MeshInfoBuffer[0xc];       // +0x38c CArray<C3DMeshInfo>
     unsigned char                 PhysicsMeshInfoBuffer[0xc];  // +0x398 CArray<CPhysicsMeshInfo>
     unsigned char                 AnimationInfoBuffer[0xc];  // +0x3a4 CArray<C3DAnimationInfo>
     unsigned char                 DynamicInfoBuffer[0xc];    // +0x3b0 CArray<CCountedPointer<CMeshDataBankEntry>_>
+#endif
     CCharStringData*              AnimationEnumType_PStringData; // +0x3bc CCharString::PStringData
     C3DAnimationManager*          AnimationManager_Data;     // +0x3c0 CCountedPointer<C3DAnimationManager>::Data
     CCPPointerInfo*               AnimationManager_Info;     // +0x3c4 CCountedPointer<C3DAnimationManager>::Info

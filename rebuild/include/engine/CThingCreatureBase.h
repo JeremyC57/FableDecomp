@@ -376,7 +376,10 @@ public:
     bool IsBlocking() const;
 #endif
     bool IsInMelee()const;bool IsInMeleeAsAttacker()const;
-#ifdef FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#ifdef FABLE_RETAIL_GROUP_ACTION_FACING
+    const CCombatManager& GetCombatManager() const; // 00661EC0, original PDB const overload
+#endif
+#if defined(FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27) || defined(FABLE_RETAIL_GROUP_ACTION_FACING)
     bool IsAbleToStrafe() const;                                        // 0x006621A0
 #endif
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISINMELEEASATTACKED

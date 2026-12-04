@@ -5,6 +5,11 @@ naming debt, the order of work). This session's details: `docs/journal/2026-11/2
 of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the end of `docs/pipeline/GOTCHAS.md`. Agent rules:
 `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md`. The 2026-11-01 page is at the end of
 `docs/journal/HANDOFF_ARCHIVE.md`.
+## Account A, 2026-12-04 (Codex next-50 hand-back landed)
+- 43 new rows (20,487 B) and the patch's re-authored rows landed after a full re-grade, with 13 coordinator fixes; record
+  `rebuild/candidates/manual/batches/2026-12-04_codex_next50/README.md`. Eight hand-back rows stay open and reserved for B.
+  `verify_and_land.py` now matches anonymous-namespace leaves with the `?A0x` hash digits wildcarded.
+
 ## Account A, 2026-12-03 (libpk pool rename)
 - **Owner (2026-12-03):** the libpk pool stand-in `CHandleBasedMemoryPool_012b4098` is now `PKCHandleBasedMemoryPool`
   (`rebuild/include/libpk/PKCHandleBasedMemoryPool.h`; libpk's PKC<Name> prefix; best-guess name, descriptive_names.tsv). Record and proof:

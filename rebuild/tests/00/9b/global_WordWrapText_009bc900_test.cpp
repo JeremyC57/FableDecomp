@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // Behaviour test for 0x009BC900 WordWrapText: wraps the text line by line (WordWrap_FindNextLineW), appending L"\n" (retail 0x01231728)
 // after every line.
 // NF420 (2026-11-25): LINKED test -- it links the row object (the row function is declared here, not defined); the CWideString callees
@@ -49,7 +51,7 @@ class CWideString { public:
 };
 CWideString __fastcall operator+(const CWideString& left, const wchar_t* right);   // 0x0099BF30
 
-const wchar_t* __fastcall WordWrap_FindNextLineW(const wchar_t* text, unsigned int width, const wchar_t** next);   // 0x00A10390
+const FableWordWrapWideChar* __fastcall WordWrap_FindNextLineW(const FableWordWrapWideChar* text, unsigned int width, const FableWordWrapWideChar** next);   // 0x00A10390
 
 
 // ---- end of row declarations ----
@@ -71,8 +73,8 @@ CWideString __fastcall operator+(const CWideString& left, const wchar_t* right)
     CWideString r(left); unsigned short* d = Cat((unsigned short*)r.PStringData, right); free(r.PStringData); r.PStringData = d; return r;
 }
 // a line ends at the next space after its first character (none: the rest is the last line)
-const wchar_t* __fastcall WordWrap_FindNextLineW(const wchar_t* text, unsigned int width, const wchar_t** next)
-{ g_width = width; for (const wchar_t* p = text + 1; *p; ++p) if (*p == ' ') { *next = p; return p; } return 0; }
+const FableWordWrapWideChar* __fastcall WordWrap_FindNextLineW(const FableWordWrapWideChar* text, unsigned int width, const FableWordWrapWideChar** next)
+{ g_width = width; for (const FableWordWrapWideChar* p = text + 1; *p; ++p) if (*p == ' ') { *next = p; return p; } return 0; }
 
 // Row-object externals this test does not model (generated): a call reaches a trap that prints FAIL and exits; a data
 // symbol reads a zeroed buffer.

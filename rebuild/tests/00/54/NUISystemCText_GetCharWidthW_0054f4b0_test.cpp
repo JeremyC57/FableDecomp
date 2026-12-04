@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // Behaviour test for 0054f4b0: a copy of the source's model and logic with its out-of-line callees stubbed.
 #include <cstdio>
 #include <cstdlib>
@@ -104,7 +106,7 @@ static CSystemManager g_system;
 static CSystemManager* GFGetSystemManager() { return &g_system; }    // stub for 0x009A4EC0
 class CText {
 public:
-    static unsigned int GetCharWidthW(unsigned short c)
+    static unsigned int GetCharWidthW(FableWordWrapWideChar c)
     {
         CWideString text;
         text.Sprintf("%c", c);

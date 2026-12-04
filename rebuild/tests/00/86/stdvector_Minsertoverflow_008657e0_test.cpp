@@ -1,44 +1,72 @@
-// Behaviour test for 0x008657E0 vector<CFlash>::_M_insert_overflow: max(2*size, size+fill_len) slots; head, fill_len copies of x through the copy constructor and (unless atend) the tail; every old element destroyed and the old block freed.
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-static int g_copies = 0, g_destroyed = 0;
-struct Flash {
-    void* geometry; long CreationFrame;
-    Flash(long f) : geometry(0), CreationFrame(f) { }
-    Flash(const Flash& o) : geometry(o.geometry), CreationFrame(o.CreationFrame) { ++g_copies; }
-    ~Flash() { ++g_destroyed; }
-};
-struct Vec {
-    Flash* start; Flash* finish; Flash* eos;
-    unsigned int size() const { return (unsigned int)(finish - start); }
-    void insert_overflow(Flash* pos, const Flash& x, unsigned int fill_len, bool atend)
-    {
-        unsigned int old_size = size();
-        unsigned int len = old_size + (old_size < fill_len ? fill_len : old_size);
-        Flash* ns = len ? (Flash*)std::malloc(len * sizeof(Flash)) : 0;
-        Flash* nf = ns;
-        for (Flash* p = start; p != pos; ++p, ++nf) new (nf) Flash(*p);
-        if (fill_len == 1) { new (nf) Flash(x); ++nf; }
-        else for (unsigned int i = 0; i < fill_len; ++i, ++nf) new (nf) Flash(x);
-        if (!atend) for (Flash* p = pos; p != finish; ++p, ++nf) new (nf) Flash(*p);
-        for (Flash* p = start; p != finish; ++p) p->~Flash();
-        if (start) std::free(start);
-        start = ns; finish = nf; eos = ns + len;
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCWEAPONTRAIL_UPDATE
+#define FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_PASS29
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_WEAPON_TRAIL_DRAW_PASS29
+#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/EEnginePrimitiveType.h"
+#include "engine/EEngineInterpolationSet.h"
+#include "engine/CTCCreatureHitNotification.h"
+#include <stdio.h>
+#include <stdlib.h>
+typedef CEnginePrimitiveWeaponTrail::CWeaponTrailEntry Entry;
+typedef std::list<Entry> Geometry;
+static Entry makeEntry(float x) {
+    return Entry(C3DVector(x,x+1,x+2),C3DVector(x+3,x+4,x+5),x+6);
+}
+static bool check(const Geometry& points,int count,float start) {
+    int n=0;
+    for(Geometry::const_iterator it=points.begin();it!=points.end();++it,++n) {
+        const Entry& e=*it;
+        float x=start+n;
+        if(e.Top.X!=x || e.Top.Y!=x+1 || e.Top.Z!=x+2 || e.Bottom.X!=x+3 || e.Bottom.Y!=x+4 || e.Bottom.Z!=x+5 || e.CreationTime!=x+6) return false;
+    }
+    return n==count;
+}
+typedef Geometry::iterator Iter;
+typedef Geometry::const_iterator Const;
+typedef NCreatureHitNotification::CFlash Flash;
+static bool checkFlash(const Flash& flash,int n,float start,long frame) {
+    return flash.CreationFrame==frame && check(flash.FlashGeometry,n,start);
+}
+namespace std {
+template<> void vector<Flash>::_M_insert_overflow(Flash*,const Flash&,const __false_type&,unsigned int,bool);
+}
+class GrowFlashes : public std::vector<Flash> {
+public:
+    void grow(unsigned int pos, const Flash& value, unsigned int count) {
+        Flash* destination = pos ? begin()+pos : begin();
+        _M_insert_overflow(destination, value, std::__false_type(), count, pos==size());
     }
 };
-static int fail() { std::printf("008657e0_TEST FAIL\n"); return 1; }
-int main()
-{
-    Vec v; v.start = 0; v.finish = 0; v.eos = 0;
-    Flash a(1), b(2);
-    v.insert_overflow(v.finish, a, 1, true);
-    if (v.size() != 1 || g_copies != 1 || g_destroyed != 0) return fail();
-    v.insert_overflow(v.start, b, 2, false);           // len 1 + 2 = 3: {2, 2, 1}
-    if (v.size() != 3 || v.eos - v.start != 3 || g_copies != 4 || g_destroyed != 1 ||
-        v.start[0].CreationFrame != 2 || v.start[1].CreationFrame != 2 || v.start[2].CreationFrame != 1) return fail();
-    for (Flash* p = v.start; p != v.finish; ++p) p->~Flash();
-    std::free(v.start);
-    std::printf("008657e0_TEST PASS\n");
-    return 0;
+static Flash makeFlash(int v) {
+    Flash flash;
+    flash.CreationFrame=v;
+    for(int j=0;j<v%4;++j)flash.FlashGeometry.push_back(makeEntry((float)(v+j)));
+    return flash;
 }
+int main() {
+    for(unsigned int size=0;size<=6;++size) for(unsigned int where=0;where<=size;++where) {
+        for(unsigned int count=1;count<=4;++count) {
+            GrowFlashes flashes;
+            for(unsigned int j=0;j<size;++j){Flash item=makeFlash(10+j);flashes.grow(j,item,1);}
+            Flash value=makeFlash(31);flashes.grow(where,value,count);
+            if(flashes.size()!=size+count) return 1;
+            for(unsigned int i=0;i<flashes.size();++i) {
+                int tag=i<where?10+i:i<where+count?31:10+i-count;
+                if(!checkFlash(flashes[i],tag%4,(float)tag,tag))return 2;
+            }
+            flashes[where].FlashGeometry.push_back(makeEntry(90));
+            if(!checkFlash(value,3,31,31))return 3;
+        }
+    }
+    puts("008657e0_TEST PASS");return 0;
+}
+template std::list<Entry>::~list();
+
+// Supply the range helper to this separately linked, single-unit fixture.
+template void FABLE_FASTCALL std::__destroy_aux<Flash*>(Flash*,Flash*,const std::__false_type&);

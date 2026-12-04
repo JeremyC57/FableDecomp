@@ -26,7 +26,7 @@ extern "C" unsigned int __cdecl wcslen(const wchar_t* text);                    
 void* __cdecl operator new(unsigned int size);                                                      // 0x00BFEA1A
 void __cdecl operator delete(void* block);                                                          // 0x00BFE9BC
 
-extern unsigned int g_uWordWrapCodePage;            // 0x01397098
+extern unsigned int g_uCP;            // 0x01397098
 
 bool __fastcall WordWrap_CanBreakAt(const wchar_t* p, const wchar_t* start);   // 0x00A102B0
 
@@ -35,7 +35,7 @@ int __fastcall WordWrap_TokenizeA(const char* text, char** tokens)
     if (text == 0)
         return 0;
     long count = 0;
-    int length = MultiByteToWideChar(g_uWordWrapCodePage, 0, text, -1, 0, 0);
+    int length = MultiByteToWideChar(g_uCP, 0, text, -1, 0, 0);
     int bytes = length * (int)sizeof(wchar_t);
     wchar_t* wide = (wchar_t*)_alloca(bytes);
     bool onHeap = false;
@@ -43,7 +43,7 @@ int __fastcall WordWrap_TokenizeA(const char* text, char** tokens)
         onHeap = true;
         wide = (wchar_t*)operator new(bytes);
     }
-    if (MultiByteToWideChar(g_uWordWrapCodePage, 0, text, -1, wide, length) != 0) {
+    if (MultiByteToWideChar(g_uCP, 0, text, -1, wide, length) != 0) {
         const wchar_t* p = wide + 1;
         const wchar_t* start = wide;
         int wideLength = (int)wcslen(wide);
@@ -53,9 +53,9 @@ int __fastcall WordWrap_TokenizeA(const char* text, char** tokens)
                 if (WordWrap_CanBreakAt(p, 0) || *p == 0) {
                     if (tokens != 0) {
                         int tokenLength = (int)(p - start);
-                        int size = WideCharToMultiByte(g_uWordWrapCodePage, 0, start, tokenLength, 0, 0, 0, 0);
+                        int size = WideCharToMultiByte(g_uCP, 0, start, tokenLength, 0, 0, 0, 0);
                         *tokens = (char*)operator new(size + 1);
-                        WideCharToMultiByte(g_uWordWrapCodePage, 0, start, tokenLength, *tokens, size, 0, 0);
+                        WideCharToMultiByte(g_uCP, 0, start, tokenLength, *tokens, size, 0, 0);
                         (*tokens)[size] = 0;
                         ++tokens;
                     } else

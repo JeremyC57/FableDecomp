@@ -31,6 +31,16 @@ public:
     float CurrentTime;
     float FallOffTime;
 };
+#ifdef FABLE_RETAIL_WEAPON_TRAIL_NODE_DEALLOCATE
+// 004DA1A4 and 004DB5BB build their list operations for size. The independent
+// 0076EFA0 object provides this allocator specialization in its speed form.
+namespace std {
+typedef _List_node<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> WeaponTrailEntryNode;
+template<> inline void allocator<WeaponTrailEntryNode>::deallocate(WeaponTrailEntryNode* node, size_t) {
+    if (node) free(node);
+}
+}
+#endif
 FABLE_STATIC_ASSERT_AT(31, sizeof(CEnginePrimitiveWeaponTrail::CWeaponTrailEntry)==28);
 FABLE_STATIC_ASSERT_AT(32, sizeof(CEnginePrimitiveWeaponTrail)==48);
 #endif

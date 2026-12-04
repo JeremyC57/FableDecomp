@@ -1,7 +1,12 @@
+// Leaf: ??1CCharString@@QAE@XZ
+// Flags: /Ob0
+#define FABLE_RETAIL_CCHARSTRING
 #include "fable_string.h"
-
-CCharString::~CCharString()
+inline CCharString::~CCharString()
 {
     UnassignString();
-    --g_CCharStringInstanceCount_013BD800;
+    --NoStrings;
+}
+namespace {
+void DestroyString(CCharString& value) { value.~CCharString(); }
 }

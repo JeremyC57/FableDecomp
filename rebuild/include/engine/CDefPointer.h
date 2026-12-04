@@ -216,6 +216,28 @@ private:
     }
 };
 #endif
+#ifdef FABLE_RETAIL_TARGETED_WALK_HEROCOMBAT_HANDLE
+// The original size-optimized hero-combat handle bodies survive in several landed owners.
+class CHeroCombatDef;
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+template<> inline bool CDefPointer<const CHeroCombatDef>::IsNull() const { return Object == 0; }
+template<> inline void CDefPointer<const CHeroCombatDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+}
+template<> inline CDefPointer<const CHeroCombatDef>::~CDefPointer() { Release(); }
+#ifdef _MSC_VER
+#pragma optimize("",on)
+#endif
+
+#endif
 FABLE_STATIC_ASSERT_AT(180, sizeof(CDefPointer<CDefPointeeBase>) == 0x4);
 
 #endif // FABLE_RETAIL_DEF_CLASS_BASE

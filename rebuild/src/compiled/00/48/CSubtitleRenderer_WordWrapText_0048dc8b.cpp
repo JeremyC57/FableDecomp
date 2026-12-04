@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // CSubtitleRenderer::WordWrapText(const C2DBoxF& box, ..., const CWideString& text) -- break the text into lines that fit the box width, each followed by "\n"; a line starting with ',' is pulled back onto the previous line (",\n")
 #pragma optimize("y", off)
 #pragma optimize("s", on)
@@ -43,7 +45,7 @@ public:
 };
 CWideString __fastcall operator+(const CWideString& a, const wchar_t* b);    // 0x0099BF30
 
-const wchar_t* __fastcall WordWrap_FindNextLineW(const wchar_t* text, unsigned int width, const wchar_t** lineEnd);   // 0x00A10390
+const FableWordWrapWideChar* __fastcall WordWrap_FindNextLineW(const FableWordWrapWideChar* text, unsigned int width, const FableWordWrapWideChar** lineEnd);   // 0x00A10390
 
 class CSubtitleRenderer {
 private:
@@ -57,9 +59,9 @@ CWideString CSubtitleRenderer::WordWrapText(const C2DBoxF& box, const CFontBank&
     const wchar_t* next;
     do {
         float left = box.TLX;
-        const wchar_t* lineEnd = 0;
+        const FableWordWrapWideChar* lineEnd = 0;
         float right = box.BRX;
-        next = WordWrap_FindNextLineW(line, (long)(right - left), &lineEnd);
+        next = reinterpret_cast<const wchar_t*>(WordWrap_FindNextLineW(reinterpret_cast<const FableWordWrapWideChar*>(line), (long)(right - left), &lineEnd));
         CWideString lineText;
         if (next)
             lineText.SetAsSubString(line, next - line);

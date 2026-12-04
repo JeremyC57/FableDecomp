@@ -1,5 +1,7 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // CProgressDisplay::GetCharWidthW(unsigned short c) -- word-wrap callback: the width of one character in the progress-display font, in whole virtual units
-// Leaf: ?GetCharWidthW@CProgressDisplay@@CIIG@Z
+// Leaf: ?GetCharWidthW@CProgressDisplay@@CII_W@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00498410, 120 bytes, private static __fastcall (the character in cx), plain `ret`.
 // Identity: Ego_d.pdb progress_debug_display.obj CProgressDisplay::GetCharWidthW (locals c, char_text only); Ego_r.pdb /
 //   FableWin.pdb ?GetCharWidthW@CProgressDisplay@@CII_W@Z (retail VC7.1: the wide char is unsigned short, mangled G); its address is taken by
@@ -24,7 +26,7 @@
 #include "engine/CFontBank.h"
 #include "engine/CProgressDisplay.h"
 
-unsigned int __fastcall CProgressDisplay::GetCharWidthW(unsigned short c)
+unsigned int __fastcall CProgressDisplay::GetCharWidthW(FableWordWrapWideChar c)
 {
     CWideString char_text;
     char_text.Sprintf(L"%c", c);

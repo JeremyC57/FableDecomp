@@ -30,7 +30,7 @@ public:
  bool IsPosInside(const C3DVector & p0) const;
  C3DVector GetClosestPointToPos2D(const C3DVector & p0, C3DVector & p1) const;
  void GetBoundingSphere(C3DVector& centre,float& radius)const{PDef->PhysicalPrimitive.PPrimitive->GetBoundingSphere(*POwnerThing,centre,radius);}
-#ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT
+#if defined(FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT) || defined(FABLE_RETAIL_HITLOCATION_ARMOUR_LOOKUP)
  const CDefPointer<CArmourDef const > & GetArmourDef()const{return PArmourDef;}
 #else
  const CDefPointer<CArmourDef const > & GetArmourDef() const;
@@ -80,6 +80,7 @@ public:
 FABLE_STATIC_ASSERT_AT(54, sizeof(NHitLocations::CHitLocation)==24);
 #else
 #include "engine/EActionRegisteredType.h"
+class C3DVector;
 class CThing;
 // Original TPI0x25311; native815290/2a0/2b0 access PDef and enum fields.
 namespace NHitLocations {
@@ -89,6 +90,7 @@ class CHitLocation {
     EActionRegisteredType HitResponseAction,BlockResponseAction;
     bool Enabled;
 public:
+    C3DVector GetClosestPointToPos2D(const C3DVector& position, C3DVector& direction) const;
     EActionRegisteredType GetHitResponseActionType() const;
     EActionRegisteredType GetHitKnockdownActionType() const;
     EActionRegisteredType GetHitKnockdownDeathActionType() const;

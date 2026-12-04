@@ -1,11 +1,56 @@
 #include <cstdio>
 #include <new>
-static int g_c = 0; struct E { unsigned char b[4]; E() {} E(const E& o) { ++g_c; b[0] = o.b[0]; } }; struct A {};
-static E* __fastcall UC(E* f, E* l, E* dest, A) { E* d = dest; for (; f != l; ++f, ++d) new (d) E(*f); return d; }
+#define FABLE_RETAIL_PALETTE_BUILD_PASS30
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR_C
+#include "engine/CEnvironmentThemeResourcePallette.h"
+
+using NEnvironmentInternal::CBlendedEnvironmentTheme;
+using NEnvironmentInternal::CEnvironmentThemeSetDay;
+
+typedef std::vector<CBlendedEnvironmentTheme> Themes;
+typedef std::vector<CEnvironmentThemeSetDay> Days;
+
+CBlendedEnvironmentTheme::CBlendedEnvironmentTheme() : TimeOfDay(0.0f) {}
+
+namespace std {
+template<> CEnvironmentThemeSetDay* __fastcall __uninitialized_copy<CEnvironmentThemeSetDay*,CEnvironmentThemeSetDay*>(
+    CEnvironmentThemeSetDay*, CEnvironmentThemeSetDay*, CEnvironmentThemeSetDay*, const __false_type&);
+}
+
+namespace {
+// The first and only member of the shared day type is CArray<CBlendedEnvironmentTheme>.
+Themes& themes(CEnvironmentThemeSetDay& value)
+{
+    return *reinterpret_cast<Themes*>(&value);
+}
+
+void setKey(CEnvironmentThemeSetDay& day, float value)
+{
+    themes(day).push_back(CBlendedEnvironmentTheme());
+    themes(day).back().TimeOfDay = value;
+}
+
+bool hasKey(CEnvironmentThemeSetDay& day, float value)
+{
+    return themes(day).size() == 1 && themes(day)[0].TimeOfDay == value;
+}
+}
+
 int main()
 {
-    E src[3]; src[0].b[0] = 1; src[2].b[0] = 3; unsigned char buf[12]; E* e = UC(src, src + 3, (E*)buf, A()); if (e != (E*)(buf + 12) || g_c != 3 || ((E*)buf)[2].b[0] != 3) { std::printf("0088a410_TEST FAIL\n"); return 1; }
-
-    std::printf("0088a410_TEST PASS\n");
-    return 0;
+    bool pass = true;
+    CEnvironmentThemeSetDay source[4];
+    for (int i = 0; i < 4; ++i)
+        setKey(source[i], 41.0f + i);
+    union { double Alignment; unsigned char Bytes[4 * sizeof(CEnvironmentThemeSetDay)]; } storage;
+    CEnvironmentThemeSetDay* destination = reinterpret_cast<CEnvironmentThemeSetDay*>(storage.Bytes);
+    CEnvironmentThemeSetDay* result = std::__uninitialized_copy(source, source + 4, destination, std::__false_type());
+    pass = result == destination + 4;
+    for (int i = 0; i < 4; ++i) {
+        pass = pass && hasKey(destination[i], 41.0f + i) && themes(destination[i]).begin() != themes(source[i]).begin();
+        destination[i].~CEnvironmentThemeSetDay();
+    }
+    printf("0088a410_TEST %s\n", pass ? "PASS" : "FAIL");
+    return !pass;
 }

@@ -1,52 +1,45 @@
-// Behaviour test for 0x0067F3A0: vector<CDegradableInfo>::resize(n) forwards CDegradableInfo() (only the engine graphic is initialised)
-#include <cstdio>
-#pragma pack(push, 2)
-class CEngineGraphic {                              // 14 bytes in retail (2-packed)
+#define FABLE_RETAIL_GROUP_REMAP_PASS29
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CENGINEGRAPHIC_CTOR
+#include "engine/CDegradableInfo.h"
+#include "stlport/fable_containers.h"
+#include <stdio.h>
+namespace std { template<> void vector<CDegradableInfo>::resize(unsigned int); }
+static void set(CDegradableInfo& v,unsigned i) {
+    v.HealthPercentage=(float)i/4;
+    v.EngineGraphic.BankIndex=i+17;
+    v.EngineGraphic.AnimStep=-(float)i/2;
+    v.EngineGraphic.RenderSizeX=(float)i*3;
+    v.EngineGraphic.AdditiveAlpha=bool(i&2);
+    v.EngineGraphic.Type=(unsigned char)i;
+    v.SmashParticleEmitter=long(9*i)-87;
+    v.BlocksNavigation=bool(i&1);
+}
+static bool same(const CDegradableInfo& a,const CDegradableInfo& b) {
+    return a.HealthPercentage==b.HealthPercentage && a.EngineGraphic.BankIndex==b.EngineGraphic.BankIndex &&
+        a.EngineGraphic.AnimStep==b.EngineGraphic.AnimStep && a.EngineGraphic.RenderSizeX==b.EngineGraphic.RenderSizeX &&
+        a.EngineGraphic.AdditiveAlpha==b.EngineGraphic.AdditiveAlpha && a.EngineGraphic.Type==b.EngineGraphic.Type &&
+        a.SmashParticleEmitter==b.SmashParticleEmitter && a.BlocksNavigation==b.BlocksNavigation;
+}
+class VectorProbe : public std::vector<CDegradableInfo> {
 public:
-    unsigned int BankIndex;
-    float AnimStep;
-    float RenderSizeX;
-    bool AdditiveAlpha;
-    unsigned char Type;
-    CEngineGraphic() : BankIndex(0), AnimStep(0.0f), RenderSizeX(0.0f), AdditiveAlpha(false), Type(0) { }
+    void call(unsigned pos,unsigned n,const CDegradableInfo& value) { resize(n); }
 };
-#pragma pack(pop)
-class CDegradableInfo {
-public:
-    float HealthPercentage;
-    CEngineGraphic EngineGraphic;
-    long SmashParticleEmitter;
-    bool BlocksNavigation;
-    CDegradableInfo() { }
-};
-
-static bool FloatNear(float a, float b) { float d = a - b; return d < 0.0001f && d > -0.0001f; }
-
-template <class T> class TestVector {               // records what the out-of-line resize(n, x) receives
-public:
-    unsigned int lastN;
-    int calls;
-    T lastX;
-    TestVector() : lastN(0), calls(0) { }
-    void resize(unsigned int n, const T& x) { lastN = n; lastX = x; ++calls; }
-    void resize(unsigned int n) { resize(n, T()); }  // the reconstructed forwarder
-};
-
-int main()
-{
-    TestVector<CDegradableInfo > v;
-    CDegradableInfo& x = v.lastX;
-    x.EngineGraphic.BankIndex = 9; x.EngineGraphic.AnimStep = 1.5f; x.EngineGraphic.RenderSizeX = 2.5f; x.EngineGraphic.AdditiveAlpha = true; x.EngineGraphic.Type = 3;
-    v.resize(7);
-    if (v.calls != 1 || v.lastN != 7 || !(x.EngineGraphic.BankIndex == 0 && FloatNear(x.EngineGraphic.AnimStep, 0.0f) && FloatNear(x.EngineGraphic.RenderSizeX, 0.0f) && !x.EngineGraphic.AdditiveAlpha && x.EngineGraphic.Type == 0)) {
-        std::printf("0067f3a0_TEST FAIL\n");
-        return 1;
-    }
-    v.resize(2);
-    if (v.calls != 2 || v.lastN != 2 || !(x.EngineGraphic.BankIndex == 0 && FloatNear(x.EngineGraphic.AnimStep, 0.0f) && FloatNear(x.EngineGraphic.RenderSizeX, 0.0f) && !x.EngineGraphic.AdditiveAlpha && x.EngineGraphic.Type == 0)) {
-        std::printf("0067f3a0_TEST FAIL\n");
-        return 1;
-    }
-    std::printf("0067f3a0_TEST PASS\n");
+int main() {
+    for(unsigned original=1;original<=9;++original)
+      for(unsigned pos=0;pos<=original;++pos)
+        for(unsigned count=0;count<=12;++count) {
+            VectorProbe v;
+            CDegradableInfo old[9];
+            for(unsigned i=0;i<original;++i){set(old[i],i+1);v.push_back(old[i]);}
+            const unsigned donor=original/2;
+            v.call(pos,count,v[donor]);
+            if(v.size()!=count)return 1;
+            for(unsigned i=0;i<count && i<original;++i) if(!same(v[i],old[i]))return 2;
+            for(unsigned i=original;i<count;++i){set(v[i],i+1);CDegradableInfo expected;set(expected,i+1);if(!same(v[i],expected))return 3;}
+        }
+    puts("0067f3a0_TEST PASS");
     return 0;
 }
+template void std::vector<CDegradableInfo>::resize(unsigned int,const CDegradableInfo&);

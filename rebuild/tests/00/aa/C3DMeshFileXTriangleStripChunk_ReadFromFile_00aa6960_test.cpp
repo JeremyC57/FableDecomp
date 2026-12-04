@@ -1,97 +1,84 @@
-#include "fable_compiler.h"
-#include <stdio.h>
-#include <new>
-#ifndef _MSC_VER
-#define __cdecl
-#define __forceinline inline
-#define __int64 long long
-// Host storage adapters only. VC7.1 compiles the real shared headers included below.
-#define FABLE_ENGINE_CDATAINPUTSTREAM_H
-class CDataInputStream { public:
- void* __vftable; unsigned long StreamPos; long StreamSize; void* CurrentSourcePtr;
- unsigned long SourceChunkStreamPos;long SourceChunkBytesRemaining;
-};
-#define FABLE_ENGINE_C3DMESHFILEXTRIANGLESTRIPCHUNK_H
-class C3DMeshFileXTriangleStripChunk { public:
- void* __vftable; unsigned char prefix[12];
- union {void* align; unsigned char StripVertices[3*sizeof(void*)];};
-};
-#endif
-// C3DMeshFileXTriangleStripChunk::ReadFromFile(CDataInputStream&, unsigned long, CChunkedFileLoader&) -- read a counted ushort triangle-strip index buffer
-// Retail 0x00AA6960, 246 bytes; overflow reader 0x00993CA0, vector<ushort>::resize 0x00517900.
-// Shared target header has StripVertices +0x10; use retail three-pointer vector prefix only.
-// Writer 0x00AA5930 and resize callee confirm two-byte indices and array-as-empty-list sentinel.
-// Leaf: ReadFromFile@C3DMeshFileXTriangleStripChunkMethods
-#include "engine/CDataInputStream.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCHUNKEDFILECHUNK
+#define FABLE_RETAIL_C3DMESHFILEXTRIANGLESTRIPCHUNK
+#define FABLE_RETAIL_C3DMESHFILEXTRIANGLESTRIPCHUNK_ACCESSORS
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CMemoryDataInputStream.h"
 #include "engine/C3DMeshFileXTriangleStripChunk.h"
-extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
-#pragma intrinsic(memcpy)
-struct CInputStreamVirtuals { virtual void v0(); virtual void v1(); virtual unsigned long GetPosition(); };
-struct CInputStreamAccess : CDataInputStream {
- unsigned long GetPosition() { return ((CInputStreamVirtuals*)this)->GetPosition(); }
- void ReadWithSrcChunkOverflow(unsigned char*, long); // 0x00993CA0
- static FABLE_FORCEINLINE bool IsValidPosition(__int64 pos) {return pos>=0 && pos<=0x7fffffff;}
- FABLE_FORCEINLINE void Read(void* buffer,long size) {
-  if(size<=0) return;
-  __int64 newPosition=(__int64)(StreamPos+size);
-  if(!IsValidPosition(newPosition)) return;
-  if(size<=SourceChunkBytesRemaining) {
-   memcpy(buffer,CurrentSourcePtr,size);
-   CurrentSourcePtr=(unsigned char*)CurrentSourcePtr+size;
-   SourceChunkBytesRemaining-=size;
-   StreamPos+=size;
-  } else ReadWithSrcChunkOverflow((unsigned char*)buffer,size);
- }
- FABLE_FORCEINLINE unsigned int ReadULong() {unsigned int value;Read(&value,4);return value;}
-};
+#include "engine/CChunkedFileLoader.h"
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 
+static unsigned char buffer[200];
+static unsigned byteCount, available, overflowCalls;
+CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
+CBaseClassNonCopyable::CBaseClassNonCopyable() {}
+CDataStream::~CDataStream() {}
+CDataInputStream::CDataInputStream()
+    : StreamPos(0), StreamSize(sizeof(buffer)), CurrentSourcePtr(buffer), SourceChunkStreamPos(0), SourceChunkBytesRemaining(available) {}
+void CDataInputStream::Close() {}
+void CDataInputStream::SetPosition(unsigned long) { abort(); }
+void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char* target,long bytes) {
+    if (bytes <= 0 || StreamPos + bytes > byteCount) abort();
+    ++overflowCalls; memcpy(target, buffer + StreamPos, bytes); StreamPos += bytes; CurrentSourcePtr = buffer + StreamPos; SourceChunkBytesRemaining = 0;
+}
+void CMemoryDataInputStream::ReadCompressed(void*,long) { abort(); }
+CCharString CMemoryDataInputStream::ReadNullTerminatedString() { abort(); }
+CWideString CMemoryDataInputStream::ReadNullTerminatedWString() { abort(); }
+CBaseClass::CBaseClass() {}
+CBaseClass::~CBaseClass() {}
+void CDataInputStream::ReadCompressed(void*,long) { abort(); }
+void CDataInputStream::ReadZlibCompressed(void*,long) { abort(); }
+CCharString CDataInputStream::ReadNullTerminatedString() { abort(); }
+CWideString CDataInputStream::ReadNullTerminatedWString() { abort(); }
+void CDataInputStream::InternalReadNextSourceChunk(const unsigned char*&,long&) { abort(); }
+bool CDataInputStream::NeedsBufferedRead(long) { abort(); }
+void CDataInputStream::InternalReadUnbuffered(unsigned char*,long) { abort(); }
 
-template<class T> class CArray { public:
- T* Begin;T* End;T* Capacity;
- unsigned long Size()const{return (unsigned long)(End-Begin);}
- T* GetData(){return Size()>0?Begin:(T*)this;}
- void Resize(unsigned long,const T&); // 0x00517900
-};
-class CChunkedFileLoader;
-struct C3DMeshFileXTriangleStripChunkMethods : C3DMeshFileXTriangleStripChunk {
- CArray<unsigned short>& Indices(){return *(CArray<unsigned short>*)StripVertices;}
- void ReadFromFile(CDataInputStream&,unsigned long,CChunkedFileLoader&);
-};
-void C3DMeshFileXTriangleStripChunkMethods::ReadFromFile(CDataInputStream& input,unsigned long,CChunkedFileLoader&) {
- CInputStreamAccess& in=(CInputStreamAccess&)input;
- unsigned long count=in.ReadULong();
- Indices().Resize(count,0);
- in.Read(Indices().GetData(),Indices().Size()*sizeof(unsigned short));
-}
+CChunkedFileLoader::CChunkedFileLoader(const char*) : ReadUnknownChunkTypes(0) {}
+CChunkedFileLoader::~CChunkedFileLoader() {}
+CChunkedFileChunk::CChunkedFileChunk(const char* tag) : Parent(0) {memcpy(ChunkType, tag, 5);}
+CChunkedFileChunk::~CChunkedFileChunk() {}
+const CCharString CChunkedFileChunk::GetChunkDescription() const {abort();}
+const CCharString CChunkedFileChunk::GetChunkInfo() const {abort();}
+int CChunkedFileChunk::IsSuperChunk() const {return 0;}
+int CChunkedFileChunk::IsUnknownType() const {return 0;}
+CChunkedFileSuperChunk* CChunkedFileChunk::GetAsSuperChunk() {return 0;}
+const CChunkedFileSuperChunk* CChunkedFileChunk::GetAsSuperChunk() const {return 0;}
+CChunkedFileChunk* CChunkedFileChunk::InitNewInstance(CChunkedFileChunk*) const {abort();}
+const CCharString C3DMeshFileXTriangleStripChunk::GetChunkDescription() const {abort();}
+void C3DMeshFileXTriangleStripChunk::WriteToFile(CDataOutputStream&, CChunkedFileSaver&) const {abort();}
+CChunkedFileChunk* C3DMeshFileXTriangleStripChunk::CreateNewInstance() const {abort();}
+template void std::vector<unsigned short>::resize(unsigned int, const unsigned short&);
 
-
-class CChunkedFileLoader { public:};
-static int errors,slowCalls,resizeCalls;
-static CInputStreamAccess* expectedStream;
-static CArray<unsigned short>* expectedArray;
-static void Check(bool b){if(!b)++errors;}
-void CInputStreamAccess::ReadWithSrcChunkOverflow(unsigned char* out,long size) {
- Check(this==expectedStream);Check(size>0);++slowCalls;
- memcpy(out,CurrentSourcePtr,(unsigned int)size);CurrentSourcePtr=(unsigned char*)CurrentSourcePtr+size;
- StreamPos+=size;SourceChunkBytesRemaining=0;
+int main() {
+    C3DMeshFileXTriangleStripChunk chunk;
+    CChunkedFileLoader loader("XTST");
+    unsigned short expected[65];
+    for (unsigned step = 0; step < 195; ++step) {
+        unsigned long count = (step * 43) % 65;
+        memcpy(buffer, &count, 4);
+        for (unsigned i = 0; i < count; ++i) expected[i] = (unsigned short)(65535 - step * i);
+        memcpy(buffer + 4, expected, count * 2);
+        byteCount = 4 + count * 2;
+        unsigned long footer = 0xa5870123;
+        memcpy(buffer + byteCount, &footer, 4);
+        byteCount += 4;
+        available = step % 3 == 0 ? byteCount : step % 3 == 1 ? 4 : 0;
+        overflowCalls = 0;
+        CMemoryDataInputStream stream;
+        chunk.C3DMeshFileXTriangleStripChunk::ReadFromFile(stream, byteCount - 4, loader);
+        if (stream.GetPosition() != byteCount - 4 || chunk.GetCount() != count) return 1;
+        unsigned slow = (available < 4) + (count && available < 4 + 2 * count);
+        if (overflowCalls != slow) return 2;
+        for (unsigned j = 0; j < count; ++j) if (chunk.GetStripVertex(j) != expected[j]) return 3;
+        if (stream.ReadULONG() != footer) return 4;
+    }
+    puts("00aa6960_TEST PASS");
+    return 0;
 }
-template<class T> void CArray<T>::Resize(unsigned long count,const T& fill) {
- Check(this==expectedArray);Check(fill==0);++resizeCalls;
- delete[] Begin;Begin=new T[count];End=Capacity=Begin+count;
- for(unsigned long i=0;i<count;++i)Begin[i]=fill;
-}
-static void Run(unsigned int count,long available,int slowExpected) {
- unsigned short values[]={0,65535,17,40000,3};unsigned char bytes[14];
- memcpy(bytes,&count,4);memcpy(bytes+4,values,count*2);
- C3DMeshFileXTriangleStripChunkMethods chunk;CInputStreamAccess stream;CChunkedFileLoader loader;
- CArray<unsigned short>& indices=chunk.Indices();indices.Begin=new unsigned short[2];indices.End=indices.Capacity=indices.Begin+2;
- stream.StreamPos=40;stream.StreamSize=900;stream.CurrentSourcePtr=bytes;stream.SourceChunkBytesRemaining=available;
- expectedStream=&stream;expectedArray=&indices;slowCalls=resizeCalls=0;
- chunk.ReadFromFile(stream,4+count*2,loader);
- Check(indices.Size()==count && resizeCalls==1 && slowCalls==slowExpected);
- Check(stream.StreamPos==44+count*2 && stream.CurrentSourcePtr==bytes+4+count*2);
- Check(stream.SourceChunkBytesRemaining==(slowExpected?0:available-4-count*2));
- for(unsigned int i=0;i<count;++i)Check(indices.Begin[i]==values[i]);
- delete[] indices.Begin;
-}
-int main(){Run(5,14,0);Run(3,4,1);Run(2,0,2);Run(0,4,0);Run(0,0,1);printf("00aa6960_TEST %s\n",errors?"FAIL":"PASS");return errors?1:0;}

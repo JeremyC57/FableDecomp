@@ -5,7 +5,7 @@
 // Identity: Ego_r.pdb ?SetThingToNotAvoid@CAIStateGroup_MinionFollowThing@@IAEXPBVCThing@@@Z (protected); the only caller
 //   is this class's Update (0x009219C9). The catalog label "CAIStateGroup_MinionFollowThing_AssignTask" is an autoname.
 // Callees: CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x0040F020 (non-const copy),
-//   CTCCreatureNavigation::SetThingToIgnore(const CThing*) 0x006CBE30 (manifest "CVillageTaskCarryCrate::AssignCreatureToTask"
+//   CTCCreatureNavigation::SetPThingToNotAvoid(const CThing*) 0x006CBE30 (manifest "CVillageTaskCarryCrate::AssignCreatureToTask"
 //   is propagated; the landed Cleanup 0x00921870 names it).
 // Layout: PBrain +0x04 -> PCreature +0x18; the thing's interface bitset at +0x20 (interface 7 = the sign bit of byte +0x20,
 //   `test cl,cl ; jns`), the sorted {type, component} vector map at +0x44.
@@ -26,7 +26,7 @@ class CAIBrain { public:
 };
 
 class CTCCreatureNavigation { public:                  // interface 7
-    void SetThingToIgnore(const CThing* thing); // 0x006CBE30
+    void SetPThingToNotAvoid(const CThing* thing); // 0x006CBE30
 };
 
 class CAIStateGroupBase { public:
@@ -44,5 +44,5 @@ void CAIStateGroup_MinionFollowThing::SetThingToNotAvoid(const CThing* thing)
 {
     CTCCreatureNavigation* navigation;
     if (PBrain->PCreature->GetTC(TCI_NAVIGATION, &navigation))
-        navigation->SetThingToIgnore(thing);
+        navigation->SetPThingToNotAvoid(thing);
 }

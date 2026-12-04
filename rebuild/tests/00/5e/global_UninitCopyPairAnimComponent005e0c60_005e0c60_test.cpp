@@ -1,60 +1,73 @@
-// Behaviour test for 005e0c60: placement-copy pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase>> entries, bumping each non-null component's intrusive count
-#include <cstdio>
+#include <stdio.h>
+#include <stdlib.h>
 #include <new>
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FROM_RAW
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+#define FABLE_RETAIL_ANIMCOMPONENT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_VECTOR
 
-enum EAnimComponent { ANIM_COMPONENT_NONE = 0, ANIM_COMPONENT_A = 3, ANIM_COMPONENT_B = 7 };
-
-class CAnimComponentBase { public:
-    virtual void Destroy(int flags) { (void)flags; }
-    virtual void Delete() { }
-    unsigned int IVRefCount;
-    CAnimComponentBase() : IVRefCount(0) { }
-    virtual ~CAnimComponentBase() { }
+#define FABLE_RETAIL_CDEFSTRING_TRANSFER
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#include "engine/CAnimationEntry.h"
+#include "engine/CDataInputStream.h"
+#include "engine/CAnimComponentBase.h"
+static unsigned released;
+void CIVCountedPointeeBase::Delete() const { ++released; }
+class Component : public CAnimComponentBase {
+public:
+    EAnimComponent GetType() const { return ANIM_COMPONENT_COMBAT_MISC; }
+    bool Initialise(CPersistContext&, const CCharString&) { abort(); return false; }
+    CAnimComponentBase* Alloc() const { abort(); return 0; }
+    CAnimComponentBase* Clone() const { abort(); return 0; }
+    void TransferBinaryIn(CMemoryDataInputStream&) { abort(); }
+    void TransferBinaryOut(CDataOutputStream&) const { abort(); }
+    void SetDefaultValue() { abort(); }
 };
+typedef CIVCountedPointer<CAnimComponentBase> Handle;
+typedef std::pair<EAnimComponent,Handle> Entry;
 
-struct CIVCountedPointer {
-    CAnimComponentBase* Object;
-    CIVCountedPointer() : Object(0) { }
-    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
-    {
-        if (Object)
-            ++Object->IVRefCount;
+// The original TransferBinaryIn compiland also contains input-stream callbacks.
+// The range operations tested below never read a stream or grow the registry.
+void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char*, long) { abort(); }
+void CDefString::TransferBinaryIn(CDataInputStream&) { abort(); }
+CVectorMap<EAnimComponent,Handle> CAnimationEntry::RegisteredComponentsByType;
+namespace std { template<> void vector<Entry>::reserve(unsigned int) { abort(); } }
+
+static void require(bool ok) { if (!ok) abort(); }
+int main() {
+    for (unsigned n = 0; n <= 12; ++n) {
+        Component component;
+        {
+            Handle owner(&component);
+            union Storage { unsigned long alignment; unsigned char bytes[sizeof(Entry)*16]; };
+            Storage firstStorage, secondStorage;
+            Entry* first = reinterpret_cast<Entry*>(firstStorage.bytes);
+            Entry* second = reinterpret_cast<Entry*>(secondStorage.bytes);
+            for (unsigned i = 0; i < n; ++i)
+                new(first+i) Entry(static_cast<EAnimComponent>(i), owner);
+            require(component.GetRefCount() == long(1+n));
+
+            Entry* end = std::__uninitialized_copy(first, first+n, second, std::__false_type());
+            require(end == second+n && component.GetRefCount() == long(1+2*n));
+            for (unsigned i = 0; i < n; ++i) {
+                require(second[i].first == first[i].first && second[i].second.Get() == &component);
+                first[i].~Entry();
+            }
+            require(component.GetRefCount() == long(1+n));
+            for (unsigned j = 0; j < n; ++j) second[j].~Entry();
+
+            require(component.GetRefCount() == 1);
+        }
+        require(released == n+1);
     }
-};
-
-struct PairAnimComponent {
-    EAnimComponent    first;
-    CIVCountedPointer second;
-    PairAnimComponent() : first(ANIM_COMPONENT_NONE) { }
-    PairAnimComponent(const PairAnimComponent& other) : first(other.first), second(other.second) { }
-};
-
-struct FalseType { FalseType() { } };
-
-PairAnimComponent* UninitCopy(const PairAnimComponent* first, const PairAnimComponent* last, PairAnimComponent* result, const FalseType&)
-{
-    for (; first != last; ++first, ++result)
-        new (result) PairAnimComponent(*first);
-    return result;
-}
-
-int main()
-{
-    CAnimComponentBase comp;
-    comp.IVRefCount = 2;
-    PairAnimComponent src[3];
-    src[0].first = ANIM_COMPONENT_A; src[0].second.Object = &comp;
-    src[1].first = ANIM_COMPONENT_B; src[1].second.Object = 0;
-    src[2].first = ANIM_COMPONENT_NONE; src[2].second.Object = &comp;
-    void* raw = ::operator new(3 * sizeof(PairAnimComponent));
-    PairAnimComponent* dst = static_cast<PairAnimComponent*>(raw);
-    PairAnimComponent* end = UninitCopy(src, src + 3, dst, FalseType());
-    bool ok = end == dst + 3;
-    for (int i = 0; i < 3; ++i)
-        ok = ok && dst[i].first == src[i].first && dst[i].second.Object == src[i].second.Object;
-    ok = ok && comp.IVRefCount == 4;
-    ::operator delete(raw);
-    if (!ok) { std::printf("005e0c60_TEST FAIL\n"); return 1; }
-    std::printf("005e0c60_TEST PASS\n");
+    printf("005e0c60_TEST PASS 13 typed animation component ranges\n");
     return 0;
 }

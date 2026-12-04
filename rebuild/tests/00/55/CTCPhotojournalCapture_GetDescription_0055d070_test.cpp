@@ -1,61 +1,88 @@
-// Behaviour test for CTCPhotojournalCapture::GetDescription (0x0055D070): the caption length is the file's last dword,
-// the caption (UTF-16, null-terminated) sits just before it; lengths outside 0..512 give the empty string -- through a
-// copy of the model over an in-memory file.
-#include <cstdio>
-#include <cstring>
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_CAFILE_NOVTABLE
+// Leaf: ?GetDescription@CTCPhotojournalCapture@@SI?AVCWideString@@ABV2@@Z
+#define FABLE_RETAIL_CWIDESTRING_NULLSTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#define FABLE_RETAIL_PHOTOJOURNAL_GET_DESCRIPTION
+#include "engine/CTCPhotojournalCapture.h"
+#include "engine/CDiskFileWin32.h"
+void* __cdecl operator new[](unsigned int);
+void __cdecl operator delete[](void*);
+#include <io.h>
+#include <wchar.h>
+#include "engine/CFileInformation.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static const unsigned char* content;
+static long contentSize;
+static const CWideString* filenameExpected;
+static unsigned opens,closes,conversions,baseCount,baseEnds,stringsMade,stringsEnded;
+static bool isCaption,allowTemporary;
+static FILE* sourceFile;
+static wchar_t caption[264];
+CCharString::CCharString(const char* p,long):PStringData(reinterpret_cast<CCharStringData*>(const_cast<char*>(p))) {}
+CCharString::CCharString(const CCharString& other):PStringData(other.PStringData) {}
+CCharString::~CCharString() {}
+CCharString::operator const char*() const { return reinterpret_cast<const char*>(PStringData); }
+CWideString::CWideString(const wchar_t* p) { if(wcslen(p)>=264)abort();wcscpy(caption,p);PStringData=reinterpret_cast<CWideStringData*>(caption); }
+CWideString::CWideString(const CWideString& x):PStringData(x.PStringData) {}
+CWideString::operator const wchar_t*() const {return PStringData?reinterpret_cast<const wchar_t*>(PStringData):L"";}
+CWideString CWideString::NullString;
 
-typedef unsigned short wchar16;
-
-struct MemoryFile {
-    const unsigned char* data; int Length; int Position; int closes;
-    MemoryFile(const unsigned char* d, int n) : data(d), Length(n), Position(0), closes(0) {}
-    void SetPosition(int p) { Position = p; }
-    void Read(void* out, int size) { std::memcpy(out, data + Position, size); Position += size; }
-    void Close() { ++closes; }
-};
-
-static int Describe(MemoryFile& file, wchar16* out)          // returns the caption length in characters, -1 = empty string
+CBaseClassNonCopyable::CBaseClassNonCopyable(){++baseCount;}
+CBaseClassNonCopyable::~CBaseClassNonCopyable(){++baseEnds;}
+CBaseClass::CBaseClass() {}
+CBaseClass::~CBaseClass(){}
+CWideString::CWideString() : PStringData(0) {++stringsMade;}
+CWideString::~CWideString(){++stringsEnded;}
+CWideString CCharString::ToWideString() const {++conversions;return CWideString();}
+bool CAFile::IsIOFinished() const {abort();return false;}
+long CAFile::GetAlignment() const {abort();return 0;}
+CFileInformation CAFile::GetFileInformation(){abort();return CFileInformation();}
+void CDiskFileWin32::Open(const CWideString& name, FileAccessType mode, unsigned long flags)
 {
-    int fileLength = file.Length;
-    file.SetPosition(fileLength - 4);
-    int descriptionLength;
-    file.Read(&descriptionLength, 4);
-    if (descriptionLength >= 0 && descriptionLength <= 0x200) {
-        file.SetPosition(fileLength - descriptionLength - 4);
-        wchar16* buffer = new wchar16[descriptionLength];
-        file.Read(buffer, descriptionLength);
-        int n = 0;
-        while (buffer[n]) { out[n] = buffer[n]; ++n; }
-        out[n] = 0;
-        delete[] buffer;
-        file.Close();
-        return n;
-    }
-    file.Close();
-    out[0] = 0;
-    return -1;
+    if ((!allowTemporary && &name!=filenameExpected) || mode!=(isCaption?FILE_ACCESS_READ_WRITE:FILE_ACCESS_READ) || flags!=2 || Opened)abort();
+    sourceFile=tmpfile();
+    if(!sourceFile || fwrite(content,1,contentSize,sourceFile)!=(unsigned long)contentSize ||
+       fflush(sourceFile) || fseek(sourceFile,0,SEEK_SET))abort();
+    ++opens;Opened=true;Length=contentSize;Position=0;WinFileHandle=reinterpret_cast<void*>(_get_osfhandle(_fileno(sourceFile)));
 }
+void CDiskFileWin32::Close(){if(Opened){++closes;Opened=false;fclose(sourceFile);}}
+void CDiskFileWin32::Write(const void*,long,CASuspendableProcess*){abort();}
+void CDiskFileWin32::SetPosition(long pos){if(pos<0 || pos>Length || fseek(sourceFile,pos,SEEK_SET))abort();Position=pos;}
+void CDiskFileWin32::MovePosition(long){abort();}
+void CDiskFileWin32::SetLength(long){abort();}
+bool CDiskFileWin32::IsOpen() const {return Opened;}
+CWideString CDiskFileWin32::GetPathname() const {abort();return CWideString();}
+CAFile* CDiskFileWin32::Clone() const {abort();return 0;}
+CFileInformation CDiskFileWin32::GetFileInformation(){abort();return CFileInformation();}
 
-int main()
-{
-    unsigned char image[64];
-    std::memset(image, 0xAB, sizeof(image));                 // picture bytes
-    const wchar16 caption[] = { 'H', 'i', '!', 0 };
-    int bytes = sizeof(caption);
-    std::memcpy(image + 64 - 4 - bytes, caption, bytes);
-    std::memcpy(image + 60, &bytes, 4);
-    MemoryFile f(image, 64);
-    wchar16 text[64];
-    if (Describe(f, text) != 3 || text[0] != 'H' || text[2] != '!' || f.closes != 1) { std::printf("0055d070_TEST FAIL\n"); return 1; }
-
-    int bad = 0x201;
-    std::memcpy(image + 60, &bad, 4);
-    MemoryFile g(image, 64);
-    if (Describe(g, text) != -1 || text[0] != 0 || g.closes != 1) { std::printf("0055d070_TEST FAIL\n"); return 1; }
-    int negative = -2;
-    std::memcpy(image + 60, &negative, 4);
-    MemoryFile h(image, 64);
-    if (Describe(h, text) != -1) { std::printf("0055d070_TEST FAIL\n"); return 1; }
-    std::printf("0055d070_TEST PASS\n");
-    return 0;
+void CDiskFileWin32::Read(void* target,long n,CASuspendableProcess* process) {
+    if(!Opened || process || n<0 || Position+n>Length || fread(target,1,n,sourceFile)!=static_cast<unsigned long>(n))abort();
+    Position+=n;
+}
+int main(){CWideString path;filenameExpected=&path;
+    allowTemporary=false; isCaption=true;
+    for(unsigned len=1;len<=40;++len) {
+        unsigned char bytes[140]; wchar_t letters[44];
+        for(unsigned j=0;j<len;++j)letters[j]=wchar_t('A'+j%23);letters[len]=0;
+        unsigned nbytes=(len+1)*2;memcpy(bytes,letters,nbytes);memcpy(bytes+nbytes,&nbytes,4);
+        content=bytes;contentSize=nbytes+4;
+        CWideString res=CTCPhotojournalCapture::GetDescription(path);
+        if(wcscmp(res,letters)!=0)return 5;
+    }
+    for(unsigned k=0;k<2;++k){
+        long invalid=k?513:-1;content=reinterpret_cast<const unsigned char*>(&invalid);contentSize=4;
+        CWideString res=CTCPhotojournalCapture::GetDescription(path);
+        if(*static_cast<const wchar_t*>(res))return 6;
+    }
+    puts("0055d070_TEST PASS");return 0;
 }

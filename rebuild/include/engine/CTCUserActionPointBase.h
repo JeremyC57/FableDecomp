@@ -15,6 +15,10 @@
 #endif
 #include "engine/CTCBase.h"
 #include "engine/ETCInterfaceType.h"
+#ifdef FABLE_RETAIL_SINGLE_USER_ACTION_POINTS_CREATE
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#endif
 class CThing;
 class C3DVector;
 class CRightHandedSet;
@@ -29,9 +33,20 @@ public:
     bool IsActionPointFree() const;
 #endif
     void SetActionPointAsFree(long index);                               // 0x007FEF40
+#ifdef FABLE_RETAIL_SINGLE_USER_ACTION_POINTS_CREATE
+protected:
+    std::vector<long> FreeActionPointIndexes;                            // +0x0c
+    std::vector<long> BlockedActionPointIndexes;                         // +0x18
+    long          NumberOfActionPoints;                                  // +0x24
+    long          FrameOfNextCheck;                                      // +0x28
+    CIntelligentPointer<CThing> PThing;                                  // +0x2c
+#endif
 };
 class CTCSingleUserActionPoints : public CTCUserActionPointBase {
 public:
+#ifdef FABLE_RETAIL_SINGLE_USER_ACTION_POINTS_CREATE
+    virtual void OnCreate();
+#endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_SINGLE_USER_ACTION_POINTS; }
 #ifdef FABLE_RETAIL_SIT_ROUND_CAMPFIRE_PASS27
     explicit CTCSingleUserActionPoints(CThing& thing);

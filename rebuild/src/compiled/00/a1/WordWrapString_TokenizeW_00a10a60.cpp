@@ -18,11 +18,11 @@ extern "C" size_t __cdecl wcslen(const wchar_t* s);                             
 extern "C" wchar_t* __cdecl wcsncpy(wchar_t* d, const wchar_t* s, size_t n);     // 0x00BFEB04
 void* __cdecl operator new(unsigned int size);                                   // 0x00BFEA1A
 void  __cdecl operator delete(void* block);                                      // 0x00BFE9BC
-extern unsigned long g_WordWrapOptions;                                          // 0x013CE760
+extern unsigned int g_uOption;                                          // 0x013CE760
 
 static __declspec(noinline) bool IsNonBeginningChar(wchar_t ch)   // 0x00A0FE80
 {
-    if (!(g_WordWrapOptions & 1))
+    if (!(g_uOption & 1))
         return false;
     return
         ch == 0xFF0C || ch == 0xFF0E || ch == 0xFF1A || ch == 0xFE30 || ch == 0xFE50 || ch == 0x00B7 || ch == 0xFE56 || ch == 0xFF5D ||
@@ -39,7 +39,7 @@ static __declspec(noinline) bool IsNonBeginningChar(wchar_t ch)   // 0x00A0FE80
 
 static __declspec(noinline) bool IsNonEndingChar(wchar_t c)        // 0x00A10170
 {
-    if (!(g_WordWrapOptions & 1))
+    if (!(g_uOption & 1))
         return false;
     return c == 0x3010 || c == 0x300C || c == 0xFE5D || c == 0x301D || c == 0x005B || c == 0x3014 || c == 0x3008
         || c == 0xFE59 || c == 0x2018 || c == 0x2035 || c == 0x007B || c == 0xFF5B || c == 0x300E || c == 0xFE5B
@@ -49,7 +49,7 @@ static __declspec(noinline) bool IsNonEndingChar(wchar_t c)        // 0x00A10170
 
 static __declspec(noinline) bool IsEastAsianChar(wchar_t c)        // 0x00A10240
 {
-    if (g_WordWrapOptions & 4) {
+    if (g_uOption & 4) {
         if ((c >= 0x1100 && c <= 0x11FF) || (c >= 0x3130 && c <= 0x318F) || (c >= 0xAC00 && c <= 0xD7A3))
             return false;
     }

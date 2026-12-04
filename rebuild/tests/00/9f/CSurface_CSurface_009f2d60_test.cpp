@@ -1,46 +1,26 @@
-#include <cstdio>
-static int g_addRefs = 0, g_releases = 0;
-struct IDirect3DSurface9 {
-    long m_refs;
-    virtual unsigned long AddRef() { ++g_addRefs; return ++m_refs; }
-    virtual unsigned long Release() { ++g_releases; return --m_refs; }
-    virtual ~IDirect3DSurface9() {}
-};
-class CSurface {
-public:
-    virtual ~CSurface() {}
-    IDirect3DSurface9* PD3DSurface;
-    unsigned long      AllocationSource;
-    void*              PAllocatedMemory;
-    CSurface() : PD3DSurface(0), AllocationSource(0), PAllocatedMemory(0) {}
-    void Uninitialise()
-    {
-        if (PD3DSurface) {
-            PD3DSurface->Release();
-            PD3DSurface = 0;
-            AllocationSource = 0;
-        }
+#pragma comment(linker,"/alternatename:?Uninitialise@CSurface@@QAEXXZ=@release_resource@4")
+#pragma comment(linker,"/alternatename:@surface_copy@12=??0CSurface@@QAE@ABV0@@Z")
+#pragma comment(linker,"/alternatename:@surface_delete@12=??_GCSurface@@UAEPAXI@Z")
+#pragma comment(linker,"/alternatename:_surface_table=??_7CSurface@@6B@")
+#include <stdlib.h>
+extern "C" void unused_dependency(){abort();}
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+struct ComSurface {void** vtable;unsigned refs;};static unsigned adds,release_count;static void* observed;
+extern "C" unsigned __stdcall add_ref(ComSurface* self){++adds;return ++self->refs;}
+extern "C" void __fastcall release_resource(void* p){observed=p;++release_count;}
+extern "C" void* __fastcall surface_copy(void*,void*,const void*);
+extern "C" void* __fastcall surface_delete(void*,void*,unsigned);
+extern "C" unsigned char surface_table[];
+int main(){
+    void* slots[3]={0,(void*)&add_ref,0};ComSurface com={slots,0};unsigned extra=42;
+    for(unsigned source=0;source<4;++source)for(unsigned present=0;present<2;++present){
+        unsigned in[4]={0,present?(unsigned)&com:0,source,(unsigned)&extra};unsigned out[4]={0,0,0,12345};unsigned old=adds;
+        if(surface_copy(out,0,in)!=out || out[0]!=(unsigned)surface_table || out[1]!=in[1] || out[2]!=source || out[3]!=(source==2?in[3]:12345) || adds!=old+present)return 1;
+        if(surface_delete(out,0,0)!=out || observed!=out)return 1;
     }
-    CSurface(const CSurface& other)
-    {
-        PD3DSurface = other.PD3DSurface;
-        AllocationSource = other.AllocationSource;
-        if (AllocationSource == 2)
-            PAllocatedMemory = other.PAllocatedMemory;
-        if (PD3DSurface)
-            PD3DSurface->AddRef();
-    }
-};
-int main()
-{
-    IDirect3DSurface9 d3d; d3d.m_refs = 1;
-    int memory = 0;
-    CSurface a; a.PD3DSurface = &d3d; a.AllocationSource = 2; a.PAllocatedMemory = &memory;
-    CSurface b(a);
-    if (b.PD3DSurface != &d3d || b.AllocationSource != 2 || b.PAllocatedMemory != &memory || d3d.m_refs != 2 || g_addRefs != 1) { std::printf("009f2d60_TEST FAIL\n"); return 1; }
-    CSurface c; c.AllocationSource = 1; c.PAllocatedMemory = &memory;
-    CSurface d(c);
-    if (d.PD3DSurface != 0 || d.AllocationSource != 1 || g_addRefs != 1) { std::printf("009f2d60_TEST FAIL\n"); return 1; }
-    std::printf("009f2d60_TEST PASS\n");
-    return 0;
+    if(release_count!=8)return 1;
+    unsigned* p=(unsigned*)::operator new(16);memset(p,0,16);surface_delete(p,0,1);if(observed!=p || release_count!=9)return 1;
+    puts("0041c9c0_TEST PASS");puts("009f2d60_TEST PASS");return 0;
 }

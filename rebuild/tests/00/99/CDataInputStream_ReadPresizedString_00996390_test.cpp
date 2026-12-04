@@ -1,38 +1,110 @@
-// behaviour test for 00996390 CDataInputStream::ReadPresizedString (host g++/VC)
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAINPUTSTREAM_LOADGAME_PASS24
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#include "engine/CDataInputStream.h"
+#include "engine/CArray.h"
+#include "fable_string.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-class CCharString { public: char* s; CCharString(const char* t, long n = -1) { s = strdup(t); } CCharString(const CCharString& o) { s = strdup(o.s); } ~CCharString() { free(s); } };
-namespace N_00411910 { struct CByteArray { unsigned char* b; unsigned char* e; unsigned char* c; CByteArray(unsigned long n) { b = (unsigned char*)calloc(n ? n : 1, 1); e = b + n; c = e; } ~CByteArray() { free(b); }
-    unsigned char* GetData() { return e - b != 0 ? b : (unsigned char*)this; } unsigned char& operator[](long i) { return b[i]; } }; } using N_00411910::CByteArray;
-struct Stream {
-    unsigned long StreamPos; long StreamSize; void* CurrentSourcePtr; unsigned long SourceChunkStreamPos; long SourceChunkBytesRemaining;
-    int overflowCalls;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size) { ++overflowCalls; memset(buffer, 0, size); }
-    static bool IsValidPosition(long long p) { return p >= 0 && p <= 0x7fffffff; }
-    void Read(void* buffer, long size) {
-        if (size <= 0) return;
-        long long np = (long long)(StreamPos + size);
-        if (!IsValidPosition(np)) return;
-        if (size <= SourceChunkBytesRemaining) { memcpy(buffer, CurrentSourcePtr, size); CurrentSourcePtr = (unsigned char*)CurrentSourcePtr + size; SourceChunkBytesRemaining -= size; StreamPos += size; }
-        else ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-    long ReadLong() { long v = 0; Read(&v, 4); return v; }
-    CCharString ReadPresizedString() {
-        long length = ReadLong();
-        if (length) { CByteArray buffer(length + 1); Read(buffer.GetData(), length); buffer[length] = 0; CCharString result((const char*)buffer.GetData(), -1); return result; }
-        else return CCharString("", -1);
-    }
+
+#ifndef FABLE_FIXTURE_EXTERNAL_BUFFER
+template std::vector<char>::vector(unsigned int);
+#endif
+
+namespace {
+struct StringRecord {
+    const CCharString* owner;
+    char text[96];
 };
-int main() {
-    unsigned char data[16] = { 5, 0, 0, 0, 'h', 'e', 'l', 'l', 'o', 0, 0, 0, 0, 9, 9, 9 };
-    Stream s = { 0, 100, data, 0, 16, 0 };
-    CCharString a = s.ReadPresizedString();
-    CCharString b = s.ReadPresizedString();
-    bool ok = strcmp(a.s, "hello") == 0 && strcmp(b.s, "") == 0 && s.StreamPos == 13 && s.SourceChunkBytesRemaining == 3 && s.overflowCalls == 0;
-    s.SourceChunkBytesRemaining = 2;                       // the count no longer fits the chunk: the overflow path
-    CCharString c = s.ReadPresizedString();
-    ok = ok && s.overflowCalls == 1 && strcmp(c.s, "") == 0;
-    printf(ok ? "00996390_TEST PASS\n" : "00996390_TEST FAIL\n");
-    return ok ? 0 : 1;
+StringRecord strings[8];
+unsigned char serialized[128];
+unsigned int streamLength;
+unsigned int firstChunk;
+unsigned int splits;
+bool valid = true;
+
+StringRecord& lookup(const CCharString* object, bool create)
+{
+    for (unsigned int i = 0; i < 8; ++i) {
+        if (strings[i].owner == object)
+            return strings[i];
+    }
+    if (create) {
+        for (unsigned int i = 0; i < 8; ++i) {
+            if (!strings[i].owner) {
+                strings[i].owner = object;
+                strings[i].text[0] = 0;
+                return strings[i];
+            }
+        }
+    }
+    abort();
+}
+}
+CBaseClass::CBaseClass() {}
+CBaseClass::~CBaseClass() {}
+CBaseClassNonCopyable::CBaseClassNonCopyable() {}
+CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
+CDataStream::~CDataStream() {}
+CDataInputStream::CDataInputStream()
+    : StreamPos(0), StreamSize(streamLength), CurrentSourcePtr(serialized),
+      SourceChunkStreamPos(0), SourceChunkBytesRemaining(firstChunk) {}
+void CDataInputStream::Close() {}
+void CDataInputStream::SetPosition(unsigned long) { abort(); }
+void CDataInputStream::ReadCompressed(void*,long) { abort(); }
+void CDataInputStream::ReadZlibCompressed(void*,long) { abort(); }
+CCharString CDataInputStream::ReadNullTerminatedString() { abort(); }
+CWideString CDataInputStream::ReadNullTerminatedWString() { abort(); }
+void CDataInputStream::InternalReadNextSourceChunk(const unsigned char*&,long&) { abort(); }
+bool CDataInputStream::NeedsBufferedRead(long) { abort(); }
+void CDataInputStream::InternalReadUnbuffered(unsigned char*,long) { abort(); }
+void CDataInputStream::ReadWithSrcChunkOverflow(unsigned char* dst, long n)
+{
+    if (n < 0 || StreamPos + n > streamLength) abort();
+    memcpy(dst, serialized + StreamPos, n);
+    StreamPos += n;
+    CurrentSourcePtr = serialized + StreamPos;
+    SourceChunkStreamPos = StreamPos;
+    SourceChunkBytesRemaining = streamLength - StreamPos;
+    ++splits;
+}
+CCharString::CCharString(const char* text, long count) : PStringData(0)
+{
+    StringRecord& item = lookup(this, true);
+    if (count != -1 || strlen(text) >= sizeof(item.text)) abort();
+    strcpy(item.text, text);
+}
+CCharString::CCharString(const CCharString& rhs) : PStringData(0)
+{
+    strcpy(lookup(this, true).text, lookup(&rhs, false).text);
+}
+CCharString::~CCharString() { lookup(this, false).owner = 0; }
+
+int main()
+{
+    unsigned int cases = 0;
+    for (unsigned int len = 0; len <= 65; ++len) {
+        memcpy(serialized, &len, 4);
+        char expected[68];
+        for (unsigned int i = 0; i < len; ++i)
+            expected[i] = serialized[4 + i] = '!' + (i * 7 + len) % 83;
+        expected[len] = 0;
+        streamLength = 4 + len;
+        for (firstChunk = 0; firstChunk <= streamLength; ++firstChunk) {
+            splits = 0;
+            CDataInputStream stream;
+            CCharString value = stream.ReadPresizedString();
+            if (strcmp(lookup(&value, false).text, expected)
+                || stream.GetPosition() != streamLength
+                || splits != (firstChunk < streamLength ? 1U : 0U)) valid = false;
+            ++cases;
+        }
+    }
+    if (!valid) return 1;
+    printf("00996390_TEST PASS %u string and chunk boundaries\n", cases);
+    return 0;
 }

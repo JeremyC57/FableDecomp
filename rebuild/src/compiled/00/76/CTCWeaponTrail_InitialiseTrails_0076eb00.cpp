@@ -1,3 +1,4 @@
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
 // CTCWeaponTrail::InitialiseTrails() -- once the owner's graphics are loaded, collect the weapon-trail helper pairs: weapon_pos_a/b and weapon_pos_c/d when the mesh has them, then every further "weapon_pos_*" helper that occurs exactly twice; a projectile trail when the weapon def's two projectile helpers exist; then size the per-trail state vectors
 // Inline-budget: /d2inlT65 (band T65..T67; default and T68+ expand the loop's vector<CCharString>::push_back, T60..T64 call more sites):
 //   retail expands the first four push_backs (0x0076EB64..0x0076ECAE) and calls 0x0044BFF0 in the helper-name loop (0x0076EDB9).

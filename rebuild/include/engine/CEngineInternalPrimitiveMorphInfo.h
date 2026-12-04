@@ -10,6 +10,9 @@
 class C3DMesh2;
 class CEngineInternalPrimitiveMorphInfo {
 public:
+#ifdef FABLE_RETAIL_ENGINE_MORPH_INFO_DESTRUCTION
+ ~CEngineInternalPrimitiveMorphInfo();
+#endif
  const unsigned char* GetHiddenMaterials(const C3DMesh2&);
  // Both original PDB signatures and native00BA1490 call00BEC8D0; existing binding agrees.
  void InitialiseHiddenMaterials(const C3DMesh2&);

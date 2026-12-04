@@ -56,8 +56,8 @@ bool CTCSpecialAbilities::SetupBattleCharge()
 {
     if (Creature->HasTC(TCI_ASSASSIN_RUSH) || Creature->HasTC(TCI_BATTLE_CHARGE))
         return false;
-    CTCTargetingBase* targeting;
-    if (Creature->GetTC(&targeting)) {
+    const CTCTargetingBase* targeting;
+    if (Creature->PeekTC(&targeting)) {
         CThing* target = targeting->GetPTargetedThing();
         if (target && !target->IsDead() && (target->GetTypeFlags() & 8)) {
             bool zTargeting = false;

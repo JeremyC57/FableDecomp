@@ -1,5 +1,5 @@
 // GetThingDoingDamageFromCreatureAndEventName(CThing& creature, const CCharString& eventName, bool useCarrySlot, bool second, bool third) -- the thing whose helper points a strike event uses: the creature's carry-slot item named by the event's first helper point (right/left hand), else its living primary-slot weapon when that has the helper points, else the creature itself when it does, else null
-// Leaf: ?GetThingDoingDamageFromCreatureAndEventName@
+// Leaf: ?GetThingDoingDamageFromCreatureAndEventName@?A0x296f1dfd@@YIPAVCThing@@AAV2@ABVCCharString@@_N22@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +4.
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -49,7 +49,7 @@ void __cdecl operator delete(void* block);                                      
 #ifdef _MSC_VER
 __declspec(noinline)
 #endif
-void CCharString::UnassignString()                                              // 0x0099E9B0
+inline void CCharString::UnassignString()                                              // 0x0099E9B0
 {
     CCharStringData* p = PStringData;
     if (p != 0) {
@@ -64,14 +64,14 @@ void CCharString::UnassignString()                                              
 
 #pragma auto_inline(off)
 // Fidelity: same-TU strong definition of 0x0099EAE0 (retail TU-mate)
-CCharString::~CCharString()                                                     // 0x0099EAE0
+inline CCharString::~CCharString()                                                     // 0x0099EAE0
 {
     UnassignString();
     --g_CCharStringInstanceCount_013BD800;
 }
 
 // Fidelity: same-TU strong definition of 0x0099EC30 (retail TU-mate)
-CCharString::CCharString(const CCharString& other)                              // 0x0099EC30
+inline CCharString::CCharString(const CCharString& other)                              // 0x0099EC30
 {
     PStringData = 0;
     ++g_CCharStringInstanceCount_013BD800;

@@ -22,6 +22,9 @@ class CScriptInfo;class CScriptBase;class CScriptDataBase;class CRegion;
 #endif
 #if defined(FABLE_RETAIL_CQUESTMANAGER_REGIONLOCK) || defined(FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST_REGIONLOCK)   // e01: also for ACTIVEQUEST_REGIONLOCK
 class CRegion;
+#ifdef FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#include "stlport/fable_algorithm.h"
+#else
 namespace std {
 // STLport 4.6 _algobase.c: the random-access __find (out of line in retail: 0x004B74E0 for const CRegion* const*, __fastcall);
 // declared only (a row that needs VC7.1 to see it writes no memory defines the body in its TU) and _algobase.h find.
@@ -33,6 +36,7 @@ inline _InputIter find(_InputIter __first, _InputIter __last, const _Tp& __val) 
     return __find(__first, __last, __val, random_access_iterator_tag());
 }
 }
+#endif
 #endif
 #include "fable_string.h"
 #ifdef FABLE_RETAIL_CQUESTMANAGER_BOASTUI
@@ -161,6 +165,9 @@ public:
     // ?DeactivateAllQuests@CQuestManager@@QAEXXZ (0x004B4450), out of line. Declarations only.
 public:
     void LoadGameState(CPersistContext& context);                       // 0x004B6380
+#ifdef FABLE_RETAIL_QUEST_MANAGER_LIFECYCLE
+    virtual ~CQuestManager();
+#endif
     void DeactivateAllQuests();                                         // 0x004B4450
 #endif
 public:
@@ -509,6 +516,13 @@ public:
     long GetIndexFromRegisteredQuest(const CCharString& name) const;   // 0x004AF740
 #endif
 private:
+#ifdef FABLE_RETAIL_QUEST_MANAGER_DEACTIVATE
+    void DeactivateQuest(CCountedPointer<CActiveQuest> quest, unsigned long reason);
+public:
+    void ClearQuestPersistScript(const CCharString& name);
+    void RemoveActiveQuestCardAndMakeAvailableAgain(const CCharString& name,bool available);
+private:
+#endif
     void ActivateQuests(const CArray<CActivateQuestInfo>& quests);   // 0x004B3CE0
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUESTS
     // (wf4, row 0x004B3CE0) Ego_r.pdb / FableWin.pdb ?AllocateQuestID@CQuestManager@@AAEJXZ (private; out of line in Ego_r at
@@ -536,7 +550,11 @@ private:
     void SaveMasterScriptDataToGameState(CScriptDataBase& data, const CCharString& quest_name);   // 0x004B5030
 #endif
 private:
-    unsigned char _pad_0x04[0x0c - 0x04];                    // +0x04 PGameScriptThingManager (CCountedPointer)
+#ifdef FABLE_RETAIL_QUEST_MANAGER_LIFECYCLE
+    CCountedPointer<class CGameScriptThingManager> PGameScriptThingManager;
+#else
+    unsigned char _pad_0x04[0x0c - 0x04];
+#endif                    // +0x04 PGameScriptThingManager (CCountedPointer)
     NQuestManager::CRuntimeQuestPersistence RuntimeQuestPersistence;   // +0x0c (0x20 bytes)
 #ifdef FABLE_RETAIL_CQUESTMANAGER_SAVEGAMESTATE
     // (chunk Q25, needs FABLE_RETAIL_CQUESTMANAGER_ACTIVEQUEST) the two members typed, Ego_r.pdb types at the retail offsets.
@@ -587,7 +605,12 @@ private:
     std::list<CBoast> TempBoasts;                            // +0x70
 #ifdef FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
-    unsigned char _pad_0x74[0x78 - 0x74];                    // +0x74 Objectives
+#ifdef FABLE_RETAIL_QUEST_MANAGER_LIFECYCLE
+    class CObjective;
+    std::list<CObjective> Objectives;
+#else
+    unsigned char _pad_0x74[0x78 - 0x74];
+#endif                    // +0x74 Objectives
     CScriptInfoManager* ScriptInfoManager;                   // +0x78 (ActivateMultipleQuests 0x004B42E4 `mov ecx,[edi+78h]`)
 #else
     unsigned char _pad_0x74[0x7c - 0x74];                    // +0x74 Objectives, ScriptInfoManager
@@ -599,10 +622,18 @@ private:
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVATEQUESTS
     // Nested opt-in (wf4, row 0x004B3CE0 ActivateQuests, for the same-TU body of LoadResourcesForQuests 0x004B2510): Ego_r.pdb
     // DayActive +0x8c / NightActive +0x8d (LoadResourcesForQuests 0x004B2510 reads both; the default branch below names them too).
-    unsigned char _pad_0x88[0x8c - 0x88];                    // +0x88 PQuestCurrentlyRunning
+#ifdef FABLE_RETAIL_QUEST_MANAGER_LIFECYCLE
+    CActiveQuest* PQuestCurrentlyRunning;
+#else
+    unsigned char _pad_0x88[0x8c - 0x88];
+#endif                    // +0x88 PQuestCurrentlyRunning
     bool DayActive;                                          // +0x8c
     bool NightActive;                                        // +0x8d
-    unsigned char _pad_0x8e[0x8f - 0x8e];                    // +0x8e WorldDestructed
+#ifdef FABLE_RETAIL_QUEST_MANAGER_LIFECYCLE
+    bool WorldDestructed;
+#else
+    unsigned char _pad_0x8e[0x8f - 0x8e];
+#endif                    // +0x8e WorldDestructed
 #else
     unsigned char _pad_0x88[0x8f - 0x88];                    // +0x88 PQuestCurrentlyRunning .. WorldDestructed
 #endif
@@ -614,7 +645,12 @@ private:
     long NumberOfQuestsBetweenStartAndFinishScreens;         // +0x98 (LoadGameState 0x004B5ECD)
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ACTIVATEMULTIPLEQUESTS
     std::set<CCharString> QuestsWithResourcesLoadedThatAreNotActivated;   // +0x9c (Ego_r set<CCharString>; ActivateQuests `lea ecx,[ebp+9Ch]`)
-    unsigned char _pad_0xa8[0xb4 - 0xa8];                    // +0xa8 PMostRecentValidUsedTarget, PMostRecentValidUsedTargetName
+#ifdef FABLE_RETAIL_QUEST_MANAGER_LIFECYCLE
+    CIntelligentPointer<CThing> PMostRecentValidUsedTarget;
+    CCharString PMostRecentValidUsedTargetName;
+#else
+    unsigned char _pad_0xa8[0xb4 - 0xa8];
+#endif                    // +0xa8 PMostRecentValidUsedTarget, PMostRecentValidUsedTargetName
 #else
     unsigned char _pad_0x9c[0xb4 - 0x9c];                    // +0x9c QuestsWithResourcesLoadedThatAreNotActivated .. PMostRecentValidUsedTargetName
 #endif

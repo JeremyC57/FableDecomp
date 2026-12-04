@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // Behaviour test for NUISystem::CEditBox::UpdateDisplayText (0x00540980): model and body verbatim (plus wide-literal overloads
 // for g++), every callee stubbed; covers the missing text component, the password mask, the cursor split with the IME caret and
 // composition position, the adjustment clamps, the right-to-left width fit (LeftMostCharacter / offset) and the final
@@ -32,7 +34,6 @@ class CWideString { public:
     const CWideString& operator+=(const wchar_t* text);
 #endif
 };
-unsigned long __fastcall GetCharWidthW(unsigned short c);   // 0x0054F4B0
 struct CIME {
     bool IsOn();                                            // 0x00404BA0
     void SetCompositionPosition(long x, long y);            // 0x00404B80
@@ -69,6 +70,7 @@ struct CFontPointer {
 namespace NUISystem {
 class CText {
 public:
+    static unsigned int __fastcall GetCharWidthW(FableWordWrapWideChar c);
     virtual void v000();
     virtual void v001();
     virtual void v002();
@@ -420,7 +422,7 @@ void CEditBox::UpdateDisplayText()
     while (LeftMostCharacter > 0) {
         unsigned short c = line[LeftMostCharacter - 1];
         previousWidth = width;
-        width += (float)GetCharWidthW(c);
+        width += (float)NUISystem::CText::GetCharWidthW(c);
         if (width >= maxWidth)
             break;
         --LeftMostCharacter;
@@ -758,7 +760,7 @@ const CWideString& CWideString::operator+=(const wchar_t* t) { return *this += (
 static CWideString fromAscii(const char* a) { unsigned short buf[64]; int i = 0; for (; a[i] && i < 63; ++i) buf[i] = (unsigned short)a[i]; buf[i] = 0; CWideString r; r = buf; return r; }
 static bool equalsAscii(const CWideString& w, const char* a) { const unsigned short* s = w.GetAsCharArray(); unsigned long i = 0; for (; a[i]; ++i) if (s[i] != (unsigned short)a[i]) return false; return s[i] == 0; }
 static unsigned long g_charWidth = 10;
-unsigned long __fastcall GetCharWidthW(unsigned short c) { return c == (unsigned short)'w' ? 20 : g_charWidth; }
+unsigned int __fastcall NUISystem::CText::GetCharWidthW(FableWordWrapWideChar c) { return c == (unsigned short)'w' ? 20 : g_charWidth; }
 static bool g_imeOn = false; static long g_compX = -1, g_compY = -1; static CIME g_ime;
 bool CIME::IsOn() { return g_imeOn; }
 void CIME::SetCompositionPosition(long x, long y) { g_compX = x; g_compY = y; }

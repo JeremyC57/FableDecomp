@@ -18,51 +18,25 @@
 #include "fable_compiler.h"
 class CTCBase;
 
-struct STCEntry {                               // one CVectorMap<ETCInterfaceType, CTCBase*> element
-    long     m_kind;
-    CTCBase* m_pTC;
-};
-
-struct CTCMap {                                 // the thing's sorted component map at +0x44
-    STCEntry* m_pFirst;
-    STCEntry* m_pLast;
-    STCEntry* m_pEnd;
-    const STCEntry* LowerBound(const unsigned long& kind) const;   // 0x004365B0
-};
-
-// Same-TU stand-in for the const CVectorMap::LowerBound 0x004365B0 (read-only binary search, as the retail COMDAT).
-#pragma auto_inline(off)
-__declspec(noinline) const STCEntry* CTCMap::LowerBound(const unsigned long& kind) const
-{
-    const STCEntry* first = m_pFirst;
-    long count = m_pLast - first;
-    while (count > 0) {
-        long half = count / 2;
-        if (first[half].m_kind < (long)kind) {
-            first += half + 1;
-            count -= half + 1;
-        } else
-            count = half;
-    }
-    return first;
-}
-#pragma auto_inline(on)
-
+#include "engine/ETCInterfaceType.h"
+class CTCBase;
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> > CThingComponentMap;
 class CThing {
 public:
     unsigned char  _pad00[0x20];
     unsigned long  m_tcMask[8];                 // +0x20 which component kinds the thing holds
     unsigned char  _pad40[4];
-    CTCMap         m_tcs;                       // +0x44
+    CThingComponentMap m_tcs;                       // +0x44
     unsigned long HasTC(long kind) const { return m_tcMask[kind >> 5] & (1UL << (kind & 31)); }
     template <class T> FABLE_FORCEINLINE bool PeekTC(const T** out) const
     {
         if (HasTC(T::INTERFACE_TYPE)) {
-            const CTCMap* map = &m_tcs;
-            const STCEntry* it = map->LowerBound((unsigned long)T::INTERFACE_TYPE);
-            if (it == map->m_pLast || T::INTERFACE_TYPE < it->m_kind)
-                it = map->m_pLast;
-            *out = (const T*)it->m_pTC;
+            const CThingComponentMap* map = &m_tcs;
+            CThingComponentMap::const_iterator it=map->LowerBound((ETCInterfaceType)T::INTERFACE_TYPE);
+            if (it == map->end() || T::INTERFACE_TYPE < it->first)
+                it = map->end();
+            *out = (const T*)it->second;
             return true;
         }
         return false;

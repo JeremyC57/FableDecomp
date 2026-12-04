@@ -7,6 +7,11 @@
 // Ego_r original member names. Retail uses 12-byte CArray/vector and 4-byte list.
 class CVertexGroupBlockList {
     CArray<CVertexGroupBlock> Blocks;
+#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCK_INTERSECTION
+public:
+    // FableWin 0x034F9BE0, retail PaintCurrentBlockSegment expands this mutable index.
+    CVertexGroupBlock& operator[](unsigned long i) { return Blocks[i]; }
+#endif
 };
 
 class CVertexGroupBlockOptimiser {
@@ -26,6 +31,14 @@ class CVertexGroupBlockOptimiser {
     unsigned long Iterations;
     bool Debug;
 
+#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCK_INTERSECTION
+    // FableWin and Ego_r; sole physical intersection caller at 0x00AD9380.
+    void PaintCurrentBlockSegment(unsigned long index);
+public:
+    // FableWin 0x034F9F10, shared public entry for the optimiser.
+    void Process(CVertexGroupBlockList& blocks, bool greedy);
+private:
+#endif
     void CalcCurrentBlockSegments();
     unsigned long CalcMinimumBlocks(const CArray<unsigned long>&, unsigned long&, CArray<bool>&,
                                     unsigned long, unsigned long);

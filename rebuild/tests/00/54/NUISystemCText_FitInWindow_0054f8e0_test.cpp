@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // Behaviour test for 0x0054F8E0 (copy of the model + stand-in callee bodies).
 #include <cstdio>
 #include <cstring>
@@ -40,11 +42,11 @@ class CWideString { public:
 };
 CWideString __fastcall operator+(const CWideString& left, const unsigned short* right);   // 0x0099BF30
 
-typedef unsigned int (__fastcall* TWordWrapCharWidthCallback)(unsigned short c);
+typedef unsigned int (__fastcall* TWordWrapCharWidthCallback)(FableWordWrapWideChar c);
 typedef unsigned int (__fastcall* TWordWrapCallback2)();
 void __fastcall WordWrap_SetOption(unsigned int option, unsigned int value);                         // 0x00A0FDB0
 void __fastcall WordWrap_SetCallback(TWordWrapCharWidthCallback charWidth, TWordWrapCallback2 callback2);   // 0x00A0FD90
-const unsigned short* __fastcall WordWrap_FindNextLineW(const unsigned short* text, unsigned int width, const unsigned short** lineEnd);   // 0x00A10390
+const FableWordWrapWideChar* __fastcall WordWrap_FindNextLineW(const FableWordWrapWideChar* text, unsigned int width, const FableWordWrapWideChar** lineEnd);   // 0x00A10390
 
 static const unsigned short kNL[2] = { 10, 0 };
 class C2DBoxF { public: float TLX, TLY, BRX, BRY; };
@@ -77,7 +79,7 @@ class CText : public CDraggableInto { public:
     CWideString            Value;                  // +0x15c
     CCountedPointer<CFontBank> PFont;              // +0x160
     virtual void v000() { }
-    static unsigned int __fastcall GetCharWidthW(unsigned short c);   // 0x0054F4B0
+    static unsigned int __fastcall GetCharWidthW(FableWordWrapWideChar c);   // 0x0054F4B0
     long FitInWindow(CWideString& text, const C2DBoxF& window);
 };
 
@@ -93,8 +95,8 @@ long CText::FitInWindow(CWideString& text, const C2DBoxF& window)
     const unsigned short* next;
     do {
         float left = window.TLX;
-        const unsigned short* lineEnd = 0;
-        next = WordWrap_FindNextLineW(start, (long)(window.BRX - left), &lineEnd);
+        const FableWordWrapWideChar* lineEnd = 0;
+        next = reinterpret_cast<const unsigned short*>(WordWrap_FindNextLineW(reinterpret_cast<const FableWordWrapWideChar*>(start), (long)(window.BRX - left), &lineEnd));
         CWideString line;
         if (next)
             line.SetAsSubString(start, next - start);
@@ -145,8 +147,8 @@ CWideString __fastcall operator+(const CWideString& l, const wch* r) { CWideStri
 static int g_opt, g_cb;
 void __fastcall WordWrap_SetOption(unsigned int, unsigned int) { ++g_opt; }
 void __fastcall WordWrap_SetCallback(TWordWrapCharWidthCallback, TWordWrapCallback2) { ++g_cb; }
-const wch* __fastcall WordWrap_FindNextLineW(const wch* t, unsigned int width, const wch** end) { const wch* n = wlen(t) > (long)width ? t + width : 0; *end = n; return n; }
-unsigned int __fastcall NUISystem::CText::GetCharWidthW(unsigned short) { return 1; }
+const FableWordWrapWideChar* __fastcall WordWrap_FindNextLineW(const FableWordWrapWideChar* t, unsigned int width, const FableWordWrapWideChar** end) { const FableWordWrapWideChar* n = t; while (*n) ++n; n = n - t > (long)width ? t + width : 0; *end = n; return n; }
+unsigned int __fastcall NUISystem::CText::GetCharWidthW(FableWordWrapWideChar) { return 1; }
 static bool eq(const CWideString& s, const char* c) { const wch* a = s.GetAsCharArray(); long i = 0; for (; c[i]; ++i) if (a[i] != (wch)c[i]) return false; return a[i] == 0; }
 static wch* W(const char* c) { long n = 0; while (c[n]) ++n; wch* d = (wch*)std::malloc((n + 1) * sizeof(wch)); for (long i = 0; i <= n; ++i) d[i] = (wch)c[i]; return d; }
 

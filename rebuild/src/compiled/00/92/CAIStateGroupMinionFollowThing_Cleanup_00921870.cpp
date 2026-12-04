@@ -7,7 +7,7 @@
 // Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface x3: 0xAA = bit 10 of +0x34, 0xBC = CTCFollowed
 // bit 28 of +0x34 on the followee, 7 = CTCCreatureNavigation sign bit of byte +0x20), CBaseIntelligentPointer::GetPItem
 // @ 0x00A01B50 (x2), CTCFollowed::RemoveFollower(CThing*) @ 0x006D5180, the creature's +0x60 sub-object virtual slot
-// 84 (+0x150, a long taking the bool), the navigation's SetThingToIgnore(const CThing*) @ 0x006CBE30 (manifest
+// 84 (+0x150, a long taking the bool), the navigation's SetPThingToNotAvoid(const CThing*) @ 0x006CBE30 (manifest
 // "CVillageTaskCarryCrate::AssignCreatureToTask" is propagated).
 // Shape: the 0xAA flag uses the bool-returning out-parameter lookup inside the `if`; the followee and navigation
 // lookups are `if (HasTC(n))` + the void out-parameter / entry forms (the bool form there flips this to esi).
@@ -159,7 +159,7 @@ class CTCFollowed { public:                            // interface 0xBC
     void RemoveFollower(CThing& follower);      // 0x006D5180
 };
 class CTCCreatureNavigation { public:                  // interface 7
-    void SetThingToIgnore(const CThing* thing); // 0x006CBE30
+    void SetPThingToNotAvoid(const CThing* thing); // 0x006CBE30
 };
 struct CThingPhysicsSub {                       // the creature's +0x60 sub-object
     V16(a) V16(b) V16(c) V16(d) V16(e) V4(f)
@@ -201,6 +201,6 @@ void CAIStateGroup_MinionFollowThing::Cleanup()
         ((CThingPhysicsSub*)PBrain->PCreature->m_pSub60)->SetPushableByHero(PreviousPushableByHero);
     CThing* self = PBrain->PCreature;
     if (self->HasTC(7))
-        ((CTCCreatureNavigation*)self->FindEntry(7)->second)->SetThingToIgnore(0);
+        ((CTCCreatureNavigation*)self->FindEntry(7)->second)->SetPThingToNotAvoid(0);
     ExpressionUsed = false;
 }

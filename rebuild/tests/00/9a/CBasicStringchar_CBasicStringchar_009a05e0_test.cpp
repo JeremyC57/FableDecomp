@@ -1,14 +1,27 @@
 #include <stdio.h>
-static const char* g_text; static unsigned long g_len; static int g_calls;
-struct CBasicString_char {
-    char* PData; unsigned long StringLength; unsigned long DataLength : 31; unsigned long m_reserved : 1; unsigned char UseFastExtend : 1;
-    void AssignFromData(const char* text, unsigned long length) { g_text = text; g_len = length; ++g_calls; PData = (char*)text; StringLength = length; }
-    CBasicString_char(const char* text, unsigned long length) : PData(0), StringLength(0), DataLength(0), UseFastExtend(1) { AssignFromData(text, length); }
-};
-int main()
-{
-    CBasicString_char s("hello", 5);
-    bool ok = g_calls == 1 && g_len == 5 && g_text == s.PData && s.DataLength == 0 && s.UseFastExtend == 1 && s.StringLength == 5;
-    if (!ok) { printf("009a05e0_TEST FAIL\n"); return 1; }
-    printf("009a05e0_TEST PASS\n"); return 0;
+#include <string.h>
+#include <stdlib.h>
+#pragma pack(push,1)
+struct BufferLayout { char* text; unsigned long length; unsigned long capacity; unsigned char flags; };
+struct DataLayout { BufferLayout text; long refs; };
+#pragma pack(pop)
+static int failures;
+#define CHECK(x) do { if(!(x)) { ++failures; printf("failed line %d\n", __LINE__); } } while(0)
+#pragma comment(linker, "/alternatename:@Construct@16=??0?$CBasicString@D@@QAE@PBDK@Z")
+#pragma comment(linker, "/alternatename:?SetString@?$CBasicString@D@@IAEXPBDK@Z=@Capture@16")
+static unsigned long passed, calls;
+static const char* pointer;
+extern "C" void __fastcall Capture(BufferLayout* object,void*,const char* text,unsigned long n) {
+    ++calls;passed=n;pointer=text;
+    CHECK(!object->text && !object->length && !(object->capacity&0x7fffffff) && (object->flags&1));
+}
+extern "C" void* __fastcall Construct(BufferLayout*,void*,const char*,unsigned long);
+int main() {
+    const char* samples[]={"","a","world","visible-prefix"};
+    for (int i=0;i<4;++i) {
+        BufferLayout instance;memset(&instance,0xa4,sizeof(instance));calls=0;
+        CHECK(Construct(&instance,0,samples[i],i)==&instance);
+        CHECK(calls==1 && pointer==samples[i] && passed==static_cast<unsigned long>(i));
+    }
+    if (failures) return 1; puts("009a05e0_TEST PASS"); return 0;
 }

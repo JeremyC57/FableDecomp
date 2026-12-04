@@ -1,3 +1,20 @@
+// Leaf: ?Update@CAIStateGroup_MinionSleep@@UAEXXZ
+#ifdef FABLE_RETAIL_CREATURE_BED_COPY_ENTRY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+#define FABLE_RETAIL_CCREATUREACTION_GETINBED
+#define FABLE_CREATURE_BED_COPY_OWNER
+#include "engine/CCreatureAction_GetInBed.h"
+#include "engine/CCreatureAction_GetInBed_copy.inl"
+#else
+#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 // CAIStateGroup_MinionSleep::Update() -- a minion goes to sleep in a free bed (own, then bandit; else terminate): note whether its home building is alive, require a CTCSleep (else terminate), pick the bed side and, when the creature has the BED_GET_IN_<side> animation, the get-in / get-out / fast get-out (falling back to the get-out) / sleep animation indices; take the bed's CBedDef, pick a random get-in animation entry; when the sleep component is fast-tracked, note and sheathe the weapons (dropping creature mode 4), reset position and orientation to the bed and interrupt navigation; sheathe weapons when carrying one, get into bed; then idle while it is sleep time, the creature is ready to sleep, the hero is not seen trespassing and the home (if it was alive) still stands; on a disturbance with a fast get-up animation on the def, get out fast, otherwise get out normally (each starting the bed's get-out animation when the bed is alive); unsheathe the weapons if they were carried; terminate
 // Leaf: ?Update@CAIStateGroup_MinionSleep@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1 RTM) @ 0x0092DA20, 1802 bytes, plain `ret`, frame 0x150 (extent checked: int3 padding before, last `ret`
@@ -40,7 +57,6 @@
 #define FABLE_RETAIL_CDEFSTRING_NOTEQUAL
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
@@ -221,3 +237,5 @@ void CAIStateGroup_MinionSleep::Update()
     }
     Terminate();
 }
+#include "engine/CCreatureAction_GetInBed_copy.inl"
+#endif

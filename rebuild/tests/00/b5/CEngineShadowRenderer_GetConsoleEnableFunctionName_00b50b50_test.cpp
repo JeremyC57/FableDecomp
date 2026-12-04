@@ -1,34 +1,19 @@
-#include <cstdio>
-#include <cstring>
-
-class CCharString {
-public:
-    char* m_pStr;
-    int   m_len;
-    CCharString(const char* s, long n);
-};
-
-class CEngineShadowRenderer { public:
-    void* vtbl;
-    virtual CCharString GetConsoleEnableFunctionName();
-};
-
-// Local stand-in for the external CCharString ctor (0x99ebf0).
-CCharString::CCharString(const char* s, long n)
-{
-    m_pStr = const_cast<char*>(s);
-    m_len  = (n < 0) ? (int)strlen(s) : (int)n;
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@PBDJ@Z=@make_string@16")
+#pragma comment(linker,"/alternatename:@test_method@12=?GetConsoleEnableFunctionName@CEngineShadowRenderer@@UAE?AVCCharString@@XZ")
+#include <stdlib.h>
+extern "C" void unused_dependency(){abort();}
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+static const char* original;static long length;static unsigned calls;
+extern "C" void* __fastcall make_string(void* out,void*,const char* value,long len){
+    ++calls;*(const char**)out=value;original=value;length=len;return out;
 }
-
-int main()
-{
-    CEngineShadowRenderer obj;
-    obj.vtbl = 0;
-    CCharString r = obj.GetConsoleEnableFunctionName();
-    if (r.m_pStr && strcmp(r.m_pStr, "EnableShadows") == 0 && r.m_len == 13) {
-        printf("SHADOW_CONSOLE_OK\n");
-        return 0;
+extern "C" void* __fastcall test_method(void*,void*,void*);
+int main(){
+    for(unsigned i=0;i<32;++i){
+        const char* out=0;unsigned self=i;
+        if(test_method(&self,0,&out)!=&out || out!=original || !out || strcmp(out,"EnableShadows") || length!=-1)return 1;
     }
-    printf("SHADOW_CONSOLE_FAIL\n");
-    return 1;
+    if(calls!=32)return 1;puts("00b50b50_TEST PASS");return 0;
 }

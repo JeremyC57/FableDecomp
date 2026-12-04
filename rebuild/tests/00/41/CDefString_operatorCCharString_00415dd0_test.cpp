@@ -1,41 +1,51 @@
-// Test for 0x00415DD0 CDefString::operator CCharString() const: the implicit conversion yields the global def-string table's string for
-// TablePos (through GetString), constructed into the caller's result; the table is asked once per conversion with exactly TablePos.
+// Test the linked CDefString member against its original table and string interfaces.
 #include <stdio.h>
-class CCharString {
-public:
-    void* PStringData;
-};
-class CDefStringTable {
-public:
-    long lastIndex; int calls;
-    CCharString GetString(long index) const;
-};
+#include <string.h>
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING
+#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
+#include "fable_string.h"
+#include "engine/CDefString.h"
+static long observed_index;
+static unsigned int lookups;
+static unsigned int widenings;
+CCharString::CCharString() : PStringData(0) {}
+CCharString::CCharString(const CCharString& text) : PStringData(text.PStringData) {}
+CCharString::~CCharString() {}
+CWideString::CWideString() : PStringData(0) {}
+CWideString::CWideString(const CWideString& text) : PStringData(text.PStringData) {}
+CWideString::~CWideString() {}
 CDefStringTable GDefStringTable;
 CCharString CDefStringTable::GetString(long index) const
 {
-    CDefStringTable* self = const_cast<CDefStringTable*>(this);
-    self->lastIndex = index; ++self->calls;
-    CCharString s; s.PStringData = (void*)(0x1000 + index);
-    return s;
+    ++lookups;
+    observed_index = index;
+    CCharString text;
+    memcpy(&text, &index, sizeof(index));
+    return text;
 }
-class CDefString {
-public:
-    long TablePos;
-    operator CCharString() const;
-    CCharString GetString() const { return GDefStringTable.GetString(TablePos); }
-};
-CDefString::operator CCharString() const
+CWideString CCharString::ToWideString() const
 {
-    return GetString();
+    ++widenings;
+    CWideString wide;
+    memcpy(&wide, this, sizeof(long));
+    return wide;
 }
-static void* Take(const CCharString& s) { return s.PStringData; }
 int main()
 {
-    CDefString d; d.TablePos = 0x2A;
-    CCharString s = d;
-    if (s.PStringData != (void*)0x102A || GDefStringTable.lastIndex != 0x2A || GDefStringTable.calls != 1) return 1;
-    d.TablePos = -1;
-    if (Take(d) != (void*)(0x1000 - 1) || GDefStringTable.lastIndex != -1 || GDefStringTable.calls != 2) return 2;
-    printf("PASS_00415dd0\n");
+    const long positions[] = { -1, 0, 1, 42, 32767 };
+    const unsigned int count = sizeof(positions) / sizeof(positions[0]);
+    for (unsigned int i = 0; i < count; ++i) {
+        CDefString entry;
+        memcpy(&entry, &positions[i], sizeof(long));
+        CCharString result = entry.operator CCharString();
+        long received;
+        memcpy(&received, &result, sizeof(long));
+        if (observed_index != positions[i] || received != positions[i] || lookups != i + 1 || widenings != 0)
+            return 1;
+    }
+    puts("PASS_00415dd0\n00415dd0_TEST PASS");
     return 0;
 }

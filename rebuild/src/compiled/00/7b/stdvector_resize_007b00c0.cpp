@@ -1,30 +1,33 @@
-// std::vector::resize(n) -- Adjust the element count using default-constructed values.
 // Leaf: ?resize@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXI@Z
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-#include "fable_compiler.h"
-class CCharString {
-public: char* Data; CCharString(); ~CCharString();
-};
-class CThing;
-class CThingAICreature;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CThingAICreature.h"
 #include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
 namespace std {
-template<class A,class B> struct pair { A first; B second; pair():first(),second(){} };
-template<class T> class allocator {};
-template<class V,class T,class A> class _STLP_alloc_proxy : public A { public: V _M_data; };
-template<class T,class A> class _Vector_base { public: T* _M_start; T* _M_finish; _STLP_alloc_proxy<T*,T,A> _M_end_of_storage; };
-template<class T,class A=allocator<T> > class vector : public _Vector_base<T,A> {
-public:
-    T* erase(T*,T*);
-    void _M_fill_insert(T*,unsigned int,const T&);
-    unsigned int size() const {return (unsigned int)(this->_M_finish-this->_M_start);}
-    FABLE_FORCEINLINE void resize(unsigned int n,const T& value) {
-        if(n<size()) erase(this->_M_start+n,this->_M_finish);
-        else _M_fill_insert(this->_M_finish,n-size(),value);
-    }
-    void resize(unsigned int n) {resize(n,T());}
-};
+template void vector<CIntelligentPointer<CThingAICreature> >::resize(size_type);
 }
-template void std::vector<CIntelligentPointer<CThingAICreature> >::resize(unsigned int);

@@ -1,36 +1,57 @@
-// test for 0044b120 __uninitialized_copy<CCharString*>
+#include "../tests/00/52/ThingManagerSerializerFixtureBoundaries.h"
+#pragma comment(linker,"/alternatename:??1CCharString@@QAE@XZ=_fixture_unexpected_serializer_call")
+#pragma comment(linker,"/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=_fixture_unexpected_serializer_call")
+extern "C" void __cdecl outside();
+#pragma comment(linker,"/alternatename:@copy_uninitialized@16=??$__uninitialized_copy@PAVCCharString@@PAV1@@std@@YIPAVCCharString@@PAV1@00ABU__false_type@0@@Z")
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@ABV0@@Z=@copy_text@12")
 #include <stdio.h>
-#include <new>
-class CCharString {
-public:
-    void* PData;
-    CCharString(const CCharString& s);                   // 0x0099B720
-};
-namespace std {
-struct __false_type {};
-template <class T1, class T2> inline void _Construct(T1* p, const T2& value) { new (p) T1(value); }
-template <class InputIter, class ForwardIter>
-ForwardIter __fastcall __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&)
-{
-    ForwardIter cur = result;
-    for (; first != last; ++first, ++cur)
-        _Construct(&*cur, *first);
-    return cur;
+#include <stdlib.h>
+#include <string.h>
+struct Text { unsigned value; };
+struct Node { unsigned color; Node* parent; Node* left; Node* right; Text data; };
+struct Iter { Node* node; };
+static Node* fill(Node* nodes,unsigned lo,unsigned hi,Node* parent){
+    if(lo==hi)return 0;
+    unsigned i=(lo+hi)/2;
+    Node* n=nodes+i;
+    n->parent=parent;n->color=1;n->data.value=41+i;
+    n->left=fill(nodes,lo,i,n);n->right=fill(nodes,i+1,hi,n);return n;
 }
-template CCharString* __fastcall __uninitialized_copy<CCharString*, CCharString*>(CCharString*, CCharString*, CCharString*, const __false_type&);
+static unsigned copies;
+extern "C" Text* __fastcall copy_text(Text* target,void*,const Text* input){
+    *target=*input;++copies;return target;
+}
+static void require(bool condition){if(!condition)exit(7);}
+#if defined(TEST_RANGE_DISTANCE)
+extern "C" int __cdecl range_distance(const Iter&,const Iter&,const void*);
+#elif defined(TEST_RANGE_ADVANCE)
+extern "C" void __cdecl range_advance(Iter&,unsigned,const void*);
+#else
+extern "C" Text* __fastcall copy_uninitialized(Text*,Text*,Text*,const void*);
+#endif
+int main(){
+    unsigned char tag=0;unsigned tests=0;
+    for(unsigned n=0;n<=31;++n){
+        Node nodes[31],header={0};
+        header.parent=fill(nodes,0,n,&header);
+        header.left=n?nodes:&header;header.right=n?nodes+n-1:&header;
+        for(unsigned i=0;i<=n;++i)for(unsigned j=i;j<=n;++j){
+            Iter begin={i==n?&header:nodes+i}, end={j==n?&header:nodes+j};
+#if defined(TEST_RANGE_DISTANCE)
+            require(range_distance(begin,end,&tag)==int(j-i));
+#elif defined(TEST_RANGE_ADVANCE)
+            range_advance(begin,j-i,&tag);require(begin.node==end.node);
+#else
+            Text values[32],out[33];
+            for(unsigned k=0;k<32;++k)values[k].value=734+k;
+            memset(out,0xab,sizeof out);copies=0;
+            require(copy_uninitialized(values+i,values+j,out+1,&tag)==out+1+j-i && copies==j-i);
+            for(unsigned k=0;k<33;++k)require(out[k].value==(k>=1&&k<1+j-i?734+i+k-1:0xababababu));
+#endif
+            ++tests;
+        }
+    }
+    printf("0044b120_TEST PASS %u cases\n",tests);return 0;
 }
 
-static int g_cc;
-CCharString::CCharString(const CCharString& s) : PData(s.PData) { ++g_cc; }
-int main()
-{
-    unsigned long srcraw[3] = { 1, 2, 3 };
-    CCharString* src = (CCharString*)srcraw;
-    unsigned long raw[4] = { 9, 9, 9, 9 };
-    CCharString* dst = (CCharString*)raw;
-    CCharString* e = std::__uninitialized_copy(src, src + 3, dst, std::__false_type());
-    int ok = e == dst + 3 && g_cc == 3 && raw[0] == 1 && raw[1] == 2 && raw[2] == 3 && raw[3] == 9;
-    ok = ok && std::__uninitialized_copy(src, src, dst, std::__false_type()) == dst && g_cc == 3;
-    printf(ok ? "0044b120_TEST PASS\n" : "0044b120_TEST FAIL\n");
-    return 0;
-}
+extern "C" void __cdecl outside(){exit(88);}

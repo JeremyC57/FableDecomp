@@ -1,27 +1,27 @@
 // Behaviour test for WordWrap_String::TokenizeW 0x00A10A60. Retail walks 16-bit units starting ONE BYTE past the text
 // (`lea edi,[eax+1]`), so the model addresses the text as bytes and reads little-endian 16-bit units at byte offsets
-// (portable to a 32-bit wchar_t host). Character classes as in the source (g_WordWrapOptions selects their tables).
+// (portable to a 32-bit wchar_t host). Character classes as in the source (g_uOption selects their tables).
 #include <cstdio>
 #include <cstring>
 
 typedef unsigned short wchar16;
-static unsigned long g_WordWrapOptions;
+static unsigned int g_uOption;
 
 static bool IsNonBeginningChar(wchar16 ch)
 {
-    if (!(g_WordWrapOptions & 1))
+    if (!(g_uOption & 1))
         return false;
     return ch == 0x002C || ch == 0x002E || ch == 0x0021 || ch == 0x003F || ch == 0x3001 || ch == 0x3002;   // subset
 }
 static bool IsNonEndingChar(wchar16 c)
 {
-    if (!(g_WordWrapOptions & 1))
+    if (!(g_uOption & 1))
         return false;
     return c == 0x0028 || c == 0x005B || c == 0x3008;   // subset
 }
 static bool IsEastAsianChar(wchar16 c)
 {
-    if (g_WordWrapOptions & 4) {
+    if (g_uOption & 4) {
         if ((c >= 0x1100 && c <= 0x11FF) || (c >= 0x3130 && c <= 0x318F) || (c >= 0xAC00 && c <= 0xD7A3))
             return false;
     }
@@ -75,7 +75,7 @@ int main()
     static const wchar16 empty[] = { 0 };
     static const wchar16 cjk[] = { 0x4E00, 0x4E01, 0x4E02, 0 };
 
-    g_WordWrapOptions = 0;
+    g_uOption = 0;
     SetText(empty);
     if (TokenizeW(16, 0, 0, 0) != 0) return fail(__LINE__);            // skipped loop returns the zero count
 
@@ -92,12 +92,12 @@ int main()
     if (TokenizeW(16, 0, 0, 0) != 0) return fail(__LINE__);
 
     // the Hangul exclusion option does not touch 0x6200, so "ab" still yields two breaks
-    g_WordWrapOptions = 4;
+    g_uOption = 4;
     SetText(ab);
     if (TokenizeW(16, 0, 0, 0) != 2) return fail(__LINE__);
 
     // option 1 enables the non-beginning table: a text whose first misaligned unit is 0x3001 is built directly
-    g_WordWrapOptions = 1;
+    g_uOption = 1;
     std::memset(g_mem, 0, sizeof(g_mem));
     g_mem[16] = 0x41; g_mem[17] = 0x01; g_mem[18] = 0x30; g_mem[19] = 0x00;   // units at 17 = 0x3001 (non-beginning)
     // text "\x0141\x0030": wcslen 2; cursor 17 reads 0x3001 (East Asian but may not begin a line), cursor 19 reads 0x0000

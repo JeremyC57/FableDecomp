@@ -1,10 +1,12 @@
+// Leaf: ?WordWrap_SetCallback@@YIXP6II_W@ZP6IIXZ@Z
+#include "engine/WordWrapWideChar.h"
 #include "rebuild_abi.h"
 
-typedef fable_u32 (FABLE_FASTCALL *FableWordWidthCallback)(fable_u16 value);
+typedef fable_u32 (FABLE_FASTCALL *FableWordWidthCallback)(FableWordWrapWideChar value);
 typedef fable_u32 (FABLE_FASTCALL *FableLineHeightCallback)();
 
-extern FableWordWidthCallback g_FableWordWidthCallback_013CE758;
-extern FableLineHeightCallback g_FableLineHeightCallback_013CE75C;
+extern FableWordWidthCallback GetWidthW;
+extern FableLineHeightCallback Reserved;
 
 void FABLE_FASTCALL WordWrap_SetCallback(
     FableWordWidthCallback wordWidth,
@@ -12,10 +14,10 @@ void FABLE_FASTCALL WordWrap_SetCallback(
 {
     if (wordWidth != 0)
     {
-        g_FableWordWidthCallback_013CE758 = wordWidth;
+        GetWidthW = wordWidth;
     }
     if (lineHeight != 0)
     {
-        g_FableLineHeightCallback_013CE75C = lineHeight;
+        Reserved = lineHeight;
     }
 }

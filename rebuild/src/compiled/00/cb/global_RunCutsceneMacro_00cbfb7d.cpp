@@ -30,6 +30,10 @@
 #define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
 #define FABLE_RETAIL_CCHARSTRING_APPEND_COUNT
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+#define FABLE_RETAIL_STLP_STRING_ERASE_RANGE_ABI
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+#define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE
 #include "fable_string.h"
 #include "fable_assert.h"
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
@@ -37,6 +41,12 @@
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_SET
 #define FABLE_RETAIL_STLP_SET_FIND
+#define FABLE_RETAIL_CUTSCENE_STRING_CONTAINER_OWNERS
+#define FABLE_RETAIL_CUTSCENE_SPEED_SET_ERASE_PASS30
+#define FABLE_RETAIL_CUTSCENE_SPEED_SET_CLEAR_PASS30
+#define FABLE_RETAIL_CUTSCENE_SPEED_SET_DTOR_PASS30
+#define FABLE_RETAIL_CUTSCENE_SET_INSERT_PASS30
+#define FABLE_RETAIL_CUTSCENE_SET_CONSTRUCTION_PASS30
 #include "stlport/fable_map.h"
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_C3DVECTOR_CTOR_FORCEINLINE
@@ -239,6 +249,7 @@ static inline float CSPositionY(const C3DVector& position) { return position.Y; 
 //     the verb instead of after it (16 before -> measured in the window; none before -> 150);
 //   - 0x00CCE8EA `fld duration ; fadd random` needs the id wrap between the record batch of CrowdAnimate's `duration` and the batch
 //     `random` opens, and 0x00CCED7D `fld random ; fadd duration` no wrap between CrowdCombatAnimate's pair.
+
 void __fastcall RunCutsceneMacro(const CCharString& name, CCutsceneActorMap& actors, std::map<CCharString, bool>* flags,
                                  std::map<CCharString, CCharString>* substitutions, bool setup, bool skippable)
 {

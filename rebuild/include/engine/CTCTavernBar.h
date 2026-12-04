@@ -1,0 +1,28 @@
+#ifndef FABLE_ENGINE_CTCTAVERNBAR_H
+#define FABLE_ENGINE_CTCTAVERNBAR_H
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+class CThingObject;
+class CThingAICreature;
+// Ego_r's 36-byte donor has a 16-byte vector. Retail's 12-byte STLport
+// vector puts Barman at +0x18, confirmed by the constructor at 007B9FC0.
+class CTCTavernBar : public CTCBase {
+public:
+    CTCTavernBar(CThing& parent);
+    static CTCBase* FABLE_FASTCALL Alloc(CThing& parent);
+#ifdef FABLE_RETAIL_CTCTAVERNBAR_INLINE_CLASS_NAME
+    static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCTavernBar", -1); }
+#else
+    static CCharString FABLE_FASTCALL StatGetClassTypeName();
+#endif
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+private:
+    std::vector<CIntelligentPointer<CThingObject> > Jugs;
+    CIntelligentPointer<CThingAICreature> Barman;
+};
+FABLE_STATIC_ASSERT(sizeof(CTCTavernBar)==0x20);
+#endif

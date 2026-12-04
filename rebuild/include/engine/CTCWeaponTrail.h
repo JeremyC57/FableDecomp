@@ -9,7 +9,11 @@
 class CThingCreatureBase;
 class CEnginePrimitivePrepareInfo;
 #endif
+#if defined(_MSC_VER) && defined(FABLE_RETAIL_CTCWEAPONTRAIL_DTOR_NOVTABLE)
+class __declspec(novtable) CTCWeaponTrail : public CTCBase {
+#else
 class CTCWeaponTrail : public CTCBase {
+#endif
 #ifdef FABLE_RETAIL_DAMAGE_ACTION_PASS29
 public: bool GetLastWeaponTrailPoints(std::vector<std::pair<C3DVector,C3DVector> >&,long) const;
 #endif

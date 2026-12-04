@@ -1,77 +1,45 @@
-#include <cstdio>
-#include <cstring>
-// behaviour test: CRegion::LoadBinary -- counts first, then both id arrays, the strings (def looked up by name only
-// when its index is positive), three flags, the raw mini-map scale, four int->float offsets and the exit-text map
-struct Stream {
-    const unsigned char* p; int left;
-    void Read(void* out, int n) { if (n > left) return; std::memcpy(out, p, n); p += n; left -= n; }
-    int ReadInt() { int v = 0; Read(&v, 4); return v; }
-    float ReadFloat() { float v = 0; Read(&v, 4); return v; }
-    bool ReadBool() { unsigned char v = 0; Read(&v, 1); return v != 0; }
-    void ReadString(char* out) { int n = ReadInt(); std::memcpy(out, p, n); out[n] = 0; p += n; left -= n; }
-};
-struct Vec2 { float x, y; };
-struct Exit { char name[16]; Vec2 offset; };
-struct Region {
-    int maps[4], numMaps, visMaps[4], numVis;
-    char name[32], displayName[32], defName[32], graphic[32];
-    int def; float scale; Vec2 miniOffset, worldOffset;
-    Exit exits[4]; int numExits;
-    bool appear, creatures, sounds;
-};
-static int DefIndexFromName(const char* n) { return std::strcmp(n, "REGION_DEF_X") == 0 ? 7 : 0; }
-static void SetExit(Region& r, const char* key, const Vec2& v)
-{
-    for (int i = 0; i < r.numExits; ++i)
-        if (std::strcmp(r.exits[i].name, key) == 0) { r.exits[i].offset = v; return; }
-    std::strcpy(r.exits[r.numExits].name, key); r.exits[r.numExits].offset = v; ++r.numExits;
-}
-static void Load(Region& r, Stream& s)
-{
-    int numMaps = s.ReadInt();
-    int numVis = s.ReadInt();
-    r.numMaps = numMaps;
-    for (int i = 0; i < numMaps; ++i) r.maps[i] = s.ReadInt();
-    r.numVis = numVis;
-    for (int j = 0; j < numVis; ++j) r.visMaps[j] = s.ReadInt();
-    s.ReadString(r.name);
-    s.ReadString(r.displayName);
-    s.ReadString(r.defName);
-    int index = DefIndexFromName(r.defName);
-    if (index > 0) r.def = index;
-    s.ReadString(r.graphic);
-    r.appear = s.ReadBool(); r.creatures = s.ReadBool(); r.sounds = s.ReadBool();
-    r.scale = s.ReadFloat();
-    r.miniOffset.x = (float)s.ReadInt(); r.miniOffset.y = (float)s.ReadInt();
-    r.worldOffset.x = (float)s.ReadInt(); r.worldOffset.y = (float)s.ReadInt();
-    int n = s.ReadInt();
-    for (int k = 0; k < n; ++k) {
-        char key[16];
-        s.ReadString(key);
-        Vec2 v; s.Read(&v, 8);
-        SetExit(r, key, v);
+#include "../tests/00/6b/CRegionBinaryFixture.h"
+struct TestRegion : CRegion {
+    bool matches(unsigned int n, unsigned int m, unsigned int mask) const
+    {
+        if (Maps.size()!=n || VisMaps.size()!=m) return false;
+        for (unsigned int i=0;i<n;++i) if (Maps[i]!=(long)(i*3+8)) return false;
+        for (unsigned int i=0;i<m;++i) if (VisMaps[i]!=-(long)i-3) return false;
+        return !strcmp(lookup(&Name,false).text,"Oakvale") && !strcmp(lookup(&DisplayName,false).text,"Oak Vale")
+            && !strcmp(lookup(&RegionDefName,false).text,mask&1?"REGION_DEF":"Other")
+            && !strcmp(lookup(&MiniMapGraphic,false).text,"oak.dds") && AppearOnWorldMap==((mask&1)!=0)
+            && CreatureGenerationEnabled==((mask&2)!=0) && SoundThemesEnabled==((mask&4)!=0)
+            && MiniMapScale==2.75f && MiniMapOffset.X==-19 && MiniMapOffset.Y==320
+            && WorldMapOffset.X==12 && WorldMapOffset.Y==-1;
     }
-}
-static unsigned char g_buf[256]; static int g_len;
-static void Put(const void* d, int n) { std::memcpy(g_buf + g_len, d, n); g_len += n; }
-static void PutInt(int v) { Put(&v, 4); }
-static void PutStr(const char* s) { int n = (int)std::strlen(s); PutInt(n); Put(s, n); }
+};
+static void append(const void* src,unsigned int n) { if(streamLength+n>sizeof(serialized))abort();memcpy(serialized+streamLength,src,n);streamLength+=n; }
+static void integer(long n){ append(&n,4); }
+static void scalar(float n){append(&n,4);}
+static void textField(const char* text){unsigned int n=strlen(text);append(&n,4);append(text,n);}
 int main()
 {
-    PutInt(2); PutInt(1); PutInt(10); PutInt(11); PutInt(3);
-    PutStr("Oakvale"); PutStr("Oakvale Village"); PutStr("REGION_DEF_X"); PutStr("map.tga");
-    unsigned char flags[3] = { 1, 0, 5 }; Put(flags, 3);
-    float sc = 1.5f; Put(&sc, 4);
-    PutInt(4); PutInt(-6); PutInt(100); PutInt(200);
-    PutInt(1); PutStr("EXIT_A");
-    float v[2] = { 2.0f, 3.0f }; Put(v, 8);
-    Stream s; s.p = g_buf; s.left = g_len;
-    Region r; r.def = 0; r.numExits = 0;
-    Load(r, s);
-    bool ok = r.numMaps == 2 && r.maps[1] == 11 && r.numVis == 1 && r.visMaps[0] == 3
-        && std::strcmp(r.displayName, "Oakvale Village") == 0 && r.def == 7 && std::strcmp(r.graphic, "map.tga") == 0
-        && r.appear && !r.creatures && r.sounds && r.scale == 1.5f && r.miniOffset.y == -6.0f
-        && r.worldOffset.x == 100.0f && r.numExits == 1 && r.exits[0].offset.y == 3.0f && s.left == 0;
-    std::printf(ok ? "006bc510_TEST PASS\n" : "006bc510_TEST FAIL\n");
-    return ok ? 0 : 1;
+    unsigned int count=0;
+    for (unsigned int mask=0; mask<8; ++mask) {
+        TestRegion region;
+        for (unsigned int step=0;step<6;++step) {
+            unsigned int n=(5+step*3)%7, m=(step*2+4)%6, xs=step%4;
+            streamLength=0; integer(n);integer(m);
+            for(unsigned int i=0;i<n;++i)integer(i*3+8);
+            for(unsigned int j=0;j<m;++j)integer(-(long)j-3);
+            textField("Oakvale");textField("Oak Vale");textField(mask&1?"REGION_DEF":"Other");textField("oak.dds");
+            const unsigned char flags[]={ (unsigned char)(mask&1),(unsigned char)(mask&2),(unsigned char)(mask&4) };append(flags,3);
+            scalar(2.75f);integer(-19);integer(320);integer(12);integer(-1);integer(xs);
+            for(unsigned int j=0;j<xs;++j){textField(j%2?"west":"east");scalar((float)j+2);scalar(4.0f-(float)j);}
+            firstChunk=(step%3==0)?0:(step%3==1)?streamLength:streamLength/2;
+            definitions=0;exitWrites=0;splits=0;
+            CDataInputStream input;region.LoadBinary(input);
+            if (!region.matches(n,m,mask)||input.GetPosition()!=streamLength||definitions!=(mask&1)||exitWrites!=xs) return 1;
+            if(xs && (exitLocations[0].X!=(xs>2?4.0f:2.0f)||exitLocations[0].Y!=(xs>2?2.0f:4.0f)))return 2;
+            if(xs>=2 && (exitLocations[1].X!=3 ||exitLocations[1].Y!=3))return 3;
+            ++count;
+        }
+    }
+    printf("006bc510_TEST PASS %u region streams\n",count);
+    return 0;
 }

@@ -15,21 +15,15 @@
 //   3/2/1); the bind is `(*F1)(t) && (*F2)(t)`; VC7.1's per-function inline budget expands the stock-item filter (the
 //   landed 0x00809270 body, plain inline) at the first site only and calls it out of line at the other six.
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 class CTCBase;
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CThingComponentMap;
 class CTCShop;
-enum ETCInterfaceType { TC_STOCK_ITEM = 0x54, TC_FORCE_DWORD = 0x7fffffff };
-template <class K, class V> struct pair { K first; V second; };
-struct CTCMap {                                           // CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<...>>
-    typedef pair<ETCInterfaceType, CTCBase*> value_type;
-    value_type* _M_start;                                 // +0x0 (STLport vector)
-    value_type* _M_finish;                                // +0x4
-    value_type* _M_end_of_storage;                        // +0x8
-    value_type* LowerBound(const ETCInterfaceType* key) const;   // 0x004365B0 (const copy)
-};
 class CThing { public:
     unsigned char _pad00[0x20];
     unsigned long UsingComponents[9];                     // +0x20 bitset<274>
-    CTCMap Components;                                    // +0x44
+    CThingComponentMap Components;                                    // +0x44
     FABLE_FORCEINLINE bool HasTC(ETCInterfaceType type) const
     {
         if (UsingComponents[type >> 5] & (1UL << (type & 31)))
@@ -39,9 +33,9 @@ class CThing { public:
     FABLE_FORCEINLINE CTCBase* GetTC(ETCInterfaceType type) const
     {
         ETCInterfaceType key = type;
-        const CTCMap* map = &Components;
-        CTCMap::value_type* it = map->LowerBound(&key);
-        CTCMap::value_type* end = map->_M_finish;
+        const CThingComponentMap* map = &Components;
+        CThingComponentMap::const_iterator it = map->LowerBound(key);
+        CThingComponentMap::const_iterator end = map->end();
         return (it == end || type < it->first ? end : it)->second;
     }
 };
@@ -79,8 +73,8 @@ public:
     bool operator()(const CTargetPoint& point) const      // the landed 0x00809270 body
     {
         const CThing* thing = ((CThing*)point.PThing.GetPItem());
-        if (thing->HasTC(TC_STOCK_ITEM)) {
-            const CTCStockItem* item = (const CTCStockItem*)thing->GetTC(TC_STOCK_ITEM);
+        if (thing->HasTC(TCI_STOCK_ITEM)) {
+            const CTCStockItem* item = (const CTCStockItem*)thing->GetTC(TCI_STOCK_ITEM);
             if (item->GetShopTC() != 0 && item->Stealable)
                 return true;
         }
@@ -98,7 +92,7 @@ public:
 typedef CFilter_Bind2<CThingFilter_IsInFOV, CTargetPointFilter_IsStealableStockItem> Pred;
 
 namespace std {
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+
 
 template <class _RandomAccessIter, class _Predicate>
 _RandomAccessIter __fastcall __find_if(_RandomAccessIter __first, _RandomAccessIter __last, _Predicate __pred,

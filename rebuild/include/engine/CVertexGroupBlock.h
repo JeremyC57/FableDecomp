@@ -25,6 +25,11 @@ public:
     // Retail opt-in (chunk F1, row 0x00AD9770 CVertexGroupBlockList::RemoveAllSubsets): the Ego_r.pdb members with their real types
     // (the including row picks how their copy constructors are emitted), and FableWin.pdb / Ego_r.pdb
     // ?IsProperSubsetOf@CVertexGroupBlock@@QBE_NABV1@@Z (landed 0x00AD8CA0). Same layout as the opaque default.
+#ifdef FABLE_RETAIL_CVERTEXGROUPBLOCK_INTERSECTION
+    // Ego_r and FableWin PDBs: both public members. Retail 0x00AD8AF0 and 0x00AD9260.
+    bool SharesGroupWith(const CVertexGroupBlock& other) const;
+    void AddGroupsFrom(const CVertexGroupBlock& other);
+#endif
     bool IsProperSubsetOf(const CVertexGroupBlock& other) const;   // 0x00AD8CA0
 #ifdef FABLE_RETAIL_CVERTEXGROUPBLOCK_ISSUBSETOF
     // Per-TU opt-in (NF50 round 7, row 0x00AD8C30): FableWin.pdb / Ego_r.pdb ?IsSubsetOf@CVertexGroupBlock@@QBE_NABV1@@Z (landed 0x00AD8C30).

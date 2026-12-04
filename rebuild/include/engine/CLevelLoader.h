@@ -28,6 +28,9 @@ public:
             CCountedPointer<CAFile> PThingFile;                          // +0x14
         };
         CObject() : PLevelLoader(0) { }
+#ifdef FABLE_RETAIL_STLP_NAMES_DTOR
+        ~CObject();
+#endif
         void SetAsLoading(const std::vector<CLevelFiles>& levelFiles, const std::set<CCharString>& loadableSections, long regionIndex);   // 0x006C27A0
     private:
 #ifdef FABLE_RETAIL_LEVEL_LOADER_OBJECT_LOAD_PASS29

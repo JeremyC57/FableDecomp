@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // Behaviour test for 0x00498410 CProgressDisplay::GetCharWidthW(unsigned short c): the row's defines, includes and body verbatim
 // over the shared headers, with recording doubles for CWideString (ctor / Sprintf / GetAsCharArray / dtor), the font bank's slot 1
 // GetStringExtents and GFAXToVX / GFAYToVY. Checks: the receiver of every string call is the one local string; the format is
@@ -18,7 +20,7 @@
 #include "engine/CProgressDisplay.h"
 #undef private
 
-unsigned int __fastcall CProgressDisplay::GetCharWidthW(unsigned short c)
+unsigned int __fastcall CProgressDisplay::GetCharWidthW(FableWordWrapWideChar c)
 {
     CWideString char_text;
     char_text.Sprintf(L"%c", c);

@@ -9,31 +9,25 @@
 //   Paired with GFSerialiseVectorBinaryOut<bool> 0x004675C5 (callers 0x004675BC and 0x00CDCFCE). The catalog label <CRGBColour> is wrong.
 // Name fix (NF59, queue q10534; NF56 porting 0x00467597): the local CMemoryDataInputStreamReader / allocator-less std::vector /
 //   CPersistTraits<bool> models are replaced by the shared engine/CMemoryDataInputStream.h + engine/CDataInputStream.h (retail
-//   branches: the inline ReadSLONG / ReadEBOOL), stlport/fable_containers.h (FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE: resize(n, x)
-//   out of line, STLport's body) and engine/CPersistTraits.h with FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS (retail's explicit CPersistTraits<bool> class, no user
+//   branches: the inline ReadSLONG / ReadEBOOL), stlport/fable_containers.h (FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY: resize(n, x)
+//   declared here, with its 53-byte body in the registered 00467686 owner) and engine/CPersistTraits.h with FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS (retail's explicit CPersistTraits<bool> class, no user
 //   constructor: DefaultVal never initialised), as the paired 0x004675C5 uses.
-// Shape: the template body spells STLport's resize(n, T()) (the bool() temporary in [ebp-1]); retail gives the never-initialised
-//   traits object no frame word of its own (it shares [ebp-0Ch] with the homed `out` argument), which VC7.1 reproduces when the
-//   real CPersistTraits<bool>::TransferBinaryIn body (Ego_r.pdb / FableWin.pdb ?TransferBinaryIn@?$CPersistTraits@_N@@QAEXAAVCMemoryDataInputStream@@AA_N@Z,
-//   0x00403EB0: one byte, `!= 0`) is visible in the TU but kept out of line (GOTCHAS: empty traits objects); `inline` makes that copy
-//   a COMDAT (checked: its section carries IMAGE_SCN_LNK_COMDAT in the object; not link-tested against the 0x00403EB0 row).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
+// The 00403EB0 reader is visible through the shared traits header and stays out of line.
+// Its speed-built body lets VC7.1 share the homed vector argument with the empty traits object.
+// The serializer uses its own size-optimized, frame-pointer mode after the includes.
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CDATAOUTPUTSTREAM
-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
 #define FABLE_RETAIL_CPERSISTTRAITS_BOOL_CLASS
+#define FABLE_RETAIL_CPERSISTTRAITS_BOOL_BINARYIN_NOINLINE
 #include "engine/CMemoryDataInputStream.h"
 #include "engine/CDataOutputStream.h"
 #include "stlport/fable_containers.h"
 #include "engine/CPersistTraits.h"
 
-inline __declspec(noinline) void CPersistTraits<bool>::TransferBinaryIn(CMemoryDataInputStream& is, bool& value)
-{
-    value = is.ReadEBOOL();
-}
-
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 template <class T>
 void FABLE_FASTCALL GFSerialiseVectorBinaryIn(CMemoryDataInputStream& is, std::vector<T>& vec)
 {

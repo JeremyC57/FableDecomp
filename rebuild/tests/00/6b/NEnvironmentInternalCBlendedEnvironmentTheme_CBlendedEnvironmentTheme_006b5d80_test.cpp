@@ -1,28 +1,48 @@
 #include <cstdio>
 #include <cstring>
-#include <cstdlib>
 #include <new>
-#ifndef _MSC_VER
-#define __fastcall
-#define __cdecl
-#define __stdcall
-#endif
+#include "engine/CBlendedEnvironmentTheme.h"
 
-static int g_n = 0; static void* g_freed[8];
-static void my_free(void* p) { g_freed[g_n++] = p; }
-struct CRawBuffer { void* m_pData; long m_size; long m_capacity; ~CRawBuffer() { if (m_pData) my_free(m_pData); } };
-struct SBufferPair { CRawBuffer m_first; CRawBuffer m_second; };
-struct COwner { unsigned char _pad[0x1ac]; SBufferPair m_pairs[3]; ~COwner() { } };
+using NEnvironmentInternal::CBlendedEnvironmentTheme;
+
+namespace {
+// Fidelity: scaffolding, not retail. Record actual releases on fixture buffer addresses.
+long textures[3];
+float blends[3];
+const void* released[6];
+unsigned int releaseCount;
+}
+
+extern "C" void __cdecl free(void* pointer)
+{
+    for (unsigned int j = 0; j < 3; ++j) {
+        if (pointer == &textures[j] || pointer == &blends[j]) {
+            if (releaseCount < 6)
+                released[releaseCount] = pointer;
+            ++releaseCount;
+            return;
+        }
+    }
+}
+
+CBlendedEnvironmentTheme::CBlendedEnvironmentTheme() : TimeOfDay(0.0f) {}
+
 int main()
 {
-    COwner* o = (COwner*)std::malloc(sizeof(COwner)); std::memset(o, 0, sizeof(COwner));
-    o->m_pairs[0].m_first.m_pData = (void*)1; o->m_pairs[0].m_second.m_pData = (void*)2;
-    o->m_pairs[1].m_first.m_pData = (void*)0; o->m_pairs[1].m_second.m_pData = (void*)4;
-    o->m_pairs[2].m_first.m_pData = (void*)5; o->m_pairs[2].m_second.m_pData = (void*)6;
-    o->~COwner();
-    bool ok = sizeof(SBufferPair) == 0x18 && g_n == 5 && g_freed[0] == (void*)6 && g_freed[1] == (void*)5 && g_freed[2] == (void*)4
-        && g_freed[3] == (void*)2 && g_freed[4] == (void*)1;
-    std::free(o);
-    if (!ok) { std::printf("006b5d80_TEST FAIL\n"); return 1; }
-    std::printf("006b5d80_TEST PASS\n"); return 0;
+    union { double Alignment; unsigned char Bytes[sizeof(CBlendedEnvironmentTheme)]; } storage;
+    CBlendedEnvironmentTheme* value = new (storage.Bytes) CBlendedEnvironmentTheme;
+    for (unsigned int set = 0; set < 3; ++set) {
+        long* texture = &textures[set];
+        long* textureBounds[] = {texture, texture + 1, texture + 1};
+        float* blend = &blends[set];
+        float* blendBounds[] = {blend, blend + 1, blend + 1};
+        memcpy(&value->TextureSets[set].Textures, textureBounds, sizeof textureBounds);
+        if (set != 1)
+            memcpy(&value->TextureSets[set].Blends, blendBounds, sizeof blendBounds);
+    }
+    value->~CBlendedEnvironmentTheme();
+    const bool pass = releaseCount == 5 && released[0] == &blends[2] && released[1] == &textures[2] &&
+        released[2] == &textures[1] && released[3] == &blends[0] && released[4] == &textures[0];
+    printf("006b5d80_TEST %s\n", pass ? "PASS" : "FAIL");
+    return !pass;
 }

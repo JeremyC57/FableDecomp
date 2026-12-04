@@ -1,52 +1,38 @@
-// std::__destroy_aux(std::vector<SThemeBlock>* first, std::vector<SThemeBlock>* last, const __false_type&) -- destroy a range of vectors of 500-byte theme blocks
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B6FF0, length 59 bytes.
-// Leaf: ?__destroy_aux@std@@YIXPAU?$vector
-// Label correction: the catalog "_Destroy_range<std::allocator<CSpeechFrame>>" is propagated. Its caller 0x006B7040
-// (`push ecx ; lea eax,[esp+3] ; push eax ; call`) is the inline `_Destroy(first, last)` passing an empty tag, so this is
-// STLport `__destroy_aux(first, last, const __false_type&)` over 12-byte vectors. Each element's ~vector calls the
-// out-of-line `__destroy_aux` of its own 0x1F4-byte elements @ 0x006B67A0 (that body walks three {vector, vector} pairs
-// at the end of each block) and then frees its block. The block type sits in the environment-theme code (callers
-// 0x00888AB8 CEnvironmentThemeSet "BuildDay" area); it is not identified, so it is modelled as SThemeBlock.
-// Convention: LTCG register form -- first in ecx, last in edx, the tag pointer on the stack (`ret 4`).
-// Callees: std::__destroy_aux<SThemeBlock*> @ 0x006B67A0, free @ 0x00BFEA14.
-// Shape: the inner `_Destroy(start, finish)` passes a NAMED empty tag local, homed in this function's `push ecx` slot
-// (`lea eax,[esp+0Bh]`); the vector is the STLport _Vector_base + _STLP_alloc_proxy structure.
-extern "C" void __cdecl free(void* p);      // 0x00BFEA14
-struct SThemeBlock {                        // 0x1F4-byte environment-theme block (opaque)
-    unsigned char _data[0x1f4];
-};
-namespace std {
-struct __false_type { };
-void __fastcall __destroy_aux(SThemeBlock* first, SThemeBlock* last, const __false_type&);   // 0x006B67A0
-inline void _Destroy(SThemeBlock* first, SThemeBlock* last)
-{
-    __false_type tag;
-    __destroy_aux(first, last, tag);
-}
-template <class T> inline void _Destroy(T* p) { p->~T(); }
-template <class T> struct allocator {
-    void deallocate(T* p, unsigned int) { free(p); }
-};
-template <class T, class A> struct _STLP_alloc_proxy : A {
-    T _M_data;
-};
-template <class T> struct _Vector_base {
-    T* _M_start;
-    T* _M_finish;
-    _STLP_alloc_proxy<T*, allocator<T> > _M_end_of_storage;
-    ~_Vector_base()
-    {
-        if (_M_start != 0)
-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
-    }
-};
-template <class T> struct vector : _Vector_base<T> {
-    ~vector() { _Destroy(this->_M_start, this->_M_finish); }
-};
+// Leaf: ??$__destroy_aux@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@YIXPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@0ABU__false_type@0@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_PALETTE_BUILD_PASS30
+#define FABLE_RETAIL_PALETTE_DAY_ASSIGNMENT
+#define FABLE_RETAIL_PALETTE_MUTABLE_VECTOR_COPY_PASS30
+#define FABLE_RETAIL_PALETTE_VECTOR_BASE_SIZE_PASS30
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#define FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
+#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF
+#define FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_ASSIGN
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR
 
-void __fastcall __destroy_aux(vector<SThemeBlock>* first, vector<SThemeBlock>* last, const __false_type&)
-{
-    for (; first != last; ++first)
-        _Destroy(&*first);
-}
-}
+#include "fable_string.h"
+#include "engine/CEnvironmentThemeDaySetDef.h"
+#include "engine/CEnvironmentThemeResourcePallette.h"
+#include "engine/CGameDefinitionManager.h"
+
+template void __fastcall std::__destroy_aux<NEnvironmentInternal::CEnvironmentThemeSetDay*>(NEnvironmentInternal::CEnvironmentThemeSetDay*,NEnvironmentInternal::CEnvironmentThemeSetDay*,const std::__false_type&);

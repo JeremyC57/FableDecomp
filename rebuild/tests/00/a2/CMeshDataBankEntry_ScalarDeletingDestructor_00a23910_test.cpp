@@ -1,9 +1,2 @@
-#include <cstdio>
-struct X { virtual ~X() { } };
-int main()
-{
-    X* x = new X; delete x;
-
-    std::printf("00a23910_TEST PASS\n");
-    return 0;
-}
+#define FABLE_MESH_BANK_PASS_PATTERN "00a23910_TEST PASS"
+#include "../tests/00/a2/CMeshDataBank_NotifyEntryAdded_00a26d40_test.cpp"

@@ -1,19 +1,39 @@
-// fill<CElement12_00889f00*> -- assign value to every element of [first, last) through CElement12_00889f00::operator= @ 0x00889F00
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0088A5B0, oracle length 37 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je E ; push ebx ; mov ebx,[value] ; L: push ebx ; mov ecx,esi ; call CElement12_00889f00::operator= ; add esi,0xc ; cmp esi,edi ; jne L ; pop ebx ; E: pop edi ; pop esi ; ret 4
-// `fill(first, last, value)` (`__fastcall`: first in ecx, last in edx, the value reference on
-// the stack) for 12-byte elements with an out-of-line copy-assignment @ 0x00889F00.
-// One of 12 bodies of this shape.
-struct CElement12_00889f00 {
-    unsigned char _body[0xc];
-    CElement12_00889f00& operator=(const CElement12_00889f00& other);   // 0x00889F00
-};
+// Leaf: ??$fill@PAVCEnvironmentThemeSetDay@NEnvironmentInternal@@V12@@std@@YIXPAVCEnvironmentThemeSetDay@NEnvironmentInternal@@0ABV12@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_PALETTE_BUILD_PASS30
+#define FABLE_RETAIL_PALETTE_DAY_ASSIGNMENT
+#define FABLE_RETAIL_PALETTE_MUTABLE_VECTOR_COPY_PASS30
+#define FABLE_RETAIL_PALETTE_VECTOR_BASE_SIZE_PASS30
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_UNINITIALIZED_FILL_N_NOINLINE
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_CONSTRUCT_FASTCALL
+#define FABLE_RETAIL_PALETTE_THEME_DTOR_IMPLICIT_PASS30
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_NOINSTANTIATED
+#define FABLE_RETAIL_CDEFINITIONMANAGER_PASS22_GETDEF_INDEX_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CENVIRONMENTTHEMEDAYSETDEF
+#define FABLE_RETAIL_CBLENDEDENVIRONMENTTHEME_ASSIGN
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_COPY_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR
 
-void __fastcall Fill_CElement12_00889f00_0088a5b0(CElement12_00889f00* first, CElement12_00889f00* last, const CElement12_00889f00& value)
-{
-    for (; first != last; ++first)
-        *first = value;
-}
+#include "fable_string.h"
+#include "engine/CEnvironmentThemeDaySetDef.h"
+#include "engine/CEnvironmentThemeResourcePallette.h"
+#include "engine/CGameDefinitionManager.h"
+
+typedef NEnvironmentInternal::CEnvironmentThemeSetDay Day;
+template void __fastcall std::fill<Day*,Day>(Day*,Day*,const Day&);

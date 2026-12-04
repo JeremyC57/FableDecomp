@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // NUISystem::CEditBox::UpdateDisplayText() -- rebuild the text shown by the edit box: asterisks for a password box, the text before the cursor, a "|" caret while active with the IME on (positioning the IME composition window when the box uses it), the text after the cursor; clamp the scroll adjustment, pick the visible window of characters that fit the text component width from the right edge, offset the text component from its state-0 position and set the visible substring
 // Leaf: UpdateDisplayText
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00540980, length 873 bytes (`ret`). Callees: CWideString 0x0099AED0/0x0099B720/0x0099B510/0x0099B220/0x0099B800/0x0099B7D0/0x0099B940/0x0099B8D0/0x0099AF10/0x0099BDB0, CIME::Get 0x00404A80, CIME::ShouldEditBoxShowCaret 0x00404BA0 / CIME::SetEditBoxCaretPos 0x00404B80, __ftol2, GetCharWidthW 0x0054F4B0, map::operator[] 0x0042D5B1. Strings L"" 0x0122D70C, L"*" 0x0122DE6C, L"|" 0x0122DE58; 3.0f 0x0122DED4.
@@ -18,7 +20,6 @@ class CWideString { public:
 public:
     long GetLength() const;   // 0x0099B220
 };
-unsigned long __fastcall GetCharWidthW(unsigned short c);   // 0x0054F4B0
 namespace NUISystem {
 class CIME { public:
     static CIME& __fastcall Get();                          // 0x00404A80 ?Get@CIME@NUISystem@@SIAAV12@XZ (Ego_r / FableWin)
@@ -49,6 +50,7 @@ struct CFontPointer {
 namespace NUISystem {
 class CText {
 public:
+    static unsigned int __fastcall GetCharWidthW(FableWordWrapWideChar c);
     virtual void v000();
     virtual void v001();
     virtual void v002();
@@ -400,7 +402,7 @@ void CEditBox::UpdateDisplayText()
     while (LeftMostCharacter > 0) {
         unsigned short c = line[LeftMostCharacter - 1];
         previousWidth = width;
-        width += (float)GetCharWidthW(c);
+        width += (float)NUISystem::CText::GetCharWidthW(c);
         if (width >= maxWidth)
             break;
         --LeftMostCharacter;

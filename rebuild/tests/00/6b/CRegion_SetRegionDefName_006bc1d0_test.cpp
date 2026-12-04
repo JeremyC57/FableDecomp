@@ -1,63 +1,39 @@
-#include <cstdio>
-
-static int g_assigned = 0;
-static int g_count_ret = 0;
-static int g_applied = 0;
-
-struct NameField {
-    int v;
-    void Assign(int name) { g_assigned = name; }
-};
-
-struct Counted {
-    int GetCount() { return g_count_ret; }
-};
-
-struct Applied {
-    void Apply() { g_applied = 1; }
-};
-
-static Counted g_counted;
-static Applied g_applied_obj;
-
-extern "C" Counted* __stdcall Resolve(NameField* p) { (void)p; return &g_counted; }
-extern "C" Applied* __stdcall Resolve2(int count, void* p) { (void)count; (void)p; return &g_applied_obj; }
-
-class CRegion { public:
-    char pad0[0x20];
-    NameField field20;
-    int field24;
-};
-
-void __fastcall CRegion_SetRegionDefName(CRegion* region, int, int name)
-{
-    region->field20.Assign(name);
-    Counted* c = Resolve(&region->field20);
-    int cnt = c->GetCount();
-    if (cnt > 0) {
-        Applied* a = Resolve2(cnt, &region->field24);
-        a->Apply();
+#include "../tests/00/6b/CRegionBinaryFixture.h"
+struct TestRegion : CRegion {
+    const CCharString& definitionName() const { return RegionDefName; }
+    bool matches(unsigned int n, unsigned int m, unsigned int mask) const
+    {
+        if (Maps.size()!=n || VisMaps.size()!=m) return false;
+        for (unsigned int i=0;i<n;++i) if (Maps[i]!=(long)(i*3+8)) return false;
+        for (unsigned int i=0;i<m;++i) if (VisMaps[i]!=-(long)i-3) return false;
+        return !strcmp(lookup(&Name,false).text,"Oakvale") && !strcmp(lookup(&DisplayName,false).text,"Oak Vale")
+            && !strcmp(lookup(&RegionDefName,false).text,mask&1?"REGION_DEF":"Other")
+            && !strcmp(lookup(&MiniMapGraphic,false).text,"oak.dds") && AppearOnWorldMap==((mask&1)!=0)
+            && CreatureGenerationEnabled==((mask&2)!=0) && SoundThemesEnabled==((mask&4)!=0)
+            && MiniMapScale==2.75f && MiniMapOffset.X==-19 && MiniMapOffset.Y==320
+            && WorldMapOffset.X==12 && WorldMapOffset.Y==-1;
     }
-}
-
-int main() {
-    CRegion rgn;
-    rgn.field20.v = 0;
-    rgn.field24 = 0;
-
-    g_assigned = -1; g_applied = 0; g_count_ret = 5;
-    CRegion_SetRegionDefName(&rgn, 0, 1234);
-    if (g_assigned != 1234) { std::printf("FAIL assign\n"); return 1; }
-    if (g_applied != 1) { std::printf("FAIL apply-positive\n"); return 1; }
-
-    g_applied = 0; g_count_ret = 0;
-    CRegion_SetRegionDefName(&rgn, 0, 7);
-    if (g_applied != 0) { std::printf("FAIL apply-zero\n"); return 1; }
-
-    g_applied = 0; g_count_ret = -3;
-    CRegion_SetRegionDefName(&rgn, 0, 7);
-    if (g_applied != 0) { std::printf("FAIL apply-neg\n"); return 1; }
-
-    std::printf("CRegion_006bc1d0_TEST PASS\n");
+};
+static void append(const void* src,unsigned int n) { if(streamLength+n>sizeof(serialized))abort();memcpy(serialized+streamLength,src,n);streamLength+=n; }
+static void integer(long n){ append(&n,4); }
+static void scalar(float n){append(&n,4);}
+static void textField(const char* text){unsigned int n=strlen(text);append(&n,4);append(text,n);}
+int main()
+{
+    const char* names[] = {"", "REGION_DEF", "Other", "REGION_DEF"};
+    TestRegion region;
+    for (unsigned int i = 0; i < 16; ++i) {
+        const char* next = names[(i + i/4) % 4];
+        CCharString name(next, -1);
+        definitions = 0;
+        region.SetRegionDefName(name);
+        if (strcmp(lookup(&region.definitionName(),false).text, next)) return 1;
+        if (definitions != (unsigned int)(strcmp(next,"REGION_DEF") == 0)) return 2;
+        definitions = 0;
+        region.SetRegionDefName(region.definitionName());
+        if (strcmp(lookup(&region.definitionName(),false).text, next)) return 3;
+        if (definitions != (unsigned int)(strcmp(next,"REGION_DEF") == 0)) return 4;
+    }
+    puts("CRegion_006bc1d0_TEST PASS 32 updates including alias and repeating names");
     return 0;
 }

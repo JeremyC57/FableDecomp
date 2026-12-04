@@ -34,14 +34,17 @@ public:
     // NF208 opt-in (2026-11-20, FP-VECTORINSERT, row 0x008AE5E0): FableWin.pdb ?AddGossip@CTCAIScratchpad@@SIXVCCharString@@0@Z
     // (public static __fastcall, two by-value strings; retail 0x008AE5E0 `ret 8`, `Gossip[name].push_back(value)`). Declaration only.
     static void FABLE_FASTCALL AddGossip(CCharString name, CCharString value);
+    static void FABLE_FASTCALL AddGossip(CCharString name);
 #endif
 #ifdef FABLE_RETAIL_CTCAISCRATCHPAD_ADDGOSSIPVILLAGES
     // NF208 opt-in (2026-11-20, row 0x008AE810): FableWin.pdb ?AddGossipVillages@CTCAIScratchpad@@SIXVCCharString@@0@Z. Declaration only.
     static void FABLE_FASTCALL AddGossipVillages(CCharString name, CCharString value);
+    static void FABLE_FASTCALL AddGossipVillages(CCharString name);
 #endif
 #ifdef FABLE_RETAIL_CTCAISCRATCHPAD_ADDGOSSIPFACTIONS
     // NF208 opt-in (2026-11-20, row 0x008AEA40): FableWin.pdb ?AddGossipFactions@CTCAIScratchpad@@SIXVCCharString@@0@Z. Declaration only.
     static void FABLE_FASTCALL AddGossipFactions(CCharString name, CCharString value);
+    static void FABLE_FASTCALL AddGossipFactions(CCharString name);
 #endif
 #ifdef FABLE_RETAIL_CTCAISCRATCHPAD_GOSSIP_BOOL_MAPS
     // NF87 opt-in (rows 0x008A96C0 CGameScriptInterface::SetCategoryActivity / 0x008A9720 SetActiveGossipCategories): the two static
@@ -58,6 +61,9 @@ public:
 #ifdef FABLE_RETAIL_CTCAISCRATCHPAD_BETTING
  // Both PDB original static names and FableWin getters02ac3ed0/3f50/3f90; native013bae1d/20/24.
  static bool BettingActive;
+#ifdef FABLE_RETAIL_BETTING_PROCESS_INPUT
+ static bool BettingAccept;
+#endif
  static long BettingAmount;
  static bool CountBetMoneyDown;
 #endif

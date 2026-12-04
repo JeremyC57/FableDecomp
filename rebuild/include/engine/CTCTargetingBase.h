@@ -48,7 +48,12 @@ protected:
 #else
  const CTargetingDef & GetTargetingDef() const;
 #endif
+#if defined(FABLE_PORTABLE) && defined(__GNUC__) && !defined(_MSC_VER) && defined(__i386__)
+ // GCC reuses base tail padding unless the first derived field retains its native alignment.
+ bool ScriptOverrideIgnoreEverything __attribute__((aligned(4)));
+#else
  bool ScriptOverrideIgnoreEverything;
+#endif
  CIntelligentPointer<CThing> PNearestInterestingThing;
  CIntelligentPointer<CThing> PScriptOverrideInterestingThing;
  CIntelligentPointer<CThing> PScriptOverrideRangedTarget;

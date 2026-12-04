@@ -702,6 +702,9 @@ public:
     }
 #endif // FABLE_RETAIL_CMATRIX3X4_ZSPRITE_SOURCE_GEOMETRY_PASS26
 #endif
+#ifdef FABLE_RETAIL_CMATRIX3X4_TRANSFORMPLANE_DECL
+    void TransformPlane(class CPlane& plane) const;
+#endif
 #ifdef FABLE_RETAIL_CMATRIX3X4_TRANSFORMPLANE
     // Retail opt-in (chunk 3001 / 3020, row 0x00A12EE0 CPhysicsMeshObject::GetNavigationLevelVolumes): FableWin.pdb
     // ?TransformPlane@CMatrix3x4@@QBEXAAVCPlane@@@Z (0x031D2030, 48i/139b at /Od, the FIRST COMDAT FableWin emits after
@@ -718,7 +721,12 @@ public:
     // Inline-budget: TransformPlane plain inline is refused at the row's site (grade 21: called, 887v1144); forced it expands (1144v1144).
     FABLE_MATRIX_INLINE_PASS23 void TransformPlane(CPlane& plane) const {
         C3DVector normal=plane.GetNormal();
+#ifdef FABLE_RETAIL_CMATRIX3X4_TRANSFORMPLANE_SAVED_NORMAL
+        // FableWin lib_physics_mesh_object_2.obj lists normal, new_distance and point.
+        C3DVector point=normal*plane.GetDistance();
+#else
         C3DVector point=plane.GetNormal()*plane.GetDistance();
+#endif
         TransformVector(normal);
         normal=normal.AccurateNormalise();
         TransformPoint(point);

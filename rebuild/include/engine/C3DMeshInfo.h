@@ -27,6 +27,9 @@ class CGraphicDataBank;
 #endif
 class C3DMeshInfo : public CMeshDataBankEntry {
 public:
+#ifdef FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
+    virtual ~C3DMeshInfo();
+#endif
 #ifdef FABLE_RETAIL_LOCAL_DETAIL_MESH_CTOR_PASS29
     // Ego_r and FableWin agree on this public constructor with two unsigned longs and a mesh bank.
     C3DMeshInfo(unsigned long, unsigned long, CMeshDataBank*);
@@ -111,11 +114,20 @@ public:
     // read in place, 0x00BCF195). Body only.
     float GetSafeBoundingRadius()const{return SafeBoundingRadius;}
 #endif
+#ifdef FABLE_RETAIL_C3DMESHINFO_RESET
+    // FableWin 0313C360, called before both four-element fills in C3DMeshInfo::Reset.
+    unsigned long GetMaxLODs() const { return 4; }
+    // Ego_r 00B62910 and FableWin 0313E7B0; RTTI slot 2 precedes Reset at slot 3.
+    virtual unsigned long Sizeof() const;
+#endif
 private:
 #ifdef FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
     friend class CMeshDataBank;
     void SetPhysicsMeshIndex(unsigned long index) { PhysicsMeshIndex = index; }
     void SetBoundingVolumes(const C3DBoundingSphere& sphere, const C3DBoundingBox& box) { BoundingSphere = sphere; BoundingBox = box; }
+#endif
+#ifdef FABLE_RETAIL_C3DMESHINFO_RESET
+    virtual void Reset();
 #endif
     class CMeshData;
     CIVCountedPointer<CMeshData> MeshData;

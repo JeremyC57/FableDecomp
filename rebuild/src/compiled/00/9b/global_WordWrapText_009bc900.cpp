@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // WordWrapText(const C2DBoxF& box, const CFontBank& font, const CWideString& text) -- (free __fastcall twin of CProgressDisplay::WordWrapText) break the text into lines that fit the box width, each line followed by a newline
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009BC900, length 202 bytes (+ int3 padding), `ret 8`: __fastcall with the hidden result in
 // ecx, the box in edx, font and text on the stack.
@@ -37,7 +39,7 @@ class CWideString { public:
 };
 CWideString __fastcall operator+(const CWideString& left, const wchar_t* right);   // 0x0099BF30
 
-const wchar_t* __fastcall WordWrap_FindNextLineW(const wchar_t* text, unsigned int width, const wchar_t** next);   // 0x00A10390
+const FableWordWrapWideChar* __fastcall WordWrap_FindNextLineW(const FableWordWrapWideChar* text, unsigned int width, const FableWordWrapWideChar** next);   // 0x00A10390
 
 // Literal (NF420, 2026-11-25): made-up data symbol(s) replaced by retail's pooled literal (/GF-merged ??_C@) at each use site:
 //   s_newLine (table _s_newLine -> 0x01231728) -> L"\n"
@@ -49,8 +51,8 @@ CWideString __fastcall WordWrapText(const C2DBoxF& box, const CFontBank& font, c
     const wchar_t* line = text.GetAsCharArray();
     const wchar_t* end;
     do {
-        const wchar_t* next = 0;
-        end = WordWrap_FindNextLineW(line, (unsigned int)box.GetWidth(), &next);
+        const FableWordWrapWideChar* next = 0;
+        end = reinterpret_cast<const wchar_t*>(WordWrap_FindNextLineW(reinterpret_cast<const FableWordWrapWideChar*>(line), (unsigned int)box.GetWidth(), &next));
         CWideString piece;
         if (end)
             piece.SetAsSubString(line, end - line);

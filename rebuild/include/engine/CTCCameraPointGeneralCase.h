@@ -13,8 +13,15 @@ enum ECameraPointType { };
 #endif
 #endif // FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VTABLE
 class CTCCameraPointDefinitionBase:public CTCBase {
+#ifdef FABLE_RETAIL_SCRIPT_MODULE_SPLINE_UPDATE
+public:
+ static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CAMERA_POINT; }
+#endif
 public:
  float GetFOV()const;
+#ifdef FABLE_RETAIL_SCRIPT_MODULE_SPLINE_UPDATE
+ bool IsSelfTerminate() const { return SelfTerminate; }
+#endif
 protected:
  bool CutInto,CutOutOf,TestAngleBeforeActivation;
  float FOV;

@@ -1,29 +1,7 @@
-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x004bbbe0
-// Leaf: OnInitialActivate
-
-struct CInner;
-
-// __fastcall/__fastcall member on the inner object:
-//   ecx = inner (self->m0), edx = self->m4, stack = byte value.
-extern void __fastcall InnerActivate_00a42060(CInner* self, void* p, unsigned char flag);
-
-class CTCVillage
-{ public:
-    CInner* m0;        // +0x00  -> ecx for the call
-    void*   ParentThing;        // +0x04  -> edx for the call
-    unsigned char ToBeRemoved;  // +0x08
-    unsigned char IsInGlobalUpdateTCs;  // +0x09
-    unsigned char ma;  // +0x0a
-    unsigned char mb;  // +0x0b
-    unsigned char mc;  // +0x0c  pushed byte arg
-    unsigned char md;  // +0x0d  guard flag
-};
-
-void __fastcall OnInitialActivate(CTCVillage* self)
-{
-    if (self->md)
-    {
-        InnerActivate_00a42060(self->m0, self->ParentThing, self->mc);
-        self->md = 0;
-    }
-}
+// Leaf: ?Update@?$CVectorMap@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@V?$CKeyPairCompareLess@U?$pair@VCCharString@@V1@@std@@PAVCSoundAtmosChannelLH@@@@@@QAEXXZ
+#define FABLE_RETAIL_CSOUNDMANAGERLH_ATMOS_MAPS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#include "engine/CSoundManagerLH.h"
+template void CVectorMap<std::pair<CCharString,CCharString>,CSoundAtmosChannelLH*>::Update();

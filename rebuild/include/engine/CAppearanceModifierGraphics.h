@@ -6,6 +6,9 @@
 #include "engine/EHeroMorphType.h"
 class CAppearanceModifierGraphics {
 public:
+#ifdef FABLE_RETAIL_APPEARANCE_MODIFIER_ASSIGN
+    CAppearanceModifierGraphics& operator=(const CAppearanceModifierGraphics&);
+#endif
     struct CEntry {
         EEngineGraphicType Type;
         EHeroMorphType MorphType;

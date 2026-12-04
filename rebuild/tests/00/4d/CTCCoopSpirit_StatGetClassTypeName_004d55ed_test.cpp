@@ -1,34 +1,40 @@
-#include <cstdio>
+#define FABLE_RETAIL_CTCCOOPSPIRIT_STAT_NAME_DECL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCCOOPSPIRIT_INTERFACE
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CTCCOOPSPIRIT_DEF
+#define FABLE_RETAIL_CCOOPSPIRITDEF_DEFINE_STAT_NAME
+#include "engine/CCoopSpiritDef.h"
+#undef FABLE_RETAIL_CTCCOOPSPIRIT_DEF
+#include "engine/CTCCoopSpirit.h"
+#include <stdio.h>
 #include <string.h>
 
-class CCharString
+union ComponentImage { double aligned; unsigned char bytes[sizeof(CTCCoopSpirit)]; };
+union DefinitionImage { double aligned; unsigned char bytes[sizeof(CCoopSpiritDef)]; };
+static const char* observedText;
+static long observedLength;
+static unsigned calls;
+CCharString::CCharString(const char* text, long length)
 {
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();
-};
-
-static const char* g_seenText = 0;
-static long g_seenLength = 0;
-static int g_ctorCount = 0;
-CCharString::CCharString(const char* text, long length) { PStringData = this; g_seenText = text; g_seenLength = length; ++g_ctorCount; }
+    PStringData=0;
+    observedText=text;
+    observedLength=length;
+    ++calls;
+}
 CCharString::~CCharString() {}
-
-class CTCCoopSpirit
-{
-public:
-    static CCharString __fastcall StatGetClassTypeName();
-};
 
 int main()
 {
-    {
-        CCharString name = CTCCoopSpirit::StatGetClassTypeName();
-        if (g_ctorCount != 1 || name.PStringData != &name) { std::printf("BAD_IDENTITY\n"); return 1; }
-        if (g_seenLength != -1) { std::printf("BAD_LEN\n"); return 1; }
-        if (g_seenText == 0 || strcmp(g_seenText, "CTCCoopSpirit") != 0) { std::printf("BAD_TEXT\n"); return 1; }
-    }
-    std::printf("GETACTIONNAME_004d55ed_OK\n");
+    CCharString name=CTCCoopSpirit::StatGetClassTypeName();
+    if(calls!=1 || !observedText || strcmp(observedText,"CTCCoopSpirit") || observedLength!=-1)return 1;
+    puts("GETACTIONNAME_004d55ed_OK");
     return 0;
 }

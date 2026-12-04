@@ -1,39 +1,80 @@
-#include <assert.h>
-#include <stdio.h>
-// BEGIN exact source snapshot SHA256 2bf783760272c8116ca85bc25ca74e45cff8b1568357950219c0229313909451
-// 00926850 _Adjust_heap<CIntelligentPointer<const CThing>*>
-// Flags: /O2 /Oy /Gr
-// Leaf: _Adjust_heap
-// Layout: PDB32592 confirms virtual base destructor; retail stride 8, vfptr +0, link +4; CBaseIntelligentPointer callees A01B10/A01B50/A01B90/A01C10.
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
+#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
+#define FABLE_RETAIL_MINION_HEAP_ORIGINAL_ABI_PASS31
+#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
+#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
+#define FABLE_RETAIL_STLP_HEAP
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_FORCEINLINE
+#define FABLE_RETAIL_AI_SPEECH_COPY_INLINE_PASS29
+#include "fable_compiler.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
 class CThing;
-class CBaseObject;
-struct PointerLink {CBaseObject* item;int refs;};
-class CBaseIntelligentPointer {public:
- PointerLink* link;
- CBaseIntelligentPointer();virtual ~CBaseIntelligentPointer();
- CBaseObject* GetPItem()const;void SetPItem(CBaseObject*);
-};
-template<class T>class CIntelligentPointer:public CBaseIntelligentPointer {public:
- T* GetPItem()const{return (T*)CBaseIntelligentPointer::GetPItem();}
- void SetPItem(T*p){CBaseIntelligentPointer::SetPItem((CBaseObject*)p);}
- CIntelligentPointer(){}
- CIntelligentPointer(const CIntelligentPointer&p){SetPItem(p.GetPItem());}
- CIntelligentPointer& operator=(const CIntelligentPointer&p){SetPItem(p.GetPItem());return *this;}
-};
-typedef CIntelligentPointer<const CThing> ThingPointer;
-typedef bool (__fastcall *ThingCompare)(ThingPointer,ThingPointer);
-template<class T,class Compare> __declspec(noinline) void __fastcall _Push_heap(T*first,int hole,int top,T value,Compare comp){int parent=(hole-1)/2;while(hole>top&&comp(first[parent],value)){first[hole]=first[parent];hole=parent;parent=(hole-1)/2;}first[hole]=value;}
-template<class T,class Compare> void __fastcall _Adjust_heap(T*first,int hole,int length,T value,Compare comp){int top=hole;int child=hole*2+2;while(child<length){if(comp(first[child],first[child-1]))--child;first[hole]=first[child];hole=child;child=2*(child+1);}if(child==length){first[hole]=first[child-1];hole=child-1;}_Push_heap(first,hole,top,value,comp);}
-template void __fastcall _Adjust_heap(ThingPointer*,int,int,ThingPointer,ThingCompare);
+typedef CIntelligentPointer<const CThing> ConstThingPointer;
+typedef bool (FABLE_FASTCALL* ConstThingCompare)(ConstThingPointer, ConstThingPointer);
+namespace std { template<> void FABLE_FASTCALL __adjust_heap(ConstThingPointer*, int, int, ConstThingPointer, ConstThingCompare); }
+#include <stdio.h>
+#include <stdlib.h>
 
-// END exact source snapshot
-class CThing{public:int key;};
-class CBaseObject{public:int key;};
-static int baseDestroyed=0,derivedDestroyed=0;
-struct DestructionProbe:ThingPointer{~DestructionProbe(){++derivedDestroyed;}};
-CBaseIntelligentPointer::CBaseIntelligentPointer():link(0){}
-CBaseIntelligentPointer::~CBaseIntelligentPointer(){++baseDestroyed;if(link&&!--link->refs)delete link;}
-CBaseObject* CBaseIntelligentPointer::GetPItem()const{return link?link->item:0;}
-void CBaseIntelligentPointer::SetPItem(CBaseObject*p){if(link&&link->item==p)return;if(link&&!--link->refs)delete link;link=0;if(p){link=new PointerLink;link->item=p;link->refs=1;}}
-bool __fastcall compare(ThingPointer a,ThingPointer b){return a.GetPItem()->key<b.GetPItem()->key;}
-int main(){CThing values[5]={{1},{9},{8},{7},{6}};ThingPointer a[5];for(int i=0;i<5;++i)a[i].SetPItem(values+i);_Adjust_heap(a,0,5,a[0],compare);assert(a[0].GetPItem()->key==9);assert(a[1].GetPItem()->key>=a[3].GetPItem()->key);_Adjust_heap(a,0,1,a[0],compare);assert(a[0].GetPItem()->key==9);CBaseIntelligentPointer* probe=new DestructionProbe;int prior=baseDestroyed;delete probe;assert(derivedDestroyed==1&&baseDestroyed==prior+1);puts("00926850_TEST PASS");}
+static unsigned cells[24], references[24], births, deaths;
+static int index_of(CBaseObject* item) {
+    if(!item) return -1;
+    unsigned* cell=reinterpret_cast<unsigned*>(item);
+    if(cell<cells || cell>=cells+24) abort();
+    return int(cell-cells);
+}
+CBaseIntelligentPointer::CBaseIntelligentPointer() : PData(0) { ++births; }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const { return reinterpret_cast<CBaseObject*>(PData); }
+void CBaseIntelligentPointer::SetPItem(CBaseObject* item) {
+    int from=index_of(GetPItem()), to=index_of(item);
+    if (from>=0 && references[from]--==0) abort();
+    if (to>=0) ++references[to];
+    PData=reinterpret_cast<CBaseObjectPointer*>(item);
+}
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { SetPItem(0); ++deaths; }
+static bool FABLE_FASTCALL ascending(ConstThingPointer a,ConstThingPointer b) {return cells[index_of(a.GetPItem())]<cells[index_of(b.GetPItem())];}
+static bool FABLE_FASTCALL descending(ConstThingPointer a,ConstThingPointer b) {return cells[index_of(a.GetPItem())]>cells[index_of(b.GetPItem())];}
+static int check(unsigned n,unsigned m,unsigned seed,bool desc) {
+    ConstThingPointer items[24];
+    unsigned reference[24], seen[24]={0};
+    for(unsigned i=0;i<n;++i) {
+        seed=1664525u*seed+1013904223u;
+        cells[i]=reference[i]=(seed>>16)%9;
+        items[i].SetPItem(reinterpret_cast<CBaseObject*>(cells+i));
+    }
+    if(n>1) {
+        ConstThingCompare order=desc?&descending:&ascending;
+        std::__make_heap(items,items+n,order,static_cast<ConstThingPointer*>(0),static_cast<int*>(0));
+        unsigned previous=cells[index_of(items[0].GetPItem())];
+        std::__pop_heap(items,items+n-1,items+n-1,ConstThingPointer(items[n-1]),order,static_cast<int*>(0));
+        if(cells[index_of(items[n-1].GetPItem())]!=previous)return 4;
+    }
+    std::__partial_sort(items,items+m,items+n,static_cast<ConstThingPointer*>(0),desc?&descending:&ascending);
+    for(unsigned i=0;i<n;++i) {
+        for(unsigned j=i+1;j<n;++j) if(desc?reference[j]>reference[i]:reference[j]<reference[i]) {
+            unsigned tmp=reference[j];reference[j]=reference[i];reference[i]=tmp;
+        }
+        int k=index_of(items[i].GetPItem());
+        if(k<0 || unsigned(k)>=n || ++seen[k]!=1 || references[k]!=1) return 1;
+        if(i<m && cells[k]!=reference[i]) return 2;
+    }
+    return 0;
+}
+int main() {
+    unsigned cases=0;
+    for(unsigned s=0;s<6;++s) for(unsigned n=0;n<=18;++n)
+        for(unsigned m=0;m<=n;++m) for(int desc=0;desc<2;++desc) {
+            int result=check(n,m,s,desc!=0);
+            if(result || births!=deaths) return result?result:3;
+            ++cases;
+        }
+    printf("00926850_TEST PASS %u cases\n",cases);
+    return 0;
+}
+
+template void FABLE_FASTCALL std::__push_heap(ConstThingPointer*,int,int,ConstThingPointer,ConstThingCompare);

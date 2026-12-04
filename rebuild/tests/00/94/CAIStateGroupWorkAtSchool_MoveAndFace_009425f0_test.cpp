@@ -1,124 +1,96 @@
-// Portable copy of the landed test (agentNF5): the calling-convention keywords compile away on a non-MSVC host; the body is unchanged.
-#if !defined(_MSC_VER)
-#define __fastcall
-#define __thiscall
-#define __cdecl
-#define __stdcall
-#define __declspec(x)
-#endif
-// Address of a temporary that lives to the end of the full expression (MSVC accepts `&T(...)` directly; g++ needs the helper).
-template <class T> T* TempAddr(const T& t) { return const_cast<T*>(&t); }
-// Behaviour test for 009425f0: src/009425f0.cpp copied verbatim (the function body and its same-TU stand-ins), the remaining
-// declared callees stubbed below so calls and arguments are observable. CAIStateGroup_WorkAtSchool::MoveAndFace(C3DVector pos, float radius, C3DVector facePos)
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CAIStateGroup_WorkAtSchool::MoveAndFace(C3DVector pos, float radius, C3DVector facePos) -- walk (run when 10 or
-// more units away) to within `radius` of pos, repeating while the move is in progress, then turn to look at facePos
-// the same way; true when both actions finish (2).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009425F0, length 218 bytes (+ int3 padding), `ret 1Ch`.
-// Callees: CThing::GetPosition @ 0x004C73D0, CAIStateGroupBase::AIAction_MoveToPosProximity @ 0x0097E890 (2, pos by
-// value, radius, &reached, movement type, true, false, true, no leader, true, 0.0f), AIAction_LookAtPos @ 0x0097D580
-// (2, facePos by value, 0x11, 0.0027777f). Float 10.0f @ 0x01292A1C.
-// Shape: the distance is the inline C3DVector difference (components built z-first, constructor arguments
-// evaluated right to left) and sqrt length; movement type 3 (walk) or 5 (run); the radius lives in edi so the
-// uninitialised `reached` flag takes its argument slot; the two do/while loops re-issue the action while it returns
-// 4; the C3DVector arguments have a user copy constructor (built in the argument slot). Local model. Fix (retry 10):
-// GetLength sums into a named float before the sqrt (the single expression schedules fsqrt above the leftover pops),
-// `return result == 2 ? true : false;` gives the bare `sete al`, and AIAction_MoveToPosProximity has a same-TU
-// stand-in that writes only its `reached` out flag.
-extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
+// Leaf: ?MoveAndFace@CAIStateGroup_WorkAtSchool@@IAE_NVC3DVector@@M0@Z
+// FableWin ai_state_group_work_at_school.obj records go_to, proximity, look_at, movement, ret and nav_route_calculated.
+#include "engine/fable_ai_action_enums.h"
+#define FABLE_RETAIL_WORKATSCHOOL_MOVE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MOVETOPOSPROXIMITY
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEALACTIONS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
 
-class CThing;
+#include "engine/CAIStateGroup_WorkAtSchool.h"
 
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
-    C3DVector(const C3DVector& other) : X(other.X), Y(other.Y), Z(other.Z) { }
-    C3DVector operator-(const C3DVector& o) const { return C3DVector(X - o.X, Y - o.Y, Z - o.Z); }
-    float GetLength() const { float s = X * X + Y * Y + Z * Z; return (float)sqrt(s); }
+
+#include <stdio.h>
+#include <string.h>
+class CMoveAndFaceProbe : public CAIStateGroup_WorkAtSchool {
+public:
+    using CAIStateGroup_WorkAtSchool::MoveAndFace;
 };
+static C3DVector origin(0, 0, 0);
+const C3DVector& CThing::GetPos() const { return origin; }
+static int moveResults[4], lookResults[4];
+static int moves, looks, errors;
+static float expectedX, expectedRadius;
+static EMovementType expectedMovement;
 
-struct CThingPos {
-    const C3DVector& GetPosition() const;       // 0x004C73D0
-};
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThingPos* PCreature;                       // +0x18
-};
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-    long AIAction_MoveToPosProximity(long repeat, C3DVector pos, float radius, bool* reached, long movementType,
-                                     bool a, bool b, bool c, CThing* leader, bool d, float e);   // 0x0097E890
-    long AIAction_LookAtPos(long repeat, C3DVector pos, long flags, float speed);              // 0x0097D580
-};
-long MoveSink_s7(const void* group, float x, float radius, long movementType);   // stand-in: the movement action's work
-#pragma auto_inline(off)
-// Same-TU stand-in for AIAction_MoveToPosProximity (0x0097E890): reads the position, writes the out flag, lets no
-// argument escape.
-__declspec(noinline) long CAIStateGroupBase::AIAction_MoveToPosProximity(long repeat, C3DVector pos, float radius, bool* reached, long movementType, bool a, bool b, bool c, CThing* leader, bool d, float e)
-{
-    long status = MoveSink_s7(this, pos.X, radius, movementType);
-    *reached = status == 2;
-    return status;
+EAIActionReturn CAIStateGroupBase::AIAction_MoveToPosProximity(
+    EAIActionRepeat repeat, C3DVector pos, float radius, bool& reached,
+    EMovementType movement, bool a, bool b, bool c, const CThing* leader,
+    bool d, float e) {
+    if (repeat != ACTION_REPEAT_CALLBACK || pos.X != expectedX ||
+        radius != expectedRadius || movement != expectedMovement ||
+        !a || b || !c || leader || !d || e != 0.0f || moves >= 4) ++errors;
+    reached = true;
+    return (EAIActionReturn)(moves < 4 ? moveResults[moves++] : AI_ACTION_FAILED);
 }
-#pragma auto_inline(on)
-
-struct CAIStateGroup_WorkAtSchool : CAIStateGroupBase {
-    bool MoveAndFace(C3DVector pos, float radius, C3DVector facePos);
-};
-
-bool CAIStateGroup_WorkAtSchool::MoveAndFace(C3DVector pos, float radius, C3DVector facePos)
-{
-    long movementType = (pos - PBrain->PCreature->GetPosition()).GetLength() < 10.0f ? 3 : 5;
-    bool reached;
-    long result;
-    do {
-        result = AIAction_MoveToPosProximity(2, pos, radius, &reached, movementType, true, false, true, 0, true, 0.0f);
-    } while (result == 4);
-    if (result != 2)
-        return false;
-    do {
-        result = AIAction_LookAtPos(2, facePos, 0x11, 0.0027777f);
-    } while (result == 4);
-    return result == 2 ? true : false;
+EAIActionReturn CAIStateGroupBase::AIAction_LookAtPos(
+    EAIActionRepeat repeat, C3DVector target, long flags, float tolerance) {
+    if (repeat != ACTION_REPEAT_CALLBACK || target.X != 7.0f || flags != 0x11 ||
+        tolerance != 0.0027777f || looks >= 4) ++errors;
+    return (EAIActionReturn)(looks < 4 ? lookResults[looks++] : AI_ACTION_FAILED);
 }
-
-// ---- stubs and driver ----
-
-CAIStateGroupBase::~CAIStateGroupBase() {}
-static C3DVector g_creaturePos(0.0f, 0.0f, 0.0f);
-const C3DVector& CThingPos::GetPosition() const { return g_creaturePos; }
-static long g_moveResults[8]; static int g_nMove = 0, g_iMove = 0; static long g_moveType = 0; static float g_moveX = 0, g_moveRadius = 0;
-long MoveSink_s7(const void* group, float x, float radius, long movementType)
-{ g_moveType = movementType; g_moveX = x; g_moveRadius = radius; return g_iMove < g_nMove ? g_moveResults[g_iMove++] : 2; }
-static long g_lookResults[8]; static int g_nLook = 0, g_iLook = 0; static float g_lookX = 0; static long g_lookFlags = 0;
-long CAIStateGroupBase::AIAction_LookAtPos(long repeat, C3DVector pos, long flags, float speed)
-{ g_lookX = pos.X; g_lookFlags = flags; return g_iLook < g_nLook ? g_lookResults[g_iLook++] : 2; }
-static void Reset() { g_nMove = g_iMove = g_nLook = g_iLook = 0; }
-int main()
-{
-    static CThingPos creature; static CAIBrain brain; brain.PCreature = &creature;
-    static unsigned char gStore[sizeof(CAIStateGroup_WorkAtSchool)]; CAIStateGroup_WorkAtSchool& g = *(CAIStateGroup_WorkAtSchool*)gStore; g.PBrain = &brain;
-    C3DVector nearPos(3.0f, 4.0f, 0.0f), farPos(30.0f, 40.0f, 0.0f), face(7.0f, 0.0f, 0.0f);
-    Reset(); g_moveResults[0] = 4; g_moveResults[1] = 4; g_moveResults[2] = 2; g_nMove = 3; g_lookResults[0] = 4; g_lookResults[1] = 2; g_nLook = 2;
-    CHECK(g.MoveAndFace(nearPos, 1.5f, face) == true); CHECK(g_iMove == 3); CHECK(g_iLook == 2); CHECK(g_moveType == 3); CHECK(g_moveX == 3.0f);
-    CHECK(g_moveRadius == 1.5f); CHECK(g_lookX == 7.0f); CHECK(g_lookFlags == 0x11);
-    Reset(); g_moveResults[0] = 3; g_nMove = 1; CHECK(g.MoveAndFace(farPos, 1.0f, face) == false); CHECK(g_moveType == 5); CHECK(g_iLook == 0);   // run, move failed
-    Reset(); g_lookResults[0] = 1; g_nLook = 1; CHECK(g.MoveAndFace(farPos, 1.0f, face) == false);                                             // look failed
-    Reset(); C3DVector edge(6.0f, 8.0f, 0.0f); CHECK(g.MoveAndFace(edge, 1.0f, face) == true); CHECK(g_moveType == 5);                          // exactly 10: run
-    if (fails == 0) printf("009425f0_TEST PASS\n"); else printf("009425f0_TEST FAIL\n");
-    return fails;
+static bool exercise(CMoveAndFaceProbe* group, const C3DVector& target,
+                     float radius, EMovementType movement, bool expected,
+                     int expectedMoves, int expectedLooks) {
+    moves = looks = 0;
+    expectedX = target.X;
+    expectedRadius = radius;
+    expectedMovement = movement;
+    return group->MoveAndFace(target, radius, C3DVector(7, 0, 0)) == expected &&
+           moves == expectedMoves && looks == expectedLooks && !errors;
+}
+int main() {
+    static unsigned long groupStorage[(sizeof(CMoveAndFaceProbe)+3)/4];
+    static unsigned long brainStorage[(sizeof(CAIBrain)+3)/4];
+    static unsigned long creatureStorage[(sizeof(CThingAICreature)+3)/4];
+    CMoveAndFaceProbe* group = reinterpret_cast<CMoveAndFaceProbe*>(groupStorage);
+    CAIBrain* brain = reinterpret_cast<CAIBrain*>(brainStorage);
+    CThingAICreature* creature = reinterpret_cast<CThingAICreature*>(creatureStorage);
+    memcpy(reinterpret_cast<char*>(group) + 4, &brain, sizeof(brain));
+    memcpy(reinterpret_cast<char*>(brain) + 0x18, &creature, sizeof(creature));
+    moveResults[0] = moveResults[1] = AI_ACTION_IN_PROGRESS;
+    moveResults[2] = AI_ACTION_FINISHED;
+    lookResults[0] = AI_ACTION_IN_PROGRESS;
+    lookResults[1] = AI_ACTION_FINISHED;
+    if (!exercise(group, C3DVector(3,4,0), 1.5f, AI_MOVEMENT_WALKING, true, 3, 2)) return 1;
+    moveResults[0] = AI_ACTION_FAILED;
+    if (!exercise(group, C3DVector(30,40,0), 1, AI_MOVEMENT_RUNNING, false, 1, 0)) return 1;
+    moveResults[0] = AI_ACTION_FINISHED;
+    lookResults[0] = AI_ACTION_TERMINATE_PROCESS;
+    if (!exercise(group, C3DVector(30,40,0), 1, AI_MOVEMENT_RUNNING, false, 1, 1)) return 1;
+    lookResults[0] = AI_ACTION_FINISHED;
+    if (!exercise(group, C3DVector(6,8,0), 1, AI_MOVEMENT_RUNNING, true, 1, 1)) return 1;
+    puts("009425f0_TEST PASS");
+    return 0;
 }

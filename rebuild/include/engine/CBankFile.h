@@ -37,6 +37,10 @@ class CBankFileEntryUpdateData;
 class CDateAndTime;class CBankStateBlock;class CDataOutputStream;class CBankFileDataTypeCount;
 #endif
 
+#if defined(FABLE_RETAIL_CBANKFILE_PEEKENTRYUPDATEDATA) && defined(FABLE_RETAIL_PRIMITIVE_STAT_NAMES)
+#include "engine/CArray.h"
+class CBankFileEntryUpdateData;
+#endif
 #ifdef FABLE_RETAIL_CBANKFILE_ENTRIES
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
@@ -134,6 +138,9 @@ protected:
     virtual CDateAndTime GetLastModifiedTime(const CCharString&);
     virtual CCharString GetEnumerationType(unsigned long) const;
 public:
+#ifdef FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+    bool IsReadOnly() const { return ReadOnly; }
+#endif
 #ifdef FABLE_RETAIL_CBANKFILE_GETALIGNMENT_DECL
     // Opt-in (NF321, 2026-11-23, row 0x00A39C70 CWADFile::GetAlignment): Ego_r.pdb / FableWin.pdb ?GetAlignment@CBankFile@@QBEKXZ, retail
     // 0x009CBB80, which the donor FableWin CWADFile::GetAlignment calls on its Bank. Declaration only (needs FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS).
@@ -199,7 +206,7 @@ public:
 #else
     unsigned char               RuntimeData[0xc];            // +0x20 CArray<CBankFile::CRuntimeData>
 #endif
-#ifdef FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES
+#if defined(FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES) || (defined(FABLE_RETAIL_CBANKFILE_PEEKENTRYUPDATEDATA) && defined(FABLE_RETAIL_PRIMITIVE_STAT_NAMES))
     CArray<CBankFileEntryUpdateData*> UpdateData;            // +0x2c
 #else
     unsigned char               UpdateData[0xc];             // +0x2c CArray<CBankFileEntryUpdateData_*>
@@ -352,7 +359,7 @@ public:
     void AddEntry(const CCharString& symbol, unsigned long data_type, const CCharString& filename,
                   CCountedPointer<CBankStateBlock> state_block);                                        // 0x009CD620
 #endif
-#if defined(FABLE_RETAIL_CBANKFILE_PEEKENTRYUPDATEDATA) && defined(FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES)
+#if defined(FABLE_RETAIL_CBANKFILE_PEEKENTRYUPDATEDATA) && (defined(FABLE_RETAIL_CBANKFILE_ADDENTRYMULTIPLEFILES) || defined(FABLE_RETAIL_PRIMITIVE_STAT_NAMES))
     // NF76 opt-in (row 0x00B41FA0 CEngineWorldMap::LoadWaterData): FableWin.pdb ?PeekEntryUpdateData@CBankFile@@QBEPBVCBankFileEntryUpdateData@@K@Z,
     // inline in retail (`mov eax,[bank+2Ch] ; mov ebx,[eax+edi*4]`, 0x00B41FC1, the bank at CEngineWorldMap +0x34). Body only.
     const CBankFileEntryUpdateData* PeekEntryUpdateData(unsigned long index) const { return UpdateData[index]; }

@@ -1,486 +1,224 @@
-// Behaviour test for 008e0060: final.cpp copied verbatim (CRT names wrapped and `long` forced to 32 bits under g++; build
-// with `g++ -fpermissive`), every declared callee stubbed below so the calls, their arguments and the vectors are observable.
-// NCreatureMode::CModeGuildmasterPowerUpShield::OnActivate()
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-static void* CopyBlock(void* d, const void* s, unsigned int n) { return std::memmove(d, s, n); }
-static void* AllocBlock(unsigned int n) { return std::malloc(n); }
-#ifndef _MSC_VER
-#include <stdint.h>
-#define __forceinline inline
-#define __declspec(x)
-#define __fastcall
-#define __cdecl
-extern "C" void* fable_memmove(void* d, const void* s, unsigned int n) { return CopyBlock(d, s, n); }
-extern "C" void* fable_malloc(unsigned int n) { return AllocBlock(n); }
-#define memmove fable_memmove
-#define malloc fable_malloc
-#define long int          // the model's longs are 32-bit words
-#endif
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// NCreatureMode::CModeGuildmasterPowerUpShield::OnActivate() -- probe
-// Leaf: ?OnActivate@CModeGuildmasterPowerUpShield
-// Retail: Fable.exe (TLC, VC7.1) @ 0x008E0060, 839 bytes, frame 0x158.
-// Shape (the frame layout): three same-TU `#pragma auto_inline(off)` / `__declspec(noinline)` stand-ins for callees whose
-//   retail bodies sat in this TU -- GetSubDef<CSpecialEffectsDef> (agent291's), the two vector<CIntelligentPointer<T>>
-//   _M_insert_overflow instantiations (read the element and the tag, rewrite the vector words by value) and
-//   CSpecialEffectsDef::CalcAndLookup (writes through its out pointer). With the overflow bodies visible the push_back
-//   tag (an uninitialised, ctor-less `__false_type isPOD;`) no longer escapes, so both inlined push_backs share one
-//   byte slot (`lea eax,[esp+1Fh]`) and the strings / def pointer / vector take retail's slots 0x10..0x20 (frame 0x158,
-//   not 0x160); with CalcAndLookup visible the `effect = 0` store sinks next to the def-pointer zero as retail's.
-class C3DVector { public: float X, Y, Z; };
-class CTCBase;
-class CTCParamsBase;
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    ~CCharString();                                   // 0x0099EAE0
-};
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-class CSpecialEffectsDef { public:
-    virtual void v00();
-    virtual void Destroy();                           // slot 1
-    long RefCount;                                    // +0x04
-    bool CalcAndLookup(const CCharString& name, long* value);   // 0x00669D30
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(T* object) : Object(object) { if (Object) ++Object->RefCount; }
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->RefCount; }
-    ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            if (Object) {
-                if (--Object->RefCount == 0)
-                    Object->Destroy();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                ++Object->RefCount;
-        }
-        return *this;
+// Exercises the original 839-byte OnActivate object and its actual typed spatial-search and vector implementations.
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#define ALT(a, b) comment(linker, "/alternatename:" a "=" b)
+#pragma ALT("?OnActivate@CModeStandBase@@UAEXXZ", "@StandActivate@8")
+#pragma ALT("?SuspendAI@CThingAICreature@@QAEX_NPAX@Z", "@SuspendAI@16")
+#pragma ALT("??0CCharString@@QAE@PBDJ@Z", "@StrCtor@16")
+#pragma ALT("??1CCharString@@QAE@XZ", "@StrDtor@8")
+#pragma ALT("?NullChar@CCharString@@1DB", "_g_nullChar")
+#pragma ALT("?Get@CGameDefinitionManager@@SIAAV1@XZ", "@GameDefsGet@0")
+#pragma ALT("?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z", "@DefIndexFromName@12")
+#pragma ALT("?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z", "@PDefFromIndex@16")
+#pragma ALT("?GetPos@CThing@@QBEABVC3DVector@@XZ", "@GetPos@8")
+#pragma ALT("?GetWorld@CModeBase@CTCCreatureModeManager@@QBEAAVCWorld@@XZ", "@GetWorld@8")
+#pragma ALT("?GetWorldSeed@CWorld@@QBEPAKXZ", "@GetWorldSeed@8")
+#pragma ALT("?GFROR13@@YIJK@Z", "@Ror13@4")
+#pragma ALT("?Calc@CCRC@@SIKKPBXK@Z", "@CrcCalc@12")
+#pragma ALT("?find@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Const_traits@U?$pair@$$CBKJ@std@@@2@@2@ABK@Z", "@MapFind@16")
+#pragma ALT("?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z", "@GetMaps@16")
+#pragma ALT("?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z", "@ClipArea@20")
+#pragma ALT("?NoLookups@CThingSearchTools@@2KA", "_g_noLookups")
+#pragma ALT("?NoThingsScanned@CThingSearchTools@@2KA", "_g_noScanned")
+#pragma ALT("?SearchID@CThingSearchTools@@2KA", "_g_searchId")
+#pragma ALT("?MaxLayers@NThingMap@@3JA", "_g_maxLayers")
+#pragma ALT("?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B", "_g_layerInfo")
+#pragma ALT("??RCThingFilter_HasDefGlobalIndex@@QBE_NABVCThing@@@Z", "@HasDefFilter@12")
+#pragma ALT("?IsThingCarryingMeleeWeapon@CTCCarrying@@SI_NABVCThing@@@Z", "@IsHoldingMelee@4")
+#pragma ALT("?AddTC@CThing@@QAEPAVCTCBase@@ABVCCharString@@_NPBVCTCParamsBase@@@Z", "@AddTC@20")
+#pragma ALT("?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z", "@CreateEmitter@12")
+#pragma ALT("??0CBaseIntelligentPointer@@QAE@XZ", "@IPCtor@8")
+#pragma ALT("??1CBaseIntelligentPointer@@UAE@XZ", "@IPDtor@8")
+#pragma ALT("?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ", "@IPGet@8")
+#pragma ALT("?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z", "@IPSet@12")
+#pragma ALT("??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z", "@IPDelete@12")
+#pragma ALT("??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z", "@IPDelete@12")
+#pragma ALT("??0CCreatureAction_CastPhysicalShieldSpell@@QAE@AAVCThingCreatureBase@@J_NABVCCharString@@JM@Z", "@ShieldCtor@32")
+#pragma ALT("??1CCombatActionBase@@UAE@XZ", "@ShieldDtor@8")
+#pragma ALT("?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z", "@SetAction@12")
+#pragma ALT("?ConstantFPS@CMainGameComponent@@1JA", "_g_constantFPS")
+#pragma ALT("@CallRow@8", "?OnActivate@CModeGuildmasterPowerUpShield@NCreatureMode@@UAEXXZ")
+
+static int g_fail = 0, g_run = 0;
+static void Check(bool ok, int line) { if (!ok) { g_fail = 1; printf("check failed at line %d (run %d)\n", line, g_run); } }
+#define CHECK(c) Check((c) ? true : false, __LINE__)
+
+struct Vec { char* start; char* finish; char* eos; };
+struct IPtr { void* vt; void* item; };
+struct Thing { unsigned char b[0xA0]; };
+struct Mode { void* vt; Thing* parent; unsigned char p08[0x78 - 8]; Vec emitters; Vec guards; };
+typedef char ModeCheck[(size_t)&((Mode*)0)->guards == 0x84 ? 1 : -1];
+struct Def { void** vt; long ref; unsigned char p08[0x1C - 8]; void* manager; unsigned char p20[0x28 - 0x20]; void* mapHeader; unsigned char p2c[0x40 - 0x2C]; };
+typedef char DefCheck[(size_t)&((Def*)0)->mapHeader == 0x28 ? 1 : -1];
+struct Node { long color; Node* parent; Node* left; Node* right; unsigned long key; long value; };
+struct Box { long tlx, tly, brx, bry; };
+struct LevelInfo { long size, extX, extY, scaleShift, noThings; };
+struct CellVec { void** start; void** finish; void** eos; };
+struct ThingMap { long pad; LevelInfo* liStart; LevelInfo* liFinish; LevelInfo* liEos; long manager; CellVec* cStart; CellVec* cFinish; CellVec* cEos; };
+struct MapNode { void* mapwho; MapNode* next; MapNode* prev; void* cell; };
+struct Mapwho { void* vt; Thing* parent; unsigned char p08[0x4C - 8]; unsigned long searchId; };
+struct LayerInfo { long size, scaleShift; unsigned long used, unused; };
+struct World { unsigned char p00[0x20]; void* searchTools; };
+struct V3 { float x, y, z; };
+
+extern "C" void __fastcall CallRow(Mode* self, void*);
+extern "C" char g_nullChar = 0;
+extern "C" unsigned long g_noLookups = 0, g_noScanned = 0, g_searchId = 0;
+extern "C" long g_maxLayers = 1;
+extern "C" LayerInfo g_layerInfo[2] = { { 0, 0, 0, 0 }, { 0, 0, 0, 0 } };
+
+static char g_log[2048];
+static void Log(const char* s) { strcat(g_log, s); }
+static int g_standActivate, g_suspend, g_suspendFlag, g_strLive; static void* g_suspendMode;
+static Thing g_parent, g_guards[6], g_emitters[4];
+static int g_bodyguard[6], g_melee[6], g_emitterDead, g_emitterCount, g_filterCalls[6];
+static long g_effectArg[4]; static const void* g_posArg[4]; static int g_attachArg[4];
+static Def g_baseDef, g_effectsDef; static void* g_baseVt[16]; static void* g_effVt[16]; static int g_deletes;
+static long g_subDefIndex[2] = { 41, 0 }; static long g_defIndex = 77;
+static char g_mgr[4], g_gameDefs[4]; static World g_world; static char g_tools[0x20];
+static unsigned long g_seed;
+static V3 g_pos = { 100.6f, -40.2f, 7.0f };
+static Box g_mapsArea; static int g_mapsCalls, g_clipCalls;
+static ThingMap g_map; static LevelInfo g_li; static CellVec g_cells; static void* g_cellArr[8]; static MapNode g_nodes[8]; static Mapwho g_who[8];
+static ThingMap* g_mapList[1];
+static Node g_effectNode; static unsigned long g_crcKey; static int g_effectMissing;
+
+extern "C" void __fastcall StandActivate(Mode* self, void*) { ++g_standActivate; Log("Stand "); }
+extern "C" void __fastcall SuspendAI(Thing* self, void*, bool b, void* mode) { CHECK(self == &g_parent); ++g_suspend; g_suspendFlag = b; g_suspendMode = mode; Log("Suspend "); }
+struct StrData { const char* text; unsigned long len; };   // CCharString holds a pointer to {text, length}
+typedef StrData* Str;
+extern "C" void* __fastcall StrCtor(Str* self, void*, const char* text, long len)
+{ CHECK(len == -1); StrData* d = (StrData*)malloc(sizeof(StrData)); d->text = text; d->len = (unsigned long)strlen(text); *self = d; ++g_strLive; return self; }
+extern "C" void __fastcall StrDtor(Str* self, void*) { free(*self); *self = 0; --g_strLive; }
+extern "C" void* __fastcall GameDefsGet() { return g_gameDefs; }
+extern "C" long __fastcall DefIndexFromName(void* self, void*, const Str* name)
+{ CHECK(self == g_gameDefs); CHECK(strcmp((*name)->text, "CREATURE_GUILDMASTER_BODYGUARD") == 0); Log("DefIdx "); return g_defIndex; }
+extern "C" Def** __fastcall PDefFromIndex(void* self, void*, Def** ret, long index)
+{ CHECK(self == g_mgr && index == 41); *ret = &g_effectsDef; ++g_effectsDef.ref; Log("PDef "); return ret; }
+extern "C" const V3* __fastcall GetPos(Thing* self, void*) { CHECK(self == &g_parent); return &g_pos; }
+extern "C" World* __fastcall GetWorld(Mode* self, void*) { return &g_world; }
+extern "C" unsigned long* __fastcall GetWorldSeed(World* self, void*) { CHECK(self == &g_world); return &g_seed; }
+extern "C" unsigned long __fastcall Ror13(unsigned long v) { return (v >> 13) | (v << 19); }
+extern "C" unsigned long __fastcall CrcCalc(unsigned long seed, const char* data, unsigned long len)
+{ CHECK(seed == 0 && len == 13); g_crcKey = 0x1234u + (unsigned long)strlen(data); CHECK(strcmp(data, "POWER_UP_BEAM") == 0); return g_crcKey; }
+extern "C" Node** __fastcall MapFind(void** self, void*, Node** ret, const unsigned long* key)
+{ CHECK(self == &g_effectsDef.mapHeader && *key == g_crcKey); *ret = g_effectMissing ? (Node*)*self : &g_effectNode; Log("Find "); return ret; }   // a miss returns the header (end())
+extern "C" void __fastcall GetMaps(void* self, void*, const Box* area, Vec* maps)
+{ CHECK(self == g_tools); ++g_mapsCalls; g_mapsArea = *area; maps->start = (char*)g_mapList; maps->finish = (char*)(g_mapList + 1); maps->eos = maps->finish; }
+extern "C" Box* __fastcall ClipArea(void* self, void*, Box* ret, const ThingMap* map, const Box* area)
+{ CHECK(map == &g_map); ++g_clipCalls; ret->tlx = 0; ret->tly = 0; ret->brx = 6; ret->bry = 1; return ret; }
+static int GuardIndex(const void* t) { int i = (int)((const Thing*)t - g_guards); if (i < 0 || i >= 6) { printf("bad thing\n"); exit(3); } return i; }
+extern "C" bool __fastcall HasDefFilter(const long* self, void*, const Thing* t) { CHECK(*self == 77); ++g_filterCalls[GuardIndex(t)]; return g_bodyguard[GuardIndex(t)] != 0; }
+extern "C" bool __fastcall IsHoldingMelee(const Thing* t) { return g_melee[GuardIndex(t)] != 0; }
+extern "C" void* __fastcall AddTC(Thing* self, void*, const Str* name, bool activate, const void* params)
+{ char b[64]; sprintf(b, "AddTC%d(%s,%d,%p) ", GuardIndex(self), (*name)->text, (int)activate, params); Log(b); return 0; }
+extern "C" Thing* __fastcall CreateEmitter(long effect, const V3* pos, bool attach)
+{
+    int k = g_emitterCount++; if (k < 4) { g_effectArg[k] = effect; g_posArg[k] = pos; g_attachArg[k] = attach; }
+    Thing* t = &g_emitters[k % 4]; t->b[0x91] = (unsigned char)(g_emitterDead ? 1 : 0); Log("Emit "); return t;
+}
+static int g_ipLive;
+extern "C" void __fastcall IPCtor(IPtr* self, void*) { self->vt = 0; self->item = 0; ++g_ipLive; }
+extern "C" void __fastcall IPDtor(IPtr* self, void*) { self->item = 0; --g_ipLive; }
+extern "C" void* __fastcall IPGet(const IPtr* self, void*) { return self->item; }
+extern "C" void __fastcall IPSet(IPtr* self, void*, void* item) { self->item = item; }
+extern "C" void* __fastcall IPDelete(IPtr* self, void*, unsigned flags) { printf("unexpected delete\n"); exit(4); return 0; }
+extern "C" void __fastcall DefDelete(Def* self, void*) { ++g_deletes; }
+extern "C" long* __fastcall SubDefInfo(Def* self, void*, const Str* name)
+{ CHECK(self == &g_baseDef && strcmp((*name)->text, "CSpecialEffectsDef") == 0); Log("SubDef "); return g_subDefIndex; }
+
+// Monitored ABI boundaries for the shield spell's temporary. The production
+// object performs selection, constructs the action and calls SetCurrentAction.
+extern "C" long g_constantFPS=30;
+static void* currentAction; static Thing* guardForAction;
+extern "C" void* __fastcall ShieldCtor(void* action, void*, Thing* guard, long level, bool immediately,
+                                          const Str* animation, long duration, float health)
+{
+    CHECK(currentAction==0 && action!=0 && level==2 && immediately);
+    CHECK(animation!=0 && strcmp((*animation)->text,"")==0);
+    CHECK(duration==g_constantFPS*12 && health==10.0f);
+    currentAction=action; guardForAction=guard;
+    char trace[20]; sprintf(trace,"Cast%d ",GuardIndex(guard)); Log(trace);
+    return action;
+}
+extern "C" bool __fastcall SetAction(Thing* guard,void*,const void* action)
+{ CHECK(guardForAction==guard && currentAction==action); Log("Set "); return true; }
+extern "C" void __fastcall ShieldDtor(void* action,void*)
+{ CHECK(currentAction==action); currentAction=0; guardForAction=0; Log("Drop "); }
+static void Setup(int type, int nGuards, const int* bodyguard, const int* melee, const int* hasMulti)
+{
+    memset(g_log, 0, sizeof g_log); g_standActivate = g_suspend = g_suspendFlag = 0; g_suspendMode = 0; g_deletes = 0;
+    memset(&g_parent, 0, sizeof g_parent); g_parent.b[0x10] = (unsigned char)type; *(Def**)&g_parent.b[0x70] = &g_baseDef;
+    memset(g_guards, 0, sizeof g_guards); memset(g_filterCalls, 0, sizeof g_filterCalls);
+    for (int i = 0; i < 6; ++i) { g_bodyguard[i] = i < nGuards ? bodyguard[i] : 0; g_melee[i] = i < nGuards ? melee[i] : 0;
+        *(unsigned long*)&g_guards[i].b[0x6C] = 0xFFFFFFFFu; if (i < nGuards && hasMulti[i]) g_guards[i].b[0x30] = 0x80; g_guards[i].b[0x31] = 0x7F; }
+    memset(&g_baseDef, 0, sizeof g_baseDef); g_baseDef.vt = g_baseVt; g_baseDef.ref = 1; g_baseDef.manager = g_mgr;
+    g_baseVt[1] = (void*)DefDelete; g_baseVt[14] = (void*)SubDefInfo;
+    memset(&g_effectsDef, 0, sizeof g_effectsDef); g_effectsDef.vt = g_effVt; g_effectsDef.ref = 1; g_effVt[1] = (void*)DefDelete;
+    g_effectsDef.mapHeader = (void*)0x5150;   // the header: find returns another node, so the effect is found
+    memset(&g_effectNode, 0, sizeof g_effectNode); g_effectNode.value = 913;
+    g_world.searchTools = g_tools; memset(g_tools, 0, sizeof g_tools); g_seed = 12345; g_emitterCount = 0;
+    // one thing map, one layer, one row of 6 cells: cell i holds guard i (cell 5 also holds guard 0 again: the search id skips it)
+    memset(&g_map, 0, sizeof g_map); memset(g_nodes, 0, sizeof g_nodes); memset(g_who, 0, sizeof g_who);
+    g_li.size = 0; g_li.extX = 6; g_li.extY = 1; g_li.scaleShift = 0; g_map.liStart = &g_li; g_map.liFinish = g_map.liEos = &g_li + 1;
+    g_cells.start = g_cellArr; g_cells.finish = g_cells.eos = g_cellArr + 6; g_map.cStart = &g_cells; g_map.cFinish = g_map.cEos = &g_cells + 1;
+    for (int i = 0; i < 6; ++i) { g_who[i].parent = &g_guards[i]; g_nodes[i].mapwho = &g_who[i]; g_cellArr[i] = i < nGuards ? &g_nodes[i] : 0; }
+    g_who[6].parent = &g_guards[0]; g_nodes[6].mapwho = &g_who[0]; if (nGuards == 6) g_nodes[5].next = &g_nodes[6];
+    g_mapList[0] = &g_map; g_maxLayers = 1; g_layerInfo[0].scaleShift = 0; g_searchId = 5; g_noLookups = 0; g_mapsCalls = g_clipCalls = 0;
+}
+static unsigned long NextIndex(unsigned long& seed, unsigned long count) { seed = seed * 0x24a1 + 0x24df; seed = Ror13(seed); return count ? seed % count : 0; }
+
+static void Run(int type, int nGuards, const int* bodyguard, const int* melee, const int* hasMulti, int emitterDead, int existing)
+{
+    ++g_run; g_constantFPS = (g_run % 2) ? 30 : 17; Setup(type, nGuards, bodyguard, melee, hasMulti); g_emitterDead = emitterDead;
+    Mode mode; memset(&mode, 0, sizeof mode); mode.parent = &g_parent;
+    static IPtr pre[4]; if (existing) { mode.guards.start = (char*)pre; mode.guards.finish = (char*)(pre + existing); mode.guards.eos = (char*)(pre + 4);
+        for (int i = 0; i < existing; ++i) { pre[i].vt = 0; pre[i].item = &g_parent; } }
+    // expected: candidates in cell order, then the draws
+    int cand[6], n = 0; for (int i = 0; i < nGuards; ++i) if (bodyguard[i]) cand[n++] = i;
+    char want[2048] = ""; unsigned long seed = 12345; int chosen[6], nc = 0;
+    strcat(want, "Stand "); if (type == 1) strcat(want, "Suspend "); strcat(want, "DefIdx SubDef PDef Find ");
+    while (n > 0 && existing + nc < 3) {
+        unsigned long r = NextIndex(seed, (unsigned long)n); int g = cand[r];
+        { char trace[40]; sprintf(trace,"Cast%d Set Drop ",g); strcat(want,trace); }
+        chosen[nc++] = g; for (unsigned long j = r; j + 1 < (unsigned long)n; ++j) cand[j] = cand[j + 1]; --n;
+        strcat(want, "Emit ");
     }
-};
-class CDefinitionManager { public:
-    CDefPointer<CSpecialEffectsDef> GetPDefFromGlobalIndex(long index);   // 0x009ADA10
-};
-class CDefClassBase { public:
-    virtual void v00(); virtual void Destroy(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34();
-    virtual long* GetSubDefIndex(const CCharString& name);   // slot 14 (+0x38)
-    long RefCount;                                    // +0x04
-    unsigned char _pad08[0x1c - 8];
-    CDefinitionManager* m_pManager;                   // +0x1c
-    bool GetSubDef(CDefPointer<CSpecialEffectsDef>* out);   // 0x00669580
-};
-#pragma auto_inline(off)
-// Same-TU stand-in for GetSubDef<CSpecialEffectsDef> 0x00669580 (its landed body; see 0x008C0EA0).
-bool CDefClassBase::GetSubDef(CDefPointer<CSpecialEffectsDef>* out)
-{
-    long* pIndex;
-    {
-        CCharString name("CSpecialEffectsDef");
-        pIndex = GetSubDefIndex(name);
-    }
-    if (pIndex) {
-        CDefPointer<CSpecialEffectsDef> result = m_pManager->GetPDefFromGlobalIndex(*pIndex);
-        *out = result;
-        return true;
-    }
-    return false;
+    CallRow(&mode, 0);
+    if (strcmp(g_log, want) != 0) { g_fail = 1; printf("run %d\n  got  %s\n  want %s\n", g_run, g_log, want); }
+    CHECK(g_standActivate == 1);
+    CHECK(type == 1 ? (g_suspend == 1 && g_suspendFlag && g_suspendMode == &mode) : g_suspend == 0);
+    CHECK(g_mapsCalls == 1 && g_clipCalls == 1);
+    CHECK(g_mapsArea.tlx == 80 && g_mapsArea.tly == -60 && g_mapsArea.brx == 120 && g_mapsArea.bry == -20);
+    for (int i = 0; i < nGuards; ++i) CHECK(g_filterCalls[i] == 1);   // each mapwho seen once (search id)
+    CHECK(g_noLookups == 1 && g_searchId == 6);
+    CHECK((mode.guards.finish - mode.guards.start) / 8 == existing + nc);
+    for (int k = 0; k < nc; ++k) CHECK(((IPtr*)mode.guards.start)[existing + k].item == &g_guards[chosen[k]]);
+    CHECK(g_emitterCount == nc);
+    for (int k = 0; k < nc && k < 4; ++k) CHECK(g_effectArg[k] == (g_effectMissing ? 0 : 913) && g_posArg[k] == &g_pos && g_attachArg[k] == 0);
+    CHECK((mode.emitters.finish - mode.emitters.start) / 8 == (emitterDead ? 0 : nc));
+    for (int k = 0; !emitterDead && k < nc; ++k) CHECK(((IPtr*)mode.emitters.start)[k].item == &g_emitters[k % 4]);
+    CHECK(g_seed == seed);
+    CHECK(g_baseDef.ref == 1 && g_effectsDef.ref == 1 && g_deletes == 0 && g_strLive == 0);
+    CHECK(g_ipLive == (existing ? 0 : 0) + (int)((mode.guards.finish - mode.guards.start) / 8) - existing + (int)((mode.emitters.finish - mode.emitters.start) / 8));
+    g_ipLive = 0;
 }
-#pragma auto_inline(on)
-
-namespace NCreatureMode { struct CModeBase; }
-class CThing { public:
-    // (presence bits, emitter driver, def and dead flag as in the landed 0x008DAE10 model)
-    unsigned char _pad00[0x10];
-    unsigned char m_type;                             // +0x10 (1 = the player creature)
-    unsigned char _pad11[0x20 - 0x11];
-    unsigned long m_presentBits[9];                   // +0x20
-    unsigned char _pad44[0x5c - 0x44];
-    CTCBase*      PTCDriver;                          // +0x5c
-    unsigned char _pad60[0x70 - 0x60];
-    CDefClassBase* m_pDef;                            // +0x70
-    unsigned char _pad74[0x91 - 0x74];
-    unsigned char m_flags91;                          // +0x91 bit 0: dead
-    const C3DVector& GetPosition() const;             // 0x004C73D0
-    void SetSuspendAnimation(bool suspend, NCreatureMode::CModeBase* mode);   // 0x00833A10
-    CTCBase* AddTC(const CCharString& name, bool activate, CTCParamsBase* params);   // 0x004C9D60
-    unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
-    CDefPointer<CDefClassBase> GetDef() const { return CDefPointer<CDefClassBase>(m_pDef); }
-};
-CThing* __fastcall CreateSpecialEffect(long effect, const C3DVector& position, bool attached);   // 0x006E0880
-
-class CTCDParticleEmitter { public:
-    void AttachToThing(CThing* thing, long boneIndex, const CCharString& boneName, long a, float b);   // 0x006E0BE0
-};
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                  // +4
-    CBaseIntelligentPointer();                        // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                       // 0x00A01C10
-    CThing* GetPItem() const;                         // 0x00A01B50
-    void SetPItem(CThing* item);                      // 0x00A01B90
-};
-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointerThing(CThing* item) { SetPItem(item); }
-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { CThing* item = other.GetPItem(); SetPItem(item); return *this; }
-};
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (p.GetPItem() != 0) {
-        if (!(p.GetPItem()->m_flags91 & 1))
-            return true;
-    }
-    return false;
-}
-
-extern "C" void __cdecl free(void* p);                // 0x00BFEA14
-class CGameDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();            // 0x0044C6B0
-    long GetDefGlobalIndexFromName(const CCharString& name);    // 0x009AD410
-};
-class C2DCoordI { public:
-    long X, Y;
-    C2DCoordI(long x, long y) : X(x), Y(y) {}
-};
-class C2DBoxI { public:
-    long MinX, MinY, MaxX, MaxY;
-    C2DBoxI(long minX, long minY, long maxX, long maxY) : MinX(minX), MinY(minY), MaxX(maxX), MaxY(maxY) {}
-};
-class CThingFilter_HasDefGlobalIndex { public:
-    long DefGlobalIndex;
-    CThingFilter_HasDefGlobalIndex(long index) : DefGlobalIndex(index) {}
-};
-struct CThingFilter_IsAlive { };
-template <class A, class B> class CFilter_Bind2 { public:
-    const A* First;
-    const B* Second;
-    CFilter_Bind2(const A& a, const B& b) : First(&a), Second(&b) {}
-};
-typedef CThingFilter_HasDefGlobalIndex CBodyguardFilter;
-class CCreatureActionBase;
-class CThingCreatureBase : public CThing { public:
-    void SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
-};
-class CThingAICreature : public CThingCreatureBase { public: };
-struct CCreatureVector {                              // STLport vector<CThingAICreature*> {start, finish, end_of_storage}
-    CThingAICreature** _M_start;
-    CThingAICreature** _M_finish;
-    CThingAICreature** _M_end_of_storage;
-    CCreatureVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-    ~CCreatureVector() { if (_M_start) free(_M_start); }
-    unsigned long size() const { return _M_finish - _M_start; }
-    CThingAICreature* operator[](unsigned long i) const { return _M_start[i]; }
-};
-class CThingSearchTools { public:
-    // GetAllThingsInRoughArea<CThingAICreature, vector<CThingAICreature*>, CThingFilter_HasDefGlobalIndex> @ 0x008E4100
-    void GetAllThingsInRoughArea(const C2DBoxI& area, const CBodyguardFilter& filter, CCreatureVector& out) const;
-};
-// Stand-in for the 0x008E3EB0 instantiation (as in the landed 0x00977B10): same TU, the vector's bounds pass by value and come back.
-void GatherRoughArea_008e3eb0(const CThingSearchTools* tools, long minX, long minY, long maxX, long maxY, const CBodyguardFilter& filter,
-                              CThingAICreature*** start, CThingAICreature*** finish, CThingAICreature*** endOfStorage);
-#pragma auto_inline(off)
-__declspec(noinline) void CThingSearchTools::GetAllThingsInRoughArea(const C2DBoxI& area, const CBodyguardFilter& filter, CCreatureVector& out) const
-{
-    CThingAICreature** start = out._M_start;
-    CThingAICreature** finish = out._M_finish;
-    CThingAICreature** endOfStorage = out._M_end_of_storage;
-    GatherRoughArea_008e3eb0(this, area.MinX, area.MinY, area.MaxX, area.MaxY, filter, &start, &finish, &endOfStorage);
-    out._M_start = start;
-    out._M_finish = finish;
-    out._M_end_of_storage = endOfStorage;
-}
-#pragma auto_inline(on)
-class CWorld { public:
-    unsigned char      _pad00[0x20];
-    CThingSearchTools* ThingSearchTools;              // +0x20
-    unsigned long* GetRandomSeed();                   // 0x0049D810
-};
-class CTCHealLife { public:
-    void SetState(long state);                        // 0x007C3EA0
-};
-
-
-class CCreatureActionBase { public: unsigned char nativeStorage[0xa8]; };
-class CCombatActionBase : public CCreatureActionBase { public: unsigned char nativeTail[0x6c]; };
-class CCreatureAction_CastPhysicalShieldSpell : public CCombatActionBase { public:
-    bool ImmediateCast;                  // +0x114
-    bool OneAnimCast;                    // +0x115
-    unsigned char padding116[2];
-    long LevelToCast;                    // +0x118
-    long TimeLimit;                      // +0x11c
-    float ShieldHealth;                  // +0x120
-    CCreatureAction_CastPhysicalShieldSpell(CThingCreatureBase& creature, long level, bool immediate, const CCharString& anim,
-                                            long timeLimit, float health);   // 0x008BB6F0
-    ~CCreatureAction_CastPhysicalShieldSpell();                               // 0x0062E900
-};
-extern long g_FramesPerSecond;                        // 0x01375550
-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7E0
-    virtual void v00();
-    CIntelligentPointerCreature(CThing* item) { SetPItem(item); }
-    CIntelligentPointerCreature(const CIntelligentPointerCreature& other) { SetPItem(other.GetPItem()); }
-};
-struct CIntelligentPointerThing2 : CBaseIntelligentPointer {   // vtable 0x01238C6C
-    virtual void v01();
-    CIntelligentPointerThing2(CThing* item) { SetPItem(item); }
-    CIntelligentPointerThing2(const CIntelligentPointerThing2& other) { SetPItem(other.GetPItem()); }
-};
-#ifdef _MSC_VER
-inline void* operator new(unsigned int, void* where) { return where; }
-#else
-#include <new>
-#endif
-struct __false_type { };
-template <class T> struct CPointerVector {          // STLport vector<CIntelligentPointer<T>>, 12 bytes
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    unsigned long size() const { return _M_finish - _M_start; }
-    void _M_insert_overflow(T* position, const T& x, const __false_type& tag, unsigned long fillLength, bool atEnd);
-    void push_back(const T& x)
-    {
-        __false_type isPOD;
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) T(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, isPOD, 1, true);
-    }
-};
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-// Same-TU stand-ins for the two _M_insert_overflow instantiations (0x004AC940 / 0x007AFD10): the retail bodies sat in this
-// TU, so VC7.1 knows the element and the tag are only read and the vector words are rewritten by value.
-#pragma auto_inline(off)
-template <class T> __declspec(noinline) void CPointerVector<T>::_M_insert_overflow(T* position, const T& x, const __false_type& tag, unsigned long fillLength, bool atEnd)
-{
-    T* start = _M_start;
-    T* finish = _M_finish;
-    unsigned long count = finish - start;
-    unsigned long capacity = count ? count * 2 : 1;
-    T* block = (T*)malloc(capacity * sizeof(T));
-    T* dst = block;
-    T* src = start;
-    for (; src != position; ++src, ++dst)
-        new (dst) T(*src);
-    for (unsigned long i = 0; i < fillLength; ++i, ++dst)
-        new (dst) T(x);
-    if (!atEnd)
-        for (; src != finish; ++src, ++dst)
-            new (dst) T(*src);
-    if (start)
-        free(start);
-    _M_start = block;
-    _M_finish = dst;
-    _M_end_of_storage = block + capacity;
-}
-#pragma auto_inline(on)
-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int count);   // 0x00BFEAE6
-inline void EraseCreature(CCreatureVector& v, CThingAICreature** position)
-{
-    CThingAICreature** next = position + 1;
-    if (next != v._M_finish)
-        memmove(position, next, (char*)v._M_finish - (char*)next);
-    --v._M_finish;
-}
-unsigned long __fastcall GFROR13(unsigned long value);       // 0x00497890
-inline unsigned long GFRandom(unsigned long* seed)
-{
-    *seed = *seed * 0x24a1 + 0x24df;
-    *seed = GFROR13(*seed);
-    return *seed;
-}
-
-// Same-TU stand-in for CSpecialEffectsDef::CalcAndLookup 0x00669D30 (reads the name, writes the looked-up value through
-// the pointer, nothing escapes): VC7.1 then sinks the `effect = 0` store with the def-pointer zero as retail does.
-#pragma auto_inline(off)
-__declspec(noinline) bool CSpecialEffectsDef::CalcAndLookup(const CCharString& name, long* value)
-{
-    const char* text = (const char*)name.PStringData;
-    if (text == 0)
-        return false;
-    *value = (long)text[0];
-    return true;
-}
-#pragma auto_inline(on)
-
-namespace NCreatureMode {
-struct CModeBase {                                    // vtable 0x012673CC
-    virtual ~CModeBase();
-    CThing*       m_pThing;                           // +0x04
-    unsigned char _pad08[0x14];
-    CWorld* GetWorld() const;                         // 0x0073A680
-};
-struct CModeStandBase : CModeBase {
-    unsigned char _pad1c[0x4c];                       // +0x1c .. +0x68
-    void OnActivate();                                // 0x008621A0
-};
-struct CModeGuildmasterPowerUpShield : CModeStandBase {
-    unsigned char _pad68[0x10];                       // +0x68
-    CPointerVector<CIntelligentPointerThing2> Effects;          // +0x78 (overflow 0x004AC940)
-    CPointerVector<CIntelligentPointerCreature> ShieldTargets;   // +0x84 (overflow 0x007AFD10)
-    virtual void OnActivate();
-};
-
-void CModeGuildmasterPowerUpShield::OnActivate()
-{
-    CModeStandBase::OnActivate();
-    if (m_pThing->m_type == 1)
-        m_pThing->SetSuspendAnimation(true, this);
-    CCreatureVector bodyguards;
-    long bodyguardDef = CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CREATURE_GUILDMASTER_BODYGUARD");
-    {
-        CThingFilter_HasDefGlobalIndex filter(bodyguardDef);
-        const C3DVector& pos = m_pThing->GetPosition();
-        C2DCoordI centre((long)pos.X, (long)pos.Y);
-        C2DBoxI area(centre.X - 20, centre.Y - 20, centre.X + 20, centre.Y + 20);
-        CWorld* world = GetWorld();
-        world->ThingSearchTools->GetAllThingsInRoughArea(area, filter, bodyguards);
-    }
-    {
-        long effect = 0;
-        CDefPointer<CSpecialEffectsDef> effects;
-        m_pThing->GetDef()->GetSubDef(&effects);
-        {
-            CCharString name("POWER_UP_BEAM");
-            effects->CalcAndLookup(name, &effect);
-        }
-        while (bodyguards.size() > 0 && ShieldTargets.size() < 3) {
-            unsigned long count = bodyguards.size();
-            unsigned long r = GFRandom(GetWorld()->GetRandomSeed());
-            unsigned long index = count ? r % count : 0;
-            long timeLimit = (long)((float)g_FramesPerSecond * 12.0f);
-            bodyguards._M_start[index]->SetCurrentAction(CCreatureAction_CastPhysicalShieldSpell(*bodyguards._M_start[index], 2, true, "", timeLimit, 10.0f));
-            ShieldTargets.push_back(CIntelligentPointerCreature(bodyguards._M_start[index]));
-            EraseCreature(bodyguards, &bodyguards._M_start[index]);
-            CThing* fx = CreateSpecialEffect(effect, m_pThing->GetPosition(), false);
-            if (fx && !(fx->m_flags91 & 1))
-                Effects.push_back(CIntelligentPointerThing2(fx));
-        }
-    }
-}
-}
-
-// ---- stubs ----
-using namespace NCreatureMode;
-static int g_standActivate, g_suspend, g_defNameCalls, g_gather, g_actions, g_effectsCreated, g_destroys, g_subDefIndexCalls, g_getPDef;
-static CModeBase* g_suspendMode; static bool g_suspendFlag; static const char* g_defName; static long g_bodyguardIndex = 77;
-static long g_gatherBox[4]; static long g_gatherFilter; static CThingAICreature* g_pool[8]; static int g_poolCount;
-static CThingCreatureBase* g_actionCreature[4]; static long g_actionLevel[4]; static bool g_actionImmediate[4]; static const char* g_actionAnim[4]; static long g_actionTime[4]; static float g_actionHealth[4];
-static long g_fxEffect[4]; static const C3DVector* g_fxPos[4]; static bool g_fxAttached[4]; static CThing g_fxThings[4]; static bool g_fxDead;
-static unsigned long g_seed; static long g_subDefIndex = 9; static CSpecialEffectsDef g_effectsDef; static CDefinitionManager g_defManager;
-static C3DVector g_position = { 100.6f, -40.2f, 7.0f };
-CCharString::CCharString(const char* text, long) { PStringData = (void*)text; }
-CCharString::~CCharString() { PStringData = 0; }
-void CSpecialEffectsDef::v00() { }
-void CSpecialEffectsDef::Destroy() { ++g_destroys; }
-CDefPointer<CSpecialEffectsDef> CDefinitionManager::GetPDefFromGlobalIndex(long index) { ++g_getPDef; CHECK(index == g_subDefIndex); return CDefPointer<CSpecialEffectsDef>(&g_effectsDef); }
-void CDefClassBase::v00() { } void CDefClassBase::Destroy() { ++g_destroys; } void CDefClassBase::v08() { } void CDefClassBase::v0c() { } void CDefClassBase::v10() { }
-void CDefClassBase::v14() { } void CDefClassBase::v18() { } void CDefClassBase::v1c() { } void CDefClassBase::v20() { } void CDefClassBase::v24() { }
-void CDefClassBase::v28() { } void CDefClassBase::v2c() { } void CDefClassBase::v30() { } void CDefClassBase::v34() { }
-long* CDefClassBase::GetSubDefIndex(const CCharString& name) { ++g_subDefIndexCalls; CHECK(strcmp((const char*)name.PStringData, "CSpecialEffectsDef") == 0); return &g_subDefIndex; }
-const C3DVector& CThing::GetPosition() const { return g_position; }
-void CThing::SetSuspendAnimation(bool suspend, CModeBase* mode) { ++g_suspend; g_suspendFlag = suspend; g_suspendMode = mode; }
-CTCBase* CThing::AddTC(const CCharString&, bool, CTCParamsBase*) { return 0; }
-CThing* __fastcall CreateSpecialEffect(long effect, const C3DVector& position, bool attached)
-{
-    if (g_effectsCreated < 4) { g_fxEffect[g_effectsCreated] = effect; g_fxPos[g_effectsCreated] = &position; g_fxAttached[g_effectsCreated] = attached; }
-    CThing* fx = &g_fxThings[g_effectsCreated % 4]; fx->m_flags91 = g_fxDead ? 1 : 0; ++g_effectsCreated; return fx;
-}
-void CTCDParticleEmitter::AttachToThing(CThing*, long, const CCharString&, long, float) { }
-CBaseIntelligentPointer::CBaseIntelligentPointer() { m_pItem = 0; }
-CBaseIntelligentPointer::~CBaseIntelligentPointer() { m_pItem = 0; }
-CThing* CBaseIntelligentPointer::GetPItem() const { return m_pItem; }
-void CBaseIntelligentPointer::SetPItem(CThing* item) { m_pItem = item; }
-void CBaseIntelligentPointer::v00() { }
-void CIntelligentPointerThing::v00() { }
-void CIntelligentPointerCreature::v00() { }
-void CIntelligentPointerThing2::v01() { }
-static CGameDefinitionManager g_gameDefs;
-CGameDefinitionManager& __fastcall CGameDefinitionManager::Get() { return g_gameDefs; }
-long CGameDefinitionManager::GetDefGlobalIndexFromName(const CCharString& name) { ++g_defNameCalls; g_defName = (const char*)name.PStringData; return g_bodyguardIndex; }
-void GatherRoughArea_008e3eb0(const CThingSearchTools*, long minX, long minY, long maxX, long maxY, const CBodyguardFilter& filter,
-                              CThingAICreature*** start, CThingAICreature*** finish, CThingAICreature*** endOfStorage)
-{
-    ++g_gather; g_gatherBox[0] = minX; g_gatherBox[1] = minY; g_gatherBox[2] = maxX; g_gatherBox[3] = maxY; g_gatherFilter = filter.DefGlobalIndex;
-    CThingAICreature** block = (CThingAICreature**)AllocBlock(8 * sizeof(CThingAICreature*));
-    for (int i = 0; i < g_poolCount; ++i) block[i] = g_pool[i];
-    *start = block; *finish = block + g_poolCount; *endOfStorage = block + 8;
-}
-static unsigned long g_seedStore;
-unsigned long* CWorld::GetRandomSeed() { return &g_seedStore; }
-void CTCHealLife::SetState(long) { }
-CCreatureAction_CastPhysicalShieldSpell::CCreatureAction_CastPhysicalShieldSpell(CThingCreatureBase& creature, long level, bool immediate, const CCharString& anim, long timeLimit, float health)
-{
-    if (g_actions < 4) { g_actionCreature[g_actions] = &creature; g_actionLevel[g_actions] = level; g_actionImmediate[g_actions] = immediate; g_actionAnim[g_actions] = (const char*)anim.PStringData; g_actionTime[g_actions] = timeLimit; g_actionHealth[g_actions] = health; }
-    ++g_actions; LevelToCast = level; TimeLimit = timeLimit; ShieldHealth = health; ImmediateCast = immediate; OneAnimCast = false;
-}
-CCreatureAction_CastPhysicalShieldSpell::~CCreatureAction_CastPhysicalShieldSpell() { }
-long g_FramesPerSecond = 30;
-unsigned long __fastcall GFROR13(unsigned long value) { return (value >> 13) | (value << 19); }
-CModeBase::~CModeBase() { }
-static CWorld g_world; static CThingSearchTools g_tools;
-CWorld* CModeBase::GetWorld() const { return &g_world; }
-void CModeStandBase::OnActivate() { ++g_standActivate; }
-void CThingCreatureBase::SetCurrentAction(const CCreatureActionBase&) { }
-static CDefClassBase g_thingDef;
-
-struct Fixture {
-    CModeGuildmasterPowerUpShield mode; CThing thing; CThingAICreature guards[8];
-    Fixture(int guardCount, unsigned char thingType)
-    {
-        memset(&mode, 0, sizeof(mode)); mode.m_pThing = &thing;
-        memset(&thing, 0, sizeof(thing)); thing.m_type = thingType; thing.m_pDef = &g_thingDef;
-        memset(guards, 0, sizeof(guards)); g_poolCount = guardCount; for (int i = 0; i < guardCount; ++i) g_pool[i] = &guards[i];
-        g_thingDef.RefCount = 1; g_thingDef.m_pManager = &g_defManager; g_effectsDef.RefCount = 1; g_world.ThingSearchTools = &g_tools;
-        g_standActivate = g_suspend = g_defNameCalls = g_gather = g_actions = g_effectsCreated = g_destroys = g_subDefIndexCalls = g_getPDef = 0;
-        g_seedStore = 12345; g_fxDead = false; g_FramesPerSecond = 30;
-    }
-    ~Fixture() { if (mode.Effects._M_start) free(mode.Effects._M_start); if (mode.ShieldTargets._M_start) free(mode.ShieldTargets._M_start); }
-};
-static long ExpectedIndex(unsigned long& seed, long count) { seed = seed * 0x24a1 + 0x24df; seed = GFROR13(seed); return count ? (long)(seed % (unsigned long)count) : 0; }
 
 int main()
 {
-    {   // the player creature with four bodyguards: three get the shield action and an effect each
-        Fixture f(4, 1);
-        unsigned long seed = 12345; long order[3]; CThingAICreature* remaining[8]; int n = 4; for (int i = 0; i < 4; ++i) remaining[i] = &f.guards[i];
-        CThingAICreature* chosen[3];
-        for (int k = 0; k < 3; ++k) { order[k] = ExpectedIndex(seed, n); chosen[k] = remaining[order[k]]; for (int j = order[k]; j + 1 < n; ++j) remaining[j] = remaining[j + 1]; --n; }
-        f.mode.OnActivate();
-        CHECK(g_standActivate == 1 && g_suspend == 1 && g_suspendFlag && g_suspendMode == &f.mode);
-        CHECK(g_defNameCalls == 1 && strcmp(g_defName, "CREATURE_GUILDMASTER_BODYGUARD") == 0);
-        CHECK(g_gather == 1 && g_gatherFilter == 77 && g_gatherBox[0] == 80 && g_gatherBox[1] == -60 && g_gatherBox[2] == 120 && g_gatherBox[3] == -20);
-        CHECK(g_subDefIndexCalls == 1 && g_getPDef == 1 && g_effectsDef.RefCount == 1 && g_thingDef.RefCount == 1 && g_destroys == 0);
-        CHECK(g_actions == 3 && f.mode.ShieldTargets.size() == 3 && g_effectsCreated == 3 && f.mode.Effects.size() == 3);
-        for (int k = 0; k < 3; ++k) {
-            CHECK(g_actionCreature[k] == chosen[k] && g_actionLevel[k] == 2 && g_actionImmediate[k] && g_actionAnim[k][0] == 0 && g_actionTime[k] == 360 && g_actionHealth[k] == 10.0f);
-            CHECK(f.mode.ShieldTargets._M_start[k].GetPItem() == chosen[k]);
-            CHECK(g_fxEffect[k] == (long)'P' && g_fxPos[k] == &g_position && !g_fxAttached[k] && f.mode.Effects._M_start[k].GetPItem() == &g_fxThings[k]);
-        }
-        CHECK(g_seedStore == seed);
-    }
-    {   // not the player, two bodyguards, dead effect things: both shielded, no suspend, no effects kept
-        Fixture f(2, 3); g_fxDead = true; f.mode.OnActivate();
-        CHECK(g_suspend == 0 && g_actions == 2 && f.mode.ShieldTargets.size() == 2 && g_effectsCreated == 2 && f.mode.Effects.size() == 0);
-    }
-    {   // nobody around: nothing shielded, no random draw
-        Fixture f(0, 1); f.mode.OnActivate();
-        CHECK(g_actions == 0 && f.mode.ShieldTargets.size() == 0 && g_effectsCreated == 0 && g_seedStore == 12345 && g_gather == 1);
-    }
-    if (fails) { printf("008e0060_TEST FAIL (%d)\n", fails); return 1; }
-    printf("008e0060_TEST PASS\n");
-    return 0;
+    // 1: the player creature, six things: guards 0..4 are bodyguards, 1 and 3 hold no melee weapon, 2 already has multi-strike
+    { int bg[6] = {1, 1, 1, 1, 1, 0}, ml[6] = {1, 0, 1, 0, 1, 1}, mu[6] = {0, 0, 1, 0, 0, 0}; Run(1, 6, bg, ml, mu, 0, 0); }
+    // 2: not the player, five candidates, dead emitters: three chosen, no emitter kept
+    { int bg[6] = {1, 1, 1, 1, 1, 1}, ml[6] = {1, 1, 1, 1, 1, 0}, mu[6] = {1, 0, 0, 1, 0, 0}; Run(3, 6, bg, ml, mu, 1, 0); }
+    // 3: two guards already powered up: only one more is taken
+    { int bg[6] = {1, 1, 1, 0, 0, 0}, ml[6] = {1, 1, 1, 0, 0, 0}, mu[6] = {0, 0, 0, 0, 0, 0}; Run(1, 3, bg, ml, mu, 0, 2); }
+    // 4: nobody qualifies: no draw, nothing added
+    { int bg[6] = {0, 1, 0, 0, 0, 0}, ml[6] = {1, 0, 1, 0, 0, 0}, mu[6] = {0, 0, 0, 0, 0, 0}; Run(1, 3, bg, ml, mu, 0, 0); }
+    // 5: no things at all
+    { int bg[6] = {0}, ml[6] = {0}, mu[6] = {0}; Run(2, 0, bg, ml, mu, 0, 0); }
+    // 6: POWER_UP_BEAM is not in the effect map: the emitters get effect index 0
+    { int bg[6] = {1, 1, 0, 0, 0, 0}, ml[6] = {1, 1, 0, 0, 0, 0}, mu[6] = {0, 1, 0, 0, 0, 0}; g_effectMissing = 1; Run(1, 2, bg, ml, mu, 0, 0); g_effectMissing = 0; }
+    if (!g_fail) printf("008e0060_TEST PASS real guard/type filtering, power-up duration and arguments, slot order and emitter lifetime\n");
+    return g_fail;
 }

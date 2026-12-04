@@ -115,11 +115,19 @@ public:
  CActiveFile(const CActiveFile&);
  CActiveFile();
  CActiveFile(CCountedPointer<CFileInfo const >&);
+#ifdef FABLE_RETAIL_FILE_INSTALLER_PROCESS_READS
+ bool IsReadFinished() const { return NoBytesRead >= InputSize; }
+#else
  bool IsReadFinished()const;
+#endif
  bool IsWriteFinished()const;
  void OnReadFinished();
  void OnWriteFinished();
+#ifdef FABLE_RETAIL_FILE_INSTALLER_PROCESS_READS
+ FABLE_FORCEINLINE ~CActiveFile() { }
+#else
  ~CActiveFile();
+#endif
  CActiveFile& operator=(const CActiveFile&);
 };
 

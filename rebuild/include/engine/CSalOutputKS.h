@@ -27,12 +27,24 @@ public:
  void Attach(HANDLE);
  void Close();
  operator void*(){return m_hDevice;}
-private:HANDLE m_hDevice;
+protected:HANDLE m_hDevice;
 };
+#ifdef FABLE_RETAIL_CSALOUTPUTKS_WRITE_DATA
+extern "C" __declspec(dllimport) BOOL __stdcall DeviceIoControl(
+    HANDLE, DWORD, void*, DWORD, void*, DWORD, DWORD*, OVERLAPPED*);
+#endif
 class CSalKsPin:public CSalFile {
 public:
  virtual ~CSalKsPin();
  bool SetConnectionState(KSSTATE);
+#ifdef FABLE_RETAIL_CSALOUTPUTKS_WRITE_DATA
+ // CODAApiDbg.lib, SalOutputKS.obj, FrameUnlock calls this public pin method.
+ bool WriteData(KSSTREAM_HEADER* header,OVERLAPPED* signal) {
+    DWORD returned;
+    BOOL status=DeviceIoControl(m_hDevice,0x002f8013,0,0,header,header->Size,&returned,signal);
+    return !status && (signal || returned==header->Size);
+ }
+#endif
 #ifdef FABLE_RETAIL_CSAL_KS_PIN_PASS22_PROPERTIES
  // Retail opt-in (Codex pass22): original GameCODA SDK symbol and native00C5E050 agree.
  bool SetProperty(const GUID&,unsigned long,void*,unsigned long);

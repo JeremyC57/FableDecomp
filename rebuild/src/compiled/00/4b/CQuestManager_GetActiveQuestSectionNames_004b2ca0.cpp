@@ -1,3 +1,4 @@
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
 // 004b2ca0 CQuestManager::GetActiveQuestSectionNames
 // Flags:
 #include "rebuild_abi.h"

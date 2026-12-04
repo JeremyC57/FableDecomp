@@ -1,3 +1,4 @@
+#define FABLE_RETAIL_CVECTORMAP_INLINE_CONST_LOWERBOUND
 // std::__find_if(CThing** first, CThing** last, CIsTriggerActivated pred, const random_access_iterator_tag&) -- STLport random-access find_if: the first trigger thing whose activation-trigger component is activated, or last
 // Leaf: ??$__find_if@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007F7C10, 608 bytes, /Gr `__fastcall` (first ecx, last edx -- spilled to a frame
@@ -11,50 +12,28 @@
 //   3/2/1) around the landed CIsTriggerActivated::operator() (PeekTC with the out result ignored, so an absent component
 //   reads the never-written local); LowerBound has its inline body (`len / 2` halving) and VC7.1's per-function inline
 //   budget expands it at the first site only, calling 0x004365B0 at the other six. The component pick is GOTCHAS'
-//   one-ternary `((it == last || type < it->kind) ? last : it)->m_pTC` (the if/assign form copies the inlined
+//   one-ternary `((it == last || type < it->kind) ? last : it )->second` (the if/assign form copies the inlined
 //   LowerBound's result into eax instead of reusing esi).
 #include "fable_compiler.h"
 class CTCBase;
 
-struct STCEntry {
-    long     m_kind;
-    CTCBase* m_pTC;
-};
-
-struct CTCMap {
-    STCEntry* m_pFirst;
-    STCEntry* m_pLast;
-    STCEntry* m_pEnd;
-    const STCEntry* LowerBound(const unsigned long& kind) const   // 0x004365B0
-    {
-        const STCEntry* first = m_pFirst;
-        long len = m_pLast - m_pFirst;
-        while (len > 0) {
-            long half = len / 2;
-            const STCEntry* middle = first + half;
-            if (middle->m_kind < (long)kind) {
-                first = middle + 1;
-                len = len - half - 1;
-            } else
-                len = half;
-        }
-        return first;
-    }
-};
-
+#include "engine/ETCInterfaceType.h"
+class CTCBase;
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> > CThingComponentMap;
 class CThing {
 public:
     unsigned char  _pad00[0x20];
     unsigned long  m_tcMask[8];                 // +0x20
     unsigned char  _pad40[4];
-    CTCMap         m_tcs;                       // +0x44
+    CThingComponentMap m_tcs;                       // +0x44
     unsigned long HasTC(long kind) const { return m_tcMask[kind >> 5] & (1UL << (kind & 31)); }
     template <class T> FABLE_FORCEINLINE bool PeekTC(const T** out) const
     {
         if (HasTC(T::INTERFACE_TYPE)) {
-            const CTCMap* map = &m_tcs;
-            const STCEntry* it = map->LowerBound((unsigned long)T::INTERFACE_TYPE);
-            *out = (const T*)((it == map->m_pLast || T::INTERFACE_TYPE < it->m_kind) ? map->m_pLast : it)->m_pTC;
+            const CThingComponentMap* map = &m_tcs;
+            CThingComponentMap::const_iterator it=map->LowerBound((ETCInterfaceType)T::INTERFACE_TYPE);
+            *out = (const T*)((it == map->end() || T::INTERFACE_TYPE < it->first) ? map->end() : it )->second;
             return true;
         }
         return false;
@@ -85,7 +64,7 @@ public:
 };
 
 namespace std {
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+
 
 template <class _RandomAccessIter, class _Predicate>
 _RandomAccessIter __fastcall __find_if(_RandomAccessIter __first, _RandomAccessIter __last, _Predicate __pred,

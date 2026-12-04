@@ -51,6 +51,25 @@
 #define FABLE_STLP_FASTCALL
 #endif
 #endif
+#ifdef FABLE_RETAIL_GAMEOBJECT_VECTOR_POD_GROW
+class CThingGameObject;
+#endif
+#ifdef FABLE_RETAIL_STLP_ANIMATION_SORT
+namespace std {
+template<class I,class T,class C,class D> void FABLE_STLP_FASTCALL __pop_heap(I,I,I,T,C,D*);
+template<class I,class C> FABLE_STLP_NOINLINE void FABLE_STLP_FASTCALL sort(I,I,C);
+template<class I,class C> FABLE_STLP_NOINLINE void FABLE_STLP_FASTCALL __final_insertion_sort(I,I,C);
+template<class I,class C> FABLE_STLP_NOINLINE void FABLE_STLP_FASTCALL __insertion_sort(I,I,C);
+template<class I,class T,class C> FABLE_STLP_NOINLINE void FABLE_STLP_FASTCALL __unguarded_linear_insert(I,T,C);
+template<class I,class T,class C> FABLE_STLP_NOINLINE void FABLE_STLP_FASTCALL __linear_insert(I,I,T,C);
+template<class I,class T,class C> FABLE_STLP_NOINLINE I FABLE_STLP_FASTCALL __unguarded_partition(I,I,T,C);
+template<class I,class T,class C> FABLE_STLP_NOINLINE void FABLE_STLP_FASTCALL __partial_sort(I,I,I,T*,C);
+template<class I,class C,class T,class D> FABLE_STLP_NOINLINE void FABLE_STLP_FASTCALL __make_heap(I,I,C,T*,D*);
+template<class I,class C> FABLE_STLP_NOINLINE void FABLE_STLP_FASTCALL sort_heap(I,I,C);
+template<class I,class D,class T,class C> FABLE_STLP_NOINLINE void FABLE_STLP_FASTCALL __push_heap(I,D,D,T,C);
+template<class I,class D,class T,class C> FABLE_STLP_NOINLINE void FABLE_STLP_FASTCALL __adjust_heap(I,D,D,T,C);
+}
+#endif
 namespace std {
 // Owner decision 2026-11-03 (D2, "faithfully recreate what retail did"): the dispatch tags carry an empty user constructor, so a
 // tag temporary (push_back's _IsPODType() argument, the __destroy / __uninitialized_* dispatch) is never zero-filled -- retail passes
@@ -218,7 +237,12 @@ template<class I,class N,class T> inline I fill_n(I first,N n,const T& x) { for(
 // declarations of the _iterator_base.h distance / advance defined further down.
 template<class _InputIterator> inline ptrdiff_t distance(const _InputIterator& first,const _InputIterator& last);
 template<class _InputIterator,class _Distance> inline void advance(_InputIterator& i,_Distance n);
+#ifdef FABLE_RETAIL_STLP_STRING_SET_RANGE_INSERT_ABI
+// ThingManager's original string-set iterator helper uses the fastcall ABI.
+template<class I,class O,class D> inline O __fastcall __copy(I first,I last,O result,const input_iterator_tag&,D*) {
+#else
 template<class I,class O,class D> inline O __copy(I first,I last,O result,const input_iterator_tag&,D*) {
+#endif
     for(;first!=last;++result,++first) *result=*first; return result;
 }
 #endif
@@ -242,6 +266,14 @@ template<class I,class O,class D> inline O __fastcall __copy(I first,I last,O re
 #ifdef FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
 // Original Ego_r / FableWin ?__copy_trivial@std@@YIPAXPBX0PAX@Z, native 0x00405BA0.
 void* FABLE_FASTCALL __copy_trivial(const void* first,const void* last,void* result);
+#ifdef FABLE_RETAIL_STLP_COPY_TRIVIAL_EXPANDED_RANGE
+// The turning-animation TU expands the POD copy in erase and vector growth.
+// The uninitialized-copy wrapper in the vector copy constructor still uses
+// the separately emitted STLport helper at 00405BA0.
+inline void* __copy_trivial_inline(const void* first,const void* last,void* result) {
+    return last==first?result:(char*)memmove(result,first,(const char*)last-(const char*)first)+((const char*)last-(const char*)first);
+}
+#endif
 #else
 #if defined(FABLE_RETAIL_STLP_VECTOR_ULONG_ERASE_COPY_PASS27) && defined(_MSC_VER)
 // 00A90AE0: the 52-byte landed vector<unsigned long>::erase owner at 0046496F
@@ -256,7 +288,11 @@ FABLE_FORCEINLINE void* __copy_trivial(const void* first,const void* last,void* 
 // Inline-budget: the size-built growth owner expands both POD copies.
 FABLE_FORCEINLINE void* __copy_trivial(const void* first,const void* last,void* result) {
 #else
+#ifdef FABLE_RETAIL_GAMEOBJECT_VECTOR_POD_GROW
+inline void* FABLE_FASTCALL __copy_trivial(const void* first,const void* last,void* result) {
+#else
 inline void* __copy_trivial(const void* first,const void* last,void* result) {
+#endif
 #endif
 #endif
 #endif
@@ -297,7 +333,11 @@ template<class Input,class Output> inline Output __copy_ptrs(Input first,Input l
 #endif
 #endif
 #endif
+#ifdef FABLE_RETAIL_STLP_COPY_TRIVIAL_EXPANDED_RANGE
+    return (Output)__copy_trivial_inline(first,last,result);
+#else
     return (Output)__copy_trivial(first,last,result);
+#endif
 }
 #ifdef FABLE_RETAIL_STLP_ORIGINAL_COPY_DISPATCH_PASS22
 // Original _algobase.h __copy_aux; preserve the actual type/tag call chain.
@@ -495,7 +535,12 @@ template<class I> inline void FABLE_FASTCALL _Destroy(I first,I last) {
 #pragma auto_inline(off)
 template<class I> __declspec(noinline) void __fastcall _Destroy(I first,I last) {
 #else
+#ifdef FABLE_RETAIL_STLP_STRING_ERASE_RANGE_ABI
+// This retail string-vector source keeps the range destructor on its native fastcall ABI.
+template<class I> inline void __fastcall _Destroy(I first,I last) {
+#else
 template<class I> inline void _Destroy(I first,I last) {
+#endif
 #endif
 #endif
     __destroy(first,last,(typename iterator_traits<I>::value_type*)0);
@@ -504,6 +549,17 @@ template<class I> inline void _Destroy(I first,I last) {
 #pragma auto_inline(on)
 #endif
 // _uninitialized.h
+#ifdef FABLE_RETAIL_STLP_COPY_TRIVIAL_EXPANDED_RANGE
+// The same uninitialized-copy dispatch when the POD helper is expanded.
+template<class I, class O>
+inline O __uninitialized_copy_expanded(I first,I last,O result,const __true_type&) {
+    return static_cast<O>(__copy_trivial_inline(first,last,result));
+}
+template<class I, class O>
+inline O __uninitialized_copy_expanded(I first,I last,O result,const __false_type& tag) {
+    return __uninitialized_copy(first,last,result,tag);
+}
+#endif
 #if defined(FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL)
 // Out-of-line nontrivial range operations used by the mesh group vector at 0x00AD69B0.
 template<class I,class O> O FABLE_FASTCALL __uninitialized_copy(I, I, O, const __false_type&);
@@ -999,7 +1055,11 @@ public:
 #if !defined(FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22) && !defined(FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL)
     template <class _ForwardIter> _Tp* _M_allocate_and_copy(size_type n,_ForwardIter first,_ForwardIter last) {
         _Tp* result=this->_M_end_of_storage.allocate(n);
+#ifdef FABLE_RETAIL_STLP_COPY_TRIVIAL_EXPANDED_RANGE
+        __uninitialized_copy_expanded(first,last,result,_IsPODType());
+#else
         __uninitialized_copy(first,last,result,_IsPODType());
+#endif
         return result;
     }
 #endif
@@ -1281,9 +1341,17 @@ public:
     // forward_iterator_tag) (stl/_vector.c), the body visible to the TU but kept out of line as in retail
     // (vector<CCharString>::_M_range_insert 0x0052B6A0, landed). VC7.1 then knows it keeps no address of the vector.
     template<class _InputIterator> void insert(iterator position,_InputIterator first,_InputIterator last) {
+#ifdef FABLE_RETAIL_STLP_STRING_SET_RANGE_INSERT_ABI
+        _M_range_insert(position,first,last,bidirectional_iterator_tag());
+#else
         _M_range_insert(position,first,last,forward_iterator_tag());
+#endif
     }
+#ifdef FABLE_RETAIL_STLP_STRING_SET_RANGE_INSERT_ABI
+    template<class _ForwardIterator> __declspec(noinline) void _M_range_insert(iterator position,_ForwardIterator first,_ForwardIterator last,const bidirectional_iterator_tag&) {
+#else
     template<class _ForwardIterator> __declspec(noinline) void _M_range_insert(iterator position,_ForwardIterator first,_ForwardIterator last,const forward_iterator_tag&) {
+#endif
         if(first!=last) {
             size_type n=distance(first,last);
             if(size_type(this->_M_end_of_storage._M_data-this->_M_finish)>=n) {
@@ -1381,7 +1449,11 @@ template<class _Tp,class _Alloc> vector<_Tp,_Alloc>& vector<_Tp,_Alloc>::operato
 #else
             __copy_ptrs((const _Tp*)x._M_start,(const _Tp*)x._M_start+size(),(_Tp*)this->_M_start,_IsPODType());
 #endif
+#ifdef FABLE_RETAIL_STLP_COPY_TRIVIAL_EXPANDED_RANGE
+            __uninitialized_copy_expanded((const _Tp*)x._M_start+size(),(const _Tp*)x._M_finish+0,this->_M_finish,_IsPODType());
+#else
             __uninitialized_copy((const _Tp*)x._M_start+size(),(const _Tp*)x._M_finish+0,this->_M_finish,_IsPODType());
+#endif
         }
         this->_M_finish=this->_M_start+xlen;
     }
@@ -1424,11 +1496,43 @@ template<class _Tp,class _Alloc> FABLE_STLP_OVERFLOW_OUTOFLINE void vector<_Tp,_
 template<class _Tp,class _Alloc> FABLE_STLP_OVERFLOW_OUTOFLINE void vector<_Tp,_Alloc>::_M_insert_overflow(iterator position,const _Tp& x,const __true_type&,size_type fillLength,bool atEnd) {
     const size_type oldSize=size();const size_type len=oldSize+(max)(oldSize,fillLength);
     _Tp* newStart=this->_M_end_of_storage.allocate(len);
+#ifdef FABLE_RETAIL_STLP_COPY_TRIVIAL_EXPANDED_RANGE
+    _Tp* newFinish=(_Tp*)__copy_trivial_inline(this->_M_start,position,newStart);
+#else
     _Tp* newFinish=(_Tp*)__copy_trivial(this->_M_start,position,newStart);
+#endif
     newFinish=fill_n(newFinish,fillLength,x);
+#ifdef FABLE_RETAIL_STLP_COPY_TRIVIAL_EXPANDED_RANGE
+    if(!atEnd) newFinish=(_Tp*)__copy_trivial_inline(position,this->_M_finish,newFinish);
+#else
     if(!atEnd) newFinish=(_Tp*)__copy_trivial(position,this->_M_finish,newFinish);
+#endif
     _M_clear();_M_set(newStart,newFinish,newStart+len);
 }
+#endif
+#endif
+#ifdef FABLE_RETAIL_GAMEOBJECT_VECTOR_POD_GROW
+// STLport _vector.c. The pointer overflow owner at 00788FFC is size-optimised and calls both out-of-line copy helpers.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> inline CThingGameObject** FABLE_FASTCALL fill_n(CThingGameObject** first, unsigned int n, CThingGameObject* const& val) {
+    for (; n > 0; --n, ++first)
+        *first = val;
+    return first;
+}
+template<> inline FABLE_STLP_OVERFLOW_OUTOFLINE void vector<CThingGameObject*>::_M_insert_overflow(iterator position,CThingGameObject* const& x,const __true_type&,size_type fillLength,bool atEnd) {
+    const size_type oldSize=size();
+    const size_type len=oldSize+(max)(oldSize,fillLength);
+    iterator newStart=this->_M_end_of_storage.allocate(len);
+    iterator newFinish=static_cast<iterator>(__copy_trivial(this->_M_start,position,newStart));
+    newFinish=fill_n(newFinish,fillLength,x);
+    if (!atEnd) newFinish=static_cast<iterator>(__copy_trivial(position,this->_M_finish,newFinish));
+    _M_clear();
+    _M_set(newStart,newFinish,newStart+len);
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
 #endif
 #endif
 #ifdef FABLE_RETAIL_CTHREADEDFILE_ULONG_OVERFLOW_PASS30
@@ -2706,6 +2810,24 @@ void __fastcall __partial_sort(_RandomAccessIter __first,_RandomAccessIter __mid
 // ecx, last in edx, `ret 0Ch`). Retail keeps __unguarded_partition (0x006A3440) and __partial_sort (0x006A3BF0) out of line: both
 // are declarations here (FABLE_RETAIL_STLP_SORT_INTERNALS carries the __unguarded_partition body for TUs that emit it).
 #define __stl_threshold 16
+#ifdef FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
+template<class _Tp,class _Compare>
+FABLE_STLP_NOINLINE const _Tp& FABLE_STLP_FASTCALL __median(const _Tp& __a,const _Tp& __b,const _Tp& __c,_Compare __comp) {
+    if(__comp(__a,__b))
+        if(__comp(__b,__c))
+            return __b;
+        else if(__comp(__a,__c))
+            return __c;
+        else
+            return __a;
+    else if(__comp(__a,__c))
+        return __a;
+    else if(__comp(__b,__c))
+        return __c;
+    else
+        return __b;
+}
+#else
 template<class _Tp,class _Compare>
 inline const _Tp& __median(const _Tp& __a,const _Tp& __b,const _Tp& __c,_Compare __comp) {
     if(__comp(__a,__b))
@@ -2722,6 +2844,7 @@ inline const _Tp& __median(const _Tp& __a,const _Tp& __b,const _Tp& __c,_Compare
     else
         return __b;
 }
+#endif
 template<class _RandomAccessIter,class _Tp,class _Compare>
 _RandomAccessIter FABLE_STLP_FASTCALL __unguarded_partition(_RandomAccessIter first,_RandomAccessIter last,_Tp pivot,_Compare comp);
 template<class _RandomAccessIter,class _Tp,class _Compare>

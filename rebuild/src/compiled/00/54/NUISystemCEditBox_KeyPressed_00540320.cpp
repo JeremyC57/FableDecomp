@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // NUISystem::CEditBox::KeyPressed(wchar_t ch) -- the edit box's key handler (vtable slot 146): left/right (0x6f/0x70) move the cursor and nudge the scroll Adjustment by 6 past the visible window; otherwise, unless the IME is active, escape (1) runs the escape actions, delete (0x75) clears the text (delete-all mode) or cuts the character after the cursor and refreshes, home (0x6c) puts the cursor at 0 and scrolls so the text that fits the text component's window shows, end (0x71) puts the cursor at the end, enter (0x1c) runs the enter actions; a handled key ends delete-all mode; finally the display text is rebuilt
 // Grade: RELOCATION_MATCH (hand4d 2026-11-19). Closed by porting FableWin.pdb's /Od statement order (0x0225E8F0): every handled
 //   branch clears DeleteAllOnKeyPress itself, the IME test wraps the inner chain, the delete-cut branch falls through to the shared

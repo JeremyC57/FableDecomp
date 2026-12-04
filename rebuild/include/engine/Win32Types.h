@@ -93,4 +93,24 @@ extern "C" __declspec(dllimport) int __stdcall WriteFileEx(void*, const void*, u
 // Platform SDK WinBase.h, FableWin CFileObject destructor and native kernel32 IAT.
 extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void*);
 #endif
+#ifdef FABLE_RETAIL_FILE_INSTALLER_PROCESS_READS
+// Windows Platform SDK winnt.h and winbase.h, used by the installer file-copy and active-read paths.
+#ifdef _MSC_VER
+typedef unsigned __int64 ULONGLONG;
+typedef __int64 LONGLONG;
+#define FABLE_FILE_INSTALLER_IMPORT __declspec(dllimport)
+#else
+typedef unsigned long long ULONGLONG;
+typedef long long LONGLONG;
+#define FABLE_FILE_INSTALLER_IMPORT
+#endif
+typedef union _LARGE_INTEGER {
+    struct { fable_u32 LowPart; fable_i32 HighPart; } u;
+    LONGLONG QuadPart;
+} LARGE_INTEGER;
+extern "C" FABLE_FILE_INSTALLER_IMPORT void* FABLE_STDCALL CreateFileW(const wchar_t*, unsigned long, unsigned long, void*, unsigned long, unsigned long, void*);
+extern "C" FABLE_FILE_INSTALLER_IMPORT int FABLE_STDCALL CloseHandle(void*);
+extern "C" FABLE_FILE_INSTALLER_IMPORT int FABLE_STDCALL GetFileSizeEx(void*, LARGE_INTEGER*);
+#undef FABLE_FILE_INSTALLER_IMPORT
+#endif
 #endif // FABLE_ENGINE_WIN32_TYPES_H

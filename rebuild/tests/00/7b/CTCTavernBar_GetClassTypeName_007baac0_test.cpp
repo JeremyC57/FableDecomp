@@ -1,40 +1,33 @@
-// Behaviour test for 0x007BAAC0 CTCTavernBar::GetClassTypeName (NF417 re-form): links the row object (the virtual and the static's pick-any copy come from it) and
-// asserts what reaches CCharString(const char*, long): retail's text "CTCTavernBar", length -1, one constructor call, built straight into
-// the caller's own hidden return slot, called through a const reference.
+// Standalone original-object ABI test. Unexercised game virtuals are fatal
+// tripwires. Only the indicated production member is defined by the row.
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
+static int bad, calls;
+#define CHECK(v) do { if (!(v)) { ++bad; printf("failure line %d\n",__LINE__); } } while(0)
+struct Text { const char* text; };
+struct Object { unsigned long words[16]; };
+static Object owner;
+extern "C" void __cdecl Unexpected() { abort(); }
+#pragma comment(linker,"/alternatename:@TypeName@12=?GetClassTypeName@CTCTavernBar@@UBE?AVCCharString@@XZ")
+extern "C" Text* __fastcall TypeName(void*,void*,Text*);
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@PBDJ@Z=@MakeText@16")
 
-class CCharString
+extern "C" void* __fastcall NewBar(Object* bar,void*,Object* parent) {
+    CHECK(parent==&owner);++calls;bar->words[0]=0xfedcu;return bar;
+}
+extern "C" Text* __fastcall MakeText(Text* out,void*,const char* text,long count) {
+    CHECK(count==-1); CHECK(strcmp(text,"CTCTavernBar")==0); ++calls; out->text=text; return out;
+}
+extern "C" Object* __fastcall InitBase(Object* self,void*,Object* parent) {
+    CHECK(parent==&owner); ++calls; self->words[0]=0;self->words[1]=(unsigned long)parent;self->words[2]=0;return self;
+}
+extern "C" void* __fastcall InitPointer(unsigned long* ptr,void*) {
+    ++calls;ptr[0]=0;ptr[1]=0;return ptr;
+}
+int main()
 {
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();
-};
-
-static const char* g_seenText = 0;
-static long g_seenLength = 0;
-static int g_ctorCount = 0;
-CCharString::CCharString(const char* text, long length) { PStringData = this; g_seenText = text; g_seenLength = length; ++g_ctorCount; }
-CCharString::~CCharString() {}
-
-class CTCTavernBar
-{
-public:
-    virtual CCharString GetClassTypeName() const;           // definition linked from the row object
-};
-
-int main(void)
-{
-    {
-        CTCTavernBar tc;
-        const CTCTavernBar& ref = tc;
-        CCharString r = ref.GetClassTypeName();
-        if (g_ctorCount != 1 || r.PStringData != (void*)&r || g_seenLength != -1 || g_seenText == 0 || strcmp(g_seenText, "CTCTavernBar") != 0) {
-            printf("007baac0_TEST FAIL ctors=%d len=%ld text=%s\n", g_ctorCount, g_seenLength, g_seenText ? g_seenText : "(null)");
-            return 1;
-        }
-    }
-    printf("007baac0_TEST PASS\n");
+    Text s; s.text=0; CHECK(TypeName(&owner,0,&s)==&s); CHECK(s.text && !strcmp(s.text,"CTCTavernBar") && calls==1);
+    if(bad) return 1; puts("007baac0_TEST PASS original production interface and boundary state");
     return 0;
 }

@@ -1,37 +1,71 @@
-#include <cstdio>
-#include <cstdlib>
+#include <stdio.h>
+#include <stdlib.h>
 #include <new>
-// Behaviour model of STLport vector::reserve: grow only when capacity < n; copy the live elements into the new block,
-// destroy and free the old one; finish keeps the old size, end of storage becomes start + n.
-struct E { int a, b; static int live; E(int x) : a(x), b(-x) { ++live; } E(const E& o) : a(o.a), b(o.b) { ++live; } ~E() { --live; } };
-int E::live = 0;
-struct V {
-    E* s; E* f; E* e;
-    void reserve(unsigned int n)
-    {
-        if ((unsigned int)(e - s) < n) {
-            unsigned int old = (unsigned int)(f - s);
-            E* tmp = n ? (E*)std::malloc(n * sizeof(E)) : 0;
-            if (s) {
-                E* d = tmp; for (E* p = s; p != f; ++p, ++d) new (d) E(*p);
-                for (E* p = s; p != f; ++p) p->~E();
-                std::free(s);
-            }
-            s = tmp; f = tmp + old; e = tmp + n;
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FROM_RAW
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_INNER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+#define FABLE_RETAIL_ANIMCOMPONENT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_VECTOR
+
+#include "engine/CAnimationEntry.h"
+#include "engine/CAnimComponentBase.h"
+static unsigned released;
+void CIVCountedPointeeBase::Delete() const { ++released; }
+class Component : public CAnimComponentBase {
+public:
+    EAnimComponent GetType() const { return ANIM_COMPONENT_COMBAT_MISC; }
+    bool Initialise(CPersistContext&, const CCharString&) { abort(); return false; }
+    CAnimComponentBase* Alloc() const { abort(); return 0; }
+    CAnimComponentBase* Clone() const { abort(); return 0; }
+    void TransferBinaryIn(CMemoryDataInputStream&) { abort(); }
+    void TransferBinaryOut(CDataOutputStream&) const { abort(); }
+    void SetDefaultValue() { abort(); }
+};
+typedef CIVCountedPointer<CAnimComponentBase> Handle;
+typedef std::pair<EAnimComponent,Handle> Entry;
+class ComponentVector : public std::vector<Entry> {
+public:
+    void Seed(const Handle& pointer, unsigned count) {
+        if (!count) return;
+        _M_start = _M_end_of_storage.allocate(count);
+        _M_finish = _M_start;
+        _M_end_of_storage._M_data = _M_start + count;
+        for (unsigned i = 0; i < count; ++i) {
+            new (_M_finish) Entry(static_cast<EAnimComponent>(i), pointer);
+            ++_M_finish;
         }
     }
+    unsigned Capacity() const { return _M_start ? _M_end_of_storage._M_data - _M_start : 0; }
 };
-int main()
-{
-    V v; v.s = v.f = v.e = 0;
-    v.reserve(2);
-    if (v.s == 0 || v.f != v.s || v.e != v.s + 2) { std::printf("005e24d0_TEST FAIL\n"); return 1; }
-    new (v.f) E(5); ++v.f; new (v.f) E(6); ++v.f;
-    E* old = v.s;
-    v.reserve(1);                                          // no growth
-    if (v.s != old) { std::printf("005e24d0_TEST FAIL\n"); return 1; }
-    v.reserve(8);
-    if (v.f - v.s != 2 || v.e - v.s != 8 || v.s[0].a != 5 || v.s[1].b != -6 || E::live != 2) { std::printf("005e24d0_TEST FAIL\n"); return 1; }
-    std::printf("005e24d0_TEST PASS\n");
+static void require(bool cond) { if (!cond) abort(); }
+int main() {
+    unsigned cases = 0;
+    for (unsigned count = 0; count < 12; ++count) {
+        for (unsigned request = 0; request < 20; ++request) {
+            Component component;
+            {
+                Handle held(&component);
+                {
+                    ComponentVector entries;
+                    entries.Seed(held,count);
+                    require(component.GetRefCount() == long(count + 1));
+                    entries.reserve(request);
+                    require(entries.Capacity() == (request > count ? request : count));
+                    require(entries.size() == count);
+                    for (unsigned i = 0; i < count; ++i)
+                        require(entries[i].first == static_cast<EAnimComponent>(i) && entries[i].second.Get() == &component);
+                }
+                require(component.GetRefCount() == 1);
+            }
+            ++cases;
+            require(released == cases);
+        }
+    }
+    printf("005e24d0_TEST PASS %u animation component vector cases\n", cases);
     return 0;
 }

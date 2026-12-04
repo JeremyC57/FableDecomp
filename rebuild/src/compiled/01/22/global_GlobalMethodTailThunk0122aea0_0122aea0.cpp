@@ -1,10 +1,2 @@
-struct AutoTinyThunkTarget
-// Leaf: ?GlobalMethodTailThunk_0122aea0@@YIXXZ
-{
-    void Invoke_00cd31d2();
-};
-extern AutoTinyThunkTarget g_AutoTinyThunkObject_0143e910;
-void __fastcall GlobalMethodTailThunk_0122aea0()
-{
-    g_AutoTinyThunkObject_0143e910.Invoke_00cd31d2();
-}
+// Leaf: _$E2
+#include "../src/compiled/01/22/StaticInitialization_E1constructtheSTLportmapat0143e910andregisterits_01224c6d.cpp"

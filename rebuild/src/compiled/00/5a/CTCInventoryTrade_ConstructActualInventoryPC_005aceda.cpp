@@ -230,7 +230,7 @@ template<> FABLE_STLP_NOINLINE inline void list<long>::push_back(const long& x) 
 #ifdef _MSC_VER
 #pragma auto_inline(off)
 #endif
-CCharString::~CCharString()
+inline CCharString::~CCharString()
 {
     UnassignString();
     --NoStrings;
@@ -251,7 +251,7 @@ inline void CCharString::SetString(const char* text, long length)
     if (text && *text)
         PStringData = AllocStringData(text, length);
 }
-CCharStringData* CCharString::AllocStringData(const char* text, long length)
+inline CCharStringData* CCharString::AllocStringData(const char* text, long length)
 {
     if (length == -1)
         return new CCharStringData(text);
@@ -592,7 +592,7 @@ void CTCInventoryTrade::ConstructActualInventoryPC()
 // Inline-budget: the 87-byte owner expands CCharStringData and its CBasicString member.
 #pragma inline_depth(2)
 #endif
-void CCharString::UnassignString()
+inline void CCharString::UnassignString()
 {
     CCharStringData* data = PStringData;
     if (data) {

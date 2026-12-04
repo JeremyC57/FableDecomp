@@ -8,6 +8,18 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_WORKATSCHOOL_MOVE
+#include "engine/CAIStateGroupBase.h"
+class C3DVector;
+struct CAIStateGroup_WorkAtSchool : public CAIStateGroupBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+    static CCharString FABLE_FASTCALL GetName();
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
+protected:
+    bool MoveAndFace(C3DVector go_to, float proximity, C3DVector look_at);
+};
+#else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -20,8 +32,12 @@ static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FAS
     unsigned char _base_0x04[0x10];                          // +0x04 flattened base-class subobject(s)
 };
 #pragma pack(pop)
+#endif
+
 
 FABLE_STATIC_ASSERT_AT(18, sizeof(CAIStateGroup_WorkAtSchool) == 0x14);
+#ifndef FABLE_RETAIL_WORKATSCHOOL_MOVE
 FABLE_STATIC_ASSERT_AT(19, offsetof(CAIStateGroup_WorkAtSchool, __vftable) == 0x0);
+#endif
 
 #endif // FABLE_ENGINE_CAISTATEGROUP_WORKATSCHOOL_H

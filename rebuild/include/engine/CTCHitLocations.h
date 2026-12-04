@@ -81,6 +81,10 @@ public:
  CTCHitLocations(CThing&);
 #endif
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_HIT_LOCATIONS; }
+    // The original const overload from Ego_r 0080D5F0 and FableWin 024E67E0.
+    // Ego_r 00840512 and retail 0087D1B4 call these respective four-byte providers.
+    const NHitLocations::CHitLocation* GetPDefaultHitLocation() const;
+
     void GetBoundingSphere(C3DVector&, float&, bool) const;          // 0x00815420
     NHitLocations::CHitLocation* GetPCombatFirstHitLocationIntersectionWithFiniteLine(const C3DVector&, const C3DVector&,
         C3DVector&, C3DVector&, float);                                // 0x008168B0

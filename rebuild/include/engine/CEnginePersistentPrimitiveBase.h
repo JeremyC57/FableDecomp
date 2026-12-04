@@ -13,11 +13,7 @@ namespace std {
     template<class A, class B> struct pair;
     template<class K, class V, class C, class A> class map;
 }
-enum EEnginePrimitiveStatIndex {
-    ENGINE_PRIM_STAT_VERTICES,
-    ENGINE_PRIM_STAT_TRIANGLES,
-    ENGINE_PRIM_STAT_TEXTURES
-};
+#include "engine/EEnginePrimitiveStatIndex.h"
 class CEnginePersistentPrimitiveBase : public CIVCountedPointeeBase {
     friend class CEnginePrimitiveHandle;
 public:

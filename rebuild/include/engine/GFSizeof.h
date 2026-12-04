@@ -12,7 +12,15 @@ template<class T> inline unsigned long FABLE_FASTCALL GFSizeof(T& t) {return t.S
 template<class T> class CCountedPointer;
 template<class T> inline bool FABLE_FASTCALL GFPIsNull(const CCountedPointer<T>& p) {return p.IsNull();}
 #endif
+#ifdef FABLE_RETAIL_GFPSIZEOF_CIVCOUNTEDPOINTER
+// FableWin 03157C70 takes its intrusive pointer by mutable reference. Its
+// null test at 0315D7C0 takes a const reference. These calls inline at 00A265B0.
+template<class T> class CIVCountedPointer;
+template<class T> inline bool FABLE_FASTCALL GFPIsNull(const CIVCountedPointer<T>& p) { return p.IsNull(); }
+template<class T> inline unsigned long FABLE_FASTCALL GFPSizeof(T& p) {
+#else
 template<class T> inline unsigned long FABLE_FASTCALL GFPSizeof(const T& p) {
+#endif
  return !GFPIsNull(p)?GFSizeof(*p)+sizeof(p):sizeof(p);
 }
 #endif

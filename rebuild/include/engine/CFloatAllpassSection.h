@@ -8,6 +8,12 @@
 class CFloatAllpassSection {
 public:
  virtual ~CFloatAllpassSection();
+#ifdef FABLE_RETAIL_CFLOATDIFFUSER_PRIME
+ // Original GameCODA release and debug FloatDiffuser.obj. Debug SetBuffer calls Clear.
+ void SetLength(unsigned int length) { m_length=length; }
+ unsigned int GetLength() const { return m_length; }
+ void SetBuffer(float* buffer) { m_pBuffer=buffer; Clear(); }
+#endif
 #ifdef FABLE_RETAIL_CFLOATALLPASSSECTION_CLEAR
  // Retail opt-in (NF105, family of q11545): SDK 2.10 CodeView public inline ?Clear@CFloatAllpassSection@@QAEXXZ (CODAApi.lib COMDAT:
  // the counted memset when the buffer exists, then index 0), expanded twice by the release CFloatDiffuser::Clear 0x00C75010.

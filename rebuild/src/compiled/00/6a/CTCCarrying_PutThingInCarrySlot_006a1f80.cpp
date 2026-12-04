@@ -53,7 +53,7 @@ bool CTCCarrying::IsCarrySlotFree(long slot) const
     return slot_it->second.Get() == 0;
 }
 
-bool CTCCarrying::IsSlotPrimarySlot(long slot) const
+inline bool CTCCarrying::IsSlotPrimarySlot(long slot) const
 {
     CDefPointer<const CCarrySlotDef> pdef(NULL_DEF);
     if (!CGameDefinitionManager::Get().GetDef(slot, &pdef))

@@ -1,3 +1,8 @@
+#ifdef _MSC_VER
+typedef __wchar_t WordWrapWideChar;
+#else
+typedef unsigned short WordWrapWideChar;
+#endif
 // WordWrap_SetOption(unsigned int codePage, unsigned int options) -- remember the code page and option bits, note whether the OS is NT, and cache the code page's default character in wide and multibyte form
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0FDB0, length 196 bytes (+ int3 padding), /GS frame (cookie 0x0139C8A8).
 // Callees: KERNEL32 GetVersionExA (IAT 0x0143FE70), GetCPInfoExA (IAT 0x0143FE6C), WideCharToMultiByte (IAT 0x0143FD98),
@@ -33,14 +38,14 @@ struct _cpinfoexA {
 extern "C" __declspec(dllimport) int __stdcall GetVersionExA(_OSVERSIONINFOA* info);                                  // IAT 0x0143FE70
 extern "C" __declspec(dllimport) int __stdcall GetCPInfoExA(unsigned int codePage, unsigned long flags, _cpinfoexA* info); // IAT 0x0143FE6C
 extern "C" __declspec(dllimport) int __stdcall WideCharToMultiByte(unsigned int codePage, unsigned long flags,
-                                                                  const unsigned short* wide, int wideCount, char* multi,
+                                                                  const WordWrapWideChar* wide, int wideCount, char* multi,
                                                                   int multiSize, const char* defaultChar, int* usedDefault);   // IAT 0x0143FD98
 
-extern unsigned int   g_WordWrapCodePage;            // 0x01397098
-extern unsigned long  g_WordWrapOptions;             // 0x013CE760
-extern int            g_WordWrapIsNT;                // 0x013CE764
-extern unsigned short g_WordWrapDefaultCharW[2];     // 0x013CE768
-extern char           g_WordWrapDefaultCharA[3];     // 0x013CE76C
+extern unsigned int   g_uCP;            // 0x01397098
+extern unsigned int  g_uOption;             // 0x013CE760
+extern int            g_bIsNT;                // 0x013CE764
+extern WordWrapWideChar g_szUniErrChar[2];     // 0x013CE768
+extern char           g_szMBErrChar[3];     // 0x013CE76C
 
 void __fastcall WordWrap_SetOption(unsigned int codePage, unsigned int options)
 {
@@ -48,15 +53,15 @@ void __fastcall WordWrap_SetOption(unsigned int codePage, unsigned int options)
     _OSVERSIONINFOA version;
     _cpinfoexA codePageInfo;
 
-    g_WordWrapCodePage = codePage;
-    g_WordWrapOptions = options;
+    g_uCP = codePage;
+    g_uOption = options;
     version.dwOSVersionInfoSize = sizeof(version);
     GetVersionExA(&version);
-    g_WordWrapIsNT = version.dwPlatformId == 2;   // VER_PLATFORM_WIN32_NT
-    if (!GetCPInfoExA(g_WordWrapCodePage, 0, &codePageInfo))
+    g_bIsNT = version.dwPlatformId == 2;   // VER_PLATFORM_WIN32_NT
+    if (!GetCPInfoExA(g_uCP, 0, &codePageInfo))
         codePageInfo.UnicodeDefaultChar = 0;
-    g_WordWrapDefaultCharW[0] = codePageInfo.UnicodeDefaultChar;
-    g_WordWrapDefaultCharW[1] = 0;
-    g_WordWrapDefaultCharA[0] = g_WordWrapDefaultCharA[1] = g_WordWrapDefaultCharA[2] = 0;
-    WideCharToMultiByte(g_WordWrapCodePage, 0, g_WordWrapDefaultCharW, -1, g_WordWrapDefaultCharA, 3, 0, &usedDefault);
+    g_szUniErrChar[0] = codePageInfo.UnicodeDefaultChar;
+    g_szUniErrChar[1] = 0;
+    g_szMBErrChar[0] = g_szMBErrChar[1] = g_szMBErrChar[2] = 0;
+    WideCharToMultiByte(g_uCP, 0, g_szUniErrChar, -1, g_szMBErrChar, 3, 0, &usedDefault);
 }

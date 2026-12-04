@@ -1,9 +1,10 @@
-class CActionInputControl { public: int m[7]; };
+// Leaf: ??$__uninitialized_copy@PAVCDegradableInfo@@PAV1@@std@@YIPAVCDegradableInfo@@PAV1@00ABU__false_type@0@@Z
+#define FABLE_RETAIL_GROUP_REMAP_PASS29
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/CDegradableInfo.h"
+#include "stlport/fable_containers.h"
 
-CActionInputControl* __fastcall Copy_impl(CActionInputControl* _First, CActionInputControl* _Last, CActionInputControl* _Dest, int _pad)
-{
-    for (; _First != _Last; ++_First, ++_Dest)
-        if (_Dest)
-            *_Dest = *_First;
-    return _Dest;
+namespace std {
+template CDegradableInfo* FABLE_FASTCALL __uninitialized_copy(CDegradableInfo*,CDegradableInfo*,CDegradableInfo*,const __false_type&);
 }

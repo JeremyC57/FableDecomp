@@ -110,6 +110,14 @@ protected:
     bool IsOtherQuickAccessItemButtonHeld(long item_index) const;
     bool IsEventContextSensitiveItemButton(const CInputEvent& event,long& item_index) const;
 #endif
+#ifdef FABLE_RETAIL_BETTING_PROCESS_INPUT
+    friend class CTCBetting;
+protected:
+    bool IsEventButtonPressed(const class CInputEvent&) const;
+public:
+ bool IsEventGameAction(EGameAction, const class CInputEvent&) const;
+ bool GetControlMovementFromGameActionEvent(EGameAction, const class CInputEvent&, class C2DVector&) const;
+#endif
     CWorld*                 World;                                       // +0x14
     CPlayer*                MyPlayer;                                    // +0x18
     CGameDefinitionManager* DefinitionManager;                           // +0x1c

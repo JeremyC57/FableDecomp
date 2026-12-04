@@ -34,7 +34,7 @@ class CEnginePrimitiveAttachmentInfo; class CEnginePrimitiveHandle; class CEngin
 class CGPUScratchBufferTextureManager; class CMovableResourceMemoryPool; class CPixelFormat; class CRGBColour; class CRGBFloatColour;
 class CStaticMapGenerationVisibiilityInfo; class CTexture; class CWideString;
 template <class T> class CArray;
-enum EEnginePrimitiveStatIndex;
+#include "engine/EEnginePrimitiveStatIndex.h"
 namespace std {                                                          // STLport 4.6 (retail std): declarations for the slot signatures
 template <class _Tp> struct less;
 template <class _Tp> class allocator;
@@ -173,7 +173,12 @@ public:
     virtual const CRGBFloatColour PeekGlobalDiffuseColour() const;        // 83 0x00B28B40
     virtual const CRGBFloatColour PeekGlobalAmbientColour() const;        // 84 0x00B28B60
     void Uninitialise();                                                  // ?Uninitialise@CIEngine@@QAEXXZ (non-virtual)
+    // MSVC begins Active after the full eight-byte base. GNU i386 reuses its tail padding.
+#if defined(__GNUC__) && !defined(_MSC_VER) && defined(__i386__)
+    bool Active __attribute__((aligned(4)));
+#else
     bool Active;                                                          // +0x08
+#endif
 };
 FABLE_STATIC_ASSERT_AT(168, sizeof(CIEngine) == 0xc);
 #else

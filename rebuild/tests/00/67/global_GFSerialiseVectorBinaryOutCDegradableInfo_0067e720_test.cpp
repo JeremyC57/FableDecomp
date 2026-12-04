@@ -1,103 +1,86 @@
-// Behaviour test for 0x0067E720 GFSerialiseVectorBinaryOut<CDegradableInfo>: the count goes out first, then per record
-// the float, the 14 raw engine-graphic bytes, the emitter, the flag and the 0x01AB6CE3 check word, in that order.
-#include <cstdio>
-#include <cstring>
-#ifndef _MSC_VER
-#define __fastcall
-#endif
+#define FABLE_RETAIL_GROUP_REMAP_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CENGINEGRAPHIC_CTOR
+#define FABLE_RETAIL_CPERSISTTRAITS_BINARYOUT_CONSTREF
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CMemoryDataInputStream.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CDegradableInfo.h"
+#include "engine/CPersistTraits.h"
 
-struct CDataOutputStreamWriter {                            // records every write as (kind, value)
-    int  Kind[64];
-    int  Value[64];
-    unsigned char Raw[64];
-    int  RawCount;
-    int  Count;
-    virtual ~CDataOutputStreamWriter() {}
-    virtual void Write(const void* data, int size)          // models virtual slot 4
-    {
-        Kind[Count] = 'W'; Value[Count++] = size;
-        std::memcpy(Raw + RawCount, data, size); RawCount += size;
-    }
-    void WriteSLONG(int value) { Kind[Count] = 'L'; Value[Count++] = value; }          // 0x00993EB0
-    void WriteFloat(float value) { Kind[Count] = 'F'; Value[Count++] = (int)(value * 100.0f); }   // 0x00993EE0
-    void WriteEBOOL(bool value) { Kind[Count] = 'B'; Value[Count++] = value ? 1 : 0; }  // 0x00993E30
-};
 
-#pragma pack(push, 1)
-class CEngineGraphic {
-public:
-    unsigned int  BankIndex;
-    float         AnimStep;
-    float         RenderSizeX;
-    bool          AdditiveAlpha;
-    unsigned char Type;
-};
-#pragma pack(pop)
 
-class CDegradableInfo {
-public:
-    float          HealthPercentage;
-    CEngineGraphic EngineGraphic;
-    int            SmashParticleEmitter;
-    bool           BlocksNavigation;
-};
 
-namespace nav {
-template <class T> class vector {
-public:
-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    T* begin() { return _M_start; }
-    unsigned int size() const { return _M_finish - _M_start; }
-    T& operator[](unsigned int n) { return *(begin() + n); }
-};
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+static unsigned char buffer[2048];
+static unsigned available,countBytes;
+static void set(CDegradableInfo& v,unsigned i) {
+    v.HealthPercentage=(float)i/4;
+    v.EngineGraphic.BankIndex=i+17;
+    v.EngineGraphic.AnimStep=-(float)i/2;
+    v.EngineGraphic.RenderSizeX=(float)i*3;
+    v.EngineGraphic.AdditiveAlpha=bool(i&2);
+    v.EngineGraphic.Type=(unsigned char)i;
+    v.SmashParticleEmitter=long(9*i)-87;
+    v.BlocksNavigation=bool(i&1);
+}
+static bool same(const CDegradableInfo& a,const CDegradableInfo& b) {
+    return a.HealthPercentage==b.HealthPercentage && a.EngineGraphic.BankIndex==b.EngineGraphic.BankIndex &&
+        a.EngineGraphic.AnimStep==b.EngineGraphic.AnimStep && a.EngineGraphic.RenderSizeX==b.EngineGraphic.RenderSizeX &&
+        a.EngineGraphic.AdditiveAlpha==b.EngineGraphic.AdditiveAlpha && a.EngineGraphic.Type==b.EngineGraphic.Type &&
+        a.SmashParticleEmitter==b.SmashParticleEmitter && a.BlocksNavigation==b.BlocksNavigation;
 }
 
-const int DEGRADABLE_INFO_RECORD_CHECK = 0x01AB6CE3;
-
-template <class T> struct CPersistTraits;
-template <> struct CPersistTraits<CDegradableInfo> {
-    CDegradableInfo DefaultVal;
-    void TransferBinaryOut(CDataOutputStreamWriter& stream, const CDegradableInfo* value) const
-    {
-        stream.WriteFloat(value->HealthPercentage);
-        stream.Write(&value->EngineGraphic, sizeof(CEngineGraphic));
-        stream.WriteSLONG(value->SmashParticleEmitter);
-        stream.WriteEBOOL(value->BlocksNavigation);
-        stream.WriteSLONG(DEGRADABLE_INFO_RECORD_CHECK);
-    }
-};
-
-template <class T>
-void __fastcall GFSerialiseVectorBinaryOut(CDataOutputStreamWriter& stream, nav::vector<T>& value)
-{
-    CPersistTraits<T> traits;
-    int count = value.size();
-    stream.WriteSLONG(count);
-    for (int i = 0; i < count; ++i)
-        traits.TransferBinaryOut(stream, &value[i]);
+static void pack(unsigned char*& p,const void* data,unsigned n) {
+    memcpy(p,data,n);p+=n;
 }
+static void append(unsigned char*& p,const CDegradableInfo& v) {
+    pack(p,&v.HealthPercentage,4);
+    pack(p,&v.EngineGraphic,sizeof(v.EngineGraphic));
+    pack(p,&v.SmashParticleEmitter,4);
+    unsigned char flag=v.BlocksNavigation?1:0;
+    pack(p,&flag,1);
+    const unsigned long end=0x01ab6ce3;
+    pack(p,&end,4);
+}
+class WriteProbe : public CDataOutputStream {
+public:
+    void Write(const void* data,long n) { if(n<0||countBytes+n>sizeof(buffer))abort();memcpy(buffer+countBytes,data,n);countBytes+=n; }
+    void SetPosition(unsigned long) { abort(); }
+    unsigned long GetPosition() const { abort(); }
+    void Close() { abort(); }
+};
+void CDataOutputStream::WriteSLONG(long n){Write(&n,sizeof(n));}
+void CDataOutputStream::WriteFloat(float f){Write(&f,sizeof(f));}
+void CDataOutputStream::WriteEBOOL(bool b){unsigned char c=b?1:0;Write(&c,1);}
 
-int main()
-{
-    if (sizeof(CEngineGraphic) != 14 || sizeof(CDegradableInfo) != 28) { std::printf("0067e720_TEST FAIL\n"); return 1; }
-    CDegradableInfo d[2];
-    std::memset(d, 0, sizeof(d));
-    d[0].HealthPercentage = 0.5f; d[0].EngineGraphic.BankIndex = 7; d[0].EngineGraphic.Type = 3;
-    d[0].SmashParticleEmitter = 11; d[0].BlocksNavigation = true;
-    d[1].HealthPercentage = 0.25f; d[1].EngineGraphic.BankIndex = 9; d[1].SmashParticleEmitter = -2;
-    nav::vector<CDegradableInfo> v;
-    v._M_start = d; v._M_finish = d + 2; v._M_end_of_storage = d + 2;
-    CDataOutputStreamWriter s;
-    s.Count = 0; s.RawCount = 0;
-    GFSerialiseVectorBinaryOut<CDegradableInfo>(s, v);
-    const char kinds[] = "LFWLBLFWLBL";
-    if (s.Count != 11 || s.RawCount != 28) { std::printf("0067e720_TEST FAIL\n"); return 1; }
-    for (int i = 0; i < 11; ++i) if (s.Kind[i] != kinds[i]) { std::printf("0067e720_TEST FAIL\n"); return 1; }
-    if (s.Value[0] != 2 || s.Value[1] != 50 || s.Value[2] != 14 || s.Value[3] != 11 || s.Value[4] != 1 ||
-        s.Value[5] != 0x01AB6CE3 || s.Value[6] != 25 || s.Value[8] != -2 || s.Value[9] != 0 || s.Value[10] != 0x01AB6CE3 ||
-        s.Raw[0] != 7 || s.Raw[13] != 3 || s.Raw[14] != 9) {
-        std::printf("0067e720_TEST FAIL\n"); return 1;
+CCharString::CCharString() : PStringData(0) {}
+CCharString::~CCharString() {if(PStringData)abort();}
+CDataStream::~CDataStream() {}
+CDataOutputStream::~CDataOutputStream() {}
+CBaseClassNonCopyable::CBaseClassNonCopyable() {}
+CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
+CBaseClass::CBaseClass() {}
+CBaseClass::~CBaseClass() {}
+template<class T> void FABLE_FASTCALL GFSerialiseVectorBinaryOut(CDataOutputStream&,std::vector<T>&);
+int main(){
+    for(unsigned n=0;n<=24;++n){
+        std::vector<CDegradableInfo> stages;
+        unsigned char expected[2048];unsigned char* cursor=expected;
+        pack(cursor,&n,4);
+        for(unsigned i=0;i<n;++i){
+            CDegradableInfo stage;set(stage,n+i);stages.push_back(stage);append(cursor,stages[i]);
+        }
+        countBytes=0;WriteProbe stream;
+        GFSerialiseVectorBinaryOut(stream,stages);
+        if(countBytes!=unsigned(cursor-expected)||memcmp(buffer,expected,countBytes))return 1;
     }
-    std::printf("0067e720_TEST PASS\n");
-    return 0;
+    puts("0067e720_TEST PASS");return 0;
 }

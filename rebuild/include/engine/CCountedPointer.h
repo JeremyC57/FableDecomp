@@ -698,4 +698,10 @@ template<> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer
 class CScriptGameResourceObjectScriptedThingBase;
 template <> CCountedPointer<CScriptGameResourceObjectScriptedThingBase>& CCountedPointer<CScriptGameResourceObjectScriptedThingBase>::operator=(const CCountedPointer<CScriptGameResourceObjectScriptedThingBase>&);
 #endif
+#ifdef FABLE_RETAIL_VILLAGER_INTERACTION_POINTER_OWNERS
+class CCreatureActionBase;
+template<> inline CCountedPointer<CCreatureActionBase>::~CCountedPointer();
+
+#endif
+
 #endif // FABLE_ENGINE_CCOUNTEDPOINTER_H

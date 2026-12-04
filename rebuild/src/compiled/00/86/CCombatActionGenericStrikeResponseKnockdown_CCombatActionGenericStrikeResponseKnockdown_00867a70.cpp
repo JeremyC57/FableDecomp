@@ -1,70 +1,62 @@
-// CCombatAction_GenericStrikeResponseKnockdown::CCombatAction_GenericStrikeResponseKnockdown(CThingCreatureBase*, const CThing*, const CCharString&) -- constructor
-// Leaf: ??0CCombatAction_GenericStrikeResponseKnockdown
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00867A70, 128-byte slot (116 bytes of code).
-// Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030,
-//          CCharString::CCharString(const CCharString&) @ 0x0099EC30, CBaseIntelligentPointer::CBaseIntelligentPointer() @ 0x00A01B10,
-//          CBaseIntelligentPointer::SetPItem @ 0x00A01B90.
-// Shape: one zero register (ebx) builds the CSoundPair temporary for the base constructor (action code 250)
-// and later clears GotPointOfHit / GotDirectionOfHit; vtable 0x01277344; AnimName copy-constructed out of
-// line; PThingThatHit (CIntelligentPointer<const CThing>, vtable 0x01237F1C) built inline with
-// SetPItem(thing). The layout is byte-packed exactly as the PDB header declares it (DirectionOfHit at an
-// unaligned +0x12d, GotDirectionOfHit at +0x139); retail offsets = header offsets - 0x18 (the retail
-// CCombatActionBase is 0x114 bytes), so a local model with #pragma pack(1) is used.
-class CThingCreatureBase;
-class CThing;
-class CBaseObject;
-class CCharStringData;
-
-class CCharString { public:
-    CCharStringData* PStringData;
-    CCharString(const CCharString& other);              // 0x0099EC30
-};
-
-class CSoundPair { public:
-    long FirstSound;
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-
+// Leaf: ??0CCombatAction_GenericStrikeResponseKnockdown@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVCCharString@@@Z
+#define FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_PASS30
+#define FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEMIDATTACKAUTOTURN_VIRTUAL_MODEL
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN
+#define FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN_IMPLICIT_DTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_HASTC_MATERIALISED
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_GET
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCCOMBAT
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_CROSSWITHUP
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
+#define FABLE_RETAIL_GFANGLES_SIGNED_ROUNDING
+#define FABLE_RETAIL_MATH_TRIG_TWO_PI
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT
+#define FABLE_RETAIL_CANIMATIONENTRY_GETCOMPONENT_BODY
+#define FABLE_RETAIL_CANIMATIONENTRY_GETROTATION
+#define FABLE_RETAIL_ANIMCOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_DISPLAYENGINE
+#define FABLE_RETAIL_CDISPLAYENGINE_STARTSCREENFADEOUT
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_ASSERT_DEAD_ARM
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONSTRUCTORS
+#define FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWN_RTTI_DECLS
+#define FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_KNOCKDOWN_VTABLE
+#include "fable_string.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CCombatAction_GenericStrikeResponseKnockdown.h"
 
-struct CIntelligentPointer_CThingConst : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
-    virtual void v00();
-    CIntelligentPointer_CThingConst(const CThing* item) { SetPItem((CBaseObject*)item); }
-};
-
-class CCombatActionBase { public:                  // retail sizeof 0x114
-    virtual void v00();
-    unsigned char _body[0x114 - 4];
-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
-};
-
-#pragma pack(push, 1)
-class CCombatAction_GenericStrikeResponseKnockdown : public CCombatActionBase { public:   // vtable 0x01277344
-    CCharString AnimName;                   // +0x114
-    CIntelligentPointer_CThingConst PThingThatHit;  // +0x118
-    float PointOfHit_X;                     // +0x120
-    float PointOfHit_Y;                     // +0x124
-    float PointOfHit_Z;                     // +0x128
-    bool GotPointOfHit;                     // +0x12c
-    float DirectionOfHit_X;                 // +0x12d
-    float DirectionOfHit_Y;                 // +0x131
-    float DirectionOfHit_Z;                 // +0x135
-    bool GotDirectionOfHit;                 // +0x139
-    bool FlipFacing;                        // +0x13a
-    virtual void v00();
-    CCombatAction_GenericStrikeResponseKnockdown(CThingCreatureBase* owner, const CThing* thingThatHit, const CCharString& animName);
-};
-#pragma pack(pop)
-
-CCombatAction_GenericStrikeResponseKnockdown::CCombatAction_GenericStrikeResponseKnockdown(CThingCreatureBase* owner, const CThing* thingThatHit,
-                                                                                           const CCharString& animName)
-    : CCombatActionBase(*owner, 250, CSoundPair()),
-      AnimName(animName),
-      PThingThatHit(thingThatHit),
+CCombatAction_GenericStrikeResponseKnockdown::CCombatAction_GenericStrikeResponseKnockdown(
+    CThingCreatureBase& creature, const CThing* thing_that_hit, const CCharString& anim_name)
+    : CCombatActionBase(creature, 250, CSoundPair()),
+      AnimName(anim_name),
+      PThingThatHit(thing_that_hit),
       GotPointOfHit(false),
       GotDirectionOfHit(false)
 {

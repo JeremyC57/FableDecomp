@@ -13,11 +13,26 @@
 #include "fable_string.h"
 #include "engine/CCreatureActionBase.h"
 #include "engine/CIntelligentPointer.h"
+#ifdef FABLE_CREATURE_BED_COPY_OWNER
+class CAnimationEntry;
+#else
 #include "engine/CAnimationEntry.h"
 #include "engine/CSoundPair.h"
+#endif
 class CThing; class CThingCreatureBase;
 class CCreatureAction_GetInBed : public CCreatureActionBase {
 public:
+#ifdef FABLE_TEST_CREATURE_ACTION_LIFETIME
+    CCreatureAction_GetInBed();
+    friend struct CreatureActionLifetimeFixture;
+#endif
+#ifdef FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+    CCreatureAction_GetInBed(const CCreatureAction_GetInBed&);
+#endif
+#ifdef FABLE_CREATURE_BED_COPY_OWNER
+    CCreatureAction_GetInBed(CThingCreatureBase& creature, CThing& bed, const CAnimationEntry& anim, const CCharString& sleep_anim_name,
+                             long bed_get_in_anim, long bed_sleep_anim);
+#else
     CCreatureAction_GetInBed(CThingCreatureBase& creature, CThing& bed, const CAnimationEntry& anim, const CCharString& sleep_anim_name,
                              long bed_get_in_anim, long bed_sleep_anim)   // 0x0092E300
         : CCreatureActionBase(creature, -1.0f, 0.0f, anim, CSoundPair(), 0, 1)
@@ -30,6 +45,7 @@ public:
     }
     // Virtuals (Ego_r.pdb / FableWin.pdb, public): ?PerformAction@..@@UAEXXZ, ?Clone@..@@UBEPAVCCreatureActionBase@@XZ,
     // ?GetAnimExtraFlags@..@@UBEKXZ, ?IsUsingAnimationMovement@..@@UBE_NXZ. Declarations only.
+#endif
     virtual void PerformAction();
     virtual CCreatureActionBase* Clone() const;
     virtual unsigned long GetAnimExtraFlags() const;

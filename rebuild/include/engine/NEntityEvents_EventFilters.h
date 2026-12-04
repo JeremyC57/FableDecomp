@@ -4,6 +4,22 @@
 // Original Ego_r types acfe/ad38/ad79/af43; donor02c4bd00 constructors and argument types.
 namespace NEntityEvents {
 class CEventBase;class CEventHitBase;class CEventHitBy;class CEventHitBySpecialAbility;
+#ifdef FABLE_RETAIL_VILLAGER_INTERACTION_EVENT
+template<class F> class CConvFilterToCP {                    // Ego_r.pdb: F* Filter +0
+public:
+    CConvFilterToCP(const F& filter) : Filter(&filter) {}
+    bool operator()(const CCountedPointer<CEventBase>& event) const { return (*Filter)(event.Get()); }
+private:
+    const F* Filter;
+};
+class CIsEventOfType {
+public:
+    explicit CIsEventOfType(EEventType type) : Type(type) {}
+    bool operator()(const CEventBase* event) const { return event->GetType() == Type; }
+private:
+    EEventType Type;
+};
+#endif
 class CIsEventCreatedAfter {
 public:explicit CIsEventCreatedAfter(long frame):WorldFrame(frame){} bool operator()(const CEventBase*)const;
 private:long WorldFrame;

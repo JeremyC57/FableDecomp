@@ -10,7 +10,12 @@ class C3DBoundingBox;
 
 // Both donor type records contain the base, four scalar controls and these nested types.
 // Retail uses two 12-byte STLport trees and allocates 0x34 bytes in SetupEditorAnimation.
+// The 006FD040 and 00A2D710 destructor TUs omit their own vptr write before member teardown.
+#if defined(FABLE_RETAIL_STLP_NAMES_DTOR) && defined(_MSC_VER)
+class __declspec(novtable) CMeshBankStateBlock : public CBankStateBlock {
+#else
 class CMeshBankStateBlock : public CBankStateBlock {
+#endif
 public:
     struct CStateBlock {
         bool EnableLOD, PreserveMaterials, GenericAnimation, UnpackedPositions;
@@ -19,6 +24,13 @@ public:
     class CLODStateBlock {
     public:
         typedef std::map<CCharString, long> TBoneLODSet;
+#ifdef FABLE_RETAIL_CMESHBANKSTATEBLOCK_BONE_LODS
+        // Ego_r 00B63970, FableWin 0312F910.
+        void GetBoneLODs(std::set<CCharString>& bones, long lod);
+#endif
+#ifdef FABLE_RETAIL_STLP_NAMES_DTOR
+        ~CLODStateBlock();
+#endif
         TBoneLODSet BoneLODs;
         CCountedPointer<C3DBoundingBox> MinXYZRange;
     };

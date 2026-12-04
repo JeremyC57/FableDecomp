@@ -278,7 +278,11 @@ public:
     // function, where the plain inline body is called out of line once the function's inline budget is spent.
     FABLE_FORCEINLINE
 #endif
+#ifdef FABLE_RETAIL_C3DVECTOR_SCRIPT_MARKER_CTOR_SIZE
+    C3DVector(float x,float y,float z);
+#else
     C3DVector(float x,float y,float z):X(x),Y(y),Z(z){}
+#endif
 #endif
 #ifndef FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
 #ifdef FABLE_RETAIL_C3DVECTOR_ORIGINAL_COPY_FORMAL
@@ -813,7 +817,20 @@ public:
     // Chunk 739 (row 0x00B0CAD0): FableWin.pdb ?GetRandomUnitVector@C3DVector@@SI?AV1@PAK@Z (static __fastcall, out of line at 0x00A145C0,
     // landed) and ?Normalise@C3DVector@@QAEAAV1@XZ (the fast normalise: GFFastOneOverSqrt of GetSquaredMagnitude, expanded in retail).
     static C3DVector __fastcall GetRandomUnitVector(unsigned long* seed);  // 0x00A145C0
-#if defined(FABLE_RETAIL_C3DVECTOR_NORMALISE_LOCALS_YZX)
+#if defined(FABLE_RETAIL_C3DVECTOR_NORMALISE_ACCUMULATE_XYZ)
+    // CTCCoopSpirit::UpdateMovement at 00670820 keeps the individual products across both magnitude calculations.
+    FABLE_VECTOR_INLINE C3DVector& Normalise() {
+        float x=X, y=Y, z=Z;
+        float squared=x*x;
+        squared+=y*y;
+        squared+=z*z;
+        float one_on_magnitude=GFFastOneOverSqrt(squared);
+        X*=one_on_magnitude;
+        Y*=one_on_magnitude;
+        Z*=one_on_magnitude;
+        return *this;
+    }
+#elif defined(FABLE_RETAIL_C3DVECTOR_NORMALISE_LOCALS_YZX)
     // Retail opt-in (egod e03, row 0x008E5D40 CTCPhysicsStandard::Move): the components read into locals x, y, z, then the squared length
     // as a running sum Y, Z, X (the NORMALISE_LOCALS text in another order). There retail loads X, Y, Z (0x008E5E17..0x008E5E21) and
     // forms (Y*Y + Z*Z) + X*X. FableWin.pdb ?Normalise@C3DVector@@QAEAAV1@XZ is 48i/133b, this text 47i/130b (NORMALISE_LOCALS too).
@@ -943,6 +960,18 @@ public:
     void Rotate(float angleXY,float angleYZ);                            // 0x00A14260
 #endif
 };
+#if defined(FABLE_RETAIL_C3DVECTOR_SCRIPT_MARKER_CTOR_SIZE) && !defined(FABLE_RETAIL_C3DVECTOR_ORIGINAL_COMPONENT_CTOR)
+// dene_scripting_tools.obj contains GetBestThingFromMarkerList and RunCutsceneMacro.
+// Its component constructor uses the 25-byte size-optimized body emitted by the
+// original compiler for the registered RunCutsceneMacro caller at 0x00CBFB7D.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+inline C3DVector::C3DVector(float x,float y,float z):X(x),Y(y),Z(z){}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+#endif
 
 #ifdef FABLE_RETAIL_C3DVECTOR_PACKED
 #pragma pack(pop)

@@ -44,9 +44,17 @@ private:
 #ifdef FABLE_RETAIL_CPROGRESSDISPLAY_GETCHARWIDTHW_U16
     // Opt-in (w23 e15 audit, row 0x00498410): the wide char spelled unsigned short (retail VC7.1 wchar_t; Ego_r.pdb
     // ?GetCharWidthW@CProgressDisplay@@CII_W@Z, VC7.1 object ?..@@CIIG@Z), so the row definition matches under compilers with a native wchar_t.
+#ifdef FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+    static unsigned int __fastcall GetCharWidthW(FableWordWrapWideChar c);      // 0x00498410
+#else
     static unsigned int __fastcall GetCharWidthW(unsigned short c);      // 0x00498410
+#endif
+#else
+#ifdef FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+    static unsigned int __fastcall GetCharWidthW(FableWordWrapWideChar c);             // 0x00498410
 #else
     static unsigned int __fastcall GetCharWidthW(wchar_t c);             // 0x00498410
+#endif
 #endif
     static CCountedPointer<CFontBank> PFont;                             // 0x013B8998
     std::vector<CTexture> ProgressTextures;                              // +0x04

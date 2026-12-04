@@ -45,6 +45,10 @@ public:
                        const class CRightHandedSet& axes, float scale);
 #endif
     virtual ~CPhysicsMeshObject();
+#ifdef FABLE_RETAIL_CPHYSICSMESHOBJECT_NAVIGATION_LINE_LIST
+    // Ego_r 00B80A00 and FableWin 031D2D60. The retail functor calls 00A12C90.
+    bool HasNavigationLineListInfo() const;
+#endif
 #ifdef FABLE_RETAIL_CPHYSICSMESHOBJECT_NAVIGATIONLINELEVELS
     // NF394 opt-in (rows 0x00A127C0 / 0x006A4F10): Ego_r.pdb (0x00B80500, lib_physics_mesh_object_2.obj, 8 bytes) / FableWin.pdb
     // (0x031D2AC0) ?GetNumberOfNavigationLineLevels@CPhysicsMeshObject@@QBEJXZ (public, const, long), out of line at retail 0x00A127C0

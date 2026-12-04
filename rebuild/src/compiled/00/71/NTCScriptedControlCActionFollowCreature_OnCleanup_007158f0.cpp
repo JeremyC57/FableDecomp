@@ -8,7 +8,7 @@
 //          (+0x58, its name by value) and deleting destructor (slot 0), CThing::AddTC @ 0x004C9D60, ~CCharString @ 0x0099EAE0,
 //          CActionFollowCreature::SetAsSneaking @ 0x00713D50, the physics component's slot 84 (+0x150, pushable-by-hero
 //          flag as a long), CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface, 7 = CTCCreatureNavigation, the masked
-//          byte test `test cl,cl ; jns`), CTCCreatureNavigation::SetThingToIgnore @ 0x006CBE30.
+//          byte test `test cl,cl ; jns`), CTCCreatureNavigation::SetPThingToNotAvoid @ 0x006CBE30.
 // Shape: the landed CCreatureAction_UseObject::FinishAction (0x0069F2B0) body: position and orientation copied into named
 //          locals (C3DVector user copy ctor) and again into the inline-constructed params; the creature is a named local so
 //          it is fetched before the pushes; the name is a by-value temporary; `delete` through the virtual deleting
@@ -65,7 +65,7 @@ enum ETCInterfaceType { };                                   // CTCBase interfac
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CTCCreatureNavigation { public:                  // interface 7
-    void SetThingToIgnore(const CThing* thing); // 0x006CBE30
+    void SetPThingToNotAvoid(const CThing* thing); // 0x006CBE30
 };
 class CThing { public:
     unsigned char _pad0[0x20];
@@ -141,7 +141,7 @@ void CActionFollowCreature::OnCleanup()
         PTCScript->ParentThing->m_pPhysics->SetPushableByHero(PreviousPushableByHero);
     CTCCreatureNavigation* navigation;
     if (PTCScript->ParentThing->GetInterface(&navigation, 7))
-        navigation->SetThingToIgnore(0);
+        navigation->SetPThingToNotAvoid(0);
 }
 
 }

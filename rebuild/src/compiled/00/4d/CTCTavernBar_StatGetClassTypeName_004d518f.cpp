@@ -1,32 +1,11 @@
-// CTCTavernBar::StatGetClassTypeName() -- static: the class-type name "CTCTavernBar" as a CCharString
 // Leaf: ?StatGetClassTypeName@CTCTavernBar@@SI?AVCCharString@@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004D518F: push esi; push -1; push "CTCTavernBar"; mov esi, ecx; call
-//   CCharString::CCharString(const char*, long) 0x0099EBF0; mov eax, esi; pop esi; ret -- a static __fastcall
-//   returning CCharString by value (hidden result in ecx).
-// Identity (namepass 2026-10-26): literal 0x123c9d8 = "CTCTavernBar" = the class name; PDB name set ?StatGetClassTypeName@CTCTavernBar@@SI?AVCCharString@@XZ.
-// Callee: CCharString(const char*, long) 0x0099EBF0 = PDB ??0CCharString@@QAE@PBDJ@Z (was the invented
-//   FableCharStringResult_004d518f::build).
-// Literal (NF411, 2026-11-25): HEAD cast the retail address (const char*)0x0123C9D8 (no relocation, grade baked_string); it is now the
-//   string literal, spelled from retail's bytes at 0x0123C9D8 (.rdata, NUL-terminated, the class name).
-// Form (NF408, 2026-11-25; NF407's mechanical re-form): the static is defined in the class body, so it is a pick-any COMDAT, and a
-//   scaffolding helper takes its address so this object emits it (the nf86 / nf88 form, landing nf387 ruling; the nf406_b2 0x004D31C0
-//   form). The landed binder CTCBase::RegisterTCs 0x004EE23F defines the same static in the class body (TC_REGISTRATION_INTERFACE,
-//   pick-any), and retail's own definition is an in-class inline (RegisterTCs expands it at its first 41 registrations and calls the
-//   out-of-line copy after that). The previous out-of-line (NoDuplicates) definition clashed with the binder's pick-any copy at link
-//   (LNK4006, landing nf382 ruling).
-class CCharString
-{
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
-
-class CTCTavernBar
-{
-public:
-    static CCharString __fastcall StatGetClassTypeName() { return CCharString("CTCTavernBar", -1); }
-};
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCTAVERNBAR_INLINE_CLASS_NAME
+#include "fable_string.h"
+#include "engine/CTCTavernBar.h"
 
 namespace {
 // Fidelity: scaffolding, not retail: takes the address of the in-class StatGetClassTypeName so this object emits it out of line as a

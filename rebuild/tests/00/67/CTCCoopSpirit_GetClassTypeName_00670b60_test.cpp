@@ -1,40 +1,40 @@
-// Behaviour test for 0x00670B60 CTCCoopSpirit::GetClassTypeName (NF417 re-form): links the row object (the virtual and the static's pick-any copy come from it) and
-// asserts what reaches CCharString(const char*, long): retail's text "CTCCoopSpirit", length -1, one constructor call, built straight into
-// the caller's own hidden return slot, called through a const reference.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCCOOPSPIRIT_INTERFACE
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CTCCOOPSPIRIT_DEF
+#define FABLE_RETAIL_CCOOPSPIRITDEF_DEFINE_STAT_NAME
+#include "engine/CCoopSpiritDef.h"
+#undef FABLE_RETAIL_CTCCOOPSPIRIT_DEF
+#include "engine/CTCCoopSpirit.h"
 #include <stdio.h>
 #include <string.h>
 
-class CCharString
+union ComponentImage { double aligned; unsigned char bytes[sizeof(CTCCoopSpirit)]; };
+union DefinitionImage { double aligned; unsigned char bytes[sizeof(CCoopSpiritDef)]; };
+static const char* observedText;
+static long observedLength;
+static unsigned calls;
+CCharString::CCharString(const char* text, long length)
 {
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);       // 0x0099EBF0
-    ~CCharString();
-};
-
-static const char* g_seenText = 0;
-static long g_seenLength = 0;
-static int g_ctorCount = 0;
-CCharString::CCharString(const char* text, long length) { PStringData = this; g_seenText = text; g_seenLength = length; ++g_ctorCount; }
+    PStringData=0;
+    observedText=text;
+    observedLength=length;
+    ++calls;
+}
 CCharString::~CCharString() {}
 
-class CTCCoopSpirit
+int main()
 {
-public:
-    virtual CCharString GetClassTypeName() const;           // definition linked from the row object
-};
-
-int main(void)
-{
-    {
-        CTCCoopSpirit tc;
-        const CTCCoopSpirit& ref = tc;
-        CCharString r = ref.GetClassTypeName();
-        if (g_ctorCount != 1 || r.PStringData != (void*)&r || g_seenLength != -1 || g_seenText == 0 || strcmp(g_seenText, "CTCCoopSpirit") != 0) {
-            printf("00670b60_TEST FAIL ctors=%d len=%ld text=%s\n", g_ctorCount, g_seenLength, g_seenText ? g_seenText : "(null)");
-            return 1;
-        }
-    }
-    printf("00670b60_TEST PASS\n");
+    ComponentImage image;
+    CCharString name=reinterpret_cast<const CTCCoopSpirit*>(&image)->CTCCoopSpirit::GetClassTypeName();
+    if(calls!=1 || !observedText || strcmp(observedText,"CTCCoopSpirit") || observedLength!=-1)return 1;
+    puts("00670b60_TEST PASS");
     return 0;
 }

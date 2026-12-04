@@ -1,3 +1,7 @@
-// Empty member hook. __fastcall this=ecx.
-class CTCBase { public: void GlobalUpdate(int a0); };
-void CTCBase::GlobalUpdate(int a0) {}
+// Leaf: ?GlobalUpdate@CTCBase@@UAEX_N@Z
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+
+void CTCBase::GlobalUpdate(bool)
+{
+}

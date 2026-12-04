@@ -1,166 +1,95 @@
-// Behaviour test for 00853320: src/00853320.cpp copied verbatim (shared headers expanded inline), callees stubbed below so calls
-// and arguments are observable. NCameraModes::CScriptModuleBase::GetViewPosInFocalPlane(const C3DVector& pos, const C3DVector& dir)
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// NCameraModes::CScriptModuleBase::GetViewPosInFocalPlane(const C3DVector& pos, const C3DVector& dir) -- pos + dir, or, with a live origin thing, the point where the ray from pos along dir meets the camera plane (through CoordOrigin, normal Forward x Up) when it lies beyond pos + dir
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00853320, `ret 0Ch` (hidden result pointer, pos, dir).
-// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (twice, the inline IS_THING_ALIVE), C3DVector::Normalise 0x00A14440.
-// Layout: CScriptModuleBase PCamPoint +0x04, PThingOrigin +0x0c, CoordOrigin +0x14, CoordAxis +0x20 (CRightHandedSet: Up +0,
-//   Forward +0xc, Ego_r.pdb); the camera module class is modelled locally (no shared header).
-// Shape: the origin and the two axes are copied into locals in the order origin, forward, up (VC7.1 then keeps Forward
-//   and Up.Z on the x87 stack and homes only Up.X/Up.Y and the origin in frame words, frame 0x30; a whole CRightHandedSet
-//   copy or member references give other spills); the vector operators are __forceinline (left to the compiler they are
-//   emitted out of line here).
-// Leaf: GetViewPosInFocalPlane
-#include <math.h>
-#pragma intrinsic(fabs)
-extern const float g_epsilon_0129ba3c;               // 0x0129BA3C (1e-4f)
+#define FABLE_RETAIL_C3DVECTOR_NONZERO_SQUARED_XYZ
+#define FABLE_RETAIL_SCRIPT_MODULE_SPLINE_UPDATE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULESPLINE
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_SETPOSITION_INLINE
+#define FABLE_RETAIL_PROJECTILE_SETFOV_PASS28
+#include "engine/CThing.h"
+#include "engine/NCameraModes_CScriptModuleBase.h"
+#include "engine/NCameraModes_CBase.h"
+#include "engine/CTCCameraPointScriptedSpline.h"
+#include "engine/ThingAlive.h"
 
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() { }
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
-    C3DVector(const C3DVector& v) : X(v.X), Y(v.Y), Z(v.Z) { }
-    FABLE_FORCEINLINE C3DVector operator+(const C3DVector& o) const { return C3DVector(X + o.X, Y + o.Y, Z + o.Z); }
-    FABLE_FORCEINLINE C3DVector operator-(const C3DVector& o) const { return C3DVector(X - o.X, Y - o.Y, Z - o.Z); }
-    FABLE_FORCEINLINE C3DVector operator*(float s) const { return C3DVector(X * s, Y * s, Z * s); }
-    float GetLengthSquared() const { return X * X + Y * Y + Z * Z; }
-    void Normalise();                                // 0x00A14440
-};
-inline C3DVector CrossProduct(const C3DVector& a, const C3DVector& b)
-{
-    return C3DVector(a.Y * b.Z - a.Z * b.Y, a.Z * b.X - a.X * b.Z, a.X * b.Y - a.Y * b.X);
-}
-inline float DotProduct(const C3DVector& a, const C3DVector& b) { return a.X * b.X + a.Y * b.Y + a.Z * b.Z; }
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-class CRightHandedSet { public:
-    C3DVector Up;                                    // +0x00
-    C3DVector Forward;                               // +0x0c
-};
-
-class CBaseObject;
-class CThing { public:
-    unsigned char _pad00[0x91];
-    unsigned char m_dead : 1;                        // +0x91 bit 0
-    unsigned char m_91_1 : 7;
-};
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    void* m_pItem;
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-};
-struct CIntelligentPointer_CThing : CBaseIntelligentPointer {
-    virtual void v00();
-};
-#define IS_THING_ALIVE(p) ((p).GetPItem() && !((const CThing*)(p).GetPItem())->m_dead)
-
-namespace NCameraModes {
-
-class CScriptModuleBase { public:                           // vtable 0x01255F74
-    virtual void v00();
-    CIntelligentPointer_CThing PCamPoint;            // +0x04
-    CIntelligentPointer_CThing PThingOrigin;         // +0x0c
-    C3DVector                  CoordOrigin;          // +0x14
-    CRightHandedSet            CoordAxis;            // +0x20
-    C3DVector GetViewPosInFocalPlane(const C3DVector& pos, const C3DVector& dir);
-};
-
-C3DVector CScriptModuleBase::GetViewPosInFocalPlane(const C3DVector& pos, const C3DVector& dir)
-{
-    C3DVector result = pos + dir;
-    if (IS_THING_ALIVE(PThingOrigin)) {
-        C3DVector origin = CoordOrigin;
-        C3DVector forward = CoordAxis.Forward;
-        C3DVector up = CoordAxis.Up;
-        C3DVector normal = CrossProduct(forward, up);
-        if (normal.GetLengthSquared() > g_epsilon_0129ba3c * g_epsilon_0129ba3c) {
-            normal.Normalise();
-            float denominator = DotProduct(normal, dir);
-            if (fabs(denominator) > g_epsilon_0129ba3c) {
-                float t = DotProduct(origin - pos, normal) / denominator;
-                if (t > 1.0f - g_epsilon_0129ba3c)
-                    result = pos + dir * t;
-            }
-        }
+static unsigned long module_data[sizeof(NCameraModes::CScriptModuleSpline)/4+1], owner_data[sizeof(NCameraModes::CBase)/4+1];
+static unsigned long point_data[(sizeof(CThing)+3)/4], spline_data[(sizeof(CTCCameraPointScriptedSpline)+3)/4];
+static unsigned long item[2];
+static unsigned calls, point_reads, origin_reads, origin_mode;
+static unsigned long origin_data[(sizeof(CThing)+3)/4];
+static bool absent, finish_now, zero;
+static unsigned seed;
+static void require(bool ok) { if (!ok) abort(); }
+template<class T> static void set(void* base,unsigned offset,T value) { memcpy(static_cast<char*>(base)+offset,&value,sizeof(value)); }
+template<class T> static T get(void* base,unsigned offset) { T value;memcpy(&value,static_cast<char*>(base)+offset,sizeof(value));return value; }
+extern const float DELTA_NOTIONAL_ZERO = 0.0001f;
+CBaseObject* CBaseIntelligentPointer::GetPItem() const {
+    const char* me=static_cast<const char*>(static_cast<const void*>(this));
+    if (me==reinterpret_cast<const char*>(module_data)+4) {
+        ++point_reads;
+        return absent?0:reinterpret_cast<CBaseObject*>(point_data);
     }
-    return result;
+    require(me==reinterpret_cast<const char*>(module_data)+12); ++origin_reads;
+    return origin_mode==0?0:reinterpret_cast<CBaseObject*>(origin_data);
 }
-
+float CTCCameraPointScriptedSpline::UpdateCameraParams(float index,C3DVector& pos,C3DVector& dir,float& fov,float& roll,bool& done,const C3DVector* origin,const CRightHandedSet* axes) {
+    require(this==reinterpret_cast<CTCCameraPointScriptedSpline*>(spline_data) && index==seed+0.5f);
+    require(static_cast<const void*>(origin)==reinterpret_cast<const char*>(module_data)+0x14);
+    require(static_cast<const void*>(axes)==reinterpret_cast<const char*>(module_data)+0x20); ++calls;
+    pos=C3DVector(float(seed),-4.0f,2.0f);dir=C3DVector(zero?0.0f:3.0f,zero?0.0f:4.0f,0.0f);
+    done=finish_now;fov=seed+3.0f;roll=seed-4.0f;return index+1.0f;
 }
-
-// ---- stubs and driver ----
-#include <math.h>
-extern const float g_epsilon_0129ba3c = 0.0001f;
-static int g_normCalls = 0;
-void C3DVector::Normalise() { ++g_normCalls; float l = sqrtf(X * X + Y * Y + Z * Z); X /= l; Y /= l; Z /= l; }
-void CBaseIntelligentPointer::v00() {}
-void CIntelligentPointer_CThing::v00() {}
-void NCameraModes::CScriptModuleBase::v00() {}
-static int g_pitemCalls = 0;
-CBaseObject* CBaseIntelligentPointer::GetPItem() const { ++g_pitemCalls; return (CBaseObject*)m_pItem; }
-static bool Near(float a, float b) { float d = a - b; if (d < 0) d = -d; return d < 1e-4f; }
-static bool NearV(const C3DVector& v, float x, float y, float z) { return Near(v.X, x) && Near(v.Y, y) && Near(v.Z, z); }
-static void SetAxes(NCameraModes::CScriptModuleBase& m, float ux, float uy, float uz, float fx, float fy, float fz)
+// Fixture support for the normalization dependency used by both leaves.
+C3DVector& C3DVector::AccurateNormalise()
 {
-    m.CoordAxis.Up.X = ux; m.CoordAxis.Up.Y = uy; m.CoordAxis.Up.Z = uz;
-    m.CoordAxis.Forward.X = fx; m.CoordAxis.Forward.Y = fy; m.CoordAxis.Forward.Z = fz;
+    const float magnitude = sqrt(X * X + Y * Y + Z * Z);
+    X /= magnitude;
+    Y /= magnitude;
+    Z /= magnitude;
+    return *this;
 }
-int main()
-{
-    static unsigned char thingBytes[0x100];
-    CThing* thing = (CThing*)thingBytes;
-    NCameraModes::CScriptModuleBase m;
-    m.PCamPoint.m_pItem = 0;
-    m.PThingOrigin.m_pItem = 0;
-    m.CoordOrigin = C3DVector(0.0f, 0.0f, 10.0f);
-    SetAxes(m, 0.0f, 1.0f, 0.0f, 1.0f, 0.0f, 0.0f);       // normal = Forward x Up = +Z, plane z = 10
-    C3DVector pos(1.0f, 2.0f, 0.0f), dir(0.0f, 0.0f, 2.0f);
-
-    // 1: no origin thing -> pos + dir, nothing else evaluated
-    g_pitemCalls = g_normCalls = 0;
-    C3DVector r = m.GetViewPosInFocalPlane(pos, dir);
-    CHECK(NearV(r, 1.0f, 2.0f, 2.0f) && g_pitemCalls == 1 && g_normCalls == 0);
-
-    // 2: dead origin thing -> pos + dir
-    m.PThingOrigin.m_pItem = thing; thing->m_dead = 1;
-    g_pitemCalls = g_normCalls = 0;
-    r = m.GetViewPosInFocalPlane(pos, dir);
-    CHECK(NearV(r, 1.0f, 2.0f, 2.0f) && g_pitemCalls == 2 && g_normCalls == 0);
-
-    // 3: live origin, plane beyond pos + dir -> the ray meets z = 10 at t = 5
-    thing->m_dead = 0;
-    g_pitemCalls = g_normCalls = 0;
-    r = m.GetViewPosInFocalPlane(pos, dir);
-    CHECK(NearV(r, 1.0f, 2.0f, 10.0f) && g_normCalls == 1);
-
-    // 4: plane closer than pos + dir (t = 0.5 <= 1 - eps) -> pos + dir
-    m.CoordOrigin = C3DVector(0.0f, 0.0f, 1.0f);
-    r = m.GetViewPosInFocalPlane(pos, dir);
-    CHECK(NearV(r, 1.0f, 2.0f, 2.0f));
-
-    // 5: ray parallel to the plane (denominator 0) -> pos + dir
-    C3DVector side(3.0f, 0.0f, 0.0f);
-    m.CoordOrigin = C3DVector(0.0f, 0.0f, 10.0f);
-    r = m.GetViewPosInFocalPlane(pos, side);
-    CHECK(NearV(r, 4.0f, 2.0f, 0.0f));
-
-    // 6: degenerate axes (parallel, zero normal) -> pos + dir, no normalise
-    SetAxes(m, 1.0f, 0.0f, 0.0f, 2.0f, 0.0f, 0.0f);
-    g_normCalls = 0;
-    r = m.GetViewPosInFocalPlane(pos, dir);
-    CHECK(NearV(r, 1.0f, 2.0f, 2.0f) && g_normCalls == 0);
-
-    // 7: tilted plane: Up = +Y, Forward = (1,0,1)/sqrt2 -> normal along (1,0,-1); origin (5,0,0); ray from (0,0,0) along (1,0,0)
-    //    plane x - z = 5 -> t = 5
-    SetAxes(m, 0.0f, 1.0f, 0.0f, 0.70710678f, 0.0f, 0.70710678f);
-    m.CoordOrigin = C3DVector(5.0f, 0.0f, 0.0f);
-    r = m.GetViewPosInFocalPlane(C3DVector(0.0f, 0.0f, 0.0f), C3DVector(1.0f, 0.0f, 0.0f));
-    CHECK(NearV(r, 5.0f, 0.0f, 0.0f));
-
-    if (fails == 0) printf("00853320_TEST PASS\n");
-    return fails;
+int main() {
+    unsigned total=0;
+    for(seed=1;seed<=16;++seed) for(unsigned state=0;state<5;++state)
+        for(unsigned flags=0;flags<8;++flags) for(origin_mode=0;origin_mode<6;++origin_mode) {
+        memset(module_data,0,sizeof(module_data));memset(point_data,0,sizeof(point_data));memset(spline_data,0,sizeof(spline_data));memset(owner_data,0,sizeof(owner_data));
+        calls=point_reads=origin_reads=0;absent=state==0;finish_now=(flags&1)!=0;zero=(flags&2)!=0;const bool self=(flags&4)!=0;
+        set(module_data,0x38,owner_data);set(module_data,0x4c,seed+0.5f);set(module_data,0x59,state==3);
+        set(point_data,0x91,static_cast<unsigned char>(state==1));set(point_data,0x24,static_cast<unsigned long>(state>=3?0x80000000UL:0));
+        set(origin_data,0x91,static_cast<unsigned char>(origin_mode==1));
+        // Forward x Up supplies an x-axis plane normal for modes 3 through 5.
+        set(module_data,0x20+8,1.0f);
+        set(module_data,0x2c+4,origin_mode>=3?1.0f:0.0f);
+        set(module_data,0x14,float(seed)+(origin_mode==4?6.0f:origin_mode==5?-6.0f:0.0f));
+        item[0]=TCI_CAMERA_POINT;item[1]=reinterpret_cast<unsigned long>(spline_data);
+        set(point_data,0x44,item);set(point_data,0x48,item+2);set(point_data,0x4c,item+2);set(spline_data,0x14,self);
+        reinterpret_cast<NCameraModes::CScriptModuleSpline*>(module_data)->NCameraModes::CScriptModuleSpline::Update();
+        const bool active=state==4;
+        require(calls==(active?1u:0u)); require(origin_reads==(active?(origin_mode==0?1u:2u):0u));
+        require(point_reads==(state<2?1u:2u));require(get<bool>(module_data,0x58)==(state<3 || (active&&finish_now&&self)));
+        require(get<bool>(module_data,0x59)==(state<4 || finish_now));
+        require(get<float>(module_data,0x4c)==seed+(active?1.5f:0.5f));
+        if(active) {
+            require(get<float>(module_data,0x50)==seed+3.0f && get<float>(module_data,0x54)==seed-4.0f);
+            require(get<float>(owner_data,0x54)==float(seed) && get<float>(owner_data,0x58)==-4 && get<float>(owner_data,0x5c)==2);
+            float step=(origin_mode==4 && !zero)?10.0f:1.0f;
+            float px=float(seed)+(zero?0.0f:0.6f*step),py=-4.0f+(zero?0.0f:0.8f*step);
+            require(fabs(get<float>(owner_data,0x10)-px)<0.0001f && fabs(get<float>(owner_data,0x14)-py)<0.0001f && get<float>(owner_data,0x18)==2.0f);
+            require(get<float>(owner_data,0x84)==seed+3.0f && get<float>(owner_data,0x88)==seed-4.0f);
+        } else require(!get<float>(owner_data,0x84));
+        ++total;
+    }
+    printf("00854180_TEST PASS 00853320_TEST PASS %u spline/focal-plane/zero-direction/virtual-origin cases\n",total);return 0;
 }

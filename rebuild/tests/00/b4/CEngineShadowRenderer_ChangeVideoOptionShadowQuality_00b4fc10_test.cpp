@@ -1,36 +1,22 @@
+#pragma comment(linker,"/alternatename:?InitialiseTextures@CEngineShadowRenderer@@AAE_NXZ=@initialise_textures@4")
+#pragma comment(linker,"/alternatename:?UninitialiseTextures@CEngineShadowRenderer@@AAEXXZ=@release_textures@4")
+#pragma comment(linker,"/alternatename:@test_method@16=?ChangeVideoOptionShadowQuality@CEngineShadowRenderer@@QAE_NJM@Z")
+#include <stdlib.h>
+extern "C" void unused_dependency(){abort();}
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
-// Behaviour test for 0x00B4FC10 CEngineShadowRenderer::ChangeVideoOptionShadowQuality (links the row object).
-// NF152 (2026-11-20, q5011): rewritten on the shared header the row now uses (engine/CEngineShadowRenderer.h retail branch + the NF152
-//   opt-ins); the PassPattern is kept. OnReleaseDefaultPoolResources / InitialiseTextures are recording stand-ins; the renderer is zeroed
-//   storage and the two option words are read back at their retail offsets (+0x338 long, +0x33C float).
-#define FABLE_RETAIL_CENGINESHADOWRENDERER
-#define FABLE_RETAIL_CENGINESHADOWRENDERER_MEMBERS
-#define FABLE_RETAIL_CENGINESHADOWRENDERER_INITIALISETEXTURES
-#define FABLE_RETAIL_CENGINESHADOWRENDERER_ONRELEASEDEFAULTPOOLRESOURCES
-#define FABLE_RETAIL_CENGINESHADOWRENDERER_CHANGEVIDEOOPTIONSHADOWQUALITY
-#include "engine/CEngineShadowRenderer.h"
-
-static char g_seq[32] = "";
-static bool g_init_result = true;
-void CEngineShadowRenderer::OnReleaseDefaultPoolResources() { strcat(g_seq, "R"); }
-bool CEngineShadowRenderer::InitialiseTextures() { strcat(g_seq, "I"); return g_init_result; }
-
-static double g_renderer[(sizeof(CEngineShadowRenderer) + 7) / 8];
-
-int main()
-{
-    memset(g_renderer, 0, sizeof g_renderer);
-    unsigned char* raw = (unsigned char*)g_renderer;
-    CEngineShadowRenderer& renderer = *(CEngineShadowRenderer*)raw;
-    bool r1 = renderer.ChangeVideoOptionShadowQuality(512, 0.75f);
-    long size; float scale; memcpy(&size, raw + 0x338, 4); memcpy(&scale, raw + 0x33c, 4);
-    g_init_result = false;
-    bool r2 = renderer.ChangeVideoOptionShadowQuality(256, 1.5f);
-    long size2; float scale2; memcpy(&size2, raw + 0x338, 4); memcpy(&scale2, raw + 0x33c, 4);
-    if (strcmp(g_seq, "RIRI") || !r1 || r2 || size != 512 || scale != 0.75f || size2 != 256 || scale2 != 1.5f) {
-        printf("00b4fc10_TEST FAIL\n"); return 1;
+static unsigned storage[0x340/4],size_value,scale_bits,step;static bool result;
+extern "C" void __fastcall release_textures(void* self){
+    if(self!=storage || step++ || storage[0x338/4]!=size_value || storage[0x33c/4]!=scale_bits)exit(1);
+}
+extern "C" bool __fastcall initialise_textures(void* self){if(self!=storage || step++!=1)exit(1);return result;}
+extern "C" bool __fastcall test_method(void*,void*,long,float);
+int main(){
+    const unsigned sizes[]={0,1,512,1024,0xffffffff};const float scales[]={-1.0f,0.0f,0.125f,1.0f,2.5f};
+    for(unsigned i=0;i<5;++i)for(unsigned j=0;j<5;++j)for(unsigned r=0;r<2;++r){
+        step=0;result=r!=0;size_value=sizes[i];memcpy(&scale_bits,&scales[j],4);
+        if(test_method(storage,0,(long)sizes[i],scales[j])!=result || step!=2)return 1;
     }
-    printf("00b4fc10_TEST PASS\n");
-    return 0;
+    puts("00b4fc10_TEST PASS");return 0;
 }

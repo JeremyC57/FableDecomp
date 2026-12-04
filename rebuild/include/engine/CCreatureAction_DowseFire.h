@@ -17,13 +17,31 @@
 #include "engine/CCreatureActionBase.h"
 class CCreatureActionBase;
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+#include "engine/CCreatureActionBase.h"
+#include "engine/CIntelligentPointer.h"
+class CThingAICreature;
+class CThingBuilding;
+#endif
 class CCreatureAction_DowseFire : public CCreatureActionBase {
 public:
+#ifdef FABLE_TEST_CREATURE_ACTION_LIFETIME
+    CCreatureAction_DowseFire();
+    friend struct CreatureActionLifetimeFixture;
+#endif
+#ifdef FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+    CCreatureAction_DowseFire(const CCreatureAction_DowseFire& other);
+#endif
     virtual void PerformAction();                                         // slot 3 0x00842260 ?PerformAction@CCreatureAction_DowseFire@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0084C510 ?Clone@CCreatureAction_DowseFire@@UBEPAVCCreatureActionBase@@XZ
 public:
+#ifdef FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+    CIntelligentPointer<CThingAICreature> PAICreature;
+    CIntelligentPointer<CThingBuilding> PBuilding;
+#else
     unsigned char PAICreature[0x8];                          // +0xa8 CIntelligentPointer<CThingAICreature>
     unsigned char PBuilding[0x8];                            // +0xb0 CIntelligentPointer<CThingBuilding>
+#endif
     unsigned long FireNumber;                                // +0xb8
 };
 #pragma pack(pop)

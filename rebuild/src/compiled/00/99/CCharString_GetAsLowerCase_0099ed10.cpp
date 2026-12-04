@@ -88,7 +88,7 @@ public:
 };
 
 #pragma auto_inline(off)
-void CCharString::UnassignString()
+inline void CCharString::UnassignString()
 {
     CCharStringData* p = PStringData;
     if (p != 0) {

@@ -3,7 +3,7 @@
 //   and fights (TCs 0x46 / 0x30, and for a flourish is in melee and the second combat test holds), its primary-slot
 //   weapon class (0 without a live weapon) is one of the valid classes, and every attacker has the flourish animation
 // Leaf: IsAbilityValid
-// Retail: Fable.exe @ 0x008E7040, 592 bytes, `ret 4`, no frame pointer.
+// Retail: Fable.exe @ 0x008E7040, 588 bytes plus 4 padding bytes, `ret 4`, no frame pointer.
 // Callees: CVectorMap LowerBound const 0x004365B0, the hero TC's combo multiplier 0x006D6570, CHeroAbilityStatPackage
 //   IsMetBy 0x00851B50, CTCCombat 0x00733190 / 0x00733180, CTCCarrying::GetThingInPrimarySlot 0x006A1440,
 //   IS_THING_ALIVE<CThing*> 0x0040DCE0, CTCWeapon::GetWeaponClass 0x005DA7F0, std::find<long*> 0x008E6FB0,
@@ -21,33 +21,26 @@
 #pragma optimize("t", on)
 #pragma optimize("y", on)
 void StandInSink(void* p, unsigned long n);
+#include "engine/ETCInterfaceType.h"
 class CTCBase;
-struct CTCEntry { long Type; CTCBase* TC; };
-struct CTCMap {
-    CTCEntry* _M_start;
-    CTCEntry* _M_finish;
-    CTCEntry* _M_end_of_storage;
-    CTCEntry* LowerBound(const unsigned long& type) const;   // 0x004365B0
-};
-struct CTCBitset {
-    unsigned long _M_w[9];
-    FABLE_FORCEINLINE bool test(long bit) const { return (_M_w[bit >> 5] & (1UL << (bit & 31))) != 0; }
-};
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> > CThingComponentMap;
 class CThing { public:
     unsigned char _pad00[0x20];
-    CTCBitset     UsingComponents;                       // +0x20
-    CTCMap        Components;                            // +0x44
-    unsigned char _pad50[0x6c - 0x50];
+    std::bitset<274> UsingComponents;                       // +0x20
+    CThingComponentMap Components;                            // +0x44
+    unsigned char _pad54[0x6c - 0x54];
     unsigned long Flags6c;                               // +0x6c
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long type) const
     {
-        if (UsingComponents.test(type)) {
-            unsigned long key = type;
-            const CTCMap* map = &Components;
-            CTCEntry* it = map->LowerBound(key);
-            if (it == map->_M_finish || type < it->Type)
-                it = map->_M_finish;
-            *out = (T*)it->TC;
+        // The original retained helpers index the component words with a signed shift.
+        if ((UsingComponents._M_w[type >> 5] & std::bitset<274>::_S_maskbit(type)) != 0) {
+            ETCInterfaceType key=(ETCInterfaceType)type;
+            const CThingComponentMap* map = &Components;
+            CThingComponentMap::const_iterator it = map->LowerBound(key);
+            if (it == map->end() || type < it->first)
+                it = map->end();
+            *out = (T*)it->second;
             return true;
         }
         return false;
@@ -56,26 +49,12 @@ class CThing { public:
 bool IsThingAliveImpl(const CThing* thing);
 #pragma auto_inline(off)
 // Same-TU read-only stand-ins for out-of-line retail callees that receive a local's address (IS_THING_ALIVE<CThing*>
-// 0x0040DCE0, CVectorMap LowerBound const 0x004365B0, std::find<long*> 0x008E6FB0): the address does not escape, so
+// 0x0040DCE0 and std::find<long*> 0x008E6FB0): the address does not escape, so
 // VC7.1 can reuse the dead argument slot as retail does.
 template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // 0x0040DCE0 = IS_THING_ALIVE<CThing*> (FableWin ??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z; agentNF16)
 template <> bool __fastcall IS_THING_ALIVE<CThing*>(CThing* const& thing)
 {
     return thing != 0 && IsThingAliveImpl(thing);
-}
-CTCEntry* CTCMap::LowerBound(const unsigned long& type) const
-{
-    CTCEntry* it = _M_start;
-    long count = _M_finish - _M_start;
-    while (count > 0) {
-        long half = count / 2;
-        if ((unsigned long)it[half].Type < type) {
-            it += half + 1;
-            count -= half + 1;
-        } else
-            count = half;
-    }
-    return it;
 }
 #pragma auto_inline(on)
 // Binding swap (owner, 2026-11-19; hand1 advisor fable3): the shared fable_string.h / engine/CDefString.h (default header: inline

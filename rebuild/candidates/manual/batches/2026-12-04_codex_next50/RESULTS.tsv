@@ -1,0 +1,1530 @@
+address	name	length	kind	grade_nonstrict	grade_strict
+00401630	CDiskFileWin32::~CDiskFileWin32	30	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004075c0	CUserProfileManager::RenderUIBackground	1194	existing	RELOCATION_MATCH PASS	- -
+00408a70	CUserProfileManager::SetAllTutorialsAsGiven	538	existing	RELOCATION_MATCH PASS	- -
+0040b790	CUserProfileManager::GiveTutorialForCategory	918	existing	RELOCATION_MATCH PASS	- -
+0040f6b0	std::vector<char>::_M_insert_overflow	218	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004110d0	std::vector<char>::_M_fill_insert	289	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004122d0	std::vector<char>::resize	85	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00412880	std::vector<char>::resize	25	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00414e00	std::_Destroy<CCharString*>	33	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00415c30	CDiskFileWin32::CDiskFileWin32	30	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00415d70	CDefString::GetString	25	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00415d90	CDefString::ToWideString	50	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00415dd0	CDefString::operator CCharString	25	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0041afa0	NUISystem::CSprite::Draw	1455	existing	RELOCATION_MATCH PASS	- -
+0041c9c0	CSurface::`scalar deleting destructor'	36	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0041e6d3	NUISystem::CManager::Action	35651	existing	RELOCATION_MATCH PASS	- -
+00432ee9	std::vector<CCharString>::operator=	263	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00432ff0	std::vector<CCharString>::_M_allocate_and_copy	71	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00433040	std::vector<CCharString>::_M_clear	49	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0043336a	std::vector<CCharString>::erase	73	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00434a10	CDisplayEngine::PreChangeResolution	8	existing	MATCH PASS	- -
+00434a20	CDisplayEngine::PostChangeResolution	8	existing	MATCH PASS	- -
+00435000	CDisplayEngine::RenderHeroFuckShit	98	existing	RELOCATION_MATCH PASS	- -
+00435190	CDisplayEngine::InitEngine	774	existing	RELOCATION_MATCH PASS	- -
+00435530	CDisplayEngine::DoRender	2617	existing	RELOCATION_MATCH PASS	- -
+00436ac0	std::vector<CThing *,std::allocator<CThing *>>::_M_insert_overflow	216	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004375e0	CPlayerGui::GetAbilityButtonScale	9	existing	MATCH PASS	- -
+00439070	CPlayerGui::DrawPreparePrimitivesForEngine	2613	existing	RELOCATION_MATCH PASS	- -
+00439bb0	CPlayerGui::UpdateMoney	592	existing	RELOCATION_MATCH PASS	- -
+004496b0	CAIStateGroup_IdleAtHome::InitCreaturePosition	36	existing	RELOCATION_MATCH PASS	- -
+00449980	CPlayerManager::GetMainPlayerJoystickDeviceNumber	16	existing	RELOCATION_MATCH PASS	- -
+00449a30	CPlayerManager::FreezePlayerControls	20	existing	RELOCATION_MATCH PASS	- -
+00449a50	CPlayerManager::UnfreezePlayerControls	20	existing	RELOCATION_MATCH PASS	- -
+0044b120	std::__uninitialized_copy<CCharString*, CCharString*>	46	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0044c343	CCoopSpiritDef::CCoopSpiritDef	33	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0044c364	CCoopSpiritDef::GetSizeofClass	4	existing	MATCH PASS	MATCH PASS
+0044c72b	CGameDefinitionManager::InitAndCompile	8995	existing	RELOCATION_MATCH PASS	- -
+0044f947	CCoopSpiritDef::`scalar deleting destructor'	34	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0045266f	CCoopSpiritDef::Transfer	68	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00453be3	CCoopSpiritDef::Copy	5	existing	MATCH PASS	MATCH PASS
+00453be8	CCoopSpiritDef::operator=	51	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00454dc5	CThingHolySiteDef::GetSizeofClass	6	existing	MATCH PASS	- -
+0045cc04	CAppearanceModifierDef::operator=	117	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00461ac8	CHitLocationDef::Copy	5	existing	MATCH PASS	- -
+004675f6	GFSerialiseVectorBinaryIn<bool>	144	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004676bb	std::vector<bool>::erase	52	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0047a9f0	CHeroLogBook::AddEntry	1105	existing	RELOCATION_MATCH PASS	- -
+0047db73	SavedConfirmed	69	existing	RELOCATION_MATCH PASS	- -
+0047e9ae	CTCInGameMenu::GlobalUpdate	860	existing	RELOCATION_MATCH PASS	- -
+0047fe83	CTCInGameMenu::GetFileNameList	1627	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+004804de	CTCInGameMenu::OpenInGameMenuPC	11203	existing	RELOCATION_MATCH PASS	- -
+004830a1	CTCInGameMenu::OpenInGameMenu	7896	existing	RELOCATION_MATCH PASS	- -
+00486c20	CInputProcessPhotojournalCapture::HasFrameUpdate	3	existing	MATCH PASS	- -
+00487120	CPlayer::UnfreezeControls	22	existing	RELOCATION_MATCH PASS	- -
+00487140	CPlayer::FreezeControls	10	existing	RELOCATION_MATCH PASS	- -
+00487150	CPlayer::SpecialAbilityUnfreezeControls	22	existing	RELOCATION_MATCH PASS	- -
+00487170	CPlayer::SpecialAbilityFreezeControls	10	existing	RELOCATION_MATCH PASS	- -
+004874d0	CPlayer::IsFirstPersonTargeting	20	existing	RELOCATION_MATCH PASS	- -
+00487510	CPlayer::GetJoystickDeviceNumber	7	existing	MATCH PASS	- -
+00487520	CPlayer::IsMainPlayer	19	existing	RELOCATION_MATCH PASS	- -
+00487570	CPlayer::DrawFreeCamDebug	1305	existing	RELOCATION_MATCH PASS	- -
+00487b70	CPlayer::GetPPlayerCharacterThing	8	existing	RELOCATION_MATCH PASS	- -
+00487dc0	CPlayer::GetPControlledCreature	8	existing	RELOCATION_MATCH PASS	- -
+00487dd0	CPlayer::PeekPControlledCreature	8	existing	RELOCATION_MATCH PASS	- -
+00487de0	CPlayer::SetUpControlsBasedOnAggressiveMode	174	existing	RELOCATION_MATCH PASS	- -
+00487e90	CPlayer::ToggleAggressiveMode	32	existing	RELOCATION_MATCH PASS	- -
+00487eb0	CPlayer::SetAggressiveMode	64	existing	RELOCATION_MATCH PASS	- -
+004884d0	CPlayer::UpdateFreeCamera	331	existing	RELOCATION_MATCH PASS	- -
+00488620	CPlayer::GetPNearestTCVillage	196	existing	RELOCATION_MATCH PASS	- -
+004886f0	CPlayer::GetPNearestTCVillage	196	existing	RELOCATION_MATCH PASS	- -
+004887c0	CPlayer::SetupInitialPlayerMode	251	existing	RELOCATION_MATCH PASS	- -
+004888c0	CPlayer::SwitchPlayerCharactersWith	443	existing	RELOCATION_MATCH PASS	- -
+00488a80	CPlayer::InitialiseIfUninitialised	45	existing	RELOCATION_MATCH PASS	- -
+00488ab0	CPlayer::Update	111	existing	RELOCATION_MATCH PASS	- -
+00488d10	CPlayer::InitInterfaces	4142	existing	RELOCATION_MATCH PASS	- -
+00489d40	CPlayer::CreateCharacter	815	existing	RELOCATION_MATCH PASS	- -
+0048dc8b	CSubtitleRenderer::WordWrapText	265	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+0048e012	CSubtitleRenderer::GetCharWidthW	80	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+0048e78e	CSubtitleRenderer::DrawButtonGraphics	2662	existing	RELOCATION_MATCH PASS	- -
+0048f50c	CSubtitleRenderer::FormatTextForVWindow	433	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+0048fab6	CSubtitleRenderer::DrawButtonText	1599	existing	RELOCATION_MATCH PASS	- -
+004900f5	CSubtitleRenderer::DrawTextPrimitives	927	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00492973	CSubtitleRenderer::SetText	568	existing	RELOCATION_MATCH PASS	- -
+00497a60	CProgressDisplay::WordWrapText	204	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00498410	CProgressDisplay::GetCharWidthW	120	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00498490	CProgressDisplay::DrawRetailDisplay	5101	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0049b180	std::__copy_backward_ptrs<CCharString*, CCharString*>	49	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0049e270	CWorld::Unload	66	existing	RELOCATION_MATCH PASS	- -
+0049ed80	CWorld::ConsoleSetFreeCameraLookVector	310	existing	RELOCATION_MATCH PASS	- -
+0049f4c0	CWorld::SaveGameStateInternal	2825	existing	RELOCATION_MATCH PASS	- -
+0049ffd0	CWorld::SetKickPos	258	existing	RELOCATION_MATCH PASS	- -
+004a1840	CWorld::Load	1129	existing	RELOCATION_MATCH PASS	- -
+004a21f0	CWorld::LoadGameStateInternal	2931	existing	RELOCATION_MATCH PASS	- -
+004a3740	CWorld::UpdateRegionLoad	8948	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+004a5a40	CWorld::UpdateFrame	1102	existing	RELOCATION_MATCH PASS	- -
+004aa190	std::__uninitialized_fill_n	62	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004aba70	std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString>>::_M_erase	59	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004ac380	std::_Rb_tree::insert_unique	254	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004ac860	std::set::insert	40	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004ac8f0	std::_Rb_tree<CCharString,CCharString,std::_Identity<CCharString>,std::less<CCharString>,std::allocator<CCharString>>::~_Rb_tree	66	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004ac940	std::vector<CIntelligentPointer<CThing> >::_M_insert_overflow	265	existing	RELOCATION_MATCH PASS	- -
+004ad3d0	CInsertNameInSet::operator()	129	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004ad460	std::set<CCharString,std::less<CCharString>,std::allocator<CCharString>>::set	54	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004ad4a0	std::set<CCharString,std::less<CCharString>,std::allocator<CCharString>>::~set	66	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004ad890	std::for_each	63	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004b1a80	CQuestManager::SetBoastAsMade	277	existing	RELOCATION_MATCH PASS	- -
+004b1d30	CQuestManager::SetQuestAsCompleted	1352	existing	RELOCATION_MATCH PASS	- -
+004b2280	CQuestManager::SetQuestAsFailed	527	existing	RELOCATION_MATCH PASS	- -
+004b2510	CQuestManager::LoadResourcesForQuests	401	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004b2890	CQuestManager::PostBoastTransfer	569	existing	RELOCATION_MATCH PASS	- -
+004b2ca0	CQuestManager::GetActiveQuestSectionNames	832	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004b3a20	CQuestManager::DeactivateQuest	693	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004b3ce0	CQuestManager::ActivateQuests	1285	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004b4260	CQuestManager::ActivateMultipleQuests	359	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004b4770	CQuestManager::~CQuestManager	610	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004b4a10	CQuestManager::ActivateQuest	137	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004b5500	CQuestManager::LoadGameState	2525	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004b83e0	std::vector<CCharString>::_M_allocate_and_copy	77	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004b8e40	std::__find	427	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004b9f10	std::_Rb_tree<CCharString, CCharString, _Identity<CCharString>, less<CCharString>, allocator<CCharString> >::insert_unique	49	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004ba7a0	std::vector<CCharString>::reserve	106	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004bc1a0	NGraphicAppearance::DrawRHSet	406	existing	RELOCATION_MATCH PASS	- -
+004bc340	NGraphicAppearance::CTCGraphicAppearance::RefreshPrimitivePos	202	existing	RELOCATION_MATCH PASS	- -
+004bcfe0	NGraphicAppearance::CTCGraphicAppearance::RefreshPrimitiveAnimationAndPos	92	existing	RELOCATION_MATCH PASS	- -
+004bd620	NGraphicAppearance::CTCGraphicAppearance::SetPrimitiveGraphics	112	existing	RELOCATION_MATCH PASS	- -
+004bd690	NGraphicAppearance::CTCGraphicAppearance::SetAttachedPrimitiveGraphics	79	existing	RELOCATION_MATCH PASS	- -
+004be3e0	NGraphicAppearance::CTCGraphicAppearance::IsResourcesLoaded	173	existing	RELOCATION_MATCH PASS	- -
+004c04c0	NGraphicAppearance::CTCGraphicAppearance::SetAsHighlighted	155	existing	RELOCATION_MATCH PASS	- -
+004c0560	NGraphicAppearance::CTCGraphicAppearance::GetHelperPoint	851	existing	RELOCATION_MATCH PASS	- -
+004c08c0	NGraphicAppearance::CTCGraphicAppearance::GetDummyObject	953	existing	RELOCATION_MATCH PASS	- -
+004c0c80	NGraphicAppearance::CTCGraphicAppearance::GetDummyObjectAssumingObjectAt	982	existing	RELOCATION_MATCH PASS	- -
+004c22c0	C3DVector::Interpolate	85	existing	MATCH PASS	- -
+004c7a70	CThing::PeekComponent	9	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004c7ca0	CThing::GetJoystickDeviceNumber	29	existing	RELOCATION_MATCH PASS	- -
+004c7f40	CThing::InitFromThingInfo	167	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004c84b0	CThing::SaveBinary	1070	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004c9920	CThing::IsAffectedByBulletTime	598	existing	RELOCATION_MATCH PASS	- -
+004c9b80	CThing::Kill	144	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004c9ca0	CThing::DoActivationSequence	121	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004ca390	CThing::ConstructFromBinarySave	1430	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004caa00	CThing::ConstructFromLevelScript	1730	existing	RELOCATION_MATCH PASS	- -
+004d45f7	CTCCreatureHive::HasFrameUpdate	3	existing	MATCH PASS	- -
+004d489d	CShipDef::GetSizeofClass	4	existing	MATCH PASS	- -
+004d5172	CTCTavernBar::Alloc	29	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004d518f	CTCTavernBar::StatGetClassTypeName	19	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004d55d0	CTCCoopSpirit::Alloc	29	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004d55ed	CTCCoopSpirit::StatGetClassTypeName	19	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004da1a4	std::_List_base<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>::clear	39	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004db5bb	std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>::~list	23	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004dda83	CTCTargetingBase::GetPBestThingForMeleeAttack	3	existing	MATCH PASS	- -
+004dda86	CTCTargetingBase::GetPBestThingForProjectileTargetingLock	3	existing	MATCH PASS	- -
+004dda89	CTCTargetingBase::GetPProjectileTargetedThing	3	existing	MATCH PASS	- -
+004dda8c	CTCTargetingBase::GetPTargetLockedThing	3	existing	MATCH PASS	- -
+004dda8f	CTCTargetingBase::IsTargetedThingInRange	5	existing	MATCH PASS	- -
+004de87e	CTCAnimatingObject::HasFrameUpdate	3	existing	MATCH PASS	- -
+004debfc	CTCTargetingBase::GetPBestEnemyCreatureForAttack	3	existing	MATCH PASS	- -
+004dec04	CTCTargetingBase::GetPBestCreatureForInteractionType	5	existing	MATCH PASS	- -
+004e3158	CTCDExplosion::IsDriverType	13	existing	MATCH PASS	- -
+004e3165	CTCDExplosion::HasFrameUpdate	3	existing	MATCH PASS	- -
+004e3457	CTCDExplosiveTrail::GetClassTypeName	16	existing	RELOCATION_MATCH PASS	- -
+004e366b	std::__destroy_aux	27	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+004e761d	CTCHitLocations::GetClassTypeName	16	existing	RELOCATION_MATCH PASS	- -
+004e76fd	std::vector<NCreatureHitNotification::CFlash,std::allocator<NCreatureHitNotification::CFlash>>::~vector	35	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004e7f9f	CTCCreatureHitNotification::CTCCreatureHitNotification	35	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004ea6b2	CTCCreatureHitNotification::`scalar deleting destructor'	38	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+004ee23f	CTCBase::RegisterTCs	44806	existing	RELOCATION_MATCH PASS	- -
+004ff490	CWorldMap::GetLoadableSections	203	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00501450	CWorldMap::GenerateRegionConnectivityGraph	1334	existing	RELOCATION_MATCH PASS	- -
+00517900	std::vector<unsigned short>::resize	86	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+005195b0	CLevelLoader::CObject::~CObject	103	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0051e000	CThingManager::RemoveFromRenderList	117	existing	MATCH PASS	MATCH PASS
+0051e2f0	CThingManager::ActivateThings	395	existing	RELOCATION_MATCH PASS	- -
+0051f0e0	CThingManager::CopyHeroToHero	595	existing	RELOCATION_MATCH PASS	- -
+0051fd80	CThingManager::LoadSingleThing	1320	existing	RELOCATION_MATCH PASS	- -
+005202b0	CThingManager::AddToDeadList	55	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00520d00	CThingManager::LoadEntitiesFromScript	1338	existing	RELOCATION_MATCH PASS	- -
+00521ae0	CThingManager::LoadFromFile	518	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00521cf0	CThingManager::LoadMainPlayerCreatureState	446	existing	RELOCATION_MATCH PASS	- -
+00521eb0	CThingManager::SaveEntitiesToScript	682	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00522160	CThingManager::SaveEntitiesBinary	653	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00522600	CThingManager::SaveToScript	277	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00522880	CThingManager::SaveMainPlayerCreatureState	413	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00523860	NThingManager::CEntityRuntimePersistence::SetGamePersistentSaveData	173	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00523b40	CThingManager::RuntimeSaveGameHero	425	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00523cf0	CThingManager::RuntimeSaveGamePersistentEntitiesInLoadedMaps	799	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00527fc0	std::__uninitialized_copy<std::_Rb_tree_iterator<CCharString,std::_Const_traits<CCharString>>,CCharString *>	103	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00528040	std::__distance	78	existing	MATCH PASS	MATCH PASS
+00528090	std::__advance	167	existing	MATCH PASS	MATCH PASS
+00528140	std::__copy<std::_Rb_tree_iterator<CCharString,std::_Const_traits<CCharString>>,CCharString *,int>	99	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00529730	CThingPhysical::IsAffectedByDamage	3	existing	MATCH PASS	- -
+00529740	CThingPhysical::GetProperties	3	existing	MATCH PASS	- -
+00529750	CThingPhysical::IsCrop	3	existing	MATCH PASS	- -
+00529760	CThingPhysical::IsHidden	3	existing	MATCH PASS	- -
+00529770	CThingPhysical::IsTargetedByPlayer	5	existing	MATCH PASS	- -
+00529780	CThingPhysical::SetTargetedByPlayer	3	existing	MATCH PASS	- -
+00529790	CThingPhysical::ClearTargetedByPlayer	3	existing	MATCH PASS	- -
+005297b0	CThingPhysical::CanBlockUpperLevelNavigatingCreature	3	existing	MATCH PASS	- -
+005297c0	CThingPhysical::UseHighDetailQuadTree	3	existing	MATCH PASS	- -
+0052aba0	CThingPlayerCreature::IsAffectedByDamage	3	existing	MATCH PASS	- -
+0052abb0	CThingPlayerCreature::IsControlled	3	existing	MATCH PASS	- -
+0052abd0	CThingPlayerCreature::IsToUnsheatheItemsAfterCutscenes	3	existing	MATCH PASS	- -
+0052abe0	CThingPlayerCreature::IsPlayerCharacter	3	existing	MATCH PASS	- -
+0052b6a0	std::vector<CCharString>::_M_range_insert	443	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00540320	NUISystem::CEditBox::KeyPressed	755	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00540980	NUISystem::CEditBox::UpdateDisplayText	873	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00542a30	NUISystem::CIconText::Draw	1714	existing	RELOCATION_MATCH PASS	- -
+0054ef00	NUISystem::CText::Draw	1127	existing	RELOCATION_MATCH PASS	- -
+0054f4b0	NUISystem::CText::GetCharWidthW	200	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+0054f8e0	NUISystem::CText::FitInWindow	548	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+0054fb10	NUISystem::CText::ForceWidth	173	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+005502e0	NUISystem::CMesh::Draw	1288	existing	RELOCATION_MATCH PASS	- -
+00554740	NUISystem::CMorphingSprite::Draw	1572	existing	RELOCATION_MATCH PASS	- -
+0055d070	CTCPhotojournalCapture::GetDescription	269	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0056ad40	CTCBoastUI::Activate	4284	existing	RELOCATION_MATCH PASS	- -
+0056e1e0	NCameraModes::CBase::OnReset	1	existing	MATCH PASS	MATCH PASS
+0056e270	NCameraModes::CCameraPointModeBase::GetDefaultFOV	7	existing	MATCH PASS	- -
+0056e3a0	NCameraModes::CSnapToPoint::IsTrackObservedThing	7	existing	MATCH PASS	- -
+0056f30b	CTCInventoryExperience::CloseInventory	396	existing	RELOCATION_MATCH PASS	- -
+0057b43f	CTCHeroStats::RenderHeroDrunkenness	836	existing	RELOCATION_MATCH PASS	- -
+00581c1e	CTCInventory::StartGameRendering	46	existing	RELOCATION_MATCH PASS	- -
+0058578b	CTCInventory::OpenInventory	8081	existing	RELOCATION_MATCH PASS	- -
+00587847	CTCInventory::ClosePCInventory	506	existing	RELOCATION_MATCH PASS	- -
+0058807d	CTCInventory::OpenPCInventoryMenu	4997	existing	RELOCATION_MATCH PASS	- -
+00589d30	CTCInventory::CloseInventory	919	existing	RELOCATION_MATCH PASS	- -
+0058f649	CTCInventory::OpenPCInventory	883	existing	RELOCATION_MATCH PASS	- -
+0059ca95	CTCInventoryTrade::RefreshNameAndTitlePC	251	existing	RELOCATION_MATCH PASS	- -
+0059cb90	CTCInventoryTrade::AddWantedItemToList	953	existing	RELOCATION_MATCH PASS	- -
+0059cfbd	CTCInventoryTrade::RefreshNameAndTitle	251	existing	RELOCATION_MATCH PASS	- -
+0059d0b8	CTCInventoryTrade::FinalConstructSubtitles	249	existing	RELOCATION_MATCH PASS	- -
+0059d1b1	CTCInventoryTrade::FinalRefreshSubtitles	191	existing	RELOCATION_MATCH PASS	- -
+0059d270	CTCInventoryTrade::AddWantedItemToListPC	1002	existing	RELOCATION_MATCH PASS	- -
+0059d65a	CTCInventoryTrade::FinalConstructSubtitlesPC	263	existing	RELOCATION_MATCH PASS	- -
+0059d761	CTCInventoryTrade::FinalRefreshSubtitlesPC	191	existing	RELOCATION_MATCH PASS	- -
+0059d820	CTCInventoryTrade::InitialiseSellableItems	397	existing	RELOCATION_MATCH PASS	- -
+0059da10	CTCInventoryTrade::IsItemAffordable	171	existing	RELOCATION_MATCH PASS	- -
+0059e2c7	CTCInventoryTrade::CloseInventoryPC	528	existing	RELOCATION_MATCH PASS	- -
+0059e4d7	CTCInventoryTrade::ConstructSubtitlesPC	486	existing	RELOCATION_MATCH PASS	- -
+0059f304	CTCInventoryTrade::CloseInventory	538	existing	RELOCATION_MATCH PASS	- -
+0059fee3	CTCInventoryTrade::AddBuyItemToList	1556	existing	RELOCATION_MATCH PASS	- -
+005a04f7	CTCInventoryTrade::ConstructNormalShopList	9469	existing	RELOCATION_MATCH PASS	- -
+005a29f4	CTCInventoryTrade::ConstructSpecialShopList	1709	existing	RELOCATION_MATCH PASS	- -
+005a30a1	CTCInventoryTrade::InitialiseBuyableItems	917	existing	RELOCATION_MATCH PASS	- -
+005a3436	CTCInventoryTrade::SellHighlightedItem	331	existing	RELOCATION_MATCH PASS	- -
+005a3581	CTCInventoryTrade::BuyHighlightedItem	435	existing	RELOCATION_MATCH PASS	- -
+005a3734	CTCInventoryTrade::RefreshBuyPossibilityNumbers	1811	existing	RELOCATION_MATCH PASS	- -
+005a3e47	CTCInventoryTrade::ConstructBuyActionsList	1967	existing	RELOCATION_MATCH PASS	- -
+005a45f6	CTCInventoryTrade::ConstructSellActionsList	1767	existing	RELOCATION_MATCH PASS	- -
+005a4cdd	CTCInventoryTrade::ConstructActualSellInventoryPC	3668	existing	RELOCATION_MATCH PASS	- -
+005a5b31	CTCInventoryTrade::ConstructActualWantedInventoryPC	3128	existing	RELOCATION_MATCH PASS	- -
+005a6769	CTCInventoryTrade::ConstructNormalShopListPC	1336	existing	RELOCATION_MATCH PASS	- -
+005a6ca1	CTCInventoryTrade::AddBuyItemToListPC	1662	existing	RELOCATION_MATCH PASS	- -
+005a731f	CTCInventoryTrade::ConstructSellActionsListPC	1735	existing	RELOCATION_MATCH PASS	- -
+005a79e6	CTCInventoryTrade::ConstructBuyActionsListPC	1935	existing	RELOCATION_MATCH PASS	- -
+005a8175	CTCInventoryTrade::RefreshBuyPossibilityNumbersPC	1800	existing	RELOCATION_MATCH PASS	- -
+005a887d	CTCInventoryTrade::RefreshBuyPossibilityPC	480	existing	RELOCATION_MATCH PASS	- -
+005a8a5d	CTCInventoryTrade::ConstructSpecialShopListPC	521	existing	RELOCATION_MATCH PASS	- -
+005a8c66	CTCInventoryTrade::ConstructActualSpecialInventoryPC	2135	existing	RELOCATION_MATCH PASS	- -
+005a9a87	CTCInventoryTrade::RefreshBuyPossibility	567	existing	RELOCATION_MATCH PASS	- -
+005a9cbe	CTCInventoryTrade::ConstructTradeDescriptionWeapon	4714	existing	RELOCATION_MATCH PASS	- -
+005aaf28	CTCInventoryTrade::ConstructTradeDescriptionClothing	4550	existing	RELOCATION_MATCH PASS	- -
+005aceda	CTCInventoryTrade::ConstructActualInventoryPC	1067	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+005ad305	CTCInventoryTrade::ApplyTattooCard	620	existing	RELOCATION_MATCH PASS	- -
+005ad571	CTCInventoryTrade::ConstructTradeDescription	4414	existing	RELOCATION_MATCH PASS	- -
+005aecc0	CTCInventoryTrade::SellItem	2446	existing	RELOCATION_MATCH PASS	- -
+005af64e	CTCInventoryTrade::BuyItem	2992	existing	RELOCATION_MATCH PASS	- -
+005b01fe	CTCInventoryTrade::SellItemPC	2222	existing	RELOCATION_MATCH PASS	- -
+005b0aac	CTCInventoryTrade::BuyItemPC	1518	existing	RELOCATION_MATCH PASS	- -
+005b3e4e	CTCInventoryClothing::GlobalUpdate	543	existing	RELOCATION_MATCH PASS	- -
+005bc216	CEnginePrimitive2DMorphedAnimatingMesh::~CEnginePrimitive2DMorphedAnimatingMesh	33	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+005be284	NInventory::CTCInventoryBase::SetNumberOfSelectedItemOwned	301	existing	RELOCATION_MATCH PASS	- -
+005cda50	CTCInventoryStats::GlobalUpdate	366	existing	RELOCATION_MATCH PASS	- -
+005db490	CAnimComponentStrikeResponseAnim::SetDefaultValue	1	existing	MATCH PASS	- -
+005db4a0	CAnimComponentStrikeResponseAnim::Clone	28	existing	RELOCATION_MATCH PASS	- -
+005dbee0	CAnimComponentStrikeSpeedMultiplier::TransferBinaryIn	108	existing	RELOCATION_MATCH PASS	- -
+005dbf50	CAnimComponentStrikeResponseAnim::TransferBinaryIn	128	existing	RELOCATION_MATCH PASS	- -
+005dc340	CAnimationSet::GetAnim	66	existing	RELOCATION_MATCH PASS	- -
+005dcb00	CAnimationSet::GetAnimsWithNameStartingWith	255	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+005dcc00	CAnimationSet::GetRandomAnim	264	existing	RELOCATION_MATCH PASS	- -
+005dcd10	CAnimationSet::GetRandomLoadedAnim	608	existing	RELOCATION_MATCH PASS	- -
+005dd090	CAnimationEntry::TransferBinaryIn	590	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+005dd670	CAnimationEntry::StatRegisterClass	5317	existing	RELOCATION_MATCH PASS	- -
+005deb40	CAnimationEntry::AddComponent	295	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+005df830	CAnimComponentSetCreatureMode::GetType	6	existing	MATCH PASS	- -
+005df8d0	CAnimComponentStrikeSpeedMultiplier::GetType	6	existing	MATCH PASS	- -
+005df920	CAnimComponentStrikeResponseAnim::GetType	6	existing	MATCH PASS	- -
+005dfa50	CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase>, CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase>>>::LowerBound	60	existing	MATCH PASS	MATCH PASS
+005e0280	CAnimationEntry::GetComponent<CAnimComponentTransitionInTime>	125	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+005e0380	CAnimationEntry::GetComponent<CAnimComponentFlags>	125	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+005e0c60	std::__uninitialized_copy	51	existing	MATCH PASS	MATCH PASS
+005e0ca0	_global::UninitFillN_LongIVCountedPointer_005e0ca0	47	existing	MATCH PASS	MATCH PASS
+005e0f00	std::__destroy_aux	52	existing	MATCH PASS	MATCH PASS
+005e1420	std::vector::_M_insert_overflow	216	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+005e1cb0	std::__adjust_heap<std::pair<unsigned long,CAnimationEntry> *,int,std::pair<unsigned long,CAnim	256	existing	RELOCATION_MATCH PASS	- -
+005e21f0	std::__pop_heap	119	existing	RELOCATION_MATCH PASS	- -
+005e2320	std::__make_heap	120	existing	RELOCATION_MATCH PASS	- -
+005e24d0	std::vector<std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase>>, std::allocator<std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase>>>>::reserve	164	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+005e29d0	std::vector<pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > >::_M_insert_overflow	219	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+005e2fb0	std::sort_heap	137	existing	RELOCATION_MATCH PASS	- -
+005e3040	std::vector<std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase>>, std::allocator<std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase>>>>::~vector	37	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+005e3550	std::__partial_sort	117	existing	RELOCATION_MATCH PASS	- -
+005e5f30	CTCQuestCompletionUI::ActivateReal	6580	existing	RELOCATION_MATCH PASS	- -
+005e78f0	CTCQuestCompletionUI::GlobalUpdate	2340	existing	RELOCATION_MATCH PASS	- -
+005eb590	CTCTavernGame::GivePrize	631	existing	RELOCATION_MATCH PASS	- -
+005eb9e0	CTCTavernGame::FrameUpdate	1472	existing	RELOCATION_MATCH PASS	- -
+005eca50	CTCTavernGame::DrawPreparePrimitivesForRendering	1176	existing	RELOCATION_MATCH PASS	- -
+005edcf0	CTCInventoryAbilities::GetNumAssignableSpecialMoveButtons	20	existing	RELOCATION_MATCH PASS	- -
+005f6bd6	CTCInventoryAbilities::SetAbilityAsAvailable	618	existing	RELOCATION_MATCH PASS	- -
+005f6e40	CTCInventoryAbilities::OnSerialise	1746	existing	RELOCATION_MATCH PASS	- -
+005fb4b0	CTCInventoryMap::TeleportHeroToBoastingArea	379	existing	RELOCATION_MATCH PASS	- -
+005fbea0	CTCInventoryMap::GetRegionTeleporter	248	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+005fce60	CTCInventoryMap::CloseInventory	585	existing	RELOCATION_MATCH PASS	- -
+005ff190	CTCInventoryMap::CreateMapMarkers	4176	existing	RELOCATION_MATCH PASS	- -
+00603000	CTCInventoryMap::CreateMiniMapMarkers	9571	existing	RELOCATION_MATCH PASS	- -
+00606300	CTCInventoryMap::OnSerialise	2585	existing	RELOCATION_MATCH PASS	- -
+00607330	CTCInventoryMap::ConstructLogbookList	9124	existing	RELOCATION_MATCH PASS	- -
+006096e0	CTCInventoryMap::ConstructLogbookListPC	12832	existing	RELOCATION_MATCH PASS	- -
+0060c900	CTCInventoryMap::ConstructMapList	9635	existing	RELOCATION_MATCH PASS	- -
+0060eeb0	CTCInventoryMap::ConstructPCMapList	10254	existing	RELOCATION_MATCH PASS	- -
+00622a00	CTCInventoryQuests::OpenInventory	877	existing	RELOCATION_MATCH PASS	- -
+00625af0	CTCQuickAccessMenu::GetMagicListUI	989	existing	RELOCATION_MATCH PASS	- -
+00627be0	CTCQuickAccessMenu::GetExpressionsListUI	1056	existing	RELOCATION_MATCH PASS	- -
+00628000	CTCQuickAccessMenu::Activate	1315	existing	RELOCATION_MATCH PASS	- -
+006286f0	GFPlayFullScreenXBoxMovie	1864	existing	RELOCATION_MATCH PASS	- -
+0062b070	CWorld::EAOpenHeroInformationScreen	891	existing	RELOCATION_MATCH PASS	- -
+0062bd80	CWorld::EAControlledCreatureStrafe	354	existing	RELOCATION_MATCH PASS	- -
+0062bef0	CWorld::EAUseProjectileWeapon	483	existing	RELOCATION_MATCH PASS	- -
+0062da90	CCreatureAction_GiveItemToThing::`scalar deleting destructor'	54	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0062eb20	CCreatureAction_GiveItemToThing::Clone	34	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0062eb50	CCreatureAction_GiveItemToThing::CCreatureAction_GiveItemToThing	105	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0062ebc0	CCreatureActionBase::CCreatureActionBase(const CCreatureActionBase&)	345	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0062f3b0	CCombatActionBase::CCombatActionBase(const CCombatActionBase&)	474	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0062f590	std::vector<const CAnimationEntry*>::vector	52	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+00632470	CPersistTraits<EEngineGraphicType>::TransferBinaryIn	129	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00633400	CPlayer::InitModeLookThroughWindow	3	existing	MATCH PASS	- -
+00633420	CPlayer::UninitModeControlCreature	205	existing	RELOCATION_MATCH PASS	- -
+006335e0	CPlayer::InitModeControlFreeCamera	100	existing	MATCH PASS	- -
+006336e0	CPlayer::UninitModeControlSpirit	14	existing	RELOCATION_MATCH PASS	- -
+006336f0	CPlayer::UninitModeTavernGame	14	existing	RELOCATION_MATCH PASS	- -
+00633700	CPlayer::InitModeChargeQuickAccess	82	existing	MATCH PASS	- -
+00633780	CPlayer::UninitModeFishing	14	existing	RELOCATION_MATCH PASS	- -
+006337b0	CPlayer::UninitModeDigging	14	existing	RELOCATION_MATCH PASS	- -
+006337c0	CPlayer::InitModeParalysed	97	existing	MATCH PASS	- -
+00633830	CPlayer::UninitModeParalysed	73	existing	RELOCATION_MATCH PASS	- -
+00633880	CPlayer::UninitModeBoastUI	73	existing	RELOCATION_MATCH PASS	- -
+006338d0	CPlayer::InitModeBerserk	217	existing	MATCH PASS	- -
+006339b0	CPlayer::UninitModeBerserk	161	existing	RELOCATION_MATCH PASS	- -
+00633a60	CPlayer::UninitModeQuickAccessMenu	172	existing	RELOCATION_MATCH PASS	- -
+00633b10	CPlayer::InitModeQuestCompletionUI	33	existing	RELOCATION_MATCH PASS	- -
+00633b40	CPlayer::UninitModeQuestCompletionUI	33	existing	RELOCATION_MATCH PASS	- -
+00633bb0	CPlayer::UninitModeOracleMinigame	29	existing	RELOCATION_MATCH PASS	- -
+00633bd0	CPlayer::UninitModeFireheartMinigame	14	existing	RELOCATION_MATCH PASS	- -
+00633be0	CPlayer::GetCurrentMode	13	existing	MATCH PASS	- -
+00634470	CPlayer::UninitModeChargeQuickAccess	71	existing	RELOCATION_MATCH PASS	- -
+00636e90	CPlayer::InitModeViewHero	301	existing	RELOCATION_MATCH PASS	- -
+00637800	NCameraModes::CMoveOnCylinder::GetModeType	6	existing	MATCH PASS	- -
+00637810	NCameraModes::CMoveOnCylinder::IsRaiseUpOnHeroNearby	3	existing	MATCH PASS	- -
+00637820	NCameraModes::CMoveOnCylinder::IsStretchAroundHero	3	existing	MATCH PASS	- -
+006403a0	CEngineManager::AddMap	45	existing	MATCH PASS	- -
+00643cda	NPlayerGui::GFAnchorToBottomLeft	50	existing	RELOCATION_MATCH PASS	- -
+00644677	NPlayerGui::CDrawLetterBoxBlackBars::Draw	454	existing	RELOCATION_MATCH PASS	- -
+00645099	NPlayerGui::CDrawAbilityButtons::DrawButton	324	existing	RELOCATION_MATCH PASS	- -
+0064619f	NPlayerGui::CCrimeStatBar::DrawStatBox	509	existing	RELOCATION_MATCH PASS	- -
+00646580	NPlayerGui::CDrawMeleeActionButtonEffects::Draw	393	existing	RELOCATION_MATCH PASS	- -
+00646762	NPlayerGui::CStatBar::DrawStatBarOnLeft	740	existing	RELOCATION_MATCH PASS	- -
+00646f67	NPlayerGui::CDrawExperience::Draw	843	existing	RELOCATION_MATCH PASS	- -
+00647575	NPlayerGui::CDrawProjectileTargetingCentre::Draw	1343	existing	RELOCATION_MATCH PASS	- -
+00647ab4	NPlayerGui::CDrawHealth::Draw	1910	existing	RELOCATION_MATCH PASS	- -
+0064822a	NPlayerGui::CDrawCombatMultiplier::Draw	1526	existing	RELOCATION_MATCH PASS	- -
+00648820	NPlayerGui::CDrawMiniMap::Draw	3464	existing	RELOCATION_MATCH PASS	- -
+006495a8	NPlayerGui::CDrawScreenFade::Draw	938	existing	RELOCATION_MATCH PASS	- -
+00649952	NPlayerGui::CDrawBettingHUD::Draw	1337	existing	RELOCATION_MATCH PASS	- -
+00649e8b	NPlayerGui::CDrawFishingGame::Draw	469	existing	RELOCATION_MATCH PASS	- -
+0064a639	NPlayerGui::CDrawGuildSeal::Draw	911	existing	RELOCATION_MATCH PASS	- -
+0064a9c8	NPlayerGui::CDrawGuildSeal::DisplayNextMessage	1182	existing	RELOCATION_MATCH PASS	- -
+0064ae80	NPlayerGui::CDrawAbilityButtons::DrawAbilityButton	812	existing	RELOCATION_MATCH PASS	- -
+0064b1ac	NPlayerGui::CDrawAbilityButtons::UpdateWeaponAbilities	1045	existing	RELOCATION_MATCH PASS	- -
+0064b8b3	NPlayerGui::CDrawTargetInfo::Draw	1426	existing	RELOCATION_MATCH PASS	- -
+0064be45	NPlayerGui::CDrawMeleeActionButtonEffects::Update	373	existing	RELOCATION_MATCH PASS	- -
+0064bfba	NPlayerGui::CDrawHighlightingTargetingCursor::Draw	2223	existing	RELOCATION_MATCH PASS	- -
+0064c869	NPlayerGui::CDrawSpiritTargetingCursor::Draw	428	existing	RELOCATION_MATCH PASS	- -
+0064ccb3	NPlayerGui::CDrawStamina::Draw	1526	existing	RELOCATION_MATCH PASS	- -
+0064d7a6	NPlayerGui::CDrawQuickAccessIcons::DrawChargeGraphic	388	existing	RELOCATION_MATCH PASS	- -
+0064d92a	NPlayerGui::CDrawQuickAccessIcons::ToggleCharge	306	existing	RELOCATION_MATCH PASS	- -
+0064db2b	NPlayerGui::CDrawAbilityButtons::DrawAbilityList	546	existing	RELOCATION_MATCH PASS	- -
+0064e2cc	NPlayerGui::CDrawSpiritsHealth::Draw	1395	existing	RELOCATION_MATCH PASS	- -
+0064e978	NPlayerGui::CDrawReceivedItems::Draw	910	existing	RELOCATION_MATCH PASS	- -
+0064ed4f	NPlayerGui::CDrawDamage::Draw	2314	existing	RELOCATION_MATCH PASS	- -
+006507d5	NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer::DrawAt	547	existing	RELOCATION_MATCH PASS	- -
+006509f8	NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounter::DrawAt	549	existing	RELOCATION_MATCH PASS	- -
+00650c1d	NPlayerGui::CDrawQuestInfo::CQuestInfoElementCounterList::DrawAt	635	existing	RELOCATION_MATCH PASS	- -
+00650e98	NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick::DrawAt	987	existing	RELOCATION_MATCH PASS	- -
+00651b04	NPlayerGui::CDrawAbilityButtons::Draw	5126	existing	RELOCATION_MATCH PASS	- -
+00652fa4	NPlayerGui::CDrawQuickAccessIcons::Draw	4653	existing	RELOCATION_MATCH PASS	- -
+00657580	NPlayerGui::CDrawQuickAccessIconsPC::Draw	1057	existing	RELOCATION_MATCH PASS	- -
+00659800	CTCVillage::CalculateSecuritySweepTasks	1074	existing	RELOCATION_MATCH PASS	- -
+0065a41c	CTCVillage::GetFineAmountForCurrentCrimes	415	existing	RELOCATION_MATCH PASS	- -
+0065ad37	CTCVillage::UpdateCurfew	893	existing	RELOCATION_MATCH PASS	- -
+0065c5bb	CTCVillage::UpdateMirroredCrimeData	421	existing	RELOCATION_MATCH PASS	- -
+0065cb6b	CTCVillage::ReportCrime	747	existing	RELOCATION_MATCH PASS	- -
+0065f744	CThingSearchTools::GetPBestThing<CThingFilter_HasTC,CThingCompare_Nearest,CThingAICreature>	112	existing	RELOCATION_MATCH PASS	- -
+00662a00	CThingCreatureBase::GetAnimFromName	259	existing	RELOCATION_MATCH PASS	- -
+00662c10	CThingCreatureBase::GetAnimsWithNameStartingWith	83	existing	RELOCATION_MATCH PASS	- -
+00662cc0	CThingCreatureBase::AnimExists	183	existing	RELOCATION_MATCH PASS	- -
+00662d80	CThingCreatureBase::GetRandomAnimFromName	356	existing	RELOCATION_MATCH PASS	- -
+00662ef0	CThingCreatureBase::GetRandomAnimFromNameWithFilter	169	existing	RELOCATION_MATCH PASS	- -
+00662fa0	CThingCreatureBase::GetRandomLoadedAnimFromName	297	existing	RELOCATION_MATCH PASS	- -
+00663140	CThingCreatureBase::PreloadAnims	117	existing	RELOCATION_MATCH PASS	- -
+006631c0	CThingCreatureBase::PreloadAnimation	160	existing	RELOCATION_MATCH PASS	- -
+00663260	CThingCreatureBase::GetCombatAnimationSet	49	existing	RELOCATION_MATCH PASS	- -
+006632a0	CThingCreatureBase::IsCombatAnimationValid	156	existing	RELOCATION_MATCH PASS	- -
+00663610	CThingCreatureBase::PreloadBasicAnimations	433	existing	RELOCATION_MATCH PASS	- -
+00665860	CThingCreatureBase::UpdateAnimation	1405	existing	RELOCATION_MATCH PASS	- -
+00666310	CThingCreatureBase::OnCreate	908	existing	RELOCATION_MATCH PASS	- -
+006668a0	CThingCreatureBase::GetPossibleCombatAnimations	673	existing	RELOCATION_MATCH PASS	- -
+00667450	CThingCreatureBase::ReactToGenericStrike	1755	existing	RELOCATION_MATCH PASS	- -
+00667b30	CThingCreatureBase::GetRandomCombatAnimationFromName	206	existing	RELOCATION_MATCH PASS	- -
+00669bb0	std::vector::operator=	243	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00670000	CTCCoopSpirit::GetMeleeTargetRange	7	existing	MATCH PASS	MATCH PASS
+00670050	CTCCoopSpirit::CTCCoopSpirit	50	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00670090	CTCCoopSpirit::~CTCCoopSpirit	87	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00670820	CTCCoopSpirit::UpdateMovement	483	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00670a10	CTCCoopSpirit::FrameUpdate	143	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00670b50	CTCCoopSpirit::GetInterfaceType	6	existing	MATCH PASS	MATCH PASS
+00670b60	CTCCoopSpirit::GetClassTypeName	25	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00670b80	CTCCoopSpirit::HasFrameUpdate	3	existing	MATCH PASS	MATCH PASS
+00670c50	CTCCoopSpirit::`scalar deleting destructor'	30	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00670d50	CThingCreatureDef::Validate	533	existing	RELOCATION_MATCH PASS	- -
+0067df60	CPersistTraits<CDegradableInfo>::TransferBinaryIn	452	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0067e290	CDegradableDef::Transfer	273	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0067e4e0	std::fill<CDegradableInfo *, CDegradableInfo>	40	existing	MATCH PASS	MATCH PASS
+0067e5f0	std::__copy_backward<CDegradableInfo *, CDegradableInfo *, int>	73	existing	MATCH PASS	MATCH PASS
+0067e720	_global::GFSerialiseVectorBinaryOut<CDegradableInfo>	139	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0067e870	std::__uninitialized_copy<CDegradableInfo *, CDegradableInfo *>	47	existing	MATCH PASS	MATCH PASS
+0067ea30	std::uninitialized_fill_n<CDegradableInfo *, unsigned int, CDegradableInfo>	43	existing	MATCH PASS	MATCH PASS
+0067ec70	std::vector<CDegradableInfo, std::allocator<CDegradableInfo>>::_M_insert_overflow	310	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0067ef00	std::vector<CDegradableInfo, std::allocator<CDegradableInfo>>::_M_fill_insert	309	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0067f220	std::vector<CDegradableInfo, std::allocator<CDegradableInfo>>::resize	92	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0067f3a0	std::vector<CDegradableInfo, std::allocator<CDegradableInfo>>::resize	45	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0067f430	_global::GFSerialiseVectorBinaryIn<CDegradableInfo>	173	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00680050	CThingObjectDef::Validate	439	existing	RELOCATION_MATCH PASS	- -
+006823d0	CTCCreatureOpinionOfHero::FrameUpdate	962	existing	RELOCATION_MATCH PASS	- -
+00682810	CTCCreatureOpinionOfHero::InformOfDeed	3442	existing	RELOCATION_MATCH PASS	- -
+00683770	CTCCreatureOpinionOfHero::GetHeadPendingDeed	902	existing	RELOCATION_MATCH PASS	- -
+00683b00	CTCCreatureOpinionOfHero::ClearPendingDeeds	261	existing	RELOCATION_MATCH PASS	- -
+00683c10	CTCCreatureOpinionOfHero::GetGreetDialogueGroupIndex	1085	existing	RELOCATION_MATCH PASS	- -
+00686840	CTCBase::ConstructFromParams	3	existing	MATCH PASS	MATCH PASS
+006868c0	CTCBase::DrawPreparePrimitivesForRendering	3	existing	MATCH PASS	MATCH PASS
+00686910	CTCBase::OnSetInLimbo	3	existing	MATCH PASS	MATCH PASS
+006869a0	CTCBase::GlobalUpdate	3	existing	MATCH PASS	MATCH PASS
+006869b0	CTCBase::HandleMessage	3	existing	MATCH PASS	MATCH PASS
+00687c90	CInputProcessGameBase::IsOtherQuickAccessItemButtonHeld	29	existing	RELOCATION_MATCH PASS	- -
+00687cb0	CInputProcessGameBase::IsQuickAccessEventInQueue	34	existing	RELOCATION_MATCH PASS	- -
+00687d80	CInputProcessGameBase::IsGameActionEventInQueue	39	existing	RELOCATION_MATCH PASS	- -
+00687ed0	CInputProcessMain::HandleDebugCameraAction	171	existing	RELOCATION_MATCH PASS	- -
+00688260	CInputProcessControlCreatureActivateZTarget::ProcessInput	137	existing	RELOCATION_MATCH PASS	- -
+00688360	CInputProcessControlCreature::ProcessInput	1690	existing	RELOCATION_MATCH PASS	- -
+00688d40	CInputProcessZTarget::AddToInterface	360	existing	RELOCATION_MATCH PASS	- -
+0068e3c0	CInputProcessQuickAccessItems::CancelQuickAccessCharge	141	existing	RELOCATION_MATCH PASS	- -
+0068e450	CInputProcessQuickAccessItems::Update	115	existing	RELOCATION_MATCH PASS	- -
+0068e510	CInputProcessQuickAccessItems::ProcessInput	902	existing	RELOCATION_MATCH PASS	- -
+0068ef50	CInputProcessUseRangedWeapon::ProcessRangedAttackInput	550	existing	RELOCATION_MATCH PASS	- -
+0068f470	CInputProcessCombat::ProcessCombatInput	1361	existing	RELOCATION_MATCH PASS	- -
+00691ad0	CInputProcessPhotojournalCapture::FrameUpdate	1	existing	MATCH PASS	- -
+00691d70	CInputProcessCreatureMovement::ProcessInput	528	existing	RELOCATION_MATCH PASS	- -
+00692870	CCreatureActionBase::GetAnimationIndex	6	existing	MATCH PASS	- -
+00692880	CCreatureActionBase::OverrideFaceWithDefault	15	existing	RELOCATION_MATCH PASS	- -
+00692890	CCreatureActionBase::AllowsCombinationAnims	17	existing	RELOCATION_MATCH PASS	- -
+006928b0	CCreatureActionBase::CanAnimationTransitionOut	14	existing	RELOCATION_MATCH PASS	- -
+00692920	CCreatureActionBase::PeekPlayer	15	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00692c80	CCreatureActionBase::InitialiseActionMovement	301	existing	RELOCATION_MATCH PASS	- -
+00694430	CCreatureActionBase::FinishAction	656	existing	RELOCATION_MATCH PASS	- -
+00694890	CCreatureActionBase::UpdateActionAnimation	1140	existing	RELOCATION_MATCH PASS	- -
+00697860	CGameCameraManager::TellEngineThatCameraHasMoved	96	existing	RELOCATION_MATCH PASS	- -
+00697e20	SetCameraMode	269	existing	RELOCATION_MATCH PASS	- -
+00697f50	CGameCameraManager::IsPosInViewingFrustrum	48	existing	RELOCATION_MATCH PASS	- -
+00697f80	CGameCameraManager::Is2DAreaInViewingFrustrum	490	existing	RELOCATION_MATCH PASS	- -
+006992a0	CGameCameraManager::PreparePrimitivesForRendering	506	existing	RELOCATION_MATCH PASS	- -
+00699e60	CGameCameraManager::SetScriptedCameraMode	431	existing	RELOCATION_MATCH PASS	- -
+0069ad10	CGameCameraManager::PushBuildingCameraMode	167	existing	RELOCATION_MATCH PASS	- -
+0069ae80	CGameCameraManager::CGameCameraManager	1923	existing	RELOCATION_MATCH PASS	- -
+0069dd40	NCameraModes::CStringAndCageBase::GetStringBaseOffset	17	existing	MATCH PASS	- -
+0069dd60	NCameraModes::CStringAndCageBase::GetCageBaseOffset	17	existing	MATCH PASS	- -
+0069ddb0	NCameraModes::CStringAndCageBase::GetAutoGoBehindTime	7	existing	RELOCATION_MATCH PASS	- -
+0069dea0	NCameraModes::CStringAndCage::GetModeType	6	existing	MATCH PASS	- -
+0069deb0	NCameraModes::CStringAndCage::GetDefaultFOV	4	existing	MATCH PASS	- -
+0069dec0	NCameraModes::CStringAndCage::IsAutoGoBehind	7	existing	MATCH PASS	- -
+0069ded0	NCameraModes::CStringAndCage::GetAutoGoBehindTime	7	existing	MATCH PASS	- -
+0069e2e0	CGameCameraManager::SwitchIntoGeneralCase	237	existing	RELOCATION_MATCH PASS	- -
+0069f0f0	CCreatureAction_UnsheatheItemFromInventory::CCreatureAction_UnsheatheItemFromInventory	252	existing	RELOCATION_MATCH PASS	- -
+006a0150	CCreatureAction_UnsheatheItemFromInventory::CCreatureAction_UnsheatheItemFromInventory	273	existing	RELOCATION_MATCH PASS	- -
+006a0e50	CCreatureAction_UnsheatheItemFromInventory::Clone	34	existing	RELOCATION_MATCH PASS	- -
+006a1330	CTCCarrying::IsSlotPrimarySlot	60	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006a1490	CTCCarrying::IsCarriedThingInPrimarySlot	173	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006a1f80	CTCCarrying::PutThingInCarrySlot	660	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006a22d0	CTCCarrying::RemoveAllThingsInPrimarySlot	155	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006a3060	CDefinitionManager::GetDef<CCarrySlotDef>	108	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006a40d0	CInputProcessJumpingAndRolling::ProcessRolling	1579	existing	RELOCATION_MATCH PASS	- -
+006a9560	CThingPlayerCreature::DrawIsDisplayingInformation	3	existing	MATCH PASS	- -
+006a9570	CThingPlayerCreature::FeelsGravity	3	existing	MATCH PASS	- -
+006a9590	CThingPlayerCreature::OnDie	73	existing	RELOCATION_MATCH PASS	- -
+006a9dd0	CThingPlayerCreature::ConstructFromParams	287	existing	RELOCATION_MATCH PASS	- -
+006aa2e0	CThingPlayerCreature::DrawPreparePrimitivesForRendering	1080	existing	RELOCATION_MATCH PASS	- -
+006aabe0	CThingPlayerCreature::SetActionForMelee	1278	existing	RELOCATION_MATCH PASS	- -
+006ab0e0	CThingPlayerCreature::OnHit	529	existing	RELOCATION_MATCH PASS	- -
+006ab300	CThingPlayerCreature::PreOnKill	302	existing	RELOCATION_MATCH PASS	- -
+006ab820	CThingPlayerCreature::ResolveFacingDirection	2328	existing	RELOCATION_MATCH PASS	- -
+006ac390	CThingPlayerCreature::IsExpressionAvailable	151	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+006ad3c0	CThingPlayerCreature::ApplyRelativeMovementAcceleration	447	existing	RELOCATION_MATCH PASS	- -
+006ad700	CThingPlayerCreature::ControlledMove	615	existing	RELOCATION_MATCH PASS	- -
+006b05a0	CTCPhysicsBase::CreatePPhysicsMeshInfo	110	existing	RELOCATION_MATCH PASS	- -
+006b3b80	CEnvironment::LightingFlash	734	existing	RELOCATION_MATCH PASS	- -
+006b42f0	CEnvironment::RenderUpdate	1543	existing	RELOCATION_MATCH PASS	- -
+006b5d80	NEnvironmentInternal::CBlendedEnvironmentTheme::~CBlendedEnvironmentTheme	56	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006b67a0	std::__destroy_aux<NEnvironmentInternal::CBlendedEnvironmentTheme*>	86	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006b6ff0	std::__destroy_aux<NEnvironmentInternal::CEnvironmentThemeSetDay*>	59	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006ba480	CPersistTraits<CFaction>::TransferIn	584	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006bc1d0	CRegion::SetRegionDefName	58	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006bc510	CRegion::LoadBinary	1480	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006bd060	CDefinitionManager::GetDef<CRegionDef>	108	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006bdc60	CMusicManager::Update	492	existing	RELOCATION_MATCH PASS	- -
+006bf7a0	CTCBuyableHouse::HasFrameUpdate	3	existing	MATCH PASS	- -
+006bf7c0	CTCBuyableHouse::IsComponentSerialisable	3	existing	MATCH PASS	- -
+006c0970	CTCBuyableHouse::CreateSignPost	419	existing	RELOCATION_MATCH PASS	- -
+006c0b20	CTCBuyableHouse::FindPosToCreateNewVillager	368	existing	RELOCATION_MATCH PASS	- -
+006c6e80	CTCHeroOpinionDeedLog::FrameUpdate	1251	existing	RELOCATION_MATCH PASS	- -
+006cbe30	CTCCreatureNavigation::SetPThingToNotAvoid	71	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006cc270	CTCCreatureNavigation::DrawPreparePrimitivesForRendering	1085	existing	RELOCATION_MATCH PASS	- -
+006cd680	std::vector::_M_insert_overflow	216	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006ce730	FrameUpdateThing::operator()	193	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+006d0020	CTCWife::Died	120	existing	RELOCATION_MATCH PASS	- -
+006d00a0	CTCWife::Murdered	217	existing	RELOCATION_MATCH PASS	- -
+006d0630	CTCWife::ReceivedNiceGiftIsOpinionReactionHappening	459	existing	RELOCATION_MATCH PASS	- -
+006d0830	CTCWife::GlobalUpdate	2584	existing	RELOCATION_MATCH PASS	- -
+006d18a0	CTCWife::Marry	1330	existing	RELOCATION_MATCH PASS	- -
+006d1e30	CTCWife::FrameUpdate	3484	existing	RELOCATION_MATCH PASS	- -
+006d60c0	CBrainOutput::~CBrainOutput	57	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006d61b0	CBrainOutput::ScalarDeletingDestructor	82	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006ddd30	CTCTrophy::OnTrophyUseAction	841	existing	RELOCATION_MATCH PASS	- -
+006de080	CTCTrophy::StartMinigame	497	existing	RELOCATION_MATCH PASS	- -
+006de280	CTCTrophy::TerminateMinigame	1581	existing	RELOCATION_MATCH PASS	- -
+006e31e0	_global::OnDialogueStart	596	existing	RELOCATION_MATCH PASS	- -
+006e4cb0	std::list<NSpeechGainManager::CActiveDialogueInfo>::_M_create_node	86	existing	RELOCATION_MATCH PASS	- -
+006e7630	CScriptGameResourceObjectMovie::CScriptGameResourceObjectMovie	95	existing	RELOCATION_MATCH PASS	- -
+006e8ce0	(anonymous namespace)::GetBestAttackerForPlacementVector	294	existing	RELOCATION_MATCH PASS	- -
+006f2c00	`anonymous namespace'::CGetBestFreeProngForAttacker::operator()	468	existing	RELOCATION_MATCH PASS	- -
+006fd040	CSymbolMap::~CSymbolMap	112	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+006fdd60	CGameCameraBase::Update	1659	existing	RELOCATION_MATCH PASS	- -
+00701590	COpinionReactionManager::GetReactionMatchStrength	439	existing	RELOCATION_MATCH PASS	- -
+007018b0	COpinionReactionManager::GetThingAttitudeToPlayerAsString	136	existing	RELOCATION_MATCH PASS	- -
+00702810	CTCQuestCard::IsActivatable	213	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00706510	CTCHeroAttachableAppearanceModifiers::UpdateHiddenMaterials	304	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00706e00	CTCHeroAttachableAppearanceModifiers::~CTCHeroAttachableAppearanceModifiers	182	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+0070b4d0	CTCAnimationComplex::OnCreate	216	existing	RELOCATION_MATCH PASS	- -
+0070b600	CTCAnimationComplex::HasFrameUpdate	3	existing	MATCH PASS	- -
+0070ce10	CAnimSet::UpdateDistanceMoved	495	existing	RELOCATION_MATCH PASS	- -
+0070d940	CAnimateThing::CalcInterpolatedMeshAnim	2395	existing	RELOCATION_MATCH PASS	- -
+00713ee0	NTCScriptedControl::CActionFollowCreature::Update	1153	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00714900	NTCScriptedControl::CActionMoveTo::Update	960	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+007158f0	NTCScriptedControl::CActionFollowCreature::OnCleanup	372	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00716de0	NTCScriptedControl::CActionTalkBase::Update	1514	existing	RELOCATION_MATCH PASS	- -
+0071ad20	CTCEmoteIcon::DrawEmoteTypeIcon	365	existing	RELOCATION_MATCH PASS	- -
+0071b0c0	CTCEmoteIcon::HasFrameUpdate	3	existing	MATCH PASS	- -
+0071c790	CTCHeroMorph::OnInitialActivate	39	existing	RELOCATION_MATCH PASS	- -
+0072a410	CTCActionUseScriptedHook::IsSerialiseCreatable	3	existing	MATCH PASS	- -
+0072a420	CTCActionUseScriptedHook::IsComponentSerialisable	3	existing	MATCH PASS	- -
+0072b260	CTCSpecialAbilities::SetupDrainLifeSpell	198	existing	RELOCATION_MATCH PASS	- -
+0072c790	CTCSpecialAbilities::SetupEnflameSpell	413	existing	RELOCATION_MATCH PASS	- -
+0072c9c0	CTCSpecialAbilities::SetupBattleCharge	224	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+0072caa0	CTCSpecialAbilities::SetupAssassinRush	252	existing	RELOCATION_MATCH PASS	- -
+0072da20	CTCSpecialAbilities::HasFrameUpdate	3	existing	MATCH PASS	- -
+0072da30	CTCSpecialAbilities::IsComponentSerialisable	3	existing	MATCH PASS	- -
+0072eb40	CTCActionUseBuyHouse::ReceivedConfirmation	463	existing	RELOCATION_MATCH PASS	- -
+0072f380	CTCDummyVillager::OnSerialise	968	existing	RELOCATION_MATCH PASS	- -
+007310c0	CTCDoor::UpdateOpenStatusTriggerTypeScript	163	existing	RELOCATION_MATCH PASS	- -
+00732850	CTCClock::OnInitialActivate	247	existing	RELOCATION_MATCH PASS	- -
+00732bc0	CTCClock::HasFrameUpdate	3	existing	MATCH PASS	- -
+00738a00	CAnimationEntry::GetComponent<CAnimComponentCombatMisc>	125	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00741460	NCreatureMode::CModeDrained::GetType	6	existing	MATCH PASS	- -
+007471f0	CTCStealth::DrawPreparePrimitivesForRendering	308	existing	RELOCATION_MATCH PASS	- -
+00747330	CTCStealth::InitialiseSneakSpeed	279	existing	RELOCATION_MATCH PASS	- -
+0074b2b0	CTCCreatureGenerator::CreateCreatures	1208	existing	RELOCATION_MATCH PASS	- -
+0074b770	CTCCreatureGenerator::InitialiseCreatureGenerator	395	existing	RELOCATION_MATCH PASS	- -
+0074bc20	CTCCreatureGenerator::DrawDebugInfo	1290	existing	RELOCATION_MATCH PASS	- -
+0074c130	CTCCreatureGenerator::FrameUpdate	1202	existing	RELOCATION_MATCH PASS	- -
+0074da20	CTCCreatureGenerator::IsComponentSerialisable	3	existing	MATCH PASS	- -
+0074da30	CTCCreatureGenerator::HasFrameUpdate	3	existing	MATCH PASS	- -
+00750530	CTCChest::OnInitialActivate	5	existing	RELOCATION_MATCH PASS	- -
+00750950	CTCChest::HasFrameUpdate	3	existing	MATCH PASS	- -
+00750960	CTCChest::BulletTimeFrameUpdate	5	existing	MATCH PASS	- -
+00750970	CTCChest::IsComponentSerialisable	3	existing	MATCH PASS	- -
+00753380	CTCLook::FrameUpdateHeadInterested	297	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+007534b0	CTCLook::IsPosInViewRange	384	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00753630	CTCLook::InitialiseTurningViaAnimation	528	existing	RELOCATION_MATCH PASS	- -
+00754050	CTCLook::UpdateTurningAnims	588	existing	RELOCATION_MATCH PASS	- -
+00760910	CTCShapeManager::GetPrincipalVector	123	existing	RELOCATION_MATCH PASS	- -
+00761280	NShape::DrawPrimitiveLineOverLandscape	733	existing	RELOCATION_MATCH PASS	- -
+00761560	NShape::CClosedShapeBase::EditorDrawPreparePrimitivesForRendering	186	existing	RELOCATION_MATCH PASS	- -
+00761620	NShape::CTrack::EditorDrawPreparePrimitivesForRendering	288	existing	RELOCATION_MATCH PASS	- -
+00761980	CTCShapeManager::DrawShapes	389	existing	RELOCATION_MATCH PASS	- -
+00765040	NShape::CClosedShapeBase::GetType	3	existing	MATCH PASS	- -
+00768fc0	std::__uninitialized_copy	63	existing	MATCH PASS	MATCH PASS
+00769000	std::__uninitialized_fill_n	55	existing	MATCH PASS	MATCH PASS
+0076ada0	std::vector<std::pair<unsigned long, C3DVector>, std::allocator<std::pair<unsigned long, C3DVector>>>::_M_insert_overflow	209	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0076b120	CArray<std::pair<unsigned long,C3DVector> >::push_back	70	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0076b700	CVectorMap<unsigned long,C3DVector,NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>::CParticleUpdateCCompareVector<unsigned long>>::Insert	83	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0076d2f0	CTCEnemy::AreThingsEnemies	356	existing	RELOCATION_MATCH PASS	- -
+0076d8a0	CTCEnemy::IsComponentSerialisable	3	existing	MATCH PASS	- -
+0076e6a0	CTCWeaponTrail::DrawAddWeaponTrails	951	existing	RELOCATION_MATCH PASS	- -
+0076eb00	CTCWeaponTrail::InitialiseTrails	1080	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0076fc60	std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>::insert	91	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0076fd40	std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>::_M_insert_dispatch	102	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0076fe10	std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>::push_back	25	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0076ff90	std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>::operator=	128	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00770090	std::vector<std::pair<CCharString,CCharString>,std::allocator<std::pair<CCharString,CCharString>>>::~vector	57	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00770200	std::fill	37	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007702b0	std::__uninitialized_fill_n	83	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00770350	std::__destroy_aux	80	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007703b0	CEnginePrimitiveWeaponTrail::CEnginePrimitiveWeaponTrail	144	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007705a0	std::__uninitialized_copy	87	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00770790	std::vector<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>::erase	78	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00770810	std::vector<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>::_M_insert_overflow	258	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00770990	std::vector<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>::_M_fill_insert	260	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00770ac0	CTCWeaponTrail::~CTCWeaponTrail	231	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00770d60	std::vector<std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>::resize	112	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+007735d0	CTCShop::GetAttitudeBuyPriceMultiplier	448	existing	RELOCATION_MATCH PASS	- -
+00773790	CTCShop::GetAttitudeSellPriceMultiplier	448	existing	RELOCATION_MATCH PASS	- -
+007748e0	CTCShop::AddSaleItemPlacesFromThing	596	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00774b40	CTCShop::GetFreeSaleItemPlaces	274	existing	RELOCATION_MATCH PASS	- -
+00774d20	_global::CTCShop_SellHighlightedItem	1149	existing	RELOCATION_MATCH PASS	- -
+00775b40	CTCShop::FrameUpdate	274	existing	RELOCATION_MATCH PASS	- -
+00779950	CTCDRegionExit::IsComponentSerialisable	3	existing	MATCH PASS	- -
+00779960	CTCDRegionExit::HasFrameUpdate	3	existing	MATCH PASS	- -
+00779ef0	CTCDExperienceOrb::OnInitialActivate	567	existing	RELOCATION_MATCH PASS	- -
+0077a430	CTCDExperienceOrb::FrameUpdate	1115	existing	RELOCATION_MATCH PASS	- -
+0077c960	CTCHighlightItem::DoMovement	502	existing	RELOCATION_MATCH PASS	- -
+0077cff0	CTCHighlightItem::HasFrameUpdate	3	existing	MATCH PASS	- -
+0077d230	CTCCreatureHive::Open	243	existing	RELOCATION_MATCH PASS	- -
+0077d330	CTCCreatureHive::FrameUpdate	5	existing	RELOCATION_MATCH PASS	- -
+0077d5b0	CTCHeroCentre::FrameUpdate	1491	existing	RELOCATION_MATCH PASS	- -
+00783850	CTCBoastingCrowdControl::Startup	443	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+007877e0	CTCBob::FrameUpdate	487	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00787ae0	CDefClassBase::GetSubDef<CShipDef>	182	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0078809b	CTCMeleeTrap::InitialiseAnimation	253	existing	RELOCATION_MATCH PASS	- -
+00788406	CTCMeleeTrap::TriggerTrap	239	existing	RELOCATION_MATCH PASS	- -
+007884f5	CTCMeleeTrap::ResetTrap	96	existing	RELOCATION_MATCH PASS	- -
+0078a390	CTCHeroRangedAttacks::FireRangedWeapon	563	existing	RELOCATION_MATCH PASS	- -
+0078a690	CTCHeroRangedAttacks::FrameUpdate	1097	existing	RELOCATION_MATCH PASS	- -
+0078af00	CCreatureAction_HeroLoadRangedWeapon::`scalar deleting destructor'	54	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0078af70	CTCHeroRangedAttacks::HasFrameUpdate	3	existing	MATCH PASS	- -
+0078b7c0	NMaths::GetRootsNumerically<CAnalyseRootsOfBowPullBackFunction>	1390	existing	RELOCATION_MATCH PASS	- -
+0078bd30	CCreatureAction_HeroLoadRangedWeapon::Clone	34	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0078bd60	CCreatureAction_HeroLoadRangedWeapon::CCreatureAction_HeroLoadRangedWeapon	105	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0078e600	CTCDivineWrath::PerEffectInfo::PerEffectInfo	65	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00793370	std::vector<CTCDivineWrath::PerEffectInfo>::_M_insert_overflow	300	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007935d0	std::vector<CTCDivineWrath::PerEffectInfo>::push_back	105	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00793b60	CTCUnholyPower::PerEffectInfo::PerEffectInfo	65	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007981b0	std::vector<CTCUnholyPower::PerEffectInfo>::_M_insert_overflow	300	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00798410	std::vector<CTCUnholyPower::PerEffectInfo>::push_back	105	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007993f0	CTCShopKeeper::WitnessedCrime	698	existing	RELOCATION_MATCH PASS	- -
+007a6760	NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::OnAppearanceDraw	645	existing	RELOCATION_MATCH PASS	- -
+007a71b0	CTCBattleCharge::CTCBattleCharge	439	existing	RELOCATION_MATCH PASS	- -
+007a75f0	CTCBattleCharge::FinalCleanup	243	existing	RELOCATION_MATCH PASS	- -
+007a7d20	CTCBattleCharge::CreateHitEffect	2520	existing	RELOCATION_MATCH PASS	- -
+007a8700	CTCBattleCharge::RushForwards	1243	existing	RELOCATION_MATCH PASS	- -
+007a9e40	CTCAssassinRush::CTCAssassinRush	401	existing	RELOCATION_MATCH PASS	- -
+007aa370	CTCAssassinRush::CleanUpEffects	268	existing	RELOCATION_MATCH PASS	- -
+007aac50	CTCAssassinRush::RushForwards	1336	existing	RELOCATION_MATCH PASS	- -
+007af310	CTCBoss::SetHelperCreature	382	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007af940	std::__uninitialized_fill_n	62	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+007afc40	std::vector::erase	77	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007afd10	std::vector<CIntelligentPointer<CThingAICreature> >::_M_insert_overflow	265	existing	RELOCATION_MATCH PASS	- -
+007afe20	std::vector<CIntelligentPointer<CThingAICreature> >::_M_fill_insert	302	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007b00c0	std::vector<CIntelligentPointer<CThingAICreature> >::resize	116	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007b3120	CTCGuard::FrameUpdate	1592	existing	RELOCATION_MATCH PASS	- -
+007b8230	std::__uninitialized_fill_n	62	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007b90f0	CTCTavernTable::OnInitialActivate	1257	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007b9870	std::vector::erase	77	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007b99e0	std::vector<CIntelligentPointer<CThingObject> >::_M_insert_overflow	265	existing	RELOCATION_MATCH PASS	- -
+007b9b40	std::vector<CIntelligentPointer<CThingObject> >::_M_fill_insert	302	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007b9ec0	std::vector<CIntelligentPointer<CThingObject> >::resize	116	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007b9fc0	CTCTavernBar::CTCTavernBar	54	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007ba550	CTCTavernBar::OnInitialActivate	865	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007baab0	CTCTavernBar::GetInterfaceType	6	existing	MATCH PASS	MATCH PASS
+007baac0	CTCTavernBar::GetClassTypeName	25	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007bbc9f	NThingShot::CTCShotDefinitionThrow::InitMovement	299	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007bd2d1	NThingShot::CTCShotDefinitionThrow::OnSubShotTrigger	598	existing	RELOCATION_MATCH PASS	- -
+007bd527	NThingShot::CTCShotDefinitionProjectilePredictive::OnSubShotTrigger	675	existing	RELOCATION_MATCH PASS	- -
+007bee40	NThingShot::CTCShotDefinitionBase::UpdateFacingDirection	344	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007bfe30	NThingShot::CTCShotDefinitionBase::UpdateCollision	1648	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007c0690	NThingShot::CTCShotDefinitionBase::Init	1088	existing	RELOCATION_MATCH PASS	- -
+007c21a0	NThingShot::CTCShotDefinitionBase::Update	333	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+007c22f0	NThingShot::CTCShotDefinitionBase::OnHitByMelee	397	existing	RELOCATION_MATCH PASS	- -
+007c2800	CFilter_Bind3::operator()	128	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007c2d10	CThingSearchTools::GetAllThingsInRoughArea	704	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007c4430	CTCHealLife::StartHealingEffect	1952	existing	RELOCATION_MATCH PASS	- -
+007c57c0	CTCGhostSword::AddSword	1519	existing	RELOCATION_MATCH PASS	- -
+007c9160	CTCFireballSpell::OnKill	5	existing	RELOCATION_MATCH PASS	- -
+007c9180	CTCFireballSpell::FinishSpell	549	existing	RELOCATION_MATCH PASS	- -
+007c95b0	CTCFireballSpell::HasFrameUpdate	3	existing	MATCH PASS	- -
+007c99f0	CTCCreatureGeneratorCreator::FrameUpdate	1123	existing	RELOCATION_MATCH PASS	- -
+007cacb0	CTCHeroReceiveItems::GlobalUpdate	2974	existing	RELOCATION_MATCH PASS	- -
+007de710	CTCWallMount::AttachObject	2578	existing	RELOCATION_MATCH PASS	- -
+007e1fc0	CTCAmbientBird::FrameUpdate	843	existing	RELOCATION_MATCH PASS	- -
+007e2a60	CTCFineDialogue::GlobalUpdate	707	existing	DIFFER(707v707) PASS	- -
+007e4430	CTCWillResponse::IsThingForcePushable	165	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+007e4e30	CTCBetting::FrameUpdate	645	existing	RELOCATION_MATCH PASS	- -
+007e5230	CTCBetting::ProcessInput	817	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007e5570	CTCBetting::GetPlayersMoney	262	existing	RELOCATION_MATCH PASS	- -
+007e5820	CDefClassBase::GetSubDef<CBettingDef>	182	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007e5910	CTCBetting::HasFrameUpdate	3	existing	MATCH PASS	- -
+007e6450	CTCOracleMinigame::UpdateTints	756	existing	RELOCATION_MATCH PASS	- -
+007e7c90	CTCFireheartMinigame::DrawPreparePrimitivesForRendering	230	existing	RELOCATION_MATCH PASS	- -
+007e7fd0	CCreatureAction_Read::CCreatureAction_Read	117	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007e8050	CCreatureAction_Read::scalar deleting destructor	43	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007e82c0	CCreatureAction_Read::Clone	65	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007eb6a0	CTCActionUseSearch::OnActionUse	748	existing	RELOCATION_MATCH PASS	- -
+007ebea0	CTCActionUseBed::OnActionUse	2145	existing	RELOCATION_MATCH PASS	- -
+007ec710	CTCActionUseBed::GlobalUpdate	1516	existing	RELOCATION_MATCH PASS	- -
+007ed830	CCreatureAction_ShowItemToThing::`scalar deleting destructor'	54	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007ed9f0	CCreatureAction_ShowItemToThing::Clone	34	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007eda20	CCreatureAction_ShowItemToThing::CCreatureAction_ShowItemToThing	105	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+007ef200	CTCCarriedActionUseExpression::OnActionUse	734	existing	RELOCATION_MATCH PASS	- -
+007ef710	CTCDecapitation::Decapitate	1244	existing	RELOCATION_MATCH PASS	- -
+007f24e0	CTCLightningOrb::FrameUpdate	453	existing	RELOCATION_MATCH PASS	- -
+007f7c10	std::__find_if	600	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+007f8bd0	CTCAnimatingObject::BulletTimeFrameUpdate	5	existing	MATCH PASS	- -
+007f8c20	CTCAnimatingObject::AddQueuedAnimation	221	existing	RELOCATION_MATCH PASS	- -
+007f8f30	CTCAnimatingObject::PlayDefaultAnimation	222	existing	RELOCATION_MATCH PASS	- -
+007f90a0	CTCAnimatingObject::OnInitialActivate	5	existing	RELOCATION_MATCH PASS	- -
+007f9960	CTCTargetingSpirit::UpdateTargetList	551	existing	RELOCATION_MATCH PASS	- -
+007fc210	CTCKraken::CreateTentacles	1245	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+007fc9d0	CTCKraken::FrameUpdate	704	existing	RELOCATION_MATCH PASS	- -
+007fd650	CTCDPhysicalObstruction::FrameUpdate	448	existing	RELOCATION_MATCH PASS	- -
+007fe990	CTCSingleUserActionPoints::OnCreate	351	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00802610	CTCTargetingPlayer::GetPTargetedThing	42	existing	RELOCATION_MATCH PASS	- -
+008028d0	`anonymous namespace'::GetTargetingRangeForTargetType	648	existing	RELOCATION_MATCH PASS	- -
+00802e00	CTCTargetingPlayer::SetPTargetedThing	990	existing	RELOCATION_MATCH PASS	- -
+008031e0	CTCTargetingPlayer::GetPBestThingForMeleeAttack	152	existing	RELOCATION_MATCH PASS	- -
+00803280	CTCTargetingPlayer::UpdateTargetThreatening	551	existing	RELOCATION_MATCH PASS	- -
+00803540	CTCTargetingPlayer::UpdateTargetedPositionRandomWalk	1108	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00803d60	CTCTargetingPlayer::UpdateProjectileTargeting	699	existing	RELOCATION_MATCH PASS	- -
+00804020	CTCTargetingPlayer::UpdateTargetList	5587	existing	RELOCATION_MATCH PASS	- -
+00805600	CTCTargetingPlayer::FrameUpdate	641	existing	RELOCATION_MATCH PASS	- -
+00807a90	std::remove_copy_if	222	existing	RELOCATION_MATCH PASS	- -
+00809030	(anonymous namespace)::CThingFilter_IsInTargetingRangeAndFOV::CThingFilter_IsInTargetingRangeAndFOV	166	existing	RELOCATION_MATCH PASS	- -
+00809270	CTargetPointFilter_IsStealableStockItem::operator()	89	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+008093d0	CThingSearchTools::GetAllThings<CThing,std::vector<CThing *,std::allocator<CThing *>>,CThingFilter_None>	125	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00809a70	CThingSearchTools::GetAllThingsInRoughArea	652	existing	RELOCATION_MATCH PASS	- -
+00809d60	std::remove_copy_if	213	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00809f80	std::__find_if	382	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+0080a550	CThingSearchTools::GetAllThingsInRoughArea	652	existing	RELOCATION_MATCH PASS	- -
+0080ecc0	CThingSearchTools::GetAllThingsInRoughArea	643	existing	RELOCATION_MATCH PASS	- -
+008100d0	CTCDExplosiveTrail::Create	280	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008101f0	CTCDExplosiveTrail::FrameUpdate	1914	existing	RELOCATION_MATCH PASS	- -
+00811760	NEntityEvents::CEventHitBase::CEventHitBase	201	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00814bf0	CTCHitLocations::GetPDefaultHitLocation	4	existing	MATCH PASS	MATCH PASS
+00815370	NHitLocations::CHitLocation::GetClosestPointToPos2D	38	existing	MATCH PASS	MATCH PASS
+00816aa0	CTCHitLocations::GetPCombatFirstHitLocationIntersectionWithFiniteLine	5	existing	RELOCATION_MATCH PASS	- -
+00816ac0	CTCHitLocations::OnInitialActivate	421	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00817b40	CDefinitionManager::GetDef<CArmourDef>	108	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0082a570	CMiniMapDisplay::DrawMarker	792	existing	RELOCATION_MATCH PASS	- -
+0082b7e0	CMiniMapDisplay::DrawMarkers	541	existing	RELOCATION_MATCH PASS	- -
+00830f20	CThingAICreature::AnimExists	183	existing	RELOCATION_MATCH PASS	- -
+00833c00	CThingAICreature::DrawPreparePrimitivesForRendering	2300	existing	RELOCATION_MATCH PASS	- -
+00835bd0	CThingDeadCreature::PreloadDeadAnimation	75	existing	RELOCATION_MATCH PASS	- -
+00835e30	CThingDeadCreature::SetupDeadAnimation	392	existing	RELOCATION_MATCH PASS	- -
+008365f0	std::for_each<std::pair<unsigned long, CAnimationEntry> const *, CDeadCreatureAnimPreloader>	119	existing	RELOCATION_MATCH PASS	- -
+00837b30	CThingTrackNode::DrawPreparePrimitivesForRendering	314	existing	RELOCATION_MATCH PASS	- -
+00839940	OnHit	5195	existing	RELOCATION_MATCH PASS	- -
+0083b6b0	CThingVillage::DrawPreparePrimitivesForRendering	309	existing	RELOCATION_MATCH PASS	- -
+0083c800	CThingSwitch::TriggerPlayerResetWhenLeaves	388	existing	RELOCATION_MATCH PASS	- -
+0083ca90	CThingSwitch::SwitchTriggerPlayerOnlyOnceInArea	369	existing	RELOCATION_MATCH PASS	- -
+0083d2e0	CThingMarker::DrawPreparePrimitivesForRendering	372	existing	RELOCATION_MATCH PASS	- -
+0083dc80	CThingPhysicalSwitch::DrawPreparePrimitivesForRendering	309	existing	RELOCATION_MATCH PASS	- -
+0083e1f0	CThingScriptUIDReplacer::CThingScriptUIDReplacer	1973	existing	RELOCATION_MATCH PASS	- -
+00842260	CCreatureAction_DowseFire::PerformAction	1	existing	MATCH PASS	- -
+00842400	CCreatureAction_PlayConversationAnimation::CCreatureAction_PlayConversationAnimation	81	existing	RELOCATION_MATCH PASS	- -
+00844600	CCreatureAction_Read::PerformAction	222	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00846710	CCreatureAction_PerformExpression::Initialise	1192	existing	RELOCATION_MATCH PASS	- -
+00846bc0	CCreatureAction_PerformExpression::FrameUpdate	527	existing	RELOCATION_MATCH PASS	- -
+00846dd0	CCreatureAction_PerformExpression::FinishAction	1685	existing	RELOCATION_MATCH PASS	- -
+00847520	CCreatureAction_PerformExpressionExtended::FinishAction	1122	existing	RELOCATION_MATCH PASS	- -
+00848db0	CCreatureAction_GetInBed::PerformAction	343	existing	RELOCATION_MATCH PASS	- -
+0084b270	CCreatureAction_LearnExpression::`scalar deleting destructor'	54	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0084b2b0	CCreatureAction_Drink::`scalar deleting destructor'	54	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0084b3e0	CCreatureAction_DowseFire::`scalar deleting destructor'	54	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0084bed0	CCreatureAction_LearnExpression::Clone	34	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0084bf00	CCreatureAction_LearnExpression::CCreatureAction_LearnExpression	105	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0084bf70	CCreatureAction_Drink::Clone	34	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0084bfa0	CCreatureAction_Drink::CCreatureAction_Drink	105	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0084c510	CCreatureAction_DowseFire::Clone	34	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0084c540	CCreatureAction_DowseFire::CCreatureAction_DowseFire	117	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0084cde0	NCameraModes::CBase::IsTrackMeleeOpponentsAutoFOVChange	10	existing	MATCH PASS	- -
+0084cf40	NCameraModes::CBase::SetRightStickLookAround	24	existing	MATCH PASS	- -
+0084cf60	NCameraModes::CBase::SetLeftStickLookAround	24	existing	MATCH PASS	- -
+0084d2c0	NCameraModes::CBase::UpdateSubComponents	35	existing	MATCH PASS	MATCH PASS
+0084d2f0	NCameraModes::CBase::IsCameraOcclusionFromTo	1181	existing	RELOCATION_MATCH PASS	- -
+0084d7a0	NCameraModes::CBase::GetDefaultRollAngle	7	existing	MATCH PASS	- -
+0084d7b0	NCameraModes::CBase::GetDefaultObservedPositionZOffset	7	existing	MATCH PASS	- -
+0084d7c0	NCameraModes::CBase::IsRaiseUpOnHeroNearby	7	existing	MATCH PASS	- -
+0084d7d0	NCameraModes::CBase::IsStretchAroundHero	7	existing	MATCH PASS	- -
+0084d8b0	CBase::GetObservedThingCurrentMeshHeight	81	existing	RELOCATION_MATCH PASS	- -
+0084d910	NCameraModes::CBase::UpdateCameraStretchAroundHero	542	existing	RELOCATION_MATCH PASS	- -
+0084dc10	NCameraModes::CBase::FrameUpdate	966	existing	RELOCATION_MATCH PASS	- -
+0084e110	NCameraModes::CBase::Init	136	existing	RELOCATION_MATCH PASS	- -
+0084e420	NCameraModes::CBase::CBase	357	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0084e590	CBase::UpdateTrackMeleeOpponents	593	existing	RELOCATION_MATCH PASS	- -
+0084f850	CThingSearchTools::GetAllThingsInRoughArea<const CThingCreatureBase,std::vector<const CThingCreatureBase*>,CFilter_Bind2<CThingFilter_IsCreatureThreatTo,CThingFilter_IsAwareOfThing> >	607	existing	RELOCATION_MATCH PASS	- -
+00853320	NCameraModes::CScriptModuleBase::GetViewPosInFocalPlane	458	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00854180	NCameraModes::CScriptModuleSpline::Update	364	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00854720	CCreatureAction_SpiritReturnToHero::PerformAction	104	existing	RELOCATION_MATCH PASS	- -
+00855500	CCreatureAction_BlockRespond::Initialise	892	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00856040	_global::ProcessFramesRunningForOnHitWithParams	266	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008565b0	CCombatActionBase::GetAnimationIndex	6	existing	MATCH PASS	- -
+008571a0	CCombatActionBase::GetAnimationTransitionInTime	21	existing	RELOCATION_MATCH PASS	- -
+008575c0	CCombatActionBase::GetNextPos	1032	existing	RELOCATION_MATCH PASS	- -
+00857dc0	CCombatActionBase::SetCombatAnimation	120	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00858130	CCombatActionBase::ProcessPossibleCreatureStrikeEvent	719	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00858400	CCombatActionBase::ProcessPossibleProneThingsStrikeEvent	400	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00858590	CCombatActionBase::ProcessPossibleShotStrikeEvent	540	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008587b0	CCombatActionBase::ProcessPossibleObjectStrikeEvent	622	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00859040	_global::GetThingDoingDamageFromCreatureAndEventName	411	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+008591e0	CCombatActionBase::PerformPossibleDamageAction	1146	existing	RELOCATION_MATCH PASS	- -
+00859ec0	CCombatActionBase::SetUpCombatAnimationNotes	44	existing	RELOCATION_MATCH PASS	- -
+00859ef0	CCombatActionBase::OnAnimationLoaded	1196	existing	RELOCATION_MATCH PASS	- -
+0085b5b0	CThingSearchTools::GetAllThings	365	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+0085c470	NCameraModes::CMoveOnCylinder::Update	857	existing	RELOCATION_MATCH PASS	- -
+0085c7d0	NCameraModes::CMoveOnCylinder::OnInit	332	existing	RELOCATION_MATCH PASS	- -
+00864f80	NCreatureHitNotification::CFlash::CFlash	71	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00864ff0	CTCCreatureHitNotification::DrawHitNotification	227	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008651b0	CTCCreatureHitNotification::SetHitNotification	1161	existing	RELOCATION_MATCH PASS	- -
+00865650	std::__uninitialized_copy	93	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008657e0	std::vector<NCreatureHitNotification::CFlash>::_M_insert_overflow	208	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008658b0	std::vector<NCreatureHitNotification::CFlash,std::allocator<NCreatureHitNotification::CFlash>>::push_back	59	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00865eb0	CCombatAction_GenericStrikeResponseKnockdownRecoverBase::Initialise	144	existing	RELOCATION_MATCH PASS	- -
+00865f40	CCombatAction_GenericStrikeResponseBase::Initialise	1161	existing	RELOCATION_MATCH PASS	- -
+008664f0	CCombatAction_GenericStrikeResponseKnockdown::Initialise	2028	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00867200	CCombatAction_GenericResponseToExplosion::Initialise	1182	existing	RELOCATION_MATCH PASS	- -
+00867a70	CCombatAction_GenericStrikeResponseKnockdown::CCombatAction_GenericStrikeResponseKnockdown	116	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00867b40	CCombatAction_GenericStrikeResponseKnockdown::FinishAction	468	existing	RELOCATION_MATCH PASS	- -
+00867d20	CCombatAction_GenericResponseToExplosion::FinishAction	507	existing	RELOCATION_MATCH PASS	- -
+008699a0	std::_Rb_tree<EObjectAugmentationType,std::pair<EObjectAugmentationType const ,float>,std::_Select1st<std::pair<EObjectAugmentationType const ,float> >,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const ,float> > >::find	71	existing	MATCH PASS	MATCH PASS
+00871d30	NCameraModes::CStringAndCageBase::GetZCoord	26	existing	RELOCATION_MATCH PASS	- -
+00871e80	NCameraModes::CZTargetNew::GetDefaultRollAngle	7	existing	MATCH PASS	- -
+00871e90	NCameraModes::CZTargetNew::GetDefaultObservedPositionZOffset	7	existing	MATCH PASS	- -
+00871fd0	NCameraModes::CStringAndCageBase::UpdateXYVars	124	existing	RELOCATION_MATCH PASS	- -
+00872110	NCameraModes::CStringAndCageBase::UpdateAutoGoBehind	447	existing	RELOCATION_MATCH PASS	- -
+00872af0	NCameraModes::CZTargetNew::GetCameraPosition	971	existing	RELOCATION_MATCH PASS	- -
+00873450	NCameraModes::CSACCombat::GetDefaultFOV	4	existing	MATCH PASS	- -
+00873460	NCameraModes::CSACCombat::IsAutoGoBehind	7	existing	MATCH PASS	- -
+00873470	NCameraModes::CSACCombat::GetAutoGoBehindTime	7	existing	MATCH PASS	- -
+00873930	NCameraModes::CLookAtFront::CLookAtFrontInit::Alloc	221	existing	RELOCATION_MATCH PASS	- -
+00873a80	NCameraModes::CSimplePointBase::IsUseRightStickLookAround	7	existing	MATCH PASS	- -
+00873bc0	NCameraModes::CPCMouseLook::Recentre	481	existing	RELOCATION_MATCH PASS	- -
+00873e10	NCameraModes::CPCMouseLook::Update	2386	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00874790	NCameraModes::CPCMouseLook::OnInit	752	existing	RELOCATION_MATCH PASS	- -
+008764e0	NCameraModes::DrawPyramid	1340	existing	RELOCATION_MATCH PASS	- -
+008771a0	NCameraModes::CTools::GetThingPointIntersectionFromTo	1264	existing	RELOCATION_MATCH PASS	- -
+00878be0	NCameraModes::CProjectileWeapon::GetPosFromParams	244	existing	RELOCATION_MATCH PASS	- -
+0087b600	NCameraModes::CProjectileWeapon::IsFinished	7	existing	MATCH PASS	- -
+0087b820	NCameraModes::CTrack::GoBehindPlayer	10	existing	MATCH PASS	- -
+0087b910	NCameraModes::CTrack::UpdateDesiredPos	209	existing	RELOCATION_MATCH PASS	- -
+0087bd40	NCameraModes::CRotateAround::GetDefaultFOV	7	existing	MATCH PASS	- -
+0087bd50	NCameraModes::CRotateAround::GetDefaultRollAngle	7	existing	MATCH PASS	- -
+0087bd60	NCameraModes::CRotateAround::GetDefaultObservedPositionZOffset	7	existing	MATCH PASS	- -
+0087bd70	NCameraModes::CRotateAround::Update	451	existing	RELOCATION_MATCH PASS	- -
+0087c660	CTurningAnimCompare::operator()	76	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087c6b0	CTurningAnimCompare::operator()	146	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087cd50	CCreatureAction_InterruptableMidAttackAutoTurn::PerformAction	145	existing	RELOCATION_MATCH PASS	- -
+0087cfe0	CCreatureAction_InterruptableMidAttackAutoTurn::SetupTurningAnimation	1447	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087d590	CCreatureAction_InterruptableMidAttackAutoTurn::Initialise	1215	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087da90	std::__median	184	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087db50	std::__find_if	198	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087dc30	std::__unguarded_linear_insert	95	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087dca0	std::__push_heap	166	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087ddd0	std::remove_copy_if	63	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087de50	std::__adjust_heap	161	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087dfa0	std::__unguarded_partition	172	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087e0d0	std::__make_heap	77	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087e150	CAnimationEntry::GetComponent<CAnimComponentCombatFlourishTargetOffset>	125	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087e1d0	CAnimationEntry::GetComponent<CAnimComponentStrikeResponseAnim>	125	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087e250	std::__linear_insert	123	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087e370	std::__insertion_sort	50	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087e3b0	std::sort_heap	80	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087e400	std::__final_insertion_sort	75	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087e450	std::__partial_sort	152	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087e530	std::__introsort_loop	136	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0087e610	std::sort	69	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+0087e860	CCombatAction_KickThingOnGround::Initialise	880	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+0087ebd0	CCombatAction_KickThingOnGround::FinishAction	218	existing	RELOCATION_MATCH PASS	- -
+0087ee70	CCombatAction_StabThing::PerformAction	1219	existing	RELOCATION_MATCH PASS	- -
+0087f3a0	CCombatAction_KickThingOnGround::PerformAction	2422	existing	RELOCATION_MATCH PASS	- -
+008860d0	NEnvironmentInternal::CEnvironmentLookupTexture::LookupFloatColour	134	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008865c0	NEnvironmentInternal::CBlendedEnvironmentTheme::BuildFromSource	1962	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00888410	NEnvironmentInternal::CEnvironmentThemeSetDay::Build	180	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00888a60	NEnvironmentInternal::CEnvironmentThemeResourcePallette::Build	289	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00889950	std::__copy<NEnvironmentInternal::CBlendedEnvironmentTheme*, NEnvironmentInternal::CBlendedEnvironmentTheme*, int>	73	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00889f00	std::vector<NEnvironmentInternal::CBlendedEnvironmentTheme, std::allocator<NEnvironmentInternal::CBlendedEnvironmentTheme>>::operator=	323	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0088a070	std::vector<NEnvironmentInternal::CBlendedEnvironmentTheme, std::allocator<NEnvironmentInternal::CBlendedEnvironmentTheme>>::_M_insert_overflow	255	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0088a350	std::vector<NEnvironmentInternal::CBlendedEnvironmentTheme, std::allocator<NEnvironmentInternal::CBlendedEnvironmentTheme>>::push_back	62	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0088a410	std::__uninitialized_copy<NEnvironmentInternal::CEnvironmentThemeSetDay*, NEnvironmentInternal::CEnvironmentThemeSetDay*>	46	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0088a440	std::uninitialized_fill_n<NEnvironmentInternal::CEnvironmentThemeSetDay*, unsigned int, NEnvironmentInternal::CEnvironmentThemeSetDay>	42	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0088a490	std::__copy_backward<NEnvironmentInternal::CEnvironmentThemeSetDay*, NEnvironmentInternal::CEnvironmentThemeSetDay*, int>	66	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0088a5b0	std::fill<NEnvironmentInternal::CEnvironmentThemeSetDay*, NEnvironmentInternal::CEnvironmentThemeSetDay>	37	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0088a5e0	std::__copy<NEnvironmentInternal::CEnvironmentThemeSetDay*, NEnvironmentInternal::CEnvironmentThemeSetDay*, int>	66	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0088a700	std::vector<NEnvironmentInternal::CEnvironmentThemeSetDay, std::allocator<NEnvironmentInternal::CEnvironmentThemeSetDay>>::_M_insert_overflow	286	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0088a860	std::vector<NEnvironmentInternal::CEnvironmentThemeSetDay, std::allocator<NEnvironmentInternal::CEnvironmentThemeSetDay>>::_M_fill_insert	324	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0088a9c0	std::vector<NEnvironmentInternal::CEnvironmentThemeSetDay, std::allocator<NEnvironmentInternal::CEnvironmentThemeSetDay>>::resize	104	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0088aa30	std::vector<NEnvironmentInternal::CEnvironmentThemeSetDay, std::allocator<NEnvironmentInternal::CEnvironmentThemeSetDay>>::resize	50	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0088df80	CGameScriptInterface::HeroGoDigging	20	existing	RELOCATION_MATCH PASS	- -
+0088fcc0	CGameScriptInterface::GiveHeroAbility	52	existing	RELOCATION_MATCH PASS	- -
+0088fe00	CGameScriptInterface::AddLogBookEntry	44	existing	RELOCATION_MATCH PASS	- -
+00890550	CGameScriptInterface::IsRegionLoadedAndPreloaded	81	existing	RELOCATION_MATCH PASS	- -
+00890670	CGameScriptInterface::IsHeroInProjectileWeaponMode	20	existing	RELOCATION_MATCH PASS	- -
+00890b70	CGameScriptInterface::PreloadNewScene	29	existing	RELOCATION_MATCH PASS	- -
+008916a0	CGameScriptInterface::SheatheHeroWeapons	115	existing	RELOCATION_MATCH PASS	- -
+00892df0	CGameScriptInterface::ClearAllRumbles	53	existing	RELOCATION_MATCH PASS	- -
+00894aa0	CGameScriptInterface::BeginLoadingMesh	232	existing	RELOCATION_MATCH PASS	- -
+00895430	CGameScriptInterface::IsDPadButtonHeldForExpression	102	existing	RELOCATION_MATCH PASS	- -
+008956b0	CGameScriptInterface::EntityTeleportToHeroPosition	262	existing	RELOCATION_MATCH PASS	- -
+00895a90	CGameScriptInterface::HeroGoFishing	99	existing	RELOCATION_MATCH PASS	- -
+00896390	CGameScriptInterface::OpenChest	711	existing	RELOCATION_MATCH PASS	- -
+00896b60	CGameScriptInterface::KickOffQuestStartScreen	445	existing	RELOCATION_MATCH PASS	- -
+00897fa0	CGameScriptInterface::MakeHeroCarryItemInHand	541	existing	RELOCATION_MATCH PASS	- -
+00898600	CGameScriptInterface::RemoveAllHeroWeapons	205	existing	RELOCATION_MATCH PASS	- -
+00898bb0	CGameScriptInterface::GiveHeroItem	129	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0089a270	CGameScriptInterface::SetThingAsKilled	92	existing	RELOCATION_MATCH PASS	- -
+0089c8a0	CGameScriptInterface::IsDeedWitnessed	104	existing	RELOCATION_MATCH PASS	- -
+0089d750	CGameScriptInterface::CancelUsingAbility	97	existing	RELOCATION_MATCH PASS	- -
+0089feb0	CGameScriptInterface::AddCrimeCommitted	559	existing	RELOCATION_MATCH PASS	- -
+008a12a0	CGameScriptInterface::GetNumHousesOwned	95	existing	RELOCATION_MATCH PASS	- -
+008a7980	CGameScriptInterface::EntityStopFollowing	228	existing	RELOCATION_MATCH PASS	- -
+008a7a70	CGameScriptInterface::TeleportAllFollowersToHeroPosition	738	existing	RELOCATION_MATCH PASS	- -
+008a8260	CGameScriptInterface::GetHeroSummonedCreaturesList	466	existing	RELOCATION_MATCH PASS	- -
+008a8c60	CGameScriptInterface::EntitySetAsSittingOnFloor	472	existing	RELOCATION_MATCH PASS	- -
+008a9020	CGameScriptInterface::CreatureGeneratorSetFamily	216	existing	RELOCATION_MATCH PASS	- -
+008a9dd0	CGameScriptInterface::AddNewRumourToCategory	34	existing	RELOCATION_MATCH PASS	- -
+008a9e30	CGameScriptInterface::AddGossipVillage	34	existing	RELOCATION_MATCH PASS	- -
+008a9e60	CGameScriptInterface::AddGossipFactionToCategory	34	existing	RELOCATION_MATCH PASS	- -
+008ae5e0	CTCAIScratchpad::AddGossip	115	existing	RELOCATION_MATCH PASS	- -
+008ae660	CTCAIScratchpad::AddGossip	81	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008ae810	CTCAIScratchpad::AddGossipVillages	115	existing	RELOCATION_MATCH PASS	- -
+008ae890	CTCAIScratchpad::AddGossipVillages	81	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008aea40	CTCAIScratchpad::AddGossipFactions	115	existing	RELOCATION_MATCH PASS	- -
+008aeac0	CTCAIScratchpad::AddGossipFactions	81	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008b8050	CCreatureAction_PlayCombatAnimation::CCreatureAction_PlayCombatAnimation	141	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008b8700	CCreatureAction_PlayCombatAnimation::`scalar_deleting_destructor'	30	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008b8840	CCreatureAction_PlayCombatAnimation::Clone	83	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008bac40	CCreatureAction_FinishFireballSpell::FinishAction	452	existing	RELOCATION_MATCH PASS	- -
+008c64f0	CCreatureAction_TrollThrowProjectile::Initialise	682	existing	RELOCATION_MATCH PASS	- -
+008c8080	CCreatureAction_BanditKingAttack::IsToCauseRecoil	87	existing	RELOCATION_MATCH PASS	- -
+008c80e0	CCreatureAction_BanditKingStuck::IsToCauseRecoil	77	existing	RELOCATION_MATCH PASS	- -
+008c8130	CCreatureAction_BanditKingUnstuck::IsToCauseRecoil	77	existing	RELOCATION_MATCH PASS	- -
+008c8550	CCreatureAction_BanditKingUnstuck::Initialise	586	existing	RELOCATION_MATCH PASS	- -
+008c8c30	CCreatureAction_BanditKingLunge::FinishAction	830	existing	RELOCATION_MATCH PASS	- -
+008d06c0	CGameScriptThing::IsUsable	98	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+008d0820	CGameScriptThing::IsOpenDoor	124	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008d09d0	CGameScriptThing::GetActivationTriggerStatus	106	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+008d0ac0	CGameScriptThing::GetCurrentScriptPriority	97	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+008d0b30	CGameScriptThing::IsSneaking	99	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+008d55a0	CCreatureAction_FireMissileWeapon::Initialise	486	existing	RELOCATION_MATCH PASS	- -
+008d6ac0	NCreatureMode::CModeSitBase::AnimUpdate	446	existing	RELOCATION_MATCH PASS	- -
+008d9b00	NCreatureMode::CModeScorpionKingVulnerable::AnimUpdate	408	existing	RELOCATION_MATCH PASS	- -
+008da7a0	NCreatureMode::CModeDrained::OnDeactivate	227	existing	RELOCATION_MATCH PASS	- -
+008dd0f0	NCreatureMode::CModeScorpionKingVulnerable::OnActivate	1513	existing	RELOCATION_MATCH PASS	- -
+008df3a0	NCreatureMode::CModeScorpionKingVulnerable::Recover	359	existing	RELOCATION_MATCH PASS	- -
+008e0060	NCreatureMode::CModeGuildmasterPowerUpShield::OnActivate	839	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008e03b0	NCreatureMode::CModeGuildmasterPowerUpSpeed::OnActivate	811	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008e0a10	NCreatureMode::CModeScorpionKingVulnerable::FrameUpdate	776	existing	RELOCATION_MATCH PASS	- -
+008e3760	NCreatureMode::CModeScorpionKingVulnerable::GetType	6	existing	MATCH PASS	- -
+008e3770	NCreatureMode::CModeScorpionKingVulnerable::GetAnimFilter	4	existing	MATCH PASS	- -
+008e7040	CMeleeCombatAbilityDef::IsAbilityValid	588	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+008f78e0	NCombatActionHelpers::GetDustCreationHelperNames	112	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008f7bd0	NCombatActionHelpers::CreateFootEffectForCreature	390	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008fa610	NCameraModes::CPhysicsForceModelBase::Reset	1	existing	MATCH PASS	- -
+008fa660	NCameraModes::CPhysicsForceModelBase::FrameUpdate	366	existing	MATCH PASS	- -
+008fa800	NCameraModes::CPhysicsForceModelBase::DoAttractToPoint	496	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+008fac30	NCameraModes::CPhysicsForceModelBase::DoThemeEvasion	372	existing	RELOCATION_MATCH PASS	- -
+008faf70	NCameraModes::CPhysicsForceModelBase::DoThingEvasion	510	existing	RELOCATION_MATCH PASS	- -
+008fc050	NCameraModes::CPhysicsForceModelBase::UpdateScan<std::list<CPhysicsMeshObject,std::allocator<CPhysicsMeshObject> > >	984	existing	RELOCATION_MATCH PASS	- -
+008fca40	std::transform	193	existing	RELOCATION_MATCH PASS	- -
+008fcb50	NCameraModes::CPhysicsForceModelGotoOutsideSimple::DoThingEvasion	17	existing	MATCH PASS	- -
+008fcb70	NCameraModes::CPhysicsForceModelGotoOutsideSimple::DoThemeEvasion	17	existing	MATCH PASS	- -
+008fcb90	NCameraModes::CPhysicsForceModelGotoOutsideSimple::DoGroundEvasion	17	existing	MATCH PASS	- -
+008fcbb0	NCameraModes::CPhysicsForceModelGotoOutsideSimple::DoCreatureEvasion	17	existing	MATCH PASS	- -
+008fcc60	NCameraModes::CPhysicsCoordRigid::FrameUpdate	263	existing	RELOCATION_MATCH PASS	- -
+008fcd70	NCameraModes::CPhysicsForceModelRigid::DoThingEvasion	17	existing	MATCH PASS	- -
+008fcd90	NCameraModes::CPhysicsForceModelRigid::DoThemeEvasion	17	existing	MATCH PASS	- -
+008fcdb0	NCameraModes::CPhysicsForceModelRigid::DoGroundEvasion	17	existing	MATCH PASS	- -
+008fcdd0	NCameraModes::CPhysicsForceModelRigid::DoCreatureEvasion	17	existing	MATCH PASS	- -
+008fcdf0	NCameraModes::CPhysicsForceModelRigid::DoVelocityDamping	17	existing	MATCH PASS	- -
+0090c540	CAIStateGroup_MinionGuardFollowPlayer::Update	299	existing	RELOCATION_MATCH PASS	- -
+00910df0	CAIStateGroup_MinionGuardHeardYellForHelp::Update	500	existing	RELOCATION_MATCH PASS	- -
+00919240	CAIStateGroup_LookAtInterestingThings::FindInterestingThing	508	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00919780	CThingSearchTools::GetAllThingsInRoughArea<CThingGameObject, std::vector<CThingGameObject *, std::allocator<CThingGameObject *>>, CThingFilter_HasTC>	590	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0091c6a0	CAIStateGroup_NymphAttack::Update	786	existing	RELOCATION_MATCH PASS	- -
+0091d190	CAIStateGroup_MinionReactToApology::Update	270	existing	RELOCATION_MATCH PASS	- -
+0091ddd0	CAIStateGroup_HoverAllAroundTest::Update	626	existing	RELOCATION_MATCH PASS	- -
+0091ec30	CAIStateGroup_CreatureRangedCombat2::Update	1047	existing	RELOCATION_MATCH PASS	- -
+009215e0	CAIStateGroup_MinionFollowThing::SetThingToNotAvoid	72	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00921870	CAIStateGroup_MinionFollowThing::Cleanup	286	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00922860	CAIStateGroup_Drunk::Update	1612	existing	RELOCATION_MATCH PASS	- -
+00924930	`anonymous namespace'::CCreatureAction_KrakenHighAttackLoop::FinishAction	344	existing	RELOCATION_MATCH PASS	- -
+00924b90	`anonymous namespace'::CCreatureAction_KrakenRoarLoop::FinishAction	219	existing	RELOCATION_MATCH PASS	- -
+00926060	CAIStateGroup_WifeGiveYouGift::Update	386	existing	RELOCATION_MATCH PASS	- -
+00926690	std::__push_heap	198	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00926850	std::__adjust_heap	258	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00927450	std::__pop_heap	92	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009274b0	std::__make_heap	102	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00927810	std::sort_heap	174	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00927910	std::__partial_sort	276	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0092b900	CAIStateGroup_OnHeroPush::Update	827	existing	RELOCATION_MATCH PASS	- -
+0092c520	CAIStateGroup_MinionSleep::IsInSleepTime	64	existing	RELOCATION_MATCH PASS	- -
+0092da20	CAIStateGroup_MinionSleep::Update	1802	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+0092e300	CCreatureAction_GetInBed::CCreatureAction_GetInBed	177	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0092e3c0	CCreatureAction_GetInBed::GetAnimExtraFlags	6	existing	MATCH PASS	- -
+0092e3d0	CCreatureAction_GetInBed::IsUsingAnimationMovement	3	existing	MATCH PASS	- -
+0092e3e0	CCreatureAction_GetInBed::`scalar deleting destructor'	65	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0092e7e0	CCreatureAction_GetInBed::Clone	34	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0092e810	CCreatureAction_GetInBed::CCreatureAction_GetInBed	127	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0092ee10	CAIStateGroup_MinionReactToPlayerInteraction::UpdateWaitingForConfirmation	1059	existing	RELOCATION_MATCH PASS	- -
+0092fab0	CAIStateGroup_MinionReactToPlayerInteraction::TestOrDoInteraction	2508	existing	RELOCATION_MATCH PASS	- -
+00930480	CAIStateGroup_MinionReactToPlayerInteraction::Update	1513	existing	RELOCATION_MATCH PASS	- -
+009334f0	CAIStateGroup_MinionGuardReactToBribe::Update	1347	existing	RELOCATION_MATCH PASS	- -
+00938380	CAIStateGroup_UsesSeat::SitInSeat	499	existing	RELOCATION_MATCH PASS	- -
+009392a0	CAIStateGroup_SitRoundCampfire::Update	761	existing	RELOCATION_MATCH PASS	- -
+0093ef30	CAIStateGroup_VillageTaskPatrol::InitCreaturePosition	1161	existing	RELOCATION_MATCH PASS	- -
+00940bf0	CAIStateGroup_KidWatchHopscotch::Update	1563	existing	RELOCATION_MATCH PASS	- -
+009425f0	CAIStateGroup_WorkAtSchool::MoveAndFace	218	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00948880	CAIStateGroup_GoToPub::Drink	1206	existing	RELOCATION_MATCH PASS	- -
+00949580	CAIStateGroup_GoToPub::WalktoSeatAndSit	808	existing	RELOCATION_MATCH PASS	- -
+0094b840	CAIStateGroup_SitInPub::GetBenchWithOnePersonSittingThere	100	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+00955620	CAIStateGroup_MazeDefensiveMeleeCombat::Update	1647	existing	RELOCATION_MATCH PASS	- -
+00955c90	CAIStateGroup_MazeTutorialBattle::Update	970	existing	RELOCATION_MATCH PASS	- -
+009580e0	CAIStateGroup_MinionReactToTrespassing::IsStillRunnable	295	existing	RELOCATION_MATCH PASS	- -
+009582d0	CAIStateGroup_MinionReactToTrespassing::Update	1098	existing	RELOCATION_MATCH PASS	- -
+00958840	CAIStateGroup_MinionReactToCrime::Update	724	existing	RELOCATION_MATCH PASS	- -
+0095ef80	CAIStateGroup_OpinionReactionRoot::IsRunnable	1528	existing	RELOCATION_MATCH PASS	- -
+00960120	CAIStateGroup_DeedReactionRoot::Update	1600	existing	RELOCATION_MATCH PASS	- -
+009609b0	CAIStateGroup_DeedReactionRoot::IsRunnable	1352	existing	RELOCATION_MATCH PASS	- -
+0096b100	CAIStateGroup_WhisperPotionCombat::Update	1269	existing	RELOCATION_MATCH PASS	- -
+0096cd70	CAIStateGroup_EatAtTable::Update	578	existing	RELOCATION_MATCH PASS	- -
+0096db60	?A0x6cb5dcbb::CCreatureAction_ScreamerIntoAggressive::CCreatureAction_ScreamerIntoAggressive	58	existing	RELOCATION_MATCH PASS	- -
+0096dba0	?A0x6cb5dcbb::CCreatureAction_ScreamerIntoAggressive::IsToFaceTargetAtStart	3	existing	MATCH PASS	- -
+0096dbb0	?A0x6cb5dcbb::CCreatureAction_ScreamerIntoAggressive::IsToFaceTarget	3	existing	MATCH PASS	- -
+0096ddb0	CAIStateGroup_ScreamerPursueTarget::OnReplace	401	existing	RELOCATION_MATCH PASS	- -
+0096df50	CAIStateGroup_ScreamerPursueTarget::Update	1150	existing	RELOCATION_MATCH PASS	- -
+0096e3f0	?A0x6cb5dcbb::CCreatureAction_ScreamerIntoAggressive::`scalar deleting destructor'	30	existing	RELOCATION_MATCH PASS	- -
+0096e510	?A0x6cb5dcbb::CCreatureAction_ScreamerIntoAggressive::Clone	47	existing	RELOCATION_MATCH PASS	- -
+00972490	CAIStateGroup_JackOfBladesStage2::OnActivate	254	existing	RELOCATION_MATCH PASS	- -
+00972670	CAIStateGroup_JackOfBladesStage3::OnActivate	437	existing	RELOCATION_MATCH PASS	- -
+00972990	CAIStateGroup_JackOfBladesStage1::OnActivate	803	existing	RELOCATION_MATCH PASS	- -
+00974770	CAIStateGroup_JackOfBladesStage1::PowerUpSword	807	existing	RELOCATION_MATCH PASS	- -
+00978790	(anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()	286	existing	RELOCATION_MATCH PASS	- -
+0097abf0	(anonymous namespace)::CThingCompare_InDirectionOfAndNearestToHeuristicBitch::operator()	286	existing	RELOCATION_MATCH PASS	- -
+0097e140	`anonymous namespace'::GetPBestTargetToFaceForCreature	190	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+0097e270	CAIStateGroupBase::SetThingToNotAvoid	92	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0097e2d0	CAIStateGroupBase::SetProximityForDirectApproach	82	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0097e380	CAIStateGroupBase::AIAction_MoveToThingProximity	1286	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0097e890	CAIStateGroupBase::AIAction_MoveToPosProximity	876	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0097ec00	CAIStateGroupBase::AIAction_MoveToPos	854	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0097fea0	CAIStateGroupBase::AIAction_FindAGuardAndYellForHelp	1533	existing	RELOCATION_MATCH PASS	- -
+009804a0	CAIStateGroupBase::AIAction_FleeToThingProximity	719	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00981410	CAIStateGroupBase::AIAction_InteractWith	2703	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009824e0	CDefinitionManager::GetDef<CVillagerInteractionsDef>	104	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00982610	CTCEntityEvents::GetEvent<NEntityEvents::CEventVillagerInteraction, NEntityEvents::CIsEventOfType>	141	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00996390	CDataInputStream::ReadPresizedString	334	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00996cc0	CMemoryDataOutputStream::Write	129	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099a960	CDiskFileWin32::Read	290	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099e4b0	CCharString::CCharString	15	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099e9b0	CCharString::UnassignString	87	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099ea60	CCharString::AllocStringData	124	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099eae0	CCharString::~CCharString	12	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099eaf0	CCharString::MakeOwnCopyOfData	78	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099ec30	CCharString::CCharString	61	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099ed10	CCharString::GetAsLowerCase	271	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099ee20	CCharString::GetAsUpperCase	278	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099ef90	CCharString::Reserve	24	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099f0a0	CCharString::operator+=	96	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099f100	CCharString::operator+=	122	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099f570	_global::operator+	130	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0099f9b0	_global::GFBoolToCharString	145	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009a0300	CBasicString<char>::SetString	135	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009a04e0	CBasicString<char>::Append	107	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009a0590	CBasicString<char>::CBasicString	72	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009a05e0	CBasicString<char>::CBasicString	59	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009a06b0	CBasicString<char>::Insert	196	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009a3460	`anonymous namespace'::ReadTextFileIntoArray	424	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009a3640	`anonymous namespace'::InitializeStreamingFontTextureCache	1490	existing	RELOCATION_MATCH PASS	- -
+009bc900	_global::WordWrapText	204	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+009bcef0	CMovieSubtitles::GetCharWidthW	120	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009bd460	CMovieSubtitles::ParseSubtitles	1193	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009c3510	CFileInstaller::CActiveFile::OnReadFinished	25	existing	RELOCATION_MATCH PASS	HEADER_POLICY -
+009c3530	CFileInstaller::SetDirtyDiscError	72	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009c4330	CFileInstaller::CActiveFile::CActiveFile	173	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009c4440	CFileInstaller::IsFileCopyNecessary	609	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009c53a0	CFileInstaller::ProcessReads	674	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009e5ad0	CSymbolMap::ParseBuffer	349	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009e5c90	CSymbolMap::LoadFromFile	373	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+009f18f0	CGameEventDataPackage::GetData	166	new	MATCH PASS	MATCH PASS
+009f2d60	CSurface::CSurface	55	existing	- -	RELOCATION_MATCH PASS
+00a0be30	CCamera::SetView	68	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a0fd90	WordWrap_SetCallback	21	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a0fdb0	WordWrap_SetOption	196	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a0fe80	_global::IsNonBeginningChar	737	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a10170	_global::IsNonEndingChar	197	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a10240	_global::IsEastAsianChar	105	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a102b0	_global::WordWrap_CanBreakLineAt	92	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a10560	_global::WordWrap_FindNextLineA	433	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a10720	_global::WordWrap_TokenizeW	222	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a10800	_global::WordWrap_TokenizeA	338	existing	RELOCATION_MATCH PASS	LEAF_MISMATCH(?WordWrap_TokenizeA@@YIHPBDPAPAD@Z) PASS
+00a10a60	WordWrap_String::TokenizeW	281	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a112f0	CMatrix3x4::TransformPlane	316	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a12ee0	CPhysicsMeshObject::GetNavigationLevelVolumes	1144	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+00a23900	CMeshDataBankEntry::FreeDeviceSpecificResources	1	existing	MATCH PASS	- -
+00a23910	CMeshDataBankEntry::`scalar deleting destructor'	31	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a23c50	C3DMeshInfo::BeginLoadingTextures	3	existing	MATCH PASS	- -
+00a23c60	C3DMeshInfo::AreTexturesLoaded	3	existing	MATCH PASS	- -
+00a23c70	C3DMeshInfo::FreeDeviceSpecificResources	1	existing	MATCH PASS	- -
+00a23ce0	_global::GetMember_float0x14_00a23ce0	4	existing	MATCH PASS	- -
+00a244e0	C3DMeshLODInfo::Sizeof	62	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a24520	C3DMeshLODInfo::BuildMesh	847	existing	RELOCATION_MATCH PASS	- -
+00a248f0	C3DMeshInfo::C3DMeshInfo	56	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a24930	C3DMeshInfo::~C3DMeshInfo	105	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a24cd0	C3DMeshInfo::Reset	80	new	MATCH PASS	MATCH PASS
+00a24d70	C3DAnimationInfo::CAnimationData::BuildSharedAnimation	414	existing	RELOCATION_MATCH PASS	- -
+00a24f30	CPhysicsMeshInfo::~CPhysicsMeshInfo	41	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a25970	C3DAnimationInfo::~C3DAnimationInfo	120	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a25b20	C3DAnimationInfo::CAnimationData::Sizeof	161	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a25bd0	CPhysicsMeshInfo::BeginLoading	321	existing	RELOCATION_MATCH PASS	- -
+00a26170	C3DMeshInfo::Sizeof	279	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a26290	C3DAnimationInfo::CAnimationData::UpdateSize	18	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a26410	CMeshBankStateBlock::CLODStateBlock::GetBoneLODs	164	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a265b0	C3DAnimationInfo::Sizeof	25	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a26660	CMeshDataBank::NotifyBankSize	201	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a26830	C3DAnimationInfo::BuildSharedAnimation	43	existing	RELOCATION_MATCH PASS	- -
+00a26aa0	C3DAnimationInfo::Preload	43	existing	RELOCATION_MATCH PASS	- -
+00a26ad0	C3DAnimationInfo::BuildAnimationInstance	383	existing	RELOCATION_MATCH PASS	- -
+00a26d40	CMeshDataBank::NotifyEntryAdded	744	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a276d0	CMeshDataBank::InitialiseEntry	1330	existing	RELOCATION_MATCH PASS	- -
+00a28370	CCountedPointer<CMeshDataBankEntry>::DeleteData	11	existing	MATCH PASS	MATCH PASS
+00a291a0	std::fill<CMeshDataBankEntry **, CMeshDataBankEntry *>	31	existing	MATCH PASS	MATCH PASS
+00a29270	std::__uninitialized_fill_n<CCountedPointer<CMeshDataBankEntry> *, unsigned int, CCountedPointer<CMeshDataBankEntry>>	46	existing	MATCH PASS	MATCH PASS
+00a29d20	CCountedPointer<CMeshDataBankEntry>::Reset	103	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2a400	C3DMeshInfo::C3DMeshInfo	178	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2a4f0	C3DAnimationInfo::C3DAnimationInfo	82	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2a610	std::__uninitialized_copy<CCountedPointer<CMeshDataBankEntry> *, CCountedPointer<CMeshDataBankEntry> *>	50	existing	MATCH PASS	MATCH PASS
+00a2a650	std::uninitialized_fill_n<CCountedPointer<CMeshDataBankEntry> *, unsigned int, CCountedPointer<CMeshDataBankEntry>>	46	existing	MATCH PASS	MATCH PASS
+00a2a8f0	std::__copy_backward<CCountedPointer<CMeshDataBankEntry> *, CCountedPointer<CMeshDataBankEntry> *, int>	119	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2ae20	std::__uninitialized_copy<C3DMeshInfo *, C3DMeshInfo *>	46	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2ae80	std::__uninitialized_copy<CPhysicsMeshInfo *, CPhysicsMeshInfo *>	71	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2aed0	std::__uninitialized_fill_n<CPhysicsMeshInfo *, unsigned int, CPhysicsMeshInfo>	67	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2af20	std::__uninitialized_copy<C3DAnimationInfo *, C3DAnimationInfo *>	114	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2afa0	std::__uninitialized_fill_n<C3DAnimationInfo *, unsigned int, C3DAnimationInfo>	107	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2b030	std::vector<C3DMeshInfo, std::allocator<C3DMeshInfo>>::_M_allocate_and_copy<C3DMeshInfo *>	78	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2b120	std::fill<CCountedPointer<CMeshDataBankEntry> *, CCountedPointer<CMeshDataBankEntry>>	94	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2b340	std::__copy<CCountedPointer<CMeshDataBankEntry> *, CCountedPointer<CMeshDataBankEntry> *, int>	115	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2b6b0	C3DMeshInfo::`scalar deleting destructor'	30	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2b740	CPhysicsMeshInfo::`scalar deleting destructor'	61	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2bc70	std::__copy	67	existing	RELOCATION_MATCH PASS	- -
+00a2bd20	std::__destroy_aux<CCountedPointer<CMeshDataBankEntry> *>	76	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2bd70	C3DAnimationInfo::`scalar deleting destructor'	30	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2be00	std::vector<CMeshDataBankEntry *, std::allocator<CMeshDataBankEntry *>>::_M_insert_overflow	216	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2bff0	std::vector<C3DMeshInfo, std::allocator<C3DMeshInfo>>::_M_clear	50	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2c030	std::vector<CPhysicsMeshInfo, std::allocator<CPhysicsMeshInfo>>::_M_clear	50	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2c070	std::vector<C3DAnimationInfo, std::allocator<C3DAnimationInfo>>::_M_clear	50	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2c0f0	std::vector<CMeshDataBankEntry *, std::allocator<CMeshDataBankEntry *>>::_M_fill_insert	276	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2c210	std::vector<C3DMeshInfo, std::allocator<C3DMeshInfo>>::reserve	145	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2c2b0	std::vector<CPhysicsMeshInfo, std::allocator<CPhysicsMeshInfo>>::reserve	163	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2c360	std::vector<C3DAnimationInfo, std::allocator<C3DAnimationInfo>>::reserve	203	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2c7f0	std::vector<C3DMeshInfo, std::allocator<C3DMeshInfo>>::_M_insert_overflow	286	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2c960	std::vector<CPhysicsMeshInfo, std::allocator<CPhysicsMeshInfo>>::_M_insert_overflow	267	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2cac0	std::vector<C3DAnimationInfo, std::allocator<C3DAnimationInfo>>::_M_insert_overflow	257	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2d0e0	std::vector<CMeshDataBankEntry *, std::allocator<CMeshDataBankEntry *>>::resize	87	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2d140	std::vector<C3DMeshInfo, std::allocator<C3DMeshInfo>>::push_back	59	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2d190	std::vector<CPhysicsMeshInfo, std::allocator<CPhysicsMeshInfo>>::push_back	85	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2d200	std::vector<C3DAnimationInfo, std::allocator<C3DAnimationInfo>>::push_back	59	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2d4d0	std::vector<CCountedPointer<CMeshDataBankEntry>, std::allocator<CCountedPointer<CMeshDataBankEntry>>>::_M_insert_overflow	218	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2d710	CMeshBankStateBlock::~CMeshBankStateBlock	85	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2d960	std::vector<CCountedPointer<CMeshDataBankEntry>, std::allocator<CCountedPointer<CMeshDataBankEntry>>>::_M_fill_insert	300	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2dbc0	std::vector<CCountedPointer<CMeshDataBankEntry>, std::allocator<CCountedPointer<CMeshDataBankEntry>>>::resize	88	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a2de90	std::vector<CCountedPointer<CMeshDataBankEntry>, std::allocator<CCountedPointer<CMeshDataBankEntry>>>::resize	32	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3e520	CSoundManagerLH::StopMusic	24	existing	MATCH PASS	- -
+00a3e830	CSoundManagerLH::SetMonitorAllowedPostStopTailDurationMS	24	existing	MATCH PASS	- -
+00a3ed30	CSoundManagerLH::FindByName	82	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3ed90	CSoundManagerLH::AddAtmos2Map	65	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3ee50	CSoundManagerLH::FindByNamePair	126	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+00a3eed0	CSoundManagerLH::SetChannelGain	46	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3f140	CSoundManagerLH::NewAtmos	272	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3f250	CSoundManagerLH::NewChannel	236	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3f340	CSoundManagerLH::DeleteAllAtmoses	184	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3f800	std::__copy_backward<std::pair<CCharString, CSoundAtmosLH *> *, std::pair<CCharString, CSoundAtmosLH *> *, int>	61	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3fbc0	std::__uninitialized_copy<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *>	64	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3fc00	std::__uninitialized_fill_n<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, unsigned int, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	60	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3fc40	std::__uninitialized_copy<std::pair<CCharString, CSoundAtmosLH *> *, std::pair<CCharString, CSoundAtmosLH *> *>	52	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3fc80	std::__uninitialized_fill_n<std::pair<CCharString, CSoundAtmosLH *> *, unsigned int, std::pair<CCharString, CSoundAtmosLH *>>	48	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3fdc0	std::swap<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	123	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a3fe60	std::__copy_backward<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, int>	84	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a40040	std::__copy<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, int>	84	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a40370	std::__unguarded_linear_insert<std::pair<CCharString, CSoundAtmosLH *> *, std::pair<CCharString, CSoundAtmosLH *>, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	89	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a403f0	std::__push_heap<std::pair<CCharString, CSoundAtmosLH *> *, int, std::pair<CCharString, CSoundAtmosLH *>, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	141	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a404d0	CVectorMap<CCharString, CSoundAtmosLH *, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>::LowerBound	86	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a40590	std::__median<std::pair<CCharString, CSoundAtmosLH *>, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	193	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a40660	std::__unguarded_partition<std::pair<CCharString, CSoundAtmosLH *> *, std::pair<CCharString, CSoundAtmosLH *>, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	170	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a40730	std::__linear_insert<std::pair<CCharString, CSoundAtmosLH *> *, std::pair<CCharString, CSoundAtmosLH *>, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	137	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a407c0	std::__unguarded_insertion_sort_aux<std::pair<CCharString, CSoundAtmosLH *> *, std::pair<CCharString, CSoundAtmosLH *>, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	57	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a40820	std::__unguarded_linear_insert<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	189	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a408e0	std::__adjust_heap<std::pair<CCharString, CSoundAtmosLH *> *, int, std::pair<CCharString, CSoundAtmosLH *>, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	184	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a409a0	std::__push_heap<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, int, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	249	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a40af0	CVectorMap<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>::LowerBound	217	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a40c10	std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, std::allocator<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>>::erase	84	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a40d00	std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, std::allocator<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>>::_M_clear	57	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a40df0	std::__unguarded_partition<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	241	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a40ef0	std::__insertion_sort<std::pair<CCharString, CSoundAtmosLH *> *, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	66	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a40f50	std::__linear_insert<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	150	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+00a40ff0	std::__unguarded_insertion_sort_aux<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	69	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a410a0	std::__adjust_heap<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, int, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	339	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41200	std::__make_heap<std::pair<CCharString, CSoundAtmosLH *> *, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>, std::pair<CCharString, CSoundAtmosLH *>, int>	88	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41260	std::__pop_heap_aux<std::pair<CCharString, CSoundAtmosLH *> *, std::pair<CCharString, CSoundAtmosLH *>, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	109	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41390	std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, std::allocator<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>>::_M_insert_overflow	229	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41480	std::vector<std::pair<CCharString, CSoundAtmosLH *>, std::allocator<std::pair<CCharString, CSoundAtmosLH *>>>::_M_insert_overflow	248	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a415d0	std::__insertion_sort<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	78	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41630	std::__pop_heap<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, int>	131	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a416e0	std::__make_heap<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, int>	117	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41840	std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, std::allocator<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>>::push_back	84	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a418a0	std::vector<std::pair<CCharString, CSoundAtmosLH *>, std::allocator<std::pair<CCharString, CSoundAtmosLH *>>>::push_back	72	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a418f0	std::__final_insertion_sort<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	80	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41960	std::sort_heap<std::pair<CCharString, CSoundAtmosLH *> *, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	169	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41a70	CVectorMap<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>::Insert	86	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41ad0	CVectorMap<CCharString, CSoundAtmosLH *, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>::Insert	135	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41b60	std::__partial_sort<std::pair<CCharString, CSoundAtmosLH *> *, std::pair<CCharString, CSoundAtmosLH *>, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	189	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41c20	std::sort_heap<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	130	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41cd0	std::__partial_sort<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	122	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+00a41d50	std::__introsort_loop<std::pair<CCharString, CSoundAtmosLH *> *, std::pair<CCharString, CSoundAtmosLH *>, int, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	171	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41e20	std::sort<std::pair<CCharString, CSoundAtmosLH *> *, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>	115	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a41ea0	std::__introsort_loop<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>, int, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	401	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+00a42040	CVectorMap<CCharString, CSoundAtmosLH *, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>::Sort	25	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a42060	std::sort<std::pair<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *> *, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>	82	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a420c0	CVectorMap<CCharString, CSoundAtmosLH *, CKeyPairCompareLess<CCharString, CSoundAtmosLH *>>::Update	32	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a420e0	CVectorMap<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>::Sort	25	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a42100	CVectorMap<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *, CKeyPairCompareLess<std::pair<CCharString, CCharString>, CSoundAtmosChannelLH *>>::Update	32	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a42140	CPlane::Initialise	36	existing	MATCH PASS	LEAF_MISMATCH(?Initialise@CPlane@@QAE_NABVC3DVector@@M@Z) PASS
+00a4c1c0	C3DAnimation2::Sizeof	12	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00a5c5e0	CSimpleMemoryPool::CalculateMemoryAllocatedByPool	29	existing	MATCH PASS	MATCH PASS
+00aa66b0	C3DMeshFileXVertexDataChunk::ReadFromFile	592	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00aa6960	C3DMeshFileXTriangleStripChunk::ReadFromFile	246	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00aab910	CSoundEmitterLH::CActiveSound::CActiveSound	71	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00aabf60	CSoundEmitterLH::PlaySample	620	existing	RELOCATION_MATCH PASS	- -
+00aac1d0	CSoundEmitterLH::PlayAtmos	266	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00aac5e0	CSoundEmitterLH::GetActiveSampleInfo	136	existing	RELOCATION_MATCH PASS	- -
+00ab0790	C3DAnimFileBoneMaskChunk::ReadFromFile	223	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00ac6750	C3DMeshFileClothChunk::ReadFromFile	583	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00ad8af0	CVertexGroupBlock::SharesGroupWith	188	new	MATCH PASS	MATCH PASS
+00ad9380	CVertexGroupBlockOptimiser::PaintCurrentBlockSegment	130	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00aeeba0	NParticleEngine::CParticleEmitter::StartFrame	890	existing	RELOCATION_MATCH PASS	- -
+00af5090	NParticleEngine = CParticleSystem::ClearParticle	657	existing	RELOCATION_MATCH PASS	- -
+00af5430	NParticleEngine::CParticleSystem::ClearDecal	607	existing	RELOCATION_MATCH PASS	- -
+00afcc30	NParticleEngine::CPSCRenderSprite::PreparePrimitives	5274	existing	RELOCATION_MATCH PASS	- -
+00aff0a0	NParticleEngine::CPSCRenderMesh::Initialise	266	existing	RELOCATION_MATCH PASS	- -
+00b01900	NParticleEngine::CPSCRenderMesh::AddToBoundingSphere	3777	existing	RELOCATION_MATCH PASS	- -
+00b03ca0	NParticleEngine::CPSCRenderMesh::PreparePrimitives	6468	existing	RELOCATION_MATCH PASS	- -
+00b07570	NParticleEngine::CPSCSingleSprite::ClearAllPrimitives	93	existing	MATCH PASS	- -
+00b087c0	NParticleEngine::CPSCSingleSprite::PreparePrimitives	2967	existing	RELOCATION_MATCH PASS	- -
+00b19c60	NParticleEngine::CPSCLight::PreparePrimitives	2516	existing	RELOCATION_MATCH PASS	- -
+00b1f200	NParticleEngine::CPSCDecalRenderer::PreparePrimitives	3195	existing	RELOCATION_MATCH PASS	- -
+00b232f0	CIEngine::SetEnvironmentalEffectsAlwaysUpdate	3	existing	MATCH PASS	- -
+00b23300	CIEngine::SetWorld	3	existing	MATCH PASS	- -
+00b23310	CIEngine::WorldFrameUpdate	3	existing	MATCH PASS	- -
+00b23320	CIEngine::PausedWorldFrameUpdate	1	existing	MATCH PASS	- -
+00b23330	CIEngine::SetVideoOptions	5	existing	MATCH PASS	- -
+00b23340	CIEngine::Refresh	1	existing	MATCH PASS	- -
+00b23350	CIEngine::CheckPrimitiveVisibility	5	existing	MATCH PASS	- -
+00b23360	CIEngine::GetPrimitiveDrawDistanceFactor	7	existing	RELOCATION_MATCH PASS	- -
+00b23370	CIEngine::AddPrimitive	3	existing	MATCH PASS	- -
+00b233a0	CIEngine::SetPrimitiveAnimation	3	existing	MATCH PASS	- -
+00b233b0	CIEngine::SetPrimitivePosition	3	existing	MATCH PASS	- -
+00b233c0	CIEngine::AddChildPrimitive	5	existing	MATCH PASS	- -
+00b233f0	CIEngine::GetChildPrimitiveHandle	3	existing	MATCH PASS	- -
+00b23400	CIEngine::ClearChildPrimitive	3	existing	MATCH PASS	- -
+00b23410	CIEngine::ClearAllChildPrimitives	3	existing	MATCH PASS	- -
+00b23420	CIEngine::SetAttachedPrimitive	3	existing	MATCH PASS	- -
+00b23450	CIEngine::GetEditorAnimation	5	existing	MATCH PASS	- -
+00b23460	CIEngine::AddCustomMorphTexture	5	existing	MATCH PASS	- -
+00b23470	CIEngine::GetStaticMapUpdatePassCount	3	existing	MATCH PASS	- -
+00b23490	CIEngine::IsStaticMapNeedingUpdate	5	existing	MATCH PASS	- -
+00b234a0	CIEngine::UpdateStaticMap	3	existing	MATCH PASS	- -
+00b234b0	CIEngine::CloseStaticMapFile	1	existing	MATCH PASS	- -
+00b234c0	CIEngine::AddMap	3	existing	MATCH PASS	- -
+00b234d0	CIEngine::RemoveMap	3	existing	MATCH PASS	- -
+00b234e0	CIEngine::SetMapAsLoaded	3	existing	MATCH PASS	- -
+00b234f0	CIEngine::SetMapAsUnloaded	3	existing	MATCH PASS	- -
+00b23500	CIEngine::SetMapVisibilityAllMaps	3	existing	MATCH PASS	- -
+00b23510	CIEngine::SetMapVisibility	3	existing	MATCH PASS	- -
+00b23520	CIEngine::AreaChanged	3	existing	MATCH PASS	- -
+00b23530	CIEngine::OnActivate	5	existing	MATCH PASS	- -
+00b23540	CIEngine::OnDeactivate	5	existing	MATCH PASS	- -
+00b23550	CIEngine::IsActive	4	existing	MATCH PASS	- -
+00b23560	CIEngine::SetStaticMapFileForUse	3	existing	MATCH PASS	- -
+00b23570	CIEngine::SetLandscapeDebugTintColour	3	existing	MATCH PASS	- -
+00b23580	CIEngine::ReloadLocalDetailDefs	1	existing	MATCH PASS	- -
+00b23590	CIEngine::StartNewScene	3	existing	MATCH PASS	- -
+00b235a0	CIEngine::CutscenePreload	3	existing	MATCH PASS	- -
+00b235b0	CIEngine::CutsceneAddCameraAngle	3	existing	MATCH PASS	- -
+00b235c0	CIEngine::ChangeCameraAngle	1	existing	MATCH PASS	- -
+00b235d0	CIEngine::IsPreloaded	3	existing	MATCH PASS	- -
+00b235f0	CIEngine::SetScreenColourFilter	3	existing	MATCH PASS	- -
+00b23600	CIEngine::SetSpotlightShadowMode	3	existing	MATCH PASS	- -
+00b23620	CIEngine::UpdateDebugOverlay	3	existing	MATCH PASS	- -
+00b23630	CIEngine::EnableDebugOverlay	3	existing	MATCH PASS	- -
+00b23640	CIEngine::SetGlobalLightingParameters	3	existing	MATCH PASS	- -
+00b23650	CIEngine::Set2DPrimitiveLightingParameters	3	existing	MATCH PASS	- -
+00b23660	CIEngine::SetRenderTargetTexture	3	existing	MATCH PASS	- -
+00b23670	CIEngine::AllocateTextureFromEngineResourcePools	5	existing	MATCH PASS	- -
+00b23680	CIEngine::FreeTextureFromEngineResourcePools	3	existing	MATCH PASS	- -
+00b23690	CIEngine::GetLoadingMemoryPool	3	existing	MATCH PASS	- -
+00b236a0	CIEngine::GetAnimationMemoryPool	3	existing	MATCH PASS	- -
+00b236b0	CIEngine::GetScratchBufferTextureManager	3	existing	MATCH PASS	- -
+00b236c0	CIEngine::DeallocateShadowBuffer	3	existing	MATCH PASS	- -
+00b236d0	CIEngine::ReallocateShadowBuffer	1	existing	MATCH PASS	- -
+00b236e0	CIEngine::Enable3DSceneRendering	3	existing	MATCH PASS	- -
+00b236f0	CIEngine::Is3DSceneRenderingEnabled	3	existing	MATCH PASS	- -
+00b23700	CIEngine::Enable2DSceneRendering	3	existing	MATCH PASS	- -
+00b23710	CIEngine::Is2DSceneRenderingEnabled	3	existing	MATCH PASS	- -
+00b23720	CIEngine::OverrideRain	3	existing	MATCH PASS	- -
+00b23730	CIEngine::OverrideSnow	3	existing	MATCH PASS	- -
+00b23740	CIEngine::RenderColorFilteredQuad	3	existing	MATCH PASS	- -
+00b23750	CIEngine::CIEngine	22	existing	RELOCATION_MATCH PASS	- -
+00b23770	CIEngine::`scalar deleting destructor'	36	existing	RELOCATION_MATCH PASS	- -
+00b23a10	CEngine::CutscenePreload	51	existing	MATCH PASS	- -
+00b23a50	CEngine::ChangeCameraAngle	20	existing	RELOCATION_MATCH PASS	- -
+00b23a70	CEngine::IsPreloaded	20	existing	MATCH PASS	- -
+00b23b50	CEngine::SetCamera	41	existing	RELOCATION_MATCH PASS	- -
+00b23b90	CEngine::SetEnvironmentalEffectsAlwaysUpdate	19	existing	RELOCATION_MATCH PASS	- -
+00b23bc0	CEngine::SetPersistentPrimitive	31	existing	RELOCATION_MATCH PASS	- -
+00b23c00	CEngine::SetSpotlightShadowMode	27	existing	RELOCATION_MATCH PASS	- -
+00b23c80	CEngine::SetAttachedPrimitive	11	existing	RELOCATION_MATCH PASS	- -
+00b23cf0	CEngine::ConvertScreenPosToWorldPos	5	existing	MATCH PASS	- -
+00b23d00	CEngine::GetPrimitiveDrawDistanceFactor	24	existing	RELOCATION_MATCH PASS	- -
+00b23d90	CEngine::IsStaticMapNeedingUpdate	5	existing	MATCH PASS	- -
+00b23da0	CEngine::UpdateStaticMap	3	existing	MATCH PASS	- -
+00b23dd0	CEngine::AreaChanged	3	existing	MATCH PASS	- -
+00b23de0	CEngine::OnActivate	5	existing	MATCH PASS	- -
+00b23df0	CEngine::SetLandscapeDebugTintColour	3	existing	MATCH PASS	- -
+00b23e70	CEngine::ReloadLocalDetailDefs	1	existing	MATCH PASS	- -
+00b23e80	CEngine::UpdateDebugOverlay	3	existing	MATCH PASS	- -
+00b23e90	CEngine::EnableDebugOverlay	3	existing	MATCH PASS	- -
+00b23ec0	CEngine::SetScreenColourFilter	33	existing	RELOCATION_MATCH PASS	- -
+00b23ef0	CEngine::SetRenderTargetTexture	3	existing	MATCH PASS	- -
+00b23f00	CEngine::SetSeaBodyToRender	57	existing	RELOCATION_MATCH PASS	- -
+00b23f60	CEngine::GetScratchBufferTextureManager	11	existing	RELOCATION_MATCH PASS	- -
+00b23fc0	CEngine::Is3DSceneRenderingEnabled	10	existing	MATCH PASS	- -
+00b23fd0	CEngine::Enable2DSceneRendering	35	existing	MATCH PASS	- -
+00b24000	CEngine::Is2DSceneRenderingEnabled	12	existing	MATCH PASS	- -
+00b24030	CEngine::WorldFrameUpdate	143	existing	RELOCATION_MATCH PASS	- -
+00b240c0	CEngine::PausedWorldFrameUpdate	140	existing	RELOCATION_MATCH PASS	- -
+00b242d0	CEngine::ConvertWorldPosToScreenPos	293	existing	RELOCATION_MATCH PASS	- -
+00b24400	CEngine::ConvertScreenPosToWorldPosAtViewDistance	238	existing	RELOCATION_MATCH PASS	- -
+00b244f0	CEngine::PeekVideoOptionsDef	14	existing	MATCH PASS	- -
+00b24850	CEngine::SetDefaultRenderStates	4344	existing	RELOCATION_MATCH PASS	- -
+00b25c00	CEngine::RenderColorFilteredQuad	124	existing	RELOCATION_MATCH PASS	- -
+00b25c80	CEngine::GetLoadingMemoryPool	55	existing	RELOCATION_MATCH PASS	- -
+00b25cc0	CEngine::GetAnimationMemoryPool	55	existing	RELOCATION_MATCH PASS	- -
+00b260b0	CEngine::CEngine	280	existing	RELOCATION_MATCH PASS	- -
+00b261d0	CEngine::~CEngine	238	existing	RELOCATION_MATCH PASS	- -
+00b26360	CEngine::Initialise	5174	existing	RELOCATION_MATCH PASS	- -
+00b277a0	CEngine::LoadNewScene	1446	existing	RELOCATION_MATCH PASS	- -
+00b27d90	CEngine::Render	325	existing	RELOCATION_MATCH PASS	- -
+00b28b40	CIEngine::PeekGlobalDiffuseColour	23	existing	MATCH PASS	- -
+00b2aa20	CEngine::PreChangeResolution	3	existing	MATCH PASS	- -
+00b2aa30	CEngine::PostChangeResolution	5	existing	MATCH PASS	- -
+00b2aa40	CEngine::GetStaticMapUpdatePassCount	6	existing	MATCH PASS	- -
+00b2b000	CEngineSurfaceCompositionManager::BeginBankUpdate	74	existing	RELOCATION_MATCH PASS	- -
+00b2d9f0	CEngineSurfaceCompositionManager::UpdateDiskCache	807	existing	RELOCATION_MATCH PASS	- -
+00b33390	CEnginePrimitiveRenderer::ProcessPrimitiveStats	396	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00b39080	CEngineInternalAttachedPrimitive::GetParentTransformAnimatedMesh	846	existing	RELOCATION_MATCH PASS	- -
+00b39fb0	CEnginePrimitiveAttachmentManager::UpdatePrimitives	284	existing	RELOCATION_MATCH PASS	- -
+00b4b830	CEngineShadowRenderer::UninitialiseTextures	77	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00b4b880	CEngineShadowRenderer::OnReleaseDefaultPoolResources	5	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00b4d210	CEngineShadowRenderer::~CEngineShadowRenderer	171	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00b4d2c0	CEngineShadowRenderer::PostLayerRender	162	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00b4f510	CEngineShadowRenderer::PreLayerRender	967	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+00b4fc10	CEngineShadowRenderer::ChangeVideoOptionShadowQuality	41	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00b50370	CEngineShadowRenderer::CEngineShadowRenderer	406	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00b50b50	CEngineShadowRenderer::GetConsoleEnableFunctionName	25	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00b50b80	CEngineShadowRenderer::`scalar deleting destructor'	30	existing	- -	RELOCATION_MATCH PASS
+00b81820	CEngineSimulationManager::FrameStart	433	existing	RELOCATION_MATCH PASS	- -
+00b81f30	CEngineClothSimulationStaticMesh::RunSimulation	455	existing	RELOCATION_MATCH PASS	- -
+00b84470	CEngineSubPrimitiveRenderer::CEngineSubPrimitiveRenderer	270	existing	RELOCATION_MATCH PASS	- -
+00b905a0	CEnginePrimitiveManagerOcclusionBase::PrepareOcclusionTest	280	existing	RELOCATION_MATCH PASS	- -
+00b990b0	CEnginePrimitiveManagerRepeatedStaticMeshes::UpdateBoneMatrixForWindSheer	276	existing	RELOCATION_MATCH PASS	- -
+00b991d0	UpdateRepeatedStaticMesh	295	existing	RELOCATION_MATCH PASS	- -
+00b99300	CEnginePrimitiveManagerRepeatedStaticMeshes::ProcessLightingSW	871	existing	RELOCATION_MATCH PASS	- -
+00b9a4a0	CEnginePrimitiveManagerRepeatedStaticMeshes::RenderPrimitive	1674	existing	RELOCATION_MATCH PASS	- -
+00b9ac30	CEnginePrimitiveManagerRepeatedStaticMeshes::RenderSubPrimitive	4229	existing	RELOCATION_MATCH PASS	- -
+00b9ce10	CMeshInfoOwner_00b9ce10::IsLoadedAndValid	34	existing	RELOCATION_MATCH PASS	- -
+00b9d730	CEnginePrimitiveManagerStaticMeshesBase::IsInsideFustrum	429	existing	RELOCATION_MATCH PASS	- -
+00b9dc60	CEngineInternalPrimitiveStaticMesh::IsInsideFrustum	547	existing	RELOCATION_MATCH PASS	- -
+00b9e950	CEnginePrimitiveManager2DStaticMeshes::Render2DPrimitive	901	existing	RELOCATION_MATCH PASS	- -
+00ba1140	CEnginePrimitiveManagerStaticMeshesBase::RenderPrimitive	2344	existing	RELOCATION_MATCH PASS	- -
+00ba2350	CEnginePrimitiveManagerStaticMeshesBase::SetupRenderModeShadersAndConstants	9632	existing	RELOCATION_MATCH PASS	- -
+00ba4a40	CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocksBlankTextures	463	existing	RELOCATION_MATCH PASS	- -
+00ba4c10	CEnginePrimitiveManagerStaticMeshesBase::PreloadPrimitive	1159	existing	RELOCATION_MATCH PASS	- -
+00ba50a0	CEnginePrimitiveManagerStaticMeshesBase::SetupStaticBlocks	441	existing	RELOCATION_MATCH PASS	- -
+00ba5260	CEnginePrimitiveManagerStaticMeshesBase::RenderMeshPrimitive	4056	existing	RELOCATION_MATCH PASS	- -
+00ba6240	CEnginePrimitiveManagerStaticMeshesBase::RenderPrimitiveToShadowBuffer	2937	existing	RELOCATION_MATCH PASS	- -
+00ba6fa0	CEnginePrimitiveManagerStaticMeshesBase::RenderSubPrimitive	78	existing	RELOCATION_MATCH PASS	- -
+00ba6ff0	CEnginePrimitiveManagerStaticMeshesBase::DrawSilhouette	1907	existing	RELOCATION_MATCH PASS	- -
+00ba77b0	CEnginePrimitiveManager2DStaticMeshes::RenderSubPrimitive	97	existing	RELOCATION_MATCH PASS	- -
+00baa2b0	CEngineInternalPrimitiveMorphInfo::~CEngineInternalPrimitiveMorphInfo	128	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+00bb30a0	CEngineClothRenderer::Render2DClothPrimitive	3538	existing	RELOCATION_MATCH PASS	- -
+00bb3e80	CEngineClothRenderer::RenderClothPrimitive	4540	existing	RELOCATION_MATCH PASS	- -
+00bc25f0	CEnginePrimitiveManagerParticleMeshGroup::RenderSubPrimitive	3480	existing	RELOCATION_MATCH PASS	- -
+00bcf040	CEngineInternalPrimitiveAnimatedMesh::IsInsideFrustum	658	existing	RELOCATION_MATCH PASS	- -
+00bcf430	CEngineInternalPrimitiveAnimatedMesh::SetupMesh2D	191	existing	RELOCATION_MATCH PASS	- -
+00bd1f70	CEnginePrimitiveManager2DAnimatedMeshes::Render2DPrimitive	1006	existing	RELOCATION_MATCH PASS	- -
+00bd2d90	CEngineInternalPrimitiveAnimatedMesh::GetBoneTransformations	721	existing	RELOCATION_MATCH PASS	- -
+00bd5c90	CEnginePrimitiveManagerAnimatedMeshesBase::RenderPrimitiveToShadowBuffer	2935	existing	RELOCATION_MATCH PASS	- -
+00bd6810	CEnginePrimitiveManagerAnimatedMeshesBase::RenderDebugBoneHierarchy	894	existing	RELOCATION_MATCH PASS	- -
+00bd71b0	CEnginePrimitiveManagerAnimatedMeshesBase::RenderPrimitive	2116	existing	RELOCATION_MATCH PASS	- -
+00bec680	CEngineInternalPrimitiveMeshBase::CollectStats	545	existing	RELOCATION_MATCH PASS	- -
+00becde0	CEngineInternalPrimitiveMorphInfo::InitialiseTextureDecals	346	existing	RELOCATION_MATCH PASS	- -
+00bf12a0	CEnginePrimitiveRenderUtil::AddGeneratedObjects	1549	existing	RELOCATION_MATCH PASS	- -
+00bf18b0	CEnginePrimitiveRenderUtil::AddGeneratedObjects	1576	existing	RELOCATION_MATCH PASS	- -
+00bfad90	CLocalDetailPrimitiveMeshZSpriteBatch::RenderUpdate	1151	existing	RELOCATION_MATCH PASS	- -
+00c25860	C3DVector::Cross	57	existing	MATCH PASS	MATCH PASS
+00c3f9d0	CSalPlatform::CreateSw	848	existing	RELOCATION_MATCH PASS	- -
+00c55070	CSalRenderPanDelaySSE2::CSalRenderPanDelaySSE2	18	existing	RELOCATION_MATCH PASS	- -
+00c55090	CSalRenderPanSSE2::CSalRenderPanSSE2	18	existing	RELOCATION_MATCH PASS	- -
+00c550b0	CSalRenderDisableSSE2::CSalRenderDisableSSE2	18	existing	RELOCATION_MATCH PASS	- -
+00c550d0	CSalRenderPanDelayMMX::CSalRenderPanDelayMMX	18	existing	RELOCATION_MATCH PASS	- -
+00c550f0	CSalRenderPanMMX::CSalRenderPanMMX	18	existing	RELOCATION_MATCH PASS	- -
+00c55110	CSalRenderDisableMMX::CSalRenderDisableMMX	18	existing	RELOCATION_MATCH PASS	- -
+00c55270	CSalSw3DVoice::CreateRenderer	587	existing	RELOCATION_MATCH PASS	- -
+00c5e0c0	CSalKsPin::SetConnectionState	22	existing	RELOCATION_MATCH PASS	- -
+00c5e2c0	CSalOutputKS::FrameUnlock	102	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00c5e3d0	CLandscapeBackgroundPatch::ClearTextures	27	existing	RELOCATION_MATCH PASS	- -
+00c5e420	CSalEvent::~CSalEvent	32	existing	RELOCATION_MATCH PASS	- -
+00c5e440	CEvent_00c5eca0::`scalar deleting destructor'	52	existing	RELOCATION_MATCH PASS	- -
+00c5e480	CSalThread::~CSalThread	32	existing	RELOCATION_MATCH PASS	- -
+00c5e4a0	CMutex_00c5eca0::`scalar deleting destructor'	52	existing	RELOCATION_MATCH PASS	- -
+00c5e650	CSalOutputKS::CreateBuffer	1144	existing	RELOCATION_MATCH PASS	- -
+00c5ebd0	CVtable_012b90d4_00c5ebd0::~CVtable_012b90d4_00c5ebd0	33	existing	RELOCATION_MATCH PASS	- -
+00c5ec00	CVtable_012b90d4_00c5ec50::`scalar deleting destructor'	53	existing	RELOCATION_MATCH PASS	- -
+00c5ec50	CVtable_012b90d4_00c5ec50::~CVtable_012b90d4_00c5ec50	33	existing	RELOCATION_MATCH PASS	- -
+00c5ec80	CVtable_012b9148::`scalar deleting destructor'	30	existing	RELOCATION_MATCH PASS	- -
+00c5eca0	CVtable_012b5868::CVtable_012b5868	212	existing	RELOCATION_MATCH PASS	- -
+00c5ed90	CWound_00c5eca0::CWound_00c5eca0	89	existing	RELOCATION_MATCH PASS	- -
+00c5f000	CImaAdpcmCodec::CalculateEncodeAlignment	48	existing	MATCH PASS	MATCH PASS
+00c5f070	CImaAdpcmCodec::CreateImaAdpcmFormat	74	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00c5f110	CImaAdpcmCodec::IsValidImaAdpcmFormat	64	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00c5f2d0	CImaAdpcmCodec::EncodeSample	120	existing	MATCH PASS	MATCH PASS
+00c5f350	CImaAdpcmCodec::DecodeSample	85	existing	MATCH PASS	MATCH PASS
+00c5f3b0	CImaAdpcmCodec::EncodeM16	300	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00c5f4e0	CImaAdpcmCodec::EncodeS16	438	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00c5f6a0	CImaAdpcmCodec::DecodeM16	327	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00c5f7f0	CImaAdpcmCodec::DecodeS16	486	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00c5f9e0	CImaAdpcmCodec::Initialize	103	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00c6ca20	CSalRenderPanDelay::CSalRenderPanDelay	150	existing	RELOCATION_MATCH PASS	- -
+00c6cac0	CSalRenderPanDelay::~CSalRenderPanDelay	11	existing	RELOCATION_MATCH PASS	- -
+00c6cad0	CSalRenderPanDelay::ClearFilterHistory	23	existing	MATCH PASS	- -
+00c6cc60	CSalRenderPanDelay::Process	648	existing	RELOCATION_MATCH PASS	- -
+00c6cef0	CSalRenderPanDelay::Params3DInit	66	existing	RELOCATION_MATCH PASS	- -
+00c6cf40	CSalRenderPanDelay::UpdateFilters	472	existing	RELOCATION_MATCH PASS	- -
+00c6d120	CSalRenderPanDelay::SetGain	36	existing	RELOCATION_MATCH PASS	- -
+00c6d150	CSalRenderPanDelay::SetPosition	511	existing	RELOCATION_MATCH PASS	- -
+00c6d560	CSalRenderPanDelaySSE2::ClearFilterHistory	44	existing	MATCH PASS	- -
+00c6d630	CSalRenderPanDelaySSE2::Process	808	existing	RELOCATION_MATCH PASS	- -
+00c6d9d0	CSalRenderPan::CSalRenderPan	94	existing	RELOCATION_MATCH PASS	- -
+00c6da30	CSalRenderPan::~CSalRenderPan	11	existing	RELOCATION_MATCH PASS	- -
+00c6da40	CSalRenderPan::MixFadeIn	139	existing	MATCH PASS	- -
+00c6dad0	CSalRenderPan::MixFadeOut	139	existing	MATCH PASS	- -
+00c6de60	CSalRenderPan::Params3DInit	59	existing	RELOCATION_MATCH PASS	- -
+00c6dea0	CSalRenderPan::UpdateFilters	369	existing	RELOCATION_MATCH PASS	- -
+00c6e020	CSalRenderPan::SetGain	36	existing	RELOCATION_MATCH PASS	- -
+00c6e410	CSalRenderPanSSE2::Process	533	existing	RELOCATION_MATCH PASS	- -
+00c6e630	CSalRender::~CSalRender	34	existing	RELOCATION_MATCH PASS	- -
+00c6e660	CSalRender::Initialize	45	existing	MATCH PASS	- -
+00c6e690	CSalRender::ClearFilterHistory	1	existing	MATCH PASS	- -
+00c6e6a0	CSalRender::CSalRender	38	existing	RELOCATION_MATCH PASS	- -
+00c6e6d0	CSalRender::`scalar deleting destructor'	30	existing	RELOCATION_MATCH PASS	- -
+00c6e760	CSalRenderDisable::CSalRenderDisable	30	existing	RELOCATION_MATCH PASS	- -
+00c6e780	CSalRenderDisable::~CSalRenderDisable	11	existing	RELOCATION_MATCH PASS	- -
+00c6e790	CSalRenderDisable::MixFadeIn	139	existing	MATCH PASS	- -
+00c6e820	CSalRenderDisable::MixFadeOut	139	existing	MATCH PASS	- -
+00c6eba0	CSalRenderDisable::Params3DInit	62	existing	RELOCATION_MATCH PASS	- -
+00c6ebe0	CSalRenderDisable::UpdateFilters	106	existing	RELOCATION_MATCH PASS	- -
+00c6ec50	CSalRenderDisable::SetGain	36	existing	RELOCATION_MATCH PASS	- -
+00c6ec80	CSalRenderDisable::SetPosition	44	existing	RELOCATION_MATCH PASS	- -
+00c6eef0	CSalRenderDisableSSE2::Process	507	existing	RELOCATION_MATCH PASS	- -
+00c6f300	CSalRenderPanDelayMMX::ClearFilterHistory	58	existing	MATCH PASS	- -
+00c6f3e0	CSalRenderPanDelayMMX::Process	834	existing	RELOCATION_MATCH PASS	- -
+00c6f990	CSalRenderPanMMX::Process	533	existing	RELOCATION_MATCH PASS	- -
+00c6fe10	CSalRenderDisableMMX::Process	507	existing	RELOCATION_MATCH PASS	- -
+00c70120	CVtable_012bedcc::CVtable_012bedcc	167	existing	RELOCATION_MATCH PASS	- -
+00c70a30	CVtable_012bedcc::`scalar deleting destructor'	30	existing	RELOCATION_MATCH PASS	- -
+00c70b00	CVtable_012bede0::CVtable_012bede0	167	existing	RELOCATION_MATCH PASS	- -
+00c71400	CVtable_012bede0::`scalar deleting destructor'	30	existing	RELOCATION_MATCH PASS	- -
+00c74ee0	_global::isPrime	95	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00c77c80	CFloatReverbParameterTranslator::UpdateReverbDelay	259	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00cbe5f0	_global::GetPositionInFrontOfThing	114	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00cbf13c	GetBestThingFromMarkerList	355	new	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00cbfb7d	_global::RunCutsceneMacro	74778	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+00cd2919	std::_Rb_tree<CCharString,std::pair<CCharString const ,EScriptActiveStatus>,std::_Select1st<std::pair<CCharString const ,EScriptActiveStatus>>,std::less<CCharString>,std::allocator<std::pair<CCharString const ,EScriptActiveStatus>>>::_M_erase	123	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00cd2d8b	std::_Rb_tree<CCharString,std::pair<CCharString const ,EScriptActiveStatus>,std::_Select1st<std::pair<CCharString const ,EScriptActiveStatus>>,std::less<CCharString>,std::allocator<std::pair<CCharString const ,EScriptActiveStatus>>>::clear	41	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00cd31d2	std::_Rb_tree<CCharString,std::pair<CCharString const ,EScriptActiveStatus>,std::_Select1st<std::pair<CCharString const ,EScriptActiveStatus>>,std::less<CCharString>,std::allocator<std::pair<CCharString const ,EScriptActiveStatus>>>::~_Rb_tree	23	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00d773e0	NScript::CQ_HangingTreeGoodScript::MonitorRegionPresence	686	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00e2c100	NScript::CV_AmbushScamScript::CAS_Trickster::Main	8945	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00e33ea0	NScript::CV_ArcheryCompetitionScript::CAC_Owner::Main	9228	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00e50fd0	NScript::CV_BeardyBaldyScript::CBB_BeardyBaldyMan::Main	9885	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00f0d630	NScript::CQ_AmbushTradersScript::CAT_ConvoySpy::Main	5989	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+00f2d6e0	CScriptDef::Transfer	23755	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+01215280	_global::Unwind01215280	14	existing	DIFFER(848v14) PASS	- -
+0121528e	_global::Unwind0121528e	14	existing	DIFFER(848v14) PASS	- -
+0121529c	_global::Unwind0121529c	14	existing	DIFFER(848v14) PASS	- -
+012152aa	_global::Unwind012152aa	14	existing	DIFFER(848v14) PASS	- -
+012152b8	_global::Unwind012152b8	24	existing	DIFFER(848v24) PASS	- -
+01216180	_global::Unwind@01216180	11	existing	RELOCATION_MATCH PASS	- -
+0121618b	_global::Unwind@0121618b	11	existing	RELOCATION_MATCH PASS	- -
+01216196	_global::Unwind@01216196	11	existing	RELOCATION_MATCH PASS	- -
+012161a1	_global::Unwind@012161a1	11	existing	RELOCATION_MATCH PASS	- -
+012161ac	_global::Unwind@012161ac	11	existing	RELOCATION_MATCH PASS	- -
+012161b7	_global::Unwind@012161b7	11	existing	RELOCATION_MATCH PASS	- -
+012161c2	_global::Unwind@012161c2	11	existing	RELOCATION_MATCH PASS	- -
+012161cd	_global::Unwind@012161cd	11	existing	RELOCATION_MATCH PASS	- -
+0121ae90	_static_init::g_CStatic_01229090_01229090	12	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+0121af20	CPlayer::`dynamic initializer for 'PlayerModeInfo'' (object symbol _$E1 of its TU)	2695	existing	RELOCATION_MATCH PASS	- -
+01224c6d	_global::dynamic initializer for ScriptActiveStatuses	22	existing	RELOCATION_MATCH PASS	RELOC_IDENTITY -
+01229090	_global::_$E2	43	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS
+0122aea0	_global::dynamic atexit destructor for ScriptActiveStatuses	10	existing	RELOCATION_MATCH PASS	RELOCATION_MATCH PASS

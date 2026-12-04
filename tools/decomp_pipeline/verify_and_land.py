@@ -61,6 +61,9 @@ def vc71(s):
 TEXTSEC_H = re.compile(r"^\s*\d+\s+\.text(?:\$\w+)?\s+")
 TEXTSEC_D = re.compile(r"^Disassembly of section \.text(?:\$\w+)?:")
 TEXTSEC_R = re.compile(r"^RELOCATION RECORDS FOR \[\.text(?:\$\w+)?\]:")
+ANON_HASH = re.compile(r"\?A0x[0-9a-f]{8}")
+def anon_norm(sym):
+    return ANON_HASH.sub("?A0x", sym)
 def obj_text(path, leaf):
     pr = subprocess.run([OBJDUMP,"-d","-z",str(path)],capture_output=True,text=True,check=True)
     fns,sec,cur=[],-1,None
@@ -80,7 +83,9 @@ def obj_text(path, leaf):
         e=DB.match(line)
         if e and cur is not None: cur["bytes"].extend(bytes.fromhex(e.group(1)))
     if not fns: raise RuntimeError("no funcs")
-    named=[f for f in fns if leaf and leaf in str(f["symbol"])]
+    # An anonymous namespace's `?A0x<8 hex>` hash depends on the build path, so a leaf spelt with retail's hash (the PDB
+    # spelling) matches the object's symbol with the hash digits treated as a wildcard.
+    named=[f for f in fns if leaf and anon_norm(leaf) in anon_norm(str(f["symbol"]))]
     # A leaf that names no symbol (e.g. `class` V vs `struct` U in a mangled leaf) falls back to
     # the largest function: the bytes still gate the grade, but say so, as the symbol is a guess.
     if leaf and not named: print(f"  WARN leaf {leaf!r} matches no symbol in {Path(path).name}; graded the largest function", file=sys.stderr)
@@ -460,7 +465,7 @@ def parity_of(srctext, addr, leaf, retail, work, e, extra=(), base_flags=None, t
     # obj_text's other callers (land_scripted, pk_all, reloc_identity) keep their behaviour; funclet slices (text_extractor) are exempt.
     if os.environ.get("LANDVERIFY_STRICT_LEAF")=="1" and text_extractor is None and leaf:
         gsym=str(res[2]) if len(res)>2 else ""
-        if gsym!=leaf and not (leaf.endswith("?A0x") and gsym.startswith(leaf)):
+        if anon_norm(gsym)!=anon_norm(leaf) and not (leaf.endswith("?A0x") and gsym.startswith(leaf)):
             return f"LEAF_MISMATCH({gsym[:60]})",None,None
     rel=[r-roff for r in obj_relocs(obj,sec) if r>=roff]
     if retail==built: return "MATCH",built,sec

@@ -138,6 +138,11 @@ public:
     // QAEXPBDAAV?$vector@...@std@@@Z kept by the TLC-added (no-RTTI) modules (`ret 8`; body below the class).
     template<class T> void TransferVectorOfSubComponents(const char*,std::vector<T,std::allocator<T> >&);
 #endif
+#ifdef FABLE_RETAIL_CDEGRADABLEDEF_BINARY_GRAPHIC
+    // The rebuilt virtual spells out this field's inlined binary transfer. This
+    // grants access to that member alone without changing layout or dispatch.
+    friend void CDegradableDef::Transfer(CPersistContext&);
+#endif
 protected:
     void CheckCRC(const char*);
 #ifdef FABLE_RETAIL_CPERSISTCONTEXT

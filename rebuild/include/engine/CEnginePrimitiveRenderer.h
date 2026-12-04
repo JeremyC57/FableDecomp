@@ -11,6 +11,12 @@
 #include "rebuild_abi.h"
 #include "engine/CEnginePrimitiveRendererSharedData.h"
 #include "engine/CEngineComponent.h"
+#ifdef FABLE_RETAIL_PRIMITIVE_STAT_NAMES
+#include "engine/EEnginePrimitiveStatIndex.h"
+#include "engine/CArray.h"
+#include "stlport/fable_map.h"
+class CCharString;
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_SCENELIST
 #include "engine/CArray.h"
 class CEngineScene;
@@ -74,6 +80,9 @@ class CEngineClothRenderer;
 #endif
 class CEnginePrimitiveRenderer : public CEnginePrimitiveRendererSharedData, public CEngineComponent {
 public:
+#ifdef FABLE_RETAIL_PRIMITIVE_STAT_NAMES
+    void ProcessPrimitiveStats(const std::map<unsigned long, unsigned long>&, EEnginePrimitiveStatIndex, unsigned long&, CArray<CCharString>&) const;
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVERENDERER_LOADNEWSCENE
     // hand3c opt-in (row 0x00B328C0): Ego_r.pdb / FableWin.pdb ?LoadNewScene@CEnginePrimitiveRenderer@@UAE_NABVCEngineComponentLoadNewSceneParams@@@Z
     // (FableWin 0x02DA8F90), the CEngineComponent override (`this` is the +0x268 component, so the shared data reads at negative offsets).

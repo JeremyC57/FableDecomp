@@ -5,13 +5,10 @@ class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 struct CScriptThingEntity;
-struct MapTreeNode;
-
-struct DoorMap {
-    MapTreeNode* LowerBound(int* keyPtr);  // thiscall: ecx=this, stack arg
-};
-
-
+#include "engine/ETCInterfaceType.h"
+class CTCBase;
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CThingComponentMap;
 bool __fastcall CGameScriptThing_IsOpenDoor(void* thisptr)
 {
     char* subobj = (char*)thisptr + 0xc;
@@ -21,18 +18,18 @@ bool __fastcall CGameScriptThing_IsOpenDoor(void* thisptr)
         && !(*(unsigned char*)((char*)((CScriptThingEntity*)(((CBaseIntelligentPointer*)(subobj))->GetPItem())) + 0x91) & 0x1)
         && (ent = (char*)((CScriptThingEntity*)(((CBaseIntelligentPointer*)(subobj))->GetPItem())), (*(unsigned char*)(ent + 0x24) & 0x40)))
     {
-        DoorMap* mapObj = (DoorMap*)(ent + 0x44);
+        const CThingComponentMap* mapObj = (const CThingComponentMap*)(ent + 0x44);
 
-        int key = 0x26;
-        MapTreeNode* node = mapObj->LowerBound(&key);
-        MapTreeNode* endNode = *(MapTreeNode**)((char*)mapObj + 0x4);
+        ETCInterfaceType key = TCI_DOOR;
+        CThingComponentMap::const_iterator node = mapObj->LowerBound(key);
+        CThingComponentMap::const_iterator endNode = mapObj->end();
 
-        if (node != endNode && *(int*)node <= 0x26)
+        if (node != endNode && node->first <= TCI_DOOR)
             ;
         else
             node = endNode;
 
-        char* value = *(char**)((char*)node + 0x4);
+        char* value = reinterpret_cast<char*>(node->second);
 
         return *(unsigned char*)(value + 0x12) == 0
             && *(unsigned char*)(value + 0x13) == 0

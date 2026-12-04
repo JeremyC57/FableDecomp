@@ -18,7 +18,13 @@ enum FileAccessType { FILE_ACCESS_NULL=0, FILE_ACCESS_READ=1, FILE_ACCESS_READ_W
 // spelled here as the landed rows spell the address (?DebugMessage@@3P6IXPBD@ZA, CDiskFileWin32::Write 0x0099AA90; NAME_FIXES).
 extern void (__fastcall* DebugMessage)(const char*);                // 0x013BCA00
 #endif
+// The retail CDiskFileWin32 constructor and destructor initialize only the
+// derived vptr. The abstract CAFile base contributes no vptr store.
+#if defined(FABLE_RETAIL_CAFILE_NOVTABLE) && defined(_MSC_VER)
+class __declspec(novtable) CAFile : public CBaseClassNonCopyable {
+#else
 class CAFile : public CBaseClassNonCopyable {
+#endif
 public:
 #ifdef FABLE_RETAIL_CAFILE_ERRORCALLBACK
     // Retail opt-in (Codex pass17): original static callback chain, donor02dd7c60..a0.

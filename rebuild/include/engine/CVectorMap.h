@@ -74,7 +74,11 @@ public:
     // not-found return; FABLE_FORCEINLINE like the VALFIND opt-in: a plain inline is called out of line). The value is compared through Get() (CBaseIntelligentPointer::GetPItem 0x00A01B50).
     template<class V2> FABLE_FORCEINLINE const_iterator ValFind(const V2& value) const {
         for(const_iterator it=this->begin();it!=this->end();++it)
+#ifdef FABLE_RETAIL_CVECTORMAP_VALFIND_CARRY_SLOT
+            if(it->second==value)return it;
+#else
             if(it->second.Get()==value)return it;
+#endif
         return this->end();
     }
 #endif
@@ -109,8 +113,15 @@ public:
     FABLE_FORCEINLINE
 #endif
     const_iterator Find(const K& key) const {
+#ifdef FABLE_RETAIL_ATMOS_MAP_CONST_FIND
+        const_iterator i=LowerBound(key);
+        const_iterator e=this->end();
+        if(i==e || key<i->first) return e;
+        return i;
+#else
         const_iterator i=LowerBound(key);
         return i==this->end() || key<i->first ? this->end() : i;
+#endif
     }
 #ifdef FABLE_RETAIL_CVECTORMAP_ASSIGN
     // Retail opt-in (chunk 751, rows 0x0045CFAD CSoundMap::operator= / 0x0046313E CSimVoice::operator=, size-optimised TUs): the

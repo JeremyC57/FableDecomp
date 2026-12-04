@@ -18,6 +18,9 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 #include "engine/CBaseClassNonCopyable.h"
+#ifdef FABLE_RETAIL_CSIMPLEMEMORYPOOL_ALLOCATED_SIZE
+#include "engine/CIVCountedPointeeBase.h"
+#endif
 
 class CSimpleMemoryPool : public CBaseClassNonCopyable {
 public:
@@ -33,7 +36,23 @@ public:
         CArea*        NextFreeArea;                                      // +0x04
         EAreaStatus   Status;                                            // +0x08
     };
+#ifdef FABLE_RETAIL_CSIMPLEMEMORYPOOL_ALLOCATED_SIZE
+    // Ego_r TPI 40C99 and FableWin TPI 4695C give the same public fields.
+    // Original retail RTTI identifies CIVCountedPointeeBase at offset zero.
+    class CMemoryBlock : public CIVCountedPointeeBase {
+    public:
+        virtual ~CMemoryBlock();
+        unsigned char* BlockData;
+        bool OwnsData;
+        unsigned long BlockSize;
+        CMemoryBlock* NextBlock;
+    };
+    FABLE_STATIC_ASSERT(sizeof(CMemoryBlock) == 0x18);
+    // Ego_r 00BCF9A0, FableWin 032F46B0, and retail 00A5C5E0.
+    unsigned long CalculateMemoryAllocatedByPool() const;
+#else
     class CMemoryBlock;
+#endif
     CSimpleMemoryPool(unsigned long capacity, unsigned long growthGranularity);   // 0x00A5C570 ??0CSimpleMemoryPool@@QAE@KK@Z
     virtual ~CSimpleMemoryPool() { ClearMemoryBlocks(); }                // slot 0 (inline in retail)
     void* Allocate(unsigned long size);                                  // ?Allocate@CSimpleMemoryPool@@QAEPAXK@Z

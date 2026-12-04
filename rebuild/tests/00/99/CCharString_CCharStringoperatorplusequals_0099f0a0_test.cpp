@@ -1,174 +1,91 @@
-#include <cstdio>
-#include <cstring>
+#define FABLE_RETAIL_STLP_FILL_CHAR
+#define FABLE_RETAIL_CCHARSTRING_APPEND_TEXT
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_SPRINTF
+#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
+#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
+#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#include "fable_string.h"
+#include <stdio.h>
+#include <string.h>
 
-#pragma pack(push, 1)
-class CCharStringData
-{ public:
-    char* text;
-    unsigned char pad[9];
-    unsigned int refCount;
+long CCharString::NoStrings=0;
+const char CCharString::NullChar=0;
+static unsigned int allocations;
 
-    void AppendData(const char* src, int len);
+// Allocations cross the production CBasicString/retail allocator boundary.
+// Preserve written, terminator and padded byte ownership in the 32-bit object.
+template<> void CBasicString<char>::SetString(const char* text,unsigned long length)
+{
+    PData=new char[length+4];
+    ++allocations;
+    memcpy(PData,text,length);
+    memset(PData+length,0,4);
+    StringLength=length;
+    DataLength=length+4;
+}
+template<> CBasicString<char>::CBasicString(const char* text)
+    : PData(0), StringLength(0), DataLength(0), UseFastExtend(true)
+{
+    SetString(text,static_cast<unsigned long>(strlen(text)));
+}
+template<> void CBasicString<char>::ExtendData(unsigned long length)
+{
+    if (length+4<=DataLength) return;
+    char* buffer=new char[length+4];
+    ++allocations;
+    memcpy(buffer,PData,StringLength+1);
+    delete[] PData;
+    PData=buffer;
+    DataLength=length+4;
+}
+CCharString::CCharString(const char* text,long length) : PStringData(0)
+{
+    ++NoStrings;
+    SetString(text,length);
+}
+class StringObserver : public CCharString {
+public:
+    static long live() { return NoStrings; }
 };
-#pragma pack(pop)
 
-char g_emptyCharStringBuf = 0;
 
-class CCharString
-{ public:
-    CCharStringData* data;
-
-    void MakeOwnCopyOfData();
-    CCharString* operator+=(CCharString* rhs);
-};
-
-static int g_makeOwnCopyCalls = 0;
-static int g_appendCalls = 0;
-static char g_lastAppendSrc[256];
-static int g_lastAppendLen = 0;
-
-void CCharString::MakeOwnCopyOfData()
+// The native lower-level buffer append is supplied to the stock two-object test.
+template <>
+void CBasicString<char>::Append(const char* src,unsigned long addLen)
 {
-    ++g_makeOwnCopyCalls;
-}
 
-void CCharStringData::AppendData(const char* src, int len)
+    ExtendData(StringLength + addLen);
+
+    char* dest = PData + StringLength;
+    memcpy(dest, src, addLen);
+    dest[addLen] = 0;
+
+    unsigned int newLen = StringLength + addLen;
+    StringLength = newLen;
+    PData[newLen] = 0;
+
+    unsigned int start = StringLength;
+    char* padStart = PData;
+    start = start + 1;
+    unsigned int alignedEnd = (start + 3) & ~3u;
+    unsigned int pad = alignedEnd - start;
+    padStart = padStart + start;
+    memset(padStart, 0, pad);
+}
+static bool check(const char* l,const char* r,const char* expected)
 {
-    ++g_appendCalls;
-    std::memcpy(g_lastAppendSrc, src, (size_t)len);
-    g_lastAppendSrc[len] = 0;
-    g_lastAppendLen = len;
+    CCharString left(l), right(r), shared(left);
+    const CCharString& returned=left += right;
+    return &returned==&left && !strcmp(left.GetAsCharArray(),expected) &&
+           !strcmp(shared.GetAsCharArray(),l) && !strcmp(right.GetAsCharArray(),r);
 }
-
-extern "C" CCharString* __fastcall CCharString_operator_plusequals(CCharString* self, void*, CCharString* rhs)
-{
-    if (self->data != 0)
-    {
-        self->MakeOwnCopyOfData();
-
-        CCharStringData* rhsData = rhs->data;
-        char* rhsText = &g_emptyCharStringBuf;
-        if (rhsData != 0)
-        {
-            rhsText = rhsData->text;
-        }
-
-        CCharStringData* selfData = self->data;
-
-        int len = 0;
-        if (rhsText[0] != 0)
-        {
-            do
-            {
-                ++len;
-            } while (rhsText[len] != 0);
-        }
-
-        selfData->AppendData(rhsText, len);
-
-        return self;
-    }
-
-    if (rhs != self)
-    {
-        CCharStringData* rhsData = rhs->data;
-        if (rhsData != 0)
-        {
-            self->data = rhsData;
-            ++rhsData->refCount;
-        }
-    }
-
-    return self;
-}
-
 int main()
 {
-    /* Case 1: self->data == 0, rhs has data -> share-assign, refcount++ */
-    {
-        CCharStringData rhsData;
-        char rhsText[] = "hello";
-        rhsData.text = rhsText;
-        rhsData.refCount = 8;
-
-        CCharString self; self.data = 0;
-        CCharString rhs; rhs.data = &rhsData;
-
-        CCharString* ret = CCharString_operator_plusequals(&self, 0, &rhs);
-
-        if (ret != &self) { std::printf("FAIL ret1\n"); return 1; }
-        if (self.data != &rhsData) { std::printf("FAIL share1\n"); return 1; }
-        if (rhsData.refCount != 9) { std::printf("FAIL refcount1 %u\n", rhsData.refCount); return 1; }
-    }
-
-    /* Case 2: self->data == 0, rhs->data == 0 -> stays null, no crash */
-    {
-        CCharString self; self.data = 0;
-        CCharString rhs; rhs.data = 0;
-
-        CCharString* ret = CCharString_operator_plusequals(&self, 0, &rhs);
-
-        if (ret != &self) { std::printf("FAIL ret2\n"); return 1; }
-        if (self.data != 0) { std::printf("FAIL share2\n"); return 1; }
-    }
-
-    /* Case 3: self->data == 0, rhs == self (self-append of empty) -> no-op, no refcount touch */
-    {
-        CCharString self; self.data = 0;
-
-        CCharString* ret = CCharString_operator_plusequals(&self, 0, &self);
-
-        if (ret != &self) { std::printf("FAIL ret3\n"); return 1; }
-        if (self.data != 0) { std::printf("FAIL share3\n"); return 1; }
-    }
-
-    /* Case 4: self->data != 0 -> MakeOwnCopy + concat path, rhs has data */
-    {
-        g_makeOwnCopyCalls = 0;
-        g_appendCalls = 0;
-        g_lastAppendLen = -1;
-
-        CCharStringData selfData;
-        char selfText[] = "world";
-        selfData.text = selfText;
-
-        CCharStringData rhsData;
-        char rhsText[] = "The quick brown fox";
-        rhsData.text = rhsText;
-
-        CCharString self; self.data = &selfData;
-        CCharString rhs; rhs.data = &rhsData;
-
-        CCharString* ret = CCharString_operator_plusequals(&self, 0, &rhs);
-
-        if (ret != &self) { std::printf("FAIL ret4\n"); return 1; }
-        if (g_makeOwnCopyCalls != 1) { std::printf("FAIL makeowncopy4 %d\n", g_makeOwnCopyCalls); return 1; }
-        if (g_appendCalls != 1) { std::printf("FAIL appendcalls4 %d\n", g_appendCalls); return 1; }
-        if (g_lastAppendLen != 19) { std::printf("FAIL appendlen4 %d\n", g_lastAppendLen); return 1; }
-        if (std::strcmp(g_lastAppendSrc, "The quick brown fox") != 0) { std::printf("FAIL appendsrc4 %s\n", g_lastAppendSrc); return 1; }
-    }
-
-    /* Case 5: self->data != 0, rhs->data == 0 -> concat with empty buffer, len 0 */
-    {
-        g_makeOwnCopyCalls = 0;
-        g_appendCalls = 0;
-        g_lastAppendLen = -1;
-
-        CCharStringData selfData;
-        char selfText[] = "world";
-        selfData.text = selfText;
-
-        CCharString self; self.data = &selfData;
-        CCharString rhs; rhs.data = 0;
-
-        CCharString* ret = CCharString_operator_plusequals(&self, 0, &rhs);
-
-        if (ret != &self) { std::printf("FAIL ret5\n"); return 1; }
-        if (g_makeOwnCopyCalls != 1) { std::printf("FAIL makeowncopy5 %d\n", g_makeOwnCopyCalls); return 1; }
-        if (g_appendCalls != 1) { std::printf("FAIL appendcalls5 %d\n", g_appendCalls); return 1; }
-        if (g_lastAppendLen != 0) { std::printf("FAIL appendlen5 %d\n", g_lastAppendLen); return 1; }
-    }
-
-    std::printf("CCHARSTRING_OPERATOR_PLUSEQUALS_0099F0A0 PASS\n");
-    return 0;
+    if (!check("","","") || !check("","right","right") || !check("left","","left") ||
+        !check("up","per","upper") || StringObserver::live()) return 1;
+    puts("CCHARSTRING_OPERATOR_PLUSEQUALS_0099F0A0 PASS"); return 0;
 }

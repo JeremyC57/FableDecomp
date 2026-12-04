@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // NUISystem::CText::FitInWindow(CWideString& text, const C2DBoxF& window) -- word-wrap the text to the window width line by line, rebuilding it with explicit newlines, and return the wrapped height in font lines (one font height when the window is empty)
 // Leaf: ?FitInWindow@CText@NUISystem@@IAEJAAVCWideString@@ABVC2DBoxF@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
@@ -34,11 +36,11 @@ class CWideString { public:
 };
 CWideString __fastcall operator+(const CWideString& left, const unsigned short* right);   // 0x0099BF30
 
-typedef unsigned int (__fastcall* TWordWrapCharWidthCallback)(unsigned short c);
+typedef unsigned int (__fastcall* TWordWrapCharWidthCallback)(FableWordWrapWideChar c);
 typedef unsigned int (__fastcall* TWordWrapCallback2)();
 void __fastcall WordWrap_SetOption(unsigned int option, unsigned int value);   // ?WordWrap_SetOption@@YIXII@Z (Ego_r.pdb + FableWin.pdb; name-fix 2026-11-12)                            // 0x00A0FDB0
 void __fastcall WordWrap_SetCallback(TWordWrapCharWidthCallback charWidth, TWordWrapCallback2 callback2);   // 0x00A0FD90
-const unsigned short* __fastcall WordWrap_FindNextLineW(const unsigned short* text, unsigned int width, const unsigned short** lineEnd);   // 0x00A10390
+const FableWordWrapWideChar* __fastcall WordWrap_FindNextLineW(const FableWordWrapWideChar* text, unsigned int width, const FableWordWrapWideChar** lineEnd);   // 0x00A10390
 
 class C2DBoxF { public: float TLX, TLY, BRX, BRY; };
 #include "engine/CCountedPointer.h"
@@ -65,7 +67,7 @@ class CText : public CDraggableInto { public:
     CWideString            Value;                  // +0x15c
     CCountedPointer<CFontBank> PFont;              // +0x160
     virtual void v000();
-    static unsigned int __fastcall GetCharWidthW(unsigned short c);   // 0x0054F4B0
+    static unsigned int __fastcall GetCharWidthW(FableWordWrapWideChar c);   // 0x0054F4B0
     protected: long FitInWindow(CWideString& text, const C2DBoxF& window);
 };
 
@@ -81,8 +83,8 @@ long CText::FitInWindow(CWideString& text, const C2DBoxF& window)
     const unsigned short* next;
     do {
         float left = window.TLX;
-        const unsigned short* lineEnd = 0;
-        next = WordWrap_FindNextLineW(start, (long)(window.BRX - left), &lineEnd);
+        const FableWordWrapWideChar* lineEnd = 0;
+        next = reinterpret_cast<const unsigned short*>(WordWrap_FindNextLineW(reinterpret_cast<const FableWordWrapWideChar*>(start), (long)(window.BRX - left), &lineEnd));
         CWideString line;
         if (next)
             line.SetAsSubString(start, next - start);

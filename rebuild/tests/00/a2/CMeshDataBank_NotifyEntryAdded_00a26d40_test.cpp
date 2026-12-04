@@ -1,256 +1,260 @@
-#include <cstddef>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __declspec(x)
-#endif
-// CMeshDataBank::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data) -- probe
-// Leaf: NotifyEntryAdded
-inline void* operator new(std::size_t, void* where) { return where; }
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_CMESHDATABANK
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CMESHDATABANK_CTOR
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
+#define FABLE_RETAIL_C3DANIMATIONINFO
+#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
+#define FABLE_RETAIL_LOCAL_DETAIL_MESH_CTOR_PASS29
+#define FABLE_RETAIL_C3DMESHINFO_RESET
+#define FABLE_RETAIL_C3DMESHINFO_RTTI_DECLS
+#define FABLE_RETAIL_MESH_BOOTSTRAP_BOUNDS_PASS28
+#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
+#define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
+#include "engine/CMeshDataBank.h"
+#include "engine/C3DMeshInfo.h"
+#include "engine/C3DAnimationInfo.h"
+#include "engine/CPhysicsMeshInfo.h"
 
-struct __true_type { __true_type() { } };
-struct __false_type { __false_type() { } };
 
-template <class T> class CArray { public:                  // retail 12 bytes: STLport _Vector_base layout
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    unsigned long size() const { return _M_finish - _M_start; }
-    T& operator[](unsigned long i) { return *(_M_start + i); }
-    T& back() { return *(_M_finish - 1); }
-};
-
-class CMeshDataBank;
-class CCPPointerInfo;
-
-class CMeshDataBankEntry { public:
-    virtual void Release();
-    CMeshDataBank* Bank;                            // +0x04
-    unsigned long Index;                            // +0x08
-    CMeshDataBankEntry(CMeshDataBank* bank, unsigned long index) : Bank(bank), Index(index) { }
-};
-
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
-};
-
-class C3DBoundingSphere { public:
-    C3DVector Center;
-    float Radius;
-    C3DBoundingSphere() : Center(0.0f, 0.0f, 0.0f), Radius(0.0f) { }
-};
-
-class C3DMeshInfo : public CMeshDataBankEntry { public:           // 0x60 bytes, vtable 0x0129CD3C
-    void* MeshData;                                 // +0x0c
-    unsigned char BoundingBox[0x18];                // +0x10
-    C3DBoundingSphere BoundingSphere;               // +0x28
-    float SafeBoundingRadius;                       // +0x38
-    long PhysicsMeshIndex;                          // +0x3c
-    float LODErrors[4];                             // +0x40
-    unsigned long LODDataSizes[4];                  // +0x50
-    C3DMeshInfo(unsigned long type, unsigned long index, CMeshDataBank* bank)
-        : CMeshDataBankEntry(bank, index), MeshData(0)
-    {
-        BoundingSphere.Radius = -1.0f;
-        PhysicsMeshIndex = -1;
-    }
-    C3DMeshInfo(const C3DMeshInfo& other);          // 0x00A2A400
-    ~C3DMeshInfo();                                 // 0x00A24930
-};
-
-class CPhysicsMeshInfo : public CMeshDataBankEntry { public:      // 0x10 bytes, vtable 0x0129CD50
-    void* MeshData;                                 // +0x0c
-    CPhysicsMeshInfo(unsigned long type, unsigned long index, CMeshDataBank* bank)
-        : CMeshDataBankEntry(bank, index), MeshData(0)
-    {
-    }
-};
-
-class C3DAnimationInfo : public CMeshDataBankEntry { public:      // 0x28 bytes, vtable 0x0129CD64
-    void* Data;                                     // +0x0c
-    float Duration;                                 // +0x10
-    float NonLoopingDuration;                       // +0x14
-    float MovementVector[3];                        // +0x18
-    float Rotation;                                 // +0x24
-    C3DAnimationInfo(unsigned long type, unsigned long index, CMeshDataBank* bank)
-        : CMeshDataBankEntry(bank, index), Data(0)
-    {
-    }
-    ~C3DAnimationInfo();                            // 0x00A25970
-};
-
-struct CEntryPointerArray : CArray<CMeshDataBankEntry*> {
-    void _M_insert_overflow(CMeshDataBankEntry** position, CMeshDataBankEntry* const& x, const __true_type& tag,
-                            unsigned long fillLength, bool atEnd);   // 0x00A2BE00
-    void push_back(CMeshDataBankEntry* const& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) CMeshDataBankEntry*(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __true_type(), 1, true);
-    }
-};
-
-#pragma auto_inline(off)
-__declspec(noinline) void CEntryPointerArray::_M_insert_overflow(CMeshDataBankEntry** position, CMeshDataBankEntry* const& x,
-                                                                  const __true_type&, unsigned long fillLength, bool atEnd)
-{
-    if (x == 0 && atEnd)
-        _M_finish = position + fillLength;
-}
-#pragma auto_inline(on)
-struct CMeshInfoArray : CArray<C3DMeshInfo> {
-    void _M_insert_overflow(C3DMeshInfo* position, const C3DMeshInfo& x, const __false_type& tag,
-                            unsigned long fillLength, bool atEnd);   // 0x00A2C7F0
-    void push_back(const C3DMeshInfo& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) C3DMeshInfo(x);
-            ++_M_finish;
-        } else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-    }
-};
-
-struct CPhysicsMeshInfoArray : CArray<CPhysicsMeshInfo> {
-    void push_back(const CPhysicsMeshInfo& x);      // 0x00A2D190
-};
-
-struct CAnimationInfoArray : CArray<C3DAnimationInfo> {
-    void push_back(const C3DAnimationInfo& x);      // 0x00A2D200
-};
-
-struct CEntryCountedPointer {
-    CMeshDataBankEntry* Data;
-    CCPPointerInfo* Info;
-    CEntryCountedPointer() : Data(0), Info(0) { }
-    void Reset(CMeshDataBankEntry* item);           // 0x00A29D20
-};
-
-struct CDynamicInfoArray : CArray<CEntryCountedPointer> {
-    void resize(unsigned long newSize, const CEntryCountedPointer& value);   // 0x00A2DBC0
-};
-
-inline bool IsMeshType(unsigned long type) { return type == 1 || type == 2 || type == 4 || type == 5; }
-inline bool IsPhysicsMeshType(unsigned long type) { return type == 3; }
-inline bool IsAnimationType(unsigned long type) { return type == 6 || type == 10 || type == 7 || type == 8 || type == 9; }
-
-template <class T> inline const T& Max(const T& a, const T& b) { return a < b ? b : a; }
-
-class CBankFile { public:
-    virtual void v00();
-    unsigned char _pad_0x04[0x88];
-    bool RetailMode;                                // +0x8c
-    bool ReadOnly;                                  // +0x8d
-    unsigned char _pad_0x8e[0xd6];
-    virtual void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data);   // 0x009CBC20
-    bool IsReadOnly() const { return ReadOnly; }
-};
-
-class CMeshDataBank : public CBankFile { public:
-    unsigned char _pad_0x164[0x21c];
-    CEntryPointerArray MeshesAndAnimations;         // +0x380
-    CMeshInfoArray MeshInfoBuffer;                  // +0x38c
-    CPhysicsMeshInfoArray PhysicsMeshInfoBuffer;    // +0x398
-    CAnimationInfoArray AnimationInfoBuffer;        // +0x3a4
-    CDynamicInfoArray DynamicInfoBuffer;            // +0x3b0
-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20();
-    virtual void InitialiseEntry(unsigned long type, unsigned long index, const CArray<char>& data);   // slot 21
-    void NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data);
-};
-
-void CMeshDataBank::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data)
-{
-    if (index >= MeshesAndAnimations.size()) {
-        do
-            MeshesAndAnimations.push_back(0);
-        while (index >= MeshesAndAnimations.size());
-    }
-    CMeshDataBankEntry* entry = 0;
-    if (IsReadOnly()) {
-        if (IsMeshType(type)) {
-            MeshInfoBuffer.push_back(C3DMeshInfo(type, index, this));
-            entry = &MeshInfoBuffer.back();
-        } else if (IsPhysicsMeshType(type)) {
-            PhysicsMeshInfoBuffer.push_back(CPhysicsMeshInfo(type, index, this));
-            entry = &PhysicsMeshInfoBuffer.back();
-        } else if (IsAnimationType(type)) {
-            AnimationInfoBuffer.push_back(C3DAnimationInfo(type, index, this));
-            entry = &AnimationInfoBuffer.back();
-        }
-    } else {
-        DynamicInfoBuffer.resize(DynamicInfoBuffer.size() > index + 1 ? DynamicInfoBuffer.size() : index + 1, CEntryCountedPointer());
-        CEntryCountedPointer& slot = DynamicInfoBuffer[index];
-        if (IsMeshType(type))
-            slot.Reset(new C3DMeshInfo(type, index, this));
-        else if (IsPhysicsMeshType(type))
-            slot.Reset(new CPhysicsMeshInfo(type, index, this));
-        else if (IsAnimationType(type))
-            slot.Reset(new C3DAnimationInfo(type, index, this));
-        entry = slot.Data;
-    }
-    MeshesAndAnimations[index] = entry;
-    InitialiseEntry(type, index, data);
-    CBankFile::NotifyEntryAdded(type, index, data);
-}
-
-// ---- test harness ----
+#include "engine/CDateAndTime.h"
+#include "engine/CBankFileDataTypeCount.h"
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
-void CMeshDataBankEntry::Release() {}
-C3DMeshInfo::C3DMeshInfo(const C3DMeshInfo& o) : CMeshDataBankEntry(o.Bank, o.Index), MeshData(o.MeshData) { BoundingSphere = o.BoundingSphere; PhysicsMeshIndex = o.PhysicsMeshIndex; }
-C3DMeshInfo::~C3DMeshInfo() {}
-C3DAnimationInfo::~C3DAnimationInfo() {}
-void CMeshInfoArray::_M_insert_overflow(C3DMeshInfo* position, const C3DMeshInfo& x, const __false_type&, unsigned long, bool) { new (position) C3DMeshInfo(x); ++_M_finish; }
-void CPhysicsMeshInfoArray::push_back(const CPhysicsMeshInfo& x) { new (_M_finish) CPhysicsMeshInfo(x); ++_M_finish; }
-void CAnimationInfoArray::push_back(const C3DAnimationInfo& x) { *_M_finish = x; ++_M_finish; }
-void CEntryCountedPointer::Reset(CMeshDataBankEntry* item) { Data = item; }
-void CDynamicInfoArray::resize(unsigned long newSize, const CEntryCountedPointer& value) { while (size() < newSize) { *_M_finish = value; ++_M_finish; } }
-void CBankFile::v00() {}
-static int g_baseNotify = 0; void CBankFile::NotifyEntryAdded(unsigned long, unsigned long, const CArray<char>&) { ++g_baseNotify; }
-static int g_init = 0; void CMeshDataBank::InitialiseEntry(unsigned long type, unsigned long index, const CArray<char>& data) { ++g_init; }
-void CMeshDataBank::v02() {  }
-void CMeshDataBank::v03() {  }
-void CMeshDataBank::v04() {  }
-void CMeshDataBank::v05() {  }
-void CMeshDataBank::v06() {  }
-void CMeshDataBank::v07() {  }
-void CMeshDataBank::v08() {  }
-void CMeshDataBank::v09() {  }
-void CMeshDataBank::v10() {  }
-void CMeshDataBank::v11() {  }
-void CMeshDataBank::v12() {  }
-void CMeshDataBank::v13() {  }
-void CMeshDataBank::v14() {  }
-void CMeshDataBank::v15() {  }
-void CMeshDataBank::v16() {  }
-void CMeshDataBank::v17() {  }
-void CMeshDataBank::v18() {  }
-void CMeshDataBank::v19() {  }
-void CMeshDataBank::v20() {  }
-int main()
-{
-    static CMeshDataBank bank;
-    // static storage: zero-initialised, vptr set by the implicit constructor (a memset would wipe it)
-    CMeshDataBankEntry* slots[16]; memset(slots, 0, sizeof(slots));
-    bank.MeshesAndAnimations._M_start = slots; bank.MeshesAndAnimations._M_finish = slots; bank.MeshesAndAnimations._M_end_of_storage = slots + 16;
-    static unsigned char meshBuf[sizeof(C3DMeshInfo) * 4]; C3DMeshInfo* mb = (C3DMeshInfo*)meshBuf;
-    bank.MeshInfoBuffer._M_start = mb; bank.MeshInfoBuffer._M_finish = mb; bank.MeshInfoBuffer._M_end_of_storage = mb + 4;
-    static unsigned char physBuf[sizeof(CPhysicsMeshInfo) * 4]; CPhysicsMeshInfo* pb = (CPhysicsMeshInfo*)physBuf;
-    bank.PhysicsMeshInfoBuffer._M_start = pb; bank.PhysicsMeshInfoBuffer._M_finish = pb; bank.PhysicsMeshInfoBuffer._M_end_of_storage = pb + 4;
-    CArray<char> data; data._M_start = data._M_finish = data._M_end_of_storage = 0;
-    bank.ReadOnly = true;
-    bank.NotifyEntryAdded(1, 5, data);       // mesh type, index 5: grows 6 slots through the placement-new path
-    int ok = bank.MeshesAndAnimations.size() == 6 && slots[5] == (CMeshDataBankEntry*)mb && slots[0] == 0 && slots[4] == 0;
-    ok = ok && mb[0].Index == 5 && mb[0].Bank == &bank && mb[0].PhysicsMeshIndex == -1 && mb[0].BoundingSphere.Radius == -1.0f;
-    bank.NotifyEntryAdded(3, 2, data);       // physics type, index 2: no growth
-    ok = ok && bank.MeshesAndAnimations.size() == 6 && slots[2] == (CMeshDataBankEntry*)pb && pb[0].Index == 2;
-    ok = ok && g_baseNotify == 2;
-    printf(ok ? "00a26d40_TEST PASS\n" : "00a26d40_TEST FAIL size=%lu\n", (unsigned long)bank.MeshesAndAnimations.size());
-    return ok ? 0 : 1;
+
+static const CBankFile* expectedBank;
+static const CArray<char>* expectedData;
+static unsigned long expectedType, expectedIndex;
+static unsigned phase;
+
+CBaseClass::CBaseClass() {}
+CBaseClass::~CBaseClass() {}
+CBaseClassNonCopyable::CBaseClassNonCopyable() {}
+CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
+CBankFile::~CBankFile() {}
+CBankFileAsync::~CBankFileAsync() {}
+CMeshDataBank::CMeshDataBank() {}
+CResource::CResource() : ResourceList(0), PrevResource(0), NextResource(0),
+    ResourceSize(0), LastUsedFrame(0) { IVRefCount=1; }
+CResource::~CResource() {}
+bool CResource::UnloadResource() { abort(); return false; }
+unsigned long CResource::GetUnloadableMemory() const { abort(); return 0; }
+bool CResource::IsResourceLoaded() const { abort(); return false; }
+void CResource::OnResourceLoaded() { abort(); }
+bool CResource::CanAbortResourceLoad(long) const { abort(); return false; }
+void CResource::OnResourceLoadAborted() { abort(); }
+unsigned long CResource::GetDebugMemoryInUse() const { abort(); return 0; }
+void CResource::ResetDebugMemoryInUse() { abort(); }
+
+CFailedAllocationHandler::~CFailedAllocationHandler() {}
+CCharString::~CCharString() { abort(); }
+namespace boost {
+template<class T> scoped_ptr<T>::~scoped_ptr() { if (get()) abort(); }
+template scoped_ptr<C3DAnimFileXLoader>::~scoped_ptr();
+}
+CResourceBank::CResourceBank() {}
+CResourceBank::~CResourceBank() {}
+CResourceList::~CResourceList() {}
+bool CResourceList::HandleFailedAllocation(unsigned long) { abort(); }
+unsigned long CMeshDataBank::GetDataFormatVersion() { abort(); }
+unsigned long CMeshDataBank::Sizeof() const { abort(); }
+void CMeshDataBank::InitialiseEntry(unsigned long,unsigned long,const CArray<char>&) { abort(); }
+unsigned long CBankFile::AdjustUpdateEntries() { abort(); }
+bool CBankFile::IsDiskFile(unsigned long,unsigned long) { abort(); }
+void CBankFile::Update() { abort(); }
+void CIVCountedPointeeBase::Delete() const { abort(); }
+void CMeshDataBankEntry::FreeDeviceSpecificResources() { abort(); }
+void C3DMeshInfo::FreeDeviceSpecificResources() { abort(); }
+// The bank calls the following two external destructors on default resources.
+inline CMeshDataBankEntry::~CMeshDataBankEntry() {}
+C3DMeshInfo::~C3DMeshInfo() {
+    if (!MeshData.IsNull()) abort();
+}
+C3DAnimationInfo::~C3DAnimationInfo() {
+    if (!Data.IsNull()) abort();
+}
+void C3DMeshInfo::Reset() { abort(); }
+void C3DAnimationInfo::Reset() { abort(); }
+void CPhysicsMeshInfo::Reset() { abort(); }
+unsigned long C3DMeshInfo::Sizeof() const { abort(); }
+unsigned long C3DAnimationInfo::Sizeof() const { abort(); }
+unsigned long CPhysicsMeshInfo::Sizeof() const { abort(); }
+bool CBankFile::OpenReadOnly(const CCharString&, unsigned long) { abort(); }
+void CBankFile::OpenReadWrite(const CCharString&, unsigned long, unsigned long) { abort(); }
+bool CBankFile::OpenFileReadOnly(const CWideString&, unsigned long) { abort(); }
+void CBankFile::OpenFileReadWrite(const CWideString&, unsigned long, unsigned long) { abort(); }
+void CBankFile::Close() { abort(); }
+void CBankFile::AddEntryMultipleFiles(const CCharString&, unsigned long, const CArray<CCharString>&, const CCountedPointer<CBankStateBlock>) { abort(); }
+void CBankFile::NotifyBankSize(unsigned long, const CArray<CBankFileDataTypeCount>&) { abort(); }
+void CBankFile::NotifyBankOpened() { abort(); }
+void CBankFile::NotifyEntryAdded(unsigned long type, unsigned long index, const CArray<char>& data) {
+    if (phase!=1 || this!=expectedBank || type!=expectedType || index!=expectedIndex || &data!=expectedData) abort();
+    phase=2;
+}
+void CBankFile::NotifyEntryUpdated(unsigned long, unsigned long, const CArray<char>&) { abort(); }
+void CBankFile::NotifyEntryRemoved(unsigned long) { abort(); }
+void CBankFile::NotifyPostEntriesLoaded() { abort(); }
+void CBankFile::PrepareDataForInclusion(unsigned long, const CArray<CCharString>&, unsigned long,
+    const CCountedPointer<CBankStateBlock>, CDataOutputStream&, CDataOutputStream&) { abort(); }
+CDateAndTime CBankFile::GetLastModifiedTime(const CCharString&) { abort(); }
+CCharString CBankFile::GetEnumerationType(unsigned long) const { abort(); }
+
+bool CBankFileAsync::OpenReadOnly(const CCharString&, unsigned long) { abort(); }
+void CBankFileAsync::OpenReadWrite(const CCharString&, unsigned long, unsigned long) { abort(); }
+bool CBankFileAsync::OpenFileReadOnly(const CWideString&, unsigned long) { abort(); }
+void CBankFileAsync::OpenFileReadWrite(const CWideString&, unsigned long, unsigned long) { abort(); }
+void CBankFileAsync::Close() { abort(); }
+
+class TestBank : public CMeshDataBank {
+public:
+    void Reserve(unsigned long count, const CArray<CBankFileDataTypeCount>& entries) {
+        CMeshDataBank::NotifyBankSize(count,entries);
+    }
+    void Add(unsigned long type, unsigned long index, const CArray<char>& data) {
+        expectedBank=this;expectedType=type;expectedIndex=index;expectedData=&data;phase=0;
+        CMeshDataBank::NotifyEntryAdded(type,index,data);
+        if(phase!=2) abort();
+    }
+protected:
+    void InitialiseEntry(unsigned long type, unsigned long index, const CArray<char>& data) {
+        if(phase || type!=expectedType || index!=expectedIndex || &data!=expectedData) abort();
+        if(MeshesAndAnimations.size()<=index) abort();
+        if(type>=1 && type<=10 && (!MeshesAndAnimations[index] || MeshesAndAnimations[index]->GetIndex()!=index)) abort();
+        phase=1;
+    }
+};
+#ifndef FABLE_MESH_BANK_PASS_PATTERN
+#define FABLE_MESH_BANK_PASS_PATTERN "00a26d40_TEST PASS"
+#endif
+int main() {
+    for (unsigned trial=0; trial<80; ++trial) {
+        TestBank bank;
+        bank.ReadOnly=false;
+        CArray<char> data;
+        bank.Add(1,0,data);
+        const CCountedPointer<CMeshDataBankEntry>& item=bank.DynamicInfoBuffer[0];
+        unsigned long original=item.GetReferenceCount();
+        if (!item.Get() || !original) return 30;
+        std::vector<CCountedPointer<CMeshDataBankEntry> > copies;
+        const unsigned length=1+trial%17;
+        copies.resize(length);
+        for (unsigned j=0; j<length; ++j) {
+            if (copies[j].Get() || copies[j].GetReferenceCount()) return 31;
+            copies[j]=item;
+        }
+        if (item.GetReferenceCount()!=original+length) return 32;
+        copies.resize(2*length+3);
+        for (unsigned j=0; j<copies.size(); ++j)
+            if (copies[j].Get()!=(j<length ? item.Get() : 0)) return 33;
+        if (item.GetReferenceCount()!=original+length) return 34;
+        copies.resize(length/2);
+        if (copies.size()!=length/2 || item.GetReferenceCount()!=original+length/2) return 35;
+        copies.resize(0);
+        if (copies.size() || item.GetReferenceCount()!=original) return 36;
+    }
+    puts("PASS_00a2de90 320 default resizes on live counted entries");
+
+    for (unsigned mode=0;mode<2;++mode) {
+        for (unsigned trial=0;trial<32;++trial) {
+            TestBank bank;bank.ReadOnly=mode!=0;
+            CArray<CBankFileDataTypeCount> counts;
+            unsigned mesh=0,physics=0,animation=0;
+            for(unsigned i=0;i<trial;++i) {
+                CBankFileDataTypeCount c;c.DataType=(i*7+trial)%13;c.Count=(i+trial)%5;
+                counts.push_back(c);
+                if(c.DataType==3) physics+=c.Count;
+                if(c.DataType==1||c.DataType==2||c.DataType==4||c.DataType==5) mesh+=c.Count;
+                if(c.DataType>=6&&c.DataType<=10) animation+=c.Count;
+            }
+            bank.Reserve(trial*3,counts);
+            if(bank.MeshesAndAnimations.size()!=trial*3 || bank.MeshInfoBuffer.size()
+                    || bank.PhysicsMeshInfoBuffer.size() || bank.AnimationInfoBuffer.size()) return 9;
+            if(bank.MeshInfoBuffer.capacity()!=(mode?mesh:0) || bank.PhysicsMeshInfoBuffer.capacity()!=(mode?physics:0)
+                    || bank.AnimationInfoBuffer.capacity()!=(mode?animation:0)) return 10;
+            for(unsigned i=0;i<bank.MeshesAndAnimations.size();++i) if(bank.MeshesAndAnimations[i]) return 11;
+            bank.Reserve(trial,counts);
+            if(bank.MeshesAndAnimations.size()!=trial) return 12;
+        }
+    }
+    unsigned runs=0;
+    CArray<char> data;
+    for(unsigned mode=0;mode<2;++mode) {
+        TestBank bank; bank.ReadOnly=mode!=0;
+        unsigned meshCount=0,physicsCount=0,animationCount=0;
+        for(unsigned i=0;i<64;++i) {
+            unsigned long index=i*2, type=(i*5)%13;
+            bank.Add(type,index,data);
+            CMeshDataBankEntry* entry=bank.MeshesAndAnimations[index];
+            if(type==3) ++physicsCount;
+            else if(type>=6 && type<=10) ++animationCount;
+            else if(type>=1 && type<=5) ++meshCount;
+            else if(entry) return 1;
+            if(i && bank.MeshesAndAnimations[index-1]) return 2;
+            if(mode) {
+                if(bank.MeshInfoBuffer.size()!=meshCount || bank.AnimationInfoBuffer.size()!=animationCount
+                    || bank.PhysicsMeshInfoBuffer.size()!=physicsCount || bank.DynamicInfoBuffer.size()) return 3;
+                if(type==3 && entry!=&bank.PhysicsMeshInfoBuffer.back()) return 4;
+                if(type>=6 && type<=10 && entry!=&bank.AnimationInfoBuffer.back()) return 5;
+                if((type==1 || type==2 || type==4 || type==5) && entry!=&bank.MeshInfoBuffer.back()) return 6;
+            } else {
+                if(bank.DynamicInfoBuffer.size()!=index+1 || bank.DynamicInfoBuffer[index].Get()!=entry) return 7;
+                bank.Add(77,index,data);
+                if(bank.DynamicInfoBuffer[index].Get()!=entry || bank.MeshesAndAnimations[index]!=entry) return 8;
+            }
+            ++runs;
+        }
+        CArray<CBankFileDataTypeCount> grow;
+        unsigned oldMesh=bank.MeshInfoBuffer.capacity();
+        unsigned oldPhysics=bank.PhysicsMeshInfoBuffer.capacity();
+        unsigned oldAnimation=bank.AnimationInfoBuffer.capacity();
+        for (unsigned kind=1;kind<=3;++kind) {
+            CBankFileDataTypeCount count;
+            count.DataType=kind==1?1:(kind==2?3:6);
+            count.Count=100+kind;
+            grow.push_back(count);
+        }
+        bank.Reserve(139,grow);
+        if (bank.MeshesAndAnimations.size()!=139) return 13;
+        for (unsigned tail=127;tail<139;++tail) if(bank.MeshesAndAnimations[tail]) return 14;
+        if (bank.MeshInfoBuffer.capacity()!=(mode?101:oldMesh)
+                || bank.PhysicsMeshInfoBuffer.capacity()!=(mode?102:oldPhysics)
+                || bank.AnimationInfoBuffer.capacity()!=(mode?103:oldAnimation)) return 15;
+        unsigned mi=0,pi=0,ai=0;
+        for(unsigned step=0;step<64;++step) {
+            unsigned kind=(step*5)%13, index=step*2;
+            if(mode) {
+                if(kind==3) {if(bank.PhysicsMeshInfoBuffer[pi++].GetIndex()!=index) return 16;}
+                else if(kind>=6 && kind<=10) {if(bank.AnimationInfoBuffer[ai++].GetIndex()!=index) return 17;}
+                else if(kind>=1 && kind<=5) {if(bank.MeshInfoBuffer[mi++].GetIndex()!=index) return 18;}
+            } else if(kind>=1 && kind<=10 &&
+                    (bank.DynamicInfoBuffer[index].Get()!=bank.MeshesAndAnimations[index]
+                    || bank.MeshesAndAnimations[index]->GetIndex()!=index)) return 19;
+        }
+        if (bank.MeshInfoBuffer.size()!=mi || bank.PhysicsMeshInfoBuffer.size()!=pi
+                || bank.AnimationInfoBuffer.size()!=ai) return 20;
+    }
+    printf("PASS %u real additions and 130 bank sizing operations using the shared production object\n",runs);
+    puts(FABLE_MESH_BANK_PASS_PATTERN);
+    return 0;
 }

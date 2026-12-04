@@ -1,27 +1,21 @@
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include <new>
 #include <stdio.h>
 
-class CCharString {
+long CCharString::NoStrings=0;
+class Counter : public CCharString {
 public:
-    char *m_data;
-    CCharString();
+    static long& live() { return NoStrings; }
 };
-
-long g_charStringCount = 0;
-
-CCharString::CCharString()
-{
-    m_data = 0;
-    ++g_charStringCount;
-}
 
 int main()
 {
-    g_charStringCount = 5;
-    CCharString s;
-    if (s.m_data == 0 && g_charStringCount == 6) {
-        printf("PASS_CTOR_OK\n");
-    } else {
-        printf("FAIL data=%p count=%ld\n", (void*)s.m_data, g_charStringCount);
+    Counter::live()=5;
+    for (long n=0;n<32;++n) {
+        void* slot=&slot;
+        CCharString* value=new (&slot) CCharString();
+        if(reinterpret_cast<void*>(value)!=&slot || slot || Counter::live()!=6+n) return 1;
     }
-    return 0;
+    puts("PASS_CTOR_OK"); return 0;
 }

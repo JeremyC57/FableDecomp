@@ -1,20 +1,9 @@
-// 00c25860 behaviour test: C3DVector::Cross (match.cpp body). C++03, g++ -w; also VC7.1 /Od.
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_OUTOFLINE
+#include "engine/C3DVector.h"
 #include <stdio.h>
 static int g_fail = 0;
 #define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); g_fail = 1; } } while (0)
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector() {}
-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) {}
-    const C3DVector Cross(const C3DVector& other) const;
-};
-const C3DVector C3DVector::Cross(const C3DVector& other) const
-{
-    const C3DVector& o = other;
-    return C3DVector(Y * o.Z - Z * other.Y,
-                     Z * other.X - o.Z * X,
-                     X * other.Y - Y * other.X);
-}
 int main()
 {
     C3DVector x(1.0f, 0.0f, 0.0f), y(0.0f, 1.0f, 0.0f);

@@ -1,58 +1,80 @@
-// behaviour test for 0x007B9870 vector<CIntelligentPointer<CThingObject> >::erase(first, last): the tail is assigned down onto first in order, every vacated slot past the new finish is destroyed once through the virtual destructor, finish moves back by last - first, first is returned; an empty range only self-assigns the tail and erase(begin, end) empties the vector
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-static int gDestroyed = 0;
-static int gAssigned = 0;
-class Elem {                                   // polymorphic like CIntelligentPointer<CThingObject> (virtual destructor in slot 0)
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CThingObject.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#include <stdio.h>
+#include <string.h>
+
+static int failures;
+static int alive;
+static int stores;
+static void verify(bool pass, int line)
+{
+    if (!pass) { printf("failure line %d\n",line); ++failures; }
+}
+#define CHECK(value) verify((value), __LINE__)
+CBaseIntelligentPointer::CBaseIntelligentPointer() : PData(0) { ++alive; }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { --alive; }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const
+{
+    return reinterpret_cast<CBaseObject*>(PData);
+}
+void CBaseIntelligentPointer::SetPItem(CBaseObject* value)
+{
+    ++stores;
+    PData = reinterpret_cast<CBaseObjectPointer*>(value);
+}
+
+typedef CIntelligentPointer<CThingObject> Pointer;
+
+namespace {
+class Exercise : public std::vector<Pointer> {
 public:
-    explicit Elem(int v) : Id(v) { }
-    virtual ~Elem() { ++gDestroyed; Id = -1; }
-    Elem& operator=(const Elem& other) { Id = other.Id; ++gAssigned; return *this; }
-    int Id;
+    void setup(unsigned char* tokens) {
+        this->_M_start=(Pointer*)malloc(5*sizeof(Pointer));
+        this->_M_finish=this->_M_start;this->_M_end_of_storage._M_data=this->_M_start+5;
+        for(int i=0;i<5;++i) {new(this->_M_finish) Pointer; this->_M_finish->SetPItem(reinterpret_cast<CBaseObject*>(tokens+i));++this->_M_finish;}
+    }
+    Pointer* beginValue() { return this->_M_start; }
+    Pointer* endValue() { return this->_M_finish; }
 };
-struct Vec { Elem* s; Elem* f; Elem* e; };
-static Elem* Copy(Elem* first, Elem* last, Elem* result)
-{
-    for (int n = (int)(last - first); n > 0; --n) { *result = *first; ++first; ++result; }
-    return result;
-}
-static Elem* Erase(Vec& v, Elem* first, Elem* last)
-{
-    Elem* i = Copy(last, v.f, first);
-    for (Elem* p = i; p != v.f; ++p) p->~Elem();
-    v.f = i;
-    return first;
-}
-static Elem* Make(Vec& v, int n)
-{
-    Elem* p = (Elem*)std::malloc(sizeof(Elem) * 8);
-    for (int k = 0; k < n; ++k) new (p + k) Elem(k * 10);
-    v.s = p; v.f = p + n; v.e = p + 8;
-    return p;
 }
 int main()
 {
-    int fails = 0;
-    Vec v;
-    Elem* p = Make(v, 6);
-    Elem* r = Erase(v, p + 1, p + 3);                  // drop ids 10, 20
-    if (r != p + 1) fails |= 1;
-    if (v.f != p + 4 || v.s != p || v.e != p + 8) fails |= 2;
-    if (p[0].Id != 0 || p[1].Id != 30 || p[2].Id != 40 || p[3].Id != 50) fails |= 4;
-    if (gAssigned != 3 || gDestroyed != 2) fails |= 8;
-    if (p[4].Id != -1 || p[5].Id != -1) fails |= 16;   // the two vacated slots were destroyed
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 2, p + 2);                        // empty range: no early-out, the tail self-assigns
-    if (r != p + 2 || v.f != p + 4 || gAssigned != 2 || gDestroyed != 0 || p[2].Id != 40 || p[3].Id != 50) fails |= 32;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, p + 3, v.f);                          // erase the last element: no copy, one destroy
-    if (r != p + 3 || v.f != p + 3 || gAssigned != 0 || gDestroyed != 1) fails |= 64;
-    gAssigned = 0; gDestroyed = 0;
-    r = Erase(v, v.s, v.f);                            // clear()
-    if (r != p || v.f != p || gAssigned != 0 || gDestroyed != 3) fails |= 128;
-    std::free(p);
-    if (fails) { std::printf("007b9870_TEST FAIL %d\n", fails); return 1; }
-    std::printf("007b9870_TEST PASS\n");
-    return 0;
+    unsigned char marks[5];{
+        Exercise v;v.setup(marks);Pointer* first=v.beginValue();
+        CHECK(v.erase(first+1,first+1)==first+1 && v.endValue()==first+5 && alive==5);
+        CHECK(v.erase(first+1,first+3)==first+1 && v.endValue()==first+3 && alive==3);
+        CHECK(first[0].GetPItem()==reinterpret_cast<CBaseObject*>(marks));
+        CHECK(first[1].GetPItem()==reinterpret_cast<CBaseObject*>(marks+3));
+        CHECK(first[2].GetPItem()==reinterpret_cast<CBaseObject*>(marks+4));
+        CHECK(v.erase(first,first+3)==first && v.endValue()==first && alive==0);
+    }
+    if(failures) return 1; puts("007b9870_TEST PASS original erase, overlapping assignment, return and destruction");return 0;
 }

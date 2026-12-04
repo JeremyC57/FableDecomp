@@ -1,65 +1,82 @@
-#include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_PASS22_CPSCLIGHT_DATABASE_SERIALISE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_FILL_NOINLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CThingAICreature.h"
+#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
 #include <stdio.h>
-#ifndef _MSC_VER
-#define __forceinline inline
-#endif
-// std::vector::resize(n) -- Adjust the element count using default-constructed values.
-// Leaf: ?resize@?$vector@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXI@Z
-class CCharString {
-public: char* Data; CCharString(); ~CCharString();
-};
-class CThing;
-class CThingAICreature;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {
-public:
-    CBaseIntelligentPointer();
-    virtual ~CBaseIntelligentPointer();
-    CBaseObjectPointer* PData;
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    CIntelligentPointer() {}
-};
-namespace std {
-template<class A,class B> struct pair { A first; B second; pair():first(),second(){} };
-template<class T> class allocator {};
-template<class V,class T,class A> class _STLP_alloc_proxy : public A { public: V _M_data; };
-template<class T,class A> class _Vector_base { public: T* _M_start; T* _M_finish; _STLP_alloc_proxy<T*,T,A> _M_end_of_storage; };
-template<class T,class A=allocator<T> > class vector : public _Vector_base<T,A> {
-public:
-    T* erase(T*,T*);
-    void _M_fill_insert(T*,unsigned int,const T&);
-    unsigned int size() const {return (unsigned int)(this->_M_finish-this->_M_start);}
-    FABLE_FORCEINLINE void resize(unsigned int n,const T& value) {
-        if(n<size()) erase(this->_M_start+n,this->_M_finish);
-        else _M_fill_insert(this->_M_finish,n-size(),value);
-    }
-    void resize(unsigned int n) {resize(n,T());}
-};
-}
-template void std::vector<CIntelligentPointer<CThingAICreature> >::resize(unsigned int);
+#include <string.h>
 
-static int ctors,dtors,erases,inserts,bad;
-static void* expected_pos;static void* expected_last;static unsigned int expected_count;
-CCharString::CCharString():Data(0){++ctors;} CCharString::~CCharString(){++dtors;}
-CBaseIntelligentPointer::CBaseIntelligentPointer():PData(0){++ctors;} CBaseIntelligentPointer::~CBaseIntelligentPointer(){++dtors;}
+static int failures;
+static int alive;
+static int stores;
+static void verify(bool pass, int line)
+{
+    if (!pass) { printf("failure line %d\n",line); ++failures; }
+}
+#define CHECK(value) verify((value), __LINE__)
+CBaseIntelligentPointer::CBaseIntelligentPointer() : PData(0) { ++alive; }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { --alive; }
+CBaseObject* CBaseIntelligentPointer::GetPItem() const
+{
+    return reinterpret_cast<CBaseObject*>(PData);
+}
+void CBaseIntelligentPointer::SetPItem(CBaseObject* value)
+{
+    ++stores;
+    PData = reinterpret_cast<CBaseObjectPointer*>(value);
+}
+
+typedef CIntelligentPointer<CThingAICreature> Pointer;
 namespace std {
-template<class T,class A> T* vector<T,A>::erase(T* first,T* last) {
-    ++erases;if(first!=expected_pos || last!=expected_last)bad=1;this->_M_finish=first;return first;
+template void vector<Pointer>::_M_fill_insert(iterator,size_type,const value_type&);
+template Pointer* vector<Pointer>::erase(iterator,iterator);
 }
-template<class T,class A> void vector<T,A>::_M_fill_insert(T* pos,unsigned int n,const T& value) {
-    ++inserts;if(pos!=expected_pos || n!=expected_count || !(value.PData==0))bad=1;this->_M_finish+=n;
-}
-}
+
 int main() {
-    typedef CIntelligentPointer<CThingAICreature> Item;Item entries[5];std::vector<Item> v;
-    v._M_start=entries;v._M_finish=entries+3;v._M_end_of_storage._M_data=entries+5;
-    ctors=dtors=0;expected_pos=entries+1;expected_last=entries+3;v.resize(1);
-    int ok=!bad && erases==1 && inserts==0 && ctors==1 && dtors==1 && v._M_finish==entries+1;
-    expected_pos=entries+1;expected_count=3;v.resize(4);
-    ok=ok && !bad && erases==1 && inserts==1 && ctors==2 && dtors==2 && v._M_finish==entries+4;
-    expected_pos=entries+4;expected_count=0;v.resize(4);
-    ok=ok && !bad && inserts==2 && ctors==3 && dtors==3 && v._M_finish==entries+4;
-    puts(ok ? "007b00c0_TEST PASS" : "007b00c0_TEST FAIL");return ok ? 0 : 1;
+    unsigned char tokens[3];
+    {
+        std::vector<Pointer> values;
+        values.resize(3);
+        CHECK(values.size()==3 && alive==3);
+        for (unsigned int i=0;i<3;++i) {
+            CHECK(values[i].GetPItem()==0);
+            values[i].SetPItem(reinterpret_cast<CBaseObject*>(tokens+i));
+        }
+        values.resize(1);
+        CHECK(values.size()==1 && alive==1 && values[0].GetPItem()==reinterpret_cast<CBaseObject*>(tokens));
+        values.resize(1);
+        CHECK(values.size()==1 && alive==1);
+        values.resize(4);
+        CHECK(values.size()==4 && alive==4 && values[0].GetPItem()==reinterpret_cast<CBaseObject*>(tokens));
+        for (unsigned int j=1;j<4;++j) CHECK(values[j].GetPItem()==0);
+        values.resize(0);
+        CHECK(values.size()==0 && alive==0);
+    }
+    if (failures) return 1;
+    puts("007b00c0_TEST PASS original resize preserves prefix, appends null smart pointers and destroys removed values");
+    return 0;
 }

@@ -1,31 +1,22 @@
-extern "C" long g_CCharString_liveCount;
+// Leaf: ??0CCharString@@QAE@ABV0@@Z
+#define FABLE_RETAIL_STLP_FILL_CHAR
+#define FABLE_RETAIL_CCHARSTRING_APPEND_TEXT
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_SPRINTF
+#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
+#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
+#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#include "fable_string.h"
+#include <new>
 
-class CCharString
-{ public:
-    void* data;
-
-    protected: void UnassignString(); public:   // 0x0099E9B0 (Ego_r 0x00AFA2E0 / FableWin 0x02F624F0, protected; was ReleaseData, NF218 q12377)
-
-    CCharString(const CCharString& rhs);
-};
-
-long g_CCharString_liveCount = 0;
-
-CCharString::CCharString(const CCharString& rhs)
+// The public inline destructor uses the protected UnassignString member.
+// Fidelity: materialize the original inline copy member in its address TU.
+namespace {
+void CopyStringAt(void* destination,const CCharString& source)
 {
-    data = 0;
-    ++g_CCharString_liveCount;
-    if (&rhs != this)
-    {
-        if (data != 0)
-        {
-            UnassignString();
-        }
-        void* rhsData = rhs.data;
-        if (rhsData != 0)
-        {
-            data = rhsData;
-            ++*(long*)((char*)rhsData + 0xd);
-        }
-    }
+    new (destination) CCharString(source);
+}
 }

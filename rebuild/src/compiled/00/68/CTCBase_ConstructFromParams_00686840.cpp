@@ -1,3 +1,7 @@
-// Empty member hook. __fastcall this=ecx.
-class CTCBase { public: void ConstructFromParams(int params); };
-void CTCBase::ConstructFromParams(int params) {}
+// Leaf: ?ConstructFromParams@CTCBase@@UAEXABVCTCParamsBase@@@Z
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+
+void CTCBase::ConstructFromParams(const CTCParamsBase&)
+{
+}

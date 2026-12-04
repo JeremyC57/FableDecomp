@@ -1,10 +1,43 @@
-#include <cstdio>
-static int g_b = 0; struct B { long x; B& operator=(const B& o) { x = o.x; ++g_b; return *this; } };
-struct D : B { long a; unsigned char c; long d; D& operator=(const D& o); }; D& D::operator=(const D& o) { B::operator=(o); a = o.a; c = o.c; d = o.d; return *this; }
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCCOOPSPIRIT_INTERFACE
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CTCCOOPSPIRIT_DEF
+#define FABLE_RETAIL_CCOOPSPIRITDEF_DEFINE_STAT_NAME
+#include "engine/CCoopSpiritDef.h"
+#undef FABLE_RETAIL_CTCCOOPSPIRIT_DEF
+#include "engine/CTCCoopSpirit.h"
+#include <stdio.h>
+#include <string.h>
+
+union DefinitionImage { double alignment; unsigned char bytes[sizeof(CCoopSpiritDef)]; };
+static const CDefClassBase* from;
+static CDefClassBase* to;
+CDefClassBase& CDefClassBase::operator=(const CDefClassBase& rhs) {
+    from=&rhs;
+    to=this;
+    return *this;
+}
 int main()
 {
-    D s, t; s.x = 1; s.a = 2; s.c = 3; s.d = 4; t = s; if (g_b != 1 || t.x != 1 || t.a != 2 || t.c != 3 || t.d != 4) { std::printf("00453be8_TEST FAIL\n"); return 1; }
-
-    std::printf("00453be8_TEST PASS\n");
+    for (unsigned i=0;i<17;++i) {
+        DefinitionImage lhs,rhs,expected;
+        memset(&lhs,0x4a+i,sizeof(lhs));
+        for(unsigned j=0;j<sizeof(rhs);++j) rhs.bytes[j]=static_cast<unsigned char>(i+j*7);
+        expected=lhs;
+        memcpy(expected.bytes+40,rhs.bytes+40,20);
+        CCoopSpiritDef& dest=*reinterpret_cast<CCoopSpiritDef*>(&lhs);
+        const CCoopSpiritDef& source=*reinterpret_cast<const CCoopSpiritDef*>(&rhs);
+        if (&(dest=source)!=&dest || from!=&source || to!=&dest) return 1;
+        if (memcmp(&lhs,&expected,sizeof(lhs))) return 2;
+        if (&(dest=dest)!=&dest || from!=&dest || to!=&dest || memcmp(&lhs,&expected,sizeof(lhs))) return 3;
+    }
+    puts("00453be8_TEST PASS");
     return 0;
 }

@@ -10,7 +10,7 @@ public:
 #ifdef FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_PASS30
     CCombatAction_GenericStrikeResponseKnockdown(CThingCreatureBase&,const CThing*,const CCharString&);  // 0x00867A70
 #endif
-#ifdef FABLE_RETAIL_KNOCKDOWN_INITIALISE_PASS28
+#if defined(FABLE_RETAIL_KNOCKDOWN_INITIALISE_PASS28) || defined(FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_KNOCKDOWN_VTABLE)
     virtual void Initialise();
 #endif
 #ifndef FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN_IMPLICIT_DTOR
@@ -55,6 +55,11 @@ public:
     virtual bool IsToCauseRecoil() const;
     // 0x00868300: ?GetAnimationTransitionInTime@CCombatAction_GenericStrikeResponseKnockdown@@UBEJXZ (FableWin.pdb)
     virtual long GetAnimationTransitionInTime() const;
+#ifdef FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_KNOCKDOWN_VTABLE
+    virtual void FrameUpdate();
+    virtual bool IsToUseRotationInAnimation() const;
+    virtual bool IsToAlignWithGroundNormal() const;
+#endif
 private:
 #endif
 };

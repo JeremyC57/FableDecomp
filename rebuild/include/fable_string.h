@@ -94,6 +94,12 @@ protected:
     unsigned long StringLength;
     unsigned long DataLength : 31;
     bool UseFastExtend : 1;
+#ifdef FABLE_RETAIL_CCHARSTRING_RESERVE_BODY
+    void ExtendData(unsigned long length);
+public:
+    void Reserve(long length) { ExtendData(length); }
+protected:
+#endif
 #if defined(FABLE_RETAIL_CBASICSTRING_COMPARE_BODY)
     // Opt-in (row 0x009C9280 NGameText::CDataBank::GetTextEntryFromGroup): the template body of
     // ?Compare@?$CBasicString@D@@KIJPBD0@Z (out of line at 0x00411570, landed CBasicStringchar_Compare_00411570.cpp) is visible to the
@@ -111,6 +117,9 @@ protected:
         return 0;
     }
 #else
+#if defined(FABLE_RETAIL_CCHARSTRING_SAVE_SECTION_COMPARE) && defined(_MSC_VER)
+    __declspec(noinline)
+#endif
     static long __fastcall Compare(const T* a,const T* b)
     {
         for (;;) {
@@ -149,6 +158,15 @@ public:
     FABLE_FORCEINLINE CBasicString(const T* string, unsigned long length)
         : PData(0), StringLength(0), DataLength(0), UseFastExtend(1) { SetString(string, length); }
     void Append(T, unsigned long);
+#ifdef FABLE_RETAIL_CCHARSTRING_APPEND_TEXT
+protected:
+    void ExtendData(unsigned long);
+public:
+    void Append(const T* text,unsigned long length);
+    void Insert(unsigned long position,T* text);
+    void Append(const T* text) { unsigned long n=0;if(text[0]) {do {++n;}while(text[n]);} Append(text,n); }
+#endif
+
     void Truncate(unsigned long);
 #endif
 #if defined(FABLE_RETAIL_SHOP_STRING_DATA_CTORS26) && !defined(FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29)
@@ -307,6 +325,9 @@ bool CBasicString<char>::operator==(const char* text) const { return Compare(PDa
 class CCharStringData
 { public:
     CBasicString<char> Data;
+#ifdef FABLE_RETAIL_CCHARSTRING_RESERVE_BODY
+    void Reserve(long length) { Data.Reserve(length); }
+#endif
 #if defined(FABLE_RETAIL_SHOP_STRING_DATA_CTORS26) && !defined(FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29)
     CCharStringData(const char* text) : Data(text), NoRefs(1) {}
     FABLE_FORCEINLINE CCharStringData(const char* text, long length) : Data(text, length), NoRefs(1) {}
@@ -904,6 +925,9 @@ public:
     static void FABLE_FASTCALL InitMemory();
 protected:
 #endif
+#ifdef FABLE_RETAIL_CCHARSTRING_RESERVE_BODY
+    void MakeOwnCopyOfDataOrEmptyString();
+#endif
     void UnassignString();                                     // 0x0099E9B0 protected (Ego_r / FableWin: IAE)
     CCharStringData* AllocStringData(                          // 0x0099EA60 protected (Ego_r / FableWin: IAE)
         const char* text,
@@ -1052,4 +1076,18 @@ inline void FABLE_CDECL CCharString::Sprintf(const char* string, ...) {
     if(no_chars<=buffer_char_length)SetString(&buffer[0],-1);
 }
 
+#if defined(FABLE_RETAIL_CCHARSTRING_PLUS_EQUALS_INLINE) && defined(FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29)
+// Ego_r and FableWin public operator+=. The primitive text overload computes its length.
+inline const CCharString& CCharString::operator+=(const CCharString& other) {
+    if (PStringData) {
+        MakeOwnCopyOfData();
+        const char* text=other.GetAsCharArray();
+        PStringData->Data.Append(text);
+    } else if (&other != this && other.PStringData) {
+        PStringData=other.PStringData;
+        ++PStringData->NoRefs;
+    }
+    return *this;
+}
+#endif
 #endif

@@ -21,6 +21,11 @@
 //   +0x34 (Ego_r.pdb, matches retail here); CThing bitset +0x20, interface map +0x44, +0x60 object, dead flag bit 0 of
 //   +0x91; the animate thing's state byte +0x50, flags +0x51 and the entry vector +0x04/+0x08.
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+class CTCBase;
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> > CThingComponentMap;
+
 #include <math.h>
 #pragma intrinsic(fmod)
 float __fastcall GFGetSignedAngleDifference(float a, float b);   // 0x00A441E0
@@ -45,12 +50,6 @@ struct CPresenceBits {
     unsigned long words[9];
     bool test(unsigned long position) const { return (words[position >> 5] & (1UL << (position & 31))) != 0; }
 };
-struct CInterfaceMap {
-    struct SEntry { long type; void* component; };
-    SEntry* first;
-    SEntry* last;
-    const SEntry* LowerBound(const long* type) const;       // 0x004365B0
-};
 struct CThingPlacement {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); 
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); 
@@ -65,18 +64,18 @@ struct CThingPlacement {
 class CThing { public:
     unsigned char _pad00[0x20];
     CPresenceBits UsingComponents;                          // +0x20
-    CInterfaceMap m_interfaces;                             // +0x44
-    unsigned char _pad4c[0x60 - 0x4c];
+    CThingComponentMap m_interfaces;                             // +0x44
+    unsigned char _pad54[0x60 - 0x54];
     CThingPlacement* PPlacement;                            // +0x60
     unsigned char _pad64[0x91 - 0x64];
     unsigned char Flags91;                                  // +0x91 (bit 0: dead)
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long wanted) const
     {
         if (UsingComponents.test(wanted)) {
-            long type = wanted;
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *out = (T*)((it == map->last || wanted < it->type) ? map->last : it)->component;
+            ETCInterfaceType type=(ETCInterfaceType)wanted;
+            const CThingComponentMap* map = &m_interfaces;
+            CThingComponentMap::const_iterator it=map->LowerBound(type);
+            *out = (T*)((it == map->end() || wanted < it->first) ? map->end() : it)->second;
             return true;
         }
         return false;

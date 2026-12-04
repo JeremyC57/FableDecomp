@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 #define private public
 #define protected public
 // 004900f5 CSubtitleRenderer::DrawTextPrimitives

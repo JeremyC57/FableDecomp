@@ -1,26 +1,40 @@
-// Behaviour test for 0x0066FA10 CCoopSpiritDef::StatGetTypeName.
-#include <cstdio>
-#include <cstring>
-class CCharString {
-public:
-    CCharString(const char* text, long length)
-    {
-        int n = length < 0 ? (int)std::strlen(text) : length;
-        if (n > 63) n = 63;
-        std::memcpy(m_data, text, n); m_data[n] = 0;
-    }
-    const char* c_str() const { return m_data; }
-private:
-    char m_data[64];
-};
-class CCoopSpiritDef {
-public:
-    static CCharString StatGetTypeName() { return CCharString("CCoopSpiritDef", -1); }
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCCOOPSPIRIT_INTERFACE
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CTCCOOPSPIRIT_DEF
+#define FABLE_RETAIL_CCOOPSPIRITDEF_DEFINE_STAT_NAME
+#include "engine/CCoopSpiritDef.h"
+#undef FABLE_RETAIL_CTCCOOPSPIRIT_DEF
+#include "engine/CTCCoopSpirit.h"
+#include <stdio.h>
+#include <string.h>
+
+union ComponentImage { double aligned; unsigned char bytes[sizeof(CTCCoopSpirit)]; };
+union DefinitionImage { double aligned; unsigned char bytes[sizeof(CCoopSpiritDef)]; };
+static const char* observedText;
+static long observedLength;
+static unsigned calls;
+CCharString::CCharString(const char* text, long length)
+{
+    PStringData=0;
+    observedText=text;
+    observedLength=length;
+    ++calls;
+}
+CCharString::~CCharString() {}
+
 int main()
 {
-    CCharString name = CCoopSpiritDef::StatGetTypeName();
-    if (std::strcmp(name.c_str(), "CCoopSpiritDef") != 0) { std::printf("0066fa10_TEST FAIL\n"); return 1; }
-    std::printf("0066fa10_TEST PASS\n");
+    ComponentImage image;
+    CCharString name=CCoopSpiritDef::StatGetTypeName();
+    if(calls!=1 || !observedText || strcmp(observedText,"CCoopSpiritDef") || observedLength!=-1)return 1;
+    puts("0066fa10_TEST PASS");
     return 0;
 }

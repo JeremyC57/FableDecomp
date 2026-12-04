@@ -412,7 +412,11 @@ private:
 #endif
 #ifdef FABLE_RETAIL_SUBTITLE_WRAP_BODY_PASS29
     CWideString WordWrapText(const C2DBoxF&, const CFontBank&, const CWideString&) const;
+#ifdef FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+    static unsigned int FABLE_FASTCALL GetCharWidthW(FableWordWrapWideChar);
+#else
     static unsigned int FABLE_FASTCALL GetCharWidthW(unsigned short);
+#endif
     static const CFontBank* PWordWrapFont;
 #endif
     float GetBlackBarHeight() const;                                     // 0x0048DBC3

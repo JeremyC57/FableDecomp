@@ -34,6 +34,11 @@ class CCreatureActionBase : public CBaseObject {
 public:bool HasPerformedAction()const;
 #endif
 public:
+#ifdef FABLE_RETAIL_READ_ACTION
+protected:
+    const class CPlayer& PeekPlayer() const;
+public:
+#endif
     static CCountedPointer<CCreatureActionBase> __fastcall GetPActionFromEnum(EActionRegisteredType,CThingCreatureBase&);
 #ifdef FABLE_RETAIL_CCREATUREACTIONBASE_SETCREATURE
 protected:
@@ -52,6 +57,10 @@ private:
     static bool DebugEventTrace;
 public:
 public:
+#ifdef FABLE_TEST_CREATURE_ACTION_LIFETIME
+    CCreatureActionBase();
+    friend struct CreatureActionLifetimeFixture;
+#endif
     virtual ~CCreatureActionBase();
 #ifdef FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
     // NF270 opt-in (row 0x006A0D50 CCreatureAction_UseObject copy constructor): Ego_r.pdb 0x0042B6B0 + FableWin.pdb 0x018C2740

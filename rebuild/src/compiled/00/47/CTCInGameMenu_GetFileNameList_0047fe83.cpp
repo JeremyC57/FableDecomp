@@ -1,3 +1,4 @@
+#define FABLE_RETAIL_STLP_STRING_ERASE_RANGE_ABI
 // CTCInGameMenu::GetFileNameList() -- rebuild the in-game menu's save list: clear the names, times, region names, minimap names and play times, fetch the sorted names and times from the profile manager, then for a debug profile fill each listed save's region / time (empty slots get the empty-slot name) and append an empty slot; otherwise (load or main menu screen) look for the autosave, size the list to the save slots (+1 for the autosave) and fill the autosave and every slot's name, region and time
 // Inline-budget: FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI (shared header contract) -- retail expands CCharString::EqualsCaseInsensitive in the autosave search (both GetAsCharArray ternaries, `call _stricmp`, neg/sbb/inc) as the twin 0x00597DF7 does; plain inline: DIFFER(1580v1627).
 // Leaf: ?GetFileNameList@CTCInGameMenu@@AAEXXZ
@@ -41,6 +42,38 @@
 #include "engine/CAFile.h"
 #include "engine/CUserProfileManager.h"
 
+namespace std {
+template<> inline void __fastcall _Destroy(CCharString* first, CCharString* last)
+{
+    for (; first != last; ++first)
+        _Destroy(first);
+}
+
+template<class RandomAccessIterator, class OutputIterator>
+FABLE_FORCEINLINE OutputIterator copy(RandomAccessIterator first, RandomAccessIterator last, OutputIterator result)
+{
+    for (ptrdiff_t count = last - first; count > 0; --count) {
+        *result = *first;
+        ++first;
+        ++result;
+    }
+    return result;
+}
+
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#pragma auto_inline(off)
+template<> inline __declspec(noinline) vector<CCharString>::iterator vector<CCharString>::erase(iterator first, iterator last)
+{
+    iterator result = copy(last, this->_M_finish, first);
+    _Destroy(result, this->_M_finish);
+    this->_M_finish = result;
+    return first;
+}
+#pragma auto_inline(on)
+#pragma optimize("", on)
+}
+#pragma optimize("s",on)
 void CTCInGameMenu::GetFileNameList()
 {
     FileNames.clear();

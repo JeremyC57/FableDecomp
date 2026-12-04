@@ -3,6 +3,9 @@
 #if defined(FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS) || defined(FABLE_RETAIL_CBANKFILEASYNC_DATA) || defined(FABLE_RETAIL_NGAMETEXT_DATABANK_GROUPTEXT)
 #include "engine/CBankFile.h"
 #include "engine/CCountedPointer.h"
+#if defined(FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY) && !defined(FABLE_RETAIL_CBANKFILEASYNC_DATA)
+#include "engine/Win32Types.h"
+#endif
 #ifdef FABLE_RETAIL_CBANKFILEASYNC_DATA
 #include "stlport/fable_map.h"
 // Win32 SDK _RTL_CRITICAL_SECTION: six 32-bit fields, sizeof 24.
@@ -83,7 +86,9 @@ private:
     CBankFileAsyncData* LastRestartingData;
     unsigned char DisposalList[4]; // std::list<CCountedPointer<CBankFileAsyncData> >
     bool NonCached,DisableAsync;
-#ifdef FABLE_RETAIL_CBANKFILEASYNC_DATA
+#if defined(FABLE_RETAIL_CBANKFILEASYNC_DATA) || defined(FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY)
+    // Retail 009D54A0 passes this object's critical section at +0x14c.
+    // Its four-byte alignment also fixes the end of the async base at 0x164.
     _RTL_CRITICAL_SECTION CriticalSection;
 #else
     unsigned char CriticalSection[24]; // SDK _RTL_CRITICAL_SECTION, retained opaque

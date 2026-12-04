@@ -96,6 +96,12 @@ protected:
     CCharString ScriptName;
     CCharString ScriptData;
 public:
+#ifdef FABLE_RETAIL_CTHING_SAVEBINARY
+    // Retail opt-in (chunk Q2, row 0x004C84B0): Ego_r.pdb 0x004C9E60 / FableWin.pdb 0x01CF18B0 ?SaveBinary@CThing@@QAEXAAVCDataOutputStream@@@Z
+    // (retail 0x004C84B0, `ret 4`; called by CThingManager's binary saver at 0x005222B5 with a CMemoryDataOutputStream). Declaration only,
+    // outside the vtable-model blocks so every configuration that opts in sees it once.
+    void SaveBinary(class CDataOutputStream&);                   // 0x004C84B0
+#endif
     CThing* RenderListPrev;
     CThing* RenderListNext;
     CThing* UpdateListPrev;
@@ -267,11 +273,6 @@ public:
 protected:
     void SaveSerialiseCreatableTCs(CCharString&) const;          // 0x004C72D0
 public:
-#endif
-#ifdef FABLE_RETAIL_CTHING_SAVEBINARY
-    // Retail opt-in (chunk Q2, row 0x004C84B0): Ego_r.pdb 0x004C9E60 / FableWin.pdb 0x01CF18B0 ?SaveBinary@CThing@@QAEXAAVCDataOutputStream@@@Z
-    // (retail 0x004C84B0, `ret 4`; called by CThingManager's binary saver at 0x005222B5 with a CMemoryDataOutputStream). Declaration only.
-    void SaveBinary(class CDataOutputStream&);                   // 0x004C84B0
 #endif
     static void __fastcall SerialiseThingInfo(CPersistContext&,CSerialiseInfo&);           // 0x004C81F0
     static void __fastcall SerialiseThingInfo(bool,CCharString&,CSerialiseInfo&);         // 0x004C88E0

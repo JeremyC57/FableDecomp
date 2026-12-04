@@ -6,6 +6,10 @@
 namespace NUISystem {class CComponent;}
 // Both original complete records; native ctor/dtor/alloc confirm48-byte retail layout.
 class CTCPhotojournalCapture : public CTCBase {
+#ifdef FABLE_RETAIL_PHOTOJOURNAL_GET_DESCRIPTION
+public:
+ static CWideString FABLE_FASTCALL GetDescription(const CWideString& filename);
+#endif
 #ifdef FABLE_RETAIL_PHOTOJOURNAL_CAPTION_PASS29
 public:
  void OnCaptionEntered(const CWideString&);

@@ -18,7 +18,15 @@ public:
     static CCharString __fastcall StatGetTypeName() { return CCharString("CAppearanceModifierDef", -1); }
 #endif
 #ifdef FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
-    unsigned char HideMaterials[12]; CAppearanceModifierGraphics MorphGraphics;long CoversBodyAreaFlags;bool IsRemoveable;long HeroSuit;EClothingSuitPart SuitPart;long AppearanceType;
+#ifdef FABLE_RETAIL_APPEARANCE_MODIFIER_ASSIGN
+    CAppearanceModifierDef& operator=(const CAppearanceModifierDef&);
+#endif
+#if defined(FABLE_RETAIL_APPEARANCE_MODIFIER_ASSIGN) || defined(FABLE_RETAIL_HERO_HIDDEN_MATERIALS)
+    std::vector<CCharString> HideMaterials;
+#else
+    unsigned char HideMaterials[12];
+#endif
+    CAppearanceModifierGraphics MorphGraphics;long CoversBodyAreaFlags;bool IsRemoveable;long HeroSuit;EClothingSuitPart SuitPart;long AppearanceType;
 #else
     unsigned char HideMaterials[12],MorphGraphics[12];long CoversBodyAreaFlags;bool IsRemoveable;long HeroSuit;EClothingSuitPart SuitPart;long AppearanceType;
 #endif

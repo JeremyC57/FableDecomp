@@ -52,13 +52,6 @@ class CTCPhysicsBase { public:                                 // interface 2
     C3DVector     Position;                             // +0x0c
 };
 class CAnimationEntry;
-struct CAnimationEntryVector {                          // STLport vector<const CAnimationEntry*>
-    CAnimationEntry** _M_start;
-    CAnimationEntry** _M_finish;
-    CAnimationEntry** _M_end_of_storage;
-    CAnimationEntryVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-    ~CAnimationEntryVector() { if (_M_start) free(_M_start); }
-};
 
 // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
@@ -86,7 +79,7 @@ public:
     unsigned char           _padb0[0xdd - 0xb0];
     bool                    PreferredFinalPosSet;       // +0xdd
     unsigned char           _padde[0x114 - 0xde];
-    void SetCombatAnimations(const CAnimationEntryVector& animations);   // 0x00857DC0
+    void SetCombatAnimation(const std::vector<const CAnimationEntry*>& animations);   // 0x00857DC0
 public:
     void SetCombatAnimation(const CCharString&);   // 0x008574D0
 };
@@ -137,9 +130,9 @@ void CCreatureAction_BlockRespond::Initialise()
         MovementDirection = -direction;
         MovementDirection.Normalise();
     }
-    CAnimationEntryVector animations;
-    if (PCreature.Get()->GetPossibleCombatAnimations(animation, *reinterpret_cast<std::vector<CAnimationEntry const*, std::allocator<CAnimationEntry const*> >*>(&(animations)))) {
-        SetCombatAnimations(animations);
+    std::vector<const CAnimationEntry*> animations;
+    if (PCreature.Get()->GetPossibleCombatAnimations(animation, animations)) {
+        SetCombatAnimation(animations);
     } else {
         {
             CCharString name("BLOCK_FRONT_RESPONSE");

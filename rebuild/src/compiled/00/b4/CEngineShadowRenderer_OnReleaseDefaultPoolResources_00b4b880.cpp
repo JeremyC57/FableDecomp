@@ -1,3 +1,20 @@
-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
-extern "C" void ForwardTarget_00b4b830();
-extern "C" void CEngineShadowRenderer_OnReleaseDefaultPoolResources() { ForwardTarget_00b4b830(); }
+// Leaf: ?OnReleaseDefaultPoolResources@CEngineShadowRenderer@@UAEXXZ
+#define FABLE_RETAIL_CENGINESHADOWRENDERER_ONRELEASEDEFAULTPOOLRESOURCES
+#define FABLE_RETAIL_CENGINESHADOWRENDERER_CTOR_VTABLE
+#define FABLE_RETAIL_CENGINECOMPONENT
+#define FABLE_RETAIL_CENGINESHADOWRENDERER
+#define FABLE_RETAIL_CENGINESHADOWRENDERER_MEMBERS
+#define FABLE_RETAIL_CENGINESHADOWRENDERER_INITIALISETEXTURES
+#define FABLE_RETAIL_CSHADOWCLIPVOLUME_CTOR
+#define FABLE_RETAIL_CRENDERSTATECAPTUREBLOCK_INLINE_CTOR
+#define FABLE_RETAIL_C3DBOUNDINGSPHERE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_SHADOW_BUF_ENUM_PASS27
+#ifndef _MSC_VER
+#include "engine/D3D9StateTypes.h"
+#endif
+#include "engine/CEngineShadowRenderer.h"
+
+void CEngineShadowRenderer::OnReleaseDefaultPoolResources() { UninitialiseTextures(); }

@@ -33,6 +33,14 @@ public:
     void SetPCameraPoint(CThing& camera_point);                   // 0x0072A4A0
     void SetPThingOrigin(const CThing& thing);                    // 0x00852750
 #endif
+#ifdef FABLE_RETAIL_SCRIPT_MODULE_SPLINE_UPDATE
+public:
+    const C3DVector& GetCoordOrigin() const { return CoordOrigin; }
+    const CRightHandedSet& GetCoordAxis() const { return CoordAxis; }
+protected:
+    CThing* GetPCameraPoint() const { return PCamPoint.Get(); }
+    C3DVector GetViewPosInFocalPlane(const C3DVector&, const C3DVector&) const;
+#endif
 protected:
     CBase& GetOwner() { return *POwner; }
     virtual void OnInitLeaf();                                    // slot 8

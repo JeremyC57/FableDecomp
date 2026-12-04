@@ -1,83 +1,54 @@
-// Behaviour test for 0x007702B0 std::__uninitialized_fill_n over std::list<CWeaponTrailEntry>
-#include <cstdio>
-#include <cstdlib>
-#include <new>
-
-struct __false_type { __false_type() { } };
-struct CWeaponTrailEntry { unsigned int m_data[7]; };
-struct SListNodeBase { SListNodeBase* m_next; SListNodeBase* m_prev; };
-struct SListNode : SListNodeBase { CWeaponTrailEntry m_data; };
-struct SListIterator {
-    SListNodeBase* m_node;
-    SListIterator(SListNodeBase* node) : m_node(node) { }
-    SListIterator(const SListIterator& other) : m_node(other.m_node) { }
-};
-struct SListConstIterator { SListNodeBase* m_node; };
-struct CWeaponTrailList {
-    SListNode* m_node;
-    CWeaponTrailList() : m_node(0)
-    {
-        SListNode* node = (SListNode*)std::malloc(sizeof(SListNode));
-        node->m_next = node; node->m_prev = node; m_node = node;
-    }
-    CWeaponTrailList(const CWeaponTrailList& x) : m_node(0)
-    {
-        SListNode* node = (SListNode*)std::malloc(sizeof(SListNode));
-        node->m_next = node;
-        node->m_prev = node;
-        m_node = node;
-        insert(begin(), x.cbegin(), x.cend());
-    }
-    SListIterator begin() { return SListIterator(m_node->m_next); }
-    SListConstIterator cbegin() const { SListConstIterator it; it.m_node = m_node->m_next; return it; }
-    SListConstIterator cend() const { SListConstIterator it; it.m_node = m_node; return it; }
-    void InsertDispatch(SListIterator pos, SListConstIterator first, SListConstIterator last, const __false_type&)
-    {   // 0x0076FD40: insert(pos, *first) for each element
-        for (SListNodeBase* p = first.m_node; p != last.m_node; p = p->m_next) {
-            SListNode* tmp = (SListNode*)std::malloc(sizeof(SListNode));
-            tmp->m_data = ((SListNode*)p)->m_data;
-            SListNodeBase* n = pos.m_node;
-            tmp->m_next = n; tmp->m_prev = n->m_prev; n->m_prev->m_next = tmp; n->m_prev = tmp;
-        }
-    }
-    void insert(SListIterator pos, SListConstIterator first, SListConstIterator last) { InsertDispatch(pos, first, last, __false_type()); }
-    void push_back(const CWeaponTrailEntry& e)
-    {
-        SListNode* tmp = (SListNode*)std::malloc(sizeof(SListNode));
-        tmp->m_data = e;
-        tmp->m_next = m_node; tmp->m_prev = m_node->m_prev; m_node->m_prev->m_next = tmp; m_node->m_prev = tmp;
-    }
-};
-
-static CWeaponTrailList* UninitializedFillN(CWeaponTrailList* first, unsigned int n, const CWeaponTrailList& x, const __false_type&)
-{
-    CWeaponTrailList* cur = first;
-    for (; n > 0; --n, ++cur)
-        new ((void*)cur) CWeaponTrailList(x);
-    return cur;
+#define FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCWEAPONTRAIL_UPDATE
+#define FABLE_RETAIL_CTCCREATUREHITNOTIFICATION_PASS29
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_WEAPON_TRAIL_DRAW_PASS29
+#define FABLE_RETAIL_STLP_LIST_DTOR_IN_LIST
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#include "engine/EEnginePrimitiveType.h"
+#include "engine/EEngineInterpolationSet.h"
+#include "engine/CTCCreatureHitNotification.h"
+#include <stdio.h>
+#include <stdlib.h>
+typedef CEnginePrimitiveWeaponTrail::CWeaponTrailEntry Entry;
+typedef std::list<Entry> Geometry;
+static Entry makeEntry(float x) {
+    return Entry(C3DVector(x,x+1,x+2),C3DVector(x+3,x+4,x+5),x+6);
 }
-
-int main()
-{
-    CWeaponTrailList src;
-    CWeaponTrailEntry e1, e2;
-    for (int i = 0; i < 7; ++i) { e1.m_data[i] = i + 1; e2.m_data[i] = 100 + i; }
-    src.push_back(e1);
-    src.push_back(e2);
-    static unsigned char raw[sizeof(CWeaponTrailList) * 3];
-    CWeaponTrailList* slots = (CWeaponTrailList*)raw;
-    CWeaponTrailList* end = UninitializedFillN(slots, 3, src, __false_type());
-    if (end != slots + 3) { std::printf("007702b0_TEST FAIL\n"); return 1; }
-    for (int k = 0; k < 3; ++k) {
-        SListNode* a = (SListNode*)slots[k].m_node->m_next;
-        SListNode* b = (SListNode*)a->m_next;
-        if (a == slots[k].m_node || b == slots[k].m_node || b->m_next != slots[k].m_node
-            || a->m_data.m_data[0] != 1 || a->m_data.m_data[6] != 7 || b->m_data.m_data[0] != 100 || b->m_data.m_data[6] != 106
-            || slots[k].m_node->m_prev != b) {
-            std::printf("007702b0_TEST FAIL\n"); return 1;
-        }
+static bool check(const Geometry& points,int count,float start) {
+    int n=0;
+    for(Geometry::const_iterator it=points.begin();it!=points.end();++it,++n) {
+        const Entry& e=*it;
+        float x=start+n;
+        if(e.Top.X!=x || e.Top.Y!=x+1 || e.Top.Z!=x+2 || e.Bottom.X!=x+3 || e.Bottom.Y!=x+4 || e.Bottom.Z!=x+5 || e.CreationTime!=x+6) return false;
     }
-    if (UninitializedFillN(slots, 0, src, __false_type()) != slots) { std::printf("007702b0_TEST FAIL\n"); return 1; }
-    std::printf("007702b0_TEST PASS\n");
+    return n==count;
+}
+typedef Geometry::iterator Iter;
+typedef Geometry::const_iterator Const;
+typedef NCreatureHitNotification::CFlash Flash;
+static bool checkFlash(const Flash& flash,int n,float start,long frame) {
+    return flash.CreationFrame==frame && check(flash.FlashGeometry,n,start);
+}
+int main() {
+    for(int n=0;n<12;++n) {
+        Geometry src[12]; 
+        for(int i=0;i<12;++i) {  for(int j=0;j<i%4+1;++j) src[i].push_back(makeEntry((float)(10*i+j))); }
+        void* storage=malloc(12*sizeof(Geometry)); if(!storage)return 1;
+        Geometry* out=static_cast<Geometry*>(storage);
+        Geometry* end=std::__uninitialized_fill_n<Geometry*,unsigned int,Geometry>(out,(unsigned int)n,src[0],std::__false_type());
+        if(end!=out+n)return 2;
+        for(int j=0;j<n;++j) { const int i=0;
+            if(!check(out[j],i%4+1,(float)(10*i)))return 3;
+            
+            (*out[j].begin()).Top.X=-17;
+            if(!check(src[i],i%4+1,(float)(10*i)))return 4;
+            out[j].~Geometry();
+        }
+        free(storage);
+    }
+    puts("007702b0_TEST PASS");
     return 0;
 }

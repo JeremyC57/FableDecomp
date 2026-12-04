@@ -14,8 +14,24 @@
 // vtable 0x0126B9D4, slot 3 = PerformAction 0x0078B070) with its two own members as below (Ego_r.pdb PRangedWeapon CIntelligentPointer<CThing>,
 // PAmmo CIntelligentPointer<CThingObject>; retail +0xA8 / +0xB0, sizeof 0xB8). Needs engine/CCreatureActionBase.h, engine/CIntelligentPointer.h
 // and CThingObject declared first. Declares only the member the row defines.
+#ifdef FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+#include "engine/CCreatureActionBase.h"
+#include "engine/CIntelligentPointer.h"
+class CThing;
+class CThingObject;
+#endif
 class CCreatureAction_HeroLoadRangedWeapon : public CCreatureActionBase {
 public:
+#ifdef FABLE_TEST_CREATURE_ACTION_LIFETIME
+    CCreatureAction_HeroLoadRangedWeapon();
+    friend struct CreatureActionLifetimeFixture;
+#endif
+#ifdef FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+    CCreatureAction_HeroLoadRangedWeapon(const CCreatureAction_HeroLoadRangedWeapon& other);
+    virtual void FinishAction();
+    virtual CCreatureActionBase * Clone() const;
+    virtual void Initialise();
+#endif
     virtual void PerformAction();                                        // 0x0078B070
 protected:
     CIntelligentPointer<CThing>       PRangedWeapon;                     // +0xA8

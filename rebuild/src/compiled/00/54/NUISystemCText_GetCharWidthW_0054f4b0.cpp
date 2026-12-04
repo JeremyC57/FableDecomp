@@ -1,5 +1,7 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // NUISystem::CText::GetCharWidthW(unsigned short c) -- the pixel width of one character in the ENG_ARIAL_16 font bank: format it as a one-character wide string, fetch the bank from the system manager's font manager and truncate the measured extent's X
-// Leaf: ?GetCharWidthW@
+// Leaf: ?GetCharWidthW@CText@NUISystem@@SII_W@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members References->RefCount, Destroy->DeleteFunc, Object->Data are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0054F4B0, 200 bytes, plain `ret` (Ego_r.pdb `?GetCharWidthW@CText@NUISystem@@SII_W@Z`:
 //   static __fastcall, the character in cx, unsigned result; wchar_t is modelled as `unsigned short`, no /Zc:wchar_t).
@@ -67,10 +69,10 @@ CSystemManager* __fastcall GFGetSystemManager();            // 0x009A4EC0
 namespace NUISystem {
 class CText {
 public:
-    static unsigned int __fastcall GetCharWidthW(unsigned short c);
+    static unsigned int __fastcall GetCharWidthW(FableWordWrapWideChar c);
 };
 
-unsigned int __fastcall CText::GetCharWidthW(unsigned short c)
+unsigned int __fastcall CText::GetCharWidthW(FableWordWrapWideChar c)
 {
     CWideString text;
     text.Sprintf(L"%c", c);

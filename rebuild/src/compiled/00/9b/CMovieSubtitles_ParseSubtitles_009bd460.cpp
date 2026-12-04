@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // 009bd460 CMovieSubtitles::ParseSubtitles
 // Flags: none
 #define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29

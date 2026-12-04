@@ -10,11 +10,10 @@
 // the constant true result is `mov al,1` (`ret 8`).
 #include "engine/C3DVector.h"
 
-class CPlane { public:
-    C3DVector Normal;                              // +0x00
-    float     Distance;                            // +0x0c
-    bool Initialise(const C3DVector& normal, float distance);
-};
+#define FABLE_RETAIL_CPLANE
+#define FABLE_RETAIL_CPLANE_NORMAL_DISTANCE
+#include "engine/CPlane.h"
+
 
 bool CPlane::Initialise(const C3DVector& normal, float distance)
 {

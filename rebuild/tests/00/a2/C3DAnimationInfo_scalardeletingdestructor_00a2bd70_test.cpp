@@ -1,2 +1,2 @@
-#include <stdio.h>
-int main(void){ printf("PASS_00a2bd70\n"); return 0; }
+#define FABLE_MESH_BANK_PASS_PATTERN "PASS_00a2bd70"
+#include "../tests/00/a2/CMeshDataBank_NotifyEntryAdded_00a26d40_test.cpp"

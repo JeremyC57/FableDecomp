@@ -7,12 +7,26 @@
 namespace NCreatureHitNotification {
 class CFlash {
 public:
+#ifdef FABLE_RETAIL_CREATURE_HIT_FLASH_COPY
+    CFlash() {}
+    CFlash(const CFlash& other);
+#endif
     std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry> FlashGeometry;
     long CreationFrame;
 };
 }
 class CTCCreatureHitNotification : public CTCBase {
 public:
+#ifdef FABLE_RETAIL_CREATURE_HIT_LIFETIME
+    // Retail 004E7F9F builds the concrete class. Its two CTCBase overrides
+    // occupy slots 21 and 22 in the 28-entry table at 012436CC.
+    CTCCreatureHitNotification(CThing& thing);
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+#endif
+#ifdef FABLE_RETAIL_CREATURE_HIT_DRAW
+    void DrawHitNotification(const class CEnginePrimitivePrepareInfo& info) const;
+#endif
     void SetHitNotification(const CThing& attacker);
 private:
     std::vector<NCreatureHitNotification::CFlash> Flashes;

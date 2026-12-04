@@ -1,11 +1,2 @@
-#include <cstdio>
-static int g_d = 0; struct S { void* p; void* q; ~S() { g_d = g_d * 10 + 2; } }; struct B { long x; ~B() { g_d = g_d * 10 + 1; } };
-struct X : B { S a, b; };
-static void Kill(X* x) { delete x; }
-int main()
-{
-    Kill(new X); if (g_d != 221) { std::printf("0062da90_TEST FAIL\n"); return 1; }
-
-    std::printf("0062da90_TEST PASS\n");
-    return 0;
-}
+#define FABLE_ACTION_ROW "0062da90"
+#include "../tests/creature_action_GiveItemToThing_lifetime.h"

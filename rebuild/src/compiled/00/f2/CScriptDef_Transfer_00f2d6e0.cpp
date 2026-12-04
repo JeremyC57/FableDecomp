@@ -1,3 +1,4 @@
+#define FABLE_RETAIL_STLP_CCHARSTRING_ERASE_OWNER
 // CScriptDef::Transfer(CPersistContext& context) -- persists the 943 script-tuning members of the script def by name (944 transfers: TemplePrayerFactorHighest twice), each with its type's default value
 // Leaf: ?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z
 // Inline-budget: inline virtual emitted through the vtable (`CScriptDef::CScriptDef() {}` below) + explicit instantiation of TransferVector<CCharString> ahead of the row + header opt-ins -- c2 budget rule 0x107284A3: caller w 13231, budget 26462, Transfer<T>(name, value) w 38 / 38 / 34 / 48 accepted until G2 > 35000 at statement 452 (0x00F30F13); GetDefaultVal<long> w 48 accepted only at share 48 (0x00F30E97, 0x00F30EF7), GetDefaultVal<float> w 49 refused; tools/sim.py replays all 944 decisions (NOTES.md)

@@ -7,12 +7,19 @@
 #include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
 class CHitParameters;
+#ifdef FABLE_RETAIL_COMBAT_POSSIBLE_STRIKE
+namespace NHitLocations { class CHitLocation; }
+#endif
 #ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
 namespace NHitLocations{class CHitLocation;}
 #endif
 #ifdef FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
 #endif
 class CThingGameObject : public CThingPhysical {
+#ifdef FABLE_RETAIL_COMBAT_POSSIBLE_STRIKE
+public:
+ void GetMeleeHitParameters(NHitLocations::CHitLocation*, CThing&, CThing*, const C3DVector&, const C3DVector&, CHitParameters&) const;
+#endif
 #ifdef FABLE_RETAIL_AI_RELATIONSHIPS_PASS29
 protected: virtual void InitialActivate();
 private:

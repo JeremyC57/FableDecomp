@@ -5,7 +5,7 @@
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00713EE0, length 1153 bytes.
 // Callees: CVectorMap::LowerBound @ 0x0040F020 (interface 7 CTCCreatureNavigation) and its const twin @ 0x004365B0
-// (interface 0x36 CTCStealth, through the const lookup), CTCCreatureNavigation::SetThingToIgnore @ 0x006CBE30 /
+// (interface 0x36 CTCStealth, through the const lookup), CTCCreatureNavigation::SetPThingToNotAvoid @ 0x006CBE30 /
 // GetNextNavPosOnRoute @ 0x006CBAC0 / SetNavigationTarget @ 0x006CB960, SetAsSneaking @ 0x00713D50, the 2D distance @ 0x009E1AD0
 // (__fastcall), the thing's current speed @ 0x00661CD0, sneak speed @ 0x00664CB0 / virtual max speed (slot 81, +0x144),
 // CThing::GetPos @ 0x004C73D0, IsPerformingAnyAction @ 0x006622A0, CTCLook::LookAtPos @ 0x00753E90 / IsPosInViewRange
@@ -119,7 +119,7 @@ class CTCCreatureNavigation { public: class CCreatureNavOutput { public:   // in
 public:
     unsigned char _pad[0x56];
     bool Active;                                // +0x56
-    void SetThingToIgnore(const CThing* thing); // 0x006CBE30
+    void SetPThingToNotAvoid(const CThing* thing); // 0x006CBE30
     CCreatureNavOutput GetNextNavPosOnRoute(const CNavigationInput& input, bool b1, bool b2, bool b3, bool b4, bool b5);   // 0x006CBAC0
     void SetNavigationTarget(const CNavigationInput& input);  // 0x006CB960 (PDB ?SetNavigationTarget@CTCCreatureNavigation@@QAEXABVCNavigationInput@@@Z)
 };
@@ -175,7 +175,7 @@ void NTCScriptedControl::CActionFollowCreature::Update()
     CThing* target = PTargetThing.GetThing();
     CTCCreatureNavigation* navigation;
     if (PTCScript->ParentThing->GetInterface(&navigation, 7))
-        navigation->SetThingToIgnore(target);
+        navigation->SetPThingToNotAvoid(target);
     if (PTargetThing.IsDead()) {
         Terminated = true;
         return;

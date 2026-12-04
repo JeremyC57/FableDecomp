@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // Behaviour test for 0x0048E012 CSubtitleRenderer::GetCharWidthW (model copy over stand-in string/font).
 #include <cstdio>
 

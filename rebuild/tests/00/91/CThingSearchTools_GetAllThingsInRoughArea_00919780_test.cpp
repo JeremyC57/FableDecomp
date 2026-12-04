@@ -1,185 +1,338 @@
-#include <stddef.h>
+#define FABLE_RETAIL_CDEFCLASSBASE_CTOR_SUBDEF_FRIEND
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+#define FABLE_RETAIL_STLP_BITSET_INDEX
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CAIBRAIN_CTOR_PASS23
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CGAME_CORE_PASS23
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+
+
+#define FABLE_RETAIL_GAMEOBJECT_VECTOR_POD_GROW
+#define FABLE_RETAIL_STLP_FILL_N_FASTCALL
+#define FABLE_RETAIL_QUICK_MENU_PAIR_ALLOCATE_PASS27
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_THISEND
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_CELL_BYTEOFFSET
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_TYPEDLOCAL
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
+// CAIStateGroup_LookAtInterestingThings::FindInterestingThing -- choose a nearby game object weighted by interest, or defer the next search
+// Grade: RELOCATION_MATCH (508 retail bytes, 15 physical relocations).
+// Retail: 00919240,508 bytes; private thiscall.
+// Leaf: ?FindInterestingThing@CAIStateGroup_LookAtInterestingThings@@AAEPAVCThing@@XZ
+// Flags: none
+#define FABLE_RETAIL_FIND_INTERESTING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_SEARCHID
+#define FABLE_RETAIL_C2DBOXI
+#define FABLE_RETAIL_CWORLD
+#include "engine/CThingAICreature.h"
+#include "engine/CAIStateGroup_LookAtInterestingThings.h"
+#include "engine/CAIBrain.h"
+#include "engine/CInterestingToVillagersDef.h"
+#include "engine/CTCInterestingToVillagers.h"
+#include "engine/CThingFilter_HasTC.h"
+#include "engine/C2DBoxI.h"
+class CTCMapwho;
+#include "engine/CTCMapwho.h"
+#include "engine/NThingMap_CThingMap.h"
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_COUNTERS_PASS26
+#undef FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#include "engine/CThingSearchTools.h"
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#include "engine/GFRandom.h"
+#include "engine/GFFloatRandom.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CWorld.h"
+
+#include "engine/CWorldMap.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CPlayerManager.h"
+#include "engine/CNavigatorManager.h"
+#include "engine/CThingManager.h"
+
+#include "engine/CGame.h"
+#include "engine/CMainGameComponentInit.h"
+#include "engine/CEnginePrimitiveHandle.h"
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
-#ifndef _MSC_VER
-#include <new>
-#define __forceinline inline
-#define __fastcall
-#define __declspec(x)
-typedef unsigned long RetailUID;typedef char FixtureRetailUID64[sizeof(RetailUID)==8?1:-1];
-#else
-#include <stddef.h>
-inline void* operator new(unsigned int,void*p){return p;}
-typedef unsigned __int64 RetailUID;
-#endif
-namespace std{struct __true_type{__true_type(){}};}using std::__true_type;
-namespace std {
-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
-{
-    return (__last == __first) ? __result
-                               : ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first)))
-                                     + ((const char*)__last - (const char*)__first);
-}
-template <class _OutputIter, class _Size, class _Tp>
-inline _OutputIter fill_n(_OutputIter __first, _Size __n, const _Tp& __value)
-{
-    for (; __n > 0; --__n, ++__first)
-        *__first = __value;
-    return __first;
-}
-template <class _Tp> class allocator {
+#include "engine/CDefString.h"
+#include "engine/CBrainDef.h"
+CAIBrain::CAIBrain(const CMainGameComponent&, CWorld&, CThingManager&, CPlayerManager&,
+    CThingAICreature& creature,CDefPointer<const CBrainDef>) : Creature(creature) {}
+NThingMap::CThingMap::~CThingMap() {}
+CTCBase::CTCBase(CThing& parent) : ParentThing(&parent) {}
+CTCMapwho::CTCMapwho(CThing& parent) : CTCBase(parent),SearchID(0),InMapwho(false) {}
+CTCMapwho::~CTCMapwho() {}
+CTCInterestingToVillagers::CTCInterestingToVillagers(CThing& parent) : CTCBase(parent) {}
+CTCInterestingToVillagers::~CTCInterestingToVillagers() {}
+CSubDefClassBase::CSubDefClassBase() {}
+CInterestingToVillagersDef::CInterestingToVillagersDef() : Interest(0) { IVRefCount=1; }
+CInterestingToVillagersDef::~CInterestingToVillagersDef() {}
+class SearchTarget : public CThingGameObject {
 public:
-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+    void install(CTCInterestingToVillagers& component) {
+        std::pair<ETCInterfaceType,CTCBase*> entry(TCI_INTERESTING_TO_VILLAGERS,&component);
+        Components.push_back(entry);
+    }
+    void flags(bool game_object,bool interesting) {
+        ThingTypeFlags=game_object ? StatGetTypeFlags() : 0;
+        UsingComponents[TCI_INTERESTING_TO_VILLAGERS]=interesting;
+        IncludeInThingScans=true;
+    }
 };
-template <class _Value,class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
-public:
-    _Value _M_data;
-};
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Tp* _M_start;                                          
-    _Tp* _M_finish;                                         
-    _STLP_alloc_proxy<_Tp*,_Tp, _Alloc> _M_end_of_storage;      
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    typedef _Tp* pointer;
-    typedef unsigned int size_type;
-    pointer begin() { return this->_M_start; } pointer end() { return this->_M_finish; }
-    void clear() { erase(this->_M_start,this->_M_finish); }
-    pointer erase(pointer first,pointer last) { this->_M_finish=(pointer)__copy_trivial(last,this->_M_finish,first); return first; }
-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
-    void push_back(const _Tp& __x)
-    {
-        if (this->_M_finish != this->_M_end_of_storage._M_data) {
-            new (this->_M_finish) _Tp(__x);
-            ++this->_M_finish;
+static NThingMap::CThingMap* active_map;
+static float random_choice, observed_total;
+static CWorldMap world_map;
+CThingManager::CThingManager(const CMainGameComponent& component,const CGameDefinitionManager& definition,
+ CWorld& world,CPlayerManager& player,CNavigatorManager& navigator,unsigned long* seed,unsigned long,unsigned long,unsigned long)
+ : CClassFactory(0),Component(component),DefinitionManager(definition),World(world),WorldMap(world_map),WorldSeed(seed),PlayerManager(player),NavigationManager(navigator) {}
+CThingManager::~CThingManager() {}
+CThingSearchTools::CThingSearchTools(CThingManager& manager,CWorldMap& world) : WorldMap(world),PThingMapManager(0),ThingManager(manager) {}
+CThingSearchTools::~CThingSearchTools() {}
+CBaseClass::CBaseClass() {}
+CBaseClass::~CBaseClass() {}
+CAIStateGroupBase::CAIStateGroupBase() : PBrain(0),Terminated(false),Enabled(true) {}
+CAIStateGroup_LookAtInterestingThings::CAIStateGroup_LookAtInterestingThings(): FrameToLook(-1) {}
+CAIStateGroup_LookAtInterestingThings::~CAIStateGroup_LookAtInterestingThings() {}
+static CThingSearchTools* tools;
+static unsigned long seed;
+static C3DVector position;
+static long frame;
+unsigned long* CAIStateGroupBase::GetPWorldSeed() const { return &seed; }
+const CThingSearchTools& CAIStateGroupBase::PeekThingSearchTools() const { return *tools; }
+const C3DVector& CThing::GetPos() const { return position; }
+long CWorld::GetFrame() { return frame; }
+long CMainGameComponent::ConstantFPS;
+unsigned long CThingSearchTools::NoLookups;
+unsigned long CThingSearchTools::NoThingsScanned;
+unsigned long CThingSearchTools::SearchID;
+long NThingMap::MaxLayers = 1;
+const NThingMap::CLayerInfo NThingMap::LayerInfo[1]={};
+void CThingSearchTools::GetAllThingMapsInArea(const C2DBoxI&,std::vector<NThingMap::CThingMap*>& maps)const { maps.clear(); if(active_map) maps.push_back(active_map); }
+C2DBoxI CThingSearchTools::ClipAndConvertWorldMapAreaToLocalArea(const NThingMap::CThingMap&,const C2DBoxI&) const { C2DBoxI box;box.TLX=box.TLY=0;box.BRX=box.BRY=1;return box; }
+void CAIStateGroup_LookAtInterestingThings::Update() { abort(); }
+int main() {
+    CGame game; CMainGameComponentInit init; CMainGameComponent component(game,init);
+    CGameDefinitionManager definitions;
+    CPlayerManager player;
+    CNavigatorManager navigator;
+    CWorld world;
+    CThingManager manager(component,definitions,world,player,navigator,&seed,0,0,0);
+    CThingSearchTools lookup(manager,world_map);
+    tools=&lookup;
+    NThingMap::CThingMap map;
+    NThingMap::CMapwhoLevelInfo level = {};
+    level.Extents.X=1; level.Extents.Y=1;
+    map.MapwhoLevelInfo.push_back(level);
+    std::vector<NThingMap::CThingMapCell> cells; NThingMap::CThingMapCell cell={0}; cells.push_back(cell); map.Cells.push_back(cells);
+    SearchTarget target[3];
+    CInterestingToVillagersDef definition[3];
+    CTCInterestingToVillagers c0(target[0]), c1(target[1]), c2(target[2]);
+    CTCInterestingToVillagers* tc[]={&c0,&c1,&c2};
+    CTCMapwho w0(target[0]),w1(target[1]),w2(target[2]);
+    CTCMapwho* who[]={&w0,&w1,&w2,&w0};
+    NThingMap::CMapwhoNode nodes[4]={};
+    for(unsigned i=0;i<4;++i) {
+        nodes[i].PMapwho=who[i];
+        if(i<3){
+            nodes[i].PNext=&nodes[i+1];
+            tc[i]->PDef.Object=&definition[i]; definition[i].AddRef();
+            target[i].install(*tc[i]);
         }
-        else
-            _M_insert_overflow(this->_M_finish, __x, __true_type(), 1UL, true);
     }
-public:
-    void _M_clear()
-    {
-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
-    }
-    void _M_set(pointer __s, pointer __f, pointer __e)
-    {
-        this->_M_start = __s;
-        this->_M_finish = __f;
-        this->_M_end_of_storage._M_data = __e;
-    }
-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __true_type&, size_type __fill_len,
-                            bool __atend = false);   
-};
-#pragma auto_inline(off)
-template <class _Tp, class _Alloc> __declspec(noinline)
-void vector<_Tp, _Alloc>::_M_insert_overflow(pointer __position, const _Tp& __x, const __true_type&, size_type __fill_len,
-                                             bool __atend)
-{
-    const size_type __old_size = size();
-    const size_type __len = __old_size + (max)(__old_size, __fill_len);
-
-    pointer __new_start = this->_M_end_of_storage.allocate(__len);
-    pointer __new_finish = (pointer)__copy_trivial(this->_M_start, __position, __new_start);
-    
-    __new_finish = fill_n(__new_finish, __fill_len, __x);
-    if (!__atend)
-        
-        __new_finish = (pointer)__copy_trivial(__position, this->_M_finish, __new_finish);
-    _M_clear();
-    _M_set(__new_start, __new_finish, __new_start + __len);
-}
-#pragma auto_inline(on)
-}
-
-namespace std{template<class A,class B>struct pair{A first;B second;};struct _List_node_base{_List_node_base*_M_next;_List_node_base*_M_prev;};template<class T>struct _List_node:public _List_node_base{T _M_data;};template<class T,class A>class _List_base{public:typedef _List_node<T> _Node;_STLP_alloc_proxy<_Node*,_Node,allocator<_Node> > _M_node;};template<class T,class A=allocator<T> >class list:public _List_base<T,A>{};struct _List_iterator_base{_List_node_base*_M_node;};template<class T>struct _Nonconst_traits{};template<class T,class Traits>struct _List_iterator:public _List_iterator_base{};template<unsigned int N>class bitset{public:unsigned long _M_w[(N+31)/32];};}
-template<class T>class CArray:public std::vector<T>{};template<class K,class V>class CKeyPairCompareLess{};template<class K,class V,class C=CKeyPairCompareLess<K,V> >class CVectorMap{public:CArray<std::pair<K,V> > Data;C Compare;bool Dirty;};
-class CCharStringData;class CCharString{public:CCharStringData*PStringData;CCharString();CCharString(const CCharString&);~CCharString();};class CBaseClass{public:CBaseClass();virtual ~CBaseClass();};class CBaseClassNonCopyable:public CBaseClass{public:CBaseClassNonCopyable();virtual ~CBaseClassNonCopyable();private:CBaseClassNonCopyable(const CBaseClassNonCopyable&);CBaseClassNonCopyable&operator=(const CBaseClassNonCopyable&);};struct CBaseObjectPointer;class CBaseObject:public CBaseClass{public:CBaseObjectPointer*IntelligentPointer;public:CBaseObject();virtual ~CBaseObject();};class CClass:public CBaseObject{public:std::_List_iterator<CClass*,std::_Nonconst_traits<CClass*> >ClassListPos,TypeListPos;unsigned char Type;};class CTCBase;enum ETCInterfaceType{TC_INTERFACE_DescriptiveZero=0};class CTCDriverBase;class CTCPhysicsBase;class CTCGraphicAppearance;
-class CThing:public CClass{public:enum{TypeMask=0};RetailUID UniqueID;std::bitset<274>UsingComponents;CVectorMap<ETCInterfaceType,CTCBase*>Components;std::list<CTCBase*>UpdateComponentsList;CCharString SerialisationSectionName;CTCDriverBase*PTCDriver;CTCPhysicsBase*PhysicsTC;CTCGraphicAppearance*PTCGraphicAppearance;long WorldFrameCreatedAt;unsigned long ThingTypeFlags;};class CThingPhysical:public CThing{};class CThingGameObject:public CThingPhysical{public:enum{TypeMask=0x7};};class CThingCreatureBase:public CThingGameObject{public:enum{TypeMask=0xf};};class CThingAICreature:public CThingCreatureBase{public:enum{TypeMask=0x1f};};template<class T>inline bool IsThingOfType(const CThing*p){unsigned long mask=T::TypeMask;return(p->ThingTypeFlags&mask)==mask;}
-class CTCBase:public CBaseClassNonCopyable{public:CThing*ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;CTCBase(CThing&);virtual ~CTCBase();};class CTCMapwho;class CWorldMap;class CThingManager;
-class C2DBoxI{public:long TLX,TLY,BRX,BRY;C2DBoxI(){}C2DBoxI(long a,long b,long c,long d):TLX(a),TLY(b),BRX(c),BRY(d){}};class C2DExtentsI{public:long XExtent,YExtent;};
-namespace NThingMap{class CThingMapCell;class CThingMapManager;class CMapwhoLevelInfo{public:long Size;C2DExtentsI Extents;long ScaleShift,NoThings;};class CMapwhoNode{public:CTCMapwho*PMapwho;CMapwhoNode*PNext,*PPrevious;CThingMapCell*PCell;};class CThingMapCell{public:CMapwhoNode*PFirstNode;};class CThingMap:public CBaseClassNonCopyable{public:std::vector<CMapwhoLevelInfo>MapwhoLevelInfo;CThingMapManager*Manager;std::vector<std::vector<CThingMapCell> >Cells;C2DBoxI Area;long NoThings;CThingMap(CThingMapManager&,const C2DBoxI&);};}
-class CTCMapwho:public CTCBase{public:NThingMap::CMapwhoNode TLNode,TRNode,BLNode,BRNode;unsigned long SearchID;unsigned char InMapwho:1;CTCMapwho(CThing&);};using namespace NThingMap;
-struct SMapwhoLevel{long Level,Shift;long _pad[2];};extern SMapwhoLevel g_MapwhoLevels[];extern long g_NumMapwhoLevels;struct SSearchStamps{unsigned long Searches,Found,Stamp;};extern SSearchStamps g_SearchStamps;
-class CThingFilter_HasTC{public:ETCInterfaceType Type;bool operator()(const CThing&)const;};
-typedef std::vector<CThingMap*> CMapVector;
-class CThingSearchTools { public:
-    CWorldMap* WorldMap;                                   
-    NThingMap::CThingMapManager* PThingMapManager;                           
-    CThingManager* ThingManager;                               
-    mutable CMapVector AreaMaps;                                   
-    public:
-    void GetAllThingMapsInArea(const C2DBoxI& area,CMapVector& maps) const;              
-    C2DBoxI ClipAndConvertWorldMapAreaToLocalArea(const CThingMap& map,const C2DBoxI& area) const;            
-    public:
-    template <class TThing, class TContainer, class TFilter>
-    void GetAllThingsInRoughArea(const C2DBoxI& area, const TFilter& filter, TContainer& things) const;
-};
-template <class TThing, class TContainer, class TFilter>
-void CThingSearchTools::GetAllThingsInRoughArea(const C2DBoxI& area, const TFilter& filter, TContainer& things) const
-{
-    CMapVector* maps = &AreaMaps;
-    GetAllThingMapsInArea(area,*maps);
-    ++g_SearchStamps.Searches;
-    g_SearchStamps.Found = 0;
-    ++g_SearchStamps.Stamp;
-    for (CThingMap** it = maps->begin(); it != AreaMaps.end(); ++it) {
-        CThingMap* map = *it;
-        C2DBoxI extents = ClipAndConvertWorldMapAreaToLocalArea(*map,area);
-        for (long level = 0; level < g_NumMapwhoLevels; ++level) {
-            long shift = g_MapwhoLevels[level].Shift;
-            C2DBoxI box(extents.TLX >> shift, extents.TLY >> shift, ((extents.BRX - 1) >> shift) + 1,
-                        ((extents.BRY - 1) >> shift) + 1);
-            long width = box.BRX - box.TLX;
-            if (width == 0 || box.BRY - box.TLY == 0)
-                continue;
-            long y = box.TLY;
-            if (y < box.BRY) {
-                
-                
-                for (; y < box.BRY; ++y) {
-                    CThingMapCell* cell=&map->Cells.begin()[(unsigned char)level].begin()[y*(*(const long*)((unsigned char)level*sizeof(CMapwhoLevelInfo)+(size_t)map->MapwhoLevelInfo.begin()+offsetof(CMapwhoLevelInfo,Extents)+offsetof(C2DExtentsI,XExtent)))+box.TLX];
-                    for (long x = box.TLX; x < box.BRX; ++x, ++cell) {
-                        for (CMapwhoNode* node = cell->PFirstNode; node; node = node->PNext) {
-                            CTCMapwho* entry = node->PMapwho;
-                            if (entry->SearchID < g_SearchStamps.Stamp) {
-                                entry->SearchID = g_SearchStamps.Stamp;
-                                CThing* thing = entry->ParentThing;
-                                if (IsThingOfType<TThing>(thing)) {
-                                TThing* found=static_cast<TThing*>(thing);
-                                if (filter(*found)) {
-                                things.push_back(found);
-                            }
-                            }
-                            }
-                        }
-                    }
-                }
+    unsigned cases=0;
+    for(unsigned mask=0;mask<8;++mask) for(unsigned kind=0;kind<4;++kind)
+    for(unsigned layout=0;layout<4;++layout) for(unsigned sample=0;sample<12;++sample) {
+        active_map=layout ? &map : 0;
+        map.Cells[0][0].PFirstNode=layout>=2 ? nodes : 0;
+        nodes[1].PNext=layout==3 ? &nodes[2] : 0;
+        float total=0; unsigned present[3],n=0;
+        for(unsigned j=0;j<3;++j) {
+            bool game=kind!=j;
+            target[j].flags(game,(mask&(1<<j))!=0);
+            definition[j].Interest=(float)(j==0 ? 0 : 2*j+1);
+            if(layout>=2 && (j<2 || layout==3) && game && (mask&(1<<j))) {
+                present[n++]=j; total+=definition[j].Interest;
             }
         }
+        C2DBoxI area; area.TLX=0; area.TLY=0; area.BRX=1; area.BRY=1;
+        std::vector<CThingGameObject*> found;
+        for(unsigned warm=0;warm<sample;++warm) found.push_back(&target[0]);
+        lookup.GetAllThingsInRoughArea<CThingGameObject>(area,CThingFilter_HasTC(TCI_INTERESTING_TO_VILLAGERS),found);
+        ++cases;
+        if(found.size()!=sample+n || CThingSearchTools::SearchID!=cases ||
+           CThingSearchTools::NoLookups!=cases || CThingSearchTools::NoThingsScanned!=0) return 1;
+        for(unsigned j=0;j<sample;++j) if(found[j]!=&target[0]) return 2;
+        for(unsigned j=0;j<n;++j) if(found[sample+j]!=&target[present[j]]) return 3;
     }
-    maps->clear();
+    printf("00919780_TEST PASS %u cases\n",cases); return 0;
 }
+#include "engine/CCamera.h"
+CInitBaseClass::CInitBaseClass() {}
+CResource::CResource() {}
+CGame::CGame() : CurrentGameComponent(0), Quit(false) {}
+CMainGameComponent::CMainGameComponent(CGame& game,const CMainGameComponentInit&) : CGameComponent(game) {}
+CGameComponent::CGameComponent(CGame& game) : Quit(false), Running(false), Game(game) {}
+CMainGameComponentInit::CMainGameComponentInit() {}
+CGameDefinitionManager::CGameDefinitionManager() {}
+CClassFactory::CClassFactory(unsigned char) {}
+CCharString::CCharString() : PStringData(0) {}
+CWideString::CWideString() : PStringData(0) {}
+CBaseClassNonCopyable::CBaseClassNonCopyable() {}
+CBaseObject::CBaseObject() : IntelligentPointer(0) {}
+long FABLE_FASTCALL GFROR13(unsigned long value) { return (value >> 13) | (value << 19); }
+bool CThingFilter_HasTC::operator()(const CThing& thing) const { return thing.HasTC(Type); }
 
-template void CThingSearchTools::GetAllThingsInRoughArea<CThingGameObject,std::vector<CThingGameObject*>,CThingFilter_HasTC>(const C2DBoxI&,const CThingFilter_HasTC&,std::vector<CThingGameObject*>&) const;
-
-#ifdef _MSC_VER
-typedef char NativeClassSize[sizeof(CClass)==20?1:-1];typedef char NativeMapSize[sizeof(NThingMap::CThingMap)==52?1:-1];typedef char NativeMapwhoSize[sizeof(CTCMapwho)==84?1:-1];typedef char NativeLevelInfoSize[sizeof(CMapwhoLevelInfo)==20?1:-1];
-#endif
-CBaseClass::CBaseClass(){}CBaseClass::~CBaseClass(){}CBaseClassNonCopyable::CBaseClassNonCopyable(){}CBaseClassNonCopyable::~CBaseClassNonCopyable(){}CBaseObject::CBaseObject(){IntelligentPointer=0;}CBaseObject::~CBaseObject(){}CCharString::CCharString():PStringData(0){}CCharString::CCharString(const CCharString&x):PStringData(x.PStringData){}CCharString::~CCharString(){}CTCBase::CTCBase(CThing&t):ParentThing(&t),ToBeRemoved(false),IsInGlobalUpdateTCs(false){}CTCBase::~CTCBase(){}CTCMapwho::CTCMapwho(CThing&t):CTCBase(t),SearchID(0),InMapwho(false){}
-namespace NThingMap{class CThingMapManager{};CThingMap::CThingMap(CThingMapManager&m,const C2DBoxI&a):Manager(&m),Area(a),NoThings(0){}}
-SMapwhoLevel g_MapwhoLevels[1]; long g_NumMapwhoLevels=1; SSearchStamps g_SearchStamps={0,0,0};
-static CThingGameObject objects[4]; static union EntryStorage{double align;unsigned char bytes[sizeof(CTCMapwho)];}slots[4];static CTCMapwho*entries[4]; static CMapwhoNode nodes[5]; static CThingMapCell cells[4]; static CMapwhoLevelInfo levelInfo[1]; static std::vector<CThingMapCell> cellVectors[1]; static NThingMap::CThingMapManager fixtureManager;static CThingMap map(fixtureManager,C2DBoxI(0,0,2,2)); static int filterCalls=0,bad=0;
-void CThingSearchTools::GetAllThingMapsInArea(const C2DBoxI&,CMapVector& maps) const { if(maps._M_start[0]!=&map) bad=1; maps._M_finish=maps._M_start+1; }
-C2DBoxI CThingSearchTools::ClipAndConvertWorldMapAreaToLocalArea(const CThingMap& source,const C2DBoxI& area) const { if(&source!=&map) bad=1; return area; }
-bool CThingFilter_HasTC::operator()(const CThing& thing) const { ++filterCalls; return &thing!=&objects[2]; }
-int main() { g_MapwhoLevels[0].Shift=0; levelInfo[0].Extents.XExtent=levelInfo[0].Extents.YExtent=2; cellVectors[0]._M_start=cells; cellVectors[0]._M_finish=cells+4; cellVectors[0]._M_end_of_storage._M_data=cells+4; map.MapwhoLevelInfo._M_start=levelInfo;map.MapwhoLevelInfo._M_finish=levelInfo+1;map.MapwhoLevelInfo._M_end_of_storage._M_data=levelInfo+1;map.Cells._M_start=cellVectors;map.Cells._M_finish=cellVectors+1;map.Cells._M_end_of_storage._M_data=cellVectors+1;
- for(int i=0;i<4;++i) { objects[i].ThingTypeFlags=CThingGameObject::TypeMask; entries[i]=new((void*)slots[i].bytes)CTCMapwho(objects[i]);nodes[i].PMapwho=entries[i];nodes[i].PNext=0;nodes[i].PPrevious=0;nodes[i].PCell=0; } objects[1].ThingTypeFlags=0; nodes[4].PMapwho=entries[0]; nodes[4].PNext=0; nodes[0].PNext=&nodes[1]; nodes[2].PNext=&nodes[3]; cells[0].PFirstNode=&nodes[0]; cells[1].PFirstNode=&nodes[4]; cells[2].PFirstNode=&nodes[2]; cells[3].PFirstNode=0;
- CThingSearchTools tools; CThingMap* scratch[1]; scratch[0]=&map; tools.AreaMaps._M_start=tools.AreaMaps._M_finish=scratch; tools.AreaMaps._M_end_of_storage._M_data=scratch+1;
- std::vector<CThingGameObject*> out; out._M_start=out._M_finish=out._M_end_of_storage._M_data=0; CThingFilter_HasTC filter;
- for(int run=0;run<2;++run) { tools.GetAllThingsInRoughArea<CThingGameObject,std::vector<CThingGameObject*>,CThingFilter_HasTC>(C2DBoxI(0,0,2,2),filter,out); if(bad || out._M_finish-out._M_start!=2*(run+1) || filterCalls!=3*(run+1) || out._M_start[2*run]!=&objects[0] || out._M_start[2*run+1]!=&objects[3] || tools.AreaMaps._M_finish!=scratch || g_SearchStamps.Searches!=unsigned(run+1) || g_SearchStamps.Stamp!=unsigned(run+1) || g_SearchStamps.Found) goto fail; }
- free(out._M_start); puts("00919780_TEST PASS"); return 0; fail: puts("00919780_TEST FAIL"); return 1; }
+float FABLE_FASTCALL GFFloatRandom(float total,unsigned long* s) { if (s!=&seed) abort(); observed_total=total; return random_choice; }
+C3DVector CWorld::GetGameLODCentre()const { abort(); }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { }
+CBaseObject::~CBaseObject() { }
+CCamera CWorld::GetCurrentRenderCamera()const { abort(); }
+CCamera CWorld::GetCurrentRenderCamera(CInterpolationInfo const &)const { abort(); }
+CCharString CTCInterestingToVillagers::GetClassTypeName()const { abort(); }
+CCharString CTCMapwho::GetClassTypeName()const { abort(); }
+CCharString const * CAIStateGroupBase::GetDebugText()const { abort(); }
+CCharString::~CCharString() { }
+CClassFactory::~CClassFactory() { }
+CDefClassBase::CSubDefInfo * CDefClassBase::GetPSubDefInfo(CCharString const &) { abort(); }
+CDefClassBase::CSubDefInfo const * CDefClassBase::GetPSubDefInfo(CCharString const &)const { abort(); }
+CDefString CDefClassBase::GetInstantiationName()const { abort(); }
+CDefinitionManager::~CDefinitionManager() { }
+CFailedAllocationHandler::~CFailedAllocationHandler() { }
+CGame::~CGame() { }
+CGameComponent::~CGameComponent() { }
+CGameDefinitionManager::~CGameDefinitionManager() { }
+CIDrawEnvironment const * CWorld::DrawGetEnvironment()const { abort(); }
+CIDrawWorld::~CIDrawWorld() { }
+CIDrawWorldMap const * CWorld::DrawGetWorldMap()const { abort(); }
+CInitBaseClass::~CInitBaseClass() { }
+CMainGameComponent::~CMainGameComponent() { }
+CMainGameComponentInit::~CMainGameComponentInit() { }
+CProceduralTexture const * CWorld::DrawGetProceduralTexture()const { abort(); }
+CResource::~CResource() { }
+CResourceList::~CResourceList() { }
+CTCBase::~CTCBase() { }
+CThingManager & CWorld::GetThingManager() { abort(); }
+CThingManager const & CWorld::PeekThingManager()const { abort(); }
+CVectorMap<unsigned long,CDefClassBase::CSubDefInfo,CKeyPairCompareLess<unsigned long,CDefClassBase::CSubDefInfo> > * CDefClassBase::GetPSubDefInfoMap() { abort(); }
+CWideString::~CWideString() { }
+CWorld::~CWorld() { }
+CWorldMap & CWorld::GetWorldMap() { abort(); }
+CWorldMap const & CWorld::PeekWorldMap()const { abort(); }
+EAIStateGroupType CAIStateGroupBase::GetStateGroupType()const { abort(); }
+ETCInterfaceType CTCInterestingToVillagers::GetInterfaceType()const { abort(); }
+ETCInterfaceType CTCMapwho::GetInterfaceType()const { abort(); }
+bool CAIStateGroupBase::AllowPriorityOverlap() { abort(); }
+bool CAIStateGroupBase::InitCreaturePosition() { abort(); }
+bool CAIStateGroupBase::IsRunnable() { abort(); }
+bool CAIStateGroupBase::IsStillValid()const { abort(); }
+bool CAIStateGroupBase::IsTimingCritical()const { abort(); }
+bool CAIStateGroup_LookAtInterestingThings::AllowPriorityOverlap() { abort(); }
+bool CAIStateGroup_LookAtInterestingThings::InitCreaturePosition() { abort(); }
+bool CAIStateGroup_LookAtInterestingThings::IsRunnable() { abort(); }
+bool CDefClassBase::IsParentDef()const { abort(); }
+bool CDefClassBase::UnloadResource() { abort(); }
+bool CMainGameComponent::OnPostDeviceReset() { abort(); }
+bool CMainGameComponent::Run(CGameComponent * *) { abort(); }
+bool CResource::CanAbortResourceLoad(long)const { abort(); }
+bool CResource::IsResourceLoaded()const { abort(); }
+bool CResource::UnloadResource() { abort(); }
+bool CResourceList::HandleFailedAllocation(unsigned long) { abort(); }
+bool CTCBase::HasFrameUpdate()const { abort(); }
+bool CTCBase::IsComponentSerialisable()const { abort(); }
+bool CTCBase::IsCopyable()const { abort(); }
+bool CTCBase::IsDriver()const { abort(); }
+bool CTCBase::IsFreeForDeletion()const { abort(); }
+bool CTCBase::IsSerialisableForHeroState()const { abort(); }
+bool CTCBase::IsSerialiseCreatable()const { abort(); }
+bool CTCBase::Validate(CCharString &)const { abort(); }
+bool CThingCreatureBase::DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo const &) { abort(); }
+unsigned long CInterestingToVillagersDef::GetSizeofClass() { abort(); }
+unsigned long CResource::GetDebugMemoryInUse()const { abort(); }
+unsigned long CResource::GetUnloadableMemory()const { abort(); }
+void CAIStateGroupBase::Cleanup() { abort(); }
+void CAIStateGroupBase::InitStateGroup(CWorld const &,CThingAICreature &) { abort(); }
+void CAIStateGroupBase::Initialise(CAIBrain &,CThingAICreature &,long,EScriptAIPriority,CCharString const &) { abort(); }
+void CAIStateGroupBase::OnActivate() { abort(); }
+void CAIStateGroupBase::OnReplace() { abort(); }
+void CAIStateGroup_LookAtInterestingThings::InitStateGroup(CWorld const &,CThingAICreature &) { abort(); }
+void CAIStateGroup_LookAtInterestingThings::OnReplace() { abort(); }
+void CBaseObject::Validate()const { abort(); }
+void CClass::Save(CCharString &) { abort(); }
+void CClassFactory::AddNewClassType(CClassTypeInit const &) { abort(); }
+void CClassFactory::OnCreateClass(CClass &) { abort(); }
+void CClassFactory::OnDeleteClass(CClass &) { abort(); }
+void CDefClassBase::AddSubDef(CCharString const &,long,long) { abort(); }
+void CDefClassBase::InternalLoadBinary(CDataInputStream &) { abort(); }
+void CDefClassBase::InternalSaveBinary(CDataOutputStream &) { abort(); }
+void CDefClassBase::PostTransfer() { abort(); }
+void CDefClassBase::RemoveSubDef(CCharString const &) { abort(); }
+void CDefClassBase::SetInstantiationName(CDefString) { abort(); }
+void CDefClassBase::Validate(CValidateDefinitionInitBase const &,CCharString const &)const { abort(); }
+void CGameComponent::Init() { abort(); }
+void CGameComponent::SetQuit() { abort(); }
+void CGameDefinitionManager::InitAndCompile() { abort(); }
+void CIVCountedPointeeBase::Delete()const { abort(); }
+void CInterestingToVillagersDef::Copy(CDefClassBase const *) { abort(); }
+void CInterestingToVillagersDef::Transfer(CPersistContext &) { abort(); }
+void CMainGameComponent::ChangeTextureColourDepth(long) { abort(); }
+void CMainGameComponent::OnPreDeviceReset() { abort(); }
+void CResource::OnResourceLoadAborted() { abort(); }
+void CResource::OnResourceLoaded() { abort(); }
+void CResource::ResetDebugMemoryInUse() { abort(); }
+void CTCBase::BulletTimeFrameUpdate() { abort(); }
+void CTCBase::ConstructFromParams(CTCParamsBase const &) { abort(); }
+void CTCBase::Copy(CTCBase const &) { abort(); }
+void CTCBase::DrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo const &) { abort(); }
+void CTCBase::FrameUpdate() { abort(); }
+void CTCBase::GlobalUpdate(bool) { abort(); }
+void CTCBase::HandleMessage(NTCMessages::CMessageBase const &) { abort(); }
+void CTCBase::InitialActivate() { abort(); }
+void CTCBase::OnCreate() { abort(); }
+void CTCBase::OnDie() { abort(); }
+void CTCBase::OnInitialActivate() { abort(); }
+void CTCBase::OnKill() { abort(); }
+void CTCBase::OnLevelUnload() { abort(); }
+void CTCBase::OnRemove() { abort(); }
+void CTCBase::OnSerialise(CPersistContext &,bool) { abort(); }
+void CTCBase::OnSetInLimbo(bool) { abort(); }
+void CTCBase::RenderUpdate(float) { abort(); }
+void CTCInterestingToVillagers::OnInitialActivate() { abort(); }
+void CTCMapwho::OnDie() { abort(); }
+void CThingCreatureBase::OnHit(CHitParameters &) { abort(); }
+void CThingGameObject::OnHit(CHitParameters &) { abort(); }
+void CThingManager::OnCreateClass(CClass &) { abort(); }
+void CThingManager::OnDeleteClass(CClass &) { abort(); }
+void CWorld::Init() { abort(); }
+void CWorld::LoadWorldFromFile(CAFile &,long) { abort(); }
+void CWorld::PostInit(CDisplayEngine &) { abort(); }
+void CWorld::PostLoadInit() { abort(); }
+void CWorld::PreparePrimitivesForEngine(CEnginePrimitivePrepareInfo const &) { abort(); }
+void CWorld::Uninitialise() { abort(); }

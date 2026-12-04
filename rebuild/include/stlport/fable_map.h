@@ -1588,6 +1588,45 @@ template<> inline set<CCharString>::iterator set<CCharString>::find(const CCharS
 }
 }
 #endif
+#ifdef FABLE_RETAIL_CUTSCENE_STRING_CONTAINER_OWNERS
+// VC7.1 compiled the string tree and signed-byte comparison for speed in the size-built cutscene unit.
+#ifdef _MSC_VER
+#pragma optimize("ty",on)
+#endif
+template<> inline __declspec(noinline) long FABLE_FASTCALL CBasicString<char>::Compare(const char* a, const char* b)
+{
+    while (*a || *b) {
+        if (*a < *b)
+            return -1;
+        if (*a > *b)
+            return 1;
+        ++a;
+        ++b;
+    }
+    return 0;
+}
+
+
+namespace std { typedef _Rb_tree<CCharString,CCharString,_Identity<CCharString>,less<CCharString>,allocator<CCharString> > StringTree;
+template<> inline pair<StringTree::iterator,bool> StringTree::insert_unique(const CCharString& v) {
+    _Link_type y=this->_M_header._M_data;
+    _Link_type x=_M_root();
+    bool comp=true;
+    while(x!=0) {
+        y=x;
+        comp=_M_key_compare(_Identity<CCharString>()(v),_S_key(x));
+        x=comp?_S_left(x):_S_right(x);
+    }
+    iterator j=iterator(y);
+    if(comp)
+        if(j==begin()) return pair<iterator,bool>(_M_insert(y,y,v),true);
+        else --j;
+    if(_M_key_compare(_S_key(j._M_node),_Identity<CCharString>()(v)))
+        return pair<iterator,bool>(_M_insert(x,y,v),true);
+    return pair<iterator,bool>(j,false);
+}
+}
+#endif
 #ifdef FABLE_RETAIL_CUTSCENE_SPEED_SET_ERASE_PASS30
 namespace std {
 template<> inline void _Rb_tree<CCharString, CCharString, _Identity<CCharString>, less<CCharString>, allocator<CCharString > >::_M_erase(_Rb_tree_node<CCharString >* x)
@@ -1701,6 +1740,60 @@ template<> inline set<CCharString>::set()
 }
 #endif
 
+#ifdef FABLE_RETAIL_CUTSCENE_STRING_CONTAINER_OWNERS
+namespace std { template<> FABLE_FORCEINLINE set<CCharString>::~set() {} }
+namespace std {
+template<> inline void __fastcall _Destroy(CCharString* first, CCharString* last)
+{
+    for (; first != last; ++first)
+        _Destroy(first);
+}
+
+template<class RandomAccessIterator, class OutputIterator>
+FABLE_FORCEINLINE OutputIterator copy(RandomAccessIterator first, RandomAccessIterator last, OutputIterator result)
+{
+    for (ptrdiff_t count = last - first; count > 0; --count) {
+        *result = *first;
+        ++first;
+        ++result;
+    }
+    return result;
+}
+
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#pragma auto_inline(off)
+template<> inline __declspec(noinline) vector<CCharString>::iterator vector<CCharString>::erase(iterator first, iterator last)
+{
+    iterator result = copy(last, this->_M_finish, first);
+    _Destroy(result, this->_M_finish);
+    this->_M_finish = result;
+    return first;
+}
+
+#pragma auto_inline(on)
+}
+
+#ifdef _MSC_VER
+#pragma optimize("ty",on)
+#endif
+namespace std {
+template<> __declspec(noinline) inline void vector<CCharString>::_M_clear()
+{
+    _Destroy(this->_M_start, this->_M_finish);
+    this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+}
+
+
+}
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+
+#ifdef _MSC_VER
+#pragma optimize("s",on)
+#endif
+#endif
 #ifdef FABLE_RETAIL_CUTSCENE_BOOL_CONSTRUCTION_PASS30
 namespace std {
 template<> inline map<CCharString, bool>::map()

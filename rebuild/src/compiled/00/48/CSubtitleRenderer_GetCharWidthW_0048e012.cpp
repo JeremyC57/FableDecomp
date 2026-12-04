@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // CSubtitleRenderer::GetCharWidthW(wchar_t character) -- word-wrap callback: the width of one character in the word-wrap font, in whole virtual units
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0048E012, 80 bytes, plain `ret`.
 // Callees: CWideString::CWideString() @ 0x0099AED0, CWideString::Sprintf(const wchar_t*, ...) @ 0x0099BA70
@@ -12,7 +14,7 @@
 // address is taken there.
 // Pragma: the CSubtitleRenderer TU's `optimize("y", off)` + `("s", on)` (ebp frame, `leave`), as the landed
 // IsInInteractiveState 0x00490A22.
-// Leaf: GetCharWidthW
+// Leaf: ?GetCharWidthW@CSubtitleRenderer@@CII_W@Z
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
@@ -44,10 +46,12 @@ class CSubtitleRenderer {
 private:
     static const CFontBank* PWordWrapFont;                  // 0x013B87AC
 public:
-    static unsigned int __fastcall GetCharWidthW(wchar_t16 character);
+private:
+    static unsigned int __fastcall GetCharWidthW(FableWordWrapWideChar character);
+public:
 };
 
-unsigned int __fastcall CSubtitleRenderer::GetCharWidthW(wchar_t16 character)
+unsigned int __fastcall CSubtitleRenderer::GetCharWidthW(FableWordWrapWideChar character)
 {
     CWideString text;
     text.Sprintf(L"%c", character);   // L"%c" @ 0x01238154

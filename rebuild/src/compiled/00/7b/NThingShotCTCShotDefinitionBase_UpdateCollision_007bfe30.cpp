@@ -1,15 +1,15 @@
-// NThingShot::CTCShotDefinitionBase::UpdateCollision(bool& killed_me) -- sweep the shot's last weapon-trail segment against the hit locations of the solid things in a box around it and report the nearest hit as a collision
-// Shape: same-TU GetAllThingsInRoughArea<CThing, vector<CThing*>, CFilter_Bind3<..> > body visible (EVIDENCED: retail instance
-//   0x007C2D10 follows the row; c2 scans visible callee bodies); search box centre through C3DVector::ToC2DCoordI (EVIDENCED: FableWin.pdb
-//   ?ToC2DCoordI@C3DVector@@QBE?AVC2DCoordI@@XZ; closes the box corner order 0x007C00A8..0x007C00C2, `add edi,eax` in place);
-//   FABLE_RETAIL_C3DVECTOR_SQUAREDMAGNITUDE_XYZ (EVIDENCED: carried by the landed same-TU sibling InitMovement 0x007BC6FA; the line
-//   magnitude loads X, Z, Y 0x007C0077..0x007C008F). FITTED: the hit distance as a named `offset` with an explicit X, Y, Z sum (retail keeps
-//   all three differences on the x87 stack and sums Z*Z, Y*Y, X*X from copies, 0x007C0399..0x007C03AD; GetSquaredMagnitude on the temporary
-//   consumes them; no 3D squared-distance helper exists in either PDB). Trail lookup is the const PeekTC (EVIDENCED: retail calls the const
-//   LowerBound 0x004365B0 there, the non-const 0x0040F020 for the hit-locations GetTC).
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CTHING_TCDRIVER
+#define FABLE_RETAIL_C2DBOXI_COPY
+#define FABLE_RETAIL_C2DBOXI_GETWIDTH
+#define FABLE_RETAIL_C2DBOXI_GETHEIGHT
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ORIGINAL_ROUGHAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREA_EGOD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_CLIPAREA
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_SHOT_COLLISION_PASS30
+#define FABLE_RETAIL_CTHINGMAP_PEEKCELL_INLINE
+#define FABLE_RETAIL_NCREATUREMODE_QUERIES
 // Leaf: ?UpdateCollision@CTCShotDefinitionBase@NThingShot@@MAEXAA_N@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x007BFE30, 1648 bytes, thiscall `ret 4`. Identity: Ego_r.pdb ?UpdateCollision@CTCShotDefinitionBase@NThingShot@@MAEXAA_N@Z
-//   (donor 0x007C0E70) + FableWin.pdb; the header's COLLISION opt-in declares it (protected virtual).
 #define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
 #define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_MOVEMENT
 #define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_ONHITBYMELEE
@@ -56,17 +56,12 @@
 #define FABLE_RETAIL_CTHINGMANAGER
 #define FABLE_RETAIL_CTHINGMANAGER_ALLPAUSE
 #define FABLE_RETAIL_CTHINGSEARCHTOOLS
-#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ROUGHAREABODY
 #define FABLE_RETAIL_CTCMAPWHO
 #define FABLE_RETAIL_CTCMAPWHO_SEARCHID
 #define FABLE_RETAIL_CTCMAPWHO_STATTYPE
 #define FABLE_RETAIL_CTHING_STATTYPEFLAGS
 #define FABLE_RETAIL_C2DBOXI
 #define FABLE_RETAIL_FILTER_BIND3_FUNCTION
-// CArray<C3DVector>(3): the inline CArray(n) forwards to STLport vector<C3DVector>(size_type), out of line at 0x007C2AB0
-// (??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@I@Z: the landed 0x00B149D0 DIFFERs, 3784v3779, when
-// CArray(n) is called out of line and matches only through this forward, so the callee is the vector ctor).
-// Was FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE (a CArray(I) call) at landing gn; same bytes, respelled 2026-11-16.
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_STLP_VECTOR_N_OUTOFLINE
 #define FABLE_RETAIL_CTCHITLOCATIONS_TRIANGLE
@@ -93,16 +88,9 @@
 #include "engine/ThingAlive.h"
 #include "stlport/fable_algorithm.h"
 
-namespace NCreatureMode { bool __fastcall IsRolling(const CThing& thing); }   // 0x0085EEB0 ?IsRolling@NCreatureMode@@YI_NABVCThing@@@Z
+namespace NCreatureMode { bool FABLE_FASTCALL IsRolling(const CThing& thing); }   // 0x0085EEB0 ?IsRolling@NCreatureMode@@YI_NABVCThing@@@Z
 
-namespace {
-// Ego_r.pdb / FableWin.pdb CThingFilter_ShotsToCheckForCollisionWith@?A0x6dcc4763 (file-local, empty: the row passes a byte slot);
-// its ??R body is compiled with the GetAllThingsInRoughArea instance 0x007C2D10, not here. Declaration only.
-class CThingFilter_ShotsToCheckForCollisionWith : public std::unary_function<CThing,bool> {
-public:
-    bool operator()(const CThing& thing) const;
-};
-}
+#include "engine/CThingFilter_ShotsToCheckForCollisionWith.h"
 
 void NThingShot::CTCShotDefinitionBase::UpdateCollision(bool& killed_me)
 {
@@ -189,3 +177,8 @@ void NThingShot::CTCShotDefinitionBase::UpdateCollision(bool& killed_me)
         }
     }
 }
+typedef CFilter_Bind3<CThingFilter_IsNot, CThingFilter_ShotsToCheckForCollisionWith,
+                      CThingFilter_SolidToThing> ShotCollisionFilter;
+
+template void CThingSearchTools::GetAllThingsInRoughArea<CThing, std::vector<CThing*>, ShotCollisionFilter>(
+    const C2DBoxI&, const ShotCollisionFilter&, std::vector<CThing*>&) const;

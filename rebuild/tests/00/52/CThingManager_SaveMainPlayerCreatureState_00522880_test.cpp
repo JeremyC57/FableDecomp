@@ -1,268 +1,286 @@
-// Behaviour test for 0x00522880: the reconstructed body (pragmas stripped) driven through recording stubs.
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-#include <cstdlib>
-#include <new>
-#ifndef _MSC_VER
-#define __cdecl
-#define __fastcall
-#define __forceinline inline
-#endif
-// CThingManager::SaveMainPlayerCreatureState(CCharString& script) -- collect the hero plus every persisted inventory item the hero owns on the hero's map and write them as a thing list
-// Leaf: SaveMainPlayerCreatureState
-// Callees: CPlayerManager::GetMainPlayer @ 0x00449970, CPlayer::GetHeroCreature @ 0x00487DC0, vector<CThing*> grow @ 0x00436AC0,
-// CThing::IsGameStatePersisted @ 0x004C8280, CThing::IsLevelLess @ 0x004C7930, CThing::SetCurrentMapNumber @ 0x004C7580,
-// CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (non-const copy), CTCInventoryItem::GetInventoryOwner @ 0x005D8E90, thing-list writer @ 0x00521EB0,
-// ~CCharString @ 0x0099EAE0, free @ 0x00BFEA14.
-// Shape: both vectors stay in the frame (the grow template's same-TU body keeps the vector's address; the writer's
-// same-TU stand-in fills the string vector's first/last and reads its end, so the vector's words are not reloaded around
-// the ~CCharString loop); push_back keeps `last` in a local; the hero is a CThingCreature* upcast into a CThing* temporary
-// (the separate [esp+0x10] slot), the loop thing is pushed through an rvalue cast (its own [esp+0x1c] slot).
-// Layout (retail CThingManager): Things list sentinel +0x18, PlayerManager +0x30, Saving flag +0x9a;
-// CThing UsingComponents +0x20, Components +0x44, CurrentMapNumber +0x8e, flags byte +0x91.
-#include <new>
+#define FABLE_RETAIL_CTHINGMANAGER_SAVE_SCRIPT
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_RESERVE
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CCLASSFACTORY_CLASSLIST
+#define FABLE_RETAIL_CPLAYERMANAGER
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CTHING_SAVE
+#define FABLE_RETAIL_CTHING_GETSERIALISATIONSECTIONNAME
+#define FABLE_RETAIL_CTHING_SAVEBINARY
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYITEM_INVENTORYACCESS
+#define FABLE_RETAIL_SHOP_STRING_DATA_CTORS26
+#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
+#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_ORIGINAL_INSERT_BODY
+#define FABLE_RETAIL_STLP_BITSET_INDEX
+#define FABLE_ONHIT_TEST_ACCESS
+#include "engine/CThingManager.h"
+#include "engine/CPlayerManager.h"
+#include "engine/CPlayer.h"
+#include "engine/CThing.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CTCInventoryItem.h"
+#include "engine/fable_script_text.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-class CCharString { public:
-    void* m_pData;
-    ~CCharString();                                            // 0x0099EAE0
-};
-extern "C" void __cdecl free(void* block);                     // 0x00BFEA14
-
-struct SScalarTag { SScalarTag() { } };
-
-template <class T> struct CRetailVector {
-    T* first;
-    T* last;
-    T* end;
-    CRetailVector() : first(0), last(0), end(0) { }
-    ~CRetailVector()
-    {
-        for (T* p = first; p != last; ++p)
-            p->~T();
-        if (first) free(first);
-    }
-};
-template <class T> FABLE_FORCEINLINE void Construct(T* p, const T& value) { new (p) T(value); }
-template <class T> struct CRetailPtrVector {
-    T* first;
-    T* last;
-    T* end;
-    CRetailPtrVector() : first(0), last(0), end(0) { }
-    ~CRetailPtrVector() { if (first) free(first); }
-    void InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x00436AC0
-    void push_back(const T& value)
-    {
-        T* finish = last;
-        if (finish != end) {
-            Construct(finish, value);
-            last = finish + 1;
-        }
-        else
-            InsertGrow(last, value, SScalarTag(), 1, true);
-    }
-};
-
-void* GrowVectorStorage_00436ac0(void* vec, unsigned long count);
-template <class T>
- void CRetailPtrVector<T>::InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool noTail)
-{
-    T* p = (T*)GrowVectorStorage_00436ac0(this, count);
-    if (p)
-        *p = value;
-}
-
-class CTCBase;
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);               // 0x0040F020
-};
-class CThing {
+class COnHitFixture {
 public:
-    unsigned char _pad00[0x20];
-    unsigned long UsingComponents[9];                   // +0x20
-    CInterfaceMap Components;                           // +0x44
-    unsigned char _pad4c[0x8e - 0x4c];
-    short CurrentMapNumber;                             // +0x8e
-    unsigned char _pad90;
-    unsigned char Flags91;                              // +0x91
-    bool IsGameStatePersisted();                        // 0x004C8280
-    bool IsLevelLess();                                 // 0x004C7930
-    void SetCurrentMapNumber(long map);                 // 0x004C7580
-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return UsingComponents[type >> 5] & (1UL << (type & 31)); }
-    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
+    static void Initialise(CThing& thing, short map, CTCBase* inventory)
     {
-        long type = interfaceType;
-        CInterfaceMap* map = &Components;
-        CInterfaceMap::SEntry* it = map->LowerBound(&type);
-        if (it == map->last || interfaceType < it->type)
-            it = map->last;
-        return it->component;
-    }
-};
-class CTCInventoryItem { public:
-    CThing* GetInventoryOwner();                        // 0x005D8E90
-};
-class CThingCreature : public CThing { };
-class CPlayer { public: CThingCreature* GetHeroCreature(); };          // 0x00487DC0
-class CPlayerManager { public: CPlayer* GetMainPlayer(); };    // 0x00449970
-
-struct SThingListNode {
-    SThingListNode* _M_next;
-    SThingListNode* _M_prev;
-    CThing*         _M_data;
-};
-
-class CThingManager {
-public:
-    void*           __vftable;                          // +0x00
-    unsigned char   _pad04[0x18 - 0x04];
-    SThingListNode* Things;                             // +0x18
-    unsigned char   _pad1c[0x30 - 0x1c];
-    CPlayerManager* PlayerManager;                      // +0x30
-    unsigned char   _pad34[0x9a - 0x34];
-    bool            Saving;                             // +0x9a
-    void SaveThingList(CCharString& script, long mode, CRetailPtrVector<CThing*>& things, CRetailVector<CCharString>* names);   // 0x00521EB0
-    void SaveMainPlayerCreatureState(CCharString& script);
-};
-
-
-CCharString* WriteThings(CCharString& script, long mode, CThing** first, CThing** last, CCharString* capacity, unsigned long* count);
- void CThingManager::SaveThingList(CCharString& script, long mode, CRetailPtrVector<CThing*>& things, CRetailVector<CCharString>* names)
-{
-    unsigned long count;
-    CCharString* written = WriteThings(script, mode, things.first, things.last, names->end, &count);
-    names->first = written;
-    names->last = written + count;
-}
-
-void CThingManager::SaveMainPlayerCreatureState(CCharString& script)
-{
-    Saving = true;
-    CThingCreature* hero = PlayerManager->GetMainPlayer()->GetHeroCreature();
-    long map = hero->CurrentMapNumber;
-    CRetailPtrVector<CThing*> things;
-    things.push_back(hero);
-    for (SThingListNode* node = Things->_M_next; node != Things; node = node->_M_next) {
-        CThing* thing = node->_M_data;
-        if (thing->IsGameStatePersisted()) {
-            if (thing->IsLevelLess() || (thing->Flags91 & 0x20))
-                thing->SetCurrentMapNumber(map);
-            if (thing->CurrentMapNumber == map && thing->HasTC(0x1a)
-                && ((CTCInventoryItem*)thing->GetTC(0x1a))->GetInventoryOwner() == hero)
-                things.push_back((CThing*)thing);
+        thing.CurrentMapNumber = map;
+        new (&thing.SerialisationSectionName) CCharString("World");
+        new (&thing.Components) Map;
+        if (inventory) {
+            thing.Components.push_back(std::pair<ETCInterfaceType, CTCBase*>(TCI_INVENTORY_ITEM, inventory));
+            thing.UsingComponents[TCI_INVENTORY_ITEM] = true;
         }
     }
-    CRetailVector<CCharString> names;
-    Saving = true;
-    SaveThingList(script, 2, things, &names);
-    Saving = false;
+    static void PlaceInLimbo(CThing& thing) { thing.InLimbo = true; }
+    static void RemoveInventoryFlag(CThing& thing) { thing.UsingComponents[TCI_INVENTORY_ITEM] = false; }
+    static void Clear(CThing& thing)
+    {
+        thing.SerialisationSectionName.~CCharString();
+        thing.Components.~Map();
+    }
+private:
+    typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > Map;
+};
+
+namespace {
+template<class T> union Storage {
+    double alignment;
+    unsigned char bytes[sizeof(T)];
+    T& Get() { return *reinterpret_cast<T*>(bytes); }
+};
+enum { Count = 8, Hero = Count };
+struct Record {
+    bool serialisable, forced, persisted, levelless;
+    const CThing* owner;
+};
+Storage<CThing> things[Count];
+Storage<CTCInventoryItem> items[Count];
+Storage<CThingPlayerCreature> hero;
+Storage<CPlayer> player;
+Storage<CPlayerManager> manager;
+Storage<CThingManager> world;
+Record records[Count + 1];
+void* thingVtable[23];
+unsigned int saved[Count + 1], saveCount, mapChanges, savingCalls;
+
+unsigned int Index(const CThing* thing)
+{
+    if (thing == &hero.Get())
+        return Hero;
+    for (unsigned int i = 0; i < Count; ++i)
+        if (thing == &things[i].Get())
+            return i;
+    abort();
+    return 0;
+}
+bool __fastcall IsSerialisable(const CThing* thing, void*)
+{
+    return records[Index(thing)].serialisable;
+}
+void __fastcall Save(CThing* thing, void*, CCharString& script)
+{
+    saved[saveCount++] = Index(thing);
+    if (world.bytes[0x9a])
+        ++savingCalls;
+    script += "Fixture;\r\n";
+}
+void PopulateList(unsigned int count, std::_List_node<CClass*>* nodes)
+{
+    for (unsigned int i = 0; i <= count; ++i) {
+        nodes[i]._M_next = nodes + (i+1) % (count+1);
+        nodes[i]._M_prev = nodes + (i+count) % (count+1);
+        nodes[i]._M_data = i == 0 ? 0 : &things[i-1].Get();
+    }
+    *reinterpret_cast<std::_List_node<CClass*>**>(world.bytes+0x18) = nodes;
+}
+void Prepare(unsigned int count, bool inventory)
+{
+    thingVtable[2] = reinterpret_cast<void*>(&Save);
+    thingVtable[22] = reinterpret_cast<void*>(&IsSerialisable);
+    for (unsigned int i = 0; i < count; ++i) {
+        *reinterpret_cast<void***>(things[i].bytes) = thingVtable;
+        COnHitFixture::Initialise(things[i].Get(), 3, inventory ? &items[i].Get() : 0);
+        records[i].serialisable = records[i].persisted = true;
+        records[i].owner = &hero.Get();
+    }
+    *reinterpret_cast<void***>(hero.bytes) = thingVtable;
+    COnHitFixture::Initialise(hero.Get(), 3, 0);
+    *reinterpret_cast<CPlayerManager**>(world.bytes+0x30) = &manager.Get();
+    *reinterpret_cast<long*>(world.bytes+0xd8) = 12;
+}
 }
 
-// ---- recording stubs ----
-static int g_dtors = 0;
-static int g_grows = 0;
-static int g_setMap = 0;
-static int g_written = 0;
-static CThing* g_order[16];
-static bool g_savingDuringWrite = false;
-static CThingManager* g_mgr = 0;
-static CThingCreature g_hero;
-static CPlayer g_player;
-CCharString::~CCharString() { ++g_dtors; }
-CPlayer* CPlayerManager::GetMainPlayer() { return &g_player; }
-CThingCreature* CPlayer::GetHeroCreature() { return &g_hero; }
-static bool g_persisted[8];
-static bool g_levelLess[8];
-static CThing g_things[8];
-static CThing* g_owner[8];
-static CTCInventoryItem g_items[8];
-static int IndexOf(const CThing* t) { for (int i = 0; i < 8; ++i) if (&g_things[i] == t) return i; return -1; }
-bool CThing::IsGameStatePersisted() { int i = IndexOf(this); return i >= 0 && g_persisted[i]; }
-bool CThing::IsLevelLess() { int i = IndexOf(this); return i >= 0 && g_levelLess[i]; }
-void CThing::SetCurrentMapNumber(long m) { ++g_setMap; CurrentMapNumber = (short)m; }
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type)
+template<> void CBasicString<char>::SetString(const char* text, unsigned long length)
 {
-    SEntry* it = first;
-    while (it != last && it->type < *type) ++it;
-    return it;
+    StringLength = length;
+    PData = new char[length+1];
+    memcpy(PData,text,length);
+    PData[length] = '\0';
+    DataLength = length+1;
 }
-CThing* CTCInventoryItem::GetInventoryOwner() { return g_owner[this - g_items]; }
-void* GrowVectorStorage_00436ac0(void* vec, unsigned long count)
+CCharString::CCharString() : PStringData(0) {}
+CCharString::CCharString(const char* text,long length)
+    : PStringData(new CCharStringData(text, length < 0 ? strlen(text) : static_cast<unsigned long>(length))) {}
+CCharString::CCharString(const CCharString& other) : PStringData(other.PStringData)
 {
-    ++g_grows;
-    CRetailPtrVector<CThing*>* v = (CRetailPtrVector<CThing*>*)vec;
-    unsigned long size = (unsigned long)(v->last - v->first);
-    CThing** p = (CThing**)malloc((size + count + 1) * sizeof(CThing*));
-    for (unsigned long i = 0; i < size; ++i) p[i] = v->first[i];
-    if (v->first) free(v->first);
-    v->first = p;
-    v->last = p + size + count;
-    v->end = p + size + count + 1;
-    return p + size;
+    if (PStringData) ++PStringData->NoRefs;
 }
-CCharString* WriteThings(CCharString& script, long mode, CThing** first, CThing** last, CCharString* capacity, unsigned long* count)
+void CCharString::UnassignString()
 {
-    g_savingDuringWrite = g_mgr->Saving && mode == 2 && capacity == 0;
-    g_written = (int)(last - first);
-    for (int i = 0; i < g_written && i < 16; ++i) g_order[i] = first[i];
-    CCharString* names = (CCharString*)malloc(3 * sizeof(CCharString));
-    *count = 3;
-    return names;
+    if (PStringData && --PStringData->NoRefs == 0)
+        delete PStringData;
+    PStringData = 0;
+}
+CCharString::~CCharString() { UnassignString(); }
+const char CCharString::NullChar = '\0';
+const CCharString& CCharString::operator=(const CCharString& other)
+{
+    if (PStringData != other.PStringData) {
+        UnassignString();
+        PStringData = other.PStringData;
+        if (PStringData) ++PStringData->NoRefs;
+    }
+    return *this;
+}
+const CCharString& CCharString::operator+=(const char* right) { return *this = *this + right; }
+const CCharString& CCharString::operator+=(const CCharString& right) { return *this += right.GetAsCharArray(); }
+CCharString __fastcall operator+(const CCharString& left,const char* right)
+{
+    char text[1024];
+    if (strlen(left.GetAsCharArray())+strlen(right) >= sizeof(text)) abort();
+    strcpy(text,left.GetAsCharArray());
+    strcat(text,right);
+    return CCharString(text);
+}
+CCharString __fastcall operator+(const char* left,const CCharString& right)
+{
+    return CCharString(left) + right.GetAsCharArray();
+}
+CCharString __fastcall GFIntToCharString(long value)
+{
+    char text[20];
+    sprintf(text,"%ld",value);
+    return CCharString(text);
+}
+void CCharString::Reserve(long length) { if (length != 0x4000) abort(); }
+void CCharString::SetUseFastExtend(bool enable) { if (!enable) abort(); }
+const CCharString& CThing::GetTypeName() const { static const CCharString type("Actor"); return type; }
+bool CThing::IsForceNoSerialise() const { return records[Index(this)].forced; }
+bool CThing::IsGameStatePersisted() const { return records[Index(this)].persisted; }
+bool CThing::IsLevelLess() const { return records[Index(this)].levelless; }
+void CThing::SetCurrentMapNumber(long value)
+{
+    ++mapChanges;
+    CurrentMapNumber = static_cast<short>(value);
+}
+const CThing* CTCInventoryItem::GetInventoryOwner() const
+{
+    for (unsigned int i = 0; i < Count; ++i)
+        if (this == &items[i].Get())
+            return records[i].owner;
+    abort();
+    return 0;
+}
+CPlayer& CPlayerManager::GetMainPlayer() { return player.Get(); }
+CThingPlayerCreature* CPlayer::GetPControlledCreature() const { return &hero.Get(); }
+
+template<> void __cdecl std::_Rb_global<bool>::_Rebalance(
+    std::_Rb_tree_node_base* node, std::_Rb_tree_node_base*& root)
+{
+    // Both scenarios use one section. A second distinct key leaves this fixture's scope.
+    if (root != node) abort();
+    root->_M_color = true;
 }
 
-static SThingListNode g_nodes[9];
-static CInterfaceMap::SEntry g_entries[8][2];
+typedef std::_Rb_tree<CCharString, CCharString, std::_Identity<CCharString>, std::less<CCharString>, std::allocator<CCharString> > SectionTree;
+template std::pair<SectionTree::iterator,bool> SectionTree::insert_unique(const CCharString&);
+template void std::vector<CThing*>::_M_insert_overflow(CThing**, CThing* const&, const std::__true_type&, unsigned int, bool);
 
 int main()
 {
-    CThingManager mgr;
-    memset(&mgr, 0, sizeof(mgr));
-    g_mgr = &mgr;
-    CPlayerManager pm;
-    mgr.PlayerManager = &pm;
-    g_hero.CurrentMapNumber = 3;
-    memset(g_things, 0, sizeof(g_things));
-    for (int i = 0; i < 8; ++i) {
-        g_things[i].CurrentMapNumber = 3;
-        g_entries[i][0].type = 5;  g_entries[i][0].component = 0;
-        g_entries[i][1].type = 0x1a; g_entries[i][1].component = (CTCBase*)&g_items[i];
-        g_things[i].Components.first = g_entries[i];
-        g_things[i].Components.last = g_entries[i] + 2;
-        g_owner[i] = &g_hero;
-        g_persisted[i] = true;
-        g_things[i].UsingComponents[0] = 1UL << 26;
-    }
-    g_levelLess[0] = true; g_things[0].CurrentMapNumber = 7;      // level-less: moved to map 3, kept
-    g_things[1].UsingComponents[0] = 0;                            // no inventory item: dropped
-    g_persisted[2] = false;                                        // not persisted: dropped
-    g_owner[3] = &g_things[0];                                     // owned by someone else: dropped
-    g_things[4].Flags91 = 0x20; g_things[4].CurrentMapNumber = 9;  // flagged: moved to map 3, kept
-    g_things[5].CurrentMapNumber = 4;                              // other map: dropped
-    // things 6 and 7 kept
-    SThingListNode* sentinel = &g_nodes[8];
-    SThingListNode* prev = sentinel;
-    for (int i = 0; i < 8; ++i) {
-        g_nodes[i]._M_data = &g_things[i];
-        prev->_M_next = &g_nodes[i];
-        prev = &g_nodes[i];
-    }
-    prev->_M_next = sentinel;
-    mgr.Things = sentinel;
+    std::_List_node<CClass*> list[Count+1];
+    PopulateList(Count,list);
+    Prepare(Count,true);
+    records[0].levelless = true;
+    things[0].Get().SetCurrentMapNumber(7);
+    COnHitFixture::RemoveInventoryFlag(things[1].Get());
+    records[2].persisted = false;
+    records[3].owner = &things[0].Get();
+    COnHitFixture::PlaceInLimbo(things[4].Get());
+    things[4].Get().SetCurrentMapNumber(9);
+    things[5].Get().SetCurrentMapNumber(4);
+    mapChanges = 0;
 
     CCharString script;
-    script.m_pData = 0;
-    mgr.SaveMainPlayerCreatureState(script);
-
-    bool ok = g_written == 5
-        && g_order[0] == &g_hero && g_order[1] == &g_things[0] && g_order[2] == &g_things[4]
-        && g_order[3] == &g_things[6] && g_order[4] == &g_things[7]
-        && g_setMap == 2 && g_things[0].CurrentMapNumber == 3 && g_things[4].CurrentMapNumber == 3
-        && g_savingDuringWrite && mgr.Saving == false
-        && g_dtors >= 3 && g_grows >= 2;
-    if (ok) printf("00522880_TEST PASS\n");
-    else printf("00522880_TEST FAIL written=%d setMap=%d dtors=%d grows=%d\n", g_written, g_setMap, g_dtors, g_grows);
-    return ok ? 0 : 1;
+    world.Get().SaveMainPlayerCreatureState(script);
+    const unsigned int expectedSaved[] = {Hero,0,4,6,7};
+    if (saveCount != 5 || memcmp(saved,expectedSaved,sizeof(expectedSaved)) ||
+        savingCalls != saveCount || world.bytes[0x9a] || mapChanges != 2 ||
+        things[0].Get().GetCurrentMapNumber()!=3 || things[4].Get().GetCurrentMapNumber()!=3 ||
+        strstr(script.GetAsCharArray(),"XXXSectionStart World;\r\n")==0)
+        return 1;
+    for (unsigned int i = 0; i < Count; ++i)
+        COnHitFixture::Clear(things[i].Get());
+    COnHitFixture::Clear(hero.Get());
+    puts("00522880_TEST PASS");
+    return 0;
 }
+
+// Fail on unrelated binary saver, compressor or game-wide persistence calls.
+extern "C" void __cdecl UnexpectedWriterDependency() { abort(); }
+extern "C" void* UnexpectedGameComponent = 0;
+#pragma comment(linker, "/alternatename:??0CACompressor@@QAE@J@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:??0CCompressorZlib@@QAE@XZ=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:??0CMemoryDataOutputStream@@QAE@XZ=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:??1CCompressorZlib@@UAE@XZ=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:??1CMemoryDataOutputStream@@UAE@XZ=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:??MCCharString@@QBE_NABV0@@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:??_GCCompressorZlib@@UAEPAXI@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?Compress@CACompressor@@UAEXPAXK0KAAVCCompressionInfo@@@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?Compress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?CompressAsImage@CACompressor@@UAEXPAXK0KJJJAAVCCompressionInfo@@@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?CompressAsImage@CCompressorZlib@@UAEXPBXKPAXKJJJAAVCCompressionInfo@@@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?Decompress@CACompressor@@UAEXPAXK0KAAVCCompressionInfo@@@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?Get@CMainGameComponent@@SIPAV1@XZ=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?GetLength@CMemoryDataOutputStream@@QBEKXZ=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?GetRequiredWorkspaceSize@CCompressorZlib@@SIKXZ=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?Initialise@CCompressorZlib@@AAEXXZ=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?InternalCompress@CCompressorZlib@@QAEKPBXKAAV?$CArray@E@@@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?PeekData@CMemoryDataOutputStream@@QBEPBXXZ=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?ReserveSize@CMemoryDataOutputStream@@QAEXK@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?RuntimeSaveGamePersistentEntitiesInLoadedMaps@CThingManager@@AAEX_N@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?SaveBinary@CThing@@QAEXAAVCDataOutputStream@@@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?SaveEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataOutputStream@@JABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@4@@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?SetGamePersistentSaveData@CEntityRuntimePersistence@NThingManager@@QAEXJPBXK@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?SetQuality@CACompressor@@UAEXM@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?Write@CMemoryDataOutputStream@@UAEXPBXJ@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?WriteNullTerminatedString@CDataOutputStream@@QAEXABVCCharString@@@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?WriteULONG@CDataOutputStream@@QAEXK@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?_M_insert@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@AAE?AU?$_Rb_tree_iterator@VCCharString@@U?$_Nonconst_traits@VCCharString@@@std@@@2@PAU_Rb_tree_node_base@2@0ABVCCharString@@0@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?resize@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXI@Z=_UnexpectedWriterDependency")
+#pragma comment(linker, "/alternatename:?PMainGameComponent@CMainGameComponent@@1PAV1@A=_UnexpectedGameComponent")

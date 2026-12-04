@@ -1,46 +1,31 @@
-extern "C" void* memcpy(void*, const void*, unsigned int);
-extern "C" void* memset(void*, int, unsigned int);
-
-void* __cdecl operator new[](unsigned int size);   // MSVCR71 import thunk 0x00BFEB22 (the lane <new> lacks it)
-void __cdecl operator delete[](void* block);   // MSVCR71 import thunk 0x00BFEB1C
-
-struct CBasicStringChar
+// Leaf: ?SetString@?$CBasicString@D@@IAEXPBDK@Z
+#define FABLE_RETAIL_STLP_FILL_CHAR
+#define FABLE_RETAIL_CCHARSTRING_APPEND_TEXT
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CCHARSTRING_FORMAT_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_SPRINTF
+#define FABLE_RETAIL_CCHARSTRING_APPEND_CHAR
+#define FABLE_RETAIL_CCHARSTRINGDATA_FRIEND
+#define FABLE_RETAIL_SHOVE_STRING_CLEANUP_PASS23
+#define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+#include "fable_string.h"
+#include <string.h>
+void* __cdecl operator new[](unsigned int);
+template<> void CBasicString<char>::SetString(const char* text,unsigned long count)
 {
-    char* data;
-    unsigned int len;
-    unsigned int capField;
-
-    void __fastcall AssignFromData(void* /*edx_unused*/, const char* src, unsigned int newLen);
-};
-
-void __fastcall CBasicStringChar::AssignFromData(void* /*edx_unused*/, const char* src, unsigned int newLen)
-{
-    const char* srcKeep = src;
-
-    if (data != 0)
-    {
-        operator delete[](data);
-        data = 0;
+    if(PData) {
+        delete[] PData;
+        PData=0;
     }
-
-    unsigned int allocSize = (newLen + 4) & ~3u;
-    char* newData = (char*)operator new[](allocSize);
-
-    unsigned int mergedCap = capField ^ ((capField ^ allocSize) & 0x7fffffff);
-
-    data = newData;
-    capField = mergedCap;
-    len = newLen;
-    newData[newLen] = 0;
-
-    unsigned int padStartOff = len;
-    char* padPtr = data;
-    padStartOff = padStartOff + 1;
-    unsigned int alignedPadEnd = (padStartOff + 3) & ~3u;
-    unsigned int padCount = alignedPadEnd - padStartOff;
-    padPtr = padPtr + padStartOff;
-
-    memset(padPtr, 0, padCount);
-
-    memcpy(data, srcKeep, newLen);
+    unsigned long size=(count+4)&~3UL;
+    char* allocated=static_cast<char*>(::operator new[](size));
+    PData=allocated;
+    DataLength=size;
+    StringLength=count;
+    allocated[count]=0;
+    unsigned long start=StringLength+1;
+    unsigned long end=(start+3)&~3UL;
+    memset(PData+start,0,end-start);
+    memcpy(PData,text,count);
 }

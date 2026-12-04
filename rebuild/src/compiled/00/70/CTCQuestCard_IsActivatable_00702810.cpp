@@ -1,3 +1,4 @@
+#define FABLE_RETAIL_STLP_MAP
 // CTCQuestCard::IsActivatable() const -- a quest card can be activated unless one of its def's prerequisites is a renown level the living hero has not reached
 // Leaf: ?IsActivatable@CTCQuestCard@@QBE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00702810, 213 bytes, plain `ret`.
@@ -18,75 +19,10 @@
 #define CTCHeroStats CTCHeroStatsDonor
 #include "engine/CTCHeroStats.h"
 #undef CTCHeroStats
-namespace std {
-template<class T1, class T2> class pair {
-public:
-    T1 first;
-    T2 second;
-};
-
-struct _Rb_tree_node_base {
-    typedef _Rb_tree_node_base* _Base_ptr;
-    bool _M_color;                                        // +0x00
-    _Base_ptr _M_parent;                                  // +0x04
-    _Base_ptr _M_left;                                    // +0x08
-    _Base_ptr _M_right;                                   // +0x0c
-};
-
-template<class Value> struct _Rb_tree_node : public _Rb_tree_node_base {
-    Value _M_value_field;                                 // +0x10
-};
-
-template<class Dummy> class _Rb_global {
-public:
-    typedef _Rb_tree_node_base* _Base_ptr;
-    static _Base_ptr _M_increment(_Base_ptr node)
-    {
-        if (node->_M_right != 0) {
-            node = node->_M_right;
-            while (node->_M_left != 0)
-                node = node->_M_left;
-        }
-        else {
-            _Base_ptr y = node->_M_parent;
-            while (node == y->_M_right) {
-                node = y;
-                y = y->_M_parent;
-            }
-            if (node->_M_right != y)
-                node = y;
-        }
-        return node;
-    }
-};
-
-template<class Value> class _Rb_tree_const_iterator {
-public:
-    _Rb_tree_node_base* _M_node;
-    _Rb_tree_const_iterator(_Rb_tree_node_base* node) : _M_node(node) {}
-    const Value* operator->() const { return &((_Rb_tree_node<Value>*)_M_node)->_M_value_field; }
-    _Rb_tree_const_iterator& operator++()
-    {
-        _M_node = _Rb_global<bool>::_M_increment(_M_node);
-        return *this;
-    }
-    bool operator!=(const _Rb_tree_const_iterator& other) const { return _M_node != other._M_node; }
-};
-
-template<class Key, class T> class map {                  // STLport map: header pointer, node count, comparator (12 bytes)
-public:
-    typedef pair<const Key, T> value_type;
-    typedef _Rb_tree_const_iterator<value_type> const_iterator;
-    _Rb_tree_node<value_type>* _M_header;                 // +0x00
-    unsigned int _M_node_count;                           // +0x04
-    bool _M_key_compare;                                  // +0x08 (empty less<Key>)
-    const_iterator begin() const { return const_iterator(_M_header->_M_left); }
-    const_iterator end() const { return const_iterator(_M_header); }
-};
-}
-
+#include "engine/ETCInterfaceType.h"
+#include "stlport/fable_map.h"
 enum EQuestCardPrerequisite { QUEST_CARD_PREREQUISITE_RENOWN_LEVEL = 0 };
-enum ETCInterfaceType { TC_HERO_STATS = 4 };
+
 
 class CTCBase;
 class CPlayerManager;
@@ -108,34 +44,26 @@ class CTCHeroStats : public CTCHeroStatsDonor {
 public:
 };
 
-class CInterfaceMap {                                     // CVectorMap<ETCInterfaceType, CTCBase*>: sorted {type, component} vector
-public:
-    struct SEntry {
-        long type;
-        CTCBase* component;
-    };
-    SEntry* first;
-    SEntry* last;
-    SEntry* end_of_storage;
-    const SEntry* LowerBound(const long& type) const;     // 0x004365B0 (const)
-};
-
+#include "engine/ETCInterfaceType.h"
+class CTCBase;
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*> > CThingComponentMap;
 class CThing {
 public:
     unsigned char _pad00[0x20];
     unsigned long PresentInterfaces[9];                   // +0x20 bitset of interface types
-    CInterfaceMap Interfaces;                             // +0x44
-    unsigned char _pad50[0x91 - 0x50];
+    CThingComponentMap Interfaces;                             // +0x44
+    unsigned char _pad54[0x91 - 0x54];
     unsigned char Dead : 1;                               // +0x91 bit 0
     template<class T> FABLE_FORCEINLINE bool GetInterface(long type, const T** out) const
     {
         if (PresentInterfaces[type >> 5] & (1UL << (type & 31))) {
-            long key = type;
-            const CInterfaceMap* map = &Interfaces;
-            const CInterfaceMap::SEntry* it = map->LowerBound(key);
-            if (it == map->last || type < it->type)
-                it = map->last;
-            *out = (const T*)it->component;
+            ETCInterfaceType key=(ETCInterfaceType)type;
+            const CThingComponentMap* map = &Interfaces;
+            CThingComponentMap::const_iterator it = map->LowerBound(key);
+            if (it == map->end() || type < it->first)
+                it = map->end();
+            *out = (const T*)it->second;
             return true;
         }
         return false;
@@ -176,7 +104,7 @@ bool CTCQuestCard::IsActivatable() const
                 CThing* hero = PeekPlayerManager().GetMainPlayer().GetPControlledCreature();
                 if (hero && !hero->Dead) {
                     const CTCHeroStats* stats = 0;
-                    hero->GetInterface(TC_HERO_STATS, &stats);
+                    hero->GetInterface(TCI_HERO_STATS, &stats);
                     if (stats && stats->RenownLevel < it->second)
                         return false;
                 }

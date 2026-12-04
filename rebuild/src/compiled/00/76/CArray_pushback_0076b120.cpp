@@ -1,3 +1,4 @@
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
 // CArray<std::pair<unsigned long, C3DVector> >::push_back(const std::pair<unsigned long, C3DVector>& value) -- Lionhead's array
 // push_back: the STLport vector push_back expanded inline (construct in spare capacity, else _M_insert_overflow 0x0076ADA0).
 // Leaf: ?push_back@?$CArray@U?$pair@KVC3DVector@@@std@@@@QAEXABU?$pair@KVC3DVector@@@std@@@Z

@@ -1,70 +1,30 @@
-#include <cstdio>
-#include <cstring>
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include <stdio.h>
+#include <string.h>
 #include <new>
 
-extern "C" long g_CCharString_liveCount;
-
-class CCharString
-{ public:
-    void* data;
-
-    void ReleaseData();
-
-    CCharString(const CCharString& rhs)
-    {
-        data = 0;
-        ++g_CCharString_liveCount;
-        if (&rhs != this)
-        {
-            if (data != 0)
-            {
-                ReleaseData();
-            }
-            void* rhsData = rhs.data;
-            if (rhsData != 0)
-            {
-                data = rhsData;
-                ++*(long*)((char*)rhsData + 0xd);
-            }
-        }
-    }
+long CCharString::NoStrings=0;
+class StringCounter : public CCharString {
+public:
+    static long live() { return NoStrings; }
 };
-
-void CCharString::ReleaseData()
-{
-}
-
-long g_CCharString_liveCount = 0;
 
 int main()
 {
-    unsigned char sdbuf[32];
-    memset(sdbuf, 0, sizeof(sdbuf));
-    *(long*)(sdbuf + 0xd) = 5;
-    void* sd = sdbuf;
-
-    unsigned char rhsRaw[64];
-    memset(rhsRaw, 0xCD, sizeof(rhsRaw));
-    CCharString* rhs = (CCharString*)rhsRaw;
-    rhs->data = sd;
-
-    long before = g_CCharString_liveCount;
-
-    unsigned char dstRaw[64];
-    memset(dstRaw, 0xCD, sizeof(dstRaw));
-    CCharString* dst = new (dstRaw) CCharString(*rhs);
-
-    long afterRefcount = *(long*)((unsigned char*)sd + 0xd);
-
-    bool ok = true;
-    if (dst->data != sd) ok = false;
-    if (afterRefcount != 6) ok = false;
-    if (g_CCharString_liveCount != before + 1) ok = false;
-
-    if (ok)
-        printf("COPY_OK_MARKER\n");
-    else
-        printf("COPY_FAIL data=%p refcount=%ld count=%ld\n", dst->data, afterRefcount, g_CCharString_liveCount);
-
-    return 0;
+    union { long alignment; unsigned char data[sizeof(CCharStringData)]; } block;
+    memset(&block,0,sizeof(block));
+    long owners=3;
+    memcpy(block.data+13,&owners,4);
+    void* source=&block;
+    void* destination=0;
+    CCharString* copy=new (&destination) CCharString(*reinterpret_cast<const CCharString*>(&source));
+    memcpy(&owners,block.data+13,4);
+    if (reinterpret_cast<void*>(copy)!=&destination || destination!=&block || owners!=4 ||
+        StringCounter::live()!=1) return 1;
+    void* empty=0;
+    void* empty_copy=&block;
+    new (&empty_copy) CCharString(*reinterpret_cast<const CCharString*>(&empty));
+    if(empty_copy || owners!=4 || StringCounter::live()!=2) return 2;
+    puts("COPY_OK_MARKER"); return 0;
 }

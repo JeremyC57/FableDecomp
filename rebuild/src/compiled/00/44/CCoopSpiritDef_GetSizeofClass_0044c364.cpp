@@ -1,11 +1,14 @@
 // Leaf: ?GetSizeofClass@CCoopSpiritDef@@UAEKXZ
-#pragma optimize("s",on)
-class CCoopSpiritDef { public:
-    virtual unsigned long GetSizeofClass();
-};
+#define FABLE_RETAIL_CTCCOOPSPIRIT_DEF
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/CCoopSpiritDef.h"
+#pragma optimize("s", on)
 
 unsigned long CCoopSpiritDef::GetSizeofClass()
 {
-    return 0x3c;
+    return sizeof(CCoopSpiritDef);
 }
-// Flatten route (flatten_pilot v4, NF324): CCoopSpiritDef_GetSizeofClass -> CCoopSpiritDef::GetSizeofClass, the RTTI-placed PDB member; class model: the row's local class model.

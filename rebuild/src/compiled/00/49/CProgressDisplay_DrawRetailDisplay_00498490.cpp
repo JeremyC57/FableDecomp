@@ -1,3 +1,5 @@
+#define FABLE_RETAIL_WORDWRAP_NATIVE_WIDE
+#include "engine/WordWrapWideChar.h"
 // CProgressDisplay::DrawRetailDisplay(const CCharString& text_tag, float progress, bool use_progress) -- draw the retail loading / auto-save screen: advance the stage count (or follow the installer's progress), pick the next loading picture half way, draw the loading picture or the six auto-save backdrop tiles, the progress bar, the black screen, the guild seal animation and the tip / save text
 // Inline-budget: FABLE_FORCEINLINE CCharString::EndsWith in fable_string.h (opt-in FABLE_RETAIL_CCHARSTRING_ENDSWITH; FableWin.pdb ?EndsWith@CCharString@@QBE_NABV1@@Z, no out-of-line copy in Ego_r.pdb or bound in retail) -- retail expands both EndsWith sites (0x004993E2..0x0049945D, 0x004994B5..0x0049952D); VC7.1 scores the plain inline body at cost 405 (strcmp intrinsic) and calls it, and a /d2inlT threshold that reached it would also expand GetVStringExtents (cost 126), which retail calls (0x00499824). No other inline device.
 // Leaf: ?DrawRetailDisplay@CProgressDisplay@@AAEXABVCCharString@@M_N@Z
@@ -75,7 +77,7 @@ double __fastcall GFGetTime();                                           // 0x00
 float __fastcall GFRoundVXToNearestPixel(double x);                      // 0x009E1D00 ?GFRoundVXToNearestPixel@@YIMN@Z
 float __fastcall GFRoundVYToNearestPixel(double y);                      // 0x009E1D50 ?GFRoundVYToNearestPixel@@YIMN@Z
 void __fastcall GFABoxToVBox(const C2DBoxF& abox, C2DBoxF& vbox);        // 0x009E2020 ?GFABoxToVBox@@YIXABVC2DBoxF@@AAV1@@Z
-void __fastcall WordWrap_SetCallback(unsigned int (__fastcall* char_width)(wchar_t), unsigned int (__fastcall* line_height)());   // 0x00A0FD90
+void __fastcall WordWrap_SetCallback(unsigned int (__fastcall* char_width)(FableWordWrapWideChar), unsigned int (__fastcall* line_height)());   // 0x00A0FD90
 extern double VIRTUAL_SCREEN_WIDTH;                                      // 0x013961E8
 extern double VIRTUAL_SCREEN_HEIGHT;                                     // 0x013961F0
 extern CDisplayManager* GPDisplayManager;                                // 0x013B8390

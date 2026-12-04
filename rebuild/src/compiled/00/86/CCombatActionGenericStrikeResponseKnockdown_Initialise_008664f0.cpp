@@ -150,7 +150,7 @@ void CCombatAction_GenericStrikeResponseKnockdown::Initialise()
                     new_facing_dir = C3DVector(0.0f, 1.0f, 0.0f);
             }
             C3DVector facing_vector = PCreature->GetPhysicsTC()->GetFacingVector();
-            C3DVector kinda_up = facing_vector.Cross(hit_dir_2d);
+            C3DVector kinda_up = (facing_vector ^ hit_dir_2d);
             SetCombatAnimation(kinda_up.Z > 0.0f
                                              ? "RESPONSE_GENERIC_HIT_LEFT_KNOCKDOWN"
                                              : "RESPONSE_GENERIC_HIT_RIGHT_KNOCKDOWN");
