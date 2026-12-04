@@ -7,9 +7,9 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 `docs/journal/HANDOFF_ARCHIVE.md`.
 ## Account A, 2026-12-04 (Codex next-50 hand-back landed)
 - **Function partition (owner ask, 2026-12-04):** `tools/function_partition.py` splits retail .text into functions from the
-  image bytes alone and grades each one with the dashboard's landed sets. 55,674 of 102,127 functions are complete (86.5% of
-  function bytes). 1,392 referenced functions are incomplete (544 KB, `REFERENCED_INCOMPLETE.tsv`). 45k unreferenced
-  functions are incomplete; 22.9k of those are byte-identical to landed ones. Output: `rebuild/manifest/function_partition/SUMMARY.md`;
+  image bytes alone and grades each one with the dashboard's landed sets. Referenced functions: 97.0% complete (94.0% of their
+  bytes); 1,410 are incomplete (549 KB, `REFERENCED_INCOMPLETE.tsv`). 45k functions with no reference found are incomplete;
+  22.9k of those are byte-identical to landed ones. Output: `rebuild/manifest/function_partition/SUMMARY.md`;
   note: `docs/journal/2026-12/2026-12-04_function_partition.md`. The dashboard denominator is unchanged (owner's call).
 - 43 new rows (20,487 B) and the patch's re-authored rows landed after a full re-grade, with 13 coordinator fixes; record
   `rebuild/candidates/manual/batches/2026-12-04_codex_next50/README.md`. B cannot work, so A took over the eight open hand-back

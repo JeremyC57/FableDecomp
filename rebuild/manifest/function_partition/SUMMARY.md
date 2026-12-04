@@ -13,24 +13,26 @@ linked with /DEBUG; /OPT:NOREF and no identical-COMDAT folding fit, a hypothesis
 
 | population | status | functions | bytes |
 | --- | --- | ---: | ---: |
-| referenced | COMPLETE | 46173 | 8666335 |
+| referenced | COMPLETE | 46217 | 8678380 |
 | referenced | COMPLETE_NONGENUINE | 4 | 102 |
 | referenced | PARTIAL | 70 | 18066 |
-| referenced | MISSING | 1318 | 525495 |
-| referenced | **all** | **47565** | **9209998** |
-| unreferenced | COMPLETE | 9501 | 919978 |
+| referenced | MISSING | 1336 | 531213 |
+| referenced | **all** | **47627** | **9227761** |
+| referenced | complete | 46217 (97.0%) | 8678380 (94.0%) |
+| unreferenced | COMPLETE | 9457 | 907933 |
 | unreferenced | PARTIAL | 3 | 896 |
-| unreferenced | MISSING | 45058 | 955777 |
-| unreferenced | **all** | **54562** | **1876651** |
+| unreferenced | MISSING | 45040 | 950059 |
+| unreferenced | **all** | **54500** | **1858888** |
+| unreferenced | complete | 9457 (17.4%) | 907933 (48.8%) |
 | all | complete | 55674 (54.5%) | 9586313 (86.5%) |
 
-- Unreferenced incomplete functions byte-identical to a landed function: 22909 of 45061 (same bytes, not necessarily the
+- Unreferenced incomplete functions byte-identical to a landed function: 22900 of 45043 (same bytes, not necessarily the
   same source function). Listed in `UNREFERENCED_INCOMPLETE_*.tsv` (4 shards).
-- Referenced incomplete functions: 1392 (`REFERENCED_INCOMPLETE.tsv`). With a manifest row: 319. Without one: 1073, of which
-  1012 are in `manifest-gaps.tsv` or a Ghidra labels file (second source) and 61 are found only by this scan.
-- Other units: eh_funclet COMPLETE 1361; eh_funclet MISSING 5; eh_thunk parent COMPLETE 827; eh_thunk parent MISSING 3; eh_thunk parent PARTIAL 4; import_thunk COMPLETE 418; import_thunk MISSING 9. EH thunks (10 bytes,
-  `mov eax, FuncInfo ; jmp __CxxFrameHandler`) are emitted with their parent and no row covers them, so their bytes are not
-  verified by any landed row; they are counted with the parent, not as functions.
+- Referenced incomplete functions: 1410 (`REFERENCED_INCOMPLETE.tsv`). With a manifest row: 319. Without one: 1091, of which
+  1028 are in `manifest-gaps.tsv` or a Ghidra labels file (second source) and 63 are found only by this scan.
+- Other units (own bytes): eh_funclet COMPLETE 1361; eh_funclet MISSING 5; eh_thunk COMPLETE 23; eh_thunk MISSING 811; import_thunk COMPLETE 418; import_thunk MISSING 9.
+- EH thunks (10 bytes, `mov eax, FuncInfo ; jmp __CxxFrameHandler`, emitted with their parent): 811 are covered by no
+  landed row, so those bytes are verified by nothing; by parent status: COMPLETE 827; MISSING 3; PARTIAL 4. Incomplete non-function units: `OTHER_INCOMPLETE.tsv`.
 
 ## Byte accounting of .text (14858408 bytes)
 
@@ -50,7 +52,7 @@ mostly hand-written MMX / table code); the rest is data kept in .text.
 ## Against the manifest
 
 - manifest rows: 57856; at a unit start: 57734; not a unit start: 122 (`ROW_NOT_START.tsv`)
-- functions with no manifest row: 46177 (referenced 1149, unreferenced 45028)
+- functions with no manifest row: 46177 (referenced 1167, unreferenced 45010)
 - catalog rows whose `length` differs from their hex bytes: 0
 
 ## Calibration (error bar)
@@ -58,6 +60,7 @@ mostly hand-written MMX / table code); the rest is data kept in .text.
 - landed rows that start a unit: 57451; catalog length equals the scanned span: 57260 (99.67%); the rest in `CALIBRATION.tsv`
 - unit starts strictly inside a landed row (false splits or real multi-function rows): 77 (strong 77) of 102127 functions (`STARTS_INSIDE_LANDED.tsv`)
 - conflicts (a start with call / data evidence reached inside another body): 57 (`CONFLICTS.tsv`)
+- unreferenced functions whose address is still a dword in .rdata/.data (not taken as a root): 1 (102 bytes)
 - BOUNDS_FIX MIDSTART/PHANTOM rows found as non-starts: 39 of 39
 - starts in the two hidden-helper gaps found 2026-12-04 (expected 35): 35
 - never_attempted UNLISTED_STARTS found as starts: 412 of 414

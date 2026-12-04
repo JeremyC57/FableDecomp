@@ -195,8 +195,14 @@ class Partition:
     def roots(self):
         """entry, plausible data pointers (vtables, callback tables), EH funclets and thunks."""
         R = {0x00401067} & self.S
+        # a data dword naming a start is a root when the target has a start shape, or when the dword sits in a table
+        # (a neighbouring dword also points into .text): vtable slots whose target follows `ret n` (byte 00) or an
+        # inline table fail the shape test but are real roots (CFrontendGameComponent::Run 0x00496CF0)
+        tab = {s for refs in self.data_abs.values() for _, s in refs}
         for t, refs in self.data_abs.items():
-            if t in self.S and t not in self.eh_targets and self.plausible_data_target(t, refs): R.add(t)
+            if t in self.S and t not in self.eh_targets and (
+                    self.plausible_data_target(t, refs) or any(s - 4 in tab or s + 4 in tab for _, s in refs)):
+                R.add(t)
         R |= (set(self.unwind) | set(self.thunk)) & self.S
         return R
 
@@ -650,6 +656,8 @@ def report(a, P, S, units, cls, out_rows, ed, roots, man, catalog, L, acct, len_
         for st in ("COMPLETE", "COMPLETE_NONGENUINE", "PARTIAL", "MISSING"):
             if c[st]: w("| %s | %s | %d | %d |" % (pop, st, c[st], b[st]))
         w("| %s | **all** | **%d** | **%d** |" % (pop, sum(c.values()), sum(b.values())))
+        w("| %s | complete | %d (%.1f%%) | %d (%.1f%%) |" % (pop, c["COMPLETE"], 100.0 * c["COMPLETE"] / max(sum(c.values()), 1),
+                                                            b["COMPLETE"], 100.0 * b["COMPLETE"] / max(sum(b.values()), 1)))
     c, b = tab(funcs)
     w("| all | complete | %d (%.1f%%) | %d (%.1f%%) |" % (c["COMPLETE"], 100.0 * c["COMPLETE"] / len(funcs),
                                                         b["COMPLETE"], 100.0 * b["COMPLETE"] / max(sum(b.values()), 1)))
@@ -663,11 +671,15 @@ def report(a, P, S, units, cls, out_rows, ed, roots, man, catalog, L, acct, len_
     w("  %d are in `manifest-gaps.tsv` or a Ghidra labels file (second source) and %d are found only by this scan." % (
         sum(1 for r in rm if r["manifest_row"] == "no" and (r["in_manifest_gaps"] or r["in_ghidra_labels"])),
         sum(1 for r in rm if r["manifest_row"] == "no" and not (r["in_manifest_gaps"] or r["in_ghidra_labels"]))))
-    oth = collections.Counter((r["kind"], r["status"] if r["kind"] != "eh_thunk" else "parent " + (r["parent_status"] or "?"))
-                              for r in out_rows if r["kind"] != "function")
-    w("- Other units: " + "; ".join("%s %s %d" % (k, s, v) for (k, s), v in sorted(oth.items())) + ". EH thunks (10 bytes,")
-    w("  `mov eax, FuncInfo ; jmp __CxxFrameHandler`) are emitted with their parent and no row covers them, so their bytes are not")
-    w("  verified by any landed row; they are counted with the parent, not as functions.\n")
+    oth = collections.Counter((r["kind"], r["status"]) for r in out_rows if r["kind"] != "function")
+    thp = collections.Counter(r["parent_status"] or "no parent found" for r in out_rows if r["kind"] == "eh_thunk")
+    th_un = sum(1 for r in out_rows if r["kind"] == "eh_thunk" and r["status"] != "COMPLETE")
+    w("- Other units (own bytes): " + "; ".join("%s %s %d" % (k, s, v) for (k, s), v in sorted(oth.items())) + ".")
+    w("- EH thunks (10 bytes, `mov eax, FuncInfo ; jmp __CxxFrameHandler`, emitted with their parent): %d are covered by no" % th_un)
+    w("  landed row, so those bytes are verified by nothing; by parent status: " +
+      "; ".join("%s %d" % kv for kv in sorted(thp.items())) + ". Incomplete non-function units: `OTHER_INCOMPLETE.tsv`.\n")
+    dump("OTHER_INCOMPLETE.tsv", [r for r in out_rows if r["kind"] != "function" and r["status"] != "COMPLETE"],
+         ["start", "size", "kind", "status", "parent", "parent_status", "name"])
     w("## Byte accounting of .text (%d bytes)\n" % n)
     w("| bucket | bytes |\n| --- | ---: |")
     for k, v in acct.items(): w("| %s | %d |" % (k, v))
@@ -693,6 +705,9 @@ def report(a, P, S, units, cls, out_rows, ed, roots, man, catalog, L, acct, len_
     w("- unit starts strictly inside a landed row (false splits or real multi-function rows): %d (%s) of %d functions (`STARTS_INSIDE_LANDED.tsv`)"
       % (len(inside), ", ".join("%s %d" % kv for kv in sorted(ti.items())), len(funcs)))
     w("- conflicts (a start with call / data evidence reached inside another body): %d (`CONFLICTS.tsv`)" % len(P.conflicts))
+    dnr = [r for r in funcs if r["referenced"] == "no" and int(r["start"], 16) in P.data_abs]
+    w("- unreferenced functions whose address is still a dword in .rdata/.data (not taken as a root): %d (%d bytes)" % (
+        len(dnr), sum(int(r["size"]) for r in dnr)))
     for k, v in ka: w("- %s: %s" % (k, v))
     w("")
     open(os.path.join(a.commit_dir, "SUMMARY.md"), "w", encoding="utf-8").write("\n".join(L_) + "\n")

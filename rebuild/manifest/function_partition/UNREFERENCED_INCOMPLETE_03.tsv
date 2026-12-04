@@ -1,12 +1,4 @@
 start	size	status	manifest_row	identical_to_landed
-00b84cc0	1	MISSING	no	004036a0
-00b84cd0	5	MISSING	no	00428ef4
-00b84ce0	11	MISSING	no	
-00b84cf0	15	MISSING	no	0056ce90
-00b84d30	40	MISSING	no	00513a80
-00b84dc0	3	MISSING	no	004048e0
-00b84dd0	39	MISSING	no	
-00b84e00	4	MISSING	no	00405fa0
 00b84e10	4	MISSING	no	00412050
 00b84e70	49	MISSING	no	
 00b84eb0	19	MISSING	no	00c0f880
@@ -3002,7 +2994,6 @@ start	size	status	manifest_row	identical_to_landed
 00c91880	30	MISSING	no	
 00c94ef0	150	MISSING	no	
 00c96210	152	MISSING	no	
-00ca3150	707	MISSING	no	
 00ca3b20	1	MISSING	no	004036a0
 00ca3b70	1	MISSING	no	004036a0
 00ca4740	27	MISSING	no	
@@ -3030,8 +3021,6 @@ start	size	status	manifest_row	identical_to_landed
 00ca5d90	11	MISSING	no	
 00ca5de0	11	MISSING	no	
 00ca6160	3	MISSING	no	004048e0
-00ca62f0	16	MISSING	no	00ca5510
-00ca6300	3	MISSING	no	00401377
 00ca72f0	3	MISSING	no	004048e0
 00ca7300	3	MISSING	no	004048e0
 00ca73f0	28	MISSING	no	00ca86b0
@@ -3081,7 +3070,6 @@ start	size	status	manifest_row	identical_to_landed
 00ca9cf0	3	MISSING	no	004048e0
 00caa220	38	MISSING	no	
 00caa250	53	MISSING	no	
-00caa490	16	MISSING	no	00ca5510
 00caa680	19	MISSING	no	
 00caa6a0	5	MISSING	no	
 00caa6b0	5	MISSING	no	
@@ -3207,14 +3195,10 @@ start	size	status	manifest_row	identical_to_landed
 00caf200	3	MISSING	no	004048e0
 00caf210	3	MISSING	no	004048e0
 00caf220	3	MISSING	no	004048e0
-00caf450	16	MISSING	no	00ca5510
-00caf460	30	MISSING	no	
 00cafba0	3	MISSING	no	004048e0
 00cafbb0	3	MISSING	no	004048e0
 00cafbc0	34	MISSING	no	
 00cafbf0	75	MISSING	no	
-00cafc60	16	MISSING	no	
-00cafc70	8	MISSING	no	
 00cafdc0	82	MISSING	no	
 00cafe20	34	MISSING	no	
 00cafe50	34	MISSING	no	
@@ -3850,8 +3834,6 @@ start	size	status	manifest_row	identical_to_landed
 00cdd130	5	MISSING	no	
 00cdd140	5	MISSING	no	
 00cdd150	5	MISSING	no	
-00d0eba0	31	MISSING	no	
-00ed3370	1584	MISSING	no	
 00f28e10	3	MISSING	no	004048e0
 00f28e20	1	MISSING	no	004036a0
 00f28e30	1	MISSING	no	004036a0

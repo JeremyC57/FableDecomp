@@ -29,16 +29,25 @@ Output: `rebuild/manifest/function_partition/` (`SUMMARY.md` plus lists). Regene
 
 ## Results (run of 2026-12-04)
 
-| | functions | bytes |
+| population | complete functions | complete bytes |
 | --- | ---: | ---: |
-| complete | 55,674 of 102,127 (54.5%) | 9,586,313 of 11,086,649 (86.5%) |
-| referenced, incomplete | 1,392 | 543,659 |
-| unreferenced, incomplete | 45,061 | 956,673 |
+| referenced | 46,217 of 47,627 (97.0%) | 8,678,380 of 9,227,761 (94.0%) |
+| no reference found | 9,457 of 54,500 (17.4%) | 907,933 of 1,858,888 (48.8%) |
+| all | 55,674 of 102,127 (54.5%) | 9,586,313 of 11,086,649 (86.5%) |
 
-- **Referenced, incomplete:** 319 of these have a manifest row. 1,073 have none: 1,012 have a second source
-  (manifest-gaps.tsv or a Ghidra label) and 61 come from this scan alone.
-- **Unreferenced, incomplete:** 22,909 are byte-identical to a landed function. The image's RSDS record shows it was linked
-  with /DEBUG, which fits /OPT:NOREF and no COMDAT folding. That is a hypothesis, not proven.
+- **Referenced, incomplete:** 1,410 functions (549,381 B). 319 have a manifest row. 1,091 have none: 1,028 have a second source
+  (manifest-gaps.tsv or a Ghidra label) and 63 come from this scan alone.
+- **No reference found, incomplete:** 45,043 functions; 22,900 are byte-identical to a landed function. The RSDS record shows
+  /DEBUG, which fits /OPT:NOREF and no COMDAT folding. That is a hypothesis, not proven.
+- **How the split was checked:**
+  - **Data dwords:** a dword in .rdata/.data that names a start is a root if the start has the shape of a function start, or
+    if the dword is part of a table (a neighbouring dword also points into .text). The table rule added 33 vtable slots that
+    the shape test rejected, e.g. `CFrontendGameComponent::Run`. One unreferenced function is still named by a data dword.
+  - **Operands in referenced code:** every 4-byte window in .text that equals an unreferenced start was decoded in
+    referenced code. Only 4 are real operands, all `test edx, imm` flag constants. The rest are byte overlaps inside
+    other instructions.
+  - **Call targets:** all 2,031 raw call targets among the unreferenced functions are called only from other unreferenced
+    functions.
 - **Padding:** 3.69 MB in total, including one 2.95 MB int3 block at 0x00F3FE22. Unexplained bytes: 58.6 KB, of which
   53.6 KB is inside landed rows (code the scanner does not reach, such as MMX asm).
 - **Calibration:**
@@ -48,8 +57,8 @@ Output: `rebuild/manifest/function_partition/` (`SUMMARY.md` plus lists). Regene
   - UNLISTED_STARTS: 412 of 414 found.
   - All 38 "several functions" OVERLONG rows split.
   - Residual error bar: 77 starts strictly inside landed rows (all from data-pointer evidence) and 57 conflicts.
-- **EH thunks:** none of the 834 is covered by any landed row, so their bytes are verified by nothing. They are reported
-  under their parent's status.
+- **EH thunks:** 811 of the 834 are covered by no landed row, so their bytes are verified by nothing. Their parents are
+  827 COMPLETE, 4 PARTIAL and 3 MISSING. The list is in `OTHER_INCOMPLETE.tsv`.
 
 The tool does not change the dashboard, the manifest or the catalog. Whether unreferenced functions count toward the
 denominator is the owner's decision.

@@ -226,10 +226,12 @@ start	size	status	evidence	manifest_row	in_manifest_gaps	in_ghidra_labels	genuin
 004da82b	36	MISSING	code_ptr	no	yes		0	0	
 004da871	36	MISSING	code_ptr	no	yes		0	0	
 004daa0e	36	MISSING	code_ptr	no	yes		0	0	
+004ddaa9	3	MISSING	orphan	no	yes	yes	0	0	
 004ddaac	8	MISSING	data	no	yes		0	0	
 004dfe62	22	MISSING	code_ptr	no	yes		0	0	
 004e0148	22	MISSING	code_ptr	no	yes		0	0	
 004e0513	22	MISSING	code_ptr	no	yes		0	0	
+004e0ae1	3	MISSING	orphan	no	yes	yes	0	0	
 004e0ae4	1	MISSING	data	no	yes	yes	0	0	
 004e0ae5	3	MISSING	data	no	yes	yes	0	0	
 004e0b4b	22	MISSING	code_ptr	no	yes		0	0	
@@ -314,6 +316,7 @@ start	size	status	evidence	manifest_row	in_manifest_gaps	in_ghidra_labels	genuin
 00549970	136	MISSING	data	no			0	0	
 0054b240	136	MISSING	data	no	yes		0	0	
 0054b2d0	136	MISSING	data	no	yes		0	0	
+0054d170	1259	MISSING	orphan	no	yes		0	0	
 0054e6f0	644	MISSING	data	yes	yes		0	0	NUISystem::CScrollingViewport::NUISystem::CScrollingViewport::vfunc_2
 005567b0	96	PARTIAL	call	yes		yes	84	84	NUISystem::CRedefinerList::ClearList
 00558d10	8	MISSING	data	no	yes		0	0	
@@ -332,6 +335,7 @@ start	size	status	evidence	manifest_row	in_manifest_gaps	in_ghidra_labels	genuin
 005ac10e	3532	MISSING	call	yes		yes	0	0	CTCInventoryTrade::ConstructActualBuyInventoryPC
 005b9641	1455	MISSING	data	yes	yes	yes	0	0	CTCInventoryClothing::DrawPreparePrimitivesForRendering
 005bc46c	9	MISSING	code_ptr	no	yes		0	0	
+005bc68d	1	MISSING	orphan	no		yes	0	0	
 005c18e3	12	MISSING	code_ptr	no	yes		0	0	
 005dedc0	2064	PARTIAL	call	yes		yes	94	94	CVectorMap::SortAndTrim
 005f59c7	2652	MISSING	call	yes		yes	0	0	CTCInventoryAbilities::ConstructPCExpressionsList
@@ -532,10 +536,12 @@ start	size	status	evidence	manifest_row	in_manifest_gaps	in_ghidra_labels	genuin
 00766dd0	1067	MISSING	data	yes			0	0	CTCObjectAugmentations::FrameUpdate
 00775350	1988	MISSING	call	yes		yes	0	0	CTCShop::UpdateStock
 00778b10	32	PARTIAL	data	yes	yes	yes	19	19	CTCFamilyMember::Copy
+007891f7	1	MISSING	orphan	no	yes		0	0	
 0078fd60	9268	MISSING	data	yes		yes	0	0	CTCDivineWrath::FrameUpdate
 00795300	9268	MISSING	data	yes			0	0	CTCDivineWrath::FrameUpdate
 007a2640	1636	MISSING	data	no			0	0	
 007a4660	2284	MISSING	data	no			0	0	
+007a56b0	1998	MISSING	padding	no			0	0	
 007a76f0	1239	MISSING	call	yes			0	0	CTCBattleCharge::CreateStartUpEffect
 007aa880	346	MISSING	call	yes		yes	0	0	CTCVillage_FindValidTeleportPos
 007b6b10	333	MISSING	call	yes		yes	0	0	CTCCrateStack::FillStacks
@@ -938,6 +944,8 @@ start	size	status	evidence	manifest_row	in_manifest_gaps	in_ghidra_labels	genuin
 00a3a2f0	11	MISSING	code_ptr	no	yes		0	0	
 00a3a410	920	MISSING	call	yes		yes	0	0	CWADBank::AddFile
 00a3bd10	16	MISSING	data	no	yes		0	0	
+00a3bd20	16	MISSING	orphan	no	yes		0	0	
+00a3bd30	10	MISSING	padding	no	yes		0	0	
 00a3bd40	10	MISSING	data	no	yes		0	0	
 00a3bd50	10	MISSING	data	no	yes		0	0	
 00a3bd60	13	MISSING	data	no	yes		0	0	
@@ -1126,6 +1134,7 @@ start	size	status	evidence	manifest_row	in_manifest_gaps	in_ghidra_labels	genuin
 00c75050	232	MISSING	call	yes		yes	0	0	CQ_GuildTrainingSkillScript_InitializePrimeHashTables
 00c755b0	178	MISSING	call	yes		yes	0	0	CQ_GuildTrainingSkillScript_InitializeSkillSlots
 00c780c0	133	MISSING	call	yes		yes	0	0	Audio_Channel_ComputeEnvelope_Amplitude
+00ca3150	707	MISSING	orphan	no			0	0	
 00ca4780	80	PARTIAL	data	yes		yes	73	73	CBaseRenderer::NonDelegatingQueryInterface
 00ca5170	32	PARTIAL	data	yes		yes	31	31	CRendererInputPin::BreakConnect
 00ca5210	11	MISSING	data	no	yes	yes	0	0	
@@ -1135,6 +1144,8 @@ start	size	status	evidence	manifest_row	in_manifest_gaps	in_ghidra_labels	genuin
 00ca5690	16	MISSING	data	no			0	0	
 00ca56a0	58	MISSING	data	no			0	0	
 00ca62e0	16	MISSING	data	no	yes		0	0	
+00ca62f0	16	MISSING	orphan	no	yes		0	0	
+00ca6300	3	MISSING	padding	no	yes	yes	0	0	
 00ca6310	3	MISSING	data	no	yes	yes	0	0	
 00ca6320	1	MISSING	data	no	yes	yes	0	0	
 00ca6330	1	MISSING	data	no	yes	yes	0	0	
@@ -1146,8 +1157,13 @@ start	size	status	evidence	manifest_row	in_manifest_gaps	in_ghidra_labels	genuin
 00ca9750	78	MISSING	data	no			0	0	
 00ca9d70	336	PARTIAL	data	yes	yes	yes	111	111	CBaseAllocator::NonDelegatingQueryInterface
 00caa480	16	MISSING	data	no	yes	yes	0	0	
+00caa490	16	MISSING	orphan	no	yes	yes	0	0	
 00caf440	16	MISSING	data	no	yes	yes	0	0	
+00caf450	16	MISSING	orphan	no	yes	yes	0	0	
+00caf460	30	MISSING	padding	no	yes	yes	0	0	
 00cafc50	16	MISSING	data	no	yes		0	0	
+00cafc60	16	MISSING	orphan	no	yes		0	0	
+00cafc70	8	MISSING	padding	no	yes		0	0	
 00cafc80	10	MISSING	data	no	yes		0	0	
 00cafc90	10	MISSING	data	no	yes		0	0	
 00cafca0	10	MISSING	data	no	yes		0	0	
@@ -1201,6 +1217,7 @@ start	size	status	evidence	manifest_row	in_manifest_gaps	in_ghidra_labels	genuin
 00d0b2d0	145	MISSING	orphan	no		yes	0	0	
 00d0b370	4	MISSING	data	no		yes	0	0	
 00d0b380	60	MISSING	data	no		yes	0	0	
+00d0eba0	31	MISSING	orphan	no	yes	yes	0	0	
 00d0ebc0	139	MISSING	code_ptr	no	yes	yes	0	0	
 00d0ee70	1989	MISSING	code_ptr	yes		yes	0	0	NScript::CQ_BanditCampBossBattleScript::CheckForFirstAreaMassacre
 00d0fe80	2921	MISSING	code_ptr	no	yes	yes	0	0	
@@ -1336,6 +1353,7 @@ start	size	status	evidence	manifest_row	in_manifest_gaps	in_ghidra_labels	genuin
 00ed1780	4	MISSING	data	no		yes	0	0	
 00ed1790	20	MISSING	data	no		yes	0	0	
 00ed2bb0	1984	MISSING	code_ptr	no	yes		0	0	
+00ed3370	1584	MISSING	orphan	no	yes	yes	0	0	
 00ed39a0	40	MISSING	padding	no	yes	yes	0	0	
 00ed75f0	40	MISSING	code_ptr	no	yes	yes	0	0	
 00ed7cd0	116	MISSING	code_ptr	no	yes	yes	0	0	
