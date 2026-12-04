@@ -5,7 +5,11 @@
 // Leaf: ?FindBestStartVertex@CTriangleStripifier2@@AAEJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@@Z
 // Flags: /Gr /d2inlT70
 // Retail: 0x00F3E120, 1411 bytes.
-// The whole original stripifier compiland (Codex next-50 rank 7); the other members are also landed as their own rows.
+// The whole original stripifier compiland (Codex next-50 rank 7). Its other members land as include-only rows of this file
+// (0x00F3B970, 0x00F3BA70, 0x00F3CF50, 0x00F3D200, 0x00F3D830, 0x00F3D980, 0x00F3F3A0, 0x00F3F5A0, 0x00F3F820, 0x00F3F890).
+// Not yet: FillInTriStrip 0x00F3BDD0, GetMeshIslandSubsection 0x00F3D320 and BuildVertexAndPolyMaps 0x00F3E6B0 keep their own
+// sources (the bodies or header switches here grade DIFFER), and the index-list GenerateTriangleListAndStrip 0x00F3EA50 is
+// DIFFER(2379v2379) (parked in pending/2026-12-04_stripifier_tu).
 #define FABLE_RETAIL_CBASECLASSNONCOPYABLE_ORIGINAL_ASSIGNMENT_RESULT_PASS22
 #define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_OVERFLOW_SCOPE
 #define FABLE_RETAIL_STLP_VECTOR

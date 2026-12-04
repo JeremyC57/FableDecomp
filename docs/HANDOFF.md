@@ -12,6 +12,9 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   0x005D9030 respelt CTCInventoryItem::GetInventoryType (FableWin + Ego_r caller evidence in the row source).
   Then ranks 18 (with its 84-row scripted-thing family, all strict), 7, 46 and 16 landed; ranks 44, 19 and 10 are held with
   blockers recorded in `rebuild/candidates/manual/batches/2026-12-04_b_takeover/README.md`.
+  The stripifier rows are now include-only rows of the 0x00F3E120 compiland (owner choice), BuildRings 0x00F3D980 landed,
+  0x00F3F820 is respelt vector<CArray<unsigned short> >::_M_clear; 0x00F3EA50 stays DIFFER(2379v2379)
+  (`rebuild/candidates/manual/pending/2026-12-04_stripifier_tu/README.md`).
   `verify_and_land.py` now matches anonymous-namespace leaves with the `?A0x` hash digits wildcarded.
 - Owner-approved checker changes from the Codex review (ranks 3, 10 EH iterators, 18, 45) are in `reloc_identity.py` /
   `msvc_demangle.py`; 4 rows gain a strict pass, none lost (`docs/journal/2026-12/2026-12-04_checker_adoptions.md`). Ranks 41, 19,

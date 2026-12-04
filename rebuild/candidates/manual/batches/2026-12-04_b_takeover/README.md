@@ -44,8 +44,9 @@ GCC symbol names under `#ifndef _MSC_VER`, not inline asm.
 **Ranks 7 and 46.** Codex's fixture defined a stub `GenerateTriangleListAndStrip` that the compiland also defines
 (LNK2005). Removing the stub makes the 18-case fixture pass. The 0x00F3E120 row keeps the whole 843-line compiland,
 because its fixture needs the real BuildRings, BuildCacheOptimizedVertexList and CalcSectionScore bodies. That compiland
-also re-defines nine stripifier members that are already landed under their own sources. A follow-up could turn those
-nine into include-only rows of this compiland, as rank 18 does for 0x00593666. 0x00F3D200 has a reduced source (the
+also re-defines nine stripifier members that are already landed under their own sources. Owner follow-up (same day): seven of
+those became include-only rows of this compiland, plus 0x00F3F820 and 0x00F3F890; BuildRings 0x00F3D980 landed the
+same way. See `pending/2026-12-04_stripifier_tu/README.md`. 0x00F3D200 has a reduced source (the
 compiland prologue plus CheckForReshadedVerts) and a new 320-strip fixture, because Codex's fixture printed only the
 0x00F3E120 pattern. `/Gr /d2inlT70` matches the 525 landed `/d2inlT` rows. Both functions end with `ret` followed by
 `int3` padding. Codex's one-link-order note, the 282-byte vs 287-byte bool fill helper at 0x004676EF, concerns the

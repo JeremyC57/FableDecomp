@@ -26109,11 +26109,11 @@ address	symbol	status	leaf_given
 00f3a710	?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z	RELOCATION_MATCH	?TestRedundantBitStrip@CRangeCompressor@@AAEXABV?$CArray@K@@AAV2@AAUCScriptEntry@1@J@Z
 00f3b940	??_GCBufferOwner_00f3b940@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CBufferOwner_00f3b940
 00f3d830	?CalcSectionScore@CTriangleStripifier2@@AAEMABV?$CArray@G@@0ABV?$CArray@V?$CArray@J@@@@@Z	RELOCATION_MATCH	?CalcSectionScore@CTriangleStripifier2@@AAEMABV?$CArray@G@@0ABV?$CArray@V?$CArray@J@@@@@Z
-00f3f3a0	?GenerateTriangleListAndStrip@CTriangleStripifier2@@UAEXABUCTriangleArray@@AAU2@AAUCIndexArray@@@Z	RELOCATION_MATCH	GenerateTriangleListAndStrip
+00f3f3a0	?GenerateTriangleListAndStrip@CTriangleStripifier2@@UAEXABV?$CArray@VC3DTriangle2@@@@AAV2@AAV?$CArray@G@@@Z	RELOCATION_MATCH	?GenerateTriangleListAndStrip@CTriangleStripifier2@@UAEXABV?$CArray@VC3DTriangle2@@@@AAV2@AAV?$CArray@G@@@Z
 00f3f5a0	?ReorderTriangleListInPlace@CTriangleStripifier2@@QAEXPAGJ@Z	RELOCATION_MATCH	ReorderTriangleListInPlace
 00f3f780	??1CRetailVector_SBufferEntry12@@QAE@XZ	RELOCATION_MATCH	??1CRetailVector_SBufferEntry12@
 00f3f7c0	?erase@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@QAEPAV?$CArray@G@@PAV3@0@Z	RELOCATION_MATCH	?erase@?$vector@V?$CArray@G@@
-00f3f820	?Destroy_CRetailVector_00f3f820@CRetailVector_00f3f820@@QAEXXZ	RELOCATION_MATCH	Destroy_CRetailVector_00f3f820
+00f3f820	?_M_clear@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@V?$CArray@G@@V?$allocator@V?$CArray@G@@@std@@@std@@IAEXXZ
 00f3faa0	?PushBack_CElement12_00a87090_00f3faa0@CRetailVector_CElement12_00a87090@@QAEXABUCElement12_00a87090@@@Z	RELOCATION_MATCH	PushBack_CElement12_00a87090_00f3faa0
 00f3fb84		LIBRARY_MATCH	_wcsicmp
 00f3fb8a		LIBRARY_MATCH	_wcsupr
@@ -29188,3 +29188,4 @@ address	symbol	status	leaf_given
 00f3e120	?FindBestStartVertex@CTriangleStripifier2@@AAEJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@@Z	RELOCATION_MATCH	?FindBestStartVertex@CTriangleStripifier2@@AAEJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@@Z
 00f3d200	?CheckForReshadedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@@Z	RELOCATION_MATCH	?CheckForReshadedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@@Z
 00c590e0	?GetFrame@CSalMixer@@UAEXPAFI@Z	MATCH	?GetFrame@CSalMixer@@UAEXPAFI@Z
+00f3d980	?BuildRings@CTriangleStripifier2@@AAEXJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@AAV2@3AAV4@@Z	RELOCATION_MATCH	?BuildRings@CTriangleStripifier2@@AAEXJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@AAV2@3AAV4@@Z

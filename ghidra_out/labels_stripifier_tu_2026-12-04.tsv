@@ -1,0 +1,4 @@
+address	name	evidence
+00f3f820	std::vector<CArray<unsigned short>,std::allocator<CArray<unsigned short> > >::_M_clear	Two compiled callers (BuildRings 00F3D980, _M_insert_overflow 00F3F890) bind it here; the stripifier compiland emits it with strict RELOCATION_MATCH; was Destroy_CRetailVector_00f3f820 (2026-12-04)
+00f3d980	CTriangleStripifier2::BuildRings	Ego_r name; landed strict RELOCATION_MATCH as an include-only row of the 0x00F3E120 compiland (2026-12-04)
+00f3ea50	CTriangleStripifier2::GenerateTriangleListAndStrip	Ego_r ?GenerateTriangleListAndStrip@CTriangleStripifier2@@QAEXAAV?$CArray@G@@00@Z (index-list overload); still DIFFER(2379v2379) (2026-12-04)

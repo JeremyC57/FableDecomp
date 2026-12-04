@@ -180041,9 +180041,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f3f820'
-        Module = '_unattributed'
-        Source = '00/f3/unattributed_DestroyCRetailVector00f3f820_00f3f820.cpp'
-        TestSource = '00/f3/unattributed_DestroyCRetailVector00f3f820_00f3f820_test.cpp'
+        Module = 'std::vector<CArray<unsigned short>>'
+        Source = '00/f3/stdvectorCArrayunsignedshort_Mclear_00f3f820.cpp'
+        TestSource = '00/f3/stdvectorCArrayunsignedshort_Mclear_00f3f820_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
         PassPattern = '00f3f820_TEST PASS'
     }
     [pscustomobject]@{
@@ -253856,6 +253857,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_ReorderTriangleListInPlace_00f3f5a0.cpp'
         TestSource = '00/f3/CTriangleStripifier2_ReorderTriangleListInPlace_00f3f5a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
         PassPattern = '00f3f5a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -256598,6 +256600,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_CalcSectionScore_00f3d830.cpp'
         TestSource = '00/f3/CTriangleStripifier2_CalcSectionScore_00f3d830_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
         PassPattern = '00f3d830_TEST PASS'
     }
     [pscustomobject]@{
@@ -264084,6 +264087,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_GenerateTriangleListAndStrip_00f3f3a0.cpp'
         TestSource = '00/f3/CTriangleStripifier2_GenerateTriangleListAndStrip_00f3f3a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
         PassPattern = '00f3f3a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -267159,6 +267163,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_StripUnusedVerts_00f3b970.cpp'
         TestSource = '00/f3/CTriangleStripifier2_StripUnusedVerts_00f3b970_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
         PassPattern = '00f3b970_TEST PASS'
     }
     [pscustomobject]@{
@@ -342338,6 +342343,7 @@ $catalog = @(
         Module = 'std::vector<CArray<unsigned short>>'
         Source = '00/f3/stdvectorCArrayunsignedshort_Minsertoverflow_00f3f890.cpp'
         TestSource = '00/f3/stdvectorCArrayunsignedshort_Minsertoverflow_00f3f890_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
         PassPattern = '00f3f890_TEST PASS'
     }
     [pscustomobject]@{
@@ -402632,6 +402638,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_CalcSectionPolyMask_00f3cf50.cpp'
         TestSource = '00/f3/CTriangleStripifier2_CalcSectionPolyMask_00f3cf50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
         PassPattern = '00f3cf50_TEST PASS'
     }
     [pscustomobject]@{
@@ -405366,6 +405373,7 @@ $catalog = @(
         Module = 'CTriangleStripifier2'
         Source = '00/f3/CTriangleStripifier2_BuildCacheOptimizedVertexList_00f3ba70.cpp'
         TestSource = '00/f3/CTriangleStripifier2_BuildCacheOptimizedVertexList_00f3ba70_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
         PassPattern = '00f3ba70_TEST PASS'
     }
     [pscustomobject]@{
@@ -406732,6 +406740,14 @@ $catalog = @(
         Source = '00/c5/CSalMixer_GetFrame_00c590e0.cpp'
         TestSource = '00/c5/CSalMixer_GetFrame_00c590e0_test.cpp'
         PassPattern = '00c590e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f3d980'
+        Module = 'CTriangleStripifier2'
+        Source = '00/f3/CTriangleStripifier2_BuildRings_00f3d980.cpp'
+        TestSource = '00/f3/CTriangleStripifier2_BuildRings_00f3d980_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        PassPattern = '00f3e120_TEST PASS'
     }
 )
 

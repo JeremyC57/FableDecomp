@@ -55550,12 +55550,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f3d980	BuildRings	CTriangleStripifier2	__thiscall	void	8	CTriangleStripifier2 *,long,CArray<unsigned_short> *,CArray<CArray<long>_> *,CArray<CArray<unsigned_short>_> *,CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<class_CArray<unsigned_short>_> *	1	yes	accepted									
 00f3e120	FindBestStartVertex	CTriangleStripifier2	__thiscall	long	4	CTriangleStripifier2 *,CArray<unsigned_short> *,CArray<CArray<long>_> *,CArray<CArray<unsigned_short>_> *	1	yes	accepted									
 00f3e6b0	BuildVertexAndPolyMaps	CTriangleStripifier2	unknown	undefined	0		0	yes	accepted									
-00f3ea50	GenerateTriangleListAndStrip	_global	unknown	undefined	0		0	yes	accepted									
+00f3ea50	GenerateTriangleListAndStrip	CTriangleStripifier2	__thiscall	void	3		0	yes	accepted									
 00f3f3a0	GenerateTriangleListAndStrip	CTriangleStripifier2	__thiscall	void	4	CTriangleStripifier2 *,CArray<C3DTriangle2> *,CArray<class_C3DTriangle2> *,CArray<unsigned_short> *	1	yes	accepted									
 00f3f5a0	ReorderTriangleListInPlace	CTriangleStripifier2	__thiscall	void	3	CTriangleStripifier2 *,ushort *,long	1	yes	accepted									
 00f3f780	~CRetailVector_SBufferEntry12	CRetailVector_SBufferEntry12	unknown	undefined	0		0			discovered	gapscan							
 00f3f7c0	erase	std::vector	unknown	undefined	0		0	yes	accepted									
-00f3f820	Destroy_CRetailVector_00f3f820	_unattributed	unknown	undefined	0		0	yes	accepted									
+00f3f820	_M_clear	std::vector<CArray<unsigned short>, std::allocator<CArray<unsigned short>>>	__thiscall	void	0		0	yes	accepted									
 00f3f890	_M_insert_overflow	std::vector<CArray<unsigned short>, std::allocator<CArray<unsigned short>>>	unknown	undefined	0		0	yes	accepted									
 00f3f960	_M_fill_insert	std::vector<CArray<unsigned short>, std::allocator<CArray<unsigned short>>>	unknown	undefined	0		0	yes	accepted									
 00f3faa0	PushBack_CElement12_00a87090_00f3faa0	_global	unknown	undefined	0		0	yes	accepted									
