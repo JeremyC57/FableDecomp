@@ -1,0 +1,1393 @@
+start	size	status	evidence	manifest_row	in_manifest_gaps	in_ghidra_labels	genuine_bytes	landed_bytes	name
+00401374	3	MISSING	padding	no	yes		0	0	
+00401b60	1	MISSING	code_ptr	no	yes		0	0	
+00401bc0	50	MISSING	code_ptr	no	yes		0	0	
+00404a70	8	MISSING	code_ptr	no	yes		0	0	
+00404c00	80	PARTIAL	call	yes		yes	69	69	NUISystem::CIME::Render
+00404c70	107	MISSING	code_ptr	no	yes		0	0	
+00404ce0	5	MISSING	code_ptr	no	yes		0	0	
+00404d50	183	MISSING	code_ptr	no	yes		0	0	
+00404f00	21	MISSING	code_ptr	no	yes		0	0	
+00409730	1078	MISSING	call	yes		yes	0	0	CUserProfileManager::VerifySignature
+00409b70	1105	MISSING	call	yes		yes	0	0	CUserProfileManager::SetDefaultValuesForNewProfile
+0040a7f0	1941	MISSING	call	yes		yes	0	0	CUserProfileManager::ApplyVideoValues
+004112a0	705	MISSING	call	yes			0	0	CPersistTraits<CSimVoice>::TransferIn
+004118c0	58	MISSING	code_ptr	no	yes		0	0	
+00413800	64	MISSING	code_ptr	no	yes		0	0	
+00413840	64	MISSING	code_ptr	no	yes		0	0	
+00413880	71	MISSING	code_ptr	no	yes		0	0	
+00419028	11	MISSING	code_ptr	no	yes		0	0	
+00419ce0	80	MISSING	code_ptr	no	yes		0	0	
+0041a710	1	MISSING	code_ptr	no	yes		0	0	
+0042f887	11	MISSING	code_ptr	no	yes		0	0	
+00432e00	76	MISSING	code_ptr	no	yes		0	0	
+00433080	82	MISSING	code_ptr	no	yes		0	0	
+00433cb5	11	MISSING	code_ptr	no	yes		0	0	
+00437d10	583	MISSING	call	yes		yes	0	0	CPlayerGui::FormatStringForArea
+00446ef0	1174	MISSING	call	yes		yes	0	0	CGamePlayerInterface::SetControlScheme
+0044c065	25	MISSING	code_ptr	no	yes		0	0	
+0044c08a	25	MISSING	code_ptr	no	yes		0	0	
+0044c0f0	24	MISSING	code_ptr	no	yes		0	0	
+0044c2e8	25	MISSING	code_ptr	no	yes		0	0	
+0044eafd	11	MISSING	code_ptr	no	yes		0	0	
+0044f644	22	MISSING	code_ptr	no	yes		0	0	
+0044f67c	36	MISSING	code_ptr	no	yes		0	0	
+0044f73d	22	MISSING	code_ptr	no	yes		0	0	
+0044f775	22	MISSING	code_ptr	no	yes		0	0	
+0044f7ad	22	MISSING	code_ptr	no	yes		0	0	
+0044f7e5	25	MISSING	code_ptr	no	yes		0	0	
+0044f85f	36	MISSING	code_ptr	no	yes		0	0	
+0044f8a5	36	MISSING	code_ptr	no	yes		0	0	
+0044f8eb	36	MISSING	code_ptr	no	yes		0	0	
+0044f931	22	MISSING	code_ptr	no	yes		0	0	
+0044f9af	36	MISSING	code_ptr	no	yes		0	0	
+0044f9f5	36	MISSING	code_ptr	no	yes		0	0	
+0044fa3b	22	MISSING	code_ptr	no	yes		0	0	
+0044fa96	36	MISSING	code_ptr	no	yes		0	0	
+0044fd00	22	MISSING	code_ptr	no	yes		0	0	
+0044fd3f	22	MISSING	code_ptr	no	yes		0	0	
+0044fd7e	22	MISSING	code_ptr	no	yes		0	0	
+0044fdbd	22	MISSING	code_ptr	no	yes		0	0	
+0044fdfc	22	MISSING	code_ptr	no	yes		0	0	
+0044fe3b	36	MISSING	code_ptr	no	yes		0	0	
+0044fe81	36	MISSING	code_ptr	no	yes		0	0	
+0044ff0d	36	MISSING	code_ptr	no	yes		0	0	
+0044ff53	36	MISSING	code_ptr	no	yes		0	0	
+0044ff99	36	MISSING	code_ptr	no	yes		0	0	
+0044ffdf	36	MISSING	code_ptr	no	yes		0	0	
+00450025	36	MISSING	code_ptr	no	yes		0	0	
+0045006b	32	MISSING	code_ptr	no	yes		0	0	
+0045008b	4	MISSING	data	no	yes		0	0	
+004500b1	36	MISSING	code_ptr	no	yes		0	0	
+004500f7	36	MISSING	code_ptr	no	yes		0	0	
+00450b55	36	MISSING	code_ptr	no	yes		0	0	
+00453b92	22	MISSING	code_ptr	no	yes		0	0	
+004545d8	22	MISSING	code_ptr	no	yes		0	0	
+004546f5	25	MISSING	code_ptr	no	yes		0	0	
+004549ea	22	MISSING	code_ptr	no	yes		0	0	
+00454a1c	22	MISSING	code_ptr	no	yes		0	0	
+00454a4e	22	MISSING	code_ptr	no	yes		0	0	
+00454a80	22	MISSING	code_ptr	no	yes		0	0	
+00456037	22	MISSING	code_ptr	no	yes		0	0	
+00456397	22	MISSING	code_ptr	no	yes		0	0	
+004563e8	22	MISSING	code_ptr	no	yes		0	0	
+00459308	25	MISSING	code_ptr	no	yes		0	0	
+00459423	25	MISSING	code_ptr	no	yes		0	0	
+00459458	25	MISSING	code_ptr	no	yes		0	0	
+0045948d	36	MISSING	code_ptr	no	yes		0	0	
+004594cd	25	MISSING	code_ptr	no	yes		0	0	
+00459502	25	MISSING	code_ptr	no	yes		0	0	
+0045bd24	25	MISSING	code_ptr	no	yes		0	0	
+0045bd8d	36	MISSING	code_ptr	no	yes		0	0	
+0045bde9	36	MISSING	code_ptr	no	yes		0	0	
+0045be0d	25	MISSING	code_ptr	no	yes		0	0	
+0045c0c8	25	MISSING	code_ptr	no	yes		0	0	
+0045c0e1	22	MISSING	code_ptr	no	yes		0	0	
+0045c0f7	22	MISSING	code_ptr	no	yes		0	0	
+0045c2ca	25	MISSING	code_ptr	no	yes		0	0	
+0045c4f4	25	MISSING	code_ptr	no	yes		0	0	
+0045c50d	22	MISSING	code_ptr	no	yes		0	0	
+0045c5c1	25	MISSING	code_ptr	no	yes		0	0	
+0045c769	22	MISSING	code_ptr	no	yes		0	0	
+0045cbcd	25	MISSING	code_ptr	no	yes		0	0	
+0045cbe6	25	MISSING	code_ptr	no	yes		0	0	
+0045cdf0	22	MISSING	code_ptr	no	yes		0	0	
+0045d2b8	25	MISSING	code_ptr	no	yes		0	0	
+0045d329	22	MISSING	code_ptr	no	yes		0	0	
+0045d4d9	39	MISSING	code_ptr	no	yes		0	0	
+0045d562	22	MISSING	code_ptr	no	yes		0	0	
+0045d5aa	36	MISSING	code_ptr	no	yes		0	0	
+0045d613	36	MISSING	code_ptr	no	yes		0	0	
+0045d70b	25	MISSING	code_ptr	no	yes		0	0	
+0045de51	22	MISSING	code_ptr	no	yes		0	0	
+0045e2d3	22	MISSING	code_ptr	no	yes		0	0	
+0045e53c	25	MISSING	code_ptr	no	yes		0	0	
+0045e5f9	39	MISSING	code_ptr	no	yes		0	0	
+0045e645	22	MISSING	code_ptr	no	yes		0	0	
+0045e7b9	22	MISSING	code_ptr	no	yes		0	0	
+0045f15f	25	MISSING	code_ptr	no	yes		0	0	
+0045f617	25	MISSING	code_ptr	no	yes		0	0	
+0045f6f8	25	MISSING	code_ptr	no	yes		0	0	
+0045f836	25	MISSING	code_ptr	no	yes		0	0	
+0045faa3	25	MISSING	code_ptr	no	yes		0	0	
+0045fd35	25	MISSING	code_ptr	no	yes		0	0	
+0045fe0d	25	MISSING	code_ptr	no	yes		0	0	
+0045fec5	25	MISSING	code_ptr	no	yes		0	0	
+004600ad	25	MISSING	code_ptr	no	yes		0	0	
+00460116	22	MISSING	code_ptr	no	yes		0	0	
+0046016a	22	MISSING	code_ptr	no	yes		0	0	
+004601c1	36	MISSING	code_ptr	no	yes		0	0	
+0046023b	22	MISSING	code_ptr	no	yes		0	0	
+00460289	22	MISSING	code_ptr	no	yes		0	0	
+00460439	25	MISSING	code_ptr	no	yes		0	0	
+004604b4	22	MISSING	code_ptr	no	yes		0	0	
+00460502	22	MISSING	code_ptr	no	yes		0	0	
+0046056e	22	MISSING	code_ptr	no	yes		0	0	
+004605bc	36	MISSING	code_ptr	no	yes		0	0	
+0046063c	22	MISSING	code_ptr	no	yes		0	0	
+004608a8	25	MISSING	code_ptr	no	yes		0	0	
+004609fb	25	MISSING	code_ptr	no	yes		0	0	
+00460a46	22	MISSING	code_ptr	no	yes		0	0	
+00461188	25	MISSING	code_ptr	no	yes		0	0	
+004611c0	22	MISSING	code_ptr	no	yes		0	0	
+00461329	22	MISSING	code_ptr	no	yes		0	0	
+004615e5	22	MISSING	code_ptr	no	yes		0	0	
+00461b82	22	MISSING	code_ptr	no	yes		0	0	
+00461ebd	22	MISSING	code_ptr	no	yes		0	0	
+00461f17	36	MISSING	code_ptr	no	yes		0	0	
+00461f5e	25	MISSING	code_ptr	no	yes		0	0	
+00462433	25	MISSING	code_ptr	no	yes		0	0	
+004625e2	22	MISSING	code_ptr	no	yes		0	0	
+00462654	36	MISSING	code_ptr	no	yes		0	0	
+004627dc	25	MISSING	code_ptr	no	yes		0	0	
+004627f5	25	MISSING	code_ptr	no	yes		0	0	
+00462827	36	MISSING	code_ptr	no	yes		0	0	
+00462864	36	MISSING	code_ptr	no	yes		0	0	
+004628a7	36	MISSING	code_ptr	no	yes		0	0	
+00462945	36	MISSING	code_ptr	no	yes		0	0	
+00462995	36	MISSING	code_ptr	no	yes		0	0	
+00462ae9	39	MISSING	code_ptr	no	yes		0	0	
+00462e12	22	MISSING	code_ptr	no	yes		0	0	
+00462f7d	22	MISSING	code_ptr	no	yes		0	0	
+00462f93	25	MISSING	code_ptr	no	yes		0	0	
+00462fb1	51	MISSING	tailcall	no	yes	yes	0	0	
+00463109	22	MISSING	code_ptr	no	yes		0	0	
+0046cde6	22	MISSING	code_ptr	no	yes		0	0	
+0047d289	13	MISSING	code_ptr	no	yes		0	0	
+0048bc70	65	MISSING	code_ptr	no	yes		0	0	
+0048e0a2	1772	MISSING	call	yes			0	0	DrawBox
+004a1cb0	1330	MISSING	data	yes		yes	0	0	CWorld::CWorld::PreparePrimitivesForEngine
+004b6ae0	11	MISSING	code_ptr	no	yes		0	0	
+004cd1f0	3	MISSING	data	no	yes	yes	0	0	
+004cd200	3	MISSING	data	no	yes	yes	0	0	
+004cd210	3	MISSING	data	no	yes	yes	0	0	
+004cd240	3	MISSING	data	no	yes	yes	0	0	
+004cd250	3	MISSING	data	no	yes	yes	0	0	
+004cd260	3	MISSING	data	no	yes	yes	0	0	
+004cd270	3	MISSING	data	no	yes	yes	0	0	
+004cd280	1	MISSING	data	no	yes	yes	0	0	
+004cd290	1	MISSING	data	no	yes	yes	0	0	
+004cd4d0	47	MISSING	code_ptr	no	yes		0	0	
+004d0055	19	MISSING	data	no	yes		0	0	
+004d4e07	25	MISSING	code_ptr	no	yes		0	0	
+004d7ba1	36	MISSING	code_ptr	no	yes		0	0	
+004d7be7	36	MISSING	code_ptr	no	yes		0	0	
+004d7c2d	36	MISSING	code_ptr	no	yes		0	0	
+004d7c73	36	MISSING	code_ptr	no	yes		0	0	
+004d7cb9	36	MISSING	code_ptr	no	yes		0	0	
+004d7cff	36	MISSING	code_ptr	no	yes		0	0	
+004d7eb6	36	MISSING	code_ptr	no	yes		0	0	
+004d7efc	36	MISSING	code_ptr	no	yes		0	0	
+004d7f7b	22	MISSING	code_ptr	no	yes		0	0	
+004d809e	36	MISSING	code_ptr	no	yes		0	0	
+004d80e4	36	MISSING	code_ptr	no	yes		0	0	
+004d835a	36	MISSING	code_ptr	no	yes		0	0	
+004d83d9	22	MISSING	code_ptr	no	yes		0	0	
+004d8411	22	MISSING	code_ptr	no	yes		0	0	
+004d84c8	36	MISSING	code_ptr	no	yes		0	0	
+004d8547	36	MISSING	code_ptr	no	yes		0	0	
+004d8671	36	MISSING	code_ptr	no	yes		0	0	
+004d86f0	36	MISSING	code_ptr	no	yes		0	0	
+004d8736	36	MISSING	code_ptr	no	yes		0	0	
+004d8799	36	MISSING	code_ptr	no	yes		0	0	
+004d8818	36	MISSING	code_ptr	no	yes		0	0	
+004d89ec	36	MISSING	code_ptr	no	yes		0	0	
+004d8a32	22	MISSING	code_ptr	no	yes		0	0	
+004d8a6a	36	MISSING	code_ptr	no	yes		0	0	
+004d8ab0	36	MISSING	code_ptr	no	yes		0	0	
+004d8af6	36	MISSING	code_ptr	no	yes		0	0	
+004d8be1	36	MISSING	code_ptr	no	yes		0	0	
+004d8c91	36	MISSING	code_ptr	no	yes		0	0	
+004d8d10	36	MISSING	code_ptr	no	yes		0	0	
+004d8d56	36	MISSING	code_ptr	no	yes		0	0	
+004d8ec5	36	MISSING	code_ptr	no	yes		0	0	
+004d8f0b	36	MISSING	code_ptr	no	yes		0	0	
+004d8f51	36	MISSING	code_ptr	no	yes		0	0	
+004d8f97	36	MISSING	code_ptr	no	yes		0	0	
+004d9047	36	MISSING	code_ptr	no	yes		0	0	
+004d90c6	36	MISSING	code_ptr	no	yes		0	0	
+004d910c	36	MISSING	code_ptr	no	yes		0	0	
+004d9152	36	MISSING	code_ptr	no	yes		0	0	
+004d9198	36	MISSING	code_ptr	no	yes		0	0	
+004d91de	36	MISSING	code_ptr	no	yes		0	0	
+004d9224	36	MISSING	code_ptr	no	yes		0	0	
+004d926a	36	MISSING	code_ptr	no	yes		0	0	
+004d9321	36	MISSING	code_ptr	no	yes		0	0	
+004d93a0	36	MISSING	code_ptr	no	yes		0	0	
+004d93e6	36	MISSING	code_ptr	no	yes		0	0	
+004d94c8	36	MISSING	code_ptr	no	yes		0	0	
+004d9629	36	MISSING	code_ptr	no	yes		0	0	
+004d96dd	36	MISSING	code_ptr	no	yes		0	0	
+004d97e9	36	MISSING	code_ptr	no	yes		0	0	
+004d9882	36	MISSING	code_ptr	no	yes		0	0	
+004d98c8	36	MISSING	code_ptr	no	yes		0	0	
+004da767	36	MISSING	code_ptr	no	yes		0	0	
+004da7f3	22	MISSING	code_ptr	no	yes		0	0	
+004da82b	36	MISSING	code_ptr	no	yes		0	0	
+004da871	36	MISSING	code_ptr	no	yes		0	0	
+004daa0e	36	MISSING	code_ptr	no	yes		0	0	
+004ddaac	8	MISSING	data	no	yes		0	0	
+004dfe62	22	MISSING	code_ptr	no	yes		0	0	
+004e0148	22	MISSING	code_ptr	no	yes		0	0	
+004e0513	22	MISSING	code_ptr	no	yes		0	0	
+004e0ae4	1	MISSING	data	no	yes	yes	0	0	
+004e0ae5	3	MISSING	data	no	yes	yes	0	0	
+004e0b4b	22	MISSING	code_ptr	no	yes		0	0	
+004e0d4c	22	MISSING	code_ptr	no	yes		0	0	
+004e0db9	22	MISSING	code_ptr	no	yes		0	0	
+004e0f9c	22	MISSING	code_ptr	no	yes		0	0	
+004e11c3	25	MISSING	code_ptr	no	yes		0	0	
+004e13ad	22	MISSING	code_ptr	no	yes		0	0	
+004e213b	25	MISSING	code_ptr	no	yes		0	0	
+004e2333	22	MISSING	code_ptr	no	yes		0	0	
+004e26bc	25	MISSING	code_ptr	no	yes		0	0	
+004e27ae	22	MISSING	code_ptr	no	yes		0	0	
+004e2809	22	MISSING	code_ptr	no	yes		0	0	
+004e2afa	22	MISSING	code_ptr	no	yes		0	0	
+004e2d3b	25	MISSING	code_ptr	no	yes		0	0	
+004e2d70	25	MISSING	code_ptr	no	yes		0	0	
+004e3290	22	MISSING	code_ptr	no	yes		0	0	
+004e32e3	22	MISSING	code_ptr	no	yes		0	0	
+004e3c81	22	MISSING	code_ptr	no	yes		0	0	
+004e3d15	25	MISSING	code_ptr	no	yes		0	0	
+004e3dc3	22	MISSING	code_ptr	no	yes		0	0	
+004e3dd9	22	MISSING	code_ptr	no	yes		0	0	
+004e4219	22	MISSING	code_ptr	no	yes		0	0	
+004e4477	22	MISSING	code_ptr	no	yes		0	0	
+004e45ce	36	MISSING	code_ptr	no	yes		0	0	
+004e4667	36	MISSING	code_ptr	no	yes		0	0	
+004e46a4	36	MISSING	code_ptr	no	yes		0	0	
+004e4748	39	MISSING	code_ptr	no	yes		0	0	
+004e47bf	36	MISSING	code_ptr	no	yes		0	0	
+004e4883	36	MISSING	code_ptr	no	yes		0	0	
+004e5cf2	22	MISSING	code_ptr	no	yes		0	0	
+004e60d8	22	MISSING	code_ptr	no	yes		0	0	
+004e6232	22	MISSING	code_ptr	no	yes		0	0	
+004e6cf3	36	MISSING	code_ptr	no	yes		0	0	
+004eba6e	22	MISSING	code_ptr	no	yes		0	0	
+004ebae7	25	MISSING	code_ptr	no	yes		0	0	
+004fb260	20	MISSING	code_ptr	no	yes		0	0	
+004fff1a	786	MISSING	data	no	yes		0	0	
+00500540	2412	MISSING	call	yes		yes	0	0	CWorldMap::LoadRegion
+00502e90	13622	MISSING	call	yes		yes	0	0	CWorldMap::PopulateRegionWithVillagers
+00509a20	3120	MISSING	call	yes		yes	0	0	CWorldMap::GetMapNavigationAreaUpdateInfo
+00524290	1553	MISSING	call	yes		yes	0	0	CThingManager_SaveGameState
+005272e0	26	MISSING	code_ptr	no	yes		0	0	
+00527340	26	MISSING	code_ptr	no	yes		0	0	
+00527360	26	MISSING	code_ptr	no	yes		0	0	
+00527380	26	MISSING	code_ptr	no	yes		0	0	
+0052ac70	26	MISSING	code_ptr	no	yes		0	0	
+0052ad00	69	MISSING	code_ptr	no	yes		0	0	
+0052b880	26	MISSING	code_ptr	no	yes		0	0	
+0052f1c0	15	MISSING	data	no			0	0	
+0052f1d0	12	MISSING	data	no			0	0	
+0052f1e0	14	MISSING	data	no			0	0	
+0052f1f0	7	MISSING	data	no			0	0	
+0052f200	1	MISSING	data	no			0	0	
+0052f210	21	MISSING	data	no			0	0	
+0052f230	24	MISSING	data	no			0	0	
+0052f250	24	MISSING	data	no			0	0	
+0052f270	24	MISSING	data	no			0	0	
+0052f290	24	MISSING	data	no			0	0	
+0052f2b0	23	MISSING	data	no			0	0	
+0052f2d0	40	MISSING	data	no			0	0	
+0052f300	13	MISSING	data	no			0	0	
+0052f310	7	MISSING	data	no			0	0	
+0052f320	3	MISSING	data	no			0	0	
+0052f330	13	MISSING	data	no			0	0	
+0052f340	14	MISSING	data	no			0	0	
+0052f350	72	MISSING	data	no			0	0	
+0052f3a0	15	MISSING	data	no			0	0	
+0052f3b0	11	MISSING	data	no			0	0	
+0052f3c0	25	MISSING	data	no			0	0	
+00534b4e	32	MISSING	data	no	yes		0	0	
+0053e9a0	578	MISSING	data	yes	yes		0	0	NUISystem::CScrollingViewport::NUISystem::CScrollingViewport::vfunc_1
+00545370	87	MISSING	data	no			0	0	
+005453d0	456	MISSING	data	no		yes	0	0	
+005455a0	13	MISSING	data	no		yes	0	0	
+005455b0	24	MISSING	data	no		yes	0	0	
+005455d0	8	MISSING	data	no			0	0	
+005455e0	8	MISSING	data	no			0	0	
+00548af0	84	MISSING	data	no			0	0	
+00548f40	599	MISSING	data	no			0	0	
+005498e0	136	MISSING	data	no			0	0	
+00549970	136	MISSING	data	no			0	0	
+0054b240	136	MISSING	data	no	yes		0	0	
+0054b2d0	136	MISSING	data	no	yes		0	0	
+0054e6f0	644	MISSING	data	yes	yes		0	0	NUISystem::CScrollingViewport::NUISystem::CScrollingViewport::vfunc_2
+005567b0	96	PARTIAL	call	yes		yes	84	84	NUISystem::CRedefinerList::ClearList
+00558d10	8	MISSING	data	no	yes		0	0	
+00558d20	8	MISSING	data	no	yes		0	0	
+0055a630	39	MISSING	data	no			0	0	
+0055a660	224	MISSING	data	no			0	0	
+0055a740	125	MISSING	data	no			0	0	
+0055a7c0	201	MISSING	data	no			0	0	
+0055bdf0	136	MISSING	data	no			0	0	
+0055be80	136	MISSING	data	no			0	0	
+0056e974	215	MISSING	code_ptr	no	yes		0	0	
+00589402	1582	MISSING	call	yes			0	0	CTCInventory::GetStyleCardsListUIComponent
+00590f0b	2907	MISSING	call	yes			0	0	CTCInventory::GetItemsListUIComponentPC
+0059fc17	716	MISSING	call	yes		yes	0	0	CTCInventoryTrade::AlreadyHaveSpecial
+005a94bd	1482	MISSING	data	yes		yes	0	0	CTCInventoryTrade::OpenInventory
+005ac10e	3532	MISSING	call	yes		yes	0	0	CTCInventoryTrade::ConstructActualBuyInventoryPC
+005b9641	1455	MISSING	data	yes	yes	yes	0	0	CTCInventoryClothing::DrawPreparePrimitivesForRendering
+005bc46c	9	MISSING	code_ptr	no	yes		0	0	
+005c18e3	12	MISSING	code_ptr	no	yes		0	0	
+005dedc0	2064	PARTIAL	call	yes		yes	94	94	CVectorMap::SortAndTrim
+005f59c7	2652	MISSING	call	yes		yes	0	0	CTCInventoryAbilities::ConstructPCExpressionsList
+005fa7f0	12	MISSING	code_ptr	no	yes		0	0	
+005fe840	2379	MISSING	call	yes			0	0	CTCInventoryMap::ConstructRegionExitMarkers
+00605ce0	1226	MISSING	call	yes			0	0	CTCInventoryMap::UpdateVisitedRegions
+00621f70	1098	MISSING	call	yes			0	0	CTCInventoryQuests::TakeQuest
+006224c0	1338	MISSING	data	yes			0	0	CTCInventoryQuests::OpenInventoryPC
+006291f0	24	MISSING	code_ptr	no	yes	yes	0	0	
+00629210	3	MISSING	code_ptr	no	yes	yes	0	0	
+00629220	28	MISSING	code_ptr	no	yes	yes	0	0	
+00629260	5	MISSING	code_ptr	no	yes	yes	0	0	
+00629270	8	MISSING	code_ptr	no	yes	yes	0	0	
+00629280	28	MISSING	code_ptr	no	yes	yes	0	0	
+00629510	28	MISSING	code_ptr	no	yes	yes	0	0	
+00629530	29	MISSING	code_ptr	no	yes	yes	0	0	
+00629550	24	MISSING	code_ptr	no	yes	yes	0	0	
+00629570	34	MISSING	code_ptr	no	yes	yes	0	0	
+006295a0	25	MISSING	code_ptr	no	yes	yes	0	0	
+006296b0	254	MISSING	code_ptr	no	yes	yes	0	0	
+006297b0	316	MISSING	code_ptr	no	yes	yes	0	0	
+006298f0	64	MISSING	code_ptr	no	yes	yes	0	0	
+00629930	138	MISSING	code_ptr	no	yes	yes	0	0	
+00629a50	104	MISSING	code_ptr	no	yes	yes	0	0	
+00629ac0	80	MISSING	code_ptr	no	yes	yes	0	0	
+00629d60	57	MISSING	code_ptr	no	yes	yes	0	0	
+0062a050	181	MISSING	code_ptr	no	yes	yes	0	0	
+0062a110	103	MISSING	code_ptr	no	yes	yes	0	0	
+0062a180	1492	MISSING	code_ptr	no	yes	yes	0	0	
+0062a760	134	MISSING	code_ptr	no	yes	yes	0	0	
+0062a7f0	289	MISSING	code_ptr	no	yes	yes	0	0	
+0062a920	153	MISSING	code_ptr	no	yes	yes	0	0	
+0062a9c0	165	MISSING	code_ptr	no	yes	yes	0	0	
+0062aa70	140	MISSING	code_ptr	no	yes	yes	0	0	
+0062ab00	149	MISSING	code_ptr	no	yes	yes	0	0	
+0062ae50	430	MISSING	code_ptr	no	yes	yes	0	0	
+0062b000	110	MISSING	code_ptr	no	yes	yes	0	0	
+0062b3f0	214	MISSING	code_ptr	no	yes	yes	0	0	
+0062b4d0	122	MISSING	code_ptr	no	yes	yes	0	0	
+0062b550	82	MISSING	code_ptr	no	yes	yes	0	0	
+0062b5b0	522	MISSING	code_ptr	no	yes	yes	0	0	
+0062b8e0	642	MISSING	code_ptr	no	yes	yes	0	0	
+0062bb70	519	MISSING	code_ptr	no	yes	yes	0	0	
+0062c570	205	MISSING	code_ptr	no	yes	yes	0	0	
+0062c640	80	MISSING	code_ptr	no	yes	yes	0	0	
+0062c690	80	MISSING	code_ptr	no	yes	yes	0	0	
+0062c700	80	MISSING	code_ptr	no	yes	yes	0	0	
+0062c890	80	MISSING	code_ptr	no	yes	yes	0	0	
+0062c8e0	80	MISSING	code_ptr	no	yes	yes	0	0	
+0062c930	80	MISSING	code_ptr	no	yes	yes	0	0	
+0062ca20	397	MISSING	code_ptr	no	yes	yes	0	0	
+0062cbb0	673	MISSING	code_ptr	no	yes	yes	0	0	
+0062d190	492	MISSING	code_ptr	no	yes	yes	0	0	
+0062d3d0	516	MISSING	code_ptr	no	yes	yes	0	0	
+00633410	3	MISSING	code_ptr	no	yes		0	0	
+00633590	14	MISSING	code_ptr	no	yes		0	0	
+006335a0	14	MISSING	code_ptr	no	yes		0	0	
+006335b0	20	MISSING	code_ptr	no	yes		0	0	
+006335d0	14	MISSING	code_ptr	no	yes		0	0	
+00633650	21	MISSING	code_ptr	no	yes		0	0	
+006336b0	14	MISSING	code_ptr	no	yes		0	0	
+006336c0	20	MISSING	code_ptr	no	yes		0	0	
+00633760	20	MISSING	code_ptr	no	yes		0	0	
+00633790	20	MISSING	code_ptr	no	yes		0	0	
+00633b90	14	MISSING	code_ptr	no	yes		0	0	
+00633ba0	14	MISSING	code_ptr	no	yes		0	0	
+00634410	88	MISSING	code_ptr	no	yes		0	0	
+006344c0	79	MISSING	code_ptr	no	yes		0	0	
+00634920	143	MISSING	code_ptr	no	yes		0	0	
+00634ab0	206	MISSING	code_ptr	no	yes		0	0	
+00634b80	177	MISSING	code_ptr	no	yes		0	0	
+00634c40	145	MISSING	code_ptr	no	yes		0	0	
+00634ce0	99	MISSING	code_ptr	no	yes		0	0	
+00634d50	145	MISSING	code_ptr	no	yes		0	0	
+00634df0	99	MISSING	code_ptr	no	yes		0	0	
+00634e60	143	MISSING	code_ptr	no	yes		0	0	
+00634ef0	97	MISSING	code_ptr	no	yes		0	0	
+00635000	114	MISSING	code_ptr	no	yes		0	0	
+00635120	99	MISSING	code_ptr	no	yes		0	0	
+00635230	102	MISSING	code_ptr	no	yes		0	0	
+00635340	99	MISSING	code_ptr	no	yes		0	0	
+00635450	99	MISSING	code_ptr	no	yes		0	0	
+00635560	102	MISSING	code_ptr	no	yes		0	0	
+00635fc0	221	MISSING	code_ptr	no	yes		0	0	
+006361a0	199	MISSING	code_ptr	no	yes		0	0	
+006362d0	168	MISSING	code_ptr	no	yes		0	0	
+00636380	116	MISSING	code_ptr	no	yes		0	0	
+006367c0	131	MISSING	code_ptr	no	yes		0	0	
+00636850	116	MISSING	code_ptr	no	yes		0	0	
+006368d0	217	MISSING	code_ptr	no	yes		0	0	
+00636a80	118	MISSING	code_ptr	no	yes		0	0	
+00636b70	456	MISSING	code_ptr	no	yes		0	0	
+00643430	34	MISSING	call,data	no	yes		0	0	
+0064427c	25	MISSING	data	no	yes	yes	0	0	
+00644295	25	MISSING	data	no	yes	yes	0	0	
+00645853	1174	MISSING	call	yes		yes	0	0	NPlayerGui::CStatBar::DrawStatBox
+00651273	1681	MISSING	data	yes	yes	yes	0	0	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::vfunc_0
+0065700a	12	MISSING	code_ptr	no	yes		0	0	
+0065d263	11	MISSING	code_ptr	no	yes		0	0	
+0065d290	11	MISSING	code_ptr	no	yes		0	0	
+0065d29b	11	MISSING	code_ptr	no	yes		0	0	
+0065d2df	11	MISSING	code_ptr	no	yes		0	0	
+00671600	1450	MISSING	data	yes		yes	0	0	CThingCreatureDef::Transfer
+0068dd00	1471	MISSING	data	yes		yes	0	0	CInputProcessUseEnvironment::?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+00691fd0	3	MISSING	data	no			0	0	
+006953e0	97	PARTIAL	data	yes	yes	yes	91	91	NCreatureAction::CActionEventTriggerParticle::Alloc
+006955d0	100	PARTIAL	data	yes	yes	yes	94	94	NCreatureAction::CActionEventExplosion::Alloc
+00695670	97	PARTIAL	data	yes	yes	yes	91	91	NCreatureAction::CActionEventAddObject::Alloc
+00698170	693	MISSING	data	yes		yes	0	0	CGameCameraManager::?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z
+00699670	761	MISSING	call	yes			0	0	CGameCameraManager::UpdateHeightLimits
+0069a2a0	1452	MISSING	call	yes		yes	0	0	CGameCameraManager_UpdateMode
+006a03a0	825	MISSING	data	yes		yes	0	0	CCreatureAction_UseObject::CCreatureAction_UseObject::Initialise
+006a64d0	865	MISSING	call,data	yes			0	0	CThingPhysical::DrawPreparePrimitivesForRendering
+006a9510	5	MISSING	data	no	yes		0	0	
+006aa720	1212	MISSING	call	yes		yes	0	0	CThingPlayerCreature::SetPlayerCreatureActionForMelee
+006af7d0	612	MISSING	call	yes			0	0	CTCPhysicsBase::ImpulseRespondToCollision
+006b97e0	1438	MISSING	call	yes		yes	0	0	CWorld_InitFactions
+006bb390	265	MISSING	call	yes		yes	0	0	`anonymousnamespace'::Game_IsTimeOfDayInRange
+006cddf0	1044	MISSING	data	yes		yes	0	0	CGroundNavigatorExternalInterface::?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z
+006e3890	529	MISSING	call	yes			0	0	CTCTalk::PlaySpeech
+00701010	1405	MISSING	call	yes			0	0	COpinionReactionManager::GetAttitudeOrReactionType
+0070b450	16	PARTIAL	data	yes	yes	yes	8	8	CTCAnimationComplex::GetMeshAnims
+0070e2a0	618	MISSING	call	yes			0	0	CAnimateThing::CalcCachedAnims
+00710137	13	MISSING	data	no	yes		0	0	
+00722570	32	PARTIAL	data	yes	yes	yes	25	25	CTCSmokeGenerator::Copy
+00723e50	310	MISSING	data	yes		yes	0	0	CCharacter_UpdateOrientation
+0072fb70	1269	MISSING	data	yes			0	0	CTCDummyVillager::FrameUpdate
+00730065	9	MISSING	data	no			0	0	
+00733200	3	MISSING	data	no	yes		0	0	
+00736df0	11	MISSING	code_ptr	no	yes		0	0	
+0073a130	31	MISSING	code_ptr	no	yes		0	0	
+0073a190	34	MISSING	code_ptr	no	yes		0	0	
+0073a1d0	31	MISSING	code_ptr	no	yes		0	0	
+0073a210	34	MISSING	code_ptr	no	yes		0	0	
+0073a250	34	MISSING	code_ptr	no	yes		0	0	
+0073a2e0	34	MISSING	code_ptr	no	yes		0	0	
+0073a350	31	MISSING	code_ptr	no	yes		0	0	
+0073ebe0	34	MISSING	code_ptr	no	yes		0	0	
+0073ec40	34	MISSING	code_ptr	no	yes		0	0	
+00742430	44	MISSING	code_ptr	no	yes		0	0	
+00742490	31	MISSING	code_ptr	no	yes		0	0	
+007424b0	31	MISSING	code_ptr	no	yes		0	0	
+007424d0	31	MISSING	code_ptr	no	yes		0	0	
+007424f0	31	MISSING	code_ptr	no	yes		0	0	
+00742510	31	MISSING	code_ptr	no	yes		0	0	
+00742530	31	MISSING	code_ptr	no	yes		0	0	
+00742570	31	MISSING	code_ptr	no	yes		0	0	
+007425b0	31	MISSING	code_ptr	no	yes		0	0	
+007425d0	31	MISSING	code_ptr	no	yes		0	0	
+007425f0	31	MISSING	code_ptr	no	yes		0	0	
+00742610	31	MISSING	code_ptr	no	yes		0	0	
+00742650	31	MISSING	code_ptr	no	yes		0	0	
+00742670	31	MISSING	code_ptr	no	yes		0	0	
+00742690	31	MISSING	code_ptr	no	yes		0	0	
+007426d0	31	MISSING	code_ptr	no	yes		0	0	
+007426f0	31	MISSING	code_ptr	no	yes		0	0	
+00742710	31	MISSING	code_ptr	no	yes		0	0	
+00742730	31	MISSING	code_ptr	no	yes		0	0	
+00742750	31	MISSING	code_ptr	no	yes		0	0	
+00742770	31	MISSING	code_ptr	no	yes		0	0	
+007427b0	51	MISSING	code_ptr	no	yes		0	0	
+00742820	34	MISSING	code_ptr	no	yes		0	0	
+00742850	34	MISSING	code_ptr	no	yes		0	0	
+007428b0	34	MISSING	code_ptr	no	yes		0	0	
+00742a20	31	MISSING	code_ptr	no	yes		0	0	
+00742a60	31	MISSING	code_ptr	no	yes		0	0	
+00742aa0	31	MISSING	code_ptr	no	yes		0	0	
+00742ac0	31	MISSING	code_ptr	no	yes		0	0	
+00742ae0	31	MISSING	code_ptr	no	yes		0	0	
+00742b00	31	MISSING	code_ptr	no	yes		0	0	
+00742b40	31	MISSING	code_ptr	no	yes		0	0	
+00742b60	31	MISSING	code_ptr	no	yes		0	0	
+00742b80	31	MISSING	code_ptr	no	yes		0	0	
+00742bc0	31	MISSING	code_ptr	no	yes		0	0	
+00742be0	34	MISSING	code_ptr	no	yes		0	0	
+00742c10	34	MISSING	code_ptr	no	yes		0	0	
+00742c60	31	MISSING	code_ptr	no	yes		0	0	
+00742ca0	31	MISSING	code_ptr	no	yes		0	0	
+00742cc0	31	MISSING	code_ptr	no	yes		0	0	
+00742f20	34	MISSING	code_ptr	no	yes		0	0	
+00742f50	34	MISSING	code_ptr	no	yes		0	0	
+00742f80	31	MISSING	code_ptr	no	yes		0	0	
+00743080	31	MISSING	code_ptr	no	yes		0	0	
+007430a0	33	MISSING	code_ptr	no	yes		0	0	
+007430d0	34	MISSING	code_ptr	no	yes		0	0	
+007434e0	34	MISSING	code_ptr	no	yes		0	0	
+007435b0	34	MISSING	code_ptr	no	yes		0	0	
+00743cc0	34	MISSING	code_ptr	no	yes		0	0	
+00743cf0	31	MISSING	code_ptr	no	yes		0	0	
+00743f90	34	MISSING	code_ptr	no	yes		0	0	
+00744160	51	MISSING	code_ptr	no	yes		0	0	
+00744250	31	MISSING	code_ptr	no	yes		0	0	
+00745840	1068	MISSING	data	yes	yes		0	0	CTCPerceiveThing::CTCPerceiveThing::vfunc_11
+0074a4e0	234	MISSING	call	yes		yes	0	0	CTCCreatureGenerator::DoNavCheck
+00752b00	757	MISSING	call	yes		yes	0	0	CTCLook::SetHeadLooking
+007542b0	2266	MISSING	data	yes		yes	0	0	CTCLook::CTCLook::OnAppearanceDraw
+00762620	1160	MISSING	call	yes		yes	0	0	NShape::CShape::StatOnSerialise
+00766dd0	1067	MISSING	data	yes			0	0	CTCObjectAugmentations::FrameUpdate
+00775350	1988	MISSING	call	yes		yes	0	0	CTCShop::UpdateStock
+00778b10	32	PARTIAL	data	yes	yes	yes	19	19	CTCFamilyMember::Copy
+0078fd60	9268	MISSING	data	yes		yes	0	0	CTCDivineWrath::FrameUpdate
+00795300	9268	MISSING	data	yes			0	0	CTCDivineWrath::FrameUpdate
+007a2640	1636	MISSING	data	no			0	0	
+007a4660	2284	MISSING	data	no			0	0	
+007a76f0	1239	MISSING	call	yes			0	0	CTCBattleCharge::CreateStartUpEffect
+007aa880	346	MISSING	call	yes		yes	0	0	CTCVillage_FindValidTeleportPos
+007b6b10	333	MISSING	call	yes		yes	0	0	CTCCrateStack::FillStacks
+007bb1f0	960	MISSING	data	yes			0	0	CTCTrespasser::FrameUpdate
+007c0ad0	938	MISSING	call	yes		yes	0	0	NThingShot::CreateShot
+007c5110	697	MISSING	call	yes			0	0	GetAllThingsInRoughArea<CThingCreatureBase,std::list<CIntelligentPointer<CThingCreatureBase>,std::GetAllThingsInRoughArea<CThingCreatureBase,std::list<CIntelligentPointer<CThingCreatureBase>,std::allocator<CIntelligentPointer<CThingCreatureBase>_>_>,CFilter_Bind2<CThingFilter_IsNot,CThingFilter_In2DRange>_>
+007c81f0	768	MISSING	call	yes			0	0	CTCHitOnCollision::OnCollision
+007d00f0	1016	MISSING	data	yes			0	0	CTCTavernGameShoveHaPenny::FrameUpdate
+007d2ff0	1192	MISSING	data	yes			0	0	CTCTavernGameCoinGolf::FrameUpdate
+007d3f80	1153	MISSING	data	yes			0	0	CTCTavernGameCoinGolf::OnInitialActivate
+007d75a0	465	MISSING	data	yes			0	0	CTCTavernGameCardPairs::GetRandomCard
+007db5c0	224	MISSING	call	yes		yes	0	0	CTCTavernGameCardBlackjack::Split
+007e0f20	537	MISSING	data	yes			0	0	CTCAICreatureWillPowerIndicator::FrameUpdate
+007eda90	239	MISSING	data	yes	yes		0	0	CTCCarriedActionUseFood::CTCCarriedActionUseFood::vfunc_28
+007f4e70	3	MISSING	data	no		yes	0	0	
+007f6200	1458	MISSING	call	yes			0	0	CTCTargetingAI::UpdatePBestEnemyCreatureForAttack
+007f7ef0	432	MISSING	call	yes			0	0	_Find_if<CThing**,std::_Find_if<CThing**,std::unary_negate<CIsTriggerActivated>_>
+007ff2f0	360	MISSING	data	yes		yes	0	0	CTCGraphicAppearance_InitDummyObjectsWithNames
+00802640	8	MISSING	data	no			0	0	
+00807c30	749	MISSING	call	yes		yes	0	0	std_remove_if_ByPredicate
+00807f20	480	MISSING	call	yes		yes	0	0	std_find_if_EnemyFilter
+00816410	1174	MISSING	data	yes	yes	yes	0	0	NHitLocations::CPhysicalPrimitiveCylinder::GetClosestPointToPos2D
+00825e00	263	MISSING	call	yes		yes	0	0	CAFile_ReadPrimitive
+00828710	1289	MISSING	call	yes		yes	0	0	CRegionConnectionGraph::InitialiseGraph
+0082a380	16	PARTIAL	call	yes		yes	8	8	CMiniMapDisplay::RemoveMarker
+0082afa0	1393	MISSING	call	yes			0	0	CMiniMapDisplay::InitialiseRegionExitMarkers
+00837570	697	MISSING	data	yes			0	0	CThingTrackNode::Save
+0084ba50	702	MISSING	call	yes		yes	0	0	CThingSearchTools::GetAllTCsInRoughArea<CTCPerceiveThing,CFilter_Bind2<CThingFilter_IsPerceivingThing,CThingFilter_IsNot>,CRetailVector<CTCPerceiveThing*>>
+0084e810	176	MISSING	call	yes		yes	0	0	NCameraModes::CBase::AddSubComponent
+0084fdc0	221	MISSING	data	no	yes		0	0	
+0084fea0	236	MISSING	data	no	yes		0	0	
+0084ff90	108	MISSING	data	no	yes		0	0	
+00850000	12	MISSING	code_ptr	no	yes		0	0	
+008500b0	31	MISSING	data	no	yes		0	0	
+00856310	600	MISSING	call	yes			0	0	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis
+00858e00	575	MISSING	call	yes		yes	0	0	`anonymousnamespace'::GetHelperPointNamesFromStrikeEventName
+0085cb80	3	MISSING	code_ptr	no	yes	yes	0	0	
+00871a80	547	MISSING	data	yes			0	0	CActionEventTriggerParticle::Dispatch
+008722d0	419	MISSING	call	yes		yes	0	0	ParticleMorph_UpdatePositionWithVelocity
+00873690	603	MISSING	data	yes		yes	0	0	CVertexBufferWin32_UpdateTransform
+00874770	32	PARTIAL	data	yes	yes	yes	29	29	NCameraModes::CPCMouseLook::CPCMouseLookInit::Alloc
+00875fb0	1315	MISSING	call	yes		yes	0	0	NCameraModes::DrawSquare
+00879070	1251	MISSING	call	yes		yes	0	0	NCameraModes::CProjectileWeapon::GetHeightParamForPostionWithPhi
+00879680	573	MISSING	call	yes		yes	0	0	ProjectileWeapon_CalcPhiAngle
+00879900	3415	MISSING	data	yes	yes	yes	0	0	NCameraModes::CProjectileWeapon::Update
+0087bbd0	11	MISSING	data	no	yes		0	0	
+0087bbe0	11	MISSING	data	no	yes		0	0	
+008818a0	410	MISSING	call	yes		yes	0	0	CEnvironmentSpellEffectInterface_UpdateRadialBlurParams
+0089c910	1016	MISSING	call	yes		yes	0	0	CGameScriptInterface::CanThingBe_Sensed_ByOtherThing
+0089ce70	616	MISSING	data	yes		yes	0	0	CGameScriptInterface::?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z
+008af990	688	MISSING	call	yes			0	0	CombatDialogueManager::GetBestSpeechForCreature
+008b00ae	7	MISSING	data	no	yes		0	0	
+008c2d70	11	MISSING	code_ptr	no	yes		0	0	
+008c57e0	11	MISSING	code_ptr	no	yes		0	0	
+008c57f0	11	MISSING	code_ptr	no	yes		0	0	
+008e28f0	375	MISSING	data	yes	yes		0	0	NCreatureMode::CModeThunderLightningStorm::NCreatureMode::CModeThunderLightningStorm::vfunc_3
+008e5880	1210	MISSING	call	yes			0	0	CTCPhysicsStandard::PerformStepBasedMovement
+008e8e50	405	MISSING	call	yes		yes	0	0	GetStrafeAnimationName
+008e9b70	1705	MISSING	data	yes	yes	yes	0	0	NCreatureMode::CModeStrafe::AnimUpdate
+008f12d0	1095	MISSING	call,data	yes			0	0	CTCTavernGameCardBase::ProcessInput
+008f18c0	770	MISSING	data	yes			0	0	CTCTavernGameCardBase::UpdateHighlightedCard
+008f5d00	59	MISSING	code_ptr	no	yes		0	0	
+008f5d40	180	MISSING	code_ptr	no	yes		0	0	
+008f5e00	164	MISSING	code_ptr	no	yes		0	0	
+008fdbb5	22	MISSING	code_ptr	no	yes	yes	0	0	
+008fdbde	22	MISSING	code_ptr	no	yes	yes	0	0	
+008fdc07	22	MISSING	code_ptr	no	yes	yes	0	0	
+008fdd23	22	MISSING	code_ptr	no	yes	yes	0	0	
+008fe762	22	MISSING	code_ptr	no	yes	yes	0	0	
+008febe1	36	MISSING	code_ptr	no	yes	yes	0	0	
+008fed9b	36	MISSING	code_ptr	no	yes	yes	0	0	
+008fee09	36	MISSING	code_ptr	no	yes	yes	0	0	
+008fee49	36	MISSING	code_ptr	no	yes	yes	0	0	
+008fef4b	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff178	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff1b8	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff31a	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff3d8	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff462	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff620	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff660	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff6a0	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff6e0	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff760	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff7a0	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff80e	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff84e	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff88e	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff8ce	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ff90e	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ffb64	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ffc38	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ffe18	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ffe58	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ffe98	36	MISSING	code_ptr	no	yes	yes	0	0	
+008ffef4	36	MISSING	code_ptr	no	yes	yes	0	0	
+008fff34	36	MISSING	code_ptr	no	yes	yes	0	0	
+0090007c	36	MISSING	code_ptr	no	yes	yes	0	0	
+00900269	22	MISSING	code_ptr	no	yes	yes	0	0	
+009002ef	36	MISSING	code_ptr	no	yes	yes	0	0	
+009003d2	36	MISSING	code_ptr	no	yes	yes	0	0	
+00900460	36	MISSING	code_ptr	no	yes	yes	0	0	
+009004a0	36	MISSING	code_ptr	no	yes	yes	0	0	
+00900607	36	MISSING	code_ptr	no	yes	yes	0	0	
+00900b01	36	MISSING	code_ptr	no	yes	yes	0	0	
+00900baf	36	MISSING	code_ptr	no	yes	yes	0	0	
+00900cb1	36	MISSING	code_ptr	no	yes	yes	0	0	
+00900d9e	36	MISSING	code_ptr	no	yes	yes	0	0	
+00900dde	36	MISSING	code_ptr	no	yes	yes	0	0	
+00900e6c	36	MISSING	code_ptr	no	yes	yes	0	0	
+00900eac	36	MISSING	code_ptr	no	yes	yes	0	0	
+00900ffa	36	MISSING	code_ptr	no	yes	yes	0	0	
+0090103a	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901139	25	MISSING	code_ptr	no	yes	yes	0	0	
+009011e6	36	MISSING	code_ptr	no	yes	yes	0	0	
+009014da	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901564	22	MISSING	code_ptr	no	yes	yes	0	0	
+00901603	22	MISSING	code_ptr	no	yes	yes	0	0	
+0090192a	36	MISSING	code_ptr	no	yes	yes	0	0	
+0090196a	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901a49	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901ad3	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901b13	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901b53	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901b93	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901bd3	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901c13	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901c53	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901c93	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901cd3	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901d13	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901d53	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901d93	22	MISSING	code_ptr	no	yes	yes	0	0	
+00901dc5	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901e05	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901e45	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901ed3	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901ef7	22	MISSING	code_ptr	no	yes	yes	0	0	
+00901f0d	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901f31	22	MISSING	code_ptr	no	yes	yes	0	0	
+00901f47	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901f6b	22	MISSING	code_ptr	no	yes	yes	0	0	
+00901f81	22	MISSING	code_ptr	no	yes	yes	0	0	
+00901f97	22	MISSING	code_ptr	no	yes	yes	0	0	
+00901fad	36	MISSING	code_ptr	no	yes	yes	0	0	
+00901fd1	22	MISSING	code_ptr	no	yes	yes	0	0	
+00901fe7	22	MISSING	code_ptr	no	yes	yes	0	0	
+00901ffd	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902021	36	MISSING	code_ptr	no	yes	yes	0	0	
+0090209e	22	MISSING	code_ptr	no	yes	yes	0	0	
+009020b4	22	MISSING	code_ptr	no	yes	yes	0	0	
+009020ca	22	MISSING	code_ptr	no	yes	yes	0	0	
+009020e0	22	MISSING	code_ptr	no	yes	yes	0	0	
+009020f6	22	MISSING	code_ptr	no	yes	yes	0	0	
+0090210c	22	MISSING	code_ptr	no	yes	yes	0	0	
+0090215c	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902180	36	MISSING	code_ptr	no	yes	yes	0	0	
+009021a4	36	MISSING	code_ptr	no	yes	yes	0	0	
+009021f9	36	MISSING	code_ptr	no	yes	yes	0	0	
+0090221d	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902294	22	MISSING	code_ptr	no	yes	yes	0	0	
+009022aa	22	MISSING	code_ptr	no	yes	yes	0	0	
+009022c0	22	MISSING	code_ptr	no	yes	yes	0	0	
+009022d6	22	MISSING	code_ptr	no	yes	yes	0	0	
+009022ec	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902302	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902318	36	MISSING	code_ptr	no	yes	yes	0	0	
+0090236e	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902392	36	MISSING	code_ptr	no	yes	yes	0	0	
+009023b6	22	MISSING	code_ptr	no	yes	yes	0	0	
+009023cc	22	MISSING	code_ptr	no	yes	yes	0	0	
+009023e2	22	MISSING	code_ptr	no	yes	yes	0	0	
+009023f8	22	MISSING	code_ptr	no	yes	yes	0	0	
+0090240e	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902424	22	MISSING	code_ptr	no	yes	yes	0	0	
+0090243a	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902450	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902466	36	MISSING	code_ptr	no	yes	yes	0	0	
+0090248a	36	MISSING	code_ptr	no	yes	yes	0	0	
+009024ae	22	MISSING	code_ptr	no	yes	yes	0	0	
+009024c4	22	MISSING	code_ptr	no	yes	yes	0	0	
+009024da	22	MISSING	code_ptr	no	yes	yes	0	0	
+009024f0	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902506	22	MISSING	code_ptr	no	yes	yes	0	0	
+0090251c	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902532	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902556	22	MISSING	code_ptr	no	yes	yes	0	0	
+0090256c	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902582	25	MISSING	code_ptr	no	yes	yes	0	0	
+0090259b	22	MISSING	code_ptr	no	yes	yes	0	0	
+009025b1	22	MISSING	code_ptr	no	yes	yes	0	0	
+009025c7	39	MISSING	code_ptr	no	yes	yes	0	0	
+00902620	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902644	22	MISSING	code_ptr	no	yes	yes	0	0	
+0090265a	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902670	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902686	22	MISSING	code_ptr	no	yes	yes	0	0	
+0090269c	25	MISSING	code_ptr	no	yes	yes	0	0	
+009026e7	36	MISSING	code_ptr	no	yes	yes	0	0	
+0090270b	36	MISSING	code_ptr	no	yes	yes	0	0	
+0090272f	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902753	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902777	36	MISSING	code_ptr	no	yes	yes	0	0	
+0090279b	36	MISSING	code_ptr	no	yes	yes	0	0	
+009027bf	36	MISSING	code_ptr	no	yes	yes	0	0	
+009027e3	22	MISSING	code_ptr	no	yes	yes	0	0	
+009027f9	22	MISSING	code_ptr	no	yes	yes	0	0	
+0090280f	22	MISSING	code_ptr	no	yes	yes	0	0	
+009028a1	22	MISSING	code_ptr	no	yes	yes	0	0	
+009028b7	22	MISSING	code_ptr	no	yes	yes	0	0	
+009028cd	22	MISSING	code_ptr	no	yes	yes	0	0	
+009028e3	36	MISSING	code_ptr	no	yes	yes	0	0	
+0090295a	36	MISSING	code_ptr	no	yes	yes	0	0	
+0090297e	36	MISSING	code_ptr	no	yes	yes	0	0	
+009029a2	36	MISSING	code_ptr	no	yes	yes	0	0	
+009029c6	36	MISSING	code_ptr	no	yes	yes	0	0	
+009029ea	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902a0e	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902a32	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902a48	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902a5e	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902a74	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902a8a	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902aa0	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902ab6	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902acc	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902af0	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902b06	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902b1c	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902b32	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902b48	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902b5e	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902ba2	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902bb8	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902bce	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902be4	25	MISSING	code_ptr	no	yes	yes	0	0	
+00902bfd	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902c13	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902c29	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902c3f	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902c83	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902cb8	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902ced	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902d5b	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902d71	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902d95	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902db9	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902ddd	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902e01	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902e25	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902e3b	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902e5f	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902e75	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902e99	36	MISSING	code_ptr	no	yes	yes	0	0	
+00902ebd	22	MISSING	code_ptr	no	yes	yes	0	0	
+00902f17	22	MISSING	code_ptr	no	yes	yes	0	0	
+00903280	22	MISSING	code_ptr	no	yes	yes	0	0	
+009032bc	36	MISSING	code_ptr	no	yes	yes	0	0	
+009032fc	22	MISSING	code_ptr	no	yes	yes	0	0	
+00903351	22	MISSING	code_ptr	no	yes	yes	0	0	
+009033a4	36	MISSING	code_ptr	no	yes	yes	0	0	
+009033e4	36	MISSING	code_ptr	no	yes	yes	0	0	
+00903424	22	MISSING	code_ptr	no	yes	yes	0	0	
+00903479	22	MISSING	code_ptr	no	yes	yes	0	0	
+009034b5	36	MISSING	code_ptr	no	yes	yes	0	0	
+009034d9	22	MISSING	code_ptr	no	yes	yes	0	0	
+0090ebe0	208	MISSING	call	yes		yes	0	0	FindMessage
+00914d80	338	MISSING	data	yes		yes	0	0	CAIStateGroup_KidWanderNearKids::?Update@CAIStateGroup_KidWanderNearKids@@UAEXXZ
+0091b570	498	MISSING	data	yes		yes	0	0	CAIStateGroup_SeekPerceivedThing::CAIStateGroup_SeekPerceivedThing::Update
+0091e270	513	MISSING	call	yes			0	0	CAIStateGroup_HoverAttack::IsEnemyRunningAway
+00920200	640	MISSING	call	yes			0	0	GetAllThingsInRoughArea<CThingGameObject_const_,std::vector<CIntelligentPointer<CThing_const_>,std::GetAllThingsInRoughArea<CThingGameObject_const_,std::vector<CIntelligentPointer<CThing_const_>,std::allocator<CIntelligentPointer<CThing_const_>_>_>,CThingFilter_None>
+009216e0	394	MISSING	data	yes		yes	0	0	CAIStateGroup_MinionFollowThing::CAIStateGroup_MinionFollowThing::IsRunnable
+0092cb30	610	MISSING	call	yes			0	0	CAIStateGroup_GoToBed::IsHeroTrespassingPerceived
+0092f310	1945	MISSING	call	yes		yes	0	0	CAIStateGroup_MinionReactToPlayerInteraction::GetGossipPhrase
+00935580	617	MISSING	data	yes		yes	0	0	CAIStateGroup_MinionFaceHero::?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ
+00939670	358	MISSING	data	yes		yes	0	0	CAIStateGroup_SitRoundCampfire::?IsRunnable@CAIStateGroup_SitRoundCampfire@@UAE_NXZ
+009397e0	571	MISSING	data	yes		yes	0	0	CAIStateGroup_SitRoundCampfire::CAIStateGroup_SitRoundCampfire::OnReplace
+0093aa40	298	MISSING	data	yes		yes	0	0	CAIStateGroup_BanditSitRoundCampfire::CAIStateGroup_BanditSitRoundCampfire::InitCreaturePosition
+0093fcd0	1053	MISSING	data	yes		yes	0	0	CAIStateGroup_VillageTaskSecuritySweep::CAIStateGroup_VillageTaskSecuritySweep::Update
+00941900	529	MISSING	data	yes		yes	0	0	CAIStateGroup_KidPlayHopscotch::?IsRunnable@CAIStateGroup_KidPlayHopscotch@@MAE_NXZ
+009478a0	399	MISSING	data	yes		yes	0	0	CAIStateGroup_StayNearFoodHall::?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ
+0094ab00	2067	MISSING	data	yes		yes	0	0	CAIStateGroup_GoToPub::Update
+009552c0	861	MISSING	data	yes		yes	0	0	CAIStateGroup_MazeShieldedChase::CAIStateGroup_MazeShieldedChase::Update
+00957c30	384	MISSING	data	yes		yes	0	0	CAIStateGroup_MinionBehaviourCrowdBase::?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ
+00961ca0	355	MISSING	data	yes		yes	0	0	CAIStateGroup_IceTrollIcicleAttack::?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ
+009673b0	657	MISSING	data	yes		yes	0	0	CAIStateGroup_TavernServer::?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ
+00968650	346	MISSING	call	yes			0	0	CAIStateGroup_TavernKeeper::GetBar
+0096a8b0	542	MISSING	data	yes		yes	0	0	CAIStateGroup_WhisperPotionCombat::?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+0096ac20	557	MISSING	call	yes			0	0	CAIStateGroup_WhisperRetreat::JumpToSafety
+00970df0	307	MISSING	data	yes		yes	0	0	CAIStateGroup_CreatureUseCoverBase::?GetCoverThingList@CAIStateGroup_CreatureUseCoverBase@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+0097c730	6	MISSING	data	no			0	0	
+0097c740	31	MISSING	data	no			0	0	
+00982dd0	18	MISSING	code_ptr	no	yes	yes	0	0	
+00982df0	3	MISSING	code_ptr	no	yes	yes	0	0	
+00982e10	71	MISSING	code_ptr	no	yes	yes	0	0	
+00982e60	71	MISSING	code_ptr	no	yes	yes	0	0	
+00982fd0	8	MISSING	code_ptr	no	yes	yes	0	0	
+00982fe0	8	MISSING	code_ptr	no	yes	yes	0	0	
+00982ff0	8	MISSING	code_ptr	no	yes	yes	0	0	
+00983000	8	MISSING	code_ptr	no	yes	yes	0	0	
+00983010	8	MISSING	code_ptr	no	yes	yes	0	0	
+00983020	8	MISSING	code_ptr	no	yes	yes	0	0	
+00983030	8	MISSING	code_ptr	no	yes	yes	0	0	
+00983040	8	MISSING	code_ptr	no	yes	yes	0	0	
+00983050	8	MISSING	code_ptr	no	yes	yes	0	0	
+00983060	8	MISSING	code_ptr	no	yes	yes	0	0	
+00983070	8	MISSING	code_ptr	no	yes	yes	0	0	
+00983080	8	MISSING	code_ptr	no	yes	yes	0	0	
+00983090	8	MISSING	code_ptr	no	yes	yes	0	0	
+009830a0	8	MISSING	code_ptr	no	yes	yes	0	0	
+009830b0	8	MISSING	code_ptr	no	yes	yes	0	0	
+00983110	218	MISSING	code_ptr	no	yes	yes	0	0	
+009831f0	95	MISSING	code_ptr	no	yes	yes	0	0	
+00983250	218	MISSING	code_ptr	no	yes	yes	0	0	
+00983330	95	MISSING	code_ptr	no	yes	yes	0	0	
+00983390	218	MISSING	code_ptr	no	yes	yes	0	0	
+00983470	218	MISSING	code_ptr	no	yes	yes	0	0	
+00983550	218	MISSING	code_ptr	no	yes	yes	0	0	
+00983630	218	MISSING	code_ptr	no	yes	yes	0	0	
+00983710	95	MISSING	code_ptr	no	yes	yes	0	0	
+00983770	461	MISSING	code_ptr	no	yes	yes	0	0	
+00983940	218	MISSING	code_ptr	no	yes	yes	0	0	
+00983a20	218	MISSING	code_ptr	no	yes	yes	0	0	
+00983b00	218	MISSING	code_ptr	no	yes	yes	0	0	
+00983be0	332	MISSING	code_ptr	no	yes	yes	0	0	
+00983d30	301	MISSING	code_ptr	no	yes	yes	0	0	
+00983e60	95	MISSING	code_ptr	no	yes	yes	0	0	
+00983ec0	95	MISSING	code_ptr	no	yes	yes	0	0	
+00983f20	395	MISSING	code_ptr	no	yes	yes	0	0	
+009840b0	218	MISSING	code_ptr	no	yes	yes	0	0	
+00984190	218	MISSING	code_ptr	no	yes	yes	0	0	
+00984270	218	MISSING	code_ptr	no	yes	yes	0	0	
+00984350	218	MISSING	code_ptr	no	yes	yes	0	0	
+00984430	95	MISSING	code_ptr	no	yes	yes	0	0	
+00984490	218	MISSING	code_ptr	no	yes	yes	0	0	
+00984570	95	MISSING	code_ptr	no	yes	yes	0	0	
+009845d0	236	MISSING	code_ptr	no	yes	yes	0	0	
+009846c0	218	MISSING	code_ptr	no	yes	yes	0	0	
+009847a0	95	MISSING	code_ptr	no	yes	yes	0	0	
+00984800	218	MISSING	code_ptr	no	yes	yes	0	0	
+009848e0	95	MISSING	code_ptr	no	yes	yes	0	0	
+00984940	218	MISSING	code_ptr	no	yes	yes	0	0	
+00984b00	55	MISSING	code_ptr	no	yes	yes	0	0	
+00984be0	133	MISSING	code_ptr	no	yes	yes	0	0	
+00984c70	133	MISSING	code_ptr	no	yes	yes	0	0	
+00984d00	133	MISSING	code_ptr	no	yes	yes	0	0	
+009856c0	262	MISSING	code_ptr	no	yes	yes	0	0	
+00985890	262	MISSING	code_ptr	no	yes	yes	0	0	
+00985a60	752	MISSING	code_ptr	no	yes	yes	0	0	
+00985d50	309	MISSING	orphan	no	yes	yes	0	0	
+00985e90	85	MISSING	code_ptr	no	yes	yes	0	0	
+00985ef0	76	MISSING	code_ptr	no	yes	yes	0	0	
+00986010	8	MISSING	code_ptr	no	yes	yes	0	0	
+00986020	8	MISSING	code_ptr	no	yes	yes	0	0	
+00986030	8	MISSING	code_ptr	no	yes	yes	0	0	
+00986040	8	MISSING	code_ptr	no	yes	yes	0	0	
+00986050	8	MISSING	code_ptr	no	yes	yes	0	0	
+00986060	89	MISSING	code_ptr	no	yes	yes	0	0	
+009860c0	117	MISSING	code_ptr	no	yes	yes	0	0	
+00986140	78	MISSING	code_ptr	no	yes	yes	0	0	
+00986190	117	MISSING	code_ptr	no	yes	yes	0	0	
+009866c0	364	MISSING	code_ptr	no	yes	yes	0	0	
+00986830	733	MISSING	code_ptr	no	yes	yes	0	0	
+00988a50	978	PARTIAL	call	yes			975	975	CShaderRenderManager::UpdateCombinedProjectionTransform
+009919c0	579	MISSING	call	yes		yes	0	0	RegisterSoundBanks
+00996bc0	32	PARTIAL	call	yes			8	8	CMemoryDataOutputStream::ReserveSize
+0099a410	29	COMPLETE_NONGENUINE	call,tailcall	yes		yes	0	29	CInitBaseClass::~CInitBaseClass
+0099c1e0	609	MISSING	call	yes		yes	0	0	CWideString::Replace
+0099d5b0	176	MISSING	code_ptr	no	yes		0	0	
+0099e690	180	MISSING	call	yes		yes	0	0	GFCharStringToFloat
+0099f600	130	MISSING	call	yes		yes	0	0	operator+
+0099f7a0	130	MISSING	call	yes		yes	0	0	CWideString_AppendChar
+0099ff80	38	MISSING	data	no	yes		0	0	
+009a01c0	316	MISSING	call	yes		yes	0	0	CBasicString<char>::ExtendData
+009a2000	982	MISSING	data	yes		yes	0	0	CStreamingFontBank::?Preload@CStreamingFontBank@@UBE_NABVCWideString@@_N@Z
+009a23e0	495	MISSING	call	yes		yes	0	0	?A0x::GFUpdateFontTextureCache
+009a5260	3	MISSING	code_ptr	no			0	0	
+009a5b60	1382	MISSING	code_ptr	no	yes		0	0	
+009a90b0	11	MISSING	code_ptr	no	yes		0	0	
+009bbcc0	1106	MISSING	call	yes			0	0	CPersistContext::TransferSubComponentLoadText
+009c5170	410	MISSING	call	yes		yes	0	0	CPatchTesselationEdgeStrip_DestructorHelper
+009c8c00	469	MISSING	data	yes	yes		0	0	NGameText::CDataBank::NGameText::CDataBank::vfunc_12
+009d8690	23	MISSING	code_ptr	no	yes		0	0	
+009eaa50	39	MISSING	code_ptr	no	yes		0	0	
+009eaa80	39	MISSING	code_ptr	no	yes		0	0	
+009eaab0	39	MISSING	code_ptr	no	yes		0	0	
+009eab10	39	MISSING	code_ptr	no	yes		0	0	
+009ecce0	88	MISSING	code_ptr	no	yes		0	0	
+009ecd40	63	MISSING	code_ptr	no	yes		0	0	
+009f73c0	732	MISSING	call	yes			0	0	CVsyncCallbackTimer::OnPostSwapScreens
+00a04200	382	MISSING	call	yes		yes	0	0	Math_NormalizeVector2D
+00a10390	458	MISSING	call	yes		yes	0	0	WordWrap_FindNextLineW
+00a12d20	438	MISSING	call	yes		yes	0	0	CPhysicsMeshObject::GetNavigationLineList
+00a15890	1973	MISSING	call	yes		yes	0	0	CNavigatorManager::OutputWorld
+00a18fc0	1125	MISSING	data	yes		yes	0	0	CNavigatorFlyer::?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N22222M@Z
+00a1ba10	642	MISSING	data	yes		yes	0	0	CNavigatorAStar::?GetRandomNavigablePos@CNavigatorAStar@@UBE?AVC3DVector@@ABV2@MABVC2DVector@@M@Z
+00a3016f	25	MISSING	data	no	yes		0	0	
+00a357b0	318	MISSING	call	yes			0	0	C3DMeshObject::SetPositionMatrix
+00a36a80	747	MISSING	call	yes			0	0	C3DMeshObject::GetDummyObjectPositionAnimated
+00a3a2f0	11	MISSING	code_ptr	no	yes		0	0	
+00a3a410	920	MISSING	call	yes		yes	0	0	CWADBank::AddFile
+00a3bd10	16	MISSING	data	no	yes		0	0	
+00a3bd40	10	MISSING	data	no	yes		0	0	
+00a3bd50	10	MISSING	data	no	yes		0	0	
+00a3bd60	13	MISSING	data	no	yes		0	0	
+00a3bd70	13	MISSING	data	no	yes		0	0	
+00a3bd80	13	MISSING	data	no	yes		0	0	
+00a3bd90	13	MISSING	data	no	yes		0	0	
+00a3bda0	13	MISSING	data	no	yes		0	0	
+00a3bdb0	13	MISSING	data	no	yes		0	0	
+00a3c3b0	777	MISSING	call	yes			0	0	C3DAnimationBlendState::SetInterpolate
+00a3e3a0	4	MISSING	data	no	yes	yes	0	0	
+00a3e3b0	4	MISSING	data	no	yes	yes	0	0	
+00a3e540	24	MISSING	data	no	yes	yes	0	0	
+00a3e560	24	MISSING	data	no	yes	yes	0	0	
+00a3e580	24	MISSING	data	no	yes	yes	0	0	
+00a3e5a0	24	MISSING	data	no	yes	yes	0	0	
+00a3e5c0	24	MISSING	data	no	yes	yes	0	0	
+00a3e5e0	24	MISSING	data	no	yes	yes	0	0	
+00a3e600	24	MISSING	data	no	yes	yes	0	0	
+00a3e620	24	MISSING	data	no	yes	yes	0	0	
+00a3e640	24	MISSING	data	no	yes	yes	0	0	
+00a3e660	24	MISSING	data	no	yes	yes	0	0	
+00a3e680	24	MISSING	data	no	yes	yes	0	0	
+00a3e6a0	191	MISSING	data	no	yes	yes	0	0	
+00a3e760	27	MISSING	data	no	yes	yes	0	0	
+00a3e780	27	MISSING	data	no	yes	yes	0	0	
+00a3e7a0	27	MISSING	data	no	yes	yes	0	0	
+00a3e7c0	27	MISSING	data	no	yes	yes	0	0	
+00a3e7e0	24	MISSING	data	no	yes	yes	0	0	
+00a3e850	201	MISSING	data	no	yes	yes	0	0	
+00a3e920	91	MISSING	data	no	yes	yes	0	0	
+00a3e980	68	MISSING	data	no	yes	yes	0	0	
+00a3e9d0	72	MISSING	data	no	yes	yes	0	0	
+00a3ea20	90	MISSING	data	no	yes	yes	0	0	
+00a3ea80	90	MISSING	data	no	yes	yes	0	0	
+00a3eae0	50	MISSING	data	no	yes	yes	0	0	
+00a42810	29	MISSING	data	no	yes		0	0	
+00a43cd0	288	MISSING	call	yes		yes	0	0	Vector_InsertRange_CDataBankTextEntry
+00a44420	424	MISSING	call	yes			0	0	GFIsPointInTriangle
+00a57030	265	MISSING	call	yes		yes	0	0	C2DLineF::Intersects2D
+00a57140	90	MISSING	call	yes			0	0	C2DLineF::GetPointOnInfiniteLine
+00a571a0	654	MISSING	call	yes		yes	0	0	C2DLineF::GetPointOnLine
+00a5a9d0	203	MISSING	call	yes		yes	0	0	std::transform<const C3DVector*, std::back_insert_iterator<std::vector<C2DVector> >, (anonymous namespace)::CTransformWorldCoordsToPlaneCoords>
+00a5fb70	12	MISSING	code_ptr	no	yes		0	0	
+00a60410	245	MISSING	call	yes			0	0	GFRemoveComments
+00a64ef0	305	MISSING	call	yes		yes	0	0	CMemoryAllocatorVariableSize::RemoveFromTree
+00a74180	472	MISSING	call	yes		yes	0	0	NavMesh_ProcessLine_Indices
+00a77780	298	MISSING	call	yes		yes	0	0	NavigationGraph_BreadthFirstSearch
+00a868c0	585	MISSING	call	yes		yes	0	0	CIPhysicsFacesSegmentBase::Calculate
+00a902b5	411	MISSING	data	no			0	0	
+00a996d0	736	PARTIAL	call	yes		yes	721	721	C3DAnimFileLoader::~C3DAnimFileLoader
+00a9a900	1024	PARTIAL	call	yes			1021	1021	C3DMeshFileLoader::~C3DMeshFileLoader
+00aab9d0	4	MISSING	data	no	yes	yes	0	0	
+00aab9e0	4	MISSING	data	no	yes	yes	0	0	
+00aab9f0	4	MISSING	data	no	yes	yes	0	0	
+00aac6c0	11	MISSING	code_ptr	no	yes		0	0	
+00ab1cc0	612	MISSING	call	yes		yes	0	0	BuildEntityScriptBindings_FromVertexIndices
+00ab6b10	506	MISSING	code_ptr	no	yes		0	0	
+00abceb0	16	PARTIAL	call	yes		yes	8	8	C3DMeshFileVerticesChunk::AddVertex
+00ade080	2735	MISSING	call	yes		yes	0	0	C3DBoundingBox::InitialiseFromOBB
+00ae1a90	292	MISSING	call	yes			0	0	CParticleProgram::ExecuteProgram
+00af7d10	112	PARTIAL	call,code_ptr	yes		yes	24	24	NParticleEngine::CPSCRenderSprite::Alloc
+00af7d80	112	PARTIAL	call,code_ptr	yes		yes	24	24	NParticleEngine::CPSCRenderMesh::Alloc
+00af7df0	112	PARTIAL	call,code_ptr	yes		yes	27	27	NParticleEngine::CPSCSingleSprite::Alloc
+00af7e60	112	PARTIAL	call,code_ptr	yes		yes	27	27	NParticleEngine::CPSCUpdateNormal::Alloc
+00af7ed0	112	PARTIAL	call,code_ptr	yes		yes	24	24	NParticleEngine::CPSCEmitterGeneric::Alloc
+00af7f40	112	PARTIAL	call,code_ptr	yes		yes	27	27	NParticleEngine::CPSCOrbit::Alloc
+00afae50	2405	MISSING	data	yes	yes	yes	0	0	NParticleEngine::CPSCRenderSprite::AddToBoundingSphere
+00b11bd0	159	MISSING	data	no			0	0	
+00b11c70	1603	MISSING	data	no			0	0	
+00b122c0	3114	MISSING	data	no		yes	0	0	
+00b1bc80	280	MISSING	data	yes	yes	yes	0	0	NParticleEngine::CPSCDecalRenderer::GetComponentCost
+00b20090	241	MISSING	data	no	yes		0	0	
+00b22f30	340	MISSING	call	yes		yes	0	0	NParticleEngine::GFInterpolateArray
+00b239c0	80	PARTIAL	data	yes		yes	27	27	CEngine::UpdateTextureMorphCache
+00b23be0	16	PARTIAL	data	yes		yes	11	11	CEngine::SetPrimitiveAnimation
+00b23bf0	16	PARTIAL	data	yes		yes	11	11	CEngine::SetPrimitivePosition
+00b23c20	16	PARTIAL	data	yes		yes	11	11	CEngine::AddChildPrimitive
+00b23c30	16	PARTIAL	data	yes		yes	11	11	CEngine::SetChildPrimitive
+00b23c40	16	PARTIAL	data	yes		yes	11	11	CEngine::GetChildPrimitiveHandle
+00b23c50	16	PARTIAL	data	yes		yes	11	11	CEngine::SetChildPrimitive
+00b23c60	16	PARTIAL	data	yes		yes	11	11	CEngine::ClearChildPrimitive
+00b23c70	16	PARTIAL	data	yes		yes	11	11	CEngine::ClearAllChildPrimitives
+00b23c80	16	PARTIAL	data	yes		yes	11	11	CEngine::SetAttachedPrimitive
+00b23c90	16	PARTIAL	data	yes		yes	11	11	CEngine::CollectPrimitiveStatsForArea
+00b23ca0	16	PARTIAL	data	yes		yes	11	11	CEngine::ProcessPrimitiveStats
+00b23ce0	16	PARTIAL	data	yes		yes	11	11	CEngine::AddCustomMorphTexture
+00b23dc0	16	PARTIAL	data	yes		yes	11	11	CEngine::SetStaticMapFileForUse
+00b23e00	16	PARTIAL	data	yes		yes	11	11	CEngine::SetWorld
+00b23e30	16	PARTIAL	data	yes		yes	11	11	CEngine::SetMapAsLoaded
+00b23e40	16	PARTIAL	data	yes		yes	11	11	CEngine::SetMapVisibility
+00b23e50	16	PARTIAL	data	yes		yes	11	11	CEngine::SetMapVisibilityAllMaps
+00b23e60	16	PARTIAL	data	yes		yes	11	11	CEngine::SetMapAsUnloaded
+00b23f40	16	PARTIAL	data	yes		yes	11	11	CEngine::AllocateTextureFromEngineResourcePools
+00b23f50	16	PARTIAL	data	yes		yes	11	11	CEngine::FreeTextureFromEngineResourcePools
+00b2de90	11	MISSING	code_ptr	no	yes		0	0	
+00b2f760	95	MISSING	call	yes		yes	0	0	CEnginePrimitiveOcclusionManager::CEnginePrimitiveOcclusionManager
+00b30610	710	MISSING	call	yes			0	0	CEngineCamera::ClipBox
+00b3e1a0	11	MISSING	code_ptr	no	yes		0	0	
+00b687d0	1483	PARTIAL	call	yes			1476	1476	CEngineLandscapeRenderer::BuildThemes
+00ba7990	11	MISSING	code_ptr	no	yes		0	0	
+00baa870	4600	MISSING	call	yes			0	0	CEnginePrimitiveManagerRepeatedZSprites::RenderFromSortList
+00bc7660	692	MISSING	data	yes		yes	0	0	CEnginePrimitiveManagerText::CEnginePrimitiveManagerText::Render2DPrimitive
+00bcee20	351	MISSING	data	yes		yes	0	0	CEngineInternalPrimitiveAnimatedMesh::?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z
+00bd2360	1159	MISSING	data	yes		yes	0	0	CEnginePrimitiveManagerAnimatedMeshesBase::CEnginePrimitiveManagerAnimatedMeshesBase::PreloadPrimitive
+00bd3070	11288	MISSING	call	yes			0	0	CEnginePrimitiveManagerAnimatedMeshesBase::RenderMeshPrimitive
+00bdc510	1134	PARTIAL	call	yes			1131	1131	CEngineLandscapeMap::UpdateForeground
+00be37e0	287	MISSING	call	yes			0	0	CLandscapeTesselatorBase::TesselateEdgeGeneric
+00bebca0	484	MISSING	call	yes		yes	0	0	CEnginePrimitiveManagerMeshBase::PreloadReflectionTexture
+00bf32b0	196	MISSING	call	yes			0	0	CEngineDynamic3DResourceManager<CEngineDynamic3DResource<CVertexBufferWin32::ReleaseResources
+00bf4570	4880	PARTIAL	call	yes			4431	4431	CEngineLandscapePatch::RenderForeground
+00bff000	2	MISSING	data	no			0	0	
+00c088c0	12	MISSING	data	no	yes		0	0	
+00c089e0	1	MISSING	code_ptr	no	yes		0	0	
+00c0b570	435	MISSING	call	yes		yes	0	0	CAngleInterpolator::SetTarget
+00c0b7b0	167	MISSING	call	yes		yes	0	0	AnimationCurve_UpdateWithDelta
+00c0f450	8	MISSING	data	no	yes		0	0	
+00c0f460	8	MISSING	data	no	yes		0	0	
+00c0f470	8	MISSING	data	no	yes		0	0	
+00c0f480	8	MISSING	data	no	yes		0	0	
+00c12040	256	PARTIAL	call	yes			230	230	CV_BordelloScript::HeroWorksInBrothel
+00c16580	29	COMPLETE_NONGENUINE	call	yes		yes	0	29	CVtable_012b2ab0::CVtable_012b2ab0
+00c20580	330	MISSING	call	yes		yes	0	0	CSoundPlayParameterOverride::ApplyTo
+00c20720	43	MISSING	call	yes		yes	0	0	CSoundEvent::CheckState
+00c20fd0	5	MISSING	data	no			0	0	
+00c20fe0	5	MISSING	data	no			0	0	
+00c20ff0	13	MISSING	data	no			0	0	
+00c21000	13	MISSING	data	no			0	0	
+00c21010	43	MISSING	data	no			0	0	
+00c212f0	22	MISSING	data	no			0	0	
+00c21310	27	MISSING	data	no			0	0	
+00c213c0	415	MISSING	call	yes		yes	0	0	Thiscall_CreatureOpinionUpdate
+00c22a00	32	COMPLETE_NONGENUINE	call	yes		yes	0	32	CBankArray::~CBankArray
+00c271b0	9	MISSING	code_ptr	no	yes		0	0	
+00c298d0	542	MISSING	call	yes		yes	0	0	std::vector<CHandleBasedMemoryPool::CHandleInfo>::_Insert_n
+00c29dd0	40	MISSING	data	no	yes		0	0	
+00c29e00	47	MISSING	data	no	yes		0	0	
+00c29e30	40	MISSING	data	no	yes		0	0	
+00c29e60	8	MISSING	data	no	yes		0	0	
+00c29e70	40	MISSING	data	no	yes		0	0	
+00c29ea0	8	MISSING	data	no	yes		0	0	
+00c2a2d0	16	PARTIAL	call,tailcall	yes		yes	14	14	CVtable_012b4148::~CVtable_012b4148
+00c2a580	32	PARTIAL	data	yes	yes		27	27	CUnprovenCallback_00c2a580::Invoke
+00c2bab0	32	PARTIAL	data	yes	yes		27	27	CUnprovenCallback_00c2bab0::Invoke
+00c2cbd0	132	MISSING	call	yes		yes	0	0	CQ_GuildTrainingPreMeleeScript_Initialize
+00c33600	112	PARTIAL	call	yes		yes	10	10	CUnprovenForwarder_00c33600
+00c33670	32	PARTIAL	call	yes		yes	10	10	Static_Enable2DSceneRendering_on_0143bb58_00c33670
+00c33690	16	PARTIAL	call	yes		yes	10	10	Static_OnPostViewportChanged_on_0143bb58_00c33690
+00c336a0	80	PARTIAL	call	yes		yes	62	62	Static_UpdateRenderState_on_0143bb58_00c336a0
+00c33810	16	PARTIAL	call	yes		yes	10	10	Static_CreateCharacterMorphAction_on_0143bb58_00c33810
+00c35290	220	MISSING	data	yes	yes		0	0	_gapscan::sub_00c35290
+00c35470	3	MISSING	data	no	yes		0	0	
+00c35480	3	MISSING	data	no	yes		0	0	
+00c35490	3	MISSING	data	no	yes		0	0	
+00c36220	16	PARTIAL	call	yes		yes	8	8	CSequenceTrack::Play
+00c371c0	255	MISSING	call	yes		yes	0	0	CTCTavernGame_OnStateUpdate
+00c3c4d0	8	MISSING	data	no	yes		0	0	
+00c425e0	217	MISSING	call	yes		yes	0	0	Hero_ProcessExperienceBlockParry
+00c44b40	16	PARTIAL	call	yes		yes	11	11	CObject_00c44b40::Method_00c44b40
+00c461e0	163	MISSING	call	yes		yes	0	0	CMatrix::CMatrix::InterpolateViewport
+00c466c0	48	PARTIAL	call	yes		yes	42	42	operator<(SRegionLookupKey const &, SRegionLookupKey const &)
+00c47f00	16	PARTIAL	call	yes		yes	8	8	CAIStateGroup_BirdFlyToFood_00c48300::Issue
+00c52c40	75	MISSING	call	yes			0	0	CEngineInternalPrimitiveParticleGroup::GetRenderLayerMask
+00c574a0	4	MISSING	data	no	yes		0	0	
+00c5b7c0	1330	MISSING	data	yes	yes	yes	0	0	_gapscan::sub_00c5b7c0
+00c5ca00	89	MISSING	data	no			0	0	
+00c5d720	45	MISSING	code_ptr	no	yes		0	0	
+00c5daa0	129	MISSING	code_ptr	no	yes		0	0	
+00c5e220	126	MISSING	code_ptr	no	yes		0	0	
+00c5e330	96	MISSING	code_ptr	no	yes		0	0	
+00c5e4e0	332	MISSING	data	yes	yes		0	0	_gapscan::sub_00c5e4e0
+00c5ee30	32	MISSING	data	no	yes		0	0	
+00c69a70	236	MISSING	call	yes		yes	0	0	NScript::CQ_GuildTrainingSkillScript::NScript::CQ_GuildTrainingSkillScript::AllocateMemory
+00c69b60	256	PARTIAL	data	yes		yes	245	245	CFloatReverbDspEngine::Clear
+00c6ad10	89	MISSING	call	yes			0	0	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>
+00c6dba0	689	MISSING	data	yes	yes	yes	0	0	CVtable_012bed90::Process
+00c6e050	369	MISSING	data	yes	yes		0	0	_gapscan::sub_00c6e050
+00c6e8f0	673	MISSING	data	yes	yes	yes	0	0	CVtable_012bedb8::Process
+00c70390	240	PARTIAL	call	yes		yes	228	228	MixVoice
+00c70d60	240	PARTIAL	call	yes		yes	228	228	MixFilteredVoice
+00c71e10	126	MISSING	data	yes	yes		0	0	_gapscan::sub_00c71e10
+00c71e90	126	MISSING	data	yes	yes		0	0	_gapscan::sub_00c71e90
+00c72200	741	MISSING	call	yes		yes	0	0	CAudioSource::CAudioSource::UpdateGainState
+00c724f0	18	MISSING	data	yes			0	0	FUN_00c724f0
+00c72d00	256	MISSING	data	yes	yes		0	0	_gapscan::sub_00c72d00
+00c733d0	610	MISSING	call	yes		yes	0	0	CAudioSource::ApplySoftware
+00c75050	232	MISSING	call	yes		yes	0	0	CQ_GuildTrainingSkillScript_InitializePrimeHashTables
+00c755b0	178	MISSING	call	yes		yes	0	0	CQ_GuildTrainingSkillScript_InitializeSkillSlots
+00c780c0	133	MISSING	call	yes		yes	0	0	Audio_Channel_ComputeEnvelope_Amplitude
+00ca4780	80	PARTIAL	data	yes		yes	73	73	CBaseRenderer::NonDelegatingQueryInterface
+00ca5170	32	PARTIAL	data	yes		yes	31	31	CRendererInputPin::BreakConnect
+00ca5210	11	MISSING	data	no	yes	yes	0	0	
+00ca5220	15	MISSING	data	no	yes	yes	0	0	
+00ca5230	38	MISSING	data	no	yes	yes	0	0	
+00ca5260	8	MISSING	data	no	yes		0	0	
+00ca5690	16	MISSING	data	no			0	0	
+00ca56a0	58	MISSING	data	no			0	0	
+00ca62e0	16	MISSING	data	no	yes		0	0	
+00ca6310	3	MISSING	data	no	yes	yes	0	0	
+00ca6320	1	MISSING	data	no	yes	yes	0	0	
+00ca6330	1	MISSING	data	no	yes	yes	0	0	
+00ca6340	10	MISSING	data	no	yes		0	0	
+00ca6350	10	MISSING	data	no	yes		0	0	
+00ca6360	10	MISSING	data	no	yes		0	0	
+00ca6f80	12	MISSING	code_ptr	no	yes	yes	0	0	
+00ca7d80	20	MISSING	data	no	yes		0	0	
+00ca9750	78	MISSING	data	no			0	0	
+00ca9d70	336	PARTIAL	data	yes	yes	yes	111	111	CBaseAllocator::NonDelegatingQueryInterface
+00caa480	16	MISSING	data	no	yes	yes	0	0	
+00caf440	16	MISSING	data	no	yes	yes	0	0	
+00cafc50	16	MISSING	data	no	yes		0	0	
+00cafc80	10	MISSING	data	no	yes		0	0	
+00cafc90	10	MISSING	data	no	yes		0	0	
+00cafca0	10	MISSING	data	no	yes		0	0	
+00cafcb0	46	PARTIAL	data	no	yes	yes	30	30	
+00cafd60	46	PARTIAL	data	yes	yes	yes	38	38	CRendererPosPassThru::`scalar deleting destructor'
+00cb2230	209	MISSING	code_ptr	no	yes		0	0	
+00cb2440	323	MISSING	code_ptr	no	yes		0	0	
+00cb2590	87	MISSING	call	yes		yes	0	0	ImeUI_FormatCompStringDisplay
+00cb25f0	115	MISSING	code_ptr	no	yes		0	0	
+00cbf7fe	465	MISSING	call	yes			0	0	PlayCutsceneSound
+00cd3f40	12	COMPLETE_NONGENUINE	call	yes		yes	0	12	CEngineSubPrimitiveBase::operator_new
+00cd4a60	38	MISSING	code_ptr	no	yes		0	0	
+00cdd040	9	MISSING	data	no			0	0	
+00cdd050	22	MISSING	data	no			0	0	
+00cdd070	45	MISSING	data	no			0	0	
+00cdd440	5	MISSING	code_ptr	no	yes		0	0	
+00cdee00	11	MISSING	code_ptr	no	yes		0	0	
+00cdf130	48	MISSING	data	no	yes	yes	0	0	
+00cdfe30	116	MISSING	code_ptr	no	yes	yes	0	0	
+00ce10a0	13	MISSING	data	no	yes		0	0	
+00ce1100	11	MISSING	code_ptr	no	yes		0	0	
+00ce1c90	8414	MISSING	code_ptr	no	yes		0	0	
+00ce3d90	434	MISSING	code_ptr	no	yes		0	0	
+00ce3f50	384	MISSING	code_ptr	no	yes		0	0	
+00ce4290	382	MISSING	code_ptr	no	yes		0	0	
+00ce4410	494	MISSING	code_ptr	no	yes		0	0	
+00ce4770	296	MISSING	code_ptr	no	yes		0	0	
+00ce48a0	404	MISSING	code_ptr	no	yes		0	0	
+00ce4a40	296	MISSING	code_ptr	no	yes		0	0	
+00ce4df0	296	MISSING	code_ptr	no	yes		0	0	
+00ce4f20	296	MISSING	code_ptr	no	yes		0	0	
+00ce5250	333	MISSING	code_ptr	no	yes		0	0	
+00ce53a0	333	MISSING	code_ptr	no	yes		0	0	
+00ce54f0	296	MISSING	code_ptr	no	yes		0	0	
+00ce57a0	312	MISSING	code_ptr	no	yes		0	0	
+00ce58e0	312	MISSING	code_ptr	no	yes		0	0	
+00ce5a20	317	MISSING	code_ptr	no	yes		0	0	
+00ce5b60	288	MISSING	code_ptr	no	yes		0	0	
+00ce5c80	397	MISSING	code_ptr	no	yes		0	0	
+00ce6090	280	MISSING	code_ptr	no	yes		0	0	
+00ce61b0	280	MISSING	code_ptr	no	yes		0	0	
+00cf0d20	2755	MISSING	data	yes	yes	yes	0	0	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2::Main
+00cf4ec0	6164	MISSING	data	yes	yes	yes	0	0	NScript::CQ_ArenaHoldingScriptScript::CFanMarker::Main
+00cfabf0	40	MISSING	code_ptr	no	yes	yes	0	0	
+00cfbdf0	2317	MISSING	data	yes	yes	yes	0	0	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost::Main
+00cff110	2180	MISSING	code_ptr	no	yes	yes	0	0	
+00d00590	40	MISSING	code_ptr	no	yes	yes	0	0	
+00d013a0	272	MISSING	code_ptr	no	yes		0	0	
+00d04760	4	MISSING	data	no		yes	0	0	
+00d07e50	2068	MISSING	data	yes		yes	0	0	NScript::CQ_BanditCampBossBattleScript::CCampHostage::Main
+00d0b2d0	145	MISSING	orphan	no		yes	0	0	
+00d0b370	4	MISSING	data	no		yes	0	0	
+00d0b380	60	MISSING	data	no		yes	0	0	
+00d0ebc0	139	MISSING	code_ptr	no	yes	yes	0	0	
+00d0ee70	1989	MISSING	code_ptr	yes		yes	0	0	NScript::CQ_BanditCampBossBattleScript::CheckForFirstAreaMassacre
+00d0fe80	2921	MISSING	code_ptr	no	yes	yes	0	0	
+00d109f0	3890	MISSING	code_ptr	no	yes	yes	0	0	
+00d16af0	184	MISSING	code_ptr	no	yes		0	0	
+00d16fd0	190	MISSING	code_ptr	no	yes		0	0	
+00d1cba0	40	MISSING	code_ptr	no	yes	yes	0	0	
+00d21040	2758	MISSING	data	yes	yes	yes	0	0	NScript::CQ_BreakSiegeScript::CImprisonedBanditLeader::Main
+00d24a40	2403	MISSING	data	yes	yes	yes	0	0	NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh::Main
+00d26ba0	286	MISSING	code_ptr	no	yes	yes	0	0	
+00d27240	40	MISSING	code_ptr	no	yes	yes	0	0	
+00d27d20	4683	MISSING	code_ptr	no	yes		0	0	
+00d2c130	4	MISSING	data	no	yes	yes	0	0	
+00d2d1a0	620	MISSING	data	yes		yes	0	0	NScript::CQ_EndGameFocalSitesScript::CBattleMinion::Main
+00d2d410	282	MISSING	code_ptr	no	yes		0	0	
+00d2d730	116	MISSING	code_ptr	no	yes	yes	0	0	
+00d2f5f0	40	MISSING	code_ptr	no	yes	yes	0	0	
+00d32630	656	MISSING	code_ptr	no	yes		0	0	
+00d34b30	480	MISSING	call	yes		yes	0	0	std::vector<CScriptThing>::_M_fill_insert
+00d3afc0	40	MISSING	code_ptr	no	yes	yes	0	0	
+00d3b3d0	1913	PARTIAL	data	yes	yes	yes	1904	1904	NScript::CQ_GuildTrainingScript::Init
+00d3c840	156	MISSING	code_ptr	no	yes	yes	0	0	
+00d407c0	145	MISSING	orphan	no	yes	yes	0	0	
+00d40860	4	MISSING	data	no	yes	yes	0	0	
+00d40870	1	MISSING	data	no	yes	yes	0	0	
+00d40880	1	MISSING	data	no	yes	yes	0	0	
+00d45dd0	14610	MISSING	code_ptr	no	yes	yes	0	0	
+00d4c720	6004	MISSING	data	no	yes	yes	0	0	
+00d4dea0	4404	MISSING	data	no	yes	yes	0	0	
+00d4efe0	5652	MISSING	data	no	yes	yes	0	0	
+00d67890	3426	MISSING	data	yes	yes	yes	0	0	NScript::CQ_GuildTrainingWoodsWillScript::Main
+00d68ae0	365	MISSING	code_ptr	no	yes	yes	0	0	
+00d6bac0	187	MISSING	data	yes	yes	yes	0	0	NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::Main
+00d6c3a0	246	MISSING	code_ptr	no	yes		0	0	
+00d6d080	1516	MISSING	call	yes		yes	0	0	NScript::CQ_HangingTreeEvilScript::Introduction
+00d720e0	116	MISSING	code_ptr	no	yes	yes	0	0	
+00d731a0	116	MISSING	code_ptr	no	yes	yes	0	0	
+00d74d30	326	MISSING	code_ptr	no	yes	yes	0	0	
+00d767f0	2884	MISSING	code_ptr	no	yes	yes	0	0	
+00d78290	40	MISSING	code_ptr	no	yes	yes	0	0	
+00d7c6a0	37	MISSING	code_ptr	no	yes	yes	0	0	
+00d84af0	37	MISSING	code_ptr	no	yes	yes	0	0	
+00d87a80	37	MISSING	code_ptr	no	yes	yes	0	0	
+00d886b0	2064	MISSING	data	yes	yes	yes	0	0	NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath::Main
+00d92940	4842	MISSING	data	no		yes	0	0	
+00d93c30	7386	MISSING	data	no		yes	0	0	
+00d95910	6238	MISSING	data	no		yes	0	0	
+00d9c680	2048	MISSING	data	yes		yes	0	0	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer::Main
+00d9d650	667	MISSING	code_ptr	no	yes		0	0	
+00d9e8b0	116	MISSING	code_ptr	no	yes	yes	0	0	
+00d9f1a0	165	PARTIAL	data	yes	yes	yes	152	152	NScript::CQ_MinionCampScript::CMC_Minion::OnPredicateFail
+00da2f40	40	MISSING	code_ptr	no	yes	yes	0	0	
+00da8bf0	1447	MISSING	data	yes		yes	0	0	NScript::CQ_MinionClifftopChaseScript::CMinionSpawnAdv::Main
+00daadd0	3306	MISSING	data	yes		yes	0	0	NScript::CQ_NewOakValeIntroScript::Init
+00db1f00	2714	MISSING	data	yes	yes	yes	0	0	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::Main
+00db3fa0	4042	MISSING	data	yes	yes	yes	0	0	NScript::CQ_NewOakValeIntroScript::CNOVI_BookTrader::Main
+00dbe890	647	MISSING	code_ptr	no	yes		0	0	
+00dbef70	40	MISSING	code_ptr	no	yes	yes	0	0	
+00dbff6d	7	PARTIAL	data	no			5	5	
+00dc0ff0	1915	MISSING	code_ptr	no	yes		0	0	
+00dc3d70	116	MISSING	code_ptr	no	yes	yes	0	0	
+00dc93f0	4507	MISSING	data	yes	yes	yes	0	0	NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::Main
+00dca590	202	MISSING	code_ptr	no	yes		0	0	
+00dcbfd0	37	MISSING	code_ptr	no	yes	yes	0	0	
+00dcd0e0	116	MISSING	code_ptr	no	yes	yes	0	0	
+00dd03d0	2777	MISSING	code_ptr	no	yes		0	0	
+00dd0f60	2905	MISSING	code_ptr	no	yes		0	0	
+00dd1ef0	40	MISSING	code_ptr	no	yes	yes	0	0	
+00ddb2f0	347	MISSING	code_ptr	no	yes	yes	0	0	
+00ddd430	2044	MISSING	data	yes		yes	0	0	NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard::Main
+00de4710	1428	MISSING	code_ptr	yes		yes	0	0	NScript::CQ_RansomVictimScript::DisappearFollowers
+00debc60	40	MISSING	code_ptr	no	yes	yes	0	0	
+00def620	116	MISSING	code_ptr	no	yes	yes	0	0	
+00df4490	120	MISSING	code_ptr	no	yes		0	0	
+00df5000	3071	MISSING	call	yes		yes	0	0	NScript::CQ_TentacleKrakenBossFightScript::PhaseOne
+00dfcc10	2541	MISSING	code_ptr	no	yes	yes	0	0	
+00e015f0	116	MISSING	code_ptr	no	yes	yes	0	0	
+00e01900	2697	MISSING	call	yes			0	0	CQ_TraderEscortScript::MakeTraderComment
+00e06440	4596	MISSING	code_ptr	no	yes		0	0	
+00e0ca50	1223	MISSING	data	yes		yes	0	0	NScript::CQ_UndeadRisingScript::CUndeadRisingFirefly::Main
+00e19560	2078	MISSING	code_ptr	yes	yes	yes	0	0	NScript::CQ_WhiteBalverineWWScript::SpawnBalverines
+00e1d9f0	40	MISSING	code_ptr	no	yes	yes	0	0	
+00e1f520	183	MISSING	code_ptr	no	yes		0	0	
+00e200b0	339	MISSING	code_ptr	no	yes	yes	0	0	
+00e20600	14510	MISSING	data	yes	yes	yes	0	0	NScript::CQR_EscortTraderScript::CTraderToEscort::Main
+00e24c30	40	MISSING	code_ptr	no	yes	yes	0	0	
+00e2ab00	37	MISSING	code_ptr	no	yes	yes	0	0	
+00e2b9d0	124	MISSING	code_ptr	no	yes		0	0	
+00e2e800	184	MISSING	code_ptr	no	yes		0	0	
+00e2ec30	1336	MISSING	call	yes			0	0	CV_AmbushScamScript::GetTrickster
+00e37630	40	MISSING	code_ptr	no	yes	yes	0	0	
+00e39650	304	MISSING	code_ptr	no	yes		0	0	
+00e39850	40	MISSING	code_ptr	no	yes	yes	0	0	
+00e46a00	40	MISSING	code_ptr	no	yes	yes	0	0	
+00e4e800	3404	MISSING	code_ptr	no	yes		0	0	
+00e50150	189	MISSING	code_ptr	no	yes		0	0	
+00e50210	202	MISSING	code_ptr	no	yes		0	0	
+00e502e0	221	MISSING	code_ptr	no	yes		0	0	
+00e54260	40	MISSING	code_ptr	no	yes	yes	0	0	
+00e5b2d0	145	MISSING	orphan	no	yes	yes	0	0	
+00e5b370	4	MISSING	data	no	yes	yes	0	0	
+00e5b380	1	MISSING	data	no	yes	yes	0	0	
+00e5dd60	116	MISSING	code_ptr	no	yes	yes	0	0	
+00e5e5a0	1580	MISSING	call	yes			0	0	CV_BodyGuardScript::MakeHenchmanPerformIdleComment
+00e5f1c0	116	MISSING	code_ptr	no	yes	yes	0	0	
+00e5f5c0	116	MISSING	code_ptr	no	yes	yes	0	0	
+00e5f800	116	MISSING	code_ptr	no	yes	yes	0	0	
+00e62730	40	MISSING	code_ptr	no		yes	0	0	
+00e6a940	156	MISSING	code_ptr	no	yes	yes	0	0	
+00e7b290	40	MISSING	code_ptr	no	yes	yes	0	0	
+00e7eef0	116	MISSING	code_ptr	no	yes	yes	0	0	
+00e7f140	176	MISSING	code_ptr	no	yes		0	0	
+00e801a0	2653	MISSING	data	no		yes	0	0	
+00e838a0	116	MISSING	code_ptr	no	yes	yes	0	0	
+00e83d50	2948	MISSING	code_ptr	no	yes		0	0	
+00e8d2d0	3275	MISSING	code_ptr	no	yes		0	0	
+00e93eb0	5321	MISSING	data	yes	yes	yes	0	0	NScript::CV_HauntedHouseScript::Main
+00e9c850	105	MISSING	code_ptr	no	yes		0	0	
+00ea4ff0	145	MISSING	orphan	no		yes	0	0	
+00ea5090	4	MISSING	data	no		yes	0	0	
+00ea85e0	175	MISSING	code_ptr	no	yes		0	0	
+00ea8690	37	MISSING	code_ptr	no	yes	yes	0	0	
+00eaed10	116	MISSING	code_ptr	no	yes	yes	0	0	
+00eb55d0	370	MISSING	data	yes	yes	yes	0	0	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard::Main
+00ebf390	1902	MISSING	code_ptr	no	yes		0	0	
+00ec29f0	1849	MISSING	code_ptr	no	yes		0	0	
+00ec4130	176	MISSING	code_ptr	no	yes		0	0	
+00ecc960	145	MISSING	orphan	no	yes	yes	0	0	
+00ecca00	4	MISSING	data	no	yes	yes	0	0	
+00ed0e00	37	MISSING	code_ptr	no	yes	yes	0	0	
+00ed13b0	100	MISSING	code_ptr	no	yes		0	0	
+00ed16e0	145	MISSING	orphan	no		yes	0	0	
+00ed1780	4	MISSING	data	no		yes	0	0	
+00ed1790	20	MISSING	data	no		yes	0	0	
+00ed2bb0	1984	MISSING	code_ptr	no	yes		0	0	
+00ed39a0	40	MISSING	padding	no	yes	yes	0	0	
+00ed75f0	40	MISSING	code_ptr	no	yes	yes	0	0	
+00ed7cd0	116	MISSING	code_ptr	no	yes	yes	0	0	
+00edacc0	40	MISSING	code_ptr	no	yes	yes	0	0	
+00edc5a0	156	MISSING	code_ptr	no	yes	yes	0	0	
+00ee3140	1366	MISSING	data	yes		yes	0	0	NScript::CV_TravellingHeroesScript::CTH_Whisper::Main
+00ee40a0	40	MISSING	code_ptr	no	yes	yes	0	0	
+00ee4dd0	1946	MISSING	data	yes		yes	0	0	NScript::CV_TourGuideScript::CTourGuideFollower::Main
+00ee82d0	181	MISSING	data	yes	yes		0	0	_gapscan::sub_00ee82d0
+00ee8390	1240	MISSING	call	yes		yes	0	0	DoMission_OakValeRevisited
+00ee8be0	40	MISSING	code_ptr	no	yes		0	0	
+00ee90a0	46	MISSING	code_ptr	no	yes	yes	0	0	
+00ee91e0	613	MISSING	data	yes		yes	0	0	NScript::CGlobal_DebugCycleThroughSpeechScript::Main
+00ee9450	46	MISSING	code_ptr	no	yes	yes	0	0	
+00eea240	384	MISSING	code_ptr	no	yes		0	0	
+00eea3e0	46	MISSING	code_ptr	no	yes	yes	0	0	
+00eea740	46	MISSING	code_ptr	no	yes	yes	0	0	
+00eeae70	46	MISSING	code_ptr	no	yes	yes	0	0	
+00eeaef0	1906	MISSING	data	yes		yes	0	0	NScript::CExpression_PickpocketScript::Main
+00eebd70	46	MISSING	code_ptr	no	yes	yes	0	0	
+00eec390	46	MISSING	code_ptr	no	yes	yes	0	0	
+00eec750	46	MISSING	code_ptr	no	yes	yes	0	0	
+00eecea0	46	MISSING	code_ptr	no	yes	yes	0	0	
+00eee8b0	106	MISSING	code_ptr	no	yes		0	0	
+00eef510	1	MISSING	code_ptr	no	yes		0	0	
+00ef9280	3158	MISSING	data	yes	yes	yes	0	0	NScript::Cjoss_test_scriptsScript::Main
+00f032c0	108	MISSING	code_ptr	no	yes	yes	0	0	
+00f03330	192	MISSING	code_ptr	no	yes	yes	0	0	
+00f09830	278	MISSING	code_ptr	no	yes		0	0	
+00f0a960	1985	MISSING	data	yes	yes	yes	0	0	NScript::CQ_AmbushTradersScript::CAT_BanditContact::Main
+00f0b810	128	MISSING	code_ptr	no	yes		0	0	
+00f0ba50	187	MISSING	code_ptr	no	yes		0	0	
+00f0ee90	201	MISSING	code_ptr	no	yes	yes	0	0	
+00f1cce0	8068	MISSING	code_ptr	no	yes		0	0	
+00f1eed0	9262	MISSING	call	yes		yes	0	0	CQ_ArenaScript::PlayWave
+00f21660	96	MISSING	data	no		yes	0	0	
+00f216c0	96	MISSING	data	no		yes	0	0	
+00f21720	96	MISSING	data	no		yes	0	0	
+00f21780	96	MISSING	data	no		yes	0	0	
+00f217e0	67	MISSING	data	no		yes	0	0	
+00f21830	67	MISSING	data	no		yes	0	0	
+00f21880	5364	MISSING	data	no		yes	0	0	
+00f22d80	10936	MISSING	data	no		yes	0	0	
+00f277f0	493	MISSING	call	yes		yes	0	0	std::vector<CHeroSoulsCreatureDef>::_M_fill_insert
+00f29f70	45	MISSING	tailcall	no	yes	yes	0	0	
+00f33660	28	MISSING	data	no		yes	0	0	
+00f33680	24	MISSING	data	no		yes	0	0	
+00f336a0	38	MISSING	data	no		yes	0	0	
+00f336d0	28	MISSING	data	no		yes	0	0	
+00f3c990	1463	MISSING	call	yes		yes	0	0	CTriangleStripifier2_GenerateStrips_Part1
+00f3ea50	2379	MISSING	call	yes		yes	0	0	CTriangleStripifier2::GenerateTriangleListAndStrip
+01223cb0	11	MISSING	data	yes	yes		0	0	_gapscan::sub_01223cb0
+01223f00	88	MISSING	data	yes	yes		0	0	_gapscan::sub_01223f00
+01223f60	93	MISSING	data	yes	yes		0	0	_gapscan::sub_01223f60
+0122a2f0	10	MISSING	code_ptr	yes		yes	0	0	DynamicInit_013bb6a4

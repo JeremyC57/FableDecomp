@@ -123,6 +123,14 @@ class Partition:
         log("EH: FuncInfo %d, catch blocks %d, unwind funclets %d, thunks %d" %
             (len(self.funcinfo), len(self.catch), len(self.unwind), len(self.thunk)))
 
+    def plausible_data_target(self, t, refs):
+        """A dword in .rdata/.data whose value falls in .text is taken as a code pointer only when its target has
+        a function-start shape: not int3/nop, and right after padding or a terminator (ret, ret n, jmp). Vtable and
+        callback targets always are. Text in data (ASCII "ade\\0" = 0x00656461, UTF-16 "Aa" = 0x00610041) and flags
+        such as 0x01000000 that fall in the .text range are not: 2,076 such values once split landed functions."""
+        if self.text[t - self.tlo] in FILL: return False
+        return self.text[t - self.tlo - 1] in FILL or self.E.after_terminator(t)
+
     # ---- one descent round over the current start set
     def set_starts(self, S, call_src):
         E = self.E
@@ -164,6 +172,33 @@ class Partition:
             for h in r["flags"].get("eh_continuation", ()):
                 seh.add(h)
         return calls, ptrs, tails, seh
+
+    def edges(self):
+        """f -> set of unit starts f references (call, tail call, validated code pointer) in the final scans."""
+        E, S = self.E, self.S
+        out = {}
+        for f, r in self.scans.items():
+            tg = set()
+            for a in r["seen"]:
+                ins = E.cache.get(a)
+                if not ins: continue
+                _, sz, mn, op = ins
+                imm = op if mn in ("call", "push") else (op.rsplit(", ", 1)[-1] if mn == "mov" else "")
+                if mn in ("call", "push", "mov") and re.fullmatch(r"0x[0-9a-f]+", imm):
+                    v = int(imm, 16)
+                    if v in S and v != f: tg.add(v)
+            for v in r["flags"].get("tailcall", ()):
+                if v in S and v != f: tg.add(v)
+            out[f] = tg
+        return out
+
+    def roots(self):
+        """entry, plausible data pointers (vtables, callback tables), EH funclets and thunks."""
+        R = {0x00401067} & self.S
+        for t, refs in self.data_abs.items():
+            if t in self.S and t not in self.eh_targets and self.plausible_data_target(t, refs): R.add(t)
+        R |= (set(self.unwind) | set(self.thunk)) & self.S
+        return R
 
     def reached_bitmap(self, scans):
         B = np.zeros(self.n, dtype=np.uint8)
@@ -226,7 +261,7 @@ class Partition:
         entry = 0x00401067
         seeds = {entry: {"entry"}}
         for t, refs in self.data_abs.items():
-            if t in self.eh_targets: continue
+            if t in self.eh_targets or not self.plausible_data_target(t, refs): continue
             seeds.setdefault(t, set()).add("data")
         for a in self.unwind: seeds.setdefault(a, set()).add("eh")
         for a in self.thunk: seeds.setdefault(a, set()).add("eh")
@@ -250,6 +285,9 @@ class Partition:
                     self.ev[t].add("call"); new.add(t)
             for t, refs in ptrs.items():
                 if t in self.eh_targets or t in seh: continue
+                b = self.text[t - self.tlo]
+                if b in FILL or not (self.text[t - self.tlo - 1] in FILL or E.after_terminator(t)):
+                    continue                  # an immediate that is a flag/count, not a code address
                 self.ev[t].add("code_ptr"); new.add(t)
             for t in tails:
                 self.ev[t].add("tailcall")
@@ -263,15 +301,19 @@ class Partition:
                 for a in r["seen"]:
                     if a != f: owner.setdefault(a, f)
             covered = self.reached_bitmap({f: r for f, r in scans.items()})
+            insn_starts = set()
+            for r in scans.values(): insn_starts.update(r["seen"])
             drop = set()
             for x in S | new:
                 ev = self.ev.get(x, set())
                 inside = owner.get(x)
                 strad = False
-                if inside is None and covered[x - self.tlo]:
-                    strad = True
+                if inside is None and covered[x - self.tlo] and x not in insn_starts:
+                    strad = True              # mid-instruction of some other scan (its own first insn is a start)
                 if inside is None and not strad:
                     continue
+                if strad and x not in self.unwind and x not in self.thunk:
+                    drop.add(x); dropped[x] = (None, "straddle"); continue   # mid-instruction: never a start
                 if ev & {"entry", "call", "data", "code_ptr"} and not (x in self.catch or x in seh):
                     if inside is not None:
                         self.conflicts.append((x, inside, ",".join(sorted(ev))))
@@ -280,7 +322,7 @@ class Partition:
                     continue
                 drop.add(x); dropped[x] = (inside, "straddle" if strad else "reached")
             for r in scans.values():
-                if r["ninsn"] == 0 or (r["flags"].get("bad_decode") and r["ninsn"] < 2):
+                if r["ninsn"] == 0 or (r["flags"].get("bad_decode") and r["ninsn"] < 2) or self.text[r["start"] - self.tlo] == 0xCC:
                     bad.add(r["start"])
             S2 = (S | new) - drop - bad
             if S2 == S and not padding:
@@ -433,28 +475,112 @@ def main():
         f.write("\t".join(cols) + "\n")
         for r in out_rows: f.write("\t".join(str(r[c]) for c in cols) + "\n")
 
+    ed = P.edges(); roots = P.roots()
+    pickle.dump(dict(S=S, units=units, cls=cls, out_rows=out_rows, edges=ed, roots=roots, conflicts=P.conflicts,
+                     dropped=P.dropped, bad=P.bad, man=man, catalog=catalog, genuine=genuine, tlo=tlo, n=n,
+                     unwind=P.unwind, thunk=P.thunk, fi_parent=fi_parent, ev=dict(P.ev)),
+                open(os.path.join(a.out, "state.pkl"), "wb"))
+    report(a, P, S, units, cls, out_rows, ed, roots, man, catalog, L, acct, len_mismatch)
+
+
+def runs_of(mask):
+    idx = np.nonzero(mask)[0]
+    if not len(idx): return []
+    brk = np.nonzero(np.diff(idx) != 1)[0]
+    lo = np.concatenate(([idx[0]], idx[brk + 1])); hi = np.concatenate((idx[brk], [idx[-1]])) + 1
+    return list(zip(lo.tolist(), hi.tolist()))
+
+
+def report(a, P, S, units, cls, out_rows, ed, roots, man, catalog, L, acct, len_mismatch):
+    import hashlib
+    tlo, n, text = P.tlo, P.n, P.text
+    U = {int(r["start"], 16): r for r in out_rows}
+    starts_set = set(S)
+
+    # referenced = reachable from the roots (entry, plausible data pointers, EH units) over call / tail-call /
+    # code-pointer edges of the final scans; everything else was found only by the padding walk (or is reached
+    # only from such code)
+    ref = set(roots); stack = list(roots)
+    while stack:
+        f = stack.pop()
+        for g in ed.get(f, ()):
+            if g not in ref: ref.add(g); stack.append(g)
+    for r in out_rows:
+        r["referenced"] = "yes" if int(r["start"], 16) in ref else "no"
+    # EH units take their parent's status (they are emitted by the parent's translation unit)
+    for r in out_rows:
+        if r["kind"] in ("eh_funclet", "eh_thunk") and r["parent"]:
+            pr = U.get(int(r["parent"], 16))
+            r["parent_status"] = pr["status"] if pr else ""
+        else:
+            r["parent_status"] = ""
+
+    # second sources for unlisted functions
+    gaps = []
+    for g in csv.DictReader(open(os.path.join(ROOT, "rebuild/manifest/manifest-gaps.tsv"), encoding="utf-8"), delimiter="\t"):
+        try: x = int(g["gap_addr"], 16); gaps.append((x, x + int(g["gap_len"])))
+        except (KeyError, ValueError): pass
+    gaps.sort(); ga = [x for x, _ in gaps]
+    labels = set()
+    import glob
+    for p in glob.glob(os.path.join(ROOT, "ghidra_out", "labels_*.tsv")):
+        for line in open(p, encoding="utf-8", errors="replace"):
+            try: labels.add(int(line.split("\t", 1)[0], 16))
+            except ValueError: pass
+
+    def ingap(x):
+        j = bisect.bisect_right(ga, x) - 1
+        return j >= 0 and gaps[j][0] <= x < gaps[j][1]
+
+    # byte-identical landed twin (same retail bytes as a COMPLETE function)
+    def body(r):
+        s = int(r["start"], 16); return text[s - tlo:s - tlo + int(r["size"])]
+    twin = {}
+    for r in out_rows:
+        if r["kind"] == "function" and r["status"] == "COMPLETE":
+            twin.setdefault(hashlib.md5(body(r)).digest(), r["start"])
+
     def dump(fn, rows, cols):
         with open(os.path.join(a.commit_dir, fn), "w", encoding="utf-8") as f:
             f.write("\t".join(cols) + "\n")
-            for r in rows: f.write("\t".join(str(r[c]) for c in cols) + "\n")
+            for r in rows: f.write("\t".join(str(r.get(c, "")) for c in cols) + "\n")
 
-    U = {int(r["start"], 16): r for r in out_rows}
-    short = ["start", "end", "size", "kind", "tier", "evidence", "status", "genuine_bytes", "landed_bytes", "manifest_row", "parent", "name"]
-    dump("INCOMPLETE.tsv", [r for r in out_rows if r["status"] not in ("COMPLETE",)], short)
-    dump("NO_ROW.tsv", [r for r in out_rows if r["manifest_row"] == "no"], short)
-    # manifest rows that are not unit starts
+    funcs = [r for r in out_rows if r["kind"] == "function"]
+    # 1. referenced functions that are not complete: the list that matters for a working game
+    inc_ref = []
+    for r in funcs:
+        if r["referenced"] == "yes" and r["status"] != "COMPLETE":
+            x = int(r["start"], 16)
+            r2 = dict(r); r2["in_manifest_gaps"] = "yes" if ingap(x) else ""; r2["in_ghidra_labels"] = "yes" if x in labels else ""
+            inc_ref.append(r2)
+    dump("REFERENCED_INCOMPLETE.tsv", inc_ref, ["start", "size", "status", "evidence", "manifest_row", "in_manifest_gaps",
+                                                "in_ghidra_labels", "genuine_bytes", "landed_bytes", "name"])
+    # 2. unreferenced functions that are not complete, sharded (compact)
+    inc_un = []
+    for r in funcs:
+        if r["referenced"] == "no" and r["status"] != "COMPLETE":
+            inc_un.append(dict(start=r["start"], size=r["size"], status=r["status"], manifest_row=r["manifest_row"],
+                               identical_to_landed=twin.get(hashlib.md5(body(r)).digest(), "")))
+    for old in [f for f in os.listdir(a.commit_dir) if f.startswith("UNREFERENCED_INCOMPLETE_")]:
+        os.remove(os.path.join(a.commit_dir, old))
+    shard, cur, size_ = 0, [], 0
+    ucols = ["start", "size", "status", "manifest_row", "identical_to_landed"]
+    for r in inc_un:
+        line = sum(len(str(r[c])) + 1 for c in ucols)
+        if size_ + line > 380_000:
+            dump("UNREFERENCED_INCOMPLETE_%02d.tsv" % shard, cur, ucols); shard += 1; cur, size_ = [], 0
+        cur.append(r); size_ += line
+    if cur: dump("UNREFERENCED_INCOMPLETE_%02d.tsv" % shard, cur, ucols); shard += 1
+    # 3. manifest rows that are not unit starts
     rns = []
     for x in sorted(man):
         if x in starts_set: continue
         j = bisect.bisect_right(S, x) - 1
-        host = S[j] if j >= 0 else None
-        hr = U.get(host)
-        where = "before first unit"
-        if not (tlo <= x < tlo + n):
-            where = "outside .text"; hr = None
-        elif hr:
-            hend = int(hr["end"], 16)
-            where = ("inside %s %s" % (hr["start"], hr["kind"])) if x < hend else (
+        hr = U.get(S[j]) if j >= 0 else None
+        if not (tlo <= x < tlo + n): where = "outside .text"; hr = None
+        elif hr is None: where = "before first unit"
+        else:
+            where = ("inside %s (%s)" % (hr["start"], hr["kind"])) if x < int(hr["end"], 16) else (
                 "padding after %s" % hr["start"] if cls[x - tlo] == 4 else "unexplained bytes after %s" % hr["start"])
         why = P.dropped.get(x)
         rns.append(dict(address="%08x" % x, module=man[x][0], name=man[x][1], source=man[x][2],
@@ -464,76 +590,117 @@ def main():
     dump("ROW_NOT_START.tsv", rns, ["address", "module", "name", "source", "landed", "where", "host_name", "host_status", "dropped_as"])
     dump("CONFLICTS.tsv", [dict(start="%08x" % x, reached_inside="%08x" % f, evidence=e) for x, f, e in P.conflicts],
          ["start", "reached_inside", "evidence"])
-    # unexplained regions
-    ur = []
-    idx = np.nonzero(cls == 5)[0]
-    if len(idx):
-        brk = np.nonzero(np.diff(idx) != 1)[0]
-        lo = np.concatenate(([idx[0]], idx[brk + 1])); hi = np.concatenate((idx[brk], [idx[-1]]))
-        for o, p in zip(lo.tolist(), hi.tolist()):
-            ur.append(dict(start="%08x" % (tlo + o), size=p - o + 1,
-                           landed_bytes=int(L[o:p + 1].sum()), manifest_rows=sum(1 for x in man if tlo + o <= x <= tlo + p)))
-    dump("UNEXPLAINED.tsv", ur, ["start", "size", "landed_bytes", "manifest_rows"])
-    # calibration: landed rows that start a unit, catalog length vs span
-    cal = []; agree = 0; tot = 0
+    # 4. error bar: unit starts strictly inside a landed row that is itself a unit start (a landed row is one
+    #    compiled function matched over its whole length, so each is a false split or a real multi-function row)
+    rows = sorted((int(k, 16), l) for k, l in catalog.items()); ra = [x for x, _ in rows]
+    inside = []
+    for r in funcs:
+        x = int(r["start"], 16); j = bisect.bisect_right(ra, x) - 1
+        while j >= 0 and rows[j][0] + rows[j][1] > x:
+            if rows[j][0] < x and rows[j][0] in U:
+                inside.append(dict(start=r["start"], tier=r["tier"], evidence=r["evidence"], landed_row="%08x" % rows[j][0],
+                                   row_len=rows[j][1], row_name=U[rows[j][0]]["name"])); break
+            j -= 1
+    dump("STARTS_INSIDE_LANDED.tsv", inside, ["start", "tier", "evidence", "landed_row", "row_len", "row_name"])
+    # 5. calibration and unexplained bytes
+    cal = []; agree = tot = 0
     for r in out_rows:
         if r["catalog_len"] == "": continue
-        tot += 1
-        cl, sz = int(r["catalog_len"]), int(r["size"])
-        nxt_gap = 0
+        tot += 1; cl, sz = int(r["catalog_len"]), int(r["size"])
         if cl == sz: agree += 1; continue
         cal.append(dict(start=r["start"], catalog_len=cl, span=sz, diff=cl - sz, kind=r["kind"], status=r["status"], name=r["name"]))
     dump("CALIBRATION.tsv", cal, ["start", "catalog_len", "span", "diff", "kind", "status", "name"])
+    ur = [dict(start="%08x" % (tlo + lo), size=hi - lo, landed_bytes=int(L[lo:hi].sum())) for lo, hi in runs_of(cls == 5)]
+    dump("UNEXPLAINED.tsv", ur, ["start", "size", "landed_bytes"])
+    pad = runs_of(cls == 4)
+    for old in ("INCOMPLETE.tsv", "NO_ROW.tsv"):
+        if os.path.exists(os.path.join(a.commit_dir, old)): os.remove(os.path.join(a.commit_dir, old))
 
     # known answers
-    def has(x): return x in starts_set
-    interior31 = [l.split("\t")[0] for l in open(os.path.join(ROOT, "rebuild/candidates/manual/BOUNDS_FIX.tsv"), encoding="utf-8")
-                  if "\tinterior-2026-12-04\t" in l]
-    ka = {}
-    ka["BOUNDS_FIX MIDSTART/PHANTOM rows found as non-starts"] = None
     bf = list(csv.DictReader(open(os.path.join(ROOT, "rebuild/candidates/manual/BOUNDS_FIX.tsv"), encoding="utf-8"), delimiter="\t"))
+    ka = []
     mid = [int(r["address"], 16) for r in bf if r["class"] in ("MIDSTART", "PHANTOM")]
-    ka["BOUNDS_FIX MIDSTART/PHANTOM rows found as non-starts"] = "%d of %d" % (sum(1 for x in mid if not has(x)), len(mid))
-    gaps = [x for x in range(0x00564D80, 0x00565030) if has(x)] + [x for x in range(0x00A465E0, 0x00A46680) if has(x)]
-    ka["starts found in the two hidden-helper gaps (expected 35)"] = str(len(gaps))
+    ka.append(("BOUNDS_FIX MIDSTART/PHANTOM rows found as non-starts", "%d of %d" % (sum(1 for x in mid if x not in starts_set), len(mid))))
+    hid = [x for x in S if 0x00564D80 <= x < 0x00565030 or 0x00A465E0 <= x < 0x00A46680]
+    ka.append(("starts in the two hidden-helper gaps found 2026-12-04 (expected 35)", str(len(hid))))
     ul = [int(l.split("\t")[0], 16) for l in open(os.path.join(ROOT, "rebuild/candidates/manual/pending/never_attempted/UNLISTED_STARTS.tsv")).readlines()[1:]]
-    ka["never_attempted UNLISTED_STARTS found as starts"] = "%d of %d" % (sum(1 for x in ul if has(x)), len(ul))
-    ov = [int(r["address"], 16) for r in bf if r["class"] == "OVERLONG" and "several" in r["evidence"]]
-    ka["BOUNDS_FIX 'several functions' OVERLONG rows split into >1 unit"] = "%d of %d" % (
-        sum(1 for x in ov if x in U and int(U[x]["size"]) < (catalog.get("%08x" % x) or 0)), len(ov))
+    ka.append(("never_attempted UNLISTED_STARTS found as starts", "%d of %d" % (sum(1 for x in ul if x in starts_set), len(ul))))
+    ov = [(int(r["address"], 16), int(r["length"])) for r in bf if r["class"] == "OVERLONG" and "several" in r["evidence"]]
+    ka.append(("BOUNDS_FIX 'several functions' OVERLONG rows: more than one unit inside the original row length",
+               "%d of %d" % (sum(1 for x, l in ov if sum(1 for s in S if x <= s < x + l) > 1), len(ov))))
 
     # summary
-    funcs = [r for r in out_rows if r["kind"] == "function"]
-    L_ = []
-    w = L_.append
+    def tab(rows_):
+        c = collections.Counter(); b = collections.Counter()
+        for r in rows_: c[r["status"]] += 1; b[r["status"]] += int(r["size"])
+        return c, b
+    L_ = []; w = L_.append
     w("# Function partition of retail Fable.exe .text\n")
-    w("Generated by `tools/function_partition.py` from the retail image alone (no manifest or catalog row is used as a start).")
-    w("Landed coverage uses the dashboard's own grades (`tools/landed_metrics.py` `compute_sets`). Regenerate; never hand-edit.\n")
+    w("Generated by `tools/function_partition.py` from the retail image alone: no manifest or catalog row is used as a start.")
+    w("Landed coverage uses the dashboard's own grades (`tools/landed_metrics.py` `compute_sets`). Regenerate; never hand-edit.")
+    w("The dashboard, manifest and catalog are not changed by this tool.\n")
+    w("## Functions\n")
+    w("**Referenced** = reachable from the entry point, a code pointer in data (vtables, callback tables) or the EH tables, over")
+    w("calls, tail calls and code pointers. **Unreferenced** = found only by walking the bytes after padding (or reached only from")
+    w("such code): the linker kept them although nothing points at them (the image carries a CodeView PDB record, so it was")
+    w("linked with /DEBUG; /OPT:NOREF and no identical-COMDAT folding fit, a hypothesis).\n")
+    w("| population | status | functions | bytes |\n| --- | --- | ---: | ---: |")
+    for pop, rr in (("referenced", [r for r in funcs if r["referenced"] == "yes"]), ("unreferenced", [r for r in funcs if r["referenced"] == "no"])):
+        c, b = tab(rr)
+        for st in ("COMPLETE", "COMPLETE_NONGENUINE", "PARTIAL", "MISSING"):
+            if c[st]: w("| %s | %s | %d | %d |" % (pop, st, c[st], b[st]))
+        w("| %s | **all** | **%d** | **%d** |" % (pop, sum(c.values()), sum(b.values())))
+    c, b = tab(funcs)
+    w("| all | complete | %d (%.1f%%) | %d (%.1f%%) |" % (c["COMPLETE"], 100.0 * c["COMPLETE"] / len(funcs),
+                                                        b["COMPLETE"], 100.0 * b["COMPLETE"] / max(sum(b.values()), 1)))
+    w("")
+    twins = sum(1 for r in inc_un if r["identical_to_landed"])
+    w("- Unreferenced incomplete functions byte-identical to a landed function: %d of %d (same bytes, not necessarily the" % (twins, len(inc_un)))
+    w("  same source function). Listed in `UNREFERENCED_INCOMPLETE_*.tsv` (%d shards)." % shard)
+    rm = [r for r in inc_ref]
+    w("- Referenced incomplete functions: %d (`REFERENCED_INCOMPLETE.tsv`). With a manifest row: %d. Without one: %d, of which"
+      % (len(rm), sum(1 for r in rm if r["manifest_row"] == "yes"), sum(1 for r in rm if r["manifest_row"] == "no")))
+    w("  %d are in `manifest-gaps.tsv` or a Ghidra labels file (second source) and %d are found only by this scan." % (
+        sum(1 for r in rm if r["manifest_row"] == "no" and (r["in_manifest_gaps"] or r["in_ghidra_labels"])),
+        sum(1 for r in rm if r["manifest_row"] == "no" and not (r["in_manifest_gaps"] or r["in_ghidra_labels"]))))
+    oth = collections.Counter((r["kind"], r["status"] if r["kind"] != "eh_thunk" else "parent " + (r["parent_status"] or "?"))
+                              for r in out_rows if r["kind"] != "function")
+    w("- Other units: " + "; ".join("%s %s %d" % (k, s, v) for (k, s), v in sorted(oth.items())) + ". EH thunks (10 bytes,")
+    w("  `mov eax, FuncInfo ; jmp __CxxFrameHandler`) are emitted with their parent and no row covers them, so their bytes are not")
+    w("  verified by any landed row; they are counted with the parent, not as functions.\n")
     w("## Byte accounting of .text (%d bytes)\n" % n)
     w("| bucket | bytes |\n| --- | ---: |")
     for k, v in acct.items(): w("| %s | %d |" % (k, v))
     w("| **total** | **%d** |\n" % sum(acct.values()))
-    w("## Units by kind and status\n")
-    w("| kind | status | units | bytes |\n| --- | --- | ---: | ---: |")
-    for (k, st), c in sorted(stat.items()): w("| %s | %s | %d | %d |" % (k, st, c, stat_bytes[(k, st)]))
-    w("")
-    tc = collections.Counter(r["tier"] for r in funcs)
-    w("Functions by start evidence tier: " + ", ".join("%s %d" % kv for kv in sorted(tc.items())) + ".\n")
+    big = sorted([(hi - lo, lo) for lo, hi in pad if hi - lo >= 256], reverse=True)
+    w("Padding: %d bytes in %d alignment runs of 15 bytes or less; %s." % (
+        sum(hi - lo for lo, hi in pad if hi - lo <= 15), sum(1 for lo, hi in pad if hi - lo <= 15),
+        ", ".join("%d bytes of int3 at 0x%08X" % (s, tlo + lo) for s, lo in big)))
+    w("Unexplained: %d bytes in %d runs (`UNEXPLAINED.tsv`); %d of them are covered by landed rows (code the scan did not reach,"
+      % (sum(r["size"] for r in ur), len(ur), sum(r["landed_bytes"] for r in ur)))
+    w("mostly hand-written MMX / table code); the rest is data kept in .text.\n")
     w("## Against the manifest\n")
-    w("- manifest rows: %d; rows at a unit start: %d; rows that are not a unit start: %d (`ROW_NOT_START.tsv`)" % (
+    w("- manifest rows: %d; at a unit start: %d; not a unit start: %d (`ROW_NOT_START.tsv`)" % (
         len(man), sum(1 for x in man if x in starts_set), len(rns)))
-    w("- units with no manifest row: %d (`NO_ROW.tsv`), of them functions: %d" % (
-        sum(1 for r in out_rows if r["manifest_row"] == "no"), sum(1 for r in funcs if r["manifest_row"] == "no")))
-    w("- conflicts (start with call/data evidence reached inside another body): %d (`CONFLICTS.tsv`)" % len(P.conflicts))
-    w("- catalog rows whose `length` differs from their hex bytes: %d" % len(len_mismatch))
-    w("")
-    w("## Calibration\n")
-    w("- landed rows that start a unit: %d; catalog length equals span: %d (%.2f%%); the rest are in `CALIBRATION.tsv`" % (
+    w("- functions with no manifest row: %d (referenced %d, unreferenced %d)" % (
+        sum(1 for r in funcs if r["manifest_row"] == "no"), sum(1 for r in funcs if r["manifest_row"] == "no" and r["referenced"] == "yes"),
+        sum(1 for r in funcs if r["manifest_row"] == "no" and r["referenced"] == "no")))
+    w("- catalog rows whose `length` differs from their hex bytes: %d\n" % len(len_mismatch))
+    w("## Calibration (error bar)\n")
+    w("- landed rows that start a unit: %d; catalog length equals the scanned span: %d (%.2f%%); the rest in `CALIBRATION.tsv`" % (
         tot, agree, 100.0 * agree / max(tot, 1)))
-    for k, v in ka.items(): w("- %s: %s" % (k, v))
+    ti = collections.Counter(r["tier"] for r in inside)
+    w("- unit starts strictly inside a landed row (false splits or real multi-function rows): %d (%s) of %d functions (`STARTS_INSIDE_LANDED.tsv`)"
+      % (len(inside), ", ".join("%s %d" % kv for kv in sorted(ti.items())), len(funcs)))
+    w("- conflicts (a start with call / data evidence reached inside another body): %d (`CONFLICTS.tsv`)" % len(P.conflicts))
+    for k, v in ka: w("- %s: %s" % (k, v))
     w("")
     open(os.path.join(a.commit_dir, "SUMMARY.md"), "w", encoding="utf-8").write("\n".join(L_) + "\n")
     print("\n".join(L_))
+    with open(os.path.join(a.out, "FUNCTIONS.tsv"), "w", encoding="utf-8") as f:
+        cols = list(out_rows[0].keys())
+        f.write("\t".join(cols) + "\n")
+        for r in out_rows: f.write("\t".join(str(r.get(c, "")) for c in cols) + "\n")
 
 
 if __name__ == "__main__":

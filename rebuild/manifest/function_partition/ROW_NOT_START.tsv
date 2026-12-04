@@ -1,0 +1,123 @@
+address	module	name	source	landed	where	host_name	host_status	dropped_as
+004199c0	_global	HeroAbility_StringToID		no	inside 00419880 (function)		MISSING	
+0041a980	CSprite	DrawWithRenderManager		yes	unexplained bytes after 0041a8d0	NUISystem::CSprite::Initialise	COMPLETE	
+0042bec0	std	_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>		yes	unexplained bytes after 0042bead	CTCInventoryWeapons::AddComponentToAvailableWeaponsEntries	COMPLETE	
+004a1c41	_global	Catch@004a1c41		no	inside 004a1840 (function)	CWorld::Load	COMPLETE	
+004a1c8e	CTCTrophy	OnShowTrophyInitialise		no	inside 004a1840 (function)	CWorld::Load	COMPLETE	
+004ca019	CThing	ConstructFromParams		no	inside 004ca010 (function)	CThing::ConstructFromParams	COMPLETE	
+005239cd	_global	CThingDeadCreature_SavePersistentState		no	inside 005239c0 (function)	CThingManager::RuntimeSaveEntities	COMPLETE	
+00537e70	_global	ContainerUI_HandleMouseInput		no	inside 005379f5 (function)	NUISystem::CList::ComputeChildrenVisibility	COMPLETE	
+00557840	NUISystem::CKeyRedefiner	ResetButtonCounts		yes	unexplained bytes after 00557820		MISSING	
+00564d5d	_Copy_impl<CAppearanceModifierGraphics::CEntry*,CAppearanceModifierGraphics	_Copy_impl<CAppearanceModifierGraphics::CEntry*,CAppearanceModifierGraphics::CEntry*>		no	inside 00564d50 (function)	std::char_traits<char>::copy	COMPLETE	
+005df1c0	_global	CCountedPointer_Release_005df1c0		yes	inside 005dedc0 (function)	CVectorMap::SortAndTrim	PARTIAL	
+005df4b0	_global	sub_005df4b0	gapscan	yes	inside 005dedc0 (function)	CVectorMap::SortAndTrim	PARTIAL	
+005e3920	CArray<std::pair<unsigned long, CAnimationEntry> >	DeallocateUnusedMemory		yes	unexplained bytes after 005e38c0	CVectorMap<unsigned long, CAnimationEntry, CKeyPairCompareLess<unsigned long, CAnimationEntry>>::Insert	COMPLETE	
+005eadd6	CTCTavernGame	SetStateAfterYesNoAlt		no	inside 005eadc0 (function)	CTCTavernGame::SetStateAfterYesNoAlt	COMPLETE	
+005eaf46	CTCInventoryMap	SetStateAfterYesNo_mid		no	inside 005eaf30 (function)	CTCTavernGame::SetStateAfterYesNo	COMPLETE	
+005eb08d	CTCInventoryMap	SetStateAfterOK_mid		no	inside 005eb080 (function)	CTCTavernGame::SetStateAfterOK	COMPLETE	
+00695400	NCreatureAction::CActionEventTriggerParticle	CActionEventTriggerParticle		yes	inside 006953e0 (function)	NCreatureAction::CActionEventTriggerParticle::Alloc	PARTIAL	
+006955f0	NCreatureAction::CActionEventExplosion	CActionEventExplosion		yes	inside 006955d0 (function)	NCreatureAction::CActionEventExplosion::Alloc	PARTIAL	
+00695690	NCreatureAction::CActionEventAddObject	CActionEventAddObject		yes	inside 00695670 (function)	NCreatureAction::CActionEventAddObject::Alloc	PARTIAL	
+0070e6a0	CAnimateThing	GetMeshAnims		yes	unexplained bytes after 0070e680	CAnimateThing::GetPMeshAnims	COMPLETE	
+00722f30	std::vector<CTCSmokeGenerator::CGenerationPos, std::allocator<CTCSmokeGenerator::CGenerationPos>>	operator=		yes	unexplained bytes after 00722ef0	std::vector<CTCSmokeGenerator::CGenerationPos, std::allocator<CTCSmokeGenerator::CGenerationPos>>::_M_clear	COMPLETE	
+0074b77c	_global	CTCCreatureGenerator_SpawnInArea		no	inside 0074b770 (function)	CTCCreatureGenerator::InitialiseCreatureGenerator	COMPLETE	
+0074bc30	CTCCreatureGenerator	DrawDebugInfo		no	inside 0074bc20 (function)	CTCCreatureGenerator::DrawDebugInfo	COMPLETE	
+00778c00	std::vector	operator=		yes	unexplained bytes after 00778be0	CTCFamilyMember::GetClassTypeName	COMPLETE	
+007c977c	CTCCreatureGeneratorCreator	OnSerialise		no	inside 007c9770 (function)	CTCCreatureGeneratorCreator::OnSerialise	COMPLETE	
+007fa26c	CTCActionUseBuyHouse	OnCreate		no	inside 007fa230 (function)		MISSING	
+007fae34	CPersistContext_TransferableVector<CHeroMarriageInfo>	Resize		no	inside 007fac80 (function)	std::__introsort_loop	COMPLETE	
+0080aad1	CTCActionUseBuyHouse	OnCreate		no	inside 0080aa60 (function)	__linear_insert<CTargetPoint*, CTargetPoint, CThingCompare_BestForTargeting2>	COMPLETE	
+0080bfec	CPersistContext_TransferableVector<CHeroMarriageInfo>	Resize		no	inside 0080bd30 (function)	std::__introsort_loop	COMPLETE	
+0082c770	std::list<CMiniMapDisplay::CMarkerInfo>	remove_if<CMiniMapDisplay::CIsMarkerBoundToThing>		yes	unexplained bytes after 0082c720	std::find_if	COMPLETE	
+00874e00	NCameraModes::CPCMouseLook	CPCMouseLook		yes	unexplained bytes after 00874dc0		MISSING	
+008f92ef	_global	Catch@008f92ef		no	inside 008f8f50 (function)	LHNetworkLib::LSocket::Send	COMPLETE	
+008f92fd	_gapscan	sub_008f92fd	gapscan	no	inside 008f8f50 (function)	LHNetworkLib::LSocket::Send	COMPLETE	
+00918230	CAIStateGroup_GazeOutside	CAIStateGroup_GazeOutside		yes	unexplained bytes after 00918190	CAIStateGroup_Gaze::CAIStateGroup_Gaze	COMPLETE	
+009182b0	CAIStateGroup_GazeAtHome	CAIStateGroup_GazeAtHome		yes	unexplained bytes after 00918190	CAIStateGroup_Gaze::CAIStateGroup_Gaze	COMPLETE	
+00919a40	CAIStateGroup_BuyFromSeller	CAIStateGroup_BuyFromSeller		yes	unexplained bytes after 00919a30	CAIStateGroup_BuyFromSeller::BoughtSomething	COMPLETE	
+009277cb	_Tree<std::_Tmap_traits<long,CCharString,std::less<long>,std::allocator<std	_Tree<std::_Tmap_traits<long,CCharString,std::less<long>,std::allocator<std::pair<long_const_,CCharString>_>,0>_>		no	inside 00927740 (function)	std::__linear_insert	COMPLETE	
+00997330	std::vector<char>	reserve		yes	unexplained bytes after 009972e0	CArray<char>::DeallocateMemory	COMPLETE	
+009f5de9	_global	Catch@009f5de9		yes	inside 009f5d70 (function)	CInputManager::LoadAllEventPackages	COMPLETE	
+00a43e30	_global	CVertexBufferWin32_SizeofElements		no	inside 00a43df0 (function)		MISSING	
+00a446ce	_global	NScript_CIngredientOwner_RunThread		no	inside 00a446a0 (function)	CSuspendableProcessMicrothread::ThreadEntry	COMPLETE	
+00a446f4	_global	Catch@00a446f4		yes	inside 00a446a0 (function)	CSuspendableProcessMicrothread::ThreadEntry	COMPLETE	
+00a446fa	CIngredientOwner	Init		no	inside 00a446a0 (function)	CSuspendableProcessMicrothread::ThreadEntry	COMPLETE	
+00a44719	_global	NScript_MicroThread_Idle		no	inside 00a446a0 (function)	CSuspendableProcessMicrothread::ThreadEntry	COMPLETE	
+00a46594	_global	GetDefaultVal<CObjectAugmentationParticleSet>		no	inside 00a46530 (function)	std::__linear_insert	COMPLETE	
+00a99840	C3DAnimFileSaver	SaveAnimFileCompressed		yes	inside 00a996d0 (function)	C3DAnimFileLoader::~C3DAnimFileLoader	PARTIAL	
+00aa7540	CChunkedFileLoader	~CChunkedFileLoader		yes	unexplained bytes after 00aa7510	CChunkedFileLoader::CChunkedFileLoader	COMPLETE	
+00abed70	std::vector<C3DVertex2>	push_back		yes	unexplained bytes after 00abed30		MISSING	
+00afb7c0	NParticleEngine::CPSCRenderSprite	CPSCRenderSprite		yes	unexplained bytes after 00afae50	NParticleEngine::CPSCRenderSprite::AddToBoundingSphere	MISSING	
+00b012e0	NParticleEngine::CPSCRenderMesh	CPSCRenderMesh		yes	unexplained bytes after 00b01250	NParticleEngine::CPSCRenderMesh::ClearAllPrimitives	COMPLETE	
+00b09360	NParticleEngine::CPSCSingleSprite	CPSCSingleSprite		yes	unexplained bytes after 00b087c0	NParticleEngine::CPSCSingleSprite::PreparePrimitives	COMPLETE	
+00b0c9c0	NParticleEngine::CPSCUpdateNormal	CPSCUpdateNormal		yes	unexplained bytes after 00b0c910	NParticleEngine::CPSCUpdateNormal::PreparePrimitives	COMPLETE	
+00b103f0	NParticleEngine::CPSCEmitterGeneric	CPSCEmitterGeneric		yes	unexplained bytes after 00b10360	NParticleEngine::CPSCEmitterGeneric::ChangeOrientation	COMPLETE	
+00b16eb0	NParticleEngine::CPSCOrbit	CPSCOrbit		yes	unexplained bytes after 00b16d50	NParticleEngine::CPSCOrbit::StartUpdate	COMPLETE	
+00b2c4e0	CEngineSurfaceCompositionManager	AddCustomMorphTexture		yes	unexplained bytes after 00b2c460	CEngineSurfaceCompositionManager::AddSurface	COMPLETE	
+00b2d9f0	CEngineSurfaceCompositionManager	UpdateDiskCache		yes	unexplained bytes after 00b2d330	CEngineSurfaceCompositionManager::UpdateDiskCacheTexture	COMPLETE	
+00b31e90	CEnginePrimitiveRenderer	SetPrimitiveAnimation		yes	unexplained bytes after 00b31e80		MISSING	
+00b31ec0	CEnginePrimitiveRenderer	SetPrimitivePosition		yes	unexplained bytes after 00b31e80		MISSING	
+00b31ef0	CEnginePrimitiveRenderer	AddChildPrimitive		yes	unexplained bytes after 00b31e80		MISSING	
+00b31f20	CEnginePrimitiveRenderer	SetChildPrimitive		yes	unexplained bytes after 00b31e80		MISSING	
+00b31f50	CEnginePrimitiveRenderer	GetChildPrimitiveHandle		yes	unexplained bytes after 00b31e80		MISSING	
+00b31f70	CEnginePrimitiveRenderer	SetChildPrimitive		yes	unexplained bytes after 00b31e80		MISSING	
+00b31fa0	CEnginePrimitiveRenderer	ClearChildPrimitive		yes	unexplained bytes after 00b31e80		MISSING	
+00b31fc0	CEnginePrimitiveRenderer	ClearAllChildPrimitives		yes	unexplained bytes after 00b31e80		MISSING	
+00b321b0	CEnginePrimitiveRenderer	CollectPrimitiveStatsForArea		yes	unexplained bytes after 00b32190		MISSING	
+00b33390	CEnginePrimitiveRenderer	ProcessPrimitiveStats		yes	unexplained bytes after 00b33010	CEnginePrimitiveRenderer::Render	COMPLETE	
+00b3a180	CEnginePrimitiveAttachmentManager	SetAttachedPrimitive		yes	unexplained bytes after 00b3a110	CEnginePrimitiveAttachmentManager::FrameStart	COMPLETE	
+00b3b1f0	CEngineResourceManager	AllocateExternalTextureFromResourcePools		yes	unexplained bytes after 00b3b1a0	CEngineResourceManager::DefragmentBuffers	COMPLETE	
+00b3b5b0	CEngineResourceManager	FreeExternalTextureFromResourcePools		yes	unexplained bytes after 00b3b5a0		MISSING	
+00b401e0	CEngineWorldMap	OnGameMapLoaded		yes	unexplained bytes after 00b40070	CEngineWorldMap::AutoBuildWorldMapGrid	COMPLETE	
+00b40230	CEngineWorldMap	OnGameMapUnloaded		yes	unexplained bytes after 00b40070	CEngineWorldMap::AutoBuildWorldMapGrid	COMPLETE	
+00b42390	CEngineWorldMap	SetMapVisibility		yes	unexplained bytes after 00b420f0	CEngineWorldMap::CEngineWorldMap::OpenMapFile	COMPLETE	
+00b423b0	CEngineWorldMap	SetMapVisibilityAllMaps		yes	unexplained bytes after 00b420f0	CEngineWorldMap::CEngineWorldMap::OpenMapFile	COMPLETE	
+00b428e0	CEngineWorldMap	SetStaticMapFileForUse		yes	unexplained bytes after 00b42750	CEngineWorldMap::OpenStaticMaps	COMPLETE	
+00b42ed0	CEngineWorldMap	SetWorld		yes	unexplained bytes after 00b42e70	CEngineWorldMap::~CEngineWorldMap	COMPLETE	
+00ba115c	CEnginePrimitiveManagerStaticMeshesBase	RenderPrimitive		no	inside 00ba1140 (function)	CEnginePrimitiveManagerStaticMeshesBase::CEnginePrimitiveManagerStaticMeshesBase::RenderPrimitive	COMPLETE	
+00bc3f3d	CEnginePrimitiveManagerParticleLineGroup	RenderSubPrimitive		no	inside 00bc3f30 (function)	CEnginePrimitiveManagerParticleLineGroup::RenderSubPrimitive	COMPLETE	
+00bd71cc	CEnginePrimitiveManagerAnimatedMeshesBase	RenderPrimitive		no	inside 00bd71b0 (function)	CEnginePrimitiveManagerAnimatedMeshesBase::CEnginePrimitiveManagerAnimatedMeshesBase::RenderPrimitive	COMPLETE	
+00bfeea9	_gapscan	sub_00bfeea9	gapscan	no	inside 00bfee7a (function)	__ArrayUnwind	COMPLETE	reached
+00bfef20	CFrameData	ReleaseTexture		no	inside 00bfeed8 (function)	`eh_vector_destructor_iterator'	COMPLETE	reached
+00c003e0	WINMM.DLL	timeGetTime	boundary	yes	unexplained bytes after 00bff012		MISSING	
+00c003e6	WSOCK32.DLL	#115	boundary	yes	unexplained bytes after 00bff012		MISSING	
+00c0bf9b	_global	CCharString_CopyRange_FromOffset		no	inside 00c0bf90 (function)	CString::AllocCopy	COMPLETE	
+00c120a0	CSoundEventManager	StopEventsWithField18		yes	inside 00c12040 (function)	CV_BordelloScript::HeroWorksInBrothel	PARTIAL	
+00c25e00	CBankFileAsyncData	FreeBuffer		yes	unexplained bytes after 00c25de0	CTCOnHeroPush::IsAngry	COMPLETE	
+00c29a30	_global	Catch@00c29a30		no	inside 00c298d0 (function)	std::vector<CHandleBasedMemoryPool::CHandleInfo>::_Insert_n	MISSING	
+00c29a3c	_global	Catch@00c29a3c		no	inside 00c298d0 (function)	std::vector<CHandleBasedMemoryPool::CHandleInfo>::_Insert_n	MISSING	
+00c336b0	CRenderTargetOwner_00c336b0	SetTarget		yes	inside 00c336a0 (function)	Static_UpdateRenderState_on_0143bb58_00c336a0	PARTIAL	
+00c36140	_unattributed	~CClass_00c36140		yes	unexplained bytes after 00c36120	CSemaphore::CSemaphore	COMPLETE	
+00c36180	CResourceWorld	AllocateFor		yes	unexplained bytes after 00c36170	CSemaphore::Release	COMPLETE	
+00c37990	CEntryHost_00c37990	CreateEntry		yes	unexplained bytes after 00c37980	sub_00c37980	COMPLETE	
+00c3d310	CVtable_012B5870	SetSign8C		yes	unexplained bytes after 00c3d2f0	CVtable_012B5870::SetWord88	COMPLETE	
+00c3d3e0	CLibpkStateA4	SetFloat9C		yes	unexplained bytes after 00c3d390	CLibpkStateA4::SetFloat94	COMPLETE	
+00c3d460	CShaderRenderManager	OnPostViewportChanged		yes	unexplained bytes after 00c3d440	CVtable_012B5870::SetDefaultStateCallback	COMPLETE	
+00c3d470	CCodaContext	Process		yes	unexplained bytes after 00c3d440	CVtable_012B5870::SetDefaultStateCallback	COMPLETE	
+00c3dcd0	CTCHeroStats::CTCHeroStats	CreateCharacterMorphAction		yes	unexplained bytes after 00c3db80	CCodaContext::Create3DSource	COMPLETE	
+00c45810	CAmbientCube	UpdateDistances		yes	unexplained bytes after 00c457e0	CFractal::NewFractalData	COMPLETE	
+00c46e20	_global	operator<(C2DVector const &, C2DVector const &)		yes	unexplained bytes after 00c46df0		MISSING	
+00c48960	_unattributed	ProcessMessage_CMailboxQueue_00c48960		yes	unexplained bytes after 00c48860	PKCMailbox_ProcessMessage	COMPLETE	
+00c61c50	_global	SetMemberConst_00c61c50		yes	unexplained bytes after 00c61c00	CPKArray::GetRandom	COMPLETE	
+00c75010	CFloatDiffuser	Clear		yes	unexplained bytes after 00c75000	CFloatDiffuser::Release	COMPLETE	
+00c78a10	_global	Graphics_RenderTextWithConditionalEffects		yes	unexplained bytes after 00c78970	BuildKernelRows4	COMPLETE	
+00c7baf0	_global	ResampleMonoFIR		yes	unexplained bytes after 00c7ba00	BuildKernelRows8	COMPLETE	
+00c8f050	libvorbis	vorbis_synthesis_halfrate_p		yes	unexplained bytes after 00c8f030	libvorbis::vorbis_synthesis_halfrate	COMPLETE	
+00ca7500	CBaseFilter	NonDelegatingQueryInterface		yes	unexplained bytes after 00ca74e0		MISSING	
+00ca8b50	CBaseInputPin	BreakConnect		yes	unexplained bytes after 00ca8ac0	CBaseInputPin::NotifyAllocator	COMPLETE	
+00caa860	CBaseMediaFilter	SetSyncSource	boundary	yes	inside 00caa7f0 (function)		PARTIAL	
+00caa8d0	CBaseMediaFilter	GetSyncSource	boundary	yes	inside 00caa7f0 (function)		PARTIAL	
+00caa9c0	CBaseMediaFilter	Run	boundary	yes	inside 00caa7f0 (function)		PARTIAL	
+00caccb0	CUnknown	NonDelegatingQueryInterface		yes	unexplained bytes after 00cacc80	CUnknown::CUnknown	COMPLETE	
+00cafcc0	_global	ScalarDeletingDtor_00cafcc0		yes	inside 00cafcb0 (function)		PARTIAL	
+00cafd70	CLockedAudioObject00cafd90	`scalar deleting destructor'		yes	inside 00cafd60 (function)	CRendererPosPassThru::`scalar deleting destructor'	PARTIAL	
+00cb0940	_global	AMGetWideString		yes	unexplained bytes after 00cb0920		MISSING	
+00ce6d00	NScript::CGameflowScript	DeclareGossipCategories	boundary	yes	inside 00ce6cf0 (function)	NScript::CGameflowScript::Init	COMPLETE	
+00d2988b	CHookCoastTeleporter	Main		no	inside 00d29880 (function)	NScript::CQ_EndGameScript::CHookCoastTeleporter::Main	COMPLETE	
+00d3b410	CGameflowScript	DeclareGossipCategories		yes	inside 00d3b3d0 (function)	NScript::CQ_GuildTrainingScript::Init	PARTIAL	
+00d6bb91	_global	Quest_EnemyGuard_Monitor		no	inside 00d6bb80 (function)	NScript::CQ_HangingTreeEvilScript::SpawnEnemies	COMPLETE	
+00d9f1b0	NScript::CQ_MinionCampScript	OnMinionKilled		yes	inside 00d9f1a0 (function)	NScript::CQ_MinionCampScript::CMC_Minion::OnPredicateFail	PARTIAL	
+00d9f200	NScript::CQ_MinionCampScript	StartMinionSpawnTimer	gapscan	yes	inside 00d9f1a0 (function)	NScript::CQ_MinionCampScript::CMC_Minion::OnPredicateFail	PARTIAL	
+00dd1af0	NScript::CQ_OrchardFarmRaidScript	DoMultiplierCutscene		yes	inside 00dd1ac0 (function)	NScript::CQ_OrchardFarmRaidScript::CM_WhisperFarmRaidIntro::Main	COMPLETE	
+00f3fbe0	CFrameData	ReleaseTexture		no	inside 00f3fb96 (function)	`eh_vector_constructor_iterator'	COMPLETE	reached
+0132d470	_global	InvalidDecode_HaltStub		no	outside .text			
