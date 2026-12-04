@@ -15,6 +15,9 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   The stripifier rows are now include-only rows of the 0x00F3E120 compiland (owner choice), BuildRings 0x00F3D980 landed,
   0x00F3F820 is respelt vector<CArray<unsigned short> >::_M_clear; 0x00F3EA50 stays DIFFER(2379v2379)
   (`rebuild/candidates/manual/pending/2026-12-04_stripifier_tu/README.md`).
+  Interior rows: 31 unmatched rows lie inside landed parents (catch blocks, jump targets, CRT SEH blocks), so they cannot
+  land on their own and stay in the manifest pending an owner ruling; 35 unlisted helpers sit in two gaps; 0x00C298D0 waits
+  on the genuine VC7.1 `<vector>` (`rebuild/candidates/manual/pending/2026-12-04_interior_rows/README.md`).
   `verify_and_land.py` now matches anonymous-namespace leaves with the `?A0x` hash digits wildcarded.
 - Owner-approved checker changes from the Codex review (ranks 3, 10 EH iterators, 18, 45) are in `reloc_identity.py` /
   `msvc_demangle.py`; 4 rows gain a strict pass, none lost (`docs/journal/2026-12/2026-12-04_checker_adoptions.md`). Ranks 41, 19,

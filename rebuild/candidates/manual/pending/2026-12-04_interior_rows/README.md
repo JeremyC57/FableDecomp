@@ -1,0 +1,50 @@
+# Interior rows: unmatched rows inside landed functions (2026-12-04, account A)
+
+The owner asked to land the "not separate functions" rows together with their parents. A sweep of every unlanded
+manifest row against the extents of the landed catalog rows found **31 unmatched rows whose address lies inside a
+landed parent**, not the 18 first estimated. Every parent is already landed with its full retail length matching, so
+nothing new could land: the bytes at these addresses are already matched, as part of the parent's compiled body.
+"They count once their parent lands" was wrong: the parents have landed and these rows still do not count, because
+the coverage tools count manifest rows, and these manifest rows are not function starts.
+
+How each one is reached (capstone linear sweep of the parent, `.rdata` reference scan of the whole image):
+
+| kind | rows |
+| --- | --- |
+| branch target of a jump inside the parent | 004a1c8e, 00564d5d, 007fae34, 0080aad1, 0080bfec, 008f92fd, 009277cb, 00a446ce, 00a446fa, 00a44719, 00a46594, 00ba115c, 00bd71cc |
+| reached by fallthrough from the previous instruction of the parent | 004ca019, 005239cd, 00537e70, 005eadd6, 005eaf46, 005eb08d, 0074b77c, 0074bc30, 007c977c, 00bc3f3d, 00c0bf9b, 00d2988b, 00d6bb91 |
+| catch block (handler of a FuncInfo HandlerType in `.rdata`) | 004a1c41 (.rdata 01369280), 008f92ef (.rdata 01369324) |
+| SEH filter / `__finally` block of a CRT EH helper (scopetable in `.rdata`) | 00bfeea9, 00bfef20, 00f3fbe0 |
+
+No row has a `call`/`jmp rel32` from outside its parent. Every row now has a BOUNDS_FIX `skip` line (14 new lines, pool
+`interior-2026-12-04`, with the evidence), and its UNMATCHED status says which parent it is in.
+
+**Not done (owner decision):** the rows stay in `rebuild/manifest/functions.tsv`. Removing them would raise the
+coverage figures without new code, and no earlier commit removed a manifest row (the earlier MIDSTART lines in
+BOUNDS_FIX were never in the manifest). If the owner rules them out, the change is 31 lines out of the manifest
+plus the same 31 out of UNMATCHED_ROWS / UNMATCHED_NOW. `sync_manifest_from_catalog.py` would not re-add them,
+because none of the 31 is a catalog row.
+
+**Hidden code found on the way (not in the manifest, so not counted anywhere):** after 0x00564D50
+`std::char_traits<char>::copy`, the gap 0x00564D80..0x00565030 holds 31 ret-terminated helpers (allocate/deallocate and
+begin/end/size accessors). After 0x00A46530 `std::__linear_insert`, the gap 0x00A465E0..0x00A46680 holds 4 more. So the
+unmatched total undercounts by at least these 35 functions.
+
+**Rows whose parent is not landed (outside this group):** 004199c0 and 005b9641 are not inside any catalog row.
+0x00C29A30 and 0x00C29A3C are the catch blocks of 0x00C298D0, below.
+
+## 0x00C298D0 std::vector<PKCHandleBasedMemoryPool::CHandleInfo>::_Insert_n (held)
+
+`00c298d0/` holds the park50 primary and fixture, respelt onto `libpk/PKCHandleBasedMemoryPool.h` (owner naming
+2026-12-03). It is not registered. Blockers:
+
+1. **No genuine VC7.1 RTM `<vector>` in the Linux lane.** `$FABLE_VC71/include/vector` is an older 616-line Dinkumware
+   with no `_Insert_n`: an explicit instantiation fails with C2039. The owner's `D:\Tools\vc71` headers are the ones
+   retail used; no computer folder was attached to this session to reach them.
+2. **Callee names.** The landed `_Xlen` (0x00C28DC0) and `_Ufill` (0x00C29840) carry public `QBE`/`QAE` spellings, while
+   in Dinkumware VC7.1 they are protected (`IBE`/`IAE`). 0x00C28FA0 (`Fill_Elem0x4_00c28fa0`) and 0x00C29340
+   (`UninitCopy_Dword_00c29340`) are still placeholders; with the genuine header they are `std::fill` and
+   `std::_Uninit_copy` instantiations. Strict relocs fail until these four are respelt.
+
+When the genuine header is available: build the primary with `/O2 /Oy /W3 /EHsc /Gr /MD`, respell the four callees, and
+land 0x00C29A30 and 0x00C29A3C with it.
