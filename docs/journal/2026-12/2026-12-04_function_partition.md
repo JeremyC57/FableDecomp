@@ -90,3 +90,39 @@ Start evidence: 18,126 have padding on both sides; 3,619 directly follow a termi
 3. **Dashboard.** These rows would change both the numerator and the denominator of the coverage figure.
 
 All three are owner decisions. Byte-matching itself is not the obstacle.
+
+## Referenced incomplete functions: work queue and Alloc pilot (owner: "do these", 2026-12-04)
+
+`tools/function_partition_queue.py` sorts the 1,091 referenced functions that have no manifest row into tiers and writes
+`rebuild/manifest/function_partition/REFERENCED_QUEUE.tsv`. The name is the symbol the landed callers bind, and
+it is checked against the three PDB name sets.
+
+| tier | rows | bytes |
+| --- | ---: | ---: |
+| 1: one bound PDB name, under 64 B | 606 | 17,435 |
+| 1b: one bound PDB name, 64 B or more | 184 | 110,312 |
+| 2: bound name in no PDB set, or a stand-in | 35 | 4,744 |
+| N: no binding (needs a name) | 215 | 77,598 |
+| F: tail-call or padding evidence only | 27 | 7,012 |
+| L: library signature (strmbase adjustor thunks) | 19 | 420 |
+| X: held helper gap or conflict | 5 | 1,076 |
+
+No binding has two symbols. 65 rows overlap `never_attempted/UNLISTED_STARTS.tsv`. The other 319 referenced incomplete
+functions already have manifest rows and are tracked in UNMATCHED_NOW.
+
+**Tier 1 is 530 `?Alloc@<Def>@@SIPAVCDefClassBase@@XZ` factories.** Their shapes:
+- 218 are `new` followed by a tail jump to the out-of-line constructor.
+- About 300 have the constructor inlined.
+
+The first pilot generated 40 rows on the shared class headers, copying each class's landed-sibling preamble, and
+dry-ran them under strict leaf, headers and relocs. With the manifest rows added temporarily, the result was
+4 RELOCATION_MATCH, 3 DIFFER (inlined-constructor shape) and 33 SRC_FAIL. The SRC_FAIL rows hit C2259 `cannot
+instantiate abstract class`: the class headers do not yet declare the CDefClassBase pure virtuals the class overrides
+(Transfer, Copy, GetSizeofClass).
+
+A second generator resolved those declarations through each header's existing opt-ins. Several class headers made
+`cl.exe` spin for more than 150 s under Wine (killed), so the run did not finish. Nothing was landed, and no header or
+manifest change was kept.
+
+The work is per class: a header opt-in for the overrides, the constructor declared out of line or modelled inline,
+and a behaviour test. It suits chunked agents better than one generator.

@@ -1,0 +1,1092 @@
+start	size	evidence	status	lib	conflict	unlisted_known	held_gap	xref_rule	n_symbols	symbol	pdb_sets	standin	label	gaps	ghidra	tier
+00401b60	1	code_ptr	MISSING					yes	1	?GFHardDiskError@@YIXPBD@Z	egor,fablewin			yes		1 tier1
+00401bc0	50	code_ptr	MISSING					yes	1	?GFIsSystemErrorFailure@@YI_NW4ESystemCode@@@Z	egor,fablewin			yes		1 tier1
+00404ce0	5	code_ptr	MISSING					yes	1	?FilterMessage@CIME@NUISystem@@SI_NPAUtagMSG@@@Z	egor,fablewin			yes		1 tier1
+004118c0	58	code_ptr	MISSING					yes	1	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z	egor,fablewin			yes		1 tier1
+00419028	11	code_ptr	MISSING					yes	1	?DeleteData@?$CCountedPointer@VCFontBank@@@@SIXPAX@Z	fablewin			yes		1 tier1
+0041a710	1	code_ptr	MISSING					yes	1	?DoDirtyDisc@@YIXXZ	egor,fablewin			yes		1 tier1
+0042f887	11	code_ptr	MISSING					yes	1	?DeleteData@?$CCountedPointer@VCIEngine@@@@SIXPAX@Z	fablewin			yes		1 tier1
+00433cb5	11	code_ptr	MISSING					yes	1	?DeleteData@?$CCountedPointer@VCStartupDefinitionManager@@@@SIXPAX@Z	fablewin			yes		1 tier1
+0044c065	25	code_ptr	MISSING					yes	1	?Alloc@CThingCreatureDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044c08a	25	code_ptr	MISSING					yes	1	?Alloc@CCreatureDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044c0f0	24	code_ptr	MISSING					yes	1	?Alloc@CThingBaseDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044c2e8	25	code_ptr	MISSING					yes	1	?Alloc@COpinionReactionManagerDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044eafd	11	code_ptr	MISSING					yes	1	?DeleteData@?$CCountedPointer@VCGameDefinitionManager@@@@SIXPAX@Z	egor,fablewin			yes		1 tier1
+0044f644	22	code_ptr	MISSING					yes	1	?Alloc@CInventoryItemDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044f67c	36	code_ptr	MISSING					yes	1	?Alloc@CPhysicsDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044f73d	22	code_ptr	MISSING					yes	1	?Alloc@CCarrySlotDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044f775	22	code_ptr	MISSING					yes	1	?Alloc@CSmashableDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044f7ad	22	code_ptr	MISSING					yes	1	?Alloc@CActionUseDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044f7e5	25	code_ptr	MISSING					yes	1	?Alloc@CHeroMarriageDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044f85f	36	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesDrainLifeDataDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044f8a5	36	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesForcePushDataDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044f8eb	36	code_ptr	MISSING					yes	1	?Alloc@CCreatureStatsDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044f931	22	code_ptr	MISSING					yes	1	?Alloc@CCoopSpiritDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044f9af	36	code_ptr	MISSING					yes	1	?Alloc@CBonusItemDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044f9f5	36	code_ptr	MISSING					yes	1	?Alloc@CHeroTitleDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044fa3b	22	code_ptr	MISSING					yes	1	?Alloc@CTattooDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044fa96	36	code_ptr	MISSING					yes	1	?Alloc@CHairCardDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044fd00	22	code_ptr	MISSING					yes	1	?Alloc@CCombatAbilityBlockCounterAttackDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044fd3f	22	code_ptr	MISSING					yes	1	?Alloc@CCombatAbilityFlourishCounterAttackDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044fd7e	22	code_ptr	MISSING					yes	1	?Alloc@CCombatAbilityGetHitCounterAttackDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044fdbd	22	code_ptr	MISSING					yes	1	?Alloc@CCombatAbilityStrafeDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044fdfc	22	code_ptr	MISSING					yes	1	?Alloc@CCombatAbilityUseProjectileWeaponDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044fe3b	36	code_ptr	MISSING					yes	1	?Alloc@CDragonActionSwoopDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044fe81	36	code_ptr	MISSING					yes	1	?Alloc@CDragonActionNapalmDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044ff0d	36	code_ptr	MISSING					yes	1	?Alloc@CAugmentationDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044ff53	36	code_ptr	MISSING					yes	1	?Alloc@CAbilityDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044ff99	36	code_ptr	MISSING					yes	1	?Alloc@CJackDragonDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0044ffdf	36	code_ptr	MISSING					yes	1	?Alloc@CBriarRoseDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00450025	36	code_ptr	MISSING					yes	1	?Alloc@CSnowTrollDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045006b	32	code_ptr	MISSING					yes	1	?Alloc@CGuildMasterDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004500b1	36	code_ptr	MISSING					yes	1	?Alloc@CSummonerDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004500f7	36	code_ptr	MISSING					yes	1	?Alloc@CExplosiveTrailDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00450b55	36	code_ptr	MISSING					yes	1	?Alloc@CThingMultiArrowShotDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00453b92	22	code_ptr	MISSING					yes	1	?Alloc@CHitLocationsDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004545d8	22	code_ptr	MISSING					yes	1	?Alloc@CDegradableDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004546f5	25	code_ptr	MISSING					yes	1	?Alloc@CTargetingDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004549ea	22	code_ptr	MISSING					yes	1	?Alloc@CCombatAbilityBlockUnarmedAttackDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00454a1c	22	code_ptr	MISSING					yes	1	?Alloc@CCombatAbilityBlockLightWeaponAttackDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00454a4e	22	code_ptr	MISSING					yes	1	?Alloc@CCombatAbilityBlockHeavyWeaponAttackDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00454a80	22	code_ptr	MISSING					yes	1	?Alloc@CCombatAbilityBlockProjectileWeaponAttackDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00456037	22	code_ptr	MISSING					yes	1	?Alloc@CSpecialEffectsDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00456397	22	code_ptr	MISSING					yes	1	?Alloc@CTextureReplacementDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004563e8	22	code_ptr	MISSING					yes	1	?Alloc@CAppearanceModifierDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00459308	25	code_ptr	MISSING					yes	1	?Alloc@CThingBuildingDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00459423	25	code_ptr	MISSING					yes	1	?Alloc@CThingHolySiteDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00459458	25	code_ptr	MISSING					yes	1	?Alloc@CThingMarkerDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045948d	36	code_ptr	MISSING					yes	1	?Alloc@CThingSwitchDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004594cd	25	code_ptr	MISSING					yes	1	?Alloc@CThingVillageDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00459502	25	code_ptr	MISSING					yes	1	?Alloc@CThingPhysicalSwitchDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045bd24	25	code_ptr	MISSING					yes	1	?Alloc@CInventoryDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045bd8d	36	code_ptr	MISSING					yes	1	?Alloc@CInventoryCategoryDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045bde9	36	code_ptr	MISSING					yes	1	?Alloc@CMessageEventDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045be0d	25	code_ptr	MISSING					yes	1	?Alloc@CSkyDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045c0c8	25	code_ptr	MISSING					yes	1	?Alloc@CEnvironmentDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045c0e1	22	code_ptr	MISSING					yes	1	?Alloc@CEnvironmentThemeDaySetDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045c0f7	22	code_ptr	MISSING					yes	1	?Alloc@CEngineLocalDetailGeneratorDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045c2ca	25	code_ptr	MISSING					yes	1	?Alloc@CMaterialDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045c4f4	25	code_ptr	MISSING					yes	1	?Alloc@CCombatTypeDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045c50d	22	code_ptr	MISSING					yes	1	?Alloc@CSimVoicesDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045c5c1	25	code_ptr	MISSING					yes	1	?Alloc@CThingNoiseDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045c769	22	code_ptr	MISSING					yes	1	?Alloc@CCreatureGenerationFamilyDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045cbcd	25	code_ptr	MISSING					yes	1	?Alloc@CHeroAbilityDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045cbe6	25	code_ptr	MISSING					yes	1	?Alloc@CHeroStatsDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045cdf0	22	code_ptr	MISSING					yes	1	?Alloc@CEntitySoundDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045d2b8	25	code_ptr	MISSING					yes	1	?Alloc@CRegionDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045d329	22	code_ptr	MISSING					yes	1	?Alloc@CFactionDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045d4d9	39	code_ptr	MISSING					yes	1	?Alloc@CCameraModeDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045d562	22	code_ptr	MISSING					yes	1	?Alloc@CCameraManagerDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045d5aa	36	code_ptr	MISSING					yes	1	?Alloc@CCameraManagerSetDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045d613	36	code_ptr	MISSING					yes	1	?Alloc@CHeroPostcardGeneratorDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045d70b	25	code_ptr	MISSING					yes	1	?Alloc@CExpressionDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045de51	22	code_ptr	MISSING					yes	1	?Alloc@COpinionReactionMaskDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045e2d3	22	code_ptr	MISSING					yes	1	?Alloc@COpinionDeedMaskDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045e53c	25	code_ptr	MISSING					yes	1	?Alloc@COpinionDeedEffectsDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045e5f9	39	code_ptr	MISSING					yes	1	?Alloc@CCombatDialogueDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045e645	22	code_ptr	MISSING					yes	1	?Alloc@CVillagerInteractionsDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045e7b9	22	code_ptr	MISSING					yes	1	?Alloc@COpinionPersonalityDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045f15f	25	code_ptr	MISSING					yes	1	?Alloc@COpinionSourceDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045f617	25	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesAssassinRushDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045f6f8	25	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesBattleChargeDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045f836	25	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesMultiArrowDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045faa3	25	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesBerserkDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045fd35	25	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesBulletTimeDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045fe0d	25	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesForcePushDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0045fec5	25	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesEnflameDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004600ad	25	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesPhysicalShieldDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00460116	22	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesDrainLifeDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0046016a	22	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesHealLifeDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004601c1	36	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesGhostSwordDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0046023b	22	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesTurncoatSpellDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00460289	22	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesFireballSpellDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00460439	25	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesLightningSpellDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004604b4	22	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesSummonSpellDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00460502	22	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesBurntEffectDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0046056e	22	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesElectrocutedEffectDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004605bc	36	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesDrunkennessDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0046063c	22	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesThunderLightningStormDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004608a8	25	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesDivineWrathDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004609fb	25	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesUnholyPowerDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00460a46	22	code_ptr	MISSING					yes	1	?Alloc@CSpecialAbilitiesCreatureTintDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00461188	25	code_ptr	MISSING					yes	1	?Alloc@CSoundDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004611c0	22	code_ptr	MISSING					yes	1	?Alloc@CAttackPatternDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00461329	22	code_ptr	MISSING					yes	1	?Alloc@CObjectFamilyDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004615e5	22	code_ptr	MISSING					yes	1	?Alloc@CArmourDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00461b82	22	code_ptr	MISSING					yes	1	?Alloc@CHitLocationDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00461ebd	22	code_ptr	MISSING					yes	1	?Alloc@CCombatSequenceDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00461f17	36	code_ptr	MISSING					yes	1	?Alloc@CLightningDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00461f5e	25	code_ptr	MISSING					yes	1	?Alloc@CGlobalDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00462433	25	code_ptr	MISSING					yes	1	?Alloc@CHeroCombatDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004625e2	22	code_ptr	MISSING					yes	1	?Alloc@CMeleeCombatAbilityDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00462654	36	code_ptr	MISSING					yes	1	?Alloc@CMeleeCombatKnockdownEffects@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004627dc	25	code_ptr	MISSING					yes	1	?Alloc@CThingShotDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004627f5	25	code_ptr	MISSING					yes	1	?Alloc@CThingObjectDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00462827	36	code_ptr	MISSING					yes	1	?Alloc@CCreatureAbilityDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00462864	36	code_ptr	MISSING					yes	1	?Alloc@CThingGroupDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004628a7	36	code_ptr	MISSING					yes	1	?Alloc@CPlayerDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00462945	36	code_ptr	MISSING					yes	1	?Alloc@CPlayerMovementDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00462995	36	code_ptr	MISSING					yes	1	?Alloc@CSimBuildingDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00462ae9	39	code_ptr	MISSING					yes	1	?Alloc@CEngineThemeDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00462e12	22	code_ptr	MISSING					yes	1	?Alloc@CBrainDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00462f7d	22	code_ptr	MISSING					yes	1	?Alloc@CPlayerInventoryDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00462f93	25	code_ptr	MISSING					yes	1	?Alloc@CPlayerGuiDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+00463109	22	code_ptr	MISSING					yes	1	?Alloc@CUILocaleGraphicsDef@NUISystem@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0046cde6	22	code_ptr	MISSING					yes	1	?Alloc@CAppearanceDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+0047d289	13	code_ptr	MISSING					yes	1	?PCQuitToFrontEnd@@YIXXZ	egor,fablewin			yes		1 tier1
+004b6ae0	11	code_ptr	MISSING					yes	1	?DeleteData@?$CCountedPointer@VCScriptDataBase@@@@SIXPAX@Z	fablewin			yes		1 tier1
+004cd4d0	47	code_ptr	MISSING					yes	1	?Alloc@CThing@@SIPAVCClass@@XZ	egor,fablewin			yes		1 tier1
+004d4e07	25	code_ptr	MISSING					yes	1	?Alloc@CAIScratchpadDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d7ba1	36	code_ptr	MISSING					yes	1	?Alloc@CWifeDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d7be7	36	code_ptr	MISSING					yes	1	?Alloc@CDoorDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d7c2d	36	code_ptr	MISSING					yes	1	?Alloc@CKickableDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d7c73	36	code_ptr	MISSING					yes	1	?Alloc@CLightDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d7cb9	36	code_ptr	MISSING					yes	1	?Alloc@CSpotLightDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d7cff	36	code_ptr	MISSING					yes	1	?Alloc@CHeroDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d7eb6	36	code_ptr	MISSING					yes	1	?Alloc@CPerceivedThingDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d7efc	36	code_ptr	MISSING					yes	1	?Alloc@CStealthDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d7f7b	22	code_ptr	MISSING					yes	1	?Alloc@CTrophyDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d809e	36	code_ptr	MISSING					yes	1	?Alloc@CExplodingObjectDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d80e4	36	code_ptr	MISSING					yes	1	?Alloc@CLookDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d835a	36	code_ptr	MISSING					yes	1	?Alloc@CEnemyDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d83d9	22	code_ptr	MISSING					yes	1	?Alloc@COpinionOfHeroDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8411	22	code_ptr	MISSING					yes	1	?Alloc@CShopItemDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d84c8	36	code_ptr	MISSING					yes	1	?Alloc@CTimeAppearanceFadeDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8547	36	code_ptr	MISSING					yes	1	?Alloc@CGiftDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8671	36	code_ptr	MISSING					yes	1	?Alloc@CHighlightItemDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d86f0	36	code_ptr	MISSING					yes	1	?Alloc@CHeroCentreDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8736	36	code_ptr	MISSING					yes	1	?Alloc@CBoastingPodiumDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8799	36	code_ptr	MISSING					yes	1	?Alloc@CShipDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8818	36	code_ptr	MISSING					yes	1	?Alloc@CExpressionSubDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d89ec	36	code_ptr	MISSING					yes	1	?Alloc@CGuardDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8a32	22	code_ptr	MISSING					yes	1	?Alloc@CActivateQuestDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8a6a	36	code_ptr	MISSING					yes	1	?Alloc@CCrateStackDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8ab0	36	code_ptr	MISSING					yes	1	?Alloc@COverheadDisplayDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8af6	36	code_ptr	MISSING					yes	1	?Alloc@CTavernTableDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8be1	36	code_ptr	MISSING					yes	1	?Alloc@CTavernDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8c91	36	code_ptr	MISSING					yes	1	?Alloc@CDrunkennessDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8d10	36	code_ptr	MISSING					yes	1	?Alloc@CFireballSpellLevelDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8d56	36	code_ptr	MISSING					yes	1	?Alloc@CThingDrainLifeShotDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8ec5	36	code_ptr	MISSING					yes	1	?Alloc@CGoldDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8f0b	36	code_ptr	MISSING					yes	1	?Alloc@CCoinGameObstacleDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8f51	36	code_ptr	MISSING					yes	1	?Alloc@CTavernGameCoinBaseDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d8f97	36	code_ptr	MISSING					yes	1	?Alloc@CTavernGameCoinGolfDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d9047	36	code_ptr	MISSING					yes	1	?Alloc@CDecapitationDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d90c6	36	code_ptr	MISSING					yes	1	?Alloc@CWallMountEffectsDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d910c	36	code_ptr	MISSING					yes	1	?Alloc@CFishDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d9152	36	code_ptr	MISSING					yes	1	?Alloc@CTeleporterDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d9198	36	code_ptr	MISSING					yes	1	?Alloc@CHeroSpecialMovementDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d91de	36	code_ptr	MISSING					yes	1	?Alloc@CResurrectionItemDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d9224	36	code_ptr	MISSING					yes	1	?Alloc@CKrakenTentacleDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d926a	36	code_ptr	MISSING					yes	1	?Alloc@CAICreatureWillPowerIndicatorDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d9321	36	code_ptr	MISSING					yes	1	?Alloc@CFishingRodDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d93a0	36	code_ptr	MISSING					yes	1	?Alloc@CNymphDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d93e6	36	code_ptr	MISSING					yes	1	?Alloc@CSummonDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d94c8	36	code_ptr	MISSING					yes	1	?Alloc@CTCVolumeContainmentTrackerDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d9629	36	code_ptr	MISSING					yes	1	?Alloc@CWillResponseDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d96dd	36	code_ptr	MISSING					yes	1	?Alloc@CBettingDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d97e9	36	code_ptr	MISSING					yes	1	?Alloc@COracleMinigameDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d9882	36	code_ptr	MISSING					yes	1	?Alloc@CLightningOrbDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004d98c8	36	code_ptr	MISSING					yes	1	?Alloc@CHasNameDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004da767	36	code_ptr	MISSING					yes	1	?Alloc@CCarryableDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004da7f3	22	code_ptr	MISSING					yes	1	?Alloc@CBedDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004da82b	36	code_ptr	MISSING					yes	1	?Alloc@CSmokeGeneratorDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004da871	36	code_ptr	MISSING					yes	1	?Alloc@CCreatureNavigationDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004daa0e	36	code_ptr	MISSING					yes	1	?Alloc@CReadableDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004dfe62	22	code_ptr	MISSING					yes	1	?Alloc@CCarryingDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e0148	22	code_ptr	MISSING					yes	1	?Alloc@CBuyableHouseDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e0513	22	code_ptr	MISSING					yes	1	?Alloc@CCreatureGeneratorDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e0b4b	22	code_ptr	MISSING					yes	1	?Alloc@CCreatureModeDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e0d4c	22	code_ptr	MISSING					yes	1	?Alloc@CBossDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e0db9	22	code_ptr	MISSING					yes	1	?Alloc@CFishingDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e0f9c	22	code_ptr	MISSING					yes	1	?Alloc@CTurncoatDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e11c3	25	code_ptr	MISSING					yes	1	?Alloc@CTavernGameSpotTheAdditionDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e13ad	22	code_ptr	MISSING					yes	1	?Alloc@CKrakenDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e213b	25	code_ptr	MISSING					yes	1	?Alloc@CVillageDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e2333	22	code_ptr	MISSING					yes	1	?Alloc@CQuestCardDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e26bc	25	code_ptr	MISSING					yes	1	?Alloc@CShopDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e27ae	22	code_ptr	MISSING					yes	1	?Alloc@CExperienceDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e2809	22	code_ptr	MISSING					yes	1	?Alloc@CHeroSuitDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e2afa	22	code_ptr	MISSING					yes	1	?Alloc@CParticleAttacherDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e2d3b	25	code_ptr	MISSING					yes	1	?Alloc@CTavernGameDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e2d70	25	code_ptr	MISSING					yes	1	?Alloc@CTavernGameShoveHaPennyDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e3290	22	code_ptr	MISSING					yes	1	?Alloc@CRumbleDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e32e3	22	code_ptr	MISSING					yes	1	?Alloc@CSoundAtmospheresDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e3c81	22	code_ptr	MISSING					yes	1	?Alloc@CContainerRewardHeroDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e3d15	25	code_ptr	MISSING					yes	1	?Alloc@CWeaponDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e3dc3	22	code_ptr	MISSING					yes	1	?Alloc@CFlammableDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e3dd9	22	code_ptr	MISSING					yes	1	?Alloc@CSkeletalMorphDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e4219	22	code_ptr	MISSING					yes	1	?Alloc@CHeroMorphDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e4477	22	code_ptr	MISSING					yes	1	?Alloc@CClockDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e45ce	36	code_ptr	MISSING					yes	1	?Alloc@CMazeBattleDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e4667	36	code_ptr	MISSING					yes	1	?Alloc@CWhisperBattleDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e46a4	36	code_ptr	MISSING					yes	1	?Alloc@CWaspQueenBattleDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e4748	39	code_ptr	MISSING					yes	1	?Alloc@CJackOfBladesBattleDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e47bf	36	code_ptr	MISSING					yes	1	?Alloc@CScorpionKingBattleDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e4883	36	code_ptr	MISSING					yes	1	?Alloc@CBalverineBattleDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e5cf2	22	code_ptr	MISSING					yes	1	?Alloc@CTrapDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e60d8	22	code_ptr	MISSING					yes	1	?Alloc@CReplaceableMeshDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e6232	22	code_ptr	MISSING					yes	1	?Alloc@CIdleSchedulerDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004e6cf3	36	code_ptr	MISSING					yes	1	?Alloc@CAreaOfEffectAttackDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004eba6e	22	code_ptr	MISSING					yes	1	?Alloc@CAnimatingObjectDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004ebae7	25	code_ptr	MISSING					yes	1	?Alloc@CHeroExperienceDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1 tier1
+004fb260	20	code_ptr	MISSING					yes	1	?CThingPhysical_SetAsMoving@?A0x37019565@@YI_NAAVCThingPhysical@@@Z	egor,fablewin			yes		1 tier1
+005272e0	26	code_ptr	MISSING					yes	1	?Alloc@CThingAICreature@@SIPAVCClass@@XZ	egor,fablewin			yes		1 tier1
+00527340	26	code_ptr	MISSING					yes	1	?Alloc@CThingSoundEmitter@@SIPAVCClass@@XZ	egor,fablewin			yes		1 tier1
+00527360	26	code_ptr	MISSING					yes	1	?Alloc@CThingTrackNode@@SIPAVCClass@@XZ	egor,fablewin			yes		1 tier1
+00527380	26	code_ptr	MISSING					yes	1	?Alloc@CThingNoise@@SIPAVCClass@@XZ	egor,fablewin			yes		1 tier1
+0052ac70	26	code_ptr	MISSING					yes	1	?Alloc@CThingVillage@@SIPAVCClass@@XZ	egor,fablewin			yes		1 tier1
+0052b880	26	code_ptr	MISSING					yes	1	?Alloc@CThingPlayerCreature@@SIPAVCClass@@XZ	egor,fablewin			yes		1 tier1
+005bc46c	9	code_ptr	MISSING					yes	1	?IsSlotEmpty@CItem@NInventory@@QBE_NXZ	egor,fablewin			yes		1 tier1
+005c18e3	12	code_ptr	MISSING					yes	1	?DeleteData@?$CCountedPointer@VCPerItemData@NInventory@@@@SIXPAX@Z	egor,fablewin			yes		1 tier1
+005fa7f0	12	code_ptr	MISSING					yes	1	?IsDemonDoor@CThingCreatureBase@@QBE_NXZ	egor,fablewin			yes		1 tier1
+006291f0	24	code_ptr	MISSING					yes	1	?EAControlledCreatureUnfreezeControls@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+00629210	3	code_ptr	MISSING					yes	1	?EAApplyAllScriptedMapBrushes@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+00629220	28	code_ptr	MISSING					yes	1	?EAControlledCreatureStartThrowObject@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+00629260	5	code_ptr	MISSING					yes	1	?EAMoveHeroToRegion@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+00629270	8	code_ptr	MISSING					yes	1	?EAUpdateFrame@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+00629280	28	code_ptr	MISSING					yes	1	?EAFirstPersonViewStart@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+00629510	28	code_ptr	MISSING					yes	1	?EAFirstPersonTargeting@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+00629530	29	code_ptr	MISSING					yes	1	?EAControlledCreatureDeactivateLightning@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+00629550	24	code_ptr	MISSING					yes	1	?EATogglePassiveAggressiveMode@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+00629570	34	code_ptr	MISSING					yes	1	?EAToggleKillEverythingMode@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+006295a0	25	code_ptr	MISSING					yes	1	?EACentreCamera@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+00629d60	57	code_ptr	MISSING					yes	1	?EACloseInGameMenu@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+00633410	3	code_ptr	MISSING					yes	1	?UninitModeLookThroughWindow@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1 tier1
+00633590	14	code_ptr	MISSING					yes	1	?UninitModeFreezeControls@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1 tier1
+006335a0	14	code_ptr	MISSING					yes	1	?UninitModeSpecialAbilityFreezeControls@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1 tier1
+006335b0	20	code_ptr	MISSING					yes	1	?InitModeDead@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1 tier1
+006335d0	14	code_ptr	MISSING					yes	1	?UninitModeDead@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1 tier1
+00633650	21	code_ptr	MISSING					yes	1	?UninitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1 tier1
+006336b0	14	code_ptr	MISSING					yes	1	?UninitModeRebootGame@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1 tier1
+006336c0	20	code_ptr	MISSING					yes	1	?InitModeControlSpirit@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1 tier1
+00633760	20	code_ptr	MISSING					yes	1	?InitModeFishing@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1 tier1
+00633790	20	code_ptr	MISSING					yes	1	?InitModeDigging@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1 tier1
+00633b90	14	code_ptr	MISSING					yes	1	?UninitModeCreditsUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1 tier1
+00633ba0	14	code_ptr	MISSING					yes	1	?UninitModeBetting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1 tier1
+0073a130	31	code_ptr	MISSING					yes	1	?Alloc@CModeSleepBed@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+0073a190	34	code_ptr	MISSING					yes	1	?Alloc@CModeCreatureIsProjectile@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+0073a1d0	31	code_ptr	MISSING					yes	1	?Alloc@CModeRockTrollVulnerable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+0073a210	34	code_ptr	MISSING					yes	1	?Alloc@CModeScorpionKingVulnerable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+0073a250	34	code_ptr	MISSING					yes	1	?Alloc@CModeScorpionKingTailPlunge@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+0073a2e0	34	code_ptr	MISSING					yes	1	?Alloc@CModeJackOfBladesFlash@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+0073a350	31	code_ptr	MISSING					yes	1	?Alloc@CModeConversation@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+0073ebe0	34	code_ptr	MISSING					yes	1	?Alloc@CModeStandFront@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+0073ec40	34	code_ptr	MISSING					yes	1	?Alloc@CModeStandRight@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742430	44	code_ptr	MISSING					yes	1	?Alloc@CModeNull@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742490	31	code_ptr	MISSING					yes	1	?Alloc@CModeStandHappy@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007424b0	31	code_ptr	MISSING					yes	1	?Alloc@CModeStandBored@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007424d0	31	code_ptr	MISSING					yes	1	?Alloc@CModeScripted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007424f0	31	code_ptr	MISSING					yes	1	?Alloc@CModeScared@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742510	31	code_ptr	MISSING					yes	1	?Alloc@CModeOutraged@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742530	31	code_ptr	MISSING					yes	1	?Alloc@CModeSad@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742570	31	code_ptr	MISSING					yes	1	?Alloc@CModeCreeping@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007425b0	31	code_ptr	MISSING					yes	1	?Alloc@CModeHeckling@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007425d0	31	code_ptr	MISSING					yes	1	?Alloc@CModeHeroImitation@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007425f0	31	code_ptr	MISSING					yes	1	?Alloc@CModeCurious@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742610	31	code_ptr	MISSING					yes	1	?Alloc@CModeBully@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742650	31	code_ptr	MISSING					yes	1	?Alloc@CModeHandsBound@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742670	31	code_ptr	MISSING					yes	1	?Alloc@CModeJackOfBladesVulnerable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742690	31	code_ptr	MISSING					yes	1	?Alloc@CModeVulnerable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007426d0	31	code_ptr	MISSING					yes	1	?Alloc@CModeCarryingGenericBox@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007426f0	31	code_ptr	MISSING					yes	1	?Alloc@CModeCarryingPlateStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742710	31	code_ptr	MISSING					yes	1	?Alloc@CModeCarryingGoodsStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742730	31	code_ptr	MISSING					yes	1	?Alloc@CModeCrouch@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742750	31	code_ptr	MISSING					yes	1	?Alloc@CModeSitChair@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742770	31	code_ptr	MISSING					yes	1	?Alloc@CModeSitFloor@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007427b0	51	code_ptr	MISSING					yes	1	?Alloc@CModeBlock@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742820	34	code_ptr	MISSING					yes	1	?Alloc@CModeDazed@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742850	34	code_ptr	MISSING					yes	1	?Alloc@CModeJackOfBladesFloat@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007428b0	34	code_ptr	MISSING					yes	1	?Alloc@CModeJackOfBladesDeath@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742a20	31	code_ptr	MISSING					yes	1	?Alloc@CModeUnderground@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742a60	31	code_ptr	MISSING					yes	1	?Alloc@CModeForcePushed@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742aa0	31	code_ptr	MISSING					yes	1	?Alloc@CModeWading@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742ac0	31	code_ptr	MISSING					yes	1	?Alloc@CModeBattleCharge@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742ae0	31	code_ptr	MISSING					yes	1	?Alloc@CModeAssassinRush@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742b00	31	code_ptr	MISSING					yes	1	?Alloc@CModeDrinkingFromTankard@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742b40	31	code_ptr	MISSING					yes	1	?Alloc@CModeHoldJug@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742b60	31	code_ptr	MISSING					yes	1	?Alloc@CModeServeCustomer@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742b80	31	code_ptr	MISSING					yes	1	?Alloc@CModeFillJug@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742bc0	31	code_ptr	MISSING					yes	1	?Alloc@CModeArmsOffTable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742be0	34	code_ptr	MISSING					yes	1	?Alloc@CModeScreamerAggressive@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742c10	34	code_ptr	MISSING					yes	1	?Alloc@CModeDrained@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742c60	31	code_ptr	MISSING					yes	1	?Alloc@CModeCaged@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742ca0	31	code_ptr	MISSING					yes	1	?Alloc@CModeChargeForcePush@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742cc0	31	code_ptr	MISSING					yes	1	?Alloc@CModeGuildmasterConcentrate@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742f20	34	code_ptr	MISSING					yes	1	?Alloc@CModeDragonLanded@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742f50	34	code_ptr	MISSING					yes	1	?Alloc@CModeDragonGetHit@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00742f80	31	code_ptr	MISSING					yes	1	?Alloc@CModeDragonRearUp@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00743080	31	code_ptr	MISSING					yes	1	?Alloc@CModeHitByEpicSpell@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007430a0	33	code_ptr	MISSING					yes	1	?Alloc@CModeIntangible@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007430d0	34	code_ptr	MISSING					yes	1	?Alloc@CModeBriarRoseConcentrate@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007434e0	34	code_ptr	MISSING					yes	1	?Alloc@CModeGuildmasterPowerUpHeal@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+007435b0	34	code_ptr	MISSING					yes	1	?Alloc@CModeGuildmasterPowerUpShield@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00743cc0	34	code_ptr	MISSING					yes	1	?Alloc@CModeDragonFlying@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00743cf0	31	code_ptr	MISSING					yes	1	?Alloc@CModeDragonStrafe@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00743f90	34	code_ptr	MISSING					yes	1	?Alloc@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00744160	51	code_ptr	MISSING					yes	1	?Alloc@CModeWalkInAllDirections@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00744250	31	code_ptr	MISSING					yes	1	?Alloc@CModeHoverNormal@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	egor,fablewin			yes		1 tier1
+00850000	12	code_ptr	MISSING					yes	1	?DeleteData@?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@SIXPAX@Z	egor,fablewin			yes		1 tier1
+0085cb80	3	code_ptr	MISSING					yes	1	?LEASetEditorMode@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1 tier1
+008f5d00	59	code_ptr	MISSING					yes	1	?HLCTrapDeactivate@NHitLocationCodelets@@YIXAAVCThing@@ABVCHitParameters@@@Z	egor,fablewin			yes		1 tier1
+008fdbb5	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_GazeOutside@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008fdbde	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_GazeAtHome@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008fdc07	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_GazeAtWork@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008fdd23	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BuyFromSeller@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008fe762	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_ShopkeeperWatchPlayer@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008febe1	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionWorkInInn@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008fed9b	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionGuardFollowPlayer@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008fee09	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionGossip@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008fee49	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BanditGossip@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008fef4b	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionKidCalledToMother@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff178	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionReactToAlert@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff1b8	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionHasInformation@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff31a	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionListenToStory@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff3d8	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionGuardHeardYellForHelp@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff462	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionGuardReactToBodyFoundMessage@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff620	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_Guard@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff660	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_Wander@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff6a0	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_ChickenWander@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff6e0	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_WanderAroundInitialPos@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff760	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_ChickenPanic@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff7a0	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_ChickenBeg@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff80e	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_FireflyWander@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff84e	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SmallBirdWander@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff88e	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BirdFlyToFood@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff8ce	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BirdGroundWander@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ff90e	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BirdStartled@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ffb64	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_KidWanderNearKids@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ffc38	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_KidHurtSelfRunToMother@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ffe18	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_StayNearSchool@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ffe58	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_ThrowLogsOnFire@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ffe98	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_IdleAtHome@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008ffef4	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_CleanHouse@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+008fff34	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_CleanWork@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090007c	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_LookAtInterestingThings@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00900269	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionHawkingFromStall@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009002ef	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_HandyMan@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009003d2	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SeekPerceivedThing@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00900460	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_StandStill@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009004a0	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BalverineWander@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00900607	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_NymphAttack@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00900b01	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionReactToNoise@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00900baf	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionReactToApology@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00900cb1	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_HoverAllAroundTest@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00900d9e	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionLeaveRegion@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00900dde	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionMotherConsoleChild@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00900e6c	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_CreatureRangedCombatUseWillShield@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00900eac	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_TestTestTest@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00900ffa	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_CreatureGoUnderground@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090103a	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_CreatureIdleUnderground@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901139	25	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_OpinionReactionRoot@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009011e6	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BeetleToggleHover@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009014da	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionWalkToMarker@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901564	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_StealStealableItem@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901603	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_RecoverStealableItem@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090192a	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_Freeze@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090196a	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_Drunk@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901a49	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_ServeFoodAtTavern@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901ad3	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_KrakenAttack@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901b13	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_KrakenTentacleIdle@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901b53	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_KrakenTentacleRise@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901b93	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_KrakenTentacleAttack@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901bd3	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_WifeGiveYouGift@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901c13	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_OpenAndCloseShop@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901c53	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SetupWares@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901c93	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BanditPlayDice@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901cd3	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BanditPlot@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901d13	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionGuardGreetPlayer@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901d53	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionGuardBribed@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901d93	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_ApprenticeHero@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901dc5	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SkillPractice@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901e05	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_OnHeroPush@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901e45	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_AvoidRegionExit@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901ed3	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionWander@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901ef7	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_GoToBed@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901f0d	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionSleep@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901f31	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionFindPersonalSpace@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901f47	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionReactToPlayerInteraction@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901f6b	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionReactToCriminal@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901f81	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionGuardReactToCriminal@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901f97	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionGuardReactToBribe@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901fad	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionCuriosity@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901fd1	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionMotherProtectFamily@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901fe7	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionKidAnnoy@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00901ffd	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionKidGroupTag@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902021	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_PerformAction@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090209e	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionFaceHero@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009020b4	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionPutOutFires@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009020ca	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionWatchFires@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009020e0	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionReactToCorpse@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009020f6	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionReactToUnconsciousPerson@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090210c	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionReactToEnemy@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090215c	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionSitAtWork@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902180	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionSitAtInn@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009021a4	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionSitAtSchool@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009021f9	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionSitAtHome@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090221d	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SitRoundCampfire@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902294	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009022aa	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BanditSitRoundCampfire@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009022c0	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SeekEnemy@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009022d6	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SeekScriptTarget@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009022ec	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_StealthSeekEnemy@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902302	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_NonVillageGuardPatrol@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902318	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_ButterflyWander@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090236e	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MeleeCombatNearby2@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902392	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009023b6	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_VillageTaskTorch@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009023cc	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_VillageTaskPatrol@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009023e2	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_VillageTaskSecuritySweep@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009023f8	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_VillageTaskPickCrops@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090240e	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_VillageTaskHorn@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902424	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_KidWatchHopscotch@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090243a	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_KidPlayHopscotch@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902450	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_KidReactToBlockage@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902466	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_WorkAtSchool@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090248a	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_TellStory@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009024ae	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_WorkInWarehouse@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009024c4	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_WorkSawingWood@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009024da	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_WorkHammerAnvil@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009024f0	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SitForMeal@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902506	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_PrepareMeal@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090251c	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_LightHomeCandle@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902532	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_LightWorkCandle@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902556	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_WanderAroundShops@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090256c	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_StayNearFoodHall@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902582	25	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_GoToPub@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090259b	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SitInPub@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009025b1	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SellToBuyer@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009025c7	39	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_GameMaster@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902620	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_EarthTroll@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902644	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_FollowPlayer@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090265a	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BalverineCornered@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902670	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BalverineJumpAtFleeingEnemy@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902686	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_NymphFloatAround@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090269c	25	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_JackDragon@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009026e7	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MazeRangedCombat@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090270b	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MazeDefensiveMeleeCombat@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090272f	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MazeShieldedChase@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902753	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MazeTutorialBattle@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902777	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MazeTutorialBattleTeleport@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090279b	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MazeTutorialBattleRespondToLightning@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009027bf	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MazeTutorialBattleUseShield@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009027e3	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BriarRose@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009027f9	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BriarRoseWillUse@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090280f	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionBehaviourGreetCreature@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009028a1	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionReactToBurglary@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009028b7	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionReactToTrespassing@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009028cd	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionReactToCrime@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009028e3	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionReactToCrimeFromSleep@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090295a	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_HoverWander@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+0090297e	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_HoverAttack@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009029a2	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009029c6	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_HoverKeepInArea@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009029ea	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_HoverAttackArea@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902a0e	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_HoverHornetQueenTakeDamage@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902a32	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_CreatureRangedCombat2@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902a48	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_RangedCombatUsePreferredFirePoint@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902a5e	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902a74	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_ReactToDeadLeader@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902a8a	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_CreatureSeekEnemyUnderground@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902aa0	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BoastingCrowdMember@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902ab6	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_DeedReactionRoot@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902acc	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_DeedReactionRootFromSleep@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902af0	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BanditKingCharge@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902b06	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BanditKingLunge@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902b1c	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_BanditKingThrowWeapons@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902b32	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_IceTrollIcicleAttack@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902b48	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_IceTrollPoundGroundAttack@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902b5e	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_IceTrollIcicleAssault@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902ba2	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_VersusScorpionKing@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902bb8	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionFollowThing@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902bce	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_CarryCrateAndFollow@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902be4	25	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_TavernServer@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902bfd	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_TavernKeeper@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902c13	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SleepOnFloor@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902c29	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_WhisperRetreat@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902c3f	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_Thunder@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902c83	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_EatAtTavern@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902cb8	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_ServeFoodAtHome@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902ced	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_ScreamerPursueTarget@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902d5b	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SummonerSummon@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902d71	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionSitOnSeat@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902d95	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionSitOutside@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902db9	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MeleeCombatNearby@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902ddd	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_RockTroll@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902e01	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MazeTeleport@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902e25	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionBehaviourSad@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902e3b	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902e5f	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_HoverWanderAroundThing@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902e75	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_VersusRockTroll@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902e99	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_EatAtHome@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902ebd	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SummonerLightningAttack@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00902f17	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_SummonerCharge@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00903280	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_JackOfBladesStage2@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009032bc	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_JackOfBladesStage3@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009032fc	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_Guildmaster@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00903351	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_HoverHornetQueen@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009033a4	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_CreatureAdvanceInCover@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009033e4	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_CreatureTakeCover@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00903424	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_ScorpionKing@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00903479	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_WhisperPotionCombat@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009034b5	36	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_CreatureFindCover@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+009034d9	22	code_ptr	MISSING					yes	1	?Alloc@CAIStateGroup_JackOfBladesStage1@@SIPAVCAIStateGroupBase@@XZ	egor,fablewin			yes	yes	1 tier1
+00982dd0	18	code_ptr	MISSING					yes	1	?HeroImitationPlayIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00982df0	3	code_ptr	MISSING					yes	1	?HideUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00982fd0	8	code_ptr	MISSING					yes	1	?WifeFeelingLoveUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00982fe0	8	code_ptr	MISSING					yes	1	?WifeGeneralLoveUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00982ff0	8	code_ptr	MISSING					yes	1	?WifeToHerselfLoveUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00983000	8	code_ptr	MISSING					yes	1	?WifeFeelingLikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00983010	8	code_ptr	MISSING					yes	1	?WifeGeneralLikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00983020	8	code_ptr	MISSING					yes	1	?WifeToHerselfLikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00983030	8	code_ptr	MISSING					yes	1	?WifeFeelingNeutralUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00983040	8	code_ptr	MISSING					yes	1	?WifeGeneralNeutralUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00983050	8	code_ptr	MISSING					yes	1	?WifeToHerselfNeutralUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00983060	8	code_ptr	MISSING					yes	1	?WifeFeelingDislikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00983070	8	code_ptr	MISSING					yes	1	?WifeGeneralDislikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00983080	8	code_ptr	MISSING					yes	1	?WifeToHerselfDislikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00983090	8	code_ptr	MISSING					yes	1	?WifeFeelingHateUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+009830a0	8	code_ptr	MISSING					yes	1	?WifeGeneralHateUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+009830b0	8	code_ptr	MISSING					yes	1	?WifeToHerselfHateUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00984b00	55	code_ptr	MISSING					yes	1	?CommentAtHeroIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00986010	8	code_ptr	MISSING					yes	1	?WifeClothingLoveUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00986020	8	code_ptr	MISSING					yes	1	?WifeClothingLikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00986030	8	code_ptr	MISSING					yes	1	?WifeClothingNeutralUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00986040	8	code_ptr	MISSING					yes	1	?WifeClothingDislikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+00986050	8	code_ptr	MISSING					yes	1	?WifeClothingHateUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1 tier1
+009a90b0	11	code_ptr	MISSING					yes	1	?DeleteData@?$CCountedPointer@VCRetailBank@NBankFileManager@@@@SIXPAX@Z	fablewin			yes		1 tier1
+009d8690	23	code_ptr	MISSING					yes	1	?MicroThreadReturn@MicroThread@@YIXXZ	egor,fablewin			yes		1 tier1
+009eaa50	39	code_ptr	MISSING					yes	1	?SetConsoleTextColour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	egor,fablewin			yes		1 tier1
+009eaa80	39	code_ptr	MISSING					yes	1	?SetConsoleHistoryWindowColour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	egor,fablewin			yes		1 tier1
+009eaab0	39	code_ptr	MISSING					yes	1	?SetConsoleClientWindowColour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	egor,fablewin			yes		1 tier1
+009eab10	39	code_ptr	MISSING					yes	1	?SetConsoleScrollBarColour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	egor,fablewin			yes		1 tier1
+009ecd40	63	code_ptr	MISSING					yes	1	?ConsoleRunStringBinding@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	egor,fablewin			yes		1 tier1
+00b3e1a0	11	code_ptr	MISSING					yes	1	?DeleteData@?$CCountedPointer@VCMeshBankStateBlock@@@@SIXPAX@Z	fablewin			yes		1 tier1
+00cd4a60	38	code_ptr	MISSING					yes	1	?Alloc@CalextestData@NScript@@SIPAVCScriptDataBase@@XZ	egor,fablewin			yes		1 tier1
+00cdee00	11	code_ptr	MISSING					yes	1	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z	fablewin			yes		1 tier1
+00ce1100	11	code_ptr	MISSING					yes	1	?DeleteData@?$CCountedPointer@VCActiveEntityScriptBase@@@@SIXPAX@Z	fablewin			yes		1 tier1
+00cfabf0	40	code_ptr	MISSING					yes	1	?Alloc@CQ_ArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00d00590	40	code_ptr	MISSING					yes	1	?Alloc@CQ_AwakeningTheOracleScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00d1cba0	40	code_ptr	MISSING					yes	1	?Alloc@CQ_BountyHuntScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00d27240	40	code_ptr	MISSING					yes	1	?Alloc@CQ_DragonBossFightScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00d2f5f0	40	code_ptr	MISSING			yes		yes	1	?Alloc@CQ_EndGameFocalSitesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00d3afc0	40	code_ptr	MISSING					yes	1	?Alloc@CQ_FireHeartScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00d78290	40	code_ptr	MISSING			yes		yes	1	?Alloc@CQ_HangingTreeGoodScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00d7c6a0	37	code_ptr	MISSING					yes	1	?Alloc@CQ_HeroSoulsThunderScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00d84af0	37	code_ptr	MISSING					yes	1	?Alloc@CQ_HeroSoulsMotherScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00d87a80	37	code_ptr	MISSING					yes	1	?Alloc@CQ_HeroSoulsGuildmasterScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00da2f40	40	code_ptr	MISSING					yes	1	?Alloc@CQ_MinionCampScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00dbef70	40	code_ptr	MISSING					yes	1	?Alloc@CQ_NewOakValeIntroScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00dcbfd0	37	code_ptr	MISSING			yes		yes	1	?Alloc@CQ_OpeningGraveyardSecretPassageScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00dd1ef0	40	code_ptr	MISSING					yes	1	?Alloc@CQ_OrchardFarmRaidScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00debc60	40	code_ptr	MISSING			yes		yes	1	?Alloc@CQ_RansomVictimScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00e1d9f0	40	code_ptr	MISSING					yes	1	?Alloc@CQ_WizardBattleScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00e24c30	40	code_ptr	MISSING			yes		yes	1	?Alloc@CQR_EscortTraderScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00e2ab00	37	code_ptr	MISSING					yes	1	?Alloc@CQS_ScytheInfoScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00e37630	40	code_ptr	MISSING					yes	1	?Alloc@CV_ArcheryCompetitionScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00e39850	40	code_ptr	MISSING					yes	1	?Alloc@CV_AssassinAttacksScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00e46a00	40	code_ptr	MISSING			yes		yes	1	?Alloc@CV_BordelloScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00e54260	40	code_ptr	MISSING					yes	1	?Alloc@CV_BeardyBaldyScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00e62730	40	code_ptr	MISSING			yes		yes	1	?Alloc@CV_BodyGuardScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin				yes	1 tier1
+00e7b290	40	code_ptr	MISSING					yes	1	?Alloc@CV_ExposeMayorScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00ea8690	37	code_ptr	MISSING					yes	1	?Alloc@CV_MazeResearchScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00ed0e00	37	code_ptr	MISSING					yes	1	?Alloc@CV_SickChildScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00ed75f0	40	code_ptr	MISSING					yes	1	?Alloc@CV_SwordInTheStoneScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00edacc0	40	code_ptr	MISSING					yes	1	?Alloc@CV_TalentlessBardScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00ee40a0	40	code_ptr	MISSING					yes	1	?Alloc@CV_TravellingHeroesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00ee8be0	40	code_ptr	MISSING					yes	1	?Alloc@CCS_OakValeRevisitedScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes		1 tier1
+00ee90a0	46	code_ptr	MISSING					yes	1	?Alloc@CGlobal_WatchForHeroDeathScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00ee9450	46	code_ptr	MISSING					yes	1	?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00eea3e0	46	code_ptr	MISSING					yes	1	?Alloc@CExpression_FollowScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00eea740	46	code_ptr	MISSING					yes	1	?Alloc@CExpression_WaitScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00eeae70	46	code_ptr	MISSING					yes	1	?Alloc@CExpression_DigScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00eebd70	46	code_ptr	MISSING					yes	1	?Alloc@CExpression_PicklockScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00eec390	46	code_ptr	MISSING					yes	1	?Alloc@CExpression_StealScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00eec750	46	code_ptr	MISSING					yes	1	?Alloc@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00eecea0	46	code_ptr	MISSING					yes	1	?Alloc@CGlobal_OpenChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	1 tier1
+00eef510	1	code_ptr	MISSING			yes		yes	1	?WaitForBoasts@CTestQuestCard1Script@NScript@@QAEXXZ	fablewin			yes		1 tier1
+00404c70	107	code_ptr	MISSING					yes	1	?ProcessWinMessage@CIME@NUISystem@@SI_NPAUHWND__@@IIJAAJ@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00419ce0	80	code_ptr	MISSING					yes	1	?ConsoleActivateQuest@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00432e00	76	code_ptr	MISSING					yes	1	?Alloc@CUIIconsDef@NUISystem@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00433080	82	code_ptr	MISSING					yes	1	?Alloc@CFrontEndDef@@SIPAVCDefClassBase@@XZ	egor,fablewin			yes		1b bound+PDB, >=64B
+0052ad00	69	code_ptr	MISSING					yes	1	?Alloc@CThingMarker@@SIPAVCClass@@XZ	egor,fablewin			yes		1b bound+PDB, >=64B
+0056e974	215	code_ptr	MISSING					yes	1	?CancelUndoStat@@YIXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+006296b0	254	code_ptr	MISSING					yes	1	?EAControlledCreatureDropObject@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+006297b0	316	code_ptr	MISSING					yes	1	?EAControlledCreatureEndThrowObject@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+006298f0	64	code_ptr	MISSING					yes	1	?EAControlledCreatureDefault@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00629930	138	code_ptr	MISSING					yes	1	?EAExpressionFollow@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00629a50	104	code_ptr	MISSING					yes	1	?EASpiritAttack@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00629ac0	80	code_ptr	MISSING					yes	1	?EASpiritReturnToHero@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062a050	181	code_ptr	MISSING					yes	1	?EAChargeUpWillSpell@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062a110	103	code_ptr	MISSING					yes	1	?EAConsoleToggleState@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062a180	1492	code_ptr	MISSING					yes	1	?EAControlledCreaturePlayerInteraction@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062a760	134	code_ptr	MISSING					yes	1	?EAPutAway@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062a7f0	289	code_ptr	MISSING					yes	1	?EAControlledCreatureGiveItemToTarget@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062a920	153	code_ptr	MISSING					yes	1	?EAControlledCreatureTalk@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062a9c0	165	code_ptr	MISSING					yes	1	?EAControlledCreatureLearnExpression@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062aa70	140	code_ptr	MISSING					yes	1	?EAControlledCreatureStopSneaking@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062ab00	149	code_ptr	MISSING					yes	1	?EAControlledCreatureStartSneaking@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062ae50	430	code_ptr	MISSING					yes	1	?EAControlledCreatureZTarget@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062b000	110	code_ptr	MISSING					yes	1	?EAControlledCreatureBlockEnd@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062b3f0	214	code_ptr	MISSING					yes	1	?EACloseHeroInformationScreen@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062b4d0	122	code_ptr	MISSING					yes	1	?EAClosePhotoCapture@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062b550	82	code_ptr	MISSING					yes	1	?EATakeTheBloodyScreenshot@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062b5b0	522	code_ptr	MISSING					yes	1	?EACreatureUseObject@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062b8e0	642	code_ptr	MISSING					yes	1	?EAControlledCreatureUnsheatheMeleeWeapon@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062bb70	519	code_ptr	MISSING					yes	1	?EAControlledCreatureUnsheatheRangedWeapon@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062c570	205	code_ptr	MISSING					yes	1	?EAControlledCreatureLightning@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062c640	80	code_ptr	MISSING					yes	1	?EAOpenPCScoreboard@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062c690	80	code_ptr	MISSING					yes	1	?EAOpenPCSkillsMenu@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062c700	80	code_ptr	MISSING					yes	1	?EAOpenPCInventoryMenu@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062c890	80	code_ptr	MISSING					yes	1	?EAOpenPCWantedTradingMenu@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062c8e0	80	code_ptr	MISSING					yes	1	?EAOpenPCMapMenu@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062c930	80	code_ptr	MISSING					yes	1	?EAOpenPCStatusMenu@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062ca20	397	code_ptr	MISSING					yes	1	?EAToggleViewHeroMode@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062cbb0	673	code_ptr	MISSING					yes	1	?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062d190	492	code_ptr	MISSING					yes	1	?EAUseProjectileWeaponThirdPerson@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0062d3d0	516	code_ptr	MISSING					yes	1	?EAControlledCreatureRoll@CWorld@@QAEXPBVCGameEvent@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00634410	88	code_ptr	MISSING					yes	1	?UninitModeFirstPerson@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+006344c0	79	code_ptr	MISSING					yes	1	?InitModeConsole@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00634920	143	code_ptr	MISSING					yes	1	?InitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00634ab0	206	code_ptr	MISSING					yes	1	?InitModeNavigateInventory@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00634b80	177	code_ptr	MISSING					yes	1	?UninitModeNavigateInventory@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00634c40	145	code_ptr	MISSING					yes	1	?InitModeNavigateInventoryClothing@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00634ce0	99	code_ptr	MISSING					yes	1	?UninitModeNavigateInventoryClothing@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00634d50	145	code_ptr	MISSING					yes	1	?InitModeNavigateInventoryWeapons@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00634df0	99	code_ptr	MISSING					yes	1	?UninitModeNavigateInventoryWeapons@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00634e60	143	code_ptr	MISSING					yes	1	?InitModeNavigateInventoryAbilitiesScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00634ef0	97	code_ptr	MISSING					yes	1	?UninitModeNavigateInventoryAbilitiesScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00635000	114	code_ptr	MISSING					yes	1	?UninitModeNavigateInventoryMapScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00635120	99	code_ptr	MISSING					yes	1	?UninitModeNavigateInventoryExperienceScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00635230	102	code_ptr	MISSING					yes	1	?UninitModeNavigateInventoryTradeScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00635340	99	code_ptr	MISSING					yes	1	?UninitModeNavigateInventoryStatsScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00635450	99	code_ptr	MISSING					yes	1	?UninitModeNavigateInventoryMagicScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00635560	102	code_ptr	MISSING					yes	1	?UninitModeNavigateInventoryQuestsScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00635fc0	221	code_ptr	MISSING					yes	1	?UninitModeUseProjectileWeaponThirdPerson@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+006361a0	199	code_ptr	MISSING					yes	1	?UninitModeChargeUpWillSpell@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+006362d0	168	code_ptr	MISSING					yes	1	?UninitModeNavigateInGameMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00636380	116	code_ptr	MISSING					yes	1	?InitModeTavernGame@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+006367c0	131	code_ptr	MISSING					yes	1	?InitModeOracleMinigame@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00636850	116	code_ptr	MISSING					yes	1	?InitModeFireheartMinigame@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+006368d0	217	code_ptr	MISSING					yes	1	?InitModeLiveGUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00636a80	118	code_ptr	MISSING					yes	1	?InitModeTakePhotojournalScreenshot@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00636b70	456	code_ptr	MISSING					yes	1	?InitModePCProjectileWeaponThirdPersonAiming@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+008f5d40	180	code_ptr	MISSING					yes	1	?HLCStrawDummy@NHitLocationCodelets@@YIXAAVCThing@@ABVCHitParameters@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+008f5e00	164	code_ptr	MISSING					yes	1	?HLCDragon@NHitLocationCodelets@@YIXAAVCThing@@ABVCHitParameters@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00982e10	71	code_ptr	MISSING					yes	1	?OfferGiftFriendlyUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00982e60	71	code_ptr	MISSING					yes	1	?OfferGiftWorshipUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983110	218	code_ptr	MISSING					yes	1	?AngryPointUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+009831f0	95	code_ptr	MISSING					yes	1	?BackAwayIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983250	218	code_ptr	MISSING					yes	1	?BellyLaughUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983330	95	code_ptr	MISSING					yes	1	?BooIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983390	218	code_ptr	MISSING					yes	1	?BooUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983470	218	code_ptr	MISSING					yes	1	?BowingLargeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983550	218	code_ptr	MISSING					yes	1	?BowingSmallUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983630	218	code_ptr	MISSING					yes	1	?CallingChildrenUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983710	95	code_ptr	MISSING					yes	1	?CheerLargeIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983770	461	code_ptr	MISSING					yes	1	?CheerLargeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983940	218	code_ptr	MISSING					yes	1	?CheerSmallUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983a20	218	code_ptr	MISSING					yes	1	?ClapLargeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983b00	218	code_ptr	MISSING					yes	1	?ClapSmallUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983be0	332	code_ptr	MISSING					yes	1	?CowerUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983d30	301	code_ptr	MISSING					yes	1	?DismissUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983e60	95	code_ptr	MISSING					yes	1	?FollowCloseIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983ec0	95	code_ptr	MISSING					yes	1	?FollowFarIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00983f20	395	code_ptr	MISSING					yes	1	?FriendlyGreetUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+009840b0	218	code_ptr	MISSING					yes	1	?GetOutUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00984190	218	code_ptr	MISSING					yes	1	?GrovelLargeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00984270	218	code_ptr	MISSING					yes	1	?GrovelSmallUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00984350	218	code_ptr	MISSING					yes	1	?PickFightUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00984430	95	code_ptr	MISSING					yes	1	?PointIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00984490	218	code_ptr	MISSING					yes	1	?PointLaughUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00984570	95	code_ptr	MISSING					yes	1	?RespectfulGreetIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+009845d0	236	code_ptr	MISSING					yes	1	?RespectfulGreetUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+009846c0	218	code_ptr	MISSING					yes	1	?ShakeFistUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+009847a0	95	code_ptr	MISSING					yes	1	?ShoutAweIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00984800	218	code_ptr	MISSING					yes	1	?SniggerUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+009848e0	95	code_ptr	MISSING					yes	1	?ThumbsDownIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00984940	218	code_ptr	MISSING					yes	1	?ThumbsDownUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00984be0	133	code_ptr	MISSING					yes	1	?CommentAboutHeroUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00984c70	133	code_ptr	MISSING					yes	1	?CommentAtHeroUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00984d00	133	code_ptr	MISSING					yes	1	?CommentToSelfUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+009856c0	262	code_ptr	MISSING					yes	1	?HeroTitleAtHeroIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00985890	262	code_ptr	MISSING					yes	1	?HeroTitleToSelfIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00985a60	752	code_ptr	MISSING					yes	1	?MarriageCommentUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00985e90	85	code_ptr	MISSING					yes	1	?WifeClothingIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00985ef0	76	code_ptr	MISSING					yes	1	?WifeNotWhileJustMarriedIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00986060	89	code_ptr	MISSING					yes	1	?WifeJustMarriedIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+009860c0	117	code_ptr	MISSING					yes	1	?WifeJustMarriedUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00986140	78	code_ptr	MISSING					yes	1	?WifeGiftWantedIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00986190	117	code_ptr	MISSING					yes	1	?WifeGiftWantedUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+009866c0	364	code_ptr	MISSING					yes	1	?PointUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00986830	733	code_ptr	MISSING					yes	1	?BackAwayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+0099d5b0	176	code_ptr	MISSING					yes	1	?_HyperlinkParentProc@@YGJPAUHWND__@@IIJ@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+009ecce0	88	code_ptr	MISSING					yes	1	?ConsoleAddStringBinding@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00cdfe30	116	code_ptr	MISSING					yes	1	?Alloc@CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00ce1c90	8414	code_ptr	MISSING					yes	1	?ControlNewBoast@CHeroBoastsScript@NScript@@QAEXJVCCharString@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00cff110	2180	code_ptr	MISSING					yes	1	?WatchForAliveTablets@CQ_AwakeningTheOracleScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00d013a0	272	code_ptr	MISSING					yes	1	?WatchForEndOfScript@CQ_BanditCampScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00d0ebc0	139	code_ptr	MISSING					yes	1	?OpenGate@CQ_BanditCampBossBattleScript@NScript@@QAEXMVCCharString@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00d0fe80	2921	code_ptr	MISSING			yes		yes	1	?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00d109f0	3890	code_ptr	MISSING					yes	1	?BanditKingMissionProcess@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00d16fd0	190	code_ptr	MISSING					yes	1	?WatchForDecapitation@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00d26ba0	286	code_ptr	MISSING					yes	1	?RunEnemySpawning@CQ_DragonBossFightScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00d27d20	4683	code_ptr	MISSING					yes	1	?DoTheCoolEffects@CQ_EndGameScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00d2d730	116	code_ptr	MISSING					yes	1	?Alloc@CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00d32630	656	code_ptr	MISSING			yes		yes	1	?JackOfBladesPhaseWatcher@CQ_EndGameBossBattleScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00d3c840	156	code_ptr	MISSING			yes		yes	1	?WatchForSparrowKilled@CQ_GuildTrainingScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00d45dd0	14610	code_ptr	MISSING			yes		yes	1	?RunTutorials@CQ_GuildTrainingScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00d6c3a0	246	code_ptr	MISSING					yes	1	?WatchForMissionEnd@CQ_HangingTreeEvilScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00d720e0	116	code_ptr	MISSING					yes	1	?Alloc@CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00d731a0	116	code_ptr	MISSING					yes	1	?Alloc@CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00d74d30	326	code_ptr	MISSING					yes	1	?MonitorHeroProximity@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00d767f0	2884	code_ptr	MISSING					yes	1	?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00d9e8b0	116	code_ptr	MISSING					yes	1	?Alloc@CBriarRose@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00dc0ff0	1915	code_ptr	MISSING					yes	1	?WatchForLevelChanges@CQ_OakValeBanditRaidScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00dc3d70	116	code_ptr	MISSING					yes	1	?Alloc@CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00dcd0e0	116	code_ptr	MISSING					yes	1	?Alloc@CTeamSpawn@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00dd03d0	2777	code_ptr	MISSING			yes		yes	1	?ProcessGameRulesEvil@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00dd0f60	2905	code_ptr	MISSING					yes	1	?ProcessGameRulesGood@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00ddb2f0	347	code_ptr	MISSING					yes	1	?WatchForHeroWinOrLose@CQ_PrisonRaceScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00def620	116	code_ptr	MISSING					yes	1	?Alloc@CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00df4490	120	code_ptr	MISSING					yes	1	?WatchForTermination@CQ_TentacleKrakenBossFightScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00dfcc10	2541	code_ptr	MISSING			yes		yes	1	?WatchForTradersFreed@CQ_TraderConflictGoodScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00e015f0	116	code_ptr	MISSING					yes	1	?Alloc@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00e06440	4596	code_ptr	MISSING					yes	1	?WatchForMissionRules@CQ_TraderEscortScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00e200b0	339	code_ptr	MISSING					yes	1	?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00e2b9d0	124	code_ptr	MISSING			yes		yes	1	?WatchForRegionTransition@CV_AmbushScamScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00e2e800	184	code_ptr	MISSING					yes	1	?WatchForTricksterKilledAfterBeingSpared@CV_AmbushScamScript@NScript@@QAEXVCScriptThing@@@Z	egor,fablewin			yes		1b bound+PDB, >=64B
+00e39650	304	code_ptr	MISSING					yes	1	?WatchForQuestComplete@CV_AssassinAttacksScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00e4e800	3404	code_ptr	MISSING					yes	1	?CheckForBanditTollPaid@CV_BanditTollScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00e50150	189	code_ptr	MISSING					yes	1	?WatchForNewHairdo@CV_BeardyBaldyScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00e50210	202	code_ptr	MISSING					yes	1	?WatchForNewBeard@CV_BeardyBaldyScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00e502e0	221	code_ptr	MISSING					yes	1	?WatchForNewTash@CV_BeardyBaldyScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00e5dd60	116	code_ptr	MISSING					yes	1	?Alloc@CBodyGuard@CV_BodyGuardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00e5f1c0	116	code_ptr	MISSING					yes	1	?Alloc@CHenchmanComment@CV_BodyGuardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00e5f5c0	116	code_ptr	MISSING					yes	1	?Alloc@CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00e5f800	116	code_ptr	MISSING					yes	1	?Alloc@CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00e6a940	156	code_ptr	MISSING					yes	1	?WatchForLeaving@CV_ChapelOfEvilScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00e7eef0	116	code_ptr	MISSING					yes	1	?Alloc@CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00e7f140	176	code_ptr	MISSING					yes	1	?EndCompetition@CV_FishingCompetitionScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00e838a0	116	code_ptr	MISSING					yes	1	?Alloc@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00e83d50	2948	code_ptr	MISSING					yes	1	?ActivateFisticuffsAtNight@CV_FisticuffsClubScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00e8d2d0	3275	code_ptr	MISSING					yes	1	?GhostGrannyHints@CV_GhostGrannyNecklaceScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00e9c850	105	code_ptr	MISSING					yes	1	?WatchForQuestComplete@CV_IntroductionToTrophiesScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00ea85e0	175	code_ptr	MISSING					yes	1	?UnLimboSword@CV_MazeResearchScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00eaed10	116	code_ptr	MISSING					yes	1	?Alloc@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00ebf390	1902	code_ptr	MISSING					yes	1	?WatchForAngryTraders@CV_ParanoidWhispersScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00ec29f0	1849	code_ptr	MISSING					yes	1	?HighDetailPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00ec4130	176	code_ptr	MISSING					yes	1	?WatchForRegionExit@CV_RockTrollFirstEncounterScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00ed13b0	100	code_ptr	MISSING					yes	1	?WatchForSpokenToDemonDoors@CV_SingingStonesScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00ed2bb0	1984	code_ptr	MISSING					yes	1	?WatchForCompleteTune@CV_SingingStonesScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00ed7cd0	116	code_ptr	MISSING					yes	1	?Alloc@CTB_Bard@CV_TalentlessBardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00edc5a0	156	code_ptr	MISSING					yes	1	?WatchForLeaving@CV_TempleOfLightScript@NScript@@QAEXXZ	fablewin			yes	yes	1b bound+PDB, >=64B
+00eea240	384	code_ptr	MISSING					yes	1	?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00eee8b0	106	code_ptr	MISSING					yes	1	?Bum@CEmptyScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00f032c0	108	code_ptr	MISSING					yes	1	?WatchForHeroDeath@CQ_AmbushTradersScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00f03330	192	code_ptr	MISSING					yes	1	?WatchForAllTradersDead@CQ_AmbushTradersScript@NScript@@QAEXXZ	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00f0b810	128	code_ptr	MISSING					yes	1	?WatchForRegionLeaving@CQ_AmbushTradersScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00f0ba50	187	code_ptr	MISSING					yes	1	?IntroPart2Checker@CQ_AmbushTradersScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00f0ee90	201	code_ptr	MISSING					yes	1	?WatchForHeroProximity@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	egor,fablewin			yes	yes	1b bound+PDB, >=64B
+00f1cce0	8068	code_ptr	MISSING					yes	1	?CrowdChecker@CQ_ArenaScript@NScript@@QAEXXZ	egor,fablewin			yes		1b bound+PDB, >=64B
+00404a70	8	code_ptr	MISSING					yes	1	?Callback_free@@YIXPAX@Z				yes		2 binding not in PDB / stand-in
+00404d50	183	code_ptr	MISSING					yes	1	?Callback_DrawRect@@YIXHHHHK@Z				yes		2 binding not in PDB / stand-in
+00404f00	21	code_ptr	MISSING					yes	1	?Callback_OnChar@@YIXG@Z				yes		2 binding not in PDB / stand-in
+00413800	64	code_ptr	MISSING					yes	1	?GConsoleSetLevel@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z				yes		2 binding not in PDB / stand-in
+00413840	64	code_ptr	MISSING					yes	1	?GConsoleSetStartingHolySite@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z				yes		2 binding not in PDB / stand-in
+00413880	71	code_ptr	MISSING					yes	1	?GConsoleEnableCodeSectionLoading@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z				yes		2 binding not in PDB / stand-in
+0048bc70	65	code_ptr	MISSING					yes	1	?IsThingScriptNamed@@YI_NPAVCThing@@VCCharString@@@Z				yes		2 binding not in PDB / stand-in
+0065700a	12	code_ptr	MISSING					yes	1	?Destroy_0065700a@@YIXPAX@Z		yes		yes		2 binding not in PDB / stand-in
+0065d263	11	code_ptr	MISSING					yes	1	?Destroy_0065d263@@YIXPAX@Z		yes		yes		2 binding not in PDB / stand-in
+0065d290	11	code_ptr	MISSING					yes	1	?Destroy_0065d290@@YIXPAX@Z		yes		yes		2 binding not in PDB / stand-in
+0065d29b	11	code_ptr	MISSING					yes	1	?Destroy_0065d29b@@YIXPAX@Z		yes		yes		2 binding not in PDB / stand-in
+0065d2df	11	code_ptr	MISSING					yes	1	?Destroy_0065d2df@@YIXPAX@Z		yes		yes		2 binding not in PDB / stand-in
+00736df0	11	code_ptr	MISSING					yes	1	?Destroy_00736df0@@YIXPAX@Z		yes		yes		2 binding not in PDB / stand-in
+008c2d70	11	code_ptr	MISSING					yes	1	?Destroy_008c2d70@@YIXPAX@Z		yes		yes		2 binding not in PDB / stand-in
+008c57e0	11	code_ptr	MISSING					yes	1	?Destroy_008c57e0@@YIXPAX@Z		yes		yes		2 binding not in PDB / stand-in
+008c57f0	11	code_ptr	MISSING					yes	1	?Destroy_008c57f0@@YIXPAX@Z		yes		yes		2 binding not in PDB / stand-in
+009a5260	3	code_ptr	MISSING					yes	1	?DefaultErrorFunc@@YA_NJ@Z						2 binding not in PDB / stand-in
+009a5b60	1382	code_ptr	MISSING					yes	1	?SystemManagerWndProc@@YGJPAXIIJ@Z				yes		2 binding not in PDB / stand-in
+00a3a2f0	11	code_ptr	MISSING					yes	1	?Destroy_00a3a2f0@@YIXPAX@Z		yes		yes		2 binding not in PDB / stand-in
+00aac6c0	11	code_ptr	MISSING					yes	1	?DeleteData@?$CCountedPointer@VCActiveSound@CSoundEmitterLH@@@@SIXPAX@Z				yes		2 binding not in PDB / stand-in
+00ab6b10	506	code_ptr	MISSING					yes	1	?EnumJoysticksCallback_00ab6b10@@YGJPBXPAX@Z		yes		yes		2 binding not in PDB / stand-in
+00b2de90	11	code_ptr	MISSING					yes	1	?Destroy_00b2de90@@YIXPAX@Z		yes		yes		2 binding not in PDB / stand-in
+00c089e0	1	code_ptr	MISSING					yes	1	?NullAssertHook@@YIXPBD@Z				yes		2 binding not in PDB / stand-in
+00c271b0	9	code_ptr	MISSING					yes	1	?FullRange@@YGMJJJJ@Z				yes		2 binding not in PDB / stand-in
+00c5d720	45	code_ptr	MISSING					yes	1	?WaveOutProc@@YGXPAXIKKK@Z				yes		2 binding not in PDB / stand-in
+00c5daa0	129	code_ptr	MISSING					yes	1	?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAUDSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z				yes		2 binding not in PDB / stand-in
+00c5e330	96	code_ptr	MISSING					yes	1	?NotifyProc@CSalOutputKS@@CGKPAX@Z				yes		2 binding not in PDB / stand-in
+00cb2230	209	code_ptr	MISSING					yes	1	?SendCompString_Ansi@@YIXXZ				yes		2 binding not in PDB / stand-in
+00cb2440	323	code_ptr	MISSING					yes	1	?WA_ImmGetCompositionString@@YGJPAUHIMC__@@KPAXK@Z				yes		2 binding not in PDB / stand-in
+00cb25f0	115	code_ptr	MISSING					yes	1	?SendCompString@@YIXXZ				yes		2 binding not in PDB / stand-in
+00cdd440	5	code_ptr	MISSING					yes	1	??_9@$B7AE				yes		2 binding not in PDB / stand-in
+00d16af0	184	code_ptr	MISSING					yes	1	?WatchForDeputy2Killed@CQ_AmbushTradersScript@@QAEXUCScriptThingRuntime@@@Z				yes		2 binding not in PDB / stand-in
+00d9d650	667	code_ptr	MISSING					yes	1	?CheckToSeeIfWhisperHit@CQ_HobbeToothContestScript@NScript@@QAEXUCScriptThingRuntime@@@Z				yes		2 binding not in PDB / stand-in
+00e1f520	183	code_ptr	MISSING					yes	1	?WatchForBanditDead@CQR_EscortTraderScript@NScript@@QAEXUCScriptThingRuntime@@@Z				yes		2 binding not in PDB / stand-in
+00f09830	278	code_ptr	MISSING					yes	1	?WatchForContactDeath@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingRuntime@@@Z				yes		2 binding not in PDB / stand-in
+00401374	3	padding	MISSING					no	1	__matherr	fablewin			yes		F tail-call or padding evidence only (fragment check)
+00462fb1	51	tailcall	MISSING			yes		no	1	??4CUILocaleGraphicsDef@NUISystem@@QAEAAV01@ABV01@@Z	egor,fablewin			yes	yes	F tail-call or padding evidence only (fragment check)
+004ddaa9	3	orphan	MISSING					no	0					yes	yes	F tail-call or padding evidence only (fragment check)
+004e0ae1	3	orphan	MISSING					no	0					yes	yes	F tail-call or padding evidence only (fragment check)
+0054d170	1259	orphan	MISSING			yes		no	0					yes		F tail-call or padding evidence only (fragment check)
+005bc68d	1	orphan	MISSING					no	0						yes	F tail-call or padding evidence only (fragment check)
+007891f7	1	orphan	MISSING					no	0					yes		F tail-call or padding evidence only (fragment check)
+007a56b0	1998	padding	MISSING			yes		no	0							F tail-call or padding evidence only (fragment check)
+00985d50	309	orphan	MISSING					no	1	?ShoutAweUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	egor,fablewin			yes	yes	F tail-call or padding evidence only (fragment check)
+00a3bd20	16	orphan	MISSING					no	0					yes		F tail-call or padding evidence only (fragment check)
+00a3bd30	10	padding	MISSING					no	0					yes		F tail-call or padding evidence only (fragment check)
+00ca3150	707	orphan	MISSING			yes		no	0							F tail-call or padding evidence only (fragment check)
+00ca62f0	16	orphan	MISSING					no	0					yes		F tail-call or padding evidence only (fragment check)
+00ca6300	3	padding	MISSING					no	0					yes	yes	F tail-call or padding evidence only (fragment check)
+00caa490	16	orphan	MISSING					no	0					yes	yes	F tail-call or padding evidence only (fragment check)
+00caf450	16	orphan	MISSING					no	0					yes	yes	F tail-call or padding evidence only (fragment check)
+00caf460	30	padding	MISSING					no	0					yes	yes	F tail-call or padding evidence only (fragment check)
+00d0b2d0	145	orphan	MISSING			yes		no	1	?Alloc@CCROWDBANDITS@CQ_BanditCampBossBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin				yes	F tail-call or padding evidence only (fragment check)
+00d0eba0	31	orphan	MISSING			yes		no	0					yes	yes	F tail-call or padding evidence only (fragment check)
+00d407c0	145	orphan	MISSING			yes		no	1	?Alloc@CSpeedFriend@CQ_GuildTrainingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	F tail-call or padding evidence only (fragment check)
+00e5b2d0	145	orphan	MISSING			yes		no	1	?Alloc@CBeggarBully@CV_BeggarAndChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	F tail-call or padding evidence only (fragment check)
+00ea4ff0	145	orphan	MISSING					no	1	?Alloc@CLostTraderBrother@CV_LostTraderScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin				yes	F tail-call or padding evidence only (fragment check)
+00ecc960	145	orphan	MISSING			yes		no	1	?Alloc@CTalkingTrader2@CV_SickChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin			yes	yes	F tail-call or padding evidence only (fragment check)
+00ed16e0	145	orphan	MISSING			yes		no	1	?Alloc@CManWithDoorName@CV_SingingStonesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	egor,fablewin				yes	F tail-call or padding evidence only (fragment check)
+00ed3370	1584	orphan	MISSING					no	0					yes	yes	F tail-call or padding evidence only (fragment check)
+00ed39a0	40	padding	MISSING					no	1	?Alloc@CV_SingingStonesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	egor,fablewin			yes	yes	F tail-call or padding evidence only (fragment check)
+00f29f70	45	tailcall	MISSING			yes		no	1	??4CRegionScriptDef@@QAEAAV0@ABV0@@Z	fablewin			yes	yes	F tail-call or padding evidence only (fragment check)
+00a3bd60	13	data	MISSING	vendor/strmbase-dxsdk-sum2004|?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z				yes	0					yes		L library
+00a3bd70	13	data	MISSING	vendor/strmbase-dxsdk-sum2004|?AddRef@CBaseVideoRenderer@@WNE@AGKXZ				yes	0					yes		L library
+00a3bd80	13	data	MISSING	vendor/strmbase-dxsdk-sum2004|?Release@CBaseVideoRenderer@@WNE@AGKXZ				yes	0					yes		L library
+00a3bd90	13	data	MISSING	vendor/strmbase-dxsdk-sum2004|?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z				yes	0					yes		L library
+00a3bda0	13	data	MISSING	vendor/strmbase-dxsdk-sum2004|?AddRef@CBaseVideoRenderer@@WNI@AGKXZ				yes	0					yes		L library
+00a3bdb0	13	data	MISSING	vendor/strmbase-dxsdk-sum2004|?Release@CBaseVideoRenderer@@WNI@AGKXZ				yes	0					yes		L library
+00ca5210	11	data	MISSING	vendor/strmbase-dxsdk-sum2004|?Active@CRendererInputPin@@UAEJXZ		yes		yes	0					yes	yes	L library
+00ca5220	15	data	MISSING	vendor/strmbase-dxsdk-sum2004|?Inactive@CRendererInputPin@@UAEJXZ				yes	0					yes	yes	L library
+00ca5230	38	data	MISSING	vendor/strmbase-dxsdk-sum2004|?SetMediaType@CRendererInputPin@@UAEJPBVCMediaType@@@Z				yes	0					yes	yes	L library
+00ca5260	8	data	MISSING	vendor/strmbase-dxsdk-sum2004|?QueryInternalConnections@CBasePin@@UAGJPAPAUIPin@@PAK@Z				yes	0					yes		L library
+00ca5690	16	data	MISSING	vendor/strmbase-dxsdk-sum2004|?SetSink@CBaseVideoRenderer@@UAGJPAUIQualityControl@@@Z				yes	0							L library
+00ca56a0	58	data	MISSING	vendor/strmbase-dxsdk-sum2004|?Notify@CBaseVideoRenderer@@UAGJPAUIBaseFilter@@UtagQuality@@@Z				yes	0							L library
+00ca6f80	12	code_ptr	MISSING	vendor/strmbase-dxsdk-sum2004|?EndOfStreamTimer@@YGXIIKKK@Z				yes	1	?EndOfStreamTimer@@YGXIIKKK@Z				yes	yes	L library
+00ca7d80	20	data	MISSING	vendor/strmbase-dxsdk-sum2004|?NonDelegatingRelease@CBasePin@@UAGKXZ		yes		yes	0					yes		L library
+00ca9750	78	data	MISSING	vendor/strmbase-dxsdk-sum2004|?NonDelegatingQueryInterface@CDynamicOutputPin@@UAGJABU_GUID@@PAPAX@Z				yes	0							L library
+00cafc50	16	data	MISSING	vendor/strmbase-dxsdk-sum2004|?AddRef@CPosPassThru@@UAGKXZ		yes		yes	0					yes		L library
+00cafc60	16	orphan	MISSING	vendor/strmbase-dxsdk-sum2004|?Release@CPosPassThru@@UAGKXZ				no	0					yes		L library
+00cafc70	8	padding	MISSING	vendor/strmbase-dxsdk-sum2004|?GetMediaTime@CPosPassThru@@UAEJPA_J0@Z				no	0					yes		L library
+00cafcb0	46	data	PARTIAL	vendor/strmbase-dxsdk-sum2004|??_ECPosPassThru@@W7AEPAXI@Z				yes	0					yes	yes	L library
+004cd1f0	3	data	MISSING					yes	0					yes	yes	N no binding
+004cd200	3	data	MISSING					yes	0					yes	yes	N no binding
+004cd210	3	data	MISSING					yes	0					yes	yes	N no binding
+004cd240	3	data	MISSING					yes	0					yes	yes	N no binding
+004cd250	3	data	MISSING					yes	0					yes	yes	N no binding
+004cd260	3	data	MISSING					yes	0					yes	yes	N no binding
+004cd270	3	data	MISSING					yes	0					yes	yes	N no binding
+004cd280	1	data	MISSING					yes	0					yes	yes	N no binding
+004cd290	1	data	MISSING					yes	0					yes	yes	N no binding
+004d0055	19	data	MISSING					yes	0					yes		N no binding
+004ddaac	8	data	MISSING					yes	0					yes		N no binding
+004e0ae4	1	data	MISSING					yes	0					yes	yes	N no binding
+004e0ae5	3	data	MISSING					yes	0					yes	yes	N no binding
+0052f1c0	15	data	MISSING			yes		yes	0							N no binding
+0052f1d0	12	data	MISSING					yes	0							N no binding
+0052f1e0	14	data	MISSING					yes	0							N no binding
+0052f1f0	7	data	MISSING					yes	0							N no binding
+0052f200	1	data	MISSING					yes	0							N no binding
+0052f210	21	data	MISSING					yes	0							N no binding
+0052f230	24	data	MISSING					yes	0							N no binding
+0052f250	24	data	MISSING					yes	0							N no binding
+0052f270	24	data	MISSING					yes	0							N no binding
+0052f290	24	data	MISSING					yes	0							N no binding
+0052f2b0	23	data	MISSING					yes	0							N no binding
+0052f2d0	40	data	MISSING					yes	0							N no binding
+0052f300	13	data	MISSING					yes	0							N no binding
+0052f310	7	data	MISSING					yes	0							N no binding
+0052f320	3	data	MISSING					yes	0							N no binding
+0052f330	13	data	MISSING					yes	0							N no binding
+0052f340	14	data	MISSING					yes	0							N no binding
+0052f350	72	data	MISSING					yes	0							N no binding
+0052f3a0	15	data	MISSING					yes	0							N no binding
+0052f3b0	11	data	MISSING					yes	0							N no binding
+0052f3c0	25	data	MISSING					yes	0							N no binding
+00545370	87	data	MISSING			yes		yes	0							N no binding
+005453d0	456	data	MISSING					yes	0						yes	N no binding
+005455a0	13	data	MISSING					yes	0						yes	N no binding
+005455b0	24	data	MISSING					yes	0						yes	N no binding
+005455d0	8	data	MISSING					yes	0							N no binding
+005455e0	8	data	MISSING					yes	0							N no binding
+00548af0	84	data	MISSING					yes	0							N no binding
+00548f40	599	data	MISSING					yes	0							N no binding
+005498e0	136	data	MISSING			yes		yes	0							N no binding
+00549970	136	data	MISSING					yes	0							N no binding
+0054b240	136	data	MISSING			yes		yes	0					yes		N no binding
+0054b2d0	136	data	MISSING					yes	0					yes		N no binding
+00558d10	8	data	MISSING			yes		yes	0					yes		N no binding
+00558d20	8	data	MISSING					yes	0					yes		N no binding
+0055a630	39	data	MISSING					yes	0							N no binding
+0055a660	224	data	MISSING					yes	0							N no binding
+0055a740	125	data	MISSING					yes	0							N no binding
+0055a7c0	201	data	MISSING					yes	0							N no binding
+0055bdf0	136	data	MISSING					yes	0							N no binding
+0055be80	136	data	MISSING					yes	0							N no binding
+00643430	34	call,data	MISSING					yes	0					yes		N no binding
+0064427c	25	data	MISSING			yes		yes	0					yes	yes	N no binding
+00644295	25	data	MISSING					yes	0					yes	yes	N no binding
+00691fd0	3	data	MISSING					yes	0							N no binding
+006a9510	5	data	MISSING					yes	0					yes		N no binding
+00730065	9	data	MISSING					yes	0							N no binding
+00733200	3	data	MISSING					yes	0					yes		N no binding
+007a2640	1636	data	MISSING			yes		yes	0							N no binding
+007a4660	2284	data	MISSING			yes		yes	0							N no binding
+007f4e70	3	data	MISSING					yes	0						yes	N no binding
+00802640	8	data	MISSING			yes		yes	0							N no binding
+0084fdc0	221	data	MISSING			yes		yes	0					yes		N no binding
+0084fea0	236	data	MISSING					yes	0					yes		N no binding
+0084ff90	108	data	MISSING					yes	0					yes		N no binding
+008500b0	31	data	MISSING					yes	0					yes		N no binding
+0087bbd0	11	data	MISSING			yes		yes	0					yes		N no binding
+0087bbe0	11	data	MISSING					yes	0					yes		N no binding
+008b00ae	7	data	MISSING					yes	0					yes		N no binding
+0097c730	6	data	MISSING					yes	0							N no binding
+0097c740	31	data	MISSING					yes	0							N no binding
+0099ff80	38	data	MISSING					yes	0					yes		N no binding
+00a3016f	25	data	MISSING					yes	0					yes		N no binding
+00a3bd10	16	data	MISSING			yes		yes	0					yes		N no binding
+00a3bd40	10	data	MISSING					yes	0					yes		N no binding
+00a3bd50	10	data	MISSING					yes	0					yes		N no binding
+00a3e3a0	4	data	MISSING					yes	0					yes	yes	N no binding
+00a3e3b0	4	data	MISSING					yes	0					yes	yes	N no binding
+00a3e540	24	data	MISSING			yes		yes	0					yes	yes	N no binding
+00a3e560	24	data	MISSING					yes	0					yes	yes	N no binding
+00a3e580	24	data	MISSING					yes	0					yes	yes	N no binding
+00a3e5a0	24	data	MISSING					yes	0					yes	yes	N no binding
+00a3e5c0	24	data	MISSING					yes	0					yes	yes	N no binding
+00a3e5e0	24	data	MISSING					yes	0					yes	yes	N no binding
+00a3e600	24	data	MISSING					yes	0					yes	yes	N no binding
+00a3e620	24	data	MISSING					yes	0					yes	yes	N no binding
+00a3e640	24	data	MISSING					yes	0					yes	yes	N no binding
+00a3e660	24	data	MISSING					yes	0					yes	yes	N no binding
+00a3e680	24	data	MISSING					yes	0					yes	yes	N no binding
+00a3e6a0	191	data	MISSING					yes	0					yes	yes	N no binding
+00a3e760	27	data	MISSING					yes	0					yes	yes	N no binding
+00a3e780	27	data	MISSING					yes	0					yes	yes	N no binding
+00a3e7a0	27	data	MISSING					yes	0					yes	yes	N no binding
+00a3e7c0	27	data	MISSING					yes	0					yes	yes	N no binding
+00a3e7e0	24	data	MISSING					yes	0					yes	yes	N no binding
+00a3e850	201	data	MISSING			yes		yes	0					yes	yes	N no binding
+00a3e920	91	data	MISSING					yes	0					yes	yes	N no binding
+00a3e980	68	data	MISSING					yes	0					yes	yes	N no binding
+00a3e9d0	72	data	MISSING					yes	0					yes	yes	N no binding
+00a3ea20	90	data	MISSING					yes	0					yes	yes	N no binding
+00a3ea80	90	data	MISSING					yes	0					yes	yes	N no binding
+00a3eae0	50	data	MISSING					yes	0					yes	yes	N no binding
+00a42810	29	data	MISSING					yes	0					yes		N no binding
+00a5fb70	12	code_ptr	MISSING					yes	0					yes		N no binding
+00a902b5	411	data	MISSING					yes	0							N no binding
+00aab9d0	4	data	MISSING					yes	0					yes	yes	N no binding
+00aab9e0	4	data	MISSING					yes	0					yes	yes	N no binding
+00aab9f0	4	data	MISSING					yes	0					yes	yes	N no binding
+00b11bd0	159	data	MISSING			yes		yes	0							N no binding
+00b11c70	1603	data	MISSING					yes	0							N no binding
+00b122c0	3114	data	MISSING					yes	0						yes	N no binding
+00ba7990	11	code_ptr	MISSING					yes	0					yes		N no binding
+00bff000	2	data	MISSING					yes	0							N no binding
+00c088c0	12	data	MISSING			yes		yes	0					yes		N no binding
+00c0f450	8	data	MISSING			yes		yes	0					yes		N no binding
+00c0f460	8	data	MISSING					yes	0					yes		N no binding
+00c0f470	8	data	MISSING					yes	0					yes		N no binding
+00c0f480	8	data	MISSING					yes	0					yes		N no binding
+00c20fd0	5	data	MISSING					yes	0							N no binding
+00c20fe0	5	data	MISSING					yes	0							N no binding
+00c20ff0	13	data	MISSING					yes	0							N no binding
+00c21000	13	data	MISSING					yes	0							N no binding
+00c21010	43	data	MISSING					yes	0							N no binding
+00c212f0	22	data	MISSING			yes		yes	0							N no binding
+00c21310	27	data	MISSING					yes	0							N no binding
+00c29dd0	40	data	MISSING			yes		yes	0					yes		N no binding
+00c29e00	47	data	MISSING					yes	0					yes		N no binding
+00c29e30	40	data	MISSING					yes	0					yes		N no binding
+00c29e60	8	data	MISSING					yes	0					yes		N no binding
+00c29e70	40	data	MISSING					yes	0					yes		N no binding
+00c29ea0	8	data	MISSING					yes	0					yes		N no binding
+00c35470	3	data	MISSING			yes		yes	0					yes		N no binding
+00c35480	3	data	MISSING					yes	0					yes		N no binding
+00c35490	3	data	MISSING					yes	0					yes		N no binding
+00c3c4d0	8	data	MISSING			yes		yes	0					yes		N no binding
+00c574a0	4	data	MISSING			yes		yes	0					yes		N no binding
+00c5ca00	89	data	MISSING					yes	0							N no binding
+00c5e220	126	code_ptr	MISSING					yes	0					yes		N no binding
+00c5ee30	32	data	MISSING			yes		yes	0					yes		N no binding
+00ca62e0	16	data	MISSING			yes		yes	0					yes		N no binding
+00ca6310	3	data	MISSING					yes	0					yes	yes	N no binding
+00ca6320	1	data	MISSING					yes	0					yes	yes	N no binding
+00ca6330	1	data	MISSING					yes	0					yes	yes	N no binding
+00ca6340	10	data	MISSING					yes	0					yes		N no binding
+00ca6350	10	data	MISSING					yes	0					yes		N no binding
+00ca6360	10	data	MISSING					yes	0					yes		N no binding
+00caa480	16	data	MISSING			yes		yes	0					yes	yes	N no binding
+00caf440	16	data	MISSING			yes		yes	0					yes	yes	N no binding
+00cafc80	10	data	MISSING					yes	0					yes		N no binding
+00cafc90	10	data	MISSING					yes	0					yes		N no binding
+00cafca0	10	data	MISSING					yes	0					yes		N no binding
+00cdd040	9	data	MISSING			yes		yes	0							N no binding
+00cdd050	22	data	MISSING					yes	0							N no binding
+00cdd070	45	data	MISSING					yes	0							N no binding
+00cdf130	48	data	MISSING			yes		yes	0					yes	yes	N no binding
+00ce10a0	13	data	MISSING			yes		yes	0					yes		N no binding
+00ce3d90	434	code_ptr	MISSING					yes	0					yes		N no binding
+00ce3f50	384	code_ptr	MISSING					yes	0					yes		N no binding
+00ce4290	382	code_ptr	MISSING					yes	0					yes		N no binding
+00ce4410	494	code_ptr	MISSING					yes	0					yes		N no binding
+00ce4770	296	code_ptr	MISSING					yes	0					yes		N no binding
+00ce48a0	404	code_ptr	MISSING					yes	0					yes		N no binding
+00ce4a40	296	code_ptr	MISSING					yes	0					yes		N no binding
+00ce4df0	296	code_ptr	MISSING					yes	0					yes		N no binding
+00ce4f20	296	code_ptr	MISSING					yes	0					yes		N no binding
+00ce5250	333	code_ptr	MISSING					yes	0					yes		N no binding
+00ce53a0	333	code_ptr	MISSING					yes	0					yes		N no binding
+00ce54f0	296	code_ptr	MISSING					yes	0					yes		N no binding
+00ce57a0	312	code_ptr	MISSING					yes	0					yes		N no binding
+00ce58e0	312	code_ptr	MISSING					yes	0					yes		N no binding
+00ce5a20	317	code_ptr	MISSING					yes	0					yes		N no binding
+00ce5b60	288	code_ptr	MISSING					yes	0					yes		N no binding
+00ce5c80	397	code_ptr	MISSING					yes	0					yes		N no binding
+00ce6090	280	code_ptr	MISSING					yes	0					yes		N no binding
+00ce61b0	280	code_ptr	MISSING					yes	0					yes		N no binding
+00d04760	4	data	MISSING					yes	0						yes	N no binding
+00d0b370	4	data	MISSING					yes	0						yes	N no binding
+00d0b380	60	data	MISSING					yes	0						yes	N no binding
+00d2c130	4	data	MISSING			yes		yes	0					yes	yes	N no binding
+00d2d410	282	code_ptr	MISSING					yes	0					yes		N no binding
+00d40860	4	data	MISSING					yes	0					yes	yes	N no binding
+00d40870	1	data	MISSING					yes	0					yes	yes	N no binding
+00d40880	1	data	MISSING					yes	0					yes	yes	N no binding
+00d4c720	6004	data	MISSING			yes		yes	0					yes	yes	N no binding
+00d4dea0	4404	data	MISSING					yes	0					yes	yes	N no binding
+00d4efe0	5652	data	MISSING					yes	0					yes	yes	N no binding
+00d68ae0	365	code_ptr	MISSING					yes	0					yes	yes	N no binding
+00d92940	4842	data	MISSING			yes		yes	0						yes	N no binding
+00d93c30	7386	data	MISSING					yes	0						yes	N no binding
+00d95910	6238	data	MISSING					yes	0						yes	N no binding
+00dbe890	647	code_ptr	MISSING					yes	0					yes		N no binding
+00dbff6d	7	data	PARTIAL					yes	0							N no binding
+00dca590	202	code_ptr	MISSING			yes		yes	0					yes		N no binding
+00e5b370	4	data	MISSING					yes	0					yes	yes	N no binding
+00e5b380	1	data	MISSING					yes	0					yes	yes	N no binding
+00e801a0	2653	data	MISSING			yes		yes	0						yes	N no binding
+00ea5090	4	data	MISSING					yes	0						yes	N no binding
+00ecca00	4	data	MISSING					yes	0					yes	yes	N no binding
+00ed1780	4	data	MISSING					yes	0						yes	N no binding
+00ed1790	20	data	MISSING					yes	0						yes	N no binding
+00f21660	96	data	MISSING			yes		yes	0						yes	N no binding
+00f216c0	96	data	MISSING					yes	0						yes	N no binding
+00f21720	96	data	MISSING					yes	0						yes	N no binding
+00f21780	96	data	MISSING					yes	0						yes	N no binding
+00f217e0	67	data	MISSING					yes	0						yes	N no binding
+00f21830	67	data	MISSING					yes	0						yes	N no binding
+00f21880	5364	data	MISSING					yes	0						yes	N no binding
+00f22d80	10936	data	MISSING					yes	0						yes	N no binding
+00f33660	28	data	MISSING			yes		yes	0						yes	N no binding
+00f33680	24	data	MISSING					yes	0						yes	N no binding
+00f336a0	38	data	MISSING					yes	0						yes	N no binding
+00f336d0	28	data	MISSING					yes	0						yes	N no binding
+0045008b	4	data	MISSING		yes			yes	0					yes		X held/conflict
+004fff1a	786	data	MISSING		yes			yes	0					yes		X held/conflict
+00534b4e	32	data	MISSING		yes			yes	0					yes		X held/conflict
+00710137	13	data	MISSING		yes			yes	0					yes		X held/conflict
+00b20090	241	data	MISSING		yes			yes	0					yes		X held/conflict
