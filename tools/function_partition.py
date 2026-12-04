@@ -175,24 +175,53 @@ class Partition:
                     B[v - self.tlo:v - self.tlo + l] = 1
         return B
 
-    def padding_candidates(self, B, S):
-        """first non-filler byte of every unreached run; tier padding when filler or a terminator precedes it."""
+    def skip_fill(self, o, end):
         t = self.text
-        isfill = np.isin(np.frombuffer(t, dtype=np.uint8), FILL)
-        need = (B == 0) & ~isfill
-        idx = np.nonzero(need)[0]
+        while o < end:
+            for f in extent.FILLSEQ:
+                if t.startswith(f, o): o += len(f); break
+            else:
+                return o
+        return o
+
+    def padding_candidates(self, B, S, scans):
+        """Walk every unreached run that lies outside all reached spans: skip VC7.1 filler (int3, nop and the
+        multi-byte lea/mov fillers), take the next byte as a candidate, scan it, mark what it reaches, repeat.
+        Tier `padding` when filler or a terminator precedes the candidate, else `orphan`; a candidate that does not
+        decode ends the walk of its run (the rest stays unexplained)."""
+        E, t, tlo = self.E, self.text, self.tlo
+        B = B.copy()
+        spans = sorted((f, f + r["extent"]) for f, r in scans.items())
+        sst = [s for s, e in spans]
+        idx = np.nonzero(B == 0)[0]
         if not len(idx): return {}
         brk = np.nonzero(np.diff(idx) != 1)[0]
-        runs = np.concatenate(([idx[0]], idx[brk + 1]))
+        los = np.concatenate(([idx[0]], idx[brk + 1])); his = np.concatenate((idx[brk], [idx[-1]])) + 1
         out = {}
-        for o in runs.tolist():
-            va = self.tlo + o
-            if va in S: continue
-            prev = t[o - 1] if o else 0xCC
-            out[va] = "padding" if (prev in FILL or self.E.after_terminator(va)) else "orphan"
+        for lo, hi in zip(los.tolist(), his.tolist()):
+            j = bisect.bisect_right(sst, tlo + lo) - 1
+            if j >= 0 and tlo + lo < spans[j][1]:
+                continue                      # unreached bytes inside a function's own span: dead code, stays in it
+            o = lo
+            while o < hi:
+                o = self.skip_fill(o, hi)
+                if o >= hi: break
+                va = tlo + o
+                if va in S or va in self.bad_cache:
+                    break
+                r = E._scan(va)
+                if r["ninsn"] == 0 or (r["flags"].get("bad_decode") and r["ninsn"] < 2):
+                    self.bad_cache.add(va); break
+                prev = t[o - 1] if o else 0xCC
+                out[va] = "padding" if (prev in FILL or E.after_terminator(va) or o > lo) else "orphan"
+                for a, sz in r["seen"].items():
+                    if tlo <= a < tlo + self.n: B[a - tlo:a - tlo + sz] = 1
+                o2 = o + max(1, r["extent"])
+                while o2 < hi and B[o2]: o2 += 1
+                o = o2
         return out
 
-    def run(self, max_rounds=40):
+    def run(self, max_rounds=40, padding=True):
         E = self.E
         entry = 0x00401067
         seeds = {entry: {"entry"}}
@@ -205,6 +234,7 @@ class Partition:
         S = set(seeds)
         call_src = self.raw_call
         bad = set()          # candidates that do not decode as code
+        self.bad_cache = bad
         dropped = {}         # start -> (container, reason)
         self.conflicts = []
         for rnd in range(max_rounds):
@@ -246,16 +276,20 @@ class Partition:
                     if inside is not None:
                         self.conflicts.append((x, inside, ",".join(sorted(ev))))
                     continue
-                if "eh" in ev and x in self.unwind:
+                if "eh" in ev and (x in self.unwind or x in self.thunk):
                     continue
                 drop.add(x); dropped[x] = (inside, "straddle" if strad else "reached")
             for r in scans.values():
                 if r["ninsn"] == 0 or (r["flags"].get("bad_decode") and r["ninsn"] < 2):
                     bad.add(r["start"])
             S2 = (S | new) - drop - bad
+            if S2 == S and not padding:
+                self.scans, self.S, self.bad, self.dropped, self.seh = scans, S, bad, dropped, seh
+                self.conflicts = sorted(set(self.conflicts))
+                return
             if S2 == S:
                 B = self.reached_bitmap(scans)
-                pc = self.padding_candidates(B, S)
+                pc = self.padding_candidates(B, S, scans)
                 pc = {k: v for k, v in pc.items() if k not in bad and k not in dropped}
                 if not pc:
                     self.scans, self.S, self.bad, self.dropped, self.seh = scans, S, bad, dropped, seh
