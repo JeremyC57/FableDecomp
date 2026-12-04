@@ -1741,5 +1741,5 @@ against CODAApi.lib, or stay compiled C++?
 ## 2026-12-04 A: four Codex checker proposals adopted
 - Ranks 3 (`operator!=` templates), 10 (CRT EH iterator names), 18 (fold ledger read by the reloc check; two 0x0099A300 lines) and 45
   (exact COFF function when objdump's block is misnamed) are in reloc_identity.py / msvc_demangle.py, re-proved with our own controls.
-- Strict re-grade old vs new of the 39 affected rows: 4 gain (0x0064C869, 0x00C6A280, 0x00C6A2E0, 0x00C75440), none lost. Held: 41, 19, 44, GameCODA lane.
+- Strict re-grade old vs new of the 39 affected rows: at least 4 gain (0x0064C869, 0x00C6A280, 0x00C6A2E0, 0x00C75440), none lost. Held: 41, 19, 44, GameCODA lane.
 - Record: docs/journal/2026-12/2026-12-04_checker_adoptions.md.

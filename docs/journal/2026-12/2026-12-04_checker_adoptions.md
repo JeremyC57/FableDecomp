@@ -12,13 +12,15 @@ final linked PE + MAP, which the row grader never sees).
   RELOC_NAME. Test: `tests/test_reloc_template_labels.py` (wrong operator, `std::`, const and wrong-argument labels rejected).
 - **Rank 10, CRT EH iterators** (`label_agrees`): `??_L@YGXPAXIHP6EX0@Z1@Z` agrees only with `` `eh_vector_constructor_iterator' ``
   and `??_M@YGXPAXIHP6EX0@Z@Z` only with `` `eh_vector_destructor_iterator' `` (the catalog's spellings at 0x00F3FB96 /
-  0x00BFEED8, lib_verify-proved from msvcrt.lib ehvecctr.obj / ehvecdtr.obj); any other `??_L@` / `??_M@` spelling disagrees.
+  0x00BFEED8; the library-signature scan matches them to msvcrt.lib ehvecctr.obj / ehvecdtr.obj at high confidence, and 0x00F3FB96
+  grades LIBRARY_MATCH; 0x00BFEED8 is a C++ reconstruction whose leaf `___ehvec_dtor@16` is not yet the CRT name); any other `??_L@` / `??_M@` spelling disagrees.
   Test: `tests/test_x86_eh_iteration.py` (swapped operation, `YA` convention, changed argument list, truncated / extended names).
 - **Rank 18, fold ledger in the reloc check** (`registered_function_folds`, `check`): a spelling `rebuild/oracles/fold_list.tsv`
   records as folded reads as the kept spelling, only at the ledger's address, both for the one-identity-per-target check and for
   the label check. The tracker already read the ledger (R498-5). Two lines added at 0x0099A300 (below).
 - **Rank 45, exact COFF function** (`function_relocs`, new `_coff_function_relocs`): when objdump's length-matched block does not
-  name the leaf (objdump can attach another COFF section's local label: 0x0092E3E0 graded a different 65-byte function), the
+  name the leaf (objdump can attach another COFF section's local label; Codex reports 0x0092E3E0 and 0x00904310 grading a different function in
+  its fixture objects), the
   relocations come from the single COFF public named by the leaf, if it has the retail length and only DIR32 / REL32
   relocations; otherwise the old choice stands. Coordinator changes to Codex's patch: no exception (falls back instead), the
   anonymous-namespace hash is wildcarded as in verify_and_land, and `RELOC_SECTION_LOG=1` prints each row where the branch is used.
@@ -40,8 +42,17 @@ No landed row spells either folded name yet, so the tracker does not move.
   themselves and the 0x0099A300 rows, with the old and the new checker: four rows go from RELOC_IDENTITY (a RELOC_NAME warning) to
   RELOCATION_MATCH: 0x0064C869 (`operator!=<CThing>`), 0x00C6A280, 0x00C6A2E0, 0x00C75440 (EH iterators). No row goes the other
   way; the other 35 grade the same (0x00C6A340 / 0x00C75980 still fail on an unrelated `??1CDspGain@@UAE@XZ` binding conflict).
-- Rank 45 on 546 rows with objects cached from the next-50 landing grades: no row's relocation set changes. A full-corpus re-grade
-  was not run; rows where the new branch fires show up under `RELOC_SECTION_LOG=1`.
+- Rank 45 on 546 rows with objects cached from the next-50 landing grades: no row's relocation set changes. The landed 0x0092E3E0
+  and 0x00904310, re-graded strict old vs new with `RELOC_SECTION_LOG=1`, grade the same and the new branch does not fire: Codex's
+  failure is in its own fixture sources and was not reproduced here (the synthetic COFF test covers the mechanism). A full-corpus
+  re-grade was not run; rows where the branch fires show up under `RELOC_SECTION_LOG=1`. `reloc_rename.py` keeps its own copy of
+  the objdump block selection without this fix.
+- The 4 gains are a floor: rows that call `operator!=<CThing>` or reach the iterators through a plain `new T[n]` without naming
+  them in the source were not in the 39 and can only gain.
+- These checker changes land no row by themselves: the hand-back rows they were proposed for (0x00848020 for rank 3, Codex's
+  rank-18 / rank-45 source reworks) are not graded or landed here and stay reserved in UNMATCHED_ROWS.
+- Production callers (verify_and_land, name_gate, rtti_bases) import the patched `tools/decomp_pipeline/msvc_demangle.py`; the
+  older copy in `naming/` is read only by a few archived agent tools (nf303) by explicit path.
 
 | row | old | new |
 |---|---|---|
