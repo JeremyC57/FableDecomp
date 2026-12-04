@@ -28,8 +28,15 @@ defines. The three unconditional edits are token-equivalent under VC7.1:
 So only the 84 rows were re-graded, not the 22,763-row include closure. At HEAD, 82 of them passed non-strict and 4
 passed strict. After the patch, all 84 pass both: 9 MATCH and 75 RELOCATION_MATCH. The 58 removed binding lines all
 belonged to family callers, and no outside self-symbol line changed. 32 outside callers still bind older stand-in
-spellings of family addresses (for example `@BaseOnDie@4` for 0x0099A300). That is a naming follow-up; it does not
-affect any grade.
+spellings of family addresses (for example `@BaseOnDie@4` for 0x0099A300). That is a naming follow-up. Measured: the 42
+outside callers of relabelled addresses were graded strict at the new HEAD and at a worktree of the commit before it, and
+no status changed (23 HEADER_POLICY, 14 LEAF_MISMATCH PASS, 4 RELOCATION_MATCH, 1 RELOC_IDENTITY, both times).
+
+Follow-up fix: five of Codex's fixtures (0x004D0EE0, 0x004D26F0, 0x00718530, 0x00719F00, 0x00719E20) called the row
+through a `*volatile` function pointer. ASM_RULES keeps `volatile` out of behaviour tests, so it was removed; all five
+still pass strict (4 RELOCATION_MATCH, 1 MATCH). The 17 modified fixtures that the screen flagged with fewer check lines
+fold their checks into one condition before the PASS line. The `__asm__("_Z...")` declarations in the 0x00903F30 fixture are
+GCC symbol names under `#ifndef _MSC_VER`, not inline asm.
 
 **Ranks 7 and 46.** Codex's fixture defined a stub `GenerateTriangleListAndStrip` that the compiland also defines
 (LNK2005). Removing the stub makes the 18-case fixture pass. The 0x00F3E120 row keeps the whole 843-line compiland,
@@ -48,6 +55,6 @@ trailing space removed. The rest of the 46-row mixer proposal stays out.
 
 | rank | address | blocker |
 | --- | --- | --- |
-| 44 | 0x009C8C00 | The source needs Codex's 13-stage header stack (274 paths). The parent waits on the 0x009CB730 weak-external decision, which needs the held final-image checker (`proposals/rank44/FINAL_GATES.md`). |
-| 19 | 0x00C72D00 | `CSalOpenALSourceI.inl`, `CSalOpenALVoice.h` and `CCodaSource.h` are not enough: the source also needs CSalOpenAL::GetSourceI and SourceStop, and a conflicting SourceI body, from the 745-file OpenAL integration. The slice was reverted. |
+| 44 | 0x009C8C00 | The source needs Codex's 13-stage header stack (274 paths). Measured: with the guarded `NGameText_CDataBank.h` hunk alone it still fails on the 7-argument CDateAndTime constructor, the undefined CBankFileDataTypeCount, CResourceList::SetMaximumMemory and IsReadOnly. The parent waits on the 0x009CB730 weak-external decision, which needs the held final-image checker (`proposals/rank44/FINAL_GATES.md`). |
+| 19 | 0x00C72D00 | `CSalOpenALSourceI.inl`, `CSalOpenALVoice.h` and `CCodaSource.h` are not enough: the source also needs CSalOpenAL::GetSourceI and SourceStop, and a conflicting SourceI body, from the 745-file OpenAL integration (C2039 on GetSourceI and SourceStop). The next hunk needed is a broad `CSalOpenAL.h` rewrite that respells an include for every includer. The slice was reverted. |
 | 10 | 0x00C52C40 | The primary is the GameCODA CPU-identification core (four SDK C exports and a file-local initializer), inside the held GameCODA lane. |

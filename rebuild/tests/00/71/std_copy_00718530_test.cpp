@@ -57,7 +57,7 @@ int main()
             new (dest+i) Value();
         }
         copies=destroyed=0;
-        Value* (FABLE_FASTCALL *volatile invoke)(const Value*,const Value*,Value*,const std::random_access_iterator_tag&,int*)=&std::__copy<const Value*,Value*,int>;
+        Value* (FABLE_FASTCALL *invoke)(const Value*,const Value*,Value*,const std::random_access_iterator_tag&,int*)=&std::__copy<const Value*,Value*,int>;
         Value* result = invoke(static_cast<const Value*>(source),static_cast<const Value*>(source+count),dest,std::random_access_iterator_tag(),static_cast<int*>(0));
         if (result!=dest+count) return 2;
         for (i=0; i<count; ++i) if (!equal(source[i],dest[i])) return 3;

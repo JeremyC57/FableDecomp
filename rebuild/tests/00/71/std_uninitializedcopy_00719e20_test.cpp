@@ -56,7 +56,7 @@ int main()
             initialise(source[i],i);
         }
         copies=destroyed=0;
-        Value* (FABLE_FASTCALL *volatile invoke)(const Value*,const Value*,Value*,const std::__false_type&)=&std::__uninitialized_copy<const Value*,Value*>;
+        Value* (FABLE_FASTCALL *invoke)(const Value*,const Value*,Value*,const std::__false_type&)=&std::__uninitialized_copy<const Value*,Value*>;
         Value* result = invoke(static_cast<const Value*>(source),static_cast<const Value*>(source+count),dest,std::__false_type());
         if (result!=dest+count) return 2;
         for (i=0; i<count; ++i) if (!equal(source[i],dest[i])) return 3;

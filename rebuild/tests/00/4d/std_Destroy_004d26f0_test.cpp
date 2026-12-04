@@ -56,7 +56,7 @@ int main()
             initialise(source[i],i);
         }
         copies=destroyed=0;
-        void (FABLE_FASTCALL *volatile invoke)(Value*,Value*)=&std::_Destroy<Value*>;
+        void (FABLE_FASTCALL *invoke)(Value*,Value*)=&std::_Destroy<Value*>;
         invoke(source,source+count);
         if (destroyed!=2*count) return 1;
         if(storage[0]!=0x77777777 || output[0]!=0xdddddddd) return 5;
