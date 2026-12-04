@@ -116,13 +116,14 @@ def function_template_name(symbol: str) -> str:
         return ""
     try:
         p = _P(symbol[1:], strict=True)
-        if p.peek(4) == '?$?8':
+        operator = {'?$?8': '==', '?$?9': '!='}.get(p.peek(4))
+        if operator:
             # An intrinsic operator name takes no trailing @ and occupies no name-backreference slot.
             p.take(4)
             args = _args(p, [])
             if not args:
                 return ""
-            leaf = "operator==<" + ",".join(args) + ">"
+            leaf = "operator" + operator + "<" + ",".join(args) + ">"
             scope = _qname(p, [leaf])
             name = (scope + "::" if scope else "") + leaf
         else:

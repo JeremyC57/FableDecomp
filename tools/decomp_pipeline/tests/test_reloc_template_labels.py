@@ -68,6 +68,16 @@ class NestedTemplateLabelTests(unittest.TestCase):
             self.assertFalse(reloc_identity.label_agrees(symbol, label.replace(old, new, 1)))
         self.assertFalse(reloc_identity.label_agrees(symbol.replace('@1@@', '@9@@'), label))
 
+    def test_inequality_operator_template(self):
+        from msvc_demangle import function_template_name
+        symbol = '??$?9VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z'
+        self.assertEqual(function_template_name(symbol), 'operator!=<CThing>')
+        self.assertTrue(reloc_identity.label_agrees(symbol, 'operator!=<CThing>'))
+        for label in ('operator==<CThing>', 'std::operator!=<CThing>',
+                      'operator!=<CThing const>', 'operator!=<CThingPhysical>'):
+            with self.subTest(label=label):
+                self.assertFalse(reloc_identity.label_agrees(symbol, label))
+
     def test_standin_owner_is_still_a_failure(self):
         symbol = '?_M_insert_overflow@?$vector@VCOptimisedBone@QuadricOptimiserInternals@@V?$allocator@VCOptimisedBone@QuadricOptimiserInternals@@@std@@@std@@IAEXPAVCOptimisedBone@QuadricOptimiserInternals@@ABV34@ABU__false_type@2@I_N@Z'
         self.assertFalse(reloc_identity.label_agrees(symbol, 'STL::Vector16_string16::InsertGrow_00ad5f80'))

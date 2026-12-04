@@ -188,7 +188,7 @@ def label_agrees(sym, label):
     if not nl or not nll: return None
     if sym.startswith("??$") and "<" in L and re.search(r":\s+:", L):
         return False
-    if sym.startswith("??$?8"):
+    if sym.startswith(("??$?8", "??$?9")):
         return bool(qualified_template_agrees(sym, L))
     if nl == nll or nl in nll or nll in nl:
         return True
