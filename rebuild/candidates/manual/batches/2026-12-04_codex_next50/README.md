@@ -5,11 +5,17 @@ SHA-256 c344c578..., base c135a59d35). The patch was read, screened and applied 
 
 ## What landed
 - **43 new rows** (`rows_new.txt`), 20,487 retail bytes: 40 RELOCATION_MATCH and 3 MATCH, all strict (headers, leaf, relocation
-  identity) with passing tests. Includes Codex's rank-41 row 0x009A3460 (`ReadTextFileIntoArray`), which passes our gate.
+  identity) with passing tests. Includes Codex's rank-41 row 0x009A3460 (`ReadTextFileIntoArray`): Codex held it on the lifetime rows
+  0x01224100 / 0x0122A790, which this patch does not change; both still grade RELOCATION_MATCH non-strict, fail strict on the
+  pre-existing CDiskFileWin32.h header policy as before, and keep agree_std in the tracker.
 - **Existing rows re-authored by the patch**: 539 rows edited or moved; every row whose source or test includes a changed header was
   re-graded too (1,519 rows non-strict, 585 strict). `RESULTS.tsv` has the final grade of each (`-` = not in that pass).
 - Strict pass, against the same rows at HEAD: 375 rows now pass strict that did not (mostly HEADER_POLICY cleared by the shared-header
-  ports); none of the HEAD strict passes is lost; 65 rows still fail strict as they did at HEAD (HEADER_POLICY, RELOC_IDENTITY).
+  ports); none of the HEAD strict passes is lost; 65 rows still fail strict, every one of them failed strict at HEAD too (some with a
+  different reason: 0x0087E610 `std::sort` went HEADER_POLICY -> RELOC_IDENTITY, a CVectorMap::LowerBound binding conflict in the
+  shared compiland; 0x00A42140 HEADER_POLICY -> LEAF_MISMATCH, no `// Leaf:` line).
+- Includers: the one landed row that includes a patched file without being in the patch (0x0066FB40) grades MATCH; no
+  `#include "../src/compiled|tests/..."` target is missing.
 
 ## Coordinator fixes at landing
 1. **Catalog lines restored.** The patch deleted the auto-re-candidates lines of three landed rows (0x0045CC04, 0x00D773E0, 0x00F2D6E0)
@@ -41,8 +47,8 @@ SHA-256 c344c578..., base c135a59d35). The patch was read, screened and applied 
 13. One test-only `volatile` (0x0084E420 `defaultFov`) removed (ASM_RULES: `volatile` only where retail used it).
 
 ## Naming
-Tracker against the pre-landing base: 92 split_unknown -> agree_std, 42 split_fixable -> agree_pdb, 25 rtti_identified -> agree_pdb,
-21 agree_unverified -> agree_pdb, 16 new rows on proven names, and other gains. 26 rows go agree_std -> agree_descriptive: the sound
+Tracker on the committed tree against the pre-landing base: 91 split_unknown -> agree_std, 42 split_fixable -> agree_pdb, 25 rtti_identified -> agree_pdb,
+21 agree_unverified -> agree_pdb, 16 new rows on proven names, and other gains; no row becomes split or standin. 26 rows go agree_std -> agree_descriptive: the sound
 manager's STLport pair helpers (0x00A3F800 ...), whose element type the patch corrects from CSoundBankLH to CSoundAtmosLH /
 CSoundAtmosChannelLH from the physical caller (0x00A40730+0x32) and books as best-guess in descriptive_names.tsv.
 
