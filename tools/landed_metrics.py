@@ -93,7 +93,8 @@ def bucket_of(va, ranges):
     return "game"
 
 
-def main() -> int:
+def compute_sets() -> dict:
+    """The landed-row sets every figure here is built from (also used by tools/function_partition.py)."""
     catalog = {}
     with open(REBUILD / "oracles" / "auto-re-candidates.tsv", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f, delimiter="\t"):
@@ -152,6 +153,12 @@ def main() -> int:
     # grade `baked_address` (advisor decision, owner delegated, 2026-11-25): typed-in vftable / data / IAT addresses, the same
     # treatment (crawl/purity.py baked_data_addresses); a row with both counts as baked_string.
     genuine = {a for a, k in kinds.items() if purity.is_genuine_kind(k)} - baked_string - baked_address
+    return dict(catalog=catalog, sources=sources, known=known, original=original, starts=starts, kinds=kinds, library_source=library_source, vendor_library=vendor_library, vendor_source=vendor_source, baked_string=baked_string, baked_address=baked_address, missing=missing, genuine=genuine)
+
+
+def main() -> int:
+    s = compute_sets()
+    catalog, sources, known, original, starts, kinds, library_source, vendor_library, vendor_source, baked_string, baked_address, missing, genuine = (s[k] for k in ("catalog", "sources", "known", "original", "starts", "kinds", "library_source", "vendor_library", "vendor_source", "baked_string", "baked_address", "missing", "genuine"))
     out = {
         "catalog_rows": len(catalog),
         "known_functions": len(known),
