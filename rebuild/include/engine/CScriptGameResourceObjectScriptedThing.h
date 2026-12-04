@@ -18,7 +18,9 @@
 #include "engine/CIntelligentPointer.h"
 class CGameScriptInterface;
 class CThing;
-#if defined(_MSC_VER)
+#if defined(FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE)
+#include "engine/EScriptAIPriority.h"
+#elif defined(_MSC_VER)
 enum EScriptAIPriority;
 #else
 enum EScriptAIPriority { };

@@ -36,6 +36,11 @@ class CMessageEvent;                                                     // chun
 class CEngineGraphic;
 #endif
 class CThingAICreature : public CThingCreatureBase {
+#ifdef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+public:
+    EAIStateGroupType GetCurrentStateGroupType() const;
+#endif
+
 #ifdef FABLE_RETAIL_AI_CREATURE_ONHIT_PASS29
 public: virtual void OnHit(CHitParameters&);
 protected: virtual bool IsNewAttackerGreaterThreat(const CThingCreatureBase&,const CThingCreatureBase&)const;

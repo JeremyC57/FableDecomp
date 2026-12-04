@@ -1,3 +1,14 @@
-struct Inner { virtual void d0();virtual void d1();virtual void d2();virtual void d3();virtual void d4();virtual void d5(); virtual void V(int scriptThing,int a1,int a2,int a3); };
-class CScriptGameResourceObjectScriptedThingBase { public: char pad[8]; Inner* f8; void FollowPreCalculatedRoute(int scriptThing,int a1,int a2,int a3); };
-void CScriptGameResourceObjectScriptedThingBase::FollowPreCalculatedRoute(int scriptThing,int a1,int a2,int a3){ Inner* p = this->f8; if(p) p->V(scriptThing,a1,a2,a3); }
+// Leaf: ?FollowPreCalculatedRoute@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScriptThing@@W4EScriptEntityMoveType@@_N2@Z
+// CScriptGameResourceObjectScriptedThingBase::FollowPreCalculatedRoute at 0x007E7310.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+
+void CScriptGameResourceObjectScriptedThingBase::FollowPreCalculatedRoute(
+    const CScriptThing& thing, EScriptEntityMoveType move_type, bool wait, bool avoid_dynamic_obstacles)
+{
+    if (!PImp.IsNull())
+        PImp->FollowPreCalculatedRoute(thing, move_type, wait, avoid_dynamic_obstacles);
+}

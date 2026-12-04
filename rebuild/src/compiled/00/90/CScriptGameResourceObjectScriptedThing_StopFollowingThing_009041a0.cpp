@@ -1,200 +1,128 @@
-// CScriptGameResourceObjectScriptedThing::StopFollowingThing(const CScriptThing&) -- end a running follow action by name, or else make the scripted thing perform EXPRESSION_WAIT at the target
-// Leaf: StopFollowingThing
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-// Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
-// Retail 0x009041A0, 363 bytes, ret 4. Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (PThing +0x14), the
-// target's CScriptThing::IsAlive (slot 75) / GetPThing (slot 11), CVectorMap::LowerBound 0x0040F020 (GetInterface 0x1F
-// CTCScriptedControl, 0x42 CTCEntityEvents), CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0
-// ("CActionFollowCreature" 0x0128D850, "EXPRESSION_WAIT" 0x012757DC), CTCScriptedControl::TerminateActionByName
-// 0x00712CE0, CGameDefinitionManager::Get 0x0044C6B0 (__fastcall) and GetDef<T> 0x00593666, operator new 0x00BFEA1A,
-// NEntityEvents::CEventExpressionPerformedTo ctor 0x0084B010 (landed), CTCEntityEvents::AddEvent 0x008113C0.
-// Layout: engine/CScriptGameResourceObjectScriptedThing.h (PThing +0x14) through the landed PerformExpression 0x00904940
-// method view; CTCScriptedControl's current action type at +0x1C (4 = following).
-// Shape: if/else arms after the unchecked control lookup (a plain early return mis-packs the frame); the def is a
-// CDefPointer released with DecRefToZero. Same-TU auto_inline(off) stand-ins for LowerBound, GetDef<T> (the landed
-// GetDef 0x0083B000 shape) and the event ctor (reads the def only) tell VC7.1 the def never escapes, so the release
-// keeps it in ecx (`dec [ecx+4] ; jne`) instead of reloading it -- all three are needed.
-#include "fable_compiler.h"
-#include <stddef.h>
-#include "engine/CScriptGameResourceObjectScriptedThing.h"
-
-void* __cdecl operator new(size_t size);           // 0x00BFEA1A
-
-class CTCBase;
-
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThing_Retail { public:
-    unsigned char  _pad00[0x20];
-    unsigned long  m_presentBits[9];               // +0x20 std::bitset of interface types
-    CInterfaceMap  m_interfaces;                   // +0x44
-    unsigned char  _pad54[0x18];
-    unsigned long  ThingTypeFlags;                 // +0x6c
-    unsigned char  _pad70[0x21];
-    unsigned char  m_dead : 1;                     // +0x91 bit 0
-    unsigned char  m_91_1 : 7;
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-
-#include "engine/CCountedPointer.h"
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+// Leaf: ?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z
+#define FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE
+#define FABLE_RETAIL_STLP_BITSET_TEST_SPEED_BODY
+#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISACTIONLISTEMPTY
+#define FABLE_RETAIL_CTHING_PEEKTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CACTIONSUMMONERLIGHTNINGATTACKTARGET_PTARGET
+// CScriptGameResourceObjectScriptedThing::FollowPreCalculatedRoute at 0x00903F30.
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING_VIRTUALS
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISLOCKED
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_CLEANUPALLACTIONS
+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ADD_ACTION
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
+#include "engine/CScriptGameResourceObjectScriptedThing.h"
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+#include "engine/ThingAlive.h"
 
-namespace NTCScriptedControl {
-struct CActionBase {                               // vtable 0x01265504
-    virtual void v00();
-};
-}
-
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length);    // 0x0099EBF0
-    ~CCharString();                                // 0x0099EAE0
-};
-class CTCScriptedControl { public:                        // interface 0x1f component
-    unsigned char _pad00[0x1c];
-    long          CurrentActionType;               // +0x1c (4 = following)
-    bool TerminateActionByName(const CCharString& name);   // 0x00712CE0
-};
-
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-class CExpressionDef { public:
-    virtual void v00();
-    virtual void Destroy();                        // slot 1
-    long RefCount;                                 // +0x04
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            if (Object) {
-                if (--Object->RefCount == 0)
-                    Object->Destroy();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                ++Object->RefCount;
-        }
-        return *this;
-    }
-};
-class CGameDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();   // 0x0044C6B0
-    CDefPointer<CExpressionDef> GetPDefFromInstantiationName(const CCharString& name);   // 0x009ADA40 (hidden result pointer)
-    bool GetDef(const CCharString& name, CDefPointer<CExpressionDef>* out);   // 0x00593666 GetDef<T>
-};
-#pragma auto_inline(off)
-// Same-TU stand-in for CDefinitionManager::GetDef<T> 0x00593666 (the landed GetDef 0x0083B000 shape): VC7.1 then knows
-// the def pointer's address does not escape, so the release keeps the def in ecx (`dec [ecx+4] ; jne`).
-bool CGameDefinitionManager::GetDef(const CCharString& name, CDefPointer<CExpressionDef>* out)
+#include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
+#include "engine/NTCScriptedControl_CActionPickUpGenericBox.h"
+#include "engine/NTCScriptedControl_CActionStopScripting.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "stlport/fable_containers.h"
+#include "engine/EAIStateGroupType.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CASuspendableProcess.h"
+#include "engine/NTCScriptedControl_CActionPerformExpression.h"
+#include "engine/NTCScriptedControl_CActionWaitForThingToFinishPerformingTasks.h"
+#include "engine/NTCScriptedControl_CActionFireProjectileWeapon.h"
+#include "engine/NTCScriptedControl_CActionWait.h"
+#include "engine/NTCScriptedControl_CActionPlayAnimation.h"
+#include "engine/NTCScriptedControl_CActionPlayCombatAnimation.h"
+#include "engine/NTCScriptedControl_CActionDropGenericBox.h"
+#include "engine/NTCScriptedControl_CActionSummonerLightningAttackTarget.h"
+#include "engine/CExpressionDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCEntityEvents.h"
+#include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
+#pragma optimize("ty", on)
+template<> inline CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer(CThingCreatureBase* pointer) { SetPointer(pointer); }
+#pragma optimize("s", on)
+template CIntelligentPointer<CThingCreatureBase>::~CIntelligentPointer();
+#pragma optimize("", on)
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+template<> bool CDefinitionManager::GetDef<CExpressionDef>(const CCharString& name, CDefPointer<const CExpressionDef>* out) const
 {
-    CDefPointer<CExpressionDef> def = GetPDefFromInstantiationName(name);
-    if (def.Object) {
-        *out = def;
+    CDefPointer<const CDefClassBase> def = GetPDefFromInstantiationName(name);
+    if (def.Get()) {
+        out->SetDynamicCast(def);
         return true;
     }
     return false;
 }
-#pragma auto_inline(on)
-namespace NEntityEvents {
-class CEventBase { public: };                     // RTTI base of every event (members modelled flat below)
-class CEventExpressionPerformedTo : public CEventBase { public:   // 0x20 bytes
-    void*           __vftable;                     // +0x00
-    long            m_eventType;                   // +0x04
-    void*           m_targetVtable;                // +0x08 CIntelligentPointer
-    void*           m_target;                      // +0x0c
-    CExpressionDef* m_def;                         // +0x10
-    long            m_expression;                  // +0x14
-    long            m_a;                           // +0x18
-    long            m_b;                           // +0x1c
-    CEventExpressionPerformedTo(void* target, long expression, const CDefPointer<CExpressionDef>& def, long a, long b);   // 0x0084B010
-};
-#pragma auto_inline(off)
-// Same-TU stand-in for the event constructor 0x0084B010 (landed): it only READS the def pointer (copy + add-ref), so
-// VC7.1 knows the caller's def local is not changed by the call.
-CEventExpressionPerformedTo::CEventExpressionPerformedTo(void* target, long expression, const CDefPointer<CExpressionDef>& def, long a, long b)
+#pragma optimize("", on)
+NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(
+    CThingCreatureBase* performedBy, long durationInFrames, const CDefPointer<const CExpressionDef>& expression,
+    long extraData1, long extraData2)
+    : PerformedBy(performedBy), PExpressionDef(expression), DurationInFrames(durationInFrames),
+      ExtraData1(extraData1), ExtraData2(extraData2) { }
+void CScriptGameResourceObjectScriptedThing::StopFollowingThing(const CScriptThing& target)
 {
-    m_eventType = 0;
-    m_target = target;
-    m_def = def.Object;
-    if (m_def)
-        ++m_def->RefCount;
-    m_expression = expression;
-    m_a = a;
-    m_b = b;
-}
-#pragma auto_inline(on)
-}
-class CTCEntityEvents { public:                           // interface 0x42 component
-    void AddEvent(NEntityEvents::CEventBase* event);   // 0x008113C0
-};
-// Literal (NF420, 2026-11-25): made-up data symbol(s) replaced by retail's pooled literal (/GF-merged ??_C@) at each use site:
-//   g_actionFollowCreature (table ?g_actionFollowCreature@@3QBDB -> 0x0128D850) -> "CActionFollowCreature"
-//   g_expressionWait (table ?g_expressionWait@@3QBDB -> 0x012757DC) -> "EXPRESSION_WAIT"
-
-struct CScriptGameResourceObjectScriptedThing_Methods : CScriptGameResourceObjectScriptedThing {
-    void StopFollowingThing(const CScriptThing& target);
-};
-
-void CScriptGameResourceObjectScriptedThing_Methods::StopFollowingThing(const CScriptThing& target)
-{
-    CIntelligentPointer<CThing_Retail>* thing = (CIntelligentPointer<CThing_Retail>*)PThing;
-    if (thing->GetPItem()) {
-        if (!thing->GetPItem()->m_dead) {
-            if (target.IsAlive()) {
-                CTCScriptedControl* control;
-                thing->GetPItem()->GetInterface(&control, 0x1f);
-                if (control->CurrentActionType == 4) {
-                    CCharString name("CActionFollowCreature", -1);
-                    control->TerminateActionByName(name);
-                } else {
-                    CThing_Retail* targetThing = ((CThing_Retail*)target.GetPThing());
-                    CThing_Retail* me = thing->GetPItem();
-                    CDefPointer<CExpressionDef> def;
-                    {
-                        CCharString name("EXPRESSION_WAIT", -1);
-                        CGameDefinitionManager::Get().GetDef(name, &def);
-                    }
-                    CTCEntityEvents* events;
-                    if (me->GetInterface(&events, 0x42))
-                        events->AddEvent(new NEntityEvents::CEventExpressionPerformedTo(targetThing, 0, def, -1, -1));
+    if (IS_THING_ALIVE(PThing)) {
+        if (target.IsAlive()) {
+            CTCScriptedControl* control;
+            PThing->GetTC(&control);
+            if (control->GetScriptAIPriority() == SCRIPT_AI_PRIORITY_HIGHEST) {
+                CCharString name("CActionFollowCreature", -1);
+                control->TerminateActionByName(name);
+            } else {
+                CThingCreatureBase* targetThing = static_cast<CThingCreatureBase*>(target.GetPThing());
+                CThing* me = PThing.Get();
+                CDefPointer<const CExpressionDef> def(NULL_DEF);
+                {
+                    CCharString name("EXPRESSION_WAIT", -1);
+                    CGameDefinitionManager::Get().GetDef(name, &def);
                 }
+                CTCEntityEvents* events;
+                if (me->GetTC(&events))
+                    events->AddEvent(new NEntityEvents::CEventExpressionPerformedTo(targetThing, 0, def, -1, -1));
             }
         }
     }
 }
+#pragma optimize("s", on)

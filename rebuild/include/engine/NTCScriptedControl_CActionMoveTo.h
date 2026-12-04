@@ -8,6 +8,14 @@
 namespace NTCScriptedControl {
 class CActionMoveTo:public CTCScriptedControl::CActionBase {
 public:
+#ifdef FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+ CActionMoveTo(CThing& target, EMovementType movement_type, float proximity, bool face_movement,
+               bool avoid_dynamic_obstacles, bool use_action_point, bool use_backup_proximity,
+               bool cancel_all_actions_on_failure, bool ignore_path_preferability);
+ CActionMoveTo(const C3DVector& position, EMovementType movement_type, float proximity,
+               bool face_movement, bool avoid_dynamic_obstacles);
+ virtual void OnCleanup();
+#endif
  CActionMoveTo(const CThing& route,EMovementType movement_type,bool face_movement,bool avoid_dynamic_obstacles);
  virtual void Update();
  virtual CCharString GetActionName()const;

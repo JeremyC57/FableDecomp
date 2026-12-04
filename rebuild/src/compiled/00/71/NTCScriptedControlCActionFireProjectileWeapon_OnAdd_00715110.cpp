@@ -1,97 +1,131 @@
-// Levers: the local CCountedPointer dtor is retail's 0x0048C5C0 body (it zeroes Data/Info); with that cost VC7.1's per-site rule calls it for the reload temporary (two branches deep) and expands it for the aim/fire temporaries; `hasMissileWeapon` declared before `needsReload` so its false store is an immediate byte (not the bl zero).
-// Leaf: ?OnAdd@CActionFireProjectileWeapon@@QAEXXZ
-// Naming (NF173, 2026-11-20): q11688: 0x005DAA40 is Ego_r.pdb / FableWin.pdb ?IsProjectileWeapon@CTCWeapon@@QBE_NXZ (no IsMissileWeapon exists in either PDB); respelled in place in the existing local CTCWeapon model.
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
-// NTCScriptedControl::CActionFireProjectileWeapon::OnAdd() -- queue reload (when needed), aim and fire creature actions for a creature holding a missile weapon
-// Layout: owning control at +4 (its +4 is the creature, as in the landed 0x007122D0); target CScriptThing at +0xC; the creature-action queue at +0x18.
-// Callees: CVectorMap LowerBound copy @ 0x004365B0, ReloadMissileWeapon ctor 0x00718710, aim ctor 0x00718650, fire ctor 0x008D5110,
-// CCountedPointer(T*) 0x00695880 (out of line), ~CCountedPointer 0x0048C5C0, queue add 0x00719360.
-class CTCBase;
-class CThing;
-struct CCreatureAction { };
-class CCreatureAction_ReloadMissileWeapon : public CCreatureAction { public: char _d[0xb0]; CCreatureAction_ReloadMissileWeapon(CThing* creature); };   // 0x00718710
-class CCreatureAction_AimMissileWeapon : public CCreatureAction { public: char _d[0xb0]; CCreatureAction_AimMissileWeapon(CThing* creature); };         // 0x00718650
-class CCreatureAction_FireMissileWeapon : public CCreatureAction { public: char _d[0xc8]; CCreatureAction_FireMissileWeapon(CThing* creature, CThing* target); };   // 0x008D5110
-
-struct SCountBlock {
-    long m_references;
-    void (__fastcall* m_pfnDestroy)(void*);
-    void* m_pObject;
-};
-struct CCountedPointer {
-    CCreatureAction* m_pObject;
-    SCountBlock* m_pCount;
-    CCountedPointer(CCreatureAction* object);    // 0x00695880
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-struct CCreatureActionQueue { void Add(const CCountedPointer& action); };   // 0x00719360
-
-class CTCInventoryAbilities { public: CThing* GetWeaponInHand() const; };    // 0x006A1440
-// NF113 (PRIORITY q6397): IsLoaded respelled in place to Ego_r.pdb / FableWin.pdb ?IsProjectileWeaponLoaded@CTCWeapon@@QBE_NXZ (0x005DA980).
-class CTCWeapon { public: bool IsProjectileWeapon() const; bool IsProjectileWeaponLoaded() const; };  // 0x005DAA40 / 0x005DA980 (Ego_r.pdb / FableWin.pdb)
-
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+// Leaf: ?OnAdd@CActionFireProjectileWeapon@NTCScriptedControl@@UAEXXZ
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_CREATURE
+#define FABLE_RETAIL_CTCCARRYING
+#define FABLE_RETAIL_CTCWEAPON
+#define FABLE_RETAIL_CTCWEAPON_LOADING
+#define FABLE_RETAIL_CCREATUREACTION_RELOADMISSILEWEAPON
+#define FABLE_RETAIL_CCREATUREACTION_AIMMISSILEWEAPON
+#define FABLE_RETAIL_CCREATUREACTION_FIREMISSILEWEAPON
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
+// Retail script-resource actor functions.
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISACTIONLISTEMPTY
+#define FABLE_RETAIL_CTHING_PEEKTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CACTIONSUMMONERLIGHTNINGATTACKTARGET_PTARGET
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING_VIRTUALS
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISLOCKED
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_CLEANUPALLACTIONS
+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ADD_ACTION
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHEWEAPONS
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+#include "fable_string.h"
 #include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CScriptGameResourceObjectScriptedThing.h"
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+#include "engine/ThingAlive.h"
+#include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
+#include "engine/NTCScriptedControl_CActionPickUpGenericBox.h"
+#include "engine/NTCScriptedControl_CActionStopScripting.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "stlport/fable_containers.h"
+#include "engine/EAIStateGroupType.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CASuspendableProcess.h"
+#include "engine/NTCScriptedControl_CActionPerformExpression.h"
+#include "engine/NTCScriptedControl_CActionWaitForThingToFinishPerformingTasks.h"
+#include "engine/NTCScriptedControl_CActionFireProjectileWeapon.h"
+#include "engine/NTCScriptedControl_CActionWait.h"
+#include "engine/NTCScriptedControl_CActionPlayAnimation.h"
+#include "engine/NTCScriptedControl_CActionPlayCombatAnimation.h"
+#include "engine/NTCScriptedControl_CActionDropGenericBox.h"
+#include "engine/NTCScriptedControl_CActionSummonerLightningAttackTarget.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/EUnsheatheWeaponType.h"
+#include "engine/CCreatureAction_UnsheatheWeapons.h"
+#include "engine/NTCScriptedControl_CActionDoCreatureAction.h"
+#include "engine/NTCScriptedControl_CActionTalkToThing.h"
+#include "engine/CExpressionDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCEntityEvents.h"
+#include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
 
-class CScriptThing { public:
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
-    virtual void v008(); virtual void v009(); virtual void v010();
-    virtual CThing* GetThing() const;   // slot 11 (+0x2c)
-    virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
-    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();
-    virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035();
-    virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043();
-    virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051();
-    virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059();
-    virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067();
-    virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074();
-    virtual bool IsAlive() const;   // slot 75 (+0x12c)
-    long _a, _b;
-};
+#include "engine/CTCCarrying.h"
+#include "engine/CTCWeapon.h"
+#include "engine/CCreatureAction_ReloadMissileWeapon.h"
+#include "engine/CCreatureAction_AimMissileWeapon.h"
+#include "engine/CCreatureAction_FireMissileWeapon.h"
 
-struct CCreaturePointer { void* __vftable; CThing* PThing; };
-
-class CActionFireProjectileWeapon {
-public:
-    void* __vftable;                                 // +0x00
-    CCreaturePointer* PControl;                      // +0x04
-    char _pad08[0xc - 0x8];
-    CScriptThing PTargetThing;                       // +0x0C
-    CCreatureActionQueue Actions;                    // +0x18
-    void OnAdd();
-};
-
-void CActionFireProjectileWeapon::OnAdd()
+inline CThingCreatureBase& CTCScriptedControl::GetParentCreature() { return static_cast<CThingCreatureBase&>(GetParentThing()); }
+inline CThingCreatureBase& CTCScriptedControl::CActionBase::GetParentCreature() { return PTCScript->GetParentCreature(); }
+inline void CTCScriptedControl::CActionBase::OnAdd() { }
+void NTCScriptedControl::CActionFireProjectileWeapon::OnAdd()
 {
-    CThing* creature = PControl->PThing;
-    bool hasMissileWeapon = false;
+    CThingCreatureBase& creature = GetParentCreature();
+    bool hasProjectileWeapon = false;
     bool needsReload = false;
-    const CTCInventoryAbilities* inventory;
-    if (creature->PeekTC(TCI_CARRYING, &inventory)) {
-        CThing* weapon = inventory->GetWeaponInHand();
-        const CTCWeapon* tcWeapon;
-        if (weapon && !weapon->IsDead() && weapon->PeekTC(TCI_WEAPON, &tcWeapon) && tcWeapon->IsProjectileWeapon()) {
-            hasMissileWeapon = true;
-            needsReload = !tcWeapon->IsProjectileWeaponLoaded();
+    const CTCCarrying* carrying;
+    if (creature.PeekTC(&carrying)) {
+        CThing* weapon = carrying->GetThingInPrimarySlot();
+        const CTCWeapon* weaponTC;
+        if (IS_THING_ALIVE(weapon) && weapon->PeekTC(&weaponTC) && weaponTC->IsProjectileWeapon()) {
+            hasProjectileWeapon = true;
+            needsReload = !weaponTC->IsProjectileWeaponLoaded();
         }
     }
-    if (PTargetThing.IsAlive() && hasMissileWeapon) {
+    if (PTarget.IsAlive() && hasProjectileWeapon) {
         if (needsReload)
-            Actions.Add(CCountedPointer(new CCreatureAction_ReloadMissileWeapon(creature)));
-        Actions.Add(CCountedPointer(new CCreatureAction_AimMissileWeapon(creature)));
-        Actions.Add(CCountedPointer(new CCreatureAction_FireMissileWeapon(creature, PTargetThing.GetThing())));
+            ActionList.push_back(CCountedPointer<CCreatureActionBase>(new CCreatureAction_ReloadMissileWeapon(creature)));
+        ActionList.push_back(CCountedPointer<CCreatureActionBase>(new CCreatureAction_AimMissileWeapon(creature)));
+        ActionList.push_back(CCountedPointer<CCreatureActionBase>(new CCreatureAction_FireMissileWeapon(creature, PTarget.GetPThing())));
     }
+    CTCScriptedControl::CActionBase::OnAdd();
 }

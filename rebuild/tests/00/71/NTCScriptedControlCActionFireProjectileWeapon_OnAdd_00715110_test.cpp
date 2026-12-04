@@ -1,156 +1,173 @@
-// Behaviour test for 0x00715110 (RST): model plus the body verbatim from final.cpp, callees stubbed.
-// Checks that a creature holding an unloaded missile weapon queues Reload, Aim and Fire (Fire aimed at the target),
-// a loaded one Aim and Fire only, a dead target / no inventory / non-missile weapon queue nothing, and every queued
-// counted-pointer temporary is released (each action destroyed once).
-#include "fable_compiler.h"
 #include <stdio.h>
-#include <string.h>
 #include <stdlib.h>
+#include <string.h>
 #include <new>
-#ifndef _MSC_VER
-#define __forceinline inline
-#define __fastcall
-#define _snprintf snprintf
-#endif
-static int g_fail = 0;
-#define CHECK(c) do { if (!(c)) { g_fail++; printf("FAIL line %d: %s\n", __LINE__, #c); } } while (0)
-static int g_live = 0;                  // live CScriptThing copies (every exit must release the watched thing)
-static int g_iatt = 0;                  // IsActiveThreadTerminating call count
-static int g_termAt = 1 << 30;          // ... it returns true from this call number on
-static int g_termFrame = 1 << 30;       // ... or once this many script frames have run
-static int g_frames = 0;                // NewScriptFrame count
-static bool g_badName = false;          // a callee saw an unexpected name / argument
-static bool Term() { ++g_iatt; return g_iatt >= g_termAt || g_frames >= g_termFrame; }
-static void Reset() { g_live = 0; g_iatt = 0; g_termAt = 1 << 30; g_termFrame = 1 << 30; g_frames = 0; g_badName = false; }
+// Widths and field offsets are checked against the shared engine declarations.
+template<class T> static T ReadField(const void* p,unsigned offset) { T x; memcpy(&x,static_cast<const unsigned char*>(p)+offset,sizeof(T));return x; }
 
-class CTCBase;
-class CThing;
-static int g_destroyed = 0;
-struct CCreatureAction { int Kind; CThing* Target; virtual ~CCreatureAction() { ++g_destroyed; } };
-class CCreatureAction_ReloadMissileWeapon : public CCreatureAction { public: CCreatureAction_ReloadMissileWeapon(CThing*) { Kind = 1; Target = 0; } };
-class CCreatureAction_AimMissileWeapon : public CCreatureAction { public: CCreatureAction_AimMissileWeapon(CThing*) { Kind = 2; Target = 0; } };
-class CCreatureAction_FireMissileWeapon : public CCreatureAction { public: CCreatureAction_FireMissileWeapon(CThing*, CThing* target) { Kind = 3; Target = target; } };
-struct SCountBlock {
-    long m_references;
-    void (__fastcall* m_pfnDestroy)(void*);
-    void* m_pObject;
-};
-static void __fastcall DestroyAction(void* p) { delete (CCreatureAction*)p; }
-struct CCountedPointer {
-    CCreatureAction* m_pObject;
-    SCountBlock* m_pCount;
-    CCountedPointer(CCreatureAction* object) : m_pObject(object)
-    {
-        m_pCount = new SCountBlock; m_pCount->m_references = 1; m_pCount->m_pfnDestroy = DestroyAction; m_pCount->m_pObject = object;
-    }
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-    }
-};
-static int g_kinds[8]; static CThing* g_fireTargets[8]; static int g_added = 0;
-struct CCreatureActionQueue { void Add(const CCountedPointer& action) { if (g_added < 8) { g_kinds[g_added] = action.m_pObject->Kind; g_fireTargets[g_added] = action.m_pObject->Target; } ++g_added; } };
-static bool g_missile = true, g_loaded = false;
-class CTCInventoryAbilities { public: CThing* Weapon; CThing* GetWeaponInHand() { return Weapon; } };
-class CTCWeapon { public: bool IsProjectileWeapon() { return g_missile; } bool IsLoaded() { return g_loaded; } };
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type) const { SEntry* it = first; while (it != last && it->type < *type) ++it; return it; }
-};
-class CThing { public:
-    void*               __vftable;
-    unsigned char       _pad04[0x20 - 0x04];
-    unsigned long       UsingComponents[9];
-    CInterfaceMap       Components;
-    unsigned char       _pad4c[0x91 - 0x4c];
-    unsigned char       Flags91;
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (UsingComponents[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &Components;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-static bool g_targetAlive = true; static CThing g_targetThing;
-class CScriptThing { public:
-    CThing* GetThing() const { return &g_targetThing; }
-    bool IsAlive() const { return g_targetAlive; }
-};
-struct CCreaturePointer { void* __vftable; CThing* PThing; };
-class CActionFireProjectileWeapon {
-public:
-    CCreaturePointer* PControl;
-    CScriptThing PTargetThing;
-    CCreatureActionQueue Actions;
-    void OnAdd();
-};
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_CREATURE
+#define FABLE_RETAIL_CTCCARRYING
+#define FABLE_RETAIL_CTCWEAPON
+#define FABLE_RETAIL_CTCWEAPON_LOADING
+#define FABLE_RETAIL_CCREATUREACTION_RELOADMISSILEWEAPON
+#define FABLE_RETAIL_CCREATUREACTION_AIMMISSILEWEAPON
+#define FABLE_RETAIL_CCREATUREACTION_FIREMISSILEWEAPON
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+#define FABLE_RETAIL_STLP_LIST_PUSHBACK_DECL_PASS26
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISACTIONLISTEMPTY
+#define FABLE_RETAIL_CTHING_PEEKTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CACTIONSUMMONERLIGHTNINGATTACKTARGET_PTARGET
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING_VIRTUALS
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISLOCKED
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_CLEANUPALLACTIONS
+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ADD_ACTION
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHEWEAPONS
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CScriptGameResourceObjectScriptedThing.h"
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+#include "engine/ThingAlive.h"
+#include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
+#include "engine/NTCScriptedControl_CActionPickUpGenericBox.h"
+#include "engine/NTCScriptedControl_CActionStopScripting.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "stlport/fable_containers.h"
+#include "engine/EAIStateGroupType.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CASuspendableProcess.h"
+#include "engine/NTCScriptedControl_CActionPerformExpression.h"
+#include "engine/NTCScriptedControl_CActionWaitForThingToFinishPerformingTasks.h"
+#include "engine/NTCScriptedControl_CActionFireProjectileWeapon.h"
+#include "engine/NTCScriptedControl_CActionWait.h"
+#include "engine/NTCScriptedControl_CActionPlayAnimation.h"
+#include "engine/NTCScriptedControl_CActionPlayCombatAnimation.h"
+#include "engine/NTCScriptedControl_CActionDropGenericBox.h"
+#include "engine/NTCScriptedControl_CActionSummonerLightningAttackTarget.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/EUnsheatheWeaponType.h"
+#include "engine/CCreatureAction_UnsheatheWeapons.h"
+#include "engine/NTCScriptedControl_CActionDoCreatureAction.h"
+#include "engine/NTCScriptedControl_CActionTalkToThing.h"
+#include "engine/CExpressionDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCEntityEvents.h"
+#include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
+#include "engine/CTCCarrying.h"
+#include "engine/CTCWeapon.h"
+#include "engine/CCreatureAction_ReloadMissileWeapon.h"
+#include "engine/CCreatureAction_AimMissileWeapon.h"
+#include "engine/CCreatureAction_FireMissileWeapon.h"
+#undef private
+#undef protected
+extern "C" void __fastcall CallSelected(NTCScriptedControl::CActionFireProjectileWeapon*,void*);
+#pragma comment(linker, "/alternatename:@CallSelected@8=?OnAdd@CActionFireProjectileWeapon@NTCScriptedControl@@UAEXXZ")
 
-void CActionFireProjectileWeapon::OnAdd()
-{
-    CThing* creature = PControl->PThing;
-    bool hasMissileWeapon = false;
-    bool needsReload = false;
-    CTCInventoryAbilities* inventory;
-    if (creature->GetInterface(&inventory, 0x46)) {
-        CThing* weapon = inventory->GetWeaponInHand();
-        CTCWeapon* tcWeapon;
-        if (weapon && !(weapon->Flags91 & 1) && weapon->GetInterface(&tcWeapon, 0x48) && tcWeapon->IsProjectileWeapon()) {
-            hasMissileWeapon = true;
-            needsReload = !tcWeapon->IsLoaded();
-        }
-    }
-    if (PTargetThing.IsAlive() && hasMissileWeapon) {
-        if (needsReload)
-            Actions.Add(CCountedPointer(new CCreatureAction_ReloadMissileWeapon(creature)));
-        Actions.Add(CCountedPointer(new CCreatureAction_AimMissileWeapon(creature)));
-        Actions.Add(CCountedPointer(new CCreatureAction_FireMissileWeapon(creature, PTargetThing.GetThing())));
-    }
-}
 
-static CThing g_creature, g_weapon; static CTCInventoryAbilities g_inv; static CTCWeapon g_tcw;
-static CInterfaceMap::SEntry g_cEntries[1], g_wEntries[1];
-static void Setup(bool hasInventory, bool missile, bool loaded, bool targetAlive)
-{
-    memset(&g_creature, 0, sizeof(g_creature)); memset(&g_weapon, 0, sizeof(g_weapon));
-    g_cEntries[0].type = 0x46; g_cEntries[0].component = (CTCBase*)&g_inv;
-    g_wEntries[0].type = 0x48; g_wEntries[0].component = (CTCBase*)&g_tcw;
-    g_creature.Components.first = g_cEntries; g_creature.Components.last = g_cEntries + 1;
-    g_weapon.Components.first = g_wEntries; g_weapon.Components.last = g_wEntries + 1;
-    if (hasInventory) g_creature.UsingComponents[0x46 >> 5] |= 1UL << (0x46 & 31);
-    g_weapon.UsingComponents[0x48 >> 5] |= 1UL << (0x48 & 31);
-    g_inv.Weapon = &g_weapon; g_missile = missile; g_loaded = loaded; g_targetAlive = targetAlive;
-    g_added = 0; g_destroyed = 0;
+typedef NTCScriptedControl::CActionFireProjectileWeapon Action;
+typedef CCountedPointer<CCreatureActionBase> ActionPtr;
+typedef std::pair<ETCInterfaceType,CTCBase*> ComponentEntry;
+template<class T> struct Slot {union{double alignment;unsigned char b[sizeof(T)];};T* get(){return reinterpret_cast<T*>(b);}};
+static Slot<Action> action;
+static Slot<CTCScriptedControl> script;
+static Slot<CThingCreatureBase> creature;
+static Slot<CThing> weapon,target;
+static Slot<CTCCarrying> carrying;
+static Slot<CTCWeapon> component;
+static ComponentEntry carryingMap[2],weaponMap[2];
+static void* targetVtable[76];
+static int state,liveQueries,targetQueries,carryingCalls,projectileQueries,loadedQueries,queued,freed,constructed;
+static int kinds[3];static void* objects[3];
+static void put(void* dst,unsigned off,const void* value){memcpy((char*)dst+off,&value,4);}
+static bool __fastcall TargetAlive(CScriptThing* self,void*){if((void*)self!=action.b+0xc || liveQueries++)abort();return state!=5;}
+static CThing* __fastcall TargetThing(CScriptThing* self,void*){if((void*)self!=action.b+0xc || !liveQueries || targetQueries++)abort();return target.get();}
+CThing* CTCCarrying::GetThingInPrimarySlot() const {if(this!=carrying.get() || carryingCalls++)abort();return state==1?0:weapon.get();}
+bool CTCWeapon::IsProjectileWeapon() const {if(this!=component.get() || projectileQueries++)abort();return state!=4;}
+bool CTCWeapon::IsProjectileWeaponLoaded() const {if(this!=component.get() || loadedQueries++)abort();return state==6;}
+static void* construct(void* p,const CThingCreatureBase& who,int kind){if(&who!=creature.get() || !liveQueries || !p || constructed>=3 || queued!=constructed)abort();kinds[constructed]=kind;objects[constructed++]=p;return p;}
+extern "C" void* __fastcall Reload(CCreatureAction_ReloadMissileWeapon* p,void*,CThingCreatureBase& who){return construct(p,who,1);}
+extern "C" void* __fastcall Aim(CCreatureAction_AimMissileWeapon* p,void*,CThingCreatureBase& who){return construct(p,who,2);}
+extern "C" void* __fastcall Fire(CCreatureAction_FireMissileWeapon* p,void*,CThingCreatureBase& who,const CThing* aim){if(aim!=target.get())abort();return construct(p,who,3);}
+#pragma comment(linker,"/alternatename:??0CCreatureAction_ReloadMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z=@Reload@12")
+#pragma comment(linker,"/alternatename:??0CCreatureAction_AimMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z=@Aim@12")
+#pragma comment(linker,"/alternatename:??0CCreatureAction_FireMissileWeapon@@QAE@AAVCThingCreatureBase@@PBVCThing@@@Z=@Fire@16")
+static void __fastcall Release(void* object){if(freed>=queued || object!=objects[freed])abort();++freed;::operator delete(object);}
+extern "C" ActionPtr* __fastcall Wrap(ActionPtr* ptr,void*,CCreatureActionBase* value){
+ if(!value || !constructed || objects[constructed-1]!=value)abort();put(ptr,0,value);put(ptr,4,new CCPPointerInfo(1,Release,value));return ptr;
 }
-int main()
-{
-    CCreaturePointer control; control.__vftable = 0; control.PThing = &g_creature;
-    CActionFireProjectileWeapon action; action.PControl = &control;
-    Setup(true, true, false, true); action.OnAdd();
-    CHECK(g_added == 3 && g_kinds[0] == 1 && g_kinds[1] == 2 && g_kinds[2] == 3 && g_fireTargets[2] == &g_targetThing && g_destroyed == 3);
-    Setup(true, true, true, true); action.OnAdd();
-    CHECK(g_added == 2 && g_kinds[0] == 2 && g_kinds[1] == 3 && g_destroyed == 2);
-    Setup(true, true, false, false); action.OnAdd(); CHECK(g_added == 0 && g_destroyed == 0);
-    Setup(false, true, false, true); action.OnAdd(); CHECK(g_added == 0);
-    Setup(true, false, false, true); action.OnAdd(); CHECK(g_added == 0);
-    Setup(true, true, false, true); g_weapon.Flags91 = 1; action.OnAdd(); CHECK(g_added == 0);
-    Setup(true, true, false, true); g_inv.Weapon = 0; action.OnAdd(); CHECK(g_added == 0);
-    char line[64];
-    _snprintf(line, sizeof(line), "00715110_TEST %s", g_fail ? "FAIL" : "PASS");
-    puts(line);
-    return g_fail ? 1 : 0;
+#pragma comment(linker,"/alternatename:??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@PAVCCreatureActionBase@@@Z=@Wrap@12")
+extern "C" void __fastcall Enqueue(std::list<ActionPtr>* self,void*,const ActionPtr& ptr){
+ if((void*)self!=action.b+0x18 || queued>=constructed || ReadField<void*>(&ptr,0)!=objects[queued] || ReadField<CCPPointerInfo*>(&ptr,4)->RefCount!=1 || freed!=queued)abort();++queued;
 }
+#pragma comment(linker,"/alternatename:?push_back@?$list@V?$CCountedPointer@VCCreatureActionBase@@@@V?$allocator@V?$CCountedPointer@VCCreatureActionBase@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCCreatureActionBase@@@@@Z=@Enqueue@12")
+static void map(void* obj,ComponentEntry* entry,int id,void* part){
+ entry[0].first=(ETCInterfaceType)id;entry[0].second=(CTCBase*)part;
+ put(obj,0x44,entry);put(obj,0x48,entry+1);put(obj,0x4c,entry+1);
+}
+int main(){put(action.b,4,script.get());put(script.b,4,creature.get());targetVtable[75]=(void*)&TargetAlive;targetVtable[11]=(void*)&TargetThing;put(action.b,0xc,targetVtable);
+ for(state=0;state<8;++state){liveQueries=targetQueries=carryingCalls=projectileQueries=loadedQueries=queued=freed=constructed=0;
+ memset(creature.b,0,sizeof creature.b);memset(weapon.b,0,sizeof weapon.b);
+ if(state){creature.b[0x28]=0x40;map(creature.b,carryingMap,0x46,carrying.get());}
+ if(state==2)weapon.b[0x91]=1;
+ if(state>=4){weapon.b[0x29]=1;map(weapon.b,weaponMap,0x48,component.get());}
+ CallSelected(action.get(),0);int want=state==6?2:state==7?3:0;
+ if(liveQueries!=1 || targetQueries!=int(want!=0) || carryingCalls!=int(state!=0) || projectileQueries!=int(state>=4) || loadedQueries!=int(state>=5) || queued!=want || freed!=want || constructed!=want)return 1;
+ for(int i=0;i<want;++i)if(kinds[i]!=i+4-want)return 2;
+ }puts("00715110_TEST PASS");return 0;}
+
+// Uncalled sibling service and virtual-table boundaries in this production object.
+extern "C" void __cdecl UnusedActionBoundary0(){ printf("Unexpected ?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ=_UnusedActionBoundary0")
+extern "C" void __cdecl UnusedActionBoundary1(){ printf("Unexpected ?IsProjectileWeapon@CTCWeapon@@QBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsProjectileWeapon@CTCWeapon@@QBE_NXZ=_UnusedActionBoundary1")
+extern "C" void __cdecl UnusedActionBoundary2(){ printf("Unexpected ?IsProjectileWeaponLoaded@CTCWeapon@@QBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsProjectileWeaponLoaded@CTCWeapon@@QBE_NXZ=_UnusedActionBoundary2")

@@ -1,23 +1,24 @@
-// NTCScriptedControl::CActionMoveTo::GetActionName() -- the scripted action's name for logging: "CActionMoveTo"
-// Leaf: ?GetActionName@CActionMoveTo@NTCScriptedControl@@
-// Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/7e/CActionDoCreatureAction_GetActionName_007e7280.cpp: vtable slot 4 of NTCScriptedControl::CActionMoveTo (the slot CActionDoCreatureAction::GetActionName occupies, Ego_r.pdb); the returned literal is the class name "CActionMoveTo"
-// (was: NTCScriptedControl::CActionMoveTo::GetActionName @ 0x007e7280)
-// Returns a CCharString constructed from a fixed string literal.
-
-class CCharString {
-public:
-    CCharString(const char* s, long n);
-    void* p;
-};
-
-namespace NTCScriptedControl {
-class CActionMoveTo {
-public:
-    CCharString GetActionName();
-};
-}
-
-CCharString NTCScriptedControl::CActionMoveTo::GetActionName()
+// Leaf: ?GetActionName@CActionMoveTo@NTCScriptedControl@@UBE?AVCCharString@@XZ
+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CACTIONMOVETO_ONACTIVATE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+inline CScriptThing::CScriptThing() : CBaseClass() { }
+inline CScriptThing::~CScriptThing() { }
+inline CTCScriptedControl::CActionBase::~CActionBase() { }
+CCharString NTCScriptedControl::CActionMoveTo::GetActionName() const
 {
     return CCharString("CActionMoveTo", -1);
 }

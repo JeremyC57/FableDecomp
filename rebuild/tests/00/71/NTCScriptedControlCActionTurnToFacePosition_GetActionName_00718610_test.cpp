@@ -1,6 +1,43 @@
-#include <cstdio>
-#include <cstring>
-class CCharString { public: const char* p; CCharString(const char* s, long n) : p(s) { } CCharString(const CCharString& o) : p(o.p) { } };
-struct CActionTurnToFacePosition { CCharString GetActionName(); };
-CCharString CActionTurnToFacePosition::GetActionName() { return CCharString("CActionTurnToFacePosition", -1); }
-int main() { CActionTurnToFacePosition o; bool ok = std::strcmp(o.GetActionName().p, "CActionTurnToFacePosition") == 0; std::printf(ok ? "00718610_TEST PASS\n" : "00718610_TEST FAIL\n"); return ok ? 0 : 1; }
+// Leaf: ?GetActionName@CActionTurnToFacePosition@NTCScriptedControl@@UBE?AVCCharString@@XZ
+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CACTIONMOVETO_ONACTIVATE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+#include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
+
+#include <stdio.h>
+#include <string.h>
+static const char* reported;
+static const CCharString* destination;
+static unsigned constructions,destructions;
+static long lengthArg;
+CCharString::CCharString(const char* text,long length):PStringData(0) {
+    reported=text;destination=this;lengthArg=length;++constructions;
+}
+CCharString::~CCharString(){++destructions;}
+int main(){
+    typedef NTCScriptedControl::CActionTurnToFacePosition Action;
+    unsigned long memory[(sizeof(Action)+3)/4 + 2];
+    for(unsigned i=0;i<16;++i){
+        memset(memory,17+i,sizeof(memory));
+        const Action* action=reinterpret_cast<const Action*>(memory+1);
+        {
+            CCharString name=action->Action::GetActionName();
+            if(!reported || strcmp(reported,"CActionTurnToFacePosition") || destination!=&name || lengthArg!=-1 || constructions!=i+1 || destructions!=i)return 1;
+        }
+        if(destructions!=i+1)return 2;
+    }
+    puts("00718610_TEST PASS");return 0;
+}

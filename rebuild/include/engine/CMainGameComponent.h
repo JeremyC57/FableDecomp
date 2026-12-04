@@ -95,6 +95,11 @@ class CGameEventDispatch;
 class CPlayerManager; class CLUA; class CFontBank;
 #endif
 class CMainGameComponent : public CGameComponent {
+#ifdef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+public:
+    static long FABLE_FASTCALL ConvertSecondsToWF(float);
+#endif
+
 #ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_INIT_PASS30
 protected:
     // FableWin and Ego_r declarations, called out of line by the native Init.

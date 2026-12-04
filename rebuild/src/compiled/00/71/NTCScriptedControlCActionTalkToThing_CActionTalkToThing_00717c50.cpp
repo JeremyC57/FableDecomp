@@ -1,142 +1,147 @@
-// NTCScriptedControl::CActionTalkToThing::CActionTalkToThing(CThing* target, unsigned long textIndex, const char* groupName, long unused, bool makeTargetListen, bool soundIn2D, bool displayOverScreenFade) -- constructor: as the text-name overload (0x00717AA0) but the one subtitled line comes from a text index, pushed into a local array that is then assigned to Messages; records whether the talk starts during a cutscene
-// Leaf: ??0CActionTalkToThing
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-// Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
-//   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00717C50, length 234 bytes (+ int3 padding), `ret 1Ch`.
-// Callees: CActionTalkBase::CActionTalkBase @ 0x00717950, CCharString::CCharString() @ 0x0099E4B0 (x3),
-// GetMessageFromTextIndex @ 0x004CEA60 (__fastcall, CSubtitledMessage by hidden pointer), the STLport
-// vector<CSubtitledMessage>::_M_insert_overflow(pos, x, __false_type, 1, true) @ 0x004D2760, ~CSubtitledMessage
-// @ 0x004D1DB0, CArray<CSubtitledMessage>::operator= @ 0x0071A160, free @ 0x00BFEA14 (the MSVCR71 import thunk); the player GUI
-// @ 0x013B8790 (+0xf6). Vtable 0x012659C8. Layout as the 0x00717AA0 sibling.
-// Shape: STLport _Vector_base layout (alloc-proxy end pointer, base dtor frees); push_back inline with its capacity test,
-// which folds on the empty local because the overflow and assignment instantiations have same-TU stand-in bodies that
-// take the array words by value (retail compiled those COMDATs in this TU); the __false_type tag is an uninitialised
-// named local homed in the dead displayOverScreenFade slot.
-extern "C" void __cdecl free(void* p);             // 0x00BFEA14 (MSVCR71 free import thunk)
-
-class CThing;
-
-class CCharString { public:
-    void* m_pData;
-    CCharString();                                  // 0x0099E4B0
-};
-
-class CSubtitledMessage { public:                          // 0x44 bytes
-    unsigned char _body[0x44];
-    CSubtitledMessage(const CSubtitledMessage& other); static CSubtitledMessage __fastcall GetMessageFromTextIndex(unsigned long textIndex, const char* groupName);   // 0x004CEA60 (both PDBs: static member)
-    ~CSubtitledMessage();                           // 0x004D1DB0 (manifest "~CPatchTesselationEdgeStrip" propagated)
-};
-
-inline void* operator new(unsigned int, void* where) { return where; }
-struct __false_type { };
-
-inline void DestroyRange(CSubtitledMessage* first, CSubtitledMessage* last)   // std::_Destroy(first, last)
-{
-    for (; first != last; ++first)
-        first->~CSubtitledMessage();
-}
-
-struct SAllocProxy {                                // STLport _STLP_alloc_proxy: the end-of-storage pointer
-    CSubtitledMessage* _M_data;
-    SAllocProxy(CSubtitledMessage* p) : _M_data(p) { }
-};
-struct SVectorBase {                                // STLport _Vector_base<CSubtitledMessage>
-    CSubtitledMessage* m_first;
-    CSubtitledMessage* m_last;
-    SAllocProxy        m_end;
-    SVectorBase() : m_first(0), m_last(0), m_end(0) { }
-    ~SVectorBase()
-    {
-        if (m_first)
-            free(m_first);
-    }
-};
-struct CSubtitledMessageArray : SVectorBase {       // retail CArray<CSubtitledMessage>: first, last, end (12 bytes)
-    ~CSubtitledMessageArray() { DestroyRange(m_first, m_last); }
-    CSubtitledMessageArray& operator=(const CSubtitledMessageArray& other);   // 0x0071A160
-    void M_insert_overflow(CSubtitledMessage* pos, const CSubtitledMessage& x, const __false_type& isPOD,
-                           unsigned long fillLength, bool atEnd);         // 0x004D2760
-    void push_back(const CSubtitledMessage& x)      // STLport vector::push_back
-    {
-        if (m_last != m_end._M_data) {
-            new(m_last) CSubtitledMessage(x);
-            ++m_last;
-        } else {
-            __false_type isPOD;
-            M_insert_overflow(m_last, x, isPOD, 1, true);
-        }
-    }
-};
-
-void InsertOverflow_004d2760(CSubtitledMessage** first, CSubtitledMessage** last, CSubtitledMessage** end,
-                             CSubtitledMessage* pos, const CSubtitledMessage& x, unsigned long fillLength, bool atEnd);
-void AssignWords_0071a160(CSubtitledMessageArray* to, CSubtitledMessage* first, CSubtitledMessage* last,
-                          CSubtitledMessage* end);
-// Same-TU stand-ins for the two out-of-line template instantiations (0x004D2760 and 0x0071A160; retail compiled their
-// COMDAT bodies in this TU and kept another copy at link): the array words go by value, so VC7.1 knows the local array
-// does not escape and folds the push_back capacity test on it.
-#pragma auto_inline(off)
-__declspec(noinline) void CSubtitledMessageArray::M_insert_overflow(CSubtitledMessage* pos, const CSubtitledMessage& x,
-                                                                    const __false_type&, unsigned long fillLength,
-                                                                    bool atEnd)
-{
-    CSubtitledMessage* first = m_first;
-    CSubtitledMessage* last = m_last;
-    CSubtitledMessage* end = m_end._M_data;
-    InsertOverflow_004d2760(&first, &last, &end, pos, x, fillLength, atEnd);
-    m_first = first;
-    m_last = last;
-    m_end._M_data = end;
-}
-__declspec(noinline) CSubtitledMessageArray& CSubtitledMessageArray::operator=(const CSubtitledMessageArray& other)
-{
-    AssignWords_0071a160(this, other.m_first, other.m_last, other.m_end._M_data);
-    return *this;
-}
-#pragma auto_inline(on)
-
-// CSubtitledMessage::GetMessageFromTextIndex @ 0x004CEA60 is declared in the class above (NF301: was a free-function stand-in).
-
+// Leaf: ??0CActionTalkToThing@NTCScriptedControl@@QAE@AAVCThing@@KPBDW4ETextGroupSelectionMethod@@_N33@Z
+#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_CLOSE
+#define FABLE_RETAIL_CSUBTITLERENDERER
+#define FABLE_RETAIL_CSUBTITLERENDERER_INCUTSCENE
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_CTOR_DTOR
+// Retail script-resource actor functions.
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISACTIONLISTEMPTY
+#define FABLE_RETAIL_CTHING_PEEKTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CACTIONSUMMONERLIGHTNINGATTACKTARGET_PTARGET
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING_VIRTUALS
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISLOCKED
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_CLEANUPALLACTIONS
+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ADD_ACTION
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHEWEAPONS
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+#include "fable_string.h"
+#include "engine/CThing.h"
 #include "engine/CCountedPointer.h"
-template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CPlayerGui
-    static CCountedPointer<T> PClass;                                // 0x013B8790 ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A (private static)
-public:
-    static T& __fastcall Get() { return *PClass; }                   // Ego_r / FableWin ?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ (inline)
-};
-class CPlayerGui { public:
-    unsigned char _pad[0xf6];
-    bool m_inCutscene;                              // +0xf6
-};
+#include "engine/CScriptThing.h"
+#include "engine/CScriptGameResourceObjectScriptedThing.h"
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+#include "engine/ThingAlive.h"
+#include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
+#include "engine/NTCScriptedControl_CActionPickUpGenericBox.h"
+#include "engine/NTCScriptedControl_CActionStopScripting.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "stlport/fable_containers.h"
+#include "engine/EAIStateGroupType.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CASuspendableProcess.h"
+#include "engine/NTCScriptedControl_CActionPerformExpression.h"
+#include "engine/NTCScriptedControl_CActionWaitForThingToFinishPerformingTasks.h"
+#include "engine/NTCScriptedControl_CActionFireProjectileWeapon.h"
+#include "engine/NTCScriptedControl_CActionWait.h"
+#include "engine/NTCScriptedControl_CActionPlayAnimation.h"
+#include "engine/NTCScriptedControl_CActionPlayCombatAnimation.h"
+#include "engine/NTCScriptedControl_CActionDropGenericBox.h"
+#include "engine/NTCScriptedControl_CActionSummonerLightningAttackTarget.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/EUnsheatheWeaponType.h"
+#include "engine/CCreatureAction_UnsheatheWeapons.h"
+#include "engine/NTCScriptedControl_CActionDoCreatureAction.h"
+#include "engine/NTCScriptedControl_CActionTalkToThing.h"
+#include "engine/CExpressionDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCEntityEvents.h"
+#include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
 
-struct CActionTalkBase {                            // NTCScriptedControl::CActionTalkBase (0x90 bytes in retail)
-    virtual void v00();
-    unsigned char _pad_0x04[0x2c];
-    CSubtitledMessageArray Messages;                // +0x30
-    unsigned char _pad_0x3c[0x90 - 0x3c];
-    CActionTalkBase(CThing* target, bool makeTargetListen, bool useCameraTags, bool soundIn2D);   // 0x00717950
-};
+#include "engine/CPlayerGui.h"
+inline CScriptThing::~CScriptThing() { }
 
-struct CActionTalkToThing : CActionTalkBase {       // vtable 0x012659C8
-    bool        AddedDuringCutscene;                // +0x90
-    bool        AskingHeroQuestion;                 // +0x91
-    bool        DisplayOverScreenFade;              // +0x92
-    CCharString QuestionButton1;                    // +0x94
-    CCharString QuestionButton2;                    // +0x98
-    CCharString QuestionButton3;                    // +0x9c
-    virtual void v00();
-    CActionTalkToThing(CThing* target, unsigned long textIndex, const char* groupName, long unused,
-                       bool makeTargetListen, bool soundIn2D, bool displayOverScreenFade);
-};
-
-CActionTalkToThing::CActionTalkToThing(CThing* target, unsigned long textIndex, const char* groupName, long unused,
+namespace NTCScriptedControl {
+CActionTalkToThing::CActionTalkToThing(CThing& target, unsigned long textIndex, const char* groupName, ETextGroupSelectionMethod,
                                        bool makeTargetListen, bool soundIn2D, bool displayOverScreenFade)
     : CActionTalkBase(target, makeTargetListen, true, soundIn2D)
     , AskingHeroQuestion(false)
     , DisplayOverScreenFade(displayOverScreenFade)
 {
-    CSubtitledMessageArray messages;
+    CArray<CSubtitledMessage> messages;
     messages.push_back(CSubtitledMessage::GetMessageFromTextIndex(textIndex, groupName));
     Messages = messages;
-    AddedDuringCutscene = CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().m_inCutscene;
+    AddedDuringCutscene = CPlayerGui::Get().GetSubtitleRenderer().IsInCutscene();
+}
+}
+namespace NTCScriptedControl {
+CActionTalkToThing::CActionTalkToThing(CThing& target, const char* textName, const char* groupName, ETextGroupSelectionMethod selectionMethod,
+                                       bool makeTargetListen, bool soundIn2D, bool displayOverScreenFade)
+    : CActionTalkBase(target, makeTargetListen, true, soundIn2D)
+    , AskingHeroQuestion(false)
+    , DisplayOverScreenFade(displayOverScreenFade)
+{
+    CArray<CSubtitledMessage> messages;
+    CSubtitledMessage::GetMessagesFromTextName(messages, textName, groupName, selectionMethod);
+    Messages = messages;
+    AddedDuringCutscene = CPlayerGui::Get().GetSubtitleRenderer().IsInCutscene();
+}
+}
+
+namespace NTCScriptedControl {
+CActionTalkToThing::CActionTalkToThing(CThing& target, const char* textName, const char* groupName,
+                                       const CCharString& button1, const CCharString& button2,
+                                       const CCharString& button3, bool makeTargetListen, bool soundIn2D)
+    : CActionTalkBase(target, makeTargetListen, true, soundIn2D),
+      AskingHeroQuestion(true), DisplayOverScreenFade(false),
+      QuestionButton1(button1), QuestionButton2(button2), QuestionButton3(button3)
+{
+    CArray<CSubtitledMessage> messages;
+    CSubtitledMessage::GetMessagesFromTextName(messages, textName, groupName, GROUP_SELECT_NONE);
+    if (!messages.empty()) {
+        messages.resize(1, CSubtitledMessage());
+    }
+    Messages = messages;
+    AddedDuringCutscene = CPlayerGui::Get().GetSubtitleRenderer().IsInCutscene();
+}
 }

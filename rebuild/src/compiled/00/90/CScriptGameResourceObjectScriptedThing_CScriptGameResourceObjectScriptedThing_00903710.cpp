@@ -1,71 +1,350 @@
-// CScriptGameResourceObjectScriptedThing::CScriptGameResourceObjectScriptedThing(CGameScriptInterface* scriptInterface) -- constructor: empty handle base, the script interface, a null PThing, ScriptID 0, NullResource true, ActionPriority 0
 // Leaf: ??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z
-// NF539 (2026-11-30; item 4, NF533-1 screen): the self ??0CScriptGameResourceObjectScriptedThing@@QAE@PAVCGameScriptInterface@@@Z respelled to the PDB spelling ??0CScriptGameResourceObjectScriptedThing@@QAE@AAVCGameScriptInterface@@@Z (the one the
-//   table binds here; engine/CScriptGameResourceObjectScriptedThing.h declares it so). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00903710, length 73 bytes.
-// Callees: CBaseObject::CBaseObject() @ 0x0099A380, CBaseIntelligentPointer::CBaseIntelligentPointer()
-// @ 0x00A01B10 and CBaseIntelligentPointer::SetPItem @ 0x00A01B90 (PThing's inline default constructor).
-// Vtables: 0x0128D86C (CScriptGameResourceObjectScriptedThing), 0x01238C6C (CIntelligentPointer).
-// Shape: the implementation object derives from its own handle class CScriptGameResourceObjectScriptedThingBase
-// (CBaseObject + CCountedPointer PImp, sizeof 0x10): the handle's inline default constructor runs first
-// (CBaseObject call, PImp zeroed through the shared zero register, its own vtable store dead), then the
-// derived vtable store, ScriptInterface (+0x10) from the argument, PThing's inline constructor (base call,
-// vtable 0x01238C6C, SetPItem(0)), and the scalar initialisers ScriptID (+0x1c), ActionPriority (+0x24)
-// and the bool NullResource (+0x20 = 1; VC schedules the byte store last).
-// Layout: engine/CScriptGameResourceObjectScriptedThing.h (PDB, sizeof 0x28) agrees on every offset but
-// is a flat record with no base classes or constructors, so the constructor needs this local model.
-// The same holds for the base classes CScriptGameResourceObjectScriptedThingBase (engine header: PImp_Data
-// +8, PImp_Info +0xc, sizeof 0x10) and CBaseObject (engine header: vftable, IntelligentPointer +4): both are
-// modelled as polymorphic bases with the header offsets.
-class CCPPointerInfo;
-class CGameScriptInterface;
-
+// Retail script-resource actor functions.
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISACTIONLISTEMPTY
+#define FABLE_RETAIL_CTHING_PEEKTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CACTIONSUMMONERLIGHTNINGATTACKTARGET_PTARGET
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING_VIRTUALS
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISLOCKED
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_CLEANUPALLACTIONS
+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-
-class CScriptGameResourceObjectScriptedThingBase;
-struct CCountedPointer_ScriptedThingBase {            // CCountedPointer<CScriptGameResourceObjectScriptedThingBase>
-    CScriptGameResourceObjectScriptedThingBase* Data;
-    CCPPointerInfo*                             Info;
-    CCountedPointer_ScriptedThingBase() : Data(0), Info(0) { }
-};
-
-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:
-    CCountedPointer_ScriptedThingBase PImp;           // +0x08 PImp_Data / +0x0c PImp_Info
-    virtual void v00();
-    CScriptGameResourceObjectScriptedThingBase() { }
-};
-
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-class CThing;
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-public:
-    CIntelligentPointer() : CBaseIntelligentPointer() { SetPItem(0); }
-
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-
-class CScriptGameResourceObjectScriptedThing : public CScriptGameResourceObjectScriptedThingBase { public:   // vtable 0x0128D86C
-    CGameScriptInterface* ScriptInterface;            // +0x10
-    CIntelligentPointer<CThing>   PThing;                     // +0x14
-    long                  ScriptID;                   // +0x1c
-    bool                  NullResource;               // +0x20
-    long                  ActionPriority;             // +0x24
-    virtual void v00();
-    CScriptGameResourceObjectScriptedThing(CGameScriptInterface& scriptInterface);
-};
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ADD_ACTION
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHEWEAPONS
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CScriptGameResourceObjectScriptedThing.h"
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+#include "engine/ThingAlive.h"
+#include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
+#include "engine/NTCScriptedControl_CActionPickUpGenericBox.h"
+#include "engine/NTCScriptedControl_CActionStopScripting.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "stlport/fable_containers.h"
+#include "engine/EAIStateGroupType.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CASuspendableProcess.h"
+#include "engine/NTCScriptedControl_CActionPerformExpression.h"
+#include "engine/NTCScriptedControl_CActionWaitForThingToFinishPerformingTasks.h"
+#include "engine/NTCScriptedControl_CActionFireProjectileWeapon.h"
+#include "engine/NTCScriptedControl_CActionWait.h"
+#include "engine/NTCScriptedControl_CActionPlayAnimation.h"
+#include "engine/NTCScriptedControl_CActionPlayCombatAnimation.h"
+#include "engine/NTCScriptedControl_CActionDropGenericBox.h"
+#include "engine/NTCScriptedControl_CActionSummonerLightningAttackTarget.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/EUnsheatheWeaponType.h"
+#include "engine/CCreatureAction_UnsheatheWeapons.h"
+#include "engine/NTCScriptedControl_CActionDoCreatureAction.h"
+#include "engine/NTCScriptedControl_CActionTalkToThing.h"
+#include "engine/CExpressionDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCEntityEvents.h"
+#include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
 
 CScriptGameResourceObjectScriptedThing::CScriptGameResourceObjectScriptedThing(CGameScriptInterface& scriptInterface)
-    : ScriptInterface(&scriptInterface), ScriptID(0), NullResource(true), ActionPriority(0)
+    : ScriptInterface(&scriptInterface), PThing(static_cast<CThing*>(0)), ScriptID(0), NullResource(true), ActionPriority(0)
 {
+}
+
+CScriptGameResourceObjectScriptedThing::CScriptGameResourceObjectScriptedThing(CGameScriptInterface& scriptInterface, CThing& thing, long scriptID, EScriptAIPriority priority)
+    : ScriptInterface(&scriptInterface), PThing(&thing), ScriptID(scriptID), NullResource(false), ActionPriority(0)
+{
+    CTCScriptedControl* ptc_script_control; PThing->GetTC(&ptc_script_control); ptc_script_control->SetLocked(*this, priority);
+    CTCCreatureModeManager* modes;
+    if (PThing->GetTC(&modes)) {
+        if (modes->GetCurrentMode().GetType() == 7)
+            modes->RemoveMode(7);
+    }
+}
+
+CScriptGameResourceObjectScriptedThing::~CScriptGameResourceObjectScriptedThing()
+{
+    if (IS_THING_ALIVE(PThing)) {
+        CTCScriptedControl* control;
+        PThing->GetTC(&control);
+        if (control->IsLocked()) {
+            control->AddAction(new NTCScriptedControl::CActionStopScripting());
+            control->ClearLocked();
+            control->CleanupAllActions();
+        }
+    }
+}
+
+void CScriptGameResourceObjectScriptedThing::SummonerLightningOrbAttackTarget(const CScriptThing& target)
+{
+    if (IS_THING_ALIVE(PThing)) {
+        if (target.IsAlive()) {
+            CThing* targetThing = target.GetPThing();
+            CTCScriptedControl* control;
+            PThing->GetTC(&control);
+            control->AddAction(new NTCScriptedControl::CActionSummonerLightningAttackTarget(*targetThing));
+        }
+    }
+}
+
+void CScriptGameResourceObjectScriptedThing::FireProjectileWeaponAtTarget(const CScriptThing& target)
+{
+    if (IS_THING_ALIVE(PThing)) {
+        if (target.IsAlive()) {
+            CThing* targetThing = target.GetPThing();
+            if (targetThing->GetTypeFlags() & 4) {
+                CTCScriptedControl* control;
+                PThing->GetTC(&control);
+                control->AddAction(new NTCScriptedControl::CActionFireProjectileWeapon(*targetThing));
+            }
+        }
+    }
+}
+
+bool CScriptGameResourceObjectScriptedThing::IsFollowActionRunning(const CScriptThing& target) const
+{
+    if (IS_THING_ALIVE(PThing)) {
+        if (target.IsAlive()) {
+            CTCScriptedControl* control;
+            PThing->GetTC(&control);
+            bool running;
+            {
+                CCharString name("CActionFollowCreature", -1);
+                running = control->IsActionRunning(name);
+            }
+            if (running)
+                return true;
+        }
+    }
+    return false;
+}
+
+void CScriptGameResourceObjectScriptedThing::ClearCommands()
+{
+    if (IS_THING_ALIVE(PThing)) {
+        CTCScriptedControl* control;
+        PThing->GetTC(&control);
+        control->CleanupAllActions();
+    }
+}
+
+void CScriptGameResourceObjectScriptedThing::WaitWhilePerformingTasks()
+{
+    if (IS_THING_ALIVE(PThing)) {
+        CTCScriptedControl* control;
+        PThing->GetTC(&control);
+        while (IS_THING_ALIVE(PThing) && !control->IsActionListEmpty()) {
+            if (CASuspendableProcess::GetPActiveProcess()) {
+                if (CASuspendableProcess::GetPActiveProcess()->IsSuspendableProcessStopping())
+                    break;
+                CASuspendableProcess::GetPActiveProcess()->SuspendSuspendableProcess();
+            }
+        }
+    }
+}
+
+void CScriptGameResourceObjectScriptedThing::PerformExpression(const CScriptThing& target, const CCharString& expression)
+{
+    if (IS_THING_ALIVE(PThing)) {
+        CTCScriptedControl* control;
+        PThing->GetTC(&control);
+        CThing* targetThing = target.GetPThing();
+        control->AddAction(new NTCScriptedControl::CActionPerformExpression(targetThing, expression, -1, -1));
+    }
+}
+
+void CScriptGameResourceObjectScriptedThing::PlayAnimation(const CCharString& animation, bool stayOnLastFrame, bool clearActions, bool addAsQueuedAction,
+                                                                  bool waitForAnimationToFinish, bool usePhysics, bool animMayNeedCameraPositionUpdated, bool allowLooking)
+{
+    if (IS_THING_ALIVE(PThing)) {
+        CTCScriptedControl* control;
+        PThing->GetTC(&control);
+        if (clearActions) {
+            control->CleanupAllActions();
+            if (PThing.Get()->GetTypeFlags() & 8)
+                ((CThingCreatureBase*)PThing.Get())->FinishCurrentAction();
+        }
+        control->AddAction(new NTCScriptedControl::CActionPlayAnimation(animation, stayOnLastFrame, false, -1, false, ActionPriority++,
+                                                                        addAsQueuedAction, waitForAnimationToFinish, usePhysics,
+                                                                        animMayNeedCameraPositionUpdated, allowLooking));
+    }
+}
+
+void CScriptGameResourceObjectScriptedThing::PlayCombatAnimation(const CCharString& animation, bool b1, bool clearActions, bool b3, bool b4, bool b5, bool b6)
+{
+    if (IS_THING_ALIVE(PThing)) {
+        CTCScriptedControl* control;
+        PThing->GetTC(&control);
+        if (clearActions) {
+            control->CleanupAllActions();
+            if (PThing.Get()->GetTypeFlags() & 8)
+                ((CThingCreatureBase*)PThing.Get())->FinishCurrentAction();
+        }
+        control->AddAction(new NTCScriptedControl::CActionPlayCombatAnimation(animation, b1, b3, b4, b5, b6));
+    }
+}
+
+void CScriptGameResourceObjectScriptedThing::PlayLoopingAnimation(const CCharString& animation, long numLoops, bool useMovement, bool clearActions, bool addAsQueuedAction,
+                                                                         bool waitForAnimationToFinish, bool usePhysics, bool animMayNeedCameraPositionUpdated, bool allowLooking)
+{
+    if (IS_THING_ALIVE(PThing)) {
+        CTCScriptedControl* control;
+        PThing->GetTC(&control);
+        if (clearActions) {
+            control->CleanupAllActions();
+            if (PThing.Get()->GetTypeFlags() & 8)
+                ((CThingCreatureBase*)PThing.Get())->FinishCurrentAction();
+        }
+        control->AddAction(new NTCScriptedControl::CActionPlayAnimation(animation, false, true, numLoops, useMovement, ActionPriority++,
+                                                                        addAsQueuedAction, waitForAnimationToFinish, usePhysics,
+                                                                        animMayNeedCameraPositionUpdated, allowLooking));
+    }
+}
+
+inline NTCScriptedControl::CActionDropGenericBox::CActionDropGenericBox() : ActionID(-1), ActionPluggedIn(false) { }
+void CScriptGameResourceObjectScriptedThing::DropGenericBox()
+{
+    if (IS_THING_ALIVE(PThing)) {
+        CTCScriptedControl* control;
+        PThing->GetTC(&control);
+        control->AddAction(new NTCScriptedControl::CActionDropGenericBox());
+    }
+}
+
+bool CScriptGameResourceObjectScriptedThing::IsPerformingScriptTask() const
+{
+    if (IS_THING_ALIVE(PThing)) {
+        const CTCScriptedControl* control;
+        PThing->PeekTC(&control);
+        return !control->IsActionListEmpty();
+    }
+    return false;
+}
+
+void CScriptGameResourceObjectScriptedThing::Wait(float seconds)
+{
+    if (IS_THING_ALIVE(PThing)) {
+        CTCScriptedControl* control;
+        PThing->GetTC(&control);
+        if (seconds == 0.0f)
+            control->AddAction(new NTCScriptedControl::CActionWait(0));
+        else
+            control->AddAction(new NTCScriptedControl::CActionWait(CMainGameComponent::ConvertSecondsToWF(seconds)));
+    }
+}
+
+bool CScriptGameResourceObjectScriptedThing::IsNull() const
+{
+    return NullResource;
+}
+
+
+bool CScriptGameResourceObjectScriptedThing::IsFollowingThing() const
+{
+    if ((PThing->GetTypeFlags() & 1) && static_cast<const CThingAICreature*>(PThing.Get())->GetCurrentStateGroupType() == AI_STATE_FOLLOWING)
+        return true;
+    return false;
+}
+
+
+inline CScriptThing::~CScriptThing() { }
+void CScriptGameResourceObjectScriptedThing::WaitForEntityToFinishPerformingTasks(const CScriptGameResourceObjectScriptedThingBase& entity)
+{
+    if (PThing.Get() && !PThing->IsDead() && entity.GetScriptThing().IsAlive()) {
+        CTCScriptedControl* control;
+        PThing->GetTC(&control);
+        control->AddAction(new NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks(*entity.GetScriptThing().GetPThing()));
+    }
+}
+
+void CScriptGameResourceObjectScriptedThing::UnsheatheWeapons()
+{
+    if (IS_THING_ALIVE(PThing)) {
+        CTCScriptedControl* control;
+        PThing->GetTC(&control);
+        CThingCreatureBase* creature = (CThingCreatureBase*)PThing.Get();
+        control->AddAction(new NTCScriptedControl::CActionDoCreatureAction(CCreatureAction_UnsheatheWeapons(*creature)));
+    }
+}
+
+void CScriptGameResourceObjectScriptedThing::Speak(const CScriptThing& listener, const char* textGroup, ETextGroupSelectionMethod method, bool b1, bool b2, bool b3)
+{
+    if (IS_THING_ALIVE(PThing)) {
+        if (listener.IsAlive()) {
+            CThing* me = PThing.Get();
+            CThing* listenerThing = listener.GetPThing();
+            CTCScriptedControl* control;
+            me->GetTC(&control);
+            control->AddAction(new NTCScriptedControl::CActionTalkToThing(*listenerThing, textGroup, 0, method, b1, b2, b3));
+        }
+    }
+}
+
+void CScriptGameResourceObjectScriptedThing::Speak(const CScriptThing& listener, unsigned long textID, ETextGroupSelectionMethod method, bool b1, bool b2, bool b3)
+{
+    if (IS_THING_ALIVE(PThing)) {
+        if (listener.IsAlive()) {
+            CThing* me = PThing.Get();
+            CThing* listenerThing = listener.GetPThing();
+            CTCScriptedControl* control;
+            me->GetTC(&control);
+            control->AddAction(new NTCScriptedControl::CActionTalkToThing(*listenerThing, textID, 0, method, b1, b2, b3));
+        }
+    }
+}
+
+void CScriptGameResourceObjectScriptedThing::AskHeroQuestion(const CScriptThing& hero, const char* textGroup, const CCharString& answer1, const CCharString& answer2, const CCharString& answer3, bool b1, bool b2)
+{
+    if (IS_THING_ALIVE(PThing)) {
+        if (hero.IsAlive()) {
+            CThing* me = PThing.Get();
+            CThing* listenerThing = hero.GetPThing();
+            CTCScriptedControl* control;
+            me->GetTC(&control);
+            control->AddAction(new NTCScriptedControl::CActionTalkToThing(*listenerThing, textGroup, 0, answer1, answer2, answer3, b1, b2));
+        }
+    }
 }

@@ -1,46 +1,37 @@
-#include <cstdio>
-#include <cstdlib>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include <new>
-struct CCameraTag { long CameraPositionPerson, CameraPosition, CameraFocusPerson, CameraFocusPosition, CameraZoomType, CameraView; };
-struct SEntry {
-    float first; CCameraTag second;
-    SEntry() : first(0.0f) { second.CameraPositionPerson = second.CameraPosition = second.CameraFocusPerson = 0; second.CameraFocusPosition = second.CameraZoomType = second.CameraView = 0; }
-    SEntry(const SEntry& p) : first(p.first), second(p.second) { }
-};
-static SEntry* UninitializedCopy(const SEntry* first, const SEntry* last, SEntry* result)
-{
-    for (; first != last; ++first, ++result)
-        new (result) SEntry(*first);
-    return result;
-}
-struct CVector {
-    SEntry* m_start; SEntry* m_finish; SEntry* m_end;
-    unsigned long size() const { return (unsigned long)(m_finish - m_start); }
-    CVector() : m_start(0), m_finish(0), m_end(0) { }
-    CVector(const CVector& x) : m_start(0), m_finish(0), m_end(0)
-    {
-        unsigned long n = x.size();
-        m_start = n != 0 ? static_cast<SEntry*>(std::malloc(n * sizeof(SEntry))) : 0;
-        m_finish = m_start;
-        m_end = m_start + n;
-        m_finish = UninitializedCopy(x.m_start, x.m_finish, m_start);
-    }
-};
-int main()
-{
-    bool ok = true;
-    SEntry src[5];
-    for (int i = 0; i < 5; ++i) { src[i].first = 0.5f * i; src[i].second.CameraView = 100 + i; src[i].second.CameraPositionPerson = -i; }
-    CVector a; a.m_start = src; a.m_finish = src + 5; a.m_end = src + 5;
-    CVector b(a);
-    if (b.size() != 5 || b.m_end != b.m_finish) ok = false;
-    for (int i = 0; ok && i < 5; ++i)
-        if (b.m_start[i].first != 0.5f * i || b.m_start[i].second.CameraView != 100 + i || b.m_start[i].second.CameraPositionPerson != -i) ok = false;
-    CVector e;
-    CVector c(e);
-    if (c.m_start != 0 || c.m_finish != 0 || c.m_end != 0) ok = false;
-    std::free(b.m_start);
-    if (!ok) { std::printf("004d08a0_TEST FAIL\n"); return 1; }
-    std::printf("004d08a0_TEST PASS\n");
-    return 0;
-}
+// Widths and field offsets are checked against the shared engine declarations.
+template<class T> static T ReadField(const void* p,unsigned offset) { T x; memcpy(&x,static_cast<const unsigned char*>(p)+offset,sizeof(T));return x; }
+
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_CTOR_DTOR
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#include "fable_string.h"
+#include "engine/CArray.h"
+#include "engine/CVectorMap.h"
+#include "engine/CSubtitledMessage.h"
+#undef private
+#undef protected
+typedef std::pair<float,CSubtitledMessage::CCameraTag> Value;typedef std::vector<Value> Vector;
+extern "C" Vector* __fastcall CallSelected(Vector*,void*,const Vector&);
+#pragma comment(linker, "/alternatename:@CallSelected@12=??0?$vector@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$allocator@U?$pair@MVCCameraTag@CSubtitledMessage@@@std@@@2@@std@@QAE@ABV01@@Z")
+
+
+static unsigned copies;
+extern "C" void* __fastcall StringCopied(void* dst,void*,const void* src){++copies;memcpy(dst,src,4);return dst;}
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@ABV0@@Z=@StringCopied@12")
+static void init(Vector* v,Value* p,unsigned n,unsigned cap){Value* words[3]={p,p+n,p+cap};memcpy(v,words,sizeof words);}
+int main(){for(unsigned count=0;count<=8;++count)for(unsigned spare=0;spare<=4;++spare){union{double align;unsigned char b[sizeof(Vector)];} a,b;Vector* src=(Vector*)a.b;Vector* dst=(Vector*)b.b;Value* p=(Value*)malloc((1+count+spare)*sizeof(Value));for(unsigned i=0;i<count;++i){float key=float(i+1);memcpy(p+i,&key,4);for(unsigned j=4;j<sizeof(Value);++j)((unsigned char*)(p+i))[j]=(unsigned char)(23+i+j);}init(src,p,count,count+spare);memset(dst,0xbe,sizeof(*dst));copies=0;
+ if(CallSelected(dst,0,*src)!=dst || dst->size()!=count || dst->capacity()!=count || src->size()!=count || src->capacity()!=count+spare || src->begin()!=p || (count?(dst->begin()==0 || dst->begin()==p):dst->begin()!=0) || copies!=0)return 1;
+ for(unsigned k=0;k<count;++k)if(memcmp(&(*dst)[k],p+k,sizeof(Value)))return 2;
+ free(dst->begin());free(p);}puts("004d08a0_TEST PASS");return 0;}
+
+// Uncalled sibling service and virtual-table boundaries in this production object.

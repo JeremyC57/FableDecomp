@@ -9,6 +9,9 @@
 namespace NTCScriptedControl {
 class CActionTurnToFacePosition : public CTCScriptedControl::CActionBase {
 public:
+#ifdef FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+    CActionTurnToFacePosition(const C3DVector& position, float required_fov);
+#endif
     virtual ~CActionTurnToFacePosition();
     virtual void Update();                                               //  1 0x00714CC0
     virtual CCharString GetActionName() const;                           //  4 0x00718610

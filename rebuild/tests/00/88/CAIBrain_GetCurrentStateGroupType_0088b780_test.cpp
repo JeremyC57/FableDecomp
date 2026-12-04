@@ -1,52 +1,49 @@
-#include <cstdio>
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#include "engine/EAIStateGroupType.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
 
-typedef int EAIStateGroupType;
-struct CAIStateGroup;
-struct CAIStateGroupVtbl {
-    void* slot0; void* slot1; void* slot2; void* slot3;
-    void* slot4; void* slot5; void* slot6; void* slot7;
-    EAIStateGroupType (__fastcall *GetType)(CAIStateGroup* self);
-};
-struct CAIStateGroup {
-    CAIStateGroupVtbl* vtbl;
-    char pad[0x10 - 4];
-    unsigned char f10;
-};
-class CAIBrain { public:
-    char pad[0x38];
-    CAIStateGroup* f38;
-};
+#include <stdio.h>
+#include <string.h>
 
-EAIStateGroupType __fastcall CAIBrain_GetCurrentStateGroupType(CAIBrain* self);
+static unsigned calls;
+static const void* received;
+static EAIStateGroupType requested;
 
-static EAIStateGroupType __fastcall fakeGetType(CAIStateGroup*) { return 42; }
+static EAIStateGroupType FABLE_FASTCALL fixture_type(const void* group)
+{
+    ++calls;
+    received = group;
+    return requested;
+}
 
-int main() {
-    CAIStateGroupVtbl vt;
-    vt.GetType = fakeGetType;
-    CAIStateGroup g;
-    g.vtbl = &vt;
-    g.f10 = 0;
-
-    CAIBrain b1;
-    b1.f38 = &g;
-    int r1 = CAIBrain_GetCurrentStateGroupType(&b1);
-
-    CAIBrain b2;
-    b2.f38 = 0;
-    int r2 = CAIBrain_GetCurrentStateGroupType(&b2);
-
-    CAIStateGroup g3;
-    g3.vtbl = &vt;
-    g3.f10 = 1;
-    CAIBrain b3;
-    b3.f38 = &g3;
-    int r3 = CAIBrain_GetCurrentStateGroupType(&b3);
-
-    if (r1 == 42 && r2 == 0 && r3 == 0) {
-        printf("0088b780_TEST PASS\n");
-    } else {
-        printf("FAIL r1=%d r2=%d r3=%d\n", r1, r2, r3);
+int main()
+{
+    typedef EAIStateGroupType (FABLE_FASTCALL *Slot)(const void*);
+    Slot table[9] = {0};
+    table[8] = fixture_type;
+    Slot* vtable = table;
+    unsigned long brain[(sizeof(CAIBrain) + 3) / 4] = {0};
+    unsigned long group[(sizeof(CAIStateGroupBase) + 3) / 4] = {0};
+    memcpy(group, &vtable, sizeof(vtable));
+    const CAIBrain* owner = reinterpret_cast<const CAIBrain*>(brain);
+    for (int type = 0; type < 16; ++type) {
+        for (int state = 0; state < 3; ++state) {
+            const void* active = state ? group : 0;
+            memcpy(reinterpret_cast<unsigned char*>(brain) + 0x38, &active, sizeof(active));
+            reinterpret_cast<unsigned char*>(group)[0x10] = state == 2;
+            requested = static_cast<EAIStateGroupType>(type);
+            received = 0;
+            calls = 0;
+            const EAIStateGroupType result = owner->GetCurrentStateGroupType();
+            if (result != (state == 1 ? requested : AI_STATE_NONE)) return 1;
+            if (calls != static_cast<unsigned>(state == 1)) return 2;
+            if (received != (state == 1 ? group : 0)) return 3;
+        }
     }
+    puts("0088b780_TEST PASS 48");
     return 0;
 }

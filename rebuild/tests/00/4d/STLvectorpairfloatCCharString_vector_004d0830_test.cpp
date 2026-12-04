@@ -1,50 +1,37 @@
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include <new>
-static int g_copies = 0;
-class CCharString { public:
-    char m_text[16];
-    CCharString(const char* s) { std::strcpy(m_text, s); }
-    CCharString(const CCharString& o) { std::strcpy(m_text, o.m_text); ++g_copies; }
-};
-struct SPair {
-    float first; CCharString second;
-    SPair(float f, const char* s) : first(f), second(s) { }
-    SPair(const SPair& p) : first(p.first), second(p.second) { }
-};
-static SPair* UninitializedCopy(const SPair* first, const SPair* last, SPair* result)
-{
-    for (; first != last; ++first, ++result)
-        new (result) SPair(*first);
-    return result;
-}
-struct CVector {
-    SPair* m_start; SPair* m_finish; SPair* m_end;
-    unsigned long size() const { return (unsigned long)(m_finish - m_start); }
-    CVector(const CVector& x) : m_start(0), m_finish(0), m_end(0)
-    {
-        unsigned long n = x.size();
-        m_start = n != 0 ? static_cast<SPair*>(std::malloc(n * sizeof(SPair))) : 0;
-        m_finish = m_start;
-        m_end = m_start + n;
-        m_finish = UninitializedCopy(x.m_start, x.m_finish, m_start);
-    }
-    CVector() : m_start(0), m_finish(0), m_end(0) { }
-};
-int main()
-{
-    bool ok = true;
-    SPair src[3] = { SPair(1.5f, "one"), SPair(-2.0f, "two"), SPair(3.25f, "three") };
-    CVector a; a.m_start = src; a.m_finish = src + 3; a.m_end = src + 3;
-    CVector b(a);
-    if (b.size() != 3 || b.m_end != b.m_start + 3 || g_copies != 3) ok = false;
-    if (ok && (b.m_start[0].first != 1.5f || std::strcmp(b.m_start[1].second.m_text, "two") || b.m_start[2].first != 3.25f)) ok = false;
-    CVector empty;
-    CVector c(empty);
-    if (c.m_start != 0 || c.m_finish != 0 || c.m_end != 0) ok = false;
-    std::free(b.m_start);
-    if (!ok) { std::printf("004d0830_TEST FAIL\n"); return 1; }
-    std::printf("004d0830_TEST PASS\n");
-    return 0;
-}
+// Widths and field offsets are checked against the shared engine declarations.
+template<class T> static T ReadField(const void* p,unsigned offset) { T x; memcpy(&x,static_cast<const unsigned char*>(p)+offset,sizeof(T));return x; }
+
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_CTOR_DTOR
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#include "fable_string.h"
+#include "engine/CArray.h"
+#include "engine/CVectorMap.h"
+#include "engine/CSubtitledMessage.h"
+#undef private
+#undef protected
+typedef std::pair<float,CCharString> Value;typedef std::vector<Value> Vector;
+extern "C" Vector* __fastcall CallSelected(Vector*,void*,const Vector&);
+#pragma comment(linker, "/alternatename:@CallSelected@12=??0?$vector@U?$pair@MVCCharString@@@std@@V?$allocator@U?$pair@MVCCharString@@@std@@@2@@std@@QAE@ABV01@@Z")
+
+
+static unsigned copies;
+extern "C" void* __fastcall StringCopied(void* dst,void*,const void* src){++copies;memcpy(dst,src,4);return dst;}
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@ABV0@@Z=@StringCopied@12")
+static void init(Vector* v,Value* p,unsigned n,unsigned cap){Value* words[3]={p,p+n,p+cap};memcpy(v,words,sizeof words);}
+int main(){for(unsigned count=0;count<=8;++count)for(unsigned spare=0;spare<=4;++spare){union{double align;unsigned char b[sizeof(Vector)];} a,b;Vector* src=(Vector*)a.b;Vector* dst=(Vector*)b.b;Value* p=(Value*)malloc((1+count+spare)*sizeof(Value));for(unsigned i=0;i<count;++i){float key=float(i+1);memcpy(p+i,&key,4);for(unsigned j=4;j<sizeof(Value);++j)((unsigned char*)(p+i))[j]=(unsigned char)(23+i+j);}init(src,p,count,count+spare);memset(dst,0xbe,sizeof(*dst));copies=0;
+ if(CallSelected(dst,0,*src)!=dst || dst->size()!=count || dst->capacity()!=count || src->size()!=count || src->capacity()!=count+spare || src->begin()!=p || (count?(dst->begin()==0 || dst->begin()==p):dst->begin()!=0) || copies!=count)return 1;
+ for(unsigned k=0;k<count;++k)if(memcmp(&(*dst)[k],p+k,sizeof(Value)))return 2;
+ free(dst->begin());free(p);}puts("004d0830_TEST PASS");return 0;}
+
+// Uncalled sibling service and virtual-table boundaries in this production object.

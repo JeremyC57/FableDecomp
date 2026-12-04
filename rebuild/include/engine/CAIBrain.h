@@ -45,6 +45,11 @@ class CAIBrain
  : public CSuspendableProcessMicrothread
 #endif
 {
+#ifdef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+public:
+    EAIStateGroupType GetCurrentStateGroupType() const;
+#endif
+
 public:
 
 #ifdef FABLE_RETAIL_AI_RELATIONSHIPS_PASS29

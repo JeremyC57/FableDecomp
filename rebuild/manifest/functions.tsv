@@ -473,7 +473,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00415e84	sub_00415e84	_global	unknown	undefined	0		0			discovered	gapscan							
 00415e85	GFLogMemoryUse	_global	__fastcall	void	0		1	yes	accepted									
 00415fbc	PeekDefinitionManager	CMainGameComponent	__fastcall	long	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\global_GFGetPreMainMemoryUsed_00415fbc.cpp
-00415fc1	_Cons_val<std::allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_>,std::pair<EHeroMorphType,CParticleMorphs::CEntry>,std::pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry>_const&>	std	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00415fc1.cpp
+00415fc1	ConvertSecondsToWF	CMainGameComponent	__fastcall	long	1	float	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_00415fc1.cpp
 00415fd3	DivideByGameSpeed	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00415FD3_global_DivideByGameSpeed.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\global_DivideByGameSpeed_00415fd3.cpp
 00415fe0	ProcessEvent	CMainGameComponent	__thiscall	void	2	CMainGameComponent *,CGameEvent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CMainGameComponent_ProcessEvent_00415fe0.cpp
 00415ff2	EventIsSystemEvent	CMainGameComponent	__thiscall	bool	2	CMainGameComponent *,CGameEvent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CMainGameComponent_EventIsSystemEvent_00415ff2.cpp
@@ -5405,10 +5405,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004cf920	__uninitialized_copy<std::pair<float,EConversationAttitude> const*,std::pair<float,EConversationAttitude>*>	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 004cf950	__uninitialized_copy<std::pair<float,CCharString>*,std::pair<float,CCharString>*>	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 004cf990	__uninitialized_fill_n<std::pair<float, CCharString> *, unsigned int, std::pair<float, CCharString>>	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
-004cf9d0	UninitCopy_SPairLongCSecond_0099ec30_004cf9d0	_global	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+004cf9d0	__uninitialized_copy<std::pair<float, CCharString> const *, std::pair<float, CCharString> *>	std	__fastcall	std::pair<float, CCharString> *	4	std::pair<float, CCharString> const *,std::pair<float, CCharString> const *,std::pair<float, CCharString> *,std::__false_type const &	1	yes	accepted									
 004cfa10	UninitCopy_CCameraTagPair_004cfa10	_global	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 004cfa70	__uninitialized_fill_n	std	__fastcall	void	3	pair<float,CSubtitledMessage::CCameraTag> *,pair<float,CSubtitledMessage::CCameraTag> *,pair<float,class_CSubtitledMessage::CCameraTag> *	1	yes	accepted									
-004cfac0	UninitCopy_CCameraTagPair_004cfac0	_global	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+004cfac0	__uninitialized_copy<std::pair<float, CSubtitledMessage::CCameraTag> const *, std::pair<float, CSubtitledMessage::CCameraTag> *>	std	__fastcall	std::pair<float, CSubtitledMessage::CCameraTag> *	4	std::pair<float, CSubtitledMessage::CCameraTag> const *,std::pair<float, CSubtitledMessage::CCameraTag> const *,std::pair<float, CSubtitledMessage::CCameraTag> *,std::__false_type const &	1	yes	accepted									
 004cfbc0	GetClosestPointToPos2D	NHitLocations::CPhysicalPrimitiveMesh	__thiscall	C3DVector	4	CPhysicalPrimitiveMesh *,CThing *,C3DVector *,C3DVector *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\CPhysicalPrimitiveMesh_GetClosestPointToPos2D_004cfbc0.cpp
 004cfbf0	swap	std	__fastcall	void	2	CRegisteredPSCInfo *,CRegisteredPSCInfo *	1	yes	accepted									
 004cfc50	iter_swap<std::pair<float, CSubtitledMessage::CCameraTag> *, std::pair<float, CSubtitledMessage::CCameraTag> *>	std	__fastcall	void	2	CDebugSphere *,CDebugSphere *	1	yes	accepted									
@@ -5431,8 +5431,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004d0660	__adjust_heap	std	__fastcall	void	4	CDebugBox *,int,int,CDebugBox *	1	yes	accepted									
 004d0740	~CRetailTree_erase004cf810	CRetailTree_erase004cf810	unknown	undefined	0		0	yes	accepted									
 004d07a0	vector	std::vector<std::pair<float, EConversationAttitude>, std::allocator<std::pair<float, EConversationAttitude>>>	unknown	undefined	0		0	yes	accepted									
-004d0830	vector	std::vector<pair<float,CCharString>>	unknown	undefined	0		0	yes	accepted									
-004d08a0	vector	std::vector<pair<float,CCameraTag>>	unknown	undefined	0		0	yes	accepted									
+004d0830	vector	std::vector<std::pair<float, CCharString>, std::allocator<std::pair<float, CCharString>>>	__thiscall	void	1	std::vector<std::pair<float, CCharString>, std::allocator<std::pair<float, CCharString>>> const &	1	yes	accepted									
+004d08a0	vector	std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>>	__thiscall	void	1	std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>> const &	1	yes	accepted									
 004d0910	GetDef_004d0910	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,CCharString *,CDefPointer<CHeroPostcardGeneratorDef_const_> *	1	yes	accepted									
 004d0980	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
 004d0b50	__pop_heap	_global	__thiscall	undefined	3	_Pair_base<CDateAndTime_const_,CWideString> *,CDateAndTime *,CWideString *	0	yes	accepted									
@@ -5441,7 +5441,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004d0c90	__make_heap	std	unknown	undefined	0		0	yes	accepted									
 004d0d60	__pop_heap_aux	_global	__fastcall	void	4	pair<long,CMusicManager::CRegisteredMusicEntry> *,pair<long,CMusicManager::CRegisteredMusicEntry> *,CKeyPairCompareLess<long,CMusicManager::CRegisteredMusicEntry>,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted									
 004d0e20	~CRetailTree_erase004cf810	CRetailTree_erase004cf810	unknown	undefined	0		0	yes	accepted									
-004d0ee0	_Destroy_range<std::_Destroy_range<std::allocator<CSpeechFrame>_>	_global	__fastcall	void	4	CSpeechFrame *,CSpeechFrame *,allocator<CSpeechFrame> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+004d0ee0	_Destroy<std::pair<float, CCharString> *>	std	__fastcall	void	2	std::pair<float, CCharString> *,std::pair<float, CCharString> *	1	yes	accepted									
 004d0f10	__linear_insert	std	unknown	undefined	0		0	yes	accepted									
 004d0f80	__linear_insert	std	unknown	undefined	0		0	yes	accepted									
 004d1000	__linear_insert	_global	__thiscall	bool	3	CJoystick *,CInputEventScanInfo *,CInputEvent *	1	yes	accepted									
@@ -5482,7 +5482,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004d2690	CVectorMap_SortIfDirty_004d2690	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCVillage_OnInitialActivate_004d2690.cpp
 004d26b0	CVectorMap_SortIfDirty_004d26b0	_global	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCVillage_OnInitialActivate_004d26b0.cpp
 004d26d0	OnInitialActivate	CTCVillage	__thiscall	void	1	CTCVillage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\CTCVillage_OnInitialActivate_004d26d0.cpp
-004d26f0	ForEachElem0x44__CPatchTesselationEdgeStr_004d26f0	_global	__fastcall	void	4	CSpeechFrame *,CSpeechFrame *,allocator<CSpeechFrame> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\Destroyrangestd_allocatorCSpeechFrame_004d26f0.cpp
+004d26f0	_Destroy<CSubtitledMessage *>	std	__fastcall	void	2	CSubtitledMessage *,CSubtitledMessage *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4d\Destroyrangestd_allocatorCSpeechFrame_004d26f0.cpp
 004d2720	_M_clear	std::vector<CSubtitledMessage, std::allocator<CSubtitledMessage>>	__thiscall	void	1	CCombatWheel *	1	yes	accepted									
 004d2760	_M_insert_overflow	std::vector<CSubtitledMessage, std::allocator<CSubtitledMessage>>	unknown	undefined	0		0	yes	accepted									
 004d2880	push_back	CArray<CSubtitledMessage>	unknown	undefined	0		0	yes	accepted									
@@ -11051,7 +11051,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0059346a	GetSubDef<CLightDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAbilityDef_const_> *	1	yes	accepted									
 0059350c	GetSubDef<CStockItemDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAbilityDef_const_> *	1	yes	accepted									
 005935c4	GetSubDef<CHeroSuitDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAbilityDef_const_> *	1	yes	accepted									
-00593666	GetDef<CExpressionDef>	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,CCharString *,CDefPointer<CHeroPostcardGeneratorDef_const_> *	1	yes	accepted									
+00593666	GetDef<CExpressionDef>	CDefinitionManager	__thiscall	bool	2	CCharString const &,CDefPointer<CExpressionDef const> *	1	yes	accepted									
 005936c2	GetSubDef<CAbilityDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAbilityDef_const_> *	1	yes	accepted									
 00593764	clear	CRetailList_CValue_00591f62	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted									
 00593795	BuildTreeArray	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\59\LTextTreeWalkThrough_BuildTreeArray_00593795.cpp
@@ -12155,7 +12155,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005d8e90	GetInventoryOwner	CTCInventoryItem	__thiscall	CThing *	1	CTCInventoryItem *	1	yes	accepted									
 005d8ec0	OnDie	CTCInventoryItem	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 005d8ef0	GetRHSetFromOrientation	CTCInventoryItem	__fastcall	CRightHandedSet	1	EInventoryObjectOrientation	1	yes	accepted									
-005d9030	GetInventoryType	CTCInventoryItem	__thiscall	ETCInterfaceType	1	const CTCInventoryItem *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CCategory_GetCategoryIdentifier_005d9030.cpp
+005d9030	GetInventoryType	CTCInventoryItem	__thiscall	ETCInterfaceType	1	const CTCInventoryItem *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CTCInventoryItem_GetInventoryType_005d9030.cpp
 005d9050	GetCategoryIdentifier	NInventory::CCategory	__thiscall	EInventoryCategoryIdentifier	1	CCategory *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CCategory_GetCategoryIdentifier_005d9050.cpp
 005d9070	GetDescription	CTCInventoryItem	__thiscall	CWideString	1	CTCInventoryItem *	1	yes	accepted									
 005d91f0	GetInventoryCategory	CTCInventoryItem	__thiscall	EInventoryCategoryIdentifier	1	CCategory *	1	yes	accepted									
@@ -17214,7 +17214,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006d5ab0	ForceAIReset	CThingAICreature	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6d\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006d5ab0.cpp
 006d5ac0	Forward_InitCreaturePosition_via0x1a8_006d5ac0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6d\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006d5ac0.cpp
 006d5ad0	GetCurrentStateGroupScriptPriority	CThingAICreature	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6d\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006d5ad0.cpp
-006d5ae0	Forward_GetCurrentStateGroupType_via0x1a8_006d5ae0	_global	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6d\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006d5ae0.cpp
+006d5ae0	GetCurrentStateGroupType	CThingAICreature	__thiscall	EAIStateGroupType	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6d\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_006d5ae0.cpp
 006d5af0	IsFacingCorrectDirectionForMovementToPos	_global	__fastcall	bool	4	CThingAICreature *,CBrainOutput *,CTCLook *,C3DVector *	1	yes	accepted									
 006d5b50	UpdateAITurning	CThingAICreature	__thiscall	void	2	CThingAICreature *,C3DVector *	1	yes	accepted									
 006d5d30	UpdateAI	CThingAICreature	__thiscall	bool	4	CThingAICreature *,bool,CBrainOutput *,C3DVector *	1	yes	accepted									
@@ -18500,10 +18500,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00711d70	list	std::list<CAnimSet, std::allocator<CAnimSet>>	unknown	undefined	0		0	yes	accepted									
 00711e30	_M_create_node	std::list<CDelayedAnimation>	unknown	undefined	0		0	yes	accepted									
 00711f00	StdList_Ctor_00711f00	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\global_stdlistctor_00711f00.cpp
-00711fa0	CActionBase	CTCScriptedControl::CActionBase	__thiscall	undefined	1	CGameJoystickManager *	0	yes	accepted									
+00711fa0	CActionBase	CTCScriptedControl::CActionBase	__thiscall	void	0		1	yes	accepted									
 00711fd0	OnActivate	CTCScriptedControl::CActionBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00711fe0	OnAdd	CTCScriptedControl::CActionBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00712000	OnCleanup	CTCScriptedControl::CActionBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00711fe0	OnAdd	CTCScriptedControl::CActionBase	__thiscall	void	0		1			discovered	gapscan			rtti-vtables.tsv				
+00712000	OnCleanup	CTCScriptedControl::CActionBase	__thiscall	void	0		1			discovered	gapscan			rtti-vtables.tsv				
 007120d0	~CCreatureAction_PickUpGenericBox	CCreatureAction_PickUpGenericBox	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007120d0.cpp
 00712240	Update	NTCScriptedControl::CActionWait	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007122a0	OnAdd	NTCScriptedControl::CActionSummonerLightningAttackTarget	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -18526,11 +18526,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00712e40	GetNextCameraTagIndex	NTCScriptedControl::CActionTalkBase	__thiscall	long	2	CActionTalkBase *,long	1	yes	accepted									
 00713010	IsCameraToBeSetupDueToMovedSetupPositions	CActionTalkBase	__thiscall	bool	2	CActionTalkBase *,CCameraTag *	1	yes	accepted									
 00713140	CActionDoCreatureAction	NTCScriptedControl::CActionDoCreatureAction	__thiscall	undefined	2	CActionDoCreatureAction *,CCreatureActionBase *	0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\71\0x00713140_NTCScriptedControl_CActionDoCreatureAction_CActionDoCreatureAction.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActionDoCreatureAction_CActionDoCreatureAction_00713140.cpp
-00713180	CActionSummonerLightningAttackTarget	NTCScriptedControl::CActionSummonerLightningAttackTarget	__thiscall	undefined	2	CActionSummonerLightningAttackTarget *,CThing *	0	yes	accepted									
-00713200	CActionPickUpGenericBox	CActionPickUpGenericBox	__thiscall	undefined	2	CActionPickUpGenericBox *,CThing *	0	yes	accepted									
+00713180	CActionSummonerLightningAttackTarget	NTCScriptedControl::CActionSummonerLightningAttackTarget	__thiscall	void	1	CThing const &	1	yes	accepted									
+00713200	CActionPickUpGenericBox	NTCScriptedControl::CActionPickUpGenericBox	__thiscall	void	1	CThing &	1	yes	accepted									
 00713240	Update	NTCScriptedControl::CActionTalkedTo	__thiscall	void	1	CActionTalkedTo *	1	yes	accepted									
 00713290	GetHighlightedItemCountInCategory	NInventory::CCategory	__thiscall	long	1	CCategory *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CCategory_GetHighlightedItemCountInCategory_00713290.cpp
-007132c0	DisplayText	NTCScriptedControl::CActionTalkToThing	__thiscall	void	1	CActionTalkToThing *	1	yes	accepted									
+007132c0	DisplayText	NTCScriptedControl::CActionTalkToThing	__thiscall	void	0		1	yes	accepted									
 00713510	Update	NTCScriptedControl::CActionPerformExpression	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00713630	CleanupAllActions	CTCScriptedControl	__thiscall	void	1	CTCScriptedControl *	1	yes	accepted									
 00713660	Update	NTCScriptedControl::CActionStopScripting	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -18543,13 +18543,13 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00713d50	SetAsSneaking	CActionFollowCreature	__thiscall	void	2	CActionFollowCreature *,bool	1	yes	accepted									
 00713ee0	Update	NTCScriptedControl::CActionFollowCreature	__thiscall	void	1	CActionFollowCreature *	1	yes	accepted									
 00714370	OnActivate	CActionMoveTo	__thiscall	void	1	CActionMoveTo *	1	yes	accepted									
-00714730	OnCleanup	NTCScriptedControl::CActionMoveTo	__thiscall	void	1	CActionMoveTo *	1	yes	accepted									
+00714730	OnCleanup	NTCScriptedControl::CActionMoveTo	__thiscall	void	0		1	yes	accepted									
 00714900	Update	NTCScriptedControl::CActionMoveTo	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00714cc0	Update	NTCScriptedControl::CActionTurnToFacePosition	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00714d30	OnAdd	NTCScriptedControl::CActionTalkBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00714e00	OnCleanup	NTCScriptedControl::CActionTalkBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00714f60	DisplayText	NTCScriptedControl::CActionOverheadTalkToThing	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00715110	OnAdd	NTCScriptedControl::CActionFireProjectileWeapon	__thiscall	void	1	CActionFireProjectileWeapon *	1	yes	accepted									
+00715110	OnAdd	NTCScriptedControl::CActionFireProjectileWeapon	__thiscall	void	0		1	yes	accepted									
 007152f0	Update	NTCScriptedControl::CActionFireProjectileWeapon	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007153b0	Update	NTCScriptedControl::CActionPickUpGenericBox	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00715560	Update	NTCScriptedControl::CActionDropGenericBox	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -18557,7 +18557,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00715710	OnActivate	NTCScriptedControl::CActionFollowCreature	__thiscall	void	1	CActionFollowCreature *	1	yes	accepted									
 007158f0	OnCleanup	NTCScriptedControl::CActionFollowCreature	__thiscall	void	1	CActionFollowCreature *	1	yes	accepted									
 00715a70	SetUpCamera	NTCScriptedControl::CActionTalkBase	__thiscall	void	2	CActionTalkBase *,CCameraTag *	1	yes	accepted									
-00716790	CActionFireProjectileWeapon	NTCScriptedControl::CActionFireProjectileWeapon	__thiscall	undefined	2	CTCTargeted *,CThing *	0	yes	accepted									
+00716790	CActionFireProjectileWeapon	NTCScriptedControl::CActionFireProjectileWeapon	__thiscall	void	1	CThing const &	1	yes	accepted									
 007167e0	InitialiseDefaultCameraTags	NTCScriptedControl::CActionTalkBase	unknown	undefined	0		0	yes	accepted									
 00716b30	SetUpTextAndSpeech	NTCScriptedControl::CActionTalkBase	__thiscall	void	1	CActionTalkBase *	1	yes	accepted									
 00716de0	Update	NTCScriptedControl::CActionTalkBase	__thiscall	void	1	CActionTalkBase *	1	yes	accepted									
@@ -18567,10 +18567,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00717710	OnActivate	NTCScriptedControl::CActionTalkBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00717920	OnActivate	NTCScriptedControl::CActionTalkToThing	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00717950	CActionTalkBase	NTCScriptedControl::CActionTalkBase	__thiscall	undefined	5	CActionTalkBase *,CThing *,bool,bool,bool	0	yes	accepted									
-00717aa0	CActionTalkToThing	NTCScriptedControl::CActionTalkToThing	__thiscall	undefined	8	CActionTalkToThing *,CThing *,char *,char *,ETextGroupSelectionMethod,bool,bool,bool	0	yes	accepted									
+00717aa0	CActionTalkToThing	NTCScriptedControl::CActionTalkToThing	__thiscall	void	7	CThing &,char const *,char const *,ETextGroupSelectionMethod,bool,bool,bool	1	yes	accepted									
 00717bc0	CActionOverheadTalkToThing	NTCScriptedControl::CActionOverheadTalkToThing	unknown	undefined	0		0	yes	accepted									
-00717c50	CActionTalkToThing	NTCScriptedControl::CActionTalkToThing	__thiscall	undefined	8	CActionTalkToThing *,CThing *,ulong,char *,ETextGroupSelectionMethod,bool,bool,bool	0	yes	accepted									
-00717d40	CActionTalkToThing	NTCScriptedControl::CActionTalkToThing	__thiscall	undefined	9	CActionTalkToThing *,CThing *,char *,char *,CCharString *,CCharString *,CCharString *,bool,bool	0	yes	accepted									
+00717c50	CActionTalkToThing	NTCScriptedControl::CActionTalkToThing	__thiscall	void	7	CThing &,unsigned long,char const *,ETextGroupSelectionMethod,bool,bool,bool	1	yes	accepted									
+00717d40	CActionTalkToThing	NTCScriptedControl::CActionTalkToThing	__thiscall	void	8	CThing &,char const *,char const *,CCharString const &,CCharString const &,CCharString const &,bool,bool	1	yes	accepted									
 00717e60	CScriptConversation	CScriptConversation	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00717eb0	CIntelligentPointer	CIntelligentPointer<CScriptGameResourceObjectScriptedThing>	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00717f90	CIntelligentPointer	CIntelligentPointer<CThingObject>	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
@@ -18583,15 +18583,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00718300	CCountedPointer_Release_00718300	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00718300.cpp
 00718390	__uninitialized_copy	std	__fastcall	CTVertexLandscapeBackground *	4	CTVertexLandscapeBackground *,CTVertexLandscapeBackground *,CTVertexLandscapeBackground *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 007183e0	__uninitialized_fill_n	std	__fastcall	void	3	pair<EHeroMorphType,CTextureMorphEntry> *,pair<EHeroMorphType,CTextureMorphEntry> *,pair<enum_EHeroMorphType,class_CTextureMorphEntry> *	1	yes	accepted									
-00718530	Copy_SElement28_00718530	_global	__fastcall	CActionInputControl *	3	CActionInputControl *,CActionInputControl *,CActionInputControl *	1	yes	accepted									
+00718530	__copy<std::pair<float, CSubtitledMessage::CCameraTag> const *, std::pair<float, CSubtitledMessage::CCameraTag> *, int>	std	__fastcall	std::pair<float, CSubtitledMessage::CCameraTag> *	5	std::pair<float, CSubtitledMessage::CCameraTag> const *,std::pair<float, CSubtitledMessage::CCameraTag> const *,std::pair<float, CSubtitledMessage::CCameraTag> *,std::random_access_iterator_tag const &,int *	1	yes	accepted									
 007185b0	`scalar_deleting_destructor'	CTCScriptedControl::CActionBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CLandscapeBackgroundPatch_vectordeletingdestructor_007185b0.cpp
-007185d0	CActionTurnToFacePosition	CActionTurnToFacePosition	__thiscall	undefined	3	CActionTurnToFacePosition *,C3DVector *,float	0	yes	accepted									
-00718610	GetActionName	NTCScriptedControl::CActionTurnToFacePosition	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActionDoCreatureAction_GetActionName_00718610.cpp
+007185d0	CActionTurnToFacePosition	NTCScriptedControl::CActionTurnToFacePosition	__thiscall	void	2	C3DVector const &,float	1	yes	accepted									
+00718610	GetActionName	NTCScriptedControl::CActionTurnToFacePosition	__thiscall	CCharString	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActionDoCreatureAction_GetActionName_00718610.cpp
 00718630	`scalar_deleting_destructor'	NTCScriptedControl::CActionTurnToFacePosition	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CLandscapeBackgroundPatch_vectordeletingdestructor_00718630.cpp
-00718650	CCreatureAction_AimMissileWeapon	CCreatureAction_AimMissileWeapon	__thiscall	undefined	2	CCreatureAction_AimMissileWeapon *,CThingCreatureBase *	0	yes	accepted									
+00718650	CCreatureAction_AimMissileWeapon	CCreatureAction_AimMissileWeapon	__thiscall	void	1	CThingCreatureBase &	1	yes	accepted									
 007186d0	PerformAction	CCreatureAction_AimMissileWeapon	__thiscall	void	1	CCreatureAction_AimMissileWeapon *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CCreatureActionAimMissileWeapon_PerformAction_007186d0.cpp
 007186e0	`scalar_deleting_destructor'	CCreatureAction_AimMissileWeapon	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CEngineSubPrimitiveText_scalardeletingdestructor_007186e0.cpp
-00718710	CCreatureAction_ReloadMissileWeapon	CCreatureAction_ReloadMissileWeapon	__thiscall	undefined	2	CCreatureAction_AimMissileWeapon *,CThingCreatureBase *	0	yes	accepted									
+00718710	CCreatureAction_ReloadMissileWeapon	CCreatureAction_ReloadMissileWeapon	__thiscall	void	1	CThingCreatureBase &	1	yes	accepted									
 00718790	`scalar_deleting_destructor'	CCreatureAction_ReloadMissileWeapon	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CEngineSubPrimitiveText_scalardeletingdestructor_00718790.cpp
 007187c0	CScriptModuleGoToLookAt	NCameraModes::CScriptModuleGoToLookAt	__thiscall	undefined	3	C3DPositionInterpolator *,C3DVector *,C3DVector *	0	yes	accepted									
 00718810	`scalar_deleting_destructor'	NCameraModes::CScriptModuleGoToLookAt	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CEngineSubPrimitiveText_scalardeletingdestructor_00718810.cpp
@@ -18612,32 +18612,32 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00718d50	~CCreatureAction_PerformExpression	CCreatureAction_PerformExpression	__thiscall	void	1	CCreatureAction_PerformExpressionExtended *	1	yes	accepted									
 00718d90	GetActionName	NTCScriptedControl::CActionTalkedTo	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActionDoCreatureAction_GetActionName_00718d90.cpp
 00718db0	GetActionName	NTCScriptedControl::CActionDoCreatureAction	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActionDoCreatureAction_GetActionName_00718db0.cpp
-00718dd0	GetActionName	NTCScriptedControl::CActionSummonerLightningAttackTarget	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActionDoCreatureAction_GetActionName_00718dd0.cpp
-00718df0	GetTypeAsString	CActionPickUpGenericBox	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
+00718dd0	GetActionName	NTCScriptedControl::CActionSummonerLightningAttackTarget	__thiscall	CCharString	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActionDoCreatureAction_GetActionName_00718dd0.cpp
+00718df0	GetActionName	NTCScriptedControl::CActionPickUpGenericBox	__thiscall	CCharString	0		1	yes	accepted									
 00718e80	list	std::list<T_0x8_00718e80>	unknown	undefined	0		0	yes	review-medium									
 00718ea0	list	std::list<T_0x8_00718ea0>	unknown	undefined	0		0	yes	review-medium									
 00718ec0	~_List_base	std::_List_base<std::pair<long, EConversationAttitude>, std::allocator<std::pair<long, EConversationAttitude>>>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CGuiControlTreePane_SortTreeRecursively_00718ec0.cpp
 00718f60	CCountedPointer_Release_00718f60	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00718f60.cpp
-00718fb0	_M_allocate_and_copy	std::vector<pair<float,EConversationAttitude>>	unknown	undefined	0		0	yes	accepted									
+00718fb0	_M_allocate_and_copy<std::pair<float, EConversationAttitude> const *>	std::vector<std::pair<float, EConversationAttitude>, std::allocator<std::pair<float, EConversationAttitude>>>	__thiscall	std::pair<float, EConversationAttitude> *	3	unsigned int,std::pair<float, EConversationAttitude> const *,std::pair<float, EConversationAttitude> const *	1	yes	accepted									
 007190c0	`scalar_deleting_destructor'	NTCScriptedControl::CActionTalkedTo	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CThingSwitch_vectordeletingdestructor_007190c0.cpp
 007190f0	`scalar_deleting_destructor'	NTCScriptedControl::CActionDoCreatureAction	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CEngineSubPrimitiveText_scalardeletingdestructor_007190f0.cpp
-00719120	`scalar_deleting_destructor'	NTCScriptedControl::CActionSummonerLightningAttackTarget	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CThingSwitch_vectordeletingdestructor_00719120.cpp
+00719120	`scalar deleting destructor'	NTCScriptedControl::CActionSummonerLightningAttackTarget	__thiscall	void *	1	unsigned int	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CThingSwitch_vectordeletingdestructor_00719120.cpp
 00719150	`scalar_deleting_destructor'	NTCScriptedControl::CActionPickUpGenericBox	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CEngineSubPrimitiveText_scalardeletingdestructor_00719150.cpp
 00719180	list	std::list<T_0x8_00719180>	unknown	undefined	0		0	yes	review-medium									
 00719210	list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>::erase	_global	__thiscall	_List_iterator<std::_List_val<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>,std::allocator<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>_>_>_>	2	list<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>,std::allocator<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>_>_> *,_List_const_iterator<std::_List_val<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>,std::allocator<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>_>_>_>	1	yes	accepted									
 00719280	clear	std::_List_base<CCountedPointer<CTCScriptedControl::CActionBase>, std::allocator<CCountedPointer<CTCScriptedControl::CActionBase>>>	__thiscall	void	2	list<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_> *,CConvFilterToCP<NEntityEvents::CIsEventOfType>	1	yes	accepted									
 00719360	push_back	std::list<CCountedPointer<CCreatureActionBase>, std::allocator<CCountedPointer<CCreatureActionBase>>>	__thiscall	_Node *	4	_List_val<CCountedPointer<CSpawnedFuncBase>,std::allocator<CCountedPointer<CSpawnedFuncBase>_>_> *,_Node *,_Node *,CCountedPointer<CSpawnedFuncBase> *	1	yes	accepted									
 007193a0	~list	std::list<T_007193a0>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActiveFile_OnReadFinished_007193a0.cpp
-00719470	operator=	std::vector<std::pair<float, EConversationAttitude>, std::allocator<std::pair<float, EConversationAttitude>>>	unknown	undefined	0		0	yes	accepted									
-00719540	operator=	std::vector<CActionInputControl>	unknown	undefined	0		0	yes	accepted									
+00719470	operator=	std::vector<std::pair<float, EConversationAttitude>, std::allocator<std::pair<float, EConversationAttitude>>>	__thiscall	std::vector<std::pair<float, EConversationAttitude>, std::allocator<std::pair<float, EConversationAttitude>>> &	1	std::vector<std::pair<float, EConversationAttitude>, std::allocator<std::pair<float, EConversationAttitude>>> const &	1	yes	accepted									
+00719540	operator=	std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>>	__thiscall	std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>> &	1	std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>> const &	1	yes	accepted									
 00719690	list	std::list<T_0x8_00719690>	unknown	undefined	0		0	yes	review-medium									
 007196b0	~_List_base	std::_List_base<CCountedPointer<CTCScriptedControl::CActionBase>,std::allocator<CCountedPointer<CTCScriptedControl::CActionBase> > >	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActiveFile_OnReadFinished_007196b0.cpp
 007196d0	_M_insert_overflow	std::vector<CCameraTag>	unknown	undefined	0		0	yes	accepted									
 007197c0	GetAllThingsInRoughArea<CThingCreatureBase, std::vector<CThingCreatureBase*>, CThingFilter_None>	CThingSearchTools	__thiscall	bool	5	CThingSearchTools *,C2DBoxI *,CThingFilter_IsPotentialCustomer *,CThingCompare_Nearest *,CThingCreatureBase * *	1	yes	accepted									
 00719a40	GetInterfaceType	CTCScriptedControl	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00719a50	GetClassTypeName	CTCScriptedControl	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActionDoCreatureAction_GetActionName_00719a50.cpp
-00719a70	GetTypeAsString	CActionFireProjectileWeapon	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
-00719b30	operator=	std::vector<T>	unknown	undefined	0		0	yes	accepted									
+00719a70	GetActionName	NTCScriptedControl::CActionFireProjectileWeapon	__thiscall	CCharString	0		1	yes	accepted									
+00719b30	operator=	std::vector<std::pair<float, CCharString>, std::allocator<std::pair<float, CCharString>>>	__thiscall	std::vector<std::pair<float, CCharString>, std::allocator<std::pair<float, CCharString>>> &	1	std::vector<std::pair<float, CCharString>, std::allocator<std::pair<float, CCharString>>> const &	1	yes	accepted									
 00719c30	Dtor_CCombatActionBaseBase_00719c30	_global	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00719c30.cpp
 00719c50	`scalar_deleting_destructor'	CTCScriptedControl	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CLandscapeBackgroundPatch_vectordeletingdestructor_00719c50.cpp
 00719c70	~CTCScriptedControl	CTCScriptedControl	__thiscall	void	1	CExclusiveAssert *	1	yes	accepted									
@@ -18646,18 +18646,18 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00719d50	CCreatureAction_AimMissileWeapon	CCreatureAction_AimMissileWeapon	__thiscall	undefined	2	CCreatureAction_PickUpJug *,CCreatureAction_PickUpJug *	0	yes	accepted									
 00719da0	Clone	CCreatureAction_ReloadMissileWeapon	__thiscall	CCreatureActionBase *	1	CCreatureAction_ReloadMissileWeapon *	1	yes	accepted									
 00719dd0	CCreatureAction_ReloadMissileWeapon	CCreatureAction_ReloadMissileWeapon	__thiscall	undefined	2	CCreatureAction_PickUpJug *,CCreatureAction_PickUpJug *	0	yes	accepted									
-00719e20	UninitCopy_CElement68_004d1fe0_00719e20	_global	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00719e20	__uninitialized_copy<CSubtitledMessage const *, CSubtitledMessage *>	std	__fastcall	CSubtitledMessage *	4	CSubtitledMessage const *,CSubtitledMessage const *,CSubtitledMessage *,std::__false_type const &	1	yes	accepted									
 00719e50	uninitialized_fill_n<CSubtitledMessage*,unsigned int,CSubtitledMessage>	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
-00719e80	operator=	CSubtitledMessage	__thiscall	undefined	2	CSubtitledMessage *,CSubtitledMessage *	0	yes	accepted									
-00719f00	Copy_CSubtitledMessage_00719f00	_global	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00719e80	operator=	CSubtitledMessage	__thiscall	CSubtitledMessage &	1	CSubtitledMessage const &	1	yes	accepted									
+00719f00	__copy<CSubtitledMessage const *, CSubtitledMessage *, int>	std	__fastcall	CSubtitledMessage *	5	CSubtitledMessage const *,CSubtitledMessage const *,CSubtitledMessage *,std::random_access_iterator_tag const &,int *	1	yes	accepted									
 00719f50	__copy_backward<CSubtitledMessage *, CSubtitledMessage *, int>	std	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00719fa0	_M_allocate_and_copy	std::vector<CSubtitledMessage>	unknown	undefined	0		0	yes	accepted									
+00719fa0	_M_allocate_and_copy<CSubtitledMessage const *>	std::vector<CSubtitledMessage, std::allocator<CSubtitledMessage>>	__thiscall	CSubtitledMessage *	3	unsigned int,CSubtitledMessage const *,CSubtitledMessage const *	1	yes	accepted									
 0071a030	fill<CSubtitledMessage*,CSubtitledMessage>	std	__fastcall	void	3	CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<unsigned_short> *	1	yes	accepted									
 0071a060	__copy<CSubtitledMessage*,CSubtitledMessage*,int>	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0071a110	erase	std::vector<CSubtitledMessage, std::allocator<CSubtitledMessage>>	unknown	undefined	0		0	yes	accepted									
-0071a160	operator=	CElement44Vector	unknown	undefined	0		0	yes	accepted									
-0071a2f0	_M_fill_insert	std::vector<CSubtitledMessage, std::allocator<CSubtitledMessage>>	unknown	undefined	0		0	yes	accepted									
-0071a430	~CActionTalkBase	NTCScriptedControl::CActionTalkBase	__thiscall	void	1	C3DMeshStripifier *	1	yes	accepted									
+0071a160	operator=	std::vector<CSubtitledMessage, std::allocator<CSubtitledMessage>>	__thiscall	std::vector<CSubtitledMessage, std::allocator<CSubtitledMessage>> &	1	std::vector<CSubtitledMessage, std::allocator<CSubtitledMessage>> const &	1	yes	accepted									
+0071a2f0	_M_fill_insert	std::vector<CSubtitledMessage, std::allocator<CSubtitledMessage>>	__thiscall	void	3	CSubtitledMessage *,unsigned int,CSubtitledMessage const &	1	yes	accepted									
+0071a430	~CActionTalkBase	NTCScriptedControl::CActionTalkBase	__thiscall	void	0		1	yes	accepted									
 0071a4e0	GetActionName	NTCScriptedControl::CActionTalkToThing	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CActionDoCreatureAction_GetActionName_0071a4e0.cpp
 0071a500	GetTypeAsString	CActionOverheadTalkToThing	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 0071a530	`scalar_deleting_destructor'	NTCScriptedControl::CActionTalkBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CLandscapeBackgroundPatch_vectordeletingdestructor_0071a530.cpp
@@ -23197,15 +23197,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007e70e0	ReleaseData	CCountedPointer<CScriptGameResourceObjectScriptedThingBase>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_007e70e0.cpp
 007e7130	CCountedPointer_Release_007e7130	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_007e7130.cpp
 007e7170	CIVCountedPointer_Release_007e7170	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_007e7170.cpp
-007e71d0	CActionMoveTo	NTCScriptedControl::CActionMoveTo	__thiscall	undefined	6	CActionMoveTo *,C3DVector *,EMovementType,float,bool,bool	0	yes	accepted									
-007e7280	GetActionName	NTCScriptedControl::CActionMoveTo	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CActionDoCreatureAction_GetActionName_007e7280.cpp
+007e71d0	CActionMoveTo	NTCScriptedControl::CActionMoveTo	__thiscall	void	5	C3DVector const &,EMovementType,float,bool,bool	1	yes	accepted									
+007e7280	GetActionName	NTCScriptedControl::CActionMoveTo	__thiscall	CCharString	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CActionDoCreatureAction_GetActionName_007e7280.cpp
 007e72a0	CScriptGameResourceObjectScriptedThingBase	CScriptGameResourceObjectScriptedThingBase	__thiscall	undefined	1	CCarriedReadableDef *	0	yes	accepted									
-007e72c0	Validate	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	1	CScriptGameResourceObjectScriptedThingBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CScriptGameResourceObjectScriptedThingBase_Validate_007e72c0.cpp
+007e72c0	Validate	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	0		1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CScriptGameResourceObjectScriptedThingBase_Validate_007e72c0.cpp
 007e72d0	SummonerLightningOrbAttackTarget	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	8	CScriptGameResourceObjectScriptedThingBase *,CScriptThing *,char *,CCharString *,CCharString *,CCharString *,bool,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CScriptGameResourceObjectScriptedThingBase_SummonerLightningOrbAttackTarget_007e72d0.cpp
 007e72e0	FireProjectileWeaponAtTarget	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	2	CScriptGameResourceObjectScriptedThingBase *,CScriptThing const &	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CScriptGameResourceObjectScriptedThingBase_FireProjectileWeaponAtTarget_007e72e0.cpp
 007e72f0	MoveToPosition	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	8	CScriptGameResourceObjectScriptedThingBase *,CScriptThing *,char *,CCharString *,CCharString *,CCharString *,bool,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CScriptGameResourceObjectScriptedThingBase_MoveToPosition_007e72f0.cpp
 007e7300	MoveToThing	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	8	CScriptGameResourceObjectScriptedThingBase *,CScriptThing *,char *,CCharString *,CCharString *,CCharString *,bool,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CScriptGameResourceObjectScriptedThingBase_MoveToThing_007e7300.cpp
-007e7310	FollowPreCalculatedRoute	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	8	CScriptGameResourceObjectScriptedThingBase *,CScriptThing *,char *,CCharString *,CCharString *,CCharString *,bool,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CScriptGameResourceObjectScriptedThingBase_FollowPreCalculatedRoute_007e7310.cpp
+007e7310	FollowPreCalculatedRoute	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	4	CScriptThing const &,EScriptEntityMoveType,bool,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CScriptGameResourceObjectScriptedThingBase_FollowPreCalculatedRoute_007e7310.cpp
 007e7320	FollowThing	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	8	CScriptGameResourceObjectScriptedThingBase *,CScriptThing *,char *,CCharString *,CCharString *,CCharString *,bool,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CScriptGameResourceObjectScriptedThingBase_FollowThing_007e7320.cpp
 007e7330	StopFollowingThing	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	8	CScriptGameResourceObjectScriptedThingBase *,CScriptThing *,char *,CCharString *,CCharString *,CCharString *,bool,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CScriptGameResourceObjectScriptedThingBase_StopFollowingThing_007e7330.cpp
 007e7340	IsFollowActionRunning	CScriptGameResourceObjectScriptedThingBase	__thiscall	bool	1	CScriptThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CScriptGameResourceObjectScriptedThingBase_IsFollowActionRunning_007e7340.cpp
@@ -23234,7 +23234,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007e7580	GetText	CTCFireheartMinigame	__thiscall	CWideString	2	CTCBetting *,ulong	1	yes	accepted									
 007e7640	CTCFireheartMinigame	CTCFireheartMinigame	__thiscall	undefined	2	CTCFireheartMinigame *,CThing *	0	yes	accepted									
 007e76b0	FrameUpdate	CTCFireheartMinigame	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007e7760	SetHeroPos	CTCFireheartMinigame	__thiscall	void	4	CTCFireheartMinigame *,long,long,bool	1	yes	accepted									
+007e7760	SetHeroPos	CTCFireheartMinigame	__thiscall	void	3	long,long,bool	1	yes	accepted									
 007e7880	PlaySoundW	CTCFireheartMinigame	__thiscall	ulong	2	CTCBetting *,CCharString *	1	yes	accepted									
 007e78e0	PlayGame	CTCFireheartMinigame	__thiscall	void	1	CTCFireheartMinigame *	1	yes	accepted									
 007e79c0	ProcessInput	CTCFireheartMinigame	__thiscall	void	2	CTCFireheartMinigame *,EFireheartMinigameInput	1	yes	accepted									
@@ -26542,7 +26542,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0088b6e0	EnableCreatureAutoPlacing	CAIBrain	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CXMVPlaybackInfo_CXMVPlaybackInfo_0088b6e0.cpp
 0088b6f0	OnKill	CAIBrain	__thiscall	void	1	CAIBrain *	1	yes	accepted									
 0088b760	GetCurrentStateGroupScriptPriority	CAIBrain	__thiscall	EScriptAIPriority	1	CAIBrain *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CAIBrain_GetCurrentStateGroupScriptPriority_0088b760.cpp
-0088b780	GetCurrentStateGroupType	CAIBrain	__thiscall	EAIStateGroupType	1	CAIBrain *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CAIBrain_GetCurrentStateGroupType_0088b780.cpp
+0088b780	GetCurrentStateGroupType	CAIBrain	__thiscall	EAIStateGroupType	0		1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CAIBrain_GetCurrentStateGroupType_0088b780.cpp
 0088b7a0	SuspendableProcess	CAIBrain	__thiscall	void	1	CAIBrain *	1	yes	accepted									
 0088b7d0	PeekCurrentStateGroupName	CAIBrain	__thiscall	CIDrawWorldMap *	1	CEditWorld *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\88\CEditWorld_DrawGetWorldMap_0088b7d0.cpp
 0088b7e0	GetCurrentStateGroupDebugText	CAIBrain	__thiscall	EScriptAIPriority	1	CScriptThing *	1	yes	accepted									
@@ -30790,59 +30790,59 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00903590	CActionPlayCombatAnimation	CActionPlayCombatAnimation	__thiscall	undefined	7	CActionPlayCombatAnimation *,CCharString *,bool,bool,bool,bool,bool	0	yes	accepted									
 009035f0	GetActionName	NTCScriptedControl::CActionPlayCombatAnimation	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_009035f0.cpp
 00903610	CActionWait	NTCScriptedControl::CActionWait	__thiscall	undefined	1	CPSCSpline *	0	yes	accepted									
-00903640	GetActionName	NTCScriptedControl::CActionWait	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_00903640.cpp
+00903640	GetActionName	NTCScriptedControl::CActionWait	__thiscall	CCharString	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_00903640.cpp
 00903660	CActionStopScripting	NTCScriptedControl::CActionStopScripting	__thiscall	undefined	1	CGameJoystickManager *	0	yes	accepted									
 00903680	GetActionName	NTCScriptedControl::CActionStopScripting	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_00903680.cpp
 009036a0	CActionDropGenericBox	NTCScriptedControl::CActionDropGenericBox	__thiscall	undefined	1	CAIStateGroup_GazeAtHome *	0	yes	accepted									
-009036d0	GetTypeAsString	CActionDropGenericBox	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
-00903710	CScriptGameResourceObjectScriptedThing	CScriptGameResourceObjectScriptedThing	__thiscall	undefined	2	CScriptGameResourceObjectScriptedThing *,CGameScriptInterface *	0	yes	accepted									
+009036d0	GetActionName	NTCScriptedControl::CActionDropGenericBox	__thiscall	CCharString	0		1	yes	accepted									
+00903710	CScriptGameResourceObjectScriptedThing	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	CGameScriptInterface &	1	yes	accepted									
 00903760	Converse	CScriptGameResourceObjectScriptedThing	__thiscall	void	3	CScriptGameResourceObjectScriptedThing *,CScriptGameResourceObjectScriptedThingBase *,char *	1	yes	accepted									
-009037e0	IsFollowingThing	CScriptGameResourceObjectScriptedThing	__thiscall	bool	1	CScriptGameResourceObjectScriptedThing *	1	yes	accepted									
+009037e0	IsFollowingThing	CScriptGameResourceObjectScriptedThing	__thiscall	bool	0		1	yes	accepted									
 00903810	CreateNullHandle	CScriptGameResourceObjectScriptedThing	unknown	undefined	0		0	yes	accepted									
 009038d0	GetScriptThing	CScriptGameResourceObjectScriptedThing	__thiscall	CScriptThing	1	CScriptGameResourceObjectScriptedThing *	1	yes	accepted									
 00903920	ClearAllActions	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	CScriptGameResourceObjectScriptedThing *	1	yes	accepted									
 00903970	ClearAllActionsIncludingLoopingAnimations	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	CScriptGameResourceObjectScriptedThing *	1	yes	accepted									
-009039d0	CScriptGameResourceObjectScriptedThing	CScriptGameResourceObjectScriptedThing	__thiscall	undefined	5	CScriptGameResourceObjectScriptedThing *,CGameScriptInterface *,CThing *,long,EScriptAIPriority	0	yes	accepted									
-00903ac0	~CScriptGameResourceObjectScriptedThing	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	CScriptGameResourceObjectScriptedThing *	1	yes	accepted									
-00903bc0	MoveToPosition	CScriptGameResourceObjectScriptedThing	__thiscall	void	6	CScriptGameResourceObjectScriptedThing *,C3DVector const &,float,EScriptEntityMoveType,bool,bool	1	yes	accepted									
-00903ca0	SummonerLightningOrbAttackTarget	CScriptGameResourceObjectScriptedThing	__thiscall	void	2	CScriptGameResourceObjectScriptedThing *,CScriptThing const &	1	yes	accepted									
-00903d60	FireProjectileWeaponAtTarget	CScriptGameResourceObjectScriptedThing	__thiscall	void	2	CScriptGameResourceObjectScriptedThing *,CScriptThing const &	1	yes	accepted									
-00903e20	MoveToThing	CScriptGameResourceObjectScriptedThing	__thiscall	void	8	CScriptGameResourceObjectScriptedThing *,CScriptThing const &,float,EScriptEntityMoveType,bool,bool,bool,bool	1	yes	accepted									
-00903f30	CScriptGameResourceObjectScriptedThing::FollowPreCalculatedRoute	CScriptGameResourceObjectScriptedThing	__thiscall	void	5	CScriptGameResourceObjectScriptedThing *,CScriptThing const &,EScriptEntityMoveType,bool,bool	1	yes	accepted									
+009039d0	CScriptGameResourceObjectScriptedThing	CScriptGameResourceObjectScriptedThing	__thiscall	void	4	CGameScriptInterface &,CThing &,long,EScriptAIPriority	1	yes	accepted									
+00903ac0	~CScriptGameResourceObjectScriptedThing	CScriptGameResourceObjectScriptedThing	__thiscall	void	0		1	yes	accepted									
+00903bc0	MoveToPosition	CScriptGameResourceObjectScriptedThing	__thiscall	void	5	C3DVector const &,float,EScriptEntityMoveType,bool,bool	1	yes	accepted									
+00903ca0	SummonerLightningOrbAttackTarget	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	CScriptThing const &	1	yes	accepted									
+00903d60	FireProjectileWeaponAtTarget	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	CScriptThing const &	1	yes	accepted									
+00903e20	MoveToThing	CScriptGameResourceObjectScriptedThing	__thiscall	void	7	CScriptThing const &,float,EScriptEntityMoveType,bool,bool,bool,bool	1	yes	accepted									
+00903f30	FollowPreCalculatedRoute	CScriptGameResourceObjectScriptedThing	__thiscall	void	4	CScriptThing const &,EScriptEntityMoveType,bool,bool	1	yes	accepted									
 00904030	FollowThing	CScriptGameResourceObjectScriptedThing	__thiscall	void	4	CScriptGameResourceObjectScriptedThing *,CScriptThing const &,float,bool	1	yes	accepted									
-009040f0	IsFollowActionRunning	CScriptGameResourceObjectScriptedThing	__thiscall	bool	2	CScriptGameResourceObjectScriptedThing *,CScriptThing const &	1	yes	accepted									
-009041a0	StopFollowingThing	CScriptGameResourceObjectScriptedThing	__thiscall	void	2	CScriptGameResourceObjectScriptedThing *,CScriptThing const &	1	yes	accepted									
-00904310	ClearCommands	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	CScriptGameResourceObjectScriptedThing *	1	yes	accepted									
-00904380	WaitWhilePerformingTasks	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	CScriptGameResourceObjectScriptedThing *	1	yes	accepted									
-00904430	Wait	CScriptGameResourceObjectScriptedThing	__thiscall	void	2	CScriptGameResourceObjectScriptedThing *,float	1	yes	accepted									
-00904540	WaitForEntityToFinishPerformingTasks	CScriptGameResourceObjectScriptedThing	__thiscall	void	2	CScriptGameResourceObjectScriptedThing *,CScriptGameResourceObjectScriptedThingBase *	1	yes	accepted									
-009046a0	Speak	CScriptGameResourceObjectScriptedThing	__thiscall	void	7	CScriptGameResourceObjectScriptedThing *,CScriptThing const &,ulong,ETextGroupSelectionMethod,bool,bool,bool	1	yes	accepted									
-00904780	Speak	CScriptGameResourceObjectScriptedThing	__thiscall	void	7	CScriptGameResourceObjectScriptedThing *,CScriptThing const &,char const *,ETextGroupSelectionMethod,bool,bool,bool	1	yes	accepted									
-00904860	AskHeroQuestion	CScriptGameResourceObjectScriptedThing	__thiscall	void	8	CScriptGameResourceObjectScriptedThing *,CScriptThing const &,char const *,CCharString const &,CCharString const &,CCharString const &,bool,bool	1	yes	accepted									
-00904940	PerformExpression	CScriptGameResourceObjectScriptedThing	__thiscall	void	3	CScriptGameResourceObjectScriptedThing *,CScriptThing const &,CCharString const &	1	yes	accepted									
-009049f0	PlayAnimation	CScriptGameResourceObjectScriptedThing	__thiscall	void	9	CScriptGameResourceObjectScriptedThing *,CCharString const &,bool,bool,bool,bool,bool,bool,bool	1	yes	accepted									
-00904af0	PlayCombatAnimation	CScriptGameResourceObjectScriptedThing	__thiscall	void	8	CScriptGameResourceObjectScriptedThing *,CCharString const &,bool,bool,bool,bool,bool,bool	1	yes	accepted									
-00904bd0	PlayLoopingAnimation	CScriptGameResourceObjectScriptedThing	__thiscall	void	10	CScriptGameResourceObjectScriptedThing *,CCharString const &,long,bool,bool,bool,bool,bool,bool,bool	1	yes	accepted									
-00904cd0	MoveToAndPickUpGenericBox	CScriptGameResourceObjectScriptedThing	__thiscall	void	4	CScriptGameResourceObjectScriptedThing *,CScriptThing &,EScriptEntityMoveType,bool	1	yes	accepted									
-00904e20	DropGenericBox	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	CScriptGameResourceObjectScriptedThing *	1	yes	accepted									
-00904ee0	IsPerformingScriptTask	CScriptGameResourceObjectScriptedThing	__thiscall	bool	1	CScriptGameResourceObjectScriptedThing *	1	yes	accepted									
-00904f60	UnsheatheWeapons	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	CScriptGameResourceObjectScriptedThing *	1	yes	accepted									
+009040f0	IsFollowActionRunning	CScriptGameResourceObjectScriptedThing	__thiscall	bool	1	CScriptThing const &	1	yes	accepted									
+009041a0	StopFollowingThing	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	CScriptThing const &	1	yes	accepted									
+00904310	ClearCommands	CScriptGameResourceObjectScriptedThing	__thiscall	void	0		1	yes	accepted									
+00904380	WaitWhilePerformingTasks	CScriptGameResourceObjectScriptedThing	__thiscall	void	0		1	yes	accepted									
+00904430	Wait	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	float	1	yes	accepted									
+00904540	WaitForEntityToFinishPerformingTasks	CScriptGameResourceObjectScriptedThing	__thiscall	void	1	CScriptGameResourceObjectScriptedThingBase const &	1	yes	accepted									
+009046a0	Speak	CScriptGameResourceObjectScriptedThing	__thiscall	void	6	CScriptThing const &,unsigned long,ETextGroupSelectionMethod,bool,bool,bool	1	yes	accepted									
+00904780	Speak	CScriptGameResourceObjectScriptedThing	__thiscall	void	6	CScriptThing const &,char const *,ETextGroupSelectionMethod,bool,bool,bool	1	yes	accepted									
+00904860	AskHeroQuestion	CScriptGameResourceObjectScriptedThing	__thiscall	void	7	CScriptThing const &,char const *,CCharString const &,CCharString const &,CCharString const &,bool,bool	1	yes	accepted									
+00904940	PerformExpression	CScriptGameResourceObjectScriptedThing	__thiscall	void	2	CScriptThing const &,CCharString const &	1	yes	accepted									
+009049f0	PlayAnimation	CScriptGameResourceObjectScriptedThing	__thiscall	void	8	CCharString const &,bool,bool,bool,bool,bool,bool,bool	1	yes	accepted									
+00904af0	PlayCombatAnimation	CScriptGameResourceObjectScriptedThing	__thiscall	void	7	CCharString const &,bool,bool,bool,bool,bool,bool	1	yes	accepted									
+00904bd0	PlayLoopingAnimation	CScriptGameResourceObjectScriptedThing	__thiscall	void	9	CCharString const &,long,bool,bool,bool,bool,bool,bool,bool	1	yes	accepted									
+00904cd0	MoveToAndPickUpGenericBox	CScriptGameResourceObjectScriptedThing	__thiscall	void	3	CScriptThing &,EScriptEntityMoveType,bool	1	yes	accepted									
+00904e20	DropGenericBox	CScriptGameResourceObjectScriptedThing	__thiscall	void	0		1	yes	accepted									
+00904ee0	IsPerformingScriptTask	CScriptGameResourceObjectScriptedThing	__thiscall	bool	0		1	yes	accepted									
+00904f60	UnsheatheWeapons	CScriptGameResourceObjectScriptedThing	__thiscall	void	0		1	yes	accepted									
 00905070	`scalar_deleting_destructor'	NTCScriptedControl::CActionPlayAnimation	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CEngineSubPrimitiveText_scalardeletingdestructor_00905070.cpp
 009050a0	`scalar_deleting_destructor'	NTCScriptedControl::CActionPlayCombatAnimation	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CEngineSubPrimitiveText_scalardeletingdestructor_009050a0.cpp
 009050d0	`scalar_deleting_destructor'	NTCScriptedControl::CActionWait	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CLandscapeBackgroundPatch_vectordeletingdestructor_009050d0.cpp
 009050f0	`scalar_deleting_destructor'	NTCScriptedControl::CActionStopScripting	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CLandscapeBackgroundPatch_vectordeletingdestructor_009050f0.cpp
 00905110	`scalar_deleting_destructor'	NTCScriptedControl::CActionDropGenericBox	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CLandscapeBackgroundPatch_vectordeletingdestructor_00905110.cpp
 00905130	CActionWaitForThingToFinishPerformingTasks	NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks	__thiscall	undefined	1	CGameJoystickManager *	0	yes	accepted									
-00905160	GetActionName	NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_00905160.cpp
+00905160	GetActionName	NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks	__thiscall	CCharString	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_00905160.cpp
 00905180	CActionFollowCreature	CActionFollowCreature	__thiscall	undefined	4	CActionFollowCreature *,CThing *,float,bool	0	yes	accepted									
 009051d0	GetActionName	NTCScriptedControl::CActionFollowCreature	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_009051d0.cpp
-009051f0	CActionMoveTo	NTCScriptedControl::CActionMoveTo	__thiscall	undefined	10	CActionMoveTo *,CThing *,EMovementType,float,bool,bool,bool,bool,bool,bool	0	yes	accepted									
-00905290	CActionMoveTo	NTCScriptedControl::CActionMoveTo	__thiscall	undefined	5	CActionMoveTo *,CThing *,EMovementType,bool,bool	0	yes	accepted									
-00905320	IsNull	CScriptGameResourceObjectScriptedThing	__thiscall	bool	1	CScriptGameResourceObjectScriptedThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CScriptGameResourceObjectScriptedThing_IsNull_00905320.cpp
+009051f0	CActionMoveTo	NTCScriptedControl::CActionMoveTo	__thiscall	void	9	CThing &,EMovementType,float,bool,bool,bool,bool,bool,bool	1	yes	accepted									
+00905290	CActionMoveTo	NTCScriptedControl::CActionMoveTo	__thiscall	void	4	CThing const &,EMovementType,bool,bool	1	yes	accepted									
+00905320	IsNull	CScriptGameResourceObjectScriptedThing	__thiscall	bool	0		1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CScriptGameResourceObjectScriptedThing_IsNull_00905320.cpp
 00905330	CScriptGameResourceObjectScriptedThingBase	CScriptGameResourceObjectScriptedThingBase	__thiscall	undefined	2	CScriptGameResourceObjectScriptedThingBase *,CScriptGameResourceObjectScriptedThingBase *	0	yes	accepted									
-00905360	CActionPerformExpression	NTCScriptedControl::CActionPerformExpression	__thiscall	undefined	5	CActionPerformExpression *,CThing *,CCharString *,long,long	0	yes	accepted									
+00905360	CActionPerformExpression	NTCScriptedControl::CActionPerformExpression	__thiscall	void	4	CThing *,CCharString const &,long,long	1	yes	accepted									
 00905420	GetActionName	NTCScriptedControl::CActionPerformExpression	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CActionDoCreatureAction_GetActionName_00905420.cpp
-00905440	`scalar_deleting_destructor'	NTCScriptedControl::CActionPerformExpression	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CThingSwitch_vectordeletingdestructor_00905440.cpp
+00905440	`scalar deleting destructor'	NTCScriptedControl::CActionPerformExpression	__thiscall	void *	1	unsigned int	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CThingSwitch_vectordeletingdestructor_00905440.cpp
 00905470	`scalar_deleting_destructor'	NTCScriptedControl::CActionWaitForThingToFinishPerformingTasks	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CEngineSubPrimitiveText_scalardeletingdestructor_00905470.cpp
 009054a0	`scalar_deleting_destructor'	NTCScriptedControl::CActionFollowCreature	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CEngineSubPrimitiveText_scalardeletingdestructor_009054a0.cpp
 009054d0	`scalar_deleting_destructor'	CScriptGameResourceObjectScriptedThing	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CLandscapeBackgroundPatch_vectordeletingdestructor_009054d0.cpp
@@ -33489,7 +33489,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0099a2d0	CBaseClass	CBaseClass	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CBase_CBase_0099a2d0.cpp
 0099a2e0	~CBaseClass	CBaseClass	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CBase_RestoreVTable_0099a2e0.cpp
 0099a2f0	CBaseClassNonCopyable	CBaseClassNonCopyable	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CBase_CBase_0099a2f0.cpp
-0099a300	~CBaseClassNonCopyable	CBaseClassNonCopyable	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CBase_RestoreVTable_0099a300.cpp
+0099a300	~CBaseClassNonCopyable	CBaseClassNonCopyable	__thiscall	void	0		1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CBase_RestoreVTable_0099a300.cpp
 0099a310	CInitBaseClass	CInitBaseClass	__thiscall	undefined	1	CInitBaseClass *	0	yes	accepted									
 0099a330	IsValid	CInitBaseClass	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_0099a330.cpp
 0099a340	Validate	CInitBaseClass	__thiscall	void	1	CInitBaseClass *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\99\CInitBaseClass_Validate_0099a340.cpp
@@ -47120,7 +47120,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c58880	AudioFormat_DecodeWithDeltas_Shifted	_global	unknown	undefined	0		0	yes	accepted									
 00c58ab0	AudioFormat_DecodeMultiChannel_Shifted	_global	unknown	undefined	0		0	yes	accepted									
 00c58ce0	AudioFormat_DecodeMultiChannelWithDeltas	_global	unknown	undefined	0		0	yes	accepted									
-00c590e0	sub_00c590e0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
+00c590e0	GetFrame	CSalMixer	__thiscall	void	3	CSalMixer *, short *, unsigned int	3			discovered	gapscan							
 00c591c0	WriteChannel	CLimitedMixBuffer	unknown	undefined	0		0			discovered	gapscan							
 00c591f0	CMixBuffer	CMixBuffer	unknown	undefined	0		0	yes	accepted									
 00c59240	sub_00c59240	_global	unknown	undefined	0		0			discovered	gapscan							
@@ -51666,7 +51666,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ddc8e0	SuspendableProcess	CActiveEntityScript<NScript::CQ_PrisonRaceScript>	__thiscall	void	1	CActiveEntityScript<NScript::CQ_HangingTreeEvilScript> *	1	yes	accepted									
 00ddc930	`scalar deleting destructor'	CSpawnedFunc<NScript::CQ_PrisonRaceScript>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\dd\CLandscapeBackgroundPatch_vectordeletingdestructor_00ddc930.cpp
 00ddc950	`scalar deleting destructor'	CActiveEntityScript<NScript::CQ_PrisonRaceScript>	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\dd\CThingSwitch_vectordeletingdestructor_00ddc950.cpp
-00ddc980	Main	NScript::CQ_PrisonRaceScript::CPrisonRacer	__thiscall	void	1	CPrisonRacer *	1	yes	accepted									
+00ddc980	Main	NScript::CQ_PrisonRaceScript::CPrisonRacer	__thiscall	void	0		1	yes	accepted									
 00ddcf50	MakeRacerComment	NScript::CQ_PrisonRaceScript	__thiscall	bool	3	CQ_PrisonEscapeRescueMotherScript *,CScriptThing *,CCharString *	1	yes	accepted									
 00ddd030	Main	NScript::CQ_PrisonRaceScript::CPrisonRaceWarden	__thiscall	void	1	CPrisonRaceWarden *	1	yes	accepted									
 00ddd430	Main	NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard	unknown	undefined	0		0	yes	accepted									
@@ -55544,7 +55544,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f3bdd0	FillInTriStrip	CTriangleStripifier2	__thiscall	void	8	CTriangleStripifier2 *,CArray<unsigned_short> *,CArray<CArray<long>_> *,CArray<unsigned_short> *,CArray<bool> *,CArray<unsigned_short> *,bool,bool *	1	yes	accepted									
 00f3c990	CTriangleStripifier2_GenerateStrips_Part1	_global	unknown	undefined	0		0	yes	accepted									
 00f3cf50	CalcSectionPolyMask	CTriangleStripifier2	unknown	undefined	0		0	yes	accepted									
-00f3d200	CheckForReshadedVerts	CTriangleStripifier2	unknown	undefined	0		0	yes	accepted									
+00f3d200	CheckForReshadedVerts	CTriangleStripifier2	__thiscall	void	2	CTriangleStripifier2 *, CArray<unsigned short> &	2	yes	accepted									
 00f3d320	GetMeshIslandSubsection	CTriangleStripifier2	unknown	undefined	0		0	yes	accepted									
 00f3d830	CalcSectionScore	CTriangleStripifier2	__thiscall	float	4	CTriangleStripifier2 *,CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<CArray<long>_> *	1	yes	accepted									
 00f3d980	BuildRings	CTriangleStripifier2	__thiscall	void	8	CTriangleStripifier2 *,long,CArray<unsigned_short> *,CArray<CArray<long>_> *,CArray<CArray<unsigned_short>_> *,CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<class_CArray<unsigned_short>_> *	1	yes	accepted									
@@ -57854,3 +57854,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0122aeb0	Release_0143e920	_global	__fastcall	void	0		1	yes	accepted									
 0122aef0	CreateCRC	CFontBankStateBlock	__thiscall	ulong	1	CFontBankStateBlock *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\01\22\CreateCRC_CreateCRC_0122aef0.cpp
 0132d470	InvalidDecode_HaltStub	_global	unknown	undefined	0		0	yes	review-low									
+009036f0	GFConvertScriptMoveTypeToAIMoveType	_global	__fastcall	EMovementType	1	EScriptEntityMoveType	1											

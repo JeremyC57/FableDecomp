@@ -1,15 +1,22 @@
-// CBaseClassNonCopyable::~CBaseClassNonCopyable() -- the non-copyable root's destructor: with the base destructor inlined only the
-// CBaseClass vtable store remains (its own vtable store 0x0129A7C4 is dead before ~CBaseClass overwrites it)
 // Leaf: ??1CBaseClassNonCopyable@@MAE@XZ
-// Retail: Fable.exe @ 0x0099A300, 7 bytes, thiscall plain `ret`.
-// Naming (naming wave 23): chunk 690 proved the identity (labels_chunk690: Ego_r + FableWin exact; called as the base destructor of the two
-//   CSimpleMemoryPool and of C3DAnimationManager inside ~CEngineResourceManager); the PDB access is protected virtual (MAE), as
-//   engine/CBaseClassNonCopyable.h declares. Was landed as a second CBaseClass::~CBaseClass (that is 0x0099A2E0).
-// Shape: ~CBaseClass (0x0099A2E0) is defined in the same translation unit, as in retail's BaseClass.cpp (the ctor / dtor pairs
-//   0x0099A2D0..0x0099A300 are contiguous), so VC7.1 inlines it and drops the dead derived vtable store.
-// Callees: none.
-#include "engine/CBaseClassNonCopyable.h"
-
+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CACTIONMOVETO_ONACTIVATE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+#include "engine/NTCScriptedControl_CActionDropGenericBox.h"
+#include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
 CBaseClass::~CBaseClass()
 {
 }
@@ -17,3 +24,6 @@ CBaseClass::~CBaseClass()
 CBaseClassNonCopyable::~CBaseClassNonCopyable()
 {
 }
+inline CTCScriptedControl::CActionBase::~CActionBase() { }
+NTCScriptedControl::CActionDropGenericBox::~CActionDropGenericBox() { }
+NTCScriptedControl::CActionTurnToFacePosition::~CActionTurnToFacePosition() { }

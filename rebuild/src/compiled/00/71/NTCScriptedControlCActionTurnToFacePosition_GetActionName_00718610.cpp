@@ -1,17 +1,23 @@
-// NTCScriptedControl::CActionTurnToFacePosition::GetActionName() -- the scripted action's name for logging: "CActionTurnToFacePosition"
-// Leaf: ?GetActionName@CActionTurnToFacePosition@NTCScriptedControl@@
-// Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/71/CActionDoCreatureAction_GetActionName_00718610.cpp: vtable slot 4 of NTCScriptedControl::CActionTurnToFacePosition (the slot CActionDoCreatureAction::GetActionName occupies, Ego_r.pdb); the returned literal is the class name "CActionTurnToFacePosition"
-class CCharString { public:
-    int d;
-    CCharString(const char* s, long n);
-};
+// Leaf: ?GetActionName@CActionTurnToFacePosition@NTCScriptedControl@@UBE?AVCCharString@@XZ
+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CACTIONMOVETO_ONACTIVATE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+#include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
 
-namespace NTCScriptedControl {
-struct CActionTurnToFacePosition {
-    CCharString GetActionName();
-};
-}
-
-CCharString NTCScriptedControl::CActionTurnToFacePosition::GetActionName() {
+CCharString NTCScriptedControl::CActionTurnToFacePosition::GetActionName() const
+{
     return CCharString("CActionTurnToFacePosition", -1);
 }

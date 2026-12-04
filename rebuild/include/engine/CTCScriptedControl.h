@@ -32,7 +32,13 @@ private:
 #else
     unsigned char PActionList[4]; // std::list<CCountedPointer<CActionBase> >.
 #endif
-    bool Locked;unsigned char _pad_0x19[3];unsigned char ScriptAIPriority[4]; // EScriptAIPriority follows aligned at+1c.
+    bool Locked;unsigned char _pad_0x19[3]; 
+#ifdef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+    EScriptAIPriority ScriptAIPriority;
+#else
+    unsigned char ScriptAIPriority[4];
+#endif
+ // EScriptAIPriority follows aligned at+1c.
     unsigned char AttitudeTags[4]; // std::list<std::pair<long,EConversationAttitude> >.
 public:
 #ifdef FABLE_RETAIL_CTC_SCRIPTED_CONTROL_DIE_PASS30
@@ -60,6 +66,13 @@ public:
 #ifdef FABLE_RETAIL_CTCSCRIPTEDCONTROL_ADD_ACTION
     // Retail opt-in (Codex pass18): both PDBs; native007137d0 takes this nested base.
     void AddAction(CActionBase* action);
+#ifdef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+    void SetLocked(class CScriptGameResourceObjectScriptedThing&, EScriptAIPriority);
+    void ClearLocked();
+    EScriptAIPriority GetScriptAIPriority() const { return ScriptAIPriority; }
+    bool IsActionRunning(const CCharString&) const;
+    bool TerminateActionByName(const CCharString&);
+#endif
 #endif
 #ifdef FABLE_RETAIL_CTCSCRIPTEDCONTROL_CREATURE
     CThingCreatureBase& GetParentCreature();
@@ -73,7 +86,11 @@ FABLE_STATIC_ASSERT_AT(57, sizeof(CTCScriptedControl)==0x24);
 #include "engine/CBaseClassNonCopyable.h"
 class CCharString;
 class CThingCreatureBase;
-class CTCScriptedControl::CActionBase : public CBaseClassNonCopyable {
+class
+#if defined(FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS) && defined(_MSC_VER)
+    __declspec(novtable)
+#endif
+CTCScriptedControl::CActionBase : public CBaseClassNonCopyable {
 public:
 #ifdef FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
     // NF79 opt-in (row 0x00713140 NTCScriptedControl::CActionDoCreatureAction ctor): the constructor expanded in a derived constructor's

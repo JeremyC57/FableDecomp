@@ -1,22 +1,23 @@
-// NTCScriptedControl::CActionWait::GetActionName() -- the scripted action's name for logging: "CActionWait"
-// Leaf: ?GetActionName@CActionWait@NTCScriptedControl@@
-// Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/90/CActionDoCreatureAction_GetActionName_00903640.cpp: vtable slot 4 of NTCScriptedControl::CActionWait (the slot CActionDoCreatureAction::GetActionName occupies, Ego_r.pdb); the returned literal is the class name "CActionWait"
-// (was: NTCScriptedControl::CActionWait::GetActionName  @ 0x00903640)
-// Returns a CCharString by value: constructs it from a fixed literal + (-1).
-// __fastcall struct-return: the hidden return buffer is a stack arg cleaned by ret 4.
+// Leaf: ?GetActionName@CActionWait@NTCScriptedControl@@UBE?AVCCharString@@XZ
+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CACTIONMOVETO_ONACTIVATE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+#include "engine/NTCScriptedControl_CActionWait.h"
 
-class CCharString { public:
-    char* m_data;
-    CCharString(const char* s, long n);
-};
-
-namespace NTCScriptedControl {
-struct CActionWait {
-    CCharString GetActionName();
-};
-}
-
-CCharString NTCScriptedControl::CActionWait::GetActionName()
+CCharString NTCScriptedControl::CActionWait::GetActionName() const
 {
     return CCharString("CActionWait", -1);
 }

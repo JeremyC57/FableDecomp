@@ -19,13 +19,19 @@ enum EEventType;                                                         // MS f
 #ifndef FABLE_ENGINE_NENTITYEVENTS_CEVENTBASE_DEFINED
 #define FABLE_ENGINE_NENTITYEVENTS_CEVENTBASE_DEFINED
 // NEntityEvents::CEventBase (Ego_r.pdb: vptr +0, WorldFrame +4); slots 0..4 as the landed GetEvent rows (0x007AFB90) declare them.
+#if defined(_MSC_VER) && defined(FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE)
+#pragma optimize("s",on)
+#endif
 class CEventBase {
 public:
-#ifdef FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29
+#if defined(FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29) || defined(FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS)
     CEventBase() : WorldFrame(0) {}
     virtual ~CEventBase() {}
     virtual EEventType GetType() const = 0;
 #else
+#ifdef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+    CEventBase() : WorldFrame(0) { }
+#endif
     virtual ~CEventBase();                                               // slot 0
     virtual EEventType GetType() const;                                  // slot 1
 #endif
@@ -37,9 +43,16 @@ protected:
 #endif
     long WorldFrame;                                                     // +0x04
 };
+#if defined(_MSC_VER) && defined(FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE)
+#pragma optimize("",on)
+#endif
 #endif
 class CEventExpressionPerformedTo : public CEventBase {
 public:
+#ifdef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+    CEventExpressionPerformedTo(CThingCreatureBase*, long, const CDefPointer<const CExpressionDef>&, long, long);
+    virtual EEventType GetType() const;
+#endif
 #ifdef FABLE_RETAIL_GUARD_FRAMEUPDATE_PASS29
     static EEventType FABLE_FASTCALL StatGetType() { return EVENT_EXPRESSION_PERFORMED_TO; }
 #else

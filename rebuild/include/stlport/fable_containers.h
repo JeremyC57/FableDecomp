@@ -2345,7 +2345,14 @@ template<size_t _Nw> struct _Base_bitset {
     _WordT& _M_getword(size_t n) { return _M_w[_S_whichword(n)]; }
 #endif
 };
+#if defined(_MSC_VER) && defined(FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE)
+#pragma optimize("s",on)
+#endif
 inline void __cdecl __stl_throw_out_of_range(const char* message) { puts(message); abort(); }
+#if defined(_MSC_VER) && defined(FABLE_RETAIL_SCRIPTEDTHING_STOP_INLINE_SIZE)
+#pragma optimize("",on)
+#endif
+
 template<size_t _Nb> class bitset : public _Base_bitset<(_Nb+8*sizeof(unsigned long)-1)/(8*sizeof(unsigned long))> {
 public:
     bool _Unchecked_test(size_t n) const { return (this->_M_getword(n)&this->_S_maskbit(n))!=0; }

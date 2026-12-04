@@ -1,71 +1,31 @@
-// NTCScriptedControl::CActionPerformExpression::CActionPerformExpression(CThing* target, const CCharString& expression,
-// long extraData1, long extraData2) -- constructor: the common action members zeroed, own vtable, an empty target
-// CScriptThing, not performed, the expression and the two extra data words; a live target is adopted.
-// Leaf: ??0CActionPerformExpression
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00905360, length 182 bytes (+ int3 padding), `ret 10h`.
-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 (action root, vtable 0x0129A7C4), CBaseClass::CBaseClass @ 0x0099A2D0 (the CScriptThing root), CCharString copy ctor
-// @ 0x0099EC30, CThing::GetScriptThing @ 0x004C7E50 (CScriptThing by hidden pointer), CScriptThing::operator=
-// @ 0x008AB980, the temporary's inline destructor (vtable 0x01238C8C, counted pimpl release: destroy + operator delete
-// @ 0x00BFE9BC, CBaseClass::~CBaseClass @ 0x0099A2E0). Vtable 0x0128D8EC = NTCScriptedControl::CActionPerformExpression.
-// Ego_r.pdb CActionPerformExpression (0x28): PTargetThing +0x0c, Performed +0x18, Expression +0x1c, ExtraData1 +0x20,
-// ExtraData2 +0x24.
-// Shape: the landed CActionFireProjectileWeapon (0x00716790) / CM_HiddenBooty::Init (0x00E93080) models: novtable
-// CAction intermediate with ebx-zero stores, inline CScriptThing default ctor and destructor; the dead-bit test on the
-// raw target pointer is inline.
-// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
-//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
-#include "fable_compiler.h"
-void __cdecl operator delete(void* p);             // 0x00BFE9BC
-
-#define FABLE_RETAIL_CTHING
+// Leaf: ??0CActionPerformExpression@NTCScriptedControl@@QAE@PAVCThing@@ABVCCharString@@JJ@Z
+// The expression constructor requires the original base vptr.
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_STATEACCESS
-#include "engine/CThing.h"
-
-struct CBaseClassNonCopyable {                      // the action root
-    virtual void v00();
-    protected: CBaseClassNonCopyable(); public:                        // 0x0099A2F0
-};
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-#include "engine/CCountedPointer.h"
-struct CScriptThingImp;
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CACTIONMOVETO_ONACTIVATE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
 #include "engine/CScriptThing.h"
-// Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
-inline CScriptThing::CScriptThing() { }
-FABLE_FORCEINLINE CScriptThing::~CScriptThing() { }
-inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+#include "engine/NTCScriptedControl_CActionPerformExpression.h"
+inline CScriptThing::CScriptThing() : CBaseClass() { }
+inline CScriptThing::~CScriptThing() { }
 
-struct __declspec(novtable) CAction : CBaseClassNonCopyable {       // NTCScriptedControl::CActionBase: abstract, its own vtable store is dead
-    void*   PTCScript;                              // +0x04 CTCScriptedControl*
-    bool    Activated;                              // +0x08
-    bool    Terminated;                             // +0x09
-    CAction() : CBaseClassNonCopyable(), PTCScript(0), Activated(false), Terminated(false) { }
-};
 
-struct CActionPerformExpression : CAction {         // vtable 0x0128D8EC
-    CScriptThing PTargetThing;                      // +0x0c
-    bool         Performed;                         // +0x18
-    CCharString  Expression;                        // +0x1c
-    long         ExtraData1;                        // +0x20
-    long         ExtraData2;                        // +0x24
-    virtual void v00();
-    CActionPerformExpression(CThing* target, const CCharString& expression, long extraData1, long extraData2);
-};
-
-CActionPerformExpression::CActionPerformExpression(CThing* target, const CCharString& expression, long extraData1,
-                                                   long extraData2)
-    : CAction()
-    , PTargetThing()
-    , Performed(false)
-    , Expression(expression)
-    , ExtraData1(extraData1)
-    , ExtraData2(extraData2)
+#define FABLE_RETAIL_IS_THING_ALIVE
+#include "engine/ThingAlive.h"
+NTCScriptedControl::CActionPerformExpression::CActionPerformExpression(CThing* target,
+    const CCharString& expression, long extraData1, long extraData2)
+    : PTargetThing(), Performed(false), Expression(expression), ExtraData1(extraData1), ExtraData2(extraData2)
 {
-    if (target != 0 && !target->IsDead())
+    if (IS_THING_ALIVE(target))
         PTargetThing = target->GetScriptThing();
 }

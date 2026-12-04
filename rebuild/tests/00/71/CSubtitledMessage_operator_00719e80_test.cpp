@@ -1,51 +1,323 @@
-// Behaviour test for 0x00719E80: the reconstructed logic over a host model.
-#include <cstdio>
-#include <cstring>
-static int g_fail = 0;
-#define CHECK(c) do { if (!(c)) { g_fail = 1; std::printf("check failed line %d\n", __LINE__); } } while (0)
-// Host model of CSubtitledMessage: scalars, two strings and three tag maps (vector + Dirty flag).
-struct Str { char s[32]; Str() { s[0] = 0; } Str(const char* t) { std::strcpy(s, t); } bool eq(const char* t) const { return std::strcmp(s, t) == 0; } };
-struct TagVec { int n; int v[4]; TagVec() : n(0) {} };
-struct TagMap { TagVec Vector; bool Dirty; TagMap() : Dirty(false) {} };
-struct Bank { int id; };
-static Bank g_banks[3] = { {0}, {1}, {2} };
-static Bank* GetBank(int id) { return &g_banks[id]; }
-struct Msg {
-    Bank* PSpeechBank; int SpeechIndex; bool Speech3D; Str Text; Str Narrator; TagMap AttitudeTags, AnimationTags, CameraTags;
-    Msg() : PSpeechBank(0), SpeechIndex(0), Speech3D(true), Narrator("UNKNOWN") {}
-    Msg& operator=(const Msg& o)
-    {
-        PSpeechBank = o.PSpeechBank; SpeechIndex = o.SpeechIndex; Speech3D = o.Speech3D; Text = o.Text; Narrator = o.Narrator;
-        AttitudeTags = o.AttitudeTags; AnimationTags = o.AnimationTags; CameraTags = o.CameraTags;
-        return *this;
-    }
-};
-static Msg Make()
-{
-    Msg m; m.PSpeechBank = &g_banks[2]; m.SpeechIndex = 9; m.Speech3D = false; m.Text = Str("t"); m.Narrator = Str("Guild");
-    m.AttitudeTags.Vector.n = 1; m.AttitudeTags.Vector.v[0] = 5; m.AttitudeTags.Dirty = true;
-    m.CameraTags.Vector.n = 2; m.CameraTags.Dirty = false; m.AnimationTags.Dirty = true;
-    return m;
-}
-static void Same(const Msg& a, const Msg& b)
-{
-    CHECK(a.PSpeechBank == b.PSpeechBank && a.SpeechIndex == b.SpeechIndex && a.Speech3D == b.Speech3D && a.Text.eq(b.Text.s) && a.Narrator.eq(b.Narrator.s));
-    CHECK(a.AttitudeTags.Vector.n == b.AttitudeTags.Vector.n && a.AttitudeTags.Vector.v[0] == b.AttitudeTags.Vector.v[0] && a.AttitudeTags.Dirty == b.AttitudeTags.Dirty);
-    CHECK(a.AnimationTags.Dirty == b.AnimationTags.Dirty && a.CameraTags.Vector.n == b.CameraTags.Vector.n && a.CameraTags.Dirty == b.CameraTags.Dirty);
-}
-static void Run()
-{
-    Msg a = Make();
-    Msg b;
-    Msg& r = (b = a);
-    CHECK(&r == &b);
-    Same(a, b);
-}
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
+// Widths and field offsets are checked against the shared engine declarations.
+template<class T> static T ReadField(const void* p,unsigned offset) { T x; memcpy(&x,static_cast<const unsigned char*>(p)+offset,sizeof(T));return x; }
 
-int main()
-{
-    Run();
-    if (g_fail) { std::printf("00719e80_TEST FAIL\n"); return 1; }
-    std::printf("00719e80_TEST PASS\n");
-    return 0;
-}
+#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_CLOSE
+#define FABLE_RETAIL_CSUBTITLERENDERER
+#define FABLE_RETAIL_CSUBTITLERENDERER_INCUTSCENE
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_CTOR_DTOR
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISACTIONLISTEMPTY
+#define FABLE_RETAIL_CTHING_PEEKTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CACTIONSUMMONERLIGHTNINGATTACKTARGET_PTARGET
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING_VIRTUALS
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISLOCKED
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_CLEANUPALLACTIONS
+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ADD_ACTION
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHEWEAPONS
+#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLED_MESSAGE_PASS29
+#define FABLE_RETAIL_SUBTITLE_GETMESSAGES_PASS30
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_ADDEVENT
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CScriptGameResourceObjectScriptedThing.h"
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+#include "engine/ThingAlive.h"
+#include "engine/NTCScriptedControl_CActionTurnToFacePosition.h"
+#include "engine/NTCScriptedControl_CActionPickUpGenericBox.h"
+#include "engine/NTCScriptedControl_CActionStopScripting.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "stlport/fable_containers.h"
+#include "engine/EAIStateGroupType.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CASuspendableProcess.h"
+#include "engine/NTCScriptedControl_CActionPerformExpression.h"
+#include "engine/NTCScriptedControl_CActionWaitForThingToFinishPerformingTasks.h"
+#include "engine/NTCScriptedControl_CActionFireProjectileWeapon.h"
+#include "engine/NTCScriptedControl_CActionWait.h"
+#include "engine/NTCScriptedControl_CActionPlayAnimation.h"
+#include "engine/NTCScriptedControl_CActionPlayCombatAnimation.h"
+#include "engine/NTCScriptedControl_CActionDropGenericBox.h"
+#include "engine/NTCScriptedControl_CActionSummonerLightningAttackTarget.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/EUnsheatheWeaponType.h"
+#include "engine/CCreatureAction_UnsheatheWeapons.h"
+#include "engine/NTCScriptedControl_CActionDoCreatureAction.h"
+#include "engine/NTCScriptedControl_CActionTalkToThing.h"
+#include "engine/CExpressionDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CTCEntityEvents.h"
+#include "engine/NEntityEvents_CEventExpressionPerformedTo.h"
+#include "engine/CPlayerGui.h"
+#undef private
+#undef protected
+extern "C" CSubtitledMessage* __fastcall CallSelected(CSubtitledMessage*,void*,const CSubtitledMessage&);
+#pragma comment(linker, "/alternatename:@CallSelected@12=??4CSubtitledMessage@@QAEAAV0@ABV0@@Z")
+
+
+extern "C" void* __fastcall StringWord(void* dest,void*,const void* src){memcpy(dest,src,4);return dest;}
+extern "C" void __fastcall EndString(void*,void*){}
+#pragma comment(linker,"/alternatename:??4CWideString@@QAEABV0@ABV0@@Z=@StringWord@12")
+#pragma comment(linker,"/alternatename:??4CCharString@@QAEABV0@ABV0@@Z=@StringWord@12")
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@ABV0@@Z=@StringWord@12")
+#pragma comment(linker,"/alternatename:??1CCharString@@QAE@XZ=@EndString@8")
+extern "C" void* __fastcall MessageCopy(CSubtitledMessage* out,void*,const CSubtitledMessage& in){memcpy(out,&in,sizeof in);return out;}
+extern "C" void __fastcall MessageEnd(CSubtitledMessage*,void*){}
+#pragma comment(linker,"/alternatename:??0CSubtitledMessage@@QAE@ABV0@@Z=@MessageCopy@12")
+#pragma comment(linker,"/alternatename:??1CSubtitledMessage@@QAE@XZ=@MessageEnd@8")
+
+static const int widths[3]={sizeof(std::pair<float,EConversationAttitude>),sizeof(std::pair<float,CCharString>),sizeof(std::pair<float,CSubtitledMessage::CCameraTag>)};
+static void store(void* dst,unsigned at,void* p){memcpy((char*)dst+at,&p,4);}
+static void init(unsigned char* object,int state,int mode){memset(object,0,sizeof(CSubtitledMessage));for(int j=0;j<20;++j)if(j<9 || j>=12)object[j]=(unsigned char)(mode*47+state+j);
+ for(int map=0;map<3;++map){int len=(mode?state+map:state/4+map)%4;int capacity=len+(mode?0:state%3);int width=widths[map];unsigned char* begin=(unsigned char*)malloc((1+capacity)*width);for(int i=0;i<len;++i)for(int k=0;k<width;++k)begin[i*width+k]=(unsigned char)(i+state+33*mode+map+k);unsigned char* vec=object+0x14+16*map;store(vec,0,begin);store(vec,4,begin+len*width);store(vec,8,begin+capacity*width);vec[13]=(state+map+mode)%2;}}
+static void clean(unsigned char* object){for(int i=0;i<3;++i)free(ReadField<void*>(object,0x14+16*i));}
+int main(){for(int i=0;i<24;++i)for(int self=0;self<2;++self){union{double align;unsigned char b[sizeof(CSubtitledMessage)];} left,right;init(left.b,i,0);init(right.b,i,1);unsigned char* source=self?left.b:right.b;unsigned char prior[20];memcpy(prior,source,20);if(CallSelected((CSubtitledMessage*)left.b,0,*(CSubtitledMessage*)source)!=(void*)left.b)return 1;
+ if(memcmp(left.b,prior,9) || memcmp(left.b+12,prior+12,8))return 2;
+ for(int m=0;m<3;++m){unsigned off=0x14+m*16;unsigned char* from=ReadField<unsigned char*>(source,off);unsigned char* a=ReadField<unsigned char*>(left.b,off);int n=ReadField<unsigned char*>(source,off+4)-from;if(ReadField<unsigned char*>(left.b,off+4)-a!=n || memcmp(from,a,n) || left.b[off+13]!=source[off+13])return 3;}clean(left.b);clean(right.b);
+ }puts("00719e80_TEST PASS");return 0;}
+
+// Uncalled sibling service and virtual-table boundaries in this production object.
+extern "C" void __cdecl UnusedActionBoundary0(){ printf("Unexpected ??0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:??0CActionTalkBase@NTCScriptedControl@@IAE@AAVCThing@@_N11@Z=_UnusedActionBoundary0")
+extern "C" void __cdecl UnusedActionBoundary1(){ printf("Unexpected ??0CCharString@@QAE@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:??0CCharString@@QAE@XZ=_UnusedActionBoundary1")
+extern "C" void __cdecl UnusedActionBoundary2(){ printf("Unexpected ??0CSubtitledMessage@@QAE@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:??0CSubtitledMessage@@QAE@XZ=_UnusedActionBoundary2")
+extern "C" void __cdecl UnusedActionBoundary3(){ printf("Unexpected ??1CActionBase@CTCScriptedControl@@UAE@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:??1CActionBase@CTCScriptedControl@@UAE@XZ=_UnusedActionBoundary3")
+extern "C" void __cdecl UnusedActionBoundary4(){ printf("Unexpected ??1CBaseClass@@UAE@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:??1CBaseClass@@UAE@XZ=_UnusedActionBoundary4")
+extern "C" void __cdecl UnusedActionBoundary5(){ printf("Unexpected ??_GCActionTalkToThing@NTCScriptedControl@@UAEPAXI@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:??_GCActionTalkToThing@NTCScriptedControl@@UAEPAXI@Z=_UnusedActionBoundary5")
+extern "C" void __cdecl UnusedActionBoundary6(){ printf("Unexpected ??_GCScriptThing@@UAEPAXI@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:??_GCScriptThing@@UAEPAXI@Z=_UnusedActionBoundary6")
+extern "C" void __cdecl UnusedActionBoundary7(){ printf("Unexpected ?DecrementScriptCounter@CScriptThing@@UAEXXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?DecrementScriptCounter@CScriptThing@@UAEXXZ=_UnusedActionBoundary7")
+extern "C" void __cdecl UnusedActionBoundary8(){ printf("Unexpected ?DisplayText@CActionTalkToThing@NTCScriptedControl@@MAEXXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?DisplayText@CActionTalkToThing@NTCScriptedControl@@MAEXXZ=_UnusedActionBoundary8")
+extern "C" void __cdecl UnusedActionBoundary9(){ printf("Unexpected ?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetActionName@CActionTalkToThing@NTCScriptedControl@@UBE?AVCCharString@@XZ=_UnusedActionBoundary9")
+extern "C" void __cdecl UnusedActionBoundary10(){ printf("Unexpected ?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetActivationTriggerStatus@CScriptThing@@UBE_NXZ=_UnusedActionBoundary10")
+extern "C" void __cdecl UnusedActionBoundary11(){ printf("Unexpected ?GetAngleXY@CScriptThing@@UBEMXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetAngleXY@CScriptThing@@UBEMXZ=_UnusedActionBoundary11")
+extern "C" void __cdecl UnusedActionBoundary12(){ printf("Unexpected ?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetCurrentMapName@CScriptThing@@UBE?AVCCharString@@XZ=_UnusedActionBoundary12")
+extern "C" void __cdecl UnusedActionBoundary13(){ printf("Unexpected ?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetCurrentScriptPriority@CScriptThing@@UBE?AW4EScriptAIPriority@@XZ=_UnusedActionBoundary13")
+extern "C" void __cdecl UnusedActionBoundary14(){ printf("Unexpected ?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetCurrentStateGroupType@CScriptThing@@UBE?AW4EAIStateGroupType@@XZ=_UnusedActionBoundary14")
+extern "C" void __cdecl UnusedActionBoundary15(){ printf("Unexpected ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ=_UnusedActionBoundary15")
+extern "C" void __cdecl UnusedActionBoundary16(){ printf("Unexpected ?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetDefName@CScriptThing@@UBE?AVCCharString@@XZ=_UnusedActionBoundary16")
+extern "C" void __cdecl UnusedActionBoundary17(){ printf("Unexpected ?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetFocalPos@CScriptThing@@UBE?AVC3DVector@@XZ=_UnusedActionBoundary17")
+extern "C" void __cdecl UnusedActionBoundary18(){ printf("Unexpected ?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetHomeMapName@CScriptThing@@UBE?AVCCharString@@XZ=_UnusedActionBoundary18")
+extern "C" void __cdecl UnusedActionBoundary19(){ printf("Unexpected ?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetHomePos@CScriptThing@@UBE?AVC3DVector@@XZ=_UnusedActionBoundary19")
+extern "C" void __cdecl UnusedActionBoundary20(){ printf("Unexpected ?GetMessageFromTextIndex@CSubtitledMessage@@SI?AV1@KPBD@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetMessageFromTextIndex@CSubtitledMessage@@SI?AV1@KPBD@Z=_UnusedActionBoundary20")
+extern "C" void __cdecl UnusedActionBoundary21(){ printf("Unexpected ?GetMessagesFromTextName@CSubtitledMessage@@SIXAAV?$CArray@VCSubtitledMessage@@@@PBD1W4ETextGroupSelectionMethod@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetMessagesFromTextName@CSubtitledMessage@@SIXAAV?$CArray@VCSubtitledMessage@@@@PBD1W4ETextGroupSelectionMethod@@@Z=_UnusedActionBoundary21")
+extern "C" void __cdecl UnusedActionBoundary22(){ printf("Unexpected ?GetName@CScriptThing@@UBEABVCCharString@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetName@CScriptThing@@UBEABVCCharString@@XZ=_UnusedActionBoundary22")
+extern "C" void __cdecl UnusedActionBoundary23(){ printf("Unexpected ?GetPThing@CScriptThing@@UBEPAVCThing@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetPThing@CScriptThing@@UBEPAVCThing@@XZ=_UnusedActionBoundary23")
+extern "C" void __cdecl UnusedActionBoundary24(){ printf("Unexpected ?GetPThingUniqueID@CScriptThing@@UBE_KXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetPThingUniqueID@CScriptThing@@UBE_KXZ=_UnusedActionBoundary24")
+extern "C" void __cdecl UnusedActionBoundary25(){ printf("Unexpected ?GetPos@CScriptThing@@UBEABVC3DVector@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetPos@CScriptThing@@UBEABVC3DVector@@XZ=_UnusedActionBoundary25")
+extern "C" void __cdecl UnusedActionBoundary26(){ printf("Unexpected ?GetScriptCounter@CScriptThing@@UAEJXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetScriptCounter@CScriptThing@@UAEJXZ=_UnusedActionBoundary26")
+extern "C" void __cdecl UnusedActionBoundary27(){ printf("Unexpected ?IncrementScriptCounter@CScriptThing@@UAEXXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IncrementScriptCounter@CScriptThing@@UAEXXZ=_UnusedActionBoundary27")
+extern "C" void __cdecl UnusedActionBoundary28(){ printf("Unexpected ?IsAlive@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsAlive@CScriptThing@@UBE_NXZ=_UnusedActionBoundary28")
+extern "C" void __cdecl UnusedActionBoundary29(){ printf("Unexpected ?IsAwareOfHero@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsAwareOfHero@CScriptThing@@UBE_NXZ=_UnusedActionBoundary29")
+extern "C" void __cdecl UnusedActionBoundary30(){ printf("Unexpected ?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsBeingCarriedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_UnusedActionBoundary30")
+extern "C" void __cdecl UnusedActionBoundary31(){ printf("Unexpected ?IsDead@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsDead@CScriptThing@@UBE_NXZ=_UnusedActionBoundary31")
+extern "C" void __cdecl UnusedActionBoundary32(){ printf("Unexpected ?IsEqualTo@CScriptThing@@MBE_NABV1@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsEqualTo@CScriptThing@@MBE_NABV1@@Z=_UnusedActionBoundary32")
+extern "C" void __cdecl UnusedActionBoundary33(){ printf("Unexpected ?IsNull@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsNull@CScriptThing@@UBE_NXZ=_UnusedActionBoundary33")
+extern "C" void __cdecl UnusedActionBoundary34(){ printf("Unexpected ?IsOpenDoor@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsOpenDoor@CScriptThing@@UBE_NXZ=_UnusedActionBoundary34")
+extern "C" void __cdecl UnusedActionBoundary35(){ printf("Unexpected ?IsSneaking@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsSneaking@CScriptThing@@UBE_NXZ=_UnusedActionBoundary35")
+extern "C" void __cdecl UnusedActionBoundary36(){ printf("Unexpected ?IsSummonedCreature@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsSummonedCreature@CScriptThing@@UBE_NXZ=_UnusedActionBoundary36")
+extern "C" void __cdecl UnusedActionBoundary37(){ printf("Unexpected ?IsUnconscious@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsUnconscious@CScriptThing@@UBE_NXZ=_UnusedActionBoundary37")
+extern "C" void __cdecl UnusedActionBoundary38(){ printf("Unexpected ?IsUsable@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?IsUsable@CScriptThing@@UBE_NXZ=_UnusedActionBoundary38")
+extern "C" void __cdecl UnusedActionBoundary39(){ printf("Unexpected ?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgAttackedWithBareHandsWithoutHittingAnything@CScriptThing@@UBE_NXZ=_UnusedActionBoundary39")
+extern "C" void __cdecl UnusedActionBoundary40(){ printf("Unexpected ?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgAttackedWithMeleeWeaponWithoutHittingAnything@CScriptThing@@UBE_NXZ=_UnusedActionBoundary40")
+extern "C" void __cdecl UnusedActionBoundary41(){ printf("Unexpected ?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgExpressionPerformedTo@CScriptThing@@UBE_NAAVCCharString@@@Z=_UnusedActionBoundary41")
+extern "C" void __cdecl UnusedActionBoundary42(){ printf("Unexpected ?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgGetThingsKilled@CScriptThing@@UBE_NAAV?$vector@KV?$allocator@K@std@@@std@@@Z=_UnusedActionBoundary42")
+extern "C" void __cdecl UnusedActionBoundary43(){ printf("Unexpected ?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgHitEnemyWithBareHands@CScriptThing@@UBE_NXZ=_UnusedActionBoundary43")
+extern "C" void __cdecl UnusedActionBoundary44(){ printf("Unexpected ?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgHitEnemyWithMeleeWeapon@CScriptThing@@UBE_NXZ=_UnusedActionBoundary44")
+extern "C" void __cdecl UnusedActionBoundary45(){ printf("Unexpected ?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgHitEnemyWithRangedWeapon@CScriptThing@@UBE_NXZ=_UnusedActionBoundary45")
+extern "C" void __cdecl UnusedActionBoundary46(){ printf("Unexpected ?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgHitFriendWithBareHands@CScriptThing@@UBE_NXZ=_UnusedActionBoundary46")
+extern "C" void __cdecl UnusedActionBoundary47(){ printf("Unexpected ?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgHitFriendWithMeleeWeapon@CScriptThing@@UBE_NXZ=_UnusedActionBoundary47")
+extern "C" void __cdecl UnusedActionBoundary48(){ printf("Unexpected ?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgHitFriendWithRangedWeapon@CScriptThing@@UBE_NXZ=_UnusedActionBoundary48")
+extern "C" void __cdecl UnusedActionBoundary49(){ printf("Unexpected ?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgHowLongWasExpressionPerformed@CScriptThing@@UBEJXZ=_UnusedActionBoundary49")
+extern "C" void __cdecl UnusedActionBoundary50(){ printf("Unexpected ?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsHitBy@CScriptThing@@UBE_NABVCCharString@@@Z=_UnusedActionBoundary50")
+extern "C" void __cdecl UnusedActionBoundary51(){ printf("Unexpected ?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsHitByAnyAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_UnusedActionBoundary51")
+extern "C" void __cdecl UnusedActionBoundary52(){ printf("Unexpected ?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsHitByAnyNonAggressiveSpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_UnusedActionBoundary52")
+extern "C" void __cdecl UnusedActionBoundary53(){ printf("Unexpected ?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsHitByAnySpecialAbilityFrom@CScriptThing@@UBE_NABVCCharString@@@Z=_UnusedActionBoundary53")
+extern "C" void __cdecl UnusedActionBoundary54(){ printf("Unexpected ?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsHitBySpecialAbilityFrom@CScriptThing@@UBE_NW4EHeroAbility@@ABVCCharString@@@Z=_UnusedActionBoundary54")
+extern "C" void __cdecl UnusedActionBoundary55(){ printf("Unexpected ?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsHitByWithDecapitate@CScriptThing@@UBE_NABVCCharString@@@Z=_UnusedActionBoundary55")
+extern "C" void __cdecl UnusedActionBoundary56(){ printf("Unexpected ?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsHitByWithFlourish@CScriptThing@@UBE_NABVCCharString@@@Z=_UnusedActionBoundary56")
+extern "C" void __cdecl UnusedActionBoundary57(){ printf("Unexpected ?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsHitByWithProjectileWeapon@CScriptThing@@UBE_NABVCCharString@@AAM@Z=_UnusedActionBoundary57")
+extern "C" void __cdecl UnusedActionBoundary58(){ printf("Unexpected ?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsHitByWithWeapon@CScriptThing@@UBE_NABVCCharString@@0@Z=_UnusedActionBoundary58")
+extern "C" void __cdecl UnusedActionBoundary59(){ printf("Unexpected ?MsgIsKicked@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsKicked@CScriptThing@@UBE_NXZ=_UnusedActionBoundary59")
+extern "C" void __cdecl UnusedActionBoundary60(){ printf("Unexpected ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z=_UnusedActionBoundary60")
+extern "C" void __cdecl UnusedActionBoundary61(){ printf("Unexpected ?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsKnockedOutBy@CScriptThing@@UBE_NABVCCharString@@@Z=_UnusedActionBoundary61")
+extern "C" void __cdecl UnusedActionBoundary62(){ printf("Unexpected ?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsPresentedWithItem@CScriptThing@@UBE_NAAVCCharString@@@Z=_UnusedActionBoundary62")
+extern "C" void __cdecl UnusedActionBoundary63(){ printf("Unexpected ?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsTalkedToBy@CScriptThing@@UBE_NABVCCharString@@@Z=_UnusedActionBoundary63")
+extern "C" void __cdecl UnusedActionBoundary64(){ printf("Unexpected ?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsTriggeredBy@CScriptThing@@UBE_NABVCCharString@@@Z=_UnusedActionBoundary64")
+extern "C" void __cdecl UnusedActionBoundary65(){ printf("Unexpected ?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgIsUsedBy@CScriptThing@@UBE_NABVCCharString@@@Z=_UnusedActionBoundary65")
+extern "C" void __cdecl UnusedActionBoundary66(){ printf("Unexpected ?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgOnCutSceneAnimEvent@CScriptThing@@UBE_NAAVCCharString@@@Z=_UnusedActionBoundary66")
+extern "C" void __cdecl UnusedActionBoundary67(){ printf("Unexpected ?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgOnMoralityChanged@CScriptThing@@UBE_NAAJ@Z=_UnusedActionBoundary67")
+extern "C" void __cdecl UnusedActionBoundary68(){ printf("Unexpected ?MsgOpenedChest@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgOpenedChest@CScriptThing@@UBE_NXZ=_UnusedActionBoundary68")
+extern "C" void __cdecl UnusedActionBoundary69(){ printf("Unexpected ?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgPerformedAnyAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_UnusedActionBoundary69")
+extern "C" void __cdecl UnusedActionBoundary70(){ printf("Unexpected ?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgPerformedAnyNonAggressiveSpecialAbility@CScriptThing@@UBE_NXZ=_UnusedActionBoundary70")
+extern "C" void __cdecl UnusedActionBoundary71(){ printf("Unexpected ?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgPerformedAnySpecialAbility@CScriptThing@@UBE_NXZ=_UnusedActionBoundary71")
+extern "C" void __cdecl UnusedActionBoundary72(){ printf("Unexpected ?MsgPerformedFlourish@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgPerformedFlourish@CScriptThing@@UBE_NXZ=_UnusedActionBoundary72")
+extern "C" void __cdecl UnusedActionBoundary73(){ printf("Unexpected ?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgPerformedSpecialAbility@CScriptThing@@UBE_NW4EHeroAbility@@@Z=_UnusedActionBoundary73")
+extern "C" void __cdecl UnusedActionBoundary74(){ printf("Unexpected ?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgPerformedSuccessfulFlourish@CScriptThing@@UBE_NXZ=_UnusedActionBoundary74")
+extern "C" void __cdecl UnusedActionBoundary75(){ printf("Unexpected ?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgReceivedInventoryItem@CScriptThing@@UBE_NXZ=_UnusedActionBoundary75")
+extern "C" void __cdecl UnusedActionBoundary76(){ printf("Unexpected ?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgReceivedMoney@CScriptThing@@UBE_NAAJ@Z=_UnusedActionBoundary76")
+extern "C" void __cdecl UnusedActionBoundary77(){ printf("Unexpected ?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgTalkedToAnyone@CScriptThing@@UBE_NXZ=_UnusedActionBoundary77")
+extern "C" void __cdecl UnusedActionBoundary78(){ printf("Unexpected ?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgWhoExpressedToMe@CScriptThing@@UBE?AV1@XZ=_UnusedActionBoundary78")
+extern "C" void __cdecl UnusedActionBoundary79(){ printf("Unexpected ?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgWhoHitMe@CScriptThing@@UBE?AV1@XZ=_UnusedActionBoundary79")
+extern "C" void __cdecl UnusedActionBoundary80(){ printf("Unexpected ?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgWhoKilledMe@CScriptThing@@UBE?AV1@XZ=_UnusedActionBoundary80")
+extern "C" void __cdecl UnusedActionBoundary81(){ printf("Unexpected ?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgWhoKnockedMeOut@CScriptThing@@UBE?AV1@XZ=_UnusedActionBoundary81")
+extern "C" void __cdecl UnusedActionBoundary82(){ printf("Unexpected ?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?MsgWhoTalkedToMe@CScriptThing@@UBE?AV1@XZ=_UnusedActionBoundary82")
+extern "C" void __cdecl UnusedActionBoundary83(){ printf("Unexpected ?OnActivate@CActionTalkToThing@NTCScriptedControl@@UAEXXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?OnActivate@CActionTalkToThing@NTCScriptedControl@@UAEXXZ=_UnusedActionBoundary83")
+extern "C" void __cdecl UnusedActionBoundary84(){ printf("Unexpected ?OnAdd@CActionTalkBase@NTCScriptedControl@@UAEXXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?OnAdd@CActionTalkBase@NTCScriptedControl@@UAEXXZ=_UnusedActionBoundary84")
+extern "C" void __cdecl UnusedActionBoundary85(){ printf("Unexpected ?OnCleanup@CActionTalkBase@NTCScriptedControl@@UAEXXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?OnCleanup@CActionTalkBase@NTCScriptedControl@@UAEXXZ=_UnusedActionBoundary85")
+extern "C" void __cdecl UnusedActionBoundary86(){ printf("Unexpected ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A=_UnusedActionBoundary86")
+extern "C" void __cdecl UnusedActionBoundary87(){ printf("Unexpected ?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?SetActivationTriggerStatus@CScriptThing@@UAEX_N@Z=_UnusedActionBoundary87")
+extern "C" void __cdecl UnusedActionBoundary88(){ printf("Unexpected ?SetAsUsable@CScriptThing@@UAEX_N@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?SetAsUsable@CScriptThing@@UAEX_N@Z=_UnusedActionBoundary88")
+extern "C" void __cdecl UnusedActionBoundary89(){ printf("Unexpected ?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z=_UnusedActionBoundary89")
+extern "C" void __cdecl UnusedActionBoundary90(){ printf("Unexpected ?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?SetFriendsWithEverythingFlag@CScriptThing@@UAEX_N@Z=_UnusedActionBoundary90")
+extern "C" void __cdecl UnusedActionBoundary91(){ printf("Unexpected ?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?SetToKillOnLevelUnload@CScriptThing@@UAEX_N@Z=_UnusedActionBoundary91")
+extern "C" void __cdecl UnusedActionBoundary92(){ printf("Unexpected ?Update@CActionTalkToThing@NTCScriptedControl@@UAEXXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?Update@CActionTalkToThing@NTCScriptedControl@@UAEXXZ=_UnusedActionBoundary92")
+extern "C" void __cdecl UnusedActionBoundary93(){ printf("Unexpected ?UpdateThingAttachment@CScriptThing@@UAEXXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?UpdateThingAttachment@CScriptThing@@UAEXXZ=_UnusedActionBoundary93")
+extern "C" void __cdecl UnusedActionBoundary94(){ printf("Unexpected ?_M_fill_insert@?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@QAEXPAVCSubtitledMessage@@IABV3@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?_M_fill_insert@?$vector@VCSubtitledMessage@@V?$allocator@VCSubtitledMessage@@@std@@@std@@QAEXPAVCSubtitledMessage@@IABV3@@Z=_UnusedActionBoundary94")

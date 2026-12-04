@@ -81,7 +81,7 @@ enum EOpinionAttitudeType;
 enum EOpinionDeedType;
 enum EOpinionPostDeedType;
 enum EOpinionReactionType;
-#ifdef FABLE_RETAIL_PHASE1_ARCHER_PASS26
+#if defined(FABLE_RETAIL_PHASE1_ARCHER_PASS26) || defined(FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE)
 #include "engine/EScriptAIPriority.h"
 #else
 enum EScriptAIPriority;
@@ -137,7 +137,7 @@ enum EOpinionAttitudeType { };
 enum EOpinionDeedType { };
 enum EOpinionPostDeedType { };
 enum EOpinionReactionType { };
-#ifdef FABLE_RETAIL_PHASE1_ARCHER_PASS26
+#if defined(FABLE_RETAIL_PHASE1_ARCHER_PASS26) || defined(FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE)
 #include "engine/EScriptAIPriority.h"
 #else
 enum EScriptAIPriority { };

@@ -11,7 +11,9 @@ namespace NTCScriptedControl {
 class CActionSummonerLightningAttackTarget : public CTCScriptedControl::CActionBase {
 public:
     CActionSummonerLightningAttackTarget(const CThing&);
+#ifndef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
     virtual ~CActionSummonerLightningAttackTarget();
+#endif
     virtual void Update();                                               //  1 0x007175D0
     virtual void OnActivate();                                           //  2 0x007122B0
     virtual void OnAdd();                                                //  3 0x007122A0

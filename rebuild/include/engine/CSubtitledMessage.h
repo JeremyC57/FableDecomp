@@ -27,6 +27,9 @@ public:
 #ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_INIT_PASS30
     static void FABLE_FASTCALL Initialise();  // 004CDB10.
 #endif
+#ifdef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+    const CWideString& GetText() const { return Text; }
+#endif
     class CCameraTag {
     public:
         NConversationTypes::EConversationProtagonist    CameraPositionPerson;   // +0x00

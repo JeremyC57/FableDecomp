@@ -33,7 +33,11 @@ public:
     virtual void Init();                                                 // 0x00DDAD60
     virtual void OnPersist(CPersistContext&);                            // 0x00DDAD90
     void PlaceHeroBackInCells();                                         // 0x00DDB450
-    void MakeRacerComment();                                             // 0x00DDCF50
+#ifdef FABLE_RETAIL_PRISONRACER_MAIN
+    bool MakeRacerComment(const CScriptThing&, const CCharString&);
+#else
+    void MakeRacerComment();
+#endif                                             // 0x00DDCF50
     bool HeroWonRace;                                                    // +0x48
     bool RaceStarted;                                                    // +0x49
     bool RaceEnded;                                                      // +0x4a

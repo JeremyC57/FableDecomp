@@ -1,201 +1,98 @@
-// Behaviour test for 007e7760: src/007e7760.cpp copied verbatim; physics, scripted control, script interface and the
-// move action stubbed so the unchanged-position early-out, the instant move (physics SetPosition to the marker) and the
-// scripted move (StartScriptingEntity when a runner exists, a move-to action, Moving set) are checked.
-#include "fable_compiler.h"
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
-// ---- source (verbatim) ----
-// CTCFireheartMinigame::SetHeroPos(long x, long y, bool instantly) -- move the hero to grid marker [x][y]: teleport through the physics component, or (after putting the hero under scripted control) queue a CActionMoveTo to the marker
-// Retry 10b (accessor sweep, FIXES B-4/B-5): the parent thing is read through an inline accessor; the plain member read gives the parked register difference.
-// Leaf: SetHeroPos
-//
-// Retail 0x007E7760, 288 bytes incl. padding (`ret 0Ch`). Ego_r.pdb `?SetHeroPos@CTCFireheartMinigame@@...`.
-// Callees: CThing::GetPosition @ 0x004C73D0 (twice), the physics component's SetPosition(const C3DVector&) (slot 30, +0x78),
-// CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound @ 0x0040F020 (inlined GetInterface for CTCScriptedControl, type 0x1F =
-// bit 31 of the bitset word +0x20, `test ecx,ecx ; jns`; unchecked: the miss path uses the never-written slot),
-// CTCBase::GetWorld @ 0x00686A70, CThing::GetScriptThing @ 0x004C7E50 (by value), CGameScriptInterface::StartScriptingEntity
-// (slot 8, +0x20), ~CScriptThing @ 0x004AA840, operator new @ 0x00BFEA1A, CActionMoveTo::CActionMoveTo(const C3DVector&,
-// EMovementType, float, bool, bool) @ 0x007E71D0, CTCScriptedControl::AddAction(CActionBase*) @ 0x007137D0.
-// Global: the script runner @ 0x013D2838 (only tested for null).
-// Layout = Ego_r.pdb CTCFireheartMinigame: Markers[4][4] +0x0C, XPos +0x68, YPos +0x6C, Moving +0x70, ScriptData +0x78
-// (CScriptGameResourceObjectScriptedThingBase); CWorld PGameScriptInterface +0x38 (scoped_ptr); retail CThing PhysicsTC +0x60.
-// Shape: the physics component is a named local whose vtable VC parks in the dead `instantly` slot across GetPosition; the
-// interface key and the out pointer also live in that slot; the CGameScriptInterface pointer is a named local (fetched with
-// its vtable before the pushes), the CScriptThing an unnamed temporary; `new` keeps its null test.
-class CThing;
-class CTCBase;
-class C3DVector;
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <new>
+// Widths and field offsets are checked against the shared engine declarations.
+template<class T> static T ReadField(const void* p,unsigned offset) { T x; memcpy(&x,static_cast<const unsigned char*>(p)+offset,sizeof(T));return x; }
 
-struct CInterfaceMap {                          // CVectorMap<ETCInterfaceType, CTCBase*> at CThing+0x44: {first, last}
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type);       // 0x0040F020
-};
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_GAMESCRIPTINTERFACE
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_SUSPENDABLE_PROCESS
+#define FABLE_RETAIL_CASUSPENDABLEPROCESS_ACTIVE_PASS27
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING_VIRTUALS
+#define FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ISLOCKED
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_CLEANUPALLACTIONS
+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHING
+#define FABLE_RETAIL_SCRIPTEDTHING_FOLLOW_ROUTE
+#define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ADD_ACTION
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CScriptGameResourceObjectScriptedThing.h"
+#include "engine/NTCScriptedControl_CActionMoveTo.h"
+#include "engine/ThingAlive.h"
+#include "engine/CGameScriptInterface.h"
+#include "engine/CWorld.h"
+#include "engine/CASuspendableProcess.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CTCFireheartMinigame.h"
+#undef private
+#undef protected
+extern "C" void __fastcall CallSelected(CTCFireheartMinigame*,void*,long,long,bool);
+#pragma comment(linker, "/alternatename:@CallSelected@20=?SetHeroPos@CTCFireheartMinigame@@QAEXJJ_N@Z")
 
-class CTCScriptedControl;
-class CScriptThing { public:
-    unsigned char _body[12];
-    ~CScriptThing();                            // 0x004AA840
-};
 
-class CTCPhysicsBase {
-public:
-#define V(n) virtual void v##n();
-    V(00) V(01) V(02) V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
-    V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29)
-#undef V
-    virtual void SetPosition(const C3DVector& position);   // slot 30 (+0x78)
-};
+template<class T> struct Slot {union{double alignment;unsigned char b[sizeof(T)];};T* get(){return reinterpret_cast<T*>(b);}};
+static Slot<CTCFireheartMinigame> board;
+static Slot<CThing> hero,markers[16];
+static Slot<CTCScriptedControl> control;
+static Slot<CTCPhysicsBase> physics;
+static Slot<CWorld> world;
+static C3DVector position;
+static unsigned char script[sizeof(CGameScriptInterface)];
+static void* physicalSlots[31];static void* scriptSlots[9];
+static std::pair<ETCInterfaceType,CTCBase*> component[2];
+static int index,queries,teleports,starts,handles,destructors,ctors,queued;
+static void* pending;static const void* handle;
+static void put(void* obj,unsigned off,const void* value){memcpy((char*)obj+off,&value,4);}
+static void word(void* obj,unsigned off,unsigned v){memcpy((char*)obj+off,&v,4);}
+extern "C" { CASuspendableProcess* Active=0; }
+#pragma comment(linker,"/alternatename:?PActiveProcess@CASuspendableProcess@@1PAV1@A=_Active")
+const C3DVector& CThing::GetPos() const{if(this!=markers[index].get() || queries++)abort();return position;}
+static void __fastcall SetPosition(CTCPhysicsBase* self,void*,const C3DVector& p){if(self!=physics.get() || &p!=&position || teleports++)abort();}
+CWorld& CTCBase::GetWorld() const {if((void*)this!=board.b || !Active)abort();return *world.get();}
+extern "C" CScriptThing* __fastcall HeroHandle(CThing* self,void*,CScriptThing* out){if(self!=hero.get() || handles++)abort();handle=out;memset(out,0,sizeof(*out));return out;}
+#pragma comment(linker,"/alternatename:?GetScriptThing@CThing@@QBE?AVCScriptThing@@XZ=@HeroHandle@12")
+extern "C" void __fastcall DropHandle(CScriptThing* self,void*){if(self!=handle || !starts || destructors++)abort();}
+#pragma comment(linker,"/alternatename:??1CScriptThing@@UAE@XZ=@DropHandle@8")
+static bool __fastcall Start(void* self,void*,const CScriptThing& thing,CScriptGameResourceObjectScriptedThingBase& target,EScriptAIPriority p){if(self!=script || &thing!=handle || (void*)&target!=board.b+0x78 || int(p)!=4 || starts++)abort();return true;}
+extern "C" void* __fastcall Move(NTCScriptedControl::CActionMoveTo* self,void*,const C3DVector& p,EMovementType type,float dist,bool face,bool avoid){if(&p!=&position || type!=AI_MOVEMENT_WALKING || dist!=0 || !face || avoid || ctors++)abort();pending=self;return self;}
+#pragma comment(linker,"/alternatename:??0CActionMoveTo@NTCScriptedControl@@QAE@ABVC3DVector@@W4EMovementType@@M_N2@Z=@Move@28")
+void CTCScriptedControl::AddAction(CActionBase* a){if(this!=control.get() || a!=pending || queued++)abort();::operator delete(a);}
+int main(){put(board.b,4,hero.get());put(hero.b,0x60,physics.get());put(physics.b,0,physicalSlots);physicalSlots[30]=(void*)&SetPosition;
+ word(hero.b,0x20,1UL<<31);component[0].first=(ETCInterfaceType)0x1f;component[0].second=(CTCBase*)control.get();put(hero.b,0x44,component);put(hero.b,0x48,component+1);put(hero.b,0x4c,component+1);
+ put(world.b,0x38,script);put(script,0,scriptSlots);scriptSlots[8]=(void*)&Start;for(int i=0;i<16;++i)put(board.b,12+i*4,markers[i].get());
+ for(index=0;index<16;++index)for(int mode=0;mode<8;++mode){long x=index/4,y=index%4;bool same=mode&1,instant=mode&2;
+ word(board.b,0x68,same?x:99);word(board.b,0x6c,same?y:98);board.b[0x70]=0;Active=(mode&4)?(CASuspendableProcess*)hero.b:0;
+ queries=teleports=starts=handles=destructors=ctors=queued=0;handle=pending=0;CallSelected(board.get(),0,x,y,instant);
+ if(ReadField<long>(board.b,0x68)!=x || ReadField<long>(board.b,0x6c)!=y || queries!=int(!same) || teleports!=int(!same && instant) || queued!=int(!same && !instant) || ctors!=queued || board.b[0x70]!=queued || starts!=int(queued && Active) || handles!=starts || destructors!=starts)return 1;
+ }puts("007e7760_TEST PASS");return 0;}
 
-class CThing {
-public:
-    unsigned char _pad00[0x20];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad4c[0x60 - 0x4c];
-    CTCPhysicsBase* PhysicsTC;                  // +0x60
-    const C3DVector& GetPosition() const;       // 0x004C73D0
-    CScriptThing GetScriptThing();              // 0x004C7E50
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-    FABLE_FORCEINLINE CTCScriptedControl* GetScriptedControl()
-    {
-        CTCScriptedControl* control;
-        GetInterface(&control, 0x1f);
-        return control;
-    }
-};
-
-class CScriptGameResourceObjectScriptedThingBase { public:
-    unsigned char _body[0x10];
-};
-
-class CGameScriptInterface {
-public:
-#define V(n) virtual void v##n();
-    V(00) V(01) V(02) V(03) V(04) V(05) V(06) V(07)
-#undef V
-    virtual bool StartScriptingEntity(const CScriptThing& thing, CScriptGameResourceObjectScriptedThingBase& data,
-                                      long priority);   // slot 8 (+0x20)
-};
-
-class CWorld { public:
-    unsigned char _pad00[0x38];
-    CGameScriptInterface* PGameScriptInterface; // +0x38 (scoped_ptr<CGameScriptInterface>: its one pointer)
-};
-
-struct CActionBase;
-struct CActionMoveTo {                          // 0x50 bytes
-    unsigned char _body[0x50];
-    CActionMoveTo(const C3DVector& position, long movementType, float distance, bool a, bool b);   // 0x007E71D0
-};
-class CTCScriptedControl { public:
-    void AddAction(CActionBase* action);        // 0x007137D0
-};
-
-struct CScriptRunner;
-extern CScriptRunner* g_pScriptRunner;          // 0x013D2838
-
-class CTCBase {
-public:
-    virtual void v00();
-    CThing* ParentThing;                        // +0x04
-    CThing* GetParentThing() const { return ParentThing; }
-    bool    ToBeRemoved;                        // +0x08
-    bool    IsInGlobalUpdateTCs;                // +0x09
-    CWorld* GetWorld();                         // 0x00686A70
-};
-
-class CTCFireheartMinigame : public CTCBase {
-public:
-    CThing* Markers[4][4];                      // +0x0C
-    bool InSession;                             // +0x4C
-    bool ForceQuit;                             // +0x4D
-    CThing* CurrentMarker;                      // +0x50
-    bool Initialised;                           // +0x54
-    bool BlocksActive[4][4];                    // +0x55
-    long XPos;                                  // +0x68
-    long YPos;                                  // +0x6C
-    bool Moving;                                // +0x70
-    CTCBase* PTCOldPhysics;                     // +0x74
-    CScriptGameResourceObjectScriptedThingBase ScriptData;   // +0x78
-    bool QuitWithDelay;                         // +0x88
-    void SetHeroPos(long x, long y, bool instantly);
-};
-
-void CTCFireheartMinigame::SetHeroPos(long x, long y, bool instantly)
-{
-    if (XPos == x && YPos == y)
-        return;
-    XPos = x;
-    YPos = y;
-    if (instantly) {
-        CTCPhysicsBase* physics = GetParentThing()->PhysicsTC;
-        physics->SetPosition(Markers[x][y]->GetPosition());
-        return;
-    }
-    CTCScriptedControl* control = GetParentThing()->GetScriptedControl();
-    if (g_pScriptRunner) {
-        GetWorld()->PGameScriptInterface->StartScriptingEntity(GetParentThing()->GetScriptThing(), ScriptData, 4);
-    }
-    control->AddAction((CActionBase*)new CActionMoveTo(Markers[x][y]->GetPosition(), 3, 0.0f, true, false));
-    Moving = true;
-}
-// ---- end source ----
-void CTCPhysicsBase::v00() {} void CTCPhysicsBase::v01() {} void CTCPhysicsBase::v02() {} void CTCPhysicsBase::v03() {} void CTCPhysicsBase::v04() {} void CTCPhysicsBase::v05() {} void CTCPhysicsBase::v06() {} void CTCPhysicsBase::v07() {} void CTCPhysicsBase::v08() {} void CTCPhysicsBase::v09() {} void CTCPhysicsBase::v10() {} void CTCPhysicsBase::v11() {} void CTCPhysicsBase::v12() {} void CTCPhysicsBase::v13() {} void CTCPhysicsBase::v14() {} void CTCPhysicsBase::v15() {} void CTCPhysicsBase::v16() {} void CTCPhysicsBase::v17() {} void CTCPhysicsBase::v18() {} void CTCPhysicsBase::v19() {} void CTCPhysicsBase::v20() {} void CTCPhysicsBase::v21() {} void CTCPhysicsBase::v22() {} void CTCPhysicsBase::v23() {} void CTCPhysicsBase::v24() {} void CTCPhysicsBase::v25() {} void CTCPhysicsBase::v26() {} void CTCPhysicsBase::v27() {} void CTCPhysicsBase::v28() {} void CTCPhysicsBase::v29() {}
-void CGameScriptInterface::v00() {} void CGameScriptInterface::v01() {} void CGameScriptInterface::v02() {} void CGameScriptInterface::v03() {} void CGameScriptInterface::v04() {} void CGameScriptInterface::v05() {} void CGameScriptInterface::v06() {} void CGameScriptInterface::v07() {}
-static const C3DVector* g_setPos = 0; static int g_sets = 0;
-void CTCPhysicsBase::SetPosition(const C3DVector& p) { ++g_sets; g_setPos = &p; }
-static int g_markerPos[16][3];
-const C3DVector& CThing::GetPosition() const { return *(const C3DVector*)&g_markerPos[((const unsigned char*)this)[0]]; }
-static int g_scriptThings = 0, g_scriptThingDtors = 0;
-CScriptThing CThing::GetScriptThing() { ++g_scriptThings; CScriptThing s; memset(&s, 0, sizeof(s)); return s; }
-CScriptThing::~CScriptThing() { ++g_scriptThingDtors; }
-static int g_starts = 0; static long g_priority = 0;
-bool CGameScriptInterface::StartScriptingEntity(const CScriptThing&, CScriptGameResourceObjectScriptedThingBase&, long priority) { ++g_starts; g_priority = priority; return true; }
-static CGameScriptInterface g_gsi; static CWorld g_world;
-CWorld* CTCBase::GetWorld() { return &g_world; }
-static const C3DVector* g_moveTo = 0; static long g_moveType = 0;
-CActionMoveTo::CActionMoveTo(const C3DVector& position, long movementType, float, bool, bool) { g_moveTo = &position; g_moveType = movementType; }
-static int g_actions = 0; static CActionBase* g_lastAction = 0;
-void CTCScriptedControl::AddAction(CActionBase* a) { ++g_actions; g_lastAction = a; }
-CScriptRunner* g_pScriptRunner = 0;
-static CInterfaceMap::SEntry g_entries[1];
-CInterfaceMap::SEntry* CInterfaceMap::LowerBound(const long* type) { return *type <= 0x1f ? first : last; }
-int main()
-{
-    g_world.PGameScriptInterface = &g_gsi;
-    static CTCPhysicsBase physics; static CTCScriptedControl control;
-    g_entries[0].type = 0x1f; g_entries[0].component = (CTCBase*)&control;
-    static CThing hero; memset(&hero, 0, sizeof(hero));
-    hero.m_interfaces.first = g_entries; hero.m_interfaces.last = g_entries + 1; hero.PhysicsTC = &physics;
-    hero.m_presentBits[0x1f >> 5] |= 1UL << (0x1f & 31);
-    static unsigned char markersRaw[16][0x80];
-    static unsigned char raw[sizeof(CTCFireheartMinigame)]; memset(raw, 0, sizeof(raw));
-    CTCFireheartMinigame* m = (CTCFireheartMinigame*)raw; m->ParentThing = &hero;
-    for (int i = 0; i < 16; ++i) { markersRaw[i][0] = (unsigned char)i; m->Markers[i / 4][i % 4] = (CThing*)markersRaw[i]; }
-    m->SetHeroPos(0, 0, true); CHECK(g_sets == 0 && g_actions == 0);          // already there
-    m->SetHeroPos(1, 2, true);
-    CHECK(m->XPos == 1 && m->YPos == 2 && g_sets == 1 && g_setPos == (const C3DVector*)&g_markerPos[6] && g_actions == 0);
-    m->SetHeroPos(2, 3, false);
-    CHECK(g_starts == 0 && g_actions == 1 && g_moveTo == (const C3DVector*)&g_markerPos[11] && g_moveType == 3 && m->Moving);
-    g_pScriptRunner = (CScriptRunner*)1; m->Moving = false;
-    m->SetHeroPos(3, 0, false);
-    CHECK(g_starts == 1 && g_priority == 4 && g_scriptThings == 1 && g_scriptThingDtors >= 1 && g_actions == 2 && m->Moving);
-    if (fails == 0) printf("007e7760_TEST PASS\n"); else printf("007e7760_TEST FAIL\n");
-    return fails;
-}
+// Uncalled sibling service and virtual-table boundaries in this production object.
+extern "C" void __cdecl UnusedActionBoundary0(){ printf("Unexpected ?AddAction@CTCScriptedControl@@QAEXPAVCActionBase@1@@Z\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?AddAction@CTCScriptedControl@@QAEXPAVCActionBase@1@@Z=_UnusedActionBoundary0")
+extern "C" void __cdecl UnusedActionBoundary1(){ printf("Unexpected ?GetPos@CThing@@QBEABVC3DVector@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetPos@CThing@@QBEABVC3DVector@@XZ=_UnusedActionBoundary1")
+extern "C" void __cdecl UnusedActionBoundary2(){ printf("Unexpected ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?GetWorld@CTCBase@@IBEAAVCWorld@@XZ=_UnusedActionBoundary2")

@@ -313,6 +313,9 @@ protected:
     const CGameDefinitionManager& PeekDefinitionManager() const;         // 0x008FCFB0
 #endif
 public:
+#ifdef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
+    bool IsTerminated() const { return Terminated; }
+#endif
     void Terminate();                                                    // 0x008FCF40 ?Terminate@CAIStateGroupBase@@QAEXXZ
 #endif // FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
     CAIBrain*         PBrain;                                            // +0x04
