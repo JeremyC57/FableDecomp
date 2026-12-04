@@ -56,3 +56,22 @@ CSoundAtmosChannelLH from the physical caller (0x00A40730+0x32) and books as bes
 0x00848020, 0x00903F30, 0x009C8C00, 0x00C52C40, 0x00C590E0, 0x00C72D00, 0x00F3D200, 0x00F3E120. Codex's checker proposals in the
 hand-back (`CHECKER_REVIEW.md`): ranks 3, 10 (EH iterators), 18 and 45 were adopted later the same day with the owner's approval
 (`docs/journal/2026-12/2026-12-04_checker_adoptions.md`); the rest are held.
+
+## Naming review (owner question, 2026-12-04)
+Every catalog name the patch changed (234 lines: 43 new rows, 191 renames), compared with the tracker before and after:
+- Mostly stand-ins replaced by the PDB or STLport spelling: 52 rows split_unknown -> agree_std, 10 standin -> agree_pdb, 7 split_unknown
+  -> agree_pdb, 5 agree_unverified -> agree_pdb, 4 split_fixable -> agree_pdb; identity corrections with PDB backing include 0x0099EF90
+  (was C3DAnimationBlendState::AddCombinationBlend, is CCharString::Reserve) and 0x00692920 (is CCreatureActionBase::PeekPlayer). No row
+  ends split or standin that was agreed before.
+- The 26 agree_std -> agree_descriptive rows are the sound manager's STLport helpers, retyped from CSoundBankLH to CSoundAtmosLH /
+  CSoundAtmosChannelLH. CSoundBankLH is a real RTTI class (a CASoundBank), but nothing tied it to these maps; the new element types
+  follow from the manager's NewAtmos / NewChannel (factory slot 14 returns the 0x44-byte atmos object stored in the +0x64 map). Neither
+  new class name is attested in any PDB or RTTI, so the descriptive booking is right; the old agree_std only reflected that std::
+  template names count whatever the argument type.
+- Nine new descriptive lines (basis `two-source:pdb-and-retail-caller`, e.g. 0x00857DC0 CCombatActionBase::SetCombatAnimation) carry
+  names in both PDBs tied to the address by a debug caller -> retail caller match. They are correct names counted conservatively
+  (registry-first rule, R-NF440-1).
+- Two catalog slips fixed here: 0x007E8050 lacked the backquotes of `` `scalar deleting destructor' ``; 0x004B8E40 had lost its
+  template arguments (`std::__find<CCharString*, CCharString>`, as before the patch and as the row's leaf spells it).
+- Still split after the patch: 0x004AD460 / 0x004AD4A0 (std::set ctor / dtor vs a CSectionSet stand-in), 0x009A0300, 0x009A0590
+  (CBasicString<char> vs older stand-ins), 0x0084E420 (three NCameraModes::CBase constructor spellings); callers to respell.
