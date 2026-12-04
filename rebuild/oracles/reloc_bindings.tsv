@@ -40835,3 +40835,7 @@ _$E2	01229090	0121ae90
 ??0CCreatureAction_HeroLoadRangedWeapon@@QAE@ABV0@@Z	0078bd60	0078bd30
 ??0CCreatureAction_ShowItemToThing@@QAE@ABV0@@Z	007eda20	007ed9f0
 ??0CCreatureAction_LearnExpression@@QAE@ABV0@@Z	0084bf00	0084bed0
+?AttachObject@CTCWallMount@@QAE_NAAVCThing@@J@Z	007de710	00848020
+?GetBoughtPrice@CTCInventoryItem@@QBEJXZ	005d8e70	00848020
+?HasObjectAttached@CTCWallMount@@QBE_NXZ	007de500	00848020
+?UnattachObject@CTCWallMount@@QAEPAVCThing@@PAJ@Z	007df130	00848020

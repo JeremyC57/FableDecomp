@@ -12155,7 +12155,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005d8e90	GetInventoryOwner	CTCInventoryItem	__thiscall	CThing *	1	CTCInventoryItem *	1	yes	accepted									
 005d8ec0	OnDie	CTCInventoryItem	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 005d8ef0	GetRHSetFromOrientation	CTCInventoryItem	__fastcall	CRightHandedSet	1	EInventoryObjectOrientation	1	yes	accepted									
-005d9030	GetCategoryIdentifier	NInventory::CCategory	__thiscall	EInventoryCategoryIdentifier	1	CCategory *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CCategory_GetCategoryIdentifier_005d9030.cpp
+005d9030	GetInventoryType	CTCInventoryItem	__thiscall	ETCInterfaceType	1	const CTCInventoryItem *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CCategory_GetCategoryIdentifier_005d9030.cpp
 005d9050	GetCategoryIdentifier	NInventory::CCategory	__thiscall	EInventoryCategoryIdentifier	1	CCategory *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CCategory_GetCategoryIdentifier_005d9050.cpp
 005d9070	GetDescription	CTCInventoryItem	__thiscall	CWideString	1	CTCInventoryItem *	1	yes	accepted									
 005d91f0	GetInventoryCategory	CTCInventoryItem	__thiscall	EInventoryCategoryIdentifier	1	CCategory *	1	yes	accepted									
@@ -25104,7 +25104,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00847c90	FinishAction	CCreatureAction_Drink	__thiscall	void	1	CCreatureAction_Drink *	1	yes	accepted									
 00847df0	?Initialise@CCreatureAction_UseLamp@@UAEXXZ	CCreatureAction_UseLamp	__thiscall	void	1	CCreatureAction_UseLamp *	1	yes	accepted									
 00847fb0	PerformAction	CCreatureAction_UseLamp	__thiscall	void	1	CCreatureAction_UseLamp *	1	yes	accepted									
-00848020	?PerformAction@CCreatureAction_UseWallMount@@UAEXXZ	CCreatureAction_UseWallMount	__thiscall	void	1	CCreatureAction_UseWallMount *	1	yes	accepted									
+00848020	PerformAction	CCreatureAction_UseWallMount	__thiscall	void	1	CCreatureAction_UseWallMount *	1	yes	accepted									
 00848500	PerformAction	CCreatureAction_GetPlateFromCupboard	__thiscall	void	1	CCreatureAction_GetPlateFromCupboard *	1	yes	accepted									
 00848730	PerformAction	CCreatureAction_PickUpGoods	__thiscall	void	1	CCreatureAction_PickUpGoods *	1	yes	accepted									
 00848850	PerformAction	CCreatureAction_PutGoodsDown	__thiscall	void	1	CCreatureAction_PutGoodsDown *	1	yes	accepted									

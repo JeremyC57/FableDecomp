@@ -406687,6 +406687,13 @@ $catalog = @(
         TestSource = '00/7c/CThingSearchTools_GetAllThingsInRoughArea_007c2d10_test.cpp'
         PassPattern = '007c2d10_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00848020'
+        Module = 'CCreatureAction_UseWallMount'
+        Source = '00/84/CCreatureActionUseWallMount_PerformAction_00848020.cpp'
+        TestSource = '00/84/CCreatureActionUseWallMount_PerformAction_00848020_test.cpp'
+        PassPattern = '00848020_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

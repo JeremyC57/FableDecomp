@@ -1,5 +1,8 @@
 #ifndef FABLE_ENGINE_CINVENTORYITEMDEF_H
 #define FABLE_ENGINE_CINVENTORYITEMDEF_H
+#ifdef FABLE_RETAIL_CINVENTORYITEMDEF_INVENTORY_TYPE
+#include "engine/ETCInterfaceType.h"
+#endif
 #if defined(FABLE_RETAIL_CLOTHING_DEFS) || defined(FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION)
 #include "engine/CSubDefClassBase.h"
 #ifdef FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
@@ -30,7 +33,11 @@ public:
     long          SlotIndex;                                 // +0x44
     float         ActivationTime;                            // +0x48
     unsigned char UseButtonAction[0x4];                      // +0x4c EInventoryActionType
+#ifdef FABLE_RETAIL_CINVENTORYITEMDEF_INVENTORY_TYPE
+    ETCInterfaceType InventoryType;
+#else
     unsigned char InventoryType[0x4];                        // +0x50 ETCInterfaceType
+#endif
     unsigned char Orientation[0x4];                          // +0x54 EInventoryObjectOrientation
     long          HeroAbilityDef;                            // +0x58
     bool          IsSellable;                                // +0x5c
@@ -90,7 +97,11 @@ public:
     long          SlotIndex;                                 // +0x44
     float         ActivationTime;                            // +0x48
     unsigned char UseButtonAction[0x4];                      // +0x4c EInventoryActionType
+#ifdef FABLE_RETAIL_CINVENTORYITEMDEF_INVENTORY_TYPE
+    ETCInterfaceType InventoryType;
+#else
     unsigned char InventoryType[0x4];                        // +0x50 ETCInterfaceType
+#endif
     unsigned char Orientation[0x4];                          // +0x54 EInventoryObjectOrientation
     long          HeroAbilityDef;                            // +0x58
     bool          IsSellable;                                // +0x5c
