@@ -25,7 +25,7 @@ Labels are evidence, not truth (CLAUDE.md: module labels are propagated across b
 bodies), so only the in-row check rejects by default. `LANDVERIFY_STRICT_RELOCS=1` makes the
 other two reject as well. Every binding is returned so the landing record can keep it.
 """
-import csv, glob, os, re, struct, subprocess
+import csv, glob, os, re, struct, subprocess, sys
 from functools import lru_cache
 from pathlib import Path
 
@@ -98,6 +98,30 @@ def _blocks(out):
             else: continue
             yield sec, start, m.group(2), ln, rel
 
+_ANON_HASH = re.compile(r"\?A0x[0-9a-f]{8}")
+def _anon(sym):
+    """The anonymous-namespace tag ?A0x<8 hex> hashes the build path: compare spellings without the digits."""
+    return _ANON_HASH.sub("?A0x", sym)
+
+def _coff_function_relocs(objpath, leaf, length):
+    """([(offset, kind, symbol)], {label: offset}) for the one COFF function public named `leaf` (up to the anonymous-namespace
+    hash) when it is `length` bytes long and every relocation in it is DIR32 / REL32; else None."""
+    sections, symbols = coff_read(objpath, relocation_types=True)
+    matches = [s for s in symbols.values() if _anon(s["name"]) == _anon(leaf) and s["type"] == 0x20 and 0 < s["sec"] <= len(sections)]
+    if len(matches) != 1: return None
+    sec_no, start = matches[0]["sec"], matches[0]["value"]
+    section = sections[sec_no - 1]
+    end = min([s["value"] for s in symbols.values() if s["sec"] == sec_no and s["type"] == 0x20 and s["value"] > start] + [len(section["data"])])
+    if not section["chars"] & 0x20 or end - start != length: return None
+    kinds = {6: "dir32", 20: "DISP32"}; rel = []
+    for offset, target in sorted(section["relocs"].items()):
+        if not start <= offset < end: continue
+        kind = kinds.get(section["reloc_types"][offset])
+        if kind is None or target not in symbols or offset + 4 > end: return None
+        rel.append((offset - start, kind, symbols[target]["name"]))
+    labs = {s["name"]: s["value"] - start for s in symbols.values() if s["sec"] == sec_no and start <= s["value"] < end and s["name"].startswith("$L")}
+    return rel, labs
+
 def function_relocs(objdump, objpath, leaf, length, with_labels=False):
     """[(offset, kind, symbol)] for the object's function block that has `length` bytes and names `leaf`.
     A switch's case labels and jump table (`$L<n>`) split the function into several objdump blocks;
@@ -110,6 +134,14 @@ def function_relocs(objdump, objpath, leaf, length, with_labels=False):
         if ln != length: continue
         if best is None or (leaf and leaf in name and leaf not in best[0]):
             best = (name, [(o - start, k, s) for o, k, s in rel], {})
+    # Objdump can attach a local label from another COFF section with the same .text name, so the length-matched block
+    # may be a different function (0x0092E3E0, Codex rank 45, adopted 2026-12-04). When that block does not name the leaf,
+    # read the exact named COFF function instead; fall back to the objdump choice when there is no single such function.
+    if best is not None and leaf and _anon(leaf) not in _anon(best[0]):
+        exact = _coff_function_relocs(objpath, leaf, length)
+        if exact is not None:
+            if os.environ.get("RELOC_SECTION_LOG"): print(f"RELOC_SECTION: {objpath} {leaf} read from COFF, objdump chose {best[0]}", file=sys.stderr)
+            return exact if with_labels else exact[0]
     if best is None:
         merged = {}
         for sec, start, name, ln, rel in blocks:
