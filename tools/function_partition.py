@@ -416,7 +416,9 @@ def main():
         host = S[j] if j >= 0 else None
         hr = U.get(host)
         where = "before first unit"
-        if hr:
+        if not (tlo <= x < tlo + n):
+            where = "outside .text"; hr = None
+        elif hr:
             hend = int(hr["end"], 16)
             where = ("inside %s %s" % (hr["start"], hr["kind"])) if x < hend else (
                 "padding after %s" % hr["start"] if cls[x - tlo] == 4 else "unexplained bytes after %s" % hr["start"])
