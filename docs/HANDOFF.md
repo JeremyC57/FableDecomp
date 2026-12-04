@@ -9,6 +9,9 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - 43 new rows (20,487 B) and the patch's re-authored rows landed after a full re-grade, with 13 coordinator fixes; record
   `rebuild/candidates/manual/batches/2026-12-04_codex_next50/README.md`. Eight hand-back rows stay open and reserved for B.
   `verify_and_land.py` now matches anonymous-namespace leaves with the `?A0x` hash digits wildcarded.
+- Owner-approved checker changes from the Codex review (ranks 3, 10 EH iterators, 18, 45) are in `reloc_identity.py` /
+  `msvc_demangle.py`; 4 rows gain a strict pass, none lost (`docs/journal/2026-12/2026-12-04_checker_adoptions.md`). Ranks 41, 19,
+  44 and the GameCODA lane are held.
 
 ## Account A, 2026-12-03 (libpk pool rename)
 - **Owner (2026-12-03):** the libpk pool stand-in `CHandleBasedMemoryPool_012b4098` is now `PKCHandleBasedMemoryPool`

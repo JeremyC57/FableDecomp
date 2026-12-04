@@ -1737,3 +1737,9 @@ against CODAApi.lib, or stay compiled C++?
 - 43 new rows (20,487 B) strict; 539 re-authored rows and their header closure re-graded (1,519 non-strict, 585 strict): 375 rows gain a strict pass, none lost.
 - Fixed at landing: three deleted catalog lines restored (no reason given in the hand-back), a missing catalog line for 0x00B33390 added from the exe, anonymous-namespace leaf hashes wildcarded in verify_and_land, two hanging relative includes, a duplicate CThing::SaveBinary declaration, an unregistered /O1, 32 tests restored to HEAD (Codex's need a multi-object link), seven rows reverted (bytes or link), four script rows reverted (wrong GetString relocation identity).
 - Record: rebuild/candidates/manual/batches/2026-12-04_codex_next50/README.md.
+
+## 2026-12-04 A: four Codex checker proposals adopted
+- Ranks 3 (`operator!=` templates), 10 (CRT EH iterator names), 18 (fold ledger read by the reloc check; two 0x0099A300 lines) and 45
+  (exact COFF function when objdump's block is misnamed) are in reloc_identity.py / msvc_demangle.py, re-proved with our own controls.
+- Strict re-grade old vs new of the 39 affected rows: 4 gain (0x0064C869, 0x00C6A280, 0x00C6A2E0, 0x00C75440), none lost. Held: 41, 19, 44, GameCODA lane.
+- Record: docs/journal/2026-12/2026-12-04_checker_adoptions.md.

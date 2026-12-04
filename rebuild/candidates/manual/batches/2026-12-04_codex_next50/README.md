@@ -54,4 +54,5 @@ CSoundAtmosChannelLH from the physical caller (0x00A40730+0x32) and books as bes
 
 ## Still open from the hand-back (reserved for Account B in UNMATCHED_ROWS)
 0x00848020, 0x00903F30, 0x009C8C00, 0x00C52C40, 0x00C590E0, 0x00C72D00, 0x00F3D200, 0x00F3E120. Codex's checker proposals in the
-hand-back (`CHECKER_REVIEW.md`) are the owner's call; none was applied.
+hand-back (`CHECKER_REVIEW.md`): ranks 3, 10 (EH iterators), 18 and 45 were adopted later the same day with the owner's approval
+(`docs/journal/2026-12/2026-12-04_checker_adoptions.md`); the rest are held.
