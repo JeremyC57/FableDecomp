@@ -11,6 +11,9 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   bytes); 1,410 are incomplete (549 KB, `REFERENCED_INCOMPLETE.tsv`). 45k functions with no reference found are incomplete;
   22.9k of those are byte-identical to landed ones. Output: `rebuild/manifest/function_partition/SUMMARY.md`;
   note: `docs/journal/2026-12/2026-12-04_function_partition.md`. The dashboard denominator is unchanged (owner's call).
+  **Next (owner: paused for usage, 2026-12-04):** land the referenced queue `rebuild/manifest/function_partition/REFERENCED_QUEUE.tsv`
+  (`tools/function_partition_queue.py`): start with tier 1, the 530 def-class Alloc factories, which need per-class header opt-ins for
+  Transfer/Copy/GetSizeofClass. Agent chunks need the owner's go-ahead. The 22.9k unreferenced lookalikes are not to be landed.
 - 43 new rows (20,487 B) and the patch's re-authored rows landed after a full re-grade, with 13 coordinator fixes; record
   `rebuild/candidates/manual/batches/2026-12-04_codex_next50/README.md`. B cannot work, so A took over the eight open hand-back
   rows (owner, 2026-12-04): rank 3 0x00848020 CCreatureAction_UseWallMount::PerformAction landed RELOCATION_MATCH strict, with
