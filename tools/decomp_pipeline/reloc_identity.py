@@ -170,8 +170,17 @@ def qualified_template_agrees(symbol, label):
     qualified = function_template_name(symbol)
     return _qualified_tokens(qualified) == _qualified_tokens(label) if qualified else None
 
+# The VC7.1 x86 CRT exposes these two standard EH array helpers with exact
+# calling conventions and different argument lists. Keep their identities distinct.
+_EH_ITERATORS = {
+    "??_L@YGXPAXIHP6EX0@Z1@Z": "`eh_vector_constructor_iterator'",
+    "??_M@YGXPAXIHP6EX0@Z@Z": "`eh_vector_destructor_iterator'",
+}
+
 def label_agrees(sym, label):
     """True when the retail label plausibly names what the symbol names; None when undecidable."""
+    if sym.startswith(("??_L@", "??_M@")):
+        return sym in _EH_ITERATORS and label == _EH_ITERATORS[sym]
     kind, leaf, cls = sym_identity(sym)
     L = label.replace("public: ", "").replace("private: ", "").replace("protected: ", "").replace("virtual ", "")
     ll = L.rsplit("::", 1)[-1]; lcls = L.rsplit("::", 1)[0] if "::" in L else ""
