@@ -34,8 +34,11 @@ no status changed (23 HEADER_POLICY, 14 LEAF_MISMATCH PASS, 4 RELOCATION_MATCH, 
 
 Follow-up fix: five of Codex's fixtures (0x004D0EE0, 0x004D26F0, 0x00718530, 0x00719F00, 0x00719E20) called the row
 through a `*volatile` function pointer. ASM_RULES keeps `volatile` out of behaviour tests, so it was removed; all five
-still pass strict (4 RELOCATION_MATCH, 1 MATCH). The 17 modified fixtures that the screen flagged with fewer check lines
-fold their checks into one condition before the PASS line. The `__asm__("_Z...")` declarations in the 0x00903F30 fixture are
+still pass strict (4 RELOCATION_MATCH, 1 MATCH). Of the 17 modified fixtures that the screen flagged with fewer check
+lines, 14 fold their checks into one condition before the PASS line. The other three (0x00903BC0, 0x00903E20, 0x00904CD0)
+include the shared 0x00903F30 fixture, which calls all four movement members over 3,024 cases. Every row that defines one of
+the new header macros, or includes a source that does, is one of the 84 re-graded rows. `_MAX_SECTION_SCORE` (0x01301CF4,
+the stripifier's file-static score sentinel) is in no PDB name set, so it has a `style` line in `descriptive_names.tsv`. The `__asm__("_Z...")` declarations in the 0x00903F30 fixture are
 GCC symbol names under `#ifndef _MSC_VER`, not inline asm.
 
 **Ranks 7 and 46.** Codex's fixture defined a stub `GenerateTriangleListAndStrip` that the compiland also defines
