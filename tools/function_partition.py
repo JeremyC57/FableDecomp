@@ -192,7 +192,7 @@ class Partition:
             out[va] = "padding" if (prev in FILL or self.E.after_terminator(va)) else "orphan"
         return out
 
-    def run(self, max_rounds=14):
+    def run(self, max_rounds=40):
         E = self.E
         entry = 0x00401067
         seeds = {entry: {"entry"}}
@@ -222,7 +222,11 @@ class Partition:
                 if t in self.eh_targets or t in seh: continue
                 self.ev[t].add("code_ptr"); new.add(t)
             for t in tails:
-                self.ev[t].add("tailcall"); new.add(t)
+                self.ev[t].add("tailcall")
+                if t not in dropped: new.add(t)   # a dropped start returns only with call / code_ptr evidence
+            for t in list(new):
+                if t in dropped and not (self.ev[t] & {"call", "code_ptr"}): new.discard(t)
+                elif t in dropped: del dropped[t]
             # interior resolution: a start reached inside another start's body
             owner = {}
             for f, r in scans.items():
