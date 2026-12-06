@@ -12,9 +12,13 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Next:** round two (DEF 171 left incl. pilot 0x0044F644; BEH 261), R1-proof rows first (remaining tailjmp, modes, scripts). Owner
-  question R1 (declared vs compiler-generated ctors) gates the `inline` rows and R3's 11. Before each landing, confirm the repo headers
-  are unchanged since the agents' base (56212e9ce1), then copy overlays.
+- **Round two landed:** BEH 33 (`batches/2026-12-06_landing_beh2`; 26 mode rows held for ctor respells, 0x00902BA2 held), DEF 59
+  (`_landing_def2`, incl. the pilot). Known functions 57,721 / 58,046. Round three running: BEH (26 respell units, modes, scripts),
+  DEF (0x004D4E07 AAE unit, R4 layout, 5 no-header rows, the 76 other tier-1 rows in `pending/2026-12-06_alloc_factories/POOL_T1_OTHER.tsv`).
+- **Owner question R1** (declared vs compiler-generated default ctors) holds the `inline` rows, R3's 11 and R5. Data: the agents'
+  `R1_CTOR_FLAGS.tsv` in the landing records. Before each landing, check that the repo headers have not changed since the agent's
+  worktree base (the commit its worktree was reset to), then copy the overlays; also check every new row's ctor references against the
+  ctor row's defined symbol (RELOCATION_MATCH does not).
 
 ## Account A, 2026-12-04 (Codex next-50 hand-back landed)
 - **Function partition (owner ask, 2026-12-04):** `tools/function_partition.py` splits retail .text into functions from the
