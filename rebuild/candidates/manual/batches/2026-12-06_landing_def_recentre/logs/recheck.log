@@ -1,0 +1,6 @@
+addr       parity           behav  name
+006978c0   WARN STANDIN_LEAF ?RecentreCamera@CGameCameraManager@@QAEXXZ (catalog CScriptGameResourceObjectScriptedThingBase::AskHeroQuestion; names another function)
+006978c0   MATCH            PASS   AskHeroQuestion
+
+WINS: 1
+  006978c0 MATCH CScriptGameResourceObjectScriptedThingBase::?RecentreCamera@CGameCameraManager@@QAEXXZ

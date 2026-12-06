@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0066e73d   MATCH            PASS   SetMemberConst_0066e73d
+
+WINS: 1
+  0066e73d MATCH _global::?Close@CManager@NHeroInformationScreens@@QAEXXZ

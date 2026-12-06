@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007abb30   RELOCATION_MATCH PASS   CAIScratchpadDef
+
+WINS: 1
+  007abb30 RELOCATION_MATCH CAIScratchpadDef::??0CAIScratchpadDef@@AAE@XZ
