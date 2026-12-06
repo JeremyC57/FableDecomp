@@ -1,0 +1,19 @@
+529b00:	push   esi
+529b01:	push   edi
+529b02:	push   0x9
+529b04:	mov    esi,ecx
+529b06:	call   0x5296b0
+529b0b:	lea    edi,[esi+0xc0]
+529b11:	mov    ecx,edi
+529b13:	mov    DWORD PTR [esi],0x1244f7c
+529b19:	call   0xa01b10
+529b1e:	mov    DWORD PTR [edi],0x1238c6c
+529b24:	lea    ecx,[esi+0xd4]
+529b2a:	mov    DWORD PTR [esi],0x12453fc
+529b30:	call   0x99e4b0
+529b35:	lea    ecx,[esi+0xe0]
+529b3b:	call   0x99e4b0
+529b40:	pop    edi
+529b41:	mov    eax,esi
+529b43:	pop    esi
+529b44:	ret

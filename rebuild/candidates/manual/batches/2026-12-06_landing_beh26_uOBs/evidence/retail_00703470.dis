@@ -1,0 +1,35 @@
+703470:	push   ecx
+703471:	push   edi
+703472:	mov    edi,ecx
+703474:	test   DWORD PTR [edi+0x20],0x4000000
+70347b:	je     0x7034b3
+70347d:	push   esi
+70347e:	lea    eax,[esp+0x8]
+703482:	lea    esi,[edi+0x44]
+703485:	push   eax
+703486:	mov    ecx,esi
+703488:	mov    DWORD PTR [esp+0xc],0x1a
+703490:	call   0x4365b0
+703495:	mov    esi,DWORD PTR [esi+0x4]
+703498:	cmp    eax,esi
+70349a:	je     0x7034a1
+70349c:	cmp    DWORD PTR [eax],0x1a
+70349f:	jle    0x7034a3
+7034a1:	mov    eax,esi
+7034a3:	mov    eax,DWORD PTR [eax+0x4]
+7034a6:	mov    ecx,DWORD PTR [eax+0x10]
+7034a9:	test   ecx,ecx
+7034ab:	pop    esi
+7034ac:	je     0x7034b3
+7034ae:	xor    al,al
+7034b0:	pop    edi
+7034b1:	pop    ecx
+7034b2:	ret
+7034b3:	xor    eax,eax
+7034b5:	mov    al,BYTE PTR [edi+0x91]
+7034bb:	pop    edi
+7034bc:	shr    eax,1
+7034be:	not    eax
+7034c0:	and    eax,0x1
+7034c3:	pop    ecx
+7034c4:	ret

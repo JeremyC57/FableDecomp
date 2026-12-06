@@ -1,0 +1,8 @@
+address	verdict	old	new	reason
+00529b00	ACCEPT	??0CThingSwitch@@QAE@XZ	??0CThingSwitch@@QAE@XZ	agent BEH26 uSW; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0083c230	ACCEPT	?SerialiseGameState@CThingSwitch@@QAE_NPAVCPersistContext@@@Z	?SerialiseGameState@CThingSwitch@@MAE_NAAVCPersistContext@@@Z	agent BEH26 uSW; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0083cd70	ACCEPT	?WorldUpdate@CThingSwitch@@QAEEXZ	?WorldUpdate@CThingSwitch@@UAE_NXZ	agent BEH26 uSW; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0083be40	ACCEPT	?DrawGetEditDrawInfo@CThingSwitch@@QAE_NHH@Z	?DrawGetEditDrawInfo@CThingSwitch@@UBE_NMPAVCEditEngineDrawInfo@@@Z	agent BEH26 uSW; MATCH + test PASS (strict leaf, strict headers)
+0083be30	ACCEPT	?DrawPreparePrimitivesForRendering@CThingSwitch@@QAE_NH@Z	?DrawPreparePrimitivesForRendering@CThingSwitch@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	agent BEH26 uSW; MATCH + test PASS (strict leaf, strict headers)
+00529b60	ACCEPT	?ModifyHealth@CThingSwitch@@QAEXHH@Z	?ModifyHealth@CThingSwitch@@UAEXM_N@Z	agent BEH26 uSW; MATCH + test PASS (strict leaf, strict headers)
+00529ba0	ACCEPT	??_GCThingSwitch@@UAEPAXI@Z	??_GCThingSwitch@@UAEPAXI@Z	agent BEH26 uSW; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

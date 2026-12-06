@@ -134,6 +134,25 @@ public:
 public:
     virtual bool IsFrameUpdated() const;                          // slot 44, 0x007040E0
 #endif
+#ifdef FABLE_RETAIL_CTHINGOBJECT_OVERRIDES
+    // Opt-in (agent BEH26, 2026-12-06, rows 0x00702D00 / 0x00703470, for the 0x007031C0 ctor unit): the CThingObject slot owners of the retail vftable 0x01264DCC (71 slots, RTTI) that
+    // no other opt-in declares, so the ??_7CThingObject@@6B@ the ctor (0x007031C0) will emit names retail's slots together with _DEFINITION (3, 4, 58),
+    // _VSLOTS (56), _VSLOTS2 (22, 54, 55, 64, 70), _ONCOLLISION (41), _ISFRAMEUPDATED (44) and _ONHIT (65). Needs
+    // FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES. Spellings and access: Ego_r.pdb + FableWin.pdb. Declarations only: overrides add no slot.
+protected:
+    virtual bool OnCreate();                                             // slot 8, 0x007032F0 (MAE)
+    virtual void OnDie();                                                // slot 11, 0x007038D0 (MAE)
+public:
+    virtual bool WorldUpdate();                                          // slot 19, 0x00704150
+    virtual bool DrawGetEditDrawInfo(float p0, class CEditEngineDrawInfo* p1) const;   // slot 25, 0x00702D10
+    virtual bool DrawIsDrawable() const;                                 // slot 27, 0x00702C60
+    virtual bool DrawPreparePrimitivesForRendering(const class CEnginePrimitivePrepareInfo& info);   // slot 36, 0x00703590
+    virtual long GetFloorMaterial() const;                               // slot 40, 0x00702D00
+    virtual unsigned long GetProperties() const;                         // slot 48, 0x00702FF0
+    virtual bool IsCrop() const;                                         // slot 49, 0x00702CB0
+    virtual bool UseHighDetailQuadTree() const;                          // slot 57, 0x00703010
+public:
+#endif
 };
 FABLE_STATIC_ASSERT_AT(104, sizeof(CThingObject)==0xe0);
 #endif

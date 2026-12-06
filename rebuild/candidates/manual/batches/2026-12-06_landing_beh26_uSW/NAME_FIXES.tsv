@@ -1,0 +1,4 @@
+address	wrong landed spelling	right spelling	sources
+0087c420	?IsOfType@CTCSinglePersonOccupiable@@QAE_NK@Z	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	Ego_r.pdb + FableWin.pdb (the only IsOfType@CTCSinglePersonOccupiable spelling in any PDB set); blocks the IsCover 0x00703780 port (it would bind the PDB spelling); binders 0x006A89E0 (QBE_NK) / 0x006A8930 (QAE_NW4EOccupyType) / 0x00703780 (made-up ?HasProperty@CTCBase@@QAE_NK@Z) all differ
+007042a0	??1CSharedOwner_007042a0@@QAE@XZ	??1CThingObject@@UAE@XZ	FableWin.pdb (one PDB set); both type records: ~CThingObject public virtual compiler-generated; retail ??_G 0x00704280 calls it (the ctor TU emits it as the implicit-dtor COMDAT, ??_G EQ 28); goes with the 0x007031C0 unit
+00704280	?CThingObject_scalar_deleting_destructor@@YIPAXPAVCThingObject@@HI@Z	??_GCThingObject@@UAEPAXI@Z	FableWin.pdb (one PDB set); ??_7CThingObject 0x01264DCC slot 0; goes with the 0x007031C0 unit

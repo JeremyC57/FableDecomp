@@ -1,107 +1,86 @@
-// CThingSwitch::WorldUpdate() -- CThingSwitch vtable slot 19: after the game-object update, every fifth frame (staggered by UniqueID) runs the trigger test selected by the switch def's TriggerType
-// Leaf: WorldUpdate
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0083CD70, 220 bytes including the 5-entry jump table at 0x0083CE38. CThingSwitch
-// vtable 0x012453FC slot 19 (the landed GetSwitchDef 0x0083C1E0 names this caller). Callees: CThingGameObject::WorldUpdate
-// 0x00838BA0 (qualified base call, byte result), CThing::GetWorld 0x004C7AB0 (`[[0x013B8A1C]+24h]`, result unused:
-// the frame getter is static), GFGetCurrentFrame 0x0049D870, __aullrem 0x00BFEBB0 (unsigned 64-bit % 5),
-// CThingSwitch::GetSwitchDef 0x0083C1E0 (CDefPointer by value), the def's virtual slot 1 (+4) on release, and the
-// five trigger handlers 0x0083CA90 / 0x0083C690 / 0x0083C800 / 0x0083C990 / 0x0083BE90.
-// Layout: CThing::UniqueID (unsigned __int64) at +0x18 (PDB +0x18); CThingSwitchDef::TriggerType at retail +0x70
-// (PDB +0x74; the landed GetSwitchDef callers read +0x70).
-// Shape: `if (base == 1) return result;` returns the compared al; UniqueID is read into a named local after the
-// GetWorld call (retail loads it into edi:ebx before the frame call); `switch (GetSwitchDef()->TriggerType)` --
-// the def temporary in the switch condition releases the long way (pointee DecRef/GetRefCount) and KEEPS its
-// null store (a `long type = GetSwitchDef()->TriggerType;` local lets VC7.1 drop it); a dense switch 1..5 with
-// one `return 0` per case (VC merges the copies; the out-of-range jump lands on the last case's epilogue).
-struct CRefCounted {                       // second base: the count sits at +4 behind the vptr
-    long m_count;
-    void DecRef() { --m_count; }
-    long GetRefCount() const { return m_count; }
-};
-
-struct CDefVirtual {
-    virtual void v00();
-    virtual void Destroy();                // slot 1
-};
-
-struct CDefBase : CDefVirtual, CRefCounted {
-    void ReleaseTemporary()
-    {
-        DecRef();
-        if (GetRefCount() == 0)
-            Destroy();
-    }
-};
-
-class CThingSwitchDef : public CDefBase { public:
-    unsigned char _pad08[0x70 - 8];
-    long TriggerType;                      // +0x70 (retail; ESwitchTriggerType)
-};
-
-struct CSwitchDefPointer {                 // CDefPointer<CThingSwitchDef>
-    CThingSwitchDef* m_p;
-    ~CSwitchDefPointer()
-    {
-        if (m_p) {
-            m_p->ReleaseTemporary();
-            m_p = 0;
-        }
-    }
-    CThingSwitchDef* operator->() const { return m_p; }
-};
-
-class CWorld { public:
-    static long __fastcall GetFrame();          // 0x0049D870 (GFGetCurrentFrame)
-};
+// CThingSwitch::WorldUpdate() -- after the game-object update, every fifth frame (staggered by UniqueID) run the trigger test the switch def's
+//   TriggerType selects
+// Leaf: ?WorldUpdate@CThingSwitch@@UAE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0083CD70, 200 bytes of code + the 5-entry jump table at 0x0083CE38. ??_7CThingSwitch 0x012453FC slot 19.
+//   Callees: CThingGameObject::WorldUpdate 0x00838BA0 (qualified), CThing::PeekWorld 0x004C7AB0, CWorld::GetFrame 0x0049D870 (static: the
+//   PeekWorld result is unused), __aullrem 0x00BFEBB0, CThingSwitch::PeekDefinition 0x0083C1E0 (the def temporary released in the switch
+//   condition: count dropped through a reference, Delete through vftable slot 1, the null store kept) and the five trigger handlers
+//   0x0083CA90 / 0x0083C690 / 0x0083C800 / 0x0083C990 / 0x0083BE90.
+// Respell (agent BEH26, 2026-12-06, the 0x00529B00 unit): was the made-up non-virtual ?WorldUpdate@CThingSwitch@@QAEEXZ over local models;
+//   Ego_r.pdb (0x0082E3C0) + FableWin.pdb ?WorldUpdate@CThingSwitch@@UAE_NXZ (public virtual, engine/CThingSwitch.h _OVERRIDES) on the shared
+//   headers. Callee spellings: Ego_r + FableWin ?PeekWorld@CThing@@IBEABVCWorld@@XZ, ?GetFrame@CWorld@@SIJXZ, the five
+//   ?<name>@CThingSwitch@@IAEXXZ handlers (engine/CThingSwitch.h _TRIGGERS) and ?PeekDefinition@CThingSwitch@@IBE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZ.
+//   CThingSwitchDef has no engine header (engine/_quarantine only): declared here on the shared CThingBaseDef (Ego_r.pdb: sole base
+//   CThingBaseDef, TriggerType ESwitchTriggerType at PDB +0x74 = retail +0x70, after the 0x70-byte retail CThingBaseDef);
+//   ESwitchTriggerType's enumerators from the Ego_r.pdb LF_ENUM (0x1513F).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS_CTOR
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CTHING_DTOR
+#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
+#define FABLE_RETAIL_CTHING_OPERATORDELETE
+#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR
+#define FABLE_RETAIL_CTHINGSWITCH_CTOR
+#define FABLE_RETAIL_CTHINGSWITCH_OVERRIDES
+#include "fable_string.h"
+#define FABLE_RETAIL_CTHINGSWITCH_PEEKDEFINITION
+#define FABLE_RETAIL_CTHINGSWITCH_TRIGGERS
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#include "fable_string.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CDefPointer.h"
+#include "engine/CWorld.h"
+#include "engine/CThingSwitch.h"
 
 enum ESwitchTriggerType {
     SWITCH_TRIGGER_PLAYER_ONLY_ONCE_IN_AREA = 1,
     SWITCH_TRIGGER_PLAYER_ONLY_MULTIPLE_TIMES_IN_AREA = 2,
-    SWITCH_TRIGGER_PLAYER_RESET_WHEN_LEAVES = 3,
-    SWITCH_TRIGGER_SET_PLAYER_AREA_NAME = 4,
-    SWITCH_TRIGGER_SET_ENVIRONMENT = 5
+    SWITCH_TRIGGER_PLAYER_ONLY_RESET_WHEN_LEAVES = 3,
+    SWITCH_TRIGGER_PLAYER_SHOW_AREA_NAME = 4,
+    SWITCH_TRIGGER_PLAYER_CHANGE_ENVIRONMENT_THEME = 5,
+    SWITCH_TRIGGER_ONCE_ON_ITEM_APPLICATION = 6
 };
 
-class CThingSwitch { public:
-    void*            __vftable;            // +0x00
-    unsigned char    _pad04[0x18 - 4];
-    unsigned __int64 UniqueID;             // +0x18
-    unsigned char GameObjectWorldUpdate();               // 0x00838BA0 (CThingGameObject::WorldUpdate)
-    CWorld* GetWorld();                                  // 0x004C7AB0
-    CSwitchDefPointer GetSwitchDef();                    // 0x0083C1E0
-    void SwitchTriggerPlayerOnlyOnceInArea();            // 0x0083CA90
-    void SwitchTriggerPlayerOnlyMultipleTimesInArea();   // 0x0083C690
-    void TriggerPlayerResetWhenLeaves();                 // 0x0083C800
-    void TriggerSetPlayerAreaName();                     // 0x0083C990
-    void TriggerSetEnvironment();                        // 0x0083BE90
-    unsigned char WorldUpdate();
+class CThingSwitchDef : public CThingBaseDef {
+public:
+    ESwitchTriggerType TriggerType;                                      // +0x70 (Ego_r.pdb +0x74)
 };
 
-unsigned char CThingSwitch::WorldUpdate()
+bool CThingSwitch::WorldUpdate()
 {
-    unsigned char result = GameObjectWorldUpdate();
-    if (result == 1)
-        return result;
-    CWorld* world = GetWorld();
-    unsigned __int64 id = UniqueID;
-    if ((world->GetFrame() + id) % 5 == 0) {
-        switch (GetSwitchDef()->TriggerType) {
+    if (CThingGameObject::WorldUpdate() == true)
+        return true;
+    if ((PeekWorld().GetFrame() + GetUniqueID()) % 5 == 0) {
+        switch (PeekDefinition()->TriggerType) {
         case SWITCH_TRIGGER_PLAYER_ONLY_ONCE_IN_AREA:
             SwitchTriggerPlayerOnlyOnceInArea();
-            return 0;
+            return false;
         case SWITCH_TRIGGER_PLAYER_ONLY_MULTIPLE_TIMES_IN_AREA:
             SwitchTriggerPlayerOnlyMultipleTimesInArea();
-            return 0;
-        case SWITCH_TRIGGER_PLAYER_RESET_WHEN_LEAVES:
+            return false;
+        case SWITCH_TRIGGER_PLAYER_ONLY_RESET_WHEN_LEAVES:
             TriggerPlayerResetWhenLeaves();
-            return 0;
-        case SWITCH_TRIGGER_SET_PLAYER_AREA_NAME:
+            return false;
+        case SWITCH_TRIGGER_PLAYER_SHOW_AREA_NAME:
             TriggerSetPlayerAreaName();
-            return 0;
-        case SWITCH_TRIGGER_SET_ENVIRONMENT:
+            return false;
+        case SWITCH_TRIGGER_PLAYER_CHANGE_ENVIRONMENT_THEME:
             TriggerSetEnvironment();
-            return 0;
+            return false;
         }
     }
-    return 0;
+    return false;
 }

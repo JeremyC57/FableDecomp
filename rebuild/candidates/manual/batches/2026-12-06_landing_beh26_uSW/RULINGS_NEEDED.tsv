@@ -1,0 +1,2 @@
+question	rows blocked
+May CThingObject slot respells land ahead of the 0x007031C0 ctor unit (runs/uOBs: 0x00702D00 vfunc_40 -> GetFloorMaterial, 0x00703470 vfunc_22 -> IsEntitySerialisable)? Ruling 2 (landing beh25_uTN) says the Object ctor goes as a 6-row unit with its slot respells in the same run; these two neither emit a vftable nor touch the ctor (vtgate2 has nothing to check in either object), so landing them first only shrinks the unit. If not, hold uOBs and fold both rows into the unit when OnCreate / IsCover are ported.	00702d00 00703470

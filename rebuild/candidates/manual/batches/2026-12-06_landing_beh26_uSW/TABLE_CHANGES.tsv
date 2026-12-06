@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?SerialiseGameState@CThingPhysical@@QAE_NPAVCPersistContext@@@Z	006a5af0	0083c230	agent BEH26 uSW: made-up binder spelling of the 0x0083C230 local model (T3 nf310 line 1021); the port binds 0x006A5AF0 self ?SerialiseGameState@CThingPhysical@@UAE_NAAVCPersistContext@@@Z (Ego_r + FableWin)
+delete	??3CThingGameObject@@SIXPAX@Z	004c73b0	00529ba0	agent BEH26 uSW: made-up binder spelling of the 0x00529BA0 local model (no PDB set has it); the thin row binds 0x004C73B0 self ??3CThing@@KIXPAX@Z

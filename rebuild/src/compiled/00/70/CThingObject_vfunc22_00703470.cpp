@@ -1,51 +1,53 @@
-// CThingObject::vfunc_22() -- false when the thing has interface 26 and that component's +0x10 link is set; otherwise true unless the thing was CreatedByOwnerThingCreation
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00703470, length 85 bytes (vtable 0x01264DCC slot 22).
-// Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x004365B0.
-// Layout (retail CThing): the interface presence bitset at +0x20, the sorted interface map
-// {first, last} at +0x44, the flag byte at +0x91 (bit 0 Dead, bit 1 CreatedByOwnerThingCreation:
-// PDB +0xa1). The CThing slot-22 default (0x004C7870) forwards to the driver component.
-// Shape: the landed 0x007504E0 out-parameter GetInterface template (presence word tested raw,
-// the key in the `push ecx` frame slot, the map in esi, end or a larger key -> the end entry,
-// the component through the out pointer); `!bitfield` gives `xor eax,eax ; mov al ; shr eax,1 ;
-// not eax ; and eax,1`.
-class CTCBase { public:
-    unsigned char _pad00[0x10];
-    void*         m_pLink;                  // +0x10
-};
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing { public:
-    virtual void v00();
-    unsigned char _pad04[0x1c];
-    unsigned long m_presentBits[9];         // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;             // +0x44
-    unsigned char _pad54[0x3d];
-    unsigned char Dead : 1;                 // +0x91 bit 0
-    unsigned char CreatedByOwnerThingCreation : 1;   // bit 1
-    bool GetInterface(long type, CTCBase** out)
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
-            ETCInterfaceType key = (ETCInterfaceType)(type);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(key);
-            if (it == map->end() || type < it->first)
-                it = map->end();
-            *out = it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingObject : public CThing { public:
-    virtual bool vfunc_22();
-};
+// CThingObject::IsEntitySerialisable() const -- an object held in an inventory is saved with it, not on its own: false when its inventory-item
+//   component (interface 26) has an owning inventory; otherwise serialisable unless it was created by its owner thing
+// Leaf: ?IsEntitySerialisable@CThingObject@@UBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00703470, 85 bytes, plain `ret`. ??_7CThingObject 0x01264DCC slot 22. Callee: the CVectorMap LowerBound
+//   0x004365B0 (the inline PeekTC lookup).
+// Respell (agent BEH26, 2026-12-06, for the 0x007031C0 ctor unit, landing beh25_uTN ruling 2): was the made-up ?vfunc_22@CThingObject@@UAE_NXZ over
+//   local CTCBase / CThing / CThingObject models; Ego_r.pdb + FableWin.pdb ?IsEntitySerialisable@CThingObject@@UBE_NXZ, the public virtual const
+//   override of CThing's slot 22 (engine/CThingObject.h FABLE_RETAIL_CTHINGOBJECT_VSLOTS2), on the shared engine/CThing.h PeekTC
+//   (FABLE_RETAIL_CTHING_GETTC_EXPANDED) and engine/CTCInventoryItem.h (StatGetInterfaceType TCI_INVENTORY_ITEM = 26, GetPInventory = PInventory +0x10).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CTHING_DTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
+#define FABLE_RETAIL_CTHING_OPERATORDELETE
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
+#define FABLE_RETAIL_CTHINGOBJECT_DEFINITION
+#define FABLE_RETAIL_CTHINGOBJECT_VSLOTS
+#define FABLE_RETAIL_CTHINGOBJECT_VSLOTS2
+#define FABLE_RETAIL_CTHINGOBJECT_ONCOLLISION
+#define FABLE_RETAIL_CTHINGOBJECT_ISFRAMEUPDATED
+#define FABLE_RETAIL_CTHINGOBJECT_ONHIT
+#define FABLE_RETAIL_CTHINGOBJECT_OVERRIDES
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_GIVE_ITEM_ACTION_PASS26
+#include "fable_string.h"
+#include "engine/CThingObject.h"
+#include "engine/CTCInventoryItem.h"
 
-bool CThingObject::vfunc_22()
+bool CThingObject::IsEntitySerialisable() const
 {
-    CTCBase* component;
-    if (GetInterface(26, &component) && component->m_pLink != 0)
+    const CTCInventoryItem* item;
+    if (PeekTC(&item) && item->GetPInventory())
         return false;
     return !CreatedByOwnerThingCreation;
 }

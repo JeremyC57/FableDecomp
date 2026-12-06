@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00529b00   RELOCATION_MATCH PASS   CThingSwitch
+00529b60   MATCH            PASS   ModifyHealth
+00529ba0   WARN STANDIN_LEAF ??_GCThingSwitch@@UAEPAXI@Z (catalog CThingSwitch::`scalar_deleting_destructor'; names another function)
+00529ba0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0083be30   MATCH            PASS   DrawPreparePrimitivesForRendering
+0083be40   MATCH            PASS   DrawGetEditDrawInfo
+0083c230   RELOCATION_MATCH PASS   SerialiseGameState
+0083cd70   RELOCATION_MATCH PASS   WorldUpdate
+
+WINS: 7
+  00529b00 RELOCATION_MATCH CThingSwitch::??0CThingSwitch@@QAE@XZ
+  00529b60 MATCH CThingSwitch::?ModifyHealth@CThingSwitch@@UAEXM_N@Z
+  00529ba0 RELOCATION_MATCH CThingSwitch::??_GCThingSwitch@@UAEPAXI@Z
+  0083be30 MATCH CThingSwitch::?DrawPreparePrimitivesForRendering@CThingSwitch@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  0083be40 MATCH CThingSwitch::?DrawGetEditDrawInfo@CThingSwitch@@UBE_NMPAVCEditEngineDrawInfo@@@Z
+  0083c230 RELOCATION_MATCH CThingSwitch::?SerialiseGameState@CThingSwitch@@MAE_NAAVCPersistContext@@@Z
+  0083cd70 RELOCATION_MATCH CThingSwitch::?WorldUpdate@CThingSwitch@@UAE_NXZ

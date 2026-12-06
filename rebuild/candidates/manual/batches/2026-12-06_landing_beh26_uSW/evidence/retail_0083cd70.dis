@@ -1,0 +1,90 @@
+83cd70:	push   ecx
+83cd71:	push   esi
+83cd72:	mov    esi,ecx
+83cd74:	call   0x838ba0
+83cd79:	cmp    al,0x1
+83cd7b:	jne    0x83cd80
+83cd7d:	pop    esi
+83cd7e:	pop    ecx
+83cd7f:	ret
+83cd80:	push   ebx
+83cd81:	push   edi
+83cd82:	mov    ecx,esi
+83cd84:	call   0x4c7ab0
+83cd89:	mov    edi,DWORD PTR [esi+0x18]
+83cd8c:	mov    ebx,DWORD PTR [esi+0x1c]
+83cd8f:	call   0x49d870
+83cd94:	cdq
+83cd95:	push   0x0
+83cd97:	add    eax,edi
+83cd99:	push   0x5
+83cd9b:	adc    edx,ebx
+83cd9d:	push   edx
+83cd9e:	push   eax
+83cd9f:	call   0xbfebb0
+83cda4:	or     eax,edx
+83cda6:	jne    0x83ce31
+83cdac:	lea    eax,[esp+0xc]
+83cdb0:	push   eax
+83cdb1:	mov    ecx,esi
+83cdb3:	call   0x83c1e0
+83cdb8:	mov    ecx,DWORD PTR [eax]
+83cdba:	mov    eax,DWORD PTR [esp+0xc]
+83cdbe:	test   eax,eax
+83cdc0:	mov    edi,DWORD PTR [ecx+0x70]
+83cdc3:	je     0x83cde3
+83cdc5:	mov    ebx,DWORD PTR [eax+0x4]
+83cdc8:	mov    ecx,eax
+83cdca:	add    eax,0x4
+83cdcd:	dec    ebx
+83cdce:	mov    edx,ebx
+83cdd0:	test   edx,edx
+83cdd2:	mov    DWORD PTR [eax],ebx
+83cdd4:	jne    0x83cddb
+83cdd6:	mov    edx,DWORD PTR [ecx]
+83cdd8:	call   DWORD PTR [edx+0x4]
+83cddb:	mov    DWORD PTR [esp+0xc],0x0
+83cde3:	lea    eax,[edi-0x1]
+83cde6:	cmp    eax,0x4
+83cde9:	ja     0x83ce31
+83cdeb:	jmp    DWORD PTR [eax*4+0x83ce38]
+83cdf2:	mov    ecx,esi
+83cdf4:	call   0x83ca90
+83cdf9:	pop    edi
+83cdfa:	pop    ebx
+83cdfb:	xor    al,al
+83cdfd:	pop    esi
+83cdfe:	pop    ecx
+83cdff:	ret
+83ce00:	mov    ecx,esi
+83ce02:	call   0x83c690
+83ce07:	pop    edi
+83ce08:	pop    ebx
+83ce09:	xor    al,al
+83ce0b:	pop    esi
+83ce0c:	pop    ecx
+83ce0d:	ret
+83ce0e:	mov    ecx,esi
+83ce10:	call   0x83c800
+83ce15:	pop    edi
+83ce16:	pop    ebx
+83ce17:	xor    al,al
+83ce19:	pop    esi
+83ce1a:	pop    ecx
+83ce1b:	ret
+83ce1c:	mov    ecx,esi
+83ce1e:	call   0x83c990
+83ce23:	pop    edi
+83ce24:	pop    ebx
+83ce25:	xor    al,al
+83ce27:	pop    esi
+83ce28:	pop    ecx
+83ce29:	ret
+83ce2a:	mov    ecx,esi
+83ce2c:	call   0x83be90
+83ce31:	pop    edi
+83ce32:	pop    ebx
+83ce33:	xor    al,al
+83ce35:	pop    esi
+83ce36:	pop    ecx
+83ce37:	ret

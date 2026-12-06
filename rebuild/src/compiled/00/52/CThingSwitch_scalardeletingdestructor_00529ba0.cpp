@@ -1,38 +1,13 @@
-// CThingSwitch::`scalar deleting destructor'(unsigned int) -- destroys the two CCharString members and the CThingGameObject base, then frees through the CThing class operator delete
-// Leaf: ??_GCThingSwitch
-// Retail: Fable.exe 0x00529BA0, 52 bytes; CThingSwitch vtable 0x012453FC slot 0 (rtti-vtables.tsv).
-// Callees: CCharString::~CCharString 0x0099EAE0 (TriggerableObjectScriptName, then EnvironmentDef),
-// CThingGameObject::~CThingGameObject 0x00838A00, the CThing class operator delete 0x004C73B0 (__fastcall:
-// the object in ecx; it forwards to operator delete[]).
-// Retail layout: Ego_r.pdb CThingSwitch EnvironmentDef +0xec / TriggerableObjectScriptName +0xf8 sit 0x18
-// lower in retail (+0xd4 / +0xe0; the CThing/CThingPhysical shrink), so CThingGameObject is 0xd0 bytes.
-// Shape: CThingSwitch declares no destructor -- the compiler-generated one stores no vtable and calls the
-// members' destructors in reverse order then the base's; a `new CThingSwitch` factory pulls the vtable
-// (and so the `??_G`) into the TU.
-class CCharString { public:
-    void* m_pData;
-    CCharString();
-    ~CCharString();                                      // 0x0099EAE0
-};
-
-class CThingGameObject { public:
-    unsigned char _body[0xd0 - 4];
-    CThingGameObject();
-    virtual ~CThingGameObject();                         // 0x00838A00
-    static void* operator new(unsigned int size);
-    static void __fastcall operator delete(void* p);     // 0x004C73B0
-};
-
-class CThingSwitch : public CThingGameObject { public:
-    float         TriggerRadius;                         // +0xd0
-    CCharString   EnvironmentDef;                        // +0xd4
-    float         TimeToChangeEnvironmentDef;            // +0xd8
-    bool          Triggered;                             // +0xdc
-    CCharString   TriggerableObjectScriptName;           // +0xe0
-    long          TimesTriggered;                        // +0xe4
-};
-
-CThingSwitch* NewThingSwitch()
-{
-    return new CThingSwitch;
-}
+// CThingSwitch::`scalar deleting destructor' (??_G) -- the compiler-generated ~CThingSwitch inlined (no vptr store: ~CCharString on
+//   TriggerableObjectScriptName +0xE0 then EnvironmentDef +0xD4, ~CThingGameObject 0x00838A00), then CThing::operator delete 0x004C73B0
+//   when bit 0 is set
+// Leaf: ??_GCThingSwitch@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00529BA0, 52 bytes: push esi ; mov esi,ecx ; lea ecx,[esi+0E0h] ; call 0x0099EAE0 ;
+//   lea ecx,[esi+0D4h] ; call 0x0099EAE0 ; mov ecx,esi ; call 0x00838A00 ; test [esp+8],1 ; je ; mov ecx,esi ; call 0x004C73B0 ;
+//   mov eax,esi ; pop esi ; ret 4. ??_7CThingSwitch 0x012453FC slot 0.
+// Port (agent BEH26, 2026-12-06, the 0x00529B00 unit): was local CCharString / CThingGameObject / CThingSwitch models behind a made-up
+//   NewThingSwitch factory (strict headers: HEADER_POLICY); now a thin row of the ctor row 0x00529B00, whose TU (retail's: the ctor and this
+//   ??_G sit together at 0x00529B00..0x00529BD3) emits ??_7CThingSwitch and this ??_G with the implicit destructor inlined (Ego_r + FableWin
+//   type records: ~CThingSwitch public virtual compiler-generated), and reaches ??3CThing@@KIXPAX@Z through FABLE_RETAIL_CTHING_OPERATORDELETE.
+//   ??_GCThingSwitch@@UAEPAXI@Z: FableWin.pdb (0x01D3F7C0), one PDB set; the Leaf line was the truncated `??_GCThingSwitch`.
+#include "../src/compiled/00/52/CThingSwitch_CThingSwitch_00529b00.cpp"

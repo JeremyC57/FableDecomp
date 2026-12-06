@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00702d00	ACCEPT	?vfunc_40@CThingObject@@QAEJXZ	?GetFloorMaterial@CThingObject@@UBEJXZ	agent BEH26 uOBs; MATCH + test PASS (strict leaf, strict headers)
+00703470	ACCEPT	?vfunc_22@CThingObject@@UAE_NXZ	?IsEntitySerialisable@CThingObject@@UBE_NXZ	agent BEH26 uOBs; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

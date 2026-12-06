@@ -1,0 +1,10 @@
+address	name	evidence
+00529b00	CThingSwitch::CThingSwitch	Landed self (PDB), landing_beh26_uSW
+0083c230	CThingSwitch::SerialiseGameState	Landed self (PDB), landing_beh26_uSW
+0083cd70	CThingSwitch::WorldUpdate	Landed self (PDB), landing_beh26_uSW
+0083be40	CThingSwitch::DrawGetEditDrawInfo	Landed self (PDB), landing_beh26_uSW
+0083be30	CThingSwitch::DrawPreparePrimitivesForRendering	Landed self (PDB), landing_beh26_uSW
+00529b60	CThingSwitch::ModifyHealth	Landed self (PDB), landing_beh26_uSW
+00529ba0	CThingSwitch::`scalar_deleting_destructor'	Landed self (PDB), landing_beh26_uSW
+00702d00	CThingObject::GetFloorMaterial	Landed self (PDB), landing_beh26_uOBs
+00703470	CThingObject::IsEntitySerialisable	Landed self (PDB), landing_beh26_uOBs

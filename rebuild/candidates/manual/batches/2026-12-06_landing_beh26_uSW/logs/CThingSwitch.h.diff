@@ -1,0 +1,63 @@
+--- rebuild/include/engine/CThingSwitch.h	2026-12-06 19:43:31.412786280 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentBEH26/runs/uSW/HEADERS/engine/CThingSwitch.h	2026-12-06 19:50:05.401388481 +0000
+@@ -55,6 +55,60 @@
+     virtual bool OnCreate();                                             // slot 8, 0x0083BE20
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTHINGSWITCH_CTOR
++    // Opt-in (agent BEH26, 2026-12-06, row 0x00529B00 CThingSwitch::CThingSwitch, landing beh25_uTN ruling 2): ??0CThingSwitch@@QAE@XZ
++    // (FableWin.pdb 0x01D3F5C0, one PDB set; Ego_r and FableWin type records: user-declared public default ctor, the destructor
++    // public virtual compiler-generated, so none is declared here). Out of line in retail at 0x00529B00 (CThingPhysical(9) 0x005296B0,
++    // the inline CThingGameObject layer, EnvironmentDef / TriggerableObjectScriptName constructed). Needs FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR.
++public:
++    CThingSwitch();                                                      // 0x00529B00
++#endif
++#ifdef FABLE_RETAIL_CTHINGSWITCH_TRIGGERS
++    // Opt-in (agent BEH26, 2026-12-06, row 0x0083CD70 CThingSwitch::WorldUpdate): the five protected trigger handlers WorldUpdate
++    // dispatches on the def's TriggerType, Ego_r.pdb + FableWin.pdb spellings (?<name>@CThingSwitch@@IAEXXZ). Declarations only.
++protected:
++    void SwitchTriggerPlayerOnlyOnceInArea();                            // 0x0083CA90
++    void SwitchTriggerPlayerOnlyMultipleTimesInArea();                   // 0x0083C690
++    void TriggerPlayerResetWhenLeaves();                                 // 0x0083C800
++    void TriggerSetPlayerAreaName();                                     // 0x0083C990
++    void TriggerSetEnvironment();                                        // 0x0083BE90
++public:
++#endif
++#ifdef FABLE_RETAIL_CTHINGSWITCH_OVERRIDES
++    // Opt-in (agent BEH26, 2026-12-06, row 0x00529B00 CThingSwitch::CThingSwitch): the CThingSwitch slot owners of the retail vftable
++    // 0x012453FC (72 slots, RTTI) that the opt-ins above leave undeclared, so the ??_7CThingSwitch@@6B@ the ctor emits names retail's
++    // slots. Needs FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES. Spellings and access: Ego_r.pdb + FableWin.pdb (one PDB set where marked).
++    // Declarations only: the overrides add no slot and no layout; OnThingWithScriptNameApplied is CThingSwitch's own new slot 71.
++protected:
++    virtual bool SerialiseGameState(class CPersistContext& context);    // slot 3, 0x0083C230 (MAE)
++public:
++    virtual bool WorldUpdate();                                          // slot 19, 0x0083CD70
++    virtual bool DrawGetEditDrawInfo(float p0, class CEditEngineDrawInfo* p1) const;   // slot 25, 0x0083BE40
++    virtual bool DrawIsDrawable() const;                                 // slot 27, 0x0083BE50
++    virtual bool DrawPreparePrimitivesForRendering(const class CEnginePrimitivePrepareInfo& info);   // slot 36, 0x0083BE30
++    virtual void ModifyHealth(float amount, bool from_hit);              // slot 59, 0x00529B60 (FableWin only: one PDB set)
++#ifndef FABLE_RETAIL_CTHINGSWITCH_SAVE
++    virtual void Save(CCharString& script);                              // slot 2, 0x0083BF90
++#endif
++#ifndef FABLE_RETAIL_CTHINGSWITCH_ONCREATE
++    virtual bool OnCreate();                                             // slot 8, 0x0083BE20
++#endif
++#ifndef FABLE_RETAIL_CTHINGSWITCH_VSLOTS
++    virtual bool IsEntitySerialisable() const;                           // slot 22, 0x00529B50 (FableWin only: one PDB set)
++    virtual bool IsUsingTriggerRadius() const;                           // slot 61, 0x00529B70 (FableWin only: one PDB set)
++#endif
++#ifndef FABLE_RETAIL_CTHINGSWITCH_VSLOTS2
++    virtual float GetTriggerRadius() const;                              // slot 62, 0x00529B80
++    virtual void SetTriggerRadius(float);                                // slot 63, 0x00529B90
++#endif
++    virtual void OnThingWithScriptNameApplied(const CCharString& name, const class C3DVector& pos, class CThingCreatureBase& thing);   // slot 71, 0x0083CC10
++#ifndef FABLE_RETAIL_CTHINGSWITCH_LEVELSCRIPT_PASS26
++protected:
++    virtual bool ConstructFromLevelScript(const char* script);          // slot 4, 0x0083C2D0 (MAE)
++public:
++#endif
++public:
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(42, sizeof(CThingSwitch)==0xe8);
+ #endif

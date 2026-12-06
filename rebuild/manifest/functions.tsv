@@ -18202,7 +18202,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00702cc0	CanBlockNavigatingCreature	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00702cd0	CanBlockUpperLevelNavigatingCreature	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00702ce0	ResetDieOffTimer	CThingObject	__thiscall	void	1	CThingObject *	1	yes	accepted									
-00702d00	vfunc_40	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00702d00	GetFloorMaterial	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00702d10	DrawGetEditDrawInfo	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00702e00	CViewBase_GetRotationDegrees	_global	unknown	undefined	0		0	yes	accepted									
 00702ff0	GetProperties	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -18216,7 +18216,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007031c0	CThingObject	CThingObject	__thiscall	undefined	1	CThingObject *	0	yes	accepted									
 00703210	Create	CThingObject	__fastcall	CThingObject *	6	long,C3DVector *,long,CRightHandedSet *,ulong,CCharString *	1	yes	accepted									
 007032f0	OnCreate	CThingObject	__thiscall	bool	1	CThingObject *	1	yes	accepted									
-00703470	vfunc_22	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00703470	IsEntitySerialisable	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007034d0	WorldUpdateWeaponTrails	CThingObject	unknown	undefined	0		0	yes	accepted									
 00703590	DrawPreparePrimitivesForRendering	CThingObject	__thiscall	bool	2	CThingObject *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
 00703780	vfunc_64	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

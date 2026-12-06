@@ -1,0 +1,15 @@
+529ba0:	push   esi
+529ba1:	mov    esi,ecx
+529ba3:	lea    ecx,[esi+0xe0]
+529ba9:	call   0x99eae0
+529bae:	lea    ecx,[esi+0xd4]
+529bb4:	call   0x99eae0
+529bb9:	mov    ecx,esi
+529bbb:	call   0x838a00
+529bc0:	test   BYTE PTR [esp+0x8],0x1
+529bc5:	je     0x529bce
+529bc7:	mov    ecx,esi
+529bc9:	call   0x4c73b0
+529bce:	mov    eax,esi
+529bd0:	pop    esi
+529bd1:	ret    0x4

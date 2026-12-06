@@ -1,0 +1,10 @@
+address	kind	note
+00529b00	port	ctor on the shared headers (the 0x00837C70 opt-in set + CThingSwitch _CTOR / new _OVERRIDES); binds ??0CThingPhysical@@QAE@K@Z at 0x005296B0 (was the local ??0CThing@@QAE@J@Z); no destructor declared (compiler-generated in Ego_r + FableWin), so the TU's ??_GCThingSwitch is retail's 52-byte implicit form
+00529ba0	port	thin row of 0x00529B00 (was a local model behind a made-up NewThingSwitch factory, HEADER_POLICY under strict headers); Leaf `??_GCThingSwitch` -> full ??_GCThingSwitch@@UAEPAXI@Z (FableWin, one PDB set); self unchanged
+0083c230	respell	?SerialiseGameState@CThingSwitch@@QAE_NPAVCPersistContext@@@Z (made-up) -> MAE_NAAV (Ego_r + FableWin); binds ?SerialiseGameState@CThingPhysical@@UAE_NAAVCPersistContext@@@Z (T3 nf310 line 1021 binder; TABLE_CHANGES deletes the made-up QAE binder)
+0083cd70	respell	?WorldUpdate@CThingSwitch@@QAEEXZ (made-up) -> UAE_NXZ (Ego_r + FableWin); binds PeekWorld / GetFrame / PeekDefinition / the five IAEXXZ trigger handlers in their PDB spellings
+0083be40	respell	?DrawGetEditDrawInfo@CThingSwitch@@QAE_NHH@Z (made-up) -> UBE_NMPAVCEditEngineDrawInfo@@@Z (Ego_r + FableWin)
+0083be30	respell	?DrawPreparePrimitivesForRendering@CThingSwitch@@QAE_NH@Z (made-up) -> UAE_NABVCEnginePrimitivePrepareInfo@@@Z (Ego_r + FableWin)
+00529b60	respell	?ModifyHealth@CThingSwitch@@QAEXHH@Z (made-up) -> UAEXM_N@Z (FableWin, one PDB set)
+00702d00	respell	?vfunc_40@CThingObject@@QAEJXZ (made-up) -> ?GetFloorMaterial@CThingObject@@UBEJXZ (Ego_r + FableWin); port onto engine/CThingObject.h _DEFINITION + CThingObjectDef.h _VALIDATE
+00703470	respell	?vfunc_22@CThingObject@@UAE_NXZ (made-up) -> ?IsEntitySerialisable@CThingObject@@UBE_NXZ (Ego_r + FableWin); port onto engine/CThing.h PeekTC + engine/CTCInventoryItem.h

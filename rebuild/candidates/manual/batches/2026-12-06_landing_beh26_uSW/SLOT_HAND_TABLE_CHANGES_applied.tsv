@@ -1,0 +1,21 @@
+action	symbol	target	witness	note
+add	?Save@CThingSwitch@@UAEXAAVCCharString@@@Z	0083bf90	00529b00	agent BEH26 uSW: ??_7CThingSwitch slot 2 (0x012453FC), derived from the ctor object
+add	?ConstructFromLevelScript@CThingSwitch@@MAE_NPBD@Z	0083c2d0	00529b00	agent BEH26 uSW: ??_7CThingSwitch slot 4 (0x012453FC), derived from the ctor object
+add	?OnCreate@CThingSwitch@@UAE_NXZ	0083be20	00529b00	agent BEH26 uSW: ??_7CThingSwitch slot 8 (0x012453FC), derived from the ctor object
+add	?IsEntitySerialisable@CThingSwitch@@UBE_NXZ	00529b50	00529b00	agent BEH26 uSW: ??_7CThingSwitch slot 22 (0x012453FC), derived from the ctor object
+add	?DrawIsDrawable@CThingSwitch@@UBE_NXZ	0083be50	00529b00	agent BEH26 uSW: ??_7CThingSwitch slot 27 (0x012453FC), derived from the ctor object
+add	?IsUsingTriggerRadius@CThingSwitch@@UBE_NXZ	00529b70	00529b00	agent BEH26 uSW: ??_7CThingSwitch slot 61 (0x012453FC), derived from the ctor object
+add	?GetTriggerRadius@CThingSwitch@@UBEMXZ	00529b80	00529b00	agent BEH26 uSW: ??_7CThingSwitch slot 62 (0x012453FC), derived from the ctor object
+add	?SetTriggerRadius@CThingSwitch@@UAEXM@Z	00529b90	00529b00	agent BEH26 uSW: ??_7CThingSwitch slot 63 (0x012453FC), derived from the ctor object
+add	?OnThingWithScriptNameApplied@CThingSwitch@@UAEXABVCCharString@@ABVC3DVector@@AAVCThingCreatureBase@@@Z	0083cc10	00529b00	agent BEH26 uSW: ??_7CThingSwitch slot 71 (0x012453FC), derived from the ctor object
+add	?ModifyHealth@CThingSwitch@@UAEXM_N@Z	00529b60	00529b00	HP26 slot witness: ??_7CThingSwitch@@6B@ slot 59 emitted by landed row 00529b00 (self; target agree_pdb)
+add	?DrawPreparePrimitivesForRendering@CThingSwitch@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	0083be30	00529b00	HP26 slot witness: ??_7CThingSwitch@@6B@ slot 36 emitted by landed row 00529b00 (self; target agree_pdb)
+add	?DrawGetEditDrawInfo@CThingSwitch@@UBE_NMPAVCEditEngineDrawInfo@@@Z	0083be40	00529b00	HP26 slot witness: ??_7CThingSwitch@@6B@ slot 25 emitted by landed row 00529b00 (self; target agree_pdb)
+add	?SerialiseGameState@CThingSwitch@@MAE_NAAVCPersistContext@@@Z	0083c230	00529b00	HP26 slot witness: ??_7CThingSwitch@@6B@ slot 3 emitted by landed row 00529b00 (self; target agree_pdb)
+add	?WorldUpdate@CThingSwitch@@UAE_NXZ	0083cd70	00529b00	HP26 slot witness: ??_7CThingSwitch@@6B@ slot 19 emitted by landed row 00529b00 (self; target agree_pdb)
+add	?TriggerSetEnvironment@CThingSwitch@@IAEXXZ	0083be90	0083cd70	NF501 witness: leaf relocation of landed row 0083cd70 (func, self; target agree_pdb)
+add	?PeekDefinition@CThingSwitch@@IBE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZ	0083c1e0	0083cd70	NF501 witness: leaf relocation of landed row 0083cd70 (func, self; target agree_pdb)
+add	?SwitchTriggerPlayerOnlyMultipleTimesInArea@CThingSwitch@@IAEXXZ	0083c690	0083cd70	NF501 witness: leaf relocation of landed row 0083cd70 (func, self; target agree_pdb)
+add	?TriggerPlayerResetWhenLeaves@CThingSwitch@@IAEXXZ	0083c800	0083cd70	NF501 witness: leaf relocation of landed row 0083cd70 (func, self; target agree_pdb)
+add	?TriggerSetPlayerAreaName@CThingSwitch@@IAEXXZ	0083c990	0083cd70	NF501 witness: leaf relocation of landed row 0083cd70 (func, self; target agree_pdb)
+add	?SwitchTriggerPlayerOnlyOnceInArea@CThingSwitch@@IAEXXZ	0083ca90	0083cd70	NF501 witness: leaf relocation of landed row 0083cd70 (func, self; target agree_pdb)

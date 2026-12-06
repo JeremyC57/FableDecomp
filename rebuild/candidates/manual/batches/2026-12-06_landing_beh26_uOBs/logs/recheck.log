@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00702d00   MATCH            PASS   vfunc_40
+00703470   RELOCATION_MATCH PASS   vfunc_22
+
+WINS: 2
+  00702d00 MATCH CThingObject::?GetFloorMaterial@CThingObject@@UBEJXZ
+  00703470 RELOCATION_MATCH CThingObject::?IsEntitySerialisable@CThingObject@@UBE_NXZ
