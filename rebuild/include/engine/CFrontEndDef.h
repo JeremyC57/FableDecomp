@@ -24,6 +24,17 @@ public:
 public: virtual unsigned long GetSizeofClass();                              // 0x00431E30 (slot 20)
 public:
 #endif
+#ifdef FABLE_RETAIL_CFRONTENDDEF_ALLOC
+// Opt-in (DEF6, 2026-12-06, row 0x00433080 CFrontEndDef::Alloc; use with _TRANSFER and _HP28_DECLS): Ego_r.pdb + FableWin.pdb
+// ?Alloc@CFrontEndDef@@SIPAVCDefClassBase@@XZ and ?Copy@CFrontEndDef@@UAEXPBVCDefClassBase@@@Z (retail vftable 0x01230FBC slot 19 = 0x00432E50);
+// both PDBs' type records mark ~CFrontEndDef user-declared (public virtual), the default ctor compiler-generated (R1: not declared). The
+// destructor is inline: retail ??_G 0x00431E40 (slot 0) expands it (vector<CCharString> dtor 0x00414EA0, then ~CParentDefClassBase 0x00430300),
+// as the landed ??_G row models it. Declarations only; no layout change.
+public: static CDefClassBase* FABLE_FASTCALL Alloc();
+public: virtual void Copy(const CDefClassBase*);
+public: virtual ~CFrontEndDef() { }
+public:
+#endif
     std::vector<CCharString> vAttractModeMovie;                               // +0x3C
     long ErrorMessageBackgroundGraphic;                                       // +0x48
     long ButtonABigGraphic;                                                   // +0x4C

@@ -1,0 +1,3 @@
+question	rows blocked
+b1 vftable slots: 0x00432E00 / 0x0045D613 emit the PDB spellings ??_GCUIIconsDef@NUISystem@@UAEPAXI@Z, ?GetSizeofClass@CUIIconsDef@NUISystem@@UAEKXZ, ??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z in their vftables while the landed rows at those retail addresses (0x00431DD0, 0x00431C20, 0x00456948) define stand-in spellings (NAME_FIXES). No table line binds those slot addresses, so relsym / vtgate pass (PDB names). Land the rows now (the respell follows) or after the three respells?	0x00432E00, 0x0045D613 (no hold taken)
+0x00404C70 CIME::ProcessWinMessage: its callees 0x00CB48A0 / 0x00CB3570 are DXUT IME vendor code (catalog ImeUi_ProcessMessage / ImeUi_ToggleLanguageBar), neither landed nor bound; toolchain_library proof or C names first?	0x00404C70

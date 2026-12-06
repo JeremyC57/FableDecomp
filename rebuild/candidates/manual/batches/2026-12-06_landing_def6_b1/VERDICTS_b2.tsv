@@ -1,0 +1,3 @@
+address	class	verdict	reason	headers
+008f5d40	NHitLocationCodelets::HLCStrawDummy	RELOCATION_MATCH	PASS strict; GetTC expanded as landed HLCDragon; new function-local static (TABLE_CHANGES add); pk NEQ 0	- (shared headers unchanged)
+0056e974	CancelUndoStat	RELOCATION_MATCH	PASS strict; shared NUISystem headers (sibling CancelUndoAbility 0x0056E866 is a row-local model, same bytes); pk NEQ 0, EQ 0	- (shared headers unchanged)

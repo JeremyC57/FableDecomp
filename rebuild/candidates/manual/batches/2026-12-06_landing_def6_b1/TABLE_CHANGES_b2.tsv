@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?s_hit_animation_priority@?1??HLCStrawDummy@NHitLocationCodelets@@YIXAAVCThing@@ABVCHitParameters@@@Z@4JA	013baff0	008f5d40	zero-initialised long read and written only by 0x008F5D40 (two references 0x008F5DCD / 0x008F5DDD); descriptive name (no PDB set / FSE / EgoCore names it)

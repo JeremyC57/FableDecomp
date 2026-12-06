@@ -1,0 +1,15 @@
+  00433080 RELOCATION_MATCH CFrontEndDef::?Alloc@CFrontEndDef@@SIPAVCDefClassBase@@XZ
+  0045d613 RELOCATION_MATCH CHeroPostcardGeneratorDef::?Alloc@CHeroPostcardGeneratorDef@@SIPAVCDefClassBase@@XZ
+  008f5d40 RELOCATION_MATCH NHitLocationCodelets::?HLCStrawDummy@NHitLocationCodelets@@YIXAAVCThing@@ABVCHitParameters@@@Z
+  0056e974 RELOCATION_MATCH global::?CancelUndoStat@@YIXXZ
+  0062a050 RELOCATION_MATCH CWorld::?EAChargeUpWillSpell@CWorld@@QAEXPBVCGameEvent@@@Z
+  0062c570 RELOCATION_MATCH CWorld::?EAControlledCreatureLightning@CWorld@@QAEXPBVCGameEvent@@@Z
+  00636b70 RELOCATION_MATCH CPlayer::?InitModePCProjectileWeaponThirdPersonAiming@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+LANDED 7 wins into src/compiled + tests + catalog + oracle
+  CFrontEndDef_Alloc_00433080
+  CHeroPostcardGeneratorDef_Alloc_0045d613
+  NHitLocationCodelets_HLCStrawDummy_008f5d40
+  global_CancelUndoStat_0056e974
+  CWorld_EAChargeUpWillSpell_0062a050
+  CWorld_EAControlledCreatureLightning_0062c570
+  CPlayer_InitModePCProjectileWeaponThirdPersonAiming_00636b70

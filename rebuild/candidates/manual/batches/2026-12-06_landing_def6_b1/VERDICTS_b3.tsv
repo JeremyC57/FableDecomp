@@ -1,0 +1,3 @@
+address	class	verdict	reason	headers
+0062a050	CWorld::EAChargeUpWillSpell	RELOCATION_MATCH	PASS strict; old blocker (CPlayerGui +0xF6/+0xFD) gone: shared CSubtitleRenderer IsDisplayingText / IsInCutscene accessors; pk NEQ 0; relsym 0; vtgate 0 unbound	- (shared headers unchanged)
+0062c570	CWorld::EAControlledCreatureLightning	RELOCATION_MATCH	PASS strict; same form; CTCHeroRangedAttacks.h FIRE_RANGED_WEAPON model; pk NEQ 0; relsym 0; vtgate 0 unbound	- (shared headers unchanged)

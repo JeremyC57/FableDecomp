@@ -1,0 +1,8 @@
+address	name	evidence
+00433080	CFrontEndDef::Alloc	Leaf symbol of the landed source (?Alloc@CFrontEndDef@@SIPAVCDefClassBase@@XZ), PDB
+0045d613	CHeroPostcardGeneratorDef::Alloc	Leaf symbol of the landed source (?Alloc@CHeroPostcardGeneratorDef@@SIPAVCDefClassBase@@XZ), PDB
+0056e974	CancelUndoStat	Leaf symbol of the landed source (?CancelUndoStat@@YIXXZ), PDB
+0062a050	CWorld::EAChargeUpWillSpell	Leaf symbol of the landed source (?EAChargeUpWillSpell@CWorld@@QAEXPBVCGameEvent@@@Z), PDB
+0062c570	CWorld::EAControlledCreatureLightning	Leaf symbol of the landed source (?EAControlledCreatureLightning@CWorld@@QAEXPBVCGameEvent@@@Z), PDB
+00636b70	CPlayer::InitModePCProjectileWeaponThirdPersonAiming	Leaf symbol of the landed source (?InitModePCProjectileWeaponThirdPersonAiming@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z), PDB
+008f5d40	NHitLocationCodelets::HLCStrawDummy	Leaf symbol of the landed source (?HLCStrawDummy@NHitLocationCodelets@@YIXAAVCThing@@ABVCHitParameters@@@Z), PDB

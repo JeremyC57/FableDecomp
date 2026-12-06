@@ -1,0 +1,13 @@
+address	leaf	verdict	reason
+0062ae50	?EAControlledCreatureZTarget@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (callee misnamed)	??0CCreatureAction_ActivateZTarget 0x00842460 landed in pointer form; PDBs give AAV (NAME_FIXES; BEH header set)
+0062ca20	?EAToggleViewHeroMode@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (callee misnamed)	??0CCreatureAction_SheatheItemToInventory 0x0069FFD0 landed PAV; table + PDBs AAV (NAME_FIXES)
+0062d190	?EAUseProjectileWeaponThirdPerson@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (callee misnamed)	??0CCreatureAction_HeroRangedWeaponUseDummy 0x0062E9B0 landed PAV, global namespace; PDBs: anonymous namespace ?A0xe59e1aad, AAV (NAME_FIXES)
+0062d3d0	?EAControlledCreatureRoll@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (callee misnamed)	??0CCombatAction_ControlledStrafeJump 0x0085C190 landed PAV; PDBs AAV/AAV/ABV/ABV (NAME_FIXES). 0x009F17A0 is no longer a blocker (landed as the table spelling)
+0062bb70	?EAControlledCreatureUnsheatheRangedWeapon@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (callee misnamed)	dtor 0x005CC091 landed as stand-in ??1CAggregate_005cc091; PDBs ??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ (NAME_FIXES; table needs replace)
+0062b8e0	?EAControlledCreatureUnsheatheMeleeWeapon@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (callee misnamed)	0x005CC091 as above; 0x005DAA00 CTCWeapon::IsMeleeWeapon and 0x004379A0 (landed ?Run@T@@) reasons inherited from DEF t1b, not re-checked
+0062b5b0	?EACreatureUseObject@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (callee misnamed)	dtor 0x006290E0 landed as ?DestroyMembers@CCreatureAction_006290e0@@QAEXXZ; FableWin ??1CCreatureAction_UseObject@@UAE@XZ (NAME_FIXES)
+0062a180	?EAControlledCreaturePlayerInteraction@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (callees)	1492 bytes; 0x00661E80 IsInMelee not landed; five CCreatureAction_PlayerInteraction* ctors / stand-in dtors (DEF t1b, not re-checked)
+0062aa70	?EAControlledCreatureStopSneaking@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (callee unnamed)	0x00746EB0 (CTCStealth TC 54: `return !Owner->(0x0085EF70)()`) unlanded and unnamed; action ctor 0x0062D7F0 now landed (reference form)
+0062ab00	?EAControlledCreatureStartSneaking@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (callee unnamed)	same as 0x0062AA70 (ctor 0x0062D740 landed)
+00404c70	?ProcessWinMessage@CIME@NUISystem@@SI_NPAUHWND__@@IIJAAJ@Z	HELD (ruling)	vendor DXUT IME callees 0x00CB48A0 / 0x00CB3570 unlanded, unbound (RULINGS_NEEDED)
+0062cbb0	?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z	NOT ATTEMPTED (context)	0x0062E840 GetAllThings has landed: authorable now; 673 bytes, 17 distinct callees

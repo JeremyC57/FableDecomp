@@ -411145,6 +411145,55 @@ $catalog = @(
         TestSource = '00/90/CAIStateGroupMinionReactToCrimeFromSleep_Alloc_009028e3_test.cpp'
         PassPattern = '009028e3_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00433080'
+        Module = 'CFrontEndDef'
+        Source = '00/43/CFrontEndDef_Alloc_00433080.cpp'
+        TestSource = '00/43/CFrontEndDef_Alloc_00433080_test.cpp'
+        PassPattern = '00433080_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0045d613'
+        Module = 'CHeroPostcardGeneratorDef'
+        Source = '00/45/CHeroPostcardGeneratorDef_Alloc_0045d613.cpp'
+        TestSource = '00/45/CHeroPostcardGeneratorDef_Alloc_0045d613_test.cpp'
+        PassPattern = '0045d613_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008f5d40'
+        Module = 'NHitLocationCodelets'
+        Source = '00/8f/NHitLocationCodelets_HLCStrawDummy_008f5d40.cpp'
+        TestSource = '00/8f/NHitLocationCodelets_HLCStrawDummy_008f5d40_test.cpp'
+        PassPattern = '008f5d40_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0056e974'
+        Module = 'global'
+        Source = '00/56/global_CancelUndoStat_0056e974.cpp'
+        TestSource = '00/56/global_CancelUndoStat_0056e974_test.cpp'
+        PassPattern = '0056e974_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062a050'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAChargeUpWillSpell_0062a050.cpp'
+        TestSource = '00/62/CWorld_EAChargeUpWillSpell_0062a050_test.cpp'
+        PassPattern = '0062a050_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062c570'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureLightning_0062c570.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureLightning_0062c570_test.cpp'
+        PassPattern = '0062c570_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00636b70'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_InitModePCProjectileWeaponThirdPersonAiming_00636b70.cpp'
+        TestSource = '00/63/CPlayer_InitModePCProjectileWeaponThirdPersonAiming_00636b70_test.cpp'
+        PassPattern = '00636b70_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

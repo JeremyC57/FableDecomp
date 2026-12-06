@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00636b70	CPlayer::InitModePCProjectileWeaponThirdPersonAiming	RELOCATION_MATCH	PASS strict; header-based InitMode form (PLAYER_INPUTPROCESSES), first compile; pk NEQ 0; relsym 0; vtgate 0 unbound; include closure = repo	- (shared headers unchanged)

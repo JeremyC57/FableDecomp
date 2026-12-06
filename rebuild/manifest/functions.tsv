@@ -58483,3 +58483,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005272e0	CThingAICreature::Alloc	CThingAICreature	unknown	undefined	0		0			discovered	function_partition							
 0052b880	CThingPlayerCreature::Alloc	CThingPlayerCreature	unknown	undefined	0		0			discovered	function_partition							
 009028e3	CAIStateGroup_MinionReactToCrimeFromSleep::Alloc	CAIStateGroup_MinionReactToCrimeFromSleep	unknown	undefined	0		0			discovered	function_partition							
+00433080	CFrontEndDef::Alloc	CFrontEndDef	unknown	undefined	0		0			discovered	function_partition							
+0045d613	CHeroPostcardGeneratorDef::Alloc	CHeroPostcardGeneratorDef	unknown	undefined	0		0			discovered	function_partition							
+008f5d40	NHitLocationCodelets::HLCStrawDummy	NHitLocationCodelets	unknown	undefined	0		0			discovered	function_partition							
+0056e974	global::CancelUndoStat	global	unknown	undefined	0		0			discovered	function_partition							
+0062a050	CWorld::EAChargeUpWillSpell	CWorld	unknown	undefined	0		0			discovered	function_partition							
+0062c570	CWorld::EAControlledCreatureLightning	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00636b70	CPlayer::InitModePCProjectileWeaponThirdPersonAiming	CPlayer	unknown	undefined	0		0			discovered	function_partition							
