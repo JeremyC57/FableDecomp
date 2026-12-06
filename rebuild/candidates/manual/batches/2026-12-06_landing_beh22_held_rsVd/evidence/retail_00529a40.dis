@@ -1,0 +1,10 @@
+  529a40:	push   esi
+  529a41:	mov    esi,ecx
+  529a43:	call   0x83b390
+  529a48:	test   BYTE PTR [esp+0x8],0x1
+  529a4d:	je     0x529a56
+  529a4f:	mov    ecx,esi
+  529a51:	call   0x4c73b0
+  529a56:	mov    eax,esi
+  529a58:	pop    esi
+  529a59:	ret    0x4

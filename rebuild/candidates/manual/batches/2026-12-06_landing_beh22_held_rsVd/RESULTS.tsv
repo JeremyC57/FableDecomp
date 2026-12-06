@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0083b390	ACCEPT	?Dtor@@YIXPAUC@@@Z	??1CThingVillage@@UAE@XZ	agent BEH22 held_rsVd (PRIORITY beh22 item 1; landing beh21 ruling 1, R-LINKORDER-1 record in README.md); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00529a40	ACCEPT	?ScalarDeletingDestructor@CThingVillage@@QAEPAXI@Z	??_GCThingVillage@@UAEPAXI@Z	agent BEH22 held_rsVd (PRIORITY beh22 item 1; landing beh21 ruling 1, R-LINKORDER-1 record in README.md); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

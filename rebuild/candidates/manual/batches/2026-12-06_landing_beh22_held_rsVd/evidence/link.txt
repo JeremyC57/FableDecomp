@@ -1,0 +1,10 @@
+== l_005299c0_00529a40.txt (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+error LNK2005: "public: __thiscall CThingVillage::CThingVillage(void)" (??0CThingVillage@@QAE@XZ) already defined in 005299c0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 158
+== l_005299c0_00529a40_0083b390.txt (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+error LNK2005: "public: __thiscall CThingVillage::CThingVillage(void)" (??0CThingVillage@@QAE@XZ) already defined in 005299c0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 228
+== l_005299c0_0083b390.txt (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+LNK2001 unresolved: 149

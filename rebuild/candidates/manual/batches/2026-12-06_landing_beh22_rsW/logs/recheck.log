@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00838ba0   RELOCATION_MATCH PASS   WorldUpdate
+0083b9e0   RELOCATION_MATCH PASS   WorldUpdate
+0083d060   RELOCATION_MATCH PASS   WorldUpdate
+0083d700   RELOCATION_MATCH PASS   WorldUpdate
+
+WINS: 4
+  00838ba0 RELOCATION_MATCH CThingGameObject::?WorldUpdate@CThingGameObject@@UAE_NXZ
+  0083b9e0 RELOCATION_MATCH CThingHolySite::?WorldUpdate@CThingHolySite@@UAE_NXZ
+  0083d060 RELOCATION_MATCH CThingMarker::?WorldUpdate@CThingMarker@@UAE_NXZ
+  0083d700 RELOCATION_MATCH CThingPhysicalSwitch::?WorldUpdate@CThingPhysicalSwitch@@UAE_NXZ

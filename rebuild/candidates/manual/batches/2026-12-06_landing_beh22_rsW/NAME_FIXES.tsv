@@ -1,0 +1,12 @@
+address	wrong	right	sources
+0083b390	?Dtor@@YIXPAUC@@@Z	??1CThingVillage@@UAE@XZ	self; Ego_r 0x0082C5B0 + FableWin 0x027F6510; called by ??_GCThingVillage 0x00529A40 (vftable 0x012451BC slot 0); run held_rsVd
+00529a40	?ScalarDeletingDestructor@CThingVillage@@QAEPAXI@Z	??_GCThingVillage@@UAEPAXI@Z	self; FableWin 0x01D3F150 (one PDB) + retail vftable ??_7CThingVillage 0x012451BC slot 0 (RTTI .?AVCThingVillage@@); compiler-generated; run held_rsVd
+00838ba0	?EditWorldUpdate@CThingCreatureBase@@QAE_NXZ	?WorldUpdate@CThingGameObject@@UAE_NXZ	self; Ego_r 0x00813830 + FableWin 0x027EC100; retail vftables ??_7CThingGameObject 0x01244F7C / ??_7CThingVillage 0x012451BC slot 19; run rsW (T3 nf315 line 1280, nf386 line 2872)
+00838ba0	?GetState@CThingHolySite@@QAEEXZ	?WorldUpdate@CThingGameObject@@UAE_NXZ	binder 0x0083B9E0; Ego_r 0x00813830 + FableWin 0x027EC100 (the 0x00838BA0 self); run rsW
+00838ba0	?GetState@CThingMarker@@QAEEXZ	?WorldUpdate@CThingGameObject@@UAE_NXZ	binder 0x0083D060; Ego_r 0x00813830 + FableWin 0x027EC100 (the 0x00838BA0 self); run rsW
+00838ba0	?GetState@CThingPhysicalSwitch@@QAEEXZ	?WorldUpdate@CThingGameObject@@UAE_NXZ	binder 0x0083D700; Ego_r 0x00813830 + FableWin 0x027EC100 (the 0x00838BA0 self); run rsW
+0083b9e0	?WorldUpdate@CThingHolySite@@QAEEXZ	?WorldUpdate@CThingHolySite@@UAE_NXZ	self; Ego_r 0x0082CAA0 + FableWin 0x027F86F0; retail vftable 0x012452DC slot 19; run rsW
+0083d060	?WorldUpdate@CThingMarker@@QAEEXZ	?WorldUpdate@CThingMarker@@UAE_NXZ	self; Ego_r 0x0082E740 + FableWin 0x027FFBC0; retail vftable 0x01245524 slot 19; run rsW
+0083d700	?WorldUpdate@CThingPhysicalSwitch@@QAEEXZ	?WorldUpdate@CThingPhysicalSwitch@@UAE_NXZ	self; Ego_r 0x00812950 + FableWin 0x028013C0; retail vftable 0x01245644 slot 19; run rsW
+006a6880	?Helper1@CThingCreatureBase@@QAE_NXZ	?WorldUpdate@CThingPhysical@@UAE_NXZ	binder 0x00838BA0; Ego_r 0x00685DC0 + FableWin 0x01F20760 (the 0x006A6880 self); run rsW
+00838aa0	?Helper2@CThingCreatureBase@@QAEXXZ	?UpdateStandingOnThing@CThingGameObject@@IAEXXZ	binder 0x00838BA0; Ego_r 0x00813720 + FableWin 0x027EC140 (the 0x00838AA0 self); run rsW

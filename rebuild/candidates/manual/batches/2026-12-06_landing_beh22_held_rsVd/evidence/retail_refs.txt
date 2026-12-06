@@ -1,0 +1,4 @@
+.text 0x5299e8 abs -> ??_7CThingVillage
+.text 0x83b392 abs -> ??_7CThingVillage
+.text 0x529a43 call/jmp -> 0x83b390
+.rdata 0x12451bc abs -> ??_G 0x00529A40

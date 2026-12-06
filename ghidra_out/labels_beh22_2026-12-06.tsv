@@ -1,0 +1,7 @@
+address	name	evidence
+00838ba0	CThingGameObject::WorldUpdate	Landed self (PDB), landing_beh22_rsW
+0083b9e0	CThingHolySite::WorldUpdate	Landed self (PDB), landing_beh22_rsW
+0083d060	CThingMarker::WorldUpdate	Landed self (PDB), landing_beh22_rsW
+0083d700	CThingPhysicalSwitch::WorldUpdate	Landed self (PDB), landing_beh22_rsW
+0083b390	CThingVillage::~CThingVillage	Landed self (PDB), landing_beh22_held_rsVd
+00529a40	CThingVillage::`scalar deleting destructor'	Landed self (PDB), landing_beh22_held_rsVd

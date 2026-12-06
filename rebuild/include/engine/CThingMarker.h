@@ -71,6 +71,13 @@ public:
     virtual bool IsEntitySerialisable() const;  // slot 22, 0x00529C10
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHINGMARKER_WORLDUPDATE
+    // Opt-in (agent BEH22, 2026-12-06, the 0x00838BA0 WorldUpdate group, T3 nf315's port): Ego_r.pdb 0x0082E740 + FableWin.pdb 0x027FFBC0
+    // ?WorldUpdate@CThingMarker@@UAE_NXZ (public virtual, the CThingGameObject::WorldUpdate override in vftable slot 19 = 0x0083D060; retail
+    // vftable 0x01245524). Needs FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES (or _WORLDUPDATE). Declaration only.
+public:
+    virtual bool WorldUpdate();                                          // slot 19, 0x0083D060
+#endif
 };
 FABLE_STATIC_ASSERT_AT(66, sizeof(CThingMarker)==0xd0);
 #endif

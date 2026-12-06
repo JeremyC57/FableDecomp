@@ -2790,17 +2790,14 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CThingTrackNode@@6B@	01272ce4	00836d00
 ??_7CThingNoise@@6B@	01272ee4	00838530
 ?OnCreate@CThingPhysical@@MAE_NXZ	006a4d20	00838a40
-?Helper1@CThingCreatureBase@@QAE_NXZ	006a6880	00838ba0
-?Helper2@CThingCreatureBase@@QAEXXZ	00838aa0	00838ba0
+?WorldUpdate@CThingPhysical@@UAE_NXZ	006a6880	00838ba0
+?UpdateStandingOnThing@CThingGameObject@@IAEXXZ	00838aa0	00838ba0
 ??_7CHitThing@NHeroStatModifierEvent@@6B@	01272fa0	0083ae30
 ??_7CEventHitBy@@6B@	01272fa8	0083af30
 ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083b610
-?GetState@CThingHolySite@@QAEEXZ	00838ba0	0083b9e0
 ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083ba20
 ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083be20
-?GetState@CThingMarker@@QAEEXZ	00838ba0	0083d060
 ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083d6f0
-?GetState@CThingPhysicalSwitch@@QAEEXZ	00838ba0	0083d700
 ?query@LSocket@@QAEDH@Z	008f8210	0083ea50
 ?Assign@CRetailString@@QAEAAU1@PBD0@Z	005693b0	00841e90
 ??_7CCreatureAction_AlertAllNearbyToThing@@6B@	012736a4	00842370
@@ -15214,7 +15211,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DestructSecondMember_007b9830@@YIXPAX@Z	007b9830	007bab30
 ?DestructFirstMember_00440c40@@YIXPAX@Z	00440c40	007dd1c0
 ?DestructSecondMember_0075f2b0@@YIXPAX@Z	0075f2b0	007dd1c0
-?g_vtbl@@3HA	012451bc	0083b390
 ?dv_h2_00661ed0@@YIXPAX@Z	00661ed0	00856b10
 ?CModeExplosiveForcePushed_Destruct@@YIXPAX@Z	00739e20	00868100
 ?g_CAIStateGroup_HoverMovementBase_vftable@@3QAXA	0128a1dc	008fe105
@@ -41259,3 +41255,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?DrawGetEditDrawInfo@CThingVillage@@UBE_NMPAVCEditEngineDrawInfo@@@Z	0083b3e0	005298c0
 ?OnCreate@CThingVillage@@MAE_NXZ	0083b610	005298c0
 ?DrawPreparePrimitivesForRendering@CThingVillage@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	0083b6b0	005298c0
+??1CThingVillage@@UAE@XZ	0083b390	00529a40

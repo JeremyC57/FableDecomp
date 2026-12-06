@@ -1,0 +1,15 @@
+00000000 <??_GCThingVillage@@UAEPAXI@Z>:
+   0:	push   esi
+   1:	mov    esi,ecx
+   3:	mov    DWORD PTR [esi],0x0
+			5: dir32	??_7CThingVillage@@6B@
+   9:	call   e <??_GCThingVillage@@UAEPAXI@Z+0xe>
+			a: DISP32	??1CThingGameObject@@UAE@XZ
+   e:	test   BYTE PTR [esp+0x8],0x1
+  13:	je     1c <??_GCThingVillage@@UAEPAXI@Z+0x1c>
+  15:	mov    ecx,esi
+  17:	call   1c <??_GCThingVillage@@UAEPAXI@Z+0x1c>
+			18: DISP32	??3CThing@@KIXPAX@Z
+  1c:	mov    eax,esi
+  1e:	pop    esi
+  1f:	ret    0x4

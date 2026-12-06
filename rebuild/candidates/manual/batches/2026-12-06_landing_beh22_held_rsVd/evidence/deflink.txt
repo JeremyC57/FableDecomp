@@ -1,0 +1,9 @@
+## definers of ??_GCThingVillage (obj, COMDAT selection 2 = pick-any, size)
+DUP ??0CThingVillage@@QAE@XZ [('005299c0.obj', 1, 79), ('00529a40.obj', 1, 79)]
+??_GCThingVillage@@UAEPAXI@Z [('005299c0.obj', 2, 28), ('00529a40.obj', 2, 28), ('0083b390.obj', 2, 34)]
+definers 3 duplicates 1
+## without the dtor row
+DUP ??0CThingVillage@@QAE@XZ [('005299c0.obj', 1, 79), ('00529a40.obj', 1, 79)]
+definers 2 duplicates 1
+## dtor row alone with HEAD ctor
+definers 2 duplicates 0

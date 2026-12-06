@@ -48,6 +48,13 @@ protected:
     virtual bool OnCreate();                                             // slot 8, 0x0083BA20
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHINGHOLYSITE_WORLDUPDATE
+    // Opt-in (agent BEH22, 2026-12-06, the 0x00838BA0 WorldUpdate group, T3 nf315's port): Ego_r.pdb 0x0082CAA0 + FableWin.pdb 0x027F86F0
+    // ?WorldUpdate@CThingHolySite@@UAE_NXZ (public virtual, the CThingGameObject::WorldUpdate override in vftable slot 19 = 0x0083B9E0; retail
+    // vftable 0x012452DC). Needs FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES (or _WORLDUPDATE). Declaration only.
+public:
+    virtual bool WorldUpdate();                                          // slot 19, 0x0083B9E0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(45, sizeof(CThingHolySite)==0xd8);
 #endif

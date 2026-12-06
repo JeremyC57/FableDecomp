@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+replace	?Helper1@CThingCreatureBase@@QAE_NXZ -> ?WorldUpdate@CThingPhysical@@UAE_NXZ	006a6880	00838ba0	agent BEH22 rsW (T3 nf315 / nf386 port): the base call binds the Ego_r + FableWin CThingPhysical::WorldUpdate (the 0x006A6880 self)
+replace	?Helper2@CThingCreatureBase@@QAEXXZ -> ?UpdateStandingOnThing@CThingGameObject@@IAEXXZ	00838aa0	00838ba0	agent BEH22 rsW (T3 nf315 / nf386 port): binds the Ego_r + FableWin protected CThingGameObject::UpdateStandingOnThing (the 0x00838AA0 self)
+delete	?GetState@CThingHolySite@@QAEEXZ	00838ba0	0083b9e0	agent BEH22 rsW (T3 nf315 / nf386 port): made-up byte GetState; the row now binds ?WorldUpdate@CThingGameObject@@UAE_NXZ, already tabled at 00838ba0 (witness 006666a0)
+delete	?GetState@CThingMarker@@QAEEXZ	00838ba0	0083d060	agent BEH22 rsW (T3 nf315 / nf386 port): made-up byte GetState; the row now binds ?WorldUpdate@CThingGameObject@@UAE_NXZ, already tabled at 00838ba0 (witness 006666a0)
+delete	?GetState@CThingPhysicalSwitch@@QAEEXZ	00838ba0	0083d700	agent BEH22 rsW (T3 nf315 / nf386 port): made-up byte GetState; the row now binds ?WorldUpdate@CThingGameObject@@UAE_NXZ, already tabled at 00838ba0 (witness 006666a0)

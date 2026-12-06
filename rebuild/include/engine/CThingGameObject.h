@@ -192,6 +192,14 @@ protected:
 #endif
 public:
 #endif // FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
+#ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_UPDATESTANDINGONTHING
+    // Opt-in (agent BEH22, 2026-12-06, the 0x00838BA0 WorldUpdate group, T3 nf315 / nf386's port): Ego_r.pdb 0x00813720 + FableWin.pdb 0x027EC140
+    // ?UpdateStandingOnThing@CThingGameObject@@IAEXXZ (protected, non-virtual) = retail 0x00838AA0, called by CThingGameObject::WorldUpdate
+    // 0x00838BA0. Declaration only (no layout change).
+protected:
+    void UpdateStandingOnThing();                                        // 0x00838AA0
+public:
+#endif
 };
 FABLE_STATIC_ASSERT_AT(132, sizeof(CThingGameObject)==0xd0);
 #else

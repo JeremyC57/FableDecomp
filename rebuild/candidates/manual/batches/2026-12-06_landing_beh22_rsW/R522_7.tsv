@@ -1,0 +1,7 @@
+address	kind	note
+0083b390	port	held_rsVd: made-up free function over a stand-in struct -> engine/CThingVillage.h _OVERRIDES (virtual ~CThingVillage), opt-in set = the 0x005299C0 ctor row's
+00529a40	port	held_rsVd: made-up member over a local model -> thin row including 0x005299C0 (Option S)
+00838ba0	port	rsW: made-up local CThingCreatureBase (Helper1 / Helper2) -> engine/CThingGameObject.h _OVERRIDES + new _UPDATESTANDINGONTHING
+0083b9e0	port	rsW: local CThingHolySite with a made-up byte GetState -> engine/CThingHolySite.h new _WORLDUPDATE
+0083d060	port	rsW: local CThingMarker with a made-up byte GetState -> engine/CThingMarker.h new _WORLDUPDATE
+0083d700	port	rsW: local CThingPhysicalSwitch with a made-up byte GetState -> engine/CThingPhysicalSwitch.h new _WORLDUPDATE

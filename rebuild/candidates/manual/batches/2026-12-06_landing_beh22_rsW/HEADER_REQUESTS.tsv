@@ -1,0 +1,2 @@
+header	request	rows
+stlport/fable_containers.h	In BRIEF_DEF18.md set (DEF18 runs at the same time): BEH22 does not stage it in a landing run. rsC _BITSET_CTOR block rebased onto HEAD, handed back as a unified diff only (stage/u4C9030/logs/fable_containers.h.diff, 7 added, 0 removed, a new #ifdef nothing defines); merge with DEF18 copy at landing	004c9030 (unit held)

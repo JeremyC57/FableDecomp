@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00529a40   WARN STANDIN_LEAF ??_GCThingVillage@@UAEPAXI@Z (catalog CThingVillage::`scalar_deleting_destructor'; names another function)
+00529a40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0083b390   RELOCATION_MATCH PASS   ~CThingVillage
+
+WINS: 2
+  00529a40 RELOCATION_MATCH CThingVillage::??_GCThingVillage@@UAEPAXI@Z
+  0083b390 RELOCATION_MATCH CThingVillage::??1CThingVillage@@UAE@XZ

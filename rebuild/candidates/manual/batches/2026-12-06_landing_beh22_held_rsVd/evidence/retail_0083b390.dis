@@ -1,0 +1,2 @@
+  83b390:	mov    DWORD PTR [ecx],0x12451bc
+  83b396:	jmp    0x838a00

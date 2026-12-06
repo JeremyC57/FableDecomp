@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00838ba0	ACCEPT	?EditWorldUpdate@CThingCreatureBase@@QAE_NXZ	?WorldUpdate@CThingGameObject@@UAE_NXZ	agent BEH22 rsW (PRIORITY beh22 item 2, the 0x00838BA0 CThingGameObject::WorldUpdate group; T3 nf315 / nf386 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0083b9e0	ACCEPT	?WorldUpdate@CThingHolySite@@QAEEXZ	?WorldUpdate@CThingHolySite@@UAE_NXZ	agent BEH22 rsW (PRIORITY beh22 item 2, the 0x00838BA0 CThingGameObject::WorldUpdate group; T3 nf315 / nf386 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0083d060	ACCEPT	?WorldUpdate@CThingMarker@@QAEEXZ	?WorldUpdate@CThingMarker@@UAE_NXZ	agent BEH22 rsW (PRIORITY beh22 item 2, the 0x00838BA0 CThingGameObject::WorldUpdate group; T3 nf315 / nf386 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0083d700	ACCEPT	?WorldUpdate@CThingPhysicalSwitch@@QAEEXZ	?WorldUpdate@CThingPhysicalSwitch@@UAE_NXZ	agent BEH22 rsW (PRIORITY beh22 item 2, the 0x00838BA0 CThingGameObject::WorldUpdate group; T3 nf315 / nf386 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
