@@ -408674,6 +408674,216 @@ $catalog = @(
         TestSource = '00/9e/CConsole_ConsoleRunStringBinding_009ecd40_test.cpp'
         PassPattern = '009ecd40_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00742490'
+        Module = 'NCreatureMode::CModeStandHappy'
+        Source = '00/74/NCreatureModeCModeStandHappy_Alloc_00742490.cpp'
+        TestSource = '00/74/NCreatureModeCModeStandHappy_Alloc_00742490_test.cpp'
+        PassPattern = '00742490_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007424b0'
+        Module = 'NCreatureMode::CModeStandBored'
+        Source = '00/74/NCreatureModeCModeStandBored_Alloc_007424b0.cpp'
+        TestSource = '00/74/NCreatureModeCModeStandBored_Alloc_007424b0_test.cpp'
+        PassPattern = '007424b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007424d0'
+        Module = 'NCreatureMode::CModeScripted'
+        Source = '00/74/NCreatureModeCModeScripted_Alloc_007424d0.cpp'
+        TestSource = '00/74/NCreatureModeCModeScripted_Alloc_007424d0_test.cpp'
+        PassPattern = '007424d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007424f0'
+        Module = 'NCreatureMode::CModeScared'
+        Source = '00/74/NCreatureModeCModeScared_Alloc_007424f0.cpp'
+        TestSource = '00/74/NCreatureModeCModeScared_Alloc_007424f0_test.cpp'
+        PassPattern = '007424f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742510'
+        Module = 'NCreatureMode::CModeOutraged'
+        Source = '00/74/NCreatureModeCModeOutraged_Alloc_00742510.cpp'
+        TestSource = '00/74/NCreatureModeCModeOutraged_Alloc_00742510_test.cpp'
+        PassPattern = '00742510_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742530'
+        Module = 'NCreatureMode::CModeSad'
+        Source = '00/74/NCreatureModeCModeSad_Alloc_00742530.cpp'
+        TestSource = '00/74/NCreatureModeCModeSad_Alloc_00742530_test.cpp'
+        PassPattern = '00742530_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742570'
+        Module = 'NCreatureMode::CModeCreeping'
+        Source = '00/74/NCreatureModeCModeCreeping_Alloc_00742570.cpp'
+        TestSource = '00/74/NCreatureModeCModeCreeping_Alloc_00742570_test.cpp'
+        PassPattern = '00742570_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007425b0'
+        Module = 'NCreatureMode::CModeHeckling'
+        Source = '00/74/NCreatureModeCModeHeckling_Alloc_007425b0.cpp'
+        TestSource = '00/74/NCreatureModeCModeHeckling_Alloc_007425b0_test.cpp'
+        PassPattern = '007425b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007425d0'
+        Module = 'NCreatureMode::CModeHeroImitation'
+        Source = '00/74/NCreatureModeCModeHeroImitation_Alloc_007425d0.cpp'
+        TestSource = '00/74/NCreatureModeCModeHeroImitation_Alloc_007425d0_test.cpp'
+        PassPattern = '007425d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007425f0'
+        Module = 'NCreatureMode::CModeCurious'
+        Source = '00/74/NCreatureModeCModeCurious_Alloc_007425f0.cpp'
+        TestSource = '00/74/NCreatureModeCModeCurious_Alloc_007425f0_test.cpp'
+        PassPattern = '007425f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742610'
+        Module = 'NCreatureMode::CModeBully'
+        Source = '00/74/NCreatureModeCModeBully_Alloc_00742610.cpp'
+        TestSource = '00/74/NCreatureModeCModeBully_Alloc_00742610_test.cpp'
+        PassPattern = '00742610_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742650'
+        Module = 'NCreatureMode::CModeHandsBound'
+        Source = '00/74/NCreatureModeCModeHandsBound_Alloc_00742650.cpp'
+        TestSource = '00/74/NCreatureModeCModeHandsBound_Alloc_00742650_test.cpp'
+        PassPattern = '00742650_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742670'
+        Module = 'NCreatureMode::CModeJackOfBladesVulnerable'
+        Source = '00/74/NCreatureModeCModeJackOfBladesVulnerable_Alloc_00742670.cpp'
+        TestSource = '00/74/NCreatureModeCModeJackOfBladesVulnerable_Alloc_00742670_test.cpp'
+        PassPattern = '00742670_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742690'
+        Module = 'NCreatureMode::CModeVulnerable'
+        Source = '00/74/NCreatureModeCModeVulnerable_Alloc_00742690.cpp'
+        TestSource = '00/74/NCreatureModeCModeVulnerable_Alloc_00742690_test.cpp'
+        PassPattern = '00742690_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007426d0'
+        Module = 'NCreatureMode::CModeCarryingGenericBox'
+        Source = '00/74/NCreatureModeCModeCarryingGenericBox_Alloc_007426d0.cpp'
+        TestSource = '00/74/NCreatureModeCModeCarryingGenericBox_Alloc_007426d0_test.cpp'
+        PassPattern = '007426d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007428b0'
+        Module = 'NCreatureMode::CModeJackOfBladesDeath'
+        Source = '00/74/NCreatureModeCModeJackOfBladesDeath_Alloc_007428b0.cpp'
+        TestSource = '00/74/NCreatureModeCModeJackOfBladesDeath_Alloc_007428b0_test.cpp'
+        PassPattern = '007428b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742a20'
+        Module = 'NCreatureMode::CModeUnderground'
+        Source = '00/74/NCreatureModeCModeUnderground_Alloc_00742a20.cpp'
+        TestSource = '00/74/NCreatureModeCModeUnderground_Alloc_00742a20_test.cpp'
+        PassPattern = '00742a20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742a60'
+        Module = 'NCreatureMode::CModeForcePushed'
+        Source = '00/74/NCreatureModeCModeForcePushed_Alloc_00742a60.cpp'
+        TestSource = '00/74/NCreatureModeCModeForcePushed_Alloc_00742a60_test.cpp'
+        PassPattern = '00742a60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742aa0'
+        Module = 'NCreatureMode::CModeWading'
+        Source = '00/74/NCreatureModeCModeWading_Alloc_00742aa0.cpp'
+        TestSource = '00/74/NCreatureModeCModeWading_Alloc_00742aa0_test.cpp'
+        PassPattern = '00742aa0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742ac0'
+        Module = 'NCreatureMode::CModeBattleCharge'
+        Source = '00/74/NCreatureModeCModeBattleCharge_Alloc_00742ac0.cpp'
+        TestSource = '00/74/NCreatureModeCModeBattleCharge_Alloc_00742ac0_test.cpp'
+        PassPattern = '00742ac0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742ae0'
+        Module = 'NCreatureMode::CModeAssassinRush'
+        Source = '00/74/NCreatureModeCModeAssassinRush_Alloc_00742ae0.cpp'
+        TestSource = '00/74/NCreatureModeCModeAssassinRush_Alloc_00742ae0_test.cpp'
+        PassPattern = '00742ae0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742b00'
+        Module = 'NCreatureMode::CModeDrinkingFromTankard'
+        Source = '00/74/NCreatureModeCModeDrinkingFromTankard_Alloc_00742b00.cpp'
+        TestSource = '00/74/NCreatureModeCModeDrinkingFromTankard_Alloc_00742b00_test.cpp'
+        PassPattern = '00742b00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742b40'
+        Module = 'NCreatureMode::CModeHoldJug'
+        Source = '00/74/NCreatureModeCModeHoldJug_Alloc_00742b40.cpp'
+        TestSource = '00/74/NCreatureModeCModeHoldJug_Alloc_00742b40_test.cpp'
+        PassPattern = '00742b40_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742b60'
+        Module = 'NCreatureMode::CModeServeCustomer'
+        Source = '00/74/NCreatureModeCModeServeCustomer_Alloc_00742b60.cpp'
+        TestSource = '00/74/NCreatureModeCModeServeCustomer_Alloc_00742b60_test.cpp'
+        PassPattern = '00742b60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742b80'
+        Module = 'NCreatureMode::CModeFillJug'
+        Source = '00/74/NCreatureModeCModeFillJug_Alloc_00742b80.cpp'
+        TestSource = '00/74/NCreatureModeCModeFillJug_Alloc_00742b80_test.cpp'
+        PassPattern = '00742b80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742bc0'
+        Module = 'NCreatureMode::CModeArmsOffTable'
+        Source = '00/74/NCreatureModeCModeArmsOffTable_Alloc_00742bc0.cpp'
+        TestSource = '00/74/NCreatureModeCModeArmsOffTable_Alloc_00742bc0_test.cpp'
+        PassPattern = '00742bc0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742c60'
+        Module = 'NCreatureMode::CModeCaged'
+        Source = '00/74/NCreatureModeCModeCaged_Alloc_00742c60.cpp'
+        TestSource = '00/74/NCreatureModeCModeCaged_Alloc_00742c60_test.cpp'
+        PassPattern = '00742c60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742ca0'
+        Module = 'NCreatureMode::CModeChargeForcePush'
+        Source = '00/74/NCreatureModeCModeChargeForcePush_Alloc_00742ca0.cpp'
+        TestSource = '00/74/NCreatureModeCModeChargeForcePush_Alloc_00742ca0_test.cpp'
+        PassPattern = '00742ca0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742cc0'
+        Module = 'NCreatureMode::CModeGuildmasterConcentrate'
+        Source = '00/74/NCreatureModeCModeGuildmasterConcentrate_Alloc_00742cc0.cpp'
+        TestSource = '00/74/NCreatureModeCModeGuildmasterConcentrate_Alloc_00742cc0_test.cpp'
+        PassPattern = '00742cc0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00743080'
+        Module = 'NCreatureMode::CModeHitByEpicSpell'
+        Source = '00/74/NCreatureModeCModeHitByEpicSpell_Alloc_00743080.cpp'
+        TestSource = '00/74/NCreatureModeCModeHitByEpicSpell_Alloc_00743080_test.cpp'
+        PassPattern = '00743080_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

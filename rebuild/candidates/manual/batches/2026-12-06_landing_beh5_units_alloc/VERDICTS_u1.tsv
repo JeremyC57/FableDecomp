@@ -1,0 +1,24 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00742490	NCreatureMode::CModeStandHappy	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+007424b0	NCreatureMode::CModeStandBored	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+007424d0	NCreatureMode::CModeScripted	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+007424f0	NCreatureMode::CModeScared	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742510	NCreatureMode::CModeOutraged	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742530	NCreatureMode::CModeSad	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742570	NCreatureMode::CModeCreeping	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+007425b0	NCreatureMode::CModeHeckling	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+007425d0	NCreatureMode::CModeHeroImitation	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+007425f0	NCreatureMode::CModeCurious	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742610	NCreatureMode::CModeBully	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742650	NCreatureMode::CModeHandsBound	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742670	NCreatureMode::CModeJackOfBladesVulnerable	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742690	NCreatureMode::CModeVulnerable	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+007426d0	NCreatureMode::CModeCarryingGenericBox	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742710	NCreatureMode::CModeCarryingGoodsStand	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+007428b0	NCreatureMode::CModeJackOfBladesDeath	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742a20	NCreatureMode::CModeUnderground	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742a60	NCreatureMode::CModeForcePushed	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742aa0	NCreatureMode::CModeWading	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742ac0	NCreatureMode::CModeBattleCharge	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742ae0	NCreatureMode::CModeAssassinRush	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742b00	NCreatureMode::CModeDrinkingFromTankard	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-

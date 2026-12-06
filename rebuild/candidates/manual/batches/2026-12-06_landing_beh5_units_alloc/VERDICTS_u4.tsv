@@ -1,0 +1,9 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00742b40	NCreatureMode::CModeHoldJug	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742b60	NCreatureMode::CModeServeCustomer	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742b80	NCreatureMode::CModeFillJug	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742bc0	NCreatureMode::CModeArmsOffTable	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742c60	NCreatureMode::CModeCaged	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742ca0	NCreatureMode::CModeChargeForcePush	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742cc0	NCreatureMode::CModeGuildmasterConcentrate	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00743080	NCreatureMode::CModeHitByEpicSpell	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-

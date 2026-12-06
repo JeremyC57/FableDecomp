@@ -1,0 +1,95 @@
+addr       parity           behav  name
+00742490   RELOCATION_MATCH PASS   Alloc
+007424b0   RELOCATION_MATCH PASS   Alloc
+007424d0   RELOCATION_MATCH PASS   Alloc
+007424f0   RELOCATION_MATCH PASS   Alloc
+00742510   RELOCATION_MATCH PASS   Alloc
+00742530   RELOCATION_MATCH PASS   Alloc
+00742570   RELOCATION_MATCH PASS   Alloc
+007425b0   RELOCATION_MATCH PASS   Alloc
+007425d0   RELOCATION_MATCH PASS   Alloc
+007425f0   RELOCATION_MATCH PASS   Alloc
+00742610   RELOCATION_MATCH PASS   Alloc
+00742650   RELOCATION_MATCH PASS   Alloc
+00742670   RELOCATION_MATCH PASS   Alloc
+00742690   RELOCATION_MATCH PASS   Alloc
+007426d0   RELOCATION_MATCH PASS   Alloc
+007428b0   RELOCATION_MATCH PASS   Alloc
+00742a20   RELOCATION_MATCH PASS   Alloc
+00742a60   RELOCATION_MATCH PASS   Alloc
+00742aa0   RELOCATION_MATCH PASS   Alloc
+00742ac0   RELOCATION_MATCH PASS   Alloc
+00742ae0   RELOCATION_MATCH PASS   Alloc
+00742b00   RELOCATION_MATCH PASS   Alloc
+00742b40   RELOCATION_MATCH PASS   Alloc
+00742b60   RELOCATION_MATCH PASS   Alloc
+00742b80   RELOCATION_MATCH PASS   Alloc
+00742bc0   RELOCATION_MATCH PASS   Alloc
+00742c60   RELOCATION_MATCH PASS   Alloc
+00742ca0   RELOCATION_MATCH PASS   Alloc
+00742cc0   RELOCATION_MATCH PASS   Alloc
+00743080   RELOCATION_MATCH PASS   Alloc
+
+WINS: 30
+  00742490 RELOCATION_MATCH NCreatureMode::CModeStandHappy::?Alloc@CModeStandHappy@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007424b0 RELOCATION_MATCH NCreatureMode::CModeStandBored::?Alloc@CModeStandBored@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007424d0 RELOCATION_MATCH NCreatureMode::CModeScripted::?Alloc@CModeScripted@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007424f0 RELOCATION_MATCH NCreatureMode::CModeScared::?Alloc@CModeScared@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742510 RELOCATION_MATCH NCreatureMode::CModeOutraged::?Alloc@CModeOutraged@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742530 RELOCATION_MATCH NCreatureMode::CModeSad::?Alloc@CModeSad@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742570 RELOCATION_MATCH NCreatureMode::CModeCreeping::?Alloc@CModeCreeping@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007425b0 RELOCATION_MATCH NCreatureMode::CModeHeckling::?Alloc@CModeHeckling@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007425d0 RELOCATION_MATCH NCreatureMode::CModeHeroImitation::?Alloc@CModeHeroImitation@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007425f0 RELOCATION_MATCH NCreatureMode::CModeCurious::?Alloc@CModeCurious@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742610 RELOCATION_MATCH NCreatureMode::CModeBully::?Alloc@CModeBully@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742650 RELOCATION_MATCH NCreatureMode::CModeHandsBound::?Alloc@CModeHandsBound@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742670 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesVulnerable::?Alloc@CModeJackOfBladesVulnerable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742690 RELOCATION_MATCH NCreatureMode::CModeVulnerable::?Alloc@CModeVulnerable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007426d0 RELOCATION_MATCH NCreatureMode::CModeCarryingGenericBox::?Alloc@CModeCarryingGenericBox@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007428b0 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesDeath::?Alloc@CModeJackOfBladesDeath@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742a20 RELOCATION_MATCH NCreatureMode::CModeUnderground::?Alloc@CModeUnderground@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742a60 RELOCATION_MATCH NCreatureMode::CModeForcePushed::?Alloc@CModeForcePushed@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742aa0 RELOCATION_MATCH NCreatureMode::CModeWading::?Alloc@CModeWading@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742ac0 RELOCATION_MATCH NCreatureMode::CModeBattleCharge::?Alloc@CModeBattleCharge@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742ae0 RELOCATION_MATCH NCreatureMode::CModeAssassinRush::?Alloc@CModeAssassinRush@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742b00 RELOCATION_MATCH NCreatureMode::CModeDrinkingFromTankard::?Alloc@CModeDrinkingFromTankard@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742b40 RELOCATION_MATCH NCreatureMode::CModeHoldJug::?Alloc@CModeHoldJug@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742b60 RELOCATION_MATCH NCreatureMode::CModeServeCustomer::?Alloc@CModeServeCustomer@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742b80 RELOCATION_MATCH NCreatureMode::CModeFillJug::?Alloc@CModeFillJug@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742bc0 RELOCATION_MATCH NCreatureMode::CModeArmsOffTable::?Alloc@CModeArmsOffTable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742c60 RELOCATION_MATCH NCreatureMode::CModeCaged::?Alloc@CModeCaged@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742ca0 RELOCATION_MATCH NCreatureMode::CModeChargeForcePush::?Alloc@CModeChargeForcePush@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742cc0 RELOCATION_MATCH NCreatureMode::CModeGuildmasterConcentrate::?Alloc@CModeGuildmasterConcentrate@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00743080 RELOCATION_MATCH NCreatureMode::CModeHitByEpicSpell::?Alloc@CModeHitByEpicSpell@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+
+LANDED 30 wins into src/compiled + tests + catalog + oracle
+  NCreatureModeCModeStandHappy_Alloc_00742490
+  NCreatureModeCModeStandBored_Alloc_007424b0
+  NCreatureModeCModeScripted_Alloc_007424d0
+  NCreatureModeCModeScared_Alloc_007424f0
+  NCreatureModeCModeOutraged_Alloc_00742510
+  NCreatureModeCModeSad_Alloc_00742530
+  NCreatureModeCModeCreeping_Alloc_00742570
+  NCreatureModeCModeHeckling_Alloc_007425b0
+  NCreatureModeCModeHeroImitation_Alloc_007425d0
+  NCreatureModeCModeCurious_Alloc_007425f0
+  NCreatureModeCModeBully_Alloc_00742610
+  NCreatureModeCModeHandsBound_Alloc_00742650
+  NCreatureModeCModeJackOfBladesVulnerable_Alloc_00742670
+  NCreatureModeCModeVulnerable_Alloc_00742690
+  NCreatureModeCModeCarryingGenericBox_Alloc_007426d0
+  NCreatureModeCModeJackOfBladesDeath_Alloc_007428b0
+  NCreatureModeCModeUnderground_Alloc_00742a20
+  NCreatureModeCModeForcePushed_Alloc_00742a60
+  NCreatureModeCModeWading_Alloc_00742aa0
+  NCreatureModeCModeBattleCharge_Alloc_00742ac0
+  NCreatureModeCModeAssassinRush_Alloc_00742ae0
+  NCreatureModeCModeDrinkingFromTankard_Alloc_00742b00
+  NCreatureModeCModeHoldJug_Alloc_00742b40
+  NCreatureModeCModeServeCustomer_Alloc_00742b60
+  NCreatureModeCModeFillJug_Alloc_00742b80
+  NCreatureModeCModeArmsOffTable_Alloc_00742bc0
+  NCreatureModeCModeCaged_Alloc_00742c60
+  NCreatureModeCModeChargeForcePush_Alloc_00742ca0
+  NCreatureModeCModeGuildmasterConcentrate_Alloc_00742cc0
+  NCreatureModeCModeHitByEpicSpell_Alloc_00743080
