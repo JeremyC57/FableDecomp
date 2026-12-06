@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?GetSizeofClass@CUIIconsDef@NUISystem@@UAEKXZ	00431c20	00431dd0	HP26 slot witness: ??_7CUIIconsDef@NUISystem@@6B@ slot 20 emitted by landed row 00431dd0 (self; target agree_pdb)
+add	?Transfer@CUIIconsDef@NUISystem@@UAEXAAVCPersistContext@@@Z	00431c30	00431dd0	HP26 slot witness: ??_7CUIIconsDef@NUISystem@@6B@ slot 18 emitted by landed row 00431dd0 (self; target agree_pdb)
+add	?Copy@CUIIconsDef@NUISystem@@UAEXPBVCDefClassBase@@@Z	00432c60	00431dd0	HP26 slot witness: ??_7CUIIconsDef@NUISystem@@6B@ slot 19 emitted by landed row 00431dd0 (self; target agree_pdb)
+add	?GetSizeofClass@CHeroPostcardGeneratorDef@@UAEKXZ	0045687f	00456948	HP26 slot witness: ??_7CHeroPostcardGeneratorDef@@6B@ slot 20 emitted by landed row 00456948 (self; target agree_pdb)
+add	?Transfer@CHeroPostcardGeneratorDef@@UAEXAAVCPersistContext@@@Z	00456883	00456948	HP26 slot witness: ??_7CHeroPostcardGeneratorDef@@6B@ slot 18 emitted by landed row 00456948 (self; target agree_pdb)
+add	?Copy@CHeroPostcardGeneratorDef@@UAEXPBVCDefClassBase@@@Z	0045d5ce	00456948	HP26 slot witness: ??_7CHeroPostcardGeneratorDef@@6B@ slot 19 emitted by landed row 00456948 (self; target agree_pdb)

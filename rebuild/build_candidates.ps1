@@ -411257,6 +411257,13 @@ $catalog = @(
         TestSource = '00/90/CAIStateGroupMinionBehaviourPodiumEmoteNeutral_Alloc_00902e3b_test.cpp'
         PassPattern = '00902e3b_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00432e00'
+        Module = 'NUISystemCUIIconsDef'
+        Source = '00/43/NUISystemCUIIconsDef_Alloc_00432e00.cpp'
+        TestSource = '00/43/NUISystemCUIIconsDef_Alloc_00432e00_test.cpp'
+        PassPattern = '00432e00_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

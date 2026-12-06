@@ -1705,3 +1705,5 @@ date	account	item	kind	status	note
 2026-12-06	A	DEF6 batches b1-b4: 7 def-lane rows (0x0045D613, CFrontEndDef / HLCStrawDummy / CancelUndoStat / CWorld x2 / CPlayer InitMode); 0x00432E00 held (ruling 1), 0x00404C70 to DXUT names (ruling 2)	new-rows	done	agent finished; coordinator landed batches/2026-12-06_landing_def6_b1
 2026-12-06	A	BEH9 rs1 respell run: 11 PRIORITY beh8 slot-method respells (0x0092B3E0 / 0x0094C850 held by T3 nf293 / nf305 / nf423)	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH9 batches b1 (4 Hover Allocs, slot 20 pure) and b3 (5 Allocs BEST AFTER rs1); CThingMarker held (ruling 1)	new-rows	done	agent finished; coordinator landed batches/2026-12-06_landing_beh9_{b1,b3}
+2026-12-06	A	DEF7 respell runs cuiicons (0x00431C20 / 0x00431DD0 / 0x00456948) and actz (0x00842460), then b1 0x00432E00	naming	done	agent finished; coordinator lands
+2026-12-06	A	DEF7 landed: runs cuiicons + actz (4 respells), b1 0x00432E00; 0x0062AE50 held (register allocation)	naming	done	coordinator landed batches/2026-12-06_landing_def7_{cuiicons,b1,actz}

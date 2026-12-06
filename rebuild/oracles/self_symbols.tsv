@@ -464,8 +464,8 @@ address	symbol	status	leaf_given
 0043151d	??$GFSerialiseMapBinaryIn@JVCCharString@@U?$less@VCCharString@@@std@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$map@VCCharString@@JU?$less@VCCharString@@@std@@@std@@@Z	RELOCATION_MATCH	GFSerialiseMapBinaryIn
 00431773	?_M_create_node@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@ABU?$pair@$$CBVCCharString@@J@2@@Z	RELOCATION_MATCH	?_M_create_node@
 004317b0	?ScalarDeletingDestructor@CUIMiscThingsDef@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00431c20	?GetSizeofClass@CUIIconsDef@@QAEHXZ	MATCH	GetSizeofClass
-00431dd0	?ScalarDeletingDestructor@CUIIconsDef@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00431c20	?GetSizeofClass@CUIIconsDef@NUISystem@@UAEKXZ	MATCH	?GetSizeofClass@CUIIconsDef@NUISystem@@UAEKXZ
+00431dd0	??_GCUIIconsDef@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCUIIconsDef@NUISystem@@UAEPAXI@Z
 00431e70	?Copy@CControlsDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
 0043212b	?_M_allocate_and_copy@?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@V?$allocator@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@2@@std@@QAEPAU?$pair@KVCSubDefInfo@CDefClassBase@@@2@IPBU32@0@Z	RELOCATION_MATCH	_M_allocate_and_copy
 00432bab	?_M_copy@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@2@PAU32@0@Z	RELOCATION_MATCH	?_M_copy@
@@ -1206,7 +1206,7 @@ address	symbol	status	leaf_given
 00456883	?Transfer@CHeroPostcardGeneratorDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CHeroPostcardGeneratorDef@@UAEXAAVCPersistContext@@@Z
 004568bc	?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUSVec2@@@Z	RELOCATION_MATCH	UpdateShadowScene
 00456903	?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z	RELOCATION_MATCH	?CEngineLightingManager_UpdateShadowScene@@YIXPAVCEngineLightingManager@@PAXPAUVec12@@@Z
-00456948	?CHeroPostcardGeneratorDef_scalar_deleting_destructor@@YIPAXPAVCHeroPostcardGeneratorDef@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00456948	??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z
 00456964	??0CExpressionDef@@QAE@XZ	RELOCATION_MATCH	??0CExpressionDef@
 004569a1	?GetSizeofClass@CExpressionDef@@UAEKXZ	MATCH	?GetSizeofClass@CExpressionDef@@UAEKXZ
 004569a7	?Transfer@CExpressionDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CExpressionDef@@UAEXAAVCPersistContext@@@Z
@@ -12496,7 +12496,7 @@ address	symbol	status	leaf_given
 008422e0	?PerformAction@CCreatureAction_ShowFear@@UAEXXZ	MATCH	?PerformAction@CCreatureAction_ShowFear@@UAEXXZ
 008422f0	?PerformAction@CCreatureAction_ShowLove@@UAEXXZ	MATCH	?PerformAction@CCreatureAction_ShowLove@@UAEXXZ
 00842370	??0CCreatureAction_AlertAllNearbyToThing@@QAE@PAVCThingCreatureBase@@JJ@Z	RELOCATION_MATCH	??0CCreatureAction_AlertAllNearbyToThing@
-00842460	??0CCreatureAction_ActivateZTarget@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_ActivateZTarget@
+00842460	??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z
 008424d0	?PerformAction@CCreatureAction_LookThroughWindow@@UAEXXZ	RELOCATION_MATCH	PerformAction
 008424f0	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z	RELOCATION_MATCH	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z
 00842570	??0CCreatureAction_PlayAnimation@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z	RELOCATION_MATCH	??0CCreatureAction_PlayAnimation@

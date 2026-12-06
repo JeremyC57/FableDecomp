@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00842460	ACCEPT	??0CCreatureAction_ActivateZTarget@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z	PRIORITY def9 (Ego_r + FableWin, reference); shared header virtual model + add-only ctor opt-in; HEAD strict HEADER_POLICY -> new RELOCATION_MATCH PASS strict; vftable 70 slots 0 mismatch

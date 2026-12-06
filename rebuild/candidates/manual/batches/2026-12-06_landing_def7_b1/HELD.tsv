@@ -1,0 +1,8 @@
+address	leaf	verdict	reason
+0062ae50	?EAControlledCreatureZTarget@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (DIFFER, 2 attempts)	batches/b2: 436 v 431 (register allocation; see VERDICTS); BEST AFTER runs/actz anyway
+0062e9b0	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x...	NOT AUTHORED (ruling)	RULINGS_NEEDED line 1 (anonymous-namespace hash; stand-in Clone / ??_G slots)
+0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAV...	NOT AUTHORED (context / ruling)	port onto the shared header + 3 binders (RULINGS_NEEDED line 2)
+0085c190	??0CCombatAction_ControlledStrafeJump@@QAE@AAV...	NOT AUTHORED (context)	header VIRTUAL_MODEL has float members; needs a C3DVector opt-in (RULINGS_NEEDED line 2)
+005cc091	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ	NOT AUTHORED (context)	R1 implicit dtor opt-in + binders 0x006DF970 / 0x008CD820 + table replace (RULINGS_NEEDED line 2)
+006290e0	??1CCreatureAction_UseObject@@UAE@XZ	NOT AUTHORED (context)	implicit dtor (both PDBs compiler-generated)
+013b8b04	?g_pUndoYesNoDialog@@3PAVCYesNo@NUISystem@@A	NOT AUTHORED (context)	spelling settled (NOTES): CYesNo*; 4 CComponent-spelling binders, two of them local models without the CYesNo header

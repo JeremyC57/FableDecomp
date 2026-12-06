@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00432e00	NUISystem::CUIIconsDef	RELOCATION_MATCH	PASS strict (headers + leaf); DEF6 b1 source unchanged; held at landing def6_b1 (ruling 1) on vftable slot 20 over the stand-in 0x00431C20: land BEST AFTER runs/cuiicons (which respells 0x00431C20 and 0x00431DD0); vtgate 0 unbound, vtcheck 0 mismatch, relsym 0, pk 0 NEQ	none

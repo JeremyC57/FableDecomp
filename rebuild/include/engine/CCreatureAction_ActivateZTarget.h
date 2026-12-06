@@ -20,8 +20,13 @@ class CCreatureAction_ActivateZTarget : public CCreatureActionBase {
 public:
     virtual void PerformAction();
     virtual CCreatureActionBase * Clone() const;
+#ifdef FABLE_RETAIL_CCREATUREACTION_ACTIVATEZTARGET_CTOR
+    // Add-only opt-in (agent DEF7, 2026-12-06, NAME_FIXES_QUEUE PRIORITY def9): the out-of-line ctor 0x00842460, Ego_r.pdb + FableWin.pdb
+    // ??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z (public, creature by reference). Needs FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR.
+    CCreatureAction_ActivateZTarget(CThingCreatureBase& creature);
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ActivateZTarget) == 0xa8);
+FABLE_STATIC_ASSERT_AT(24, sizeof(CCreatureAction_ActivateZTarget) == 0xa8);
 #else
 
 #pragma pack(push, 1)

@@ -1,31 +1,25 @@
-// CCreatureAction_ActivateZTarget::CCreatureAction_ActivateZTarget(CThingCreatureBase*) -- base CCreatureActionBase(owner, zeroed CSoundPair, 100, 250), own vtable (0x012738EC, rtti-vtables.tsv)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00842460, length 64 bytes.
-// Callees: CCreatureActionBase::CCreatureActionBase(CThingCreatureBase*, const CSoundPair&, long, long) @ 0x00693C70
-// Shape: the sound pair is built zeroed on the stack by its inline constructor (register-zeroed stores before the
-// base call); the class adds no data of its own, so only the vtable store follows.
-// Retail CCreatureActionBase is 0xa8 bytes (engine header: 0xb4, its three containers are 4 bytes wider in the PDB build).
-class CThingCreatureBase;
+// CCreatureAction_ActivateZTarget::CCreatureAction_ActivateZTarget(CThingCreatureBase&) -- base CCreatureActionBase(creature, zeroed CSoundPair, 100, 250), then the own vftable 0x012738EC
+// Leaf: ??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00842460, 64 bytes (incl. int3 padding), thiscall, `ret 4`, returns this.
+// Identity: Ego_r.pdb + FableWin.pdb ??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z (public, creature by reference); it stores
+//   vftable 0x012738EC (RTTI .?AVCCreatureAction_ActivateZTarget@@). Was ??0CCreatureAction_ActivateZTarget@@QAE@PAVCThingCreatureBase@@@Z (pointer
+//   form, local model; respelt, agent DEF7 runs/actz, NAME_FIXES_QUEUE PRIORITY def9).
+// Callees: CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, const CSoundPair&, long, long) @ 0x00693C70 (FableWin.pdb, SOUNDCTOR opt-in).
+// Shape: the sound pair is built zeroed on the stack by its inline constructor (register-zeroed stores before the base call); the class adds no
+//   data of its own, so only the vftable store follows. Model: the shared engine/CCreatureAction_ActivateZTarget.h virtual model (Clone TU, NF327)
+//   with the add-only ctor opt-in FABLE_RETAIL_CCREATUREACTION_ACTIVATEZTARGET_CTOR (precedent form: landed 0x008546C0 CCreatureAction_SpiritAttack).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCREATUREACTION_ACTIVATEZTARGET_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_ACTIVATEZTARGET_CTOR
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "engine/CSoundPair.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_ActivateZTarget.h"
 
-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (the register-zeroed
-    long FirstSound;                        //   stack stores before the base call: an embedded object's inline ctor)
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-
-// engine/CCreatureActionBase.h exists but is not used: it is the PDB build's flat pack(1) layout (0xb4 bytes, three
-// containers 4 bytes wider than retail's 0xa8, no vtable or methods); the retail `this` is modelled locally.
-class CCreatureActionBase { public:               // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _body[0xa8 - 4];
-    CCreatureActionBase(CThingCreatureBase& owner, const CSoundPair& sound, long interruptionGroup, long interruptionPriority);   // 0x00693C70 (NF181 q11676: creature by reference, Ego_r.pdb 0x0051B2E0 + FableWin.pdb 0x01DB5A50)
-};
-
-class CCreatureAction_ActivateZTarget : public CCreatureActionBase { public:           // vtable 0x012738EC; adds no data
-    virtual void v00();
-    CCreatureAction_ActivateZTarget(CThingCreatureBase* owner);
-};
-
-CCreatureAction_ActivateZTarget::CCreatureAction_ActivateZTarget(CThingCreatureBase* owner)
-    : CCreatureActionBase(*owner, CSoundPair(), 100, 250)
+CCreatureAction_ActivateZTarget::CCreatureAction_ActivateZTarget(CThingCreatureBase& creature)
+    : CCreatureActionBase(creature, CSoundPair(), 100, 250)
 {
 }

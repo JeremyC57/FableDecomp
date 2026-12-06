@@ -1,0 +1,6 @@
+address	name	evidence
+00431c20	NUISystem::CUIIconsDef::GetSizeofClass	Landed self ?GetSizeofClass@CUIIconsDef@NUISystem@@UAEKXZ (Ego_r + FableWin name sets), landing_def7
+00431dd0	NUISystem::CUIIconsDef::`scalar deleting destructor'	Landed self ??_GCUIIconsDef@NUISystem@@UAEPAXI@Z (Ego_r + FableWin name sets), landing_def7
+00456948	CHeroPostcardGeneratorDef::`scalar deleting destructor'	Landed self ??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z (Ego_r + FableWin name sets), landing_def7
+00842460	CCreatureAction_ActivateZTarget::CCreatureAction_ActivateZTarget	Landed self ??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z (Ego_r + FableWin name sets), landing_def7
+00432e00	NUISystem::CUIIconsDef::Alloc	Landed self ?Alloc@CUIIconsDef@NUISystem@@SIPAVCDefClassBase@@XZ (Ego_r + FableWin name sets), landing_def7

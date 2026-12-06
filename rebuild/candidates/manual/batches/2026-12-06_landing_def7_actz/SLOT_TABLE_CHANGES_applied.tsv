@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?PerformAction@CCreatureAction_ActivateZTarget@@UAEXXZ	008424a0	00842460	HP26 slot witness: ??_7CCreatureAction_ActivateZTarget@@6B@ slot 3 emitted by landed row 00842460 (self; target agree_pdb)
+add	?Clone@CCreatureAction_ActivateZTarget@@UBEPAVCCreatureActionBase@@XZ	0084c010	00842460	HP26 slot witness: ??_7CCreatureAction_ActivateZTarget@@6B@ slot 11 emitted by landed row 00842460 (self; target agree_pdb)

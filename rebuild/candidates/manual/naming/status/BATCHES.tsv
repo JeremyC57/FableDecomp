@@ -6807,7 +6807,6 @@ T3	emit ?Initialise@CAIStateGroup_BirdFlyToFood@@UAEXAAVCAIBrain@@AAVCThingAICre
 T3	emit ?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ	CAIStateGroup_BoastingCrowdMember	1	1		0095e870
 T3	emit ?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ	CAIStateGroup_BoastingCrowdMember	1	1		0095ebf0
 T3	emit ?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ	CAIStateGroup_BriarRoseWillUse	1	1	engine/CAIStateGroup_BriarRoseWillUse.h	00956ce0
-T3	emit ?Update@CAIStateGroup_ButterflyWander@@UAEXXZ	CAIStateGroup_ButterflyWander	1	1		0093d030
 T3	emit ??_ECAIStateGroup_BuyFromSeller@@UAEPAXI@Z	CAIStateGroup_BuyFromSeller	1	1	engine/CAIStateGroup_BuyFromSeller.h	0091a570
 T3	emit ?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_Clean	1	1		009174d0
 T3	emit ?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ	CAIStateGroup_Clean	1	2		00917a10
@@ -6815,13 +6814,7 @@ T3	emit ?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICrea
 T3	emit ?GetStateGroupType@CAIStateGroup_CreatureRangedCombat2@@MBE?AW4EAIStateGroupType	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		00900e42
 T3	emit ?InitStateGroup@CAIStateGroup_CreatureRangedCombat2@@MAEXABVCWorld@@AAVCThingAIC	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		0091e970
 T3	emit ?InitStateGroup@CAIStateGroup_EatAtTable@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_EatAtTable	1	1		0096c870
-T3	emit ?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ	CAIStateGroup_EatAtTavern	1	1		0096d260
-T3	emit ?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@J	CAIStateGroup_FireflyWander	1	1		00911f20
-T3	emit ?Update@CAIStateGroup_FireflyWander@@UAEXXZ	CAIStateGroup_FireflyWander	1	1		00911f80
-T3	emit ?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ	CAIStateGroup_GameMaster	1	1		0094c7b0
-T3	emit ?ChooseAction@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster	1	1		0094c7d0
 T3	emit ?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster	1	1		0094c850
-T3	emit ?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster	1	1		0094cb40
 T3	emit ?InitCreaturePosition@CAIStateGroup_GazeAtWork@@MAE_NXZ	CAIStateGroup_GazeAtWork	1	1	engine/CAIStateGroup_GazeAtWork.h	00918b50
 T3	emit ?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods	1	1		0091e480
 T3	emit ?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ	CAIStateGroup_HoverHornetQueen	1	1	engine/CAIStateGroup_HoverHornetQueen.h	0095c1f0
@@ -6831,13 +6824,10 @@ T3	emit ?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ	CAIStateGroup_Ic
 T3	emit ?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ	CAIStateGroup_KidPlayHopscotch	1	1		00941550
 T3	emit ?OnActivate@CAIStateGroup_KidWatchHopscotch@@MAEXXZ	CAIStateGroup_KidWatchHopscotch	1	1	engine/CAIStateGroup_KidWatchHopscotch.h	00940bd0
 T3	emit ?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ	CAIStateGroup_KidWatchHopscotch	1	1	engine/CAIStateGroup_KidWatchHopscotch.h	00941210
-T3	emit ?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ	CAIStateGroup_MazeRangedCombat	1	1	engine/CAIStateGroup_MazeRangedCombat.h	00954470
 T3	emit ?Initialise@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXAAVCAIBrain@@AAVCThing	CAIStateGroup_MazeTutorialBattleTeleport	1	1	engine/CAIStateGroup_MazeTutorialBattleTeleport.h	00953fe0
 T3	emit ?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@X	CAIStateGroup_MeleeCombatNearby2_Methods	1	1		008ff9a0
 T3	emit ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ	CAIStateGroup_MeleeCombatNearbyBase	1	1	engine/CAIStateGroup_MeleeCombatNearbyBase.h	0093d720
 T3	emit ?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ	CAIStateGroup_MinionBehaviourGreetCreature	1	1		009574d0
-T3	emit ?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	1	1		0096f490
-T3	emit ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	1	1		0096f570
 T3	emit ?CleanupLeaf@CAIStateGroup_MinionBehaviourSad@@UAEXXZ	CAIStateGroup_MinionBehaviourSad	1	1		0096f030
 T3	emit ?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ	CAIStateGroup_MinionFaceHero	1	1	engine/CAIStateGroup_MinionFaceHero.h	009357f0
 T3	emit ?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ	CAIStateGroup_MinionGossip	1	1	engine/CAIStateGroup_MinionGossip.h	0090cb80
@@ -6854,7 +6844,6 @@ T3	emit ?Update@CAIStateGroup_MinionReactToBurglary@@UAEXXZ	CAIStateGroup_Minion
 T3	emit ?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ	CAIStateGroup_MinionReactToCriminal	1	1	engine/CAIStateGroup_MinionReactToCriminal.h	00931010
 T3	emit ?Initialise@CAIStateGroup_MinionReactToNoise@@UAEXAAVCAIBrain@@AAVCThingAICreatu	CAIStateGroup_MinionReactToNoise_Methods	1	1		0091cc90
 T3	emit ?IsRunnable@CAIStateGroup_MinionReactToTrespassing@@UAE_NXZ	CAIStateGroup_MinionReactToTrespassing_Methods	1	1		00958720
-T3	emit ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ	CAIStateGroup_MinionSitAtHome	1	1		00938ed0
 T3	emit ?IsStillValid@CAIStateGroup_MinionSitOutside@@MBE_NXZ	CAIStateGroup_MinionSitOutside	1	1	engine/CAIStateGroup_MinionSitOutside.h	00939060
 T3	emit ?IsStillValid@CAIStateGroup_RecoverStealableItem@@UBE_NXZ	CAIStateGroup_RecoverStealableItem_Adapter	1	1		00965520
 T3	emit ?IsRunnable@CAIStateGroup_ShopkeeperWatchPlayer@@UAE_NXZ	CAIStateGroup_ShopkeeperWatchPlayer	1	1		00927c80

@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00431c20	ACCEPT	?GetSizeofClass@CUIIconsDef@@QAEHXZ	?GetSizeofClass@CUIIconsDef@NUISystem@@UAEKXZ	NAME_FIXES_QUEUE PRIORITY def9 (FableWin + Ego_r name sets; retail vftable 0x01230F54 slot 20); MATCH PASS strict (HEAD: LEAF_MISMATCH strict)
+00431dd0	ACCEPT	?ScalarDeletingDestructor@CUIIconsDef@@QAEPAXI@Z	??_GCUIIconsDef@NUISystem@@UAEPAXI@Z	PRIORITY def9 (Ego_r + FableWin; slot 0); RELOCATION_MATCH PASS strict; emitted vftable 25 slots, 0 mismatch v retail, every slot PDB-set / landed
+00456948	ACCEPT	?CHeroPostcardGeneratorDef_scalar_deleting_destructor@@YIPAXPAVCHeroPostcardGeneratorDef@@HI@Z	??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z	PRIORITY def9 (both PDB sets; slot 0); thin row of landed Alloc 0x0045D613; RELOCATION_MATCH PASS strict

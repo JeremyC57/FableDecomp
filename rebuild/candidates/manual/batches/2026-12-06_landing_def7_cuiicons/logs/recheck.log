@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00431c20   MATCH            PASS   GetSizeofClass
+00431dd0   WARN STANDIN_LEAF ??_GCUIIconsDef@NUISystem@@UAEPAXI@Z (catalog NUISystem::CUIIconsDef::`scalar_deleting_destructor'; names another function)
+00431dd0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00456948   WARN STANDIN_LEAF ??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z (catalog CHeroPostcardGeneratorDef::`scalar_deleting_destructor'; names another function)
+00456948   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  00431c20 MATCH NUISystem::CUIIconsDef::?GetSizeofClass@CUIIconsDef@NUISystem@@UAEKXZ
+  00431dd0 RELOCATION_MATCH NUISystem::CUIIconsDef::??_GCUIIconsDef@NUISystem@@UAEPAXI@Z
+  00456948 RELOCATION_MATCH CHeroPostcardGeneratorDef::??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z

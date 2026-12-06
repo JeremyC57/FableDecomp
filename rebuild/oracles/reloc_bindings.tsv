@@ -41121,3 +41121,11 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ??0CThingNoiseDef@@QAE@XZ	00455ef0	0045c5c1
 ??0CThingNoise@@QAE@XZ	00838530	00527380
 ?s_hit_animation_priority@?1??HLCStrawDummy@NHitLocationCodelets@@YIXAAVCThing@@ABVCHitParameters@@@Z@4JA	013baff0	008f5d40
+?GetSizeofClass@CUIIconsDef@NUISystem@@UAEKXZ	00431c20	00431dd0
+?Transfer@CUIIconsDef@NUISystem@@UAEXAAVCPersistContext@@@Z	00431c30	00431dd0
+?Copy@CUIIconsDef@NUISystem@@UAEXPBVCDefClassBase@@@Z	00432c60	00431dd0
+?GetSizeofClass@CHeroPostcardGeneratorDef@@UAEKXZ	0045687f	00456948
+?Transfer@CHeroPostcardGeneratorDef@@UAEXAAVCPersistContext@@@Z	00456883	00456948
+?Copy@CHeroPostcardGeneratorDef@@UAEXPBVCDefClassBase@@@Z	0045d5ce	00456948
+?PerformAction@CCreatureAction_ActivateZTarget@@UAEXXZ	008424a0	00842460
+?Clone@CCreatureAction_ActivateZTarget@@UBEPAVCCreatureActionBase@@XZ	0084c010	00842460

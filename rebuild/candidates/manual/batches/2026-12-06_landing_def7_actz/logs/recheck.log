@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00842460   RELOCATION_MATCH PASS   CCreatureAction_ActivateZTarget
+
+WINS: 1
+  00842460 RELOCATION_MATCH CCreatureAction_ActivateZTarget::??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z

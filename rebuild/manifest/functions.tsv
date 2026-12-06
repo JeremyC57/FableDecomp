@@ -1184,7 +1184,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00431be0	CUIIconsDef	NUISystem::CUIIconsDef	__thiscall	undefined	1	CBlurredAttitudesDef *	0	yes	accepted									
 00431c20	GetSizeofClass	NUISystem::CUIIconsDef	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00431c30	Transfer	NUISystem::CUIIconsDef	__fastcall	void	0		1	yes	accepted									
-00431dd0	`scalar_deleting_destructor'	NUISystem::CUIIconsDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CLandscapeBackgroundPatch_vectordeletingdestructor_00431dd0.cpp
+00431dd0	`scalar deleting destructor'	NUISystem::CUIIconsDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CLandscapeBackgroundPatch_vectordeletingdestructor_00431dd0.cpp
 00431df0	CFrontEndDef	CFrontEndDef	__thiscall	undefined	1	CBlurredAttitudesDef *	0	yes	accepted									
 00431e30	GetSizeofClass	CFrontEndDef	__thiscall	ulong	1	CFrontEndDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CFrontEndDef_GetSizeofClass_00431e30.cpp
 00431e40	`scalar deleting destructor'	CFrontEndDef	__thiscall	void *	2	CThingTrackNode *,uint	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CThingTrackNode_vectordeletingdestructor_00431e40.cpp
@@ -2531,7 +2531,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00456883	Transfer	CHeroPostcardGeneratorDef	__thiscall	void	4	deque<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*>_> *,_Deque_const_iterator<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*>_>,_Deque_const_iterator<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*>_>,_Deque_const_iterator<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*>_>	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CHeroPostcardGeneratorDef_TransferCHeroPostcardGeneratorDefUAEXAAVCPersist_00456883.cpp
 004568bc	PersistTransfer_004568bc	_global	__thiscall	void	2	CEngineLightingManager *,CEngineCamera *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CEngineLightingManager_UpdateShadowScene_004568bc.cpp
 00456903	PersistTransfer_00456903	_global	__thiscall	void	2	CEngineLightingManager *,CEngineCamera *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CEngineLightingManager_UpdateShadowScene_00456903.cpp
-00456948	`scalar_deleting_destructor'	CHeroPostcardGeneratorDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CLandscapeBackgroundPatch_vectordeletingdestructor_00456948.cpp
+00456948	`scalar deleting destructor'	CHeroPostcardGeneratorDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CLandscapeBackgroundPatch_vectordeletingdestructor_00456948.cpp
 00456964	CExpressionDef	CExpressionDef	__thiscall	undefined	1	CExpressionDef *	0	yes	accepted									
 004569a1	GetSizeofClass	CExpressionDef	__thiscall	ulong	1	CExpressionDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CExpressionDef_GetSizeofClass_004569a1.cpp
 004569a7	Transfer	CExpressionDef	__fastcall	void	0		1	yes	accepted									
@@ -58499,3 +58499,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008ff80e	CAIStateGroup_FireflyWander::Alloc	CAIStateGroup_FireflyWander	unknown	undefined	0		0			discovered	function_partition							
 009021f9	CAIStateGroup_MinionSitAtHome::Alloc	CAIStateGroup_MinionSitAtHome	unknown	undefined	0		0			discovered	function_partition							
 00902e3b	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::Alloc	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	unknown	undefined	0		0			discovered	function_partition							
+00432e00	NUISystemCUIIconsDef::Alloc	NUISystemCUIIconsDef	unknown	undefined	0		0			discovered	function_partition							
