@@ -39,6 +39,15 @@ protected:
     virtual EAIStateGroupType GetStateGroupType() const;              // 0x00900513
 protected:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BALVERINECORNERED_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x0090265A CAIStateGroup_BalverineCornered::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x009004E0 ??0CAIStateGroup_BalverineCornered@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+    // ?Alloc@CAIStateGroup_BalverineCornered@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_BalverineCornered();                                    // 0x009004E0
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #else
 #pragma pack(push, 1)

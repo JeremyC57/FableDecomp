@@ -35,9 +35,20 @@ private:
     C3DVector ActionPointPos;                                // +0x1d
     unsigned char ActionPointRHSet[0x1b];                    // +0x29 CRightHandedSet
     long ActionPointIndex;                                   // +0x44
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKSAWINGWOOD_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x009024C4 CAIStateGroup_WorkSawingWood::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x008FFD84 ??0CAIStateGroup_WorkSawingWood@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Also the vtable-slot-12 override ?Update@CAIStateGroup_WorkSawingWood@@MAEXXZ (Ego_r.pdb +
+    // FableWin.pdb; protected virtual): CAIStateGroupBase::Update is pure, so without it the class is abstract. Declarations only, no
+    // layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_WorkSawingWood();                                       // 0x008FFD84
+    protected: virtual void Update();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_WorkSawingWood) == 0x48);
+FABLE_STATIC_ASSERT_AT(40, sizeof(CAIStateGroup_WorkSawingWood) == 0x48);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

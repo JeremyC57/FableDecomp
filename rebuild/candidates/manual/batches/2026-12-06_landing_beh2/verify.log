@@ -1,0 +1,104 @@
+addr       parity           behav  name
+00902582   RELOCATION_MATCH PASS   Alloc
+009025b1   RELOCATION_MATCH PASS   Alloc
+0090265a   RELOCATION_MATCH PASS   Alloc
+00902670   RELOCATION_MATCH PASS   Alloc
+009028cd   RELOCATION_MATCH PASS   Alloc
+00902a32   RELOCATION_MATCH PASS   Alloc
+00902a8a   RELOCATION_MATCH PASS   Alloc
+00902ab6   RELOCATION_MATCH PASS   Alloc
+00902b06   RELOCATION_MATCH PASS   Alloc
+00902b1c   RELOCATION_MATCH PASS   Alloc
+00902bb8   RELOCATION_MATCH PASS   Alloc
+009024c4   RELOCATION_MATCH PASS   Alloc
+009024da   RELOCATION_MATCH PASS   Alloc
+00902644   RELOCATION_MATCH PASS   Alloc
+00902506   RELOCATION_MATCH PASS   Alloc
+009028b7   RELOCATION_MATCH PASS   Alloc
+009027f9   RELOCATION_MATCH PASS   Alloc
+009024f0   RELOCATION_MATCH PASS   Alloc
+0090269c   RELOCATION_MATCH PASS   Alloc
+00902be4   RELOCATION_MATCH PASS   Alloc
+00902ced   RELOCATION_MATCH PASS   Alloc
+00903424   RELOCATION_MATCH PASS   Alloc
+009034d9   RELOCATION_MATCH PASS   Alloc
+00903280   RELOCATION_MATCH PASS   Alloc
+00902bce   RELOCATION_MATCH PASS   Alloc
+00902e5f   RELOCATION_MATCH PASS   Alloc
+00903351   RELOCATION_MATCH PASS   Alloc
+0073a130   RELOCATION_MATCH PASS   Alloc
+0073a190   RELOCATION_MATCH PASS   Alloc
+0073a1d0   RELOCATION_MATCH PASS   Alloc
+0073a350   RELOCATION_MATCH PASS   Alloc
+0073ebe0   RELOCATION_MATCH PASS   Alloc
+0073ec40   RELOCATION_MATCH PASS   Alloc
+
+WINS: 33
+  00902582 RELOCATION_MATCH CAIStateGroup_GoToPub::?Alloc@CAIStateGroup_GoToPub@@SIPAVCAIStateGroupBase@@XZ
+  009025b1 RELOCATION_MATCH CAIStateGroup_SellToBuyer::?Alloc@CAIStateGroup_SellToBuyer@@SIPAVCAIStateGroupBase@@XZ
+  0090265a RELOCATION_MATCH CAIStateGroup_BalverineCornered::?Alloc@CAIStateGroup_BalverineCornered@@SIPAVCAIStateGroupBase@@XZ
+  00902670 RELOCATION_MATCH CAIStateGroup_BalverineJumpAtFleeingEnemy::?Alloc@CAIStateGroup_BalverineJumpAtFleeingEnemy@@SIPAVCAIStateGroupBase@@XZ
+  009028cd RELOCATION_MATCH CAIStateGroup_MinionReactToCrime::?Alloc@CAIStateGroup_MinionReactToCrime@@SIPAVCAIStateGroupBase@@XZ
+  00902a32 RELOCATION_MATCH CAIStateGroup_CreatureRangedCombat2::?Alloc@CAIStateGroup_CreatureRangedCombat2@@SIPAVCAIStateGroupBase@@XZ
+  00902a8a RELOCATION_MATCH CAIStateGroup_CreatureSeekEnemyUnderground::?Alloc@CAIStateGroup_CreatureSeekEnemyUnderground@@SIPAVCAIStateGroupBase@@XZ
+  00902ab6 RELOCATION_MATCH CAIStateGroup_DeedReactionRoot::?Alloc@CAIStateGroup_DeedReactionRoot@@SIPAVCAIStateGroupBase@@XZ
+  00902b06 RELOCATION_MATCH CAIStateGroup_BanditKingLunge::?Alloc@CAIStateGroup_BanditKingLunge@@SIPAVCAIStateGroupBase@@XZ
+  00902b1c RELOCATION_MATCH CAIStateGroup_BanditKingThrowWeapons::?Alloc@CAIStateGroup_BanditKingThrowWeapons@@SIPAVCAIStateGroupBase@@XZ
+  00902bb8 RELOCATION_MATCH CAIStateGroup_MinionFollowThing::?Alloc@CAIStateGroup_MinionFollowThing@@SIPAVCAIStateGroupBase@@XZ
+  009024c4 RELOCATION_MATCH CAIStateGroup_WorkSawingWood::?Alloc@CAIStateGroup_WorkSawingWood@@SIPAVCAIStateGroupBase@@XZ
+  009024da RELOCATION_MATCH CAIStateGroup_WorkHammerAnvil::?Alloc@CAIStateGroup_WorkHammerAnvil@@SIPAVCAIStateGroupBase@@XZ
+  00902644 RELOCATION_MATCH CAIStateGroup_FollowPlayer::?Alloc@CAIStateGroup_FollowPlayer@@SIPAVCAIStateGroupBase@@XZ
+  00902506 RELOCATION_MATCH CAIStateGroup_PrepareMeal::?Alloc@CAIStateGroup_PrepareMeal@@SIPAVCAIStateGroupBase@@XZ
+  009028b7 RELOCATION_MATCH CAIStateGroup_MinionReactToTrespassing::?Alloc@CAIStateGroup_MinionReactToTrespassing@@SIPAVCAIStateGroupBase@@XZ
+  009027f9 RELOCATION_MATCH CAIStateGroup_BriarRoseWillUse::?Alloc@CAIStateGroup_BriarRoseWillUse@@SIPAVCAIStateGroupBase@@XZ
+  009024f0 RELOCATION_MATCH CAIStateGroup_SitForMeal::?Alloc@CAIStateGroup_SitForMeal@@SIPAVCAIStateGroupBase@@XZ
+  0090269c RELOCATION_MATCH CAIStateGroup_JackDragon::?Alloc@CAIStateGroup_JackDragon@@SIPAVCAIStateGroupBase@@XZ
+  00902be4 RELOCATION_MATCH CAIStateGroup_TavernServer::?Alloc@CAIStateGroup_TavernServer@@SIPAVCAIStateGroupBase@@XZ
+  00902ced RELOCATION_MATCH CAIStateGroup_ScreamerPursueTarget::?Alloc@CAIStateGroup_ScreamerPursueTarget@@SIPAVCAIStateGroupBase@@XZ
+  00903424 RELOCATION_MATCH CAIStateGroup_ScorpionKing::?Alloc@CAIStateGroup_ScorpionKing@@SIPAVCAIStateGroupBase@@XZ
+  009034d9 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage1::?Alloc@CAIStateGroup_JackOfBladesStage1@@SIPAVCAIStateGroupBase@@XZ
+  00903280 RELOCATION_MATCH CAIStateGroup_JackOfBladesStage2::?Alloc@CAIStateGroup_JackOfBladesStage2@@SIPAVCAIStateGroupBase@@XZ
+  00902bce RELOCATION_MATCH CAIStateGroup_CarryCrateAndFollow::?Alloc@CAIStateGroup_CarryCrateAndFollow@@SIPAVCAIStateGroupBase@@XZ
+  00902e5f RELOCATION_MATCH CAIStateGroup_HoverWanderAroundThing::?Alloc@CAIStateGroup_HoverWanderAroundThing@@SIPAVCAIStateGroupBase@@XZ
+  00903351 RELOCATION_MATCH CAIStateGroup_HoverHornetQueen::?Alloc@CAIStateGroup_HoverHornetQueen@@SIPAVCAIStateGroupBase@@XZ
+  0073a130 RELOCATION_MATCH NCreatureMode::CModeSleepBed::?Alloc@CModeSleepBed@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  0073a190 RELOCATION_MATCH NCreatureMode::CModeCreatureIsProjectile::?Alloc@CModeCreatureIsProjectile@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  0073a1d0 RELOCATION_MATCH NCreatureMode::CModeRockTrollVulnerable::?Alloc@CModeRockTrollVulnerable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  0073a350 RELOCATION_MATCH NCreatureMode::CModeConversation::?Alloc@CModeConversation@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  0073ebe0 RELOCATION_MATCH NCreatureMode::CModeStandFront::?Alloc@CModeStandFront@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  0073ec40 RELOCATION_MATCH NCreatureMode::CModeStandRight::?Alloc@CModeStandRight@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+
+LANDED 33 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupGoToPub_Alloc_00902582
+  CAIStateGroupSellToBuyer_Alloc_009025b1
+  CAIStateGroupBalverineCornered_Alloc_0090265a
+  CAIStateGroupBalverineJumpAtFleeingEnemy_Alloc_00902670
+  CAIStateGroupMinionReactToCrime_Alloc_009028cd
+  CAIStateGroupCreatureRangedCombat2_Alloc_00902a32
+  CAIStateGroupCreatureSeekEnemyUnderground_Alloc_00902a8a
+  CAIStateGroupDeedReactionRoot_Alloc_00902ab6
+  CAIStateGroupBanditKingLunge_Alloc_00902b06
+  CAIStateGroupBanditKingThrowWeapons_Alloc_00902b1c
+  CAIStateGroupMinionFollowThing_Alloc_00902bb8
+  CAIStateGroupWorkSawingWood_Alloc_009024c4
+  CAIStateGroupWorkHammerAnvil_Alloc_009024da
+  CAIStateGroupFollowPlayer_Alloc_00902644
+  CAIStateGroupPrepareMeal_Alloc_00902506
+  CAIStateGroupMinionReactToTrespassing_Alloc_009028b7
+  CAIStateGroupBriarRoseWillUse_Alloc_009027f9
+  CAIStateGroupSitForMeal_Alloc_009024f0
+  CAIStateGroupJackDragon_Alloc_0090269c
+  CAIStateGroupTavernServer_Alloc_00902be4
+  CAIStateGroupScreamerPursueTarget_Alloc_00902ced
+  CAIStateGroupScorpionKing_Alloc_00903424
+  CAIStateGroupJackOfBladesStage1_Alloc_009034d9
+  CAIStateGroupJackOfBladesStage2_Alloc_00903280
+  CAIStateGroupCarryCrateAndFollow_Alloc_00902bce
+  CAIStateGroupHoverWanderAroundThing_Alloc_00902e5f
+  CAIStateGroupHoverHornetQueen_Alloc_00903351
+  NCreatureModeCModeSleepBed_Alloc_0073a130
+  NCreatureModeCModeCreatureIsProjectile_Alloc_0073a190
+  NCreatureModeCModeRockTrollVulnerable_Alloc_0073a1d0
+  NCreatureModeCModeConversation_Alloc_0073a350
+  NCreatureModeCModeStandFront_Alloc_0073ebe0
+  NCreatureModeCModeStandRight_Alloc_0073ec40

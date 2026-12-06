@@ -25,5 +25,13 @@ private:
     void RefuseCustom();                                                 // 0x0094BF60
     const CMessageEvent* GetBuyersOrder();                               // 0x0094BFC0
     CIntelligentPointer<CThingCreatureBase> PBuyer;                      // +0x14
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SELLTOBUYER_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x009025B1 CAIStateGroup_SellToBuyer::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x009002A5 ??0CAIStateGroup_SellToBuyer@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_SellToBuyer();                                          // 0x009002A5
+#endif
 };
 #endif

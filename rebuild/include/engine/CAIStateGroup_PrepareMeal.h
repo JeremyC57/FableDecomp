@@ -14,6 +14,11 @@
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CIntelligentPointer.h"
 #include "engine/CRightHandedSet.h"
+#ifdef FABLE_RETAIL_CAISTATEGROUP_PREPAREMEAL_ALLOC_DECLS
+// Opt-in (agent BEH, 2026-12-06, row 0x00902506): the class below names CThing without declaring it, so the header compiles only after an
+// include that does; this forward declaration (class key V, Ego_r.pdb) lets a row include it alone. Declaration only, no layout change.
+class CThing;
+#endif
 class CAIStateGroup_PrepareMeal : public CAIStateGroupBase {
 protected:
     virtual void Update();
@@ -36,6 +41,15 @@ private:
 protected:
     virtual void InitStateGroup(const class CWorld&, class CThingAICreature&);
 private:
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_PREPAREMEAL_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902506 CAIStateGroup_PrepareMeal::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x008FFFBE ??0CAIStateGroup_PrepareMeal@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+    // ?Alloc@CAIStateGroup_PrepareMeal@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_PrepareMeal();                                          // 0x008FFFBE
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif
 };
 FABLE_STATIC_ASSERT_AT(26, sizeof(CAIStateGroup_PrepareMeal)==0x44);

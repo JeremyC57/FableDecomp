@@ -66,6 +66,12 @@ public:
         FABLE_STATIC_ASSERT_AT(56, offsetof(CAIStateGroup_GoToPub, NextFramePub) == 0x68);
         FABLE_STATIC_ASSERT_AT(57, offsetof(CAIStateGroup_GoToPub, UnderScriptControl) == 0xa1);
     }
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GOTOPUB_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902582 CAIStateGroup_GoToPub::Alloc): the static factory
+    // ?Alloc@CAIStateGroup_GoToPub@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(60, sizeof(CAIStateGroup_GoToPub) == 0xa8);
 #endif // FABLE_RETAIL_CAISTATEGROUP_GOTOPUB

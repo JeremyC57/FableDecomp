@@ -21,8 +21,20 @@ public:
     virtual bool IsRunnable();                                      // 0x00959800
 protected:
     CIntelligentPointer<const CThingGameObject> PThing;             // +0x1c
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERWANDERAROUNDTHING_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902E5F CAIStateGroup_HoverWanderAroundThing::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x00902907 ??0CAIStateGroup_HoverWanderAroundThing@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static
+    // factory ?Alloc@CAIStateGroup_HoverWanderAroundThing@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Also the vtable-slot-12
+    // override ?Update@CAIStateGroup_HoverWanderAroundThing@@UAEXXZ (Ego_r.pdb + FableWin.pdb; public virtual): CAIStateGroupBase::Update
+    // is pure, so without it the class is abstract. Declarations only, no layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_HoverWanderAroundThing();                               // 0x00902907
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+    public: virtual void Update();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_HoverWanderAroundThing) == 0x24);
+FABLE_STATIC_ASSERT_AT(25, sizeof(CAIStateGroup_HoverWanderAroundThing) == 0x24);
 #else
 
 #pragma pack(push, 1)

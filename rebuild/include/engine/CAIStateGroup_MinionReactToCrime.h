@@ -45,9 +45,15 @@ public:
     bool                              AllowDuplicateReactToCrime;        // +0x19
     bool                              DeedMaskApplied;                   // +0x1a
     CIntelligentPointer<CThingBuilding> ForceOpenBuilding;               // +0x1b
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIME_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x009028CD CAIStateGroup_MinionReactToCrime::Alloc): the static factory
+    // ?Alloc@CAIStateGroup_MinionReactToCrime@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToCrime, OpinionDeedHandle) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionReactToCrime, ForceOpenBuilding) == 0x1b);
+FABLE_STATIC_ASSERT_AT(49, offsetof(CAIStateGroup_MinionReactToCrime, OpinionDeedHandle) == 0x14);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CAIStateGroup_MinionReactToCrime, ForceOpenBuilding) == 0x1b);
 #else
 #include <stddef.h>
 #include "rebuild_abi.h"

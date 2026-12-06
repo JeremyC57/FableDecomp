@@ -36,6 +36,14 @@ protected:
  bool GetRushToPos(C3DVector& rush_to_pos);
 #endif
  bool GetRushToPosForLunge(C3DVector& rush_to_pos);
+#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESSTAGE1_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x009034D9 CAIStateGroup_JackOfBladesStage1::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x00903216 ??0CAIStateGroup_JackOfBladesStage1@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public). Declarations only, no
+    // layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_JackOfBladesStage1();                                   // 0x00903216
+#endif
 };
 FABLE_STATIC_ASSERT_AT(30, sizeof(CAIStateGroup_JackOfBladesStage1)==0x64);
 #endif

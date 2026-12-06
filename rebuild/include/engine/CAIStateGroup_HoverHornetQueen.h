@@ -90,6 +90,18 @@ protected:
     long EnemyKnockDownFrame;                                            // +0x5c
     bool TimingCritical;                                                 // +0x60
     unsigned char RouteDirection[0x4];                                   // +0x64 eWaspDirection
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEEN_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00903351 CAIStateGroup_HoverHornetQueen::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x0090310E ??0CAIStateGroup_HoverHornetQueen@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+    // ?Alloc@CAIStateGroup_HoverHornetQueen@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Also the vtable-slot-12 override
+    // ?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ (Ego_r.pdb + FableWin.pdb; public virtual): CAIStateGroupBase::Update is pure, so
+    // without it the class is abstract. Declarations only, no layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_HoverHornetQueen();                                     // 0x0090310E
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+    public: virtual void Update();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(37, sizeof(CAIStateGroup_HoverHornetQueen) == 0x68);
 #else

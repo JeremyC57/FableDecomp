@@ -30,6 +30,14 @@ protected:
 private:
     CIntelligentPointer<CThingPlayerCreature> Player;                    // +0x14
     long TimeOfLastLunge;                                                // +0x1c
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BANDITKINGLUNGE_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902B06 CAIStateGroup_BanditKingLunge::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x00901274 ??0CAIStateGroup_BanditKingLunge@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public). Declarations only, no layout
+    // change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_BanditKingLunge();                                      // 0x00901274
+#endif
 };
 FABLE_STATIC_ASSERT_AT(26, sizeof(CAIStateGroup_BanditKingLunge) == 0x20);
 #else

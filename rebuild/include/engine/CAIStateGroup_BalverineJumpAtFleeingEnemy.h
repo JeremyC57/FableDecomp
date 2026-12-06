@@ -32,6 +32,16 @@ protected:
     virtual EAIStateGroupType GetStateGroupType() const;              // 0x00900572
 protected:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BALVERINEJUMPATFLEEINGENEMY_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902670 CAIStateGroup_BalverineJumpAtFleeingEnemy::Alloc, which tail-jumps to it): the
+    // out-of-line default constructor 0x0090054E ??0CAIStateGroup_BalverineJumpAtFleeingEnemy@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public)
+    // and the static factory ?Alloc@CAIStateGroup_BalverineJumpAtFleeingEnemy@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb).
+    // Declarations only, no layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_BalverineJumpAtFleeingEnemy();                          // 0x0090054E
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #else
 #pragma pack(push, 1)

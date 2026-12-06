@@ -35,8 +35,17 @@ protected:
     long LastOpinionSourceVirtualDeedID;                                 // +0x30
     bool DeliveredReaction;                                              // +0x34
     bool DeliveredSpeech;                                                // +0x35
+#ifdef FABLE_RETAIL_CAISTATEGROUP_DEEDREACTIONROOT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902AB6 CAIStateGroup_DeedReactionRoot::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x00901178 ??0CAIStateGroup_DeedReactionRoot@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+    // ?Alloc@CAIStateGroup_DeedReactionRoot@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_DeedReactionRoot();                                     // 0x00901178
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_DeedReactionRoot) == 0x38);
+FABLE_STATIC_ASSERT_AT(39, sizeof(CAIStateGroup_DeedReactionRoot) == 0x38);
 #endif
 #if defined(FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC) && !defined(FABLE_RETAIL_CAISTATEGROUP_DEEDREACTIONROOT)
 // Without the retail model: the class's static registry entry points only (no layout).

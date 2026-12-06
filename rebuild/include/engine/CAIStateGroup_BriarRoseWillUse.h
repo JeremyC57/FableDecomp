@@ -31,6 +31,15 @@ public:
     virtual EAIStateGroupType GetStateGroupType() const;              // 0x00900933
 protected:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BRIARROSEWILLUSE_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x009027F9 CAIStateGroup_BriarRoseWillUse::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x0090090F ??0CAIStateGroup_BriarRoseWillUse@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+    // ?Alloc@CAIStateGroup_BriarRoseWillUse@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_BriarRoseWillUse();                                     // 0x0090090F
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(26, sizeof(CAIStateGroup_BriarRoseWillUse) == 0x20);
 #else

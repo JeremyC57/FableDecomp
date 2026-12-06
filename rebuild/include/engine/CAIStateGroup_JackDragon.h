@@ -173,6 +173,12 @@ public:
     virtual bool IsTimingCritical() const;
 private:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x0090269C CAIStateGroup_JackDragon::Alloc): the static factory
+    // ?Alloc@CAIStateGroup_JackDragon@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(95, sizeof(CAIStateGroup_JackDragon) == 0x140);

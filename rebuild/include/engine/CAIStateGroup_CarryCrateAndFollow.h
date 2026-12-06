@@ -46,6 +46,15 @@ public:
     virtual bool IsTimingCritical() const;
 protected:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_CARRYCRATEANDFOLLOW_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902BCE CAIStateGroup_CarryCrateAndFollow::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x00901658 ??0CAIStateGroup_CarryCrateAndFollow@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+    // ?Alloc@CAIStateGroup_CarryCrateAndFollow@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_CarryCrateAndFollow();                                  // 0x00901658
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(30, sizeof(CAIStateGroup_CarryCrateAndFollow) == 0x38);
 #else

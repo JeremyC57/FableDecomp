@@ -11,6 +11,11 @@
 #ifdef FABLE_RETAIL_MINION_TRESPASS_UPDATE_PASS24
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CIntelligentPointer.h"
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOTRESPASSING_ALLOC_DECLS
+// Opt-in (agent BEH, 2026-12-06, row 0x009028B7): the class below names CThing without declaring it, so the header compiles only after an
+// include that does; this forward declaration (class key V, Ego_r.pdb) lets a row include it alone. Declaration only, no layout change.
+class CThing;
+#endif
 class CAIStateGroup_MinionReactToTrespassing : public CAIStateGroupBase {
 public:
     virtual void Update();
@@ -18,8 +23,18 @@ private:
     bool IsStillRunnable(bool ignore_frame_check);
     CIntelligentPointer<CThing> PHero;
     long LastFrameCheckedIsStillValid;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOTRESPASSING_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x009028B7 CAIStateGroup_MinionReactToTrespassing::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x00900AB7 ??0CAIStateGroup_MinionReactToTrespassing@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static
+    // factory ?Alloc@CAIStateGroup_MinionReactToTrespassing@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no
+    // layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_MinionReactToTrespassing();                             // 0x00900AB7
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionReactToTrespassing)==0x20);
+FABLE_STATIC_ASSERT_AT(22, sizeof(CAIStateGroup_MinionReactToTrespassing)==0x20);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

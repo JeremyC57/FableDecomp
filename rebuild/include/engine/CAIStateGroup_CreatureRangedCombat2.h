@@ -31,6 +31,14 @@ private:
     bool IsAbleToFire() const;
     CIntelligentPointer<CThingCreatureBase> PTargetThing;
     bool AddedStrafe;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_CREATURERANGEDCOMBAT2_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902A32 CAIStateGroup_CreatureRangedCombat2::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x00900E1E ??0CAIStateGroup_CreatureRangedCombat2@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public). Declarations only,
+    // no layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_CreatureRangedCombat2();                                // 0x00900E1E
+#endif
 };
 FABLE_STATIC_ASSERT_AT(24, sizeof(CAIStateGroup_CreatureRangedCombat2) == 0x20);
 #else
