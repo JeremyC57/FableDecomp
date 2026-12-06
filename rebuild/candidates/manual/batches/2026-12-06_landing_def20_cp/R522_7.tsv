@@ -1,0 +1,5 @@
+address	kind	note
+00532d90	??_7CObserver@NUISystem@@6B@ / ??_7CActionParam@NUISystem@@6B@	vtgate2 BAD on the ??_G / ??_E bytes only (inline base dtors; HEAD emitted the same tables); runs/cc README
+005334a0	??_7CActionParam@NUISystem@@6B@	as above (inline ~CActionParam, HEAD same)
+00533720	??_7CActionParam@NUISystem@@6B@	as above
+00532d90 005334a0 00533720	??_7CComponent@NUISystem@@6B{CUIInterface,CObserver,CActionParam}@1@@	MI: vtgate2 cannot read; by hand (gen/mivt.py): 30 SELF + 88 BOUND + 7 NEW + 9 CONFLICT / 4+4 / 1; slot counts equal retail

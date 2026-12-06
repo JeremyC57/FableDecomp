@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?ChangePosition@CComponent@NUISystem@@QAEXABVC2DVector@@M_N@Z	0052e9c0	00537956	QAE binder of CComponent::ChangePosition 0x0052E9C0 (self ?ChangePosition@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z, Ego_r + FableWin, vftable slot 31); its witness 0x00537956 and the other former emitter 0x0055B9F0 now call the UAE spelling over the shared headers (census: no other landed source names the base ChangePosition directly)

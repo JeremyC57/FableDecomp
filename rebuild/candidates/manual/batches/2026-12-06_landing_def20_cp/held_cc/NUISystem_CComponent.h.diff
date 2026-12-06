@@ -1,0 +1,71 @@
+--- wt_DEF20/rebuild/include/engine/NUISystem_CComponent.h	2026-12-06 18:48:29.748590019 +0000
++++ agentDEF20/HEADERS/engine/NUISystem_CComponent.h	2026-12-06 19:11:00.596101960 +0000
+@@ -22,6 +22,13 @@
+ class CUIDef;
+ class CUIState;
+ class CDeletion;
++#ifdef FABLE_RETAIL_NUISYSTEM_CCOMPONENT_STATES
++// Retail opt-in (agent DEF20): the typed States member below needs the complete CUIState and the STLport map.
++}
++#include "stlport/fable_map.h"
++#include "engine/NUISystem_CUIState.h"
++namespace NUISystem {
++#endif
+ #ifdef FABLE_RETAIL_NUISYSTEM_CCOMPONENT_MEMBERS
+ }
+ #include "stlport/fable_map.h"
+@@ -31,9 +38,19 @@
+ // Layout: original public polymorphic base, native primary size4.
+ class CUIInterface {
+ public:
++#ifdef FABLE_RETAIL_NUISYSTEM_CUIINTERFACE_INLINE_DTOR
++    // Retail opt-in (agent DEF20, PRIORITY def21, row 0x00532D90 ~CComponent): FableWin.pdb ??1CUIInterface@NUISystem@@UAE@XZ (0x02298450,
++    // public virtual); retail expands it inline in ~CComponent (the closing `mov [esi],0x01246044`, 0x0053318F). Empty body.
++    virtual ~CUIInterface() { } // slot 0
++    // Update / Draw are pure: retail's CUIInterface vftable 0x01246044 holds _purecall 0x00BFEA08 in slots 1 and 2, and neither PDB
++    // name set has a CUIInterface::Update / Draw (both have its ctor, dtor, ??_E and ??_G only).
++    virtual void Update(float)=0; // slot 1
++    virtual void Draw(CIEngine &, CEnginePrimitiveHandle *, long, long *, NUISystem::CComponent *)=0; // slot 2
++#else
+     virtual ~CUIInterface(); // slot 0
+     virtual void Update(float); // slot 1
+     virtual void Draw(CIEngine &, CEnginePrimitiveHandle *, long, long *, NUISystem::CComponent *); // slot 2
++#endif
+ };
+ // Layout: raw PDB base plus native ctor0052d9e0: size20, set+4, bool+10.
+ class CObserver {
+@@ -77,6 +94,12 @@
+ class CComponent : public CUIInterface, public CObserver, public CActionParam {
+ public:
+     CComponent(long);
++#ifdef FABLE_RETAIL_NUISYSTEM_CCOMPONENT_COPY_CTOR
++    // Retail opt-in (agent DEF20, PRIORITY def21, row 0x00533720): Ego_r.pdb 0x005ACF70 / FableWin.pdb 0x02298530
++    // ??0CComponent@NUISystem@@QAE@ABV01@@Z (public, user-declared; out of line at 0x00533720, called by the CDraggableInto constructor
++    // 0x0052CCA0). Declaration only.
++    CComponent(const CComponent&);
++#endif
+     virtual ~CComponent();
+     virtual void Update(float);
+     virtual void Draw(CIEngine&,CEnginePrimitiveHandle*,long,long*,CComponent*);
+@@ -212,9 +235,21 @@
+     virtual bool IsClickable() const; // slot 132
+     virtual void RemoveFromHoveredList(); // slot 133
+     virtual void ProcessEvent(EEvent);
++#ifdef FABLE_RETAIL_NUISYSTEM_CCOMPONENT_GETDATAFROMDEF
++    // Retail opt-in (agent DEF20, PRIORITY def21, rows 0x005334A0 / 0x00533720, the CComponent constructors): Ego_r.pdb 0x005AB450 /
++    // FableWin.pdb 0x02299110 ?GetDataFromDef@CComponent@NUISystem@@QAEXXZ (public, non-virtual; out of line at 0x005331A0). Declaration only.
++    void GetDataFromDef();
++#endif
+ protected:
+     CCharString Name; // +20
++#ifdef FABLE_RETAIL_NUISYSTEM_CCOMPONENT_STATES
++    // Retail opt-in (agent DEF20, PRIORITY def21, row 0x00532D90 ~CComponent): Ego_r.pdb member type, the STLport map of UI states (12 bytes:
++    // header, count, compare); ~CComponent clears it through the out-of-line eraser 0x0042A1B6 and frees the header. Same size as the
++    // opaque array below. Needs engine/NUISystem_CUIState.h and stlport/fable_map.h (included above under this macro).
++    std::map<unsigned long,NUISystem::CUIState> States; // +24
++#else
+     unsigned char States[12]; // std::map<unsigned long,NUISystem::CUIState,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,NUISystem::CUIState> > > +24
++#endif
+     float Time; // +30
+     C2DVector Position; // +34
+     C2DVector TargetPosition; // +3c

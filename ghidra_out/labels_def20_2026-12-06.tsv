@@ -1,0 +1,4 @@
+address	name	evidence
+00537956	NUISystem::CList::ChangePosition	Landed self (PDB), landing_def20_cp
+0052e9c0	NUISystem::CComponent::ChangePosition	Landed self (PDB), landing_def20_cp
+0055b9f0	NUISystem::CDraggable::ChangePosition	Landed self (PDB), landing_def20_cp

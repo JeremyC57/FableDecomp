@@ -2817,6 +2817,7 @@ address	set	witnessed_by_other_row	symbol
 00835950	fablewin	n	?IsControlled@CThingAICreature@@UBE_NXZ
 00836580	fablewin	y	?Reset@?$CCountedPointer@VCAnimFilterBase@@@@QAEXPAVCAnimFilterBase@@@Z
 00836670	fablewin	n	?IsEntitySerialisable@CThingDeadCreature@@UBE_NXZ
+00836bd0	fablewin	y	?DrawIsDrawable@CThingSoundEmitter@@UBE_NXZ
 008384e0	fablewin	n	?IsEntitySerialisable@CThingTrackNode@@UBE_NXZ
 0083ad90	fablewin	n	??1CBase@NHeroStatModifierEvent@@QAE@XZ
 0083af50	fablewin	n	?GetType@CEventHitBy@NEntityEvents@@UBE?AW4EEventType@2@XZ
@@ -9634,6 +9635,7 @@ address	set	witnessed_by_other_row	symbol
 013b89b0	egod	y	?SearchID@CThingSearchTools@@2KA
 013b89d8	egod	y	?GResetProgressTipText@@3VCWideString@@A
 013b89dc	egod	y	?GResetProgressTipTitleText@@3VCWideString@@A
+013b8a20	egod	y	?NoThings@CThing@@2JA
 013b8a50	egod	y	?MostRecentGroupQueried@CSubtitledMessage@@0VCCharString@@A
 013b8a81	egod	y	?DrawLinkedBuildingsDebug@CThingManager@@0_NA
 013b8a88	egod	y	?HeroSwapInProgress@NThingManager@@3_NA

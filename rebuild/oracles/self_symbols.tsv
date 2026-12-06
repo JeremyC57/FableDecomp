@@ -4583,7 +4583,7 @@ address	symbol	status	leaf_given
 0052e840	?ProcessChangeState@CComponent@@QAEXXZ	MATCH	ProcessChangeState
 0052e860	?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z	MATCH	?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
 0052e990	?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z	MATCH	?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
-0052e9c0	?ChangePosition@CComponent@@QAEXABVC2DVector@@MJ@Z	RELOCATION_MATCH	ChangePosition
+0052e9c0	?ChangePosition@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z	RELOCATION_MATCH	?ChangePosition@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
 0052ebb0	?ChangeZoom@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z	RELOCATION_MATCH	?ChangeZoom@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
 0052ec20	?ChangeZoomDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z	MATCH	?ChangeZoomDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
 0052ec60	?ChangeColour@CComponent@NUISystem@@UAEXABVCRGBColour@@M_N@Z	RELOCATION_MATCH	?ChangeColour@CComponent@NUISystem@@UAEXABVCRGBColour@@M_N@Z
@@ -4993,7 +4993,7 @@ address	symbol	status	leaf_given
 0055b890	?Update@CHoverable@NUISystem@@UAEXM@Z	RELOCATION_MATCH	Update
 0055b8f0	?IsHovered@CHoverable@NUISystem@@QBE_NAAUC2DBoxI@2@@Z	RELOCATION_MATCH	IsHovered
 0055b9d0	?CHoverable_ProcessEvent@@YIXPAXHH@Z	MATCH	ProcessEvent
-0055b9f0	?ChangePosition@CDraggable@NUISystem@@QAEXABVC2DVector@@M_N@Z	RELOCATION_MATCH	ChangePosition
+0055b9f0	?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z	RELOCATION_MATCH	?ChangePosition@CDraggable@NUISystem@@UAEXABVC2DVector@@M_N@Z
 0055ba20	??0CHoverable@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CHoverable@
 0055bb40	?GIsAnyAlreadyHovered@CHoverable@NUISystem@@SI_NAAVC2DBoxI@2@PAVCComponent@2@@Z	RELOCATION_MATCH	?GIsAnyAlreadyHovered@
 0055bbf0	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ	RELOCATION_MATCH	?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ

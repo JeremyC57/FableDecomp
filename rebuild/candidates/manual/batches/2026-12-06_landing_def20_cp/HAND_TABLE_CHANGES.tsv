@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?ChangePosition@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z	0052e9c0	0053e950	HP26 slot witness: ??_7CScrollingViewport@NUISystem@@6BCUIInterface@1@@ slot 31 emitted by landed row 0053e950 (witness501s one, compile-only, DEF20 2026-12-06: RELOCATION_MATCH, slot symbol read from the object); applicable once cp lands (self UAE, QAE binder deleted); slotscreen ok

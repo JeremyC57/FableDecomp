@@ -13277,7 +13277,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?_M_insert_overflow@?$CResultVector@PAVCThingAICreature@@@@QAEXPAPAVCThingAICreature@@ABQAV2@ABU__true_type@@K_N@Z	00515cc0	0052b270
 ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	0052e580	0052eec0
 ?ConvertToScreen@@YI?AVC2DVector@@V1@@Z	0052e580	00531ba0
-?ChangePosition@CComponent@NUISystem@@QAEXABVC2DVector@@M_N@Z	0052e9c0	00537956
 ?ShareData@CActionPointer@NUISystem@@QAEXPAVCAction@2@PAVCCPPointerInfo@@@Z	0053ceae	0053ce97
 ?push_back@CComponentVector@NUISystem@@QAEXABQAVCComponent@2@@Z	00486024	0053fcd0
 ??H@YI?AVCWideString@@ABV0@G@Z	0099c120	0053fe50
@@ -41306,3 +41305,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?OnCreate@CThingSoundEmitter@@MAE_NXZ	00836740	008367b0
 ?WorldUpdate@CThingSoundEmitter@@UAE_NXZ	00836780	008367b0
 ?DrawIsDrawable@CThingSoundEmitter@@UBE_NXZ	00836bd0	008367b0
+?ChangePosition@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z	0052e9c0	0053e950

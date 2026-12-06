@@ -1,0 +1,3 @@
+address	from	to	why
+0052e9c0	split_unknown	agree_pdb	self respelt QAE...MJ -> UAE...M_N (Ego_r + FableWin); TABLE_CHANGES deletes the QAE binder (0x00537956 now calls the UAE spelling); HAND_TABLE_CHANGES adds the slot-31 line witnessed by 0x0053E950
+0055b9f0	agree_unverified	agree_pdb	self respelt QAE -> UAE (Ego_r + FableWin)
