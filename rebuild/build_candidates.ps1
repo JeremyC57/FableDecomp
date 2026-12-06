@@ -169333,42 +169333,42 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0073ec70'
-        Module = 'CModeStandHappy'
+        Module = 'NCreatureMode::CModeStandHappy'
         Source = '00/73/CModeStandHappy_CModeStandHappy_0073ec70.cpp'
         TestSource = '00/73/CModeStandHappy_CModeStandHappy_0073ec70_test.cpp'
         PassPattern = '0073ec70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0073ed50'
-        Module = 'CModeStandBored'
+        Module = 'NCreatureMode::CModeStandBored'
         Source = '00/73/CModeStandBored_CModeStandBored_0073ed50.cpp'
         TestSource = '00/73/CModeStandBored_CModeStandBored_0073ed50_test.cpp'
         PassPattern = '0073ed50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0073ee30'
-        Module = 'CModeScripted'
+        Module = 'NCreatureMode::CModeScripted'
         Source = '00/73/CModeScripted_CModeScripted_0073ee30.cpp'
         TestSource = '00/73/CModeScripted_CModeScripted_0073ee30_test.cpp'
         PassPattern = '0073ee30_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0073ef00'
-        Module = 'CModeScared'
+        Module = 'NCreatureMode::CModeScared'
         Source = '00/73/CModeScared_CModeScared_0073ef00.cpp'
         TestSource = '00/73/CModeScared_CModeScared_0073ef00_test.cpp'
         PassPattern = '0073ef00_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0073efd0'
-        Module = 'CModeOutraged'
+        Module = 'NCreatureMode::CModeOutraged'
         Source = '00/73/CModeOutraged_CModeOutraged_0073efd0.cpp'
         TestSource = '00/73/CModeOutraged_CModeOutraged_0073efd0_test.cpp'
         PassPattern = '0073efd0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0073f0a0'
-        Module = 'CModeSad'
+        Module = 'NCreatureMode::CModeSad'
         Source = '00/73/CModeSad_CModeSad_0073f0a0.cpp'
         TestSource = '00/73/CModeSad_CModeSad_0073f0a0_test.cpp'
         PassPattern = '0073f0a0_TEST PASS'
@@ -169382,7 +169382,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0073f240'
-        Module = 'CModeCreeping'
+        Module = 'NCreatureMode::CModeCreeping'
         Source = '00/73/CModeCreeping_CModeCreeping_0073f240.cpp'
         TestSource = '00/73/CModeCreeping_CModeCreeping_0073f240_test.cpp'
         PassPattern = '0073f240_TEST PASS'
@@ -169396,28 +169396,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0073f3e0'
-        Module = 'CModeHeckling'
+        Module = 'NCreatureMode::CModeHeckling'
         Source = '00/73/CModeHeckling_CModeHeckling_0073f3e0.cpp'
         TestSource = '00/73/CModeHeckling_CModeHeckling_0073f3e0_test.cpp'
         PassPattern = '0073f3e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0073f4b0'
-        Module = 'CModeHeroImitation'
+        Module = 'NCreatureMode::CModeHeroImitation'
         Source = '00/73/CModeHeroImitation_CModeHeroImitation_0073f4b0.cpp'
         TestSource = '00/73/CModeHeroImitation_CModeHeroImitation_0073f4b0_test.cpp'
         PassPattern = '0073f4b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0073f580'
-        Module = 'CModeCurious'
+        Module = 'NCreatureMode::CModeCurious'
         Source = '00/73/CModeCurious_CModeCurious_0073f580.cpp'
         TestSource = '00/73/CModeCurious_CModeCurious_0073f580_test.cpp'
         PassPattern = '0073f580_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0073f650'
-        Module = 'CModeBully'
+        Module = 'NCreatureMode::CModeBully'
         Source = '00/73/CModeBully_CModeBully_0073f650.cpp'
         TestSource = '00/73/CModeBully_CModeBully_0073f650_test.cpp'
         PassPattern = '0073f650_TEST PASS'
@@ -169431,21 +169431,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0073f7f0'
-        Module = 'CModeHandsBound'
+        Module = 'NCreatureMode::CModeHandsBound'
         Source = '00/73/CModeHandsBound_CModeHandsBound_0073f7f0.cpp'
         TestSource = '00/73/CModeHandsBound_CModeHandsBound_0073f7f0_test.cpp'
         PassPattern = '0073f7f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0073f8c0'
-        Module = 'CModeJackOfBladesVulnerable'
+        Module = 'NCreatureMode::CModeJackOfBladesVulnerable'
         Source = '00/73/CModeJackOfBladesVulnerable_CModeJackOfBladesVulnerable_0073f8c0.cpp'
         TestSource = '00/73/CModeJackOfBladesVulnerable_CModeJackOfBladesVulnerable_0073f8c0_test.cpp'
         PassPattern = '0073f8c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0073f990'
-        Module = 'CModeVulnerable'
+        Module = 'NCreatureMode::CModeVulnerable'
         Source = '00/73/CModeVulnerable_CModeVulnerable_0073f990.cpp'
         TestSource = '00/73/CModeVulnerable_CModeVulnerable_0073f990_test.cpp'
         PassPattern = '0073f990_TEST PASS'
@@ -169459,7 +169459,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0073fb30'
-        Module = 'CModeCarryingGenericBox'
+        Module = 'NCreatureMode::CModeCarryingGenericBox'
         Source = '00/73/CModeCarryingGenericBox_CModeCarryingGenericBox_0073fb30.cpp'
         TestSource = '00/73/CModeCarryingGenericBox_CModeCarryingGenericBox_0073fb30_test.cpp'
         PassPattern = '0073fb30_TEST PASS'
@@ -169494,14 +169494,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00740570'
-        Module = 'CModeJackOfBladesDeath'
+        Module = 'NCreatureMode::CModeJackOfBladesDeath'
         Source = '00/74/CModeJackOfBladesDeath_CModeJackOfBladesDeath_00740570.cpp'
         TestSource = '00/74/CModeJackOfBladesDeath_CModeJackOfBladesDeath_00740570_test.cpp'
         PassPattern = '00740570_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00740750'
-        Module = 'CModeUnderground'
+        Module = 'NCreatureMode::CModeUnderground'
         Source = '00/74/CModeUnderground_CModeUnderground_00740750.cpp'
         TestSource = '00/74/CModeUnderground_CModeUnderground_00740750_test.cpp'
         PassPattern = '00740750_TEST PASS'
@@ -169515,7 +169515,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007408f0'
-        Module = 'CModeForcePushed'
+        Module = 'NCreatureMode::CModeForcePushed'
         Source = '00/74/CModeForcePushed_CModeForcePushed_007408f0.cpp'
         TestSource = '00/74/CModeForcePushed_CModeForcePushed_007408f0_test.cpp'
         PassPattern = '007408f0_TEST PASS'
@@ -169529,28 +169529,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00740a90'
-        Module = 'CModeWading'
+        Module = 'NCreatureMode::CModeWading'
         Source = '00/74/CModeWading_CModeWading_00740a90.cpp'
         TestSource = '00/74/CModeWading_CModeWading_00740a90_test.cpp'
         PassPattern = '00740a90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00740b60'
-        Module = 'CModeBattleCharge'
+        Module = 'NCreatureMode::CModeBattleCharge'
         Source = '00/74/CModeBattleCharge_CModeBattleCharge_00740b60.cpp'
         TestSource = '00/74/CModeBattleCharge_CModeBattleCharge_00740b60_test.cpp'
         PassPattern = '00740b60_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00740c30'
-        Module = 'CModeAssassinRush'
+        Module = 'NCreatureMode::CModeAssassinRush'
         Source = '00/74/CModeAssassinRush_CModeAssassinRush_00740c30.cpp'
         TestSource = '00/74/CModeAssassinRush_CModeAssassinRush_00740c30_test.cpp'
         PassPattern = '00740c30_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00740d00'
-        Module = 'CModeDrinkingFromTankard'
+        Module = 'NCreatureMode::CModeDrinkingFromTankard'
         Source = '00/74/CModeDrinkingFromTankard_CModeDrinkingFromTankard_00740d00.cpp'
         TestSource = '00/74/CModeDrinkingFromTankard_CModeDrinkingFromTankard_00740d00_test.cpp'
         PassPattern = '00740d00_TEST PASS'
@@ -169564,21 +169564,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00740ea0'
-        Module = 'CModeHoldJug'
+        Module = 'NCreatureMode::CModeHoldJug'
         Source = '00/74/CModeHoldJug_CModeHoldJug_00740ea0.cpp'
         TestSource = '00/74/CModeHoldJug_CModeHoldJug_00740ea0_test.cpp'
         PassPattern = '00740ea0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00740f70'
-        Module = 'CModeServeCustomer'
+        Module = 'NCreatureMode::CModeServeCustomer'
         Source = '00/74/CModeServeCustomer_CModeServeCustomer_00740f70.cpp'
         TestSource = '00/74/CModeServeCustomer_CModeServeCustomer_00740f70_test.cpp'
         PassPattern = '00740f70_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00741040'
-        Module = 'CModeFillJug'
+        Module = 'NCreatureMode::CModeFillJug'
         Source = '00/74/CModeFillJug_CModeFillJug_00741040.cpp'
         TestSource = '00/74/CModeFillJug_CModeFillJug_00741040_test.cpp'
         PassPattern = '00741040_TEST PASS'
@@ -169592,7 +169592,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007411e0'
-        Module = 'CModeArmsOffTable'
+        Module = 'NCreatureMode::CModeArmsOffTable'
         Source = '00/74/CModeArmsOffTable_CModeArmsOffTable_007411e0.cpp'
         TestSource = '00/74/CModeArmsOffTable_CModeArmsOffTable_007411e0_test.cpp'
         PassPattern = '007411e0_TEST PASS'
@@ -169606,7 +169606,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00741590'
-        Module = 'CModeCaged'
+        Module = 'NCreatureMode::CModeCaged'
         Source = '00/74/CModeCaged_CModeCaged_00741590.cpp'
         TestSource = '00/74/CModeCaged_CModeCaged_00741590_test.cpp'
         PassPattern = '00741590_TEST PASS'
@@ -169620,14 +169620,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00741800'
-        Module = 'CModeGuildmasterConcentrate'
+        Module = 'NCreatureMode::CModeGuildmasterConcentrate'
         Source = '00/74/CModeGuildmasterConcentrate_CModeGuildmasterConcentrate_00741800.cpp'
         TestSource = '00/74/CModeGuildmasterConcentrate_CModeGuildmasterConcentrate_00741800_test.cpp'
         PassPattern = '00741800_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00741c40'
-        Module = 'CModeHitByEpicSpell'
+        Module = 'NCreatureMode::CModeHitByEpicSpell'
         Source = '00/74/CModeHitByEpicSpell_CModeHitByEpicSpell_00741c40.cpp'
         TestSource = '00/74/CModeHitByEpicSpell_CModeHitByEpicSpell_00741c40_test.cpp'
         PassPattern = '00741c40_TEST PASS'
