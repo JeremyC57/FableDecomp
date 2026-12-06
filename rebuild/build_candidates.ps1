@@ -47847,7 +47847,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00661ea0'
-        Module = 'CThing'
+        Module = 'CThingCreatureBase'
         Source = '00/66/CThing_SetAsGameStatePersisted_00661ea0.cpp'
         TestSource = '00/66/CThing_SetAsGameStatePersisted_00661ea0_test.cpp'
         PassPattern = 'PERSIST_OK'

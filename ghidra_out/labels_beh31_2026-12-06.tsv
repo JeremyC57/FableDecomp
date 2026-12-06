@@ -1,0 +1,3 @@
+address	name	evidence
+0089b780	CGameScriptInterface::EntityTeleportToPosition	Landed self (PDB), landing_beh31_uTP
+00661ea0	CThingCreatureBase::SetUpdateMovementVectorThisFrame	Landed self (PDB), landing_beh31_uTP

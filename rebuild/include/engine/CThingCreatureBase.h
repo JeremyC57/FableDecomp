@@ -330,6 +330,13 @@ public:
     void SetLeaveExperienceOrbsOverride(bool value) { LeaveExperienceOrbsOverride = value; }
     void SetAsFollowingHeroThroughTeleporters(bool value) { FollowHeroThroughTeleporters = value; }
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_SETUPDATEMOVEMENTVECTORTHISFRAME
+    // Opt-in (agent BEH31, rows 0x00661EA0 / 0x0089B780 CGameScriptInterface::EntityTeleportToPosition): Ego_r.pdb 0x0053CCF0 / FableWin.pdb
+    // 0x01DA3300 ?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z, out of line in retail at 0x00661EA0 (bit 1 of the +0x15D flag
+    // byte; Ego_r order IsInMelee / SetUpdateMovementVectorThisFrame / GetCombatManager x2 = retail 0x00661E80 / 0x00661EA0 / 0x00661EC0 /
+    // 0x00661ED0). Declaration only: no layout change.
+    void SetUpdateMovementVectorThisFrame(bool);                     // 0x00661EA0
+#endif
 protected:
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISFOLLOWINGTELEPORTERS
 public:

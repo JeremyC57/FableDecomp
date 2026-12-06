@@ -14582,7 +14582,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00661d70	IsThingInFrontCone	CThingCreatureBase	unknown	undefined	0		0	yes	accepted									
 00661e70	CanCollideWithLandscape	CTCPhysicsStandard	__thiscall	bool	1	CTCPhysicsStandard *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CTCPhysicsStandard_CanCollideWithLandscape_00661e70.cpp
 00661e80	IsInMelee	CThingCreatureBase	__thiscall	ETextAlignement	1	CText *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CText_GetAlignment_00661e80.cpp
-00661ea0	SetAsGameStatePersisted	CThing	__thiscall	void	2	CThing *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CThing_SetAsGameStatePersisted_00661ea0.cpp
+00661ea0	SetUpdateMovementVectorThisFrame	CThingCreatureBase	__thiscall	void	2	CThing *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CThing_SetAsGameStatePersisted_00661ea0.cpp
 00661ec0	GetCombatManager	CThingCreatureBase	__thiscall	CCombatManager *	1	CThingCreatureBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CThingCreatureBase_GetCombatManager_00661ec0.cpp
 00661ed0	GetCombatManager	CThingCreatureBase	__thiscall	CCombatManager *	1	CThingCreatureBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CThingCreatureBase_GetCombatManager_00661ed0.cpp
 00661ee0	GetMember_dword0xe0_deref0xf8_00661ee0	_global	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CPixelShader_CountReferences_00661ee0.cpp

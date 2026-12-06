@@ -1,0 +1,8 @@
+661ea0:	mov    al,BYTE PTR [esp+0x4]
+661ea4:	mov    dl,BYTE PTR [ecx+0x15d]
+661eaa:	shl    al,1
+661eac:	xor    al,dl
+661eae:	and    al,0x2
+661eb0:	xor    dl,al
+661eb2:	mov    BYTE PTR [ecx+0x15d],dl
+661eb8:	ret    0x4

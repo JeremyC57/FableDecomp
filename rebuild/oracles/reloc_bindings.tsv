@@ -34354,7 +34354,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?CalculateRouteFromTo@CTCCreatureNavigation@@QBEXABVC3DVector@@0AAV?$vector@U?$pair@VC2DVector@@E@std@@V?$allocator@U?$pair@VC2DVector@@E@std@@@2@@std@@@Z	006cb9b0	00800540
 ?Create@CThingAICreature@@SIPAV1@JABVC3DVector@@JABVCThingAICreatureInit@@@Z	00833800	00800540
 ?InitialiseCreatureGenerator@CTCCreatureGenerator@@QAEX_N@Z	0074b770	0089b780
-?SetAsGameStatePersisted@CTeleportThing@@QAEX_N@Z	00661ea0	0089b780
 ?StopLooking@CTCLook@@QAEXJ@Z	00751b80	0089bdf0
 ?PeekThingSearchTools@CThing@@IBEABVCThingSearchTools@@XZ	004c7a60	00692990
 ?GetAllLeafThings@CThingSearchTools@@QAEXABVCThingFilter_None@@AAUCThingList@@@Z	006ae830	006ac140
@@ -41328,3 +41327,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ??4?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	0067d190	0067ce50
 ??4?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@@std@@QAEAAV01@ABV01@@Z	0067d2f0	0067ce50
 ??4?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEAAV01@ABV01@@Z	0067d450	0067ce50
+?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z	00661ea0	0089b780

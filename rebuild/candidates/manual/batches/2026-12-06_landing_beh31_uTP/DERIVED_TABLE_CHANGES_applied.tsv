@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z	00661ea0	0089b780	NF501 witness: leaf relocation of landed row 0089b780 (func, self; target agree_pdb)

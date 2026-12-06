@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?SetAsGameStatePersisted@CTeleportThing@@QAEX_N@Z	00661ea0	0089b780	agent BEH31 uTP: made-up binder of 0x00661EA0 emitted only by 0x0089B780 (ported here onto ?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z, the self of 0x00661EA0 in this run)

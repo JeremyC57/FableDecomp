@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00661ea0   MATCH            PASS   SetUpdateMovementVectorThisFrame
+0089b780   RELOCATION_MATCH PASS   EntityTeleportToPosition
+
+WINS: 2
+  00661ea0 MATCH CThingCreatureBase::?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z
+  0089b780 RELOCATION_MATCH CGameScriptInterface::?EntityTeleportToPosition@CGameScriptInterface@@UBEXABVCScriptThing@@ABVC3DVector@@M_N2@Z

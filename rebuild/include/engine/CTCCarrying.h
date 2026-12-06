@@ -40,6 +40,11 @@ public:
     // Chunk 756 (row 0x006CA380 CTCHero::SetWeaponsAsUsable): Ego_r.pdb ?IsThingCarryingWeapon@CTCCarrying@@SI_NABVCThing@@@Z (0x006A1540).
     static bool __fastcall IsThingCarryingWeapon(const CThing& thing);
 #endif
+#ifdef FABLE_RETAIL_CTCCARRYING_UPDATECARRIEDOBJECTS
+    // Opt-in (agent BEH31, row 0x0089B780 CGameScriptInterface::EntityTeleportToPosition): Ego_r.pdb 0x006C68C0 / FableWin.pdb 0x02217820
+    // ?UpdateCarriedObjects@CTCCarrying@@QAEXXZ, out of line in retail at 0x006A1D60 (landed). Declaration only: no layout change.
+    void UpdateCarriedObjects();                             // 0x006A1D60
+#endif
 #ifdef FABLE_RETAIL_CTCCARRYING_PUTTHING
     // Chunk 764 (row 0x00849F70 CCreatureAction_PickUpThingAtTable::PerformAction): Ego_r.pdb
     // ?PutThingInCarrySlot@CTCCarrying@@QAEXAAVCThing@@J_N@Z (0x006A1F80).

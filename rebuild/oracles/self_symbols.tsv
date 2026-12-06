@@ -7253,7 +7253,7 @@ address	symbol	status	leaf_given
 00661d70	?IsThingInFrontCone@CThingCreatureBase@@QBE_NPBVCThing@@@Z	RELOCATION_MATCH	?IsThingInFrontCone@
 00661e70	?CTCPhysicsStandard_CanCollideWithLandscape@@YIEPBUCTCPhysicsStandard@@@Z	MATCH	CanCollideWithLandscape
 00661e80	?get@CText_Methods@@QAIDXZ	MATCH	IsInMelee
-00661ea0	?CThing_SetAsGameStatePersisted@@YIXPAVCThing@@H_N@Z	MATCH	SetAsGameStatePersisted
+00661ea0	?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z	MATCH	?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z
 00661ec0	?CThingCreatureBase__GetCombatManager@@YIPAVCCombatManager@@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	GetCombatManager
 00661ed0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	RELOCATION_MATCH	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ
 00661ee0	?CountReferences@@YIHPAUOuter@@@Z	MATCH	CountReferences

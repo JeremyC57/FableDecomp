@@ -1754,3 +1754,4 @@ date	account	item	kind	status	note
 2026-12-06	A	DEF24 runs p5 (0x013B8A98 2V -> 1V, 5 rows), pe (CList::ProcessEvent), lc (0x0043F230 / 0x0043FCD0), vd (NUISystem_CScrollingViewport.h Ego_d default); rm held	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH30 runs uMZ (3 nf437 rows), uNF (2 nf437 rows), uFE (0x00957B80 UpdateFocusAttentionOnThingEmote), uGW (0x00661ED0 GetCombatManager)	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF25 runs rm (COpinionReactionManagerDef::operator= unit, 4 rows) and sl (CScrollableList::ProcessEvent)	naming	done	agent finished; coordinator lands
+2026-12-06	A	BEH31 run uTP (0x0089B780 EntityTeleportToPosition, last T3 nf437 row; 0x00661EA0 SetUpdateMovementVectorThisFrame)	naming	done	agent finished; coordinator lands

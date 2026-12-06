@@ -1,0 +1,2 @@
+source	address	unit	note
+nf437	family	0x0089B780	agent BEH31 uTP ports the line's last open row (the other six landed under landing_beh24_u4C9030 and landing_beh30_uMZ / uNF): the row-written FABLE_FORCEINLINE helpers (FindTC / FindTCPick / GetTC over CThing_Retail) are gone, the lookups are engine/CThing.h GetTC expanded; the object now emits only shared-header pick-any COMDATs (pk EQ=5 NEQ=0). Close the line when uTP lands.
