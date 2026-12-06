@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?FindHitEvent@CAIStateGroup_MazeTutorialBattleRespondToLightning@@IAE_NXZ	00954c60	00954e30	NF501 witness: leaf relocation of landed row 00954e30 (func, self; target agree_pdb)
+add	?UpdateFocusAttentionOnThingActive@CAIStateGroupBehaviourBase@@IAE_NXZ	009578a0	00957b80	NF501 witness: leaf relocation of landed row 00957b80 (func, self; target agree_pdb)

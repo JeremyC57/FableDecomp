@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009547d0   RELOCATION_MATCH PASS   OnActivate
+00954b50   RELOCATION_MATCH PASS   IsRunnable
+00954e30   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 3
+  009547d0 RELOCATION_MATCH CAIStateGroup_MazeShieldedChase::?OnActivate@CAIStateGroup_MazeShieldedChase@@UAEXXZ
+  00954b50 RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleTeleport::?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ
+  00954e30 RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleRespondToLightning::?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ

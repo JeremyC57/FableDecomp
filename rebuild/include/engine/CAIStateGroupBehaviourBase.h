@@ -34,6 +34,13 @@ private:
 protected:
     bool UpdateEmote();                                                  // 0x00957A20
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUPBEHAVIOURBASE_UPDATEFOCUSATTENTIONONTHINGEMOTE
+    // Opt-in (agent BEH30, 2026-12-06, row 0x00957B80): Ego_r.pdb 0x0097C790 + FableWin.pdb 0x02C03EE0
+    // ?UpdateFocusAttentionOnThingEmote@CAIStateGroupBehaviourBase@@IAE_NXZ (protected, non-virtual; out of line in retail at 0x00957B80,
+    // straight after UpdateEmote 0x00957A20 as in Ego_r's order). Declaration only: no layout change.
+protected:
+    bool UpdateFocusAttentionOnThingEmote();                             // 0x00957B80
+#endif
 };
 FABLE_STATIC_ASSERT_AT(32, sizeof(CAIStateGroupBehaviourBase)==0x34);
 #else

@@ -1,0 +1,2 @@
+file	action	key	note
+rebuild/oracles/descriptive_names.tsv	delete	012925b8	agent BEH30 uNF: ?g_TargetPerceptionFrameScale@@3MA was a made-up name for the .rdata float literal 15.0f (0x41700000); 0x0093B8B0 now emits __real@41700000 and no landed row binds the name (its TABLE_CHANGES line is deleted). data_vas.tsv line 0x012925B8 follows (regenerated)

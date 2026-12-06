@@ -35,10 +35,17 @@ public:
     virtual void Update();                                                // slot 12 0x00956380 ?Update@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAEXXZ
 public:
     long          FrameOfLastHit;                            // +0x20
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MAZETUTORIALBATTLERESPONDTOLIGHTNING_FINDHITEVENT
+    // Opt-in (agent BEH30, 2026-12-06, row 0x00954E30 IsRunnable): Ego_r.pdb + FableWin.pdb
+    // ?FindHitEvent@CAIStateGroup_MazeTutorialBattleRespondToLightning@@IAE_NXZ (protected, non-virtual; out of line in retail at 0x00954C60,
+    // landed). Declaration only: no layout change.
+protected:
+    bool FindHitEvent();                                                 // 0x00954C60
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MazeTutorialBattleRespondToLightning) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MazeTutorialBattleRespondToLightning, FrameOfLastHit) == 0x20);
+FABLE_STATIC_ASSERT_AT(40, sizeof(CAIStateGroup_MazeTutorialBattleRespondToLightning) == 0x24);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CAIStateGroup_MazeTutorialBattleRespondToLightning, FrameOfLastHit) == 0x20);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

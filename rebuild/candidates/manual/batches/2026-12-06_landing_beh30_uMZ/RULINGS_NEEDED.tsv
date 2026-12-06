@@ -1,0 +1,2 @@
+question	rows blocked
+uGW: T3 nf305 (line 907) names 0x00661ED0 in column 2 because its three binders (0x008B0610 / 0x0093E2D0 / 0x00856B10) need ports; this run ports the row itself onto its Ego_r + FableWin self and touches no binder. May uGW land with the nf305 hold skipped, the line staying open on the binders?	0x00661ED0

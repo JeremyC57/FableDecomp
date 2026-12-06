@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0089bb30	ACCEPT	?EntitySetThingAsWantingMoney@CGameScriptInterface@@UBEXABVCScriptThing@@J@Z	?EntitySetThingAsWantingMoney@CGameScriptInterface@@UBEXABVCScriptThing@@J@Z	agent BEH30 uNF: T3 nf437 port onto the shared headers (CThing.h GetTC/PeekTC expanded, CScriptThing / CAIStateGroup_SeekEnemy / CTCPerceiveThing / CTCTargetingBase); RELOCATION_MATCH + PASS strict headers + strict leaf
+0093b8b0	ACCEPT	?IsStillRunnable@CAIStateGroup_SeekEnemyAccess@@QAE_NXZ	?IsStillRunnable@CAIStateGroup_SeekEnemy@@ABE_NXZ	agent BEH30 uNF: T3 nf437 port onto the shared headers (CThing.h GetTC/PeekTC expanded, CScriptThing / CAIStateGroup_SeekEnemy / CTCPerceiveThing / CTCTargetingBase); RELOCATION_MATCH + PASS strict headers + strict leaf

@@ -7255,7 +7255,7 @@ address	symbol	status	leaf_given
 00661e80	?get@CText_Methods@@QAIDXZ	MATCH	IsInMelee
 00661ea0	?CThing_SetAsGameStatePersisted@@YIXPAVCThing@@H_N@Z	MATCH	SetAsGameStatePersisted
 00661ec0	?CThingCreatureBase__GetCombatManager@@YIPAVCCombatManager@@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	GetCombatManager
-00661ed0	?CThingCreatureBase_GetCombatManager@@YIPAVCCombatManager@@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	GetCombatManager
+00661ed0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	RELOCATION_MATCH	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ
 00661ee0	?CountReferences@@YIHPAUOuter@@@Z	MATCH	CountReferences
 00661ef0	?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z	MATCH	?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z
 00661f20	?IsActionPointFree@CTCUserActionPointBase_Retail@@QAE_NXZ	MATCH	IsActionPointFree
@@ -16585,7 +16585,7 @@ address	symbol	status	leaf_given
 0093ae80	?IsRunnable@CAIStateGroup_BanditSitRoundCampfire@@UAE_NXZ	RELOCATION_MATCH	IsRunnable@CAIStateGroup_BanditSitRoundCampfire
 0093b640	??$GetPBestThing@VCIsNearCampfireWithSpace@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchToolsMethods@@QAE_NABVCIsNearCampfireWithSpace@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	RELOCATION_MATCH	GetPBestThing
 0093b740	?IsRunnable@CAIStateGroupSeekEnemyMethods@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
-0093b8b0	?IsStillRunnable@CAIStateGroup_SeekEnemyAccess@@QAE_NXZ	RELOCATION_MATCH	IsStillRunnable
+0093b8b0	?IsStillRunnable@CAIStateGroup_SeekEnemy@@ABE_NXZ	RELOCATION_MATCH	?IsStillRunnable@CAIStateGroup_SeekEnemy@@ABE_NXZ
 0093bef0	?IsRunnable@CAIStateGroup_SeekScriptTarget@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
 0093c420	?Cleanup@CAIStateGroup_StealthSeekEnemy@@EAEXXZ	RELOCATION_MATCH	?Cleanup@CAIStateGroup_StealthSeekEnemy@@EAEXXZ
 0093c4e0	?IsStillRunnable@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NPAUCTCPerceiveThingMethods@@@Z	RELOCATION_MATCH	?IsStillRunnable@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NPAUCTCPerceiveThingMethods@@@Z
@@ -16797,12 +16797,12 @@ address	symbol	status	leaf_given
 009540c0	?OnReplace@CAIStateGroup_MazeBase@@UAEXXZ	RELOCATION_MATCH	OnReplace
 00954130	?Has@C@@QAEDXZ	RELOCATION_MATCH	?Has@C@@QAEDXZ
 00954470	?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ
-009547d0	?OnActivate@ShieldMethods@@QAEXXZ	RELOCATION_MATCH	OnActivate
+009547d0	?OnActivate@CAIStateGroup_MazeShieldedChase@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CAIStateGroup_MazeShieldedChase@@UAEXXZ
 00954a20	?OnReplace@CAIStateGroup_MazeDefensiveMeleeCombat@@UAEXXZ	RELOCATION_MATCH	OnReplace
-00954b50	?IsRunnable@TeleportMethods@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
+00954b50	?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ
 00954c60	?FindHitEvent@CAIStateGroup_MazeTutorialBattleRespondToLightning@@IAE_NXZ	RELOCATION_MATCH	?FindHitEvent@CAIStateGroup_MazeTutorialBattleRespondToLightning@@IAE_NXZ
 00954cd0	?IsRunnable@CAIStateGroupMazeTutorialBattleUseShieldMethods@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
-00954e30	?IsRunnable@LightningMethods@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
+00954e30	?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ
 009564f0	?Release@?$CDefPointer@$$CBVCWhisperBattleDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCWhisperBattleDef@@@@QAEXXZ
 00956520	??1?$CDefPointer@$$CBVCWhisperBattleDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCWhisperBattleDef@@@@QAE@XZ
 00956650	??$HasEvent@VCIsEventOfTypeCreatedAfter@NEntityEvents@@@CTCEntityEventsMethods@@QBE_NABVCIsEventOfTypeCreatedAfter@NEntityEvents@@@Z	MATCH	HasEvent
@@ -16830,7 +16830,7 @@ address	symbol	status	leaf_given
 00957790	?Cleanup@CAIStateGroupBehaviourBase@@UAEXXZ	RELOCATION_MATCH	Cleanup
 009577e0	?IsRunnable@CBehaviourMethods@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
 00957940	?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	RELOCATION_MATCH	Initialise@CAIStateGroupBehaviourBase
-00957b80	?IsRunnable@CAIStateGroup_HandyMan_Methods@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
+00957b80	?UpdateFocusAttentionOnThingEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	RELOCATION_MATCH	?UpdateFocusAttentionOnThingEmote@CAIStateGroupBehaviourBase@@IAE_NXZ
 00957bb0	?Initialise@CAIStateGroup_MinionBehaviourCrowdBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	?Initialise@CAIStateGroup_MinionBehaviourCrowdBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
 00957be0	?Cleanup@CAIStateGroup_MinionBehaviourCrowdBase@@UAEXXZ	MATCH	Cleanup
 00958000	?Update@CAIStateGroup_MinionReactToBurglary@@QAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionReactToBurglary@@QAEXXZ

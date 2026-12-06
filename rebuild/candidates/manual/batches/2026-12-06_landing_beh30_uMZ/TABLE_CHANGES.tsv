@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	??0MazeCreaturePointerBase@@QAE@XZ	00a01b10	009547d0	agent BEH30 uMZ: made-up MazeCreaturePointer(Base) stand-in of 0x009547D0, its only emitter (ported onto CTCTargetingAI::SetScriptTargetOverride)
+delete	??1MazeCreaturePointerBase@@UAE@XZ	00a01c10	009547d0	agent BEH30 uMZ: made-up MazeCreaturePointer(Base) stand-in of 0x009547D0, its only emitter (ported onto CTCTargetingAI::SetScriptTargetOverride)
+delete	??_7MazeCreaturePointer@@6B@	0123e7d8	009547d0	agent BEH30 uMZ: made-up MazeCreaturePointer(Base) stand-in of 0x009547D0, its only emitter (ported onto CTCTargetingAI::SetScriptTargetOverride)
+delete	??0MazePointerBase@@QAE@XZ	00a01b10	00954b50	agent BEH30 uMZ: made-up stand-in emitted only by 0x00954B50 / 0x00954E30, both ported here (MazePointer -> CIntelligentPointer<CThing>; GetSubDef -> CDefClassBase::GetSubDef<CMazeBattleDef>)
+delete	??1MazePointerBase@@UAE@XZ	00a01c10	00954b50	agent BEH30 uMZ: made-up stand-in emitted only by 0x00954B50 / 0x00954E30, both ported here (MazePointer -> CIntelligentPointer<CThing>; GetSubDef -> CDefClassBase::GetSubDef<CMazeBattleDef>)
+delete	??_7MazePointer@@6B@	01238c6c	00954b50	agent BEH30 uMZ: made-up stand-in emitted only by 0x00954B50 / 0x00954E30, both ported here (MazePointer -> CIntelligentPointer<CThing>; GetSubDef -> CDefClassBase::GetSubDef<CMazeBattleDef>)
+delete	?GetSubDef@MazeDefinitionNative@@QAE_NAAUCDefPointer@@@Z	008c3510	00954b50	agent BEH30 uMZ: made-up stand-in emitted only by 0x00954B50 / 0x00954E30, both ported here (MazePointer -> CIntelligentPointer<CThing>; GetSubDef -> CDefClassBase::GetSubDef<CMazeBattleDef>)
+delete	?HasBeenHitByLightning@LightningMethods@@QAE_NXZ	00954c60	00954e30	agent BEH30 uMZ: made-up stand-in emitted by 0x00954E30 (ported here: ?FindHitEvent@CAIStateGroup_MazeTutorialBattleRespondToLightning@@IAE_NXZ)

@@ -1031,7 +1031,6 @@ address	symbol	basis	note
 012786a8	?g_fStepBasedMovementStepSize@@3MA	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 012817f0	_MAX_FACING_DIFFERENCE	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 0128838c	?g_DragonLandingHeightDrop@@3MB	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
-012925b8	?g_TargetPerceptionFrameScale@@3MA	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 012925cc	?ReachScale@@3MB	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 0129531c	?g_firePointToleranceSquared@@3MB	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 0129a79c	_ForbiddenSymbols	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings

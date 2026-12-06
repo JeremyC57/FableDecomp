@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00661ed0   RELOCATION_MATCH PASS   GetCombatManager
+
+WINS: 1
+  00661ed0 RELOCATION_MATCH CThingCreatureBase::?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ

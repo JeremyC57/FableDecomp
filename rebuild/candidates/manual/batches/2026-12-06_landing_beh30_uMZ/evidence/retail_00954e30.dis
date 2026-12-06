@@ -1,0 +1,86 @@
+954e30: sub    esp,0x8
+954e33: push   esi
+954e34: push   edi
+954e35: mov    edi,ecx
+954e37: mov    eax,DWORD PTR [edi+0x4]
+954e3a: mov    eax,DWORD PTR [eax+0x18]
+954e3d: mov    ecx,DWORD PTR [eax+0x34]
+954e40: test   ch,0x20
+954e43: je     0x954e72
+954e45: lea    ecx,[esp+0x8]
+954e49: lea    esi,[eax+0x44]
+954e4c: push   ecx
+954e4d: mov    ecx,esi
+954e4f: mov    DWORD PTR [esp+0xc],0xad
+954e57: call   0x40f020
+954e5c: mov    esi,DWORD PTR [esi+0x4]
+954e5f: cmp    eax,esi
+954e61: je     0x954e6b
+954e63: cmp    DWORD PTR [eax],0xad
+954e69: jle    0x954e6d
+954e6b: mov    eax,esi
+954e6d: mov    eax,DWORD PTR [eax+0x4]
+954e70: jmp    0x954e76
+954e72: mov    eax,DWORD PTR [esp+0x8]
+954e76: mov    ecx,eax
+954e78: call   0x7aed10
+954e7d: cmp    eax,0x2
+954e80: je     0x954f2e
+954e86: mov    edx,DWORD PTR [edi+0x4]
+954e89: mov    eax,DWORD PTR [edx+0x18]
+954e8c: mov    ecx,DWORD PTR [eax+0x20]
+954e8f: test   ch,0x1
+954e92: je     0x954ebe
+954e94: lea    esi,[eax+0x44]
+954e97: lea    eax,[esp+0x8]
+954e9b: push   eax
+954e9c: mov    ecx,esi
+954e9e: mov    DWORD PTR [esp+0xc],0x8
+954ea6: call   0x4365b0
+954eab: mov    esi,DWORD PTR [esi+0x4]
+954eae: cmp    eax,esi
+954eb0: je     0x954eb7
+954eb2: cmp    DWORD PTR [eax],0x8
+954eb5: jle    0x954eb9
+954eb7: mov    eax,esi
+954eb9: mov    ecx,DWORD PTR [eax+0x4]
+954ebc: jmp    0x954ec2
+954ebe: mov    ecx,DWORD PTR [esp+0x8]
+954ec2: mov    edx,DWORD PTR [ecx]
+954ec4: call   DWORD PTR [edx+0x74]
+954ec7: mov    esi,eax
+954ec9: test   esi,esi
+954ecb: je     0x954f2e
+954ecd: test   BYTE PTR [esi+0x91],0x1
+954ed4: jne    0x954f2e
+954ed6: mov    ecx,edi
+954ed8: call   0x954c60
+954edd: test   al,al
+954edf: je     0x954f2e
+954ee1: mov    ecx,edi
+954ee3: call   0x8fcfc0
+954ee8: call   0x49d870
+954eed: lea    ecx,[esp+0x8]
+954ef1: mov    DWORD PTR [edi+0x20],eax
+954ef4: call   0xa01b10
+954ef9: push   esi
+954efa: lea    ecx,[esp+0xc]
+954efe: mov    DWORD PTR [esp+0xc],0x1238c6c
+954f06: call   0xa01b90
+954f0b: lea    ecx,[esp+0x8]
+954f0f: call   0xa01b50
+954f14: push   eax
+954f15: lea    ecx,[edi+0x14]
+954f18: call   0xa01b90
+954f1d: lea    ecx,[esp+0x8]
+954f21: call   0xa01c10
+954f26: pop    edi
+954f27: mov    al,0x1
+954f29: pop    esi
+954f2a: add    esp,0x8
+954f2d: ret
+954f2e: pop    edi
+954f2f: xor    al,al
+954f31: pop    esi
+954f32: add    esp,0x8
+954f35: ret

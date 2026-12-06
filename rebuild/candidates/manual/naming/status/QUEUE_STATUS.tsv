@@ -795,7 +795,7 @@ line	tag	address	correct_symbol	status	other_spellings
 801	562	004374f0	?IsOpen@CPlayerGui@@QBE_NXZ	closed	
 802	562	004374b0	?Open@CPlayerGui@@QAEXXZ	partial	Open@CPlayerGui
 803	562	00686830	??1CTCBase@@UAE@XZ	partial	??1CBase_00686830@@QAE@XZ || ??1CTCBase@@QAE@XZ || ?Dtor@CTCBandit@@QAEXXZ
-804	562	013b8a98	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	partial	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ComponentList@NUISystem@@3V?$list@PAVCComponent@NUISystem@@@std@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISy
+804	562	013b8a98	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	open	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISystem@@U?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?g_PendingList@NU
 805	562	00559520	??1CScrollBarOutside@NUISystem@@UAE@XZ	closed	
 806	562	00559a10	??1CScrollBar@NUISystem@@UAE@XZ	closed	
 807	562	005e49e0	?Copy@CTCQuestCompletionUI@@UAEXABVCTCBase@@@Z	closed	
@@ -3630,7 +3630,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4131	c717	013bafe8	?NO_FRAMES_BEFORE_PLAYING_IDLE_ANIMS@CModeBase@CTCCreatureModeManager@@2JB	open	?NO_FRAMES_BEFORE_PLAYING_IDLE_ANIMS@CModeBase@CTCCreatureModeManager@@0JB
 4132	c717	013bafe4	?NO_FRAMES_BEFORE_PLAYING_COMB_IDLE_ANIMS@CModeBase@CTCCreatureModeManager@@2JB	open	?NO_FRAMES_BEFORE_PLAYING_COMB_IDLE_ANIMS@CModeBase@CTCCreatureModeManager@@0JB
 4133	c717	013bafec	?NO_FRAMES_BEFORE_PLAYING_WAVE_ANIMS@CModeBase@CTCCreatureModeManager@@2JB	open	?NO_FRAMES_BEFORE_PLAYING_WAVE_ANIMS@CModeBase@CTCCreatureModeManager@@0JB
-4136	c717	013b8a98	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	partial	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ComponentList@NUISystem@@3V?$list@PAVCComponent@NUISystem@@@std@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISy
+4136	c717	013b8a98	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	open	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISystem@@U?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?g_PendingList@NU
 4137	c717	013bab84	?InstructionsText@CTCTrophy@@2PAVCCharString@@A	closed	
 4138	c717	013bade0	?OPINION_SOURCE_DEF_NAME@NFire@@3ABVCCharString@@B	closed	
 4144	c717	013bae70	?DrunkennessDeltaPerFrameOfDrinking@CTCDrunkenness@@2MB	open	?DrunkennessDeltaPerFrameOfDrinking@CTCDrunkenness@@0MB
@@ -4310,7 +4310,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4901	land0411m	00543530	??4CEnginePrimitive2DText@@QAEAAV0@ABV0@@Z	closed	
 4902	land0411m	0042b707	?size@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QBEIXZ	closed	
 4903	land0411m	0053c7d9	?pop_front@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ	closed	
-4904	land0411m	013b8a98	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	partial	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ComponentList@NUISystem@@3V?$list@PAVCComponent@NUISystem@@@std@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISy
+4904	land0411m	013b8a98	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	open	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISystem@@U?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?g_PendingList@NU
 4905	land0411m	0041d1b4	?GetMeshBank@CManager@NUISystem@@QAE?AV?$CCountedPointer@VCMeshDataBank@@@@XZ	closed	
 4906	land0411m	00a24270	?PeekMesh@CMeshDataBank@@QBEPBVC3DMeshInfo@@K@Z	closed	
 4907	land0411m	00550a00	??1CEnginePrimitive2DAnimatingMesh@@QAE@XZ	closed	
@@ -6926,7 +6926,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8933	land1011da	009ef6e0	?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VCConsoleInputBase@@@@@std@@@2@@Z	partial	?Erase@CRetailTree_erase009ef6e0@@QAEXPAUnode@1@@Z
 8934	land1011da	00b98350	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@U?$_Select1st@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJV?$map@JV?$CCountedPointer@VCEngineSceneMap@@@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@3@@std@@@std@@@2@@Z	partial	?Erase@CRetailTree_erase00b98350@@QAEXPAUnode@1@@Z
 8935	land1011da	004855a3	?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ	partial	?clear@CListRegistry@@QAEXXZ
-8936	land1011da	013b8a98	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	partial	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ComponentList@NUISystem@@3V?$list@PAVCComponent@NUISystem@@@std@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISy
+8936	land1011da	013b8a98	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	open	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISystem@@U?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?g_PendingList@NU
 8937	land1011da	013bae04	?AccuracyOverride@CTCHeroRangedAttacks@@0MA	closed	
 8938	land1011da	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	partial	??1BaseIntelligentPointer@@UAE@XZ || ??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ || ??1CBaseIntelligentPointer@N006a2e20@@QAE@XZ || ??1CBaseIntelligentPointer@N0080df90@@QAE@XZ || ??1CBaseIntelligentPointer@NCreatureMode@@QAE@XZ || ??1CBaseIntelligentPointer@NRemap006a23e0@@UAE@XZ || ??1CBaseIntelligentPointerCtor@@QAE@XZ || ??1CIntelligentPointer@@QAE@XZ || ??1CMember_00a01c10@@QAE@XZ |
 8939	land1011da	00a01b90	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z	partial	?SetPItem@CBaseIntelligentPointer@@QAEXPAVCThing@@@Z || ?SetPItem@CBaseIntelligentPointer@@QAEXPAX@Z || ?SetPItem@CBaseIntelligentPointer@FableCopy_006a3130@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableCopy_006a31d0@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableFill_006a3180@@QAEXPAVCBaseObject@2@@Z || ?SetPItem@CBaseIntelligentPointer@FableFill_006a3220@
@@ -9651,7 +9651,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11939	land1120nf156	0054eac0	??1CViewport@NUISystem@@UAE@XZ	closed	
 11940	land1120nf156	009fde80	?BeginLoading@CFrameData@CGraphicInfoFrame@@QAEXKK@Z	closed	
 11941	land1120nf156	009fe380	??0CFrameData@CGraphicInfoFrame@@QAE@PBV1@@Z	closed	
-11942	land1120nf156	013b8a98	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	partial	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ComponentList@NUISystem@@3V?$list@PAVCComponent@NUISystem@@@std@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISy
+11942	land1120nf156	013b8a98	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	partial	?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISystem@@U?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?g_PendingList@NUISystem@@3PAUSListNode@1@A || ?g_QuickAccessList@@3UCNodeList@@A || ?g_frontEndNodeList@@3UCNodeList@@A
 11946	land1120nf157	008e3860	??_GCModeDragonFireBeam@NCreatureMode@@UAEPAXI@Z	open	?CModeDragonFireBeam_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
 11947	land1120nf157	005ed270	??0?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QAE@PAVCScriptModuleBase@NCameraModes@@@Z	closed	
 11948	land1120nf157	008d8620	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@@Z	open	??0CModeDragonFireBeam || ??0CModeDragonFireBeam@@QAE@PAVCThing@@@Z
@@ -10999,9 +10999,9 @@ line	tag	address	correct_symbol	status	other_spellings
 13893	PRIORITY def5	0059dabb	?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ	closed	
 13894	PRIORITY def5	0055ddf0	?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ	closed	
 13895	PRIORITY beh3	00d72160	??0CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	open	??0CHTG_Audience
-13896	PRIORITY def6	013b8a98	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	partial	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ComponentList@NUISystem@@3V?$list@PAVCComponent@NUISystem@@@std@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISy
+13896	PRIORITY def6	013b8a98	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	open	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISystem@@U?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?g_PendingList@NU
 13897	PRIORITY beh4	008545f0	?Initialise@CCreatureAction_SpiritAttack@@UAEXXZ	closed	
-13898	PRIORITY def7	013b8a98	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	partial	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ComponentList@NUISystem@@3V?$list@PAVCComponent@NUISystem@@@std@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISy
+13898	PRIORITY def7	013b8a98	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	partial	?MenuStack_013b8a98@NUISystem@@3UStack@1@A || ?g_BoastList@@3PAUSListNode@@A || ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A || ?g_ListRegistry@@3UCListRegistry@@A || ?g_ListRegistry@@3V?$list@PAVCList@NUISystem@@U?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?g_PendingList@NUISystem@@3PAUSListNode@1@A || ?g_QuickAccessList@@3UCNodeList@@A || ?g_frontEndNodeList@@3UCNodeList@@A
 13899	PRIORITY def7	005c2a8e	??	open	??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z || ?AutoTinyFinishRead_005c2a8e@@YIXPAX0PAD@Z || ?_Destroy_range@@YIXPAUAnimPair@@0PAUAllocPair@@@Z
 13900	PRIORITY beh5	006ceef0	?WantsNiceGift@CTCWife@@QAE_NXZ	closed	
 13901	PRIORITY beh5	006ced50	?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z	closed	
@@ -11165,27 +11165,28 @@ line	tag	address	correct_symbol	status	other_spellings
 14080	PRIORITY beh22	00838ba0	?WorldUpdate@CThingGameObject@@UAE_NXZ	closed	
 14081	PRIORITY beh22	004c9030	??0CThing@@IAE@K@Z	closed	
 14083	PRIORITY def20	0041c580	?SetPreventObserving@CObserver@NUISystem@@UAEX_N@Z	closed	
-14084	PRIORITY def24	0043f230	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	partial	?clear@?$_List_base@ || @CActiveFile_Helper_0043f230@4
+14084	PRIORITY def24	0043f230	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	closed	
 14086	PRIORITY def21	00537956	?ChangePosition@CList@NUISystem@@...	open	?ChangePosition@CList@NUISystem@@UAEXABVC2DVector@@M_N@Z
 14088	PRIORITY def22	0054e980	?FakeChildDying@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z	closed	
 14089	PRIORITY def21	00532d90	??0CComponent@NUISystem@@...	open	??1CComponent@NUISystem@@UAE@XZ
 14092	PRIORITY def21	0052f140	?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z	closed	
 14094	PRIORITY def23	0042b72b	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@...	open	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z
 14097	PRIORITY def23	005367f3	?Update@CList@NUISystem@@...	open	?Update@CList@NUISystem@@UAEXM@Z
-14099	PRIORITY def24	00531ba0	?AddPositionChild@CComponent@NUISystem@@...	open	AddPositionChild
-14101	PRIORITY beh24	008367b0	??0CThingSoundEmitter	open	??0CThingSoundEmitter@@QAE@XZ
-14102	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z
-14104	PRIORITY beh25	00838580	?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z	closed	
-14105	PRIORITY beh25	00529b00	??0CThingPhysical@@IAE@K@Z	open	??0CThingSwitch@@QAE@XZ
-14107	PRIORITY beh26	00529b00	??0CThingSwitch@@...	open	??0CThingSwitch@@QAE@XZ
-14108	PRIORITY beh26	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
-14109	PRIORITY beh27	004c7a70	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	partial	?GetMainGameComponent@CThing@@QAEPAVCMainGameComponent@@XZ || ?PeekComponent@CThing@@QAEPAVCMainGameComponent@@XZ
-14110	PRIORITY beh28	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	closed	
-14111	PRIORITY beh27	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
-14112	PRIORITY beh27	0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	closed	
-14113	PRIORITY beh28	006a89e0	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	open	??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z
-14114	PRIORITY beh28	00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	closed	
-14117	PRIORITY beh29	008018b0	?Clear@CTCIdleScheduler@@QAEXXZ	closed	
-14118	PRIORITY beh29	004c7a00	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ	closed	
-14119	PRIORITY beh29	00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	closed	
-14124	PRIORITY beh30	00957b80	?IsRunnable@HandyMan@...	no_binding	
+14099	PRIORITY def25	00531ba0	?AddPositionChild@CComponent@NUISystem@@...	open	AddPositionChild
+14102	PRIORITY def25	00555cf0	?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z	open	?ProcessEvent@CScrollableList@NUISystem@@UAEXH@Z
+14104	PRIORITY beh24	008367b0	??0CThingSoundEmitter	open	??0CThingSoundEmitter@@QAE@XZ
+14105	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z
+14107	PRIORITY beh25	00838580	?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z	closed	
+14108	PRIORITY beh25	00529b00	??0CThingPhysical@@IAE@K@Z	open	??0CThingSwitch@@QAE@XZ
+14110	PRIORITY beh26	00529b00	??0CThingSwitch@@...	open	??0CThingSwitch@@QAE@XZ
+14111	PRIORITY beh26	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
+14112	PRIORITY beh27	004c7a70	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	partial	?GetMainGameComponent@CThing@@QAEPAVCMainGameComponent@@XZ || ?PeekComponent@CThing@@QAEPAVCMainGameComponent@@XZ
+14113	PRIORITY beh28	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	closed	
+14114	PRIORITY beh27	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
+14115	PRIORITY beh27	0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	closed	
+14116	PRIORITY beh28	006a89e0	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	open	??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z
+14117	PRIORITY beh28	00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	closed	
+14120	PRIORITY beh29	008018b0	?Clear@CTCIdleScheduler@@QAEXXZ	closed	
+14121	PRIORITY beh29	004c7a00	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ	closed	
+14122	PRIORITY beh29	00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	closed	
+14127	PRIORITY beh30	00957b80	?IsRunnable@HandyMan@...	no_binding	

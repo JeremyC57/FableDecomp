@@ -1,0 +1,16 @@
+--- /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH30/rebuild/include/engine/CAIStateGroup_MazeTutorialBattleTeleport.h	2026-12-06 22:20:01.741344469 +0000
++++ runs/uMZ/HEADERS/engine/CAIStateGroup_MazeTutorialBattleTeleport.h	2026-12-06 22:32:49.314274568 +0000
+@@ -29,6 +29,13 @@
+     virtual EAIStateGroupType GetStateGroupType() const;              // 0x0090083D
+ protected:
+ #endif
++#ifdef FABLE_RETAIL_CAISTATEGROUP_MAZETUTORIALBATTLETELEPORT_ISRUNNABLE
++    // Opt-in (agent BEH30, 2026-12-06, row 0x00954B50): Ego_r.pdb + FableWin.pdb ?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ
++    // (public virtual; vtable 0x0128C2D8 slot 11 = 0x00954B50, overriding CAIStateGroupBase's slot 11, no new slot). Declaration only.
++public:
++    virtual bool IsRunnable();                                           // 0x00954B50
++protected:
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(24, sizeof(CAIStateGroup_MazeTutorialBattleTeleport) == 0x30);
+ #else

@@ -3682,10 +3682,6 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ??_7CCreatureAction_DragonFireBlastLeft@@6B@	0129422c	00953d30
 ??_7CCreatureAction_DragonFireBlastForward@@6B@	012940e4	00953eb0
 @Enemy_954130_A@4	00a01b50	00954130
-??0MazePointerBase@@QAE@XZ	00a01b10	00954b50
-??1MazePointerBase@@UAE@XZ	00a01c10	00954b50
-??_7MazePointer@@6B@	01238c6c	00954b50
-?GetSubDef@MazeDefinitionNative@@QAE_NAAUCDefPointer@@@Z	008c3510	00954b50
 ??_7CCombatAction_WillShieldInto@@6B@	0129461c	00956990
 ??_7CCreatureAction_BriarRoseIntoInvulnerable@@6B@	01294b8c	00957400
 ??_7CCreatureAction_BriarRoseForcePush@@6B@	01294cd4	00957480
@@ -13529,7 +13525,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?LowerBound@?$CVectorMap@KVCSoundPair@@V?$CKeyPairCompareLess@KVCSoundPair@@@@@@QBEPBU?$pair@KVCSoundPair@@@@ABK@Z	0065e412	0065fba4
 ??RCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@QBE_NABVCOpinionDeed@@@Z	00681750	006610c7
 ?GetWorld@CThingCreatureBase@@QAEPAVCWorld@@XZ	004c7ab0	00693030
-?CThingCreatureBase_GetCombatBase@@YIPAXPAVCThingCreatureBase@@@Z	004c7aa0	00661ed0
 ??0CCreatureInteraction@@QAE@W4ECreatureInteractionType@@AAVCThingCreatureBase@@@Z	00863200	00662970
 ?Reset@CInteractionPointer@@QAEXPAVCCreatureInteraction@@@Z	00669440	00662970
 ?RemoveParticipant@CCreatureInteraction@@QAEXAAVCThingCreatureBase@@@Z	008631b0	006629b0
@@ -31163,10 +31158,6 @@ __imp__recvfrom@24	01440518	008f9320
 ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ	00a01b50	00857b70
 ?RotateXY@C3DVector@@QAEXM@Z	00a14040	00857b70
 ?AddItemToInventory@CTCContainer@@IAEXAAVCThing@@@Z	008ed090	008ed170
-??0MazeCreaturePointerBase@@QAE@XZ	00a01b10	009547d0
-??1MazeCreaturePointerBase@@UAE@XZ	00a01c10	009547d0
-??_7MazeCreaturePointer@@6B@	0123e7d8	009547d0
-?HasBeenHitByLightning@LightningMethods@@QAE_NXZ	00954c60	00954e30
 ??0CCreatureAction_PlayAnimation@@QAE@PAVCThingAICreature@@PAVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z	00842570	0097fa00
 ?GetRandomLoadedAnimFromName@CThingAICreature@@QAEPAVCAnimationEntry@@ABVCCharString@@_N@Z	00662fa0	0097fa00
 ?EventIsSystemEvent@CMainGameComponent@@IAE_NPBVCGameEvent@@@Z	00415ff2	0041649c
@@ -34852,7 +34843,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?UpdateHeadPos@CTCLook@@AAEXXZ	00752000	00753c70
 ?GetAccuracyPercentageFromThingAtBuildUpTime@?A0x9f6d64a0@@YIMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@Z	00789d90	00789ff0
 ?GetDamageMultiplierFromThingAtBuildUpTime@?A0x9f6d64a0@@YIMABVCThing@@V?$CDefPointer@$$CBVCHeroCombatDef@@@@M@Z	00789ce0	00789ff0
-?g_TargetPerceptionFrameScale@@3MA	012925b8	0093b8b0
 ?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ	008fd010	0093c4e0
 ?IsWillingToAttackTarget@@YI_NPAVCThing@@0@Z	008648a0	0093c4e0
 ?IsRegionFollower@CTCRegionFollower@@QAE_NPAVCThing@@@Z	006aeb60	0095f9a0
@@ -41345,3 +41335,5 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ??0?$_Rb_tree_base@U?$pair@$$CBKVCUIState@NUISystem@@@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z	0042ac52	0042b72b
 ?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	00415fd3	006fdd60
 ??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCList@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0042a2db	0041e6d3
+?FindHitEvent@CAIStateGroup_MazeTutorialBattleRespondToLightning@@IAE_NXZ	00954c60	00954e30
+?UpdateFocusAttentionOnThingActive@CAIStateGroupBehaviourBase@@IAE_NXZ	009578a0	00957b80

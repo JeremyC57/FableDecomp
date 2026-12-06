@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00661ed0	ACCEPT	?CThingCreatureBase_GetCombatManager@@YIPAVCCombatManager@@PAVCThingCreatureBase@@@Z	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	agent BEH30 uGW: free stand-in -> the Ego_r + FableWin member, binds 0x004C7AA0 ?GetWorld@CThing@@IAEAAVCWorld@@XZ; RELOCATION_MATCH + PASS strict (new test: the old one called the free stand-in)

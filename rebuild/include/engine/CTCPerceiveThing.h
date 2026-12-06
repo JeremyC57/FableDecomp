@@ -68,7 +68,14 @@ public:
  bool IsAwarenessOfThingDirect() const;
 #endif
  bool IsDrawingPerceptionIndicator() const;
+#ifdef FABLE_RETAIL_CTCPERCEIVETHING_GETFRAMESSINCEDIRECTLYPERCEIVEDTHING_INLINE
+ // Opt-in (agent BEH30, 2026-12-06, row 0x0093B8B0 CAIStateGroup_SeekEnemy::IsStillRunnable): FableWin.pdb 0x02B80040
+ // ?GetFramesSinceDirectlyPerceivedThing@CTCPerceiveThing@@QBEJXZ (one PDB: Ego_r has no copy, the release build inlines it), expanded in
+ // retail (`mov eax,[ebx+1Ch]` at 0x0093B99E). The same declaration with its body: no layout change.
+ long GetFramesSinceDirectlyPerceivedThing() const { return FramesSinceDirectlyPerceivedThing; }
+#else
  long GetFramesSinceDirectlyPerceivedThing() const;
+#endif
  void SetThingLineOfSight(bool p0);
  void SetThingExtendedLineOfSight(bool p0);
  void SetThingIgnoreFOVLineOfSight(bool p0);

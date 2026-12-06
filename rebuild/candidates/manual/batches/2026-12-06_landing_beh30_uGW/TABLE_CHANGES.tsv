@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?CThingCreatureBase_GetCombatBase@@YIPAXPAVCThingCreatureBase@@@Z	004c7aa0	00661ed0	agent BEH30 uGW: made-up binder of 0x004C7AA0 emitted only by 0x00661ED0 (ported here onto ?GetWorld@CThing@@IAEAAVCWorld@@XZ)

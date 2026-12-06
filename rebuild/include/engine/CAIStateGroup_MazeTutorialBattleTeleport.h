@@ -29,6 +29,13 @@ public:
     virtual EAIStateGroupType GetStateGroupType() const;              // 0x0090083D
 protected:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MAZETUTORIALBATTLETELEPORT_ISRUNNABLE
+    // Opt-in (agent BEH30, 2026-12-06, row 0x00954B50): Ego_r.pdb + FableWin.pdb ?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ
+    // (public virtual; vtable 0x0128C2D8 slot 11 = 0x00954B50, overriding CAIStateGroupBase's slot 11, no new slot). Declaration only.
+public:
+    virtual bool IsRunnable();                                           // 0x00954B50
+protected:
+#endif
 };
 FABLE_STATIC_ASSERT_AT(24, sizeof(CAIStateGroup_MazeTutorialBattleTeleport) == 0x30);
 #else

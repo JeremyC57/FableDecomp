@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?g_TargetPerceptionFrameScale@@3MA	012925b8	0093b8b0	agent BEH30 uNF: made-up global of 0x0093B8B0, its only emitter (ported here: the float literal 15.0f, __real@41700000)

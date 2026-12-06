@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+009547d0	ACCEPT	?OnActivate@ShieldMethods@@QAEXXZ	?OnActivate@CAIStateGroup_MazeShieldedChase@@UAEXXZ	agent BEH30 uMZ: T3 nf437 port onto the shared headers (CThing.h GetTC/PeekTC expanded, CAIStateGroup_Maze* virtual models, CTCTargeting*); RELOCATION_MATCH + PASS strict headers + strict leaf
+00954e30	ACCEPT	?IsRunnable@LightningMethods@@QAE_NXZ	?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ	agent BEH30 uMZ: T3 nf437 port onto the shared headers (CThing.h GetTC/PeekTC expanded, CAIStateGroup_Maze* virtual models, CTCTargeting*); RELOCATION_MATCH + PASS strict headers + strict leaf
+00954b50	ACCEPT	?IsRunnable@TeleportMethods@@QAE_NXZ	?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ	agent BEH30 uMZ: T3 nf437 port onto the shared headers (CThing.h GetTC/PeekTC expanded, CAIStateGroup_Maze* virtual models, CTCTargeting*); RELOCATION_MATCH + PASS strict headers + strict leaf

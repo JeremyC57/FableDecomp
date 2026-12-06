@@ -1,0 +1,3 @@
+661ed0: call   0x4c7aa0
+661ed5: mov    eax,DWORD PTR [eax+0x4c]
+661ed8: ret

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0089bb30   RELOCATION_MATCH PASS   EntitySetThingAsWantingMoney
+0093b8b0   RELOCATION_MATCH PASS   IsStillRunnable
+
+WINS: 2
+  0089bb30 RELOCATION_MATCH CGameScriptInterface::?EntitySetThingAsWantingMoney@CGameScriptInterface@@UBEXABVCScriptThing@@J@Z
+  0093b8b0 RELOCATION_MATCH CAIStateGroup_SeekEnemy::?IsStillRunnable@CAIStateGroup_SeekEnemy@@ABE_NXZ

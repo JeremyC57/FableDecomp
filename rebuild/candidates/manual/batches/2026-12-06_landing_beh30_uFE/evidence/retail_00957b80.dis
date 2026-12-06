@@ -1,0 +1,11 @@
+957b80: push   esi
+957b81: mov    esi,ecx
+957b83: call   0x9578a0
+957b88: test   al,al
+957b8a: je     0x957b94
+957b8c: mov    ecx,esi
+957b8e: pop    esi
+957b8f: jmp    0x957a20
+957b94: xor    al,al
+957b96: pop    esi
+957b97: ret

@@ -92554,7 +92554,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00957b80'
-        Module = 'CAIStateGroup_HandyMan'
+        Module = 'CAIStateGroupBehaviourBase'
         Source = '00/95/CAIStateGroupHandyMan_IsRunnable_00957b80.cpp'
         TestSource = '00/95/CAIStateGroupHandyMan_IsRunnable_00957b80_test.cpp'
         PassPattern = 'PASS_00957b80'

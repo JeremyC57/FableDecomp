@@ -1,0 +1,12 @@
+address	wrong landed spelling	right spelling	sources	status
+00957b80	?IsRunnable@CAIStateGroup_HandyMan_Methods@@QAE_NXZ (catalog CAIStateGroup_HandyMan::IsRunnable)	?UpdateFocusAttentionOnThingEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	Ego_r 0x0097C790 + FableWin 0x02C03EE0; Ego_r TU order = retail address order (neighbours both sides); body calls UpdateFocusAttentionOnThingActive + UpdateEmote	done in uFE (+relabel)
+009547d0	?OnActivate@ShieldMethods@@QAEXXZ	?OnActivate@CAIStateGroup_MazeShieldedChase@@UAEXXZ	Ego_r + FableWin; vtable slot 2 (header)	done in uMZ
+00954e30	?IsRunnable@LightningMethods@@QAE_NXZ	?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ	Ego_r + FableWin; slot 11 (header)	done in uMZ
+00954b50	?IsRunnable@TeleportMethods@@QAE_NXZ	?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ	Ego_r + FableWin; vtable 0x0128C2D8 slot 11	done in uMZ
+00954c60	?HasBeenHitByLightning@LightningMethods@@QAE_NXZ (binder spelling in 0x00954E30)	?FindHitEvent@CAIStateGroup_MazeTutorialBattleRespondToLightning@@IAE_NXZ	Ego_r + FableWin; the landed self of 0x00954C60	done in uMZ
+008c3510	?GetSubDef@MazeDefinitionNative@@QAE_NAAUCDefPointer@@@Z (binder spelling + a second body in 0x00954B50)	??$GetSubDef@VCMazeBattleDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCMazeBattleDef@@@@@Z	table line witness 0x00956060; catalog GetSubDef<CMazeBattleDef>	done in uMZ
+0093b8b0	?IsStillRunnable@CAIStateGroup_SeekEnemyAccess@@QAE_NXZ	?IsStillRunnable@CAIStateGroup_SeekEnemy@@ABE_NXZ	Ego_r + FableWin	done in uNF
+012925b8	?g_TargetPerceptionFrameScale@@3MA (made-up data name)	__real@41700000 (float literal 15.0f)	retail .rdata bytes 0x41700000; descriptive_names.tsv line 1034	done in uNF (+HAND_TABLE_CHANGES)
+00661ed0	?CThingCreatureBase_GetCombatManager@@YIPAVCCombatManager@@PAVCThingCreatureBase@@@Z	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	Ego_r 0x0053CD20 + FableWin 0x01D8B270	done in uGW
+004c7aa0	?GetCamera@CThingCreatureBase@@QBEPAVCCamera@@XZ (binder spelling in 0x00834760)	?GetWorld@CThing@@IAEAAVCWorld@@XZ	Ego_r + FableWin (BEH29 uSB); the call is GetWorld then CWorld slot 8 GetGameLODCentre	open (HELD 0x00834760)
+00661ed0	?GetCombatManager@CThing@@QAEPAVCCombatManager@@XZ (0x0093E2D0), ?GetCombatManager@@YAPAVCCombatManager@@XZ (0x008B0610)	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	as above	open (T3 nf305)

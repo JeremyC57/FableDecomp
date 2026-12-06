@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00957b80	ACCEPT	?IsRunnable@CAIStateGroup_HandyMan_Methods@@QAE_NXZ	?UpdateFocusAttentionOnThingEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	agent BEH30 uFE: self respell to the Ego_r + FableWin name (Ego_r TU order = retail), binds UpdateFocusAttentionOnThingActive / UpdateEmote; RELOCATION_MATCH + PASS strict

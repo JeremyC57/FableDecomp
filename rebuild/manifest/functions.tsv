@@ -32343,7 +32343,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009578a0	UpdateFocusAttentionOnThingActive	CAIStateGroupBehaviourBase	__thiscall	bool	1	CAIStateGroupBehaviourBase *	1	yes	accepted									
 00957940	Initialise	CAIStateGroupBehaviourBase	__thiscall	void	6	CAIStateGroupBehaviourBase *,CAIBrain &,CThingAICreature &,long,EScriptAIPriority,CCharString const &	1	yes	accepted									
 00957a20	UpdateEmote	CAIStateGroupBehaviourBase	__thiscall	bool	1	CAIStateGroupBehaviourBase *	1	yes	accepted									
-00957b80	IsRunnable	CAIStateGroup_HandyMan	__thiscall	bool	1	CAIStateGroup_HandyMan *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\95\CAIStateGroupHandyMan_IsRunnable_00957b80.cpp
+00957b80	UpdateFocusAttentionOnThingEmote	CAIStateGroupBehaviourBase	__thiscall	bool	1	CAIStateGroup_HandyMan *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\95\CAIStateGroupHandyMan_IsRunnable_00957b80.cpp
 00957bb0	Initialise	CAIStateGroup_MinionBehaviourCrowdBase	__thiscall	void	6	CAIStateGroup_MinionBehaviourCrowdBase *,CAIBrain *,CThingAICreature *,long,EScriptAIPriority,CCharString *	1	yes	accepted									
 00957be0	Cleanup	CAIStateGroup_MinionBehaviourCrowdBase	__thiscall	void	1	CAIStateGroup_MinionBehaviourCrowdBase *	1	yes	accepted									
 00957c30	?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ	CAIStateGroup_MinionBehaviourCrowdBase	__thiscall	bool	1	CAIStateGroup_MinionBehaviourCrowdBase *	1	yes	accepted									

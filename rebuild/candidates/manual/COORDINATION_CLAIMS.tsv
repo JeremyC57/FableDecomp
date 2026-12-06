@@ -1752,3 +1752,4 @@ date	account	item	kind	status	note
 2026-12-06	A	DEF23 runs us (CList::Update unit), sg (0x0047E196 LNK2005 fix), sd (0x0053CB7F map ??_G), rt (0x0042B72B / 0x0042AC52); 0x00531BA0 held	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH29 runs uWF (ConvertWFToSeconds unit), uDD (3 DrawIsDrawable ports), uSB (SetNewBrain + GetWorld), uUE (UpdateEmote port)	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF24 runs p5 (0x013B8A98 2V -> 1V, 5 rows), pe (CList::ProcessEvent), lc (0x0043F230 / 0x0043FCD0), vd (NUISystem_CScrollingViewport.h Ego_d default); rm held	naming	done	agent finished; coordinator lands
+2026-12-06	A	BEH30 runs uMZ (3 nf437 rows), uNF (2 nf437 rows), uFE (0x00957B80 UpdateFocusAttentionOnThingEmote), uGW (0x00661ED0 GetCombatManager)	naming	done	agent finished; coordinator lands
