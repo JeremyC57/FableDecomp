@@ -2,7 +2,7 @@
 
 Agent BEH handed back 60 rows (b4-b6), all RELOCATION_MATCH strict with tests passing; 33 landed, 27 held (`HELD.txt`).
 
-- **Landed:** 28 `tailjmp` CAIStateGroup rows (house `_ALLOC_DECLS` opt-ins, 27 headers) and 5 NCreatureMode rows whose landed ctor
+- **Landed:** 27 `tailjmp` CAIStateGroup rows (house `_ALLOC_DECLS` opt-ins, 27 headers) and 6 NCreatureMode rows whose landed ctor
   rows already spell the PDB ctor (`??0CModeX@NCreatureMode@@QAE@AAVCThing@@@Z`); mode rows declare the class in the row on its RTTI
   base (landed NF462 form), no header. Known functions 57,662 / 57,987; original catalog unchanged.
 - **Includers:** 151 landed rows regrade MATCH 25 / RELOCATION_MATCH 126, all PASS.
