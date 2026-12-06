@@ -1,0 +1,14 @@
+# written 2026-12-06 by agent DEF15 BEFORE landing, measured (DEF14 basis): naming_status --dump-rec of wt_DEF15 (HEAD 619989759f) v a symlink sandbox (gen/trk.py) with runs/orm rows/ substituted and reloc_bindings.tsv less the 13 TABLE_CHANGES deletes (no lines added). Alternate basis (plus the 9 new 0x00679740 leaf-relocation pairs, evidence/NEW_BINDINGS.tsv): evidence/TRACKER_MOVES_with_new_bindings.txt (0x0067C020 / C110 / C200 -> split_fixable, 0x0067BFB0 / B820 unchanged split_unknown; the rest identical)
+address	from	to	why
+0045df1e	split_fixable	agree_pdb	the made-up binder line is deleted; the address keeps its PDB-spelled self and the other binders
+0045df5e	split_fixable	agree_pdb	the made-up binder line is deleted; the address keeps its PDB-spelled self and the other binders
+004ecdac	split_fixable	agree_pdb	the made-up binder line is deleted; the address keeps its PDB-spelled self and the other binders
+0067b820	split_unknown	standin	the made-up binder line is deleted; only the descriptive self is left (NAME_FIXES 4-5: respell to the one-argument Transfer<T> the port now calls)
+0067b8b0	split_fixable	agree_pdb	the made-up binder line is deleted; the address keeps its PDB-spelled self and the other binders
+0067b930	split_fixable	agree_pdb	the made-up binder line is deleted; the address keeps its PDB-spelled self and the other binders
+0067b9b0	split_fixable	agree_pdb	the made-up binder line is deleted; the address keeps its PDB-spelled self and the other binders
+0067bfb0	split_unknown	standin	the made-up binder line is deleted; only the descriptive self is left (NAME_FIXES 4-5: respell to the one-argument Transfer<T> the port now calls)
+0067c020	split_unknown	agree_std	the made-up binder line is deleted; one spelling left (the row self); NAME_FIXES 1-3 still apply to the row-local map model
+0067c110	split_unknown	agree_std	the made-up binder line is deleted; one spelling left (the row self); NAME_FIXES 1-3 still apply to the row-local map model
+0067c200	split_unknown	agree_std	the made-up binder line is deleted; one spelling left (the row self); NAME_FIXES 1-3 still apply to the row-local map model
+0067d6b0	split_unknown	agree_std	the made-up binder line is deleted; one spelling left, the TLC one-argument std::vector template row leaf (DEF14 NAME_FIXES 1 closed)

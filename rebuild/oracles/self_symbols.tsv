@@ -1429,7 +1429,7 @@ address	symbol	status	leaf_given
 0045dd00	?Copy@COpinionReactionMaskDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@COpinionReactionMaskDef@@UAEXPBVCDefClassBase@@@Z
 0045dd05	??4COpinionReactionMaskDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4COpinionReactionMaskDef@
 0045deba	?Map_EraseNode@MapEraseState@@QAEXK@Z	RELOCATION_MATCH	Map_EraseNode
-0045dee9	??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@
+0045dee9	??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@@Z
 0045e182	?Copy@COpinionDeedMaskDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@COpinionDeedMaskDef@@UAEXPBVCDefClassBase@@@Z
 0045e187	??4COpinionDeedMaskDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4COpinionDeedMaskDef@
 0045e2e9	?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@COpinionDeedMaskDef@@UAEXAAVCPersistContext@@@Z
@@ -4091,7 +4091,7 @@ address	symbol	status	leaf_given
 004ecae1	?CObjectAugmentationsDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004ecafd	??1CObjectAugmentationsDef@@UAE@XZ	RELOCATION_MATCH	??1CObjectAugmentationsDef
 004ecb4d	?Transfer@CShopDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
-004ecd36	??$TransferMap@MW4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@MW4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$map@
+004ecd36	??$TransferMap@MW4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z	RELOCATION_MATCH	??$TransferMap@MW4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z
 004ecd6b	?WriteState_004ecd6b@@YIXPAVCDataOutputStream@@PAUSTree@@@Z	RELOCATION_MATCH	WriteState_004ecd6b
 004ed07d	?resize@CArrayElem@@QAEXIABUElem@@@Z	RELOCATION_MATCH	push_back
 004ed102	?CopyPtrs_CShopItemDef_004ed102@@YIPAVCShopItemDef@@PBV1@0PAV1@ABU__false_type@@@Z	RELOCATION_MATCH	CopyPtrs_CShopItemDef_004ed102
@@ -29241,3 +29241,4 @@ address	symbol	status	leaf_given
 00679560	??0COpinionReactionManagerDef@@QAE@XZ	RELOCATION_MATCH	??0COpinionReactionManagerDef@@QAE@XZ
 007037d0	?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
 00431e40	??_GCFrontEndDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFrontEndDef@@UAEPAXI@Z
+00679740	?Transfer@COpinionReactionManagerDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@COpinionReactionManagerDef@@UAEXAAVCPersistContext@@@Z

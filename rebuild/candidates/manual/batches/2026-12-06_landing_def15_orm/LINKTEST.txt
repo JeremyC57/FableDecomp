@@ -1,0 +1,3 @@
+# link test (LINK= cleared, /DLL /NOENTRY /NODEFAULTLIB /FORCE:UNRESOLVED): LNK2005 count
+new run objects x3: 0
+new 00679740 + HEAD owners: 2

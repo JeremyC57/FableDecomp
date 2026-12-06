@@ -11143,3 +11143,4 @@ line	tag	address	correct_symbol	status	other_spellings
 14049	PRIORITY def15	0067c3b0	?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ	closed	
 14050	PRIORITY def15	0067c570	??_GCOpinionReactionManagerDef@@UAEPAXI@Z	closed	
 14055	PRIORITY def16	00679740	?Transfer@COpinionReactionManagerDef@@UAEXAAVCPersistContext@@@Z	closed	
+14056	PRIORITY beh19	00835aa0	?CreateFromDef@CThingDeadCreature@@MAEXABVCThingBaseDef@@@Z	open	CreateFromDef

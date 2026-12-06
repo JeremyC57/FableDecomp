@@ -1,0 +1,2 @@
+0045dee9	landing recheck ('RELOCATION_MATCH', 'PASS') symbol ??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@@Z
+004ecd36	landing recheck ('RELOCATION_MATCH', 'PASS') symbol ??$TransferMap@MW4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z

@@ -1,0 +1,11 @@
+# symeq.py (RN564-2) of the two owner instances: run 00679740.obj (with the trailing size pragma), run owners, HEAD owners (strong explicit specialization)
+## TransferMap<bool,EOpinionReactionType> 0x0045DEE9
+8aa1b99f89b8 insns=19 00679740.obj (new_st)
+8aa1b99f89b8 insns=19 0045dee9.obj (new_st)
+8aa1b99f89b8 insns=19 0045dee9.obj (head_ns)
+## TransferMap<float,EOpinionAttitudeType> 0x004ECD36
+953b9de170ba insns=19 00679740.obj (new_st)
+953b9de170ba insns=19 004ecd36.obj (new_st)
+953b9de170ba insns=19 004ecd36.obj (head_ns)
+## without the trailing pragma (x/orm1, first try): 00679740.obj emitted /O2 copies 57608d7bb984 / 6dd59104499b (56 B, pk NEQ v retail 53 B): the pragma removes that new variant
+## census (NF532-4): landed sources defining or instantiating TransferMap over EOpinion* maps: 0x0045DEE9, 0x004ECD36 (these owners), 0x0045EBFD (<bool,EOpinionAttitudeType>, not emitted by this run); no other emitter

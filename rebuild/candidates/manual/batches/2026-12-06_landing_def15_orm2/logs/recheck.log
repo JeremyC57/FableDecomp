@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0045dee9   RELOCATION_MATCH PASS   TransferMap<bool, EOpinionReactionType>
+004ecd36   WARN RELOC_NAME: ??$GFSerialiseMapBinaryOut@MW4EOpinionAttitudeType@@U?$less@W4EOpinionAttitudeType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z -> 004ecd6b labelled '_global::WriteState_004ecd6b'
+004ecd36   RELOCATION_MATCH PASS   TransferMap<float, EOpinionAttitudeType>
+
+WINS: 2
+  0045dee9 RELOCATION_MATCH CPersistContext::??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@@Z
+  004ecd36 RELOCATION_MATCH CPersistContext::??$TransferMap@MW4EOpinionAttitudeType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z

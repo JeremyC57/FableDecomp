@@ -1,0 +1,4 @@
+00679740 UNDEF not in PDB sets / bindings: ??$Transfer@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@CPersistContext@@QAEXAAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z
+00679740 UNDEF not in PDB sets / bindings: ??$Transfer@VCReactionFrequencyTraitsArray@@@CPersistContext@@QAEXAAVCReactionFrequencyTraitsArray@@@Z
+00679740 UNDEF not in PDB sets / bindings: ??$TransferVectorOfSubComponents@VCBlurredAttitudesDef@@@CPersistContext@@QAEXAAV?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@@Z
+relsym: 3 objects, 3 problems, 0 vftables unbound at the retail address

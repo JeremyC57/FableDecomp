@@ -610,6 +610,7 @@ address	set	witnessed_by_other_row	symbol
 004c6fd0	fablewin	n	?GetType@CMessageBase@NTCMessages@@UBEKXZ
 004cc000	fablewin	y	?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z
 004cc0d0	fablewin	y	?reset@?$bitset@$0BBC@@std@@QAEAAV12@I@Z
+004cc9b0	fablewin	y	?reserve@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEXI@Z
 004cca80	fablewin	n	??$Transfer@_K@CPersistContext@@QAEXPBDAA_K@Z
 004cd1b0	fablewin	n	?PreOnKill@CThing@@MAE_NXZ
 004cd1c0	fablewin	n	?OnSetInLimbo@CThing@@MAEX_N@Z
