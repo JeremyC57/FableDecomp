@@ -41,6 +41,13 @@ private:
  bool Imposter;
  CDefPointer<const CBriarRoseDef> PDef;
  CIntelligentPointer<CThing> PBodyEffect,PSwordEffect;
+#ifdef FABLE_RETAIL_CMODEBRIARROSECONCENTRATE_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x007430D0 NCreatureMode::CModeBriarRoseConcentrate::Alloc): the constructor 0x00741EE0
+    // ??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@@Z (Ego_r.pdb + FableWin.pdb; public, user-declared in both PDBs' type
+    // records). Alloc itself comes from FABLE_RETAIL_NCREATUREMODE_ALLOC. Declarations only, no layout change.
+public:
+    CModeBriarRoseConcentrate(CThing& thing);                            // 0x00741EE0
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(35, sizeof(NCreatureMode::CModeBriarRoseConcentrate)==164);

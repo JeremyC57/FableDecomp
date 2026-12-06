@@ -1,0 +1,41 @@
+addr       parity           behav  name
+00902ba2   RELOCATION_MATCH PASS   Alloc
+00742f20   RELOCATION_MATCH PASS   Alloc
+00742f50   RELOCATION_MATCH PASS   Alloc
+00742f80   RELOCATION_MATCH PASS   Alloc
+007434e0   RELOCATION_MATCH PASS   Alloc
+0073a210   RELOCATION_MATCH PASS   Alloc
+007435b0   RELOCATION_MATCH PASS   Alloc
+007430d0   RELOCATION_MATCH PASS   Alloc
+00742be0   RELOCATION_MATCH PASS   Alloc
+00743cf0   RELOCATION_MATCH PASS   Alloc
+00742820   RELOCATION_MATCH PASS   Alloc
+00742750   RELOCATION_MATCH PASS   Alloc
+
+WINS: 12
+  00902ba2 RELOCATION_MATCH CAIStateGroup_VersusScorpionKing::?Alloc@CAIStateGroup_VersusScorpionKing@@SIPAVCAIStateGroupBase@@XZ
+  00742f20 RELOCATION_MATCH NCreatureMode::CModeDragonLanded::?Alloc@CModeDragonLanded@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742f50 RELOCATION_MATCH NCreatureMode::CModeDragonGetHit::?Alloc@CModeDragonGetHit@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742f80 RELOCATION_MATCH NCreatureMode::CModeDragonRearUp::?Alloc@CModeDragonRearUp@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007434e0 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpHeal::?Alloc@CModeGuildmasterPowerUpHeal@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  0073a210 RELOCATION_MATCH NCreatureMode::CModeScorpionKingVulnerable::?Alloc@CModeScorpionKingVulnerable@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007435b0 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpShield::?Alloc@CModeGuildmasterPowerUpShield@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007430d0 RELOCATION_MATCH NCreatureMode::CModeBriarRoseConcentrate::?Alloc@CModeBriarRoseConcentrate@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742be0 RELOCATION_MATCH NCreatureMode::CModeScreamerAggressive::?Alloc@CModeScreamerAggressive@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00743cf0 RELOCATION_MATCH NCreatureMode::CModeDragonStrafe::?Alloc@CModeDragonStrafe@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742820 RELOCATION_MATCH NCreatureMode::CModeDazed::?Alloc@CModeDazed@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742750 RELOCATION_MATCH NCreatureMode::CModeSitChair::?Alloc@CModeSitChair@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+
+LANDED 12 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupVersusScorpionKing_Alloc_00902ba2
+  NCreatureModeCModeDragonLanded_Alloc_00742f20
+  NCreatureModeCModeDragonGetHit_Alloc_00742f50
+  NCreatureModeCModeDragonRearUp_Alloc_00742f80
+  NCreatureModeCModeGuildmasterPowerUpHeal_Alloc_007434e0
+  NCreatureModeCModeScorpionKingVulnerable_Alloc_0073a210
+  NCreatureModeCModeGuildmasterPowerUpShield_Alloc_007435b0
+  NCreatureModeCModeBriarRoseConcentrate_Alloc_007430d0
+  NCreatureModeCModeScreamerAggressive_Alloc_00742be0
+  NCreatureModeCModeDragonStrafe_Alloc_00743cf0
+  NCreatureModeCModeDazed_Alloc_00742820
+  NCreatureModeCModeSitChair_Alloc_00742750

@@ -29,6 +29,13 @@ private:
     CIntelligentPointer<CThing> PEffect;                                 // +0x74
     CIntelligentPointer<CThing> PTarget;                                 // +0x7c
     static void CheckRetailLayout();
+#ifdef FABLE_RETAIL_CMODESCREAMERAGGRESSIVE_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00742BE0 NCreatureMode::CModeScreamerAggressive::Alloc): the mode registry factory
+    // ?Alloc@CModeScreamerAggressive@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z (Ego_r.pdb + FableWin.pdb; public static
+    // __fastcall). Its constructor 0x007412B0 comes from FABLE_RETAIL_NCREATUREMODE_CMODESCREAMERAGGRESSIVE_VTABLE. Declaration only, no layout change.
+public:
+    static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& thing);
+#endif
 };
 inline void CModeScreamerAggressive::CheckRetailLayout() {
     FABLE_STATIC_ASSERT_AT(25, sizeof(CModeScreamerAggressive) == 0x84);

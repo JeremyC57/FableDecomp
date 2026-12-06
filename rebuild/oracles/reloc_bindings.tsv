@@ -40996,3 +40996,12 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ??0CSpecialAbilitiesElectrocutedEffectDef@@QAE@XZ	00457e90	0046056e
 ??0CSpecialAbilitiesMultiArrowDef@@QAE@XZ	0045725b	0045f836
 ??0CSpecialAbilitiesSummonSpellDef@@QAE@XZ	00457da9	004604b4
+??0CAIStateGroup_VersusScorpionKing@@QAE@XZ	0090143e	00902ba2
+??0CModeDragonLanded@NCreatureMode@@QAE@AAVCThing@@@Z	007418d0	00742f20
+??0CModeDragonGetHit@NCreatureMode@@QAE@AAVCThing@@@Z	007419b0	00742f50
+??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@@Z	00741a90	00742f80
+??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@@Z	00742ce0	007434e0
+??0CModeGuildmasterPowerUpShield@NCreatureMode@@QAE@AAVCThing@@@Z	00742da0	007435b0
+??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@@Z	00741ee0	007430d0
+??0CModeDragonStrafe@NCreatureMode@@QAE@AAVCThing@@@Z	007438a0	00743cf0
+??0CModeDazed@NCreatureMode@@QAE@AAVCThing@@@Z	00740250	00742820

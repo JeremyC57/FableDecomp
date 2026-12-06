@@ -1,0 +1,6 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00902ba2	CAIStateGroup_VersusScorpionKing	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_VersusScorpionKing.h
+00742f20	NCreatureMode::CModeDragonLanded	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742f50	NCreatureMode::CModeDragonGetHit	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742f80	NCreatureMode::CModeDragonRearUp	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+007434e0	NCreatureMode::CModeGuildmasterPowerUpHeal	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-

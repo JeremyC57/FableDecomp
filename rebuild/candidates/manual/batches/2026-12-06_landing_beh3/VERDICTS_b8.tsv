@@ -1,0 +1,8 @@
+address	class	verdict	reason_or_blocker	headers_touched
+0073a210	NCreatureMode::CModeScorpionKingVulnerable	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+007435b0	NCreatureMode::CModeGuildmasterPowerUpShield	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+007430d0	NCreatureMode::CModeBriarRoseConcentrate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/NCreatureMode_CModeBriarRoseConcentrate.h
+00742be0	NCreatureMode::CModeScreamerAggressive	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/NCreatureMode_CModeScreamerAggressive.h
+00743cf0	NCreatureMode::CModeDragonStrafe	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742820	NCreatureMode::CModeDazed	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00742750	NCreatureMode::CModeSitChair	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-

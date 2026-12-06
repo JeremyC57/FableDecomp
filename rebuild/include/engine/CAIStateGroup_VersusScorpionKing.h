@@ -39,6 +39,15 @@ protected:
     virtual EAIStateGroupType GetStateGroupType() const;              // 0x00901462
 private:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_VERSUSSCORPIONKING_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902BA2 CAIStateGroup_VersusScorpionKing::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x0090143E ??0CAIStateGroup_VersusScorpionKing@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+    // ?Alloc@CAIStateGroup_VersusScorpionKing@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    // R1: compiler-generated in Ego_r + FableWin
+    CAIStateGroup_VersusScorpionKing();                                   // 0x0090143E
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #else
 #pragma pack(push, 1)

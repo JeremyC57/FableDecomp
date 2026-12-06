@@ -58045,3 +58045,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0046056e	CSpecialAbilitiesElectrocutedEffectDef::Alloc	CSpecialAbilitiesElectrocutedEffectDef	unknown	undefined	0		0			discovered	function_partition							
 0045f836	CSpecialAbilitiesMultiArrowDef::Alloc	CSpecialAbilitiesMultiArrowDef	unknown	undefined	0		0			discovered	function_partition							
 004604b4	CSpecialAbilitiesSummonSpellDef::Alloc	CSpecialAbilitiesSummonSpellDef	unknown	undefined	0		0			discovered	function_partition							
+00902ba2	CAIStateGroup_VersusScorpionKing::Alloc	CAIStateGroup_VersusScorpionKing	unknown	undefined	0		0			discovered	function_partition							
+00742f20	NCreatureMode::CModeDragonLanded::Alloc	NCreatureMode::CModeDragonLanded	unknown	undefined	0		0			discovered	function_partition							
+00742f50	NCreatureMode::CModeDragonGetHit::Alloc	NCreatureMode::CModeDragonGetHit	unknown	undefined	0		0			discovered	function_partition							
+00742f80	NCreatureMode::CModeDragonRearUp::Alloc	NCreatureMode::CModeDragonRearUp	unknown	undefined	0		0			discovered	function_partition							
+007434e0	NCreatureMode::CModeGuildmasterPowerUpHeal::Alloc	NCreatureMode::CModeGuildmasterPowerUpHeal	unknown	undefined	0		0			discovered	function_partition							
+0073a210	NCreatureMode::CModeScorpionKingVulnerable::Alloc	NCreatureMode::CModeScorpionKingVulnerable	unknown	undefined	0		0			discovered	function_partition							
+007435b0	NCreatureMode::CModeGuildmasterPowerUpShield::Alloc	NCreatureMode::CModeGuildmasterPowerUpShield	unknown	undefined	0		0			discovered	function_partition							
+007430d0	NCreatureMode::CModeBriarRoseConcentrate::Alloc	NCreatureMode::CModeBriarRoseConcentrate	unknown	undefined	0		0			discovered	function_partition							
+00742be0	NCreatureMode::CModeScreamerAggressive::Alloc	NCreatureMode::CModeScreamerAggressive	unknown	undefined	0		0			discovered	function_partition							
+00743cf0	NCreatureMode::CModeDragonStrafe::Alloc	NCreatureMode::CModeDragonStrafe	unknown	undefined	0		0			discovered	function_partition							
+00742820	NCreatureMode::CModeDazed::Alloc	NCreatureMode::CModeDazed	unknown	undefined	0		0			discovered	function_partition							
+00742750	NCreatureMode::CModeSitChair::Alloc	NCreatureMode::CModeSitChair	unknown	undefined	0		0			discovered	function_partition							

@@ -408079,6 +408079,90 @@ $catalog = @(
         TestSource = '00/46/CSpecialAbilitiesSummonSpellDef_Alloc_004604b4_test.cpp'
         PassPattern = '004604b4_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00902ba2'
+        Module = 'CAIStateGroup_VersusScorpionKing'
+        Source = '00/90/CAIStateGroupVersusScorpionKing_Alloc_00902ba2.cpp'
+        TestSource = '00/90/CAIStateGroupVersusScorpionKing_Alloc_00902ba2_test.cpp'
+        PassPattern = '00902ba2_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742f20'
+        Module = 'NCreatureMode::CModeDragonLanded'
+        Source = '00/74/NCreatureModeCModeDragonLanded_Alloc_00742f20.cpp'
+        TestSource = '00/74/NCreatureModeCModeDragonLanded_Alloc_00742f20_test.cpp'
+        PassPattern = '00742f20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742f50'
+        Module = 'NCreatureMode::CModeDragonGetHit'
+        Source = '00/74/NCreatureModeCModeDragonGetHit_Alloc_00742f50.cpp'
+        TestSource = '00/74/NCreatureModeCModeDragonGetHit_Alloc_00742f50_test.cpp'
+        PassPattern = '00742f50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742f80'
+        Module = 'NCreatureMode::CModeDragonRearUp'
+        Source = '00/74/NCreatureModeCModeDragonRearUp_Alloc_00742f80.cpp'
+        TestSource = '00/74/NCreatureModeCModeDragonRearUp_Alloc_00742f80_test.cpp'
+        PassPattern = '00742f80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007434e0'
+        Module = 'NCreatureMode::CModeGuildmasterPowerUpHeal'
+        Source = '00/74/NCreatureModeCModeGuildmasterPowerUpHeal_Alloc_007434e0.cpp'
+        TestSource = '00/74/NCreatureModeCModeGuildmasterPowerUpHeal_Alloc_007434e0_test.cpp'
+        PassPattern = '007434e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0073a210'
+        Module = 'NCreatureMode::CModeScorpionKingVulnerable'
+        Source = '00/73/NCreatureModeCModeScorpionKingVulnerable_Alloc_0073a210.cpp'
+        TestSource = '00/73/NCreatureModeCModeScorpionKingVulnerable_Alloc_0073a210_test.cpp'
+        PassPattern = '0073a210_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007435b0'
+        Module = 'NCreatureMode::CModeGuildmasterPowerUpShield'
+        Source = '00/74/NCreatureModeCModeGuildmasterPowerUpShield_Alloc_007435b0.cpp'
+        TestSource = '00/74/NCreatureModeCModeGuildmasterPowerUpShield_Alloc_007435b0_test.cpp'
+        PassPattern = '007435b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007430d0'
+        Module = 'NCreatureMode::CModeBriarRoseConcentrate'
+        Source = '00/74/NCreatureModeCModeBriarRoseConcentrate_Alloc_007430d0.cpp'
+        TestSource = '00/74/NCreatureModeCModeBriarRoseConcentrate_Alloc_007430d0_test.cpp'
+        PassPattern = '007430d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742be0'
+        Module = 'NCreatureMode::CModeScreamerAggressive'
+        Source = '00/74/NCreatureModeCModeScreamerAggressive_Alloc_00742be0.cpp'
+        TestSource = '00/74/NCreatureModeCModeScreamerAggressive_Alloc_00742be0_test.cpp'
+        PassPattern = '00742be0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00743cf0'
+        Module = 'NCreatureMode::CModeDragonStrafe'
+        Source = '00/74/NCreatureModeCModeDragonStrafe_Alloc_00743cf0.cpp'
+        TestSource = '00/74/NCreatureModeCModeDragonStrafe_Alloc_00743cf0_test.cpp'
+        PassPattern = '00743cf0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742820'
+        Module = 'NCreatureMode::CModeDazed'
+        Source = '00/74/NCreatureModeCModeDazed_Alloc_00742820.cpp'
+        TestSource = '00/74/NCreatureModeCModeDazed_Alloc_00742820_test.cpp'
+        PassPattern = '00742820_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742750'
+        Module = 'NCreatureMode::CModeSitChair'
+        Source = '00/74/NCreatureModeCModeSitChair_Alloc_00742750.cpp'
+        TestSource = '00/74/NCreatureModeCModeSitChair_Alloc_00742750_test.cpp'
+        PassPattern = '00742750_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
