@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?reserve@CComponentMap@@QAEXK@Z -> ?reserve@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEXI@Z	004cc9b0	004ca930	agent BEH18 rs15 (T3 nf374 line 2806 port): the stand-in CComponentMap::reserve binding becomes the landed self of 0x004CC9B0 (STLport vector<pair<ETCInterfaceType,CTCBase*> >::reserve; FableWin.pdb 0x01CFAA80); 0x004CA930 now calls it on CThing::Components (engine/CVectorMap.h, CArray / std::vector base)

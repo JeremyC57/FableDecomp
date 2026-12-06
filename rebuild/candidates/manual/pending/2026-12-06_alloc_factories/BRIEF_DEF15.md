@@ -1,7 +1,7 @@
 # Agent DEF15 (2026-12-06): the def lane after DEF14
 
 You replace agent DEF14 (its tvb / feG / ormG runs and b1 / b2 new rows landed, `batches/2026-12-06_landing_def14_*`; your worktree HEAD is
-that commit). Read:
+the later BEH18 landing commit). Read:
 1. `BRIEF_COMMON.md`, `BRIEF_DEF.md`, `BRIEF_DEF14.md` and `README.md` ("R1 ruled") in this folder (`<YOU>` = `DEF15`). Workspace
    `$S/w23/agentDEF15` (write only there); worktree `$S/w23/wt_DEF15` (FABLE_ROOT, read-only).
 2. **`rebuild/candidates/manual/batches/2026-12-06_landing_def14_tvb/README.md`** (rulings 1-5) and its AGENT_NOTES.md.
@@ -15,7 +15,8 @@ so in NOTES; no made-up name where a PDB name exists; line-based asserts pinned 
 bare symbols only; hand back relabel.tsv when a row's name or class changes. Runs in land_scripted format with EXPECTED_MOVES.tsv; new rows
 in batches/ with rows.tsv + payload.json; land_check pre run by you (claim-only FAIL is fine). **Every** grade, compile and land_check call
 waits while `$S/LANDING_IN_PROGRESS` exists. Keep the workspace small. Header set: DEF14's plus CCreatureAction_StopSneaking.h /
-_StartSneaking.h. Before editing a header not in this set, check it is not in BRIEF_BEH18.md's set and say which in NOTES. BEH18 runs at the
+_StartSneaking.h (CSmallVector.h / CThingComponentSet.h now also carry BEH18's `_CONST_ACCESS` / `_GETCOMPONENT` opt-ins, granted with
+`landing_beh18_rs15`; keep them). Before editing a header not in this set, check it is not in BRIEF_BEH19.md's set and say which in NOTES. BEH19 runs at the
 same time (it holds the CThing-family headers, CClass.h, CClassFactory.h, CThingManager.h, CEnginePrimitivePrepareInfo.h, CTCBattleCharge.h,
 CTCAssassinRush.h, CTCPerceiveThing.h).
 

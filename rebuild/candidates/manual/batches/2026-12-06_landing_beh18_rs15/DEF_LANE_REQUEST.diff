@@ -1,0 +1,41 @@
+--- /home/user/FableDecomp/rebuild/include/engine/CSmallVector.h	2026-12-06 14:05:50.682861144 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentBEH18/runs/rs15/HEADERS/engine/CSmallVector.h	2026-12-06 15:10:42.728502722 +0000
+@@ -26,6 +26,13 @@
+     ~CSmallVector() { delete [] Start; Start = 0; Size = 0; }
+     T* begin() { return Start; }
+     T* end() { return Start + Size; }
++#ifdef FABLE_RETAIL_CSMALLVECTOR_CONST_ACCESS
++    // Opt-in (agent BEH18 request, 2026-12-06, row 0x004CA930 CThing::CreateFromDef): FableWin.pdb (one PDB set)
++    // ?size@?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEJXZ and ??A?$CSmallVector@VCEntry@CThingComponentSet@@$07@@QBEABVCEntry@CThingComponentSet@@K@Z,
++    // inline in retail (0x004CA965 `movsx eax,byte ptr [esi+3Dh]`, 0x004CA984 `mov ecx,[esi+39h] ; mov edx,[ecx+edi]`). Members only: no layout change.
++    long size() const { return Size; }
++    const T& operator[](unsigned long index) const { return Start[index]; }
++#endif
+ protected:
+     T*  Start;                                                           // +0x00
+ #ifdef FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE
+--- /home/user/FableDecomp/rebuild/include/engine/CThingComponentSet.h	2026-12-06 14:05:50.683156751 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentBEH18/runs/rs15/HEADERS/engine/CThingComponentSet.h	2026-12-06 15:10:51.118420154 +0000
+@@ -40,6 +40,13 @@
+         CEntry(const CCharString&, unsigned long, bool);
+     };
+     CSmallVector<CEntry, 8> Entries;                         // +0x00
++#ifdef FABLE_RETAIL_CTHINGCOMPONENTSET_GETCOMPONENT
++    // Opt-in (agent BEH18 request, 2026-12-06, row 0x004CA930 CThing::CreateFromDef): FableWin.pdb (one PDB set)
++    // ?GetNoComponents@CThingComponentSet@@QBEJXZ and ?GetComponent@CThingComponentSet@@QBEABVCEntry@1@J@Z, inline in retail (0x004CA965 /
++    // 0x004CA984 read Entries in place). Needs engine/CSmallVector.h FABLE_RETAIL_CSMALLVECTOR_CONST_ACCESS. Members only: no layout change.
++    long GetNoComponents() const { return Entries.size(); }
++    const CEntry& GetComponent(long index) const { return Entries[index]; }
++#endif
+ #else
+     unsigned char Entries[0x8];                              // +0x00 CSmallVector<CThingComponentSet::CEntry,8>
+ #endif
+@@ -55,7 +62,7 @@
+ FABLE_STATIC_ASSERT_AT(26, sizeof(CThingComponentSet) == 0x8);
+ FABLE_STATIC_ASSERT_AT(27, offsetof(CThingComponentSet, Entries) == 0x0);
+ #ifdef FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES
+-FABLE_STATIC_ASSERT(sizeof(CThingComponentSet::CEntry) == 0x9);
++FABLE_STATIC_ASSERT_AT(58, sizeof(CThingComponentSet::CEntry) == 0x9);
+ #endif
+ 
+ #endif // FABLE_ENGINE_CTHINGCOMPONENTSET_H

@@ -12,16 +12,15 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 658 new tier-1 / 1b rows and 237 respells / ports (latest: DEF14's 0x0067D6B0 port, the
-  `??_GCFrontEndDef` thin row, two COpinionReactionManagerDef respells, and new rows CIME::ProcessWinMessage + the two sneaking EAs,
-  `batches/2026-12-06_landing_def14_*`; before it BEH17's CThing slot-41 unit). Known functions 58,188 / 58,513;
-  original catalog unchanged; agree_pdb 33,477. vtgate2 is `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
+- **Landed so far (2026-12-06):** 658 new tier-1 / 1b rows and 240 respells / ports (latest: BEH18's CThing slot 15 CreateFromDef
+  (T3 nf374 line closed) and two OnCollision local-class drops, `batches/2026-12-06_landing_beh18_*`; before it DEF14's 0x0067D6B0 port,
+  COpinionReactionManagerDef respells and three new rows). Known functions 58,188 / 58,513; original catalog unchanged; agree_pdb 33,479. vtgate2 is `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
   0x013B86E6 global). COMDAT identity proofs use `coordinator/symeq.py`.
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
 - **Running:** DEF15 (brief `BRIEF_DEF15.md`): `PRIORITY def16` (0x00679740 nf311 binder port), 0x0062CBB0, 0x0062A180, the
   0x013B8A98 / 0x013B8AAC campaign plan, the R1 follow-up.
-  BEH18 (brief `BRIEF_BEH18.md`): CThing slot 15 (T3 nf374), rsC + NoThings, `PRIORITY beh18` header items, then the rest.
+  BEH19 (brief `BRIEF_BEH19.md`): rsC (CThing ctor + binders, NoThings) now unblocked, 0x00835AA0, then the held behaviour rows.
 - **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,
   relocations included, to one a landed object already carries (RN-DEF6-1, RN-DEF3-4, RN-DEF4-2); a leaf-referenced NEQ copy holds a row
   even for a spelling-only change (RN-W2B-1, RN-DEF3-1, RN-DEF4-1). land_check `land` writes rows before TABLE_CHANGES (GOTCHAS). Every `??_7` a row emits, base vftables

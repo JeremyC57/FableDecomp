@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+004c8da0	ACCEPT	?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z	?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z	agent BEH18 rsAR (PRIORITY beh18): local CTCAssassinRush declaration dropped; engine/CTCAssassinRush.h add-only FABLE_RETAIL_CTCASSASSINRUSH_SETTHINGCOLLISIONPTR (StatGetInterfaceType FableWin one PDB set; SetThingCollisionPtr Ego_r + FableWin); object identical to HEAD; strict RELOCATION_MATCH PASS

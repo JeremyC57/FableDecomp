@@ -1,0 +1,4 @@
+address	kind	note
+004ca930	port	rs15: local CThingDef / CComponentMap model had no vptr; self flips to the PDB protected virtual (slot 15)
+00832840	port	rsPT: local CTCPerceiveThing declaration dropped; object identical to HEAD
+004c8da0	port	rsAR: local CTCAssassinRush declaration dropped; object identical to HEAD

@@ -201,7 +201,7 @@ T1	standin_alias	NParticleEngine	1	1		013d2e2c
 T1	standin_alias	ReadVar	1	1		00516180
 T1	standin_alias	list	1	1		004db5bb
 T1	signature	CPersistTraits	11	11	engine/CPersistTraits.h	0040f8a0 0045e011 0045ed25 00464030 0046aaf0 00475b93 005c0a98 005c19a3 0067aa40 006dc6a0 009e7f90
-T1	signature	vector	9	9		0046aca8 004e9f20 0067d610 006c9d50 006d4a20 006dd4a0 00721240 007b5210 00916ce0
+T1	signature	vector	8	8		0046aca8 004e9f20 006c9d50 006d4a20 006dd4a0 00721240 007b5210 00916ce0
 T1	signature	(none)	6	6		00497890 005578a0 00778610 00cbed00 00cbed82 0143e90c
 T1	signature	CEnvironmentSpellEffectInterface	5	2	engine/CEnvironmentSpellEffectInterface.h	00884e90 00884f60 00884fe0 008854a0 00885680
 T1	signature	CThingCreatureBase	4	5	engine/CThingCreatureBase.h	00662550 006644f0 00664d40 006668a0
@@ -5943,7 +5943,6 @@ T3	emit ??_ECThingCreatureDef@@UAEPAXI@Z	(none)	1	1		006710e0
 T3	emit ?GetSizeofClass@CCreatureDef@@UAEKXZ	(none)	1	1		006768c0
 T3	emit ??_ECCreatureDef@@UAEPAXI@Z	(none)	1	1		006768d0
 T3	emit ??_ECReactionMatch_Sphere@@UAEPAXI@Z	(none)	1	1		0067c330
-T3	emit ?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ	(none)	1	1		0067c3b0
 T3	emit ??_ECInputProcessGameBase@@UAEPAXI@Z	(none)	1	1		00687df0
 T3	emit ?IsAbleToBeAttacked@CCombatAction_GenericBreakOffDrain@@UBE_NXZ	(none)	1	1		00690df0
 T3	emit ??_GCCombatAction_GenericBreakOffDrain@@UAEPAXI@Z	(none)	1	1		00690e10
@@ -7390,7 +7389,6 @@ T3	emit ?IsMovementBlockedAt@CObstacleNavigatorExternalInterface@@UBE_NABVC3DVec
 T3	emit ?GetTerrainDesirabilityAt@CObstacleNavigatorExternalInterface@@UBEMABVC3DVector@	CObstacleNavigatorExternalInterface	1	1		004df3cb
 T3	emit ?GetNavigationLevelAt@CObstacleNavigatorExternalInterface@@UBEJABVC3DVector@@@Z	CObstacleNavigatorExternalInterface	1	1		004df3e6
 T3	emit ?PeekNavigatorRadius@CObstacleNavigatorExternalInterface@@UBEM_N@Z	CObstacleNavigatorExternalInterface	1	1		004df3eb
-T3	emit ??_ECOpinionReactionManagerDef@@UAEPAXI@Z	COpinionReactionManagerDef	1	1	engine/COpinionReactionManagerDef.h	0067c570
 T3	emit ??_GCOpinionSourceDef@@UAEPAXI@Z	COpinionSourceDef	1	1		0045702e
 T3	emit ?Copy@CParticleAttacherDef@@UAEXPBVCDefClassBase@@@Z	CParticleAttacherDef	1	1	engine/CParticleAttacherDef.h	004e299b
 T3	emit ?Transfer@CParticleAttacherDef@@UAEXAAVCPersistContext@@@Z	CParticleAttacherDef	1	1	engine/CParticleAttacherDef.h	004e9caa

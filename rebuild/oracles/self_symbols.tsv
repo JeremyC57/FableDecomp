@@ -2760,7 +2760,7 @@ address	symbol	status	leaf_given
 004c97b0	?OnInitialActivate@CThing@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CThing
 004c9d20	?FrameUpdate@CThing@@QAEXXZ	RELOCATION_MATCH	FrameUpdate
 004ca230	?CreateSerialiseCreatableTCs@CThing@@IAEXABVCCharString@@@Z	RELOCATION_MATCH	CreateSerialiseCreatableTCs
-004ca930	?CreateFromDef@CThing@@QAEXPBUCThingDef@@@Z	RELOCATION_MATCH	CreateFromDef
+004ca930	?CreateFromDef@CThing@@MAEXABVCThingBaseDef@@@Z	RELOCATION_MATCH	?CreateFromDef@CThing@@MAEXABVCThingBaseDef@@@Z
 004cb0d0	??0CStringOwner_004cb0d0@@QAE@XZ	RELOCATION_MATCH	CStringOwner_004cb0d0
 004cb100	?CallSlot14_004cb100@@YGXPAXPAUIObject@@@Z	MATCH	CallSlot14_004cb100
 004cb5e0	??$__unguarded_linear_insert@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@U12@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@std@@YIXPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@U10@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@Z	MATCH	??$__unguarded_linear_insert@

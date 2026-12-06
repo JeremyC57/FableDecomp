@@ -40,6 +40,13 @@ public:
         CEntry(const CCharString&, unsigned long, bool);
     };
     CSmallVector<CEntry, 8> Entries;                         // +0x00
+#ifdef FABLE_RETAIL_CTHINGCOMPONENTSET_GETCOMPONENT
+    // Opt-in (agent BEH18 request, 2026-12-06, row 0x004CA930 CThing::CreateFromDef): FableWin.pdb (one PDB set)
+    // ?GetNoComponents@CThingComponentSet@@QBEJXZ and ?GetComponent@CThingComponentSet@@QBEABVCEntry@1@J@Z, inline in retail (0x004CA965 /
+    // 0x004CA984 read Entries in place). Needs engine/CSmallVector.h FABLE_RETAIL_CSMALLVECTOR_CONST_ACCESS. Members only: no layout change.
+    long GetNoComponents() const { return Entries.size(); }
+    const CEntry& GetComponent(long index) const { return Entries[index]; }
+#endif
 #else
     unsigned char Entries[0x8];                              // +0x00 CSmallVector<CThingComponentSet::CEntry,8>
 #endif
@@ -55,7 +62,7 @@ public:
 FABLE_STATIC_ASSERT_AT(26, sizeof(CThingComponentSet) == 0x8);
 FABLE_STATIC_ASSERT_AT(27, offsetof(CThingComponentSet, Entries) == 0x0);
 #ifdef FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES
-FABLE_STATIC_ASSERT(sizeof(CThingComponentSet::CEntry) == 0x9);
+FABLE_STATIC_ASSERT_AT(58, sizeof(CThingComponentSet::CEntry) == 0x9);
 #endif
 
 #endif // FABLE_ENGINE_CTHINGCOMPONENTSET_H

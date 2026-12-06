@@ -6545,7 +6545,7 @@ __imp__SleepEx@8	0143fddc	0098f1e0
 ?SendMessageW@CThing@@QAEXPAUCMessage@@@Z	004c7820	004c8cf0
 ??_7CThing@@6B@	01239abc	004c9030
 ?g_thingCount@@3JA	013b8a20	004c9030
-?reserve@CComponentMap@@QAEXK@Z	004cc9b0	004ca930
+?reserve@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEXI@Z	004cc9b0	004ca930
 ?GetCharWidthW@CText@NUISystem@@SII_W@Z	0054f4b0	0054fb10
 ?InitialiseMovementSpeed@CThingAICreature@@QAEXPAMABVCCharString@@@Z	00663510	00830dd0
 ?RandomiseMovementSpeed@CThingAICreature@@QAEXPAM@Z	00830260	00830dd0

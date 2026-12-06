@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004ca930   RELOCATION_MATCH PASS   CreateFromDef
+
+WINS: 1
+  004ca930 RELOCATION_MATCH CThing::?CreateFromDef@CThing@@MAEXABVCThingBaseDef@@@Z

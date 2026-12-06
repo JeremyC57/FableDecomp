@@ -17,8 +17,10 @@
 //   inlined GetTC: presence bit, LowerBound 0x0040F020, the end-or-greater pick); COLLIDE_TYPE_THING_SOLID = 1 (engine/ECollideType.h);
 //   TCI_ASSASSIN_RUSH 169 / TCI_BATTLE_CHARGE 168 (engine/ETCInterfaceType.h); CTCBattleCharge is engine/CTCBattleCharge.h
 //   (FABLE_RETAIL_CTCBATTLECHARGE_SETTHINGCOLLISIONPTR, run rsBD); AddToUpdateList is engine/CThingManager.h
-//   FABLE_RETAIL_CTHINGMANAGER_ADDTOUPDATELIST (new, add-only). CTCAssassinRush stays a local declaration: engine/CTCAssassinRush.h
-//   (outside the BEH header set) declares no SetThingCollisionPtr / StatGetInterfaceType (HEADER_REQUESTS).
+//   FABLE_RETAIL_CTHINGMANAGER_ADDTOUPDATELIST (new, add-only).
+// Agent BEH18 (2026-12-06, PRIORITY beh18): the local CTCAssassinRush declaration is gone. engine/CTCAssassinRush.h add-only
+//   FABLE_RETAIL_CTCASSASSINRUSH_SETTHINGCOLLISIONPTR declares StatGetInterfaceType (FableWin.pdb, one PDB set: TCI_ASSASSIN_RUSH 169) and
+//   SetThingCollisionPtr 0x004CBFB0 (Ego_r.pdb + FableWin.pdb), so the assassin-rush lookup is the typed GetTC like the battle charge's.
 #define FABLE_RETAIL_STLP_SET_EMPTY
 #define FABLE_RETAIL_STLP_MAP_EMPTY
 #define FABLE_RETAIL_CCHARSTRING
@@ -34,22 +36,21 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCBATTLECHARGE_SETTHINGCOLLISIONPTR
+#define FABLE_RETAIL_CTCASSASSINRUSH_SETTHINGCOLLISIONPTR
 #include "fable_string.h"
 #include "engine/ECollideType.h"
 #include "engine/C3DVector.h"
 #include "engine/CThing.h"
 #include "engine/CThingManager.h"
 #include "engine/CTCBattleCharge.h"
-
-class CTCAssassinRush { public:                     // interface type 0xA9 = TCI_ASSASSIN_RUSH 169
-    void SetThingCollisionPtr(CThing* thing);        // 0x004CBFB0 ?SetThingCollisionPtr@CTCAssassinRush@@QAEXPAVCThing@@@Z (Ego_r / FableWin)
-};
+class CSpecialAbilitiesAssassinRushDef; class CCreatureActionBase; class CThingCreatureBase;
+#include "engine/CTCAssassinRush.h"
 
 void CThing::OnCollision(ECollideType collide_type, const C3DVector&, const C3DVector&, CThing* thing)
 {
     if (collide_type == COLLIDE_TYPE_THING_SOLID) {
         CTCAssassinRush* assassin_rush;
-        if (GetTC(TCI_ASSASSIN_RUSH, &assassin_rush))
+        if (GetTC(&assassin_rush))
             assassin_rush->SetThingCollisionPtr(thing);
         CTCBattleCharge* battle_charge;
         if (GetTC(&battle_charge))

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004c8da0   RELOCATION_MATCH PASS   OnCollision
+
+WINS: 1
+  004c8da0 RELOCATION_MATCH CThing::?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z

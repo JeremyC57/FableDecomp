@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00832840	ACCEPT	?OnCollision@CThingAICreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	?OnCollision@CThingAICreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	agent BEH18 rsPT (PRIORITY beh18): local CTCPerceiveThing declaration dropped onto engine/CTCPerceiveThing.h existing FABLE_RETAIL_CTCPERCEIVETHING + _SETASDIRECTLYAWARE (no header edit); object identical to HEAD; strict RELOCATION_MATCH PASS

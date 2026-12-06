@@ -7,6 +7,15 @@
 #include "engine/C3DVector.h"
 #pragma pack(push,1)
 class CTCAssassinRush : public CTCBase {
+#ifdef FABLE_RETAIL_CTCASSASSINRUSH_SETTHINGCOLLISIONPTR
+    // Opt-in (agent BEH18, 2026-12-06, row 0x004C8DA0 CThing::OnCollision): FableWin.pdb ?StatGetInterfaceType@CTCAssassinRush@@SI?AW4ETCInterfaceType@@XZ
+    // (one PDB set; inline in retail: the TCI_ASSASSIN_RUSH 169 key of the inlined GetTC) and Ego_r.pdb + FableWin.pdb
+    // ?SetThingCollisionPtr@CTCAssassinRush@@QAEXPAVCThing@@@Z (retail 0x004CBFB0, landed row). Declarations only: no layout change.
+public:
+    static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_ASSASSIN_RUSH; }
+    void SetThingCollisionPtr(CThing* thing);
+private:
+#endif
     CIntelligentPointer<CThing> PTarget;
     CDefPointer<const CSpecialAbilitiesAssassinRushDef> PDef;
     CIntelligentPointer<CThing> AssassinTrail, AssassinDisplacementTrail;
@@ -37,5 +46,5 @@ class CTCAssassinRush : public CTCBase {
     void RushForwards();
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CTCAssassinRush)==0xa8);
+FABLE_STATIC_ASSERT_AT(40, sizeof(CTCAssassinRush)==0xa8);
 #endif

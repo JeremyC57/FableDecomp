@@ -1,96 +1,64 @@
-// CThing::CreateFromDef(const CThingDef* def) -- reserves room for the def's component list, adds each named component (its creation flag forced on while a saved game is being loaded), then takes the kill-lock bit from the def
-// Leaf: CreateFromDef
-// Naming wave 18: the global stand-in g_pThingManager (0x013B8A1C) is the private static CThing::PCurrentThingManager, read through the inline
-//   static accessor GetPCurrentThingManager() as retail code outside CThing does (name-only: the bytes are unchanged).
+// CThing::CreateFromDef(const CThingBaseDef& def) -- reserves room for the def's component list, adds each listed component by its
+// string-table name (its override flag forced on for a physical thing while the world serialises the hero state), then takes the
+// kill-lock bit from the def
+// Leaf: ?CreateFromDef@CThing@@MAEXABVCThingBaseDef@@@Z
+// Identity: CThing vtable 0x01239ABC slot 15 (protected virtual); Ego_r.pdb (0x004CD160) + FableWin.pdb (0x01CF3810)
+//   ?CreateFromDef@CThing@@MAEXABVCThingBaseDef@@@Z (T3 nf374 port, agent BEH18: the old self ?CreateFromDef@CThing@@QAEXPBUCThingDef@@@Z
+//   and the stand-in CComponentMap / CThingDef / STCDefEntry / m_loadingSavedGame local models are gone).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004CA930, 204 bytes (+4 int3). `ret 4`.
-// Callees: CVectorMap (vector) reserve 0x004CC9B0 on Components (+0x44), CDefStringTable::GetString(long) 0x009D49B0 on
-//          GDefStringTable (0x013CA828, CCharString by hidden pointer), CThing::AddTC(const CCharString&, bool,
-//          CTCParamsBase*) 0x004C9D60, ~CCharString 0x0099EAE0.
-// Shape: the force flag is a frame byte (0, then 1 when ThingTypeFlags bit 1 is set and the world's +0x102 byte is on);
-//        the reserve count is the signed pair distance (`sar 3`) plus the def's signed component count; the loop keeps
-//        the index in ebx and the 9-byte record offset in edi, re-reading the record pointer and the count after the
-//        calls; the per-component flag byte is copied to the frame then overwritten with 1 under the force flag and
-//        pushed as a dword; the def bit 2 of +0x41 lands in KillLocked (+0x91 bit 6) through the `shl 4 / and 40h` merge.
-// Layout: def classes pack to 1 (CDefClassBase is 0x25): the component records at +0x39, their count at +0x3D, the
-//         flag bits at +0x41; CThingManager::World +0x24 (PDB +0x30).
-class CCharString {
-public:
-    void* PStringData;
-    ~CCharString();                                  // 0x0099EAE0
-};
-class CDefStringTable {
-public:
-    CCharString GetString(long) const;   // 0x009D49B0
-};
-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)             // 0x013CA828
-class CTCBase; class CTCParamsBase;
-struct SComponentPair { long first; CTCBase* second; };
-struct CComponentMap {                               // CVectorMap<ETCInterfaceType, CTCBase*>: STLport vector first
-    SComponentPair* m_first;
-    SComponentPair* m_last;
-    SComponentPair* m_end;
-    void reserve(unsigned long count);               // 0x004CC9B0
-    long size() const { return m_last - m_first; }
-};
-class CWorld { public:
-    unsigned char _pad00[0x102];
-    bool          m_loadingSavedGame;                // +0x102 (descriptive)
-};
-class CThingManager { public:
-    unsigned char _pad00[0x24];
-    CWorld*       World;                             // +0x24
-};
-#pragma pack(push, 1)
-struct STCDefEntry {                                 // 9 bytes
-    long          NameId;                            // +0x00
-    long          _unused;                           // +0x04
-    bool          Flag;                              // +0x08
-};
-struct CThingDef {
-    unsigned char _pad00[0x39];
-    STCDefEntry*  TCs;                               // +0x39
-    signed char   NoTCs;                             // +0x3d
-    unsigned char _pad3e[0x41 - 0x3e];
-    unsigned char DefBit0 : 1;                       // +0x41
-    unsigned char DefBit1 : 1;
-    unsigned char KillLocked : 1;
-};
-#pragma pack(pop)
-class CThing {
-private:
-    static CThingManager* PCurrentThingManager;      // 0x013B8A1C ?PCurrentThingManager@CThing@@0PAVCThingManager@@A (private static)
-public:
-    static CThingManager* __fastcall GetPCurrentThingManager() { return PCurrentThingManager; }   // Ego_r / FableWin ?GetPCurrentThingManager@CThing@@SIPAVCThingManager@@XZ (inline)
-private: public:
-    unsigned char _pad00[0x44];
-    CComponentMap Components;                        // +0x44
-    unsigned char _pad50[0x6c - 0x50];
-    unsigned long ThingTypeFlags;                    // +0x6c
-    unsigned char _pad70[0x91 - 0x70];
-    unsigned char Dead : 1;                          // +0x91
-    unsigned char CreatedByOwnerThingCreation : 1;
-    unsigned char IncludeInThingScans : 1;
-    unsigned char Activated : 1;
-    unsigned char GloballyLoaded : 1;
-    unsigned char InLimbo : 1;
-    unsigned char KillLocked : 1;                    // bit 6
-    unsigned char CreatedBySerialisation : 1;
-    void CreateFromDef(const CThingDef* def);
-public:
-    CTCBase* AddTC(const CCharString&, bool, const CTCParamsBase*);   // 0x004C9D60
-};
-void CThing::CreateFromDef(const CThingDef* def)
+// Callees: std::vector<std::pair<ETCInterfaceType,CTCBase*> >::reserve 0x004CC9B0 on Components (+0x44; CVectorMap derives CArray /
+//          std::vector), CDefStringTable::GetString(long) 0x009D49B0 on GDefStringTable (CDefString's inline conversion),
+//          CThing::AddTC(const CCharString&, bool, const CTCParamsBase*) 0x004C9D60, ~CCharString 0x0099EAE0.
+// Shape: the force flag is a frame byte (0, then 1 when type flag bit 1 is set and CWorld::SerialisingHeroState +0x102 is on); the
+//        reserve count is the signed pair distance (`sar 3`) plus the def's signed component count; the loop keeps the index in ebx
+//        and the 9-byte entry offset in edi, re-reading the entry pointer and the count after the calls; the override byte goes to
+//        the dead argument slot, then 1 under the force flag, pushed as a dword; StartKillLocked (+0x41 bit 2) lands in KillLocked
+//        (+0x91 bit 6) through the `shl 4 / and 40h` merge.
+// Headers: engine/CThing.h (FABLE_RETAIL_CTHING_LOADSINGLE: slot 15 protected), engine/CThingBaseDef.h _COMPONENTS with
+//          engine/CThingComponentSet.h _ENTRIES (DEF12) and the requested _GETCOMPONENT + engine/CSmallVector.h _CONST_ACCESS accessors
+//          (FableWin.pdb ?GetNoComponents / ?GetComponent / CSmallVector ?size / ??A, one PDB set), engine/CThingManager.h GetWorld,
+//          engine/CWorld.h IsSerialisingHeroState (FableWin.pdb ?IsSerialisingHeroState@CWorld@@QBE_NXZ).
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_LOADSINGLE
+#define FABLE_RETAIL_CTHING_MANAGERACCESS
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CTHINGBASEDEF_COMPONENTS
+#define FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES
+#define FABLE_RETAIL_CTHINGCOMPONENTSET_GETCOMPONENT
+#define FABLE_RETAIL_CSMALLVECTOR_CONST_ACCESS
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTHINGMANAGER
+#define FABLE_RETAIL_CTHINGMANAGER_GETWORLD
+#define FABLE_RETAIL_CWORLD
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefString.h"
+#include "engine/CClassFactory.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CTCBase.h"
+#include "engine/CThing.h"
+#include "engine/CThingManager.h"
+#include "engine/CWorld.h"
+
+void CThing::CreateFromDef(const CThingBaseDef& def)
 {
-    bool force = false;
-    if ((ThingTypeFlags & 2) && CThing::GetPCurrentThingManager()->World->m_loadingSavedGame)
-        force = true;
-    Components.reserve(Components.size() + def->NoTCs);
-    for (long i = 0; i < def->NoTCs; ++i) {
-        CCharString name = GDefStringTable.GetString(def->TCs[i].NameId);
-        bool flag = def->TCs[i].Flag;
-        if (force)
-            flag = true;
-        AddTC(name, flag, 0);
+    bool force_override = false;
+    if ((GetTypeFlags() & 2) && GetPCurrentThingManager()->GetWorld().IsSerialisingHeroState())
+        force_override = true;
+    Components.reserve(Components.size() + def.Components.GetNoComponents());
+    for (long i = 0; i < def.Components.GetNoComponents(); ++i) {
+        CCharString name = def.Components.GetComponent(i).Name.GetString();
+        bool override_tc = def.Components.GetComponent(i).Override;
+        if (force_override)
+            override_tc = true;
+        AddTC(name, override_tc, 0);
     }
-    KillLocked = def->KillLocked;
+    KillLocked = def.StartKillLocked;
 }

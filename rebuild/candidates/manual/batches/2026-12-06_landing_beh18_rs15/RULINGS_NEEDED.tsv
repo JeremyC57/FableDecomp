@@ -1,0 +1,2 @@
+question	rows
+rs15 needs two add-only def-lane opt-ins (engine/CSmallVector.h _CONST_ACCESS, engine/CThingComponentSet.h _GETCOMPONENT; HEADER_REQUESTS 1-2): grant them with rs15 (diffs wholly inside new #ifdefs + one pinned assert; staged in runs/rs15/HEADERS), or route them through DEF14 first and land rs15 after?	004ca930 (rs15); rsC after it

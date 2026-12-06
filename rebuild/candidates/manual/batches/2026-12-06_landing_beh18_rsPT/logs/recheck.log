@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00832840   RELOCATION_MATCH PASS   OnCollision
+
+WINS: 1
+  00832840 RELOCATION_MATCH CThingAICreature::?OnCollision@CThingAICreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z

@@ -1,0 +1,4 @@
+address	wrong	right	sources
+004ca930	?CreateFromDef@CThing@@QAEXPBUCThingDef@@@Z	?CreateFromDef@CThing@@MAEXABVCThingBaseDef@@@Z	Ego_r 0x004CD160 + FableWin 0x01CF3810 (+ RTTI CThing vftable 0x01239ABC slot 15); run rs15 (self; no binder)
+004cc9b0	?reserve@CComponentMap@@QAEXK@Z	?reserve@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEXI@Z	landed self of 0x004CC9B0 = FableWin 0x01CFAA80 (one PDB set); binder 0x004CA930 (run rs15 TABLE_CHANGES)
+00835aa0	?CreateFromDef@CThingDeadCreature@@QAEXABVCThingBaseDef@@@Z	?CreateFromDef@CThingDeadCreature@@MAEXABVCThingBaseDef@@@Z	Ego_r 0x008299B0 + FableWin 0x027F4190 (+ RTTI CThingDeadCreature vftable 0x01272B04 slot 15). NOT done here (no binder; a self-only port of a local-model row): follow-up

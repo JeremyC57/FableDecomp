@@ -17,8 +17,11 @@
 //   ?OnCollision@CThingAICreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z (Ego_r 0x00539E10 / FableWin 0x01D74860). The local
 //   CThingCreatureBase / CThingAICreature models are replaced by engine/CThingAICreature.h (new add-only FABLE_RETAIL_CTHINGAICREATURE_ONCOLLISION)
 //   and engine/CThingCreatureBase.h (FABLE_RETAIL_CTHINGCREATUREBASE_ONCOLLISION: the callee binds the 0x00667310 self of this unit);
-//   COLLIDE_TYPE_THING_SOLID = 1 is engine/ECollideType.h. CTCPerceiveThing stays a local declaration as at HEAD: engine/CTCPerceiveThing.h
-//   defines SetAsDirectlyAwareOfPerceivedThing inline where retail calls it out of line (0x007449B0).
+//   COLLIDE_TYPE_THING_SOLID = 1 is engine/ECollideType.h.
+// Agent BEH18 (2026-12-06, PRIORITY beh18): the local CTCPerceiveThing declaration is gone. engine/CTCPerceiveThing.h's existing
+//   FABLE_RETAIL_CTCPERCEIVETHING class (CTCBase at +0; GetPerceivedThing 0x007446A0 declared) with the existing NF68 opt-in
+//   FABLE_RETAIL_CTCPERCEIVETHING_SETASDIRECTLYAWARE (Ego_r.pdb + FableWin.pdb ?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ,
+//   out of line at 0x007449B0, declaration only) declares both callees; no header edit.
 #define FABLE_RETAIL_STLP_SET_EMPTY
 #define FABLE_RETAIL_STLP_MAP_EMPTY
 #define FABLE_RETAIL_CCHARSTRING
@@ -36,6 +39,8 @@
 #define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CTHINGAICREATURE_ONCOLLISION
 #define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CTCPERCEIVETHING
+#define FABLE_RETAIL_CTCPERCEIVETHING_SETASDIRECTLYAWARE
 #include "fable_string.h"
 #include "engine/ECollideType.h"
 #include "engine/C3DVector.h"
@@ -43,11 +48,7 @@
 #include "engine/CThingCreatureBase.h"
 #include "engine/CThingAICreature.h"
 #include "engine/CWorld.h"
-
-class CTCPerceiveThing { public:
-    const CThing* GetPerceivedThing() const;                // 0x007446A0 Ego_r/FableWin ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ (agentNF16)
-    void SetAsDirectlyAwareOfPerceivedThing();  // 0x007449B0
-};
+#include "engine/CTCPerceiveThing.h"
 
 void CThingAICreature::OnCollision(ECollideType collide_type, const C3DVector& pos, const C3DVector& normal, CThing* thing)
 {
