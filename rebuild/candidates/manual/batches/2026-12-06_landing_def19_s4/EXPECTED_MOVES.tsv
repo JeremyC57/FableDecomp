@@ -1,0 +1,3 @@
+address	from	to	why
+005309b0	standin	agree_pdb	self respelt onto the PDB spelling; its derived vftable slot line now applies (DERIVED_APPLICABLE.tsv)
+00533ba0	agree_unverified	agree_pdb	self respelt onto the PDB spelling; its derived vftable slot line now applies (DERIVED_APPLICABLE.tsv)

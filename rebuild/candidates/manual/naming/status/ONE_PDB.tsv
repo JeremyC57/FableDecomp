@@ -623,7 +623,10 @@ address	set	witnessed_by_other_row	symbol
 004cd200	fablewin	y	?DrawIsShowingFacingDirection@CThing@@UBE_NXZ
 004cd210	fablewin	y	?DrawIsDisplayingInformation@CThing@@UBE_NXZ
 004cd220	fablewin	y	?DrawGetThingDisplayInformation@CThing@@UBE_NPAVCThingDrawInformation@@@Z
-004cd230	fablewin	n	?DrawGetPhysicsDebugInfo@CThing@@UBE_NAAVCThingPhysicalDebugInfo@@@Z
+004cd230	fablewin	y	?DrawGetPhysicsDebugInfo@CThing@@UBE_NAAVCThingPhysicalDebugInfo@@@Z
+004cd240	fablewin	y	?SetThingStandingOn@CThing@@UAEXPAV1@@Z
+004cd250	fablewin	y	?GetThingStandingOn@CThing@@UBEPBV1@XZ
+004cd260	fablewin	y	?GetThingStandingOn@CThing@@UAEPAV1@XZ
 004cd270	fablewin	y	?GetFloorMaterial@CThing@@UBEJXZ
 004cd280	fablewin	y	?OnNonKillingLevelUnload@CThing@@UAEXXZ
 004cd290	fablewin	y	?SetPositionUsingBrain@CThing@@UAEXXZ

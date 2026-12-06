@@ -1,0 +1,26 @@
+address	name	evidence
+0041c640	NUISystem::CChangingStateComponent::OnActivate	Landed self (PDB), landing_def19_s1
+0041c650	NUISystem::CChangingStateComponent::OnDeactivate	Landed self (PDB), landing_def19_s1
+0041c580	NUISystem::CObserver::SetPreventObserving	Landed self (PDB), landing_def19_s1
+0053fc00	NUISystem::CScrollingViewport::GetScrollingSpeed	Landed self (PDB), landing_def19_s1
+0052ebb0	NUISystem::CComponent::ChangeZoom	Landed self (PDB), landing_def19_s1
+0052ec60	NUISystem::CComponent::ChangeColour	Landed self (PDB), landing_def19_s1
+005309e0	NUISystem::CComponent::HasChild	Landed self (PDB), landing_def19_s1
+0052e6b0	NUISystem::CComponent::ResetState	Landed self (PDB), landing_def19_s1
+0041c5e0	NUISystem::CChangingStateComponent::ChangedStateLastUpdate	Landed self (PDB), landing_def19_s2
+0052c8b0	NUISystem::CChangingStateComponent::IsZoomIndependent	Landed self (PDB), landing_def19_s2
+0052ec20	NUISystem::CComponent::ChangeZoomDelta	Landed self (PDB), landing_def19_s2
+0052f3e0	NUISystem::CComponent::GetRenderLayer	Landed self (PDB), landing_def19_s2
+005304c0	NUISystem::CComponent::FindComponent	Landed self (PDB), landing_def19_s2
+00530530	NUISystem::CComponent::HasStateInChildren	Landed self (PDB), landing_def19_s2
+00530460	NUISystem::CComponent::FindFirstChildOfType	Landed self (PDB), landing_def19_s3
+00530610	NUISystem::CComponent::FindFirstChildOfTypeNonRecursive	Landed self (PDB), landing_def19_s3
+00530780	NUISystem::CComponent::FindChild	Landed self (PDB), landing_def19_s3
+00530830	NUISystem::CComponent::FindChildForward	Landed self (PDB), landing_def19_s3
+005308f0	NUISystem::CComponent::FindChildNonRecursive	Landed self (PDB), landing_def19_s3
+005309b0	NUISystem::CComponent::ExecuteActions	Landed self (PDB), landing_def19_s4
+00533ba0	NUISystem::CComponent::AddChildFront	Landed self (PDB), landing_def19_s4
+00530690	NUISystem::CComponent::CanScroll	Landed self (PDB), landing_def19_s5
+00531e50	NUISystem::CComponent::AddActionIAmParamOf	Landed self (PDB), landing_def19_s6
+0052c780	NUISystem::CChangingStateComponent::InternalChanged	Landed self (PDB), landing_def19_b1
+00554110	NUISystem::CMorphingSprite::InternalChanged	Landed self (PDB), landing_def19_b1

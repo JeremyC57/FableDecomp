@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00531e50   RELOCATION_MATCH PASS   AddActionIAmParamOf
+
+WINS: 1
+  00531e50 RELOCATION_MATCH NUISystem::CComponent::?AddActionIAmParamOf@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z

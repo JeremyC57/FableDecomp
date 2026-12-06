@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?insert@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV3@ABV3@@Z	00535b10	00533ba0	the landed row 0x00535B10 (stdvector_insert_00535b10.cpp) has this exact // Leaf: (no self_symbols line); 0x00533BA0 now calls it out of line (FABLE_RETAIL_STLP_VECTOR_INSERT_OUTOFLINE), retail call at 0x00533BB2; relsym needs the binding (not in a PDB name set)

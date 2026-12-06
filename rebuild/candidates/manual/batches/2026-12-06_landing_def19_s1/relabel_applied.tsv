@@ -1,0 +1,3 @@
+0041c580	NUISystem::CObserver	SetPreventObserving
+0053fc00	NUISystem::CScrollingViewport	GetScrollingSpeed
+005309e0	NUISystem::CComponent	HasChild

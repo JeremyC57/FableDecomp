@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?IsIndependentByDefault40@CChangingStateComponent@@QAE_NXZ	0052f1b0	0052c8b0	made-up binder spelling of CComponent::IsZoomIndependent 0x0052F1B0 (self ?IsZoomIndependent@CComponent@NUISystem@@UBE_NXZ is its landed Leaf, Ego_r + FableWin); its one emitter 0x0052C8B0 now calls the PDB spelling (census: the other sources naming it, 0x0052C730 / 0x0052CAB0 / 0x0052C780 / 0x0041C5E0, emit no reference to it; clang nm)

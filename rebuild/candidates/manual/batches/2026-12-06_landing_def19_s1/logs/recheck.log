@@ -1,0 +1,19 @@
+addr       parity           behav  name
+0041c580   MATCH            PASS   SetPreventObserving
+0041c640   MATCH            PASS   OnActivate
+0041c650   MATCH            PASS   OnDeactivate
+0052e6b0   MATCH            PASS   ResetState
+0052ebb0   RELOCATION_MATCH PASS   ChangeZoom
+0052ec60   RELOCATION_MATCH PASS   ChangeColour
+005309e0   MATCH            PASS   HasChild
+0053fc00   MATCH            PASS   GetScrollingSpeed
+
+WINS: 8
+  0041c580 MATCH NUISystem::CObserver::?SetPreventObserving@CObserver@NUISystem@@UAEX_N@Z
+  0041c640 MATCH NUISystem::CChangingStateComponent::?OnActivate@CChangingStateComponent@NUISystem@@MAEXXZ
+  0041c650 MATCH NUISystem::CChangingStateComponent::?OnDeactivate@CChangingStateComponent@NUISystem@@MAEXXZ
+  0052e6b0 MATCH CComponent::?ResetState@CComponent@NUISystem@@UAEXXZ
+  0052ebb0 RELOCATION_MATCH NUISystem::CComponent::?ChangeZoom@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  0052ec60 RELOCATION_MATCH NUISystem::CComponent::?ChangeColour@CComponent@NUISystem@@UAEXABVCRGBColour@@M_N@Z
+  005309e0 MATCH NUISystem::CComponent::?HasChild@CComponent@NUISystem@@UBE_NPAV12@@Z
+  0053fc00 MATCH NUISystem::CScrollingViewport::?GetScrollingSpeed@CScrollingViewport@NUISystem@@UAEMXZ

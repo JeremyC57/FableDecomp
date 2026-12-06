@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005309b0   RELOCATION_MATCH PASS   ExecuteActions
+00533ba0   RELOCATION_MATCH PASS   AddChildFront
+
+WINS: 2
+  005309b0 RELOCATION_MATCH NUISystem::CComponent::?ExecuteActions@CComponent@NUISystem@@UAEXPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@@Z
+  00533ba0 RELOCATION_MATCH NUISystem::CComponent::?AddChildFront@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z

@@ -247,7 +247,13 @@ protected:
     unsigned char Deletion[8]; // NUISystem::CDeletion +d4
 #endif
     NUISystem::CComponent * PParentViewport; // +dc
+#ifdef FABLE_RETAIL_NUISYSTEM_CCOMPONENT_ACTIONSIAMPARAMOF
+    // Retail opt-in (agent DEF19, PRIORITY def20, row 0x00531E50 AddActionIAmParamOf): Ego_r.pdb member type, the STLport list of
+    // counted actions (4 bytes: the node pointer); AddActionIAmParamOf push_backs onto it. Same size as the opaque array below.
+    std::list<CCountedPointer<NUISystem::CAction> > ActionsIAmParamOf; // +e0
+#else
     unsigned char ActionsIAmParamOf[4]; // std::list<CCountedPointer<NUISystem::CAction>,std::allocator<CCountedPointer<NUISystem::CAction> > > +e0
+#endif
     std::vector<unsigned long,std::allocator<unsigned long> > ShapeChildren; // +e4
     C2DVector RenderPositionSave; // +f0
     C2DVector RelativeRenderPosition; // +f8

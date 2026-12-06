@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0052c780   MATCH            PASS   InternalChanged
+00554110   RELOCATION_MATCH PASS   InternalChanged
+
+WINS: 2
+  0052c780 MATCH NUISystem::CChangingStateComponent::?InternalChanged@CChangingStateComponent@NUISystem@@UAE_NXZ
+  00554110 RELOCATION_MATCH NUISystem::CMorphingSprite::?InternalChanged@CMorphingSprite@NUISystem@@UAE_NXZ

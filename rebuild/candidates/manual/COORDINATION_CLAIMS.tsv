@@ -1740,3 +1740,4 @@ date	account	item	kind	status	note
 2026-12-06	A	BEH22 runs held_rsVd (~CThingVillage 0x0083B390 + ??_GCThingVillage 0x00529A40, R-LINKORDER-1) and rsW (0x00838BA0 WorldUpdate group, T3 nf315 / nf386)	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF18 runs def19 (0x00678250, 0x004AC800) and vp2 (0x013B8AAC campaign run 2: 6 rows)	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH23 runs rsN (CThingNoise ctor 0x00838530, ??_GCThingNoise 0x00838740, DrawPreparePrimitivesForRendering 0x00838560); stage/u4C9030 held	naming	done	agent finished; coordinator lands
+2026-12-06	A	DEF19 runs s1-s6, b1 (the NUISystem CComponent / CChangingStateComponent slot family, 25 rows); cp and 3 rows held	naming	done	agent finished; coordinator lands

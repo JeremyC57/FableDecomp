@@ -21,11 +21,11 @@ struct CChangingStateComponent : CComponent {
     unsigned long CurrentState, TargetState, RequestedState; float UpdateTime; bool PreviousUpdateChanged; unsigned long PreviousState;
     bool m_independent;
     bool IsIndependentByDefault() { return m_independent; }
-    bool IsIndependentByDefault40() { return m_independent; }
+    bool BaseIsZoomIndependent() { return m_independent; }
     CChangingStateComponent() : StatesBeingDone(9), StatesDone(9), StatesToDo(0), ParentUpdateTime(9.0f), CurrentState(9), TargetState(9), RequestedState(9), UpdateTime(9.0f), PreviousUpdateChanged(false), PreviousState(9), m_independent(false) { }
-    bool IsStateFlag40Independent()
+    bool IsZoomIndependent()
     {
-        bool independent = IsIndependentByDefault40();
+        bool independent = BaseIsZoomIndependent();
         const SStateInfo* info = GetStateInfo(TargetState);
         if (info != 0) {
             if (independent || (info->Flags & 0x40)) return true;
@@ -38,16 +38,16 @@ int main()
 {
     CChangingStateComponent c;
     c.TargetState = 1; c.m_independent = false;
-    if (c.IsStateFlag40Independent() != false) { std::printf("0052c8b0_TEST FAIL\n"); return 1; }
+    if (c.IsZoomIndependent() != false) { std::printf("0052c8b0_TEST FAIL\n"); return 1; }
     c.m_independent = true;
-    if (c.IsStateFlag40Independent() != true) { std::printf("0052c8b0_TEST FAIL\n"); return 1; }
+    if (c.IsZoomIndependent() != true) { std::printf("0052c8b0_TEST FAIL\n"); return 1; }
     c.TargetState = 5; c.m_independent = false; c.m_info.Flags = 0;
-    if (c.IsStateFlag40Independent() != false) { std::printf("0052c8b0_TEST FAIL\n"); return 1; }
+    if (c.IsZoomIndependent() != false) { std::printf("0052c8b0_TEST FAIL\n"); return 1; }
     c.m_info.Flags = 0x40;
-    if (c.IsStateFlag40Independent() != true) { std::printf("0052c8b0_TEST FAIL\n"); return 1; }
+    if (c.IsZoomIndependent() != true) { std::printf("0052c8b0_TEST FAIL\n"); return 1; }
     c.m_info.Flags = (unsigned char)~0x40;
-    if (c.IsStateFlag40Independent() != false) { std::printf("0052c8b0_TEST FAIL\n"); return 1; }
+    if (c.IsZoomIndependent() != false) { std::printf("0052c8b0_TEST FAIL\n"); return 1; }
     c.m_independent = true;
-    if (c.IsStateFlag40Independent() != true) { std::printf("0052c8b0_TEST FAIL\n"); return 1; }
+    if (c.IsZoomIndependent() != true) { std::printf("0052c8b0_TEST FAIL\n"); return 1; }
     std::printf("0052c8b0_TEST PASS\n"); return 0;
 }

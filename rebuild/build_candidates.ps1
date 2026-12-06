@@ -97389,7 +97389,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053fc00'
-        Module = '_gapscan'
+        Module = 'NUISystem::CScrollingViewport'
         Source = '00/53/gapscan_sub0053fc00_0053fc00.cpp'
         TestSource = '00/53/gapscan_sub0053fc00_0053fc00_test.cpp'
         PassPattern = 'PASS_0053fc00'
@@ -193525,7 +193525,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0052c8b0'
-        Module = 'CChangingStateComponent'
+        Module = 'NUISystem::CChangingStateComponent'
         Source = '00/52/CChangingStateComponent_IsStateFlag40Independent_0052c8b0.cpp'
         TestSource = '00/52/CChangingStateComponent_IsStateFlag40Independent_0052c8b0_test.cpp'
         PassPattern = '0052c8b0_TEST PASS'
@@ -193539,7 +193539,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0041c5e0'
-        Module = 'CChangingStateComponent'
+        Module = 'NUISystem::CChangingStateComponent'
         Source = '00/41/CChangingStateComponent_ChangedStateLastUpdate_0041c5e0.cpp'
         TestSource = '00/41/CChangingStateComponent_ChangedStateLastUpdate_0041c5e0_test.cpp'
         PassPattern = '0041c5e0_TEST PASS'
@@ -194888,21 +194888,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0052ec20'
-        Module = 'CComponent'
+        Module = 'NUISystem::CComponent'
         Source = '00/52/CComponent_ChangeZoomDelta_0052ec20.cpp'
         TestSource = '00/52/CComponent_ChangeZoomDelta_0052ec20_test.cpp'
         PassPattern = '0052ec20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0052f3e0'
-        Module = 'CComponent'
+        Module = 'NUISystem::CComponent'
         Source = '00/52/CComponent_GetRenderLayer_0052f3e0.cpp'
         TestSource = '00/52/CComponent_GetRenderLayer_0052f3e0_test.cpp'
         PassPattern = '0052f3e0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00530460'
-        Module = 'CComponent'
+        Module = 'NUISystem::CComponent'
         Source = '00/53/CComponent_FindFirstChildOfType_00530460.cpp'
         TestSource = '00/53/CComponent_FindFirstChildOfType_00530460_test.cpp'
         PassPattern = '00530460_TEST PASS'
@@ -195228,7 +195228,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005309e0'
-        Module = 'CComponent'
+        Module = 'NUISystem::CComponent'
         Source = '00/53/CComponent_HasChild_005309e0.cpp'
         TestSource = '00/53/CComponent_HasChild_005309e0_test.cpp'
         PassPattern = '005309e0_TEST PASS'

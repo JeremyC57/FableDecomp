@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00530460   MATCH            PASS   FindFirstChildOfType
+00530610   MATCH            PASS   FindFirstChildOfTypeNonRecursive
+00530780   RELOCATION_MATCH PASS   FindChild
+00530830   RELOCATION_MATCH PASS   FindChildForward
+005308f0   RELOCATION_MATCH PASS   FindChildNonRecursive
+
+WINS: 5
+  00530460 MATCH NUISystem::CComponent::?FindFirstChildOfType@CComponent@NUISystem@@UAEPAV12@W4EType@2@@Z
+  00530610 MATCH NUISystem::CComponent::?FindFirstChildOfTypeNonRecursive@CComponent@NUISystem@@UAEPAV12@W4EType@2@@Z
+  00530780 RELOCATION_MATCH NUISystem::CComponent::?FindChild@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z
+  00530830 RELOCATION_MATCH NUISystem::CComponent::?FindChildForward@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z
+  005308f0 RELOCATION_MATCH NUISystem::CComponent::?FindChildNonRecursive@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z

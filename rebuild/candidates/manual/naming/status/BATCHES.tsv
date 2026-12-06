@@ -1042,6 +1042,7 @@ T3	signature	CTCObjectAugmentations	2	2	engine/CTCObjectAugmentations.h	00766050
 T3	signature	CTCRegionFollower	2	3	engine/CTCRegionFollower.h	006aeb60 006aee40
 T3	signature	CTCShop	2	3	engine/CTCShop.h	00773aa0 00773c00
 T3	signature	CTCShopKeeper	2	2	engine/CTCShopKeeper.h	00798d90 00798dd0
+T3	signature	CThing	2	4	engine/CThing.h	004c74b0 004c9030
 T3	signature	CThingCompare_BestForTargeting2	2	4	engine/CThingCompare_BestForTargeting2.h	007f9e70 007f9f00
 T3	signature	CThingManager	2	3	engine/CThingManager.h	0051ebd0 00525cd0
 T3	signature	CUserProfileManager	2	2	engine/CUserProfileManager.h	005485b0 00548610
@@ -1243,7 +1244,6 @@ T3	signature	CTCTavernGameCoinBase	1	1	engine/CTCTavernGameCoinBase.h	008efa00
 T3	signature	CTCTextureDecal	1	1		0070a3e0
 T3	signature	CTCWife	1	1	engine/CTCWife.h	006cf900
 T3	signature	CTextureManager	1	1	engine/CTextureManager.h	00a6aaa0
-T3	signature	CThing	1	1	engine/CThing.h	004c74b0
 T3	signature	CThingCreatureBase	1	1	engine/CThingCreatureBase.h	00662620
 T3	signature	CThingFilter_IsNotList	1	2	engine/CThingFilter_IsNotList.h	006a7eb0
 T3	signature	CThingFilter_NoiseCameFromThing	1	1		006a81f0
@@ -1273,10 +1273,10 @@ T3	other	CCountedPointer	40	53	engine/CCountedPointer.h	00403e40 0041bd80 004291
 T3	other	map	17	32		00430345 00453554 004c6e00 004dd470 004df81d 004df8e9 004df956 004dfa89 00519230 0052b8b0 0056a680 0056e4e0 005812df 009f1470 00ad64c0 00cdbf70 00cdbfb0
 T3	other	sort_heap	17	17		00624fc0 0067f040 006ba830 006bf0e0 007a3b60 007fa980 0080b9f0 008182e0 0086c950 009b8ca0 009e7950 00a466f0 00a83600 00bee990 00bef350 00cb6f10 00cbc580
 T3	other	CThingCreatureBase	12	24	engine/CThingCreatureBase.h	00661a60 00661cc0 00661e70 00661ec0 00661ed0 00661ff0 00662170 006621a0 006625c0 006625e0 00662600 00665190
-T3	other	CThing	11	21	engine/CThing.h	0048bc40 004c74f0 004c7770 004c7820 004c7930 004c79a0 004c7a80 004c7aa0 004c7d90 004c7e10 004c9030
 T3	other	CUserProfileManager	11	11	engine/CUserProfileManager.h	00406770 004067b0 00406880 00407360 004075b0 00408360 00548570 00548670 005486b0 005486d0 005486f0
 T3	other	(none)	10	17		00401296 004012bc 0040135c 00401400 004038c0 0041e61b 00698a30 008c9a40 00961ab0 00bfeed8
 T3	other	CTCInventoryTrade	10	11	engine/CTCInventoryTrade.h	0042cd3e 0042cd61 004d3075 0059b6bc 0059b6c2 0059b6c8 0059b6ce 0059b6d4 0059b6da 0059d9ad
+T3	other	CThing	10	17	engine/CThing.h	0048bc40 004c74f0 004c7770 004c7820 004c7930 004c79a0 004c7a80 004c7aa0 004c7d90 004c7e10
 T3	other	CArray	9	12	engine/CArray.h	00410f30 004d18e0 006fd0b0 009b4a20 009e7c70 00a73ae0 00ad5ce0 00ae83d0 00af7210
 T3	other	CParticleEmitter	9	12	engine/CParticleEmitter.h	00aecf90 00aed020 00aed050 00aed1b0 00aed220 00aedca0 00aedcd0 00af0610 00af0650
 T3	other	CShaderRenderManager	9	9	engine/CShaderRenderManager.h	00988110 00988190 00988320 00988350 00988a20 00989bf0 0098a760 0098b230 0098b280

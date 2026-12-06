@@ -1,0 +1,3 @@
+address	from	to	why
+0052e9c0	split_unknown	split_fixable	self respelt; the QAE binder from 0x00537956 remains (RULINGS_NEEDED line 1)
+0055b9f0	agree_unverified	agree_pdb	self respelt onto the PDB spelling; its derived vftable slot line now applies (DERIVED_APPLICABLE.tsv)

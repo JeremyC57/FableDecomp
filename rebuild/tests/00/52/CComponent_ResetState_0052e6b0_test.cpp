@@ -21,7 +21,7 @@ struct CComponent {
     virtual void f40(){} virtual void f41(){} virtual void f42(){} virtual void f43(){}
     virtual void f44(){} virtual void f45(){} virtual void f46(){} virtual void f47(){}
     virtual void f48(){} virtual void f49(){}
-    virtual char* f50(){ return g_block; }
+    virtual char* GetCurrentState(){ return g_block; }
 
     char pad[0x30 - 4];
     int f30;
@@ -33,9 +33,9 @@ struct CComponent {
     int fa8;
 };
 
-void __fastcall CComponent_ResetState(CComponent* component)
+void __fastcall ResetStateModel(CComponent* component)
 {
-    char* p = component->f50();
+    char* p = component->GetCurrentState();
     component->f15(p + 0x8);
     component->f11(p + 0x10);
     component->f13(p + 0x18);
@@ -51,7 +51,7 @@ int main()
     g_block = blk;
     CComponent c;
     c.f30 = 0x1111; c.f98 = 0x2222; c.fa0 = 0x3333; c.fa8 = 0x4444;
-    CComponent_ResetState(&c);
+    ResetStateModel(&c);
     if (c.f30==0 && c.f98==0 && c.fa0==0 && c.fa8==0 &&
         g_calls[0]==0x8 && g_calls[1]==0x10 && g_calls[2]==0x18) {
         std::printf("CComponent_0052e6b0_TEST PASS\n");

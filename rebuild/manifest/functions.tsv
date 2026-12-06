@@ -654,11 +654,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0041c260	GetFrame	CGraphicInfoFrame	__thiscall	bool	5	CGraphicInfo *,CGraphicFrame *,ulong,ulong,ulong	1	yes	accepted									
 0041c4a0	~CEnginePrimitiveHandle	CEnginePrimitiveHandle	__thiscall	void	1	CObject *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CObject_CObject_0041c4a0.cpp
 0041c500	`scalar_deleting_destructor'	CEnginePrimitiveHandle	__thiscall	void *	2	CEnginePrimitiveHandle *,uint	1	yes	accepted									
-0041c580	vfunc_7	NUISystem::CObserver	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0041c580	SetPreventObserving	NUISystem::CObserver	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0041c590	SetPAcceptButton	NUISystem::CComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0041c5a0	ChangeState	NUISystem::CChangingStateComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0041c5c0	HasState	NUISystem::CChangingStateComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0041c5e0	ChangedStateLastUpdate	CChangingStateComponent	__thiscall	bool	1	CChangingStateComponent *	1	yes	accepted									
+0041c5e0	ChangedStateLastUpdate	NUISystem::CChangingStateComponent	__thiscall	bool	1	CChangingStateComponent *	1	yes	accepted									
 0041c610	GetCurrentStateIndex	NUISystem::CChangingStateComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0041c620	GetTargetStateIndex	NUISystem::CChangingStateComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0041c630	GetUpdateTime	NUISystem::CChangingStateComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -9098,10 +9098,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0052c630	resize	std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo, std::allocator<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>>	__thiscall	void	3	vector<CTCInventoryMap::CUIMiniMapMarker,std::allocator<CTCInventoryMap::CUIMiniMapMarker>_> *,uint,CUIMiniMapMarker	1	yes	accepted									
 0052c6a0	resize	std::vector<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo, std::allocator<NThingManager::CEntityRuntimePersistence::CEntityScriptInfo>>	__thiscall	void	1	CThingDeadCreature *	1	yes	accepted									
 0052c730	Initialise	NUISystem::CChangingStateComponent	__thiscall	void	1	CChangingStateComponent *	1	yes	accepted									
-0052c780	vfunc_138	NUISystem::CChangingStateComponent	__thiscall	bool	1	CChangingStateComponent *	1	yes	accepted									
+0052c780	InternalChanged	NUISystem::CChangingStateComponent	__thiscall	bool	1	CChangingStateComponent *	1	yes	accepted									
 0052c7e0	Update	NUISystem::CChangingStateComponent	__thiscall	void	2	CChangingStateComponent *,float	1	yes	accepted									
 0052c870	IsPositionIndependent	NUISystem::CChangingStateComponent	__thiscall	bool	1	CChangingStateComponent *	1	yes	accepted									
-0052c8b0	IsStateFlag40Independent	CChangingStateComponent	__thiscall	bool	1	CChangingStateComponent *	1	yes	accepted									
+0052c8b0	IsZoomIndependent	NUISystem::CChangingStateComponent	__thiscall	bool	1	CChangingStateComponent *	1	yes	accepted									
 0052c8f0	ChangedState	NUISystem::CChangingStateComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0052c920	ProcessChangeState	CChangingStateComponent	__thiscall	void	1	CChangingStateComponent *	1	yes	accepted									
 0052cab0	AddChildDynamically	NUISystem::CChangingStateComponent	__thiscall	void	2	CChangingStateComponent *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
@@ -9187,7 +9187,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0052ea30	ChangePositionDelta	NUISystem::CComponent	__thiscall	void	4	CComponent *,C2DVector *,float,bool	1	yes	accepted									
 0052eaf0	ChangePositionDelta	CComponent	__thiscall	void	4	CComponent *,C2DVector *,float,bool	1	yes	accepted									
 0052ebb0	ChangeZoom	NUISystem::CComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0052ec20	ChangeZoomDelta	CComponent	__thiscall	void	4	CComponent *,C2DVector *,float,bool	1	yes	accepted									
+0052ec20	ChangeZoomDelta	NUISystem::CComponent	__thiscall	void	4	CComponent *,C2DVector *,float,bool	1	yes	accepted									
 0052ec60	ChangeColour	NUISystem::CComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0052ecc0	GetTargetRelativeRenderZoom	NUISystem::CComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0052ee00	GetTargetRenderPosition	CComponent	__thiscall	C2DVector	1	CComponent *	1	yes	accepted									
@@ -9221,7 +9221,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0052f190	IsIndependent	NUISystem::CComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0052f1a0	IsPositionIndependent	NUISystem::CComponent	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted									
 0052f1b0	IsZoomIndependent	NUISystem::CComponent	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted									
-0052f3e0	GetRenderLayer	CComponent	__thiscall	long	1	CComponent *	1	yes	accepted									
+0052f3e0	GetRenderLayer	NUISystem::CComponent	__thiscall	long	1	CComponent *	1	yes	accepted									
 0052f430	RemoveFromHoveredList	NUISystem::CComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0052f440	CUIState	CUIState	__thiscall	undefined	2	CUIState *,CUIStateDef *	0	yes	accepted									
 0052f500	GetColour	NUISystem::CComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -9232,7 +9232,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0052ffd0	UpdatePosition	NUISystem::CComponent	__thiscall	void	2	CComponent *,float	1	yes	accepted									
 00530260	Draw	NUISystem::CComponent	__thiscall	void	6	CComponent *,CIEngine *,CEnginePrimitiveHandle *,long,long *,CComponent *	1	yes	accepted									
 005303f0	RemoveObserverRecursive	NUISystem::CComponent	__thiscall	void	1	CComponent *	1	yes	accepted									
-00530460	FindFirstChildOfType	CComponent	__thiscall	CComponent *	2	CComponent *,EType	1	yes	accepted									
+00530460	FindFirstChildOfType	NUISystem::CComponent	__thiscall	CComponent *	2	CComponent *,EType	1	yes	accepted									
 005304c0	FindComponent	NUISystem::CComponent	__thiscall	CComponent *	2	CComponent *,CComponent *	1	yes	accepted									
 00530530	HasStateInChildren	NUISystem::CComponent	__thiscall	bool	2	CComponent *,ulong	1	yes	accepted									
 005305a0	ChangeColourDelta	NUISystem::CComponent	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -9243,8 +9243,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00530780	FindChild	NUISystem::CComponent	__thiscall	CComponent *	2	CComponent *,CCharString	1	yes	accepted									
 00530830	FindChildForward	NUISystem::CComponent	__thiscall	CComponent *	2	CComponent *,CCharString	1	yes	accepted									
 005308f0	FindChildNonRecursive	NUISystem::CComponent	__thiscall	CComponent *	2	CComponent *,CCharString	1	yes	accepted									
-005309b0	vfunc_131	NUISystem::CComponent	__thiscall	void	2	CComponent *,list<CCountedPointer<NUISystem::CAction>,std::allocator<CCountedPointer<NUISystem::CAction>_>_> *	1	yes	accepted									
-005309e0	HasChild	CComponent	__thiscall	bool	2	CComponent *,CComponent *	1	yes	accepted									
+005309b0	ExecuteActions	NUISystem::CComponent	__thiscall	void	2	CComponent *,list<CCountedPointer<NUISystem::CAction>,std::allocator<CCountedPointer<NUISystem::CAction>_>_> *	1	yes	accepted									
+005309e0	HasChild	NUISystem::CComponent	__thiscall	bool	2	CComponent *,CComponent *	1	yes	accepted									
 00530a40	MakeUnavailable	NUISystem::CComponent	unknown	undefined	0		0	yes	accepted									
 00530b00	MakeUnavailableDynamically	NUISystem::CComponent	unknown	undefined	0		0	yes	accepted									
 00530ce0	MakeAvailable	NUISystem::CComponent	unknown	undefined	0		0	yes	accepted									
@@ -9472,7 +9472,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0053f1c0	Update	NUISystem::CScrollingViewport	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053f810	Initialise	NUISystem::CScrollingViewport	unknown	undefined	0		0	yes	accepted									
 0053fbe0	GetDynamicSize	NUISystem::CViewport	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053fc00	vfunc_144	NUISystem::CScrollingViewport	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053fc00	GetScrollingSpeed	NUISystem::CScrollingViewport	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053fc10	`vector deleting destructor'`adjustor{4}'	NUISystem::CScrollingViewport	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053fc20	`vector deleting destructor'`adjustor{24}'	NUISystem::CScrollingViewport	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053fc30	`scalar deleting destructor'	NUISystem::CScrollingViewport	__thiscall	void *	2	CScrollingViewport *,uint	1	yes	accepted									

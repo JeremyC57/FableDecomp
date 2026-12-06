@@ -1,0 +1,4 @@
+0041c5e0	NUISystem::CChangingStateComponent	ChangedStateLastUpdate
+0052c8b0	NUISystem::CChangingStateComponent	IsZoomIndependent
+0052ec20	NUISystem::CComponent	ChangeZoomDelta
+0052f3e0	NUISystem::CComponent	GetRenderLayer

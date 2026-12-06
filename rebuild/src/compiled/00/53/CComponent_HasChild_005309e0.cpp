@@ -1,4 +1,5 @@
 // NUISystem::CComponent::HasChild(CComponent*) -- true for the component itself or when any child (searched newest first) has it in its subtree
+// Leaf: ?HasChild@CComponent@NUISystem@@UBE_NPAV12@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005309E0, length 81 bytes (+ int3 padding).
 // Callees: vtable slot 10 (+0x28) = HasChild on each child component (the recursion through the
 // child's own override). Slot 10 of every NUISystem component vtable (0x0122F5FC .. 0x0124C254 in
@@ -8,48 +9,14 @@
 // the `_Retail` model. The scan runs from the last child down to index -1; the element is reached
 // through the retail-vector iterator object (`*(begin() + i)`), which is why `first` is reloaded
 // from the member on every pass instead of being kept in a register across the virtual call.
-template<class T> struct CRetailVector {                        // retail std::vector: {first, last, end} with an iterator OBJECT
-    T* first; T* last; T* end_of_storage;
-    struct iterator {
-        T* p;
-        explicit iterator(T* q) : p(q) { }
-        iterator operator+(long n) const { return iterator(p + n); }
-        T& operator*() const { return *p; }
-    };
-    iterator begin() { return iterator(first); }
-    unsigned long size() const { return (unsigned long)(last - first); }
-    T& operator[](long n) { return *(begin() + n); }
-};
-
-struct CComponent;
-
-struct CCountedComponentPointer {                               // CCountedPointer<NUISystem::CComponent>
-    CComponent* m_pObject;                                      // +0
-    void*       m_pCount;                                       // +4
-};
-
-struct CComponent {                                             // retail NUISystem component view
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual bool HasChild(CComponent* child);                   // slot 10 (+0x28)
-    unsigned char _body[0xb0 - 0x04];                           // +0x04..+0xaf (CObserver base, name, states, transforms)
-    CRetailVector<CCountedComponentPointer> Children;           // +0xb0
-};
-
-bool CComponent::HasChild(CComponent* child)
+// PRIORITY def20 (DEF19): was a row-local global-namespace model; now the shared engine/NUISystem_CComponent.h (virtual, const, slot 10; Ego_r + FableWin).
+#include "engine/NUISystem_CComponent.h"
+bool NUISystem::CComponent::HasChild(NUISystem::CComponent* child) const
 {
     if (this == child)
         return true;
     for (long i = Children.size() - 1; i != -1; --i) {
-        bool found = Children[i].m_pObject->HasChild(child);
+        bool found = Children[i]->HasChild(child);
         if (found)
             return found;                                       // the child's own answer is returned as is (al from the call)
     }

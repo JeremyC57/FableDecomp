@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?InternalChanged@CSprite@NUISystem@@UAEXXZ	0052c780	00554110	row-local binder spelling (CSprite does not declare InternalChanged; void return) of CChangingStateComponent::InternalChanged 0x0052C780; its one emitter 0x00554110 now emits ?InternalChanged@CChangingStateComponent@NUISystem@@UAE_NXZ (census: clang nm over every landed source naming InternalChanged with CSprite / CChangingStateComponent)

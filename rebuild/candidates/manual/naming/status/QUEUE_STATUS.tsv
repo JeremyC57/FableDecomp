@@ -10577,7 +10577,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13415	land1123nf310	009f9de0	?Unlock@CTexture@@QAEXK@Z	closed	
 13416	land1123nf310	00766050	?HasCombinationOfAugmentations@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	partial	HasCombinationOfAugmentations
 13417	land1123nf310	007660c0	?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	partial	HasAugmentationOfType
-13418	land1123nf310	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z || ??0CThing@N_004c9030@@QAE@J@Z
+13418	land1123nf310	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z
 13420	land1123nf309	009d54e0	?IsFinished@CBankFileAsyncData@@QBE_NXZ	partial	?IsFinished@CBankFileAsyncData@@QAE_NXZ
 13421	land1123nf309	00838ba0	?WorldUpdate@CThingGameObject@@UAE_NXZ	closed	
 13422	land1123nf309	008fcf90	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	partial	?GetPPlayerManager@CAIStateGroupMinionGuardReactToBribeMethods@@QAEPAVCPlayerManager@@XZ || ?GetPPlayerManager@CAIStateGroup_BanditKingCharge@@QAEPAVCPlayerManager@@XZ || ?GetPPlayerManager@CAIStateGroup_BanditKingLunge@@QAEPAVCPlayerManager@@XZ || ?GetPPlayerManager@CAIStateGroup_BanditKingThrowWeapons@@QAEPAVCPlayerManager@@XZ || ?GetPPlayerManager@CAIStateGroup_HoverHornetQueen@@QAEPAVCPlayerMa
@@ -11106,7 +11106,7 @@ line	tag	address	correct_symbol	status	other_spellings
 14003	PRIORITY def10	007ea290	?IsZTargetable@CTCTargeted@@QBE_NXZ	closed	
 14004	PRIORITY def10	0069ef80	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z	closed	
 14005	PRIORITY beh10	008feb97	??_GCAIStateGroup_GoToBed@@UAEPAXI@Z	closed	
-14006	PRIORITY beh10	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z || ??0CThing@N_004c9030@@QAE@J@Z
+14006	PRIORITY beh10	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z
 14007	PRIORITY beh10	00917af0	?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	closed	
 14008	PRIORITY def11	00856190	?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	closed	
 14009	PRIORITY def11	008562d0	?IsBlockCounter@CCombatActionBase@@MBE_NXZ	closed	
@@ -11151,7 +11151,7 @@ line	tag	address	correct_symbol	status	other_spellings
 14062	PRIORITY beh20	005297f0	?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ	closed	
 14063	PRIORITY beh20	006a68f0	?ModifyHealth@CThingPhysical@@UAEXM_N@Z	closed	
 14064	PRIORITY beh20	005298e0	?SetThingStandingOn@CThingGameObject@@UAEXPAVCThing@@@Z	closed	
-14065	PRIORITY beh20	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z || ??0CThing@N_004c9030@@QAE@J@Z
+14065	PRIORITY beh20	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z
 14066	PRIORITY def18	0067bfb0	??$Transfer@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@CPersistContext@@...	open	??$Transfer@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@CPersistContext@@QAEXAAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z
 14068	PRIORITY def18	004ab420	??1?$_List_base@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAE@XZ	closed	
 14069	PRIORITY beh21	006a4cf0	?OnDie@CThingPhysical@@MAEXXZ	partial	_Forward
@@ -11163,6 +11163,8 @@ line	tag	address	correct_symbol	status	other_spellings
 14076	PRIORITY def19	004ac800	??1COpinionReactionManager@@QAE@XZ	closed	
 14079	PRIORITY beh22	0083b390	??1CThingVillage@@UAE@XZ	closed	
 14080	PRIORITY beh22	00838ba0	?WorldUpdate@CThingGameObject@@UAE_NXZ	closed	
-14081	PRIORITY beh22	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z || ??0CThing@N_004c9030@@QAE@J@Z
+14081	PRIORITY beh22	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z
 14083	PRIORITY def20	0041c580	?SetPreventObserving@CObserver@NUISystem@@UAEX_N@Z	open	?Set@T@@QAEXD@Z
 14084	PRIORITY def20	0043f230	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	partial	?clear@?$_List_base@ || @CActiveFile_Helper_0043f230@4
+14086	PRIORITY beh24	008367b0	??0CThingSoundEmitter	partial	??0CThingSoundEmitter@@QAE@XZ
+14087	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z

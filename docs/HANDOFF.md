@@ -12,7 +12,8 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 658 new tier-1 / 1b rows and 283 respells / ports (latest: BEH23's CThingNoise ctor / ??_G / DrawPrepare (0x004C9030 now has no
+- **Landed so far (2026-12-06):** 658 new tier-1 / 1b rows and 308 respells / ports (latest: DEF19's 25 NUISystem
+  CComponent / CChangingStateComponent slot-family respells (24 of the 30 def18 slot conflicts bound; T3 nf378 x4 / nf303 closed); BEH23's CThingNoise ctor / ??_G / DrawPrepare (0x004C9030 now has no
   made-up spelling); DEF18's def19 ports and the 0x013B8AAC campaign run 2, 25 new bindings;
   BEH22's WorldUpdate group and ~CThingVillage under R-LINKORDER-1
   (T3 nf315 / nf386 / nf303 lines closed); BEH21's CThingGameObject::OnCreate group and CThingVillage ctor unit
@@ -22,12 +23,12 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   closed; BEH19's 0x00835AA0 CThingDeadCreature::CreateFromDef (rsC held for its
   binder cascade); DEF15's COpinionReactionManagerDef::Transfer
   nf311 binder port with its two TransferMap owners, six nf311 lines closed, `batches/2026-12-06_landing_def15_*`; before it BEH18's CThing
-  slot 15). Unlanded pool rows: BEH 61, tier-1b 71 (mostly quest scripts + 6 CWorld), other 1. Known functions 58,188 / 58,513; original catalog unchanged; agree_pdb 33,552. vtgate2 is `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
+  slot 15). Unlanded pool rows: BEH 61, tier-1b 71 (mostly quest scripts + 6 CWorld), other 1. Known functions 58,188 / 58,513; original catalog unchanged; agree_pdb 33,578. vtgate2 is `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
   0x013B86E6 global). COMDAT identity proofs use `coordinator/symeq.py`.
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
-- **Running:** DEF19 (brief `BRIEF_DEF19.md`): the NUISystem CComponent slot family (29 conflicts), 0x0041C580, 0x0043F230, 0x0067CF40,
-  campaign run 3.
+- **Running:** DEF20 (brief `BRIEF_DEF20.md`): 0x00537956 + DEF19's held cp, the CComponent ctor rows' VPAD slots, DEF19's held list rows,
+  0x0043F230, 0x0067CF40, campaign run 3.
   BEH24 (brief `BRIEF_BEH24.md`): finish the 0x004C9030 unit (CThingNoise::Create, CThingSoundEmitter ctor, R-LINKORDER-1 for 0x006A5D50,
   then rsC + rsPC + the ~CThing binders together; staged in agentBEH23/stage/u4C9030).
 - **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,

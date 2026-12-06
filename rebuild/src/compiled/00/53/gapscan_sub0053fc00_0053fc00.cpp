@@ -1,10 +1,7 @@
-// Member getter at this+0x174. __fastcall this=ecx. pack(1) keeps the field at
-// the retail byte offset (natural alignment would shift an odd one).
-#pragma pack(push,1)
-struct T {
-    char pad[0x174];
-    float field;
-    float Get();
-};
-#pragma pack(pop)
-float T::Get() { return this->field; }
+// NUISystem::CScrollingViewport::GetScrollingSpeed() -- the viewport's scrolling speed
+// Leaf: ?GetScrollingSpeed@CScrollingViewport@NUISystem@@UAEMXZ
+// Retail 0x0053FC00: `fld dword ptr [ecx+174h] ; ret`. CScrollingViewport vftable slot 144 (Ego_r + FableWin); ScrollingSpeed +0x174
+// (engine/NUISystem_CScrollingViewport.h). PRIORITY def20 (DEF19): was the row-local stand-in `T::Get()` (?Get@T@@QAEMXZ) over a
+// padded struct; the catalog name was the stand-in `vfunc_144`.
+#include "engine/NUISystem_CScrollingViewport.h"
+float NUISystem::CScrollingViewport::GetScrollingSpeed() { return ScrollingSpeed; }

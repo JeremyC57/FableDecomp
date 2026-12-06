@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00530690   MATCH            PASS   CanScroll
+
+WINS: 1
+  00530690 MATCH NUISystem::CComponent::?CanScroll@CComponent@NUISystem@@UAEM_NAAVC2DBoxF@@@Z

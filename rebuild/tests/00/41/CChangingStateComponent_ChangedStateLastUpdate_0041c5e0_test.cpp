@@ -21,7 +21,7 @@ struct CChangingStateComponent : CComponent {
     unsigned long CurrentState, TargetState, RequestedState; float UpdateTime; bool PreviousUpdateChanged; unsigned long PreviousState;
     bool m_independent;
     bool IsIndependentByDefault() { return m_independent; }
-    bool IsIndependentByDefault40() { return m_independent; }
+    bool BaseIsZoomIndependent() { return m_independent; }
     CChangingStateComponent() : StatesBeingDone(9), StatesDone(9), StatesToDo(0), ParentUpdateTime(9.0f), CurrentState(9), TargetState(9), RequestedState(9), UpdateTime(9.0f), PreviousUpdateChanged(false), PreviousState(9), m_independent(false) { }
     long ChangedStateLastUpdate()
     {

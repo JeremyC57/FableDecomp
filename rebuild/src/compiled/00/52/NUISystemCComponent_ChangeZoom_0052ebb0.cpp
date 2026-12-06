@@ -1,5 +1,5 @@
 // NUISystem::CComponent::ChangeZoom(const C2DVector& zoom, float time, bool unused) -- set the target zoom; with a positive time start an interpolation from the current zoom, else snap to it
-// Leaf: ?ChangeZoom@CComponent
+// Leaf: ?ChangeZoom@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0052EBB0, 98 bytes (112 with padding). No callees.
 // Vtable 0x0122F5D4 (NUISystem::CSprite, inherited from CComponent) slot 35 -- the slot the landed
 // ChangeZoomDelta 0x0052EC20 calls as ChangeZoom. Same shape as the landed ChangePosition 0x0052E9C0:
@@ -8,23 +8,9 @@
 // ZoomTime is stored first as a raw dword; the TargetZoom copy is written in EACH arm so VC hoists the
 // common X store above the branch; `fcomp [0.0f] ; test ah,41h ; jne` is `time > 0.0f`. The third
 // argument (`ret 0Ch`) is never read.
-class C2DVector { public:
-    float X;
-    float Y;
-};
-
-struct CComponent {
-    unsigned char _pad[0x5c];
-    C2DVector Zoom;                         // +0x5c
-    C2DVector TargetZoom;                   // +0x64
-    C2DVector InitialZoom;                  // +0x6c
-    unsigned char _pad74[0xa0 - 0x74];
-    float ZoomTimeElapsed;                  // +0xa0
-    float ZoomTime;                         // +0xa4
-    void ChangeZoom(const C2DVector& zoom, float time, bool unused);
-};
-
-void CComponent::ChangeZoom(const C2DVector& zoom, float time, bool unused)
+// PRIORITY def20 (DEF19): was a row-local global-namespace model; now the shared engine/NUISystem_CComponent.h (virtual, slot 35; Ego_r + FableWin).
+#include "engine/NUISystem_CComponent.h"
+void NUISystem::CComponent::ChangeZoom(const C2DVector& zoom, float time, bool)
 {
     ZoomTime = time;
     if (time > 0.0f) {

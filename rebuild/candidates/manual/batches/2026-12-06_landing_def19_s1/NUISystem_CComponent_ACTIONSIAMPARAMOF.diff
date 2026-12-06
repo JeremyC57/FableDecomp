@@ -1,0 +1,12 @@
+diff --git a/rebuild/include/engine/NUISystem_CComponent.h b/rebuild/include/engine/NUISystem_CComponent.h
+index 935e07eb7d..d504c4d9ec 100644
+--- a/rebuild/include/engine/NUISystem_CComponent.h
++++ b/rebuild/include/engine/NUISystem_CComponent.h
+@@ -249,0 +250,5 @@ protected:
++#ifdef FABLE_RETAIL_NUISYSTEM_CCOMPONENT_ACTIONSIAMPARAMOF
++    // Retail opt-in (agent DEF19, PRIORITY def20, row 0x00531E50 AddActionIAmParamOf): Ego_r.pdb member type, the STLport list of
++    // counted actions (4 bytes: the node pointer); AddActionIAmParamOf push_backs onto it. Same size as the opaque array below.
++    std::list<CCountedPointer<NUISystem::CAction> > ActionsIAmParamOf; // +e0
++#else
+@@ -250,0 +256 @@ protected:
++#endif

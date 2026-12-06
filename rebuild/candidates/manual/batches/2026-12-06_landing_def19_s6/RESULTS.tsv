@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00531e50	ACCEPT	?AddActionIAmParamOf@CComponent@NUISystem@@UAEXAAU?$CCountedPointer@VCAction@NUISystem@@@2@@Z	?AddActionIAmParamOf@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	PRIORITY def20: was a row-local model (the counted pointer spelled as a struct, AAU); now the shared engine/NUISystem_CComponent.h with the add-only opt-in FABLE_RETAIL_NUISYSTEM_CCOMPONENT_ACTIONSIAMPARAMOF (Ego_r's member type).; strict RELOCATION_MATCH PASS, pk 0 new NEQ, relsym 0

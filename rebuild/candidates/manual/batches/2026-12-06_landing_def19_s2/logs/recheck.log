@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0041c5e0   MATCH            PASS   ChangedStateLastUpdate
+0052c8b0   RELOCATION_MATCH PASS   IsZoomIndependent
+0052ec20   MATCH            PASS   ChangeZoomDelta
+0052f3e0   MATCH            PASS   GetRenderLayer
+005304c0   MATCH            PASS   FindComponent
+00530530   MATCH            PASS   HasStateInChildren
+
+WINS: 6
+  0041c5e0 MATCH NUISystem::CChangingStateComponent::?ChangedStateLastUpdate@CChangingStateComponent@NUISystem@@UAE_NXZ
+  0052c8b0 RELOCATION_MATCH NUISystem::CChangingStateComponent::?IsZoomIndependent@CChangingStateComponent@NUISystem@@UBE_NXZ
+  0052ec20 MATCH NUISystem::CComponent::?ChangeZoomDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  0052f3e0 MATCH NUISystem::CComponent::?GetRenderLayer@CComponent@NUISystem@@UBEJXZ
+  005304c0 MATCH NUISystem::CComponent::?FindComponent@CComponent@NUISystem@@UAEPAV12@PAV12@@Z
+  00530530 MATCH NUISystem::CComponent::?HasStateInChildren@CComponent@NUISystem@@UAE_NK@Z

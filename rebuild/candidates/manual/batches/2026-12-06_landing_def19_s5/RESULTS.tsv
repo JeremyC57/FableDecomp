@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00530690	ACCEPT	?CanScroll@CComponent@@UAEM_NAAVC2DBoxF@@@Z	?CanScroll@CComponent@NUISystem@@UAEM_NAAVC2DBoxF@@@Z	PRIORITY def20: was a row-local global-namespace model; now the shared engine/NUISystem_CComponent.h.; strict MATCH PASS, pk 0 new NEQ, relsym 0
