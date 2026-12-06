@@ -1,0 +1,17 @@
+--- a/rebuild/include/engine/CThingObject.h
++++ b/rebuild/include/engine/CThingObject.h
+@@ -134,6 +134,14 @@
+ public:
+     virtual bool IsFrameUpdated() const;                          // slot 44, 0x007040E0
+ #endif
++#ifdef FABLE_RETAIL_CTHINGOBJECT_CTOR
++    // Opt-in (agent BEH27, 2026-12-06, row 0x007031C0 CThingObject::CThingObject, landing beh25_uTN ruling 2): ??0CThingObject@@QAE@XZ
++    // (Ego_r.pdb + FableWin.pdb; both type records: user-declared public default ctor, the destructor public virtual compiler-generated,
++    // so none is declared here). Out of line in retail at 0x007031C0 (CThingPhysical(5) 0x005296B0, the inline CThingGameObject layer,
++    // PDef / DieOffTimer / DiesOff cleared). Needs FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR. Declaration only: no layout change.
++public:
++    CThingObject();                                                      // 0x007031C0
++#endif
+ #ifdef FABLE_RETAIL_CTHINGOBJECT_OVERRIDES
+     // Opt-in (agent BEH26, 2026-12-06, rows 0x00702D00 / 0x00703470, for the 0x007031C0 ctor unit): the CThingObject slot owners of the retail vftable 0x01264DCC (71 slots, RTTI) that
+     // no other opt-in declares, so the ??_7CThingObject@@6B@ the ctor (0x007031C0) will emit names retail's slots together with _DEFINITION (3, 4, 58),

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0083d940	ACCEPT	?SerialiseGameState@CThingPhysicalSwitch@@QAE_NPAVCPersistContext@@@Z	?SerialiseGameState@CThingPhysicalSwitch@@UAE_NAAVCPersistContext@@@Z	agent BEH27 uPS; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

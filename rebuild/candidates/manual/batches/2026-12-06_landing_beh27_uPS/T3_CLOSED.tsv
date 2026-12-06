@@ -1,0 +1,1 @@
+nf310	0x006A5AF0	port	PDB virtual UAE (CPersistContext&); the binders 0x0083C230 / 0x00837CE0 / 0x0083D940 are themselves overrides declared non-virtual with CPersistContext* (their own self leaves would change), 0x006628E0 is off limits: self + vtable unit, port; self on its PDB spelling since nf370 (2026-11-24); this line now covers the binders only

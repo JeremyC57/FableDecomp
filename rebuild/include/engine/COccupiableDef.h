@@ -21,14 +21,20 @@ public:
     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DE8B2 ?Transfer@COccupiableDef@@UAEXAAVCPersistContext@@@Z
     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E0D33 ?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z
     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D4E78 ?GetSizeofClass@COccupiableDef@@UAEKXZ
+#ifdef FABLE_RETAIL_COCCUPIABLEDEF_STATGETTYPENAME
+    // Opt-in (requested by agent BEH27, 2026-12-06, row 0x0087C420 CTCSinglePersonOccupiable::IsOfType): FableWin.pdb (one PDB set; 0x0280E440)
+    // ?StatGetTypeName@COccupiableDef@@SI?AVCCharString@@XZ (inline: the class-name key the same-TU GetSubDef<COccupiableDef> 0x0087C490
+    // looks up, `push -1 ; push "COccupiableDef"`). Body only: no layout change.
+    static CCharString __fastcall StatGetTypeName() { return CCharString("COccupiableDef", -1); }
+#endif
 public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
     unsigned long TypeFlags;                                 // +0x28
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(COccupiableDef) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(COccupiableDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(COccupiableDef, TypeFlags) == 0x28);
+FABLE_STATIC_ASSERT_AT(29, sizeof(COccupiableDef) == 0x2c);
+FABLE_STATIC_ASSERT_AT(30, offsetof(COccupiableDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(31, offsetof(COccupiableDef, TypeFlags) == 0x28);
 #else
 #pragma pack(push, 1)
 class COccupiableDef {

@@ -1,0 +1,25 @@
+action	symbol	target	witness	note
+add	?SerialiseGameState@CThingObject@@MAE_NAAVCPersistContext@@@Z	007030c0	007031c0	agent BEH27 uOB: ??_7CThingObject slot 3 (0x01264DCC), derived from the ctor object
+add	?ConstructFromLevelScript@CThingObject@@MAE_NPBD@Z	00703110	007031c0	agent BEH27 uOB: ??_7CThingObject slot 4 (0x01264DCC), derived from the ctor object
+add	?OnDie@CThingObject@@MAEXXZ	007038d0	007031c0	agent BEH27 uOB: ??_7CThingObject slot 11 (0x01264DCC), derived from the ctor object
+add	?WorldUpdate@CThingObject@@UAE_NXZ	00704150	007031c0	agent BEH27 uOB: ??_7CThingObject slot 19 (0x01264DCC), derived from the ctor object
+add	?IsEntitySerialisable@CThingObject@@UBE_NXZ	00703470	007031c0	agent BEH27 uOB: ??_7CThingObject slot 22 (0x01264DCC), derived from the ctor object
+add	?DrawGetEditDrawInfo@CThingObject@@UBE_NMPAVCEditEngineDrawInfo@@@Z	00702d10	007031c0	agent BEH27 uOB: ??_7CThingObject slot 25 (0x01264DCC), derived from the ctor object
+add	?DrawIsDrawable@CThingObject@@UBE_NXZ	00702c60	007031c0	agent BEH27 uOB: ??_7CThingObject slot 27 (0x01264DCC), derived from the ctor object
+add	?DrawPreparePrimitivesForRendering@CThingObject@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	00703590	007031c0	agent BEH27 uOB: ??_7CThingObject slot 36 (0x01264DCC), derived from the ctor object
+add	?GetFloorMaterial@CThingObject@@UBEJXZ	00702d00	007031c0	agent BEH27 uOB: ??_7CThingObject slot 40 (0x01264DCC), derived from the ctor object
+add	?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	007037d0	007031c0	agent BEH27 uOB: ??_7CThingObject slot 41 (0x01264DCC), derived from the ctor object
+add	?IsFrameUpdated@CThingObject@@UBE_NXZ	007040e0	007031c0	agent BEH27 uOB: ??_7CThingObject slot 44 (0x01264DCC), derived from the ctor object
+add	?GetProperties@CThingObject@@UBEKXZ	00702ff0	007031c0	agent BEH27 uOB: ??_7CThingObject slot 48 (0x01264DCC), derived from the ctor object
+add	?IsCrop@CThingObject@@UBE_NXZ	00702cb0	007031c0	agent BEH27 uOB: ??_7CThingObject slot 49 (0x01264DCC), derived from the ctor object
+add	?IsFragile@CThingObject@@UBE_NXZ	00703000	007031c0	agent BEH27 uOB: ??_7CThingObject slot 54 (0x01264DCC), derived from the ctor object
+add	?CanBlockNavigatingCreature@CThingObject@@UBE_NXZ	00702cc0	007031c0	agent BEH27 uOB: ??_7CThingObject slot 55 (0x01264DCC), derived from the ctor object
+add	?CanBlockUpperLevelNavigatingCreature@CThingObject@@UBE_NXZ	00702cd0	007031c0	agent BEH27 uOB: ??_7CThingObject slot 56 (0x01264DCC), derived from the ctor object
+add	?UseHighDetailQuadTree@CThingObject@@UBE_NXZ	00703010	007031c0	agent BEH27 uOB: ??_7CThingObject slot 57 (0x01264DCC), derived from the ctor object
+add	?PeekPMaterial@CThingObject@@MBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ	00703150	007031c0	agent BEH27 uOB: ??_7CThingObject slot 58 (0x01264DCC), derived from the ctor object
+add	?OnHit@CThingObject@@MAEXAAVCHitParameters@@@Z	007039a0	007031c0	agent BEH27 uOB: ??_7CThingObject slot 65 (0x01264DCC), derived from the ctor object
+add	?GetMaterialOnHitByMelee@CThingObject@@UBEJXZ	00703040	007031c0	agent BEH27 uOB: ??_7CThingObject slot 70 (0x01264DCC), derived from the ctor object
+add	?OnCreate@CThingObject@@MAE_NXZ	007032f0	007031c0	HP26 slot witness: ??_7CThingObject@@6B@ slot 8 emitted by landed row 007031c0 (self; target agree_pdb)
+add	?IsCover@CThingObject@@UBE_NXZ	00703780	007031c0	HP26 slot witness: ??_7CThingObject@@6B@ slot 64 emitted by landed row 007031c0 (self; target agree_pdb)
+add	??1CThingObject@@UAE@XZ	007042a0	00704280	NF501 witness: leaf relocation of landed row 00704280 (func, self; target agree_pdb)
+add	??$GetSubDef@VCOccupiableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCOccupiableDef@@@@@Z	0087c490	0087c420	NF501 witness: leaf relocation of landed row 0087c420 (func, self; target agree_pdb)

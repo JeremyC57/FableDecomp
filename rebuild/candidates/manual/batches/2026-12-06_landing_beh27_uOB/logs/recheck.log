@@ -1,0 +1,16 @@
+addr       parity           behav  name
+007031c0   RELOCATION_MATCH PASS   CThingObject
+007032f0   RELOCATION_MATCH PASS   OnCreate
+00703780   RELOCATION_MATCH PASS   IsCover
+00704280   WARN STANDIN_LEAF ??_GCThingObject@@UAEPAXI@Z (catalog CThingObject::`scalar_deleting_destructor'; names another function)
+00704280   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007042a0   RELOCATION_MATCH PASS   ~CThingObject
+0087c420   RELOCATION_MATCH PASS   IsOfType
+
+WINS: 6
+  007031c0 RELOCATION_MATCH CThingObject::??0CThingObject@@QAE@XZ
+  007032f0 RELOCATION_MATCH CThingObject::?OnCreate@CThingObject@@MAE_NXZ
+  00703780 RELOCATION_MATCH CThingObject::?IsCover@CThingObject@@UBE_NXZ
+  00704280 RELOCATION_MATCH CThingObject::??_GCThingObject@@UAEPAXI@Z
+  007042a0 RELOCATION_MATCH CThingObject::??1CThingObject@@UAE@XZ
+  0087c420 RELOCATION_MATCH CTCSinglePersonOccupiable::?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z

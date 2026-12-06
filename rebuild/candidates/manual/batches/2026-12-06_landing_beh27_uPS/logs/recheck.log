@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0083d940   RELOCATION_MATCH PASS   SerialiseGameState
+
+WINS: 1
+  0083d940 RELOCATION_MATCH CThingPhysicalSwitch::?SerialiseGameState@CThingPhysicalSwitch@@UAE_NAAVCPersistContext@@@Z

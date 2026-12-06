@@ -18219,14 +18219,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00703470	IsEntitySerialisable	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007034d0	WorldUpdateWeaponTrails	CThingObject	unknown	undefined	0		0	yes	accepted									
 00703590	DrawPreparePrimitivesForRendering	CThingObject	__thiscall	bool	2	CThingObject *,CEnginePrimitivePrepareInfo *	1	yes	accepted									
-00703780	vfunc_64	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00703780	IsCover	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007037d0	OnCollision	CThingObject	__thiscall	void	5	CThingObject *,ECollideType,C3DVector *,C3DVector *,CThing *	1	yes	accepted									
 007038d0	OnDie	CThingObject	__thiscall	void	1	CThingObject *	1	yes	accepted									
 007039a0	OnHit	CThingObject	__thiscall	void	2	CThingObject *,CHitParameters *	1	yes	accepted									
 007040e0	IsFrameUpdated	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00704150	WorldUpdate	CThingObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00704280	`scalar_deleting_destructor'	CThingObject	__thiscall	void *	2	CEngineSubPrimitiveGameMesh *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CEngineSubPrimitiveGameMesh_vectordeletingdestructor_00704280.cpp
-007042a0	~CSharedOwner_007042a0	_unattributed	__thiscall	void	1	C3DAnimationBlendState *	1	yes	accepted									
+007042a0	~CThingObject	CThingObject	__thiscall	void	1	C3DAnimationBlendState *	1	yes	accepted									
 00704430	CCountedPointer_CopyCtor_00704430	_global	__thiscall	undefined	2	CCountedPointer<CBankFileAsyncEntry> *,CCountedPointer<class_CBankFileAsyncEntry> *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CCountedPointerCBankFileAsyncEntry_CCountedPointerCBankFileAsyncEntry_00704430.cpp
 007044b0	DeleteData	CCountedPointer<CScriptThing>	__fastcall	void	1	void *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\global_DeleteData_007044b0.cpp
 007044d0	ShareData	CCountedPointer<CScriptThing>	__thiscall	void	3	CCountedPointer<CScriptThing> *,CScriptThing *,CCPPointerInfo *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CCountedPointerCScriptThing_ShareData_007044d0.cpp

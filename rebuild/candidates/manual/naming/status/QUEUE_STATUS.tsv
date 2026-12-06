@@ -6908,8 +6908,8 @@ line	tag	address	correct_symbol	status	other_spellings
 8915	land1011da	00f26e20	??1?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@XZ	closed	
 8916	land1011da	00f26f70	??1?$vector@VCHeroSoulsCreatureDef@@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAE@XZ	closed	
 8917	land1011da	004c2950	?_M_erase@?$_Rb_tree@PAXU?$pair@QAXVCRGBColour@@@std@@U?$_Select1st@U?$pair@QAXVCRGBColour@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXVCRGBColour@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAXVCRGBColour@@@std@@@2@@Z	partial	?Erase@CRetailTree_erase004c2950@@QAEXPAUnode@1@@Z
-8918	land1011da	0052dca0	?_M_erase@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@AAEXPAU?$_Rb_tree_node@W4EEvent@NUISystem@@@2@@Z	partial	?Erase@CRetailTree_erase0052dca0@@QAEXPAUnode@1@@Z || ?_M_erase_out@?$CRetailTree@W4EEvent@NUISystem@@$0A@@@QAEXPAU?$_Rb_tree_node@W4EEvent@NUISystem@@@@@Z
-8919	land1011da	00534c60	?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@AAEXPAU?$_Rb_tree_node@PAVCComponent@NUISystem@@@2@@Z	partial	?Erase@CRetailTree_erase00534c60@@QAEXPAUnode@1@@Z || ?_M_erase_out@?$CRetailTree@PAVCComponent@NUISystem@@$01@@QAEXPAU?$_Rb_tree_node@PAVCComponent@NUISystem@@@@@Z
+8918	land1011da	0052dca0	?_M_erase@?$_Rb_tree@W4EEvent@NUISystem@@W412@U?$_Identity@W4EEvent@NUISystem@@@std@@U?$less@W4EEvent@NUISystem@@@4@V?$allocator@W4EEvent@NUISystem@@@4@@std@@AAEXPAU?$_Rb_tree_node@W4EEvent@NUISystem@@@2@@Z	partial	?Erase@CRetailTree_erase0052dca0@@QAEXPAUnode@1@@Z
+8919	land1011da	00534c60	?_M_erase@?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@AAEXPAU?$_Rb_tree_node@PAVCComponent@NUISystem@@@2@@Z	partial	?Erase@CRetailTree_erase00534c60@@QAEXPAUnode@1@@Z
 8920	land1011da	0056d440	?_M_erase@?$_Rb_tree@PAVCMenuEntry@NUISystem@@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@U?$_Select1st@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@4@U?$less@PAVCMenuEntry@NUISystem@@@4@V?$allocator@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@2@@Z	partial	?Erase@CRetailTree_erase0056d440@@QAEXPAUnode@1@@Z
 8921	land1011da	005e8c00	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJK@std@@U?$_Select1st@U?$pair@$$CBJK@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJK@std@@@2@@Z	partial	?Erase@CRetailTree_erase005e8c00@@QAEXPAUnode@1@@Z
 8922	land1011da	00623560	?_M_erase@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@Z	partial	?Erase@CRetailTree_erase00623560@@QAEXPAUnode@1@@Z
@@ -11165,18 +11165,19 @@ line	tag	address	correct_symbol	status	other_spellings
 14080	PRIORITY beh22	00838ba0	?WorldUpdate@CThingGameObject@@UAE_NXZ	closed	
 14081	PRIORITY beh22	004c9030	??0CThing@@IAE@K@Z	closed	
 14083	PRIORITY def20	0041c580	?SetPreventObserving@CObserver@NUISystem@@UAEX_N@Z	closed	
-14084	PRIORITY def21	0043f230	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	partial	?clear@?$_List_base@ || @CActiveFile_Helper_0043f230@4
+14084	PRIORITY def22	0043f230	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	partial	?clear@?$_List_base@ || @CActiveFile_Helper_0043f230@4
 14086	PRIORITY def21	00537956	?ChangePosition@CList@NUISystem@@...	open	?ChangePosition@CList@NUISystem@@UAEXABVC2DVector@@M_N@Z
-14088	PRIORITY def21	0054e980	?FakeChildDying@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z	open	RemoveChild
+14088	PRIORITY def22	0054e980	?FakeChildDying@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z	open	RemoveChild
 14089	PRIORITY def21	00532d90	??0CComponent@NUISystem@@...	open	??1CComponent@NUISystem@@UAE@XZ
-14092	PRIORITY def21	0052f140	?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z	no_binding	
-14094	PRIORITY beh24	008367b0	??0CThingSoundEmitter	open	??0CThingSoundEmitter@@QAE@XZ
-14095	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z
-14097	PRIORITY beh25	00838580	?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z	closed	
-14098	PRIORITY beh25	00529b00	??0CThingPhysical@@IAE@K@Z	open	??0CThingSwitch@@QAE@XZ
-14100	PRIORITY beh26	00529b00	??0CThingSwitch@@...	open	??0CThingSwitch@@QAE@XZ
-14101	PRIORITY beh26	007031c0	??0CThingObject@@...	open	??0CThingObject || ??0CThingObject@@QAE@XZ
-14102	PRIORITY beh27	004c7a70	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	partial	?GetDisplayEngine@@YAPAVCDisplayEngine@@XZ || ?GetDisplayEngine@CThing@@QBEPAVCDisplayEngine@@XZ || ?GetDisplayEngine@CThingAICreature@@QAEPAVCDisplayEngine@@XZ || ?GetMainGameComponent@CThing@@QAEPAVCMainGameComponent@@XZ || ?PeekComponent@CThing@@QAEPAVCMainGameComponent@@XZ
-14103	PRIORITY beh27	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	partial	Transfer
-14104	PRIORITY beh27	007031c0	??0CThingObject@@...	open	??0CThingObject || ??0CThingObject@@QAE@XZ
-14105	PRIORITY beh27	0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	open	?HasProperty@CTCBase@@QAE_NK@Z || ?IsOfType@CTCSinglePersonOccupiable@@QAE_NW4EOccupyType@@@Z || ?IsOfType@CTCSinglePersonOccupiable@@QBE_NK@Z
+14092	PRIORITY def21	0052f140	?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z	closed	
+14094	PRIORITY def22	0042b72b	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@...	open	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z
+14097	PRIORITY beh24	008367b0	??0CThingSoundEmitter	open	??0CThingSoundEmitter@@QAE@XZ
+14098	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z
+14100	PRIORITY beh25	00838580	?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z	closed	
+14101	PRIORITY beh25	00529b00	??0CThingPhysical@@IAE@K@Z	open	??0CThingSwitch@@QAE@XZ
+14103	PRIORITY beh26	00529b00	??0CThingSwitch@@...	open	??0CThingSwitch@@QAE@XZ
+14104	PRIORITY beh26	007031c0	??0CThingObject@@...	open	??0CThingObject || ??0CThingObject@@QAE@XZ
+14105	PRIORITY beh27	004c7a70	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	partial	?GetDisplayEngine@@YAPAVCDisplayEngine@@XZ || ?GetDisplayEngine@CThing@@QBEPAVCDisplayEngine@@XZ || ?GetDisplayEngine@CThingAICreature@@QAEPAVCDisplayEngine@@XZ || ?GetMainGameComponent@CThing@@QAEPAVCMainGameComponent@@XZ || ?PeekComponent@CThing@@QAEPAVCMainGameComponent@@XZ
+14106	PRIORITY beh27	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	partial	Transfer
+14107	PRIORITY beh27	007031c0	??0CThingObject@@...	open	??0CThingObject || ??0CThingObject@@QAE@XZ
+14108	PRIORITY beh27	0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	open	?HasProperty@CTCBase@@QAE_NK@Z || ?IsOfType@CTCSinglePersonOccupiable@@QAE_NW4EOccupyType@@@Z || ?IsOfType@CTCSinglePersonOccupiable@@QBE_NK@Z

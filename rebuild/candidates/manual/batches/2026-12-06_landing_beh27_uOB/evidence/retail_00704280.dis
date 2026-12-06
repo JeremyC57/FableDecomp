@@ -1,0 +1,10 @@
+704280:	push   esi
+704281:	mov    esi,ecx
+704283:	call   0x7042a0
+704288:	test   BYTE PTR [esp+0x8],0x1
+70428d:	je     0x704296
+70428f:	mov    ecx,esi
+704291:	call   0x4c73b0
+704296:	mov    eax,esi
+704298:	pop    esi
+704299:	ret    0x4

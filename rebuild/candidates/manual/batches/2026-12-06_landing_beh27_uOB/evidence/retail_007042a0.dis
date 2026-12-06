@@ -1,0 +1,13 @@
+7042a0:	push   esi
+7042a1:	mov    esi,ecx
+7042a3:	mov    ecx,DWORD PTR [esi+0xd0]
+7042a9:	test   ecx,ecx
+7042ab:	je     0x7042c1
+7042ad:	dec    DWORD PTR [ecx+0x4]
+7042b0:	jne    0x7042b7
+7042b2:	mov    eax,DWORD PTR [ecx]
+7042b4:	call   DWORD PTR [eax+0x4]
+7042b7:	mov    DWORD PTR [esi+0xd0],0x0
+7042c1:	mov    ecx,esi
+7042c3:	pop    esi
+7042c4:	jmp    0x838a00

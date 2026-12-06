@@ -1,0 +1,7 @@
+address	verdict	old	new	reason
+007031c0	ACCEPT	??0CThingObject@@QAE@XZ	??0CThingObject@@QAE@XZ	agent BEH27 uOB; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+007032f0	ACCEPT	?OnCreate@CThingObject@@QAE_NXZ	?OnCreate@CThingObject@@MAE_NXZ	agent BEH27 uOB; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00703780	ACCEPT	?vfunc_64@CThingObject@@UAE_NXZ	?IsCover@CThingObject@@UBE_NXZ	agent BEH27 uOB; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0087c420	ACCEPT	?IsOfType@CTCSinglePersonOccupiable@@QAE_NK@Z	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	agent BEH27 uOB; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+007042a0	ACCEPT	??1CSharedOwner_007042a0@@QAE@XZ	??1CThingObject@@UAE@XZ	agent BEH27 uOB; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00704280	ACCEPT	?CThingObject_scalar_deleting_destructor@@YIPAXPAVCThingObject@@HI@Z	??_GCThingObject@@UAEPAXI@Z	agent BEH27 uOB; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

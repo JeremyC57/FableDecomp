@@ -10,6 +10,9 @@
 #include "engine/CTCBase.h"
 #include "engine/CIntelligentPointer.h"
 class CThingCreatureBase;
+#ifdef FABLE_RETAIL_CTCSINGLEPERSONOCCUPIABLE_ISOFTYPE
+#include "engine/EOccupyType.h"
+#endif
 class CTCSinglePersonOccupiable : public CTCBase {
 public:
     void SetOccupier(CThingCreatureBase* occupier);                      // 0x0087C390
@@ -21,6 +24,12 @@ public:
     // Declarations only; no layout change.
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_SINGLE_PERSON_OCCUPIABLE; }
     bool IsOccupied() const;                                             // 0x0087C3F0
+#endif
+#ifdef FABLE_RETAIL_CTCSINGLEPERSONOCCUPIABLE_ISOFTYPE
+    // Opt-in (agent BEH27, 2026-12-06, rows 0x0087C420 / 0x00703780 CThingObject::IsCover): Ego_r.pdb + FableWin.pdb
+    // ?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z (public const; the only IsOfType spelling of this class in any PDB set;
+    // Ego_r 0x00844870, FableWin 0x0280E0C0; retail 0x0087C420, `ret 4`). Declaration only: no layout change.
+    bool IsOfType(EOccupyType type) const;                               // 0x0087C420
 #endif
 protected:
     CIntelligentPointer<CThingCreatureBase> POccupier;                   // +0x0c

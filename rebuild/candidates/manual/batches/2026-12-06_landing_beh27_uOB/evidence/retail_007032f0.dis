@@ -1,0 +1,122 @@
+7032f0:	sub    esp,0x8
+7032f3:	push   esi
+7032f4:	mov    esi,ecx
+7032f6:	test   BYTE PTR [esi+0x91],0x1
+7032fd:	je     0x703306
+7032ff:	xor    al,al
+703301:	pop    esi
+703302:	add    esp,0x8
+703305:	ret
+703306:	mov    ecx,DWORD PTR [esi+0x64]
+703309:	test   ecx,ecx
+70330b:	push   edi
+70330c:	mov    BYTE PTR [esi+0xd8],0x0
+703313:	je     0x703345
+703315:	mov    eax,DWORD PTR [esi+0xd0]
+70331b:	add    eax,0x70
+70331e:	mov    edi,DWORD PTR [eax]
+703320:	lea    edx,[ecx+0x44]
+703323:	mov    DWORD PTR [edx],edi
+703325:	mov    edi,DWORD PTR [eax+0x4]
+703328:	mov    DWORD PTR [edx+0x4],edi
+70332b:	mov    edi,DWORD PTR [eax+0x8]
+70332e:	mov    DWORD PTR [edx+0x8],edi
+703331:	mov    ax,WORD PTR [eax+0xc]
+703335:	mov    WORD PTR [edx+0xc],ax
+703339:	mov    edx,DWORD PTR [esi+0x9c]
+70333f:	push   edx
+703340:	call   0x4bfa50
+703345:	mov    ecx,esi
+703347:	call   0x838a40
+70334c:	test   al,al
+70334e:	je     0x703464
+703354:	mov    ecx,esi
+703356:	call   0x6a4d60
+70335b:	test   al,al
+70335d:	je     0x703464
+703363:	mov    eax,DWORD PTR [esi+0xd0]
+703369:	mov    ecx,DWORD PTR [eax+0x94]
+70336f:	mov    DWORD PTR [esi+0xd4],ecx
+703375:	test   ecx,ecx
+703377:	setg   cl
+70337a:	mov    BYTE PTR [esi+0xd8],cl
+703380:	fld    DWORD PTR [eax+0x80]
+703386:	fcomp  DWORD PTR ds:0x129ba3c
+70338c:	fnstsw ax
+70338e:	test   ah,0x41
+703391:	jne    0x70345c
+703397:	test   DWORD PTR [esi+0x28],0x10000000
+70339e:	je     0x70345c
+7033a4:	lea    edx,[esp+0x8]
+7033a8:	lea    edi,[esi+0x44]
+7033ab:	push   edx
+7033ac:	mov    ecx,edi
+7033ae:	mov    DWORD PTR [esp+0xc],0x5c
+7033b6:	call   0x40f020
+7033bb:	mov    edi,DWORD PTR [edi+0x4]
+7033be:	cmp    eax,edi
+7033c0:	je     0x7033c7
+7033c2:	cmp    DWORD PTR [eax],0x5c
+7033c5:	jle    0x7033c9
+7033c7:	mov    eax,edi
+7033c9:	mov    edi,DWORD PTR [eax+0x4]
+7033cc:	push   ebx
+7033cd:	push   0xffffffff
+7033cf:	push   0x123bca0
+7033d4:	lea    ecx,[esp+0x14]
+7033d8:	call   0x99ebf0
+7033dd:	mov    eax,DWORD PTR [edi]
+7033df:	lea    ecx,[esp+0x10]
+7033e3:	push   ecx
+7033e4:	mov    ecx,edi
+7033e6:	call   DWORD PTR [eax+0x58]
+7033e9:	mov    eax,DWORD PTR [eax]
+7033eb:	mov    ecx,DWORD PTR [esp+0xc]
+7033ef:	cmp    eax,ecx
+7033f1:	jne    0x7033f7
+7033f3:	mov    bl,0x1
+7033f5:	jmp    0x703422
+7033f7:	test   eax,eax
+7033f9:	je     0x703420
+7033fb:	test   ecx,ecx
+7033fd:	je     0x703420
+7033ff:	mov    edx,DWORD PTR [eax+0x4]
+703402:	cmp    edx,DWORD PTR [ecx+0x4]
+703405:	je     0x70340d
+703407:	xor    al,al
+703409:	mov    bl,al
+70340b:	jmp    0x703422
+70340d:	mov    edx,DWORD PTR [ecx]
+70340f:	mov    ecx,DWORD PTR [eax]
+703411:	call   0x411570
+703416:	neg    eax
+703418:	sbb    al,al
+70341a:	inc    al
+70341c:	mov    bl,al
+70341e:	jmp    0x703422
+703420:	xor    bl,bl
+703422:	lea    ecx,[esp+0x10]
+703426:	call   0x99eae0
+70342b:	lea    ecx,[esp+0xc]
+70342f:	call   0x99eae0
+703434:	test   bl,bl
+703436:	pop    ebx
+703437:	je     0x70345c
+703439:	fild   DWORD PTR ds:0x1375550
+70343f:	mov    eax,DWORD PTR [esi+0xd0]
+703445:	push   ecx
+703446:	mov    ecx,edi
+703448:	fmul   DWORD PTR [eax+0x80]
+70344e:	fdivr  DWORD PTR ds:0x122ded8
+703454:	fstp   DWORD PTR [esp]
+703457:	call   0x77c490
+70345c:	pop    edi
+70345d:	mov    al,0x1
+70345f:	pop    esi
+703460:	add    esp,0x8
+703463:	ret
+703464:	pop    edi
+703465:	xor    al,al
+703467:	pop    esi
+703468:	add    esp,0x8
+70346b:	ret

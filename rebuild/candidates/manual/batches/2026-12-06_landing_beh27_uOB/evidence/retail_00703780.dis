@@ -1,0 +1,27 @@
+703780:	push   ecx
+703781:	mov    eax,DWORD PTR [ecx+0x34]
+703784:	test   ah,0x10
+703787:	je     0x7037c1
+703789:	push   esi
+70378a:	lea    esi,[ecx+0x44]
+70378d:	lea    eax,[esp+0x4]
+703791:	push   eax
+703792:	mov    ecx,esi
+703794:	mov    DWORD PTR [esp+0x8],0xac
+70379c:	call   0x4365b0
+7037a1:	mov    esi,DWORD PTR [esi+0x4]
+7037a4:	cmp    eax,esi
+7037a6:	je     0x7037b0
+7037a8:	cmp    DWORD PTR [eax],0xac
+7037ae:	jle    0x7037b2
+7037b0:	mov    eax,esi
+7037b2:	mov    eax,DWORD PTR [eax+0x4]
+7037b5:	push   0x1
+7037b7:	mov    ecx,eax
+7037b9:	call   0x87c420
+7037be:	pop    esi
+7037bf:	pop    ecx
+7037c0:	ret
+7037c1:	xor    al,al
+7037c3:	pop    ecx
+7037c4:	ret

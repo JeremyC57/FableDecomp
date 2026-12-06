@@ -1,0 +1,19 @@
+7031c0:	push   esi
+7031c1:	push   edi
+7031c2:	push   0x5
+7031c4:	mov    esi,ecx
+7031c6:	call   0x5296b0
+7031cb:	lea    edi,[esi+0xc0]
+7031d1:	mov    ecx,edi
+7031d3:	mov    DWORD PTR [esi],0x1244f7c
+7031d9:	call   0xa01b10
+7031de:	mov    DWORD PTR [edi],0x1238c6c
+7031e4:	xor    eax,eax
+7031e6:	mov    DWORD PTR [esi],0x1264dcc
+7031ec:	mov    DWORD PTR [esi+0xd0],eax
+7031f2:	mov    DWORD PTR [esi+0xd4],eax
+7031f8:	mov    BYTE PTR [esi+0xd8],al
+7031fe:	pop    edi
+7031ff:	mov    eax,esi
+703201:	pop    esi
+703202:	ret

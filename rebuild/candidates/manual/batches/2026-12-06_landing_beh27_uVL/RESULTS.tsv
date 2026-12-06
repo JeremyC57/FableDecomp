@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0083b3b0	ACCEPT	?DrawIsDrawable@CThingVillage@@UBE_NXZ	?DrawIsDrawable@CThingVillage@@UBE_NXZ	agent BEH27 uVL; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

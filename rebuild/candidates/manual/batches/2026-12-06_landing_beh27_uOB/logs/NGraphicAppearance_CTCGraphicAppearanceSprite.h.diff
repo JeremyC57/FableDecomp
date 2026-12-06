@@ -1,0 +1,29 @@
+--- a/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceSprite.h
++++ b/rebuild/include/engine/NGraphicAppearance_CTCGraphicAppearanceSprite.h
+@@ -9,13 +9,25 @@
+ class CTCGraphicAppearanceSprite:public CTCBase,public CAGraphicAppearanceComponent {
+ public:
+  virtual bool OnAppearanceDraw(CTCGraphicAppearance&,const CGraphicAppearanceDrawInfo&);
++#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCESPRITE_ROTATION
++ // Opt-in (agent BEH27, 2026-12-06, row 0x007032F0 CThingObject::OnCreate, through CThing::GetTCOfLeafType<CTCGraphicAppearanceSprite>,
++ // FableWin.pdb ??$GetTCOfLeafType@VCTCGraphicAppearanceSprite@NGraphicAppearance@@@CThing@@QAE_NPAPAVCTCGraphicAppearanceSprite@NGraphicAppearance@@@Z
++ // 0x01D87B00): FableWin.pdb ?StatGetInterfaceType@CTCGraphicAppearanceSprite@NGraphicAppearance@@SI?AW4ETCInterfaceType@@XZ (inline: the key
++ // 0x5C = TCI_GRAPHIC_APPEARANCE_BASIC_COMPONENT, retail `test dword [esi+28h],10000000h` / `mov [esp+0Ch],5Ch`, 0x00703397 / 0x007033AE),
++ // ?StatGetClassTypeName@CTCGraphicAppearanceSprite@NGraphicAppearance@@SI?AVCCharString@@XZ (inline: CCharString("CTCGraphicAppearanceSprite")
++ // built in place, `push -1 ; push 0x0123BCA0`, 0x007033CD) and Ego_r + FableWin ?SetRotationAngle@CTCGraphicAppearanceSprite@NGraphicAppearance@@QAEXM@Z
++ // (out of line at 0x0077C490). Needs FABLE_RETAIL_CCHARSTRING. No layout change.
++ static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_GRAPHIC_APPEARANCE_BASIC_COMPONENT; }
++ static CCharString FABLE_FASTCALL StatGetClassTypeName() { return CCharString("CTCGraphicAppearanceSprite"); }
++ void SetRotationAngle(float angle);                                    // 0x0077C490
++#endif
+ protected:
+  float GetInterpolatedAnimStage(float)const;
+  float RotationAmountPerFrame,RotationAngle,OldRotationAngle,AnimStage,LastAnimStage,AnimSpeed;
+  bool FadeOutWithAnim;
+  CPrimitive* PrimHandle;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CTCGraphicAppearanceSprite)==0x30);
++FABLE_STATIC_ASSERT_AT(18, sizeof(CTCGraphicAppearanceSprite)==0x30);
+ }
+ #endif
+ #endif

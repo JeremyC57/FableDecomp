@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0083b3b0   RELOCATION_MATCH PASS   DrawIsDrawable
+
+WINS: 1
+  0083b3b0 RELOCATION_MATCH CThingVillage::?DrawIsDrawable@CThingVillage@@UBE_NXZ

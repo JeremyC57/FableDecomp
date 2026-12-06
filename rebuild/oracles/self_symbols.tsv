@@ -9182,15 +9182,15 @@ address	symbol	status	leaf_given
 00702d00	?GetFloorMaterial@CThingObject@@UBEJXZ	MATCH	?GetFloorMaterial@CThingObject@@UBEJXZ
 00703010	?UseHighDetailQuadTree@CThingObject@@UBE_NXZ	MATCH	UseHighDetailQuadTree
 00703150	?PeekPMaterial@CThingObject@@MBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ	RELOCATION_MATCH	?PeekPMaterial@CThingObject@@MBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ
-007031c0	??0CThingObject@@QAE@XZ	RELOCATION_MATCH	??0CThingObject
-007032f0	?OnCreate@CThingObject@@QAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingObject
+007031c0	??0CThingObject@@QAE@XZ	RELOCATION_MATCH	??0CThingObject@@QAE@XZ
+007032f0	?OnCreate@CThingObject@@MAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingObject@@MAE_NXZ
 00703470	?IsEntitySerialisable@CThingObject@@UBE_NXZ	RELOCATION_MATCH	?IsEntitySerialisable@CThingObject@@UBE_NXZ
 00703590	?DrawPreparePrimitivesForRendering@CThingObject@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	DrawPreparePrimitivesForRendering
-00703780	?vfunc_64@CThingObject@@UAE_NXZ	RELOCATION_MATCH	vfunc_64
+00703780	?IsCover@CThingObject@@UBE_NXZ	RELOCATION_MATCH	?IsCover@CThingObject@@UBE_NXZ
 007038d0	?OnDie@CThingObject@@MAEXXZ	RELOCATION_MATCH	?OnDie@CThingObject@@MAEXXZ
 007040e0	?IsFrameUpdated@CThingObject@@UBE_NXZ	RELOCATION_MATCH	?IsFrameUpdated@CThingObject@@UBE_NXZ
-00704280	?CThingObject_scalar_deleting_destructor@@YIPAXPAVCThingObject@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-007042a0	??1CSharedOwner_007042a0@@QAE@XZ	RELOCATION_MATCH	??1CSharedOwner_007042a0@
+00704280	??_GCThingObject@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingObject@@UAEPAXI@Z
+007042a0	??1CThingObject@@UAE@XZ	RELOCATION_MATCH	??1CThingObject@@UAE@XZ
 00704730	?GetNullScriptThing@CGameScriptThingManager@@QAE?AVCScriptThing@@XZ	RELOCATION_MATCH	GetNullScriptThing
 00704790	?HasScriptThing@CGameScriptThingManager@@QAE_NABUCScriptThingRecord_00704790@@@Z	MATCH	HasScriptThing
 007047d0	?FrameUpdate@CGameScriptThingManager@@QAEXXZ	RELOCATION_MATCH	FrameUpdate
@@ -12429,7 +12429,7 @@ address	symbol	status	leaf_given
 0083b000	?GetDef_0083b000@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef_0083b000
 0083b0f0	?ScalarDeletingDestructor@CEventHitBy@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0083b390	??1CThingVillage@@UAE@XZ	RELOCATION_MATCH	??1CThingVillage@@UAE@XZ
-0083b3b0	?DrawIsDrawable@CThingVillage@@UBE_NXZ	RELOCATION_MATCH	DrawIsDrawable@CThingVillage
+0083b3b0	?DrawIsDrawable@CThingVillage@@UBE_NXZ	RELOCATION_MATCH	?DrawIsDrawable@CThingVillage@@UBE_NXZ
 0083b520	?GetCurrentGraphic@CThingVillage@@IBEPBVCEngineGraphic@@XZ	RELOCATION_MATCH	?GetCurrentGraphic@CThingVillage@@IBEPBVCEngineGraphic@@XZ
 0083b610	?OnCreate@CThingVillage@@MAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingVillage@@MAE_NXZ
 0083b970	?GetDef_0083b970@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CThingVillageDef>
@@ -12469,7 +12469,7 @@ address	symbol	status	leaf_given
 0083d6f0	?OnCreate@CThingPhysicalSwitch@@MAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingPhysicalSwitch@@MAE_NXZ
 0083d700	?WorldUpdate@CThingPhysicalSwitch@@UAE_NXZ	RELOCATION_MATCH	?WorldUpdate@CThingPhysicalSwitch@@UAE_NXZ
 0083d900	?PeekDefinition@CThingPhysicalSwitch@@IBEABVCThingPhysicalSwitchDef@@XZ	RELOCATION_MATCH	?PeekDefinition@CThingPhysicalSwitch@@IBEABVCThingPhysicalSwitchDef@@XZ
-0083d940	?SerialiseGameState@CThingPhysicalSwitch@@QAE_NPAVCPersistContext@@@Z	RELOCATION_MATCH	SerialiseGameState
+0083d940	?SerialiseGameState@CThingPhysicalSwitch@@UAE_NAAVCPersistContext@@@Z	RELOCATION_MATCH	?SerialiseGameState@CThingPhysicalSwitch@@UAE_NAAVCPersistContext@@@Z
 0083db60	?GetCurrentGraphic@CThingPhysicalSwitch@@IBEABVCEngineGraphic@@XZ	RELOCATION_MATCH	?GetCurrentGraphic@CThingPhysicalSwitch@@IBEABVCEngineGraphic@@XZ
 0083ddc0	?TriggerMe@CThingPhysicalSwitch@@IAEXAAVCThingCreatureBase@@@Z	RELOCATION_MATCH	?TriggerMe@CThingPhysicalSwitch@@IAEXAAVCThingCreatureBase@@@Z
 0083df20	?UntriggerMe@CThingPhysicalSwitch@@IAEXXZ	RELOCATION_MATCH	?UntriggerMe@CThingPhysicalSwitch@@IAEXXZ
@@ -13142,7 +13142,7 @@ address	symbol	status	leaf_given
 0087bd20	?UpdateDesiredPos@CDead@@QAEXH@Z	MATCH	UpdateDesiredPos
 0087c070	?OnInit@COrbitGame@NCameraModes@@MAEXXZ	RELOCATION_MATCH	?OnInit@COrbitGame
 0087c150	?Update@COrbitGame@NCameraModes@@UAEXXZ	RELOCATION_MATCH	Update
-0087c420	?IsOfType@CTCSinglePersonOccupiable@@QAE_NK@Z	RELOCATION_MATCH	IsOfType
+0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	RELOCATION_MATCH	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z
 0087c660	??RCTurningAnimCompare@?A0xcbb11ef1@@QBE_NPBVCAnimationEntry@@0@Z	RELOCATION_MATCH	??RCTurningAnimCompare
 0087c6b0	??RCTurningAnimCompare@?A0x004357b6@@QBE_NPBVCAnimationEntry@@@Z	RELOCATION_MATCH	??RCTurningAnimCompare@
 0087c770	?FinishAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ	RELOCATION_MATCH	FinishAction

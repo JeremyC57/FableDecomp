@@ -1,39 +1,44 @@
-// CThingPhysicalSwitch::SerialiseGameState(CPersistContext*) -- base serialise, clears Triggered unless the context mode is 1 or 3, transfers TriggerableObjectScriptName
-// Retail: Fable.exe 0x0083D940, 71 bytes.
-// Callees: CThingPhysical::SerialiseGameState 0x006A5AF0 (direct base call), CPersistContext::Transfer
-// <CCharString>(name, CCharString*) 0x00411010 (landed), literal "TriggerableObjectScriptName" 0x01273078.
-// Ego_r.pdb CThingPhysicalSwitch: Triggered +0xe8, TriggerableObjectScriptName +0xec; retail sits 0x18
-// lower (+0xd0 / +0xd4, the CThing/CThingPhysical shrink, see 0x006A5260). CPersistContext::Mode +0x18.
-// Shape: the body under `if (base call)` with `return false` after it (an early `return false` reuses
-// the call's al and drops retail's trailing `xor al,al`), two-value mode test as an && of inequalities, the
-// member address formed by advancing `this` (`add edi,0D4h`) as its last use, bool true/false returns.
-class CCharString { public: void* m_pData; };
+// CThingPhysicalSwitch::SerialiseGameState(CPersistContext&) -- base serialise, clears Triggered unless the context is saving, transfers
+//   TriggerableObjectScriptName
+// Leaf: ?SerialiseGameState@CThingPhysicalSwitch@@UAE_NAAVCPersistContext@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0083D940, 71 bytes. CThingPhysicalSwitch vtable 0x01245644 slot 3.
+// Respell + port (agent BEH27, 2026-12-06, scope 3: T3 nf310 line 1021's last binder): was a local model under the made-up non-virtual self
+//   ?SerialiseGameState@CThingPhysicalSwitch@@QAE_NPAVCPersistContext@@@Z calling 0x006A5AF0 as the made-up ?SerialiseGameState@CThingPhysical@@QAE_NPAV...;
+//   now Ego_r + FableWin ?SerialiseGameState@CThingPhysicalSwitch@@UAE_NAAVCPersistContext@@@Z (public virtual, add-only
+//   FABLE_RETAIL_CTHINGPHYSICALSWITCH_SERIALISE) on the shared headers, as the landed 0x0083C230 CThingSwitch::SerialiseGameState: the base call
+//   binds 0x006A5AF0's self ?SerialiseGameState@CThingPhysical@@UAE_NAAVCPersistContext@@@Z, `!context.IsSaving()` (Mode +0x18 neither 1 nor 3),
+//   and ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z 0x00411010 (Ego_r + FableWin; the binding 0x0083C230 / 0x00837CE0 use).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS_CTOR
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CTHING_DTOR
+#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
+#define FABLE_RETAIL_CTHING_OPERATORDELETE
+#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CTHINGPHYSICALSWITCH_SERIALISE
+#include "fable_string.h"
+#include "engine/CThingPhysicalSwitch.h"
+#include "engine/CPersistContext.h"
 
-class CPersistContext { public:
-    unsigned char _pad00[0x18];
-    long          Mode;                                  // +0x18 EMode
-    template <class T> void Transfer(const char* name, T& value);   // 0x00411010 <CCharString>
-};
-
-class CThingPhysical { public:
-    unsigned char _pad00[0xd0];
-    bool SerialiseGameState(CPersistContext* context);   // 0x006A5AF0
-};
-
-class CThingPhysicalSwitch : public CThingPhysical { public:
-    bool          Triggered;                             // +0xd0
-    unsigned char _pad_d1[3];
-    CCharString   TriggerableObjectScriptName;           // +0xd4
-    bool SerialiseGameState(CPersistContext* context);
-};
-
-bool CThingPhysicalSwitch::SerialiseGameState(CPersistContext* context)
+bool CThingPhysicalSwitch::SerialiseGameState(CPersistContext& context)
 {
-    if (CThingPhysical::SerialiseGameState(context))
-    {
-        if (context->Mode != 1 && context->Mode != 3)
+    if (CThingPhysical::SerialiseGameState(context)) {
+        if (!context.IsSaving())
             Triggered = false;
-        context->Transfer("TriggerableObjectScriptName", TriggerableObjectScriptName);
+        context.Transfer("TriggerableObjectScriptName", TriggerableObjectScriptName);
         return true;
     }
     return false;

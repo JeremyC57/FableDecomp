@@ -1,0 +1,29 @@
+87c420:	push   ecx
+87c421:	mov    eax,DWORD PTR [ecx+0x4]
+87c424:	mov    ecx,DWORD PTR [eax+0x70]
+87c427:	lea    edx,[esp]
+87c42a:	push   edx
+87c42b:	mov    DWORD PTR [esp+0x4],0x0
+87c433:	call   0x87c490
+87c438:	test   al,al
+87c43a:	mov    ecx,DWORD PTR [esp]
+87c43d:	je     0x87c458
+87c43f:	mov    eax,DWORD PTR [esp+0x8]
+87c443:	test   DWORD PTR [ecx+0x28],eax
+87c446:	je     0x87c458
+87c448:	dec    DWORD PTR [ecx+0x4]
+87c44b:	jne    0x87c452
+87c44d:	mov    edx,DWORD PTR [ecx]
+87c44f:	call   DWORD PTR [edx+0x4]
+87c452:	mov    al,0x1
+87c454:	pop    ecx
+87c455:	ret    0x4
+87c458:	test   ecx,ecx
+87c45a:	je     0x87c466
+87c45c:	dec    DWORD PTR [ecx+0x4]
+87c45f:	jne    0x87c466
+87c461:	mov    eax,DWORD PTR [ecx]
+87c463:	call   DWORD PTR [eax+0x4]
+87c466:	xor    al,al
+87c468:	pop    ecx
+87c469:	ret    0x4

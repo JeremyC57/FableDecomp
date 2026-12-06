@@ -1,0 +1,27 @@
+83d940:	push   esi
+83d941:	mov    esi,DWORD PTR [esp+0x8]
+83d945:	push   edi
+83d946:	push   esi
+83d947:	mov    edi,ecx
+83d949:	call   0x6a5af0
+83d94e:	test   al,al
+83d950:	je     0x83d980
+83d952:	mov    eax,DWORD PTR [esi+0x18]
+83d955:	cmp    eax,0x1
+83d958:	je     0x83d966
+83d95a:	cmp    eax,0x3
+83d95d:	je     0x83d966
+83d95f:	mov    BYTE PTR [edi+0xd0],0x0
+83d966:	add    edi,0xd4
+83d96c:	push   edi
+83d96d:	push   0x1273078
+83d972:	mov    ecx,esi
+83d974:	call   0x411010
+83d979:	pop    edi
+83d97a:	mov    al,0x1
+83d97c:	pop    esi
+83d97d:	ret    0x4
+83d980:	pop    edi
+83d981:	xor    al,al
+83d983:	pop    esi
+83d984:	ret    0x4

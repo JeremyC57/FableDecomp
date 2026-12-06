@@ -1,47 +1,41 @@
-// CThingObject::vfunc_64() -- when the thing has interface 172 (0xac), asks that component whether its def has property bit 1 (0x0087C420); false without the interface
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00703780, length 69 bytes (vtable 0x01264DCC slot 64).
-// Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x004365B0, the component predicate @ 0x0087C420
-// (manifest "CTCSinglePersonOccupiable::IsOfType"; tests a mask against the def word at +0x28, `ret 4`; its bool returned as is).
-// Layout (retail CThing): the interface presence bitset at +0x20, the sorted interface map
-// {first, last} at +0x44; type 172 is bit 12 of the presence word at +0x34 (`test ah,10h`).
-// Shape: the landed 0x007504E0 out-parameter GetInterface template (presence word tested raw,
-// the key in the `push ecx` frame slot, the map in esi, end or a larger key -> the end entry,
-// the component through the out pointer into eax, then ecx for the call); `this` is not needed
-// after the lookup, so no callee-saved register holds it.
-class CTCBase { public:
-    bool HasProperty(unsigned long mask);   // 0x0087C420 (tests the mask against its def's +0x28 word)
-};
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing { public:
-    virtual void v00();
-    unsigned char _pad04[0x1c];
-    unsigned long m_presentBits[9];         // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;             // +0x44
-    bool GetInterface(long type, CTCBase** out)
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
-            ETCInterfaceType key = (ETCInterfaceType)(type);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(key);
-            if (it == map->end() || type < it->first)
-                it = map->end();
-            *out = it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingObject : public CThing { public:
-    virtual bool vfunc_64();
-};
+// CThingObject::IsCover() const -- true when the thing has a single-person-occupiable component whose occupiable def is of the cover type
+// Leaf: ?IsCover@CThingObject@@UBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00703780, length 69 bytes (+11 int3). ??_7CThingObject 0x01264DCC slot 64.
+// Port (agent BEH27, 2026-12-06, the 0x007031C0 ctor unit): was a local model under the stand-in self ?vfunc_64@CThingObject@@UAE_NXZ that
+//   called 0x0087C420 as the made-up ?HasProperty@CTCBase@@QAE_NK@Z; now the Ego_r + FableWin public const virtual ?IsCover@CThingObject@@UBE_NXZ
+//   (FABLE_RETAIL_CTHINGOBJECT_VSLOTS2) on the shared headers: PeekTC<const CTCSinglePersonOccupiable> (the UsingComponents test `test ah,10h`
+//   on +0x34 = bit 172 TCI_SINGLE_PERSON_OCCUPIABLE, const LowerBound 0x004365B0) and ?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z
+//   0x0087C420 with OCCUPY_TYPE_COVER (= 1, Ego_r.pdb LF_ENUM EOccupyType; `push 1`), respelt in this run.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS_CTOR
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
+#define FABLE_RETAIL_CTHINGOBJECT_DEFINITION
+#define FABLE_RETAIL_CTHINGOBJECT_VSLOTS2
+#define FABLE_RETAIL_CTCSINGLEPERSONOCCUPIABLE_ISOCCUPIED
+#define FABLE_RETAIL_CTCSINGLEPERSONOCCUPIABLE_ISOFTYPE
+#include "fable_string.h"
+#include "engine/CThingObject.h"
+#include "engine/CTCSinglePersonOccupiable.h"
 
-bool CThingObject::vfunc_64()
+bool CThingObject::IsCover() const
 {
-    CTCBase* component;
-    if (GetInterface(172, &component))
-        return component->HasProperty(1);
+    const CTCSinglePersonOccupiable* tc;
+    if (PeekTC(&tc))
+        return tc->IsOfType(OCCUPY_TYPE_COVER);
     return false;
 }

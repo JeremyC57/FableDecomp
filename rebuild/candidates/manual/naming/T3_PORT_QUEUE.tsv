@@ -1018,7 +1018,6 @@ nf310	0x006644F0	port	binder 0x008C2810 declares SetCurrentAction(const CCombatA
 nf310	0x006668A0	port	binders 0x00855500 / 0x008574D0 use a stand-in CAnimationEntryVector, 0x00733690 (NF308 / NF309 witness) a CRetailVector: port / off limits
 nf310	0x00520D00	port	binder 0x00521AE0 uses stand-in CCharStringSet / CThingVector: port
 nf310	0x00525CD0	port	binder 0x004FEEC0 (an NF308 / NF309 witness) passes a stand-in CLongArray: port / off limits
-nf310	0x006A5AF0	port	PDB virtual UAE (CPersistContext&); the binders 0x0083C230 / 0x00837CE0 / 0x0083D940 are themselves overrides declared non-virtual with CPersistContext* (their own self leaves would change), 0x006628E0 is off limits: self + vtable unit, port; self on its PDB spelling since nf370 (2026-11-24); this line now covers the binders only
 nf310	0x00877840	port	binder 0x00877C40 (off limits) passes a stand-in CThingConstVector; census 0x006EAE20 off limits
 nf310	0x00A3B0F0	port	binder 0x00A3B1C0 passes the literal 1 through `long`; the PDB takes the DirectShow enum _FilterState, which engine/CVideoSys.h only forward-declares (no enumerators anywhere in rebuild/include): a cast through a forward enum or a new enum model, beyond NF300 Q1
 nf310	0x00A0CCD0	port	binder 0x0048F50C takes `unsigned short` (G) where the PDB takes native wchar_t (_W): a compile-flag change (ruling NF305 Q3), T3

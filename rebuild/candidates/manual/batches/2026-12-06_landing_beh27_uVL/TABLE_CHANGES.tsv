@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetDisplayEngine@@YAPAVCDisplayEngine@@XZ	004c7a70	0083b3b0	agent BEH27 uVL: made-up binder spelling of the 0x0083B3B0 local model (no PDB set has it); the port binds 0x004C7A70 self ?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ (Ego_r + FableWin)

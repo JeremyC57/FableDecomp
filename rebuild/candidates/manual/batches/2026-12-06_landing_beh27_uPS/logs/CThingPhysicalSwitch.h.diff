@@ -1,0 +1,16 @@
+--- a/rebuild/include/engine/CThingPhysicalSwitch.h
++++ b/rebuild/include/engine/CThingPhysicalSwitch.h
+@@ -41,6 +41,13 @@
+     virtual bool ConstructFromLevelScript(const char* script);          // 0x0083D990
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTHINGPHYSICALSWITCH_SERIALISE
++    // Opt-in (agent BEH27, 2026-12-06, row 0x0083D940, T3 nf310 line 1021's last binder): Ego_r.pdb + FableWin.pdb
++    // ?SerialiseGameState@CThingPhysicalSwitch@@UAE_NAAVCPersistContext@@@Z (public virtual, CThing slot 3 override; calls
++    // CThingPhysical::SerialiseGameState 0x006A5AF0 by name). Needs FABLE_RETAIL_CTHING_ORIGINAL_VTABLE. Declaration only: no layout change.
++public:
++    virtual bool SerialiseGameState(CPersistContext& context);           // 0x0083D940
++#endif
+ #ifdef FABLE_RETAIL_CTHINGPHYSICALSWITCH_VSLOTS
+     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
+     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.

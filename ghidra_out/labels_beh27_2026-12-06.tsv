@@ -1,0 +1,9 @@
+address	name	evidence
+0083d940	CThingPhysicalSwitch::SerialiseGameState	Landed self (PDB), landing_beh27_uPS
+0083b3b0	CThingVillage::DrawIsDrawable	Landed self (PDB), landing_beh27_uVL
+007031c0	CThingObject::CThingObject	Landed self (PDB), landing_beh27_uOB
+007032f0	CThingObject::OnCreate	Landed self (PDB), landing_beh27_uOB
+00703780	CThingObject::IsCover	Landed self (PDB), landing_beh27_uOB
+0087c420	CTCSinglePersonOccupiable::IsOfType	Landed self (PDB), landing_beh27_uOB
+007042a0	CThingObject::~CThingObject	Landed self (PDB), landing_beh27_uOB
+00704280	CThingObject::`scalar_deleting_destructor'	Landed self (PDB), landing_beh27_uOB

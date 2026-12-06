@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?HasProperty@CTCBase@@QAE_NK@Z	0087c420	00703780	agent BEH27 uOB: made-up binder spelling of the 0x00703780 local model (no PDB set has it); the port binds 0x0087C420 self ?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z (Ego_r + FableWin)
+delete	?Free@CThingObject@@QAEXXZ	004c73b0	00704280	agent BEH27 uOB: made-up binder spelling of the 0x00704280 local model (no PDB set has it); the thin row binds 0x004C73B0 self ??3CThing@@KIXPAX@Z
+delete	??1CThingGameObject@@QAE@XZ	00838a00	007042a0	agent BEH27 uOB: non-virtual binder spelling of the 0x007042A0 local model; the thin row binds 0x00838A00 as its landed leaf ??1CThingGameObject@@UAE@XZ (as 0x00529BA0 does)
+delete	?GetSubDef@CDefClassBase@@QAE_NPAUCDefPointer_CSubDef@@@Z	0087c490	0087c420	agent BEH27 uOB: stand-in binder spelling of the 0x0087C420 local model; the port binds 0x0087C490's landed leaf ??$GetSubDef@VCOccupiableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCOccupiableDef@@@@@Z (Ego_r)

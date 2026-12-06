@@ -1,0 +1,8 @@
+address	old	new
+007032f0	agree_unverified	agree_pdb
+00703780	agree_unverified	agree_pdb
+00704280	agree_unverified	agree_pdb
+007042a0	standin	agree_pdb
+00838a00	split_fixable	agree_pdb
+0087c420	split_unknown	split_fixable
+0087c490	split_fixable	agree_pdb

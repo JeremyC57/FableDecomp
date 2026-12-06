@@ -60,10 +60,10 @@ class CThing { public:
 class CTCSinglePersonOccupiable { public:
     void*   m_vtable;                        // +0x00
     CThing* ParentThing;                     // +0x04 (CTCBase)
-    bool IsOfType(unsigned long typeMask);
+    bool IsOfType(unsigned long typeMask) const;   // retail ?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z (agent BEH27)
 };
 
-bool CTCSinglePersonOccupiable::IsOfType(unsigned long typeMask)
+bool CTCSinglePersonOccupiable::IsOfType(unsigned long typeMask) const
 {
     CDefClassBase* defClass = ParentThing->m_pDef;
     CDefPointer_CSubDef subDef;

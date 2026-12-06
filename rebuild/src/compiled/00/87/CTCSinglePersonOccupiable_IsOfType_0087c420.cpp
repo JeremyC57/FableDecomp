@@ -1,66 +1,41 @@
-// CTCSinglePersonOccupiable::IsOfType(unsigned long) -- true when the owner's def carries the occupiable sub-def and that sub-def's type flags (+0x28) share a bit with the mask
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0087C420, length 76 bytes (+4 int3 padding).
-// Callees: CDefClassBase::GetSubDef<T>(CDefPointer<const T>*) @ 0x0087C490 (bool; the manifest instantiation name
-// "CAICreatureWillPowerIndicatorDef" is a folded twin), the sub-def's virtual slot 1 (+0x04, destroy when its reference
-// count at +4 drops to zero). Callers: 0x006A8974, 0x006A8A1C, 0x007037B9.
-// Layout: ParentThing at +4 (CTCBase); the thing's def pointer at +0x70.
-// Shape: the 4-byte CDefPointer local lives in the `push ecx` slot, zeroed by its constructor after its address is
-// pushed; its inline destructor (`dec [p+4] ; jne ; call [vt+4]`) is duplicated into both return paths; the def pointer
-// is read into ecx once after the call (`mov ecx,[esp]`) and serves the flag test and both releases. GetSubDef has a
-// same-TU out-slot-only stand-in body (the out word does not escape), and the def class is read into a local first
-// (`mov eax,[ecx+4] ; mov ecx,[eax+0x70]`).
-struct CSubDef {
-    virtual void v00();
-    virtual void Destroy();                  // slot 1 (+0x04)
-    long          m_refCount;                // +0x04
-    unsigned char _pad08[0x20];
-    unsigned long m_typeFlags;               // +0x28
-};
+// CTCSinglePersonOccupiable::IsOfType(EOccupyType) const -- true when the parent thing's def carries the occupiable sub-def and that sub-def's
+//   TypeFlags (+0x28) share a bit with the type
+// Leaf: ?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0087C420, length 76 bytes (+4 int3), `ret 4`.
+// Port (agent BEH27, 2026-12-06, the 0x007031C0 ctor unit; NAME_FIXES queued `PRIORITY beh27`): was a local model (CThing / CDefClassBase /
+//   CDefPointer stand-ins and a same-TU stand-in GetSubDef body) under ?IsOfType@CTCSinglePersonOccupiable@@QAE_NK@Z; now the Ego_r + FableWin
+//   spelling ?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z (the only IsOfType of this class in any PDB set) on the shared headers.
+//   GetSubDef<COccupiableDef> is the shared CDefClassBase_GetSubDef.h body kept out of line (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE, as
+//   0x0066BC10): retail's TU holds this function and that COMDAT together (0x0087C420, 0x0087C490); the visible body tells VC7.1 the callee
+//   only writes through the out pointer, which gives retail's zero store after the push and the in-place `dec [ecx+4]` release. Its key is
+//   COccupiableDef::StatGetTypeName() (FableWin ?StatGetTypeName@COccupiableDef@@SI?AVCCharString@@XZ, one PDB set), the requested opt-in
+//   FABLE_RETAIL_COCCUPIABLEDEF_STATGETTYPENAME (HEADER_REQUESTS: COccupiableDef.h is agent DEF's).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_COCCUPIABLEDEF_STATGETTYPENAME
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES
+#define FABLE_RETAIL_COCCUPIABLEDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CTCSINGLEPERSONOCCUPIABLE_ISOFTYPE
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CDefPointer.h"
+#include "engine/COccupiableDef.h"
+#include "engine/CTCSinglePersonOccupiable.h"
+#include "engine/CDefClassBase_GetSubDef.h"
 
-struct CDefPointer_CSubDef {
-    CSubDef* m_pDef;
-    CDefPointer_CSubDef() : m_pDef(0) { }
-    ~CDefPointer_CSubDef()
-    {
-        if (m_pDef && --m_pDef->m_refCount == 0)
-            m_pDef->Destroy();
-    }
-    CSubDef* operator->() const { return m_pDef; }
-};
-
-class CDefClassBase { public:
-    bool GetSubDef(CDefPointer_CSubDef* out); // 0x0087C490
-};
-void* Find_CDefClassBase_GetSubDef(const void* owner);   // stand-in callee of the stand-in body below
-// Stand-in body (the real one is out of line in retail): it writes the out slot only, so VC7.1 knows the def
-// pointer's address does not escape the call (the landed 0x00848730 idiom).
-#pragma auto_inline(off)
-__declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer_CSubDef* out)
+bool CTCSinglePersonOccupiable::IsOfType(EOccupyType type) const
 {
-    void* def = Find_CDefClassBase_GetSubDef(this);
-    if (!def)
-        return false;
-    out->m_pDef = (CSubDef*)def;
-    return true;
-}
-#pragma auto_inline(on)
-
-class CThing { public:
-    unsigned char  _pad[0x70];
-    CDefClassBase* m_pDef;                   // +0x70
-};
-
-class CTCSinglePersonOccupiable { public:
-    void*   m_vtable;                        // +0x00
-    CThing* ParentThing;                     // +0x04 (CTCBase)
-    bool IsOfType(unsigned long typeMask);
-};
-
-bool CTCSinglePersonOccupiable::IsOfType(unsigned long typeMask)
-{
-    CDefClassBase* defClass = ParentThing->m_pDef;
-    CDefPointer_CSubDef subDef;
-    if (defClass->GetSubDef(&subDef) && (subDef->m_typeFlags & typeMask))
+    CDefPointer<const COccupiableDef> def;
+    if (GetParentThing().PeekBaseDef().GetSubDef(&def) && (def->TypeFlags & type))
         return true;
     return false;
 }
+
