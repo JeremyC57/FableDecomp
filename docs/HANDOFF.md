@@ -12,13 +12,19 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Round two landed:** BEH 33 (`batches/2026-12-06_landing_beh2`; 26 mode rows held for ctor respells, 0x00902BA2 held), DEF 59
-  (`_landing_def2`, incl. the pilot). Known functions 57,721 / 58,046. Round three running: BEH (26 respell units, modes, scripts),
-  DEF (0x004D4E07 AAE unit, R4 layout, 5 no-header rows, the 76 other tier-1 rows in `pending/2026-12-06_alloc_factories/POOL_T1_OTHER.tsv`).
-- **Owner question R1** (declared vs compiler-generated default ctors) holds the `inline` rows, R3's 11 and R5. Data: the agents'
-  `R1_CTOR_FLAGS.tsv` in the landing records. Before each landing, check that the repo headers have not changed since the agent's
-  worktree base (the commit its worktree was reset to), then copy the overlays; also check every new row's ctor references against the
-  ctor row's defined symbol (RELOCATION_MATCH does not).
+- **Landed so far (2026-12-06):** 305 new tier-1 rows (Alloc factories, CWorld / CPlayer handlers, DeleteData, console setters, level
+  scripts) and 53 respells through land_check (standbase: CModeStandBase ctor + 22 binders, T3 nf314 closed; modeunits: 30 NCreatureMode
+  ctors). Known functions 57,836 / 58,161; original catalog unchanged; agree_pdb 33,351. Records: `batches/2026-12-06_landing_*`.
+- **Running:** DEF round four (u1 CAIScratchpadDef AAE run, RecentreCamera / Close respell runs, then tier 1b from
+  `pending/2026-12-06_alloc_factories/POOL_T1B.tsv`); BEH round six (26 tier-1 rows in its header set, 15 no-header state groups, the 8
+  hold-out ctor units as a run, then the CModeBase port, T3 nf298).
+- **Held:** R1 (owner: declared vs compiler-generated default ctors) gates the inline Alloc rows, R3's 11 and R5; u3 0x00848730 +
+  0x0073FCE0 (+ Alloc 0x00742710) under RN-W2B-1; 0x00740340 (+ Alloc 0x00742850) under T3 nf455 b2h; 0x009D8690 MicroThreadReturn.
+  Open follow-up: by FableWin's inline flag the 70 landed out-of-line level-script Alloc rows belong in the in-class form.
+- **Landing recipe:** new rows: check the repo headers are unchanged since the agent's worktree base, copy overlays, regrade includers
+  (four splits), dry grade strict, object check (llvm-nm vs PDB name sets) + ctor spelling = target row's defined symbol, vland --land,
+  confirm no address gains a second spelling in reloc_bindings.tsv. Respell runs: land_check pre / land / HAND / relabel / tracker
+  (expected moves from a dry tracker pass) / pk / rename / witness. Known gate artefacts: rename-gate `?A0x` hash, pk equal-length EQ_AMBIG.
 
 ## Account A, 2026-12-04 (Codex next-50 hand-back landed)
 - **Function partition (owner ask, 2026-12-04):** `tools/function_partition.py` splits retail .text into functions from the
