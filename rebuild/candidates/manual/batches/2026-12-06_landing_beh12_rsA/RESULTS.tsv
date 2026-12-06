@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00917af0	ACCEPT	?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z	?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	agent BEH12 rename + port (NAME_FIXES_QUEUE PRIORITY beh10 / beh11): row-local pad class with the wrong signature -> member of engine/CAIStateGroup_CleanHouse.h _VIRTUAL_MODEL (Ego_r + FableWin MAE)
+00946630	ACCEPT		?ShouldBeLit@CAIStateGroup_LightWorkCandle@@MBE_NXZ	agent BEH12 rename + port (R522-7): free stand-in + local struct S -> member of engine/CAIStateGroup_LightWorkCandle.h _VIRTUAL_MODEL (Ego_r + FableWin MBE); callee GetS_946630 -> PeekWorld (0x008FCFA0's self)
+00917a10	ACCEPT	?IsRunnable@CAIStateGroup_Clean@@UAE_NXZ	?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ	agent BEH12 rename (NAME_FIXES_QUEUE PRIORITY beh11): access only (UAE -> MAE, Ego_r + FableWin) in the row-local model
+00917b50	ACCEPT	?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ	?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ	agent BEH12 binder of 0x00917A10 (RENAME_MAP.tsv): access only in the row-local base model; own leaf unchanged

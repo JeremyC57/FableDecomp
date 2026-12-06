@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?CAIStateGroup_MinionBehaviourCrowdBase_Destruct@@YIXPAX@Z	00900a2e	00900a51	agent BEH12 rsG: 0x00900A51 (now the ??_G COMDAT of the Podium Alloc TU) calls ??1CAIStateGroup_MinionBehaviourCrowdBase@@UAE@XZ, 0x00900A2E's new self (this run); no landed object references the stand-in any more
+delete	?CAIStateGroup_MinionBehaviourPodiumEmoteNeutral_Destruct@@YIXPAX@Z	00900a2e	00902885	agent BEH12 rsG: 0x00902885 calls ??1CAIStateGroup_MinionBehaviourCrowdBase@@UAE@XZ, 0x00900A2E's new self (this run); no landed object references the stand-in any more

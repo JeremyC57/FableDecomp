@@ -24,8 +24,14 @@ protected:
     virtual bool IsRunnable();                                            // slot 11 0x00917B50 ?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ
     virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature);   // slot 13 0x00917AF0 ?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
     virtual CThingBuilding* GetBuilding();                                // slot 14 0x00917AD0 ?GetBuilding@CAIStateGroup_CleanHouse@@MAEPAVCThingBuilding@@XZ
+#ifdef FABLE_RETAIL_CAISTATEGROUP_CLEANHOUSE_ALLOC_DECLS
+    // Opt-in (agent BEH12, 2026-12-06, row 0x008FFEF4 CAIStateGroup_CleanHouse::Alloc): the static factory
+    // ?Alloc@CAIStateGroup_CleanHouse@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only, no layout change.
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_CleanHouse) == 0x28);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CAIStateGroup_CleanHouse) == 0x28);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

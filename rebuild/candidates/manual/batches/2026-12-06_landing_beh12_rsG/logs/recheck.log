@@ -1,0 +1,23 @@
+addr       parity           behav  name
+008feb97   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff271   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008ff36f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00900a2e   RELOCATION_MATCH PASS   ~CAIStateGroup_MinionBehaviourCrowdBase
+00900a51   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00902885   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  008feb97 RELOCATION_MATCH CAIStateGroup_GoToBed::??_GCAIStateGroup_GoToBed@@UAEPAXI@Z
+  008ff271 RELOCATION_MATCH CAIStateGroup_MinionSitOnSeatBase::??_GCAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z
+  008ff36f RELOCATION_MATCH CAIStateGroup_MinionSitAtHome::??_GCAIStateGroup_MinionSitAtHome@@UAEPAXI@Z
+  00900a2e RELOCATION_MATCH CAIStateGroup_MinionBehaviourCrowdBase::??1CAIStateGroup_MinionBehaviourCrowdBase@@UAE@XZ
+  00900a51 RELOCATION_MATCH CAIStateGroup_MinionBehaviourCrowdBase::??_GCAIStateGroup_MinionBehaviourCrowdBase@@UAEPAXI@Z
+  00902885 RELOCATION_MATCH CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::??_GCAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEPAXI@Z
+# ---- includers of the landed files
+addr       parity           behav  name
+008fd2ca   RELOCATION_MATCH PASS   ~CAIStateGroup_GoToBed
+008fd56a   RELOCATION_MATCH PASS   ~CAIStateGroup_MinionSitOnSeatBase
+
+WINS: 2
+  008fd2ca RELOCATION_MATCH CAIStateGroup_GoToBed::??1CAIStateGroup_GoToBed@@UAE@XZ
+  008fd56a RELOCATION_MATCH CAIStateGroup_MinionSitOnSeatBase::??1CAIStateGroup_MinionSitOnSeatBase@@UAE@XZ

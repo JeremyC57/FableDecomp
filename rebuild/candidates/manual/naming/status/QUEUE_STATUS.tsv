@@ -10635,19 +10635,19 @@ line	tag	address	correct_symbol	status	other_spellings
 13475	nf323	008546a0	?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	closed	
 13476	nf323	00856240	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	closed	
 13477	nf323	00856170	?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ	closed	
-13478	nf323	00856190	?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	no_binding	
-13479	nf323	008562d0	?IsBlockCounter@CCombatActionBase@@MBE_NXZ	no_binding	
+13478	nf323	00856190	?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	closed	
+13479	nf323	008562d0	?IsBlockCounter@CCombatActionBase@@MBE_NXZ	closed	
 13480	nf323	008e6e20	?IsBlockable@CCreatureAction_CastStrengthMultiStrikeProper@@UBE_NXZ	no_binding	
 13481	nf323	008565d0	?IsKnockdownStrike@CCombatActionBase@@MBE_NXZ	closed	
-13482	nf323	00856300	?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ	no_binding	
+13482	nf323	00856300	?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ	closed	
 13483	nf323	008601d0	?IsMovementUsingPhysics@CCreatureAction_GetUpFromSitting@@UBE_NXZ	open	@CCreatureAction_GetUpFromSitting_IsMovementUsingPhysics@4
 13484	nf323	008601c0	?IsPreventingLookTurning@CCreatureAction_GetUpFromSitting@@UBE_NXZ	no_binding	
 13485	nf323	008601b0	?IsPreventingNormalMovement@CCreatureAction_GetUpFromSitting@@UBE_NXZ	no_binding	
 13486	nf323	0062d7c0	?IsPreventingNormalMovement@CCreatureAction_StartSneaking@@UBE_NXZ	closed	
 13487	nf323	0062d860	?IsPreventingNormalMovement@CCreatureAction_StopSneaking@@UBE_NXZ	closed	
-13488	nf323	008562f0	?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	open	?virtual_tgt@GS@@QAEDXZ
+13488	nf323	008562f0	?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	partial	?virtual_tgt@GS@@QAEDXZ
 13489	nf323	00941bb0	?IsUsingAnimationMovement@CCreatureAction_PlayHopscotch@@UBE_NXZ	closed	
-13490	nf323	008562e0	?IsVitalStrike@CCombatActionBase@@MBE_NXZ	no_binding	
+13490	nf323	008562e0	?IsVitalStrike@CCombatActionBase@@MBE_NXZ	closed	
 13491	nf323	008b6530	?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ	closed	
 13492	nf323	0062e9f0	?PerformAction@CCombatActionBase@@UAEXXZ	closed	
 13493	nf323	00849320	?PerformAction@CCreatureAction_AlertToPlayer@@UAEXXZ	closed	
@@ -11108,11 +11108,11 @@ line	tag	address	correct_symbol	status	other_spellings
 14005	PRIORITY beh10	008feb97	??_GCAIStateGroup_GoToBed@@UAEPAXI@Z	open	?CAIStateGroup_GoToBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z
 14006	PRIORITY beh10	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z || ??0CThing@N_004c9030@@QAE@J@Z
 14007	PRIORITY beh10	00917af0	?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	open	?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z
-14008	PRIORITY def11	00856190	?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	no_binding	
-14009	PRIORITY def11	008562d0	?IsBlockCounter@CCombatActionBase@@MBE_NXZ	no_binding	
-14010	PRIORITY def11	008562e0	?IsVitalStrike@CCombatActionBase@@MBE_NXZ	no_binding	
-14011	PRIORITY def11	008562f0	?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	open	?virtual_tgt@GS@@QAEDXZ
-14012	PRIORITY def11	00856300	?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ	no_binding	
+14008	PRIORITY def11	00856190	?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	closed	
+14009	PRIORITY def11	008562d0	?IsBlockCounter@CCombatActionBase@@MBE_NXZ	closed	
+14010	PRIORITY def11	008562e0	?IsVitalStrike@CCombatActionBase@@MBE_NXZ	closed	
+14011	PRIORITY def11	008562f0	?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	partial	?virtual_tgt@GS@@QAEDXZ
+14012	PRIORITY def11	00856300	?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ	closed	
 14013	PRIORITY def11	00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@XZ	open	GetWeaponTrailUsedInStrikeAction
 14014	PRIORITY def11	006a08f0	??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z	no_binding	
 14016	PRIORITY def11	006924b0	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z	partial	?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z

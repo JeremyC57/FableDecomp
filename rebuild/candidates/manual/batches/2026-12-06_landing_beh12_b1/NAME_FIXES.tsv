@@ -1,0 +1,4 @@
+address	wrong_landed_spelling	right_spelling	sources
+0x005296B0 / 0x008385B0 (binders of 0x004C9030)	??0CThing@@QAE@K@Z	??0CThing@@IAE@K@Z	Ego_r.pdb + FableWin.pdb (protected); follow-up to rsC
+0x008FFF58	?CAIStateGroup_CleanWork_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_CleanWork@@UAEPAXI@Z	slot 0 of 0x01289AEC (vfs.py); the b1 CleanWork Alloc TU emits its COMDAT (vtgate2 bytes EQ): rsG-form thin row after b1 lands
+0x008FFF18	?CAIStateGroup_CleanHouse_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_CleanHouse@@UAEPAXI@Z	slot 0 of 0x01289A9C; host TU = the b2 CleanHouse Alloc

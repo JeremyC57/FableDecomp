@@ -1,4 +1,6 @@
 // Leaf: ?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ
+// Binder respell (agent BEH12, run rsA; R522-7 rename: access only): the row-local model's CAIStateGroup_Clean::IsRunnable 0x00917A10 is protected
+//   (Ego_r + FableWin ?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ, the respelled self of 0x00917A10 in this run), so this row's base call binds MAE; nothing else changed.
 // CAIStateGroup_CleanHouse::IsRunnable() -- defer to the idle scheduler, then the generic clean test
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00917B50, length 89 bytes (+ int3 padding).
@@ -53,7 +55,9 @@ class CAIStateGroupBase { public:
 };
 
 struct CAIStateGroup_Clean : CAIStateGroupBase {
+protected:
     virtual bool IsRunnable();              // 0x00917A10
+public:
 };
 
 struct CAIStateGroup_CleanHouse : CAIStateGroup_Clean {

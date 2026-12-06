@@ -1,0 +1,22 @@
+addr       parity           behav  name
+00917a10   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00917a10   WARN SHARED_HEADER_AVAILABLE CSimBuildingDef (engine/CSimBuildingDef.h)
+00917a10   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00917a10   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+00917a10   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_Clean (engine/CAIStateGroup_Clean.h)
+00917a10   RELOCATION_MATCH PASS   IsRunnable
+00917af0   RELOCATION_MATCH PASS   InitStateGroup
+00917b50   WARN SHARED_HEADER_AVAILABLE CTCIdleScheduler (engine/CTCIdleScheduler.h)
+00917b50   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00917b50   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00917b50   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00917b50   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_Clean (engine/CAIStateGroup_Clean.h)
+00917b50   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_CleanHouse (engine/CAIStateGroup_CleanHouse.h)
+00917b50   RELOCATION_MATCH PASS   IsRunnable
+00946630   RELOCATION_MATCH PASS   ShouldBeLit
+
+WINS: 4
+  00917a10 RELOCATION_MATCH CAIStateGroup_Clean::?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ
+  00917af0 RELOCATION_MATCH CAIStateGroup_CleanHouse::?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+  00917b50 RELOCATION_MATCH CAIStateGroup_CleanHouse::?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ
+  00946630 RELOCATION_MATCH CAIStateGroup_LightWorkCandle::?ShouldBeLit@CAIStateGroup_LightWorkCandle@@MBE_NXZ

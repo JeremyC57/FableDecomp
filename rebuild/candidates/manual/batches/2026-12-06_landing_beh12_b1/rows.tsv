@@ -1,0 +1,6 @@
+address	module	name	length
+00902e99	CAIStateGroup_EatAtHome	Alloc	36
+00902d71	CAIStateGroup_MinionSitOnSeat	Alloc	36
+008fff34	CAIStateGroup_CleanWork	Alloc	36
+00902532	CAIStateGroup_LightWorkCandle	Alloc	36
+008ffef4	CAIStateGroup_CleanHouse	Alloc	36

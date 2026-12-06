@@ -1,0 +1,4 @@
+question	rows_blocked
+1. rsC 0x004C9030 (access respell QAE -> IAE, rename only, objsec ALL_EQ): its object emits ??_7CThing@@6B@ from the unchanged row-local model (made-up v00, 1 slot), vtgate2 BAD exactly as HEAD's object. Land as not worse (as ruling 4 did for HEADER_POLICY), or hold for the CThing unit's port?	0x004C9030
+2. GameMaster Alloc 0x009025C7: EQ 39 and vtgate2 OK on 15 of 16 slots; slot 3 0x0094C850 is landed as QAE_NXZ and named in T3 nf423 (column 2) / nf305 (text). Held until 0x0094C850's T3 port (or a release that lets its respell land first).	0x009025C7
+3. MinionSitOutside Alloc 0x00902D95: EQ 36; vtgate2 BAD only at slot 5 0x00939060 (landed UAEEXZ; T3 access4 + nf317 in column 2; a large row-local model). Held until that port.	0x00902D95

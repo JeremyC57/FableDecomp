@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GetPOwnerObject@CAIStateGroup_MinionSitAtWork@@MAE_NPAPAVCThing@@@Z	0090f770	008ff271	HP26 slot witness: ??_7CAIStateGroup_MinionSitAtWork@@6B@ slot 16 emitted by landed row 008ff271 (self; target agree_pdb)
+add	?IsStateGroupStillValid@CAIStateGroup_MinionSitAtWork@@MBE_NXZ	0090fbf0	008ff271	HP26 slot witness: ??_7CAIStateGroup_MinionSitAtWork@@6B@ slot 14 emitted by landed row 008ff271 (self; target agree_pdb)

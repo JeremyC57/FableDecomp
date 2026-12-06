@@ -1714,3 +1714,5 @@ date	account	item	kind	status	note
 2026-12-06	A	BEH11 landed: rsP (5), rsQ (12), rsT (3); seven T3 lines closed	naming	done	coordinator landed batches/2026-12-06_landing_beh11_*
 2026-12-06	A	DEF9 batches b1 / b3 (CWorld rows) and runs cab6, trophy; sheatheG held	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF9 landed: b1 / b3 (2 CWorld rows), cab6 (5), trophy (3); sheatheG and 0x0062D190 held	naming	done	coordinator landed batches/2026-12-06_landing_def9_*
+2026-12-06	A	BEH12 runs rsG (6 thin rows) and rsA (4), batches b1 (3 Allocs) / b2 (2 Allocs); rsC, GameMaster, SitOutside held	naming	done	agent finished; coordinator lands
+2026-12-06	A	BEH12 landed: rsG (6), rsA (4), b1 + b2 (5 Allocs); rsC, GameMaster, SitOutside held	naming	done	coordinator landed batches/2026-12-06_landing_beh12_*

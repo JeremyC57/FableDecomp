@@ -19,8 +19,14 @@ class CAIStateGroup_EatAtHome : public CAIStateGroup_EatAtTable {
 protected:
     virtual CThingBuilding* GetBuilding() const;                          // slot 14 0x0096CB20
     virtual bool IsTime() const;                                          // slot 15 0x0096D200
+#ifdef FABLE_RETAIL_CAISTATEGROUP_EATATHOME_ALLOC_DECLS
+    // Opt-in (agent BEH12, 2026-12-06, row 0x00902E99 CAIStateGroup_EatAtHome::Alloc): the static factory
+    // ?Alloc@CAIStateGroup_EatAtHome@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only, no layout change.
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_EatAtHome) == 0x4c);
+FABLE_STATIC_ASSERT_AT(23, sizeof(CAIStateGroup_EatAtHome) == 0x4c);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

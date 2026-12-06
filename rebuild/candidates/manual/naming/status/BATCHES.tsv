@@ -353,6 +353,7 @@ T1	other	CTCAIScratchpad	6	12	engine/CTCAIScratchpad.h	008ae660 013bae1d 013bae1
 T1	other	CUserProfileManager	6	6	engine/CUserProfileManager.h	00406cc0 004071c0 00407370 00407cd0 0040a740 0040d2a0
 T1	other	GetAllThingsInRoughArea	6	7		0063fd40 007197c0 00725f10 008e3eb0 0091a750 00978250
 T1	other	set	6	13		004ad460 004ad4a0 00514400 00738dc0 00826000 00ad3a10
+T1	other	CCombatActionBase	5	11	engine/CCombatActionBase.h	008562f0 008571c0 00857520 00859a20 00859ef0
 T1	other	CModeBase	5	14		00739e20 0073a760 0073a7d0 0073ac50 012673cc
 T1	other	CQuestManager	5	6	engine/CQuestManager.h	004af670 004b0160 004b1d30 004b2ca0 004b4260
 T1	other	CScriptThing	5	29	engine/CScriptThing.h	004aa840 004abe90 007046d0 01238c8c 0143e8e0
@@ -363,7 +364,6 @@ T1	other	pair	5	9		004d9d2f 0059256c 00592dfb 005930f3 00cba700
 T1	other	remove_if	5	5		004b91a0 004b9250 00711800 007118c0 0073e790
 T1	other	CBaseIntelligentPointer	4	50		00a01b10 00a01b50 00a01b90 00a01c10
 T1	other	CChangingStateComponent	4	8		0052c730 0052cab0 0052ccf0 0052cf40
-T1	other	CCombatActionBase	4	10	engine/CCombatActionBase.h	008571c0 00857520 00859a20 00859ef0
 T1	other	CPlayerGui	4	6	engine/CPlayerGui.h	004374d0 00438010 00438440 00438570
 T1	other	CResource	4	5	engine/CResource.h	009fbec0 009fbf20 009fbf70 009fc550
 T1	other	CScreenEffectPriorityStack	4	6		00880e50 008814c0 00881690 00881780
@@ -6051,10 +6051,6 @@ T3	emit ??_GCCreatureAction_SpiritHitResponse@@UAEPAXI@Z	(none)	1	1		008550c0
 T3	emit ??_ECCreatureAction_BlockBase@@UAEPAXI@Z	(none)	1	1		00855d20
 T3	emit ??_ECCreatureAction_BlockRespond@@UAEPAXI@Z	(none)	1	1		00855d90
 T3	emit ??_ECCreatureAction_BlockCounter@@UAEPAXI@Z	(none)	1	1		00855db0
-T3	emit ?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	(none)	1	1		00856190
-T3	emit ?IsVitalStrike@CCombatActionBase@@MBE_NXZ	(none)	1	1		008562e0
-T3	emit ?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	(none)	1	2		008562f0
-T3	emit ?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ	(none)	1	1		00856300
 T3	emit ?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ	(none)	1	1		0085b8a0
 T3	emit ?FinishAction@CCreatureActionHeroJump@@UAEXXZ	(none)	1	1		0085baf0
 T3	emit ??_GCCreatureActionHeroJump@@UAEPAXI@Z	(none)	1	1		0085bc20
@@ -7061,7 +7057,6 @@ T3	emit ?Clone@CCreatureAction_SheatheItemToInventory_ForDivineWrath@@EBEPAVCCre
 T3	emit ?Clone@CCreatureAction_SheatheItemToInventory_ForEnflame@@EBEPAVCCreatureActionB	CCreatureAction_SheatheItemToInventory_ForEnflame	1	1	engine/CCreatureAction_SheatheItemToInventory_ForEnflame.h	006a0c90
 T3	emit ??_ECCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEPAXI@Z	CCreatureAction_SheatheItemToInventory_ForUnholyPower	1	1	engine/CCreatureAction_SheatheItemToInventory_ForUnholyPower.h	006a0990
 T3	emit ?Clone@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@EBEPAVCCreatureAct	CCreatureAction_SheatheItemToInventory_ForUnholyPower	1	1	engine/CCreatureAction_SheatheItemToInventory_ForUnholyPower.h	006a0cf0
-T3	emit ?Clone@CCreatureAction_SheatheTrophy@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_SheatheTrophy	1	1		006dfce0
 T3	emit ?Clone@CCreatureAction_ShowToSheatheTrophy@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_ShowToSheatheTrophy	1	1		006dfcb0
 T3	emit ?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ	CCreatureAction_SnapDragon	1	1	engine/CCreatureAction_SnapDragon.h	008f5060
 T3	emit ?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ	CCreatureAction_SnapDragonFast	1	1	engine/CCreatureAction_SnapDragonFast.h	008f5220
@@ -7565,12 +7560,10 @@ T3	emit ?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	S	1	1		007e748
 T3	emit ?EventScanEnd@CJoystick@@MBEXPAVCInputEventScanInfo@@@Z	S	1	1		009e41c0
 T3	emit ??_GCCreatureAction_JackScream@@UAEPAXI@Z	SPairCMember_0062e900CountedPointer_00977440	1	1		00977440
 T3	emit ??_ECCreatureAction_SheatheItemToInventory@@UAEPAXI@Z	SPairCPhysicsMeshInfoCountedPointer_006a08f0	1	1		006a08f0
-T3	emit ??_ECCreatureAction_SheatheTrophy@@UAEPAXI@Z	SPairCPhysicsMeshInfoCountedPointer_006df9b0	1	1		006df9b0
 T3	emit ??_GCCreatureAction_SitDown@@UAEPAXI@Z	SPairCPhysicsMeshInfoCountedPointer_008ac330	1	1		008ac330
 T3	emit ?OnActivate@CAIStateGroup_MazeShieldedChase@@UAEXXZ	ShieldMethods	1	1		009547d0
 T3	emit ?FrameEnd@CEngineSimulationManager@@UAEXABVCEngineComponentParams@@@Z	SimulationListsNative	1	1		00b819e0
 T3	emit ?WorldFrameUpdate@CEngineSimulationManager@@UAEX_N@Z	SimulationManagerNative	1	1		00b80790
 T3	emit ?GetSizeofClass@CEngineDef@@UAEKXZ	T	1	1		00433fd0
 T3	emit ?GetSizeofClass@CEngineVideoOptionsDef@@UAEKXZ	T	1	1		00434110
-T3	emit ?IsBlockCounter@CCombatActionBase@@MBE_NXZ	T	1	1		008562d0
 T3	emit ?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ	TeleportMethods	1	1		00954b50

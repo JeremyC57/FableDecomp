@@ -13,6 +13,13 @@
 #include "engine/CAIStateGroupBase.h"
 class CWorld; class CThingAICreature; class CThingBuilding;
 class CAIStateGroup_Clean : public CAIStateGroupBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_CLEAN_CTOR
+    // Opt-in (agent BEH12, 2026-12-06, the CleanHouse / CleanWork Allocs 0x008FFEF4 / 0x008FFF34, which call it): the default constructor
+    // ??0CAIStateGroup_Clean@@QAE@XZ (Ego_r.pdb + FableWin.pdb), user-declared public in both type records (ctorq.py; R1: declared with the PDB
+    // access), out of line in retail 0x008FDB27. Declaration only, no layout change.
+public:
+    CAIStateGroup_Clean();                                              // 0x008FDB27
+#endif
 public:
     virtual void OnReplace();                                           // slot 10 0x00917BB0 ?OnReplace@CAIStateGroup_Clean@@UAEXXZ
 protected:
@@ -28,5 +35,5 @@ protected:
     float GroundFloorZPos;                                              // +0x20 Ego_r.pdb
     bool  Initialised;                                                  // +0x24 Ego_r.pdb
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_Clean) == 0x28);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CAIStateGroup_Clean) == 0x28);
 #endif // FABLE_ENGINE_CAISTATEGROUP_CLEAN_H

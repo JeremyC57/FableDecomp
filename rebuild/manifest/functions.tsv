@@ -30306,7 +30306,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008feb3d	CAIStateGroup_MinionWander	CAIStateGroup_MinionWander	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 008feb4f	`scalar_deleting_destructor'	CAIStateGroup_MinionWander	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008feb4f.cpp
 008feb6b	CAIStateGroup_GoToBed	CAIStateGroup_GoToBed	__thiscall	undefined	1	CAIStateGroup_GoToBed *	0	yes	accepted									
-008feb97	`scalar_deleting_destructor'	CAIStateGroup_GoToBed	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CLandscapeBackgroundPatch_vectordeletingdestructor_008feb97.cpp
+008feb97	`scalar deleting destructor'	CAIStateGroup_GoToBed	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CLandscapeBackgroundPatch_vectordeletingdestructor_008feb97.cpp
 008febb3	CAIStateGroup_MinionSleep	CAIStateGroup_MinionSleep	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 008febc5	`scalar deleting destructor'	CAIStateGroup_MinionSleep	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CLandscapeBackgroundPatch_vectordeletingdestructor_008febc5.cpp
 008fec05	`scalar_deleting_destructor'	CAIStateGroup_MinionWorkInInn	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008fec05.cpp
@@ -30356,7 +30356,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008ff247	CAIStateGroup_MinionSitOnSeatBase	CAIStateGroup_MinionSitOnSeatBase	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
 008ff26b	IsStateGroupStillValid	CAIStateGroup_MinionSitOnSeatBase	__thiscall	bool	1	CAIStateGroup_MinionSitOnSeatBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAIStateGroupMinionSitOnSeatBase_IsStateGroupStillValid_008ff26b.cpp
 008ff26e	IsOwnerSubjectToRegulation	CAIStateGroup_MinionSitOnSeatBase	__thiscall	bool	1	CAIStateGroup_MinionSitOnSeatBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAIStateGroupMinionSitOnSeatBase_IsOwnerSubjectToRegulation_008ff26e.cpp
-008ff271	`scalar_deleting_destructor'	CAIStateGroup_MinionSitOnSeatBase	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ff271.cpp
+008ff271	`scalar deleting destructor'	CAIStateGroup_MinionSitOnSeatBase	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ff271.cpp
 008ff28d	CAIStateGroup_MinionSitAtWork	CAIStateGroup_MinionSitAtWork	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 008ff29f	`scalar_deleting_destructor'	CAIStateGroup_MinionSitAtWork	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ff29f.cpp
 008ff2bb	CAIStateGroup_MinionSitAtInn	CAIStateGroup_MinionSitAtInn	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
@@ -30367,7 +30367,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008ff33e	`scalar deleting destructor'	CAIStateGroup_MinionListenToStory	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ff33e.cpp
 008ff35a	CAIStateGroup_MinionSitAtHome	CAIStateGroup_MinionSitAtHome	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 008ff36c	AllowPriorityOverlap	CAIStateGroup_MinionSitAtHome	__thiscall	bool	1	CAIStateGroup_MinionSitAtHome *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAIStateGroupMinionSitAtHome_AllowPriorityOverlap_008ff36c.cpp
-008ff36f	`scalar_deleting_destructor'	CAIStateGroup_MinionSitAtHome	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ff36f.cpp
+008ff36f	`scalar deleting destructor'	CAIStateGroup_MinionSitAtHome	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ff36f.cpp
 008ff38b	CAIStateGroup_SitRoundCampfire	CAIStateGroup_SitRoundCampfire	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
 008ff3af	AllowPriorityOverlap	CAIStateGroup_SitRoundCampfire	__thiscall	bool	1	CAIStateGroup_SitRoundCampfire *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAIStateGroupSitRoundCampfire_AllowPriorityOverlap_008ff3af.cpp
 008ff3b2	`scalar_deleting_destructor'	CAIStateGroup_SitRoundCampfire	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CEngineSubPrimitiveText_scalardeletingdestructor_008ff3b2.cpp
@@ -30540,8 +30540,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009009cd	CleanupLeaf	CAIStateGroupBehaviourBase	__thiscall	void	1	CAIStateGroupBehaviourBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAIStateGroupBehaviourBase_CleanupLeaf_009009cd.cpp
 009009ce	`scalar_deleting_destructor'	CAIStateGroupBehaviourBase	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAssoc_scalardeletingdestructor_009009ce.cpp
 009009ea	CAIStateGroup_MinionBehaviourCrowdBase	CAIStateGroup_MinionBehaviourCrowdBase	__thiscall	undefined	1	CAIStateGroup_CarryCrateAndFollow *	0	yes	accepted									
-00900a2e	~CAggregate_00900a2e	_unattributed	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted									
-00900a51	`scalar_deleting_destructor'	CAIStateGroup_MinionBehaviourCrowdBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CLandscapeBackgroundPatch_vectordeletingdestructor_00900a51.cpp
+00900a2e	~CAIStateGroup_MinionBehaviourCrowdBase	CAIStateGroup_MinionBehaviourCrowdBase	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted									
+00900a51	`scalar deleting destructor'	CAIStateGroup_MinionBehaviourCrowdBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CLandscapeBackgroundPatch_vectordeletingdestructor_00900a51.cpp
 00900a6d	CAIStateGroup_MinionReactToBurglary	CAIStateGroup_MinionReactToBurglary	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
 00900a91	`scalar_deleting_destructor'	CAIStateGroup_MinionReactToBurglary	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CEngineSubPrimitiveText_scalardeletingdestructor_00900a91.cpp
 00900ab7	CAIStateGroup_MinionReactToTrespassing	CAIStateGroup_MinionReactToTrespassing	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
@@ -30716,7 +30716,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00902849	GetLeafConfrontationSpeech	CAIStateGroup_MinionBehaviourSad	__thiscall	EReactionSpeechType	1	CAIStateGroup_MinionBehaviourSad *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAIStateGroupMinionBehaviourSad_GetLeafConfrontationSpeech_00902849.cpp
 0090284d	`scalar_deleting_destructor'	CAIStateGroup_MinionBehaviourSad	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CEngineSubPrimitiveText_scalardeletingdestructor_0090284d.cpp
 00902873	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-00902885	`scalar_deleting_destructor'	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CLandscapeBackgroundPatch_vectordeletingdestructor_00902885.cpp
+00902885	`scalar deleting destructor'	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CLandscapeBackgroundPatch_vectordeletingdestructor_00902885.cpp
 00902907	CAIStateGroup_HoverWanderAroundThing	CAIStateGroup_HoverWanderAroundThing	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
 0090292b	IsCombatStateGroup	CAIStateGroup_HoverWanderAroundThing	__thiscall	bool	1	CAIStateGroup_HoverWanderAroundThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAIStateGroupHoverWanderAroundThing_IsCombatStateGroup_0090292b.cpp
 0090292e	`scalar deleting destructor'	CAIStateGroup_HoverWanderAroundThing	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
@@ -58502,3 +58502,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00432e00	NUISystemCUIIconsDef::Alloc	NUISystemCUIIconsDef	unknown	undefined	0		0			discovered	function_partition							
 0062ca20	CWorld::EAToggleViewHeroMode	CWorld	unknown	undefined	0		0			discovered	function_partition							
 0062b5b0	CWorld::EACreatureUseObject	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00902e99	CAIStateGroup_EatAtHome::Alloc	CAIStateGroup_EatAtHome	unknown	undefined	0		0			discovered	function_partition							
+00902d71	CAIStateGroup_MinionSitOnSeat::Alloc	CAIStateGroup_MinionSitOnSeat	unknown	undefined	0		0			discovered	function_partition							
+008fff34	CAIStateGroup_CleanWork::Alloc	CAIStateGroup_CleanWork	unknown	undefined	0		0			discovered	function_partition							
+00902532	CAIStateGroup_LightWorkCandle::Alloc	CAIStateGroup_LightWorkCandle	unknown	undefined	0		0			discovered	function_partition							
+008ffef4	CAIStateGroup_CleanHouse::Alloc	CAIStateGroup_CleanHouse	unknown	undefined	0		0			discovered	function_partition							

@@ -1,0 +1,4 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00902e99	CAIStateGroup_EatAtHome	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_EatAtHome.h
+00902d71	CAIStateGroup_MinionSitOnSeat	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+008fff34	CAIStateGroup_CleanWork	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_Clean.h

@@ -1,0 +1,17 @@
+address	row	kind	detail
+0x00917AF0	rsA	rename + port	row-local pad class -> member of engine/CAIStateGroup_CleanHouse.h _VIRTUAL_MODEL (landed; no header change)
+0x00946630	rsA	rename + port	free stand-in + local struct S -> member of engine/CAIStateGroup_LightWorkCandle.h _VIRTUAL_MODEL (landed; no header change)
+0x00917A10	rsA	rename	access only (protected label) in the row-local model
+0x00917B50	rsA	rename	binder: access only in the row-local base model
+0x004C9030	rsC	rename	access only (protected label) in the row-local CThing model; held for ruling 9 (HEAD's ??_7CThing already BAD)
+0x008FEB97	rsG	rename + port	thin row on a landed TU, no header change (rsG form): free stand-in -> ??_G COMDAT of the landed 0x00901F0D TU
+0x008FF271	rsG	rename + port	thin row on a landed TU, no header change: ??_G COMDAT of the landed 0x0090215C TU
+0x008FF36F	rsG	rename + port	thin row on a landed TU, no header change: ??_G COMDAT of the landed 0x009021F9 TU
+0x00900A2E	rsG	rename + port	thin row on a landed TU, no header change: implicit-dtor COMDAT of the landed 0x00902E3B TU (was a generated CAggregate)
+0x00900A51	rsG	rename + port	thin row on a landed TU, no header change: ??_G COMDAT of the landed 0x00902E3B TU
+0x00902885	rsG	rename + port	thin row on a landed TU, no header change: ??_G COMDAT of the landed 0x00902E3B TU
+0x00902E99	b1	new row	EatAtHome Alloc on the landed EatAtHome.h _VIRTUAL_MODEL + new add-only _ALLOC_DECLS opt-in
+0x00902D71	b1	new row	MinionSitOnSeat Alloc on landed headers (GETNAME_ALLOC, SitOnSeatBase _REAL_POWNER)
+0x008FFF34	b1	new row	CleanWork Alloc: no-header class declared in the row on engine/CAIStateGroup_Clean.h + new add-only _CLEAN_CTOR opt-in
+0x00902532	b2	new row	LightWorkCandle Alloc + new add-only LightHomeCandle _REAL_PCANDLE opt-in (BEH8 recipe)
+0x008FFEF4	b2	new row	CleanHouse Alloc + new add-only CleanHouse _ALLOC_DECLS and Clean _CTOR opt-ins

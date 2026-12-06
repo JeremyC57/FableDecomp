@@ -1,0 +1,3 @@
+includer	includes_row	grade	test	verdict	symbol
+008fd2ca	008feb97	RELOCATION_MATCH	PASS	OK	??1CAIStateGroup_GoToBed@@UAE@XZ
+008fd56a	008ff271	RELOCATION_MATCH	PASS	OK	??1CAIStateGroup_MinionSitOnSeatBase@@UAE@XZ

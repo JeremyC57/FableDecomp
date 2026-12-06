@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	@GetS_946630@0	008fcfa0	00946630	agent BEH12 rsA: 0x00946630 now calls 0x008FCFA0 by its landed self ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ (Ego_r + FableWin); no landed object references the made-up GetS_946630 any more
+replace	?IsRunnable@CAIStateGroup_Clean@@UAE_NXZ -> ?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ	00917a10	00917b50	agent BEH12 rsA: access respell of 0x00917A10 (Ego_r + FableWin protected); binder 0x00917B50 respelled in this run (RENAME_MAP.tsv)

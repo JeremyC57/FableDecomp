@@ -165830,7 +165830,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00900a2e'
-        Module = '_unattributed'
+        Module = 'CAIStateGroup_MinionBehaviourCrowdBase'
         Source = '00/90/unattributed_CAggregate00900a2e_00900a2e.cpp'
         TestSource = '00/90/unattributed_CAggregate00900a2e_00900a2e_test.cpp'
         PassPattern = '00900a2e_TEST PASS'
@@ -411278,6 +411278,41 @@ $catalog = @(
         TestSource = '00/62/CWorld_EACreatureUseObject_0062b5b0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0062b5b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902e99'
+        Module = 'CAIStateGroup_EatAtHome'
+        Source = '00/90/CAIStateGroupEatAtHome_Alloc_00902e99.cpp'
+        TestSource = '00/90/CAIStateGroupEatAtHome_Alloc_00902e99_test.cpp'
+        PassPattern = '00902e99_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902d71'
+        Module = 'CAIStateGroup_MinionSitOnSeat'
+        Source = '00/90/CAIStateGroupMinionSitOnSeat_Alloc_00902d71.cpp'
+        TestSource = '00/90/CAIStateGroupMinionSitOnSeat_Alloc_00902d71_test.cpp'
+        PassPattern = '00902d71_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008fff34'
+        Module = 'CAIStateGroup_CleanWork'
+        Source = '00/8f/CAIStateGroupCleanWork_Alloc_008fff34.cpp'
+        TestSource = '00/8f/CAIStateGroupCleanWork_Alloc_008fff34_test.cpp'
+        PassPattern = '008fff34_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902532'
+        Module = 'CAIStateGroup_LightWorkCandle'
+        Source = '00/90/CAIStateGroupLightWorkCandle_Alloc_00902532.cpp'
+        TestSource = '00/90/CAIStateGroupLightWorkCandle_Alloc_00902532_test.cpp'
+        PassPattern = '00902532_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ffef4'
+        Module = 'CAIStateGroup_CleanHouse'
+        Source = '00/8f/CAIStateGroupCleanHouse_Alloc_008ffef4.cpp'
+        TestSource = '00/8f/CAIStateGroupCleanHouse_Alloc_008ffef4_test.cpp'
+        PassPattern = '008ffef4_TEST PASS'
     }
 )
 

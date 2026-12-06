@@ -25,6 +25,10 @@
 class CThingAICreature;
 class CThingBuilding;
 class CWorld;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_REAL_PCANDLE   // agent BEH12: the real member's type (needs FABLE_RETAIL_CINTELLIGENTPOINTER from the row)
+#include "engine/CIntelligentPointer.h"
+class CThing;
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -42,7 +46,11 @@ protected:
     virtual bool ShouldBeLit() const;                                     // slot 15 0x00946690 ?ShouldBeLit@CAIStateGroup_LightHomeCandle@@MBE_NXZ
     virtual bool IsWorkCandle();                                          // slot 16 0x0090002C ?IsWorkCandle@CAIStateGroup_LightHomeCandle@@MAE_NXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_REAL_PCANDLE   // agent BEH12 (LightWorkCandle Alloc 0x00902532): the real member, so the compiler-generated base ctor (Ego_r + FableWin) stays out of line as retail 0x00900008 does
+    CIntelligentPointer<CThing> PCandle;                      // +0x14 (Ego_r.pdb)
+#else
     unsigned char PCandle[0x8];                              // +0x14 CIntelligentPointer<CThing>
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x0090251C CAIStateGroup_LightHomeCandle::Alloc, which tail-jumps to it): the out-of-line default
     // constructor 0x00900008 ??0CAIStateGroup_LightHomeCandle@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from

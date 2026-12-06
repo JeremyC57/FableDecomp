@@ -1,0 +1,15 @@
+address	name	evidence
+00902e99	CAIStateGroup_EatAtHome::Alloc	Landed self (PDB name sets), landing_beh12
+00902d71	CAIStateGroup_MinionSitOnSeat::Alloc	Landed self (PDB name sets), landing_beh12
+008fff34	CAIStateGroup_CleanWork::Alloc	Landed self (PDB name sets), landing_beh12
+00902532	CAIStateGroup_LightWorkCandle::Alloc	Landed self (PDB name sets), landing_beh12
+008ffef4	CAIStateGroup_CleanHouse::Alloc	Landed self (PDB name sets), landing_beh12
+008feb97	CAIStateGroup_GoToBed::`scalar deleting destructor'	Landed self (PDB name sets), landing_beh12
+008ff271	CAIStateGroup_MinionSitOnSeatBase::`scalar deleting destructor'	Landed self (PDB name sets), landing_beh12
+008ff36f	CAIStateGroup_MinionSitAtHome::`scalar deleting destructor'	Landed self (PDB name sets), landing_beh12
+00900a51	CAIStateGroup_MinionBehaviourCrowdBase::`scalar deleting destructor'	Landed self (PDB name sets), landing_beh12
+00902885	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::`scalar deleting destructor'	Landed self (PDB name sets), landing_beh12
+00900a2e	CAIStateGroup_MinionBehaviourCrowdBase::~CAIStateGroup_MinionBehaviourCrowdBase	Landed self (PDB name sets), landing_beh12
+00917af0	CAIStateGroup_CleanHouse::InitStateGroup	Landed self (PDB name sets), landing_beh12
+00946630	CAIStateGroup_LightWorkCandle::ShouldBeLit	Landed self (PDB name sets), landing_beh12
+00917a10	CAIStateGroup_Clean::IsRunnable	Landed self (PDB name sets), landing_beh12

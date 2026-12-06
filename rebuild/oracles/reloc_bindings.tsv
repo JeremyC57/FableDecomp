@@ -3633,7 +3633,7 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ?f4@@YIXPAX@Z	008fcf40	00911f00
 ??_7CAIStateGroup_FlyingThingBase@@6B@	0128f9bc	009126c0
 ??_7CCreatureAction_PickUpGoods@@6B@	0128fbf4	00916590
-?IsRunnable@CAIStateGroup_Clean@@UAE_NXZ	00917a10	00917b50
+?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ	00917a10	00917b50
 ??_7CAIStateGroup_Gaze@@6B@	0128fdec	00918190
 ??0CAIStateGroup_Gaze@@QAE@XZ	00918190	009182b0
 ??_7CAIStateGroup_GazeAtHome@@6B@	0128fe7c	009182b0
@@ -15388,7 +15388,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CAIStateGroup_MazeTutorialBattleRespondToLightning_Destruct@@YIXPAX@Z	008fdf0f	00900873
 ?CAIStateGroup_MazeTutorialBattleUseShield_Destruct@@YIXPAX@Z	008fdf0f	009008a5
 ?CAIStateGroupBehaviourBase_Destruct@@YIXPAX@Z	008fe006	009009ce
-?CAIStateGroup_MinionBehaviourCrowdBase_Destruct@@YIXPAX@Z	00900a2e	00900a51
 ??1CAIStateGroup_MinionReactToCrime@@UAE@XZ	008fe094	00900b65
 ?CAIStateGroup_MinionReactToCrimeFromSleep_Destruct@@YIXPAX@Z	008fe094	00900b93
 ??1CAIStateGroup_RangedCombatUsePreferredFirePoint@@UAE@XZ	00900f43	00900f27
@@ -15408,7 +15407,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CAIStateGroup_MeleeCombatNearby_Destruct@@YIXPAX@Z	008fd8d7	00902352
 ?CAIStateGroup_RockTroll_Destruct@@YIXPAX@Z	008fddaa	00902604
 ?CAIStateGroup_MazeTeleport_Destruct@@YIXPAX@Z	008fdf0f	009026cb
-?CAIStateGroup_MinionBehaviourPodiumEmoteNeutral_Destruct@@YIXPAX@Z	00900a2e	00902885
 ?CAIStateGroup_VersusRockTroll_Destruct@@YIXPAX@Z	008fe477	00902b86
 ?CAIStateGroup_EatAtHome_Destruct@@YIXPAX@Z	008fe5dd	00902c67
 ?CAIStateGroup_CreatureUseCoverBase_Destruct@@YIXPAX@Z	00902f71	00902f9d
@@ -33814,7 +33812,6 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?MakeFood@CAIStateGroup_ServeFood@@QAEPAVCThingObject@@PBVC3DVector@@PAVCThing@@@Z	00923510	009236c0
 ?NotifyFoodServed@CTCTavernTable@@QAEXJPAVCThing@@@Z	007b85f0	009236c0
 ?WalkTo@CAIStateGroup_ServeFood@@QAE_NVC3DVector@@VCRightHandedSet@@@Z	00922fc0	009236c0
-@GetS_946630@0	008fcfa0	00946630
 ?GetBossPhase@CTCBoss@@QBEJXZ	007aed10	0095c1f0
 ?GoToSpawnPoint@CAIStateGroup_HoverHornetQueen@@IAEXXZ	0095b020	0095c1f0
 ?PlayIdle@CAIStateGroup_HoverHornetQueen@@IAEXXZ	0095b680	0095c1f0
@@ -41172,3 +41169,6 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?GetPNearestFreeLogPile@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	00917050	00917110
 ?GetPNearestBonfire@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	009170b0	00917110
 ?Clone@CCreatureAction_SheatheTrophy@@UBEPAVCCreatureActionBase@@XZ	006dfce0	006dd980
+??1CAIStateGroup_MinionBehaviourCrowdBase@@UAE@XZ	00900a2e	00900a51
+?GetPOwnerObject@CAIStateGroup_MinionSitAtWork@@MAE_NPAPAVCThing@@@Z	0090f770	008ff271
+?IsStateGroupStillValid@CAIStateGroup_MinionSitAtWork@@MBE_NXZ	0090fbf0	008ff271

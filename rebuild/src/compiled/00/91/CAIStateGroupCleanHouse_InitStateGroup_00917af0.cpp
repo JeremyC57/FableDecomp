@@ -1,5 +1,5 @@
-// CAIStateGroup_CleanHouse::InitStateGroup(CAIBrain&, CThingAICreature&) -- reset, then register with the idle scheduler
-// Leaf: ?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z
+// CAIStateGroup_CleanHouse::InitStateGroup(const CWorld&, CThingAICreature&) -- reset, then register with the idle scheduler
+// Leaf: ?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00917AF0, length 87 bytes (+ int3 padding).
 // Callees: CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound @ 0x0040F020 (on the creature's
@@ -17,53 +17,40 @@
 //   ?RegisterIdleStateGroup@CTCIdleScheduler@@QAEXPAVCAIStateGroupBase@@W4EIdleStateGroup@@@Z (Ego_r / FableWin; retail 0x00801920, the
 //   target's own landed self) takes the MS forward enum EIdleStateGroup (no engine header defines its enumerators: the value 2 is cast);
 //   engine/ETCInterfaceType.h (included by the header) replaces the row-local empty enum.
-#include "fable_compiler.h"
+// Respell + port (agent BEH12, 2026-12-06; NAME_FIXES PRIORITY beh10 / beh11): Ego_r.pdb + FableWin.pdb
+//   ?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z (protected virtual; the Clean-family slot 13 of retail vftable
+//   0x01289A9C, cf. 0x009174D0 CAIStateGroup_Clean::InitStateGroup). Was a row-local pad class with a (CAIBrain&, CThingAICreature&) signature
+//   and made-up member names; now a member of engine/CAIStateGroup_CleanHouse.h's landed _VIRTUAL_MODEL (: engine/CAIStateGroup_Clean.h, the
+//   Ego_r.pdb members Cleaning +0x14, KneelingIntoCleaning +0x15, GroundFloorZPos +0x20, Initialised +0x24; the first argument is unused) and
+//   the component lookup is CThing::GetTC through engine/CThing.h's GETTC_EXPANDED branch, as the landed 0x009365E0 MinionWatchFires does.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE
-class CAIBrain;
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUP_CLEANHOUSE_VIRTUAL_MODEL
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CThingAICreature.h"
 #include "engine/CTCIdleScheduler.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+#include "engine/CAIStateGroup_CleanHouse.h"
 
-class CThingAICreature { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];         // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;             // +0x44
-    FABLE_FORCEINLINE bool GetInterface(long type, CTCIdleScheduler** out)
-    {
-        if (m_presentBits[type / 32] & (1 << (type % 32))) {
-            ETCInterfaceType key = (ETCInterfaceType)(type);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(key);
-            if (it == map->end() || type < it->first)
-                it = map->end();
-            *out = ((CTCIdleScheduler*)it->second);
-            return true;
-        }
-        return false;
-    }
-};
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    unsigned char _pad[0x10];               // +0x4..+0x13
-};
-
-struct CAIStateGroup_CleanHouse : CAIStateGroupBase {
-    bool m_startedCleaning;                 // +0x14
-    bool m_finishedCleaning;                // +0x15
-    unsigned char _pad2[0xa];               // +0x16..+0x1f
-    long m_cleanCount;                      // +0x20
-    bool m_registered;                      // +0x24
-    virtual void InitStateGroup(CAIBrain& brain, CThingAICreature& creature);
-};
-
-void CAIStateGroup_CleanHouse::InitStateGroup(CAIBrain& brain, CThingAICreature& creature)
+void CAIStateGroup_CleanHouse::InitStateGroup(const CWorld&, CThingAICreature& creature)
 {
-    m_registered = false;
-    m_cleanCount = 0;
-    m_startedCleaning = false;
-    m_finishedCleaning = false;
+    Initialised = false;
+    GroundFloorZPos = 0.0f;
+    Cleaning = false;
+    KneelingIntoCleaning = false;
     CTCIdleScheduler* scheduler;
-    if (creature.GetInterface(0xd3, &scheduler))
+    if (creature.GetTC(&scheduler))
         scheduler->RegisterIdleStateGroup(this, (EIdleStateGroup)2);
 }

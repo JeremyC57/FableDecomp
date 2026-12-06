@@ -1,0 +1,3 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00902532	CAIStateGroup_LightWorkCandle	RELOCATION_MATCH	strict headers + strict leaf, test PASS; BEST AFTER run rsA (slot 15 0x00946630)	engine/CAIStateGroup_LightHomeCandle.h
+008ffef4	CAIStateGroup_CleanHouse	RELOCATION_MATCH	strict headers + strict leaf, test PASS; BEST AFTER run rsA (slot 13 0x00917AF0)	engine/CAIStateGroup_CleanHouse.h engine/CAIStateGroup_Clean.h
