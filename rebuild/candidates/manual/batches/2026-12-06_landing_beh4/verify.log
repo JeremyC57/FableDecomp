@@ -1,0 +1,65 @@
+addr       parity           behav  name
+00cfabf0   RELOCATION_MATCH PASS   Alloc
+00d00590   RELOCATION_MATCH PASS   Alloc
+00d1cba0   RELOCATION_MATCH PASS   Alloc
+00d3afc0   RELOCATION_MATCH PASS   Alloc
+00d78290   RELOCATION_MATCH PASS   Alloc
+00d7c6a0   RELOCATION_MATCH PASS   Alloc
+00d87a80   RELOCATION_MATCH PASS   Alloc
+00da2f40   RELOCATION_MATCH PASS   Alloc
+00dbef70   RELOCATION_MATCH PASS   Alloc
+00debc60   RELOCATION_MATCH PASS   Alloc
+00e1d9f0   RELOCATION_MATCH PASS   Alloc
+00edacc0   RELOCATION_MATCH PASS   Alloc
+00e2ab00   RELOCATION_MATCH PASS   Alloc
+00e37630   RELOCATION_MATCH PASS   Alloc
+00e39850   RELOCATION_MATCH PASS   Alloc
+00e46a00   RELOCATION_MATCH PASS   Alloc
+00e7b290   RELOCATION_MATCH PASS   Alloc
+00ed75f0   RELOCATION_MATCH PASS   Alloc
+00ee40a0   RELOCATION_MATCH PASS   Alloc
+00d27240   RELOCATION_MATCH PASS   Alloc
+
+WINS: 20
+  00cfabf0 RELOCATION_MATCH NScript::CQ_ArenaScript::?Alloc@CQ_ArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d00590 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::?Alloc@CQ_AwakeningTheOracleScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d1cba0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::?Alloc@CQ_BountyHuntScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d3afc0 RELOCATION_MATCH NScript::CQ_FireHeartScript::?Alloc@CQ_FireHeartScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d78290 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::?Alloc@CQ_HangingTreeGoodScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d7c6a0 RELOCATION_MATCH NScript::CQ_HeroSoulsThunderScript::?Alloc@CQ_HeroSoulsThunderScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d87a80 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::?Alloc@CQ_HeroSoulsGuildmasterScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00da2f40 RELOCATION_MATCH NScript::CQ_MinionCampScript::?Alloc@CQ_MinionCampScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00dbef70 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::?Alloc@CQ_NewOakValeIntroScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00debc60 RELOCATION_MATCH NScript::CQ_RansomVictimScript::?Alloc@CQ_RansomVictimScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e1d9f0 RELOCATION_MATCH NScript::CQ_WizardBattleScript::?Alloc@CQ_WizardBattleScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00edacc0 RELOCATION_MATCH NScript::CV_TalentlessBardScript::?Alloc@CV_TalentlessBardScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e2ab00 RELOCATION_MATCH NScript::CQS_ScytheInfoScript::?Alloc@CQS_ScytheInfoScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e37630 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::?Alloc@CV_ArcheryCompetitionScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e39850 RELOCATION_MATCH NScript::CV_AssassinAttacksScript::?Alloc@CV_AssassinAttacksScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e46a00 RELOCATION_MATCH NScript::CV_BordelloScript::?Alloc@CV_BordelloScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e7b290 RELOCATION_MATCH NScript::CV_ExposeMayorScript::?Alloc@CV_ExposeMayorScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ed75f0 RELOCATION_MATCH NScript::CV_SwordInTheStoneScript::?Alloc@CV_SwordInTheStoneScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ee40a0 RELOCATION_MATCH NScript::CV_TravellingHeroesScript::?Alloc@CV_TravellingHeroesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d27240 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::?Alloc@CQ_DragonBossFightScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+
+LANDED 20 wins into src/compiled + tests + catalog + oracle
+  NScriptCQArenaScript_Alloc_00cfabf0
+  NScriptCQAwakeningTheOracleScript_Alloc_00d00590
+  NScriptCQBountyHuntScript_Alloc_00d1cba0
+  NScriptCQFireHeartScript_Alloc_00d3afc0
+  NScriptCQHangingTreeGoodScript_Alloc_00d78290
+  NScriptCQHeroSoulsThunderScript_Alloc_00d7c6a0
+  NScriptCQHeroSoulsGuildmasterScript_Alloc_00d87a80
+  NScriptCQMinionCampScript_Alloc_00da2f40
+  NScriptCQNewOakValeIntroScript_Alloc_00dbef70
+  NScriptCQRansomVictimScript_Alloc_00debc60
+  NScriptCQWizardBattleScript_Alloc_00e1d9f0
+  NScriptCVTalentlessBardScript_Alloc_00edacc0
+  NScriptCQSScytheInfoScript_Alloc_00e2ab00
+  NScriptCVArcheryCompetitionScript_Alloc_00e37630
+  NScriptCVAssassinAttacksScript_Alloc_00e39850
+  NScriptCVBordelloScript_Alloc_00e46a00
+  NScriptCVExposeMayorScript_Alloc_00e7b290
+  NScriptCVSwordInTheStoneScript_Alloc_00ed75f0
+  NScriptCVTravellingHeroesScript_Alloc_00ee40a0
+  NScriptCQDragonBossFightScript_Alloc_00d27240

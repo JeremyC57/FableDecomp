@@ -92,6 +92,15 @@ public:
         virtual void Init();
         virtual void Main();
     };
+#ifdef FABLE_RETAIL_CV_ASSASSINATTACKSSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00E39850 NScript::CV_AssassinAttacksScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // script factory ?Alloc@CV_AssassinAttacksScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+    // (Ego_r.pdb + FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Its
+    // constructor 0x00E376D0 ??0CV_AssassinAttacksScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (FableWin.pdb,
+    // one PDB) is declared above. In-class Alloc body only, no layout change.
+public:
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CV_AssassinAttacksScript(data, game); }
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(92, sizeof(NScript::CV_AssassinAttacksScript)==0xb8);

@@ -122,6 +122,15 @@ public:
     class CFH_BriarRose;                                                 // Alloc 0x00D37240
     class CFH_Villager;                                                  // Alloc 0x00D373D0
     class CFH_MemorialCutsceneMarker;                                    // Alloc 0x00D37C30
+#ifdef FABLE_RETAIL_CQ_FIREHEARTSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00D3AFC0 NScript::CQ_FireHeartScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the script
+    // factory ?Alloc@CQ_FireHeartScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Its constructor
+    // 0x00D34470 ??0CQ_FireHeartScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb) is declared above.
+    // In-class Alloc body only, no layout change.
+public:
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_FireHeartScript(data, game); }
+#endif
 };
 #ifdef FABLE_RETAIL_CQ_FIREHEARTSCRIPT_PRISONER
 // Retail opt-in (Account B p25A, row 0x00D3A4A0): the nested entity script CFH_Prisoner (Ego_r.pdb, 36 bytes = the landed Alloc
@@ -152,7 +161,7 @@ private:
 }
 FABLE_STATIC_ASSERT_AT(121, sizeof(NScript::CQ_FireHeartScript) == 0x1A4);
 #ifdef FABLE_RETAIL_CQ_FIREHEARTSCRIPT_PRISONER
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_FireHeartScript::CFH_Prisoner) == 0x24);
+FABLE_STATIC_ASSERT_AT(155, sizeof(NScript::CQ_FireHeartScript::CFH_Prisoner) == 0x24);
 #endif
 
 #endif // FABLE_RETAIL_NSCRIPT

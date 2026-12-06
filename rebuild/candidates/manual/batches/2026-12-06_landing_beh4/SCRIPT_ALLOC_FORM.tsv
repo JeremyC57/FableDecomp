@@ -1,0 +1,35 @@
+class	address	FableWin_marked_inline	FableWin_file_line	Ego_d_fileid_line	chosen_form	note
+NScript::CalextestData	0x00CD4A60	yes (has eh | marked inline)	alex_test_scripts.hpp:8	1368:8	in-class (AUTH30 R2 / nf88)	not graded this round
+NScript::CQ_ArenaScript	0x00CFABF0	yes (has eh | marked inline)	q_arena.hpp:23	12936:23	in-class (AUTH30 R2 / nf88)	graded b9
+NScript::CQ_AwakeningTheOracleScript	0x00D00590	yes (has eh | marked inline)	q_awakeningtheoracle.hpp:2	768:2	in-class (AUTH30 R2 / nf88)	graded b9
+NScript::CQ_BountyHuntScript	0x00D1CBA0	yes (has eh | marked inline)	q_bountyhunt.hpp:27	6072:27	in-class (AUTH30 R2 / nf88)	graded b9
+NScript::CQ_DragonBossFightScript	0x00D27240	yes (has eh | marked inline)	q_dragonbossfight.hpp:13	8976:13	in-class (AUTH30 R2 / nf88)	graded b11 (round four)
+NScript::CQ_EndGameFocalSitesScript	0x00D2F5F0	yes (has eh | marked inline)	q_endgamefocalsites.hpp:2	5904:2	in-class (AUTH30 R2 / nf88)	not graded this round
+NScript::CQ_FireHeartScript	0x00D3AFC0	yes (has eh | marked inline)	q_fireheart.hpp:8	5232:8	in-class (AUTH30 R2 / nf88)	graded b9
+NScript::CQ_HangingTreeGoodScript	0x00D78290	yes (has eh | marked inline)	q_hangingtreegood.hpp:2	10968:2	in-class (AUTH30 R2 / nf88)	graded b9
+NScript::CQ_HeroSoulsThunderScript	0x00D7C6A0	yes (has eh | marked inline)	q_herosoulsthunder.hpp:2	8952:2	in-class (AUTH30 R2 / nf88)	graded b9
+NScript::CQ_HeroSoulsMotherScript	0x00D84AF0	yes (has eh | marked inline)	q_herosoulsmother.hpp:2	6624:2	in-class (AUTH30 R2 / nf88)	not graded this round
+NScript::CQ_HeroSoulsGuildmasterScript	0x00D87A80	yes (has eh | marked inline)	q_herosoulsguildmaster.hpp:2	13272:2	in-class (AUTH30 R2 / nf88)	graded b9
+NScript::CQ_MinionCampScript	0x00DA2F40	yes (has eh | marked inline)	q_minioncamp.hpp:16	408:16	in-class (AUTH30 R2 / nf88)	graded b9
+NScript::CQ_NewOakValeIntroScript	0x00DBEF70	yes (has eh | marked inline)	q_newoakvaleintro.hpp:3	4920:3	in-class (AUTH30 R2 / nf88)	graded b9
+NScript::CQ_OpeningGraveyardSecretPassageScript	0x00DCBFD0	yes (has eh | marked inline)	q_openinggraveyardsecretpassage.hpp:11	7008:11	in-class (AUTH30 R2 / nf88)	not graded this round
+NScript::CQ_OrchardFarmRaidScript	0x00DD1EF0	yes (has eh | marked inline)	q_orchardfarmraid.hpp:2	2400:2	in-class (AUTH30 R2 / nf88)	not graded this round
+NScript::CQ_RansomVictimScript	0x00DEBC60	yes (has eh | marked inline)	q_ransomvictim.hpp:2	11088:2	in-class (AUTH30 R2 / nf88)	graded b9
+NScript::CQ_WizardBattleScript	0x00E1D9F0	yes (has eh | marked inline)	q_wizardbattle.hpp:17	5352:17	in-class (AUTH30 R2 / nf88)	graded b9
+NScript::CQR_EscortTraderScript	0x00E24C30	yes (has eh | marked inline)	qr_escorttrader.hpp:7	9360:7	in-class (AUTH30 R2 / nf88)	not graded this round
+NScript::CQS_ScytheInfoScript	0x00E2AB00	yes (has eh | marked inline)	qs_scytheinfo.hpp:2	10008:2	in-class (AUTH30 R2 / nf88)	graded b10
+NScript::CV_ArcheryCompetitionScript	0x00E37630	yes (has eh | marked inline)	v_archerycompetition.hpp:7	9216:7	in-class (AUTH30 R2 / nf88)	graded b10
+NScript::CV_AssassinAttacksScript	0x00E39850	yes (has eh | marked inline)	v_assassinattacks.hpp:2	8160:2	in-class (AUTH30 R2 / nf88)	graded b10
+NScript::CV_BordelloScript	0x00E46A00	yes (has eh | marked inline)	v_bordello.hpp:7	6792:7	in-class (AUTH30 R2 / nf88)	graded b10
+NScript::CV_BeardyBaldyScript	0x00E54260	yes (has eh | marked inline)	v_beardybaldy.hpp:7	6360:7	in-class (AUTH30 R2 / nf88)	not graded this round
+NScript::CV_BodyGuardScript	0x00E62730	yes (has eh | marked inline)	v_bodyguard.hpp:2	144:2	in-class (AUTH30 R2 / nf88)	not graded this round
+NScript::CV_ExposeMayorScript	0x00E7B290	yes (has eh | marked inline)	v_exposemayor.hpp:22	7632:22	in-class (AUTH30 R2 / nf88)	graded b11 (round four)
+NScript::CV_MazeResearchScript	0x00EA8690	yes (has eh | marked inline)	v_mazeresearch.hpp:7	8136:7	in-class (AUTH30 R2 / nf88)	not graded this round
+NScript::CV_SickChildScript	0x00ED0E00	yes (has eh | marked inline)	v_sickchild.hpp:2	3432:2	in-class (AUTH30 R2 / nf88)	not graded this round
+NScript::CV_SwordInTheStoneScript	0x00ED75F0	yes (has eh | marked inline)	v_swordinthestone.hpp:2	5568:2	in-class (AUTH30 R2 / nf88)	graded b11 (round four)
+NScript::CV_TalentlessBardScript	0x00EDACC0	yes (has eh | marked inline)	v_talentlessbard.hpp:2	384:2	in-class (AUTH30 R2 / nf88)	graded b9
+NScript::CV_TravellingHeroesScript	0x00EE40A0	yes (has eh | marked inline)	v_travellingheroes.hpp:2	11520:2	in-class (AUTH30 R2 / nf88)	graded b11 (round four)
+NScript::CCS_OakValeRevisitedScript	0x00EE8BE0	yes (has eh | marked inline)	cs_oakvalerevisited.hpp:7	6720:7	in-class (AUTH30 R2 / nf88)	not graded this round
+# Method: FableWin.pdb repacked with anniv/repack4k.py ($A/pdb4k/FableWin.4k.pdb), `llvm-pdbutil dump -symbols` (S_FRAMEPROC flags of each S_GPROC32 `<C>::Alloc`) and `dump -l` (file:line); Ego_d.pdb read raw with the pass 30 scanners egod_proc.py / egod_lines.py (file id:line; llvm-pdbutil lists no game modules in Ego_d). Ego_d's line equals FableWin's for every class.
+# Control: CScriptInfoManager::RegisterScripts (a .cpp function) reads `has eh` with no `marked inline`; the classes' other members (CQ_ArenaScript ctor, RegisterMain, Init, Main) read `marked inline`, so the whole level-script class lives in its .hpp, as AUTH30 found for CQ_BanditCampBossBattleScript.
+# All 167 NScript `::Alloc` procedures in FableWin are marked inline, including those of the 70 landed out-of-line level-script Alloc rows (e.g. CQ_HangingTreeEvilScript, CQ_HeroSoulsArenaScript): by this criterion they would move to the in-class form too (not done here).

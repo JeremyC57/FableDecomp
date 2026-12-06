@@ -76,9 +76,21 @@ public:
     class CDragon;
     class CDBMinion;
     class CDBSummoner;
+#ifdef FABLE_RETAIL_CQ_DRAGONBOSSFIGHTSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00D27240 NScript::CQ_DragonBossFightScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // constructor 0x00D25410 ??0CQ_DragonBossFightScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public, user-declared) and the script factory
+    // ?Alloc@CQ_DragonBossFightScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. The constructor is
+    // also declared under `#ifdef FABLE_RETAIL_DRAGON_ORIGINAL_TYPES` (with Alloc): define only one of the two. Declaration and in-class Alloc body
+    // only, no layout change.
+public:
+    CQ_DragonBossFightScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);      // 0x00D25410
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_DragonBossFightScript(data, game); }
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_DragonBossFightScript) == 0x98);
+FABLE_STATIC_ASSERT_AT(81, sizeof(NScript::CQ_DragonBossFightScript) == 0x98);
 #ifdef FABLE_RETAIL_DRAGON_ORIGINAL_TYPES
 namespace NScript {
 class CQ_DragonBossFightScript::CDragon : public CEntityScriptBase {
@@ -100,7 +112,7 @@ private:
     virtual void Main();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_DragonBossFightScript::CDragon)==0x28);
+FABLE_STATIC_ASSERT_AT(103, sizeof(NScript::CQ_DragonBossFightScript::CDragon)==0x28);
 #endif
 
 

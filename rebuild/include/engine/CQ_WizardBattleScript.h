@@ -43,6 +43,17 @@ public:
     CScriptThing Maze;                                                   // +0x5c
     CScriptThing TopOfLighthouse;                                        // +0x68
     CScriptThing MiddleOfLighthouse;                                     // +0x74
+#ifdef FABLE_RETAIL_CQ_WIZARDBATTLESCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00E1D9F0 NScript::CQ_WizardBattleScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // constructor 0x00E1A800 ??0CQ_WizardBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb; public,
+    // user-declared) and the script factory
+    // ?Alloc@CQ_WizardBattleScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Declaration and
+    // in-class Alloc body only, no layout change.
+public:
+    CQ_WizardBattleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);         // 0x00E1A800
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_WizardBattleScript(data, game); }
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(43, sizeof(NScript::CQ_WizardBattleScript) == 0x80);

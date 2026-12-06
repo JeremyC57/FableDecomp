@@ -78,6 +78,17 @@ public:
     class CEM_Rhodri;                                                    // Alloc 0x00E765D0
     class CEM_FlashLightPoint;                                           // Alloc 0x00E76730
     class CHH_CellarDoor;                                                // Alloc 0x00E76800
+#ifdef FABLE_RETAIL_CV_EXPOSEMAYORSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00E7B290 NScript::CV_ExposeMayorScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // constructor 0x00E755F0 ??0CV_ExposeMayorScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public, user-declared) and the script factory
+    // ?Alloc@CV_ExposeMayorScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb;
+    // public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Declaration and in-class Alloc
+    // body only, no layout change.
+public:
+    CV_ExposeMayorScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);          // 0x00E755F0
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CV_ExposeMayorScript(data, game); }
+#endif
 };
 #ifdef FABLE_RETAIL_CV_EXPOSEMAYORSCRIPT_CEM_SHERIFF
 // Retail opt-in (chunk 808): nested CEM_Sheriff (Ego_r.pdb, 32 bytes): CEntityScriptBase (0x14), ParentClass +0x14, PMasterData +0x18,
@@ -121,13 +132,13 @@ private:
 };
 #endif
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_ExposeMayorScript) == 0xA0);
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_ExposeMayorScript::CEM_SuspiciousVillager) == 0x20);
+FABLE_STATIC_ASSERT_AT(124, sizeof(NScript::CV_ExposeMayorScript) == 0xA0);
+FABLE_STATIC_ASSERT_AT(125, sizeof(NScript::CV_ExposeMayorScript::CEM_SuspiciousVillager) == 0x20);
 #ifdef FABLE_RETAIL_CV_EXPOSEMAYORSCRIPT_CEM_SHERIFF
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_ExposeMayorScript::CEM_Sheriff) == 0x20);
+FABLE_STATIC_ASSERT_AT(127, sizeof(NScript::CV_ExposeMayorScript::CEM_Sheriff) == 0x20);
 #endif
 #ifdef FABLE_RETAIL_CV_EXPOSEMAYORSCRIPT_CEM_RHODRI
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_ExposeMayorScript::CEM_Rhodri) == 0x20);
+FABLE_STATIC_ASSERT_AT(130, sizeof(NScript::CV_ExposeMayorScript::CEM_Rhodri) == 0x20);
 #endif
 
 #endif // FABLE_RETAIL_NSCRIPT

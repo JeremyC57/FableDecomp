@@ -114,6 +114,15 @@ public:
     CTimer BoastTime;
     bool BoastQuestInfoDisplayed;
     std::vector<TeleportData> TeleportInfo;
+#ifdef FABLE_RETAIL_CQ_BOUNTYHUNTSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00D1CBA0 NScript::CQ_BountyHuntScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the script
+    // factory ?Alloc@CQ_BountyHuntScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Its constructor
+    // 0x00D12CB0 ??0CQ_BountyHuntScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (FableWin.pdb, one PDB) is declared above.
+    // In-class Alloc body only, no layout change.
+public:
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_BountyHuntScript(data, game); }
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(102, sizeof(NScript::CQ_BountyHuntScript)==0x94);

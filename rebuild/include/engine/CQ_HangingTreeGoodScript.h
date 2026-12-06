@@ -84,9 +84,18 @@ public:
     std::vector<CCharString,std::allocator<CCharString> > RegionsWhereSpawned; // +0xb8
     std::vector<CCharString,std::allocator<CCharString> > AreasSpawnedIn; // +0xc4
     std::vector<float,std::allocator<float> > GuardsHealthVector; // +0xd0
+#ifdef FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00D78290 NScript::CQ_HangingTreeGoodScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // script factory ?Alloc@CQ_HangingTreeGoodScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+    // (Ego_r.pdb + FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Its
+    // constructor 0x00D6EF20 ??0CQ_HangingTreeGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb) is
+    // declared above. In-class Alloc body only, no layout change.
+public:
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_HangingTreeGoodScript(data, game); }
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HangingTreeGoodScript)==0xdc);
+FABLE_STATIC_ASSERT_AT(89, sizeof(NScript::CQ_HangingTreeGoodScript)==0xdc);
 #if defined(FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT) && defined(FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_GUARD)
 // Retail opt-in FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_GUARD (chunk 805): the full CHTG_Guard entity (needs
 // FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT). Ego_r.pdb layout (struct_layouts_egor.tsv): 28 bytes, ParentClass +0x14, PMasterData +0x18,
@@ -108,6 +117,6 @@ protected:
     CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HangingTreeGoodScript::CHTG_Guard)==0x1c);
+FABLE_STATIC_ASSERT_AT(111, sizeof(NScript::CQ_HangingTreeGoodScript::CHTG_Guard)==0x1c);
 #endif
 #endif

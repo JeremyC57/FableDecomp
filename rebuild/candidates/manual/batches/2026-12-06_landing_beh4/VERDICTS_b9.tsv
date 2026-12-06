@@ -1,0 +1,13 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00cfabf0	NScript::CQ_ArenaScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CQ_ArenaScript.h
+00d00590	NScript::CQ_AwakeningTheOracleScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CQ_AwakeningTheOracleScript.h
+00d1cba0	NScript::CQ_BountyHuntScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CQ_BountyHuntScript.h
+00d3afc0	NScript::CQ_FireHeartScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CQ_FireHeartScript.h
+00d78290	NScript::CQ_HangingTreeGoodScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CQ_HangingTreeGoodScript.h
+00d7c6a0	NScript::CQ_HeroSoulsThunderScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CQ_HeroSoulsThunderScript.h
+00d87a80	NScript::CQ_HeroSoulsGuildmasterScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CQ_HeroSoulsGuildmasterScript.h
+00da2f40	NScript::CQ_MinionCampScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CQ_MinionCampScript.h
+00dbef70	NScript::CQ_NewOakValeIntroScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CQ_NewOakValeIntroScript.h
+00debc60	NScript::CQ_RansomVictimScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CQ_RansomVictimScript.h
+00e1d9f0	NScript::CQ_WizardBattleScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CQ_WizardBattleScript.h
+00edacc0	NScript::CV_TalentlessBardScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/NScript_CV_TalentlessBardScript.h

@@ -84,7 +84,18 @@ public:
         CCharString lastRandomSpeech3;                                   // +0x28
     };
 #endif
+#ifdef FABLE_RETAIL_CV_TALENTLESSBARDSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00EDACC0 NScript::CV_TalentlessBardScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // constructor 0x00ED76E0 ??0CV_TalentlessBardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb; public,
+    // user-declared) and the script factory
+    // ?Alloc@CV_TalentlessBardScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Declaration and
+    // in-class Alloc body only, no layout change.
+public:
+    CV_TalentlessBardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);       // 0x00ED76E0
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CV_TalentlessBardScript(data, game); }
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_TalentlessBardScript) == 0xe4);
+FABLE_STATIC_ASSERT_AT(89, sizeof(NScript::CV_TalentlessBardScript) == 0xe4);
 #endif

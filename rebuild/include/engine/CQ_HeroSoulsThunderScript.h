@@ -37,6 +37,15 @@ public:
     bool JackSpoken;                                                     // +0x4a
     std::map<CCharString, CCharString> csargs;                           // +0x4c
     class CHeroThunder;                                                  // Alloc 0x00D7B400
+#ifdef FABLE_RETAIL_CQ_HEROSOULSTHUNDERSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00D7C6A0 NScript::CQ_HeroSoulsThunderScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // script factory ?Alloc@CQ_HeroSoulsThunderScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+    // (Ego_r.pdb + FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Its
+    // constructor 0x00D7ACB0 ??0CQ_HeroSoulsThunderScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb) is
+    // declared above. In-class Alloc body only, no layout change.
+public:
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_HeroSoulsThunderScript(data, game); }
+#endif
 };
 class CQ_HeroSoulsThunderScript::CHeroThunder : public CEntityScriptBase {
 public:
@@ -50,8 +59,8 @@ protected:
     CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HeroSoulsThunderScript) == 0x58);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HeroSoulsThunderScript::CHeroThunder) == 0x1c);
+FABLE_STATIC_ASSERT_AT(53, sizeof(NScript::CQ_HeroSoulsThunderScript) == 0x58);
+FABLE_STATIC_ASSERT_AT(54, sizeof(NScript::CQ_HeroSoulsThunderScript::CHeroThunder) == 0x1c);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_HEROSOULSTHUNDERSCRIPT_H

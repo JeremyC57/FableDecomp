@@ -65,6 +65,18 @@ public:
     class CATO_MagicBarrier;                                             // Alloc 0x00CFD5D0
     class CFinalSummoner;                                                // Alloc 0x00CFDCA0
     class CPretendGuard;                                                 // Alloc 0x00CFCBD0
+#ifdef FABLE_RETAIL_CQ_AWAKENINGTHEORACLESCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00D00590 NScript::CQ_AwakeningTheOracleScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // constructor 0x00CFAD30 ??0CQ_AwakeningTheOracleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb;
+    // public, user-declared) and the script factory
+    // ?Alloc@CQ_AwakeningTheOracleScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. The constructor is
+    // also declared under `#ifdef FABLE_RETAIL_SCYTHE_BEFORE_TABLETS_PASS27`: define only one of the two. Declaration and in-class Alloc
+    // body only, no layout change.
+public:
+    CQ_AwakeningTheOracleScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);   // 0x00CFAD30
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_AwakeningTheOracleScript(data, game); }
+#endif
 };
 #ifdef FABLE_RETAIL_CQ_AWAKENINGTHEORACLESCRIPT_CORACLETABLET
 // Retail opt-in (chunk 789): the nested entity script COracleTablet (Ego_r.pdb, 0x20: ParentClass +0x14, PMasterData +0x18,

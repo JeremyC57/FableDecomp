@@ -114,10 +114,21 @@ public:
     class CMCSpawnPoint;                                                 // Alloc 0x00D9ED50
     class CMCMinion;                                                     // Alloc 0x00D9F0B0
     class CFadeinSummoner;                                               // Alloc 0x00D9F5B0
+#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00DA2F40 NScript::CQ_MinionCampScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // constructor 0x00D9E210 ??0CQ_MinionCampScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb; public,
+    // user-declared) and the script factory
+    // ?Alloc@CQ_MinionCampScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb;
+    // public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Declaration and in-class Alloc
+    // body only, no layout change.
+public:
+    CQ_MinionCampScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);           // 0x00D9E210
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_MinionCampScript(data, game); }
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionCampScript) == 0xAC);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionCampScript::CBriarRose) == 0x50);
+FABLE_STATIC_ASSERT_AT(119, sizeof(NScript::CQ_MinionCampScript) == 0xAC);
+FABLE_STATIC_ASSERT_AT(120, sizeof(NScript::CQ_MinionCampScript::CBriarRose) == 0x50);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_MINIONCAMPSCRIPT_H

@@ -119,7 +119,16 @@ public:
     private:
         virtual void Init();virtual void Main();
     };
+#ifdef FABLE_RETAIL_CV_BORDELLOSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00E46A00 NScript::CV_BordelloScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the script
+    // factory ?Alloc@CV_BordelloScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Its constructor
+    // 0x00E398F0 ??0CV_BordelloScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb) is
+    // declared above. In-class Alloc body only, no layout change.
+public:
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CV_BordelloScript(data, game); }
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_BordelloScript)==0xc0);
+FABLE_STATIC_ASSERT_AT(124, sizeof(NScript::CV_BordelloScript)==0xc0);
 #endif

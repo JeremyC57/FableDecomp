@@ -259,8 +259,19 @@ public:
         virtual void OnPersist(CPersistContext&);
         virtual void Main();
     };
+#ifdef FABLE_RETAIL_CQ_ARENASCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00CFABF0 NScript::CQ_ArenaScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the constructor
+    // 0x00CFA660 ??0CQ_ArenaScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb; public,
+    // user-declared) and the script factory
+    // ?Alloc@CQ_ArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb;
+    // public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Declaration and in-class Alloc
+    // body only, no layout change.
+public:
+    CQ_ArenaScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);                // 0x00CFA660
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_ArenaScript(data, game); }
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_ArenaScript)==0x11c);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_ArenaScript::CCellWhisper)==0x1c);
+FABLE_STATIC_ASSERT_AT(264, sizeof(NScript::CQ_ArenaScript)==0x11c);
+FABLE_STATIC_ASSERT_AT(265, sizeof(NScript::CQ_ArenaScript::CCellWhisper)==0x1c);
 #endif

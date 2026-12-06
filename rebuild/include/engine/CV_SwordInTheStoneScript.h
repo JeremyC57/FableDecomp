@@ -59,9 +59,20 @@ public:
     CTimer CrowdSwordTimer;                                              // +0x7c
     class CSwordOfStrength;                                              // Alloc 0x00ED5130
     class CSwordCrowd;                                                   // Alloc 0x00ED5260
+#ifdef FABLE_RETAIL_CV_SWORDINTHESTONESCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00ED75F0 NScript::CV_SwordInTheStoneScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // constructor 0x00ED4AA0 ??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public, user-declared) and the script factory
+    // ?Alloc@CV_SwordInTheStoneScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Declaration and
+    // in-class Alloc body only, no layout change.
+public:
+    CV_SwordInTheStoneScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);      // 0x00ED4AA0
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CV_SwordInTheStoneScript(data, game); }
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_SwordInTheStoneScript) == 0x80);
+FABLE_STATIC_ASSERT_AT(64, sizeof(NScript::CV_SwordInTheStoneScript) == 0x80);
 #ifdef FABLE_RETAIL_CV_SWORDINTHESTONESCRIPT_ENTITIES
 // Retail opt-in (chunk 803): the sword crowd entity script. Ego_r.pdb CSwordCrowd (struct_layouts_egor.tsv, 28 bytes: ParentClass
 // +0x14, PMasterData +0x18; the landed Alloc 0x00ED5260). Entity vtable 0x012F3174: 0 scalar deleting dtor 0x00ED5320, 1 Main
@@ -81,7 +92,7 @@ protected:
     CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_SwordInTheStoneScript::CSwordCrowd) == 0x1c);
+FABLE_STATIC_ASSERT_AT(84, sizeof(NScript::CV_SwordInTheStoneScript::CSwordCrowd) == 0x1c);
 #endif
 
 #endif // FABLE_RETAIL_NSCRIPT

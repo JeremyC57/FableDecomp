@@ -121,6 +121,15 @@ public:
     class CNOVI_Barrel;                                                  // Alloc 0x00DB7D00
     class CNOVI_CreatedBeetle;                                           // Alloc 0x00DB7FF0
 #endif
+#ifdef FABLE_RETAIL_CQ_NEWOAKVALEINTROSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00DBEF70 NScript::CQ_NewOakValeIntroScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // script factory ?Alloc@CQ_NewOakValeIntroScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+    // (Ego_r.pdb + FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Its
+    // constructor 0x00DAAC00 ??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb) is
+    // declared above. In-class Alloc body only, no layout change.
+public:
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_NewOakValeIntroScript(data, game); }
+#endif
 };
 #pragma pack(pop)
 // The villager entity script (Ego_r.pdb CNOVI_Villager, 32 bytes: ParentClass +0x14, PMasterData +0x18, HeroDidHitMe +0x1c; the
@@ -423,11 +432,11 @@ protected:
     CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman) == 0x1c);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_NewOakValeIntroScript::CNOVI_BookTrader) == 0x20);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_NewOakValeIntroScript::CNOVI_Barrel) == 0x1c);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_NewOakValeIntroScript::CNOVI_CreatedBeetle) == 0x1c);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_NewOakValeIntroScript::COVI_DeadFather) == 0x1c);
+FABLE_STATIC_ASSERT_AT(426, sizeof(NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman) == 0x1c);
+FABLE_STATIC_ASSERT_AT(427, sizeof(NScript::CQ_NewOakValeIntroScript::CNOVI_BookTrader) == 0x20);
+FABLE_STATIC_ASSERT_AT(428, sizeof(NScript::CQ_NewOakValeIntroScript::CNOVI_Barrel) == 0x1c);
+FABLE_STATIC_ASSERT_AT(429, sizeof(NScript::CQ_NewOakValeIntroScript::CNOVI_CreatedBeetle) == 0x1c);
+FABLE_STATIC_ASSERT_AT(430, sizeof(NScript::CQ_NewOakValeIntroScript::COVI_DeadFather) == 0x1c);
 #endif
 FABLE_STATIC_ASSERT_AT(354, sizeof(NScript::CQ_NewOakValeIntroScript) == 0x10c);
 FABLE_STATIC_ASSERT_AT(355, sizeof(NScript::CQ_NewOakValeIntroScript::CNOVI_Villager) == 0x20);

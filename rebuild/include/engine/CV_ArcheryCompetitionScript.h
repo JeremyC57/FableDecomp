@@ -161,6 +161,18 @@ public:
     private:
         virtual void Main();
     };
+#ifdef FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00E37630 NScript::CV_ArcheryCompetitionScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // constructor 0x00E32350 ??0CV_ArcheryCompetitionScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public, user-declared) and the script factory
+    // ?Alloc@CV_ArcheryCompetitionScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. The constructor is
+    // also declared under `#ifdef FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_CTOR`: define only one of the two. Declaration and in-class
+    // Alloc body only, no layout change.
+public:
+    CV_ArcheryCompetitionScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);   // 0x00E32350
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CV_ArcheryCompetitionScript(data, game); }
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(150, sizeof(NScript::CV_ArcheryCompetitionScript) == 0xa4);

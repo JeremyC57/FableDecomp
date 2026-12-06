@@ -1,0 +1,5 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00e2ab00	NScript::CQS_ScytheInfoScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CQS_ScytheInfoScript.h
+00e37630	NScript::CV_ArcheryCompetitionScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CV_ArcheryCompetitionScript.h
+00e39850	NScript::CV_AssassinAttacksScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CV_AssassinAttacksScript.h
+00e46a00	NScript::CV_BordelloScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CV_BordelloScript.h

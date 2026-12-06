@@ -205,8 +205,19 @@ public:
         virtual void OnPredicateFail();
         virtual void Main();
     };
+#ifdef FABLE_RETAIL_CQ_RANSOMVICTIMSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00DEBC60 NScript::CQ_RansomVictimScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // constructor 0x00DE0320 ??0CQ_RansomVictimScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb; public,
+    // user-declared) and the script factory
+    // ?Alloc@CQ_RansomVictimScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Declaration and
+    // in-class Alloc body only, no layout change.
+public:
+    CQ_RansomVictimScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);         // 0x00DE0320
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_RansomVictimScript(data, game); }
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_RansomVictimScript)==0xbc);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_RansomVictimScript::CVictimsBrotherHelper)==0x1c);
+FABLE_STATIC_ASSERT_AT(210, sizeof(NScript::CQ_RansomVictimScript)==0xbc);
+FABLE_STATIC_ASSERT_AT(211, sizeof(NScript::CQ_RansomVictimScript::CVictimsBrotherHelper)==0x1c);
 #endif

@@ -192,6 +192,17 @@ public:
     protected:
         NScript::CQ_SunnyvaleMasterData * PMasterData;
     };
+#ifdef FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00EE40A0 NScript::CV_TravellingHeroesScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // constructor 0x00EDEBA0 ??0CV_TravellingHeroesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public, user-declared) and the script factory
+    // ?Alloc@CV_TravellingHeroesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Declaration and
+    // in-class Alloc body only, no layout change.
+public:
+    CV_TravellingHeroesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);     // 0x00EDEBA0
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CV_TravellingHeroesScript(data, game); }
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(185, sizeof(NScript::CV_TravellingHeroesScript) == 0x8c);

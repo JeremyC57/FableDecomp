@@ -43,9 +43,20 @@ public:
     class CWaitingGuardInWoods;                                          // Alloc 0x00D86560
     class CHSG_DistanceChecker;                                          // Alloc 0x00D86980
     class CSoulInfoAcolyte;                                              // Alloc 0x00D86B60
+#ifdef FABLE_RETAIL_CQ_HEROSOULSGUILDMASTERSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00D87A80 NScript::CQ_HeroSoulsGuildmasterScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form):
+    // the constructor 0x00D84B50 ??0CQ_HeroSoulsGuildmasterScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+    // (Ego_r.pdb + FableWin.pdb; public, user-declared) and the script factory
+    // ?Alloc@CQ_HeroSoulsGuildmasterScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Declaration and
+    // in-class Alloc body only, no layout change.
+public:
+    CQ_HeroSoulsGuildmasterScript(CScriptDataBase* data, CGameScriptInterfaceBase& game); // 0x00D84B50
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_HeroSoulsGuildmasterScript(data, game); }
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HeroSoulsGuildmasterScript) == 0x64);
+FABLE_STATIC_ASSERT_AT(48, sizeof(NScript::CQ_HeroSoulsGuildmasterScript) == 0x64);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_HEROSOULSGUILDMASTERSCRIPT_H
