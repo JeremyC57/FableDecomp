@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?DivideByGameSpeed@CDisplayEngine@@SGMM@Z	00415fd3	00702c60	agent BEH28 uWF: made-up binder spelling of the 0x00702C60 local model (no PDB set has it); the port binds 0x00415FD3 as its new self ?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z (Ego_r + FableWin)
+delete	?DivideByGameSpeed@@YGMM@Z	00415fd3	0096f570	agent BEH28 uWF: made-up binder spelling of the 0x0096F570 local model (the old self of 0x00415FD3; no PDB set has it); the port binds 0x00415FD3 as its new self ?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z

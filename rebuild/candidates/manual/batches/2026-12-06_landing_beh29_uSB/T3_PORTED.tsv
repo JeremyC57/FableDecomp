@@ -1,0 +1,3 @@
+source	line	address	status
+nf296	355	0x008018b0	the line's remaining item "Left: 0x00833010" is this run's port of 0x00833010 (binds ?Clear@CTCIdleScheduler@@QAEXXZ): the coordinator may close it
+nf314	1257	0x004C7AA0	the census FREE line: this run respells 0x004C7AA0 off the free stand-in onto ?GetWorld@CThing@@IAEAAVCWorld@@XZ; 0x004C7AA0 stays split on the made-up binders of 0x00661ED0 / 0x00834760 (HELD.tsv), so the coordinator decides whether the line closes

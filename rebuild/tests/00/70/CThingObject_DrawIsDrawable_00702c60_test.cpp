@@ -1,17 +1,17 @@
-// Behaviour test for 00702c60: body copied from src/00702c60.cpp (CThingObject::DrawIsDrawable), base test / engine / DivideByGameSpeed stubbed.
+// Behaviour test for 00702c60: body as rows/00702c60.cpp (CThingObject::DrawIsDrawable), base test / PeekComponent / ConvertWFToSeconds stubbed.
 #include <cstdio>
 #include <cstring>
 #include <new>
 static int fails = 0;
 #define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
 static float g_gameSpeed; static int g_divCalls; static float g_divArg;
-class CDisplayEngine { public:
-    static float __stdcall DivideByGameSpeed(float value) { ++g_divCalls; g_divArg = value; return value / g_gameSpeed; }
+class CMainGameComponent { public:
+    static float __fastcall ConvertWFToSeconds(float value) { ++g_divCalls; g_divArg = value; return value / g_gameSpeed; }
 };
-static bool g_baseDrawable; static int g_engineCalls; static CDisplayEngine g_engine;
+static bool g_baseDrawable; static int g_engineCalls; static CMainGameComponent g_engine;
 class CThing { public:
     virtual void v00() {}
-    CDisplayEngine* GetDisplayEngine() { ++g_engineCalls; return &g_engine; }
+    const CMainGameComponent& PeekComponent() const { ++g_engineCalls; return g_engine; }
     virtual bool DrawIsDrawable() { return g_baseDrawable; }
 };
 class CThingObject : public CThing { public:
@@ -23,7 +23,7 @@ class CThingObject : public CThing { public:
 bool CThingObject::DrawIsDrawable()
 {
     if (CThing::DrawIsDrawable()) {
-        if (DiesOff && GetDisplayEngine()->DivideByGameSpeed((float)DieOffTimer) < 5.0f)
+        if (DiesOff && PeekComponent().ConvertWFToSeconds((float)DieOffTimer) < 5.0f)
             return (DieOffTimer & 1) ? true : false;
         return true;
     }

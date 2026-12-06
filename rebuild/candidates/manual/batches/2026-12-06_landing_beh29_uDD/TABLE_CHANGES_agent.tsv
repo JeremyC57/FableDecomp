@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetDisplayEngine@CThing@@QBEPAVCDisplayEngine@@XZ	004c7a70	00702c60	agent BEH29 uDD (after uWF): made-up binder spelling emitted by the local models of 0x00702C60 (ported in uWF), 0x0083B9F0, 0x0083BE50 and 0x0083D100 (ported here); callsites.py on 0x004C7A70: no other landed caller emits it; the ports bind ?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ (Ego_r + FableWin)

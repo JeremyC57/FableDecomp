@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?GetDisplayEngine@CThingAICreature@@QAEPAVCDisplayEngine@@XZ	004c7a70	00833010	agent BEH29 uSB: made-up binder spelling of the 0x00833010 local model (no PDB set has it); the port binds 0x004C7A70 self ?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ (Ego_r + FableWin)
+delete	?GetPlayerManager@CThingAICreature@@QAEPAVCPlayerManager@@XZ	004c7a00	00833010	agent BEH29 uSB: made-up binder spelling of the 0x00833010 local model; the port binds ?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ (Ego_r + FableWin)
+delete	?OnNewBrain_008018b0@CTCIdleScheduler@@QAEXXZ	008018b0	00833010	agent BEH29 uSB: made-up binder spelling of the 0x00833010 local model; the port binds ?Clear@CTCIdleScheduler@@QAEXXZ (Ego_r + FableWin)
+delete	?PeekWorld@CThingAICreature@@QAEPAVCWorld@@XZ	004c7aa0	00833010	agent BEH29 uSB: made-up binder spelling of the 0x00833010 local model; the port binds 0x004C7AA0's new self ?GetWorld@CThing@@IAEAAVCWorld@@XZ (Ego_r + FableWin)
+delete	?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ	004c7a00	0083c800	agent BEH29 uSB: made-up binder spelling emitted by 0x0083C800 and 0x0083CA90 (local CThing models); both rebound in place to ?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ (callsites.py: no other landed caller emits it)

@@ -30580,7 +30580,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00415fd3'
-        Module = '_global'
+        Module = 'CMainGameComponent'
         Source = '00/41/global_DivideByGameSpeed_00415fd3.cpp'
         TestSource = '00/41/global_DivideByGameSpeed_00415fd3_test.cpp'
         PassPattern = 'OK_0x00415fd3'
@@ -30944,7 +30944,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004c7aa0'
-        Module = '_global'
+        Module = 'CThing'
         Source = '00/4c/CViewBase_GetDisplayEngine_004c7aa0.cpp'
         TestSource = '00/4c/CViewBase_GetDisplayEngine_004c7aa0_test.cpp'
         PassPattern = 'OK_0x004c7aa0'

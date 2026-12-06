@@ -1482,6 +1482,7 @@ address	set	witnessed_by_other_row	symbol
 00535ab0	egod	n	??_GCComponent@NUISystem@@W3AEPAXI@Z
 0053c9bc	fablewin	y	??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ
 0053ca3c	fablewin	y	?push_front@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXABQAVCList@NUISystem@@@Z
+0053cb7f	fablewin	n	??_G?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEPAXI@Z
 0053cb9b	fablewin	y	??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@ABV01@@Z
 0053e8a0	fablewin	n	?IsClickable@CMenuEntry@NUISystem@@UBE_NXZ
 0053e8c0	egod	n	??_GCMenuEntry@NUISystem@@W3AEPAXI@Z

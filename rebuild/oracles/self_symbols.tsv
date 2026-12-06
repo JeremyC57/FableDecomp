@@ -205,7 +205,7 @@ address	symbol	status	leaf_given
 00415e50	??0CNetworkServer@@QAE@XZ	RELOCATION_MATCH	??0CNetworkServer@
 00415e67	?ScalarDeletingDestructor@CNetworkServer@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00415e84	?Hook@T@@QAEXXZ	MATCH	sub_00415e84
-00415fd3	?DivideByGameSpeed@@YGMM@Z	RELOCATION_MATCH	DivideByGameSpeed
+00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	RELOCATION_MATCH	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z
 00416202	?UpdateAverageFrameDuration@CMainGameComponent@@IAEXN@Z	RELOCATION_MATCH	?UpdateAverageFrameDuration@CMainGameComponent@@IAEXN@Z
 00416268	?BeginInputLoading@@YGXH@Z	RELOCATION_MATCH	BeginInputLoading
 0041627f	?BeginInputLoading@@YGXH@Z	RELOCATION_MATCH	BeginInputLoading
@@ -2741,7 +2741,7 @@ address	symbol	status	leaf_given
 004c7930	?CThing_IsLevelLess@@YI_NPBVCThing@@@Z	MATCH	IsLevelLess
 004c7950	?GetPhysPos@CThing@@QBE?AVC3DVector@@XZ	MATCH	GetPhysPos
 004c7a80	?CAnimateThing_GetMeshBank@@YIPAVCMeshDataBank@@PAVCAnimateThing@@@Z	RELOCATION_MATCH	GetMeshBank
-004c7aa0	?GetDisplayEngine@@YAPAVCDisplayEngine@@XZ	RELOCATION_MATCH	GetDisplayEngine
+004c7aa0	?GetWorld@CThing@@IAEAAVCWorld@@XZ	RELOCATION_MATCH	?GetWorld@CThing@@IAEAAVCWorld@@XZ
 004c7ac0	?AddToRenderList@CThing@@QAEXXZ	RELOCATION_MATCH	?AddToRenderList@CThing@@QAEXXZ
 004c7bd0	?IsForceNoSerialise@CThing@@QBE_NXZ	MATCH	?IsForceNoSerialise@CThing@@QBE_NXZ
 004c7bf0	?IsFrameUpdated@CThing@@UBE_NXZ	MATCH	?IsFrameUpdated@CThing@@UBE_NXZ
@@ -9177,7 +9177,7 @@ address	symbol	status	leaf_given
 00702b10	?vfunc_6@CTCDayOrNightOnlySupport@@QAEXXZ	RELOCATION_MATCH	vfunc_6
 00702bd0	?GetClassTypeName@CTCDayOrNightOnlySupport@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCDayOrNightOnlySupport@@UBE?AVCCharString@@XZ
 00702bf0	?ScalarDeletingDestructor@CTCDayOrNightOnlySupport@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00702c60	?DrawIsDrawable@CThingObject@@UBE_NXZ	RELOCATION_MATCH	DrawIsDrawable
+00702c60	?DrawIsDrawable@CThingObject@@UBE_NXZ	RELOCATION_MATCH	?DrawIsDrawable@CThingObject@@UBE_NXZ
 00702ce0	?ResetDieOffTimer@CThingObject@@QAEXXZ	MATCH	ResetDieOffTimer
 00702d00	?GetFloorMaterial@CThingObject@@UBEJXZ	MATCH	?GetFloorMaterial@CThingObject@@UBEJXZ
 00703010	?UseHighDetailQuadTree@CThingObject@@UBE_NXZ	MATCH	UseHighDetailQuadTree
@@ -12368,7 +12368,7 @@ address	symbol	status	leaf_given
 00832840	?OnCollision@CThingAICreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingAICreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
 008328d0	?OnHeroPush@CThingAICreature@@QAEXABVCThing@@MABVC3DVector@@@Z	RELOCATION_MATCH	OnHeroPush
 00832e60	?OnDie@CThingAICreature@@UAEXXZ	RELOCATION_MATCH	?OnDie@CThingAICreature@@UAEXXZ
-00833010	?SetNewBrain@CThingAICreature@@QAEXV?$CDefPointer@$$CBVCBrainDef@@@@@Z	RELOCATION_MATCH	SetNewBrain
+00833010	?SetNewBrain@CThingAICreature@@QAEXV?$CDefPointer@$$CBVCBrainDef@@@@@Z	RELOCATION_MATCH	?SetNewBrain@CThingAICreature@@QAEXV?$CDefPointer@$$CBVCBrainDef@@@@@Z
 008330d0	?AutoSetupSexuality@CThingAICreature@@QAEXM@Z	RELOCATION_MATCH	AutoSetupSexuality
 00833390	?GetSleepTimes@CThingAICreature@@QBEXAAJ0@Z	RELOCATION_MATCH	?GetSleepTimes@CThingAICreature@@QBEXAAJ0@Z
 00833710	?RequiresAutoPlacement@CThingAICreature@@QAE_NXZ	RELOCATION_MATCH	RequiresAutoPlacement
@@ -12434,7 +12434,7 @@ address	symbol	status	leaf_given
 0083b610	?OnCreate@CThingVillage@@MAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingVillage@@MAE_NXZ
 0083b970	?GetDef_0083b970@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CThingVillageDef>
 0083b9e0	?WorldUpdate@CThingHolySite@@UAE_NXZ	RELOCATION_MATCH	?WorldUpdate@CThingHolySite@@UAE_NXZ
-0083b9f0	?DrawIsDrawable@CThingHolySite@@UBE_NXZ	RELOCATION_MATCH	DrawIsDrawable
+0083b9f0	?DrawIsDrawable@CThingHolySite@@UBE_NXZ	RELOCATION_MATCH	?DrawIsDrawable@CThingHolySite@@UBE_NXZ
 0083ba20	?OnCreate@CThingHolySite@@MAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingHolySite@@MAE_NXZ
 0083ba70	?DrawPreparePrimitivesForRendering@CThingHolySite@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	DrawPreparePrimitivesForRendering
 0083bab0	?ConstructFromParams@CThingHolySite@@IAE_NJABVC3DVector@@J_N@Z	RELOCATION_MATCH	?ConstructFromParams@CThingHolySite@@IAE_NJABVC3DVector@@J_N@Z
@@ -12445,7 +12445,7 @@ address	symbol	status	leaf_given
 0083be20	?OnCreate@CThingSwitch@@UAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingSwitch@@UAE_NXZ
 0083be30	?DrawPreparePrimitivesForRendering@CThingSwitch@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	MATCH	?DrawPreparePrimitivesForRendering@CThingSwitch@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
 0083be40	?DrawGetEditDrawInfo@CThingSwitch@@UBE_NMPAVCEditEngineDrawInfo@@@Z	MATCH	?DrawGetEditDrawInfo@CThingSwitch@@UBE_NMPAVCEditEngineDrawInfo@@@Z
-0083be50	?DrawIsDrawable@CThingSwitch@@UBE_NXZ	RELOCATION_MATCH	DrawIsDrawable
+0083be50	?DrawIsDrawable@CThingSwitch@@UBE_NXZ	RELOCATION_MATCH	?DrawIsDrawable@CThingSwitch@@UBE_NXZ
 0083be90	?TriggerSetEnvironment@CThingSwitch@@IAEXXZ	RELOCATION_MATCH	?TriggerSetEnvironment@CThingSwitch@@IAEXXZ
 0083c1e0	?PeekDefinition@CThingSwitch@@IBE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZ	RELOCATION_MATCH	?PeekDefinition@CThingSwitch@@IBE?AV?$CDefPointer@$$CBVCThingSwitchDef@@@@XZ
 0083c230	?SerialiseGameState@CThingSwitch@@MAE_NAAVCPersistContext@@@Z	RELOCATION_MATCH	?SerialiseGameState@CThingSwitch@@MAE_NAAVCPersistContext@@@Z
@@ -12462,7 +12462,7 @@ address	symbol	status	leaf_given
 0083cfa0	?GetDef_0083cfa0@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef_0083cfa0
 0083d060	?WorldUpdate@CThingMarker@@UAE_NXZ	RELOCATION_MATCH	?WorldUpdate@CThingMarker@@UAE_NXZ
 0083d070	?DrawGetEditDrawInfo@CThingMarker@@UBE_NMPAVCEditEngineDrawInfo@@@Z	RELOCATION_MATCH	?DrawGetEditDrawInfo@CThingMarker@@UBE_NMPAVCEditEngineDrawInfo@@@Z
-0083d100	?DrawIsDrawable@CThingMarker@@UBE_NXZ	RELOCATION_MATCH	DrawIsDrawable
+0083d100	?DrawIsDrawable@CThingMarker@@UBE_NXZ	RELOCATION_MATCH	?DrawIsDrawable@CThingMarker@@UBE_NXZ
 0083d190	?GetCurrentGraphic@CThingMarker@@IBE?AVCEngineGraphic@@XZ	RELOCATION_MATCH	?GetCurrentGraphic@CThingMarker@@IBE?AVCEngineGraphic@@XZ
 0083d280	?GetProperties@CThingMarker@@UBEKXZ	RELOCATION_MATCH	?GetProperties@CThingMarker@@UBEKXZ
 0083d630	?GetDef_0083d630@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CThingMarkerDef>
@@ -29260,3 +29260,4 @@ address	symbol	status	leaf_given
 006a8930	??RCThingFilter_IsMySleepPoint@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsMySleepPoint@@QBE_NABVCThing@@@Z
 0047e196	?SaveGame@CTCInGameMenu@@QAEXJ@Z	RELOCATION_MATCH	?SaveGame@CTCInGameMenu@@QAEXJ@Z
 0053cb7f	??_G?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEPAXI@Z
+006fdd60	?Update@CGameCameraBase@@UAEXXZ	RELOCATION_MATCH	?Update@CGameCameraBase@@UAEXXZ

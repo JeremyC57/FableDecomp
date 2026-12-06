@@ -55,6 +55,13 @@ public:
 public:
     virtual bool WorldUpdate();                                          // slot 19, 0x0083B9E0
 #endif
+#ifdef FABLE_RETAIL_CTHINGHOLYSITE_DRAWISDRAWABLE
+    // Opt-in (agent BEH29, 2026-12-06, row 0x0083B9F0, the 0x004C7A70 binders): Ego_r.pdb 0x0082CAB0 + FableWin.pdb 0x027F8720
+    // ?DrawIsDrawable@CThingHolySite@@UBE_NXZ (public virtual, the CThing::DrawIsDrawable override in vftable slot 27 = 0x0083B9F0; retail
+    // vftable 0x012452DC). Declaration only: an override adds no slot and no layout.
+public:
+    virtual bool DrawIsDrawable() const;                                 // slot 27, 0x0083B9F0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(45, sizeof(CThingHolySite)==0xd8);
 #endif

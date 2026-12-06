@@ -64,6 +64,13 @@ protected:
     }
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHINGMARKER_DRAWISDRAWABLE
+    // Opt-in (agent BEH29, 2026-12-06, row 0x0083D100, the 0x004C7A70 binders): Ego_r.pdb 0x0082E7E0 + FableWin.pdb 0x027FFFA0
+    // ?DrawIsDrawable@CThingMarker@@UBE_NXZ (public virtual, the CThing::DrawIsDrawable override in vftable slot 27 = 0x0083D100; retail
+    // vftable 0x01245524). Declaration only: an override adds no slot and no layout.
+public:
+    virtual bool DrawIsDrawable() const;                                 // slot 27, 0x0083D100
+#endif
 #ifdef FABLE_RETAIL_CTHINGMARKER_VSLOTS
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.

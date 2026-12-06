@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0083b9f0   RELOCATION_MATCH PASS   DrawIsDrawable
+0083be50   RELOCATION_MATCH PASS   DrawIsDrawable
+0083d100   RELOCATION_MATCH PASS   DrawIsDrawable
+
+WINS: 3
+  0083b9f0 RELOCATION_MATCH CThingHolySite::?DrawIsDrawable@CThingHolySite@@UBE_NXZ
+  0083be50 RELOCATION_MATCH CThingSwitch::?DrawIsDrawable@CThingSwitch@@UBE_NXZ
+  0083d100 RELOCATION_MATCH CThingMarker::?DrawIsDrawable@CThingMarker@@UBE_NXZ

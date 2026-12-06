@@ -324,6 +324,13 @@ public:
     unsigned long* GetLocalSeed() const { return const_cast<unsigned long*>(&LocalSeed); }
 #endif
     static long __fastcall GetConstantFPS() { return ConstantFPS; }
+#ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_CONVERTWFTOSECONDS
+    // Opt-in (agent BEH28, 2026-12-06, rows 0x00415FD3 / 0x00702C60 CThingObject::DrawIsDrawable / 0x0096F570): Ego_r.pdb 0x00415179 +
+    // FableWin.pdb 0x018A6649 ?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z (public static __fastcall; the float goes on the stack, so retail
+    // 0x00415FD3 is `fild [ConstantFPS] ; fdivr [esp+4] ; ret 4` with ecx unused). Retail places it right after ConvertSecondsToWF 0x00415FC1,
+    // as both PDBs do (0x00415167 / 0x018A662F). Declaration only; no layout change.
+    static float FABLE_FASTCALL ConvertWFToSeconds(float);                       // 0x00415FD3
+#endif
 #ifdef FABLE_RETAIL_CMAINGAMECOMPONENT_INITLUA
     // Opt-in (agentNF26, 2026-11-12, row 0x004BBC00 and its caller 0x00416953 PostInit): Ego_r.pdb + FableWin.pdb protected
     // ?InitLUA@CMainGameComponent@@IAEXABVCCharString@@@Z, out of line and empty in retail at 0x004BBC00 (`ret 4`; Ego_r's copy is the same

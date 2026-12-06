@@ -4321,7 +4321,7 @@ address	name	length	bytes
 0040e250	CPersistContext::GetDefaultVal	7	d905dcde2201c3
 004159b0	CGameEvent::CGameEvent	27	8bc18b4c2404890832c9c64004ff884825c6402601884827c20400
 004159a0	InitFlags_Field4_26	11	8bc1c64004ffc6402600c3
-00415fd3	DivideByGameSpeed	13	db0550553701d87c2404c20400
+00415fd3	CMainGameComponent::ConvertWFToSeconds	13	db0550553701d87c2404c20400
 0041a7c0	NPlayerGui::GFToScreen	31	8bc18b4c24048b1189108b51048950048b51088950088b490c89480cc20400
 0042d9d0	Field_SetToMinusOne	9	8bc1c700ffffffffc3
 0042da10	CDefClassBase::GetInstantiationName	13	8b442404c700ffffffffc20400

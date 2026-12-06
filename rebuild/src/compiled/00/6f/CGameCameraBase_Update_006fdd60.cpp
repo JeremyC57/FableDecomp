@@ -7,7 +7,7 @@
 // Callees: CWorld::GetFrame 0x0049D870 (static), CWorld::PeekMyPlayer 0x0049D9D0, CBaseIntelligentPointer::GetPItem 0x00A01B50 (the
 //   inline CPlayer::GetPPlayerCharacter, tested by IS_THING_ALIVE: null, then CThing::Dead bit 0 of +0x91), CThingPhysical::PeekPos
 //   0x006A4D00, CPlayer::GetPControlledCreature 0x00487DC0 (its PhysicsTC +0x60: Position +0x0C, OldPosition +0x18, GetFacingVector
-//   slot 70), DivideByGameSpeed 0x00415FD3, GetRotationAngle 0x006FD4F0, CCamera::PointAt 0x00A0C2B0, IsThingCollision 0x006FDA20,
+//   slot 70), ?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z 0x00415FD3 (agent BEH28 uWF: was the made-up ?DivideByGameSpeed@@YGMM@Z), GetRotationAngle 0x006FD4F0, CCamera::PointAt 0x00A0C2B0, IsThingCollision 0x006FDA20,
 //   CWorld::GetWorldMap (slot 12), CWorldMap::IsLineOfSight 0x0063AEE0 and FindLastUnblockedGroundPositionAndReportCollision 0x0063D960.
 //   Globals: CMainGameComponent::ConstantFPS 0x01375550, GFastOneOverSqrtTable 0x013CE558. Constants: 2pi (double) 0x0124F2B8,
 //   1.0f 0x0122DED8, 0.5f 0x0122F59C, 0.0f 0x0122DEDC, 3.0f 0x0122DED4, 0.08 (double) 0x01264AF8, 0.01f 0x01230A5C, 0.0005f 0x01264AF0,
@@ -56,12 +56,12 @@ extern "C" double __cdecl acos(double);
 #include "engine/CWorld.h"
 #include "engine/CPlayer.h"
 #include "engine/CThingPlayerCreature.h"
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_CONVERTWFTOSECONDS
 #include "engine/CMainGameComponent.h"
 #include "engine/ThingAlive.h"
 #include "engine/GFSin.h"
 #include "engine/GFCos.h"
 
-float __stdcall DivideByGameSpeed(float value);              // 0x00415FD3 ?DivideByGameSpeed@@YGMM@Z
 
 // Same-TU body of the landed private member 0x006FD4F0 (retail compiles it in this TU, ahead of Update, and calls it out of
 // line from Update only, 0x006FE1AF): visible so VC7.1 knows it only reads the two vectors whose addresses Update passes.
@@ -96,7 +96,7 @@ void CGameCameraBase::Update()
                           World.PeekMyPlayer()->GetPControlledCreature()->GetPhysicsTC()->GetLastPosition()) *
                          (float)CMainGameComponent::GetConstantFPS();
     C3DVector facing = World.PeekMyPlayer()->GetPControlledCreature()->GetPhysicsTC()->GetFacingVector();
-    if (DivideByGameSpeed((float)(frame - TriggerFrame)) > 0.5f && BuildingUID == 0 && ActAsFixedCam) {
+    if (CMainGameComponent::ConvertWFToSeconds((float)(frame - TriggerFrame)) > 0.5f && BuildingUID == 0 && ActAsFixedCam) {
         ActAsFixedCam = false;
         Rad = (PointingAt - InternalCam.PeekWorldPos()).GetMagnitude();
     }

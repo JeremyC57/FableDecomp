@@ -1,0 +1,28 @@
+702c60:	push   esi
+702c61:	mov    esi,ecx
+702c63:	call   0x4c7790
+702c68:	test   al,al
+702c6a:	je     0x702ca7
+702c6c:	mov    al,BYTE PTR [esi+0xd8]
+702c72:	test   al,al
+702c74:	je     0x702ca3
+702c76:	mov    ecx,esi
+702c78:	call   0x4c7a70
+702c7d:	fild   DWORD PTR [esi+0xd4]
+702c83:	push   ecx
+702c84:	fstp   DWORD PTR [esp]
+702c87:	call   0x415fd3
+702c8c:	fcomp  DWORD PTR ds:0x12462a8
+702c92:	fnstsw ax
+702c94:	test   ah,0x5
+702c97:	jp     0x702ca3
+702c99:	mov    al,BYTE PTR [esi+0xd4]
+702c9f:	and    al,0x1
+702ca1:	pop    esi
+702ca2:	ret
+702ca3:	mov    al,0x1
+702ca5:	pop    esi
+702ca6:	ret
+702ca7:	xor    al,al
+702ca9:	pop    esi
+702caa:	ret

@@ -57,6 +57,10 @@ class CPlayerManager { public:
 // Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3; q1: the PDB member keeps its protected / private access and a friend line gives the caller access):
 //   0x004C79F0 ?PeekPlayerManager@CThing@@IBEABVCPlayerManager@@XZ (was ?GetPlayerManager@CThing@@QBEPBVCPlayerManager@@XZ)
+// Callee rebind (agent BEH29, 2026-12-06, R522-7 / the NF442 form above): 0x004C7A00 bound as Ego_r.pdb 0x004C95A0 + FableWin.pdb
+//   ?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ (protected, returns a reference; the landed leaf of 0x004C7A00 and the spelling of the binders
+//   0x0083BE90 / 0x0083C690 / 0x0083C990), was the made-up ?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ. Bodiless declaration only: no
+//   layout change; the call reads `.` for `->` (same bytes).
 class CThingSwitch;
 class CThing { public:
     unsigned char  _pad00[0x20];
@@ -64,7 +68,6 @@ class CThing { public:
     CInterfaceMap  m_interfaces;                        // +0x44
     unsigned char  _pad54[0x3d];
     unsigned char  Dead : 1;                            // +0x91 bit 0
-    CPlayerManager* GetPlayerManager();                 // 0x004C7A00
     FABLE_FORCEINLINE bool HasTC(long type) const
     {
         if (m_presentBits[type >> 5] & (1UL << (type & 31)))
@@ -79,7 +82,9 @@ class CThing { public:
         CInterfaceMap::value_type* end = map->end();
         return (it == end || type < it->first ? end : it)->second;
     }
- protected: CPlayerManager const& PeekPlayerManager() const; friend class CThingSwitch; };
+ protected: CPlayerManager const& PeekPlayerManager() const; friend class CThingSwitch;
+ protected: CPlayerManager& GetPlayerManager();          // 0x004C7A00
+ };
 
 class CThingPhysical : public CThing { public:
     const C3DVector& PeekPos() const;               // 0x006A4D00
@@ -110,7 +115,7 @@ void CThingSwitch::SwitchTriggerPlayerOnlyOnceInArea()
     for (long i = 0; i < 4; ++i) {
         const CThing* self = this;
         if ((&reinterpret_cast<const CThing*>(self)->PeekPlayerManager())->GetPlayer(i)->IsValid()) {
-            CThingPhysical* hero = static_cast<CThingPhysical*>(GetPlayerManager()->GetPlayer(i)->GetPControlledCreature());
+            CThingPhysical* hero = static_cast<CThingPhysical*>(GetPlayerManager().GetPlayer(i)->GetPControlledCreature());
             if (hero && area.ContainsPoint(C2DVector(hero->PeekPos().X, hero->PeekPos().Y))) {
                 ++TimesTriggered;
                 Triggered = true;

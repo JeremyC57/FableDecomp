@@ -3,7 +3,7 @@
 // Leaf: ?UpdateEmote@CAIStateGroupBehaviourBaseMethods@@QAE_NXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00957A20, length 339 bytes.
-// Callees: CAIStateGroupBase::GetWorld @ 0x008FCFC0 and the static frame counter @ 0x0049D870, DivideByGameSpeed(float) @ 0x00415FD3 (__stdcall),
+// Callees: CAIStateGroupBase::GetWorld @ 0x008FCFC0 and the static frame counter @ 0x0049D870, CMainGameComponent::ConvertWFToSeconds(float) @ 0x00415FD3 (static __fastcall, float on the stack; was labelled __stdcall),
 //          CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface 0xF = CTCTalk, bit 15 of +0x20: `test ch,ch ; jns`),
 //          CTCTalk::GetCurrentSpeechDuration @ 0x006E2840, GetPWorldSeed @ 0x008FCFD0, GFROR13 @ 0x00497890, GFFloatRandom(float,
 //          unsigned long*) @ 0x004978A0 (__fastcall), CCharString(const char*, long) @ 0x0099EBF0 ("ST_EMOTE" @ 0x01294E2C),
@@ -62,9 +62,8 @@ class CAIBrain { public:
     CThing* PCreature;                          // +0x18
 };
 class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
-class CDisplayEngine { public:
-    static float __stdcall DivideByGameSpeed(float value);   // 0x00415FD3
-};
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_CONVERTWFTOSECONDS
+#include "engine/CMainGameComponent.h"                // agent BEH28 uWF: 0x00415FD3 ?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z (was the made-up CDisplayEngine::DivideByGameSpeed)
 long __fastcall GFROR13(unsigned long value);   // 0x00497890
 float __fastcall GFFloatRandom(float range, unsigned long* seed);   // 0x004978A0
 
@@ -91,7 +90,7 @@ struct CAIStateGroupBehaviourBaseMethods : public CAIStateGroupBase, CAIStateGro
 
 bool CAIStateGroupBehaviourBaseMethods::UpdateEmote()
 {
-    float now = CDisplayEngine::DivideByGameSpeed((float)GetWorld().GetFrame());
+    float now = CMainGameComponent::ConvertWFToSeconds((float)GetWorld().GetFrame());
     if (now - TriggerTime > RandomWaitTime + ThisSpeechDuration) {
         CTCTalk* talk;
         Brain()->PCreature->GetTC(TCI_TALK, &talk);

@@ -1,0 +1,3 @@
+415fd3:	fild   DWORD PTR ds:0x1375550
+415fd9:	fdivr  DWORD PTR [esp+0x4]
+415fdd:	ret    0x4

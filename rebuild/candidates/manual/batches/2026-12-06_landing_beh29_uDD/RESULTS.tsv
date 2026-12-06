@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+0083be50	ACCEPT	?DrawIsDrawable@CThingSwitch@@UBE_NXZ	?DrawIsDrawable@CThingSwitch@@UBE_NXZ	agent BEH29 uDD: port onto the shared headers (the 0x0083B3B0 CThingVillage twin recipe), binds 0x004C7A70 PeekComponent; RELOCATION_MATCH + PASS strict headers + strict leaf
+0083b9f0	ACCEPT	?DrawIsDrawable@CThingHolySite@@UBE_NXZ	?DrawIsDrawable@CThingHolySite@@UBE_NXZ	agent BEH29 uDD: port onto the shared headers (the 0x0083B3B0 CThingVillage twin recipe), binds 0x004C7A70 PeekComponent; RELOCATION_MATCH + PASS strict headers + strict leaf
+0083d100	ACCEPT	?DrawIsDrawable@CThingMarker@@UBE_NXZ	?DrawIsDrawable@CThingMarker@@UBE_NXZ	agent BEH29 uDD: port onto the shared headers (the 0x0083B3B0 CThingVillage twin recipe), binds 0x004C7A70 PeekComponent; RELOCATION_MATCH + PASS strict headers + strict leaf

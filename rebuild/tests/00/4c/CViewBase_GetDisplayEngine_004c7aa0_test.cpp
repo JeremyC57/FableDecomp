@@ -1,43 +1,25 @@
+// Behaviour test for 0x004C7AA0 CThing::GetWorld: the World reference of the current thing manager (+0x24 in retail).
 #include <stdio.h>
-
-class CDisplayEngine;
-
-struct CViewBase {
-    char pad[0x24];
-    CDisplayEngine* m_pDisplayEngine; // +0x24
+class CWorld { public: int Tag; };
+class CThingManager { public:
+    char Pad[0x24];
+    CWorld& World;                                   // +0x24
+    CThingManager(CWorld& w) : World(w) { }
+    CWorld& GetWorld() { return World; }
 };
-
-// Definition of the global the function-under-test reads.
-CViewBase* g_pViewBase = 0;
-
-// Function-under-test (same body as source_cpp).
-CDisplayEngine* GetDisplayEngine()
-{
-    return g_pViewBase->m_pDisplayEngine;
-}
-
+class CThing { public:
+    static CThingManager* PCurrentThingManager;
+    static CThingManager* GetPCurrentThingManager() { return PCurrentThingManager; }
+    CWorld& GetWorld() { return GetPCurrentThingManager()->GetWorld(); }
+};
+CThingManager* CThing::PCurrentThingManager = 0;
 int main()
 {
-    // Build a small object; place a sentinel engine pointer at +0x24.
-    CViewBase vb;
-    CDisplayEngine* sentinel = (CDisplayEngine*)0xDEADBEEF;
-    vb.m_pDisplayEngine = sentinel;
-    g_pViewBase = &vb;
-
-    CDisplayEngine* got = GetDisplayEngine();
-    if (got != sentinel) {
-        printf("FAIL got=%p want=%p\n", (void*)got, (void*)sentinel);
-        return 1;
-    }
-
-    // Also verify it truly reads offset +0x24 (raw byte view).
-    unsigned char* raw = (unsigned char*)&vb;
-    void* atOff = *(void**)(raw + 0x24);
-    if (atOff != (void*)sentinel) {
-        printf("FAIL offset atOff=%p\n", atOff);
-        return 1;
-    }
-
+    CWorld w1, w2; w1.Tag = 1; w2.Tag = 2;
+    CThingManager m1(w1), m2(w2); CThing t;
+    CThing::PCurrentThingManager = &m1; bool ok = &t.GetWorld() == &w1;
+    CThing::PCurrentThingManager = &m2; ok = ok && &t.GetWorld() == &w2 && t.GetWorld().Tag == 2;
+    if (!ok) { printf("FAIL_0x004c7aa0\n"); return 1; }
     printf("OK_0x004c7aa0\n");
     return 0;
 }

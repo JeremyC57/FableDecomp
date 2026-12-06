@@ -3,7 +3,7 @@
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0074BAA0, 384 bytes (`ret 4`).
 // Callees: CIntelligentPointer<CThingCreatureBase>::GetPItem() @ 0x00A01B50, CThing::GetPos() @ 0x004C73D0,
-// DivideByGameSpeed(float) @ 0x00415FD3 (float / frames-per-second), _ftol @ 0x00BFEA70,
+// CMainGameComponent::ConvertWFToSeconds(float) @ 0x00415FD3 (float / frames-per-second), _ftol @ 0x00BFEA70,
 // CTCCreatureGenerator::CreateCreatures(CThingCreatureBase*) @ 0x0074B2B0.
 // Layout: local model as the landed OnCreate 0x00749EA0 (engine/CTCCreatureGenerator.h is the Ego_r.pdb layout, 0x10 high
 // from GenParams: retail CArray 0xc, STLport list one word): CreatedCreatures (list node) +0x18, CreatureTriggerers +0x1c,
@@ -26,7 +26,8 @@ struct CListNode {
     CListNode* Next;
     CListNode* Prev;
 };
-float __stdcall DivideByGameSpeed(float f);                 // 0x00415FD3
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_CONVERTWFTOSECONDS
+#include "engine/CMainGameComponent.h"                // agent BEH28 uWF: 0x00415FD3 ?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z (was the made-up ?DivideByGameSpeed@@YGMM@Z)
 
 class CTCCreatureGenerator { public:
     void*                          __vftable;              // +0x00
@@ -75,7 +76,7 @@ void CTCCreatureGenerator::UpdateCreatureTrigger(long frame)
         bool timeTrigger = true;
         C3DVector creaturePos(creature->GetPos());
         C3DVector myPos(ParentThing->GetPos());
-        if ((long)DivideByGameSpeed((float)(frame - ActivationFrame)) < SelfTriggerResetInterval)
+        if ((long)CMainGameComponent::ConvertWFToSeconds((float)(frame - ActivationFrame)) < SelfTriggerResetInterval)
             timeTrigger = false;
         if (!UndeadTriggered) {
             float dx = myPos.X - creaturePos.X;

@@ -1,0 +1,3 @@
+4c7aa0:	mov    eax,ds:0x13b8a1c
+4c7aa5:	mov    eax,DWORD PTR [eax+0x24]
+4c7aa8:	ret

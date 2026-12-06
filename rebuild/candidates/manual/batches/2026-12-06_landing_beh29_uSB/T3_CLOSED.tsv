@@ -1,0 +1,2 @@
+nf296	0x008018b0	entry 501: unit 4. Local CTCIdleScheduler: Reset -> Clear (Ego_r + FableWin QAE; donor CTCIdleScheduler ctor calls it). Left: 0x00833010 (skipped-held: NF295 entry; table rewitness CONDITIONAL).	NF296 done-partial
+nf314	0x004C7AA0	port (census)	census: FREE / WRONGCLS (T3 and T3-mentioned).

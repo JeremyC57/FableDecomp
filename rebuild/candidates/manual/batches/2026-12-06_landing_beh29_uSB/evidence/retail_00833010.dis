@@ -1,0 +1,67 @@
+833010:	push   ecx
+833011:	push   ebx
+833012:	push   ebp
+833013:	push   esi
+833014:	mov    esi,ecx
+833016:	test   DWORD PTR [esi+0x38],0x80000
+83301d:	push   edi
+83301e:	je     0x833050
+833020:	lea    eax,[esp+0x10]
+833024:	lea    edi,[esi+0x44]
+833027:	push   eax
+833028:	mov    ecx,edi
+83302a:	mov    DWORD PTR [esp+0x14],0xd3
+833032:	call   0x40f020
+833037:	mov    edi,DWORD PTR [edi+0x4]
+83303a:	cmp    eax,edi
+83303c:	je     0x833046
+83303e:	cmp    DWORD PTR [eax],0xd3
+833044:	jle    0x833048
+833046:	mov    eax,edi
+833048:	mov    ecx,DWORD PTR [eax+0x4]
+83304b:	call   0x8018b0
+833050:	push   0xa8
+833055:	call   0xbfea1a
+83305a:	mov    edi,DWORD PTR [esp+0x1c]
+83305e:	mov    ebp,eax
+833060:	add    esp,0x4
+833063:	test   ebp,ebp
+833065:	je     0x83309c
+833067:	test   edi,edi
+833069:	push   ecx
+83306a:	mov    eax,esp
+83306c:	mov    DWORD PTR [eax],edi
+83306e:	je     0x833073
+833070:	inc    DWORD PTR [edi+0x4]
+833073:	mov    ebx,DWORD PTR ds:0x13b8a1c
+833079:	push   esi
+83307a:	mov    ecx,esi
+83307c:	call   0x4c7a00
+833081:	push   eax
+833082:	push   ebx
+833083:	mov    ecx,esi
+833085:	call   0x4c7aa0
+83308a:	push   eax
+83308b:	mov    ecx,esi
+83308d:	call   0x4c7a70
+833092:	push   eax
+833093:	mov    ecx,ebp
+833095:	call   0x88c160
+83309a:	jmp    0x83309e
+83309c:	xor    eax,eax
+83309e:	push   eax
+83309f:	lea    ecx,[esi+0x1a8]
+8330a5:	call   0x834e40
+8330aa:	test   edi,edi
+8330ac:	je     0x8330ba
+8330ae:	dec    DWORD PTR [edi+0x4]
+8330b1:	jne    0x8330ba
+8330b3:	mov    edx,DWORD PTR [edi]
+8330b5:	mov    ecx,edi
+8330b7:	call   DWORD PTR [edx+0x4]
+8330ba:	pop    edi
+8330bb:	pop    esi
+8330bc:	pop    ebp
+8330bd:	pop    ebx
+8330be:	pop    ecx
+8330bf:	ret    0x4

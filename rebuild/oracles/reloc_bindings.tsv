@@ -6608,7 +6608,6 @@ __imp__realloc	01440054	00c90fc0
 ?g_bBettingInputEnabled@@3_NA	013bae1d	007e5680
 ?IsSolidToThing@CTCSolidToThing@@QBE_NPBVCThing@@@Z	00770de0	006a8370
 ?find@COpinionDeedMap@@QAE?AUCDeedMapIterator@@ABJ@Z	006c77e0	006c5f80
-?DivideByGameSpeed@CDisplayEngine@@SGMM@Z	00415fd3	00702c60
 ??_7CModeDragonFlying@NCreatureMode@@6B@	0126868c	007437c0
 ??_7CModeDragonStrafe@NCreatureMode@@6B@	012686c8	007438a0
 ??_7CTCPerceiveThing@@6B@	012688cc	007445e0
@@ -23801,7 +23800,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?GetDefClassIndexFromGlobalIndex@CDefinitionManager@@QBEJJ@Z	009acca0	006b3600
 ?StartThemeTransition@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QAEXJM@Z	008861d0	006b37a0
 ?DrawIsDrawable@CThing@@UBE_NXZ	004c7790	00702c60
-?GetDisplayEngine@CThing@@QBEPAVCDisplayEngine@@XZ	004c7a70	00702c60
 ?AllSummonedCreatures@CTCAISummon@@2V?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@A	013baf14	007fdeb0
 ?IsExpressionAvailable@CThingPlayerCreature@@QAE_NABVCCharString@@@Z	006ac390	00805890
 ?LowerBound@?$CVectorMap@JVCRegisteredBank@CASoundManager@@V?$CKeyPairCompareLess@JVCRegisteredBank@CASoundManager@@@@@@QBEPBU?$pair@JVCRegisteredBank@CASoundManager@@@std@@ABJ@Z	00992290	00991840
@@ -24251,7 +24249,6 @@ _MusicFadeTimes	0137fae8	006bd9b0
 ?Open@CFadeInFadeOutBase@@QAEXMMVCRGBColour@@@Z	00434840	00787c35
 ?CreateShot@@YIPAVCThing@@JPAV1@00MMMPAV?$CDefPointer@VCMeleeCombatAbilityDef@@@@PAVC3DVector@@PAVCRightHandedSet@@@Z	007c0ad0	008c6430
 ?GetPlayer@CPlayerManager@@QBEPBVCPlayer@@J@Z	00449910	0083c690
-?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ	004c7a00	0083c800
 ?GetDef@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCThingSwitchDef@@@@@Z	0083cfa0	0083cc10
 ??_7CEventOpenedChest@NEntityEvents@@6B@	01274258	008448e0
 ??0CEventShownItem@NEntityEvents@@QAE@PAVCThing@@0@Z	0084aee0	00845270
@@ -24738,7 +24735,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z	006edc50	00962a90
 ??$GetSubDef@UCWhisperRetreatDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@UCWhisperRetreatDef@@@@@Z	00956590	0096a7a0
 ?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ	00666d10	008b8bc0
-?DivideByGameSpeed@@YGMM@Z	00415fd3	0096f570
 ?CanBeTargeted@CTCLightningTarget@@QAE_NPAUSMatch@1@ABQAVCThing@@@Z	00970190	0096f770
 ?IsLineOfSightFiltered@CTools@@QAE_NPBVC3DVector@@0PAV2@1PAMPAPAVCThing@@J_N@Z	00877c40	0096f770
 ?TransferBinaryIn@?$CPersistTraits@W4EMusicSetType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EMusicSetType@@@Z	004311df	0043119e
@@ -35555,10 +35551,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ??_7CTCTavernGameCardPairs@@6B@	0126f6fc	007d7520
 ??_7CTCTavernGameCardBlackjack@@6B@	0126f8f4	007db280
 ??0CAIBrain@@QAE@ABVCMainGameComponent@@AAVCWorld@@AAVCThingManager@@AAVCPlayerManager@@AAVCThingAICreature@@V?$CDefPointer@$$CBVCBrainDef@@@@@Z	0088c160	00833010
-?GetDisplayEngine@CThingAICreature@@QAEPAVCDisplayEngine@@XZ	004c7a70	00833010
-?GetPlayerManager@CThingAICreature@@QAEPAVCPlayerManager@@XZ	004c7a00	00833010
-?OnNewBrain_008018b0@CTCIdleScheduler@@QAEXXZ	008018b0	00833010
-?PeekWorld@CThingAICreature@@QAEPAVCWorld@@XZ	004c7aa0	00833010
 ?Reset@?$CCountedPointer@VCAIBrain@@@@QAEXPAVCAIBrain@@@Z	00834e40	00833010
 ??0CAIBrainBase@@QAE@JJM@Z	00a44740	0088c160
 ??4CBrainUpdateZoneVector@@QAEAAU0@ABU0@@Z	00462cb0	0088c160
@@ -41354,3 +41346,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	0087c420	006a8930
 ?Update@CComponent@NUISystem@@UAEXM@Z	00531ec0	005334a0
 ??0?$_Rb_tree_base@U?$pair@$$CBKVCUIState@NUISystem@@@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z	0042ac52	0042b72b
+?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	00415fd3	006fdd60

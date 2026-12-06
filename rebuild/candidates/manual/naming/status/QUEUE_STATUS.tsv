@@ -5299,7 +5299,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7236	land1011aj	0048dae0	??$GFLimit@MMM@@YIXAAMABM1@Z	closed	
 7237	land1011aj	0049dfb0	?Update@CWorld@@QAEXABVCGameEventPackage@@_N@Z	closed	
 7238	land1011aj	00519ef0	??$__destroy_aux@PAVCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@0@@Z	partial	?__destroy_aux@std@@YIXPAUCSwitchableBlockage@FableDestroy_0051cd80@@0ABU__false_type@@@Z || ?__destroy_aux@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@0ABU__false_type@1@@Z
-7239	land1011aj	0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	partial	?Update@CChangingStateComponent@@QAEXM@Z || ?Update@CComponent@NUISystem@@UAEXM@Z
+7239	land1011aj	0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	closed	
 7240	land1011aj	0055acb0	?Update@CClickable@NUISystem@@UAEXM@Z	closed	
 7241	land1011aj	0057a8da	?AddHeroStatExperience@CTCHeroStats@@QAEXW4EHeroExperienceStatCategory@@J@Z	closed	
 7242	land1011aj	00594fa9	?CloseVirtualKeyboard@CFrontEndManager@NUISystem@@QAEX_N@Z	closed	
@@ -6722,7 +6722,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8721	land1011cf	00b0a130	?EnterTimelineEnd@CPSCSingleSprite@NParticleEngine@@UAEXXZ	closed	
 8722	land1011cf	00b1ff70	?GetDecalLifeSecs@CPSCDecalRenderer@NParticleEngine@@UAE_NAAM@Z	closed	
 8723	land1011cf	006868a0	?FrameUpdate@CTCBase@@UAEXXZ	closed	
-8725	land1011ch	0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	partial	?Update@CChangingStateComponent@@QAEXM@Z || ?Update@CComponent@NUISystem@@UAEXM@Z
+8725	land1011ch	0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	closed	
 8726	land1011ch	0052e890	?GetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ	closed	
 8727	land1011ch	00533bc0	?RemoveChild@CComponent@NUISystem@@UAEXK@Z	closed	
 8728	land1011ch	00663ba0	?GetMovementSpeedFromCreatureMode@CThingCreatureBase@@IBEMABVC3DVector@@W4EMovementType@@@Z	closed	
@@ -10352,8 +10352,8 @@ line	tag	address	correct_symbol	status	other_spellings
 13184	land1122p28	008e8bb0	??0CCreatureAction_BriarRoseConcentrateInto@@QAE@AAVCThingCreatureBase@@0_N@Z	open	??0CCreatureAction_BriarRoseConcentrateInto@@QAE@PAVCThingCreatureBase@@PAVCBaseObject@@_N@Z
 13185	land1122p28	00bca950	?RenderSpriteTrail@CEnginePrimitiveManagerSpriteTrails@@QAEXABVCEngineInternalPrimitiveSpriteTrail@@_N@Z	closed	
 13186	land1122p28	01436e20	?GPEngineDef@NEngineInternal@@3PBVCEngineDef@@B	open	?g_pEngineDef_01436e20@@3PBVCEngineDef@@B || ?g_pRenderSettings@@3PAUSRenderSettings@@A || ?g_pRenderSettings_01436e20@@3PAUSRenderSettings_01436e20@@A
-13187	land1122nf281	0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	partial	?Update@CChangingStateComponent@@QAEXM@Z || ?Update@CComponent@NUISystem@@UAEXM@Z
-13189	land1122nf281	0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	partial	?Update@CChangingStateComponent@@QAEXM@Z || ?Update@CComponent@NUISystem@@UAEXM@Z
+13187	land1122nf281	0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	closed	
+13189	land1122nf281	0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	closed	
 13190	land1122nf282	004a98c0	?Reset@?$CCountedPointer@VCAProgressDisplay@@@@QAEXPAVCAProgressDisplay@@@Z	open	?Reset@CCountedPointer_00403600@@QAEXPAX@Z
 13191	land1122nf282	00403db0	?Reset@?$CCountedPointer@VCFileInstaller@@@@QAEXPAVCFileInstaller@@@Z	partial	?Reset@CCountedPointer_00403630@@QAEXPAX@Z
 13192	land1122nf282	00403e40	?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z	partial	?Reset@CCountedPointer_CIPhysicsFacesSegmentBase_const@@QAEXPAX@Z
@@ -11165,25 +11165,26 @@ line	tag	address	correct_symbol	status	other_spellings
 14080	PRIORITY beh22	00838ba0	?WorldUpdate@CThingGameObject@@UAE_NXZ	closed	
 14081	PRIORITY beh22	004c9030	??0CThing@@IAE@K@Z	closed	
 14083	PRIORITY def20	0041c580	?SetPreventObserving@CObserver@NUISystem@@UAEX_N@Z	closed	
-14084	PRIORITY def23	0043f230	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	partial	?clear@?$_List_base@ || @CActiveFile_Helper_0043f230@4
+14084	PRIORITY def24	0043f230	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	partial	?clear@?$_List_base@ || @CActiveFile_Helper_0043f230@4
 14086	PRIORITY def21	00537956	?ChangePosition@CList@NUISystem@@...	open	?ChangePosition@CList@NUISystem@@UAEXABVC2DVector@@M_N@Z
 14088	PRIORITY def22	0054e980	?FakeChildDying@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z	closed	
 14089	PRIORITY def21	00532d90	??0CComponent@NUISystem@@...	open	??1CComponent@NUISystem@@UAE@XZ
 14092	PRIORITY def21	0052f140	?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z	closed	
 14094	PRIORITY def23	0042b72b	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@...	open	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z
-14097	PRIORITY def23	005367f3	?Update@CList@NUISystem@@...	no_binding	
-14099	PRIORITY beh24	008367b0	??0CThingSoundEmitter	open	??0CThingSoundEmitter@@QAE@XZ
-14100	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z
-14102	PRIORITY beh25	00838580	?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z	closed	
-14103	PRIORITY beh25	00529b00	??0CThingPhysical@@IAE@K@Z	open	??0CThingSwitch@@QAE@XZ
-14105	PRIORITY beh26	00529b00	??0CThingSwitch@@...	open	??0CThingSwitch@@QAE@XZ
-14106	PRIORITY beh26	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
-14107	PRIORITY beh27	004c7a70	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	partial	?GetDisplayEngine@CThing@@QBEPAVCDisplayEngine@@XZ || ?GetDisplayEngine@CThingAICreature@@QAEPAVCDisplayEngine@@XZ || ?GetMainGameComponent@CThing@@QAEPAVCMainGameComponent@@XZ || ?PeekComponent@CThing@@QAEPAVCMainGameComponent@@XZ
-14108	PRIORITY beh28	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	closed	
-14109	PRIORITY beh27	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
-14110	PRIORITY beh27	0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	closed	
-14111	PRIORITY beh28	006a89e0	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	open	??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z
-14112	PRIORITY beh28	00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	open	?DivideByGameSpeed@@YGMM@Z || ?DivideByGameSpeed@CDisplayEngine@@SGMM@Z
-14115	PRIORITY beh29	008018b0	?Clear@CTCIdleScheduler@@QAEXXZ	partial	?OnNewBrain_008018b0@CTCIdleScheduler@@QAEXXZ
-14116	PRIORITY beh29	004c7a00	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ	partial	?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ || ?GetPlayerManager@CThingAICreature@@QAEPAVCPlayerManager@@XZ
-14117	PRIORITY beh29	00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	partial	?UpdateEmote@CAIStateGroupBehaviourBaseMethods@@QAE_NXZ
+14097	PRIORITY def23	005367f3	?Update@CList@NUISystem@@...	open	?Update@CList@NUISystem@@UAEXM@Z
+14099	PRIORITY def24	00531ba0	?AddPositionChild@CComponent@NUISystem@@...	open	AddPositionChild
+14101	PRIORITY beh24	008367b0	??0CThingSoundEmitter	open	??0CThingSoundEmitter@@QAE@XZ
+14102	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z
+14104	PRIORITY beh25	00838580	?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z	closed	
+14105	PRIORITY beh25	00529b00	??0CThingPhysical@@IAE@K@Z	open	??0CThingSwitch@@QAE@XZ
+14107	PRIORITY beh26	00529b00	??0CThingSwitch@@...	open	??0CThingSwitch@@QAE@XZ
+14108	PRIORITY beh26	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
+14109	PRIORITY beh27	004c7a70	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	partial	?GetDisplayEngine@CThing@@QBEPAVCDisplayEngine@@XZ || ?GetDisplayEngine@CThingAICreature@@QAEPAVCDisplayEngine@@XZ || ?GetMainGameComponent@CThing@@QAEPAVCMainGameComponent@@XZ || ?PeekComponent@CThing@@QAEPAVCMainGameComponent@@XZ
+14110	PRIORITY beh28	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	closed	
+14111	PRIORITY beh27	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
+14112	PRIORITY beh27	0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	closed	
+14113	PRIORITY beh28	006a89e0	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	open	??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z
+14114	PRIORITY beh28	00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	open	?DivideByGameSpeed@@YGMM@Z || ?DivideByGameSpeed@CDisplayEngine@@SGMM@Z
+14117	PRIORITY beh29	008018b0	?Clear@CTCIdleScheduler@@QAEXXZ	partial	?OnNewBrain_008018b0@CTCIdleScheduler@@QAEXXZ
+14118	PRIORITY beh29	004c7a00	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ	partial	?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ || ?GetPlayerManager@CThingAICreature@@QAEPAVCPlayerManager@@XZ
+14119	PRIORITY beh29	00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	partial	?UpdateEmote@CAIStateGroupBehaviourBaseMethods@@QAE_NXZ

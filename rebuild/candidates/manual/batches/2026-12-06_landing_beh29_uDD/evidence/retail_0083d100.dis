@@ -1,0 +1,24 @@
+83d100:	push   esi
+83d101:	mov    esi,ecx
+83d103:	call   0x4c7790
+83d108:	test   al,al
+83d10a:	je     0x83d130
+83d10c:	mov    ecx,esi
+83d10e:	call   0x4c7a70
+83d113:	mov    edx,DWORD PTR [eax]
+83d115:	mov    ecx,eax
+83d117:	call   DWORD PTR [edx+0x24]
+83d11a:	test   al,al
+83d11c:	jne    0x83d129
+83d11e:	mov    eax,DWORD PTR [esi+0x64]
+83d121:	test   eax,eax
+83d123:	jne    0x83d129
+83d125:	xor    eax,eax
+83d127:	pop    esi
+83d128:	ret
+83d129:	mov    eax,0x1
+83d12e:	pop    esi
+83d12f:	ret
+83d130:	xor    al,al
+83d132:	pop    esi
+83d133:	ret

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00957a20	ACCEPT	?UpdateEmote@CAIStateGroupBehaviourBaseMethods@@QAE_NXZ	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	agent BEH29 uUE (base HEAD + uWF): full port onto the shared headers (the 0x0096F570 recipe) + self respell (Ego_r + FableWin; binder 0x0096F050 already binds it); RELOCATION_MATCH + PASS strict headers + strict leaf

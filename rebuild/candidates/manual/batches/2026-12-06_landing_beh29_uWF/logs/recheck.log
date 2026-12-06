@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00415fd3   RELOCATION_MATCH PASS   ConvertWFToSeconds
+006fdd60   RELOCATION_MATCH PASS   Update
+00702c60   RELOCATION_MATCH PASS   DrawIsDrawable
+0074baa0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0074baa0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0074baa0   WARN SHARED_HEADER_AVAILABLE CTCCreatureGenerator (engine/CTCCreatureGenerator.h)
+0074baa0   RELOCATION_MATCH PASS   UpdateCreatureTrigger
+00957a20   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+00957a20   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+00957a20   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00957a20   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimation (engine/CCreatureAction_PlayAnimation.h)
+00957a20   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00957a20   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00957a20   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00957a20   RELOCATION_MATCH PASS   UpdateEmote
+0096f570   RELOCATION_MATCH PASS   UpdateLeaf
+
+WINS: 6
+  00415fd3 RELOCATION_MATCH CMainGameComponent::?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z
+  006fdd60 RELOCATION_MATCH CGameCameraBase::?Update@CGameCameraBase@@UAEXXZ
+  00702c60 RELOCATION_MATCH CThingObject::?DrawIsDrawable@CThingObject@@UBE_NXZ
+  0074baa0 RELOCATION_MATCH CTCCreatureGenerator::?UpdateCreatureTrigger@CTCCreatureGenerator@@IAEXJ@Z
+  00957a20 RELOCATION_MATCH CAIStateGroupBehaviourBase::?UpdateEmote@CAIStateGroupBehaviourBaseMethods@@QAE_NXZ
+  0096f570 RELOCATION_MATCH CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
