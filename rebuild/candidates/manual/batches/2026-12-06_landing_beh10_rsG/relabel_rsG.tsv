@@ -1,0 +1,5 @@
+008ff932	CAIStateGroup_BirdStartled	`scalar deleting destructor'
+008ff872	CAIStateGroup_SmallBirdWander	`scalar deleting destructor'
+008febc5	CAIStateGroup_MinionSleep	`scalar deleting destructor'
+008fedbf	CAIStateGroup_MinionGuardFollowPlayer	`scalar deleting destructor'
+008ff3fc	CAIStateGroup_MinionGuardHeardYellForHelp	`scalar deleting destructor'

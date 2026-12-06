@@ -5677,7 +5677,6 @@ T3	emit ??_ECCreatureGenerationFamilyDef@@UAEPAXI@Z	(none)	1	1		00455ff4
 T3	emit ??_GCHeroStatsDef@@UAEPAXI@Z	(none)	1	1		00456182
 T3	emit ?GetSizeofClass@CCameraModeDef@@UAEKXZ	(none)	1	1		0045655e
 T3	emit ??_ECCameraModeDef@@UAEPAXI@Z	(none)	1	1		00456779
-T3	emit ??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z	(none)	1	1		00456948
 T3	emit ??_GCOpinionReactionMaskDef@@UAEPAXI@Z	(none)	1	1		00456cff
 T3	emit ??_GCOpinionDeedMaskDef@@UAEPAXI@Z	(none)	1	1		00456d43
 T3	emit ??_ECOpinionDeedEffectsDef@@UAEPAXI@Z	(none)	1	1		00456da4

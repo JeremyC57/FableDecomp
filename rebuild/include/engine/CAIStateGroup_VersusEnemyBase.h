@@ -32,6 +32,13 @@ protected:
     virtual EAIStateGroupType GetStateGroupType() const;              // 0x0090141E
 protected:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE_ONREPLACE
+    // Opt-in (agent BEH10, 2026-12-06, row 0x00962B80): declaration only, no layout change. Retail vftable 0x0128CBA4 slot 10 = 0x00962B80,
+    // Ego_r.pdb + FableWin.pdb ?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ (public virtual; overrides CAIStateGroupBase slot 10).
+public:
+    virtual void OnReplace();                                            // slot 10 0x00962B80
+protected:
+#endif
 };
 #else
 #pragma pack(push, 1)

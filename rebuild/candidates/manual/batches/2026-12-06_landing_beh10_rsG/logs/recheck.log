@@ -1,0 +1,18 @@
+addr       parity           behav  name
+008febc5   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionSleep@@UAEPAXI@Z (catalog CAIStateGroup_MinionSleep::`scalar_deleting_destructor'; names another function)
+008febc5   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008fedbf   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionGuardFollowPlayer@@UAEPAXI@Z (catalog CAIStateGroup_MinionGuardFollowPlayer::`scalar_deleting_destructor'; names another function)
+008fedbf   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff3fc   WARN STANDIN_LEAF ??_GCAIStateGroup_MinionGuardHeardYellForHelp@@UAEPAXI@Z (catalog CAIStateGroup_MinionGuardHeardYellForHelp::`scalar_deleting_destructor'; names another function)
+008ff3fc   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff872   WARN STANDIN_LEAF ??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z (catalog CAIStateGroup_SmallBirdWander::`scalar_deleting_destructor'; names another function)
+008ff872   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ff932   WARN STANDIN_LEAF ??_GCAIStateGroup_BirdStartled@@UAEPAXI@Z (catalog CAIStateGroup_BirdStartled::`scalar_deleting_destructor'; names another function)
+008ff932   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  008febc5 RELOCATION_MATCH CAIStateGroup_MinionSleep::??_GCAIStateGroup_MinionSleep@@UAEPAXI@Z
+  008fedbf RELOCATION_MATCH CAIStateGroup_MinionGuardFollowPlayer::??_GCAIStateGroup_MinionGuardFollowPlayer@@UAEPAXI@Z
+  008ff3fc RELOCATION_MATCH CAIStateGroup_MinionGuardHeardYellForHelp::??_GCAIStateGroup_MinionGuardHeardYellForHelp@@UAEPAXI@Z
+  008ff872 RELOCATION_MATCH CAIStateGroup_SmallBirdWander::??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z
+  008ff932 RELOCATION_MATCH CAIStateGroup_BirdStartled::??_GCAIStateGroup_BirdStartled@@UAEPAXI@Z

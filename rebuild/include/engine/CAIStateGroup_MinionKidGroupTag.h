@@ -14,6 +14,11 @@ public:
     virtual void Cleanup();                                              // 0x009347B0
     virtual bool IsRunnable();                                           // 0x00934920
     virtual void Update();                                               // 0x00934870
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG_ONREPLACE
+    // Opt-in (agent BEH10, 2026-12-06, row 0x009340F0): declaration only, no layout change. Retail vftable 0x0128B35C slot 10 = 0x009340F0,
+    // Ego_r.pdb + FableWin.pdb ?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ (public virtual; overrides CAIStateGroupBase slot 10).
+    virtual void OnReplace();                                            // 0x009340F0
+#endif
 private:
 #ifdef FABLE_RETAIL_KID_EVADE_PASS23
     // Original private helper in both PDBs and donor EvadeTarget call sites.

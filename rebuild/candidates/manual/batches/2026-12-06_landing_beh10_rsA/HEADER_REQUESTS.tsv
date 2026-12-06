@@ -1,0 +1,2 @@
+header	class	request	rows	evidence
+engine/CClassFactory.h	CClassFactory	add-only opt-in (e.g. FABLE_RETAIL_CCLASSFACTORY_CANALLOCATECLASSINFO) declaring `bool CanAllocateClassInfo(bool) const;` (public) in the retail branch, so 0x00A36F70 and its binders 0x004C7380 / 0x004CA1D0 / 0x004CD4D0 can model CThingManager through engine/CThingManager.h instead of a local CClassFactory	00a36f70 004c7380 004ca1d0 004cd4d0	Ego_r + FableWin ?CanAllocateClassInfo@CClassFactory@@QBE_N_N@Z; header outside the BEH set (rsT lands without it, local model; SHARED_HEADER_AVAILABLE warn)

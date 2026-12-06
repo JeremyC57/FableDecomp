@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009340f0	ACCEPT	?CAIStateGroup_MinionKidGroupTag_OnReplace@@YIXPAUCAIStateGroup_MinionKidGroupTag@@@Z	?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	agent BEH10 respell (NAME_FIXES_QUEUE PRIORITY beh8 = this address's own T3 port line): PDB spelling at its retail vftable slot; HEAD v new objsec ALL_EQ under the self (and callee) renames; RELOCATION_MATCH + test PASS (strict leaf, non-strict headers)

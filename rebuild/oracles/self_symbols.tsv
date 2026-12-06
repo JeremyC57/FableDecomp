@@ -15656,7 +15656,7 @@ address	symbol	status	leaf_given
 008feb6b	??0CAIStateGroup_GoToBed@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_GoToBed@
 008feb97	?CAIStateGroup_GoToBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008febb3	??0CAIStateGroup_MinionSleep@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionSleep@
-008febc5	?CAIStateGroup_MinionSleep_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008febc5	??_GCAIStateGroup_MinionSleep@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionSleep@@UAEPAXI@Z
 008fec05	?CAIStateGroup_MinionWorkInInn_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008fec45	??_GCAIStateGroup_MinionFindPersonalSpace@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionFindPersonalSpace@@UAEPAXI@Z
 008fec6b	??0CAIStateGroup_MinionReactToPlayerInteraction@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionReactToPlayerInteraction@
@@ -15665,7 +15665,7 @@ address	symbol	status	leaf_given
 008fecd0	?CAIStateGroup_MinionReactToCriminal_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008fed2b	?CAIStateGroup_MinionGuardReactToCriminal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008fed75	?CAIStateGroup_MinionGuardReactToBribe_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008fedbf	?CAIStateGroup_MinionGuardFollowPlayer_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008fedbf	??_GCAIStateGroup_MinionGuardFollowPlayer@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionGuardFollowPlayer@@UAEPAXI@Z
 008feddb	??0CAIStateGroup_MinionCuriosity@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionCuriosity@
 008feded	??_GCAIStateGroup_MinionCuriosity@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008fee2d	?CAIStateGroup_MinionGossip_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -15699,7 +15699,7 @@ address	symbol	status	leaf_given
 008ff36f	?CAIStateGroup_MinionSitAtHome_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff3af	?AllowPriorityOverlap@CAIStateGroup_SitRoundCampfire@@UAE_NXZ	MATCH	AllowPriorityOverlap
 008ff3b2	?CAIStateGroup_SitRoundCampfire_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008ff3fc	?CAIStateGroup_MinionGuardHeardYellForHelp_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008ff3fc	??_GCAIStateGroup_MinionGuardHeardYellForHelp@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionGuardHeardYellForHelp@@UAEPAXI@Z
 008ff43c	?CAIStateGroup_MinionGuardReactToPlayerWithWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff486	?CAIStateGroup_MinionGuardReactToBodyFoundMessage_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff4c6	??_GCAIStateGroup_BanditSitRoundCampfire@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_BanditSitRoundCampfire@@UAEPAXI@Z
@@ -15720,10 +15720,10 @@ address	symbol	status	leaf_given
 008ff7e0	??0CAIStateGroup_ButterflyWander@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_ButterflyWander@
 008ff7f2	?CAIStateGroup_ButterflyWander_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff832	?CAIStateGroup_FireflyWander_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008ff872	?CAIStateGroup_SmallBirdWander_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008ff872	??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z
 008ff8b2	?CAIStateGroup_BirdFlyToFood_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff8f2	??_GCAIStateGroup_BirdGroundWander@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008ff932	?CAIStateGroup_BirdStartled_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008ff932	??_GCAIStateGroup_BirdStartled@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_BirdStartled@@UAEPAXI@Z
 008ff972	?CAIStateGroup_MeleeCombatNearbyBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff9a4	?CAIStateGroup_MeleeCombatNearby2_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff9d2	?GetStateGroupType@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MBE?AW4EAIStateGroupType@@XZ	MATCH	?GetStateGroupType@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MBE?AW4EAIStateGroupType@@XZ
@@ -29214,3 +29214,5 @@ address	symbol	status	leaf_given
 0094c7b0	?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ	MATCH	?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ
 0096d260	?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ	RELOCATION_MATCH	?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ
 0096f490	?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	MATCH	?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+00962b80	?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ
+009340f0	?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ

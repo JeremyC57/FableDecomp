@@ -1,5 +1,4 @@
 // CAIStateGroup_VersusEnemyBase::OnReplace() -- drop creature mode 0x19 and leave the combat manager
-// Leaf: ?OnReplace@CAIStateGroup_VersusEnemyBase_Methods@@QAEXXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00962B80, length 129 bytes (+ int3 padding).
 // Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface on the brain's creature, type 0x31 = bit 17
@@ -13,7 +12,18 @@
 // call and deregistered from the world's combat manager (+0x4c). The registration test runs on its own named
 // creature local (`self`): with the inline chain in the condition the two brain loads swap eax/edx. `this` is the PDB header layout; PBrain lives
 // in the flattened base bytes at +0x04.
-#include "engine/CAIStateGroup_VersusEnemyBase.h"
+// Leaf: ?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ
+// Respell (agent BEH10, NAME_FIXES_QUEUE PRIORITY beh8): was ?OnReplace@CAIStateGroup_VersusEnemyBase_Methods@@QAEXXZ (an alias struct over the flat
+//   layout); the PDB spelling (Ego_r + FableWin) at retail vftable 0x0128CBA4 slot 10 = 0x00962B80. The row now uses the header's retail
+//   branch (FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE, the 0x0090141E macro set) plus the new add-only opt-in
+//   FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE_ONREPLACE (public virtual OnReplace); PBrain is CAIStateGroupBase::PBrain (+0x04). The unused
+//   local CBaseIntelligentPointer stand-in and its IS_THING_ALIVE helper are dropped (the retail branch takes engine/CIntelligentPointer.h).
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE
+#define FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE_ONREPLACE
 
 class CTCBase;
 
@@ -25,22 +35,9 @@ class CTCBase;
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-struct CBaseIntelligentPointer {                // CIntelligentPointer<T>: vptr + item
-    void*   __vftable;                          // +0x00
-    CThing* m_pItem;                            // +0x04
-    CThing* GetPItem() const;                   // 0x00A01B50
-};
-
-// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (p.GetPItem() != 0) {
-        if (!p.GetPItem()->IsDead())
-            return true;
-    }
-    return false;
-}
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CAIStateGroup_VersusEnemyBase.h"
 
 class CAIBrain { public:
     unsigned char _pad[0x18];
@@ -73,23 +70,20 @@ struct CAIBrainCreature {
     CThingCreatureBase* PCreature;              // +0x18
 };
 
-class CAIStateGroupBase { protected:   // engine/CAIStateGroupBase.h flattens the vptr: the getter only
-    CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
-};
-struct CAIStateGroup_VersusEnemyBase_Methods : public CAIStateGroupBase, CAIStateGroup_VersusEnemyBase {
-    CAIBrainCreature* GetPBrain() const { return *(CAIBrainCreature* const*)_pad_0x04; }   // PBrain (+0x04)
-    void OnReplace();
+// The alias struct's inline accessor, kept as an access struct over the real class (no members, no virtuals; same inline call).
+struct CAIStateGroup_VersusEnemyBaseAccess : CAIStateGroup_VersusEnemyBase {
+    CAIBrainCreature* GetPBrain() const { return (CAIBrainCreature*)PBrain; }   // PBrain (+0x04)
 };
 
-void CAIStateGroup_VersusEnemyBase_Methods::OnReplace()
+void CAIStateGroup_VersusEnemyBase::OnReplace()
 {
     CTCCreatureModeManager* modes;
-    GetPBrain()->PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
+    static_cast<CAIStateGroup_VersusEnemyBaseAccess*>(this)->GetPBrain()->PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
     if (modes->IsModeActive(0x19))
         modes->RemoveMode(0x19);
-    CThingCreatureBase* self = GetPBrain()->PCreature;
+    CThingCreatureBase* self = static_cast<CAIStateGroup_VersusEnemyBaseAccess*>(this)->GetPBrain()->PCreature;
     if (self->IsInMeleeAsAttacker()) {
-        CThingCreatureBase* creature = GetPBrain()->PCreature;
+        CThingCreatureBase* creature = static_cast<CAIStateGroup_VersusEnemyBaseAccess*>(this)->GetPBrain()->PCreature;
         CWorld* world = &GetWorld();
         world->m_pCombatManager->DeregisterCombatant(*creature);
     }

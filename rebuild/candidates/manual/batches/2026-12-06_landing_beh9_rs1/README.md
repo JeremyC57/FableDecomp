@@ -17,3 +17,12 @@ Initialise, GameMaster 0x0094C7B0 OnActivate / 0x0094CB40 GetSeat / 0x0094C7D0 C
   RN564-2), so not worse.
 - Witness: the derived add file (2 lines) would make `?v00@CBaseIntelligentPointer@@UAEXXZ` multi-target; that name is the made-up v00 debt
   (HANDOFF), so the file is **not applied**.
+
+## Correction (coordinator, 2026-12-06, at the BEH10 landing): three rows broke R522-7
+R522-7 (RULES_DIGEST): a respell inside a row-local model may change name, access and qualifiers only; a new vfptr, member or layout change
+is a port onto the shared header. Three rs1 rows gave a pad-modelled row-local class a vptr: **0x0094C7B0** GameMaster::OnActivate,
+**0x0096F490** PodiumEmoteNeutral::InitLeaf and **0x00938ED0** MinionSitAtHome::IsStateGroupStillValid; 0x00938ED0 also gave its empty
+local base a made-up `virtual void v00()`. The coordinator missed this at landing; it is an error, **not a precedent**. The objects were
+ALL_EQ to HEAD under the rename, so no wrong bytes shipped, and a revert would cascade (b3's 0x009021F9 / 0x00902E3B bind rs1's spellings).
+Fix forward: the three rows are T3_PORT_QUEUE lines (`beh9rs1-R522-7`, port onto the engine headers' virtual models; the `v00` goes with
+0x00938ED0's port, and if that port does not match in one attempt, 0x00938ED0 and 0x009021F9 are backed out together).

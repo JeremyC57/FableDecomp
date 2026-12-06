@@ -1,0 +1,14 @@
+address	class	status	reason
+00934920	CAIStateGroup_MinionKidGroupTag	HELD	respell ready (held_src/00934920.cpp: objsec ALL_EQ, RELOCATION_MATCH PASS) but the object carries two leaf-referenced NEQ copies (GetPBestThing_00935040, FindMostRecentMessage), identical in HEAD: RN-W2B-1 (RULINGS_NEEDED #1)
+00954b50	CAIStateGroup_MazeTutorialBattleTeleport	NOT_DONE	needs an IsRunnable opt-in on the quarantined MazeBase chain and a rewrite of the row's MazeCombat / MazeThing stand-ins (nf437 family)
+009011ca;008ff9d6;00902352;00900b93	CAIStateGroup_* ??_G	HELD	RELOCATION_MATCH as thin rows but RELOC_CONFLICT: need the ??1 respells 0x008FE394 / 0x008FD8D7 / 0x008FE094 first (held_src/rsG/)
+008ff29f;008ff2fe	MinionSitAtWork / MinionSitAtSchool ??_G	HELD	RELOCATION_MATCH only under /Os, and ruling 9 BAD: the landed ctor rows' ??_7 are one slot short (held_src/rsG/)
+00900c19;00900d06;00900c54;00900d41	Hover* ??_G	HELD	DIFFER(30v34) through their landed ctor rows
+009032e0	JackOfBladesStage3 ??_G	NOT_DONE	no landed TU stores the vptr (Alloc 0x009032BC held, NF532-4)
+008fd860;008ff9a0;0091e480	BirdFlyToFood / MeleeCombatNearby2 / HoverAttackUnlessTargetIsFleeing	NOT_DONE	own-port T3 lines (nf319/320/322/nF325) say the base needs its own class-model port first; not reached
+00934100;009429c0	MinionKidGroupTag::IsStillValid / WorkAtSchool::InitCreaturePosition	NOT_DONE	PDB bool return changes the bytes (T3 nf319/321, BEH9); not retried
+0093d720	CAIStateGroup_MeleeCombatNearbyBase	HELD	T3 nf290 names it in the unit column of 0x008FCFF0 (another row's port): rs1 ruling 3 pattern
+008fe95b;008fe394;008fd8d7;008fe094	ScriptingBase template ctor / three ??1	NOT_DONE	not reached
+0052ad00	CThingMarker	NOT_DONE	b3 ruling 1 (full virtual model) not reached
+009033a4;009033e4;009034b5;00902532;00902d71;00902d95	BEST AFTER Allocs	NOT_DONE	BEH7 drafts grade RELOCATION_MATCH but RELOC_CONFLICT (intermediate base ctor spelt ??0CAIStateGroupBase / ??0CAIStateGroup_UsesSeat: BEH8 intermediate-base recipe needed)
+00902a0e	CAIStateGroup_HoverHornetQueenTakeDamage	NOT_DONE	BEH7 draft: ruling 9 BAD on ??_7CAIStateGroup_EnemyCreatureBase (needs the VSLOTS / VIRTUAL_MODEL form of BEH9 b1)

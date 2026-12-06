@@ -1,0 +1,6 @@
+addr       parity           behav  name
+009340f0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+009340f0   RELOCATION_MATCH PASS   OnReplace
+
+WINS: 1
+  009340f0 RELOCATION_MATCH CAIStateGroup_MinionKidGroupTag::?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ

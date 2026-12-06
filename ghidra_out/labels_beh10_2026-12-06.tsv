@@ -1,0 +1,8 @@
+address	name	evidence
+00962b80	CAIStateGroup_VersusEnemyBase::OnReplace	Landed self (Ego_r + FableWin name sets, retail vftable slot), landing_beh10
+009340f0	CAIStateGroup_MinionKidGroupTag::OnReplace	Landed self (Ego_r + FableWin name sets, retail vftable slot), landing_beh10
+008ff932	CAIStateGroup_BirdStartled::`scalar deleting destructor'	Landed self (Ego_r + FableWin name sets, retail vftable slot), landing_beh10
+008ff872	CAIStateGroup_SmallBirdWander::`scalar deleting destructor'	Landed self (Ego_r + FableWin name sets, retail vftable slot), landing_beh10
+008febc5	CAIStateGroup_MinionSleep::`scalar deleting destructor'	Landed self (Ego_r + FableWin name sets, retail vftable slot), landing_beh10
+008fedbf	CAIStateGroup_MinionGuardFollowPlayer::`scalar deleting destructor'	Landed self (Ego_r + FableWin name sets, retail vftable slot), landing_beh10
+008ff3fc	CAIStateGroup_MinionGuardHeardYellForHelp::`scalar deleting destructor'	Landed self (Ego_r + FableWin name sets, retail vftable slot), landing_beh10

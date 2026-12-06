@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00962b80	ACCEPT	?OnReplace@CAIStateGroup_VersusEnemyBase_Methods@@QAEXXZ	?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ	agent BEH10 respell (NAME_FIXES_QUEUE PRIORITY beh8): PDB spelling at its retail vftable slot; leaf section bytes + relocations equal to HEAD's under the self (and README-named callee) renames; RELOCATION_MATCH + test PASS (strict leaf, non-strict headers)

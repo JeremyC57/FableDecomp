@@ -11091,10 +11091,10 @@ line	tag	address	correct_symbol	status	other_spellings
 13988	PRIORITY beh8	008fe094	??1CAIStateGroup_MinionReactToCrime@@UAE@XZ	partial	?CAIStateGroup_MinionReactToCrimeFromSleep_Destruct@@YIXPAX@Z || @FableDestVal_008fe094@4
 13989	PRIORITY beh8	0093d720	?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ	no_binding	
 13990	PRIORITY beh8	008fe95b	??0?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE@XZ	open	??0CInterestingToVillagersDef@N_008fe95b@@QAE@XZ
-13991	PRIORITY def9	00431dd0	??_GCUIIconsDef@NUISystem@@UAEPAXI@Z	no_binding	
-13992	PRIORITY def9	00431c20	?GetSizeofClass@CUIIconsDef@NUISystem@@UAEKXZ	no_binding	
-13993	PRIORITY def9	00456948	??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z	no_binding	
-13994	PRIORITY def9	00842460	??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z	no_binding	
+13991	PRIORITY def9	00431dd0	??_GCUIIconsDef@NUISystem@@UAEPAXI@Z	closed	
+13992	PRIORITY def9	00431c20	?GetSizeofClass@CUIIconsDef@NUISystem@@UAEKXZ	closed	
+13993	PRIORITY def9	00456948	??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z	closed	
+13994	PRIORITY def9	00842460	??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z	closed	
 13995	PRIORITY def9	0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	partial	??0CCreatureAction_SheatheItemToInventory@@QAE@PAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z
 13996	PRIORITY def9	0062e9b0	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0xe59e1aad@@QAE@AAVCThingCreatureBase@@@Z	no_binding	
 13997	PRIORITY def9	0085c190	??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z	open	??0CCombatAction_ControlledStrafeJump
@@ -11102,3 +11102,6 @@ line	tag	address	correct_symbol	status	other_spellings
 13999	PRIORITY def9	006290e0	??1CCreatureAction_UseObject@@UAE@XZ	partial	DestroyMembers
 14000	PRIORITY def9	013b8b04	?g_pUndoYesNoDialog@@3PAVCYesNo@NUISystem@@A	partial	?g_pUndoYesNoDialog@@3PAVCComponent@NUISystem@@A
 14001	PRIORITY beh9	00a36f70	?CanAllocateClassInfo@CClassFactory@@QBE_N_N@Z	open	?CanAllocateThing@CThingManager@@QAE_N_N@Z || ?M@C00a36f70@@QAE_NH@Z
+14002	PRIORITY def10	004303f0	??_ECParentDefClassBase@@UAEPAXI@Z	no_binding	
+14003	PRIORITY def10	007ea290	?IsZTargetable@CTCTargeted@@QBE_NXZ	partial	?CTCTargeted_IsZTargetable@@YI_NPAVCTCTargeted@@@Z
+14004	PRIORITY def10	0069ef80	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z	closed	

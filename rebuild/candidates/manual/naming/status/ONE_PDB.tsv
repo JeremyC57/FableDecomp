@@ -388,7 +388,7 @@ address	set	witnessed_by_other_row	symbol
 00456802	fablewin	n	??0CCameraManagerSetDef@@QAE@XZ
 00456814	fablewin	y	?GetSizeofClass@CCameraManagerSetDef@@UAEKXZ
 0045686d	fablewin	n	??0CHeroPostcardGeneratorDef@@QAE@XZ
-0045687f	fablewin	n	?GetSizeofClass@CHeroPostcardGeneratorDef@@UAEKXZ
+0045687f	fablewin	y	?GetSizeofClass@CHeroPostcardGeneratorDef@@UAEKXZ
 004569a1	fablewin	n	?GetSizeofClass@CExpressionDef@@UAEKXZ
 00456b1a	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EGameEventType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EGameEventType@@@Z
 00456c62	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EExpressionInventoryType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EExpressionInventoryType@@@Z

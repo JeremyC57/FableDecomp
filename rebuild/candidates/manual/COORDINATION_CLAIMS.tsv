@@ -1707,3 +1707,4 @@ date	account	item	kind	status	note
 2026-12-06	A	BEH9 batches b1 (4 Hover Allocs, slot 20 pure) and b3 (5 Allocs BEST AFTER rs1); CThingMarker held (ruling 1)	new-rows	done	agent finished; coordinator landed batches/2026-12-06_landing_beh9_{b1,b3}
 2026-12-06	A	DEF7 respell runs cuiicons (0x00431C20 / 0x00431DD0 / 0x00456948) and actz (0x00842460), then b1 0x00432E00	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF7 landed: runs cuiicons + actz (4 respells), b1 0x00432E00; 0x0062AE50 held (register allocation)	naming	done	coordinator landed batches/2026-12-06_landing_def7_{cuiicons,b1,actz}
+2026-12-06	A	BEH10 runs rsA (0x00962B80) / rsB (0x009340F0) / rsG (5 ??_G thin rows), trimmed by the coordinator (R522-7 holds)	naming	done	agent finished; coordinator lands

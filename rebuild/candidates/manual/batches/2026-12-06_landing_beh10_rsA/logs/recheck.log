@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00962b80   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00962b80   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00962b80   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00962b80   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+00962b80   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00962b80   RELOCATION_MATCH PASS   OnReplace
+
+WINS: 1
+  00962b80 RELOCATION_MATCH CAIStateGroup_VersusEnemyBase::?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ
