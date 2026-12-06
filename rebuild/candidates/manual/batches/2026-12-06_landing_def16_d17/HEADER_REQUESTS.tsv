@@ -1,0 +1,2 @@
+header	why	rows
+stlport/fable_containers.h	add-only opt-in: an STLport _List_base default ctor with no mem-initialiser null store (retail 0x0067BFB0 allocates the head before any store to _M_data); not in BRIEF_BEH19 set (grep 0), not in DEF16 set (RULINGS 2)	0067bfb0

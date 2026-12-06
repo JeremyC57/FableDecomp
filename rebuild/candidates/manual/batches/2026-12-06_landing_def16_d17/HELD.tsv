@@ -1,0 +1,5 @@
+address	leaf / unit	verdict	reason
+0067bfb0	??$Transfer@V?$list@PAVCReactionMatch@@...@CPersistContext@@QAEXAAV?$list@...@Z (held/0067bfb0/draft.cpp)	HELD DIFFER(116v108)	one extra `mov dword [esp+8],0` before malloc (held/0067bfb0/DIFF.txt); 3 variants tried; RULINGS 2. Its made-up binder lines (??1CReactionMatchList, CPersistTraitsReactionMatchList x2) stay until it lands
+0062a180 0062ae50 0062b8e0 0062bb70 0062d190 0062cbb0	CWorld tier-1b new rows (scope 2)	NOT RUN	context spent on def17 (six ports, three pick-any recipes); next agent
+013b8a98 013b8aac	def7 / def8 campaign run 1 (census)	NOT RUN	context; DEF15 AGENT_NOTES plan stands
+(t1b quest-script rows)	$S/w23/t1b_unlanded.tsv	NOT RUN	context

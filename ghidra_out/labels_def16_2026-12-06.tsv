@@ -1,0 +1,6 @@
+address	name	evidence
+0067c020	GFSerialiseMapBinaryIn<EOpinionAttitudeType,EOpinionReactionType>	Landed self (PDB), landing_def16_d17
+0067c110	GFSerialiseMapBinaryIn<EOpinionTargetingConditionType,EOpinionReactionType>	Landed self (PDB), landing_def16_d17
+0067c200	GFSerialiseMapBinaryIn<float,EOpinionReactionType>	Landed self (PDB), landing_def16_d17
+0067b820	CPersistContext::Transfer<CReactionFrequencyTraitsArray>	Landed self (one-argument TLC convention), landing_def16_d17
+004ecd6b	GFSerialiseMapBinaryOut<float,EOpinionAttitudeType>	Landed self (FableWin), landing_def16_d17

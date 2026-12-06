@@ -1,0 +1,6 @@
+address	kind	note
+0067c020	port	runs/d17: off row-local map / traits stand-ins onto the shared GFSerialiseMapBinaryIn body (PRIORITY def17)
+0067c110	port	runs/d17: as 0x0067C020
+0067c200	port	runs/d17: as 0x0067C020
+0067b820	port	runs/d17: descriptive self + row-local model -> one-argument Transfer<T> on the shared body (PRIORITY def17)
+004ecd6b	port	runs/d17: descriptive C stub -> GFSerialiseMapBinaryOut on the shared map / traits headers (PRIORITY def17, T3 nf311 line 1117)

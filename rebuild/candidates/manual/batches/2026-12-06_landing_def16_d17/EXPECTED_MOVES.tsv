@@ -1,0 +1,13 @@
+# written 2026-12-06 by agent DEF16 BEFORE landing, measured: naming_status --dump-rec of wt_DEF16 (HEAD be10a8ecc9) v a symlink sandbox (gen/trk.py) with runs/d17 rows/ substituted and reloc_bindings.tsv less the 10 TABLE_CHANGES deletes (no lines added). 0x004ECD6B reads catalog_standin until relabel.tsv is applied (a sandbox with functions.tsv relabelled reads the same: the catalog is elsewhere); expected after the relabel: agree_pdb.
+address	from	to	why
+0045e011	split_fixable	agree_pdb	0x0067C020 / C110 / C200 now bind its PDB spelling (QAE, reference); the made-up QBE / pointer binder lines are deleted (TABLE_CHANGES)
+0045ed25	split_fixable	agree_pdb	as 0x0045E011 (0x0067C020 binder)
+004ecd6b	split_fixable	agree_pdb	self respelt to its FableWin GFSerialiseMapBinaryOut spelling (callers 0x004ECD36 / 0x00679740 agree); the catalog still reads WriteState_004ecd6b in the sandbox: relabel.tsv makes it agree (T0, fix=catalog)
+0067aa40	split_fixable	agree_pdb	as 0x0045E011 (0x0067C110 binder)
+0067b820	standin	agree_unverified	self respelt to the TLC one-argument Transfer<T> its binder 0x00679740 uses (no PDB record of the one-argument form)
+0067ba30	split_unknown	agree_std	the made-up map::insert binder line is deleted; 0x0067C020 binds the STLport _Rb_tree::insert_unique spelling
+0067baf0	split_unknown	agree_std	as 0x0067BA30 (0x0067C110)
+0067bbb0	split_unknown	agree_std	as 0x0067BA30 (0x0067C200)
+0067c020	agree_std	agree_pdb	self = the Ego_r + FableWin spelling (4-argument STLport map; binder 0x00679740 agrees)
+0067c110	agree_std	agree_pdb	as 0x0067C020
+0067c200	agree_std	agree_pdb	as 0x0067C020

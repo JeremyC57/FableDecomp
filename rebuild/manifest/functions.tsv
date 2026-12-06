@@ -8126,7 +8126,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ecafd	~CObjectAugmentationsDef	CObjectAugmentationsDef	__thiscall	void	1	CPatchTesselationEdgeStrip *	1	yes	accepted									
 004ecb4d	Transfer	CShopDef	__fastcall	void	0		1	yes	accepted									
 004ecd36	TransferMap<float, EOpinionAttitudeType>	CPersistContext	__thiscall	void	2	CEngineLightingManager *,CEngineCamera *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4e\CEngineLightingManager_UpdateShadowScene_004ecd36.cpp
-004ecd6b	WriteState_004ecd6b	_global	unknown	undefined	0		0	yes	accepted									
+004ecd6b	GFSerialiseMapBinaryOut	_global	unknown	undefined	0		0	yes	accepted									
 004ecdac	GFSerialiseMapBinaryIn<float, EOpinionAttitudeType, std::less<EOpinionAttitudeType>>	_global	__thiscall	void	3	CPersistTraits<std::list<COpinionTransientOffset,std::allocator<COpinionTransientOffset>_>_> *,CMemoryDataInputStream *,list<COpinionTransientOffset,std::allocator<COpinionTransientOffset>_> *	1	yes	accepted									
 004ece60	insert_unique	std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, float>, std::_Select1st<std::pair<EOpinionAttitudeType const, float> >, std::less<EOpinionAttitudeType >, std::allocator<std::pair<EOpinionAttitudeType const, float> > >	unknown	undefined	0		0	yes	accepted									
 004ecee6	_M_insert	std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, float>, std::_Select1st<std::pair<EOpinionAttitudeType const, float> >, std::less<EOpinionAttitudeType >, std::allocator<std::pair<EOpinionAttitudeType const, float> > >	unknown	undefined	0		0	yes	accepted									
@@ -15150,7 +15150,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0067b750	~CRetailTree_erase0067a840	CRetailTree_erase0067a840	unknown	undefined	0		0	yes	accepted									
 0067b7b0	Destroy_0067b7b0	_global	__thiscall	void	3	vector<CIntelligentPointer<NParticleEngine::CParticleEmitter>,std::allocator<CIntelligentPointer<NParticleEngine::CParticleEmitter>_>_> *,CIntelligentPointer<NParticleEngine::CParticleEmitter> *,CIntelligentPointer<NParticleEngine::CParticleEmitter> *	1	yes	accepted									
 0067b7e0	~CRetailVector_poly0x48	CRetailVector_poly0x48	__thiscall	void	1	vector<CConversation,std::allocator<CConversation>_> *	1	yes	accepted									
-0067b820	TransferBinary_0067b820	CPersistContext	__thiscall	void	3	CPersistContext_TransferableComponent<CReactionFrequencyTraitsArray> *,CPersistContext *,CCharString *	1	yes	accepted									
+0067b820	Transfer<CReactionFrequencyTraitsArray>	CPersistContext	__thiscall	void	3	CPersistContext_TransferableComponent<CReactionFrequencyTraitsArray> *,CPersistContext *,CCharString *	1	yes	accepted									
 0067b8b0	GFSerialiseMapBinaryOut<EOpinionAttitudeType, EOpinionReactionType, std::less<EOpinionReactionType>>	_global	unknown	undefined	0		0	yes	accepted									
 0067b930	GFSerialiseMapBinaryOut<EOpinionTargetingConditionType, EOpinionReactionType, std::less<EOpinionReactionType>>	_global	unknown	undefined	0		0	yes	accepted									
 0067b9b0	GFSerialiseMapBinaryOut<float, EOpinionReactionType, std::less<EOpinionReactionType>>	_global	unknown	undefined	0		0	yes	accepted									

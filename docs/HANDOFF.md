@@ -12,15 +12,16 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 658 new tier-1 / 1b rows and 244 respells / ports (latest: BEH19's 0x00835AA0 CThingDeadCreature::CreateFromDef (rsC held for its
+- **Landed so far (2026-12-06):** 658 new tier-1 / 1b rows and 249 respells / ports (latest: DEF16's five `PRIORITY def17` respells, the last nf311 0x00679740 line
+  closed; BEH19's 0x00835AA0 CThingDeadCreature::CreateFromDef (rsC held for its
   binder cascade); DEF15's COpinionReactionManagerDef::Transfer
   nf311 binder port with its two TransferMap owners, six nf311 lines closed, `batches/2026-12-06_landing_def15_*`; before it BEH18's CThing
-  slot 15). Unlanded pool rows: BEH 61, tier-1b 71 (mostly quest scripts + 6 CWorld), other 1. Known functions 58,188 / 58,513; original catalog unchanged; agree_pdb 33,486. vtgate2 is `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
+  slot 15). Unlanded pool rows: BEH 61, tier-1b 71 (mostly quest scripts + 6 CWorld), other 1. Known functions 58,188 / 58,513; original catalog unchanged; agree_pdb 33,493. vtgate2 is `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
   0x013B86E6 global). COMDAT identity proofs use `coordinator/symeq.py`.
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
-- **Running:** DEF16 (brief `BRIEF_DEF16.md`): `PRIORITY def17` follow-ups, the six CWorld tier-1b rows, the 0x013B8A98 census, then
-  small tier-1b quest-script rows.
+- **Running:** DEF17 (brief `BRIEF_DEF17.md`): `PRIORITY def18` (0x0067BFB0 with a granted fable_containers.h opt-in), the six CWorld
+  tier-1b rows, the 0x013B8A98 census, then small quest-script rows.
   BEH20 (brief `BRIEF_BEH20.md`): the CThingPhysical cascade (binder 0x005296B0), CThingGameObject / CThingVillage / CThingNoise
   vftables, then rsC (CThing ctor, held in `agentBEH19/runs/rsC`) with NoThings, then the behaviour pool rows.
 - **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,

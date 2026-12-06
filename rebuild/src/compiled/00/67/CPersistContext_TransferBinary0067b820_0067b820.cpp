@@ -1,65 +1,24 @@
-// CPersistContext::TransferBinary_0067b820(CReactionFrequencyTraitsArray& value) -- unnamed binary transfer of a reaction-frequency traits array: CRC-check the empty key, then load or save it through a default CPersistTraits<CReactionFrequencyTraitsArray>
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067B820, length 140 bytes (144 with int3 padding).
-// Leaf: TransferBinary_0067b820
-// Callees: CPersistContext::CheckCRC(const char*) @ 0x00404500 (with the empty literal @ 0x0122D70E),
-// CPersistTraits<CReactionFrequencyTraitsArray>::TransferBinaryIn @ 0x006778A0 (load stream +0x24) and
-// TransferBinaryOut @ 0x00677840 (save stream +0x28), ~CReactionFrequencyTraitsArray @ 0x0067A520 (all manifest-named).
-// Label correction: the manifest's "CPersistContext_TransferableComponent<CReactionFrequencyTraitsArray>::TransferOut"
-// is propagated: `this` is the CPersistContext (Mode +0x18, PLoadStream +0x24, PSaveStream +0x28, as the landed
-// CPersistContext::Transfer<CIntelligentPointer<CThing>> 0x006C9A10) and the single argument is the value
-// (`ret 4`; callers 0x006798F4 / 0x0067BEE5 push only the value). FableWin.pdb has only the named
-// Transfer<CReactionFrequencyTraitsArray>(const char*, T&[, const T&]) members; this body handles just the two binary
-// modes and its key is a constant "", so it is either an LTCG-specialised copy of the named Transfer with the key
-// folded away or an unnamed binary helper -- the name is descriptive.
-// Layout: Ego_r.pdb CReactionFrequencyTraitsArray (632 bytes): CReactionFrequencyTraits* LowHigh[2][79]; its inline
-// constructor zeroes both rows in one unsigned loop (the traits' DefaultVal fills the 0x278-byte frame).
-// Shape: the mode test as `sub 2 ; je ; dec ; jne` (case 3 laid out first), each arm ending in the out-of-line
-// destructor and its own return.
-class CMemoryDataInputStream;
-class CDataOutputStream;
-class CReactionFrequencyTraits;
+// CPersistContext::Transfer<CReactionFrequencyTraitsArray>(CReactionFrequencyTraitsArray& value) -- the one-argument persist transfer as TLC's release persist macro calls it (CheckCRC(""), a CPersistTraits<CReactionFrequencyTraitsArray> local, MODE_LOAD_BINARY -> TransferBinaryIn, MODE_SAVE_BINARY -> TransferBinaryOut)
+// Leaf: ??$Transfer@VCReactionFrequencyTraitsArray@@@CPersistContext@@QAEXAAVCReactionFrequencyTraitsArray@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067B820, length 140 bytes (144 with int3 padding), `ret 4`, /O2.
+// Callees: CPersistContext::CheckCRC(const char*) @ 0x00404500 (the pooled empty key @ 0x0122D70E), CPersistTraits<CReactionFrequencyTraitsArray>::
+//   TransferBinaryOut @ 0x00677840 / TransferBinaryIn @ 0x006778A0, ~CReactionFrequencyTraitsArray @ 0x0067A520 (the traits' DefaultVal).
+// Identity: Ego_r.pdb + FableWin.pdb name the named form ??$Transfer@VCReactionFrequencyTraitsArray@@@CPersistContext@@QAEXPBDAAVCReactionFrequencyTraitsArray@@@Z;
+//   TLC's release persist macro drops the name argument (the one-argument convention of the landed Transfer<T> rows, e.g. 0x0046F8DA;
+//   DEF15 ruling 3), and the caller 0x00679740 (COpinionReactionManagerDef::Transfer) binds this one-argument spelling since runs/orm.
+// PRIORITY def17 (DEF16): was the descriptive member TransferBinary_0067b820 on a row-local CPersistContext / CPersistTraits / array model
+//   (DEF15 NAME_FIXES 5); now the shared one-argument body (engine/CPersistContext.h FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY, as
+//   CDegradableDef::Transfer 0x0067E290) over engine/CReactionFrequencyTraitsArray.h: the inline array ctor (the zero loop, `jb`) and the
+//   out-of-line dtor, plus the new add-only opt-in FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_BINARY (the two binary members).
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFER_BINARY_BODY
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_REACTIONFREQUENCYTRAITS_CLASS_CHAIN_PASS24
+#define FABLE_RETAIL_CREACTIONFREQUENCYTRAITSARRAY_CTOR
+#define FABLE_RETAIL_CPERSISTTRAITS_REACTIONFREQUENCYTRAITSARRAY_BINARY
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistContext.h"
+#include "engine/CReactionFrequencyTraitsArray.h"
 
-class CReactionFrequencyTraitsArray {
-public:
-    CReactionFrequencyTraits* LowHigh[2][79];              // +0x000 / +0x13c
-    CReactionFrequencyTraitsArray()
-    {
-        for (unsigned int i = 0; i < 79; ++i) {
-            LowHigh[0][i] = 0;
-            LowHigh[1][i] = 0;
-        }
-    }
-    ~CReactionFrequencyTraitsArray();                      // 0x0067A520
-};
-
-template <class T> struct CPersistTraits {
-    T DefaultVal;
-    void TransferBinaryIn(CMemoryDataInputStream& stream, T& value);        // 0x006778A0 for this T
-    void TransferBinaryOut(CDataOutputStream& stream, const T& value);      // 0x00677840 for this T
-};
-
-class CPersistContext { public:
-    unsigned char           _pad00[0x14];
-    bool                    UseDefaults;          // +0x14
-    unsigned char           _pad15[3];
-    long                    Mode;                 // +0x18
-    unsigned char           _pad1c[8];
-    CMemoryDataInputStream* PLoadStream;          // +0x24
-    CDataOutputStream*      PSaveStream;          // +0x28
-    protected: void CheckCRC(const char* name); public:              // 0x00404500
-    void TransferBinary_0067b820(CReactionFrequencyTraitsArray& value);
-};
-
-void CPersistContext::TransferBinary_0067b820(CReactionFrequencyTraitsArray& value)
-{
-    CheckCRC("");
-    CPersistTraits<CReactionFrequencyTraitsArray> traits;
-    switch (Mode) {
-    case 2:
-        traits.TransferBinaryIn(*PLoadStream, value);
-        break;
-    case 3:
-        traits.TransferBinaryOut(*PSaveStream, value);
-        break;
-    }
-}
+template void CPersistContext::Transfer<CReactionFrequencyTraitsArray>(CReactionFrequencyTraitsArray& value);

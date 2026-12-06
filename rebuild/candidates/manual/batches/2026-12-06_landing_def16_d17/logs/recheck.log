@@ -1,0 +1,13 @@
+addr       parity           behav  name
+004ecd6b   RELOCATION_MATCH PASS   GFSerialiseMapBinaryOut
+0067b820   RELOCATION_MATCH PASS   Transfer<CReactionFrequencyTraitsArray>
+0067c020   RELOCATION_MATCH PASS   GFSerialiseMapBinaryIn
+0067c110   RELOCATION_MATCH PASS   GFSerialiseMapBinaryIn
+0067c200   RELOCATION_MATCH PASS   GFSerialiseMapBinaryIn
+
+WINS: 5
+  004ecd6b RELOCATION_MATCH _global::??$GFSerialiseMapBinaryOut@MW4EOpinionAttitudeType@@U?$less@W4EOpinionAttitudeType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z
+  0067b820 RELOCATION_MATCH CPersistContext::??$Transfer@VCReactionFrequencyTraitsArray@@@CPersistContext@@QAEXAAVCReactionFrequencyTraitsArray@@@Z
+  0067c020 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@W4EOpinionAttitudeType@@W4EOpinionReactionType@@U?$less@W4EOpinionReactionType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EOpinionReactionType@@W4EOpinionAttitudeType@@U?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@4@@std@@@Z
+  0067c110 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@W4EOpinionTargetingConditionType@@W4EOpinionReactionType@@U?$less@W4EOpinionReactionType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EOpinionReactionType@@W4EOpinionTargetingConditionType@@U?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@4@@std@@@Z
+  0067c200 RELOCATION_MATCH _global::??$GFSerialiseMapBinaryIn@MW4EOpinionReactionType@@U?$less@W4EOpinionReactionType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4EOpinionReactionType@@MU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@@std@@@Z

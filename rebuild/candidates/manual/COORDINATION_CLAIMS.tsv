@@ -1733,3 +1733,4 @@ date	account	item	kind	status	note
 2026-12-06	A	BEH18 runs rsPT (0x00832840), rsAR (0x004C8DA0), rs15 (0x004CA930 CThing::CreateFromDef, slot 15, T3 nf374 port)	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF15 runs orm (0x00679740 COpinionReactionManagerDef::Transfer, nf311 binder port, + TransferMap owners 0x0045DEE9 / 0x004ECD36)	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH19 runs rsDC (0x00835AA0 CThingDeadCreature::CreateFromDef); rsC held (ruling 1b)	naming	done	agent finished; coordinator lands
+2026-12-06	A	DEF16 runs d17 (PRIORITY def17: 0x0067C020 / C110 / C200, 0x0067B820, 0x004ECD6B)	naming	done	agent finished; coordinator lands

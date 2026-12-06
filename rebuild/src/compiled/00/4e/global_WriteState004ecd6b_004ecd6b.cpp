@@ -1,45 +1,34 @@
-#pragma optimize("s",on)
-// WriteState(CDataOutputStream*, STree*) -- writes the count at +4 and, for every node from the leftmost to the head, the long and float fields at +0x10/+0x14 through the stream writers @ 0x00993EB0 / 0x00993EE0; successor through the __cdecl helper @ 0x004292C0
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004ECD6B, oracle length 65 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; push edi ; mov edi,edx ; push [edi+4] ; mov ebx,ecx ; call Write ; mov eax,[edi] ; mov esi,[eax+8] ; cmp esi,eax ; je E ; L: push [esi+10h] ; mov ecx,ebx ; call Write ; fld dword ptr [esi+14h] ; push ecx ; mov ecx,ebx ; fstp dword ptr [esp] ; call WriteFloat ; push esi ; call Next ; mov esi,eax ; cmp esi,[edi] ; pop ecx ; jne L ; E: pop edi ; pop esi ; pop ebx ; ret
-// __fastcall serialiser of a tree-backed container: the element count at +4 is written first,
-// then every node from the leftmost (+8 of the head) until the head is reached again writes its
-// fields at +0x10 and +0x14 (the second as a float through the float writer); the successor comes from the __cdecl
-// helper @ 0x004292C0 (its argument popped into ecx: a size TU) and the head is re-read from the
-// tree each iteration. Labels are propagated (`CDataOutputStream::WriteCBYTE`, `GetNoAllocatedAreas`);
-// names are descriptive. One of 9 bodies of this shape.
-struct SNode {
-    unsigned char _pad[0x10];
-    long m_10;                             // +0x10
-    float m_14;                          // +0x14
-};
+// GFSerialiseMapBinaryOut(CDataOutputStream&, const std::map<EOpinionAttitudeType,float>&) -- [instantiation <float,EOpinionAttitudeType,std::less<EOpinionAttitudeType> >] binary persist write of a map: the entry count, then every pair from begin() to end() through the key traits (WriteSLONG) and the value traits (WriteFloat)
+// Leaf: ??$GFSerialiseMapBinaryOut@MW4EOpinionAttitudeType@@U?$less@W4EOpinionAttitudeType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004ECD6B, 65 bytes, `__fastcall` (ecx = stream, edx = map), plain `ret`, size TU.
+// Callees: CDataOutputStream::WriteSLONG 0x00993EB0 / WriteFloat 0x00993EE0 (both traits' writers inline), the out-of-line STLport
+//   iterator increment _Rb_global<bool>::_M_increment 0x004292C0 (__cdecl, its argument popped into ecx).
+// Identity: FableWin.pdb ??$GFSerialiseMapBinaryOut@MW4EOpinionAttitudeType@@U?$less@W4EOpinionAttitudeType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@...@Z
+//   (one PDB); bound by its callers 0x004ECD36 (TransferMap<float,EOpinionAttitudeType>) and 0x00679740 (COpinionReactionManagerDef::Transfer).
+// PRIORITY def17 (DEF16): was the descriptive C stub WriteState_004ecd6b over a local STree / SNode / CDataOutputStream (DEF15 NAME_FIXES 6);
+//   now the map writer template on the shared headers in the 0x006DC350 form (stlport/fable_map.h map, engine/CPersistTraits.h traits:
+//   the generic enum writer and the float class specialisation, whose const float& writer is WriteFloat).
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CPERSISTTRAITS_FLOAT_CLASS
+#include "engine/CDataOutputStream.h"
+#include "stlport/fable_map.h"
+#include "engine/EOpinionAttitudeType.h"
+#include "engine/CPersistTraits.h"
+// Size TU. The pragma follows the includes: the header's non-template inlines (e.g. _Rb_tree_base_iterator::operator!=, emitted as a
+// pick-any copy of 0x0041C830) keep the /O2 bodies retail links, while this template instance takes the mode at the end of the TU.
+#pragma optimize("s", on)
 
-struct STree {
-    SNode* m_head;                         // +0 (leftmost at +8 of the head)
-    long m_count;                          // +4
-};
-
-struct SHead {
-    unsigned char _pad[8];
-    SNode* m_leftmost;                     // +8
-};
-
-class CDataOutputStream { public:
-    void WriteFloat(float value);          // 0x00993EE0
-public:
-    void WriteSLONG(long);   // 0x00993EB0
-};
-
-SNode* __cdecl TreeNext_004292c0(SNode* node);   // 0x004292C0
-
-void __fastcall WriteState_004ecd6b(CDataOutputStream* out, STree* tree)
+template <class V, class K, class C>
+void __fastcall GFSerialiseMapBinaryOut(CDataOutputStream& stream, const std::map<K, V, C>& value)
 {
-    out->WriteSLONG(tree->m_count);
-    for (SNode* node = ((SHead*)tree->m_head)->m_leftmost; node != (SNode*)tree->m_head; node = TreeNext_004292c0(node)) {
-        out->WriteSLONG(node->m_10);
-        out->WriteFloat(node->m_14);
+    CPersistTraits<K> keyTraits;
+    CPersistTraits<V> valueTraits;
+    stream.WriteSLONG(value.size());
+    for (typename std::map<K, V, C>::const_iterator it = value.begin(); it != value.end(); ++it) {
+        keyTraits.TransferBinaryOut(stream, it->first);
+        valueTraits.TransferBinaryOut(stream, it->second);
     }
 }
+template void __fastcall GFSerialiseMapBinaryOut<float, EOpinionAttitudeType, std::less<EOpinionAttitudeType> >(
+    CDataOutputStream& stream, const std::map<EOpinionAttitudeType, float, std::less<EOpinionAttitudeType> >& value);

@@ -1,0 +1,3 @@
+- pk_all --leaf on all 5 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+- tracker against base.json: exactly the 11 expected moves; agree_pdb 33493, agree_std 5468
+- re-witness (slot reader, 5 rows): rows with a missing pair 3 of 5; control 3 of 3 table lines reproduced (0 through a slot), 0 not

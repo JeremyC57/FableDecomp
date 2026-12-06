@@ -684,3 +684,4 @@
 - 2026-12-06: the session disk fills from landing scratch (lvw_* grade dirs, lc_*/headwd) and finished agents' worktrees; delete committed landing dirs and `git worktree remove --force` finished `wt_*` before a big landing (`df -h /tmp`).
 - 2026-12-06: apply_table.py applies nothing when one add line is already bound under another witness (`MISS dup add`): drop that line and re-apply.
 - 2026-12-06: to prove two pick-any COMDAT copies identical (NF532-4 waiver), compare `llvm-objdump -d -r` of the symbol (`coordinator/symeq.py`); a section-number lookup through `llvm-readobj --symbols` can land on an associated debug section and hash the wrong bytes.
+- 2026-12-06 (DEF16): an agent's `cmpfull.sh` byte compare dropped every line ending in `0x0`, hiding a whole `mov dword [esp+8],0`; compare with a grade or a full-line diff, never a filtered one.

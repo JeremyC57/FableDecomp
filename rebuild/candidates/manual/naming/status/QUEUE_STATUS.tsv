@@ -11143,7 +11143,12 @@ line	tag	address	correct_symbol	status	other_spellings
 14049	PRIORITY def15	0067c3b0	?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ	closed	
 14050	PRIORITY def15	0067c570	??_GCOpinionReactionManagerDef@@UAEPAXI@Z	closed	
 14055	PRIORITY def16	00679740	?Transfer@COpinionReactionManagerDef@@UAEXAAVCPersistContext@@@Z	closed	
-14056	PRIORITY beh19	00835aa0	?CreateFromDef@CThingDeadCreature@@MAEXABVCThingBaseDef@@@Z	open	CreateFromDef
+14056	PRIORITY beh19	00835aa0	?CreateFromDef@CThingDeadCreature@@MAEXABVCThingBaseDef@@@Z	closed	
 14057	PRIORITY def17	0067c020	??$GFSerialiseMapBinaryIn<...>	open	GFSerialiseMapBinaryIn
 14058	PRIORITY def17	0067bfb0	??$Transfer@<T>@CPersistContext@@QAEXAA<T>@Z	open	TransferReactionMatchList_0067bfb0
 14059	PRIORITY def17	004ecd6b	??$GFSerialiseMapBinaryOut<...>	open	??$GFSerialiseMapBinaryOut@MW4EOpinionAttitudeType@@U?$less@W4EOpinionAttitudeType@@@std@@@@YIXAAVCDataOutputStream@@ABV?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@@Z
+14061	PRIORITY beh20	005297a0	?IsFragile@CThingPhysical@@UBE_NXZ	no_binding	
+14062	PRIORITY beh20	005297f0	?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ	no_binding	
+14063	PRIORITY beh20	006a68f0	?ModifyHealth@CThingPhysical@@UAEXM_N@Z	open	?ModifyHealth@CThingPhysical
+14064	PRIORITY beh20	005298e0	?SetThingStandingOn@CThingGameObject@@UAEXPAVCThing@@@Z	no_binding	
+14065	PRIORITY beh20	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z || ??0CThing@N_004c9030@@QAE@J@Z

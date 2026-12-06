@@ -1,0 +1,1 @@
+nf311	0x004ECD6B	port	binder 0x00679740: every stand-in line binds through MADEUP (MADEUP = a class / scope / type token in neither PDB name set; WRONGCLASS = another class; FREE = free function or C stub; HASH = anonymous-namespace hash, TU-path dependent; SIG = parameter / return types differ): port
