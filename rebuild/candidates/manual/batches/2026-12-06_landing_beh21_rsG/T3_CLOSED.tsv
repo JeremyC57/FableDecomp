@@ -1,0 +1,2 @@
+nf305	0x00838A40	port	binder 0x0083b610 / 0x0083ba20 (class stand-ins): 0x0083B610: the PDB member is protected virtual (MAE); the local CThing / CThingPhysical are empty non-polymorphic bases, so a vfptr in CThingGameObject would sit ahead of them (this-adjust on AddTC), and the self CThingVillage::OnCreate would turn virtual (self rename): base port
+nf374	0x005296B0	port	NF374 T1 binder respell skipped (done-partial): binder 0x005299C0: PDB at the target is CThingPhysical::CThingPhysical(unsigned long); the binder models it as CThing::CThing(long) (base-class model change)

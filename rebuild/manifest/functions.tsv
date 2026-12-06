@@ -5213,7 +5213,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004c72c0	ConstructFromGameStateScript	CThing	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004c72d0	SaveSerialiseCreatableTCs	CThing	__thiscall	void	2	CThing *,CCharString *	1	yes	accepted									
 004c7380	operator new	CThing	__fastcall	void *	2	uint,bool	1	yes	accepted									
-004c73b0	DeleteArray_004c73b0	_global	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\global_operatornew_004c73b0.cpp
+004c73b0	operator delete	CThing	__fastcall	void *	1	uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\global_operatornew_004c73b0.cpp
 004c73d0	GetPos	CThing	__thiscall	ulong	1	CVertexBufferWin32 *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\CVertexBufferWin32_DoSizeof_004c73d0.cpp
 004c73e0	InitTC	CThing	__thiscall	void	2	CThing *,CTCBase *	1	yes	accepted									
 004c7440	SetPlayerNumber	CThing	__thiscall	void	2	CTCPhysicsNavigator *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\CTCPhysicsNavigator_EnableNavigator_004c7440.cpp
@@ -9000,7 +9000,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005298a0	ForceAnim	CThingGameObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005298b0	GetMaterialOnHitByMelee	CThingGameObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005298c0	`scalar_deleting_destructor'	CThingGameObject	__thiscall	void *	2	CEngineSubPrimitiveGameMesh *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\52\CEngineSubPrimitiveGameMesh_vectordeletingdestructor_005298c0.cpp
-005298e0	AssignTarget_005298e0	_unattributed	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+005298e0	SetThingStandingOn	CThingGameObject	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 00529930	GetThingStandingOn	CThingGameObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00529940	GetThingStandingOn	CThingGameObject	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00529990	IsAffectedByDamage	CThingBuilding	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

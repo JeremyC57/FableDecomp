@@ -41,6 +41,13 @@ public:
     virtual bool IsEntitySerialisable() const;  // slot 22, 0x00529AA0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHINGHOLYSITE_ONCREATE
+    // Opt-in (agent BEH21, 2026-12-06, the 0x00838A40 OnCreate group, T3 nf305's port): Ego_r.pdb + FableWin.pdb ?OnCreate@CThingHolySite@@MAE_NXZ (protected virtual,
+    // the CThingGameObject::OnCreate override in vftable slot 8 = 0x0083BA20; retail vftable 0x012452DC). Needs FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES. Declaration only.
+protected:
+    virtual bool OnCreate();                                             // slot 8, 0x0083BA20
+public:
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CThingHolySite)==0xd8);
+FABLE_STATIC_ASSERT_AT(45, sizeof(CThingHolySite)==0xd8);
 #endif

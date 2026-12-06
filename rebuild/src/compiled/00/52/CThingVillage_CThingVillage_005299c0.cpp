@@ -1,47 +1,43 @@
-// CThingVillage::CThingVillage() -- CThing constructed with type 4, the CThingGameObject layer (vtable 0x01244F7C, intelligent pointer at +0xc0), then CThingVillage's vtable and its CurrentGraphic (CEngineGraphic) zeroed
-// Leaf: ??0CThingVillage
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005299C0, length 79 bytes.
-// Callees: CThing::CThing(long type) @ 0x005296B0, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10
-// (then the CIntelligentPointer vtable 0x01238C6C). Own vtable 0x012451BC = CThingVillage (RTTI); the
-// catalog label "CThingObject::CThingObject" is propagated (callers: 0x0083B80D and a jump at 0x0052AC82).
-// Layout: PDB CThingVillage = CThingGameObject + CEngineGraphic CurrentGraphic (14 bytes, packed
-// to 2) at retail +0xd0: BankIndex +0xd0, AnimStep +0xd4, RenderSizeX +0xd8, AdditiveAlpha +0xdc,
-// Type +0xdd. Shape: the landed CThingSwitch 0x00529B00 layering; every zero store follows the
-// derived vtable store, so CurrentGraphic is a member OBJECT with an inline constructor, all five
-// fields from one `xor eax,eax`.
-class CBaseObject;
-class CBaseObjectPointer;
+// CThingVillage::CThingVillage() -- CThingPhysical(4) out of line, the inline CThingGameObject layer (vftable 0x01244F7C, PThingStandingOn
+//   default-constructed at +0xC0), then CThingVillage's vftable 0x012451BC and CurrentGraphic (CEngineGraphic, +0xD0) zeroed
+// Leaf: ??0CThingVillage@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005299C0, length 79 bytes. Callers: 0x0052AC70 CThingVillage::Alloc (tail jump), 0x0083B7F0.
+// Agent BEH21 (2026-12-06, PRIORITY beh21; T3 nf374's port, QUEUE line `nf374 0x005296B0`): the local CThing / CThingGameObject /
+//   CEngineGraphic / CThingVillage models -> the shared headers. The base call now binds the PDB spelling at 0x005296B0,
+//   ??0CThingPhysical@@QAE@K@Z (Ego_r.pdb + FableWin.pdb; that address's self), not ??0CThing@@QAE@J@Z (0x004C9030's ctor).
+//   engine/CThingGameObject.h: _CTOR (FableWin ??0CThingGameObject@@QAE@K@Z, inline) + new _OVERRIDES (the 71-slot vftable's owners, so the
+//   emitted ??_7CThingGameObject@@6B@ names retail's slots); engine/CThingVillage.h: _CTOR (FableWin ??0CThingVillage@@QAE@XZ, user-declared
+//   public per R1_CTOR_FLAGS) + new _OVERRIDES + new _CURRENTGRAPHIC (the Ego_r member type CEngineGraphic with
+//   FABLE_RETAIL_CENGINEGRAPHIC_CTOR = FableWin ??0CEngineGraphic@@QAE@XZ: `xor eax,eax` then three dword + two byte stores at +0xD0..+0xDD,
+//   after the CThingVillage vptr store); engine/CThing.h _OPERATORDELETE (??3CThing@@KIXPAX@Z, the deleting destructors' delete).
+//   This TU also emits ??_GCThingGameObject (0x005298C0, the thin row that includes this file) and ??_GCThingVillage (0x00529A40).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS_CTOR
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CTHING_DTOR
+#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CThing { public:                                    // 0xc0 bytes
-    virtual void v00();
-    unsigned char _body[0xbc];
-    CThing(long type);                             // 0x005296B0
-};
-class CThingGameObject : public CThing { public:                 // vtable 0x01244F7C
-    virtual void v00();
-    CIntelligentPointer<CThing> m_owner;                   // +0xc0
-    unsigned char       _padc8[0x8];               // +0xc8
-    CThingGameObject(long type) : CThing(type), m_owner() { }
-};
-#pragma pack(push, 2)
-class CEngineGraphic { public:                            // 14 bytes (PDB size 14)
-    unsigned long BankIndex;                       // +0x00
-    float         AnimStep;                        // +0x04
-    float         RenderSizeX;                     // +0x08
-    bool          AdditiveAlpha;                   // +0x0c
-    unsigned char Type;                            // +0x0d
-    CEngineGraphic() : BankIndex(0), AnimStep(0), RenderSizeX(0), AdditiveAlpha(false), Type(0) { }
-};
-#pragma pack(pop)
-class CThingVillage : public CThingGameObject { public:          // vtable 0x012451BC
-    virtual void v00();
-    CEngineGraphic CurrentGraphic;                 // +0xd0
-    CThingVillage();
-};
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
+#define FABLE_RETAIL_CTHING_OPERATORDELETE
+#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR
+#define FABLE_RETAIL_CTHINGVILLAGE_CTOR
+#define FABLE_RETAIL_CTHINGVILLAGE_OVERRIDES
+#define FABLE_RETAIL_CTHINGVILLAGE_CURRENTGRAPHIC
+#define FABLE_RETAIL_CENGINEGRAPHIC_CTOR
+#include "fable_string.h"
+#include "engine/CThingVillage.h"
 
 CThingVillage::CThingVillage()
-    : CThingGameObject(4), CurrentGraphic()
+    : CThingGameObject(4)
 {
 }

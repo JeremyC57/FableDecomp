@@ -1,56 +1,48 @@
-// CThingHolySite::OnCreate() -- copies the def's CEngineGraphic into the graphic-appearance component, runs CThingGameObject::OnCreate and, on success, sets both draw extents to 100.0f
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0083BA20, length 78 bytes (vtable 0x012452DC slot 8).
-// Callees: CThingGameObject::OnCreate() @ 0x00838A40 (called non-virtually).
-// Shape: the def pointer (+0xd0, CDefPointer<CThingHolySiteDef>) is dereferenced through an
-// inline operator->; the def's `Graphic` (CEngineGraphic, 14 bytes, packed to 2 as in the PDB:
-// BankIndex/AnimStep/RenderSizeX/AdditiveAlpha/Type) is assigned whole into the graphic-appearance component
-// held at +0x64 (PTCGraphicAppearance, its CEngineGraphic at +0x44) -- a 14-byte POD assignment = three dword moves
-// and one word move through edx/ax. The two 100.0f stores share eax. Retail CThingHolySiteDef
-// is 4 bytes below the PDB (Graphic at +0x70, PlayerStart at +0x7e).
-#pragma pack(push, 2)
-class CEngineGraphic { public:                             // 14 bytes (PDB size 14)
-    unsigned long BankIndex;                        // +0x00
-    float         AnimStep;                         // +0x04
-    float         RenderSizeX;                      // +0x08
-    bool          AdditiveAlpha;                    // +0x0c
-    unsigned char Type;                             // +0x0d
-};
-#pragma pack(pop)
-class CThingHolySiteDef { public:
-    unsigned char  _pad00[0x70];
-    CEngineGraphic Graphic;                         // +0x70
-    bool           PlayerStart;                     // +0x7e
-};
-struct CDefPointerHolySiteDef {
-    const CThingHolySiteDef* m_pDef;
-    const CThingHolySiteDef* operator->() const { return m_pDef; }
-};
-struct CTCGraphicAppearance {                       // graphic-appearance component (only its graphic modelled)
-    unsigned char  _pad00[0x44];
-    CEngineGraphic m_graphic;                       // +0x44
-};
-class CThingGameObject { public:
-    virtual void v00();
-    unsigned char   _pad04[0x60];
-    CTCGraphicAppearance* PTCGraphicAppearance;        // +0x64
-    unsigned char   _pad68[0x48];
-    float           m_drawExtentX;                  // +0xb0
-    float           m_drawExtentY;                  // +0xb4
-    unsigned char   _padb8[0x18];
-    virtual bool OnCreate();                        // 0x00838A40
-};
-class CThingHolySite : public CThingGameObject { public:
-    CDefPointerHolySiteDef Def;                     // +0xd0
-    unsigned char          PlayerStart;             // +0xd4
-    virtual bool OnCreate();
-};
+// CThingHolySite::OnCreate() -- copy the def's graphic into the appearance component, run CThingGameObject::OnCreate and give the site 100 health
+// Leaf: ?OnCreate@CThingHolySite@@MAE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0083BA20, length 78 bytes (plain `ret`). Vftable CThingHolySite 0x012452DC slot 8.
+// Agent BEH21 (2026-12-06, T3 nf305's port, the 0x00838A40 OnCreate group): onto engine/CThingHolySite.h (DEFINITION: Def +0xD0,
+// PeekDefinition `*Def`; new _ONCREATE, Ego_r.pdb + FableWin.pdb ?OnCreate@CThingHolySite@@MAE_NXZ, protected virtual), engine/CThing.h
+// (PTCGraphicAppearance +0x64), engine/CThingPhysical.h (MaxHealth +0xB0, Health +0xB4), engine/CThingGameObject.h _OVERRIDES
+// (?OnCreate@CThingGameObject@@MAE_NXZ, 0x00838A40) and NGraphicAppearance_CTCGraphicAppearance.h SetMainGraphic (inline: the 14-byte copy
+// into +0x44 as three dwords and a word; CThingHolySiteDef::Graphic +0x70). Shape: the CThingBuilding::OnCreate row 0x0082D6F0. Was a local
+// model (UAE self, binding a UAE CThingGameObject::OnCreate).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTHINGHOLYSITE_DEFINITION
+#define FABLE_RETAIL_CTHINGHOLYSITE_ONCREATE
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_MOVEMENT
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_SETMAINGRAPHIC
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingHolySite.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
 
 bool CThingHolySite::OnCreate()
 {
-    PTCGraphicAppearance->m_graphic = Def->Graphic;
+    PTCGraphicAppearance->SetMainGraphic(PeekDefinition().Graphic);
     if (CThingGameObject::OnCreate()) {
-        m_drawExtentX = 100.0f;
-        m_drawExtentY = 100.0f;
+        MaxHealth = 100.0f;
+        Health = 100.0f;
         return true;
     }
     return false;

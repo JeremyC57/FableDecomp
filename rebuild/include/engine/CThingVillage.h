@@ -9,6 +9,9 @@
 #include "engine/CThingVillageDef.h"
 #include "engine/CGameDefinitionManager.h"
 #endif
+#ifdef FABLE_RETAIL_CTHINGVILLAGE_CURRENTGRAPHIC
+#include "engine/CEngineGraphic.h"
+#endif
 // Retail opt-in (Codex pass 12): original PDB sole base and full native allocation.
 // CEngineGraphic CurrentGraphic +d0; native allocation52ac70.
 class CThingVillage:public CThingGameObject {
@@ -20,6 +23,11 @@ protected:
 #ifdef FABLE_RETAIL_CTHINGVILLAGE_DEFINITION
     // The Ego_r.pdb member type (14-byte packed CEngineGraphic, same offset); `mutable` because the PDB's const
     // GetCurrentGraphic (IBE) caches into it (0x0083B520 stores the 14 bytes at +0xD0 and returns its address).
+    mutable CEngineGraphic CurrentGraphic; // +d0
+#elif defined(FABLE_RETAIL_CTHINGVILLAGE_CURRENTGRAPHIC)
+    // Opt-in (agent BEH21, 2026-12-06, row 0x005299C0 CThingVillage::CThingVillage): the Ego_r.pdb member type without the DEFINITION chain.
+    // With FABLE_RETAIL_CENGINEGRAPHIC_CTOR (FableWin.pdb ??0CEngineGraphic@@QAE@XZ) the ctor zeroes it inline after the CThingVillage vftable
+    // store, 0x005299E4 `xor eax,eax` then three dword + two byte stores at +0xD0..+0xDD. Same type, size and offset: no layout change.
     mutable CEngineGraphic CurrentGraphic; // +d0
 #else
     unsigned char CurrentGraphic[14]; // +d0 CEngineGraphic, size0e; ctor5299ec..529a04
@@ -62,6 +70,31 @@ public:
     virtual unsigned long GetProperties() const;  // slot 48, 0x0083B3A0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHINGVILLAGE_OVERRIDES
+    // Opt-in (agent BEH21, 2026-12-06, row 0x005299C0 CThingVillage::CThingVillage, T3 nf374's port): the CThingVillage overrides of the retail
+    // vftable 0x012451BC (71 slots, RTTI) that the opt-ins above leave undeclared, so the ??_7CThingVillage@@6B@ the ctor emits names retail's
+    // slot owners. Needs FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES. Spellings and access: Ego_r.pdb + FableWin.pdb (one PDB set where marked).
+    // Declarations only: overrides add no slot and no layout. The ones an older opt-in already declares are skipped when it is defined.
+public:
+    virtual ~CThingVillage();                                            // ??1 0x0083B390 (slot 0 ??_E -> ??_G 0x00529A40)
+    virtual bool DrawGetEditDrawInfo(float p0, class CEditEngineDrawInfo* p1) const;   // slot 25, 0x0083B3E0
+    virtual bool DrawIsDrawable() const;                                 // slot 27, 0x0083B3B0
+    virtual void ModifyHealth(float amount, bool p1);                    // slot 59, 0x00529A20 (FableWin only: one PDB set)
+#ifndef FABLE_RETAIL_CTHINGVILLAGE_VSLOTS
+    virtual bool IsEntitySerialisable() const;                           // slot 22, 0x00529A30 (one PDB set)
+    virtual bool IsAffectedByDamage() const;                             // slot 47, 0x00529A10 (one PDB set)
+    virtual unsigned long GetProperties() const;                         // slot 48, 0x0083B3A0
+#endif
+#ifndef FABLE_RETAIL_CTHINGVILLAGE_DRAWPREPARE
+    virtual bool DrawPreparePrimitivesForRendering(const class CEnginePrimitivePrepareInfo& info);   // slot 36, 0x0083B6B0
+#endif
+protected:
+    virtual bool OnCreate();                                             // slot 8, 0x0083B610 (MAE)
+#ifndef FABLE_RETAIL_CTHINGVILLAGE_DEFINITION
+    const class CEngineGraphic* GetCurrentGraphic() const;               // 0x0083B520 (IBE; the DEFINITION opt-in declares it otherwise)
+#endif
+public:
+#endif // FABLE_RETAIL_CTHINGVILLAGE_OVERRIDES
 };
 FABLE_STATIC_ASSERT_AT(62, sizeof(CThingVillage)==0xe0);
 #endif

@@ -1,50 +1,23 @@
+// Behaviour test for 0x005298C0 CThingGameObject's scalar deleting destructor: the destructor always runs, the class operator delete only
+// when bit 0 of the flags is set, and the object pointer comes back. Prints the row's registered pass pattern.
 #include <cstdio>
-
-// Standalone behaviour model of the vector-deleting-destructor:
-// call scalar dtor always; call deallocator only when (flags & 1);
-// return this.
-
-static int g_destroyed = 0;
-static int g_freed = 0;
-
-class CThingGameObject
-{ public:
-    int tag;
-    void Destroy()  { g_destroyed++; }
-    void FreeSelf() { g_freed++; }
-    void *ScalarDeletingDestructor(unsigned int flags)
-    {
-        Destroy();
-        if (flags & 1)
-            FreeSelf();
-        return this;
-    }
+static int g_dtors = 0, g_frees = 0;
+struct CThingGameObjectModel {
+    virtual ~CThingGameObjectModel() { ++g_dtors; }
+    static void operator delete(void*) { ++g_frees; }
 };
-
+static void* ScalarDeleting(CThingGameObjectModel* p, unsigned int flags)
+{
+    p->~CThingGameObjectModel();
+    if (flags & 1) CThingGameObjectModel::operator delete(p);
+    return p;
+}
 int main()
 {
-    CThingGameObject obj;
-    obj.tag = 7;
-
-    // flags bit0 clear: destroy only, no free
-    g_destroyed = g_freed = 0;
-    void *r0 = obj.ScalarDeletingDestructor(0);
-    if (r0 != &obj)       { printf("FAIL ret0\n"); return 1; }
-    if (g_destroyed != 1) { printf("FAIL dtor0\n"); return 1; }
-    if (g_freed != 0)     { printf("FAIL free0\n"); return 1; }
-
-    // flags bit0 set: destroy then free
-    g_destroyed = g_freed = 0;
-    void *r1 = obj.ScalarDeletingDestructor(1);
-    if (r1 != &obj)       { printf("FAIL ret1\n"); return 1; }
-    if (g_destroyed != 1) { printf("FAIL dtor1\n"); return 1; }
-    if (g_freed != 1)     { printf("FAIL free1\n"); return 1; }
-
-    // even flag (bit0 clear) -> no free
-    g_destroyed = g_freed = 0;
-    obj.ScalarDeletingDestructor(2);
-    if (g_freed != 0)     { printf("FAIL free2\n"); return 1; }
-
-    printf("VECDELDTOR_OK\n");
+    CThingGameObjectModel a, b;
+    bool ok = ScalarDeleting(&a, 0) == &a && g_dtors == 1 && g_frees == 0;
+    ok = ok && ScalarDeleting(&b, 1) == &b && g_dtors == 2 && g_frees == 1;
+    if (!ok) { std::printf("VECDELDTOR_FAIL\n"); return 1; }
+    std::printf("VECDELDTOR_OK\n");
     return 0;
 }

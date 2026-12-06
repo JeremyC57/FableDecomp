@@ -1,0 +1,14 @@
+addr       parity           behav  name
+004c73b0   RELOCATION_MATCH PASS   operator delete
+005298c0   WARN STANDIN_LEAF ??_GCThingGameObject@@UAEPAXI@Z (catalog CThingGameObject::`scalar_deleting_destructor'; names another function)
+005298c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005298e0   RELOCATION_MATCH PASS   SetThingStandingOn
+005299c0   RELOCATION_MATCH PASS   CThingVillage
+00529a20   MATCH            PASS   ModifyHealth
+
+WINS: 5
+  004c73b0 RELOCATION_MATCH CThing::??3CThing@@KIXPAX@Z
+  005298c0 RELOCATION_MATCH CThingGameObject::??_GCThingGameObject@@UAEPAXI@Z
+  005298e0 RELOCATION_MATCH CThingGameObject::?SetThingStandingOn@CThingGameObject@@UAEXPAVCThing@@@Z
+  005299c0 RELOCATION_MATCH CThingVillage::??0CThingVillage@@QAE@XZ
+  00529a20 MATCH CThingVillage::?ModifyHealth@CThingVillage@@UAEXM_N@Z

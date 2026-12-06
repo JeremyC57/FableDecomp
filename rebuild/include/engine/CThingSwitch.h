@@ -48,6 +48,13 @@ public:
 public:
     virtual void Save(CCharString& script);                              // 0x0083BF90
 #endif
+#ifdef FABLE_RETAIL_CTHINGSWITCH_ONCREATE
+    // Opt-in (agent BEH21, 2026-12-06, the 0x00838A40 OnCreate group, T3 nf305's port): Ego_r.pdb + FableWin.pdb ?OnCreate@CThingSwitch@@UAE_NXZ (public virtual,
+    // the CThingGameObject::OnCreate override in vftable slot 8 = 0x0083BE20; retail vftable 0x012453FC). Needs FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES. Declaration only.
+public:
+    virtual bool OnCreate();                                             // slot 8, 0x0083BE20
+public:
+#endif
 };
 FABLE_STATIC_ASSERT_AT(42, sizeof(CThingSwitch)==0xe8);
 #endif

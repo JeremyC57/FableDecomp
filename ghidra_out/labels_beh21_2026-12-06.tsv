@@ -1,0 +1,11 @@
+address	name	evidence
+00838a40	CThingGameObject::OnCreate	Landed self (PDB), landing_beh21_rsG
+0083b610	CThingVillage::OnCreate	Landed self (PDB), landing_beh21_rsG
+0083ba20	CThingHolySite::OnCreate	Landed self (PDB), landing_beh21_rsG
+0083be20	CThingSwitch::OnCreate	Landed self (PDB), landing_beh21_rsG
+0083d6f0	CThingPhysicalSwitch::OnCreate	Landed self (PDB), landing_beh21_rsG
+005299c0	CThingVillage::CThingVillage	Landed self (PDB), landing_beh21_rsV
+005298c0	CThingGameObject::`scalar deleting destructor'	Landed self (PDB), landing_beh21_rsV
+005298e0	CThingGameObject::SetThingStandingOn	Landed self (PDB), landing_beh21_rsV
+00529a20	CThingVillage::ModifyHealth	Landed self (PDB), landing_beh21_rsV
+004c73b0	CThing::operator delete	Landed self (PDB), landing_beh21_rsV

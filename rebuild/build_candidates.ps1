@@ -43672,7 +43672,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004c73b0'
-        Module = '_global'
+        Module = 'CThing'
         Source = '00/4c/global_operatornew_004c73b0.cpp'
         TestSource = '00/4c/global_operatornew_004c73b0_test.cpp'
         PassPattern = '004c73b0_TEST PASS'
@@ -173997,7 +173997,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005298e0'
-        Module = '_unattributed'
+        Module = 'CThingGameObject'
         Source = '00/52/unattributed_AssignTarget005298e0_005298e0.cpp'
         TestSource = '00/52/unattributed_AssignTarget005298e0_005298e0_test.cpp'
         PassPattern = '005298e0_TEST PASS'

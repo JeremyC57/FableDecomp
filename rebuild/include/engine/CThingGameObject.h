@@ -158,6 +158,40 @@ public:
     virtual float GetTriggerRadius() const;                              // slot 62, 0x00529840
 public:
 #endif // FABLE_RETAIL_CTHINGGAMEOBJECT_VSLOTS2
+#ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
+    // Opt-in (agent BEH21, 2026-12-06, row 0x005299C0 CThingVillage::CThingVillage, T3 nf374's port): the CThingGameObject overrides of the
+    // retail vftable 0x01244F7C (71 slots, RTTI) that the opt-ins above leave undeclared, so the ??_7CThingGameObject@@6B@ a constructing TU
+    // emits names retail's slot owners. Needs FABLE_RETAIL_CTHING_ORIGINAL_VTABLE (+ FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES). Spellings and access:
+    // Ego_r.pdb + FableWin.pdb (one PDB set where marked). Declarations only: overrides add no slot and no layout. The ones an older opt-in
+    // already declares are skipped when that opt-in is defined.
+public:
+    virtual ~CThingGameObject();                                         // ??1 0x00838A00 (slot 0 ??_E -> ??_G 0x005298C0)
+#ifndef FABLE_RETAIL_CTHINGGAMEOBJECT_LEVELSCRIPT
+    virtual bool ConstructFromLevelScript(const char* script);           // slot 4, 0x00838930
+#endif
+#ifndef FABLE_RETAIL_CTHINGGAMEOBJECT_VSLOTS2
+    virtual void CopyGameState(const CThing& thing);                     // slot 7, 0x00838940
+#endif
+#ifndef FABLE_RETAIL_CTHINGGAMEOBJECT_WORLDUPDATE
+    virtual bool WorldUpdate();                                          // slot 19, 0x00838BA0
+#endif
+    virtual void SetThingStandingOn(CThing* thing);                      // slot 37, 0x005298E0
+#ifndef FABLE_RETAIL_CTHINGGAMEOBJECT_STANDINGON
+    virtual const CThing* GetThingStandingOn() const;                    // slot 39, 0x00529930 (FableWin only: one PDB set)
+    virtual CThing* GetThingStandingOn();                                // slot 38, 0x00529940
+#endif
+#ifndef FABLE_RETAIL_CTHINGGAMEOBJECT_ONCOLLISION
+    virtual void OnCollision(ECollideType p0, const C3DVector& p1, const C3DVector& p2, CThing* p3);   // slot 41, 0x00839080
+#endif
+protected:
+#ifndef FABLE_RETAIL_CTHINGGAMEOBJECT_ONCREATE
+    virtual bool OnCreate();                                             // slot 8, 0x00838A40 (MAE)
+#endif
+#ifndef FABLE_RETAIL_AI_RELATIONSHIPS_PASS29
+    virtual void InitialActivate();                                      // slot 9, 0x008389E0 (MAE)
+#endif
+public:
+#endif // FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
 };
 FABLE_STATIC_ASSERT_AT(132, sizeof(CThingGameObject)==0xd0);
 #else

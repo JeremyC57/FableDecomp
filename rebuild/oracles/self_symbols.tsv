@@ -2726,7 +2726,7 @@ address	symbol	status	leaf_given
 004c6e00	??ACBulletTimeInfoMap@@QAEAAUCBulletTimeInfo@CBulletTimeManagerTypes@@ABQAX@Z	RELOCATION_MATCH	??A
 004c7000	?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004c72d0	?SaveSerialiseCreatableTCs@CThing@@QAEXAAVCCharString@@@Z	RELOCATION_MATCH	SaveSerialiseCreatableTCs
-004c73b0	?DeleteArray_004c73b0@@YIXPAX@Z	RELOCATION_MATCH	DeleteArray_004c73b0
+004c73b0	??3CThing@@KIXPAX@Z	RELOCATION_MATCH	??3CThing@@KIXPAX@Z
 004c7470	?ValidateThing@CThing@@UBE_NAAVCCharString@@@Z	MATCH	?ValidateThing@CThing@@UBE_NAAVCCharString@@@Z
 004c74b0	?DrawGetEditDrawInfo@CThing@@QAE_NPAUCEditContext@@PAUSEditDrawInfo@@@Z	RELOCATION_MATCH	DrawGetEditDrawInfo
 004c74f0	?SetCurrentThingManager@@YIXPAX@Z	RELOCATION_MATCH	SetCurrentThingManager
@@ -4487,11 +4487,11 @@ address	symbol	status	leaf_given
 005296b0	??0CThingPhysical@@QAE@K@Z	RELOCATION_MATCH	??0CThingPhysical
 005297a0	?IsFragile@CThingPhysical@@UBE_NXZ	MATCH	?IsFragile@CThingPhysical@@UBE_NXZ
 005297f0	?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ	MATCH	?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ
-005298c0	?ScalarDeletingDestructor@CThingGameObject@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-005298e0	?AssignTarget_005298e0@CClass_005298e0@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	AssignTarget_005298e0
+005298c0	??_GCThingGameObject@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingGameObject@@UAEPAXI@Z
+005298e0	?SetThingStandingOn@CThingGameObject@@UAEXPAVCThing@@@Z	RELOCATION_MATCH	?SetThingStandingOn@CThingGameObject@@UAEXPAVCThing@@@Z
 005299a0	?ScalarDeletingDestructor@CThingBuilding@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-005299c0	??0CThingVillage@@QAE@XZ	RELOCATION_MATCH	??0CThingVillage
-00529a20	?ModifyHealth@CThingVillage@@QAEXHH@Z	MATCH	ModifyHealth
+005299c0	??0CThingVillage@@QAE@XZ	RELOCATION_MATCH	??0CThingVillage@@QAE@XZ
+00529a20	?ModifyHealth@CThingVillage@@UAEXM_N@Z	MATCH	?ModifyHealth@CThingVillage@@UAEXM_N@Z
 00529a40	?ScalarDeletingDestructor@CThingVillage@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00529ab0	?CThingHolySite_scalar_deleting_destructor@@YIPAXPAVCThingHolySite@@HI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 00529b00	??0CThingSwitch@@QAE@XZ	RELOCATION_MATCH	??0CThingSwitch@
@@ -12415,7 +12415,7 @@ address	symbol	status	leaf_given
 00838740	?ScalarDeletingDestructor@CThingNoise@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008389a0	?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z	MATCH	?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z
 00838a30	?AreDefaultValsApplied@CPersistContext_TransferableSubComponent_CCreatureStatsDef_@@QAIEPAX@Z	MATCH	AreDefaultValsApplied
-00838a40	?OnCreate@CThingGameObject@@QAE_NXZ	RELOCATION_MATCH	OnCreate
+00838a40	?OnCreate@CThingGameObject@@MAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingGameObject@@MAE_NXZ
 00838aa0	?UpdateStandingOnThing@CThingGameObject@@IAEXXZ	RELOCATION_MATCH	?UpdateStandingOnThing@CThingGameObject@@IAEXXZ
 00838b20	?IsAddToComboMultiplierOnHit@CThingGameObject@@QBE_NXZ	MATCH	IsAddToComboMultiplierOnHit
 00838b60	?IsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QBE_NXZ	MATCH	IsGivingHeroStatChangesOnBeingHit
@@ -12431,18 +12431,18 @@ address	symbol	status	leaf_given
 0083b390	?Dtor@@YIXPAUC@@@Z	RELOCATION_MATCH	??1CThingVillage@
 0083b3b0	?DrawIsDrawable@CThingVillage@@UBE_NXZ	RELOCATION_MATCH	DrawIsDrawable@CThingVillage
 0083b520	?GetCurrentGraphic@CThingVillage@@IBEPBVCEngineGraphic@@XZ	RELOCATION_MATCH	?GetCurrentGraphic@CThingVillage@@IBEPBVCEngineGraphic@@XZ
-0083b610	?OnCreate@CThingVillage@@QAE_NXZ	RELOCATION_MATCH	OnCreate@CThingVillage
+0083b610	?OnCreate@CThingVillage@@MAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingVillage@@MAE_NXZ
 0083b970	?GetDef_0083b970@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CThingVillageDef>
 0083b9e0	?WorldUpdate@CThingHolySite@@QAEEXZ	RELOCATION_MATCH	WorldUpdate
 0083b9f0	?DrawIsDrawable@CThingHolySite@@UBE_NXZ	RELOCATION_MATCH	DrawIsDrawable
-0083ba20	?OnCreate@CThingHolySite@@UAE_NXZ	RELOCATION_MATCH	OnCreate
+0083ba20	?OnCreate@CThingHolySite@@MAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingHolySite@@MAE_NXZ
 0083ba70	?DrawPreparePrimitivesForRendering@CThingHolySite@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	DrawPreparePrimitivesForRendering
 0083bab0	?ConstructFromParams@CThingHolySite@@IAE_NJABVC3DVector@@J_N@Z	RELOCATION_MATCH	?ConstructFromParams@CThingHolySite@@IAE_NJABVC3DVector@@J_N@Z
 0083bb40	?SerialiseGameState@CThingHolySite@@UAE_NAAVCPersistContext@@@Z	RELOCATION_MATCH	?SerialiseGameState@CThingHolySite@@UAE_NAAVCPersistContext@@@Z
 0083bba0	?ConstructFromLevelScript@CThingHolySite@@UAE_NPBD@Z	RELOCATION_MATCH	?ConstructFromLevelScript@CThingHolySite@@UAE_NPBD@Z
 0083bd10	?GetDef_0083bd10@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CThingHolySiteDef>
 0083bd80	?ConstructFromParams@CThingSwitch@@IAE_NJABVC3DVector@@MVCCharString@@@Z	RELOCATION_MATCH	?ConstructFromParams@CThingSwitch@@IAE_NJABVC3DVector@@MVCCharString@@@Z
-0083be20	?vfunc_8@CThingSwitch@@UAE_NXZ	RELOCATION_MATCH	OnCreate
+0083be20	?OnCreate@CThingSwitch@@UAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingSwitch@@UAE_NXZ
 0083be30	?DrawPreparePrimitivesForRendering@CThingSwitch@@QAE_NH@Z	MATCH	DrawPreparePrimitivesForRendering
 0083be40	?DrawGetEditDrawInfo@CThingSwitch@@QAE_NHH@Z	MATCH	DrawGetEditDrawInfo
 0083be50	?DrawIsDrawable@CThingSwitch@@UBE_NXZ	RELOCATION_MATCH	DrawIsDrawable
@@ -12466,7 +12466,7 @@ address	symbol	status	leaf_given
 0083d190	?GetCurrentGraphic@CThingMarker@@IBE?AVCEngineGraphic@@XZ	RELOCATION_MATCH	?GetCurrentGraphic@CThingMarker@@IBE?AVCEngineGraphic@@XZ
 0083d280	?GetProperties@CThingMarker@@UBEKXZ	RELOCATION_MATCH	?GetProperties@CThingMarker@@UBEKXZ
 0083d630	?GetDef_0083d630@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CThingMarkerDef>
-0083d6f0	?vfunc_8@CThingPhysicalSwitch@@UAE_NXZ	RELOCATION_MATCH	OnCreate
+0083d6f0	?OnCreate@CThingPhysicalSwitch@@MAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingPhysicalSwitch@@MAE_NXZ
 0083d700	?WorldUpdate@CThingPhysicalSwitch@@QAEEXZ	RELOCATION_MATCH	WorldUpdate
 0083d900	?PeekDefinition@CThingPhysicalSwitch@@IBEABVCThingPhysicalSwitchDef@@XZ	RELOCATION_MATCH	?PeekDefinition@CThingPhysicalSwitch@@IBEABVCThingPhysicalSwitchDef@@XZ
 0083d940	?SerialiseGameState@CThingPhysicalSwitch@@QAE_NPAVCPersistContext@@@Z	RELOCATION_MATCH	SerialiseGameState

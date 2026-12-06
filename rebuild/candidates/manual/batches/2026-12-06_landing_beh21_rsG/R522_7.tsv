@@ -1,0 +1,11 @@
+address	kind	note
+00838a40	port	rsG: local CThingPhysical / CThingGameObject model -> engine/CThingGameObject.h _OVERRIDES (protected virtual slot 8); CIntelligentPointer.h _ASSIGN
+0083b610	port	rsG: local CThing / CThingGameObject / CEngineGraphic / CTCGraphicAppearance models -> CThing.h, CThingVillage.h _OVERRIDES, CTCGraphicAppearance _SETMAINGRAPHIC
+0083ba20	port	rsG: local model -> CThingHolySite.h _DEFINITION + _ONCREATE (CThingBuilding::OnCreate 0x0082D6F0 shape)
+0083be20	port	rsG: local stand-in with a made-up vfunc_8 -> CThingSwitch.h _ONCREATE
+0083d6f0	port	rsG: local stand-in with a made-up vfunc_8 -> CThingPhysicalSwitch.h _ONCREATE
+005299c0	port	rsV: local CThing / CThingGameObject / CEngineGraphic / CThingVillage models -> the shared headers (T3 nf374)
+005298c0	port	rsV: made-up member over a local model -> Option S thin row (#include of 0x005299C0's row)
+005298e0	port	rsV: made-up CClass_005298e0 stand-in -> CThingGameObject.h _OVERRIDES slot 37
+00529a20	port	rsV: local non-virtual model -> CThingVillage.h _OVERRIDES slot 59
+004c73b0	port	rsV: made-up free function ?DeleteArray_004c73b0@@YIXPAX@Z -> CThing.h _OPERATORDELETE (protected static __fastcall member)

@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+005299c0	ACCEPT	??0CThingVillage@@QAE@XZ	??0CThingVillage@@QAE@XZ	agent BEH21 rsV (PRIORITY beh21, the 0x005299C0 CThingVillage ctor unit; T3 nf374 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+005298c0	ACCEPT	?ScalarDeletingDestructor@CThingGameObject@@QAEPAXI@Z	??_GCThingGameObject@@UAEPAXI@Z	agent BEH21 rsV (PRIORITY beh21, the 0x005299C0 CThingVillage ctor unit; T3 nf374 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+005298e0	ACCEPT	?AssignTarget_005298e0@CClass_005298e0@@QAEXPAVCBaseObject@@@Z	?SetThingStandingOn@CThingGameObject@@UAEXPAVCThing@@@Z	agent BEH21 rsV (PRIORITY beh21, the 0x005299C0 CThingVillage ctor unit; T3 nf374 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00529a20	ACCEPT	?ModifyHealth@CThingVillage@@QAEXHH@Z	?ModifyHealth@CThingVillage@@UAEXM_N@Z	agent BEH21 rsV (PRIORITY beh21, the 0x005299C0 CThingVillage ctor unit; T3 nf374 port); MATCH + test PASS (strict leaf, strict headers)
+004c73b0	ACCEPT	?DeleteArray_004c73b0@@YIXPAX@Z	??3CThing@@KIXPAX@Z	agent BEH21 rsV (PRIORITY beh21, the 0x005299C0 CThingVillage ctor unit; T3 nf374 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

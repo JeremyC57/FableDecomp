@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00838a40   RELOCATION_MATCH PASS   OnCreate
+0083b610   RELOCATION_MATCH PASS   OnCreate
+0083ba20   RELOCATION_MATCH PASS   OnCreate
+0083be20   RELOCATION_MATCH PASS   OnCreate
+0083d6f0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 5
+  00838a40 RELOCATION_MATCH CThingGameObject::?OnCreate@CThingGameObject@@MAE_NXZ
+  0083b610 RELOCATION_MATCH CThingVillage::?OnCreate@CThingVillage@@MAE_NXZ
+  0083ba20 RELOCATION_MATCH CThingHolySite::?OnCreate@CThingHolySite@@MAE_NXZ
+  0083be20 RELOCATION_MATCH CThingSwitch::?OnCreate@CThingSwitch@@UAE_NXZ
+  0083d6f0 RELOCATION_MATCH CThingPhysicalSwitch::?OnCreate@CThingPhysicalSwitch@@MAE_NXZ

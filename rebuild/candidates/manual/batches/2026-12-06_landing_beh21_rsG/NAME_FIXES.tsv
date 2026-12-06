@@ -1,0 +1,20 @@
+address	wrong	right	sources
+00838a40	?OnCreate@CThingGameObject@@QAE_NXZ	?OnCreate@CThingGameObject@@MAE_NXZ	self; Ego_r 0x008136C0 + FableWin 0x027EBF40; ??_7CThingGameObject 0x01244F7C slot 8; run rsG (T3 nf305 line 916)
+00838a40	?OnCreate@CThingGameObject@@UAE_NXZ	?OnCreate@CThingGameObject@@MAE_NXZ	binder 0x0083BA20; run rsG
+00838a40	?OnCreate@CThingSwitch@@QAEEXZ	?OnCreate@CThingGameObject@@MAE_NXZ	binder 0x0083BE20; run rsG
+00838a40	?OnCreate@CThingPhysicalSwitch@@QAEEXZ	?OnCreate@CThingGameObject@@MAE_NXZ	binder 0x0083D6F0; run rsG (binder 0x0083B610 QAE: the self spelling above)
+006a4d20	?OnCreate@CThingPhysical@@QAE_NXZ	?OnCreate@CThingPhysical@@MAE_NXZ	binder 0x00838A40 onto 0x006A4D20's own self (Ego_r + FableWin); run rsG
+0083b610	?OnCreate@CThingVillage@@QAE_NXZ	?OnCreate@CThingVillage@@MAE_NXZ	self; Ego_r 0x0082C820 + FableWin 0x027F6540; ??_7CThingVillage 0x012451BC slot 8; run rsG
+0083ba20	?OnCreate@CThingHolySite@@UAE_NXZ	?OnCreate@CThingHolySite@@MAE_NXZ	self; Ego_r + FableWin; ??_7CThingHolySite 0x012452DC slot 8; run rsG
+0083be20	?vfunc_8@CThingSwitch@@UAE_NXZ	?OnCreate@CThingSwitch@@UAE_NXZ	self; Ego_r + FableWin; ??_7CThingSwitch 0x012453FC slot 8; run rsG
+0083d6f0	?vfunc_8@CThingPhysicalSwitch@@UAE_NXZ	?OnCreate@CThingPhysicalSwitch@@MAE_NXZ	self; Ego_r + FableWin; ??_7CThingPhysicalSwitch 0x01245644 slot 8; run rsG
+005296b0	??0CThing@@QAE@J@Z	??0CThingPhysical@@QAE@K@Z	binder 0x005299C0 onto 0x005296B0's own self (Ego_r + FableWin); T3 nf374 line 2768; run rsV
+005298c0	?ScalarDeletingDestructor@CThingGameObject@@QAEPAXI@Z	??_GCThingGameObject@@UAEPAXI@Z	self; VC7.1 deleting dtor of ??_7CThingGameObject slot 0 (Ego_r / FableWin name the slot ??_ECThingGameObject@@UAEPAXI@Z, its weak alias); run rsV (thin row)
+005298e0	?AssignTarget_005298e0@CClass_005298e0@@QAEXPAVCBaseObject@@@Z	?SetThingStandingOn@CThingGameObject@@UAEXPAVCThing@@@Z	self; Ego_r 0x005326D0 + FableWin 0x01D3E610; slot 37; run rsV (relabelled CThingGameObject / SetThingStandingOn)
+00529a20	?ModifyHealth@CThingVillage@@QAEXHH@Z	?ModifyHealth@CThingVillage@@UAEXM_N@Z	self; FableWin 0x01D3F030 (one PDB set); slot 59; run rsV
+004c73b0	?DeleteArray_004c73b0@@YIXPAX@Z	??3CThing@@KIXPAX@Z	self; Ego_r + FableWin (Ego_r 0x004C9050, BEH20); run rsV (relabelled CThing / operator delete). Its 8 other binders keep made-up spellings (0x005297D0 FreeSelf is rsPC's; 0x005299A0, 0x00529AB0, 0x00529BA0, 0x00529CA0, 0x0052ABF0, 0x0066A6F0, 0x00704280 not touched)
+0083b390	?Dtor@@YIXPAUC@@@Z	??1CThingVillage@@UAE@XZ	self; Ego_r 0x0082C5B0 + FableWin 0x027F6510; held_rsVd (RULINGS_NEEDED 1)
+00529a40	?ScalarDeletingDestructor@CThingVillage@@QAEPAXI@Z	??_GCThingVillage@@UAEPAXI@Z	self; deleting dtor of ??_7CThingVillage slot 0; held_rsVd (RULINGS_NEEDED 1)
+00838ba0	?EditWorldUpdate@CThingCreatureBase@@QAE_NXZ	?WorldUpdate@CThingGameObject@@UAE_NXZ	self; Ego_r 0x00813830 + FableWin 0x027EC100; slot 19; NOT DONE (binders 0x0083B9E0 / 0x0083D060 / 0x0083D700 bind made-up byte GetState spellings; T3 nf315 / nf386)
+006a6880	?Helper1@CThingCreatureBase@@QAE_NXZ	?WorldUpdate@CThingPhysical@@UAE_NXZ	binder 0x00838BA0 only (0x006A6880's landed leaf already has the PDB spelling); closes with the 0x00838BA0 group; NOT DONE
+00838a00	??1CThingGameObject@@QAE@XZ	??1CThingGameObject@@UAE@XZ	binder 0x007042A0 (T3 nf311); not touched

@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+00838a40	ACCEPT	?OnCreate@CThingGameObject@@QAE_NXZ	?OnCreate@CThingGameObject@@MAE_NXZ	agent BEH21 rsG (PRIORITY beh21, the 0x00838A40 OnCreate group; T3 nf305 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0083b610	ACCEPT	?OnCreate@CThingVillage@@QAE_NXZ	?OnCreate@CThingVillage@@MAE_NXZ	agent BEH21 rsG (PRIORITY beh21, the 0x00838A40 OnCreate group; T3 nf305 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0083ba20	ACCEPT	?OnCreate@CThingHolySite@@UAE_NXZ	?OnCreate@CThingHolySite@@MAE_NXZ	agent BEH21 rsG (PRIORITY beh21, the 0x00838A40 OnCreate group; T3 nf305 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0083be20	ACCEPT	?vfunc_8@CThingSwitch@@UAE_NXZ	?OnCreate@CThingSwitch@@UAE_NXZ	agent BEH21 rsG (PRIORITY beh21, the 0x00838A40 OnCreate group; T3 nf305 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0083d6f0	ACCEPT	?vfunc_8@CThingPhysicalSwitch@@UAE_NXZ	?OnCreate@CThingPhysicalSwitch@@MAE_NXZ	agent BEH21 rsG (PRIORITY beh21, the 0x00838A40 OnCreate group; T3 nf305 port); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

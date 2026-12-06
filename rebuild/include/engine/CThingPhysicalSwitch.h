@@ -55,6 +55,13 @@ public:
 public:
     virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
 #endif
+#ifdef FABLE_RETAIL_CTHINGPHYSICALSWITCH_ONCREATE
+    // Opt-in (agent BEH21, 2026-12-06, the 0x00838A40 OnCreate group, T3 nf305's port): Ego_r.pdb + FableWin.pdb ?OnCreate@CThingPhysicalSwitch@@MAE_NXZ (protected virtual,
+    // the CThingGameObject::OnCreate override in vftable slot 8 = 0x0083D6F0; retail vftable 0x01245644). Needs FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES. Declaration only.
+protected:
+    virtual bool OnCreate();                                             // slot 8, 0x0083D6F0
+public:
+#endif
 };
 FABLE_STATIC_ASSERT_AT(45, sizeof(CThingPhysicalSwitch)==0xd8);
 #ifdef FABLE_RETAIL_CTHINGPHYSICALSWITCH_PEEKDEFINITION_SAMETU

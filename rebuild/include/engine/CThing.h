@@ -755,6 +755,15 @@ protected:
     const CGlobalDef& PeekGlobalDefinition() const;              // 0x004C79A0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHING_OPERATORDELETE
+    // Opt-in (agent BEH20, 2026-12-06, the CThingPhysical cascade: ??_ECThingPhysical 0x005297D0 `mov ecx,esi ; call 004C73B0`):
+    // CThing::operator delete(void*) 0x004C73B0, Ego_r.pdb + FableWin.pdb ??3CThing@@KIXPAX@Z (protected static __fastcall; Ego_r puts
+    // ??2 / ??3 / placement ??3 at 0x004C9020 / +0x30 / +0x40, retail at 0x004C7380 / 0x004C73B0 / 0x004C73C0). The deleting destructors
+    // of CThing's derived classes call it out of line. Declaration only, no layout change.
+protected:
+    static void __fastcall operator delete(void* p);                         // 0x004C73B0
+public:
+#endif
 #ifdef FABLE_RETAIL_CTHING_OPERATORNEW
     // Nested opt-in (plan phase 7, 2026-11-06): CThing::operator new(size_t, bool) 0x004C7380, Ego_r.pdb / FableWin.pdb
     // ??2CThing@@KIPAXI_N@Z (protected static __fastcall: ecx = size, dl = the flag the thing manager is asked about; the catalog's

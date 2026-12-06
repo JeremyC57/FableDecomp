@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	??0CThing@@QAE@J@Z -> ??0CThingPhysical@@QAE@K@Z	005296b0	005299c0	agent BEH21 rsV (T3 nf374 port): the base call binds the Ego_r + FableWin CThingPhysical ctor (0x005296B0 self)
+add	??3CThing@@KIXPAX@Z	004c73b0	005298c0	agent BEH21 rsV: thin ??_G calls CThing::operator delete through CThing.h _OPERATORDELETE (Ego_r + FableWin)

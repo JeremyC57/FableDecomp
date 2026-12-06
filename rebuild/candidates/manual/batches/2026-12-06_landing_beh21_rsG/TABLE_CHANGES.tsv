@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+replace	?OnCreate@CThingPhysical@@QAE_NXZ -> ?OnCreate@CThingPhysical@@MAE_NXZ	006a4d20	00838a40	agent BEH21 rsG: 0x00838A40 on engine/CThingGameObject.h calls the protected Ego_r + FableWin spelling (0x006A4D20 self)
+replace	?OnCreate@CThingGameObject@@QAE_NXZ -> ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083b610	agent BEH21 rsG: binder onto the header (0x00838A40 self, this run)
+replace	?OnCreate@CThingGameObject@@UAE_NXZ -> ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083ba20	agent BEH21 rsG: binder onto the header
+replace	?OnCreate@CThingSwitch@@QAEEXZ -> ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083be20	agent BEH21 rsG: binder onto the header
+replace	?OnCreate@CThingPhysicalSwitch@@QAEEXZ -> ?OnCreate@CThingGameObject@@MAE_NXZ	00838a40	0083d6f0	agent BEH21 rsG: binder onto the header
