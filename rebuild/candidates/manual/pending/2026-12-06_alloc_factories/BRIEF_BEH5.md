@@ -1,6 +1,6 @@
 # Agent BEH5 (2026-12-06): the behaviour lane after BEH4
 
-You replace agent BEH4 (context ran out; its ctorref run and b2 landed as `batches/2026-12-06_landing_beh4_*`). Read, in order:
+You replace agent BEH4 (context ran out; its ctorref run and b2 landed as `batches/2026-12-06_landing_beh4_*`, commit 6b5c032344; your worktree HEAD). Read, in order:
 1. `BRIEF_COMMON.md`, `BRIEF_BEH.md`, `BRIEF_BEH4.md` (this folder; `<YOU>` = `BEH5`). Workspace `$S/w23/agentBEH5` (write only there);
    worktree `$S/w23/wt_BEH5` (FABLE_ROOT, read-only; its manifest carries the unlanded pool + tier-1 + tier-1b rows).
 2. Read-only, copy what you use: `$S/w23/agentBEH4/` (NOTES.md, tools/, runs/tfw, batches/b1, RULINGS_NEEDED.tsv, NAME_FIXES.tsv),
