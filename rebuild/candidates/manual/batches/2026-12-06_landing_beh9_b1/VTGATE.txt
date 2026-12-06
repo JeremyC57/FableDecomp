@@ -1,0 +1,86 @@
+== 0090295a CAIStateGroup_HoverWander vftable 0x0128c5d4
+0 OK 00900c19 ??_ECAIStateGroup_HoverWander@@UAEPAXI@Z ??_G bytes EQ vs retail (34)
+GATE OK slots 23
+0090295a.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+0090295a.obj ??_7CAIStateGroup_EnemyCreatureBase@@6B@ retail 0128b8bc slots 22 OK notes 0
+  0 OK 008ff744 ??_ECAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z ??_G bytes EQ (28)
+0090295a.obj ??_7CAIStateGroup_HoverMovementBase@@6B@ retail 0128a1dc slots 23 OK notes 0
+  0 OK 008fe105 ??_ECAIStateGroup_HoverMovementBase@@MAEPAXI@Z ??_G bytes EQ (34)
+0090295a.obj ??_7CAIStateGroup_HoverWander@@6B@ retail 0128c5d4 slots 23 OK notes 0
+  0 OK 00900c19 ??_ECAIStateGroup_HoverWander@@UAEPAXI@Z ??_G bytes EQ (34)
+GATE2 OK
+== 009029c6 CAIStateGroup_HoverKeepInArea vftable 0x0128c6f4
+0 OK 00900d06 ??_ECAIStateGroup_HoverKeepInArea@@UAEPAXI@Z ??_G bytes EQ vs retail (34)
+GATE OK slots 23
+009029c6.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+009029c6.obj ??_7CAIStateGroup_EnemyCreatureBase@@6B@ retail 0128b8bc slots 22 OK notes 0
+  0 OK 008ff744 ??_ECAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z ??_G bytes EQ (28)
+009029c6.obj ??_7CAIStateGroup_HoverKeepInArea@@6B@ retail 0128c6f4 slots 23 OK notes 0
+  0 OK 00900d06 ??_ECAIStateGroup_HoverKeepInArea@@UAEPAXI@Z ??_G bytes EQ (34)
+009029c6.obj ??_7CAIStateGroup_HoverMovementBase@@6B@ retail 0128a1dc slots 23 OK notes 0
+  0 OK 008fe105 ??_ECAIStateGroup_HoverMovementBase@@MAEPAXI@Z ??_G bytes EQ (34)
+GATE2 OK
+== 0090297e CAIStateGroup_HoverAttack vftable 0x0128c634
+0 OK 00900c54 ??_ECAIStateGroup_HoverAttack@@UAEPAXI@Z ??_G bytes EQ vs retail (34)
+GATE OK slots 23
+0090297e.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+0090297e.obj ??_7CAIStateGroup_EnemyCreatureBase@@6B@ retail 0128b8bc slots 22 OK notes 0
+  0 OK 008ff744 ??_ECAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z ??_G bytes EQ (28)
+0090297e.obj ??_7CAIStateGroup_HoverAttack@@6B@ retail 0128c634 slots 23 OK notes 0
+  0 OK 00900c54 ??_ECAIStateGroup_HoverAttack@@UAEPAXI@Z ??_G bytes EQ (34)
+0090297e.obj ??_7CAIStateGroup_HoverMovementBase@@6B@ retail 0128a1dc slots 23 OK notes 0
+  0 OK 008fe105 ??_ECAIStateGroup_HoverMovementBase@@MAEPAXI@Z ??_G bytes EQ (34)
+GATE2 OK
+== 009029ea CAIStateGroup_HoverAttackArea vftable 0x0128c754
+0 OK 00900d41 ??_ECAIStateGroup_HoverAttackArea@@UAEPAXI@Z ??_G bytes EQ vs retail (34)
+GATE OK slots 23
+009029ea.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+009029ea.obj ??_7CAIStateGroup_EnemyCreatureBase@@6B@ retail 0128b8bc slots 22 OK notes 0
+  0 OK 008ff744 ??_ECAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z ??_G bytes EQ (28)
+009029ea.obj ??_7CAIStateGroup_HoverAttack@@6B@ retail 0128c634 slots 23 OK notes 0
+  0 OK 00900c54 ??_ECAIStateGroup_HoverAttack@@UAEPAXI@Z ??_G bytes EQ (34)
+009029ea.obj ??_7CAIStateGroup_HoverAttackArea@@6B@ retail 0128c754 slots 23 OK notes 0
+  0 OK 00900d41 ??_ECAIStateGroup_HoverAttackArea@@UAEPAXI@Z ??_G bytes EQ (34)
+009029ea.obj ??_7CAIStateGroup_HoverMovementBase@@6B@ retail 0128a1dc slots 23 OK notes 0
+  0 OK 008fe105 ??_ECAIStateGroup_HoverMovementBase@@MAEPAXI@Z ??_G bytes EQ (34)
+GATE2 OK
+== rerun with the final vtgate2 (scratch cmp objects, same sources)
+cmp_0090295a.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+cmp_0090295a.obj ??_7CAIStateGroup_EnemyCreatureBase@@6B@ retail 0128b8bc slots 22 OK notes 0
+  0 OK 008ff744 ??_ECAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z ??_G bytes EQ (28)
+cmp_0090295a.obj ??_7CAIStateGroup_HoverMovementBase@@6B@ retail 0128a1dc slots 23 OK notes 0
+  0 OK 008fe105 ??_ECAIStateGroup_HoverMovementBase@@MAEPAXI@Z ??_G bytes EQ (34)
+cmp_0090295a.obj ??_7CAIStateGroup_HoverWander@@6B@ retail 0128c5d4 slots 23 OK notes 0
+  0 OK 00900c19 ??_ECAIStateGroup_HoverWander@@UAEPAXI@Z ??_G bytes EQ (34)
+cmp_009029c6.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+cmp_009029c6.obj ??_7CAIStateGroup_EnemyCreatureBase@@6B@ retail 0128b8bc slots 22 OK notes 0
+  0 OK 008ff744 ??_ECAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z ??_G bytes EQ (28)
+cmp_009029c6.obj ??_7CAIStateGroup_HoverKeepInArea@@6B@ retail 0128c6f4 slots 23 OK notes 0
+  0 OK 00900d06 ??_ECAIStateGroup_HoverKeepInArea@@UAEPAXI@Z ??_G bytes EQ (34)
+cmp_009029c6.obj ??_7CAIStateGroup_HoverMovementBase@@6B@ retail 0128a1dc slots 23 OK notes 0
+  0 OK 008fe105 ??_ECAIStateGroup_HoverMovementBase@@MAEPAXI@Z ??_G bytes EQ (34)
+cmp_0090297e.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+cmp_0090297e.obj ??_7CAIStateGroup_EnemyCreatureBase@@6B@ retail 0128b8bc slots 22 OK notes 0
+  0 OK 008ff744 ??_ECAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z ??_G bytes EQ (28)
+cmp_0090297e.obj ??_7CAIStateGroup_HoverAttack@@6B@ retail 0128c634 slots 23 OK notes 0
+  0 OK 00900c54 ??_ECAIStateGroup_HoverAttack@@UAEPAXI@Z ??_G bytes EQ (34)
+cmp_0090297e.obj ??_7CAIStateGroup_HoverMovementBase@@6B@ retail 0128a1dc slots 23 OK notes 0
+  0 OK 008fe105 ??_ECAIStateGroup_HoverMovementBase@@MAEPAXI@Z ??_G bytes EQ (34)
+cmp_009029ea.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+cmp_009029ea.obj ??_7CAIStateGroup_EnemyCreatureBase@@6B@ retail 0128b8bc slots 22 OK notes 0
+  0 OK 008ff744 ??_ECAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z ??_G bytes EQ (28)
+cmp_009029ea.obj ??_7CAIStateGroup_HoverAttack@@6B@ retail 0128c634 slots 23 OK notes 0
+  0 OK 00900c54 ??_ECAIStateGroup_HoverAttack@@UAEPAXI@Z ??_G bytes EQ (34)
+cmp_009029ea.obj ??_7CAIStateGroup_HoverAttackArea@@6B@ retail 0128c754 slots 23 OK notes 0
+  0 OK 00900d41 ??_ECAIStateGroup_HoverAttackArea@@UAEPAXI@Z ??_G bytes EQ (34)
+cmp_009029ea.obj ??_7CAIStateGroup_HoverMovementBase@@6B@ retail 0128a1dc slots 23 OK notes 0
+  0 OK 008fe105 ??_ECAIStateGroup_HoverMovementBase@@MAEPAXI@Z ??_G bytes EQ (34)
+GATE2 OK

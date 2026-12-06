@@ -411194,6 +411194,34 @@ $catalog = @(
         TestSource = '00/63/CPlayer_InitModePCProjectileWeaponThirdPersonAiming_00636b70_test.cpp'
         PassPattern = '00636b70_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0090295a'
+        Module = 'CAIStateGroup_HoverWander'
+        Source = '00/90/CAIStateGroupHoverWander_Alloc_0090295a.cpp'
+        TestSource = '00/90/CAIStateGroupHoverWander_Alloc_0090295a_test.cpp'
+        PassPattern = '0090295a_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009029c6'
+        Module = 'CAIStateGroup_HoverKeepInArea'
+        Source = '00/90/CAIStateGroupHoverKeepInArea_Alloc_009029c6.cpp'
+        TestSource = '00/90/CAIStateGroupHoverKeepInArea_Alloc_009029c6_test.cpp'
+        PassPattern = '009029c6_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0090297e'
+        Module = 'CAIStateGroup_HoverAttack'
+        Source = '00/90/CAIStateGroupHoverAttack_Alloc_0090297e.cpp'
+        TestSource = '00/90/CAIStateGroupHoverAttack_Alloc_0090297e_test.cpp'
+        PassPattern = '0090297e_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009029ea'
+        Module = 'CAIStateGroup_HoverAttackArea'
+        Source = '00/90/CAIStateGroupHoverAttackArea_Alloc_009029ea.cpp'
+        TestSource = '00/90/CAIStateGroupHoverAttackArea_Alloc_009029ea_test.cpp'
+        PassPattern = '009029ea_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

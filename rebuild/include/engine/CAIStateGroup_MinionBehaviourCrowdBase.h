@@ -16,7 +16,9 @@ class CVillageTaskCrowd;
 class CMessageEvent;
 class CAIStateGroup_MinionBehaviourCrowdBase : public CAIStateGroupBase {
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONBEHAVIOURCROWDBASE_R1_IMPLICIT_CTOR   // agent BEH9 (row 0x00902E3B Alloc), R1: Ego_r + FableWin mark this ctor compiler-generated; the macro drops it
     CAIStateGroup_MinionBehaviourCrowdBase();
+#endif
     virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority,
                             const CCharString& name);                    // slot 1  0x00957BB0
     virtual void Cleanup();                                              // slot 9  0x00957BE0
@@ -34,5 +36,5 @@ protected:
     C3DVector DesignatedCrowdPosition;                                   // +0x2C
     bool IsPartOfCrowd;                                                  // +0x38
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionBehaviourCrowdBase) == 0x3C);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CAIStateGroup_MinionBehaviourCrowdBase) == 0x3C);
 #endif

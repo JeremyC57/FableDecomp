@@ -1,0 +1,5 @@
+address	module	name	length
+0090295a	CAIStateGroup_HoverWander	Alloc	36
+009029c6	CAIStateGroup_HoverKeepInArea	Alloc	36
+0090297e	CAIStateGroup_HoverAttack	Alloc	36
+009029ea	CAIStateGroup_HoverAttackArea	Alloc	36

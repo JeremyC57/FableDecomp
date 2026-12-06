@@ -34,7 +34,15 @@ public:
     // (?IsCombatStateGroup@<derived>@@UBE_NXZ, e.g. CAIStateGroup_HoverWander FableWin 0x01811FCD, retail slot 20 = 0x00900C13).
     // Declared here only so slot 21 and the HoverMovementBase slot 22 land at the retail offsets; public to match the derived
     // overrides (the access does not change any vtable offset or any landed mangled name).
+#ifdef FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_PURE_ISCOMBATSTATEGROUP   // agent BEH9 (rows 0x0090295A / 0x009029C6 / 0x0090297E / 0x009029EA Alloc, coordinator ruling 9): declaration only, no layout change.
+    // Retail vftable 0x0128B8BC (CAIStateGroup_EnemyCreatureBase) slot 20 = _purecall 0x00BFEA08 (also HoverMovementBase 0x0128A1DC slot 20);
+    // Ego_r.pdb + FableWin.pdb LF_ONEMETHOD IsCombatStateGroup on CAIStateGroup_EnemyCreatureBase: protected pure intro virtual (as the
+    // VIRTUAL_MODEL branch already declares). An emitted base vftable then relocates slot 20 to __purecall, as retail.
+protected:
+    virtual bool IsCombatStateGroup() const = 0;
+#else
     virtual bool IsCombatStateGroup() const;
+#endif
 protected:
     virtual bool IsRequireDirectAwarenessOfThing() const;
 #endif

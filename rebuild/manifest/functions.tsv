@@ -58490,3 +58490,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0062a050	CWorld::EAChargeUpWillSpell	CWorld	unknown	undefined	0		0			discovered	function_partition							
 0062c570	CWorld::EAControlledCreatureLightning	CWorld	unknown	undefined	0		0			discovered	function_partition							
 00636b70	CPlayer::InitModePCProjectileWeaponThirdPersonAiming	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+0090295a	CAIStateGroup_HoverWander::Alloc	CAIStateGroup_HoverWander	unknown	undefined	0		0			discovered	function_partition							
+009029c6	CAIStateGroup_HoverKeepInArea::Alloc	CAIStateGroup_HoverKeepInArea	unknown	undefined	0		0			discovered	function_partition							
+0090297e	CAIStateGroup_HoverAttack::Alloc	CAIStateGroup_HoverAttack	unknown	undefined	0		0			discovered	function_partition							
+009029ea	CAIStateGroup_HoverAttackArea::Alloc	CAIStateGroup_HoverAttackArea	unknown	undefined	0		0			discovered	function_partition							

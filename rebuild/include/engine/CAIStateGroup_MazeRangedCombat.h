@@ -8,6 +8,31 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MAZERANGEDCOMBAT_VIRTUAL_MODEL   // agent BEH9 (row 0x009026E7 Alloc, R1 + ruling 9 vftable gate): add-only branch, declarations only
+// The polymorphic retail class on engine/CAIStateGroup_MazeBase.h's VIRTUAL_MODEL branch, as the landed MazeTutorialBattle / MazeTeleport /
+// MazeDefensiveMeleeCombat Allocs. Retail vftable 0x0128C1E8 (RTTI .?AVCAIStateGroup_MazeRangedCombat@@ : CAIStateGroup_MazeBase), 14 slots;
+// declared: the five slots retail binds to CAIStateGroup_MazeRangedCombat spellings (Ego_r.pdb + FableWin.pdb each), plus Alloc (both PDBs).
+// Default ctor compiler-generated in both PDBs (R1): none declared. Ego_r.pdb: LastCompletedPhase +0x20, sizeof 0x24.
+// Needs (defined by the row): FABLE_RETAIL_CAISTATEGROUPBASE, _MEMBERS, FABLE_RETAIL_CAISTATEGROUP_MAZEBASE_VIRTUAL_MODEL.
+#include "engine/CAIStateGroup_MazeBase.h"
+enum EAIStateGroupType;
+enum EScriptAIPriority;
+class CAIBrain; class CThingAICreature; class CCharString;
+#pragma pack(push, 1)
+class CAIStateGroup_MazeRangedCombat : public CAIStateGroup_MazeBase {
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                   // 0x009026E7 ?Alloc@CAIStateGroup_MazeRangedCombat@@SIPAVCAIStateGroupBase@@XZ
+    virtual void Initialise(CAIBrain&, CThingAICreature&, long, EScriptAIPriority, const CCharString&); // slot 1 0x00953F70
+    virtual void OnActivate();                                            // slot 2 0x00954630 ?OnActivate@CAIStateGroup_MazeRangedCombat@@UAEXXZ
+    virtual EAIStateGroupType GetStateGroupType() const;                  // slot 8 0x00900772 ?GetStateGroupType@CAIStateGroup_MazeRangedCombat@@UBE?AW4EAIStateGroupType@@XZ
+    virtual bool IsRunnable();                                            // slot 11 0x00954470 ?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ
+    virtual void Update();                                                // slot 12 0x009551A0 ?Update@CAIStateGroup_MazeRangedCombat@@UAEXXZ
+protected:
+    long          LastCompletedPhase;                         // +0x20
+};
+#pragma pack(pop)
+FABLE_STATIC_ASSERT_AT(1029, sizeof(CAIStateGroup_MazeRangedCombat) == 0x24);
+#else
 #ifdef FABLE_RETAIL_CAISTATEGROUP_MAZERANGEDCOMBAT
 // NF137 opt-in (2026-11-20, q5021, row 0x009551A0 CAIStateGroup_MazeRangedCombat::Update): the polymorphic class, as the
 // CAIStateGroup_MazeTeleport opt-in. RTTI (ghidra_out/rtti_bases.tsv) .?AVCAIStateGroup_MazeRangedCombat@@ : CAIStateGroup_MazeBase
@@ -61,5 +86,6 @@ FABLE_STATIC_ASSERT_AT(26, offsetof(CAIStateGroup_MazeRangedCombat, __vftable) =
 FABLE_STATIC_ASSERT_AT(27, offsetof(CAIStateGroup_MazeRangedCombat, LastCompletedPhase) == 0x20);
 
 #endif // FABLE_RETAIL_CAISTATEGROUP_MAZERANGEDCOMBAT
+#endif // FABLE_RETAIL_CAISTATEGROUP_MAZERANGEDCOMBAT_VIRTUAL_MODEL
 
 #endif // FABLE_ENGINE_CAISTATEGROUP_MAZERANGEDCOMBAT_H
