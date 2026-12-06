@@ -12,14 +12,15 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 410 new tier-1 / 1b rows and 64 respells (latest: BEH3 b1, 18 OpinionReactionRoot handlers,
-  `batches/2026-12-06_landing_beh3_b1`; DEF round five, `batches/2026-12-06_landing_def5_*`). Known functions 57,941 / 58,266; original
-  catalog unchanged; agree_pdb 33,363. Records: `batches/2026-12-06_landing_*`.
-- **Running:** DEF round six (removefrominterface + the three census-entry-51 bindings left at 0x00A0D3D0, so T3 line 532 can close;
-  respell runs for the six `PRIORITY def5` NAME_FIXES; held tier-1b rows behind stand-ins; 6 rows not reached). BEH4 (fresh agent, brief
-  `pending/2026-12-06_alloc_factories/BRIEF_BEH4.md`): 0x0097DCB0 respell run + BEH3's held b2, nested entity-script Allocs in the
+- **Landed so far (2026-12-06):** 411 new tier-1 / 1b rows and 71 respells (latest: DEF round six, the CAInputProcess unit closing the
+  T3 nf303 line for 0x00A0D3D0, OpenActualSellInventoryPC, OpenPhotojournalCapture, DeleteComponents + b15,
+  `batches/2026-12-06_landing_def6_*`, ruling RN-DEF6-1 on identical thin-row TU objects). Known functions 57,942 / 58,267; original
+  catalog unchanged; agree_pdb 33,370. Records: `batches/2026-12-06_landing_*`.
+- **Running:** DEF2 (replaces DEF, whose context ran out; brief `pending/2026-12-06_alloc_factories/BRIEF_DEF2.md`): the 0x013B8A98
+  g_frontEndNodeList run, the ShowWarningIfNeeded port, held tier-1b rows behind stand-in callees, 6 unreached rows. BEH4 (brief
+  `BRIEF_BEH4.md`): 0x0097DCB0 run + BEH3's held b2, the SpiritAttack / LearnExpression ctor respells, nested entity-script Allocs in the
   in-class form (FableWin marks 581 of 581 inline: `batches/2026-12-06_landing_beh3_b1/NESTED_ALLOC_FORM.md`), CTCWife, the
-  CCreatureAction headers DEF requested, then level-script members.
+  CCreatureAction_Talk / ThrowGameObject / GiveItemToThing headers, then level-script members.
 - **Held:** R1 (owner: declared vs compiler-generated default ctors) gates the inline Alloc rows, R3's 11 and R5; u3 0x00848730 +
   0x0073FCE0 (+ Alloc 0x00742710) under RN-W2B-1; 0x00740340 (+ Alloc 0x00742850) under T3 nf455 b2h; 0x009D8690 MicroThreadReturn.
   Open follow-up: by FableWin's inline flag the 70 landed out-of-line level-script Alloc rows and the ~595 nested entity-script ones belong in the in-class form.
