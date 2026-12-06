@@ -692,7 +692,6 @@ T1	other	CTCRegionDisplay	1	1	engine/CTCRegionDisplay.h	00639ba0
 T1	other	CTCShapeManager	1	1	engine/CTCShapeManager.h	007624e0
 T1	other	CTCShotDefinitionFireballSpell	1	1		01241064
 T1	other	CTCSimpleAppearanceMorph	1	1		00727580
-T1	other	CTCSinglePersonOccupiable	1	2	engine/CTCSinglePersonOccupiable.h	0087c420
 T1	other	CTCSkeletalMorph	1	1	engine/CTCSkeletalMorph.h	00786670
 T1	other	CTCSmashableBase	1	1	engine/CTCSmashableBase.h	007eed20
 T1	other	CTCSpecialAbilities	1	1	engine/CTCSpecialAbilities.h	0072abd0
@@ -1282,11 +1281,11 @@ T3	other	iter_swap	9	9		00448450 004da6fc 006b8e70 008250e0 00827fd0 009e6480 00
 T3	other	list	9	21		004046b0 0042b636 0042b677 004ba4e0 00655a2e 0065617d 008f9f50 0090b8e0 00a37940
 T3	other	CPersistTraits	8	14	engine/CPersistTraits.h	0040fe60 00452335 004aa270 004b85d0 004cbd50 004ea2bb 005d8185 00755f40
 T3	other	CTCInventoryBase	8	22		005bc4c0 005bc6ed 005bcae3 005bcf4c 005bcf51 005bdb4d 005bdd39 005be119
-T3	other	Transfer	8	8		00411010 004110b0 005806c4 00e257c0 00e75840 00e759f0 00eb65a0 00eb6750
 T3	other	CHitLocation	7	8		00815230 00815240 00815270 00815280 00815290 008152a0 008152b0
 T3	other	CTCInventory	7	7	engine/CTCInventory.h	0041ca31 0041ca52 00581995 0058199b 005819a1 00581bfe 0058a724
 T3	other	GetDef	7	15		0043ff30 005c0c99 0078b230 007a35d0 007c3a60 007cd760 0083cfa0
 T3	other	LSocket	7	10	engine/LSocket.h	008f8210 008f82e0 008f8440 008f8870 008f8c70 008f8ea0 008f9780
+T3	other	Transfer	7	7		004110b0 005806c4 00e257c0 00e75840 00e759f0 00eb65a0 00eb6750
 T3	other	pair	7	9		0056c820 0056c840 00695d90 006f5260 00a825d0 00cba520 00cd22c0
 T3	other	CAIStateGroupBase	6	30	engine/CAIStateGroupBase.h	008fcf90 008fcff0 008fd010 008fd0a0 008fd1b0 0097da40
 T3	other	CEnvironmentSpellEffectInterpolator	6	7	engine/CEnvironmentSpellEffectInterpolator.h	006b8310 006b8350 006b8370 006b8390 006b8550 006b8730
@@ -1723,7 +1722,6 @@ T3	other	CThingFilter_IsInCreatureFOV	1	1		006a73c0
 T3	other	CThingFilter_IsIncapacitated	1	1		006a73f0
 T3	other	CThingFilter_IsLyingDown	1	1		006a7400
 T3	other	CThingFilter_IsOfType	1	1	engine/CThingFilter_IsOfType.h	006a7100
-T3	other	CThingFilter_IsPreferredFirePoint	1	1		006a89e0
 T3	other	CThingFilter_IsRegionEntranceActive	1	1		006a8be0
 T3	other	CThingFilter_IsThingAbleToBeEngagedInCombat	1	2	engine/CThingFilter_IsThingAbleToBeEngagedInCombat.h	006a7580
 T3	other	CThingFilter_IsUnconscious	1	1		006a73e0

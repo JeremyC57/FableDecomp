@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?AutoTinyScalarDestructor_0042b755@@YIXPAX@Z	0042b755	0053cb7f	the made-up binder of 0x0053CB7F (its only emitter); the row now calls ~_Rb_tree<unsigned long, pair<const unsigned long, CUIState>, ...> (the 0x0042B755 self, line witness 0x0053CD05)

@@ -1,0 +1,2 @@
+- hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+- FAIL: pk_all --leaf: 1 finding(s)

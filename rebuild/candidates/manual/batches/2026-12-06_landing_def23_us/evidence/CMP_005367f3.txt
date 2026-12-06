@@ -1,0 +1,177 @@
+# 0x005367f3 retail (left) v the port (right), mnemonic + operands, branch/call targets and relocated operands masked; 176 v 176 instructions
+same push ebp | push ebp
+same mov ebp,esp | mov ebp,esp
+same push ecx | push ecx
+same and DWORD PTR [ebp-0x4],<z> | and DWORD PTR [ebp-0x4],<z>
+same push ebx | push ebx
+same push esi | push esi
+same mov esi,ecx | mov esi,ecx
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same lea ecx,[ebp-0x4] | lea ecx,[ebp-0x4]
+same push ecx | push ecx
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [eax+0x1b0] | call DWORD PTR [eax+0x1b0]
+same mov eax,DWORD PTR [eax] | mov eax,DWORD PTR [eax]
+same cmp BYTE PTR [eax+0x220],<z> | cmp BYTE PTR [eax+0x220],<z>
+same je | je
+same mov eax,<reloc> | mov eax,<reloc>
+same mov ecx,DWORD PTR [eax] | mov ecx,DWORD PTR [eax]
+same cmp ecx,eax | cmp ecx,eax
+same je | je
+same cmp esi,DWORD PTR [ecx+0x8] | cmp esi,DWORD PTR [ecx+0x8]
+same jne | jne
+same mov bl,0x1 | mov bl,0x1
+same jmp | jmp
+same xor bl,bl | xor bl,bl
+same mov eax,DWORD PTR [ebp-0x4] | mov eax,DWORD PTR [ebp-0x4]
+same test eax,eax | test eax,eax
+same je | je
+same mov ecx,eax | mov ecx,eax
+same add eax,0x4 | add eax,0x4
+same dec DWORD PTR [eax] | dec DWORD PTR [eax]
+same cmp DWORD PTR [eax],<z> | cmp DWORD PTR [eax],<z>
+same jne | jne
+same mov eax,DWORD PTR [ecx] | mov eax,DWORD PTR [ecx]
+same call DWORD PTR [eax+0x4] | call DWORD PTR [eax+0x4]
+same test bl,bl | test bl,bl
+same je | je
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same push edi | push edi
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [eax+0x2e4] | call DWORD PTR [eax+0x2e4]
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [eax+0x2ec] | call DWORD PTR [eax+0x2ec]
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [eax+0x2e8] | call DWORD PTR [eax+0x2e8]
+same lea edi,[esi+0x1d8] | lea edi,[esi+0x1d8]
+same cmp DWORD PTR [edi],<z> | cmp DWORD PTR [edi],<z>
+same je | je
+same mov ecx,DWORD PTR [edi] | mov ecx,DWORD PTR [edi]
+same mov eax,DWORD PTR [ecx] | mov eax,DWORD PTR [ecx]
+same call DWORD PTR [eax+0x15c] | call DWORD PTR [eax+0x15c]
+same cmp eax,0x1 | cmp eax,0x1
+same je | je
+same mov ecx,DWORD PTR [edi] | mov ecx,DWORD PTR [edi]
+same mov eax,DWORD PTR [ecx] | mov eax,DWORD PTR [ecx]
+same push 0x1 | push 0x1
+same call DWORD PTR [eax+0xc0] | call DWORD PTR [eax+0xc0]
+same mov eax,DWORD PTR [esi+0x168] | mov eax,DWORD PTR [esi+0x168]
+same sub eax,DWORD PTR [esi+0x164] | sub eax,DWORD PTR [esi+0x164]
+same and DWORD PTR [ebp-0x4],<z> | and DWORD PTR [ebp-0x4],<z>
+same sar eax,0x2 | sar eax,0x2
+same je | je
+same mov eax,DWORD PTR [ebp-0x4] | mov eax,DWORD PTR [ebp-0x4]
+same cmp eax,DWORD PTR [esi+0x15c] | cmp eax,DWORD PTR [esi+0x15c]
+same je | je
+same mov edi,eax | mov edi,eax
+same mov eax,DWORD PTR [esi+0x164] | mov eax,DWORD PTR [esi+0x164]
+same shl edi,0x2 | shl edi,0x2
+same mov ecx,DWORD PTR [edi+eax*1] | mov ecx,DWORD PTR [edi+eax*1]
+same mov eax,DWORD PTR [ecx] | mov eax,DWORD PTR [ecx]
+same call DWORD PTR [eax+0x158] | call DWORD PTR [eax+0x158]
+same cmp eax,0x3 | cmp eax,0x3
+same jne | jne
+same mov eax,DWORD PTR [esi+0x164] | mov eax,DWORD PTR [esi+0x164]
+same mov ecx,DWORD PTR [edi+eax*1] | mov ecx,DWORD PTR [edi+eax*1]
+same mov eax,DWORD PTR [ecx] | mov eax,DWORD PTR [ecx]
+same call DWORD PTR [eax+0x15c] | call DWORD PTR [eax+0x15c]
+same cmp eax,0x3 | cmp eax,0x3
+same jne | jne
+same mov eax,DWORD PTR [esi+0x164] | mov eax,DWORD PTR [esi+0x164]
+same mov ecx,DWORD PTR [edi+eax*1] | mov ecx,DWORD PTR [edi+eax*1]
+same mov eax,DWORD PTR [ecx] | mov eax,DWORD PTR [ecx]
+same push 0x4 | push 0x4
+same call DWORD PTR [eax+0xc0] | call DWORD PTR [eax+0xc0]
+same mov eax,DWORD PTR [esi+0x164] | mov eax,DWORD PTR [esi+0x164]
+same mov eax,DWORD PTR [edi+eax*1] | mov eax,DWORD PTR [edi+eax*1]
+same lea ecx,[eax+0x4] | lea ecx,[eax+0x4]
+same mov eax,DWORD PTR [ecx] | mov eax,DWORD PTR [ecx]
+same push 0x2 | push 0x2
+same call DWORD PTR [eax+0x10] | call DWORD PTR [eax+0x10]
+same mov eax,DWORD PTR [esi+0x164] | mov eax,DWORD PTR [esi+0x164]
+same mov eax,DWORD PTR [edi+eax*1] | mov eax,DWORD PTR [edi+eax*1]
+same lea ecx,[eax+0x4] | lea ecx,[eax+0x4]
+same mov eax,DWORD PTR [ecx] | mov eax,DWORD PTR [ecx]
+same push 0x3 | push 0x3
+same call DWORD PTR [eax+0x10] | call DWORD PTR [eax+0x10]
+same mov eax,DWORD PTR [esi+0x164] | mov eax,DWORD PTR [esi+0x164]
+same mov eax,DWORD PTR [edi+eax*1] | mov eax,DWORD PTR [edi+eax*1]
+same lea ecx,[eax+0x4] | lea ecx,[eax+0x4]
+same mov eax,DWORD PTR [ecx] | mov eax,DWORD PTR [ecx]
+same push 0x4 | push 0x4
+same call DWORD PTR [eax+0x10] | call DWORD PTR [eax+0x10]
+same mov eax,DWORD PTR [esi+0x164] | mov eax,DWORD PTR [esi+0x164]
+same mov eax,DWORD PTR [edi+eax*1] | mov eax,DWORD PTR [edi+eax*1]
+same lea ecx,[eax+0x4] | lea ecx,[eax+0x4]
+same mov eax,DWORD PTR [ecx] | mov eax,DWORD PTR [ecx]
+same push 0x5 | push 0x5
+same call DWORD PTR [eax+0x10] | call DWORD PTR [eax+0x10]
+same push 0xa | push 0xa
+same pop ebx | pop ebx
+same mov eax,DWORD PTR [esi+0x164] | mov eax,DWORD PTR [esi+0x164]
+same fld DWORD PTR <reloc> | fld DWORD PTR <reloc>
+same mov ecx,DWORD PTR [edi+eax*1] | mov ecx,DWORD PTR [edi+eax*1]
+same mov eax,DWORD PTR [ecx] | mov eax,DWORD PTR [ecx]
+same push ecx | push ecx
+same fstp DWORD PTR [esp] | fstp DWORD PTR [esp]
+same call DWORD PTR [eax+0x4] | call DWORD PTR [eax+0x4]
+same dec ebx | dec ebx
+same jne | jne
+same mov eax,DWORD PTR [esi+0x168] | mov eax,DWORD PTR [esi+0x168]
+same sub eax,DWORD PTR [esi+0x164] | sub eax,DWORD PTR [esi+0x164]
+same inc DWORD PTR [ebp-0x4] | inc DWORD PTR [ebp-0x4]
+same sar eax,0x2 | sar eax,0x2
+same cmp DWORD PTR [ebp-0x4],eax | cmp DWORD PTR [ebp-0x4],eax
+same jb | jb
+same pop edi | pop edi
+same fld DWORD PTR [ebp+0x8] | fld DWORD PTR [ebp+0x8]
+same push ecx | push ecx
+same mov ecx,esi | mov ecx,esi
+same fstp DWORD PTR [esp] | fstp DWORD PTR [esp]
+same call | call
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [eax+0x224] | call DWORD PTR [eax+0x224]
+same test al,al | test al,al
+same je | je
+same cmp DWORD PTR [esi+0x144],0x6 | cmp DWORD PTR [esi+0x144],0x6
+same jne | jne
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same push 0x0 | push 0x0
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [eax+0xc0] | call DWORD PTR [eax+0xc0]
+same cmp DWORD PTR [esi+0x144],0x5 | cmp DWORD PTR [esi+0x144],0x5
+same jne | jne
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same push 0x3 | push 0x3
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [eax+0xc0] | call DWORD PTR [eax+0xc0]
+same lea eax,[esi+0x164] | lea eax,[esi+0x164]
+same mov ecx,DWORD PTR [eax+0x4] | mov ecx,DWORD PTR [eax+0x4]
+same sub ecx,DWORD PTR [eax] | sub ecx,DWORD PTR [eax]
+same sar ecx,0x2 | sar ecx,0x2
+same je | je
+same mov eax,DWORD PTR [eax] | mov eax,DWORD PTR [eax]
+same mov ecx,DWORD PTR [esi+0x15c] | mov ecx,DWORD PTR [esi+0x15c]
+same mov ecx,DWORD PTR [eax+ecx*4] | mov ecx,DWORD PTR [eax+ecx*4]
+same mov eax,DWORD PTR [ecx] | mov eax,DWORD PTR [ecx]
+same push 0x3 | push 0x3
+same call DWORD PTR [eax+0xc0] | call DWORD PTR [eax+0xc0]
+same cmp DWORD PTR [esi+0x144],<z> | cmp DWORD PTR [esi+0x144],<z>
+same jne | jne
+same push DWORD PTR [esi+0x1ac] | push DWORD PTR [esi+0x1ac]
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [eax+0x20c] | call DWORD PTR [eax+0x20c]
+same cmp DWORD PTR [esi+0x144],0x3 | cmp DWORD PTR [esi+0x144],0x3
+same jne | jne
+same push DWORD PTR [esi+0x1b0] | push DWORD PTR [esi+0x1b0]
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [eax+0x20c] | call DWORD PTR [eax+0x20c]
+same pop esi | pop esi
+same pop ebx | pop ebx
+same leave | leave
+same ret 0x4 | ret 0x4

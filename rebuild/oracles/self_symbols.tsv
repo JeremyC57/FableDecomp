@@ -344,7 +344,7 @@ address	symbol	status	leaf_given
 0042ab33	?LinkedList_Insert_Before@@YGPAPAULinkedListInsertNode@@PAPAU1@PAU1@K@Z	RELOCATION_MATCH	LinkedList_Insert_Before
 0042abe1	?clear@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEXXZ
 0042ac25	??1list_T_0042ac25@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_0042ac25@std@@
-0042ac52	?Allocator_Alloc_56bytes@@YIPAPAXPAPAXPAXPBX@Z	RELOCATION_MATCH	Allocator_Alloc_56bytes
+0042ac52	??0?$_Rb_tree_base@U?$pair@$$CBKVCUIState@NUISystem@@@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z	RELOCATION_MATCH	??0?$_Rb_tree_base@U?$pair@$$CBKVCUIState@NUISystem@@@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z
 0042ad91	?_M_lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@ABEPAU_Rb_tree_node_base@2@ABQAVCComponent@NUISystem@@@Z	MATCH	?_M_lower_bound@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@
 0042adb6	?BinarySearchTree_EraseNode@MapEraseState@@QAEXK@Z	RELOCATION_MATCH	BinarySearchTree_EraseNode
 0042ade5	?clear@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_Rb_tree@PAVCComponent@NUISystem@@
@@ -362,7 +362,7 @@ address	symbol	status	leaf_given
 0042b636	?Count@List@@QBEHXZ	MATCH	CalcStringLength
 0042b677	?Count@List@@QBEHXZ	MATCH	CalcStringLength
 0042b6dc	_SetMiniMapRegionExitTextOffsetX@8	RELOCATION_MATCH	SetMiniMapRegionExitTextOffsetX
-0042b72b	?CTexture_InitEmpty_56bytes@NodeInitOwner_0042b72b@@QAEPAU1@KK@Z	RELOCATION_MATCH	CTexture_InitEmpty_56bytes
+0042b72b	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z	RELOCATION_MATCH	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z
 0042b755	??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ
 0042b854	?erase@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@2@0@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@
 0042b945	??$insert@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@1@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@1@1@Z	RELOCATION_MATCH	??$insert@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@@?$list@PAVCComponent@NUISystem@@
@@ -4546,7 +4546,7 @@ address	symbol	status	leaf_given
 0052c580	?DeallocateMemory@?$CArray@UCEntityScriptInfo@@@@QAEXXZ	RELOCATION_MATCH	?DeallocateMemory@
 0052c610	??_GCThingManager@@UAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 0052c780	?InternalChanged@CChangingStateComponent@NUISystem@@UAE_NXZ	MATCH	?InternalChanged@CChangingStateComponent@NUISystem@@UAE_NXZ
-0052c7e0	?Update@CChangingStateComponent@NUISystem@@QAEXM@Z	RELOCATION_MATCH	Update
+0052c7e0	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z
 0052c8b0	?IsZoomIndependent@CChangingStateComponent@NUISystem@@UBE_NXZ	RELOCATION_MATCH	?IsZoomIndependent@CChangingStateComponent@NUISystem@@UBE_NXZ
 0052c8f0	?ChangedState@CChangingStateComponent@NUISystem@@UAE_NXZ	MATCH	ChangedState
 0052cbf0	?AllChildrenChangedState@CChangingStateComponent@NUISystem@@MAE_NXZ	MATCH	?AllChildrenChangedState@CChangingStateComponent@NUISystem@@MAE_NXZ
@@ -4650,7 +4650,7 @@ address	symbol	status	leaf_given
 005363ea	?ScrollToFirstChild@CList@NUISystem@@UAEXXZ	RELOCATION_MATCH	?ScrollToFirstChild@CList@NUISystem@@UAEXXZ
 0053664c	?ComputeScrollBarZoom@CList@NUISystem@@MAEXXZ	RELOCATION_MATCH	ComputeScrollBarZoom
 005366ff	?OnActivate@CList@NUISystem@@MAEXXZ	MATCH	OnActivate
-005367f3	?Update@CList@NUISystem@@UAEXM@Z	RELOCATION_MATCH	Update
+005367f3	?Update@CList@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?Update@CList@NUISystem@@UAEXM@Z
 00536a30	?Die@CList@NUISystem@@UAEXXZ	RELOCATION_MATCH	Die
 00536b22	?ExecuteActions@CComponent@@QAEXPAU?$CRetailList@UCCountedActionPointer@@@@@Z	RELOCATION_MATCH	ExecuteActions
 00536c64	?RestoreState@CList@NUISystem@@QAEXABULongList@2@@Z	RELOCATION_MATCH	RestoreState
@@ -4830,7 +4830,7 @@ address	symbol	status	leaf_given
 0054a6f0	?AdjustValueToProfile@CSlider@NUISystem@@QAEXXZ	RELOCATION_MATCH	AdjustValueToProfile
 0054a990	?ChangeState@CSlider@NUISystem@@UAEXK@Z	RELOCATION_MATCH	?ChangeState@CSlider@NUISystem@@UAEXK@Z
 0054abe0	?RevertValue@CSlider@NUISystem@@UAEXXZ	RELOCATION_MATCH	?RevertValue@CSlider@NUISystem@@UAEXXZ
-0054ba20	?Update@CSlider@@QAEXM@Z	RELOCATION_MATCH	Update
+0054ba20	?Update@CSlider@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?Update@CSlider@NUISystem@@UAEXM@Z
 0054bbb0	?GetValueFromProfile@CSlider@@QAEXXZ	RELOCATION_MATCH	GetValueFromProfile
 0054c250	?ChangeCameraAngle@@YIXPAUCListArrow@@@Z	RELOCATION_MATCH	Initialise
 0054c270	?ChangeState@CListArrow@NUISystem@@QAEXJ@Z	RELOCATION_MATCH	ChangeState
@@ -29258,3 +29258,5 @@ address	symbol	status	leaf_given
 00532d90	??1CComponent@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CComponent@NUISystem@@UAE@XZ
 00533720	??0CComponent@NUISystem@@QAE@ABV01@@Z	RELOCATION_MATCH	??0CComponent@NUISystem@@QAE@ABV01@@Z
 006a8930	??RCThingFilter_IsMySleepPoint@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsMySleepPoint@@QBE_NABVCThing@@@Z
+0047e196	?SaveGame@CTCInGameMenu@@QAEXJ@Z	RELOCATION_MATCH	?SaveGame@CTCInGameMenu@@QAEXJ@Z
+0053cb7f	??_G?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEPAXI@Z

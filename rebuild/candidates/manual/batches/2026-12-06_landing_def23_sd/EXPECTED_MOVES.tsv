@@ -1,0 +1,3 @@
+address	from	to	why
+0053cb7f	standin	agree_pdb	self = FableWin ??_G?$map@KVCUIState... (one PDB); relabel.tsv
+0042b755	split_unknown	agree_std	TABLE_CHANGES deletes the made-up binder ?AutoTinyScalarDestructor_0042b755@@YIXPAX@Z (witness 0x0053CB7F)

@@ -1,0 +1,4 @@
+# retail references to 0x0042AC52 / 0x0042B72B (00573f9a is an imm32 false positive inside 0x00573F99 call 0x0099EBF0)
+0042b732: call 0x0042ac52
+0042bf44: call 0x0042b72b
+00573f9a: abs 0x0042ac52

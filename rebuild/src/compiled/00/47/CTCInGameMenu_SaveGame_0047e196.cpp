@@ -3,7 +3,7 @@
 // Retail: 0x0047E196, full1211 bytes, thiscall, ret4; original locals/scopes from the actual donor procedure.
 // Flags: /O1 /Oy-
 // Worker validation: target plus seven called STLport bodies match independently; strict relocations audited.
-// Genuine helper profiles: frame-omitted erase/fill_n/list insert/node creation precede the frame-pointer target.
+// Genuine helper profiles: frame-omitted fill_n/list insert/node creation precede (erase: owner row 0x00485468) the frame-pointer target.
 // No stand-in bodies or substitute method/class names. External engine/string/UI contracts remain declarations.
 // Leaf: ?SaveGame@CTCInGameMenu@@QAEXJ@Z
 #include "fable_compiler.h"
@@ -102,15 +102,11 @@ list<CActionParam*>::iterator list<CActionParam*>::insert(iterator position, CAc
     return iterator(tmp);
 }
 
-template<>
-vector<CComponent*>::iterator vector<CComponent*>::erase(iterator position)
-{
-    if (position + 1 != end())
-        __copy_trivial(position + 1, this->_M_finish, position);
-    --this->_M_finish;
-    _Destroy(this->_M_finish);
-    return position;
-}
+// PRIORITY def23 (DEF23, ruling 2 of landing_def22_er): vector<CComponent*>::erase(iterator) is no longer defined here. The row-local
+//   explicit specialization was a strong (non-COMDAT) definition of ?erase@?$vector@PAVCComponent@NUISystem@@...@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@@Z,
+//   so a link beside the shared copy (0x0053B321's pick-any COMDAT) failed LNK2005. The call stays out of line through
+//   FABLE_RETAIL_STLP_VECTOR_ERASE_OUTOFLINE (declaration only); the body is the shared stlport/fable_containers.h erase, explicitly
+//   instantiated by its owner row 0x00485468 (retail call 0x0047E31D -> 0x00485468).
 #ifdef _MSC_VER
 #pragma auto_inline(on)
 #pragma optimize("y", off)

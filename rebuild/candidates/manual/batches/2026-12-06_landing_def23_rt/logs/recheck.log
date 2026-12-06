@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0042ac52   RELOCATION_MATCH PASS   _Rb_tree_base
+0042b72b   RELOCATION_MATCH PASS   _Rb_tree
+
+WINS: 2
+  0042ac52 RELOCATION_MATCH std::_Rb_tree_base<std::pair<unsigned long const, NUISystem::CUIState>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>::??0?$_Rb_tree_base@U?$pair@$$CBKVCUIState@NUISystem@@@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z
+  0042b72b RELOCATION_MATCH std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>::??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z

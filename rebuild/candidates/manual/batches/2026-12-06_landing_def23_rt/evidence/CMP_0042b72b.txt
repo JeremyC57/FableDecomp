@@ -1,0 +1,18 @@
+# 0x0042b72b retail (left) v the port (right), mnemonic + operands, branch/call targets and relocated operands masked; 17 v 17 instructions
+same push esi | push esi
+same push DWORD PTR [esp+0xc] | push DWORD PTR [esp+0xc]
+same mov esi,ecx | mov esi,ecx
+same call | call
+same mov ecx,DWORD PTR [esi] | mov ecx,DWORD PTR [esi]
+same xor eax,eax | xor eax,eax
+same mov DWORD PTR [esi+0x4],eax | mov DWORD PTR [esi+0x4],eax
+same mov BYTE PTR [ecx],al | mov BYTE PTR [ecx],al
+same mov ecx,DWORD PTR [esi] | mov ecx,DWORD PTR [esi]
+same mov DWORD PTR [ecx+0x4],eax | mov DWORD PTR [ecx+0x4],eax
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same mov DWORD PTR [eax+0x8],eax | mov DWORD PTR [eax+0x8],eax
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same mov DWORD PTR [eax+0xc],eax | mov DWORD PTR [eax+0xc],eax
+same mov eax,esi | mov eax,esi
+same pop esi | pop esi
+same ret 0x8 | ret 0x8

@@ -1,0 +1,11 @@
+# 0x0042ac52 retail (left) v the port (right), mnemonic + operands, branch/call targets and relocated operands masked; 10 v 10 instructions
+same push esi | push esi
+same mov esi,ecx | mov esi,ecx
+same and DWORD PTR [esi],<z> | and DWORD PTR [esi],<z>
+same push 0x38 | push 0x38
+same call | call
+same mov DWORD PTR [esi],eax | mov DWORD PTR [esi],eax
+same pop ecx | pop ecx
+same mov eax,esi | mov eax,esi
+same pop esi | pop esi
+same ret 0x4 | ret 0x4

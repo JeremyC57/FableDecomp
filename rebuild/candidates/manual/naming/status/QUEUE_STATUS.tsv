@@ -3789,7 +3789,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4311	cx12	00404440	?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ	closed	
 4312	cx12	0040d400	?SetProfileName@CUserProfileManager@@QAEXABVCWideString@@_N@Z	closed	
 4313	cx12	004107c0	??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z	closed	
-4314	cx12	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	partial	Transfer
+4314	cx12	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	closed	
 4315	cx12	00415260	?GetTextBankName@NLocalisation@@YI?AVCCharString@@XZ	closed	
 4316	cx12	0041a430	?GetMyDocumentsDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	closed	
 4317	cx12	0041a4c0	?GetUserDataDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ	closed	
@@ -11179,8 +11179,11 @@ line	tag	address	correct_symbol	status	other_spellings
 14105	PRIORITY beh26	00529b00	??0CThingSwitch@@...	open	??0CThingSwitch@@QAE@XZ
 14106	PRIORITY beh26	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
 14107	PRIORITY beh27	004c7a70	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	partial	?GetDisplayEngine@CThing@@QBEPAVCDisplayEngine@@XZ || ?GetDisplayEngine@CThingAICreature@@QAEPAVCDisplayEngine@@XZ || ?GetMainGameComponent@CThing@@QAEPAVCMainGameComponent@@XZ || ?PeekComponent@CThing@@QAEPAVCMainGameComponent@@XZ
-14108	PRIORITY beh28	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	partial	Transfer
+14108	PRIORITY beh28	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	closed	
 14109	PRIORITY beh27	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
-14110	PRIORITY beh27	0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	partial	?IsOfType@CTCSinglePersonOccupiable@@QAE_NW4EOccupyType@@@Z || ?IsOfType@CTCSinglePersonOccupiable@@QBE_NK@Z
-14111	PRIORITY beh28	006a89e0	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	open	??RCThingFilter_IsOccupiableOfType || ??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z
+14110	PRIORITY beh27	0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	closed	
+14111	PRIORITY beh28	006a89e0	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	open	??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z
 14112	PRIORITY beh28	00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	open	?DivideByGameSpeed@@YGMM@Z || ?DivideByGameSpeed@CDisplayEngine@@SGMM@Z
+14115	PRIORITY beh29	008018b0	?Clear@CTCIdleScheduler@@QAEXXZ	partial	?OnNewBrain_008018b0@CTCIdleScheduler@@QAEXXZ
+14116	PRIORITY beh29	004c7a00	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ	partial	?GetPlayerManager@CThing@@QAEPAVCPlayerManager@@XZ || ?GetPlayerManager@CThingAICreature@@QAEPAVCPlayerManager@@XZ
+14117	PRIORITY beh29	00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	partial	?UpdateEmote@CAIStateGroupBehaviourBaseMethods@@QAE_NXZ

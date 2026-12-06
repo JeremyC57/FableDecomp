@@ -1,0 +1,41 @@
+# 0x0052c7e0 retail (left) v the port (right), mnemonic + operands, branch/call targets and relocated operands masked; 40 v 40 instructions
+same push esi | push esi
+same mov esi,ecx | mov esi,ecx
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same call DWORD PTR [eax+0xc4] | call DWORD PTR [eax+0xc4]
+same mov edx,DWORD PTR [esi] | mov edx,DWORD PTR [esi]
+same mov BYTE PTR [esi+0x154],al | mov BYTE PTR [esi+0x154],al
+same mov eax,DWORD PTR [esi+0x148] | mov eax,DWORD PTR [esi+0x148]
+same push eax | push eax
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [edx+0x21c] | call DWORD PTR [edx+0x21c]
+same test eax,eax | test eax,eax
+same je | je
+same test BYTE PTR [eax],0x10 | test BYTE PTR [eax],0x10
+same je | je
+same mov cl,0xff | mov cl,0xff
+same mov BYTE PTR [esi+0x90],cl | mov BYTE PTR [esi+0x90],cl
+same mov BYTE PTR [esi+0x91],cl | mov BYTE PTR [esi+0x91],cl
+same mov BYTE PTR [esi+0x92],cl | mov BYTE PTR [esi+0x92],cl
+same mov BYTE PTR [esi+0x93],cl | mov BYTE PTR [esi+0x93],cl
+same test BYTE PTR [eax],0x20 | test BYTE PTR [eax],0x20
+same je | je
+same mov DWORD PTR [esi+0x50],<z> | mov DWORD PTR [esi+0x50],<z>
+same mov DWORD PTR [esi+0x4c],<z> | mov DWORD PTR [esi+0x4c],<z>
+same test BYTE PTR [eax],0x40 | test BYTE PTR [eax],0x40
+same je | je
+same mov eax,0x3f800000 | mov eax,0x3f800000
+same mov DWORD PTR [esi+0x78],eax | mov DWORD PTR [esi+0x78],eax
+same mov DWORD PTR [esi+0x74],eax | mov DWORD PTR [esi+0x74],eax
+same mov ecx,DWORD PTR [esp+0x8] | mov ecx,DWORD PTR [esp+0x8]
+same push ecx | push ecx
+same mov ecx,esi | mov ecx,esi
+same call | call
+same mov al,BYTE PTR [esi+0x154] | mov al,BYTE PTR [esi+0x154]
+same test al,al | test al,al
+same jne | jne
+same mov edx,DWORD PTR [esi] | mov edx,DWORD PTR [esi]
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [edx+0x220] | call DWORD PTR [edx+0x220]
+same pop esi | pop esi
+same ret 0x4 | ret 0x4

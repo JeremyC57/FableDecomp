@@ -1,0 +1,2 @@
+symbol	retail	bytes_new	bytes_retail	leaf_referenced	emitted_by	owner_row	eq_definers_in_build	note
+??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z	0041c780	14	11	n	005367f3	0x0041C780 (landed, MATCH, Leaf = this symbol)	owner 0x0041C780; landed 0x0053A0A1, 0x0054AC90, 0x005B6A66 (symeq 327cce2e4227, catalog flags)	not new: landed 0x0053B321 (CList::RemoveChild) and 0x005A29F4 emit the identical 14-byte copy (symeq b9cc693a8447, evidence/CENSUS.tsv); retail-order link keeps the owner copy, reversed keeps a 14-byte one (evidence/LINK.txt), 0 LNK2005

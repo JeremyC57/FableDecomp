@@ -1,0 +1,6 @@
+== us_ret: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_0041c780.obj 02_005367f3.obj 03_0053b321.obj 04_005a29f4.obj
+LNK2001 unresolved: 4
+  kept ??0_List_iterator_base@std@@QAE@PAU_List_node_ba... from 01_0041c780.obj: span 16 bytes (to the next symbol, incl. padding)
+== us_rev: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_005a29f4.obj 02_0053b321.obj 03_005367f3.obj 04_0041c780.obj
+LNK2001 unresolved: 3
+  kept ??0_List_iterator_base@std@@QAE@PAU_List_node_ba... from 01_005a29f4.obj: span 14 bytes (to the next symbol, incl. padding)

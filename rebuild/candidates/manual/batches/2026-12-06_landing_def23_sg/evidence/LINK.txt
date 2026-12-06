@@ -1,0 +1,11 @@
+== sg_head: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_0047e196.obj 02_00485468.obj 03_0053b321.obj 04_0057846f.obj
+02_00485468.obj : error LNK2005: "public: class NUISystem::CComponent * * __thiscall std::vector<class NUISystem::CComponent *,class std::allocator<class NUISystem::CComponent *> >::erase(class NUISystem::CComponent * *)" (?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@@Z) already defined in 01_0047e196.obj
+03_0053b321.obj : error LNK2005: "public: class NUISystem::CComponent * * __thiscall std::vector<class NUISystem::CComponent *,class std::allocator<class NUISystem::CComponent *> >::erase(class NUISystem::CComponent * *)" (?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@@Z) already defined in 01_0047e196.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 7
+== sg_new: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_0047e196.obj 02_00485468.obj 03_0053b321.obj 04_0057846f.obj
+LNK2001 unresolved: 7
+  kept ?erase@?$vector@PAVCComponent@NUISystem@@V?$allo... from 02_00485468.obj: span 35 bytes (to the next symbol, incl. padding)
+== sg_newrev: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_0057846f.obj 02_0053b321.obj 03_00485468.obj 04_0047e196.obj
+LNK2001 unresolved: 7
+  kept ?erase@?$vector@PAVCComponent@NUISystem@@V?$allo... from 02_0053b321.obj: span 43 bytes (to the next symbol, incl. padding)

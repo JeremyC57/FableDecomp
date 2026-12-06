@@ -1,0 +1,12 @@
+## new
+0047e196.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 BAD notes 1
+  0 BAD 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (32; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0047e196.obj ??_7CActionParamSLONG@NUISystem@@6B@ retail 012366f4 slots 1 BAD notes 1
+  0 BAD 0047cebd ??_ECActionParamSLONG@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD
+## HEAD
+0047e196.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 BAD notes 1
+  0 BAD 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (32; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0047e196.obj ??_7CActionParamSLONG@NUISystem@@6B@ retail 012366f4 slots 1 BAD notes 1
+  0 BAD 0047cebd ??_ECActionParamSLONG@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

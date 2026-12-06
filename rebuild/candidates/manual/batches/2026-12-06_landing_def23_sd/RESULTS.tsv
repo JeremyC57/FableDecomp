@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0053cb7f	ACCEPT	?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEPAXI@Z	Scope 3 binder: the map<unsigned long, CUIState> non-virtual scalar deleting destructor (FableWin, one PDB) through the shared stlport/fable_map.h (tree dtor declared only: the call binds the 0x0042B755 self); strict RELOCATION_MATCH PASS, 11/11 instructions, pk 0 NEQ; TABLE_CHANGES deletes the made-up binder; relabel.tsv

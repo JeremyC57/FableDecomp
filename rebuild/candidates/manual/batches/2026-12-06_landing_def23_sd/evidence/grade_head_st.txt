@@ -1,0 +1,4 @@
+0053cb7f   WARN RELOC_NAME: ?AutoTinyScalarDestructor_0042b755@@YIXPAX@Z -> 0042b755 labelled 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>::~_Rb_tree'
+0053cb7f   RELOCATION_MATCH PASS   ScalarDeletingDtor_0053cb7f
+  0053cb7f RELOCATION_MATCH _global::?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+EXIT 0

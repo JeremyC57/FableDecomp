@@ -1,0 +1,8 @@
+address	kind	note
+005367f3	port	row-local model retired; shared NUISystem_CList.h (ruling 1)
+0052c7e0	port	DEF22 port onto NUISystem_CChangingStateComponent.h (unchanged)
+0054ba20	respell, kept model changed	DEF22: row-local CSlider model moved into namespace NUISystem with Update the slot-1 virtual (self + binder respell; bytes unchanged); landed with us by ruling 1 ("the unit"); strict RM PASS
+0047e196	respell, row-local definition removed	only the strong vector<CComponent*>::erase specialization is deleted (ruling 2); the rest of the row, its kept models included, is byte-identical to HEAD
+0053cb7f	port	row-local __fastcall emulation retired; shared stlport/fable_map.h
+0042ac52	port	row-local emulation retired; shared stlport/fable_map.h
+0042b72b	port	row-local node model retired; shared stlport/fable_map.h

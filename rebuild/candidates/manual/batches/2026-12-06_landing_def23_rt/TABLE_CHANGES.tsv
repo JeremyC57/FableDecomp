@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Allocator_Alloc_56bytes@@YGXK@Z	0042ac52	0042b72b	the made-up base-call binder of 0x0042B72B (its only emitter); the row now calls the STLport _Rb_tree_base ctor, 0x0042AC52 self (SELF_SYMBOLS)

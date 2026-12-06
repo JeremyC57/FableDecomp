@@ -1749,3 +1749,4 @@ date	account	item	kind	status	note
 2026-12-06	A	BEH27 runs uPS (CThingPhysicalSwitch::SerialiseGameState), uVL (CThingVillage::DrawIsDrawable binder), uOB (CThingObject ctor unit, 6 rows)	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF22 runs er (0x00485468 vector<CComponent*>::erase /Os owner), fd (0x0054E980 FakeChildDying), fa (0x00530F30 / 0x00531000); us held	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH28 runs uTF (IsOfType callers 0x006A8930 / 0x006A89E0) and uTR (0x00411010 template Transfer); uWF held	naming	done	agent finished; coordinator lands
+2026-12-06	A	DEF23 runs us (CList::Update unit), sg (0x0047E196 LNK2005 fix), sd (0x0053CB7F map ??_G), rt (0x0042B72B / 0x0042AC52); 0x00531BA0 held	naming	done	agent finished; coordinator lands

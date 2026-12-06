@@ -1,0 +1,12 @@
+# 0x0053cb7f retail (left) v the port (right), mnemonic + operands, branch/call targets and relocated operands masked; 11 v 11 instructions
+same push esi | push esi
+same mov esi,ecx | mov esi,ecx
+same call | call
+same test BYTE PTR [esp+0x8],0x1 | test BYTE PTR [esp+0x8],0x1
+same je | je
+same push esi | push esi
+same call | call
+same pop ecx | pop ecx
+same mov eax,esi | mov eax,esi
+same pop esi | pop esi
+same ret 0x4 | ret 0x4

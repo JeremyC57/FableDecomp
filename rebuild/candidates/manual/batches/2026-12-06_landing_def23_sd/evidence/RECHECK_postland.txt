@@ -1,0 +1,8 @@
+# post-land sandbox (x/sbx: worktree + runs us/sg/sd/rt rows/tests + self_symbols / reloc_bindings / functions / catalog after all four runs incl. relabel and HAND add), recheck.py catalog flags, vland --recheck-landed; RELOC_CONFLICT lines: 0
+0053cb7f RELOCATION_MATCH PASS
+0042ac52 RELOCATION_MATCH PASS
+0042b72b RELOCATION_MATCH PASS
+0042bf35 RELOCATION_MATCH PASS
+0053cd05 RELOCATION_MATCH PASS
+0042b755 RELOCATION_MATCH PASS
+# 0053cd05 also warns STANDIN_LEAF (pre-existing, its own catalog name)

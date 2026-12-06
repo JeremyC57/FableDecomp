@@ -1,0 +1,3 @@
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentDEF23/runs/rt): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+FAIL holds: no claim line starts with 'DEF23'
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentDEF23/lc/rt/UNEXPECTED.txt

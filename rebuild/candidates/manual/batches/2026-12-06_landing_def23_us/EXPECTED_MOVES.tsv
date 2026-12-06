@@ -1,0 +1,4 @@
+address	from	to	why
+00531ec0	split_fixable	agree_pdb	TABLE_CHANGES deletes the QAE stand-in binder (witness 0x0052C7E0, ported); HAND_TABLE_CHANGES adds the derived slot line (witness 0x005334A0)
+0052c7e0	split_pdb_multi	agree_pdb	self QAE -> UAE (Ego_r + FableWin); the stand-in lines from 0x005367F3 (ported here) / 0x0054BA20 deleted
+0054ba20	agree_unverified	agree_pdb	self respelt to the Ego_r + FableWin spelling

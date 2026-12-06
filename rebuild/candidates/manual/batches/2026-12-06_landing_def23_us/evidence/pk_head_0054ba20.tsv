@@ -1,0 +1,6 @@
+# leaf ?Update@CSlider@@QAEXM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??YC2DVector@@QAEABV0@ABV0@@Z
+NOADDR	NOADDR	-	-	static	17	-	n	n	?SliderPixels@@YAMMMMM@Z

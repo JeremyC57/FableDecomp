@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Update@CComponent@NUISystem@@QAEXM@Z	00531ec0	0052c7e0	the row-local QAE stand-in base call of 0x0052C7E0 (its only emitter); the port binds the UAE self of 0x00531EC0
+delete	?Update@CComponent@NUISystem@@UAEXM@Z	0052c7e0	005367f3	the row-local model of 0x005367F3 named its base CComponent; ported here onto engine/NUISystem_CList.h, whose base call is CChangingStateComponent::Update (the line 0x00541020 already binds); the symbol is 0x00531EC0 self
+delete	?Update@CChangingStateComponent@@QAEXM@Z	0052c7e0	0054ba20	the row-local stand-in base call of 0x0054BA20 (its only emitter); respelt here to ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z

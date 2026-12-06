@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?Update@CComponent@NUISystem@@UAEXM@Z	00531ec0	005334a0	derived slot line: landed 0x005334A0 emits ??_7CComponent@NUISystem@@6BCUIInterface@1@@ (0x0124608C) slot 1 = this symbol; after the QAE binder delete 0x00531EC0 has no table line (no self_symbols row), so the witness pass derives it (gen/slotx.py, evidence/SLOTS.txt)

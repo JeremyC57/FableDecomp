@@ -18354,7 +18354,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053cb7f'
-        Module = '_global'
+        Module = 'std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>'
         Source = '00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053cb7f.cpp'
         TestSource = '00/53/CLandscapeBackgroundPatch_vectordeletingdestructor_0053cb7f_test.cpp'
         PassPattern = 'AUTO_TINY_0053cb7f_TEST PASS'
@@ -123172,7 +123172,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042ac52'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<unsigned long const, NUISystem::CUIState>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>'
         Source = '00/42/global_AllocatorAlloc56bytes_0042ac52.cpp'
         TestSource = '00/42/global_AllocatorAlloc56bytes_0042ac52_test.cpp'
         PassPattern = 'ALLOC_56_PASS'
@@ -123815,7 +123815,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042b72b'
-        Module = '_global'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>'
         Source = '00/42/global_CTextureInitEmpty56bytes_0042b72b.cpp'
         TestSource = '00/42/global_CTextureInitEmpty56bytes_0042b72b_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'

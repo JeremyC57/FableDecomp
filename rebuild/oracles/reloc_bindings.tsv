@@ -105,7 +105,6 @@ _EraseTreeNode	0042a34e	0042adb6
 ?Construct@CVector_0042b2ea@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z	0042a77f	0042b2ea
 ?Helper592f92@@YGHH@Z	0042a82b	0042b402
 _helper_5b155a	0042a8bd	0042b44a
-?Allocator_Alloc_56bytes@@YGXK@Z	0042ac52	0042b72b
 ??_7CObservable@NUISystem@@6B@	01230044	0042be7b
 ?FindLessOrEqual_Copy@BinarySearchTreeOverlay@@QAEPAXPBK@Z	0042b4f3	0042cd3e
 ?Helper@CForwarder_0042cda6@@QAE?AUSResult@@USHandle@@PAX@Z	0042c940	0042cda6
@@ -1118,7 +1117,6 @@ __stricmp	00bfeba8	004fb880
 ?mesh_free@@YIXPAX@Z	004c73b0	0052abf0
 ?Erase@CRbTree_0052c4b0@@QAEXPAUSRbNodeBase@@@Z	00527860	0052c4b0
 ?resize@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXIABVCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@Z	0052c630	0052c6a0
-?Update@CComponent@NUISystem@@QAEXM@Z	00531ec0	0052c7e0
 ??0CComponent@NUISystem@@QAE@J@Z	005334a0	0052cc50
 ??_7CChangingStateComponent@NUISystem@@6BCComponentRoot@1@@	01245de4	0052cc50
 ??_7CChangingStateComponent@NUISystem@@6BIComponentA@1@@	01245dbc	0052cc50
@@ -7579,7 +7577,6 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ?g_bLandscapeTesselation@@3_NA	0139c40c	00be61b0
 ?g_pEngine@@3PAUCEngineGlobal@@A	01436ea8	00be61b0
 ??0CTimer@@QAE@XZ	00cd4450	00d8fa30
-?Update@CComponent@NUISystem@@UAEXM@Z	0052c7e0	005367f3
 ?_S_maximum@_Rb_tree_node_base@@SAPAU1@PAU1@@Z	0041c800	0042a34e
 ?_S_minimum@_Rb_tree_node_base@@SAPAU1@PAU1@@Z	0041c7e0	0042a34e
 ?ReadPresizedString@CDataInputStream@@QAE?AVCCharString@@XZ	00996390	004fb4f0
@@ -15271,7 +15268,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CTCCreatureGroup_Destruct@@YIXPAX@Z	004e5c71	004e75bd
 ?CTCCreatureGroupTag_Destruct@@YIXPAX@Z	004e5c71	004e764a
 @InnerDtor_004ab4f0@4	004ab4f0	00516f10
-?AutoTinyScalarDestructor_0042b755@@YIXPAX@Z	0042b755	0053cb7f
 ?AutoTinyScalarDestructor_00591f62@@YIXPAX@Z	00591f62	00592701
 ?AutoTinyScalarDestructor_005930f3@@YIXPAX@Z	005930f3	005938d5
 ??1CVirtualKeyboard@@QAE@XZ	00851720	00594f78
@@ -30410,7 +30406,6 @@ _lzo1x_999_compress	00c08130	00a99840
 ?SetEditBoxCaretPos@CIME@NUISystem@@QAEXJJ@Z	00404b80	00540980
 ?ShouldEditBoxShowCaret@CIME@NUISystem@@QAE_NXZ	00404ba0	00540980
 ?insert@CComponentPointerVector@NUISystem@@QAEPAUCCountedComponentPointer@2@PAU32@ABU32@@Z	00535b10	00545f00
-?Update@CChangingStateComponent@@QAEXM@Z	0052c7e0	0054ba20
 ?GetCameraSensitivity@CUserProfileManager@@QBEMXZ	0054a510	0054bbb0
 ?GetDialogueVolume@CUserProfileManager@@QBEMXZ	0047cfd3	0054bbb0
 ?GetEffectsDetail@CUserProfileManager@@QBEMXZ	0054a570	0054bbb0
@@ -41357,3 +41352,5 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ??1CThingObject@@UAE@XZ	007042a0	00704280
 ??$GetSubDef@VCOccupiableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCOccupiableDef@@@@@Z	0087c490	0087c420
 ?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	0087c420	006a8930
+?Update@CComponent@NUISystem@@UAEXM@Z	00531ec0	005334a0
+??0?$_Rb_tree_base@U?$pair@$$CBKVCUIState@NUISystem@@@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z	0042ac52	0042b72b

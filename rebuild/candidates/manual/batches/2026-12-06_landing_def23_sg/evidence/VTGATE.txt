@@ -1,0 +1,1 @@
+0047e196.obj	vftables=2	slots=2	UNBOUND=0

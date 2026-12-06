@@ -1,0 +1,10 @@
+# slotx.py over the landed vftable emitters 0x005334A0 0x0052CCA0 0x0054EA60 0x0053E950 0x0054C050 0x0053B63E (catalog flags), targets 0x0052C7E0 0x005367F3 0x0054BA20 0x00531EC0
+## HEAD tables
+005334a0.obj	??_7CComponent@NUISystem@@6BCUIInterface@1@@	0124608c#1	00531ec0	CONFLICT	?Update@CComponent@NUISystem@@UAEXM@Z
+0054c050.obj	??_7CSlider@NUISystem@@6BCUIInterface@1@@	01248d04#1	0054ba20	CONFLICT	?Update@CSlider@NUISystem@@UAEXM@Z
+## after runs/us without HAND_TABLE_CHANGES
+005334a0.obj	??_7CComponent@NUISystem@@6BCUIInterface@1@@	0124608c#1	00531ec0	NEW	?Update@CComponent@NUISystem@@UAEXM@Z
+0054c050.obj	??_7CSlider@NUISystem@@6BCUIInterface@1@@	01248d04#1	0054ba20	SELF	?Update@CSlider@NUISystem@@UAEXM@Z
+## after runs/us with HAND_TABLE_CHANGES
+005334a0.obj	??_7CComponent@NUISystem@@6BCUIInterface@1@@	0124608c#1	00531ec0	BOUND	?Update@CComponent@NUISystem@@UAEXM@Z
+0054c050.obj	??_7CSlider@NUISystem@@6BCUIInterface@1@@	01248d04#1	0054ba20	SELF	?Update@CSlider@NUISystem@@UAEXM@Z

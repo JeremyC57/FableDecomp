@@ -1,5 +1,8 @@
 // NUISystem::CSlider::Update(float) -- flag a move when the thumb is a pixel or more off the value, slide it there, then run the base update
-// Leaf: Update
+// Leaf: ?Update@CSlider@NUISystem@@UAEXM@Z
+// PRIORITY def22 (DEF22, respell only; bytes unchanged): the model now sits in namespace NUISystem with Update as the slot-1 virtual (Ego_r +
+//   FableWin ?Update@CSlider@NUISystem@@UAEXM@Z; the base call binds ?Update@CChangingStateComponent@NUISystem@@UAEXM@Z, 0x0052C7E0), replacing
+//   the stand-ins ?Update@CSlider@@QAEXM@Z (self) and ?Update@CChangingStateComponent@@QAEXM@Z (binder). Full port: follow-up.
 // Retail 0x0054BA20, 390 bytes, ret 4. Callees: the component's virtual ChangePositionDelta (slot 32, +0x80, 0x0052EA30),
 // STLport map<unsigned long, CUIState>::operator[] 0x0042D5B1 (out of line), CChangingStateComponent::Update
 // 0x0052C7E0. Pool: 0.0f 0x0122DEDC, 1.0f 0x0122DED8, 0.2f pushed as an immediate.
@@ -21,8 +24,9 @@
 #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
 #include "stlport/fable_map.h"
 typedef std::map<unsigned long, NUISystem::CUIState> CStateMap;   // 12 bytes
+namespace NUISystem {
 struct CChangingStateComponent {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v00(); virtual void Update(float dt); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
@@ -34,7 +38,6 @@ struct CChangingStateComponent {
     float         Time;              // +0x30
     C2DVector     Position;          // +0x34
     C2DVector     TargetPosition;    // +0x3c
-    void Update(float dt);           // 0x0052C7E0
 };
 struct CSlider : CChangingStateComponent {
     unsigned char _pad44[0x184 - 0x44];
@@ -44,8 +47,11 @@ struct CSlider : CChangingStateComponent {
     C2DVector Step;                  // +0x19c
     C2DVector Value;                 // +0x1a4
     bool      Move;                  // +0x1ac
-    void Update(float dt);
+    void Update(float dt);           // slot 1
 };
+}
+using NUISystem::CSlider;
+using NUISystem::CChangingStateComponent;
 
 static inline float SliderPixels(float value, float minimum, float dimension, float range)
 {

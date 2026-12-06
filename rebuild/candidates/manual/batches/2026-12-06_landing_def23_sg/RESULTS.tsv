@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0047e196	ACCEPT	?SaveGame@CTCInGameMenu@@QAEXJ@Z	?SaveGame@CTCInGameMenu@@QAEXJ@Z	Ruling 2: the row-local strong explicit specialization of vector<CComponent*>::erase is removed; the call binds the shared STLport erase owned by 0x00485468 (reloc_bindings, witness 0x0057846F). Target bytes unchanged: strict RELOCATION_MATCH PASS (as HEAD), pk NEQ 2 = HEAD (same two copies); the link with 0x00485468 / 0x0053B321 / 0x0057846F goes from LNK2005 x2 + LNK1169 to 0 LNK2005, keeping the owner copy in retail order (evidence/LINK.txt)

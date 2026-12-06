@@ -2600,7 +2600,7 @@ address	name	length	bytes
 004ebb00	CHeroExperienceDef::`scalar_deleting_destructor'	28	568bf1e814000000f644240801740756e8a72e7100598bc65ec20400
 004ec0d4	CCardDef::`scalar_deleting_destructor'	28	568bf1e82442f4fff644240801740756e8d3287100598bc65ec20400
 004ecae1	CObjectAugmentationsDef::`scalar_deleting_destructor'	28	568bf1e814000000f644240801740756e8c61e7100598bc65ec20400
-0053cb7f	_global::ScalarDeletingDtor_0053cb7f	28	568bf1e8ceebeefff644240801740756e8281e6c00598bc65ec20400
+0053cb7f	std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>::`scalar deleting destructor'	28	568bf1e8ceebeefff644240801740756e8281e6c00598bc65ec20400
 0053cfa6	NUISystem::CList::`scalar_deleting_destructor'	28	568bf1e842e8fffff644240801740756e8011a6c00598bc65ec20400
 005814c9	CTCHeroStats::`scalar_deleting_destructor'	28	568bf1e814000000f644240801740756e8ded46700598bc65ec20400
 00592701	_global::ScalarDeletingDtor_00592701	28	568bf1e859f8fffff644240801740756e8a6c26600598bc65ec20400
@@ -13953,7 +13953,7 @@ address	name	length	bytes
 0045bcf2	CActiveFile_AllocateAndCopy	50	558bec8b450885c056740ec1e00250e8082d7a00598bf0eb0233f68b55108b4d0c8d450b5056e8a4ffffff8bc65e5dc20c00
 00454961	CActiveFile::AllocateArray	50	558bec8b450885c056740ec1e00250e899a07a00598bf0eb0233f68b55108b4d0c8d450b5056e8b2ffffff8bc65e5dc20c00
 00c9cb60	Math_ComputeByteChunkCount	24	b881808080f7e903d1c1fa078bc2c1e81f03c28d440801c3
-0042ac52	Allocator_Alloc_56bytes	22	568bf18326006a38e8af3d7d008906598bc65ec20400
+0042ac52	std::_Rb_tree_base<std::pair<unsigned long const, NUISystem::CUIState>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>::_Rb_tree_base	22	568bf18326006a38e8af3d7d008906598bc65ec20400
 0042ac9f	std::_Rb_tree_base<std::pair<NUISystem::CManager::EUsedKeys const,long>,std::allocator<std::pair<NUISystem::CManager::EUsedKeys const,long> > >::_Rb_tree_base	22	568bf18326006a18e8623d7d008906598bc65ec20400
 0042ad10	std::_Rb_tree_base<std::pair<CCharString const,CCountedPointer<NUISystem::CComponent> >,std::allocator<std::pair<CCharString const,CCountedPointer<NUISystem::CComponent> > > >::_Rb_tree_base	22	568bf18326006a1ce8f13c7d008906598bc65ec20400
 00450e6e	ListNode_AllocateNode	22	568bf18326006a18e893db7a008906598bc65ec20400
@@ -14044,7 +14044,7 @@ address	name	length	bytes
 00451a9c	ListNode_Init_O	42	56ff74240c8bf1e80ef8ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 00451add	CList_Initialize	42	56ff74240c8bf1e81af8ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 00443980	Catch@0047e8cc	63	538bd985db7436568b731c578b7b203bf7740f8b066a008bceff1083c6083bf775f18b431c85c05f5e740950e863b07b0083c40453e802b07b0083c4045bc3
-0042b72b	CTexture_InitEmpty_56bytes	42	56ff74240c8bf1e81bf5ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
+0042b72b	std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>::_Rb_tree	42	56ff74240c8bf1e81bf5ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 0042b76c	std::_Rb_tree<NUISystem::CManager::EUsedKeys,std::pair<NUISystem::CManager::EUsedKeys const,long>,std::_Select1st<std::pair<NUISystem::CManager::EUsedKeys const,long> >,std::less<NUISystem::CManager::EUsedKeys>,std::allocator<std::pair<NUISystem::CManager::EUsedKeys const,long> > >::_Rb_tree	42	56ff74240c8bf1e827f5ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 0042b7ad	std::_Rb_tree<long,std::pair<long const,EEngine2DLayer>,std::_Select1st<std::pair<long const,EEngine2DLayer> >,std::less<long>,std::allocator<std::pair<long const,EEngine2DLayer> > >::_Rb_tree	42	56ff74240c8bf1e833f5ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 0042b7ee	std::_Rb_tree<CCharString,std::pair<CCharString const,CCountedPointer<NUISystem::CComponent> >,std::_Select1st<std::pair<CCharString const,CCountedPointer<NUISystem::CComponent> > >,std::less<CCharString>,std::allocator<std::pair<CCharString const,CCountedPointer<NUISystem::CComponent> > > >::_Rb_tree	42	56ff74240c8bf1e816f5ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800

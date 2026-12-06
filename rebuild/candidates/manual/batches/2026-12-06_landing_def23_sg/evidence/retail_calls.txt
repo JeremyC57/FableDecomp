@@ -1,0 +1,6 @@
+# retail references to 0x00485468 (vector<CComponent*>::erase)
+0047e31d: call 0x00485468
+0053b3dc: call 0x00485468
+0053b507: call 0x00485468
+00577a48: call 0x00485468
+0057849a: call 0x00485468
