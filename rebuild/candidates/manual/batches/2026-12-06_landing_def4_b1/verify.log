@@ -1,0 +1,23 @@
+addr       parity           behav  name
+0062b3f0   RELOCATION_MATCH PASS   EACloseHeroInformationScreen
+006296b0   RELOCATION_MATCH PASS   EAControlledCreatureDropObject
+006297b0   RELOCATION_MATCH PASS   EAControlledCreatureEndThrowObject
+0062a7f0   RELOCATION_MATCH PASS   EAControlledCreatureGiveItemToTarget
+008f5e00   RELOCATION_MATCH PASS   HLCDragon
+0099d5b0   RELOCATION_MATCH PASS   _HyperlinkParentProc
+
+WINS: 6
+  0062b3f0 RELOCATION_MATCH CWorld::?EACloseHeroInformationScreen@CWorld@@QAEXPBVCGameEvent@@@Z
+  006296b0 RELOCATION_MATCH CWorld::?EAControlledCreatureDropObject@CWorld@@QAEXPBVCGameEvent@@@Z
+  006297b0 RELOCATION_MATCH CWorld::?EAControlledCreatureEndThrowObject@CWorld@@QAEXPBVCGameEvent@@@Z
+  0062a7f0 RELOCATION_MATCH CWorld::?EAControlledCreatureGiveItemToTarget@CWorld@@QAEXPBVCGameEvent@@@Z
+  008f5e00 RELOCATION_MATCH NHitLocationCodelets::?HLCDragon@NHitLocationCodelets@@YIXAAVCThing@@ABVCHitParameters@@@Z
+  0099d5b0 RELOCATION_MATCH global::?_HyperlinkParentProc@@YGJPAUHWND__@@IIJ@Z
+
+LANDED 6 wins into src/compiled + tests + catalog + oracle
+  CWorld_EACloseHeroInformationScreen_0062b3f0
+  CWorld_EAControlledCreatureDropObject_006296b0
+  CWorld_EAControlledCreatureEndThrowObject_006297b0
+  CWorld_EAControlledCreatureGiveItemToTarget_0062a7f0
+  NHitLocationCodelets_HLCDragon_008f5e00
+  global_HyperlinkParentProc_0099d5b0

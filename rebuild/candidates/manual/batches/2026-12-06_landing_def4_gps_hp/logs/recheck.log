@@ -1,0 +1,26 @@
+addr       parity           behav  name
+005e41e0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CIEngine (engine/CIEngine.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+005e41e0   WARN SHARED_HEADER_AVAILABLE CTCQuestCompletionUI (engine/CTCQuestCompletionUI.h)
+005e41e0   RELOCATION_MATCH PASS   ~CTCQuestCompletionUI
+00625a20   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00625a20   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00625a20   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00625a20   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+00625a20   WARN SHARED_HEADER_AVAILABLE CTCQuickAccessMenu (engine/CTCQuickAccessMenu.h)
+00625a20   RELOCATION_MATCH PASS   ~CTCQuickAccessMenu
+
+WINS: 2
+  005e41e0 RELOCATION_MATCH CTCQuestCompletionUI::??1CTCQuestCompletionUI@@UAE@XZ
+  00625a20 RELOCATION_MATCH CTCQuickAccessMenu::??1CTCQuickAccessMenu@@UAE@XZ

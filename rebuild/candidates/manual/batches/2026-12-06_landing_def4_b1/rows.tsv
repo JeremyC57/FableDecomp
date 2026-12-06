@@ -1,0 +1,7 @@
+address	module	name	length
+0062b3f0	CWorld	EACloseHeroInformationScreen	214
+006296b0	CWorld	EAControlledCreatureDropObject	254
+006297b0	CWorld	EAControlledCreatureEndThrowObject	316
+0062a7f0	CWorld	EAControlledCreatureGiveItemToTarget	289
+008f5e00	NHitLocationCodelets	HLCDragon	164
+0099d5b0	global	_HyperlinkParentProc	176

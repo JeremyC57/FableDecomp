@@ -6499,7 +6499,6 @@ _s_oneOver360	01238e00	00878ce0
 ?InitFromCompressedBuffer@CGameEvent@@QAEJPBE@Z	009f1870	009f1ac0
 ?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	00487dd0	0068fee0
 ?Quit@CTCFireheartMinigame@@QAEXXZ	007e7a40	007e7c00
-?GetDisplayEngine@CThing@@QAEPAUCDisplayEngine_Retail@@XZ	004c7a70	0059dabb
 ?ResetInventoryAnim@CTCInventoryBase@NInventory@@QAEXJ@Z	005bcd2d	005bd4ea
 ?SetAsSelected@CCategory@NInventory@@QAEX_N@Z	005bc934	005bd4ea
 ??_7CMessageOnPickup@NTCMessages@@6B@	012554e0	005d8d50
@@ -18272,7 +18271,7 @@ __imp__SetCursor@4	014402f4	0099d660
 ??_7CScrollBar@NUISystem@@6BCObserver@1@@	0124b7bc	00559a10
 ??_7CScrollBar@NUISystem@@6BCUIInterface@1@@	0124b7e4	00559a10
 ?_M_erase@?$_Rb_tree@PAVCMenuEntry@NUISystem@@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@U?$_Select1st@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@4@U?$less@PAVCMenuEntry@NUISystem@@@4@V?$allocator@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@@2@@Z	0056d440	0056ac80
-?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	013b8a98	005e41e0
+?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	013b8a98	0053a0a1
 ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJK@std@@U?$_Select1st@U?$pair@$$CBJK@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJK@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJK@std@@@2@@Z	005e8c00	005e41e0
 ?clear@?$_List_base@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QAEXXZ	004b8c00	005e41e0
 ??_7?$CPersistContext_TransferableComponent@W4EOpinionAttitudeType@@@@6B@	0125babc	00685cc0
@@ -41107,3 +41106,6 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ??4CCategory@NInventory@@QAEAAV01@ABV01@@Z	006255b0	00621c80
 ??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z	00843470	0062a9c0
 ?WantsNiceGift@CTCWife@@QAE_NXZ	006ceef0	00986140
+?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ	0059dabb	0062b3f0
+??0CCreatureAction_ThrowGameObject@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z	0062d890	006296b0
+__imp__SetTextColor@8	0143fc7c	0099d5b0

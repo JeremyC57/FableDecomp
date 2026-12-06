@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0059dabb   RELOCATION_MATCH PASS   ShowWarningIfNeeded
+
+WINS: 1
+  0059dabb RELOCATION_MATCH CTCInventoryTrade::?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ

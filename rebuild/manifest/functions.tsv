@@ -58301,3 +58301,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0062a920	CWorld::EAControlledCreatureTalk	CWorld	unknown	undefined	0		0			discovered	function_partition							
 00986140	CAIStateGroup_OpinionReactionRoot::WifeGiftWantedIsRunnable	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
 00985e90	CAIStateGroup_OpinionReactionRoot::WifeClothingIsRunnable	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
+0062b3f0	CWorld::EACloseHeroInformationScreen	CWorld	unknown	undefined	0		0			discovered	function_partition							
+006296b0	CWorld::EAControlledCreatureDropObject	CWorld	unknown	undefined	0		0			discovered	function_partition							
+006297b0	CWorld::EAControlledCreatureEndThrowObject	CWorld	unknown	undefined	0		0			discovered	function_partition							
+0062a7f0	CWorld::EAControlledCreatureGiveItemToTarget	CWorld	unknown	undefined	0		0			discovered	function_partition							
+008f5e00	NHitLocationCodelets::HLCDragon	NHitLocationCodelets	unknown	undefined	0		0			discovered	function_partition							
+0099d5b0	global::_HyperlinkParentProc	global	unknown	undefined	0		0			discovered	function_partition							

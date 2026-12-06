@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetDisplayEngine@CThing@@QAEPAUCDisplayEngine_Retail@@XZ	004c7a70	0059dabb	HEAD's stand-in (only emitter: source census of rebuild/src/compiled for CDisplayEngine_Retail + GetDisplayEngine); the respelt row binds the landed Leaf ?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ (line witness 0x00728000)

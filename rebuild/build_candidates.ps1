@@ -409871,6 +409871,48 @@ $catalog = @(
         TestSource = '00/98/CAIStateGroupOpinionReactionRoot_WifeClothingIsRunnable_00985e90_test.cpp'
         PassPattern = '00985e90_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0062b3f0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EACloseHeroInformationScreen_0062b3f0.cpp'
+        TestSource = '00/62/CWorld_EACloseHeroInformationScreen_0062b3f0_test.cpp'
+        PassPattern = '0062b3f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006296b0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureDropObject_006296b0.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureDropObject_006296b0_test.cpp'
+        PassPattern = '006296b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006297b0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureEndThrowObject_006297b0.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureEndThrowObject_006297b0_test.cpp'
+        PassPattern = '006297b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062a7f0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureGiveItemToTarget_0062a7f0.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureGiveItemToTarget_0062a7f0_test.cpp'
+        PassPattern = '0062a7f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008f5e00'
+        Module = 'NHitLocationCodelets'
+        Source = '00/8f/NHitLocationCodelets_HLCDragon_008f5e00.cpp'
+        TestSource = '00/8f/NHitLocationCodelets_HLCDragon_008f5e00_test.cpp'
+        PassPattern = '008f5e00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0099d5b0'
+        Module = 'global'
+        Source = '00/99/global_HyperlinkParentProc_0099d5b0.cpp'
+        TestSource = '00/99/global_HyperlinkParentProc_0099d5b0_test.cpp'
+        PassPattern = '0099d5b0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

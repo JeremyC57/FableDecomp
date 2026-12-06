@@ -1,0 +1,3 @@
+# written 2026-12-06 by agent DEF3, re-measured by agent DEF4 on worktree dc8e58e686 (runwork/trk sandbox, naming_status git() stubbed; base agree_pdb 33,378, with gps_hp + gps_hp_lr applied, 0 moves of their own): this run adds exactly this 1 move
+address	from	to	why
+0059dabb	agree_unverified	agree_pdb	self respelt to the PDB ?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ (both PDB name sets)

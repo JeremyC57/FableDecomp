@@ -1,0 +1,7 @@
+address	name	evidence
+006296b0	CWorld::EAControlledCreatureDropObject	Leaf symbol of the landed source (?EAControlledCreatureDropObject@CWorld@@QAEXPBVCGameEvent@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+006297b0	CWorld::EAControlledCreatureEndThrowObject	Leaf symbol of the landed source (?EAControlledCreatureEndThrowObject@CWorld@@QAEXPBVCGameEvent@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+0062a7f0	CWorld::EAControlledCreatureGiveItemToTarget	Leaf symbol of the landed source (?EAControlledCreatureGiveItemToTarget@CWorld@@QAEXPBVCGameEvent@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+0062b3f0	CWorld::EACloseHeroInformationScreen	Leaf symbol of the landed source (?EACloseHeroInformationScreen@CWorld@@QAEXPBVCGameEvent@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+008f5e00	NHitLocationCodelets::HLCDragon	Leaf symbol of the landed source (?HLCDragon@NHitLocationCodelets@@YIXAAVCThing@@ABVCHitParameters@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+0099d5b0	global::_HyperlinkParentProc	Leaf symbol of the landed source (?_HyperlinkParentProc@@YGJPAUHWND__@@IIJ@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)

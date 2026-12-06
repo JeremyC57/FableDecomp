@@ -381,7 +381,8 @@ class CManager : public CObservable { public:               // vtable 0x01230134
     static CManager* __fastcall GetInstance();              // 0x0041E5F2
 };
 class CList { public:
-    static std::list<CList*> GPreviousSelected;             // 0x013B8A98
+protected: static std::list<CList*> GPreviousSelected;   // 0x013B8A98: protected (Ego_d 1V, RN-DEF2-1)
+public: static std::list<CList*>& __fastcall GetPreviousSelected() { return GPreviousSelected; }   // FableWin.pdb accessor
 };
 }
 
@@ -460,7 +461,7 @@ CTCQuestCompletionUI::~CTCQuestCompletionUI()
     Components.clear();
     NUISystem::CManager::GetInstance()->ClearObservers();
     NUISystem::CManager::GetInstance()->ClearActionParams();
-    NUISystem::CList::GPreviousSelected.clear();
+    NUISystem::CList::GetPreviousSelected().clear();
     NUISystem::CManager::GetInstance()->ClearBastardChild();
     CMainGameComponent::Get()->GetDisplayEngine().Get3DEngine().CutscenePreload(false, false);
     if (!CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().IsOpen())

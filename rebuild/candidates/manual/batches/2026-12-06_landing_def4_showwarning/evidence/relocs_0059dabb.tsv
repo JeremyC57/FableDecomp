@@ -1,0 +1,8 @@
+?test@?$bitset@$0BBC@@std@@QBE_NI@Z	00410de0	BOUND
+?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	0040f020	BOUND
+??_C@_0CC@PBKHBOHH@TEXT_GUI_SHOP_WEAPON_HELD_WARNIN@	01252ff4	NOT_IN_TABLE
+??0CCharString@@QAE@PBDJ@Z	0099ebf0	BOUND
+?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	004c7a70	BOUND
+?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A	013b8790	BOUND
+?SetText@CSubtitleRenderer@@QAEXABVCFontBank@@ABVCCharString@@KM_N2@Z	00492ed1	BOUND
+??1CCharString@@QAE@XZ	0099eae0	BOUND

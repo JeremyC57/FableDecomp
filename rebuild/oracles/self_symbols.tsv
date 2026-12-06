@@ -5642,7 +5642,7 @@ address	symbol	status	leaf_given
 0059c447	?GetTypeFromDefIndexPC@CTCInventoryTrade@@QAEJJ@Z	RELOCATION_MATCH	GetTypeFromDefIndexPC
 0059c8ae	?DeleteComponents@CTCInventoryTrade@@QAEXXZ	RELOCATION_MATCH	?DeleteComponents@CTCInventoryTrade@@QAEXXZ
 0059c8f2	?OnCreate@CTCInventoryTrade@@UAEXXZ	RELOCATION_MATCH	OnCreate
-0059dabb	?ShowWarningIfNeeded@CTCInventoryTrade@NInventory@@QAEXXZ	RELOCATION_MATCH	ShowWarningIfNeeded
+0059dabb	?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ	RELOCATION_MATCH	?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ
 0059db82	?RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	RELOCATION_MATCH	RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade
 0059de04	?UpdateBuyActionsList@CTCInventoryTrade@@AAEXXZ	RELOCATION_MATCH	?UpdateBuyActionsList@CTCInventoryTrade@@AAEXXZ
 0059e6bd	?RecurseRefreshEntriesAmountsAndAvailabilitiesPC@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	RELOCATION_MATCH	RecurseRefreshEntriesAmountsAndAvailabilitiesPC
@@ -29210,3 +29210,5 @@ address	symbol	status	leaf_given
 0121a6ac	_$E1	RELOCATION_MATCH	_$E1
 01228e44	_$E2	RELOCATION_MATCH	_$E2
 00985f40	?WifeClothingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z	RELOCATION_MATCH	?WifeClothingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z
+005e41e0	??1CTCQuestCompletionUI@@UAE@XZ	RELOCATION_MATCH	??1CTCQuestCompletionUI@@UAE@XZ
+00625a20	??1CTCQuickAccessMenu@@UAE@XZ	RELOCATION_MATCH	??1CTCQuickAccessMenu@@UAE@XZ

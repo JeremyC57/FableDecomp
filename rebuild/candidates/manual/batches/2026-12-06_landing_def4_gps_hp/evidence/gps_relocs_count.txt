@@ -1,0 +1,4 @@
+head 005e41e0 relocs:  3 GPreviousSelected@CList@NUISystem@@2V  defines-accessor-copy: 0
+new 005e41e0 relocs:  4 GPreviousSelected@CList@NUISystem@@1V  defines-accessor-copy: 1
+head 00625a20 relocs:  3 GPreviousSelected@CList@NUISystem@@2V  defines-accessor-copy: 0
+new 00625a20 relocs:  4 GPreviousSelected@CList@NUISystem@@1V  defines-accessor-copy: 1

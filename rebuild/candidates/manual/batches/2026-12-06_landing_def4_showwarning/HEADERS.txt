@@ -1,0 +1,1 @@
+engine/CTCInventoryTrade.h	FABLE_RETAIL_CTCINVENTORYTRADE_SHOWWARNINGIFNEEDED	add-only opt-in (headers/engine/CTCInventoryTrade.h = HEAD + this opt-in and its comment; declaration only)

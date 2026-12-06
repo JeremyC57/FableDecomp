@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	013b8a98	0053a0a1	this run moves the line's witness 0x005E41E0 to 1V; the 2V line stays (still emitted by 0x0053A0A1 / 0x0053B321 / 0x00549440, RN-DEF3-1 holds, and by 0x0041E6D3 / 0x00555CF0 until runs/gps_hp_lr lands): rewitnessed to 0x0053A0A1 (HEAD object census: 2V)

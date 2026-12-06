@@ -1,0 +1,10 @@
+# HasTC 0x004118C0 pick-any COMDAT, objdump -dr (raw bytes + relocations) sha1 (gen/comdathash.py), agent DEF4 2026-12-06, worktree dc8e58e686
+0059dabb.obj sec 3 lines 6 sha1 65f301705442
+0059f304.obj sec 3 lines 6 sha1 65f301705442
+00587847.obj sec 3 lines 6 sha1 65f301705442
+   0:	55                   	push   %ebp
+   1:	8b ec                	mov    %esp,%ebp
+   3:	83 c1 20             	add    $0x20,%ecx
+   6:	5d                   	pop    %ebp
+   7:	e9 00 00 00 00       	jmp    c <@feat.00+0xb>
+			8: DISP32	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
