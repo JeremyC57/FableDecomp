@@ -18,6 +18,13 @@ struct CAIStateGroup_WorkAtSchool : public CAIStateGroupBase {
 #endif
 protected:
     bool MoveAndFace(C3DVector go_to, float proximity, C3DVector look_at);
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_INITSTATEGROUP
+    // Nested opt-in (agent BEH11, 2026-12-06, row 0x009425E0; R522-7 port of agent BEH10's held respell): Ego_r.pdb + FableWin.pdb
+    // ?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z, the override of CAIStateGroupBase's slot 13
+    // (retail vftable slot 13 = 0x009425E0, `ret 8`; protected virtual). Needs FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS (the base declares the
+    // slot). Declaration only; no layout or slot change.
+    virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature);   // slot 13 0x009425E0
+#endif
 };
 #else
 #pragma pack(push, 1)

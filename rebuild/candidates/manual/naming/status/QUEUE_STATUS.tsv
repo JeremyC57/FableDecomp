@@ -1677,7 +1677,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1889	c610	004c7a30	?GetPlayer@CThing@@QAEAAVCPlayer@@XZ	closed	
 1890	c610	006a1440	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ	partial	?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ
 1891	c610	006644f0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	partial	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z
-1892	c610	0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	partial	??0CCreatureAction_SheatheItemToInventory@@QAE@PAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z
+1892	c610	0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	closed	
 1893	c610	0048c950	??1CCreatureAction_SheatheItemToInventory@@UAE@XZ	closed	
 1894	c610	004af7a0	?GetBoast@CQuestManager@@QAEPAVCBoast@1@JVCCharString@@@Z	closed	
 1895	c610	004b73a0	??0CBoast@CQuestManager@@QAE@ABV01@@Z	partial	??0CBoast@@QAE@ABU0@@Z || ??0CSecond_004b73a0@@QAE@ABU0@@Z
@@ -1909,7 +1909,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2188	c628	009350c0	?Fired@?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAEXXZ	partial	?Fired@CAIStateGroup_ScriptingBase@@QAEXXZ
 2189	c628	006644f0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	partial	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z
 2190	c628	006622a0	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	closed	
-2191	c628	0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	partial	??0CCreatureAction_SheatheItemToInventory@@QAE@PAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z
+2191	c628	0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	closed	
 2192	c628	0048c950	??1CCreatureAction_SheatheItemToInventory@@UAE@XZ	closed	
 2193	c628	004c7990	?PeekDefinitionManager@CThing@@QBEABVCGameDefinitionManager@@XZ	closed	
 2194	c628	00513160	??$GetDef@VCThingCreatureDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingCreatureDef@@@@@Z	closed	
@@ -2306,7 +2306,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2678	c660	0072d430	??1CCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAE@XZ	closed	
 2679	c660	0069f090	??0CCreatureAction_SheatheItemToInventory_ForDivineWrath@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z	closed	
 2680	c660	0069f0c0	??0CCreatureAction_SheatheItemToInventory_ForUnholyPower@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z	closed	
-2681	c660	0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	partial	??0CCreatureAction_SheatheItemToInventory@@QAE@PAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z
+2681	c660	0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	closed	
 2682	c660	0048c950	??1CCreatureAction_SheatheItemToInventory@@UAE@XZ	closed	
 2683	c660	00693ef0	??1CCreatureActionBase@@UAE@XZ	partial	??1CCreatureActionBase || ??1CCreatureAction_PlayAnimationBase@@QAE@XZ
 2684	c660	00430300	??1CParentDefClassBase@@UAE@XZ	closed	
@@ -5579,7 +5579,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7551	land1011bb	0057ab14	?GetMaxFollowersForRenownLevel@CTCHeroStats@@QBEJJ@Z	closed	
 7552	land1011bb	005dc1d0	?GetTransitionTime@CAnimationEntry@@QBEJXZ	closed	
 7553	land1011bb	005dc2e0	?AnimExists@CAnimationSet@@QBE_NABVCCharString@@ABVCAnimFilterBase@@@Z	partial	AnimExists
-7554	land1011bb	006290e0	??1CCreatureAction_UseObject@@UAE@XZ	partial	DestroyMembers
+7554	land1011bb	006290e0	??1CCreatureAction_UseObject@@UAE@XZ	closed	
 7555	land1011bb	0062e900	??1CCombatActionBase@@UAE@XZ	partial	??1CCombatActionBase
 7556	land1011bb	0064a3ed	?AddElement@CDrawQuestInfo@NPlayerGui@@AAEXV?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@Z	partial	?AddElement@CDrawQuestInfo@NPlayerGui@@QAEXV?$CCountedPointer@UCQuestInfoElement@NPlayerGui@@@2@@Z
 7557	land1011bb	006584c5	?SetTorchTaskAsAcceptedByThing@CTCVillage@@QAE_NAAVCVillageTaskTorch@@ABVCThing@@@Z	closed	
@@ -10523,7 +10523,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13360	land1123nf297	00842570	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z	partial	??0CCreatureAction_PlayAnimation@@QAE@PAVCThingAICreature@@PAVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z
 13361	land1123nf297	008b7f80	??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N@Z	closed	
 13362	land1123nf297	008abaa0	??1CCreatureAction_SitDown@@UAE@XZ	partial	??1CPhysicsMeshInfo_Derived_008abaa0@
-13363	land1123nf297	006290e0	??1CCreatureAction_UseObject@@UAE@XZ	partial	DestroyMembers
+13363	land1123nf297	006290e0	??1CCreatureAction_UseObject@@UAE@XZ	closed	
 13364	land1123nf297	009bf160	?SetRenderTarget@CDisplayManager@@QAE_NAAVCRenderTarget@@@Z	closed	
 13365	land1123nf297	00b2fac0	?GetOccludedFrames@CEnginePrimitiveOcclusionManager@@QAEJAAVCEnginePrimitiveOcclusionInfo@@@Z	closed	
 13366	land1123nf297	0069f1f0	??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAE@PAXAAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z	closed	
@@ -11095,16 +11095,25 @@ line	tag	address	correct_symbol	status	other_spellings
 13992	PRIORITY def9	00431c20	?GetSizeofClass@CUIIconsDef@NUISystem@@UAEKXZ	closed	
 13993	PRIORITY def9	00456948	??_GCHeroPostcardGeneratorDef@@UAEPAXI@Z	closed	
 13994	PRIORITY def9	00842460	??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z	closed	
-13995	PRIORITY def9	0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	partial	??0CCreatureAction_SheatheItemToInventory@@QAE@PAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z
-13996	PRIORITY def9	0062e9b0	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0xe59e1aad@@QAE@AAVCThingCreatureBase@@@Z	no_binding	
+13995	PRIORITY def9	0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	closed	
+13996	PRIORITY def9	0062e9b0	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0xe59e1aad@@QAE@AAVCThingCreatureBase@@@Z	open	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x
 13997	PRIORITY def9	0085c190	??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z	open	??0CCombatAction_ControlledStrafeJump
 13998	PRIORITY def9	005cc091	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ	partial	??1CAggregate_005cc091@ || ??1CBase_005cc091@@QAE@XZ || ??1CCreatureAction_UnsheatheItemFromInventory@@QAE@XZ
-13999	PRIORITY def9	006290e0	??1CCreatureAction_UseObject@@UAE@XZ	partial	DestroyMembers
+13999	PRIORITY def9	006290e0	??1CCreatureAction_UseObject@@UAE@XZ	closed	
 14000	PRIORITY def9	013b8b04	?g_pUndoYesNoDialog@@3PAVCYesNo@NUISystem@@A	partial	?g_pUndoYesNoDialog@@3PAVCComponent@NUISystem@@A
 14001	PRIORITY beh9	00a36f70	?CanAllocateClassInfo@CClassFactory@@QBE_N_N@Z	open	?CanAllocateThing@CThingManager@@QAE_N_N@Z || ?M@C00a36f70@@QAE_NH@Z
 14002	PRIORITY def10	004303f0	??_ECParentDefClassBase@@UAEPAXI@Z	no_binding	
-14003	PRIORITY def10	007ea290	?IsZTargetable@CTCTargeted@@QBE_NXZ	partial	?CTCTargeted_IsZTargetable@@YI_NPAVCTCTargeted@@@Z
+14003	PRIORITY def10	007ea290	?IsZTargetable@CTCTargeted@@QBE_NXZ	closed	
 14004	PRIORITY def10	0069ef80	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z	closed	
 14005	PRIORITY beh10	008feb97	??_GCAIStateGroup_GoToBed@@UAEPAXI@Z	open	?CAIStateGroup_GoToBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z
 14006	PRIORITY beh10	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z || ??0CThing@N_004c9030@@QAE@J@Z
 14007	PRIORITY beh10	00917af0	?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	open	?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z
+14008	PRIORITY def11	00856190	?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	no_binding	
+14009	PRIORITY def11	008562d0	?IsBlockCounter@CCombatActionBase@@MBE_NXZ	no_binding	
+14010	PRIORITY def11	008562e0	?IsVitalStrike@CCombatActionBase@@MBE_NXZ	no_binding	
+14011	PRIORITY def11	008562f0	?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	open	?virtual_tgt@GS@@QAEDXZ
+14012	PRIORITY def11	00856300	?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ	no_binding	
+14013	PRIORITY def11	00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@XZ	open	GetWeaponTrailUsedInStrikeAction
+14014	PRIORITY def11	006a08f0	??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z	no_binding	
+14016	PRIORITY def11	006924b0	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z	partial	?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z
+14017	PRIORITY def11	00668610	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z	closed	

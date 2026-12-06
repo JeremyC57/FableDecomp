@@ -1,0 +1,27 @@
+addr       parity           behav  name
+008fdb67   MATCH            PASS   AllowPriorityOverlap
+00902134   MATCH            PASS   GetPOwnerObject
+00917110   RELOCATION_MATCH PASS   IsRunnable
+009174d0   MATCH            PASS   InitStateGroup
+00917ad0   RELOCATION_MATCH PASS   GetBuilding
+00919000   RELOCATION_MATCH PASS   GetOwner
+00919020   RELOCATION_MATCH PASS   GetOwner
+009425e0   MATCH            PASS   InitStateGroup
+00946650   RELOCATION_MATCH PASS   GetBuilding
+00946670   RELOCATION_MATCH PASS   GetBuilding
+0096c870   MATCH            PASS   InitStateGroup
+0096cb20   RELOCATION_MATCH PASS   GetBuilding
+
+WINS: 12
+  008fdb67 MATCH CAIStateGroup_CleanHouse::?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ
+  00902134 MATCH CAIStateGroup_MinionSitOnSeat::?GetPOwnerObject@CAIStateGroup_MinionSitOnSeat@@MAE_NPAPAVCThing@@@Z
+  00917110 RELOCATION_MATCH CAIStateGroup_ThrowLogsOnFire::?IsRunnable@CAIStateGroup_ThrowLogsOnFire@@UAE_NXZ
+  009174d0 MATCH CAIStateGroup_Clean::?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+  00917ad0 RELOCATION_MATCH CAIStateGroup_CleanHouse::?GetBuilding@CAIStateGroup_CleanHouse@@MAEPAVCThingBuilding@@XZ
+  00919000 RELOCATION_MATCH CAIStateGroup_GazeAtHome::?GetOwner@CAIStateGroup_GazeAtHome@@MAEPAVCThingBuilding@@XZ
+  00919020 RELOCATION_MATCH CAIStateGroup_GazeAtWork::?GetOwner@CAIStateGroup_GazeAtWork@@MAEPAVCThingBuilding@@XZ
+  009425e0 MATCH CAIStateGroup_WorkAtSchool::?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+  00946650 RELOCATION_MATCH CAIStateGroup_LightHomeCandle::?GetBuilding@CAIStateGroup_LightHomeCandle@@MAEPAVCThingBuilding@@XZ
+  00946670 RELOCATION_MATCH CAIStateGroup_LightWorkCandle::?GetBuilding@CAIStateGroup_LightWorkCandle@@MAEPAVCThingBuilding@@XZ
+  0096c870 MATCH CAIStateGroup_EatAtTable::?InitStateGroup@CAIStateGroup_EatAtTable@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+  0096cb20 RELOCATION_MATCH CAIStateGroup_EatAtHome::?GetBuilding@CAIStateGroup_EatAtHome@@MBEPAVCThingBuilding@@XZ

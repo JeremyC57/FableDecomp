@@ -53,6 +53,14 @@ protected:
     bool IsClassTypeRegistered(unsigned long type) const { return ClassTypeInfo[type].Used; }
     std::list<CClass*>& GetTypeList(unsigned long type) { return ClassTypeInfo[type].TypeList; }
 #endif
+#ifdef FABLE_RETAIL_CCLASSFACTORY_CANALLOCATECLASSINFO
+public:
+    // Opt-in (agent BEH11, 2026-12-06, run rsT row 0x00A36F70 + binders 0x004C7380 / 0x004CA1D0; R522-7: the rows used a local CClassFactory):
+    // Ego_r.pdb + FableWin.pdb ?CanAllocateClassInfo@CClassFactory@@QBE_N_N@Z (public const, not marked inline in FableWin; retail 0x00A36F70
+    // `mov al,1 ; ret 4`, called by Ego_r's ??2CThing@@KIPAXI_N@Z). Declaration only; no layout change.
+    bool CanAllocateClassInfo(bool flag) const;                         // 0x00A36F70
+protected:
+#endif
     std::vector<CClassTypeInfo> ClassTypeInfo;                          // +4 (header wave 2026-11-03: typed for row 0x00522A20, ClassTypeInfo.size())
     unsigned long MaxClassTypeID;
     unsigned long NoAllocatedClasses;

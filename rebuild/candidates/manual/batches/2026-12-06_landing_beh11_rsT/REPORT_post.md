@@ -1,0 +1,3 @@
+- pk_all --leaf on all 3 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+- rename-only: 2 map lines over 2 binders; HEAD and new objects equal under undefined-symbol renames, each new name the target's self
+- re-witness (slot reader, 3 rows): rows with a missing pair 0 of 3; control 3 of 3 table lines reproduced (0 through a slot), 0 not

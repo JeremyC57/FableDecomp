@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00a36f70	ACCEPT	?M@C00a36f70@@QAE_NH@Z	?CanAllocateClassInfo@CClassFactory@@QBE_N_N@Z	agent BEH10 rsT (landing beh9_b3 ruling 2): 0x00A36F70 -> the PDB name; binders 0x004C7380 / 0x004CA1D0 call it by that name (self unchanged); objsec ALL_EQ under the renames; MATCH + test PASS (strict leaf, non-strict headers)
+004c7380	ACCEPT	??2CThing@@KIPAXI_N@Z	??2CThing@@KIPAXI_N@Z	agent BEH10 rsT (landing beh9_b3 ruling 2): 0x00A36F70 -> the PDB name; binders 0x004C7380 / 0x004CA1D0 call it by that name (self unchanged); objsec ALL_EQ under the renames; RELOCATION_MATCH + test PASS (strict leaf, non-strict headers)
+004ca1d0	ACCEPT	?Create@CThing@@SIPAV1@JJJ_N@Z	?Create@CThing@@SIPAV1@JJJ_N@Z	agent BEH10 rsT (landing beh9_b3 ruling 2): 0x00A36F70 -> the PDB name; binders 0x004C7380 / 0x004CA1D0 call it by that name (self unchanged); objsec ALL_EQ under the renames; RELOCATION_MATCH + test PASS (strict leaf, non-strict headers)

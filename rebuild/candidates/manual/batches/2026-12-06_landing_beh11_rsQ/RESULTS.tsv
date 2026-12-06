@@ -1,0 +1,13 @@
+address	verdict	old	new	reason
+00902134	ACCEPT	?CAIStateGroup_MinionSitOnSeat_GetPOwnerObject@@YI_NPAVCAIStateGroup_MinionSitOnSeat@@PAXPAPAVCThing@@@Z	?GetPOwnerObject@CAIStateGroup_MinionSitOnSeat@@MAE_NPAPAVCThing@@@Z	agent BEH11 R522-7 port of agent BEH10's held respell (NAME_FIXES_QUEUE PRIORITY beh8)
+00917110	ACCEPT	?CAIStateGroup_ThrowLogsOnFire_IsRunnable@@YI_NPAUCAIStateGroup_IdleAtHome@@@Z	?IsRunnable@CAIStateGroup_ThrowLogsOnFire@@UAE_NXZ	agent BEH11 R522-7 port of agent BEH10's held respell (NAME_FIXES_QUEUE PRIORITY beh8)
+009174d0	ACCEPT	?InitStateGroup@CAIStateGroup_Clean@@QAEXHH@Z	?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	agent BEH11 R522-7 port of agent BEH10's held respell (NAME_FIXES_QUEUE PRIORITY beh8)
+008fdb67	ACCEPT	?CAIStateGroup_CleanHouse_AllowPriorityOverlap@@YI_NXZ	?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ	agent BEH11 R522-7 port of agent BEH10's held respell (NAME_FIXES_QUEUE PRIORITY beh8)
+00917ad0	ACCEPT	?M@S@@QAEPAXXZ	?GetBuilding@CAIStateGroup_CleanHouse@@MAEPAVCThingBuilding@@XZ	agent BEH11 R522-7 port of agent BEH10's held respell (NAME_FIXES_QUEUE PRIORITY beh8)
+00919000	ACCEPT	?M@S@@QAEPAXXZ	?GetOwner@CAIStateGroup_GazeAtHome@@MAEPAVCThingBuilding@@XZ	agent BEH11 R522-7 port of agent BEH10's held respell (NAME_FIXES_QUEUE PRIORITY beh8)
+00919020	ACCEPT	?M@S@@QAEPAXXZ	?GetOwner@CAIStateGroup_GazeAtWork@@MAEPAVCThingBuilding@@XZ	agent BEH11 R522-7 port of agent BEH10's held respell (NAME_FIXES_QUEUE PRIORITY beh8)
+00946650	ACCEPT	?M@S@@QAEPAXXZ	?GetBuilding@CAIStateGroup_LightHomeCandle@@MAEPAVCThingBuilding@@XZ	agent BEH11 R522-7 port of agent BEH10's held respell (NAME_FIXES_QUEUE PRIORITY beh8)
+00946670	ACCEPT	?M@S@@QAEPAXXZ	?GetBuilding@CAIStateGroup_LightWorkCandle@@MAEPAVCThingBuilding@@XZ	agent BEH11 R522-7 port of agent BEH10's held respell (NAME_FIXES_QUEUE PRIORITY beh8)
+0096c870	ACCEPT	?InitStateGroup@CAIStateGroup_EatAtTable@@QAEXHH@Z	?InitStateGroup@CAIStateGroup_EatAtTable@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	agent BEH11 R522-7 port of agent BEH10's held respell (NAME_FIXES_QUEUE PRIORITY beh8)
+0096cb20	ACCEPT	?M@S@@QAEPAXXZ	?GetBuilding@CAIStateGroup_EatAtHome@@MBEPAVCThingBuilding@@XZ	agent BEH11 R522-7 port of agent BEH10's held respell (NAME_FIXES_QUEUE PRIORITY beh8)
+009425e0	ACCEPT	?CAIStateGroup_WorkAtSchool_InitStateGroup@@YGXHH@Z	?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	agent BEH11 R522-7 port of agent BEH10's held respell (NAME_FIXES_QUEUE PRIORITY beh8)

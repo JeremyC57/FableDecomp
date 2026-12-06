@@ -1,0 +1,10 @@
+addr       parity           behav  name
+004c7380   RELOCATION_MATCH PASS   operator new
+004ca1d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004ca1d0   RELOCATION_MATCH PASS   Create
+00a36f70   MATCH            PASS   CanAllocateClassInfo
+
+WINS: 3
+  004c7380 RELOCATION_MATCH CThing::??2CThing@@KIPAXI_N@Z
+  004ca1d0 RELOCATION_MATCH CThing::?Create@CThing@@SIPAV1@JJJ_N@Z
+  00a36f70 MATCH CClassFactory::?CanAllocateClassInfo@CClassFactory@@QBE_N_N@Z

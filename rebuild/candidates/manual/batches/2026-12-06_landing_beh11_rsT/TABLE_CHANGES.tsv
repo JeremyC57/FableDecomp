@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?CanAllocateThing@CThingManager@@QAE_N_N@Z -> ?CanAllocateClassInfo@CClassFactory@@QBE_N_N@Z	00a36f70	004c7380	agent BEH10 rsT (landing beh9_b3 ruling 2): the made-up binder spelling becomes the PDB name (Ego_r + FableWin); binders 0x004C7380 / 0x004CA1D0 respelt in this run (RENAME_MAP.tsv)

@@ -8,6 +8,26 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_CAISTATEGROUP_THROWLOGSONFIRE_VIRTUAL_MODEL
+// Opt-in (agent BEH11, 2026-12-06, row 0x00917110 IsRunnable; R522-7 port of agent BEH10's held respell): the polymorphic retail class,
+// declarations only, add-only (the flat model below is unchanged for every existing includer). RTTI .?AVCAIStateGroup_ThrowLogsOnFire@@ :
+// CAIStateGroup_MoveGoodsBase (ghidra_out/rtti_bases.tsv); vftable 0x012899C4: slot 11 0x00917110 IsRunnable, slot 12 0x00917130 Update (the
+// other slots inherited). sizeof 0x1C = the base's (no members of its own, Ego_r.pdb). Spellings Ego_r.pdb + FableWin.pdb:
+// ?IsRunnable@CAIStateGroup_ThrowLogsOnFire@@UAE_NXZ, ?Update@CAIStateGroup_ThrowLogsOnFire@@UAEXXZ (public virtual),
+// ?GetPNearestFreeLogPile@ / ?GetPNearestBonfire@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ (private const; 0x00917050 / 0x009170B0).
+// Needs (defined by the including row): FABLE_RETAIL_CAISTATEGROUP_MOVEGOODSBASE and what engine/CAIStateGroup_MoveGoodsBase.h needs.
+#include "engine/CAIStateGroup_MoveGoodsBase.h"
+class CThingObject;
+class CAIStateGroup_ThrowLogsOnFire : public CAIStateGroup_MoveGoodsBase {
+public:
+    virtual bool IsRunnable();                                            // slot 11 0x00917110
+    virtual void Update();                                                // slot 12 0x00917130
+private:
+    CThingObject* GetPNearestFreeLogPile() const;                         // 0x00917050
+    CThingObject* GetPNearestBonfire() const;                             // 0x009170B0
+};
+FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_ThrowLogsOnFire) == 0x1c);
+#else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -24,4 +44,5 @@ static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FAS
 FABLE_STATIC_ASSERT_AT(18, sizeof(CAIStateGroup_ThrowLogsOnFire) == 0x1c);
 FABLE_STATIC_ASSERT_AT(19, offsetof(CAIStateGroup_ThrowLogsOnFire, __vftable) == 0x0);
 
+#endif // FABLE_RETAIL_CAISTATEGROUP_THROWLOGSONFIRE_VIRTUAL_MODEL
 #endif // FABLE_ENGINE_CAISTATEGROUP_THROWLOGSONFIRE_H

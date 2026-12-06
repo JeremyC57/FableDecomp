@@ -68396,7 +68396,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a36f70'
-        Module = '_global'
+        Module = 'CClassFactory'
         Source = '00/a3/operator_operator_00a36f70.cpp'
         TestSource = '00/a3/operator_operator_00a36f70_test.cpp'
         PassPattern = 'OK_00a36f70'

@@ -1,0 +1,20 @@
+address	name	evidence
+0094c7b0	CAIStateGroup_GameMaster::OnActivate	Landed self ?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ (Ego_r + FableWin name sets), landing_beh11_rsP
+0096f490	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::InitLeaf	Landed self ?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ (Ego_r + FableWin name sets), landing_beh11_rsP
+00938ed0	CAIStateGroup_MinionSitAtHome::IsStateGroupStillValid	Landed self ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ (Ego_r + FableWin name sets), landing_beh11_rsP
+00902e3b	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::Alloc	Landed self ?Alloc@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@SIPAVCAIStateGroupBase@@XZ (Ego_r + FableWin name sets), landing_beh11_rsP
+009021f9	CAIStateGroup_MinionSitAtHome::Alloc	Landed self ?Alloc@CAIStateGroup_MinionSitAtHome@@SIPAVCAIStateGroupBase@@XZ (Ego_r + FableWin name sets), landing_beh11_rsP
+00902134	CAIStateGroup_MinionSitOnSeat::GetPOwnerObject	Landed self ?GetPOwnerObject@CAIStateGroup_MinionSitOnSeat@@MAE_NPAPAVCThing@@@Z (Ego_r + FableWin name sets), landing_beh11_rsQ
+00917110	CAIStateGroup_ThrowLogsOnFire::IsRunnable	Landed self ?IsRunnable@CAIStateGroup_ThrowLogsOnFire@@UAE_NXZ (Ego_r + FableWin name sets), landing_beh11_rsQ
+009174d0	CAIStateGroup_Clean::InitStateGroup	Landed self ?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z (Ego_r + FableWin name sets), landing_beh11_rsQ
+008fdb67	CAIStateGroup_CleanHouse::AllowPriorityOverlap	Landed self ?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ (Ego_r + FableWin name sets), landing_beh11_rsQ
+00917ad0	CAIStateGroup_CleanHouse::GetBuilding	Landed self ?GetBuilding@CAIStateGroup_CleanHouse@@MAEPAVCThingBuilding@@XZ (Ego_r + FableWin name sets), landing_beh11_rsQ
+00919000	CAIStateGroup_GazeAtHome::GetOwner	Landed self ?GetOwner@CAIStateGroup_GazeAtHome@@MAEPAVCThingBuilding@@XZ (Ego_r + FableWin name sets), landing_beh11_rsQ
+00919020	CAIStateGroup_GazeAtWork::GetOwner	Landed self ?GetOwner@CAIStateGroup_GazeAtWork@@MAEPAVCThingBuilding@@XZ (Ego_r + FableWin name sets), landing_beh11_rsQ
+00946650	CAIStateGroup_LightHomeCandle::GetBuilding	Landed self ?GetBuilding@CAIStateGroup_LightHomeCandle@@MAEPAVCThingBuilding@@XZ (Ego_r + FableWin name sets), landing_beh11_rsQ
+00946670	CAIStateGroup_LightWorkCandle::GetBuilding	Landed self ?GetBuilding@CAIStateGroup_LightWorkCandle@@MAEPAVCThingBuilding@@XZ (Ego_r + FableWin name sets), landing_beh11_rsQ
+0096c870	CAIStateGroup_EatAtTable::InitStateGroup	Landed self ?InitStateGroup@CAIStateGroup_EatAtTable@@MAEXABVCWorld@@AAVCThingAICreature@@@Z (Ego_r + FableWin name sets), landing_beh11_rsQ
+0096cb20	CAIStateGroup_EatAtHome::GetBuilding	Landed self ?GetBuilding@CAIStateGroup_EatAtHome@@MBEPAVCThingBuilding@@XZ (Ego_r + FableWin name sets), landing_beh11_rsQ
+009425e0	CAIStateGroup_WorkAtSchool::InitStateGroup	Landed self ?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z (Ego_r + FableWin name sets), landing_beh11_rsQ
+00a36f70	CClassFactory::CanAllocateClassInfo	Landed self ?CanAllocateClassInfo@CClassFactory@@QBE_N_N@Z (Ego_r + FableWin name sets), landing_beh11_rsT
+004ca1d0	CThing::Create	Landed self ?Create@CThing@@SIPAV1@JJJ_N@Z (Ego_r + FableWin name sets), landing_beh11_rsT

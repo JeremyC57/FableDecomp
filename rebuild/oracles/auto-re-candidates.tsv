@@ -9719,7 +9719,7 @@ address	name	length	bytes
 00a0bea0	CCamera::GetVerticalFOV	4	d94130c3
 00a0d400	CAInputProcess::IsInputEventToBeSentToThisInputProcess	5	b001c20400
 00a23ce0	_global::GetMember_float0x14_00a23ce0	4	d94114c3
-00a36f70	_global::ReturnTrue_ret4_00a36f70	5	b001c20400
+00a36f70	CClassFactory::CanAllocateClassInfo	5	b001c20400
 00a446f4	Catch@00a446f4	6	b8fa46a400c3
 00a76290	CNavBlockedQuadTreeNode::GetMemoryUsage	5	33c0c21000
 00ab6ad0	CJoystickDX::GetXAxis	7	d981180d0000c3

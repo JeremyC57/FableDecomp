@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+0094c7b0	ACCEPT	?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ	?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ	agent BEH11 port onto new engine/CAIStateGroup_GameMaster.h (T3 beh9rs1-R522-7)
+0096f490	ACCEPT	?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	agent BEH11 port onto new engine/CAIStateGroup_MinionBehaviourPodiumEmoteNeutral.h (T3 beh9rs1-R522-7)
+00938ed0	ACCEPT	?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ	?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ	agent BEH11 port onto new engine/CAIStateGroup_MinionSitAtHome.h (T3 beh9rs1-R522-7; drops the made-up v00)
+00902e3b	ACCEPT	?Alloc@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@SIPAVCAIStateGroupBase@@XZ	?Alloc@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@SIPAVCAIStateGroupBase@@XZ	agent BEH11 repoint: class model moved into engine/CAIStateGroup_MinionBehaviourPodiumEmoteNeutral.h (objsec ALL_EQ)
+009021f9	ACCEPT	?Alloc@CAIStateGroup_MinionSitAtHome@@SIPAVCAIStateGroupBase@@XZ	?Alloc@CAIStateGroup_MinionSitAtHome@@SIPAVCAIStateGroupBase@@XZ	agent BEH11 repoint: class model moved into engine/CAIStateGroup_MinionSitAtHome.h (objsec ALL_EQ)

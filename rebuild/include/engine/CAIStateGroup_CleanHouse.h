@@ -8,6 +8,25 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_CAISTATEGROUP_CLEANHOUSE_VIRTUAL_MODEL
+// Opt-in (agent BEH11, 2026-12-06, rows 0x008FDB67 AllowPriorityOverlap / 0x00917AD0 GetBuilding; R522-7 ports of agent BEH10's held respells):
+// the polymorphic retail class, declarations only, add-only (the flat model below is unchanged for every existing includer). RTTI
+// .?AVCAIStateGroup_CleanHouse@@ : CAIStateGroup_Clean (engine/CAIStateGroup_Clean.h); vftable slots 4 AllowPriorityOverlap 0x008FDB67,
+// 10 OnReplace 0x00917D60, 11 IsRunnable 0x00917B50, 13 InitStateGroup 0x00917AF0, 14 GetBuilding 0x00917AD0. Spellings Ego_r.pdb + FableWin.pdb
+// (AllowPriorityOverlap / OnReplace public `UAE`; IsRunnable / InitStateGroup / GetBuilding protected `MAE`). No members of its own (sizeof 0x28).
+// Needs (defined by the including row): FABLE_RETAIL_CAISTATEGROUPBASE, FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS.
+#include "engine/CAIStateGroup_Clean.h"
+class CAIStateGroup_CleanHouse : public CAIStateGroup_Clean {
+public:
+    virtual bool AllowPriorityOverlap();                                  // slot 4  0x008FDB67 ?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ
+    virtual void OnReplace();                                             // slot 10 0x00917D60 ?OnReplace@CAIStateGroup_CleanHouse@@UAEXXZ
+protected:
+    virtual bool IsRunnable();                                            // slot 11 0x00917B50 ?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ
+    virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature);   // slot 13 0x00917AF0 ?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
+    virtual CThingBuilding* GetBuilding();                                // slot 14 0x00917AD0 ?GetBuilding@CAIStateGroup_CleanHouse@@MAEPAVCThingBuilding@@XZ
+};
+FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_CleanHouse) == 0x28);
+#else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -26,4 +45,5 @@ FABLE_STATIC_ASSERT_AT(19, sizeof(CAIStateGroup_CleanHouse) == 0x28);
 FABLE_STATIC_ASSERT_AT(20, offsetof(CAIStateGroup_CleanHouse, __vftable) == 0x0);
 FABLE_STATIC_ASSERT_AT(21, offsetof(CAIStateGroup_CleanHouse, f4) == 0x4);
 
+#endif // FABLE_RETAIL_CAISTATEGROUP_CLEANHOUSE_VIRTUAL_MODEL
 #endif // FABLE_ENGINE_CAISTATEGROUP_CLEANHOUSE_H

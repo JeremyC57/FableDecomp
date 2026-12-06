@@ -1,0 +1,3 @@
+address	wrong_landed	right	sources
+00917a10	?IsRunnable@CAIStateGroup_Clean@@UAE_NXZ	?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ	Ego_r.pdb + FableWin.pdb (protected); retail vftable slot 11 of CAIStateGroup_Clean / CleanHouse
+00917af0	?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z	?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	Ego_r + FableWin name sets; retail vftable 0x01289A9C slot 13 = 0x00917AF0 (the Clean family InitStateGroup slot, cf. 0x009174D0)

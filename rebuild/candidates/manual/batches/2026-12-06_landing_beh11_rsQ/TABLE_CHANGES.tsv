@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?subA@@YIHPAUCAIStateGroup_IdleAtHome@@@Z	00917050	00917110	agent BEH11 rsQ (from BEH10 rsB): 0x00917110 now calls the landed self spelling ?GetPNearestFreeLogPile@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ (Ego_r + FableWin); no landed source names subA
+delete	?subB@@YIHPAUCAIStateGroup_IdleAtHome@@@Z	009170b0	00917110	agent BEH11 rsQ (from BEH10 rsB): 0x00917110 now calls the landed self spelling ?GetPNearestBonfire@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ (Ego_r + FableWin); no landed source names subB

@@ -1,0 +1,14 @@
+hdrcheck2 over $A/HEADERS (hdrcheck_latest.txt):
+NEW     engine/CAIStateGroup_GameMaster.h                          (rsP)
+NEW     engine/CAIStateGroup_MinionBehaviourPodiumEmoteNeutral.h   (rsP)
+NEW     engine/CAIStateGroup_MinionSitAtHome.h                     (rsP)
+NEW     engine/CAIStateGroup_Clean.h                               (rsQ)
+NEW     engine/CAIStateGroup_EatAtTable.h                          (rsQ)
+CHANGED engine/CAIStateGroup_ThrowLogsOnFire.h  default=same; only new _THROWLOGSONFIRE_VIRTUAL_MODEL DIFF   (rsQ)
+CHANGED engine/CAIStateGroup_CleanHouse.h       default=same; only new _CLEANHOUSE_VIRTUAL_MODEL DIFF        (rsQ)
+CHANGED engine/CAIStateGroup_EatAtHome.h        default=same; only new _EATATHOME_VIRTUAL_MODEL DIFF         (rsQ)
+CHANGED engine/CAIStateGroup_GazeAtWork.h       default=same; every macro =same (new nested _GETOWNER)       (rsQ)
+CHANGED engine/CAIStateGroup_WorkAtSchool.h     default=same; every macro =same (new nested _INITSTATEGROUP) (rsQ)
+CHANGED engine/CClassFactory.h                  default=same; every macro =same (new _CANALLOCATECLASSINFO)  (rsT)
+ppsub (landed direct includers, with / without the overlay): rsQ set 14 files, 3 differ by one blank line only (diff -B equal); CClassFactory.h 9 files, 0 differ.
+No line removed from any existing header (add-only). None of DEF8's six headers touched.

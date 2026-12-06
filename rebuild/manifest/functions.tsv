@@ -36675,7 +36675,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a36df0	GetEventTime	C3DMeshObject	__thiscall	float	4	C3DMeshObject *,CCharString *,C3DAnimationBlendState *,C3DAnimationManager *	1	yes	accepted									
 00a36e70	C3DMeshObject	C3DMeshObject	__thiscall	undefined	5	C3DMeshObject *,C3DMeshInfo *,C3DVector *,CRightHandedSet *,float	0	yes	accepted									
 00a36ec0	~CCountedPointer	CCountedPointer<const C3DMesh2>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00a36ec0.cpp
-00a36f70	ReturnTrue_ret4_00a36f70	_global	__thiscall	bool	2	CThingFilter_IsUnconscious *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\operator_operator_00a36f70.cpp
+00a36f70	CanAllocateClassInfo	CClassFactory	__thiscall	bool	2	CThingFilter_IsUnconscious *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\operator_operator_00a36f70.cpp
 00a36f80	PostConstructionInit	CClass	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\a3\CThingFilterIsValid_opcall_00a36f80.cpp
 00a36f90	AddNewClassType	CClassFactory	__thiscall	void	2	CClassFactory *,CClassTypeInit *	1	yes	accepted									
 00a36fc0	GetNoAllocatedOfType	CClassFactory	unknown	undefined	0		0			discovered	gapscan							

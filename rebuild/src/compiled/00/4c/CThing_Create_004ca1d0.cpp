@@ -1,4 +1,8 @@
 // CThing::Create(long defIndex, long player, long map, bool levelPersistent) -- allocate and construct a bare CThing (class type 15) and initialise it from the parameters; null when the allocation is refused or the initialisation fails
+// Respell (agent BEH10, landing beh9_b3 ruling 2): the callee at 0x00A36F70 is CClassFactory::CanAllocateClassInfo(bool) const (CThingManager's
+//   base), was the made-up ?CanAllocateThing@CThingManager@@QAE_N_N@Z (TABLE_CHANGES.tsv replaces that binding). Bytes unchanged.
+//   R522-7 (agent BEH11): CClassFactory / CThingManager come from engine/CClassFactory.h (new add-only opt-in
+//   FABLE_RETAIL_CCLASSFACTORY_CANALLOCATECLASSINFO) and engine/CThingManager.h's retail branch, not from local classes.
 // Leaf: ?Create@CThing@@SIPAV1@JJJ_N@Z
 // Naming wave 18: the global stand-in g_pThingManager (0x013B8A1C) is the private static CThing::PCurrentThingManager, read through the inline
 //   static accessor GetPCurrentThingManager() as retail code outside CThing does (name-only: the bytes are unchanged).
@@ -12,10 +16,10 @@
 // `if (thing && thing->ConstructFromParams(...)) return thing; return 0;` -- the failure path does not delete the thing.
 void* __cdecl operator new[](unsigned int size);  // 0x00BFEB22, the MSVCR71 operator new[] import (retail calls new[], not the scalar thunk 0x00BFEA1A)
 
-class CThingManager {
-public:
-    bool CanAllocateThing(bool flag);           // 0x00A36F70 (folded `return true` body; named by effect)
-};
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CCLASSFACTORY_CANALLOCATECLASSINFO
+#define FABLE_RETAIL_CTHINGMANAGER
+#include "engine/CThingManager.h"                   // CThingManager : CClassFactory (RTTI, offset 0); CanAllocateClassInfo from the CClassFactory.h opt-in
 
 class CThing {
 private:
@@ -30,7 +34,7 @@ protected:
     bool ConstructFromParams(long defIndex, long player, long map, bool levelPersistent);   // 0x004CA010
     static void* __fastcall operator new(unsigned int size, bool flag)                      // 0x004C7380
     {
-        if (CThing::GetPCurrentThingManager()->CanAllocateThing(flag))
+        if (CThing::GetPCurrentThingManager()->CanAllocateClassInfo(flag))
             return ::operator new[](size);
         return 0;
     }

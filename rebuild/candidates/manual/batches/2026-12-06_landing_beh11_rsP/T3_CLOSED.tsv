@@ -1,0 +1,3 @@
+beh9rs1-R522-7	0x0094C7B0	port	coordinator 2026-12-06: landed in rs1 with a vptr added to the row-local pad model of CAIStateGroup_GameMaster (R522-7 breach, landing_beh9_rs1 README "Correction"); port onto engine/CAIStateGroup_GameMaster.h (add-only virtual model) and drop the row-local class
+beh9rs1-R522-7	0x0096F490	port	coordinator 2026-12-06: as 0x0094C7B0, CAIStateGroup_MinionBehaviourPodiumEmoteNeutral (its b3 Alloc 0x00902E3B header branch may already declare the slots)
+beh9rs1-R522-7	0x00938ED0	port	coordinator 2026-12-06: as 0x0094C7B0, CAIStateGroup_MinionSitAtHome; also removes the made-up `virtual void v00()` of its empty local base; one attempt, else back out with 0x009021F9

@@ -8,6 +8,20 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_CAISTATEGROUP_EATATHOME_VIRTUAL_MODEL
+// Opt-in (agent BEH11, 2026-12-06, row 0x0096CB20 GetBuilding; R522-7 port of agent BEH10's held respell): the polymorphic retail class,
+// declarations only, add-only (the flat model below is unchanged for every existing includer). RTTI .?AVCAIStateGroup_EatAtHome@@ :
+// CAIStateGroup_EatAtTable (engine/CAIStateGroup_EatAtTable.h); vftable slots 14 GetBuilding 0x0096CB20, 15 IsTime 0x0096D200. Spellings
+// Ego_r.pdb + FableWin.pdb ?GetBuilding@CAIStateGroup_EatAtHome@@MBEPAVCThingBuilding@@XZ / ?IsTime@CAIStateGroup_EatAtHome@@MBE_NXZ (protected
+// virtual const). No members of its own (sizeof 0x4C). Needs what engine/CAIStateGroup_EatAtTable.h needs.
+#include "engine/CAIStateGroup_EatAtTable.h"
+class CAIStateGroup_EatAtHome : public CAIStateGroup_EatAtTable {
+protected:
+    virtual CThingBuilding* GetBuilding() const;                          // slot 14 0x0096CB20
+    virtual bool IsTime() const;                                          // slot 15 0x0096D200
+};
+FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_EatAtHome) == 0x4c);
+#else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 class CCharString; class CAIStateGroupBase;
@@ -26,4 +40,5 @@ FABLE_STATIC_ASSERT_AT(19, sizeof(CAIStateGroup_EatAtHome) == 0x4c);
 FABLE_STATIC_ASSERT_AT(20, offsetof(CAIStateGroup_EatAtHome, __vftable) == 0x0);
 FABLE_STATIC_ASSERT_AT(21, offsetof(CAIStateGroup_EatAtHome, f4) == 0x4);
 
+#endif // FABLE_RETAIL_CAISTATEGROUP_EATATHOME_VIRTUAL_MODEL
 #endif // FABLE_ENGINE_CAISTATEGROUP_EATATHOME_H

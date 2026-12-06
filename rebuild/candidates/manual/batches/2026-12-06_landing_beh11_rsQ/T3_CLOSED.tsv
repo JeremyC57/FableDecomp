@@ -1,0 +1,4 @@
+nf324	0x008FDB67	port	008fdb67 skipped-port ?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ triage (header): model: engine/CAIStateGroup_CleanHouse.h does not declare AllowPriorityOverlap and has no polymorphic class model (port)
+nf324	0x00902134	port	00902134 skipped-port ?GetPOwnerObject@CAIStateGroup_MinionSitOnSeat@@MAE_NPAPAVCThing@@@Z triage (local): model: the local class already declares GetPOwnerObject
+nf324	0x00917110	port	00917110 skipped-port ?IsRunnable@CAIStateGroup_ThrowLogsOnFire@@UAE_NXZ triage (-): this: the body uses stateGroup typed `CAIStateGroup_IdleAtHome*` (another class)
+nf324	0x009425E0	port	009425e0 skipped-port ?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z triage (header): model: engine/CAIStateGroup_WorkAtSchool.h does not declare InitStateGroup and has no polymorphic class mod

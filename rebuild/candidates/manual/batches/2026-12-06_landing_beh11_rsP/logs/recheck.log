@@ -1,0 +1,13 @@
+addr       parity           behav  name
+009021f9   RELOCATION_MATCH PASS   Alloc
+00902e3b   RELOCATION_MATCH PASS   Alloc
+00938ed0   RELOCATION_MATCH PASS   IsStateGroupStillValid
+0094c7b0   MATCH            PASS   OnActivate
+0096f490   MATCH            PASS   InitLeaf
+
+WINS: 5
+  009021f9 RELOCATION_MATCH CAIStateGroup_MinionSitAtHome::?Alloc@CAIStateGroup_MinionSitAtHome@@SIPAVCAIStateGroupBase@@XZ
+  00902e3b RELOCATION_MATCH CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::?Alloc@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@SIPAVCAIStateGroupBase@@XZ
+  00938ed0 RELOCATION_MATCH CAIStateGroup_MinionSitAtHome::?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ
+  0094c7b0 MATCH CAIStateGroup_GameMaster::?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ
+  0096f490 MATCH CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
