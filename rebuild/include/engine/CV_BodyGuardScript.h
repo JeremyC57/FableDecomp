@@ -53,7 +53,15 @@ public:
 #ifdef FABLE_RETAIL_CV_BODYGUARDSCRIPT_CBODYGUARD_MAIN
     class CBodyGuard : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CV_BODYGUARDSCRIPT_CBODYGUARD_ALLOC_INCLASS
+        // Opt-in (agent BEH4, 2026-12-06, row 0x00E5DD60; coordinator ruling NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested entity-script
+        // Alloc inline, 581 of 581): ?Alloc@CBodyGuard@CV_BodyGuardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+        // (Ego_r.pdb + FableWin.pdb), defined in the class so a row taking its address emits it pick-any; needs _CBODYGUARD_MAIN (the ctor 0x00E5DDE0). The #else line is the
+        // unchanged default declaration. No layout change.
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CBodyGuard(parent, data, me)); }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BodyGuardScript&, CScriptDataBase*, const CScriptThing&); // 0x00E5DD60
+#endif
         CBodyGuard(CV_BodyGuardScript&, CScriptDataBase*, const CScriptThing&); // 0x00E5DDE0
         virtual CScriptBase* GetParentScript() const;                    // 0x00E5DE40
     private:
@@ -79,8 +87,8 @@ public:
 #endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_BodyGuardScript)==0x94);
+FABLE_STATIC_ASSERT_AT(82, sizeof(NScript::CV_BodyGuardScript)==0x94);
 #ifdef FABLE_RETAIL_CV_BODYGUARDSCRIPT_CBODYGUARD_MAIN
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_BodyGuardScript::CBodyGuard)==0x3c);
+FABLE_STATIC_ASSERT_AT(84, sizeof(NScript::CV_BodyGuardScript::CBodyGuard)==0x3c);
 #endif
 #endif

@@ -1,38 +1,28 @@
-// CCreatureAction_SpiritAttack::CCreatureAction_SpiritAttack(CThingCreatureBase*) -- base CCreatureActionBase(owner, zeroed CSoundPair, 0, 0), own vtable (0x01275D74), two default CIntelligentPointer members at +0xa8 / +0xb0
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+// CCreatureAction_SpiritAttack::CCreatureAction_SpiritAttack(CThingCreatureBase&) -- base CCreatureActionBase(creature, zeroed CSoundPair, 0, 0), own vtable (0x01275D74), two default CIntelligentPointer members at +0xa8 / +0xb0
+// Leaf: ??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008546C0, length 96 bytes.
-// Callees: CCreatureActionBase::CCreatureActionBase(CThingCreatureBase*, const CSoundPair&, long, long) @ 0x00693C70,
-// CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 (twice; each followed by the CIntelligentPointer vtable 0x01238C6C).
+// Identity: Ego_r.pdb 0x00843A30 + FableWin.pdb 0x0287A740 ??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z (by reference; the only
+//   non-copy ctor in both sets; NAME_FIXES_QUEUE PRIORITY def5, agent DEF). BEH4 run ctorref (2026-12-06): moved off the row-local model onto
+//   engine/CCreatureAction_SpiritAttack.h (_TYPED + add-only opt-in _CTOR) and engine/CCreatureActionBase.h (add-only opt-in _SOUNDCTOR, the base
+//   ctor 0x00693C70 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@ABVCSoundPair@@JJ@Z, Ego_r.pdb + FableWin.pdb, the landed row's Leaf).
+// Callees: CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, const CSoundPair&, long, long) @ 0x00693C70,
+// CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 (twice; each followed by the CIntelligentPointer<CThing> vtable 0x01238C6C).
 // Shape: the sound pair is zeroed by its inline constructor (register-zeroed stack stores; the two trailing zero arguments are
-// pushed from the same register); the vtable store sits between the base call and the first member constructor; each pointer
-// member is addressed once in edi. Retail CCreatureActionBase is 0xa8 bytes (PDB 0xb4), so `this` is modelled locally.
-class CThingCreatureBase;
-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (register-zeroed stack stores)
-    long FirstSound;
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-class CBaseObject;
-class CBaseObjectPointer;
+// pushed from the same register); the vtable store sits between the base call and the first member constructor.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_SOUNDCTOR
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CThing;
-class CCreatureActionBase { public:                // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _body[0xa8 - 4];
-    CCreatureActionBase(CThingCreatureBase& owner, const CSoundPair& sound, long interruptionGroup, long interruptionPriority);   // 0x00693C70 (NF181 q11676: creature by reference, Ego_r.pdb 0x0051B2E0 + FableWin.pdb 0x01DB5A50)
-};
+#define FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_TYPED
+#define FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_PERFORMACTION
+#define FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_CTOR
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "engine/CSoundPair.h"
+#include "engine/CCreatureAction_SpiritAttack.h"
 
-class CCreatureAction_SpiritAttack : public CCreatureActionBase { public:   // vtable 0x01275D74
-    CIntelligentPointer<CThing> PTarget;            // +0xa8
-    CIntelligentPointer<CThing> PSpirit;            // +0xb0
-    virtual void v00();
-    CCreatureAction_SpiritAttack(CThingCreatureBase* owner);
-};
-
-CCreatureAction_SpiritAttack::CCreatureAction_SpiritAttack(CThingCreatureBase* owner)
-    : CCreatureActionBase(*owner, CSoundPair(), 0, 0)
-    , PTarget()
-    , PSpirit()
+CCreatureAction_SpiritAttack::CCreatureAction_SpiritAttack(CThingCreatureBase& creature)
+    : CCreatureActionBase(creature, CSoundPair(), 0, 0)
 {
 }

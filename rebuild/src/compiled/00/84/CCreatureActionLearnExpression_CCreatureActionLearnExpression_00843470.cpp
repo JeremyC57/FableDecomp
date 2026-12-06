@@ -1,66 +1,40 @@
-// CCreatureAction_LearnExpression::CCreatureAction_LearnExpression(CThingPlayerCreature*, CThing*) -- the player plays a random loaded "STANDARD_CAST" animation (speeds -1.0/0.0, silent sound pair) to learn an expression from a thing
+// CCreatureAction_LearnExpression::CCreatureAction_LearnExpression(CThingPlayerCreature&, CThing&) -- the player plays a random loaded "STANDARD_CAST" animation (speeds -1.0/0.0, silent sound pair) to learn an expression from the thing; both kept in intelligent pointers
+// Leaf: ??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00843470, length 155 bytes, `ret 8`. Vtable 0x0127461C.
-// Identity: the stored vtable 0x0127461C is CCreatureAction_LearnExpression (rtti-vtables.tsv); the catalog label
-//   "CCreatureAction_GiveItemToThing" is propagated. Ego_r.pdb: PPlayerCreature CIntelligentPointer<CThingPlayerCreature>
-//   at +0xb4 and PLearnFromThing CIntelligentPointer<CThing> at +0xbc (PDB CCreatureActionBase 0xb4 bytes, retail
-//   0xa8), so +0xa8/+0xb0 here.
-// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, GetRandomLoadedAnim (__fastcall: owner in ecx,
-//          name in edx) @ 0x006924B0, CCreatureActionBase::CCreatureActionBase(owner, float, float, CAnimationEntry*,
-//          const CSoundPair&, long, long) @ 0x00693B30, CCharString::~CCharString @ 0x0099EAE0,
-//          CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, CBaseIntelligentPointer::SetPItem @ 0x00A01B90
-//          (vtables CIntelligentPointer<CThingPlayerCreature> 0x01231C4C, CIntelligentPointer<CThing> 0x01238C6C).
-// Shape: the Drink shape (0x00843510) with the player kept in ebx for the first pointer member: edi is then free and
-//   holds the zero for the two long pushes, the CSoundPair constructor and the 0.0f speed (`push edi`).
-class CThingCreatureBase { public: };
-class CThingPlayerCreature : public CThingCreatureBase { public: };
-class CThing;
-class CAnimationEntry;
-class CBaseObject;
+// Identity: Ego_r.pdb + FableWin.pdb ??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z (both by reference; the only
+//   non-copy ctor in both sets; NAME_FIXES_QUEUE PRIORITY def5, agent DEF). BEH4 run ctorref (2026-12-06): moved off the row-local model onto
+//   engine/CCreatureAction_LearnExpression.h (COPY_LIFETIME branch + add-only opt-in _CTOR) and engine/CCreatureActionBase.h (ANIMCTOR: the base
+//   ctor 0x00693B30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z and the protected static
+//   GetRandomAnimFromName 0x006924B0, both Ego_r.pdb + FableWin.pdb spellings already bound; HEAD bound row-local stand-ins).
+// Callees: CCharString(const char*, long) 0x0099EBF0, GetRandomAnimFromName 0x006924B0 (__fastcall), CCreatureActionBase 0x00693B30,
+//   ~CCharString 0x0099EAE0, CBaseIntelligentPointer 0x00A01B10 / SetPItem 0x00A01B90 (vtables CIntelligentPointer<CThingPlayerCreature>
+//   0x01231C4C, CIntelligentPointer<CThing> 0x01238C6C).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+#define FABLE_RETAIL_CCREATUREACTION_LEARNEXPRESSION_CTOR
+#include "fable_compiler.h"
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CSoundPair.h"
+#include "engine/CCreatureAction_LearnExpression.h"
 
-class CCharString { public:                        // one pointer; the defaulted length makes a literal convert implicitly
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-
-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor
-    long FirstSound;
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-
-CAnimationEntry* __fastcall GetRandomLoadedAnim(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
-
-struct CBaseIntelligentPointer {            // 8 bytes: vtable + item pointer
-    virtual void v00();
-    CBaseObject* m_pItem;                   // +4
-    CBaseIntelligentPointer();              // 0x00A01B10
-    void SetPItem(CBaseObject* item);       // 0x00A01B90
-};
-
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer { public:   // one vtable per instantiation
-    virtual void v00();
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-};
-
-class CCreatureActionBase { public:                // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _body[0xa8 - 4];
-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation,
-                        const CSoundPair& sound, long c, long d);                 // 0x00693B30
-};
-
-class CCreatureAction_LearnExpression : public CCreatureActionBase { public:   // vtable 0x0127461C
-    CIntelligentPointer<CThingPlayerCreature> PPlayerCreature;  // +0xa8 (PDB +0xb4), vtable 0x01231C4C
-    CIntelligentPointer<CThing> PLearnFromThing;                // +0xb0 (PDB +0xbc), vtable 0x01238C6C
-    virtual void v00();
-    CCreatureAction_LearnExpression(CThingPlayerCreature* player, CThing* learnFrom);
-};
-
-CCreatureAction_LearnExpression::CCreatureAction_LearnExpression(CThingPlayerCreature* player, CThing* learnFrom)
-    : CCreatureActionBase(player, -1.0f, 0.0f, GetRandomLoadedAnim(player, "STANDARD_CAST"), CSoundPair(), 0, 0)
-    , PPlayerCreature(player)
-    , PLearnFromThing(learnFrom)
+CCreatureAction_LearnExpression::CCreatureAction_LearnExpression(CThingPlayerCreature& player, CThing& learnFrom)
+    : CCreatureActionBase(player, -1.0f, 0.0f, GetRandomAnimFromName(player, "STANDARD_CAST"), CSoundPair(), 0, 0)
+    , PPlayerCreature(&player)
+    , PLearnFromThing(&learnFrom)
 {
 }

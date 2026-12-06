@@ -1,0 +1,3 @@
+engine/CCreatureActionBase.h  (overlay $A/HEADERS/engine/CCreatureActionBase.h; base = repo 4ee81c6689 copy)
+engine/CCreatureAction_LearnExpression.h  (overlay $A/HEADERS/engine/CCreatureAction_LearnExpression.h; base = repo 4ee81c6689 copy)
+engine/CCreatureAction_SpiritAttack.h  (overlay $A/HEADERS/engine/CCreatureAction_SpiritAttack.h; base = repo 4ee81c6689 copy)

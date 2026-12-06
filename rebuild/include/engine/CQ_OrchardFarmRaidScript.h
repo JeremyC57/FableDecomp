@@ -92,7 +92,15 @@ public:
 #ifdef FABLE_RETAIL_CQ_ORCHARDFARMRAIDSCRIPT_CTEAMSPAWN_MAIN
     class CTeamSpawn : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CQ_ORCHARDFARMRAIDSCRIPT_CTEAMSPAWN_ALLOC_INCLASS
+        // Opt-in (agent BEH4, 2026-12-06, row 0x00DCD0E0; coordinator ruling NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested entity-script
+        // Alloc inline, 581 of 581): ?Alloc@CTeamSpawn@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+        // (Ego_r.pdb + FableWin.pdb), defined in the class so a row taking its address emits it pick-any; needs _CTEAMSPAWN_MAIN (the ctor 0x00DCD160). The #else line is the
+        // unchanged default declaration. No layout change.
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_OrchardFarmRaidScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CTeamSpawn(parent, data, me)); }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_OrchardFarmRaidScript&, CScriptDataBase*, const CScriptThing&); // 0x00DCD0E0
+#endif
         CTeamSpawn(CQ_OrchardFarmRaidScript&, CScriptDataBase*, const CScriptThing&);   // 0x00DCD160
         virtual CScriptBase* GetParentScript() const;
     private:
@@ -113,9 +121,9 @@ public:
 #endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_OrchardFarmRaidScript) == 0x10c);
+FABLE_STATIC_ASSERT_AT(116, sizeof(NScript::CQ_OrchardFarmRaidScript) == 0x10c);
 #ifdef FABLE_RETAIL_CQ_ORCHARDFARMRAIDSCRIPT_CTEAMSPAWN_MAIN
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_OrchardFarmRaidScript::CTeamSpawn) == 0x40);
+FABLE_STATIC_ASSERT_AT(118, sizeof(NScript::CQ_OrchardFarmRaidScript::CTeamSpawn) == 0x40);
 #endif
 #ifdef FABLE_RETAIL_CQ_ORCHARDFARMRAIDSCRIPT_CCRATETEAMMEMBER_MAIN
 // Opt-in (wfA2, row 0x00DCE230 CCrateTeamMember::Main): the nested entity class, defined after the enclosing class (declared there)
@@ -150,7 +158,7 @@ private:
     CScriptThing ThingToPatrolTo;                                        // +0x30
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember) == 0x3c);
+FABLE_STATIC_ASSERT_AT(153, sizeof(NScript::CQ_OrchardFarmRaidScript::CCrateTeamMember) == 0x3c);
 #endif
 
 #endif // FABLE_RETAIL_NSCRIPT

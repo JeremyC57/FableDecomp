@@ -409626,6 +409626,48 @@ $catalog = @(
         TestSource = '00/63/CPlayer_InitModeTakePhotojournalScreenshot_00636a80_test.cpp'
         PassPattern = '00636a80_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00e5dd60'
+        Module = 'NScript::CV_BodyGuardScript::CBodyGuard'
+        Source = '00/e5/NScriptCVBodyGuardScriptCBodyGuard_Alloc_00e5dd60.cpp'
+        TestSource = '00/e5/NScriptCVBodyGuardScriptCBodyGuard_Alloc_00e5dd60_test.cpp'
+        PassPattern = '00e5dd60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00dcd0e0'
+        Module = 'NScript::CQ_OrchardFarmRaidScript::CTeamSpawn'
+        Source = '00/dc/NScriptCQOrchardFarmRaidScriptCTeamSpawn_Alloc_00dcd0e0.cpp'
+        TestSource = '00/dc/NScriptCQOrchardFarmRaidScriptCTeamSpawn_Alloc_00dcd0e0_test.cpp'
+        PassPattern = '00dcd0e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e015f0'
+        Module = 'NScript::CQ_TraderEscortScript::CDarkwoodTrader'
+        Source = '00/e0/NScriptCQTraderEscortScriptCDarkwoodTrader_Alloc_00e015f0.cpp'
+        TestSource = '00/e0/NScriptCQTraderEscortScriptCDarkwoodTrader_Alloc_00e015f0_test.cpp'
+        PassPattern = '00e015f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d9e8b0'
+        Module = 'NScript::CQ_MinionCampScript::CBriarRose'
+        Source = '00/d9/NScriptCQMinionCampScriptCBriarRose_Alloc_00d9e8b0.cpp'
+        TestSource = '00/d9/NScriptCQMinionCampScriptCBriarRose_Alloc_00d9e8b0_test.cpp'
+        PassPattern = '00d9e8b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00cdfe30'
+        Module = 'NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier'
+        Source = '00/cd/NScriptCPersonalScriptGlobalThingsScriptCEndGameBarrier_Alloc_00cdfe30.cpp'
+        TestSource = '00/cd/NScriptCPersonalScriptGlobalThingsScriptCEndGameBarrier_Alloc_00cdfe30_test.cpp'
+        PassPattern = '00cdfe30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00eaed10'
+        Module = 'NScript::CV_MurderTwistFinalScript::CMurderTwistSheriff'
+        Source = '00/ea/NScriptCVMurderTwistFinalScriptCMurderTwistSheriff_Alloc_00eaed10.cpp'
+        TestSource = '00/ea/NScriptCVMurderTwistFinalScriptCMurderTwistSheriff_Alloc_00eaed10_test.cpp'
+        PassPattern = '00eaed10_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,0 +1,7 @@
+address	module	name	length
+00e5dd60	NScript::CV_BodyGuardScript::CBodyGuard	Alloc	116
+00dcd0e0	NScript::CQ_OrchardFarmRaidScript::CTeamSpawn	Alloc	116
+00e015f0	NScript::CQ_TraderEscortScript::CDarkwoodTrader	Alloc	116
+00d9e8b0	NScript::CQ_MinionCampScript::CBriarRose	Alloc	116
+00cdfe30	NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier	Alloc	116
+00eaed10	NScript::CV_MurderTwistFinalScript::CMurderTwistSheriff	Alloc	116

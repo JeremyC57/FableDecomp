@@ -207,7 +207,15 @@ public:
     };
     class CDarkwoodTrader : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CQ_TRADERESCORTSCRIPT_DARKWOODTRADER_ALLOC_INCLASS
+        // Opt-in (agent BEH4, 2026-12-06, row 0x00E015F0; coordinator ruling NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested entity-script
+        // Alloc inline, 581 of 581): ?Alloc@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+        // (Ego_r.pdb + FableWin.pdb), defined in the class so a row taking its address emits it pick-any; needs _DARKWOODTRADER_CTOR (the ctor 0x00E01670). The #else line is the
+        // unchanged default declaration. No layout change.
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CDarkwoodTrader(parent, data, me)); }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_TraderEscortScript&,CScriptDataBase*,const CScriptThing&);
+#endif
 #ifdef FABLE_RETAIL_CQ_TRADERESCORTSCRIPT_DARKWOODTRADER_CTOR
         CDarkwoodTrader(CQ_TraderEscortScript&,CScriptDataBase*,const CScriptThing&);  // 0x00E01670 ??0CDarkwoodTrader@CQ_TraderEscortScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z (Ego_r.pdb + FableWin.pdb)
 #endif

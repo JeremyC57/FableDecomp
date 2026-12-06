@@ -41098,3 +41098,9 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ?IsInputEventToBeSentToThisInputProcess@CAInputProcess@@UBE_NABVCInputEvent@@@Z	00a0d400	00a0d3d0
 ??1CInputProcessZTarget@@UAE@XZ	0048cec0	0048cea0
 ?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ	0055ddf0	00636a80
+??0CBodyGuard@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e5dde0	00e5dd60
+??0CTeamSpawn@CQ_OrchardFarmRaidScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00dcd160	00dcd0e0
+??0CDarkwoodTrader@CQ_TraderEscortScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e01670	00e015f0
+??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d9e930	00d9e8b0
+??0CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00cdfeb0	00cdfe30
+??0CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00eaed90	00eaed10

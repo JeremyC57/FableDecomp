@@ -12517,7 +12517,7 @@ address	symbol	status	leaf_given
 00842ec0	??0CCreatureAction_BlowHorn@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_BlowHorn@
 00842f70	?Initialise@CCreatureAction_GiveItemToThing@@UAEXXZ	RELOCATION_MATCH	Initialise
 008430b0	??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z	RELOCATION_MATCH	??0CCreatureAction_PerformExpression@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@JJJJ@Z
-00843470	??0CCreatureAction_LearnExpression@@QAE@PAVCThingPlayerCreature@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_LearnExpression@
+00843470	??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z
 00843510	??0CCreatureAction_Drink@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_Drink@
 00843790	??0CCreatureAction_DowseFire@@QAE@PAVCThingAICreature@@PAVCThingBuilding@@K@Z	RELOCATION_MATCH	??0CCreatureAction_DowseFire@
 00843840	??0CCreatureAction_FillBucket@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_FillBucket
@@ -12734,7 +12734,7 @@ address	symbol	status	leaf_given
 008545f0	?Initialise@CCreatureAction_SpiritAttack_Methods@@UAEXXZ	RELOCATION_MATCH	Initialise
 00854610	??0CCreatureAction_SpiritHitResponse@@QAE@PAVCThingCreatureBase@@PBVC3DVector@@@Z	RELOCATION_MATCH	??0CCreatureAction_SpiritHitResponse@
 00854660	??0CCreatureAction_SpiritReturnToHero@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_SpiritReturnToHero@
-008546c0	??0CCreatureAction_SpiritAttack@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_SpiritAttack@
+008546c0	??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z
 008548b0	?CreateAttackEffect@CCreatureAction_SpiritAttack@@AAEXXZ	RELOCATION_MATCH	?CreateAttackEffect@CCreatureAction_SpiritAttack@@AAEXXZ
 008550a0	?IsOverrideableByActionOfSamePriority@CCreatureAction_SpiritHitResponse@@UBE_NXZ	MATCH	IsOverrideableByActionOfSamePriority
 008550b0	?PerformAction@CCreatureAction_SpiritHitResponse@@UAEXXZ	MATCH	PerformAction

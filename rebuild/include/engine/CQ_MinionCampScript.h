@@ -68,7 +68,21 @@ public:
     BriarRoseState BriarState;                                           // +0xa8
     class CBriarRose : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CBRIARROSE_ALLOC_INCLASS
+        // Opt-in (agent BEH4, 2026-12-06, row 0x00D9E8B0; coordinator ruling NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested entity-script
+        // Alloc inline, 581 of 581): ?Alloc@CBriarRose@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+        // (Ego_r.pdb + FableWin.pdb), defined in the class so a row taking its address emits it pick-any; needs _CBRIARROSE_CTOR (the ctor 0x00D9E930, agent BEH3). The #else line is the
+        // unchanged default declaration. No layout change.
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionCampScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CBriarRose(parent, data, me)); }
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&); // 0x00D9E8B0
+#endif
+#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CBRIARROSE_CTOR
+        // Opt-in (agent BEH3, 2026-12-06, tier-1b row 0x00D9E8B0 CBriarRose::Alloc, which calls it): the out-of-line constructor 0x00D9E930
+        // ??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z (Ego_r.pdb + FableWin.pdb; public;
+        // the landed row's Leaf). Declaration only, no layout change.
+        CBriarRose(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D9E930
+#endif
         virtual CScriptBase* GetParentScript() const;                    // 0x00D9E9C0
     private:
         virtual void Main();                                             // 0x00DA0EF0

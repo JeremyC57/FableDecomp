@@ -1,0 +1,3 @@
+address	unit	kind	note
+008546c0	008546c0	-	owner respell (no landed binder; its caller CWorld::EASpiritAttack 0x00629A50 is unlanded, DEF)
+00843470	00843470	-	owner respell (no landed binder; its caller CWorld::EAControlledCreatureLearnExpression 0x0062A9C0 is unlanded, DEF)

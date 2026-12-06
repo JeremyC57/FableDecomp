@@ -64,7 +64,16 @@ public:
 #endif
     class CMurderTwistSheriff : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_CMURDERTWISTSHERIFF_ALLOC_INCLASS
+        // Opt-in (agent BEH4, 2026-12-06, row 0x00EAED10; coordinator ruling NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested entity-script
+        // Alloc inline, 581 of 581): ?Alloc@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+        // (Ego_r.pdb + FableWin.pdb), defined in the class so a row taking its address emits it pick-any; with the out-of-line ctor declared. The #else line is the
+        // unchanged default declaration. No layout change.
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CMurderTwistSheriff(parent, data, me)); }
+        CMurderTwistSheriff(CV_MurderTwistFinalScript&, CScriptDataBase*, const CScriptThing&);   // 0x00EAED90 (FableWin.pdb ??0CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z: one PDB; the landed row's Leaf)
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_MurderTwistFinalScript&,CScriptDataBase*,const CScriptThing&);
+#endif
         virtual CScriptBase* GetParentScript() const;
     protected:
         CV_MurderTwistFinalScript* ParentClass;                          // +0x14

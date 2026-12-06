@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00843470   RELOCATION_MATCH PASS   CCreatureAction_LearnExpression
+008546c0   RELOCATION_MATCH PASS   CCreatureAction_SpiritAttack
+
+WINS: 2
+  00843470 RELOCATION_MATCH CCreatureAction_LearnExpression::??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z
+  008546c0 RELOCATION_MATCH CCreatureAction_SpiritAttack::??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z

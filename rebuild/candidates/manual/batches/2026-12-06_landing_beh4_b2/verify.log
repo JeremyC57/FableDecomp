@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00e5dd60   RELOCATION_MATCH PASS   Alloc
+00dcd0e0   RELOCATION_MATCH PASS   Alloc
+00e015f0   RELOCATION_MATCH PASS   Alloc
+00d9e8b0   RELOCATION_MATCH PASS   Alloc
+00cdfe30   RELOCATION_MATCH PASS   Alloc
+00eaed10   RELOCATION_MATCH PASS   Alloc
+
+WINS: 6
+  00e5dd60 RELOCATION_MATCH NScript::CV_BodyGuardScript::CBodyGuard::?Alloc@CBodyGuard@CV_BodyGuardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00dcd0e0 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::CTeamSpawn::?Alloc@CTeamSpawn@CQ_OrchardFarmRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e015f0 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CDarkwoodTrader::?Alloc@CDarkwoodTrader@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d9e8b0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CBriarRose::?Alloc@CBriarRose@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00cdfe30 RELOCATION_MATCH NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::?Alloc@CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00eaed10 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistSheriff::?Alloc@CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+
+LANDED 6 wins into src/compiled + tests + catalog + oracle
+  NScriptCVBodyGuardScriptCBodyGuard_Alloc_00e5dd60
+  NScriptCQOrchardFarmRaidScriptCTeamSpawn_Alloc_00dcd0e0
+  NScriptCQTraderEscortScriptCDarkwoodTrader_Alloc_00e015f0
+  NScriptCQMinionCampScriptCBriarRose_Alloc_00d9e8b0
+  NScriptCPersonalScriptGlobalThingsScriptCEndGameBarrier_Alloc_00cdfe30
+  NScriptCVMurderTwistFinalScriptCMurderTwistSheriff_Alloc_00eaed10
