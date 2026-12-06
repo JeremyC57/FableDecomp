@@ -1,0 +1,28 @@
+6a89e0:	mov    eax,DWORD PTR [esp+0x4]
+6a89e4:	mov    ecx,DWORD PTR [eax+0x34]
+6a89e7:	test   ch,0x10
+6a89ea:	je     0x6a8a2b
+6a89ec:	push   esi
+6a89ed:	lea    esi,[eax+0x44]
+6a89f0:	lea    eax,[esp+0x8]
+6a89f4:	push   eax
+6a89f5:	mov    ecx,esi
+6a89f7:	mov    DWORD PTR [esp+0xc],0xac
+6a89ff:	call   0x4365b0
+6a8a04:	mov    esi,DWORD PTR [esi+0x4]
+6a8a07:	cmp    eax,esi
+6a8a09:	je     0x6a8a13
+6a8a0b:	cmp    DWORD PTR [eax],0xac
+6a8a11:	jle    0x6a8a15
+6a8a13:	mov    eax,esi
+6a8a15:	mov    eax,DWORD PTR [eax+0x4]
+6a8a18:	push   0x4
+6a8a1a:	mov    ecx,eax
+6a8a1c:	call   0x87c420
+6a8a21:	test   al,al
+6a8a23:	pop    esi
+6a8a24:	je     0x6a8a2b
+6a8a26:	mov    al,0x1
+6a8a28:	ret    0x4
+6a8a2b:	xor    al,al
+6a8a2d:	ret    0x4

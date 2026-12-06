@@ -1,6 +1,6 @@
 #include <cstdio>
 #include <cstring>
-// CPersistContext::Transfer(name, CCharString&): the default is a copy of a default-constructed CCharString (helper with a named
+// CPersistContext::Transfer<CCharString>(name, CCharString&) (0x00411010): the default is a copy of a default-constructed CCharString (helper with a named
 // return); the temporary dies before the call, the default after it
 static long g_ctor, g_copy, g_dtor, g_calls; static bool g_defaultEmpty;
 class CCharString { public:
@@ -12,8 +12,8 @@ class CCharString { public:
 class CPersistContext { public:
     long pad[11];
     void Transfer(const char* name, CCharString& value, const CCharString& def) { ++g_calls; g_defaultEmpty = def.m_len == 0 && &def != &value && std::strcmp(name, "Name") == 0 && g_ctor + g_copy - g_dtor == 2; }
-    static CCharString DefaultValue() { CCharString value; return value; }
-    void Transfer(const char* name, CCharString& value) { CCharString defaultValue = DefaultValue(); Transfer(name, value, defaultValue); }
+    template<class T> static T GetDefaultVal() { T value; return value; }
+    template<class T> void Transfer(const char* name, T& value) { Transfer(name, value, GetDefaultVal<T>()); }   // Transfer<CCharString>
 };
 int main()
 {

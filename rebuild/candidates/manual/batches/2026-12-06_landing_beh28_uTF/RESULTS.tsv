@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+006a8930	ACCEPT	??RCThingFilter_IsMySleepPoint@@QBE_NABVCThing@@@Z	??RCThingFilter_IsMySleepPoint@@QBE_NABVCThing@@@Z	agent BEH28 uTF; RELOCATION_MATCH + test PASS (strict leaf, strict headers); port onto the shared headers
+006a89e0	ACCEPT	??RCThingFilter_IsOccupiableOfType@@QBE_NABVCThing@@@Z	??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z	agent BEH28 uTF; RELOCATION_MATCH + test PASS (strict leaf, strict headers); respell to Ego_r + FableWin, port onto the shared headers

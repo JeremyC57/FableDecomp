@@ -16275,7 +16275,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006a8710	CThingFilter_IsNavLineOfSightToThing	CThingFilter_IsNavLineOfSightToThing	unknown	undefined	0		0	yes	accepted									
 006a8880	operator()	CThingFilter_IsRelatedTo	__thiscall	bool	1	CThingCreatureBase *	1	yes	accepted									
 006a8930	operator()	CThingFilter_IsMySleepPoint	__thiscall	bool	2	CThingFilter_IsMySleepPoint *,CThing *	1	yes	accepted									
-006a89e0	operator()	CThingFilter_IsOccupiableOfType	__thiscall	bool	1	CThingCreatureBase *	1	yes	accepted									
+006a89e0	operator()	CThingFilter_IsPreferredFirePoint	__thiscall	bool	1	CThingCreatureBase *	1	yes	accepted									
 006a8a30	operator()	CThingFilter_IsOccupiableOccupied	__thiscall	bool	1	CThingCreatureBase *	1	yes	accepted									
 006a8a80	operator()	CThingFilter_IsOnFire	__thiscall	bool	2	CThingFilter_HasFreeActionPoint *,CThing *	1	yes	accepted									
 006a8af0	operator()	CThingFilter_IsNotBeingExclusivelyUsed	unknown	undefined	0		0	yes	accepted									

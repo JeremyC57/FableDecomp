@@ -1995,7 +1995,6 @@ _JR_Helper@8	00687d50	006a40b0
 ?IsTargetable@CTCTargeted@@QBE_NXZ	007ea280	006a84f0
 ?IsZTargetable@CTCTargeted@@QBE_NXZ	007ea290	006a84f0
 ?IsRelatedTo@CTCFamilyMember@@QBE_NABVCThing@@@Z	00778ab0	006a8880
-?IsOfType@CTCSinglePersonOccupiable@@QBE_NK@Z	0087c420	006a89e0
 ?IsOccupied@CTCSinglePersonOccupiable@@QBE_NXZ	0087c3f0	006a8a30
 ?GetObject@CTCEpicSpellTarget@@QBEPAUCTypedObject@@XZ	0073a6e0	006a8d30
 ??_7CInputProcessControlSpirit@@6B@	0125d110	006a9140
@@ -33695,7 +33694,6 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?GetCurrentAbilityStrafeAnim@CTCSpecialAbilities@@QBE?AVCCharString@@XZ	0072b870	00690030
 ?IsEventAssignableSpecialMoveButton@CInputProcessGameBase@@IBE_NABVCInputEvent@@@Z	00687c70	00690030
 ?OnSpecialAbilityButtonPressed@CTCInventoryAbilities@@QAEXJ@Z	005eed4c	00690030
-?IsOfType@CTCSinglePersonOccupiable@@QAE_NW4EOccupyType@@@Z	0087c420	006a8930
 ?IsMessageEventWithinSightRange@CThingAICreature@@QBE_NABVCMessageEvent@@@Z	00833230	006af220
 ?FrameUpdate@CEnvironmentSpellEffectInterface@@QAEXXZ	00885010	006b32a0
 ??$GFSerialiseVectorBinaryIn@U?$pair@VCCharString@@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@@Z	006d4b40	006d4c00
@@ -41358,3 +41356,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?IsCover@CThingObject@@UBE_NXZ	00703780	007031c0
 ??1CThingObject@@UAE@XZ	007042a0	00704280
 ??$GetSubDef@VCOccupiableDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCOccupiableDef@@@@@Z	0087c490	0087c420
+?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	0087c420	006a8930

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00411010	ACCEPT	?Transfer@CPersistContext@@QAEXPBDAAVCCharString@@@Z	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	agent BEH28 uTR; RELOCATION_MATCH + test PASS (strict leaf, strict headers); respell to the member-template instantiation (Ego_r + FableWin), port onto CPersistContext.h as the 0x00411060 twin

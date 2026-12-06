@@ -1,0 +1,24 @@
+411010:	sub    esp,0x8
+411013:	push   esi
+411014:	mov    esi,ecx
+411016:	lea    ecx,[esp+0x4]
+41101a:	call   0x99e4b0
+41101f:	lea    eax,[esp+0x4]
+411023:	push   eax
+411024:	lea    ecx,[esp+0xc]
+411028:	call   0x99ec30
+41102d:	lea    ecx,[esp+0x4]
+411031:	call   0x99eae0
+411036:	mov    edx,DWORD PTR [esp+0x14]
+41103a:	mov    eax,DWORD PTR [esp+0x10]
+41103e:	lea    ecx,[esp+0x8]
+411042:	push   ecx
+411043:	push   edx
+411044:	push   eax
+411045:	mov    ecx,esi
+411047:	call   0x4109a0
+41104c:	lea    ecx,[esp+0x8]
+411050:	call   0x99eae0
+411055:	pop    esi
+411056:	add    esp,0x8
+411059:	ret    0x8

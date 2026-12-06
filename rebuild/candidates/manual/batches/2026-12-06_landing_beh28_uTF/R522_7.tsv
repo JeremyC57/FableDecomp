@@ -1,0 +1,5 @@
+address	kind	note
+006a8930	port	local model -> shared headers (CThing.h PeekTC, CTCSinglePersonOccupiable.h _ISOFTYPE, CTCOwnedEntity.h GetPOwner); binds 0x0087C420 as its self ?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z (was the non-const QAE spelling, TABLE_CHANGES delete); self unchanged
+006a89e0	port+respell	local model -> shared headers (CThingFirePointFilters.h class); self ??RCThingFilter_IsOccupiableOfType (made-up) -> ??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z (Ego_r + FableWin; binder 0x0095DB90 already binds it); binds 0x0087C420 as its self (was ?IsOfType@..@@QBE_NK@Z, TABLE_CHANGES delete)
+00411010	port+respell	local CPersistContext / CCharString models -> engine/CPersistContext.h (_NAMED_DEFAULTS, explicit instantiation as the landed twin 0x00411060); self ?Transfer@CPersistContext@@QAEXPBDAAVCCharString@@@Z (non-template, in no PDB set) -> ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z (Ego_r 0x0040DAD0 + FableWin 0x01895D30); Leaf `Transfer` -> full symbol
+00415fd3 00702c60 0096f570	held	runs/uWF HELD (unit incomplete, RULINGS_NEEDED 1); its R522_7.tsv lists them as drafted

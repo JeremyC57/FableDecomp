@@ -152,7 +152,7 @@ address	symbol	status	leaf_given
 00410d40	?CopyTrivial@@YIPADPBD0PAD@Z	RELOCATION_MATCH	CopyTrivial
 00410d60	?CopyTrivialBackward@@YIPADPBD0PAD@Z	RELOCATION_MATCH	CopyTrivialBackward
 00410de0	?test@?$bitset@$0BBC@@std@@QBE_NI@Z	RELOCATION_MATCH	?test@?$bitset@$0BBC@
-00411010	?Transfer@CPersistContext@@QAEXPBDAAVCCharString@@@Z	RELOCATION_MATCH	Transfer
+00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	RELOCATION_MATCH	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
 004110b0	?Transfer_long_@CPersistContext@@QAEXPADPAJ@Z	RELOCATION_MATCH	Transfer<long>
 00411250	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	RELOCATION_MATCH	TransferIn
 004117c0	?_M_insert_overflow@?$vector@USCameraTagEntry@@@std@@QAEXPAUSCameraTagEntry@@ABU3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@USCameraTagEntry@@
@@ -8188,7 +8188,7 @@ address	symbol	status	leaf_given
 006a8630	??RCThingFilter_IsAwareOfThing@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsAwareOfThing@@QBE_NABVCThing@@@Z
 006a8710	??0CThingFilter_IsNavLineOfSightToThing@@QAE@ABVCThing@@@Z	RELOCATION_MATCH	??0CThingFilter_IsNavLineOfSightToThing
 006a8880	??RCThingFilter_IsRelatedTo@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsRelatedTo
-006a89e0	??RCThingFilter_IsOccupiableOfType@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsOccupiableOfType
+006a89e0	??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z
 006a8a30	??RCThingFilter_IsOccupiableOccupied@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsOccupiableOccupied
 006a8af0	??RCThingFilter_IsNotBeingExclusivelyUsed@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsNotBeingExclusivelyUsed
 006a8b40	??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_HasFreeActionPoint@@QBE_NABVCThing@@@Z
@@ -29257,3 +29257,4 @@ address	symbol	status	leaf_given
 00836a50	??1CThingSoundEmitter@@UAE@XZ	RELOCATION_MATCH	??1CThingSoundEmitter@@UAE@XZ
 00532d90	??1CComponent@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CComponent@NUISystem@@UAE@XZ
 00533720	??0CComponent@NUISystem@@QAE@ABV01@@Z	RELOCATION_MATCH	??0CComponent@NUISystem@@QAE@ABV01@@Z
+006a8930	??RCThingFilter_IsMySleepPoint@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	??RCThingFilter_IsMySleepPoint@@QBE_NABVCThing@@@Z

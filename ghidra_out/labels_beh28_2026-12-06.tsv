@@ -1,0 +1,4 @@
+address	name	evidence
+006a8930	CThingFilter_IsMySleepPoint::operator()	Landed self (PDB), landing_beh28_uTF
+006a89e0	CThingFilter_IsPreferredFirePoint::operator()	Landed self (PDB), landing_beh28_uTF
+00411010	CPersistContext::Transfer<CCharString>	Landed self (PDB), landing_beh28_uTR

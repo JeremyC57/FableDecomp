@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?IsOfType@CTCSinglePersonOccupiable@@QBE_NK@Z	0087c420	006a89e0	agent BEH28 uTF: made-up binder spelling of the 0x006A89E0 local model (no PDB set has it); the port binds 0x0087C420 self ?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z (Ego_r + FableWin)
+delete	?IsOfType@CTCSinglePersonOccupiable@@QAE_NW4EOccupyType@@@Z	0087c420	006a8930	agent BEH28 uTF: non-const binder spelling of the 0x006A8930 local model (no PDB set has it); the port binds 0x0087C420 self ?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z (Ego_r + FableWin)

@@ -1,0 +1,17 @@
+00837ce0       1 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+0083c230       2 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+0083d940       1 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+00830fe0       1 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+006e2cb0       1 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+006e0730       1 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+005c3a95       8 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+004a21f0       3 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+00684610       1 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+00681ba0       1 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+00702720       5 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+0057e2f1       1 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+00aef1f0       1 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+00729cf0       2 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+00597228       4 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+00f2d6e0      12 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z
+0047f58b       4 ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z

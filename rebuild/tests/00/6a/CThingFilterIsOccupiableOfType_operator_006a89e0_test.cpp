@@ -1,4 +1,4 @@
-// Behaviour test for CThingFilter_IsOccupiableOfType::operator() (0x006A89E0)
+// Behaviour test for CThingFilter_IsPreferredFirePoint::operator() (0x006A89E0): occupy type OCCUPY_TYPE_PREFERRED_FIRE_POINT (4)
 #include <cstdio>
 class CTCBase;
 struct STCEntry { long m_kind; CTCBase* m_pTC; };
@@ -33,7 +33,7 @@ class CThing { public:
 
 
 class CTCSinglePersonOccupiable { public: unsigned long m_types; bool IsOfType(unsigned long typeMask) const { return (m_types & typeMask) != 0; } };
-struct CThingFilter_IsOccupiableOfType {
+struct CThingFilter_IsPreferredFirePoint {
     bool operator()(const CThing& thing) const
     {
         CTCSinglePersonOccupiable* occupiable;
@@ -48,7 +48,7 @@ int main()
     CTCSinglePersonOccupiable o = { 4 }, end = { 0 };
     STCEntry e[2] = { { 0xac, (CTCBase*)&o }, { 0, (CTCBase*)&end } };
     CThing t; t.Clear(); t.m_tcs.m_pFirst = e; t.m_tcs.m_pLast = e + 1; t.m_tcs.m_pEnd = e + 2;
-    CThingFilter_IsOccupiableOfType f;
+    CThingFilter_IsPreferredFirePoint f;
     CHECK(!f(t));
     t.Add(0xac);
     CHECK(f(t));

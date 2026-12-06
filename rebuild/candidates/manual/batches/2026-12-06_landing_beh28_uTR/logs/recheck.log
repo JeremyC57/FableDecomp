@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00411010   RELOCATION_MATCH PASS   Transfer
+
+WINS: 1
+  00411010 RELOCATION_MATCH CPersistContext::??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z

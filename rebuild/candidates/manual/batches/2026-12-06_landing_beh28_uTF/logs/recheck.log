@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006a8930   RELOCATION_MATCH PASS   operator()
+006a89e0   RELOCATION_MATCH PASS   operator()
+
+WINS: 2
+  006a8930 RELOCATION_MATCH CThingFilter_IsMySleepPoint::??RCThingFilter_IsMySleepPoint@@QBE_NABVCThing@@@Z
+  006a89e0 RELOCATION_MATCH CThingFilter_IsPreferredFirePoint::??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z
