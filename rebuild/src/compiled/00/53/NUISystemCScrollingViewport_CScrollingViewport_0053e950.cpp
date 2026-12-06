@@ -10,6 +10,11 @@
 // ~CViewport 0x0054EAC0.
 // Shape: the vtable stores are the compiler's; the user body is the RemoveObserver call and the compare-and-clear.
 // Header: engine/NUISystem_CScrollingViewport.h (new, PDB layout with the retail offsets: CViewport 0x174, this 0x19C).
+// PRIORITY def8 (DEF18, 0x013B8AAC campaign run 2): the listening viewport is the Ego_d protected static
+//   ?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A (one PDB set; FableWin.pdb accessors Get/SetPViewportListeningToMouse)
+//   through engine/NUISystem_CScrollingViewport.h FABLE_RETAIL_NUISYSTEM_CSCROLLINGVIEWPORT_PVIEWPORTLISTENINGTOMOUSE (was the made-up
+//   NUISystem::g_pActiveScrollingViewport).
+#define FABLE_RETAIL_NUISYSTEM_CSCROLLINGVIEWPORT_PVIEWPORTLISTENINGTOMOUSE
 #include "engine/NUISystem_CScrollingViewport.h"
 #include "engine/NUISystem_CManager.h"
 NUISystem::CScrollingViewport::~CScrollingViewport()

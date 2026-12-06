@@ -1,0 +1,9 @@
+address	kind	note
+00678250	port	runs/def19: made-up self (QBE, row-local two-argument list / traits stand-ins) onto the Ego_r + FableWin spelling over the shared headers (PRIORITY def19)
+004ac800	port	runs/def19: row-local CDefPointer / list stand-ins onto engine/COpinionReactionManager.h (PRIORITY def19)
+0053e950	port	runs/vp2: 0x013B8AAC onto the Ego_d static (opt-in define)
+0053fc10	port	runs/vp2: as 0x0053E950 (same TU)
+0053fc20	port	runs/vp2: as 0x0053E950 (same TU)
+0053fc30	port	runs/vp2: row-local model onto the shared header (dtor TU)
+0053ebf0	port	runs/vp2: row-local models onto the shared NUISystem headers
+0041da2d	port	runs/vp2: row-local PMF models onto the shared NUISystem headers (0x013B8AAC + 0x013B8A98 statics)

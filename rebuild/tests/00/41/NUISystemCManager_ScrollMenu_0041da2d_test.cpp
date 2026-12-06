@@ -590,8 +590,8 @@ class CScrollingViewport:public CComponent { public:
  FABLE_FORCEINLINE float GetScrollingSpeed(){return (this->*static_cast<SpeedMethod*>(VTable)[144])();}
 };
 struct ComponentNode {ComponentNode* Next;ComponentNode* Previous;CComponent* Data;};
-extern CScrollingViewport* g_pActiveScrollingViewport; //013B8AAC
-extern ComponentNode* g_ActiveListHead; //013B8A98
+extern CScrollingViewport* PViewportListeningToMouseModel; //013B8AAC
+extern ComponentNode* PreviousSelectedHeadModel; //013B8A98
 class CManager { public:
  void* VTable;unsigned char NativeManagerState[0xc4-sizeof(void*)];float DescriptionScrollingOffset;
  typedef void(CManager::*EventMethod)(EEvent);
@@ -612,17 +612,17 @@ FABLE_STATIC_ASSERT(offsetof(CScrollingViewport,PScrollBar)==0x188);
 FABLE_STATIC_ASSERT(offsetof(CManager,DescriptionScrollingOffset)==0xc4);
 #endif
 void CManager::ScrollMenu(long count){
- CScrollingViewport* viewport=g_pActiveScrollingViewport;
+ CScrollingViewport* viewport=PViewportListeningToMouseModel;
  if(viewport){
   if(viewport->PScrollBar){
    if(viewport->PScrollBar->IsDragged())return;
    ScrollViewport(viewport,count);
   }else ScrollViewport(viewport,count);
- }else {ComponentNode* first=g_ActiveListHead->Next;if(first!=g_ActiveListHead){
+ }else {ComponentNode* first=PreviousSelectedHeadModel->Next;if(first!=PreviousSelectedHeadModel){
   CComponent* bar=first->Data->GetScrollBar();
   if(bar&&bar->IsDragged())return;
   C2DVector delta(0.0f,count*25.0f);
-  g_ActiveListHead->Next->Data->ChangePositionDelta(delta,0.0f,false);
+  PreviousSelectedHeadModel->Next->Data->ChangePositionDelta(delta,0.0f,false);
  }}
 }
 }
@@ -631,8 +631,8 @@ void CManager::ScrollMenu(long count){
 #include <stdio.h>
 #include <stdlib.h>
 namespace NUISystem {
-CScrollingViewport* g_pActiveScrollingViewport=0;
-ComponentNode* g_ActiveListHead=0;
+CScrollingViewport* PViewportListeningToMouseModel=0;
+ComponentNode* PreviousSelectedHeadModel=0;
 union FixtureMethod {
  CComponent::DraggedMethod Drag;
  CComponent::ScrollBarMethod Bar;
@@ -651,8 +651,8 @@ static float expectedOffset,expectedDelta;
 static EEvent expectedEvent;
 struct ComponentDouble:CComponent {
  ComponentDouble(){VTable=componentTable;}
- bool Drag(){++dragCalls;++sequence;if(changeActive)g_pActiveScrollingViewport=0;return dragged;}
- CComponent* Bar(){++barCalls;++sequence;if(changeHead)g_ActiveListHead=replacementHead;return returnedBar;}
+ bool Drag(){++dragCalls;++sequence;if(changeActive)PViewportListeningToMouseModel=0;return dragged;}
+ CComponent* Bar(){++barCalls;++sequence;if(changeHead)PreviousSelectedHeadModel=replacementHead;return returnedBar;}
  void Delta(const C2DVector& delta,float time,bool linear){++deltaCalls;++sequence;if(this!=expectedDeltaObject||delta.X!=0||delta.Y!=expectedDelta||time!=0||linear)good=0;}
 };
 struct ViewportDouble:CScrollingViewport {
@@ -677,20 +677,20 @@ int main(){using namespace NUISystem;
  ComponentNode head,node,otherHead,otherNode;head.Next=&node;node.Next=&head;node.Data=&list;otherHead.Next=&otherNode;otherNode.Next=&otherHead;otherNode.Data=&list2;replacementHead=&otherHead;
  const long counts[]={0,1,-1,7,-7,2147483647L,-2147483647L};
  for(int hasBar=0;hasBar<2;++hasBar)for(int i=0;i<7;++i){
-  reset();manager.DescriptionScrollingOffset=91;viewport.PScrollBar=hasBar?&bar:0;g_pActiveScrollingViewport=&viewport;expectedViewport=&viewport;
+  reset();manager.DescriptionScrollingOffset=91;viewport.PScrollBar=hasBar?&bar:0;PViewportListeningToMouseModel=&viewport;expectedViewport=&viewport;
   expectedOffset=(counts[i]>0?counts[i]:-counts[i])*2.0f;expectedEvent=counts[i]>0?ScrollForward:ScrollBackward;
   // The callback can clear the global, but the captured viewport must supply speed.
   changeActive=hasBar!=0;manager.ScrollMenu(counts[i]);
   CHECK(dragCalls==hasBar&&speedCalls==1&&eventCalls==1&&barCalls==0&&deltaCalls==0);
   CHECK(manager.DescriptionScrollingOffset==(counts[i]>0?-1.0f:123.0f));
  }
- reset();viewport.PScrollBar=&bar;g_pActiveScrollingViewport=&viewport;dragged=true;manager.DescriptionScrollingOffset=91;manager.ScrollMenu(1);CHECK(dragCalls==1&&speedCalls==0&&eventCalls==0&&manager.DescriptionScrollingOffset==91);
- reset();g_pActiveScrollingViewport=0;g_ActiveListHead=&head;head.Next=&head;manager.ScrollMenu(1);CHECK(sequence==0);head.Next=&node;
+ reset();viewport.PScrollBar=&bar;PViewportListeningToMouseModel=&viewport;dragged=true;manager.DescriptionScrollingOffset=91;manager.ScrollMenu(1);CHECK(dragCalls==1&&speedCalls==0&&eventCalls==0&&manager.DescriptionScrollingOffset==91);
+ reset();PViewportListeningToMouseModel=0;PreviousSelectedHeadModel=&head;head.Next=&head;manager.ScrollMenu(1);CHECK(sequence==0);head.Next=&node;
  for(int mode=0;mode<4;++mode)for(int i=0;i<7;++i){
-  reset();g_pActiveScrollingViewport=0;g_ActiveListHead=&head;returnedBar=(mode&1)?&bar:0;changeHead=(mode&2)!=0;
+  reset();PViewportListeningToMouseModel=0;PreviousSelectedHeadModel=&head;returnedBar=(mode&1)?&bar:0;changeHead=(mode&2)!=0;
   expectedDeltaObject=changeHead?&list2:&list;expectedDelta=counts[i]*25.0f;
   manager.ScrollMenu(counts[i]);CHECK(barCalls==1&&dragCalls==((mode&1)?1:0)&&deltaCalls==1&&speedCalls==0&&eventCalls==0);
  }
- reset();g_ActiveListHead=&head;returnedBar=&bar;dragged=true;manager.ScrollMenu(-1);CHECK(barCalls==1&&dragCalls==1&&deltaCalls==0);
+ reset();PreviousSelectedHeadModel=&head;returnedBar=&bar;dragged=true;manager.ScrollMenu(-1);CHECK(barCalls==1&&dragCalls==1&&deltaCalls==0);
  CHECK(good);puts("0041da2d_TEST PASS");return 0;
 }

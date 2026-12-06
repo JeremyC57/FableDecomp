@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??1CReactionMatchList@@QAE@XZ	004ab420	004ac800	row-local list stand-in (in no PDB name set); its one emitter 0x004AC800 now calls ??1?$_List_base@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAE@XZ (0x0067CE50 emits only the separate ??4CReactionMatchList line, nm-checked)
+delete	?clear@COpinionSourceList@@QAEXXZ	0043f230	004ac800	row-local list stand-in; its one emitter 0x004AC800 now calls ?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ, already bound to 0043f230 (witness 0x00441C20)

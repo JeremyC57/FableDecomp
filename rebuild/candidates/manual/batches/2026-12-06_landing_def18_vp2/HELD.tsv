@@ -1,0 +1,8 @@
+address	leaf / unit	verdict	reason
+0062a180	?EAControlledCreaturePlayerInteraction@CWorld@@QAEXPBVCGameEvent@@@Z	NOT RUN (context)	1,492 B; scope 3, after def19 + vp2
+0062ae50	?EAControlledCreatureZTarget@CWorld@@QAEXPBVCGameEvent@@@Z (agentDEF17/held/0062ae50)	HELD DIFFER (132 v 126 insns)	no new lever (DEF17 recompiled; register choice); not re-attempted
+0062d190	?EAUseProjectileWeaponThirdPerson@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (not re-attempted)	30 builds by DEF9 / DEF10 (al v dl); no lever outside their VARIANTS.txt
+0062b8e0 0062bb70	CWorld::EAControlledCreatureUnsheathe*	HELD (not authored)	T3 nf423 (0x005CC091 stand-in), as DEF17
+0062cbb0	?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (not authored)	CThing-family headers (BEH) + GetRandom, as DEF17
+0040efb0	agentDEF17 runs/d18b	HELD (T3 nf300 family; landing_def17_d18 ruling 2)	lands with the nf300 family
+(t1b quest-script rows)	$S/w23/t1b_unlanded.tsv	NOT RUN (context)	scope 4

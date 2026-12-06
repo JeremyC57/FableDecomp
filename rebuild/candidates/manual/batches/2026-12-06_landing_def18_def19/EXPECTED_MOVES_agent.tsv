@@ -1,0 +1,3 @@
+address	from	to	why
+004ab420	split_unknown	agree_std	its made-up ??1CReactionMatchList binder line is deleted (0x004AC800 now emits the STLport ~_List_base<CReactionMatch*> self spelling; the lander derived line ~_List_base -> 004ab420, witness 0x004AC800, no longer conflicts)
+00678250	agree_std	agree_pdb	self now the Ego_r + FableWin TransferBinaryOut spelling; 0x0067BFB0 binds the same (the lander derived line, kept now that the self agrees)

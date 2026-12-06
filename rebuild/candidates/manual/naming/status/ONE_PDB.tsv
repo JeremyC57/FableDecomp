@@ -7181,6 +7181,7 @@ address	set	witnessed_by_other_row	symbol
 01244e84	egod	y	??_7CThingPhysical@@6B@
 01244f7c	egod	y	??_7CThingGameObject@@6B@
 0124509c	egod	y	??_7CThingBuilding@@6B@
+012451bc	egod	y	??_7CThingVillage@@6B@
 012452dc	egod	y	??_7CThingHolySite@@6B@
 012453fc	egod	y	??_7CThingSwitch@@6B@
 01245524	egod	y	??_7CThingMarker@@6B@

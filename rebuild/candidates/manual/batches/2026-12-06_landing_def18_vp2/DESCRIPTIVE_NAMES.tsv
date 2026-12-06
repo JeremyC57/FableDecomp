@@ -1,0 +1,2 @@
+address	descriptive_name	basis	action
+013b8aac	?g_pActiveScrollingViewport@NUISystem@@3PAVCScrollingViewport@1@A	style	DELETE (runs/vp2): the address now carries Ego_d ?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A (one PDB set)

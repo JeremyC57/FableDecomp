@@ -8,6 +8,11 @@
 // ~CScrollingViewport (0x0053E950) defined here makes the compiler emit ??_G and both thunks.
 // Callees: ??_GCScrollingViewport@NUISystem@@UAEPAXI@Z 0x0053FC30.
 // Header: engine/NUISystem_CScrollingViewport.h (new).
+// PRIORITY def8 (DEF18, 0x013B8AAC campaign run 2): the listening viewport is the Ego_d protected static
+//   ?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A (one PDB set; FableWin.pdb accessors Get/SetPViewportListeningToMouse)
+//   through engine/NUISystem_CScrollingViewport.h FABLE_RETAIL_NUISYSTEM_CSCROLLINGVIEWPORT_PVIEWPORTLISTENINGTOMOUSE (was the made-up
+//   NUISystem::g_pActiveScrollingViewport).
+#define FABLE_RETAIL_NUISYSTEM_CSCROLLINGVIEWPORT_PVIEWPORTLISTENINGTOMOUSE
 #include "engine/NUISystem_CScrollingViewport.h"
 #include "engine/NUISystem_CManager.h"
 NUISystem::CScrollingViewport::~CScrollingViewport()

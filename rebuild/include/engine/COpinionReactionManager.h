@@ -61,6 +61,13 @@ private:
 public:
     COpinionReactionManager(const CWorld& world);                        // 0x007004B0
 #endif
+#ifdef FABLE_RETAIL_COPINIONREACTIONMANAGER_DTOR
+    // Opt-in (agent DEF18, row 0x004AC800): Ego_r.pdb 0x004B3890 / FableWin.pdb 0x01B5A750 ??1COpinionReactionManager@@QAE@XZ, user-declared
+    // public in both type records (not compiler-generated), out of line in retail at 0x004AC800 (callers: ??_G 0x004ACA70, the
+    // CCountedPointer deleter 0x004AD600). Declaration only.
+public:
+    ~COpinionReactionManager();                                          // 0x004AC800
+#endif
 public:
 #if defined(FABLE_RETAIL_COPINIONREACTIONMANAGER_ATTITUDETOPLAYER) && !defined(FABLE_RETAIL_CTCWIFE_MARRY)
     // Retail opt-in (wf7, row 0x007735D0 CTCShop::GetAttitudeBuyPriceMultiplier): Ego_r.pdb

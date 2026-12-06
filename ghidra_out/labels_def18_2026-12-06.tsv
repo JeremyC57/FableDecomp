@@ -1,0 +1,4 @@
+address	name	evidence
+00678250	CPersistTraits<std::list<CReactionMatch *> >::TransferBinaryOut	Landed self (PDB), landing_def18_def19
+004ac800	COpinionReactionManager::~COpinionReactionManager	Landed self (PDB), landing_def18_def19
+013b8aac	NUISystem::CScrollingViewport::PViewportListeningToMouse	Table binding (Ego_d), landing_def18_vp2

@@ -284,7 +284,7 @@ address	symbol	status	leaf_given
 0041cfb2	?GetTextBySymbol@@YG?AVCWideString@@ABVCCharString@@@Z	RELOCATION_MATCH	GetTextBySymbol
 0041d03c	?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z	RELOCATION_MATCH	?RenderErrorMessage@CManager@NUISystem@@QAEXAAVCIEngine@@@Z
 0041d8e7	?GetMiscThingsDef@CManager@NUISystem@@UAE?AV?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@XZ	RELOCATION_MATCH	GetMiscThingsDef
-0041da2d	?ScrollMenu@CManager@NUISystem@@QAEXJ@Z	RELOCATION_MATCH	ScrollMenu
+0041da2d	?ScrollMenu@CManager@NUISystem@@QAEXJ@Z	RELOCATION_MATCH	?ScrollMenu@CManager@NUISystem@@QAEXJ@Z
 0041df10	?SetInput@CManager@NUISystem@@QAEXW4EInputType@12@@Z	RELOCATION_MATCH	SetInput
 0041e10d	?IsKeyHeld@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	RELOCATION_MATCH	IsKeyHeld
 0041e61b	?ShowErrorMessageOnInstance@CManager@NUISystem@@SIXJ@Z	RELOCATION_MATCH	AddChild
@@ -2412,7 +2412,7 @@ address	symbol	status	leaf_given
 004ac4e0	??1CRetailTree_erase004aa650@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase004aa650@
 004ac700	??_GSPairCMember_0099eae0CountedPointer_004ac700@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_SPairCMember_0099eae0CountedPointer_004ac700
 004ac780	??_GCPairCounted_004ac780@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CPairCounted_004ac780
-004ac800	??1COpinionReactionManager@@QAE@XZ	RELOCATION_MATCH	??1COpinionReactionManager
+004ac800	??1COpinionReactionManager@@QAE@XZ	RELOCATION_MATCH	??1COpinionReactionManager@@QAE@XZ
 004ac860	?insert@?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@_N@2@ABVCCharString@@@Z	RELOCATION_MATCH	?insert@?$set@VCCharString@@
 004ac8a0	??1CRetailTree_erase004a9cb0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase004a9cb0@
 004ac8f0	??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ
@@ -7523,7 +7523,7 @@ address	symbol	status	leaf_given
 00677810	??1CReactionFrequencyTraitsArray@@QAE@XZ	RELOCATION_MATCH	??1CReactionFrequencyTraitsArray
 00677840	?TransferBinaryOut@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXAAVCDataOutputStream@@ABVCReactionFrequencyTraitsArray@@@Z	RELOCATION_MATCH	TransferBinaryOut
 006778a0	?TransferBinaryIn@?$CPersistTraits@VCReactionFrequencyTraitsArray@@@@QAEXPAVCDataInputStream@@PAVCReactionFrequencyTraitsArray@@@Z	RELOCATION_MATCH	TransferBinaryIn
-00678250	?TransferBinaryOut@?$CPersistTraits@V?$list@PAVCReactionMatch@@@std@@@@QBEXAAVCDataOutputStream@@ABV?$list@PAVCReactionMatch@@@std@@@Z	RELOCATION_MATCH	TransferBinaryOut
+00678250	?TransferBinaryOut@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	RELOCATION_MATCH	?TransferBinaryOut@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z
 006782b0	?TransferBinaryIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@
 0067a450	??_GCReactionMatch@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 0067a470	??_GCReactionMatch@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
@@ -29243,3 +29243,8 @@ address	symbol	status	leaf_given
 00431e40	??_GCFrontEndDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFrontEndDef@@UAEPAXI@Z
 00679740	?Transfer@COpinionReactionManagerDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@COpinionReactionManagerDef@@UAEXAAVCPersistContext@@@Z
 0083bf90	?Save@CThingSwitch@@UAEXAAVCCharString@@@Z	RELOCATION_MATCH	?Save@CThingSwitch@@UAEXAAVCCharString@@@Z
+0053e950	??1CScrollingViewport@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CScrollingViewport@NUISystem@@UAE@XZ
+0053ebf0	?ChangeState@CScrollingViewport@NUISystem@@UAEXK@Z	RELOCATION_MATCH	?ChangeState@CScrollingViewport@NUISystem@@UAEXK@Z
+0053fc10	??_ECScrollingViewport@NUISystem@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECScrollingViewport@NUISystem@@W3AEPAXI@Z
+0053fc20	??_ECScrollingViewport@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECScrollingViewport@NUISystem@@WBI@AEPAXI@Z
+0053fc30	??_GCScrollingViewport@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCScrollingViewport@NUISystem@@UAEPAXI@Z

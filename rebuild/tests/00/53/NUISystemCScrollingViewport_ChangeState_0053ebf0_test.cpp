@@ -28,7 +28,7 @@ struct CScrollBarComponent : IViewportPrimary, CObserver {
 
 namespace NUISystem {
 class CScrollingViewport;
-CScrollingViewport* g_pActiveScrollingViewport;
+CScrollingViewport* PViewportListeningToMouseModel;
 
 class CScrollingViewport : public CChangingStateComponent { public:
     CScrollBarComponent* PScrollBar;                     // +0x188
@@ -44,8 +44,8 @@ void CScrollingViewport::ChangeState(unsigned long state)
     switch (state) {
     case 0:
         CManager::GetInstance()->RemoveObserver(this);
-        if (g_pActiveScrollingViewport == this)
-            g_pActiveScrollingViewport = 0;
+        if (PViewportListeningToMouseModel == this)
+            PViewportListeningToMouseModel = 0;
         CChangingStateComponent::ChangeState(state);
         if (PScrollBar)
             CManager::GetInstance()->RemoveObserver(PScrollBar);
@@ -58,8 +58,8 @@ void CScrollingViewport::ChangeState(unsigned long state)
         ObserveEvent(6);
         ObserveEvent(7);
         ObserveEvent(0x19);
-        if (g_pActiveScrollingViewport == 0)
-            g_pActiveScrollingViewport = this;
+        if (PViewportListeningToMouseModel == 0)
+            PViewportListeningToMouseModel = this;
         CChangingStateComponent::ChangeState(state);
         if (PScrollBar) {
             CManager::GetInstance()->AddObserver(PScrollBar);
@@ -83,17 +83,17 @@ int main()
     using namespace NUISystem;
     static CScrollingViewport v; static CScrollBarComponent bar, outside;
     v.PScrollBar = &bar; v.PScrollBarOutside = 0; v.count = 0; bar.count = 0; v.baseCalls = 0;
-    g_manager.n = 0; g_pActiveScrollingViewport = 0;
+    g_manager.n = 0; PViewportListeningToMouseModel = 0;
     v.ChangeState(1);
     bool ok = g_manager.n == 2 && has(static_cast<CObserver*>(&v)) && has(&bar) && v.count == 3 && v.events[0] == 6
            && v.events[1] == 7 && v.events[2] == 0x19 && bar.count == 1 && bar.events[0] == 0x19
-           && g_pActiveScrollingViewport == &v && v.baseState == 1 && v.baseCalls == 1;
+           && PViewportListeningToMouseModel == &v && v.baseState == 1 && v.baseCalls == 1;
     v.ChangeState(2);                                   // other states only reach the base
     ok = ok && g_manager.n == 2 && v.baseState == 2 && v.baseCalls == 2;
     v.PScrollBarOutside = &outside; outside.count = 0;
     g_manager.list[g_manager.n++] = &outside;
     v.ChangeState(0);
-    ok = ok && g_manager.n == 0 && g_pActiveScrollingViewport == 0 && v.baseState == 0 && v.baseCalls == 3;
+    ok = ok && g_manager.n == 0 && PViewportListeningToMouseModel == 0 && v.baseState == 0 && v.baseCalls == 3;
     if (!ok) { std::printf("0053ebf0_TEST FAIL\n"); return 1; }
     std::printf("0053ebf0_TEST PASS\n");
     return 0;

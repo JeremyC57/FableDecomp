@@ -2445,7 +2445,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2818	c666	007fc210	?CreateTentacles@CTCKraken@@AAEXXZ	closed	
 2819	c666	007fb150	?EndHeadEffects@CTCKraken@@QAEXXZ	closed	
 2820	c666	006a62e0	?InternalModifyHealth@CThingPhysical@@AAEXM_N@Z	partial	InternalModifyHealth
-2821	c666	006a6880	?WorldUpdate@CThingPhysical@@UAE_NXZ	partial	?Helper1@CThingCreatureBase@@QAE_NXZ
+2821	c666	006a6880	?WorldUpdate@CThingPhysical@@UAE_NXZ	closed	
 2822	c666	004c8050	?WorldUpdate@CThing@@UAE_NXZ	closed	
 2823	c666	0071c260	?KillParticles@CTCHeroMorph@@QAEXXZ	closed	
 2824	c666	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
@@ -10579,7 +10579,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13417	land1123nf310	007660c0	?HasAugmentationOfType@CTCObjectAugmentations@@QBE_NW4EObjectAugmentationType@@@Z	partial	HasAugmentationOfType
 13418	land1123nf310	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z || ??0CThing@N_004c9030@@QAE@J@Z
 13420	land1123nf309	009d54e0	?IsFinished@CBankFileAsyncData@@QBE_NXZ	partial	?IsFinished@CBankFileAsyncData@@QAE_NXZ
-13421	land1123nf309	00838ba0	?WorldUpdate@CThingGameObject@@UAE_NXZ	partial	?GetState@CThingHolySite@@QAEEXZ || ?GetState@CThingMarker@@QAEEXZ || ?GetState@CThingPhysicalSwitch@@QAEEXZ || EditWorldUpdate
+13421	land1123nf309	00838ba0	?WorldUpdate@CThingGameObject@@UAE_NXZ	closed	
 13422	land1123nf309	008fcf90	?GetPlayerManager@CAIStateGroupBase@@IBEAAVCPlayerManager@@XZ	partial	?GetPPlayerManager@CAIStateGroupMinionGuardReactToBribeMethods@@QAEPAVCPlayerManager@@XZ || ?GetPPlayerManager@CAIStateGroup_BanditKingCharge@@QAEPAVCPlayerManager@@XZ || ?GetPPlayerManager@CAIStateGroup_BanditKingLunge@@QAEPAVCPlayerManager@@XZ || ?GetPPlayerManager@CAIStateGroup_BanditKingThrowWeapons@@QAEPAVCPlayerManager@@XZ || ?GetPPlayerManager@CAIStateGroup_HoverHornetQueen@@QAEPAVCPlayerMa
 13423	land1123nf313	0097e330	?SetPushableByHero@CAIStateGroupBase@@IAEX_N@Z	closed	
 13424	land1123nf312	006af640	?GetBoundingInfo@CTCPhysicsBase@@QBEXAAVC3DVector@@AAM@Z	closed	
@@ -11157,10 +11157,10 @@ line	tag	address	correct_symbol	status	other_spellings
 14069	PRIORITY beh21	006a4cf0	?OnDie@CThingPhysical@@MAEXXZ	partial	_Forward
 14070	PRIORITY beh21	006a5af0	?SerialiseGameState@CThingPhysical@@UAE_NAAVCPersistContext@@@Z	partial	?SerialiseGameState@CThingPhysical@@QAE_NPAVCPersistContext@@@Z
 14071	PRIORITY beh21	006a4d20	?OnCreate@CThingPhysical@@MAE_NXZ	closed	
-14072	PRIORITY beh21	006a6880	?WorldUpdate@CThingPhysical@@UAE_NXZ	partial	?Helper1@CThingCreatureBase@@QAE_NXZ
+14072	PRIORITY beh21	006a6880	?WorldUpdate@CThingPhysical@@UAE_NXZ	closed	
 14073	PRIORITY beh21	004c73b0	??3CThing@@KIXPAX@Z	partial	??3CThingGameObject@@SIXPAX@Z || ?CThingPhysicalSwitch_del@@YIXPAX@Z || ?DeleteHelper@CThingBuilding@@QAEXXZ || ?Free@CThingObject@@QAEXXZ || ?FreeSelf@CThingPhysical@@QAEXXZ || ?free_this@CThingCreatureBase@@QAEXXZ || ?mesh_free@@YIXPAX@Z || ?op_delete_4c73b0@@YIXPAVCThingHolySite@@@Z
 14075	PRIORITY def19	00678250	?TransferBinaryOut@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QBEXAAVCDataOutputStream@@ABV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	open	TransferBinaryOut
 14076	PRIORITY def19	004ac800	??1COpinionReactionManager@@QAE@XZ	open	??1COpinionReactionManager
-14079	PRIORITY beh22	0083b390	??1CThingVillage@@UAE@XZ	no_binding	
-14080	PRIORITY beh22	00838ba0	?WorldUpdate@CThingGameObject@@UAE_NXZ	partial	?GetState@CThingHolySite@@QAEEXZ || ?GetState@CThingMarker@@QAEEXZ || ?GetState@CThingPhysicalSwitch@@QAEEXZ || EditWorldUpdate
+14079	PRIORITY beh22	0083b390	??1CThingVillage@@UAE@XZ	closed	
+14080	PRIORITY beh22	00838ba0	?WorldUpdate@CThingGameObject@@UAE_NXZ	closed	
 14081	PRIORITY beh22	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z || ??0CThing@N_004c9030@@QAE@J@Z

@@ -11,13 +11,13 @@ static int g_baseDestroyed = 0;
 struct IPrimary { virtual ~IPrimary() {} };
 struct CViewport : IPrimary, CObserver { virtual ~CViewport() { ++g_baseDestroyed; } };
 struct CScrollingViewport;
-static CScrollingViewport* g_pActiveScrollingViewport = 0;
+static CScrollingViewport* PViewportListeningToMouseModel = 0;
 struct CScrollingViewport : CViewport {
     virtual ~CScrollingViewport()
     {
         GetInstance()->RemoveObserver(this);
-        if (g_pActiveScrollingViewport == this)
-            g_pActiveScrollingViewport = 0;
+        if (PViewportListeningToMouseModel == this)
+            PViewportListeningToMouseModel = 0;
     }
 };
 int main()
@@ -25,12 +25,12 @@ int main()
     g_manager.m_removed = 0; g_manager.m_removes = 0;
     CScrollingViewport* a = new CScrollingViewport;
     CScrollingViewport* b = new CScrollingViewport;
-    g_pActiveScrollingViewport = b;
+    PViewportListeningToMouseModel = b;
     CObserver* aObserver = a;
     delete a;
-    if (g_manager.m_removed != aObserver || g_manager.m_removes != 1 || g_pActiveScrollingViewport != b || g_baseDestroyed != 1) { std::printf("0053fc30_TEST FAIL\n"); return 1; }
+    if (g_manager.m_removed != aObserver || g_manager.m_removes != 1 || PViewportListeningToMouseModel != b || g_baseDestroyed != 1) { std::printf("0053fc30_TEST FAIL\n"); return 1; }
     delete b;
-    if (g_manager.m_removes != 2 || g_pActiveScrollingViewport != 0 || g_baseDestroyed != 2) { std::printf("0053fc30_TEST FAIL\n"); return 1; }
+    if (g_manager.m_removes != 2 || PViewportListeningToMouseModel != 0 || g_baseDestroyed != 2) { std::printf("0053fc30_TEST FAIL\n"); return 1; }
     std::printf("0053fc30_TEST PASS\n");
     return 0;
 }

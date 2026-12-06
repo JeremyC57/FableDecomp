@@ -1738,3 +1738,4 @@ date	account	item	kind	status	note
 2026-12-06	A	DEF17 runs d18 (0x0067BFB0 Transfer<list<CReactionMatch*>>, 0x004AB420 ~_List_base); d18b held on T3 nf300	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH21 runs rsG (0x00838A40 OnCreate group, T3 nf305 port) and rsV (0x005299C0 CThingVillage ctor, T3 nf374 port); held_rsVd held	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH22 runs held_rsVd (~CThingVillage 0x0083B390 + ??_GCThingVillage 0x00529A40, R-LINKORDER-1) and rsW (0x00838BA0 WorldUpdate group, T3 nf315 / nf386)	naming	done	agent finished; coordinator lands
+2026-12-06	A	DEF18 runs def19 (0x00678250, 0x004AC800) and vp2 (0x013B8AAC campaign run 2: 6 rows)	naming	done	agent finished; coordinator lands

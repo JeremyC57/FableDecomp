@@ -1,0 +1,2 @@
+action	file	line	note
+delete	rebuild/oracles/descriptive_names.tsv	013b8aac	?g_pActiveScrollingViewport@NUISystem@@3PAVCScrollingViewport@1@A	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings	hand step (apply_table takes TABLE_CHANGES only): 0x013B8AAC now carries Ego_d ?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A (one PDB set); EXPECTED_MOVES depends on it

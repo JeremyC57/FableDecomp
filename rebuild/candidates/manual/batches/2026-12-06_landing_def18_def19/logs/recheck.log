@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004ac800   RELOCATION_MATCH PASS   ~COpinionReactionManager
+00678250   RELOCATION_MATCH PASS   TransferBinaryOut
+
+WINS: 2
+  004ac800 RELOCATION_MATCH COpinionReactionManager::??1COpinionReactionManager@@QAE@XZ
+  00678250 RELOCATION_MATCH CPersistTraits<std::list<CReactionMatch*> >::?TransferBinaryOut@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCDataOutputStream@@ABV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z

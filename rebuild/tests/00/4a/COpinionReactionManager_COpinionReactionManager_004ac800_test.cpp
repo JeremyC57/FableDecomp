@@ -9,21 +9,21 @@ template<class T> class CDefPointer { public:
 };
 struct CBaseIntelligentPointer { virtual ~CBaseIntelligentPointer() { g_log[g_n++] = id; } int id; };
 template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public: };
-struct CReactionMatchList { void* _M_node; ~CReactionMatchList() { g_log[g_n++] = 30; } };
-struct COpinionSourceList {
+struct ReactionListModel { void* _M_node; ~ReactionListModel() { g_log[g_n++] = 30; } };
+struct OpinionSourceListModel {
     void* _M_node;
     void clear() { g_log[g_n++] = 20; }
-    ~COpinionSourceList() { clear(); if (_M_node) { g_log[g_n++] = 21; std::free(_M_node); } }
+    ~OpinionSourceListModel() { clear(); if (_M_node) { g_log[g_n++] = 21; std::free(_M_node); } }
 };
 class CWorld; class CThing; class CThingAICreature; class COpinionReactionManagerDef;
 class COpinionReactionManager {
 public:
     CDefPointer<const COpinionReactionManagerDef> PDef; CWorld* World; bool ReactionFlagsTemp[79];
-    CReactionMatchList Reactions; long AttitudeCondition[79]; long TargetingCondition[79]; unsigned long PreReactionDelaySeconds[79];
+    ReactionListModel Reactions; long AttitudeCondition[79]; long TargetingCondition[79]; unsigned long PreReactionDelaySeconds[79];
     bool BlockFurtherReactionsFlags[79]; bool AllowSpeechOnNonPureAISpeaker[79]; bool AllowWhileCarrying[79];
     bool AllowWhileFollowingPlayer[79]; bool FurtherReactionsBlocked; unsigned long ReactionReenableFrame; bool AttitudeMask[79];
     long DeedReactionSpeechPlaying[92];
-    CIntelligentPointer<CThing> PThingOpinionSource; COpinionSourceList OpinionSourcesList;
+    CIntelligentPointer<CThing> PThingOpinionSource; OpinionSourceListModel OpinionSourcesList;
     CIntelligentPointer<const CThingAICreature> DebugCreature;
     ~COpinionReactionManager() { }
 };

@@ -1,0 +1,32 @@
+--- a/rebuild/include/engine/NUISystem_CScrollingViewport.h	2026-12-06 17:10:00.288238743 +0000
++++ b/rebuild/include/engine/NUISystem_CScrollingViewport.h	2026-12-06 17:34:05.354282105 +0000
+@@ -28,8 +28,17 @@
+     virtual void ScrollChildren(bool);                      // slot 143
+     virtual float GetScrollingSpeed();                      // slot 144
+     CComponent* GetPScrollBar() { return PScrollBar; }
++#ifdef FABLE_RETAIL_NUISYSTEM_CSCROLLINGVIEWPORT_PVIEWPORTLISTENINGTOMOUSE
++    // Opt-in (agent DEF18, PRIORITY def8, 0x013B8AAC campaign run 2): the listening viewport is the protected static data member
++    // Ego_d ?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A (one PDB set), read and written by FableWin.pdb's
++    // static __fastcall accessors ?GetPViewportListeningToMouse@..@SIPAV12@XZ / ?SetPViewportListeningToMouse@..@SIXPAV12@@Z (inline
++    // in retail). Same accessors, same code; only the global's spelling changes (the #else block keeps g_pActiveScrollingViewport).
++    static CScrollingViewport* __fastcall GetPViewportListeningToMouse() { return PViewportListeningToMouse; }
++    static void __fastcall SetPViewportListeningToMouse(CScrollingViewport* viewport) { PViewportListeningToMouse = viewport; }
++#else
+     static CScrollingViewport* __fastcall GetPViewportListeningToMouse() { return g_pActiveScrollingViewport; }
+     static void __fastcall SetPViewportListeningToMouse(CScrollingViewport* viewport) { g_pActiveScrollingViewport = viewport; }
++#endif
+ protected:
+     float ScrollingSpeed;                                   // +0x174
+     C2DBoxF Window;                                         // +0x178
+@@ -38,7 +47,10 @@
+     bool Changed;                                           // +0x190
+     float OffsetToUseAbove;                                 // +0x194
+     float OffsetToUseUnder;                                 // +0x198
++#ifdef FABLE_RETAIL_NUISYSTEM_CSCROLLINGVIEWPORT_PVIEWPORTLISTENINGTOMOUSE
++    static CScrollingViewport* PViewportListeningToMouse;   // 0x013B8AAC (Ego_d; no instance storage)
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CScrollingViewport)==0x19c);
++FABLE_STATIC_ASSERT_AT(42, sizeof(CScrollingViewport)==0x19c);
+ }
+ #endif

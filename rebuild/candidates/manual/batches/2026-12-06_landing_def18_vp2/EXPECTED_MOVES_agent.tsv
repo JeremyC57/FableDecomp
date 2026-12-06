@@ -1,0 +1,2 @@
+address	from	to	why
+013b8aac	agree_descriptive	agree_pdb	every landed emitter now emits Ego_d ?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A; the made-up g_pActiveScrollingViewport binder line and its descriptive_names line are deleted and the lander derived line (PViewportListeningToMouse -> 013b8aac, witness 0x0041DA2D) is kept by slotscreen
