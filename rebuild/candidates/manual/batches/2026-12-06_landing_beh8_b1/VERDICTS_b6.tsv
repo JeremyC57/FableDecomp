@@ -1,0 +1,2 @@
+address	class	verdict	reason_or_blocker	headers_touched
+009028e3	CAIStateGroup_MinionReactToCrimeFromSleep	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionReactToCrime.h

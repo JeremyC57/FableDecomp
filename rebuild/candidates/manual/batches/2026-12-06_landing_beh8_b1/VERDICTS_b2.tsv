@@ -1,0 +1,4 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00902392	CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MeleeCombatNearbyBase.h;engine/CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose.h
+00902db9	CAIStateGroup_MeleeCombatNearby	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MeleeCombatNearbyBase.h;engine/CAIStateGroup_MeleeCombatNearby.h
+00901f0d	CAIStateGroup_MinionSleep	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionSleep.h

@@ -1,0 +1,4 @@
+address	class	verdict	reason_or_blocker	headers_touched
+008ff90e	CAIStateGroup_BirdStartled	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_BirdStartled.h;engine/CAIStateGroup_FlyingThingBase.h
+008ff84e	CAIStateGroup_SmallBirdWander	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_FlyingThingBase.h
+00902acc	CAIStateGroup_DeedReactionRootFromSleep	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-

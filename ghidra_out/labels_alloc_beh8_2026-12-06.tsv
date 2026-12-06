@@ -1,0 +1,21 @@
+address	name	evidence
+005272e0	CThingAICreature::Alloc	Leaf symbol of the landed source (?Alloc@CThingAICreature@@SIPAVCClass@@XZ), PDB
+00527340	CThingSoundEmitter::Alloc	Leaf symbol of the landed source (?Alloc@CThingSoundEmitter@@SIPAVCClass@@XZ), PDB
+00527360	CThingTrackNode::Alloc	Leaf symbol of the landed source (?Alloc@CThingTrackNode@@SIPAVCClass@@XZ), PDB
+00527380	CThingNoise::Alloc	Leaf symbol of the landed source (?Alloc@CThingNoise@@SIPAVCClass@@XZ), PDB
+0052ac70	CThingVillage::Alloc	Leaf symbol of the landed source (?Alloc@CThingVillage@@SIPAVCClass@@XZ), PDB
+0052b880	CThingPlayerCreature::Alloc	Leaf symbol of the landed source (?Alloc@CThingPlayerCreature@@SIPAVCClass@@XZ), PDB
+008fed9b	CAIStateGroup_MinionGuardFollowPlayer::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_MinionGuardFollowPlayer@@SIPAVCAIStateGroupBase@@XZ), PDB
+008ff3d8	CAIStateGroup_MinionGuardHeardYellForHelp::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_MinionGuardHeardYellForHelp@@SIPAVCAIStateGroupBase@@XZ), PDB
+008ff84e	CAIStateGroup_SmallBirdWander::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_SmallBirdWander@@SIPAVCAIStateGroupBase@@XZ), PDB
+008ff90e	CAIStateGroup_BirdStartled::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_BirdStartled@@SIPAVCAIStateGroupBase@@XZ), PDB
+0090196a	CAIStateGroup_Drunk::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_Drunk@@SIPAVCAIStateGroupBase@@XZ), PDB
+00901bd3	CAIStateGroup_WifeGiveYouGift::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_WifeGiveYouGift@@SIPAVCAIStateGroupBase@@XZ), PDB
+00901c13	CAIStateGroup_OpenAndCloseShop::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_OpenAndCloseShop@@SIPAVCAIStateGroupBase@@XZ), PDB
+00901f0d	CAIStateGroup_MinionSleep::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_MinionSleep@@SIPAVCAIStateGroupBase@@XZ), PDB
+0090215c	CAIStateGroup_MinionSitAtWork::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_MinionSitAtWork@@SIPAVCAIStateGroupBase@@XZ), PDB
+009021a4	CAIStateGroup_MinionSitAtSchool::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_MinionSitAtSchool@@SIPAVCAIStateGroupBase@@XZ), PDB
+00902392	CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@SIPAVCAIStateGroupBase@@XZ), PDB
+009028e3	CAIStateGroup_MinionReactToCrimeFromSleep::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_MinionReactToCrimeFromSleep@@SIPAVCAIStateGroupBase@@XZ), PDB
+00902acc	CAIStateGroup_DeedReactionRootFromSleep::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_DeedReactionRootFromSleep@@SIPAVCAIStateGroupBase@@XZ), PDB
+00902db9	CAIStateGroup_MeleeCombatNearby::Alloc	Leaf symbol of the landed source (?Alloc@CAIStateGroup_MeleeCombatNearby@@SIPAVCAIStateGroupBase@@XZ), PDB

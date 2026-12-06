@@ -28,8 +28,12 @@ class CThingAICreature;
 class CWorld;
 class CAIStateGroup_MinionReactToCrime : public CAIStateGroupBase {
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIME_R1_IMPLICIT_CTOR   // agent BEH8 (row 0x009028E3 Alloc), R1: Ego_r + FableWin mark this ctor compiler-generated; the macro drops it
     CAIStateGroup_MinionReactToCrime();
+#endif
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIME_R1_IMPLICIT_DTOR   // agent BEH8 (row 0x009028E3 Alloc), R1: Ego_r + FableWin mark this dtor compiler-generated (public virtual); the macro drops it
     virtual ~CAIStateGroup_MinionReactToCrime();
+#endif
     virtual void OnActivate();
     virtual bool IsStillValid() const;
     virtual void OnReplace();                                            // slot 10 0x00958B20

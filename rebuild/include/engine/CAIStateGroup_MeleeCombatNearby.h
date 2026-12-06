@@ -46,6 +46,15 @@ public:
 // retail 0x0096E700 landed) and ?IsEnemyCreatureNearCombatPosition@..@@ABE_NXZ (0x00993440, retail 0x0096E830, in the same order).
 // Needs engine/CAIStateGroup_MeleeCombatNearbyBase.h with its opt-in first. The flattened layout below stays the default.
 class CAIStateGroup_MeleeCombatNearby : public CAIStateGroup_MeleeCombatNearbyBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBY_R1_DECLS   // agent BEH8 (row 0x00902DB9 Alloc, R1 vftable gate): the retail vftable 0x0128D05C slots bound to CAIStateGroup_MeleeCombatNearby spellings the branch lacks; declarations only
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                   // row 0x00902DB9
+protected:
+    virtual enum EAIStateGroupType GetStateGroupType() const;           // slot 8 0x0090234E ?GetStateGroupType@CAIStateGroup_MeleeCombatNearby@@MBE?AW4EAIStateGroupType@@XZ
+    virtual void Cleanup();                                             // slot 9 0x0096EDB0 ?Cleanup@CAIStateGroup_MeleeCombatNearby@@MAEXXZ
+    virtual void Update();                                              // slot 12 0x0096EE90 ?Update@CAIStateGroup_MeleeCombatNearby@@MAEXXZ
+private:
+#endif
     bool IsEnemyCreatureInCombatPosition() const;                      // 0x0096E700
     bool IsEnemyCreatureNearCombatPosition() const;                    // 0x0096E830
 #ifdef FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBY_COMBATMANAGER

@@ -41,6 +41,16 @@ public:
 // first. The flattened layout below stays the default.
 class CThingCreatureBase;
 class CAIStateGroup_MeleeCombatNearbyBase : public CAIStateGroupBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBYBASE_R1_DECLS   // agent BEH8 (row 0x00902392 Alloc, R1 vftable gate): the retail vftable 0x0128B954 slots bound to CAIStateGroup_MeleeCombatNearbyBase spellings the branch lacks; declarations only
+public:
+    virtual bool IsTimingCritical() const;                              // slot 7 0x0093D170 ?IsTimingCritical@CAIStateGroup_MeleeCombatNearbyBase@@UBE_NXZ
+protected:
+    virtual bool IsRunnable();                                          // slot 11 0x0093D270 ?IsRunnable@CAIStateGroup_MeleeCombatNearbyBase@@MAE_NXZ
+    virtual bool IsStillRunnable(bool) const;                           // slot 14 0x0093D800 ?IsStillRunnable@CAIStateGroup_MeleeCombatNearbyBase@@MBE_N_N@Z
+public:
+    virtual void OnReadyToAttack();                                     // slot 15 0x0093D720 ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@UAEXXZ
+protected:
+#endif
 protected:
     CIntelligentPointer<CThingCreatureBase> PEnemy;                    // +0x14
 };
@@ -56,10 +66,10 @@ struct CAIStateGroup_MeleeCombatNearbyBase {
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MeleeCombatNearbyBase, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MeleeCombatNearbyBase, PEnemy) == 0x14);
+FABLE_STATIC_ASSERT_AT(59, offsetof(CAIStateGroup_MeleeCombatNearbyBase, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(60, offsetof(CAIStateGroup_MeleeCombatNearbyBase, PEnemy) == 0x14);
 #endif
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MeleeCombatNearbyBase) == 0x1c);
+FABLE_STATIC_ASSERT_AT(62, sizeof(CAIStateGroup_MeleeCombatNearbyBase) == 0x1c);
 
 #endif // FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBY_MOVE
 #endif // FABLE_ENGINE_CAISTATEGROUP_MELEECOMBATNEARBYBASE_H

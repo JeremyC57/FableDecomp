@@ -12,6 +12,11 @@
 #include "engine/CAIStateGroupBase.h"
 // 00922860: original inherited state group, method access from both donor PDBs.
 class CAIStateGroup_Drunk : public CAIStateGroupBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_DRUNK_R1_DECLS   // agent BEH8 (row 0x0090196A Alloc, R1 vftable gate): the retail vftable 0x0128A9A4 slots bound to CAIStateGroup_Drunk spellings the branch lacks; declarations only
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                   // row 0x0090196A
+public:
+#endif
 public:
     virtual void Update();
 private:
@@ -22,7 +27,9 @@ private:
     // ctor row 0x008FE5B8 defines it here and its TU emits ??_7CAIStateGroup_Drunk@@6B@ with retail's 14 slots (vftable 0x0128A9A4).
     // Plus the overrides of retail's table this view does not declare (PDB spelling and access; declarations only).
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_DRUNK_R1_IMPLICIT_CTOR   // agent BEH8 (row 0x0090196A Alloc), R1: Ego_r + FableWin mark this ctor compiler-generated; the macro drops it
     CAIStateGroup_Drunk();                                                 // 0x008FE5B8
+#endif
     virtual void OnActivate();                                             // slot 2 0x00922540 ?OnActivate@CAIStateGroup_Drunk@@UAEXXZ (Ego_r.pdb + FableWin.pdb)
     virtual bool IsStillValid() const;                                     // slot 5 0x009226B0 ?IsStillValid@CAIStateGroup_Drunk@@UBE_NXZ (Ego_r.pdb + FableWin.pdb)
     virtual void OnReplace();                                              // slot 10 0x009225A0 ?OnReplace@CAIStateGroup_Drunk@@UAEXXZ (Ego_r.pdb + FableWin.pdb)

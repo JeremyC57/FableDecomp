@@ -14,6 +14,11 @@
 // Needs FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE (and its prerequisites) before inclusion.
 #include "engine/CAIStateGroup_HoverMovementBase.h"
 class CAIStateGroup_HoverWander : public CAIStateGroup_HoverMovementBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERWANDER_R1_DECLS   // agent BEH8 (row 0x0090295A Alloc, R1 vftable gate): the retail vftable 0x0128C5D4 slots bound to CAIStateGroup_HoverWander spellings the branch lacks; declarations only
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                   // row 0x0090295A
+public:
+#endif
 public:
     virtual void Update();
     // FableWin.pdb ?IsCombatStateGroup@CAIStateGroup_HoverWander@@UBE_NXZ (_fablewin_api.tsv / FableWin.exe.signatures.tsv 0x01811FCD;

@@ -40,8 +40,6 @@ symbol	target
 ??1?$pair@VCCharString@@VCSymbolInfo@CSymbolMap@@@std@@QAE@XZ	006fb460
 ??1CEnginePrimitiveManager2DSprites@@UAE@XZ	00bb1900
 ??1CEnginePrimitiveManager2DSprites@@UAE@XZ	00bc7b20
-??1CHitParameters@@QAE@XZ	0048cec0
-??1CHitParameters@@QAE@XZ	00789358
 ??1CPackedUIntArray@@QAE@XZ	0066c000
 ??1CPackedUIntArray@@QAE@XZ	0066c150
 ??1CPackedUIntArray@@QAE@XZ	00a62ac0

@@ -18,6 +18,10 @@ class CCharString;
 // Retail opt-in (Codex pass 12): original PDB sole base and full native allocation.
 // AttachedToThing, PAttachedThing, ContinuePlayingAfterAttachedThingDeath, Pos; complete tail through+b8, native allocation527340.
 class CThingSoundEmitter:public CThing {
+#ifdef FABLE_RETAIL_CTHINGSOUNDEMITTER_CTOR   // agent BEH8 (row 0x00527340 CThingSoundEmitter::Alloc): the default ctor, Ego_r.pdb + FableWin.pdb ??0CThingSoundEmitter@@QAE@XZ; user-declared public (R1_CTOR_FLAGS.tsv); declaration only
+public: CThingSoundEmitter();                                   // 0x008367B0
+protected:
+#endif
 #ifdef FABLE_RETAIL_CTHINGSOUNDEMITTER_TALKFRIEND
     // Opt-in (chunk 1024, row 0x006E2ED0 CTCTalk::GetCurrentLipSyncFrameData): retail TLC CTCTalk reads PSoundEmitter (+0x98) in
     // place (`mov edi,[eax+98h]`, 0x006E3004); no accessor in either PDB name set, so modelled as a friend (unproven). No layout change.

@@ -15,6 +15,13 @@
 #include "engine/C3DVector.h"
 #include "engine/CAIStateGroup_HoverMovementBase.h"
 class CAIStateGroup_HoverKeepInArea : public CAIStateGroup_HoverMovementBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERKEEPINAREA_R1_DECLS   // agent BEH8 (row 0x009029C6 Alloc, R1 vftable gate): the retail vftable 0x0128C6F4 slots bound to CAIStateGroup_HoverKeepInArea spellings the branch lacks; declarations only
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                   // row 0x009029C6
+    virtual void Initialise(class CAIBrain &, class CThingAICreature &, long, enum EScriptAIPriority, class CCharString const &);// slot 1 0x00959EE0 ?Initialise@CAIStateGroup_HoverKeepInArea@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+    virtual bool IsRunnable();                                          // slot 11 0x00959F30 ?IsRunnable@CAIStateGroup_HoverKeepInArea@@UAE_NXZ
+public:
+#endif
 public:
     virtual void Update();                                          // 0x00959F80
 protected:

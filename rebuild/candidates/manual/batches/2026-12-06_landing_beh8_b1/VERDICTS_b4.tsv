@@ -1,0 +1,9 @@
+address	class	verdict	reason_or_blocker	headers_touched
+009032bc	CAIStateGroup_JackOfBladesStage3	HELD	HELD: NF532-4 (pk_all): the gained pick-any copy ??1?$vector@V?$CIntelligentPointer@VCThing@@@@...@std@@QAE@XZ reads NEQ at its table address 0x004406D0 (ours 30 bytes, retail 50; the JackOfBladesBase retail branch's std::vector members via stlport/fable_containers.h); RELOCATION_MATCH strict + test PASS, vftable gate OK otherwise. Lands only if a landed object carries the byte-identical COMDAT	engine/CAIStateGroup_JackOfBladesStage3.h;engine/CAIStateGroup_JackOfBladesBase.h
+0090215c	CAIStateGroup_MinionSitAtWork	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionSitOnSeatBase.h
+009021a4	CAIStateGroup_MinionSitAtSchool	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionSitOnSeatBase.h
+008fed9b	CAIStateGroup_MinionGuardFollowPlayer	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+008ff3d8	CAIStateGroup_MinionGuardHeardYellForHelp	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionGuardHeardYellForHelp.h
+0090196a	CAIStateGroup_Drunk	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_Drunk.h
+00901bd3	CAIStateGroup_WifeGiveYouGift	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_WifeGiveYouGift.h
+00901c13	CAIStateGroup_OpenAndCloseShop	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpenAndCloseShop.h

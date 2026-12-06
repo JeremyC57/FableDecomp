@@ -7,6 +7,9 @@
 // Needs FABLE_RETAIL_CAISTATEGROUPBASE (the polymorphic base).
 #include "engine/CAIStateGroup_FlyingThingBase.h"
 class CAIStateGroup_BirdStartled : public CAIStateGroup_FlyingThingBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BIRDSTARTLED_ALLOC_DECLS   // agent BEH8 (row 0x008FF90E): Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_BirdStartled@@SIPAVCAIStateGroupBase@@XZ, public static; declaration only
+public: static CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 public:
     virtual bool IsRunnable();                                           // slot 11 0x00914650
     virtual void Update();                                               // slot 12 0x00914600

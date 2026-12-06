@@ -1,0 +1,30 @@
+  00901bd3 RELOCATION_MATCH CAIStateGroup_WifeGiveYouGift::?Alloc@CAIStateGroup_WifeGiveYouGift@@SIPAVCAIStateGroupBase@@XZ
+  00901c13 RELOCATION_MATCH CAIStateGroup_OpenAndCloseShop::?Alloc@CAIStateGroup_OpenAndCloseShop@@SIPAVCAIStateGroupBase@@XZ
+  00527360 RELOCATION_MATCH CThingTrackNode::?Alloc@CThingTrackNode@@SIPAVCClass@@XZ
+  00527380 RELOCATION_MATCH CThingNoise::?Alloc@CThingNoise@@SIPAVCClass@@XZ
+  0052ac70 RELOCATION_MATCH CThingVillage::?Alloc@CThingVillage@@SIPAVCClass@@XZ
+  00527340 RELOCATION_MATCH CThingSoundEmitter::?Alloc@CThingSoundEmitter@@SIPAVCClass@@XZ
+  005272e0 RELOCATION_MATCH CThingAICreature::?Alloc@CThingAICreature@@SIPAVCClass@@XZ
+  0052b880 RELOCATION_MATCH CThingPlayerCreature::?Alloc@CThingPlayerCreature@@SIPAVCClass@@XZ
+  009028e3 RELOCATION_MATCH CAIStateGroup_MinionReactToCrimeFromSleep::?Alloc@CAIStateGroup_MinionReactToCrimeFromSleep@@SIPAVCAIStateGroupBase@@XZ
+LANDED 20 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupBirdStartled_Alloc_008ff90e
+  CAIStateGroupSmallBirdWander_Alloc_008ff84e
+  CAIStateGroupDeedReactionRootFromSleep_Alloc_00902acc
+  CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_Alloc_00902392
+  CAIStateGroupMeleeCombatNearby_Alloc_00902db9
+  CAIStateGroupMinionSleep_Alloc_00901f0d
+  CAIStateGroupMinionSitAtWork_Alloc_0090215c
+  CAIStateGroupMinionSitAtSchool_Alloc_009021a4
+  CAIStateGroupMinionGuardFollowPlayer_Alloc_008fed9b
+  CAIStateGroupMinionGuardHeardYellForHelp_Alloc_008ff3d8
+  CAIStateGroupDrunk_Alloc_0090196a
+  CAIStateGroupWifeGiveYouGift_Alloc_00901bd3
+  CAIStateGroupOpenAndCloseShop_Alloc_00901c13
+  CThingTrackNode_Alloc_00527360
+  CThingNoise_Alloc_00527380
+  CThingVillage_Alloc_0052ac70
+  CThingSoundEmitter_Alloc_00527340
+  CThingAICreature_Alloc_005272e0
+  CThingPlayerCreature_Alloc_0052b880
+  CAIStateGroupMinionReactToCrimeFromSleep_Alloc_009028e3

@@ -12,17 +12,18 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 609 new tier-1 / 1b rows and 105 respells (latest: DEF5's 104 R1-released def Allocs + the R5 unit,
-  `batches/2026-12-06_landing_def5_thingnoise`). Known functions 58,139 / 58,464; original catalog unchanged; agree_pdb 33,386.
-  Left: def pool 1, tier-1 other 1 (0x009D8690, held), behaviour pool 96, tier-1b 84 (65 behaviour set, 19 def set).
+- **Landed so far (2026-12-06):** 629 new tier-1 / 1b rows and 105 respells (latest: BEH8's 20 behaviour rows,
+  `batches/2026-12-06_landing_beh8_b1`). Known functions 58,159 / 58,484; original catalog unchanged; agree_pdb 33,386.
+  Left: def pool 1, tier-1 other 1 (0x009D8690, held), behaviour pool ~76 (BEH8 HELD.tsv + 5 held at landing), tier-1b 84.
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
 - **Running:** DEF6 (brief `pending/2026-12-06_alloc_factories/BRIEF_DEF6.md`): the 19 def-set tier-1b rows, 0x0045D613, the rest of
-  0x013B8A98 / 0x013B8AAC, then the R1 opt-in follow-up (def side). BEH8 (brief `BRIEF_BEH8.md`): the 57 inline Allocs BEH7 left, CThing
-  Allocs, BackAway / HeroTitle / MarriageComment, nested Allocs, level-script members.
+  0x013B8A98 / 0x013B8AAC, then the R1 opt-in follow-up (def side). BEH9 (brief `BRIEF_BEH9.md`): the 4 Hover rows (pure slot 20), the
+  `PRIORITY beh8` respells and the rows they unblock, CThingMarker / CThing::Alloc, BackAway / HeroTitle / MarriageComment, nested Allocs.
 - **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,
   relocations included, to one a landed object already carries (RN-DEF6-1, RN-DEF3-4, RN-DEF4-2); a leaf-referenced NEQ copy holds a row
-  even for a spelling-only change (RN-W2B-1, RN-DEF3-1, RN-DEF4-1). land_check `land` writes rows before TABLE_CHANGES (GOTCHAS).
+  even for a spelling-only change (RN-W2B-1, RN-DEF3-1, RN-DEF4-1). land_check `land` writes rows before TABLE_CHANGES (GOTCHAS). Every `??_7` a row emits, base vftables
+  included, must relocate only to PDB / bound / landed names (beh8_b1 ruling 9).
 - **Held:** u3 0x00848730 +
   0x0073FCE0 (+ Alloc 0x00742710) under RN-W2B-1; 0x00740340 (+ Alloc 0x00742850) under T3 nf455 b2h; 0x009D8690 MicroThreadReturn.
   Open follow-up: by FableWin's inline flag the 70 landed out-of-line level-script Alloc rows and the ~595 nested entity-script ones belong in the in-class form. Debt: the 0x0097DCB0 row-local CIntelligentPointer<const CThing> keeps a made-up v00 virtual until it is ported onto engine/CIntelligentPointer.h.

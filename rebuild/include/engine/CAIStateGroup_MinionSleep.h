@@ -5,6 +5,11 @@
 // WasCarryingWeapon +0x60; virtual set from the Ego_r / FableWin name sets. Needs FABLE_RETAIL_CAISTATEGROUP_GOTOBED.
 #include "engine/CAIStateGroup_GoToBed.h"
 class CAIStateGroup_MinionSleep : public CAIStateGroup_GoToBed {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONSLEEP_R1_DECLS   // agent BEH8 (row 0x00901F0D Alloc, R1 vftable gate): the retail vftable 0x0128B140 slots bound to CAIStateGroup_MinionSleep spellings the branch lacks; declarations only
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                   // row 0x00901F0D
+public:
+#endif
 public:
     virtual void Update();
     virtual bool IsRunnable();

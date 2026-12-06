@@ -52,11 +52,15 @@ protected:
     virtual bool IsOwnerSubjectToRegulation() const;                      // slot 17 0x008FF26E ?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ
     virtual void GetSeat(CThing*);                                        // slot 18 0x009104D0 ?GetSeat@CAIStateGroup_MinionSitOnSeatBase@@MAEXPAVCThing@@@Z
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER   // agent BEH8 (MinionSitAt* Allocs): the real member, so the compiler-generated base ctor (Ego_r + FableWin) stays out of line as retail 0x008FF247 does
+    CIntelligentPointer<CThing> POwner;                      // +0x34 (Ego_r.pdb)
+#else
     unsigned char POwner[0x8];                               // +0x34 CIntelligentPointer<CThing>
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionSitOnSeatBase) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionSitOnSeatBase, POwner) == 0x34);
+FABLE_STATIC_ASSERT_AT(58, sizeof(CAIStateGroup_MinionSitOnSeatBase) == 0x3c);
+FABLE_STATIC_ASSERT_AT(59, offsetof(CAIStateGroup_MinionSitOnSeatBase, POwner) == 0x34);
 #else
 #pragma pack(push, 1)
 struct CAIStateGroup_MinionSitOnSeatBase {

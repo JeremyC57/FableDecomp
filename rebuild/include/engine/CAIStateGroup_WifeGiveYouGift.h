@@ -13,6 +13,11 @@
 // Ego_d lists the state method and its wife and player variables. Native offsets
 // and both class records place the three derived fields immediately after the base.
 class CAIStateGroup_WifeGiveYouGift : public CAIStateGroupBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WIFEGIVEYOUGIFT_R1_DECLS   // agent BEH8 (row 0x00901BD3 Alloc, R1 vftable gate): the retail vftable 0x0128AC48 slots bound to CAIStateGroup_WifeGiveYouGift spellings the branch lacks; declarations only
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                   // row 0x00901BD3
+public:
+#endif
 public:
     virtual void Update();
 private:
@@ -24,7 +29,9 @@ private:
     // ctor row 0x008FE72B defines it here and its TU emits ??_7CAIStateGroup_WifeGiveYouGift@@6B@ with retail's 14 slots (vftable 0x0128AC48).
     // Plus the overrides of retail's table this view does not declare (PDB spelling and access; declarations only).
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_WIFEGIVEYOUGIFT_R1_IMPLICIT_CTOR   // agent BEH8 (row 0x00901BD3 Alloc), R1: Ego_r + FableWin mark this ctor compiler-generated; the macro drops it
     CAIStateGroup_WifeGiveYouGift();                                       // 0x008FE72B
+#endif
     virtual void OnReplace();                                              // slot 10 0x009261F0 ?OnReplace@CAIStateGroup_WifeGiveYouGift@@UAEXXZ (Ego_r.pdb + FableWin.pdb)
     virtual bool IsRunnable();                                             // slot 11 0x00925F90 ?IsRunnable@CAIStateGroup_WifeGiveYouGift@@UAE_NXZ (Ego_r.pdb + FableWin.pdb)
     virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature); // slot 13 0x00925F80 ?InitStateGroup@CAIStateGroup_WifeGiveYouGift@@UAEXABVCWorld@@AAVCThingAICreature@@@Z (Ego_r.pdb + FableWin.pdb)

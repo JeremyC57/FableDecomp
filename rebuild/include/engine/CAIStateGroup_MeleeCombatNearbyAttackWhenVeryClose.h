@@ -16,6 +16,14 @@
 // Needs engine/CAIStateGroup_MeleeCombatNearbyBase.h (FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBY_MOVE) first. The generated layout
 // below stays the default.
 class CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose : public CAIStateGroup_MeleeCombatNearbyBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBYATTACKWHENVERYCLOSE_R1_DECLS   // agent BEH8 (row 0x00902392 Alloc, R1 vftable gate): the retail vftable 0x0128B9E4 slots bound to CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose spellings the branch lacks; declarations only
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                   // row 0x00902392
+protected:
+    virtual void Cleanup();                                             // slot 9 0x0093E560 ?Cleanup@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
+    virtual void Update();                                              // slot 12 0x0093E2D0 ?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
+protected:
+#endif
 protected:
     virtual bool IsStillRunnable(bool initial) const;                    // 0x0093DC10
 #ifdef FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBYATTACKWHENVERYCLOSE_RTTI_DECLS

@@ -411005,6 +411005,146 @@ $catalog = @(
         TestSource = '00/45/CThingNoiseDef_Alloc_0045c5c1_test.cpp'
         PassPattern = '0045c5c1_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '008ff90e'
+        Module = 'CAIStateGroup_BirdStartled'
+        Source = '00/8f/CAIStateGroupBirdStartled_Alloc_008ff90e.cpp'
+        TestSource = '00/8f/CAIStateGroupBirdStartled_Alloc_008ff90e_test.cpp'
+        PassPattern = '008ff90e_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff84e'
+        Module = 'CAIStateGroup_SmallBirdWander'
+        Source = '00/8f/CAIStateGroupSmallBirdWander_Alloc_008ff84e.cpp'
+        TestSource = '00/8f/CAIStateGroupSmallBirdWander_Alloc_008ff84e_test.cpp'
+        PassPattern = '008ff84e_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902acc'
+        Module = 'CAIStateGroup_DeedReactionRootFromSleep'
+        Source = '00/90/CAIStateGroupDeedReactionRootFromSleep_Alloc_00902acc.cpp'
+        TestSource = '00/90/CAIStateGroupDeedReactionRootFromSleep_Alloc_00902acc_test.cpp'
+        PassPattern = '00902acc_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902392'
+        Module = 'CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose'
+        Source = '00/90/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_Alloc_00902392.cpp'
+        TestSource = '00/90/CAIStateGroupMeleeCombatNearbyAttackWhenVeryClose_Alloc_00902392_test.cpp'
+        PassPattern = '00902392_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902db9'
+        Module = 'CAIStateGroup_MeleeCombatNearby'
+        Source = '00/90/CAIStateGroupMeleeCombatNearby_Alloc_00902db9.cpp'
+        TestSource = '00/90/CAIStateGroupMeleeCombatNearby_Alloc_00902db9_test.cpp'
+        PassPattern = '00902db9_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901f0d'
+        Module = 'CAIStateGroup_MinionSleep'
+        Source = '00/90/CAIStateGroupMinionSleep_Alloc_00901f0d.cpp'
+        TestSource = '00/90/CAIStateGroupMinionSleep_Alloc_00901f0d_test.cpp'
+        PassPattern = '00901f0d_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0090215c'
+        Module = 'CAIStateGroup_MinionSitAtWork'
+        Source = '00/90/CAIStateGroupMinionSitAtWork_Alloc_0090215c.cpp'
+        TestSource = '00/90/CAIStateGroupMinionSitAtWork_Alloc_0090215c_test.cpp'
+        PassPattern = '0090215c_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009021a4'
+        Module = 'CAIStateGroup_MinionSitAtSchool'
+        Source = '00/90/CAIStateGroupMinionSitAtSchool_Alloc_009021a4.cpp'
+        TestSource = '00/90/CAIStateGroupMinionSitAtSchool_Alloc_009021a4_test.cpp'
+        PassPattern = '009021a4_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008fed9b'
+        Module = 'CAIStateGroup_MinionGuardFollowPlayer'
+        Source = '00/8f/CAIStateGroupMinionGuardFollowPlayer_Alloc_008fed9b.cpp'
+        TestSource = '00/8f/CAIStateGroupMinionGuardFollowPlayer_Alloc_008fed9b_test.cpp'
+        PassPattern = '008fed9b_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff3d8'
+        Module = 'CAIStateGroup_MinionGuardHeardYellForHelp'
+        Source = '00/8f/CAIStateGroupMinionGuardHeardYellForHelp_Alloc_008ff3d8.cpp'
+        TestSource = '00/8f/CAIStateGroupMinionGuardHeardYellForHelp_Alloc_008ff3d8_test.cpp'
+        PassPattern = '008ff3d8_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0090196a'
+        Module = 'CAIStateGroup_Drunk'
+        Source = '00/90/CAIStateGroupDrunk_Alloc_0090196a.cpp'
+        TestSource = '00/90/CAIStateGroupDrunk_Alloc_0090196a_test.cpp'
+        PassPattern = '0090196a_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901bd3'
+        Module = 'CAIStateGroup_WifeGiveYouGift'
+        Source = '00/90/CAIStateGroupWifeGiveYouGift_Alloc_00901bd3.cpp'
+        TestSource = '00/90/CAIStateGroupWifeGiveYouGift_Alloc_00901bd3_test.cpp'
+        PassPattern = '00901bd3_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901c13'
+        Module = 'CAIStateGroup_OpenAndCloseShop'
+        Source = '00/90/CAIStateGroupOpenAndCloseShop_Alloc_00901c13.cpp'
+        TestSource = '00/90/CAIStateGroupOpenAndCloseShop_Alloc_00901c13_test.cpp'
+        PassPattern = '00901c13_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00527360'
+        Module = 'CThingTrackNode'
+        Source = '00/52/CThingTrackNode_Alloc_00527360.cpp'
+        TestSource = '00/52/CThingTrackNode_Alloc_00527360_test.cpp'
+        PassPattern = '00527360_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00527380'
+        Module = 'CThingNoise'
+        Source = '00/52/CThingNoise_Alloc_00527380.cpp'
+        TestSource = '00/52/CThingNoise_Alloc_00527380_test.cpp'
+        PassPattern = '00527380_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052ac70'
+        Module = 'CThingVillage'
+        Source = '00/52/CThingVillage_Alloc_0052ac70.cpp'
+        TestSource = '00/52/CThingVillage_Alloc_0052ac70_test.cpp'
+        PassPattern = '0052ac70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00527340'
+        Module = 'CThingSoundEmitter'
+        Source = '00/52/CThingSoundEmitter_Alloc_00527340.cpp'
+        TestSource = '00/52/CThingSoundEmitter_Alloc_00527340_test.cpp'
+        PassPattern = '00527340_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '005272e0'
+        Module = 'CThingAICreature'
+        Source = '00/52/CThingAICreature_Alloc_005272e0.cpp'
+        TestSource = '00/52/CThingAICreature_Alloc_005272e0_test.cpp'
+        PassPattern = '005272e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052b880'
+        Module = 'CThingPlayerCreature'
+        Source = '00/52/CThingPlayerCreature_Alloc_0052b880.cpp'
+        TestSource = '00/52/CThingPlayerCreature_Alloc_0052b880_test.cpp'
+        PassPattern = '0052b880_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009028e3'
+        Module = 'CAIStateGroup_MinionReactToCrimeFromSleep'
+        Source = '00/90/CAIStateGroupMinionReactToCrimeFromSleep_Alloc_009028e3.cpp'
+        TestSource = '00/90/CAIStateGroupMinionReactToCrimeFromSleep_Alloc_009028e3_test.cpp'
+        PassPattern = '009028e3_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

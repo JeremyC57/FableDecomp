@@ -7,6 +7,10 @@
 #include "engine/CAIStateGroup_EnemyCreatureBase.h"
 class C3DVector;
 class CAIStateGroup_HoverMovementBase : public CAIStateGroup_EnemyCreatureBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERMOVEMENTBASE_INLINE_DTOR   // agent BEH8 (rows 0x0090295A / 0x009029C6 Allocs, slot-0 ??_G gate): the dtor as retail has it, inline and empty; no layout change
+protected: virtual ~CAIStateGroup_HoverMovementBase() { }                // Ego_r + FableWin: user-declared, protected virtual; retail inlines it in every derived ??_G (store 0x0128A1DC, call ~EnemyCreatureBase 0x008FD769)
+private:
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_HOVERMOVEMENTBASE_ATTACK_PASS23
  // Retail opt-in (Codex pass23): exact both-PDB protected proximity/face method, native0091d510.
 protected:

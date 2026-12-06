@@ -1,0 +1,7 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00527360	CThingTrackNode	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00527380	CThingNoise	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CThingNoise.h
+0052ac70	CThingVillage	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CThingVillage.h
+00527340	CThingSoundEmitter	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CThingSoundEmitter.h
+005272e0	CThingAICreature	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CThingAICreature.h
+0052b880	CThingPlayerCreature	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-

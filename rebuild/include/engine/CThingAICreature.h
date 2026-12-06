@@ -36,6 +36,10 @@ class CMessageEvent;                                                     // chun
 class CEngineGraphic;
 #endif
 class CThingAICreature : public CThingCreatureBase {
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_CTOR   // agent BEH8 (row 0x005272E0 CThingAICreature::Alloc): the default ctor, Ego_r.pdb + FableWin.pdb ??0CThingAICreature@@QAE@XZ; user-declared public (R1_CTOR_FLAGS.tsv); declaration only
+public: CThingAICreature();                                   // 0x00831F80
+private:
+#endif
 #ifdef FABLE_RETAIL_SCRIPTEDTHING_ACTION_OWNERS
 public:
     EAIStateGroupType GetCurrentStateGroupType() const;

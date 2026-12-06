@@ -12,6 +12,10 @@
 // Retail opt-in (Codex pass 12): original PDB sole base and full native allocation.
 // CEngineGraphic CurrentGraphic +d0; native allocation52ac70.
 class CThingVillage:public CThingGameObject {
+#ifdef FABLE_RETAIL_CTHINGVILLAGE_CTOR   // agent BEH8 (row 0x0052AC70 CThingVillage::Alloc): the default ctor, FableWin.pdb ??0CThingVillage@@QAE@XZ (one PDB name set; Ego_r + FableWin type records mark it user-declared public); user-declared public (R1_CTOR_FLAGS.tsv); declaration only
+public: CThingVillage();                                   // 0x005299C0
+protected:
+#endif
 protected:
 #ifdef FABLE_RETAIL_CTHINGVILLAGE_DEFINITION
     // The Ego_r.pdb member type (14-byte packed CEngineGraphic, same offset); `mutable` because the PDB's const
@@ -59,5 +63,5 @@ public:
 public:
 #endif
 };
-FABLE_STATIC_ASSERT(sizeof(CThingVillage)==0xe0);
+FABLE_STATIC_ASSERT_AT(62, sizeof(CThingVillage)==0xe0);
 #endif
