@@ -12,13 +12,16 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 442 new tier-1 / 1b rows and 76 respells (latest: BEH5's tfw + spiritinit runs, 24 rows and the new
-  CCreatureAction_Talk / ThrowGameObject headers, `batches/2026-12-06_landing_beh5_tfw`; T3 nf319 / nf322 / nF325 closed). Known functions
-  57,973 / 58,298; original catalog unchanged; agree_pdb 33,376. Records: `batches/2026-12-06_landing_*`.
-- **Running:** DEF3 (brief `pending/2026-12-06_alloc_factories/BRIEF_DEF3.md`): the 0x013B8A98 GPreviousSelected unit (`PRIORITY def7`),
-  showwarning + 0x0062B3F0, the CWorld rows the new CCreatureAction headers unblock, held tier-1b rows, 6 unreached rows. BEH6 (brief
-  `BRIEF_BEH6.md`): CTCWife respells + Wife / HeroTitle rows, the PlayCombatAnimation ctor + BackAwayUpdate, Talk / ThrowGameObject
-  deleting dtors, nested Allocs in-class, then the ~50 level-script members.
+- **Landed so far (2026-12-06):** 444 new tier-1 / 1b rows and 89 respells (latest: DEF3's gps_pass22, 13 rows onto GPreviousSelected's PDB
+  form, + 2 CWorld rows, `batches/2026-12-06_landing_def3_gps_pass22`, rulings RN-DEF3-1..4). Known functions 57,975 / 58,300; original
+  catalog unchanged; agree_pdb 33,378. Records: `batches/2026-12-06_landing_*`.
+- **Running:** DEF4 (brief `pending/2026-12-06_alloc_factories/BRIEF_DEF4.md`): the rest of 0x013B8A98 (24 rows), showwarning with no new
+  HasTC copy, three CWorld rows on the new CCreatureAction headers, held tier-1b rows, 6 unreached rows. BEH6 (brief `BRIEF_BEH6.md`):
+  CTCWife respells + Wife / HeroTitle rows, PlayCombatAnimation ctor + BackAwayUpdate, Talk / ThrowGameObject deleting dtors, nested
+  Allocs in-class, the ~50 level-script members.
+- **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,
+  relocations included, to one a landed object already carries (RN-DEF6-1, RN-DEF3-4); land_check `land` writes rows before applying
+  TABLE_CHANGES, so a table-verb failure leaves landed rows to restore by hand (GOTCHAS).
 - **Held:** R1 (owner: declared vs compiler-generated default ctors) gates the inline Alloc rows, R3's 11 and R5; u3 0x00848730 +
   0x0073FCE0 (+ Alloc 0x00742710) under RN-W2B-1; 0x00740340 (+ Alloc 0x00742850) under T3 nf455 b2h; 0x009D8690 MicroThreadReturn.
   Open follow-up: by FableWin's inline flag the 70 landed out-of-line level-script Alloc rows and the ~595 nested entity-script ones belong in the in-class form. Debt: the 0x0097DCB0 row-local CIntelligentPointer<const CThing> keeps a made-up v00 virtual until it is ported onto engine/CIntelligentPointer.h.
