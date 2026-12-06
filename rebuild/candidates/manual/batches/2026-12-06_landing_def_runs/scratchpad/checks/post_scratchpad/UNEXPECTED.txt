@@ -1,0 +1,7 @@
+post: 007abb30: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+post: 007abb30: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+post: 007abb30: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+post: 007abb30: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCAIScratchpadDef@@UAEPAXI@Z
+post: 007abb30: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	55	-	n	n	??1CAIScratchpadDef@@UAE@XZ
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 4} misses 0
+multi-target before 22 after 22 new []

@@ -284,6 +284,11 @@ public:
     // that name). Declaration only (non-virtual; no layout change).
     void ResetComboChainPos();                               // 0x00733210
 #endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_FLAT_UNSETBLOCKING
+    // Opt-in (agent DEF, 2026-12-06, row 0x0062B000 CWorld::EAControlledCreatureBlockEnd; flat branch): Ego_r.pdb 0x0074BFF0 + FableWin.pdb
+    // 0x024FD420 ?UnsetBlocking@CTCCombat@@QAEXXZ (the retail branch's _BLOCKING method), out of line at 0x007338A0 (landed). Declaration only.
+    void UnsetBlocking();                                    // 0x007338A0
+#endif
     void*               __vftable;                           // +0x00 vptr, or first dword of a flattened base subobject
     long                obj;                                 // +0x04 retail-only long (previous header)
     unsigned char       _pad_0x08[0x4];                      // +0x08

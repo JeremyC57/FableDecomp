@@ -34818,7 +34818,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006978c0'
-        Module = 'CScriptGameResourceObjectScriptedThingBase'
+        Module = 'CGameCameraManager'
         Source = '00/69/CScriptGameResourceObjectScriptedThingBase_AskHeroQuestion_006978c0.cpp'
         TestSource = '00/69/CScriptGameResourceObjectScriptedThingBase_AskHeroQuestion_006978c0_test.cpp'
         PassPattern = '006978c0_TEST PASS'
@@ -68018,7 +68018,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0066e73d'
-        Module = '_global'
+        Module = 'NHeroInformationScreens::CManager'
         Source = '00/66/CXMVPlaybackInfo_CXMVPlaybackInfo_0066e73d.cpp'
         TestSource = '00/66/CXMVPlaybackInfo_CXMVPlaybackInfo_0066e73d_test.cpp'
         PassPattern = 'OK_0066e73d'

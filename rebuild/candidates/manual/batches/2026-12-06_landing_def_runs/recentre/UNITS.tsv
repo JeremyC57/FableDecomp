@@ -1,0 +1,2 @@
+address	unit	kind	note
+006978c0	006978c0	-	CWorld::EACentreCamera 0x006295A0 (agent DEF batches/b11 payload.json) calls it

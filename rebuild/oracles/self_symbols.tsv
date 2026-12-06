@@ -7950,7 +7950,7 @@ address	symbol	status	leaf_given
 00697710	?CGameCameraManager_GetNoControlMovementTime@@YIMPAVCGameCameraManager@@@Z	RELOCATION_MATCH	GetNoControlMovementTime
 00697760	?UpdateCreatureControlAngleXY@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?UpdateCreatureControlAngleXY@CGameCameraManager@@AAEXXZ
 00697860	?TellEngineThatCameraHasMoved@CGameCameraManager@@QAEX_N@Z	RELOCATION_MATCH	TellEngineThatCameraHasMoved
-006978c0	?AskHeroQuestion@@YIXPAUS@@@Z	MATCH	AskHeroQuestion
+006978c0	?RecentreCamera@CGameCameraManager@@QAEXXZ	MATCH	?RecentreCamera@CGameCameraManager@@QAEXXZ
 00697a50	?IsCameraModeInterruptable@?A0x84e766cf@@YI_NV?$CCountedPointer@$$CBVCBase@NCameraModes@@@@@Z	RELOCATION_MATCH	?IsCameraModeInterruptable@?A0x
 00697ac0	?HasCameraMode@CGameCameraManager@@QAE_NH@Z	MATCH	HasCameraMode
 00697b70	?SetGameScriptedCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@_N@Z	RELOCATION_MATCH	SetGameScriptedCameraMode
@@ -11041,7 +11041,7 @@ address	symbol	status	leaf_given
 007ab5b0	?GetClassTypeName@CTCAssassinRush@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCAssassinRush@@UBE?AVCCharString@@XZ
 007ab5e0	?ScalarDeletingDestructor@CTCAssassinRush@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007ab8a0	?Increment@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Increment
-007abb30	??0CAIScratchpadDef@@QAE@XZ	RELOCATION_MATCH	??0CAIScratchpadDef@
+007abb30	??0CAIScratchpadDef@@AAE@XZ	RELOCATION_MATCH	??0CAIScratchpadDef@@AAE@XZ
 007ac6e0	?GetSizeofClass@CAIScratchpadDef@@UAEKXZ	MATCH	?GetSizeofClass@CAIScratchpadDef@@UAEKXZ
 007ac7a0	?Release@?$CDefPointer@$$CBVCAIScratchpadDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCAIScratchpadDef@@@@QAEXXZ
 007ac8f0	?UninitCopy_CElement4_0099ec30_007ac8f0@@YIPAUCElement4_0099ec30@@PAU1@00UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitCopy_CElement4_0099ec30_007ac8f0
@@ -29192,3 +29192,4 @@ address	symbol	status	leaf_given
 00740450	??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z
 00868220	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z	RELOCATION_MATCH	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z
 008e78c0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z	RELOCATION_MATCH	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z
+0066e73d	?Close@CManager@NHeroInformationScreens@@QAEXXZ	MATCH	?Close@CManager@NHeroInformationScreens@@QAEXXZ

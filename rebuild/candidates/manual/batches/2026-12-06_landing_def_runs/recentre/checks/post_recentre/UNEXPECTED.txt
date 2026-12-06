@@ -1,0 +1,3 @@
+post: 006978c0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCBase@NCameraModes@@@@QBEPAVCBase@NCameraModes@@XZ
+post: 006978c0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CCountedPointer@VCBase@NCameraModes@@@@QBEPAVCBase@NCameraModes@@XZ
+post: re-witness control: the table holds no line witnessed by these rows (nothing to reproduce)

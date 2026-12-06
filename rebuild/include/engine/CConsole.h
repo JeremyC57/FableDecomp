@@ -24,6 +24,13 @@ public:
     virtual ~CConsole();
     void Initialise(char, EInputKey, const CFontBank*);   // 009ED190.
     void RunScript(const CWideString&);                    // 009EC890.
+#ifdef FABLE_RETAIL_CCONSOLE_ACTIVE
+    // Opt-in (agent DEF, 2026-12-06, rows 0x006344C0 CPlayer::InitModeConsole / 0x0062A110 CWorld::EAConsoleToggleState): FableWin.pdb
+    // ?IsActive@CConsole@@QBE_NXZ (display_engine.obj, 20 bytes at /Od) and ?SetActive@CConsole@@QAEX_N@Z (player_modes.obj, 25 bytes): one PDB
+    // (not in Ego_r.pdb: inline there and in retail, the byte Active +0x78 read / stored in place, 0x0062A156 / 0x006344F8). Bodies only.
+    bool IsActive() const { return Active; }
+    void SetActive(bool active) { Active = active; }
+#endif
 private:
     unsigned char KeyBindingMap[0xC];           // +0x04 TKeyBindingMap
 #ifdef FABLE_RETAIL_CCONSOLE_STRINGBINDINGS
@@ -79,6 +86,11 @@ public:
     // FableWin.pdb 0x030AC6A0 ?RunTextCommand@CConsole@@QAEXABVCCharString@@@Z (out of line at 0x009EC710).
 public:
     static void FABLE_FASTCALL ConsoleRunStringBinding(CConsole&, const std::vector<CGenericVar>&);   // 0x009ECD40
+#ifdef FABLE_RETAIL_CCONSOLE_ADDSTRINGBINDING
+    // Opt-in (agent DEF, 2026-12-06, nested; row 0x009ECCE0): Ego_r.pdb 0x00B40310 + FableWin.pdb 0x030B1160
+    // ?ConsoleAddStringBinding@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z (public static). Declaration only.
+    static void FABLE_FASTCALL ConsoleAddStringBinding(CConsole&, const std::vector<CGenericVar>&);   // 0x009ECCE0
+#endif
     void RunTextCommand(const CCharString&);                                                          // 0x009EC710
 #endif
 #ifdef FABLE_RETAIL_CCONSOLE_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row

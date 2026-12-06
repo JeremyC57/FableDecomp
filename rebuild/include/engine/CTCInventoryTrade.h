@@ -65,6 +65,13 @@ public:
 #ifdef FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
     virtual void RemoveItemFromInventory(long itemDefIndex, long count);           // slot 79 0x0059C747 (UAEXJJ@Z override)
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYTRADE_OPENINVENTORYPC
+    // Opt-in (agent DEF, 2026-12-06, row 0x00635230 CPlayer::UninitModeNavigateInventoryTradeScreen): Ego_r.pdb / FableWin.pdb
+    // ?OpenInventoryPC@CTCInventoryTrade@@UAEXXZ, vtable 0x01253034 slot 86 = 0x005AE86B (landed), the class's first own virtual. Declared
+    // ahead of _CLOSEINVENTORY's CloseInventoryPC so that one takes its retail slot 87 (`call [edx+15Ch]`). Declaration only.
+public:
+    virtual void OpenInventoryPC();                                                // slot 86 0x005AE86B
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYTRADE_CLOSEINVENTORY
     // NF62 opt-in (2026-11-17, rows 0x0059F304 / 0x0059E2C7): Ego_r.pdb / FableWin.pdb ?CloseInventory@CTCInventoryTrade@@UAEXXZ (CTCInventoryTrade
     // vtable 0x01253034 slot 31 = 0x0059F304, the override of NInventory::CTCInventoryBase::CloseInventory) and

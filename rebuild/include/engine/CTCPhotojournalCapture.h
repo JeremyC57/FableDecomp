@@ -10,6 +10,12 @@ class CTCPhotojournalCapture : public CTCBase {
 public:
  static CWideString FABLE_FASTCALL GetDescription(const CWideString& filename);
 #endif
+#ifdef FABLE_RETAIL_CTCPHOTOJOURNALCAPTURE_TAKETHEBLOODYSCREENSHOT
+    // Opt-in (agent DEF, 2026-12-06, row 0x0062B550 CWorld::EATakeTheBloodyScreenshot): Ego_r.pdb + FableWin.pdb
+    // ?TakeTheBloodyScreenshot@CTCPhotojournalCapture@@QAEXXZ (public), out of line at 0x0055D4C0 (landed). Declaration only.
+public:
+ void TakeTheBloodyScreenshot();                                   // 0x0055D4C0
+#endif
 #ifdef FABLE_RETAIL_PHOTOJOURNAL_CAPTION_PASS29
 public:
  void OnCaptionEntered(const CWideString&);

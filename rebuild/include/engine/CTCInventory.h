@@ -423,6 +423,11 @@ public:
     void OpenPCMapMenu();                                            // 0x00589A30
     void OpenPCSkillsMenu();                                         // 0x00587BFF
     void OpenPCStatusMenu();                                         // 0x0058A763
+#ifdef FABLE_RETAIL_CTCINVENTORY_OPENPCSCOREBOARD
+    // Opt-in (agent DEF, 2026-12-06, row 0x0062C640 CWorld::EAOpenPCScoreboard): Ego_r.pdb + FableWin.pdb ?OpenPCScoreboard@CTCInventory@@QAEXXZ
+    // (public), out of line at 0x00587B93 (landed). Declaration only, no layout change.
+    void OpenPCScoreboard();                                         // 0x00587B93
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORY_MOUSEPOINTER
     // Nested opt-in (chunk 2058, row 0x00563920 CTCHeroOnlineScoreboard::DisplayScoreboardGUI): FableWin.pdb
     // ?GetMousePointer@CTCInventory@@QAEPAVCComponent@NUISystem@@XZ (0x022E66F0, the COMDAT emitted right after

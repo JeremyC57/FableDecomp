@@ -519,6 +519,12 @@ public:
 public:
     void RecentreCamera();                                                // 0x006978C0
 #endif
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_PUSHCURRENTMANUALMODE
+    // Opt-in (agent DEF, 2026-12-06, row 0x00634410 CPlayer::UninitModeFirstPerson): Ego_r.pdb + FableWin.pdb
+    // ?PushCurrentManualMode@CGameCameraManager@@QAEXXZ (public), out of line at 0x006988B0 (landed; reloc_bindings.tsv binds it). Declaration only.
+public:
+    void PushCurrentManualMode();                                         // 0x006988B0
+#endif
 };
 #pragma pack(pop)
 

@@ -58,6 +58,12 @@ public: bool IsAbleToUseAnyAbility(EHeroAbility type) const;              // 0x0
 // only; no layout change.
 public: bool CancelUsingAbility(EHeroAbility);                            // 0x0072ACF0
 #endif
+#ifdef FABLE_RETAIL_CTCSPECIALABILITIES_CANCELCURRENTMUTEXABILITY
+// Opt-in (agent DEF, 2026-12-06, rows 0x00636380 / 0x006367C0 / 0x00636850 CPlayer::InitModeTavernGame / InitModeOracleMinigame /
+// InitModeFireheartMinigame): Ego_r.pdb 0x00742930 + FableWin.pdb 0x0254F280 ?CancelCurrentMutexAbility@CTCSpecialAbilities@@QAEXXZ (public),
+// out of line in retail at 0x0072B420 (landed; reloc_bindings.tsv binds it). Declaration only; no layout change.
+public: void CancelCurrentMutexAbility();                                  // 0x0072B420
+#endif
 #ifdef FABLE_RETAIL_CTCSPECIALABILITIES_GUI_DRAW_PASS23
  // Both original ctor/dtor and exact static interface API, full branch only.
  CTCSpecialAbilities(CThing&);virtual ~CTCSpecialAbilities();

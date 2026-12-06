@@ -16,6 +16,13 @@ class CCharStringData;
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF330 NOTES).
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_DEF_CLASS_BASE.
 #include "engine/CSubDefClassBase.h"
+#ifdef FABLE_RETAIL_CAISCRATCHPADDEF_CCHARSTRING_MEMBERS
+// Opt-in (agent DEF, 2026-12-06, row 0x007ABB30 ??0CAIScratchpadDef@@AAE@XZ): the four string members typed CCharString, as Ego_r.pdb
+// types them (CAIScratchpadDef field list: Action / TargetName / TableName / SeatName, class CCharString, 4 bytes each), at the same
+// offsets as the raw PStringData lines they replace (+0x64 / +0x6c / +0x8c / +0x90). The retail default constructor 0x007ABB30 calls
+// CCharString::CCharString() 0x0099E4B0 on exactly these four offsets. Layout unchanged (asserts below).
+#include "fable_string.h"
+#endif
 class CDefClassBase;
 class CPersistContext;
 #pragma pack(push, 1)
@@ -41,10 +48,18 @@ public:
     float            MaxHeroReactionDistance;                // +0x58
     long             ActionFrequency;                        // +0x5c
     float            ActionFrequencyVariation;               // +0x60
+#ifdef FABLE_RETAIL_CAISCRATCHPADDEF_CCHARSTRING_MEMBERS
+    CCharString      Action;                              // +0x64 (Ego_r.pdb: CCharString)
+#else
     CCharStringData* Action_PStringData;                     // +0x64 CCharString::PStringData
+#endif
     bool             FaceHeroForAction;                      // +0x68
     unsigned char    _pad_0x69[0x3];                         // +0x69
+#ifdef FABLE_RETAIL_CAISCRATCHPADDEF_CCHARSTRING_MEMBERS
+    CCharString      TargetName;                          // +0x6c (Ego_r.pdb: CCharString)
+#else
     CCharStringData* TargetName_PStringData;                 // +0x6c CCharString::PStringData
+#endif
     float            FollowDistance;                         // +0x70
     bool             AttackHeroOnSight;                      // +0x74
     unsigned char    _pad_0x75[0x3];                         // +0x75
@@ -57,8 +72,16 @@ public:
     bool             KillSelfAndStealableItemAfterReachingDestination; // +0x87
     bool             AllowedToFollow;                        // +0x88
     unsigned char    _pad_0x89[0x3];                         // +0x89
+#ifdef FABLE_RETAIL_CAISCRATCHPADDEF_CCHARSTRING_MEMBERS
+    CCharString      TableName;                           // +0x8c (Ego_r.pdb: CCharString)
+#else
     CCharStringData* TableName_PStringData;                  // +0x8c CCharString::PStringData
+#endif
+#ifdef FABLE_RETAIL_CAISCRATCHPADDEF_CCHARSTRING_MEMBERS
+    CCharString      SeatName;                            // +0x90 (Ego_r.pdb: CCharString)
+#else
     CCharStringData* SeatName_PStringData;                   // +0x90 CCharString::PStringData
+#endif
     bool             DisableHeadLooking;                     // +0x94
     bool             IsPushableByHero;                       // +0x95
     bool             LookForFiniteTime;                      // +0x96
@@ -81,7 +104,8 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
     // Opt-in (agent DEF, 2026-12-06, row 0x004D4E07 CAIScratchpadDef::Alloc): declaration only, no layout change. ??0CAIScratchpadDef@@AAE@XZ (Ego_r.pdb + FableWin.pdb, private) is the
     // landed out-of-line default constructor 0x007ABB30; Alloc reaches it by a tail `jmp` after operator new.
     // Ego_r.pdb and FableWin.pdb type records list this default ctor as user-declared (not compiler-generated), as declared here; both
-    // name sets spell it private (AAE). The landed row 0x007ABB30 still emits the public ??0CAIScratchpadDef@@QAE@XZ (agent DEF NAME_FIXES.tsv).
+    // name sets spell it private (AAE). The row 0x007ABB30 defines it on this header (agent DEF round three, with
+    // FABLE_RETAIL_CAISCRATCHPADDEF_CCHARSTRING_MEMBERS; it emitted the public ??0CAIScratchpadDef@@QAE@XZ from a local stand-in before).
 private:
     CAIScratchpadDef();
 public:
@@ -105,10 +129,18 @@ FABLE_STATIC_ASSERT_AT(82, offsetof(CAIScratchpadDef, ScriptingStateGroup) == 0x
 FABLE_STATIC_ASSERT_AT(83, offsetof(CAIScratchpadDef, MaxHeroReactionDistance) == 0x58);
 FABLE_STATIC_ASSERT_AT(84, offsetof(CAIScratchpadDef, ActionFrequency) == 0x5c);
 FABLE_STATIC_ASSERT_AT(85, offsetof(CAIScratchpadDef, ActionFrequencyVariation) == 0x60);
+#ifdef FABLE_RETAIL_CAISCRATCHPADDEF_CCHARSTRING_MEMBERS
+FABLE_STATIC_ASSERT_AT(86, offsetof(CAIScratchpadDef, Action) == 0x64);
+#else
 FABLE_STATIC_ASSERT_AT(86, offsetof(CAIScratchpadDef, Action_PStringData) == 0x64);
+#endif
 FABLE_STATIC_ASSERT_AT(87, offsetof(CAIScratchpadDef, FaceHeroForAction) == 0x68);
 FABLE_STATIC_ASSERT_AT(88, offsetof(CAIScratchpadDef, _pad_0x69) == 0x69);
+#ifdef FABLE_RETAIL_CAISCRATCHPADDEF_CCHARSTRING_MEMBERS
+FABLE_STATIC_ASSERT_AT(89, offsetof(CAIScratchpadDef, TargetName) == 0x6c);
+#else
 FABLE_STATIC_ASSERT_AT(89, offsetof(CAIScratchpadDef, TargetName_PStringData) == 0x6c);
+#endif
 FABLE_STATIC_ASSERT_AT(90, offsetof(CAIScratchpadDef, FollowDistance) == 0x70);
 FABLE_STATIC_ASSERT_AT(91, offsetof(CAIScratchpadDef, AttackHeroOnSight) == 0x74);
 FABLE_STATIC_ASSERT_AT(92, offsetof(CAIScratchpadDef, _pad_0x75) == 0x75);
@@ -121,8 +153,16 @@ FABLE_STATIC_ASSERT_AT(98, offsetof(CAIScratchpadDef, TakeStealableItemToRandomD
 FABLE_STATIC_ASSERT_AT(99, offsetof(CAIScratchpadDef, KillSelfAndStealableItemAfterReachingDestination) == 0x87);
 FABLE_STATIC_ASSERT_AT(100, offsetof(CAIScratchpadDef, AllowedToFollow) == 0x88);
 FABLE_STATIC_ASSERT_AT(101, offsetof(CAIScratchpadDef, _pad_0x89) == 0x89);
+#ifdef FABLE_RETAIL_CAISCRATCHPADDEF_CCHARSTRING_MEMBERS
+FABLE_STATIC_ASSERT_AT(102, offsetof(CAIScratchpadDef, TableName) == 0x8c);
+#else
 FABLE_STATIC_ASSERT_AT(102, offsetof(CAIScratchpadDef, TableName_PStringData) == 0x8c);
+#endif
+#ifdef FABLE_RETAIL_CAISCRATCHPADDEF_CCHARSTRING_MEMBERS
+FABLE_STATIC_ASSERT_AT(103, offsetof(CAIScratchpadDef, SeatName) == 0x90);
+#else
 FABLE_STATIC_ASSERT_AT(103, offsetof(CAIScratchpadDef, SeatName_PStringData) == 0x90);
+#endif
 FABLE_STATIC_ASSERT_AT(104, offsetof(CAIScratchpadDef, DisableHeadLooking) == 0x94);
 FABLE_STATIC_ASSERT_AT(105, offsetof(CAIScratchpadDef, IsPushableByHero) == 0x95);
 FABLE_STATIC_ASSERT_AT(106, offsetof(CAIScratchpadDef, LookForFiniteTime) == 0x96);

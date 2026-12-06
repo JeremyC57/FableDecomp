@@ -21,8 +21,14 @@ public:
     virtual void PerformAction();
     virtual CCreatureActionBase * Clone() const;
     virtual void Initialise();
+#ifdef FABLE_RETAIL_CCREATUREACTION_SPIRITRETURNTOHERO_CTOR
+    // Opt-in (agent DEF, 2026-12-06, nested; row 0x00629AC0 CWorld::EASpiritReturnToHero): Ego_r.pdb + FableWin.pdb
+    // ??0CCreatureAction_SpiritReturnToHero@@QAE@AAVCThingCreatureBase@@@Z (public, user-declared), out of line at 0x00854660 (landed;
+    // reloc_bindings.tsv binds it). Declaration only; the destructor stays implicit (retail calls ~CCreatureActionBase 0x00693EF0 directly).
+    CCreatureAction_SpiritReturnToHero(CThingCreatureBase& owner);         // 0x00854660
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SpiritReturnToHero) == 0xa8);
+FABLE_STATIC_ASSERT_AT(25, sizeof(CCreatureAction_SpiritReturnToHero) == 0xa8);
 #else
 
 #pragma pack(push, 1)

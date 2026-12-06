@@ -1,0 +1,2 @@
+address	unit	kind	note
+0066e73d	0066e73d	-	CWorld::EACloseInGameMenu 0x00629D60 (agent DEF batches/b11 payload.json) calls it

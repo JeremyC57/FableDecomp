@@ -136,6 +136,12 @@ public:
     virtual bool GetInventoryGuildValidity();                                                      // 49 0x0061A0B0
     virtual bool IsInventoryScreen() const;                                                        // CBase slot 3
     virtual void OpenInventoryPC();                                                                // 86 0x006224C0
+#ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_CLOSEINVENTORYPC
+    // Opt-in (agent DEF, 2026-12-06, nested; row 0x00635560 CPlayer::UninitModeNavigateInventoryQuestsScreen): FableWin.pdb
+    // ?CloseInventoryPC@CTCInventoryQuests@@UAEXXZ, vtable 0x012585B4 slot 87 = 0x00621720 (the slot after OpenInventoryPC; the Uninit row
+    // calls `[edx+15Ch]`). Declaration only, no layout change.
+    virtual void CloseInventoryPC();                                                               // 87 0x00621720
+#endif
     void InitialiseQuestCardList();                                                                // 0x00621A20
 #ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_TESTQUESTS
     // Nested opt-in (chunk 2016, row 0x0061AD60): Ego_r.pdb 0x005982E0 / FableWin.pdb 0x01F7D530

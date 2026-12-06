@@ -4925,7 +4925,7 @@ address	name	length	bytes
 00744f70	CTCPerceiveThing::OnKill	16	568bf1e838feffff8bce5ee97019f4ff
 0066c7a0	CRenderTarget::DetachTarget	16	8b412885c0740883c124e971663800c3
 00687a70	CInputProcessGameBase::AddToInterface	16	8b44240489412489442404e930583800
-006978c0	CScriptGameResourceObjectScriptedThingBase::AskHeroQuestion	16	8b899800000085c974058b01ff6040c3
+006978c0	CGameCameraManager::RecentreCamera	16	8b899800000085c974058b01ff6040c3
 006a7380	CThingFilter_IsInFOV::operator()	16	8b44240483c00c89442404e9e0feffff
 006f0730	CCombatSequenceBase::IsOuterRingSequence	16	8b01ff503c2d80000000f7d81bc040c3
 00731be0	CTCSpotLight::SetAngle	16	8b4110c6411c018b4c24048908c20400
@@ -9665,7 +9665,7 @@ address	name	length	bytes
 005e9a90	CTCTavernGame::NewRound	5	c6412901c3
 005e9aa0	CTCTavernGame::EndRound	5	c6412900c3
 005fa900	_global::SetMember_dword0x1a4_005fa900	13	8b4424048981a4010000c20400
-0066e73d	_global::SetMemberConst_0066e73d	5	c6413400c3
+0066e73d	NHeroInformationScreens::CManager::Close	5	c6413400c3
 006b8300	_global::SetMemberConst_006b8300	5	c6417800c3
 006bb2f0	CXMVPlaybackInfo::CXMVPlaybackInfo	7	c6411800c20400
 006ced30	CTCWife::OnHeroReturnToRegion	5	c6411500c3
