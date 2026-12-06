@@ -209,6 +209,12 @@ public:
  virtual void OnLevelUnload();
  virtual bool IsFrameUpdated() const;
  virtual void SetPositionUsingBrain();
+#ifdef FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+ // Retail opt-in (agent BEH14, the CThing vftable model; needs FABLE_RETAIL_CTHING_ORIGINAL_VTABLE): CThing's own override of the CClass
+ // slot 2 virtual, Ego_r + FableWin ?Save@CThing@@UAEXAAVCCharString@@@Z (retail 0x004C9120: vftable cell 0x01239AC4). The same
+ // declaration as FABLE_RETAIL_CTHING_SAVE, which lives in the LOADSINGLE branch. An override adds no slot: no layout change.
+ virtual void Save(CCharString & p0);
+#endif
 #elif defined(FABLE_RETAIL_CTHING_LOADSINGLE)
     // Retail opt-in (chunk 846, row 0x0051FD80 CThingManager::LoadSingleThing): the CThing virtuals of vtable 0x01239ABC slots 3..16 in
     // retail slot order (catalog / rtti-vtables: 3 SerialiseGameState 0x004CD1A0, 4 ConstructFromLevelScript 0x004CAA00, 8 OnCreate

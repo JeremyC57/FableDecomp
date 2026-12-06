@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+006a4ba0	ACCEPT	?Save@CThingPhysical@@UAEXAAVCCharString@@@Z	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z	agent BEH20 rsPB (PRIORITY beh20, CThingPhysical cascade B): onto engine/CThingPhysical.h / CThingSwitch.h, CThingPhysical::Save public -> protected (PDB); RELOCATION_MATCH + test PASS (strict leaf, non-strict headers)
+0083bf90	ACCEPT	?Save@CThingSwitch@@UAEXAAVCCharString@@@Z	?Save@CThingSwitch@@UAEXAAVCCharString@@@Z	agent BEH20 rsPB (PRIORITY beh20, CThingPhysical cascade B): onto engine/CThingPhysical.h / CThingSwitch.h, CThingPhysical::Save public -> protected (PDB); RELOCATION_MATCH + test PASS (strict leaf, non-strict headers)

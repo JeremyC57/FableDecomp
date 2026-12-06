@@ -4485,8 +4485,8 @@ address	symbol	status	leaf_given
 00529230	?_M_copy@CDeadEntityTree@@QAEPAUSDeadEntityNode@@PAU2@0@Z	RELOCATION_MATCH	_M_copy
 005295b0	??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@E
 005296b0	??0CThingPhysical@@QAE@K@Z	RELOCATION_MATCH	??0CThingPhysical
-005297a0	?Get@T@@QAE_NXZ	MATCH	Stub_ReturnZero
-005297f0	?PeekPMaterial@CThingPhysical@@QAEXPAJ@Z	MATCH	PeekPMaterial
+005297a0	?IsFragile@CThingPhysical@@UBE_NXZ	MATCH	?IsFragile@CThingPhysical@@UBE_NXZ
+005297f0	?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ	MATCH	?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ
 005298c0	?ScalarDeletingDestructor@CThingGameObject@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 005298e0	?AssignTarget_005298e0@CClass_005298e0@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	AssignTarget_005298e0
 005299a0	?ScalarDeletingDestructor@CThingBuilding@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -8124,7 +8124,7 @@ address	symbol	status	leaf_given
 006a4a70	?push_back@?$list@U?$pair@VC2DVector@@J@std@@V?$allocator@U?$pair@VC2DVector@@J@std@@@2@@std@@QAEXABU?$pair@VC2DVector@@J@2@@Z	RELOCATION_MATCH	?push_back@
 006a4ab0	?push_back@?$list@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?push_back@
 006a4b80	?CThingPhysical_SetScale@@YIXPAVCThingPhysical@@HM@Z	RELOCATION_MATCH	?CThingPhysical_SetScale@@YIXPAVCThingPhysical@@HM@Z
-006a4ba0	?Save@CThingPhysical@@UAEXAAVCCharString@@@Z	RELOCATION_MATCH	?Save@CThingPhysical
+006a4ba0	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z	RELOCATION_MATCH	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z
 006a4cf0	_Forward	RELOCATION_MATCH	_Forward
 006a4d10	?M@C006a4d10@@QAEJXZ	MATCH	PeekLastPos
 006a4d20	?OnCreate@CThingPhysical@@MAE_NXZ	RELOCATION_MATCH	OnCreate
@@ -8141,7 +8141,7 @@ address	symbol	status	leaf_given
 006a5ab0	?IsThingAbleToComeBetweenCameraAndObservedThing@CThingPhysical@@QBE_NXZ	MATCH	?IsThingAbleToComeBetweenCameraAndObservedThing@CThingPhysical@@QBE_NXZ
 006a5af0	?SerialiseGameState@CThingPhysical@@UAE_NAAVCPersistContext@@@Z	RELOCATION_MATCH	?SerialiseGameState@CThingPhysical@@UAE_NAAVCPersistContext@@@Z
 006a62e0	?InternalModifyHealth@CThingPhysical@@AAEXM_N@Z	RELOCATION_MATCH	InternalModifyHealth
-006a68f0	?ModifyHealth@CThingPhysical@@AAEXM_N@Z	RELOCATION_MATCH	?ModifyHealth@CThingPhysical
+006a68f0	?ModifyHealth@CThingPhysical@@UAEXM_N@Z	RELOCATION_MATCH	?ModifyHealth@CThingPhysical@@UAEXM_N@Z
 006a6ab0	??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@PAVCThingPhysical@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 006a6b80	??0CPhysicsMeshObject@@QAE@XZ	RELOCATION_MATCH	??0CPhysicsMeshObject@@QAE@XZ
 006a6ba0	??_GCPhysicsMeshObject@@UAEPAXI@Z	RELOCATION_MATCH	??_GCPhysicsMeshObject@@UAEPAXI@Z
@@ -29242,3 +29242,4 @@ address	symbol	status	leaf_given
 007037d0	?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
 00431e40	??_GCFrontEndDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFrontEndDef@@UAEPAXI@Z
 00679740	?Transfer@COpinionReactionManagerDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@COpinionReactionManagerDef@@UAEXAAVCPersistContext@@@Z
+0083bf90	?Save@CThingSwitch@@UAEXAAVCCharString@@@Z	RELOCATION_MATCH	?Save@CThingSwitch@@UAEXAAVCCharString@@@Z

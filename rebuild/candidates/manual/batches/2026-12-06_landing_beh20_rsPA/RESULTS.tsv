@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+005297a0	ACCEPT	?Get@T@@QAE_NXZ	?IsFragile@CThingPhysical@@UBE_NXZ	agent BEH20 rsPA (PRIORITY beh20, CThingPhysical cascade A): self respell onto engine/CThingPhysical.h; MATCH + test PASS (strict leaf, non-strict headers)
+005297f0	ACCEPT	?PeekPMaterial@CThingPhysical@@QAEXPAJ@Z	?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ	agent BEH20 rsPA (PRIORITY beh20, CThingPhysical cascade A): self respell onto engine/CThingPhysical.h; MATCH + test PASS (strict leaf, non-strict headers)
+006a68f0	ACCEPT	?ModifyHealth@CThingPhysical@@AAEXM_N@Z	?ModifyHealth@CThingPhysical@@UAEXM_N@Z	agent BEH20 rsPA (PRIORITY beh20, CThingPhysical cascade A): self respell onto engine/CThingPhysical.h; RELOCATION_MATCH + test PASS (strict leaf, non-strict headers)

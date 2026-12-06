@@ -1,0 +1,2 @@
+header	request	rows
+(none)	All headers touched are in the BEH20 set: engine/CThingPhysical.h, engine/CThing.h (CThing family), engine/CThingSwitch.h (CThing family; checked: not in BRIEF_DEF16.md's set, which is DEF15's = the def lane's *Def.h / CDefClassBase family; agentDEF16 has no staged copy of CThingSwitch.h, CThing.h or CThingPhysical.h). stlport/fable_containers.h is only carried in the workspace overlay for rsC (granted, ruling 3).	-

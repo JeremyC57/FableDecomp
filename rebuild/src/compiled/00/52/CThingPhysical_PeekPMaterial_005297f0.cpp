@@ -1,17 +1,20 @@
-// CThingPhysical::PeekPMaterial(long*) -- stores 0x0 through the out-pointer
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005297F0, oracle length 13 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  mov eax, dword ptr [esp + 4] ; mov dword ptr [eax], 0 ; ret 4
-// Tiny-body shape `SetOut` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. 
-class CThingPhysical { public:
-    void PeekPMaterial(long* out);
-};
+// CThingPhysical::PeekPMaterial() const -- a physical thing has no material by default: returns a null CDefPointer<const CMaterialDef>
+// Leaf: ?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005297F0, 13 bytes: `mov eax,[esp+4] ; mov dword ptr [eax],0 ; ret 4` (the by-value
+// CDefPointer is built in the caller's hidden return slot, which is also returned in eax). CThingPhysical vftable 0x01244E84 slot 58.
+// Agent BEH20 (2026-12-06, PRIORITY beh20, the CThingPhysical cascade): respelled from the stand-in `?PeekPMaterial@CThingPhysical@@QAEXPAJ@Z`
+// (out-pointer model) to Ego_r.pdb (0x005326C0) + FableWin.pdb (0x01D3ED20) ?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ,
+// the public const virtual engine/CThingPhysical.h declares under FABLE_RETAIL_CTHING_ORIGINAL_VTABLE.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "fable_string.h"
+#include "engine/CThingPhysical.h"
 
-void CThingPhysical::PeekPMaterial(long* out)
+CDefPointer<CMaterialDef const> CThingPhysical::PeekPMaterial() const
 {
-    *out = 0x0;
+    return CDefPointer<CMaterialDef const>();
 }

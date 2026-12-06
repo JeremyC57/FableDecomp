@@ -32891,7 +32891,7 @@ _MAX_NODE_SIZE	01230894	00a770b0
 ??$_For_each@PAPAVCThingCreatureBase@@VCApplyAdditionalImpulseIfInCombatAndTooClose@@@std@@YI?AVCApplyAdditionalImpulseIfInCombatAndTooClose@@PAPAVCThingCreatureBase@@0V1@@Z	00727500	00726be0
 ?GetAllThingsInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@AAU?$vector@PAVCThingCreatureBase@@@@@Z	00725f10	00726be0
 ?IsPhysicsPushableBySelfAvoidance@NCreatureMode@@YI_NABVCThing@@@Z	0085fe60	00726be0
-?Save@CThingPhysical@@UAEXAAVCCharString@@@Z	006a4ba0	0083bf90
+?Save@CThingPhysical@@MAEXAAVCCharString@@@Z	006a4ba0	0083bf90
 ?GetMissileLoadCarrySlot@CTCWeapon@@QBEJXZ	005da920	008d5790
 ?ClearQuickAccessState@CTCInventoryAbilities@@QAEXXZ	005edcef	008eddd0
 ?GetButtonAbilityIsSetTo@CTCInventoryAbilities@@QAE_NJPAJ@Z	005edf33	008eddd0

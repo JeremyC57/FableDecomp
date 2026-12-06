@@ -42,6 +42,12 @@ public:
     virtual void SetTriggerRadius(float);                                // slot 63, 0x00529B90
 public:
 #endif // FABLE_RETAIL_CTHINGSWITCH_VSLOTS2
+#ifdef FABLE_RETAIL_CTHINGSWITCH_SAVE
+    // Opt-in (agent BEH20, 2026-12-06, the CThingPhysical cascade, row 0x0083BF90): Ego_r.pdb (0x0082D040) + FableWin.pdb (0x027F9780)
+    // ?Save@CThingSwitch@@UAEXAAVCCharString@@@Z, the public virtual override of slot 2 (CThingPhysical's is protected). Declaration only.
+public:
+    virtual void Save(CCharString& script);                              // 0x0083BF90
+#endif
 };
 FABLE_STATIC_ASSERT_AT(42, sizeof(CThingSwitch)==0xe8);
 #endif

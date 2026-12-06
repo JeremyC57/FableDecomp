@@ -13665,7 +13665,7 @@ address	name	length	bytes
 00477c65	CEngineLocalDetailLayerDef::Copy	5	e920feffff
 004d3840	CChestDef::GetSizeofClass	4	6a3c58c3
 004e0564	CChestDef::Copy	5	e900000000
-005297a0	Stub_ReturnZero	3	32c0c3
+005297a0	CThingPhysical::IsFragile	3	32c0c3
 005819a7	_global::Nop_ret4_005819a7	3	c20400
 005bc4c0	NInventory::CTCInventoryBase::OnItemHighlighted	3	c20400
 005bc4d8	_global::Nop_ret8_005bc4d8	3	c20800

@@ -41,7 +41,18 @@ protected:
     bool ValidateInitialisation();
 private:
 #endif
+#ifdef FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
+    // Opt-in (agent BEH20, 2026-12-06, row 0x005296B0 CThingPhysical::CThingPhysical): HealthOverTimeEffects typed as the Ego_r.pdb
+    // list<CThingPhysical::CHealthOverTimeHelper> (STLport 4.6 list, 4 bytes: the same +0x98 slot as the opaque member below). The ctor's
+    // inline list construction is 0x005296C8..0x005296E6 (head = 0, malloc(0x10), node links to itself, head = node). Needs
+    // FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER (the nested class definition) and the STLport list. No layout change.
+public:
+    class CHealthOverTimeHelper;
+private:
+    std::list<CHealthOverTimeHelper> HealthOverTimeEffects;
+#else
     unsigned char HealthOverTimeEffects[4];
+#endif
 protected:
 #ifdef FABLE_RETAIL_CTHINGPHYSICAL_SCALE_ACCESS_PASS24
 public:
@@ -219,6 +230,43 @@ public:
     virtual bool CanBlockNavigatingCreature() const;                     // slot 55, 0x006A4D90
 public:
 #endif // FABLE_RETAIL_CTHINGPHYSICAL_VSLOTS2
+#ifdef FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+    // Opt-in (agent BEH20, 2026-12-06, PRIORITY beh20: the CThingPhysical cascade, binder 0x005296B0): the CThing-slot overrides retail's
+    // CThingPhysical vftable 0x01244E84 holds, and the destructor, so a TU that constructs a CThingPhysical emits retail's vftable and ??_E.
+    // Needs FABLE_RETAIL_CTHING_ORIGINAL_VTABLE (its slots 46..59 block above). Spellings and access from Ego_r.pdb + FableWin.pdb (both
+    // sets carry each one). Declarations only: overrides add no slot, no layout change. Four of them also sit in older opt-ins; those
+    // declare them when defined, so they are skipped here.
+public:
+    virtual ~CThingPhysical();                                                       // slot 0 ??_E; ??1 0x006A5D50 (UAE)
+#ifndef FABLE_RETAIL_CTHINGPHYSICAL_SERIALISE
+    virtual bool SerialiseGameState(class CPersistContext& context);                 // slot 3, 0x006A5AF0 (UAE)
+#endif
+#ifndef FABLE_RETAIL_CTHINGPHYSICAL_LEVELSCRIPT
+    virtual bool ConstructFromLevelScript(const char* script);                       // slot 4, 0x006A5D90 (UAE)
+#endif
+    virtual void CopyGameState(const CThing& other);                                 // slot 7, 0x006A4B70 (UAE)
+    virtual bool WorldUpdate();                                                      // slot 19, 0x006A6880 (UAE)
+    virtual bool DrawGetEditDrawInfo(float p0, class CEditEngineDrawInfo* p1) const; // slot 25, 0x006A4E90 (UBE)
+    virtual bool DrawGetPhysicsDebugInfo(class CThingPhysicalDebugInfo& info) const;  // slot 35, 0x006A4E70 (UBE)
+#ifndef FABLE_RETAIL_CTHINGPHYSICAL_DEBUGDRAW_PASS24
+    virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // slot 36, 0x006A64D0 (UAE)
+#endif
+protected:
+#ifndef FABLE_RETAIL_CTHINGPHYSICAL_SAVE_CALLED
+    virtual void Save(CCharString& script);                                          // slot 2, 0x006A4BA0 (MAE)
+#endif
+    virtual bool OnCreate();                                                         // slot 8, 0x006A4D20 (MAE)
+    virtual void InitialActivate();                                                  // slot 9, 0x006A5230 (MAE)
+    virtual void OnDie();                                                            // slot 11, 0x006A4CF0 (MAE)
+public:
+#endif // FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+#ifdef FABLE_RETAIL_CTHINGPHYSICAL_INTERNALMODIFYHEALTH
+    // Opt-in (agent BEH20, 2026-12-06, row 0x006A68F0 ModifyHealth): Ego_r.pdb ?InternalModifyHealth@CThingPhysical@@AAEXM_N@Z (private;
+    // retail 0x006A62E0, its landed self). Declaration only, no layout change.
+private:
+    void InternalModifyHealth(float amount, bool from_hit);                          // 0x006A62E0
+public:
+#endif
 };
 FABLE_STATIC_ASSERT_AT(152, sizeof(CThingPhysical)==0xc0);
 #else

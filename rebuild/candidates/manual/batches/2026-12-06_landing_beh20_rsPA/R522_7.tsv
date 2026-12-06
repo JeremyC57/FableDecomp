@@ -1,0 +1,8 @@
+address	kind	note
+005297a0	port	rsPA: local `struct T { bool Get(); }` stand-in -> engine/CThingPhysical.h ORIGINAL_VTABLE slot 54 (const virtual)
+005297f0	port	rsPA: local out-pointer CThingPhysical model -> header; by-value CDefPointer return (same bytes)
+006a68f0	port	rsPA: local private non-virtual CThingPhysical model -> header public virtual slot 59 + _INTERNALMODIFYHEALTH
+006a4ba0	port	rsPB: local CCharString / CThing / CThingPhysical model (comment said the header had PDB offsets; it now has retail ones) -> header, self UAE -> MAE
+0083bf90	port	rsPB: local CBasicString / CCharString / CThingPhysical / CThingSwitch model -> engine/CThingSwitch.h + _SAVE; binder spelling UAE -> MAE
+005296b0	port	rsPC (held): local CThing / list / CThingPhysical model -> engine/CThingPhysical.h full vftable model (GATE2 OK)
+005297d0	port	rsPC (held): local made-up ScalarDeletingDestructor member -> NF422 thin ??_G row over the ctor TU

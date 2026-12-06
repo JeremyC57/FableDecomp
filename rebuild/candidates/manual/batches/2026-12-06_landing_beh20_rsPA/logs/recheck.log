@@ -1,0 +1,8 @@
+addr       parity           behav  name
+005297a0   MATCH            FAIL   IsFragile
+005297f0   MATCH            PASS   PeekPMaterial
+006a68f0   RELOCATION_MATCH PASS   ModifyHealth
+
+WINS: 2
+  005297f0 MATCH CThingPhysical::?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ
+  006a68f0 RELOCATION_MATCH CThingPhysical::?ModifyHealth@CThingPhysical@@UAEXM_N@Z

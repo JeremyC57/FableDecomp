@@ -1,0 +1,5 @@
+address	name	evidence
+005297a0	CThingPhysical::IsFragile	Landed self (FableWin), landing_beh20_rsPA2
+005297f0	CThingPhysical::PeekPMaterial	Landed self (PDB), landing_beh20_rsPA
+006a68f0	CThingPhysical::ModifyHealth	Landed self (PDB), landing_beh20_rsPA
+006a4ba0	CThingPhysical::Save	Landed self (PDB), landing_beh20_rsPB

@@ -8985,7 +8985,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00529770	IsTargetedByPlayer	CThingPhysical	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00529780	SetTargetedByPlayer	CThingPhysical	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00529790	ClearTargetedByPlayer	CThingPhysical	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-005297a0	Stub_ReturnZero	_global	unknown	undefined	0		0	unmeasured	review-low						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\52\global_StubReturnZero_005297a0.cpp
+005297a0	IsFragile	CThingPhysical	unknown	undefined	0		0	unmeasured	review-low						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\52\global_StubReturnZero_005297a0.cpp
 005297b0	CanBlockUpperLevelNavigatingCreature	CThingPhysical	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005297c0	UseHighDetailQuadTree	CThingPhysical	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005297d0	`scalar_deleting_destructor'	CThingPhysical	__thiscall	void *	2	CEngineSubPrimitiveGameMesh *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\52\CEngineSubPrimitiveGameMesh_vectordeletingdestructor_005297d0.cpp

@@ -120414,7 +120414,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005297a0'
-        Module = '_global'
+        Module = 'CThingPhysical'
         Source = '00/52/global_StubReturnZero_005297a0.cpp'
         TestSource = '00/52/global_StubReturnZero_005297a0_test.cpp'
         PassPattern = 'PASS_005297a0'

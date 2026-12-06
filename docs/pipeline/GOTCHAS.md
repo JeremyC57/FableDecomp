@@ -685,3 +685,4 @@
 - 2026-12-06: apply_table.py applies nothing when one add line is already bound under another witness (`MISS dup add`): drop that line and re-apply.
 - 2026-12-06: to prove two pick-any COMDAT copies identical (NF532-4 waiver), compare `llvm-objdump -d -r` of the symbol (`coordinator/symeq.py`); a section-number lookup through `llvm-readobj --symbols` can land on an associated debug section and hash the wrong bytes.
 - 2026-12-06 (DEF16): an agent's `cmpfull.sh` byte compare dropped every line ending in `0x0`, hiding a whole `mov dword [esp+8],0`; compare with a grade or a full-line diff, never a filtered one.
+- 2026-12-06 (BEH20): a respelt row whose new behaviour test prints a different pass line than the row's registered `PassPattern` (build_candidates.ps1) lands MATCH/FAIL and is held; keep the registered pattern (`PASS_<addr>` on old rows). A relabel applied before `land_check pre` also makes its stale-payload check FAIL (module / name).

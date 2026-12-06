@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005297a0   MATCH            PASS   IsFragile
+
+WINS: 1
+  005297a0 MATCH CThingPhysical::?IsFragile@CThingPhysical@@UBE_NXZ

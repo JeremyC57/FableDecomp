@@ -1,0 +1,11 @@
+address	wrong	right	sources
+005297a0	?Get@T@@QAE_NXZ	?IsFragile@CThingPhysical@@UBE_NXZ	FableWin.pdb 0x01D3E490 (one PDB set) + ??_7CThingPhysical 0x01244E84 slot 54 in the header's retail-order block; run rsPA (self)
+005297f0	?PeekPMaterial@CThingPhysical@@QAEXPAJ@Z	?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ	Ego_r 0x005326C0 + FableWin 0x01D3ED20; slot 58; run rsPA (self)
+006a68f0	?ModifyHealth@CThingPhysical@@AAEXM_N@Z	?ModifyHealth@CThingPhysical@@UAEXM_N@Z	Ego_r 0x00685E50 + FableWin 0x01F20BD0; slot 59; run rsPA (self)
+006a4ba0	?Save@CThingPhysical@@UAEXAAVCCharString@@@Z	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z	Ego_r 0x00683BD0 + FableWin 0x01F1FE70 (protected); slot 2; run rsPB (self + binder 0x0083BF90)
+005297d0	?ScalarDeletingDestructor@CThingPhysical@@QAEPAXI@Z	??_GCThingPhysical@@UAEPAXI@Z	Ego_r 0x005326A0 + FableWin 0x01D3ED60 ??_ECThingPhysical@@UAEPAXI@Z (VC7.1's weak alias of the ??_G the ctor TU emits); run rsPC (thin row, held with rsPC)
+004c73b0	?DeleteArray_004c73b0@@YIXPAX@Z	??3CThing@@KIXPAX@Z	Ego_r 0x004C9050 + FableWin 0x01CF0E00 (protected static fastcall); Ego_r new/delete/placement-delete spacing 0x004C9020/+0x30/+0x40 = retail 0x004C7380/0x004C73B0/0x004C73C0. Self not respelled here; rsPC moves binder 0x005297D0 (?FreeSelf@CThingPhysical@@QAEXXZ) onto it. Other made-up binders: 0x005299A0 ?DeleteHelper@CThingBuilding, 0x00529AB0 ?op_delete_4c73b0, 0x00529BA0 ??3CThingGameObject@@SIXPAX@Z, 0x00529CA0 ?CThingPhysicalSwitch_del, 0x0052ABF0 ?mesh_free, 0x0066A6F0 ?free_this@CThingCreatureBase, 0x00704280 ?Free@CThingObject (each a ??_G port: CThing.h _OPERATORDELETE now exists)
+006a4cf0	_Forward	?OnDie@CThingPhysical@@MAEXXZ	Ego_r 0x00683D30 + FableWin 0x01F20540; slot 11 (binder 0x007038D0 already binds the PDB spelling). Not ported here
+006a5af0	?SerialiseGameState@CThingPhysical@@QAE_NPAVCPersistContext@@@Z	?SerialiseGameState@CThingPhysical@@UAE_NAAVCPersistContext@@@Z	binder 0x0083C230 only (self is the PDB spelling); Ego_r + FableWin
+006a4d20	?OnCreate@CThingPhysical@@QAE_NXZ	?OnCreate@CThingPhysical@@MAE_NXZ	binder 0x00838A40 only (self is the PDB spelling); Ego_r 0x00683D60 + FableWin 0x01F205A0
+006a6880	?Helper1@CThingCreatureBase@@QAE_NXZ	?WorldUpdate@CThingPhysical@@UAE_NXZ	binder 0x00838BA0 only; Ego_r 0x00685DC0 + FableWin 0x01F20760

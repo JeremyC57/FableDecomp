@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006a4ba0   RELOCATION_MATCH PASS   Save
+0083bf90   RELOCATION_MATCH PASS   Save
+
+WINS: 2
+  006a4ba0 RELOCATION_MATCH CThingPhysical::?Save@CThingPhysical@@MAEXAAVCCharString@@@Z
+  0083bf90 RELOCATION_MATCH CThingSwitch::?Save@CThingSwitch@@UAEXAAVCCharString@@@Z

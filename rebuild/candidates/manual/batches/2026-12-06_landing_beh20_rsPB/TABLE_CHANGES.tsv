@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?Save@CThingPhysical@@UAEXAAVCCharString@@@Z -> ?Save@CThingPhysical@@MAEXAAVCCharString@@@Z	006a4ba0	0083bf90	agent BEH20 rsPB: binder 0x0083BF90 CThingSwitch::Save (onto CThingSwitch.h) calls the protected Ego_r + FableWin spelling with its callee 0x006A4BA0
