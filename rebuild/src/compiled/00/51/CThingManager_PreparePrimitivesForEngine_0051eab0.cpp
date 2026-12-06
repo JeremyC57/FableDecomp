@@ -13,97 +13,44 @@
 // CEnginePrimitivePrepareInfo (Ego_r.pdb, 0x74 bytes = retail): Interpolate (13 dwords, rep movsd), Engine +0x34,
 // Edit2DEngine +0x38, Camera +0x3c (CCamera, user copy ctor) -- the implicit copy is the frame block at esp+14h.
 // Shape: the bullet-time flag is a named bool in frame byte 3; the Current/Last WFInterpolate of the copy are rescaled.
-// The bullet-time object is reached through an inline GetBulletTime() (direct `PWorld->m_pBulletTime` loads the
-// argument first and lets VC cross-jump the two virtual calls into one).
-#pragma pack(push, 4)
-#include "engine/C3DVector.h"
-class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
-class CCamera {
-public:
-    C3DVector       WorldPosition;
-    CRightHandedSet RHSet;
-    bool            HeightLocked;
-    bool            ViewVecZLocked;
-    unsigned long   FOVFlags;
-    float           HorizontalFOV;
-    float           VerticalFOV;
-    float           Zoom;
-    CCamera(const CCamera& other);                             // 0x0049D380
-};
-struct CInterpolationInfoSet {
-    float GTPredictedTimeSinceLastRenderFrame;
-    float WFInterpolate;
-};
-class CInterpolationInfo { public:
-    CInterpolationInfoSet Current;
-    CInterpolationInfoSet Last;
-    CInterpolationInfoSet PausedCurrent;
-    CInterpolationInfoSet PausedLast;
-    CInterpolationInfoSet BulletTimeCurrent;
-    CInterpolationInfoSet BulletTimeLast;
-    long                  WFServerCurrentTime;
-};
-class CIEngine;
-class CEnginePrimitivePrepareInfo { public:
-    CInterpolationInfo Interpolate;                            // +0x00
-    CIEngine*          Engine;                                 // +0x34
-    bool               Edit2DEngine;                           // +0x38
-    CCamera            Camera;                                 // +0x3c
-};
-
-class CBulletTimeManager {
-public:
-    unsigned char _pad00[4];
-    void*         m_pController;                               // +0x04
-    unsigned char _pad08[4];
-    bool          m_active;                                    // +0x0c
-    float ConvertInterpolateToBulletTimeInterpolate(float interpolate) const;   // 0x004C6010
-    bool IsActive() const { return m_active || m_pController != 0; }
-};
-class CWorld {
-public:
-    unsigned char _pad00[0x68];
-    CBulletTimeManager*  m_pBulletTime;                               // +0x68
-};
-
-class CThing {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void PreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo& info);   // slot 36 (+0x90)
-    unsigned char _pad04[0x80 - 0x04];
-    CThing*       m_pNextRender;                               // +0x80
-    unsigned char _pad84[0x91 - 0x84];
-    unsigned char Dead : 1;                                    // +0x91 bit 0
-    bool IsRenderedThisFrame() const;                          // 0x004C78F0 ?IsRenderedThisFrame@CThing@@QBE_NXZ (Ego_r + FableWin; agent BEH15 rs44 rename: const added)
-    bool IsAffectedByBulletTime() const;                             // 0x004C9920
-};
-
-struct ThingLList {
-    CThing* m_pHead;
-    CThing* m_pTail;
-};
-
-class CThingManager {
-public:
-    void*         __vftable;                                   // +0x00
-    unsigned char _pad04[0x24 - 0x04];
-    CWorld*       PWorld;                                      // +0x24
-    unsigned char _pad28[0x56 - 0x28];
-    bool          FirstRenderOfFrame;                          // +0x56
-    unsigned char _pad57[0x84 - 0x57];
-    ThingLList    RenderList;                                  // +0x84
-    unsigned char _pad8c[0x99 - 0x8c];
-    bool          UpdateAndRenderAllFlag;                      // +0x99
-    void RemoveFromRenderList(CThing* thing);                  // 0x0051E000
-    CBulletTimeManager* GetBulletTime() { return PWorld->m_pBulletTime; }
-    void PreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo& info);
-};
-#pragma pack(pop)
+// The bullet-time object is reached through the inline CWorld::GetBulletTimeManager() each time (a held pointer would load
+// the argument first and let VC cross-jump the two virtual calls into one).
+// Agent BEH16 port (PRIORITY beh16, R522-7): every row-local model is gone. CThingManager is engine/CThingManager.h
+// (World +0x24 = the CWorld& member, FirstRenderOfFrame +0x56, RenderList +0x84 typed ThingLList under _ADDTORENDERLIST,
+// UpdateAndRenderAllFlag +0x99; PreparePrimitivesForEngine under FABLE_RETAIL_CTHINGMANAGER), so the callee binds the PDB
+// spelling ?RemoveFromRenderList@CThingManager@@QAEXAAVCThing@@@Z (Ego_r 0x00527F20 / FableWin 0x01D40AE0; landed 0x0051E000)
+// declared by _ADDDEADLIST, not the row-local `CThing*` second spelling. CThing is engine/CThing.h (RenderListNext +0x80,
+// IsDead() on the +0x91 bit 0, the ORIGINAL_VTABLE slot 36 DrawPreparePrimitivesForRendering, IsRenderedThisFrame QBE under
+// _MOREACCESS, IsAffectedByBulletTime QBE under _STATEACCESS). CWorld::GetBulletTimeManager (FableWin, inline) and
+// CBulletTimeManager::IsBulletTimeActive / ConvertInterpolateToBulletTimeInterpolate are the shared headers' (_INTERPOLATE:
+// Override +0x0C then the map's node count +4, as the 0x007EA2F0 precedent). CEnginePrimitivePrepareInfo / CCamera are the
+// shared headers' (CCamera copy ctor 0x0049D380 under FABLE_RETAIL_CCAMERA_CTORS); the default CEnginePrimitivePrepareInfo
+// keeps Interpolate opaque (+0x00, 0x34 bytes), so the copy's interpolation is viewed as engine/CInterpolationInfo.h's class
+// (HEADER_REQUESTS: a typed non-const Interpolate opt-in would remove the cast).
+#define FABLE_RETAIL_STLP_SET_EMPTY
+#define FABLE_RETAIL_STLP_MAP_EMPTY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTHINGMANAGER
+#define FABLE_RETAIL_CTHINGMANAGER_ADDDEADLIST
+#define FABLE_RETAIL_CTHINGMANAGER_ADDTORENDERLIST
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CBULLETTIMEMANAGER
+#define FABLE_RETAIL_CBULLETTIMEMANAGER_INTERPOLATE
+#define FABLE_RETAIL_CCAMERA_CTORS
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingManager.h"
+#include "engine/CWorld.h"
+#include "engine/CBulletTimeManager.h"
+#include "engine/CInterpolationInfo.h"
+#include "engine/CEnginePrimitivePrepareInfo.h"
 
 extern bool g_LatchForceResendPrimitives;                      // 0x013B8A14
 
@@ -111,28 +58,29 @@ void CThingManager::PreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo
 {
     g_LatchForceResendPrimitives = FirstRenderOfFrame;
     CEnginePrimitivePrepareInfo bulletTimeInfo = info;
+    CInterpolationInfo& bulletTimeInterpolate = *reinterpret_cast<CInterpolationInfo*>(bulletTimeInfo.Interpolate);
     bool bulletTime;
-    if (!GetBulletTime()->IsActive()) {
+    if (!World.GetBulletTimeManager().IsBulletTimeActive()) {
         bulletTime = false;
     } else {
         bulletTime = true;
-        bulletTimeInfo.Interpolate.Current.WFInterpolate =
-            GetBulletTime()->ConvertInterpolateToBulletTimeInterpolate(bulletTimeInfo.Interpolate.Current.WFInterpolate);
-        bulletTimeInfo.Interpolate.Last.WFInterpolate =
-            GetBulletTime()->ConvertInterpolateToBulletTimeInterpolate(bulletTimeInfo.Interpolate.Last.WFInterpolate);
+        bulletTimeInterpolate.Current.WFInterpolate =
+            World.GetBulletTimeManager().ConvertInterpolateToBulletTimeInterpolate(bulletTimeInterpolate.Current.WFInterpolate);
+        bulletTimeInterpolate.Last.WFInterpolate =
+            World.GetBulletTimeManager().ConvertInterpolateToBulletTimeInterpolate(bulletTimeInterpolate.Last.WFInterpolate);
     }
-    CThing* thing = RenderList.m_pHead;
+    CThing* thing = RenderList.Head;
     while (thing) {
-        CThing* next = thing->m_pNextRender;
-        if (!thing->Dead && (thing->IsRenderedThisFrame() || UpdateAndRenderAllFlag)) {
+        CThing* next = thing->RenderListNext;
+        if (!thing->IsDead() && (thing->IsRenderedThisFrame() || UpdateAndRenderAllFlag)) {
             if (bulletTime && thing->IsAffectedByBulletTime())
-                thing->PreparePrimitivesForEngine(bulletTimeInfo);
+                thing->DrawPreparePrimitivesForRendering(bulletTimeInfo);
             else
-                thing->PreparePrimitivesForEngine(info);
+                thing->DrawPreparePrimitivesForRendering(info);
             if (!thing->IsRenderedThisFrame() && !UpdateAndRenderAllFlag)
-                RemoveFromRenderList(thing);
+                RemoveFromRenderList(*thing);
         } else {
-            RemoveFromRenderList(thing);
+            RemoveFromRenderList(*thing);
         }
         thing = next;
     }

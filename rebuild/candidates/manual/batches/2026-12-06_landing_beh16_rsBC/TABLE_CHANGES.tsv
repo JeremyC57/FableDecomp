@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?OnThingCollision@CTCCollisionHandler_0xA8@@QAEXPAVCThing@@@Z -> ?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z	004cc000	004c8da0	agent BEH16 rsBC: 0x004CC000 respelt to the FableWin PDB name (TCI_BATTLE_CHARGE component; Ego_r CTCBattleCharge +0x24 CollidedThing); binder 0x004C8DA0 stand-in class renamed with it (objects MAP_EQUAL)

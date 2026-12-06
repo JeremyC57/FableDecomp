@@ -5334,7 +5334,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004cbed0	_Adjust_heap	_global	__fastcall	void	5	pair<float,EConversationAttitude> *,int,int,pair<float,enum_EConversationAttitude> *,CKeyPairCompareLess<float,EConversationAttitude>	1	yes	accepted									
 004cbf40	__copy_backward_ptrs<CUnprovenElement_004cbf40 *, CUnprovenElement_004cbf40 *>	std	unknown	undefined	0		0			discovered	gapscan							
 004cbfb0	SetThingCollisionPtr	CTCAssassinRush	__thiscall	void	2	CTCAssassinRush *,CThing *	1	yes	accepted									
-004cc000	OnThingCollision	CTCCollisionHandler_0xA8	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+004cc000	SetThingCollisionPtr	CTCBattleCharge	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 004cc090	set	std::bitset	unknown	undefined	0		0	yes	accepted									
 004cc0d0	reset	std::bitset	unknown	undefined	0		0	yes	accepted									
 004cc150	list<CTCBase*::remove	_global	__thiscall	void	2	list<CTCBase*,std::allocator<CTCBase*>_> *,CTCBase * *	1	yes	accepted									

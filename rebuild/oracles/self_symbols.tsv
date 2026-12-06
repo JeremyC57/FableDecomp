@@ -2752,7 +2752,7 @@ address	symbol	status	leaf_given
 004c8c00	?UpdateThingScanInclusion@CThing@@IAEXXZ	RELOCATION_MATCH	UpdateThingScanInclusion
 004c8c90	?IsUnderScriptControl@CThing@@QBE_NXZ	RELOCATION_MATCH	?IsUnderScriptControl@CThing@@QBE_NXZ
 004c8cf0	?SetInLimbo@CThing@@QAEX_N@Z	RELOCATION_MATCH	SetInLimbo
-004c8da0	?OnCollision@CThing@@QAEXJJJPAV1@@Z	RELOCATION_MATCH	OnCollision
+004c8da0	?OnCollision@CThing@@QAEXJJJPAV1@@Z	RELOCATION_MATCH	?OnCollision@CThing@@QAEXJJJPAV1@@Z
 004c8e50	?SetAsDrawable@CThing@@UAEX_N@Z	RELOCATION_MATCH	SetAsDrawable
 004c8fb0	?CopyTCIfExists@CThing@@QAEXABVCTCBase@@@Z	RELOCATION_MATCH	CopyTCIfExists
 004c9030	??0CThing@@QAE@K@Z	RELOCATION_MATCH	??0CThing
@@ -2776,7 +2776,7 @@ address	symbol	status	leaf_given
 004cbe80	?__unguarded_insertion_sort_aux@@YIXPAUSComponentPair@@00UCKeyPairCompareLess@@@Z	MATCH	__unguarded_insertion_sort_aux
 004cbed0	?_Adjust_heap@@YIXPAUSPair@@JJU1@USLess@@@Z	RELOCATION_MATCH	_Adjust_heap
 004cbfb0	?SetThingCollisionPtr@CTCAssassinRush@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	SetThingCollisionPtr
-004cc000	?AssignTarget_004cc000@CClass_004cc000@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	OnThingCollision
+004cc000	?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z
 004cc090	?set@?$bitset@$0BBC@@std@@QAEAAV12@I@Z	RELOCATION_MATCH	?set@?$bitset@$0BBC@
 004cc0d0	?reset@?$bitset@$0BBC@@std@@QAEAAV12@I@Z	RELOCATION_MATCH	?reset@?$bitset@$0BBC@
 004cc150	?remove@?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@QAEXABQAVCTCBase@@@Z	RELOCATION_MATCH	?remove@?$list@PAVCTCBase@@

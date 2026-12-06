@@ -155931,7 +155931,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004cc000'
-        Module = 'CTCCollisionHandler_0xA8'
+        Module = 'CTCBattleCharge'
         Source = '00/4c/CTCCollisionHandler0xA8_OnThingCollision_004cc000.cpp'
         TestSource = '00/4c/CTCCollisionHandler0xA8_OnThingCollision_004cc000_test.cpp'
         PassPattern = '004cc000_TEST PASS'

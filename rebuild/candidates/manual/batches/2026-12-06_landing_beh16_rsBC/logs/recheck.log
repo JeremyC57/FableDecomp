@@ -1,0 +1,14 @@
+addr       parity           behav  name
+004c8da0   WARN SHARED_HEADER_AVAILABLE CTCAssassinRush (engine/CTCAssassinRush.h)
+004c8da0   WARN SHARED_HEADER_AVAILABLE CTCBattleCharge (engine/CTCBattleCharge.h)
+004c8da0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004c8da0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+004c8da0   WARN RELOC_NAME: ?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z -> 004cc000 labelled 'CTCCollisionHandler_0xA8::OnThingCollision'
+004c8da0   RELOCATION_MATCH PASS   OnCollision
+004cc000   WARN SHARED_HEADER_AVAILABLE CTCBattleCharge (engine/CTCBattleCharge.h)
+004cc000   WARN STANDIN_LEAF ?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z (catalog CTCCollisionHandler_0xA8::OnThingCollision; names another function)
+004cc000   RELOCATION_MATCH PASS   OnThingCollision
+
+WINS: 2
+  004c8da0 RELOCATION_MATCH CThing::?OnCollision@CThing@@QAEXJJJPAV1@@Z
+  004cc000 RELOCATION_MATCH CTCCollisionHandler_0xA8::?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z

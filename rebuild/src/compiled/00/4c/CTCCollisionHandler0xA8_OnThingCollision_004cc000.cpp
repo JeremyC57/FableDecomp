@@ -1,40 +1,42 @@
-// CClass_004cc000::AssignTarget_004cc000(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x24
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CC000, oracle length 71 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x24] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
-// A stack CIntelligentPointer (8 bytes: vtable 0x01238C6C from rtti-vtables.tsv + item; constructed by the
-// inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
-// with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
-// +0x24, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
-// One of 17 bodies of this shape.
-class CBaseObject;
+// CTCBattleCharge::SetThingCollisionPtr(CThing* thing) -- points CollidedThing (+0x24) at the thing (`CollidedThing = thing;`)
+// Leaf: ?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CC000, length 71 bytes, `ret 4`.
+// Agent BEH16 (2026-12-06) port + name respell (was the made-up CClass_004cc000::AssignTarget_004cc000(CBaseObject*), bound by
+//   its caller as the made-up CTCCollisionHandler_0xA8::OnThingCollision): FableWin.pdb
+//   ?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z (0x01CF94A0; one PDB set), right after
+//   ?SetThingCollisionPtr@CTCAssassinRush@@QAEXPAVCThing@@@Z (FableWin 0x01CF9410 / Ego_r 0x004CDCD0; retail 0x004CBFB0, the landed
+//   sibling: the same body behind its StartTrailDelay test). Evidence: (1) the only caller, CThing::OnCollision 0x004C8DA0
+//   (call 0x004C8E21), calls it on the interface-0xA8 component = TCI_BATTLE_CHARGE 168 (engine/ETCInterfaceType.h), as it calls
+//   the AssassinRush one on 0xA9 = TCI_ASSASSIN_RUSH (FableWin lists ??$GetTC@VCTCBattleCharge@@@CThing@@ beside
+//   GetTC<CTCAssassinRush>); (2) retail 0x004CC000 directly follows 0x004CBFB0; (3) Ego_r.pdb CTCBattleCharge +0x24 (36) is
+//   `CIntelligentPointer<CThing> CollidedThing`, the store target here (`lea ecx,[esi+24h]`).
+// Shape: the converting CIntelligentPointer<CThing>(T*) temporary (inline base ctor 0x00A01B10, vtable 0x01238C6C
+//   ??_7?$CIntelligentPointer@VCThing@@@@6B@, SetPItem 0x00A01B90), the inline operator= (GetPItem 0x00A01B50 on the source,
+//   SetPItem on the member: engine/CIntelligentPointer.h _ASSIGN_DIRECT), then the base dtor 0x00A01C10. engine/CIntelligentPointer.h
+//   replaces the old local stand-ins (whose vftable spelled ??_7CIntelligentPointer@@6B@, a name bound to 18 tables).
+// CTCBattleCharge is modelled here: engine/CTCBattleCharge.h is outside the BEH header set and has no SetThingCollisionPtr
+//   declaration (HEADER_REQUESTS: an add-only opt-in there would finish the port). Retail offset +0x24 = the header's
+//   _STARTUP_PASS24 + _CREATEHIT_PASS27 CollidedThing.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
 
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
-    CBaseIntelligentPointer();             // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
-    void SetPItem(CBaseObject* item);      // 0x00A01B90
-public:
-    CBaseObject* GetPItem() const;   // 0x00A01B50
-};
-
-struct CIntelligentPointer : CBaseIntelligentPointer {
-    virtual void v00();
-    CIntelligentPointer() : CBaseIntelligentPointer() { }
-};
-
-struct CClass_004cc000 {
+#pragma pack(push, 1)
+class CTCBattleCharge { public:
     unsigned char _pad[0x24];
-    CBaseIntelligentPointer m_target;      // +0x24
-    void AssignTarget_004cc000(CBaseObject* thing);
+    CIntelligentPointer<CThing> CollidedThing;  // +0x24 (Ego_r.pdb CTCBattleCharge CollidedThing)
+    void SetThingCollisionPtr(CThing* thing);
 };
+#pragma pack(pop)
 
-void CClass_004cc000::AssignTarget_004cc000(CBaseObject* thing)
+void CTCBattleCharge::SetThingCollisionPtr(CThing* thing)
 {
-    CIntelligentPointer pointer;
-    pointer.SetPItem(thing);
-    m_target.SetPItem(pointer.GetPItem());
+    CollidedThing = thing;
 }

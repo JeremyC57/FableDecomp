@@ -1,0 +1,2 @@
+address	wrong landed spelling	right spelling	sources
+004cc000	?AssignTarget_004cc000@CClass_004cc000@@QAEXPAVCBaseObject@@@Z (self) / ?OnThingCollision@CTCCollisionHandler_0xA8@@QAEXPAVCThing@@@Z (binding)	?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z	FableWin.pdb 0x01CF94A0 (one PDB set) + TCI_BATTLE_CHARGE caller use + Ego_r CTCBattleCharge +0x24 CollidedThing + adjacency to the AssassinRush sibling (rsBC carries it)

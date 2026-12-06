@@ -1,0 +1,2 @@
+address	name	evidence
+004cc000	CTCBattleCharge::SetThingCollisionPtr	Landed self (FableWin, one PDB set), landing_beh16_rsBC

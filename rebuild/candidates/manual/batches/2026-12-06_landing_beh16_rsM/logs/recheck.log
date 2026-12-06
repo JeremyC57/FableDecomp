@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0051eab0   RELOCATION_MATCH PASS   PreparePrimitivesForEngine
+
+WINS: 1
+  0051eab0 RELOCATION_MATCH CThingManager::?PreparePrimitivesForEngine@CThingManager@@QAEXABVCEnginePrimitivePrepareInfo@@@Z

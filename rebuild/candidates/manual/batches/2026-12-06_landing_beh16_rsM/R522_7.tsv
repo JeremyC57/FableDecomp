@@ -1,0 +1,4 @@
+address	run	kind	note
+0051eab0	rsM	port	every row-local model (CThingManager, CThing, CWorld, CBulletTimeManager, CCamera, CEnginePrimitivePrepareInfo, CInterpolationInfo) replaced by the shared headers; callee now ?RemoveFromRenderList@CThingManager@@QAEXAAVCThing@@@Z (was the row-local PAV spelling); self unchanged
+004cc000	rsBC	port	local CIntelligentPointer stand-ins replaced by engine/CIntelligentPointer.h; self respelt made-up -> FableWin SetThingCollisionPtr; local CTCBattleCharge model kept (header not in set)
+004c8da0	rsBC	port (name only)	local stand-in class CTCCollisionHandler_0xA8::OnThingCollision renamed CTCBattleCharge::SetThingCollisionPtr; objects MAP_EQUAL under the name map (no RENAME_MAP: its GetInterface<T> helper COMDAT is defined in the object)

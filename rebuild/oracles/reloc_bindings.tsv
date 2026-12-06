@@ -13091,7 +13091,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AddToRenderList@CThingManager@@QAEXAAVCThing@@@Z	0051df80	004c7ac0
 ?for_each@@YI?AVCCallOnDie@@PAUSComponentPair@@0V1@@Z	004cba30	004c7d50
 ?SerialiseThingInfo@CThing@@SIXAAVCPersistContext@@AAVCSerialiseInfo@1@@Z	004c81f0	004c88e0
-?OnThingCollision@CTCCollisionHandler_0xA8@@QAEXPAVCThing@@@Z	004cc000	004c8da0
+?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z	004cc000	004c8da0
 ?SetThingCollisionPtr@CTCAssassinRush@@QAEXPAVCThing@@@Z	004cbfb0	004c8da0
 ?_Push_heap@@YIXPAU?$pair@MVCCharString@@@@JJU1@V?$CKeyPairCompareLess@MVCCharString@@@@@Z	004cfe10	004d0590
 ??$_Adjust_heap@PAU?$pair@MW4EConversationAttitude@@@std@@HU12@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@std@@YIXPAU?$pair@MW4EConversationAttitude@@@0@HHU10@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@Z	004d04f0	004d15a0

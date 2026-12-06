@@ -365,7 +365,6 @@ T1	other	CBaseIntelligentPointer	4	50		00a01b10 00a01b50 00a01b90 00a01c10
 T1	other	CChangingStateComponent	4	8		0052c730 0052cab0 0052ccf0 0052cf40
 T1	other	CCombatActionBase	4	10	engine/CCombatActionBase.h	008571c0 00857520 00859a20 00859ef0
 T1	other	CPlayerGui	4	6	engine/CPlayerGui.h	004374d0 00438010 00438440 00438570
-T1	other	CResource	4	5	engine/CResource.h	009fbec0 009fbf20 009fbf70 009fc550
 T1	other	CScreenEffectPriorityStack	4	6		00880e50 008814c0 00881690 00881780
 T1	other	CSpawnedFunc	4	5	engine/CSpawnedFunc.h	012ccba4 012e35c4 012ea48c 012f59ac
 T1	other	CTBaseSingleton	4	9	engine/CTBaseSingleton.h	00414c90 00436fb0 0123156c 013caa68
@@ -391,6 +390,7 @@ T1	other	CKeyRedefiner	3	2		0124ad90 0124ad98 0124adbc
 T1	other	CMainGameComponent	3	6	engine/CMainGameComponent.h	00415fc1 01375550 013b86a0
 T1	other	CModeStandBase	3	11	engine/CModeStandBase.h	00861d00 00861e00 008621a0
 T1	other	CObjectCacheGroupCollection	3	2		00bde190 00bdeb50 012a7ddc
+T1	other	CResource	3	4	engine/CResource.h	009fbec0 009fbf20 009fbf70
 T1	other	CScriptGameResourceObjectScriptedThingBase	3	4	engine/CScriptGameResourceObjectScriptedThingBase.h	007e72a0 007e74d0 008abd10
 T1	other	CScrollingViewport	3	2		012468a4 012468ac 012468d4
 T1	other	CSpawnedFunc1	3	6	engine/CSpawnedFunc1.h	012ca5e0 012e0088 012f7ebc
@@ -541,7 +541,7 @@ T1	other	CData	1	1		00a42ea0
 T1	other	CDataBank	1	1		009c8990
 T1	other	CDataInputStream	1	2	engine/CDataInputStream.h	00995030
 T1	other	CDataOutputStream	1	1	engine/CDataOutputStream.h	00993eb0
-T1	other	CDefPointeeBase	1	77	engine/CDefPointeeBase.h	01230ba0
+T1	other	CDefPointeeBase	1	76	engine/CDefPointeeBase.h	01230ba0
 T1	other	CDefStringTable	1	1	engine/CDefStringTable.h	009d49b0
 T1	other	CDefinitionManager	1	3	engine/CDefinitionManager.h	009ad410
 T1	other	CDialogueLayerDef	1	1		004663e7
@@ -1086,6 +1086,7 @@ T3	signature	CCombatAction_GenericStrikeResponseBase	1	1	engine/CCombatAction_Ge
 T3	signature	CComponent	1	1		00530260
 T3	signature	CCompositeBlendDesc	1	1	engine/CCompositeBlendDesc.h	006caba0
 T3	signature	CCompressorZlib	1	1	engine/CCompressorZlib.h	00a3ab90
+T3	signature	CControlsDef	1	1		00430470
 T3	signature	CCounter	1	1	engine/CCounter.h	00d90670
 T3	signature	CCreatureActionBase	1	2	engine/CCreatureActionBase.h	00693b30
 T3	signature	CCreatureAction_BanditKingThrowWeapons	1	1	engine/CCreatureAction_BanditKingThrowWeapons.h	008c7fd0
@@ -6979,7 +6980,6 @@ T3	emit ?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z	CContainerReward
 T3	emit ?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z	CContainerRewardHeroDef	1	1	engine/CContainerRewardHeroDef.h	004e8987
 T3	emit ??_GCContainmentVolume@@UAEPAXI@Z	CContainmentVolume	1	1	engine/CContainmentVolume.h	00a758e0
 T3	emit ??_ECContextSensitiveItemDef@@UAEPAXI@Z	CContextSensitiveItemDef	1	1	engine/CContextSensitiveItemDef.h	0044f98d
-T3	emit ?GetSizeofClass@CControlsDef@@UAEKXZ	CControlsDef	1	1		00430470
 T3	emit ??_GCControlsDef@@UAEPAXI@Z	CControlsDef	1	1		00430480
 T3	emit ?Update@CAIStateGroup_BalverineCornered@@MAEXXZ	CCorneredMethods	1	1		0094f640
 T3	emit ?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z	CCreatureAbilityDef	1	1		00459353
@@ -7342,7 +7342,6 @@ T3	emit ?GetFragmentation@CMemoryAllocatorFixedSize@@UAEMXZ	CMemoryAllocatorFixe
 T3	emit ?GetNoFreeAreas@CMemoryAllocatorVariableSize@@UAEKXZ	CMemoryAllocatorVariableSize	1	1	engine/CMemoryAllocatorVariableSize.h	00a64530
 T3	emit ?GetAllAllocatedAreas@CMemoryAllocatorVariableSize@@UAEKPAPAXK@Z	CMemoryAllocatorVariableSize	1	1	engine/CMemoryAllocatorVariableSize.h	00a65260
 T3	emit ??_ECMemoryAllocatorVariableSize@@UAEPAXI@Z	CMemoryAllocatorVariableSize	1	1	engine/CMemoryAllocatorVariableSize.h	00a65c60
-T3	emit ??_GCParentDefClassBase@@UAEPAXI@Z	CMemoryBlockOverlay	1	1		004303f0
 T3	emit ??_ECMeshBankManager@@UAEPAXI@Z	CMeshBankManager	1	1	engine/CMeshBankManager.h	00a0a8a0
 T3	emit ?GetDefault@CMeshBankStateBlock@@UAEXAAVCBankStateBlock@@@Z	CMeshBankStateBlock	1	1	engine/CMeshBankStateBlock.h	00a23a30
 T3	emit ??_GCEngineInternalPrimitiveMorphedStaticMesh@@UAEPAXI@Z	CMeshBaseWithStrip_00baa380	1	1		00baa380

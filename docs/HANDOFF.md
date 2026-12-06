@@ -12,16 +12,16 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 655 new tier-1 / 1b rows and 207 respells / ports (latest: DEF12's CThingBaseDef ctor and the
-  ParentDefClassBase `??_G` with two `??1` debt ports, `batches/2026-12-06_landing_def12_*`; before it BEH15's CClass ctor and CThing slot 44).
-  Known functions 58,185 / 58,510; original catalog unchanged; agree_pdb 33,460. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
+- **Landed so far (2026-12-06):** 655 new tier-1 / 1b rows and 210 respells / ports (latest: BEH16's 0x0051EAB0 shared-header port and
+  0x004CC000 CTCBattleCharge::SetThingCollisionPtr, `batches/2026-12-06_landing_beh16_*`; before it DEF12's CThingBaseDef ctor and the
+  ParentDefClassBase `??_G`). Known functions 58,185 / 58,510; original catalog unchanged; agree_pdb 33,461. vtgate2 is now
+  `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
   0x013B86E6 global). COMDAT identity proofs use `coordinator/symeq.py`.
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
 - **Running:** DEF13 (brief `BRIEF_DEF13.md`): `PRIORITY def14` (two `??_G` respells, the R1 form check, blur / orm owner-TU ports
   that settle the `??1CParentDefClassBase` debt), then `PRIORITY def13`, 0x00746EB0 + callers, 0x0062CBB0, DXUT ImeUi, 0x0062A180.
-  BEH16 (brief `BRIEF_BEH16.md`):
-  the vtgate2 gap, CThing slots 41 and 15, rsC + NoThings, the 0x0051EAB0 CThingManager port (`PRIORITY beh16`), then the rest.
+  BEH17 (brief `BRIEF_BEH17.md`): `PRIORITY beh17` header items, CThing slot 41 (7-row unit), slot 15, rsC + NoThings, then the rest.
 - **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,
   relocations included, to one a landed object already carries (RN-DEF6-1, RN-DEF3-4, RN-DEF4-2); a leaf-referenced NEQ copy holds a row
   even for a spelling-only change (RN-W2B-1, RN-DEF3-1, RN-DEF4-1). land_check `land` writes rows before TABLE_CHANGES (GOTCHAS). Every `??_7` a row emits, base vftables

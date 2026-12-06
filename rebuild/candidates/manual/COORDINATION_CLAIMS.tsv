@@ -1726,3 +1726,4 @@ date	account	item	kind	status	note
 2026-12-06	A	DEF11 landed: pdcbE (4), csj (2), b1 (0x0062D3D0); pdcbG held on 0x006772D0	naming	done	coordinator landed batches/2026-12-06_landing_def11_*
 2026-12-06	A	BEH15 runs rsK (CClass ctor) and rs44 (CThing slot 44 unit)	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF12 runs tbd (0x006772D0 CThingBaseDef ctor) and pdcbG (0x004303F0 + 0x00430430 / 0x00431DF0)	naming	done	agent finished; coordinator lands
+2026-12-06	A	BEH16 runs rsM (0x0051EAB0 CThingManager port) and rsBC (0x004CC000 SetThingCollisionPtr + binder 0x004C8DA0)	naming	done	agent finished; coordinator lands
