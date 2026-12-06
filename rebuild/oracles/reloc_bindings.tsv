@@ -2857,8 +2857,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CScriptModuleSpline@NCameraModes@@6B@	01275a6c	00852710
 ??_7CScriptModuleOpenChest@NCameraModes@@6B@	01275abc	008530b0
 ??_7CScriptModuleOpenGate@NCameraModes@@6B@	01275b0c	00853190
-?g_spiritMul@@3MA	01255318	008545f0
-_SpiritHelper	00694d10	008545f0
 ?OnHit@CTCCoopSpirit@@QAEXXZ	006707a0	00854810
 ?SetMeleeFlourishValid@CTCCombat@@QAEX_N@Z	00733e10	00855920
 ??_7CCreatureAction_BlockBase@@6B@	01275f3c	00855af0
@@ -41105,3 +41103,7 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ??0CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00cdfeb0	00cdfe30
 ??0CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00eaed90	00eaed10
 ??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z	008546c0	00629a50
+?GreetedThingReactingToBefore@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	0095f7d0	009845d0
+?SetGreetedThingReactingTo@CAIStateGroup_OpinionReactionRoot@@AAEXXZ	0095f830	009845d0
+?POINT_CALL_FRIEND_DISTANCE@@3MB	013bc3ac	009866c0
+??0CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00dc3df0	00dc3d70

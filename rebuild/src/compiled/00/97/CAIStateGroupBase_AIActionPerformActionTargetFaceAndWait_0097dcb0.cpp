@@ -3,6 +3,7 @@
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0097DCB0, 688 bytes (`ret 10h`, aligned frame).
 //   ?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z
+// Leaf: ?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z
 // Callees: IsStopping 0x008FD010, CCreatureActionBase::GetActionID 0x00692620, CBrainOutput::CBrainOutput 0x00835620 (the
 //   first output only), the action's virtual slot 11 (+0x2c, Clone), CCountedPointer<CCreatureActionBase>::operator=(T*)
 //   0x00668D90, CAIBrain::SetOutput 0x0088B8F0, the brain's virtual slot 2 (+8, yield),
@@ -24,11 +25,16 @@ class CThing { public:
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+// BEH5 respell (land1011bb, 2026-12-06; coordinator ruling BRIEF_BEH5 1, rename only): the stand-in struct CIntelligentPointerConstThing
+// renamed to the PDB class CIntelligentPointer<const CThing> (an explicit specialization of the header template, same members, vtable
+// 0x01237F1C ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@), so the parameter mangles V?$CIntelligentPointer@$$CBVCThing@@@@ as in Ego_r.pdb +
+// FableWin.pdb. Name and access only (C03-2): the stand-in's v00 virtual is kept, so this object's copy of the vftable COMDAT has two
+// slots where retail 0x01237F1C has one (0x0048A4F0); debt for a later port onto engine/CIntelligentPointer.h. Leaf bytes unchanged.
+template<> class CIntelligentPointer<const CThing> : public CBaseIntelligentPointer { public:
     virtual void v00();
-    CIntelligentPointerConstThing() : CBaseIntelligentPointer() { }
-    CIntelligentPointerConstThing(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
-    CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+    CIntelligentPointer() : CBaseIntelligentPointer() { }
+    CIntelligentPointer(const CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((CThing*)item)); }
+    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
 };
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
@@ -65,11 +71,11 @@ class CBrainOutput { public:
     CCountedPointer<CCreatureActionBase> PAction;         // +0x20
     C3DVector                           MoveToPos;        // +0x28
     C3DVector                           LookAtPos;        // +0x34
-    CIntelligentPointerConstThing       LookAtThing;      // +0x40
+    CIntelligentPointer<const CThing>   LookAtThing;      // +0x40
     FABLE_FORCEINLINE void SetAsLookAtThing(const CThing* thing, long lookFlags)
     {
         Types |= 4;
-        LookAtThing = CIntelligentPointerConstThing(thing);
+        LookAtThing = CIntelligentPointer<const CThing>(thing);
         LookFlags = lookFlags;
     }
     FABLE_FORCEINLINE void SetAsPerformAction(const CCreatureActionBase* action)
@@ -98,14 +104,13 @@ class CAIStateGroupBase { public:
     unsigned char _pad08[0x0c];
 protected:
     bool IsStopping() const;                          // 0x008FD010 (Ego_r.pdb protected const)
-public:
-    EAIActionReturn AIAction_PerformActionTargetFaceAndWait(const CCreatureActionBase& action,
-                                                            CIntelligentPointerConstThing target, bool stopWhenReplaced);
+    EAIActionReturn AIAction_PerformActionTargetFaceAndWait(const CCreatureActionBase& action,   // protected (Ego_r.pdb IAE)
+                                                            CIntelligentPointer<const CThing> target, bool stopWhenReplaced);
 };
 
 
 EAIActionReturn CAIStateGroupBase::AIAction_PerformActionTargetFaceAndWait(const CCreatureActionBase& action,
-                                                                         CIntelligentPointerConstThing target,
+                                                                         CIntelligentPointer<const CThing> target,
                                                                          bool stopWhenReplaced)
 {
     if (IsStopping())

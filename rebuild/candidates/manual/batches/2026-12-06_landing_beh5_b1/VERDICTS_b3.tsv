@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00dc3d70	NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::Alloc	RELOCATION_MATCH	BEH5 new, in-class form (NESTED_ALLOC_FORM.md): test PASS, strict headers + strict leaf, raw leaf EQ (116 bytes), pk_all 0 NEQ; the ctor reference equals the landed 0x00DC3DF0 // Leaf (FableWin.pdb only: one PDB, used as proven), new binding in HAND_TABLE_CHANGES.tsv; operator new (CRT)	engine/CQ_OpeningGraveyardSecretPassageScript.h (new opt-in _CSECRETPASSAGESKELETON_ALLOC_INCLASS)

@@ -1,0 +1,78 @@
+addr       parity           behav  name
+009845d0   RELOCATION_MATCH PASS   RespectfulGreetUpdate
+00983f20   RELOCATION_MATCH PASS   FriendlyGreetUpdate
+00983d30   RELOCATION_MATCH PASS   DismissUpdate
+00983be0   RELOCATION_MATCH PASS   CowerUpdate
+00983770   WARN RELOC_NAME: ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z -> 007c2930 labelled 'CIntelligentPointer<const CThing>::CIntelligentPointer'
+00983770   RELOCATION_MATCH PASS   CheerLargeUpdate
+00983110   RELOCATION_MATCH PASS   AngryPointUpdate
+00983250   RELOCATION_MATCH PASS   BellyLaughUpdate
+00983390   RELOCATION_MATCH PASS   BooUpdate
+00983470   RELOCATION_MATCH PASS   BowingLargeUpdate
+00983550   RELOCATION_MATCH PASS   BowingSmallUpdate
+00983630   RELOCATION_MATCH PASS   CallingChildrenUpdate
+00983940   RELOCATION_MATCH PASS   CheerSmallUpdate
+00983a20   RELOCATION_MATCH PASS   ClapLargeUpdate
+00983b00   RELOCATION_MATCH PASS   ClapSmallUpdate
+009840b0   RELOCATION_MATCH PASS   GetOutUpdate
+00984190   RELOCATION_MATCH PASS   GrovelLargeUpdate
+00984270   RELOCATION_MATCH PASS   GrovelSmallUpdate
+00984350   RELOCATION_MATCH PASS   PickFightUpdate
+00984490   RELOCATION_MATCH PASS   PointLaughUpdate
+009846c0   RELOCATION_MATCH PASS   ShakeFistUpdate
+00984800   RELOCATION_MATCH PASS   SniggerUpdate
+00984940   RELOCATION_MATCH PASS   ThumbsDownUpdate
+009866c0   RELOCATION_MATCH PASS   PointUpdate
+00dc3d70   RELOCATION_MATCH PASS   Alloc
+
+WINS: 24
+  009845d0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?RespectfulGreetUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983f20 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?FriendlyGreetUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983d30 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?DismissUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983be0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?CowerUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983770 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?CheerLargeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983110 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?AngryPointUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983250 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?BellyLaughUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983390 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?BooUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983470 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?BowingLargeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983550 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?BowingSmallUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983630 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?CallingChildrenUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983940 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?CheerSmallUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983a20 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?ClapLargeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983b00 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?ClapSmallUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  009840b0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?GetOutUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00984190 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?GrovelLargeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00984270 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?GrovelSmallUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00984350 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?PickFightUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00984490 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?PointLaughUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  009846c0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?ShakeFistUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00984800 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?SniggerUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00984940 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?ThumbsDownUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  009866c0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?PointUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00dc3d70 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::?Alloc@CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+
+LANDED 24 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupOpinionReactionRoot_RespectfulGreetUpdate_009845d0
+  CAIStateGroupOpinionReactionRoot_FriendlyGreetUpdate_00983f20
+  CAIStateGroupOpinionReactionRoot_DismissUpdate_00983d30
+  CAIStateGroupOpinionReactionRoot_CowerUpdate_00983be0
+  CAIStateGroupOpinionReactionRoot_CheerLargeUpdate_00983770
+  CAIStateGroupOpinionReactionRoot_AngryPointUpdate_00983110
+  CAIStateGroupOpinionReactionRoot_BellyLaughUpdate_00983250
+  CAIStateGroupOpinionReactionRoot_BooUpdate_00983390
+  CAIStateGroupOpinionReactionRoot_BowingLargeUpdate_00983470
+  CAIStateGroupOpinionReactionRoot_BowingSmallUpdate_00983550
+  CAIStateGroupOpinionReactionRoot_CallingChildrenUpdate_00983630
+  CAIStateGroupOpinionReactionRoot_CheerSmallUpdate_00983940
+  CAIStateGroupOpinionReactionRoot_ClapLargeUpdate_00983a20
+  CAIStateGroupOpinionReactionRoot_ClapSmallUpdate_00983b00
+  CAIStateGroupOpinionReactionRoot_GetOutUpdate_009840b0
+  CAIStateGroupOpinionReactionRoot_GrovelLargeUpdate_00984190
+  CAIStateGroupOpinionReactionRoot_GrovelSmallUpdate_00984270
+  CAIStateGroupOpinionReactionRoot_PickFightUpdate_00984350
+  CAIStateGroupOpinionReactionRoot_PointLaughUpdate_00984490
+  CAIStateGroupOpinionReactionRoot_ShakeFistUpdate_009846c0
+  CAIStateGroupOpinionReactionRoot_SniggerUpdate_00984800
+  CAIStateGroupOpinionReactionRoot_ThumbsDownUpdate_00984940
+  CAIStateGroupOpinionReactionRoot_PointUpdate_009866c0
+  NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageSkeleton_Alloc_00dc3d70

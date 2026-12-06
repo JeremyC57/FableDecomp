@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0097dcb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0097dcb0   RELOCATION_MATCH PASS   AIAction_PerformActionTargetFaceAndWait
+
+WINS: 1
+  0097dcb0 RELOCATION_MATCH CAIStateGroupBase::?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z

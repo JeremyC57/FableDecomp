@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008545f0	ACCEPT	?Initialise@CCreatureAction_SpiritAttack_Methods@@UAEXXZ	?Initialise@CCreatureAction_SpiritAttack@@UAEXXZ	BEH5 spiritinit (NAME_FIXES_QUEUE PRIORITY beh4): Ego_r.pdb + FableWin.pdb spelling (retail vftable 0x01275D74 slot 12 = 0x008545F0); row-local stand-in class ported onto engine/CCreatureAction_SpiritAttack.h _TYPED + _CTOR (declares Initialise); leaf raw-equal

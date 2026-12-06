@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	_SpiritHelper	00694d10	008545f0	0x008545F0 now binds ?Initialise@CCreatureActionBase@@UAEXXZ (line kept: witness 0069f480); _SpiritHelper was an extern "C" stand-in
+delete	?g_spiritMul@@3MA	01255318	008545f0	0x01255318 is the float literal 0.7f (__real@3f333333; FableWin.pdb names its debug twin __real@3fe6666660000000 = (double)0.7f); the row now references the literal, no line replaces it

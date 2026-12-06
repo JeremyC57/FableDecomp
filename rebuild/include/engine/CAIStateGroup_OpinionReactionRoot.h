@@ -142,6 +142,13 @@ private:
     bool PointUpdate();                                                 // 0x009866C0
     bool BackAwayUpdate();                                              // 0x00986830
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_GREETEDTHING
+    // Nested opt-in (agent BEH4, 2026-12-06, rows 0x009845D0 RespectfulGreetUpdate / 0x00983F20 FriendlyGreetUpdate; with _WIFEUPDATE): the
+    // private helpers Ego_r.pdb + FableWin.pdb ?GreetedThingReactingToBefore@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ (landed 0x0095F7D0)
+    // and ?SetGreetedThingReactingTo@CAIStateGroup_OpinionReactionRoot@@AAEXXZ (landed 0x0095F830). Declarations only, no layout change.
+    bool GreetedThingReactingToBefore();                                // 0x0095F7D0
+    void SetGreetedThingReactingTo();                                   // 0x0095F830
+#endif
 public:
 #ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_ISSTILLVALID
     // NF404 nested opt-in (row 0x0095EE40; with _WIFEUPDATE, _THINGREACTINGTO and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS): the slot-5

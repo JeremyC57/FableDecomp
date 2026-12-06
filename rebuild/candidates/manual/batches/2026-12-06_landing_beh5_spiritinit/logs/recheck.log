@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008545f0   RELOCATION_MATCH PASS   Initialise
+
+WINS: 1
+  008545f0 RELOCATION_MATCH CCreatureAction_SpiritAttack::?Initialise@CCreatureAction_SpiritAttack@@UAEXXZ

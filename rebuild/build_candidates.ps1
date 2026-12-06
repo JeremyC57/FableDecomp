@@ -409675,6 +409675,174 @@ $catalog = @(
         TestSource = '00/62/CWorld_EASpiritAttack_00629a50_test.cpp'
         PassPattern = '00629a50_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '009845d0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_RespectfulGreetUpdate_009845d0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_RespectfulGreetUpdate_009845d0_test.cpp'
+        PassPattern = '009845d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983f20'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_FriendlyGreetUpdate_00983f20.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_FriendlyGreetUpdate_00983f20_test.cpp'
+        PassPattern = '00983f20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983d30'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_DismissUpdate_00983d30.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_DismissUpdate_00983d30_test.cpp'
+        PassPattern = '00983d30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983be0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_CowerUpdate_00983be0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_CowerUpdate_00983be0_test.cpp'
+        PassPattern = '00983be0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983770'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_CheerLargeUpdate_00983770.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_CheerLargeUpdate_00983770_test.cpp'
+        PassPattern = '00983770_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983110'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_AngryPointUpdate_00983110.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_AngryPointUpdate_00983110_test.cpp'
+        PassPattern = '00983110_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983250'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_BellyLaughUpdate_00983250.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_BellyLaughUpdate_00983250_test.cpp'
+        PassPattern = '00983250_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983390'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_BooUpdate_00983390.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_BooUpdate_00983390_test.cpp'
+        PassPattern = '00983390_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983470'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_BowingLargeUpdate_00983470.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_BowingLargeUpdate_00983470_test.cpp'
+        PassPattern = '00983470_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983550'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_BowingSmallUpdate_00983550.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_BowingSmallUpdate_00983550_test.cpp'
+        PassPattern = '00983550_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983630'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_CallingChildrenUpdate_00983630.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_CallingChildrenUpdate_00983630_test.cpp'
+        PassPattern = '00983630_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983940'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_CheerSmallUpdate_00983940.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_CheerSmallUpdate_00983940_test.cpp'
+        PassPattern = '00983940_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983a20'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_ClapLargeUpdate_00983a20.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_ClapLargeUpdate_00983a20_test.cpp'
+        PassPattern = '00983a20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983b00'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_ClapSmallUpdate_00983b00.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_ClapSmallUpdate_00983b00_test.cpp'
+        PassPattern = '00983b00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009840b0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_GetOutUpdate_009840b0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_GetOutUpdate_009840b0_test.cpp'
+        PassPattern = '009840b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00984190'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_GrovelLargeUpdate_00984190.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_GrovelLargeUpdate_00984190_test.cpp'
+        PassPattern = '00984190_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00984270'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_GrovelSmallUpdate_00984270.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_GrovelSmallUpdate_00984270_test.cpp'
+        PassPattern = '00984270_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00984350'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_PickFightUpdate_00984350.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_PickFightUpdate_00984350_test.cpp'
+        PassPattern = '00984350_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00984490'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_PointLaughUpdate_00984490.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_PointLaughUpdate_00984490_test.cpp'
+        PassPattern = '00984490_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009846c0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_ShakeFistUpdate_009846c0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_ShakeFistUpdate_009846c0_test.cpp'
+        PassPattern = '009846c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00984800'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_SniggerUpdate_00984800.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_SniggerUpdate_00984800_test.cpp'
+        PassPattern = '00984800_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00984940'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_ThumbsDownUpdate_00984940.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_ThumbsDownUpdate_00984940_test.cpp'
+        PassPattern = '00984940_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009866c0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_PointUpdate_009866c0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_PointUpdate_009866c0_test.cpp'
+        PassPattern = '009866c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00dc3d70'
+        Module = 'NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton'
+        Source = '00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageSkeleton_Alloc_00dc3d70.cpp'
+        TestSource = '00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageSkeleton_Alloc_00dc3d70_test.cpp'
+        PassPattern = '00dc3d70_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -12731,7 +12731,7 @@ address	symbol	status	leaf_given
 00854580	?CScriptModuleOpenGate_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	?CScriptModuleOpenGate_CompositeScalarDeletingDestructor@@
 008545b0	?CScriptModuleFullTransition_scalar_deleting_destructor@@YIPAXPAUCScriptModuleFullTransition@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008545d0	?CScriptModuleSpline_scalar_deleting_destructor@@YIPAXPAUCScriptModuleSpline@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008545f0	?Initialise@CCreatureAction_SpiritAttack_Methods@@UAEXXZ	RELOCATION_MATCH	Initialise
+008545f0	?Initialise@CCreatureAction_SpiritAttack@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_SpiritAttack@@UAEXXZ
 00854610	??0CCreatureAction_SpiritHitResponse@@QAE@PAVCThingCreatureBase@@PBVC3DVector@@@Z	RELOCATION_MATCH	??0CCreatureAction_SpiritHitResponse@
 00854660	??0CCreatureAction_SpiritReturnToHero@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_SpiritReturnToHero@
 008546c0	??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z
@@ -17173,7 +17173,7 @@ address	symbol	status	leaf_given
 0097d980	?AIAction_PumpCombatActions@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	RELOCATION_MATCH	?AIAction_PumpCombatActions@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ
 0097da40	?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCreatureActionBase@@_N@Z	RELOCATION_MATCH	AIAction_CombatPerformActionAndWait
 0097db70	?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z	RELOCATION_MATCH	AIAction_PerformActionAndWait
-0097dcb0	?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@UCIntelligentPointerConstThing@@_N@Z	RELOCATION_MATCH	AIAction_PerformActionTargetFaceAndWait
+0097dcb0	?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z	RELOCATION_MATCH	?AIAction_PerformActionTargetFaceAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@V?$CIntelligentPointer@$$CBVCThing@@@@_N@Z
 0097e140	?GetPBestTargetToFaceForCreature@?A0xbf588e90@@YIPAVCThing@@ABVCThingCreatureBase@@@Z	RELOCATION_MATCH	?GetPBestTargetToFaceForCreature@?A0xbf588e90@@YIPAVCThing@@ABVCThingCreatureBase@@@Z
 0097e890	?AIAction_MoveToPosProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@MAA_NW4EMovementType@@_N44PBVCThing@@4M@Z	RELOCATION_MATCH	?AIAction_MoveToPosProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@MAA_NW4EMovementType@@_N44PBVCThing@@4M@Z
 0097ec00	?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z	RELOCATION_MATCH	?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z

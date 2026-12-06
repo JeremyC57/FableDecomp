@@ -1,0 +1,4 @@
+post: 0097dcb0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+post: 0097dcb0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00668610	a2,b	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z
+post: 0097dcb0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0085a5a0	a2	pickany	8	11	n	y	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z
+post: re-witness control: the table holds no line witnessed by these rows (nothing to reproduce)

@@ -450,7 +450,19 @@ class CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton : public CE
 #ifdef FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CTORS
         CSecretPassageSkeleton(CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me);
 #endif
+#ifdef FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CSECRETPASSAGESKELETON_ALLOC_INCLASS
+        // Opt-in (agent BEH5, 2026-12-06, row 0x00DC3D70; coordinator ruling NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested entity-script
+        // Alloc inline, 581 of 581): ?Alloc@CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+        // (Ego_r.pdb + FableWin.pdb), defined in the class (default branch: neither _MAIN_PASS31 nor _FACTORY_PASS31) so a row taking its address emits it
+        // pick-any; it calls the out-of-line ctor 0x00DC3DF0 (FableWin.pdb ??0CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z,
+        // one PDB), declared here unless _CTORS already declares it. The #else line is the unchanged default declaration. No layout change.
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_OpeningGraveyardSecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CSecretPassageSkeleton(parent, data, me)); }
+#ifndef FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CTORS
+        CSecretPassageSkeleton(CQ_OpeningGraveyardSecretPassageScript&, CScriptDataBase*, const CScriptThing&);   // 0x00DC3DF0
+#endif
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_OpeningGraveyardSecretPassageScript&,CScriptDataBase*,const CScriptThing&);
+#endif
         virtual CScriptBase* GetParentScript() const;
         CQ_SunnyvaleMasterData* GetMasterData();
     protected:

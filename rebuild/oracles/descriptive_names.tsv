@@ -1010,7 +1010,6 @@ address	symbol	basis	note
 01238164	?g_fSixteen@@3MB	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 01245bb0	?dummyList@?1??InitThingTypes@CThingManager@@QAEXXZ@4UThingLList@@A	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 01253d40	?g_mapEdgeZ@@3MB	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
-01255318	?g_spiritMul@@3MA	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 01256188	_MAX_ABILITY_LEVEL	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 01257088	?g_mapEdgeY@@3MB	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 0125a0e4	?g_regionNameFadeTime@@3MB	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
