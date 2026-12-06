@@ -1,0 +1,65 @@
+addr       parity           behav  name
+004118c0   RELOCATION_MATCH PASS   HasTC
+005fa7f0   MATCH            PASS   IsDemonDoor
+00982dd0   RELOCATION_MATCH PASS   HeroImitationPlayIsRunnable
+00982df0   MATCH            PASS   HideUpdate
+00984b00   RELOCATION_MATCH PASS   CommentAtHeroIsRunnable
+008fe762   RELOCATION_MATCH PASS   Alloc
+00900269   RELOCATION_MATCH PASS   Alloc
+00901fd1   RELOCATION_MATCH PASS   Alloc
+009020f6   RELOCATION_MATCH PASS   Alloc
+0090210c   RELOCATION_MATCH PASS   Alloc
+00902294   RELOCATION_MATCH PASS   Alloc
+00902302   RELOCATION_MATCH PASS   Alloc
+0090243a   RELOCATION_MATCH PASS   Alloc
+0090256c   RELOCATION_MATCH PASS   Alloc
+00902686   RELOCATION_MATCH PASS   Alloc
+0090280f   RELOCATION_MATCH PASS   Alloc
+009028a1   RELOCATION_MATCH PASS   Alloc
+00902aa0   RELOCATION_MATCH PASS   Alloc
+00902c13   RELOCATION_MATCH PASS   Alloc
+00902e25   RELOCATION_MATCH PASS   Alloc
+
+WINS: 20
+  004118c0 RELOCATION_MATCH CThing::?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+  005fa7f0 MATCH CThingCreatureBase::?IsDemonDoor@CThingCreatureBase@@QBE_NXZ
+  00982dd0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?HeroImitationPlayIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00982df0 MATCH CAIStateGroup_OpinionReactionRoot::?HideUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00984b00 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?CommentAtHeroIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  008fe762 RELOCATION_MATCH CAIStateGroup_ShopkeeperWatchPlayer::?Alloc@CAIStateGroup_ShopkeeperWatchPlayer@@SIPAVCAIStateGroupBase@@XZ
+  00900269 RELOCATION_MATCH CAIStateGroup_MinionHawkingFromStall::?Alloc@CAIStateGroup_MinionHawkingFromStall@@SIPAVCAIStateGroupBase@@XZ
+  00901fd1 RELOCATION_MATCH CAIStateGroup_MinionMotherProtectFamily::?Alloc@CAIStateGroup_MinionMotherProtectFamily@@SIPAVCAIStateGroupBase@@XZ
+  009020f6 RELOCATION_MATCH CAIStateGroup_MinionReactToUnconsciousPerson::?Alloc@CAIStateGroup_MinionReactToUnconsciousPerson@@SIPAVCAIStateGroupBase@@XZ
+  0090210c RELOCATION_MATCH CAIStateGroup_MinionReactToEnemy::?Alloc@CAIStateGroup_MinionReactToEnemy@@SIPAVCAIStateGroupBase@@XZ
+  00902294 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToPlayerWithWeapon::?Alloc@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@SIPAVCAIStateGroupBase@@XZ
+  00902302 RELOCATION_MATCH CAIStateGroup_NonVillageGuardPatrol::?Alloc@CAIStateGroup_NonVillageGuardPatrol@@SIPAVCAIStateGroupBase@@XZ
+  0090243a RELOCATION_MATCH CAIStateGroup_KidPlayHopscotch::?Alloc@CAIStateGroup_KidPlayHopscotch@@SIPAVCAIStateGroupBase@@XZ
+  0090256c RELOCATION_MATCH CAIStateGroup_StayNearFoodHall::?Alloc@CAIStateGroup_StayNearFoodHall@@SIPAVCAIStateGroupBase@@XZ
+  00902686 RELOCATION_MATCH CAIStateGroup_NymphFloatAround::?Alloc@CAIStateGroup_NymphFloatAround@@SIPAVCAIStateGroupBase@@XZ
+  0090280f RELOCATION_MATCH CAIStateGroup_MinionBehaviourGreetCreature::?Alloc@CAIStateGroup_MinionBehaviourGreetCreature@@SIPAVCAIStateGroupBase@@XZ
+  009028a1 RELOCATION_MATCH CAIStateGroup_MinionReactToBurglary::?Alloc@CAIStateGroup_MinionReactToBurglary@@SIPAVCAIStateGroupBase@@XZ
+  00902aa0 RELOCATION_MATCH CAIStateGroup_BoastingCrowdMember::?Alloc@CAIStateGroup_BoastingCrowdMember@@SIPAVCAIStateGroupBase@@XZ
+  00902c13 RELOCATION_MATCH CAIStateGroup_SleepOnFloor::?Alloc@CAIStateGroup_SleepOnFloor@@SIPAVCAIStateGroupBase@@XZ
+  00902e25 RELOCATION_MATCH CAIStateGroup_MinionBehaviourSad::?Alloc@CAIStateGroup_MinionBehaviourSad@@SIPAVCAIStateGroupBase@@XZ
+
+LANDED 20 wins into src/compiled + tests + catalog + oracle
+  CThing_HasTC_004118c0
+  CThingCreatureBase_IsDemonDoor_005fa7f0
+  CAIStateGroupOpinionReactionRoot_HeroImitationPlayIsRunnable_00982dd0
+  CAIStateGroupOpinionReactionRoot_HideUpdate_00982df0
+  CAIStateGroupOpinionReactionRoot_CommentAtHeroIsRunnable_00984b00
+  CAIStateGroupShopkeeperWatchPlayer_Alloc_008fe762
+  CAIStateGroupMinionHawkingFromStall_Alloc_00900269
+  CAIStateGroupMinionMotherProtectFamily_Alloc_00901fd1
+  CAIStateGroupMinionReactToUnconsciousPerson_Alloc_009020f6
+  CAIStateGroupMinionReactToEnemy_Alloc_0090210c
+  CAIStateGroupMinionGuardReactToPlayerWithWeapon_Alloc_00902294
+  CAIStateGroupNonVillageGuardPatrol_Alloc_00902302
+  CAIStateGroupKidPlayHopscotch_Alloc_0090243a
+  CAIStateGroupStayNearFoodHall_Alloc_0090256c
+  CAIStateGroupNymphFloatAround_Alloc_00902686
+  CAIStateGroupMinionBehaviourGreetCreature_Alloc_0090280f
+  CAIStateGroupMinionReactToBurglary_Alloc_009028a1
+  CAIStateGroupBoastingCrowdMember_Alloc_00902aa0
+  CAIStateGroupSleepOnFloor_Alloc_00902c13
+  CAIStateGroupMinionBehaviourSad_Alloc_00902e25

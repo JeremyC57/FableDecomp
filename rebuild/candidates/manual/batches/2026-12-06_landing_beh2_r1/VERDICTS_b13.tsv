@@ -1,0 +1,7 @@
+address	class	verdict	reason	headers
+0x004118C0	CThing::HasTC	RELOCATION_MATCH	PASS strict; in-class default HasTC emitted via anonymous-namespace address-of helper (scaffolding); leaf relocs = puts, abort, "bitset" literal	-
+0x005FA7F0	CThingCreatureBase::IsDemonDoor	MATCH	PASS strict; existing opt-in FABLE_RETAIL_CTHINGCREATUREBASE_ISDEMONDOOR, address-of helper (scaffolding); leaf has no relocs	-
+0x00982DD0	CAIStateGroup_OpinionReactionRoot::HeroImitationPlayIsRunnable	RELOCATION_MATCH	PASS strict; GetCreature().GetCreatureType()==HUMAN_CHILD; reloc = Leaf of 0x00662000	engine/CAIStateGroup_OpinionReactionRoot.h
+0x00982DF0	CAIStateGroup_OpinionReactionRoot::HideUpdate	MATCH	PASS strict; return false	engine/CAIStateGroup_OpinionReactionRoot.h
+0x00984B00	CAIStateGroup_OpinionReactionRoot::CommentAtHeroIsRunnable	RELOCATION_MATCH	PASS strict; if/return true/return false (the && expression form gives mov eax,1: DIFFER 58v55); reloc = Leaf of 0x00A01B50	engine/CAIStateGroup_OpinionReactionRoot.h
+0x00EEF510	NScript::CTestQuestCard1Script::WaitForBoasts	MATCH	PASS strict; empty body; FableWin.pdb only (one PDB, used as proven)	-

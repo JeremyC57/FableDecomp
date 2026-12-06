@@ -82,6 +82,14 @@ private:
     // Declaration only.
     bool CommentAboutHeroIsRunnable();                                  // 0x009863E0
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_BEHAVIOURHANDLERS
+    // Nested opt-in (agent BEH2, 2026-12-06, tier-1 rows 0x00982DD0 / 0x00982DF0 / 0x00984B00; with _WIFEUPDATE): three private reaction
+    // handlers of the Behaviours table (row 0x01221D20), Ego_r.pdb + FableWin.pdb ?<Name>@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+    // (the flattened _BEHAVIOURS branch declares the same three). Declarations only, no layout change.
+    bool HeroImitationPlayIsRunnable();                                 // 0x00982DD0
+    bool HideUpdate();                                                  // 0x00982DF0
+    bool CommentAtHeroIsRunnable();                                     // 0x00984B00
+#endif
 public:
 #ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_ISSTILLVALID
     // NF404 nested opt-in (row 0x0095EE40; with _WIFEUPDATE, _THINGREACTINGTO and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS): the slot-5

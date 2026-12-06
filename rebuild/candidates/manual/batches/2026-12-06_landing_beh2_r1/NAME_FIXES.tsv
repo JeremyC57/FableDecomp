@@ -1,0 +1,3 @@
+address	wrong_landed_spelling	right_spelling	sources	status
+0x008AC3C0	??0CModeSitFloor@@QAE@PAVCThing@@ABVCCharString@@@Z	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z	Ego_r.pdb 0x008EA0E0 + FableWin.pdb 0x02A93D80; the landed binder 0x008A8C60 already binds the PDB spelling to 0x008AC3C0 (reloc_bindings), and 0x0093B1D0's object defines it	open (not done here; a respell unit with 0x0073FF70's vftable rewitness)
+0x008C7C00	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@PAVCThing@@0@Z	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z	Ego_r.pdb 0x008FF2E0 + FableWin.pdb 0x02A2C210; its binder 0x008C7600 binds the global ??0CModeIceTrollGroundSmashIcicleAssault@@QAE@PAVCThing@@0@Z	open (not done here)
