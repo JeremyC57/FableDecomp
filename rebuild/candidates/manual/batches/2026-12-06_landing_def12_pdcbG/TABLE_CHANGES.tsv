@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ	009fc550	004303f0	its one witness now calls ??1CResource@@UAE@XZ (bound at 0x009FC550, witness 0x0067D610): 0x009FC550 keeps one name
+delete	?PTR__vector_deleting_destructor__01230ba0@@3PAXA	01230ba0	004303f0	its one witness now stores ??_7CDefPointeeBase@@6B@ (bound at 0x01230BA0, witness 0x0042D910)

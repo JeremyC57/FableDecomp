@@ -4212,7 +4212,7 @@ address	set	witnessed_by_other_row	symbol
 00a16640	fablewin	y	?Reset@?$CCountedPointer@VCNavQuadTree@@@@QAEXPAVCNavQuadTree@@@Z
 00a170e0	fablewin	n	??0?$list@U?$pair@JPBVCNavigatorBase@@@std@@V?$allocator@U?$pair@JPBVCNavigatorBase@@@std@@@2@@std@@QAE@XZ
 00a18b50	fablewin	n	?HasCollidedWithTriangleAt@CPhysicsMesh@@ABE_NABVC3DTriangle2@@MABVC3DVector@@1MAAV3@2@Z
-00a19ab0	fablewin	n	?Save@CClass@@UAEXAAVCCharString@@@Z
+00a19ab0	fablewin	y	?Save@CClass@@UAEXAAVCCharString@@@Z
 00a19b10	fablewin	n	?UpdateLastPosition@CNavigatorFlyer@@UAEXABVC3DVector@@@Z
 00a19b50	fablewin	y	?GetNeighbours@CANavQuadTreeNode@@UBEPBV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
 00a19b60	fablewin	y	?GetNeighbours@CANavQuadTreeNode@@UAEPAV?$CSmallVector@PBVCANavQuadTreeNode@@$07@@XZ
@@ -8523,6 +8523,7 @@ address	set	witnessed_by_other_row	symbol
 0129ce7c	egod	y	??_7CMeshBankStateBlock@@6B@
 0129ce94	egod	y	??_7CMeshDataBank@@6B@
 0129cf04	egod	y	??_7C3DMeshStats@@6B@
+0129cf60	egod	y	??_7CClass@@6B@
 0129cf70	egod	y	??_7CClassFactory@@6B@
 0129cf84	egod	y	??_7CCRCSymbolMap@@6B@
 0129cf8c	egod	y	??_7CWADFile@@6B@

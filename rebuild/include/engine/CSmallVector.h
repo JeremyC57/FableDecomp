@@ -9,6 +9,9 @@
 // (0x0066BA0B..0x0066BA24: `test eax,eax ; je ; push eax ; call operator delete[] 0x00BFEB1C ; add esp,4`, then Start = 0, Size = 0);
 // begin / end are the pointer pair (0x0066B70B `mov eax,[Start]`, 0x0066B715 `lea ecx,[eax+Size*8]`).
 #include "rebuild_abi.h"
+#ifdef FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE
+#define FABLE_CSMALLVECTOR_SCHAR_SIZE_APPLIED   // read by engine/CThingComponentSet.h (include-order guard)
+#endif
 void __cdecl operator delete[](void*);                                  // 0x00BFEB1C (MSVCR71 ??_V@YAXPAX@Z)
 template <class T, long N> class CSmallVector {
 public:
@@ -25,6 +28,14 @@ public:
     T* end() { return Start + Size; }
 protected:
     T*  Start;                                                           // +0x00
+#ifdef FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE
+    // Opt-in (agent DEF12, 2026-12-06, row 0x006772D0 CThingBaseDef::CThingBaseDef via engine/CThingComponentSet.h): Ego_r.pdb types Size as
+    // `signed char` in every N=8 instantiation (CSmallVector<CThingComponentSet::CEntry,8>, <CCharString,8>, <CANavQuadTreeNode const *,8>; packed,
+    // sizeof 8) and `int` only in CSmallVector<NAnimationEvents::CEvent,32>. Retail 0x006772D0 inlines the ctor as `mov [esi+39h],eax ;
+    // mov [esi+3Dh],al` (Start dword, Size byte). Same offsets and sizeof 8; for a TU whose instantiations are all N=8.
+    signed char Size;                                                    // +0x04
+#else
     int Size;                                                            // +0x04
+#endif
 };
 #endif // FABLE_ENGINE_CSMALLVECTOR_H

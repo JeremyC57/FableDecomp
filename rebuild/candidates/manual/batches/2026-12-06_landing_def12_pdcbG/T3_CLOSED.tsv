@@ -1,0 +1,1 @@
+route4-identity	0x004303F0	identity research	the retail RTTI vftable placement (labels_rtti_port_dtors.tsv) names this address the deleting destructor of CParentDefClassBase (??_GCParentDefClassBase@@UAEPAXI@Z); the landed row's spelling ?CMemoryBlock_Destructor@CMemoryBlockOverlay@@QAEPAU1@E@Z names another class

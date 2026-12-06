@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?GetSizeofClass@CControlsDef@@UAEKXZ	00430470	00430430	HP26 slot witness: ??_7CControlsDef@@6B@ slot 20 emitted by landed row 00430430 (other_spelling; target rtti_identified)
+add	?Copy@CControlsDef@@UAEXPBVCDefClassBase@@@Z	00431e70	00430430	HP26 slot witness: ??_7CControlsDef@@6B@ slot 19 emitted by landed row 00430430 (self; target agree_pdb)
+add	?Transfer@CControlsDef@@UAEXAAVCPersistContext@@@Z	004330f0	00430430	HP26 slot witness: ??_7CControlsDef@@6B@ slot 18 emitted by landed row 00430430 (self; target agree_pdb)

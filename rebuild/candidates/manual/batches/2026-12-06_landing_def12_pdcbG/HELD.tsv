@@ -1,0 +1,7 @@
+address	leaf / unit	verdict	reason
+0067c4d0	??0CBlurredAttitudesDef@@QAE@XZ (runs/blur)	HELD (two attempts, each fails one gate; RULINGS_NEEDED 1)	A (owner form, resize _VALUE_DECL_ONLY): RM PASS strict, pk 0 NEQ, relsym 1 (UNDEF 2-arg resize, as the owner 0x0067C520's object); B (no DECL_ONLY): relsym 0, the 2-arg resize defined retail-shaped, but 2 new pick-any NEQ (??4CBlurredAttitudesDef 0x0067C490, std::__copy 0x0067C7E0); without the resize line ??_GCBlurredAttitudesDef is NEQ at 0x0067C520
+00679560	??0COpinionReactionManagerDef@@QAE@XZ (runs/orm)	HELD (HEADER_REQUESTS 1; pk census)	RM PASS strict with the requested opt-in; 4 new pick-any NEQ (two map clear copies = 0x00678460's; two _M_erase copies unmatched, census not run)
+00434110 006314b0 00631510	PRIORITY def13 respells	NOT RUN (context)	scope item 2
+00746eb0 0062aa70 0062ab00	stealth-TC member + callers	NOT RUN (context)	scope item 2 (ruling 4 of def11_b1)
+0062cbb0 00404c70 0062a180 00cb48a0 00cb3570	scope item 3	NOT RUN (context)	
+013b8a98 013b8aac 01230ba0	scope item 4 (PRIORITY def7 / def8 / def12) + R1 follow-up	NOT RUN (context)	

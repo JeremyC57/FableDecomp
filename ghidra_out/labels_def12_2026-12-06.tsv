@@ -1,0 +1,5 @@
+address	name	evidence
+006772d0	CThingBaseDef::CThingBaseDef	Landed self (PDB), landing_def12_tbd
+004303f0	CParentDefClassBase::`scalar deleting destructor'	Landed self (FableWin), landing_def12_pdcbG
+00430430	CControlsDef::CControlsDef	Landed self (PDB), landing_def12_pdcbG
+00431df0	CFrontEndDef::CFrontEndDef	Landed self (PDB), landing_def12_pdcbG

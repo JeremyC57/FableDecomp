@@ -1464,7 +1464,6 @@ T3	other	CCarriedReadableDef	1	1	engine/CCarriedReadableDef.h	004d92b0
 T3	other	CCategory	1	2	engine/CCategory.h	005bc99c
 T3	other	CChestDef	1	1	engine/CChestDef.h	004d805c
 T3	other	CChunkedFileSuperChunk	1	3	engine/CChunkedFileSuperChunk.h	00aa7ea0
-T3	other	CClass	1	1	engine/CClass.h	00a372d0
 T3	other	CCombatAction_GenericResponseToExplosion	1	1	engine/CCombatAction_GenericResponseToExplosion.h	0066a670
 T3	other	CCombatManager	1	3	engine/CCombatManager.h	006ebdd0
 T3	other	CCombatSequenceBase	1	1	engine/CCombatSequenceBase.h	008b0640
@@ -3999,7 +3998,6 @@ T3	-	CRetailVector_elem56	4	8		00f26490 00f28870 00f34c50 00f35450
 T3	-	CRetailVector_poly0x38	4	8		00f25ac0 00f26110 00f26d70 00f27d10
 T3	-	CSteeringGroup	4	8		00c29eb0 00c29ec0 00c29ee0 00c29f50
 T3	-	CTCShotDefinitionBase	4	11		006bf890 007befa0 007bf3d0 007bf460
-T3	-	CThing	4	10	engine/CThing.h	004c7bf0 004c8da0 00c1bbc0 00c1bc00
 T3	-	GFSerialiseMapBinaryIn	4	6		00475aa6 0067c020 0067c110 0067c200
 T3	-	PKCAutoDelete	4	8		00c17850 00c2f070 00c2f190 00c2f2b0
 T3	-	PKCStaticQueue	4	8		00c48db0 00c48f80 00c49af0 00c4bb00
@@ -4036,6 +4034,7 @@ T3	-	CTCCombat_Methods	3	6		007332a0 00733690 00734570
 T3	-	CTCInventoryBase	3	7		005bd699 005bfb01 005bfb96
 T3	-	CTCPhysicsBase_Methods	3	6		006af6d0 006af700 006b01d0
 T3	-	CTextTreeWalkThrough	3	6		004506c0 00451b82 004857e0
+T3	-	CThing	3	8	engine/CThing.h	004c8da0 00c1bbc0 00c1bc00
 T3	-	CThingMapManager	3	6	engine/CThingMapManager.h	00637980 00637f40 006381a0
 T3	-	CUnprovenPointerArray	3	6		00c1e640 00c1eb30 00c34d40
 T3	-	CUnprovenStateObject_00C20720	3	6		00c207a0 00c20f20 00c20f40

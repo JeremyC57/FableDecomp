@@ -122,8 +122,6 @@ _helper_5b155a	0042a8bd	0042b44a
 ?Queue_Initialize@@YGXK@Z	00430022	0043019f
 ?Stack_Initialize@@YGXK@Z	0043006f	004301c9
 ??_7CParentDefClassBase@@6B@	01230cbc	00430370
-?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ	009fc550	004303f0
-?PTR__vector_deleting_destructor__01230ba0@@3PAXA	01230ba0	004303f0
 ?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z	004292c0	00431277
 ??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z	009b0470	00433693
 ??_7CStartupDefinitionManager@@6B@	0123117c	00433693
@@ -41201,3 +41199,6 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?g_RollingWithProjectileWeaponEnabled@@3_NA	013b86e6	0062d3d0
 ??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z	0085c190	0062d3d0
 ?Save@CClass@@UAEXAAVCCharString@@@Z	00a19ab0	00a372d0
+?GetSizeofClass@CControlsDef@@UAEKXZ	00430470	00430430
+?Copy@CControlsDef@@UAEXPBVCDefClassBase@@@Z	00431e70	00430430
+?Transfer@CControlsDef@@UAEXAAVCPersistContext@@@Z	004330f0	00430430

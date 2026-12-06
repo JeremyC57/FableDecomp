@@ -35,6 +35,13 @@ public: virtual void Copy(const CDefClassBase*);
 public: virtual ~CFrontEndDef() { }
 public:
 #endif
+#ifdef FABLE_RETAIL_CFRONTENDDEF_CTOR_DECL
+// Opt-in (agent DEF12, 2026-12-06, row 0x00431DF0, the PDB-proven ??0CFrontEndDef@@QAE@XZ): declaration only, no layout change. Both PDBs mark
+// the default ctor compiler-generated (R1); 0x00431DF0 is that implicit ctor's out-of-line COMDAT, defined here through this declaration, which the
+// HEAD row-local class already had (the landed Alloc 0x00433080's object emits the identical implicit COMDAT: an Option S thin row is the R1 form; DEF12 RULINGS 4). Use with _TRANSFER, _HP28_DECLS and _ALLOC (the complete retail vftable 0x01230FBC).
+public: CFrontEndDef();
+public:
+#endif
     std::vector<CCharString> vAttractModeMovie;                               // +0x3C
     long ErrorMessageBackgroundGraphic;                                       // +0x48
     long ButtonABigGraphic;                                                   // +0x4C

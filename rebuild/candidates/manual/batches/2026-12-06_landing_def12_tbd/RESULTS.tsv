@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+006772d0	ACCEPT	??0CThingBaseDef@@QAE@XZ	??0CThingBaseDef@@QAE@XZ	R522-7 PORT onto engine/CThingBaseDef.h (row-local hierarchy removed); self unchanged; RELOCATION_MATCH PASS strict; its ??_GCParentDefClassBase copy becomes the owner 0x00430370 one (symeq 954b80ceb747, 19 insns; was fd539db3b0c2, 20); ??1CParentDefClassBase f476d3e250ae (= 0x00430300; was b9c1042d09c6, 13)

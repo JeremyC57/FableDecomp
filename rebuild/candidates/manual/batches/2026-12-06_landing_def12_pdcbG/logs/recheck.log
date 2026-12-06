@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00430430   RELOCATION_MATCH PASS   CControlsDef
+00431df0   RELOCATION_MATCH PASS   CFrontEndDef
+
+WINS: 2
+  00430430 RELOCATION_MATCH CControlsDef::??0CControlsDef@@QAE@XZ
+  00431df0 RELOCATION_MATCH CFrontEndDef::??0CFrontEndDef@@QAE@XZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+004303f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  004303f0 RELOCATION_MATCH CParentDefClassBase::??_GCParentDefClassBase@@UAEPAXI@Z

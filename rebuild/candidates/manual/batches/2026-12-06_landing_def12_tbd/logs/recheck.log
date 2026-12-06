@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006772d0   RELOCATION_MATCH PASS   CThingBaseDef
+
+WINS: 1
+  006772d0 RELOCATION_MATCH CThingBaseDef::??0CThingBaseDef@@QAE@XZ

@@ -1,0 +1,7 @@
+address	symbol	form	what
+006772d0	??0CThingBaseDef@@QAE@XZ	PORT	row-local hierarchy replaced by engine/CThingBaseDef.h + CParentDefClassBase.h (FABLE_RETAIL_CPARENTDEFCLASSBASE); new add-only opt-ins CThingComponentSet.h _ENTRIES and CSmallVector.h _SCHAR_SIZE
+004303f0	??_GCParentDefClassBase@@UAEPAXI@Z	PORT	(DEF10's thin row, unchanged) row-local packed CMemoryBlockOverlay -> Option S thin row over engine/CParentDefClassBase.h
+00430430	??0CControlsDef@@QAE@XZ	PORT	row-local novtable CDefClassBase / CParentDefClassBase / CVectorMap chain -> shared CParentDefClassBase.h (FABLE_RETAIL_CPARENTDEFCLASSBASE); CControlsDef declared in the row over it (no engine/CControlsDef.h)
+00431df0	??0CFrontEndDef@@QAE@XZ	PORT	row-local chain + local CFrontEndDef -> engine/CFrontEndDef.h (+ new add-only _CTOR_DECL)
+0067c4d0	??0CBlurredAttitudesDef@@QAE@XZ	PORT (HELD, runs/blur)	row-local chain + local CBlurredAttitudesDef -> engine/CBlurredAttitudesDef.h (PASS29) + the owner 0x0067C520's resize instantiation line
+00679560	??0COpinionReactionManagerDef@@QAE@XZ	PORT (HELD, runs/orm)	row-local chain -> engine/COpinionReactionManagerDef.h (+ _DTOR_DECL) and CReactionFrequencyTraitsArray.h (+ _CTOR, needs grant)

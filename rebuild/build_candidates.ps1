@@ -123584,7 +123584,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004303f0'
-        Module = '_global'
+        Module = 'CParentDefClassBase'
         Source = '00/43/global_CMemoryBlockDestructor_004303f0.cpp'
         TestSource = '00/43/global_CMemoryBlockDestructor_004303f0_test.cpp'
         PassPattern = 'MEMORY_BLOCK_DESTRUCTOR_PASS'

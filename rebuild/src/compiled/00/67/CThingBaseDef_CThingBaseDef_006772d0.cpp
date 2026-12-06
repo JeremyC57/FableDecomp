@@ -1,137 +1,37 @@
 // 006772d0 CThingBaseDef::CThingBaseDef
 // Flags:
 // Leaf: ??0CThingBaseDef@@QAE@XZ
-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
-// Layout: shared flattened header supplies the 0x70 extent and native member offsets;
-// typed inheritance below restores the original PDB classes and STLport members.
-#define CThingBaseDef CThingBaseDefLayout
-#include "engine/_quarantine/CThingBaseDef.h"
-#undef CThingBaseDef
-#define CDefClassBase CDefClassBaseLayout
-#include "engine/CDefClassBase.h"
-#undef CDefClassBase
-#define CParentDefClassBase CParentDefClassBaseLayout
-#include "engine/CParentDefClassBase.h"
-#undef CParentDefClassBase
+// Retail: Fable.exe @ 0x006772D0, 115 bytes, thiscall, plain `ret`. Identity: ??0CThingBaseDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb; user-declared in
+//   both type records), stores vftable 0x0125B664 (??_7CThingBaseDef@@6B@, RTTI .?AVCThingBaseDef@@ : CParentDefClassBase); called out of line by the
+//   CThingNoiseDef ctor 0x00455EF0 and CThingBaseDef::Alloc 0x0044C0F0.
+// Shape: CResource::CResource() 0x009FBEC0, the inline CDefClassBase / CParentDefClassBase ctors (no intermediate vftable store), the CThingBaseDef
+//   vftable store, the implicit CThingComponentSet ctor (CSmallVector<CEntry,8>: Start dword +0x39, Size byte +0x3D), the bit-field and member
+//   initialisers, the two CDefString defaults (-1 at +0x68 / +0x6C).
+// Model (DEF12 port, 2026-12-06): the shared engine/CThingBaseDef.h (FABLE_RETAIL_CTHINGBASEDEF and its landed opt-ins) over CParentDefClassBase.h with
+//   FABLE_RETAIL_CPARENTDEFCLASSBASE (R1: ~CParentDefClassBase compiler-generated in Ego_r + FableWin) and the inline base ctors; Components typed through
+//   the new add-only engine/CThingComponentSet.h FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES (CSmallVector<CEntry,8>, engine/CSmallVector.h
+//   FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE). Replaces the row-local hierarchy whose user-declared inline ~CParentDefClassBase emitted a 20-instruction
+//   ??_GCParentDefClassBase@@UAEPAXI@Z copy; this object's copy is now the owner 0x00430370's (retail 0x004303F0, 19 instructions), and its
+//   ??_GCThingBaseDef@@UAEPAXI@Z copy is retail 0x00677360's shape (~CThingComponentSet 0x00450BA0, then ~CParentDefClassBase 0x00430300 out of line).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CDefPointeeBase.h"
-class CCharString;class CDefinitionManager;class CPersistContext;class CDataInputStream;class CDataOutputStream;class CValidateDefinitionInitBase;
-class CDefString{long TablePos;public:CDefString():TablePos(-1){}void Clear(){TablePos=-1;}};
-#include "engine/CArray.h"
-template<class K,class V>class CKeyPairCompareLess{};
-template<class K,class V,class C=CKeyPairCompareLess<K,V> >class CVectorMap:public CArray<std::pair<K,V> >{C Compare;bool Dirty;public:CVectorMap():Dirty(false){}};
-template<class T>class CDefPointer;
-#pragma pack(push,1)
-// Layout: shared CDefClassBase37, parent57, typed original container hierarchy.
-class CDefClassBase : public CDefPointeeBase {
-private:friend class CParentDefClassBase;
- CDefClassBase():PDefManager(0){Setup=0;Template=0;DefaultValsApplied=0;}
-public:
-    class CSubDefInfo {                                                  
-    public:
-        long DefIndex;                                                   
-        long OriginalParentDefIndex;                                     
-    };
-    CDefClassBase(const CDefClassBase&);                                 
-    CDefClassBase& operator=(const CDefClassBase&);                      
-    template <class T> bool GetSubDef(CDefPointer<const T>*) const;      
-    bool AreDefaultValsApplied() const { return DefaultValsApplied; }    
-    void SetDefaultValsApplied(bool value) { DefaultValsApplied = value; }   
-    virtual ~CDefClassBase() { }                                         
-    virtual bool UnloadResource();                                       
-    virtual CDefString GetInstantiationName() const;                     
-    virtual void SetInstantiationName(CDefString);                       
-    virtual void AddSubDef(const CCharString&, long, long);              
-    virtual void RemoveSubDef(const CCharString&);                       
-    virtual CSubDefInfo* GetPSubDefInfo(const CCharString&);             
-    virtual const CSubDefInfo* GetPSubDefInfo(const CCharString&) const; 
-    virtual bool IsParentDef() const;                                    
-    virtual void PostTransfer();                                         
-    virtual void Transfer(CPersistContext&) = 0;                         
-    virtual void Copy(const CDefClassBase*) = 0;                         
-    virtual unsigned long GetSizeofClass() = 0;                          
-    virtual void InternalSaveBinary(CDataOutputStream&);                 
-    virtual void InternalLoadBinary(CDataInputStream&);                  
-    virtual void Validate(const CValidateDefinitionInitBase&, const CCharString&) const;  
-    virtual CVectorMap<unsigned long, CSubDefInfo, CKeyPairCompareLess<unsigned long, CSubDefInfo> >*
-        GetPSubDefInfoMap();                                             
-protected:
-    CDefinitionManager* PDefManager;                                     
-    unsigned long       GlobalIndex;                                     
-    unsigned char       Setup : 1;                                       
-    unsigned char       Template : 1;
-    unsigned char       DefaultValsApplied : 1;
-};
-class CParentDefClassBase : public CDefClassBase {
-public:
-    CParentDefClassBase(){};                                               
-    CParentDefClassBase(const CParentDefClassBase&);                     
-    CParentDefClassBase& operator=(const CParentDefClassBase&);          
-    virtual ~CParentDefClassBase(){};                                      
-    virtual CDefString GetInstantiationName() const;                     
-    virtual void SetInstantiationName(CDefString);                       
-    virtual void AddSubDef(const CCharString&, long, long);              
-    virtual void RemoveSubDef(const CCharString&);                       
-    virtual CSubDefInfo* GetPSubDefInfo(const CCharString&);             
-    virtual const CSubDefInfo* GetPSubDefInfo(const CCharString&) const; 
-    virtual bool IsParentDef() const;                                    
-    virtual void InternalSaveBinary(CDataOutputStream&);                 
-    virtual void InternalLoadBinary(CDataInputStream&);                  
-    virtual CVectorMap<unsigned long, CSubDefInfo, CKeyPairCompareLess<unsigned long, CSubDefInfo> >*
-        GetPSubDefInfoMap();                                             
-protected:CDefString InstantiationName;
- CVectorMap<unsigned long,CSubDefInfo,CKeyPairCompareLess<unsigned long,CSubDefInfo> >SubDefInfoMap;
-};
-
-#pragma pack(pop)
-
-template<class T,int N>class CSmallVector{protected:T*Start;signed char Size;public:CSmallVector():Start(0),Size(0){}};
-class CThingComponentSet{
-#pragma pack(push,1)
-public:class CEntry{public:CDefString Name;unsigned long DriverType;bool Override;};
-#pragma pack(pop)
-private:CSmallVector<CEntry,8>Entries;
-};
-#pragma pack(push,1)
-class CThingBaseDef :public CParentDefClassBase {
-public:    
-    CThingComponentSet Components;          
-    bool AvailableInEditor : 1;             
-    bool AlwaysFrameUpdate : 1;
-    bool StartKillLocked : 1;
-    bool LevelLess : 1;
-    bool IsDrawable : 1;
-    bool IsDrawableInEditor : 1;
-    bool ForceNoSerialise : 1;
-    bool InMapSearches : 1;
-    bool IsLoadableGlobal : 1;              
-    bool GameStatePersisted : 1;
-    bool CanComeBetweenCameraAndObservedThing : 1;
-    bool DrawWeaponTrails : 1;
-    bool DrawProjectileWeaponTrails : 1;
-    bool IsVulnerableToMelee : 1;
-    bool Damageable : 1;
-    bool AlwaysIncludeInObjectStrikeScans : 1;
-    bool DisableOcclusionTesting : 1;       
-    bool DrawAfterWater : 1;
-    bool ForceRenderedLastFrameOverride : 1;
-    bool AddToComboMultiplierOnHit : 1;
-    bool GiveHeroStatChangesOnBeingHit : 1;
-    long GroupDef;                          
-    float RenderFadeDistance;               
-    long PersistenceFlags;                  
-    float Health;                           
-    float MinHealth;                        
-    float MeshHeightOffset;                 
-    float MeshHeight;                       
-    float MeshRadius;                       
-    float ApproxMaxMeshHeight;              
-    CDefString DefaultScriptName;           
-    CDefString DefaultScriptData;           
-    virtual void Transfer(CPersistContext&);virtual void Copy(const CDefClassBase*);virtual unsigned long GetSizeofClass();
-    CThingBaseDef();
-};
-#pragma pack(pop)
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_CTHINGBASEDEF
+#define FABLE_RETAIL_CTHINGBASEDEF_COMPONENTS
+#define FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES
+#define FABLE_RETAIL_CTHINGBASEDEF_CTOR_DECL
+#define FABLE_RETAIL_CTHINGBASEDEF_DEFAULTSCRIPT
+#define FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS
+#define FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24
+#define FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES
+#include "fable_string.h"
+#include "engine/CDefString.h"
+#include "engine/CVectorMap.h"
+#define FABLE_PDCB_TYPED_MEMBERS
+#include "engine/CThingBaseDef.h"
 
 CThingBaseDef::CThingBaseDef()
  :AvailableInEditor(false),
@@ -162,9 +62,3 @@ CThingBaseDef::CThingBaseDef()
   MeshRadius(0),
   ApproxMaxMeshHeight(0)
 {}
-
-#ifdef _MSC_VER
-FABLE_STATIC_ASSERT(sizeof(CThingBaseDef)==sizeof(CThingBaseDefLayout));
-FABLE_STATIC_ASSERT(offsetof(CThingBaseDef,Components)==offsetof(CThingBaseDefLayout,Components));
-FABLE_STATIC_ASSERT(offsetof(CThingBaseDef,DefaultScriptName)==offsetof(CThingBaseDefLayout,DefaultScriptName_TablePos));
-#endif

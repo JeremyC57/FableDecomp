@@ -1,0 +1,4 @@
+# written 2026-12-06 by agent DEF12 BEFORE landing, measured: naming_status --dump-rec of wt_DEF12 (f1e75861cb) v a symlink sandbox (gen/trk.py) with the four rows/ (now three: 0x0067C4D0 moved to runs/blur, which moves no status), HEADERS/engine/CFrontEndDef.h and reloc_bindings.tsv minus the two TABLE_CHANGES deletes (same two moves as DEF10 / DEF11 measured)
+address	from	to	why
+004303f0	rtti_identified	agree_pdb	self leaf = the FableWin ??_G spelling, slot 0 of ??_7CParentDefClassBase@@6B@
+009fc550	split_fixable	agree_pdb	the second name ?BaseDestructor@CMemoryBlockOverlay@@QAEXXZ (witness 0x004303F0) is deleted: one address, one name (??1CResource@@UAE@XZ)

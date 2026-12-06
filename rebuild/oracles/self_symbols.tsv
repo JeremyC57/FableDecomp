@@ -455,7 +455,7 @@ address	symbol	status	leaf_given
 004303c0	?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z	MATCH	?SetInstantiationName@CParentDefClassBase@@UAEXVCDefString@@@Z
 004303d0	?IsParentDef@CParentDefClassBase@@UBE_NXZ	MATCH	?IsParentDef@CParentDefClassBase@@UBE_NXZ
 004303e0	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	MATCH	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
-004303f0	?CMemoryBlock_Destructor@CMemoryBlockOverlay@@QAEPAU1@E@Z	RELOCATION_MATCH	CMemoryBlock_Destructor
+004303f0	??_GCParentDefClassBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCParentDefClassBase@@UAEPAXI@Z
 00430480	?ScalarDeletingDestructor@CControlsDef@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004308f0	?GetSizeofClass@CUIMiscThingsDef@@QAEHXZ	MATCH	GetSizeofClass
 00431242	??$TransferMap@KK@CPersistContext@@QAEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@@Z	RELOCATION_MATCH	??$TransferMap@KK@CPersistContext@@QAEXAAV?$map@
@@ -29233,3 +29233,6 @@ address	symbol	status	leaf_given
 0062fe60	??0CUIDef@NUISystem@@QAE@XZ	RELOCATION_MATCH	??0CUIDef@NUISystem@@QAE@XZ
 006303c0	??0CUIDef@NUISystem@@QAE@ABV01@@Z	RELOCATION_MATCH	??0CUIDef@NUISystem@@QAE@ABV01@@Z
 00f29fa0	?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ	RELOCATION_MATCH	?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ
+006772d0	??0CThingBaseDef@@QAE@XZ	RELOCATION_MATCH	??0CThingBaseDef@@QAE@XZ
+00430430	??0CControlsDef@@QAE@XZ	RELOCATION_MATCH	??0CControlsDef@@QAE@XZ
+00431df0	??0CFrontEndDef@@QAE@XZ	RELOCATION_MATCH	??0CFrontEndDef@@QAE@XZ

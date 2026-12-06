@@ -7,13 +7,42 @@
 // `unsigned char X[N]` members carry their real (composite/template) type in a comment.
 #include <stddef.h>
 #include "rebuild_abi.h"
+#ifdef FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES
+#ifndef FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE
+#define FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE
+#endif
+#include "engine/CSmallVector.h"
+#ifndef FABLE_CSMALLVECTOR_SCHAR_SIZE_APPLIED
+#error "FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES: engine/CSmallVector.h was included before without FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE"
+#endif
+#include "engine/CDefString.h"
+class CCharString;
+#endif
 
 struct CEntry;
 
 #pragma pack(push, 1)
 class CThingComponentSet {
 public:
+#ifdef FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES
+    // Opt-in (agent DEF12, 2026-12-06, row 0x006772D0 CThingBaseDef::CThingBaseDef): Entries typed as its Ego_r.pdb
+    // CSmallVector<CThingComponentSet::CEntry,8> (engine/CSmallVector.h, Size `signed char`: FABLE_RETAIL_CSMALLVECTOR_SCHAR_SIZE), so the
+    // implicit default ctor (Ego_r.pdb + FableWin.pdb: CThingComponentSet() compiler-generated) inlines CSmallVector() : Start(0), Size(0) as
+    // retail does (0x006772D0: `mov [esi+39h],eax ; mov [esi+3Dh],al`). CEntry: the nested class, Ego_r.pdb members (packed, sizeof 9) and its
+    // two user-declared ctors (Ego_r.pdb + FableWin.pdb ??0CEntry@CThingComponentSet@@QAE@XZ / ..@QAE@ABVCCharString@@K_N@Z; declared only).
+    // Same layout (8 bytes at +0x00). Public here for the offsetof assert below (Ego_r.pdb: private).
+    class CEntry {
+    public:
+        CDefString    Name;                                  // +0x00
+        unsigned long DriverType;                            // +0x04
+        bool          Override;                              // +0x08
+        CEntry();
+        CEntry(const CCharString&, unsigned long, bool);
+    };
+    CSmallVector<CEntry, 8> Entries;                         // +0x00
+#else
     unsigned char Entries[0x8];                              // +0x00 CSmallVector<CThingComponentSet::CEntry,8>
+#endif
 #if defined(FABLE_RETAIL_CTHINGCOMPONENTSET_DTOR) || defined(FABLE_RETAIL_CTHINGBASEDEF_COMPONENTS)
     // Opt-in (NF355, 2026-11-24, row 0x0045C5F6 via engine/CThingBaseDef.h FABLE_RETAIL_CTHINGBASEDEF_COMPONENTS): declaration only, no
     // layout change. ??1CThingComponentSet@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is 0x00450BA0 (landed row), called out of line by the
@@ -23,7 +52,10 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CThingComponentSet) == 0x8);
-FABLE_STATIC_ASSERT(offsetof(CThingComponentSet, Entries) == 0x0);
+FABLE_STATIC_ASSERT_AT(26, sizeof(CThingComponentSet) == 0x8);
+FABLE_STATIC_ASSERT_AT(27, offsetof(CThingComponentSet, Entries) == 0x0);
+#ifdef FABLE_RETAIL_CTHINGCOMPONENTSET_ENTRIES
+FABLE_STATIC_ASSERT(sizeof(CThingComponentSet::CEntry) == 0x9);
+#endif
 
 #endif // FABLE_ENGINE_CTHINGCOMPONENTSET_H
