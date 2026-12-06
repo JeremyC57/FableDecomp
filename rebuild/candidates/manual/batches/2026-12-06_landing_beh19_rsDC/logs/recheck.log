@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00835aa0   MATCH            PASS   CreateFromDef
+
+WINS: 1
+  00835aa0 MATCH CThingDeadCreature::?CreateFromDef@CThingDeadCreature@@MAEXABVCThingBaseDef@@@Z

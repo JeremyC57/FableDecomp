@@ -40,6 +40,14 @@ protected:
     bool StartedDecay; // +e8, ctor835c73
     unsigned char _pad_0xe9[7];
 public: static CClass* __fastcall Alloc();
+#ifdef FABLE_RETAIL_CTHINGDEADCREATURE_CREATEFROMDEF
+    // Opt-in (agent BEH19, 2026-12-06, row 0x00835AA0): CThingDeadCreature's override of CThing slot 15, Ego_r.pdb + FableWin.pdb
+    // ?CreateFromDef@CThingDeadCreature@@MAEXABVCThingBaseDef@@@Z (protected virtual; retail vftable 0x01272B04 slot 15 = 0x00835AA0). Needs
+    // CThing.h's slot-15 declaration (FABLE_RETAIL_CTHING_ORIGINAL_VTABLE or _LOADSINGLE). Declaration only: an override adds no slot.
+protected:
+    virtual void CreateFromDef(const CThingBaseDef& def);              // 0x00835AA0
+public:
+#endif
 #ifdef FABLE_RETAIL_CTHINGDEADCREATURE_KILLER_PASS26
     // Original FableWin 0x02B6E390 calls the intelligent-pointer accessor on PKiller.
     const CThingCreatureBase* GetKiller() const { return PKiller.Get(); }

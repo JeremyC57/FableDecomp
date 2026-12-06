@@ -1,0 +1,2 @@
+header	request	rows
+stlport/fable_containers.h (shared STL model; not in the BEH set, not in BRIEF_DEF15 set, no DEF15 staged copy)	Add-only per-TU opt-in FABLE_RETAIL_STLP_BITSET_CTOR inside class bitset (below the header's only abort(), so no __LINE__ moves): `bitset() { memset(this->_M_w, 0, sizeof(this->_M_w)); }`, STLport 4.6 _Base_bitset() { _M_do_reset(); } under bitset() {} folded into bitset. Diff runs/rsC/logs/fable_containers.h.diff; hdrcheck2 default=same, all pre-existing macros =same	004c9030 (rsC)

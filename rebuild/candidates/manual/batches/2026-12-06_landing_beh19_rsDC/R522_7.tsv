@@ -1,0 +1,3 @@
+address	kind	note
+004c9030	port	rsC: local CThing model (vptr only from a stub CClass v00) -> engine/CThing.h full original vftable model; self access QAE -> IAE
+00835aa0	port	rsDC: local CThingDeadCreature model had no vptr; self flips to the PDB protected virtual (slot 15 override)

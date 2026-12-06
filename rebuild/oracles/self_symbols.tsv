@@ -12392,7 +12392,7 @@ address	symbol	status	leaf_given
 00835560	?InsertUnique_CRetailTree_00835560@CRetailTree_00835560@@QAE?AUSPairIB@@ABUSValue@@@Z	RELOCATION_MATCH	InsertUnique_CRetailTree_00835560
 00835620	??0CBrainOutput@@QAE@XZ	RELOCATION_MATCH	??0CBrainOutput@
 008359c0	?ScalarDeletingDestructor@CThingAICreature@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00835aa0	?CreateFromDef@CThingDeadCreature@@QAEXABVCThingBaseDef@@@Z	MATCH	CreateFromDef
+00835aa0	?CreateFromDef@CThingDeadCreature@@MAEXABVCThingBaseDef@@@Z	MATCH	?CreateFromDef@CThingDeadCreature@@MAEXABVCThingBaseDef@@@Z
 00835b90	?PeekDefinition@CThingDeadCreature@@IBEABVCThingCreatureDef@@XZ	RELOCATION_MATCH	?PeekDefinition@CThingDeadCreature@@IBEABVCThingCreatureDef@@XZ
 00835c20	??0CThingDeadCreature@@QAE@XZ	RELOCATION_MATCH	??0CThingDeadCreature
 00836680	?ScalarDeletingDestructor@CThingDeadCreature@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00835aa0	ACCEPT	?CreateFromDef@CThingDeadCreature@@QAEXABVCThingBaseDef@@@Z	?CreateFromDef@CThingDeadCreature@@MAEXABVCThingBaseDef@@@Z	agent BEH19 rsDC (PRIORITY beh19): self QAE -> MAE (Ego_r + FableWin; retail CThingDeadCreature vftable 0x01272B04 slot 15); local CThingBaseDef / CThingDeadCreature model with descriptive bits -> engine/CThingDeadCreature.h new FABLE_RETAIL_CTHINGDEADCREATURE_CREATEFROMDEF on CThing.h ORIGINAL_VTABLE: KillLocked = def.StartKillLocked; strict MATCH PASS
