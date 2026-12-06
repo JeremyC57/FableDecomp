@@ -1,0 +1,104 @@
+addr       parity           behav  name
+004d4e07   RELOCATION_MATCH PASS   Alloc
+006295a0   RELOCATION_MATCH PASS   EACentreCamera
+00629d60   RELOCATION_MATCH PASS   EACloseInGameMenu
+00634ce0   RELOCATION_MATCH PASS   UninitModeNavigateInventoryClothing
+00634df0   RELOCATION_MATCH PASS   UninitModeNavigateInventoryWeapons
+00634ef0   RELOCATION_MATCH PASS   UninitModeNavigateInventoryAbilitiesScreen
+00635000   RELOCATION_MATCH PASS   UninitModeNavigateInventoryMapScreen
+00635120   RELOCATION_MATCH PASS   UninitModeNavigateInventoryExperienceScreen
+00635230   RELOCATION_MATCH PASS   UninitModeNavigateInventoryTradeScreen
+00635340   RELOCATION_MATCH PASS   UninitModeNavigateInventoryStatsScreen
+00635450   RELOCATION_MATCH PASS   UninitModeNavigateInventoryMagicScreen
+00635560   RELOCATION_MATCH PASS   UninitModeNavigateInventoryQuestsScreen
+0062c640   RELOCATION_MATCH PASS   EAOpenPCScoreboard
+0062c690   RELOCATION_MATCH PASS   EAOpenPCSkillsMenu
+0062c700   RELOCATION_MATCH PASS   EAOpenPCInventoryMenu
+0062c8e0   RELOCATION_MATCH PASS   EAOpenPCMapMenu
+0062c930   RELOCATION_MATCH PASS   EAOpenPCStatusMenu
+0062b550   RELOCATION_MATCH PASS   EATakeTheBloodyScreenshot
+00634c40   RELOCATION_MATCH PASS   InitModeNavigateInventoryClothing
+00634d50   RELOCATION_MATCH PASS   InitModeNavigateInventoryWeapons
+00634e60   RELOCATION_MATCH PASS   InitModeNavigateInventoryAbilitiesScreen
+006298f0   RELOCATION_MATCH PASS   EAControlledCreatureDefault
+00634410   RELOCATION_MATCH PASS   UninitModeFirstPerson
+006344c0   RELOCATION_MATCH PASS   InitModeConsole
+0062a110   RELOCATION_MATCH PASS   EAConsoleToggleState
+009ecce0   RELOCATION_MATCH PASS   ConsoleAddStringBinding
+00629ac0   RELOCATION_MATCH PASS   EASpiritReturnToHero
+00636380   RELOCATION_MATCH PASS   InitModeTavernGame
+00636850   RELOCATION_MATCH PASS   InitModeFireheartMinigame
+006367c0   RELOCATION_MATCH PASS   InitModeOracleMinigame
+0062b000   RELOCATION_MATCH PASS   EAControlledCreatureBlockEnd
+00634920   RELOCATION_MATCH PASS   InitModeCutScene
+0062a760   RELOCATION_MATCH PASS   EAPutAway
+
+WINS: 33
+  004d4e07 RELOCATION_MATCH CAIScratchpadDef::?Alloc@CAIScratchpadDef@@SIPAVCDefClassBase@@XZ
+  006295a0 RELOCATION_MATCH CWorld::?EACentreCamera@CWorld@@QAEXPBVCGameEvent@@@Z
+  00629d60 RELOCATION_MATCH CWorld::?EACloseInGameMenu@CWorld@@QAEXPBVCGameEvent@@@Z
+  00634ce0 RELOCATION_MATCH CPlayer::?UninitModeNavigateInventoryClothing@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00634df0 RELOCATION_MATCH CPlayer::?UninitModeNavigateInventoryWeapons@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00634ef0 RELOCATION_MATCH CPlayer::?UninitModeNavigateInventoryAbilitiesScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00635000 RELOCATION_MATCH CPlayer::?UninitModeNavigateInventoryMapScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00635120 RELOCATION_MATCH CPlayer::?UninitModeNavigateInventoryExperienceScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00635230 RELOCATION_MATCH CPlayer::?UninitModeNavigateInventoryTradeScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00635340 RELOCATION_MATCH CPlayer::?UninitModeNavigateInventoryStatsScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00635450 RELOCATION_MATCH CPlayer::?UninitModeNavigateInventoryMagicScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00635560 RELOCATION_MATCH CPlayer::?UninitModeNavigateInventoryQuestsScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  0062c640 RELOCATION_MATCH CWorld::?EAOpenPCScoreboard@CWorld@@QAEXPBVCGameEvent@@@Z
+  0062c690 RELOCATION_MATCH CWorld::?EAOpenPCSkillsMenu@CWorld@@QAEXPBVCGameEvent@@@Z
+  0062c700 RELOCATION_MATCH CWorld::?EAOpenPCInventoryMenu@CWorld@@QAEXPBVCGameEvent@@@Z
+  0062c8e0 RELOCATION_MATCH CWorld::?EAOpenPCMapMenu@CWorld@@QAEXPBVCGameEvent@@@Z
+  0062c930 RELOCATION_MATCH CWorld::?EAOpenPCStatusMenu@CWorld@@QAEXPBVCGameEvent@@@Z
+  0062b550 RELOCATION_MATCH CWorld::?EATakeTheBloodyScreenshot@CWorld@@QAEXPBVCGameEvent@@@Z
+  00634c40 RELOCATION_MATCH CPlayer::?InitModeNavigateInventoryClothing@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00634d50 RELOCATION_MATCH CPlayer::?InitModeNavigateInventoryWeapons@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00634e60 RELOCATION_MATCH CPlayer::?InitModeNavigateInventoryAbilitiesScreen@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006298f0 RELOCATION_MATCH CWorld::?EAControlledCreatureDefault@CWorld@@QAEXPBVCGameEvent@@@Z
+  00634410 RELOCATION_MATCH CPlayer::?UninitModeFirstPerson@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006344c0 RELOCATION_MATCH CPlayer::?InitModeConsole@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  0062a110 RELOCATION_MATCH CWorld::?EAConsoleToggleState@CWorld@@QAEXPBVCGameEvent@@@Z
+  009ecce0 RELOCATION_MATCH CConsole::?ConsoleAddStringBinding@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  00629ac0 RELOCATION_MATCH CWorld::?EASpiritReturnToHero@CWorld@@QAEXPBVCGameEvent@@@Z
+  00636380 RELOCATION_MATCH CPlayer::?InitModeTavernGame@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00636850 RELOCATION_MATCH CPlayer::?InitModeFireheartMinigame@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006367c0 RELOCATION_MATCH CPlayer::?InitModeOracleMinigame@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  0062b000 RELOCATION_MATCH CWorld::?EAControlledCreatureBlockEnd@CWorld@@QAEXPBVCGameEvent@@@Z
+  00634920 RELOCATION_MATCH CPlayer::?InitModeCutScene@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  0062a760 RELOCATION_MATCH CWorld::?EAPutAway@CWorld@@QAEXPBVCGameEvent@@@Z
+
+LANDED 33 wins into src/compiled + tests + catalog + oracle
+  CAIScratchpadDef_Alloc_004d4e07
+  CWorld_EACentreCamera_006295a0
+  CWorld_EACloseInGameMenu_00629d60
+  CPlayer_UninitModeNavigateInventoryClothing_00634ce0
+  CPlayer_UninitModeNavigateInventoryWeapons_00634df0
+  CPlayer_UninitModeNavigateInventoryAbilitiesScreen_00634ef0
+  CPlayer_UninitModeNavigateInventoryMapScreen_00635000
+  CPlayer_UninitModeNavigateInventoryExperienceScreen_00635120
+  CPlayer_UninitModeNavigateInventoryTradeScreen_00635230
+  CPlayer_UninitModeNavigateInventoryStatsScreen_00635340
+  CPlayer_UninitModeNavigateInventoryMagicScreen_00635450
+  CPlayer_UninitModeNavigateInventoryQuestsScreen_00635560
+  CWorld_EAOpenPCScoreboard_0062c640
+  CWorld_EAOpenPCSkillsMenu_0062c690
+  CWorld_EAOpenPCInventoryMenu_0062c700
+  CWorld_EAOpenPCMapMenu_0062c8e0
+  CWorld_EAOpenPCStatusMenu_0062c930
+  CWorld_EATakeTheBloodyScreenshot_0062b550
+  CPlayer_InitModeNavigateInventoryClothing_00634c40
+  CPlayer_InitModeNavigateInventoryWeapons_00634d50
+  CPlayer_InitModeNavigateInventoryAbilitiesScreen_00634e60
+  CWorld_EAControlledCreatureDefault_006298f0
+  CPlayer_UninitModeFirstPerson_00634410
+  CPlayer_InitModeConsole_006344c0
+  CWorld_EAConsoleToggleState_0062a110
+  CConsole_ConsoleAddStringBinding_009ecce0
+  CWorld_EASpiritReturnToHero_00629ac0
+  CPlayer_InitModeTavernGame_00636380
+  CPlayer_InitModeFireheartMinigame_00636850
+  CPlayer_InitModeOracleMinigame_006367c0
+  CWorld_EAControlledCreatureBlockEnd_0062b000
+  CPlayer_InitModeCutScene_00634920
+  CWorld_EAPutAway_0062a760

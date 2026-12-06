@@ -409024,6 +409024,237 @@ $catalog = @(
         TestSource = '00/98/CAIStateGroupOpinionReactionRoot_WifeClothingHateUpdate_00986050_test.cpp'
         PassPattern = '00986050_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '004d4e07'
+        Module = 'CAIScratchpadDef'
+        Source = '00/4d/CAIScratchpadDef_Alloc_004d4e07.cpp'
+        TestSource = '00/4d/CAIScratchpadDef_Alloc_004d4e07_test.cpp'
+        PassPattern = '004d4e07_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006295a0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EACentreCamera_006295a0.cpp'
+        TestSource = '00/62/CWorld_EACentreCamera_006295a0_test.cpp'
+        PassPattern = '006295a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00629d60'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EACloseInGameMenu_00629d60.cpp'
+        TestSource = '00/62/CWorld_EACloseInGameMenu_00629d60_test.cpp'
+        PassPattern = '00629d60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00634ce0'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeNavigateInventoryClothing_00634ce0.cpp'
+        TestSource = '00/63/CPlayer_UninitModeNavigateInventoryClothing_00634ce0_test.cpp'
+        PassPattern = '00634ce0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00634df0'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeNavigateInventoryWeapons_00634df0.cpp'
+        TestSource = '00/63/CPlayer_UninitModeNavigateInventoryWeapons_00634df0_test.cpp'
+        PassPattern = '00634df0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00634ef0'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeNavigateInventoryAbilitiesScreen_00634ef0.cpp'
+        TestSource = '00/63/CPlayer_UninitModeNavigateInventoryAbilitiesScreen_00634ef0_test.cpp'
+        PassPattern = '00634ef0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00635000'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeNavigateInventoryMapScreen_00635000.cpp'
+        TestSource = '00/63/CPlayer_UninitModeNavigateInventoryMapScreen_00635000_test.cpp'
+        PassPattern = '00635000_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00635120'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeNavigateInventoryExperienceScreen_00635120.cpp'
+        TestSource = '00/63/CPlayer_UninitModeNavigateInventoryExperienceScreen_00635120_test.cpp'
+        PassPattern = '00635120_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00635230'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeNavigateInventoryTradeScreen_00635230.cpp'
+        TestSource = '00/63/CPlayer_UninitModeNavigateInventoryTradeScreen_00635230_test.cpp'
+        PassPattern = '00635230_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00635340'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeNavigateInventoryStatsScreen_00635340.cpp'
+        TestSource = '00/63/CPlayer_UninitModeNavigateInventoryStatsScreen_00635340_test.cpp'
+        PassPattern = '00635340_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00635450'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeNavigateInventoryMagicScreen_00635450.cpp'
+        TestSource = '00/63/CPlayer_UninitModeNavigateInventoryMagicScreen_00635450_test.cpp'
+        PassPattern = '00635450_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00635560'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeNavigateInventoryQuestsScreen_00635560.cpp'
+        TestSource = '00/63/CPlayer_UninitModeNavigateInventoryQuestsScreen_00635560_test.cpp'
+        PassPattern = '00635560_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062c640'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAOpenPCScoreboard_0062c640.cpp'
+        TestSource = '00/62/CWorld_EAOpenPCScoreboard_0062c640_test.cpp'
+        PassPattern = '0062c640_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062c690'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAOpenPCSkillsMenu_0062c690.cpp'
+        TestSource = '00/62/CWorld_EAOpenPCSkillsMenu_0062c690_test.cpp'
+        PassPattern = '0062c690_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062c700'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAOpenPCInventoryMenu_0062c700.cpp'
+        TestSource = '00/62/CWorld_EAOpenPCInventoryMenu_0062c700_test.cpp'
+        PassPattern = '0062c700_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062c8e0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAOpenPCMapMenu_0062c8e0.cpp'
+        TestSource = '00/62/CWorld_EAOpenPCMapMenu_0062c8e0_test.cpp'
+        PassPattern = '0062c8e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062c930'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAOpenPCStatusMenu_0062c930.cpp'
+        TestSource = '00/62/CWorld_EAOpenPCStatusMenu_0062c930_test.cpp'
+        PassPattern = '0062c930_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062b550'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EATakeTheBloodyScreenshot_0062b550.cpp'
+        TestSource = '00/62/CWorld_EATakeTheBloodyScreenshot_0062b550_test.cpp'
+        PassPattern = '0062b550_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00634c40'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_InitModeNavigateInventoryClothing_00634c40.cpp'
+        TestSource = '00/63/CPlayer_InitModeNavigateInventoryClothing_00634c40_test.cpp'
+        PassPattern = '00634c40_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00634d50'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_InitModeNavigateInventoryWeapons_00634d50.cpp'
+        TestSource = '00/63/CPlayer_InitModeNavigateInventoryWeapons_00634d50_test.cpp'
+        PassPattern = '00634d50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00634e60'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_InitModeNavigateInventoryAbilitiesScreen_00634e60.cpp'
+        TestSource = '00/63/CPlayer_InitModeNavigateInventoryAbilitiesScreen_00634e60_test.cpp'
+        PassPattern = '00634e60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006298f0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureDefault_006298f0.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureDefault_006298f0_test.cpp'
+        PassPattern = '006298f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00634410'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeFirstPerson_00634410.cpp'
+        TestSource = '00/63/CPlayer_UninitModeFirstPerson_00634410_test.cpp'
+        PassPattern = '00634410_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006344c0'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_InitModeConsole_006344c0.cpp'
+        TestSource = '00/63/CPlayer_InitModeConsole_006344c0_test.cpp'
+        PassPattern = '006344c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062a110'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAConsoleToggleState_0062a110.cpp'
+        TestSource = '00/62/CWorld_EAConsoleToggleState_0062a110_test.cpp'
+        PassPattern = '0062a110_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009ecce0'
+        Module = 'CConsole'
+        Source = '00/9e/CConsole_ConsoleAddStringBinding_009ecce0.cpp'
+        TestSource = '00/9e/CConsole_ConsoleAddStringBinding_009ecce0_test.cpp'
+        PassPattern = '009ecce0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00629ac0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EASpiritReturnToHero_00629ac0.cpp'
+        TestSource = '00/62/CWorld_EASpiritReturnToHero_00629ac0_test.cpp'
+        PassPattern = '00629ac0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00636380'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_InitModeTavernGame_00636380.cpp'
+        TestSource = '00/63/CPlayer_InitModeTavernGame_00636380_test.cpp'
+        PassPattern = '00636380_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00636850'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_InitModeFireheartMinigame_00636850.cpp'
+        TestSource = '00/63/CPlayer_InitModeFireheartMinigame_00636850_test.cpp'
+        PassPattern = '00636850_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006367c0'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_InitModeOracleMinigame_006367c0.cpp'
+        TestSource = '00/63/CPlayer_InitModeOracleMinigame_006367c0_test.cpp'
+        PassPattern = '006367c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062b000'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureBlockEnd_0062b000.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureBlockEnd_0062b000_test.cpp'
+        PassPattern = '0062b000_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00634920'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_InitModeCutScene_00634920.cpp'
+        TestSource = '00/63/CPlayer_InitModeCutScene_00634920_test.cpp'
+        PassPattern = '00634920_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062a760'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAPutAway_0062a760.cpp'
+        TestSource = '00/62/CWorld_EAPutAway_0062a760_test.cpp'
+        PassPattern = '0062a760_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

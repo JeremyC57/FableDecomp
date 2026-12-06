@@ -41069,3 +41069,7 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ?WifeGeneralUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z	00982f10	00982fe0
 ?WifeToHerselfUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z	00982f70	00982ff0
 ?WifeClothingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z	00985f40	00986010
+??0CAIScratchpadDef@@AAE@XZ	007abb30	004d4e07
+?RecentreCamera@CGameCameraManager@@QAEXXZ	006978c0	006295a0
+?OpenPCScoreboard@CTCInventory@@QAEXXZ	00587b93	0062c640
+?TakeTheBloodyScreenshot@CTCPhotojournalCapture@@QAEXXZ	0055d4c0	0062b550

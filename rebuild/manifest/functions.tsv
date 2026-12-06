@@ -14861,7 +14861,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0066e630	push_back	std::vector<C3DVector, std::allocator<C3DVector>>	unknown	undefined	0		0	yes	accepted									
 0066e6d0	resize	std::vector<CRegionMinimap::RegionMinimapCellData, std::allocator<CRegionMinimap::RegionMinimapCellData>>	__thiscall	void	2	vector<std::pair<CCharString,long>,std::allocator<std::pair<CCharString,long>_>_> *,uint	1	yes	accepted									
 0066e734	CBase	NHeroInformationScreens::CBase	__thiscall	undefined	1	CBase *	0	yes	accepted									
-0066e73d	SetMemberConst_0066e73d	_global	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CXMVPlaybackInfo_CXMVPlaybackInfo_0066e73d.cpp
+0066e73d	Close	NHeroInformationScreens::CManager	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CXMVPlaybackInfo_CXMVPlaybackInfo_0066e73d.cpp
 0066e742	PlayScreenUpdateSound	NHeroInformationScreens::CManager	unknown	undefined	0		0	yes	accepted									
 0066e799	SelectScreenOfType	NHeroInformationScreens::CManager	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CObservable_AddExclusiveObserver_0066e799.cpp
 0066e7a6	Nop_ret4_0066e7a6	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\global_E2_0066e7a6.cpp
@@ -15838,7 +15838,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00697760	UpdateCreatureControlAngleXY	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
 006977f0	GetViewWidthAtPosition	CGameCameraManager_Methods	unknown	undefined	0		0	yes	accepted									
 00697860	TellEngineThatCameraHasMoved	CGameCameraManager	__thiscall	void	2	CGameCameraManager *,bool	1	yes	accepted									
-006978c0	AskHeroQuestion	CScriptGameResourceObjectScriptedThingBase	__thiscall	void	8	CScriptGameResourceObjectScriptedThingBase *,CScriptThing *,char *,CCharString *,CCharString *,CCharString *,bool,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\69\CScriptGameResourceObjectScriptedThingBase_AskHeroQuestion_006978c0.cpp
+006978c0	RecentreCamera	CGameCameraManager	__thiscall	void	8	CScriptGameResourceObjectScriptedThingBase *,CScriptThing *,char *,CCharString *,CCharString *,CCharString *,bool,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\69\CScriptGameResourceObjectScriptedThingBase_AskHeroQuestion_006978c0.cpp
 006978d0	GetInterpolatedCamera	CGameCameraManager	__thiscall	CCamera	4	CGameCameraManager *,float,CCamera *,CCamera *	1	yes	accepted									
 00697a50	IsCameraModeInterruptable	_global	__fastcall	bool	1	CCountedPointer<NCameraModes::CBase_const_>	1	yes	accepted									
 00697ab0	GetCameraModeType	CGameCameraManager	__thiscall	bool	2	CScriptThing *,CScriptThing *	1	yes	accepted									
@@ -58180,3 +58180,36 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00986030	CAIStateGroup_OpinionReactionRoot::WifeClothingNeutralUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
 00986040	CAIStateGroup_OpinionReactionRoot::WifeClothingDislikeUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
 00986050	CAIStateGroup_OpinionReactionRoot::WifeClothingHateUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
+004d4e07	CAIScratchpadDef::Alloc	CAIScratchpadDef	unknown	undefined	0		0			discovered	function_partition							
+006295a0	CWorld::EACentreCamera	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00629d60	CWorld::EACloseInGameMenu	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00634ce0	CPlayer::UninitModeNavigateInventoryClothing	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00634df0	CPlayer::UninitModeNavigateInventoryWeapons	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00634ef0	CPlayer::UninitModeNavigateInventoryAbilitiesScreen	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00635000	CPlayer::UninitModeNavigateInventoryMapScreen	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00635120	CPlayer::UninitModeNavigateInventoryExperienceScreen	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00635230	CPlayer::UninitModeNavigateInventoryTradeScreen	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00635340	CPlayer::UninitModeNavigateInventoryStatsScreen	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00635450	CPlayer::UninitModeNavigateInventoryMagicScreen	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00635560	CPlayer::UninitModeNavigateInventoryQuestsScreen	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+0062c640	CWorld::EAOpenPCScoreboard	CWorld	unknown	undefined	0		0			discovered	function_partition							
+0062c690	CWorld::EAOpenPCSkillsMenu	CWorld	unknown	undefined	0		0			discovered	function_partition							
+0062c700	CWorld::EAOpenPCInventoryMenu	CWorld	unknown	undefined	0		0			discovered	function_partition							
+0062c8e0	CWorld::EAOpenPCMapMenu	CWorld	unknown	undefined	0		0			discovered	function_partition							
+0062c930	CWorld::EAOpenPCStatusMenu	CWorld	unknown	undefined	0		0			discovered	function_partition							
+0062b550	CWorld::EATakeTheBloodyScreenshot	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00634c40	CPlayer::InitModeNavigateInventoryClothing	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00634d50	CPlayer::InitModeNavigateInventoryWeapons	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00634e60	CPlayer::InitModeNavigateInventoryAbilitiesScreen	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+006298f0	CWorld::EAControlledCreatureDefault	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00634410	CPlayer::UninitModeFirstPerson	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+006344c0	CPlayer::InitModeConsole	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+0062a110	CWorld::EAConsoleToggleState	CWorld	unknown	undefined	0		0			discovered	function_partition							
+009ecce0	CConsole::ConsoleAddStringBinding	CConsole	unknown	undefined	0		0			discovered	function_partition							
+00629ac0	CWorld::EASpiritReturnToHero	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00636380	CPlayer::InitModeTavernGame	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00636850	CPlayer::InitModeFireheartMinigame	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+006367c0	CPlayer::InitModeOracleMinigame	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+0062b000	CWorld::EAControlledCreatureBlockEnd	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00634920	CPlayer::InitModeCutScene	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+0062a760	CWorld::EAPutAway	CWorld	unknown	undefined	0		0			discovered	function_partition							

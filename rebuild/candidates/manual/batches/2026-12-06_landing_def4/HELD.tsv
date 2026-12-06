@@ -1,0 +1,4 @@
+address	leaf	verdict	reason
+0062c890	?EAOpenPCWantedTradingMenu@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (not graded)	Same shape as the b12 EAOpenPC rows (TC 0x17), but its callee 0x005AC0FE is landed as the stand-in ?Dest_val@@YIXPAX@Z (NAME_FIXES.tsv: right ?OpenActualWantedInventoryPC@CTCInventoryTrade@@QAEXXZ, one-caller evidence + Ego_r body size); the grade would carry RELOC_NAME against it. Land after that respell.
+00432e00	?Alloc@CUIIconsDef@NUISystem@@SIPAVCDefClassBase@@XZ	HELD (R1)	The factory expands the compiler-generated default ctor inline (CResource ctor call, the CDefClassBase / CSubDefClassBase field stores, vftable 0x01230F54): an R1 inline row.
+00433080	?Alloc@CFrontEndDef@@SIPAVCDefClassBase@@XZ	HELD (R1)	Same: the inline compiler-generated ctor (vftable 0x01230FBC, three zeroed members +0x3C..+0x44): an R1 inline row.
