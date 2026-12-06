@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0062d920   WARN STANDIN_LEAF ??_GCCreatureAction_ThrowGameObject@@UAEPAXI@Z (catalog CCreatureAction_ThrowGameObject::`scalar_deleting_destructor'; names another function)
+0062d920   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0062e0b0   WARN STANDIN_LEAF ??_GCCreatureAction_Talk@@UAEPAXI@Z (catalog CCreatureAction_Talk::`scalar_deleting_destructor'; names another function)
+0062e0b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  0062d920 RELOCATION_MATCH CCreatureAction_ThrowGameObject::??_GCCreatureAction_ThrowGameObject@@UAEPAXI@Z
+  0062e0b0 RELOCATION_MATCH CCreatureAction_Talk::??_GCCreatureAction_Talk@@UAEPAXI@Z

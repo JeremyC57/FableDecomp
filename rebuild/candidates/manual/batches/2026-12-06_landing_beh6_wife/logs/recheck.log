@@ -1,0 +1,12 @@
+addr       parity           behav  name
+006cecd0   MATCH            PASS   ClearAppearanceChangedNoticed
+006ced50   RELOCATION_MATCH PASS   GetAppearanceChangedNoticed
+006ceef0   RELOCATION_MATCH PASS   WantsNiceGift
+00985f40   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00985f40   RELOCATION_MATCH PASS   WifeClothingUpdate
+
+WINS: 4
+  006cecd0 MATCH CTCWife::?ClearAppearanceChangedNoticed@CTCWife@@QAEXAAW4EWifeAppearanceCategories@@@Z
+  006ced50 RELOCATION_MATCH CTCWife::?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z
+  006ceef0 RELOCATION_MATCH CTCWife::?WantsNiceGift@CTCWife@@QAE_NXZ
+  00985f40 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeClothingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z

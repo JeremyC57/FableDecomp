@@ -1,0 +1,3 @@
+post: 006ceef0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCHeroMarriageDef@@@@QBEPBVCHeroMarriageDef@@XZ
+post: 006ced50: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCHeroMarriageDef@@@@QBEPBVCHeroMarriageDef@@XZ
+post: 006ced50: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCHeroMarriageDef@@@@QBEPBVCHeroMarriageDef@@XZ

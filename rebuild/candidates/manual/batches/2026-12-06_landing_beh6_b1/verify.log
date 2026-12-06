@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00986140   RELOCATION_MATCH PASS   WifeGiftWantedIsRunnable
+00985e90   RELOCATION_MATCH PASS   WifeClothingIsRunnable
+
+WINS: 2
+  00986140 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeGiftWantedIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00985e90 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeClothingIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+
+LANDED 2 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupOpinionReactionRoot_WifeGiftWantedIsRunnable_00986140
+  CAIStateGroupOpinionReactionRoot_WifeClothingIsRunnable_00985e90

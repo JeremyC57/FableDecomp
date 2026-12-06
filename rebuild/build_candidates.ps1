@@ -409857,6 +409857,20 @@ $catalog = @(
         TestSource = '00/62/CWorld_EAControlledCreatureTalk_0062a920_test.cpp'
         PassPattern = '0062a920_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00986140'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_WifeGiftWantedIsRunnable_00986140.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_WifeGiftWantedIsRunnable_00986140_test.cpp'
+        PassPattern = '00986140_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00985e90'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_WifeClothingIsRunnable_00985e90.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_WifeClothingIsRunnable_00985e90_test.cpp'
+        PassPattern = '00985e90_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

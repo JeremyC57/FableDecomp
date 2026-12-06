@@ -1,0 +1,5 @@
+address	unit	kind	note
+006ceef0	006ceef0	-	owner respell + port onto engine/CTCWife.h (NOTICEQUERIES); no landed binder (its one retail caller 0x00986140 is unlanded: batches/b1, BEST AFTER this run)
+006ced50	006ced50	-	owner respell + port; binder 0x00985F40 moves with it
+006cecd0	006ced50	-	owner respell + port (unqueued); shares the unit because its one retail caller, binder 0x00985F40, needs both new spellings
+00985f40	006ced50	-	binder of 0x006CED50 and 0x006CECD0 (self unchanged)

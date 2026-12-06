@@ -1,56 +1,45 @@
-// CTCWife::GetAppearanceChangedNoticed(EWifeAppearanceCategories* category) -- among the appearance categories whose change the wife noticed within the def's notice window, report the one with the highest priority; true if any
+// CTCWife::GetAppearanceChangedNoticed(EWifeAppearanceCategories& category) -- among the appearance categories whose change the wife noticed within
+//   the def's notice window, report the one with the highest priority; true if any
+// Leaf: ?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z
+// Agent BEH6 (2026-12-06, run wife; NAME_FIXES_QUEUE PRIORITY beh5): ported onto engine/CTCWife.h (FABLE_RETAIL_CTCWIFE + the add-only
+//   FABLE_RETAIL_CTCWIFE_NOTICEQUERIES opt-in); the self is the Ego_r.pdb (0x00703C20) + FableWin.pdb (0x02489F60) spelling
+//   ?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z (was the row-local model's ...@@QAE_NPAJ@Z, a long*).
+//   The priority table 0x0125ED00 is the private static CTCWife::AppearanceChangePriorities (?AppearanceChangePriorities@CTCWife@@0QBJB:
+//   FableWin.pdb S_PUB32 + S_LDATA32 at 0003:0x20B8D8, the 16 longs FableWin's own GetAppearanceChangedNoticed reads, equal to retail's;
+//   Ego_d carved names agree); was the descriptive global g_AppearanceCategoryPriority. The notice window is CHeroMarriageDef +0x40
+//   SecondsMaxTimeWithinNoticingCanReact (engine/CHeroMarriageDef.h; was a row-local AppearanceChangeNoticeSeconds), the frame counter
+//   engine/CWorld.h. The binder 0x00985F40 moves with this row.
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006CED50, length 334 bytes (`ret 4`).
-// Callees: GFGetCurrentFrame @ 0x0049D870 (static; `this` happens to be in ecx). Globals: CMainGameComponent::GetConstantFPS() @ 0x01375550,
-//   the per-category priority table @ 0x0125ED00 (16 longs in .rdata; descriptive name).
-// Layout: engine/CTCWife.h carries the PDB offsets (FrameNoticedChangeInAppearance +0xAC); retail's GiftsReceived map and
-//   ThingsSeenThePlayerWear set are 12-byte STLport trees (PDB 16), so the array sits at +0xA4 in retail (the landed
-//   ClearAppearanceChangedNoticed 0x006CECD0 stores to +0xA4 + 4*category). PHeroMarriageDef +0x0C is unshifted; its
-//   +0x40 long is the notice window in seconds (descriptive name). Local model for that reason.
-// Shape: a 16-pass counted loop the RTM compiler unrolls by 4 (pointer walks over the array and the table, the counter
-//   kept 2 high); `best` in ecx, the bool in al, the window recomputed per pass; `best` is assigned before the
-//   out-parameter store (the other order swaps eax/ecx in the second unrolled pass).
-typedef long EWifeAppearanceCategories;
+// Layout: retail FrameNoticedChangeInAppearance sits at +0xA4 (Ego_r +0xAC: retail's STLport map / set are 12 bytes, the PDB's 16).
+// Shape: a 16-pass counted loop the RTM compiler unrolls by 4 (pointer walks over the array and the table, the counter kept 2 high);
+//   `best` in ecx, the bool in al, the window recomputed per pass; `best` is assigned before the out-parameter store (the other order
+//   swaps eax/ecx in the second unrolled pass).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCWIFE
+#define FABLE_RETAIL_CTCWIFE_MARRY
+#define FABLE_RETAIL_CTCWIFE_NOTICEQUERIES
+#define FABLE_RETAIL_CWORLD
+#include "engine/CTCWife.h"
+#include "engine/CHeroMarriageDef.h"
+#include "engine/CWorld.h"
+#include "engine/CMainGameComponent.h"
 
-class CWorld {
-public:
-    static long __fastcall GetFrame();   // 0x0049D870
-};                        // 0x0049D870
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
-extern const long g_AppearanceCategoryPriority[16];         // 0x0125ED00
-
-class CHeroMarriageDef { public:
-    unsigned char _pad00[0x40];
-    long AppearanceChangeNoticeSeconds;                     // +0x40
-};
-
-class CTCWife { public:
-    void*             __vftable;                            // +0x00
-    void*             ParentThing;                          // +0x04
-    unsigned char     _pad_0x08[0x4];
-    CHeroMarriageDef* PHeroMarriageDef;                     // +0x0c CDefPointer<const CHeroMarriageDef>::Object
-    unsigned char     _pad_0x10[0xa4 - 0x10];
-    long              FrameNoticedChangeInAppearance[16];   // +0xa4 (PDB +0xac)
-    bool GetAppearanceChangedNoticed(EWifeAppearanceCategories* category);
-};
-
-bool CTCWife::GetAppearanceChangedNoticed(EWifeAppearanceCategories* category)
+bool CTCWife::GetAppearanceChangedNoticed(EWifeAppearanceCategories& category)
 {
     long now = CWorld::GetFrame();
     long best = 0;
     bool found = false;
     for (long i = 0; i < 16; ++i) {
         long noticed = FrameNoticedChangeInAppearance[i];
-        if (noticed > 0 && now - noticed < PHeroMarriageDef->AppearanceChangeNoticeSeconds * CMainGameComponent::GetConstantFPS()
-            && g_AppearanceCategoryPriority[i] > best) {
-            best = g_AppearanceCategoryPriority[i];
-            *category = i;
+        if (noticed > 0 && now - noticed < PHeroMarriageDef->SecondsMaxTimeWithinNoticingCanReact * CMainGameComponent::GetConstantFPS()
+            && AppearanceChangePriorities[i] > best) {
+            best = AppearanceChangePriorities[i];
+            category = (EWifeAppearanceCategories)i;
             found = true;
         }
     }

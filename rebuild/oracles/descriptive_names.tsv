@@ -1017,7 +1017,6 @@ address	symbol	basis	note
 0125a4dc	_kOctaveScale	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from libpk code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 0125c674	?g_RotateAroundVTable@NCameraModes@@3PAPAXA	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 0125d108	?G_DoorPlayerRadiusSq@@3MB	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
-0125ed00	?g_AppearanceCategoryPriority@@3QBJB	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 01261d68	_MOVE_TO_PRONG_NAV_PROXIMITY	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 01264b00	?g_OpinionAttitudeGraph@@3PAHA	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings
 012654e8	?CameraSetupVerticalTolerance@@3MB	style	descriptive data name in Lionhead style (g_/s_/k prefixes, Hungarian); referenced from game code; absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings

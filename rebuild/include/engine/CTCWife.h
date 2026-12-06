@@ -44,6 +44,9 @@ enum EOpinionAttitudeType;                                   // MS forward enum 
 #ifdef FABLE_RETAIL_CTCWIFE_APPEARANCEBOOL
 enum EWifeAppearanceCategories;                              // MS forward enum (Ego_r.pdb; enumerator names not in the name sets)
 #endif
+#if defined(FABLE_RETAIL_CTCWIFE_NOTICEQUERIES) && !defined(FABLE_RETAIL_CTCWIFE_APPEARANCEBOOL)
+enum EWifeAppearanceCategories;                              // MS forward enum (as under _APPEARANCEBOOL; agent BEH6 opt-in below)
+#endif
 
 class CTCWife : public CTCBase {
 #ifdef FABLE_RETAIL_MINION_CONFIRMATION_PASS29
@@ -114,6 +117,16 @@ public:
     // (Ego_r 0x00704610). Declaration only: no layout or vtable change.
     bool ReceivedNiceGiftIsOpinionReactionHappening(long object_def_index);   // 0x006D0630
 #endif
+#ifdef FABLE_RETAIL_CTCWIFE_NOTICEQUERIES
+    // Opt-in (agent BEH6, 2026-12-06, run wife: rows 0x006CEEF0 / 0x006CECD0 / 0x006CED50 and binder 0x00985F40): the public queries
+    // Ego_r.pdb (0x00703DB0 / 0x00703B70 / 0x00703C20) and FableWin.pdb (0x0248D840 / 0x0248A040 / 0x02489F60) spell
+    // ?WantsNiceGift@CTCWife@@QAE_NXZ, ?ClearAppearanceChangedNoticed@CTCWife@@QAEXAAW4EWifeAppearanceCategories@@@Z and
+    // ?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z, out of line in retail. Declarations only:
+    // no layout or vtable change (the private static table is declared in the private section below).
+    bool WantsNiceGift();                                                // 0x006CEEF0
+    void ClearAppearanceChangedNoticed(EWifeAppearanceCategories& category);   // 0x006CECD0
+    bool GetAppearanceChangedNoticed(EWifeAppearanceCategories& category);     // 0x006CED50
+#endif
     CDefPointer<const CHeroMarriageDef> PHeroMarriageDef;    // +0x0c
     EOpinionAttitudeType OpinionAttitude;                    // +0x10
     unsigned char    AttitudeUpdateCounter;                  // +0x14
@@ -181,6 +194,12 @@ private:
 #endif
     void CheckAppearanceChanges(CThingPlayerCreature& hero); // 0x006D1250 ?CheckAppearanceChanges@CTCWife@@AAEXAAVCThingPlayerCreature@@@Z
     static const CCharString CourtingAdviceGroupNames[4];
+#ifdef FABLE_RETAIL_CTCWIFE_NOTICEQUERIES
+    // Opt-in (agent BEH6, run wife): FableWin.pdb S_PUB32 ?AppearanceChangePriorities@CTCWife@@0QBJB / S_LDATA32
+    // CTCWife::AppearanceChangePriorities at 0003:0x20B8D8 (VA 0x042208D8, read by FableWin's GetAppearanceChangedNoticed 0x02489F60),
+    // the same 16 longs retail holds at 0x0125ED00; Ego_d carved names agree. Private static const: no layout change.
+    static const long AppearanceChangePriorities[16];                    // 0x0125ED00
+#endif
 #ifdef FABLE_RETAIL_CTCWIFE_MALEVOICE
     // agentFAM09 opt-in (row 0x0121E1F0, its dynamic initializer): Ego_r.pdb / FableWin.pdb `dynamic initializer for
     // 'CTCWife::MarriageEnabledMaleVoice'' ("AM3" at 0x013BAB2C), public static const per Anniv360 Test PDB (third source)

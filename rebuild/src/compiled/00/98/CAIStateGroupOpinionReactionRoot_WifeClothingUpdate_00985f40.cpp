@@ -20,6 +20,12 @@
 //   ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ through engine/CAIStateGroupBase.h (PBrain +0x04 from the same header). Were local
 //   CAIStateGroupBase / CAIStateGroup_OpinionReactionRoot models (public members, a long-returning SayToThingReactingTo). The local
 //   CAIBrain / intelligent-pointer / CTCWife models are pre-existing.
+// Agent BEH6 (2026-12-06, run wife): the local CTCWife model (GetAppearanceChangedNoticed(long*), ClearAppearanceChangedNoticed(const long*))
+//   replaced by the retail branch of engine/CTCWife.h (FABLE_RETAIL_CTCWIFE + the add-only FABLE_RETAIL_CTCWIFE_NOTICEQUERIES opt-in), so the
+//   row calls the Ego_r.pdb + FableWin.pdb spellings ?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z and
+//   ?ClearAppearanceChangedNoticed@CTCWife@@QAEXAAW4EWifeAppearanceCategories@@@Z (the category out value is an
+//   EWifeAppearanceCategories passed by reference; the bytes are unchanged). The two macros are defined where the local model stood, so
+//   the CThing / CVectorMap / CWorld branches above are as at HEAD (engine/CTCBase.h is first included by engine/CTCWife.h).
 #include "fable_compiler.h"
 class CTCBase;
 class CThing;
@@ -75,10 +81,9 @@ struct CIntelligentPointerThing : CBaseIntelligentPointerCtor {
 
 extern CCharString g_WifeAppearanceLinePrefix[];    // 0x013BAB40 (indexed by EWifeAppearanceCategories)
 
-class CTCWife { public:
-    bool GetAppearanceChangedNoticed(long* category);   // 0x006CED50
-    void ClearAppearanceChangedNoticed(const long* category);   // 0x006CECD0
-};
+#define FABLE_RETAIL_CTCWIFE
+#define FABLE_RETAIL_CTCWIFE_NOTICEQUERIES
+#include "engine/CTCWife.h"
 
 
 #include "engine/CAIStateGroup_OpinionReactionRoot.h"
@@ -87,12 +92,12 @@ bool CAIStateGroup_OpinionReactionRoot::WifeClothingUpdate(EOpinionAttitudeType 
 {
     CTCWife* wife;
     if (PBrain->PCreature->GetTC(TCI_WIFE, &wife)) {
-        long category;
-        if (wife->GetAppearanceChangedNoticed(&category)) {
+        EWifeAppearanceCategories category;
+        if (wife->GetAppearanceChangedNoticed(category)) {
             CCharString line(g_WifeAppearanceLinePrefix[category]);
             line += GetWorld().GetOpinionReactionManager().GetAttitudeString(attitude);
             if (SayToThingReactingTo(line) == AI_ACTION_FINISHED) {
-                wife->ClearAppearanceChangedNoticed(&category);
+                wife->ClearAppearanceChangedNoticed(category);
                 return true;
             }
             return false;

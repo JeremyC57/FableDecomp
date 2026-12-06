@@ -31,3 +31,12 @@ declarations). Lessons:
 - Rows with no manifest row grade OUTSIDE_MANIFEST. Each agent grades in a private worktree (`$S/w23/wt_<AGENT>`) whose
   `rebuild/manifest/functions.tsv` carries `_partition_ref` rows for its pool; `FABLE_ROOT` points there. The coordinator adds the
   manifest rows of landed rows only, at landing (this grows the known-function total by the rows landed).
+
+## R1 ruled (owner, 2026-12-06): "For the constructors you asked about, do them the way retail does if possible"
+Default constructors follow retail's PDBs. Where Ego_r and FableWin both mark a class's default ctor compiler-generated (R1_CTOR_FLAGS.tsv,
+`batches/2026-12-06_landing_beh2/`; DEF's R1_OPTIN_LIST.tsv), the class declares no ctor: the row relies on the implicit one (an `inline` row
+models the inlined body through the shared header's members; a `tailjmp` row's out-of-line ctor row is the implicit ctor's COMDAT). Where retail
+declares the ctor (user-declared in the type records), it is declared, with the PDB access. This releases the R1 holds (inline-ctor Allocs, R3's 11
+classes, R5 CThingNoiseDef, the 7 CThing Allocs). Follow-up: the landed opt-ins marked `// R1: compiler-generated in Ego_r + FableWin` (and round
+one's unmarked ones in R1_OPTIN_LIST.tsv) move to the implicit form where the bytes still match; a row whose bytes need the declaration keeps it
+and says why ("if possible").

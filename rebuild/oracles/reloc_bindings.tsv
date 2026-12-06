@@ -7104,7 +7104,7 @@ _wcsncmp	00bfeb0a	004071c0
 ?SetAsDrawable@CTCEmoteIcon@@QAEX_N@Z	0071ac20	004c8e50
 ?SetAsDrawable@CTCParticleAttachmentTracker@@QAEX_N@Z	0071a8a0	004c8e50
 ?SetAsDrawable@CTCThingOwner@@QAEX_N@Z	0071b2d0	004c8e50
-?g_AppearanceCategoryPriority@@3QBJB	0125ed00	006ced50
+?AppearanceChangePriorities@CTCWife@@0QBJB	0125ed00	006ced50
 ?Activate@CLightningBeam@@QAEXXZ	007a1380	007a16f0
 ?SetAsPickUpNewLockTarget@CTCTargetingPlayer@@QAEXXZ	008023a0	007a16f0
 ?RemoveDeedStillSearchingForWitnesses@CTCHeroOpinionDeedLog@@QAEXJ@Z	006c5920	007baf00
@@ -31291,8 +31291,8 @@ __imp__recvfrom@24	01440518	008f9320
 ??_7CAIFilter_NoOtherYellForHelp@@6B@	01299350	009810b0
 ?AIAction_FleeToThingProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@MABVCCreatureActionBase@@ABVCAIFilterBase@1@@Z	009804a0	009810b0
 ?SayToThingReactingTo@CAIStateGroup_OpinionReactionRoot@@AAE?AW4EAIActionReturn@@ABVCCharString@@@Z	0095ee70	00982eb0
-?ClearAppearanceChangedNoticed@CTCWife@@QAEXPBJ@Z	006cecd0	00985f40
-?GetAppearanceChangedNoticed@CTCWife@@QAE_NPAJ@Z	006ced50	00985f40
+?ClearAppearanceChangedNoticed@CTCWife@@QAEXAAW4EWifeAppearanceCategories@@@Z	006cecd0	00985f40
+?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z	006ced50	00985f40
 ?g_WifeAppearanceLinePrefix@@3PAVCCharString@@A	013bab40	00985f40
 ?SetViewport@CDisplayManager@@QAEXABVC2DBoxF@@@Z	009bf490	00a0aa80
 ?FrameEnd@CMeshDataBank@@QAEXXZ	00a23ad0	00b3b870
@@ -41106,3 +41106,4 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ??0CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00dc3df0	00dc3d70
 ??4CCategory@NInventory@@QAEAAV01@ABV01@@Z	006255b0	00621c80
 ??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z	00843470	0062a9c0
+?WantsNiceGift@CTCWife@@QAE_NXZ	006ceef0	00986140

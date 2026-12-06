@@ -6590,7 +6590,7 @@ address	symbol	status	leaf_given
 0062d7d0	??_GCCreatureAction_StartSneaking@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0062d860	?IsPreventingNormalMovement@CCreatureAction_StopSneaking@@UBE_NXZ	MATCH	?IsPreventingNormalMovement@CCreatureAction_StopSneaking@@UBE_NXZ
 0062d870	??_GCCreatureAction_StopSneaking@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0062d920	?ScalarDeletingDestructor@CCreatureAction_ThrowGameObject@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0062d920	??_GCCreatureAction_ThrowGameObject@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_ThrowGameObject@@UAEPAXI@Z
 0062da90	??_GCCreatureAction_GiveItemToThing@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_GiveItemToThing@@UAEPAXI@Z
 0062db60	?IsPreventingLookTurning@CCreatureAction_PlayerInteractionGreet@@UBE_NXZ	MATCH	?IsPreventingLookTurning@CCreatureAction_PlayerInteractionGreet@@UBE_NXZ
 0062db70	?IsToHaveEmptyHands@CCreatureAction_PlayerInteractionGreet@@UBE_NXZ	MATCH	?IsToHaveEmptyHands@CCreatureAction_PlayerInteractionGreet@@UBE_NXZ
@@ -6611,7 +6611,7 @@ address	symbol	status	leaf_given
 0062dfd0	?PerformAction@CCreatureAction_TavernGameMasterInteraction@@UAEXXZ	MATCH	?PerformAction@CCreatureAction_TavernGameMasterInteraction@@UAEXXZ
 0062dfe0	?IsToHaveEmptyHands@CCreatureAction_TavernGameMasterInteraction@@UBE_NXZ	MATCH	?IsToHaveEmptyHands@CCreatureAction_TavernGameMasterInteraction@@UBE_NXZ
 0062dff0	?CCreatureAction_TavernGameMasterInteraction_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0062e0b0	?CCreatureAction_Talk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0062e0b0	??_GCCreatureAction_Talk@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_Talk@@UAEPAXI@Z
 0062e2b0	?clear@CRetailList_CountedPointer@@QAEXXZ	RELOCATION_MATCH	clear
 0062e7e0	?PushBack_dword_0062e7e0@CRetailVector_dword@@QAEXABJ@Z	RELOCATION_MATCH	PushBack_dword_0062e7e0
 0062e820	?OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
@@ -8557,11 +8557,11 @@ address	symbol	status	leaf_given
 006ce800	??$ForEachInRoughArea@VCThing@@VCThingFilter_IsNot@@UFrameUpdateThing@?A0x33c0f622@@@CThingSearchTools@@QBE_NABVC2DBoxI@@ABVCThingFilter_IsNot@@ABUFrameUpdateThing@?A0x33c0f622@@@Z	RELOCATION_MATCH	??$ForEachInRoughArea@
 006cebf0	?SendPauseEvent@CTCWife@@QAEX_N@Z	RELOCATION_MATCH	SendPauseEvent
 006cec90	?GetNumHoursMarriedFor@CTCWife@@ABEMXZ	RELOCATION_MATCH	?GetNumHoursMarriedFor@CTCWife@@ABEMXZ
-006cecd0	?ClearAppearanceChangedNoticed@CTCWife_Methods@@QAEXPAJ@Z	MATCH	ClearAppearanceChangedNoticed
+006cecd0	?ClearAppearanceChangedNoticed@CTCWife@@QAEXAAW4EWifeAppearanceCategories@@@Z	MATCH	?ClearAppearanceChangedNoticed@CTCWife@@QAEXAAW4EWifeAppearanceCategories@@@Z
 006ced30	?OnHeroReturnToRegion@CTCWife@@QAEXXZ	MATCH	?OnHeroReturnToRegion@CTCWife@@QAEXXZ
-006ced50	?GetAppearanceChangedNoticed@CTCWife@@QAE_NPAJ@Z	RELOCATION_MATCH	GetAppearanceChangedNoticed
+006ced50	?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z	RELOCATION_MATCH	?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z
 006ceea0	?IsOfferingSex@CTCWife@@QBE_NXZ	RELOCATION_MATCH	?IsOfferingSex@CTCWife@@QBE_NXZ
-006ceef0	?WantsNiceGift@CTCWife_Retail@@QAE_NXZ	RELOCATION_MATCH	WantsNiceGift
+006ceef0	?WantsNiceGift@CTCWife@@QAE_NXZ	RELOCATION_MATCH	?WantsNiceGift@CTCWife@@QAE_NXZ
 006cef20	?InitiateDivorce@CTCWife@@QAEXXZ	RELOCATION_MATCH	InitiateDivorce
 006cefe0	?OnCreate@CTCWife@@QAEXXZ	RELOCATION_MATCH	?OnCreate@CTCWife@@QAEXXZ
 006cf1d0	??1CTCWife@@UAE@XZ	RELOCATION_MATCH	??1CTCWife
@@ -29209,3 +29209,4 @@ address	symbol	status	leaf_given
 005fce60	?CloseInventory@CTCInventoryMap@@UAEXXZ	RELOCATION_MATCH	?CloseInventory@CTCInventoryMap@@UAEXXZ
 0121a6ac	_$E1	RELOCATION_MATCH	_$E1
 01228e44	_$E2	RELOCATION_MATCH	_$E2
+00985f40	?WifeClothingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z	RELOCATION_MATCH	?WifeClothingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z
