@@ -1,0 +1,10 @@
+post: 007412b0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	35	-	n	n	?EmitCModeScreamerAggressiveConstructor@?A0x3e4da236@@YAXPAXAAVCThing@@@Z
+post: 008d8120: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	35	-	n	n	?EmitCModeScorpionKingVulnerableConstructor@?A0xefa14e2e@@YAXPAXAAVCThing@@@Z
+post: 00741ee0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004d6915	bf	pickany	30	28	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+post: 0096dd10: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0073e8f0	b,c	pickany	51	80	n	n	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+post: rename-only: 1 row(s) change their own self (full gates, not rename-only): 00861e00
+post: rename-only: 2 finding(s)
+  007412b0: symbol names differ under the map
+  008d8120: symbol names differ under the map
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 22} misses 0
+multi-target before 22 after 22 new []

@@ -1,5 +1,6 @@
 // NCreatureMode::CModeScreamerAggressive::CModeScreamerAggressive(CThing* thing, CThing* target) -- CModeStandBase(thing), own vtable, the "SCREAMER_AGGRESSIVE" filter (CRC through the out-of-line 0x00404310), null effect, PTarget = target
 // Leaf: ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // NF539 (2026-11-30; item 4, NF533-1 screen): the self ??0CModeScreamerAggressive@NCreatureMode@@QAE@PAVCThing@@0@Z respelled to the PDB spelling ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z (the one the
 //   table binds here; no engine header declares the two-argument ctor). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0096DD10 (`ret 8`). Vtable 0x012681EC = NCreatureMode::CModeScreamerAggressive (rtti-vtables.tsv).
@@ -57,7 +58,7 @@ struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<
 struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
     virtual void v00();
     unsigned char _body[0x64];
-    CModeStandBase(CThing* thing);         // 0x00861E00
+    CModeStandBase(CThing& thing);         // 0x00861E00
 };
 
 namespace NCreatureMode {
@@ -71,7 +72,7 @@ struct CModeScreamerAggressive : CModeStandBase {   // vtable 0x012681EC
 };
 
 CModeScreamerAggressive::CModeScreamerAggressive(CThing& thing, CThing& target)
-    : CModeStandBase(&thing)
+    : CModeStandBase(thing)
     , Filter("SCREAMER_AGGRESSIVE")
     , PTarget(&target)
 {

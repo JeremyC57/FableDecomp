@@ -1,5 +1,6 @@
 // NCreatureMode::CModeScorpionKingTailPlunge::CModeScorpionKingTailPlunge(CThing*) -- CModeStandBase(thing), the "TAIL_PLUNGE" group filter, empty target / tail / dust-trail pointers, PCreature = the owner
 // Leaf: ??0CModeScorpionKingTailPlunge
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D81F0, 180 bytes (`ret 4`). Vtable 0x01285860 = NCreatureMode::CModeScorpionKingTailPlunge
 // (rtti-vtables.tsv; the manifest's "CModeJackOfBladesFlash" label is propagated from the 0x8D7E60 twin).
@@ -87,7 +88,7 @@ template <class T> struct CVector : CVectorBase<T> {   // STLport vector<T> (12 
 struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
     virtual void v00();
     unsigned char _body[0x64];
-    CModeStandBase(CThing* thing);         // 0x00861E00
+    CModeStandBase(CThing& thing);         // 0x00861E00
 };
 
 template <class T> class CDefPointer { public:    // 4 bytes: the def object (add-ref'd by its owner)
@@ -117,7 +118,7 @@ class CModeScorpionKingTailPlunge : public CModeStandBase { public:   // vtable 
 #pragma pack(pop)
 
 CModeScorpionKingTailPlunge::CModeScorpionKingTailPlunge(CThing* thing)
-    : CModeStandBase(thing)
+    : CModeStandBase(*thing)
     , Filter("TAIL_PLUNGE")
 {
     PCreature = (CThingCreatureBase*)thing;

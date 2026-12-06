@@ -1,5 +1,6 @@
 // NCreatureMode::CModeDrained::CModeDrained(CThing&, CThing&) -- CModeStandBase(thing), the "DRAINED" group filter, PDrainer = drainer, DrainerMode = the type of the drainer's current creature mode
 // Leaf: ??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Naming (NF147, 2026-11-20; q6408 follow-up): own parameters respelled from the stand-in (CThing*, CThing*) to the PDB (CThing&, CThing&)
 //   (Ego_r.pdb 0x0083E1B0 / FableWin.pdb 0x0281FB70 ??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z; the body, the same code: both arrive
 //   as pointers); its one landed caller 0x008676A0 binds the PDB spelling in the same hand-back.
@@ -87,7 +88,7 @@ template <class T> struct CVector : CVectorBase<T> {   // STLport vector<T> (12 
 struct CModeStandBase {                    // retail sizeof 0x68 (CTCCreatureModeManager::CModeBase 0x1c + the stand-mode members)
     virtual void v00();
     unsigned char _body[0x64];
-    CModeStandBase(CThing* thing);         // 0x00861E00
+    CModeStandBase(CThing& thing);         // 0x00861E00
 };
 
 template <class T> class CDefPointer { public:    // 4 bytes: the def object (add-ref'd by its owner)
@@ -141,7 +142,7 @@ struct CModeDrained : CModeStandBase {     // vtable 0x01268234
 };
 
 CModeDrained::CModeDrained(CThing& thing, CThing& drainer)
-    : CModeStandBase(&thing)
+    : CModeStandBase(thing)
     , Filter("DRAINED")
     , PDrainer(&drainer)
 {

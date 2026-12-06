@@ -1,5 +1,6 @@
 // NCreatureMode::CModeScorpionKingVulnerable::CModeScorpionKingVulnerable(CThing*) -- CModeStandBase(thing), the "VULNERABLE" group filter, empty target, obstruction list and eye / sting emitters, PCreature = the owner
 // Leaf: ??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // NF539 (2026-11-30; item 4, NF533-1 screen): the self ??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@PAVCThing@@@Z respelled to the PDB spelling ??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z (the one the
 //   table binds here; engine/NCreatureMode_CModeScorpionKingVulnerable.h declares it so). R489-3: the parameter is never null-tested, reassigned or indexed; the same pushed address.
 // NF542 (2026-11-30; item 1, F539-7, unit 008d8120): the landed 0x008E3A20 (the implicit destructor row) also defines this self (retail's own body, EQ) for its vtable; both
@@ -97,7 +98,7 @@ template <class T> struct CVector : CVectorBase<T> {   // STLport vector<T> (12 
 struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
     virtual void v00();
     unsigned char _body[0x64];
-    CModeStandBase(CThing* thing);         // 0x00861E00
+    CModeStandBase(CThing& thing);         // 0x00861E00
 };
 
 template <class T> class CDefPointer { public:    // 4 bytes: the def object (add-ref'd by its owner)
@@ -126,7 +127,7 @@ class CModeScorpionKingVulnerable : public CModeStandBase { public:   // vtable 
 };
 
 inline CModeScorpionKingVulnerable::CModeScorpionKingVulnerable(CThing& thing)
-    : CModeStandBase(&thing)
+    : CModeStandBase(thing)
     , Filter("VULNERABLE")
 {
     PCreature = (CThingCreatureBase*)&thing;

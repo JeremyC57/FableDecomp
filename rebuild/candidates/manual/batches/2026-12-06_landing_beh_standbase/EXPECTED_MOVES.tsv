@@ -1,0 +1,3 @@
+# written 2026-12-06 by agent BEH before the tracker dry run; base = HEAD tables
+address	from	to	why
+00861e00	split (self PAV; table PAV + PDB AAV + stand-ins CBase_00861e00 / CModeBase_00861e00)	split, narrower (self = PDB AAV; PAV still witnessed by 0x00740340 until runs/modeunits; stand-ins remain)	self respelled; 22 binders move to the PDB spelling

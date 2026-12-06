@@ -1,5 +1,6 @@
-// CModeStandBase::CModeStandBase(CThing* parent) -- creature stand/locomotion mode: base mode, zeroed counters and speeds, empty anims
-// Leaf: CModeStandBase
+// CModeStandBase::CModeStandBase(CThing& parent) -- creature stand/locomotion mode: base mode, zeroed counters and speeds, empty anims
+// Leaf: ??0CModeStandBase@@QAE@AAVCThing@@@Z
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the self is the PDB ??0CModeStandBase@@QAE@AAVCThing@@@Z (Ego_r.pdb + FableWin.pdb; was the `CThing*` spelling); its base call to 0x0073EAC0 passes `&parent` to the unchanged row-local CModeBase(CThing*) (that half waits: runs/standbase README). Rename only: the object equals HEAD's under that map.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00861E00, length 91 bytes (+5 int3). Vtable 0x01276D8C (RTTI CModeStandBase);
 // the manifest label "CTCCreatureNavigation::CTCCreatureNavigation" is propagated.
 // Callees: CTCCreatureModeManager::CModeBase::CModeBase(CThing*) @ 0x0073EAC0, CCharString::CCharString() @ 0x0099E4B0.
@@ -44,12 +45,12 @@ struct CModeStandBase : CModeBase {
     CAnimEntryPointer PJogAnimation;        // +0x50
     CAnimEntryPointer PRunAnimation;        // +0x58
     CAnimEntryPointer PSprintAnimation;     // +0x60
-    CModeStandBase(CThing* parent);
+    CModeStandBase(CThing& parent);
     virtual void v00();
 };
 
-CModeStandBase::CModeStandBase(CThing* parent)
-    : CModeBase(parent), IdleCounter(0), FramesToKeepUpdatingMovement(0), ForceAddNewAnims(false),
+CModeStandBase::CModeStandBase(CThing& parent)
+    : CModeBase(&parent), IdleCounter(0), FramesToKeepUpdatingMovement(0), ForceAddNewAnims(false),
       MaxRunSpeed(0.0f), MaxJogSpeed(0.0f), MaxWalkSpeed(0.0f)
 {
 }

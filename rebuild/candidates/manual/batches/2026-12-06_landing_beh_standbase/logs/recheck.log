@@ -1,0 +1,134 @@
+addr       parity           behav  name
+00740450   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00740450   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00740450   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+00740450   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00740450   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00740450   RELOCATION_MATCH PASS   CModeJackOfBladesScream
+00740640   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00740640   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00740640   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+00740640   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00740640   RELOCATION_MATCH PASS   CModeThunderLightningStorm
+007412b0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+007412b0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+007412b0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+007412b0   RELOCATION_MATCH PASS   CModeScreamerAggressive
+007413c0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+007413c0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+007413c0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+007413c0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+007413c0   RELOCATION_MATCH PASS   CModeDrained
+007418d0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+007418d0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+007418d0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+007418d0   RELOCATION_MATCH PASS   CModeDragonLanded
+007419b0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+007419b0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+007419b0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+007419b0   RELOCATION_MATCH PASS   CModeDragonGetHit
+00741a90   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00741a90   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00741a90   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+00741a90   RELOCATION_MATCH PASS   CModeDragonRearUp
+00741b60   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00741b60   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00741b60   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+00741b60   RELOCATION_MATCH PASS   CModeDragonHover
+00741ee0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00741ee0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00741ee0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00741ee0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+00741ee0   RELOCATION_MATCH PASS   CModeBriarRoseConcentrate
+00743be0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00743be0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00743be0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00743be0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+00743be0   RELOCATION_MATCH PASS   CModeIceTrollGroundSmashIcicleAssault
+00861e00   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+00861e00   RELOCATION_MATCH PASS   CModeStandBase
+00868220   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00868220   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00868220   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+00868220   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00868220   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00868220   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+00868220   RELOCATION_MATCH PASS   CModeDrained
+008c35d0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008c35d0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008c35d0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008c35d0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008c35d0   RELOCATION_MATCH PASS   CModeBriarRoseTeleportInvulnerable
+008c7c00   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008c7c00   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008c7c00   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008c7c00   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008c7c00   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008c7c00   RELOCATION_MATCH PASS   CModeIceTrollGroundSmashIcicleAssault
+008cc0b0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008cc0b0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008cc0b0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008cc0b0   RELOCATION_MATCH PASS   CModeSummonerSummon
+008cc180   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008cc180   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008cc180   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008cc180   RELOCATION_MATCH PASS   CModeSummonerLightningOrb
+008d7e60   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008d7e60   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d7e60   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008d7e60   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008d7e60   RELOCATION_MATCH PASS   CModeJackOfBladesFlash
+008d8120   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008d8120   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d8120   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008d8120   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008d8120   RELOCATION_MATCH PASS   CModeScorpionKingVulnerable
+008d81f0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008d81f0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d81f0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008d81f0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008d81f0   RELOCATION_MATCH PASS   CModeScorpionKingTailPlunge
+008d84f0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008d84f0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d84f0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008d84f0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+008d84f0   RELOCATION_MATCH PASS   CModeDragonRearUp
+008d8580   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008d8580   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d8580   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008d8580   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008d8580   RELOCATION_MATCH PASS   CModeDragonHover
+008e78c0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008e78c0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008e78c0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008e78c0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008e78c0   RELOCATION_MATCH PASS   CModeBriarRoseConcentrate
+0096dd10   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+0096dd10   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0096dd10   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+0096dd10   RELOCATION_MATCH PASS   CModeScreamerAggressive
+
+WINS: 23
+  00740450 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesScream::??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z
+  00740640 RELOCATION_MATCH NCreatureMode::CModeThunderLightningStorm::??0CModeThunderLightningStorm
+  007412b0 RELOCATION_MATCH NCreatureMode::CModeScreamerAggressive::??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z
+  007413c0 RELOCATION_MATCH NCreatureMode::CModeDrained::??0CModeDrained
+  007418d0 RELOCATION_MATCH NCreatureMode::CModeDragonLanded::??0CModeDragonLanded
+  007419b0 RELOCATION_MATCH NCreatureMode::CModeDragonGetHit::??0CModeDragonGetHit
+  00741a90 RELOCATION_MATCH NCreatureMode::CModeDragonRearUp::??0CModeDragonRearUp
+  00741b60 RELOCATION_MATCH NCreatureMode::CModeDragonHover::??0CModeDragonHover
+  00741ee0 RELOCATION_MATCH NCreatureMode::CModeBriarRoseConcentrate::??0CModeBriarRoseConcentrate
+  00743be0 RELOCATION_MATCH NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::??0CModeIceTrollGroundSmashIcicleAssault
+  00861e00 RELOCATION_MATCH CModeStandBase::??0CModeStandBase@@QAE@AAVCThing@@@Z
+  00868220 RELOCATION_MATCH NCreatureMode::CModeDrained::??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z
+  008c35d0 RELOCATION_MATCH NCreatureMode::CModeBriarRoseTeleportInvulnerable::??0CModeBriarRoseTeleportInvulnerable
+  008c7c00 RELOCATION_MATCH NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::??0CModeIceTrollGroundSmashIcicleAssault
+  008cc0b0 RELOCATION_MATCH NCreatureMode::CModeSummonerSummon::??0CModeSummonerSummon
+  008cc180 RELOCATION_MATCH NCreatureMode::CModeSummonerLightningOrb::??0CModeSummonerLightningOrb
+  008d7e60 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesFlash::??0CModeJackOfBladesFlash
+  008d8120 RELOCATION_MATCH NCreatureMode::CModeScorpionKingVulnerable::??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z
+  008d81f0 RELOCATION_MATCH NCreatureMode::CModeScorpionKingTailPlunge::??0CModeScorpionKingTailPlunge
+  008d84f0 RELOCATION_MATCH NCreatureMode::CModeDragonRearUp::??0CModeDragonRearUp
+  008d8580 RELOCATION_MATCH NCreatureMode::CModeDragonHover::??0CModeDragonHover
+  008e78c0 RELOCATION_MATCH NCreatureMode::CModeBriarRoseConcentrate::??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z
+  0096dd10 RELOCATION_MATCH NCreatureMode::CModeScreamerAggressive::??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z

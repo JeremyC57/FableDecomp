@@ -12920,7 +12920,7 @@ address	symbol	status	leaf_given
 00861670	?IsBetterThan@CVillageTaskCarryCrate@@QBE_NPBV1@ABVCThing@@@Z	RELOCATION_MATCH	IsBetterThan
 008619c0	?AddCombinationIdles@?A0x38b2fdb5@@YIXABVCThingCreatureBase@@AAVCAnimateThing@@@Z	RELOCATION_MATCH	?AddCombinationIdles@?A0x
 00861a80	?SetUpMovementAnim@CModeStandBase@@ABEXAAVCAnimateThing@@W4EExistingAnimStatus@1@MABVCMovementSetup@1@2@Z	RELOCATION_MATCH	?SetUpMovementAnim@CModeStandBase@@ABEXAAVCAnimateThing@@W4EExistingAnimStatus@1@MABVCMovementSetup@1@2@Z
-00861e00	??0CModeStandBase@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	CModeStandBase
+00861e00	??0CModeStandBase@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeStandBase@@QAE@AAVCThing@@@Z
 00863030	?UpperBound@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QBEPAU?$pair@KVCAnimationEntry@@@@ABK@Z	MATCH	UpperBound
 00863090	?Reset@CCountedPointer_0073cc90@@QAEXPAX@Z	RELOCATION_MATCH	Reset
 00863110	?CModeStandBase_scalar_deleting_destructor@@YIPAXPAUCModeStandBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -29189,3 +29189,6 @@ address	symbol	status	leaf_given
 00f3d200	?CheckForReshadedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@@Z	RELOCATION_MATCH	?CheckForReshadedVerts@CTriangleStripifier2@@AAEXAAV?$CArray@G@@@Z
 00c590e0	?GetFrame@CSalMixer@@UAEXPAFI@Z	MATCH	?GetFrame@CSalMixer@@UAEXPAFI@Z
 00f3d980	?BuildRings@CTriangleStripifier2@@AAEXJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@AAV2@3AAV4@@Z	RELOCATION_MATCH	?BuildRings@CTriangleStripifier2@@AAEXJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@AAV2@3AAV4@@Z
+00740450	??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z
+00868220	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z	RELOCATION_MATCH	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z
+008e78c0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z	RELOCATION_MATCH	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z

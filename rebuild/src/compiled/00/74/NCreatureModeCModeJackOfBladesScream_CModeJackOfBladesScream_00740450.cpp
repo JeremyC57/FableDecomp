@@ -1,5 +1,6 @@
 // NCreatureMode::CModeJackOfBladesScream::CModeJackOfBladesScream(CThing*) -- CModeStandBase(thing), the "JACK_OF_BLADES_SCREAM" group filter, empty sword / emitter pointers, sword not falling
 // Leaf: ??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Naming (NF157, 2026-11-20; PRIORITY q11883 / q11887): the thing parameter is a reference, as Ego_r.pdb 0x00754400 and FableWin.pdb 0x024BB0C0
 //   spell the constructor (??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z; was PAVCThing). The row's local CModeStandBase
 //   stand-in (0x00861E00, binding unchanged) still takes the pointer, so the body passes &thing (same bytes). Both landed callers, 0x00742880
@@ -89,7 +90,7 @@ template <class T> struct CVector : CVectorBase<T> {   // STLport vector<T> (12 
 struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
     virtual void v00();
     unsigned char _body[0x64];
-    CModeStandBase(CThing* thing);         // 0x00861E00
+    CModeStandBase(CThing& thing);         // 0x00861E00
 };
 
 template <class T> class CDefPointer { public:    // 4 bytes: the def object (add-ref'd by its owner)
@@ -118,7 +119,7 @@ class CModeJackOfBladesScream : public CModeStandBase { public:   // vtable 0x01
 };
 
 CModeJackOfBladesScream::CModeJackOfBladesScream(CThing& thing)
-    : CModeStandBase(&thing)
+    : CModeStandBase(thing)
     , Filter("JACK_OF_BLADES_SCREAM")
     , SwordFalling(false)
     , SwordFallTimer(0)

@@ -1,0 +1,24 @@
+address	unit	kind	note
+00740450	standbase	-	binder of 0x00861E00
+00740640	standbase	-	binder of 0x00861E00
+007412b0	standbase	-	binder of 0x00861E00
+007413c0	standbase	-	binder of 0x00861E00
+007418d0	standbase	-	binder of 0x00861E00
+007419b0	standbase	-	binder of 0x00861E00
+00741a90	standbase	-	binder of 0x00861E00
+00741b60	standbase	-	binder of 0x00861E00
+00741ee0	standbase	-	binder of 0x00861E00
+00743be0	standbase	-	binder of 0x00861E00
+00861e00	standbase	-	owner
+00868220	standbase	-	binder of 0x00861E00
+008c35d0	standbase	-	binder of 0x00861E00
+008c7c00	standbase	-	binder of 0x00861E00
+008cc0b0	standbase	-	binder of 0x00861E00
+008cc180	standbase	-	binder of 0x00861E00
+008d7e60	standbase	-	binder of 0x00861E00
+008d8120	standbase	-	binder of 0x00861E00
+008d81f0	standbase	-	binder of 0x00861E00
+008d84f0	standbase	-	binder of 0x00861E00
+008d8580	standbase	-	binder of 0x00861E00
+008e78c0	standbase	-	binder of 0x00861E00
+0096dd10	standbase	-	binder of 0x00861E00

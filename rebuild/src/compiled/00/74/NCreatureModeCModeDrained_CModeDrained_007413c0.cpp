@@ -1,5 +1,6 @@
 // NCreatureMode::CModeDrained::CModeDrained(CThing* thing) -- CModeStandBase(thing), own vtable, the "DRAINED" filter, PDrainer set to null, DrainerMode = 0
 // Leaf: ??0CModeDrained
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007413C0 (`ret 4`). Vtable 0x01268234 = NCreatureMode::CModeDrained (rtti-vtables.tsv).
 // Callees: CModeStandBase::CModeStandBase(CThing*) @ 0x00861E00 (manifest label "CTCCreatureNavigation" is propagated;
 // 0x008621A0 CModeStandBase::OnActivate sits beside it), CCharString @ 0x0099EBF0 / 0x0099E4B0 / operator= 0x0099EFB0 /
@@ -64,7 +65,7 @@ public:
 struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
     virtual void v00();
     unsigned char _body[0x64];
-    CModeStandBase(CThing* thing);         // 0x00861E00
+    CModeStandBase(CThing& thing);         // 0x00861E00
 };
 
 namespace NCreatureMode {
@@ -78,7 +79,7 @@ struct CModeDrained : CModeStandBase {   // vtable 0x01268234
 };
 
 CModeDrained::CModeDrained(CThing* thing)
-    : CModeStandBase(thing)
+    : CModeStandBase(*thing)
     , Filter("DRAINED")
     , PDrainer(0)
     , DrainerMode(0)

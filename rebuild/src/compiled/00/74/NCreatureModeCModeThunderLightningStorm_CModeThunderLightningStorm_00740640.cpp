@@ -1,5 +1,6 @@
 // NCreatureMode::CModeThunderLightningStorm::CModeThunderLightningStorm(CThing*) -- CModeStandBase(thing), the "LIGHTNING_STORM" group filter, two empty beam-emitter vectors, three empty effect pointers, null def, empty hit list
 // Leaf: ??0CModeThunderLightningStorm
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00740640, 224 bytes (`ret 4`). Vtable 0x01267DF4 (NCreatureMode::CModeThunderLightningStorm).
 // Callees: CModeStandBase::CModeStandBase(CThing*) 0x00861E00; CCharString(const char*, long) 0x0099EBF0,
@@ -87,7 +88,7 @@ template <class T> struct CVector : CVectorBase<T> {   // STLport vector<T> (12 
 struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
     virtual void v00();
     unsigned char _body[0x64];
-    CModeStandBase(CThing* thing);         // 0x00861E00
+    CModeStandBase(CThing& thing);         // 0x00861E00
 };
 
 template <class T> class CDefPointer { public:    // 4 bytes: the def object (add-ref'd by its owner)
@@ -118,7 +119,7 @@ struct CModeThunderLightningStorm : CModeStandBase {   // vtable 0x01267DF4
 };
 
 CModeThunderLightningStorm::CModeThunderLightningStorm(CThing* thing)
-    : CModeStandBase(thing)
+    : CModeStandBase(*thing)
     , Filter("LIGHTNING_STORM")
 {
 }

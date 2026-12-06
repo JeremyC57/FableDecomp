@@ -1,5 +1,6 @@
 // NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CModeIceTrollGroundSmashIcicleAssault(CThing* thing) -- mode ctor: null target, "ICICLE_ASSUALT" group filter, null def, two empty vectors
 // Leaf: ??0CModeIceTrollGroundSmashIcicleAssault
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00743BE0, 170 bytes (`ret 4`). Vtable 0x01268774 (NCreatureMode::CModeIceTrollGroundSmashIcicleAssault).
@@ -78,7 +79,7 @@ template <class T> class CDefPointer { public:    // 4 bytes: the def object
 struct CModeStandBase {                    // retail sizeof 0x68
     virtual void v00();
     unsigned char _body[0x64];
-    CModeStandBase(CThing* thing);         // 0x00861E00
+    CModeStandBase(CThing& thing);         // 0x00861E00
 };
 
 namespace NCreatureMode {
@@ -96,7 +97,7 @@ struct CModeIceTrollGroundSmashIcicleAssault : CModeStandBase {   // vtable 0x01
 };
 
 CModeIceTrollGroundSmashIcicleAssault::CModeIceTrollGroundSmashIcicleAssault(CThing* thing)
-    : CModeStandBase(thing)
+    : CModeStandBase(*thing)
     , Filter("ICICLE_ASSUALT")          // literal @ 0x01268760 (masked; retail spelling)
 {
 }

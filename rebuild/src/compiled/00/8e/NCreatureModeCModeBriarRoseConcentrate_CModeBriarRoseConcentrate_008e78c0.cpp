@@ -1,5 +1,6 @@
 // NCreatureMode::CModeBriarRoseConcentrate::CModeBriarRoseConcentrate(CThing*, CThingCreatureBase*, bool) -- mode ctor: "POWER_UP" filter, PTarget = target, Imposter = flag, Timer left unset
 // Leaf: ??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Naming (NF157, 2026-11-20; PRIORITY q11876 / q11882): in place in the row's local model: the constructor takes both things by reference, as
 //   Ego_r.pdb 0x00830DF0 and FableWin.pdb 0x0280A420 spell this 3-argument overload
 //   (??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z; was PAV/PAV pointer stand-ins). The row's local
@@ -92,7 +93,7 @@ template <class T> class CDefPointer { public:    // 4 bytes: the def object
 struct CModeStandBase {                    // retail sizeof 0x68
     virtual void v00();
     unsigned char _body[0x64];
-    CModeStandBase(CThing* thing);         // 0x00861E00
+    CModeStandBase(CThing& thing);         // 0x00861E00
 };
 
 namespace NCreatureMode {
@@ -111,7 +112,7 @@ class CModeBriarRoseConcentrate : public CModeStandBase { public:   // vtable 0x
 };
 
 CModeBriarRoseConcentrate::CModeBriarRoseConcentrate(CThing& thing, CThingCreatureBase& target, bool imposter)
-    : CModeStandBase(&thing)
+    : CModeStandBase(thing)
     , Filter("POWER_UP")                // literal @ 0x01268578 (masked)
     , PTarget(&target)
     , Imposter(imposter)

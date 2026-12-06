@@ -1,5 +1,6 @@
 // NCreatureMode::CModeDragonHover::CModeDragonHover(CThing& thing, CThing& target) -- CModeStandBase(thing), own vtable, the "HOVER" filter, PTarget = target, UseHeadTurning = true
 // Leaf: ??0CModeDragonHover
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // NF123 (2026-11-20, q6398): in-place respell of this row's own model: both things by reference, FableWin.pdb
 //   ??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@0@Z (UpdateHover passes the creature and *PEnemy); was PAV/PAV. The base
 //   CModeStandBase 0x00861E00 keeps its landed CThing* binding (&thing).
@@ -61,7 +62,7 @@ struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<
 struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
     virtual void v00();
     unsigned char _body[0x64];
-    CModeStandBase(CThing* thing);         // 0x00861E00
+    CModeStandBase(CThing& thing);         // 0x00861E00
 };
 
 namespace NCreatureMode {
@@ -75,7 +76,7 @@ class CModeDragonHover : public CModeStandBase { public:   // vtable 0x0126845C
 };
 
 CModeDragonHover::CModeDragonHover(CThing& thing, CThing& target)
-    : CModeStandBase(&thing)
+    : CModeStandBase(thing)
     , Filter("HOVER")
     , PTarget(&target)
     , UseHeadTurning(true)

@@ -1,5 +1,6 @@
 // NCreatureMode::CModeBriarRoseConcentrate::CModeBriarRoseConcentrate(CThing*) -- mode ctor: "POWER_UP" group filter, Timer 0, empty target / imposter list / def / two effect pointers
 // Leaf: ??0CModeBriarRoseConcentrate
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Naming (NF455, r454b): the constructor takes `CThing&`, ??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00741EE0, 208 bytes (`ret 4`). Vtable 0x01268548 (NCreatureMode::CModeBriarRoseConcentrate).
@@ -83,7 +84,7 @@ template <class T> class CDefPointer { public:    // 4 bytes: the def object
 struct CModeStandBase {                    // retail sizeof 0x68
     virtual void v00();
     unsigned char _body[0x64];
-    CModeStandBase(CThing* thing);         // 0x00861E00
+    CModeStandBase(CThing& thing);         // 0x00861E00
 };
 
 namespace NCreatureMode {
@@ -102,7 +103,7 @@ class CModeBriarRoseConcentrate : public CModeStandBase { public:   // vtable 0x
 };
 
 CModeBriarRoseConcentrate::CModeBriarRoseConcentrate(CThing& thing)
-    : CModeStandBase(&thing)
+    : CModeStandBase(thing)
     , Filter("POWER_UP")                // literal @ 0x01268578 (masked)
     , Timer(0)
     , Imposter(false)

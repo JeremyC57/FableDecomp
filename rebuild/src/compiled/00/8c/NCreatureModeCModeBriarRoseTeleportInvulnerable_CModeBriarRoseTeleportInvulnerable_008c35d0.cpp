@@ -2,6 +2,7 @@
 // NCreatureMode::CModeBriarRoseTeleportInvulnerable::CModeBriarRoseTeleportInvulnerable(CThing* thing, CThingCreatureBase* target)
 //   -- CModeStandBase(thing), own vtable, the "INVULNERABLE" animation filter, PTarget = target, PEffect = null
 // Leaf: ??0CModeBriarRoseTeleportInvulnerable
+// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008C35D0 (`ret 8`); called from 0x008C1F3E. Vtable 0x01280228 =
 //   NCreatureMode::CModeBriarRoseTeleportInvulnerable (rtti-vtables.tsv).
 // Callees: CModeStandBase::CModeStandBase(CThing*) @ 0x00861E00 (manifest label "CTCCreatureNavigation" is propagated),
@@ -63,7 +64,7 @@ class CThingCreatureBase;
 struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
     virtual void v00();
     unsigned char _body[0x64];
-    CModeStandBase(CThing* thing);         // 0x00861E00
+    CModeStandBase(CThing& thing);         // 0x00861E00
 };
 
 namespace NCreatureMode {
@@ -78,7 +79,7 @@ struct CModeBriarRoseTeleportInvulnerable : CModeStandBase {
 };
 
 CModeBriarRoseTeleportInvulnerable::CModeBriarRoseTeleportInvulnerable(CThing* thing, CThingCreatureBase* target)
-    : CModeStandBase(thing)
+    : CModeStandBase(*thing)
     , Filter("INVULNERABLE")
     , PTarget(target)
     , PEffect()
