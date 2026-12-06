@@ -1,0 +1,3 @@
+# written 2026-12-06 by agent DEF2; sandbox naming_status dry run (runwork/trk: worktree 4ee81c6689 + runs previousselected, showwarning, getdatapackage applied; base agree_pdb 33,370 -> 33,374): this run's move, 0 others
+address	from	to	why
+009f17a0	split_fixable	agree_pdb	self respelt to the PDB ?GetDataPackage@CGameEvent@@QBEXPAVCGameEventDataPackage@@@Z (both PDB name sets)

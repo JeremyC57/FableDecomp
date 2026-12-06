@@ -35211,7 +35211,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009f1730	GetEventFromStore	CMouse	__thiscall	CInputEvent *	2	CMouse *,ulong	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CMouse_GetEventFromStore_009f1730.cpp
 009f1750	GetMember_dword0x0_009f1750	_global	__thiscall	EInputKey	1	CInputEvent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CInputEvent_GetKey_009f1750.cpp
 009f1760	AddData	CGameEvent	unknown	undefined	0		0	yes	accepted									
-009f17a0	GetData	CGameEvent	unknown	undefined	0		0	yes	accepted									
+009f17a0	GetDataPackage	CGameEvent	unknown	undefined	0		0	yes	accepted									
 009f1810	CompressIntoBuffer	CGameEvent	__thiscall	long	2	CGameEvent *,uchar *	1	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\9f\0x009F1810_CGameEvent_CompressIntoBuffer.cpp	PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\9f\CGameEvent_CompressIntoBuffer_009f1810.cpp
 009f1870	InitFromCompressedBuffer	CGameEvent	__thiscall	long	2	CGameEvent *,uchar *	1	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\9f\0x009F1870_CGameEvent_InitFromCompressedBuffer.cpp				
 009f18f0	GetData	CGameEventDataPackage	__thiscall	void	2	long,void *	1	yes	accepted									
@@ -58272,3 +58272,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00d9e8b0	NScript::CQ_MinionCampScript::CBriarRose::Alloc	NScript::CQ_MinionCampScript::CBriarRose	unknown	undefined	0		0			discovered	function_partition							
 00cdfe30	NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier::Alloc	NScript::CPersonalScript_GlobalThingsScript::CEndGameBarrier	unknown	undefined	0		0			discovered	function_partition							
 00eaed10	NScript::CV_MurderTwistFinalScript::CMurderTwistSheriff::Alloc	NScript::CV_MurderTwistFinalScript::CMurderTwistSheriff	unknown	undefined	0		0			discovered	function_partition							
+00629a50	CWorld::EASpiritAttack	CWorld	unknown	undefined	0		0			discovered	function_partition							

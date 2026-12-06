@@ -1,0 +1,1 @@
+No header edited by this batch. Overlay HEADERS_b2 = HEADERS + repo HEAD (after BEH4 ctorref) engine/CCreatureAction_SpiritAttack.h (new vs worktree 4ee81c6689) and engine/CCreatureActionBase.h (changed by that landing), both unmodified copies.

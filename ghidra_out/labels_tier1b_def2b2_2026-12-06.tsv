@@ -1,0 +1,2 @@
+address	name	evidence
+00629a50	CWorld::EASpiritAttack	Leaf symbol of the landed source (?EASpiritAttack@CWorld@@QAEXPBVCGameEvent@@@Z), Ego_r + FableWin; bound by landed callers (REFERENCED_QUEUE tier 1b)

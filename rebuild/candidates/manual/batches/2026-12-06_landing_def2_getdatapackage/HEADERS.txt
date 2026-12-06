@@ -1,0 +1,1 @@
+engine/CGameEventDataPackage.h	FABLE_RETAIL_CGAMEEVENTDATAPACKAGE_FRIEND_CGAMEEVENT	add-only opt-in (headers/engine/CGameEventDataPackage.h = HEAD + this opt-in and its comment; a friend declaration only)

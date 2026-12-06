@@ -1,0 +1,6 @@
+addr       parity           behav  name
+009f17a0   WARN STANDIN_LEAF ?GetDataPackage@CGameEvent@@QBEXPAVCGameEventDataPackage@@@Z (catalog CGameEvent::GetData; names another function)
+009f17a0   MATCH            PASS   GetData
+
+WINS: 1
+  009f17a0 MATCH CGameEvent::?GetDataPackage@CGameEvent@@QBEXPAVCGameEventDataPackage@@@Z

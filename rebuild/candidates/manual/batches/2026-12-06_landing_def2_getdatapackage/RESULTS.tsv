@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009f17a0	ACCEPT	?CopyToBuffer@CEventPacket@@QAEJPAUSPacketBuffer_009f17a0@@@Z	?GetDataPackage@CGameEvent@@QBEXPAVCGameEventDataPackage@@@Z	DEF2 getdatapackage run (DEF t1b R5_TRIAGE: the stand-in that holds 0x0062D3D0 / 0x0062B5B0 / 0x0062B8E0 / 0x0062A180): ported off the row-local CEventPacket / SPacketBuffer models onto engine/CGameEvent.h (FABLE_RETAIL_CGAMEEVENT_DATAPACKAGE) and engine/CGameEventDataPackage.h (+ the friend opt-in); the PDB spelling (both name sets) the table and 23 landed callers already bind

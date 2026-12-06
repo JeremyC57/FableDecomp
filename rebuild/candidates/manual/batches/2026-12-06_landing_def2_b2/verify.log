@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00629a50   RELOCATION_MATCH PASS   EASpiritAttack
+
+WINS: 1
+  00629a50 RELOCATION_MATCH CWorld::?EASpiritAttack@CWorld@@QAEXPBVCGameEvent@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CWorld_EASpiritAttack_00629a50

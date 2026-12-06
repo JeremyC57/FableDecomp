@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+0062b3f0	CWorld	RELOCATION_MATCH	PASS strict headers + strict leaf, 0 WARN; BEST AFTER runs/showwarning (the call to 0x0059DABB binds the respelt ?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ; TABLE_CHANGES adds that line, witness this row). pk_all: no NEQ (LowerBound 0x0040F020 / bitset::test 0x00410DE0 / HasTC 0x004118C0 / IS_THING_ALIVE 0x0043DBD0 copies all EQ)	engine/CTCInventoryTrade.h (FABLE_RETAIL_CTCINVENTORYTRADE_SHOWWARNINGIFNEEDED, the showwarning run's opt-in)

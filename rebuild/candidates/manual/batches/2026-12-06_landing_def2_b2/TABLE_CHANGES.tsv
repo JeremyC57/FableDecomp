@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z	008546c0	00629a50	the ctor call in this row; Ego_r.pdb + FableWin.pdb; the self of the landed BEH4 run ctorref (repo HEAD Leaf); no line binds 0x008546C0 (worktree or repo HEAD table)

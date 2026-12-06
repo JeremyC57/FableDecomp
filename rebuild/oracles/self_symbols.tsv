@@ -18268,7 +18268,7 @@ address	symbol	status	leaf_given
 009f16e0	?DrawGetEnvironment@@YIHPBE@Z	MATCH	DrawGetEnvironment
 009f16f0	?AddPackage@CGameEventPackageSet_Methods@@QAEXPBVCGameEventPackage@@@Z	MATCH	AddPackage
 009f1730	?M@S@@QAEPADH@Z	MATCH	GetEventFromStore
-009f17a0	?CopyToBuffer@CEventPacket@@QAEJPAUSPacketBuffer_009f17a0@@@Z	MATCH	CopyToBuffer
+009f17a0	?GetDataPackage@CGameEvent@@QBEXPAVCGameEventDataPackage@@@Z	MATCH	?GetDataPackage@CGameEvent@@QBEXPAVCGameEventDataPackage@@@Z
 009f1810	?CompressIntoBuffer@CGameEvent@@QBEJPAE@Z	MATCH	CompressIntoBuffer
 009f1870	?InitFromCompressedBuffer@CGameEventReader@@QAEJPBE@Z	MATCH	InitFromCompressedBuffer
 009f19a0	?CompressIntoBuffer@CGameEventPackageSet@@QBEJPAE@Z	MATCH	CompressIntoBuffer

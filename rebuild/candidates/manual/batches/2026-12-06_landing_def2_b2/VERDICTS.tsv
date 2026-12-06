@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00629a50	CWorld	RELOCATION_MATCH	PASS strict headers + strict leaf, 0 WARN; graded on worktree 4ee81c6689 with the overlay HEADERS_b2 = my overlay + repo HEAD (post BEH4 ctorref) engine/CCreatureAction_SpiritAttack.h and engine/CCreatureActionBase.h, unmodified; land after BEH4 ctorref (landed). pk_all: no non-NOADDR copy. TABLE_CHANGES adds the ctor line	none edited (uses repo HEAD CCreatureAction_SpiritAttack.h TYPED + PERFORMACTION + CTOR, BEH4)

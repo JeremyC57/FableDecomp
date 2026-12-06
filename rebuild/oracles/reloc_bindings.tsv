@@ -41104,3 +41104,4 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ??0CBriarRose@CQ_MinionCampScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d9e930	00d9e8b0
 ??0CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00cdfeb0	00cdfe30
 ??0CMurderTwistSheriff@CV_MurderTwistFinalScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00eaed90	00eaed10
+??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z	008546c0	00629a50

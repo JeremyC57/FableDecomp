@@ -409668,6 +409668,13 @@ $catalog = @(
         TestSource = '00/ea/NScriptCVMurderTwistFinalScriptCMurderTwistSheriff_Alloc_00eaed10_test.cpp'
         PassPattern = '00eaed10_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00629a50'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EASpiritAttack_00629a50.cpp'
+        TestSource = '00/62/CWorld_EASpiritAttack_00629a50_test.cpp'
+        PassPattern = '00629a50_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

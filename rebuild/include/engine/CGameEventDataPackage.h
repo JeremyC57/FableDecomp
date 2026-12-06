@@ -12,6 +12,12 @@
 class CGameEventDataPackage {
 public:
     CGameEventDataPackage() : Length(0), StartPos(0), EndPos(0) { }
+#ifdef FABLE_RETAIL_CGAMEEVENTDATAPACKAGE_FRIEND_CGAMEEVENT
+    // Opt-in (agent DEF2, 2026-12-06; row 0x009F17A0 CGameEvent::GetDataPackage): retail's GetDataPackage fills the package's private
+    // members in place (`rep movs` of the event's Data +0x05 into Data +0x00, Length +0x20 = the event's byte count +0x25, StartPos +0x24
+    // and EndPos +0x28 cleared), so CGameEvent reaches them. Declaration only (no layout change).
+    friend class CGameEvent;
+#endif
     void GetData(long size, void* data);                                 // 0x009F18F0
 #ifdef FABLE_RETAIL_CGAMEEVENTDATAPACKAGE_GETULONG_PASS26
     // FableWin 0x018A8690 and the inlined 4-byte read in retail CWorld::EAOpenHeroInformationScreen.
