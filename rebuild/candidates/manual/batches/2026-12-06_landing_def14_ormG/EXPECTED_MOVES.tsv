@@ -1,0 +1,4 @@
+# written 2026-12-06 by agent DEF14 BEFORE landing, measured: naming_status --dump-rec of wt_DEF14 (HEAD 1a7e028c2c) v a symlink sandbox (gen/trk.py) with runs/tvb, runs/feG, runs/ormG rows/ substituted and reloc_bindings.tsv less runs/tvb's TABLE_CHANGES delete line
+address	from	to	why
+0067c3b0	rtti_identified	agree_pdb	self leaf = the Ego_r + FableWin ?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ spelling (slot 20)
+0067c570	rtti_identified	agree_pdb	self leaf = the Ego_d ??_GCOpinionReactionManagerDef@@UAEPAXI@Z spelling (slot 0)

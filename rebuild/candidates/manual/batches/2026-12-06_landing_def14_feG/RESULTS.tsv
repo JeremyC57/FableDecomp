@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00431e40	ACCEPT	??_GCFrontEndDef@@UAEPAXI@Z	??_GCFrontEndDef@@UAEPAXI@Z	PRIORITY def15 (DEF13 follow-up): Option S thin row of the landed CFrontEndDef::Alloc 0x00433080; drops the row-local model whose made-up placement-new helper emitted an 11-insn ??0CFrontEndDef NEQ copy; RELOCATION_MATCH PASS strict; + CFrontEndDef.h unused FABLE_RETAIL_CFRONTENDDEF_CTOR_DECL removed (def13_ctl ruling 5)

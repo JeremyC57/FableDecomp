@@ -1,0 +1,6 @@
+address	name	evidence
+0067c3b0	COpinionReactionManagerDef::GetSizeofClass	Landed self (PDB), landing_def14_ormG
+0067c570	COpinionReactionManagerDef::`scalar deleting destructor'	Landed self (Ego_d), landing_def14_ormG
+00404c70	NUISystem::CIME::ProcessWinMessage	New row (PDB), landing_def14_b1
+0062aa70	CWorld::EAControlledCreatureStopSneaking	New row (PDB), landing_def14_b1
+0062ab00	CWorld::EAControlledCreatureStartSneaking	New row (PDB), landing_def14_b1

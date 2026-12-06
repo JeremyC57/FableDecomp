@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??1COpinionReactionManagerDef@@UAE@XZ	00678460	0067c570	NF501 witness: leaf relocation of landed row 0067c570 (func, self; target agree_pdb)
+add	?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ	0067c3b0	0067c570	HP26 slot witness: ??_7COpinionReactionManagerDef@@6B@ slot 20 emitted by landed row 0067c570 (self; target agree_pdb)
+add	?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXI@Z	0067d610	0067d6b0	NF501 witness: leaf relocation of landed row 0067d6b0 (func, self; target agree_pdb)

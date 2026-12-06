@@ -1,0 +1,4 @@
+00404c70   RELOCATION_MATCH PASS   ProcessWinMessage
+0062aa70   RELOCATION_MATCH PASS   EAControlledCreatureStopSneaking
+0062ab00   RELOCATION_MATCH PASS   EAControlledCreatureStartSneaking
+LANDED 3 wins into src/compiled + tests + catalog + oracle

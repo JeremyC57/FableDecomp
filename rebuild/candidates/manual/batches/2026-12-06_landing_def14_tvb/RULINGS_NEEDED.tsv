@@ -1,0 +1,6 @@
+question	rows blocked
+1. runs/tvb 0x0067D6B0: the TU emits the NEQ pick-any ??4CDefClassBase@@QAEAAV0@ABV0@@Z (102 v 77 B at 0x00431F10), not leaf-referenced, symeq 9a72e75e50a5 = the copy the landed 0x0067C7E0 and 0x0067C520 objects already carry (census: 6 sources, one variant). Same waiver as def13_ctl ruling 1?	0067d6b0 (if not waived)
+2. runs/ormG 0x0067C570: the thin row's object is the landed owner 0x00679560's, with its two ?clear map copies NEQ (0553e1ab9cc8 / 8ac65f869704 = def13_ctl ruling 2's waived pair). Same waiver?	0067c570 (if not waived)
+3. runs/ormG 0x0067C3B0 is the T3 nf324 line's port (land_check holds it until released: lcrest ran with the release, PASS). Release nf324 with this run?	0067c3b0
+4. batches/b1: grant the two CCreatureAction_*Sneaking.h add-only ctor opt-ins (HEADER_REQUESTS 1-2), outside the DEF header set.	0062aa70 0062ab00
+5. runs/feG: engine/CFrontEndDef.h drops the FABLE_RETAIL_CFRONTENDDEF_CTOR_DECL block (def13_ctl ruling 5 queued it): hdrcheck2 prints CTOR_DECL=DIFF[565] by design (every other macro and default =same; 8 includers 0 differ; no line-based assert in the header). Accept the removal past the =same gate?	00431e40 header part only (the row needs no header change)

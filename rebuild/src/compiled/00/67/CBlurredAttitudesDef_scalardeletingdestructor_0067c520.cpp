@@ -17,9 +17,13 @@
 //   0x00431ED0 and 0x00431F60. The one NEQ pick-any copy, ??4CDefClassBase@@QAEAAV0@ABV0@@Z (102 B: the implicit CResource copy inlined; retail
 //   0x00431F10 is another TU's 77-byte copy that calls 0x00431F60), is symeq-identical (9a72e75e50a5) to the copy the landed std::__copy row
 //   0x0067C7E0 already emits: no new variant (NF532-4).
-// R1: Ego_r + FableWin mark the default ctor compiler-generated; engine/CBlurredAttitudesDef.h (PASS29) declares it for every includer
-//   (not add-only to change), so the ctor is defined here (0x0067C4D0 is an Option S thin row of this TU); the bytes are those of the implicit one.
+// R1 (agent DEF14, 2026-12-06, def13_ctl ruling 3 follow-up): Ego_r + FableWin mark the default ctor compiler-generated, so the class declares
+//   none: the add-only opt-in FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR hides engine/CBlurredAttitudesDef.h's declaration and the row's
+//   `CBlurredAttitudesDef::CBlurredAttitudesDef() {}` is gone. The implicit ctor's COMDAT ??0CBlurredAttitudesDef@@QAE@XZ (0x0067C4D0, an Option S
+//   thin row of this TU) is emitted by the resize(n) default element. pk_all of this object equals HEAD's line for line (69 lines, every retail
+//   address EQ incl. 0x0067C4D0 / 0x0067CDD0 / 0x0067D610; only ??0 changes from a strong definition to the implicit pick-any COMDAT).
 #define FABLE_RETAIL_BLURRED_ATTITUDES_PASS29
+#define FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -32,5 +36,4 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
 #define FABLE_RETAIL_CVECTORMAP_CTOR
 #include "engine/CBlurredAttitudesDef.h"
-CBlurredAttitudesDef::CBlurredAttitudesDef() {}                                 // 0x0067C4D0 (Option S member, retail address order)
 template void std::vector<CBlurredAttitudesDef>::resize(unsigned int);          // 0x0067D610 (+ 0x0067CDD0, the two-argument resize it calls)

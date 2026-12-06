@@ -1,0 +1,19 @@
+addr       parity           behav  name
+0067c520   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0067d6b0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CBlurredAttitudesDef>
+
+WINS: 2
+  0067c520 RELOCATION_MATCH CBlurredAttitudesDef::??_GCBlurredAttitudesDef@@UAEPAXI@Z
+  0067d6b0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCBlurredAttitudesDef@@@CPersistContext@@QAEXAAV?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@@Z
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+0067c4d0   RELOCATION_MATCH PASS   CBlurredAttitudesDef
+
+WINS: 1
+  0067c4d0 RELOCATION_MATCH CBlurredAttitudesDef::??0CBlurredAttitudesDef@@QAE@XZ
+# ---- includers of the landed files
+addr       parity           behav  name
+0067d610   RELOCATION_MATCH PASS   resize
+
+WINS: 1
+  0067d610 RELOCATION_MATCH std::vector<CBlurredAttitudesDef>::?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXI@Z

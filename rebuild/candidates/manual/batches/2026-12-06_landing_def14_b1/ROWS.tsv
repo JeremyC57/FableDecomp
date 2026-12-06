@@ -1,0 +1,4 @@
+address	module	name	length
+00404c70	NUISystem::CIME	ProcessWinMessage	107
+0062aa70	CWorld	EAControlledCreatureStopSneaking	140
+0062ab00	CWorld	EAControlledCreatureStartSneaking	149

@@ -2165,7 +2165,6 @@ nf324	0x0065EE50	port	0065ee50 skipped-port ?IsTaskAvailable@CVillageTaskHorn@@U
 nf324	0x0065EEF1	port	0065eef1 skipped-port ?IsTaskAvailable@CVillageTaskPatrol@@UBE_NXZ triage (-): this: the body uses task typed `S*` (another class)
 nf324	0x0065EF86	port	0065ef86 skipped-port ?IsTaskAvailable@CVillageTaskPickCrops@@UBE_NXZ triage (-): this: the body uses task typed `S*` (another class)
 nf324	0x006768C0	port	006768c0 skipped-port ?GetSizeofClass@CCreatureDef@@UAEKXZ triage (header): model: engine/CCreatureDef.h does not declare GetSizeofClass (add-only opt-in)
-nf324	0x0067C3B0	port	0067c3b0 skipped-port ?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ triage (header): model: engine/COpinionReactionManagerDef.h does not declare GetSizeofClass (add-only opt-in)
 nf324	0x006970B0	port	006970b0 skipped-port ?GetCameraManager@CAIGameCameraBase@@UBE_NPAPBVCGameCameraManager@@@Z triage (-): unit: other landed files name CAIGameCameraBase_GetCameraManager: CAIGameCameraBase_GetCameraManager_006970c0.cpp,CAIGameCame
 nf324	0x006970C0	port	006970c0 skipped-port ?GetCameraManager@CAIGameCameraBase@@UAE_NPAPAVCGameCameraManager@@@Z triage (-): unit: other landed files name CAIGameCameraBase_GetCameraManager: CAIGameCameraBase_GetCameraManager_006970b0.cpp,CAIGameCame
 nf324	0x006CD970	held	006cd970 skipped-held ?FindPosZAt@CGroundNavigatorExternalInterface@@UBEMABVC3DVector@@_N@Z triage (-): reserved: T3_PORT_QUEUE

@@ -1,0 +1,3 @@
+address	class	verdict	reason or blocker	header(s) touched
+0062aa70	CWorld	RELOCATION_MATCH	strict headers + strict leaf, test PASS, no WARN; byte compare 0 diffs; pk 0 NEQ; vtgate2 GATE2 OK; relsym 0. PENDING the header grant (HEADER_REQUESTS 1: CCreatureAction_StopSneaking.h is outside the DEF set)	engine/CCreatureAction_StopSneaking.h (add-only _CTOR opt-in)
+0062ab00	CWorld	RELOCATION_MATCH	as 0062aa70 (+ the inline CTCStealth::IsSneaking, FABLE_RETAIL_CTCSTEALTH_SNEAKTOGGLE). PENDING the header grant (HEADER_REQUESTS 2)	engine/CCreatureAction_StartSneaking.h (add-only _CTOR opt-in)

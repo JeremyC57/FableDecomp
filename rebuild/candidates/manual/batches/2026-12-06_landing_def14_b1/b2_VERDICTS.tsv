@@ -1,0 +1,2 @@
+address	class	verdict	reason or blocker	header(s) touched
+00404c70	NUISystem::CIME	RELOCATION_MATCH	strict headers + strict leaf, test PASS, no WARN; byte compare 0 diffs; pk 0 NEQ; vtgate2 GATE2 OK; relsym 0. Callees ImeUi_ProcessMessage 0x00CB48A0 / ImeUi_ToggleLanguageBar 0x00CB3570 are landed C++ rows under Ego_r + FableWin names (no descriptive line needed); gIME 0x013B7CD8 is the bound ?gIME@@3VCIME@NUISystem@@A	none (engine/NUISystem_CIME.h as is)

@@ -18,11 +18,16 @@
 #include "engine/CCreatureActionBase.h"
 class CCreatureAction_StopSneaking : public CCreatureActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_STOPSNEAKING_CTOR
+    // Opt-in (agent DEF14, 2026-12-06, row 0x0062AA70 CWorld::EAControlledCreatureStopSneaking): Ego_r.pdb + FableWin.pdb
+    // ??0CCreatureAction_StopSneaking@@QAE@AAVCThingCreatureBase@@@Z (public, out of line 0x0062D7F0). Declaration only, no layout change; assert pinned.
+    CCreatureAction_StopSneaking(CThingCreatureBase& owner);                       // 0x0062D7F0
+#endif
     virtual void PerformAction();
     virtual CCreatureActionBase * Clone() const;
     virtual bool IsPreventingNormalMovement() const;
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_StopSneaking) == 0xa8);
+FABLE_STATIC_ASSERT_AT(25, sizeof(CCreatureAction_StopSneaking) == 0xa8);
 #else
 
 #pragma pack(push, 1)

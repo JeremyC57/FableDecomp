@@ -15179,7 +15179,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0067c4d0	CBlurredAttitudesDef	CBlurredAttitudesDef	__thiscall	undefined	1	CBlurredAttitudesDef *	0	yes	accepted									
 0067c510	GetSizeofClass	CBlurredAttitudesDef	__thiscall	ulong	1	CBlurredAttitudesDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\CBlurredAttitudesDef_GetSizeofClass_0067c510.cpp
 0067c520	`scalar deleting destructor'	CBlurredAttitudesDef	__thiscall	void *	2	CCompressedMemoryDataInputStream *,uint	1	yes	accepted									
-0067c570	`scalar_deleting_destructor'	COpinionReactionManagerDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\CLandscapeBackgroundPatch_vectordeletingdestructor_0067c570.cpp
+0067c570	`scalar deleting destructor'	COpinionReactionManagerDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\CLandscapeBackgroundPatch_vectordeletingdestructor_0067c570.cpp
 0067c6d0	CBlurredAttitudesDef	CBlurredAttitudesDef	__thiscall	undefined	2	CParentDefClassBase *,CParentDefClassBase *	0	yes	accepted									
 0067c720	fill	std	__fastcall	void	3	pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *,pair<unsigned___int64,class_NScript::CRuntimeScriptedEntityPersist::CPersistInfo> *	1	yes	accepted									
 0067c7e0	__copy	std	__fastcall	CBlurredAttitudesDef *	4	CBlurredAttitudesDef *,CBlurredAttitudesDef *,CBlurredAttitudesDef *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
@@ -58509,3 +58509,6 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008ffef4	CAIStateGroup_CleanHouse::Alloc	CAIStateGroup_CleanHouse	unknown	undefined	0		0			discovered	function_partition							
 004cd4d0	CThing::Alloc	CThing	unknown	undefined	0		0			discovered	function_partition							
 0062d3d0	CWorld::EAControlledCreatureRoll	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00404c70	NUISystem::CIME::ProcessWinMessage	NUISystem::CIME	unknown	undefined	0		0			discovered	function_partition							
+0062aa70	CWorld::EAControlledCreatureStopSneaking	CWorld	unknown	undefined	0		0			discovered	function_partition							
+0062ab00	CWorld::EAControlledCreatureStartSneaking	CWorld	unknown	undefined	0		0			discovered	function_partition							

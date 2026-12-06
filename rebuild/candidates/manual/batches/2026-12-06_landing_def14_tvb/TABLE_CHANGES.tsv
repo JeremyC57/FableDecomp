@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?resize@?$vector@VCBlurredAttitudesDef@@@@QAEXJ@Z	0067d610	0067d6b0	made-up row-local `vector` scope (no allocator, long size); its one witness 0x0067D6B0 now calls the Ego_r spelling ?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXI@Z, 0x0067D610's own row leaf

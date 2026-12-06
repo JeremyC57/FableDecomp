@@ -1,0 +1,2 @@
+engine/CCreatureAction_StopSneaking.h: headers-in-closure=1 includer rows(src+tests)=3 differing=0
+engine/CCreatureAction_StartSneaking.h: headers-in-closure=1 includer rows(src+tests)=4 differing=0

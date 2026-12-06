@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0067c3b0   MATCH            PASS   GetSizeofClass
+
+WINS: 1
+  0067c3b0 MATCH COpinionReactionManagerDef::?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+0067c570   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  0067c570 RELOCATION_MATCH COpinionReactionManagerDef::??_GCOpinionReactionManagerDef@@UAEPAXI@Z

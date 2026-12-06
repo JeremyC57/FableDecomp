@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0067c3b0	ACCEPT	?COpinionReactionManagerDef_GetSizeofClass@@YIHXZ	?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ	PRIORITY def15 respell (T3 nf324 port): Ego_r + FableWin spelling, slot 20 of ??_7COpinionReactionManagerDef@@6B@; shared header _DEF_OVERRIDES; MATCH PASS strict
+0067c570	ACCEPT	?ScalarDeletingDestructor@COpinionReactionManagerDef@@QAEPAXI@Z	??_GCOpinionReactionManagerDef@@UAEPAXI@Z	PRIORITY def15 respell: Ego_d spelling (one PDB set: proven), slot 0 of ??_7COpinionReactionManagerDef@@6B@; Option S thin row of the landed ctor 0x00679560; RELOCATION_MATCH PASS strict; two ?clear map copies NEQ = def13_ctl ruling 2 (symeq-identical to the owner)

@@ -411329,6 +411329,27 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0062d3d0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00404c70'
+        Module = 'NUISystem::CIME'
+        Source = '00/40/NUISystemCIME_ProcessWinMessage_00404c70.cpp'
+        TestSource = '00/40/NUISystemCIME_ProcessWinMessage_00404c70_test.cpp'
+        PassPattern = '00404c70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062aa70'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureStopSneaking_0062aa70.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureStopSneaking_0062aa70_test.cpp'
+        PassPattern = '0062aa70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062ab00'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureStartSneaking_0062ab00.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureStartSneaking_0062ab00_test.cpp'
+        PassPattern = '0062ab00_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

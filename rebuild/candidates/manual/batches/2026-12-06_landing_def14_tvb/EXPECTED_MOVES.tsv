@@ -1,0 +1,3 @@
+# written 2026-12-06 by agent DEF14 BEFORE landing, measured: naming_status --dump-rec of wt_DEF14 (HEAD 1a7e028c2c) v a symlink sandbox (gen/trk.py) with runs/tvb, runs/feG, runs/ormG rows/ substituted and reloc_bindings.tsv less the TABLE_CHANGES delete line
+address	from	to	why
+0067d610	split_fixable	agree_pdb	the TABLE_CHANGES delete leaves the address one name, its own row leaf (the Ego_r std::vector<CBlurredAttitudesDef>::resize(unsigned) spelling)

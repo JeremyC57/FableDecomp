@@ -6398,7 +6398,6 @@ __wcsupr	00f3fb8a	00557a10
 ?UpperBound_CVectorMap_00819ec0@CVectorMap_00819ec0@@QAEPAUSEntry@@ABJ@Z	00819ec0	0081b160
 ?resize@CParticleMorphsEntryVector@@QAEXKABUCParticleMorphsEntry@@@Z	0081db00	0081b160
 ??_GCLandscapeBackgroundLoadTask@@QAEPAXI@Z	00bf8c10	00bf7f70
-?resize@?$vector@VCBlurredAttitudesDef@@@@QAEXJ@Z	0067d610	0067d6b0
 ?resize@?$vector@VCShoveHaPennyRegionDef@@@@QAEXJ@Z	007d26e0	007d2740
 ??0CScriptThing@@QAE@ABV0@@Z	004abe90	00d2d830
 ?Uninitialise@CPlayer@@QAEXXZ	00487af0	0044a070
@@ -41210,3 +41209,11 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?GetSizeofClass@CUIDef@NUISystem@@UAEKXZ	006314b0	00631510
 ?Transfer@COpinionReactionManagerDef@@UAEXAAVCPersistContext@@@Z	00679740	00679560
 ?Copy@COpinionReactionManagerDef@@UAEXPBVCDefClassBase@@@Z	0067ce40	00679560
+??1COpinionReactionManagerDef@@UAE@XZ	00678460	0067c570
+?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ	0067c3b0	0067c570
+?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXI@Z	0067d610	0067d6b0
+?ImeUi_ProcessMessage@@YIJPAUHWND__@@IIJPA_N@Z	00cb48a0	00404c70
+?ImeUi_ToggleLanguageBar@@YIXH@Z	00cb3570	00404c70
+??0CCreatureAction_StopSneaking@@QAE@AAVCThingCreatureBase@@@Z	0062d7f0	0062aa70
+?IsAbleToSneak@CTCStealth@@QBE_NXZ	00746eb0	0062aa70
+??0CCreatureAction_StartSneaking@@QAE@AAVCThingCreatureBase@@@Z	0062d740	0062ab00

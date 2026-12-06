@@ -1,0 +1,2 @@
+same 00404c70.cpp
+same 00404c70_test.cpp

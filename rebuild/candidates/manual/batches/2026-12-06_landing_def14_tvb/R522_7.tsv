@@ -1,0 +1,7 @@
+address	symbol	form	what
+0067d6b0	??$TransferVectorOfSubComponents@VCBlurredAttitudesDef@@@CPersistContext@@QAEXAAV?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@@Z	RENAME+PORT	runs/tvb: row-local CBlurredAttitudesDef (18 placeholder virtuals) + row-local `vector` -> shared CPersistContext.h body over CBlurredAttitudesDef.h (IMPLICIT_CTOR); the self spelling gains the STLport vector / allocator
+0067c520	??_GCBlurredAttitudesDef@@UAEPAXI@Z	PORT	runs/tvb owner: declared + defined default ctor -> the R1 implicit form (header opt-in); object symeq-identical
+0067c4d0	??0CBlurredAttitudesDef@@QAE@XZ	(comment)	runs/tvb: thin row of the owner, comment only
+00431e40	??_GCFrontEndDef@@UAEPAXI@Z	PORT	runs/feG: row-local CFrontEndDef model + made-up placement-new helper -> Option S thin row of 0x00433080
+0067c3b0	?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ	RENAME+PORT	runs/ormG: made-up free function ?COpinionReactionManagerDef_GetSizeofClass@@YIHXZ -> member over engine/COpinionReactionManagerDef.h
+0067c570	??_GCOpinionReactionManagerDef@@UAEPAXI@Z	RENAME+PORT	runs/ormG: made-up ?ScalarDeletingDestructor stand-in -> Option S thin row of 0x00679560

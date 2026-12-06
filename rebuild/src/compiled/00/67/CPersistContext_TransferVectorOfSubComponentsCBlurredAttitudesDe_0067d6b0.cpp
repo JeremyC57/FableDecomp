@@ -1,103 +1,44 @@
-// CPersistContext::TransferVectorOfSubComponents<CBlurredAttitudesDef>(std::vector<CBlurredAttitudesDef>& value) -- binary persist of a vector of def sub-components: the element count, then each element's own virtual Transfer
-// Leaf: TransferVectorOfSubComponents
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0067D6B0, 232 bytes, `ret 4`. Called from COpinionReactionManagerDef::Transfer (0x00679740) for AttitudeBlur (retail +0x3C, PDB +0x40).
-// Callees: CPersistContext::CheckCRC 0x00404500 (with the pooled empty key 0x0122D70E), CDataOutputStream::WriteSLONG
-//   0x00993EB0 (catalogued "WriteCBYTE"), CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0,
-//   vector<CBlurredAttitudesDef>::resize(n) 0x0067D610, and the element's virtual Transfer(CPersistContext&) (vtable slot 18, +0x48).
-// Shape: the catalogued template argument "CEngineLocalDetailObjectDef" is a propagated label; the element size (0x48,
-//   the reciprocal-multiply divide of size()) and the caller pin the real vector. A switch with only `case 2` and a `default` (an `if` gives `cmp [ebx+18h],2`; the switch gives retail's `mov eax ; sub eax,2 ; je`) -- any mode but binary load writes: count
-//   (size()), then each element; binary load reads the count with the inlined by-value ReadLong (its buffer is the
-//   `push ecx` frame word; the fast path keeps the value in edi), resizes and transfers each element. Element accesses
-//   re-read the vector's start each pass (the virtual call may move it). CPersistContext offsets from Ego_r.pdb.
-#include "fable_compiler.h"
-extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
-#pragma intrinsic(memcpy)
-
-class CPersistContext;
-class CDataInputStream { friend class CMemoryDataInputStream;
-    void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
-};
-class CMemoryDataInputStream : public CDataInputStream { public:
-    void* m_pVtable;                       // +0
-    unsigned long m_position;              // +4
-    long StreamSize;
-    const unsigned char* m_pData;          // +0xC  current chunk read pointer
-    long SourceChunkStreamPos;
-    long m_remaining;                      // +0x14 bytes left in the current chunk
-    static FABLE_FORCEINLINE bool IsValidPosition(__int64 position) { return position >= 0 && position <= 0x7fffffff; }
-    FABLE_FORCEINLINE void Read(void* buffer, long size)
-    {
-        __int64 newPosition = (__int64)(m_position + size);
-        if (!IsValidPosition(newPosition))
-            return;
-        if (m_remaining >= size) {
-            memcpy(buffer, m_pData, size);
-            m_pData += size;
-            m_remaining -= size;
-            m_position += size;
-        }
-        else
-            ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
-    }
-    FABLE_FORCEINLINE long ReadLong()
-    {
-        long value;
-        Read(&value, sizeof(value));
-        return value;
-    }
-};
-class CDataOutputStream { public:
-    void WriteSLONG(long value);            // 0x00993EB0
-};
-
-class CBlurredAttitudesDef {                              // 0x48 bytes
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void Transfer(CPersistContext& context);   // slot 18
-    unsigned char _body[0x48 - 4];
-};
-
-template <class T> struct vector {
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    long size() const { return _M_finish - _M_start; }
-    T& operator[](long index) { return _M_start[index]; }
-    void resize(long count);               // 0x0067D610 for this T
-};
-
-class CPersistContext { public:
-    unsigned char           _pad00[0x18];
-    long                    Mode;                 // +0x18 (2 = binary load)
-    unsigned char           _pad1c[8];
-    CMemoryDataInputStream* PLoadStream;          // +0x24
-    CDataOutputStream*      PSaveStream;          // +0x28
-    protected: void CheckCRC(const char* name); public:              // 0x00404500
-    template <class T> void TransferVectorOfSubComponents(vector<T>& value);
-};
-
-template <class T>
-void CPersistContext::TransferVectorOfSubComponents(vector<T>& value)
-{
-    CheckCRC("");
-    switch (Mode) {
-    case 2: {
-        long count = PLoadStream->ReadLong();
-        value.resize(count);
-        for (long i = 0; i < count; ++i)
-            value[i].Transfer(*this);
-        break;
-    }
-    default: {
-        long count = value.size();
-        PSaveStream->WriteSLONG(count);
-        for (long i = 0; i < count; ++i)
-            value[i].Transfer(*this);
-        break;
-    }
-    }
-}
-
-template void CPersistContext::TransferVectorOfSubComponents<CBlurredAttitudesDef>(vector<CBlurredAttitudesDef>& value);
+// CPersistContext::TransferVectorOfSubComponents<CBlurredAttitudesDef>(std::vector<CBlurredAttitudesDef>& value) -- binary persist of a vector of
+//   def sub-components: a binary load reads the element count, resizes and transfers each element; any other mode writes size() then each element
+// Leaf: ??$TransferVectorOfSubComponents@VCBlurredAttitudesDef@@@CPersistContext@@QAEXAAV?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0067D6B0, 232 bytes, thiscall `ret 4` (/O2: no frame, `sub eax,2 ; je`, reciprocal-multiply divide by 0x48).
+// Flags: (none)
+// Identity (proven): (1) Ego_r.pdb / FableWin.pdb hold the template instance ??$TransferVectorOfSubComponents@VCBlurredAttitudesDef@@@CPersistContext@@
+//   (TLC's release persist macro drops the name argument: the body checks the pooled empty key 0x0122D70E and returns `ret 4`, as every landed
+//   instance of engine/CPersistContext.h's FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS); (2) the element stride is 0x48 (0x38E38E39 /
+//   `sar 4` = divide by 72, `add reg,48h`) = sizeof(CBlurredAttitudesDef), and the resize callee 0x0067D610 is the Ego_r
+//   std::vector<CBlurredAttitudesDef>::resize(unsigned); (3) the caller is COpinionReactionManagerDef::Transfer 0x00679740 (AttitudeBlur).
+// Callees: CPersistContext::CheckCRC 0x00404500, CDataOutputStream::WriteSLONG 0x00993EB0, CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0,
+//   std::vector<CBlurredAttitudesDef>::resize(unsigned int) 0x0067D610, the element's virtual Transfer(CPersistContext&) (slot 18, +0x48).
+// Port (agent DEF14, 2026-12-06, R522-7; PRIORITY def15, DEF13 NAME_FIXES 1): was a row-local CBlurredAttitudesDef stand-in (18 placeholder
+//   virtuals) and a row-local `vector` template, whose resize(long) bound the made-up ?resize@?$vector@VCBlurredAttitudesDef@@@@QAEXJ@Z at
+//   0x0067D610. Now the shared CPersistContext.h body on engine/CBlurredAttitudesDef.h (the define set of the TU owner 0x0067C520, so the
+//   resize COMDATs this TU instantiates are the owner's: 0x0067D610 one-argument, 0x0067CDD0 two-argument, and the assignment chain they use).
+// R1 (def13_ctl ruling 3): Ego_r.pdb + FableWin.pdb mark CBlurredAttitudesDef's default ctor compiler-generated. With the header's declared ctor
+//   the resize(n) COMDAT calls ??0 out of line (84 B, NEQ to retail 0x0067D610's 151 B, leaf-referenced); the add-only opt-in
+//   FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR hides the declaration, so the implicit ctor is inlined into resize(n) as retail does (and its
+//   COMDAT ??0CBlurredAttitudesDef@@QAE@XZ is 0x0067C4D0's form).
+#define FABLE_RETAIL_BLURRED_ATTITUDES_PASS29
+#define FABLE_RETAIL_CBLURREDATTITUDESDEF_IMPLICIT_CTOR
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_RETAIL_PDCB_IMPLICIT_ASSIGN
+#define FABLE_RETAIL_CDEFCLASSBASE_IMPLICIT_ASSIGN
+#define FABLE_RETAIL_CVECTORMAP_ASSIGN
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_PDCB_TYPED_MEMBERS
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CDATAINPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CBlurredAttitudesDef.h"
+#include "engine/CPersistContext.h"
+template void CPersistContext::TransferVectorOfSubComponents<CBlurredAttitudesDef>(std::vector<CBlurredAttitudesDef>& value);

@@ -7563,9 +7563,9 @@ address	symbol	status	leaf_given
 0067c320	?GetMatchType@CReactionMatch_Sphere@@UBE?AW4EReactionMatchType@@XZ	MATCH	?GetMatchType@CReactionMatch_Sphere@@UBE?AW4EReactionMatchType@@XZ
 0067c330	?CReactionMatch_Sphere_scalar_deleting_destructor@@YIPAXPAUCReactionMatch_Sphere@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0067c350	?dtor@CSystemRegistry@@QAEXXZ	RELOCATION_MATCH	??1CSystemRegistry@
-0067c3b0	?COpinionReactionManagerDef_GetSizeofClass@@YIHXZ	MATCH	GetSizeofClass
+0067c3b0	?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ	MATCH	?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ
 0067c490	??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z
-0067c570	?ScalarDeletingDestructor@COpinionReactionManagerDef@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0067c570	??_GCOpinionReactionManagerDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCOpinionReactionManagerDef@@UAEPAXI@Z
 0067c6d0	??0CBlurredAttitudesDef@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CBlurredAttitudesDef
 0067c720	??$fill@PAVCBlurredAttitudesDef@@V1@@std@@YIXPAVCBlurredAttitudesDef@@0ABV1@@Z	RELOCATION_MATCH	fill
 0067c7e0	??$__copy@PAVCBlurredAttitudesDef@@PAV1@H@std@@YIPAVCBlurredAttitudesDef@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAVCBlurredAttitudesDef@@
@@ -7584,7 +7584,7 @@ address	symbol	status	leaf_given
 0067d2f0	??4CRetailTree_0067d3b0@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	??4CRetailTree_0067d3b0@
 0067d5c0	??$_M_allocate_and_copy@PBVCBlurredAttitudesDef@@@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@IAEPAVCBlurredAttitudesDef@@IPBV2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@
 0067d610	?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXI@Z
-0067d6b0	??$TransferVectorOfSubComponents@VCBlurredAttitudesDef@@@CPersistContext@@QAEXAAU?$vector@VCBlurredAttitudesDef@@@@@Z	RELOCATION_MATCH	TransferVectorOfSubComponents
+0067d6b0	??$TransferVectorOfSubComponents@VCBlurredAttitudesDef@@@CPersistContext@@QAEXAAV?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@@Z	RELOCATION_MATCH	??$TransferVectorOfSubComponents@VCBlurredAttitudesDef@@@CPersistContext@@QAEXAAV?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@@Z
 0067d7d0	?TransferBinaryOut@?$CPersistTraits@VCEngineGraphic@@@@QAEXAAVCDataOutputStream@@ABVCEngineGraphic@@@Z	RELOCATION_MATCH	TransferBinaryOut
 0067d830	?TransferBinaryIn@?$CPersistTraits@VCEngineGraphic@@@@QAEXPAVCMemoryDataInputStream@@PAVCEngineGraphic@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCEngineGraphic@@
 0067df60	?TransferBinaryIn@?$CPersistTraits@VCDegradableInfo@@@@QAEXAAVCMemoryDataInputStream@@AAVCDegradableInfo@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCDegradableInfo@@@@QAEXAAVCMemoryDataInputStream@@AAVCDegradableInfo@@@Z
@@ -29240,3 +29240,4 @@ address	symbol	status	leaf_given
 0067c4d0	??0CBlurredAttitudesDef@@QAE@XZ	RELOCATION_MATCH	??0CBlurredAttitudesDef@@QAE@XZ
 00679560	??0COpinionReactionManagerDef@@QAE@XZ	RELOCATION_MATCH	??0COpinionReactionManagerDef@@QAE@XZ
 007037d0	?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
+00431e40	??_GCFrontEndDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFrontEndDef@@UAEPAXI@Z

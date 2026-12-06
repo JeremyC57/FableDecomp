@@ -11138,7 +11138,7 @@ line	tag	address	correct_symbol	status	other_spellings
 14036	PRIORITY def13	00631510	??_GCUIDef@NUISystem@@UAEPAXI@Z	closed	
 14039	PRIORITY def14	00430480	??_GCControlsDef@@UAEPAXI@Z	closed	
 14040	PRIORITY def14	00677360	??_GCThingBaseDef@@UAEPAXI@Z	closed	
-14046	PRIORITY beh17	004c8da0	?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z	open	?OnCollision@CThing@@QAEXJJJPAV1@@Z || ?OnCollision@CThing@@QAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z
+14046	PRIORITY beh17	004c8da0	?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z	closed	
 14047	PRIORITY def15	0067d610	?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXI@Z	partial	?resize@?$vector@VCBlurredAttitudesDef@@@@QAEXJ@Z
 14049	PRIORITY def15	0067c3b0	?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ	no_binding	
 14050	PRIORITY def15	0067c570	??_GCOpinionReactionManagerDef@@UAEPAXI@Z	no_binding	

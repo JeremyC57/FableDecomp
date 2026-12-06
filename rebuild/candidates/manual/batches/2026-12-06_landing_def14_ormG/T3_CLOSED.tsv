@@ -1,0 +1,1 @@
+nf324	0x0067C3B0	port	0067c3b0 skipped-port ?GetSizeofClass@COpinionReactionManagerDef@@UAEKXZ triage (header): model: engine/COpinionReactionManagerDef.h does not declare GetSizeofClass (add-only opt-in)

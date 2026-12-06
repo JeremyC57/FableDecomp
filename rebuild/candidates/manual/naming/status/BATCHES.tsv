@@ -4034,7 +4034,6 @@ T3	-	CTCCombat_Methods	3	6		007332a0 00733690 00734570
 T3	-	CTCInventoryBase	3	7		005bd699 005bfb01 005bfb96
 T3	-	CTCPhysicsBase_Methods	3	6		006af6d0 006af700 006b01d0
 T3	-	CTextTreeWalkThrough	3	6		004506c0 00451b82 004857e0
-T3	-	CThing	3	8	engine/CThing.h	004c8da0 00c1bbc0 00c1bc00
 T3	-	CThingMapManager	3	6	engine/CThingMapManager.h	00637980 00637f40 006381a0
 T3	-	CUnprovenPointerArray	3	6		00c1e640 00c1eb30 00c34d40
 T3	-	CUnprovenStateObject_00C20720	3	6		00c207a0 00c20f20 00c20f40
@@ -4170,7 +4169,7 @@ T3	-	CTCInventoryAbilities_Retail	2	4		005edf33 005eefb7
 T3	-	CTCKraken	2	4	engine/CTCKraken.h	004e1437 007fb270
 T3	-	CTCShotDefinitionThrow	2	4		004d545a 007bee10
 T3	-	CTCWeapon_Getters	2	4		005da850 005dad60
-T3	-	CThingCreatureBase	2	6	engine/CThingCreatureBase.h	00663510 00667310
+T3	-	CThing	2	6	engine/CThing.h	00c1bbc0 00c1bc00
 T3	-	CThingSearchClient	2	3		00c1e5a0 012b33f0
 T3	-	CThingSearchTools_Calls	2	4		007fdb10 008e60d0
 T3	-	CTools	2	5		00877d20 00c62150
@@ -5092,6 +5091,7 @@ T3	-	CTextureOwner_00c40800	1	2		00c40800
 T3	-	CTextureVector	1	3		0049b3b0
 T3	-	CThemeDisplay_00c21a20	1	2		00c21a20
 T3	-	CThingComponentSet	1	2	engine/CThingComponentSet.h	00870480
+T3	-	CThingCreatureBase	1	3	engine/CThingCreatureBase.h	00663510
 T3	-	CThingFilter_IsAffectedByObstructions	1	2		0080e480
 T3	-	CThingFilter_IsAffectedByTraps	1	2		007892ea
 T3	-	CThingFilter_IsElectrocutable	1	2		007f3d60
@@ -5103,7 +5103,6 @@ T3	-	CThingFilter_IsValidTargetForPlayerCreature	1	2		00805890
 T3	-	CThingFilter_NoiseCameFromThing	1	2		00809210
 T3	-	CThingFilter_ViableProjectileAimingTarget	1	2		008077b0
 T3	-	CThingFindHeightZBelowAt	1	2		00668ab0
-T3	-	CThingGameObject	1	3	engine/CThingGameObject.h	00839080
 T3	-	CThingGraphicByPassFlagState	1	2		00c308f0
 T3	-	CThingManager	1	2	engine/CThingManager.h	005252b0
 T3	-	CThingMap	1	2		0085d370
