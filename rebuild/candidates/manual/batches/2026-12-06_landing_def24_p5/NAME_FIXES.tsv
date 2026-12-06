@@ -1,0 +1,3 @@
+address	wrong landed spelling	right spelling	sources
+00555cf0	?ProcessEvent@CScrollableList@NUISystem@@UAEXH@Z	?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z	Ego_r + FableWin name sets (both W4EEvent); the landed self (row-local `void ProcessEvent(int)` overriding a row-local `Observer::ProcessEvent(int)`) is not fixed in p5: the respell needs the row-local Observer base retired too (next item)
+0052e830	?ProcessEvent@Observer@NUISystem@@UAEXH@Z	(unproven: the CObserver-side base ProcessEvent 0x0052E830; engine/NUISystem_CComponent.h declares CObserver::ProcessEvent(EEvent) pure)	made-up row-local class `Observer` (reloc_bindings line, witness 0x00555CF0); left for the 0x00555CF0 port

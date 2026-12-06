@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	013b8a98	0053a0a1	the public `2V` spelling of NUISystem::CList::GPreviousSelected; its five emitters (0x0053A0A1, 0x0053B321, 0x00549440, 0x00555CF0, 0x0041E6D3) now emit the protected `1V` (Ego_d; line witness 0x0054AC90), so no landed row emits it

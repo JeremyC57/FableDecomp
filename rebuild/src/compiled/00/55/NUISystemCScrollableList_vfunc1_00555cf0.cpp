@@ -13,6 +13,7 @@ struct DefPointer {Def* Object;FABLE_FORCEINLINE ~DefPointer(){if(Object){Object
 // NF104 (q4909, 2026-11-19): 0x013B8A98 is ?GPreviousSelected@CList@NUISystem@@... (std::list<NUISystem::CList*>, Ego_r.pdb; engine/NUISystem_CList.h),
 //   its size() the out-of-line STLport 0x0042B707 and pop_front() 0x0053C7D9; was the local Stack stand-in CList::GPreviousSelected.
 #define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // PRIORITY def24 (DEF24, campaign run 5): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V; both raw PDBs protected), as landed 0x0048573D / 0x0054AC90 / 0x005367F3; was the public `2V`
 #define FABLE_RETAIL_STLP_LIST
 #include "engine/NUISystem_CList.h"
 namespace NUISystem {
@@ -114,5 +115,5 @@ virtual DefPointer GetMiscThingsDef()=0;
 static CManager* __fastcall GetInstance();};
 class CScrollableList:public Component,public Observer { public:unsigned char BeforeChildren[0xb0-0x18];Vector Children;unsigned char BeforeTop[0x15c-0xbc];unsigned long Top,Visible;void ProcessEvent(int);protected:void UpdateVisibleList(float,float);};
 class CRedefinerList { public:static bool __fastcall CanAcceptChanges();};struct CUserProfileManager {void Save();};CUserProfileManager* __fastcall GetUserProfileManager();
-void CScrollableList::ProcessEvent(int event){Observer::ProcessEvent(event);switch(event){case 16:case 36:if(Top>0){--Top;UpdateVisibleList(.2f,.2f);}break;case 17:case 37:if(Children.size()>Visible&&Top<Children.size()-Visible){++Top;UpdateVisibleList(.2f,.2f);}break;case 4:if(CMainGameComponent::Get()&&CRedefinerList::CanAcceptChanges()){if(CList::GPreviousSelected.size()>1){CList::GPreviousSelected.front()->ChangeState(6);CList::GPreviousSelected.pop_front();CList::GPreviousSelected.front()->ChangeState(3);CManager::GetInstance()->RemoveObserver(this);}CManager::GetInstance()->PlaySoundW(CManager::GetInstance()->GetMiscThingsDef()->SoundForward,1);CManager::GetInstance()->SetChange(0);GetUserProfileManager()->Save();}break;}}
+void CScrollableList::ProcessEvent(int event){Observer::ProcessEvent(event);switch(event){case 16:case 36:if(Top>0){--Top;UpdateVisibleList(.2f,.2f);}break;case 17:case 37:if(Children.size()>Visible&&Top<Children.size()-Visible){++Top;UpdateVisibleList(.2f,.2f);}break;case 4:if(CMainGameComponent::Get()&&CRedefinerList::CanAcceptChanges()){if(CList::GetPreviousSelected().size()>1){CList::GetPreviousSelected().front()->ChangeState(6);CList::GetPreviousSelected().pop_front();CList::GetPreviousSelected().front()->ChangeState(3);CManager::GetInstance()->RemoveObserver(this);}CManager::GetInstance()->PlaySoundW(CManager::GetInstance()->GetMiscThingsDef()->SoundForward,1);CManager::GetInstance()->SetChange(0);GetUserProfileManager()->Save();}break;}}
 }

@@ -26,6 +26,7 @@
 #define FABLE_RETAIL_C2DBOXF
 #define FABLE_RETAIL_CUIDEF
 #define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // PRIORITY def24 (DEF24, campaign run 5): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V; both raw PDBs protected), as landed 0x0048573D / 0x0054AC90 / 0x005367F3; was the public `2V`
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_MAP
@@ -90,10 +91,10 @@ void CTextSlider::ProcessEvent(EEvent event)
         }
         break;
     case UI_EVENT_BACK:
-        if (CList::GPreviousSelected.size() > 1) {
-            CList::GPreviousSelected.front()->ChangeState(6);
-            CList::GPreviousSelected.pop_front();
-            CList::GPreviousSelected.front()->ChangeState(3);
+        if (CList::GetPreviousSelected().size() > 1) {
+            CList::GetPreviousSelected().front()->ChangeState(6);
+            CList::GetPreviousSelected().pop_front();
+            CList::GetPreviousSelected().front()->ChangeState(3);
             CManager::GetInstance()->RemoveObserver(this);
         }
         CManager::GetInstance()->SetChange(CManager::UI_CHANGE_REJECT);
@@ -104,10 +105,10 @@ void CTextSlider::ProcessEvent(EEvent event)
         LastInputTime = Time;
         break;
     case UI_EVENT_SELECT:
-        if (CList::GPreviousSelected.size() > 1) {
-            CList::GPreviousSelected.front()->ChangeState(6);
-            CList::GPreviousSelected.pop_front();
-            CList::GPreviousSelected.front()->ChangeState(3);
+        if (CList::GetPreviousSelected().size() > 1) {
+            CList::GetPreviousSelected().front()->ChangeState(6);
+            CList::GetPreviousSelected().pop_front();
+            CList::GetPreviousSelected().front()->ChangeState(3);
             CManager::GetInstance()->RemoveObserver(this);
         }
         CManager::GetInstance()->SetChange(CManager::UI_CHANGE_ACCEPT);

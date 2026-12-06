@@ -1,0 +1,4 @@
+# leaf ??1?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@@std@@QAE@XZ

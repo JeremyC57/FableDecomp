@@ -1,63 +1,47 @@
-#include <cstdio>
-#include <stdlib.h>
-class CListPolymorphicElement {
-public:
-    virtual ~CListPolymorphicElement();
-    long Value;                                          // +0x04
-};
-namespace std {
-struct _List_node_base {
-    _List_node_base* _M_next;                            // +0x00
-    _List_node_base* _M_prev;                            // +0x04
-};
-template <class T> struct _List_node : public _List_node_base {
-    T _M_data;                                           // +0x08
-};
-template <class T> inline void _Destroy(T* p) { p->~T(); }
-template <class T> class _List_base {
-public:
-    _List_node<T>* _M_node;                              // sentinel
-    void clear()
-    {
-        _List_node<T>* cur = (_List_node<T>*)_M_node->_M_next;
-        while (cur != _M_node) {
-            _List_node<T>* tmp = cur;
-            cur = (_List_node<T>*)cur->_M_next;
-            _Destroy(&tmp->_M_data);
-            free(tmp);
-        }
-        _M_node->_M_next = _M_node;
-        _M_node->_M_prev = _M_node;
-    }
-};
-}
-template class std::_List_base<CListPolymorphicElement>;
-
-static int g_dtors;
-CListPolymorphicElement::~CListPolymorphicElement() { ++g_dtors; }
+// Behaviour test for 0x0043F230 std::_List_base<CIntelligentPointer<const CThing>>::clear (DEF24 port): the shared STLport body verbatim over a
+// model element with a virtual destructor. Checks: every element destroyed once, every node freed, the sentinel relinked to itself and kept;
+// clearing an empty list does nothing.
 #include <new>
-template <class T> static std::_List_node<T>* MakeList(std::_List_base<T>& l, int n)
-{
-    std::_List_node<T>* s = (std::_List_node<T>*)malloc(sizeof(std::_List_node<T>));
-    s->_M_next = s; s->_M_prev = s; l._M_node = s;
-    for (int i = 0; i < n; ++i) {
-        std::_List_node<T>* node = (std::_List_node<T>*)malloc(sizeof(std::_List_node<T>));
-        new (&node->_M_data) T;
-        node->_M_next = s; node->_M_prev = s->_M_prev; s->_M_prev->_M_next = node; s->_M_prev = node;
+#include <stdio.h>
+#include <stdlib.h>
+static int g_fail = 0, g_dtors = 0, g_frees = 0;
+#define CHECK(c) do { if (!(c)) { g_fail++; printf("FAIL line %d: %s\n", __LINE__, #c); } } while (0)
+// Model of the element: CBaseIntelligentPointer's virtual destructor (engine/CIntelligentPointer.h) counted.
+struct CElement { virtual ~CElement() { ++g_dtors; } void* Pointer; };
+static void FreeCounted(void* p) { ++g_frees; free(p); }
+struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
+struct _List_node : _List_node_base { CElement _M_data; };
+// The shared stlport/fable_containers.h bodies (clear(): _list.c; ~_List_base(): clear() then deallocate(_M_node._M_data, 1)).
+struct _List_base {
+    _List_node* _M_data;
+    void clear() {
+        _List_node* cur=(_List_node*)_M_data->_M_next;
+        while(cur!=_M_data) {
+            _List_node* tmp=cur;
+            cur=(_List_node*)cur->_M_next;
+            tmp->_M_data.~CElement();
+            FreeCounted(tmp);
+        }
+        _M_data->_M_next=_M_data;
+        _M_data->_M_prev=_M_data;
     }
-    return s;
+    void destroy() { clear(); if (_M_data) FreeCounted(_M_data); }
+};
+static void Build(_List_base& l, int n) {
+    l._M_data = (_List_node*)malloc(sizeof(_List_node)); l._M_data->_M_next = l._M_data; l._M_data->_M_prev = l._M_data;
+    for (int i = 0; i < n; ++i) { _List_node* x = (_List_node*)malloc(sizeof(_List_node)); new (&x->_M_data) CElement();
+        x->_M_next = l._M_data; x->_M_prev = l._M_data->_M_prev; l._M_data->_M_prev->_M_next = x; l._M_data->_M_prev = x; }
 }
-template <class T> static bool Check(const char* tag)
+int main()
 {
-    std::_List_base<T> l;
-    std::_List_node<T>* s = MakeList(l, 3);
-    g_dtors = 0; l.clear();
-    bool ok = g_dtors == 3 && l._M_node == s && s->_M_next == s && s->_M_prev == s;
-    MakeList(l, 0); free(s); s = l._M_node;
+    _List_base l; Build(l, 3);
+    _List_node* s = l._M_data;
     l.clear();
-    ok = ok && g_dtors == 3 && s->_M_next == s && s->_M_prev == s;
+    CHECK(g_dtors == 3 && g_frees == 3);
+    CHECK(l._M_data == s && s->_M_next == s && s->_M_prev == s);
+    l.clear();
+    CHECK(g_dtors == 3 && g_frees == 3);
     free(s);
-    std::printf(ok ? "%s_TEST PASS\n" : "FAIL\n", tag);
-    return ok;
+    if (g_fail == 0) printf("0043f230_TEST PASS\n");
+    return g_fail;
 }
-int main() { Check<CListPolymorphicElement>("0043f230"); return 0; }

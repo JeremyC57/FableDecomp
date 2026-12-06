@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?g_ComponentList@NUISystem@@3V?$list@PAVCComponent@NUISystem@@@std@@A	013b8a98	0053673b	the made-up row-local global of 0x0053673B (its only emitter); the row now emits NUISystem::CList::GPreviousSelected, the protected `1V` (line witness 0x0054AC90)

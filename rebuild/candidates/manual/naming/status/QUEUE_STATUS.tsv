@@ -11187,4 +11187,5 @@ line	tag	address	correct_symbol	status	other_spellings
 14114	PRIORITY beh28	00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	closed	
 14117	PRIORITY beh29	008018b0	?Clear@CTCIdleScheduler@@QAEXXZ	closed	
 14118	PRIORITY beh29	004c7a00	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ	closed	
-14119	PRIORITY beh29	00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	partial	?UpdateEmote@CAIStateGroupBehaviourBaseMethods@@QAE_NXZ
+14119	PRIORITY beh29	00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	closed	
+14124	PRIORITY beh30	00957b80	?IsRunnable@HandyMan@...	no_binding	

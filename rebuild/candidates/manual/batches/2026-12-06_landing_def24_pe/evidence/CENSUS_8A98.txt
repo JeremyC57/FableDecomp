@@ -1,0 +1,35 @@
+# census8a98 (HEAD worktree, every landed source naming a 0x013B8A98 token or including NUISystem_CList.h: 179 compiled, 0 NOOBJ): address, defined/referenced campaign symbols
+0056be00	U:?g_BoastList@@3PAUSListNode@@A 
+00549440	U:?GPreviousSelected@CList@NUISystem@@2V 
+0054ac90	U:?GPreviousSelected@CList@NUISystem@@1V 
+00621c80	U:?GPreviousSelected@CList@NUISystem@@1V 
+00621720	U:?GPreviousSelected@CList@NUISystem@@1V 
+00625ed0	U:?g_QuickAccessList@@3UCNodeList@@A 
+00625a20	U:?GPreviousSelected@CList@NUISystem@@1V 
+0048573d	U:?GPreviousSelected@CList@NUISystem@@1V 
+005778ca	U:?GPreviousSelected@CList@NUISystem@@1V 
+0057770a	U:?GPreviousSelected@CList@NUISystem@@1V 
+0053b321	U:?GPreviousSelected@CList@NUISystem@@2V 
+0053ddd0	U:?MenuStack_013b8a98@NUISystem@@3UStack@1@A 
+00536a30	U:?g_ListRegistry@@3U 
+0053a0a1	U:?GPreviousSelected@CList@NUISystem@@2V 
+005367f3	U:?GPreviousSelected@CList@NUISystem@@1V 
+0053852b	U:?g_ListRegistry@@3V 
+0053b7f0	U:?g_ListRegistry@@3U 
+0053673b	U:?g_ComponentList@NUISystem@@3V 
+0053d200	U:?g_PendingList@NUISystem@@3PAUSListNode@1@A 
+00555cf0	U:?GPreviousSelected@CList@NUISystem@@2V 
+00559a90	U:?GPreviousSelected@CList@NUISystem@@1V 
+005fce60	U:?GPreviousSelected@CList@NUISystem@@1V 
+0059e2c7	U:?GPreviousSelected@CList@NUISystem@@1V 
+0059f304	U:?GPreviousSelected@CList@NUISystem@@1V 
+0059c8ae	U:?GPreviousSelected@CList@NUISystem@@1V 
+0041da2d	T:?GetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIPAV12@XZ U:?GPreviousSelected@CList@NUISystem@@1V U:?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A 
+005e41e0	U:?GPreviousSelected@CList@NUISystem@@1V 
+0047e07f	U:?g_frontEndNodeList@@3UCNodeList@@A 
+0041e6d3	U:?GPreviousSelected@CList@NUISystem@@2V 
+00587847	U:?GPreviousSelected@CList@NUISystem@@1V 
+00587a41	U:?g_ListRegistry@@3UCListRegistry@@A 
+00589d30	U:?GPreviousSelected@CList@NUISystem@@1V 
+0121a6ac	B:?GPreviousSelected@CList@NUISystem@@1V 
+01228e44	B:?GPreviousSelected@CList@NUISystem@@1V 

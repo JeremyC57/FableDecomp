@@ -42,6 +42,7 @@
 #define FABLE_RETAIL_C2DBOXF
 #define FABLE_RETAIL_CUIDEF
 #define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // PRIORITY def24 (DEF24, campaign run 5): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V; both raw PDBs protected), as landed 0x0048573D / 0x0054AC90 / 0x005367F3; was the public `2V`
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CDELETION
 #define FABLE_RETAIL_CLISTARROW_VSLOTS

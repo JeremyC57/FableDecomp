@@ -1,0 +1,4 @@
+0041e6d3 UNDEF not in PDB sets / bindings: ?Accept@CAnimFilterNoGroup@@UBE_NPBVCAnimationEntry@@@Z
+0041e6d3 UNDEF not in PDB sets / bindings: ?Clone@CAnimFilterBase@@UBEPAV1@XZ
+0041e6d3 UNDEF not in PDB sets / bindings: ?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@K@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@K@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@K@2@@Z
+relsym: 5 objects, 4 problems, 0 vftables unbound at the retail address

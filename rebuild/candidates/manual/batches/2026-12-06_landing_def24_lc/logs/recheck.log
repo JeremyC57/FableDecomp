@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0043f230   RELOCATION_MATCH PASS   clear
+0043fcd0   RELOCATION_MATCH PASS   ~_List_base
+
+WINS: 2
+  0043f230 RELOCATION_MATCH std::_List_base<CIntelligentPointer<CThing const>, std::allocator<CIntelligentPointer<CThing const>>>::?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ
+  0043fcd0 RELOCATION_MATCH std::_List_base<CIntelligentPointer<CThing const>, std::allocator<CIntelligentPointer<CThing const>>>::??1?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ

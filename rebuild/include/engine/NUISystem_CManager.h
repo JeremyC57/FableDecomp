@@ -119,6 +119,11 @@ public: NUISystem::CComponent * GetCorrectComponentInterface(NUISystem::CCompone
     public: void SetDescriptionScrollingToMax(bool);
 #endif
 #endif
+#ifdef FABLE_RETAIL_CMANAGER_GETRESTORING
+// Opt-in (agent DEF24, row 0x0053673B CList::ProcessEvent): FableWin.pdb ?GetRestoring@CManager@NUISystem@@QAE_NXZ (public; one PDB set),
+// inline in retail (the row tests Restoring +0xA4 in place: `call GetInstance ; cmp byte ptr [eax+0A4h],bl`). No layout change.
+public: bool GetRestoring() { return Restoring; }
+#endif
 public: virtual bool GetMouseDisabled();
 public: NUISystem::CComponent * CreateComponent(const CCharString &,bool);
 public: NUISystem::CComponent * CreateComponent(long);

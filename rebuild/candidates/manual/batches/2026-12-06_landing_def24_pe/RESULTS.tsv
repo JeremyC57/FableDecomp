@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0053673b	ACCEPT	?ProcessEvent@CList@NUISystem@@UAEXW4EEventType@2@@Z	?ProcessEvent@CList@NUISystem@@UAEXW4EEvent@2@@Z	campaign run 3 (BRIEF_DEF24 scope 1): row-local model with the made-up `g_ComponentList` and a made-up `EEventType` self ported onto NUISystem_CList.h / CManager.h / CUIDef.h / CDefPointer.h; GPreviousSelected `1V`; FableWin GetRestoring opt-in. Strict RELOCATION_MATCH PASS (HEAD strict HEADER_POLICY); mnemonics 68 / 68 on the first compile; pk 0 NEQ

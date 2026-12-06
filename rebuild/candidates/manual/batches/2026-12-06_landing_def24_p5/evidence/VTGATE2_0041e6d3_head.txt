@@ -1,0 +1,9 @@
+0041e6d3.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 2 BAD notes 0
+  0 BAD 00bfea08 ?Accept@CAnimFilterBase@@UBE_NPBVCAnimationEntry@@@Z want ;__purecall
+  1 BAD 00bfea08 ?Clone@CAnimFilterBase@@UBEPAV1@XZ want ;__purecall
+  RETAIL_LONGER next dword 0041cce4 is a code address (function entry, or after CC / C3 / C2 xx 00)
+0041e6d3.obj ??_7CAnimFilterNoGroup@@6B@ retail 0122ffdc slots 2 BAD notes 0
+  0 BAD 0041cd13 ?Accept@CAnimFilterNoGroup@@UBE_NPBVCAnimationEntry@@@Z want ??RCAnimFilterNoGroup@@UBE_NABVCAnimationEntry@@@Z
+  RETAIL_LONGER next dword 00429a45 is a code address (function entry, or after CC / C3 / C2 xx 00)
+0041e6d3.obj ??_7CSurface@@6B@ retail 0122f84c slots 1 BAD notes 1
+GATE2 BAD

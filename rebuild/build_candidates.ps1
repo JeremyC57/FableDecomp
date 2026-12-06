@@ -93649,7 +93649,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0043fcd0'
-        Module = '_global'
+        Module = 'std::_List_base<CIntelligentPointer<CThing const>, std::allocator<CIntelligentPointer<CThing const>>>'
         Source = '00/43/CActiveFile_OnReadFinished_0043fcd0.cpp'
         TestSource = '00/43/CActiveFile_OnReadFinished_0043fcd0_test.cpp'
         PassPattern = 'PASS_0043fcd0'
@@ -260260,7 +260260,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0043f230'
-        Module = 'std::_List_base<CListPolymorphicElement>'
+        Module = 'std::_List_base<CIntelligentPointer<CThing const>, std::allocator<CIntelligentPointer<CThing const>>>'
         Source = '00/43/stdListbaseCListPolymorphicElement_clear_0043f230.cpp'
         TestSource = '00/43/stdListbaseCListPolymorphicElement_clear_0043f230_test.cpp'
         PassPattern = '0043f230_TEST PASS'

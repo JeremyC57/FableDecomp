@@ -850,7 +850,6 @@ T3	standin_alias	C3DAnimationBlendState	1	1	engine/C3DAnimationBlendState.h	0071
 T3	standin_alias	C3DAnimationSequenceData	1	1	engine/C3DAnimationSequenceData.h	00a4cd70
 T3	standin_alias	C3DGroup2	1	1	engine/C3DGroup2.h	00ac41d0
 T3	standin_alias	C3DMeshFileMaterialChunk	1	1	engine/C3DMeshFileMaterialChunk.h	00abfcd0
-T3	standin_alias	CAIStateGroupBehaviourBase	1	1	engine/CAIStateGroupBehaviourBase.h	00957a20
 T3	standin_alias	CAIStateGroup_BalverineCornered	1	1	engine/CAIStateGroup_BalverineCornered.h	0094f090
 T3	standin_alias	CAIStateGroup_Guildmaster	1	1	engine/CAIStateGroup_Guildmaster.h	00977820
 T3	standin_alias	CAIStateGroup_JackDragon	1	1	engine/CAIStateGroup_JackDragon.h	0094feb0

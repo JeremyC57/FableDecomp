@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	@CActiveFile_Helper_0043f230@4	0043f230	0043fcd0	the made-up clear() binder of 0x0043FCD0 (its only emitter); the row now calls the STLport clear(), 0x0043F230 self (SELF_SYMBOLS) and the 0x00441C20 line

@@ -48,6 +48,7 @@
 #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // PRIORITY def24 (DEF24, campaign run 5): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V; both raw PDBs protected), as landed 0x0048573D / 0x0054AC90 / 0x005367F3; was the public `2V`
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCHERO_TITLE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
@@ -609,10 +610,10 @@ void CManager::Action(CCountedPointer<CAction>& action)
             SetEvent(UI_EVENT_LEFT);
             CMenuEntry::GSetForceProcessing(true);
             for (long i = 0; i < 10; ++i)
-                CList::GPreviousSelected.back()->Update(1.0f);
+                CList::GetPreviousSelected().back()->Update(1.0f);
             SetEvent(UI_EVENT_LEFT);
             for (long j = 0; j < 10; ++j)
-                CList::GPreviousSelected.back()->Update(1.0f);
+                CList::GetPreviousSelected().back()->Update(1.0f);
             CMenuEntry::GSetForceProcessing(false);
         }
         break;
@@ -802,10 +803,10 @@ void CManager::Action(CCountedPointer<CAction>& action)
             SetEvent(UI_EVENT_LEFT);
             CMenuEntry::GSetForceProcessing(true);
             for (long i = 0; i < 10; ++i)
-                CList::GPreviousSelected.back()->Update(1.0f);
+                CList::GetPreviousSelected().back()->Update(1.0f);
             SetEvent(UI_EVENT_LEFT);
             for (long j = 0; j < 10; ++j)
-                CList::GPreviousSelected.back()->Update(1.0f);
+                CList::GetPreviousSelected().back()->Update(1.0f);
             CMenuEntry::GSetForceProcessing(false);
         }
         break;
@@ -2016,26 +2017,26 @@ void CManager::Action(CCountedPointer<CAction>& action)
     }
     case UI_ACTION_TYPE_SCROLL_ACTIVE_LIST_UNTIL_CHILD_CONTAINING: {
         CComponent* child = static_cast<CComponent*>(action->UIActionParams.back());
-        if (CList::GPreviousSelected.size() > 0)
-            CList::GPreviousSelected.front()->ScrollUntilChildContaining(child);
+        if (CList::GetPreviousSelected().size() > 0)
+            CList::GetPreviousSelected().front()->ScrollUntilChildContaining(child);
         break;
     }
     case UI_ACTION_TYPE_SCROLL_ACTIVE_LIST_UP: {
         // The delta is built before GPreviousSelected.front() is read (0x00422EFE).
         C2DVector delta(0.0f, -25.0f);
-        CList::GPreviousSelected.front()->ChangeTargetPositionDelta(delta, 0.0f, false);
+        CList::GetPreviousSelected().front()->ChangeTargetPositionDelta(delta, 0.0f, false);
         break;
     }
     case UI_ACTION_TYPE_SCROLL_ACTIVE_LIST_DOWN: {
         C2DVector delta(0.0f, 25.0f);
-        CList::GPreviousSelected.front()->ChangeTargetPositionDelta(delta, 0.0f, false);
+        CList::GetPreviousSelected().front()->ChangeTargetPositionDelta(delta, 0.0f, false);
         return;
     }
     case UI_ACTION_TYPE_SCROLL_ACTIVE_LIST_UP_MAX:
-        CList::GPreviousSelected.front()->ScrollToFirstChild();
+        CList::GetPreviousSelected().front()->ScrollToFirstChild();
         break;
     case UI_ACTION_TYPE_SCROLL_ACTIVE_LIST_DOWN_MAX:
-        CList::GPreviousSelected.front()->ScrollToLastChild();
+        CList::GetPreviousSelected().front()->ScrollToLastChild();
         break;
     case UI_ACTION_TYPE_SCROLL_DESCRIPTION_UP_MAX:
         SetDescriptionScrollingToMax(true);
@@ -3004,8 +3005,8 @@ void CManager::Action(CCountedPointer<CAction>& action)
         for (long l = 0; l < 50; ++l)
             photos->Update(1.0f);
         CMenuEntry::GSetForceProcessing(false);
-        if (!CList::GPreviousSelected.empty())
-            CList::GPreviousSelected.front()->SetLastInputTimeToBeNow();
+        if (!CList::GetPreviousSelected().empty())
+            CList::GetPreviousSelected().front()->SetLastInputTimeToBeNow();
         MouseDisabled = false;
         break;
     }
@@ -3025,8 +3026,8 @@ void CManager::Action(CCountedPointer<CAction>& action)
         for (long l = 0; l < 50; ++l)
             photos->Update(1.0f);
         CMenuEntry::GSetForceProcessing(false);
-        if (!CList::GPreviousSelected.empty())
-            CList::GPreviousSelected.front()->SetLastInputTimeToBeNow();
+        if (!CList::GetPreviousSelected().empty())
+            CList::GetPreviousSelected().front()->SetLastInputTimeToBeNow();
         MouseDisabled = false;
         break;
     }

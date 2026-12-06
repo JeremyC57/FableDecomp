@@ -1,0 +1,8 @@
+address	kind	note
+0053673b	port	row-local CUIInterface / CObserver / CManager model retired; shared NUISystem_CList.h / NUISystem_CManager.h (GetRestoring opt-in) / NUISystem_CUIDef.h / CDefPointer.h (run pe)
+0053a0a1	respell	shared-header row; PASS22 opt-in only (2V -> 1V), bytes unchanged (run p5)
+0053b321	respell	shared-header row; PASS22 opt-in only (2V -> 1V), bytes unchanged (run p5)
+00549440	respell	shared-header row; PASS22 opt-in + CList::GetPreviousSelected() (2V -> 1V), bytes unchanged (run p5)
+00555cf0	keep_changed	row-local Component / Observer / CScrollableList model KEPT (strict HEADER_POLICY at HEAD and new) and changed only in the 0x013B8A98 access: PASS22 opt-in + CList::GetPreviousSelected() (2V -> 1V); the self `UAEXH` and the made-up Observer base binder stay (NAME_FIXES.tsv) (run p5)
+0041e6d3	keep_changed	CManager::Action (strict HEADER_POLICY at HEAD and new, pre-existing) changed only in the 0x013B8A98 access: PASS22 opt-in + 14 CList::GetPreviousSelected() (2V -> 1V) (run p5)
+0067ce50	keep_changed	row-local COpinionReactionManagerDef model KEPT (strict HEADER_POLICY at HEAD and new) and changed only in the reaction-match list member: the made-up CReactionMatchList -> shared std::list<CReactionMatch*> (run rm)

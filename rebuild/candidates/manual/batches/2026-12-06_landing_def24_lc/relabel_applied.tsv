@@ -1,0 +1,2 @@
+0043f230	std::_List_base<CIntelligentPointer<CThing const>, std::allocator<CIntelligentPointer<CThing const>>>	clear
+0043fcd0	std::_List_base<CIntelligentPointer<CThing const>, std::allocator<CIntelligentPointer<CThing const>>>	~_List_base

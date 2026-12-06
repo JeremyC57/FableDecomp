@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCList@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0042a2db	0041e6d3	NF501 witness: leaf relocation of landed row 0041e6d3 (func, self; target agree_pdb)

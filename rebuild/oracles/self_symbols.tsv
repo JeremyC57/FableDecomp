@@ -590,7 +590,7 @@ address	symbol	status	leaf_given
 0043e460	?GetMember1C8@CMember1C8Getter@@QAEJXZ	MATCH	GetMember1C8
 0043e470	??0CRGBFloatColour@@QAE@ABVCRGBColour@@@Z	RELOCATION_MATCH	??0CRGBFloatColour@
 0043e520	??_GCWStringParser@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0043f230	?clear@?$_List_base@VCListPolymorphicElement@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@
+0043f230	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ
 0043f310	??$for_each@PAPAVCGuiControl@@V?$mem_fun_t@XVCGuiControl@@@std@@@std@@YI?AV?$mem_fun_t@XVCGuiControl@@@0@PAPAVCGuiControl@@0V10@@Z	MATCH	for_each
 0043f360	??$for_each@PAVCEnginePrimitiveHandle@@V?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@std@@@std@@YI?AV?$mem_fun_ref_t@XVCEnginePrimitiveHandle@@@0@PAVCEnginePrimitiveHandle@@0V10@@Z	MATCH	for_each
 0043f3a0	?DestroyMembers@CObject_0043f3a0@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
@@ -606,7 +606,7 @@ address	symbol	status	leaf_given
 0043fa20	??0CEnginePrimitive2DSprite@@QAE@_KPBVC2DVector@@KPAXKKMMEEEEK11@Z	MATCH	CEnginePrimitive2DSprite
 0043fc20	??0list_T_0x18_0043fc20@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x18_0043fc20@std@@
 0043fc40	??0list_T_0x10_0043fc40@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x10_0043fc40@std@@
-0043fcd0	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+0043fcd0	??1?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ
 0043fdc0	?FreeBuffer@T@@QAEXXZ	RELOCATION_MATCH	FreeBuffer
 0043fdf0	?clear@?$_List_base@VCScriptScreenText@NPlayerGui@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@
 0043fe40	?clear@?$_List_base@VCWideString@@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@
@@ -29261,3 +29261,8 @@ address	symbol	status	leaf_given
 0047e196	?SaveGame@CTCInGameMenu@@QAEXJ@Z	RELOCATION_MATCH	?SaveGame@CTCInGameMenu@@QAEXJ@Z
 0053cb7f	??_G?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEPAXI@Z
 006fdd60	?Update@CGameCameraBase@@UAEXXZ	RELOCATION_MATCH	?Update@CGameCameraBase@@UAEXXZ
+0053a0a1	?ChangeState@CList@NUISystem@@UAEXK@Z	RELOCATION_MATCH	?ChangeState@CList@NUISystem@@UAEXK@Z
+0053b321	?RemoveChild@CList@NUISystem@@UAEXK@Z	RELOCATION_MATCH	?RemoveChild@CList@NUISystem@@UAEXK@Z
+00549440	?ProcessEvent@CTextSlider@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	?ProcessEvent@CTextSlider@NUISystem@@UAEXW4EEvent@2@@Z
+00555cf0	?ProcessEvent@CScrollableList@NUISystem@@UAEXH@Z	RELOCATION_MATCH	?ProcessEvent@CScrollableList@NUISystem@@UAEXH@Z
+0053673b	?ProcessEvent@CList@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	?ProcessEvent@CList@NUISystem@@UAEXW4EEvent@2@@Z

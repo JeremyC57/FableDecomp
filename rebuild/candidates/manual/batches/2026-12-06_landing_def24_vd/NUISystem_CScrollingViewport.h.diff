@@ -1,0 +1,48 @@
+--- /dev/fd/63	2026-12-06 22:30:30.781252332 +0000
++++ rebuild/include/engine/NUISystem_CScrollingViewport.h	2026-12-06 22:30:10.881643747 +0000
+@@ -8,13 +8,14 @@
+ // (??0..QAE@J@Z, ??1..UAE@XZ, ChangeState, GetDataFromDef, GetPScrollBar, Get/SetPViewportListeningToMouse (static
+ // __fastcall), GetScrollingSpeed, Initialise, ProcessEvent, ScrollChildren, Update). New virtuals in vtable 0x012468D4
+ // order: ScrollChildren slot 143 (0x0053EDA0), GetScrollingSpeed slot 144 (0x0053FC00).
+-// The listening viewport is the global 0x013B8AAC; its data symbol is not in the PDB name lists, so it keeps the
+-// established spelling NUISystem::g_pActiveScrollingViewport (landed 0x0053FC30); the PDB accessors read it inline.
++// The listening viewport is the global 0x013B8AAC: Ego_d ?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A (protected
++// static; one PDB set), read and written inline by FableWin's static __fastcall Get/SetPViewportListeningToMouse. Default path since
++// DEF24 (BRIEF_DEF24 scope 4): the made-up extern NUISystem::g_pActiveScrollingViewport is gone; DEF18's opt-in macro
++// FABLE_RETAIL_NUISYSTEM_CSCROLLINGVIEWPORT_PVIEWPORTLISTENINGTOMOUSE is still accepted and changes nothing.
+ #include "engine/NUISystem_CViewport.h"
+ #include "engine/C2DBoxF.h"
+ namespace NUISystem {
+ class CScrollingViewport;
+-extern CScrollingViewport* g_pActiveScrollingViewport;     // 0x013B8AAC
+ class CScrollingViewport : public CViewport {
+ public:
+     CScrollingViewport(long);
+@@ -28,17 +29,12 @@
+     virtual void ScrollChildren(bool);                      // slot 143
+     virtual float GetScrollingSpeed();                      // slot 144
+     CComponent* GetPScrollBar() { return PScrollBar; }
+-#ifdef FABLE_RETAIL_NUISYSTEM_CSCROLLINGVIEWPORT_PVIEWPORTLISTENINGTOMOUSE
+     // Opt-in (agent DEF18, PRIORITY def8, 0x013B8AAC campaign run 2): the listening viewport is the protected static data member
+     // Ego_d ?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A (one PDB set), read and written by FableWin.pdb's
+     // static __fastcall accessors ?GetPViewportListeningToMouse@..@SIPAV12@XZ / ?SetPViewportListeningToMouse@..@SIXPAV12@@Z (inline
+     // in retail). Same accessors, same code; only the global's spelling changes (the #else block keeps g_pActiveScrollingViewport).
+     static CScrollingViewport* __fastcall GetPViewportListeningToMouse() { return PViewportListeningToMouse; }
+     static void __fastcall SetPViewportListeningToMouse(CScrollingViewport* viewport) { PViewportListeningToMouse = viewport; }
+-#else
+-    static CScrollingViewport* __fastcall GetPViewportListeningToMouse() { return g_pActiveScrollingViewport; }
+-    static void __fastcall SetPViewportListeningToMouse(CScrollingViewport* viewport) { g_pActiveScrollingViewport = viewport; }
+-#endif
+ protected:
+     float ScrollingSpeed;                                   // +0x174
+     C2DBoxF Window;                                         // +0x178
+@@ -47,9 +43,7 @@
+     bool Changed;                                           // +0x190
+     float OffsetToUseAbove;                                 // +0x194
+     float OffsetToUseUnder;                                 // +0x198
+-#ifdef FABLE_RETAIL_NUISYSTEM_CSCROLLINGVIEWPORT_PVIEWPORTLISTENINGTOMOUSE
+     static CScrollingViewport* PViewportListeningToMouse;   // 0x013B8AAC (Ego_d; no instance storage)
+-#endif
+ };
+ FABLE_STATIC_ASSERT_AT(42, sizeof(CScrollingViewport)==0x19c);
+ }
