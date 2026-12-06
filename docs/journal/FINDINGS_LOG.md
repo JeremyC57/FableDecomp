@@ -1743,3 +1743,7 @@ against CODAApi.lib, or stay compiled C++?
   (exact COFF function when objdump's block is misnamed) are in reloc_identity.py / msvc_demangle.py, re-proved with our own controls.
 - Strict re-grade old vs new of the 39 affected rows: at least 4 gain (0x0064C869, 0x00C6A280, 0x00C6A2E0, 0x00C75440), none lost. Held: 41, 19, 44, GameCODA lane.
 - Record: docs/journal/2026-12/2026-12-04_checker_adoptions.md.
+
+- 2026-12-06 (A): landed row 0x007E2A60 GlobalUpdate regrades DIFFER(707v707) under `--recheck-landed` with HEAD's headers and with the
+  session-start (839c0050e6) include tree alike: a pre-existing regression or a grade input recheck.py does not carry. Found by the DEF
+  round-three includer recheck (batches/2026-12-06_landing_def3). Not investigated further.

@@ -72,4 +72,11 @@ struct CompStringAttribute {
 #define IMEUI_STATE_OFF 0
 #define IMEUI_STATE_ON 1
 #define LANG_KOREAN 0x12
+#ifdef FABLE_RETAIL_IMEUI_IGNOREHOTKEY
+// Opt-in (agent DEF, 2026-12-06, row 0x00404CE0 NUISystem::CIME::FilterMessage): the DXUT ImeUi.h prototype of ImeUi_IgnoreHotKey,
+// Ego_r.pdb 0x00C94640 + FableWin.pdb 0x03580BD0 ?ImeUi_IgnoreHotKey@@YI_NPBUtagMSG@@@Z (__fastcall in this build), out of line in retail
+// at 0x00CB2B90 (landed). Declaration only.
+struct tagMSG;
+bool __fastcall ImeUi_IgnoreHotKey(const tagMSG* pmsg);                 // 0x00CB2B90
+#endif
 #endif

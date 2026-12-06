@@ -1,0 +1,7 @@
+address	class	verdict	reason_or_blocker	headers_touched
+0045e7b9	COpinionPersonalityDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_COPINIONPERSONALITYDEF_RETAIL_SIZE, FABLE_RETAIL_COPINIONPERSONALITYDEF_ALLOC, FABLE_RETAIL_COPINIONPERSONALITYDEF_DEF_OVERRIDES	engine/COpinionPersonalityDef.h
+0045c0f7	CEngineLocalDetailGeneratorDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0045c50d	CSimVoicesDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0045f15f	COpinionSourceDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+00462f7d	CPlayerInventoryDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+004e4219	CHeroMorphDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-

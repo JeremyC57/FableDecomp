@@ -511,6 +511,14 @@ public:
 #else
     unsigned char      DebugPoints[0x4];                     // +0x15c list<std::pair<C3DVector,CRGBColour>,std::allocator<std::pair<C3DVector,CRGBColour>_>_>
 #endif
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_RECENTRECAMERA
+    // Opt-in (agent DEF, 2026-12-06, row 0x006295A0 CWorld::EACentreCamera): Ego_r.pdb 0x006BE4C0 + FableWin.pdb 0x021FD460
+    // ?RecentreCamera@CGameCameraManager@@QAEXXZ (public). Out of line in retail at 0x006978C0: Ego_r's donor order TellEngineThatCameraHasMoved
+    // 0x006BE440 / RecentreCamera 0x006BE4C0 / GetInterpolatedCamera 0x006BE4E0 = retail 0x00697860 / 0x006978C0 / 0x006978D0 (the landed row
+    // there carries the propagated label AskHeroQuestion: NAME_FIXES). Declaration only, no layout change.
+public:
+    void RecentreCamera();                                                // 0x006978C0
+#endif
 };
 #pragma pack(pop)
 

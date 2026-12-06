@@ -1,0 +1,27 @@
+// CWorld::EAFirstPersonTargeting(const CGameEvent* event) -- game-event action: the event player enters first-person targeting
+// Leaf: ?EAFirstPersonTargeting@CWorld@@QAEXPBVCGameEvent@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00629510, 28 bytes: `mov eax,[esp+4] ; movsx edx,byte ptr [eax+4] ; push edx ; call CWorld::GetPlayer 0x0049D850 ; push 0 ; push 16h ; mov ecx,eax ; call CPlayer::AddMode 0x006345C0 ; ret 4`.
+// Identity: Ego_r.pdb + FableWin.pdb ?EAFirstPersonTargeting@CWorld@@QAEXPBVCGameEvent@@@Z; the landed CMainGameComponent::EventDispatch initialiser 0x0121B9B0 binds this spelling
+//   (rebuild/oracles/reloc_bindings.tsv).
+// Callees: CWorld::GetPlayer 0x0049D850, CPlayer::AddMode(EPlayerMode, bool) 0x006345C0 (both PDBs; bound). 0x16 = PLAYER_MODE_FIRST_PERSON_TARGETING.
+// Model: engine/CWorld.h FABLE_RETAIL_CWORLD + _EVENTACTIONS (the protected GetPlayer 0x0049D850) + _EVENTDISPATCH (this declaration);
+//   engine/CPlayer.h; engine/CGameEvent.h FABLE_RETAIL_CGAMEEVENT_DATAPACKAGE (GetPlayerNumber, inline: `movsx edx,byte ptr [eax+4]`);
+//   engine/EPlayerMode.h (the PDB enumerators).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CGAMEEVENT_DATAPACKAGE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_EVENTACTIONS
+#define FABLE_RETAIL_CWORLD_EVENTDISPATCH
+#include "engine/EPlayerMode.h"
+#include "engine/CGameEvent.h"
+#include "engine/CPlayer.h"
+#include "engine/CWorld.h"
+// Shape: the player is fetched into a local before the mode call (GetPlayer is called before the mode arguments are pushed).
+
+void CWorld::EAFirstPersonTargeting(const CGameEvent* event)
+{
+    CPlayer* player = GetPlayer(event->GetPlayerNumber());
+    player->AddMode(PLAYER_MODE_FIRST_PERSON_TARGETING, false);
+}

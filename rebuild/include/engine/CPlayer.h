@@ -268,6 +268,14 @@ public:
     void ToggleAggressiveMode();                                 // 0x00487E90
     void SetAggressiveMode(bool on);                             // 0x00487EB0
 #endif
+#ifdef FABLE_RETAIL_CPLAYER_KILLEVERYTHINGMODE
+    // Opt-in (agent DEF, 2026-12-06, row 0x00629570 CWorld::EAToggleKillEverythingMode): FableWin.pdb ?IsKillEverythingMode@CPlayer@@QBE_NXZ
+    // and ?SetKillEverythingMode@CPlayer@@QAEX_N@Z (FableWin.pdb name set only: one PDB; no Ego_r.pdb or Fable.exe copy, so inline: the row
+    // reads, inverts and stores KillEverythingMode +0x21B in place, `mov cl,[eax+21Bh] ; test cl,cl ; sete cl ; mov [eax+21Bh],cl`).
+    // No layout change.
+    bool IsKillEverythingMode() const { return KillEverythingMode; }
+    void SetKillEverythingMode(bool on) { KillEverythingMode = on; }
+#endif
     // Retail opt-in (chunk 718): the three character getters, out of line in Ego_r.pdb and retail, in donor order (Ego_r
     // 0x004933F0 / 0x00493650 / 0x00493660 = retail 0x00487B70 / 0x00487DC0 / 0x00487DD0, the neighbours SetPlayerCharacter
     // 0x00493400 / SetControlledCreature 0x00493570 between them in both): ?GetPPlayerCharacterThing@CPlayer@@QBEPAVCThing@@XZ

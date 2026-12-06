@@ -626,6 +626,12 @@ protected:
 #endif
     // Chunk 734: protected members (IAE in both PDBs). SetAsPaused is out of line at 0x0049D8F0 (`cmp al,[ecx+0A4h]; je; mov`) and
     // expanded in UpdateFrame (0x004A5E64: `cmp byte ptr [esi+0A4h],1 ; je ; mov byte ptr [esi+0A4h],1`), so it is defined inline.
+#ifdef FABLE_RETAIL_CWORLD_SETASPAUSED_DECL_ONLY
+    // Opt-in (agent DEF, 2026-12-06, row 0x00629D60 CWorld::EACloseInGameMenu): that handler calls the out-of-line copy 0x0049D8F0
+    // (`push 0 ; mov esi,ecx ; call 0x0049D8F0`) instead of expanding it, as the landed sibling EACloseLiveGUI 0x00629DA0 does.
+    // ?SetAsPaused@CWorld@@IAEX_N@Z (protected, both PDBs). Declaration only; the definitions below are unchanged.
+    void SetAsPaused(bool paused);                                       // 0x0049D8F0
+#else
 #ifdef FABLE_RETAIL_CWORLD_SETASPAUSED_OUTOFLINE
     // HP2 opt-in (2026-11-29, row 0x0049D8F0 itself): the operand order of the out-of-line retail copy (`cmp al,[ecx+0A4h]`: the
     // argument compared with the flag). The default body below emits `cmp [ecx+0A4h],al` out of line (DIFFER 21v21 at 0x0049D8F0);
@@ -633,6 +639,7 @@ protected:
     void SetAsPaused(bool paused) { if (paused != Paused) Paused = paused; }   // ?SetAsPaused@CWorld@@IAEX_N@Z 0x0049D8F0
 #else
     void SetAsPaused(bool paused) { if (Paused != paused) Paused = paused; }   // ?SetAsPaused@CWorld@@IAEX_N@Z
+#endif
 #endif
     void UpdateFrame();                                          // 0x004A5A40 ?UpdateFrame@CWorld@@IAEXXZ
     void UpdateSaveGameLoad();                                   // 0x004A2F10 ?UpdateSaveGameLoad@CWorld@@IAEXXZ

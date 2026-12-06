@@ -20,6 +20,19 @@ public:
     virtual ~CGenericVar();
 #endif
     float GetFloat() const { return ValFloat; }
+#ifdef FABLE_RETAIL_CGENERICVAR_GETULONG
+    // Opt-in (agent DEF, 2026-12-06, rows 0x009EAA50 / 0x009EAA80 / 0x009EAAB0 / 0x009EAB10, the CConsole colour commands): the public accessor
+    // ?GetULONG@CGenericVar@@QBEKXZ (Ego_r.pdb + FableWin.pdb). Inline: the commands read each argument's ValULONG (+0x10) straight from the
+    // vector element (`mov ebx,[eax+2Ch]`, 0x009EAA56). No layout change.
+    unsigned long GetULONG() const { return ValULONG; }
+#endif
+#ifdef FABLE_RETAIL_CGENERICVAR_GETSTRING
+    // Opt-in (agent DEF, 2026-12-06, row 0x009ECD40 CConsole::ConsoleRunStringBinding): the public accessor ?GetString@CGenericVar@@QBE?AVCCharString@@XZ
+    // (Ego_r.pdb 0x00410020 + FableWin.pdb 0x018BFF80), by value. Inline in that row: the result is copy-constructed from ValString (+8)
+    // straight into the caller's local (`add eax,8 ; push eax ; lea ecx,[local] ; call CCharString::CCharString(const CCharString&) 0x0099EC30`).
+    // No layout change.
+    CCharString GetString() const { return ValString; }
+#endif
 protected:
     EGenericVarType Type;
     CCharString ValString;

@@ -41025,3 +41025,13 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ??0CV_SwordInTheStoneScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00ed4aa0	00ed75f0
 ??0CV_TravellingHeroesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00edeba0	00ee40a0
 ??0CQ_DragonBossFightScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00d25410	00d27240
+??0COpinionPersonalityDef@@QAE@XZ	00456f71	0045e7b9
+??0CEngineLocalDetailGeneratorDef@@QAE@XZ	00455c8a	0045c0f7
+??0CSimVoicesDef@@QAE@XZ	00455e72	0045c50d
+??0COpinionSourceDef@@QAE@XZ	00456ffe	0045f15f
+??0CPlayerInventoryDef@@QAE@XZ	00459af3	00462f7d
+??0CHeroMorphDef@@QAE@XZ	004e373b	004e4219
+??_GCPerItemData@NInventory@@QAEPAXI@Z	005c1537	005c18e3
+?UpdateFrame@CWorld@@IAEXXZ	004a5a40	00629270
+?ToggleAggressiveMode@CPlayer@@QAEXXZ	00487e90	00629550
+?ImeUi_IgnoreHotKey@@YI_NPBUtagMSG@@@Z	00cb2b90	00404ce0

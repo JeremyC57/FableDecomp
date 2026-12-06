@@ -1,0 +1,167 @@
+addr       parity           behav  name
+0045e7b9   RELOCATION_MATCH PASS   Alloc
+0045c0f7   RELOCATION_MATCH PASS   Alloc
+0045c50d   RELOCATION_MATCH PASS   Alloc
+0045f15f   RELOCATION_MATCH PASS   Alloc
+00462f7d   RELOCATION_MATCH PASS   Alloc
+004e4219   RELOCATION_MATCH PASS   Alloc
+00419028   MATCH            PASS   DeleteData
+0042f887   MATCH            PASS   DeleteData
+00433cb5   MATCH            PASS   DeleteData
+0044eafd   MATCH            PASS   DeleteData
+004b6ae0   MATCH            PASS   DeleteData
+005c18e3   WARN RELOC_NAME: ??_GCPerItemData@NInventory@@QAEPAXI@Z -> 005c1537 labelled 'NInventory::CPerItemData::`scalar deleting destructor''
+005c18e3   RELOCATION_MATCH PASS   DeleteData
+00850000   MATCH            PASS   DeleteData
+009a90b0   MATCH            PASS   DeleteData
+00b3e1a0   MATCH            PASS   DeleteData
+00cdee00   MATCH            PASS   DeleteData
+00ce1100   MATCH            PASS   DeleteData
+009eaa50   MATCH            PASS   SetConsoleTextColour
+009eaa80   MATCH            PASS   SetConsoleHistoryWindowColour
+009eaab0   MATCH            PASS   SetConsoleClientWindowColour
+009eab10   MATCH            PASS   SetConsoleScrollBarColour
+00401b60   MATCH            PASS   GFHardDiskError
+0041a710   MATCH            PASS   DoDirtyDisc
+00629210   MATCH            PASS   EAApplyAllScriptedMapBrushes
+0085cb80   MATCH            PASS   LEASetEditorMode
+00633410   MATCH            PASS   UninitModeLookThroughWindow
+00633590   RELOCATION_MATCH PASS   UninitModeFreezeControls
+006335a0   RELOCATION_MATCH PASS   UninitModeSpecialAbilityFreezeControls
+006335b0   MATCH            PASS   InitModeDead
+006335d0   RELOCATION_MATCH PASS   UninitModeDead
+00633650   RELOCATION_MATCH PASS   UninitModeControlFreeCamera
+006336b0   RELOCATION_MATCH PASS   UninitModeRebootGame
+006336c0   MATCH            PASS   InitModeControlSpirit
+00633760   MATCH            PASS   InitModeFishing
+00633790   MATCH            PASS   InitModeDigging
+00633b90   RELOCATION_MATCH PASS   UninitModeCreditsUI
+00633ba0   RELOCATION_MATCH PASS   UninitModeBetting
+006291f0   RELOCATION_MATCH PASS   EAControlledCreatureUnfreezeControls
+00629220   RELOCATION_MATCH PASS   EAControlledCreatureStartThrowObject
+00629260   RELOCATION_MATCH PASS   EAMoveHeroToRegion
+00629270   RELOCATION_MATCH PASS   EAUpdateFrame
+00629280   RELOCATION_MATCH PASS   EAFirstPersonViewStart
+00629510   RELOCATION_MATCH PASS   EAFirstPersonTargeting
+00629530   RELOCATION_MATCH PASS   EAControlledCreatureDeactivateLightning
+00629550   RELOCATION_MATCH PASS   EATogglePassiveAggressiveMode
+00629570   RELOCATION_MATCH PASS   EAToggleKillEverythingMode
+00401bc0   WARN RELOC_UNCHECKED: no object block of the retail length (multi-block TU)
+00401bc0   RELOCATION_MATCH PASS   GFIsSystemErrorFailure
+00404ce0   RELOCATION_MATCH PASS   FilterMessage
+0047d289   RELOCATION_MATCH PASS   PCQuitToFrontEnd
+005bc46c   MATCH            PASS   IsSlotEmpty
+004fb260   WARN STANDIN_LEAF ?CThingPhysical_SetAsMoving@?A0xf321fd9c@@YI_NAAVCThingPhysical@@@Z (catalog _anonymous_namespace::CThingPhysical_SetAsMoving; names another function)
+004fb260   RELOCATION_MATCH PASS   CThingPhysical_SetAsMoving
+008f5d00   RELOCATION_MATCH PASS   HLCTrapDeactivate
+009ecd40   RELOCATION_MATCH PASS   ConsoleRunStringBinding
+
+WINS: 53
+  0045e7b9 RELOCATION_MATCH COpinionPersonalityDef::?Alloc@COpinionPersonalityDef@@SIPAVCDefClassBase@@XZ
+  0045c0f7 RELOCATION_MATCH CEngineLocalDetailGeneratorDef::?Alloc@CEngineLocalDetailGeneratorDef@@SIPAVCDefClassBase@@XZ
+  0045c50d RELOCATION_MATCH CSimVoicesDef::?Alloc@CSimVoicesDef@@SIPAVCDefClassBase@@XZ
+  0045f15f RELOCATION_MATCH COpinionSourceDef::?Alloc@COpinionSourceDef@@SIPAVCDefClassBase@@XZ
+  00462f7d RELOCATION_MATCH CPlayerInventoryDef::?Alloc@CPlayerInventoryDef@@SIPAVCDefClassBase@@XZ
+  004e4219 RELOCATION_MATCH CHeroMorphDef::?Alloc@CHeroMorphDef@@SIPAVCDefClassBase@@XZ
+  00419028 MATCH CCountedPointer<CFontBank>::?DeleteData@?$CCountedPointer@VCFontBank@@@@SIXPAX@Z
+  0042f887 MATCH CCountedPointer<CIEngine>::?DeleteData@?$CCountedPointer@VCIEngine@@@@SIXPAX@Z
+  00433cb5 MATCH CCountedPointer<CStartupDefinitionManager>::?DeleteData@?$CCountedPointer@VCStartupDefinitionManager@@@@SIXPAX@Z
+  0044eafd MATCH CCountedPointer<CGameDefinitionManager>::?DeleteData@?$CCountedPointer@VCGameDefinitionManager@@@@SIXPAX@Z
+  004b6ae0 MATCH CCountedPointer<CScriptDataBase>::?DeleteData@?$CCountedPointer@VCScriptDataBase@@@@SIXPAX@Z
+  005c18e3 RELOCATION_MATCH CCountedPointer<NInventory::CPerItemData>::?DeleteData@?$CCountedPointer@VCPerItemData@NInventory@@@@SIXPAX@Z
+  00850000 MATCH CCountedPointer<NCameraModes::CSubComponentBase>::?DeleteData@?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@SIXPAX@Z
+  009a90b0 MATCH CCountedPointer<NBankFileManager::CRetailBank>::?DeleteData@?$CCountedPointer@VCRetailBank@NBankFileManager@@@@SIXPAX@Z
+  00b3e1a0 MATCH CCountedPointer<CMeshBankStateBlock>::?DeleteData@?$CCountedPointer@VCMeshBankStateBlock@@@@SIXPAX@Z
+  00cdee00 MATCH CCountedPointer<CEntityScriptBase>::?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z
+  00ce1100 MATCH CCountedPointer<CActiveEntityScriptBase>::?DeleteData@?$CCountedPointer@VCActiveEntityScriptBase@@@@SIXPAX@Z
+  009eaa50 MATCH CConsole::?SetConsoleTextColour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  009eaa80 MATCH CConsole::?SetConsoleHistoryWindowColour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  009eaab0 MATCH CConsole::?SetConsoleClientWindowColour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  009eab10 MATCH CConsole::?SetConsoleScrollBarColour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  00401b60 MATCH _global::?GFHardDiskError@@YIXPBD@Z
+  0041a710 MATCH _global::?DoDirtyDisc@@YIXXZ
+  00629210 MATCH CWorld::?EAApplyAllScriptedMapBrushes@CWorld@@QAEXPBVCGameEvent@@@Z
+  0085cb80 MATCH CWorld::?LEASetEditorMode@CWorld@@QAEXPBVCGameEvent@@@Z
+  00633410 MATCH CPlayer::?UninitModeLookThroughWindow@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633590 RELOCATION_MATCH CPlayer::?UninitModeFreezeControls@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006335a0 RELOCATION_MATCH CPlayer::?UninitModeSpecialAbilityFreezeControls@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006335b0 MATCH CPlayer::?InitModeDead@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006335d0 RELOCATION_MATCH CPlayer::?UninitModeDead@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633650 RELOCATION_MATCH CPlayer::?UninitModeControlFreeCamera@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006336b0 RELOCATION_MATCH CPlayer::?UninitModeRebootGame@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006336c0 MATCH CPlayer::?InitModeControlSpirit@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633760 MATCH CPlayer::?InitModeFishing@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633790 MATCH CPlayer::?InitModeDigging@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633b90 RELOCATION_MATCH CPlayer::?UninitModeCreditsUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00633ba0 RELOCATION_MATCH CPlayer::?UninitModeBetting@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006291f0 RELOCATION_MATCH CWorld::?EAControlledCreatureUnfreezeControls@CWorld@@QAEXPBVCGameEvent@@@Z
+  00629220 RELOCATION_MATCH CWorld::?EAControlledCreatureStartThrowObject@CWorld@@QAEXPBVCGameEvent@@@Z
+  00629260 RELOCATION_MATCH CWorld::?EAMoveHeroToRegion@CWorld@@QAEXPBVCGameEvent@@@Z
+  00629270 RELOCATION_MATCH CWorld::?EAUpdateFrame@CWorld@@QAEXPBVCGameEvent@@@Z
+  00629280 RELOCATION_MATCH CWorld::?EAFirstPersonViewStart@CWorld@@QAEXPBVCGameEvent@@@Z
+  00629510 RELOCATION_MATCH CWorld::?EAFirstPersonTargeting@CWorld@@QAEXPBVCGameEvent@@@Z
+  00629530 RELOCATION_MATCH CWorld::?EAControlledCreatureDeactivateLightning@CWorld@@QAEXPBVCGameEvent@@@Z
+  00629550 RELOCATION_MATCH CWorld::?EATogglePassiveAggressiveMode@CWorld@@QAEXPBVCGameEvent@@@Z
+  00629570 RELOCATION_MATCH CWorld::?EAToggleKillEverythingMode@CWorld@@QAEXPBVCGameEvent@@@Z
+  00401bc0 RELOCATION_MATCH _global::?GFIsSystemErrorFailure@@YI_NW4ESystemCode@@@Z
+  00404ce0 RELOCATION_MATCH NUISystem::CIME::?FilterMessage@CIME@NUISystem@@SI_NPAUtagMSG@@@Z
+  0047d289 RELOCATION_MATCH _global::?PCQuitToFrontEnd@@YIXXZ
+  005bc46c MATCH NInventory::CItem::?IsSlotEmpty@CItem@NInventory@@QBE_NXZ
+  004fb260 RELOCATION_MATCH _anonymous_namespace::?CThingPhysical_SetAsMoving@?A0x
+  008f5d00 RELOCATION_MATCH NHitLocationCodelets::?HLCTrapDeactivate@NHitLocationCodelets@@YIXAAVCThing@@ABVCHitParameters@@@Z
+  009ecd40 RELOCATION_MATCH CConsole::?ConsoleRunStringBinding@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+
+LANDED 53 wins into src/compiled + tests + catalog + oracle
+  COpinionPersonalityDef_Alloc_0045e7b9
+  CEngineLocalDetailGeneratorDef_Alloc_0045c0f7
+  CSimVoicesDef_Alloc_0045c50d
+  COpinionSourceDef_Alloc_0045f15f
+  CPlayerInventoryDef_Alloc_00462f7d
+  CHeroMorphDef_Alloc_004e4219
+  CCountedPointerCFontBank_DeleteData_00419028
+  CCountedPointerCIEngine_DeleteData_0042f887
+  CCountedPointerCStartupDefinitionManager_DeleteData_00433cb5
+  CCountedPointerCGameDefinitionManager_DeleteData_0044eafd
+  CCountedPointerCScriptDataBase_DeleteData_004b6ae0
+  CCountedPointerNInventoryCPerItemData_DeleteData_005c18e3
+  CCountedPointerNCameraModesCSubComponentBase_DeleteData_00850000
+  CCountedPointerNBankFileManagerCRetailBank_DeleteData_009a90b0
+  CCountedPointerCMeshBankStateBlock_DeleteData_00b3e1a0
+  CCountedPointerCEntityScriptBase_DeleteData_00cdee00
+  CCountedPointerCActiveEntityScriptBase_DeleteData_00ce1100
+  CConsole_SetConsoleTextColour_009eaa50
+  CConsole_SetConsoleHistoryWindowColour_009eaa80
+  CConsole_SetConsoleClientWindowColour_009eaab0
+  CConsole_SetConsoleScrollBarColour_009eab10
+  global_GFHardDiskError_00401b60
+  global_DoDirtyDisc_0041a710
+  CWorld_EAApplyAllScriptedMapBrushes_00629210
+  CWorld_LEASetEditorMode_0085cb80
+  CPlayer_UninitModeLookThroughWindow_00633410
+  CPlayer_UninitModeFreezeControls_00633590
+  CPlayer_UninitModeSpecialAbilityFreezeControls_006335a0
+  CPlayer_InitModeDead_006335b0
+  CPlayer_UninitModeDead_006335d0
+  CPlayer_UninitModeControlFreeCamera_00633650
+  CPlayer_UninitModeRebootGame_006336b0
+  CPlayer_InitModeControlSpirit_006336c0
+  CPlayer_InitModeFishing_00633760
+  CPlayer_InitModeDigging_00633790
+  CPlayer_UninitModeCreditsUI_00633b90
+  CPlayer_UninitModeBetting_00633ba0
+  CWorld_EAControlledCreatureUnfreezeControls_006291f0
+  CWorld_EAControlledCreatureStartThrowObject_00629220
+  CWorld_EAMoveHeroToRegion_00629260
+  CWorld_EAUpdateFrame_00629270
+  CWorld_EAFirstPersonViewStart_00629280
+  CWorld_EAFirstPersonTargeting_00629510
+  CWorld_EAControlledCreatureDeactivateLightning_00629530
+  CWorld_EATogglePassiveAggressiveMode_00629550
+  CWorld_EAToggleKillEverythingMode_00629570
+  global_GFIsSystemErrorFailure_00401bc0
+  NUISystemCIME_FilterMessage_00404ce0
+  global_PCQuitToFrontEnd_0047d289
+  NInventoryCItem_IsSlotEmpty_005bc46c
+  anonymousnamespace_CThingPhysicalSetAsMoving_004fb260
+  NHitLocationCodelets_HLCTrapDeactivate_008f5d00
+  CConsole_ConsoleRunStringBinding_009ecd40

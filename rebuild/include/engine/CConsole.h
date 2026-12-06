@@ -4,6 +4,16 @@
 #include "engine/CConsoleCommandLine.h"
 #include "engine/CInputEvent.h"
 #include "engine/CRGBColour.h"
+#ifdef FABLE_RETAIL_CCONSOLE_STRINGBINDINGS
+// (opt-in below: StringBindingMap as the Ego_r.pdb map<CCharString,CCharString>)
+#include "fable_string.h"
+#include "stlport/fable_map.h"
+#endif
+#if defined(FABLE_RETAIL_CCONSOLE_COLOUR_COMMANDS) || defined(FABLE_RETAIL_CCONSOLE_STRINGBINDINGS)
+// (opt-ins below: the handlers take the console arguments as std::vector<CGenericVar>)
+#include "stlport/fable_containers.h"
+#include "engine/CGenericVar.h"
+#endif
 class CFontBank;
 
 // FableWin complete TPI record 0xBCAD. Retail 009ECD80 gives the STLport
@@ -16,7 +26,15 @@ public:
     void RunScript(const CWideString&);                    // 009EC890.
 private:
     unsigned char KeyBindingMap[0xC];           // +0x04 TKeyBindingMap
+#ifdef FABLE_RETAIL_CCONSOLE_STRINGBINDINGS
+    // Opt-in (agent DEF, 2026-12-06, row 0x009ECD40 CConsole::ConsoleRunStringBinding): StringBindingMap typed as Ego_r.pdb types it,
+    // map<CCharString,CCharString> (the retail STLport map, 12 bytes, same offset +0x10; the row looks a name up in it with the out-of-line
+    // _M_find<CCharString> 0x009AB5D0 and compares the result with the header node `cmp eax,[esi]`). No layout change.
+    // Needs FABLE_RETAIL_CGENERICVAR_PASS27 (engine/CGenericVar.h: the CGenericVar model itself; its default branch is empty).
+    std::map<CCharString, CCharString> StringBindingMap;   // +0x10 TStringBindingMap
+#else
     unsigned char StringBindingMap[0xC];        // +0x10 TStringBindingMap
+#endif
     CConsoleCommandLine FrontCommandLine;       // +0x1C
     CConsoleCommandLine BackCommandLine;        // +0x2C
     CCharString HelpBarString;                  // +0x3C
@@ -42,6 +60,27 @@ private:
     CRGBColour TextColour;
     long CursorBlink;
     long CursorBlinkRate;
+#ifdef FABLE_RETAIL_CCONSOLE_COLOUR_COMMANDS
+    // Opt-in (agent DEF, 2026-12-06, rows 0x009EAA50 / 0x009EAA80 / 0x009EAAB0 / 0x009EAB10): declarations only, no layout change. The five
+    // colour console commands, public static __fastcall members (Ego_r.pdb + FableWin.pdb ?Set<Name>Colour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@
+    // V?$allocator@VCGenericVar@@@std@@@std@@@Z), registered by CConsole::Initialise 0x009ED190 (landed; reloc_bindings.tsv binds all five there).
+    // Needs FABLE_RETAIL_CGENERICVAR_PASS27 (engine/CGenericVar.h: the CGenericVar model itself; its default branch is empty).
+    // Each writes one of the colour members above (retail +0x80 / +0x84 / +0x88 / +0x8C / +0x90).
+public:
+    static void FABLE_FASTCALL SetConsoleHistoryWindowColour(CConsole&, const std::vector<CGenericVar>&);   // 0x009EAA80
+    static void FABLE_FASTCALL SetConsoleClientWindowColour(CConsole&, const std::vector<CGenericVar>&);    // 0x009EAAB0
+    static void FABLE_FASTCALL SetConsoleHelpWindowColour(CConsole&, const std::vector<CGenericVar>&);      // 0x009EAAE0 (landed, local model)
+    static void FABLE_FASTCALL SetConsoleScrollBarColour(CConsole&, const std::vector<CGenericVar>&);       // 0x009EAB10
+    static void FABLE_FASTCALL SetConsoleTextColour(CConsole&, const std::vector<CGenericVar>&);            // 0x009EAA50
+#endif
+#ifdef FABLE_RETAIL_CCONSOLE_STRINGBINDINGS
+    // (same opt-in) declarations only: Ego_r.pdb 0x00B40370 + FableWin.pdb 0x030B1230 ?ConsoleRunStringBinding@CConsole@@SIXAAV1@ABV?$vector@
+    // VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z (registered by CConsole::Initialise 0x009ED190) and Ego_r.pdb 0x00B3FC50 +
+    // FableWin.pdb 0x030AC6A0 ?RunTextCommand@CConsole@@QAEXABVCCharString@@@Z (out of line at 0x009EC710).
+public:
+    static void FABLE_FASTCALL ConsoleRunStringBinding(CConsole&, const std::vector<CGenericVar>&);   // 0x009ECD40
+    void RunTextCommand(const CCharString&);                                                          // 0x009EC710
+#endif
 #ifdef FABLE_RETAIL_CCONSOLE_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
 public:
     void Draw(class C2DBoxF const &);   // 0x009EA550 Ego_r.pdb / FableWin.pdb

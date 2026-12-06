@@ -1,0 +1,21 @@
+address	leaf	verdict	reason_or_blocker	headers_touched
+00419028	?DeleteData@?$CCountedPointer@VCFontBank@@@@SIXPAX@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+0042f887	?DeleteData@?$CCountedPointer@VCIEngine@@@@SIXPAX@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+00433cb5	?DeleteData@?$CCountedPointer@VCStartupDefinitionManager@@@@SIXPAX@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+0044eafd	?DeleteData@?$CCountedPointer@VCGameDefinitionManager@@@@SIXPAX@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+004b6ae0	?DeleteData@?$CCountedPointer@VCScriptDataBase@@@@SIXPAX@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+005c18e3	?DeleteData@?$CCountedPointer@VCPerItemData@NInventory@@@@SIXPAX@Z	RELOCATION_MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=??_GCPerItemData@NInventory@@QAEPAXI@Z->0x005C1537:UNBOUND	-
+00850000	?DeleteData@?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@SIXPAX@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+009a90b0	?DeleteData@?$CCountedPointer@VCRetailBank@NBankFileManager@@@@SIXPAX@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+00b3e1a0	?DeleteData@?$CCountedPointer@VCMeshBankStateBlock@@@@SIXPAX@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+00cdee00	?DeleteData@?$CCountedPointer@VCEntityScriptBase@@@@SIXPAX@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+00ce1100	?DeleteData@?$CCountedPointer@VCActiveEntityScriptBase@@@@SIXPAX@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+009eaa50	?SetConsoleTextColour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: FABLE_RETAIL_CGENERICVAR_GETULONG, FABLE_RETAIL_CCONSOLE_COLOUR_COMMANDS; objcheck2 relocs=-	engine/CConsole.h,engine/CGenericVar.h
+009eaa80	?SetConsoleHistoryWindowColour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: FABLE_RETAIL_CGENERICVAR_GETULONG, FABLE_RETAIL_CCONSOLE_COLOUR_COMMANDS; objcheck2 relocs=-	engine/CConsole.h,engine/CGenericVar.h
+009eaab0	?SetConsoleClientWindowColour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: FABLE_RETAIL_CGENERICVAR_GETULONG, FABLE_RETAIL_CCONSOLE_COLOUR_COMMANDS; objcheck2 relocs=-	engine/CConsole.h,engine/CGenericVar.h
+009eab10	?SetConsoleScrollBarColour@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: FABLE_RETAIL_CGENERICVAR_GETULONG, FABLE_RETAIL_CCONSOLE_COLOUR_COMMANDS; objcheck2 relocs=-	engine/CConsole.h,engine/CGenericVar.h
+00401b60	?GFHardDiskError@@YIXPBD@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+0041a710	?DoDirtyDisc@@YIXXZ	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+00629210	?EAApplyAllScriptedMapBrushes@CWorld@@QAEXPBVCGameEvent@@@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+0085cb80	?LEASetEditorMode@CWorld@@QAEXPBVCGameEvent@@@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
+00633410	?UninitModeLookThroughWindow@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	MATCH	strict headers + strict leaf, test PASS; my opt-ins: none; objcheck2 relocs=-	-
