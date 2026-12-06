@@ -25,6 +25,28 @@ public:
     std::vector<CBrainBehaviour> Behaviours;
     std::vector<CDefString> DisabledBehaviours;
     std::vector<CBrainUpdateZone> UpdateZones;
+#ifdef FABLE_RETAIL_CBRAINDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x00462E12 CBrainDef::Alloc): the static allocator ?Alloc@CBrainDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CBRAINDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x00462E12 CBrainDef::Alloc): declarations only, no layout change.
+    // ??0CBrainDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x00459A6F; Alloc reaches it by a tail `jmp` after operator new.
+    // R1: compiler-generated in Ego_r + FableWin
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CBrainDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CBrainDef@@UAEXAAVCPersistContext@@@Z 0x00466B37 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CBrainDef@@UAEXPBVCDefClassBase@@@Z 0x00462B10 (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CBrainDef@@UAEKXZ 0x00459A9E (Ego_r.pdb + FableWin.pdb)
+public:
+    CBrainDef();
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 // Native 0088BF30 indexes 12-byte behaviours from +3C and disabled names from +48.
 FABLE_STATIC_ASSERT_AT(881,offsetof(CBrainDef,Behaviours)==0x3c);

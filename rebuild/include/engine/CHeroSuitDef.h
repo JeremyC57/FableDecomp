@@ -23,6 +23,26 @@ class CHeroSuitDef:public CSubDefClassBase { public:std::map<EClothingSuitPart,l
     // CDefClassBase::Copy (`*this = *static_cast<const CHeroSuitDef*>(p)` through the implicit assignment). Declaration only; no layout change.
     virtual void Copy(const CDefClassBase*);
 #endif
+#ifdef FABLE_RETAIL_CHEROSUITDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x004E2809 CHeroSuitDef::Alloc): the static allocator ?Alloc@CHeroSuitDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CHEROSUITDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x004E2809 CHeroSuitDef::Alloc): declarations only, no layout change.
+    // ??0CHeroSuitDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x004E0900; Alloc reaches it by a tail `jmp` after operator new.
+    // R1: compiler-generated in Ego_r + FableWin
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CHeroSuitDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CHeroSuitDef@@UAEXAAVCPersistContext@@@Z 0x004E55F1 (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CHeroSuitDef@@UAEKXZ 0x004E091A (FableWin.pdb name set only: one PDB)
+public:
+    CHeroSuitDef();
+    virtual void Transfer(CPersistContext&);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #endif
 FABLE_STATIC_ASSERT_AT(16, offsetof(CHeroSuitDef,SuitParts)==0x28);

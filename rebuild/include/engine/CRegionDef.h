@@ -48,6 +48,23 @@ public:
 // ?Alloc@CRegionDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
 public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 #endif
+#ifdef FABLE_RETAIL_CREGIONDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x0045D2B8 CRegionDef::Alloc): declarations only, no layout change.
+    // ??0CRegionDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x004564B5; Alloc reaches it by a tail `jmp` after operator new.
+    // R1: compiler-generated in Ego_r + FableWin
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CRegionDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CRegionDef@@UAEXAAVCPersistContext@@@Z 0x004715AB (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CRegionDef@@UAEXPBVCDefClassBase@@@Z 0x0045CE43 (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CRegionDef@@UAEKXZ 0x004564E5 (FableWin.pdb name set only: one PDB)
+public:
+    CRegionDef();
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(47, offsetof(CRegionDef, EnvironmentTheme) == 0x3c);
 FABLE_STATIC_ASSERT_AT(48, offsetof(CRegionDef, PreventHeroWeaponUse) == 0x70);

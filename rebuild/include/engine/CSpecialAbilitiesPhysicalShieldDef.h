@@ -45,6 +45,26 @@ public:
     float FadeOutPhysicalShieldTimeSecs;
     std::vector<float> ManaDamage;
     bool ShieldCoversCarriedItems;
+#ifdef FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x004600AD CSpecialAbilitiesPhysicalShieldDef::Alloc): declarations only, no layout change.
+    // ??0CSpecialAbilitiesPhysicalShieldDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x00457776; Alloc reaches it by a tail `jmp` after operator new.
+    // R1: compiler-generated in Ego_r + FableWin
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CSpecialAbilitiesPhysicalShieldDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CSpecialAbilitiesPhysicalShieldDef@@UAEXAAVCPersistContext@@@Z 0x00465390 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CSpecialAbilitiesPhysicalShieldDef@@UAEXPBVCDefClassBase@@@Z 0x0045FEDE (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CSpecialAbilitiesPhysicalShieldDef@@UAEKXZ 0x00457829 (FableWin.pdb name set only: one PDB)
+    // Also ?Alloc@CSpecialAbilitiesPhysicalShieldDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb): FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_ALLOC
+    // declares it only in the flat (non-_PASS26) branch, so this retail branch declares it here.
+public:
+    static class CDefClassBase* FABLE_FASTCALL Alloc();
+    CSpecialAbilitiesPhysicalShieldDef();
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(900,sizeof(CSpecialAbilitiesPhysicalShieldDef)==0x148);
 #else

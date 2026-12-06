@@ -1,0 +1,22 @@
+address	class	verdict	reason_or_blocker	headers_touched
+0044f644	CInventoryItemDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CINVENTORYITEMDEF_DEF_OVERRIDES	engine/CInventoryItemDef.h
+0044c065	CThingCreatureDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTHINGCREATUREDEF_DEF_OVERRIDES	engine/CThingCreatureDef.h
+0044c0f0	CThingBaseDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES	engine/CThingBaseDef.h
+00459308	CThingBuildingDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTHINGBUILDINGDEF_DEF_OVERRIDES	engine/CThingBuildingDef.h
+00459423	CThingHolySiteDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTHINGHOLYSITEDEF_DEF_OVERRIDES	engine/CThingHolySiteDef.h
+00459458	CThingMarkerDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTHINGMARKERDEF_DEF_OVERRIDES	engine/CThingMarkerDef.h
+004594cd	CThingVillageDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTHINGVILLAGEDEF_DEF_OVERRIDES	engine/CThingVillageDef.h
+00459502	CThingPhysicalSwitchDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTHINGPHYSICALSWITCHDEF_DEF_OVERRIDES	engine/CThingPhysicalSwitchDef.h
+004627dc	CThingShotDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTHINGSHOTDEF_DEF_OVERRIDES	engine/CThingShotDef.h
+004627f5	CThingObjectDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0044fd00	CCombatAbilityBlockCounterAttackDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCOMBATABILITYATTACKBASE_TRANSFER, FABLE_RETAIL_CCOMBATABILITYBLOCKCOUNTERATTACKDEF_DEF_OVERRIDES	engine/CCombatAbilityAttackBase.h,engine/CCombatAbilityBlockCounterAttackDef.h
+0044fd3f	CCombatAbilityFlourishCounterAttackDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCOMBATABILITYATTACKBASE_TRANSFER, FABLE_RETAIL_CCOMBATABILITYFLOURISHCOUNTERATTACKDEF_DEF_OVERRIDES	engine/CCombatAbilityAttackBase.h,engine/CCombatAbilityFlourishCounterAttackDef.h
+0044fd7e	CCombatAbilityGetHitCounterAttackDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCOMBATABILITYATTACKBASE_TRANSFER, FABLE_RETAIL_CCOMBATABILITYGETHITCOUNTERATTACKDEF_DEF_OVERRIDES	engine/CCombatAbilityAttackBase.h,engine/CCombatAbilityGetHitCounterAttackDef.h
+0044c08a	CCreatureDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCREATUREDEF_DEF_OVERRIDES	engine/CCreatureDef.h
+00463109	NUISystem::CUILocaleGraphicsDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0045cbcd	CHeroAbilityDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CHEROABILITYDEF_DEF_OVERRIDES	engine/CHeroAbilityDef.h
+0045c769	CCreatureGenerationFamilyDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCREATUREGENERATIONFAMILYDEF_DEF_OVERRIDES	engine/CCreatureGenerationFamilyDef.h
+0045fec5	CSpecialAbilitiesEnflameDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_DEF_OVERRIDES	engine/CSpecialAbilitiesEnflameDef.h
+0045fe0d	CSpecialAbilitiesForcePushDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSPECIALABILITIESFORCEPUSHDEF_DEF_OVERRIDES	engine/CSpecialAbilitiesForcePushDef.h
+
+0x0045C5C1 CThingNoiseDef is not in this payload: it is parked in batches/b4/pending_R5/ (Option S thin include of the landed unit 0x0045C5F6; RULINGS_NEEDED R5). It graded RELOCATION_MATCH + PASS there.

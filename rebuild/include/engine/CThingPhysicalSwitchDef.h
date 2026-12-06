@@ -27,6 +27,21 @@ public:
     virtual void Copy(const CDefClassBase*);
     CThingPhysicalSwitchDef& operator=(const CThingPhysicalSwitchDef&);
 #endif
+#ifdef FABLE_RETAIL_CTHINGPHYSICALSWITCHDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x00459502 CThingPhysicalSwitchDef::Alloc): declarations only, no layout change.
+    // ??0CThingPhysicalSwitchDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x00454F7C; Alloc reaches it by a tail `jmp` after operator new.
+    // R1: compiler-generated in Ego_r + FableWin
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CThingPhysicalSwitchDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CThingPhysicalSwitchDef@@UAEXAAVCPersistContext@@@Z 0x00454FC3 (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CThingPhysicalSwitchDef@@UAEKXZ 0x00454FBD (FableWin.pdb name set only: one PDB)
+public:
+    CThingPhysicalSwitchDef();
+    virtual void Transfer(CPersistContext&);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #ifdef FABLE_RETAIL_CTHINGBASEDEF
 FABLE_STATIC_ASSERT_AT(18, sizeof(CThingPhysicalSwitchDef)==0x94);

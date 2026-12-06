@@ -40,5 +40,27 @@ public:
     CDefString EndAttackeeSound;                                                 // +0x11C
     float LightningThemeTransitionInSecs;                                        // +0x120
     float LightningThemeTransitionOutSecs;                                       // +0x124
+#ifdef FABLE_RETAIL_CSPECIALABILITIESLIGHTNINGSPELLDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x00460439 CSpecialAbilitiesLightningSpellDef::Alloc): the static allocator ?Alloc@CSpecialAbilitiesLightningSpellDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CSPECIALABILITIESLIGHTNINGSPELLDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x00460439 CSpecialAbilitiesLightningSpellDef::Alloc): declarations only, no layout change.
+    // ??0CSpecialAbilitiesLightningSpellDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x00457B8B; Alloc reaches it by a tail `jmp` after operator new.
+    // R1: compiler-generated in Ego_r + FableWin
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CSpecialAbilitiesLightningSpellDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CSpecialAbilitiesLightningSpellDef@@UAEXAAVCPersistContext@@@Z 0x0046A568 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CSpecialAbilitiesLightningSpellDef@@UAEXPBVCDefClassBase@@@Z 0x0046029F (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CSpecialAbilitiesLightningSpellDef@@UAEKXZ 0x00457C7E (Ego_r.pdb + FableWin.pdb)
+public:
+    CSpecialAbilitiesLightningSpellDef();
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #endif

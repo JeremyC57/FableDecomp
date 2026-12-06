@@ -23,6 +23,21 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CTHINGHOLYSITEDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x00459423 CThingHolySiteDef::Alloc): declarations only, no layout change.
+    // ??0CThingHolySiteDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x00454D9E; Alloc reaches it by a tail `jmp` after operator new.
+    // R1: compiler-generated in Ego_r + FableWin
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CThingHolySiteDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CThingHolySiteDef@@UAEXAAVCPersistContext@@@Z 0x00454DCB (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CThingHolySiteDef@@UAEXPBVCDefClassBase@@@Z 0x00464498 (Ego_r.pdb + FableWin.pdb)
+public:
+    CThingHolySiteDef();
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 #ifdef FABLE_RETAIL_CTHINGBASEDEF
 FABLE_STATIC_ASSERT_AT(15, sizeof(CThingHolySiteDef)==0x80);                // the typed (4-aligned) retail CThingBaseDef; the opaque one is 1-aligned

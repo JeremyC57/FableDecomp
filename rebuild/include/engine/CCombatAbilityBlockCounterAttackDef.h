@@ -7,7 +7,16 @@
 #ifdef FABLE_RETAIL_CCOMBATABILITYBLOCKCOUNTERATTACKDEF_ALLOC
 // Opt-in (wfE11, 2026-11-15, row 0x0044C72B CGameDefinitionManager::InitAndCompile, which registers its address): the static allocator
 // ?Alloc@CCombatAbilityBlockCounterAttackDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
+#ifdef FABLE_RETAIL_CCOMBATABILITYBLOCKCOUNTERATTACKDEF_DEF_OVERRIDES
+// Opt-in (agent DEF, 2026-12-06, round two, row 0x0044FD00 CCombatAbilityBlockCounterAttackDef::Alloc): declarations only, no layout change; keeps the ALLOC declaration.
+// ??0CCombatAbilityBlockCounterAttackDef@@QAE@XZ (FableWin.pdb name set only: one PDB) is the landed out-of-line default constructor 0x0044C535, reached by a tail `jmp`;
+// both PDBs' type records list it user-declared. Overrides both PDBs' CCombatAbilityBlockCounterAttackDef records declare, at the RTTI vftable placement
+// (ghidra_out/labels_rtti_port.tsv; symbols in the FableWin.pdb name set, one PDB unless noted): ?Copy@CCombatAbilityBlockCounterAttackDef@@UAEXPBVCDefClassBase@@@Z 0x00454AB2 (also Ego_r.pdb), ?GetSizeofClass@CCombatAbilityBlockCounterAttackDef@@UAEKXZ 0x0044C549.
+// Transfer comes from CCombatAbilityAttackBase (FABLE_RETAIL_CCOMBATABILITYATTACKBASE_TRANSFER).
+class CCombatAbilityBlockCounterAttackDef:public CCombatAbilityAttackBase {public: static class CDefClassBase* FABLE_FASTCALL Alloc(); CCombatAbilityBlockCounterAttackDef(); virtual void Copy(const CDefClassBase*); virtual unsigned long GetSizeofClass();};
+#else
 class CCombatAbilityBlockCounterAttackDef:public CCombatAbilityAttackBase {public: static class CDefClassBase* FABLE_FASTCALL Alloc();};
+#endif
 #else
 class CCombatAbilityBlockCounterAttackDef:public CCombatAbilityAttackBase {};
 #endif

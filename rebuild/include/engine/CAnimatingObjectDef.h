@@ -24,6 +24,26 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CANIMATINGOBJECTDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x004EBA6E CAnimatingObjectDef::Alloc): the static allocator ?Alloc@CAnimatingObjectDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CANIMATINGOBJECTDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x004EBA6E CAnimatingObjectDef::Alloc): declarations only, no layout change.
+    // ??0CAnimatingObjectDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x004EA1F0; Alloc reaches it by a tail `jmp` after operator new.
+    // R1: compiler-generated in Ego_r + FableWin
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CAnimatingObjectDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CAnimatingObjectDef@@UAEXAAVCPersistContext@@@Z 0x004ED459 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CAnimatingObjectDef@@UAEXPBVCDefClassBase@@@Z 0x004EBBF2 (Ego_r.pdb + FableWin.pdb)
+public:
+    CAnimatingObjectDef();
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 #pragma pack(pop)
 #endif // FABLE_ENGINE_CANIMATINGOBJECTDEF_H

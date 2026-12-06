@@ -77,6 +77,22 @@ public:
     CHeroAbilityStatWeight RadiusWeight;                             // +0xd0
     CFloatRange RadiusSpread;                                        // +0xdc
     bool AGhostIsWhatIBe;                                            // +0xe4
+#ifdef FABLE_RETAIL_CCREATUREDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x0044C08A CCreatureDef::Alloc): declarations only, no layout change.
+    // ??0CCreatureDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x006765A0; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records list this default ctor as user-declared (not compiler-generated), as declared here.
+    // CDefClassBase pure-virtual overrides that both PDBs' CCreatureDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Copy@CCreatureDef@@UAEXPBVCDefClassBase@@@Z 0x00676A50 (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CCreatureDef@@UAEKXZ 0x006768C0 (FableWin.pdb name set only: one PDB)
+    // Also the static allocator ?Alloc@CCreatureDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb): FABLE_RETAIL_CCREATUREDEF_ALLOC declares it
+    // only in the other (non-_TRANSFER) branch, so this branch (the original-member retail layout, Codex pass 22) declares it here.
+public:
+    static class CDefClassBase* FABLE_FASTCALL Alloc();
+    CCreatureDef();
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #else
 class CCreatureDef : public CSubDefClassBase {

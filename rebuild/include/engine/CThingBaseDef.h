@@ -74,6 +74,14 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 public:
     CThingBaseDef& operator=(const CThingBaseDef&);
 #endif
+#ifdef FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x0044C0F0 CThingBaseDef::Alloc): declarations only, no layout change.
+    // CDefClassBase pure-virtual overrides that both PDBs' CThingBaseDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Copy@CThingBaseDef@@UAEXPBVCDefClassBase@@@Z 0x00677390 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 #else
 class CThingBaseDef : public CParentDefClassBase {

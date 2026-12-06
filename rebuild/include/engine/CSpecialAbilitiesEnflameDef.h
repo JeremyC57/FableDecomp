@@ -39,5 +39,18 @@ public:
     virtual void Copy(const CDefClassBase*);
     CSpecialAbilitiesEnflameDef& operator=(const CSpecialAbilitiesEnflameDef&);
 #endif
+#ifdef FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x0045FEC5 CSpecialAbilitiesEnflameDef::Alloc): declarations only, no layout change.
+    // ??0CSpecialAbilitiesEnflameDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x00457716; Alloc reaches it by a tail `jmp` after operator new.
+    // R1: compiler-generated in Ego_r + FableWin
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CSpecialAbilitiesEnflameDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?GetSizeofClass@CSpecialAbilitiesEnflameDef@@UAEKXZ 0x00457738 (Ego_r.pdb + FableWin.pdb)
+public:
+    CSpecialAbilitiesEnflameDef();
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #endif

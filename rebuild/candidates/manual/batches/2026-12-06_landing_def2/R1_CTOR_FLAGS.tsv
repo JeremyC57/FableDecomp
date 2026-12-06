@@ -1,0 +1,220 @@
+alloc_address	class	shape	ctor_address	ctor_address_source	Ego_r_default_ctor	FableWin_default_ctor
+0044c065	CThingCreatureDef	tailjmp	00670f70	Alloc tail jmp target (pool callees)	user-declared	user-declared
+0044c08a	CCreatureDef	tailjmp	006765a0	Alloc tail jmp target (pool callees)	user-declared	user-declared
+0044c0f0	CThingBaseDef	tailjmp	006772d0	Alloc tail jmp target (pool callees)	user-declared	user-declared
+0044c2e8	COpinionReactionManagerDef	tailjmp	00679560	Alloc tail jmp target (pool callees)	user-declared	user-declared
+0044f644	CInventoryItemDef	tailjmp	0044c108	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0044f67c	CPhysicsDef	inline	0044c146	manifest row named CPhysicsDef::CPhysicsDef	compiler-generated	compiler-generated
+0044f73d	CCarrySlotDef	tailjmp	0044c1dc	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0044f775	CSmashableDef	tailjmp	0044c213	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0044f7ad	CActionUseDef	tailjmp	0044c253	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0044f7e5	CHeroMarriageDef	tailjmp	0044c29c	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0044f85f	CSpecialAbilitiesDrainLifeDataDef	inline	0044c301	manifest row named CSpecialAbilitiesDrainLifeDataDef::CSpecialAbilitiesDrainLifeDataDef	compiler-generated	compiler-generated
+0044f8a5	CSpecialAbilitiesForcePushDataDef	inline	0044c317	manifest row named CSpecialAbilitiesForcePushDataDef::CSpecialAbilitiesForcePushDataDef	compiler-generated	compiler-generated
+0044f8eb	CCreatureStatsDef	inline	0044c32d	manifest row named CCreatureStatsDef::CCreatureStatsDef	compiler-generated	compiler-generated
+0044f931	CCoopSpiritDef	tailjmp	0044c343	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0044f9af	CBonusItemDef	inline	0044c37e	manifest row named CBonusItemDef::CBonusItemDef	compiler-generated	compiler-generated
+0044f9f5	CHeroTitleDef	inline	0044c394	manifest row named CHeroTitleDef::CHeroTitleDef	compiler-generated	compiler-generated
+0044fa3b	CTattooDef	tailjmp	0044c3aa	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0044fa96	CHairCardDef	inline	0044c3d8	manifest row named CHairCardDef::CHairCardDef	compiler-generated	compiler-generated
+0044fd00	CCombatAbilityBlockCounterAttackDef	tailjmp	0044c535	Alloc tail jmp target (pool callees)	user-declared	user-declared
+0044fd3f	CCombatAbilityFlourishCounterAttackDef	tailjmp	0044c54d	Alloc tail jmp target (pool callees)	user-declared	user-declared
+0044fd7e	CCombatAbilityGetHitCounterAttackDef	tailjmp	0044c565	Alloc tail jmp target (pool callees)	user-declared	user-declared
+0044fdbd	CCombatAbilityStrafeDef	tailjmp	0044c57d	Alloc tail jmp target (pool callees)	user-declared	user-declared
+0044fdfc	CCombatAbilityUseProjectileWeaponDef	tailjmp	0044c59d	Alloc tail jmp target (pool callees)	user-declared	user-declared
+0044fe3b	CDragonActionSwoopDef	inline	0044c5bd	manifest row named CDragonActionSwoopDef::CDragonActionSwoopDef	compiler-generated	compiler-generated
+0044fe81	CDragonActionNapalmDef	inline	0044c5d3	manifest row named CDragonActionNapalmDef::CDragonActionNapalmDef	compiler-generated	compiler-generated
+0044ff0d	CAugmentationDef	inline	0044c5ff	manifest row named CAugmentationDef::CAugmentationDef	compiler-generated	compiler-generated
+0044ff53	CAbilityDef	inline	0044c615	manifest row named CAbilityDef::CAbilityDef	compiler-generated	compiler-generated
+0044ff99	CJackDragonDef	inline	0044c62b	manifest row named CJackDragonDef::CJackDragonDef	compiler-generated	compiler-generated
+0044ffdf	CBriarRoseDef	inline	0044c641	manifest row named CBriarRoseDef::CBriarRoseDef	compiler-generated	compiler-generated
+00450025	CSnowTrollDef	inline	0044c657	manifest row named CSnowTrollDef::CSnowTrollDef	compiler-generated	compiler-generated
+0045006b	CGuildMasterDef	inline	0044c66d	manifest row named CGuildMasterDef::CGuildMasterDef	compiler-generated	compiler-generated
+004500b1	CSummonerDef	inline	0044c683	manifest row named CSummonerDef::CSummonerDef	compiler-generated	compiler-generated
+004500f7	CExplosiveTrailDef	inline	0044c699	manifest row named CExplosiveTrailDef::CExplosiveTrailDef	compiler-generated	compiler-generated
+00450b55	CThingMultiArrowShotDef	inline	0044f607	manifest row named CThingMultiArrowShotDef::CThingMultiArrowShotDef	compiler-generated	compiler-generated
+00453b92	CHitLocationsDef	tailjmp	0045264e	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004545d8	CDegradableDef	tailjmp	00453867	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004546f5	CTargetingDef	tailjmp	004538cb	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004549ea	CCombatAbilityBlockUnarmedAttackDef	tailjmp	00453e6a	Alloc tail jmp target (pool callees)	user-declared	user-declared
+00454a1c	CCombatAbilityBlockLightWeaponAttackDef	tailjmp	00453e84	Alloc tail jmp target (pool callees)	user-declared	user-declared
+00454a4e	CCombatAbilityBlockHeavyWeaponAttackDef	tailjmp	00453e9e	Alloc tail jmp target (pool callees)	user-declared	user-declared
+00454a80	CCombatAbilityBlockProjectileWeaponAttackDef	tailjmp	00453eb8	Alloc tail jmp target (pool callees)	user-declared	user-declared
+00456037	CSpecialEffectsDef	tailjmp	00454629	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00456397	CTextureReplacementDef	tailjmp	00454673	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004563e8	CAppearanceModifierDef	tailjmp	004546af	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00459308	CThingBuildingDef	tailjmp	00454b5f	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00459423	CThingHolySiteDef	tailjmp	00454d9e	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00459458	CThingMarkerDef	tailjmp	00454df4	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045948d	CThingSwitchDef	inline	00454eff	manifest row named CThingSwitchDef::CThingSwitchDef	compiler-generated	compiler-generated
+004594cd	CThingVillageDef	tailjmp	00454f32	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00459502	CThingPhysicalSwitchDef	tailjmp	00454f7c	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045bd24	CInventoryDef	tailjmp	004550ac	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045bd8d	CInventoryCategoryDef	inline	00455572	manifest row named CInventoryCategoryDef::CInventoryCategoryDef	compiler-generated	compiler-generated
+0045bde9	CMessageEventDef	inline	004556b8	manifest row named CMessageEventDef::CMessageEventDef	compiler-generated	compiler-generated
+0045be0d	CSkyDef	tailjmp	00455876	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045c0c8	CEnvironmentDef	tailjmp	004558bf	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045c0e1	CEnvironmentThemeDaySetDef	tailjmp	00455c43	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045c0f7	CEngineLocalDetailGeneratorDef	tailjmp	00455c8a	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045c2ca	CMaterialDef	tailjmp	00455cd1	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045c4f4	CCombatTypeDef	tailjmp	00455da3	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045c50d	CSimVoicesDef	tailjmp	00455e72	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045c5c1	CThingNoiseDef	tailjmp	00455ef0	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045c769	CCreatureGenerationFamilyDef	tailjmp	00455fca	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045cbcd	CHeroAbilityDef	tailjmp	0045604d	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045cbe6	CHeroStatsDef	tailjmp	004560e1	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045cdf0	CEntitySoundDef	tailjmp	0045647d	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045d2b8	CRegionDef	tailjmp	004564b5	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045d329	CFactionDef	tailjmp	004564eb	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045d4d9	CCameraModeDef	inline	0045654c	manifest row named CCameraModeDef::CCameraModeDef	compiler-generated	compiler-generated
+0045d562	CCameraManagerDef	tailjmp	00456795	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045d5aa	CCameraManagerSetDef	inline	00456802	manifest row named CCameraManagerSetDef::CCameraManagerSetDef	compiler-generated	compiler-generated
+0045d613	CHeroPostcardGeneratorDef	inline	0045686d	manifest row named CHeroPostcardGeneratorDef::CHeroPostcardGeneratorDef	compiler-generated	compiler-generated
+0045d70b	CExpressionDef	tailjmp	00456964	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045de51	COpinionReactionMaskDef	tailjmp	00456ce1	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045e2d3	COpinionDeedMaskDef	tailjmp	00456d25	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045e53c	COpinionDeedEffectsDef	tailjmp	00456d69	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045e5f9	CCombatDialogueDef	inline	00456de3	manifest row named CCombatDialogueDef::CCombatDialogueDef	compiler-generated	compiler-generated
+0045e645	CVillagerInteractionsDef	tailjmp	00456f09	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045e7b9	COpinionPersonalityDef	tailjmp	00456f71	Alloc tail jmp target (pool callees)	user-declared	user-declared
+0045f15f	COpinionSourceDef	tailjmp	00456ffe	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045f617	CSpecialAbilitiesAssassinRushDef	tailjmp	00457073	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045f6f8	CSpecialAbilitiesBattleChargeDef	tailjmp	004570d3	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045f836	CSpecialAbilitiesMultiArrowDef	tailjmp	0045725b	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045faa3	CSpecialAbilitiesBerserkDef	tailjmp	004572ce	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045fd35	CSpecialAbilitiesBulletTimeDef	tailjmp	00457537	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045fe0d	CSpecialAbilitiesForcePushDef	tailjmp	0045767e	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0045fec5	CSpecialAbilitiesEnflameDef	tailjmp	00457716	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004600ad	CSpecialAbilitiesPhysicalShieldDef	tailjmp	00457776	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00460116	CSpecialAbilitiesDrainLifeDef	tailjmp	004578de	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0046016a	CSpecialAbilitiesHealLifeDef	tailjmp	00457973	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004601c1	CSpecialAbilitiesGhostSwordDef	inline	004579f7	manifest row named CSpecialAbilitiesGhostSwordDef::CSpecialAbilitiesGhostSwordDef	compiler-generated	compiler-generated
+0046023b	CSpecialAbilitiesTurncoatSpellDef	tailjmp	00457a83	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00460289	CSpecialAbilitiesFireballSpellDef	tailjmp	00457b35	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00460439	CSpecialAbilitiesLightningSpellDef	tailjmp	00457b8b	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004604b4	CSpecialAbilitiesSummonSpellDef	tailjmp	00457da9	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00460502	CSpecialAbilitiesBurntEffectDef	tailjmp	00457e3a	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0046056e	CSpecialAbilitiesElectrocutedEffectDef	tailjmp	00457e90	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004605bc	CSpecialAbilitiesDrunkennessDef	inline	00457efd	manifest row named CSpecialAbilitiesDrunkennessDef::CSpecialAbilitiesDrunkennessDef	compiler-generated	compiler-generated
+0046063c	CSpecialAbilitiesThunderLightningStormDef	tailjmp	00457f73	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004608a8	CSpecialAbilitiesDivineWrathDef	tailjmp	00458033	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004609fb	CSpecialAbilitiesUnholyPowerDef	tailjmp	004581f8	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00460a46	CSpecialAbilitiesCreatureTintDef	tailjmp	004583bd	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00461188	CSoundDef	tailjmp	00458413	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004611c0	CAttackPatternDef	tailjmp	004584c7	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00461329	CObjectFamilyDef	tailjmp	0045851d	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004615e5	CArmourDef	tailjmp	00458573	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00461b82	CHitLocationDef	tailjmp	004585e0	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00461ebd	CCombatSequenceDef	tailjmp	004588a5	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00461f17	CLightningDef	inline	004588fb	manifest row named CLightningDef::CLightningDef	compiler-generated	compiler-generated
+00461f5e	CGlobalDef	tailjmp	00458994	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00462433	CHeroCombatDef	tailjmp	00458aa7	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004625e2	CMeleeCombatAbilityDef	tailjmp	00458c19	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00462654	CMeleeCombatKnockdownEffects	inline	00458c87	manifest row named CMeleeCombatKnockdownEffects::CMeleeCombatKnockdownEffects	compiler-generated	compiler-generated
+004627dc	CThingShotDef	tailjmp	00458d3f	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004627f5	CThingObjectDef	tailjmp	00459102	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00462827	CCreatureAbilityDef	inline	0045933d	manifest row named CCreatureAbilityDef::CCreatureAbilityDef	compiler-generated	compiler-generated
+00462864	CThingGroupDef	inline	00459537	manifest row named CThingGroupDef::CThingGroupDef	compiler-generated	compiler-generated
+004628a7	CPlayerDef	inline	0045956c	manifest row named CPlayerDef::CPlayerDef	compiler-generated	compiler-generated
+00462945	CPlayerMovementDef	inline	004595ff	manifest row named CPlayerMovementDef::CPlayerMovementDef	compiler-generated	compiler-generated
+00462995	CSimBuildingDef	inline	004596ee	manifest row named CSimBuildingDef::CSimBuildingDef	compiler-generated	compiler-generated
+00462ae9	CEngineThemeDef	inline	00459783	manifest row named CEngineThemeDef::CEngineThemeDef	compiler-generated	compiler-generated
+00462e12	CBrainDef	tailjmp	00459a6f	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00462f7d	CPlayerInventoryDef	tailjmp	00459af3	Alloc tail jmp target (pool callees)	user-declared	user-declared
+00462f93	CPlayerGuiDef	tailjmp	00459bb6	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+00463109	NUISystem::CUILocaleGraphicsDef	tailjmp	0045a0ee	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+0046cde6	CAppearanceDef	tailjmp	0046a130	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004d4e07	CAIScratchpadDef	tailjmp	007abb30	Alloc tail jmp target (pool callees)	user-declared (private)	user-declared (private)
+004d7ba1	CWifeDef	inline	004d3291	manifest row named CWifeDef::CWifeDef	compiler-generated	compiler-generated
+004d7be7	CDoorDef	inline	004d330a	manifest row named CDoorDef::CDoorDef	compiler-generated	compiler-generated
+004d7c2d	CKickableDef	inline	004d33b0	manifest row named CKickableDef::CKickableDef	compiler-generated	compiler-generated
+004d7c73	CLightDef	inline	004d33c6	manifest row named CLightDef::CLightDef	compiler-generated	compiler-generated
+004d7cb9	CSpotLightDef	inline	004d340c	manifest row named CSpotLightDef::CSpotLightDef	compiler-generated	compiler-generated
+004d7cff	CHeroDef	inline	004d3452	manifest row named CHeroDef::CHeroDef	compiler-generated	compiler-generated
+004d7eb6	CPerceivedThingDef	inline	004d35cc	manifest row named CPerceivedThingDef::CPerceivedThingDef	compiler-generated	compiler-generated
+004d7efc	CStealthDef	inline	004d3642	manifest row named CStealthDef::CStealthDef	compiler-generated	compiler-generated
+004d7f7b	CTrophyDef	tailjmp	004d36fe	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004d809e	CExplodingObjectDef	inline	004d38b7	manifest row named CExplodingObjectDef::CExplodingObjectDef	compiler-generated	compiler-generated
+004d80e4	CLookDef	inline	004d3926	manifest row named CLookDef::CLookDef	compiler-generated	compiler-generated
+004d835a	CEnemyDef	inline	004d3dc9	manifest row named CEnemyDef::CEnemyDef	compiler-generated	compiler-generated
+004d83d9	COpinionOfHeroDef	tailjmp	004d3f83	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004d8411	CShopItemDef	tailjmp	004d405a	Alloc tail jmp target (pool callees)	user-declared	user-declared
+004d84c8	CTimeAppearanceFadeDef	inline	004d4144	manifest row named CTimeAppearanceFadeDef::CTimeAppearanceFadeDef	compiler-generated	compiler-generated
+004d8547	CGiftDef	inline	004d4199	manifest row named CGiftDef::CGiftDef	compiler-generated	compiler-generated
+004d8671	CHighlightItemDef	inline	004d4578	manifest row named CHighlightItemDef::CHighlightItemDef	compiler-generated	compiler-generated
+004d86f0	CHeroCentreDef	inline	004d462a	manifest row named CHeroCentreDef::CHeroCentreDef	compiler-generated	compiler-generated
+004d8736	CBoastingPodiumDef	inline	004d46e3	manifest row named CBoastingPodiumDef::CBoastingPodiumDef	compiler-generated	compiler-generated
+004d8799	CShipDef	inline	004d488b	manifest row named CShipDef::CShipDef	compiler-generated	compiler-generated
+004d8818	CExpressionSubDef	inline	004d4b85	manifest row named CExpressionSubDef::CExpressionSubDef	compiler-generated	compiler-generated
+004d89ec	CGuardDef	inline	004d4ffd	manifest row named CGuardDef::CGuardDef	compiler-generated	compiler-generated
+004d8a32	CActivateQuestDef	tailjmp	004d5056	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004d8a6a	CCrateStackDef	inline	004d50a0	manifest row named CCrateStackDef::CCrateStackDef	compiler-generated	compiler-generated
+004d8ab0	COverheadDisplayDef	inline	004d5116	manifest row named COverheadDisplayDef::COverheadDisplayDef	compiler-generated	compiler-generated
+004d8af6	CTavernTableDef	inline	004d512c	manifest row named CTavernTableDef::CTavernTableDef	compiler-generated	compiler-generated
+004d8be1	CTavernDef	inline	004d51ff	manifest row named CTavernDef::CTavernDef	compiler-generated	compiler-generated
+004d8c91	CDrunkennessDef	inline	004d52e8	manifest row named CDrunkennessDef::CDrunkennessDef	compiler-generated	compiler-generated
+004d8d10	CFireballSpellLevelDef	inline	004d537c	manifest row named CFireballSpellLevelDef::CFireballSpellLevelDef	compiler-generated	compiler-generated
+004d8d56	CThingDrainLifeShotDef	inline	004d5392	manifest row named CThingDrainLifeShotDef::CThingDrainLifeShotDef	compiler-generated	compiler-generated
+004d8ec5	CGoldDef	inline	004d583d	manifest row named CGoldDef::CGoldDef	compiler-generated	compiler-generated
+004d8f0b	CCoinGameObstacleDef	inline	004d5969	manifest row named CCoinGameObstacleDef::CCoinGameObstacleDef	compiler-generated	compiler-generated
+004d8f51	CTavernGameCoinBaseDef	inline	004d597f	manifest row named CTavernGameCoinBaseDef::CTavernGameCoinBaseDef	compiler-generated	compiler-generated
+004d8f97	CTavernGameCoinGolfDef	inline	004d59c8	manifest row named CTavernGameCoinGolfDef::CTavernGameCoinGolfDef	compiler-generated	compiler-generated
+004d9047	CDecapitationDef	inline	004d5b03	manifest row named CDecapitationDef::CDecapitationDef	compiler-generated	compiler-generated
+004d90c6	CWallMountEffectsDef	inline	004d5c31	manifest row named CWallMountEffectsDef::CWallMountEffectsDef	compiler-generated	compiler-generated
+004d910c	CFishDef	inline	004d5c77	manifest row named CFishDef::CFishDef	compiler-generated	compiler-generated
+004d9152	CTeleporterDef	inline	004d5cbd	manifest row named CTeleporterDef::CTeleporterDef	compiler-generated	compiler-generated
+004d9198	CHeroSpecialMovementDef	inline	004d5d83	manifest row named CHeroSpecialMovementDef::CHeroSpecialMovementDef	compiler-generated	compiler-generated
+004d91de	CResurrectionItemDef	inline	004d5dac	manifest row named CResurrectionItemDef::CResurrectionItemDef	compiler-generated	compiler-generated
+004d9224	CKrakenTentacleDef	inline	004d5dd5	manifest row named CKrakenTentacleDef::CKrakenTentacleDef	compiler-generated	compiler-generated
+004d926a	CAICreatureWillPowerIndicatorDef	inline	004d5dfe	manifest row named CAICreatureWillPowerIndicatorDef::CAICreatureWillPowerIndicatorDef	compiler-generated	compiler-generated
+004d9321	CFishingRodDef	inline	004d5f95	manifest row named CFishingRodDef::CFishingRodDef	compiler-generated	compiler-generated
+004d93a0	CNymphDef	inline	004d6165	manifest row named CNymphDef::CNymphDef	compiler-generated	compiler-generated
+004d93e6	CSummonDef	inline	004d618e	manifest row named CSummonDef::CSummonDef	compiler-generated	compiler-generated
+004d94c8	CTCVolumeContainmentTrackerDef	inline	004d6320	manifest row named CTCVolumeContainmentTrackerDef::CTCVolumeContainmentTrackerDef	compiler-generated	compiler-generated
+004d9629	CWillResponseDef	inline	004d648d	manifest row named CWillResponseDef::CWillResponseDef	compiler-generated	compiler-generated
+004d96dd	CBettingDef	inline	004d64e6	manifest row named CBettingDef::CBettingDef	compiler-generated	compiler-generated
+004d97e9	COracleMinigameDef	inline	004d65ef	manifest row named COracleMinigameDef::COracleMinigameDef	compiler-generated	compiler-generated
+004d9882	CLightningOrbDef	inline	004d665e	manifest row named CLightningOrbDef::CLightningOrbDef	compiler-generated	compiler-generated
+004d98c8	CHasNameDef	inline	004d669a	manifest row named CHasNameDef::CHasNameDef	compiler-generated	compiler-generated
+004da767	CCarryableDef	inline	004d79f9	manifest row named CCarryableDef::CCarryableDef	compiler-generated	compiler-generated
+004da7f3	CBedDef	tailjmp	004d7a25	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004da82b	CSmokeGeneratorDef	inline	004d7a4a	manifest row named CSmokeGeneratorDef::CSmokeGeneratorDef	compiler-generated	compiler-generated
+004da871	CCreatureNavigationDef	inline	004d7a60	manifest row named CCreatureNavigationDef::CCreatureNavigationDef	compiler-generated	compiler-generated
+004daa0e	CReadableDef	inline	004d7ad3	manifest row named CReadableDef::CReadableDef	compiler-generated	compiler-generated
+004dfe62	CCarryingDef	tailjmp	004dd8ff	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e0148	CBuyableHouseDef	tailjmp	004ddb2c	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e0513	CCreatureGeneratorDef	tailjmp	004de1df	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e0b4b	CCreatureModeDef	tailjmp	004de7dc	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e0d4c	CBossDef	tailjmp	004de8c2	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e0db9	CFishingDef	tailjmp	004de8f5	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e0f9c	CTurncoatDef	tailjmp	004deba3	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e11c3	CTavernGameSpotTheAdditionDef	tailjmp	004ded22	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e13ad	CKrakenDef	tailjmp	004def86	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e213b	CVillageDef	tailjmp	004dff04	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e2333	CQuestCardDef	tailjmp	004e00bc	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e26bc	CShopDef	tailjmp	004e06c3	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e27ae	CExperienceDef	tailjmp	004e0860	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e2809	CHeroSuitDef	tailjmp	004e0900	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e2afa	CParticleAttacherDef	tailjmp	004e0b9c	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e2d3b	CTavernGameDef	tailjmp	004e1049	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e2d70	CTavernGameShoveHaPennyDef	tailjmp	004e1105	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e3290	CRumbleDef	tailjmp	004e1722	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e32e3	CSoundAtmospheresDef	tailjmp	004e1748	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e3c81	CContainerRewardHeroDef	tailjmp	004e247a	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e3d15	CWeaponDef	tailjmp	004e2612	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e3dc3	CFlammableDef	tailjmp	004e284b	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e3dd9	CSkeletalMorphDef	tailjmp	004e2895	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e4219	CHeroMorphDef	tailjmp	004e373b	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e4477	CClockDef	tailjmp	004e380e	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e45ce	CMazeBattleDef	inline	004e382c	manifest row named CMazeBattleDef::CMazeBattleDef	compiler-generated	compiler-generated
+004e4667	CWhisperBattleDef	inline	004e3939	manifest row named CWhisperBattleDef::CWhisperBattleDef	compiler-generated	compiler-generated
+004e46a4	CWaspQueenBattleDef	inline	004e398c	manifest row named CWaspQueenBattleDef::CWaspQueenBattleDef	compiler-generated	compiler-generated
+004e4748	CJackOfBladesBattleDef	inline	004e39ce	manifest row named CJackOfBladesBattleDef::CJackOfBladesBattleDef	compiler-generated	compiler-generated
+004e47bf	CScorpionKingBattleDef	inline	004e3aca	manifest row named CScorpionKingBattleDef::CScorpionKingBattleDef	compiler-generated	compiler-generated
+004e4883	CBalverineBattleDef	inline	004e3c0e	manifest row named CBalverineBattleDef::CBalverineBattleDef	compiler-generated	compiler-generated
+004e5cf2	CTrapDef	tailjmp	004e3e2a	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e60d8	CReplaceableMeshDef	tailjmp	004e3e4c	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e6232	CIdleSchedulerDef	tailjmp	004e3f21	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004e6cf3	CAreaOfEffectAttackDef	inline	004e3f65	manifest row named CAreaOfEffectAttackDef::CAreaOfEffectAttackDef	compiler-generated	compiler-generated
+004eba6e	CAnimatingObjectDef	tailjmp	004ea1f0	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated
+004ebae7	CHeroExperienceDef	tailjmp	004eb9e8	Alloc tail jmp target (pool callees)	compiler-generated	compiler-generated

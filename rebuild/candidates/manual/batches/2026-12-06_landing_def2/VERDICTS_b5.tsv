@@ -1,0 +1,21 @@
+address	class	verdict	reason_or_blocker	headers_touched
+0044c2e8	COpinionReactionManagerDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_COPINIONREACTIONMANAGERDEF_ALLOC, FABLE_RETAIL_COPINIONREACTIONMANAGERDEF_DEF_OVERRIDES	engine/COpinionReactionManagerDef.h
+004563e8	CAppearanceModifierDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CAPPEARANCEMODIFIERDEF_DEF_OVERRIDES	engine/CAppearanceModifierDef.h
+0045cbe6	CHeroStatsDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CHEROSTATSDEF_DEF_OVERRIDES	engine/CHeroStatsDef.h
+0045d2b8	CRegionDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CREGIONDEF_DEF_OVERRIDES	engine/CRegionDef.h
+0045d329	CFactionDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CFACTIONDEF_ALLOC, FABLE_RETAIL_CFACTIONDEF_DEF_OVERRIDES	engine/CFactionDef.h
+0045d562	CCameraManagerDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCAMERAMANAGERDEF_ALLOC, FABLE_RETAIL_CCAMERAMANAGERDEF_DEF_OVERRIDES	engine/CCameraManagerDef.h
+0045de51	COpinionReactionMaskDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_COPINIONREACTIONMASKDEF_ALLOC, FABLE_RETAIL_COPINIONREACTIONMASKDEF_DEF_OVERRIDES	engine/COpinionReactionMaskDef.h
+0045e645	CVillagerInteractionsDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CVILLAGERINTERACTIONSDEF_ALLOC, FABLE_RETAIL_CVILLAGERINTERACTIONSDEF_DEF_OVERRIDES	engine/CVillagerInteractionsDef.h
+0045f617	CSpecialAbilitiesAssassinRushDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSPECIALABILITIESASSASSINRUSHDEF_ALLOC, FABLE_RETAIL_CSPECIALABILITIESASSASSINRUSHDEF_DEF_OVERRIDES	engine/CSpecialAbilitiesAssassinRushDef.h
+0045faa3	CSpecialAbilitiesBerserkDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSPECIALABILITIESBERSERKDEF_DEF_OVERRIDES	engine/CSpecialAbilitiesBerserkDef.h
+0045fd35	CSpecialAbilitiesBulletTimeDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSPECIALABILITIESBULLETTIMEDEF_DEF_OVERRIDES	engine/CSpecialAbilitiesBulletTimeDef.h
+004600ad	CSpecialAbilitiesPhysicalShieldDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_DEF_OVERRIDES	engine/CSpecialAbilitiesPhysicalShieldDef.h
+00460116	CSpecialAbilitiesDrainLifeDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_ALLOC, FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_DEF_OVERRIDES	engine/CSpecialAbilitiesDrainLifeDef.h
+0046016a	CSpecialAbilitiesHealLifeDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSPECIALABILITIESHEALLIFEDEF_ALLOC, FABLE_RETAIL_CSPECIALABILITIESHEALLIFEDEF_DEF_OVERRIDES	engine/CSpecialAbilitiesHealLifeDef.h
+00460439	CSpecialAbilitiesLightningSpellDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSPECIALABILITIESLIGHTNINGSPELLDEF_ALLOC, FABLE_RETAIL_CSPECIALABILITIESLIGHTNINGSPELLDEF_DEF_OVERRIDES	engine/CSpecialAbilitiesLightningSpellDef.h
+004608a8	CSpecialAbilitiesDivineWrathDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSPECIALABILITIESDIVINEWRATHDEF_DEF_OVERRIDES	engine/CSpecialAbilitiesDivineWrathDef.h
+004609fb	CSpecialAbilitiesUnholyPowerDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSPECIALABILITIESUNHOLYPOWERDEF_DEF_OVERRIDES	engine/CSpecialAbilitiesUnholyPowerDef.h
+00462e12	CBrainDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CBRAINDEF_ALLOC, FABLE_RETAIL_CBRAINDEF_DEF_OVERRIDES	engine/CBrainDef.h
+004d83d9	COpinionOfHeroDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_COPINIONOFHERODEF_ALLOC, FABLE_RETAIL_COPINIONOFHERODEF_DEF_OVERRIDES	engine/COpinionOfHeroDef.h
+004da7f3	CBedDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CBEDDEF_ALLOC, FABLE_RETAIL_CBEDDEF_DEF_OVERRIDES	engine/CBedDef.h

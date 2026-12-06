@@ -172,6 +172,17 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x0044C065 CThingCreatureDef::Alloc): declarations only, no layout change.
+    // ??0CThingCreatureDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x00670F70; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records list this default ctor as user-declared (not compiler-generated), as declared here.
+    // CDefClassBase pure-virtual overrides that both PDBs' CThingCreatureDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Copy@CThingCreatureDef@@UAEXPBVCDefClassBase@@@Z 0x00671150 (Ego_r.pdb + FableWin.pdb)
+public:
+    CThingCreatureDef();
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(91, sizeof(CThingCreatureDef)==0x14c);
 #ifdef FABLE_RETAIL_CTHINGCREATUREDEF_MEMBERS

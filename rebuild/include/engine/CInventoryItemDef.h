@@ -55,6 +55,17 @@ public:
 // ?Alloc@CInventoryItemDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
 public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 #endif
+#ifdef FABLE_RETAIL_CINVENTORYITEMDEF_DEF_OVERRIDES
+    // Opt-in (pilot 2026-12-06, row 0x0044F644 CInventoryItemDef::Alloc): the out-of-line default constructor 0x0044C108 (??0CInventoryItemDef@@QAE@XZ)
+    // and the CDefClassBase pure-virtual overrides ?Transfer@CInventoryItemDef@@UAEXAAVCPersistContext@@@Z (Ego_r + FableWin) and
+    // ?GetSizeofClass@CInventoryItemDef@@UAEKXZ (FableWin only: one PDB).
+    // R1: compiler-generated in Ego_r + FableWin
+    // Declarations only, no layout change.
+public:
+    CInventoryItemDef();
+    virtual void Transfer(class CPersistContext&);
+    virtual unsigned long GetSizeofClass();
+#endif
 #ifdef FABLE_RETAIL_CINVENTORYITEMDEF_COPY_DECLS
     // Opt-in (NF386, 2026-11-24; NF337 form): declarations only, no layout change, for CInventoryItemDef::Copy 0x00453705, which tail-calls the
     // out-of-line operator= (retail `jmp` 0x0045370A). ?Copy@CInventoryItemDef@@UAEXPBVCDefClassBase@@@Z is the member the retail RTTI vftable

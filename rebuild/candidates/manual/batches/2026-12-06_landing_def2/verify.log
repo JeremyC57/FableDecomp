@@ -1,0 +1,182 @@
+addr       parity           behav  name
+0044f644   RELOCATION_MATCH PASS   Alloc
+0044c065   RELOCATION_MATCH PASS   Alloc
+0044c0f0   RELOCATION_MATCH PASS   Alloc
+00459308   RELOCATION_MATCH PASS   Alloc
+00459423   RELOCATION_MATCH PASS   Alloc
+00459458   RELOCATION_MATCH PASS   Alloc
+004594cd   RELOCATION_MATCH PASS   Alloc
+00459502   RELOCATION_MATCH PASS   Alloc
+004627dc   RELOCATION_MATCH PASS   Alloc
+004627f5   RELOCATION_MATCH PASS   Alloc
+0044fd00   RELOCATION_MATCH PASS   Alloc
+0044fd3f   RELOCATION_MATCH PASS   Alloc
+0044fd7e   RELOCATION_MATCH PASS   Alloc
+0044c08a   RELOCATION_MATCH PASS   Alloc
+00463109   RELOCATION_MATCH PASS   Alloc
+0045cbcd   RELOCATION_MATCH PASS   Alloc
+0045c769   RELOCATION_MATCH PASS   Alloc
+0045fec5   RELOCATION_MATCH PASS   Alloc
+0045fe0d   RELOCATION_MATCH PASS   Alloc
+0044c2e8   RELOCATION_MATCH PASS   Alloc
+004563e8   RELOCATION_MATCH PASS   Alloc
+0045cbe6   RELOCATION_MATCH PASS   Alloc
+0045d2b8   RELOCATION_MATCH PASS   Alloc
+0045d329   RELOCATION_MATCH PASS   Alloc
+0045d562   RELOCATION_MATCH PASS   Alloc
+0045de51   RELOCATION_MATCH PASS   Alloc
+0045e645   RELOCATION_MATCH PASS   Alloc
+0045f617   RELOCATION_MATCH PASS   Alloc
+0045faa3   RELOCATION_MATCH PASS   Alloc
+0045fd35   RELOCATION_MATCH PASS   Alloc
+004600ad   RELOCATION_MATCH PASS   Alloc
+00460116   RELOCATION_MATCH PASS   Alloc
+0046016a   RELOCATION_MATCH PASS   Alloc
+00460439   RELOCATION_MATCH PASS   Alloc
+004608a8   RELOCATION_MATCH PASS   Alloc
+004609fb   RELOCATION_MATCH PASS   Alloc
+00462e12   RELOCATION_MATCH PASS   Alloc
+004d83d9   RELOCATION_MATCH PASS   Alloc
+004da7f3   RELOCATION_MATCH PASS   Alloc
+004e0148   RELOCATION_MATCH PASS   Alloc
+004e11c3   RELOCATION_MATCH PASS   Alloc
+004e2333   RELOCATION_MATCH PASS   Alloc
+004e27ae   RELOCATION_MATCH PASS   Alloc
+004e2809   RELOCATION_MATCH PASS   Alloc
+004e3c81   RELOCATION_MATCH PASS   Alloc
+004e3dc3   RELOCATION_MATCH PASS   Alloc
+004eba6e   RELOCATION_MATCH PASS   Alloc
+004611c0   RELOCATION_MATCH PASS   Alloc
+004e4477   RELOCATION_MATCH PASS   Alloc
+004e6232   RELOCATION_MATCH PASS   Alloc
+0045e2d3   RELOCATION_MATCH PASS   Alloc
+004e3290   RELOCATION_MATCH PASS   Alloc
+004e32e3   RELOCATION_MATCH PASS   Alloc
+0045f6f8   RELOCATION_MATCH PASS   Alloc
+00460502   RELOCATION_MATCH PASS   Alloc
+00460a46   RELOCATION_MATCH PASS   Alloc
+0046056e   RELOCATION_MATCH PASS   Alloc
+0045f836   RELOCATION_MATCH PASS   Alloc
+004604b4   RELOCATION_MATCH PASS   Alloc
+
+WINS: 59
+  0044f644 RELOCATION_MATCH CInventoryItemDef::?Alloc@CInventoryItemDef@@SIPAVCDefClassBase@@XZ
+  0044c065 RELOCATION_MATCH CThingCreatureDef::?Alloc@CThingCreatureDef@@SIPAVCDefClassBase@@XZ
+  0044c0f0 RELOCATION_MATCH CThingBaseDef::?Alloc@CThingBaseDef@@SIPAVCDefClassBase@@XZ
+  00459308 RELOCATION_MATCH CThingBuildingDef::?Alloc@CThingBuildingDef@@SIPAVCDefClassBase@@XZ
+  00459423 RELOCATION_MATCH CThingHolySiteDef::?Alloc@CThingHolySiteDef@@SIPAVCDefClassBase@@XZ
+  00459458 RELOCATION_MATCH CThingMarkerDef::?Alloc@CThingMarkerDef@@SIPAVCDefClassBase@@XZ
+  004594cd RELOCATION_MATCH CThingVillageDef::?Alloc@CThingVillageDef@@SIPAVCDefClassBase@@XZ
+  00459502 RELOCATION_MATCH CThingPhysicalSwitchDef::?Alloc@CThingPhysicalSwitchDef@@SIPAVCDefClassBase@@XZ
+  004627dc RELOCATION_MATCH CThingShotDef::?Alloc@CThingShotDef@@SIPAVCDefClassBase@@XZ
+  004627f5 RELOCATION_MATCH CThingObjectDef::?Alloc@CThingObjectDef@@SIPAVCDefClassBase@@XZ
+  0044fd00 RELOCATION_MATCH CCombatAbilityBlockCounterAttackDef::?Alloc@CCombatAbilityBlockCounterAttackDef@@SIPAVCDefClassBase@@XZ
+  0044fd3f RELOCATION_MATCH CCombatAbilityFlourishCounterAttackDef::?Alloc@CCombatAbilityFlourishCounterAttackDef@@SIPAVCDefClassBase@@XZ
+  0044fd7e RELOCATION_MATCH CCombatAbilityGetHitCounterAttackDef::?Alloc@CCombatAbilityGetHitCounterAttackDef@@SIPAVCDefClassBase@@XZ
+  0044c08a RELOCATION_MATCH CCreatureDef::?Alloc@CCreatureDef@@SIPAVCDefClassBase@@XZ
+  00463109 RELOCATION_MATCH NUISystemCUILocaleGraphicsDef::?Alloc@CUILocaleGraphicsDef@NUISystem@@SIPAVCDefClassBase@@XZ
+  0045cbcd RELOCATION_MATCH CHeroAbilityDef::?Alloc@CHeroAbilityDef@@SIPAVCDefClassBase@@XZ
+  0045c769 RELOCATION_MATCH CCreatureGenerationFamilyDef::?Alloc@CCreatureGenerationFamilyDef@@SIPAVCDefClassBase@@XZ
+  0045fec5 RELOCATION_MATCH CSpecialAbilitiesEnflameDef::?Alloc@CSpecialAbilitiesEnflameDef@@SIPAVCDefClassBase@@XZ
+  0045fe0d RELOCATION_MATCH CSpecialAbilitiesForcePushDef::?Alloc@CSpecialAbilitiesForcePushDef@@SIPAVCDefClassBase@@XZ
+  0044c2e8 RELOCATION_MATCH COpinionReactionManagerDef::?Alloc@COpinionReactionManagerDef@@SIPAVCDefClassBase@@XZ
+  004563e8 RELOCATION_MATCH CAppearanceModifierDef::?Alloc@CAppearanceModifierDef@@SIPAVCDefClassBase@@XZ
+  0045cbe6 RELOCATION_MATCH CHeroStatsDef::?Alloc@CHeroStatsDef@@SIPAVCDefClassBase@@XZ
+  0045d2b8 RELOCATION_MATCH CRegionDef::?Alloc@CRegionDef@@SIPAVCDefClassBase@@XZ
+  0045d329 RELOCATION_MATCH CFactionDef::?Alloc@CFactionDef@@SIPAVCDefClassBase@@XZ
+  0045d562 RELOCATION_MATCH CCameraManagerDef::?Alloc@CCameraManagerDef@@SIPAVCDefClassBase@@XZ
+  0045de51 RELOCATION_MATCH COpinionReactionMaskDef::?Alloc@COpinionReactionMaskDef@@SIPAVCDefClassBase@@XZ
+  0045e645 RELOCATION_MATCH CVillagerInteractionsDef::?Alloc@CVillagerInteractionsDef@@SIPAVCDefClassBase@@XZ
+  0045f617 RELOCATION_MATCH CSpecialAbilitiesAssassinRushDef::?Alloc@CSpecialAbilitiesAssassinRushDef@@SIPAVCDefClassBase@@XZ
+  0045faa3 RELOCATION_MATCH CSpecialAbilitiesBerserkDef::?Alloc@CSpecialAbilitiesBerserkDef@@SIPAVCDefClassBase@@XZ
+  0045fd35 RELOCATION_MATCH CSpecialAbilitiesBulletTimeDef::?Alloc@CSpecialAbilitiesBulletTimeDef@@SIPAVCDefClassBase@@XZ
+  004600ad RELOCATION_MATCH CSpecialAbilitiesPhysicalShieldDef::?Alloc@CSpecialAbilitiesPhysicalShieldDef@@SIPAVCDefClassBase@@XZ
+  00460116 RELOCATION_MATCH CSpecialAbilitiesDrainLifeDef::?Alloc@CSpecialAbilitiesDrainLifeDef@@SIPAVCDefClassBase@@XZ
+  0046016a RELOCATION_MATCH CSpecialAbilitiesHealLifeDef::?Alloc@CSpecialAbilitiesHealLifeDef@@SIPAVCDefClassBase@@XZ
+  00460439 RELOCATION_MATCH CSpecialAbilitiesLightningSpellDef::?Alloc@CSpecialAbilitiesLightningSpellDef@@SIPAVCDefClassBase@@XZ
+  004608a8 RELOCATION_MATCH CSpecialAbilitiesDivineWrathDef::?Alloc@CSpecialAbilitiesDivineWrathDef@@SIPAVCDefClassBase@@XZ
+  004609fb RELOCATION_MATCH CSpecialAbilitiesUnholyPowerDef::?Alloc@CSpecialAbilitiesUnholyPowerDef@@SIPAVCDefClassBase@@XZ
+  00462e12 RELOCATION_MATCH CBrainDef::?Alloc@CBrainDef@@SIPAVCDefClassBase@@XZ
+  004d83d9 RELOCATION_MATCH COpinionOfHeroDef::?Alloc@COpinionOfHeroDef@@SIPAVCDefClassBase@@XZ
+  004da7f3 RELOCATION_MATCH CBedDef::?Alloc@CBedDef@@SIPAVCDefClassBase@@XZ
+  004e0148 RELOCATION_MATCH CBuyableHouseDef::?Alloc@CBuyableHouseDef@@SIPAVCDefClassBase@@XZ
+  004e11c3 RELOCATION_MATCH CTavernGameSpotTheAdditionDef::?Alloc@CTavernGameSpotTheAdditionDef@@SIPAVCDefClassBase@@XZ
+  004e2333 RELOCATION_MATCH CQuestCardDef::?Alloc@CQuestCardDef@@SIPAVCDefClassBase@@XZ
+  004e27ae RELOCATION_MATCH CExperienceDef::?Alloc@CExperienceDef@@SIPAVCDefClassBase@@XZ
+  004e2809 RELOCATION_MATCH CHeroSuitDef::?Alloc@CHeroSuitDef@@SIPAVCDefClassBase@@XZ
+  004e3c81 RELOCATION_MATCH CContainerRewardHeroDef::?Alloc@CContainerRewardHeroDef@@SIPAVCDefClassBase@@XZ
+  004e3dc3 RELOCATION_MATCH CFlammableDef::?Alloc@CFlammableDef@@SIPAVCDefClassBase@@XZ
+  004eba6e RELOCATION_MATCH CAnimatingObjectDef::?Alloc@CAnimatingObjectDef@@SIPAVCDefClassBase@@XZ
+  004611c0 RELOCATION_MATCH CAttackPatternDef::?Alloc@CAttackPatternDef@@SIPAVCDefClassBase@@XZ
+  004e4477 RELOCATION_MATCH CClockDef::?Alloc@CClockDef@@SIPAVCDefClassBase@@XZ
+  004e6232 RELOCATION_MATCH CIdleSchedulerDef::?Alloc@CIdleSchedulerDef@@SIPAVCDefClassBase@@XZ
+  0045e2d3 RELOCATION_MATCH COpinionDeedMaskDef::?Alloc@COpinionDeedMaskDef@@SIPAVCDefClassBase@@XZ
+  004e3290 RELOCATION_MATCH CRumbleDef::?Alloc@CRumbleDef@@SIPAVCDefClassBase@@XZ
+  004e32e3 RELOCATION_MATCH CSoundAtmospheresDef::?Alloc@CSoundAtmospheresDef@@SIPAVCDefClassBase@@XZ
+  0045f6f8 RELOCATION_MATCH CSpecialAbilitiesBattleChargeDef::?Alloc@CSpecialAbilitiesBattleChargeDef@@SIPAVCDefClassBase@@XZ
+  00460502 RELOCATION_MATCH CSpecialAbilitiesBurntEffectDef::?Alloc@CSpecialAbilitiesBurntEffectDef@@SIPAVCDefClassBase@@XZ
+  00460a46 RELOCATION_MATCH CSpecialAbilitiesCreatureTintDef::?Alloc@CSpecialAbilitiesCreatureTintDef@@SIPAVCDefClassBase@@XZ
+  0046056e RELOCATION_MATCH CSpecialAbilitiesElectrocutedEffectDef::?Alloc@CSpecialAbilitiesElectrocutedEffectDef@@SIPAVCDefClassBase@@XZ
+  0045f836 RELOCATION_MATCH CSpecialAbilitiesMultiArrowDef::?Alloc@CSpecialAbilitiesMultiArrowDef@@SIPAVCDefClassBase@@XZ
+  004604b4 RELOCATION_MATCH CSpecialAbilitiesSummonSpellDef::?Alloc@CSpecialAbilitiesSummonSpellDef@@SIPAVCDefClassBase@@XZ
+
+LANDED 59 wins into src/compiled + tests + catalog + oracle
+  CInventoryItemDef_Alloc_0044f644
+  CThingCreatureDef_Alloc_0044c065
+  CThingBaseDef_Alloc_0044c0f0
+  CThingBuildingDef_Alloc_00459308
+  CThingHolySiteDef_Alloc_00459423
+  CThingMarkerDef_Alloc_00459458
+  CThingVillageDef_Alloc_004594cd
+  CThingPhysicalSwitchDef_Alloc_00459502
+  CThingShotDef_Alloc_004627dc
+  CThingObjectDef_Alloc_004627f5
+  CCombatAbilityBlockCounterAttackDef_Alloc_0044fd00
+  CCombatAbilityFlourishCounterAttackDef_Alloc_0044fd3f
+  CCombatAbilityGetHitCounterAttackDef_Alloc_0044fd7e
+  CCreatureDef_Alloc_0044c08a
+  NUISystemCUILocaleGraphicsDef_Alloc_00463109
+  CHeroAbilityDef_Alloc_0045cbcd
+  CCreatureGenerationFamilyDef_Alloc_0045c769
+  CSpecialAbilitiesEnflameDef_Alloc_0045fec5
+  CSpecialAbilitiesForcePushDef_Alloc_0045fe0d
+  COpinionReactionManagerDef_Alloc_0044c2e8
+  CAppearanceModifierDef_Alloc_004563e8
+  CHeroStatsDef_Alloc_0045cbe6
+  CRegionDef_Alloc_0045d2b8
+  CFactionDef_Alloc_0045d329
+  CCameraManagerDef_Alloc_0045d562
+  COpinionReactionMaskDef_Alloc_0045de51
+  CVillagerInteractionsDef_Alloc_0045e645
+  CSpecialAbilitiesAssassinRushDef_Alloc_0045f617
+  CSpecialAbilitiesBerserkDef_Alloc_0045faa3
+  CSpecialAbilitiesBulletTimeDef_Alloc_0045fd35
+  CSpecialAbilitiesPhysicalShieldDef_Alloc_004600ad
+  CSpecialAbilitiesDrainLifeDef_Alloc_00460116
+  CSpecialAbilitiesHealLifeDef_Alloc_0046016a
+  CSpecialAbilitiesLightningSpellDef_Alloc_00460439
+  CSpecialAbilitiesDivineWrathDef_Alloc_004608a8
+  CSpecialAbilitiesUnholyPowerDef_Alloc_004609fb
+  CBrainDef_Alloc_00462e12
+  COpinionOfHeroDef_Alloc_004d83d9
+  CBedDef_Alloc_004da7f3
+  CBuyableHouseDef_Alloc_004e0148
+  CTavernGameSpotTheAdditionDef_Alloc_004e11c3
+  CQuestCardDef_Alloc_004e2333
+  CExperienceDef_Alloc_004e27ae
+  CHeroSuitDef_Alloc_004e2809
+  CContainerRewardHeroDef_Alloc_004e3c81
+  CFlammableDef_Alloc_004e3dc3
+  CAnimatingObjectDef_Alloc_004eba6e
+  CAttackPatternDef_Alloc_004611c0
+  CClockDef_Alloc_004e4477
+  CIdleSchedulerDef_Alloc_004e6232
+  COpinionDeedMaskDef_Alloc_0045e2d3
+  CRumbleDef_Alloc_004e3290
+  CSoundAtmospheresDef_Alloc_004e32e3
+  CSpecialAbilitiesBattleChargeDef_Alloc_0045f6f8
+  CSpecialAbilitiesBurntEffectDef_Alloc_00460502
+  CSpecialAbilitiesCreatureTintDef_Alloc_00460a46
+  CSpecialAbilitiesElectrocutedEffectDef_Alloc_0046056e
+  CSpecialAbilitiesMultiArrowDef_Alloc_0045f836
+  CSpecialAbilitiesSummonSpellDef_Alloc_004604b4

@@ -78,6 +78,21 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CTHINGSHOTDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x004627DC CThingShotDef::Alloc): declarations only, no layout change.
+    // ??0CThingShotDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x00458D3F; Alloc reaches it by a tail `jmp` after operator new.
+    // R1: compiler-generated in Ego_r + FableWin
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CThingShotDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CThingShotDef@@UAEXAAVCPersistContext@@@Z 0x00458D6F (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CThingShotDef@@UAEXPBVCDefClassBase@@@Z 0x00462678 (Ego_r.pdb + FableWin.pdb)
+public:
+    CThingShotDef();
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(61, sizeof(CThingShotDef)==0xac);
 #endif

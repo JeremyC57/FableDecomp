@@ -27,6 +27,26 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_COPINIONOFHERODEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x004D83D9 COpinionOfHeroDef::Alloc): the static allocator ?Alloc@COpinionOfHeroDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_COPINIONOFHERODEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x004D83D9 COpinionOfHeroDef::Alloc): declarations only, no layout change.
+    // ??0COpinionOfHeroDef@@QAE@XZ (FableWin.pdb name set only: one PDB) is the landed out-of-line default constructor 0x004D3F83; Alloc reaches it by a tail `jmp` after operator new.
+    // R1: compiler-generated in Ego_r + FableWin
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' COpinionOfHeroDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@COpinionOfHeroDef@@UAEXAAVCPersistContext@@@Z 0x004DE36B (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@COpinionOfHeroDef@@UAEXPBVCDefClassBase@@@Z 0x004E0667 (Ego_r.pdb + FableWin.pdb)
+public:
+    COpinionOfHeroDef();
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(19, offsetof(COpinionOfHeroDef, WillAttackCriminals) == 0x2c);
 FABLE_STATIC_ASSERT_AT(20, sizeof(COpinionOfHeroDef) == 0x3c);

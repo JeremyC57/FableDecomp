@@ -1,0 +1,21 @@
+address	class	verdict	reason_or_blocker	headers_touched
+004e0148	CBuyableHouseDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CBUYABLEHOUSEDEF_ALLOC, FABLE_RETAIL_CBUYABLEHOUSEDEF_DEF_OVERRIDES	engine/CBuyableHouseDef.h
+004e11c3	CTavernGameSpotTheAdditionDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTAVERNGAMESPOTTHEADDITIONDEF_ALLOC, FABLE_RETAIL_CTAVERNGAMESPOTTHEADDITIONDEF_DEF_OVERRIDES	engine/CTavernGameSpotTheAdditionDef.h
+004e2333	CQuestCardDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CQUESTCARDDEF_ALLOC, FABLE_RETAIL_CQUESTCARDDEF_DEF_OVERRIDES	engine/CQuestCardDef.h
+004e27ae	CExperienceDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CEXPERIENCEDEF_ALLOC, FABLE_RETAIL_CEXPERIENCEDEF_DEF_OVERRIDES	engine/CExperienceDef.h
+004e2809	CHeroSuitDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CHEROSUITDEF_ALLOC, FABLE_RETAIL_CHEROSUITDEF_DEF_OVERRIDES	engine/CHeroSuitDef.h
+004e3c81	CContainerRewardHeroDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCONTAINERREWARDHERODEF_ALLOC, FABLE_RETAIL_CCONTAINERREWARDHERODEF_DEF_OVERRIDES	engine/CContainerRewardHeroDef.h
+004e3dc3	CFlammableDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CFLAMMABLEDEF_ALLOC, FABLE_RETAIL_CFLAMMABLEDEF_DEF_OVERRIDES	engine/CFlammableDef.h
+004eba6e	CAnimatingObjectDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CANIMATINGOBJECTDEF_ALLOC, FABLE_RETAIL_CANIMATINGOBJECTDEF_DEF_OVERRIDES	engine/CAnimatingObjectDef.h
+004611c0	CAttackPatternDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+004e4477	CClockDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+004e6232	CIdleSchedulerDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0045e2d3	COpinionDeedMaskDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+004e3290	CRumbleDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+004e32e3	CSoundAtmospheresDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0045f6f8	CSpecialAbilitiesBattleChargeDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+00460502	CSpecialAbilitiesBurntEffectDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+00460a46	CSpecialAbilitiesCreatureTintDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0046056e	CSpecialAbilitiesElectrocutedEffectDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0045f836	CSpecialAbilitiesMultiArrowDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+004604b4	CSpecialAbilitiesSummonSpellDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
