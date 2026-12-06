@@ -1,0 +1,4 @@
+address	name	evidence
+00838530	CThingNoise::CThingNoise	Landed self (PDB), landing_beh23_rsN
+00838740	CThingNoise::`scalar deleting destructor'	Landed self (PDB), landing_beh23_rsN
+00838560	CThingNoise::DrawPreparePrimitivesForRendering	Landed self (PDB), landing_beh23_rsN

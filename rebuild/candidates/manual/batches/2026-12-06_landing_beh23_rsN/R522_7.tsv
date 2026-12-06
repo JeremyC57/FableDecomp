@@ -1,0 +1,7 @@
+address	kind	note
+00838530	port	rsN: local N_004c9030 model -> engine/CThingNoise.h _CTOR + new _OVERRIDES, CThing.h _CLASSTYPE_CTOR/_DTOR/_OPERATORDELETE
+00838740	port	rsN: made-up member over a local model -> thin row including 0x00838530 (Option S)
+00838560	port	rsN: made-up non-virtual local model -> engine/CThingNoise.h _OVERRIDES (UAE)
+004cd3e0	port	HELD stage/u4C9030 (not with rsN): made-up fastcall free function -> thin row including 0x004C9030
+006a5d50	port	HELD stage/u4C9030 (not with rsN): local CThing/CThingPhysical chain -> engine/CThingPhysical.h (0x005296B0 opt-in set)
+00836a50	port	HELD stage/u4C9030 (not with rsN): CThing.h _DTOR added (implicit ~CThing COMDAT dropped)

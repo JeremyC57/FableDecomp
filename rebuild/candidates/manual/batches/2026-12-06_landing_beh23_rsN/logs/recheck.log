@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00838530   RELOCATION_MATCH PASS   CThingNoise
+00838560   MATCH            PASS   DrawPreparePrimitivesForRendering
+00838740   WARN STANDIN_LEAF ??_GCThingNoise@@UAEPAXI@Z (catalog CThingNoise::`scalar_deleting_destructor'; names another function)
+00838740   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  00838530 RELOCATION_MATCH CThingNoise::??0CThingNoise@@QAE@XZ
+  00838560 MATCH CThingNoise::?DrawPreparePrimitivesForRendering@CThingNoise@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  00838740 RELOCATION_MATCH CThingNoise::??_GCThingNoise@@UAEPAXI@Z

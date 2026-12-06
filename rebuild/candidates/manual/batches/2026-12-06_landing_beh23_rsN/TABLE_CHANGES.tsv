@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??0CThing@N_004c9030@@QAE@J@Z	004c9030	00838530	agent BEH23 rsN (the 0x004C9030 unit, CThingNoise sub-unit): made-up local-namespace ctor; the row now binds Ego_r + FableWin ??0CThing@@IAE@K@Z, already tabled at 004c9030 (witness 004ca1d0)
+add	??1CThing@@MAE@XZ	004c8310	00838740	agent BEH23 rsN (T3 nf310 line 1016, the 0x00838740 binder): the thin ??_GCThingNoise row binds Ego_r + FableWin ??1CThing@@MAE@XZ (the 0x004C8310 self; was the untabled stand-in ?Destroy@CThingNoise@@QAEXXZ)

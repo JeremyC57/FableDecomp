@@ -37937,7 +37937,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ?erase@CCharStringVector@@QAEPAVCCharString@@PAV2@@Z	004b8770	004b0160
 ?find@?$set@VCCharString@@@std@X_004fe630@@QBEPAUNode@3@ABVCCharString@@@Z	004b9370	004fe630
 ??FSIterator@N_004c29f0@@QAEAAU01@XZ	004c29f0	004c5040
-??0CThing@N_004c9030@@QAE@J@Z	004c9030	00838530
 ??0CEnginePrimitiveGroupManager@N_004d545a@@QAE@PAX@Z	004d545a	004d54b2
 ??0CRetailList_node0x10@N_004db60e@@QAE@ABUCRetailAllocator@@@Z	004db60e	004e3cd7
 ??0CEnginePrimitiveGroupManager@N_004dca3a@@QAE@PAX@Z	004dca3a	007bcf67
@@ -41273,3 +41272,13 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?PositionParentDying@CComponent@NUISystem@@UAEXPAV12@@Z	0052f3c0	0053e950
 ?ProcessEvent@CScrollingViewport@NUISystem@@UAEXW4EEvent@2@@Z	0053e9a0	0053e950
 ?Draw@CViewport@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z	0054e6f0	0053e950
+??1CThing@@MAE@XZ	004c8310	00838740
+?OnDie@CThing@@MAEXXZ	004c7d50	00838530
+?SerialiseGameState@CThing@@UAE_NAAVCPersistContext@@@Z	004cd1a0	00838530
+?DrawGetPhysicsDebugInfo@CThing@@UBE_NAAVCThingPhysicalDebugInfo@@@Z	004cd230	00838530
+?SetThingStandingOn@CThing@@UAEXPAV1@@Z	004cd240	00838530
+?GetThingStandingOn@CThing@@UBEPBV1@XZ	004cd250	00838530
+?GetThingStandingOn@CThing@@UAEPAV1@XZ	004cd260	00838530
+?OnCreate@CThingNoise@@UAE_NXZ	00838550	00838530
+?DrawPreparePrimitivesForRendering@CThingNoise@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	00838560	00838530
+?WorldUpdate@CThingNoise@@UAE_NXZ	00838570	00838530

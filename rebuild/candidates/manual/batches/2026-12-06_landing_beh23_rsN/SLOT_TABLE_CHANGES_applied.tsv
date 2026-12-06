@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+add	?OnDie@CThing@@MAEXXZ	004c7d50	00838530	HP26 slot witness: ??_7CThingNoise@@6B@ slot 11 emitted by landed row 00838530 (self; target agree_pdb)
+add	?SerialiseGameState@CThing@@UAE_NAAVCPersistContext@@@Z	004cd1a0	00838530	HP26 slot witness: ??_7CThingNoise@@6B@ slot 3 emitted by landed row 00838530 (self; target agree_pdb)
+add	?DrawGetPhysicsDebugInfo@CThing@@UBE_NAAVCThingPhysicalDebugInfo@@@Z	004cd230	00838530	HP26 slot witness: ??_7CThingNoise@@6B@ slot 35 emitted by landed row 00838530 (self; target agree_pdb)
+add	?SetThingStandingOn@CThing@@UAEXPAV1@@Z	004cd240	00838530	HP26 slot witness: ??_7CThingNoise@@6B@ slot 37 emitted by landed row 00838530 (no_self; target untracked)
+add	?GetThingStandingOn@CThing@@UBEPBV1@XZ	004cd250	00838530	HP26 slot witness: ??_7CThingNoise@@6B@ slot 39 emitted by landed row 00838530 (no_self; target untracked)
+add	?GetThingStandingOn@CThing@@UAEPAV1@XZ	004cd260	00838530	HP26 slot witness: ??_7CThingNoise@@6B@ slot 38 emitted by landed row 00838530 (no_self; target untracked)
+add	?OnCreate@CThingNoise@@UAE_NXZ	00838550	00838530	HP26 slot witness: ??_7CThingNoise@@6B@ slot 8 emitted by landed row 00838530 (self; target agree_pdb)
+add	?DrawPreparePrimitivesForRendering@CThingNoise@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	00838560	00838530	HP26 slot witness: ??_7CThingNoise@@6B@ slot 36 emitted by landed row 00838530 (self; target agree_pdb)
+add	?WorldUpdate@CThingNoise@@UAE_NXZ	00838570	00838530	HP26 slot witness: ??_7CThingNoise@@6B@ slot 19 emitted by landed row 00838530 (self; target agree_pdb)

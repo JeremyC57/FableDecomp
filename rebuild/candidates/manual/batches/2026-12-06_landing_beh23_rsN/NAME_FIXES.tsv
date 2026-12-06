@@ -1,0 +1,7 @@
+address	wrong	right	sources
+00838740	?ScalarDeletingDestructor@CThingNoise@@QAEPAXI@Z	??_GCThingNoise@@UAEPAXI@Z	self; Ego_r 0x0082C540 ??_ECThingNoise (weak alias) + retail vftable ??_7CThingNoise 0x01272EE4 slot 0; compiler-generated; run rsN
+00838560	?DrawPreparePrimitivesForRendering@CThingNoise@@QAE_NH@Z	?DrawPreparePrimitivesForRendering@CThingNoise@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	self; Ego_r 0x0082C360 + FableWin 0x02802AD0; ??_7CThingNoise slot 36; run rsN
+004c9030	??0CThing@N_004c9030@@QAE@J@Z	??0CThing@@IAE@K@Z	binder 0x00838530; Ego_r + FableWin (tabled, witness 004ca1d0); run rsN
+004cd3e0	?CThing_scalar_deleting_destructor@@YIPAXPAVCThing@@HI@Z	??_GCThing@@MAEPAXI@Z	self; Ego_r 0x004CE320 + FableWin 0x01CEE540; ??_7CThing 0x01239ABC slot 0; HELD (stage/u4C9030), do not apply with rsN
+00749800	?Set@Component@NFactory008385b0@@QAEXM@Z	?SetDistanceCanBeHeardFrom@CTCNoise@@QAEXM@Z	binder 0x008385B0; Ego_r 0x0075B880 + FableWin 0x025990D0 (Ego_r-retail delta = SetCreator 0x0075B900 -> 0x00749880); ICF-folded setter (self is the made-up ?M@C_00749800@@QAEXK@Z); HELD with Create (stage/u4C9030), do not apply with rsN
+013b8a1c	?global@NFactory008385b0@@3PAUGlobal@1@A	?PCurrentThingManager@CThing@@0PAVCThingManager@@A	binder 0x008385B0; Ego_r + FableWin, established spelling; HELD with Create (stage/u4C9030), do not apply with rsN

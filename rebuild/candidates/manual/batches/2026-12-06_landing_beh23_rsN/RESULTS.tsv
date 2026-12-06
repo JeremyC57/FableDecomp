@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00838530	ACCEPT	??0CThingNoise@@QAE@XZ	??0CThingNoise@@QAE@XZ	agent BEH23 rsN (the 0x004C9030 unit, CThingNoise sub-unit); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00838740	ACCEPT	?ScalarDeletingDestructor@CThingNoise@@QAEPAXI@Z	??_GCThingNoise@@UAEPAXI@Z	agent BEH23 rsN (the 0x004C9030 unit, CThingNoise sub-unit); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00838560	ACCEPT	?DrawPreparePrimitivesForRendering@CThingNoise@@QAE_NH@Z	?DrawPreparePrimitivesForRendering@CThingNoise@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	agent BEH23 rsN (the 0x004C9030 unit, CThingNoise sub-unit); MATCH + test PASS (strict leaf, strict headers)

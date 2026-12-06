@@ -36,6 +36,15 @@ class CThingNoise:public CThing {
 public: CThingNoise();
 private:
 #endif
+#ifdef FABLE_RETAIL_CTHINGNOISE_OVERRIDES   // agent BEH23 (the 0x004C9030 unit, ctor row 0x00838530): the CThing virtuals ??_7CThingNoise 0x01272EE4 overrides
+// (slots 8 / 19 / 36), Ego_r.pdb 0x0082C350 / 0x0082C370 / 0x0082C360 + FableWin.pdb 0x02802980 / 0x02802AF0 / 0x02802AD0, public virtual. No ~CThingNoise: neither PDB names one and
+// retail's ??_GCThingNoise 0x00838740 calls ~CThing 0x004C8310 directly (implicit destructor). Declarations only, no layout change (the slots exist in CThing).
+public:
+    virtual bool OnCreate();                                                             // slot 8  0x00838550
+    virtual bool WorldUpdate();                                                          // slot 19 0x00838570
+    virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo & p0);  // slot 36 0x00838560
+private:
+#endif
 #ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
 // Evidence: both original PDB types and donor026fd4f0; native007c1000 accesses.
 public:

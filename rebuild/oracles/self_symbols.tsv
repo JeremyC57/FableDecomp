@@ -12410,9 +12410,9 @@ address	symbol	status	leaf_given
 00837ce0	?SerialiseGameState@CThingTrackNode@@QAE_NPAVCPersistContext@@@Z	RELOCATION_MATCH	?SerialiseGameState@CThingTrackNode
 008384f0	?WorldUpdate@CThingTrackNode@@QAE_NXZ	MATCH	WorldUpdate
 00838500	??_GCThingTrackNode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingTrackNode
-00838530	??0CThingNoise@@QAE@XZ	RELOCATION_MATCH	??0CThingNoise@
-00838560	?DrawPreparePrimitivesForRendering@CThingNoise@@QAE_NH@Z	MATCH	DrawPreparePrimitivesForRendering
-00838740	?ScalarDeletingDestructor@CThingNoise@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00838530	??0CThingNoise@@QAE@XZ	RELOCATION_MATCH	??0CThingNoise@@QAE@XZ
+00838560	?DrawPreparePrimitivesForRendering@CThingNoise@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	MATCH	?DrawPreparePrimitivesForRendering@CThingNoise@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+00838740	??_GCThingNoise@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingNoise@@UAEPAXI@Z
 008389a0	?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z	MATCH	?SetAddToComboMultiplierOnHit@CThingGameObject@@QAEX_N@Z
 00838a30	?AreDefaultValsApplied@CPersistContext_TransferableSubComponent_CCreatureStatsDef_@@QAIEPAX@Z	MATCH	AreDefaultValsApplied
 00838a40	?OnCreate@CThingGameObject@@MAE_NXZ	RELOCATION_MATCH	?OnCreate@CThingGameObject@@MAE_NXZ
