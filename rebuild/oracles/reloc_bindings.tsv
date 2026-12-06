@@ -41065,3 +41065,7 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@@Z	00741730	00742ca0
 ??0CModeGuildmasterConcentrate@NCreatureMode@@QAE@AAVCThing@@@Z	00741800	00742cc0
 ??0CModeHitByEpicSpell@NCreatureMode@@QAE@AAVCThing@@@Z	00741c40	00743080
+?WifeFeelingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z	00982eb0	00982fd0
+?WifeGeneralUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z	00982f10	00982fe0
+?WifeToHerselfUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z	00982f70	00982ff0
+?WifeClothingUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NW4EOpinionAttitudeType@@@Z	00985f40	00986010

@@ -40,6 +40,31 @@ private:
     bool WifeGeneralUpdate(EOpinionAttitudeType attitude);              // 0x00982F10
     bool WifeToHerselfUpdate(EOpinionAttitudeType attitude);            // 0x00982F70
     bool WifeClothingUpdate(EOpinionAttitudeType attitude);             // 0x00985F40
+#ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_WIFEATTITUDEUPDATES
+    // Opt-in (agent BEH, 2026-12-06, tier-1 rows 0x00982FD0..0x009830B0 and 0x00986010..0x00986050): the twenty private per-attitude
+    // wrappers ?Wife<Kind><Attitude>Update@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ (Ego_r.pdb + FableWin.pdb), each passing its
+    // OPINION_ATTITUDE_TYPE_WIFE_* value to the Wife<Kind>Update above. Declarations only, no layout change.
+    bool WifeFeelingLoveUpdate();
+    bool WifeFeelingLikeUpdate();
+    bool WifeFeelingNeutralUpdate();
+    bool WifeFeelingDislikeUpdate();
+    bool WifeFeelingHateUpdate();
+    bool WifeGeneralLoveUpdate();
+    bool WifeGeneralLikeUpdate();
+    bool WifeGeneralNeutralUpdate();
+    bool WifeGeneralDislikeUpdate();
+    bool WifeGeneralHateUpdate();
+    bool WifeToHerselfLoveUpdate();
+    bool WifeToHerselfLikeUpdate();
+    bool WifeToHerselfNeutralUpdate();
+    bool WifeToHerselfDislikeUpdate();
+    bool WifeToHerselfHateUpdate();
+    bool WifeClothingLoveUpdate();
+    bool WifeClothingLikeUpdate();
+    bool WifeClothingNeutralUpdate();
+    bool WifeClothingDislikeUpdate();
+    bool WifeClothingHateUpdate();
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_HEROIMITATION
     // Nested opt-in (egod e12, row 0x00985440; with _WIFEUPDATE): Ego_r.pdb / FableWin.pdb ?TurnToFace@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
     // (retail 0x0095EDF0, out of line) and ?HeroImitationPlayUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ (0x00985440). Declarations only.

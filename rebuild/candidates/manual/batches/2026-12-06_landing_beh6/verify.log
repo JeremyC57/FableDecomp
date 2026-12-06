@@ -1,0 +1,65 @@
+addr       parity           behav  name
+00982fd0   RELOCATION_MATCH PASS   WifeFeelingLoveUpdate
+00982fe0   RELOCATION_MATCH PASS   WifeGeneralLoveUpdate
+00982ff0   RELOCATION_MATCH PASS   WifeToHerselfLoveUpdate
+00983000   RELOCATION_MATCH PASS   WifeFeelingLikeUpdate
+00983010   RELOCATION_MATCH PASS   WifeGeneralLikeUpdate
+00983020   RELOCATION_MATCH PASS   WifeToHerselfLikeUpdate
+00983030   RELOCATION_MATCH PASS   WifeFeelingNeutralUpdate
+00983040   RELOCATION_MATCH PASS   WifeGeneralNeutralUpdate
+00983050   RELOCATION_MATCH PASS   WifeToHerselfNeutralUpdate
+00983060   RELOCATION_MATCH PASS   WifeFeelingDislikeUpdate
+00983070   RELOCATION_MATCH PASS   WifeGeneralDislikeUpdate
+00983080   RELOCATION_MATCH PASS   WifeToHerselfDislikeUpdate
+00983090   RELOCATION_MATCH PASS   WifeFeelingHateUpdate
+009830a0   RELOCATION_MATCH PASS   WifeGeneralHateUpdate
+009830b0   RELOCATION_MATCH PASS   WifeToHerselfHateUpdate
+00986010   RELOCATION_MATCH PASS   WifeClothingLoveUpdate
+00986020   RELOCATION_MATCH PASS   WifeClothingLikeUpdate
+00986030   RELOCATION_MATCH PASS   WifeClothingNeutralUpdate
+00986040   RELOCATION_MATCH PASS   WifeClothingDislikeUpdate
+00986050   RELOCATION_MATCH PASS   WifeClothingHateUpdate
+
+WINS: 20
+  00982fd0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeFeelingLoveUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00982fe0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeGeneralLoveUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00982ff0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeToHerselfLoveUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983000 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeFeelingLikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983010 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeGeneralLikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983020 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeToHerselfLikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983030 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeFeelingNeutralUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983040 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeGeneralNeutralUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983050 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeToHerselfNeutralUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983060 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeFeelingDislikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983070 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeGeneralDislikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983080 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeToHerselfDislikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983090 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeFeelingHateUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  009830a0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeGeneralHateUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  009830b0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeToHerselfHateUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00986010 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeClothingLoveUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00986020 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeClothingLikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00986030 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeClothingNeutralUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00986040 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeClothingDislikeUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00986050 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeClothingHateUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+
+LANDED 20 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupOpinionReactionRoot_WifeFeelingLoveUpdate_00982fd0
+  CAIStateGroupOpinionReactionRoot_WifeGeneralLoveUpdate_00982fe0
+  CAIStateGroupOpinionReactionRoot_WifeToHerselfLoveUpdate_00982ff0
+  CAIStateGroupOpinionReactionRoot_WifeFeelingLikeUpdate_00983000
+  CAIStateGroupOpinionReactionRoot_WifeGeneralLikeUpdate_00983010
+  CAIStateGroupOpinionReactionRoot_WifeToHerselfLikeUpdate_00983020
+  CAIStateGroupOpinionReactionRoot_WifeFeelingNeutralUpdate_00983030
+  CAIStateGroupOpinionReactionRoot_WifeGeneralNeutralUpdate_00983040
+  CAIStateGroupOpinionReactionRoot_WifeToHerselfNeutralUpdate_00983050
+  CAIStateGroupOpinionReactionRoot_WifeFeelingDislikeUpdate_00983060
+  CAIStateGroupOpinionReactionRoot_WifeGeneralDislikeUpdate_00983070
+  CAIStateGroupOpinionReactionRoot_WifeToHerselfDislikeUpdate_00983080
+  CAIStateGroupOpinionReactionRoot_WifeFeelingHateUpdate_00983090
+  CAIStateGroupOpinionReactionRoot_WifeGeneralHateUpdate_009830a0
+  CAIStateGroupOpinionReactionRoot_WifeToHerselfHateUpdate_009830b0
+  CAIStateGroupOpinionReactionRoot_WifeClothingLoveUpdate_00986010
+  CAIStateGroupOpinionReactionRoot_WifeClothingLikeUpdate_00986020
+  CAIStateGroupOpinionReactionRoot_WifeClothingNeutralUpdate_00986030
+  CAIStateGroupOpinionReactionRoot_WifeClothingDislikeUpdate_00986040
+  CAIStateGroupOpinionReactionRoot_WifeClothingHateUpdate_00986050

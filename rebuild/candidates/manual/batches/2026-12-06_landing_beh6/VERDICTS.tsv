@@ -1,0 +1,21 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00982fd0	CAIStateGroup_OpinionReactionRoot::WifeFeelingLoveUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00982fe0	CAIStateGroup_OpinionReactionRoot::WifeGeneralLoveUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00982ff0	CAIStateGroup_OpinionReactionRoot::WifeToHerselfLoveUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00983000	CAIStateGroup_OpinionReactionRoot::WifeFeelingLikeUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00983010	CAIStateGroup_OpinionReactionRoot::WifeGeneralLikeUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00983020	CAIStateGroup_OpinionReactionRoot::WifeToHerselfLikeUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00983030	CAIStateGroup_OpinionReactionRoot::WifeFeelingNeutralUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00983040	CAIStateGroup_OpinionReactionRoot::WifeGeneralNeutralUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00983050	CAIStateGroup_OpinionReactionRoot::WifeToHerselfNeutralUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00983060	CAIStateGroup_OpinionReactionRoot::WifeFeelingDislikeUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00983070	CAIStateGroup_OpinionReactionRoot::WifeGeneralDislikeUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00983080	CAIStateGroup_OpinionReactionRoot::WifeToHerselfDislikeUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00983090	CAIStateGroup_OpinionReactionRoot::WifeFeelingHateUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+009830a0	CAIStateGroup_OpinionReactionRoot::WifeGeneralHateUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+009830b0	CAIStateGroup_OpinionReactionRoot::WifeToHerselfHateUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00986010	CAIStateGroup_OpinionReactionRoot::WifeClothingLoveUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00986020	CAIStateGroup_OpinionReactionRoot::WifeClothingLikeUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00986030	CAIStateGroup_OpinionReactionRoot::WifeClothingNeutralUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00986040	CAIStateGroup_OpinionReactionRoot::WifeClothingDislikeUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00986050	CAIStateGroup_OpinionReactionRoot::WifeClothingHateUpdate	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
