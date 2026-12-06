@@ -12,14 +12,14 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 417 new tier-1 / 1b rows and 73 respells (latest: BEH4's ctorref run + six in-class nested
-  entity-script Allocs, `batches/2026-12-06_landing_beh4_ctorref`; DEF round six, `batches/2026-12-06_landing_def6_*`). Known functions
-  57,948 / 58,273; original catalog unchanged; agree_pdb 33,372. Records: `batches/2026-12-06_landing_*`.
-- **Running:** DEF2 (brief `pending/2026-12-06_alloc_factories/BRIEF_DEF2.md`): the 0x013B8A98 g_frontEndNodeList run, the
-  ShowWarningIfNeeded port, held tier-1b rows behind stand-in callees, 6 unreached rows, then the CWorld rows the CCreatureAction work
-  unblocks. BEH5 (brief `BRIEF_BEH5.md`, with the rulings on BEH4's four questions): tfw (0x0097DCB0) rename-only + BEH4's held b1
-  (22 rows), 0x008545F0 Initialise, 11 nested Allocs in-class, CTCWife, the CCreatureAction_Talk / ThrowGameObject / GiveItemToThing
-  headers, then level-script members.
+- **Landed so far (2026-12-06):** 418 new tier-1 / 1b rows and 74 respells (latest: DEF2's getdatapackage run + CWorld::EASpiritAttack,
+  `batches/2026-12-06_landing_def2_getdatapackage`, rulings RN-DEF2-1..3). Known functions 57,949 / 58,274; original catalog unchanged;
+  agree_pdb 33,373. Records: `batches/2026-12-06_landing_*`.
+- **Running:** DEF3 (brief `pending/2026-12-06_alloc_factories/BRIEF_DEF3.md`): first the 0x013B8A98 unit (12 spellings in the table;
+  `PRIORITY def7`: GPreviousSelected is the protected 1V + FableWin accessor; the round-six 0x0059C8AE landed with the non-PDB 2V form,
+  a coordinator error), then showwarning + 0x0062B3F0, the unblocked CWorld rows, held tier-1b rows, 6 unreached rows. BEH5 (brief
+  `BRIEF_BEH5.md`): tfw rename-only + BEH4's held b1, 0x008545F0, 11 nested Allocs in-class, CTCWife, three CCreatureAction headers,
+  level-script members.
 - **Held:** R1 (owner: declared vs compiler-generated default ctors) gates the inline Alloc rows, R3's 11 and R5; u3 0x00848730 +
   0x0073FCE0 (+ Alloc 0x00742710) under RN-W2B-1; 0x00740340 (+ Alloc 0x00742850) under T3 nf455 b2h; 0x009D8690 MicroThreadReturn.
   Open follow-up: by FableWin's inline flag the 70 landed out-of-line level-script Alloc rows and the ~595 nested entity-script ones belong in the in-class form. Debt: the 0x0097DCB0 row-local CIntelligentPointer<const CThing> keeps a made-up v00 virtual until it is ported onto engine/CIntelligentPointer.h.
