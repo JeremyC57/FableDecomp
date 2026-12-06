@@ -33,9 +33,16 @@ protected:
     virtual void InitStateGroup(const CWorld&, CThingAICreature&);        // slot 13 0x00918480 ?InitStateGroup@CAIStateGroup_GazeOutside@@MAEXABVCWorld@@AAVCThingAICreature@@@Z
     virtual CThingBuilding* GetOwner();                                   // slot 14 0x00918F10 ?GetOwner@CAIStateGroup_GazeOutside@@MAEPAVCThingBuilding@@XZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GAZEOUTSIDE_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x008FDBB5 CAIStateGroup_GazeOutside::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x00918230 ??0CAIStateGroup_GazeOutside@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_GazeOutside();                                          // 0x00918230
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_GazeOutside) == 0x30);
+FABLE_STATIC_ASSERT_AT(38, sizeof(CAIStateGroup_GazeOutside) == 0x30);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

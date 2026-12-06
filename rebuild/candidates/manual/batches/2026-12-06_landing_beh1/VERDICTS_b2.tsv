@@ -1,0 +1,21 @@
+address	class	verdict	reason_or_blocker	headers_touched
+009023b6	CAIStateGroup_VillageTaskTorch	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+009023cc	CAIStateGroup_VillageTaskPatrol	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+0090251c	CAIStateGroup_LightHomeCandle	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_LightHomeCandle.h
+00902af0	CAIStateGroup_BanditKingCharge	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_BanditKingCharge.h
+009032fc	CAIStateGroup_Guildmaster	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_Guildmaster.h
+00902b5e	CAIStateGroup_IceTrollIcicleAssault	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_IceTrollIcicleAssault.h
+00902b32	CAIStateGroup_IceTrollIcicleAttack	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_IceTrollIcicleAttack.h
+00902b48	CAIStateGroup_IceTrollPoundGroundAttack	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_IceTrollPoundGroundAttack.h
+00901fe7	CAIStateGroup_MinionKidAnnoy	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionKidAnnoy.h
+009020ca	CAIStateGroup_MinionWatchFires	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionWatchFires.h
+00902a48	CAIStateGroup_RangedCombatUsePreferredFirePoint	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h
+0090221d	CAIStateGroup_SitRoundCampfire	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_SitRoundCampfire.h
+00902f17	CAIStateGroup_SummonerCharge	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_SummonerCharge.h
+00902ebd	CAIStateGroup_SummonerLightningAttack	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_SummonerLightningAttack.h
+00902d5b	CAIStateGroup_SummonerSummon	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_SummonerSummon.h
+00902bfd	CAIStateGroup_TavernKeeper	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_TavernKeeper.h
+00902c3f	CAIStateGroup_Thunder	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_Thunder.h
+009023f8	CAIStateGroup_VillageTaskPickCrops	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_VillageTaskPickCrops.h
+00903479	CAIStateGroup_WhisperPotionCombat	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_WhisperPotionCombat.h
+00902c29	CAIStateGroup_WhisperRetreat	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_WhisperRetreat.h

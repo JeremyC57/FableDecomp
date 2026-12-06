@@ -80,6 +80,13 @@ public:
     unsigned char PEnemy[0x8];                               // +0x14 CIntelligentPointer<CThingCreatureBase>
     unsigned char PFirePoint[0x8];                           // +0x1c CIntelligentPointer<CThing>
     long          TimeOutCounter;                            // +0x24
+#ifdef FABLE_RETAIL_CAISTATEGROUP_RANGEDCOMBATUSEPREFERREDFIREPOINT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902A48 CAIStateGroup_RangedCombatUsePreferredFirePoint::Alloc, which tail-jumps to it): the
+    // out-of-line default constructor 0x00900EEC ??0CAIStateGroup_RangedCombatUsePreferredFirePoint@@QAE@XZ (Ego_r.pdb + FableWin.pdb;
+    // public); Alloc itself comes from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_RangedCombatUsePreferredFirePoint();                    // 0x00900EEC
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(64, sizeof(CAIStateGroup_RangedCombatUsePreferredFirePoint) == 0x28);

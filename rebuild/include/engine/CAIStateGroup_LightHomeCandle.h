@@ -43,6 +43,13 @@ protected:
     virtual bool IsWorkCandle();                                          // slot 16 0x0090002C ?IsWorkCandle@CAIStateGroup_LightHomeCandle@@MAE_NXZ
 public:
     unsigned char PCandle[0x8];                              // +0x14 CIntelligentPointer<CThing>
+#ifdef FABLE_RETAIL_CAISTATEGROUP_LIGHTHOMECANDLE_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x0090251C CAIStateGroup_LightHomeCandle::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x00900008 ??0CAIStateGroup_LightHomeCandle@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_LightHomeCandle();                                      // 0x00900008
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(40, sizeof(CAIStateGroup_LightHomeCandle) == 0x1c);

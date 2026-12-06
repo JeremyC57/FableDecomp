@@ -58,10 +58,17 @@ protected:
     virtual void Update();                                                // slot 12 0x009627C0 ?Update@CAIStateGroup_IceTrollIcicleAssault@@MAEXXZ
 public:
     unsigned char PTarget[0x8];                              // +0x14 CIntelligentPointer<CThing>
+#ifdef FABLE_RETAIL_CAISTATEGROUP_ICETROLLICICLEASSAULT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902B5E CAIStateGroup_IceTrollIcicleAssault::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x009013AC ??0CAIStateGroup_IceTrollIcicleAssault@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes
+    // from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_IceTrollIcicleAssault();                                // 0x009013AC
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_IceTrollIcicleAssault) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_IceTrollIcicleAssault, PTarget) == 0x14);
+FABLE_STATIC_ASSERT_AT(63, sizeof(CAIStateGroup_IceTrollIcicleAssault) == 0x1c);
+FABLE_STATIC_ASSERT_AT(64, offsetof(CAIStateGroup_IceTrollIcicleAssault, PTarget) == 0x14);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

@@ -45,6 +45,13 @@ private:
 public:
     virtual void InitStateGroup(const CWorld&, CThingAICreature&);
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTOCRIMINAL_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00901F6B CAIStateGroup_MinionReactToCriminal::Alloc): the static factory
+    // ?Alloc@CAIStateGroup_MinionReactToCriminal@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout
+    // change.
+public:
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(36, sizeof(CAIStateGroup_MinionReactToCriminal) == 0x30);
 #else

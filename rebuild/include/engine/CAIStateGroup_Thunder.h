@@ -77,13 +77,20 @@ public:
     bool          bIsRangeAttack;                            // +0x1c
     unsigned char PTargetThing[0xb];                         // +0x1d CIntelligentPointer<CThingCreatureBase>
     long          HitCount;                                  // +0x28
+#ifdef FABLE_RETAIL_CAISTATEGROUP_THUNDER_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902C3F CAIStateGroup_Thunder::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x009018B8 ??0CAIStateGroup_Thunder@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_Thunder();                                              // 0x009018B8
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_Thunder) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_Thunder, PArenaCentre) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_Thunder, bIsRangeAttack) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_Thunder, PTargetThing) == 0x1d);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_Thunder, HitCount) == 0x28);
+FABLE_STATIC_ASSERT_AT(82, sizeof(CAIStateGroup_Thunder) == 0x2c);
+FABLE_STATIC_ASSERT_AT(83, offsetof(CAIStateGroup_Thunder, PArenaCentre) == 0x14);
+FABLE_STATIC_ASSERT_AT(84, offsetof(CAIStateGroup_Thunder, bIsRangeAttack) == 0x1c);
+FABLE_STATIC_ASSERT_AT(85, offsetof(CAIStateGroup_Thunder, PTargetThing) == 0x1d);
+FABLE_STATIC_ASSERT_AT(86, offsetof(CAIStateGroup_Thunder, HitCount) == 0x28);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

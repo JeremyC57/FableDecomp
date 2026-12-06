@@ -31,6 +31,14 @@ public:
     virtual EAIStateGroupType GetStateGroupType() const;              // 0x008FF55E
 private:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SEEKSCRIPTTARGET_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x009022D6 CAIStateGroup_SeekScriptTarget::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x008FF53A ??0CAIStateGroup_SeekScriptTarget@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+    // ?Alloc@CAIStateGroup_SeekScriptTarget@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    CAIStateGroup_SeekScriptTarget();                                     // 0x008FF53A
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(26, sizeof(CAIStateGroup_SeekScriptTarget) == 0x1c);
 #else

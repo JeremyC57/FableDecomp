@@ -4,6 +4,12 @@
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CIntelligentPointer.h"
 // Layout: complete original 0x539c5, both PDBs; native32.
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BRIARROSE_ALLOC_DECLS
+// Opt-in (agent BEH, 2026-12-06, row 0x009027E3 CAIStateGroup_BriarRose::Alloc): the class below names CThingCreatureBase (PEnemy) without
+// declaring it, so the header compiles only after an include that does; this forward declaration (class key V, Ego_r.pdb) lets a row
+// include it alone. Declaration only, no layout change.
+class CThingCreatureBase;
+#endif
 class CAIStateGroup_BriarRose:public CAIStateGroupBase{
 public:
  virtual void Initialise(CAIBrain & p0, CThingAICreature & p1, long p2, EScriptAIPriority p3, const CCharString & p4);
@@ -24,7 +30,7 @@ public:
  virtual ~CAIStateGroup_BriarRose();
  CAIStateGroup_BriarRose & operator=(const CAIStateGroup_BriarRose & p0);
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_BriarRose)==32);
+FABLE_STATIC_ASSERT_AT(27, sizeof(CAIStateGroup_BriarRose)==32);
 #endif
 #else
 #ifndef FABLE_ENGINE_CAISTATEGROUP_BRIARROSE_H

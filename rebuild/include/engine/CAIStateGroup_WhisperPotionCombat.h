@@ -54,6 +54,13 @@ public:
     float         Jump_to_pos_Y;                             // +0x30 C3DVector::Y
     float         Jump_to_pos_Z;                             // +0x34 C3DVector::Z
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WHISPERPOTIONCOMBAT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00903479 CAIStateGroup_WhisperPotionCombat::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x009031BA ??0CAIStateGroup_WhisperPotionCombat@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes
+    // from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_WhisperPotionCombat();                                  // 0x009031BA
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(50, sizeof(CAIStateGroup_WhisperPotionCombat) == 0x38);

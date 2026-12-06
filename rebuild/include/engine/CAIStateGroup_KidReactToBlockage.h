@@ -3,6 +3,12 @@
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CIntelligentPointer.h"
 // Layout: both PDBs, original virtual table and native00941fc0 offsets14..2c.
+#ifdef FABLE_RETAIL_CAISTATEGROUP_KIDREACTTOBLOCKAGE_ALLOC_DECLS
+// Opt-in (agent BEH, 2026-12-06, row 0x00902450): the class below names CThingCreatureBase without declaring it, so the header compiles
+// only after an include that does; this forward declaration (class key V, Ego_r.pdb) lets a row include it alone. Declaration only, no
+// layout change.
+class CThingCreatureBase;
+#endif
 class CAIStateGroup_KidReactToBlockage : public CAIStateGroupBase {
 public:
  virtual void InitStateGroup(const CWorld&,CThingAICreature&);
@@ -15,6 +21,13 @@ private:
  long LastEndState,CurrentActivationMinInterval,LastActivation,CurrentPersistMaxInterval;
  float our_radius,their_radius;
  CIntelligentPointer<CThingCreatureBase> PThingCreature;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_KIDREACTTOBLOCKAGE_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902450 CAIStateGroup_KidReactToBlockage::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x008FFC78 ??0CAIStateGroup_KidReactToBlockage@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public). Declarations only, no
+    // layout change.
+public:
+    CAIStateGroup_KidReactToBlockage();                                   // 0x008FFC78
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_KidReactToBlockage)==0x34);
+FABLE_STATIC_ASSERT_AT(19, sizeof(CAIStateGroup_KidReactToBlockage)==0x34);
 #endif

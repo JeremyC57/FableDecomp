@@ -24,6 +24,13 @@ private:
     long FrameLastBought;
     void BoughtSomething() { FrameLastBought = CWorld::GetFrame(); }
     const CMessageEvent* GetSellersReply(const CThingCreatureBase* seller);
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BUYFROMSELLER_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x008FDD23 CAIStateGroup_BuyFromSeller::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x00919A40 ??0CAIStateGroup_BuyFromSeller@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_BuyFromSeller();                                        // 0x00919A40
+#endif
 };
 FABLE_STATIC_ASSERT_AT(22, sizeof(CAIStateGroup_BuyFromSeller) == 0x18);
 #else

@@ -18,6 +18,14 @@ public:
     static void CheckRetailLayout() {
         FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_WorkInWarehouse, PTask) == 0x1c);
     }
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKINWAREHOUSE_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x009024AE CAIStateGroup_WorkInWarehouse::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x008FFD3A ??0CAIStateGroup_WorkInWarehouse@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+    // ?Alloc@CAIStateGroup_WorkInWarehouse@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    CAIStateGroup_WorkInWarehouse();                                      // 0x008FFD3A
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_WorkInWarehouse) == 0x24);
+FABLE_STATIC_ASSERT_AT(22, sizeof(CAIStateGroup_WorkInWarehouse) == 0x24);
 #endif

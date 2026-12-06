@@ -30,10 +30,17 @@ protected:
     virtual void Update();                                                // slot 12 0x009624D0 ?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ
 public:
     unsigned char PTarget[0x8];                              // +0x14 CIntelligentPointer<CThing>
+#ifdef FABLE_RETAIL_CAISTATEGROUP_ICETROLLPOUNDGROUNDATTACK_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902B48 CAIStateGroup_IceTrollPoundGroundAttack::Alloc, which tail-jumps to it): the
+    // out-of-line default constructor 0x0090135E ??0CAIStateGroup_IceTrollPoundGroundAttack@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public);
+    // Alloc itself comes from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_IceTrollPoundGroundAttack();                            // 0x0090135E
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_IceTrollPoundGroundAttack) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_IceTrollPoundGroundAttack, PTarget) == 0x14);
+FABLE_STATIC_ASSERT_AT(35, sizeof(CAIStateGroup_IceTrollPoundGroundAttack) == 0x1c);
+FABLE_STATIC_ASSERT_AT(36, offsetof(CAIStateGroup_IceTrollPoundGroundAttack, PTarget) == 0x14);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

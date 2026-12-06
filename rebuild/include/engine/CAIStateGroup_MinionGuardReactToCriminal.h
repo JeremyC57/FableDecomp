@@ -52,6 +52,13 @@ public:
     long          DeedLastWarnedAbout;                       // +0x30
 #endif
 
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOCRIMINAL_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00901F81 CAIStateGroup_MinionGuardReactToCriminal::Alloc, which tail-jumps to it): the
+    // out-of-line default constructor 0x008FED07 ??0CAIStateGroup_MinionGuardReactToCriminal@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public);
+    // Alloc itself comes from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_MinionGuardReactToCriminal();                           // 0x008FED07
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(43, sizeof(CAIStateGroup_MinionGuardReactToCriminal) == 0x34);

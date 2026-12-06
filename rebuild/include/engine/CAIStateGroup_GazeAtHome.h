@@ -45,6 +45,13 @@ protected:
     virtual CThingBuilding* GetOwner();                                   // slot 14 0x00919000 ?GetOwner@CAIStateGroup_GazeAtHome@@MAEPAVCThingBuilding@@XZ
     virtual bool InsideAtNight();                                         // slot 15 0x00918F60 ?InsideAtNight@CAIStateGroup_GazeAtHome@@MAE_NXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GAZEATHOME_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x008FDBDE CAIStateGroup_GazeAtHome::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x009182B0 ??0CAIStateGroup_GazeAtHome@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_GazeAtHome();                                           // 0x009182B0
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(39, sizeof(CAIStateGroup_GazeAtHome) == 0x30);

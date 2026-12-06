@@ -35,13 +35,20 @@ public:
     float         DetectedPos_X;                             // +0x1c C3DVector::X
     float         DetectedPos_Y;                             // +0x20 C3DVector::Y
     float         DetectedPos_Z;                             // +0x24 C3DVector::Z
+#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALTHSEEKENEMY_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x009022EC CAIStateGroup_StealthSeekEnemy::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x008FF588 ??0CAIStateGroup_StealthSeekEnemy@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_StealthSeekEnemy();                                     // 0x008FF588
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_StealthSeekEnemy) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_StealthSeekEnemy, PEnemy) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_StealthSeekEnemy, DetectedPos_X) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_StealthSeekEnemy, DetectedPos_Y) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_StealthSeekEnemy, DetectedPos_Z) == 0x24);
+FABLE_STATIC_ASSERT_AT(40, sizeof(CAIStateGroup_StealthSeekEnemy) == 0x28);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CAIStateGroup_StealthSeekEnemy, PEnemy) == 0x14);
+FABLE_STATIC_ASSERT_AT(42, offsetof(CAIStateGroup_StealthSeekEnemy, DetectedPos_X) == 0x1c);
+FABLE_STATIC_ASSERT_AT(43, offsetof(CAIStateGroup_StealthSeekEnemy, DetectedPos_Y) == 0x20);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CAIStateGroup_StealthSeekEnemy, DetectedPos_Z) == 0x24);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

@@ -37,12 +37,19 @@ public:
     unsigned char    PTarget[0x8];                           // +0x14 CIntelligentPointer<CThing>
     CDefPointeeBase* PDef_Object;                            // +0x1c CDefPointer<CSummonerDef_const_>::Object
     long             NextFrameToCharge;                      // +0x20
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERCHARGE_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902F17 CAIStateGroup_SummonerCharge::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x00902D2F ??0CAIStateGroup_SummonerCharge@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_SummonerCharge();                                       // 0x00902D2F
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_SummonerCharge) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_SummonerCharge, PTarget) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_SummonerCharge, PDef_Object) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_SummonerCharge, NextFrameToCharge) == 0x20);
+FABLE_STATIC_ASSERT_AT(42, sizeof(CAIStateGroup_SummonerCharge) == 0x24);
+FABLE_STATIC_ASSERT_AT(43, offsetof(CAIStateGroup_SummonerCharge, PTarget) == 0x14);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CAIStateGroup_SummonerCharge, PDef_Object) == 0x1c);
+FABLE_STATIC_ASSERT_AT(45, offsetof(CAIStateGroup_SummonerCharge, NextFrameToCharge) == 0x20);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

@@ -1,0 +1,155 @@
+addr       parity           behav  name
+00902556   RELOCATION_MATCH PASS   Alloc
+0090259b   RELOCATION_MATCH PASS   Alloc
+009027e3   RELOCATION_MATCH PASS   Alloc
+00902a5e   RELOCATION_MATCH PASS   Alloc
+008fdbde   RELOCATION_MATCH PASS   Alloc
+008fdbb5   RELOCATION_MATCH PASS   Alloc
+00901f81   RELOCATION_MATCH PASS   Alloc
+00902a74   RELOCATION_MATCH PASS   Alloc
+009022c0   RELOCATION_MATCH PASS   Alloc
+009022ec   RELOCATION_MATCH PASS   Alloc
+009023b6   RELOCATION_MATCH PASS   Alloc
+009023cc   RELOCATION_MATCH PASS   Alloc
+0090251c   RELOCATION_MATCH PASS   Alloc
+00902af0   RELOCATION_MATCH PASS   Alloc
+009032fc   RELOCATION_MATCH PASS   Alloc
+00902b5e   RELOCATION_MATCH PASS   Alloc
+00902b32   RELOCATION_MATCH PASS   Alloc
+00902b48   RELOCATION_MATCH PASS   Alloc
+00901fe7   RELOCATION_MATCH PASS   Alloc
+009020ca   RELOCATION_MATCH PASS   Alloc
+00902a48   RELOCATION_MATCH PASS   Alloc
+0090221d   RELOCATION_MATCH PASS   Alloc
+00902f17   RELOCATION_MATCH PASS   Alloc
+00902ebd   RELOCATION_MATCH PASS   Alloc
+00902d5b   RELOCATION_MATCH PASS   Alloc
+00902bfd   RELOCATION_MATCH PASS   Alloc
+00902c3f   RELOCATION_MATCH PASS   Alloc
+009023f8   RELOCATION_MATCH PASS   Alloc
+00903479   RELOCATION_MATCH PASS   Alloc
+00902c29   RELOCATION_MATCH PASS   Alloc
+008fdd23   RELOCATION_MATCH PASS   Alloc
+00901f31   RELOCATION_MATCH PASS   Alloc
+00901f97   RELOCATION_MATCH PASS   Alloc
+009020e0   RELOCATION_MATCH PASS   Alloc
+009022d6   RELOCATION_MATCH PASS   Alloc
+008fdc07   RELOCATION_MATCH PASS   Alloc
+00902424   RELOCATION_MATCH PASS   Alloc
+009023e2   RELOCATION_MATCH PASS   Alloc
+0090240e   RELOCATION_MATCH PASS   Alloc
+00901603   RELOCATION_MATCH PASS   Alloc
+00901ef7   RELOCATION_MATCH PASS   Alloc
+00902450   RELOCATION_MATCH PASS   Alloc
+009024ae   RELOCATION_MATCH PASS   Alloc
+0090209e   RELOCATION_MATCH PASS   Alloc
+009020b4   RELOCATION_MATCH PASS   Alloc
+009022aa   RELOCATION_MATCH PASS   Alloc
+00901139   RELOCATION_MATCH PASS   Alloc
+00901564   RELOCATION_MATCH PASS   Alloc
+00901d93   RELOCATION_MATCH PASS   Alloc
+00901f6b   RELOCATION_MATCH PASS   Alloc
+
+WINS: 50
+  00902556 RELOCATION_MATCH CAIStateGroup_WanderAroundShops::?Alloc@CAIStateGroup_WanderAroundShops@@SIPAVCAIStateGroupBase@@XZ
+  0090259b RELOCATION_MATCH CAIStateGroup_SitInPub::?Alloc@CAIStateGroup_SitInPub@@SIPAVCAIStateGroupBase@@XZ
+  009027e3 RELOCATION_MATCH CAIStateGroup_BriarRose::?Alloc@CAIStateGroup_BriarRose@@SIPAVCAIStateGroupBase@@XZ
+  00902a5e RELOCATION_MATCH CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets::?Alloc@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@SIPAVCAIStateGroupBase@@XZ
+  008fdbde RELOCATION_MATCH CAIStateGroup_GazeAtHome::?Alloc@CAIStateGroup_GazeAtHome@@SIPAVCAIStateGroupBase@@XZ
+  008fdbb5 RELOCATION_MATCH CAIStateGroup_GazeOutside::?Alloc@CAIStateGroup_GazeOutside@@SIPAVCAIStateGroupBase@@XZ
+  00901f81 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToCriminal::?Alloc@CAIStateGroup_MinionGuardReactToCriminal@@SIPAVCAIStateGroupBase@@XZ
+  00902a74 RELOCATION_MATCH CAIStateGroup_ReactToDeadLeader::?Alloc@CAIStateGroup_ReactToDeadLeader@@SIPAVCAIStateGroupBase@@XZ
+  009022c0 RELOCATION_MATCH CAIStateGroup_SeekEnemy::?Alloc@CAIStateGroup_SeekEnemy@@SIPAVCAIStateGroupBase@@XZ
+  009022ec RELOCATION_MATCH CAIStateGroup_StealthSeekEnemy::?Alloc@CAIStateGroup_StealthSeekEnemy@@SIPAVCAIStateGroupBase@@XZ
+  009023b6 RELOCATION_MATCH CAIStateGroup_VillageTaskTorch::?Alloc@CAIStateGroup_VillageTaskTorch@@SIPAVCAIStateGroupBase@@XZ
+  009023cc RELOCATION_MATCH CAIStateGroup_VillageTaskPatrol::?Alloc@CAIStateGroup_VillageTaskPatrol@@SIPAVCAIStateGroupBase@@XZ
+  0090251c RELOCATION_MATCH CAIStateGroup_LightHomeCandle::?Alloc@CAIStateGroup_LightHomeCandle@@SIPAVCAIStateGroupBase@@XZ
+  00902af0 RELOCATION_MATCH CAIStateGroup_BanditKingCharge::?Alloc@CAIStateGroup_BanditKingCharge@@SIPAVCAIStateGroupBase@@XZ
+  009032fc RELOCATION_MATCH CAIStateGroup_Guildmaster::?Alloc@CAIStateGroup_Guildmaster@@SIPAVCAIStateGroupBase@@XZ
+  00902b5e RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAssault::?Alloc@CAIStateGroup_IceTrollIcicleAssault@@SIPAVCAIStateGroupBase@@XZ
+  00902b32 RELOCATION_MATCH CAIStateGroup_IceTrollIcicleAttack::?Alloc@CAIStateGroup_IceTrollIcicleAttack@@SIPAVCAIStateGroupBase@@XZ
+  00902b48 RELOCATION_MATCH CAIStateGroup_IceTrollPoundGroundAttack::?Alloc@CAIStateGroup_IceTrollPoundGroundAttack@@SIPAVCAIStateGroupBase@@XZ
+  00901fe7 RELOCATION_MATCH CAIStateGroup_MinionKidAnnoy::?Alloc@CAIStateGroup_MinionKidAnnoy@@SIPAVCAIStateGroupBase@@XZ
+  009020ca RELOCATION_MATCH CAIStateGroup_MinionWatchFires::?Alloc@CAIStateGroup_MinionWatchFires@@SIPAVCAIStateGroupBase@@XZ
+  00902a48 RELOCATION_MATCH CAIStateGroup_RangedCombatUsePreferredFirePoint::?Alloc@CAIStateGroup_RangedCombatUsePreferredFirePoint@@SIPAVCAIStateGroupBase@@XZ
+  0090221d RELOCATION_MATCH CAIStateGroup_SitRoundCampfire::?Alloc@CAIStateGroup_SitRoundCampfire@@SIPAVCAIStateGroupBase@@XZ
+  00902f17 RELOCATION_MATCH CAIStateGroup_SummonerCharge::?Alloc@CAIStateGroup_SummonerCharge@@SIPAVCAIStateGroupBase@@XZ
+  00902ebd RELOCATION_MATCH CAIStateGroup_SummonerLightningAttack::?Alloc@CAIStateGroup_SummonerLightningAttack@@SIPAVCAIStateGroupBase@@XZ
+  00902d5b RELOCATION_MATCH CAIStateGroup_SummonerSummon::?Alloc@CAIStateGroup_SummonerSummon@@SIPAVCAIStateGroupBase@@XZ
+  00902bfd RELOCATION_MATCH CAIStateGroup_TavernKeeper::?Alloc@CAIStateGroup_TavernKeeper@@SIPAVCAIStateGroupBase@@XZ
+  00902c3f RELOCATION_MATCH CAIStateGroup_Thunder::?Alloc@CAIStateGroup_Thunder@@SIPAVCAIStateGroupBase@@XZ
+  009023f8 RELOCATION_MATCH CAIStateGroup_VillageTaskPickCrops::?Alloc@CAIStateGroup_VillageTaskPickCrops@@SIPAVCAIStateGroupBase@@XZ
+  00903479 RELOCATION_MATCH CAIStateGroup_WhisperPotionCombat::?Alloc@CAIStateGroup_WhisperPotionCombat@@SIPAVCAIStateGroupBase@@XZ
+  00902c29 RELOCATION_MATCH CAIStateGroup_WhisperRetreat::?Alloc@CAIStateGroup_WhisperRetreat@@SIPAVCAIStateGroupBase@@XZ
+  008fdd23 RELOCATION_MATCH CAIStateGroup_BuyFromSeller::?Alloc@CAIStateGroup_BuyFromSeller@@SIPAVCAIStateGroupBase@@XZ
+  00901f31 RELOCATION_MATCH CAIStateGroup_MinionFindPersonalSpace::?Alloc@CAIStateGroup_MinionFindPersonalSpace@@SIPAVCAIStateGroupBase@@XZ
+  00901f97 RELOCATION_MATCH CAIStateGroup_MinionGuardReactToBribe::?Alloc@CAIStateGroup_MinionGuardReactToBribe@@SIPAVCAIStateGroupBase@@XZ
+  009020e0 RELOCATION_MATCH CAIStateGroup_MinionReactToCorpse::?Alloc@CAIStateGroup_MinionReactToCorpse@@SIPAVCAIStateGroupBase@@XZ
+  009022d6 RELOCATION_MATCH CAIStateGroup_SeekScriptTarget::?Alloc@CAIStateGroup_SeekScriptTarget@@SIPAVCAIStateGroupBase@@XZ
+  008fdc07 RELOCATION_MATCH CAIStateGroup_GazeAtWork::?Alloc@CAIStateGroup_GazeAtWork@@SIPAVCAIStateGroupBase@@XZ
+  00902424 RELOCATION_MATCH CAIStateGroup_KidWatchHopscotch::?Alloc@CAIStateGroup_KidWatchHopscotch@@SIPAVCAIStateGroupBase@@XZ
+  009023e2 RELOCATION_MATCH CAIStateGroup_VillageTaskSecuritySweep::?Alloc@CAIStateGroup_VillageTaskSecuritySweep@@SIPAVCAIStateGroupBase@@XZ
+  0090240e RELOCATION_MATCH CAIStateGroup_VillageTaskHorn::?Alloc@CAIStateGroup_VillageTaskHorn@@SIPAVCAIStateGroupBase@@XZ
+  00901603 RELOCATION_MATCH CAIStateGroup_RecoverStealableItem::?Alloc@CAIStateGroup_RecoverStealableItem@@SIPAVCAIStateGroupBase@@XZ
+  00901ef7 RELOCATION_MATCH CAIStateGroup_GoToBed::?Alloc@CAIStateGroup_GoToBed@@SIPAVCAIStateGroupBase@@XZ
+  00902450 RELOCATION_MATCH CAIStateGroup_KidReactToBlockage::?Alloc@CAIStateGroup_KidReactToBlockage@@SIPAVCAIStateGroupBase@@XZ
+  009024ae RELOCATION_MATCH CAIStateGroup_WorkInWarehouse::?Alloc@CAIStateGroup_WorkInWarehouse@@SIPAVCAIStateGroupBase@@XZ
+  0090209e RELOCATION_MATCH CAIStateGroup_MinionFaceHero::?Alloc@CAIStateGroup_MinionFaceHero@@SIPAVCAIStateGroupBase@@XZ
+  009020b4 RELOCATION_MATCH CAIStateGroup_MinionPutOutFires::?Alloc@CAIStateGroup_MinionPutOutFires@@SIPAVCAIStateGroupBase@@XZ
+  009022aa RELOCATION_MATCH CAIStateGroup_BanditSitRoundCampfire::?Alloc@CAIStateGroup_BanditSitRoundCampfire@@SIPAVCAIStateGroupBase@@XZ
+  00901139 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?Alloc@CAIStateGroup_OpinionReactionRoot@@SIPAVCAIStateGroupBase@@XZ
+  00901564 RELOCATION_MATCH CAIStateGroup_StealStealableItem::?Alloc@CAIStateGroup_StealStealableItem@@SIPAVCAIStateGroupBase@@XZ
+  00901d93 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?Alloc@CAIStateGroup_ApprenticeHero@@SIPAVCAIStateGroupBase@@XZ
+  00901f6b RELOCATION_MATCH CAIStateGroup_MinionReactToCriminal::?Alloc@CAIStateGroup_MinionReactToCriminal@@SIPAVCAIStateGroupBase@@XZ
+
+LANDED 50 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupWanderAroundShops_Alloc_00902556
+  CAIStateGroupSitInPub_Alloc_0090259b
+  CAIStateGroupBriarRose_Alloc_009027e3
+  CAIStateGroupCreatureRangedCombatFireAtSpecificTargets_Alloc_00902a5e
+  CAIStateGroupGazeAtHome_Alloc_008fdbde
+  CAIStateGroupGazeOutside_Alloc_008fdbb5
+  CAIStateGroupMinionGuardReactToCriminal_Alloc_00901f81
+  CAIStateGroupReactToDeadLeader_Alloc_00902a74
+  CAIStateGroupSeekEnemy_Alloc_009022c0
+  CAIStateGroupStealthSeekEnemy_Alloc_009022ec
+  CAIStateGroupVillageTaskTorch_Alloc_009023b6
+  CAIStateGroupVillageTaskPatrol_Alloc_009023cc
+  CAIStateGroupLightHomeCandle_Alloc_0090251c
+  CAIStateGroupBanditKingCharge_Alloc_00902af0
+  CAIStateGroupGuildmaster_Alloc_009032fc
+  CAIStateGroupIceTrollIcicleAssault_Alloc_00902b5e
+  CAIStateGroupIceTrollIcicleAttack_Alloc_00902b32
+  CAIStateGroupIceTrollPoundGroundAttack_Alloc_00902b48
+  CAIStateGroupMinionKidAnnoy_Alloc_00901fe7
+  CAIStateGroupMinionWatchFires_Alloc_009020ca
+  CAIStateGroupRangedCombatUsePreferredFirePoint_Alloc_00902a48
+  CAIStateGroupSitRoundCampfire_Alloc_0090221d
+  CAIStateGroupSummonerCharge_Alloc_00902f17
+  CAIStateGroupSummonerLightningAttack_Alloc_00902ebd
+  CAIStateGroupSummonerSummon_Alloc_00902d5b
+  CAIStateGroupTavernKeeper_Alloc_00902bfd
+  CAIStateGroupThunder_Alloc_00902c3f
+  CAIStateGroupVillageTaskPickCrops_Alloc_009023f8
+  CAIStateGroupWhisperPotionCombat_Alloc_00903479
+  CAIStateGroupWhisperRetreat_Alloc_00902c29
+  CAIStateGroupBuyFromSeller_Alloc_008fdd23
+  CAIStateGroupMinionFindPersonalSpace_Alloc_00901f31
+  CAIStateGroupMinionGuardReactToBribe_Alloc_00901f97
+  CAIStateGroupMinionReactToCorpse_Alloc_009020e0
+  CAIStateGroupSeekScriptTarget_Alloc_009022d6
+  CAIStateGroupGazeAtWork_Alloc_008fdc07
+  CAIStateGroupKidWatchHopscotch_Alloc_00902424
+  CAIStateGroupVillageTaskSecuritySweep_Alloc_009023e2
+  CAIStateGroupVillageTaskHorn_Alloc_0090240e
+  CAIStateGroupRecoverStealableItem_Alloc_00901603
+  CAIStateGroupGoToBed_Alloc_00901ef7
+  CAIStateGroupKidReactToBlockage_Alloc_00902450
+  CAIStateGroupWorkInWarehouse_Alloc_009024ae
+  CAIStateGroupMinionFaceHero_Alloc_0090209e
+  CAIStateGroupMinionPutOutFires_Alloc_009020b4
+  CAIStateGroupBanditSitRoundCampfire_Alloc_009022aa
+  CAIStateGroupOpinionReactionRoot_Alloc_00901139
+  CAIStateGroupStealStealableItem_Alloc_00901564
+  CAIStateGroupApprenticeHero_Alloc_00901d93
+  CAIStateGroupMinionReactToCriminal_Alloc_00901f6b

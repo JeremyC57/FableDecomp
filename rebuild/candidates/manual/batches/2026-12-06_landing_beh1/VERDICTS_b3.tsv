@@ -1,0 +1,21 @@
+address	class	verdict	reason_or_blocker	headers_touched
+008fdd23	CAIStateGroup_BuyFromSeller	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_BuyFromSeller.h
+00901f31	CAIStateGroup_MinionFindPersonalSpace	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionFindPersonalSpace.h
+00901f97	CAIStateGroup_MinionGuardReactToBribe	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionGuardReactToBribe.h
+009020e0	CAIStateGroup_MinionReactToCorpse	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionReactToCorpse.h
+009022d6	CAIStateGroup_SeekScriptTarget	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_SeekScriptTarget.h
+008fdc07	CAIStateGroup_GazeAtWork	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_GazeAtWork.h
+00902424	CAIStateGroup_KidWatchHopscotch	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_KidWatchHopscotch.h
+009023e2	CAIStateGroup_VillageTaskSecuritySweep	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_VillageTaskSecuritySweep.h
+0090240e	CAIStateGroup_VillageTaskHorn	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+00901603	CAIStateGroup_RecoverStealableItem	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_RecoverStealableItem.h
+00901ef7	CAIStateGroup_GoToBed	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_GoToBed.h
+00902450	CAIStateGroup_KidReactToBlockage	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_KidReactToBlockage.h
+009024ae	CAIStateGroup_WorkInWarehouse	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_WorkInWarehouse.h
+0090209e	CAIStateGroup_MinionFaceHero	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionFaceHero.h
+009020b4	CAIStateGroup_MinionPutOutFires	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionPutOutFires.h
+009022aa	CAIStateGroup_BanditSitRoundCampfire	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_BanditSitRoundCampfire.h
+00901139	CAIStateGroup_OpinionReactionRoot	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_OpinionReactionRoot.h
+00901564	CAIStateGroup_StealStealableItem	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_StealStealableItem.h
+00901d93	CAIStateGroup_ApprenticeHero	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_ApprenticeHero.h
+00901f6b	CAIStateGroup_MinionReactToCriminal	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionReactToCriminal.h

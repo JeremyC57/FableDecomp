@@ -31,11 +31,18 @@ protected:
 public:
     unsigned char PEnemy[0x8];                               // +0x14 CIntelligentPointer<CThingCreatureBase>
     long          FramesRunning;                             // +0x1c
+#ifdef FABLE_RETAIL_CAISTATEGROUP_REACTTODEADLEADER_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902A74 CAIStateGroup_ReactToDeadLeader::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x00900FAC ??0CAIStateGroup_ReactToDeadLeader@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_ReactToDeadLeader();                                    // 0x00900FAC
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_ReactToDeadLeader) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ReactToDeadLeader, PEnemy) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_ReactToDeadLeader, FramesRunning) == 0x1c);
+FABLE_STATIC_ASSERT_AT(36, sizeof(CAIStateGroup_ReactToDeadLeader) == 0x20);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CAIStateGroup_ReactToDeadLeader, PEnemy) == 0x14);
+FABLE_STATIC_ASSERT_AT(38, offsetof(CAIStateGroup_ReactToDeadLeader, FramesRunning) == 0x1c);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

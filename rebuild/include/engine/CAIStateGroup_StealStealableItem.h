@@ -56,6 +56,17 @@ public:
     virtual bool IsTimingCritical() const;
 protected:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_STEALSTEALABLEITEM_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00901564 CAIStateGroup_StealStealableItem::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x0090151A ??0CAIStateGroup_StealStealableItem@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+    // ?Alloc@CAIStateGroup_StealStealableItem@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Also the vtable-slot-12 override
+    // ?Update@CAIStateGroup_StealStealableItem@@UAEXXZ (Ego_r.pdb + FableWin.pdb; public virtual): CAIStateGroupBase::Update is pure, so
+    // without it the class is abstract. Declarations only, no layout change.
+public:
+    CAIStateGroup_StealStealableItem();                                   // 0x0090151A
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+    public: virtual void Update();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(33, sizeof(CAIStateGroup_StealStealableItem) == 0x3c);
 #else

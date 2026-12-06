@@ -25,6 +25,13 @@ private:
     CIntelligentPointer<CThingPlayerCreature> PHero;
     long FrameLastReactedToReceiveing;
     bool HasRecievedBribe;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOBRIBE_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00901F97 CAIStateGroup_MinionGuardReactToBribe::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x008FED51 ??0CAIStateGroup_MinionGuardReactToBribe@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public). Declarations
+    // only, no layout change.
+public:
+    CAIStateGroup_MinionGuardReactToBribe();                              // 0x008FED51
+#endif
 };
 FABLE_STATIC_ASSERT_AT(25, sizeof(CAIStateGroup_MinionGuardReactToBribe) == 0x24);
 #else

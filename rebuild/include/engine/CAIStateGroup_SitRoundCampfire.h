@@ -69,15 +69,22 @@ public:
     bool          Sitting;                                   // +0x21
     unsigned char _pad_0x22[0x2];                            // +0x22
     unsigned long FrameToNextSitOnSeat;                      // +0x24
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SITROUNDCAMPFIRE_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x0090221D CAIStateGroup_SitRoundCampfire::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x008FF38B ??0CAIStateGroup_SitRoundCampfire@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_SitRoundCampfire();                                     // 0x008FF38B
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_SitRoundCampfire) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_SitRoundCampfire, PCampfire) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_SitRoundCampfire, SeatPosIndex) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_SitRoundCampfire, GotSeatPos) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_SitRoundCampfire, Sitting) == 0x21);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_SitRoundCampfire, _pad_0x22) == 0x22);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_SitRoundCampfire, FrameToNextSitOnSeat) == 0x24);
+FABLE_STATIC_ASSERT_AT(74, sizeof(CAIStateGroup_SitRoundCampfire) == 0x28);
+FABLE_STATIC_ASSERT_AT(75, offsetof(CAIStateGroup_SitRoundCampfire, PCampfire) == 0x14);
+FABLE_STATIC_ASSERT_AT(76, offsetof(CAIStateGroup_SitRoundCampfire, SeatPosIndex) == 0x1c);
+FABLE_STATIC_ASSERT_AT(77, offsetof(CAIStateGroup_SitRoundCampfire, GotSeatPos) == 0x20);
+FABLE_STATIC_ASSERT_AT(78, offsetof(CAIStateGroup_SitRoundCampfire, Sitting) == 0x21);
+FABLE_STATIC_ASSERT_AT(79, offsetof(CAIStateGroup_SitRoundCampfire, _pad_0x22) == 0x22);
+FABLE_STATIC_ASSERT_AT(80, offsetof(CAIStateGroup_SitRoundCampfire, FrameToNextSitOnSeat) == 0x24);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

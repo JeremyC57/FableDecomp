@@ -6,6 +6,11 @@
 // Retail opt-in (Codex pass 17): Ego_r complete 96-byte class; native IsRunnable
 // reads PBed +14h. FableWin donor preserves the original two success arms.
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GOTOBED
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GOTOBED_ALLOC_DECLS
+// Opt-in (agent BEH, 2026-12-06, row 0x00901EF7): the class below names CThing without declaring it, so the header compiles only after an
+// include that does; this forward declaration (class key V, Ego_r.pdb) lets a row include it alone. Declaration only, no layout change.
+class CThing;
+#endif
 class CAIStateGroup_GoToBed : public CAIStateGroupBase {
 public:
     virtual void Update();
@@ -31,8 +36,16 @@ protected:
     CRightHandedSet Rhset;
     bool IsHeroTrespassingPerceived() const;
     bool IsUnreportedCrimeKnown() const;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GOTOBED_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00901EF7 CAIStateGroup_GoToBed::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x008FEB6B ??0CAIStateGroup_GoToBed@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+    // ?Alloc@CAIStateGroup_GoToBed@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    CAIStateGroup_GoToBed();                                              // 0x008FEB6B
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_GoToBed)==96);
+FABLE_STATIC_ASSERT_AT(35, sizeof(CAIStateGroup_GoToBed)==96);
 #endif
 #if defined(FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC) && !defined(FABLE_RETAIL_CAISTATEGROUP_GOTOBED)
 // Without the retail model: the class's static registry entry points only (no layout).

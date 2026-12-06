@@ -82,15 +82,22 @@ public:
     unsigned char TeleportMarkers[0xc];                      // +0x28 vector<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>
     long          LastWillFrame;                             // +0x34
     long          LastTeleportFrame;                         // +0x38
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GUILDMASTER_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x009032FC CAIStateGroup_Guildmaster::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x009030CB ??0CAIStateGroup_Guildmaster@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_Guildmaster();                                          // 0x009030CB
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_Guildmaster) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_Guildmaster, AttackNum) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_Guildmaster, PEnemy) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_Guildmaster, PLastTeleportMarker) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_Guildmaster, TeleportMarkers) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_Guildmaster, LastWillFrame) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_Guildmaster, LastTeleportFrame) == 0x38);
+FABLE_STATIC_ASSERT_AT(87, sizeof(CAIStateGroup_Guildmaster) == 0x3c);
+FABLE_STATIC_ASSERT_AT(88, offsetof(CAIStateGroup_Guildmaster, AttackNum) == 0x14);
+FABLE_STATIC_ASSERT_AT(89, offsetof(CAIStateGroup_Guildmaster, PEnemy) == 0x18);
+FABLE_STATIC_ASSERT_AT(90, offsetof(CAIStateGroup_Guildmaster, PLastTeleportMarker) == 0x20);
+FABLE_STATIC_ASSERT_AT(91, offsetof(CAIStateGroup_Guildmaster, TeleportMarkers) == 0x28);
+FABLE_STATIC_ASSERT_AT(92, offsetof(CAIStateGroup_Guildmaster, LastWillFrame) == 0x34);
+FABLE_STATIC_ASSERT_AT(93, offsetof(CAIStateGroup_Guildmaster, LastTeleportFrame) == 0x38);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

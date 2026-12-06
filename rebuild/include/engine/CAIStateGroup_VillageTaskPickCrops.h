@@ -45,10 +45,17 @@ public:
     virtual void InitStateGroup(const CWorld&, CThingAICreature&);        // slot 13 0x00940110 ?InitStateGroup@CAIStateGroup_VillageTaskPickCrops@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
 public:
     unsigned char PTask[0x8];                                // +0x14 CIntelligentPointer<CVillageTaskPickCrops>
+#ifdef FABLE_RETAIL_CAISTATEGROUP_VILLAGETASKPICKCROPS_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x009023F8 CAIStateGroup_VillageTaskPickCrops::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x008FFAD0 ??0CAIStateGroup_VillageTaskPickCrops@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes
+    // from FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_VillageTaskPickCrops();                                 // 0x008FFAD0
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_VillageTaskPickCrops) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_VillageTaskPickCrops, PTask) == 0x14);
+FABLE_STATIC_ASSERT_AT(50, sizeof(CAIStateGroup_VillageTaskPickCrops) == 0x1c);
+FABLE_STATIC_ASSERT_AT(51, offsetof(CAIStateGroup_VillageTaskPickCrops, PTask) == 0x14);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

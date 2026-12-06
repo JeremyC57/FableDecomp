@@ -1,0 +1,11 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00902556	CAIStateGroup_WanderAroundShops	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+0090259b	CAIStateGroup_SitInPub	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+009027e3	CAIStateGroup_BriarRose	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_BriarRose.h
+00902a5e	CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets	RELOCATION_MATCH	strict headers + strict leaf, test PASS (no header change)	-
+008fdbde	CAIStateGroup_GazeAtHome	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_GazeAtHome.h
+008fdbb5	CAIStateGroup_GazeOutside	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_GazeOutside.h
+00901f81	CAIStateGroup_MinionGuardReactToCriminal	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_MinionGuardReactToCriminal.h
+00902a74	CAIStateGroup_ReactToDeadLeader	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_ReactToDeadLeader.h
+009022c0	CAIStateGroup_SeekEnemy	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_SeekEnemy.h
+009022ec	CAIStateGroup_StealthSeekEnemy	RELOCATION_MATCH	strict headers + strict leaf, test PASS	engine/CAIStateGroup_StealthSeekEnemy.h

@@ -97,6 +97,17 @@ public:
     float         ExtraDataFloat;                            // +0x8c
     float         ExtraDataSLONG;                            // +0x90
     CThing*       ExtraDataPThing;                           // +0x94
+#ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00901139 CAIStateGroup_OpinionReactionRoot::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x0090110E ??0CAIStateGroup_OpinionReactionRoot@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public) and the static factory
+    // ?Alloc@CAIStateGroup_OpinionReactionRoot@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Also the vtable-slot-12 override
+    // ?Update@CAIStateGroup_OpinionReactionRoot@@UAEXXZ (Ego_r.pdb + FableWin.pdb; public virtual): CAIStateGroupBase::Update is pure, so
+    // without it the class is abstract. Declarations only, no layout change.
+public:
+    CAIStateGroup_OpinionReactionRoot();                                  // 0x0090110E
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+    public: virtual void Update();
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(51, sizeof(CAIStateGroup_OpinionReactionRoot) == 0x98);

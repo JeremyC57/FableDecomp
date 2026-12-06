@@ -75,14 +75,21 @@ public:
     unsigned char _pad_0x25[0x3];                            // +0x25
     long          NumHits;                                   // +0x28
     long          FrameOfLastHit;                            // +0x2c
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WHISPERRETREAT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902C29 CAIStateGroup_WhisperRetreat::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x00901867 ??0CAIStateGroup_WhisperRetreat@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_WhisperRetreat();                                       // 0x00901867
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_WhisperRetreat) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_WhisperRetreat, PArenaCentre) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_WhisperRetreat, bIsRangeAttack) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_WhisperRetreat, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_WhisperRetreat, NumHits) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_WhisperRetreat, FrameOfLastHit) == 0x2c);
+FABLE_STATIC_ASSERT_AT(80, sizeof(CAIStateGroup_WhisperRetreat) == 0x30);
+FABLE_STATIC_ASSERT_AT(81, offsetof(CAIStateGroup_WhisperRetreat, PArenaCentre) == 0x1c);
+FABLE_STATIC_ASSERT_AT(82, offsetof(CAIStateGroup_WhisperRetreat, bIsRangeAttack) == 0x24);
+FABLE_STATIC_ASSERT_AT(83, offsetof(CAIStateGroup_WhisperRetreat, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(84, offsetof(CAIStateGroup_WhisperRetreat, NumHits) == 0x28);
+FABLE_STATIC_ASSERT_AT(85, offsetof(CAIStateGroup_WhisperRetreat, FrameOfLastHit) == 0x2c);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

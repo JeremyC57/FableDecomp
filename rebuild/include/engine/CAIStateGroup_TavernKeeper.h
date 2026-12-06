@@ -82,21 +82,28 @@ public:
     long           JugSlot;                                  // +0x5c
     float          AverageWalkSpeed;                         // +0x60
     CMessageEvent* PaymentRequestMessage;                    // +0x64
+#ifdef FABLE_RETAIL_CAISTATEGROUP_TAVERNKEEPER_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902BFD CAIStateGroup_TavernKeeper::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x00901783 ??0CAIStateGroup_TavernKeeper@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_TavernKeeper();                                         // 0x00901783
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_TavernKeeper) == 0x68);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_TavernKeeper, PJug) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_TavernKeeper, PBar) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_TavernKeeper, PPub) == 0x24);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_TavernKeeper, PPayee) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_TavernKeeper, JugActionPointIndex) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_TavernKeeper, JugPos_X) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_TavernKeeper, JugPos_Y) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_TavernKeeper, JugPos_Z) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_TavernKeeper, JugRHSet) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_TavernKeeper, JugSlot) == 0x5c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_TavernKeeper, AverageWalkSpeed) == 0x60);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_TavernKeeper, PaymentRequestMessage) == 0x64);
+FABLE_STATIC_ASSERT_AT(87, sizeof(CAIStateGroup_TavernKeeper) == 0x68);
+FABLE_STATIC_ASSERT_AT(88, offsetof(CAIStateGroup_TavernKeeper, PJug) == 0x14);
+FABLE_STATIC_ASSERT_AT(89, offsetof(CAIStateGroup_TavernKeeper, PBar) == 0x1c);
+FABLE_STATIC_ASSERT_AT(90, offsetof(CAIStateGroup_TavernKeeper, PPub) == 0x24);
+FABLE_STATIC_ASSERT_AT(91, offsetof(CAIStateGroup_TavernKeeper, PPayee) == 0x2c);
+FABLE_STATIC_ASSERT_AT(92, offsetof(CAIStateGroup_TavernKeeper, JugActionPointIndex) == 0x34);
+FABLE_STATIC_ASSERT_AT(93, offsetof(CAIStateGroup_TavernKeeper, JugPos_X) == 0x38);
+FABLE_STATIC_ASSERT_AT(94, offsetof(CAIStateGroup_TavernKeeper, JugPos_Y) == 0x3c);
+FABLE_STATIC_ASSERT_AT(95, offsetof(CAIStateGroup_TavernKeeper, JugPos_Z) == 0x40);
+FABLE_STATIC_ASSERT_AT(96, offsetof(CAIStateGroup_TavernKeeper, JugRHSet) == 0x44);
+FABLE_STATIC_ASSERT_AT(97, offsetof(CAIStateGroup_TavernKeeper, JugSlot) == 0x5c);
+FABLE_STATIC_ASSERT_AT(98, offsetof(CAIStateGroup_TavernKeeper, AverageWalkSpeed) == 0x60);
+FABLE_STATIC_ASSERT_AT(99, offsetof(CAIStateGroup_TavernKeeper, PaymentRequestMessage) == 0x64);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

@@ -39,13 +39,20 @@ private:
 public:
     unsigned char PEnemy[0x8];                               // +0x14 CIntelligentPointer<CThing>
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SEEKENEMY_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x009022C0 CAIStateGroup_SeekEnemy::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x008FF4EC ??0CAIStateGroup_SeekEnemy@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_SeekEnemy();                                            // 0x008FF4EC
+#endif
 };
 #pragma pack(pop)
 #ifdef FABLE_RETAIL_SEEK_ENEMY_UPDATE_PASS29
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_SeekEnemy)==0x1c);
+FABLE_STATIC_ASSERT_AT(45, sizeof(CAIStateGroup_SeekEnemy)==0x1c);
 #else
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_SeekEnemy) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_SeekEnemy, PEnemy) == 0x14);
+FABLE_STATIC_ASSERT_AT(47, sizeof(CAIStateGroup_SeekEnemy) == 0x1c);
+FABLE_STATIC_ASSERT_AT(48, offsetof(CAIStateGroup_SeekEnemy, PEnemy) == 0x14);
 #endif
 #else
 #pragma pack(push, 1)

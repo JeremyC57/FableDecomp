@@ -75,6 +75,12 @@ public:
     long              NumFights;                                         // +0x28
     bool              Submissive;                                        // +0x2c
     bool              Critical;                                          // +0x2d
+#ifdef FABLE_RETAIL_CAISTATEGROUP_APPRENTICEHERO_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00901D93 CAIStateGroup_ApprenticeHero::Alloc): the static factory
+    // ?Alloc@CAIStateGroup_ApprenticeHero@@SIPAVCAIStateGroupBase@@XZ (Ego_r.pdb + FableWin.pdb). Declarations only, no layout change.
+public:
+    static class CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
 };
 
 FABLE_STATIC_ASSERT_AT(61, sizeof(CAIStateGroup_ApprenticeHero) == 0x30);

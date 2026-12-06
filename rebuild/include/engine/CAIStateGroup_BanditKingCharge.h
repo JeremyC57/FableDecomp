@@ -29,10 +29,17 @@ protected:
     virtual void Update();                                                // slot 12 0x00961790 ?Update@CAIStateGroup_BanditKingCharge@@MAEXXZ
 public:
     unsigned char Player[0x8];                               // +0x14 CIntelligentPointer<CThingPlayerCreature>
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BANDITKINGCHARGE_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902AF0 CAIStateGroup_BanditKingCharge::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x00901226 ??0CAIStateGroup_BanditKingCharge@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_BanditKingCharge();                                     // 0x00901226
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_BanditKingCharge) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_BanditKingCharge, Player) == 0x14);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CAIStateGroup_BanditKingCharge) == 0x1c);
+FABLE_STATIC_ASSERT_AT(35, offsetof(CAIStateGroup_BanditKingCharge, Player) == 0x14);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

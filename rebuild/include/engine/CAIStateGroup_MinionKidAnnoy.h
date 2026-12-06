@@ -41,10 +41,17 @@ public:
     virtual void Update();                                                // slot 12 0x00933DB0 ?Update@CAIStateGroup_MinionKidAnnoy@@UAEXXZ
 public:
     unsigned char PTarget[0x8];                              // +0x14 CIntelligentPointer<CThingCreatureBase>
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONKIDANNOY_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00901FE7 CAIStateGroup_MinionKidAnnoy::Alloc, which tail-jumps to it): the out-of-line default
+    // constructor 0x008FEED3 ??0CAIStateGroup_MinionKidAnnoy@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from
+    // FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC. Declarations only, no layout change.
+public:
+    CAIStateGroup_MinionKidAnnoy();                                       // 0x008FEED3
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionKidAnnoy) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionKidAnnoy, PTarget) == 0x14);
+FABLE_STATIC_ASSERT_AT(46, sizeof(CAIStateGroup_MinionKidAnnoy) == 0x1c);
+FABLE_STATIC_ASSERT_AT(47, offsetof(CAIStateGroup_MinionKidAnnoy, PTarget) == 0x14);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

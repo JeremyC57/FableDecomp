@@ -22,6 +22,13 @@ private:
     bool Fatigued;
     long ActivationCount;
     float ActivationFrequency;
+#ifdef FABLE_RETAIL_CAISTATEGROUP_KIDWATCHHOPSCOTCH_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00902424 CAIStateGroup_KidWatchHopscotch::Alloc, which tail-jumps to it): the out-of-line
+    // default constructor 0x008FFBA4 ??0CAIStateGroup_KidWatchHopscotch@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public). Declarations only, no
+    // layout change.
+public:
+    CAIStateGroup_KidWatchHopscotch();                                    // 0x008FFBA4
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_KidWatchHopscotch)==0x44);
+FABLE_STATIC_ASSERT_AT(26, sizeof(CAIStateGroup_KidWatchHopscotch)==0x44);
 #endif
