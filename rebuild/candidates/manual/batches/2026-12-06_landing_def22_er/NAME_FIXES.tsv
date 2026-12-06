@@ -1,0 +1,4 @@
+address	wrong landed spelling	right spelling	sources
+00485468	?erase@?$vector@PAX@std@@QAEPAPAXPAPAX@Z	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@@Z	reloc_bindings (witness 0x0057846F) + all 5 retail callers type vector<CComponent*> (runs/er; fixed there)
+0052c7e0	?Update@CChangingStateComponent@NUISystem@@QAEXM@Z	?Update@CChangingStateComponent@NUISystem@@UAEXM@Z	Ego_r + FableWin (runs/us)
+0054ba20	?Update@CSlider@@QAEXM@Z	?Update@CSlider@NUISystem@@UAEXM@Z	Ego_r + FableWin (runs/us)

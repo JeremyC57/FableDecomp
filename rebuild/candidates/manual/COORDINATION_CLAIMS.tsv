@@ -1747,3 +1747,4 @@ date	account	item	kind	status	note
 2026-12-06	A	BEH26 runs uSW (CThingSwitch ctor unit, 7 rows) and uOBs (2 CThingObject slot respells); 0x007031C0 ctor unit held	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF21 runs me1, me2, cc (CComponent ctor / dtor unit with its /Os map owners, R-LINKORDER-1 for template copies), fc, tp	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH27 runs uPS (CThingPhysicalSwitch::SerialiseGameState), uVL (CThingVillage::DrawIsDrawable binder), uOB (CThingObject ctor unit, 6 rows)	naming	done	agent finished; coordinator lands
+2026-12-06	A	DEF22 runs er (0x00485468 vector<CComponent*>::erase /Os owner), fd (0x0054E980 FakeChildDying), fa (0x00530F30 / 0x00531000); us held	naming	done	agent finished; coordinator lands

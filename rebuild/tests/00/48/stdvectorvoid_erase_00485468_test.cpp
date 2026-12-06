@@ -1,6 +1,6 @@
 #include <cstdio>
 #include <cstring>
-// Behaviour test for STLport vector<void*>::erase(iterator) (0x00485468): the tail shifts down, the size drops by one,
+// Behaviour test for STLport vector<NUISystem::CComponent*>::erase(iterator) (0x00485468): the tail shifts down, the size drops by one,
 // the returned position is the erased slot; erasing the last element only drops the finish pointer.
 static void* copy_trivial(const void* first, const void* last, void* result)
 {
@@ -8,7 +8,8 @@ static void* copy_trivial(const void* first, const void* last, void* result)
     std::memmove(result, first, n);
     return (char*)result + n;
 }
-typedef void* T;
+namespace NUISystem { class CComponent; }
+typedef NUISystem::CComponent* T;
 struct vec {
     T* _M_start; T* _M_finish; T* _M_end_of_storage;
     T* end() { return _M_finish; }

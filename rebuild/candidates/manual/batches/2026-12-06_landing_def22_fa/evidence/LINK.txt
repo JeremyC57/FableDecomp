@@ -1,0 +1,8 @@
+== fa_retail: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_0042ab8a.obj 02_0042b6b8.obj 03_0042bead.obj 04_00530f30.obj 05_00531000.obj
+LNK2001 unresolved: 3
+kept from 01_0042ab8a.obj: 12 insns, 37 bytes; push [esi+0xc] x0
+kept from 02_0042b6b8.obj: 12 insns, 26 bytes; push [esi+0xc] x0
+== fa_rev: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_00531000.obj 02_00530f30.obj 03_0042bead.obj 04_0042b6b8.obj 05_0042ab8a.obj
+LNK2001 unresolved: 3
+kept from 01_00531000.obj: 19 insns, 53 bytes; push [esi+0xc] x0
+kept from 01_00531000.obj: 18 insns, 45 bytes; push [esi+0xc] x0

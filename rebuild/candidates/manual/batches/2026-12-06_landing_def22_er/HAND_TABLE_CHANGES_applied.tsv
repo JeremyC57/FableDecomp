@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?__copy_trivial@@YIPAXPBX0PAX@Z	00405ba0	00485468	stale global-namespace spelling: the respelt 0x00485468 calls ?__copy_trivial@std@@YIPAXPBX0PAX@Z (already bound, witness 0x00485B6C); re-witness NOT_REPRODUCED

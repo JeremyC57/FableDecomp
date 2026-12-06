@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00530f30   RELOCATION_MATCH PASS   FindAllChildren
+00531000   RELOCATION_MATCH PASS   FindAllChildrenOfType
+
+WINS: 2
+  00530f30 RELOCATION_MATCH NUISystem::CComponent::?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z
+  00531000 RELOCATION_MATCH NUISystem::CComponent::?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z
+EXIT 0

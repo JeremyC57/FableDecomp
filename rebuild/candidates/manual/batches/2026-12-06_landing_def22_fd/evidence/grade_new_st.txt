@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0054e980   WARN STANDIN_LEAF ?FakeChildDying@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z (catalog NUISystem::CScrollingViewport::RemoveChild; names another function)
+0054e980   RELOCATION_MATCH PASS   RemoveChild
+
+WINS: 1
+  0054e980 RELOCATION_MATCH NUISystem::CScrollingViewport::?FakeChildDying@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z
+EXIT 0

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00485468	ACCEPT	?erase@?$vector@PAX@std@@QAEPAPAXPAPAX@Z	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@@Z	/Os owner run for 0x0054E980 (BRIEF_DEF22 scope 1): stand-in row-local vector<void*> -> STLport vector<NUISystem::CComponent*>::erase (the spelling reloc_bindings binds here, witness 0x0057846F; all 5 retail callers erase a vector<CComponent*>); strict RELOCATION_MATCH PASS, 35 bytes = retail, pk 0 NEQ

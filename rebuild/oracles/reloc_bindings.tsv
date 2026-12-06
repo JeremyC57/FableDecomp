@@ -504,7 +504,6 @@ _FreeThing@4	00451b82	00453630
 ??4CBaseTableDef@@QAEAAV0@ABV0@@Z	0099b720	00485125
 ??0CBase_00993b20@@QAE@XZ	00993b20	00485400
 ??_7CMemoryDataInputStream@@6B@	0123675c	00485400
-?__copy_trivial@@YIPAXPBX0PAX@Z	00405ba0	00485468
 ?Helper@CForwarder_004855f1@@QAEPAXPAXABUSScalarTag@@J@Z	0048528f	004855f1
 ??$__copy_backward@PAVCDateAndTime@@PAV1@H@std@@YIPAVCDateAndTime@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00485372	0048563d
 ??0value_type@CRetailList_node0x18@@QAE@ABU01@@Z	004853bd	00485a46

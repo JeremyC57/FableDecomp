@@ -1,0 +1,5 @@
+address	name	evidence
+00485468	std::vector<NUISystem::CComponent*>::erase	Landed self (STLport), landing_def22_er
+0054e980	NUISystem::CViewport::FakeChildDying	Landed self (PDB), landing_def22_fd
+00530f30	NUISystem::CComponent::FindAllChildren	Landed self (PDB), landing_def22_fa
+00531000	NUISystem::CComponent::FindAllChildrenOfType	Landed self (PDB), landing_def22_fa

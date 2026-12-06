@@ -3839,7 +3839,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00485400	CMemoryDataInputStream	CMemoryDataInputStream	__thiscall	undefined	1	C3DAnimationBlendState *	0	yes	accepted									
 00485420	`scalar_deleting_destructor'	CMemoryDataInputStream	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CLandscapeBackgroundPatch_vectordeletingdestructor_00485420.cpp
 0048544c	sub_0048544c	_global	unknown	undefined	0		0			discovered	gapscan							
-00485468	erase	std::vector<void*>	__thiscall	void *	1	CThreadedFile *	1	yes	accepted									
+00485468	erase	std::vector<NUISystem::CComponent*>	__thiscall	void *	1	CThreadedFile *	1	yes	accepted									
 0048548b	CIVCountedPointer_Release_0048548b	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0048548b.cpp
 004854af	CIVCountedPointer_Release_004854af	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004854af.cpp
 004854c7	CIVCountedPointer_Release_004854c7	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_004854c7.cpp
@@ -9773,7 +9773,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0054e5d0	GetDataFromDef	NUISystem::CViewport	__thiscall	void	1	CParticleEffect *	1	yes	accepted									
 0054e640	Initialise	NUISystem::CViewport	__thiscall	void	1	CSprite *	1	yes	accepted									
 0054e6f0	NUISystem::CScrollingViewport::vfunc_2	NUISystem::CScrollingViewport	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0054e980	RemoveChild	NUISystem::CScrollingViewport	__thiscall	void	2	CParticleEmitter *,CIEngine *	1	yes	accepted									
+0054e980	FakeChildDying	NUISystem::CViewport	__thiscall	void	2	CParticleEmitter *,CIEngine *	1	yes	accepted									
 0054ea00	CViewport	NUISystem::CViewport	__thiscall	undefined	2	CViewport *,long	0	yes	accepted									
 0054ea60	CViewport	NUISystem::CViewport	unknown	undefined	0		0			discovered	gapscan							
 0054eac0	~CViewport	NUISystem::CViewport	__thiscall	void	1	CMesh *	1	yes	accepted									

@@ -1,0 +1,13 @@
+address	name	reason	next step
+0052c7e0	NUISystem::CChangingStateComponent::Update	runs/us: ported (strict RM PASS, 40/40 instructions); cannot land without 0x005367F3's binder respell (RELOC_CONFLICT), which grades only non-strict (row-local model, HEAD strict HEADER_POLICY too)	RULINGS_NEEDED line 1; then land runs/us as is, or port 0x005367F3 / 0x0054BA20 fully
+005367f3	NUISystem::CList::Update	runs/us binder respell (bytes unchanged, non-strict RM PASS, pk 0 NEQ); strict HEADER_POLICY (pre-existing)	RULINGS_NEEDED line 1
+0054ba20	NUISystem::CSlider::Update	runs/us self + binder respell (row-local model in namespace NUISystem, Update slot-1 virtual)	RULINGS_NEEDED line 1
+00531ba0	NUISystem::CComponent::AddPositionChild	not attempted (context): 682-byte port, QAE -> UAE slot 124	next agent
+0042b72b	std::_Rb_tree<unsigned long, pair<const unsigned long, CUIState>, ...>::_Rb_tree(comp, alloc)	not attempted (context); NAME_FIXES in DEF21's hand-back; needs 0x0042AC52's binder	next agent
+0042b755	~_Rb_tree binder	not attempted: 0x0053CB7F's made-up binder ?AutoTinyScalarDestructor_0042b755@@YIXPAX@Z	next agent
+0043f230	_List_base<CIntelligentPointer<const CThing>>::clear	not attempted (context)	next agent
+0067cf40	??4CReactionMatchList binder	not attempted (context)	next agent
+campaign run 3	0x013B8A98 list registry rows	not attempted (context)	next agent
+Ego_d default	NUISystem_CScrollingViewport.h Ego_d default path	not attempted (context)	next agent
+0062a180	CWorld tier-1b row	not attempted (context)	next agent
+0047e196	CTCInGameMenu::SaveGame	strong row-local vector<CComponent*>::erase (pre-existing LNK2005 with 0x0053B321)	RULINGS_NEEDED line 2

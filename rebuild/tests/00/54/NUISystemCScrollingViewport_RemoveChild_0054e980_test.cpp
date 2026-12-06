@@ -1,13 +1,13 @@
 // Behaviour test for 0054e980: src/0054e980.cpp copied verbatim (shared headers expanded inline), callees stubbed below so calls
-// and arguments are observable. NUISystem::CScrollingViewport::RemoveChild(CComponent*)
+// and arguments are observable. NUISystem::CScrollingViewport::FakeChildDying(CComponent*)
 #include <cstdio>
 #include <cstring>
 static int fails = 0;
 #define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
 // ---- source (verbatim) ----
-// NUISystem::CScrollingViewport::RemoveChild(CComponent*) -- vtable slot 89: find the component pointer in the child vector at +0x164; when present erase it (memmove the tail down, --finish) and clear the viewport's primitive handle at +0x15c
+// NUISystem::CScrollingViewport::FakeChildDying(CComponent*) -- vtable slot 89: find the component pointer in the child vector at +0x164; when present erase it (memmove the tail down, --finish) and clear the viewport's primitive handle at +0x15c
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0054E980, length 126 bytes (padded to 128).
-// Leaf: RemoveChild
+// Leaf: FakeChildDying
 // Label correction: the catalog "CParticleEmitter::ClearAllPrimitives" is propagated and wrong; the body is slot 89 of
 // NUISystem::CScrollingViewport's vtable 0x012468D4 (rtti-vtables.tsv). The method name is descriptive.
 // Callees: STLport find(first, last, const T&, random_access_iterator_tag) @ 0x00535FE4 (`__fastcall`), memmove @ 0x00BFEAE6,
@@ -98,9 +98,9 @@ class CScrollingViewport { public:
     unsigned char _viewport[0x158];         // +0x004
     CEnginePrimitiveHandle m_handle;        // +0x15c
     CComponentVector m_children;            // +0x164
-    void RemoveChild(CComponent* child);
+    void FakeChildDying(CComponent* child);
 };
-void CScrollingViewport::RemoveChild(CComponent* child)
+void CScrollingViewport::FakeChildDying(CComponent* child)
 {
     CComponent** it = find(m_children._M_start, m_children._M_finish, child, random_access_iterator_tag());
     if (it != m_children._M_finish) {
@@ -128,17 +128,17 @@ int main()
     v.m_children._M_start = store; v.m_children._M_finish = store + 3; v.m_children._M_end_of_storage = store + 4;
     CEnginePrimitiveBase prim; prim.m_refCount = 1;
     v.m_handle.Data.m_p = &prim;
-    v.RemoveChild(&d);                                   // not held: nothing changes
+    v.FakeChildDying(&d);                                   // not held: nothing changes
     CHECK(v.m_children._M_finish == store + 3 && v.m_handle.Data.m_p == &prim && g_cleared == 0 && g_destroyed == 0);
-    v.RemoveChild(&b);                                   // middle: tail moved down, handle cleared (last reference)
+    v.FakeChildDying(&b);                                   // middle: tail moved down, handle cleared (last reference)
     CHECK(v.m_children._M_finish == store + 2 && store[0] == &a && store[1] == &c);
     CHECK(g_cleared == 1 && g_clearedHandle == &v.m_handle && g_destroyed == 1 && prim.m_refCount == 0 && v.m_handle.Data.m_p == 0);
     CEnginePrimitiveBase shared; shared.m_refCount = 2;
     v.m_handle.Data.m_p = &shared;
-    v.RemoveChild(&c);                                   // last element: no tail to move; a shared primitive just loses a reference
+    v.FakeChildDying(&c);                                   // last element: no tail to move; a shared primitive just loses a reference
     CHECK(v.m_children._M_finish == store + 1 && store[0] == &a);
     CHECK(g_cleared == 1 && g_destroyed == 1 && shared.m_refCount == 1 && v.m_handle.Data.m_p == 0);
-    v.RemoveChild(&a);                                   // empty handle: nothing to notify or release
+    v.FakeChildDying(&a);                                   // empty handle: nothing to notify or release
     CHECK(v.m_children._M_finish == store && g_cleared == 1 && g_destroyed == 1);
     if (fails == 0) printf("0054e980_TEST PASS\n");
     return fails;

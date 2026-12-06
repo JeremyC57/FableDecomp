@@ -1,0 +1,14 @@
+# leaf ?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAU?$CRetailList@PAVCComponent@NUISystem@@@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??8CCharString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@UCCountedComponentPointer@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??Diterator@?$CRetailVector@UCCountedComponentPointer@@@@QBEAAUCCountedComponentPointer@@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?create_node@?$CRetailList@PAVCComponent@NUISystem@@@@QAEPAUnode@1@ABQAVCComponent@NUISystem@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailVector@UCCountedComponentPointer@@@@QAE@PAUCCountedComponentPointer@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@?$CRetailList@PAVCComponent@NUISystem@@@@QAE@PAUnode@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?begin@?$CRetailVector@UCCountedComponentPointer@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CRetailList@PAVCComponent@NUISystem@@@@QAE?AUiterator@1@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?insert@?$CRetailList@PAVCComponent@NUISystem@@@@QAE?AUiterator@1@U21@ABQAVCComponent@NUISystem@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??Hiterator@?$CRetailVector@UCCountedComponentPointer@@@@QBE?AU01@J@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CRetailVector@UCCountedComponentPointer@@@@QAEAAUCCountedComponentPointer@@K@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	?push_back@?$CRetailList@PAVCComponent@NUISystem@@@@QAEXABQAVCComponent@NUISystem@@@Z

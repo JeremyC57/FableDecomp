@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0054e980   RELOCATION_MATCH PASS   FakeChildDying
+
+WINS: 1
+  0054e980 RELOCATION_MATCH NUISystem::CViewport::?FakeChildDying@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z

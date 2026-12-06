@@ -1950,7 +1950,7 @@ address	symbol	status	leaf_given
 004853e9	?AddChildPrimitive@T@@QAEDXZ	MATCH	AddChildPrimitive
 00485400	??0CMemoryDataInputStream@@QAE@XZ	RELOCATION_MATCH	??0CMemoryDataInputStream@
 0048544c	?Get@T@@QAEHXZ	MATCH	sub_0048544c
-00485468	?erase@?$vector@PAX@std@@QAEPAPAXPAPAX@Z	RELOCATION_MATCH	erase
+00485468	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@@Z	RELOCATION_MATCH	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@@Z
 004855f1	?Forward_CForwarder_004855f1@CForwarder_004855f1@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_004855f1
 00485616	?GetMaxNode@@YIPAPAXPAPAX@Z	RELOCATION_MATCH	GetMaxNode
 0048563d	??$__copy_backward_ptrs@PAVCDateAndTime@@PAV1@@std@@YIPAVCDateAndTime@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__copy_backward_ptrs@PAVCDateAndTime@@PAV1@@std@@
@@ -4608,8 +4608,8 @@ address	symbol	status	leaf_given
 005309e0	?HasChild@CComponent@NUISystem@@UBE_NPAV12@@Z	MATCH	?HasChild@CComponent@NUISystem@@UBE_NPAV12@@Z
 00530a40	?MakeUnavailable@CComponent@NUISystem@@UAEXXZ	RELOCATION_MATCH	?MakeUnavailable@CComponent@NUISystem@@UAEXXZ
 00530ce0	?MakeAvailable@CComponent@NUISystem@@UAEXXZ	RELOCATION_MATCH	?MakeAvailable@CComponent@NUISystem@@UAEXXZ
-00530f30	?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAU?$CRetailList@PAVCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?FindAllChildren@
-00531000	?FindAllChildrenOfType@CComponent@@UAEXJPAU?$CRetailList@PAUCComponent@@@@@Z	RELOCATION_MATCH	FindAllChildrenOfType
+00530f30	?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z	RELOCATION_MATCH	?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z
+00531000	?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z	RELOCATION_MATCH	?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z
 00531ba0	?AddPositionChild@CComponent@NUISystem@@QAEXPAV12@@Z	RELOCATION_MATCH	AddPositionChild
 00531e50	?AddActionIAmParamOf@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?AddActionIAmParamOf@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
 005334a0	??0CComponent@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CComponent@NUISystem@@QAE@J@Z
@@ -4854,7 +4854,7 @@ address	symbol	status	leaf_given
 0054e5a0	?GetSize@CViewport@NUISystem@@UBE?AVC2DVector@@XZ	MATCH	?GetSize@CViewport@NUISystem@@UBE?AVC2DVector@@XZ
 0054e5d0	?GetDataFromDef@CViewport@NUISystem@@QAEXXZ	MATCH	GetDataFromDef
 0054e640	?Initialise@CViewport@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CViewport@NUISystem@@UAEXXZ
-0054e980	?RemoveChild@CScrollingViewport@NUISystem@@QAEXPAVCComponent@2@@Z	RELOCATION_MATCH	RemoveChild
+0054e980	?FakeChildDying@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z	RELOCATION_MATCH	?FakeChildDying@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z
 0054ea00	??0CViewport@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CViewport@
 0054ec90	_CText_Initialise	RELOCATION_MATCH	Initialise
 0054eca0	_CText_Update	RELOCATION_MATCH	Update

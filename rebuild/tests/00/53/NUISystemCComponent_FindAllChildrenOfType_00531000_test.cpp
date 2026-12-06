@@ -23,7 +23,7 @@ static int fails = 0;
 extern "C" void* __cdecl malloc(unsigned int size);            // 0x00BFEA0E
 inline void* operator new(unsigned int, void* where) { return where; }
 
-template<class T> struct CRetailList {                          // retail (STLport) std::list: the sentinel pointer only
+template<class T> struct ListModel {                          // retail (STLport) std::list: the sentinel pointer only
     struct node { node* next; node* prev; T value; };
     struct iterator {
         node* p;
@@ -78,14 +78,14 @@ struct CComponent {                                             // retail NUISys
     virtual void v003();
     virtual void v004();
     virtual void v005();
-    virtual void FindAllChildrenOfType(long type, CRetailList<CComponent*>* found);   // slot 6 (+0x18)
+    virtual void FindAllChildrenOfType(long type, ListModel<CComponent*>* found);   // slot 6 (+0x18)
     unsigned char _body[0xb0 - 0x04];                           // +0x04..+0xaf
     CRetailVector<CCountedComponentPointer> Children;           // +0xb0
     unsigned char _padbc[0x12d - 0xbc];
     unsigned char Type;                                         // +0x12d
 };
 
-void CComponent::FindAllChildrenOfType(long type, CRetailList<CComponent*>* found)
+void CComponent::FindAllChildrenOfType(long type, ListModel<CComponent*>* found)
 {
     if (Type == type) {
         found->push_back(this);
@@ -102,7 +102,7 @@ void CComponent::v002() {}
 void CComponent::v003() {}
 void CComponent::v004() {}
 void CComponent::v005() {}
-typedef CRetailList<CComponent*> TList;
+typedef ListModel<CComponent*> TList;
 static int Count(TList::node* h) { int c = 0; for (TList::node* n = h->next; n != h; n = n->next) ++c; return c; }
 int main()
 {

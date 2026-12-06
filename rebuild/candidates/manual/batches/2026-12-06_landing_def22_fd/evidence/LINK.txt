@@ -1,0 +1,15 @@
+# fd link evidence (DEF22): real VC7.1 3077 link.exe, objects passed explicitly in order (gen/linkord.sh), the kept definer from t.map (gen/mapsz.py).
+# 1. Retail object order with runs/er's /Os owner 0x00485468 (vector<CComponent*>::erase, 35 bytes = retail) and the landed /Os 0x00535FE4 (__find, 100 = retail) first:
+== fd_owner: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_00485468.obj 02_00535fe4.obj 03_0053b321.obj 04_00541120.obj 05_0054e980.obj
+LNK2001 unresolved: 3
+  kept ?erase@?$vector@PAVCComponent@NUISystem@@V?$allo... from 01_00485468.obj: span 35 bytes (to the next symbol, incl. padding)
+  kept ??$__find@PAPAVCComponent@NUISystem@@PAV12@@std@... from 02_00535fe4.obj: span 100 bytes (to the next symbol, incl. padding)
+== fd_owner_rev: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_0054e980.obj 02_00541120.obj 03_0053b321.obj 04_00535fe4.obj 05_00485468.obj
+LNK2001 unresolved: 3
+  kept ?erase@?$vector@PAVCComponent@NUISystem@@V?$allo... from 01_0054e980.obj: span 48 bytes (to the next symbol, incl. padding)
+  kept ??$__find@PAPAVCComponent@NUISystem@@PAV12@@std@... from 01_0054e980.obj: span 112 bytes (to the next symbol, incl. padding)
+# 2. Pre-existing, independent of this run: the landed 0x0047E196 (CTCInGameMenu::SaveGame) defines vector<CComponent*>::erase as a strong (non-COMDAT) row-local member (EQ retail, 35 bytes); with the landed pick-any definer 0x0053B321 alone it already fails LNK2005:
+== fd_pre: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_0047e196.obj 02_0053b321.obj
+02_0053b321.obj : error LNK2005: "public: class NUISystem::CComponent * * __thiscall std::vector<class NUISystem::CComponent *,class std::allocator<class NUISystem::CComponent *> >::erase(class NUISys
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 4

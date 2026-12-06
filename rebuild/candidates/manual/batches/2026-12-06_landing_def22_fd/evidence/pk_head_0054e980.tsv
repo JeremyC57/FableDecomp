@@ -1,0 +1,13 @@
+# leaf ?RemoveChild@CScrollingViewport@NUISystem@@QAEXPAVCComponent@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CIVCountedPointer_Primitive@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@CIVCountedPointer_Primitive@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@CIVCountedPointer_Primitive@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??4CIVCountedPointer_Primitive@@QAEAAU0@ABU0@@Z
+EQ	EQ	0041be70	b,c	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@NUISystem@@YAPAPAVCComponent@1@PBQBV21@0PAPAV21@@Z
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?erase@CComponentVector@NUISystem@@QAEPAPAVCComponent@2@PAPAV32@@Z
+NEQ	NEQ	00535fe4	a,b	pickany	112	100	y	y	??$__find@PAPAVCComponent@NUISystem@@PAV12@@std@@YIPAPAVCComponent@NUISystem@@PAPAV12@0ABQAV12@ABUrandom_access_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$find@PAPAVCComponent@NUISystem@@PAV12@@std@@YAPAPAVCComponent@NUISystem@@PAPAV12@0ABQAV12@@Z

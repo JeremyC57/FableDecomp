@@ -25,10 +25,10 @@ public:
     ~CCharString() { }                                              // stub for 0x0099EAE0
     bool operator==(const CCharString& o) const { return std::strcmp(PData, o.PData) == 0; }   // inline, Compare 0x00411570
 };
-template <class T> struct CRetailList {                             // the found list (a fixed array stand-in)
+template <class T> struct ListModel {                             // the found list (a fixed array stand-in)
     T items[16];
     int count;
-    CRetailList() : count(0) { }
+    ListModel() : count(0) { }
     void push_back(const T& value) { items[count++] = value; }
 };
 namespace NUISystem { class CComponent; }
@@ -58,7 +58,7 @@ public:
         ++Children.last;
     }
     virtual ~CComponent() { }
-    virtual void FindAllChildren(CCharString name, CRetailList<CComponent*>& found)
+    virtual void FindAllChildren(CCharString name, ListModel<CComponent*>& found)
     {
         if (Name == name) {
             found.push_back(this);
@@ -77,14 +77,14 @@ static void RunTest()
     root.Add(&a); root.Add(&panel);
     panel.Add(&b); panel.Add(&label); panel.Add(&c);
     c.Add(&d);
-    CRetailList<CComponent*> found;
+    ListModel<CComponent*> found;
     root.FindAllChildren(CCharString("button"), found);
     // depth-first, and a match does not descend into its own children (d stays unfound)
     CHECK(found.count == 3 && found.items[0] == &a && found.items[1] == &b && found.items[2] == &c);
-    CRetailList<CComponent*> self;
+    ListModel<CComponent*> self;
     root.FindAllChildren(CCharString("root"), self);
     CHECK(self.count == 1 && self.items[0] == &root);
-    CRetailList<CComponent*> none;
+    ListModel<CComponent*> none;
     root.FindAllChildren(CCharString("missing"), none);
     CHECK(none.count == 0);
 }

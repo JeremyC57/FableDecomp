@@ -1,36 +1,18 @@
-// std::vector<void*>::erase(void**) -- STLport single-element erase for a vector of pointers: shifts the tail down over the erased slot (trivial memmove copy) unless it was the last one, drops the finish pointer by one element and returns the position
-// Leaf: erase
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00485468, length 35 bytes. Callers: 0x0047E31D, 0x0053B3DC,
-// 0x0053B507, 0x00577A48, 0x0057849A (the first erases an owned polymorphic pointer after deleting it).
-// Callees: the trivial copy std::__copy_trivial @ 0x00405BA0 (`__fastcall` first/last in ecx/edx, the
-// destination on the stack; memmove + returns the end; manifest "Std_Move_Backward").
-// Label: the catalog name "CThreadedFile::FinishAndGetFileHandle" is propagated; the body is the STLport
-// `vector<T*>::erase(iterator)` (_M_start +0, _M_finish +4, _M_end_of_storage +8).
-// Shape: `pos + 1 != end()` compares the incremented position against the finish pointer read first, the
-// copy reuses both registers as its fastcall arguments, `--_M_finish` is an `add [esi+4],-4` and the
-// position comes back in eax.
-void* __fastcall __copy_trivial(const void* first, const void* last, void* result);   // 0x00405BA0
-
-namespace std {
-
-template <class T>
-struct vector {
-    T* _M_start;                                   // +0x00
-    T* _M_finish;                                  // +0x04
-    T* _M_end_of_storage;                          // +0x08
-    T* end() { return _M_finish; }
-    T* erase(T* pos);
-};
-
-template <class T>
-T* vector<T>::erase(T* pos)
-{
-    if (pos + 1 != end())
-        __copy_trivial(pos + 1, _M_finish, pos);
-    --_M_finish;
-    return pos;
-}
-
-template struct vector<void*>;
-
-}
+// std::vector<NUISystem::CComponent*>::erase(iterator) -- STLport single-element erase: shift the tail down over the erased slot (the
+//   POD pointer copy, __copy_trivial) unless it was the last one, drop the finish pointer by one, return the position
+// Leaf: ?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00485468, length 35 bytes, `ret 4`, /Os (optimize("s")). Callees: STLport
+//   __copy_trivial 0x00405BA0 (Ego_r / FableWin ?__copy_trivial@std@@YIPAXPBX0PAX@Z, __fastcall first/last in ecx/edx, the destination on
+//   the stack; FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE).
+// Identity (DEF22, PRIORITY def22 owner run for 0x0054E980): the retail callers are 0x0047E31D (CTCInGameMenu::SaveGame 0x0047E196),
+//   0x0053B3DC / 0x0053B507 (NUISystem::CList::RemoveChild 0x0053B321), 0x00577A48 (CTCInventoryExperience::CloseInventoryInternalPC
+//   0x005778CA) and 0x0057849A (~CTCInventoryExperience 0x0057846F); every one erases from a vector<NUISystem::CComponent*> (their landed
+//   rows), and reloc_bindings binds this spelling here (witness 0x0057846F). One instantiation, no identical-code folding. Was the
+//   stand-in `?erase@?$vector@PAX@std@@QAEPAPAXPAPAX@Z` (a row-local vector<void*> model); now an explicit instantiation of the shared
+//   stlport/fable_containers.h vector<T>::erase(iterator) body.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+namespace NUISystem { class CComponent; }
+template NUISystem::CComponent** std::vector<NUISystem::CComponent*, std::allocator<NUISystem::CComponent*> >::erase(NUISystem::CComponent**);

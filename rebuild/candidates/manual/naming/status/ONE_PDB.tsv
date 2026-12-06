@@ -2174,6 +2174,7 @@ address	set	witnessed_by_other_row	symbol
 007029f0	fablewin	n	?GetInterfaceType@CTCQuestCard@@UBE?AW4ETCInterfaceType@@XZ
 00702a20	fablewin	n	?IsComponentSerialisable@CTCQuestCard@@UBE_NXZ
 00702a50	fablewin	n	??1CTCQuestCard@@UAE@XZ
+007042a0	fablewin	y	??1CThingObject@@UAE@XZ
 007045f0	fablewin	y	?Reset@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@@Z
 00708f50	fablewin	y	?reserve@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXI@Z
 007097e0	fablewin	n	?HasFrameUpdate@CTCHeroAttachableAppearanceModifiers@@UBE_NXZ

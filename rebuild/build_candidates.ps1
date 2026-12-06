@@ -220098,7 +220098,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00485468'
-        Module = 'std::vector<void*>'
+        Module = 'std::vector<NUISystem::CComponent*>'
         Source = '00/48/stdvectorvoid_erase_00485468.cpp'
         TestSource = '00/48/stdvectorvoid_erase_00485468_test.cpp'
         PassPattern = '00485468_TEST PASS'
@@ -264162,7 +264162,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0054e980'
-        Module = 'NUISystem::CScrollingViewport'
+        Module = 'NUISystem::CViewport'
         Source = '00/54/NUISystemCScrollingViewport_RemoveChild_0054e980.cpp'
         TestSource = '00/54/NUISystemCScrollingViewport_RemoveChild_0054e980_test.cpp'
         PassPattern = '0054e980_TEST PASS'

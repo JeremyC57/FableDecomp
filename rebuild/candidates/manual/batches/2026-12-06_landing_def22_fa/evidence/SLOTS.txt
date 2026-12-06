@@ -1,0 +1,7 @@
+# gen/slotx.py over the landed header-model vftable emitters 0x005334A0 (CComponent), 0x0052CCA0 (CChangingStateComponent: emits slot 0 only), 0x0054EA60 (CViewport), 0x0053E950 (CScrollingViewport), 0x0054C050 (CSlider), recompiled with catalog flags; classes vs the tables after er+fa+fd+us (SELF = equals the target's new self: no table line needed; NEW = derived add). At HEAD every listed slot was CONFLICT.
+0054c050.obj CSlider@NUISystem@@6BCUIInterface@1@@ 01248d04#5 00530f30 SELF ?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV
+0054c050.obj CSlider@NUISystem@@6BCUIInterface@1@@ 01248d04#6 00531000 SELF ?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@A
+005334a0.obj CComponent@NUISystem@@6BCUIInterface@1@@ 0124608c#5 00530f30 SELF ?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV
+005334a0.obj CComponent@NUISystem@@6BCUIInterface@1@@ 0124608c#6 00531000 SELF ?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@A
+0053e950.obj CScrollingViewport@NUISystem@@6BCUIInter 012468d4#5 00530f30 SELF ?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV
+0053e950.obj CScrollingViewport@NUISystem@@6BCUIInter 012468d4#6 00531000 SELF ?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@A
