@@ -34,6 +34,11 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CPARTICLEATTACHERDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004E2AFA CParticleAttacherDef::Alloc): the static allocator ?Alloc@CParticleAttacherDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(27, offsetof(CParticleAttacherDef, ParticlesToAttach) == 0x28);
 FABLE_STATIC_ASSERT_AT(28, sizeof(CParticleAttacherDef) == 0x34);

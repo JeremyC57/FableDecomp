@@ -36,7 +36,14 @@ class CDefClassBase;
 class CPersistContext;
 class CThingNoiseDef : public CThingBaseDef {
 public:
+#ifdef FABLE_RETAIL_CTHINGNOISEDEF_IMPLICIT_CTOR
+    // Opt-in (agent DEF5, 2026-12-06, R5 row 0x0045C5C1 CThingNoiseDef::Alloc): R1 (owner 2026-12-06), no ctor declared. Ego_r.pdb and
+    // FableWin.pdb type records mark CThingNoiseDef's default ctor (and copy ctor, dtor, operator=) compiler-generated, so retail's class
+    // declares none; VC7.1 emits the implicit ctor's COMDAT ??0CThingNoiseDef@@QAE@XZ (0x00455EF0) from `new CThingNoiseDef` as it does the
+    // inline one in the #else line. Used by the unit row 0x0045C5F6 (Alloc, ??_G, ~CThingNoiseDef and the ctor in one TU).
+#else
     CThingNoiseDef() { }                                                  // 0x00455EF0 ??0CThingNoiseDef@@QAE@XZ (inline; out-of-line COMDAT)
+#endif
     static CDefClassBase* FABLE_FASTCALL Alloc();                         // 0x0045C5C1 ?Alloc@CThingNoiseDef@@SIPAVCDefClassBase@@XZ
     virtual void Transfer(CPersistContext&);                              // slot 18 0x00455F1A ?Transfer@CThingNoiseDef@@UAEXAAVCPersistContext@@@Z
     virtual void Copy(const CDefClassBase*);                              // slot 19 0x00463923 ?Copy@CThingNoiseDef@@UAEXPBVCDefClassBase@@@Z
@@ -49,8 +56,8 @@ public:
 #endif
     CTCNoiseDef Noise;                                                    // +0x70
 };
-FABLE_STATIC_ASSERT(sizeof(CThingNoiseDef) == 0xa4);
-FABLE_STATIC_ASSERT(offsetof(CThingNoiseDef, Noise) == 0x70);
+FABLE_STATIC_ASSERT_AT(52, sizeof(CThingNoiseDef) == 0xa4);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CThingNoiseDef, Noise) == 0x70);
 #else
 #pragma pack(push, 1)
 class CThingNoiseDef {
@@ -85,9 +92,9 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CThingNoiseDef) == 0xa4);
-FABLE_STATIC_ASSERT(offsetof(CThingNoiseDef, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CThingNoiseDef, Noise) == 0x70);
+FABLE_STATIC_ASSERT_AT(88, sizeof(CThingNoiseDef) == 0xa4);
+FABLE_STATIC_ASSERT_AT(89, offsetof(CThingNoiseDef, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(90, offsetof(CThingNoiseDef, Noise) == 0x70);
 #endif // FABLE_RETAIL_CTHINGNOISEDEF_VIRTUAL_MODEL
 
 #endif // FABLE_ENGINE_CTHINGNOISEDEF_H

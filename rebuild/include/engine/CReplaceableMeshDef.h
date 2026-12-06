@@ -19,6 +19,11 @@ public:
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
+#ifdef FABLE_RETAIL_CREPLACEABLEMESHDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004E60D8 CReplaceableMeshDef::Alloc): the static allocator ?Alloc@CReplaceableMeshDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #endif
 FABLE_STATIC_ASSERT_AT(9, offsetof(CReplaceableMeshDef,Meshes)==0x28);

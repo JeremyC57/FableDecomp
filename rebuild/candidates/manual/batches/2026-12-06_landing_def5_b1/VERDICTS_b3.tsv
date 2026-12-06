@@ -1,0 +1,16 @@
+address	class	verdict	reason_or_gates	headers_touched
+004d7c73	CLightDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D7C97 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CLightDef.h
+004d7cb9	CSpotLightDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D7CDD NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CSpotLightDef.h
+004d7cff	CHeroDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D7D23 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CHeroDef.h
+004d7efc	CStealthDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D7F20 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CStealthDef.h
+004d809e	CExplodingObjectDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D80C2 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CExplodingObjectDef.h
+004d835a	CEnemyDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D837E NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CEnemyDef.h
+004d84c8	CTimeAppearanceFadeDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D84EC NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CTimeAppearanceFadeDef.h
+004d8547	CGiftDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D856B NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CGiftDef.h
+004d8671	CHighlightItemDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8695 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CHighlightItemDef.h
+004d86f0	CHeroCentreDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8714 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CHeroCentreDef.h
+004d8799	CShipDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D87BD NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CShipDef.h
+004d8818	CExpressionSubDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D883C NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CExpressionSubDef.h
+004d89ec	CGuardDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8A10 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CGuardDef.h
+004d8a6a	CCrateStackDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8A8E NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CCrateStackDef.h
+004d8ab0	COverheadDisplayDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8AD4 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/COverheadDisplayDef.h

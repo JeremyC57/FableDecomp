@@ -28,14 +28,19 @@ public:
     float         FadeInEnd;                                 // +0x2c
     float         FadeOutStart;                              // +0x30
     float         FadeOutEnd;                                // +0x34
+#ifdef FABLE_RETAIL_CTIMEAPPEARANCEFADEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D84C8 CTimeAppearanceFadeDef::Alloc): the static allocator ?Alloc@CTimeAppearanceFadeDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CTimeAppearanceFadeDef) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CTimeAppearanceFadeDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CTimeAppearanceFadeDef, FadeInStart) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CTimeAppearanceFadeDef, FadeInEnd) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CTimeAppearanceFadeDef, FadeOutStart) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CTimeAppearanceFadeDef, FadeOutEnd) == 0x34);
+FABLE_STATIC_ASSERT_AT(33, sizeof(CTimeAppearanceFadeDef) == 0x38);
+FABLE_STATIC_ASSERT_AT(34, offsetof(CTimeAppearanceFadeDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(35, offsetof(CTimeAppearanceFadeDef, FadeInStart) == 0x28);
+FABLE_STATIC_ASSERT_AT(36, offsetof(CTimeAppearanceFadeDef, FadeInEnd) == 0x2c);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CTimeAppearanceFadeDef, FadeOutStart) == 0x30);
+FABLE_STATIC_ASSERT_AT(38, offsetof(CTimeAppearanceFadeDef, FadeOutEnd) == 0x34);
 #else
 #pragma pack(push, 1)
 class CTimeAppearanceFadeDef {

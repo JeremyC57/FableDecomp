@@ -23,9 +23,14 @@ public:
     float CoinSurfaceFriction;
     long CoinDefIndex;
     long ArrowDefIndex;
+#ifdef FABLE_RETAIL_CTAVERNGAMECOINBASEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D8F51 CTavernGameCoinBaseDef::Alloc): the static allocator ?Alloc@CTavernGameCoinBaseDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CTavernGameCoinBaseDef) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinBaseDef, CoinSurfaceFriction) == 0x38);
+FABLE_STATIC_ASSERT_AT(27, sizeof(CTavernGameCoinBaseDef) == 0x44);
+FABLE_STATIC_ASSERT_AT(28, offsetof(CTavernGameCoinBaseDef, CoinSurfaceFriction) == 0x38);
 #else
 #pragma pack(push, 1)
 class CTavernGameCoinBaseDef {

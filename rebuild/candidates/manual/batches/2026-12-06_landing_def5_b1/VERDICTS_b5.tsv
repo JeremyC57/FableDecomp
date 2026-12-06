@@ -1,0 +1,13 @@
+address	class	verdict	reason_or_gates	headers_touched
+004d94c8	CTCVolumeContainmentTrackerDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D94EC NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CTCVolumeContainmentTrackerDef.h
+004d9629	CWillResponseDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D964D NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CWillResponseDef.h
+004d96dd	CBettingDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D9701 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CBettingDef.h
+004d97e9	COracleMinigameDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D980D NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/COracleMinigameDef.h
+004d9882	CLightningOrbDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D98A6 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CLightningOrbDef.h
+004d98c8	CHasNameDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D98EC NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CHasNameDef.h
+004da767	CCarryableDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004DA78B NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CCarryableDef.h
+004da871	CCreatureNavigationDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004DA895 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CCreatureNavigationDef.h
+004daa0e	CReadableDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004DAA32 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CReadableDef.h
+004e4667	CWhisperBattleDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004E3970 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CWhisperBattleDef.h
+004e4748	CJackOfBladesBattleDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004E3AAE NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CJackOfBladesBattleDef.h
+004e47bf	CScorpionKingBattleDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004E3B50 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CScorpionKingBattleDef.h

@@ -1,0 +1,2 @@
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+multi-target before 22 after 22 new []

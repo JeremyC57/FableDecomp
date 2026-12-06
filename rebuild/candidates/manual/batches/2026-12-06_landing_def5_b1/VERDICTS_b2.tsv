@@ -1,0 +1,16 @@
+address	class	verdict	reason_or_gates	headers_touched
+0044f85f	CSpecialAbilitiesDrainLifeDataDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0044F883 NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CSpecialAbilitiesDrainLifeDataDef.h
+0044f8eb	CCreatureStatsDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0044F90F NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CCreatureStatsDef.h
+0044f9f5	CHeroTitleDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0044FA19 NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CHeroTitleDef.h
+0044fe3b	CDragonActionSwoopDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0044FE5F NEQ=0 G_SAME G_landed=1; ctor decl 0	
+0044ff99	CJackDragonDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0044FFBD NEQ=0 G_SAME G_landed=1; ctor decl 0	
+004500b1	CSummonerDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004500D5 NEQ=0 G_SAME G_landed=1; ctor decl 0	
+004500f7	CExplosiveTrailDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0045011B NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CExplosiveTrailDef.h
+00450b55	CThingMultiArrowShotDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 00450B79 NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CThingMultiArrowShotDef.h
+0045d4d9	CCameraModeDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 00456779 NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CCameraModeDef.h
+0045d5aa	CCameraManagerSetDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 00456851 NEQ=0 G_SAME G_landed=1; ctor decl 0	
+00461f17	CLightningDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 0045896B NEQ=0 G_SAME G_landed=1; ctor decl 0	
+00462945	CPlayerMovementDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004596D2 NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CPlayerMovementDef.h
+004d7ba1	CWifeDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D7BC5 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CWifeDef.h
+004d7be7	CDoorDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D7C0B NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CDoorDef.h
+004d7c2d	CKickableDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D7C51 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CKickableDef.h

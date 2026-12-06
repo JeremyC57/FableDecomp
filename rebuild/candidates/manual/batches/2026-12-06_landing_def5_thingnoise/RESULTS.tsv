@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+0045c5f6	ACCEPT	??1CThingNoiseDef@@UAE@XZ	??1CThingNoiseDef@@UAE@XZ	DEF5 R1/R5: the unit defines FABLE_RETAIL_CTHINGNOISEDEF_IMPLICIT_CTOR (CThingNoiseDef declares no ctor, as both PDBs); RM PASS strict before and after, 2 WARN before and after (same text); object byte-identical (15 defined COMDATs, .drectve)
+00455ef0	ACCEPT	??0CThingNoiseDef@@QAE@XZ	??0CThingNoiseDef@@QAE@XZ	thin row of the unit, text unchanged; RM PASS strict before and after
+0045c5da	ACCEPT	??_GCThingNoiseDef@@UAEPAXI@Z	??_GCThingNoiseDef@@UAEPAXI@Z	thin row of the unit, text unchanged; RM PASS strict before and after

@@ -24,6 +24,11 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CSKELETALMORPHDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004E3DD9 CSkeletalMorphDef::Alloc): the static allocator ?Alloc@CSkeletalMorphDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(17, offsetof(CSkeletalMorphDef, SkeletalMorphs) == 0x28);
 FABLE_STATIC_ASSERT_AT(18, sizeof(CSkeletalMorphDef) == 0x34);

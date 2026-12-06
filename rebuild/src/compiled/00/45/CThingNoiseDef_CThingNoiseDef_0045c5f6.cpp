@@ -21,6 +21,9 @@
 // Model: the shared engine/CThingNoiseDef.h (FABLE_RETAIL_CTHINGNOISEDEF_VIRTUAL_MODEL) on engine/CThingBaseDef.h (retail branch,
 //   Components typed so ~CThingBaseDef is the compiler-generated one; ctor declared) and engine/CTCNoiseDef.h (implicit destructor,
 //   inline constructor). Was a local CTCKraken stand-in under ?EndAttackBeam@CTCKraken@@QAEXXZ, which is 0x007FC800's name.
+// R1 (owner 2026-12-06; agent DEF5): Ego_r.pdb and FableWin.pdb type records mark CThingNoiseDef's default ctor compiler-generated, so
+//   FABLE_RETAIL_CTHINGNOISEDEF_IMPLICIT_CTOR drops the header's `CThingNoiseDef() { }`: the implicit ctor's COMDAT (0x00455EF0) and every
+//   other COMDAT of this object are byte-identical to the declared-inline form (objdump -dr sha1 of all 15 defined symbols).
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTHINGBASEDEF
 #define FABLE_RETAIL_CTHINGBASEDEF_COMPONENTS
@@ -28,6 +31,7 @@
 #define FABLE_RETAIL_CTCNOISEDEF_IMPLICIT_DTOR
 #define FABLE_RETAIL_CTCNOISEDEF_CTOR_INLINE
 #define FABLE_RETAIL_CTHINGNOISEDEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CTHINGNOISEDEF_IMPLICIT_CTOR
 #include "engine/CDefPointeeBase.h"                        // above the pragma: see Pick-any
 #pragma optimize("s", on)
 #include "engine/CThingNoiseDef.h"

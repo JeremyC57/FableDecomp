@@ -37,23 +37,28 @@ public:
     unsigned long TextRepeat;                                // +0x50
     unsigned long TextOfferGame;                             // +0x54
     unsigned long TextWonRound;                              // +0x58
+#ifdef FABLE_RETAIL_CORACLEMINIGAMEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D97E9 COracleMinigameDef::Alloc): the static allocator ?Alloc@COracleMinigameDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(COracleMinigameDef) == 0x5c);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, WaitBetweenRoundsSeconds) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, PauseBetweenOutputSeconds) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, PauseBetweenOutputsLevelMultiplier) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, MaxLevel) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, TintRed) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, TintGreen) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, TintBlue) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, TextLose) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, TextWin) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, TextWatch) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, TextRepeat) == 0x50);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, TextOfferGame) == 0x54);
-FABLE_STATIC_ASSERT(offsetof(COracleMinigameDef, TextWonRound) == 0x58);
+FABLE_STATIC_ASSERT_AT(42, sizeof(COracleMinigameDef) == 0x5c);
+FABLE_STATIC_ASSERT_AT(43, offsetof(COracleMinigameDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(44, offsetof(COracleMinigameDef, WaitBetweenRoundsSeconds) == 0x28);
+FABLE_STATIC_ASSERT_AT(45, offsetof(COracleMinigameDef, PauseBetweenOutputSeconds) == 0x2c);
+FABLE_STATIC_ASSERT_AT(46, offsetof(COracleMinigameDef, PauseBetweenOutputsLevelMultiplier) == 0x30);
+FABLE_STATIC_ASSERT_AT(47, offsetof(COracleMinigameDef, MaxLevel) == 0x34);
+FABLE_STATIC_ASSERT_AT(48, offsetof(COracleMinigameDef, TintRed) == 0x38);
+FABLE_STATIC_ASSERT_AT(49, offsetof(COracleMinigameDef, TintGreen) == 0x3c);
+FABLE_STATIC_ASSERT_AT(50, offsetof(COracleMinigameDef, TintBlue) == 0x40);
+FABLE_STATIC_ASSERT_AT(51, offsetof(COracleMinigameDef, TextLose) == 0x44);
+FABLE_STATIC_ASSERT_AT(52, offsetof(COracleMinigameDef, TextWin) == 0x48);
+FABLE_STATIC_ASSERT_AT(53, offsetof(COracleMinigameDef, TextWatch) == 0x4c);
+FABLE_STATIC_ASSERT_AT(54, offsetof(COracleMinigameDef, TextRepeat) == 0x50);
+FABLE_STATIC_ASSERT_AT(55, offsetof(COracleMinigameDef, TextOfferGame) == 0x54);
+FABLE_STATIC_ASSERT_AT(56, offsetof(COracleMinigameDef, TextWonRound) == 0x58);
 #else
 #pragma pack(push, 1)
 class COracleMinigameDef {

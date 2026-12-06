@@ -25,6 +25,11 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CCARRYINGDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004DFE62 CCarryingDef::Alloc): the static allocator ?Alloc@CCarryingDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(18, offsetof(CCarryingDef, AvailableCarrySlots) == 0x28);
 FABLE_STATIC_ASSERT_AT(19, offsetof(CCarryingDef, OverriddenDummyObject) == 0x34);

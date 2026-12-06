@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00455ef0   RELOCATION_MATCH PASS   CThingNoiseDef
+0045c5da   WARN STANDIN_LEAF ??_GCThingNoiseDef@@UAEPAXI@Z (catalog CThingNoiseDef::`scalar_deleting_destructor'; names another function)
+0045c5da   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0045c5f6   WARN RELOC_NAME: ??1CThingBaseDef@@UAE@XZ -> 00454b4c labelled '_global::Dtor_SharedBaseOf7_00454b4c'
+0045c5f6   RELOCATION_MATCH PASS   ~CThingNoiseDef
+
+WINS: 3
+  00455ef0 RELOCATION_MATCH CThingNoiseDef::??0CThingNoiseDef@@QAE@XZ
+  0045c5da RELOCATION_MATCH CThingNoiseDef::??_GCThingNoiseDef@@UAEPAXI@Z
+  0045c5f6 RELOCATION_MATCH CThingNoiseDef::??1CThingNoiseDef@@UAE@XZ
+# ---- includers of the landed files
+addr       parity           behav  name
+0044c1bb   RELOCATION_MATCH PASS   CTCNoiseDef
+
+WINS: 1
+  0044c1bb RELOCATION_MATCH CTCNoiseDef::??0CTCNoiseDef@@QAE@XZ

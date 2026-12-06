@@ -21,12 +21,19 @@ public:
  float SecondsBetweenTeleportAway;
  float DistanceForcePushThreshold;
  virtual void Transfer(CPersistContext & p0);
+#ifdef FABLE_RETAIL_CBRIARROSEDEF_IMPLICIT_MEMBERS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x0044FFDF CBriarRoseDef::Alloc): R1 (owner 2026-12-06), retail's special members. Ego_r.pdb and FableWin.pdb
+    // type records mark all of CBriarRoseDef's special members compiler-generated (default ctor, copy ctor, virtual dtor, operator=), so retail's
+    // class declares none: the implicit default ctor is what retail's Alloc inlines (base ctor call + vftable store) and what VC7.1 emits as
+    // ??0CBriarRoseDef@@QAE@XZ (the retail out-of-line copy 0x0044C641, a landed row). The #else lines are the header's earlier declarations.
+#else
  CBriarRoseDef(const CBriarRoseDef & p0);
  CBriarRoseDef();
  virtual ~CBriarRoseDef();
  CBriarRoseDef & operator=(const CBriarRoseDef & p0);
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CBriarRoseDef)==84);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CBriarRoseDef)==84);
 #endif
 #else
 #ifndef FABLE_ENGINE_CBRIARROSEDEF_H

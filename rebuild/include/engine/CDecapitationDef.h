@@ -26,12 +26,17 @@ public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
     long          BodyParticleEffect;                        // +0x28
     long          Head;                                      // +0x2c
+#ifdef FABLE_RETAIL_CDECAPITATIONDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D9047 CDecapitationDef::Alloc): the static allocator ?Alloc@CDecapitationDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CDecapitationDef) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CDecapitationDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CDecapitationDef, BodyParticleEffect) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CDecapitationDef, Head) == 0x2c);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CDecapitationDef) == 0x30);
+FABLE_STATIC_ASSERT_AT(32, offsetof(CDecapitationDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(33, offsetof(CDecapitationDef, BodyParticleEffect) == 0x28);
+FABLE_STATIC_ASSERT_AT(34, offsetof(CDecapitationDef, Head) == 0x2c);
 #else
 #pragma pack(push, 1)
 class CDecapitationDef {

@@ -24,11 +24,16 @@ public:
 public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
     float         RechargeTime;                              // +0x28
+#ifdef FABLE_RETAIL_CAICREATUREWILLPOWERINDICATORDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D926A CAICreatureWillPowerIndicatorDef::Alloc): the static allocator ?Alloc@CAICreatureWillPowerIndicatorDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAICreatureWillPowerIndicatorDef) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CAICreatureWillPowerIndicatorDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CAICreatureWillPowerIndicatorDef, RechargeTime) == 0x28);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CAICreatureWillPowerIndicatorDef) == 0x2c);
+FABLE_STATIC_ASSERT_AT(30, offsetof(CAICreatureWillPowerIndicatorDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(31, offsetof(CAICreatureWillPowerIndicatorDef, RechargeTime) == 0x28);
 #else
 #pragma pack(push, 1)
 class CAICreatureWillPowerIndicatorDef {

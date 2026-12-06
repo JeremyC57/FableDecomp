@@ -34,17 +34,22 @@ public:
     float         Pitch;                                     // +0x38
     float         Roll;                                      // +0x3c
     float         WaveLength;                                // +0x40
+#ifdef FABLE_RETAIL_CSHIPDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D8799 CShipDef::Alloc): the static allocator ?Alloc@CShipDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CShipDef) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CShipDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CShipDef, SightingFrequency) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CShipDef, SightingOffset) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CShipDef, DaysVisible) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CShipDef, Swell) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CShipDef, Pitch) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CShipDef, Roll) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CShipDef, WaveLength) == 0x40);
+FABLE_STATIC_ASSERT_AT(39, sizeof(CShipDef) == 0x44);
+FABLE_STATIC_ASSERT_AT(40, offsetof(CShipDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CShipDef, SightingFrequency) == 0x28);
+FABLE_STATIC_ASSERT_AT(42, offsetof(CShipDef, SightingOffset) == 0x2c);
+FABLE_STATIC_ASSERT_AT(43, offsetof(CShipDef, DaysVisible) == 0x30);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CShipDef, Swell) == 0x34);
+FABLE_STATIC_ASSERT_AT(45, offsetof(CShipDef, Pitch) == 0x38);
+FABLE_STATIC_ASSERT_AT(46, offsetof(CShipDef, Roll) == 0x3c);
+FABLE_STATIC_ASSERT_AT(47, offsetof(CShipDef, WaveLength) == 0x40);
 #else
 #pragma pack(push, 1)
 class CShipDef {

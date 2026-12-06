@@ -18,6 +18,11 @@ public:
     virtual unsigned long GetSizeofClass();
     
     long BedCost;                                                   // +0x28
+#ifdef FABLE_RETAIL_CTAVERNDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D8BE1 CTavernDef::Alloc): the static allocator ?Alloc@CTavernDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 
 #else

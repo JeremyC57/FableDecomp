@@ -16,8 +16,15 @@
 // Retail allocation, Copy, GetSizeofClass and the FindObstacles radius read corroborate the layout.
 class CCoinGameObstacleDef : public CSubDefClassBase {
 public:
+#ifdef FABLE_RETAIL_CCOINGAMEOBSTACLEDEF_IMPLICIT_MEMBERS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D8F0B CCoinGameObstacleDef::Alloc): R1 (owner 2026-12-06), retail's special members. Ego_r.pdb and FableWin.pdb
+    // type records mark all of CCoinGameObstacleDef's special members compiler-generated (default ctor, copy ctor, virtual dtor, operator=), so retail's
+    // class declares none: the implicit default ctor is what retail's Alloc inlines (base ctor call + vftable store) and what VC7.1 emits as
+    // ??0CCoinGameObstacleDef@@QAE@XZ (the retail out-of-line copy 0x004D5969, a landed row). The #else lines are the header's earlier declarations.
+#else
     CCoinGameObstacleDef();
     virtual ~CCoinGameObstacleDef();
+#endif
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
     virtual void Transfer(CPersistContext&);

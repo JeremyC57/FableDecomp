@@ -1,0 +1,9 @@
+address	class	verdict	reason_or_gates	headers_touched
+004da82b	CSmokeGeneratorDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004DA84F NEQ=0 G_SAME G_landed=0; ctor decl 0	
+004e45ce	CMazeBattleDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004E38B2 NEQ=0 G_SAME G_landed=0; ctor decl 0	
+004e46a4	CWaspQueenBattleDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004E39B2 NEQ=0 G_SAME G_landed=0; ctor decl 0	
+004e4883	CBalverineBattleDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004E3C52 NEQ=0 G_SAME G_landed=0; ctor decl 0	
+004e6cf3	CAreaOfEffectAttackDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004E3FB4 NEQ=0 G_SAME G_landed=0; ctor decl 0	
+0045bd8d	CInventoryCategoryDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0045569C NEQ=0 G_SAME G_landed=1; ctor decl 0	
+004628a7	CPlayerDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004595E3 NEQ=0 G_SAME G_landed=1; ctor decl 0	
+0045948d	CThingSwitchDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004594B1 NEQ=0 G_SAME G_landed=1; ctor decl 0	

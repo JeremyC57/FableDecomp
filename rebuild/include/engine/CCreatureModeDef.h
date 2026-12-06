@@ -26,6 +26,11 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CCREATUREMODEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004E0B4B CCreatureModeDef::Alloc): the static allocator ?Alloc@CCreatureModeDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(19, offsetof(CCreatureModeDef, DefaultCreatureMode) == 0x28);
 FABLE_STATIC_ASSERT_AT(20, offsetof(CCreatureModeDef, AvailableIdleModes) == 0x34);

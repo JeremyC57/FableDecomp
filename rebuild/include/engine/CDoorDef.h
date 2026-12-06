@@ -21,6 +21,22 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CDOORDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D7BE7 CDoorDef::Alloc): the static allocator ?Alloc@CDoorDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CDOORDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D7BE7 CDoorDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CDoorDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CDoorDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CDoorDef@@UAEXAAVCPersistContext@@@Z 0x004DDB76 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CDoorDef@@UAEXPBVCDefClassBase@@@Z 0x004E01D9 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(18, sizeof(CDoorDef) == 0x3c);

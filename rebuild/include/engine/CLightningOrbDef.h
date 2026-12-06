@@ -24,8 +24,13 @@ public:
     float Speed;                                                 // +0x30
     float ExplosionRange;                                        // +0x34
     long  ExplosionDefIndex;                                     // +0x38
+#ifdef FABLE_RETAIL_CLIGHTNINGORBDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D9882 CLightningOrbDef::Alloc): the static allocator ?Alloc@CLightningOrbDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(offsetof(CLightningOrbDef, LightningDefIndex) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CLightningOrbDef, Speed) == 0x30);
-FABLE_STATIC_ASSERT(sizeof(CLightningOrbDef) == 0x3c);
+FABLE_STATIC_ASSERT_AT(28, offsetof(CLightningOrbDef, LightningDefIndex) == 0x28);
+FABLE_STATIC_ASSERT_AT(29, offsetof(CLightningOrbDef, Speed) == 0x30);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CLightningOrbDef) == 0x3c);
 #endif

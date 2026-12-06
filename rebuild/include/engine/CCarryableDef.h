@@ -38,6 +38,22 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CCARRYABLEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004DA767 CCarryableDef::Alloc): the static allocator ?Alloc@CCarryableDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CCARRYABLEDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004DA767 CCarryableDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CCarryableDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CCarryableDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CCarryableDef@@UAEXAAVCPersistContext@@@Z 0x004DD924 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CCarryableDef@@UAEXPBVCDefClassBase@@@Z 0x004DFEB3 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(34, offsetof(CCarryableDef, PassiveCarrySlot) == 0x30);
 #else

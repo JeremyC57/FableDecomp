@@ -33,19 +33,24 @@ public:
     float         TimeBetweenSummons;                        // +0x40
     long          SummonEffect;                              // +0x44
     long          SummoneeEffect;                            // +0x48
+#ifdef FABLE_RETAIL_CSUMMONDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D93E6 CSummonDef::Alloc): the static allocator ?Alloc@CSummonDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CSummonDef) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(CSummonDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CSummonDef, CreatureToSummon) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CSummonDef, CreatureFamilyToSummon) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CSummonDef, NumberToSummon) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CSummonDef, SummonRadius) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CSummonDef, MySummonLimit) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CSummonDef, MinimumSummon) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CSummonDef, TimeBetweenSummons) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(CSummonDef, SummonEffect) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CSummonDef, SummoneeEffect) == 0x48);
+FABLE_STATIC_ASSERT_AT(38, sizeof(CSummonDef) == 0x4c);
+FABLE_STATIC_ASSERT_AT(39, offsetof(CSummonDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(40, offsetof(CSummonDef, CreatureToSummon) == 0x28);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CSummonDef, CreatureFamilyToSummon) == 0x2c);
+FABLE_STATIC_ASSERT_AT(42, offsetof(CSummonDef, NumberToSummon) == 0x30);
+FABLE_STATIC_ASSERT_AT(43, offsetof(CSummonDef, SummonRadius) == 0x34);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CSummonDef, MySummonLimit) == 0x38);
+FABLE_STATIC_ASSERT_AT(45, offsetof(CSummonDef, MinimumSummon) == 0x3c);
+FABLE_STATIC_ASSERT_AT(46, offsetof(CSummonDef, TimeBetweenSummons) == 0x40);
+FABLE_STATIC_ASSERT_AT(47, offsetof(CSummonDef, SummonEffect) == 0x44);
+FABLE_STATIC_ASSERT_AT(48, offsetof(CSummonDef, SummoneeEffect) == 0x48);
 #else
 #pragma pack(push, 1)
 class CSummonDef {

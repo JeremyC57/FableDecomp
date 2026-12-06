@@ -28,6 +28,20 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CTCVOLUMECONTAINMENTTRACKERDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D94C8 CTCVolumeContainmentTrackerDef::Alloc): the static allocator ?Alloc@CTCVolumeContainmentTrackerDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CTCVOLUMECONTAINMENTTRACKERDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D94C8 CTCVolumeContainmentTrackerDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CTCVolumeContainmentTrackerDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CTCVolumeContainmentTrackerDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Copy@CTCVolumeContainmentTrackerDef@@UAEXPBVCDefClassBase@@@Z 0x004E1897 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 
 FABLE_STATIC_ASSERT_AT(25, sizeof(CTCVolumeContainmentTrackerDef) == 0x30);

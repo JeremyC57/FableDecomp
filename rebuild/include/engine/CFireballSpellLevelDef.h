@@ -34,6 +34,20 @@ public:
     virtual void Transfer(CPersistContext&);                          // 0x004DEA03
 public:
 #endif
+#ifdef FABLE_RETAIL_CFIREBALLSPELLLEVELDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D8D10 CFireballSpellLevelDef::Alloc): the static allocator ?Alloc@CFireballSpellLevelDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CFIREBALLSPELLLEVELDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D8D10 CFireballSpellLevelDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CFireballSpellLevelDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CFireballSpellLevelDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?GetSizeofClass@CFireballSpellLevelDef@@UAEKXZ 0x004D538E (FableWin.pdb name set only: one PDB)
+public:
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(22, sizeof(CFireballSpellLevelDef) == 0x2c);
 #else

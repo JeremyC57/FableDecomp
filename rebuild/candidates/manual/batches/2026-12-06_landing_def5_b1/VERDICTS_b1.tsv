@@ -1,0 +1,6 @@
+address	class	verdict	reason_or_gates	headers_touched
+0044f9af	CBonusItemDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0044F9D3 NEQ=0 G_SAME G_landed=1; ctor decl 0	
+0044f67c	CPhysicsDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0044F6BA NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CPhysicsDef.h
+0045bde9	CMessageEventDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0045585A NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CMessageEventDef.h
+0044fa96	CHairCardDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0044FABA NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CHairCardDef.h
+00450025	CSnowTrollDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 00450049 NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CSnowTrollDef.h

@@ -17,6 +17,20 @@ public:
     // 0x004DF77C: ?Transfer@CHasNameDef@@UAEXAAVCPersistContext@@@Z (Ego_r.pdb + FableWin.pdb)
     virtual void Transfer(class CPersistContext&);
 #endif
+#ifdef FABLE_RETAIL_CHASNAMEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D98C8 CHasNameDef::Alloc): the static allocator ?Alloc@CHasNameDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CHASNAMEDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D98C8 CHasNameDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CHasNameDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CHasNameDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Copy@CHasNameDef@@UAEXPBVCDefClassBase@@@Z 0x004E1A59 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(11, offsetof(CHasNameDef, DefaultNameTag) == 0x28);
 FABLE_STATIC_ASSERT_AT(12, sizeof(CHasNameDef) == 0x34);

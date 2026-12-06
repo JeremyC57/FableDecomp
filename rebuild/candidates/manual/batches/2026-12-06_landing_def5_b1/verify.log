@@ -1,0 +1,317 @@
+addr       parity           behav  name
+0044f9af   RELOCATION_MATCH PASS   Alloc
+0044f67c   RELOCATION_MATCH PASS   Alloc
+0045bde9   RELOCATION_MATCH PASS   Alloc
+0044fa96   RELOCATION_MATCH PASS   Alloc
+00450025   RELOCATION_MATCH PASS   Alloc
+0044f85f   RELOCATION_MATCH PASS   Alloc
+0044f8eb   RELOCATION_MATCH PASS   Alloc
+0044f9f5   RELOCATION_MATCH PASS   Alloc
+0044fe3b   RELOCATION_MATCH PASS   Alloc
+0044ff99   RELOCATION_MATCH PASS   Alloc
+004500b1   RELOCATION_MATCH PASS   Alloc
+004500f7   RELOCATION_MATCH PASS   Alloc
+00450b55   RELOCATION_MATCH PASS   Alloc
+0045d4d9   RELOCATION_MATCH PASS   Alloc
+0045d5aa   RELOCATION_MATCH PASS   Alloc
+00461f17   RELOCATION_MATCH PASS   Alloc
+00462945   RELOCATION_MATCH PASS   Alloc
+004d7ba1   RELOCATION_MATCH PASS   Alloc
+004d7be7   RELOCATION_MATCH PASS   Alloc
+004d7c2d   RELOCATION_MATCH PASS   Alloc
+004d7c73   RELOCATION_MATCH PASS   Alloc
+004d7cb9   RELOCATION_MATCH PASS   Alloc
+004d7cff   RELOCATION_MATCH PASS   Alloc
+004d7efc   RELOCATION_MATCH PASS   Alloc
+004d809e   RELOCATION_MATCH PASS   Alloc
+004d835a   RELOCATION_MATCH PASS   Alloc
+004d84c8   RELOCATION_MATCH PASS   Alloc
+004d8547   RELOCATION_MATCH PASS   Alloc
+004d8671   RELOCATION_MATCH PASS   Alloc
+004d86f0   RELOCATION_MATCH PASS   Alloc
+004d8799   RELOCATION_MATCH PASS   Alloc
+004d8818   RELOCATION_MATCH PASS   Alloc
+004d89ec   RELOCATION_MATCH PASS   Alloc
+004d8a6a   RELOCATION_MATCH PASS   Alloc
+004d8ab0   RELOCATION_MATCH PASS   Alloc
+004d8af6   RELOCATION_MATCH PASS   Alloc
+004d8be1   RELOCATION_MATCH PASS   Alloc
+004d8d10   RELOCATION_MATCH PASS   Alloc
+004d8d56   RELOCATION_MATCH PASS   Alloc
+004d8ec5   RELOCATION_MATCH PASS   Alloc
+004d8f51   RELOCATION_MATCH PASS   Alloc
+004d8f97   RELOCATION_MATCH PASS   Alloc
+004d9047   RELOCATION_MATCH PASS   Alloc
+004d910c   RELOCATION_MATCH PASS   Alloc
+004d9198   RELOCATION_MATCH PASS   Alloc
+004d91de   RELOCATION_MATCH PASS   Alloc
+004d9224   RELOCATION_MATCH PASS   Alloc
+004d926a   RELOCATION_MATCH PASS   Alloc
+004d93a0   RELOCATION_MATCH PASS   Alloc
+004d93e6   RELOCATION_MATCH PASS   Alloc
+004d94c8   RELOCATION_MATCH PASS   Alloc
+004d9629   RELOCATION_MATCH PASS   Alloc
+004d96dd   RELOCATION_MATCH PASS   Alloc
+004d97e9   RELOCATION_MATCH PASS   Alloc
+004d9882   RELOCATION_MATCH PASS   Alloc
+004d98c8   RELOCATION_MATCH PASS   Alloc
+004da767   RELOCATION_MATCH PASS   Alloc
+004da871   RELOCATION_MATCH PASS   Alloc
+004daa0e   RELOCATION_MATCH PASS   Alloc
+004e4667   RELOCATION_MATCH PASS   Alloc
+004e4748   RELOCATION_MATCH PASS   Alloc
+004e47bf   RELOCATION_MATCH PASS   Alloc
+0044ff0d   RELOCATION_MATCH PASS   Alloc
+0044ffdf   RELOCATION_MATCH PASS   Alloc
+0045e5f9   RELOCATION_MATCH PASS   Alloc
+00462995   RELOCATION_MATCH PASS   Alloc
+004d7eb6   RELOCATION_MATCH PASS   Alloc
+004d80e4   RELOCATION_MATCH PASS   Alloc
+004d8f0b   RELOCATION_MATCH PASS   Alloc
+00462ae9   RELOCATION_MATCH PASS   Alloc
+0044f8a5   RELOCATION_MATCH PASS   Alloc
+0044fe81   RELOCATION_MATCH PASS   Alloc
+0044ff53   RELOCATION_MATCH PASS   Alloc
+0045006b   RELOCATION_MATCH PASS   Alloc
+004601c1   RELOCATION_MATCH PASS   Alloc
+004605bc   RELOCATION_MATCH PASS   Alloc
+00462654   RELOCATION_MATCH PASS   Alloc
+00462827   RELOCATION_MATCH PASS   Alloc
+00462864   RELOCATION_MATCH PASS   Alloc
+004d8736   RELOCATION_MATCH PASS   Alloc
+004d8c91   RELOCATION_MATCH PASS   Alloc
+004d90c6   RELOCATION_MATCH PASS   Alloc
+004d9152   RELOCATION_MATCH PASS   Alloc
+004d9321   RELOCATION_MATCH PASS   Alloc
+004da82b   RELOCATION_MATCH PASS   Alloc
+004e45ce   RELOCATION_MATCH PASS   Alloc
+004e46a4   RELOCATION_MATCH PASS   Alloc
+004e4883   RELOCATION_MATCH PASS   Alloc
+004e6cf3   RELOCATION_MATCH PASS   Alloc
+0045bd8d   RELOCATION_MATCH PASS   Alloc
+004628a7   RELOCATION_MATCH PASS   Alloc
+0045948d   RELOCATION_MATCH PASS   Alloc
+00453b92   RELOCATION_MATCH PASS   Alloc
+00456397   RELOCATION_MATCH PASS   Alloc
+004dfe62   RELOCATION_MATCH PASS   Alloc
+004e0513   RELOCATION_MATCH PASS   Alloc
+004e0b4b   RELOCATION_MATCH PASS   Alloc
+004e0db9   RELOCATION_MATCH PASS   Alloc
+004e0f9c   RELOCATION_MATCH PASS   Alloc
+004e2afa   RELOCATION_MATCH PASS   Alloc
+004e2d70   RELOCATION_MATCH PASS   Alloc
+004e3dd9   RELOCATION_MATCH PASS   Alloc
+004e60d8   RELOCATION_MATCH PASS   Alloc
+0045c5c1   RELOCATION_MATCH PASS   Alloc
+
+WINS: 104
+  0044f9af RELOCATION_MATCH CBonusItemDef::?Alloc@CBonusItemDef@@SIPAVCDefClassBase@@XZ
+  0044f67c RELOCATION_MATCH CPhysicsDef::?Alloc@CPhysicsDef@@SIPAVCDefClassBase@@XZ
+  0045bde9 RELOCATION_MATCH CMessageEventDef::?Alloc@CMessageEventDef@@SIPAVCDefClassBase@@XZ
+  0044fa96 RELOCATION_MATCH CHairCardDef::?Alloc@CHairCardDef@@SIPAVCDefClassBase@@XZ
+  00450025 RELOCATION_MATCH CSnowTrollDef::?Alloc@CSnowTrollDef@@SIPAVCDefClassBase@@XZ
+  0044f85f RELOCATION_MATCH CSpecialAbilitiesDrainLifeDataDef::?Alloc@CSpecialAbilitiesDrainLifeDataDef@@SIPAVCDefClassBase@@XZ
+  0044f8eb RELOCATION_MATCH CCreatureStatsDef::?Alloc@CCreatureStatsDef@@SIPAVCDefClassBase@@XZ
+  0044f9f5 RELOCATION_MATCH CHeroTitleDef::?Alloc@CHeroTitleDef@@SIPAVCDefClassBase@@XZ
+  0044fe3b RELOCATION_MATCH CDragonActionSwoopDef::?Alloc@CDragonActionSwoopDef@@SIPAVCDefClassBase@@XZ
+  0044ff99 RELOCATION_MATCH CJackDragonDef::?Alloc@CJackDragonDef@@SIPAVCDefClassBase@@XZ
+  004500b1 RELOCATION_MATCH CSummonerDef::?Alloc@CSummonerDef@@SIPAVCDefClassBase@@XZ
+  004500f7 RELOCATION_MATCH CExplosiveTrailDef::?Alloc@CExplosiveTrailDef@@SIPAVCDefClassBase@@XZ
+  00450b55 RELOCATION_MATCH CThingMultiArrowShotDef::?Alloc@CThingMultiArrowShotDef@@SIPAVCDefClassBase@@XZ
+  0045d4d9 RELOCATION_MATCH CCameraModeDef::?Alloc@CCameraModeDef@@SIPAVCDefClassBase@@XZ
+  0045d5aa RELOCATION_MATCH CCameraManagerSetDef::?Alloc@CCameraManagerSetDef@@SIPAVCDefClassBase@@XZ
+  00461f17 RELOCATION_MATCH CLightningDef::?Alloc@CLightningDef@@SIPAVCDefClassBase@@XZ
+  00462945 RELOCATION_MATCH CPlayerMovementDef::?Alloc@CPlayerMovementDef@@SIPAVCDefClassBase@@XZ
+  004d7ba1 RELOCATION_MATCH CWifeDef::?Alloc@CWifeDef@@SIPAVCDefClassBase@@XZ
+  004d7be7 RELOCATION_MATCH CDoorDef::?Alloc@CDoorDef@@SIPAVCDefClassBase@@XZ
+  004d7c2d RELOCATION_MATCH CKickableDef::?Alloc@CKickableDef@@SIPAVCDefClassBase@@XZ
+  004d7c73 RELOCATION_MATCH CLightDef::?Alloc@CLightDef@@SIPAVCDefClassBase@@XZ
+  004d7cb9 RELOCATION_MATCH CSpotLightDef::?Alloc@CSpotLightDef@@SIPAVCDefClassBase@@XZ
+  004d7cff RELOCATION_MATCH CHeroDef::?Alloc@CHeroDef@@SIPAVCDefClassBase@@XZ
+  004d7efc RELOCATION_MATCH CStealthDef::?Alloc@CStealthDef@@SIPAVCDefClassBase@@XZ
+  004d809e RELOCATION_MATCH CExplodingObjectDef::?Alloc@CExplodingObjectDef@@SIPAVCDefClassBase@@XZ
+  004d835a RELOCATION_MATCH CEnemyDef::?Alloc@CEnemyDef@@SIPAVCDefClassBase@@XZ
+  004d84c8 RELOCATION_MATCH CTimeAppearanceFadeDef::?Alloc@CTimeAppearanceFadeDef@@SIPAVCDefClassBase@@XZ
+  004d8547 RELOCATION_MATCH CGiftDef::?Alloc@CGiftDef@@SIPAVCDefClassBase@@XZ
+  004d8671 RELOCATION_MATCH CHighlightItemDef::?Alloc@CHighlightItemDef@@SIPAVCDefClassBase@@XZ
+  004d86f0 RELOCATION_MATCH CHeroCentreDef::?Alloc@CHeroCentreDef@@SIPAVCDefClassBase@@XZ
+  004d8799 RELOCATION_MATCH CShipDef::?Alloc@CShipDef@@SIPAVCDefClassBase@@XZ
+  004d8818 RELOCATION_MATCH CExpressionSubDef::?Alloc@CExpressionSubDef@@SIPAVCDefClassBase@@XZ
+  004d89ec RELOCATION_MATCH CGuardDef::?Alloc@CGuardDef@@SIPAVCDefClassBase@@XZ
+  004d8a6a RELOCATION_MATCH CCrateStackDef::?Alloc@CCrateStackDef@@SIPAVCDefClassBase@@XZ
+  004d8ab0 RELOCATION_MATCH COverheadDisplayDef::?Alloc@COverheadDisplayDef@@SIPAVCDefClassBase@@XZ
+  004d8af6 RELOCATION_MATCH CTavernTableDef::?Alloc@CTavernTableDef@@SIPAVCDefClassBase@@XZ
+  004d8be1 RELOCATION_MATCH CTavernDef::?Alloc@CTavernDef@@SIPAVCDefClassBase@@XZ
+  004d8d10 RELOCATION_MATCH CFireballSpellLevelDef::?Alloc@CFireballSpellLevelDef@@SIPAVCDefClassBase@@XZ
+  004d8d56 RELOCATION_MATCH CThingDrainLifeShotDef::?Alloc@CThingDrainLifeShotDef@@SIPAVCDefClassBase@@XZ
+  004d8ec5 RELOCATION_MATCH CGoldDef::?Alloc@CGoldDef@@SIPAVCDefClassBase@@XZ
+  004d8f51 RELOCATION_MATCH CTavernGameCoinBaseDef::?Alloc@CTavernGameCoinBaseDef@@SIPAVCDefClassBase@@XZ
+  004d8f97 RELOCATION_MATCH CTavernGameCoinGolfDef::?Alloc@CTavernGameCoinGolfDef@@SIPAVCDefClassBase@@XZ
+  004d9047 RELOCATION_MATCH CDecapitationDef::?Alloc@CDecapitationDef@@SIPAVCDefClassBase@@XZ
+  004d910c RELOCATION_MATCH CFishDef::?Alloc@CFishDef@@SIPAVCDefClassBase@@XZ
+  004d9198 RELOCATION_MATCH CHeroSpecialMovementDef::?Alloc@CHeroSpecialMovementDef@@SIPAVCDefClassBase@@XZ
+  004d91de RELOCATION_MATCH CResurrectionItemDef::?Alloc@CResurrectionItemDef@@SIPAVCDefClassBase@@XZ
+  004d9224 RELOCATION_MATCH CKrakenTentacleDef::?Alloc@CKrakenTentacleDef@@SIPAVCDefClassBase@@XZ
+  004d926a RELOCATION_MATCH CAICreatureWillPowerIndicatorDef::?Alloc@CAICreatureWillPowerIndicatorDef@@SIPAVCDefClassBase@@XZ
+  004d93a0 RELOCATION_MATCH CNymphDef::?Alloc@CNymphDef@@SIPAVCDefClassBase@@XZ
+  004d93e6 RELOCATION_MATCH CSummonDef::?Alloc@CSummonDef@@SIPAVCDefClassBase@@XZ
+  004d94c8 RELOCATION_MATCH CTCVolumeContainmentTrackerDef::?Alloc@CTCVolumeContainmentTrackerDef@@SIPAVCDefClassBase@@XZ
+  004d9629 RELOCATION_MATCH CWillResponseDef::?Alloc@CWillResponseDef@@SIPAVCDefClassBase@@XZ
+  004d96dd RELOCATION_MATCH CBettingDef::?Alloc@CBettingDef@@SIPAVCDefClassBase@@XZ
+  004d97e9 RELOCATION_MATCH COracleMinigameDef::?Alloc@COracleMinigameDef@@SIPAVCDefClassBase@@XZ
+  004d9882 RELOCATION_MATCH CLightningOrbDef::?Alloc@CLightningOrbDef@@SIPAVCDefClassBase@@XZ
+  004d98c8 RELOCATION_MATCH CHasNameDef::?Alloc@CHasNameDef@@SIPAVCDefClassBase@@XZ
+  004da767 RELOCATION_MATCH CCarryableDef::?Alloc@CCarryableDef@@SIPAVCDefClassBase@@XZ
+  004da871 RELOCATION_MATCH CCreatureNavigationDef::?Alloc@CCreatureNavigationDef@@SIPAVCDefClassBase@@XZ
+  004daa0e RELOCATION_MATCH CReadableDef::?Alloc@CReadableDef@@SIPAVCDefClassBase@@XZ
+  004e4667 RELOCATION_MATCH CWhisperBattleDef::?Alloc@CWhisperBattleDef@@SIPAVCDefClassBase@@XZ
+  004e4748 RELOCATION_MATCH CJackOfBladesBattleDef::?Alloc@CJackOfBladesBattleDef@@SIPAVCDefClassBase@@XZ
+  004e47bf RELOCATION_MATCH CScorpionKingBattleDef::?Alloc@CScorpionKingBattleDef@@SIPAVCDefClassBase@@XZ
+  0044ff0d RELOCATION_MATCH CAugmentationDef::?Alloc@CAugmentationDef@@SIPAVCDefClassBase@@XZ
+  0044ffdf RELOCATION_MATCH CBriarRoseDef::?Alloc@CBriarRoseDef@@SIPAVCDefClassBase@@XZ
+  0045e5f9 RELOCATION_MATCH CCombatDialogueDef::?Alloc@CCombatDialogueDef@@SIPAVCDefClassBase@@XZ
+  00462995 RELOCATION_MATCH CSimBuildingDef::?Alloc@CSimBuildingDef@@SIPAVCDefClassBase@@XZ
+  004d7eb6 RELOCATION_MATCH CPerceivedThingDef::?Alloc@CPerceivedThingDef@@SIPAVCDefClassBase@@XZ
+  004d80e4 RELOCATION_MATCH CLookDef::?Alloc@CLookDef@@SIPAVCDefClassBase@@XZ
+  004d8f0b RELOCATION_MATCH CCoinGameObstacleDef::?Alloc@CCoinGameObstacleDef@@SIPAVCDefClassBase@@XZ
+  00462ae9 RELOCATION_MATCH CEngineThemeDef::?Alloc@CEngineThemeDef@@SIPAVCDefClassBase@@XZ
+  0044f8a5 RELOCATION_MATCH CSpecialAbilitiesForcePushDataDef::?Alloc@CSpecialAbilitiesForcePushDataDef@@SIPAVCDefClassBase@@XZ
+  0044fe81 RELOCATION_MATCH CDragonActionNapalmDef::?Alloc@CDragonActionNapalmDef@@SIPAVCDefClassBase@@XZ
+  0044ff53 RELOCATION_MATCH CAbilityDef::?Alloc@CAbilityDef@@SIPAVCDefClassBase@@XZ
+  0045006b RELOCATION_MATCH CGuildMasterDef::?Alloc@CGuildMasterDef@@SIPAVCDefClassBase@@XZ
+  004601c1 RELOCATION_MATCH CSpecialAbilitiesGhostSwordDef::?Alloc@CSpecialAbilitiesGhostSwordDef@@SIPAVCDefClassBase@@XZ
+  004605bc RELOCATION_MATCH CSpecialAbilitiesDrunkennessDef::?Alloc@CSpecialAbilitiesDrunkennessDef@@SIPAVCDefClassBase@@XZ
+  00462654 RELOCATION_MATCH CMeleeCombatKnockdownEffects::?Alloc@CMeleeCombatKnockdownEffects@@SIPAVCDefClassBase@@XZ
+  00462827 RELOCATION_MATCH CCreatureAbilityDef::?Alloc@CCreatureAbilityDef@@SIPAVCDefClassBase@@XZ
+  00462864 RELOCATION_MATCH CThingGroupDef::?Alloc@CThingGroupDef@@SIPAVCDefClassBase@@XZ
+  004d8736 RELOCATION_MATCH CBoastingPodiumDef::?Alloc@CBoastingPodiumDef@@SIPAVCDefClassBase@@XZ
+  004d8c91 RELOCATION_MATCH CDrunkennessDef::?Alloc@CDrunkennessDef@@SIPAVCDefClassBase@@XZ
+  004d90c6 RELOCATION_MATCH CWallMountEffectsDef::?Alloc@CWallMountEffectsDef@@SIPAVCDefClassBase@@XZ
+  004d9152 RELOCATION_MATCH CTeleporterDef::?Alloc@CTeleporterDef@@SIPAVCDefClassBase@@XZ
+  004d9321 RELOCATION_MATCH CFishingRodDef::?Alloc@CFishingRodDef@@SIPAVCDefClassBase@@XZ
+  004da82b RELOCATION_MATCH CSmokeGeneratorDef::?Alloc@CSmokeGeneratorDef@@SIPAVCDefClassBase@@XZ
+  004e45ce RELOCATION_MATCH CMazeBattleDef::?Alloc@CMazeBattleDef@@SIPAVCDefClassBase@@XZ
+  004e46a4 RELOCATION_MATCH CWaspQueenBattleDef::?Alloc@CWaspQueenBattleDef@@SIPAVCDefClassBase@@XZ
+  004e4883 RELOCATION_MATCH CBalverineBattleDef::?Alloc@CBalverineBattleDef@@SIPAVCDefClassBase@@XZ
+  004e6cf3 RELOCATION_MATCH CAreaOfEffectAttackDef::?Alloc@CAreaOfEffectAttackDef@@SIPAVCDefClassBase@@XZ
+  0045bd8d RELOCATION_MATCH CInventoryCategoryDef::?Alloc@CInventoryCategoryDef@@SIPAVCDefClassBase@@XZ
+  004628a7 RELOCATION_MATCH CPlayerDef::?Alloc@CPlayerDef@@SIPAVCDefClassBase@@XZ
+  0045948d RELOCATION_MATCH CThingSwitchDef::?Alloc@CThingSwitchDef@@SIPAVCDefClassBase@@XZ
+  00453b92 RELOCATION_MATCH CHitLocationsDef::?Alloc@CHitLocationsDef@@SIPAVCDefClassBase@@XZ
+  00456397 RELOCATION_MATCH CTextureReplacementDef::?Alloc@CTextureReplacementDef@@SIPAVCDefClassBase@@XZ
+  004dfe62 RELOCATION_MATCH CCarryingDef::?Alloc@CCarryingDef@@SIPAVCDefClassBase@@XZ
+  004e0513 RELOCATION_MATCH CCreatureGeneratorDef::?Alloc@CCreatureGeneratorDef@@SIPAVCDefClassBase@@XZ
+  004e0b4b RELOCATION_MATCH CCreatureModeDef::?Alloc@CCreatureModeDef@@SIPAVCDefClassBase@@XZ
+  004e0db9 RELOCATION_MATCH CFishingDef::?Alloc@CFishingDef@@SIPAVCDefClassBase@@XZ
+  004e0f9c RELOCATION_MATCH CTurncoatDef::?Alloc@CTurncoatDef@@SIPAVCDefClassBase@@XZ
+  004e2afa RELOCATION_MATCH CParticleAttacherDef::?Alloc@CParticleAttacherDef@@SIPAVCDefClassBase@@XZ
+  004e2d70 RELOCATION_MATCH CTavernGameShoveHaPennyDef::?Alloc@CTavernGameShoveHaPennyDef@@SIPAVCDefClassBase@@XZ
+  004e3dd9 RELOCATION_MATCH CSkeletalMorphDef::?Alloc@CSkeletalMorphDef@@SIPAVCDefClassBase@@XZ
+  004e60d8 RELOCATION_MATCH CReplaceableMeshDef::?Alloc@CReplaceableMeshDef@@SIPAVCDefClassBase@@XZ
+  0045c5c1 RELOCATION_MATCH CThingNoiseDef::?Alloc@CThingNoiseDef@@SIPAVCDefClassBase@@XZ
+
+LANDED 104 wins into src/compiled + tests + catalog + oracle
+  CBonusItemDef_Alloc_0044f9af
+  CPhysicsDef_Alloc_0044f67c
+  CMessageEventDef_Alloc_0045bde9
+  CHairCardDef_Alloc_0044fa96
+  CSnowTrollDef_Alloc_00450025
+  CSpecialAbilitiesDrainLifeDataDef_Alloc_0044f85f
+  CCreatureStatsDef_Alloc_0044f8eb
+  CHeroTitleDef_Alloc_0044f9f5
+  CDragonActionSwoopDef_Alloc_0044fe3b
+  CJackDragonDef_Alloc_0044ff99
+  CSummonerDef_Alloc_004500b1
+  CExplosiveTrailDef_Alloc_004500f7
+  CThingMultiArrowShotDef_Alloc_00450b55
+  CCameraModeDef_Alloc_0045d4d9
+  CCameraManagerSetDef_Alloc_0045d5aa
+  CLightningDef_Alloc_00461f17
+  CPlayerMovementDef_Alloc_00462945
+  CWifeDef_Alloc_004d7ba1
+  CDoorDef_Alloc_004d7be7
+  CKickableDef_Alloc_004d7c2d
+  CLightDef_Alloc_004d7c73
+  CSpotLightDef_Alloc_004d7cb9
+  CHeroDef_Alloc_004d7cff
+  CStealthDef_Alloc_004d7efc
+  CExplodingObjectDef_Alloc_004d809e
+  CEnemyDef_Alloc_004d835a
+  CTimeAppearanceFadeDef_Alloc_004d84c8
+  CGiftDef_Alloc_004d8547
+  CHighlightItemDef_Alloc_004d8671
+  CHeroCentreDef_Alloc_004d86f0
+  CShipDef_Alloc_004d8799
+  CExpressionSubDef_Alloc_004d8818
+  CGuardDef_Alloc_004d89ec
+  CCrateStackDef_Alloc_004d8a6a
+  COverheadDisplayDef_Alloc_004d8ab0
+  CTavernTableDef_Alloc_004d8af6
+  CTavernDef_Alloc_004d8be1
+  CFireballSpellLevelDef_Alloc_004d8d10
+  CThingDrainLifeShotDef_Alloc_004d8d56
+  CGoldDef_Alloc_004d8ec5
+  CTavernGameCoinBaseDef_Alloc_004d8f51
+  CTavernGameCoinGolfDef_Alloc_004d8f97
+  CDecapitationDef_Alloc_004d9047
+  CFishDef_Alloc_004d910c
+  CHeroSpecialMovementDef_Alloc_004d9198
+  CResurrectionItemDef_Alloc_004d91de
+  CKrakenTentacleDef_Alloc_004d9224
+  CAICreatureWillPowerIndicatorDef_Alloc_004d926a
+  CNymphDef_Alloc_004d93a0
+  CSummonDef_Alloc_004d93e6
+  CTCVolumeContainmentTrackerDef_Alloc_004d94c8
+  CWillResponseDef_Alloc_004d9629
+  CBettingDef_Alloc_004d96dd
+  COracleMinigameDef_Alloc_004d97e9
+  CLightningOrbDef_Alloc_004d9882
+  CHasNameDef_Alloc_004d98c8
+  CCarryableDef_Alloc_004da767
+  CCreatureNavigationDef_Alloc_004da871
+  CReadableDef_Alloc_004daa0e
+  CWhisperBattleDef_Alloc_004e4667
+  CJackOfBladesBattleDef_Alloc_004e4748
+  CScorpionKingBattleDef_Alloc_004e47bf
+  CAugmentationDef_Alloc_0044ff0d
+  CBriarRoseDef_Alloc_0044ffdf
+  CCombatDialogueDef_Alloc_0045e5f9
+  CSimBuildingDef_Alloc_00462995
+  CPerceivedThingDef_Alloc_004d7eb6
+  CLookDef_Alloc_004d80e4
+  CCoinGameObstacleDef_Alloc_004d8f0b
+  CEngineThemeDef_Alloc_00462ae9
+  CSpecialAbilitiesForcePushDataDef_Alloc_0044f8a5
+  CDragonActionNapalmDef_Alloc_0044fe81
+  CAbilityDef_Alloc_0044ff53
+  CGuildMasterDef_Alloc_0045006b
+  CSpecialAbilitiesGhostSwordDef_Alloc_004601c1
+  CSpecialAbilitiesDrunkennessDef_Alloc_004605bc
+  CMeleeCombatKnockdownEffects_Alloc_00462654
+  CCreatureAbilityDef_Alloc_00462827
+  CThingGroupDef_Alloc_00462864
+  CBoastingPodiumDef_Alloc_004d8736
+  CDrunkennessDef_Alloc_004d8c91
+  CWallMountEffectsDef_Alloc_004d90c6
+  CTeleporterDef_Alloc_004d9152
+  CFishingRodDef_Alloc_004d9321
+  CSmokeGeneratorDef_Alloc_004da82b
+  CMazeBattleDef_Alloc_004e45ce
+  CWaspQueenBattleDef_Alloc_004e46a4
+  CBalverineBattleDef_Alloc_004e4883
+  CAreaOfEffectAttackDef_Alloc_004e6cf3
+  CInventoryCategoryDef_Alloc_0045bd8d
+  CPlayerDef_Alloc_004628a7
+  CThingSwitchDef_Alloc_0045948d
+  CHitLocationsDef_Alloc_00453b92
+  CTextureReplacementDef_Alloc_00456397
+  CCarryingDef_Alloc_004dfe62
+  CCreatureGeneratorDef_Alloc_004e0513
+  CCreatureModeDef_Alloc_004e0b4b
+  CFishingDef_Alloc_004e0db9
+  CTurncoatDef_Alloc_004e0f9c
+  CParticleAttacherDef_Alloc_004e2afa
+  CTavernGameShoveHaPennyDef_Alloc_004e2d70
+  CSkeletalMorphDef_Alloc_004e3dd9
+  CReplaceableMeshDef_Alloc_004e60d8
+  CThingNoiseDef_Alloc_0045c5c1

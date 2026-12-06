@@ -26,12 +26,17 @@ public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
     long          DefaultTitle;                              // +0x28
     unsigned char DefaultHeroTrainingStatus[0x4];            // +0x2c EHeroTrainingStatus
+#ifdef FABLE_RETAIL_CHERODEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D7CFF CHeroDef::Alloc): the static allocator ?Alloc@CHeroDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CHeroDef) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CHeroDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CHeroDef, DefaultTitle) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CHeroDef, DefaultHeroTrainingStatus) == 0x2c);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CHeroDef) == 0x30);
+FABLE_STATIC_ASSERT_AT(32, offsetof(CHeroDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(33, offsetof(CHeroDef, DefaultTitle) == 0x28);
+FABLE_STATIC_ASSERT_AT(34, offsetof(CHeroDef, DefaultHeroTrainingStatus) == 0x2c);
 #else
 #pragma pack(push, 1)
 class CHeroDef {

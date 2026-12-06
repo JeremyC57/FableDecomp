@@ -26,12 +26,19 @@ public:
  float DayTimeVisibilityMultiplier;
  float NightTimeVisibilityMultiplier;
  virtual void Transfer(CPersistContext & p0);
+#ifdef FABLE_RETAIL_CPERCEIVEDTHINGDEF_IMPLICIT_MEMBERS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D7EB6 CPerceivedThingDef::Alloc): R1 (owner 2026-12-06), retail's special members. Ego_r.pdb and FableWin.pdb
+    // type records mark all of CPerceivedThingDef's special members compiler-generated (default ctor, copy ctor, virtual dtor, operator=), so retail's
+    // class declares none: the implicit default ctor is what retail's Alloc inlines (base ctor call + vftable store) and what VC7.1 emits as
+    // ??0CPerceivedThingDef@@QAE@XZ (the retail out-of-line copy 0x004D35CC, a landed row). The #else lines are the header's earlier declarations.
+#else
  CPerceivedThingDef(const CPerceivedThingDef & p0);
  CPerceivedThingDef();
  virtual ~CPerceivedThingDef();
  CPerceivedThingDef & operator=(const CPerceivedThingDef & p0);
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CPerceivedThingDef)==80);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CPerceivedThingDef)==80);
 #endif
 #else
 #ifndef FABLE_ENGINE_CPERCEIVEDTHINGDEF_H
@@ -69,8 +76,8 @@ public:
     float         DayTimeVisibilityMultiplier;               // +0x48
     float         NightTimeVisibilityMultiplier;             // +0x4c
 };
-FABLE_STATIC_ASSERT(sizeof(CPerceivedThingDef) == 0x50);
-FABLE_STATIC_ASSERT(offsetof(CPerceivedThingDef, SightRadius) == 0x30);
+FABLE_STATIC_ASSERT_AT(72, sizeof(CPerceivedThingDef) == 0x50);
+FABLE_STATIC_ASSERT_AT(73, offsetof(CPerceivedThingDef, SightRadius) == 0x30);
 #else
 #pragma pack(push, 1)
 class CPerceivedThingDef {
@@ -98,18 +105,18 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CPerceivedThingDef) == 0x50);
-FABLE_STATIC_ASSERT(offsetof(CPerceivedThingDef, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CPerceivedThingDef, FieldOfView) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CPerceivedThingDef, GiveUpChaseRadius) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CPerceivedThingDef, SightRadius) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CPerceivedThingDef, ExtendedSightRadius) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CPerceivedThingDef, SoundRadius) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CPerceivedThingDef, SmellRadius) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CPerceivedThingDef, Type) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(CPerceivedThingDef, AwarenessTimer) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CPerceivedThingDef, DayTimeVisibilityMultiplier) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(CPerceivedThingDef, NightTimeVisibilityMultiplier) == 0x4c);
+FABLE_STATIC_ASSERT_AT(101, sizeof(CPerceivedThingDef) == 0x50);
+FABLE_STATIC_ASSERT_AT(102, offsetof(CPerceivedThingDef, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(103, offsetof(CPerceivedThingDef, FieldOfView) == 0x28);
+FABLE_STATIC_ASSERT_AT(104, offsetof(CPerceivedThingDef, GiveUpChaseRadius) == 0x2c);
+FABLE_STATIC_ASSERT_AT(105, offsetof(CPerceivedThingDef, SightRadius) == 0x30);
+FABLE_STATIC_ASSERT_AT(106, offsetof(CPerceivedThingDef, ExtendedSightRadius) == 0x34);
+FABLE_STATIC_ASSERT_AT(107, offsetof(CPerceivedThingDef, SoundRadius) == 0x38);
+FABLE_STATIC_ASSERT_AT(108, offsetof(CPerceivedThingDef, SmellRadius) == 0x3c);
+FABLE_STATIC_ASSERT_AT(109, offsetof(CPerceivedThingDef, Type) == 0x40);
+FABLE_STATIC_ASSERT_AT(110, offsetof(CPerceivedThingDef, AwarenessTimer) == 0x44);
+FABLE_STATIC_ASSERT_AT(111, offsetof(CPerceivedThingDef, DayTimeVisibilityMultiplier) == 0x48);
+FABLE_STATIC_ASSERT_AT(112, offsetof(CPerceivedThingDef, NightTimeVisibilityMultiplier) == 0x4c);
 #endif // FABLE_RETAIL_CPERCEIVEDTHINGDEF
 
 #endif // FABLE_ENGINE_CPERCEIVEDTHINGDEF_H

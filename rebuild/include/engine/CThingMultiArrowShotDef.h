@@ -20,6 +20,17 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CTHINGMULTIARROWSHOTDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x00450B55 CThingMultiArrowShotDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CThingMultiArrowShotDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CThingMultiArrowShotDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CThingMultiArrowShotDef@@UAEXAAVCPersistContext@@@Z 0x00451CA2 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CThingMultiArrowShotDef@@UAEXPBVCDefClassBase@@@Z 0x004536A9 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(11, sizeof(CThingMultiArrowShotDef)==84);
 #endif

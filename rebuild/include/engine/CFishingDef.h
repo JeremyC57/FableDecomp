@@ -24,6 +24,11 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CFISHINGDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004E0DB9 CFishingDef::Alloc): the static allocator ?Alloc@CFishingDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(17, offsetof(CFishingDef,FishingSpotMinDepth)==0x38);
 FABLE_STATIC_ASSERT_AT(18, sizeof(CFishingDef)==0x7c);

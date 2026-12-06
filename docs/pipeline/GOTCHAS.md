@@ -680,3 +680,4 @@
 - (A, 2026-12-06) A row with no manifest start grades OUTSIDE_MANIFEST. For new functions grade in a private worktree (FABLE_ROOT) whose functions.tsv carries the pool; add the manifest row in the main tree only at landing, with agent_source `function_partition` (counted as known, not original catalog).
 - (A, 2026-12-06) `recheck.py <out> ...` needs `<out>` to exist (mkdir first), else FileNotFoundError on payload.json.
 - land_check `land` writes the rows (source, self_symbols) before it applies TABLE_CHANGES: a bad table verb (e.g. `remove`, not `delete`) fails after the rows landed; restore them to HEAD before re-running (2026-12-06).
+- `cl` under Wine needs an absolute `/Fo` out dir: a relative one is read as an input file and cl spins at 100% CPU (agent DEF5, 2026-12-06).

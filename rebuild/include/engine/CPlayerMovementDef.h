@@ -48,6 +48,15 @@ public:
     virtual void Copy(const CDefClassBase*);
     CPlayerMovementDef& operator=(const CPlayerMovementDef&);
 #endif
+#ifdef FABLE_RETAIL_CPLAYERMOVEMENTDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x00462945 CPlayerMovementDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CPlayerMovementDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CPlayerMovementDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CPlayerMovementDef@@UAEXAAVCPersistContext@@@Z 0x00459615 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Transfer(CPersistContext&);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(30, offsetof(CPlayerMovementDef, JoystickMovementStationaryBand) == 0x3c);
 FABLE_STATIC_ASSERT_AT(31, offsetof(CPlayerMovementDef, JoystickMovementJoggingBand) == 0x48);

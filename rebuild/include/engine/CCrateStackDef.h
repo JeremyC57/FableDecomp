@@ -30,6 +30,11 @@ public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
     long          StackType;                                 // +0x28
     long          Priority;                                  // +0x2c
+#ifdef FABLE_RETAIL_CCRATESTACKDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D8A6A CCrateStackDef::Alloc): the static allocator ?Alloc@CCrateStackDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(30, sizeof(CCrateStackDef) == 0x30);

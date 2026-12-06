@@ -23,6 +23,22 @@ public:
     virtual void Transfer(CPersistContext&);                          // 0x0077CE00
 private:
 #endif
+#ifdef FABLE_RETAIL_CHIGHLIGHTITEMDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D8671 CHighlightItemDef::Alloc): the static allocator ?Alloc@CHighlightItemDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CHIGHLIGHTITEMDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D8671 CHighlightItemDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CHighlightItemDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CHighlightItemDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Copy@CHighlightItemDef@@UAEXPBVCDefClassBase@@@Z 0x004E091E (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CHighlightItemDef@@UAEKXZ 0x004D458A (FableWin.pdb name set only: one PDB)
+public:
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #else
 #pragma pack(push, 1)

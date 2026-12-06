@@ -13,9 +13,14 @@ public:
  float BetX,BetY,MoneyX,MoneyY;
  long MinBet,MaxBet,BetIncrement;
  unsigned long Bet,PlayersMoney,Question,Continue,Cancel;
+#ifdef FABLE_RETAIL_CBETTINGDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D96DD CBettingDef::Alloc): the static allocator ?Alloc@CBettingDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CBettingDef)==0x58);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef,PlayersMoney)==0x48);
+FABLE_STATIC_ASSERT_AT(17, sizeof(CBettingDef)==0x58);
+FABLE_STATIC_ASSERT_AT(18, offsetof(CBettingDef,PlayersMoney)==0x48);
 #endif
 #else
 #ifndef FABLE_ENGINE_CBETTINGDEF_H
@@ -56,20 +61,20 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CBettingDef) == 0x58);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, BetX) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, BetY) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, MoneyX) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, MoneyY) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, MinBet) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, MaxBet) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, BetIncrement) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, Bet) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, PlayersMoney) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, Question) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, Continue) == 0x50);
-FABLE_STATIC_ASSERT(offsetof(CBettingDef, Cancel) == 0x54);
+FABLE_STATIC_ASSERT_AT(59, sizeof(CBettingDef) == 0x58);
+FABLE_STATIC_ASSERT_AT(60, offsetof(CBettingDef, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(61, offsetof(CBettingDef, BetX) == 0x28);
+FABLE_STATIC_ASSERT_AT(62, offsetof(CBettingDef, BetY) == 0x2c);
+FABLE_STATIC_ASSERT_AT(63, offsetof(CBettingDef, MoneyX) == 0x30);
+FABLE_STATIC_ASSERT_AT(64, offsetof(CBettingDef, MoneyY) == 0x34);
+FABLE_STATIC_ASSERT_AT(65, offsetof(CBettingDef, MinBet) == 0x38);
+FABLE_STATIC_ASSERT_AT(66, offsetof(CBettingDef, MaxBet) == 0x3c);
+FABLE_STATIC_ASSERT_AT(67, offsetof(CBettingDef, BetIncrement) == 0x40);
+FABLE_STATIC_ASSERT_AT(68, offsetof(CBettingDef, Bet) == 0x44);
+FABLE_STATIC_ASSERT_AT(69, offsetof(CBettingDef, PlayersMoney) == 0x48);
+FABLE_STATIC_ASSERT_AT(70, offsetof(CBettingDef, Question) == 0x4c);
+FABLE_STATIC_ASSERT_AT(71, offsetof(CBettingDef, Continue) == 0x50);
+FABLE_STATIC_ASSERT_AT(72, offsetof(CBettingDef, Cancel) == 0x54);
 
 #endif // FABLE_ENGINE_CBETTINGDEF_H
 

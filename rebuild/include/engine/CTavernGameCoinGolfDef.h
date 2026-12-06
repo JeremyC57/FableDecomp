@@ -33,8 +33,13 @@ public:
     long          Courses;                                   // +0x50
     float         GoalRadius;                                // +0x54
     long          StartingCourse;                            // +0x58
+#ifdef FABLE_RETAIL_CTAVERNGAMECOINGOLFDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D8F97 CTavernGameCoinGolfDef::Alloc): the static allocator ?Alloc@CTavernGameCoinGolfDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, Courses) == 0x50);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CTavernGameCoinGolfDef, Courses) == 0x50);
 #else
 #pragma pack(push, 1)
 class CTavernGameCoinGolfDef {
@@ -65,21 +70,21 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CTavernGameCoinGolfDef) == 0x5c);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, TargetDistanceScale) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, JoystickScaleXboxX) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, JoystickScaleXboxY) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, JoystickScaleX) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, JoystickScaleY) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, JoystickMagBelow) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, AverageJoystickMagAbove) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, AverageDrift) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, MaxPower) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, RestSpeed) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, Courses) == 0x50);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, GoalRadius) == 0x54);
-FABLE_STATIC_ASSERT(offsetof(CTavernGameCoinGolfDef, StartingCourse) == 0x58);
+FABLE_STATIC_ASSERT_AT(68, sizeof(CTavernGameCoinGolfDef) == 0x5c);
+FABLE_STATIC_ASSERT_AT(69, offsetof(CTavernGameCoinGolfDef, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(70, offsetof(CTavernGameCoinGolfDef, TargetDistanceScale) == 0x28);
+FABLE_STATIC_ASSERT_AT(71, offsetof(CTavernGameCoinGolfDef, JoystickScaleXboxX) == 0x2c);
+FABLE_STATIC_ASSERT_AT(72, offsetof(CTavernGameCoinGolfDef, JoystickScaleXboxY) == 0x30);
+FABLE_STATIC_ASSERT_AT(73, offsetof(CTavernGameCoinGolfDef, JoystickScaleX) == 0x34);
+FABLE_STATIC_ASSERT_AT(74, offsetof(CTavernGameCoinGolfDef, JoystickScaleY) == 0x38);
+FABLE_STATIC_ASSERT_AT(75, offsetof(CTavernGameCoinGolfDef, JoystickMagBelow) == 0x3c);
+FABLE_STATIC_ASSERT_AT(76, offsetof(CTavernGameCoinGolfDef, AverageJoystickMagAbove) == 0x40);
+FABLE_STATIC_ASSERT_AT(77, offsetof(CTavernGameCoinGolfDef, AverageDrift) == 0x44);
+FABLE_STATIC_ASSERT_AT(78, offsetof(CTavernGameCoinGolfDef, MaxPower) == 0x48);
+FABLE_STATIC_ASSERT_AT(79, offsetof(CTavernGameCoinGolfDef, RestSpeed) == 0x4c);
+FABLE_STATIC_ASSERT_AT(80, offsetof(CTavernGameCoinGolfDef, Courses) == 0x50);
+FABLE_STATIC_ASSERT_AT(81, offsetof(CTavernGameCoinGolfDef, GoalRadius) == 0x54);
+FABLE_STATIC_ASSERT_AT(82, offsetof(CTavernGameCoinGolfDef, StartingCourse) == 0x58);
 
 #endif // FABLE_RETAIL_CTAVERNGAMECOINGOLFDEF_SUBDEF
 #endif // FABLE_ENGINE_CTAVERNGAMECOINGOLFDEF_H

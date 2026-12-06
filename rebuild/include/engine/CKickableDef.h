@@ -12,7 +12,15 @@
 #include "fable_string.h"
 #include "engine/CDefClassBase.h"
 #include "engine/EOpinionDeedType.h"
+#ifdef FABLE_RETAIL_CKICKABLEDEF_SUBDEF_BASE
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D7C2D CKickableDef::Alloc): the retail direct base. Retail RTTI .?AVCKickableDef@@ (ghidra_out/rtti_bases.tsv) and
+// the Alloc pool's family root give CSubDefClassBase@0 (precedent: FABLE_RETAIL_CSTEALTHDEF_SUBDEF). Same 0x25-byte base, so no member moves;
+// with it the compiler-generated default ctor (R1: implicit in Ego_r + FableWin) calls ??0CSubDefClassBase@@QAE@XZ 0x0044C0C0 as retail's Alloc does.
+#include "engine/CSubDefClassBase.h"
+class CKickableDef : public CSubDefClassBase {
+#else
 class CKickableDef : public CDefClassBase {
+#endif
 public:
     static CCharString __fastcall StatGetTypeName() { return CCharString("CKickableDef"); }
     float            BaseDistanceToTravel;                               // +0x28
@@ -33,6 +41,22 @@ public:
     // 0x004D33C2: ?GetSizeofClass@CKickableDef@@UAEKXZ (FableWin.pdb)
 public:
     virtual unsigned long GetSizeofClass();
+#endif
+#ifdef FABLE_RETAIL_CKICKABLEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D7C2D CKickableDef::Alloc): the static allocator ?Alloc@CKickableDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CKICKABLEDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D7C2D CKickableDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CKickableDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CKickableDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CKickableDef@@UAEXAAVCPersistContext@@@Z 0x004DDC74 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CKickableDef@@UAEXPBVCDefClassBase@@@Z 0x004E021D (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
 #endif
 };
 FABLE_STATIC_ASSERT_AT(30, sizeof(CKickableDef) == 0x54);

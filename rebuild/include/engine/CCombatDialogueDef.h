@@ -29,10 +29,17 @@ public:
  long Scared;
  long Flee;
  virtual void Transfer(CPersistContext & p0);
+#ifdef FABLE_RETAIL_CCOMBATDIALOGUEDEF_IMPLICIT_MEMBERS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x0045E5F9 CCombatDialogueDef::Alloc): R1 (owner 2026-12-06), retail's special members. Ego_r.pdb and FableWin.pdb
+    // type records mark all of CCombatDialogueDef's special members compiler-generated (default ctor, copy ctor, virtual dtor, operator=), so retail's
+    // class declares none: the implicit default ctor is what retail's Alloc inlines (base ctor call + vftable store) and what VC7.1 emits as
+    // ??0CCombatDialogueDef@@QAE@XZ (the retail out-of-line copy 0x00456DE3, a landed row). The #else lines are the header's earlier declarations.
+#else
  CCombatDialogueDef(const CCombatDialogueDef & p0);
  CCombatDialogueDef();
  virtual ~CCombatDialogueDef();
  CCombatDialogueDef & operator=(const CCombatDialogueDef & p0);
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CCombatDialogueDef)==140);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CCombatDialogueDef)==140);
 #endif

@@ -31,17 +31,22 @@ public:
     bool          IsAbleToBeLifted;                          // +0x2a
     bool          IsEpicPowerExplodable;                     // +0x2b
     bool          IsEpicSpellable;                           // +0x2c
+#ifdef FABLE_RETAIL_CWILLRESPONSEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D9629 CWillResponseDef::Alloc): the static allocator ?Alloc@CWillResponseDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CWillResponseDef) == 0x2d);
-FABLE_STATIC_ASSERT(offsetof(CWillResponseDef, IsForcePushable) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CWillResponseDef, IsLifeDrainable) == 0x26);
-FABLE_STATIC_ASSERT(offsetof(CWillResponseDef, IsLightningable) == 0x27);
-FABLE_STATIC_ASSERT(offsetof(CWillResponseDef, IsNotBloodyWillable) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CWillResponseDef, IsAffectedBySlowTime) == 0x29);
-FABLE_STATIC_ASSERT(offsetof(CWillResponseDef, IsAbleToBeLifted) == 0x2a);
-FABLE_STATIC_ASSERT(offsetof(CWillResponseDef, IsEpicPowerExplodable) == 0x2b);
-FABLE_STATIC_ASSERT(offsetof(CWillResponseDef, IsEpicSpellable) == 0x2c);
+FABLE_STATIC_ASSERT_AT(36, sizeof(CWillResponseDef) == 0x2d);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CWillResponseDef, IsForcePushable) == 0x25);
+FABLE_STATIC_ASSERT_AT(38, offsetof(CWillResponseDef, IsLifeDrainable) == 0x26);
+FABLE_STATIC_ASSERT_AT(39, offsetof(CWillResponseDef, IsLightningable) == 0x27);
+FABLE_STATIC_ASSERT_AT(40, offsetof(CWillResponseDef, IsNotBloodyWillable) == 0x28);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CWillResponseDef, IsAffectedBySlowTime) == 0x29);
+FABLE_STATIC_ASSERT_AT(42, offsetof(CWillResponseDef, IsAbleToBeLifted) == 0x2a);
+FABLE_STATIC_ASSERT_AT(43, offsetof(CWillResponseDef, IsEpicPowerExplodable) == 0x2b);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CWillResponseDef, IsEpicSpellable) == 0x2c);
 #else
 #pragma pack(push, 1)
 class CWillResponseDef {

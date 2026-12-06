@@ -1,0 +1,2 @@
+address	class	verdict	reason_or_gates	headers_touched
+0045c5c1	CThingNoiseDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 0045C5DA NEQ=0 G_SAME G_landed=1; ctor decl 0	

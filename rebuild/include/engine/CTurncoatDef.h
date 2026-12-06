@@ -38,6 +38,11 @@ public:
     virtual void Transfer(CPersistContext&);
     virtual void Copy(const CDefClassBase*);
 #endif
+#ifdef FABLE_RETAIL_CTURNCOATDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004E0F9C CTurncoatDef::Alloc): the static allocator ?Alloc@CTurncoatDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(24, offsetof(CTurncoatDef, TurncoatDeactivateEffect) == 0x30);
 FABLE_STATIC_ASSERT_AT(25, offsetof(CTurncoatDef, TurncoatStageEffects) == 0x40);

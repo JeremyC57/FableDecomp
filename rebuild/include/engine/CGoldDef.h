@@ -34,6 +34,20 @@ public:
 public:
     virtual void Copy(const CDefClassBase*);
 #endif
+#ifdef FABLE_RETAIL_CGOLDDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D8EC5 CGoldDef::Alloc): the static allocator ?Alloc@CGoldDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CGOLDDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D8EC5 CGoldDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CGoldDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CGoldDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?GetSizeofClass@CGoldDef@@UAEKXZ 0x004D584F (FableWin.pdb name set only: one PDB)
+public:
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(24, sizeof(CGoldDef) == 0x2c);
 #else

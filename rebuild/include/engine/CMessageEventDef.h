@@ -30,5 +30,16 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CMESSAGEEVENTDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x0045BDE9 CMessageEventDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CMessageEventDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CMessageEventDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CMessageEventDef@@UAEXAAVCPersistContext@@@Z 0x004556CE (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CMessageEventDef@@UAEXPBVCDefClassBase@@@Z 0x0045BDB1 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 #endif

@@ -1,0 +1,4 @@
+address	unit	kind	note
+0045c5f6	0045c5f6	unit	the unit text: + FABLE_RETAIL_CTHINGNOISEDEF_IMPLICIT_CTOR (R1); object byte-identical
+00455ef0	0045c5f6	thin	unchanged text (#include of the unit)
+0045c5da	0045c5f6	thin	unchanged text (#include of the unit)

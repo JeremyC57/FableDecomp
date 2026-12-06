@@ -23,8 +23,13 @@ public:
     virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CTavernTableDef@@UAEKXZ
     bool AddTankards;                                             // +0x25
     bool HighQualityTankards;                                     // +0x26
+#ifdef FABLE_RETAIL_CTAVERNTABLEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D8AF6 CTavernTableDef::Alloc): the static allocator ?Alloc@CTavernTableDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(offsetof(CTavernTableDef, AddTankards) == 0x25);
+FABLE_STATIC_ASSERT_AT(27, offsetof(CTavernTableDef, AddTankards) == 0x25);
 #else
 
 #pragma pack(push, 1)
@@ -37,10 +42,10 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CTavernTableDef) == 0x27);
-FABLE_STATIC_ASSERT(offsetof(CTavernTableDef, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CTavernTableDef, AddTankards) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CTavernTableDef, HighQualityTankards) == 0x26);
+FABLE_STATIC_ASSERT_AT(40, sizeof(CTavernTableDef) == 0x27);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CTavernTableDef, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(42, offsetof(CTavernTableDef, AddTankards) == 0x25);
+FABLE_STATIC_ASSERT_AT(43, offsetof(CTavernTableDef, HighQualityTankards) == 0x26);
 
 #endif // FABLE_RETAIL_CTAVERNTABLEDEF
 #endif // FABLE_ENGINE_CTAVERNTABLEDEF_H

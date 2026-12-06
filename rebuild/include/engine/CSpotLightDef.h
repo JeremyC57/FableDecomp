@@ -8,8 +8,26 @@ class CSpotLightDef:public CSubDefClassBase {
 public:
  CRGBColour Colour;                                          // +0x28
  float InnerRadius,OuterRadius,Width,Flicker,FlickerSpeed,Angle; // +0x2c..+0x40
+#ifdef FABLE_RETAIL_CSPOTLIGHTDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D7CB9 CSpotLightDef::Alloc): the static allocator ?Alloc@CSpotLightDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CSPOTLIGHTDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D7CB9 CSpotLightDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CSpotLightDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CSpotLightDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CSpotLightDef@@UAEXAAVCPersistContext@@@Z 0x004DDE50 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CSpotLightDef@@UAEXPBVCDefClassBase@@@Z 0x004E02ED (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CSpotLightDef@@UAEKXZ 0x004D341E (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CSpotLightDef)==0x44);
+FABLE_STATIC_ASSERT_AT(12, sizeof(CSpotLightDef)==0x44);
 #endif
 #else
 #ifndef FABLE_ENGINE_CSPOTLIGHTDEF_H
@@ -45,15 +63,15 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CSpotLightDef) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CSpotLightDef, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CSpotLightDef, Colour) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CSpotLightDef, InnerRadius) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CSpotLightDef, OuterRadius) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CSpotLightDef, Width) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CSpotLightDef, Flicker) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CSpotLightDef, FlickerSpeed) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CSpotLightDef, Angle) == 0x40);
+FABLE_STATIC_ASSERT_AT(48, sizeof(CSpotLightDef) == 0x44);
+FABLE_STATIC_ASSERT_AT(49, offsetof(CSpotLightDef, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CSpotLightDef, Colour) == 0x28);
+FABLE_STATIC_ASSERT_AT(51, offsetof(CSpotLightDef, InnerRadius) == 0x2c);
+FABLE_STATIC_ASSERT_AT(52, offsetof(CSpotLightDef, OuterRadius) == 0x30);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CSpotLightDef, Width) == 0x34);
+FABLE_STATIC_ASSERT_AT(54, offsetof(CSpotLightDef, Flicker) == 0x38);
+FABLE_STATIC_ASSERT_AT(55, offsetof(CSpotLightDef, FlickerSpeed) == 0x3c);
+FABLE_STATIC_ASSERT_AT(56, offsetof(CSpotLightDef, Angle) == 0x40);
 
 #endif // FABLE_ENGINE_CSPOTLIGHTDEF_H
 #endif // !FABLE_RETAIL_CSPOTLIGHTDEF

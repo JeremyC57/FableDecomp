@@ -28,6 +28,24 @@ public:
     float         TentacleExplosionRadius;                   // +0x54
     float         TentacleObstructionRadiusMin;              // +0x58
     float         TentacleObstructionRadiusMax;              // +0x5c
+#ifdef FABLE_RETAIL_CKRAKENTENTACLEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D9224 CKrakenTentacleDef::Alloc): the static allocator ?Alloc@CKrakenTentacleDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CKRAKENTENTACLEDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D9224 CKrakenTentacleDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CKrakenTentacleDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CKrakenTentacleDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CKrakenTentacleDef@@UAEXAAVCPersistContext@@@Z 0x004DF050 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CKrakenTentacleDef@@UAEXPBVCDefClassBase@@@Z 0x004E148F (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CKrakenTentacleDef@@UAEKXZ 0x004D5DE7 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #else
 #pragma pack(push, 1)

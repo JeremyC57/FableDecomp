@@ -410277,6 +410277,734 @@ $catalog = @(
         TestSource = '00/8f/CAIStateGroupMinionReactToAlert_Alloc_008ff178_test.cpp'
         PassPattern = '008ff178_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0044f9af'
+        Module = 'CBonusItemDef'
+        Source = '00/44/CBonusItemDef_Alloc_0044f9af.cpp'
+        TestSource = '00/44/CBonusItemDef_Alloc_0044f9af_test.cpp'
+        PassPattern = '0044f9af_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0044f67c'
+        Module = 'CPhysicsDef'
+        Source = '00/44/CPhysicsDef_Alloc_0044f67c.cpp'
+        TestSource = '00/44/CPhysicsDef_Alloc_0044f67c_test.cpp'
+        PassPattern = '0044f67c_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0045bde9'
+        Module = 'CMessageEventDef'
+        Source = '00/45/CMessageEventDef_Alloc_0045bde9.cpp'
+        TestSource = '00/45/CMessageEventDef_Alloc_0045bde9_test.cpp'
+        PassPattern = '0045bde9_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0044fa96'
+        Module = 'CHairCardDef'
+        Source = '00/44/CHairCardDef_Alloc_0044fa96.cpp'
+        TestSource = '00/44/CHairCardDef_Alloc_0044fa96_test.cpp'
+        PassPattern = '0044fa96_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00450025'
+        Module = 'CSnowTrollDef'
+        Source = '00/45/CSnowTrollDef_Alloc_00450025.cpp'
+        TestSource = '00/45/CSnowTrollDef_Alloc_00450025_test.cpp'
+        PassPattern = '00450025_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0044f85f'
+        Module = 'CSpecialAbilitiesDrainLifeDataDef'
+        Source = '00/44/CSpecialAbilitiesDrainLifeDataDef_Alloc_0044f85f.cpp'
+        TestSource = '00/44/CSpecialAbilitiesDrainLifeDataDef_Alloc_0044f85f_test.cpp'
+        PassPattern = '0044f85f_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0044f8eb'
+        Module = 'CCreatureStatsDef'
+        Source = '00/44/CCreatureStatsDef_Alloc_0044f8eb.cpp'
+        TestSource = '00/44/CCreatureStatsDef_Alloc_0044f8eb_test.cpp'
+        PassPattern = '0044f8eb_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0044f9f5'
+        Module = 'CHeroTitleDef'
+        Source = '00/44/CHeroTitleDef_Alloc_0044f9f5.cpp'
+        TestSource = '00/44/CHeroTitleDef_Alloc_0044f9f5_test.cpp'
+        PassPattern = '0044f9f5_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0044fe3b'
+        Module = 'CDragonActionSwoopDef'
+        Source = '00/44/CDragonActionSwoopDef_Alloc_0044fe3b.cpp'
+        TestSource = '00/44/CDragonActionSwoopDef_Alloc_0044fe3b_test.cpp'
+        PassPattern = '0044fe3b_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0044ff99'
+        Module = 'CJackDragonDef'
+        Source = '00/44/CJackDragonDef_Alloc_0044ff99.cpp'
+        TestSource = '00/44/CJackDragonDef_Alloc_0044ff99_test.cpp'
+        PassPattern = '0044ff99_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004500b1'
+        Module = 'CSummonerDef'
+        Source = '00/45/CSummonerDef_Alloc_004500b1.cpp'
+        TestSource = '00/45/CSummonerDef_Alloc_004500b1_test.cpp'
+        PassPattern = '004500b1_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004500f7'
+        Module = 'CExplosiveTrailDef'
+        Source = '00/45/CExplosiveTrailDef_Alloc_004500f7.cpp'
+        TestSource = '00/45/CExplosiveTrailDef_Alloc_004500f7_test.cpp'
+        PassPattern = '004500f7_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00450b55'
+        Module = 'CThingMultiArrowShotDef'
+        Source = '00/45/CThingMultiArrowShotDef_Alloc_00450b55.cpp'
+        TestSource = '00/45/CThingMultiArrowShotDef_Alloc_00450b55_test.cpp'
+        PassPattern = '00450b55_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0045d4d9'
+        Module = 'CCameraModeDef'
+        Source = '00/45/CCameraModeDef_Alloc_0045d4d9.cpp'
+        TestSource = '00/45/CCameraModeDef_Alloc_0045d4d9_test.cpp'
+        PassPattern = '0045d4d9_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0045d5aa'
+        Module = 'CCameraManagerSetDef'
+        Source = '00/45/CCameraManagerSetDef_Alloc_0045d5aa.cpp'
+        TestSource = '00/45/CCameraManagerSetDef_Alloc_0045d5aa_test.cpp'
+        PassPattern = '0045d5aa_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00461f17'
+        Module = 'CLightningDef'
+        Source = '00/46/CLightningDef_Alloc_00461f17.cpp'
+        TestSource = '00/46/CLightningDef_Alloc_00461f17_test.cpp'
+        PassPattern = '00461f17_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00462945'
+        Module = 'CPlayerMovementDef'
+        Source = '00/46/CPlayerMovementDef_Alloc_00462945.cpp'
+        TestSource = '00/46/CPlayerMovementDef_Alloc_00462945_test.cpp'
+        PassPattern = '00462945_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d7ba1'
+        Module = 'CWifeDef'
+        Source = '00/4d/CWifeDef_Alloc_004d7ba1.cpp'
+        TestSource = '00/4d/CWifeDef_Alloc_004d7ba1_test.cpp'
+        PassPattern = '004d7ba1_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d7be7'
+        Module = 'CDoorDef'
+        Source = '00/4d/CDoorDef_Alloc_004d7be7.cpp'
+        TestSource = '00/4d/CDoorDef_Alloc_004d7be7_test.cpp'
+        PassPattern = '004d7be7_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d7c2d'
+        Module = 'CKickableDef'
+        Source = '00/4d/CKickableDef_Alloc_004d7c2d.cpp'
+        TestSource = '00/4d/CKickableDef_Alloc_004d7c2d_test.cpp'
+        PassPattern = '004d7c2d_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d7c73'
+        Module = 'CLightDef'
+        Source = '00/4d/CLightDef_Alloc_004d7c73.cpp'
+        TestSource = '00/4d/CLightDef_Alloc_004d7c73_test.cpp'
+        PassPattern = '004d7c73_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d7cb9'
+        Module = 'CSpotLightDef'
+        Source = '00/4d/CSpotLightDef_Alloc_004d7cb9.cpp'
+        TestSource = '00/4d/CSpotLightDef_Alloc_004d7cb9_test.cpp'
+        PassPattern = '004d7cb9_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d7cff'
+        Module = 'CHeroDef'
+        Source = '00/4d/CHeroDef_Alloc_004d7cff.cpp'
+        TestSource = '00/4d/CHeroDef_Alloc_004d7cff_test.cpp'
+        PassPattern = '004d7cff_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d7efc'
+        Module = 'CStealthDef'
+        Source = '00/4d/CStealthDef_Alloc_004d7efc.cpp'
+        TestSource = '00/4d/CStealthDef_Alloc_004d7efc_test.cpp'
+        PassPattern = '004d7efc_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d809e'
+        Module = 'CExplodingObjectDef'
+        Source = '00/4d/CExplodingObjectDef_Alloc_004d809e.cpp'
+        TestSource = '00/4d/CExplodingObjectDef_Alloc_004d809e_test.cpp'
+        PassPattern = '004d809e_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d835a'
+        Module = 'CEnemyDef'
+        Source = '00/4d/CEnemyDef_Alloc_004d835a.cpp'
+        TestSource = '00/4d/CEnemyDef_Alloc_004d835a_test.cpp'
+        PassPattern = '004d835a_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d84c8'
+        Module = 'CTimeAppearanceFadeDef'
+        Source = '00/4d/CTimeAppearanceFadeDef_Alloc_004d84c8.cpp'
+        TestSource = '00/4d/CTimeAppearanceFadeDef_Alloc_004d84c8_test.cpp'
+        PassPattern = '004d84c8_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8547'
+        Module = 'CGiftDef'
+        Source = '00/4d/CGiftDef_Alloc_004d8547.cpp'
+        TestSource = '00/4d/CGiftDef_Alloc_004d8547_test.cpp'
+        PassPattern = '004d8547_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8671'
+        Module = 'CHighlightItemDef'
+        Source = '00/4d/CHighlightItemDef_Alloc_004d8671.cpp'
+        TestSource = '00/4d/CHighlightItemDef_Alloc_004d8671_test.cpp'
+        PassPattern = '004d8671_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d86f0'
+        Module = 'CHeroCentreDef'
+        Source = '00/4d/CHeroCentreDef_Alloc_004d86f0.cpp'
+        TestSource = '00/4d/CHeroCentreDef_Alloc_004d86f0_test.cpp'
+        PassPattern = '004d86f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8799'
+        Module = 'CShipDef'
+        Source = '00/4d/CShipDef_Alloc_004d8799.cpp'
+        TestSource = '00/4d/CShipDef_Alloc_004d8799_test.cpp'
+        PassPattern = '004d8799_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8818'
+        Module = 'CExpressionSubDef'
+        Source = '00/4d/CExpressionSubDef_Alloc_004d8818.cpp'
+        TestSource = '00/4d/CExpressionSubDef_Alloc_004d8818_test.cpp'
+        PassPattern = '004d8818_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d89ec'
+        Module = 'CGuardDef'
+        Source = '00/4d/CGuardDef_Alloc_004d89ec.cpp'
+        TestSource = '00/4d/CGuardDef_Alloc_004d89ec_test.cpp'
+        PassPattern = '004d89ec_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8a6a'
+        Module = 'CCrateStackDef'
+        Source = '00/4d/CCrateStackDef_Alloc_004d8a6a.cpp'
+        TestSource = '00/4d/CCrateStackDef_Alloc_004d8a6a_test.cpp'
+        PassPattern = '004d8a6a_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8ab0'
+        Module = 'COverheadDisplayDef'
+        Source = '00/4d/COverheadDisplayDef_Alloc_004d8ab0.cpp'
+        TestSource = '00/4d/COverheadDisplayDef_Alloc_004d8ab0_test.cpp'
+        PassPattern = '004d8ab0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8af6'
+        Module = 'CTavernTableDef'
+        Source = '00/4d/CTavernTableDef_Alloc_004d8af6.cpp'
+        TestSource = '00/4d/CTavernTableDef_Alloc_004d8af6_test.cpp'
+        PassPattern = '004d8af6_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8be1'
+        Module = 'CTavernDef'
+        Source = '00/4d/CTavernDef_Alloc_004d8be1.cpp'
+        TestSource = '00/4d/CTavernDef_Alloc_004d8be1_test.cpp'
+        PassPattern = '004d8be1_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8d10'
+        Module = 'CFireballSpellLevelDef'
+        Source = '00/4d/CFireballSpellLevelDef_Alloc_004d8d10.cpp'
+        TestSource = '00/4d/CFireballSpellLevelDef_Alloc_004d8d10_test.cpp'
+        PassPattern = '004d8d10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8d56'
+        Module = 'CThingDrainLifeShotDef'
+        Source = '00/4d/CThingDrainLifeShotDef_Alloc_004d8d56.cpp'
+        TestSource = '00/4d/CThingDrainLifeShotDef_Alloc_004d8d56_test.cpp'
+        PassPattern = '004d8d56_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8ec5'
+        Module = 'CGoldDef'
+        Source = '00/4d/CGoldDef_Alloc_004d8ec5.cpp'
+        TestSource = '00/4d/CGoldDef_Alloc_004d8ec5_test.cpp'
+        PassPattern = '004d8ec5_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8f51'
+        Module = 'CTavernGameCoinBaseDef'
+        Source = '00/4d/CTavernGameCoinBaseDef_Alloc_004d8f51.cpp'
+        TestSource = '00/4d/CTavernGameCoinBaseDef_Alloc_004d8f51_test.cpp'
+        PassPattern = '004d8f51_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8f97'
+        Module = 'CTavernGameCoinGolfDef'
+        Source = '00/4d/CTavernGameCoinGolfDef_Alloc_004d8f97.cpp'
+        TestSource = '00/4d/CTavernGameCoinGolfDef_Alloc_004d8f97_test.cpp'
+        PassPattern = '004d8f97_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d9047'
+        Module = 'CDecapitationDef'
+        Source = '00/4d/CDecapitationDef_Alloc_004d9047.cpp'
+        TestSource = '00/4d/CDecapitationDef_Alloc_004d9047_test.cpp'
+        PassPattern = '004d9047_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d910c'
+        Module = 'CFishDef'
+        Source = '00/4d/CFishDef_Alloc_004d910c.cpp'
+        TestSource = '00/4d/CFishDef_Alloc_004d910c_test.cpp'
+        PassPattern = '004d910c_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d9198'
+        Module = 'CHeroSpecialMovementDef'
+        Source = '00/4d/CHeroSpecialMovementDef_Alloc_004d9198.cpp'
+        TestSource = '00/4d/CHeroSpecialMovementDef_Alloc_004d9198_test.cpp'
+        PassPattern = '004d9198_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d91de'
+        Module = 'CResurrectionItemDef'
+        Source = '00/4d/CResurrectionItemDef_Alloc_004d91de.cpp'
+        TestSource = '00/4d/CResurrectionItemDef_Alloc_004d91de_test.cpp'
+        PassPattern = '004d91de_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d9224'
+        Module = 'CKrakenTentacleDef'
+        Source = '00/4d/CKrakenTentacleDef_Alloc_004d9224.cpp'
+        TestSource = '00/4d/CKrakenTentacleDef_Alloc_004d9224_test.cpp'
+        PassPattern = '004d9224_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d926a'
+        Module = 'CAICreatureWillPowerIndicatorDef'
+        Source = '00/4d/CAICreatureWillPowerIndicatorDef_Alloc_004d926a.cpp'
+        TestSource = '00/4d/CAICreatureWillPowerIndicatorDef_Alloc_004d926a_test.cpp'
+        PassPattern = '004d926a_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d93a0'
+        Module = 'CNymphDef'
+        Source = '00/4d/CNymphDef_Alloc_004d93a0.cpp'
+        TestSource = '00/4d/CNymphDef_Alloc_004d93a0_test.cpp'
+        PassPattern = '004d93a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d93e6'
+        Module = 'CSummonDef'
+        Source = '00/4d/CSummonDef_Alloc_004d93e6.cpp'
+        TestSource = '00/4d/CSummonDef_Alloc_004d93e6_test.cpp'
+        PassPattern = '004d93e6_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d94c8'
+        Module = 'CTCVolumeContainmentTrackerDef'
+        Source = '00/4d/CTCVolumeContainmentTrackerDef_Alloc_004d94c8.cpp'
+        TestSource = '00/4d/CTCVolumeContainmentTrackerDef_Alloc_004d94c8_test.cpp'
+        PassPattern = '004d94c8_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d9629'
+        Module = 'CWillResponseDef'
+        Source = '00/4d/CWillResponseDef_Alloc_004d9629.cpp'
+        TestSource = '00/4d/CWillResponseDef_Alloc_004d9629_test.cpp'
+        PassPattern = '004d9629_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d96dd'
+        Module = 'CBettingDef'
+        Source = '00/4d/CBettingDef_Alloc_004d96dd.cpp'
+        TestSource = '00/4d/CBettingDef_Alloc_004d96dd_test.cpp'
+        PassPattern = '004d96dd_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d97e9'
+        Module = 'COracleMinigameDef'
+        Source = '00/4d/COracleMinigameDef_Alloc_004d97e9.cpp'
+        TestSource = '00/4d/COracleMinigameDef_Alloc_004d97e9_test.cpp'
+        PassPattern = '004d97e9_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d9882'
+        Module = 'CLightningOrbDef'
+        Source = '00/4d/CLightningOrbDef_Alloc_004d9882.cpp'
+        TestSource = '00/4d/CLightningOrbDef_Alloc_004d9882_test.cpp'
+        PassPattern = '004d9882_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d98c8'
+        Module = 'CHasNameDef'
+        Source = '00/4d/CHasNameDef_Alloc_004d98c8.cpp'
+        TestSource = '00/4d/CHasNameDef_Alloc_004d98c8_test.cpp'
+        PassPattern = '004d98c8_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004da767'
+        Module = 'CCarryableDef'
+        Source = '00/4d/CCarryableDef_Alloc_004da767.cpp'
+        TestSource = '00/4d/CCarryableDef_Alloc_004da767_test.cpp'
+        PassPattern = '004da767_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004da871'
+        Module = 'CCreatureNavigationDef'
+        Source = '00/4d/CCreatureNavigationDef_Alloc_004da871.cpp'
+        TestSource = '00/4d/CCreatureNavigationDef_Alloc_004da871_test.cpp'
+        PassPattern = '004da871_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004daa0e'
+        Module = 'CReadableDef'
+        Source = '00/4d/CReadableDef_Alloc_004daa0e.cpp'
+        TestSource = '00/4d/CReadableDef_Alloc_004daa0e_test.cpp'
+        PassPattern = '004daa0e_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e4667'
+        Module = 'CWhisperBattleDef'
+        Source = '00/4e/CWhisperBattleDef_Alloc_004e4667.cpp'
+        TestSource = '00/4e/CWhisperBattleDef_Alloc_004e4667_test.cpp'
+        PassPattern = '004e4667_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e4748'
+        Module = 'CJackOfBladesBattleDef'
+        Source = '00/4e/CJackOfBladesBattleDef_Alloc_004e4748.cpp'
+        TestSource = '00/4e/CJackOfBladesBattleDef_Alloc_004e4748_test.cpp'
+        PassPattern = '004e4748_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e47bf'
+        Module = 'CScorpionKingBattleDef'
+        Source = '00/4e/CScorpionKingBattleDef_Alloc_004e47bf.cpp'
+        TestSource = '00/4e/CScorpionKingBattleDef_Alloc_004e47bf_test.cpp'
+        PassPattern = '004e47bf_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0044ff0d'
+        Module = 'CAugmentationDef'
+        Source = '00/44/CAugmentationDef_Alloc_0044ff0d.cpp'
+        TestSource = '00/44/CAugmentationDef_Alloc_0044ff0d_test.cpp'
+        PassPattern = '0044ff0d_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0044ffdf'
+        Module = 'CBriarRoseDef'
+        Source = '00/44/CBriarRoseDef_Alloc_0044ffdf.cpp'
+        TestSource = '00/44/CBriarRoseDef_Alloc_0044ffdf_test.cpp'
+        PassPattern = '0044ffdf_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0045e5f9'
+        Module = 'CCombatDialogueDef'
+        Source = '00/45/CCombatDialogueDef_Alloc_0045e5f9.cpp'
+        TestSource = '00/45/CCombatDialogueDef_Alloc_0045e5f9_test.cpp'
+        PassPattern = '0045e5f9_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00462995'
+        Module = 'CSimBuildingDef'
+        Source = '00/46/CSimBuildingDef_Alloc_00462995.cpp'
+        TestSource = '00/46/CSimBuildingDef_Alloc_00462995_test.cpp'
+        PassPattern = '00462995_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d7eb6'
+        Module = 'CPerceivedThingDef'
+        Source = '00/4d/CPerceivedThingDef_Alloc_004d7eb6.cpp'
+        TestSource = '00/4d/CPerceivedThingDef_Alloc_004d7eb6_test.cpp'
+        PassPattern = '004d7eb6_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d80e4'
+        Module = 'CLookDef'
+        Source = '00/4d/CLookDef_Alloc_004d80e4.cpp'
+        TestSource = '00/4d/CLookDef_Alloc_004d80e4_test.cpp'
+        PassPattern = '004d80e4_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8f0b'
+        Module = 'CCoinGameObstacleDef'
+        Source = '00/4d/CCoinGameObstacleDef_Alloc_004d8f0b.cpp'
+        TestSource = '00/4d/CCoinGameObstacleDef_Alloc_004d8f0b_test.cpp'
+        PassPattern = '004d8f0b_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00462ae9'
+        Module = 'CEngineThemeDef'
+        Source = '00/46/CEngineThemeDef_Alloc_00462ae9.cpp'
+        TestSource = '00/46/CEngineThemeDef_Alloc_00462ae9_test.cpp'
+        PassPattern = '00462ae9_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0044f8a5'
+        Module = 'CSpecialAbilitiesForcePushDataDef'
+        Source = '00/44/CSpecialAbilitiesForcePushDataDef_Alloc_0044f8a5.cpp'
+        TestSource = '00/44/CSpecialAbilitiesForcePushDataDef_Alloc_0044f8a5_test.cpp'
+        PassPattern = '0044f8a5_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0044fe81'
+        Module = 'CDragonActionNapalmDef'
+        Source = '00/44/CDragonActionNapalmDef_Alloc_0044fe81.cpp'
+        TestSource = '00/44/CDragonActionNapalmDef_Alloc_0044fe81_test.cpp'
+        PassPattern = '0044fe81_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0044ff53'
+        Module = 'CAbilityDef'
+        Source = '00/44/CAbilityDef_Alloc_0044ff53.cpp'
+        TestSource = '00/44/CAbilityDef_Alloc_0044ff53_test.cpp'
+        PassPattern = '0044ff53_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0045006b'
+        Module = 'CGuildMasterDef'
+        Source = '00/45/CGuildMasterDef_Alloc_0045006b.cpp'
+        TestSource = '00/45/CGuildMasterDef_Alloc_0045006b_test.cpp'
+        PassPattern = '0045006b_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004601c1'
+        Module = 'CSpecialAbilitiesGhostSwordDef'
+        Source = '00/46/CSpecialAbilitiesGhostSwordDef_Alloc_004601c1.cpp'
+        TestSource = '00/46/CSpecialAbilitiesGhostSwordDef_Alloc_004601c1_test.cpp'
+        PassPattern = '004601c1_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004605bc'
+        Module = 'CSpecialAbilitiesDrunkennessDef'
+        Source = '00/46/CSpecialAbilitiesDrunkennessDef_Alloc_004605bc.cpp'
+        TestSource = '00/46/CSpecialAbilitiesDrunkennessDef_Alloc_004605bc_test.cpp'
+        PassPattern = '004605bc_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00462654'
+        Module = 'CMeleeCombatKnockdownEffects'
+        Source = '00/46/CMeleeCombatKnockdownEffects_Alloc_00462654.cpp'
+        TestSource = '00/46/CMeleeCombatKnockdownEffects_Alloc_00462654_test.cpp'
+        PassPattern = '00462654_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00462827'
+        Module = 'CCreatureAbilityDef'
+        Source = '00/46/CCreatureAbilityDef_Alloc_00462827.cpp'
+        TestSource = '00/46/CCreatureAbilityDef_Alloc_00462827_test.cpp'
+        PassPattern = '00462827_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00462864'
+        Module = 'CThingGroupDef'
+        Source = '00/46/CThingGroupDef_Alloc_00462864.cpp'
+        TestSource = '00/46/CThingGroupDef_Alloc_00462864_test.cpp'
+        PassPattern = '00462864_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8736'
+        Module = 'CBoastingPodiumDef'
+        Source = '00/4d/CBoastingPodiumDef_Alloc_004d8736.cpp'
+        TestSource = '00/4d/CBoastingPodiumDef_Alloc_004d8736_test.cpp'
+        PassPattern = '004d8736_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d8c91'
+        Module = 'CDrunkennessDef'
+        Source = '00/4d/CDrunkennessDef_Alloc_004d8c91.cpp'
+        TestSource = '00/4d/CDrunkennessDef_Alloc_004d8c91_test.cpp'
+        PassPattern = '004d8c91_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d90c6'
+        Module = 'CWallMountEffectsDef'
+        Source = '00/4d/CWallMountEffectsDef_Alloc_004d90c6.cpp'
+        TestSource = '00/4d/CWallMountEffectsDef_Alloc_004d90c6_test.cpp'
+        PassPattern = '004d90c6_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d9152'
+        Module = 'CTeleporterDef'
+        Source = '00/4d/CTeleporterDef_Alloc_004d9152.cpp'
+        TestSource = '00/4d/CTeleporterDef_Alloc_004d9152_test.cpp'
+        PassPattern = '004d9152_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004d9321'
+        Module = 'CFishingRodDef'
+        Source = '00/4d/CFishingRodDef_Alloc_004d9321.cpp'
+        TestSource = '00/4d/CFishingRodDef_Alloc_004d9321_test.cpp'
+        PassPattern = '004d9321_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004da82b'
+        Module = 'CSmokeGeneratorDef'
+        Source = '00/4d/CSmokeGeneratorDef_Alloc_004da82b.cpp'
+        TestSource = '00/4d/CSmokeGeneratorDef_Alloc_004da82b_test.cpp'
+        PassPattern = '004da82b_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e45ce'
+        Module = 'CMazeBattleDef'
+        Source = '00/4e/CMazeBattleDef_Alloc_004e45ce.cpp'
+        TestSource = '00/4e/CMazeBattleDef_Alloc_004e45ce_test.cpp'
+        PassPattern = '004e45ce_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e46a4'
+        Module = 'CWaspQueenBattleDef'
+        Source = '00/4e/CWaspQueenBattleDef_Alloc_004e46a4.cpp'
+        TestSource = '00/4e/CWaspQueenBattleDef_Alloc_004e46a4_test.cpp'
+        PassPattern = '004e46a4_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e4883'
+        Module = 'CBalverineBattleDef'
+        Source = '00/4e/CBalverineBattleDef_Alloc_004e4883.cpp'
+        TestSource = '00/4e/CBalverineBattleDef_Alloc_004e4883_test.cpp'
+        PassPattern = '004e4883_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e6cf3'
+        Module = 'CAreaOfEffectAttackDef'
+        Source = '00/4e/CAreaOfEffectAttackDef_Alloc_004e6cf3.cpp'
+        TestSource = '00/4e/CAreaOfEffectAttackDef_Alloc_004e6cf3_test.cpp'
+        PassPattern = '004e6cf3_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0045bd8d'
+        Module = 'CInventoryCategoryDef'
+        Source = '00/45/CInventoryCategoryDef_Alloc_0045bd8d.cpp'
+        TestSource = '00/45/CInventoryCategoryDef_Alloc_0045bd8d_test.cpp'
+        PassPattern = '0045bd8d_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004628a7'
+        Module = 'CPlayerDef'
+        Source = '00/46/CPlayerDef_Alloc_004628a7.cpp'
+        TestSource = '00/46/CPlayerDef_Alloc_004628a7_test.cpp'
+        PassPattern = '004628a7_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0045948d'
+        Module = 'CThingSwitchDef'
+        Source = '00/45/CThingSwitchDef_Alloc_0045948d.cpp'
+        TestSource = '00/45/CThingSwitchDef_Alloc_0045948d_test.cpp'
+        PassPattern = '0045948d_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00453b92'
+        Module = 'CHitLocationsDef'
+        Source = '00/45/CHitLocationsDef_Alloc_00453b92.cpp'
+        TestSource = '00/45/CHitLocationsDef_Alloc_00453b92_test.cpp'
+        PassPattern = '00453b92_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00456397'
+        Module = 'CTextureReplacementDef'
+        Source = '00/45/CTextureReplacementDef_Alloc_00456397.cpp'
+        TestSource = '00/45/CTextureReplacementDef_Alloc_00456397_test.cpp'
+        PassPattern = '00456397_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004dfe62'
+        Module = 'CCarryingDef'
+        Source = '00/4d/CCarryingDef_Alloc_004dfe62.cpp'
+        TestSource = '00/4d/CCarryingDef_Alloc_004dfe62_test.cpp'
+        PassPattern = '004dfe62_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e0513'
+        Module = 'CCreatureGeneratorDef'
+        Source = '00/4e/CCreatureGeneratorDef_Alloc_004e0513.cpp'
+        TestSource = '00/4e/CCreatureGeneratorDef_Alloc_004e0513_test.cpp'
+        PassPattern = '004e0513_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e0b4b'
+        Module = 'CCreatureModeDef'
+        Source = '00/4e/CCreatureModeDef_Alloc_004e0b4b.cpp'
+        TestSource = '00/4e/CCreatureModeDef_Alloc_004e0b4b_test.cpp'
+        PassPattern = '004e0b4b_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e0db9'
+        Module = 'CFishingDef'
+        Source = '00/4e/CFishingDef_Alloc_004e0db9.cpp'
+        TestSource = '00/4e/CFishingDef_Alloc_004e0db9_test.cpp'
+        PassPattern = '004e0db9_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e0f9c'
+        Module = 'CTurncoatDef'
+        Source = '00/4e/CTurncoatDef_Alloc_004e0f9c.cpp'
+        TestSource = '00/4e/CTurncoatDef_Alloc_004e0f9c_test.cpp'
+        PassPattern = '004e0f9c_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e2afa'
+        Module = 'CParticleAttacherDef'
+        Source = '00/4e/CParticleAttacherDef_Alloc_004e2afa.cpp'
+        TestSource = '00/4e/CParticleAttacherDef_Alloc_004e2afa_test.cpp'
+        PassPattern = '004e2afa_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e2d70'
+        Module = 'CTavernGameShoveHaPennyDef'
+        Source = '00/4e/CTavernGameShoveHaPennyDef_Alloc_004e2d70.cpp'
+        TestSource = '00/4e/CTavernGameShoveHaPennyDef_Alloc_004e2d70_test.cpp'
+        PassPattern = '004e2d70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e3dd9'
+        Module = 'CSkeletalMorphDef'
+        Source = '00/4e/CSkeletalMorphDef_Alloc_004e3dd9.cpp'
+        TestSource = '00/4e/CSkeletalMorphDef_Alloc_004e3dd9_test.cpp'
+        PassPattern = '004e3dd9_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004e60d8'
+        Module = 'CReplaceableMeshDef'
+        Source = '00/4e/CReplaceableMeshDef_Alloc_004e60d8.cpp'
+        TestSource = '00/4e/CReplaceableMeshDef_Alloc_004e60d8_test.cpp'
+        PassPattern = '004e60d8_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0045c5c1'
+        Module = 'CThingNoiseDef'
+        Source = '00/45/CThingNoiseDef_Alloc_0045c5c1.cpp'
+        TestSource = '00/45/CThingNoiseDef_Alloc_0045c5c1_test.cpp'
+        PassPattern = '0045c5c1_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

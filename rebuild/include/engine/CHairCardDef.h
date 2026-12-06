@@ -33,6 +33,15 @@ public:
     // 0x00452B04: ?Transfer@CHairCardDef@@UAEXAAVCPersistContext@@@Z (Ego_r.pdb + FableWin.pdb)
     virtual void Transfer(class CPersistContext&);
 #endif
+#ifdef FABLE_RETAIL_CHAIRCARDDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x0044FA96 CHairCardDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CHairCardDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CHairCardDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Copy@CHairCardDef@@UAEXPBVCDefClassBase@@@Z 0x00453DC7 (FableWin.pdb name set only: one PDB)
+public:
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(22, sizeof(CHairCardDef) == 0x2c);
 FABLE_STATIC_ASSERT_AT(23, offsetof(CHairCardDef, HairObject) == 0x28);

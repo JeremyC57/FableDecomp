@@ -1,0 +1,8 @@
+address	class	verdict	reason_or_gates	headers_touched
+0044ff0d	CAugmentationDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0044FF31 NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CAugmentationDef.h
+0044ffdf	CBriarRoseDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 00450003 NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CBriarRoseDef.h
+0045e5f9	CCombatDialogueDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 00456EED NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CCombatDialogueDef.h
+00462995	CSimBuildingDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 00459732 NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CSimBuildingDef.h
+004d7eb6	CPerceivedThingDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D7EDA NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CPerceivedThingDef.h
+004d80e4	CLookDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8108 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CLookDef.h
+004d8f0b	CCoinGameObstacleDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8F2F NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CCoinGameObstacleDef.h

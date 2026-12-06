@@ -1,0 +1,16 @@
+address	class	verdict	reason_or_gates	headers_touched
+00462ae9	CEngineThemeDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 00459A53 NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CEngineThemeDef.h
+0044f8a5	CSpecialAbilitiesForcePushDataDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0044F8C9 NEQ=0 G_SAME G_landed=1; ctor decl 0	
+0044fe81	CDragonActionNapalmDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0044FEA5 NEQ=0 G_SAME G_landed=1; ctor decl 0	
+0044ff53	CAbilityDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0044FF77 NEQ=0 G_SAME G_landed=1; ctor decl 0	
+0045006b	CGuildMasterDef	RELOCATION_MATCH	LENGTH 36 (pool / manifest say 32: the null tail 0x0045008B..8E precedes ??_G 0x0045008F); R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 0045008F NEQ=0 G_SAME G_landed=1; ctor decl 0	
+004601c1	CSpecialAbilitiesGhostSwordDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 00457A67 NEQ=0 G_SAME G_landed=1; ctor decl 0	
+004605bc	CSpecialAbilitiesDrunkennessDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 00457F57 NEQ=0 G_SAME G_landed=1; ctor decl 0	
+00462654	CMeleeCombatKnockdownEffects	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 00458D23 NEQ=0 G_SAME G_landed=1; ctor decl 0	
+00462827	CCreatureAbilityDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 00459407 NEQ=0 G_SAME G_landed=1; ctor decl 0	
+00462864	CThingGroupDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 00459550 NEQ=0 G_SAME G_landed=1; ctor decl 0	
+004d8736	CBoastingPodiumDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D875A NEQ=0 G_SAME G_landed=0; ctor decl 0	
+004d8c91	CDrunkennessDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8CB5 NEQ=0 G_SAME G_landed=0; ctor decl 0	
+004d90c6	CWallMountEffectsDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D90EA NEQ=0 G_SAME G_landed=0; ctor decl 0	
+004d9152	CTeleporterDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D9176 NEQ=0 G_SAME G_landed=0; ctor decl 0	
+004d9321	CFishingRodDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D9345 NEQ=0 G_SAME G_landed=0; ctor decl 0	

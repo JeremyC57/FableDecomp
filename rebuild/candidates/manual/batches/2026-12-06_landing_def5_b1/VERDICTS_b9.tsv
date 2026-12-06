@@ -1,0 +1,12 @@
+address	class	verdict	reason_or_gates	headers_touched
+00453b92	CHitLocationsDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 00453BA8 NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CHitLocationsDef.h
+00456397	CTextureReplacementDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 004563AD NEQ=0 G_SAME G_landed=1; ctor decl 0	engine/CTextureReplacementDef.h
+004dfe62	CCarryingDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 004DFE78 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CCarryingDef.h
+004e0513	CCreatureGeneratorDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 004E0529 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CCreatureGeneratorDef.h
+004e0b4b	CCreatureModeDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 004E0B61 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CCreatureModeDef.h
+004e0db9	CFishingDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 004E0DCF NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CFishingDef.h
+004e0f9c	CTurncoatDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 004E0FB2 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CTurncoatDef.h
+004e2afa	CParticleAttacherDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 004E2B10 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CParticleAttacherDef.h
+004e2d70	CTavernGameShoveHaPennyDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 004E2D89 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CTavernGameShoveHaPennyDef.h
+004e3dd9	CSkeletalMorphDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 004E3DEF NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CSkeletalMorphDef.h
+004e60d8	CReplaceableMeshDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 0 retail_G 004E3E6D NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CReplaceableMeshDef.h

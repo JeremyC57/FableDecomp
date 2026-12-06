@@ -31,5 +31,21 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CSCORPIONKINGBATTLEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004E47BF CScorpionKingBattleDef::Alloc): the static allocator ?Alloc@CScorpionKingBattleDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CSCORPIONKINGBATTLEDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004E47BF CScorpionKingBattleDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CScorpionKingBattleDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CScorpionKingBattleDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CScorpionKingBattleDef@@UAEXAAVCPersistContext@@@Z 0x004E3AE0 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CScorpionKingBattleDef@@UAEXPBVCDefClassBase@@@Z 0x004E476F (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 #endif // FABLE_ENGINE_CSCORPIONKINGBATTLEDEF_H

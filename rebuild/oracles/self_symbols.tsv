@@ -1171,7 +1171,7 @@ address	symbol	status	leaf_given
 00455e90	?CSimVoice_scalar_deleting_destructor@@YIPAXPAVCSimVoice@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00455ec6	?CSoundThemeDef_GetSizeofClass@@YIKPBVCSoundThemeDef@@@Z	MATCH	GetSizeofClass
 00455eca	??_GCSoundThemeDef@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00455ef0	??0CThingNoiseDef@@QAE@XZ	RELOCATION_MATCH	??0CThingNoiseDef@
+00455ef0	??0CThingNoiseDef@@QAE@XZ	RELOCATION_MATCH	??0CThingNoiseDef@@QAE@XZ
 00455f14	?GetSizeofClass@CThingNoiseDef@@UAEKXZ	MATCH	?GetSizeofClass@CThingNoiseDef@@UAEKXZ
 00455f3c	??$TransferSubComponent@VCTCNoiseDef@@@CPersistContext@@QAEXPBDAAVCTCNoiseDef@@@Z	RELOCATION_MATCH	TransferSubComponent
 00455fa0	?vfunc_0@CPersistContext_TransferableSubComponent@@UAEXXZ	MATCH	vfunc_0
@@ -1390,8 +1390,6 @@ address	symbol	status	leaf_given
 0045c54e	??4CSoundThemeDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CSoundThemeDef@
 0045c5ab	?CSoundThemeDef_Alloc@@YAPAVCSoundThemeDef@@XZ	RELOCATION_MATCH	Alloc
 0045c5da	??_GCThingNoiseDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingNoiseDef@@UAEPAXI@Z
-0045c5da	??_GCThingNoiseDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingNoiseDef@@UAEPAXI@Z
-0045c5f6	?EndAttackBeam@CTCKraken@@QAEXXZ	RELOCATION_MATCH	EndAttackBeam
 0045c5f6	??1CThingNoiseDef@@UAE@XZ	RELOCATION_MATCH	??1CThingNoiseDef@@UAE@XZ
 0045c60f	?Copy@CCreatureGenerationFamilyDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CCreatureGenerationFamilyDef@@UAEXPBVCDefClassBase@@@Z
 0045c614	??4CCreatureGenerationFamilyDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CCreatureGenerationFamilyDef@@QAEAAV0@ABV0@@Z

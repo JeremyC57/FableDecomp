@@ -25,12 +25,17 @@ public:
     bool          DisplayDamage;                             // +0x25
     bool          DisplayRepair;                             // +0x26
     bool          DisplayRenown;                             // +0x27
+#ifdef FABLE_RETAIL_COVERHEADDISPLAYDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D8AB0 COverheadDisplayDef::Alloc): the static allocator ?Alloc@COverheadDisplayDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(COverheadDisplayDef) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(COverheadDisplayDef, DisplayDamage) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(COverheadDisplayDef, DisplayRepair) == 0x26);
-FABLE_STATIC_ASSERT(offsetof(COverheadDisplayDef, DisplayRenown) == 0x27);
+FABLE_STATIC_ASSERT_AT(30, sizeof(COverheadDisplayDef) == 0x28);
+FABLE_STATIC_ASSERT_AT(31, offsetof(COverheadDisplayDef, DisplayDamage) == 0x25);
+FABLE_STATIC_ASSERT_AT(32, offsetof(COverheadDisplayDef, DisplayRepair) == 0x26);
+FABLE_STATIC_ASSERT_AT(33, offsetof(COverheadDisplayDef, DisplayRenown) == 0x27);
 #else
 #pragma pack(push, 1)
 class COverheadDisplayDef {

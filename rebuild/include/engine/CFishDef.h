@@ -39,6 +39,11 @@ public:
     float         MaxRandomPullWaitSeconds;                  // +0x4c
     long          Level;                                     // +0x50
     long          InfoText;                                  // +0x54
+#ifdef FABLE_RETAIL_CFISHDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D910C CFishDef::Alloc): the static allocator ?Alloc@CFishDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(41, sizeof(CFishDef) == 0x58);

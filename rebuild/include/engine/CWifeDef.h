@@ -18,7 +18,12 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
     long Dowry;                                                          // +0x28
+#ifdef FABLE_RETAIL_CWIFEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D7BA1 CWifeDef::Alloc): the static allocator ?Alloc@CWifeDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(offsetof(CWifeDef, Dowry) == 0x28);
-FABLE_STATIC_ASSERT(sizeof(CWifeDef) == 0x2c);
+FABLE_STATIC_ASSERT_AT(22, offsetof(CWifeDef, Dowry) == 0x28);
+FABLE_STATIC_ASSERT_AT(23, sizeof(CWifeDef) == 0x2c);
 #endif

@@ -29,6 +29,22 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CHEROSPECIALMOVEMENTDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D9198 CHeroSpecialMovementDef::Alloc): the static allocator ?Alloc@CHeroSpecialMovementDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CHEROSPECIALMOVEMENTDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D9198 CHeroSpecialMovementDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CHeroSpecialMovementDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CHeroSpecialMovementDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CHeroSpecialMovementDef@@UAEXAAVCPersistContext@@@Z 0x004DEF3D (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CHeroSpecialMovementDef@@UAEXPBVCDefClassBase@@@Z 0x004E1362 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(25, sizeof(CHeroSpecialMovementDef) == 0x38);
 FABLE_STATIC_ASSERT_AT(26, offsetof(CHeroSpecialMovementDef, TotalTimeToSprintSeconds) == 0x28);

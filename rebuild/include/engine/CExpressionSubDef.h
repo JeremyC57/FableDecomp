@@ -31,6 +31,20 @@ public:
 public:
     virtual void Copy(const CDefClassBase*);
 #endif
+#ifdef FABLE_RETAIL_CEXPRESSIONSUBDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D8818 CExpressionSubDef::Alloc): the static allocator ?Alloc@CExpressionSubDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CEXPRESSIONSUBDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D8818 CExpressionSubDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CExpressionSubDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CExpressionSubDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?GetSizeofClass@CExpressionSubDef@@UAEKXZ 0x004D4B97 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(16, sizeof(CExpressionSubDef) == 0x2c);
 FABLE_STATIC_ASSERT_AT(17, offsetof(CExpressionSubDef, ExpressionDef) == 0x28);

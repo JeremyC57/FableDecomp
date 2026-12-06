@@ -31,6 +31,18 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CCREATURESTATSDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x0044F8EB CCreatureStatsDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CCreatureStatsDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CCreatureStatsDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Copy@CCreatureStatsDef@@UAEXPBVCDefClassBase@@@Z 0x00453B48 (Ego_r.pdb + FableWin.pdb)
+    // and the static allocator ?Alloc@CCreatureStatsDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb): this branch has no _ALLOC
+    // (FABLE_RETAIL_CCREATURESTATSDEF_ALLOC declares it only in the flat #else class).
+public:
+    virtual void Copy(const CDefClassBase*);
+    static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #else
 class CCreatureStatsDef {

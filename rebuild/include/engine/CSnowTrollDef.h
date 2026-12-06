@@ -53,6 +53,15 @@ public:
     virtual void Copy(const CDefClassBase*);
     CSnowTrollDef& operator=(const CSnowTrollDef&);
 #endif
+#ifdef FABLE_RETAIL_CSNOWTROLLDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x00450025 CSnowTrollDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CSnowTrollDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CSnowTrollDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CSnowTrollDef@@UAEXAAVCPersistContext@@@Z 0x00453014 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Transfer(CPersistContext&);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(40, sizeof(CSnowTrollDef) == 0x60);
 FABLE_STATIC_ASSERT_AT(41, offsetof(CSnowTrollDef, IcicleAttackIndex) == 0x28);

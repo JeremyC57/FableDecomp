@@ -10,6 +10,11 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
     std::vector<long> HitLocations;
+#ifdef FABLE_RETAIL_CHITLOCATIONSDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x00453B92 CHitLocationsDef::Alloc): the static allocator ?Alloc@CHitLocationsDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CHitLocationsDef)==52);
+FABLE_STATIC_ASSERT_AT(14, sizeof(CHitLocationsDef)==52);
 #endif

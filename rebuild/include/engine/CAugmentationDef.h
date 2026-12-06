@@ -20,12 +20,19 @@ public:
  float FrequencyToAddStaminaInSeconds;
  long StaminaToAddPerIncrease;
  virtual void Transfer(CPersistContext & p0);
+#ifdef FABLE_RETAIL_CAUGMENTATIONDEF_IMPLICIT_MEMBERS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x0044FF0D CAugmentationDef::Alloc): R1 (owner 2026-12-06), retail's special members. Ego_r.pdb and FableWin.pdb
+    // type records mark all of CAugmentationDef's special members compiler-generated (default ctor, copy ctor, virtual dtor, operator=), so retail's
+    // class declares none: the implicit default ctor is what retail's Alloc inlines (base ctor call + vftable store) and what VC7.1 emits as
+    // ??0CAugmentationDef@@QAE@XZ (the retail out-of-line copy 0x0044C5FF, a landed row). The #else lines are the header's earlier declarations.
+#else
  CAugmentationDef(const CAugmentationDef & p0);
  CAugmentationDef();
  virtual ~CAugmentationDef();
  CAugmentationDef & operator=(const CAugmentationDef & p0);
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CAugmentationDef)==76);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CAugmentationDef)==76);
 #endif
 #else
 #ifndef FABLE_ENGINE_CAUGMENTATIONDEF_H

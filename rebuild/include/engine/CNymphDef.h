@@ -24,6 +24,24 @@ public:
     float IdleTimeBetweenShots;
     float FadeInTime;
     float FadeOutTime;
+#ifdef FABLE_RETAIL_CNYMPHDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D93A0 CNymphDef::Alloc): the static allocator ?Alloc@CNymphDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CNYMPHDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D93A0 CNymphDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CNymphDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CNymphDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CNymphDef@@UAEXAAVCPersistContext@@@Z 0x004DF1E9 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CNymphDef@@UAEXPBVCDefClassBase@@@Z 0x004E1769 (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CNymphDef@@UAEKXZ 0x004D6177 (FableWin.pdb name set only: one PDB)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(26, sizeof(CNymphDef) == 0x50);
 #else

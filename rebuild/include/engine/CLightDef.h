@@ -18,8 +18,26 @@ public:
  float DaylightAttenuatorFadeInStart,DaylightAttenuatorFadeInEnd,DaylightAttenuatorFadeOutStart,DaylightAttenuatorFadeOutEnd;
  EPointLightChannelEffect EffectChannel;
  bool Inverted;
+#ifdef FABLE_RETAIL_CLIGHTDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D7C73 CLightDef::Alloc): the static allocator ?Alloc@CLightDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CLIGHTDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D7C73 CLightDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CLightDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CLightDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CLightDef@@UAEXAAVCPersistContext@@@Z 0x004DDCFA (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CLightDef@@UAEXPBVCDefClassBase@@@Z 0x004E0279 (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CLightDef@@UAEKXZ 0x004D33D8 (FableWin.pdb name set only: one PDB)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CLightDef)==92);
+FABLE_STATIC_ASSERT_AT(22, sizeof(CLightDef)==92);
 #endif
 #else
 #ifndef FABLE_ENGINE_CLIGHTDEF_H
@@ -65,23 +83,23 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CLightDef) == 0x5c);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, Colour) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, HaloGraphic) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, InnerRadius) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, OuterRadius) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, Flicker) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, FlickerSpeed) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, StartActive) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, SunlightAttenuator) == 0x41);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, DaylightAttenuator) == 0x42);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, DaylightAttenuatorFadeInStart) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, DaylightAttenuatorFadeInEnd) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, DaylightAttenuatorFadeOutStart) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, DaylightAttenuatorFadeOutEnd) == 0x50);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, EffectChannel) == 0x54);
-FABLE_STATIC_ASSERT(offsetof(CLightDef, Inverted) == 0x58);
+FABLE_STATIC_ASSERT_AT(68, sizeof(CLightDef) == 0x5c);
+FABLE_STATIC_ASSERT_AT(69, offsetof(CLightDef, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(70, offsetof(CLightDef, Colour) == 0x28);
+FABLE_STATIC_ASSERT_AT(71, offsetof(CLightDef, HaloGraphic) == 0x2c);
+FABLE_STATIC_ASSERT_AT(72, offsetof(CLightDef, InnerRadius) == 0x30);
+FABLE_STATIC_ASSERT_AT(73, offsetof(CLightDef, OuterRadius) == 0x34);
+FABLE_STATIC_ASSERT_AT(74, offsetof(CLightDef, Flicker) == 0x38);
+FABLE_STATIC_ASSERT_AT(75, offsetof(CLightDef, FlickerSpeed) == 0x3c);
+FABLE_STATIC_ASSERT_AT(76, offsetof(CLightDef, StartActive) == 0x40);
+FABLE_STATIC_ASSERT_AT(77, offsetof(CLightDef, SunlightAttenuator) == 0x41);
+FABLE_STATIC_ASSERT_AT(78, offsetof(CLightDef, DaylightAttenuator) == 0x42);
+FABLE_STATIC_ASSERT_AT(79, offsetof(CLightDef, DaylightAttenuatorFadeInStart) == 0x44);
+FABLE_STATIC_ASSERT_AT(80, offsetof(CLightDef, DaylightAttenuatorFadeInEnd) == 0x48);
+FABLE_STATIC_ASSERT_AT(81, offsetof(CLightDef, DaylightAttenuatorFadeOutStart) == 0x4c);
+FABLE_STATIC_ASSERT_AT(82, offsetof(CLightDef, DaylightAttenuatorFadeOutEnd) == 0x50);
+FABLE_STATIC_ASSERT_AT(83, offsetof(CLightDef, EffectChannel) == 0x54);
+FABLE_STATIC_ASSERT_AT(84, offsetof(CLightDef, Inverted) == 0x58);
 
 #endif // FABLE_ENGINE_CLIGHTDEF_H
 

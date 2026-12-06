@@ -14,7 +14,15 @@
 // at the same offsets as the generated model below (the row reads AvoidDynamicObstacles at +0x34, `mov cl,[eax+34h]` 0x00918DBF).
 #include "engine/CDefClassBase.h"
 #include "fable_string.h"
+#ifdef FABLE_RETAIL_CCREATURENAVIGATIONDEF_SUBDEF_BASE
+// Opt-in (agent DEF5, 2026-12-06, row 0x004DA871 CCreatureNavigationDef::Alloc): the retail direct base. Retail RTTI .?AVCCreatureNavigationDef@@ (ghidra_out/rtti_bases.tsv) and
+// the Alloc pool's family root give CSubDefClassBase@0 (precedent: FABLE_RETAIL_CSTEALTHDEF_SUBDEF). Same 0x25-byte base, so no member moves;
+// with it the compiler-generated default ctor (R1: implicit in Ego_r + FableWin) calls ??0CSubDefClassBase@@QAE@XZ 0x0044C0C0 as retail's Alloc does.
+#include "engine/CSubDefClassBase.h"
+class CCreatureNavigationDef : public CSubDefClassBase {
+#else
 class CCreatureNavigationDef : public CDefClassBase {
+#endif
 public:
     // FableWin.pdb ?StatGetTypeName@CCreatureNavigationDef@@SI?AVCCharString@@XZ (inline; GetSubDef<CCreatureNavigationDef> 0x006CD2F0
     // builds CCharString("CCreatureNavigationDef", -1) from the literal at 0x012441E8).
@@ -32,6 +40,22 @@ public:
     // 0x004D7A72: ?GetSizeofClass@CCreatureNavigationDef@@UAEKXZ (FableWin.pdb)
 public:
     virtual unsigned long GetSizeofClass();
+#endif
+#ifdef FABLE_RETAIL_CCREATURENAVIGATIONDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004DA871 CCreatureNavigationDef::Alloc): the static allocator ?Alloc@CCreatureNavigationDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CCREATURENAVIGATIONDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004DA871 CCreatureNavigationDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CCreatureNavigationDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CCreatureNavigationDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CCreatureNavigationDef@@UAEXAAVCPersistContext@@@Z 0x004DD9FE (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CCreatureNavigationDef@@UAEXPBVCDefClassBase@@@Z 0x004E0015 (Ego_r.pdb + FableWin.pdb)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
 #endif
 };
 FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureNavigationDef) == 0x38);

@@ -1,0 +1,16 @@
+address	class	verdict	reason_or_gates	headers_touched
+004d8af6	CTavernTableDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8B1A NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CTavernTableDef.h
+004d8be1	CTavernDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8C05 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CTavernDef.h
+004d8d10	CFireballSpellLevelDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8D34 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CFireballSpellLevelDef.h
+004d8d56	CThingDrainLifeShotDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8D7A NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CThingDrainLifeShotDef.h
+004d8ec5	CGoldDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8EE9 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CGoldDef.h
+004d8f51	CTavernGameCoinBaseDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8F75 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CTavernGameCoinBaseDef.h
+004d8f97	CTavernGameCoinGolfDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D8FBB NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CTavernGameCoinGolfDef.h
+004d9047	CDecapitationDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D906B NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CDecapitationDef.h
+004d910c	CFishDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D9130 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CFishDef.h
+004d9198	CHeroSpecialMovementDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D91BC NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CHeroSpecialMovementDef.h
+004d91de	CResurrectionItemDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D9202 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CResurrectionItemDef.h
+004d9224	CKrakenTentacleDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D9248 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CKrakenTentacleDef.h
+004d926a	CAICreatureWillPowerIndicatorDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D928E NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CAICreatureWillPowerIndicatorDef.h
+004d93a0	CNymphDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D93C4 NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CNymphDef.h
+004d93e6	CSummonDef	RELOCATION_MATCH	R1 implicit ctor, test PASS strict; vt: slots 25 mismatch 0 unnamed 1 retail_G 004D940A NEQ=0 G_SAME G_landed=0; ctor decl 0	engine/CSummonDef.h

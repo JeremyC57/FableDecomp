@@ -13,9 +13,27 @@
 class CReadableDef : public CSubDefClassBase {
 public:
     bool UseInfoDisplay;                                           // +0x25
+#ifdef FABLE_RETAIL_CREADABLEDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004DAA0E CReadableDef::Alloc): the static allocator ?Alloc@CReadableDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CREADABLEDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004DAA0E CReadableDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CReadableDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CReadableDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CReadableDef@@UAEXAAVCPersistContext@@@Z 0x007E81B0 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CReadableDef@@UAEXPBVCDefClassBase@@@Z 0x004E00A3 (FableWin.pdb name set only: one PDB)
+    //   ?GetSizeofClass@CReadableDef@@UAEKXZ 0x004D7AE5 (FableWin.pdb name set only: one PDB)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CReadableDef) == 0x26);
-FABLE_STATIC_ASSERT(offsetof(CReadableDef, UseInfoDisplay) == 0x25);
+FABLE_STATIC_ASSERT_AT(17, sizeof(CReadableDef) == 0x26);
+FABLE_STATIC_ASSERT_AT(18, offsetof(CReadableDef, UseInfoDisplay) == 0x25);
 #else
 #pragma pack(push, 1)
 class CReadableDef {

@@ -24,11 +24,16 @@ public:
 public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
     long          OnUseParticleEffect;                       // +0x28
+#ifdef FABLE_RETAIL_CRESURRECTIONITEMDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D91DE CResurrectionItemDef::Alloc): the static allocator ?Alloc@CResurrectionItemDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CResurrectionItemDef) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CResurrectionItemDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CResurrectionItemDef, OnUseParticleEffect) == 0x28);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CResurrectionItemDef) == 0x2c);
+FABLE_STATIC_ASSERT_AT(30, offsetof(CResurrectionItemDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(31, offsetof(CResurrectionItemDef, OnUseParticleEffect) == 0x28);
 #else
 #pragma pack(push, 1)
 class CResurrectionItemDef {

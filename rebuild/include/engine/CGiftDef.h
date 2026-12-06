@@ -29,6 +29,22 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CGIFTDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D8547 CGiftDef::Alloc): the static allocator ?Alloc@CGiftDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CGIFTDEF_DEF_VIRTUALS
+    // Opt-in (agent DEF5, 2026-12-06, row 0x004D8547 CGiftDef::Alloc): declarations only, no layout change. R1 (owner 2026-12-06): no ctor is
+    // declared: Ego_r.pdb and FableWin.pdb type records mark CGiftDef's default ctor compiler-generated, so the class keeps the implicit one.
+    // CDefClassBase pure-virtual overrides that both PDBs' CGiftDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CGiftDef@@UAEXAAVCPersistContext@@@Z 0x004DE545 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CGiftDef@@UAEXPBVCDefClassBase@@@Z 0x004E077D (FableWin.pdb name set only: one PDB)
+public:
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(25, sizeof(CGiftDef) == 0x30);
 FABLE_STATIC_ASSERT_AT(26, offsetof(CGiftDef, Type) == 0x28);

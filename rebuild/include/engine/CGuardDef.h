@@ -34,20 +34,25 @@ public:
     long          BribeCostGBH;                              // +0x44
     long          BribeCostGuardGBH;                         // +0x48
     long          BribeCostMurder;                           // +0x4c
+#ifdef FABLE_RETAIL_CGUARDDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D89EC CGuardDef::Alloc): the static allocator ?Alloc@CGuardDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CGuardDef) == 0x50);
-FABLE_STATIC_ASSERT(offsetof(CGuardDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CGuardDef, BribeCostWeaponOut) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CGuardDef, BribeCostTrespass) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CGuardDef, BribeCostVandalism) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CGuardDef, BribeCostShoplifter) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CGuardDef, BribeCostPickPocket) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CGuardDef, BribeCostAssault) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CGuardDef, BribeCostGuardAssault) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(CGuardDef, BribeCostGBH) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CGuardDef, BribeCostGuardGBH) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(CGuardDef, BribeCostMurder) == 0x4c);
+FABLE_STATIC_ASSERT_AT(39, sizeof(CGuardDef) == 0x50);
+FABLE_STATIC_ASSERT_AT(40, offsetof(CGuardDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CGuardDef, BribeCostWeaponOut) == 0x28);
+FABLE_STATIC_ASSERT_AT(42, offsetof(CGuardDef, BribeCostTrespass) == 0x2c);
+FABLE_STATIC_ASSERT_AT(43, offsetof(CGuardDef, BribeCostVandalism) == 0x30);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CGuardDef, BribeCostShoplifter) == 0x34);
+FABLE_STATIC_ASSERT_AT(45, offsetof(CGuardDef, BribeCostPickPocket) == 0x38);
+FABLE_STATIC_ASSERT_AT(46, offsetof(CGuardDef, BribeCostAssault) == 0x3c);
+FABLE_STATIC_ASSERT_AT(47, offsetof(CGuardDef, BribeCostGuardAssault) == 0x40);
+FABLE_STATIC_ASSERT_AT(48, offsetof(CGuardDef, BribeCostGBH) == 0x44);
+FABLE_STATIC_ASSERT_AT(49, offsetof(CGuardDef, BribeCostGuardGBH) == 0x48);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CGuardDef, BribeCostMurder) == 0x4c);
 #else
 #pragma pack(push, 1)
 class CGuardDef {

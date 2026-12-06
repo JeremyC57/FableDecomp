@@ -23,9 +23,14 @@ public:
     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E0A00 ?Copy@CHeroCentreDef@@UAEXPBVCDefClassBase@@@Z
     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D463C ?GetSizeofClass@CHeroCentreDef@@UAEKXZ
 public:
+#ifdef FABLE_RETAIL_CHEROCENTREDEF_ALLOC
+// Opt-in (agent DEF5, 2026-12-06, row 0x004D86F0 CHeroCentreDef::Alloc): the static allocator ?Alloc@CHeroCentreDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CHeroCentreDef) == 0x25);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CHeroCentreDef) == 0x25);
 #else
 #pragma pack(push, 1)
 class CHeroCentreDef {
