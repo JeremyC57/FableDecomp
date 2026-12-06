@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00838580   RELOCATION_MATCH PASS   ConstructFromParams
+
+WINS: 1
+  00838580 RELOCATION_MATCH CThingNoise::?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z

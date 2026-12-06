@@ -1,0 +1,3 @@
+question	rows blocked
+uTN: may 0x00837C70 (the CThingTrackNode ctor row) include the dtor row 0x00836D00 and so become a second definer of ??1CThingTrackNode@@UAE@XZ (Option S, the same retail TU thing_track_node; as landing beh24 ruling 1 for ??3CThing@@KIXPAX@Z)? Without it the ctor TU's ??_GCThingTrackNode is 28 (call form) or 41 (implicit dtor) bytes v retail 47 at 0x00838500 (runs/uTN/logs/trials.txt)	00837c70 (runs/uTN lands as one unit)
+May a ctor port land on the shared headers with vtgate2 BAD only on slots whose landed selves are made-up non-virtual spellings (respelt in follow-up runs), or must every such slot be respelt in the ctor's own run (the uTN form)? The second makes 0x00529B00 a 6-row and 0x007031C0 a 6+-row unit	00529b00 007031c0

@@ -1,0 +1,8 @@
+address	kind	note
+00838580	new	thin row of 0x008385B0 (Option S, one retail TU); Ego_r + FableWin private ?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z
+00837c70	port	ctor on the shared headers (0x005299C0 opt-in set + CThingTrackNode _CTOR / new _OVERRIDES); binds ??0CThingPhysical@@QAE@K@Z at 0x005296B0 (was the local ??0CThing@@QAE@J@Z); includes the dtor row (Option S)
+00836d00	port	~CThingTrackNode on the shared headers (_OVERRIDES declares it); emits ??_7CThingTrackNode and the inlined-dtor ??_GCThingTrackNode
+00838500	port	thin row of 0x00836D00 (was a local model); self unchanged
+00837ce0	respell	?SerialiseGameState@CThingTrackNode@@QAE_NPAVCPersistContext@@@Z (made-up) -> UAE_NAAV (Ego_r + FableWin); binds ?SerialiseGameState@CThingPhysical@@UAE_NAAVCPersistContext@@@Z (T3 nf310 line 1021 binder)
+008384f0	respell	?WorldUpdate@CThingTrackNode@@QAE_NXZ (made-up) -> UAE_NXZ (FableWin, one PDB set)
+00837040	respell	?DrawIsDrawable@CThingTrackNode@@QAE_NXZ (made-up) -> UBE_NXZ (Ego_r + FableWin); binds ?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ (TABLE_CHANGES deletes the made-up GetDisplayEngine binder)

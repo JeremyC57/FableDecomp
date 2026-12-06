@@ -411350,6 +411350,14 @@ $catalog = @(
         TestSource = '00/62/CWorld_EAControlledCreatureStartSneaking_0062ab00_test.cpp'
         PassPattern = '0062ab00_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00838580'
+        Module = 'CThingNoise'
+        Source = '00/83/CThingNoise_ConstructFromParams_00838580.cpp'
+        TestSource = '00/83/CThingNoise_ConstructFromParams_00838580_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00838580_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

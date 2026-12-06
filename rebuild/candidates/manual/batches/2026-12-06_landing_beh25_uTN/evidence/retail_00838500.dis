@@ -1,0 +1,14 @@
+838500:	push   esi
+838501:	mov    esi,ecx
+838503:	lea    ecx,[esi+0xe8]
+838509:	mov    DWORD PTR [esi],0x1272ce4
+83850f:	call   0x99eae0
+838514:	mov    ecx,esi
+838516:	call   0x838a00
+83851b:	test   BYTE PTR [esp+0x8],0x1
+838520:	je     0x838529
+838522:	mov    ecx,esi
+838524:	call   0x4c73b0
+838529:	mov    eax,esi
+83852b:	pop    esi
+83852c:	ret    0x4

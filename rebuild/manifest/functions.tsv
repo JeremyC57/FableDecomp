@@ -24817,7 +24817,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00837570	Save	CThingTrackNode	__thiscall	void	2	CThingTrackNode *,CCharString *	1	yes	accepted									
 00837830	OnInitialActivate	CThingTrackNode	__thiscall	void	1	CThingTrackNode *	1	yes	accepted									
 008378d0	SetAsLinkedTo	CThingTrackNode	__thiscall	void	2	CThingTrackNode *,CThingTrackNode *	1	yes	accepted									
-00837b30	DrawPreparePrimitivesForRendering	CThingStaticMeshPrimitive_837b30	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00837b30	DrawPreparePrimitivesForRendering	CThingTrackNode	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00837c70	CThingTrackNode	CThingTrackNode	unknown	undefined	0		0	unmeasured	accepted									
 00837ce0	SerialiseGameState	CThingTrackNode	__thiscall	bool	2	CThingTrackNode *,CPersistContext *	1	yes	accepted									
 00837e40	ConstructFromLevelScript	CThingTrackNode	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -58512,3 +58512,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00404c70	NUISystem::CIME::ProcessWinMessage	NUISystem::CIME	unknown	undefined	0		0			discovered	function_partition							
 0062aa70	CWorld::EAControlledCreatureStopSneaking	CWorld	unknown	undefined	0		0			discovered	function_partition							
 0062ab00	CWorld::EAControlledCreatureStartSneaking	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00838580	CThingNoise::ConstructFromParams	CThingNoise	unknown	undefined	0		0			discovered	function_partition							

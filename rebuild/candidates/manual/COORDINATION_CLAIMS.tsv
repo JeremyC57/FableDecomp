@@ -1743,3 +1743,4 @@ date	account	item	kind	status	note
 2026-12-06	A	DEF19 runs s1-s6, b1 (the NUISystem CComponent / CChangingStateComponent slot family, 25 rows); cp and 3 rows held	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH24 run u4C9030 (the 0x004C9030 CThing ctor unit, 13 rows incl. CThingSoundEmitter ctor, CThingNoise::Create, 0x006A5D50 under R-LINKORDER-1)	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF20 run cp (0x00537956 CList::ChangePosition + DEF19 cp 0x0052E9C0 / 0x0055B9F0); cc held for a ruling	naming	done	agent finished; coordinator lands
+2026-12-06	A	BEH25 runs uTN (CThingTrackNode ctor / dtor / ??_G + 3 slot respells) and n838580 (new row CThingNoise::ConstructFromParams); Switch / Object ctors held	naming	done	agent finished; coordinator lands

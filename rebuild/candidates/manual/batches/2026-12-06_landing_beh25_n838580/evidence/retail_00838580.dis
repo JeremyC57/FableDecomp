@@ -1,0 +1,17 @@
+838580:	mov    eax,ds:0x13b8a1c
+838585:	push   esi
+838586:	mov    esi,ecx
+838588:	mov    ecx,DWORD PTR [eax+0x28]
+83858b:	mov    eax,DWORD PTR [esp+0xc]
+83858f:	mov    edx,DWORD PTR [ecx]
+838591:	push   0x1
+838593:	push   eax
+838594:	call   DWORD PTR [edx+0x40]
+838597:	mov    ecx,DWORD PTR [esp+0xc]
+83859b:	push   eax
+83859c:	push   0x5
+83859e:	push   ecx
+83859f:	mov    ecx,esi
+8385a1:	call   0x4ca010
+8385a6:	pop    esi
+8385a7:	ret    0x8

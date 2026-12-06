@@ -1,32 +1,38 @@
-// CThingTrackNode::~CThingTrackNode() -- own vtable, destroy TrackName (+0xe8), then the CThingGameObject destructor (tail jump)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00836D00, length 28 bytes. Vtable 0x01272CE4 (CThingTrackNode).
-// Callees: CCharString::~CCharString @ 0x0099EAE0 (labelled "_Cons_val<...>", propagated), CThingGameObject::~CThingGameObject @ 0x00838A00.
-// Layout from Ego_r.pdb CThingTrackNode (264 bytes; retail 0x18 smaller, the base CThingGameObject being 0xd0 bytes): the two track
-// words, NextNodeUID, PreviousNodeUID, TrackName +0xe8, IsStart +0xec, IsEnd +0xed. Shape: the plain `??1` body (polymorphic model with
-// a non-virtual destructor), `mov ecx,esi ; pop esi ; jmp` into the base.
-// Leaf: ??1CThingTrackNode
-#pragma pack(push, 4)
-class CCharString { public:                                // 4 bytes
-    void* storage_;
-    ~CCharString();                                 // 0x0099EAE0
-};
-class CThingGameObject { public:                           // retail 0xd0 bytes
-    virtual void v00();
-    unsigned char _pad04[0xcc];                     // +0x04
-    virtual ~CThingGameObject();                            // 0x00838A00
-};
-class CThingTrackNode : public CThingGameObject { public:         // vtable 0x01272CE4
-    virtual void v00();
-    long             m_trackWordD0;                 // +0xd0 (CThingTrackNode_u_232)
-    long             m_trackWordD4;                 // +0xd4 (CThingTrackNode_u_236)
-    unsigned __int64 NextNodeUID;                   // +0xd8
-    unsigned __int64 PreviousNodeUID;               // +0xe0
-    CCharString      TrackName;                     // +0xe8
-    bool             IsStart;                       // +0xec
-    bool             IsEnd;                         // +0xed
-    ~CThingTrackNode();
-};
-#pragma pack(pop)
+// CThingTrackNode::~CThingTrackNode() -- restore the CThingTrackNode vptr, destroy TrackName (+0xE8), then tail-call ~CThingGameObject
+// Leaf: ??1CThingTrackNode@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00836D00, 23 bytes: push esi ; mov esi,ecx ; lea ecx,[esi+0E8h] ; mov [esi],0x01272CE4 ;
+//   call 0x0099EAE0 ; mov ecx,esi ; pop esi ; jmp 0x00838A00. Called by nothing in the image by rel32: retail's ??_GCThingTrackNode 0x00838500
+//   (the same TU, vftable 0x01272CE4 slot 0) inlines it.
+// Port (agent BEH25, 2026-12-06, the 0x00837C70 unit): the local CCharString / CThingGameObject / CThingTrackNode models -> the shared headers.
+//   Ego_r.pdb (0x0082A860) + FableWin.pdb (0x027FD180) ??1CThingTrackNode@@UAE@XZ (public virtual, user-declared) on engine/CThingTrackNode.h
+//   FABLE_RETAIL_CTHINGTRACKNODE_OVERRIDES; the base call binds Ego_r + FableWin ??1CThingGameObject@@UAE@XZ 0x00838A00 (_OVERRIDES of
+//   engine/CThingGameObject.h), the member call ??1CCharString@@QAE@XZ 0x0099EAE0. The opt-in set is the ctor row 0x00837C70's, so both TUs see
+//   one CThingTrackNode definition. This TU also emits ??_7CThingTrackNode and the ??_GCThingTrackNode the thin row 0x00838500 names (the
+//   destructor inlined, as retail's).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS_CTOR
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CTHING_DTOR
+#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
+#define FABLE_RETAIL_CTHING_OPERATORDELETE
+#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR
+#define FABLE_RETAIL_CTHINGTRACKNODE
+#define FABLE_RETAIL_CTHINGTRACKNODE_CTOR
+#define FABLE_RETAIL_CTHINGTRACKNODE_OVERRIDES
+#include "fable_string.h"
+#include "engine/CThingTrackNode.h"
 
 CThingTrackNode::~CThingTrackNode()
 {

@@ -1,0 +1,4 @@
+837040:	call   0x4c7a70
+837045:	mov    edx,DWORD PTR [eax]
+837047:	mov    ecx,eax
+837049:	jmp    DWORD PTR [edx+0x24]

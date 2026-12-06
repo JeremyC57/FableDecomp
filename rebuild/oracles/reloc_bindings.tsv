@@ -14085,7 +14085,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z	0049d150	00836ad0
 ?RenderUpdate@CThing@@UAE_NPBVCInterpolationInfo@@@Z	004c7460	00836ad0
 ?SetTrackName@CThingTrackNode@@QAEXABVCCharString@@@Z	00836ee0	00836ee0
-?GetDisplayEngine@CThingTrackNode@@QAEPAVCDisplayEngine@@XZ	004c7a70	00837040
 ?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z	004c8da0	00839080
 ??0CEventHitBase@@QAE@PAVCHitParameters@@@Z	00811760	0083af30
 ?ConstructFromParams@CThingGameObject@@IAE_NJABVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z	008388d0	0083b340
@@ -41306,3 +41305,12 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?WorldUpdate@CThingSoundEmitter@@UAE_NXZ	00836780	008367b0
 ?DrawIsDrawable@CThingSoundEmitter@@UBE_NXZ	00836bd0	008367b0
 ?ChangePosition@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z	0052e9c0	0053e950
+?Save@CThingTrackNode@@UAEXAAVCCharString@@@Z	00837570	00837c70
+?ConstructFromLevelScript@CThingTrackNode@@UAE_NPBD@Z	00837e40	00837c70
+?OnInitialActivate@CThingTrackNode@@UAEXXZ	00837830	00837c70
+?IsEntitySerialisable@CThingTrackNode@@UBE_NXZ	008384e0	00837c70
+?DrawGetEditDrawInfo@CThingTrackNode@@UBE_NMPAVCEditEngineDrawInfo@@@Z	008374f0	00837c70
+?DrawPreparePrimitivesForRendering@CThingTrackNode@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	00837b30	00837c70
+?DrawIsDrawable@CThingTrackNode@@UBE_NXZ	00837040	00836d00
+?SerialiseGameState@CThingTrackNode@@UAE_NAAVCPersistContext@@@Z	00837ce0	00836d00
+?WorldUpdate@CThingTrackNode@@UAE_NXZ	008384f0	00836d00

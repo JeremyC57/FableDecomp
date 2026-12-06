@@ -1,0 +1,32 @@
+--- rebuild/include/engine/CThingTrackNode.h	2026-12-06 19:08:53.724662776 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentBEH25/runs/uTN/HEADERS/engine/CThingTrackNode.h	2026-12-06 19:19:30.677050936 +0000
+@@ -100,6 +100,29 @@
+     virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
+     const CEngineGraphic* GetCurrentGraphic() const;
+ #endif
++#ifdef FABLE_RETAIL_CTHINGTRACKNODE_OVERRIDES
++    // Opt-in (agent BEH25, 2026-12-06, row 0x00837C70 CThingTrackNode::CThingTrackNode, landing beh24_u4C9030 open list): the CThingTrackNode
++    // overrides of the retail vftable 0x01272CE4 (71 slots, RTTI) that the opt-ins above leave undeclared, so the ??_7CThingTrackNode@@6B@ the
++    // ctor emits names retail's slot owners. Needs FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES. Spellings and access: Ego_r.pdb + FableWin.pdb (one
++    // PDB set where marked). Declarations only: overrides add no slot and no layout.
++public:
++    virtual ~CThingTrackNode();                                          // ??1 0x00836D00 (slot 0 ??_E -> ??_G 0x00838500)
++    virtual bool SerialiseGameState(class CPersistContext& context);    // slot 3, 0x00837CE0
++    virtual void OnInitialActivate();                                    // slot 10, 0x00837830
++    virtual bool WorldUpdate();                                          // slot 19, 0x008384F0 (FableWin only: one PDB set)
++    virtual bool DrawGetEditDrawInfo(float p0, class CEditEngineDrawInfo* p1) const;   // slot 25, 0x008374F0
++    virtual bool DrawIsDrawable() const;                                 // slot 27, 0x00837040
++#ifndef FABLE_RETAIL_CTHINGTRACKNODE_SAVE
++    virtual void Save(CCharString& script);                              // slot 2, 0x00837570
++#endif
++#ifndef FABLE_RETAIL_CTHINGTRACKNODE_VSLOTS
++    virtual bool IsEntitySerialisable() const;                           // slot 22, 0x008384E0 (FableWin only: one PDB set)
++#endif
++#ifndef FABLE_RETAIL_CTHINGTRACKNODE_DRAWPREPARE
++    virtual bool DrawPreparePrimitivesForRendering(const class CEnginePrimitivePrepareInfo& info);   // slot 36, 0x00837B30
++#endif
++public:
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(64, sizeof(CThingTrackNode)==0xf0);
+ #ifdef FABLE_RETAIL_CTHINGTRACKNODE_DRAWPREPARE

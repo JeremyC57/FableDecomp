@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00836d00   RELOCATION_MATCH PASS   ~CThingTrackNode
+00837040   RELOCATION_MATCH PASS   DrawIsDrawable
+00837c70   RELOCATION_MATCH PASS   CThingTrackNode
+00837ce0   RELOCATION_MATCH PASS   SerialiseGameState
+008384f0   MATCH            PASS   WorldUpdate
+00838500   WARN STANDIN_LEAF ??_GCThingTrackNode@@UAEPAXI@Z (catalog CThingTrackNode::`scalar_deleting_destructor'; names another function)
+00838500   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 6
+  00836d00 RELOCATION_MATCH CThingTrackNode::??1CThingTrackNode@@UAE@XZ
+  00837040 RELOCATION_MATCH CThingTrackNode::?DrawIsDrawable@CThingTrackNode@@UBE_NXZ
+  00837c70 RELOCATION_MATCH CThingTrackNode::??0CThingTrackNode@@QAE@XZ
+  00837ce0 RELOCATION_MATCH CThingTrackNode::?SerialiseGameState@CThingTrackNode@@UAE_NAAVCPersistContext@@@Z
+  008384f0 MATCH CThingTrackNode::?WorldUpdate@CThingTrackNode@@UAE_NXZ
+  00838500 RELOCATION_MATCH CThingTrackNode::??_GCThingTrackNode@@UAEPAXI@Z

@@ -1,0 +1,15 @@
+# uTN trials (agent BEH25): the ctor 0x00837C70 compiled alone on the shared headers, before the dtor include (objects deleted after measuring)
+trial 1: x/tn.cpp (0x005299C0 opt-in set + CThingTrackNode _CTOR / _SAVE / _VSLOTS; no _OVERRIDES; no destructor declared)
+  vtgate2 ??_7CThingTrackNode@@6B@ retail 01272ce4 slots 71 BAD:
+  3 BAD 00837ce0 ?SerialiseGameState@CThingPhysical@@UAE_NAAVCPersistContext@@@Z want ?SerialiseGameState@CThingTrackNode;?SerialiseGameState@CThingTrackNode@@QAE_NPAVCPersistContext@@@Z
+  10 BAD 00837830 ?OnInitialActivate@CThing@@UAEXXZ want ?OnInitialActivate@CThingTrackNode@@UAEXXZ
+  19 BAD 008384f0 ?WorldUpdate@CThingGameObject@@UAE_NXZ want ?WorldUpdate@CThingTrackNode@@QAE_NXZ
+  25 BAD 008374f0 ?DrawGetEditDrawInfo@CThingPhysical@@UBE_NMPAVCEditEngineDrawInfo@@@Z want ?DrawGetEditDrawInfo@CThingTrackNode@@UBE_NMPAVCEditEngineDrawInfo@@@Z
+  27 BAD 00837040 ?DrawIsDrawable@CThing@@UBE_NXZ want ?DrawIsDrawable@CThingTrackNode@@QAE_NXZ
+  36 BAD 00837b30 ?DrawPreparePrimitivesForRendering@CThingPhysical@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z want ?DrawPreparePrimitivesForRendering@CThingTrackNode@@UAE_NABVCEnginePrimitivePrepareInf...
+trial 2: x/tn2.cpp (+ _OVERRIDES without the destructor line): vtgate2 BAD on 3 / 19 / 27 only (the made-up selves); slot 0 BAD:
+  0 BAD 00838500 ??_ECThingTrackNode@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (41)
+  pk_all: NEQ 00838500 pickany 41 47 ??_GCThingTrackNode@@UAEPAXI@Z   (implicit destructor inlined, no vptr store; retail stores 0x01272CE4)
+trial 3: x/tn2.cpp against the final HEADERS (_OVERRIDES declares virtual ~CThingTrackNode(); not defined in the TU):
+  pk_all: NEQ 00838500 pickany 28 47 ??_GCThingTrackNode@@UAEPAXI@Z   (call form: call ??1CThingTrackNode@@UAE@XZ, call ??3CThing@@KIXPAX@Z)
+final: the ctor row includes the dtor row 0x00836D00: ??_GCThingTrackNode EQ 47 (symeq d5b2ae739332 in the 0x00836D00 / 0x00837C70 / 0x00838500 objects)

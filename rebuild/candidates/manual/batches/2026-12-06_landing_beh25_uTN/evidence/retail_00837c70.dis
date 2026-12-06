@@ -1,0 +1,26 @@
+837c70:	push   esi
+837c71:	push   edi
+837c72:	push   0xa
+837c74:	mov    esi,ecx
+837c76:	call   0x5296b0
+837c7b:	lea    edi,[esi+0xc0]
+837c81:	mov    ecx,edi
+837c83:	mov    DWORD PTR [esi],0x1244f7c
+837c89:	call   0xa01b10
+837c8e:	mov    DWORD PTR [edi],0x1238c6c
+837c94:	lea    ecx,[esi+0xe8]
+837c9a:	mov    DWORD PTR [esi],0x1272ce4
+837ca0:	call   0x99e4b0
+837ca5:	xor    eax,eax
+837ca7:	mov    DWORD PTR [esi+0xd0],eax
+837cad:	mov    DWORD PTR [esi+0xd4],eax
+837cb3:	mov    DWORD PTR [esi+0xd8],eax
+837cb9:	mov    DWORD PTR [esi+0xdc],eax
+837cbf:	mov    DWORD PTR [esi+0xe0],eax
+837cc5:	mov    DWORD PTR [esi+0xe4],eax
+837ccb:	mov    BYTE PTR [esi+0xec],al
+837cd1:	mov    BYTE PTR [esi+0xed],al
+837cd7:	pop    edi
+837cd8:	mov    eax,esi
+837cda:	pop    esi
+837cdb:	ret

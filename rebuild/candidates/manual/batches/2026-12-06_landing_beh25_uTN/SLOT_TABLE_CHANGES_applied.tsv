@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+add	?Save@CThingTrackNode@@UAEXAAVCCharString@@@Z	00837570	00837c70	agent BEH25 uTN: ??_7CThingTrackNode slot 2 (0x01272CE4), derived from the ctor object
+add	?ConstructFromLevelScript@CThingTrackNode@@UAE_NPBD@Z	00837e40	00837c70	agent BEH25 uTN: ??_7CThingTrackNode slot 4 (0x01272CE4), derived from the ctor object
+add	?OnInitialActivate@CThingTrackNode@@UAEXXZ	00837830	00837c70	agent BEH25 uTN: ??_7CThingTrackNode slot 10 (0x01272CE4), derived from the ctor object
+add	?IsEntitySerialisable@CThingTrackNode@@UBE_NXZ	008384e0	00837c70	agent BEH25 uTN: ??_7CThingTrackNode slot 22 (0x01272CE4), derived from the ctor object
+add	?DrawGetEditDrawInfo@CThingTrackNode@@UBE_NMPAVCEditEngineDrawInfo@@@Z	008374f0	00837c70	agent BEH25 uTN: ??_7CThingTrackNode slot 25 (0x01272CE4), derived from the ctor object
+add	?DrawPreparePrimitivesForRendering@CThingTrackNode@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	00837b30	00837c70	agent BEH25 uTN: ??_7CThingTrackNode slot 36 (0x01272CE4), derived from the ctor object
+add	?DrawIsDrawable@CThingTrackNode@@UBE_NXZ	00837040	00836d00	HP26 slot witness: ??_7CThingTrackNode@@6B@ slot 27 emitted by landed row 00836d00 (self; target agree_pdb)
+add	?SerialiseGameState@CThingTrackNode@@UAE_NAAVCPersistContext@@@Z	00837ce0	00836d00	HP26 slot witness: ??_7CThingTrackNode@@6B@ slot 3 emitted by landed row 00836d00 (self; target agree_pdb)
+add	?WorldUpdate@CThingTrackNode@@UAE_NXZ	008384f0	00836d00	HP26 slot witness: ??_7CThingTrackNode@@6B@ slot 19 emitted by landed row 00836d00 (self; target agree_pdb)

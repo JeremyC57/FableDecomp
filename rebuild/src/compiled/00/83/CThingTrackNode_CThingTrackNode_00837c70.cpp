@@ -1,52 +1,24 @@
-// CThingTrackNode::CThingTrackNode() -- CThing constructed with type 10, the CThingGameObject layer (vtable 0x01244F7C, intelligent pointer at +0xc0), then CThingTrackNode's vtable, an empty TrackName, and cleared links / UIDs / start-end flags
-// Leaf: ??0CThingTrackNode
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00837C70, 108 bytes, plain `ret`.
-// Identity: ??0CThingTrackNode@@QAE@XZ (Ego_r.pdb); the own vtable stored last is 0x01272CE4 = CThingTrackNode (RTTI).
-//   The manifest label "CTCDPhysicalObstruction_Constructor" is propagated and wrong.
-// Callees: CThing::CThing(long type) 0x005296B0 (landed), CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10
-//   (then the CIntelligentPointer vtable 0x01238C6C), CCharString::CCharString() 0x0099E4B0.
-// Layout: retail CThingTrackNode (the landed destructor 0x00836D00 / OnInitialActivate 0x00837830 model: Ego_r.pdb less
-//   0x18): PNextNode +0xd0, PPreviousNode +0xd4, NextNodeUID +0xd8, PreviousNodeUID +0xe0, TrackName +0xe8, IsStart
-//   +0xec, IsEnd +0xed. The CThingGameObject layer is the landed CThingVillage::CThingVillage 0x005299C0 model.
-// Shape: base and TrackName from the init sequence; every other member is cleared in the BODY (its stores follow the
-//   TrackName constructor call), all from one `xor eax,eax`.
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CCharString { public:
-    void* m_pStringData;
-    CCharString();                                 // 0x0099E4B0
-};
-class CThing { public:                                    // 0xc0 bytes
-    virtual void v00();
-    unsigned char _body[0xbc];
-    CThing(long type);                             // 0x005296B0
-};
-class CThingGameObject : public CThing { public:                 // vtable 0x01244F7C
-    virtual void v00();
-    CIntelligentPointer<CThing> m_owner;                   // +0xc0
-    unsigned char       _padc8[0x8];               // +0xc8
-    CThingGameObject(long type) : CThing(type), m_owner() { }
-};
-class CThingTrackNode : public CThingGameObject { public:        // vtable 0x01272CE4
-    virtual void v00();
-    CThingTrackNode* PNextNode;                    // +0xd0
-    CThingTrackNode* PPreviousNode;                // +0xd4
-    unsigned __int64 NextNodeUID;                  // +0xd8
-    unsigned __int64 PreviousNodeUID;              // +0xe0
-    CCharString      TrackName;                    // +0xe8
-    bool             IsStart;                      // +0xec
-    bool             IsEnd;                        // +0xed
-    CThingTrackNode();
-};
+// CThingTrackNode::CThingTrackNode() -- CThingPhysical(10) out of line, the inline CThingGameObject layer (vftable 0x01244F7C, PThingStandingOn
+//   default-constructed at +0xC0), then CThingTrackNode's vftable 0x01272CE4, TrackName (+0xE8) constructed, and the links, UIDs and the
+//   start / end flags cleared in the body from one `xor eax,eax`
+// Leaf: ??0CThingTrackNode@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00837C70, 108 bytes, plain `ret`. Callers: 0x00527360 CThingTrackNode::Alloc (tail jump),
+//   0x008383D0 CThingTrackNode::Create.
+// Port (agent BEH25, 2026-12-06, landing beh24_u4C9030 open list): the local CCharString / CThing / CThingGameObject / CThingTrackNode models ->
+//   the shared headers (the 0x005299C0 CThingVillage ctor's opt-in set). The base call now binds the PDB spelling at 0x005296B0,
+//   ??0CThingPhysical@@QAE@K@Z (Ego_r + FableWin; that address's self), not the local ??0CThing@@QAE@J@Z (NAME_FIXES, BEH24).
+//   ??0CThingTrackNode@@QAE@XZ: Ego_r + FableWin, user-declared public (R1_CTOR_FLAGS), engine/CThingTrackNode.h _CTOR. The new
+//   FABLE_RETAIL_CTHINGTRACKNODE_OVERRIDES declares the vftable's CThingTrackNode slot owners, so the emitted ??_7CThingTrackNode@@6B@ names
+//   retail's slots. The TU includes the destructor row 0x00836D00 (Option S: the same retail TU, thing_track_node 0x00836C50..0x0083852F),
+//   so its ??_GCThingTrackNode inlines ~CThingTrackNode as retail's 0x00838500 does (47 bytes); declared but not defined, the ??_G would be the
+//   28-byte call form.
+#include "../src/compiled/00/83/CThingTrackNode_CThingTrackNode_00836d00.cpp"
 
 CThingTrackNode::CThingTrackNode()
     : CThingGameObject(10)
 {
-    PNextNode = 0;
-    PPreviousNode = 0;
+    NextNode = 0;
+    PreviousNode = 0;
     NextNodeUID = 0;
     PreviousNodeUID = 0;
     IsStart = false;

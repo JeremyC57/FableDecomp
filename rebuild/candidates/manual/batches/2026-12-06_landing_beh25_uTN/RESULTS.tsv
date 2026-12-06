@@ -1,0 +1,7 @@
+address	verdict	old	new	reason
+00837c70	ACCEPT	??0CThingTrackNode@@QAE@XZ	??0CThingTrackNode@@QAE@XZ	agent BEH25 uTN; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00836d00	ACCEPT	??1CThingTrackNode@@UAE@XZ	??1CThingTrackNode@@UAE@XZ	agent BEH25 uTN; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00838500	ACCEPT	??_GCThingTrackNode@@UAEPAXI@Z	??_GCThingTrackNode@@UAEPAXI@Z	agent BEH25 uTN; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00837ce0	ACCEPT	?SerialiseGameState@CThingTrackNode@@QAE_NPAVCPersistContext@@@Z	?SerialiseGameState@CThingTrackNode@@UAE_NAAVCPersistContext@@@Z	agent BEH25 uTN; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008384f0	ACCEPT	?WorldUpdate@CThingTrackNode@@QAE_NXZ	?WorldUpdate@CThingTrackNode@@UAE_NXZ	agent BEH25 uTN; MATCH + test PASS (strict leaf, strict headers)
+00837040	ACCEPT	?DrawIsDrawable@CThingTrackNode@@QAE_NXZ	?DrawIsDrawable@CThingTrackNode@@UBE_NXZ	agent BEH25 uTN; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

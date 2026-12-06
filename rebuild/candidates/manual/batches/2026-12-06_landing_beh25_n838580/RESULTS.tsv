@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00838580	ACCEPT		?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z	agent BEH25 n838580 (new thin row of 0x008385B0); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

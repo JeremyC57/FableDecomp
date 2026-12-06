@@ -2818,7 +2818,8 @@ address	set	witnessed_by_other_row	symbol
 00836580	fablewin	y	?Reset@?$CCountedPointer@VCAnimFilterBase@@@@QAEXPAVCAnimFilterBase@@@Z
 00836670	fablewin	n	?IsEntitySerialisable@CThingDeadCreature@@UBE_NXZ
 00836bd0	fablewin	y	?DrawIsDrawable@CThingSoundEmitter@@UBE_NXZ
-008384e0	fablewin	n	?IsEntitySerialisable@CThingTrackNode@@UBE_NXZ
+008384e0	fablewin	y	?IsEntitySerialisable@CThingTrackNode@@UBE_NXZ
+008384f0	fablewin	y	?WorldUpdate@CThingTrackNode@@UAE_NXZ
 0083ad90	fablewin	n	??1CBase@NHeroStatModifierEvent@@QAE@XZ
 0083af50	fablewin	n	?GetType@CEventHitBy@NEntityEvents@@UBE?AW4EEventType@2@XZ
 0083ce90	fablewin	n	?Release@?$CDefPointer@$$CBVCThingSwitchDef@@@@QAEXXZ

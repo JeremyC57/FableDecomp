@@ -1,0 +1,7 @@
+836d00:	push   esi
+836d01:	mov    esi,ecx
+836d03:	lea    ecx,[esi+0xe8]
+836d09:	mov    DWORD PTR [esi],0x1272ce4
+836d0f:	call   0x99eae0
+836d14:	mov    ecx,esi
+836d16:	pop    esi

@@ -1,12 +1,12 @@
 {
-  "catalog_rows": 58193,
-  "known_functions": 58513,
+  "catalog_rows": 58194,
+  "known_functions": 58514,
   "original_functions": 49568,
-  "landed_known": 58193,
+  "landed_known": 58194,
   "landed_original": 49300,
-  "landed_genuine_known": 58188,
+  "landed_genuine_known": 58189,
   "landed_genuine_original": 49295,
-  "genuine": 57389,
+  "genuine": 57390,
   "retail_asm": 353,
   "toolchain_library": 451,
   "asm_bake": 0,
@@ -14,8 +14,8 @@
   "vendor_library": 9,
   "vendor_source": 606,
   "missing_source": 0,
-  "matched_bytes": 9704504,
-  "matched_bytes_genuine": 9704396,
+  "matched_bytes": 9704546,
+  "matched_bytes_genuine": 9704438,
   "baked_string": 0,
   "landed_baked_string_known": 0,
   "landed_baked_string_original": 0,
@@ -27,10 +27,10 @@
   "unlanded_bytes_estimate": 362552,
   "split": {
     "game": {
-      "known": 53010,
-      "landed": 52728,
-      "landed_genuine": 52725,
-      "matched_bytes_genuine": 9049747,
+      "known": 53011,
+      "landed": 52729,
+      "landed_genuine": 52726,
+      "matched_bytes_genuine": 9049789,
       "unlanded_bytes_estimate": 351026
     },
     "lionhead_library": {

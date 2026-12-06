@@ -1,59 +1,57 @@
-// CThingTrackNode::SerialiseGameState(CPersistContext*) -- outside load modes 1/3 make sure the village-member and standard-physics components exist (around the CThingPhysical base serialise), then transfer the next/previous node UIDs and thing-file ids, the start/end flags and the track name
-// Leaf: ?SerialiseGameState@CThingTrackNode
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00837CE0, length 349 bytes (`ret 4`).
-// Callees: CThing::AddTC(const CCharString&, bool, const CTCParamsBase*) @ 0x004C9D60, CCharString(const char*, long) @ 0x0099EBF0,
-//   ~CCharString @ 0x0099EAE0, CThingPhysical::SerialiseGameState @ 0x006A5AF0, CPersistContext transfers:
-//   Transfer<unsigned __int64> @ 0x0044BB00, Transfer<long> @ 0x00410BE0, Transfer<bool> @ 0x004045C0,
-//   Transfer<CCharString> @ 0x00411010 (the manifest's "Transfer<signed_char>" labels are propagated).
-// Layout: Ego_r.pdb CThingTrackNode minus 0x18 (the retail CThingPhysical sits 0x18 below the PDB, as the landed
-//   CThingSwitch 0x0083C230): NextNodeThingFileID +0xd0, PreviousNodeThingFileID +0xd4 (PDB anonymous unions),
-//   NextNodeUID +0xd8, PreviousNodeUID +0xe0, TrackName +0xe8, IsStart +0xec, IsEnd +0xed. CPersistContext::Mode +0x18.
-// Shape: the mode is read once per test pair; each AddTC name is an implicit conversion temporary in the dead context
-//   slot; the two 64-bit defaults share one 8-byte frame temporary, the long/bool defaults use the dead argument slot.
+// CThingTrackNode::SerialiseGameState(CPersistContext&) -- outside the save modes make sure the village-member component exists, serialise the
+//   CThingPhysical base; on success (again outside the save modes) make sure the standard-physics component exists, then transfer the two node
+//   UIDs, the two node thing-file IDs, the start / end flags (defaults 0 / false) and TrackName
+// Leaf: ?SerialiseGameState@CThingTrackNode@@UAE_NAAVCPersistContext@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00837CE0, 349 bytes, `ret 4`. ??_7CThingTrackNode 0x01272CE4 slot 3.
+//   Callees: CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0 (the AddTC name temporaries), CThing::AddTC 0x004C9D60,
+//   CThingPhysical::SerialiseGameState 0x006A5AF0, CPersistContext::Transfer<unsigned __int64> 0x0044BB00 / <long> 0x00410BE0 / <bool>
+//   0x004045C0 (name, value, default) and the two-argument Transfer<CCharString> 0x00411010.
+// Respell (agent BEH25, 2026-12-06, the 0x00837C70 unit): was the made-up non-virtual ?SerialiseGameState@CThingTrackNode@@QAE_NPAVCPersistContext@@@Z
+//   over local CPersistContext / CThingPhysical / CThingTrackNode models; now Ego_r.pdb (0x0082B900) + FableWin.pdb (0x027FC450)
+//   ?SerialiseGameState@CThingTrackNode@@UAE_NAAVCPersistContext@@@Z (public virtual, engine/CThingTrackNode.h _OVERRIDES) on the shared
+//   engine/CThing.h / CThingPhysical.h / CPersistContext.h. The base call binds 0x006A5AF0's self ?SerialiseGameState@CThingPhysical@@UAE_NAAVCPersistContext@@@Z
+//   (Ego_r + FableWin) qualified; the two-argument TrackName transfer binds Ego_r + FableWin ??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z.
 #define FABLE_RETAIL_CCHARSTRING
-#include "engine/CThing.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS_CTOR
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CTHING_DTOR
+#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_OVERRIDES
+#define FABLE_RETAIL_CTHING_OPERATORDELETE
+#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR
+#define FABLE_RETAIL_CTHINGTRACKNODE
+#define FABLE_RETAIL_CTHINGTRACKNODE_CTOR
+#define FABLE_RETAIL_CTHINGTRACKNODE_OVERRIDES
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#include "fable_string.h"
+#include "engine/CThingTrackNode.h"
+#include "engine/CPersistContext.h"
 
-class CTCBase;
-class CTCParamsBase;
-
-class CPersistContext { public:
-    unsigned char _pad00[0x18];
-    long          Mode;                                 // +0x18
-    template <class T> void Transfer(const char* name, T& value, const T& defaultValue);   // 0x0044BB00 <unsigned __int64> / 0x00410BE0 <long> / 0x004045C0 <bool>
-    template <class T> void Transfer(const char* name, T& value);   // 0x00411010 <CCharString>
-};
-
-class CThingPhysical : public CThing { public:
-    unsigned char _pad00[0x38];   // own members from +0x98
-    bool SerialiseGameState(CPersistContext* context);  // 0x006A5AF0
-};
-
-class CThingTrackNode : public CThingPhysical { public:
-    long             NextNodeThingFileID;               // +0xd0
-    long             PreviousNodeThingFileID;           // +0xd4
-    unsigned __int64 NextNodeUID;                       // +0xd8
-    unsigned __int64 PreviousNodeUID;                   // +0xe0
-    CCharString      TrackName;                         // +0xe8
-    bool             IsStart;                           // +0xec
-    bool             IsEnd;                             // +0xed
-    bool SerialiseGameState(CPersistContext* context);
-};
-
-bool CThingTrackNode::SerialiseGameState(CPersistContext* context)
+bool CThingTrackNode::SerialiseGameState(CPersistContext& context)
 {
-    if (context->Mode != 1 && context->Mode != 3)
+    if (!context.IsSaving())
         AddTC("CTCVillageMember", false, 0);
-    if (CThingPhysical::SerialiseGameState(context))
-    {
-        if (context->Mode != 1 && context->Mode != 3)
+    if (CThingPhysical::SerialiseGameState(context)) {
+        if (!context.IsSaving())
             AddTC("CTCPhysicsStandard", false, 0);
-        context->Transfer<unsigned __int64>("NextNodeUID", NextNodeUID, 0);
-        context->Transfer<unsigned __int64>("PreviousNodeUID", PreviousNodeUID, 0);
-        context->Transfer<long>("NextNodeThingFileID", NextNodeThingFileID, 0);
-        context->Transfer<long>("PreviousNodeThingFileID", PreviousNodeThingFileID, 0);
-        context->Transfer("IsStart", IsStart, false);
-        context->Transfer("IsEnd", IsEnd, false);
-        context->Transfer("TrackName", TrackName);
+        context.Transfer<unsigned __int64>("NextNodeUID", NextNodeUID, 0);
+        context.Transfer<unsigned __int64>("PreviousNodeUID", PreviousNodeUID, 0);
+        context.Transfer<long>("NextNodeThingFileID", NextNodeThingFileID, 0);
+        context.Transfer<long>("PreviousNodeThingFileID", PreviousNodeThingFileID, 0);
+        context.Transfer<bool>("IsStart", IsStart, false);
+        context.Transfer<bool>("IsEnd", IsEnd, false);
+        context.Transfer("TrackName", TrackName);
         return true;
     }
     return false;
