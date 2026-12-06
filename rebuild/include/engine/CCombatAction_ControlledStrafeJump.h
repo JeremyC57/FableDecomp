@@ -17,6 +17,11 @@
 class CSoundPair;
 class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_CCOMBATACTION_CONTROLLEDSTRAFEJUMP_C3DVECTOR_MEMBERS
+#include "engine/C3DVector.h"
+class CThingCreatureBase;
+class CThing;
+#endif
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCombatAction_ControlledStrafeJump : public CCombatActionBase {
@@ -29,25 +34,41 @@ public:
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x0085C2F0 ?IsToFaceTarget@CCombatAction_ControlledStrafeJump@@UBE_NXZ
     virtual float GetIsToFaceTargetCone() const;                          // slot 78 0x0085C300 ?GetIsToFaceTargetCone@CCombatAction_ControlledStrafeJump@@UBEMXZ
 public:
+#ifdef FABLE_RETAIL_CCOMBATACTION_CONTROLLEDSTRAFEJUMP_C3DVECTOR_MEMBERS
+    // Opt-in (DEF11, 2026-12-06, row 0x0085C190; DEF7 ruling 2): the two facings typed as their Ego_r.pdb / FableWin.pdb C3DVector (12 bytes,
+    // X/Y/Z; same offsets, so no layout change) and the PDB ctor
+    // ??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z (Ego_r.pdb + FableWin.pdb, public, user-declared;
+    // retail 0x0085C190), declaration only. Needs engine/C3DVector.h.
+    CCombatAction_ControlledStrafeJump(CThingCreatureBase& owner, CThing& target, const C3DVector& requiredFacing,
+                                       const C3DVector& originalFacing);
+    C3DVector     RequiredFacing;                            // +0x114
+    C3DVector     OriginalFacing;                            // +0x120
+#else
     float         RequiredFacing_X;                          // +0x114 C3DVector::X
     float         RequiredFacing_Y;                          // +0x118 C3DVector::Y
     float         RequiredFacing_Z;                          // +0x11c C3DVector::Z
     float         OriginalFacing_X;                          // +0x120 C3DVector::X
     float         OriginalFacing_Y;                          // +0x124 C3DVector::Y
     float         OriginalFacing_Z;                          // +0x128 C3DVector::Z
+#endif
     bool          AddedRollMode;                             // +0x12c
     unsigned char _pad_0x12d[0x3];                           // +0x12d
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatAction_ControlledStrafeJump) == 0x130);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_ControlledStrafeJump, RequiredFacing_X) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_ControlledStrafeJump, RequiredFacing_Y) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_ControlledStrafeJump, RequiredFacing_Z) == 0x11c);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_ControlledStrafeJump, OriginalFacing_X) == 0x120);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_ControlledStrafeJump, OriginalFacing_Y) == 0x124);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_ControlledStrafeJump, OriginalFacing_Z) == 0x128);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_ControlledStrafeJump, AddedRollMode) == 0x12c);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_ControlledStrafeJump, _pad_0x12d) == 0x12d);
+FABLE_STATIC_ASSERT_AT(42, sizeof(CCombatAction_ControlledStrafeJump) == 0x130);
+#ifdef FABLE_RETAIL_CCOMBATACTION_CONTROLLEDSTRAFEJUMP_C3DVECTOR_MEMBERS
+FABLE_STATIC_ASSERT(offsetof(CCombatAction_ControlledStrafeJump, RequiredFacing) == 0x114);
+FABLE_STATIC_ASSERT(offsetof(CCombatAction_ControlledStrafeJump, OriginalFacing) == 0x120);
+#else
+FABLE_STATIC_ASSERT_AT(43, offsetof(CCombatAction_ControlledStrafeJump, RequiredFacing_X) == 0x114);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CCombatAction_ControlledStrafeJump, RequiredFacing_Y) == 0x118);
+FABLE_STATIC_ASSERT_AT(45, offsetof(CCombatAction_ControlledStrafeJump, RequiredFacing_Z) == 0x11c);
+FABLE_STATIC_ASSERT_AT(46, offsetof(CCombatAction_ControlledStrafeJump, OriginalFacing_X) == 0x120);
+FABLE_STATIC_ASSERT_AT(47, offsetof(CCombatAction_ControlledStrafeJump, OriginalFacing_Y) == 0x124);
+FABLE_STATIC_ASSERT_AT(48, offsetof(CCombatAction_ControlledStrafeJump, OriginalFacing_Z) == 0x128);
+#endif
+FABLE_STATIC_ASSERT_AT(49, offsetof(CCombatAction_ControlledStrafeJump, AddedRollMode) == 0x12c);
+FABLE_STATIC_ASSERT_AT(50, offsetof(CCombatAction_ControlledStrafeJump, _pad_0x12d) == 0x12d);
 #else
 #pragma pack(push, 1)
 class CCombatAction_ControlledStrafeJump {

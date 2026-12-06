@@ -411321,6 +411321,14 @@ $catalog = @(
         TestSource = '00/4c/CThing_Alloc_004cd4d0_test.cpp'
         PassPattern = '004cd4d0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0062d3d0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureRoll_0062d3d0.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureRoll_0062d3d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
+        PassPattern = '0062d3d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

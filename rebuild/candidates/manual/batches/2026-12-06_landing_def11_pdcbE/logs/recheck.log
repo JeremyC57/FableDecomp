@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00434540   RELOCATION_MATCH PASS   Alloc
+0062fe60   RELOCATION_MATCH PASS   CUIDef
+006303c0   RELOCATION_MATCH PASS   CUIDef
+00f29fa0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 4
+  00434540 RELOCATION_MATCH CEngineVideoOptionsDef::?Alloc@CEngineVideoOptionsDef@@SIPAVCDefClassBase@@XZ
+  0062fe60 RELOCATION_MATCH NUISystem::CUIDef::??0CUIDef@NUISystem@@QAE@XZ
+  006303c0 RELOCATION_MATCH NUISystem::CUIDef::??0CUIDef@NUISystem@@QAE@ABV01@@Z
+  00f29fa0 RELOCATION_MATCH CRegionScriptDef::?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ

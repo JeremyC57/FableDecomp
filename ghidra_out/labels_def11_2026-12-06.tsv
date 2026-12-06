@@ -1,0 +1,4 @@
+address	name	evidence
+0085c190	CCombatAction_ControlledStrafeJump::CCombatAction_ControlledStrafeJump	Landed self (PDB name sets), landing_def11
+0085c310	CCombatAction_ControlledStrafeJump::`scalar deleting destructor'	Landed self (PDB name sets), landing_def11
+0062d3d0	CWorld::EAControlledCreatureRoll	Landed self (PDB name sets), landing_def11

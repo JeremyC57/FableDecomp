@@ -1,0 +1,2 @@
+address	class	verdict	reason or blocker	header(s) touched
+0062d3d0	CWorld	RELOCATION_MATCH	strict headers + strict leaf, test PASS, no RELOC_IDENTITY / WARN; graded with FABLE_ROOT = a symlink sandbox holding runs/csj (owner 0x0085C190 under its PDB name, the csj header): LAND AFTER csj; pk 0 NEQ (17 NOADDR inline COMDATs); vtgate 0 vftables; relsym 1 = the new descriptive global (TABLE_ADDS.tsv)	none of its own (needs runs/csj HEADERS/engine/CCombatAction_ControlledStrafeJump.h)

@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0085c190	ACCEPT	??0CCombatAction_ControlledStrafeJump@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVC3DVector@@2@Z (row-local model, short Leaf line)	??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z	NAME_FIXES (DEF6 b1) / DEF7 ruling 2: port onto the granted header with C3DVector members (add-only opt-in); unblocks 0x0062D3D0
+0085c310	ACCEPT	?CCombatAction_ControlledStrafeJump_scalar_deleting_destructor@@YIPAXPAVCCombatAction_ControlledStrafeJump@@HI@Z (free stand-in)	??_GCCombatAction_ControlledStrafeJump@@UAEPAXI@Z	the owner now emits the PDB-named slot-0 copy (retail bytes); Option S thin row so the address carries it (FableWin + Ego_d)

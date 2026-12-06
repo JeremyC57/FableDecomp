@@ -1,0 +1,51 @@
+# ??_GCParentDefClassBase@@UAEPAXI@Z (col 3) and ??1CParentDefClassBase@@UAE@XZ (col 4) in every landed source that names the class (DEF11, 2026-12-06, worktree wt_DEF11 d8bf7d44df)
+# scope (what was compiled): every rebuild/src/compiled source that names CParentDefClassBase or defines FABLE_RETAIL_DEF_CLASS_BASE_CTORS (657 = 643 + 14). Inference, not scanned:
+#   no header under rebuild/include defines FABLE_RETAIL_DEF_CLASS_BASE_CTORS, so a TU emitting the inline-ctor vftable names one of the two itself). Each compiled with base flags + its // Flags line
+#   (gen/scan1.sh; 9 sources whose clang pre-check false-fails were compiled by cl directly), hashed with $S/w23/tools/symeq.py (llvm-objdump -d -r). 657/657 compiled.
+# HEAD result (??_G): 25 emitters: 20 x 954b80ceb747 (19 insns = the owner 0x00430370's = retail 0x004303F0's), 2 x 54e2a59560ff (11, CUIDef ctors 0x0062FE60 / 0x006303C0),
+#   2 x c6fe44f496ab (14, row-local inline ~CParentDefClassBase: 0x00434540 CEngineVideoOptionsDef::Alloc, 0x00F29FA0 CRegionScriptDef::Alloc), 1 x fd539db3b0c2
+#   (20, row-local user-declared dtor storing ??_7CParentDefClassBase: 0x006772D0 CThingBaseDef::CThingBaseDef). 632 TUs define neither or only ??1. 0x00625160 compiles (identical).
+# After run pdcbE (0x0062FE60 / 0x006303C0 moved to FABLE_RETAIL_CPARENTDEFCLASSBASE, 0x00434540 / 0x00F29FA0 ported to the shared headers): all four 954b80ceb747.
+# Residual: 0x006772D0 (fd539db3b0c2) -> pdcbG stays HELD (HEADER_REQUESTS: engine/CThingComponentSet.h ctor, BEH set).
+# ??1 copies (pre-existing, name already bound to 0x00430300): f476d3e250ae (12) x 30 incl. the owner and 0x00430300 itself; 9a04bca94800 (1: jmp ??1CResource) x 4; 601b65edcc3d (7) x 2; b9c1042d09c6 (13) x 1
+source	status	??_G	??1
+CBlurredAttitudesDefVector_Mfillinsert_0067cc50	OK	nosym:insns=0	f476d3e250ae:insns=12
+CBlurredAttitudesDef_CBlurredAttitudesDef_0067c370	OK	nosym:insns=0	f476d3e250ae:insns=12
+CBlurredAttitudesDef_CBlurredAttitudesDef_0067c4d0	OK	nosym:insns=0	9a04bca94800:insns=1
+CBlurredAttitudesDef_scalardeletingdestructor_0067c520	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CCardDef_CCardDef_007d7950	OK	nosym:insns=0	f476d3e250ae:insns=12
+CConfigOptionsDefaultsDef_Alloc_00434660	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CConfigOptionsDefaultsDef_CConfigOptionsDefaultsDef_00434240	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CControlsDef_Alloc_00432180	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CControlsDef_CControlsDef_00430430	OK	nosym:insns=0	9a04bca94800:insns=1
+CControlsDef_CControlsDef_004304a0	OK	nosym:insns=0	f476d3e250ae:insns=12
+CCutsceneDef_CCutsceneDef_00f29dc0	OK	nosym:insns=0	f476d3e250ae:insns=12
+CDefClassBase_CDefClassBase_0042d9e0	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CDefClassBase_scalardeletingdestructor_0042dab0	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CEngineDef_Alloc_004343f0	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CEngineDef_CEngineDef_00433f90	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CEngineVideoOptionsDef_Alloc_00434540	OK	c6fe44f496ab:insns=14	601b65edcc3d:insns=7
+CEngineVideoOptionsDef_CEngineVideoOptionsDef_004340d0	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CFrontEndDef_Alloc_00433080	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CFrontEndDef_CFrontEndDef_00431df0	OK	nosym:insns=0	9a04bca94800:insns=1
+COpinionReactionManagerDef_COpinionReactionManagerDef_00678460	OK	nosym:insns=0	f476d3e250ae:insns=12
+COpinionReactionManagerDef_COpinionReactionManagerDef_00679560	OK	nosym:insns=0	9a04bca94800:insns=1
+CParentDefClassBase_CParentDefClassBase_00430300	OK	nosym:insns=0	f476d3e250ae:insns=12
+CParentDefClassBase_CParentDefClassBase_00430370	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CRegionScriptDef_Alloc_00f29fa0	OK	c6fe44f496ab:insns=14	601b65edcc3d:insns=7
+CRegionScriptDef_CRegionScriptDef_00f29c10	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CRegionScriptDef_GetSizeofClass_00f29c50	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CScriptDef_CScriptDef_00f29530	OK	nosym:insns=0	f476d3e250ae:insns=12
+CScriptDef_operator_00f2a250	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+CThingBaseDef_CThingBaseDef_006772d0	OK	fd539db3b0c2:insns=20	b9c1042d09c6:insns=13
+CThingCreatureDef_CThingCreatureDef_00671100	OK	nosym:insns=0	f476d3e250ae:insns=12
+NUISystemCUIDef_CUIDef_0062fe60	OK	54e2a59560ff:insns=11	nosym:insns=0
+NUISystemCUIDef_CUIDef_006303c0	OK	54e2a59560ff:insns=11	nosym:insns=0
+NUISystemCUIIconsDef_Alloc_00432e00	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+NUISystemCUIIconsDef_CUIIconsDef_00431be0	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+NUISystemCUIIconsDef_scalardeletingdestructor_00431dd0	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+NUISystemCUIMiscThingsDef_CUIMiscThingsDef_004304e0	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+NUISystemCUIStateDef_scalardeletingdestructor_00625160	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+stdvectorCBlurredAttitudesDef_resize_0067d610	OK	954b80ceb747:insns=19	f476d3e250ae:insns=12
+stdvector_Mfillinsert_00632ff0	OK	nosym:insns=0	f476d3e250ae:insns=12
+# (all other sources: nosym nosym)

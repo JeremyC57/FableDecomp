@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?g_RollingWithProjectileWeaponEnabled@@3_NA	013b86e6	0062d3d0	descriptive (DESCRIPTIVE_NAMES.tsv); `mov al,[0x013B86E6]` at 0x0062D50C; no other landed source reads the byte

@@ -29,6 +29,7 @@
 #define FABLE_RETAIL_CVECTORMAP_CTOR
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #define FABLE_PDCB_TYPED_MEMBERS
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
 #include "engine/CDefString.h"
 #include "engine/CVectorMap.h"
 #include "engine/NUISystem_CUIStateDef.h"

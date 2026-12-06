@@ -1,0 +1,4 @@
+# written 2026-12-06 by agent DEF11 BEFORE landing, measured: naming_status --dump-rec of wt_DEF11 (d8bf7d44df) v a symlink sandbox (gen/trk.py) with rows/0085c190.cpp, rows/0085c310.cpp and HEADERS/engine/CCombatAction_ControlledStrafeJump.h
+address	from	to	why
+0085c190	agree_unverified	agree_pdb	self leaf = the PDB reference-form ctor (Ego_r + FableWin) instead of the pointer form
+0085c310	rtti_identified	agree_pdb	self leaf = ??_GCCombatAction_ControlledStrafeJump@@UAEPAXI@Z (FableWin + Ego_d), slot 0 of ??_7CCombatAction_ControlledStrafeJump@@6B@

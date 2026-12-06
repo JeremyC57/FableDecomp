@@ -11131,3 +11131,5 @@ line	tag	address	correct_symbol	status	other_spellings
 14029	PRIORITY beh12	008fff18	??_GCAIStateGroup_CleanHouse@@UAEPAXI@Z	closed	
 14030	PRIORITY beh13	013b8a20	?NoThings@CThing@@2JA	open	?g_thingCount@@3JA
 14031	PRIORITY def12	01230ba0	??_7CDefPointeeBase@@6B@	partial	?CHairCardDef_vftable@@3QAXA || ?CPhysicsDef_vftable@@3QAXA || ?CTCInventoryItem_vftable@@3QBXB || ?CThingMultiArrowShotDef_vftable@@3PBXB || ?HHQ_vtbl@@3HA || ?PTR__vector_deleting_destructor__01230ba0@@3PAXA || ?WaypointDestroyVtbl_01230ba0@@3QBQAXB || ?g_CAICreatureWillPowerIndicatorDef_vftable@@3QAXA || ?g_CActivateQuestDef_vftable@@3QAXA || ?g_CBedDef_vftable@@3QAXA || ?g_CBettingDef_vftable@
+14032	PRIORITY beh14	013b8a20	?NoThings@CThing@@2JA	open	?g_thingCount@@3JA
+14033	PRIORITY beh14	00a372d0	??0CClass@@QAE@AAVCClassFactory@@K_N@Z	closed	

@@ -23,6 +23,16 @@ public:
     bool Enable2DDisplacement, Enable3DDisplacement, EnableGlow, EnableRadialBlur;
     bool EnableWaterReflection, EnableWeatherEffects, EnableColourFilter, EnableRepeatedMeshes;
     float WeatherDensity;
+#ifdef FABLE_RETAIL_CENGINEVIDEOOPTIONSDEF_PARENT_OVERRIDES
+    // Opt-in (DEF11, 2026-12-06, row 0x00434540 CEngineVideoOptionsDef::Alloc; use with _PASS22_FIELDS): the def overrides, declarations
+    // only (no layout change). Ego_r.pdb + FableWin.pdb: ?Alloc@CEngineVideoOptionsDef@@SIPAVCDefClassBase@@XZ (public static),
+    // Transfer / Copy / GetSizeofClass (public virtual; GetSizeofClass 0x00434110, Copy 0x00434440). Both PDBs' type records mark the
+    // default ctor, copy ctor, operator= and the virtual dtor compiler-generated (R1: not declared).
+    static class CDefClassBase* FABLE_FASTCALL Alloc();
+    virtual void Transfer(class CPersistContext&);
+    virtual void Copy(const class CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #else
 #include "engine/CDefClassBase.h"

@@ -12849,9 +12849,9 @@ address	symbol	status	leaf_given
 0085bcb0	?Clone@CCreatureActionHero180RunningTurn@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 0085bce0	??0CCreatureActionHero180RunningTurn@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCreatureActionHero180RunningTurn@
 0085bd20	?Clone@CCreatureActionHeroRunningStop@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
-0085c190	??0CCombatAction_ControlledStrafeJump@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVC3DVector@@2@Z	RELOCATION_MATCH	??0CCombatAction_ControlledStrafeJump
+0085c190	??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z	RELOCATION_MATCH	??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z
 0085c2f0	?IsToFaceTarget@CCombatAction_ControlledStrafeJump@@UBE_NXZ	MATCH	?IsToFaceTarget@CCombatAction_ControlledStrafeJump@@UBE_NXZ
-0085c310	?CCombatAction_ControlledStrafeJump_scalar_deleting_destructor@@YIPAXPAVCCombatAction_ControlledStrafeJump@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0085c310	??_GCCombatAction_ControlledStrafeJump@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCombatAction_ControlledStrafeJump@@UAEPAXI@Z
 0085c330	?Clone@CCombatAction_ControlledStrafeJump@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 0085c360	??0CCombatAction_ControlledStrafeJump@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCombatAction_ControlledStrafeJump
 0085c950	??0?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z	RELOCATION_MATCH	??0
@@ -29229,3 +29229,7 @@ address	symbol	status	leaf_given
 008ff28d	??0CAIStateGroup_MinionSitAtWork@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionSitAtWork@@QAE@XZ
 0090215c	?Alloc@CAIStateGroup_MinionSitAtWork@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionSitAtWork@@SIPAVCAIStateGroupBase@@XZ
 006f5700	?IsUsingAnimationMovement@CCombatAction_GenericStrikeResponseBase@@MBE_NXZ	RELOCATION_MATCH	?IsUsingAnimationMovement@CCombatAction_GenericStrikeResponseBase@@MBE_NXZ
+00434540	?Alloc@CEngineVideoOptionsDef@@SIPAVCDefClassBase@@XZ	RELOCATION_MATCH	?Alloc@CEngineVideoOptionsDef@@SIPAVCDefClassBase@@XZ
+0062fe60	??0CUIDef@NUISystem@@QAE@XZ	RELOCATION_MATCH	??0CUIDef@NUISystem@@QAE@XZ
+006303c0	??0CUIDef@NUISystem@@QAE@ABV01@@Z	RELOCATION_MATCH	??0CUIDef@NUISystem@@QAE@ABV01@@Z
+00f29fa0	?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ	RELOCATION_MATCH	?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ

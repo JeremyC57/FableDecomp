@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+0062fe60	ACCEPT	??0CUIDef@NUISystem@@QAE@XZ	??0CUIDef@NUISystem@@QAE@XZ	ruling 2 (pdcbG unit): the TU ??_G copy becomes the owner 0x00430370 one (symeq 954b80ceb747); own bytes identical; HEAD test passes | coordinator: self unchanged ((declared ~CParentDefClassBase: 11-insn ??_GCParentDefClassBase copy))
+006303c0	ACCEPT	??0CUIDef@NUISystem@@QAE@ABV01@@Z	??0CUIDef@NUISystem@@QAE@ABV01@@Z	as 0x0062FE60 | coordinator: self unchanged ((as 0x0062FE60))
+00434540	ACCEPT	?Alloc@CEngineVideoOptionsDef@@SIPAVCDefClassBase@@XZ	?Alloc@CEngineVideoOptionsDef@@SIPAVCDefClassBase@@XZ	NF532-4 emitter found by the 657-source scan; port (R522-7); strict RM PASS | coordinator: self unchanged ((row-local hierarchy; strict HEADER_POLICY; 14-insn ??_G copy))
+00f29fa0	ACCEPT	?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ	?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ	as 0x00434540 | coordinator: self unchanged ((as 0x00434540))

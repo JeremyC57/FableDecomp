@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?Transfer@CEngineVideoOptionsDef@@UAEXAAVCPersistContext@@@Z	00434120	00434540	HP26 slot witness: ??_7CEngineVideoOptionsDef@@6B@ slot 18 emitted by landed row 00434540 (self; target agree_pdb)
+add	?Copy@CEngineVideoOptionsDef@@UAEXPBVCDefClassBase@@@Z	00434440	00434540	HP26 slot witness: ??_7CEngineVideoOptionsDef@@6B@ slot 19 emitted by landed row 00434540 (self; target agree_pdb)
+add	?Copy@CUIDef@NUISystem@@UAEXPBVCDefClassBase@@@Z	00631710	0062fe60	HP26 slot witness: ??_7CUIDef@NUISystem@@6B@ slot 19 emitted by landed row 0062fe60 (self; target agree_pdb)
+add	?Transfer@CUIDef@NUISystem@@UAEXAAVCPersistContext@@@Z	00631c60	0062fe60	HP26 slot witness: ??_7CUIDef@NUISystem@@6B@ slot 18 emitted by landed row 0062fe60 (self; target agree_pdb)

@@ -25608,7 +25608,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0085c190	CCombatAction_ControlledStrafeJump	CCombatAction_ControlledStrafeJump	__thiscall	undefined	5	CCombatAction_ControlledStrafeJump *,CThingCreatureBase *,CThing *,C3DVector *,C3DVector *	0	yes	accepted									
 0085c2f0	IsToFaceTarget	CCombatAction_ControlledStrafeJump	__thiscall	bool	1	CCombatAction_ControlledStrafeJump *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\85\CCombatActionControlledStrafeJump_IsToFaceTarget_0085c2f0.cpp
 0085c300	GetIsToFaceTargetCone	CCombatAction_ControlledStrafeJump	__thiscall	float	1	CCombatAction_ControlledStrafeJump *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\85\CCombatActionControlledStrafeJump_GetIsToFaceTargetCone_0085c300.cpp
-0085c310	`scalar_deleting_destructor'	CCombatAction_ControlledStrafeJump	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\85\CLandscapeBackgroundPatch_vectordeletingdestructor_0085c310.cpp
+0085c310	`scalar deleting destructor'	CCombatAction_ControlledStrafeJump	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\85\CLandscapeBackgroundPatch_vectordeletingdestructor_0085c310.cpp
 0085c330	Clone	CCombatAction_ControlledStrafeJump	__thiscall	CCreatureActionBase *	1	CCombatAction_ControlledStrafeJump *	1	yes	accepted									
 0085c360	CCombatAction_ControlledStrafeJump	CCombatAction_ControlledStrafeJump	__thiscall	undefined	2	CCombatAction_ControlledStrafeJump *,CCombatAction_ControlledStrafeJump *	0	yes	accepted									
 0085c450	OnDie	NCameraModes::CMoveOnCylinder	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -58508,3 +58508,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00902532	CAIStateGroup_LightWorkCandle::Alloc	CAIStateGroup_LightWorkCandle	unknown	undefined	0		0			discovered	function_partition							
 008ffef4	CAIStateGroup_CleanHouse::Alloc	CAIStateGroup_CleanHouse	unknown	undefined	0		0			discovered	function_partition							
 004cd4d0	CThing::Alloc	CThing	unknown	undefined	0		0			discovered	function_partition							
+0062d3d0	CWorld::EAControlledCreatureRoll	CWorld	unknown	undefined	0		0			discovered	function_partition							

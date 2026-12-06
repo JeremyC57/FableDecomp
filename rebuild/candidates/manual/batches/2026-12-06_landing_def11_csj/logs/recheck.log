@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0085c190   RELOCATION_MATCH PASS   CCombatAction_ControlledStrafeJump
+
+WINS: 1
+  0085c190 RELOCATION_MATCH CCombatAction_ControlledStrafeJump::??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+0085c310   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  0085c310 RELOCATION_MATCH CCombatAction_ControlledStrafeJump::??_GCCombatAction_ControlledStrafeJump@@UAEPAXI@Z

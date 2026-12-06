@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+add	?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	00856190	0085c190	HP26 slot witness: ??_7CCombatAction_ControlledStrafeJump@@6B@ slot 28 emitted by landed row 0085c190 (self; target agree_pdb)
+add	?IsBlockCounter@CCombatActionBase@@MBE_NXZ	008562d0	0085c190	HP26 slot witness: ??_7CCombatAction_ControlledStrafeJump@@6B@ slot 20 emitted by landed row 0085c190 (self; target agree_pdb)
+add	?IsVitalStrike@CCombatActionBase@@MBE_NXZ	008562e0	0085c190	HP26 slot witness: ??_7CCombatAction_ControlledStrafeJump@@6B@ slot 18 emitted by landed row 0085c190 (self; target agree_pdb)
+add	?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ	00856300	0085c190	HP26 slot witness: ??_7CCombatAction_ControlledStrafeJump@@6B@ slot 59 emitted by landed row 0085c190 (self; target agree_pdb)
+add	?IsOverrideableByActionOfSamePriority@CCombatAction_ControlledStrafeJump@@UBE_NXZ	0085bd60	0085c190	HP26 slot witness: ??_7CCombatAction_ControlledStrafeJump@@6B@ slot 24 emitted by landed row 0085c190 (self; target agree_pdb)
+add	?Initialise@CCombatAction_ControlledStrafeJump@@UAEXXZ	0085bd70	0085c190	HP26 slot witness: ??_7CCombatAction_ControlledStrafeJump@@6B@ slot 12 emitted by landed row 0085c190 (self; target agree_pdb)
+add	?FrameUpdate@CCombatAction_ControlledStrafeJump@@UAEXXZ	0085c0b0	0085c190	HP26 slot witness: ??_7CCombatAction_ControlledStrafeJump@@6B@ slot 56 emitted by landed row 0085c190 (self; target agree_pdb)
+add	?FinishAction@CCombatAction_ControlledStrafeJump@@UAEXXZ	0085c120	0085c190	HP26 slot witness: ??_7CCombatAction_ControlledStrafeJump@@6B@ slot 4 emitted by landed row 0085c190 (self; target agree_pdb)
+add	?IsToFaceTarget@CCombatAction_ControlledStrafeJump@@UBE_NXZ	0085c2f0	0085c190	HP26 slot witness: ??_7CCombatAction_ControlledStrafeJump@@6B@ slot 73 emitted by landed row 0085c190 (self; target agree_pdb)
+add	?GetIsToFaceTargetCone@CCombatAction_ControlledStrafeJump@@UBEMXZ	0085c300	0085c190	HP26 slot witness: ??_7CCombatAction_ControlledStrafeJump@@6B@ slot 78 emitted by landed row 0085c190 (self; target agree_pdb)
+add	?Clone@CCombatAction_ControlledStrafeJump@@UBEPAVCCreatureActionBase@@XZ	0085c330	0085c190	HP26 slot witness: ??_7CCombatAction_ControlledStrafeJump@@6B@ slot 11 emitted by landed row 0085c190 (self; target agree_pdb)

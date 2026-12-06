@@ -1,20 +1,27 @@
-// CRegionScriptDef::Alloc() -- Allocate a definition with its default base state.
+// CRegionScriptDef::Alloc() -- the def factory: new CRegionScriptDef (operator new 0x00BFEA1A, 0x4C bytes) with the compiler-generated default constructor inlined
 // Leaf: ?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ
-// Identity: proven. Own factory allocates76 bytes, calls CResource ctor009fbec0, sets packed parent fields and vtable012fb630. Vtable shared with named ctor00f29c10 and registration00f2a1a8; PDB original static __fastcall Alloc()->CDefClassBase*, original full derived fields, parent packed57 with first own field60. No target generated header exists. Unused slots2..17 are explicitly descriptive; original full virtual ownership not claimed.
-// Layout: genuine CIV/Resource/Def/Parent hierarchy and typed STLport base/proxy, vector12, map16. CResource28, CDefClassBase37, Parent57; original fields follow. Default base ctor does not initialize GlobalIndex or definition-specific fields.
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-#endif
-class CIVCountedPointeeBase{public:CIVCountedPointeeBase():IVRefCount(1){}virtual ~CIVCountedPointeeBase(){}virtual void Delete()const;mutable unsigned long IVRefCount;};
-class CResourceList;class CResource:public CIVCountedPointeeBase{public:CResourceList* ResourceList;CResource* PrevResource;CResource* NextResource;unsigned long ResourceSize,LastUsedFrame;CResource();virtual ~CResource();};class CDefPointeeBase:public CResource{public:virtual void Delete()const;};
-namespace std{template<class K,class V>struct pair{K first;V second;};template<class T>class allocator{};template<class V,class T,class A>class _STLP_alloc_proxy:public A{public:V _M_data;_STLP_alloc_proxy(const A& a,V p):A(a),_M_data(p){}};template<class T,class A>class _Vector_base{protected:T* _M_start;T* _M_finish;_STLP_alloc_proxy<T*,T,A> _M_end_of_storage;_Vector_base(const A& a):_M_start(0),_M_finish(0),_M_end_of_storage(a,0){}};template<class T,class A=allocator<T> >class vector:protected _Vector_base<T,A>{public:vector(const A& a=A()):_Vector_base<T,A>(a){}~vector();bool empty()const{return this->_M_start==this->_M_finish;}};}
-template<class T>class CArray:public std::vector<T>{};template<class K,class V>class CKeyPairCompareLess{};template<class K,class V,class CompareType=CKeyPairCompareLess<K,V> >class CVectorMap{public:CArray<std::pair<K,V> > Data;CompareType Compare;bool Dirty;CVectorMap():Dirty(false){}};
-class CDefinitionManager;class CPersistContext;class CDefString{public:long TablePos;CDefString():TablePos(-1){}};
-#pragma pack(push,1)
-class CDefClassBase:public CDefPointeeBase{public:class CSubDefInfo;CDefinitionManager* PDefManager;unsigned long GlobalIndex;unsigned char Setup:1;unsigned char Template:1;unsigned char DefaultValsApplied:1;private:friend class CParentDefClassBase;CDefClassBase():PDefManager(0),Setup(0),Template(0),DefaultValsApplied(0){}public:virtual void UnknownDefSlot2(){}virtual void UnknownDefSlot3(){}virtual void UnknownDefSlot4(){}virtual void UnknownDefSlot5(){}virtual void UnknownDefSlot6(){}virtual void UnknownDefSlot7(){}virtual void UnknownDefSlot8(){}virtual void UnknownDefSlot9(){}virtual void UnknownDefSlot10(){}virtual void UnknownDefSlot11(){}virtual void UnknownDefSlot12(){}virtual void UnknownDefSlot13(){}virtual void UnknownDefSlot14(){}virtual void UnknownDefSlot15(){}virtual void UnknownDefSlot16(){}virtual void UnknownDefSlot17(){} virtual unsigned long GetSizeofClass()=0;virtual void Copy(const CDefClassBase*)=0;virtual void Transfer(CPersistContext&)=0;};class CParentDefClassBase:public CDefClassBase{public:CDefString InstantiationName;CVectorMap<unsigned long,CDefClassBase::CSubDefInfo> SubDefInfoMap;};
-#pragma pack(pop)
-class CRegionScriptDef:public CParentDefClassBase{public:long RandomVillagerMax;long RandomGuardMax;long RandomBanditMax;long RegionDangerLevel;virtual unsigned long GetSizeofClass(){return sizeof(CRegionScriptDef);}virtual void Copy(const CDefClassBase*);virtual void Transfer(CPersistContext&);static CDefClassBase* __fastcall Alloc();};CDefClassBase* __fastcall CRegionScriptDef::Alloc(){return new CRegionScriptDef;}
-#ifdef _MSC_VER
-typedef char ExactOwnerSize[sizeof(CRegionScriptDef)==76?1:-1];typedef char ExactParentSize[sizeof(CParentDefClassBase)==57?1:-1];
-#endif
+// Retail: Fable.exe @ 0x00F29FA0, 73 bytes, static __fastcall, plain `ret`. Identity: ?Alloc@CRegionScriptDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb +
+//   FableWin.pdb); vftable 0x012FB630 (RTTI .?AVCRegionScriptDef@@ : CParentDefClassBase, shared with the ctor 0x00F29C10); push 0x4C = sizeof(CRegionScriptDef).
+// Shape: `return new CRegionScriptDef;` -- the new-expression's null test, then the inlined implicit ctor: CResource::CResource() 0x009FBEC0, the inline
+//   CDefClassBase / CParentDefClassBase ctors, the vftable store; the four own longs stay uninitialised.
+// Model (DEF11 port, 2026-12-06): the shared engine/CRegionScriptDef.h (FABLE_RETAIL_CREGIONSCRIPTDEF_IMPLICIT_ASSIGN: both PDBs mark operator=, the ctors
+//   and the virtual dtor compiler-generated) over CParentDefClassBase.h with FABLE_RETAIL_CPARENTDEFCLASSBASE (R1 implicit dtor); same form as the landed
+//   CFrontEndDef::Alloc 0x00433080. Replaces the row-local hierarchy whose inline ~CParentDefClassBase emitted a 14-instruction
+//   ??_GCParentDefClassBase@@UAEPAXI@Z copy (retail's 0x004303F0 is the 19-instruction one, pdcbG).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#define FABLE_RETAIL_CREGIONSCRIPTDEF_IMPLICIT_ASSIGN
+#include "fable_string.h"
+#include "engine/CDefString.h"
+#include "engine/CVectorMap.h"
+#define FABLE_PDCB_TYPED_MEMBERS
+#include "engine/CRegionScriptDef.h"
+
+CDefClassBase* FABLE_FASTCALL CRegionScriptDef::Alloc()
+{
+    return new CRegionScriptDef;
+}
