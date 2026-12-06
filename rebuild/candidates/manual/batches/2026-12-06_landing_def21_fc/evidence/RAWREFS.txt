@@ -1,0 +1,5 @@
+0x0052F140 raw 4-byte references in the image: 41; rtti-vtables-full slots: 41
+0x0052E710 raw 4-byte references in the image: 1; rtti-vtables-full slots: 1
+0x0052E840 raw 4-byte references in the image: 1; rtti-vtables-full slots: 1
+0x0052EEC0 raw 4-byte references in the image: 43; rtti-vtables-full slots: 43
+no rel32 call or jmp targets any of the four (retail call scan)

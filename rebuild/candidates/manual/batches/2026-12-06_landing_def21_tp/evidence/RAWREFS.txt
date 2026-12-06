@@ -1,0 +1,1 @@
+0x0052EEC0 raw 4-byte references in the image: 43; rtti-vtables-full slots: 43

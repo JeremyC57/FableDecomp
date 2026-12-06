@@ -1,0 +1,28 @@
+00532d90 head NEQ=0 lr=0 new NEQ=7 lr=1 newonly=7 headonly=0
+   NEW: 00429b72	53	5	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+   NEW: 00429c53	53	5	n	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+   NEW: 0042a18f	47	39	n	?clear@?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ
+   NEW: 0042a1b6	51	45	y	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator
+   NEW: 0042abca	62	23	n	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+   NEW: 0042abe1	51	41	n	?clear@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?
+   NEW: 0042b755	66	23	n	??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pai
+005334a0 head NEQ=0 lr=0 new NEQ=9 lr=0 newonly=9 headonly=0
+   NEW: 00429b72	53	5	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+   NEW: 00429c53	53	5	n	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+   NEW: 0042a18f	47	39	n	?clear@?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ
+   NEW: 0042abaf	32	27	n	??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
+   NEW: 0042abca	62	23	n	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+   NEW: 0042abe1	51	41	n	?clear@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?
+   NEW: 0042b755	66	23	n	??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pai
+   NEW: 0042bed4	32	22	n	??0CDeletion@NUISystem@@QAE@XZ
+   NEW: 0042bf35	54	25	n	??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@XZ
+00533720 head NEQ=0 lr=0 new NEQ=9 lr=0 newonly=9 headonly=0
+   NEW: 00429b72	53	5	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+   NEW: 00429c53	53	5	n	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+   NEW: 0042a18f	47	39	n	?clear@?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ
+   NEW: 0042abaf	32	27	n	??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
+   NEW: 0042abca	62	23	n	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+   NEW: 0042abe1	51	41	n	?clear@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?
+   NEW: 0042b755	66	23	n	??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pai
+   NEW: 0042bed4	32	22	n	??0CDeletion@NUISystem@@QAE@XZ
+   NEW: 0042bf35	54	25	n	??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@XZ

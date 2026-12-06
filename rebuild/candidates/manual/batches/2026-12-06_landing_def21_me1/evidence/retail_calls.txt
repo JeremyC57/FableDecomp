@@ -1,0 +1,4 @@
+  42a1b6:	push   ebx
+  42a1c8:	call   0x42a1b6
+  42abef:	call   0x42a1b6
+  5330ea:	call   0x42a1b6

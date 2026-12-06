@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00532d90   RELOCATION_MATCH PASS   ~CComponent
+005334a0   RELOCATION_MATCH PASS   CComponent
+00533720   RELOCATION_MATCH PASS   CComponent
+
+WINS: 3
+  00532d90 RELOCATION_MATCH NUISystem::CComponent::??1CComponent@NUISystem@@UAE@XZ
+  005334a0 RELOCATION_MATCH NUISystem::CComponent::??0CComponent@NUISystem@@QAE@J@Z
+  00533720 RELOCATION_MATCH NUISystem::CComponent::??0CComponent@NUISystem@@QAE@ABV01@@Z

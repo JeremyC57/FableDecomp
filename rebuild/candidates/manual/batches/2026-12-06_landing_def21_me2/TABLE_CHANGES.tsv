@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?BuildTreeArray@T@@QAEXPAX@Z	0042a1b6	0042abe1	junk binder of the old 0x0042ABE1 row (no other emitter binds it to 0042a1b6); the respelt clear calls the STLport _M_erase, the self of 0x0042A1B6 after runs/me1
+delete	?_Rb_tree_0042b72b@map_T_0042bf35@std@@QAEXPAD0@Z	0042b72b	0042bf35	junk binder of the old 0x0042BF35 row (only emitter)
+add	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z	0042b72b	0042bf35	the STLport _Rb_tree(const less&, const allocator&) of map<unsigned long, CUIState>, called by the respelt map() 0x0042BF35 at 0x0042BF44 (its only caller); the out-of-line /Os copy equals retail 0x0042B72B instruction for instruction; 0x0042B72B keeps its landed self (not respelt here)

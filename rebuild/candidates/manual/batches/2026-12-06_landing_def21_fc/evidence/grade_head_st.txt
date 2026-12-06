@@ -1,0 +1,4 @@
+0052f140   LEAF_MISMATCH(?RemoveChild@CComponent@@QAEXH@Z) PASS   RemoveChild
+0052e710   LEAF_MISMATCH(?ChangeState@CComponent@@QAEXH@Z) PASS   ChangeState
+0052e840   LEAF_MISMATCH(?ProcessChangeState@CComponent@@QAEXXZ) PASS   ProcessChangeState
+EXIT 0

@@ -1,0 +1,3 @@
+address	from	to	why
+0042a1b6	split_unknown	agree_std	measured after runs/me1 + me2: the TABLE_CHANGES delete of the row-local ?_M_erase_out@?$CRetailTree binder (only 0x00532D90 emitted it) leaves one spelling, the runs/me1 STLport self
+0052f340	-	agree_pdb	new tracker record: HAND_TABLE_CHANGES slot-44 add ?HasState@CComponent@NUISystem@@UAE_NK@Z (witness 0x00532D90; DEF20's line)

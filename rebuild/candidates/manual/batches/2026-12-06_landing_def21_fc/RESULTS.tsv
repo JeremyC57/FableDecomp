@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+0052f140	ACCEPT	?RemoveChild@CComponent@@QAEXH@Z	?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z	DEF20 NAME_FIXES (landing def20_cp, PRIORITY def21): slot 89 of all 41 CComponent-derived vftables; header slot 89 FakeChildDying (Ego_r + FableWin); was the row-local QAE stand-in RemoveChild
+0052e710	ACCEPT	?ChangeState@CComponent@@QAEXH@Z	?ChangeState@CComponent@NUISystem@@UAEXK@Z	DEF20 slot-conflict follow-up: CComponent vftable 0x0124608C slot 48 (only reference); header slot 48 ChangeState(unsigned long) (Ego_r + FableWin); was the row-local QAE stand-in
+0052e840	ACCEPT	?ProcessChangeState@CComponent@@QAEXXZ	?ProcessChangeState@CComponent@NUISystem@@UAEXXZ	DEF20 slot-conflict follow-up: CComponent vftable 0x0124608C slot 58 (only reference); header slot 58 ProcessChangeState() (Ego_r + FableWin); was the row-local QAE stand-in

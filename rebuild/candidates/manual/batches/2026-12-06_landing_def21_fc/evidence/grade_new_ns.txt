@@ -1,0 +1,8 @@
+0052f140   WARN STANDIN_LEAF ?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z (catalog NUISystem::CComponent::RemoveChild; names another function)
+0052f140   MATCH            PASS   RemoveChild
+0052e710   MATCH            PASS   ChangeState
+0052e840   MATCH            PASS   ProcessChangeState
+  0052f140 MATCH NUISystem::CComponent::?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z
+  0052e710 MATCH NUISystem::CComponent::?ChangeState@CComponent@NUISystem@@UAEXK@Z
+  0052e840 MATCH NUISystem::CComponent::?ProcessChangeState@CComponent@NUISystem@@UAEXXZ
+EXIT 0

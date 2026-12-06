@@ -1,0 +1,12 @@
+address	name	evidence
+0042a1b6	std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>::_M_erase	Landed self (STLport), landing_def21_me1
+0042abe1	std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>::clear	Landed self (STLport), landing_def21_me2
+0042b755	std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>::~_Rb_tree	Landed self (STLport), landing_def21_me2
+0042bf35	std::map<unsigned long, NUISystem::CUIState>::map	Landed self (STLport), landing_def21_me2
+00532d90	NUISystem::CComponent::~CComponent	Landed self (PDB), landing_def21_cc
+005334a0	NUISystem::CComponent::CComponent	Landed self (PDB), landing_def21_cc
+00533720	NUISystem::CComponent::CComponent	Landed self (PDB), landing_def21_cc
+0052f140	NUISystem::CComponent::FakeChildDying	Landed self (PDB), landing_def21_fc
+0052e710	NUISystem::CComponent::ChangeState	Landed self (PDB), landing_def21_fc
+0052e840	NUISystem::CComponent::ProcessChangeState	Landed self (PDB), landing_def21_fc
+0052eec0	NUISystem::CComponent::GetTargetRelativeRenderPosition	Landed self (PDB), landing_def21_tp

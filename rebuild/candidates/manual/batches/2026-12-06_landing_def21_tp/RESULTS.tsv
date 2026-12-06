@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0052eec0	ACCEPT	?GetTargetRelativeRenderPosition@CComponent@NUISystem@@QBE?AVC2DVector@@XZ	?GetTargetRelativeRenderPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ	DEF20 slot-conflict follow-up: slot 122 of the 43 CComponent-derived vftables; header slot 122 (Ego_r + FableWin, virtual const); was a row-local _quarantine model (QBE) with hand-indexed vftable calls

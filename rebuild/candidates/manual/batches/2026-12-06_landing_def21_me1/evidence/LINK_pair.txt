@@ -1,0 +1,8 @@
+== fwd: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_0042a1b6.obj 02_00532d90.obj
+LNK2001 unresolved: 142
+map: _M_erase(CUIState) at 10001015 (01_0042a1b6.obj)
+
+== rev: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_00532d90.obj 02_0042a1b6.obj
+LNK2001 unresolved: 142
+map: _M_erase(CUIState) at 10001630 (01_00532d90.obj)
+

@@ -1,0 +1,3 @@
+005334a0.obj	vftables=5	slots=147	UNBOUND=0
+00533720.obj	vftables=5	slots=147	UNBOUND=0
+00532d90.obj	vftables=6	slots=155	UNBOUND=0

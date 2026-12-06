@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@Z	0042a1b6	0042abe1	NF501 witness: leaf relocation of landed row 0042abe1 (func, self; target agree_std)
+add	?ChangeState@CComponent@NUISystem@@UAEXK@Z	0052e710	00532d90	HP26 slot witness: ??_7CComponent@NUISystem@@6BCUIInterface@1@@ slot 48 emitted by landed row 00532d90 (self; target agree_pdb)
+add	?ProcessChangeState@CComponent@NUISystem@@UAEXXZ	0052e840	00532d90	HP26 slot witness: ??_7CComponent@NUISystem@@6BCUIInterface@1@@ slot 58 emitted by landed row 00532d90 (self; target agree_pdb)
+add	?GetTargetRelativeRenderPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ	0052eec0	00532d90	HP26 slot witness: ??_7CComponent@NUISystem@@6BCUIInterface@1@@ slot 122 emitted by landed row 00532d90 (self; target agree_pdb)
+add	?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z	0052f140	00532d90	HP26 slot witness: ??_7CComponent@NUISystem@@6BCUIInterface@1@@ slot 89 emitted by landed row 00532d90 (self; target agree_pdb)
+add	?GetCurrentState@CComponent@NUISystem@@UAEPAVCUIState@2@XZ	00533b30	00532d90	HP26 slot witness: ??_7CComponent@NUISystem@@6BCUIInterface@1@@ slot 50 emitted by landed row 00532d90 (self; target agree_pdb)

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0052eec0   RELOCATION_MATCH PASS   GetTargetRelativeRenderPosition
+
+WINS: 1
+  0052eec0 RELOCATION_MATCH NUISystem::CComponent::?GetTargetRelativeRenderPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ

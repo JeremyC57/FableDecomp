@@ -69551,7 +69551,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042a1b6'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>'
         Source = '00/42/LTextTreeWalkThrough_BuildTreeArray_0042a1b6.cpp'
         TestSource = '00/42/LTextTreeWalkThrough_BuildTreeArray_0042a1b6_test.cpp'
         PassPattern = 'PASS_0042a1b6'
@@ -69586,7 +69586,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042abe1'
-        Module = 'CTCCarryable'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>'
         Source = '00/42/CTCCarryable_OnKill_0042abe1.cpp'
         TestSource = '00/42/CTCCarryable_OnKill_0042abe1_test.cpp'
         PassPattern = 'PASS_0042abe1'
@@ -69733,7 +69733,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042b755'
-        Module = 'std'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, NUISystem::CUIState>, std::_Select1st<std::pair<unsigned long const, NUISystem::CUIState>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>'
         Source = '00/42/std_list_T_0042b755_dtor_0042b755.cpp'
         TestSource = '00/42/std_list_T_0042b755_dtor_0042b755_test.cpp'
         PassPattern = '0042b755_TEST PASS'
@@ -93607,7 +93607,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042bf35'
-        Module = 'std::map<unsigned long,NUISystem::CUIState,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,NUISystem::CUIState>>>'
+        Module = 'std::map<unsigned long, NUISystem::CUIState>'
         Source = '00/42/stdmapunsignedlongNUISystemCUIStatestdlessunsignedlongstdallocatorstdpairunsigne_map_0042bf35.cpp'
         TestSource = '00/42/stdmapunsignedlongNUISystemCUIStatestdlessunsignedlongstdallocatorstdpairunsigne_map_0042bf35_test.cpp'
         PassPattern = '0042bf35_TEST PASS'

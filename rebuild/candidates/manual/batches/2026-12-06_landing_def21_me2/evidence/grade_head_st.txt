@@ -1,0 +1,5 @@
+0042abe1   WARN GENERIC_STRUCT module=CTCCarryable (use engine/CTCCarryable.h)
+0042abe1   WARN GENERIC_STRUCT module=CTCCarryable (use engine/CTCCarryable.h)
+0042b755   LEAF_MISMATCH(??1list_T_0042b755@std@@QAE@XZ) PASS   ~list
+0042bf35   LEAF_MISMATCH(?map@map_T_0042bf35@std@@QAEPAU12@XZ) PASS   map
+EXIT 0

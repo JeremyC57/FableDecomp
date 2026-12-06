@@ -1,0 +1,3 @@
+address	from	to	why
+0042abe1	split_unknown	agree_std	self respelt to the STLport clear (one spelling left once the junk binder ?BuildTreeArray@T@@QAEXPAX@Z is deleted; landed 0x0042CE7A already binds the STLport spelling)
+0042bf35	split_fixable	agree_pdb	self respelt to the STLport map() spelling that the landed 0x0041E6D3 binds

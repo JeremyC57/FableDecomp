@@ -1745,3 +1745,4 @@ date	account	item	kind	status	note
 2026-12-06	A	DEF20 run cp (0x00537956 CList::ChangePosition + DEF19 cp 0x0052E9C0 / 0x0055B9F0); cc held for a ruling	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH25 runs uTN (CThingTrackNode ctor / dtor / ??_G + 3 slot respells) and n838580 (new row CThingNoise::ConstructFromParams); Switch / Object ctors held	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH26 runs uSW (CThingSwitch ctor unit, 7 rows) and uOBs (2 CThingObject slot respells); 0x007031C0 ctor unit held	naming	done	agent finished; coordinator lands
+2026-12-06	A	DEF21 runs me1, me2, cc (CComponent ctor / dtor unit with its /Os map owners, R-LINKORDER-1 for template copies), fc, tp	naming	done	agent finished; coordinator lands

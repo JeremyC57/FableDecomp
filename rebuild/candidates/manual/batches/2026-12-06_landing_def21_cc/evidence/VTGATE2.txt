@@ -1,0 +1,24 @@
+00532d90.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 BAD notes 1
+  0 BAD 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+??_7CComponent@NUISystem@@6BCActionParam@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CComponent@NUISystem@@6BCObserver@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CComponent@NUISystem@@6BCUIInterface@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+00532d90.obj ??_7CObserver@NUISystem@@6B@ retail 01246020 slots 8 BAD notes 1
+  0 BAD 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (97; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00532d90.obj ??_7CUIInterface@NUISystem@@6B@ retail 01246044 slots 3 OK notes 0
+  0 OK 0052e360 ??_ECUIInterface@NUISystem@@UAEPAXI@Z ??_G bytes EQ (31)
+005334a0.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 BAD notes 1
+  0 BAD 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+??_7CComponent@NUISystem@@6BCActionParam@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CComponent@NUISystem@@6BCObserver@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CComponent@NUISystem@@6BCUIInterface@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+005334a0.obj ??_7CUIInterface@NUISystem@@6B@ retail 01246044 slots 3 OK notes 0
+  0 OK 0052e360 ??_ECUIInterface@NUISystem@@UAEPAXI@Z ??_G bytes EQ (31)
+00533720.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 BAD notes 1
+  0 BAD 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+??_7CComponent@NUISystem@@6BCActionParam@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CComponent@NUISystem@@6BCObserver@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CComponent@NUISystem@@6BCUIInterface@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+00533720.obj ??_7CUIInterface@NUISystem@@6B@ retail 01246044 slots 3 OK notes 0
+  0 OK 0052e360 ??_ECUIInterface@NUISystem@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD

@@ -1,31 +1,13 @@
-// std::map<T_0042bf35>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x0042B72B); kept as the landed by-value method shape returning this
-// Leaf: ?map@map_T_0042bf35@std@@
-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/42/CDisplayManager_CopyBackBufferToTexture_0042bf35.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x0042B72B (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
-#pragma optimize("s",on)
-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
-// __fastcall CTexture* (CDisplayManager*)
-//
-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
-// callee-saved register (esi) across the call, and returns `this` cast to
-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
-// are distinct source objects that happen to share the reused slot.
-
-
-namespace std {
-struct map_T_0042bf35 {
-    void _Rb_tree_0042b72b(char* a, char* b);
-    map_T_0042bf35* map();
-};
-}
-
-std::map_T_0042bf35* std::map_T_0042bf35::map()
-{
-    char* p;
-    char* q;
-    { char a; p = &a; }
-    { char b; q = &b; }
-    _Rb_tree_0042b72b(p, q);
-    return (map_T_0042bf35*)this;
-}
+// std::map<unsigned long, NUISystem::CUIState>::map() -- STLport 4.6 _map.h no-argument constructor (FABLE_RETAIL_STLP_MAP):
+//   `_M_t(_Compare(), allocator_type())`, the two empty temporaries passed to the out-of-line _Rb_tree(comp, alloc) 0x0042B72B.
+// Leaf: ??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0042BF35, 25 bytes (size TU).
+// Name fix (agent DEF21, 2026-12-06; landing def20_cp recipe, the /Os map<unsigned long, CUIState> owner family of 0x0042A1B6): the landed CManager::Action
+//   0x0041E6D3 (call at 0x00420DCE) binds this STLport spelling here (reloc_bindings).
+//   The junk stand-in spelling is replaced by stlport/fable_map.h + the shared engine/NUISystem_CUIState.h, explicit instantiation
+//   (precedent NF202, 0x00579D97). STL instance names are in no PDB name set: descriptive-by-library (the repo STLport header spelling).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_MAP
+#include "engine/NUISystem_CUIState.h"
+#include "stlport/fable_map.h"
+template std::map<unsigned long, NUISystem::CUIState>::map();

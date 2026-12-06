@@ -1,0 +1,3 @@
+0052eec0   RELOCATION_MATCH PASS   GetTargetRelativeRenderPosition
+  0052eec0 RELOCATION_MATCH NUISystem::CComponent::?GetTargetRelativeRenderPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+EXIT 0

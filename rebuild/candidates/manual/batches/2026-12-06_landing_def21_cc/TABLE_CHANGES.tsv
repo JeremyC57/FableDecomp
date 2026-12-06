@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?_M_erase_out@?$CRetailTree@PAVCComponent@NUISystem@@$01@@QAEXPAU?$_Rb_tree_node@PAVCComponent@NUISystem@@@@@Z	00534c60	00532d90	row-local CRetailTree eraser binder; the ported ~CComponent calls the STLport _Rb_tree::_M_erase spelling instead (census: only 0x00532D90 emitted it)
+delete	?_M_erase_out@?$CRetailTree@UCStatePair@NUISystem@@$00@@QAEXPAU?$_Rb_tree_node@UCStatePair@NUISystem@@@@@Z	0042a1b6	00532d90	row-local CRetailTree eraser binder; the ported ~CComponent calls the STLport _Rb_tree::_M_erase spelling instead (census: only 0x00532D90 emitted it)
+delete	?_M_erase_out@?$CRetailTree@W4EEvent@NUISystem@@$0A@@@QAEXPAU?$_Rb_tree_node@W4EEvent@NUISystem@@@@@Z	0052dca0	00532d90	row-local CRetailTree eraser binder; the ported ~CComponent calls the STLport _Rb_tree::_M_erase spelling instead (census: only 0x00532D90 emitted it)

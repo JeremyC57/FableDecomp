@@ -100,8 +100,8 @@ class CCharString { public:
 
 namespace NUISystem {
 enum EEvent { EVENT_NONE };
-enum EActionParamType { ACTION_PARAM_COMPONENT = 1 };
-enum EDeletionMethod { DELETION_METHOD_NONE };
+enum EActionParamType { UI_ACTION_PARAM_TYPE_COMPONENT = 1 };
+enum EDeletionMethod { UI_DO_NOT_DELETE };
 
 struct C2DVector {
     float X;
@@ -203,7 +203,7 @@ public:
 };
 
 CComponent::CComponent(long defIndex)
-    : CActionParam(ACTION_PARAM_COMPONENT),
+    : CActionParam(UI_ACTION_PARAM_TYPE_COMPONENT),
       Position(0.0f, 0.0f), TargetPosition(0.0f, 0.0f), InitialPosition(0.0f, 0.0f), ParentPosition(0.0f, 0.0f),
       RenderPosition(0.0f, 0.0f), Zoom(0.0f, 0.0f), TargetZoom(0.0f, 0.0f), InitialZoom(0.0f, 0.0f),
       ParentZoom(0.0f, 0.0f), RenderZoom(0.0f, 0.0f),
@@ -215,7 +215,7 @@ CComponent::CComponent(long defIndex)
       RelativeRenderZoom(0.0f, 0.0f), RelativeParentZoom(0.0f, 0.0f),
       PPositionParent(0), PActionsOnDestruction(0), Flags(0), FlagsSetTwo(0), Layer(0), DefIndex(defIndex)
 {
-    Deletion.Method = DELETION_METHOD_NONE;
+    Deletion.Method = UI_DO_NOT_DELETE;
     PParent = 0;
     PParentViewport = 0;
     GetDataFromDef();
@@ -225,7 +225,7 @@ CComponent::CComponent(long defIndex)
 }
 
 CComponent::CComponent(const CComponent& other)
-    : CActionParam(ACTION_PARAM_COMPONENT),
+    : CActionParam(UI_ACTION_PARAM_TYPE_COMPONENT),
       Position(0.0f, 0.0f), TargetPosition(0.0f, 0.0f), InitialPosition(0.0f, 0.0f), ParentPosition(0.0f, 0.0f),
       RenderPosition(0.0f, 0.0f), Zoom(0.0f, 0.0f), TargetZoom(0.0f, 0.0f), InitialZoom(0.0f, 0.0f),
       ParentZoom(0.0f, 0.0f), RenderZoom(0.0f, 0.0f),
@@ -237,7 +237,7 @@ CComponent::CComponent(const CComponent& other)
       RelativeRenderZoom(0.0f, 0.0f), RelativeParentZoom(0.0f, 0.0f),
       PPositionParent(0), PActionsOnDestruction(0), Flags(0), FlagsSetTwo(0), Layer(0), DefIndex(0)
 {
-    Deletion.Method = DELETION_METHOD_NONE;
+    Deletion.Method = UI_DO_NOT_DELETE;
     PParent = 0;
     PParentViewport = 0;
     DefIndex = other.DefIndex;
@@ -277,7 +277,7 @@ int main()
     src->PParent = src; src->Layer = 5; src->Flags = 3;
     CComponent* c = new (buf2) CComponent(*src);
     CHECK(g_names == 2 && g_observers == 2 && g_defReads == 2 && g_seenDefIndex == 1234 && g_seenParent == 0 && g_seenPositionTime == 0.0f);
-    CHECK(c->ActionParamType == ACTION_PARAM_COMPONENT && c->DefIndex == 1234);
+    CHECK(c->ActionParamType == UI_ACTION_PARAM_TYPE_COMPONENT && c->DefIndex == 1234);
     // nothing but the def index is shared with the source: fresh containers, cleared state
     CHECK(c->States._M_t._M_header != src->States._M_t._M_header && c->Deletion.AssociatedParents._M_node != src->Deletion.AssociatedParents._M_node);
     CHECK(c->States._M_t._M_node_count == 0 && c->States._M_t._M_header->_M_color == false && c->States._M_t._M_header->_M_parent == 0);
@@ -290,7 +290,7 @@ int main()
     CHECK(c->Position.X == 0.0f && c->Position.Y == 0.0f && c->RenderZoom.X == 0.0f && c->RenderZoom.Y == 0.0f);
     CHECK(c->Colour.R == 0 && c->Colour.G == 0 && c->Colour.B == 0 && c->Colour.A == 0 && c->RenderColour.A == 0);
     CHECK(c->PositionTime == 0.0f && c->ZoomTime == 0.0f && c->ColourTime == 0.0f && c->PositionTimeElapsed == 5.0f);
-    CHECK(c->PParent == 0 && c->PParentViewport == 0 && c->PPositionParent == 0 && c->PActionsOnDestruction == 0 && c->Deletion.Method == DELETION_METHOD_NONE);
+    CHECK(c->PParent == 0 && c->PParentViewport == 0 && c->PPositionParent == 0 && c->PActionsOnDestruction == 0 && c->Deletion.Method == UI_DO_NOT_DELETE);
     CHECK(c->Flags == 0 && c->FlagsSetTwo == 0 && c->Layer == 0 && c->Type == 7);
     if (fails == 0) printf("00533720_TEST PASS\n"); else printf("00533720_TEST FAIL\n");
     return fails;

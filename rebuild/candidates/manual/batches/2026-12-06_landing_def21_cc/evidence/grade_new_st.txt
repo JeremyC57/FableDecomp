@@ -1,0 +1,8 @@
+00532d90   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@Z -> 0042a1b6 labelled 'LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray'
+00532d90   RELOCATION_MATCH PASS   ~CComponent
+005334a0   RELOCATION_MATCH PASS   CComponent
+00533720   RELOCATION_MATCH PASS   CComponent
+  00532d90 RELOCATION_MATCH NUISystem::CComponent::??1CComponent@NUISystem@@UAE@XZ
+  005334a0 RELOCATION_MATCH NUISystem::CComponent::??0CComponent@NUISystem@@QAE@J@Z
+  00533720 RELOCATION_MATCH NUISystem::CComponent::??0CComponent@NUISystem@@QAE@ABV01@@Z
+EXIT 0

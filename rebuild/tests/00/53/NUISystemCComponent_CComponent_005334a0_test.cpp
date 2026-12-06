@@ -98,8 +98,8 @@ class CCharString { public:
 
 namespace NUISystem {
 enum EEvent { EVENT_NONE };
-enum EActionParamType { ACTION_PARAM_COMPONENT = 1 };
-enum EDeletionMethod { DELETION_METHOD_NONE };
+enum EActionParamType { UI_ACTION_PARAM_TYPE_COMPONENT = 1 };
+enum EDeletionMethod { UI_DO_NOT_DELETE };
 
 struct C2DVector {
     float X;
@@ -200,7 +200,7 @@ public:
 };
 
 CComponent::CComponent(long defIndex)
-    : CActionParam(ACTION_PARAM_COMPONENT),
+    : CActionParam(UI_ACTION_PARAM_TYPE_COMPONENT),
       Position(0.0f, 0.0f), TargetPosition(0.0f, 0.0f), InitialPosition(0.0f, 0.0f), ParentPosition(0.0f, 0.0f),
       RenderPosition(0.0f, 0.0f), Zoom(0.0f, 0.0f), TargetZoom(0.0f, 0.0f), InitialZoom(0.0f, 0.0f),
       ParentZoom(0.0f, 0.0f), RenderZoom(0.0f, 0.0f),
@@ -212,7 +212,7 @@ CComponent::CComponent(long defIndex)
       RelativeRenderZoom(0.0f, 0.0f), RelativeParentZoom(0.0f, 0.0f),
       PPositionParent(0), PActionsOnDestruction(0), Flags(0), FlagsSetTwo(0), Layer(0), DefIndex(defIndex)
 {
-    Deletion.Method = DELETION_METHOD_NONE;
+    Deletion.Method = UI_DO_NOT_DELETE;
     PParent = 0;
     PParentViewport = 0;
     GetDataFromDef();
@@ -247,7 +247,7 @@ int main()
     memset(buf, 0xcd, sizeof(buf));
     CComponent* c = new (buf) CComponent(1234);
     CHECK(g_names == 1 && g_observers == 1 && g_defReads == 1 && g_seenDefIndex == 1234 && g_seenParent == 0 && g_seenPositionTime == 0.0f);
-    CHECK(c->ActionParamType == ACTION_PARAM_COMPONENT && c->DefIndex == 1234);
+    CHECK(c->ActionParamType == UI_ACTION_PARAM_TYPE_COMPONENT && c->DefIndex == 1234);
     // state map / position-children set: empty headers linked to themselves, red colour, no root
     CHECK(c->States._M_t._M_node_count == 0 && c->States._M_t._M_header->_M_color == false && c->States._M_t._M_header->_M_parent == 0);
     CHECK(c->States._M_t._M_header->_M_left == c->States._M_t._M_header && c->States._M_t._M_header->_M_right == c->States._M_t._M_header);
@@ -264,7 +264,7 @@ int main()
     CHECK(c->Colour.R == 0 && c->Colour.G == 0 && c->Colour.B == 0 && c->Colour.A == 0 && c->RenderColour.A == 0 && c->ParentColour.R == 0);
     // timers: the three transition times cleared AFTER the def read, the elapsed ones keep the def's value
     CHECK(c->PositionTime == 0.0f && c->ZoomTime == 0.0f && c->ColourTime == 0.0f && c->PositionTimeElapsed == 5.0f && c->ZoomTimeElapsed == 0.0f);
-    CHECK(c->PParent == 0 && c->PParentViewport == 0 && c->PPositionParent == 0 && c->PActionsOnDestruction == 0 && c->Deletion.Method == DELETION_METHOD_NONE);
+    CHECK(c->PParent == 0 && c->PParentViewport == 0 && c->PPositionParent == 0 && c->PActionsOnDestruction == 0 && c->Deletion.Method == UI_DO_NOT_DELETE);
     CHECK(c->Flags == 0 && c->FlagsSetTwo == 0 && c->Layer == 0 && c->Type == 7);
     if (fails == 0) printf("005334a0_TEST PASS\n"); else printf("005334a0_TEST FAIL\n");
     return fails;

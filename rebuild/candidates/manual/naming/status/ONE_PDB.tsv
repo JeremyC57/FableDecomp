@@ -1449,8 +1449,9 @@ address	set	witnessed_by_other_row	symbol
 00529a30	fablewin	y	?IsEntitySerialisable@CThingVillage@@UBE_NXZ
 00529aa0	fablewin	n	?IsEntitySerialisable@CThingHolySite@@UBE_NXZ
 00529b00	fablewin	y	??0CThingSwitch@@QAE@XZ
-00529b50	fablewin	n	?IsEntitySerialisable@CThingSwitch@@UBE_NXZ
-00529b70	fablewin	n	?IsUsingTriggerRadius@CThingSwitch@@UBE_NXZ
+00529b50	fablewin	y	?IsEntitySerialisable@CThingSwitch@@UBE_NXZ
+00529b60	fablewin	y	?ModifyHealth@CThingSwitch@@UAEXM_N@Z
+00529b70	fablewin	y	?IsUsingTriggerRadius@CThingSwitch@@UBE_NXZ
 00529c10	fablewin	n	?IsEntitySerialisable@CThingMarker@@UBE_NXZ
 00529c90	fablewin	n	?IsEntitySerialisable@CThingPhysicalSwitch@@UBE_NXZ
 00529ce0	fablewin	n	??0?$map@_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@U?$less@_K@std@@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@5@@std@@QAE@XZ

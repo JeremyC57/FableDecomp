@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0052e710   MATCH            PASS   ChangeState
+0052e840   MATCH            PASS   ProcessChangeState
+0052f140   MATCH            PASS   FakeChildDying
+
+WINS: 3
+  0052e710 MATCH NUISystem::CComponent::?ChangeState@CComponent@NUISystem@@UAEXK@Z
+  0052e840 MATCH NUISystem::CComponent::?ProcessChangeState@CComponent@NUISystem@@UAEXXZ
+  0052f140 MATCH NUISystem::CComponent::?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z

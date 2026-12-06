@@ -1,0 +1,2 @@
+0052eec0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+EXIT 0

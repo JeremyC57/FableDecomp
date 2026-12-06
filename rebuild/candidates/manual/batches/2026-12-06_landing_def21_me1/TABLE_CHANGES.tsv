@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?BuildTreeArray@Tree@@QAEXPAUNode@@@Z	0042a1b6	0042a1b6	the old self-recursion line of 0x0042A1B6 (its respelt body recurses through its new STLport self); the sibling rows that keep this spelling as their own self are not touched

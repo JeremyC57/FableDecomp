@@ -1,0 +1,2 @@
+- hand table lines: all 7 HAND_TABLE_CHANGES lines are in the table
+- FAIL: pk_all --leaf: 25 finding(s)

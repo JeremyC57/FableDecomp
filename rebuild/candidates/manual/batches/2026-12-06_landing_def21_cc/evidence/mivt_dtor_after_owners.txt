@@ -1,0 +1,18 @@
+  CONFLICT	CComponent@NUISystem@@6BCU#1	00531ec0	?Update@CComponent@NUISystem@@UAEXM@Z	has=['?Update@CComponent@NUISystem@@QAEXM@Z']
+  CONFLICT	CComponent@NUISystem@@6BCU#5	00530f30	?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z	has=['?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAU?$CRetailList@PAVCComponent@NUISystem@@@@@Z']
+  CONFLICT	CComponent@NUISystem@@6BCU#6	00531000	?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z	has=['?FindAllChildrenOfType@CComponent@@UAEXJPAU?$CRetailList@PAUCComponent@@@@@Z']
+  NEW	CComponent@NUISystem@@6BCU#42	0052e700	?ForceState@CComponent@NUISystem@@UAEXK_N@Z	has=[]
+  NEW	CComponent@NUISystem@@6BCU#44	0052f340	?HasState@CComponent@NUISystem@@UAE_NK@Z	has=[]
+  NEW	CComponent@NUISystem@@6BCU#47	0052e720	?ChangeState@CComponent@NUISystem@@UAEXKM@Z	has=[]
+  CONFLICT	CComponent@NUISystem@@6BCU#48	0052e710	?ChangeState@CComponent@NUISystem@@UAEXK@Z	has=['?ChangeState@CComponent@@QAEXH@Z']
+  NEW	CComponent@NUISystem@@6BCU#49	0052e730	?ChangedState@CComponent@NUISystem@@UAE_NXZ	has=[]
+  NEW	CComponent@NUISystem@@6BCU#54	0052e7e0	?GetUpdateTime@CComponent@NUISystem@@UBEMXZ	has=[]
+  CONFLICT	CComponent@NUISystem@@6BCU#58	0052e840	?ProcessChangeState@CComponent@NUISystem@@UAEXXZ	has=['?ProcessChangeState@CComponent@@QAEXXZ']
+  NEW	CComponent@NUISystem@@6BCU#86	0052f120	?GetCurrentStateIndex@CComponent@NUISystem@@UAEKXZ	has=[]
+  NEW	CComponent@NUISystem@@6BCU#87	0052f130	?GetTargetStateIndex@CComponent@NUISystem@@UBEKXZ	has=[]
+  CONFLICT	CComponent@NUISystem@@6BCU#89	0052f140	?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z	has=['?RemoveChild@CComponent@@QAEXH@Z']
+  CONFLICT	CComponent@NUISystem@@6BCU#122	0052eec0	?GetTargetRelativeRenderPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ	has=['?GetTargetRelativeRenderPosition@CComponent@NUISystem@@QBE?AVC2DVector@@XZ']
+  CONFLICT	CComponent@NUISystem@@6BCU#124	00531ba0	?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z	has=['?AddPositionChild@CComponent@NUISystem@@QAEXPAV12@@Z']
+??_7CComponent@NUISystem@@6BCUIInterface@1@@ 0124608c {'BOUND': 88, 'CONFLICT': 8, 'SELF': 31, 'NEW': 7}
+??_7CComponent@NUISystem@@6BCObserver@1@@ 01246064 {'BOUND': 4, 'SELF': 4}
+??_7CComponent@NUISystem@@6BCActionParam@1@@ 0124605c {'BOUND': 1}

@@ -1,19 +1,15 @@
-// std::list<T_0042b755>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x0042ABE1) then free the sentinel node
-// Leaf: ??1list_T_0042b755@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/42/CActiveFile_OnReadFinished_0042b755.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x0042ABE1) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0042B755, 23 bytes.
+// std::_Rb_tree<unsigned long, pair<const unsigned long, NUISystem::CUIState>, ...>::~_Rb_tree() -- STLport 4.6: clear() (0x0042ABE1),
+//   then free the header node (_M_header._M_data; free 0x00BFEA14).
+// Leaf: ??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0042B755, 23 bytes (size TU).
+// Name fix (agent DEF21, 2026-12-06; landing def20_cp recipe, the /Os map<unsigned long, CUIState> owner family of 0x0042A1B6): the landed 0x0053CD05
+//   (vector<map<unsigned long, CUIState> >::erase) binds this STLport spelling here (reloc_bindings), and the body calls 0x0042ABE1 (the
+//   CUIState tree clear) before freeing the header node.
+//   The junk stand-in spelling is replaced by stlport/fable_map.h + the shared engine/NUISystem_CUIState.h, explicit instantiation
+//   (precedent NF202, 0x00579D97). STL instance names are in no PDB name set: descriptive-by-library (the repo STLport header spelling).
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void*);
+#include "engine/NUISystem_CUIState.h"
+#include "stlport/fable_map.h"
 namespace std {
-struct list_T_0042b755 {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x0042ABE1 (_List_base::clear, out of line)
-    ~list_T_0042b755();
-};
-}
-std::list_T_0042b755::~list_T_0042b755()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
+template _Rb_tree<unsigned long, pair<unsigned long const, NUISystem::CUIState>, _Select1st<pair<unsigned long const, NUISystem::CUIState> >, less<unsigned long>, allocator<pair<unsigned long const, NUISystem::CUIState> > >::~_Rb_tree();
 }

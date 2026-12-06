@@ -1,0 +1,11 @@
+# Definer census of the five map<unsigned long, CUIState> symbols (DEF21). Built with catalog flags (recheck.py + vland --recheck-landed):
+# 158 landed rows whose source names CUIState / the STATES opt-in, 0x0053B321, and the 138 further rows that include NUISystem_CList.h /
+# NUISystem_CFrontEndList.h (directly or through a header); the 138 define none. Columns: symeq hash per symbol (- = not defined), then
+# pk_all with the tables after me1 + me2 + cc (verdict:retail address:bytes new v retail:leaf-referenced).
+row	0042a1b6	0042abe1	0042b72b	0042b755	0042bf35	pk_post
+0041e6d3	a87b062ae9ae	8aa65578a0f3	310b5820cd11	41508bf8b706	434fa44a3212	EQ:0042a1b6:45v45:n EQ:0042abe1:41v41:y EQ:0042b755:23v23:y EQ:0042b72b:42v42:n EQ:0042bf35:25v25:y 
+0053b321	1686dd2a85f1	8aa65578a0f3	-	41508bf8b706	-	NEQ:0042a1b6:48v45:n EQ:0042abe1:41v41:n EQ:0042b755:23v23:n 
+0053cb9b	a87b062ae9ae	8aa65578a0f3	-	41508bf8b706	-	EQ:0042a1b6:45v45:n EQ:0042abe1:41v41:n EQ:0042b755:23v23:n 
+00535ab0	-	-	-	-	5ce49500316a	NEQ:0042bf35:54v25:n 
+00535ac0	-	-	-	-	5ce49500316a	NEQ:0042bf35:54v25:n 
+# HEAD's 0x005334A0 / 0x00533720 also define the map() copy (5ce49500316a, 54 bytes): replaced by runs/cc's objects (DEBT there).
