@@ -1,0 +1,2 @@
+address	name	evidence
+00eef510	NScript::CTestQuestCard1Script::WaitForBoasts	FableWin.pdb ?WaitForBoasts@CTestQuestCard1Script@NScript@@QAEXXZ (one PDB); bound by landed callers (REFERENCED_QUEUE tier 1)

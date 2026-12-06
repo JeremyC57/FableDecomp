@@ -18,7 +18,15 @@ public:
     virtual void RegisterMain();
     bool Accepted4SecondBoast;
     virtual void Main();
+#ifdef FABLE_RETAIL_CTESTQUESTCARD1SCRIPT_WAITFORBOASTS_INCLASS
+    // Opt-in (agent BEH2, 2026-12-06, row 0x00EEF510; coordinator ruling: the in-class form): FableWin.pdb
+    // ?WaitForBoasts@CTestQuestCard1Script@NScript@@QAEXXZ (one PDB), defined in the class as FableWin's level-script members are (in the class
+    // .hpp: BEH SCRIPT_ALLOC_FORM.tsv), so a row taking its address emits it pick-any. Retail 0x00EEF510 is a lone `ret`. The #else line is the
+    // unchanged default declaration. No layout change.
+    void WaitForBoasts() { }
+#else
     void WaitForBoasts();
+#endif
 };
 }
 FABLE_STATIC_ASSERT(sizeof(NScript::CTestQuestCard1Script) == 0x4c);

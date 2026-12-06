@@ -57916,3 +57916,4 @@ address	name	length	bytes
 00742c10	NCreatureMode::CModeDrained::Alloc	34	5668800000008bf1e8fdbd4b0083c40485c0740a568bc8e894e7ffff5ec333c05ec3
 007426f0	NCreatureMode::CModeCarryingPlateStand::Alloc	31	566a748bf1e820c34b0083c40485c0740a568bc8e807d5ffff5ec333c05ec3
 00742770	NCreatureMode::CModeSitFloor::Alloc	31	566a388bf1e8a0c24b0083c40485c0740a568bc8e8e7d7ffff5ec333c05ec3
+00eef510	NScript::CTestQuestCard1Script::WaitForBoasts	1	c3

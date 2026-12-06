@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+0x00EEF510	NScript::CTestQuestCard1Script::WaitForBoasts	MATCH	PASS strict; in-class form (ruling): add-only opt-in defines the member in the class, anonymous-namespace address-of helper emits it pick-any; leaf no relocations, helper dir32 -> leaf	engine/CTestQuestCard1Script.h

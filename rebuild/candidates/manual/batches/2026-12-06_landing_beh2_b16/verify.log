@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00eef510   MATCH            PASS   WaitForBoasts
+
+WINS: 1
+  00eef510 MATCH NScript::CTestQuestCard1Script::?WaitForBoasts@CTestQuestCard1Script@NScript@@QAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NScriptCTestQuestCard1Script_WaitForBoasts_00eef510

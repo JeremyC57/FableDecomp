@@ -409416,6 +409416,13 @@ $catalog = @(
         TestSource = '00/74/NCreatureModeCModeSitFloor_Alloc_00742770_test.cpp'
         PassPattern = '00742770_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00eef510'
+        Module = 'NScript::CTestQuestCard1Script'
+        Source = '00/ee/NScriptCTestQuestCard1Script_WaitForBoasts_00eef510.cpp'
+        TestSource = '00/ee/NScriptCTestQuestCard1Script_WaitForBoasts_00eef510_test.cpp'
+        PassPattern = '00eef510_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

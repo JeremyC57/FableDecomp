@@ -58236,3 +58236,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00742c10	NCreatureMode::CModeDrained::Alloc	NCreatureMode::CModeDrained	unknown	undefined	0		0			discovered	function_partition							
 007426f0	NCreatureMode::CModeCarryingPlateStand::Alloc	NCreatureMode::CModeCarryingPlateStand	unknown	undefined	0		0			discovered	function_partition							
 00742770	NCreatureMode::CModeSitFloor::Alloc	NCreatureMode::CModeSitFloor	unknown	undefined	0		0			discovered	function_partition							
+00eef510	NScript::CTestQuestCard1Script::WaitForBoasts	NScript::CTestQuestCard1Script	unknown	undefined	0		0			discovered	function_partition							
