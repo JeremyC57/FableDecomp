@@ -409493,6 +409493,132 @@ $catalog = @(
         TestSource = '00/63/CPlayer_UninitModeUseProjectileWeaponThirdPerson_00635fc0_test.cpp'
         PassPattern = '00635fc0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00982e10'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_OfferGiftFriendlyUpdate_00982e10.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_OfferGiftFriendlyUpdate_00982e10_test.cpp'
+        PassPattern = '00982e10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00982e60'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_OfferGiftWorshipUpdate_00982e60.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_OfferGiftWorshipUpdate_00982e60_test.cpp'
+        PassPattern = '00982e60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009831f0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_BackAwayIsRunnable_009831f0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_BackAwayIsRunnable_009831f0_test.cpp'
+        PassPattern = '009831f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983330'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_BooIsRunnable_00983330.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_BooIsRunnable_00983330_test.cpp'
+        PassPattern = '00983330_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983710'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_CheerLargeIsRunnable_00983710.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_CheerLargeIsRunnable_00983710_test.cpp'
+        PassPattern = '00983710_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983e60'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_FollowCloseIsRunnable_00983e60.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_FollowCloseIsRunnable_00983e60_test.cpp'
+        PassPattern = '00983e60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00983ec0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_FollowFarIsRunnable_00983ec0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_FollowFarIsRunnable_00983ec0_test.cpp'
+        PassPattern = '00983ec0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00984430'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_PointIsRunnable_00984430.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_PointIsRunnable_00984430_test.cpp'
+        PassPattern = '00984430_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00984570'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_RespectfulGreetIsRunnable_00984570.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_RespectfulGreetIsRunnable_00984570_test.cpp'
+        PassPattern = '00984570_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009847a0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_ShoutAweIsRunnable_009847a0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_ShoutAweIsRunnable_009847a0_test.cpp'
+        PassPattern = '009847a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009848e0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_ThumbsDownIsRunnable_009848e0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_ThumbsDownIsRunnable_009848e0_test.cpp'
+        PassPattern = '009848e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00984be0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_CommentAboutHeroUpdate_00984be0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_CommentAboutHeroUpdate_00984be0_test.cpp'
+        PassPattern = '00984be0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00984c70'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_CommentAtHeroUpdate_00984c70.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_CommentAtHeroUpdate_00984c70_test.cpp'
+        PassPattern = '00984c70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00984d00'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_CommentToSelfUpdate_00984d00.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_CommentToSelfUpdate_00984d00_test.cpp'
+        PassPattern = '00984d00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00985ef0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_WifeNotWhileJustMarriedIsRunnable_00985ef0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_WifeNotWhileJustMarriedIsRunnable_00985ef0_test.cpp'
+        PassPattern = '00985ef0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00986060'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_WifeJustMarriedIsRunnable_00986060.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_WifeJustMarriedIsRunnable_00986060_test.cpp'
+        PassPattern = '00986060_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009860c0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_WifeJustMarriedUpdate_009860c0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_WifeJustMarriedUpdate_009860c0_test.cpp'
+        PassPattern = '009860c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00986190'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_WifeGiftWantedUpdate_00986190.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_WifeGiftWantedUpdate_00986190_test.cpp'
+        PassPattern = '00986190_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

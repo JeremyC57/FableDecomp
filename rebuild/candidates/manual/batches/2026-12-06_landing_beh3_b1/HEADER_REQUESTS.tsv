@@ -1,0 +1,2 @@
+header	request	rows_blocked
+engine/CTCWife.h	declare ?WantsNiceGift@CTCWife@@QAE_NXZ (0x006CEEF0) and ?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z (0x006CED50; Ego_r + FableWin) under an add-only opt-in (no header declares them; neither has a landed row yet)	0x00986140 WifeGiftWantedIsRunnable, 0x00985E90 WifeClothingIsRunnable

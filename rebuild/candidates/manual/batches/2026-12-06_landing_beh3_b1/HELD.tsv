@@ -1,0 +1,4 @@
+address	name	reason
+0x0052AD00	CThingMarker::Alloc	R1: CThing-family Alloc with its constructor inlined (base ctor 0x005296B0 + vtable stores 0x01244F7C / 0x01245524, CIntelligentPointer member at +0xC0); held per brief
+0x00986140	CAIStateGroup_OpinionReactionRoot::WifeGiftWantedIsRunnable	callee ?WantsNiceGift@CTCWife@@QAE_NXZ 0x006CEEF0 is declared in no header (engine/CTCWife.h is outside the BEH set): HEADER_REQUESTS.tsv
+0x00985E90	CAIStateGroup_OpinionReactionRoot::WifeClothingIsRunnable	callee ?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z 0x006CED50 declared in no header (engine/CTCWife.h): HEADER_REQUESTS.tsv

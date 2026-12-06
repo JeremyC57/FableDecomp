@@ -90,6 +90,58 @@ private:
     bool HideUpdate();                                                  // 0x00982DF0
     bool CommentAtHeroIsRunnable();                                     // 0x00984B00
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_REACTIONHANDLERS
+    // Nested opt-in (agent BEH3, 2026-12-06, tier-1b rows; with _WIFEUPDATE): the remaining private reaction handlers of the Behaviours
+    // table (row 0x01221D20), Ego_r.pdb + FableWin.pdb ?<Name>@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ (private bool, thiscall; the
+    // flattened _BEHAVIOURS branch declares the same). Declarations only, no layout change.
+    bool OfferGiftFriendlyUpdate();                                     // 0x00982E10
+    bool OfferGiftWorshipUpdate();                                      // 0x00982E60
+    bool AngryPointUpdate();                                            // 0x00983110
+    bool BackAwayIsRunnable();                                          // 0x009831F0
+    bool BellyLaughUpdate();                                            // 0x00983250
+    bool BooIsRunnable();                                               // 0x00983330
+    bool BooUpdate();                                                   // 0x00983390
+    bool BowingLargeUpdate();                                           // 0x00983470
+    bool BowingSmallUpdate();                                           // 0x00983550
+    bool CallingChildrenUpdate();                                       // 0x00983630
+    bool CheerLargeIsRunnable();                                        // 0x00983710
+    bool CheerLargeUpdate();                                            // 0x00983770
+    bool CheerSmallUpdate();                                            // 0x00983940
+    bool ClapLargeUpdate();                                             // 0x00983A20
+    bool ClapSmallUpdate();                                             // 0x00983B00
+    bool CowerUpdate();                                                 // 0x00983BE0
+    bool DismissUpdate();                                               // 0x00983D30
+    bool FollowCloseIsRunnable();                                       // 0x00983E60
+    bool FollowFarIsRunnable();                                         // 0x00983EC0
+    bool FriendlyGreetUpdate();                                         // 0x00983F20
+    bool GetOutUpdate();                                                // 0x009840B0
+    bool GrovelLargeUpdate();                                           // 0x00984190
+    bool GrovelSmallUpdate();                                           // 0x00984270
+    bool PickFightUpdate();                                             // 0x00984350
+    bool PointIsRunnable();                                             // 0x00984430
+    bool PointLaughUpdate();                                            // 0x00984490
+    bool RespectfulGreetIsRunnable();                                   // 0x00984570
+    bool RespectfulGreetUpdate();                                       // 0x009845D0
+    bool ShakeFistUpdate();                                             // 0x009846C0
+    bool ShoutAweIsRunnable();                                          // 0x009847A0
+    bool SniggerUpdate();                                               // 0x00984800
+    bool ThumbsDownIsRunnable();                                        // 0x009848E0
+    bool ThumbsDownUpdate();                                            // 0x00984940
+    bool CommentAboutHeroUpdate();                                      // 0x00984BE0
+    bool CommentAtHeroUpdate();                                         // 0x00984C70
+    bool CommentToSelfUpdate();                                         // 0x00984D00
+    bool HeroTitleAtHeroIsRunnable();                                   // 0x009856C0
+    bool HeroTitleToSelfIsRunnable();                                   // 0x00985890
+    bool MarriageCommentUpdate();                                       // 0x00985A60
+    bool WifeClothingIsRunnable();                                      // 0x00985E90
+    bool WifeNotWhileJustMarriedIsRunnable();                           // 0x00985EF0
+    bool WifeJustMarriedIsRunnable();                                   // 0x00986060
+    bool WifeJustMarriedUpdate();                                       // 0x009860C0
+    bool WifeGiftWantedIsRunnable();                                    // 0x00986140
+    bool WifeGiftWantedUpdate();                                        // 0x00986190
+    bool PointUpdate();                                                 // 0x009866C0
+    bool BackAwayUpdate();                                              // 0x00986830
+#endif
 public:
 #ifdef FABLE_RETAIL_CAISTATEGROUP_OPINIONREACTIONROOT_ISSTILLVALID
     // NF404 nested opt-in (row 0x0095EE40; with _WIFEUPDATE, _THINGREACTINGTO and FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS): the slot-5

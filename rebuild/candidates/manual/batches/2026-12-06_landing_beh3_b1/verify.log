@@ -1,0 +1,59 @@
+addr       parity           behav  name
+00982e10   RELOCATION_MATCH PASS   OfferGiftFriendlyUpdate
+00982e60   RELOCATION_MATCH PASS   OfferGiftWorshipUpdate
+009831f0   RELOCATION_MATCH PASS   BackAwayIsRunnable
+00983330   RELOCATION_MATCH PASS   BooIsRunnable
+00983710   RELOCATION_MATCH PASS   CheerLargeIsRunnable
+00983e60   RELOCATION_MATCH PASS   FollowCloseIsRunnable
+00983ec0   RELOCATION_MATCH PASS   FollowFarIsRunnable
+00984430   RELOCATION_MATCH PASS   PointIsRunnable
+00984570   RELOCATION_MATCH PASS   RespectfulGreetIsRunnable
+009847a0   RELOCATION_MATCH PASS   ShoutAweIsRunnable
+009848e0   RELOCATION_MATCH PASS   ThumbsDownIsRunnable
+00984be0   RELOCATION_MATCH PASS   CommentAboutHeroUpdate
+00984c70   RELOCATION_MATCH PASS   CommentAtHeroUpdate
+00984d00   RELOCATION_MATCH PASS   CommentToSelfUpdate
+00985ef0   RELOCATION_MATCH PASS   WifeNotWhileJustMarriedIsRunnable
+00986060   RELOCATION_MATCH PASS   WifeJustMarriedIsRunnable
+009860c0   RELOCATION_MATCH PASS   WifeJustMarriedUpdate
+00986190   RELOCATION_MATCH PASS   WifeGiftWantedUpdate
+
+WINS: 18
+  00982e10 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?OfferGiftFriendlyUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00982e60 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?OfferGiftWorshipUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  009831f0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?BackAwayIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983330 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?BooIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983710 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?CheerLargeIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983e60 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?FollowCloseIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00983ec0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?FollowFarIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00984430 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?PointIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00984570 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?RespectfulGreetIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  009847a0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?ShoutAweIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  009848e0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?ThumbsDownIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00984be0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?CommentAboutHeroUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00984c70 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?CommentAtHeroUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00984d00 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?CommentToSelfUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00985ef0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeNotWhileJustMarriedIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00986060 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeJustMarriedIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  009860c0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeJustMarriedUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00986190 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?WifeGiftWantedUpdate@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+
+LANDED 18 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupOpinionReactionRoot_OfferGiftFriendlyUpdate_00982e10
+  CAIStateGroupOpinionReactionRoot_OfferGiftWorshipUpdate_00982e60
+  CAIStateGroupOpinionReactionRoot_BackAwayIsRunnable_009831f0
+  CAIStateGroupOpinionReactionRoot_BooIsRunnable_00983330
+  CAIStateGroupOpinionReactionRoot_CheerLargeIsRunnable_00983710
+  CAIStateGroupOpinionReactionRoot_FollowCloseIsRunnable_00983e60
+  CAIStateGroupOpinionReactionRoot_FollowFarIsRunnable_00983ec0
+  CAIStateGroupOpinionReactionRoot_PointIsRunnable_00984430
+  CAIStateGroupOpinionReactionRoot_RespectfulGreetIsRunnable_00984570
+  CAIStateGroupOpinionReactionRoot_ShoutAweIsRunnable_009847a0
+  CAIStateGroupOpinionReactionRoot_ThumbsDownIsRunnable_009848e0
+  CAIStateGroupOpinionReactionRoot_CommentAboutHeroUpdate_00984be0
+  CAIStateGroupOpinionReactionRoot_CommentAtHeroUpdate_00984c70
+  CAIStateGroupOpinionReactionRoot_CommentToSelfUpdate_00984d00
+  CAIStateGroupOpinionReactionRoot_WifeNotWhileJustMarriedIsRunnable_00985ef0
+  CAIStateGroupOpinionReactionRoot_WifeJustMarriedIsRunnable_00986060
+  CAIStateGroupOpinionReactionRoot_WifeJustMarriedUpdate_009860c0
+  CAIStateGroupOpinionReactionRoot_WifeGiftWantedUpdate_00986190
