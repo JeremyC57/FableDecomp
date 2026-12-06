@@ -5,6 +5,17 @@ naming debt, the order of work). This session's details: `docs/journal/2026-11/2
 of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the end of `docs/pipeline/GOTCHAS.md`. Agent rules:
 `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md`. The 2026-11-01 page is at the end of
 `docs/journal/HANDOFF_ARCHIVE.md`.
+## Account A, 2026-12-06 (tier-1 Alloc factories: two agents, round one landed)
+- **Owner (2026-12-06): "Start with two agents opus 5.5 high"** on the referenced queue's tier 1 (530 `Alloc` factories). Agents DEF
+  (def classes) and BEH (state groups, modes, scripts, things), disjoint header sets; plan in `pending/2026-12-06_alloc_factories/`.
+- **Round one landed:** BEH 50 + DEF 48 new rows, 77 add-only header opt-ins, 1,058 includers regraded PASS. Known functions 57,629 / 57,954;
+  original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
+- **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
+  Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
+- **Next:** round two (DEF 171 left incl. pilot 0x0044F644; BEH 261), R1-proof rows first (remaining tailjmp, modes, scripts). Owner
+  question R1 (declared vs compiler-generated ctors) gates the `inline` rows and R3's 11. Before each landing, confirm the repo headers
+  are unchanged since the agents' base (56212e9ce1), then copy overlays.
+
 ## Account A, 2026-12-04 (Codex next-50 hand-back landed)
 - **Function partition (owner ask, 2026-12-04):** `tools/function_partition.py` splits retail .text into functions from the
   image bytes alone and grades each one with the dashboard's landed sets. Referenced functions: 97.0% complete (94.0% of their
