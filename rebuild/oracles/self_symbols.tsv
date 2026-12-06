@@ -13880,7 +13880,7 @@ address	symbol	status	leaf_given
 008ac180	?UninitFillN_CScriptThing_008ac180@@YIPAVCScriptThing@@PAV1@IABV1@ABU__false_type@@@Z	RELOCATION_MATCH	UninitFillN_CScriptThing_008ac180
 008ac2a0	??$__copy@PAVCScriptThing@@PAV1@H@std@@YIPAVCScriptThing@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@
 008ac330	??_GSPairCPhysicsMeshInfoCountedPointer_008ac330@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008ac3c0	??0CModeSitFloor@@QAE@PAVCThing@@ABVCCharString@@@Z	RELOCATION_MATCH	??0CModeSitFloor@
+008ac3c0	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z	RELOCATION_MATCH	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
 008ac4b0	?CModeScreamerSuperAttack_scalar_deleting_destructor@@YIPAXPAUCModeScreamerSuperAttack@@HI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 008ac500	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 008ac5a0	?Init@T@@QAEPAU1@H@Z	MATCH	??0CIndexBuffer@
@@ -14759,7 +14759,7 @@ address	symbol	status	leaf_given
 008c6860	?PerformAction@CCreatureAction_TrollThrowProjectile@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_TrollThrowProjectile@@UAEXXZ
 008c6b20	?PerformAction@CCreatureAction_TrollGroundPound@@QAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_TrollGroundPound
 008c74f0	?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_RockTrollFallToDeath@@UAEXXZ
-008c7c00	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@PAVCThing@@0@Z	RELOCATION_MATCH	??0CModeIceTrollGroundSmashIcicleAssault
+008c7c00	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z	RELOCATION_MATCH	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z
 008c7cc0	?HasFrameUpdate@CCreatureAction_TrollThrowProjectile@@UBE_NXZ	MATCH	HasFrameUpdate
 008c7cd0	?IsToFaceTarget@CCreatureAction_TrollThrowProjectile@@UBE_NXZ	MATCH	IsToFaceTarget
 008c7ce0	?GetIsToFaceTargetCone@CCreatureAction_TrollThrowProjectile@@UBEMXZ	RELOCATION_MATCH	GetIsToFaceTargetCone
@@ -29193,3 +29193,4 @@ address	symbol	status	leaf_given
 00868220	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z	RELOCATION_MATCH	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z
 008e78c0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z	RELOCATION_MATCH	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z
 0066e73d	?Close@CManager@NHeroInformationScreens@@QAEXXZ	MATCH	?Close@CManager@NHeroInformationScreens@@QAEXXZ
+008c7600	?Initialise@CCreatureAction_IceTrollIcicleAssaultInto@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_IceTrollIcicleAssaultInto@@UAEXXZ

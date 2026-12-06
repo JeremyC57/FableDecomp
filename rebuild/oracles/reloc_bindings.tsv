@@ -2343,7 +2343,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CModeCarryingPlateStand@NCreatureMode@@6B@	01267aa0	0073fc10
 ??_7CModeCarryingGoodsStand@@6B@	01267ae8	0073fce0
 ??_7CModeCrouch@NCreatureMode@@6B@	01267b34	0073fdb0
-??_7CModeSitFloor@@6B@	01267bbc	008ac3c0
 ??_7CModeOutOfActionBase@NCreatureMode@@6B@	0126743c	00740160
 ??_7CModeStunned@NCreatureMode@@6B@	01267c74	00740160
 ??_7CModeDazed@NCreatureMode@@6B@	01267cc4	00740250
@@ -34286,7 +34285,7 @@ __imp__GlobalAlloc@8	0143fdd4	009c5310
 ?ReadAsString@Parser@N006d41f0@@QAE?AUCCharString@2@XZ	009ba790	006d41f0
 ??0CModeBriarRoseTeleportInvulnerable@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c35d0	008c1e80
 ??0CModeBriarRoseTeleportIntangible@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c3700	008c1f70
-??0CModeIceTrollGroundSmashIcicleAssault@@QAE@PAVCThing@@0@Z	008c7c00	008c7600
+??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z	008c7c00	008c7600
 ?IncrementBossPhase@CTCBoss@@QAEXXZ	007aed20	008c7600
 ??0CModeSummonerSummon@@QAE@PAVCThing@@0@Z	008cc0b0	008cb060
 ??0CModeSummonerLightningOrb@@QAE@PAVCThing@@0@Z	008cc180	008cb1a0

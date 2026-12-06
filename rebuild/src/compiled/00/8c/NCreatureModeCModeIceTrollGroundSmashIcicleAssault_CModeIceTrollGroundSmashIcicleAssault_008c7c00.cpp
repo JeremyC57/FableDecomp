@@ -1,5 +1,5 @@
 // NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CModeIceTrollGroundSmashIcicleAssault(CThing* thing, CThing* target) -- as 0x00743BE0 with PTarget = target
-// Leaf: ??0CModeIceTrollGroundSmashIcicleAssault
+// Leaf: ??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z
 // Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008C7C00, 184 bytes (`ret 8`). Vtable 0x01268774 (NCreatureMode::CModeIceTrollGroundSmashIcicleAssault).
@@ -10,6 +10,9 @@
 // (CDefPointer<const CSnowTrollDef>), Icicles +0x84 (vector<CIcicleData>), ViablePoints +0x90 (vector<C3DVector>).
 // Shape: init list in declaration order; Timer is left uninitialised (no store to +0x7c); the def pointer and
 // both _Vector_base + _STLP_alloc_proxy vectors share the zero register edi (seven zero words).
+// Respell (agent BEH2 namefix2 run, NAME_FIXES 2026-12-06): was ??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@PAVCThing@@0@Z; now (CThing&, CThing&),
+//   the Ego_r.pdb (0x008FF2E0) + FableWin.pdb (0x02A2C210) spelling ??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z. Rename inside the
+//   row-local model only (R522-7): parameter qualifiers, no member, vfptr or layout change. Its binder 0x008C7600 moves in the same unit.
 class CThing;
 class CThingCreatureBase;
 class CSnowTrollDef;
@@ -107,12 +110,12 @@ struct CModeIceTrollGroundSmashIcicleAssault : CModeStandBase {   // vtable 0x01
     CVector<CIcicleData>              Icicles;       // +0x84
     CVector<C3DVector>                ViablePoints;  // +0x90
     virtual void v00();
-    CModeIceTrollGroundSmashIcicleAssault(CThing* thing, CThing* target);
+    CModeIceTrollGroundSmashIcicleAssault(CThing& thing, CThing& target);
 };
 
-CModeIceTrollGroundSmashIcicleAssault::CModeIceTrollGroundSmashIcicleAssault(CThing* thing, CThing* target)
-    : CModeStandBase(*thing)
-    , PTarget(target)
+CModeIceTrollGroundSmashIcicleAssault::CModeIceTrollGroundSmashIcicleAssault(CThing& thing, CThing& target)
+    : CModeStandBase(thing)
+    , PTarget(&target)
     , Filter("ICICLE_ASSUALT")          // literal @ 0x01268760 (masked; retail spelling)
 {
 }

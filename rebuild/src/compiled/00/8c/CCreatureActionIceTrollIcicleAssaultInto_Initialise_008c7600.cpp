@@ -10,6 +10,9 @@
 //   NCreatureMode::CModeIceTrollGroundSmashIcicleAssault(CThing*, CThing*) 0x008C7C00 (landed),
 //   CCountedPointer<CModeBase>(CModeBase*) 0x00718A00 (built in the argument area), CTCCreatureModeManager::AddMode 0x0073ACC0.
 // Shape: the landed CCreatureAction_BriarRoseIntoInvulnerable::Initialise 0x008C1E80 model (named animation string in its
+// Respell (agent BEH2 namefix2 run, NAME_FIXES 2026-12-06): binds the PDB spelling ??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z of 0x008C7C00
+//   (was the global ??0CModeIceTrollGroundSmashIcicleAssault@@QAE@PAVCThing@@0@Z): the row-local declaration moves into namespace NCreatureMode and takes
+//   CThing& (the call passes the same pointers, dereferenced). Rename inside the row-local model only (R522-7).
 //   own block, the owner through the intelligent pointer's inline `operator CThing*()` evaluated before the target's
 //   GetPItem) with the boss-phase lookup in front; the target is the combat action's +0xa8 pointer.
 // Naming (NF144, 2026-11-20; q6408): the local empty `struct CModeBase { };` and the local CTCCreatureModeManager replaced by the shared
@@ -41,11 +44,13 @@ struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligent
 
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/CCountedPointer.h"
+namespace NCreatureMode {
 struct CModeIceTrollGroundSmashIcicleAssault : CTCCreatureModeManager::CModeBase {
     unsigned char _pad[0x9c - 0x1c];
-    CModeIceTrollGroundSmashIcicleAssault(CThing* thing, CThing* target);   // 0x008C7C00
+    CModeIceTrollGroundSmashIcicleAssault(CThing& thing, CThing& target);   // 0x008C7C00
     virtual unsigned long GetType() const;
 };
+}
 class CTCBoss { public:                                // interface type 0xAD
     void IncrementBossPhase();                  // 0x007AED20
 };
@@ -78,5 +83,5 @@ void CCreatureAction_IceTrollIcicleAssaultInto::Initialise()
         boss->IncrementBossPhase();
     CTCCreatureModeManager* modeManager;
     if (((CThing*)PCreature.GetPItem())->GetTC(TCI_ENTITY_MODE_MANAGER, &modeManager) && PTarget.GetPItem() && !((CThing*)PTarget.GetPItem())->IsDead())
-        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new CModeIceTrollGroundSmashIcicleAssault(PCreature, ((CThing*)PTarget.GetPItem()))));
+        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new NCreatureMode::CModeIceTrollGroundSmashIcicleAssault(*(CThing*)PCreature, *((CThing*)PTarget.GetPItem()))));
 }

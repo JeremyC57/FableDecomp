@@ -1,0 +1,4 @@
+address	unit	kind	note
+008ac3c0	008ac3c0	-	owner respell; its binders 0x008A8C60 / 0x009392A0 already bind the PDB spelling (unchanged)
+008c7c00	008c7c00	-	owner respell
+008c7600	008c7c00	-	binder of 0x008C7C00 (lands with it)

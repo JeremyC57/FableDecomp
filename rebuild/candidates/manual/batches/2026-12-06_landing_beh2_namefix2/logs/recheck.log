@@ -1,0 +1,19 @@
+addr       parity           behav  name
+008ac3c0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008ac3c0   RELOCATION_MATCH PASS   CModeSitFloor
+008c7600   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008c7600   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+008c7600   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008c7600   WARN SHARED_HEADER_AVAILABLE CCreatureAction_IceTrollIcicleAssaultInto (engine/CCreatureAction_IceTrollIcicleAssaultInto.h)
+008c7600   RELOCATION_MATCH PASS   Initialise
+008c7c00   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008c7c00   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008c7c00   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008c7c00   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008c7c00   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008c7c00   RELOCATION_MATCH PASS   CModeIceTrollGroundSmashIcicleAssault
+
+WINS: 3
+  008ac3c0 RELOCATION_MATCH NCreatureMode::CModeSitFloor::??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
+  008c7600 RELOCATION_MATCH CCreatureAction_IceTrollIcicleAssaultInto::?Initialise@CCreatureAction_IceTrollIcicleAssaultInto@@UAEXXZ
+  008c7c00 RELOCATION_MATCH NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z

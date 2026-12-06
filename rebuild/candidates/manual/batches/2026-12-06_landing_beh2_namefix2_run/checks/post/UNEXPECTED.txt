@@ -1,0 +1,4 @@
+post: tracker: 2 moves, 0 unexpected, 1 missing
+  01267bbc split_fixable -> agree_pdb (expected, not observed)
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 3} misses 0
+multi-target before 22 after 22 new []
