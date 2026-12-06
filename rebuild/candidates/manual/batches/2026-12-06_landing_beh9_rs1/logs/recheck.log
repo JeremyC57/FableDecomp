@@ -1,0 +1,77 @@
+addr       parity           behav  name
+00911f20   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+00911f20   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00911f20   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00911f20   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_FlyingThingBase (engine/CAIStateGroup_FlyingThingBase.h)
+00911f20   RELOCATION_MATCH PASS   Initialise
+00911f80   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00911f80   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00911f80   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00911f80   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00911f80   WARN SHARED_HEADER_AVAILABLE CTCLight (engine/CTCLight.h)
+00911f80   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00911f80   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00911f80   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00911f80   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00911f80   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_FlyingThingBase (engine/CAIStateGroup_FlyingThingBase.h)
+00911f80   WARN RELOC_NAME: ?ExecuteFlyingPath@CAIStateGroup_FlyingThingBase@@QAEXABVC3DVector@@@Z -> 009130d0 labelled 'CAIStateGroup_FlyingThingBase::AIAction_RandomFlyToPos'
+00911f80   RELOCATION_MATCH PASS   Update
+00938ed0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00938ed0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00938ed0   RELOCATION_MATCH PASS   IsStateGroupStillValid
+0093d030   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0093d030   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0093d030   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimation (engine/CCreatureAction_PlayAnimation.h)
+0093d030   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093d030   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093d030   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_FlyingThingBase (engine/CAIStateGroup_FlyingThingBase.h)
+0093d030   WARN RELOC_NAME: ?ExecuteFlyingPath@CAIStateGroup_FlyingThingBase@@QAEJPBVC3DVector@@@Z -> 009130d0 labelled 'CAIStateGroup_FlyingThingBase::AIAction_RandomFlyToPos'
+0093d030   RELOCATION_MATCH PASS   Update
+0094c7b0   MATCH            PASS   OnActivate
+0094c7d0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_GoToPub (engine/CAIStateGroup_GoToPub.h)
+0094c7d0   RELOCATION_MATCH PASS   ChooseAction
+0094cb40   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CTCTavernTable (engine/CTCTavernTable.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CTCTavernGameCoinGolf (engine/CTCTavernGameCoinGolf.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_GoToPub (engine/CAIStateGroup_GoToPub.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+0094cb40   WARN RELOC_NAME: ??1?$CStlList@PAVCThing@@@@QAE@XZ -> 00792240 labelled 'std::list::~list'
+0094cb40   RELOCATION_MATCH PASS   GetSeat
+00954470   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00954470   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00954470   WARN SHARED_HEADER_AVAILABLE CTCTargetingAI (engine/CTCTargetingAI.h)
+00954470   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+00954470   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00954470   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00954470   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00954470   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeRangedCombat (engine/CAIStateGroup_MazeRangedCombat.h)
+00954470   RELOCATION_MATCH PASS   IsRunnable
+0096d260   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+0096d260   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0096d260   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0096d260   RELOCATION_MATCH PASS   GetBuilding
+0096f490   MATCH            PASS   InitLeaf
+0096f570   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+0096f570   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0096f570   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0096f570   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0096f570   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimation (engine/CCreatureAction_PlayAnimation.h)
+0096f570   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0096f570   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0096f570   RELOCATION_MATCH PASS   UpdateLeaf
+
+WINS: 11
+  00911f20 RELOCATION_MATCH CAIStateGroup_FireflyWander::?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  00911f80 RELOCATION_MATCH CAIStateGroup_FireflyWander::?Update@CAIStateGroup_FireflyWander@@UAEXXZ
+  00938ed0 RELOCATION_MATCH CAIStateGroup_MinionSitAtHome::?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ
+  0093d030 RELOCATION_MATCH CAIStateGroup_ButterflyWander::?Update@CAIStateGroup_ButterflyWander@@UAEXXZ
+  0094c7b0 MATCH CAIStateGroup_GameMaster::?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ
+  0094c7d0 RELOCATION_MATCH CAIStateGroup_GameMaster::?ChooseAction@CAIStateGroup_GameMaster@@MAE_NXZ
+  0094cb40 RELOCATION_MATCH CAIStateGroup_GameMaster::?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ
+  00954470 RELOCATION_MATCH CAIStateGroup_MazeRangedCombat::?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ
+  0096d260 RELOCATION_MATCH CAIStateGroup_EatAtTavern::?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ
+  0096f490 MATCH CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+  0096f570 RELOCATION_MATCH CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ

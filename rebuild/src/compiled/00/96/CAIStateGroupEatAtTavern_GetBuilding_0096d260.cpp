@@ -1,5 +1,7 @@
 // CAIStateGroup_EatAtTavern::GetBuilding() -- the nearest building with property 0x20 (a tavern) to the creature, in the village its villager component (interface 0x23) belongs to, or null
-// Leaf: ?GetBuilding@CAIStateGroup_EatAtTavern@@QAEPAVCThingBuilding@@XZ
+// Leaf: ?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ
+// Respell (agent BEH9, NAME_FIXES_QUEUE PRIORITY beh8): was ?GetBuilding@CAIStateGroup_EatAtTavern@@QAEPAVCThingBuilding@@XZ; the PDB spelling (Ego_r + FableWin) at retail vftable 0x0128CEB4 slot 14 = 0x0096D260.
+//   Declaration only (virtual / access / types as the PDB); the local model already has its vptr, so no member moves.
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0096D260, length 106 bytes (+ int3 padding).
@@ -46,10 +48,10 @@ class CAIStateGroupBase { public:
 };
 
 struct CAIStateGroup_EatAtTavern : CAIStateGroupBase {
-    CThingBuilding* GetBuilding();
+    protected: virtual CThingBuilding* GetBuilding() const; public:
 };
 
-CThingBuilding* CAIStateGroup_EatAtTavern::GetBuilding()
+CThingBuilding* CAIStateGroup_EatAtTavern::GetBuilding() const
 {
     CTCVillager* villager;
     if (PBrain->Creature->GetTC(TCI_VILLAGE_MEMBER, &villager)) {

@@ -1,0 +1,12 @@
+address	name	evidence
+0093d030	CAIStateGroup_ButterflyWander::Update	Respelt self ?Update@CAIStateGroup_ButterflyWander@@UAEXXZ (Ego_r + FableWin name sets, retail vftable slot), landing_beh9_rs1
+00954470	CAIStateGroup_MazeRangedCombat::IsRunnable	Respelt self ?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ (Ego_r + FableWin name sets, retail vftable slot), landing_beh9_rs1
+00911f80	CAIStateGroup_FireflyWander::Update	Respelt self ?Update@CAIStateGroup_FireflyWander@@UAEXXZ (Ego_r + FableWin name sets, retail vftable slot), landing_beh9_rs1
+00911f20	CAIStateGroup_FireflyWander::Initialise	Respelt self ?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z (Ego_r + FableWin name sets, retail vftable slot), landing_beh9_rs1
+0094c7b0	CAIStateGroup_GameMaster::OnActivate	Respelt self ?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ (Ego_r + FableWin name sets, retail vftable slot), landing_beh9_rs1
+0094cb40	CAIStateGroup_GameMaster::GetSeat	Respelt self ?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ (Ego_r + FableWin name sets, retail vftable slot), landing_beh9_rs1
+0094c7d0	CAIStateGroup_GameMaster::ChooseAction	Respelt self ?ChooseAction@CAIStateGroup_GameMaster@@MAE_NXZ (Ego_r + FableWin name sets, retail vftable slot), landing_beh9_rs1
+0096f570	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::UpdateLeaf	Respelt self ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ (Ego_r + FableWin name sets, retail vftable slot), landing_beh9_rs1
+0096f490	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::InitLeaf	Respelt self ?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ (Ego_r + FableWin name sets, retail vftable slot), landing_beh9_rs1
+00938ed0	CAIStateGroup_MinionSitAtHome::IsStateGroupStillValid	Respelt self ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ (Ego_r + FableWin name sets, retail vftable slot), landing_beh9_rs1
+0096d260	CAIStateGroup_EatAtTavern::GetBuilding	Respelt self ?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ (Ego_r + FableWin name sets, retail vftable slot), landing_beh9_rs1

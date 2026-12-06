@@ -1,4 +1,7 @@
 // CAIStateGroup_MazeRangedCombat::IsRunnable() -- runnable while the boss is in a live phase it has not completed yet and its target (the targeting AI's enemy, else the hero) is alive between 8 and 50 units away in XY
+// Leaf: ?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ
+// Respell (agent BEH9, NAME_FIXES_QUEUE PRIORITY beh8): was ?IsRunnable@CAIStateGroup_MazeRangedCombat@@QAE_NXZ; the PDB spelling (Ego_r + FableWin) at retail vftable 0x0128C1E8 slot 11 = 0x00954470.
+//   Declaration only (virtual / access / types as the PDB); the local model already has its vptr, so no member moves.
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00954470, length 441 bytes (+ int3 padding).
@@ -116,7 +119,7 @@ struct CAIStateGroup_MazeRangedCombat : CAIStateGroupBase {
     CIntelligentPointer<CThing> PTarget;                // +0x14
     long _unk1c;                                // +0x1c
     long LastCompletedPhase;                    // +0x20
-    bool IsRunnable();
+    virtual bool IsRunnable();
 };
 
 bool CAIStateGroup_MazeRangedCombat::IsRunnable()

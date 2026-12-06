@@ -1,5 +1,7 @@
 // CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::UpdateLeaf() -- once the current speech plus a random 2..5 s pause has elapsed, restamp the time, re-read the creature's speech duration, roll a new pause, and with a 10% chance play the ST_EMOTE animation
-// Leaf: ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAEXXZ
+// Leaf: ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+// Respell (agent BEH9, NAME_FIXES_QUEUE PRIORITY beh8): was ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAEXXZ; the PDB spelling (Ego_r + FableWin) at retail vftable 0x0128D16C slot 15 = 0x0096F570.
+//   Declaration only (virtual / access / types as the PDB); the local model already has its vptr, so no member moves.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0096F570, length 384 bytes (+ int3 padding).
 // Callees: CAIStateGroupBase::GetPWorld @ 0x008FCFC0, CWorld::GetWorldFrame @ 0x0049D870 (static), DivideByGameSpeed
@@ -87,7 +89,7 @@ struct CAIStateGroup_MinionBehaviourPodiumEmoteNeutral : CAIStateGroupBase {
     float SpeechDuration;                       // +0x3c (descriptive)
     float Pause;                                // +0x40 (descriptive)
     float LastEmoteTime;                        // +0x44 (descriptive)
-    void UpdateLeaf();
+    virtual void UpdateLeaf();
 };
 
 void CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::UpdateLeaf()

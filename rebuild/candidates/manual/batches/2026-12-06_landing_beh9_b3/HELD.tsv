@@ -1,0 +1,7 @@
+address	class	status	reason
+0052ad00	CThingMarker	HELD	graded RELOCATION_MATCH strict (b2); ruling 5 identity PASS, ruling 9 gate BAD (RULINGS_NEEDED #1); source held_src/
+004cd4d0	CThing	NOT_DONE	0x00A36F70 now named (NAME_FIXES.tsv: CClassFactory::CanAllocateClassInfo, Ego_r.exe evidence); row inlines CThing::operator new (RULINGS_NEEDED #2)
+009032bc	CAIStateGroup_JackOfBladesStage3	NOT_DONE	NF532-4 (BEH8): not reached
+00901dc5	CAIStateGroup_SkillPractice	NOT_DONE	BEST AFTER rs1, but rs1's 0x0092B3E0 is T3-reserved (RULINGS_NEEDED #3)
+009025c7	CAIStateGroup_GameMaster	NOT_DONE	BEST AFTER rs1, but rs1's 0x0094C850 is T3-reserved (RULINGS_NEEDED #3)
+00902c83	CAIStateGroup_EatAtTavern	NOT_DONE	needs 0x0096C870 respell (InitStateGroup param types) too

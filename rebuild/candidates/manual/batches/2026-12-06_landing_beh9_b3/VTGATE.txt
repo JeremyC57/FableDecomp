@@ -1,0 +1,121 @@
+== 009026e7 CAIStateGroup_MazeRangedCombat vftable 0x0128c1e8
+0 OK 00900776 ??_ECAIStateGroup_MazeRangedCombat@@UAEPAXI@Z ??_G bytes EQ vs retail (28)
+11 BAD 00954470 ?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ want ?IsRunnable@CAIStateGroup_MazeRangedCombat@@QAE_NXZ
+GATE BAD slots 14
+VTG_EXTRA 0093d030 ?Update@CAIStateGroup_ButterflyWander@@UAEXXZ
+VTG_EXTRA 00954470 ?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ
+VTG_EXTRA 0092b3e0 ?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ
+VTG_EXTRA 00911f80 ?Update@CAIStateGroup_FireflyWander@@UAEXXZ
+VTG_EXTRA 00911f20 ?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@
+VTG_EXTRA 0094c7b0 ?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ
+VTG_EXTRA 0094c850 ?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0094cb40 ?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0094c7d0 ?ChooseAction@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0096f570 ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+VTG_EXTRA 0096f490 ?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+VTG_EXTRA 00938ed0 ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ
+VTG_EXTRA 0096d260 ?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ
+009026e7.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; ruling 9 allows ??_G / ??_E names; the copy is pk_all's to judge)
+009026e7.obj ??_7CAIStateGroup_MazeBase@@6B@ retail 0128c1ac slots 14 OK notes 0
+  0 OK 00900744 ??_ECAIStateGroup_MazeBase@@UAEPAXI@Z ??_G bytes EQ (28)
+009026e7.obj ??_7CAIStateGroup_MazeRangedCombat@@6B@ retail 0128c1e8 slots 14 OK notes 0
+  0 OK 00900776 ??_ECAIStateGroup_MazeRangedCombat@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+== 00902318 CAIStateGroup_ButterflyWander vftable 0x0128b918
+0 OK 008ff7f2 ??_ECAIStateGroup_ButterflyWander@@UAEPAXI@Z ??_G bytes EQ vs retail (28)
+12 BAD 0093d030 ?Update@CAIStateGroup_ButterflyWander@@UAEXXZ want ?Update@CAIStateGroup_ButterflyWander@@QAEXXZ
+GATE BAD slots 14
+VTG_EXTRA 0093d030 ?Update@CAIStateGroup_ButterflyWander@@UAEXXZ
+VTG_EXTRA 00954470 ?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ
+VTG_EXTRA 0092b3e0 ?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ
+VTG_EXTRA 00911f80 ?Update@CAIStateGroup_FireflyWander@@UAEXXZ
+VTG_EXTRA 00911f20 ?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@
+VTG_EXTRA 0094c7b0 ?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ
+VTG_EXTRA 0094c850 ?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0094cb40 ?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0094c7d0 ?ChooseAction@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0096f570 ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+VTG_EXTRA 0096f490 ?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+VTG_EXTRA 00938ed0 ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ
+VTG_EXTRA 0096d260 ?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ
+00902318.obj ??_7CAIStateGroup_ButterflyWander@@6B@ retail 0128b918 slots 14 OK notes 0
+  0 OK 008ff7f2 ??_ECAIStateGroup_ButterflyWander@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+== 008ff80e CAIStateGroup_FireflyWander vftable 0x01289578
+0 OK 008ff832 ??_ECAIStateGroup_FireflyWander@@UAEPAXI@Z ??_G bytes EQ vs retail (28)
+1 BAD 00911f20 ?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z want ?Initialise@CAIStateGroup_FireflyWander@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z
+12 BAD 00911f80 ?Update@CAIStateGroup_FireflyWander@@UAEXXZ want ?Update@CAIStateGroup_FireflyWander@@QAEXXZ
+GATE BAD slots 14
+VTG_EXTRA 0093d030 ?Update@CAIStateGroup_ButterflyWander@@UAEXXZ
+VTG_EXTRA 00954470 ?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ
+VTG_EXTRA 0092b3e0 ?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ
+VTG_EXTRA 00911f80 ?Update@CAIStateGroup_FireflyWander@@UAEXXZ
+VTG_EXTRA 00911f20 ?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@
+VTG_EXTRA 0094c7b0 ?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ
+VTG_EXTRA 0094c850 ?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0094cb40 ?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0094c7d0 ?ChooseAction@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0096f570 ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+VTG_EXTRA 0096f490 ?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+VTG_EXTRA 00938ed0 ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ
+VTG_EXTRA 0096d260 ?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ
+008ff80e.obj ??_7CAIStateGroup_FireflyWander@@6B@ retail 01289578 slots 14 OK notes 0
+  0 OK 008ff832 ??_ECAIStateGroup_FireflyWander@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+== 009021f9 CAIStateGroup_MinionSitAtHome vftable 0x0128b6c4
+0 OK 008ff36f ??_ECAIStateGroup_MinionSitAtHome@@UAEPAXI@Z ??_G bytes EQ vs retail (28)
+14 BAD 00938ed0 ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ want ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@QAEDXZ
+GATE BAD slots 19
+VTG_EXTRA 0093d030 ?Update@CAIStateGroup_ButterflyWander@@UAEXXZ
+VTG_EXTRA 00954470 ?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ
+VTG_EXTRA 0092b3e0 ?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ
+VTG_EXTRA 00911f80 ?Update@CAIStateGroup_FireflyWander@@UAEXXZ
+VTG_EXTRA 00911f20 ?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@
+VTG_EXTRA 0094c7b0 ?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ
+VTG_EXTRA 0094c850 ?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0094cb40 ?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0094c7d0 ?ChooseAction@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0096f570 ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+VTG_EXTRA 0096f490 ?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+VTG_EXTRA 00938ed0 ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ
+VTG_EXTRA 0096d260 ?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ
+009021f9.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; ruling 9 allows ??_G / ??_E names; the copy is pk_all's to judge)
+009021f9.obj ??_7CAIStateGroup_MinionSitAtHome@@6B@ retail 0128b6c4 slots 19 OK notes 0
+  0 OK 008ff36f ??_ECAIStateGroup_MinionSitAtHome@@UAEPAXI@Z ??_G bytes EQ (28)
+009021f9.obj ??_7CAIStateGroup_MinionSitOnSeatBase@@6B@ retail 0128b584 slots 19 OK notes 0
+  0 OK 008ff271 ??_ECAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+== 00902e3b CAIStateGroup_MinionBehaviourPodiumEmoteNeutral vftable 0x0128d16c
+0 OK 00902885 ??_ECAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEPAXI@Z ??_G bytes EQ vs retail (28)
+11 NOTE 00957c30 ?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ NOBIND slot target unlanded; spelling in Ego_r+FableWin
+15 BAD 0096f570 ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ want ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAEXXZ
+17 BAD 0096f490 ?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ want ?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@QAEXXZ
+GATE BAD slots 18
+VTG_EXTRA 0093d030 ?Update@CAIStateGroup_ButterflyWander@@UAEXXZ
+VTG_EXTRA 00954470 ?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ
+VTG_EXTRA 0092b3e0 ?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ
+VTG_EXTRA 00911f80 ?Update@CAIStateGroup_FireflyWander@@UAEXXZ
+VTG_EXTRA 00911f20 ?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@
+VTG_EXTRA 0094c7b0 ?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ
+VTG_EXTRA 0094c850 ?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0094cb40 ?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0094c7d0 ?ChooseAction@CAIStateGroup_GameMaster@@MAE_NXZ
+VTG_EXTRA 0096f570 ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+VTG_EXTRA 0096f490 ?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
+VTG_EXTRA 00938ed0 ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ
+VTG_EXTRA 0096d260 ?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ
+00902e3b.obj ??_7?$CIntelligentPointer@$$CBVCMessageEvent@@@@6B@ retail 0128b0c0 slots 1 OK notes 0
+  0 OK 008feb21 ??_E?$CIntelligentPointer@$$CBVCMessageEvent@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00902e3b.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 1
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; ruling 9 allows ??_G / ??_E names; the copy is pk_all's to judge)
+00902e3b.obj ??_7?$CIntelligentPointer@VCVillageTaskCrowd@@@@6B@ retail 0128b0b8 slots 1 OK notes 0
+  0 OK 008feb05 ??_E?$CIntelligentPointer@VCVillageTaskCrowd@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00902e3b.obj ??_7CAIStateGroup_MinionBehaviourCrowdBase@@6B@ retail 0128c494 slots 18 OK notes 1
+  0 OK 00900a51 ??_ECAIStateGroup_MinionBehaviourCrowdBase@@UAEPAXI@Z ??_G bytes EQ (28)
+  11 OK 00957c30 ?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ NOTE unbound slot, PDB Ego_r+FableWin
+00902e3b.obj ??_7CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@6B@ retail 0128d16c slots 18 OK notes 1
+  0 OK 00902885 ??_ECAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEPAXI@Z ??_G bytes EQ (28)
+  11 OK 00957c30 ?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ NOTE unbound slot, PDB Ego_r+FableWin
+GATE2 OK

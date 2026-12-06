@@ -11,7 +11,9 @@
 // declared outside the block (tested after both dtors). The flight-position failure is its own `Terminate(); return;`
 // (VC cross-jumps it into the common Terminate call with `mov ecx,esi` hoisted above the `je`).
 // Layout: Ego_r.pdb CAIStateGroup_ButterflyWander StartPos +0x24.
-// Leaf: ?Update@CAIStateGroup_ButterflyWander@@QAEXXZ
+// Leaf: ?Update@CAIStateGroup_ButterflyWander@@UAEXXZ
+// Respell (agent BEH9, NAME_FIXES_QUEUE PRIORITY beh8): was ?Update@CAIStateGroup_ButterflyWander@@QAEXXZ; Update is public virtual in Ego_r + FableWin
+//   (retail vftable 0x0128B918 slot 12 = 0x0093D030), so the local model declares it virtual (the base already has the vptr; no layout change).
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming (NF568, F567-4): the PlayAnimation constructor 0x008424F0 binds its PDB spelling (Ego_r 0x0051CA00 + FableWin 0x01DDEED0)
 //   ??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z (was the pointer stand-in); the
@@ -74,7 +76,7 @@ public:
 };
 
 struct CAIStateGroup_ButterflyWander : CAIStateGroup_FlyingThingBase {
-    void Update();
+    virtual void Update();                          // public virtual: Ego_r + FableWin ?Update@CAIStateGroup_ButterflyWander@@UAEXXZ (retail vftable 0x0128B918 slot 12)
 };
 
 void CAIStateGroup_ButterflyWander::Update()

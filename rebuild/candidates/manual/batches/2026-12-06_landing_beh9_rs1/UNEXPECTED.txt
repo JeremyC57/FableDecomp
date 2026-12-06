@@ -1,0 +1,4 @@
+post: 0094cb40: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	00792240	a,b	strong	49	62	y	y	??1?$CStlList@PAVCThing@@@@QAE@XZ
+post: 0094cb40: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0065d7ba	bf,c	pickany	30	28	n	n	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 2} misses 0
+multi-target before 22 after 23 new ['?v00@CBaseIntelligentPointer@@UAEXXZ']

@@ -1,4 +1,7 @@
 // CAIStateGroup_FireflyWander::Update() -- by day hide the firefly and switch its light off; by night aim at home (more than 14 from it) or the hero (within 10 of home), fly a random path there and now and then show the firefly and light it
+// Leaf: ?Update@CAIStateGroup_FireflyWander@@UAEXXZ
+// Respell (agent BEH9, NAME_FIXES_QUEUE PRIORITY beh8): was ?Update@CAIStateGroup_FireflyWander@@QAEXXZ; the PDB spelling (Ego_r + FableWin) at retail vftable 0x01289578 slot 12 = 0x00911F80.
+//   Declaration only (virtual / access / types as the PDB); the local model already has its vptr, so no member moves.
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00911F80, 594 bytes. ?Update@CAIStateGroup_FireflyWander@@UAEXXZ (Ego_r.pdb).
 // Callees: CAIStateGroupBase::GetPWorld 0x008FCFA0 / GetPPlayerManager 0x008FCF90 / GetPWorldSeed 0x008FCFD0 /
@@ -130,7 +133,7 @@ public:
 struct CAIStateGroup_FireflyWander : CAIStateGroup_FlyingThingBase {
     C3DVector StartPos;                         // +0x24
     unsigned long FrameLastChanged;             // +0x30
-    void Update();
+    virtual void Update();
 };
 
 void CAIStateGroup_FireflyWander::Update()

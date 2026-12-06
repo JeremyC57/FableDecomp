@@ -58494,3 +58494,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009029c6	CAIStateGroup_HoverKeepInArea::Alloc	CAIStateGroup_HoverKeepInArea	unknown	undefined	0		0			discovered	function_partition							
 0090297e	CAIStateGroup_HoverAttack::Alloc	CAIStateGroup_HoverAttack	unknown	undefined	0		0			discovered	function_partition							
 009029ea	CAIStateGroup_HoverAttackArea::Alloc	CAIStateGroup_HoverAttackArea	unknown	undefined	0		0			discovered	function_partition							
+009026e7	CAIStateGroup_MazeRangedCombat::Alloc	CAIStateGroup_MazeRangedCombat	unknown	undefined	0		0			discovered	function_partition							
+00902318	CAIStateGroup_ButterflyWander::Alloc	CAIStateGroup_ButterflyWander	unknown	undefined	0		0			discovered	function_partition							
+008ff80e	CAIStateGroup_FireflyWander::Alloc	CAIStateGroup_FireflyWander	unknown	undefined	0		0			discovered	function_partition							
+009021f9	CAIStateGroup_MinionSitAtHome::Alloc	CAIStateGroup_MinionSitAtHome	unknown	undefined	0		0			discovered	function_partition							
+00902e3b	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::Alloc	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	unknown	undefined	0		0			discovered	function_partition							

@@ -1,4 +1,8 @@
 // CAIStateGroup_FireflyWander::Initialise(CAIBrain&, CThingAICreature&, long, EScriptAIPriority, const CCharString&)
+// Leaf: ?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+// Respell (agent BEH9, NAME_FIXES_QUEUE PRIORITY beh8): was ?Initialise@CAIStateGroup_FireflyWander@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z; the PDB spelling (Ego_r + FableWin) at retail vftable 0x01289578 slot 1 = 0x00911F20.
+//   `typedef long EScriptAIPriority` -> `enum EScriptAIPriority { }` (W4 in both PDB spellings) and both Initialise declarations virtual; the base call now
+//   references 0x008FCEC0's own self spelling ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00911F20, length 95 bytes.
 // Callees: CThing::GetPosition @ 0x006A4D00 (manifest "CVertexBufferWin32::DoSizeof" is a propagated label; the
@@ -12,7 +16,7 @@
 // constructor @ 0x009126C0) is modelled locally; no engine header exists for either class.
 class CAIBrain;
 class CCharString;
-typedef long EScriptAIPriority;
+enum EScriptAIPriority { };   // Ego_r + FableWin: an enum (W4EScriptAIPriority in both Initialise spellings)
 
 #include "engine/C3DVector.h"
 
@@ -30,7 +34,7 @@ class CAIStateGroupBase { public:
     unsigned char Priority;                     // +0x11
     unsigned char Enabled;                      // +0x12
     unsigned char _pad_0x13;
-    void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority, const CCharString& name);   // 0x008FCEC0
+    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority, const CCharString& name);   // 0x008FCEC0
 };
 
 struct CAIStateGroup_FlyingThingBase : CAIStateGroupBase {
@@ -43,7 +47,7 @@ struct CAIStateGroup_FlyingThingBase : CAIStateGroupBase {
 struct CAIStateGroup_FireflyWander : CAIStateGroup_FlyingThingBase {
     C3DVector m_wanderCentre;                   // +0x24
     long m_frameLastChangedDirection;           // +0x30
-    void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority, const CCharString& name);
+    virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority, const CCharString& name);
 };
 
 void CAIStateGroup_FireflyWander::Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority, const CCharString& name)

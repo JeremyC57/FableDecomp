@@ -1,5 +1,8 @@
 // CAIStateGroup_GameMaster::GetSeat() -- collect the pub's live tavern tables, then try them in order: take the table, and if it gives a game-master seat claim its food as the tankard and register the creature with the table's coin-golf game
-// Leaf: ?GetSeat@CAIStateGroup_GameMaster@@QAE_NXZ
+// Leaf: ?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ
+// Respell (agent BEH9, NAME_FIXES_QUEUE PRIORITY beh8): was ?GetSeat@CAIStateGroup_GameMaster@@QAE_NXZ; the PDB spelling (Ego_r + FableWin) at retail vftable 0x0128BFC4 slot 14 = 0x0094CB40.
+//   The row now defines FABLE_RETAIL_CCHARSTRING then FABLE_RETAIL_CAISTATEGROUPBASE (+_MEMBERS) before the base header (polymorphic retail branch; the
+//   default branch flattens the vptr into data); members keep their offsets. Protected virtual.
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Grade: RELOCATION_MATCH (retry A 11b) -- the STLport list<CThing*> destructor (0x00792240) gets a same-TU auto_inline(off) body, so VC sees the local list's address never escapes and keeps its header node in esi for the whole function (this spilled to [esp+0x1c]); push_back links through STLport insert's n/prev locals; operator= reads the source item into a local before SetPItem
@@ -16,6 +19,9 @@
 #include <stdlib.h>
 #include <new>
 #include "engine/CAIBrain.h"
+#define FABLE_RETAIL_CCHARSTRING                 // (also below) before the base header, which includes fable_string.h
+#define FABLE_RETAIL_CAISTATEGROUPBASE           // respell: the retail (polymorphic) branch, so the derived virtual adds no second vptr
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #include "engine/CAIStateGroupBase.h"
 class CTCBase;
 #include "engine/C3DVector.h"
@@ -120,7 +126,7 @@ struct CAIStateGroup_GoToPub : CAIStateGroupBase {
     long ActionPointIndex;                      // +0x64
 };
 struct CAIStateGroup_GameMaster : CAIStateGroup_GoToPub {
-    bool GetSeat();
+    protected: virtual bool GetSeat(); public:
 };
 
 // STLport list<CThing*>::~list() @ 0x00792240 (clear the nodes, free the header), compiled in this TU but kept
