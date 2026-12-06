@@ -14361,9 +14361,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCombatAction_008b8190@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008b8190	00908e90
 ??0CCreatureAction_CastWillLightningSpell@@QAE@PAVCThingCreatureBase@@JM@Z	008bc8c0	00909140
 ??0CCreatureAction_CastWillEnflameSpell@@QAE@PAVCThingCreatureBase@@J@Z	008bb450	009091d0
-??0CCreatureAction_PlayCombatAnimation@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@J@Z	008b7f80	009091d0
-??0CCreatureAction_CastPhysicalShieldSpell@@QAE@AAVCThingCreatureBase@@J_NABUCRetailString@@JM@Z	008bb6f0	009092c0
-??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@0ABUCRetailString@@_N@Z	008b7f80	009092c0
 ?AddAction@CCombatSequence_WillPhysicalShield@@QAEXABV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008b0b10	009092c0
 ?AddAction@CCombatSequence_WillPhysicalShieldNonMelee@@QAEXABV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008b0b10	009093f0
 ??0CCombatAction_0090a700@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	0090a700	00909da0
@@ -41109,3 +41106,4 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ	0059dabb	0062b3f0
 ??0CCreatureAction_ThrowGameObject@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z	0062d890	006296b0
 __imp__SetTextColor@8	0143fc7c	0099d5b0
+??0CAIStateGroup_MazeBase@@QAE@XZ	00900720	0090270b

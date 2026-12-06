@@ -1,6 +1,11 @@
 // Leaf: ?OnCreate@CCombatSequence_WillPhysicalShieldNonMelee@@UAEXXZ
 // CCombatSequence_WillPhysicalShieldNonMelee::OnCreate -- enqueue the buildup animation and physical shield spell.
 // Naming wave 18: the global stand-in g_01375550 (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+// Respell (agent BEH7, runs/pca, T3 nf297 remainder): the row-local CRetailString adapter (a CCharString subclass that only restored the
+//   implicit literal conversion with the default length) is gone; FABLE_RETAIL_CCHARSTRING gives CCharString's own CCharString(const char*,
+//   long = -1) 0x0099EBF0, so the 0x008B7F80 call binds ??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N@Z and the
+//   0x008BB6F0 call ??0CCreatureAction_CastPhysicalShieldSpell@@QAE@AAVCThingCreatureBase@@J_NABVCCharString@@JM@Z (both Ego_r.pdb + FableWin.pdb).
+#define FABLE_RETAIL_CCHARSTRING
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 #define CCombatSequence_WillPhysicalShieldNonMelee CCombatSequence_WillPhysicalShieldNonMelee_PDB
 #include "engine/CCombatSequence_WillPhysicalShieldNonMelee.h"
@@ -19,8 +24,6 @@
 #undef CCombatActionBase
 #include "fable_string.h"
 // PDB8F0D10 PlayCombatAnimation takes two Creature references;8F3C30 shield takes Creature reference.
-// Field-free actual string API adapter restores the genuine implicit literal conversion and default length.
-struct CRetailString:CCharString {CRetailString(const char*,long=-1);}; //99EBF0, implicit actual base dtor99EAE0
 class CThingCreatureBase;
 class CThing;
 class CCreatureActionBase { public: unsigned char nativeStorage[0xa8]; };
@@ -30,7 +33,7 @@ class CCreatureAction_PlayCombatAnimation : public CCombatActionBase { public:
     bool UsePhysics;
     bool AlwaysUseMovementInAnim;
     unsigned char padding117;
-    CCreatureAction_PlayCombatAnimation(CThingCreatureBase&, CThingCreatureBase&, const CRetailString&, bool); // 0x008B7F80
+    CCreatureAction_PlayCombatAnimation(CThingCreatureBase&, CThingCreatureBase&, const CCharString&, bool); // 0x008B7F80
 };
 class CCreatureAction_CastPhysicalShieldSpell : public CCombatActionBase { public:
     bool ImmediateCast;                 // native +0x114
@@ -39,7 +42,7 @@ class CCreatureAction_CastPhysicalShieldSpell : public CCombatActionBase { publi
     long LevelToCast;                    // native +0x118
     long TimeLimit;                      // native +0x11c
     float ShieldHealth;                  // native +0x120
-    CCreatureAction_CastPhysicalShieldSpell(CThingCreatureBase&, long, bool, const CRetailString&, long, float); // 0x008BB6F0
+    CCreatureAction_CastPhysicalShieldSpell(CThingCreatureBase&, long, bool, const CCharString&, long, float); // 0x008BB6F0
 };
 struct SCountBlock { long refs; void (FABLE_FASTCALL* destroy)(void*); void* object; };
 template<class T> class CCountedPointer { public:

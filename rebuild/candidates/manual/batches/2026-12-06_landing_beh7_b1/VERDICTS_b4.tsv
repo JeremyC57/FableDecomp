@@ -1,0 +1,7 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00901b53	CAIStateGroup_KrakenTentacleRise	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+00901b93	CAIStateGroup_KrakenTentacleAttack	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+00901d53	CAIStateGroup_MinionGuardBribed	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+00901fad	CAIStateGroup_MinionCuriosity	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+00901e05	CAIStateGroup_OnHeroPush	RELOCATION_MATCH	R1 implicit ctor, first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK	engine/CAIStateGroup_OnHeroPush.h
+008ffb64	CAIStateGroup_KidWanderNearKids	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (slot 12 ?Update@CAIStateGroup_KidWanderNearKids@@UAEXXZ: target 0x00914D80 not landed, spelling Ego_r + FableWin; NOBIND) (no header change)	-

@@ -409913,6 +409913,370 @@ $catalog = @(
         TestSource = '00/99/global_HyperlinkParentProc_0099d5b0_test.cpp'
         PassPattern = '0099d5b0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '008febe1'
+        Module = 'CAIStateGroup_MinionWorkInInn'
+        Source = '00/8f/CAIStateGroupMinionWorkInInn_Alloc_008febe1.cpp'
+        TestSource = '00/8f/CAIStateGroupMinionWorkInInn_Alloc_008febe1_test.cpp'
+        PassPattern = '008febe1_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff1b8'
+        Module = 'CAIStateGroup_MinionHasInformation'
+        Source = '00/8f/CAIStateGroupMinionHasInformation_Alloc_008ff1b8.cpp'
+        TestSource = '00/8f/CAIStateGroupMinionHasInformation_Alloc_008ff1b8_test.cpp'
+        PassPattern = '008ff1b8_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff31a'
+        Module = 'CAIStateGroup_MinionListenToStory'
+        Source = '00/8f/CAIStateGroupMinionListenToStory_Alloc_008ff31a.cpp'
+        TestSource = '00/8f/CAIStateGroupMinionListenToStory_Alloc_008ff31a_test.cpp'
+        PassPattern = '008ff31a_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff462'
+        Module = 'CAIStateGroup_MinionGuardReactToBodyFoundMessage'
+        Source = '00/8f/CAIStateGroupMinionGuardReactToBodyFoundMessage_Alloc_008ff462.cpp'
+        TestSource = '00/8f/CAIStateGroupMinionGuardReactToBodyFoundMessage_Alloc_008ff462_test.cpp'
+        PassPattern = '008ff462_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff7a0'
+        Module = 'CAIStateGroup_ChickenBeg'
+        Source = '00/8f/CAIStateGroupChickenBeg_Alloc_008ff7a0.cpp'
+        TestSource = '00/8f/CAIStateGroupChickenBeg_Alloc_008ff7a0_test.cpp'
+        PassPattern = '008ff7a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ffc38'
+        Module = 'CAIStateGroup_KidHurtSelfRunToMother'
+        Source = '00/8f/CAIStateGroupKidHurtSelfRunToMother_Alloc_008ffc38.cpp'
+        TestSource = '00/8f/CAIStateGroupKidHurtSelfRunToMother_Alloc_008ffc38_test.cpp'
+        PassPattern = '008ffc38_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ffe98'
+        Module = 'CAIStateGroup_IdleAtHome'
+        Source = '00/8f/CAIStateGroupIdleAtHome_Alloc_008ffe98.cpp'
+        TestSource = '00/8f/CAIStateGroupIdleAtHome_Alloc_008ffe98_test.cpp'
+        PassPattern = '008ffe98_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0090007c'
+        Module = 'CAIStateGroup_LookAtInterestingThings'
+        Source = '00/90/CAIStateGroupLookAtInterestingThings_Alloc_0090007c.cpp'
+        TestSource = '00/90/CAIStateGroupLookAtInterestingThings_Alloc_0090007c_test.cpp'
+        PassPattern = '0090007c_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00900e6c'
+        Module = 'CAIStateGroup_CreatureRangedCombatUseWillShield'
+        Source = '00/90/CAIStateGroupCreatureRangedCombatUseWillShield_Alloc_00900e6c.cpp'
+        TestSource = '00/90/CAIStateGroupCreatureRangedCombatUseWillShield_Alloc_00900e6c_test.cpp'
+        PassPattern = '00900e6c_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00900eac'
+        Module = 'CAIStateGroup_TestTestTest'
+        Source = '00/90/CAIStateGroupTestTestTest_Alloc_00900eac.cpp'
+        TestSource = '00/90/CAIStateGroupTestTestTest_Alloc_00900eac_test.cpp'
+        PassPattern = '00900eac_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009011e6'
+        Module = 'CAIStateGroup_BeetleToggleHover'
+        Source = '00/90/CAIStateGroupBeetleToggleHover_Alloc_009011e6.cpp'
+        TestSource = '00/90/CAIStateGroupBeetleToggleHover_Alloc_009011e6_test.cpp'
+        PassPattern = '009011e6_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901a49'
+        Module = 'CAIStateGroup_ServeFoodAtTavern'
+        Source = '00/90/CAIStateGroupServeFoodAtTavern_Alloc_00901a49.cpp'
+        TestSource = '00/90/CAIStateGroupServeFoodAtTavern_Alloc_00901a49_test.cpp'
+        PassPattern = '00901a49_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901c93'
+        Module = 'CAIStateGroup_BanditPlayDice'
+        Source = '00/90/CAIStateGroupBanditPlayDice_Alloc_00901c93.cpp'
+        TestSource = '00/90/CAIStateGroupBanditPlayDice_Alloc_00901c93_test.cpp'
+        PassPattern = '00901c93_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901cd3'
+        Module = 'CAIStateGroup_BanditPlot'
+        Source = '00/90/CAIStateGroupBanditPlot_Alloc_00901cd3.cpp'
+        TestSource = '00/90/CAIStateGroupBanditPlot_Alloc_00901cd3_test.cpp'
+        PassPattern = '00901cd3_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901d13'
+        Module = 'CAIStateGroup_MinionGuardGreetPlayer'
+        Source = '00/90/CAIStateGroupMinionGuardGreetPlayer_Alloc_00901d13.cpp'
+        TestSource = '00/90/CAIStateGroupMinionGuardGreetPlayer_Alloc_00901d13_test.cpp'
+        PassPattern = '00901d13_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901f47'
+        Module = 'CAIStateGroup_MinionReactToPlayerInteraction'
+        Source = '00/90/CAIStateGroupMinionReactToPlayerInteraction_Alloc_00901f47.cpp'
+        TestSource = '00/90/CAIStateGroupMinionReactToPlayerInteraction_Alloc_00901f47_test.cpp'
+        PassPattern = '00901f47_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902cb8'
+        Module = 'CAIStateGroup_ServeFoodAtHome'
+        Source = '00/90/CAIStateGroupServeFoodAtHome_Alloc_00902cb8.cpp'
+        TestSource = '00/90/CAIStateGroupServeFoodAtHome_Alloc_00902cb8_test.cpp'
+        PassPattern = '00902cb8_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff620'
+        Module = 'CAIStateGroup_Guard'
+        Source = '00/8f/CAIStateGroupGuard_Alloc_008ff620.cpp'
+        TestSource = '00/8f/CAIStateGroupGuard_Alloc_008ff620_test.cpp'
+        PassPattern = '008ff620_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff660'
+        Module = 'CAIStateGroup_Wander'
+        Source = '00/8f/CAIStateGroupWander_Alloc_008ff660.cpp'
+        TestSource = '00/8f/CAIStateGroupWander_Alloc_008ff660_test.cpp'
+        PassPattern = '008ff660_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff6a0'
+        Module = 'CAIStateGroup_ChickenWander'
+        Source = '00/8f/CAIStateGroupChickenWander_Alloc_008ff6a0.cpp'
+        TestSource = '00/8f/CAIStateGroupChickenWander_Alloc_008ff6a0_test.cpp'
+        PassPattern = '008ff6a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff6e0'
+        Module = 'CAIStateGroup_WanderAroundInitialPos'
+        Source = '00/8f/CAIStateGroupWanderAroundInitialPos_Alloc_008ff6e0.cpp'
+        TestSource = '00/8f/CAIStateGroupWanderAroundInitialPos_Alloc_008ff6e0_test.cpp'
+        PassPattern = '008ff6e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff760'
+        Module = 'CAIStateGroup_ChickenPanic'
+        Source = '00/8f/CAIStateGroupChickenPanic_Alloc_008ff760.cpp'
+        TestSource = '00/8f/CAIStateGroupChickenPanic_Alloc_008ff760_test.cpp'
+        PassPattern = '008ff760_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ffe18'
+        Module = 'CAIStateGroup_StayNearSchool'
+        Source = '00/8f/CAIStateGroupStayNearSchool_Alloc_008ffe18.cpp'
+        TestSource = '00/8f/CAIStateGroupStayNearSchool_Alloc_008ffe18_test.cpp'
+        PassPattern = '008ffe18_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009004a0'
+        Module = 'CAIStateGroup_BalverineWander'
+        Source = '00/90/CAIStateGroupBalverineWander_Alloc_009004a0.cpp'
+        TestSource = '00/90/CAIStateGroupBalverineWander_Alloc_009004a0_test.cpp'
+        PassPattern = '009004a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00900baf'
+        Module = 'CAIStateGroup_MinionReactToApology'
+        Source = '00/90/CAIStateGroupMinionReactToApology_Alloc_00900baf.cpp'
+        TestSource = '00/90/CAIStateGroupMinionReactToApology_Alloc_00900baf_test.cpp'
+        PassPattern = '00900baf_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00900cb1'
+        Module = 'CAIStateGroup_HoverAllAroundTest'
+        Source = '00/90/CAIStateGroupHoverAllAroundTest_Alloc_00900cb1.cpp'
+        TestSource = '00/90/CAIStateGroupHoverAllAroundTest_Alloc_00900cb1_test.cpp'
+        PassPattern = '00900cb1_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00900dde'
+        Module = 'CAIStateGroup_MinionMotherConsoleChild'
+        Source = '00/90/CAIStateGroupMinionMotherConsoleChild_Alloc_00900dde.cpp'
+        TestSource = '00/90/CAIStateGroupMinionMotherConsoleChild_Alloc_00900dde_test.cpp'
+        PassPattern = '00900dde_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0090103a'
+        Module = 'CAIStateGroup_CreatureIdleUnderground'
+        Source = '00/90/CAIStateGroupCreatureIdleUnderground_Alloc_0090103a.cpp'
+        TestSource = '00/90/CAIStateGroupCreatureIdleUnderground_Alloc_0090103a_test.cpp'
+        PassPattern = '0090103a_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009014da'
+        Module = 'CAIStateGroup_MinionWalkToMarker'
+        Source = '00/90/CAIStateGroupMinionWalkToMarker_Alloc_009014da.cpp'
+        TestSource = '00/90/CAIStateGroupMinionWalkToMarker_Alloc_009014da_test.cpp'
+        PassPattern = '009014da_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0090192a'
+        Module = 'CAIStateGroup_Freeze'
+        Source = '00/90/CAIStateGroupFreeze_Alloc_0090192a.cpp'
+        TestSource = '00/90/CAIStateGroupFreeze_Alloc_0090192a_test.cpp'
+        PassPattern = '0090192a_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901ad3'
+        Module = 'CAIStateGroup_KrakenAttack'
+        Source = '00/90/CAIStateGroupKrakenAttack_Alloc_00901ad3.cpp'
+        TestSource = '00/90/CAIStateGroupKrakenAttack_Alloc_00901ad3_test.cpp'
+        PassPattern = '00901ad3_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901b13'
+        Module = 'CAIStateGroup_KrakenTentacleIdle'
+        Source = '00/90/CAIStateGroupKrakenTentacleIdle_Alloc_00901b13.cpp'
+        TestSource = '00/90/CAIStateGroupKrakenTentacleIdle_Alloc_00901b13_test.cpp'
+        PassPattern = '00901b13_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901b53'
+        Module = 'CAIStateGroup_KrakenTentacleRise'
+        Source = '00/90/CAIStateGroupKrakenTentacleRise_Alloc_00901b53.cpp'
+        TestSource = '00/90/CAIStateGroupKrakenTentacleRise_Alloc_00901b53_test.cpp'
+        PassPattern = '00901b53_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901b93'
+        Module = 'CAIStateGroup_KrakenTentacleAttack'
+        Source = '00/90/CAIStateGroupKrakenTentacleAttack_Alloc_00901b93.cpp'
+        TestSource = '00/90/CAIStateGroupKrakenTentacleAttack_Alloc_00901b93_test.cpp'
+        PassPattern = '00901b93_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901d53'
+        Module = 'CAIStateGroup_MinionGuardBribed'
+        Source = '00/90/CAIStateGroupMinionGuardBribed_Alloc_00901d53.cpp'
+        TestSource = '00/90/CAIStateGroupMinionGuardBribed_Alloc_00901d53_test.cpp'
+        PassPattern = '00901d53_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901fad'
+        Module = 'CAIStateGroup_MinionCuriosity'
+        Source = '00/90/CAIStateGroupMinionCuriosity_Alloc_00901fad.cpp'
+        TestSource = '00/90/CAIStateGroupMinionCuriosity_Alloc_00901fad_test.cpp'
+        PassPattern = '00901fad_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901e05'
+        Module = 'CAIStateGroup_OnHeroPush'
+        Source = '00/90/CAIStateGroupOnHeroPush_Alloc_00901e05.cpp'
+        TestSource = '00/90/CAIStateGroupOnHeroPush_Alloc_00901e05_test.cpp'
+        PassPattern = '00901e05_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ffb64'
+        Module = 'CAIStateGroup_KidWanderNearKids'
+        Source = '00/8f/CAIStateGroupKidWanderNearKids_Alloc_008ffb64.cpp'
+        TestSource = '00/8f/CAIStateGroupKidWanderNearKids_Alloc_008ffb64_test.cpp'
+        PassPattern = '008ffb64_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00900460'
+        Module = 'CAIStateGroup_StandStill'
+        Source = '00/90/CAIStateGroupStandStill_Alloc_00900460.cpp'
+        TestSource = '00/90/CAIStateGroupStandStill_Alloc_00900460_test.cpp'
+        PassPattern = '00900460_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008fef4b'
+        Module = 'CAIStateGroup_MinionKidCalledToMother'
+        Source = '00/8f/CAIStateGroupMinionKidCalledToMother_Alloc_008fef4b.cpp'
+        TestSource = '00/8f/CAIStateGroupMinionKidCalledToMother_Alloc_008fef4b_test.cpp'
+        PassPattern = '008fef4b_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901c53'
+        Module = 'CAIStateGroup_SetupWares'
+        Source = '00/90/CAIStateGroupSetupWares_Alloc_00901c53.cpp'
+        TestSource = '00/90/CAIStateGroupSetupWares_Alloc_00901c53_test.cpp'
+        PassPattern = '00901c53_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901ed3'
+        Module = 'CAIStateGroup_MinionWander'
+        Source = '00/90/CAIStateGroupMinionWander_Alloc_00901ed3.cpp'
+        TestSource = '00/90/CAIStateGroupMinionWander_Alloc_00901ed3_test.cpp'
+        PassPattern = '00901ed3_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0090270b'
+        Module = 'CAIStateGroup_MazeDefensiveMeleeCombat'
+        Source = '00/90/CAIStateGroupMazeDefensiveMeleeCombat_Alloc_0090270b.cpp'
+        TestSource = '00/90/CAIStateGroupMazeDefensiveMeleeCombat_Alloc_0090270b_test.cpp'
+        PassPattern = '0090270b_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902753'
+        Module = 'CAIStateGroup_MazeTutorialBattle'
+        Source = '00/90/CAIStateGroupMazeTutorialBattle_Alloc_00902753.cpp'
+        TestSource = '00/90/CAIStateGroupMazeTutorialBattle_Alloc_00902753_test.cpp'
+        PassPattern = '00902753_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902ddd'
+        Module = 'CAIStateGroup_RockTroll'
+        Source = '00/90/CAIStateGroupRockTroll_Alloc_00902ddd.cpp'
+        TestSource = '00/90/CAIStateGroupRockTroll_Alloc_00902ddd_test.cpp'
+        PassPattern = '00902ddd_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902e01'
+        Module = 'CAIStateGroup_MazeTeleport'
+        Source = '00/90/CAIStateGroupMazeTeleport_Alloc_00902e01.cpp'
+        TestSource = '00/90/CAIStateGroupMazeTeleport_Alloc_00902e01_test.cpp'
+        PassPattern = '00902e01_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009003d2'
+        Module = 'CAIStateGroup_SeekPerceivedThing'
+        Source = '00/90/CAIStateGroupSeekPerceivedThing_Alloc_009003d2.cpp'
+        TestSource = '00/90/CAIStateGroupSeekPerceivedThing_Alloc_009003d2_test.cpp'
+        PassPattern = '009003d2_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff8ce'
+        Module = 'CAIStateGroup_BirdGroundWander'
+        Source = '00/8f/CAIStateGroupBirdGroundWander_Alloc_008ff8ce.cpp'
+        TestSource = '00/8f/CAIStateGroupBirdGroundWander_Alloc_008ff8ce_test.cpp'
+        PassPattern = '008ff8ce_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009002ef'
+        Module = 'CAIStateGroup_HandyMan'
+        Source = '00/90/CAIStateGroupHandyMan_Alloc_009002ef.cpp'
+        TestSource = '00/90/CAIStateGroupHandyMan_Alloc_009002ef_test.cpp'
+        PassPattern = '009002ef_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00900607'
+        Module = 'CAIStateGroup_NymphAttack'
+        Source = '00/90/CAIStateGroupNymphAttack_Alloc_00900607.cpp'
+        TestSource = '00/90/CAIStateGroupNymphAttack_Alloc_00900607_test.cpp'
+        PassPattern = '00900607_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902620'
+        Module = 'CAIStateGroup_EarthTroll'
+        Source = '00/90/CAIStateGroupEarthTroll_Alloc_00902620.cpp'
+        TestSource = '00/90/CAIStateGroupEarthTroll_Alloc_00902620_test.cpp'
+        PassPattern = '00902620_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ff178'
+        Module = 'CAIStateGroup_MinionReactToAlert'
+        Source = '00/8f/CAIStateGroupMinionReactToAlert_Alloc_008ff178.cpp'
+        TestSource = '00/8f/CAIStateGroupMinionReactToAlert_Alloc_008ff178_test.cpp'
+        PassPattern = '008ff178_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

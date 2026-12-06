@@ -1,0 +1,16 @@
+address	class	verdict	reason_or_blocker	headers_touched
+008ff620	CAIStateGroup_Guard	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+008ff660	CAIStateGroup_Wander	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+008ff6a0	CAIStateGroup_ChickenWander	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+008ff6e0	CAIStateGroup_WanderAroundInitialPos	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+008ff760	CAIStateGroup_ChickenPanic	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+008ffe18	CAIStateGroup_StayNearSchool	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+009004a0	CAIStateGroup_BalverineWander	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+00900baf	CAIStateGroup_MinionReactToApology	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+00900cb1	CAIStateGroup_HoverAllAroundTest	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+00900dde	CAIStateGroup_MinionMotherConsoleChild	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+0090103a	CAIStateGroup_CreatureIdleUnderground	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+009014da	CAIStateGroup_MinionWalkToMarker	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+0090192a	CAIStateGroup_Freeze	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+00901ad3	CAIStateGroup_KrakenAttack	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-
+00901b13	CAIStateGroup_KrakenTentacleIdle	RELOCATION_MATCH	R1 implicit ctor (no ctor declared), first attempt; strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (no header change)	-

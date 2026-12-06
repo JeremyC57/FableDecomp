@@ -14304,7 +14304,7 @@ address	symbol	status	leaf_given
 008b74d0	?Initialise@CCreatureAction_OnGenerate@@UAEXXZ	RELOCATION_MATCH	Initialise
 008b7640	?RemoveUndergroundMode@CCreatureAction_RiseUp@@IAEXXZ	RELOCATION_MATCH	?RemoveUndergroundMode@CCreatureAction_RiseUp@@IAEXXZ
 008b76a0	_CCreatureAction_RiseUp_PerformAction	RELOCATION_MATCH	PerformAction
-008b7f80	??0CCreatureAction_PlayCombatAnimation@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_PlayCombatAnimation@
+008b7f80	??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N@Z
 008b7ff0	??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_PlayCombatAnimation@
 008b8050	??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_PlayCombatAnimation@@
 008b8110	??0CCreatureAction_GoUnderground@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_GoUnderground@
@@ -16136,7 +16136,7 @@ address	symbol	status	leaf_given
 00909070	?OnCreate@CCombatSequence_BattleCharge@@UAEXXZ	RELOCATION_MATCH	OnCreate
 00909140	?OnCreate@CCombatSequence_WillLightning@@UAEXXZ	RELOCATION_MATCH	OnCreate
 009091d0	?OnCreate@CCombatSequence_WillEnflame@@UAEXXZ	RELOCATION_MATCH	OnCreate
-009092c0	?OnCreate@CCombatSequence_WillPhysicalShield@@QAEXXZ	RELOCATION_MATCH	OnCreate
+009092c0	?OnCreate@CCombatSequence_WillPhysicalShield@@QAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_WillPhysicalShield@@QAEXXZ
 009093f0	?OnCreate@CCombatSequence_WillPhysicalShieldNonMelee@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_WillPhysicalShieldNonMelee@@UAEXXZ
 00909640	?IsValid@CCombatSequence_WillLightning@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_WillLightning@@UBE_NXZ
 009096e0	?IsValid@CCombatSequence_WillEnflame@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_WillEnflame@@UBE_NXZ

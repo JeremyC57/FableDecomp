@@ -1,0 +1,42 @@
+addr       parity           behav  name
+008b7f80   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008b7f80   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayCombatAnimation (engine/CCreatureAction_PlayCombatAnimation.h)
+008b7f80   RELOCATION_MATCH PASS   CCreatureAction_PlayCombatAnimation
+009091d0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+009091d0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+009091d0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009091d0   WARN SHARED_HEADER_AVAILABLE CCombatSequenceBase (engine/CCombatSequenceBase.h)
+009091d0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayCombatAnimation (engine/CCreatureAction_PlayCombatAnimation.h)
+009091d0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_CastWillEnflameSpell (engine/CCreatureAction_CastWillEnflameSpell.h)
+009091d0   WARN SHARED_HEADER_AVAILABLE CCombatSequence_WillEnflame (engine/CCombatSequence_WillEnflame.h)
+009091d0   WARN RELOC_NAME: ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z -> 008b0b10 labelled 'CCombatSequenceBase::PushAction'
+009091d0   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+009091d0   RELOCATION_MATCH PASS   OnCreate
+009092c0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+009092c0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+009092c0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayCombatAnimation (engine/CCreatureAction_PlayCombatAnimation.h)
+009092c0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_CastPhysicalShieldSpell (engine/CCreatureAction_CastPhysicalShieldSpell.h)
+009092c0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009092c0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+009092c0   WARN SHARED_HEADER_AVAILABLE CCombatSequence_WillPhysicalShield (engine/CCombatSequence_WillPhysicalShield.h)
+009092c0   WARN RELOC_CONFLICT: ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z -> 00905fd0 here, 00668d90 in landed 00664490
+009092c0   WARN RELOC_NAME: ?AddAction@CCombatSequence_WillPhysicalShield@@QAEXABV?$CCountedPointer@VCCreatureActionBase@@@@@Z -> 008b0b10 labelled 'CCombatSequenceBase::PushAction'
+009092c0   WARN RELOC_NAME: ?OnCreateBase@CCombatSequence_WillPhysicalShield@@QAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+009092c0   RELOCATION_MATCH PASS   OnCreate
+009093f0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+009093f0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+009093f0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayCombatAnimation (engine/CCreatureAction_PlayCombatAnimation.h)
+009093f0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_CastPhysicalShieldSpell (engine/CCreatureAction_CastPhysicalShieldSpell.h)
+009093f0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+009093f0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+009093f0   WARN SHARED_HEADER_AVAILABLE CCombatSequence_WillPhysicalShieldNonMelee (engine/CCombatSequence_WillPhysicalShieldNonMelee.h)
+009093f0   WARN RELOC_CONFLICT: ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z -> 00905fd0 here, 00668d90 in landed 00664490
+009093f0   WARN RELOC_NAME: ?AddAction@CCombatSequence_WillPhysicalShieldNonMelee@@QAEXABV?$CCountedPointer@VCCreatureActionBase@@@@@Z -> 008b0b10 labelled 'CCombatSequenceBase::PushAction'
+009093f0   WARN RELOC_NAME: ?OnCreateBase@CCombatSequence_WillPhysicalShieldNonMelee@@QAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+009093f0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 4
+  008b7f80 RELOCATION_MATCH CCreatureAction_PlayCombatAnimation::??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N@Z
+  009091d0 RELOCATION_MATCH CCombatSequence_WillEnflame::OnCreate
+  009092c0 RELOCATION_MATCH CCombatSequence_WillPhysicalShield::OnCreate
+  009093f0 RELOCATION_MATCH CCombatSequence_WillPhysicalShieldNonMelee::?OnCreate@CCombatSequence_WillPhysicalShieldNonMelee@@UAEXXZ

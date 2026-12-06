@@ -1,0 +1,6 @@
+address	class	verdict	reason_or_blocker	headers_touched
+009003d2	CAIStateGroup_SeekPerceivedThing	RELOCATION_MATCH	R1 implicit ctor + new _ALLOC_DECLS opt-in; strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK	engine/CAIStateGroup_SeekPerceivedThing.h
+008ff8ce	CAIStateGroup_BirdGroundWander	RELOCATION_MATCH	R1 implicit ctor + new _ALLOC_DECLS opt-in; strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK	engine/CAIStateGroup_BirdGroundWander.h
+009002ef	CAIStateGroup_HandyMan	RELOCATION_MATCH	R1 implicit ctor + new _ALLOC_DECLS opt-in; strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK	engine/CAIStateGroup_HandyMan.h
+00900607	CAIStateGroup_NymphAttack	RELOCATION_MATCH	R1 implicit ctor + new _ALLOC_DECLS opt-in; strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK	engine/CAIStateGroup_NymphAttack.h
+00902620	CAIStateGroup_EarthTroll	RELOCATION_MATCH	R1 implicit ctor + new _ALLOC_DECLS opt-in; base TrollBase real-member branch + _RTTI_DECLS (as RockTroll b5); strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK	engine/CAIStateGroup_EarthTroll.h

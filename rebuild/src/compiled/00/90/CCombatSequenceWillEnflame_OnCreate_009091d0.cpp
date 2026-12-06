@@ -10,6 +10,10 @@
 //   converted implicitly (default length -1), which builds the temporary before the other arguments are pushed.
 // Shape: owner/target reach the action constructor through inline accessors (GetCreature/GetTarget); reading the
 //   members directly rotates the owner/target/argument registers (eax/ecx/edx) in the VC7.1 allocator.
+// Respell (agent BEH7, runs/pca, T3 nf297 remainder): the 0x008B7F80 call binds the PDB spelling
+//   ??0CCreatureAction_PlayCombatAnimation@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N@Z (Ego_r.pdb + FableWin.pdb): Ego_r.pdb types the
+//   sequence's Target (+0x20) CThingCreatureBase* like Creature, FableWin.pdb's GetCreature / GetTarget return CThingCreatureBase&, the flag is bool.
+//   The 0x008BB450 call keeps its landed self's pointer spelling (that self is a separate respell).
 // Leaf: OnCreate
 class CThingCreatureBase;
 class CThing;
@@ -55,10 +59,10 @@ struct CCountedPointer {
 class CCombatSequenceBase { public:
     virtual void v00();
     unsigned char _pad[0x18];
-    CThingCreatureBase* m_pOwner;           // +0x1c
-    CThing* m_pTarget;                      // +0x20
-    CThingCreatureBase* GetCreature() const { return m_pOwner; }
-    CThing* GetTarget() const { return m_pTarget; }
+    CThingCreatureBase* m_pOwner;           // +0x1c (Ego_r.pdb Creature, CThingCreatureBase*)
+    CThingCreatureBase* m_pTarget;          // +0x20 (Ego_r.pdb Target, CThingCreatureBase*)
+    CThingCreatureBase& GetCreature() const { return *m_pOwner; }   // FableWin.pdb ?GetCreature@CCombatSequenceBase@@IBEABVCThingCreatureBase@@XZ (inline here)
+    CThingCreatureBase& GetTarget() const { return *m_pTarget; }    // FableWin.pdb ?GetTarget@CCombatSequenceBase@@IBEABVCThingCreatureBase@@XZ (inline here)
     void AddAction(const CCountedPointer& action);   // 0x008B0B10
     virtual void OnCreate();                // 0x008B0650
 };
@@ -71,7 +75,7 @@ class CCharString { public:
 
 class CCreatureAction_PlayCombatAnimation : public CCombatActionBase { public:
     unsigned char _body[0x114];                   // sizeof = 0x118
-    CCreatureAction_PlayCombatAnimation(CThingCreatureBase* owner, CThing* thing, const CCharString& animation, long flag);   // 0x008B7F80
+    CCreatureAction_PlayCombatAnimation(CThingCreatureBase& owner, CThingCreatureBase& target, const CCharString& animation, bool flag);   // 0x008B7F80 (Ego_r.pdb + FableWin.pdb)
 };
 
 class CCreatureAction_CastWillEnflameSpell : public CCombatActionBase { public:   // 0x11C bytes; manifest label of 0x008BB450
@@ -86,9 +90,9 @@ struct CCombatSequence_WillEnflame : CCombatSequenceBase {
 void CCombatSequence_WillEnflame::OnCreate()
 {
     CCountedPointer action;
-    action = new CCreatureAction_PlayCombatAnimation(GetCreature(), GetTarget(), "ST_BUILDUP_ENFLAME", 1);
+    action = new CCreatureAction_PlayCombatAnimation(GetCreature(), GetTarget(), "ST_BUILDUP_ENFLAME", true);
     AddAction(action);
-    action = new CCreatureAction_CastWillEnflameSpell(GetCreature(), 2);
+    action = new CCreatureAction_CastWillEnflameSpell(&GetCreature(), 2);
     AddAction(action);
     CCombatSequenceBase::OnCreate();
 }

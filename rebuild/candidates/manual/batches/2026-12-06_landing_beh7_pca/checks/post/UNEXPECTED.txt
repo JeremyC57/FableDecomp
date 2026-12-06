@@ -1,0 +1,4 @@
+post: 009091d0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CCombatSequenceBase@@QBEAAVCThingCreatureBase@@XZ
+post: 009091d0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTarget@CCombatSequenceBase@@QBEAAVCThingCreatureBase@@XZ
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+multi-target before 22 after 22 new []

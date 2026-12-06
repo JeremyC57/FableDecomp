@@ -14,6 +14,12 @@ class CAIStateGroup_OnHeroPush : public CAIStateGroupBase {
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
 public: static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc(); private:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_ONHEROPUSH_ISRUNNABLE
+// Opt-in (agent BEH7, 2026-12-06, row 0x00901E05 Alloc): the slot-11 override of retail vftable 0x0128AF6C, the landed row 0x0092B800
+// (Ego_r.pdb + FableWin.pdb ?IsRunnable@CAIStateGroup_OnHeroPush@@UAE_NXZ, public virtual). Declaration only; no layout or vfptr change.
+public:
+    virtual bool IsRunnable();                                           // slot 11 0x0092B800
+#endif
 public:
     virtual void Update();                                               // 0x0092B900
 private:

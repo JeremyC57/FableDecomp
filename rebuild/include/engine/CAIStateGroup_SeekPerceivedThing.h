@@ -13,6 +13,9 @@
 #include "rebuild_abi.h"
 #include "engine/CAIStateGroupBase.h"
 class CAIStateGroup_SeekPerceivedThing : public CAIStateGroupBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SEEKPERCEIVEDTHING_ALLOC_DECLS   // agent BEH7 (row 0x009003D2): Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_SeekPerceivedThing@@SIPAVCAIStateGroupBase@@XZ, public static; declaration only
+public: static CAIStateGroupBase* FABLE_FASTCALL Alloc(); private:
+#endif
 public:
     virtual void OnActivate();                                           // 0x0091B2F0
     virtual void Cleanup();                                              // 0x0091B330

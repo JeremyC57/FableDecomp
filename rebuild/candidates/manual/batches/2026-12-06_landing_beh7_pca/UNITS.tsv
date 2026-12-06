@@ -1,0 +1,5 @@
+address	unit	kind	note
+008b7f80	008b7f80	-	owner respell (land1123nf297). Retail callers (E8 scan) and their landed declarations, each opened: 0x00909520 and 0x009352C0 (row-local, the PDB reference spelling), 0x00974AA0 and 0x00975BB0 (engine/CCreatureAction_PlayCombatAnimation.h, JACK_STAGE2 / JACK_STAGE1: the PDB spelling); 0x009092C0 and 0x009093F0 (CRetailString variant) and 0x009091D0 (pointer + long variant) stay T3 (nf297 "Left"); BackAwayUpdate 0x00986830 unlanded
+009091d0	008b7f80	binder	nf297 remainder: Target / GetTarget typed CThingCreatureBase (Ego_r Target member, FableWin GetTarget), bool flag; the 0x008BB450 call keeps its landed self's pointer spelling
+009092c0	008b7f80	binder	nf297 remainder: CRetailString adapter -> CCharString (FABLE_RETAIL_CCHARSTRING); also the 0x008BB6F0 call -> its PDB spelling
+009093f0	008b7f80	binder	nf297 remainder: as 0x009092C0

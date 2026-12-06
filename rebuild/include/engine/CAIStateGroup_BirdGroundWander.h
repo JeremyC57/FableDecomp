@@ -15,6 +15,9 @@
 // FrameLastFinishedWalking +0x14 after the 0x14-byte CAIStateGroupBase (Ego_r layout). Needs FABLE_RETAIL_CAISTATEGROUPBASE(_MEMBERS).
 #include "engine/CAIStateGroupBase.h"
 class CAIStateGroup_BirdGroundWander : public CAIStateGroupBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BIRDGROUNDWANDER_ALLOC_DECLS   // agent BEH7 (row 0x008FF8CE): Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_BirdGroundWander@@SIPAVCAIStateGroupBase@@XZ, public static; declaration only
+public: static CAIStateGroupBase* FABLE_FASTCALL Alloc(); private:
+#endif
 public:
     virtual void Cleanup();                                              // slot 9  0x009143C0
     virtual bool IsRunnable();                                           // slot 11 0x009143E0

@@ -1,0 +1,2 @@
+address	class	verdict	reason_or_blocker	headers_touched
+008ff178	CAIStateGroup_MinionReactToAlert	RELOCATION_MATCH	R1 implicit ctor (no-header form, as b3); strict headers + strict leaf, test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK (slot 12 = self_symbols PDB spelling of 0x0090F1C0, whose landed `// Leaf:` text is the short word Update) (no header change)	-

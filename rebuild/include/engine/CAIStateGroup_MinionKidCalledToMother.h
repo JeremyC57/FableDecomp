@@ -8,7 +8,9 @@
 #include "engine/CAIStateGroupBase.h"
 class CAIStateGroup_MinionKidCalledToMother : public CAIStateGroupBase {
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONKIDCALLEDTOMOTHER_R1_IMPLICIT_CTOR   // agent BEH7 (row 0x008FEF4B Alloc), R1: Ego_r + FableWin mark this ctor compiler-generated; the macro drops it
     CAIStateGroup_MinionKidCalledToMother();                                // 0x008FD459
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
     static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc();
 #endif

@@ -1,0 +1,9 @@
+address	class	verdict	reason_or_blocker	headers_touched
+00900460	CAIStateGroup_StandStill	RELOCATION_MATCH	R1 implicit ctor; strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK	engine/CAIStateGroup_StandStill.h
+008fef4b	CAIStateGroup_MinionKidCalledToMother	RELOCATION_MATCH	R1 implicit ctor; strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK	engine/CAIStateGroup_MinionKidCalledToMother.h
+00901c53	CAIStateGroup_SetupWares	RELOCATION_MATCH	R1 implicit ctor; strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK	engine/CAIStateGroup_SetupWares.h
+00901ed3	CAIStateGroup_MinionWander	RELOCATION_MATCH	R1 implicit ctor; strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ, vftable gate OK	engine/CAIStateGroup_MinionWander.h
+0090270b	CAIStateGroup_MazeDefensiveMeleeCombat	RELOCATION_MATCH	R1 implicit ctor, second attempt (see README); strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ (base ctor COMDAT EQ at its retail address), vftable gate OK (no header change)	-
+00902753	CAIStateGroup_MazeTutorialBattle	RELOCATION_MATCH	R1 implicit ctor, second attempt (see README); strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ (base ctor COMDAT EQ at its retail address), vftable gate OK (no header change)	-
+00902ddd	CAIStateGroup_RockTroll	RELOCATION_MATCH	R1 implicit ctor, second attempt (see README); strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ (base ctor COMDAT EQ at its retail address), vftable gate OK (no header change)	-
+00902e01	CAIStateGroup_MazeTeleport	RELOCATION_MATCH	R1 implicit ctor, second attempt (see README); strict headers + strict leaf (no WARN), test PASS, RELOCSYM OK, pk_all 0 NEQ (base ctor COMDAT EQ at its retail address), vftable gate OK (no header change)	-
