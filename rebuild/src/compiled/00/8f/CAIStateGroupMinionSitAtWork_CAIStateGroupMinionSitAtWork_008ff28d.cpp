@@ -1,39 +1,28 @@
-// CAIStateGroup_MinionSitAtWork::CAIStateGroup_MinionSitAtWork() -- base CAIStateGroup_MinionSitOnSeatBase(), then this class's own vtable
+// CAIStateGroup_MinionSitAtWork::CAIStateGroup_MinionSitAtWork() -- the compiler-generated default constructor: base CAIStateGroup_MinionSitOnSeatBase(), then
+//   this class's own vtable
 // Leaf: ??0CAIStateGroup_MinionSitAtWork@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF28D, 18 bytes, thiscall, `ret`.
-// Identity: stores own vtable 0x0128B5D4 (RTTI .?AVCAIStateGroup_MinionSitAtWork@@, base chain CAIStateGroup_MinionSitOnSeatBase : CAIStateGroup_UsesSeat : CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_MinionSitAtWork@@QAE@XZ.
-// Callees: CAIStateGroup_MinionSitOnSeatBase::CAIStateGroup_MinionSitOnSeatBase 0x008FF247 (??0CAIStateGroup_MinionSitOnSeatBase@@QAE@XZ, Ego_r.pdb / FableWin.pdb; the callee stores the CAIStateGroup_MinionSitOnSeatBase vtable).
-// Layout: engine/CAIStateGroupBase.h's retail branch (CAIStateGroupBase : CBaseClass); no member is touched, so none is modelled.
-// Shape: a polymorphic class with no members of its own to initialise.
-// History: generated in a chunk batch ("One of 265 bodies of this shape") over the invented base ??0CAIStateGroupBehaviourBase@N_008ff247@@QAE@XZ;
-//   re-authored on the RTTI / PDB classes in naming wave 32 (family aisd).
-// NF471 (T3 nf303 0x008FD288, the r469a declaration-only form): retail's ~CAIStateGroup_UsesSeat is the implicit one, kept once at 0x008FD544
-//   (both PDBs flag it compiler-generated; owner 0x008FF22B on engine/CAIStateGroup_UsesSeat.h). This local model's implicit copy was not retail's (the
-//   19-byte ~CAIStateGroupBase shape: the model gives PSeat no destructor), so the destructor is declared here and the object
-//   references 0x008FD544's ??1CAIStateGroup_UsesSeat@@UAE@XZ; the row's own bytes are unchanged.
-// NF472 (0x008FD56A self respell, the r469a declaration-only form): retail's ~CAIStateGroup_MinionSitOnSeatBase is the implicit one, kept once at
-//   0x008FD56A (both PDBs flag it compiler-generated; owner 0x008FF271 on engine/CAIStateGroup_MinionSitOnSeatBase.h). This local model's implicit copy was
-//   not retail's (a lone jmp ~CAIStateGroup_UsesSeat: the model gives POwner +0x34 no destructor), so the destructor is declared here and the object
-//   references 0x008FD56A's ??1CAIStateGroup_MinionSitOnSeatBase@@UAE@XZ; the row's own bytes are unchanged.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008FF28D, 18 bytes, thiscall, `ret`; no direct caller (no E8 / E9 site targets it in .text; Alloc 0x0090215C expands it).
+// Identity: stores own vtable 0x0128B5D4 (RTTI .?AVCAIStateGroup_MinionSitAtWork@@, base chain CAIStateGroup_MinionSitOnSeatBase : CAIStateGroup_UsesSeat :
+//   CAIStateGroupBase : CBaseClass); FableWin.pdb ??0CAIStateGroup_MinionSitAtWork@@QAE@XZ (one PDB name set). Callee: CAIStateGroup_MinionSitOnSeatBase::
+//   CAIStateGroup_MinionSitOnSeatBase 0x008FF247 (Ego_r.pdb / FableWin.pdb), kept out of line by the base header's _REAL_POWNER.
+// Port (agent BEH13, R522-7; NAME_FIXES_QUEUE PRIORITY beh12 0x008FF29F "fix the short landed ctor vftable first"): this row declared its own
+//   three-class model (UsesSeat / MinionSitOnSeatBase / MinionSitAtWork with only destructors and a user-declared ctor), so its object emitted a
+//   short ??_7CAIStateGroup_MinionSitAtWork (ruling 9 BAD) and a /O2 ??_G copy. Now: engine/CAIStateGroup_MinionSitAtWork.h (new, the Alloc row's
+//   PDB model) on the shared base headers' virtual models. R1 (owner, 2026-12-06): Ego_r + FableWin mark this ctor compiler-generated, so the class
+//   declares none; this TU emits the implicit ctor's COMDAT (bytes = retail 0x008FF28D) through the helper below.
+// TU: retail places the deleting destructor 0x008FF29F right after this ctor, and both are size-optimised: optimize("s") (the ??_G matches only so).
+// Fidelity: scaffolding, not retail (ON RULING: no landed precedent for an R1 implicit-ctor COMDAT row). The constructing helper placement-
+//   constructs the class, so cl emits the implicit constructor out of line as a pick-any COMDAT (with the vtable and its ??_G); retail's user of
+//   that COMDAT is not identified (no call site).
+#pragma optimize("s",on)
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CAISTATEGROUPBASE
-#include "engine/CAIStateGroupBase.h"                  // CAIStateGroupBase : CBaseClass (0x14), ctor 0x008FD255
-
-class CAIStateGroup_UsesSeat : public CAIStateGroupBase {                   // RTTI CAIStateGroup_UsesSeat : CAIStateGroupBase
-public:                                 // ctor FableWin.pdb only (??0CAIStateGroup_UsesSeat@@IAE@XZ): inlined into this row, which calls the base ctor directly
-    virtual ~CAIStateGroup_UsesSeat();                  // ??1CAIStateGroup_UsesSeat@@UAE@XZ 0x008FD544 (implicit in retail; declared here only)
-};
-
-class CAIStateGroup_MinionSitOnSeatBase : public CAIStateGroup_UsesSeat {                   // RTTI CAIStateGroup_MinionSitOnSeatBase : CAIStateGroup_UsesSeat
-public:
-    CAIStateGroup_MinionSitOnSeatBase();                     // 0x008FF247 ??0CAIStateGroup_MinionSitOnSeatBase@@QAE@XZ (Ego_r.pdb / FableWin.pdb)
-    virtual ~CAIStateGroup_MinionSitOnSeatBase();           // ??1CAIStateGroup_MinionSitOnSeatBase@@UAE@XZ 0x008FD56A (implicit in retail; declared here only)
-};
-
-class CAIStateGroup_MinionSitAtWork : public CAIStateGroup_MinionSitOnSeatBase {      // vtable 0x0128B5D4
-public:
-    CAIStateGroup_MinionSitAtWork();
-};
-
-CAIStateGroup_MinionSitAtWork::CAIStateGroup_MinionSitAtWork()
-{
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT_VIRTUALS_PASS27
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE_REAL_POWNER
+#include <new>
+#include "engine/CAIStateGroup_MinionSitAtWork.h"
+namespace {
+CAIStateGroupBase* ConstructMinionSitAtWork(void* storage) { return new (storage) CAIStateGroup_MinionSitAtWork; }
 }

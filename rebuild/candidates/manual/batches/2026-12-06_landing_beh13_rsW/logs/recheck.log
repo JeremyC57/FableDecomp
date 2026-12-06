@@ -1,0 +1,17 @@
+addr       parity           behav  name
+008ff28d   RELOCATION_MATCH PASS   CAIStateGroup_MinionSitAtWork
+008ff29f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0090215c   RELOCATION_MATCH PASS   Alloc
+
+WINS: 3
+  008ff28d RELOCATION_MATCH CAIStateGroup_MinionSitAtWork::??0CAIStateGroup_MinionSitAtWork@@QAE@XZ
+  008ff29f RELOCATION_MATCH CAIStateGroup_MinionSitAtWork::??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z
+  0090215c RELOCATION_MATCH CAIStateGroup_MinionSitAtWork::?Alloc@CAIStateGroup_MinionSitAtWork@@SIPAVCAIStateGroupBase@@XZ
+# ---- includers of the landed files
+addr       parity           behav  name
+008fd56a   RELOCATION_MATCH PASS   ~CAIStateGroup_MinionSitOnSeatBase
+008ff271   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  008fd56a RELOCATION_MATCH CAIStateGroup_MinionSitOnSeatBase::??1CAIStateGroup_MinionSitOnSeatBase@@UAE@XZ
+  008ff271 RELOCATION_MATCH CAIStateGroup_MinionSitOnSeatBase::??_GCAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z

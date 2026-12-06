@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+004cd4d0	CThing	RELOCATION_MATCH	in-class Alloc (FABLE_RETAIL_CTHING_ALLOC_INCLASS), Option S thin row of owner 0x004C7380 (runs/rsU); test PASS strict headers + strict leaf	engine/CThing.h

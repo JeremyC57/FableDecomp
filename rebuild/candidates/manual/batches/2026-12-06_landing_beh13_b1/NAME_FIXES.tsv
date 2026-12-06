@@ -1,0 +1,2 @@
+address	wrong_landed_spelling	right_spelling	sources
+013b8a20	?g_thingCount@@3JA	?NoThings@CThing@@2JA	Ego_d carved (one PDB set, PUB32, no address): the only public static long of CThing in the three sets; usage: CThing::CThing 0x004C9030 `inc [0x13B8A20]`, ~CThing 0x004C8310 `dec [0x13B8A20]` (a live-thing count). Apply when 0x004C9030 is ported (its row binds it)

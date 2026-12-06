@@ -15690,7 +15690,7 @@ address	symbol	status	leaf_given
 008ff26b	?IsStateGroupStillValid@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ	MATCH	IsStateGroupStillValid
 008ff26e	?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ	MATCH	IsOwnerSubjectToRegulation
 008ff271	??_GCAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z
-008ff29f	?CAIStateGroup_MinionSitAtWork_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008ff29f	??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z
 008ff2cd	?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitAtInn@@MBE_NXZ	MATCH	?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitAtInn@@MBE_NXZ
 008ff2d0	?CAIStateGroup_MinionSitAtInn_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff2fe	?CAIStateGroup_MinionSitAtSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -15750,8 +15750,8 @@ address	symbol	status	leaf_given
 008ffe7c	?CAIStateGroup_ThrowLogsOnFire_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ffebc	?CAIStateGroup_IdleAtHome_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ffed8	?CAIStateGroup_Clean_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008fff18	?CAIStateGroup_CleanHouse_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008fff58	?CAIStateGroup_CleanWork_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008fff18	??_GCAIStateGroup_CleanHouse@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_CleanHouse@@UAEPAXI@Z
+008fff58	??_GCAIStateGroup_CleanWork@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_CleanWork@@UAEPAXI@Z
 008fff98	?CAIStateGroup_SitForMeal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008fffe2	?CAIStateGroup_PrepareMeal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0090002c	?IsWorkCandle@CAIStateGroup_LightHomeCandle@@MAE_NXZ	MATCH	?IsWorkCandle@CAIStateGroup_LightHomeCandle@@MAE_NXZ
@@ -29226,3 +29226,5 @@ address	symbol	status	leaf_given
 004ca1d0	?Create@CThing@@SIPAV1@JJJ_N@Z	RELOCATION_MATCH	?Create@CThing@@SIPAV1@JJJ_N@Z
 00a36f70	?CanAllocateClassInfo@CClassFactory@@QBE_N_N@Z	MATCH	?CanAllocateClassInfo@CClassFactory@@QBE_N_N@Z
 00946630	?ShouldBeLit@CAIStateGroup_LightWorkCandle@@MBE_NXZ	RELOCATION_MATCH	?ShouldBeLit@CAIStateGroup_LightWorkCandle@@MBE_NXZ
+008ff28d	??0CAIStateGroup_MinionSitAtWork@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionSitAtWork@@QAE@XZ
+0090215c	?Alloc@CAIStateGroup_MinionSitAtWork@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionSitAtWork@@SIPAVCAIStateGroupBase@@XZ

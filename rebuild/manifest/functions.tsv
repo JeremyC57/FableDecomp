@@ -30358,7 +30358,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008ff26e	IsOwnerSubjectToRegulation	CAIStateGroup_MinionSitOnSeatBase	__thiscall	bool	1	CAIStateGroup_MinionSitOnSeatBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAIStateGroupMinionSitOnSeatBase_IsOwnerSubjectToRegulation_008ff26e.cpp
 008ff271	`scalar deleting destructor'	CAIStateGroup_MinionSitOnSeatBase	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ff271.cpp
 008ff28d	CAIStateGroup_MinionSitAtWork	CAIStateGroup_MinionSitAtWork	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-008ff29f	`scalar_deleting_destructor'	CAIStateGroup_MinionSitAtWork	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ff29f.cpp
+008ff29f	`scalar deleting destructor'	CAIStateGroup_MinionSitAtWork	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ff29f.cpp
 008ff2bb	CAIStateGroup_MinionSitAtInn	CAIStateGroup_MinionSitAtInn	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 008ff2cd	IsOwnerSubjectToRegulation	CAIStateGroup_MinionSitAtInn	__thiscall	bool	1	CAIStateGroup_MinionSitAtInn *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAIStateGroupMinionSitAtInn_IsOwnerSubjectToRegulation_008ff2cd.cpp
 008ff2d0	`scalar_deleting_destructor'	CAIStateGroup_MinionSitAtInn	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ff2d0.cpp
@@ -30444,8 +30444,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008ffe7c	`scalar_deleting_destructor'	CAIStateGroup_ThrowLogsOnFire	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ffe7c.cpp
 008ffebc	`scalar_deleting_destructor'	CAIStateGroup_IdleAtHome	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ffebc.cpp
 008ffed8	`scalar_deleting_destructor'	CAIStateGroup_Clean	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008ffed8.cpp
-008fff18	`scalar_deleting_destructor'	CAIStateGroup_CleanHouse	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008fff18.cpp
-008fff58	`scalar_deleting_destructor'	CAIStateGroup_CleanWork	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008fff58.cpp
+008fff18	`scalar deleting destructor'	CAIStateGroup_CleanHouse	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008fff18.cpp
+008fff58	`scalar deleting destructor'	CAIStateGroup_CleanWork	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008fff58.cpp
 008fff74	CAIStateGroup_SitForMeal	CAIStateGroup_SitForMeal	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
 008fff98	`scalar_deleting_destructor'	CAIStateGroup_SitForMeal	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CEngineSubPrimitiveText_scalardeletingdestructor_008fff98.cpp
 008fffbe	CAIStateGroup_PrepareMeal	CAIStateGroup_PrepareMeal	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
@@ -58507,3 +58507,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008fff34	CAIStateGroup_CleanWork::Alloc	CAIStateGroup_CleanWork	unknown	undefined	0		0			discovered	function_partition							
 00902532	CAIStateGroup_LightWorkCandle::Alloc	CAIStateGroup_LightWorkCandle	unknown	undefined	0		0			discovered	function_partition							
 008ffef4	CAIStateGroup_CleanHouse::Alloc	CAIStateGroup_CleanHouse	unknown	undefined	0		0			discovered	function_partition							
+004cd4d0	CThing::Alloc	CThing	unknown	undefined	0		0			discovered	function_partition							

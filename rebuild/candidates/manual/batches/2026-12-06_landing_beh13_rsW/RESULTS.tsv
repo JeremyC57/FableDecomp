@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+0090215c	ACCEPT	?Alloc@CAIStateGroup_MinionSitAtWork@@SIPAVCAIStateGroupBase@@XZ	?Alloc@CAIStateGroup_MinionSitAtWork@@SIPAVCAIStateGroupBase@@XZ	agent BEH13 repoint: the row-local class model moved verbatim into the new engine/CAIStateGroup_MinionSitAtWork.h; strict RELOCATION_MATCH, vtgate2 OK
+008ff28d	ACCEPT	??0CAIStateGroup_MinionSitAtWork@@QAE@XZ	??0CAIStateGroup_MinionSitAtWork@@QAE@XZ	agent BEH13 port (R522-7): row-local 3-class model (short vftable, ruling 9 BAD) -> new header; R1 implicit ctor emitted through a constructing helper (scaffolding); /Os; strict RELOCATION_MATCH, vtgate2 OK (19 slots)
+008ff29f	ACCEPT	?CAIStateGroup_MinionSitAtWork_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z	agent BEH13 rename (rsG form, PRIORITY beh12): thin row on the ported ctor TU 0x008FF28D; FableWin (one PDB); strict RELOCATION_MATCH, vtgate2 OK

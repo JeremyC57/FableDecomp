@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+004c7380	ACCEPT	??2CThing@@KIPAXI_N@Z	??2CThing@@KIPAXI_N@Z	agent BEH13 CThing unit owner: gains the Create body (port of 0x004CA1D0) and the in-class Alloc emission (FABLE_RETAIL_CTHING_ALLOC_INCLASS + nf88 helper); self bytes unchanged, strict RELOCATION_MATCH
+004ca1d0	ACCEPT	?Create@CThing@@SIPAV1@JJJ_N@Z	?Create@CThing@@SIPAV1@JJJ_N@Z	agent BEH13 port (R522-7): row-local CThing model removed; Option S thin row of owner 0x004C7380 on engine/CThing.h (_CREATE / _CLASSTYPE_CTOR / _CONSTRUCTFROMPARAMS / _OPERATORNEW); strict RELOCATION_MATCH (HEAD: HEADER_POLICY)

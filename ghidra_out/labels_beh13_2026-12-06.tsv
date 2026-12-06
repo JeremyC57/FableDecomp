@@ -1,0 +1,8 @@
+address	name	evidence
+004c7380	CThing::operator new	Landed self (PDB name sets), landing_beh13
+004ca1d0	CThing::Create	Landed self (PDB name sets), landing_beh13
+004cd4d0	CThing::Alloc	Landed self (PDB name sets), landing_beh13
+008fff58	CAIStateGroup_CleanWork::`scalar deleting destructor'	Landed self (PDB name sets), landing_beh13
+008fff18	CAIStateGroup_CleanHouse::`scalar deleting destructor'	Landed self (PDB name sets), landing_beh13
+008ff28d	CAIStateGroup_MinionSitAtWork::CAIStateGroup_MinionSitAtWork	Landed self (PDB name sets), landing_beh13
+008ff29f	CAIStateGroup_MinionSitAtWork::`scalar deleting destructor'	Landed self (PDB name sets), landing_beh13

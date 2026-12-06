@@ -411314,6 +411314,13 @@ $catalog = @(
         TestSource = '00/8f/CAIStateGroupCleanHouse_Alloc_008ffef4_test.cpp'
         PassPattern = '008ffef4_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '004cd4d0'
+        Module = 'CThing'
+        Source = '00/4c/CThing_Alloc_004cd4d0.cpp'
+        TestSource = '00/4c/CThing_Alloc_004cd4d0_test.cpp'
+        PassPattern = '004cd4d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

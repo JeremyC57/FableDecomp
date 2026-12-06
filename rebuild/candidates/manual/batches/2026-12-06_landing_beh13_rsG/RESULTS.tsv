@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+008fff58	ACCEPT	?CAIStateGroup_CleanWork_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_CleanWork@@UAEPAXI@Z	agent BEH13 rename (rsG form, PRIORITY beh12): thin row on the landed CleanWork Alloc TU 0x008FFF34; FableWin + Ego_d name sets; vtgate2 OK; strict RELOCATION_MATCH
+008fff18	ACCEPT	?CAIStateGroup_CleanHouse_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_CleanHouse@@UAEPAXI@Z	agent BEH13 rename (rsG form, PRIORITY beh12): thin row on the landed CleanHouse Alloc TU 0x008FFEF4; ??_G spelling Ego_d carved (one PDB set; FableWin has ??_E); vtgate2 OK; strict RELOCATION_MATCH

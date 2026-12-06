@@ -1,0 +1,2 @@
+header	what	rows_blocked
+engine/CClass.h	add-only opt-in declaring CClass::CClass(CClassFactory&, unsigned long, bool) 0x00A372D0 (the CThing ctor calls it; PDB spelling to cite from Ego_r / FableWin)	0x004C9030 (rsC) port onto engine/CThing.h

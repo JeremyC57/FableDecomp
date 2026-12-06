@@ -1,27 +1,10 @@
-// CAIStateGroup_MinionSitAtWork::`scalar deleting destructor' (free __fastcall stand-in, unchanged leaf) -- the implicit ~CAIStateGroup_MinionSitAtWork (inlined: no members of its own, so it is the base ~CAIStateGroup_MinionSitOnSeatBase), then operator delete
-//   when bit 0 of flags is set; returns this.
-// Leaf: ?CAIStateGroup_MinionSitAtWork_ScalarDeletingDestructor@@YIPAXPAXHI@Z
-// NF472 (0x008FD56A self respell, callee-only here): the call at +3 (retail 0x008FF2A2 -> 0x008FD56A, vftable 0x0128B5D4 slot 0) now names the real implicit
-//   destructor ??1CAIStateGroup_MinionSitOnSeatBase@@UAE@XZ on the shared retail class (engine/CAIStateGroup_MinionSitOnSeatBase.h, FableWin.pdb name;
-//   Ego_r / FableWin type records flag it compiler-generated), not the free stand-in CAIStateGroup_MinionSitAtWork_Destruct. VC7.1 emits that destructor here as a
-//   pick-any COMDAT byte- and relocation-equal to retail 0x008FD56A (POwner +0x34, then ~CAIStateGroup_UsesSeat 0x008FD544).
-#pragma optimize("s", on)
-#define FABLE_RETAIL_CAISTATEGROUPBASE
-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_CAISTATEGROUP_MINIONSITONSEATBASE
-class CThing; class CWorld; class CThingAICreature;
-#include "engine/CAIStateGroupBase.h"
-#include "fable_string.h"
-#include "engine/C3DVector.h"
-#include "engine/CIntelligentPointer.h"
-#include "engine/CAIStateGroup_MinionSitOnSeatBase.h"
-void* __fastcall CAIStateGroup_MinionSitAtWork_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
-{
-    static_cast<CAIStateGroup_MinionSitOnSeatBase*>(stateGroup)->CAIStateGroup_MinionSitOnSeatBase::~CAIStateGroup_MinionSitOnSeatBase();
-    if (flags & 1)
-        operator delete(stateGroup);
-    return stateGroup;
-}
+// CAIStateGroup_MinionSitAtWork::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit
+//   ~CAIStateGroup_MinionSitAtWork (no members of its own: it is the base's ~CAIStateGroup_MinionSitOnSeatBase 0x008FD56A), then operator delete when
+//   bit 0 of flags is set; returns this
+// Leaf: ??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z
+// Respell (agent BEH13, NAME_FIXES_QUEUE PRIORITY beh12 ??_G line; the rsG form of landings beh10_rsG / beh12_rsG): was the free stand-in
+//   ?CAIStateGroup_MinionSitAtWork_ScalarDeletingDestructor@@YIPAXPAXHI@Z (see orig). Slot 0 of retail vftable 0x0128B5D4 (RTTI
+//   .?AVCAIStateGroup_MinionSitAtWork@@); ??_G is VC7.1's scalar deleting destructor (GOTCHAS NF424; FableWin.pdb name set, one PDB). VC7.1 emits ??_G as a pick-any COMDAT beside
+//   the vtable in a TU whose code stores the vptr; the ctor row 0x008FF28D does (size-optimised, as retail: 0x008FF29F follows 0x008FF28D), so this
+//   row compiles that translation unit with no code of its own.
+#include "../src/compiled/00/8f/CAIStateGroupMinionSitAtWork_CAIStateGroupMinionSitAtWork_008ff28d.cpp"

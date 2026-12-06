@@ -598,7 +598,16 @@ public:
     void SetAsRenderedThisFrame(unsigned long);                  // 0x004C7590
     void SetAsActivated(bool);                                   // Ego_r.pdb ?SetAsActivated@CThing@@QAEX_N@Z (row 0x00821010)
     // Header wave 2026-11-03 (row 0x00522A20 InitThingTypes registers it): Ego_r.pdb ?Alloc@CThing@@SIPAVCClass@@XZ.
+#ifdef FABLE_RETAIL_CTHING_ALLOC_INCLASS
+    // Opt-in (agent BEH13, 2026-12-06, the Thing.cpp unit, landing beh10_rsA ruling 2 / AUTH30 R2): the in-class body of CThing::Alloc
+    // 0x004CD4D0 (Ego_r.pdb + FableWin.pdb ?Alloc@CThing@@SIPAVCClass@@XZ; FableWin S_FRAMEPROC marks it inline, Mod 0373 debug\thing.obj).
+    // `new (false) CThing(15)`: type 15 "THING", class operator new 0x004C7380 expanded, the protected ctor 0x004C9030. Needs
+    // FABLE_RETAIL_CTHING_OPERATORNEW and FABLE_RETAIL_CTHING_CLASSTYPE_CTOR; only the owner TU 0x004C7380 (which defines operator new)
+    // opts in and takes Alloc's address. Inferred: in-class, from the FableWin inline flag. No layout change.
+    static CClass* __fastcall Alloc() { return new (false) CThing(15); }
+#else
     static CClass* __fastcall Alloc();
+#endif
     // Retail opt-in (2026-11-03, chunk 718 row 0x008A93A0): FableWin.pdb ?GetTypeFlags@CThing@@QBEKXZ (inline in retail:
     // EntityWillTeleportToArea tests the +0x6C flags in place). A declaration with its body only: no layout change.
     unsigned long GetTypeFlags() const { return ThingTypeFlags; }
@@ -749,6 +758,19 @@ public:
 protected:
     static void* __fastcall operator new(unsigned int size, bool flag);  // 0x004C7380
 public:
+#endif
+#ifdef FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
+    // Opt-in (agent BEH10 / BEH13, 2026-12-06, the Thing.cpp unit 0x004C7380 / 0x004CA1D0 / 0x004CD4D0): the protected ctor
+    // CThing(unsigned long classType) 0x004C9030, Ego_r.pdb + FableWin.pdb ??0CThing@@IAE@K@Z (bound, witness 0x004CA1D0). Create and Alloc
+    // construct with `new (false) CThing(15)`. Declaration only, no layout change.
+protected:
+    CThing(unsigned long classType);                             // 0x004C9030
+public:
+#endif
+#ifdef FABLE_RETAIL_CTHING_CREATE
+    // Opt-in (agent BEH13, 2026-12-06, the Thing.cpp unit): Ego_r.pdb + FableWin.pdb ?Create@CThing@@SIPAV1@JJJ_N@Z (public static __fastcall,
+    // 0x004CA1D0, defined in the owner TU 0x004C7380): `new (false) CThing(15)` then ConstructFromParams. Declaration only, no layout change.
+    static CThing* __fastcall Create(long defIndex, long player, long map, bool levelPersistent);   // 0x004CA1D0
 #endif
 #ifdef FABLE_RETAIL_CTHING_PEEKPLAYER
     // Chunk 756 (row 0x008031E0): Ego_r.pdb / FableWin.pdb ?PeekPlayer@CThing@@QBEABVCPlayer@@XZ, out of line in retail (0x004C7A10).

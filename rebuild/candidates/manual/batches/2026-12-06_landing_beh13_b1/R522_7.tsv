@@ -1,0 +1,9 @@
+address	run	kind	note
+004ca1d0	rsU	port	row-local CThing model removed; thin Option S row of owner 0x004C7380 on engine/CThing.h (add-only _CREATE, _CLASSTYPE_CTOR, _ALLOC_INCLASS; existing _CONSTRUCTFROMPARAMS, _OPERATORNEW)
+004c7380	rsU	port	owner gains Create body + in-class Alloc emission (nf88 helper); already on CThing.h / CThingManager.h; self bytes and leaf section unchanged
+004cd4d0	b1	new row	thin Option S row (leaf ?Alloc@CThing@@SIPAVCClass@@XZ, in-class body in CThing.h _ALLOC_INCLASS)
+008fff58	rsG	rename	free ??_G stand-in -> ??_GCAIStateGroup_CleanWork@@UAEPAXI@Z (thin row, no model)
+008fff18	rsG	rename	free ??_G stand-in -> ??_GCAIStateGroup_CleanHouse@@UAEPAXI@Z (thin row, no model)
+0090215c	rsW	port	repoint: row-local class moved verbatim into the new engine/CAIStateGroup_MinionSitAtWork.h (objects identical)
+008ff28d	rsW	port	row-local 3-class model (short vftable) -> new header + shared base virtual models; implicit-ctor COMDAT via a constructing helper
+008ff29f	rsW	rename	free ??_G stand-in -> ??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z (thin row on 0x008FF28D)

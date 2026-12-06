@@ -3742,6 +3742,7 @@ address	set	witnessed_by_other_row	symbol
 009009cb	fablewin	n	?InitLeaf@CAIStateGroupBehaviourBase@@MAEXXZ
 009009cc	fablewin	n	?OnActivateLeaf@CAIStateGroupBehaviourBase@@MAEXXZ
 009009cd	fablewin	n	?CleanupLeaf@CAIStateGroupBehaviourBase@@MAEXXZ
+00900a2e	fablewin	y	??1CAIStateGroup_MinionBehaviourCrowdBase@@UAE@XZ
 00900b81	fablewin	n	??0CAIStateGroup_MinionReactToCrimeFromSleep@@QAE@XZ
 00900bef	fablewin	n	??0CAIStateGroup_HoverMovementBase@@QAE@XZ
 00900c01	fablewin	n	??0CAIStateGroup_HoverWander@@QAE@XZ

@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+add	?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ	008fdb67	008fff18	HP26 slot witness: ??_7CAIStateGroup_CleanHouse@@6B@ slot 4 emitted by landed row 008fff18 (self; target agree_pdb)
+add	?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	009174d0	008fff58	HP26 slot witness: ??_7CAIStateGroup_CleanWork@@6B@ slot 13 emitted by landed row 008fff58 (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_CleanWork@@MAE_NXZ	009174f0	008fff58	HP26 slot witness: ??_7CAIStateGroup_CleanWork@@6B@ slot 11 emitted by landed row 008fff58 (self; target agree_pdb)
+add	?OnActivate@CAIStateGroup_Clean@@MAEXXZ	00917520	008fff18	HP26 slot witness: ??_7CAIStateGroup_CleanHouse@@6B@ slot 2 emitted by landed row 008fff18 (self; target agree_pdb)
+add	?Update@CAIStateGroup_Clean@@MAEXXZ	009175e0	008fff18	HP26 slot witness: ??_7CAIStateGroup_CleanHouse@@6B@ slot 12 emitted by landed row 008fff18 (self; target agree_pdb)
+add	?GetBuilding@CAIStateGroup_CleanHouse@@MAEPAVCThingBuilding@@XZ	00917ad0	008fff18	HP26 slot witness: ??_7CAIStateGroup_CleanHouse@@6B@ slot 14 emitted by landed row 008fff18 (self; target agree_pdb)
+add	?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	00917af0	008fff18	HP26 slot witness: ??_7CAIStateGroup_CleanHouse@@6B@ slot 13 emitted by landed row 008fff18 (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ	00917b50	008fff18	HP26 slot witness: ??_7CAIStateGroup_CleanHouse@@6B@ slot 11 emitted by landed row 008fff18 (self; target agree_pdb)
+add	?OnReplace@CAIStateGroup_CleanHouse@@UAEXXZ	00917d60	008fff18	HP26 slot witness: ??_7CAIStateGroup_CleanHouse@@6B@ slot 10 emitted by landed row 008fff18 (self; target agree_pdb)
+add	?GetBuilding@CAIStateGroup_CleanWork@@MAEPAVCThingBuilding@@XZ	00917db0	008fff58	HP26 slot witness: ??_7CAIStateGroup_CleanWork@@6B@ slot 14 emitted by landed row 008fff58 (self; target agree_pdb)

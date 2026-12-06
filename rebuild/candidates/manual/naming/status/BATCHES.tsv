@@ -339,7 +339,7 @@ T1	other	map	12	17		004df86c 005692b0 005698a0 005bbbf3 0062ee80 006f33a0 007216
 T1	other	CCharString	11	125		0099e4b0 0099e960 0099eae0 0099eaf0 0099ebf0 0099ec30 0099ed10 0099efb0 0129aaf4 013bd800 013bd804
 T1	other	NEngineInternal	10	25	engine/NEngineInternal.h	01436e18 01436e1c 01436e24 01436e48 01436e58 01436e74 01436e84 01436e88 01436e8c 01436ea8
 T1	other	CThing	9	24	engine/CThing.h	004c73d0 004c79d0 004c79e0 004c7a00 004c7a70 004c7ab0 004c9840 004c9b80 013b8a1c
-T1	other	CAIStateGroupBase	8	21	engine/CAIStateGroupBase.h	008fcec0 008fcf40 008fcfa0 0097d6f0 0097e200 0097e380 0097f870 00c3f760
+T1	other	CAIStateGroupBase	8	20	engine/CAIStateGroupBase.h	008fcec0 008fcf40 008fcfa0 0097d6f0 0097e200 0097e380 0097f870 00c3f760
 T1	other	CTCGraphicAppearance	8	12		004bd200 004bd390 004bde90 004be490 004be4e0 004c08c0 004c12d0 013b8a04
 T1	other	sort_heap	8	8		00497570 00594b8d 007590c0 0081c7d0 0086c890 009b5af0 00a81d90 00a81e80
 T1	other	CTCInventoryBase	7	11		005bc499 005bc65b 005bc68e 005bd273 005bd4ea 005bff07 005c0121
@@ -4341,7 +4341,6 @@ T3	-	CAggregate_004d97ce	1	2		004d97ce
 T3	-	CAggregate_004e3275	1	2		004e3275
 T3	-	CAggregate_0078ab20	1	2		0078ab20
 T3	-	CAggregate_009005ec	1	2		009005ec
-T3	-	CAggregate_00900a2e	1	3		00900a2e
 T3	-	CAggregate_00901596	1	2		00901596
 T3	-	CAggregate_00901635	1	2		00901635
 T3	-	CAggregate_009016b6	1	2		009016b6
@@ -6250,7 +6249,6 @@ T3	emit ??_GCAIStateGroupBase@@UAEPAXI@Z	(none)	1	1		008fd29b
 T3	emit ??_GCAIStateGroup_HoverMovementBase@@MAEPAXI@Z	(none)	1	1		008fe105
 T3	emit ??_GCAIStateGroup_ServeFood@@UAEPAXI@Z	(none)	1	1		008fe62d
 T3	emit ??_ECAIStateGroup_MinionWander@@UAEPAXI@Z	(none)	1	1		008feb4f
-T3	emit ??_GCAIStateGroup_GoToBed@@UAEPAXI@Z	(none)	1	1		008feb97
 T3	emit ??_ECAIStateGroup_MinionWorkInInn@@UAEPAXI@Z	(none)	1	1		008fec05
 T3	emit ??_ECAIStateGroup_MinionReactToCriminal@@UAEPAXI@Z	(none)	1	1		008fecd0
 T3	emit ??_GCAIStateGroup_MinionGuardReactToCriminal@@UAEPAXI@Z	(none)	1	1		008fed2b
@@ -6266,11 +6264,9 @@ T3	emit ??_ECAIStateGroup_MinionWatchFires@@UAEPAXI@Z	(none)	1	1		008ff074
 T3	emit ??_ECAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z	(none)	1	1		008ff108
 T3	emit ??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z	(none)	1	1		008ff152
 T3	emit ??_GCAIStateGroup_UsesSeat@@UAEPAXI@Z	(none)	1	1		008ff22b
-T3	emit ??_ECAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z	(none)	1	1		008ff271
 T3	emit ??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z	(none)	1	1		008ff29f
 T3	emit ??_GCAIStateGroup_MinionSitAtInn@@UAEPAXI@Z	(none)	1	1		008ff2d0
 T3	emit ??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z	(none)	1	1		008ff2fe
-T3	emit ??_ECAIStateGroup_MinionSitAtHome@@UAEPAXI@Z	(none)	1	1		008ff36f
 T3	emit ??_GCAIStateGroup_SitRoundCampfire@@UAEPAXI@Z	(none)	1	1		008ff3b2
 T3	emit ??_ECAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEPAXI@Z	(none)	1	1		008ff43c
 T3	emit ??_GCAIStateGroup_MinionGuardReactToBodyFoundMessage@@UAEPAXI@Z	(none)	1	1		008ff486
@@ -6335,7 +6331,6 @@ T3	emit ??_GCAIStateGroup_BriarRose@@UAEPAXI@Z	(none)	1	1		009008e9
 T3	emit ??_ECAIStateGroup_BriarRoseWillUse@@UAEPAXI@Z	(none)	1	1		00900937
 T3	emit ??_GCAIStateGroup_MinionBehaviourGreetCreature@@UAEPAXI@Z	(none)	1	1		00900981
 T3	emit ??_GCAIStateGroupBehaviourBase@@UAEPAXI@Z	(none)	1	1		009009ce
-T3	emit ??_GCAIStateGroup_MinionBehaviourCrowdBase@@UAEPAXI@Z	(none)	1	1		00900a51
 T3	emit ??_ECAIStateGroup_MinionReactToBurglary@@UAEPAXI@Z	(none)	1	1		00900a91
 T3	emit ??_ECAIStateGroup_MinionReactToTrespassing@@UAEPAXI@Z	(none)	1	1		00900adb
 T3	emit ??_GCAIStateGroup_MinionReactToNoise@@UAEPAXI@Z	(none)	1	1		00900b25
@@ -6394,7 +6389,6 @@ T3	emit ??_ECAIStateGroup_RockTroll@@UAEPAXI@Z	(none)	1	1		00902604
 T3	emit ??_ECAIStateGroup_MazeTeleport@@UAEPAXI@Z	(none)	1	1		009026cb
 T3	emit ?GetLeafConfrontationSpeech@CAIStateGroup_MinionBehaviourSad@@UBE?AW4EReactionSp	(none)	1	1		00902849
 T3	emit ??_GCAIStateGroup_MinionBehaviourSad@@UAEPAXI@Z	(none)	1	1		0090284d
-T3	emit ??_ECAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEPAXI@Z	(none)	1	1		00902885
 T3	emit ?IsCombatStateGroup@CAIStateGroup_HoverWanderAroundThing@@UBE_NXZ	(none)	1	1		0090292b
 T3	emit ??_ECAIStateGroup_VersusRockTroll@@UAEPAXI@Z	(none)	1	1		00902b86
 T3	emit ??_GCAIStateGroup_EatAtHome@@UAEPAXI@Z	(none)	1	1		00902c67
@@ -6445,7 +6439,6 @@ T3	emit ??_GCCreatureAction_KickCreature@@UAEPAXI@Z	(none)	1	1		00933fa0
 T3	emit ?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ	(none)	1	1		009352b0
 T3	emit ??_GCCreatureAction_PickCrop@@UAEPAXI@Z	(none)	1	1		00940680
 T3	emit ??_ECCreatureAction_GetItemOutOfPocket@@UAEPAXI@Z	(none)	1	1		00945d20
-T3	emit ?ShouldBeLit@CAIStateGroup_LightWorkCandle@@MBE_NXZ	(none)	1	1		00946630
 T3	emit ??_ECCreatureAction_PickUpTankard@@UAEPAXI@Z	(none)	1	1		0094b350
 T3	emit ??_GCCreatureAction_PutDownTankard@@UAEPAXI@Z	(none)	1	1		0094b380
 T3	emit ??_GCCreatureAction_TrollGroundPound@@UAEPAXI@Z	(none)	1	1		0094e660
@@ -6790,8 +6783,6 @@ T3	emit ?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ	CAIStateGroup_B
 T3	emit ?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ	CAIStateGroup_BoastingCrowdMember	1	1		0095ebf0
 T3	emit ?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ	CAIStateGroup_BriarRoseWillUse	1	1	engine/CAIStateGroup_BriarRoseWillUse.h	00956ce0
 T3	emit ??_ECAIStateGroup_BuyFromSeller@@UAEPAXI@Z	CAIStateGroup_BuyFromSeller	1	1	engine/CAIStateGroup_BuyFromSeller.h	0091a570
-T3	emit ?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ	CAIStateGroup_Clean	1	2	engine/CAIStateGroup_Clean.h	00917a10
-T3	emit ?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_CleanHouse	1	1	engine/CAIStateGroup_CleanHouse.h	00917af0
 T3	emit ?GetStateGroupType@CAIStateGroup_CreatureRangedCombat2@@MBE?AW4EAIStateGroupType	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		00900e42
 T3	emit ?InitStateGroup@CAIStateGroup_CreatureRangedCombat2@@MAEXABVCWorld@@AAVCThingAIC	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		0091e970
 T3	emit ?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster	1	1	engine/CAIStateGroup_GameMaster.h	0094c850

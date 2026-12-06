@@ -683,3 +683,4 @@
 - `cl` under Wine needs an absolute `/Fo` out dir: a relative one is read as an input file and cl spins at 100% CPU (agent DEF5, 2026-12-06).
 - 2026-12-06: the session disk fills from landing scratch (lvw_* grade dirs, lc_*/headwd) and finished agents' worktrees; delete committed landing dirs and `git worktree remove --force` finished `wt_*` before a big landing (`df -h /tmp`).
 - 2026-12-06: apply_table.py applies nothing when one add line is already bound under another witness (`MISS dup add`): drop that line and re-apply.
+- 2026-12-06: to prove two pick-any COMDAT copies identical (NF532-4 waiver), compare `llvm-objdump -d -r` of the symbol (`coordinator/symeq.py`); a section-number lookup through `llvm-readobj --symbols` can land on an associated debug section and hash the wrong bytes.

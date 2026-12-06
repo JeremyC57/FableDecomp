@@ -41172,3 +41172,13 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ??1CAIStateGroup_MinionBehaviourCrowdBase@@UAE@XZ	00900a2e	00900a51
 ?GetPOwnerObject@CAIStateGroup_MinionSitAtWork@@MAE_NPAPAVCThing@@@Z	0090f770	008ff271
 ?IsStateGroupStillValid@CAIStateGroup_MinionSitAtWork@@MBE_NXZ	0090fbf0	008ff271
+?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ	008fdb67	008fff18
+?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	009174d0	008fff58
+?IsRunnable@CAIStateGroup_CleanWork@@MAE_NXZ	009174f0	008fff58
+?OnActivate@CAIStateGroup_Clean@@MAEXXZ	00917520	008fff18
+?Update@CAIStateGroup_Clean@@MAEXXZ	009175e0	008fff18
+?GetBuilding@CAIStateGroup_CleanHouse@@MAEPAVCThingBuilding@@XZ	00917ad0	008fff18
+?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	00917af0	008fff18
+?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ	00917b50	008fff18
+?OnReplace@CAIStateGroup_CleanHouse@@UAEXXZ	00917d60	008fff18
+?GetBuilding@CAIStateGroup_CleanWork@@MAEPAVCThingBuilding@@XZ	00917db0	008fff58

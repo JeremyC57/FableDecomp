@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008fff18   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fff58   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  008fff18 RELOCATION_MATCH CAIStateGroup_CleanHouse::??_GCAIStateGroup_CleanHouse@@UAEPAXI@Z
+  008fff58 RELOCATION_MATCH CAIStateGroup_CleanWork::??_GCAIStateGroup_CleanWork@@UAEPAXI@Z

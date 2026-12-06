@@ -1,0 +1,11 @@
+addr       parity           behav  name
+004c7380   RELOCATION_MATCH PASS   operator new
+
+WINS: 1
+  004c7380 RELOCATION_MATCH CThing::??2CThing@@KIPAXI_N@Z
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+004ca1d0   RELOCATION_MATCH PASS   Create
+
+WINS: 1
+  004ca1d0 RELOCATION_MATCH CThing::?Create@CThing@@SIPAV1@JJJ_N@Z
