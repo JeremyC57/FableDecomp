@@ -1,0 +1,4 @@
+# DESCRIPTIVE_REMOVE (agent BEH2): the rebuild/oracles/descriptive_names.tsv lines of the ctors this run respells to their PDB names (they claim the name is absent from Ego_r/FableWin; both PDBs have ??0CModeX@NCreatureMode@@QAE@AAVCThing@@@Z). Remove them when the run lands.
+address	symbol	basis	note
+0073fc10	??0CModeCarryingPlateStand@@QAE@PAVCThing@@@Z	one-source:caller-binding	consistent landed spelling (caller bindings + self agree); class CModeCarryingPlateStand; name absent from Ego_r/FableWin/Ego_d, FSE manifest and retail strings; Lionhead style; class known to PDB/RTTI, only the member name is a guess
+0073ff70	??0CModeSitFloor@@QAE@PAVCThing@@@Z	one-source:caller-binding	consistent landed spelling (caller bindings + self agree); class CModeSitFloor; name absent from Ego_r/FableWin/Ego_d, FSE manifest and retail strings; Lionhead style; class known to PDB/RTTI, only the member name is a guess

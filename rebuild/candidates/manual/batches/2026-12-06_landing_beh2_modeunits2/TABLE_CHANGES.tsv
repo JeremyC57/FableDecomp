@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	??_7CModeCarryingPlateStand@@6B@ -> ??_7CModeCarryingPlateStand@NCreatureMode@@6B@	01267aa0	0073fc10	BEH2 modeunits2: the re-authored ctor stores the namespaced vftable (RTTI .?AVCModeCarryingPlateStand@NCreatureMode@@); census: no other landed object emits the global spelling

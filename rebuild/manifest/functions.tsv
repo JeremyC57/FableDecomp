@@ -19605,7 +19605,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0073fbc0	GetAnimFilter	NCreatureMode::CModeCarryingGenericBox	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fbd0	IsAllowingPlayerSpecialMovementMoves	NCreatureMode::CModeCarryingGenericBox	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fbe0	`scalar_deleting_destructor'	NCreatureMode::CModeCarryingGenericBox	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073fbe0.cpp
-0073fc10	CModeCarryingPlateStand	CModeCarryingPlateStand	unknown	undefined	0		0	yes	accepted									
+0073fc10	CModeCarryingPlateStand	NCreatureMode::CModeCarryingPlateStand	unknown	undefined	0		0	yes	accepted									
 0073fc90	GetType	NCreatureMode::CModeCarryingPlateStand	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fca0	GetAnimFilter	NCreatureMode::CModeCarryingPlateStand	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fcb0	`scalar_deleting_destructor'	NCreatureMode::CModeCarryingPlateStand	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073fcb0.cpp

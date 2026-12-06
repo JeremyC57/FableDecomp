@@ -1,0 +1,6 @@
+address	class	reason
+008d7e60	CModeJackOfBladesFlash	definer: the landed dtor row already defines the PDB ctor spelling (ruling 2 in RULINGS_NEEDED.tsv)
+00743be0	CModeIceTrollGroundSmashIcicleAssault	definer: the landed dtor row already defines the PDB ctor spelling (ruling 2 in RULINGS_NEEDED.tsv)
+00741db0	CModeIntangible	base owner still on the old CThing* spelling (0x0073EAC0 nf298 / 0x008EAC40; ruling 3)
+007437c0	CModeDragonFlying	base owner still on the old CThing* spelling (0x0073EAC0 nf298 / 0x008EAC40; ruling 3)
+00744040	CModeHoverNormal	base owner still on the old CThing* spelling (0x0073EAC0 nf298 / 0x008EAC40; ruling 3)

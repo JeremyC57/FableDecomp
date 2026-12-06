@@ -1,73 +1,39 @@
-// CModeCarryingPlateStand::CModeCarryingPlateStand(CThing*) -- base CBase_00861e00(thing), own vtable, CAnimFilterOfGroup member at +0x68 built from CCharString(CARRYING_PLATE, -1): string assigned, CRC of the name stored
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0073FC10, oracle length 116 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,[esp+4] ; push esi ; push edi ; push eax ; mov esi,ecx ; call CBase_00861e00::CBase_00861e00 ; push -1 ; push offset "CARRYING_PLATE" ; lea ecx,[esp+14h] ; mov dword ptr [esi],offset CModeCarryingPlateStand::`vftable' ; call CCharString::CCharString(const char*, long) ; lea edi,[esi+0x6c] ; mov ecx,edi ; mov dword ptr [esi+0x68],offset CAnimFilterOfGroup::`vftable' ; call CCharString::CCharString() ; lea ecx,[esp+0Ch] ; push ecx ; mov ecx,edi ; call CCharString::operator= ; mov eax,[esp+0Ch] ; test eax,eax ; jne C ; xor ecx,ecx ; mov eax,offset "" ; jmp D ; C: mov ecx,[eax+4] ; mov eax,[eax] ; D: push ecx ; mov edx,eax ; xor ecx,ecx ; call Calc ; lea ecx,[esp+0Ch] ; mov [esi+0x70],eax ; call CCharString::~CCharString ; pop edi ; mov eax,esi ; pop esi ; ret 4
-// One-argument constructor of a CBase_00861e00-derived class: the base constructor @ 0x00861E00
-// runs with the owner, this class's vtable (0x01267AA0) is installed, then the CAnimFilterOfGroup member at
-// +0x68 (vtable 0x01267568) is constructed from a CCharString temporary built from the
-// literal: the member's own constructor is inlined -- default-construct its string
-// (@ 0x0099E4B0), assign the name (@ 0x0099EFB0) and store the name's CRC
-// (Calc @ 0x004014A0, `__fastcall(seed, data, length)`, run over the empty literal when the
-// string has no data block). The temporary is destroyed (@ 0x0099EAE0) before returning
-// `this`. Names come from rtti-vtables.tsv. One of 46 bodies of this shape.
-class CThing;
-
-class CCharStringData { public:
-    const char* m_pData;                   // +0  (CBasicString<char>::PData)
-    unsigned long m_length;                // +4  (StringLength)
-};
-
-class CCharString { public:
-    CCharStringData* m_pData;
-    CCharString();                         // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0; the default argument makes the literal convert implicitly
-    ~CCharString();                        // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-
-class CCRC {
+// NCreatureMode::CModeCarryingPlateStand::CModeCarryingPlateStand(CThing& thing) -- the (inline) CModeCarryingStandBase base constructor, i.e. CModeStandBase(thing),
+//   this mode's vtable, then the CAnimFilterOfGroup member Filter (+0x68) built from "CARRYING_PLATE" through an implicit CCharString temporary
+// Leaf: ??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0073FC10, 116 bytes, thiscall, `ret 4`; the same bytes as the landed CModeCarryingGoodsStand ctor 0x0073FCE0
+//   (BEH u1) but for the string 0x01267AD4 and the vtable 0x01267AA0. No CModeCarryingStandBase vtable store and no call: its constructor is inline.
+// Identity: Ego_r.pdb + FableWin.pdb ??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z (user-declared public, CThing&); the vtable is RTTI
+//   .?AVCModeCarryingPlateStand@NCreatureMode@@ (direct base NCreatureMode::CModeCarryingStandBase@0); its caller is NCreatureMode::CModeCarryingPlateStand::Alloc 0x007426F0.
+// Respell (agent BEH2, modeunits2 run): was ??0CModeCarryingPlateStand@@QAE@PAVCThing@@@Z (global namespace, CThing*) on row-local models; now on the shared
+//   engine/CModeStandBase.h and engine/CAnimFilterOfGroup.h (inline ctor), as 0x0073FCE0.
+// CModeCarryingStandBase: no engine header models it, so it is declared here (FableWin.pdb ??0CModeCarryingStandBase@NCreatureMode@@QAE@AAVCThing@@@Z, one PDB:
+//   Ego_r.pdb has no out-of-line copy, Fable.exe neither; Ego_r.pdb sizeof 0x68 = CModeStandBase's, no own members) with its inline constructor.
+//   Its virtual overrides (FrameUpdate, OnDeactivate, IsAllowingPlayerSpecialMovementMoves) are not needed here and are not declared.
+// Members: Ego_r.pdb CModeCarryingPlateStand Filter +0x68. Virtuals declared as the landed sibling rows spell them: GetType 0x0073FC90, GetAnimFilter 0x0073FCA0.
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CModeStandBase.h"
+#include "engine/CAnimFilterOfGroup.h"
+namespace NCreatureMode {
+class CModeCarryingStandBase : public CModeStandBase {
 public:
-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
-};   // 0x004014A0: CRC
-
-class CAnimFilterOfGroup { public:
-    virtual void v00();
-    CCharString m_string;                  // +4
-    unsigned long m_hash;                  // +8
-    CAnimFilterOfGroup(const CCharString& name)
-        : m_string()
-    {
-        m_string = name;
-        const char* data;
-        unsigned long length;
-        if (name.m_pData == 0) {
-            length = 0;
-            data = "";
-        }
-        else {
-            length = name.m_pData->m_length;
-            data = name.m_pData->m_pData;
-        }
-        m_hash = CCRC::Calc(0, data, length);
-    }
+    CModeCarryingStandBase(CThing& thing) : CModeStandBase(thing) { }
 };
-
-struct CBase_00861e00 {
-    virtual void v00();
-    unsigned char _body[0x64];
-    CBase_00861e00(CThing* thing);              // 0x00861E00
+class CModeCarryingPlateStand : public CModeCarryingStandBase {
+public:
+    CModeCarryingPlateStand(CThing& thing);
+    virtual unsigned long GetType() const;                               // 0x0073FC90
+    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x0073FCA0
+private:
+    CAnimFilterOfGroup Filter;                                           // +0x68
 };
-
-struct CModeCarryingPlateStand : CBase_00861e00 {
-    CAnimFilterOfGroup m_name;                         // +0x68
-    virtual void v00();
-    CModeCarryingPlateStand(CThing* thing);
-};
-
-CModeCarryingPlateStand::CModeCarryingPlateStand(CThing* thing)
-    : CBase_00861e00(thing)
-    , m_name("CARRYING_PLATE")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
+CModeCarryingPlateStand::CModeCarryingPlateStand(CThing& thing)
+    : CModeCarryingStandBase(thing), Filter("CARRYING_PLATE")
 {
+}
 }

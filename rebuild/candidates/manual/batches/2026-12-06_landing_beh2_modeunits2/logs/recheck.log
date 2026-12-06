@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0073fc10   RELOCATION_MATCH PASS   CModeCarryingPlateStand
+0073ff70   RELOCATION_MATCH PASS   CModeSitFloor
+007413c0   RELOCATION_MATCH PASS   CModeDrained
+
+WINS: 3
+  0073fc10 RELOCATION_MATCH CModeCarryingPlateStand::??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z
+  0073ff70 RELOCATION_MATCH NCreatureMode::CModeSitFloor::??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z
+  007413c0 RELOCATION_MATCH NCreatureMode::CModeDrained::??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@@Z

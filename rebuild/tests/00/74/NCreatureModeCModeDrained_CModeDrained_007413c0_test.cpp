@@ -45,7 +45,7 @@ struct CIntelligentPointer {
 };
 struct CModeStandBase {
     CThing* m_pThing;
-    CModeStandBase(CThing* thing) : m_pThing(thing) { }
+    CModeStandBase(CThing& thing) : m_pThing(&thing) { }
 };
 static unsigned int CrcOf(const char* s) { return Calc(0, s, (unsigned int)std::strlen(s)); }
 
@@ -53,9 +53,9 @@ struct CModeDrained : CModeStandBase {
     CAnimFilterOfGroup Filter;
     CIntelligentPointer PDrainer;
     unsigned long DrainerMode;
-    CModeDrained(CThing* thing);
+    CModeDrained(CThing& thing);
 };
-CModeDrained::CModeDrained(CThing* thing)
+CModeDrained::CModeDrained(CThing& thing)
     : CModeStandBase(thing)
     , Filter("DRAINED")
     , PDrainer(0)
@@ -67,7 +67,7 @@ int main()
 {
     CThing thing; thing.id = 1;
     CThing other; other.id = 2;
-    CModeDrained m(&thing);
+    CModeDrained m(thing);
     if (!(m.m_pThing == &thing && m.Filter.GroupCRC == CrcOf("DRAINED") && m.PDrainer.m_pItem == 0 && m.DrainerMode == 0)) { std::printf("007413c0_TEST FAIL\n"); return 1; }
     std::printf("007413c0_TEST PASS\n");
     return 0;

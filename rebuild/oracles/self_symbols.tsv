@@ -9870,14 +9870,14 @@ address	symbol	status	leaf_given
 0073fb30	??0CModeCarryingGenericBox@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingGenericBox@NCreatureMode@@QAE@AAVCThing@@@Z
 0073fbd0	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingGenericBox@@QAE_NXZ	MATCH	IsAllowingPlayerSpecialMovementMoves
 0073fbe0	?CModeCarryingGenericBox_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0073fc10	??0CModeCarryingPlateStand@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingPlateStand@
+0073fc10	??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z
 0073fcb0	?CModeCarryingPlateStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073fce0	??0CModeCarryingGoodsStand@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingGoodsStand@
 0073fd80	?CModeCarryingGoodsStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073fdb0	??0CModeCrouch@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeCrouch@
 0073fe70	?CModeCrouch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073ff40	?CModeSitChair_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0073ff70	??0CModeSitFloor@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeSitFloor@
+0073ff70	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z
 00740010	?CModeSitFloor_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007400e0	?CModeSitBench_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00740140	?CModeBlock_scalar_deleting_destructor@@YIPAXPAUCModeBlock@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -9921,7 +9921,7 @@ address	symbol	status	leaf_given
 00741280	?CModeArmsOffTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007412b0	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z
 00741370	?CModeScreamerAggressive_scalar_deleting_destructor@@YIPAXPAUCModeScreamerAggressive@@HI@Z	RELOCATION_MATCH	`scalar deleting destructor'
-007413c0	??0CModeDrained@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeDrained
+007413c0	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@@Z
 00741480	?IsAllowingPlayerSpecialMovementMoves@CModeDrained@@QAE_NXZ	MATCH	IsAllowingPlayerSpecialMovementMoves
 00741490	?CModeDrained_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007414c0	??0CModeRollAround@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeRollAround@

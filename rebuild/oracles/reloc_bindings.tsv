@@ -2340,10 +2340,10 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CModeVulnerable@NCreatureMode@@6B@	012679d4	0073f990
 ??_7CModeUnderwater@@6B@	01267a14	0073fa60
 ??_7CModeCarryingGenericBox@NCreatureMode@@6B@	01267a54	0073fb30
-??_7CModeCarryingPlateStand@@6B@	01267aa0	0073fc10
+??_7CModeCarryingPlateStand@NCreatureMode@@6B@	01267aa0	0073fc10
 ??_7CModeCarryingGoodsStand@@6B@	01267ae8	0073fce0
 ??_7CModeCrouch@NCreatureMode@@6B@	01267b34	0073fdb0
-??_7CModeSitFloor@@6B@	01267bbc	0073ff70
+??_7CModeSitFloor@@6B@	01267bbc	008ac3c0
 ??_7CModeOutOfActionBase@NCreatureMode@@6B@	0126743c	00740160
 ??_7CModeStunned@NCreatureMode@@6B@	01267c74	00740160
 ??_7CModeDazed@NCreatureMode@@6B@	01267cc4	00740250

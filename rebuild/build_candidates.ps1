@@ -169466,7 +169466,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0073fc10'
-        Module = 'CModeCarryingPlateStand'
+        Module = 'NCreatureMode::CModeCarryingPlateStand'
         Source = '00/73/CModeCarryingPlateStand_CModeCarryingPlateStand_0073fc10.cpp'
         TestSource = '00/73/CModeCarryingPlateStand_CModeCarryingPlateStand_0073fc10_test.cpp'
         PassPattern = '0073fc10_TEST PASS'

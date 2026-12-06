@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??_7CModeSitFloor@@6B@	01267bbc	008ac3c0	BEH2 modeunits2: the witness 0x0073FF70 now stores ??_7CModeSitFloor@NCreatureMode@@6B@ (that pair is already in the table under witness 0x0093B1D0, so no add); the global spelling is still emitted by the landed 0x008AC3C0 (the (CThing*, const CCharString&) ctor under its global stand-in spelling; pairs.py: its leaf relocates ??_7CModeSitFloor@@6B@ -> 01267bbc), so the line is rewitnessed, not deleted (NF514)
