@@ -1876,12 +1876,6 @@ _RbIncrement	004292c0	0065ce56
 ??4CSubObject_00471e44@@QAEAAU0@ABU0@@Z	00471e44	0067c490
 ??0CAttitudeVector@@QAE@ABU0@@Z	00471f97	0067c6d0
 ??_7CBlurredAttitudesDef@@6B@	0125b8ac	0067c6d0
-?Copy@CRetailTree_0067d0f0@@QAEPAUnode@1@PAU21@0@Z	0067d0f0	0067d030
-?Erase@CRetailTree_0067d0f0@@QAEXPAUnode@1@@Z	0067a7c0	0067d030
-?Copy@CRetailTree_0067d250@@QAEPAUnode@1@PAU21@0@Z	0067d250	0067d190
-?Erase@CRetailTree_0067d250@@QAEXPAUnode@1@@Z	0067a800	0067d190
-?Copy@CRetailTree_0067d3b0@@QAEPAUnode@1@PAU21@0@Z	0067d3b0	0067d2f0
-?Erase@CRetailTree_0067d3b0@@QAEXPAUnode@1@@Z	0067a840	0067d2f0
 ??1CResource@@UAE@XZ	009fc550	0067d610
 ??_7CPhysicalPrimitiveBase@@6B@	0125b97c	0067f570
 ?Reset@?$CCountedPointer@UCPhysicalPrimitiveBase@@@@QAEXPAUCPhysicalPrimitiveBase@@@Z	0067fc10	0067f810
@@ -31957,11 +31951,6 @@ __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ??1LHHttp2@LHNetworkLib@@QAE@XZ	008410d0	00562e70
 ?ClearScoreboard@CTCHeroOnlineScoreboard@@AAEXXZ	00562e10	00562e70
 ?ConvertWorldMapCoordsToLocalCoords@CWorldMap@@QBE?AVC3DVector@@JABV2@@Z	004fc2a0	0063a300
-??4CBlurredAttitudesDefVector@@QAEAAU0@ABU0@@Z	0067d450	0067ce50
-??4CReactionMatchList@@QAEAAU0@ABU0@@Z	0067cf40	0067ce50
-??4CRetailTree_0067d0f0@@QAEAAU0@ABU0@@Z	0067d030	0067ce50
-??4CRetailTree_0067d250@@QAEAAU0@ABU0@@Z	0067d190	0067ce50
-??4CRetailTree_0067d3b0@@QAEAAU0@ABU0@@Z	0067d2f0	0067ce50
 ??_7CEventCutScene@@6B@	0125c1cc	00694020
 ?Copy@@YIPAUCActionEventPointer@@PAU1@00ABUSRandomTag@@PAJ@Z	006962c0	00694020
 ?Destroy_range@@YIXPAUCActionEventPointer@@0ABUSRandomTag@@@Z	00696790	00694020
@@ -33319,9 +33308,6 @@ _sc_fDefaultLongReverbInputDelay	012bf138	00c78150
 ??$Transfer@W4EClockHandType@@@CPersistContext@@QAEXAAW4EClockHandType@@@Z	004e44ae	004e448d
 ??$Transfer@W4ETrapTriggerType@@@CPersistContext@@QAEXAAW4ETrapTriggerType@@@Z	004e5da4	004e5d08
 ??$Transfer@W4ETrapType@@@CPersistContext@@QAEXAAW4ETrapType@@@Z	004e5e48	004e5d08
-?GetUserProfileManager@NUISystem@@YIPAUCUserProfileManager@1@XZ	0040d2a0	00555cf0
-?ProcessEvent@Observer@NUISystem@@UAEXH@Z	0052e830	00555cf0
-?Save@CUserProfileManager@NUISystem@@QAEXXZ	0040a740	00555cf0
 ?UpdateVisibleList@CScrollableList@NUISystem@@IAEXMM@Z	00555a90	00555cf0
 ?DeleteTempSavesForProfile@CUserProfileManager@@QAEXABVCWideString@@@Z	00406770	005958f5
 ?SetDefaultValuesForNewProfile@CUserProfileManager@@QAEXXZ	00409b70	005958f5
@@ -41337,3 +41323,8 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCList@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0042a2db	0041e6d3
 ?FindHitEvent@CAIStateGroup_MazeTutorialBattleRespondToLightning@@IAE_NXZ	00954c60	00954e30
 ?UpdateFocusAttentionOnThingActive@CAIStateGroupBehaviourBase@@IAE_NXZ	009578a0	00957b80
+??4?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEAAV01@ABV01@@Z	0067cf40	0067ce50
+??4?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	0067d030	0067ce50
+??4?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	0067d190	0067ce50
+??4?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@@std@@QAEAAV01@ABV01@@Z	0067d2f0	0067ce50
+??4?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEAAV01@ABV01@@Z	0067d450	0067ce50

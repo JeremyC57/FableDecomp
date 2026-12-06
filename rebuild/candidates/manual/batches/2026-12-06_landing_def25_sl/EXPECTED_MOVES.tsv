@@ -1,0 +1,3 @@
+address	from	to	why
+00555cf0	agree_unverified	agree_pdb	self respelt UAEXH -> UAEXW4EEvent@2@@Z (Ego_r + FableWin)
+0040a740	split_fixable	agree_pdb	wrong-namespace ?Save@CUserProfileManager@NUISystem@@ binder deleted; 0x00555CF0 emits the self ?Save@CUserProfileManager@@QAEXXZ

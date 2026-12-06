@@ -1,0 +1,6 @@
+address	name	evidence
+0067ce50	COpinionReactionManagerDef::operator=	Landed self (PDB), landing_def25_rm
+0067d030	std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, EOpinionAttitudeType>, std::_Select1st<std::pair<EOpinionReactionType const, EOpinionAttitudeType> >, std::less<EOpinionReactionType >, std::allocator<std::pair<EOpinionReactionType const, EOpinionAttitudeType> > >::operator=	Landed self (STLport), landing_def25_rm
+0067d190	std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, EOpinionTargetingConditionType>, std::_Select1st<std::pair<EOpinionReactionType const, EOpinionTargetingConditionType> >, std::less<EOpinionReactionType >, std::allocator<std::pair<EOpinionReactionType const, EOpinionTargetingConditionType> > >::operator=	Landed self (STLport), landing_def25_rm
+0067d2f0	std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, float>, std::_Select1st<std::pair<EOpinionReactionType const, float> >, std::less<EOpinionReactionType >, std::allocator<std::pair<EOpinionReactionType const, float> > >::operator=	Landed self (STLport), landing_def25_rm
+00555cf0	NUISystem::CScrollableList::ProcessEvent	Landed self (PDB), landing_def25_sl

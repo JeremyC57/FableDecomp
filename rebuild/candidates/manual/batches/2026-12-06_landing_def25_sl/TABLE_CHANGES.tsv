@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?ProcessEvent@Observer@NUISystem@@UAEXH@Z	0052e830	00555cf0	made-up row-local Observer base; 0x00555CF0 now calls CComponent::ProcessEvent, spelt ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z (bound, witness 0x00549440); no other landed source declares Observer::ProcessEvent
+delete	?GetUserProfileManager@NUISystem@@YIPAUCUserProfileManager@1@XZ	0040d2a0	00555cf0	made-up accessor; 0x00555CF0 now calls ?Get@CUserProfileManager@@SIAAV1@XZ (Ego_r + FableWin; bound, witness 0x005963DB); no other landed source names GetUserProfileManager
+delete	?Save@CUserProfileManager@NUISystem@@QAEXXZ	0040a740	00555cf0	wrong namespace; 0x00555CF0 now calls ?Save@CUserProfileManager@@QAEXXZ (Ego_r + FableWin; 0x0040A740 self); no other landed source declares CUserProfileManager::Save inside NUISystem

@@ -1,0 +1,10 @@
+# symeq.py of the 3 NEQ COMDATs: first object = HEAD 0x00555CF0 (cl1 of orig/00555cf0.cpp, non-strict prelude), second = new rows/00555cf0.cpp
+== ?erase@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@2@U32@@Z
+f62983f7a061 insns=13 row.obj
+f62983f7a061 insns=13 row.obj
+== ?size@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QBEIXZ
+1cd40df356d1 insns=11 row.obj
+1cd40df356d1 insns=11 row.obj
+== ?pop_front@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ
+dc953c47b02c insns=10 row.obj
+dc953c47b02c insns=10 row.obj

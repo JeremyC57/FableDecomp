@@ -1,0 +1,9 @@
+address	from	to	why
+0067cf40	split_fixable	agree_pdb	made-up ??4CReactionMatchList binder deleted; 0x0067CE50 emits the 0x0067CF40 self spelling
+0067d450	split_fixable	agree_pdb	made-up ??4CBlurredAttitudesDefVector binder deleted; 0x0067CE50 emits ??4?$vector@VCBlurredAttitudesDef@@... (Ego_r + FableWin)
+0067d030	standin	agree_std	self respelt CRetailTree_0067d0f0::operator= -> STLport _Rb_tree::operator=; relabel; stand-in binder deleted
+0067d190	standin	agree_std	as 0x0067D030 (CRetailTree_0067d250)
+0067d2f0	standin	agree_std	as 0x0067D030 (CRetailTree_0067d3b0)
+0067d0f0	split_unknown	agree_std	stand-in ?Copy@CRetailTree_0067d0f0 binder deleted (witness 0x0067D030 now calls the _M_copy self)
+0067d250	split_unknown	agree_std	stand-in ?Copy@CRetailTree_0067d250 binder deleted
+0067d3b0	split_unknown	agree_std	stand-in ?Copy@CRetailTree_0067d3b0 binder deleted

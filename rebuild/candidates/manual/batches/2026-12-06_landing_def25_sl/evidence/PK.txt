@@ -1,0 +1,4 @@
+00555cf0 head NEQ=3 lr=2 new NEQ=3 lr=2 newonly=0 headonly=0
+# HEAD's object compiled directly (the strict HEAD grade stops at HEADER_POLICY and leaves no object: postrun's first pk_head was NOOBJ).
+# The 3 NEQ pick-any COMDATs (list<NUISystem::CList*> size 0x0042B707, erase 0x0053C7B9, pop_front 0x0053C7D9) are in HEAD's object too,
+# disassembly + relocation identical (SYMEQ_head_vs_new.txt), and identical to 0x00549440's (SYMEQ_vs_00549440_head.txt): RN564-2.

@@ -173772,21 +173772,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0067d030'
-        Module = 'CRetailTree_0067d0f0'
+        Module = 'std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, EOpinionAttitudeType>, std::_Select1st<std::pair<EOpinionReactionType const, EOpinionAttitudeType> >, std::less<EOpinionReactionType >, std::allocator<std::pair<EOpinionReactionType const, EOpinionAttitudeType> > >'
         Source = '00/67/CRetailTree0067d0f0_operator_0067d030.cpp'
         TestSource = '00/67/CRetailTree0067d0f0_operator_0067d030_test.cpp'
         PassPattern = '0067d030_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0067d190'
-        Module = 'CRetailTree_0067d250'
+        Module = 'std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, EOpinionTargetingConditionType>, std::_Select1st<std::pair<EOpinionReactionType const, EOpinionTargetingConditionType> >, std::less<EOpinionReactionType >, std::allocator<std::pair<EOpinionReactionType const, EOpinionTargetingConditionType> > >'
         Source = '00/67/CRetailTree0067d250_operator_0067d190.cpp'
         TestSource = '00/67/CRetailTree0067d250_operator_0067d190_test.cpp'
         PassPattern = '0067d190_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0067d2f0'
-        Module = 'CRetailTree_0067d3b0'
+        Module = 'std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, float>, std::_Select1st<std::pair<EOpinionReactionType const, float> >, std::less<EOpinionReactionType >, std::allocator<std::pair<EOpinionReactionType const, float> > >'
         Source = '00/67/CRetailTree0067d3b0_operator_0067d2f0.cpp'
         TestSource = '00/67/CRetailTree0067d3b0_operator_0067d2f0_test.cpp'
         PassPattern = '0067d2f0_TEST PASS'

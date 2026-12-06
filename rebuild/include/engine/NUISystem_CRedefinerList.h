@@ -21,6 +21,11 @@ public:
     CRedefinerList(long);
     CRedefinerList(const CRedefinerList&);
     virtual ~CRedefinerList();
+#ifdef FABLE_RETAIL_CREDEFINERLIST_CANACCEPTCHANGES
+    // Opt-in (agent DEF25, 2026-12-06, row 0x00555CF0 CScrollableList::ProcessEvent): Ego_r.pdb + FableWin.pdb ?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ
+    // (public static __fastcall), out of line at 0x00556540 (landed row; reloc_bindings witness 0x005966F2). Declaration only.
+    static bool __fastcall CanAcceptChanges();                      // 0x00556540
+#endif
 #ifdef FABLE_RETAIL_CREDEFINERLIST_CANCEL
     // NF62 opt-in (2026-11-17, row 0x00587847 CTCInventory::ClosePCInventory): Ego_r.pdb ?Cancel@CRedefinerList@NUISystem@@SIXXZ (public static
     // __fastcall), out of line at 0x00556470 (the landed row). Declaration only.

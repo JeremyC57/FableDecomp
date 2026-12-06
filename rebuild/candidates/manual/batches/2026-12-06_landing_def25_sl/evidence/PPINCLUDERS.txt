@@ -1,0 +1,2 @@
+engine/NUISystem_CScrollableList.h: headers-in-closure=2 includer rows(src+tests)=14 differing=0
+engine/NUISystem_CRedefinerList.h: headers-in-closure=1 includer rows(src+tests)=8 differing=0

@@ -33,7 +33,14 @@ protected:
     void UnhideComponent(CComponent* component, float position_time, float fade_time, C2DVector position);
     void UpdateVisibleList(float move_time, float fade_time);
 #endif
+#ifdef FABLE_RETAIL_CSCROLLABLELIST_PROCESSEVENT
+    // Opt-in (agent DEF25, 2026-12-06, row 0x00555CF0): the CObserver::ProcessEvent override ?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z
+    // (Ego_r.pdb + FableWin.pdb, public virtual), retail 0x00555CF0 in the CObserver vtable 0x0124A708 slot 1 (rtti-vtables.tsv). Declaration only;
+    // an override of an existing slot: no layout or vtable change.
+public:
+    virtual void ProcessEvent(EEvent);
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CScrollableList) == 0x17c);
+FABLE_STATIC_ASSERT_AT(38, sizeof(NUISystem::CScrollableList) == 0x17c);
 #endif

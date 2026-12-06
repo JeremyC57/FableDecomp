@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00555cf0	ACCEPT	?ProcessEvent@CScrollableList@NUISystem@@UAEXH@Z	?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z	port: row-local model (Component / Observer / CManager slot structs, made-up Observer base, GetUserProfileManager, NUISystem-namespace Save) onto engine/NUISystem_CScrollableList.h + shared NUISystem / CUserProfileManager headers (the 0x00549440 TU form); self respelt to the Ego_r + FableWin EEvent spelling; strict RELOCATION_MATCH PASS (HEAD: strict HEADER_POLICY)

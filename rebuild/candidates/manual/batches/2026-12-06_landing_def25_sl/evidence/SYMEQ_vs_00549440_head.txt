@@ -1,0 +1,9 @@
+== ?erase@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@2@U32@@Z
+f62983f7a061 insns=13 00555cf0.obj
+f62983f7a061 insns=13 row.obj
+== ?size@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QBEIXZ
+1cd40df356d1 insns=11 00555cf0.obj
+1cd40df356d1 insns=11 row.obj
+== ?pop_front@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ
+dc953c47b02c insns=10 00555cf0.obj
+dc953c47b02c insns=10 row.obj

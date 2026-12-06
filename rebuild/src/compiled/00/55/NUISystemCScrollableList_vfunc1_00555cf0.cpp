@@ -1,119 +1,85 @@
-//00555cf0 NUISystem::CScrollableList::ProcessEvent.
-// Leaf: ?ProcessEvent@CScrollableList@NUISystem@@UAEXH@Z
-// Names (agentNF25b): the 0x00555A90 callee is Ego_r/FableWin protected ?UpdateVisibleList@CScrollableList@NUISystem@@IAEXMM@Z (was a local public SetScroll).
-// Layout: secondary CObserver at+4; retailobserver20 versus donor24 (STLset shrink).
-#include "fable_compiler.h"
-#include "engine/CObserver.h"
-#include "fable_string.h"
-struct RefCount {long Count;void DecRef(){--Count;}long GetRefCount()const{return Count;}};struct RefVirtual {virtual void Slot0()=0;virtual void Delete()=0;};struct Def:RefVirtual,RefCount {unsigned char ToActions[0x1a0-8];CCharString SoundForward;void Release(){DecRef();if(GetRefCount()==0)Delete();}};
-struct DefPointer {Def* Object;FABLE_FORCEINLINE ~DefPointer(){if(Object){Object->Release();Object=0;}}Def* operator->()const{return Object;}};
-// NF47 (round 7): 0x013B86A0 is ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static, read through the inline
-//   CMainGameComponent::Get(), engine/CMainGameComponent.h) (the null test only); was the stand-in NUISystem::Game_013b86a0 (void*).
-#include "engine/CMainGameComponent.h"
-// NF104 (q4909, 2026-11-19): 0x013B8A98 is ?GPreviousSelected@CList@NUISystem@@... (std::list<NUISystem::CList*>, Ego_r.pdb; engine/NUISystem_CList.h),
-//   its size() the out-of-line STLport 0x0042B707 and pop_front() 0x0053C7D9; was the local Stack stand-in CList::GPreviousSelected.
+// NUISystem::CScrollableList::ProcessEvent(EEvent event) -- list input: run the component handler, then scroll the visible window up
+//   (SPELL_LIST_UP / MOUSE_WHEEL_UP: TopOfList - 1 while above 0) or down (SPELL_LIST_DOWN / MOUSE_WHEEL_DOWN: TopOfList + 1 while
+//   more children than VisibleListItems lie below it), re-laying the visible items (UpdateVisibleList(0.2, 0.2)); on SELECT with the
+//   main game component up and the redefiner able to accept changes: pop the previous-selected list when it holds more than one list
+//   (6 to the popped front, 3 to the new front, the list stops observing), play the forward sound, set the manager's change (accept),
+//   and save the user profile
+// Leaf: ?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00555CF0, 384 bytes incl. the 4-entry jump table + 34-byte index table, `ret 4`.
+// Identity: CScrollableList's CObserver vtable 0x0124A708 slot 1 (CObserver::ProcessEvent override; `this` is the CObserver subobject,
+//   full object - 4, so members read at retail offset - 4); Ego_r.pdb + FableWin.pdb ?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z.
+//   Events (engine/NUISystem_enums.h): SELECT 4, SPELL_LIST_UP 16 / SPELL_LIST_DOWN 17, MOUSE_WHEEL_UP 36 / MOUSE_WHEEL_DOWN 37 (index
+//   bytes: 0 -> SELECT 0x00555D87, 12 / 32 -> up 0x00555D18, 13 / 33 -> down 0x00555D29, 3 -> default 0x00555E6C).
+// Callees: CComponent::ProcessEvent 0x0052E830 (direct), CScrollableList::UpdateVisibleList 0x00555A90 (Ego_r protected), the protected
+//   static CMainGameComponent::PMainGameComponent 0x013B86A0 (null test, inline Get()), CRedefinerList::CanAcceptChanges 0x00556540,
+//   CList::GPreviousSelected 0x013B8A98 (list<CList*>) size() 0x0042B707 / pop_front() 0x0053C7D9 and the front list's ChangeState
+//   (slot 48), CManager::GetInstance 0x0041E5F2 and its virtuals RemoveObserver (slot 5), PlaySoundW (40), GetMiscThingsDef (42;
+//   CDefPointer<CUIMiscThingsDef> by hidden pointer, SoundForward +0x1A0), SetChange (32), CUserProfileManager::Get 0x0040D2A0 and
+//   Save 0x0040A740.
+// Layout: engine/NUISystem_CScrollableList.h (TopOfList +0x15C, VisibleListItems +0x160) over CComponent's Children vector +0xB0
+//   (CCountedPointer<CComponent>, 8 bytes: `sar 3`).
+// Shape: the cases in source order up, down, SELECT (the up / down blocks share the UpdateVisibleList tail); the children size() is
+//   re-read in the down test.
+// PRIORITY def25 (DEF25, BRIEF_DEF25 scope 2): was a row-local model (Component / Observer / CManager slot structs, the made-up base
+//   ?ProcessEvent@Observer@NUISystem@@UAEXH@Z, the made-up ?GetUserProfileManager@NUISystem@@YIPAUCUserProfileManager@1@XZ and the
+//   wrong-namespace ?Save@CUserProfileManager@NUISystem@@QAEXXZ; self `UAEXH`); now the shared headers, so the self is the PDB EEvent
+//   spelling and every callee binds its landed spelling.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_CUIDEF
 #define FABLE_RETAIL_CLIST
-#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // PRIORITY def24 (DEF24, campaign run 5): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V; both raw PDBs protected), as landed 0x0048573D / 0x0054AC90 / 0x005367F3; was the public `2V`
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V), as landed 0x00549440
+#define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CSCROLLABLELIST_VISIBLELIST
+#define FABLE_RETAIL_CSCROLLABLELIST_PROCESSEVENT
+#define FABLE_RETAIL_CREDEFINERLIST_CANACCEPTCHANGES
+#define FABLE_RETAIL_CUSERPROFILEMANAGER_SETTERS
+#include "engine/CDefPointer.h"
+#include "engine/NUISystem_CUIDef.h"
+#include "engine/NUISystem_CScrollableList.h"
+#include "engine/NUISystem_CRedefinerList.h"
+#include "engine/NUISystem_CManager.h"
 #include "engine/NUISystem_CList.h"
+#include "engine/NUISystem_CUIMiscThingsDef.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CUserProfileManager.h"
 namespace NUISystem {
-struct Component {virtual void Slot000()=0;
-virtual void Slot001()=0;
-virtual void Slot002()=0;
-virtual void Slot003()=0;
-virtual void Slot004()=0;
-virtual void Slot005()=0;
-virtual void Slot006()=0;
-virtual void Slot007()=0;
-virtual void Slot008()=0;
-virtual void Slot009()=0;
-virtual void Slot010()=0;
-virtual void Slot011()=0;
-virtual void Slot012()=0;
-virtual void Slot013()=0;
-virtual void Slot014()=0;
-virtual void Slot015()=0;
-virtual void Slot016()=0;
-virtual void Slot017()=0;
-virtual void Slot018()=0;
-virtual void Slot019()=0;
-virtual void Slot020()=0;
-virtual void Slot021()=0;
-virtual void Slot022()=0;
-virtual void Slot023()=0;
-virtual void Slot024()=0;
-virtual void Slot025()=0;
-virtual void Slot026()=0;
-virtual void Slot027()=0;
-virtual void Slot028()=0;
-virtual void Slot029()=0;
-virtual void Slot030()=0;
-virtual void Slot031()=0;
-virtual void Slot032()=0;
-virtual void Slot033()=0;
-virtual void Slot034()=0;
-virtual void Slot035()=0;
-virtual void Slot036()=0;
-virtual void Slot037()=0;
-virtual void Slot038()=0;
-virtual void Slot039()=0;
-virtual void Slot040()=0;
-virtual void Slot041()=0;
-virtual void Slot042()=0;
-virtual void Slot043()=0;
-virtual void Slot044()=0;
-virtual void Slot045()=0;
-virtual void Slot046()=0;
-virtual void Slot047()=0;
-virtual void ChangeState(unsigned long)=0;
-};
-struct Observer {virtual void Observer0()=0;virtual void ProcessEvent(int);unsigned char Events[0xc];bool Prevent;unsigned char Pad[3];};
-struct Pointer {Component* Object;void* Info;};struct Vector {Pointer* First;Pointer* Last;Pointer* Limit;unsigned int size()const{return Last-First;}};
-class CManager { public:virtual void ManagerSlot00()=0;
-virtual void ManagerSlot01()=0;
-virtual void ManagerSlot02()=0;
-virtual void ManagerSlot03()=0;
-virtual void ManagerSlot04()=0;
-virtual void RemoveObserver(Observer*)=0;
-virtual void ManagerSlot06()=0;
-virtual void ManagerSlot07()=0;
-virtual void ManagerSlot08()=0;
-virtual void ManagerSlot09()=0;
-virtual void ManagerSlot10()=0;
-virtual void ManagerSlot11()=0;
-virtual void ManagerSlot12()=0;
-virtual void ManagerSlot13()=0;
-virtual void ManagerSlot14()=0;
-virtual void ManagerSlot15()=0;
-virtual void ManagerSlot16()=0;
-virtual void ManagerSlot17()=0;
-virtual void ManagerSlot18()=0;
-virtual void ManagerSlot19()=0;
-virtual void ManagerSlot20()=0;
-virtual void ManagerSlot21()=0;
-virtual void ManagerSlot22()=0;
-virtual void ManagerSlot23()=0;
-virtual void ManagerSlot24()=0;
-virtual void ManagerSlot25()=0;
-virtual void ManagerSlot26()=0;
-virtual void ManagerSlot27()=0;
-virtual void ManagerSlot28()=0;
-virtual void ManagerSlot29()=0;
-virtual void ManagerSlot30()=0;
-virtual void ManagerSlot31()=0;
-virtual void SetChange(long)=0;
-virtual void ManagerSlot33()=0;
-virtual void ManagerSlot34()=0;
-virtual void ManagerSlot35()=0;
-virtual void ManagerSlot36()=0;
-virtual void ManagerSlot37()=0;
-virtual void ManagerSlot38()=0;
-virtual void ManagerSlot39()=0;
-virtual void PlaySoundW(CCharString&,long)=0;
-virtual void ManagerSlot41()=0;
-virtual DefPointer GetMiscThingsDef()=0;
-static CManager* __fastcall GetInstance();};
-class CScrollableList:public Component,public Observer { public:unsigned char BeforeChildren[0xb0-0x18];Vector Children;unsigned char BeforeTop[0x15c-0xbc];unsigned long Top,Visible;void ProcessEvent(int);protected:void UpdateVisibleList(float,float);};
-class CRedefinerList { public:static bool __fastcall CanAcceptChanges();};struct CUserProfileManager {void Save();};CUserProfileManager* __fastcall GetUserProfileManager();
-void CScrollableList::ProcessEvent(int event){Observer::ProcessEvent(event);switch(event){case 16:case 36:if(Top>0){--Top;UpdateVisibleList(.2f,.2f);}break;case 17:case 37:if(Children.size()>Visible&&Top<Children.size()-Visible){++Top;UpdateVisibleList(.2f,.2f);}break;case 4:if(CMainGameComponent::Get()&&CRedefinerList::CanAcceptChanges()){if(CList::GetPreviousSelected().size()>1){CList::GetPreviousSelected().front()->ChangeState(6);CList::GetPreviousSelected().pop_front();CList::GetPreviousSelected().front()->ChangeState(3);CManager::GetInstance()->RemoveObserver(this);}CManager::GetInstance()->PlaySoundW(CManager::GetInstance()->GetMiscThingsDef()->SoundForward,1);CManager::GetInstance()->SetChange(0);GetUserProfileManager()->Save();}break;}}
+void CScrollableList::ProcessEvent(EEvent event)
+{
+    CComponent::ProcessEvent(event);
+    switch (event) {
+    case UI_EVENT_SPELL_LIST_UP:
+    case UI_EVENT_MOUSE_WHEEL_UP:
+        if (TopOfList > 0) {
+            --TopOfList;
+            UpdateVisibleList(0.2f, 0.2f);
+        }
+        break;
+    case UI_EVENT_SPELL_LIST_DOWN:
+    case UI_EVENT_MOUSE_WHEEL_DOWN:
+        if (Children.size() > VisibleListItems && TopOfList < Children.size() - VisibleListItems) {
+            ++TopOfList;
+            UpdateVisibleList(0.2f, 0.2f);
+        }
+        break;
+    case UI_EVENT_SELECT:
+        if (CMainGameComponent::Get() && CRedefinerList::CanAcceptChanges()) {
+            if (CList::GetPreviousSelected().size() > 1) {
+                CList::GetPreviousSelected().front()->ChangeState(6);
+                CList::GetPreviousSelected().pop_front();
+                CList::GetPreviousSelected().front()->ChangeState(3);
+                CManager::GetInstance()->RemoveObserver(this);
+            }
+            CManager::GetInstance()->PlaySoundW(CManager::GetInstance()->GetMiscThingsDef()->SoundForward, 1);
+            CManager::GetInstance()->SetChange(CManager::UI_CHANGE_ACCEPT);
+            CUserProfileManager::Get().Save();
+        }
+        break;
+    }
+}
 }

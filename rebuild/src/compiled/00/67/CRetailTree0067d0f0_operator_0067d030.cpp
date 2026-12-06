@@ -1,63 +1,17 @@
-// CRetailTree_0067d0f0::operator=(const CRetailTree_0067d0f0&) -- inlined clear (Erase @ 0x0067A7C0, head reset, size zeroed), Copy @ 0x0067D0F0 under the head, leftmost/rightmost walks, size copied
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067D030, oracle length 178 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebp ; mov ebp,[other] ; push esi ; mov esi,ecx ; cmp esi,ebp ; je R ; mov eax,[esi+4] ; push ebx ; xor ebx,ebx ; cmp eax,ebx ; je S ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (head re-read) mov [eax+8],eax ; mov [edx+4],ebx ; mov [eax+0Ch],eax ; mov [esi+4],ebx ; S: mov [esi+4],ebx ; mov eax,[ebp] ; mov eax,[eax+4] ; cmp eax,ebx ; jne C ; (empty source: head->parent = 0, head->left = head, head->right = head) ; ret 4 ; C: push edi ; mov edi,[esi] ; push edi ; push eax ; mov ecx,esi ; call Copy ; mov [edi+4],eax ; (leftmost walk) ; (rightmost walk) ; mov edx,[ebp+4] ; mov [esi+4],edx ; pop ebx ; R: mov eax,esi ; pop esi ; pop ebp ; ret 4
-// VC6-era Dinkumware `_Tree::operator=` with `erase(begin(), end())` inlined: unless
-// self-assigned, a non-empty tree is erased through the recursive Erase @ 0x0067A7C0 and its
-// head re-linked to itself (the head pointer re-read per store), the count is zeroed, and
-// either the head is reset for an empty source or the source's root is cloned under the head
-// (Copy @ 0x0067D0F0, with a named head local across the call), the leftmost/rightmost links
-// re-derived and the count copied. The manifest label is propagated. One of 14 bodies.
-struct CRetailTree_0067d0f0 {
-    struct node {
-        unsigned char color;               // +0
-        unsigned char _pad[3];
-        node* parent;                      // +4
-        node* left;                        // +8
-        node* right;                       // +0xC
-    };
-    node* head;                            // +0
-    unsigned long size;                    // +4
-    void Erase(node* root);                // 0x0067A7C0
-    node* Copy(node* src, node* parent);   // 0x0067D0F0
-    void Clear()
-    {
-        if (size) {
-            Erase(head->parent);
-            head->left = head;
-            head->parent = 0;
-            head->right = head;
-            size = 0;
-        }
-    }
-    CRetailTree_0067d0f0& operator=(const CRetailTree_0067d0f0& other);
-};
-
-CRetailTree_0067d0f0& CRetailTree_0067d0f0::operator=(const CRetailTree_0067d0f0& other)
-{
-    if (this != &other) {
-        Clear();
-        size = 0;
-        if (other.head->parent == 0) {
-            head->parent = 0;
-            head->left = head;
-            head->right = head;
-        }
-        else {
-            node* h = head;                // named: retail keeps the head in edi across the Copy call
-            h->parent = Copy(other.head->parent, h);
-            node* n = head->parent;
-            while (n->left)
-                n = n->left;
-            head->left = n;
-            n = head->parent;
-            while (n->right)
-                n = n->right;
-            head->right = n;
-            size = other.size;
-        }
-    }
-    return *this;
+// std::_Rb_tree<EOpinionReactionType, pair<EOpinionReactionType const, EOpinionAttitudeType>, ...>::operator=(const _Rb_tree&) -- STLport tree assignment: unless self-assigned, clear() (inline: _M_erase 0x0067a7c0 of the root, header relinked, count zeroed), zero the count, then either reset the header to an empty tree or _M_copy 0x0067d0f0 the source root under the header, walk leftmost / rightmost, copy the count
+// Leaf: ??4?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@3@@std@@QAEAAV01@ABV01@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0067D030, 178 bytes, speed TU (clear() expanded inline), thiscall `ret 4`.
+// Identity: the COpinionReactionManagerDef map member's tree operator= (called from the def's implicit operator= 0x0067CE50 through the
+//   map's inline `_M_t = x._M_t`); its callees are the landed STLport rows _M_erase 0x0067a7c0 and _M_copy 0x0067d0f0 of the same tree.
+//   Descriptive-by-library (retail is STLport 4.6; both PDBs are Dinkumware builds, whose _Tree / map ??4 spellings name the same assignment).
+// PRIORITY def25 (DEF25, rm): an explicit instantiation of stlport/fable_map.h operator= (FABLE_RETAIL_STLP_TREE_ASSIGN_BODY, the NF64 form
+//   of 0x004E99AE / 0x0045DD2C) for the tree; was the stand-in `CRetailTree_0067d0f0::operator=` (bound ?Copy@ / ?Erase@CRetailTree_0067d0f0 and the
+//   0x0067CE50 binder ??4CRetailTree_0067d0f0); 75 / 75 instructions.
+#define FABLE_RETAIL_OPINION_STRENGTH_PASS26
+#define FABLE_RETAIL_STLP_TREE_ASSIGN_BODY
+#include "stlport/fable_map.h"
+#include "engine/EOpinionReactionType.h"
+#include "engine/EOpinionAttitudeType.h"
+namespace std {
+template _Rb_tree<EOpinionReactionType, pair<EOpinionReactionType const, EOpinionAttitudeType>, _Select1st<pair<EOpinionReactionType const, EOpinionAttitudeType> >, less<EOpinionReactionType>, allocator<pair<EOpinionReactionType const, EOpinionAttitudeType> > >& _Rb_tree<EOpinionReactionType, pair<EOpinionReactionType const, EOpinionAttitudeType>, _Select1st<pair<EOpinionReactionType const, EOpinionAttitudeType> >, less<EOpinionReactionType>, allocator<pair<EOpinionReactionType const, EOpinionAttitudeType> > >::operator=(const _Rb_tree<EOpinionReactionType, pair<EOpinionReactionType const, EOpinionAttitudeType>, _Select1st<pair<EOpinionReactionType const, EOpinionAttitudeType> >, less<EOpinionReactionType>, allocator<pair<EOpinionReactionType const, EOpinionAttitudeType> > >&);
 }

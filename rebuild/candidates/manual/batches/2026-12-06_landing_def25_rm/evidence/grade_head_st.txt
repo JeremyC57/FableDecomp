@@ -1,0 +1,10 @@
+0067ce50   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0067ce50   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+0067ce50   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0067ce50   WARN SHARED_HEADER_AVAILABLE CParentDefClassBase (engine/CParentDefClassBase.h)
+0067ce50   WARN SHARED_HEADER_AVAILABLE CReactionFrequencyTraitsArray (engine/CReactionFrequencyTraitsArray.h)
+0067ce50   WARN SHARED_HEADER_AVAILABLE COpinionReactionManagerDef (engine/COpinionReactionManagerDef.h)
+0067d030   LEAF_MISMATCH(??4CRetailTree_0067d0f0@@QAEAAU0@ABU0@@Z) PASS   operator=
+0067d190   LEAF_MISMATCH(??4CRetailTree_0067d250@@QAEAAU0@ABU0@@Z) PASS   operator=
+0067d2f0   LEAF_MISMATCH(??4CRetailTree_0067d3b0@@QAEAAU0@ABU0@@Z) PASS   operator=
+EXIT 0

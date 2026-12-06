@@ -1,0 +1,10 @@
+# leaf ??4COpinionReactionManagerDef@@QAEAAV0@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$map@W4EOpinionReactionType@@W4EOpinionAttitudeType@@U?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@4@@std@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$map@W4EOpinionReactionType@@W4EOpinionTargetingConditionType@@U?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@4@@std@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$map@W4EOpinionReactionType@@MU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@@std@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$map@W4EOpinionAttitudeType@@MU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@M@std@@@3@@std@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAEAAV01@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CArray@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	006313a0	b,c	pickany	27	27	n	n	??4?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00431ed0	b	pickany	49	49	n	n	??4CParentDefClassBase@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	15	-	n	n	?AssignOpinionReactionManagerDef@?A0xb3a872c3@@YAXAAVCOpinionReactionManagerDef@@ABV2@@Z

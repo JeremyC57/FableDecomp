@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+delete	??4CReactionMatchList@@QAEAAU0@ABU0@@Z	0067cf40	0067ce50	made-up row-local list struct operator=; 0x0067CE50 (its only emitter) now emits the 0x0067CF40 self spelling through std::list<CReactionMatch*>
+delete	??4CBlurredAttitudesDefVector@@QAEAAU0@ABU0@@Z	0067d450	0067ce50	made-up row-local vector struct operator=; 0x0067CE50 now emits the 0x0067D450 self ??4?$vector@VCBlurredAttitudesDef@@...
+delete	??4CRetailTree_0067d0f0@@QAEAAU0@ABU0@@Z	0067d030	0067ce50	stand-in tree operator=; 0x0067CE50 now emits the STLport _Rb_tree::operator= spelling, which 0x0067d030 (this run) defines as its self
+delete	??4CRetailTree_0067d250@@QAEAAU0@ABU0@@Z	0067d190	0067ce50	stand-in tree operator=; 0x0067CE50 now emits the STLport _Rb_tree::operator= spelling, which 0x0067d190 (this run) defines as its self
+delete	??4CRetailTree_0067d3b0@@QAEAAU0@ABU0@@Z	0067d2f0	0067ce50	stand-in tree operator=; 0x0067CE50 now emits the STLport _Rb_tree::operator= spelling, which 0x0067d2f0 (this run) defines as its self
+delete	?Copy@CRetailTree_0067d0f0@@QAEPAUnode@1@PAU21@0@Z	0067d0f0	0067d030	stand-in Copy binder; 0x0067d030 (this run) now calls the landed STLport ?_M_copy self of 0x0067d0f0
+delete	?Erase@CRetailTree_0067d0f0@@QAEXPAUnode@1@@Z	0067a7c0	0067d030	stand-in Erase binder; 0x0067d030 (this run) now calls the landed STLport ?_M_erase self of 0x0067a7c0
+delete	?Copy@CRetailTree_0067d250@@QAEPAUnode@1@PAU21@0@Z	0067d250	0067d190	stand-in Copy binder; 0x0067d190 (this run) now calls the landed STLport ?_M_copy self of 0x0067d250
+delete	?Erase@CRetailTree_0067d250@@QAEXPAUnode@1@@Z	0067a800	0067d190	stand-in Erase binder; 0x0067d190 (this run) now calls the landed STLport ?_M_erase self of 0x0067a800
+delete	?Copy@CRetailTree_0067d3b0@@QAEPAUnode@1@PAU21@0@Z	0067d3b0	0067d2f0	stand-in Copy binder; 0x0067d2f0 (this run) now calls the landed STLport ?_M_copy self of 0x0067d3b0
+delete	?Erase@CRetailTree_0067d3b0@@QAEXPAUnode@1@@Z	0067a840	0067d2f0	stand-in Erase binder; 0x0067d2f0 (this run) now calls the landed STLport ?_M_erase self of 0x0067a840

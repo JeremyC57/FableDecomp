@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00555cf0   RELOCATION_MATCH PASS   ProcessEvent
+
+WINS: 1
+  00555cf0 RELOCATION_MATCH NUISystem::CScrollableList::?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z

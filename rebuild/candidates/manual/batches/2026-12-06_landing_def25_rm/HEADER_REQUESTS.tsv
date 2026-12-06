@@ -1,0 +1,2 @@
+header	owner	request
+engine/C2DVector.h	(no agent set)	for 0x00531BA0: an add-only operator+ form (or named member) computing Y = Y + v.Y first and X = v.X + X without the RHS copy, usable alongside FABLE_RETAIL_C2DVECTOR_ADD_COPY_RHS_X_PASS23 in one TU, or a ruling that the row spells its first sum out; not attempted
