@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+0062d190	CWorld	HELD (DIFFER 493 v 492)	new row EAUseProjectileWeaponThirdPerson: every instruction matches but the tail load of the global 0x01375751: retail `mov al,[0x01375751]` (A0 moffs), VC7.1 picks dl (8A 15). 14 spellings tried (NOTES.md). Name of the global: Ego_d ?GUsePCProjectileWeaponThirdPersonAimingMode@NGlobalConsole@@3_NA (one PDB; table add needed, witness this row)	none

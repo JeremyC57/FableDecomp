@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+006dd980	ACCEPT	(no Leaf line; graded ?FinishAction@CCreatureAction_ShowToSheatheTrophy@@UAEXXZ over local models incl. a made-up v00 virtual)	?FinishAction@CCreatureAction_ShowToSheatheTrophy@@UAEXXZ	PRIORITY def11 port (DEF8 ruling 3): shared headers, the v00 and its unbound ??_7 slot gone
+006dfce0	ACCEPT	stand-in over CScriptGameResourceObjectScriptedThingBase (no Leaf line)	?Clone@CCreatureAction_SheatheTrophy@@UBEPAVCCreatureActionBase@@XZ	thin Option S on the new owner
+006df9b0	ACCEPT	??_GSPairCPhysicsMeshInfoCountedPointer_006df9b0 (no Leaf line)	??_GCCreatureAction_SheatheTrophy@@UAEPAXI@Z	thin Option S; T3 route4-identity 0x006DF9B0 identity fix

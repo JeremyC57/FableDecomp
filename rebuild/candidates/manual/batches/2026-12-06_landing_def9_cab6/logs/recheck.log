@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00856190   MATCH            PASS   IsActionReadyForInterruptionByMovement
+008562d0   MATCH            PASS   IsBlockCounter
+008562e0   MATCH            PASS   IsVitalStrike
+008562f0   MATCH            PASS   IsUsingAnimationMovement
+00856300   MATCH            PASS   IsMovementUsingPhysics
+
+WINS: 5
+  00856190 MATCH CCombatActionBase::?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z
+  008562d0 MATCH CCombatActionBase::?IsBlockCounter@CCombatActionBase@@MBE_NXZ
+  008562e0 MATCH CCombatActionBase::?IsVitalStrike@CCombatActionBase@@MBE_NXZ
+  008562f0 MATCH CCombatActionBase::?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ
+  00856300 MATCH CCombatActionBase::?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ

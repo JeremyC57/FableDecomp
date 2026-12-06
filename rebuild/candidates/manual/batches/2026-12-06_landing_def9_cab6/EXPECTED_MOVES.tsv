@@ -1,0 +1,7 @@
+# written 2026-12-06 by agent DEF9 BEFORE landing, measured: naming_status --dump-rec of wt_DEF9 (0078ee824e) v a symlink sandbox (gen/trk.py) with rows/*.cpp and tests/*_test.cpp applied
+address	from	to	why
+00856190	rtti_identified	agree_pdb	self leaf = the PDB spelling (Ego_r + FableWin)
+008562d0	rtti_identified	agree_pdb	self leaf = the PDB spelling (Ego_r + FableWin)
+008562e0	rtti_identified	agree_pdb	self leaf = the PDB spelling (Ego_r + FableWin)
+008562f0	rtti_identified	split_fixable	self leaf = the PDB spelling; the pre-existing stand-in table line ?virtual_tgt@GS@@QAEDXZ -> 008562f0 (witness 0x006F5700, the GenericStrikeResponseBase base call) keeps a second name: its port is queued (HEADER_REQUESTS line 2), not this run's
+00856300	rtti_identified	agree_pdb	self leaf = the PDB spelling (Ego_r + FableWin)

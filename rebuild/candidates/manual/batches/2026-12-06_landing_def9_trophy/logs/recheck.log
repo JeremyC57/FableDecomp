@@ -1,0 +1,9 @@
+addr       parity           behav  name
+006dd980   RELOCATION_MATCH PASS   FinishAction
+006df9b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006dfce0   RELOCATION_MATCH PASS   Clone
+
+WINS: 3
+  006dd980 RELOCATION_MATCH CCreatureAction_ShowToSheatheTrophy::?FinishAction@CCreatureAction_ShowToSheatheTrophy@@UAEXXZ
+  006df9b0 RELOCATION_MATCH CCreatureAction_SheatheTrophy::??_GCCreatureAction_SheatheTrophy@@UAEPAXI@Z
+  006dfce0 RELOCATION_MATCH CCreatureAction_SheatheTrophy::?Clone@CCreatureAction_SheatheTrophy@@UBEPAVCCreatureActionBase@@XZ

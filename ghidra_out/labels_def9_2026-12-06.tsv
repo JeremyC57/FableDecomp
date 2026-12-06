@@ -1,0 +1,11 @@
+address	name	evidence
+0062ca20	CWorld::EAToggleViewHeroMode	Landed self (PDB name sets), landing_def9
+0062b5b0	CWorld::EACreatureUseObject	Landed self (PDB name sets), landing_def9
+00856190	CCombatActionBase::IsActionReadyForInterruptionByMovement	Landed self (PDB name sets), landing_def9
+008562d0	CCombatActionBase::IsBlockCounter	Landed self (PDB name sets), landing_def9
+008562e0	CCombatActionBase::IsVitalStrike	Landed self (PDB name sets), landing_def9
+008562f0	CCombatActionBase::IsUsingAnimationMovement	Landed self (PDB name sets), landing_def9
+00856300	CCombatActionBase::IsMovementUsingPhysics	Landed self (PDB name sets), landing_def9
+006dd980	CCreatureAction_ShowToSheatheTrophy::FinishAction	Landed self ?FinishAction@CCreatureAction_ShowToSheatheTrophy@@UAEXXZ (PDB name sets), landing_def9
+006dfce0	CCreatureAction_SheatheTrophy::Clone	Landed self ?Clone@CCreatureAction_SheatheTrophy@@UBEPAVCCreatureActionBase@@XZ (PDB name sets), landing_def9
+006df9b0	CCreatureAction_SheatheTrophy::`scalar deleting destructor'	Landed self ??_GCCreatureAction_SheatheTrophy@@UAEPAXI@Z (PDB name sets), landing_def9

@@ -1,0 +1,12 @@
+run	address	kind	diff orig/ -> rows/ (R522-7)
+cab6	00856190	PORT	free __fastcall stand-in dropped; the member defined through the shared engine/CCombatActionBase.h with EXISTING opt-ins (0x0062E9B0 owner define set); no header edited; test rewritten onto the header (links the row object)
+cab6	008562e0	PORT	free __fastcall stand-in dropped; the member defined through the shared engine/CCombatActionBase.h with EXISTING opt-ins (0x0062E9B0 owner define set); no header edited; test rewritten onto the header (links the row object)
+cab6	008562f0	PORT	free __fastcall stand-in dropped; the member defined through the shared engine/CCombatActionBase.h with EXISTING opt-ins (0x0062E9B0 owner define set); no header edited; test rewritten onto the header (links the row object)
+cab6	00856300	PORT	free __fastcall stand-in dropped; the member defined through the shared engine/CCombatActionBase.h with EXISTING opt-ins (0x0062E9B0 owner define set); no header edited; test rewritten onto the header (links the row object)
+cab6	008562d0	PORT	local `struct T` (slot-numbered virtuals) dropped; shared engine/CCombatActionBase.h, EXISTING opt-ins; no header edited
+b1	0062ca20	NEW	new row; shared headers with existing opt-ins only
+b3	0062b5b0	NEW (+ header port)	new row; needs the add-only opt-in FABLE_RETAIL_CTCACTIONUSEBASE_VSLOT29 on engine/CTCActionUseBase.h (=same, 102 includers identical)
+sheatheG	006a08f0	PORT	local SCountBlock / CCountedPointer / pair model and the stand-in self dropped; thin Option S include of the landed owner 0x0069FFD0 (shared CCreatureAction_SheatheItemToInventory.h, existing R1 IMPLICIT_DTOR) + implicit-dtor emitter; no header edited
+trophy	006dd980	PORT	row-local models + made-up v00 dropped; shared headers (existing opt-ins) + ONE add-only opt-in COPYCTOR_DECL on the granted CCreatureAction_SheatheItemToInventory.h (hdrcheck2 =same, 20 includers identical); SheatheTrophy / ShowToSheatheTrophy declared in the row (no engine header)
+trophy	006dfce0	PORT	stand-in over a local CScriptGameResourceObjectScriptedThingBase model dropped; thin Option S include of the owner
+trophy	006df9b0	PORT	local pair model dropped; thin Option S include of the owner

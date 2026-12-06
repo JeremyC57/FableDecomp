@@ -19,6 +19,10 @@ class CActionUseDef;
 // sets, so the rows write the retail values as casts).
 enum EWhenToActivate { };
 #endif // FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS3
+#if defined(FABLE_RETAIL_CTCACTIONUSEBASE_VSLOT29) && !defined(FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS3)
+// Opt-in (agent DEF9, 2026-12-06; row 0x0062B5B0 CWorld::EACreatureUseObject): the enum of the slot-29 declaration below (as VSLOTS3 above).
+enum EWhenToActivate { };
+#endif
 #pragma pack(push, 1)
 class CTCActionUseBase : public CTCBase {
 public:
@@ -62,6 +66,14 @@ public:
     // in retail at 0x007EACB0 (landed). Declaration only.
     bool IsThisTheft() const;  // 0x007EACB0
 #endif
+#ifdef FABLE_RETAIL_CTCACTIONUSEBASE_VSLOT29
+    // Opt-in (agent DEF9, 2026-12-06; row 0x0062B5B0 CWorld::EACreatureUseObject calls slot 31 at +0x7C, retail 0x0062B74C): with VSLOTS alone
+    // the two bools below take slots 29 / 30; retail's vftable 0x0123F09C has GetWhenToActivate (0x004DA95D, Ego_r / FableWin
+    // ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ) at slot 29, so it is declared here, in slot order. Declaration only,
+    // no layout change; VSLOTS3's later declaration of it is skipped under this opt-in.
+public:
+    virtual EWhenToActivate GetWhenToActivate() const;  // slot 29, 0x004DA95D
+#endif
 public:
     virtual bool IsUsableWhileThingPerformingAction() const;  // slot 30, 0x004DA961
 public:
@@ -73,8 +85,10 @@ public:
 // 0x0123F09C (agentFAM03 proof, re-verified by agentFAM05); spellings from the Ego_r / FableWin name sets.
 public:
     virtual ETCInterfaceType GetInterfaceType() const;  // slot 21, 0x004DA959
+#ifndef FABLE_RETAIL_CTCACTIONUSEBASE_VSLOT29
 public:
     virtual EWhenToActivate GetWhenToActivate() const;  // slot 29, 0x004DA95D
+#endif
 public:
 #endif // FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS3
 };

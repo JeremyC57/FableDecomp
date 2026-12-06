@@ -1,0 +1,4 @@
+# written 2026-12-06 by agent DEF9 BEFORE landing, measured: naming_status --dump-rec of wt_DEF9 (0078ee824e) v a symlink sandbox (gen/trk.py) with rows/*.cpp and relabel.tsv applied
+address	from	to	why
+006dfce0	rtti_identified	agree_pdb	self leaf = Ego_r + FableWin ?Clone@CCreatureAction_SheatheTrophy@@UBEPAVCCreatureActionBase@@XZ (was a stand-in, no Leaf line)
+006df9b0	rtti_identified	agree_pdb	self leaf = Ego_d ??_GCCreatureAction_SheatheTrophy@@UAEPAXI@Z (one PDB), slot 0 of the RTTI vftable 0x0125FB14

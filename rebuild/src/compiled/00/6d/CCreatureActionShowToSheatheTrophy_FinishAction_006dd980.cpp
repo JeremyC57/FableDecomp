@@ -1,88 +1,69 @@
-// CCreatureAction_ShowToSheatheTrophy::FinishAction() -- finish showing the trophy, then hand the creature a stack-built "sheathe trophy" action (sheathe item to inventory, kind 1002)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006DD980, length 153 bytes (+ int3 padding).
-// Callees: CCreatureAction_ShowTrophy::FinishAction @ 0x00845850 (direct base call), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8,
-// twice), CCreatureAction_SheatheItemToInventory::CCreatureAction_SheatheItemToInventory(CThingCreatureBase&, CCreatureActionBase*, long) @ 0x0069FFD0,
-// CThingCreatureBase::SetCurrentAction(CCreatureActionBase*) @ 0x006644F0 (bool result dropped), the count block's destroy function (`call [eax+4]`),
-// operator delete @ 0x00BFE9BC, CCreatureActionBase::~CCreatureActionBase @ 0x00693EF0 (manifest "CPhysicsMeshInfo::~CPhysicsMeshInfo" is propagated).
-// Shape: a 0xb0-byte CCreatureAction_SheatheTrophy local (vtable 0x0125FB14, rtti-vtables.tsv): its inline constructor evaluates the owner first,
-// calls the base constructor with (owner, 0, 1002) and stores its vtable (scheduled after the next argument push). At scope end the IMPLICIT
-// destructors run with no vtable stores: the follow-up action's counted pointer (+0xa8 object, +0xac block) is released inline (`dec [block]`,
-// block re-read, destroy + delete at zero, then object and block zeroed in that order) and ~CCreatureActionBase is called out of line.
-// &PCreature rides in esi (`add esi,8` once `this` is dead).
-// Name fix (agentNF6 2026-11-10): CThingCreatureBase::SetCurrentAction 0x006644F0 is ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z (Ego_r.pdb / FableWin.pdb): a CThingCreatureBase member, bool, the action by const reference.
-class CThing;
-class CThingCreatureBase;
-class CCreatureActionBase;
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+// CCreatureAction_ShowToSheatheTrophy::FinishAction() -- finish showing the trophy, then hand the creature a stack-built
+// CCreatureAction_SheatheTrophy (sheathe item to inventory, no follow-up, priority 1002)
+// Leaf: ?FinishAction@CCreatureAction_ShowToSheatheTrophy@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006DD980, 153 bytes. Identity: Ego_r.pdb / FableWin.pdb ?FinishAction@CCreatureAction_ShowToSheatheTrophy@@UAEXXZ.
+// Callees: ?FinishAction@CCreatureAction_ShowTrophy@@UAEXXZ 0x00845850 (direct base call), ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+//   0x00A01B50 (PCreature +0x08, twice), ??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z 0x0069FFD0,
+//   ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z 0x006644F0, operator delete 0x00BFE9BC, ??1CCreatureActionBase@@UAE@XZ 0x00693EF0.
+// Port (agent DEF9, 2026-12-06; NAME_FIXES_QUEUE PRIORITY def11, DEF8 ruling 3): the row-local CCreatureActionBase / CCountedPointer /
+//   CIntelligentPointer / SheatheItemToInventory / ShowTrophy models (and the made-up `v00` virtual of the local SheatheTrophy) are replaced by the
+//   shared headers with EXISTING opt-ins: engine/CCreatureActionBase.h (PCREATURE), engine/CCreatureAction_SheatheItemToInventory.h (R1
+//   IMPLICIT_DTOR, as the landed 0x0048C950), engine/CCreatureAction_ShowTrophy.h (SHOWTROPHY_USE), engine/CThingCreatureBase.h, plus ONE add-only opt-in on the granted
+//   engine/CCreatureAction_SheatheItemToInventory.h: FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_COPYCTOR_DECL (the out-of-line copy ctor 0x006A0C50).
+// Classes without an engine header (the no-header precedent, BRIEF_COMMON step 2; Ego_r / FableWin name sets):
+//   CCreatureAction_SheatheTrophy : CCreatureAction_SheatheItemToInventory, vftable 0x0125FB14 (RTTI), 0xB0 bytes, overriding slot 0 (??_G
+//   0x006DF9B0) and slot 11 Clone (?Clone@CCreatureAction_SheatheTrophy@@UBEPAVCCreatureActionBase@@XZ 0x006DFCE0) only; its ctor
+//   ??0CCreatureAction_SheatheTrophy@@QAE@AAVCThingCreatureBase@@@Z is inline in retail (base ctor (owner, 0, 1002), then the vptr store);
+//   dtor compiler-generated (no vptr store at scope end). CCreatureAction_ShowToSheatheTrophy : CCreatureAction_ShowTrophy.
+//   Option S unit: the thin rows 0x006DFCE0 (Clone) and 0x006DF9B0 (??_G) include this file.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_PCREATURE
+#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_IMPLICIT_DTOR
+#define FABLE_RETAIL_CCREATUREACTION_SHOWTROPHY_USE
+#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_COPYCTOR_DECL
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_SheatheItemToInventory.h"
+#include "engine/CCreatureAction_ShowTrophy.h"
+
+class CCreatureAction_SheatheTrophy : public CCreatureAction_SheatheItemToInventory {
 public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
+    CCreatureAction_SheatheTrophy(CThingCreatureBase& creature) : CCreatureAction_SheatheItemToInventory(creature, 0, 1002) { }
+    virtual CCreatureActionBase* Clone() const;                                // 0x006DFCE0 (vftable slot 11)
 };
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SheatheTrophy) == 0xB0);
+
+class CCreatureAction_ShowToSheatheTrophy : public CCreatureAction_ShowTrophy {
 public:
-    T* GetPItem() const { return reinterpret_cast<T*>(CBaseIntelligentPointer::GetPItem()); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem(reinterpret_cast<CBaseObject*>(item)); }
-};
-class CThing { public:
-};
-class CThingCreatureBase : public CThing { public:          // Ego_r.pdb / FableWin.pdb: SetCurrentAction is a CThingCreatureBase member
-    bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
-};
-
-struct SCountBlock {                        // the shared count block of a CCountedPointer
-    long m_references;                      // +0x00
-    void (__fastcall* m_pfnDestroy)(CCreatureActionBase*);   // +0x04
-    CCreatureActionBase* m_pObject;         // +0x08
-};
-struct CCountedPointer_CCreatureActionBase {   // {object, count block}
-    CCreatureActionBase* m_pObject;         // +0x00
-    SCountBlock*         m_pCount;          // +0x04
-    ~CCountedPointer_CCreatureActionBase()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-class CCreatureActionBase { public:                // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _pad04[4];                // +0x04
-    CIntelligentPointer<CThing> PCreature;      // +0x08 CIntelligentPointer<CThingCreatureBase>
-    unsigned char _pad10[0xa8 - 0x10];      // +0x10
-    virtual ~CCreatureActionBase();                 // 0x00693EF0
-};
-class CCreatureAction_SheatheItemToInventory : public CCreatureActionBase { public:   // retail sizeof 0xb0
-    CCountedPointer_CCreatureActionBase PNextAction;   // +0xa8 follow-up action
-    CCreatureAction_SheatheItemToInventory(CThingCreatureBase& owner, CCreatureActionBase* next, long kind);   // 0x0069FFD0 (Ego_r + FableWin: reference; respelt, agent DEF8 runs/sheathe1)
-};
-class CCreatureAction_SheatheTrophy : public CCreatureAction_SheatheItemToInventory { public:   // vtable 0x0125FB14
-    virtual void v00();
-    CCreatureAction_SheatheTrophy(CThingCreatureBase* owner) : CCreatureAction_SheatheItemToInventory(*owner, 0, 1002) { }
-};
-
-class CCreatureAction_ShowTrophy : public CCreatureActionBase { public:
-    virtual void FinishAction();            // 0x00845850
-};
-class CCreatureAction_ShowToSheatheTrophy : public CCreatureAction_ShowTrophy { public:
-    virtual void FinishAction();
+    virtual void FinishAction();                                               // 0x006DD980
 };
 
 void CCreatureAction_ShowToSheatheTrophy::FinishAction()
 {
     CCreatureAction_ShowTrophy::FinishAction();
-    CCreatureAction_SheatheTrophy sheathe((CThingCreatureBase*)PCreature.GetPItem());
-    ((CThingCreatureBase*)(PCreature.GetPItem()))->SetCurrentAction(sheathe);
+    CCreatureAction_SheatheTrophy sheathe(*PCreature.Get());
+    PCreature.Get()->SetCurrentAction(sheathe);
+}
+
+CCreatureActionBase* CCreatureAction_SheatheTrophy::Clone() const
+{
+    return new CCreatureAction_SheatheTrophy(*this);
 }

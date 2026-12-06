@@ -404,7 +404,7 @@ T1	other	GetPBestThingInRoughArea	3	3		00937420 00937690 0093cdb0
 T1	other	LSocket	3	3	engine/LSocket.h	008f86f0 008f8a80 008fa120
 T1	other	Process	3	1		00883530 00883640 00883750
 T1	other	C3DMeshFileRootChunk	2	1	engine/C3DMeshFileRootChunk.h	00a9b030 00a9b0c0
-T1	other	CAIStateGroup_ThrowLogsOnFire	2	2	engine/CAIStateGroup_ThrowLogsOnFire.h	00917050 009170b0
+T1	other	CAIStateGroup_ThrowLogsOnFire	2	1	engine/CAIStateGroup_ThrowLogsOnFire.h	00917050 009170b0
 T1	other	CBase	2	5		0084e420 0123a3e0
 T1	other	CBlendedEnvironmentTheme	2	2	engine/CBlendedEnvironmentTheme.h	006b5df0 008864a0
 T1	other	CChangeText	2	2		00654f80 0065564b
@@ -4247,7 +4247,6 @@ T3	-	C0098e1b0	1	2		0098e1b0
 T3	-	C009ac9e0	1	2		009ac9e0
 T3	-	C009d5230	1	6		009d5230
 T3	-	C009f8c10	1	2		009f8c10
-T3	-	C00a36f70	1	2		00a36f70
 T3	-	C00a66760	1	2		00a66760
 T3	-	C00a9d730	1	2		00a9d730
 T3	-	C00ac44c0	1	3		00ac44c0
@@ -6252,7 +6251,6 @@ T3	emit ??_ECCombatAction_FallStunned@@UAEPAXI@Z	(none)	1	1		008edbb0
 T3	emit ??_ECCreatureAction_DragonFlight@@UAEPAXI@Z	(none)	1	1		008f56a0
 T3	emit ??_ECCreatureAction_DragonSwoop@@UAEPAXI@Z	(none)	1	1		008f56e0
 T3	emit ??_GCAIStateGroupBase@@UAEPAXI@Z	(none)	1	1		008fd29b
-T3	emit ?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ	(none)	1	1		008fdb67
 T3	emit ??_GCAIStateGroup_HoverMovementBase@@MAEPAXI@Z	(none)	1	1		008fe105
 T3	emit ??_GCAIStateGroup_ServeFood@@UAEPAXI@Z	(none)	1	1		008fe62d
 T3	emit ??_ECAIStateGroup_MinionWander@@UAEPAXI@Z	(none)	1	1		008feb4f
@@ -6393,7 +6391,6 @@ T3	emit ??_ECAIStateGroup_SkillPractice@@UAEPAXI@Z	(none)	1	1		00901de9
 T3	emit ??_GCAIStateGroup_OnHeroPush@@UAEPAXI@Z	(none)	1	1		00901e29
 T3	emit ??_GCAIStateGroup_AvoidRegionExit@@UAEPAXI@Z	(none)	1	1		00901e69
 T3	emit ??_GCAIStateGroup_SummonerSummon@@UAEPAXI@Z	(none)	1	1		00901ead
-T3	emit ?GetPOwnerObject@CAIStateGroup_MinionSitOnSeat@@MAE_NPAPAVCThing@@@Z	(none)	1	1		00902134
 T3	emit ??_ECAIStateGroup_MinionSitOnSeat@@UAEPAXI@Z	(none)	1	1		00902140
 T3	emit ??_ECAIStateGroup_MinionSitOutside@@UAEPAXI@Z	(none)	1	1		009021dd
 T3	emit ??_GCAIStateGroup_MeleeCombatNearby@@UAEPAXI@Z	(none)	1	1		00902352
@@ -6440,7 +6437,6 @@ T3	emit ?IsValid@CCombatSequenceWhisperAttack360@@UBE_NXZ	(none)	1	1		00908d90
 T3	emit ??_GCCreatureAction_MidAttack360@@UAEPAXI@Z	(none)	1	1		0090a7c0
 T3	emit ??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z	(none)	1	1		00910c90
 T3	emit ??_GCCreatureAction_PickUpGoods@@UAEPAXI@Z	(none)	1	1		00916610
-T3	emit ?IsRunnable@CAIStateGroup_ThrowLogsOnFire@@UAE_NXZ	(none)	1	1		00917110
 T3	emit ??_GCAIStateGroup_Gaze@@UAEPAXI@Z	(none)	1	1		00918ee0
 T3	emit ??_GCAIStateGroup_GazeOutside@@UAEPAXI@Z	(none)	1	1		00918f30
 T3	emit ??_ECAIStateGroup_GazeAtHome@@UAEPAXI@Z	(none)	1	1		00918f70
@@ -6452,7 +6448,6 @@ T3	emit ?IsStillValid@CAIStateGroup_MinionGuardReactToCriminal@@UBE_NXZ	(none)	1
 T3	emit ??_GCCreatureAction_KickCreature@@UAEPAXI@Z	(none)	1	1		00933fa0
 T3	emit ?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ	(none)	1	1		009352b0
 T3	emit ??_GCCreatureAction_PickCrop@@UAEPAXI@Z	(none)	1	1		00940680
-T3	emit ?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@	(none)	1	1		009425e0
 T3	emit ??_ECCreatureAction_GetItemOutOfPocket@@UAEPAXI@Z	(none)	1	1		00945d20
 T3	emit ?ShouldBeLit@CAIStateGroup_LightWorkCandle@@MBE_NXZ	(none)	1	1		00946630
 T3	emit ??_ECCreatureAction_PickUpTankard@@UAEPAXI@Z	(none)	1	1		0094b350
@@ -6799,12 +6794,10 @@ T3	emit ?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ	CAIStateGroup_B
 T3	emit ?OnReplace@CAIStateGroup_BoastingCrowdMember@@MAEXXZ	CAIStateGroup_BoastingCrowdMember	1	1		0095ebf0
 T3	emit ?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ	CAIStateGroup_BriarRoseWillUse	1	1	engine/CAIStateGroup_BriarRoseWillUse.h	00956ce0
 T3	emit ??_ECAIStateGroup_BuyFromSeller@@UAEPAXI@Z	CAIStateGroup_BuyFromSeller	1	1	engine/CAIStateGroup_BuyFromSeller.h	0091a570
-T3	emit ?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_Clean	1	1	engine/CAIStateGroup_Clean.h	009174d0
 T3	emit ?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ	CAIStateGroup_Clean	1	2	engine/CAIStateGroup_Clean.h	00917a10
 T3	emit ?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_CleanHouse	1	1	engine/CAIStateGroup_CleanHouse.h	00917af0
 T3	emit ?GetStateGroupType@CAIStateGroup_CreatureRangedCombat2@@MBE?AW4EAIStateGroupType	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		00900e42
 T3	emit ?InitStateGroup@CAIStateGroup_CreatureRangedCombat2@@MAEXABVCWorld@@AAVCThingAIC	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		0091e970
-T3	emit ?InitStateGroup@CAIStateGroup_EatAtTable@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	CAIStateGroup_EatAtTable	1	1	engine/CAIStateGroup_EatAtTable.h	0096c870
 T3	emit ?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster	1	1	engine/CAIStateGroup_GameMaster.h	0094c850
 T3	emit ?InitCreaturePosition@CAIStateGroup_GazeAtWork@@MAE_NXZ	CAIStateGroup_GazeAtWork	1	1	engine/CAIStateGroup_GazeAtWork.h	00918b50
 T3	emit ?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods	1	1		0091e480
@@ -7569,12 +7562,6 @@ T3	emit ?AskHeroQuestion@CScriptGameResourceObjectScriptedThingBase@@UAEXABVCScr
 T3	emit ?Converse@CScriptGameResourceObjectScriptedThingBase@@UAEXABV1@PBD@Z	S	1	1		007e73b0
 T3	emit ?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedThingBase	S	1	1		007e7470
 T3	emit ?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	S	1	1		007e7480
-T3	emit ?GetBuilding@CAIStateGroup_CleanHouse@@MAEPAVCThingBuilding@@XZ	S	1	1		00917ad0
-T3	emit ?GetOwner@CAIStateGroup_GazeAtHome@@MAEPAVCThingBuilding@@XZ	S	1	1		00919000
-T3	emit ?GetOwner@CAIStateGroup_GazeAtWork@@MAEPAVCThingBuilding@@XZ	S	1	1		00919020
-T3	emit ?GetBuilding@CAIStateGroup_LightHomeCandle@@MAEPAVCThingBuilding@@XZ	S	1	1		00946650
-T3	emit ?GetBuilding@CAIStateGroup_LightWorkCandle@@MAEPAVCThingBuilding@@XZ	S	1	1		00946670
-T3	emit ?GetBuilding@CAIStateGroup_EatAtHome@@MBEPAVCThingBuilding@@XZ	S	1	1		0096cb20
 T3	emit ?EventScanEnd@CJoystick@@MBEXPAVCInputEventScanInfo@@@Z	S	1	1		009e41c0
 T3	emit ??_GCCreatureAction_JackScream@@UAEPAXI@Z	SPairCMember_0062e900CountedPointer_00977440	1	1		00977440
 T3	emit ??_ECCreatureAction_SheatheItemToInventory@@UAEPAXI@Z	SPairCPhysicsMeshInfoCountedPointer_006a08f0	1	1		006a08f0

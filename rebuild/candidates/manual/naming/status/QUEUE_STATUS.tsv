@@ -11043,9 +11043,9 @@ line	tag	address	correct_symbol	status	other_spellings
 13937	PRIORITY beh8	00911f20	?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	closed	
 13938	PRIORITY beh8	00911f80	?Update@CAIStateGroup_FireflyWander@@UAEXXZ	closed	
 13939	PRIORITY beh8	008fd860	?Initialise@CAIStateGroup_BirdFlyToFood@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	no_binding	
-13940	PRIORITY beh8	00917110	?IsRunnable@CAIStateGroup_ThrowLogsOnFire@@UAE_NXZ	open	?CAIStateGroup_ThrowLogsOnFire_IsRunnable@@YI_NPAUCAIStateGroup_IdleAtHome@@@Z
-13941	PRIORITY beh8	008fdb67	?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ	no_binding	
-13943	PRIORITY beh8	009174d0	?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	open	?InitStateGroup@CAIStateGroup_Clean@@QAEXHH@Z
+13940	PRIORITY beh8	00917110	?IsRunnable@CAIStateGroup_ThrowLogsOnFire@@UAE_NXZ	closed	
+13941	PRIORITY beh8	008fdb67	?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ	closed	
+13943	PRIORITY beh8	009174d0	?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	closed	
 13944	PRIORITY beh8	0092b3e0	?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ	no_binding	
 13945	PRIORITY beh8	00934100	?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ	no_binding	
 13946	PRIORITY beh8	009340f0	?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	closed	
@@ -11054,7 +11054,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13949	PRIORITY beh8	0093d030	?Update@CAIStateGroup_ButterflyWander@@UAEXXZ	closed	
 13950	PRIORITY beh8	008ff9a0	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ	open	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2_Methods@@QAEHXZ
 13951	PRIORITY beh8	009429c0	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	no_binding	
-13952	PRIORITY beh8	009425e0	?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	no_binding	
+13952	PRIORITY beh8	009425e0	?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	closed	
 13954	PRIORITY beh8	0094c7b0	?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ	closed	
 13955	PRIORITY beh8	0094c850	?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ	open	?InitCreaturePosition@CAIStateGroup_GameMaster@@QAE_NXZ
 13956	PRIORITY beh8	0094cb40	?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ	closed	
@@ -11063,9 +11063,9 @@ line	tag	address	correct_symbol	status	other_spellings
 13959	PRIORITY beh8	00954b50	?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ	no_binding	
 13960	PRIORITY beh8	0091e480	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	no_binding	
 13961	PRIORITY beh8	0095b280	?Update@CAIStateGroup_HoverHornetQueenTakeDamage@@UAEXXZ	no_binding	
-13962	PRIORITY beh8	0096c870	?InitStateGroup@CAIStateGroup_EatAtTable@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	open	?InitStateGroup@CAIStateGroup_EatAtTable@@QAEXHH@Z
+13962	PRIORITY beh8	0096c870	?InitStateGroup@CAIStateGroup_EatAtTable@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	closed	
 13963	PRIORITY beh8	0096d260	?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ	closed	
-13964	PRIORITY beh8	00902134	?GetPOwnerObject@CAIStateGroup_MinionSitOnSeat@@MAE_NPAPAVCThing@@@Z	no_binding	
+13964	PRIORITY beh8	00902134	?GetPOwnerObject@CAIStateGroup_MinionSitOnSeat@@MAE_NPAPAVCThing@@@Z	closed	
 13965	PRIORITY beh8	0096f570	?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	closed	
 13966	PRIORITY beh8	0096f490	?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	closed	
 13967	PRIORITY beh8	00962b80	?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ	closed	
@@ -11101,7 +11101,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13998	PRIORITY def9	005cc091	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ	partial	??1CAggregate_005cc091@ || ??1CBase_005cc091@@QAE@XZ || ??1CCreatureAction_UnsheatheItemFromInventory@@QAE@XZ
 13999	PRIORITY def9	006290e0	??1CCreatureAction_UseObject@@UAE@XZ	closed	
 14000	PRIORITY def9	013b8b04	?g_pUndoYesNoDialog@@3PAVCYesNo@NUISystem@@A	partial	?g_pUndoYesNoDialog@@3PAVCComponent@NUISystem@@A
-14001	PRIORITY beh9	00a36f70	?CanAllocateClassInfo@CClassFactory@@QBE_N_N@Z	open	?CanAllocateThing@CThingManager@@QAE_N_N@Z || ?M@C00a36f70@@QAE_NH@Z
+14001	PRIORITY beh9	00a36f70	?CanAllocateClassInfo@CClassFactory@@QBE_N_N@Z	closed	
 14002	PRIORITY def10	004303f0	??_ECParentDefClassBase@@UAEPAXI@Z	no_binding	
 14003	PRIORITY def10	007ea290	?IsZTargetable@CTCTargeted@@QBE_NXZ	closed	
 14004	PRIORITY def10	0069ef80	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z	closed	
@@ -11117,3 +11117,11 @@ line	tag	address	correct_symbol	status	other_spellings
 14014	PRIORITY def11	006a08f0	??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z	no_binding	
 14016	PRIORITY def11	006924b0	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z	partial	?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z
 14017	PRIORITY def11	00668610	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z	closed	
+14018	PRIORITY beh11	00917050	?GetPNearestFreeLogPile@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	partial	?GetPLogPile@CAIStateGroup_ThrowLogsOnFire@@QAEPAVCThing@@XZ
+14019	PRIORITY beh11	009170b0	?GetPNearestBonfire@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	partial	?GetPBonfire@CAIStateGroup_ThrowLogsOnFire@@QAEPAVCThing@@XZ
+14020	PRIORITY beh11	008ff271	??_GCAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z	open	?CAIStateGroup_MinionSitOnSeatBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+14021	PRIORITY beh11	008ff36f	??_GCAIStateGroup_MinionSitAtHome@@UAEPAXI@Z	open	?CAIStateGroup_MinionSitAtHome_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+14022	PRIORITY beh11	00900a51	??_GCAIStateGroup_MinionBehaviourCrowdBase@@UAEPAXI@Z	no_binding	
+14023	PRIORITY beh11	00902885	??_GCAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEPAXI@Z	no_binding	
+14024	PRIORITY beh11	00917a10	?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ	open	?IsRunnable@CAIStateGroup_Clean@@UAE_NXZ
+14025	PRIORITY beh11	00917af0	?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	open	?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z

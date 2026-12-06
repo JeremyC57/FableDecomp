@@ -41171,3 +41171,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	0096f570	00902e3b
 ?GetPNearestFreeLogPile@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	00917050	00917110
 ?GetPNearestBonfire@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	009170b0	00917110
+?Clone@CCreatureAction_SheatheTrophy@@UBEPAVCCreatureActionBase@@XZ	006dfce0	006dd980

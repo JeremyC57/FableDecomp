@@ -17400,7 +17400,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006df8c0	`scalar deleting destructor'	CCreatureAction_ShowToSheatheTrophy	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted									
 006df920	~CCreatureAction_SheatheTrophy	CCreatureAction_SheatheTrophy	__fastcall	void	2	allocator<std::pair<CCharString_const_,CCountedPointer<C3DSkeletalMorphTarget>_>_> *,pair<CCharString_const_,CCountedPointer<C3DSkeletalMorphTarget>_> *	1	yes	accepted									
 006df970	`scalar_deleting_destructor'	CCreatureAction_UnsheatheToShowToSheatheTrophy	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted									
-006df9b0	`scalar_deleting_destructor'	CCreatureAction_SheatheTrophy	__thiscall	void *	2	C3DMeshFilePartitionChunk *,uint	1	yes	accepted									
+006df9b0	`scalar deleting destructor'	CCreatureAction_SheatheTrophy	__thiscall	void *	2	C3DMeshFilePartitionChunk *,uint	1	yes	accepted									
 006dfa10	GetInterfaceType	CTCTrophy	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006dfa20	GetClassTypeName	CTCTrophy	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 006dfa40	HasFrameUpdate	CTCTrophy	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -58500,3 +58500,5 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009021f9	CAIStateGroup_MinionSitAtHome::Alloc	CAIStateGroup_MinionSitAtHome	unknown	undefined	0		0			discovered	function_partition							
 00902e3b	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral::Alloc	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	unknown	undefined	0		0			discovered	function_partition							
 00432e00	NUISystemCUIIconsDef::Alloc	NUISystemCUIIconsDef	unknown	undefined	0		0			discovered	function_partition							
+0062ca20	CWorld::EAToggleViewHeroMode	CWorld	unknown	undefined	0		0			discovered	function_partition							
+0062b5b0	CWorld::EACreatureUseObject	CWorld	unknown	undefined	0		0			discovered	function_partition							

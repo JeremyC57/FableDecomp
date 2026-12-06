@@ -411264,6 +411264,21 @@ $catalog = @(
         TestSource = '00/43/NUISystemCUIIconsDef_Alloc_00432e00_test.cpp'
         PassPattern = '00432e00_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0062ca20'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAToggleViewHeroMode_0062ca20.cpp'
+        TestSource = '00/62/CWorld_EAToggleViewHeroMode_0062ca20_test.cpp'
+        PassPattern = '0062ca20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062b5b0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EACreatureUseObject_0062b5b0.cpp'
+        TestSource = '00/62/CWorld_EACreatureUseObject_0062b5b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
+        PassPattern = '0062b5b0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

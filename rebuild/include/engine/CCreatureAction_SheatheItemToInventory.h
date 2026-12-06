@@ -33,6 +33,13 @@ public:
     // 0x0048C950 stores no vptr (push esi ; mov esi,ecx ; <PFollowUpAction release inline> ; mov ecx,esi ; pop esi ; jmp 0x00693EF0), which
     // only the compiler-generated destructor gives: a user-declared one stores the vptr first (GOTCHAS 73). Name unchanged (??1...@@UAE@XZ).
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_COPYCTOR_DECL
+    // Opt-in (agent DEF9, 2026-12-06, run trophy: rows 0x006DD980 / 0x006DFCE0 / 0x006DF9B0): FableWin.pdb ??0CCreatureAction_SheatheItemToInventory@@QAE@ABV0@@Z,
+    // out of line in retail at 0x006A0C50 (landed; base copy ctor call 0x0062EBC0, vptr, PFollowUpAction copy). CCreatureAction_SheatheTrophy::Clone
+    // 0x006DFCE0 calls it (`call 0x006A0C50`); left implicit, VC7.1 inlines it into Clone (83 v 47 bytes) and the TU gains NEQ copies of the
+    // CCreatureActionBase / CIntelligentPointer copy machinery (pk). Declaration only, no layout change (R1 "if possible": the bytes need it).
+    CCreatureAction_SheatheItemToInventory(const CCreatureAction_SheatheItemToInventory& other);   // 0x006A0C50
+#endif
     virtual void Initialise();
     virtual void PerformAction();                                             // 0x0069F4F0
     virtual void FinishAction();                                              // 0x0069F670

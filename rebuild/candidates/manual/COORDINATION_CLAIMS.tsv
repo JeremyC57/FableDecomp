@@ -1712,3 +1712,5 @@ date	account	item	kind	status	note
 2026-12-06	A	DEF8 landed: runs zt, useobj, hrdummy, sheathe2, sheathe1 (11 rows)	naming	done	coordinator landed batches/2026-12-06_landing_def8_*
 2026-12-06	A	BEH11 runs rsP (R522-7 ports of rs1 rows), rsQ (12 header ports), rsT (CanAllocateClassInfo)	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH11 landed: rsP (5), rsQ (12), rsT (3); seven T3 lines closed	naming	done	coordinator landed batches/2026-12-06_landing_beh11_*
+2026-12-06	A	DEF9 batches b1 / b3 (CWorld rows) and runs cab6, trophy; sheatheG held	naming	done	agent finished; coordinator lands
+2026-12-06	A	DEF9 landed: b1 / b3 (2 CWorld rows), cab6 (5), trophy (3); sheatheG and 0x0062D190 held	naming	done	coordinator landed batches/2026-12-06_landing_def9_*

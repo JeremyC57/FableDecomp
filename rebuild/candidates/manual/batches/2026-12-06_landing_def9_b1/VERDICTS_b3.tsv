@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+0062b5b0	CWorld	RELOCATION_MATCH	new row EACreatureUseObject; PASS strict headers + strict leaf, 0 WARN; pk_all 5 EQ 0 NEQ (incl. ??1CCreatureAction_UseObject 0x006290E0, the useobj respell landed at HEAD); relsym 0 problems; vtgate clean. NEEDS the engine/CTCActionUseBase.h opt-in FABLE_RETAIL_CTCACTIONUSEBASE_VSLOT29 (HEADER_REQUESTS line 1): without it IsToActuallyUse... is called at +0x78 (slot 30), retail +0x7C (slot 31)	engine/CTCActionUseBase.h (add-only opt-in, outside the def set: requested)

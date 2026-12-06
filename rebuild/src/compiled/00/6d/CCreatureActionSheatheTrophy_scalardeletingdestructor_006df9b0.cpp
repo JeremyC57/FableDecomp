@@ -1,50 +1,10 @@
-// SPairCPhysicsMeshInfoCountedPointer_006df9b0::`scalar deleting destructor'(unsigned int) -- non-virtual: CCountedPointer at +0xa8 released inline, CPhysicsMeshInfo at +0 destroyed out of line, flag-tested delete
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006DF9B0, oracle length 96 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+0xac] ; test eax,eax ; je N ; dec dword ptr [eax] ; mov eax,[esi+0xac] ; cmp dword ptr [eax],0 ; jne N ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+0xac] ; push eax ; call operator delete ; add esp,4 ; N: mov ecx,esi ; mov dword ptr [esi+0xa8],0 ; mov dword ptr [esi+0xac],0 ; call CPhysicsMeshInfo::~CPhysicsMeshInfo ; test byte ptr [esp+8],1 ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// `??_G` of a NON-polymorphic pair {CPhysicsMeshInfo, CCountedPointer} emitted by a delete-expression: the
-// implicit destructor is inlined -- the counted pointer (declared second, destroyed first)
-// releases its block (destroy function @ slot +4, flag-tested operator delete @ 0x00BFE9BC)
-// and nulls its fields, then the CPhysicsMeshInfo member's destructor @ 0x00693EF0 runs; bit 0 of the
-// flag argument selects the delete of the object itself. The manifest label is propagated.
-// One of 9 bodies of this shape.
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-};
-
-struct CCountedPointer {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-class CCreatureActionBase { public:   // CCreatureActionBase (Ego_r.pdb ??1CCreatureActionBase@@UAE@XZ; was stand-in CPhysicsMeshInfo, naming wave 15)
-    unsigned char _body[0xa4];   // +0x04 (vptr at +0x00)
-    virtual ~CCreatureActionBase();                             // 0x00693EF0
-};
-
-struct SPairCPhysicsMeshInfoCountedPointer_006df9b0 {
-    CCreatureActionBase first;                          // +0
-    CCountedPointer second;                // +0xa8
-};
-
-// The delete-expression that makes the compiler emit SPairCPhysicsMeshInfoCountedPointer_006df9b0::`scalar deleting destructor'.
-void Destroy_SPairCPhysicsMeshInfoCountedPointer_006df9b0(SPairCPhysicsMeshInfoCountedPointer_006df9b0* object)
-{
-    delete object;
-}
+// CCreatureAction_SheatheTrophy::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit
+//   dtor (the inherited PFollowUpAction counted-pointer release inline, then ~CCreatureActionBase 0x00693EF0), operator delete on flag bit 0
+// Leaf: ??_GCCreatureAction_SheatheTrophy@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006DF9B0, 96 bytes, thiscall, `ret 4`. Identity: slot 0 of the RTTI vftable 0x0125FB14 (T3 route4-identity
+//   0x006DF9B0 names this class: this run is that identity fix); spelling Ego_d ??_GCCreatureAction_SheatheTrophy@@UAEPAXI@Z (egod_carved, one PDB,
+//   used as proven; FableWin ??_E, the slot alias), as runs/sheatheG 0x006A08F0. Was ??_GSPairCPhysicsMeshInfoCountedPointer_006df9b0 over a local
+//   pair model (no Leaf line).
+// Option S thin row (agent DEF9, run trophy): the owner row 0x006DD980 defines the inline ctor (vptr store: the vftable and its slot-0 ??_G are
+//   emitted there) and builds the action on the stack (the implicit dtor is instantiated, so the ??_G expands the release inline, 96 bytes).
+#include "../src/compiled/00/6d/CCreatureActionShowToSheatheTrophy_FinishAction_006dd980.cpp"

@@ -12,14 +12,14 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 646 new tier-1 / 1b rows and 158 respells / ports (latest: BEH11's R522-7 header ports rsP + rsQ and
-  CanAllocateClassInfo rsT, `batches/2026-12-06_landing_beh11_*`). Known functions 58,176 / 58,501; original catalog unchanged; agree_pdb
-  33,425. Naming: all 517 rows in today's labels files track as agree_pdb; one descriptive name added (0x013BAFF0 static); rs1's `v00` is
-  gone (rsP); 0x006DD980's older `v00` is queued (`PRIORITY def11`).
+- **Landed so far (2026-12-06):** 648 new tier-1 / 1b rows and 166 respells / ports (latest: DEF9's two CWorld rows, five CCombatActionBase
+  virtuals and the SheatheTrophy port, `batches/2026-12-06_landing_def9_*`). Known functions 58,178 / 58,503; original catalog unchanged;
+  agree_pdb 33,432. Naming: today's new rows all track as agree_pdb; one descriptive name added (0x013BAFF0 static); both made-up `v00`s
+  found today are gone (rs1's via BEH11 rsP, 0x006DD980's via DEF9 trophy).
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
-- **Running:** DEF9 (brief `BRIEF_DEF9.md`): CWorld rows, `PRIORITY def11`, the granted T3 ports, DXUT ImeUi, 0x013B8A98. BEH12 (brief
-  `BRIEF_BEH12.md`): the Allocs the new headers unblock, `PRIORITY beh10` / `beh11` respells, the CThing unit, the held local-model ports.
+- **Running:** BEH12 (brief `BRIEF_BEH12.md`). DEF10 (brief `BRIEF_DEF10.md`): sheatheG + owner unit, 0x0062D190, the GenericStrikeResponseBase
+  port, 0x00857D10, 0x004303F0, 0x0085C190, the remaining CWorld rows, 0x0062CBB0, DXUT ImeUi, 0x013B8A98 / 0x013B8AAC.
 - **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,
   relocations included, to one a landed object already carries (RN-DEF6-1, RN-DEF3-4, RN-DEF4-2); a leaf-referenced NEQ copy holds a row
   even for a spelling-only change (RN-W2B-1, RN-DEF3-1, RN-DEF4-1). land_check `land` writes rows before TABLE_CHANGES (GOTCHAS). Every `??_7` a row emits, base vftables

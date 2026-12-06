@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+0062ca20	CWorld	RELOCATION_MATCH	new row EAToggleViewHeroMode; PASS strict headers + strict leaf, 0 WARN; pk_all 7 EQ 0 NEQ (incl. ??1CCreatureAction_SheatheItemToInventory 0x0048C950); relsym 0 problems; vtgate clean; BEST AFTER runs/sheathe1 (landed at HEAD 0078ee824e): the ctor 0x0069FFD0 is called by its reference-form PDB spelling	none (existing opt-ins only)
