@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?g_frontEndNodeList@@3UCNodeList@@A	013b8a98	00621c80	the respelt 0x0059C8AE no longer emits this made-up spelling (it binds the PDB ?GPreviousSelected@CList@NUISystem@@2V?$list@...@A, witness 0x005E41E0), but the landed CTCInventoryQuests::CloseInventory 0x00621C80 and CloseInventoryPC 0x00621720 still do (extern CNodeList g_frontEndNodeList): move the witness to 0x00621C80 so their relocation stays bound; they need the same respell (NAME_FIXES.tsv)

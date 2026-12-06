@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ	0055ddf0	00636a80	the call to 0x0055DDF0 in this row; Ego_r.pdb; the self of runs/openphotojournal (land that run first); no line binds 0x0055DDF0 at 478e3f6186

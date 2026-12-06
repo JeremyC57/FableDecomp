@@ -1,0 +1,3 @@
+# written 2026-12-06 by agent DEF; measured with a sandbox naming_status dry run (runwork/trk6: HEAD 478e3f6186 + runs removefrominterface, opensell, openphotojournal, deletecomponents in that order; the move this run adds, 0 others)
+address	from	to	why
+0059c8ae	split_fixable	agree_pdb	self respelt to the PDB ?DeleteComponents@CTCInventoryTrade@@QAEXXZ

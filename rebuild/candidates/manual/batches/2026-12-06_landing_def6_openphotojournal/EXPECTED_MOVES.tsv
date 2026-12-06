@@ -1,0 +1,4 @@
+# written 2026-12-06 by agent DEF; measured with a sandbox naming_status dry run (runwork/trk6: HEAD 478e3f6186 + runs removefrominterface, opensell, openphotojournal applied in that order; the moves this run adds, 0 others)
+address	from	to	why
+0055ddf0	agree_unverified	agree_pdb	self respelt to the Ego_r.pdb ?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ
+0055dc00	split_fixable	agree_pdb	the free stand-in line ?AddToInterfaceBase@@ (witness 0x0055DDF0) deleted, the PDB ?CreateScreen@CTCPhotojournalCapture@@AAEXXZ added

@@ -2091,8 +2091,8 @@ address	symbol	status	leaf_given
 0048cb50	??$GetPBestLeafThing@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCThing@@J@std@@@std@@VCThingCompare_Nearest@@VCThingVillage@@@CThingSearchToolsMethods@@QAE_NABV?$binder2nd@V?$const_mem_fun1_ref_t@_NVCThing@@J@std@@@std@@ABVCThingCompare_Nearest@@PAPAVCThingVillage@@@Z	RELOCATION_MATCH	GetPBestLeafThing
 0048cbd0	??$GetPBestLeafThing@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCThing@@J@std@@@std@@VCThingCompare_Nearest@@$$CBVCThingVillage@@@CThingSearchToolsMethods@@QAE_NABV?$binder2nd@V?$const_mem_fun1_ref_t@_NVCThing@@J@std@@@std@@ABVCThingCompare_Nearest@@PAPBVCThingVillage@@@Z	RELOCATION_MATCH	GetPBestLeafThing
 0048cc60	??$__find_if@PAPAVCThing@@V?$binder2nd@V?$pointer_to_binary_function@PAVCThing@@VCCharString@@_N@std@@@std@@@std@@YIPAPAVCThing@@PAPAV1@0V?$binder2nd@V?$pointer_to_binary_function@PAVCThing@@VCCharString@@_N@std@@@0@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@
-0048cea0	?CInputProcessZTarget_scalar_deleting_destructor@@YIPAXPAVCInputProcessZTarget@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0048cec0	??1CHitParameters@@QAE@XZ	RELOCATION_MATCH	??1CHitParameters@
+0048cea0	??_GCInputProcessZTarget@@UAEPAXI@Z	RELOCATION_MATCH	??_GCInputProcessZTarget@@UAEPAXI@Z
+0048cec0	??1CInputProcessZTarget@@UAE@XZ	RELOCATION_MATCH	??1CInputProcessZTarget@@UAE@XZ
 0048cf30	??0list_T_0xc_0048cf30@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0xc_0048cf30@std@@
 0048cf60	??0list_T_0xc_0048cf60@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0xc_0048cf60@std@@
 0048d400	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThings@VCThing@@V?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
@@ -5640,7 +5640,7 @@ address	symbol	status	leaf_given
 0059b777	?ProcessButtonAReleased@CTCInventoryTrade@@UAEXXZ	RELOCATION_MATCH	ProcessButtonAReleased@CTCInventoryTrade
 0059b79a	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	RELOCATION_MATCH	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z
 0059c447	?GetTypeFromDefIndexPC@CTCInventoryTrade@@QAEJJ@Z	RELOCATION_MATCH	GetTypeFromDefIndexPC
-0059c8ae	?DeleteComponents@CTCInventoryTrade_Retail@@QAEXXZ	RELOCATION_MATCH	DeleteComponents
+0059c8ae	?DeleteComponents@CTCInventoryTrade@@QAEXXZ	RELOCATION_MATCH	?DeleteComponents@CTCInventoryTrade@@QAEXXZ
 0059c8f2	?OnCreate@CTCInventoryTrade@@UAEXXZ	RELOCATION_MATCH	OnCreate
 0059dabb	?ShowWarningIfNeeded@CTCInventoryTrade@NInventory@@QAEXXZ	RELOCATION_MATCH	ShowWarningIfNeeded
 0059db82	?RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	RELOCATION_MATCH	RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade
@@ -18632,7 +18632,7 @@ address	symbol	status	leaf_given
 00a0d280	??0CVector_00a0d280@@QAE@XZ	MATCH	??0CVector_00a0d280
 00a0d290	??0CAInputProcess@@QAE@XZ	RELOCATION_MATCH	??0CAInputProcess@
 00a0d2b0	?AddToInterface@CAInputProcess@@UAE_NAAVCInputProcessManager@@@Z	RELOCATION_MATCH	?AddToInterface@CAInputProcess@@UAE_NAAVCInputProcessManager@@@Z
-00a0d2d0	?RemoveFromInterface@CAInputProcess_Methods@@QAEXXZ	RELOCATION_MATCH	RemoveFromInterface
+00a0d2d0	?RemoveFromInterface@CAInputProcess@@QAEXXZ	RELOCATION_MATCH	?RemoveFromInterface@CAInputProcess@@QAEXXZ
 00a0d330	?SetPriority@CProcessedInput@@QAEXW4EGameEventPriority@@@Z	MATCH	AddExclusiveObserver
 00a0d340	?AddGameEvent@CProcessedInput@@QAEXABVCGameEvent@@@Z	MATCH	AddGameEvent
 00a0d3b0	?DrawGetEnvironment@@YIHPBE@Z	MATCH	DrawGetEnvironment
@@ -29196,3 +29196,6 @@ address	symbol	status	leaf_given
 008c7600	?Initialise@CCreatureAction_IceTrollIcicleAssaultInto@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_IceTrollIcicleAssaultInto@@UAEXXZ
 005ac0fe	?OpenActualWantedInventoryPC@CTCInventoryTrade@@QAEXXZ	RELOCATION_MATCH	?OpenActualWantedInventoryPC@CTCInventoryTrade@@QAEXXZ
 0049d850	?GetPlayer@CWorld@@IAEPAVCPlayer@@K@Z	RELOCATION_MATCH	?GetPlayer@CWorld@@IAEPAVCPlayer@@K@Z
+005ac0ee	?OpenActualSellInventoryPC@CTCInventoryTrade@@QAEXXZ	RELOCATION_MATCH	?OpenActualSellInventoryPC@CTCInventoryTrade@@QAEXXZ
+0055ddf0	?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ	RELOCATION_MATCH	?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ
+00a0d3d0	??1CAInputProcess@@UAE@XZ	RELOCATION_MATCH	??1CAInputProcess@@UAE@XZ

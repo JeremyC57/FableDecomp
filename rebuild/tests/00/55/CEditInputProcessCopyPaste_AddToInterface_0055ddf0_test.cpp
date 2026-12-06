@@ -1,39 +1,17 @@
-#include <stdio.h>
-
-class CEditInputProcessCopyPaste { public:
-    char pad[0x10];
-    unsigned char m_flag; /* +0x10 */
+// Behaviour test for CTCPhotojournalCapture::OpenPhotojournalCapture (0x0055DDF0): DiscardScreenShot is cleared, then CreateScreen runs
+// on the same object. Keeps the manifest PassPattern (OK_0x0055ddf0).
+#include <cstdio>
+static int g_created = 0; static void* g_self = 0; static bool g_flagAtCreate = true;
+struct Capture {
+    bool DiscardScreenShot;
+    void CreateScreen() { ++g_created; g_self = this; g_flagAtCreate = DiscardScreenShot; }
+    void OpenPhotojournalCapture() { DiscardScreenShot = false; CreateScreen(); }
 };
-
-static int g_base_called = 0;
-static CEditInputProcessCopyPaste* g_base_self = 0;
-
-void __fastcall AddToInterfaceBase(CEditInputProcessCopyPaste* self)
-{
-    g_base_called = 1;
-    g_base_self = self;
-}
-
-void __fastcall CEditInputProcessCopyPaste_AddToInterface(CEditInputProcessCopyPaste* self)
-{
-    self->m_flag = 0;
-    AddToInterfaceBase(self);
-}
-
 int main()
 {
-    CEditInputProcessCopyPaste obj;
-    obj.m_flag = 0xAB;
-    CEditInputProcessCopyPaste* p = &obj;
-    /* __fastcall shim: this in ecx */
-    __asm {
-        mov ecx, p
-        call CEditInputProcessCopyPaste_AddToInterface
-    }
-    if (obj.m_flag == 0 && g_base_called == 1 && g_base_self == &obj) {
-        printf("OK_0x0055ddf0\n");
-        return 0;
-    }
-    printf("BAD flag=%d called=%d\n", obj.m_flag, g_base_called);
-    return 1;
+    Capture c; c.DiscardScreenShot = true;
+    c.OpenPhotojournalCapture();
+    bool ok = !c.DiscardScreenShot && g_created == 1 && g_self == &c && !g_flagAtCreate;
+    std::printf(ok ? "OK_0x0055ddf0\n" : "BAD_0x0055ddf0\n");
+    return ok ? 0 : 1;
 }

@@ -520,7 +520,6 @@ _FreeThing@4	00451b82	00453630
 ?Kill@CThing@@QAEX_N@Z	004c9b80	00487bd0
 ?IsLoading@CLoaderCalls@@QAE_NXZ	004349e0	00488a80
 ?Reset@CHeroLogBookPointer@@QAEXPAUCHeroLogBookRetail@@@Z	0048d8b0	0048a1a0
-??1CHitParametersBase_00a0d3d0@@QAE@XZ	00a0d3d0	0048cec0
 ?Erase@CRetailTree_erase0047c6a0@@QAEXPAUnode@1@@Z	0047c6a0	0048d6e0
 ?DestroyRange@@YIXPAUSKeyedDefString@@0ABUSScalarTag@@@Z	0047c800	0048d7c0
 ?Erase@CRbTree_0048d7c0@@QAEXPAUSRbNodeBase@@@Z	0047c6a0	0048d7c0
@@ -1432,8 +1431,7 @@ _helper@16	005810da	00581266
 ?FreeElements@@YGXPAPAX0@Z	0059aa64	0059ac77
 ??0CMember_0059aaf9Member@@QAE@XZ	0059aaf9	0059adf0
 ?ListNode_AllocateNode_0059b06e@@YGXK@Z	0059af5f	0059b06e
-?clear@CNodeList@@QAEXXZ	004855a3	0059c8ae
-?g_frontEndNodeList@@3UCNodeList@@A	013b8a98	0059c8ae
+?g_frontEndNodeList@@3UCNodeList@@A	013b8a98	00621c80
 _FableRegionXform_5b1546	004292c0	005b1546
 _RegionXformPtr	004292c0	005b1876
 _SetMiniMapRegionExitTextOffsetX_helper	004292c0	005b1890
@@ -13329,7 +13327,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?g_HoverList@NUISystem@@3U?$CRetailList@PAVCHoverable@NUISystem@@@1@A	013b8ad4	0055bf10
 ?GCursorPosition@CMouseCursor@NUISystem@@2VC2DVector@@A	013b8ad8	0055c580
 ?AddGameEvent@CMainGameComponent@@QAEXABVCGameEvent@@@Z	0041649c	0055d770
-?AddToInterfaceBase@@YIXPAVCEditInputProcessCopyPaste@@@Z	0055dc00	0055ddf0
 ?GetSaveDir@@YI?AVCWideString@@XZ	0041a5b0	0055ea80
 ?CreateStringFromMyScores@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ	0055f480	00561450
 ?GetDecryptedDocument@CTCHeroOnlineScoreboard@@QAEHAAULHStringVector@@ABVCCharString@@@Z	00560bb0	00561450
@@ -14577,7 +14574,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ReadNextNumber@CWStringParser@@AAE_NPAVCWParsedItem@@@Z	00a0cdd0	00a0cfc0
 ?ReadNextString@CWStringParser@@AAE_NPAVCWParsedItem@@@Z	00a0ce90	00a0cfc0
 ?AddInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z	00a0d4f0	00a0d2b0
-?RemoveInputProcess@CInputProcessManagerCalls@@QAEXPAVCAInputProcess@@@Z	00a0d780	00a0d2d0
 ??$__copy@VC2DVector@@@std@@YI?AU?$_Deque_iterator@VC2DVector@@@0@U10@00ABUrandom_access_iterator_tag@0@PAH@Z	00a0e460	00a0e790
 ??$__copy_aux@VC2DVector@@@std@@YI?AU?$_Deque_iterator@VC2DVector@@@0@U10@00ABU__false_type@0@@Z	00a0e790	00a0eb40
 ?HasContainmentVolume@CPhysicsMesh@@QBE_NABVCCharString@@@Z	00a6cbc0	00a128a0
@@ -15448,8 +15444,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??1CBase@NCameraModes@@UAE@XZ	0056e0e0	0056e2d0
 @CSoundDef_dtor@4	00458476	0045845a
 ?CAttackPatternDef_dtor@@YIXPAVCLandscapeBackgroundPatch@@@Z	00458504	004584e8
-?scalar_destructor@CInputProcessHeroAbilitiesScreen@@QAEXXZ	00a0d3d0	0048b560
-?scalar_destructor@CInputProcessInventoryMagicScreen@@QAEXXZ	00a0d3d0	0048b600
 ?COpinionDeedReactionDef_Member_dtor@@YIXPAUCOpinionDeedReactionDef_Member@@@Z	00472033	0047200d
 ?helperB@CTCPerceiveThing@@QAEXPAVC3DAnimationStateAlpha@@@Z	00686910	00744f90
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	0094f090
@@ -41094,3 +41088,13 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ?DestroyScreen@CTCPhotojournalCapture@@QAEXXZ	0055d6c0	0062b4d0
 ?CloseInGameMenu@CTCInGameMenu@@QAEXXZ	0047d78b	006362d0
 ?OpenPCInventory@CTCInventory@@QAEXXZ	0058f649	006368d0
+?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ	005a4cdd	005ac0ee
+?CreateScreen@CTCPhotojournalCapture@@AAEXXZ	0055dc00	0055ddf0
+?Init@CAInputProcess@@UAEXXZ	00486360	00a0d3d0
+?Cleanup@CAInputProcess@@UAEXXZ	00486370	00a0d3d0
+?PreparePrimitivesForEngine@CAInputProcess@@UBEXABVCEnginePrimitivePrepareInfo@@@Z	00486380	00a0d3d0
+?Update@CAInputProcess@@UAEXAAVCProcessedInput@@@Z	00486390	00a0d3d0
+?ProcessWhilePaused@CAInputProcess@@UBE_NXZ	004863f0	00a0d3d0
+?IsInputEventToBeSentToThisInputProcess@CAInputProcess@@UBE_NABVCInputEvent@@@Z	00a0d400	00a0d3d0
+??1CInputProcessZTarget@@UAE@XZ	0048cec0	0048cea0
+?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ	0055ddf0	00636a80

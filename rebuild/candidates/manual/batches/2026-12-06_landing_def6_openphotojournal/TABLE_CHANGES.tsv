@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?AddToInterfaceBase@@YIXPAVCEditInputProcessCopyPaste@@@Z	0055dc00	0055ddf0	HEAD's free stand-in for the jmp target; the only emitter is this row (no other landed source names AddToInterfaceBase)
+add	?CreateScreen@CTCPhotojournalCapture@@AAEXXZ	0055dc00	0055ddf0	the row's jmp target 0x0055DC00 (rel32 at +5); Ego_r.pdb private CTCPhotojournalCapture::CreateScreen (engine/CTCPhotojournalCapture.h); the landed row 0x0055DC00's Leaf; no other line binds 0x0055DC00

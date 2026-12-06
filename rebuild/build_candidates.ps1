@@ -31196,7 +31196,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0055ddf0'
-        Module = 'CEditInputProcessCopyPaste'
+        Module = 'CTCPhotojournalCapture'
         Source = '00/55/CEditInputProcessCopyPaste_AddToInterface_0055ddf0.cpp'
         TestSource = '00/55/CEditInputProcessCopyPaste_AddToInterface_0055ddf0_test.cpp'
         PassPattern = 'OK_0x0055ddf0'
@@ -34636,7 +34636,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005ac0ee'
-        Module = '_global'
+        Module = 'CTCInventoryTrade'
         Source = '00/5a/global_Destval_005ac0ee.cpp'
         TestSource = '00/5a/global_Destval_005ac0ee_test.cpp'
         PassPattern = '005ac0ee_TEST PASS'
@@ -203240,7 +203240,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048cec0'
-        Module = 'CHitParameters'
+        Module = 'CInputProcessZTarget'
         Source = '00/48/CHitParameters_CHitParameters_0048cec0.cpp'
         TestSource = '00/48/CHitParameters_CHitParameters_0048cec0_test.cpp'
         PassPattern = '0048cec0_TEST PASS'
@@ -409618,6 +409618,13 @@ $catalog = @(
         Source = '00/98/CAIStateGroupOpinionReactionRoot_WifeGiftWantedUpdate_00986190.cpp'
         TestSource = '00/98/CAIStateGroupOpinionReactionRoot_WifeGiftWantedUpdate_00986190_test.cpp'
         PassPattern = '00986190_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00636a80'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_InitModeTakePhotojournalScreenshot_00636a80.cpp'
+        TestSource = '00/63/CPlayer_InitModeTakePhotojournalScreenshot_00636a80_test.cpp'
+        PassPattern = '00636a80_TEST PASS'
     }
 )
 

@@ -1,0 +1,2 @@
+address	unit	kind	note
+0059c8ae	0059c8ae	-	its binders (0x005AE972, 0x005AC0FE, runs/opensell 0x005AC0EE, CloseInventoryPC 0x0059E2C7) already bind the new spelling

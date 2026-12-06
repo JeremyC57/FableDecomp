@@ -1,32 +1,32 @@
-// CAInputProcess::RemoveFromInterface()
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A0D2D0, oracle length 33 bytes.
-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je R ; mov eax,[esi] ; call [eax+0Ch] ; mov ecx,[esi+4] ; push esi ; call CInputProcessManager::RemoveInputProcess ; mov dword ptr [esi+4],0 ; R: pop esi ; ret
-// engine/CAInputProcess.h (PDB): +0x04 PPlayerInterface (the owning CInputProcessManager).
-// If attached: notify self through virtual slot 3 (OnRemovedFromInterface), unregister from the
-// manager (0x00A0D780, __fastcall on the manager, argument = this process), then clear the link.
+// CAInputProcess::RemoveFromInterface() -- if attached to an input-process manager: Cleanup (virtual slot 3), leave the manager, clear the link
+// Leaf: ?RemoveFromInterface@CAInputProcess@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A0D2D0, 33 bytes: push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je R ; mov eax,[esi] ;
+//   call [eax+0Ch] ; mov ecx,[esi+4] ; push esi ; call CInputProcessManager::RemoveInputProcess ; mov dword ptr [esi+4],0 ; R: pop esi ; ret
+// Name: Ego_r.pdb + FableWin.pdb ?RemoveFromInterface@CAInputProcess@@QAEXXZ (NAME_FIXES_QUEUE land1123nf295); the landed CPlayer
+//   UninitMode<X> binders (reloc_bindings.tsv witness 0x00633420) already bind it. Was ?RemoveFromInterface@CAInputProcess_Methods@@QAEXXZ
+//   on a local alias with a made-up slot-3 name (OnRemovedFromInterface).
+// Header route: the real class of engine/CAInputProcess.h (FABLE_RETAIL_INPUTPROCESS + the landed _REMOVEFROMINTERFACE declaration),
+//   as the landed AddToInterface 0x00A0D2B0. Slot 3 is Cleanup (retail vftable 0x0129CA10 slot 3 = 0x00486370, FableWin.pdb
+//   ?Cleanup@CAInputProcess@@UAEXXZ; the landed destructor 0x00A0D3D0 expands this body with the same call), declared by
+//   FABLE_RETAIL_INPUTPROCESS_VTABLE (which needs _ADDTOINTERFACE and _INIT).
+// Callee: ?RemoveInputProcess@CInputProcessManager@@IAEXAAVCAInputProcess@@@Z 0x00A0D780 (Ego_r.pdb, protected, by reference: the friend
+//   opt-in FABLE_RETAIL_CINPUTPROCESSMANAGER_FRIEND_CAINPUTPROCESS; reloc_bindings.tsv binds it under 0x00A0D3D0). Was the stand-in
+//   ?RemoveInputProcess@CInputProcessManagerCalls@@QAEXPAVCAInputProcess@@@Z.
+#define FABLE_RETAIL_INPUTPROCESS
+#define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
+#define FABLE_RETAIL_CAINPUTPROCESS_INIT
+#define FABLE_RETAIL_INPUTPROCESS_VTABLE
+#define FABLE_RETAIL_CAINPUTPROCESS_REMOVEFROMINTERFACE
+#define FABLE_RETAIL_CINPUTPROCESSMANAGER_FRIEND_CAINPUTPROCESS
 #include "engine/CAInputProcess.h"
+class CEnginePrimitivePrepareInfo;   // engine/CInputProcessManager.h names it undeclared (PreparePrimitivesForEngine); declared before the include
+#include "engine/CInputProcessManager.h"
 
-struct CInputProcessManagerCalls {
-    void RemoveInputProcess(CAInputProcess* process);    // 0x00A0D780
-};
-
-struct CAInputProcessVirtuals {
-    virtual void v00(); virtual void v04(); virtual void v08();
-    virtual void OnRemovedFromInterface();                // slot 3 (+0x0C)
-};
-
-struct CAInputProcess_Methods : CAInputProcess {
-    void RemoveFromInterface();
-};
-
-void CAInputProcess_Methods::RemoveFromInterface()
+void CAInputProcess::RemoveFromInterface()
 {
-    if (this->PPlayerInterface) {
-        reinterpret_cast<CAInputProcessVirtuals*>(this)->OnRemovedFromInterface();
-        reinterpret_cast<CInputProcessManagerCalls*>(this->PPlayerInterface)->RemoveInputProcess(this);
-        this->PPlayerInterface = 0;
+    if (PPlayerInterface) {
+        Cleanup();
+        PPlayerInterface->RemoveInputProcess(*this);
+        PPlayerInterface = 0;
     }
 }

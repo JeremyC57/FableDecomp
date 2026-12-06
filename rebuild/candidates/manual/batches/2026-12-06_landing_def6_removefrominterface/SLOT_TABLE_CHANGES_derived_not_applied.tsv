@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??_ECInputProcessZTarget@@UAEPAXI@Z	0048cea0	0048cec0	HP26 slot witness: ??_7CInputProcessZTarget@@6B@ slot 0 emitted by landed row 0048cec0 (self; target agree_pdb)
+add	??_ECInputProcessCombat@@UAEPAXI@Z	0048d680	0048cea0	HP26 slot witness: ??_7CInputProcessCombat@@6B@ slot 0 emitted by landed row 0048cea0 (other_spelling; target rtti_identified)

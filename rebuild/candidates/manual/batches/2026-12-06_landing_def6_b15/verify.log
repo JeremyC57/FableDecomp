@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00636a80   RELOCATION_MATCH PASS   InitModeTakePhotojournalScreenshot
+
+WINS: 1
+  00636a80 RELOCATION_MATCH CPlayer::?InitModeTakePhotojournalScreenshot@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CPlayer_InitModeTakePhotojournalScreenshot_00636a80

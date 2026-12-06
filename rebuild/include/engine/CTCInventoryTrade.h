@@ -90,6 +90,14 @@ public:
 public:
     void OpenActualWantedInventoryPC();                                            // 0x005AC0FE
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYTRADE_OPENACTUALSELLINVENTORYPC
+    // Opt-in (agent DEF, 2026-12-06, row 0x005AC0EE): Ego_r.pdb 0x0061BCA4 + FableWin.pdb 0x02330ADF ?OpenActualSellInventoryPC@CTCInventoryTrade@@QAEXXZ
+    // (public; Ego_r S_GPROC32 16 bytes, beside OpenActualWantedInventoryPC), out of line at 0x005AC0EE: DeleteComponents 0x0059C8AE
+    // (_CLOSEINVENTORY), then the private ConstructActualSellInventoryPC 0x005A4CDD (_PCINVENTORY). Called by CWorld::EAOpenPCSellTradingMenu
+    // 0x0062C840. Declaration only.
+public:
+    void OpenActualSellInventoryPC();                                              // 0x005AC0EE
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYTRADE_OPENINVENTORY
     // Opt-in (agentSND, 2026-11-10, row 0x005A94BD): Ego_r.pdb / FableWin.pdb ?OpenInventory@CTCInventoryTrade@@UAEXXZ, the override in
     // CTCInventoryTrade vtable 0x01253034 slot 30 (slot 31 CloseInventory 0x0059F304, slot 86 OpenInventoryPC 0x005AE86B).

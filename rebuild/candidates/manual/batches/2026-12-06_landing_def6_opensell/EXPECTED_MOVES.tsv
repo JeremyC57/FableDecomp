@@ -1,0 +1,3 @@
+# written 2026-12-06 by agent DEF; measured with a sandbox naming_status dry run (runwork/trk6: HEAD 478e3f6186 + runs removefrominterface, opensell, openphotojournal applied in that order; the moves this run adds, 0 others)
+address	from	to	why
+005ac0ee	split_fixable	agree_pdb	self respelt to the PDB ?OpenActualSellInventoryPC@CTCInventoryTrade@@QAEXXZ (its binder 0x0062C840 already used it)

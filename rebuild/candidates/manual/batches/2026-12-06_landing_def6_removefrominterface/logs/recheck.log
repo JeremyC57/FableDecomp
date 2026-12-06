@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0048cea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0048cec0   RELOCATION_MATCH PASS   ~CInputProcessZTarget
+00a0d2d0   RELOCATION_MATCH PASS   RemoveFromInterface
+00a0d3d0   RELOCATION_MATCH PASS   ~CAInputProcess
+
+WINS: 4
+  0048cea0 RELOCATION_MATCH CInputProcessZTarget::??_GCInputProcessZTarget@@UAEPAXI@Z
+  0048cec0 RELOCATION_MATCH CInputProcessZTarget::??1CInputProcessZTarget@@UAE@XZ
+  00a0d2d0 RELOCATION_MATCH CAInputProcess::?RemoveFromInterface@CAInputProcess@@QAEXXZ
+  00a0d3d0 RELOCATION_MATCH CAInputProcess::??1CAInputProcess@@UAE@XZ

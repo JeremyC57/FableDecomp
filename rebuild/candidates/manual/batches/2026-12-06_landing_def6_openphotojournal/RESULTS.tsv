@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0055ddf0	ACCEPT	?CEditInputProcessCopyPaste_AddToInterface@@YIXPAVCEditInputProcessCopyPaste@@@Z	?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ	DEF openphotojournal run (NAME_FIXES PRIORITY def5, 0x0055DDF0): re-authored as CTCPhotojournalCapture::OpenPhotojournalCapture on engine/CTCPhotojournalCapture.h (the landed _OPENPHOTOJOURNALCAPTURE opt-in; DiscardScreenShot +0x10, private CreateScreen 0x0055DC00); Ego_r.pdb 0x005D7190 (one PDB, used as proven; ONE_PDB). New test without inline asm (HEAD's test used __asm)

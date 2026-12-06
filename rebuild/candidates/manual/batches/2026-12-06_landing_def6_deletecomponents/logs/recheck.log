@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0059c8ae   RELOCATION_MATCH PASS   DeleteComponents
+
+WINS: 1
+  0059c8ae RELOCATION_MATCH CTCInventoryTrade::?DeleteComponents@CTCInventoryTrade@@QAEXXZ

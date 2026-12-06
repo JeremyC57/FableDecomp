@@ -1,14 +1,17 @@
+// Behaviour model of CInputProcessZTarget::~CInputProcessZTarget (row 0x0048CEC0, implicit virtual destructor): members destroyed last to
+// first (PTarget +0x38, PHeroCombatDef +0x30, PCreature +0x28), then the base destructor. Self-contained model of the same class shape
+// (the row object is the owner TU's 0x00488D10; leaf bytes and relocations graded against retail).
 #include <cstdio>
-#include <cstdlib>
 #include <cstring>
-static char g_seq[64] = "";
-class CIVCountedPointeeBase { public: virtual void Destroy(int) { } virtual void Delete() { std::strcat(g_seq, "D"); } unsigned long IVRefCount; };
-struct CIVCountedPointer { CIVCountedPointeeBase* Object; void Release() { CIVCountedPointeeBase* old = Object; if (old) { if (--old->IVRefCount == 0) old->Delete(); Object = 0; } } ~CIVCountedPointer() { Release(); } };
-struct CBaseIntelligentPointer { virtual void v00() { } void* m_pItem; ~CBaseIntelligentPointer() { std::strcat(g_seq, "i"); } };
-struct CHitParametersBase { unsigned char _body[0x28]; ~CHitParametersBase() { std::strcat(g_seq, "B"); } };
-class CHitParameters : public CHitParametersBase { public: CBaseIntelligentPointer m_pointer28; CIVCountedPointer m_counted30; unsigned char _pad34[4]; CBaseIntelligentPointer m_pointer38; ~CHitParameters() { } };
-
-int main() {
-    CIVCountedPointeeBase a; a.IVRefCount = 1; { CHitParameters h; h.m_counted30.Object = &a; } if (std::strcmp(g_seq, "iDiB")) { std::printf("0048cec0_TEST FAIL\n"); return 1; }
-    std::printf("0048cec0_TEST PASS\n"); return 0;
+static char g_seq[16] = "";
+struct Ptr { char tag; ~Ptr() { std::size_t n = std::strlen(g_seq); g_seq[n] = tag; g_seq[n + 1] = 0; } };
+class Base { public: virtual ~Base() { std::strcat(g_seq, "B"); } unsigned char body[0x24]; };
+class ZTarget : public Base { public: Ptr PCreature; Ptr PHeroCombatDef; long DeactivateHoldTimer; Ptr PTarget;
+    ZTarget() { PCreature.tag = 'c'; PHeroCombatDef.tag = 'd'; PTarget.tag = 't'; } };
+int main()
+{
+    { ZTarget z; }
+    if (std::strcmp(g_seq, "tdcB")) { std::printf("0048cec0_TEST FAIL %s\n", g_seq); return 1; }
+    std::printf("0048cec0_TEST PASS\n");
+    return 0;
 }

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?clear@CNodeList@@QAEXXZ	004855a3	0059c8ae	HEAD's made-up spelling of the out-of-line STLport _List_base::clear; the respelt row calls the landed Leaf ?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ (bound, witness 0x0048573D); the other CNodeList sources (0x00621C80, 0x00621720, 0x00625ED0) define clear() inline and do not emit this symbol

@@ -1,0 +1,2 @@
+address	unit	kind	note
+0055ddf0	0055ddf0	-	CPlayer::InitModeTakePhotojournalScreenshot 0x00636A80 (agent DEF batches/b15, held in b14) calls it

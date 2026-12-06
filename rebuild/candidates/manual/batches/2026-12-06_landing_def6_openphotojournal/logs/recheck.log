@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0055ddf0   WARN STANDIN_LEAF ?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ (catalog CEditInputProcessCopyPaste::AddToInterface; names another function)
+0055ddf0   RELOCATION_MATCH PASS   AddToInterface
+
+WINS: 1
+  0055ddf0 RELOCATION_MATCH CEditInputProcessCopyPaste::?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ

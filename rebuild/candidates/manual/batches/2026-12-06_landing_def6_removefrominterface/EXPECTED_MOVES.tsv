@@ -1,0 +1,6 @@
+# written 2026-12-06 by agent DEF; measured with a sandbox naming_status dry run (runwork/trk6: HEAD 478e3f6186 + this run: exactly these three moves, 0 others; agree_pdb 33,363 -> 33,366)
+address	from	to	why
+00a0d2d0	split_fixable	agree_pdb	self respelt to the PDB ?RemoveFromInterface@CAInputProcess@@QAEXXZ
+00a0d3d0	split_fixable	agree_pdb	the three census stand-in lines deleted: one spelling left (??1CAInputProcess@@UAE@XZ, witness 0x0048D390)
+0048cea0	rtti_identified	agree_pdb	self respelt to ??_GCInputProcessZTarget@@UAEPAXI@Z
+# 0x0048CEC0 stays agree_pdb (was agree_pdb under the wrong class: ??1CHitParameters@@QAE@XZ, the PDB name of 0x00789358)

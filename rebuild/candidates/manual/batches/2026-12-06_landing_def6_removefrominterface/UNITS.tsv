@@ -1,0 +1,5 @@
+address	unit	kind	note
+00a0d2d0	00a0d2d0	-	-
+00a0d3d0	00a0d2d0	-	drops its strong same-TU copy of the symbol 0x00A0D2D0 now defines (one unit: either both land or neither)
+0048cec0	00a0d2d0	-	nf303 census binder of 0x00A0D3D0 (T3 line 532): lands with the unit so 0x00A0D3D0 keeps exactly one spelling in the table
+0048cea0	00a0d2d0	-	the only caller of 0x0048CEC0; its ??_G call is the table add witness

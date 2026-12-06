@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005ac0ee	ACCEPT	?Dest_val@@YIXPAX@Z	?OpenActualSellInventoryPC@CTCInventoryTrade@@QAEXXZ	DEF opensell run (NAME_FIXES PRIORITY def5, 0x005AC0EE): the twin of the landed 0x005AC0FE, re-authored as CTCInventoryTrade::OpenActualSellInventoryPC on engine/CTCInventoryTrade.h (FABLE_RETAIL_CTCINVENTORYTRADE + _CLOSEINVENTORY + _PCINVENTORY + the new add-only _OPENACTUALSELLINVENTORYPC), size-optimised TU; Ego_r.pdb 0x0061BCA4 + FableWin.pdb 0x02330ADF

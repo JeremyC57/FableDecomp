@@ -4049,8 +4049,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0048cb50	GetPBestLeafThing	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,binder2nd<std::const_mem_fun1_ref_t<bool,CThing,ETCInterfaceType>_> *,CThingCompare_Nearest *,CThingVillage * *	1	yes	accepted									
 0048cbd0	GetPBestLeafThing	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,binder2nd<std::const_mem_fun1_ref_t<bool,CThing,ETCInterfaceType>_> *,CThingCompare_Nearest *,CThingVillage * *	1	yes	accepted									
 0048cc60	__find_if<CThing**, binder2nd<pointer_to_binary_function<CThing*, CCharString, bool> > >	std	unknown	undefined	0		0	yes	accepted									
-0048cea0	`scalar_deleting_destructor'	CInputProcessZTarget	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CLandscapeBackgroundPatch_vectordeletingdestructor_0048cea0.cpp
-0048cec0	~CHitParameters	CHitParameters	__thiscall	void	1	CHitParameters *	1	yes	accepted									
+0048cea0	`scalar deleting destructor'	CInputProcessZTarget	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\48\CLandscapeBackgroundPatch_vectordeletingdestructor_0048cea0.cpp
+0048cec0	~CInputProcessZTarget	CInputProcessZTarget	__thiscall	void	1	CHitParameters *	1	yes	accepted									
 0048cf30	list	std::list<T_0xc_0048cf30>	unknown	undefined	0		0	yes	accepted									
 0048cf60	list	std::list<T_0xc_0048cf60>	unknown	undefined	0		0	yes	accepted									
 0048cfc0	_Rb_tree	std::_Rb_tree<CUnprovenKey_0048cfc0,CUnprovenValue_0048cfc0,CUnprovenKeyOfValue_0048cfc0,std::less<CUnprovenKey_0048cfc0>,std::allocator<CUnprovenValue_0048cfc0> >	unknown	undefined	0		0	yes	accepted									
@@ -10105,7 +10105,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0055d770	ClosePhotojournalCapture	CTCPhotojournalCapture	__thiscall	void	1	CTCPhotojournalCapture *	1	yes	accepted									
 0055d810	OnCaptionEntered	CTCPhotojournalCapture	__thiscall	void	2	CTCPhotojournalCapture *,CWideString *	1	yes	accepted									
 0055dc00	CreateScreen	CTCPhotojournalCapture	unknown	undefined	0		0	yes	accepted									
-0055ddf0	AddToInterface	CEditInputProcessCopyPaste	__thiscall	bool	2	CEditInputProcessCopyPaste *,CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\CEditInputProcessCopyPaste_AddToInterface_0055ddf0.cpp
+0055ddf0	OpenPhotojournalCapture	CTCPhotojournalCapture	__thiscall	bool	2	CEditInputProcessCopyPaste *,CInputProcessManager *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\CEditInputProcessCopyPaste_AddToInterface_0055ddf0.cpp
 0055de00	GetInterfaceType	CTCPhotojournalCapture	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0055de10	GetClassTypeName	CTCPhotojournalCapture	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 0055de30	HasGlobalUpdate	CTCPhotojournalCapture	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -11331,7 +11331,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005a9a87	Inventory_PopulateBuyList	_global	unknown	undefined	0		0	yes	accepted									
 005a9cbe	ConstructTradeDescriptionWeapon	CTCInventoryTrade	__thiscall	CComponent *	5	CTCInventoryTrade *,long,ulong,bool,bool	1	yes	accepted									
 005aaf28	ConstructTradeDescriptionClothing	CTCInventoryTrade	__thiscall	CComponent *	5	CTCInventoryTrade *,long,ulong,bool,bool	1	yes	accepted									
-005ac0ee	Dtor_ConstructActualSellInventoryPCBase_005ac0ee	_global	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5a\global_Destval_005ac0ee.cpp
+005ac0ee	OpenActualSellInventoryPC	CTCInventoryTrade	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5a\global_Destval_005ac0ee.cpp
 005ac0fe	OpenActualWantedInventoryPC	CTCInventoryTrade	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5a\global_Destval_005ac0fe.cpp
 005ac10e	ConstructActualBuyInventoryPC	CTCInventoryTrade	__thiscall	void	1	CTCInventoryTrade *	1	yes	accepted									
 005aceda	ConstructActualInventoryPC	CTCInventoryTrade	__thiscall	void	1	CTCInventoryTrade *	1	yes	accepted									
@@ -58265,3 +58265,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00986060	CAIStateGroup_OpinionReactionRoot::WifeJustMarriedIsRunnable	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
 009860c0	CAIStateGroup_OpinionReactionRoot::WifeJustMarriedUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
 00986190	CAIStateGroup_OpinionReactionRoot::WifeGiftWantedUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
+00636a80	CPlayer::InitModeTakePhotojournalScreenshot	CPlayer	unknown	undefined	0		0			discovered	function_partition							
