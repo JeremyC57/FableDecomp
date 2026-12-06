@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??0CBase_00861e00@@QAE@PAVCThing@@@Z	00861e00	0073f170	BEH modeunits: the witness 0x0073EC70 (and the 28 other unit rows that bound this stand-in) now bind ??0CModeStandBase@@QAE@AAVCThing@@@Z; 11 landed rows outside the run still emit the stand-in (census), first 0x0073F170

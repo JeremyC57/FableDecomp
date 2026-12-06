@@ -1,0 +1,1 @@
+00740340	agree_descriptive or agree_unverified (self ??0CModeJackOfBladesFloat@NCreatureMode@@QAE@PAVCThing@@@Z)	agree_pdb (self ??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z)	ctor respelled to its PDB name; descriptive line removed; its only binder 0x00848730 (and the held Alloc row) bind the PDB spelling

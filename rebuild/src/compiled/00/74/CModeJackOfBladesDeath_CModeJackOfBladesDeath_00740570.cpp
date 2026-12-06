@@ -1,73 +1,36 @@
-// CModeJackOfBladesDeath::CModeJackOfBladesDeath(CThing*) -- base CBase_00861e00(thing), own vtable, CAnimFilterOfGroup member at +0x68 built from CCharString(JACK_OF_BLADES_DEATH, -1): string assigned, CRC of the name stored
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00740570, oracle length 116 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
+// NCreatureMode::CModeJackOfBladesDeath::CModeJackOfBladesDeath(CThing& thing) -- the CModeStandBase base constructor with the owner, this mode's vtable, then the CAnimFilterOfGroup
+//   member Filter (+0x68) built from "JACK_OF_BLADES_DEATH" through an implicit CCharString temporary (string assigned, CRC of the source string stored)
+// Leaf: ??0CModeJackOfBladesDeath@NCreatureMode@@QAE@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00740570, 116 bytes, thiscall, `ret 4`.
 // Retail bytes:  mov eax,[esp+4] ; push esi ; push edi ; push eax ; mov esi,ecx ; call CBase_00861e00::CBase_00861e00 ; push -1 ; push offset "JACK_OF_BLADES_DEATH" ; lea ecx,[esp+14h] ; mov dword ptr [esi],offset CModeJackOfBladesDeath::`vftable' ; call CCharString::CCharString(const char*, long) ; lea edi,[esi+0x6c] ; mov ecx,edi ; mov dword ptr [esi+0x68],offset CAnimFilterOfGroup::`vftable' ; call CCharString::CCharString() ; lea ecx,[esp+0Ch] ; push ecx ; mov ecx,edi ; call CCharString::operator= ; mov eax,[esp+0Ch] ; test eax,eax ; jne C ; xor ecx,ecx ; mov eax,offset "" ; jmp D ; C: mov ecx,[eax+4] ; mov eax,[eax] ; D: push ecx ; mov edx,eax ; xor ecx,ecx ; call Calc ; lea ecx,[esp+0Ch] ; mov [esi+0x70],eax ; call CCharString::~CCharString ; pop edi ; mov eax,esi ; pop esi ; ret 4
-// One-argument constructor of a CBase_00861e00-derived class: the base constructor @ 0x00861E00
-// runs with the owner, this class's vtable (0x01267DA8) is installed, then the CAnimFilterOfGroup member at
-// +0x68 (vtable 0x01267568) is constructed from a CCharString temporary built from the
-// literal: the member's own constructor is inlined -- default-construct its string
-// (@ 0x0099E4B0), assign the name (@ 0x0099EFB0) and store the name's CRC
-// (Calc @ 0x004014A0, `__fastcall(seed, data, length)`, run over the empty literal when the
-// string has no data block). The temporary is destroyed (@ 0x0099EAE0) before returning
-// `this`. Names come from rtti-vtables.tsv. One of 46 bodies of this shape.
-class CThing;
-
-class CCharStringData { public:
-    const char* m_pData;                   // +0  (CBasicString<char>::PData)
-    unsigned long m_length;                // +4  (StringLength)
-};
-
-class CCharString { public:
-    CCharStringData* m_pData;
-    CCharString();                         // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0; the default argument makes the literal convert implicitly
-    ~CCharString();                        // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-
-class CCRC {
+// Identity: Ego_r.pdb + FableWin.pdb ??0CModeJackOfBladesDeath@NCreatureMode@@QAE@AAVCThing@@@Z (both PDBs' type records: a user-declared public ctor taking CThing&); the vtable it stores
+//   is RTTI .?AVCModeJackOfBladesDeath@NCreatureMode@@ (direct base CModeStandBase@0); its caller is NCreatureMode::CModeJackOfBladesDeath::Alloc.
+// Respell (agent BEH round three, NAME_FIXES.tsv): was ??0CModeJackOfBladesDeath@@QAE@PAVCThing@@@Z on the stand-in base CBase_00861e00 with local CCharString / CAnimFilterOfGroup /
+//   CCRC models; now the class in namespace NCreatureMode over the shared engine/CModeStandBase.h (??0CModeStandBase@@QAE@AAVCThing@@@Z 0x00861E00) and
+//   engine/CAnimFilterOfGroup.h with its inline constructor (FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR: Group default-constructed 0x0099E4B0,
+//   assigned 0x0099EFB0, GroupCRC = the source string's CRC through the inline CCharString::GetCRC, CCRC::Calc 0x004014A0).
+// Members: Ego_r.pdb CAnimFilterOfGroup Filter +0x68 (struct_layouts_egor.tsv; members after it, which the ctor does not touch, are not modelled).
+//   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740600, GetType 0x007405F0.
+// Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CModeStandBase.h"
+#include "engine/CAnimFilterOfGroup.h"
+namespace NCreatureMode {
+class CModeJackOfBladesDeath : public CModeStandBase {
 public:
-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
-};   // 0x004014A0: CRC
-
-class CAnimFilterOfGroup { public:
-    virtual void v00();
-    CCharString m_string;                  // +4
-    unsigned long m_hash;                  // +8
-    CAnimFilterOfGroup(const CCharString& name)
-        : m_string()
-    {
-        m_string = name;
-        const char* data;
-        unsigned long length;
-        if (name.m_pData == 0) {
-            length = 0;
-            data = "";
-        }
-        else {
-            length = name.m_pData->m_length;
-            data = name.m_pData->m_pData;
-        }
-        m_hash = CCRC::Calc(0, data, length);
-    }
+    CModeJackOfBladesDeath(CThing& thing);
+    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00740600
+    virtual unsigned long GetType() const;                               // 0x007405F0
+private:
+    CAnimFilterOfGroup Filter;                                           // +0x68
 };
-
-struct CBase_00861e00 {
-    virtual void v00();
-    unsigned char _body[0x64];
-    CBase_00861e00(CThing* thing);              // 0x00861E00
-};
-
-struct CModeJackOfBladesDeath : CBase_00861e00 {
-    CAnimFilterOfGroup m_name;                         // +0x68
-    virtual void v00();
-    CModeJackOfBladesDeath(CThing* thing);
-};
-
-CModeJackOfBladesDeath::CModeJackOfBladesDeath(CThing* thing)
-    : CBase_00861e00(thing)
-    , m_name("JACK_OF_BLADES_DEATH")                        // implicit CCharString conversion: the temporary is re-addressed with lea (an explicit CCharString("..", -1) would reuse the constructor's returned pointer)
+CModeJackOfBladesDeath::CModeJackOfBladesDeath(CThing& thing)
+    : CModeStandBase(thing), Filter("JACK_OF_BLADES_DEATH")
 {
+}
 }

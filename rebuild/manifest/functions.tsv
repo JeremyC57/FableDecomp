@@ -19526,29 +19526,29 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0073ebb0	GetType	NCreatureMode::CModeBasic	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073ebc0	`scalar_deleting_destructor'	NCreatureMode::CModeBasic	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CLandscapeBackgroundPatch_vectordeletingdestructor_0073ebc0.cpp
 0073ec10	Alloc	NCreatureMode::CModeStandLeft	unknown	undefined	0		0			discovered	gapscan							
-0073ec70	CModeStandHappy	CModeStandHappy	unknown	undefined	0		0	yes	accepted									
+0073ec70	CModeStandHappy	NCreatureMode::CModeStandHappy	unknown	undefined	0		0	yes	accepted									
 0073ecf0	GetType	NCreatureMode::CModeStandHappy	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073ed00	GetAnimFilter	NCreatureMode::CModeStandHappy	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073ed10	IsIdleMode	NCreatureMode::CModeStandHappy	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073ed20	`scalar_deleting_destructor'	NCreatureMode::CModeStandHappy	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073ed20.cpp
-0073ed50	CModeStandBored	CModeStandBored	unknown	undefined	0		0	yes	accepted									
+0073ed50	CModeStandBored	NCreatureMode::CModeStandBored	unknown	undefined	0		0	yes	accepted									
 0073edd0	GetType	NCreatureMode::CModeStandBored	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073ede0	GetAnimFilter	NCreatureMode::CModeStandBored	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073edf0	IsIdleMode	NCreatureMode::CModeStandBored	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073ee00	`scalar_deleting_destructor'	NCreatureMode::CModeStandBored	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073ee00.cpp
-0073ee30	CModeScripted	CModeScripted	unknown	undefined	0		0	yes	accepted									
+0073ee30	CModeScripted	NCreatureMode::CModeScripted	unknown	undefined	0		0	yes	accepted									
 0073eeb0	GetType	NCreatureMode::CModeScripted	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073eec0	GetAnimFilter	NCreatureMode::CModeScripted	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073eed0	`scalar_deleting_destructor'	NCreatureMode::CModeScripted	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073eed0.cpp
-0073ef00	CModeScared	CModeScared	unknown	undefined	0		0	yes	accepted									
+0073ef00	CModeScared	NCreatureMode::CModeScared	unknown	undefined	0		0	yes	accepted									
 0073ef80	GetType	NCreatureMode::CModeScared	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073ef90	GetAnimFilter	NCreatureMode::CModeScared	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073efa0	`scalar_deleting_destructor'	NCreatureMode::CModeScared	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073efa0.cpp
-0073efd0	CModeOutraged	CModeOutraged	unknown	undefined	0		0	yes	accepted									
+0073efd0	CModeOutraged	NCreatureMode::CModeOutraged	unknown	undefined	0		0	yes	accepted									
 0073f050	GetType	NCreatureMode::CModeOutraged	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f060	GetAnimFilter	NCreatureMode::CModeOutraged	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f070	`scalar_deleting_destructor'	NCreatureMode::CModeOutraged	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073f070.cpp
-0073f0a0	CModeSad	CModeSad	unknown	undefined	0		0	yes	accepted									
+0073f0a0	CModeSad	NCreatureMode::CModeSad	unknown	undefined	0		0	yes	accepted									
 0073f120	GetType	NCreatureMode::CModeSad	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f130	GetAnimFilter	NCreatureMode::CModeSad	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f140	`scalar_deleting_destructor'	NCreatureMode::CModeSad	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073f140.cpp
@@ -19556,7 +19556,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0073f1f0	GetType	NCreatureMode::CModeAttracted	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f200	GetAnimFilter	NCreatureMode::CModeAttracted	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f210	`scalar_deleting_destructor'	NCreatureMode::CModeAttracted	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073f210.cpp
-0073f240	CModeCreeping	CModeCreeping	unknown	undefined	0		0	yes	accepted									
+0073f240	CModeCreeping	NCreatureMode::CModeCreeping	unknown	undefined	0		0	yes	accepted									
 0073f2c0	GetType	NCreatureMode::CModeCreeping	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f2d0	GetAnimFilter	NCreatureMode::CModeCreeping	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f2e0	`scalar_deleting_destructor'	NCreatureMode::CModeCreeping	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073f2e0.cpp
@@ -19564,19 +19564,19 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0073f390	GetType	NCreatureMode::CModeCheering	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f3a0	GetAnimFilter	NCreatureMode::CModeCheering	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f3b0	`scalar_deleting_destructor'	NCreatureMode::CModeCheering	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073f3b0.cpp
-0073f3e0	CModeHeckling	CModeHeckling	unknown	undefined	0		0	yes	accepted									
+0073f3e0	CModeHeckling	NCreatureMode::CModeHeckling	unknown	undefined	0		0	yes	accepted									
 0073f460	GetType	NCreatureMode::CModeHeckling	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f470	GetAnimFilter	NCreatureMode::CModeHeckling	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f480	`scalar_deleting_destructor'	NCreatureMode::CModeHeckling	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073f480.cpp
-0073f4b0	CModeHeroImitation	CModeHeroImitation	unknown	undefined	0		0	yes	accepted									
+0073f4b0	CModeHeroImitation	NCreatureMode::CModeHeroImitation	unknown	undefined	0		0	yes	accepted									
 0073f530	GetType	NCreatureMode::CModeHeroImitation	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f540	GetAnimFilter	NCreatureMode::CModeHeroImitation	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f550	`scalar_deleting_destructor'	NCreatureMode::CModeHeroImitation	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073f550.cpp
-0073f580	CModeCurious	CModeCurious	unknown	undefined	0		0	yes	accepted									
+0073f580	CModeCurious	NCreatureMode::CModeCurious	unknown	undefined	0		0	yes	accepted									
 0073f600	GetType	NCreatureMode::CModeCurious	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f610	GetAnimFilter	NCreatureMode::CModeCurious	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f620	`scalar_deleting_destructor'	NCreatureMode::CModeCurious	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073f620.cpp
-0073f650	CModeBully	CModeBully	unknown	undefined	0		0	yes	accepted									
+0073f650	CModeBully	NCreatureMode::CModeBully	unknown	undefined	0		0	yes	accepted									
 0073f6d0	GetType	NCreatureMode::CModeBully	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f6e0	GetAnimFilter	NCreatureMode::CModeBully	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f6f0	`scalar_deleting_destructor'	NCreatureMode::CModeBully	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073f6f0.cpp
@@ -19584,15 +19584,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0073f7a0	GetType	NCreatureMode::CModeCook	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f7b0	GetAnimFilter	NCreatureMode::CModeCook	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f7c0	`scalar_deleting_destructor'	NCreatureMode::CModeCook	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073f7c0.cpp
-0073f7f0	CModeHandsBound	CModeHandsBound	unknown	undefined	0		0	yes	accepted									
+0073f7f0	CModeHandsBound	NCreatureMode::CModeHandsBound	unknown	undefined	0		0	yes	accepted									
 0073f870	GetType	NCreatureMode::CModeHandsBound	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f880	GetAnimFilter	NCreatureMode::CModeHandsBound	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f890	`scalar_deleting_destructor'	NCreatureMode::CModeHandsBound	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073f890.cpp
-0073f8c0	CModeJackOfBladesVulnerable	CModeJackOfBladesVulnerable	unknown	undefined	0		0	yes	accepted									
+0073f8c0	CModeJackOfBladesVulnerable	NCreatureMode::CModeJackOfBladesVulnerable	unknown	undefined	0		0	yes	accepted									
 0073f940	GetType	NCreatureMode::CModeJackOfBladesVulnerable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f950	GetAnimFilter	NCreatureMode::CModeJackOfBladesVulnerable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073f960	`scalar_deleting_destructor'	NCreatureMode::CModeJackOfBladesVulnerable	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073f960.cpp
-0073f990	CModeVulnerable	CModeVulnerable	unknown	undefined	0		0	yes	accepted									
+0073f990	CModeVulnerable	NCreatureMode::CModeVulnerable	unknown	undefined	0		0	yes	accepted									
 0073fa10	GetType	NCreatureMode::CModeVulnerable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fa20	GetAnimFilter	NCreatureMode::CModeVulnerable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fa30	`scalar_deleting_destructor'	NCreatureMode::CModeVulnerable	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073fa30.cpp
@@ -19600,7 +19600,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0073fae0	GetType	NCreatureMode::CModeUnderwater	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073faf0	GetAnimFilter	NCreatureMode::CModeUnderwater	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fb00	`scalar_deleting_destructor'	NCreatureMode::CModeUnderwater	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073fb00.cpp
-0073fb30	CModeCarryingGenericBox	CModeCarryingGenericBox	unknown	undefined	0		0	yes	accepted									
+0073fb30	CModeCarryingGenericBox	NCreatureMode::CModeCarryingGenericBox	unknown	undefined	0		0	yes	accepted									
 0073fbb0	GetType	NCreatureMode::CModeCarryingGenericBox	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fbc0	GetAnimFilter	NCreatureMode::CModeCarryingGenericBox	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fbd0	IsAllowingPlayerSpecialMovementMoves	NCreatureMode::CModeCarryingGenericBox	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -19650,14 +19650,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00740510	GetAnimFilter	NCreatureMode::CModeJackOfBladesScream	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740520	`scalar_deleting_destructor'	NCreatureMode::CModeJackOfBladesScream	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CLandscapeBackgroundPatch_vectordeletingdestructor_00740520.cpp
 00740540	~CModeJackOfBladesScream	NCreatureMode::CModeJackOfBladesScream	__fastcall	void	2	allocator<CMacro> *,CMacro *	1	yes	accepted									
-00740570	CModeJackOfBladesDeath	CModeJackOfBladesDeath	unknown	undefined	0		0	yes	accepted									
+00740570	CModeJackOfBladesDeath	NCreatureMode::CModeJackOfBladesDeath	unknown	undefined	0		0	yes	accepted									
 007405f0	GetType	NCreatureMode::CModeJackOfBladesDeath	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740600	GetAnimFilter	NCreatureMode::CModeJackOfBladesDeath	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740610	`scalar_deleting_destructor'	NCreatureMode::CModeJackOfBladesDeath	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00740610.cpp
 00740640	CModeThunderLightningStorm	NCreatureMode::CModeThunderLightningStorm	__thiscall	undefined	2	CModeThunderLightningStorm *,CThing *	0	yes	accepted									
 00740730	GetType	NCreatureMode::CModeThunderLightningStorm	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740740	GetAnimFilter	NCreatureMode::CModeThunderLightningStorm	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00740750	CModeUnderground	CModeUnderground	unknown	undefined	0		0	yes	accepted									
+00740750	CModeUnderground	NCreatureMode::CModeUnderground	unknown	undefined	0		0	yes	accepted									
 007407d0	GetType	NCreatureMode::CModeUnderground	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007407e0	GetAnimFilter	NCreatureMode::CModeUnderground	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007407f0	`scalar_deleting_destructor'	NCreatureMode::CModeUnderground	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_007407f0.cpp
@@ -19665,7 +19665,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007408a0	GetType	NCreatureMode::CModeKnockedDown	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007408b0	GetAnimFilter	NCreatureMode::CModeKnockedDown	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007408c0	`scalar_deleting_destructor'	NCreatureMode::CModeKnockedDown	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_007408c0.cpp
-007408f0	CModeForcePushed	CModeForcePushed	unknown	undefined	0		0	yes	accepted									
+007408f0	CModeForcePushed	NCreatureMode::CModeForcePushed	unknown	undefined	0		0	yes	accepted									
 00740970	GetType	NCreatureMode::CModeForcePushed	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740980	GetAnimFilter	NCreatureMode::CModeForcePushed	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740990	`scalar_deleting_destructor'	NCreatureMode::CModeForcePushed	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00740990.cpp
@@ -19673,19 +19673,19 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00740a40	GetType	NCreatureMode::CModeBerserk	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740a50	GetAnimFilter	NCreatureMode::CModeBerserk	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740a60	`scalar_deleting_destructor'	NCreatureMode::CModeBerserk	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00740a60.cpp
-00740a90	CModeWading	CModeWading	unknown	undefined	0		0	yes	accepted									
+00740a90	CModeWading	NCreatureMode::CModeWading	unknown	undefined	0		0	yes	accepted									
 00740b10	GetType	NCreatureMode::CModeWading	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740b20	GetAnimFilter	NCreatureMode::CModeWading	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740b30	`scalar_deleting_destructor'	NCreatureMode::CModeWading	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00740b30.cpp
-00740b60	CModeBattleCharge	CModeBattleCharge	unknown	undefined	0		0	yes	accepted									
+00740b60	CModeBattleCharge	NCreatureMode::CModeBattleCharge	unknown	undefined	0		0	yes	accepted									
 00740be0	GetType	NCreatureMode::CModeBattleCharge	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740bf0	GetAnimFilter	NCreatureMode::CModeBattleCharge	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740c00	`scalar_deleting_destructor'	NCreatureMode::CModeBattleCharge	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00740c00.cpp
-00740c30	CModeAssassinRush	CModeAssassinRush	unknown	undefined	0		0	yes	accepted									
+00740c30	CModeAssassinRush	NCreatureMode::CModeAssassinRush	unknown	undefined	0		0	yes	accepted									
 00740cb0	GetType	NCreatureMode::CModeAssassinRush	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740cc0	GetAnimFilter	NCreatureMode::CModeAssassinRush	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740cd0	`scalar_deleting_destructor'	NCreatureMode::CModeAssassinRush	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00740cd0.cpp
-00740d00	CModeDrinkingFromTankard	CModeDrinkingFromTankard	unknown	undefined	0		0	yes	accepted									
+00740d00	CModeDrinkingFromTankard	NCreatureMode::CModeDrinkingFromTankard	unknown	undefined	0		0	yes	accepted									
 00740d80	GetType	NCreatureMode::CModeDrinkingFromTankard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740d90	GetAnimFilter	NCreatureMode::CModeDrinkingFromTankard	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740da0	`scalar_deleting_destructor'	NCreatureMode::CModeDrinkingFromTankard	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00740da0.cpp
@@ -19693,15 +19693,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00740e50	GetType	NCreatureMode::CModeEatingAtTable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740e60	GetAnimFilter	NCreatureMode::CModeEatingAtTable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740e70	`scalar_deleting_destructor'	NCreatureMode::CModeEatingAtTable	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00740e70.cpp
-00740ea0	CModeHoldJug	CModeHoldJug	unknown	undefined	0		0	yes	accepted									
+00740ea0	CModeHoldJug	NCreatureMode::CModeHoldJug	unknown	undefined	0		0	yes	accepted									
 00740f20	GetType	NCreatureMode::CModeHoldJug	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740f30	GetAnimFilter	NCreatureMode::CModeHoldJug	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00740f40	`scalar_deleting_destructor'	NCreatureMode::CModeHoldJug	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00740f40.cpp
-00740f70	CModeServeCustomer	CModeServeCustomer	unknown	undefined	0		0	yes	accepted									
+00740f70	CModeServeCustomer	NCreatureMode::CModeServeCustomer	unknown	undefined	0		0	yes	accepted									
 00740ff0	GetType	NCreatureMode::CModeServeCustomer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741000	GetAnimFilter	NCreatureMode::CModeServeCustomer	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741010	`scalar_deleting_destructor'	NCreatureMode::CModeServeCustomer	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00741010.cpp
-00741040	CModeFillJug	CModeFillJug	unknown	undefined	0		0	yes	accepted									
+00741040	CModeFillJug	NCreatureMode::CModeFillJug	unknown	undefined	0		0	yes	accepted									
 007410c0	GetType	NCreatureMode::CModeFillJug	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007410d0	GetAnimFilter	NCreatureMode::CModeFillJug	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007410e0	`scalar_deleting_destructor'	NCreatureMode::CModeFillJug	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_007410e0.cpp
@@ -19709,7 +19709,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00741190	GetType	NCreatureMode::CModeDrunk	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007411a0	GetAnimFilter	NCreatureMode::CModeDrunk	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007411b0	`scalar_deleting_destructor'	NCreatureMode::CModeDrunk	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_007411b0.cpp
-007411e0	CModeArmsOffTable	CModeArmsOffTable	unknown	undefined	0		0	yes	accepted									
+007411e0	CModeArmsOffTable	NCreatureMode::CModeArmsOffTable	unknown	undefined	0		0	yes	accepted									
 00741260	GetType	NCreatureMode::CModeArmsOffTable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741270	GetAnimFilter	NCreatureMode::CModeArmsOffTable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741280	`scalar_deleting_destructor'	NCreatureMode::CModeArmsOffTable	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00741280.cpp
@@ -19727,7 +19727,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00741540	GetType	NCreatureMode::CModeRollAround	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741550	GetAnimFilter	NCreatureMode::CModeRollAround	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741560	`scalar_deleting_destructor'	NCreatureMode::CModeRollAround	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00741560.cpp
-00741590	CModeCaged	CModeCaged	unknown	undefined	0		0	yes	accepted									
+00741590	CModeCaged	NCreatureMode::CModeCaged	unknown	undefined	0		0	yes	accepted									
 00741610	GetType	NCreatureMode::CModeCaged	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741620	GetAnimFilter	NCreatureMode::CModeCaged	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741630	`scalar_deleting_destructor'	NCreatureMode::CModeCaged	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00741630.cpp
@@ -19739,7 +19739,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007417b0	GetType	NCreatureMode::CModeChargeForcePush	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007417c0	GetAnimFilter	NCreatureMode::CModeChargeForcePush	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007417d0	`scalar_deleting_destructor'	NCreatureMode::CModeChargeForcePush	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_007417d0.cpp
-00741800	CModeGuildmasterConcentrate	CModeGuildmasterConcentrate	unknown	undefined	0		0	yes	accepted									
+00741800	CModeGuildmasterConcentrate	NCreatureMode::CModeGuildmasterConcentrate	unknown	undefined	0		0	yes	accepted									
 00741880	GetType	NCreatureMode::CModeGuildmasterConcentrate	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741890	GetAnimFilter	NCreatureMode::CModeGuildmasterConcentrate	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007418a0	`scalar_deleting_destructor'	NCreatureMode::CModeGuildmasterConcentrate	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_007418a0.cpp
@@ -19759,7 +19759,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00741bf0	GetType	NCreatureMode::CModeDragonHover	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741c00	GetAnimFilter	NCreatureMode::CModeDragonHover	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741c10	`scalar_deleting_destructor'	NCreatureMode::CModeDragonHover	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CThingSwitch_vectordeletingdestructor_00741c10.cpp
-00741c40	CModeHitByEpicSpell	CModeHitByEpicSpell	unknown	undefined	0		0	yes	accepted									
+00741c40	CModeHitByEpicSpell	NCreatureMode::CModeHitByEpicSpell	unknown	undefined	0		0	yes	accepted									
 00741cc0	GetType	NCreatureMode::CModeHitByEpicSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741cd0	GetAnimFilter	NCreatureMode::CModeHitByEpicSpell	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00741ce0	`scalar_deleting_destructor'	NCreatureMode::CModeHitByEpicSpell	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00741ce0.cpp
