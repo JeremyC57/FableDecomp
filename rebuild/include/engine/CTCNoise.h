@@ -59,6 +59,11 @@ FABLE_STATIC_ASSERT(sizeof(CTCNoise)==80);
 class CTCNoise : public CTCBase {
 public:
     const CThing* GetCreator() const;                                    // 0x007498D0
+#ifdef FABLE_RETAIL_CTCNOISE_SETDISTANCECANBEHEARDFROM   // agent BEH24 (row 0x008385B0 CThingNoise::Create; landing beh23_rsN HEADER_REQUESTS 1 granted):
+    // Ego_r.pdb 0x0075B880 + FableWin.pdb 0x025990D0 ?SetDistanceCanBeHeardFrom@CTCNoise@@QAEXM@Z (public, retail 0x00749800: `mov [ecx+44h]`, the
+    // DistanceCanBeHeardFrom store). Declaration only, no layout change.
+    void SetDistanceCanBeHeardFrom(float distance);                      // 0x00749800
+#endif
 protected:
     unsigned char Definition[0x34];                                      // +0x0c CTCNoiseDef
     long LifeTimer;                                                      // +0x40

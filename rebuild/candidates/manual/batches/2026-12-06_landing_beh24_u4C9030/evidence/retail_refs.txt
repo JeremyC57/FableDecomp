@@ -1,0 +1,5 @@
+abs ref to 0x005297D0 (??_GCThingPhysical) 1 .rdata:01244e84
+abs ref to 0x01244E84 (??_7CThingPhysical) 2 .text:005296c0 .text:006a5d55
+abs ref to 0x006A5D50 0 
+rel32 to 006a5d50: 2 call 005297d3 jmp 00838a23
+rel32 to 005297d0: 0 

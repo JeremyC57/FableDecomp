@@ -110,7 +110,7 @@ line	tag	address	correct_symbol	status	other_spellings
 109	522	00693b30	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z	partial	??0CCreatureActionBase@@ || ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMPAVCAnimationEntry@@ABVCSoundPair@@JJ@Z
 110	522	005359d0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCComponent@NUISystem@@@@ABV3@ABU__false_type@2@I_N@Z	partial	?Grow@ChildrenVector@RetailUI@@QAEXPAUPointer@2@ABU32@ABUTag@2@K_N@Z || ?_M_insert_overflow@?$CCountedVector@VCChangingStateComponent@NUISystem@@@@QAEXPAV?$CCountedPointer@VCChangingStateComponent@NUISystem@@@@ABV2@ABU__false_type@@K_N@Z || ?_M_insert_overflow@?$CCountedVector@VCComponent@NUISystem@@@@QAEXPAV?$CCountedPointer@VCComponent@NUISystem@@@@ABV2@ABU__false_type@@K_N@Z || ?_M_insert_overf
 111	522	005348e0	??$__find@PAKK@std@@YIPAKPAK0ABKABUrandom_access_iterator_tag@0@@Z	closed	
-112	522	00535b10	?insert@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV3@ABV3@@Z	partial	?insert@?$CRetailVector@U?$CCountedPointer@VCComponent@NUISystem@@@NUISystem@@@NUISystem@@QAEPAU?$CCountedPointer@VCComponent@NUISystem@@@2@PAU32@ABU32@@Z || ?insert@CComponentPointerVector@NUISystem@@QAEPAUCCountedComponentPointer@2@PAU32@ABU32@@Z
+112	522	00535b10	?insert@?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV3@ABV3@@Z	partial	?insert@CComponentPointerVector@NUISystem@@QAEPAUCCountedComponentPointer@2@PAU32@ABU32@@Z
 113	522	00533bc0	?RemoveChild@CComponent@NUISystem@@UAEXK@Z	closed	
 114	522	00533cc0	?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	partial	?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
 115	522	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	partial	??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@ || ??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableCopy_006a3130@@@FableCopy_006a3130@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableFill_006a3180@@@FableFill_006a3180@@6B@ || ??_7?$CIntelligent
@@ -6285,7 +6285,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8284	land1011cf	00905420	?GetActionName@CActionPerformExpression@NTCScriptedControl@@UBE?AVCCharString@@XZ	closed	
 8285	land1011cf	004d2e41	?IsInventoryScreen@CBase@NHeroInformationScreens@@UBE_NXZ	closed	
 8286	land1011cf	0056e270	?GetDefaultFOV@CCameraPointModeBase@NCameraModes@@UBEMXZ	closed	
-8287	land1011cf	0052c780	?InternalChanged@CChangingStateComponent@NUISystem@@UAE_NXZ	open	?InternalChanged@CSprite@NUISystem@@UAEXXZ || InternalChanged
+8287	land1011cf	0052c780	?InternalChanged@CChangingStateComponent@NUISystem@@UAE_NXZ	closed	
 8288	land1011cf	0052e890	?GetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ	closed	
 8289	land1011cf	0052e9b0	?SetRenderColour@CComponent@NUISystem@@UAEXAAVCRGBColour@@@Z	closed	
 8290	land1011cf	0046656a	?Copy@CDialogueLayerDef@NSpeechGainManager@@UAEXPBVCDefClassBase@@@Z	closed	
@@ -11164,7 +11164,10 @@ line	tag	address	correct_symbol	status	other_spellings
 14079	PRIORITY beh22	0083b390	??1CThingVillage@@UAE@XZ	closed	
 14080	PRIORITY beh22	00838ba0	?WorldUpdate@CThingGameObject@@UAE_NXZ	closed	
 14081	PRIORITY beh22	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z
-14083	PRIORITY def20	0041c580	?SetPreventObserving@CObserver@NUISystem@@UAEX_N@Z	open	?Set@T@@QAEXD@Z
-14084	PRIORITY def20	0043f230	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	partial	?clear@?$_List_base@ || @CActiveFile_Helper_0043f230@4
-14086	PRIORITY beh24	008367b0	??0CThingSoundEmitter	partial	??0CThingSoundEmitter@@QAE@XZ
-14087	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z
+14083	PRIORITY def20	0041c580	?SetPreventObserving@CObserver@NUISystem@@UAEX_N@Z	closed	
+14084	PRIORITY def21	0043f230	?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	partial	?clear@?$_List_base@ || @CActiveFile_Helper_0043f230@4
+14086	PRIORITY def21	00537956	?ChangePosition@CList@NUISystem@@...	open	?ChangePosition@CList@NUISystem@@UAEXABVC2DVector@@M_N@Z
+14088	PRIORITY def21	0054e980	?FakeChildDying@CViewport@NUISystem@@UAEXPAVCComponent@2@@Z	open	RemoveChild
+14089	PRIORITY def21	00532d90	??0CComponent@NUISystem@@...	open	??1CComponent@NUISystem@@UAE@XZ
+14091	PRIORITY beh24	008367b0	??0CThingSoundEmitter	partial	??0CThingSoundEmitter@@QAE@XZ
+14092	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z

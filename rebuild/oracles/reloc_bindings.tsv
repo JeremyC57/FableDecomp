@@ -1105,7 +1105,6 @@ __stricmp	00bfeba8	004fb880
 ?Erase@CRetailTree_erase00527860@@QAEXPAUnode@1@@Z	00527860	00528ca0
 ?Erase@CRetailTree_erase00527910@@QAEXPAUnode@1@@Z	00527910	00528e00
 ?Erase@CRetailTree_erase00527950@@QAEXPAUnode@1@@Z	00527950	00528e90
-??0CThing@@QAE@K@Z	004c9030	005296b0
 ??_7CThingPhysical@@6B@	01244e84	005296b0
 ?DeleteHelper@CThingBuilding@@QAEXXZ	004c73b0	005299a0
 ??0CThingPhysical@@QAE@K@Z	005296b0	005299c0
@@ -2783,7 +2782,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?Insert@CRetailTree_00835560@@QAEPAUSIterator@N_00835010@@PAU23@PAUSNode@@1ABUSValue@@1@Z	00835270	00835560
 ??_7CThingSoundEmitter@@6B@	01272c24	008367b0
 ?SetToKillOnLevelUnload@CThing@@QAEX_N@Z	004c9c40	008367b0
-??1CThing@@UAE@XZ	004c8310	00836a50
 ??_7CThingTrackNode@@6B@	01272ce4	00836d00
 ??_7CThingNoise@@6B@	01272ee4	00838530
 ?OnCreate@CThingPhysical@@MAE_NXZ	006a4d20	00838a40
@@ -6538,7 +6536,6 @@ __imp__SleepEx@8	0143fddc	0098f1e0
 ??_7CMessageClearPrimitives@NTCMessages@@6B@	01239a8c	004c8cf0
 ?SendMessageW@CThing@@QAEXPAUCMessage@@@Z	004c7820	004c8cf0
 ??_7CThing@@6B@	01239abc	004c9030
-?g_thingCount@@3JA	013b8a20	004c9030
 ?reserve@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEXI@Z	004cc9b0	004ca930
 ?GetCharWidthW@CText@NUISystem@@SII_W@Z	0054f4b0	0054fb10
 ?InitialiseMovementSpeed@CThingAICreature@@QAEXPAMABVCCharString@@@Z	00663510	00830dd0
@@ -8046,11 +8043,8 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?Destroy@CBaseClassNonCopyable@NManager00820e20@@QAEXXZ	0099a300	00820e20
 ?CMap_vftable_CIDrawMap_0127252c@NManager00820e20@@3PAHA	0127252c	00820e20
 ?CMap_vftable_CBaseClassNonCopyable_01272524@NManager00820e20@@3PAHA	01272524	00820e20
-??0CThing@@QAE@K@Z	004c9030	008385b0
 ??_7CThingNoise@@6B@	01272ee4	008385b0
 ?DoActivationSequence@CThing@@QAE_NXZ	004c9ca0	008385b0
-?Set@Component@NFactory008385b0@@QAEXM@Z	00749800	008385b0
-?global@NFactory008385b0@@3PAUGlobal@1@A	013b8a1c	008385b0
 ??$__copy_backward@UElement@N0085e570@@@N0085e570@@YIPAUElement@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	0085d870	0085e570
 ??$fill@UElement@N0085e570@@@N0085e570@@YIXPAUElement@0@0ABU10@@Z	0085d680	0085e570
 ??$__uninitialized_copy@UElement@N0085e570@@@N0085e570@@YIPAUElement@0@PAU10@00ABU__false_type@0@@Z	0085db50	0085e570
@@ -35131,7 +35125,6 @@ __beginthread	00bfed3a	0098f3a0
 ??0CInputProcessManager@@QAE@XZ	00a0d4a0	004473a0
 ??_7CTCFlashOnHit@@6B@	0123e034	004d6292
 ??1CTCFlashOnHit@@UAE@XZ	007e3420	004d62d1
-?FreeSelf@CThingPhysical@@QAEXXZ	004c73b0	005297d0
 ??1CTCCoopSpirit@@UAE@XZ	00670090	00670c50
 ??1CTCAIScratchpad@@UAE@XZ	007adaa0	007ada80
 ??1CTCCreatureTintEffect@@UAE@XZ	007cf0b0	007cf390
@@ -41305,3 +41298,11 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?SetPreventObserving@CObserver@NUISystem@@UAEX_N@Z	0041c580	0053e950
 ?IsZoomIndependent@CComponent@NUISystem@@UBE_NXZ	0052f1b0	0052c8b0
 ?InternalChanged@CChangingStateComponent@NUISystem@@UAE_NXZ	0052c780	00554110
+?NoThings@CThing@@2JA	013b8a20	004c9030
+?SetDistanceCanBeHeardFrom@CTCNoise@@QAEXM@Z	00749800	008385b0
+??1CThingSoundEmitter@@UAE@XZ	00836a50	00836c10
+?RenderUpdate@CThingSoundEmitter@@UAE_NPBVCInterpolationInfo@@@Z	00836ad0	008367b0
+?DrawPreparePrimitivesForRendering@CThing@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	004c7540	008367b0
+?OnCreate@CThingSoundEmitter@@MAE_NXZ	00836740	008367b0
+?WorldUpdate@CThingSoundEmitter@@UAE_NXZ	00836780	008367b0
+?DrawIsDrawable@CThingSoundEmitter@@UBE_NXZ	00836bd0	008367b0

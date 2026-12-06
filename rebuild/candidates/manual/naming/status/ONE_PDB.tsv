@@ -82,6 +82,8 @@ address	set	witnessed_by_other_row	symbol
 0041c090	fablewin	n	?Release@CGraphicFrameData@@QAEXXZ
 0041c4a0	fablewin	n	??1CEnginePrimitiveHandle@@UAE@XZ
 0041c590	fablewin	y	?SetPAcceptButton@CComponent@NUISystem@@UAEXPAV12@@Z
+0041c640	fablewin	y	?OnActivate@CChangingStateComponent@NUISystem@@MAEXXZ
+0041c650	fablewin	y	?OnDeactivate@CChangingStateComponent@NUISystem@@MAEXXZ
 0041c6a0	fablewin	y	?SetHeight@CSprite@NUISystem@@UAEXK@Z
 0041c6e0	egod	n	??_GCSprite@NUISystem@@W3AEPAXI@Z
 0041c850	fablewin	y	??0CPixelFormat@@QAE@JJJJ@Z

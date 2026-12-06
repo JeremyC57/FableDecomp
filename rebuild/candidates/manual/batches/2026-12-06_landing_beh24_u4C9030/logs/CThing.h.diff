@@ -1,0 +1,16 @@
+--- a/rebuild/include/engine/CThing.h
++++ b/rebuild/include/engine/CThing.h
+@@ -215,6 +215,13 @@
+  // declaration as FABLE_RETAIL_CTHING_SAVE, which lives in the LOADSINGLE branch. An override adds no slot: no layout change.
+  virtual void Save(CCharString & p0);
+ #endif
++#ifdef FABLE_RETAIL_CTHING_NOTHINGS
++    // Opt-in (agent BEH19, 2026-12-06, rsC: the ctor 0x004C9030 `inc` at 0x004C9110 and the dtor 0x004C8310 `dec` at 0x004C831C): the live
++    // thing count at 0x013B8A20, Ego_d.pdb ?NoThings@CThing@@2JA (public static long; one PDB set, the only @CThing@@2JA in the three sets),
++    // between the CThing statics PCurrentThingManager 0x013B8A1C and TCsToBeRemoved 0x013B8A24. Declaration only, no layout change.
++public:
++    static long NoThings;                                        // 0x013B8A20
++#endif
+ #elif defined(FABLE_RETAIL_CTHING_LOADSINGLE)
+     // Retail opt-in (chunk 846, row 0x0051FD80 CThingManager::LoadSingleThing): the CThing virtuals of vtable 0x01239ABC slots 3..16 in
+     // retail slot order (catalog / rtti-vtables: 3 SerialiseGameState 0x004CD1A0, 4 ConstructFromLevelScript 0x004CAA00, 8 OnCreate

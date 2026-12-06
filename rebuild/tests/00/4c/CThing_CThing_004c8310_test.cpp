@@ -25,14 +25,14 @@ class CTCBase { public:
     virtual int GetInterfaceType() const { return Type; }
 };
 struct SEntry { int first; CTCBase* second; };
-int g_thingCount = 0;
 class CThing { public:
     unsigned int UsingComponents[9];
     SEntry* CompFirst; SEntry* CompLast;
     bool AddingTCsPermitted;
     static SList TCsToBeRemoved;
+    static long NoThings;                                  // 0x013B8A20 Ego_d ?NoThings@CThing@@2JA
     CThing() : CompFirst(0), CompLast(0), AddingTCsPermitted(true)
-    { for (int i = 0; i < 9; ++i) UsingComponents[i] = 0; ++g_thingCount; }
+    { for (int i = 0; i < 9; ++i) UsingComponents[i] = 0; ++NoThings; }
     void Add(int type)
     {
         CompLast->first = type; CompLast->second = new CTCBase(type, this); ++CompLast;
@@ -42,11 +42,12 @@ class CThing { public:
     virtual ~CThing();
 };
 SList CThing::TCsToBeRemoved;
+long CThing::NoThings = 0;
 CTCBase::~CTCBase() { g_componentsDeleted++; if (Owner->AddingTCsPermitted) g_addingSeenDuringDelete = true; }
 static unsigned int g_bitsAfter[9];
 CThing::~CThing()
 {
-    --g_thingCount;
+    --NoThings;
     AddingTCsPermitted = false;
     SNode* it = TCsToBeRemoved.Head->Next;
     while (it != TCsToBeRemoved.Head) {
@@ -80,15 +81,15 @@ int main()
     CThing::TCsToBeRemoved.PushBack(other, 2);
     CThing::TCsToBeRemoved.PushBack(thing, 3);
     CThing::TCsToBeRemoved.PushBack(thing, 4);
-    if (g_thingCount != 2) return fail(__LINE__);
+    if (CThing::NoThings != 2) return fail(__LINE__);
     g_addingSeenDuringDelete = false;
     delete thing;
-    if (g_thingCount != 1 || g_componentsDeleted != 3 || g_unregistered != 1 || g_addingSeenDuringDelete) return fail(__LINE__);
+    if (CThing::NoThings != 1 || g_componentsDeleted != 3 || g_unregistered != 1 || g_addingSeenDuringDelete) return fail(__LINE__);
     for (int i = 0; i < 9; ++i) if (g_bitsAfter[i] != 0) return fail(__LINE__);
     if (CThing::TCsToBeRemoved.Count() != 1 || CThing::TCsToBeRemoved.Head->Next->Tag != 2) return fail(__LINE__);
     if (storage[0].second != 0 || storage[1].second != 0 || storage[2].second != 0) return fail(__LINE__);
     delete other;
-    if (g_thingCount != 0 || CThing::TCsToBeRemoved.Count() != 0 || g_unregistered != 2) return fail(__LINE__);
+    if (CThing::NoThings != 0 || CThing::TCsToBeRemoved.Count() != 0 || g_unregistered != 2) return fail(__LINE__);
     printf("004c8310_TEST PASS\n");
     return 0;
 }

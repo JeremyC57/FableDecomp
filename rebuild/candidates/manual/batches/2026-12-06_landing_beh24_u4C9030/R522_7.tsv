@@ -1,0 +1,14 @@
+address	kind	note
+004c9030	port	rsC (BEH19/22/23): ??0CThing self QAE -> IAE (Ego_r + FableWin protected); NoThings; includes the 0x004C73B0 operator delete row (ruling 3)
+005296b0	port	rsPC: binds ??0CThing@@IAE@K@Z
+005297d0	respell	rsPC: made-up ?ScalarDeletingDestructor@CThingPhysical -> thin ??_GCThingPhysical@@UAEPAXI@Z of 0x005296B0
+004c8310	port	held_dtor: NoThings; now also includes the 0x004C73B0 operator delete row so its ??_GCThing equals retail's (ruling 3 census)
+004cd3e0	respell	nf310 line 1016 binder: made-up free function -> thin ??_GCThing@@MAEPAXI@Z of 0x004C9030
+00836a50	port	nf310 line 1030: binds ??1CThing@@MAE@XZ; the ctor TU's opt-in set (46-slot ??_7CThingSoundEmitter, cures its GATE2)
+006a5d50	port	nf310 line 1016 binder: onto engine/CThingPhysical.h, binds ??1CThing@@MAE@XZ; R-LINKORDER-1 (DEBT.tsv)
+008367b0	port	local CThing / CMainGameComponent / CThingSoundEmitter models -> shared headers; binds ??0CThing@@IAE@K@Z; slot-9 query is IsEditorActive
+008385b0	port	nf437 line 3093 row: local NFactory008385b0 models (and the row-written GetComponents COMDAT) -> shared headers; binds IAE, SetDistanceCanBeHeardFrom, PCurrentThingManager
+00836780	respell	made-up QAEEXZ -> ?WorldUpdate@CThingSoundEmitter@@UAE_NXZ (slot 19)
+00836bd0	respell	made-up QAE_NXZ -> ?DrawIsDrawable@CThingSoundEmitter@@UBE_NXZ (slot 27; FableWin, one PDB set)
+00836c10	respell	made-up ?ScalarDeletingDestructor -> thin ??_GCThingSoundEmitter@@UAEPAXI@Z of 0x008367B0 (slot 0)
+00749800	respell	made-up ?M@C_00749800 -> ?SetDistanceCanBeHeardFrom@CTCNoise@@QAEXM@Z (CTCNoise.h opt-in); relabel.tsv fixes the catalog label

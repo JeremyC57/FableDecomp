@@ -80,6 +80,16 @@ protected:
 public:
     virtual ~CThingSoundEmitter();                                                         // 0x00836A50
 #endif
+#ifdef FABLE_RETAIL_CTHINGSOUNDEMITTER_OVERRIDES   // agent BEH24 (the 0x004C9030 unit, ctor row 0x008367B0; with FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+// and _SOUNDEMITTER, which declares slot 8 OnCreate and the destructor): the other CThing virtuals ??_7CThingSoundEmitter 0x01272C24 overrides.
+// Slot 19 0x00836780 ?WorldUpdate@CThingSoundEmitter@@UAE_NXZ (Ego_r 0x0082A5A0 + FableWin 0x027F7BB0), slot 21 0x00836AD0
+// ?RenderUpdate@CThingSoundEmitter@@UAE_NPBVCInterpolationInfo@@@Z (Ego_r 0x0082A5B0 + FableWin 0x027F7BE0), slot 27 0x00836BD0
+// ?DrawIsDrawable@CThingSoundEmitter@@UBE_NXZ (FableWin 0x027F7860; one PDB set). All public virtual. Declarations only, no layout change.
+public:
+    virtual bool WorldUpdate();                                                            // slot 19 0x00836780
+    virtual bool RenderUpdate(const CInterpolationInfo* p0);                               // slot 21 0x00836AD0
+    virtual bool DrawIsDrawable() const;                                                   // slot 27 0x00836BD0
+#endif
 };
 #ifdef FABLE_RETAIL_CTHINGSOUNDEMITTER_MEMBERS
 #pragma pack(pop)

@@ -1,21 +1,27 @@
-// CThingSoundEmitter::WorldUpdate() -- true when the byte state returned by the method @ 0x004C8050 equals 1
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00836780, oracle length 14 bytes.
-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); the batch README records the lane verdict.
-//
-// Retail bytes:  call 0x4c8050 ; dec al ; neg al ; sbb al, al ; inc al ; ret 
-// Tiny-body shape `IsStateOne` synthesised from the instruction pattern (the class comes from the
-// manifest label when it is a plain class name, else the method is landed under a descriptive
-// placeholder); member names are descriptive. `this` passes through ecx untouched to the callee; the `dec/neg/sbb/inc` tail is VC's `== 1` on a byte.
-class CThingSoundEmitter { public:
-    unsigned char WorldUpdate();                   // a byte result: a `bool` return would widen through eax
-};
+// CThingSoundEmitter::WorldUpdate() -- slot 19: the CThing world update (0x004C8050), true only when it returned true
+// Leaf: ?WorldUpdate@CThingSoundEmitter@@UAE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00836780, 14 bytes: call 0x4c8050 ; dec al ; neg al ; sbb al, al ; inc al ; ret
+// Respell + port (agent BEH24, 2026-12-06, the 0x004C9030 unit: ??_7CThingSoundEmitter 0x01272C24 slot 19, emitted by the ctor row 0x008367B0):
+//   the made-up self ?WorldUpdate@CThingSoundEmitter@@QAEEXZ (a non-virtual byte-returning local model) is Ego_r 0x0082A5A0 + FableWin 0x027F7BB0
+//   ?WorldUpdate@CThingSoundEmitter@@UAE_NXZ (public virtual bool), declared by engine/CThingSoundEmitter.h FABLE_RETAIL_CTHINGSOUNDEMITTER_OVERRIDES;
+//   the callee is ?WorldUpdate@CThing@@UAE_NXZ (Ego_r + FableWin) of FABLE_RETAIL_CTHING_ORIGINAL_VTABLE, called qualified.
+// Shape: the comparison against true in an `if` keeps the byte `== 1` tail (dec/neg/sbb/inc) in al; `return CThing::WorldUpdate() == true;`
+//   gives 13 bytes (DIFF at +9).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CTHINGSOUNDEMITTER_SOUNDEMITTER
+#define FABLE_RETAIL_CTHINGSOUNDEMITTER_MEMBERS
+#define FABLE_RETAIL_CTHINGSOUNDEMITTER_OVERRIDES
+#include "fable_string.h"
+#include "engine/CThingSoundEmitter.h"
 
-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x004C8050 ?WorldUpdate@CThing@@UAE_NXZ (was ?GetState@CThingSoundEmitter@@QAEEXZ)
-class CThing { public: virtual bool WorldUpdate(); };
-unsigned char CThingSoundEmitter::WorldUpdate()
+bool CThingSoundEmitter::WorldUpdate()
 {
-    return reinterpret_cast<CThing*>(this)->CThing::WorldUpdate() == 1;
+    if (CThing::WorldUpdate() == true)
+        return true;
+    return false;
 }

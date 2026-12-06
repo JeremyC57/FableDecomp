@@ -1,0 +1,11 @@
+== {005296b0 006a5d50}
+??_GCThingPhysical@@UAEPAXI@Z [('005296b0.obj', 2, 28), ('006a5d50.obj', 2, 81)]
+definers 2 duplicates 0
+== {005296b0 005297d0}
+DUP ??0CThingPhysical@@QAE@K@Z [('005296b0.obj', 1, 106), ('005297d0.obj', 1, 106)]
+??_GCThingPhysical@@UAEPAXI@Z [('005296b0.obj', 2, 28), ('005297d0.obj', 2, 28)]
+definers 2 duplicates 1
+== {005296b0 005297d0 006a5d50}
+DUP ??0CThingPhysical@@QAE@K@Z [('005296b0.obj', 1, 106), ('005297d0.obj', 1, 106)]
+??_GCThingPhysical@@UAEPAXI@Z [('005296b0.obj', 2, 28), ('005297d0.obj', 2, 28), ('006a5d50.obj', 2, 81)]
+definers 3 duplicates 1

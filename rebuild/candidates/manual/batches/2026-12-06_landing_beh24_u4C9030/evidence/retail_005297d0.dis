@@ -1,0 +1,10 @@
+  5297d0:	push   esi
+  5297d1:	mov    esi,ecx
+  5297d3:	call   0x6a5d50
+  5297d8:	test   BYTE PTR [esp+0x8],0x1
+  5297dd:	je     0x5297e6
+  5297df:	mov    ecx,esi
+  5297e1:	call   0x4c73b0
+  5297e6:	mov    eax,esi
+  5297e8:	pop    esi
+  5297e9:	ret    0x4

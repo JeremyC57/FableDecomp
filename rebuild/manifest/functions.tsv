@@ -20011,7 +20011,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007496b0	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
 00749740	Sort_SElement4_00749740	_global	unknown	undefined	0		0	yes	accepted									
 007497c0	ResetLifeTimer	CTCNoise	__thiscall	void	1	CTCHeroExperience *	1	yes	accepted									
-00749800	SetMember_dword0x44_00749800	_global	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\AddExclusiveObserver_AddExclusiveObserver_00749800.cpp
+00749800	SetDistanceCanBeHeardFrom	CTCNoise	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\AddExclusiveObserver_AddExclusiveObserver_00749800.cpp
 00749810	CTCNoise	CTCNoise	__thiscall	undefined	2	CTCNoise *,CThing *	0	yes	accepted									
 00749860	FrameUpdate	CTCNoise	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00749880	SetCreator	CTCNoise	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									

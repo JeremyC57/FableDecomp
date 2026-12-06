@@ -1,0 +1,15 @@
+  6a5d50:	push   esi
+  6a5d51:	mov    esi,ecx
+  6a5d53:	mov    DWORD PTR [esi],0x1244e84
+  6a5d59:	mov    ecx,DWORD PTR ds:0x13b8a1c
+  6a5d5f:	push   esi
+  6a5d60:	call   0x51dfe0
+  6a5d65:	lea    ecx,[esi+0xa8]
+  6a5d6b:	call   0xa01c10
+  6a5d70:	lea    ecx,[esi+0xa0]
+  6a5d76:	call   0xa01c10
+  6a5d7b:	lea    ecx,[esi+0x98]
+  6a5d81:	call   0x5283c0
+  6a5d86:	mov    ecx,esi
+  6a5d88:	pop    esi
+  6a5d89:	jmp    0x4c8310

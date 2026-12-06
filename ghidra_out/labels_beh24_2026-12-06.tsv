@@ -1,0 +1,15 @@
+address	name	evidence
+004c9030	CThing::CThing	Landed self (PDB), landing_beh24_u4C9030
+005296b0	CThingPhysical::CThingPhysical	Landed self (PDB), landing_beh24_u4C9030
+005297d0	CThingPhysical::`scalar_deleting_destructor'	Landed self (PDB), landing_beh24_u4C9030
+004c8310	CThing::~CThing	Landed self (PDB), landing_beh24_u4C9030
+004cd3e0	CThing::`scalar_deleting_destructor'	Landed self (PDB), landing_beh24_u4C9030
+00836a50	CThingSoundEmitter::~CThingSoundEmitter	Landed self (PDB), landing_beh24_u4C9030
+006a5d50	CThingPhysical::~CThingPhysical	Landed self (PDB), landing_beh24_u4C9030
+008367b0	CThingSoundEmitter::CThingSoundEmitter	Landed self (PDB), landing_beh24_u4C9030
+008385b0	CThingNoise::Create	Landed self (PDB), landing_beh24_u4C9030
+00836780	CThingSoundEmitter::WorldUpdate	Landed self (PDB), landing_beh24_u4C9030
+00836bd0	CThingSoundEmitter::DrawIsDrawable	Landed self (PDB), landing_beh24_u4C9030
+00836c10	CThingSoundEmitter::`scalar_deleting_destructor'	Landed self (PDB), landing_beh24_u4C9030
+00749800	CTCNoise::SetDistanceCanBeHeardFrom	Landed self (PDB), landing_beh24_u4C9030
+013b8a20	CThing::NoThings	Landed binding (PDB ?NoThings@CThing@@2JA), landing_beh24_u4C9030

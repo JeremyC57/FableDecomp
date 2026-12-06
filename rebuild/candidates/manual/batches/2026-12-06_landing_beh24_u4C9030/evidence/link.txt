@@ -1,0 +1,10 @@
+== l_005296b0_006a5d50 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 / LNK2019 lines counted, not listed)
+LNK2001 unresolved: 116 ; LNK2019 unresolved: 15
+== l_005296b0_005297d0 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 / LNK2019 lines counted, not listed)
+005297d0.obj : error LNK2005: "public: __thiscall CThingPhysical::CThingPhysical(unsigned long)" (??0CThingPhysical@@QAE@K@Z) already defined in 005296b0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 118 ; LNK2019 unresolved: 16
+== l_005296b0_005297d0_006a5d50 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 / LNK2019 lines counted, not listed)
+005297d0.obj : error LNK2005: "public: __thiscall CThingPhysical::CThingPhysical(unsigned long)" (??0CThingPhysical@@QAE@K@Z) already defined in 005296b0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 175 ; LNK2019 unresolved: 22

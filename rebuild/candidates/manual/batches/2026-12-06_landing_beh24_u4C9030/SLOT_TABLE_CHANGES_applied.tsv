@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	?RenderUpdate@CThingSoundEmitter@@UAE_NPBVCInterpolationInfo@@@Z	00836ad0	008367b0	HP26 slot witness: ??_7CThingSoundEmitter@@6B@ slot 21 emitted by run row 008367b0 (the ctor TU)
+add	?DrawPreparePrimitivesForRendering@CThing@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	004c7540	008367b0	HP26 slot witness: ??_7CThingSoundEmitter@@6B@ slot 36 emitted by run row 008367b0 (the ctor TU)
+add	?OnCreate@CThingSoundEmitter@@MAE_NXZ	00836740	008367b0	HP26 slot witness: ??_7CThingSoundEmitter@@6B@ slot 8 emitted by run row 008367b0 (the ctor TU)
+add	?WorldUpdate@CThingSoundEmitter@@UAE_NXZ	00836780	008367b0	HP26 slot witness: ??_7CThingSoundEmitter@@6B@ slot 19 emitted by landed row 008367b0 (self; target agree_pdb)
+add	?DrawIsDrawable@CThingSoundEmitter@@UBE_NXZ	00836bd0	008367b0	HP26 slot witness: ??_7CThingSoundEmitter@@6B@ slot 27 emitted by landed row 008367b0 (self; target agree_pdb)

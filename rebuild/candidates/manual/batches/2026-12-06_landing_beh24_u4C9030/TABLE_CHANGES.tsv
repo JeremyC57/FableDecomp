@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+add	?NoThings@CThing@@2JA	013b8a20	004c9030	agent BEH24 u4C9030 (rsC + held_dtor, BEH19): the ctor `inc` 0x004C9110 and the dtor `dec` 0x004C831C bind Ego_d ?NoThings@CThing@@2JA (one PDB set; CThing.h FABLE_RETAIL_CTHING_NOTHINGS); 0x004C8310 binds it too
+delete	?g_thingCount@@3JA	013b8a20	004c9030	agent BEH24 u4C9030: the made-up stand-in; neither 0x004C9030 nor 0x004C8310 binds it any more (both bind ?NoThings@CThing@@2JA)
+delete	??0CThing@@QAE@K@Z	004c9030	005296b0	agent BEH24 u4C9030: the public QAE alias at 0x004C9030 (both lines, witnesses 005296b0 and 008385b0); every binder in the unit binds Ego_r + FableWin ??0CThing@@IAE@K@Z (already tabled, witness 004ca1d0) and the self moves to IAE
+delete	??1CThing@@UAE@XZ	004c8310	00836a50	agent BEH24 u4C9030 (T3 nf310 line 1030): 0x00836A50 now binds ??1CThing@@MAE@XZ (tabled, witness 00838740), the 0x004C8310 self
+delete	?FreeSelf@CThingPhysical@@QAEXXZ	004c73b0	005297d0	agent BEH24 u4C9030 (rsPC, BEH22): the thin ??_GCThingPhysical binds ??3CThing@@KIXPAX@Z, already tabled at 004c73b0 (witness 005298c0)
+delete	?Set@Component@NFactory008385b0@@QAEXM@Z	00749800	008385b0	agent BEH24 u4C9030 (Create port): made-up; the call binds Ego_r + FableWin ?SetDistanceCanBeHeardFrom@CTCNoise@@QAEXM@Z, the respelt 0x00749800 self
+add	?SetDistanceCanBeHeardFrom@CTCNoise@@QAEXM@Z	00749800	008385b0	agent BEH24 u4C9030 (Create port): Ego_r 0x0075B880 + FableWin 0x025990D0; 0x00749800's self in the same run
+delete	?global@NFactory008385b0@@3PAUGlobal@1@A	013b8a1c	008385b0	agent BEH24 u4C9030 (Create port): made-up; 0x013B8A1C is ?PCurrentThingManager@CThing@@0PAVCThingManager@@A (tabled), which the port binds
+add	??1CThingSoundEmitter@@UAE@XZ	00836a50	00836c10	agent BEH24 u4C9030: the respelt thin ??_GCThingSoundEmitter (and the ctor TU's copy) calls the destructor 0x00836A50, its self

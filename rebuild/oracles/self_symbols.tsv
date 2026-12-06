@@ -2755,7 +2755,7 @@ address	symbol	status	leaf_given
 004c8da0	?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z	RELOCATION_MATCH	?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z
 004c8e50	?SetAsDrawable@CThing@@UAEX_N@Z	RELOCATION_MATCH	SetAsDrawable
 004c8fb0	?CopyTCIfExists@CThing@@QAEXABVCTCBase@@@Z	RELOCATION_MATCH	CopyTCIfExists
-004c9030	??0CThing@@QAE@K@Z	RELOCATION_MATCH	??0CThing
+004c9030	??0CThing@@IAE@K@Z	RELOCATION_MATCH	??0CThing@@IAE@K@Z
 004c9690	?InitialActivate@CThing@@UAEXXZ	RELOCATION_MATCH	?InitialActivate@CThing@@UAEXXZ
 004c97b0	?OnInitialActivate@CThing@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CThing
 004c9d20	?FrameUpdate@CThing@@QAEXXZ	RELOCATION_MATCH	FrameUpdate
@@ -4484,7 +4484,7 @@ address	symbol	status	leaf_given
 005290e0	??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@EV?$allocator@E
 00529230	?_M_copy@CDeadEntityTree@@QAEPAUSDeadEntityNode@@PAU2@0@Z	RELOCATION_MATCH	_M_copy
 005295b0	??4?$vector@EV?$allocator@E@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@E
-005296b0	??0CThingPhysical@@QAE@K@Z	RELOCATION_MATCH	??0CThingPhysical
+005296b0	??0CThingPhysical@@QAE@K@Z	RELOCATION_MATCH	??0CThingPhysical@@QAE@K@Z
 005297a0	?IsFragile@CThingPhysical@@UBE_NXZ	MATCH	?IsFragile@CThingPhysical@@UBE_NXZ
 005297f0	?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ	MATCH	?PeekPMaterial@CThingPhysical@@UBE?AV?$CDefPointer@$$CBVCMaterialDef@@@@XZ
 005298c0	??_GCThingGameObject@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingGameObject@@UAEPAXI@Z
@@ -12396,10 +12396,10 @@ address	symbol	status	leaf_given
 00835b90	?PeekDefinition@CThingDeadCreature@@IBEABVCThingCreatureDef@@XZ	RELOCATION_MATCH	?PeekDefinition@CThingDeadCreature@@IBEABVCThingCreatureDef@@XZ
 00835c20	??0CThingDeadCreature@@QAE@XZ	RELOCATION_MATCH	??0CThingDeadCreature
 00836680	?ScalarDeletingDestructor@CThingDeadCreature@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00836780	?WorldUpdate@CThingSoundEmitter@@QAEEXZ	RELOCATION_MATCH	WorldUpdate
-008367b0	??0CThingSoundEmitter@@QAE@XZ	RELOCATION_MATCH	??0CThingSoundEmitter
-00836bd0	?DrawIsDrawable@CThingSoundEmitter@@QAE_NXZ	MATCH	DrawIsDrawable
-00836c10	?ScalarDeletingDestructor@CThingSoundEmitter@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00836780	?WorldUpdate@CThingSoundEmitter@@UAE_NXZ	RELOCATION_MATCH	?WorldUpdate@CThingSoundEmitter@@UAE_NXZ
+008367b0	??0CThingSoundEmitter@@QAE@XZ	RELOCATION_MATCH	??0CThingSoundEmitter@@QAE@XZ
+00836bd0	?DrawIsDrawable@CThingSoundEmitter@@UBE_NXZ	MATCH	?DrawIsDrawable@CThingSoundEmitter@@UBE_NXZ
+00836c10	??_GCThingSoundEmitter@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingSoundEmitter@@UAEPAXI@Z
 00836d00	??1CThingTrackNode@@UAE@XZ	RELOCATION_MATCH	??1CThingTrackNode
 00836da0	?PeekTrackStartNode@CThingTrackNode@@QBEPBV1@XZ	MATCH	?PeekTrackStartNode@CThingTrackNode@@QBEPBV1@XZ
 00836ee0	?SetTrackName@CThingTrackNode@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	SetTrackName
@@ -29249,3 +29249,9 @@ address	symbol	status	leaf_given
 0053fc20	??_ECScrollingViewport@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECScrollingViewport@NUISystem@@WBI@AEPAXI@Z
 0053fc30	??_GCScrollingViewport@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCScrollingViewport@NUISystem@@UAEPAXI@Z
 0041c580	?SetPreventObserving@CObserver@NUISystem@@UAEX_N@Z	MATCH	?SetPreventObserving@CObserver@NUISystem@@UAEX_N@Z
+004c8310	??1CThing@@MAE@XZ	RELOCATION_MATCH	??1CThing@@MAE@XZ
+004cd3e0	??_GCThing@@MAEPAXI@Z	RELOCATION_MATCH	??_GCThing@@MAEPAXI@Z
+005297d0	??_GCThingPhysical@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingPhysical@@UAEPAXI@Z
+006a5d50	??1CThingPhysical@@UAE@XZ	RELOCATION_MATCH	??1CThingPhysical@@UAE@XZ
+00749800	?SetDistanceCanBeHeardFrom@CTCNoise@@QAEXM@Z	MATCH	?SetDistanceCanBeHeardFrom@CTCNoise@@QAEXM@Z
+00836a50	??1CThingSoundEmitter@@UAE@XZ	RELOCATION_MATCH	??1CThingSoundEmitter@@UAE@XZ

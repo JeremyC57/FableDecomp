@@ -1,0 +1,32 @@
+addr       parity           behav  name
+004c8310   RELOCATION_MATCH PASS   ~CThing
+004c9030   RELOCATION_MATCH PASS   CThing
+004cd3e0   WARN STANDIN_LEAF ??_GCThing@@MAEPAXI@Z (catalog CThing::`scalar_deleting_destructor'; names another function)
+004cd3e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005296b0   RELOCATION_MATCH PASS   CThingPhysical
+005297d0   WARN STANDIN_LEAF ??_GCThingPhysical@@UAEPAXI@Z (catalog CThingPhysical::`scalar_deleting_destructor'; names another function)
+005297d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006a5d50   RELOCATION_MATCH PASS   ~CThingPhysical
+00749800   MATCH            PASS   SetDistanceCanBeHeardFrom
+00836780   RELOCATION_MATCH PASS   WorldUpdate
+008367b0   RELOCATION_MATCH PASS   CThingSoundEmitter
+00836a50   RELOCATION_MATCH PASS   ~CThingSoundEmitter
+00836bd0   MATCH            PASS   DrawIsDrawable
+00836c10   WARN STANDIN_LEAF ??_GCThingSoundEmitter@@UAEPAXI@Z (catalog CThingSoundEmitter::`scalar_deleting_destructor'; names another function)
+00836c10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008385b0   RELOCATION_MATCH PASS   Create
+
+WINS: 13
+  004c8310 RELOCATION_MATCH CThing::??1CThing@@MAE@XZ
+  004c9030 RELOCATION_MATCH CThing::??0CThing@@IAE@K@Z
+  004cd3e0 RELOCATION_MATCH CThing::??_GCThing@@MAEPAXI@Z
+  005296b0 RELOCATION_MATCH CThingPhysical::??0CThingPhysical@@QAE@K@Z
+  005297d0 RELOCATION_MATCH CThingPhysical::??_GCThingPhysical@@UAEPAXI@Z
+  006a5d50 RELOCATION_MATCH CThingPhysical::??1CThingPhysical@@UAE@XZ
+  00749800 MATCH CTCNoise::?SetDistanceCanBeHeardFrom@CTCNoise@@QAEXM@Z
+  00836780 RELOCATION_MATCH CThingSoundEmitter::?WorldUpdate@CThingSoundEmitter@@UAE_NXZ
+  008367b0 RELOCATION_MATCH CThingSoundEmitter::??0CThingSoundEmitter@@QAE@XZ
+  00836a50 RELOCATION_MATCH CThingSoundEmitter::??1CThingSoundEmitter@@UAE@XZ
+  00836bd0 MATCH CThingSoundEmitter::?DrawIsDrawable@CThingSoundEmitter@@UBE_NXZ
+  00836c10 RELOCATION_MATCH CThingSoundEmitter::??_GCThingSoundEmitter@@UAEPAXI@Z
+  008385b0 RELOCATION_MATCH CThingNoise::?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z

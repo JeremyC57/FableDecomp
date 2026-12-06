@@ -1,0 +1,14 @@
+
+00000000 <??_GCThingPhysical@@UAEPAXI@Z>:
+       0:      	push	esi
+       1:      	mov	esi, ecx
+       3:      	call	0x8 <??_GCThingPhysical@@UAEPAXI@Z+0x8>
+			00000004:  IMAGE_REL_I386_REL32	??1CThingPhysical@@UAE@XZ
+       8:      	test	byte ptr [esp + 0x8], 0x1
+       d:      	je	0x16 <??_GCThingPhysical@@UAEPAXI@Z+0x16>
+       f:      	mov	ecx, esi
+      11:      	call	0x16 <??_GCThingPhysical@@UAEPAXI@Z+0x16>
+			00000012:  IMAGE_REL_I386_REL32	??3CThing@@KIXPAX@Z
+      16:      	mov	eax, esi
+      18:      	pop	esi
+      19:      	ret	0x4

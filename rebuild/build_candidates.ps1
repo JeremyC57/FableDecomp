@@ -66509,7 +66509,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00749800'
-        Module = '_global'
+        Module = 'CTCNoise'
         Source = '00/74/AddExclusiveObserver_AddExclusiveObserver_00749800.cpp'
         TestSource = '00/74/AddExclusiveObserver_AddExclusiveObserver_00749800_test.cpp'
         PassPattern = 'OK_00749800'

@@ -1,0 +1,31 @@
+
+00000000 <??_GCThingPhysical@@UAEPAXI@Z>:
+       0:      	push	esi
+       1:      	mov	esi, ecx
+       3:      	mov	dword ptr [esi], 0x0
+			00000005:  IMAGE_REL_I386_DIR32	??_7CThingPhysical@@6B@
+       9:      	mov	ecx, dword ptr [0x0]
+			0000000b:  IMAGE_REL_I386_DIR32	?PCurrentThingManager@CThing@@0PAVCThingManager@@A
+       f:      	push	esi
+      10:      	call	0x15 <??_GCThingPhysical@@UAEPAXI@Z+0x15>
+			00000011:  IMAGE_REL_I386_REL32	?RemoveFromPhysicalList@CThingManager@@QAEXAAVCThingPhysical@@@Z
+      15:      	lea	ecx, [esi + 0xa8]
+      1b:      	call	0x20 <??_GCThingPhysical@@UAEPAXI@Z+0x20>
+			0000001c:  IMAGE_REL_I386_REL32	??1CBaseIntelligentPointer@@UAE@XZ
+      20:      	lea	ecx, [esi + 0xa0]
+      26:      	call	0x2b <??_GCThingPhysical@@UAEPAXI@Z+0x2b>
+			00000027:  IMAGE_REL_I386_REL32	??1CBaseIntelligentPointer@@UAE@XZ
+      2b:      	lea	ecx, [esi + 0x98]
+      31:      	call	0x36 <??_GCThingPhysical@@UAEPAXI@Z+0x36>
+			00000032:  IMAGE_REL_I386_REL32	??1?$_List_base@VCHealthOverTimeHelper@CThingPhysical@@V?$allocator@VCHealthOverTimeHelper@CThingPhysical@@@std@@@std@@QAE@XZ
+      36:      	mov	ecx, esi
+      38:      	call	0x3d <??_GCThingPhysical@@UAEPAXI@Z+0x3d>
+			00000039:  IMAGE_REL_I386_REL32	??1CThing@@MAE@XZ
+      3d:      	test	byte ptr [esp + 0x8], 0x1
+      42:      	je	0x4b <??_GCThingPhysical@@UAEPAXI@Z+0x4b>
+      44:      	mov	ecx, esi
+      46:      	call	0x4b <??_GCThingPhysical@@UAEPAXI@Z+0x4b>
+			00000047:  IMAGE_REL_I386_REL32	??3CThing@@KIXPAX@Z
+      4b:      	mov	eax, esi
+      4d:      	pop	esi
+      4e:      	ret	0x4

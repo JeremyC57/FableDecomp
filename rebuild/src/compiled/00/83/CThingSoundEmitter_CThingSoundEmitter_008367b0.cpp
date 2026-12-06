@@ -1,60 +1,43 @@
-// CThingSoundEmitter::CThingSoundEmitter() -- CThing(type 6) base, zeroed sound object / attach flags, the attached-thing intelligent pointer; kill-on-level-unload cleared when the engine's slot-9 query says false
-// Leaf: ??0CThingSoundEmitter
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
-// Naming wave 18: the global stand-in g_pEngine (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
-// Retail: Fable.exe 0x008367B0, 89 bytes. Vtables: CThingSoundEmitter 0x01272C24, CIntelligentPointer<const CThing>
-// 0x01237F1C.
-// Callees: CThing::CThing(unsigned long) 0x004C9030, CBaseIntelligentPointer::CBaseIntelligentPointer
-// 0x00A01B10, slot 9 (+0x24) of the engine singleton 0x013B86A0, CThing::SetToKillOnLevelUnload(bool)
-// 0x004C9C40.
-// Retail layout (Ego_r.pdb is packed here and lacks the +0x98 sound object; its members sit 0x0c higher):
-// sound object +0x98, AttachedToThing +0x9c, PAttachedThing +0x9d (unaligned: `#pragma pack(1)`),
-// ContinuePlayingAfterAttachedThingDeath +0xa5, Pos +0xa6. Local model.
-// Shape: init-list members in declaration order around the intelligent pointer, whose inline derived
-// constructor stores its own vtable after the out-of-line base constructor (`mov [edi],1237F1Ch`); the
-// member address is kept in edi; the engine query is a body `if`.
-class CThing { public:
-    virtual void v000();
-    unsigned char _pad04[0x94];
-    CThing(unsigned long thingType);                     // 0x004C9030
-    void SetToKillOnLevelUnload(bool kill);              // 0x004C9C40
-};
-
-class CMainGameComponent {
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-private: public:
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003();
-    virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
-    virtual void v008();
-    virtual bool IsLevelPersistent();                    // slot 9 (+0x24)
-};
-
-#pragma pack(push, 1)
+// CThingSoundEmitter::CThingSoundEmitter() -- CThing(type 6) base, the sound emitter / attach flags cleared, the attached-thing intelligent pointer;
+//   kill-on-level-unload cleared when the editor is not active
+// Leaf: ??0CThingSoundEmitter@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008367B0, 89 bytes, thiscall. Stores ??_7CThingSoundEmitter@@6B@ 0x01272C24 (46 slots) and the
+//   CIntelligentPointer<const CThing> vftable 0x01237F1C after the out-of-line CBaseIntelligentPointer ctor 0x00A01B10; then
+//   CMainGameComponent slot 9 IsEditorActive (+0x24) and CThing::SetToKillOnLevelUnload(false) 0x004C9C40.
+// Port (agent BEH24, 2026-12-06, the 0x004C9030 unit): the local CThing / CMainGameComponent / CThingSoundEmitter models replaced by the shared
+//   headers. The base ctor binds ??0CThing@@IAE@K@Z (protected, Ego_r + FableWin) through FABLE_RETAIL_CTHING_CLASSTYPE_CTOR (was the public QAE
+//   alias of the local model). The ctor is user-declared public in Ego_r + FableWin (FABLE_RETAIL_CTHINGSOUNDEMITTER_CTOR, R1). This TU emits
+//   ??_7CThingSoundEmitter with retail's slots through FABLE_RETAIL_CTHING_ORIGINAL_VTABLE + the class's overrides (slot 8 OnCreate and the
+//   destructor in _SOUNDEMITTER; slots 19 / 21 / 27 in the new _OVERRIDES) and its ??_GCThingSoundEmitter (retail 0x00836C10: the call form,
+//   ~CThingSoundEmitter 0x00836A50 then CThing::operator delete 0x004C73B0, both out of this TU's reach). The slot-9 engine query is
+//   CMainGameComponent::IsEditorActive (vtable 0x0122F180 slot 9, Ego_r ?IsEditorActive@CMainGameComponent@@UBE_NXZ; was the made-up
+//   IsLevelPersistent of the local model).
+// Shape: init-list members in declaration order around the intelligent pointer (the member address kept in edi); the engine query is a body `if`.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS_CTOR
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-
-struct CSoundPlayer;
-#include "engine/C3DVector.h"
-
-class CThingSoundEmitter : public CThing { public:
-    CSoundPlayer*               m_pSoundPlayer;          // +0x98
-    bool                        AttachedToThing;         // +0x9c
-    CIntelligentPointer<const CThing> PAttachedThing;          // +0x9d
-    bool                        ContinuePlayingAfterAttachedThingDeath;   // +0xa5
-    C3DVector                   Pos;                     // +0xa6
-    CThingSoundEmitter();
-};
-#pragma pack(pop)
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CTHING_DTOR
+#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
+#define FABLE_RETAIL_CTHING_OPERATORDELETE
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_EDITOR
+#define FABLE_RETAIL_CTHINGSOUNDEMITTER_CTOR
+#define FABLE_RETAIL_CTHINGSOUNDEMITTER_SOUNDEMITTER
+#define FABLE_RETAIL_CTHINGSOUNDEMITTER_MEMBERS
+#define FABLE_RETAIL_CTHINGSOUNDEMITTER_OVERRIDES
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CThingSoundEmitter.h"
 
 CThingSoundEmitter::CThingSoundEmitter()
-    : CThing(6), m_pSoundPlayer(0), AttachedToThing(false), ContinuePlayingAfterAttachedThingDeath(false)
+    : CThing(6), PSoundEmitter(0), AttachedToThing(false), ContinuePlayingAfterAttachedThingDeath(false)
 {
-    if (!CMainGameComponent::Get()->IsLevelPersistent())
+    if (!CMainGameComponent::Get()->IsEditorActive())
         SetToKillOnLevelUnload(false);
 }

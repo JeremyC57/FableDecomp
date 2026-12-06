@@ -9450,7 +9450,7 @@ address	name	length	bytes
 00c47ee0	NCreatureMode::CModeBlock::GetAnimFilter	4	8d4134c3
 00c47ef0	NCreatureMode::CModeBlock::GetAnimFilter	4	8d413cc3
 00733230	CTCCombat::SetStartingToBlock	10	8a442404884162c20400
-00749800	_global::SetMember_dword0x44_00749800	10	8b442404894144c20400
+00749800	CTCNoise::SetDistanceCanBeHeardFrom	10	8b442404894144c20400
 0077b070	_global::SetMember_dword0xc_0077b070	10	8b44240489410cc20400
 0079f680	_global::SetMember_dword0xc_0079f680	10	8b44240489410cc20400
 007bed30	_global::SetMember_byte0x66_007bed30	10	8a442404884166c20400

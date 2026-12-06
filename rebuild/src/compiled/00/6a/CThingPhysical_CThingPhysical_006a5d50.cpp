@@ -12,113 +12,38 @@
 //   CThing::PCurrentThingManager 0x013B8A1C (private static, through the protected inline CThing::GetThingManager()),
 //   CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10 (x2), std::_List_base<CThingPhysical::CHealthOverTimeHelper>::
 //   ~_List_base 0x005283C0 (clear inlined, out of line; its ~list thunk 0x00528C40 jumps to it), CThing::~CThing 0x004C8310 (tail).
-// Layout: engine/CThingPhysical.h retail offsets (sizeof 0xC0): HealthOverTimeEffects (list<CHealthOverTimeHelper>, 4) +0x98,
-//   Scale +0x9C, PLastCreator +0xA0, POriginalCreator +0xA8 (CIntelligentPointer<CThingPhysical>, 8 each), MaxHealth +0xB0,
-//   Health +0xB4, CanComeBetweenCameraAndObservedThing +0xB8, the Damageable.. bit-field byte +0xBC. The header flattens the vptr
-//   and CThing has no header, so the polymorphic chain is local over engine/CClass.h's retail opt-in (the landed ~CThingGameObject
-//   0x00838A00 pattern: the header included under a layout name, the size asserted against it); CThing's own members (+0x14 ..
-//   +0x98: UniqueID .. the flag bytes) stay opaque storage.
+// Layout: engine/CThingPhysical.h retail offsets (sizeof 0xC0): HealthOverTimeEffects +0x98, Scale +0x9C, PLastCreator +0xA0, POriginalCreator +0xA8,
+//   MaxHealth +0xB0, Health +0xB4, CanComeBetweenCameraAndObservedThing +0xB8, the bit-field byte +0xBC.
 // Shape: own vtable store, the user body `GetThingManager().RemoveFromPhysicalList(*this);`, the members in reverse order (the
 //   real STLport 4.6 list text: VC7.1 keeps this instantiation's ~_List_base out of line), the base dtor as the tail.
-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CCLASS
-#include "engine/CClass.h"                                 // CClass : CBaseObject : CBaseClass, 0x14 bytes
-#define CThingPhysical CThingPhysicalFields
-#include "engine/CThingPhysical.h"                         // retail offsets / sizeof (flattened vptr)
-#undef CThingPhysical
-
-namespace std {
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
-};
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-};
-template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
-struct _List_node_base {
-    _List_node_base* _M_next;                              // +0x0
-    _List_node_base* _M_prev;                              // +0x4
-};
-template <class _Tp> struct _List_node : public _List_node_base {
-    _Tp _M_data;                                           // +0x8
-};
-template <class _Tp, class _Alloc>
-class _List_base {
-public:
-    typedef _List_node<_Tp> _Node;
-    typedef allocator<_Node> _Node_allocator_type;
-    ~_List_base() { clear(); _M_node.deallocate(_M_node._M_data, 1); }
-    void clear();
-protected:
-    _STLP_alloc_proxy<_Node*, _Node, _Node_allocator_type> _M_node;   // +0x0: the sentinel node
-};
-template <class _Tp, class _Alloc>
-void _List_base<_Tp, _Alloc>::clear()
-{
-    _List_node<_Tp>* __cur = (_List_node<_Tp>*)this->_M_node._M_data->_M_next;
-    while (__cur != this->_M_node._M_data) {
-        _List_node<_Tp>* __tmp = __cur;
-        __cur = (_List_node<_Tp>*)__cur->_M_next;
-        _Destroy(&__tmp->_M_data);
-        this->_M_node.deallocate(__tmp, 1);
-    }
-    this->_M_node._M_data->_M_next = this->_M_node._M_data;
-    this->_M_node._M_data->_M_prev = this->_M_node._M_data;
-}
-template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
-public:
-    ~list() { }
-};
-}   // namespace std
-
-class CBaseObjectPointer;
+// Agent BEH23 (2026-12-06, the 0x004C9030 unit; T3 nf310's 0x006A5D50 binder): off the local CThing / CThingPhysical polymorphic chain (its
+//   public virtual ~CThing bound ??1CThing@@UAE@XZ) onto engine/CThingPhysical.h with the ctor row 0x005296B0's opt-in set, so both TUs see
+//   one CThingPhysical: CThing.h _DTOR (the tail jump binds Ego_r + FableWin ??1CThing@@MAE@XZ, protected) and _GETTHINGMANAGER (the
+//   protected inline GetThingManager), CThingPhysical.h _OVERRIDES (declares ~CThingPhysical) and _HEALTHOVERTIMEEFFECTS.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS_CTOR
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CTHING_DTOR
+#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
+#define FABLE_RETAIL_CTHING_OPERATORDELETE
+#define FABLE_RETAIL_CTHING_MANAGERACCESS
+#define FABLE_RETAIL_CTHING_GETTHINGMANAGER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_CTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL_OVERRIDES
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEHELPER
+#define FABLE_RETAIL_CTHINGPHYSICAL_HEALTHOVERTIMEEFFECTS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-class CThingPhysical;
-class CThingManager {
-public:
-    void RemoveFromPhysicalList(CThingPhysical& thing);    // 0x0051DFE0
-};
-
-class CThing : public CClass {                             // RTTI .?AVCThing@@ : CClass; retail sizeof 0x98 (CThingPhysical members start at +0x98)
-public:
-    virtual ~CThing();                                     // 0x004C8310
-protected:
-    CThingManager& GetThingManager() { return *PCurrentThingManager; }   // Ego_r / FableWin ?GetThingManager@CThing@@IAEAAVCThingManager@@XZ (inline)
-private:
-    static CThingManager* PCurrentThingManager;            // 0x013B8A1C ?PCurrentThingManager@CThing@@0PAVCThingManager@@A
-    unsigned char CThingMembers_[0x98 - 0x14];             // UniqueID +0x18 .. the CThing flag bytes (Ego_r CThing, retail STLport sizes)
-};
-
-class CThingPhysical : public CThing {                     // vtable 0x01244E84, 0xC0 bytes
-public:
-    class CHealthOverTimeHelper {                          // Ego_r.pdb, 8 bytes
-    public:
-        long  FramesLeftForAddingHealth;                   // +0x0
-        float HealthLeftToAdd;                             // +0x4
-    };
-    virtual ~CThingPhysical();
-    std::list<CHealthOverTimeHelper>   HealthOverTimeEffects;     // +0x98
-    float                              Scale;                     // +0x9c
-    CIntelligentPointer<CThingPhysical> PLastCreator;             // +0xa0
-    CIntelligentPointer<CThingPhysical> POriginalCreator;         // +0xa8
-    float                              MaxHealth;                 // +0xb0
-    float                              Health;                    // +0xb4
-    long                               CanComeBetweenCameraAndObservedThing;   // +0xb8
-    unsigned char                      Damageable : 1;            // +0xbc
-    unsigned char                      Killable : 1;
-    unsigned char                      RespondToHits : 1;
-    unsigned char                      EvadeAllHits : 1;
-    unsigned char                      NegateAllHits : 1;
-    unsigned char                      AbleToBeEngagedInCombat : 1;
-};
-FABLE_STATIC_ASSERT(sizeof(CThingPhysical) == sizeof(CThingPhysicalFields));
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTHINGMANAGER
+#define FABLE_RETAIL_CTHINGMANAGER_REMOVEFROMPHYSICALLIST
+#include "fable_string.h"
+#include "engine/CThingPhysical.h"
+#include "engine/CThingManager.h"
 
 CThingPhysical::~CThingPhysical()
 {

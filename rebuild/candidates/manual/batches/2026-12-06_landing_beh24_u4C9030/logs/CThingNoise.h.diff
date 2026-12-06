@@ -1,0 +1,15 @@
+--- a/rebuild/include/engine/CThingNoise.h
++++ b/rebuild/include/engine/CThingNoise.h
+@@ -45,6 +45,12 @@
+     virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo & p0);  // slot 36 0x00838560
+ private:
+ #endif
++#ifdef FABLE_RETAIL_CTHINGNOISE_CONSTRUCTFROMPARAMS   // agent BEH24 (row 0x008385B0 CThingNoise::Create): Ego_r.pdb 0x0082C380 + FableWin.pdb 0x02802430
++// ?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z (private; retail out of line at 0x00838580, inlined into Create 0x008385B0 in the same TU).
++// Create itself is declared by FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION below. Declaration only, no layout change.
++private:
++    bool ConstructFromParams(long defIndex, const C3DVector& position);     // 0x00838580
++#endif
+ #ifdef FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
+ // Evidence: both original PDB types and donor026fd4f0; native007c1000 accesses.
+ public:

@@ -1,0 +1,2 @@
+address	wrong landed spelling	right spelling	sources
+005296b0	??0CThing@@QAE@J@Z (bound by the local models of landed rows 0x00529B00, 0x007031C0, 0x00837C70; untabled)	??0CThingPhysical@@QAE@K@Z	Ego_r + FableWin ??0CThingPhysical@@QAE@K@Z; the 0x005296B0 self (landed); pairs.py on the HEAD objects: each call's retail target is 0x005296B0, not 0x004C9030. Pre-existing, outside the unit: the callers need a port (not respelt here)

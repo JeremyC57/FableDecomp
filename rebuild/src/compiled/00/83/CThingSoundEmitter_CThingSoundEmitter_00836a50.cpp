@@ -17,10 +17,35 @@
 // Model (agentSND2, 2026-11-10): the shared engine/CThingSoundEmitter.h with the opt-ins FABLE_RETAIL_CTHINGSOUNDEMITTER_SOUNDEMITTER
 //   (+0x98 PSoundEmitter, the virtual destructor) and _MEMBERS (PAttachedThing / Pos typed, packed), engine/CASoundManager.h's
 //   PSoundManager and slot 5 DestroyPEmitter; was a local CSoundSystem::ReleaseSoundObject stand-in and a local class model.
+// Agent BEH23 (2026-12-06, the 0x004C9030 unit; T3 nf310 lines 1016 / 1030, 0x00836A50 binder): CThing.h FABLE_RETAIL_CTHING_DTOR declares
+//   the protected virtual ~CThing (Ego_r + FableWin ??1CThing@@MAE@XZ), so the base-destructor call binds it at 0x004C8310 in place of the
+//   implicit ??1CThing@@UAE@XZ this TU used to emit itself as a COMDAT (with its member destructors: those COMDATs, no retail home here, go).
+// Agent BEH24 (2026-12-06, the 0x004C9030 unit; T3 nf310 line 1030, landing beh23_rsN ruling 1): the TU sees the ctor row 0x008367B0's
+//   class (the same opt-in set: CThing FABLE_RETAIL_CTHING_ORIGINAL_VTABLE / _ORIGINAL_SAVE / _CLASSTYPE_CTOR / _OPERATORDELETE / _MOREACCESS,
+//   CThingSoundEmitter _CTOR / _OVERRIDES, CMainGameComponent _EDITOR), so the vftable it emits is retail's 46-slot ??_7CThingSoundEmitter
+//   0x01272C24 (was a 4-slot table: GATE2 BAD) and its ??_GCThingSoundEmitter is the 28-byte call form of retail 0x00836C10: VC7.1 does not
+//   inline this destructor there (retail's own TU holds both, 0x00836A50 and 0x00836C10). The destructor bytes are unchanged (EQ 115).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCLASS_CTOR
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_ORIGINAL_SAVE
+#define FABLE_RETAIL_CTHING_DTOR
+#define FABLE_RETAIL_CTHING_CLASSTYPE_CTOR
+#define FABLE_RETAIL_CTHING_OPERATORDELETE
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_EDITOR
+#define FABLE_RETAIL_CTHINGSOUNDEMITTER_CTOR
 #define FABLE_RETAIL_CTHINGSOUNDEMITTER_SOUNDEMITTER
 #define FABLE_RETAIL_CTHINGSOUNDEMITTER_MEMBERS
+#define FABLE_RETAIL_CTHINGSOUNDEMITTER_OVERRIDES
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CMainGameComponent.h"
 #include "engine/CASoundManager.h"
 #include "engine/CThingSoundEmitter.h"
 

@@ -1,0 +1,16 @@
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -2416,6 +2416,13 @@
+     reference operator[](size_t pos) { return reference(*this,pos); }
+     bool operator[](size_t pos) const { return _Unchecked_test(pos); }
+ #endif
++#ifdef FABLE_RETAIL_STLP_BITSET_CTOR
++    // Per-TU opt-in (agent BEH19, 2026-12-06, rsC row 0x004C9030 CThing::CThing): the STLport 4.6 _bitset.h default constructor,
++    // `_Base_bitset() { _M_do_reset(); }` (`memset(_M_w, 0, _Nw * sizeof(_WordT))`) under `bitset() {}`, folded into bitset here so no line
++    // above the header's abort() (__stl_throw_out_of_range) moves. Retail expands it inline in CThing's member-init order: 0x004C904E
++    // `xor edx,edx ; lea eax,[esi+20h]` then nine dword stores of edx (bitset<274>, 9 words). No layout change.
++    bitset() { memset(this->_M_w, 0, sizeof(this->_M_w)); }
++#endif
+ };
+ #ifdef FABLE_RETAIL_STLP_BITSET_TEST_OWNER_PASS27
+ // Keep the genuine bitset<274>::test body in its speed-mode owner's compile context.
