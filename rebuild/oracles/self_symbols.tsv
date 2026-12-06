@@ -28713,7 +28713,7 @@ address	symbol	status	leaf_given
 009285d0	?Act@CAIStateGroup_BanditPlayDice@@MAE?AW4EAIActionReturn@@XZ	RELOCATION_MATCH	?Act@CAIStateGroup_BanditPlayDice@@MAE?AW4EAIActionReturn@@XZ
 00948d40	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00J@Z	RELOCATION_MATCH	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00J@Z
 00948ef0	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00M@Z	RELOCATION_MATCH	?PlayAnims@CAIStateGroup_GoToPub@@QAE_NABVCCharString@@00M@Z
-00957a20	?UpdateEmote@CAIStateGroupBehaviourBaseMethods@@QAE_NXZ	RELOCATION_MATCH	?UpdateEmote@CAIStateGroupBehaviourBaseMethods@@QAE_NXZ
+00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	RELOCATION_MATCH	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ
 00969ae0	?OnReplace@CAIStateGroup_SleepOnFloor@@UAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_SleepOnFloor@@UAEXXZ
 0096f050	?Update@CAIStateGroup_MinionBehaviourSad@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionBehaviourSad@@UAEXXZ
 0096f570	?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	RELOCATION_MATCH	?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
