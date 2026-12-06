@@ -1,6 +1,6 @@
 # Full-decompilation coverage dashboard
 
-Generated: `2026-12-06T01:20:57+00:00`
+Generated: `2026-12-06T01:27:05+00:00`
 
 ## Landed reconstruction (live)
 
@@ -8,7 +8,7 @@ From `rebuild/oracles/auto-re-candidates.tsv` and `rebuild/build_candidates.ps1`
 
 | Measure | Landed | Denominator | Coverage | Meaning |
 |---|---:|---:|---:|---|
-| Original catalog functions landed, genuine C++ | 49,393 | 49,666 | 99.450% | Byte-matching C++ (no hand-written asm bake; `retail_asm` and `toolchain_library` rows included) for the original analysis catalog |
+| Original catalog functions landed, genuine C++ | 49,295 | 49,568 | 99.449% | Byte-matching C++ (no hand-written asm bake; `retail_asm` and `toolchain_library` rows included) for the original analysis catalog |
 | All known functions landed, genuine C++ | 57,629 | 57,954 | 99.439% | Adds the gap-scan and boundary functions found later |
 | Retail function bytes reproduced, genuine C++ | 9,673,093 | 10,035,821 | 96.386% | Landed row lengths over landed + unlanded (unlanded sized to the next function start, capped at 64 KB) |
 | Retail `.text` bytes reproduced, genuine C++ | 9,673,093 | 14,858,408 | 65.102% | Against the whole `.text` section (includes padding and inline data) |
@@ -64,7 +64,7 @@ Written by `tools/bootstrap_rebuild_tree.py` (the Windows pipeline). The Linux l
 
 ## Interpretation
 
-The reverse-engineering database is near complete. Landed byte-matching C++ covers 99.450% of the original catalog by function count but 96.386% by function bytes: the functions left are the large ones. Auto-RE output is deliberately not counted as reconstructed source until it compiles.
+The reverse-engineering database is near complete. Landed byte-matching C++ covers 99.449% of the original catalog by function count but 96.386% by function bytes: the functions left are the large ones. Auto-RE output is deliberately not counted as reconstructed source until it compiles.
 
 The clean-decompile sweep predates later function discovery, so its denominator is 49,082 while the current catalog contains 49,568 functions. The dashboard does not silently extrapolate the missing 486 measurements.
 

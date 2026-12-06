@@ -29,5 +29,5 @@ print('won',len(won),'differ',len(dif),'proven labels',len(out)-1)
 cs={l.split('\t')[0].lower() for l in open('rebuild/oracles/auto-re-candidates.tsv') if not l.startswith('address')}
 rows=list(csv.DictReader(open('rebuild/manifest/functions.tsv'),delimiter='\t'))
 z=lambda a:a.lower().replace('0x','').zfill(8)
-allf={z(r['address']) for r in rows}; orig={z(r['address']) for r in rows if r['agent_source'] not in('gapscan','boundary')}
+allf={z(r['address']) for r in rows}; orig={z(r['address']) for r in rows if r['agent_source'] not in('gapscan','boundary','function_partition')}
 a=len(cs&allf);o=len(cs&orig);print(f'COVERAGE rows={len(cs)} all={a} ({100*a/len(allf):.1f}%) orig={o} ({100*o/len(orig):.1f}%) left={len(allf)-a}')

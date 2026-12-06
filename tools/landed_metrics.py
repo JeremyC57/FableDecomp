@@ -10,7 +10,7 @@ pipeline) and has not tracked landings since 2026-09-07, so the dashboard takes 
 Counts:
   catalog_rows            rows in auto-re-candidates.tsv
   known_functions         rows in rebuild/manifest/functions.tsv (catalog + gap-scan + boundary rows)
-  original_functions      the original analysis catalog (agent_source not gapscan / boundary)
+  original_functions      the original analysis catalog (agent_source not gapscan / boundary / function_partition)
   landed_known / landed_original   catalog rows inside each denominator
   genuine / retail_asm / toolchain_library / asm_bake  purity class of each landed row's source (crawl/purity.py);
                           retail_asm and toolchain_library (VC7.1 library bytes, docs/pipeline/LIBRARY_SIGNATURES.md)
@@ -116,7 +116,7 @@ def compute_sets() -> dict:
             a = addr(r["address"])
             known.add(a)
             starts.append(int(a, 16))
-            if r.get("agent_source", "") not in ("gapscan", "boundary"):
+            if r.get("agent_source", "") not in ("gapscan", "boundary", "function_partition"):
                 original.add(a)
     kinds = {}
     library_source = set()
