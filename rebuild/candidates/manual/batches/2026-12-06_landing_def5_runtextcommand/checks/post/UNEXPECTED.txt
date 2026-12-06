@@ -1,0 +1,4 @@
+post: 009ec710: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?IsInQuotes@CStringParser@@QAE_NXZ
+post: 009ec710: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+post: 009ec710: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	42	-	n	n	?SetString@CConsoleCommandLine@@AAEXABVCCharString@@@Z
+post: 009ec710: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004046b0	b	pickany	5	62	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ

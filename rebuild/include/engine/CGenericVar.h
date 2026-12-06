@@ -33,6 +33,12 @@ public:
     // No layout change.
     CCharString GetString() const { return ValString; }
 #endif
+#ifdef FABLE_RETAIL_CGENERICVAR_GET_CHARSTRING
+    // Opt-in (agent DEF, 2026-12-06, row 0x00419CE0 NGlobalConsole::ConsoleActivateQuest): FableWin.pdb 0x018BED60
+    // ?Get@CGenericVar@@QBEXAAVCCharString@@@Z (one PDB; inline in Ego_r.pdb and in retail): the caller's string is assigned from ValString
+    // (+8) in place (`add ecx,8 ; push ecx ; lea ecx,[local] ; call CCharString::operator= 0x0099EFB0`, 0x00419CFC). No layout change.
+    void Get(CCharString& value) const { value = ValString; }
+#endif
 protected:
     EGenericVarType Type;
     CCharString ValString;

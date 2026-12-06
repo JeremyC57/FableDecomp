@@ -33,6 +33,11 @@ public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_IN_GAME_MENU; }
     bool IsOpen() const { return InGameMenuOpen; }
     bool VerifySignatureCached(const CWideString&);                  // 0x0047ED0A
+#ifdef FABLE_RETAIL_CTCINGAMEMENU_CLOSEINGAMEMENU
+    // Opt-in (agent DEF, 2026-12-06, row 0x006362D0 CPlayer::UninitModeNavigateInGameMenu): Ego_r.pdb + FableWin.pdb
+    // ?CloseInGameMenu@CTCInGameMenu@@QAEXXZ (public), out of line at 0x0047D78B (landed, this spelling). Declaration only.
+    void CloseInGameMenu();                                          // 0x0047D78B
+#endif
 #ifdef FABLE_RETAIL_CTCINGAMEMENU_CLOSEPC
     // NF62 opt-in (2026-11-17, row 0x00587847 CTCInventory::ClosePCInventory): Ego_r.pdb ?CloseInGameMenuPC@CTCInGameMenu@@QAEX_N@Z (public),
     // out of line at 0x0047DBB8 (the landed row). Declaration only.

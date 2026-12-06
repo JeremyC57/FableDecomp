@@ -90,6 +90,11 @@ public:
     // default path; this opt-in supplies the inline definition below the class.
 #endif
     unsigned long GetLine() const { return CursorPos.Line; }
+#ifdef FABLE_RETAIL_CSTRINGPARSER_ISINQUOTES
+    // Opt-in (agent DEF, 2026-12-06, row 0x009EC710 CConsole::RunTextCommand): FableWin.pdb 0x030573E0 ?IsInQuotes@CStringParser@@QAE_NXZ
+    // (one PDB: inline in Ego_r.pdb and in retail, which reads CursorPos.InQuotes in place, 0x009EC7A3). Body only.
+    bool IsInQuotes() { return CursorPos.InQuotes; }
+#endif
     EParsedItemType PeekNextItemType();
     bool ReadNextItem(CParsedItem&);
 #ifdef FABLE_RETAIL_CSTRINGPARSER_PEEKNEXTITEM

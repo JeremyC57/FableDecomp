@@ -1,0 +1,2 @@
+address	unit	kind	note
+005ac0fe	005ac0fe	-	CWorld::EAOpenPCWantedTradingMenu 0x0062C890 (agent DEF batches/b14 payload.json) calls it

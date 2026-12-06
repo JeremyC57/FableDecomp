@@ -1,0 +1,5 @@
+addr       parity           behav  name
+009ec710   RELOCATION_MATCH PASS   RunTextCommand
+
+WINS: 1
+  009ec710 RELOCATION_MATCH CConsole::?RunTextCommand@CConsole@@QAEXABVCCharString@@@Z

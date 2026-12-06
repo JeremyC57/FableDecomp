@@ -18217,7 +18217,7 @@ address	symbol	status	leaf_given
 009eb430	?RunCommandLine@CConsole@@AAEXXZ	RELOCATION_MATCH	?RunCommandLine@CConsole@@AAEXXZ
 009eb590	?ConsoleConsoleListContainingString@CConsole@X_009eb590@@SIXAAU12@ABU?$vector@UCGenericVar@X_009eb590@@@std@2@@Z	RELOCATION_MATCH	ConsoleConsoleListContainingString
 009ebd90	?PushBack_dword_009ebd90@CRetailVector_dword@@QAEXABJ@Z	RELOCATION_MATCH	PushBack_dword_009ebd90
-009ec710	?RunTextCommand@CConsole_Retail@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	RunTextCommand
+009ec710	?RunTextCommand@CConsole@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	?RunTextCommand@CConsole@@QAEXABVCCharString@@@Z
 009ecd80	??0CConsole@@QAE@XZ	RELOCATION_MATCH	??0CConsole
 009ee100	?UninitFillN_CGenericVar_009ee100@@YIPAVCGenericVar@@PAV1@IABV1@ABU__false_type@@@Z	RELOCATION_MATCH	UninitFillN_CGenericVar_009ee100
 009ee390	?CConsoleCommandLine_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -29194,3 +29194,5 @@ address	symbol	status	leaf_given
 008e78c0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z	RELOCATION_MATCH	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z
 0066e73d	?Close@CManager@NHeroInformationScreens@@QAEXXZ	MATCH	?Close@CManager@NHeroInformationScreens@@QAEXXZ
 008c7600	?Initialise@CCreatureAction_IceTrollIcicleAssaultInto@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_IceTrollIcicleAssaultInto@@UAEXXZ
+005ac0fe	?OpenActualWantedInventoryPC@CTCInventoryTrade@@QAEXXZ	RELOCATION_MATCH	?OpenActualWantedInventoryPC@CTCInventoryTrade@@QAEXXZ
+0049d850	?GetPlayer@CWorld@@IAEPAVCPlayer@@K@Z	RELOCATION_MATCH	?GetPlayer@CWorld@@IAEPAVCPlayer@@K@Z

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ	005a5b31	005ac0fe	the row's jmp target 0x005A5B31 (rel32 at +0x0C); Ego_r.pdb + FableWin.pdb private; the landed row 0x005A5B31's Leaf; no table line binds 0x005A5B31 yet (HEAD's stand-in ?dv_h2_005a5b31@@YIXPAX@Z had none)

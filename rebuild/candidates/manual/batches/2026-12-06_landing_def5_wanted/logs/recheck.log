@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005ac0fe   RELOCATION_MATCH PASS   Dtor_ConstructActualWantedInventoryBase_005ac0fe
+
+WINS: 1
+  005ac0fe RELOCATION_MATCH _global::?OpenActualWantedInventoryPC@CTCInventoryTrade@@QAEXXZ

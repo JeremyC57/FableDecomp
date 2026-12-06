@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?sub_4498c0@@YIXPAX@Z	004498c0	0049d850	the stand-in callee of HEAD's row; the new object binds ?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z 0x004498C0, already in the table (witness 0x00449B20); census: no other landed source names sub_4498c0

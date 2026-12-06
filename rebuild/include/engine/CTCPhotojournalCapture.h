@@ -16,6 +16,21 @@ public:
 public:
  void TakeTheBloodyScreenshot();                                   // 0x0055D4C0
 #endif
+#ifdef FABLE_RETAIL_CTCPHOTOJOURNALCAPTURE_OPENPHOTOJOURNALCAPTURE
+    // Opt-in (agent DEF, 2026-12-06, row 0x00636A80 CPlayer::InitModeTakePhotojournalScreenshot): Ego_r.pdb 0x005D7190
+    // ?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ (public), out of line at 0x0055DDF0 (9 bytes: DiscardScreenShot = false, then
+    // `jmp` CreateScreen 0x0055DC00; Ego_r orders ClosePhotojournalCapture / OnCaptionEntered / OpenPhotojournalCapture, 16 bytes before
+    // GetInterfaceType); one PDB (Ego_r). Landed under the free stand-in ?CEditInputProcessCopyPaste_AddToInterface@@YIXPAVCEditInputProcessCopyPaste@@@Z
+    // (catalog "CEditInputProcessCopyPaste::AddToInterface", propagated): agent DEF NAME_FIXES.tsv. Declaration only.
+public:
+ void OpenPhotojournalCapture();                                   // 0x0055DDF0
+#endif
+#ifdef FABLE_RETAIL_CTCPHOTOJOURNALCAPTURE_DESTROYSCREEN
+    // Opt-in (agent DEF, 2026-12-06, row 0x0062B4D0 CWorld::EAClosePhotoCapture): Ego_r.pdb 0x005D6910 + FableWin.pdb 0x023E2EB0
+    // ?DestroyScreen@CTCPhotojournalCapture@@QAEXXZ (public), out of line at 0x0055D6C0 (landed, this spelling). Declaration only.
+public:
+ void DestroyScreen();                                             // 0x0055D6C0
+#endif
 #ifdef FABLE_RETAIL_PHOTOJOURNAL_CAPTION_PASS29
 public:
  void OnCaptionEntered(const CWideString&);

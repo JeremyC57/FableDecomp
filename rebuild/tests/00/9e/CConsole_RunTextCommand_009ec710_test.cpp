@@ -1,5 +1,5 @@
 // Behaviour test for CConsole::RunTextCommand (0x009EC710): ';'-separated commands run one by one through the
-// front command line; a ';' inside quotes is kept in the command.
+// front command line (SetString / Reset, as engine/CConsoleCommandLine.h); a ';' inside quotes (IsInQuotes) is kept in the command.
 #include <cstdio>
 #include <cstring>
 
@@ -23,10 +23,12 @@ class CStringParser { public:                       // splits at ';', tracking w
         item.String.Buf[n] = 0;
         return true;
     }
+    bool IsInQuotes() { return CursorPos.InQuotes; }
     bool ReadNextItem(CParsedItem& item) { if (*p) { item.String.Buf[0] = *p++; item.String.Buf[1] = 0; return true; } return false; }
 };
 class CConsoleCommandLine { public:
     CCharString CurrentEntry; bool UserEntry; long CursorPosition;
+    void SetString(const CCharString& s) { CurrentEntry = s; CursorPosition = s.GetLength(); }
     void Reset() { CurrentEntry = ""; UserEntry = false; CursorPosition = 0; }
 };
 class CConsole { public:
@@ -43,9 +45,8 @@ void CConsole::RunTextCommand(const CCharString& text)
     CCharString command;
     while (parser.ReadAsStringUntilString(";", item)) {
         command += item.GetString();
-        if (!parser.CursorPos.InQuotes) {
-            FrontCommandLine.CurrentEntry = command;
-            FrontCommandLine.CursorPosition = command.GetLength();
+        if (!parser.IsInQuotes()) {
+            FrontCommandLine.SetString(command);
             RunCommandLine();
             FrontCommandLine.Reset();
             command = "";

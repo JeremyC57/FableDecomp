@@ -1,0 +1,3 @@
+# written 2026-12-06 by agent DEF; measured with a sandbox naming_status dry run (HEAD 3006a707b0 + the four DEF round-five runs: exactly these four moves, 0 others)
+address	from	to	why
+0049d850	split_fixable	agree_pdb	self respelt to the PDB ?GetPlayer@CWorld@@IAEPAVCPlayer@@K@Z

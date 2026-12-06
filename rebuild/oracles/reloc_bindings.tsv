@@ -547,7 +547,6 @@ _FreeThing@4	00451b82	00453630
 ??_7CGameJoystickManager@@6B@	01238b54	0049bb60
 ??_7CIDrawWorld@@6B@	01238b78	0049c920
 ?GetText@CWideString@@QAEPBGXZ	004071c0	0049d4b0
-?sub_4498c0@@YIXPAX@Z	004498c0	0049d850
 ?g_WorldChecksumSalt@@3KA	013b89bc	0049e200
 ?GetLoadedRegion@CWorldMap@@QBEJXZ	004fb150	0049ea40
 ?IsCreatureGenerationEnabled@CQuestManager@@QBE_NXZ	004afc60	0049ea40
@@ -41090,3 +41089,4 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@@Z	007413c0	00742c10
 ??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z	0073fc10	007426f0
 ??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z	0073ff70	00742770
+?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ	005a5b31	005ac0fe

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0049d850   RELOCATION_MATCH PASS   Forward_GetPlayer_via0xc_0049d850
+
+WINS: 1
+  0049d850 RELOCATION_MATCH _global::?GetPlayer@CWorld@@IAEPAVCPlayer@@K@Z

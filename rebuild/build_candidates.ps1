@@ -34643,7 +34643,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005ac0fe'
-        Module = '_global'
+        Module = 'CTCInventoryTrade'
         Source = '00/5a/global_Destval_005ac0fe.cpp'
         TestSource = '00/5a/global_Destval_005ac0fe_test.cpp'
         PassPattern = '005ac0fe_TEST PASS'
@@ -43889,7 +43889,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0049d850'
-        Module = '_global'
+        Module = 'CWorld'
         Source = '00/49/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_0049d850.cpp'
         TestSource = '00/49/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_0049d850_test.cpp'
         PassPattern = '0049d850_TEST PASS'

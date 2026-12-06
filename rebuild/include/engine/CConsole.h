@@ -93,6 +93,13 @@ public:
 #endif
     void RunTextCommand(const CCharString&);                                                          // 0x009EC710
 #endif
+#ifdef FABLE_RETAIL_CCONSOLE_RUNCOMMANDLINE
+    // Opt-in (agent DEF, 2026-12-06, row 0x009EC710 CConsole::RunTextCommand): Ego_r.pdb + FableWin.pdb ?RunCommandLine@CConsole@@AAEXXZ
+    // (private), out of line at 0x009EB430 (landed). Declaration only.
+private:
+    void RunCommandLine();                                                                            // 0x009EB430
+public:
+#endif
 #ifdef FABLE_RETAIL_CCONSOLE_HP7_DECLS   // HP7 (2026-11-29): add-only member declarations (both PDB sets), defined by no landed row
 public:
     void Draw(class C2DBoxF const &);   // 0x009EA550 Ego_r.pdb / FableWin.pdb
