@@ -41090,3 +41090,7 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z	0073fc10	007426f0
 ??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z	0073ff70	00742770
 ?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ	005a5b31	005ac0fe
+?OpenActualWantedInventoryPC@CTCInventoryTrade@@QAEXXZ	005ac0fe	0062c890
+?DestroyScreen@CTCPhotojournalCapture@@QAEXXZ	0055d6c0	0062b4d0
+?CloseInGameMenu@CTCInGameMenu@@QAEXXZ	0047d78b	006362d0
+?OpenPCInventory@CTCInventory@@QAEXXZ	0058f649	006368d0

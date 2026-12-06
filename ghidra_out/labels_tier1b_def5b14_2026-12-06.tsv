@@ -1,0 +1,11 @@
+address	name	evidence
+00419ce0	NGlobalConsole::ConsoleActivateQuest	Leaf symbol of the landed source (?ConsoleActivateQuest@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+00629930	CWorld::EAExpressionFollow	Leaf symbol of the landed source (?EAExpressionFollow@CWorld@@QAEXPBVCGameEvent@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+0062b4d0	CWorld::EAClosePhotoCapture	Leaf symbol of the landed source (?EAClosePhotoCapture@CWorld@@QAEXPBVCGameEvent@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+0062c890	CWorld::EAOpenPCWantedTradingMenu	Leaf symbol of the landed source (?EAOpenPCWantedTradingMenu@CWorld@@QAEXPBVCGameEvent@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+00634ab0	CPlayer::InitModeNavigateInventory	Leaf symbol of the landed source (?InitModeNavigateInventory@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+00634b80	CPlayer::UninitModeNavigateInventory	Leaf symbol of the landed source (?UninitModeNavigateInventory@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+00635fc0	CPlayer::UninitModeUseProjectileWeaponThirdPerson	Leaf symbol of the landed source (?UninitModeUseProjectileWeaponThirdPerson@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+006361a0	CPlayer::UninitModeChargeUpWillSpell	Leaf symbol of the landed source (?UninitModeChargeUpWillSpell@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+006362d0	CPlayer::UninitModeNavigateInGameMenu	Leaf symbol of the landed source (?UninitModeNavigateInGameMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)
+006368d0	CPlayer::InitModeLiveGUI	Leaf symbol of the landed source (?InitModeLiveGUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z), PDB name sets; bound by landed callers (REFERENCED_QUEUE tier 1b)

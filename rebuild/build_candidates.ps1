@@ -409423,6 +409423,76 @@ $catalog = @(
         TestSource = '00/ee/NScriptCTestQuestCard1Script_WaitForBoasts_00eef510_test.cpp'
         PassPattern = '00eef510_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0062c890'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAOpenPCWantedTradingMenu_0062c890.cpp'
+        TestSource = '00/62/CWorld_EAOpenPCWantedTradingMenu_0062c890_test.cpp'
+        PassPattern = '0062c890_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00419ce0'
+        Module = 'NGlobalConsole'
+        Source = '00/41/NGlobalConsole_ConsoleActivateQuest_00419ce0.cpp'
+        TestSource = '00/41/NGlobalConsole_ConsoleActivateQuest_00419ce0_test.cpp'
+        PassPattern = '00419ce0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062b4d0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAClosePhotoCapture_0062b4d0.cpp'
+        TestSource = '00/62/CWorld_EAClosePhotoCapture_0062b4d0_test.cpp'
+        PassPattern = '0062b4d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00629930'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAExpressionFollow_00629930.cpp'
+        TestSource = '00/62/CWorld_EAExpressionFollow_00629930_test.cpp'
+        PassPattern = '00629930_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006362d0'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeNavigateInGameMenu_006362d0.cpp'
+        TestSource = '00/63/CPlayer_UninitModeNavigateInGameMenu_006362d0_test.cpp'
+        PassPattern = '006362d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00634b80'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeNavigateInventory_00634b80.cpp'
+        TestSource = '00/63/CPlayer_UninitModeNavigateInventory_00634b80_test.cpp'
+        PassPattern = '00634b80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006361a0'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeChargeUpWillSpell_006361a0.cpp'
+        TestSource = '00/63/CPlayer_UninitModeChargeUpWillSpell_006361a0_test.cpp'
+        PassPattern = '006361a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00634ab0'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_InitModeNavigateInventory_00634ab0.cpp'
+        TestSource = '00/63/CPlayer_InitModeNavigateInventory_00634ab0_test.cpp'
+        PassPattern = '00634ab0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '006368d0'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_InitModeLiveGUI_006368d0.cpp'
+        TestSource = '00/63/CPlayer_InitModeLiveGUI_006368d0_test.cpp'
+        PassPattern = '006368d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00635fc0'
+        Module = 'CPlayer'
+        Source = '00/63/CPlayer_UninitModeUseProjectileWeaponThirdPerson_00635fc0.cpp'
+        TestSource = '00/63/CPlayer_UninitModeUseProjectileWeaponThirdPerson_00635fc0_test.cpp'
+        PassPattern = '00635fc0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

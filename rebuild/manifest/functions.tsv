@@ -58237,3 +58237,13 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007426f0	NCreatureMode::CModeCarryingPlateStand::Alloc	NCreatureMode::CModeCarryingPlateStand	unknown	undefined	0		0			discovered	function_partition							
 00742770	NCreatureMode::CModeSitFloor::Alloc	NCreatureMode::CModeSitFloor	unknown	undefined	0		0			discovered	function_partition							
 00eef510	NScript::CTestQuestCard1Script::WaitForBoasts	NScript::CTestQuestCard1Script	unknown	undefined	0		0			discovered	function_partition							
+0062c890	CWorld::EAOpenPCWantedTradingMenu	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00419ce0	NGlobalConsole::ConsoleActivateQuest	NGlobalConsole	unknown	undefined	0		0			discovered	function_partition							
+0062b4d0	CWorld::EAClosePhotoCapture	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00629930	CWorld::EAExpressionFollow	CWorld	unknown	undefined	0		0			discovered	function_partition							
+006362d0	CPlayer::UninitModeNavigateInGameMenu	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00634b80	CPlayer::UninitModeNavigateInventory	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+006361a0	CPlayer::UninitModeChargeUpWillSpell	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00634ab0	CPlayer::InitModeNavigateInventory	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+006368d0	CPlayer::InitModeLiveGUI	CPlayer	unknown	undefined	0		0			discovered	function_partition							
+00635fc0	CPlayer::UninitModeUseProjectileWeaponThirdPerson	CPlayer	unknown	undefined	0		0			discovered	function_partition							

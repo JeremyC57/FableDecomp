@@ -1,0 +1,35 @@
+addr       parity           behav  name
+0062c890   RELOCATION_MATCH PASS   EAOpenPCWantedTradingMenu
+00419ce0   RELOCATION_MATCH PASS   ConsoleActivateQuest
+0062b4d0   RELOCATION_MATCH PASS   EAClosePhotoCapture
+00629930   RELOCATION_MATCH PASS   EAExpressionFollow
+006362d0   RELOCATION_MATCH PASS   UninitModeNavigateInGameMenu
+00634b80   RELOCATION_MATCH PASS   UninitModeNavigateInventory
+006361a0   RELOCATION_MATCH PASS   UninitModeChargeUpWillSpell
+00634ab0   RELOCATION_MATCH PASS   InitModeNavigateInventory
+006368d0   RELOCATION_MATCH PASS   InitModeLiveGUI
+00635fc0   RELOCATION_MATCH PASS   UninitModeUseProjectileWeaponThirdPerson
+
+WINS: 10
+  0062c890 RELOCATION_MATCH CWorld::?EAOpenPCWantedTradingMenu@CWorld@@QAEXPBVCGameEvent@@@Z
+  00419ce0 RELOCATION_MATCH NGlobalConsole::?ConsoleActivateQuest@NGlobalConsole@@YIXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
+  0062b4d0 RELOCATION_MATCH CWorld::?EAClosePhotoCapture@CWorld@@QAEXPBVCGameEvent@@@Z
+  00629930 RELOCATION_MATCH CWorld::?EAExpressionFollow@CWorld@@QAEXPBVCGameEvent@@@Z
+  006362d0 RELOCATION_MATCH CPlayer::?UninitModeNavigateInGameMenu@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00634b80 RELOCATION_MATCH CPlayer::?UninitModeNavigateInventory@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006361a0 RELOCATION_MATCH CPlayer::?UninitModeChargeUpWillSpell@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00634ab0 RELOCATION_MATCH CPlayer::?InitModeNavigateInventory@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  006368d0 RELOCATION_MATCH CPlayer::?InitModeLiveGUI@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+  00635fc0 RELOCATION_MATCH CPlayer::?UninitModeUseProjectileWeaponThirdPerson@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z
+
+LANDED 10 wins into src/compiled + tests + catalog + oracle
+  CWorld_EAOpenPCWantedTradingMenu_0062c890
+  NGlobalConsole_ConsoleActivateQuest_00419ce0
+  CWorld_EAClosePhotoCapture_0062b4d0
+  CWorld_EAExpressionFollow_00629930
+  CPlayer_UninitModeNavigateInGameMenu_006362d0
+  CPlayer_UninitModeNavigateInventory_00634b80
+  CPlayer_UninitModeChargeUpWillSpell_006361a0
+  CPlayer_InitModeNavigateInventory_00634ab0
+  CPlayer_InitModeLiveGUI_006368d0
+  CPlayer_UninitModeUseProjectileWeaponThirdPerson_00635fc0
