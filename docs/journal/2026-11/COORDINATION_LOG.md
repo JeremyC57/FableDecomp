@@ -1569,3 +1569,8 @@ account B's, written by A; UNMATCHED status `reserved (acctB next50 ...)`. Merge
 2026-12-04 A->B: the owner approved four of the Codex checker proposals and they are on FullDecomp (owner: Account B cannot work for now, so A applied them). reloc_identity.py now parses `operator!=` templates like `operator==`, accepts only the exact CRT names for `??_L@`/`??_M@` (the EH vector iterators), reads `rebuild/oracles/fold_list.tsv` (a folded spelling counts as the kept one, only at its address; two new 0x0099A300 lines) and, when objdump's length-matched block does not name the leaf, takes the relocations from the exact COFF function (`RELOC_SECTION_LOG=1` lists where). Four rows gain a strict pass, none lost. Ranks 41, 19, 44 and the GameCODA lane are held. Record: `docs/journal/2026-12/2026-12-04_checker_adoptions.md`.
 
 2026-12-04 A->B: the owner said B cannot work, so A took over the eight next-50 hand-back rows reserved for you. Landed on FullDecomp: ranks 3 (0x00848020), 18 (0x00903F30 with Codex's 84-row scripted-thing family, all strict), 7 (0x00F3E120), 46 (0x00F3D200) and 16 (0x00C590E0). Held with recorded blockers: 44 (0x009C8C00), 19 (0x00C72D00), 10 (0x00C52C40). Record: rebuild/candidates/manual/batches/2026-12-04_b_takeover/README.md. None of the eight is reserved for B any more.
+
+2026-12-06 A->B: Account A starts the tier-1 referenced queue (owner): two authoring agents on the 530 ?Alloc factories, split by
+return type (DEF 219 def classes, BEH 311 behaviour/mode/script/thing classes), claimed with their header groups in
+COORDINATION_CLAIMS.tsv. These are new rows (no manifest row yet); header changes are add-only opt-ins. Plan and pools:
+rebuild/candidates/manual/pending/2026-12-06_alloc_factories/.

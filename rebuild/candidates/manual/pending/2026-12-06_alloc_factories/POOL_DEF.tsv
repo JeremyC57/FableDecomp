@@ -1,0 +1,220 @@
+address	length	class	family_root	shape	alloc_size	callees	callee_status(L=landed,C=catalog,-=none)	callee_names	vtable	vtable_rtti	header	header_sizeof	size_check
+0044c065	25	CThingCreatureDef	CParentDefClassBase	tailjmp	0x14c	00670f70	L	CThingCreatureDef::CThingCreatureDef			engine/CThingCreatureDef.h	0x14c	ok
+0044c08a	25	CCreatureDef	CSubDefClassBase	tailjmp	0xe8	006765a0	L	CCreatureDef::CCreatureDef			engine/CCreatureDef.h	0xe8	ok
+0044c0f0	24	CThingBaseDef	CParentDefClassBase	tailjmp	0x70	006772d0	L	CThingBaseDef::CThingBaseDef			engine/CThingBaseDef.h	0x70	ok
+0044c2e8	25	COpinionReactionManagerDef	CParentDefClassBase	tailjmp	0x32c	00679560	L	COpinionReactionManagerDef::COpinionReactionManagerDef			engine/COpinionReactionManagerDef.h		
+0044f644	22	CInventoryItemDef	CSubDefClassBase	tailjmp	0x70	0044c108	L	CInventoryItemDef::CInventoryItemDef			engine/CInventoryItemDef.h	0x70	ok
+0044f67c	36	CPhysicsDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	01231e34	.?AVCPhysicsDef@@	engine/CPhysicsDef.h		
+0044f73d	22	CCarrySlotDef	CSubDefClassBase	tailjmp	0x38	0044c1dc	L	CCarrySlotDef::CCarrySlotDef			engine/CCarrySlotDef.h	0x38	ok
+0044f775	22	CSmashableDef	CSubDefClassBase	tailjmp	0x30	0044c213	L	CSmashableDef::CSmashableDef			engine/CSmashableDef.h	0x30	ok
+0044f7ad	22	CActionUseDef	CSubDefClassBase	tailjmp	0x34	0044c253	L	CActionUseDef::CActionUseDef			engine/CActionUseDef.h	0x34	ok
+0044f7e5	25	CHeroMarriageDef	CSubDefClassBase	tailjmp	0xc8	0044c29c	L	CHeroMarriageDef::CHeroMarriageDef			engine/CHeroMarriageDef.h	0xc8	ok
+0044f85f	36	CSpecialAbilitiesDrainLifeDataDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	012320dc	.?AVCSpecialAbilitiesDrainLifeDataDef@@	engine/CSpecialAbilitiesDrainLifeDataDef.h		
+0044f8a5	36	CSpecialAbilitiesForcePushDataDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	01232144	.?AVCSpecialAbilitiesForcePushDataDef@@			
+0044f8eb	36	CCreatureStatsDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	012321ac	.?AVCCreatureStatsDef@@	engine/CCreatureStatsDef.h	0x48	
+0044f931	22	CCoopSpiritDef	CSubDefClassBase	tailjmp	0x3c	0044c343	L	CCoopSpiritDef::CCoopSpiritDef			engine/CCoopSpiritDef.h	0x3c	ok
+0044f9af	36	CBonusItemDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	012322e4	.?AVCBonusItemDef@@	engine/CBonusItemDef.h	0x74	
+0044f9f5	36	CHeroTitleDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123234c	.?AVCHeroTitleDef@@	engine/CHeroTitleDef.h	0x50	
+0044fa3b	22	CTattooDef	CSubDefClassBase	tailjmp	0x60	0044c3aa	L	CTattooDef::CTattooDef			engine/CTattooDef.h	0x60	ok
+0044fa96	36	CHairCardDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123241c	.?AVCHairCardDef@@	engine/CHairCardDef.h	0x2c	
+0044fd00	22	CCombatAbilityBlockCounterAttackDef	CSubDefClassBase	tailjmp	0x48	0044c535	L	CCombatAbilityBlockCounterAttackDef::CCombatAbilityBlockCounterAttackDef			engine/CCombatAbilityBlockCounterAttackDef.h	0x48	ok
+0044fd3f	22	CCombatAbilityFlourishCounterAttackDef	CSubDefClassBase	tailjmp	0x48	0044c54d	L	CCombatAbilityFlourishCounterAttackDef::CCombatAbilityFlourishCounterAttackDef			engine/CCombatAbilityFlourishCounterAttackDef.h	0x48	ok
+0044fd7e	22	CCombatAbilityGetHitCounterAttackDef	CSubDefClassBase	tailjmp	0x48	0044c565	L	CCombatAbilityGetHitCounterAttackDef::CCombatAbilityGetHitCounterAttackDef			engine/CCombatAbilityGetHitCounterAttackDef.h		
+0044fdbd	22	CCombatAbilityStrafeDef	CSubDefClassBase	tailjmp	0x44	0044c57d	L	CCombatAbilityStrafeDef::CCombatAbilityStrafeDef			engine/CCombatAbilityStrafeDef.h	0x44	ok
+0044fdfc	22	CCombatAbilityUseProjectileWeaponDef	CSubDefClassBase	tailjmp	0x48	0044c59d	L	CCombatAbilityUseProjectileWeaponDef::CCombatAbilityUseProjectileWeaponDef			engine/CCombatAbilityUseProjectileWeaponDef.h		
+0044fe3b	36	CDragonActionSwoopDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	01232744	.?AVCDragonActionSwoopDef@@	engine/CDragonActionSwoopDef.h	0x64	
+0044fe81	36	CDragonActionNapalmDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	012327ac	.?AVCDragonActionNapalmDef@@			
+0044ff0d	36	CAugmentationDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123287c	.?AVCAugmentationDef@@	engine/CAugmentationDef.h	0x4c	
+0044ff53	36	CAbilityDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	012328e4	.?AVCAbilityDef@@			
+0044ff99	36	CJackDragonDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123294c	.?AVCJackDragonDef@@	engine/CJackDragonDef.h	0x78	
+0044ffdf	36	CBriarRoseDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	012329b4	.?AVCBriarRoseDef@@	engine/CBriarRoseDef.h	0x54	
+00450025	36	CSnowTrollDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	01232a1c	.?AVCSnowTrollDef@@	engine/CSnowTrollDef.h	0x60	
+0045006b	32	CGuildMasterDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	01232a84	.?AVCGuildMasterDef@@			
+004500b1	36	CSummonerDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	01232aec	.?AVCSummonerDef@@	engine/CSummonerDef.h	0x5c	
+004500f7	36	CExplosiveTrailDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	01232b54	.?AVCExplosiveTrailDef@@	engine/CExplosiveTrailDef.h	0x4c	
+00450b55	36	CThingMultiArrowShotDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	01232bbc	.?AVCThingMultiArrowShotDef@@	engine/CThingMultiArrowShotDef.h	0x54	
+00453b92	22	CHitLocationsDef	CSubDefClassBase	tailjmp	0x34	0045264e	L	CHitLocationsDef::CHitLocationsDef			engine/CHitLocationsDef.h		
+004545d8	22	CDegradableDef	CSubDefClassBase	tailjmp	0x3c	00453867	L	CDegradableDef::CDegradableDef			engine/CDegradableDef.h	0x3c	ok
+004546f5	25	CTargetingDef	CSubDefClassBase	tailjmp	0x90	004538cb	L	CTargetingDef::CTargetingDef			engine/CTargetingDef.h	0x90	ok
+004549ea	22	CCombatAbilityBlockUnarmedAttackDef	CSubDefClassBase	tailjmp	0x58	00453e6a	L	CCombatAbilityBlockUnarmedAttackDef::CCombatAbilityBlockUnarmedAttackDef			engine/CCombatAbilityBlockUnarmedAttackDef.h		
+00454a1c	22	CCombatAbilityBlockLightWeaponAttackDef	CSubDefClassBase	tailjmp	0x58	00453e84	L	CCombatAbilityBlockLightWeaponAttackDef::CCombatAbilityBlockLightWeaponAttackDef			engine/CCombatAbilityBlockLightWeaponAttackDef.h		
+00454a4e	22	CCombatAbilityBlockHeavyWeaponAttackDef	CSubDefClassBase	tailjmp	0x58	00453e9e	L	CCombatAbilityBlockHeavyWeaponAttackDef::CCombatAbilityBlockHeavyWeaponAttackDef			engine/CCombatAbilityBlockHeavyWeaponAttackDef.h		
+00454a80	22	CCombatAbilityBlockProjectileWeaponAttackDef	CSubDefClassBase	tailjmp	0x58	00453eb8	L	CCombatAbilityBlockProjectileWeaponAttackDef::CCombatAbilityBlockProjectileWeaponAttackDef			engine/CCombatAbilityBlockProjectileWeaponAttackDef.h		
+00456037	22	CSpecialEffectsDef	CSubDefClassBase	tailjmp	0x34	00454629	L	CSpecialEffectsDef::CSpecialEffectsDef			engine/CSpecialEffectsDef.h	0x34	ok
+00456397	22	CTextureReplacementDef	CSubDefClassBase	tailjmp	0x34	00454673	L	CTextureReplacementDef::CTextureReplacementDef			engine/CTextureReplacementDef.h		
+004563e8	22	CAppearanceModifierDef	CSubDefClassBase	tailjmp	0x70	004546af	L	CAppearanceModifierDef::CAppearanceModifierDef			engine/CAppearanceModifierDef.h	0x70	ok
+00459308	25	CThingBuildingDef	CParentDefClassBase	tailjmp	0xa4	00454b5f	L	CThingBuildingDef::CThingBuildingDef			engine/CThingBuildingDef.h	0xa4	ok
+00459423	25	CThingHolySiteDef	CParentDefClassBase	tailjmp	0x80	00454d9e	L	CThingHolySiteDef::CThingHolySiteDef			engine/CThingHolySiteDef.h	0x80	ok
+00459458	25	CThingMarkerDef	CParentDefClassBase	tailjmp	0x88	00454df4	L	CThingMarkerDef::CThingMarkerDef			engine/CThingMarkerDef.h	0x88	ok
+0045948d	36	CThingSwitchDef	CParentDefClassBase	inline		006772d0	L	CThingBaseDef::CThingBaseDef	012332cc	.?AVCThingSwitchDef@@			
+004594cd	25	CThingVillageDef	CParentDefClassBase	tailjmp	0x80	00454f32	L	CThingVillageDef::CThingVillageDef			engine/CThingVillageDef.h		
+00459502	25	CThingPhysicalSwitchDef	CParentDefClassBase	tailjmp	0x94	00454f7c	L	CThingPhysicalSwitchDef::CThingPhysicalSwitchDef			engine/CThingPhysicalSwitchDef.h	0x94	ok
+0045bd24	25	CInventoryDef	CParentDefClassBase	tailjmp	0xa34	004550ac	L	CInventoryDef::CInventoryDef			engine/CInventoryDef.h	0xa34	ok
+0045bd8d	36	CInventoryCategoryDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	0123346c	.?AVCInventoryCategoryDef@@			
+0045bde9	36	CMessageEventDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	012334d4	.?AVCMessageEventDef@@	engine/CMessageEventDef.h		
+0045be0d	25	CSkyDef	CParentDefClassBase	tailjmp	0x80	00455876	L	CSkyDef::CSkyDef			engine/CSkyDef.h		
+0045c0c8	25	CEnvironmentDef	CParentDefClassBase	tailjmp	0x134	004558bf	L	CEnvironmentDef::CEnvironmentDef			engine/CEnvironmentDef.h	0x134	ok
+0045c0e1	22	CEnvironmentThemeDaySetDef	CParentDefClassBase	tailjmp	0x6c	00455c43	L	CEnvironmentThemeDaySetDef::CEnvironmentThemeDaySetDef			engine/CEnvironmentThemeDaySetDef.h	0x6c	ok
+0045c0f7	22	CEngineLocalDetailGeneratorDef	CParentDefClassBase	tailjmp	0x48	00455c8a	L	CEngineLocalDetailGeneratorDef::CEngineLocalDetailGeneratorDef					
+0045c2ca	25	CMaterialDef	CParentDefClassBase	tailjmp	0x98	00455cd1	L	CMaterialDef::CMaterialDef			engine/CMaterialDef.h	0x98	ok
+0045c4f4	25	CCombatTypeDef	CParentDefClassBase	tailjmp	0xac	00455da3	L	CCombatTypeDef::CCombatTypeDef			engine/CCombatTypeDef.h	0xac	ok
+0045c50d	22	CSimVoicesDef	CParentDefClassBase	tailjmp	0x54	00455e72	L	CSimVoicesDef::CSimVoicesDef					
+0045c5c1	25	CThingNoiseDef	CParentDefClassBase	tailjmp	0xa4	00455ef0	L	CThingNoiseDef::CThingNoiseDef			engine/CThingNoiseDef.h	0xa4	ok
+0045c769	22	CCreatureGenerationFamilyDef	CParentDefClassBase	tailjmp	0x5c	00455fca	L	CCreatureGenerationFamilyDef::CCreatureGenerationFamilyDef			engine/CCreatureGenerationFamilyDef.h		
+0045cbcd	25	CHeroAbilityDef	CParentDefClassBase	tailjmp	0x9c	0045604d	L	CHeroAbilityDef::CHeroAbilityDef			engine/CHeroAbilityDef.h	0x9c	ok
+0045cbe6	25	CHeroStatsDef	CParentDefClassBase	tailjmp	0x138	004560e1	L	CHeroStatsDef::CHeroStatsDef			engine/CHeroStatsDef.h	0x138	ok
+0045cdf0	22	CEntitySoundDef	CSubDefClassBase	tailjmp	0x54	0045647d	L	CEntitySoundDef::CEntitySoundDef			engine/CEntitySoundDef.h		
+0045d2b8	25	CRegionDef	CParentDefClassBase	tailjmp	0xc4	004564b5	L	CRegionDef::CRegionDef			engine/CRegionDef.h	0xc4	ok
+0045d329	22	CFactionDef	CParentDefClassBase	tailjmp	0x54	004564eb	L	CFactionDef::CFactionDef			engine/CFactionDef.h		
+0045d4d9	39	CCameraModeDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01233b7c	.?AVCCameraModeDef@@	engine/CCameraModeDef.h	0xd8	
+0045d562	22	CCameraManagerDef	CParentDefClassBase	tailjmp	0x74	00456795	L	CCameraManagerDef::CCameraManagerDef			engine/CCameraManagerDef.h	0x74	ok
+0045d5aa	36	CCameraManagerSetDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01233c4c	.?AVCCameraManagerSetDef@@	engine/CCameraManagerSetDef.h	0x4c	
+0045d613	36	CHeroPostcardGeneratorDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01233cb4	.?AVCHeroPostcardGeneratorDef@@			
+0045d70b	25	CExpressionDef	CParentDefClassBase	tailjmp	0x90	00456964	L	CExpressionDef::CExpressionDef			engine/CExpressionDef.h	0x90	ok
+0045de51	22	COpinionReactionMaskDef	CParentDefClassBase	tailjmp	0x48	00456ce1	L	COpinionReactionMaskDef::COpinionReactionMaskDef			engine/COpinionReactionMaskDef.h		
+0045e2d3	22	COpinionDeedMaskDef	CParentDefClassBase	tailjmp	0x48	00456d25	L	COpinionDeedMaskDef::COpinionDeedMaskDef					
+0045e53c	25	COpinionDeedEffectsDef	CParentDefClassBase	tailjmp	0x80	00456d69	L	COpinionDeedEffectsDef::COpinionDeedEffectsDef			engine/COpinionDeedEffectsDef.h		
+0045e5f9	39	CCombatDialogueDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01233ebc	.?AVCCombatDialogueDef@@	engine/CCombatDialogueDef.h		
+0045e645	22	CVillagerInteractionsDef	CParentDefClassBase	tailjmp	0x48	00456f09	L	CVillagerInteractionsDef::CVillagerInteractionsDef			engine/CVillagerInteractionsDef.h		
+0045e7b9	22	COpinionPersonalityDef	CParentDefClassBase	tailjmp	0x54	00456f71	L	COpinionPersonalityDef::COpinionPersonalityDef			engine/COpinionPersonalityDef.h		
+0045f15f	25	COpinionSourceDef	CParentDefClassBase	tailjmp	0xc8	00456ffe	L	COpinionSourceDef::COpinionSourceDef					
+0045f617	25	CSpecialAbilitiesAssassinRushDef	CParentDefClassBase	tailjmp	0x8c	00457073	L	CSpecialAbilitiesAssassinRushDef::CSpecialAbilitiesAssassinRushDef			engine/CSpecialAbilitiesAssassinRushDef.h	0x8c	ok
+0045f6f8	25	CSpecialAbilitiesBattleChargeDef	CParentDefClassBase	tailjmp	0xa4	004570d3	L	CSpecialAbilitiesBattleChargeDef::CSpecialAbilitiesBattleChargeDef					
+0045f836	25	CSpecialAbilitiesMultiArrowDef	CParentDefClassBase	tailjmp	0x80	0045725b	L	CSpecialAbilitiesMultiArrowDef::CSpecialAbilitiesMultiArrowDef					
+0045faa3	25	CSpecialAbilitiesBerserkDef	CParentDefClassBase	tailjmp	0x188	004572ce	L	CSpecialAbilitiesBerserkDef::CSpecialAbilitiesBerserkDef			engine/CSpecialAbilitiesBerserkDef.h		
+0045fd35	25	CSpecialAbilitiesBulletTimeDef	CParentDefClassBase	tailjmp	0x18c	00457537	L	CSpecialAbilitiesBulletTimeDef::CSpecialAbilitiesBulletTimeDef			engine/CSpecialAbilitiesBulletTimeDef.h		
+0045fe0d	25	CSpecialAbilitiesForcePushDef	CParentDefClassBase	tailjmp	0xa4	0045767e	L	CSpecialAbilitiesForcePushDef::CSpecialAbilitiesForcePushDef			engine/CSpecialAbilitiesForcePushDef.h	0xa4	ok
+0045fec5	25	CSpecialAbilitiesEnflameDef	CParentDefClassBase	tailjmp	0xa8	00457716	L	CSpecialAbilitiesEnflameDef::CSpecialAbilitiesEnflameDef			engine/CSpecialAbilitiesEnflameDef.h		
+004600ad	25	CSpecialAbilitiesPhysicalShieldDef	CParentDefClassBase	tailjmp	0x148	00457776	L	CSpecialAbilitiesPhysicalShieldDef::CSpecialAbilitiesPhysicalShieldDef			engine/CSpecialAbilitiesPhysicalShieldDef.h	0x148	ok
+00460116	22	CSpecialAbilitiesDrainLifeDef	CParentDefClassBase	tailjmp	0x70	004578de	L	CSpecialAbilitiesDrainLifeDef::CSpecialAbilitiesDrainLifeDef			engine/CSpecialAbilitiesDrainLifeDef.h	0x70	ok
+0046016a	22	CSpecialAbilitiesHealLifeDef	CParentDefClassBase	tailjmp	0x60	00457973	L	CSpecialAbilitiesHealLifeDef::CSpecialAbilitiesHealLifeDef			engine/CSpecialAbilitiesHealLifeDef.h	0x60	ok
+004601c1	36	CSpecialAbilitiesGhostSwordDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	012344d4	.?AVCSpecialAbilitiesGhostSwordDef@@			
+0046023b	22	CSpecialAbilitiesTurncoatSpellDef	CParentDefClassBase	tailjmp	0x78	00457a83	L	CSpecialAbilitiesTurncoatSpellDef::CSpecialAbilitiesTurncoatSpellDef			engine/CSpecialAbilitiesTurncoatSpellDef.h		
+00460289	22	CSpecialAbilitiesFireballSpellDef	CParentDefClassBase	tailjmp	0x54	00457b35	L	CSpecialAbilitiesFireballSpellDef::CSpecialAbilitiesFireballSpellDef			engine/CSpecialAbilitiesFireballSpellDef.h		
+00460439	25	CSpecialAbilitiesLightningSpellDef	CParentDefClassBase	tailjmp	0x128	00457b8b	L	CSpecialAbilitiesLightningSpellDef::CSpecialAbilitiesLightningSpellDef			engine/CSpecialAbilitiesLightningSpellDef.h		
+004604b4	22	CSpecialAbilitiesSummonSpellDef	CParentDefClassBase	tailjmp	0x6c	00457da9	L	CSpecialAbilitiesSummonSpellDef::CSpecialAbilitiesSummonSpellDef					
+00460502	22	CSpecialAbilitiesBurntEffectDef	CParentDefClassBase	tailjmp	0x54	00457e3a	L	CSpecialAbilitiesBurntEffectDef::CSpecialAbilitiesBurntEffectDef					
+0046056e	22	CSpecialAbilitiesElectrocutedEffectDef	CParentDefClassBase	tailjmp	0x6c	00457e90	L	CSpecialAbilitiesElectrocutedEffectDef::CSpecialAbilitiesElectrocutedEffectDef					
+004605bc	36	CSpecialAbilitiesDrunkennessDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	012347ac	.?AVCSpecialAbilitiesDrunkennessDef@@			
+0046063c	22	CSpecialAbilitiesThunderLightningStormDef	CParentDefClassBase	tailjmp	0x68	00457f73	L	CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef			engine/CSpecialAbilitiesThunderLightningStormDef.h		
+004608a8	25	CSpecialAbilitiesDivineWrathDef	CParentDefClassBase	tailjmp	0xfc	00458033	L	CSpecialAbilitiesDivineWrathDef::CSpecialAbilitiesDivineWrathDef			engine/CSpecialAbilitiesDivineWrathDef.h		
+004609fb	25	CSpecialAbilitiesUnholyPowerDef	CParentDefClassBase	tailjmp	0xfc	004581f8	L	CSpecialAbilitiesUnholyPowerDef::CSpecialAbilitiesUnholyPowerDef			engine/CSpecialAbilitiesUnholyPowerDef.h		
+00460a46	22	CSpecialAbilitiesCreatureTintDef	CParentDefClassBase	tailjmp	0x50	004583bd	L	CSpecialAbilitiesCreatureTintDef::CSpecialAbilitiesCreatureTintDef					
+00461188	25	CSoundDef	CParentDefClassBase	tailjmp	0x84	00458413	L	CSoundDef::CSoundDef			engine/CSoundDef.h	0x84	ok
+004611c0	22	CAttackPatternDef	CParentDefClassBase	tailjmp	0x48	004584c7	L	CAttackPatternDef::CAttackPatternDef					
+00461329	22	CObjectFamilyDef	CParentDefClassBase	tailjmp	0x48	0045851d	L	CObjectFamilyDef::CObjectFamilyDef			engine/CObjectFamilyDef.h	0x48	ok
+004615e5	22	CArmourDef	CParentDefClassBase	tailjmp	0x6c	00458573	L	CArmourDef::CArmourDef			engine/CArmourDef.h	0x6c	ok
+00461b82	22	CHitLocationDef	CParentDefClassBase	tailjmp	0x7c	004585e0	L	CHitLocationDef::CHitLocationDef			engine/CHitLocationDef.h		
+00461ebd	22	CCombatSequenceDef	CParentDefClassBase	tailjmp	0x68	004588a5	L	CCombatSequenceDef::CCombatSequenceDef			engine/CCombatSequenceDef.h	0x68	ok
+00461f17	36	CLightningDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01234c24	.?AVCLightningDef@@	engine/CLightningDef.h	0x58	
+00461f5e	25	CGlobalDef	CParentDefClassBase	tailjmp	0x150	00458994	L	CGlobalDef::CGlobalDef			engine/CGlobalDef.h		
+00462433	25	CHeroCombatDef	CParentDefClassBase	tailjmp	0x148	00458aa7	L	CHeroCombatDef::CHeroCombatDef			engine/CHeroCombatDef.h	0x148	ok
+004625e2	22	CMeleeCombatAbilityDef	CParentDefClassBase	tailjmp	0x7c	00458c19	L	CMeleeCombatAbilityDef::CMeleeCombatAbilityDef			engine/CMeleeCombatAbilityDef.h	0x7c	ok
+00462654	36	CMeleeCombatKnockdownEffects	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01234dc4	.?AVCMeleeCombatKnockdownEffects@@			
+004627dc	25	CThingShotDef	CParentDefClassBase	tailjmp	0xac	00458d3f	L	CThingShotDef::CThingShotDef			engine/CThingShotDef.h	0xac	ok
+004627f5	25	CThingObjectDef	CParentDefClassBase	tailjmp	0x9c	00459102	L	CThingObjectDef::CThingObjectDef			engine/CThingObjectDef.h	0x9c	ok
+00462827	36	CCreatureAbilityDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01234f24	.?AVCCreatureAbilityDef@@			
+00462864	36	CThingGroupDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01234f8c	.?AVCThingGroupDef@@			
+004628a7	36	CPlayerDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01234ff4	.?AVCPlayerDef@@			
+00462945	36	CPlayerMovementDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	0123505c	.?AVCPlayerMovementDef@@	engine/CPlayerMovementDef.h	0x7c	
+00462995	36	CSimBuildingDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	012350c4	.?AVCSimBuildingDef@@	engine/CSimBuildingDef.h	0x48	
+00462ae9	39	CEngineThemeDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01235194	.?AVCEngineThemeDef@@	engine/CEngineThemeDef.h	0xa4	
+00462e12	22	CBrainDef	CParentDefClassBase	tailjmp	0x60	00459a6f	L	CBrainDef::CBrainDef			engine/CBrainDef.h		
+00462f7d	22	CPlayerInventoryDef	CParentDefClassBase	tailjmp	0x70	00459af3	L	CPlayerInventoryDef::CPlayerInventoryDef					
+00462f93	25	CPlayerGuiDef	CParentDefClassBase	tailjmp	0xab4	00459bb6	L	CPlayerGuiDef::CPlayerGuiDef			engine/CPlayerGuiDef.h	0xab4	ok
+00463109	22	NUISystem::CUILocaleGraphicsDef	CParentDefClassBase	tailjmp	0x58	0045a0ee	L	NUISystem::CUILocaleGraphicsDef::CUILocaleGraphicsDef			engine/NUISystem_CUILocaleGraphicsDef.h		
+0046cde6	22	CAppearanceDef	CSubDefClassBase	tailjmp	0x78	0046a130	L	CAppearanceDef::CAppearanceDef			engine/CAppearanceDef.h		
+004d4e07	25	CAIScratchpadDef	CSubDefClassBase	tailjmp	0x9c	007abb30	L	CAIScratchpadDef::CAIScratchpadDef			engine/CAIScratchpadDef.h	0x9c	ok
+004d7ba1	36	CWifeDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123a69c	.?AVCWifeDef@@	engine/CWifeDef.h	0x2c	
+004d7be7	36	CDoorDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123a714	.?AVCDoorDef@@	engine/CDoorDef.h	0x3c	
+004d7c2d	36	CKickableDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123a7ac	.?AVCKickableDef@@	engine/CKickableDef.h	0x54	
+004d7c73	36	CLightDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123a814	.?AVCLightDef@@	engine/CLightDef.h	0x5c	
+004d7cb9	36	CSpotLightDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123a88c	.?AVCSpotLightDef@@	engine/CSpotLightDef.h	0x44	
+004d7cff	36	CHeroDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123a904	.?AVCHeroDef@@	engine/CHeroDef.h	0x30	
+004d7eb6	36	CPerceivedThingDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123aa9c	.?AVCPerceivedThingDef@@	engine/CPerceivedThingDef.h	0x50	
+004d7efc	36	CStealthDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123ab1c	.?AVCStealthDef@@	engine/CStealthDef.h	0x48	
+004d7f7b	22	CTrophyDef	CSubDefClassBase	tailjmp	0x64	004d36fe	L	CTrophyDef::CTrophyDef			engine/CTrophyDef.h	0x64	ok
+004d809e	36	CExplodingObjectDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123ad7c	.?AVCExplodingObjectDef@@	engine/CExplodingObjectDef.h	0x34	
+004d80e4	36	CLookDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123ae14	.?AVCLookDef@@	engine/CLookDef.h	0x58	
+004d835a	36	CEnemyDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123b3f4	.?AVCEnemyDef@@	engine/CEnemyDef.h	0x2c	
+004d83d9	22	COpinionOfHeroDef	CSubDefClassBase	tailjmp	0x3c	004d3f83	L	COpinionOfHeroDef::COpinionOfHeroDef			engine/COpinionOfHeroDef.h	0x3c	ok
+004d8411	22	CShopItemDef	CSubDefClassBase	tailjmp	0x48	004d405a	L	CShopItemDef::CShopItemDef			engine/CShopItemDef.h	0x48	ok
+004d84c8	36	CTimeAppearanceFadeDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123b7cc	.?AVCTimeAppearanceFadeDef@@	engine/CTimeAppearanceFadeDef.h	0x38	
+004d8547	36	CGiftDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123b8b4	.?AVCGiftDef@@	engine/CGiftDef.h	0x30	
+004d8671	36	CHighlightItemDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123bd14	.?AVCHighlightItemDef@@	engine/CHighlightItemDef.h	0x48	
+004d86f0	36	CHeroCentreDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123be54	.?AVCHeroCentreDef@@	engine/CHeroCentreDef.h	0x25	
+004d8736	36	CBoastingPodiumDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123bf0c	.?AVCBoastingPodiumDef@@			
+004d8799	36	CShipDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123c0a4	.?AVCShipDef@@	engine/CShipDef.h	0x44	
+004d8818	36	CExpressionSubDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123c2e4	.?AVCExpressionSubDef@@	engine/CExpressionSubDef.h	0x2c	
+004d89ec	36	CGuardDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123c75c	.?AVCGuardDef@@	engine/CGuardDef.h	0x50	
+004d8a32	22	CActivateQuestDef	CSubDefClassBase	tailjmp	0x30	004d5056	L	CActivateQuestDef::CActivateQuestDef			engine/CActivateQuestDef.h	0x30	ok
+004d8a6a	36	CCrateStackDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123c86c	.?AVCCrateStackDef@@	engine/CCrateStackDef.h	0x30	
+004d8ab0	36	COverheadDisplayDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123c8fc	.?AVCOverheadDisplayDef@@	engine/COverheadDisplayDef.h	0x28	
+004d8af6	36	CTavernTableDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123c964	.?AVCTavernTableDef@@	engine/CTavernTableDef.h	0x27	
+004d8be1	36	CTavernDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123ca8c	.?AVCTavernDef@@	engine/CTavernDef.h	0x2c	
+004d8c91	36	CDrunkennessDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123cb3c	.?AVCDrunkennessDef@@			
+004d8d10	36	CFireballSpellLevelDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123cc3c	.?AVCFireballSpellLevelDef@@	engine/CFireballSpellLevelDef.h	0x2c	
+004d8d56	36	CThingDrainLifeShotDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123cca4	.?AVCThingDrainLifeShotDef@@	engine/CThingDrainLifeShotDef.h	0x3c	
+004d8ec5	36	CGoldDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123d2ec	.?AVCGoldDef@@	engine/CGoldDef.h	0x2c	
+004d8f0b	36	CCoinGameObstacleDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123d3e4	.?AVCCoinGameObstacleDef@@	engine/CCoinGameObstacleDef.h	0x2c	
+004d8f51	36	CTavernGameCoinBaseDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123d44c	.?AVCTavernGameCoinBaseDef@@	engine/CTavernGameCoinBaseDef.h	0x44	
+004d8f97	36	CTavernGameCoinGolfDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123d4d4	.?AVCTavernGameCoinGolfDef@@	engine/CTavernGameCoinGolfDef.h	0x5c	
+004d9047	36	CDecapitationDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123d5e4	.?AVCDecapitationDef@@	engine/CDecapitationDef.h	0x30	
+004d90c6	36	CWallMountEffectsDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123d74c	.?AVCWallMountEffectsDef@@			
+004d910c	36	CFishDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123d7bc	.?AVCFishDef@@	engine/CFishDef.h	0x58	
+004d9152	36	CTeleporterDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123d834	.?AVCTeleporterDef@@			
+004d9198	36	CHeroSpecialMovementDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123d92c	.?AVCHeroSpecialMovementDef@@	engine/CHeroSpecialMovementDef.h	0x38	
+004d91de	36	CResurrectionItemDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123d9ac	.?AVCResurrectionItemDef@@	engine/CResurrectionItemDef.h	0x2c	
+004d9224	36	CKrakenTentacleDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123da24	.?AVCKrakenTentacleDef@@	engine/CKrakenTentacleDef.h	0x60	
+004d926a	36	CAICreatureWillPowerIndicatorDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123daa4	.?AVCAICreatureWillPowerIndicatorDef@@	engine/CAICreatureWillPowerIndicatorDef.h	0x2c	
+004d9321	36	CFishingRodDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123dca4	.?AVCFishingRodDef@@			
+004d93a0	36	CNymphDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123de3c	.?AVCNymphDef@@	engine/CNymphDef.h	0x50	
+004d93e6	36	CSummonDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123deb4	.?AVCSummonDef@@	engine/CSummonDef.h	0x4c	
+004d94c8	36	CTCVolumeContainmentTrackerDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123e0c4	.?AVCTCVolumeContainmentTrackerDef@@	engine/CTCVolumeContainmentTrackerDef.h	0x30	
+004d9629	36	CWillResponseDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123e324	.?AVCWillResponseDef@@	engine/CWillResponseDef.h	0x2d	
+004d96dd	36	CBettingDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123e3b4	.?AVCBettingDef@@	engine/CBettingDef.h	0x58	
+004d97e9	36	COracleMinigameDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123e504	.?AVCOracleMinigameDef@@	engine/COracleMinigameDef.h	0x5c	
+004d9882	36	CLightningOrbDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123e5ec	.?AVCLightningOrbDef@@	engine/CLightningOrbDef.h	0x3c	
+004d98c8	36	CHasNameDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123e67c	.?AVCHasNameDef@@	engine/CHasNameDef.h	0x34	
+004da767	36	CCarryableDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123e7ec	.?AVCCarryableDef@@	engine/CCarryableDef.h	0x50	
+004da7f3	22	CBedDef	CSubDefClassBase	tailjmp	0x3c	004d7a25	L	CBedDef::CBedDef			engine/CBedDef.h	0x3c	ok
+004da82b	36	CSmokeGeneratorDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123e924	.?AVCSmokeGeneratorDef@@			
+004da871	36	CCreatureNavigationDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123e98c	.?AVCCreatureNavigationDef@@	engine/CCreatureNavigationDef.h	0x38	
+004daa0e	36	CReadableDef	CSubDefClassBase	inline		0044c0c0	L	CSubDefClassBase::CSubDefClassBase	0123e9f4	.?AVCReadableDef@@	engine/CReadableDef.h	0x26	
+004dfe62	22	CCarryingDef	CSubDefClassBase	tailjmp	0x38	004dd8ff	L	CCarryingDef::CCarryingDef			engine/CCarryingDef.h	0x38	ok
+004e0148	22	CBuyableHouseDef	CSubDefClassBase	tailjmp	0x4c	004ddb2c	L	CBuyableHouseDef::CBuyableHouseDef			engine/CBuyableHouseDef.h	0x4c	ok
+004e0513	22	CCreatureGeneratorDef	CSubDefClassBase	tailjmp	0x40	004de1df	L	CCreatureGeneratorDef::CCreatureGeneratorDef			engine/CCreatureGeneratorDef.h	0x40	ok
+004e0b4b	22	CCreatureModeDef	CSubDefClassBase	tailjmp	0x40	004de7dc	L	CCreatureModeDef::CCreatureModeDef			engine/CCreatureModeDef.h	0x40	ok
+004e0d4c	22	CBossDef	CSubDefClassBase	tailjmp	0x54	004de8c2	L	CBossDef::CBossDef			engine/CBossDef.h		
+004e0db9	22	CFishingDef	CSubDefClassBase	tailjmp	0x7c	004de8f5	L	CFishingDef::CFishingDef			engine/CFishingDef.h	0x7c	ok
+004e0f9c	22	CTurncoatDef	CSubDefClassBase	tailjmp	0x54	004deba3	L	CTurncoatDef::CTurncoatDef			engine/CTurncoatDef.h	0x54	ok
+004e11c3	25	CTavernGameSpotTheAdditionDef	CSubDefClassBase	tailjmp	0x90	004ded22	L	CTavernGameSpotTheAdditionDef::CTavernGameSpotTheAdditionDef			engine/CTavernGameSpotTheAdditionDef.h		
+004e13ad	22	CKrakenDef	CSubDefClassBase	tailjmp	0x7c	004def86	L	CKrakenDef::CKrakenDef			engine/CKrakenDef.h		
+004e213b	25	CVillageDef	CSubDefClassBase	tailjmp	0x10c	004dff04	L	CVillageDef::CVillageDef			engine/CVillageDef.h		
+004e2333	22	CQuestCardDef	CSubDefClassBase	tailjmp	0x74	004e00bc	L	CQuestCardDef::CQuestCardDef			engine/CQuestCardDef.h	0x74	ok
+004e26bc	25	CShopDef	CSubDefClassBase	tailjmp	0xd0	004e06c3	L	CShopDef::CShopDef			engine/CShopDef.h	0xd0	ok
+004e27ae	22	CExperienceDef	CSubDefClassBase	tailjmp	0x50	004e0860	L	CExperienceDef::CExperienceDef			engine/CExperienceDef.h	0x50	ok
+004e2809	22	CHeroSuitDef	CSubDefClassBase	tailjmp	0x34	004e0900	L	CHeroSuitDef::CHeroSuitDef			engine/CHeroSuitDef.h		
+004e2afa	22	CParticleAttacherDef	CSubDefClassBase	tailjmp	0x34	004e0b9c	L	CParticleAttacherDef::CParticleAttacherDef			engine/CParticleAttacherDef.h	0x34	ok
+004e2d3b	25	CTavernGameDef	CSubDefClassBase	tailjmp	0x1a4	004e1049	L	CTavernGameDef::CTavernGameDef			engine/CTavernGameDef.h	0x1a4	ok
+004e2d70	25	CTavernGameShoveHaPennyDef	CSubDefClassBase	tailjmp	0x200	004e1105	L	CTavernGameShoveHaPennyDef::CTavernGameShoveHaPennyDef			engine/CTavernGameShoveHaPennyDef.h	0x200	ok
+004e3290	22	CRumbleDef	CSubDefClassBase	tailjmp	0x40	004e1722	L	CRumbleDef::CRumbleDef					
+004e32e3	22	CSoundAtmospheresDef	CSubDefClassBase	tailjmp	0x34	004e1748	L	CSoundAtmospheresDef::CSoundAtmospheresDef					
+004e3c81	22	CContainerRewardHeroDef	CSubDefClassBase	tailjmp	0x34	004e247a	L	CContainerRewardHeroDef::CContainerRewardHeroDef			engine/CContainerRewardHeroDef.h		
+004e3d15	25	CWeaponDef	CSubDefClassBase	tailjmp	0xe4	004e2612	L	CWeaponDef::CWeaponDef			engine/CWeaponDef.h	0xe4	ok
+004e3dc3	22	CFlammableDef	CSubDefClassBase	tailjmp	0x4c	004e284b	L	CFlammableDef::CFlammableDef			engine/CFlammableDef.h		
+004e3dd9	22	CSkeletalMorphDef	CSubDefClassBase	tailjmp	0x34	004e2895	L	CSkeletalMorphDef::CSkeletalMorphDef			engine/CSkeletalMorphDef.h	0x34	ok
+004e4219	22	CHeroMorphDef	CSubDefClassBase	tailjmp	0x68	004e373b	L	CHeroMorphDef::CHeroMorphDef					
+004e4477	22	CClockDef	CSubDefClassBase	tailjmp	0x38	004e380e	L	CClockDef::CClockDef					
+004e45ce	36	CMazeBattleDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01242c9c	.?AVCMazeBattleDef@@			
+004e4667	36	CWhisperBattleDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01242d6c	.?AVCWhisperBattleDef@@	engine/CWhisperBattleDef.h		
+004e46a4	36	CWaspQueenBattleDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01242dd4	.?AVCWaspQueenBattleDef@@			
+004e4748	39	CJackOfBladesBattleDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01242e3c	.?AVCJackOfBladesBattleDef@@	engine/CJackOfBladesBattleDef.h	0x80	
+004e47bf	36	CScorpionKingBattleDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01242ea4	.?AVCScorpionKingBattleDef@@	engine/CScorpionKingBattleDef.h		
+004e4883	36	CBalverineBattleDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	01242f74	.?AVCBalverineBattleDef@@			
+004e5cf2	22	CTrapDef	CSubDefClassBase	tailjmp	0x64	004e3e2a	L	CTrapDef::CTrapDef			engine/CTrapDef.h	0x64	ok
+004e60d8	22	CReplaceableMeshDef	CSubDefClassBase	tailjmp	0x34	004e3e4c	L	CReplaceableMeshDef::CReplaceableMeshDef			engine/CReplaceableMeshDef.h	0x34	ok
+004e6232	22	CIdleSchedulerDef	CParentDefClassBase	tailjmp	0x48	004e3f21	L	CIdleSchedulerDef::CIdleSchedulerDef					
+004e6cf3	36	CAreaOfEffectAttackDef	CParentDefClassBase	inline		00430370	L	CParentDefClassBase::CParentDefClassBase	0124318c	.?AVCAreaOfEffectAttackDef@@			
+004eba6e	22	CAnimatingObjectDef	CSubDefClassBase	tailjmp	0x48	004ea1f0	L	CAnimatingObjectDef::CAnimatingObjectDef			engine/CAnimatingObjectDef.h		
+004ebae7	25	CHeroExperienceDef	CSubDefClassBase	tailjmp	0xb4	004eb9e8	L	CHeroExperienceDef::CHeroExperienceDef			engine/CHeroExperienceDef.h	0xb4	ok

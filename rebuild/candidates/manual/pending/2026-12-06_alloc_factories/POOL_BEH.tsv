@@ -1,0 +1,312 @@
+address	length	class	family_root	shape	alloc_size	callees	callee_status(L=landed,C=catalog,-=none)	callee_names	vtable	vtable_rtti	header	header_sizeof	size_check
+004cd4d0	47	CThing	CThing	inline		00a36f70;00bfeb22;004c9030	L;L;L	_global::ReturnTrue_ret4_00a36f70;MSVCR71.DLL::operator_new[];CThing::CThing			engine/CThing.h	0x98	
+005272e0	26	CThingAICreature	CThing	tailjmp		00831f80	L	CThingAICreature::CThingAICreature			engine/CThingAICreature.h	0x1d8	
+00527340	26	CThingSoundEmitter	CThing	tailjmp		008367b0	L	CThingSoundEmitter::CThingSoundEmitter			engine/CThingSoundEmitter.h	0xb8	
+00527360	26	CThingTrackNode	CThing	tailjmp		00837c70	L	CThingTrackNode::CThingTrackNode			engine/CThingTrackNode.h	0xf0	
+00527380	26	CThingNoise	CThing	tailjmp		00838530	L	CThingNoise::CThingNoise			engine/CThingNoise.h	0x98	
+0052ac70	26	CThingVillage	CThing	tailjmp		005299c0	L	CThingVillage::CThingVillage			engine/CThingVillage.h	0xe0	
+0052b880	26	CThingPlayerCreature	CThing	tailjmp		0052ab20	L	CThingPlayerCreature::CThingPlayerCreature			engine/CThingPlayerCreature.h	0x208	
+0073a130	31	NCreatureMode::CModeSleepBed	?CModeBase	inline		008d7cd0	L	NCreatureMode::CModeSleepBed::CModeSleepBed					
+0073a190	34	NCreatureMode::CModeCreatureIsProjectile	?CModeBase	inline		008d7d60	L	NCreatureMode::CModeCreatureIsProjectile::CModeCreatureIsProjectile					
+0073a1d0	31	NCreatureMode::CModeRockTrollVulnerable	?CModeBase	inline		008d7de0	L	NCreatureMode::CModeRockTrollVulnerable::CModeRockTrollVulnerable					
+0073a210	34	NCreatureMode::CModeScorpionKingVulnerable	?CModeBase	inline		008d8120	L	NCreatureMode::CModeScorpionKingVulnerable::CModeScorpionKingVulnerable			engine/NCreatureMode_CModeScorpionKingVulnerable.h	0xb8	
+0073a250	34	NCreatureMode::CModeScorpionKingTailPlunge	?CModeBase	inline		008d81f0	L	NCreatureMode::CModeScorpionKingTailPlunge::CModeScorpionKingTailPlunge					
+0073a2e0	34	NCreatureMode::CModeJackOfBladesFlash	?CModeBase	inline		008d7e60	L	NCreatureMode::CModeJackOfBladesFlash::CModeJackOfBladesFlash			engine/NCreatureMode_CModeJackOfBladesFlash.h		
+0073a350	31	NCreatureMode::CModeConversation	?CModeBase	inline		008d9220	L	NCreatureMode::CModeConversation::CModeConversation					
+0073ebe0	34	NCreatureMode::CModeStandFront	?CModeBase	inline		0073e320	L	NCreatureMode::CModeStandFront::CModeStandFront					
+0073ec40	34	NCreatureMode::CModeStandRight	?CModeBase	inline		0073e500	L	NCreatureMode::CModeStandRight::CModeStandRight					
+00742430	44	NCreatureMode::CModeNull	?CModeBase	inline		0073eac0	L	CModeBase::CModeBase	01267588	.?AVCModeNull@NCreatureMode@@			
+00742490	31	NCreatureMode::CModeStandHappy	?CModeBase	inline		0073ec70	L	CModeStandHappy::CModeStandHappy					
+007424b0	31	NCreatureMode::CModeStandBored	?CModeBase	inline		0073ed50	L	CModeStandBored::CModeStandBored					
+007424d0	31	NCreatureMode::CModeScripted	?CModeBase	inline		0073ee30	L	CModeScripted::CModeScripted					
+007424f0	31	NCreatureMode::CModeScared	?CModeBase	inline		0073ef00	L	CModeScared::CModeScared					
+00742510	31	NCreatureMode::CModeOutraged	?CModeBase	inline		0073efd0	L	CModeOutraged::CModeOutraged					
+00742530	31	NCreatureMode::CModeSad	?CModeBase	inline		0073f0a0	L	CModeSad::CModeSad					
+00742570	31	NCreatureMode::CModeCreeping	?CModeBase	inline		0073f240	L	CModeCreeping::CModeCreeping					
+007425b0	31	NCreatureMode::CModeHeckling	?CModeBase	inline		0073f3e0	L	CModeHeckling::CModeHeckling					
+007425d0	31	NCreatureMode::CModeHeroImitation	?CModeBase	inline		0073f4b0	L	CModeHeroImitation::CModeHeroImitation					
+007425f0	31	NCreatureMode::CModeCurious	?CModeBase	inline		0073f580	L	CModeCurious::CModeCurious					
+00742610	31	NCreatureMode::CModeBully	?CModeBase	inline		0073f650	L	CModeBully::CModeBully					
+00742650	31	NCreatureMode::CModeHandsBound	?CModeBase	inline		0073f7f0	L	CModeHandsBound::CModeHandsBound					
+00742670	31	NCreatureMode::CModeJackOfBladesVulnerable	?CModeBase	inline		0073f8c0	L	CModeJackOfBladesVulnerable::CModeJackOfBladesVulnerable					
+00742690	31	NCreatureMode::CModeVulnerable	?CModeBase	inline		0073f990	L	CModeVulnerable::CModeVulnerable					
+007426d0	31	NCreatureMode::CModeCarryingGenericBox	?CModeBase	inline		0073fb30	L	CModeCarryingGenericBox::CModeCarryingGenericBox					
+007426f0	31	NCreatureMode::CModeCarryingPlateStand	?CModeBase	inline		0073fc10	L	CModeCarryingPlateStand::CModeCarryingPlateStand					
+00742710	31	NCreatureMode::CModeCarryingGoodsStand	?CModeBase	inline		0073fce0	L	CModeCarryingGoodsStand::CModeCarryingGoodsStand					
+00742730	31	NCreatureMode::CModeCrouch	?CModeBase	inline		0073fdb0	L	NCreatureMode::CModeCrouch::CModeCrouch					
+00742750	31	NCreatureMode::CModeSitChair	?CModeBase	inline		0073fea0	L	NCreatureMode::CModeSitChair::CModeSitChair					
+00742770	31	NCreatureMode::CModeSitFloor	?CModeBase	inline		0073ff70	L	NCreatureMode::CModeSitFloor::CModeSitFloor			engine/NCreatureMode_CModeSitFloor.h		
+007427b0	51	NCreatureMode::CModeBlock	?CModeBase	inline		0073eac0	L	CModeBase::CModeBase	01267c3c	.?AVCModeBlock@NCreatureMode@@			
+00742820	34	NCreatureMode::CModeDazed	?CModeBase	inline		00740250	L	NCreatureMode::CModeDazed::CModeDazed					
+00742850	34	NCreatureMode::CModeJackOfBladesFloat	?CModeBase	inline		00740340	L	NCreatureMode::CModeJackOfBladesFloat::CModeJackOfBladesFloat					
+007428b0	34	NCreatureMode::CModeJackOfBladesDeath	?CModeBase	inline		00740570	L	CModeJackOfBladesDeath::CModeJackOfBladesDeath					
+00742a20	31	NCreatureMode::CModeUnderground	?CModeBase	inline		00740750	L	CModeUnderground::CModeUnderground					
+00742a60	31	NCreatureMode::CModeForcePushed	?CModeBase	inline		007408f0	L	CModeForcePushed::CModeForcePushed					
+00742aa0	31	NCreatureMode::CModeWading	?CModeBase	inline		00740a90	L	CModeWading::CModeWading					
+00742ac0	31	NCreatureMode::CModeBattleCharge	?CModeBase	inline		00740b60	L	CModeBattleCharge::CModeBattleCharge					
+00742ae0	31	NCreatureMode::CModeAssassinRush	?CModeBase	inline		00740c30	L	CModeAssassinRush::CModeAssassinRush					
+00742b00	31	NCreatureMode::CModeDrinkingFromTankard	?CModeBase	inline		00740d00	L	CModeDrinkingFromTankard::CModeDrinkingFromTankard					
+00742b40	31	NCreatureMode::CModeHoldJug	?CModeBase	inline		00740ea0	L	CModeHoldJug::CModeHoldJug					
+00742b60	31	NCreatureMode::CModeServeCustomer	?CModeBase	inline		00740f70	L	CModeServeCustomer::CModeServeCustomer					
+00742b80	31	NCreatureMode::CModeFillJug	?CModeBase	inline		00741040	L	CModeFillJug::CModeFillJug					
+00742bc0	31	NCreatureMode::CModeArmsOffTable	?CModeBase	inline		007411e0	L	CModeArmsOffTable::CModeArmsOffTable					
+00742be0	34	NCreatureMode::CModeScreamerAggressive	?CModeBase	inline		007412b0	L	NCreatureMode::CModeScreamerAggressive::CModeScreamerAggressive			engine/NCreatureMode_CModeScreamerAggressive.h	0x84	
+00742c10	34	NCreatureMode::CModeDrained	?CModeBase	inline		007413c0	L	NCreatureMode::CModeDrained::CModeDrained			engine/NCreatureMode_CModeDrained.h		
+00742c60	31	NCreatureMode::CModeCaged	?CModeBase	inline		00741590	L	CModeCaged::CModeCaged					
+00742ca0	31	NCreatureMode::CModeChargeForcePush	?CModeBase	inline		00741730	L	NCreatureMode::CModeChargeForcePush::CModeChargeForcePush					
+00742cc0	31	NCreatureMode::CModeGuildmasterConcentrate	?CModeBase	inline		00741800	L	CModeGuildmasterConcentrate::CModeGuildmasterConcentrate					
+00742f20	34	NCreatureMode::CModeDragonLanded	?CModeBase	inline		007418d0	L	NCreatureMode::CModeDragonLanded::CModeDragonLanded					
+00742f50	34	NCreatureMode::CModeDragonGetHit	?CModeBase	inline		007419b0	L	NCreatureMode::CModeDragonGetHit::CModeDragonGetHit					
+00742f80	31	NCreatureMode::CModeDragonRearUp	?CModeBase	inline		00741a90	L	NCreatureMode::CModeDragonRearUp::CModeDragonRearUp					
+00743080	31	NCreatureMode::CModeHitByEpicSpell	?CModeBase	inline		00741c40	L	CModeHitByEpicSpell::CModeHitByEpicSpell					
+007430a0	33	NCreatureMode::CModeIntangible	?CModeBase	inline		00741db0	L	NCreatureMode::CModeIntangible::CModeIntangible					
+007430d0	34	NCreatureMode::CModeBriarRoseConcentrate	?CModeBase	inline		00741ee0	L	NCreatureMode::CModeBriarRoseConcentrate::CModeBriarRoseConcentrate			engine/NCreatureMode_CModeBriarRoseConcentrate.h		
+007434e0	34	NCreatureMode::CModeGuildmasterPowerUpHeal	?CModeBase	inline		00742ce0	L	NCreatureMode::CModeGuildmasterPowerUpHeal::CModeGuildmasterPowerUpHeal					
+007435b0	34	NCreatureMode::CModeGuildmasterPowerUpShield	?CModeBase	inline		00742da0	L	NCreatureMode::CModeGuildmasterPowerUpShield::CModeGuildmasterPowerUpShield			engine/NCreatureMode_CModeGuildmasterPowerUpShield.h	0x90	
+00743cc0	34	NCreatureMode::CModeDragonFlying	?CModeBase	inline		007437c0	L	NCreatureMode::CModeDragonFlying::CModeDragonFlying			engine/NCreatureMode_CModeDragonFlying.h	0x94	
+00743cf0	31	NCreatureMode::CModeDragonStrafe	?CModeBase	inline		007438a0	L	NCreatureMode::CModeDragonStrafe::CModeDragonStrafe					
+00743f90	34	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault	?CModeBase	inline		00743be0	L	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CModeIceTrollGroundSmashIcicleAssault			engine/NCreatureMode_CModeIceTrollGroundSmashIcicleAssault.h		
+00744160	51	NCreatureMode::CModeWalkInAllDirections	?CModeBase	inline		008eac40	L	NCreatureMode::CModeHoverBase::CModeHoverBase	012687ac	.?AVCModeWalkInAllDirections@NCreatureMode@@			
+00744250	31	NCreatureMode::CModeHoverNormal	?CModeBase	inline		00744040	L	CModeHoverNormal::CModeHoverNormal					
+008fdbb5	22	CAIStateGroup_GazeOutside	CAIStateGroup_Gaze	tailjmp	0x30	00918230	L	CAIStateGroup_GazeOutside::CAIStateGroup_GazeOutside			engine/CAIStateGroup_GazeOutside.h	0x30	ok
+008fdbde	22	CAIStateGroup_GazeAtHome	CAIStateGroup_Gaze	tailjmp	0x30	009182b0	L	CAIStateGroup_GazeAtHome::CAIStateGroup_GazeAtHome			engine/CAIStateGroup_GazeAtHome.h	0x30	ok
+008fdc07	22	CAIStateGroup_GazeAtWork	CAIStateGroup_Gaze	tailjmp	0x30	009182d0	L	CAIStateGroup_GazeAtWork::CAIStateGroup_GazeAtWork			engine/CAIStateGroup_GazeAtWork.h	0x30	ok
+008fdd23	22	CAIStateGroup_BuyFromSeller	CAIStateGroup_WorkBase<CAIStateGroupBase>	tailjmp	0x18	00919a40	L	CAIStateGroup_BuyFromSeller::CAIStateGroup_BuyFromSeller			engine/CAIStateGroup_BuyFromSeller.h	0x18	ok
+008fe762	22	CAIStateGroup_ShopkeeperWatchPlayer	CAIStateGroup_Gaze	tailjmp	0x30	00927c00	L	CAIStateGroup_ShopkeeperWatchPlayer::CAIStateGroup_ShopkeeperWatchPlayer					
+008febe1	36	CAIStateGroup_MinionWorkInInn	CAIStateGroup_MinionWorkInInn	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01288cc8	.?AVCAIStateGroup_MinionWorkInInn@@	engine/CAIStateGroup_MinionWorkInInn.h	0x14	
+008fed9b	36	CAIStateGroup_MinionGuardFollowPlayer	CAIStateGroup_MinionGuardFollowPlayer	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01288dcc	.?AVCAIStateGroup_MinionGuardFollowPlayer@@			
+008fee09	36	CAIStateGroup_MinionGossip	CAIStateGroup_MinionGossip	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01288e34	.?AVCAIStateGroup_MinionGossip@@	engine/CAIStateGroup_MinionGossip.h	0x24	
+008fee49	36	CAIStateGroup_BanditGossip	CAIStateGroup_MinionGossip	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01288e94	.?AVCAIStateGroup_BanditGossip@@	engine/CAIStateGroup_BanditGossip.h	0x28	
+008fef4b	36	CAIStateGroup_MinionKidCalledToMother	CAIStateGroup_MinionKidCalledToMother	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01288f48	.?AVCAIStateGroup_MinionKidCalledToMother@@	engine/CAIStateGroup_MinionKidCalledToMother.h	0x14	
+008ff178	36	CAIStateGroup_MinionReactToAlert	CAIStateGroup_MinionReactToAlert	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289070	.?AVCAIStateGroup_MinionReactToAlert@@			
+008ff1b8	36	CAIStateGroup_MinionHasInformation	CAIStateGroup_MinionHasInformation	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	012890c8	.?AVCAIStateGroup_MinionHasInformation@@	engine/CAIStateGroup_MinionHasInformation.h	0x24	
+008ff31a	36	CAIStateGroup_MinionListenToStory	CAIStateGroup_MinionListenToStory	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289180	.?AVCAIStateGroup_MinionListenToStory@@	engine/CAIStateGroup_MinionListenToStory.h	0x14	
+008ff3d8	36	CAIStateGroup_MinionGuardHeardYellForHelp	CAIStateGroup_MinionGuardHeardYellForHelp	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289228	.?AVCAIStateGroup_MinionGuardHeardYellForHelp@@	engine/CAIStateGroup_MinionGuardHeardYellForHelp.h		
+008ff462	36	CAIStateGroup_MinionGuardReactToBodyFoundMessage	CAIStateGroup_MinionGuardReactToBodyFoundMessage	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	012892b8	.?AVCAIStateGroup_MinionGuardReactToBodyFoundMessage@@	engine/CAIStateGroup_MinionGuardReactToBodyFoundMessage.h	0x14	
+008ff620	36	CAIStateGroup_Guard	CAIStateGroup_Guard	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128936c	.?AVCAIStateGroup_Guard@@			
+008ff660	36	CAIStateGroup_Wander	CAIStateGroup_Wander	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	012893b4	.?AVCAIStateGroup_Wander@@			
+008ff6a0	36	CAIStateGroup_ChickenWander	CAIStateGroup_ChickenWander	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289404	.?AVCAIStateGroup_ChickenWander@@			
+008ff6e0	36	CAIStateGroup_WanderAroundInitialPos	CAIStateGroup_WanderAroundInitialPos	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289460	.?AVCAIStateGroup_WanderAroundInitialPos@@			
+008ff760	36	CAIStateGroup_ChickenPanic	CAIStateGroup_ChickenPanic	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	012894c8	.?AVCAIStateGroup_ChickenPanic@@			
+008ff7a0	36	CAIStateGroup_ChickenBeg	CAIStateGroup_ChickenBeg	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289514	.?AVCAIStateGroup_ChickenBeg@@	engine/CAIStateGroup_ChickenBeg.h	0x14	
+008ff80e	36	CAIStateGroup_FireflyWander	CAIStateGroup_FlyingThingBase	inline		009126c0	L	CAIStateGroup_FlyingThingBase::CAIStateGroup_FlyingThingBase	01289578	.?AVCAIStateGroup_FireflyWander@@			
+008ff84e	36	CAIStateGroup_SmallBirdWander	CAIStateGroup_FlyingThingBase	inline		009126c0	L	CAIStateGroup_FlyingThingBase::CAIStateGroup_FlyingThingBase	012895cc	.?AVCAIStateGroup_SmallBirdWander@@			
+008ff88e	36	CAIStateGroup_BirdFlyToFood	CAIStateGroup_FlyingThingBase	inline		009126c0	L	CAIStateGroup_FlyingThingBase::CAIStateGroup_FlyingThingBase	0128961c	.?AVCAIStateGroup_BirdFlyToFood@@			
+008ff8ce	36	CAIStateGroup_BirdGroundWander	CAIStateGroup_BirdGroundWander	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289670	.?AVCAIStateGroup_BirdGroundWander@@	engine/CAIStateGroup_BirdGroundWander.h	0x18	
+008ff90e	36	CAIStateGroup_BirdStartled	CAIStateGroup_FlyingThingBase	inline		009126c0	L	CAIStateGroup_FlyingThingBase::CAIStateGroup_FlyingThingBase	012896c0	.?AVCAIStateGroup_BirdStartled@@	engine/CAIStateGroup_BirdStartled.h		
+008ffb64	36	CAIStateGroup_KidWanderNearKids	CAIStateGroup_KidWanderNearKids	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289798	.?AVCAIStateGroup_KidWanderNearKids@@	engine/CAIStateGroup_KidWanderNearKids.h	0x14	
+008ffc38	36	CAIStateGroup_KidHurtSelfRunToMother	CAIStateGroup_KidHurtSelfRunToMother	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289824	.?AVCAIStateGroup_KidHurtSelfRunToMother@@	engine/CAIStateGroup_KidHurtSelfRunToMother.h	0x18	
+008ffe18	36	CAIStateGroup_StayNearSchool	CAIStateGroup_WorkBase<CAIStateGroupBase>	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289970	.?AVCAIStateGroup_StayNearSchool@@			
+008ffe58	36	CAIStateGroup_ThrowLogsOnFire	CAIStateGroup_WorkBase<CAIStateGroupBase>	inline		008fda5d	L	CAIStateGroup_MoveGoodsBase::CAIStateGroup_MoveGoodsBase	012899c4	.?AVCAIStateGroup_ThrowLogsOnFire@@	engine/CAIStateGroup_ThrowLogsOnFire.h	0x1c	
+008ffe98	36	CAIStateGroup_IdleAtHome	CAIStateGroup_IdleAtHome	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289a10	.?AVCAIStateGroup_IdleAtHome@@	engine/CAIStateGroup_IdleAtHome.h	0x14	
+008ffef4	36	CAIStateGroup_CleanHouse	CAIStateGroup_Clean	inline		008fdb27	L	CAIStateGroup_Clean::CAIStateGroup_Clean	01289a9c	.?AVCAIStateGroup_CleanHouse@@	engine/CAIStateGroup_CleanHouse.h	0x28	
+008fff34	36	CAIStateGroup_CleanWork	CAIStateGroup_Clean	inline		008fdb27	L	CAIStateGroup_Clean::CAIStateGroup_Clean	01289aec	.?AVCAIStateGroup_CleanWork@@			
+0090007c	36	CAIStateGroup_LookAtInterestingThings	CAIStateGroup_LookAtInterestingThings	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289bbc	.?AVCAIStateGroup_LookAtInterestingThings@@	engine/CAIStateGroup_LookAtInterestingThings.h	0x18	
+00900269	22	CAIStateGroup_MinionHawkingFromStall	CAIStateGroup_WorkBase<CAIStateGroupBase>	tailjmp	0x20	00900241	L	CAIStateGroup_MinionHawkingFromStall::CAIStateGroup_MinionHawkingFromStall					
+009002ef	36	CAIStateGroup_HandyMan	CAIStateGroup_WorkBase<CAIStateGroupBase>	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289ca0	.?AVCAIStateGroup_HandyMan@@	engine/CAIStateGroup_HandyMan.h	0x18	
+009003d2	36	CAIStateGroup_SeekPerceivedThing	CAIStateGroup_SeekPerceivedThing	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289d24	.?AVCAIStateGroup_SeekPerceivedThing@@	engine/CAIStateGroup_SeekPerceivedThing.h	0x18	
+00900460	36	CAIStateGroup_StandStill	CAIStateGroup_StandStill	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289d88	.?AVCAIStateGroup_StandStill@@	engine/CAIStateGroup_StandStill.h	0x14	
+009004a0	36	CAIStateGroup_BalverineWander	CAIStateGroup_BalverineWander	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289dd8	.?AVCAIStateGroup_BalverineWander@@			
+00900607	36	CAIStateGroup_NymphAttack	CAIStateGroup_NymphAttack	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	01289e78	.?AVCAIStateGroup_NymphAttack@@	engine/CAIStateGroup_NymphAttack.h	0x14	
+00900b01	36	CAIStateGroup_MinionReactToNoise	CAIStateGroup_MinionReactToNoise	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a104	.?AVCAIStateGroup_MinionReactToNoise@@	engine/CAIStateGroup_MinionReactToNoise.h	0x28	
+00900baf	36	CAIStateGroup_MinionReactToApology	CAIStateGroup_MinionReactToApology	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a19c	.?AVCAIStateGroup_MinionReactToApology@@			
+00900cb1	36	CAIStateGroup_HoverAllAroundTest	CAIStateGroup_HoverAllAroundTest	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a2c0	.?AVCAIStateGroup_HoverAllAroundTest@@			
+00900d9e	36	CAIStateGroup_MinionLeaveRegion	CAIStateGroup_MinionLeaveRegion	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a380	.?AVCAIStateGroup_MinionLeaveRegion@@	engine/CAIStateGroup_MinionLeaveRegion.h	0x20	
+00900dde	36	CAIStateGroup_MinionMotherConsoleChild	CAIStateGroup_MinionMotherConsoleChild	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a3dc	.?AVCAIStateGroup_MinionMotherConsoleChild@@			
+00900e6c	36	CAIStateGroup_CreatureRangedCombatUseWillShield	CAIStateGroup_CreatureRangedCombatUseWillShield	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a484	.?AVCAIStateGroup_CreatureRangedCombatUseWillShield@@	engine/CAIStateGroup_CreatureRangedCombatUseWillShield.h	0x14	
+00900eac	36	CAIStateGroup_TestTestTest	CAIStateGroup_TestTestTest	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a4dc	.?AVCAIStateGroup_TestTestTest@@	engine/CAIStateGroup_TestTestTest.h	0x14	
+00900ffa	36	CAIStateGroup_CreatureGoUnderground	CAIStateGroup_CreatureGoUnderground	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a5d8	.?AVCAIStateGroup_CreatureGoUnderground@@			
+0090103a	36	CAIStateGroup_CreatureIdleUnderground	CAIStateGroup_CreatureIdleUnderground	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a634	.?AVCAIStateGroup_CreatureIdleUnderground@@			
+00901139	25	CAIStateGroup_OpinionReactionRoot	CAIStateGroup_OpinionReactionRoot	tailjmp	0x98	0090110e	L	CAIStateGroup_OpinionReactionRoot::CAIStateGroup_OpinionReactionRoot			engine/CAIStateGroup_OpinionReactionRoot.h	0x98	ok
+009011e6	36	CAIStateGroup_BeetleToggleHover	CAIStateGroup_BeetleToggleHover	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a6ec	.?AVCAIStateGroup_BeetleToggleHover@@	engine/CAIStateGroup_BeetleToggleHover.h		
+009014da	36	CAIStateGroup_MinionWalkToMarker	CAIStateGroup_MinionWalkToMarker	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a84c	.?AVCAIStateGroup_MinionWalkToMarker@@			
+00901564	22	CAIStateGroup_StealStealableItem	CAIStateGroup_StealStealableItem	tailjmp	0x3c	0090151a	L	CAIStateGroup_StealStealableItem::CAIStateGroup_StealStealableItem			engine/CAIStateGroup_StealStealableItem.h	0x3c	ok
+00901603	22	CAIStateGroup_RecoverStealableItem	CAIStateGroup_RecoverStealableItem	tailjmp	0x40	009015b9	L	CAIStateGroup_RecoverStealableItem::CAIStateGroup_RecoverStealableItem			engine/CAIStateGroup_RecoverStealableItem.h	0x40	ok
+0090192a	36	CAIStateGroup_Freeze	CAIStateGroup_Freeze	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a95c	.?AVCAIStateGroup_Freeze@@			
+0090196a	36	CAIStateGroup_Drunk	CAIStateGroup_Drunk	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128a9a4	.?AVCAIStateGroup_Drunk@@	engine/CAIStateGroup_Drunk.h	0x18	
+00901a49	36	CAIStateGroup_ServeFoodAtTavern	CAIStateGroup_ServeFood	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128aa7c	.?AVCAIStateGroup_ServeFoodAtTavern@@	engine/CAIStateGroup_ServeFoodAtTavern.h	0x4c	
+00901ad3	36	CAIStateGroup_KrakenAttack	CAIStateGroup_KrakenAttack	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128aaf4	.?AVCAIStateGroup_KrakenAttack@@			
+00901b13	36	CAIStateGroup_KrakenTentacleIdle	CAIStateGroup_KrakenTentacleIdle	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128ab48	.?AVCAIStateGroup_KrakenTentacleIdle@@			
+00901b53	36	CAIStateGroup_KrakenTentacleRise	CAIStateGroup_KrakenTentacleRise	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128ab9c	.?AVCAIStateGroup_KrakenTentacleRise@@			
+00901b93	36	CAIStateGroup_KrakenTentacleAttack	CAIStateGroup_KrakenTentacleAttack	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128abf4	.?AVCAIStateGroup_KrakenTentacleAttack@@			
+00901bd3	36	CAIStateGroup_WifeGiveYouGift	CAIStateGroup_WifeGiveYouGift	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128ac48	.?AVCAIStateGroup_WifeGiveYouGift@@	engine/CAIStateGroup_WifeGiveYouGift.h	0x20	
+00901c13	36	CAIStateGroup_OpenAndCloseShop	CAIStateGroup_OpenAndCloseShop	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128ac9c	.?AVCAIStateGroup_OpenAndCloseShop@@	engine/CAIStateGroup_OpenAndCloseShop.h		
+00901c53	36	CAIStateGroup_SetupWares	CAIStateGroup_SetupWares	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128ad04	.?AVCAIStateGroup_SetupWares@@	engine/CAIStateGroup_SetupWares.h	0x14	
+00901c93	36	CAIStateGroup_BanditPlayDice	CAIStateGroup_BanditPlayDice	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128ad54	.?AVCAIStateGroup_BanditPlayDice@@	engine/CAIStateGroup_BanditPlayDice.h	0x28	
+00901cd3	36	CAIStateGroup_BanditPlot	CAIStateGroup_BanditPlayDice	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128adb4	.?AVCAIStateGroup_BanditPlot@@	engine/CAIStateGroup_BanditPlot.h	0x28	
+00901d13	36	CAIStateGroup_MinionGuardGreetPlayer	CAIStateGroup_MinionGuardGreetPlayer	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128ae20	.?AVCAIStateGroup_MinionGuardGreetPlayer@@	engine/CAIStateGroup_MinionGuardGreetPlayer.h	0x14	
+00901d53	36	CAIStateGroup_MinionGuardBribed	CAIStateGroup_MinionGuardBribed	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128ae74	.?AVCAIStateGroup_MinionGuardBribed@@			
+00901d93	22	CAIStateGroup_ApprenticeHero	CAIStateGroup_ApprenticeHero	tailjmp	0x30	008fe862	L	CAIStateGroup_ApprenticeHero::CAIStateGroup_ApprenticeHero			engine/CAIStateGroup_ApprenticeHero.h	0x30	ok
+00901dc5	36	CAIStateGroup_SkillPractice	CAIStateGroup_ApprenticeHero	inline		008fe862	L	CAIStateGroup_ApprenticeHero::CAIStateGroup_ApprenticeHero	0128af1c	.?AVCAIStateGroup_SkillPractice@@			
+00901e05	36	CAIStateGroup_OnHeroPush	CAIStateGroup_OnHeroPush	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128af6c	.?AVCAIStateGroup_OnHeroPush@@	engine/CAIStateGroup_OnHeroPush.h	0x20	
+00901e45	36	CAIStateGroup_AvoidRegionExit	CAIStateGroup_AvoidRegionExit	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128afc0	.?AVCAIStateGroup_AvoidRegionExit@@	engine/CAIStateGroup_AvoidRegionExit.h	0x20	
+00901ed3	36	CAIStateGroup_MinionWander	CAIStateGroup_MinionWander	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128b0c8	.?AVCAIStateGroup_MinionWander@@	engine/CAIStateGroup_MinionWander.h	0x14	
+00901ef7	22	CAIStateGroup_GoToBed	CAIStateGroup_GoToBed	tailjmp	0x60	008feb6b	L	CAIStateGroup_GoToBed::CAIStateGroup_GoToBed			engine/CAIStateGroup_GoToBed.h		
+00901f0d	36	CAIStateGroup_MinionSleep	CAIStateGroup_GoToBed	inline		008feb6b	L	CAIStateGroup_GoToBed::CAIStateGroup_GoToBed	0128b140	.?AVCAIStateGroup_MinionSleep@@	engine/CAIStateGroup_MinionSleep.h	0x64	
+00901f31	22	CAIStateGroup_MinionFindPersonalSpace	CAIStateGroup_MinionFindPersonalSpace	tailjmp	0x1c	008fec21	L	CAIStateGroup_MinionFindPersonalSpace::CAIStateGroup_MinionFindPersonalSpace			engine/CAIStateGroup_MinionFindPersonalSpace.h	0x1c	ok
+00901f47	36	CAIStateGroup_MinionReactToPlayerInteraction	CAIStateGroup_MinionReactToPlayerInteraction	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128b1b8	.?AVCAIStateGroup_MinionReactToPlayerInteraction@@	engine/CAIStateGroup_MinionReactToPlayerInteraction.h	0x3c	
+00901f6b	22	CAIStateGroup_MinionReactToCriminal	CAIStateGroup_MinionReactToCriminal	tailjmp	0x30	008fec9c	L	CAIStateGroup_MinionReactToCriminal::CAIStateGroup_MinionReactToCriminal			engine/CAIStateGroup_MinionReactToCriminal.h	0x30	ok
+00901f81	22	CAIStateGroup_MinionGuardReactToCriminal	CAIStateGroup_MinionGuardReactToCriminal	tailjmp	0x34	008fed07	L	CAIStateGroup_MinionGuardReactToCriminal::CAIStateGroup_MinionGuardReactToCriminal			engine/CAIStateGroup_MinionGuardReactToCriminal.h	0x34	ok
+00901f97	22	CAIStateGroup_MinionGuardReactToBribe	CAIStateGroup_MinionGuardReactToBribe	tailjmp	0x24	008fed51	L	CAIStateGroup_MinionGuardReactToBribe::CAIStateGroup_MinionGuardReactToBribe			engine/CAIStateGroup_MinionGuardReactToBribe.h	0x24	ok
+00901fad	36	CAIStateGroup_MinionCuriosity	CAIStateGroup_MinionCuriosity	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128b2a8	.?AVCAIStateGroup_MinionCuriosity@@			
+00901fd1	22	CAIStateGroup_MinionMotherProtectFamily	CAIStateGroup_MinionMotherProtectFamily	tailjmp	0x1c	008fee89	L	CAIStateGroup_MinionMotherProtectFamily::CAIStateGroup_MinionMotherProtectFamily					
+00901fe7	22	CAIStateGroup_MinionKidAnnoy	CAIStateGroup_MinionKidAnnoy	tailjmp	0x1c	008feed3	L	CAIStateGroup_MinionKidAnnoy::CAIStateGroup_MinionKidAnnoy			engine/CAIStateGroup_MinionKidAnnoy.h	0x1c	ok
+00901ffd	36	CAIStateGroup_MinionKidGroupTag	CAIStateGroup_MinionKidGroupTag	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128b35c	.?AVCAIStateGroup_MinionKidGroupTag@@	engine/CAIStateGroup_MinionKidGroupTag.h	0x30	
+00902021	36	CAIStateGroup_PerformAction	CAIStateGroup_ScriptingBase<CAIStateGroupBase>	inline		008fe95b	L	CAIStateGroup_ScriptingBase::CAIStateGroup_ScriptingBase	0128b398	.?AVCAIStateGroup_PerformAction@@	engine/CAIStateGroup_PerformAction.h	0x18	
+0090209e	22	CAIStateGroup_MinionFaceHero	CAIStateGroup_MinionFaceHero	tailjmp	0x20	008fefb9	L	CAIStateGroup_MinionFaceHero::CAIStateGroup_MinionFaceHero			engine/CAIStateGroup_MinionFaceHero.h	0x20	ok
+009020b4	22	CAIStateGroup_MinionPutOutFires	CAIStateGroup_MinionPutOutFires	tailjmp	0x1c	008ff003	L	CAIStateGroup_MinionPutOutFires::CAIStateGroup_MinionPutOutFires			engine/CAIStateGroup_MinionPutOutFires.h	0x1c	ok
+009020ca	22	CAIStateGroup_MinionWatchFires	CAIStateGroup_MinionWatchFires	tailjmp	0x1c	008ff04d	L	CAIStateGroup_MinionWatchFires::CAIStateGroup_MinionWatchFires			engine/CAIStateGroup_MinionWatchFires.h	0x1c	ok
+009020e0	22	CAIStateGroup_MinionReactToCorpse	CAIStateGroup_MinionReactToCorpse	tailjmp	0x1c	008ff09a	L	CAIStateGroup_MinionReactToCorpse::CAIStateGroup_MinionReactToCorpse			engine/CAIStateGroup_MinionReactToCorpse.h	0x1c	ok
+009020f6	22	CAIStateGroup_MinionReactToUnconsciousPerson	CAIStateGroup_MinionReactToUnconsciousPerson	tailjmp	0x1c	008ff0e4	L	CAIStateGroup_MinionReactToUnconsciousPerson::CAIStateGroup_MinionReactToUnconsciousPerson					
+0090210c	22	CAIStateGroup_MinionReactToEnemy	CAIStateGroup_MinionReactToEnemy	tailjmp	0x1c	008ff12e	L	CAIStateGroup_MinionReactToEnemy::CAIStateGroup_MinionReactToEnemy					
+0090215c	36	CAIStateGroup_MinionSitAtWork	CAIStateGroup_UsesSeat	inline		008ff247	L	CAIStateGroup_MinionSitOnSeatBase::CAIStateGroup_MinionSitOnSeatBase	0128b5d4	.?AVCAIStateGroup_MinionSitAtWork@@			
+00902180	36	CAIStateGroup_MinionSitAtInn	CAIStateGroup_UsesSeat	inline		008ff247	L	CAIStateGroup_MinionSitOnSeatBase::CAIStateGroup_MinionSitOnSeatBase	0128b624	.?AVCAIStateGroup_MinionSitAtInn@@	engine/CAIStateGroup_MinionSitAtInn.h	0x3c	
+009021a4	36	CAIStateGroup_MinionSitAtSchool	CAIStateGroup_UsesSeat	inline		008ff247	L	CAIStateGroup_MinionSitOnSeatBase::CAIStateGroup_MinionSitOnSeatBase	0128b674	.?AVCAIStateGroup_MinionSitAtSchool@@			
+009021f9	36	CAIStateGroup_MinionSitAtHome	CAIStateGroup_UsesSeat	inline		008ff247	L	CAIStateGroup_MinionSitOnSeatBase::CAIStateGroup_MinionSitOnSeatBase	0128b6c4	.?AVCAIStateGroup_MinionSitAtHome@@			
+0090221d	22	CAIStateGroup_SitRoundCampfire	CAIStateGroup_SitRoundCampfire	tailjmp	0x28	008ff38b	L	CAIStateGroup_SitRoundCampfire::CAIStateGroup_SitRoundCampfire			engine/CAIStateGroup_SitRoundCampfire.h	0x28	ok
+00902294	22	CAIStateGroup_MinionGuardReactToPlayerWithWeapon	CAIStateGroup_MinionGuardReactToPlayerWithWeapon	tailjmp	0x28	008ff418	L	CAIStateGroup_MinionGuardReactToPlayerWithWeapon::CAIStateGroup_MinionGuardReactToPlayerWithWeapon					
+009022aa	22	CAIStateGroup_BanditSitRoundCampfire	CAIStateGroup_BanditSitRoundCampfire	tailjmp	0x30	008ff4a2	L	CAIStateGroup_BanditSitRoundCampfire::CAIStateGroup_BanditSitRoundCampfire			engine/CAIStateGroup_BanditSitRoundCampfire.h		
+009022c0	22	CAIStateGroup_SeekEnemy	CAIStateGroup_SeekEnemy	tailjmp	0x1c	008ff4ec	L	CAIStateGroup_SeekEnemy::CAIStateGroup_SeekEnemy			engine/CAIStateGroup_SeekEnemy.h	0x1c	ok
+009022d6	22	CAIStateGroup_SeekScriptTarget	CAIStateGroup_SeekScriptTarget	tailjmp	0x1c	008ff53a	L	CAIStateGroup_SeekScriptTarget::CAIStateGroup_SeekScriptTarget			engine/CAIStateGroup_SeekScriptTarget.h	0x1c	ok
+009022ec	22	CAIStateGroup_StealthSeekEnemy	CAIStateGroup_StealthSeekEnemy	tailjmp	0x28	008ff588	L	CAIStateGroup_StealthSeekEnemy::CAIStateGroup_StealthSeekEnemy			engine/CAIStateGroup_StealthSeekEnemy.h	0x28	ok
+00902302	22	CAIStateGroup_NonVillageGuardPatrol	CAIStateGroup_NonVillageGuardPatrol	tailjmp	0x1c	008ff5d6	L	CAIStateGroup_NonVillageGuardPatrol::CAIStateGroup_NonVillageGuardPatrol					
+00902318	36	CAIStateGroup_ButterflyWander	CAIStateGroup_FlyingThingBase	inline		009126c0	L	CAIStateGroup_FlyingThingBase::CAIStateGroup_FlyingThingBase	0128b918	.?AVCAIStateGroup_ButterflyWander@@			
+0090236e	36	CAIStateGroup_MeleeCombatNearby2	CAIStateGroup_MeleeCombatNearbyBase	inline		008ff94e	L	CAIStateGroup_MeleeCombatNearbyBase::CAIStateGroup_MeleeCombatNearbyBase	0128b99c	.?AVCAIStateGroup_MeleeCombatNearby2@@	engine/CAIStateGroup_MeleeCombatNearby2.h	0x20	
+00902392	36	CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose	CAIStateGroup_MeleeCombatNearbyBase	inline		008ff94e	L	CAIStateGroup_MeleeCombatNearbyBase::CAIStateGroup_MeleeCombatNearbyBase	0128b9e4	.?AVCAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@	engine/CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose.h	0x1c	
+009023b6	22	CAIStateGroup_VillageTaskTorch	CAIStateGroup_VillageTaskTorch	tailjmp	0x20	008ff9f2	L	CAIStateGroup_VillageTaskTorch::CAIStateGroup_VillageTaskTorch			engine/CAIStateGroup_VillageTaskTorch.h		
+009023cc	22	CAIStateGroup_VillageTaskPatrol	CAIStateGroup_VillageTaskPatrol	tailjmp	0x20	008ffa3c	L	CAIStateGroup_VillageTaskPatrol::CAIStateGroup_VillageTaskPatrol			engine/CAIStateGroup_VillageTaskPatrol.h		
+009023e2	22	CAIStateGroup_VillageTaskSecuritySweep	CAIStateGroup_VillageTaskSecuritySweep	tailjmp	0x20	008ffa86	L	CAIStateGroup_VillageTaskSecuritySweep::CAIStateGroup_VillageTaskSecuritySweep			engine/CAIStateGroup_VillageTaskSecuritySweep.h	0x20	ok
+009023f8	22	CAIStateGroup_VillageTaskPickCrops	CAIStateGroup_VillageTaskPickCrops	tailjmp	0x1c	008ffad0	L	CAIStateGroup_VillageTaskPickCrops::CAIStateGroup_VillageTaskPickCrops			engine/CAIStateGroup_VillageTaskPickCrops.h	0x1c	ok
+0090240e	22	CAIStateGroup_VillageTaskHorn	CAIStateGroup_VillageTaskHorn	tailjmp	0x20	008ffb1a	L	CAIStateGroup_VillageTaskHorn::CAIStateGroup_VillageTaskHorn			engine/CAIStateGroup_VillageTaskHorn.h		
+00902424	22	CAIStateGroup_KidWatchHopscotch	CAIStateGroup_KidWatchHopscotch	tailjmp	0x44	008ffba4	L	CAIStateGroup_KidWatchHopscotch::CAIStateGroup_KidWatchHopscotch			engine/CAIStateGroup_KidWatchHopscotch.h	0x44	ok
+0090243a	22	CAIStateGroup_KidPlayHopscotch	CAIStateGroup_KidPlayHopscotch	tailjmp	0x68	008ffbee	L	CAIStateGroup_KidPlayHopscotch::CAIStateGroup_KidPlayHopscotch					
+00902450	22	CAIStateGroup_KidReactToBlockage	CAIStateGroup_KidReactToBlockage	tailjmp	0x34	008ffc78	L	CAIStateGroup_KidReactToBlockage::CAIStateGroup_KidReactToBlockage			engine/CAIStateGroup_KidReactToBlockage.h	0x34	ok
+00902466	36	CAIStateGroup_WorkAtSchool	CAIStateGroup_WorkBase<CAIStateGroupBase>	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128bc08	.?AVCAIStateGroup_WorkAtSchool@@	engine/CAIStateGroup_WorkAtSchool.h	0x14	
+0090248a	36	CAIStateGroup_TellStory	CAIStateGroup_WorkBase<CAIStateGroupBase>	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128bc44	.?AVCAIStateGroup_TellStory@@			
+009024ae	22	CAIStateGroup_WorkInWarehouse	CAIStateGroup_WorkBase<CAIStateGroupBase>	tailjmp	0x24	008ffd3a	L	CAIStateGroup_WorkInWarehouse::CAIStateGroup_WorkInWarehouse			engine/CAIStateGroup_WorkInWarehouse.h	0x24	ok
+009024c4	22	CAIStateGroup_WorkSawingWood	CAIStateGroup_WorkBase<CAIStateGroupBase>	tailjmp	0x48	008ffd84	L	CAIStateGroup_WorkSawingWood::CAIStateGroup_WorkSawingWood			engine/CAIStateGroup_WorkSawingWood.h	0x48	ok
+009024da	22	CAIStateGroup_WorkHammerAnvil	CAIStateGroup_WorkBase<CAIStateGroupBase>	tailjmp	0x4c	008ffdce	L	CAIStateGroup_WorkHammerAnvil::CAIStateGroup_WorkHammerAnvil			engine/CAIStateGroup_WorkHammerAnvil.h	0x4c	ok
+009024f0	22	CAIStateGroup_SitForMeal	CAIStateGroup_UsesSeat	tailjmp	0x48	008fff74	L	CAIStateGroup_SitForMeal::CAIStateGroup_SitForMeal			engine/CAIStateGroup_SitForMeal.h	0x48	ok
+00902506	22	CAIStateGroup_PrepareMeal	CAIStateGroup_PrepareMeal	tailjmp	0x44	008fffbe	L	CAIStateGroup_PrepareMeal::CAIStateGroup_PrepareMeal			engine/CAIStateGroup_PrepareMeal.h	0x44	ok
+0090251c	22	CAIStateGroup_LightHomeCandle	CAIStateGroup_LightHomeCandle	tailjmp	0x1c	00900008	L	CAIStateGroup_LightHomeCandle::CAIStateGroup_LightHomeCandle			engine/CAIStateGroup_LightHomeCandle.h	0x1c	ok
+00902532	36	CAIStateGroup_LightWorkCandle	CAIStateGroup_LightHomeCandle	inline		00900008	L	CAIStateGroup_LightHomeCandle::CAIStateGroup_LightHomeCandle	0128be04	.?AVCAIStateGroup_LightWorkCandle@@	engine/CAIStateGroup_LightWorkCandle.h	0x1c	
+00902556	22	CAIStateGroup_WanderAroundShops	CAIStateGroup_WorkBase<CAIStateGroupBase>	tailjmp	0x28	009000bc	L	CAIStateGroup_WanderAroundShops::CAIStateGroup_WanderAroundShops			engine/CAIStateGroup_WanderAroundShops.h	0x28	ok
+0090256c	22	CAIStateGroup_StayNearFoodHall	CAIStateGroup_StayNearFoodHall	tailjmp	0x28	00900129	L	CAIStateGroup_StayNearFoodHall::CAIStateGroup_StayNearFoodHall					
+00902582	25	CAIStateGroup_GoToPub	CAIStateGroup_GoToPub	tailjmp	0xa8	00900173	L	CAIStateGroup_GoToPub::CAIStateGroup_GoToPub			engine/CAIStateGroup_GoToPub.h	0xa8	ok
+0090259b	22	CAIStateGroup_SitInPub	CAIStateGroup_UsesSeat	tailjmp	0x3c	009001f2	L	CAIStateGroup_SitInPub::CAIStateGroup_SitInPub			engine/CAIStateGroup_SitInPub.h	0x3c	ok
+009025b1	22	CAIStateGroup_SellToBuyer	CAIStateGroup_WorkBase<CAIStateGroupBase>	tailjmp	0x1c	009002a5	L	CAIStateGroup_SellToBuyer::CAIStateGroup_SellToBuyer			engine/CAIStateGroup_SellToBuyer.h		
+009025c7	39	CAIStateGroup_GameMaster	CAIStateGroup_GoToPub	inline		00900173	L	CAIStateGroup_GoToPub::CAIStateGroup_GoToPub	0128bfc4	.?AVCAIStateGroup_GameMaster@@			
+00902620	36	CAIStateGroup_EarthTroll	CAIStateGroup_TrollBase	inline		0090035d	L	CAIStateGroup_TrollBase::CAIStateGroup_TrollBase	0128c044	.?AVCAIStateGroup_EarthTroll@@	engine/CAIStateGroup_EarthTroll.h	0x34	
+00902644	22	CAIStateGroup_FollowPlayer	CAIStateGroup_FollowPlayer	tailjmp	0x20	00900412	L	CAIStateGroup_FollowPlayer::CAIStateGroup_FollowPlayer			engine/CAIStateGroup_FollowPlayer.h	0x20	ok
+0090265a	22	CAIStateGroup_BalverineCornered	CAIStateGroup_BalverineCornered	tailjmp	0x34	009004e0	L	CAIStateGroup_BalverineCornered::CAIStateGroup_BalverineCornered			engine/CAIStateGroup_BalverineCornered.h	0x34	ok
+00902670	22	CAIStateGroup_BalverineJumpAtFleeingEnemy	CAIStateGroup_BalverineJumpAtFleeingEnemy	tailjmp	0x20	0090054e	L	CAIStateGroup_BalverineJumpAtFleeingEnemy::CAIStateGroup_BalverineJumpAtFleeingEnemy			engine/CAIStateGroup_BalverineJumpAtFleeingEnemy.h	0x20	ok
+00902686	22	CAIStateGroup_NymphFloatAround	CAIStateGroup_NymphFloatAround	tailjmp	0x24	0090059c	L	CAIStateGroup_NymphFloatAround::CAIStateGroup_NymphFloatAround					
+0090269c	25	CAIStateGroup_JackDragon	CAIStateGroup_JackDragon	tailjmp	0x140	00900647	L	CAIStateGroup_JackDragon::CAIStateGroup_JackDragon			engine/CAIStateGroup_JackDragon.h	0x140	ok
+009026e7	36	CAIStateGroup_MazeRangedCombat	CAIStateGroup_MazeBase	inline		00900720;-746eb03b	L;-	CAIStateGroup_MazeBase::CAIStateGroup_MazeBase;	0128c1e8	.?AVCAIStateGroup_MazeRangedCombat@@	engine/CAIStateGroup_MazeRangedCombat.h	0x24	
+0090270b	36	CAIStateGroup_MazeDefensiveMeleeCombat	CAIStateGroup_MazeBase	inline		00900720	L	CAIStateGroup_MazeBase::CAIStateGroup_MazeBase	0128c224	.?AVCAIStateGroup_MazeDefensiveMeleeCombat@@	engine/CAIStateGroup_MazeDefensiveMeleeCombat.h	0x24	
+0090272f	36	CAIStateGroup_MazeShieldedChase	CAIStateGroup_MazeBase	inline		00900720	L	CAIStateGroup_MazeBase::CAIStateGroup_MazeBase	0128c260	.?AVCAIStateGroup_MazeShieldedChase@@	engine/CAIStateGroup_MazeShieldedChase.h	0x20	
+00902753	36	CAIStateGroup_MazeTutorialBattle	CAIStateGroup_MazeBase	inline		00900720	L	CAIStateGroup_MazeBase::CAIStateGroup_MazeBase	0128c29c	.?AVCAIStateGroup_MazeTutorialBattle@@	engine/CAIStateGroup_MazeTutorialBattle.h	0x24	
+00902777	36	CAIStateGroup_MazeTutorialBattleTeleport	CAIStateGroup_MazeBase	inline		00900720	L	CAIStateGroup_MazeBase::CAIStateGroup_MazeBase	0128c2d8	.?AVCAIStateGroup_MazeTutorialBattleTeleport@@	engine/CAIStateGroup_MazeTutorialBattleTeleport.h	0x30	
+0090279b	36	CAIStateGroup_MazeTutorialBattleRespondToLightning	CAIStateGroup_MazeBase	inline		00900720	L	CAIStateGroup_MazeBase::CAIStateGroup_MazeBase	0128c314	.?AVCAIStateGroup_MazeTutorialBattleRespondToLightning@@	engine/CAIStateGroup_MazeTutorialBattleRespondToLightning.h	0x24	
+009027bf	36	CAIStateGroup_MazeTutorialBattleUseShield	CAIStateGroup_MazeBase	inline		00900720	L	CAIStateGroup_MazeBase::CAIStateGroup_MazeBase	0128c350	.?AVCAIStateGroup_MazeTutorialBattleUseShield@@	engine/CAIStateGroup_MazeTutorialBattleUseShield.h	0x24	
+009027e3	22	CAIStateGroup_BriarRose	CAIStateGroup_BriarRose	tailjmp	0x20	009008c1	L	CAIStateGroup_BriarRose::CAIStateGroup_BriarRose			engine/CAIStateGroup_BriarRose.h	0x20	ok
+009027f9	22	CAIStateGroup_BriarRoseWillUse	CAIStateGroup_BriarRoseWillUse	tailjmp	0x20	0090090f	L	CAIStateGroup_BriarRoseWillUse::CAIStateGroup_BriarRoseWillUse			engine/CAIStateGroup_BriarRoseWillUse.h	0x20	ok
+0090280f	22	CAIStateGroup_MinionBehaviourGreetCreature	CAIStateGroup_MinionBehaviourGreetCreature	tailjmp	0x1c	0090095d	L	CAIStateGroup_MinionBehaviourGreetCreature::CAIStateGroup_MinionBehaviourGreetCreature					
+009028a1	22	CAIStateGroup_MinionReactToBurglary	CAIStateGroup_MinionReactToBurglary	tailjmp	0x1c	00900a6d	L	CAIStateGroup_MinionReactToBurglary::CAIStateGroup_MinionReactToBurglary					
+009028b7	22	CAIStateGroup_MinionReactToTrespassing	CAIStateGroup_MinionReactToTrespassing	tailjmp	0x20	00900ab7	L	CAIStateGroup_MinionReactToTrespassing::CAIStateGroup_MinionReactToTrespassing			engine/CAIStateGroup_MinionReactToTrespassing.h	0x20	ok
+009028cd	22	CAIStateGroup_MinionReactToCrime	CAIStateGroup_MinionReactToCrime	tailjmp	0x24	00900b41	L	CAIStateGroup_MinionReactToCrime::CAIStateGroup_MinionReactToCrime			engine/CAIStateGroup_MinionReactToCrime.h	0x24	ok
+009028e3	36	CAIStateGroup_MinionReactToCrimeFromSleep	CAIStateGroup_MinionReactToCrime	inline		00900b41	L	CAIStateGroup_MinionReactToCrime::CAIStateGroup_MinionReactToCrime	0128c594	.?AVCAIStateGroup_MinionReactToCrimeFromSleep@@			
+0090295a	36	CAIStateGroup_HoverWander	CAIStateGroup_EnemyCreatureBase	inline		008ff720	L	CAIStateGroup_EnemyCreatureBase::CAIStateGroup_EnemyCreatureBase	0128c5d4	.?AVCAIStateGroup_HoverWander@@	engine/CAIStateGroup_HoverWander.h	0x1c	
+0090297e	36	CAIStateGroup_HoverAttack	CAIStateGroup_EnemyCreatureBase	inline		008ff720	L	CAIStateGroup_EnemyCreatureBase::CAIStateGroup_EnemyCreatureBase	0128c634	.?AVCAIStateGroup_HoverAttack@@	engine/CAIStateGroup_HoverAttack.h	0x1c	
+009029a2	36	CAIStateGroup_HoverAttackUnlessTargetIsFleeing	CAIStateGroup_EnemyCreatureBase	inline		008ff720	L	CAIStateGroup_EnemyCreatureBase::CAIStateGroup_EnemyCreatureBase	0128c694	.?AVCAIStateGroup_HoverAttackUnlessTargetIsFleeing@@	engine/CAIStateGroup_HoverAttackUnlessTargetIsFleeing.h	0x1c	
+009029c6	36	CAIStateGroup_HoverKeepInArea	CAIStateGroup_EnemyCreatureBase	inline		008ff720	L	CAIStateGroup_EnemyCreatureBase::CAIStateGroup_EnemyCreatureBase	0128c6f4	.?AVCAIStateGroup_HoverKeepInArea@@	engine/CAIStateGroup_HoverKeepInArea.h	0x28	
+009029ea	36	CAIStateGroup_HoverAttackArea	CAIStateGroup_EnemyCreatureBase	inline		008ff720	L	CAIStateGroup_EnemyCreatureBase::CAIStateGroup_EnemyCreatureBase	0128c754	.?AVCAIStateGroup_HoverAttackArea@@	engine/CAIStateGroup_HoverAttackArea.h	0x28	
+00902a0e	36	CAIStateGroup_HoverHornetQueenTakeDamage	CAIStateGroup_EnemyCreatureBase	inline		008ff720	L	CAIStateGroup_EnemyCreatureBase::CAIStateGroup_EnemyCreatureBase	0128c7b4	.?AVCAIStateGroup_HoverHornetQueenTakeDamage@@	engine/CAIStateGroup_HoverHornetQueenTakeDamage.h	0x28	
+00902a32	22	CAIStateGroup_CreatureRangedCombat2	CAIStateGroup_CreatureRangedCombat2	tailjmp	0x20	00900e1e	L	CAIStateGroup_CreatureRangedCombat2::CAIStateGroup_CreatureRangedCombat2			engine/CAIStateGroup_CreatureRangedCombat2.h	0x20	ok
+00902a48	22	CAIStateGroup_RangedCombatUsePreferredFirePoint	CAIStateGroup_RangedCombatUsePreferredFirePoint	tailjmp	0x28	00900eec	L	CAIStateGroup_RangedCombatUsePreferredFirePoint::CAIStateGroup_RangedCombatUsePreferredFirePoint			engine/CAIStateGroup_RangedCombatUsePreferredFirePoint.h	0x28	ok
+00902a5e	22	CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets	CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets	tailjmp	0x1c	00900f5e	L	CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets::CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets			engine/CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets.h	0x1c	ok
+00902a74	22	CAIStateGroup_ReactToDeadLeader	CAIStateGroup_ReactToDeadLeader	tailjmp	0x20	00900fac	L	CAIStateGroup_ReactToDeadLeader::CAIStateGroup_ReactToDeadLeader			engine/CAIStateGroup_ReactToDeadLeader.h	0x20	ok
+00902a8a	22	CAIStateGroup_CreatureSeekEnemyUnderground	CAIStateGroup_CreatureIdleUnderground	tailjmp	0x28	0090107a	L	CAIStateGroup_CreatureSeekEnemyUnderground::CAIStateGroup_CreatureSeekEnemyUnderground			engine/CAIStateGroup_CreatureSeekEnemyUnderground.h	0x28	ok
+00902aa0	22	CAIStateGroup_BoastingCrowdMember	CAIStateGroup_BoastingCrowdMember	tailjmp	0x1c	009010c4	L	CAIStateGroup_BoastingCrowdMember::CAIStateGroup_BoastingCrowdMember					
+00902ab6	22	CAIStateGroup_DeedReactionRoot	CAIStateGroup_DeedReactionRoot	tailjmp	0x38	00901178	L	CAIStateGroup_DeedReactionRoot::CAIStateGroup_DeedReactionRoot			engine/CAIStateGroup_DeedReactionRoot.h	0x38	ok
+00902acc	36	CAIStateGroup_DeedReactionRootFromSleep	CAIStateGroup_DeedReactionRoot	inline		00901178	L	CAIStateGroup_DeedReactionRoot::CAIStateGroup_DeedReactionRoot	0128c9fc	.?AVCAIStateGroup_DeedReactionRootFromSleep@@			
+00902af0	22	CAIStateGroup_BanditKingCharge	CAIStateGroup_BanditKingCharge	tailjmp	0x1c	00901226	L	CAIStateGroup_BanditKingCharge::CAIStateGroup_BanditKingCharge			engine/CAIStateGroup_BanditKingCharge.h	0x1c	ok
+00902b06	22	CAIStateGroup_BanditKingLunge	CAIStateGroup_BanditKingLunge	tailjmp	0x20	00901274	L	CAIStateGroup_BanditKingLunge::CAIStateGroup_BanditKingLunge			engine/CAIStateGroup_BanditKingLunge.h	0x20	ok
+00902b1c	22	CAIStateGroup_BanditKingThrowWeapons	CAIStateGroup_BanditKingThrowWeapons	tailjmp	0x1c	009012c2	L	CAIStateGroup_BanditKingThrowWeapons::CAIStateGroup_BanditKingThrowWeapons			engine/CAIStateGroup_BanditKingThrowWeapons.h	0x1c	ok
+00902b32	22	CAIStateGroup_IceTrollIcicleAttack	CAIStateGroup_IceTrollIcicleAttack	tailjmp	0x1c	00901310	L	CAIStateGroup_IceTrollIcicleAttack::CAIStateGroup_IceTrollIcicleAttack			engine/CAIStateGroup_IceTrollIcicleAttack.h	0x1c	ok
+00902b48	22	CAIStateGroup_IceTrollPoundGroundAttack	CAIStateGroup_IceTrollPoundGroundAttack	tailjmp	0x1c	0090135e	L	CAIStateGroup_IceTrollPoundGroundAttack::CAIStateGroup_IceTrollPoundGroundAttack			engine/CAIStateGroup_IceTrollPoundGroundAttack.h	0x1c	ok
+00902b5e	22	CAIStateGroup_IceTrollIcicleAssault	CAIStateGroup_IceTrollIcicleAssault	tailjmp	0x1c	009013ac	L	CAIStateGroup_IceTrollIcicleAssault::CAIStateGroup_IceTrollIcicleAssault			engine/CAIStateGroup_IceTrollIcicleAssault.h	0x1c	ok
+00902ba2	22	CAIStateGroup_VersusScorpionKing	CAIStateGroup_VersusEnemyBase	tailjmp	0x28	0090143e	L	CAIStateGroup_VersusScorpionKing::CAIStateGroup_VersusScorpionKing			engine/CAIStateGroup_VersusScorpionKing.h	0x28	ok
+00902bb8	22	CAIStateGroup_MinionFollowThing	CAIStateGroup_MinionFollowThing	tailjmp	0x28	0090148c	L	CAIStateGroup_MinionFollowThing::CAIStateGroup_MinionFollowThing			engine/CAIStateGroup_MinionFollowThing.h	0x28	ok
+00902bce	22	CAIStateGroup_CarryCrateAndFollow	CAIStateGroup_CarryCrateAndFollow	tailjmp	0x38	00901658	L	CAIStateGroup_CarryCrateAndFollow::CAIStateGroup_CarryCrateAndFollow			engine/CAIStateGroup_CarryCrateAndFollow.h	0x38	ok
+00902be4	25	CAIStateGroup_TavernServer	CAIStateGroup_WorkBase<CAIStateGroupBase>	tailjmp	0x9c	009016d9	L	CAIStateGroup_TavernServer::CAIStateGroup_TavernServer			engine/CAIStateGroup_TavernServer.h	0x9c	ok
+00902bfd	22	CAIStateGroup_TavernKeeper	CAIStateGroup_TavernKeeper	tailjmp	0x68	00901783	L	CAIStateGroup_TavernKeeper::CAIStateGroup_TavernKeeper			engine/CAIStateGroup_TavernKeeper.h	0x68	ok
+00902c13	22	CAIStateGroup_SleepOnFloor	CAIStateGroup_SleepOnFloor	tailjmp	0x20	0090181d	L	CAIStateGroup_SleepOnFloor::CAIStateGroup_SleepOnFloor					
+00902c29	22	CAIStateGroup_WhisperRetreat	CAIStateGroup_EnemyCreatureBase	tailjmp	0x30	00901867	L	CAIStateGroup_WhisperRetreat::CAIStateGroup_WhisperRetreat			engine/CAIStateGroup_WhisperRetreat.h	0x30	ok
+00902c3f	22	CAIStateGroup_Thunder	CAIStateGroup_Thunder	tailjmp	0x2c	009018b8	L	CAIStateGroup_Thunder::CAIStateGroup_Thunder			engine/CAIStateGroup_Thunder.h	0x2c	ok
+00902c83	36	CAIStateGroup_EatAtTavern	CAIStateGroup_EatAtTable	inline		009019aa	L	CAIStateGroup_EatAtTable::CAIStateGroup_EatAtTable	0128ceb4	.?AVCAIStateGroup_EatAtTavern@@			
+00902cb8	36	CAIStateGroup_ServeFoodAtHome	CAIStateGroup_ServeFood	inline		008fd255	L	CAIStateGroupBase::CAIStateGroupBase	0128cefc	.?AVCAIStateGroup_ServeFoodAtHome@@	engine/CAIStateGroup_ServeFoodAtHome.h	0x4c	
+00902ced	22	CAIStateGroup_ScreamerPursueTarget	CAIStateGroup_ScreamerPursueTarget	tailjmp	0x20	00901a89	L	CAIStateGroup_ScreamerPursueTarget::CAIStateGroup_ScreamerPursueTarget			engine/CAIStateGroup_ScreamerPursueTarget.h	0x20	ok
+00902d5b	22	CAIStateGroup_SummonerSummon	CAIStateGroup_SummonerSummon	tailjmp	0x1c	00901e85	L	CAIStateGroup_SummonerSummon::CAIStateGroup_SummonerSummon			engine/CAIStateGroup_SummonerSummon.h	0x1c	ok
+00902d71	36	CAIStateGroup_MinionSitOnSeat	CAIStateGroup_UsesSeat	inline		008ff247	L	CAIStateGroup_MinionSitOnSeatBase::CAIStateGroup_MinionSitOnSeatBase	0128cfbc	.?AVCAIStateGroup_MinionSitOnSeat@@	engine/CAIStateGroup_MinionSitOnSeat.h	0x40	
+00902d95	36	CAIStateGroup_MinionSitOutside	CAIStateGroup_UsesSeat	inline		008ff247	L	CAIStateGroup_MinionSitOnSeatBase::CAIStateGroup_MinionSitOnSeatBase	0128d00c	.?AVCAIStateGroup_MinionSitOutside@@	engine/CAIStateGroup_MinionSitOutside.h	0x44	
+00902db9	36	CAIStateGroup_MeleeCombatNearby	CAIStateGroup_MeleeCombatNearbyBase	inline		008ff94e	L	CAIStateGroup_MeleeCombatNearbyBase::CAIStateGroup_MeleeCombatNearbyBase	0128d05c	.?AVCAIStateGroup_MeleeCombatNearby@@	engine/CAIStateGroup_MeleeCombatNearby.h	0x20	
+00902ddd	36	CAIStateGroup_RockTroll	CAIStateGroup_TrollBase	inline		0090035d	L	CAIStateGroup_TrollBase::CAIStateGroup_TrollBase	0128d0a0	.?AVCAIStateGroup_RockTroll@@	engine/CAIStateGroup_RockTroll.h	0x34	
+00902e01	36	CAIStateGroup_MazeTeleport	CAIStateGroup_MazeBase	inline		00900720	L	CAIStateGroup_MazeBase::CAIStateGroup_MazeBase	0128d0dc	.?AVCAIStateGroup_MazeTeleport@@	engine/CAIStateGroup_MazeTeleport.h	0x20	
+00902e25	22	CAIStateGroup_MinionBehaviourSad	CAIStateGroupBehaviourBase	tailjmp	0x44	00902825	L	CAIStateGroup_MinionBehaviourSad::CAIStateGroup_MinionBehaviourSad					
+00902e3b	36	CAIStateGroup_MinionBehaviourPodiumEmoteNeutral	CAIStateGroup_MinionBehaviourCrowdBase	inline		009009ea	L	CAIStateGroup_MinionBehaviourCrowdBase::CAIStateGroup_MinionBehaviourCrowdBase	0128d16c	.?AVCAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@			
+00902e5f	22	CAIStateGroup_HoverWanderAroundThing	CAIStateGroup_EnemyCreatureBase	tailjmp	0x24	00902907	L	CAIStateGroup_HoverWanderAroundThing::CAIStateGroup_HoverWanderAroundThing			engine/CAIStateGroup_HoverWanderAroundThing.h	0x24	ok
+00902e75	36	CAIStateGroup_VersusRockTroll	CAIStateGroup_VersusEnemyBase	inline		009013fa	L	CAIStateGroup_VersusEnemyBase::CAIStateGroup_VersusEnemyBase	0128d21c	.?AVCAIStateGroup_VersusRockTroll@@	engine/CAIStateGroup_VersusRockTroll.h	0x20	
+00902e99	36	CAIStateGroup_EatAtHome	CAIStateGroup_EatAtTable	inline		009019aa	L	CAIStateGroup_EatAtTable::CAIStateGroup_EatAtTable	0128d25c	.?AVCAIStateGroup_EatAtHome@@	engine/CAIStateGroup_EatAtHome.h	0x4c	
+00902ebd	22	CAIStateGroup_SummonerLightningAttack	CAIStateGroup_SummonerLightningAttack	tailjmp	0x24	00902d03	L	CAIStateGroup_SummonerLightningAttack::CAIStateGroup_SummonerLightningAttack			engine/CAIStateGroup_SummonerLightningAttack.h	0x24	ok
+00902f17	22	CAIStateGroup_SummonerCharge	CAIStateGroup_SummonerCharge	tailjmp	0x24	00902d2f	L	CAIStateGroup_SummonerCharge::CAIStateGroup_SummonerCharge			engine/CAIStateGroup_SummonerCharge.h	0x24	ok
+00903280	22	CAIStateGroup_JackOfBladesStage2	CAIStateGroup_JackOfBladesBase	tailjmp	0x54	00903095	L	CAIStateGroup_JackOfBladesStage2::CAIStateGroup_JackOfBladesStage2			engine/CAIStateGroup_JackOfBladesStage2.h	0x54	ok
+009032bc	36	CAIStateGroup_JackOfBladesStage3	CAIStateGroup_JackOfBladesBase	inline		00902fe8	L	CAIStateGroup_JackOfBladesBase::CAIStateGroup_JackOfBladesBase	0128d404	.?AVCAIStateGroup_JackOfBladesStage3@@	engine/CAIStateGroup_JackOfBladesStage3.h	0x4c	
+009032fc	22	CAIStateGroup_Guildmaster	CAIStateGroup_Guildmaster	tailjmp	0x3c	009030cb	L	CAIStateGroup_Guildmaster::CAIStateGroup_Guildmaster			engine/CAIStateGroup_Guildmaster.h	0x3c	ok
+00903351	22	CAIStateGroup_HoverHornetQueen	CAIStateGroup_EnemyCreatureBase	tailjmp	0x68	0090310e	L	CAIStateGroup_HoverHornetQueen::CAIStateGroup_HoverHornetQueen			engine/CAIStateGroup_HoverHornetQueen.h	0x68	ok
+009033a4	36	CAIStateGroup_CreatureAdvanceInCover	CAIStateGroup_EnemyCreatureBase	inline		00902fb9	L	CAIStateGroup_CreatureUseCoverBase::CAIStateGroup_CreatureUseCoverBase	0128d4e4	.?AVCAIStateGroup_CreatureAdvanceInCover@@	engine/CAIStateGroup_CreatureAdvanceInCover.h	0x4c	
+009033e4	36	CAIStateGroup_CreatureTakeCover	CAIStateGroup_EnemyCreatureBase	inline		00902fb9	L	CAIStateGroup_CreatureUseCoverBase::CAIStateGroup_CreatureUseCoverBase	0128d54c	.?AVCAIStateGroup_CreatureTakeCover@@	engine/CAIStateGroup_CreatureTakeCover.h	0x4c	
+00903424	22	CAIStateGroup_ScorpionKing	CAIStateGroup_ScorpionKing	tailjmp	0x40	00903177	L	CAIStateGroup_ScorpionKing::CAIStateGroup_ScorpionKing			engine/CAIStateGroup_ScorpionKing.h	0x40	ok
+00903479	22	CAIStateGroup_WhisperPotionCombat	CAIStateGroup_EnemyCreatureBase	tailjmp	0x38	009031ba	L	CAIStateGroup_WhisperPotionCombat::CAIStateGroup_WhisperPotionCombat			engine/CAIStateGroup_WhisperPotionCombat.h	0x38	ok
+009034b5	36	CAIStateGroup_CreatureFindCover	CAIStateGroup_EnemyCreatureBase	inline		00902fb9	L	CAIStateGroup_CreatureUseCoverBase::CAIStateGroup_CreatureUseCoverBase	0128d64c	.?AVCAIStateGroup_CreatureFindCover@@	engine/CAIStateGroup_CreatureFindCover.h	0x4c	
+009034d9	22	CAIStateGroup_JackOfBladesStage1	CAIStateGroup_JackOfBladesBase	tailjmp	0x64	00903216	L	CAIStateGroup_JackOfBladesStage1::CAIStateGroup_JackOfBladesStage1			engine/CAIStateGroup_JackOfBladesStage1.h	0x64	ok
+00cd4a60	38	NScript::CalextestData	?CScriptDataBase	inline		0099a2f0	L	CBaseClassNonCopyable::CBaseClassNonCopyable	012c2718	?	engine/CalextestData.h		
+00cfabf0	40	NScript::CQ_ArenaScript	?CScriptBase	inline		00cfa660	L	NScript::CQ_ArenaScript::CQ_ArenaScript			engine/CQ_ArenaScript.h		
+00d00590	40	NScript::CQ_AwakeningTheOracleScript	?CScriptBase	inline		00cfad30	L	NScript::CQ_AwakeningTheOracleScript::CQ_AwakeningTheOracleScript			engine/CQ_AwakeningTheOracleScript.h		
+00d1cba0	40	NScript::CQ_BountyHuntScript	?CScriptBase	inline		00d12cb0	L	NScript::CQ_BountyHuntScript::CQ_BountyHuntScript			engine/CQ_BountyHuntScript.h		
+00d27240	40	NScript::CQ_DragonBossFightScript	?CScriptBase	inline		00d25410	L	NScript::CQ_DragonBossFightScript::CQ_DragonBossFightScript			engine/CQ_DragonBossFightScript.h		
+00d2f5f0	40	NScript::CQ_EndGameFocalSitesScript	?CScriptBase	inline		00d2a820	L	NScript::CQ_EndGameFocalSitesScript::CQ_EndGameFocalSitesScript			engine/CQ_EndGameFocalSitesScript.h		
+00d3afc0	40	NScript::CQ_FireHeartScript	?CScriptBase	inline		00d34470	L	NScript::CQ_FireHeartScript::CQ_FireHeartScript			engine/CQ_FireHeartScript.h		
+00d78290	40	NScript::CQ_HangingTreeGoodScript	?CScriptBase	inline		00d6ef20	L	NScript::CQ_HangingTreeGoodScript::CQ_HangingTreeGoodScript			engine/CQ_HangingTreeGoodScript.h		
+00d7c6a0	37	NScript::CQ_HeroSoulsThunderScript	?CScriptBase	inline		00d7acb0	L	NScript::CQ_HeroSoulsThunderScript::CQ_HeroSoulsThunderScript			engine/CQ_HeroSoulsThunderScript.h		
+00d84af0	37	NScript::CQ_HeroSoulsMotherScript	?CScriptBase	inline		00d83400	L	NScript::CQ_HeroSoulsMotherScript::CQ_HeroSoulsMotherScript					
+00d87a80	37	NScript::CQ_HeroSoulsGuildmasterScript	?CScriptBase	inline		00d84b50	L	NScript::CQ_HeroSoulsGuildmasterScript::CQ_HeroSoulsGuildmasterScript			engine/CQ_HeroSoulsGuildmasterScript.h		
+00da2f40	40	NScript::CQ_MinionCampScript	?CScriptBase	inline		00d9e210	L	NScript::CQ_MinionCampScript::CQ_MinionCampScript			engine/CQ_MinionCampScript.h		
+00dbef70	40	NScript::CQ_NewOakValeIntroScript	?CScriptBase	inline		00daac00	L	NScript::CQ_NewOakValeIntroScript::CQ_NewOakValeIntroScript			engine/CQ_NewOakValeIntroScript.h		
+00dcbfd0	37	NScript::CQ_OpeningGraveyardSecretPassageScript	?CScriptBase	inline		00dc2570	L	NScript::CQ_OpeningGraveyardSecretPassageScript::CQ_OpeningGraveyardSecretPassageScript			engine/CQ_OpeningGraveyardSecretPassageScript.h		
+00dd1ef0	40	NScript::CQ_OrchardFarmRaidScript	?CScriptBase	inline		00dcc040	L	NScript::CQ_OrchardFarmRaidScript::CQ_OrchardFarmRaidScript			engine/CQ_OrchardFarmRaidScript.h		
+00debc60	40	NScript::CQ_RansomVictimScript	?CScriptBase	inline		00de0320	L	NScript::CQ_RansomVictimScript::CQ_RansomVictimScript			engine/CQ_RansomVictimScript.h		
+00e1d9f0	40	NScript::CQ_WizardBattleScript	?CScriptBase	inline		00e1a800	L	NScript::CQ_WizardBattleScript::CQ_WizardBattleScript			engine/CQ_WizardBattleScript.h		
+00e24c30	40	NScript::CQR_EscortTraderScript	?CScriptBase	inline		00e1db00	L	NScript::CQR_EscortTraderScript::CQR_EscortTraderScript			engine/NScript_CQR_EscortTraderScript.h		
+00e2ab00	37	NScript::CQS_ScytheInfoScript	?CScriptBase	inline		00e299f0	L	NScript::CQS_ScytheInfoScript::CQS_ScytheInfoScript			engine/CQS_ScytheInfoScript.h		
+00e37630	40	NScript::CV_ArcheryCompetitionScript	?CScriptBase	inline		00e32350	L	NScript::CV_ArcheryCompetitionScript::CV_ArcheryCompetitionScript			engine/CV_ArcheryCompetitionScript.h		
+00e39850	40	NScript::CV_AssassinAttacksScript	?CScriptBase	inline		00e376d0	L	NScript::CV_AssassinAttacksScript::CV_AssassinAttacksScript			engine/CV_AssassinAttacksScript.h		
+00e46a00	40	NScript::CV_BordelloScript	?CScriptBase	inline		00e398f0	L	NScript::CV_BordelloScript::CV_BordelloScript			engine/CV_BordelloScript.h		
+00e54260	40	NScript::CV_BeardyBaldyScript	?CScriptBase	inline		00e4f5b0	L	NScript::CV_BeardyBaldyScript::CV_BeardyBaldyScript			engine/CV_BeardyBaldyScript.h		
+00e62730	40	NScript::CV_BodyGuardScript	?CScriptBase	inline		00e5d140	L	NScript::CV_BodyGuardScript::CV_BodyGuardScript			engine/CV_BodyGuardScript.h		
+00e7b290	40	NScript::CV_ExposeMayorScript	?CScriptBase	inline		00e755f0	L	NScript::CV_ExposeMayorScript::CV_ExposeMayorScript			engine/CV_ExposeMayorScript.h		
+00ea8690	37	NScript::CV_MazeResearchScript	?CScriptBase	inline		00ea76e0	L	NScript::CV_MazeResearchScript::CV_MazeResearchScript					
+00ed0e00	37	NScript::CV_SickChildScript	?CScriptBase	inline		00ec53c0	L	NScript::CV_SickChildScript::CV_SickChildScript			engine/CV_SickChildScript.h		
+00ed75f0	40	NScript::CV_SwordInTheStoneScript	?CScriptBase	inline		00ed4aa0	L	NScript::CV_SwordInTheStoneScript::CV_SwordInTheStoneScript			engine/CV_SwordInTheStoneScript.h		
+00edacc0	40	NScript::CV_TalentlessBardScript	?CScriptBase	inline		00ed76e0	L	NScript::CV_TalentlessBardScript::CV_TalentlessBardScript			engine/NScript_CV_TalentlessBardScript.h		
+00ee40a0	40	NScript::CV_TravellingHeroesScript	?CScriptBase	inline		00edeba0	L	NScript::CV_TravellingHeroesScript::CV_TravellingHeroesScript			engine/CV_TravellingHeroesScript.h		
+00ee8be0	40	NScript::CCS_OakValeRevisitedScript	?CScriptBase	inline		00ee8100	L	NScript::CCS_OakValeRevisitedScript::CCS_OakValeRevisitedScript			engine/CCS_OakValeRevisitedScript.h		
+00ee90a0	46	NScript::CGlobal_WatchForHeroDeathScript	?CScriptBase	inline		00cb8110	L	CScriptBase::CScriptBase	012f5470	?			
+00ee9450	46	NScript::CGlobal_DebugCycleThroughSpeechScript	?CScriptBase	inline		00cb8110	L	CScriptBase::CScriptBase	012f54b4	?	engine/CGlobal_DebugCycleThroughSpeechScript.h		
+00eea3e0	46	NScript::CExpression_FollowScript	?CScriptBase	inline		00cb8110	L	CScriptBase::CScriptBase	012f55b8	?			
+00eea740	46	NScript::CExpression_WaitScript	?CScriptBase	inline		00cb8110	L	CScriptBase::CScriptBase	012f55f8	?			
+00eeae70	46	NScript::CExpression_DigScript	?CScriptBase	inline		00cb8110	L	CScriptBase::CScriptBase	012f5628	?			
+00eebd70	46	NScript::CExpression_PicklockScript	?CScriptBase	inline		00cb8110	L	CScriptBase::CScriptBase	012f56d0	?			
+00eec390	46	NScript::CExpression_StealScript	?CScriptBase	inline		00cb8110	L	CScriptBase::CScriptBase	012f5700	?	engine/CExpression_StealScript.h		
+00eec750	46	NScript::CGlobal_GiveHeroItemsFromRewardChestScript	?CScriptBase	inline		00cb8110	L	CScriptBase::CScriptBase	012f5730	?			
+00eecea0	46	NScript::CGlobal_OpenChestScript	?CScriptBase	inline		00cb8110	L	CScriptBase::CScriptBase	012f5760	?			
