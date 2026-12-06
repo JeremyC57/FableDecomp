@@ -1,0 +1,9 @@
+address	kind	note
+0051eab0	port	rsI: cast dropped onto a typed opt-in; object identical to HEAD
+004cc000	port	rsBD: local CTCBattleCharge model dropped; object identical to HEAD
+004c8da0	port	rs41: local model had no vptr
+00839080	port	rs41: local model had no vptr
+007037d0	port	rs41: local model had a vptr with made-up slots; moved onto the shared headers (self flips to protected MAE)
+00667310	port	rs41: local model had no vptr
+006ad580	port	rs41: local model had no vptr
+00832840	port	rs41: local model had no vptr

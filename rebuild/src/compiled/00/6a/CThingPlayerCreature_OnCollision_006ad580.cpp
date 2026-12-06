@@ -1,5 +1,5 @@
 // CThingPlayerCreature::OnCollision(ECollideType type, const C3DVector& position, const C3DVector& normal, CThing* thing) -- after the creature handling, a live player creature touching (type 1) a live, non-limbo thing remembers the collision (flag, normal, position); objects go to OnCollisionWithObject, experience orbs give their points to the main hero's experience component (0x68) and, for a co-op player, to this creature's co-op spirit (0xc7), then are collected
-// Leaf: ?OnCollision@CThingPlayerCreature
+// Leaf: ?OnCollision@CThingPlayerCreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006AD580, length 380 bytes (+4 int3), `ret 10h`; vtable slot 41 (the
@@ -20,24 +20,43 @@
 //   same-TU body, so the orb out word does not escape and is homed in the dead `type` argument slot (as retail);
 //   the hero-experience component comes from the out-parameter GetInterface (ternary entry pick), and LowerBound
 //   has a same-TU body.
-#include "fable_compiler.h"
-class CTCBase;
-#pragma pack(push, 1)
+// Agent BEH17 (2026-12-06), slot-41 unit (port, R522-7): the self is the PDB virtual
+//   ?OnCollision@CThingPlayerCreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z (Ego_r 0x0054AEE0 / FableWin 0x01DF0CF0); retail
+//   CThingPlayerCreature vftable 0x012457FC slot 41 = 0x006AD580 (RTTI). The local CThing / CThingCreatureBase / CThingPlayerCreature
+//   models are replaced by the shared headers: engine/CThingPlayerCreature.h (new add-only FABLE_RETAIL_CTHINGPLAYERCREATURE_ONCOLLISION;
+//   CollidedWithThing +0x1CC, LastThingCollisionNormal +0x1CD, LastThingCollisionPosition +0x1D9, OnCollisionWithObject 0x006ACA30),
+//   engine/CThingCreatureBase.h (_ONCOLLISION: the callee binds the 0x00667310 self of this unit), engine/CThing.h (PlayerNumber +0x90,
+//   Dead / InLimbo +0x91 (IsInLimbo under _STATEACCESS), CClass::Type +0x10 = THING_TYPE 5 object, GetPlayerManager 0x004C7A00, _GETTC_EXPANDED, and the member
+//   template GetTCDriver<T> declared by _REGIONLOAD_TCS, its CTCDExperienceOrb specialisation defined here noinline as at HEAD: the COMDAT
+//   copy of the landed 0x006AE5C0, which the call binds; with the declaration alone VC7.1 homes the orb local in another dead
+//   argument slot, 0x20 not 0x14; the body tests the UsingComponents word in place, as the landed 0x006AE5C0, `test ah,2`). The
+//   experience-orb pickup and the co-op spirit lookup are written in place (HEAD's two inline helper members of the local models were
+//   made-up names). The component classes (CTCDExperienceOrb, CTCHeroExperience,
+//   CTCCoopSpirit) and CPlayer stay local declarations as at HEAD (moving them onto their headers was not attempted).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_REGIONLOAD_TCS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ONCOLLISION
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_ONCOLLISION
+#define FABLE_RETAIL_C3DVECTOR
+#include "fable_string.h"
+#include "engine/ECollideType.h"
 #include "engine/C3DVector.h"
-#pragma pack(pop)
-enum ECollideType { COLLIDE_TYPE_0 };
-
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CPlayerManager;
-class CThing;
-class CThingPlayerCreature;
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingPlayerCreature.h"
 class CPlayer { public: CThingPlayerCreature* GetPControlledCreature() const; };             // 0x00487DC0
-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
-//   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
 class CTCDExperienceOrb { public:
     unsigned char _pad00[0x10];
@@ -47,103 +66,39 @@ class CTCDExperienceOrb { public:
 class CTCHeroExperience { public: void AddExperience(long points); };   // 0x006D77C0
 class CTCCoopSpirit { public: void AddExperience(long points); };       // 0x0066FB00
 
-class CThing { public:
-    unsigned char  _pad00[0x10];
-    unsigned char  ThingType;                           // +0x10
-    unsigned char  _pad11[0x20 - 0x11];
-    unsigned long  m_presentBits[9];                    // +0x20
-    CInterfaceMap  m_interfaces;                        // +0x44
-    unsigned char  _pad54[0x8];
-    void*          PTCDriver;                           // +0x5c
-    unsigned char  _pad60[0x90 - 0x60];
-    signed char    PlayerNumber;                        // +0x90
-    unsigned char  Dead : 1;                            // +0x91 bit 0
-    unsigned char  _bits91 : 4;
-    unsigned char  InLimbo : 1;                         // +0x91 bit 5
-    unsigned char  _bits91b : 2;
-    template <class T> bool GetTCDriver(T** out);       // Ego_r/FableWin ??$GetTCDriver@VCTCDExperienceOrb@@@CThing@@QAE_NPAPAVCTCDExperienceOrb@@@Z 0x006AE5C0
-    FABLE_FORCEINLINE bool HasTC(long type) const
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
-            return true;
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE T* GetTC(long type)
-    {
-        long key = type;
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)key);
-        CInterfaceMap::value_type* end = map->end();
-        return (T*)(it == end || type < it->first ? end : it)->second;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-            return true;
-        }
-        return false;
-    }
-    FABLE_FORCEINLINE CTCCoopSpirit* GetCoopSpirit()
-    {
-        CTCCoopSpirit* spirit;
-        if (HasTC(0xc7))
-            spirit = GetTC<CTCCoopSpirit>(0xc7);
-        return spirit;
-    }
-protected:
-    CPlayerManager& GetPlayerManager();   // 0x004C7A00
-};
-#pragma auto_inline(off)
-// Same-TU body of the GetTCDriver<CTCDExperienceOrb> instantiation (retail 0x006AE5C0): the driver pointer is written
-// only when the experience-orb interface (0x69) is present.
 template <> __declspec(noinline) bool CThing::GetTCDriver<CTCDExperienceOrb>(CTCDExperienceOrb** out)
 {
-    if (m_presentBits[0x69 >> 5] & (1UL << (0x69 & 31))) {
+    if (UsingComponents._M_w[TCI_EXPERIENCE_ORB >> 5] & (1UL << (TCI_EXPERIENCE_ORB & 31))) {
         *out = (CTCDExperienceOrb*)PTCDriver;
         return true;
     }
     return false;
 }
-#pragma auto_inline(on)
-class CThingCreatureBase : public CThing { public:
-    void OnCollision(ECollideType type, const C3DVector& position, const C3DVector& normal, CThing* thing);   // 0x00667310
-};
-class CThingPlayerCreature : public CThingCreatureBase { public:
-    unsigned char _pad94[0x1cc - 0x94];                  // CThing rounds to 0x94
-    bool          CollidedWithThing;                    // +0x1cc
-    C3DVector     LastThingCollisionNormal;             // +0x1cd
-    C3DVector     LastThingCollisionPosition;           // +0x1d9
-    void OnCollisionWithObject(CThing* thing);          // 0x006ACA30
-    FABLE_FORCEINLINE void CollectExperienceOrb(CTCDExperienceOrb* orb, CThing* hero)
-    {
-        CTCHeroExperience* experience;
-        if (hero && hero->GetInterface(&experience, 0x68))
-            experience->AddExperience(orb->ExperiencePoints);
-        if (PlayerNumber != GetPlayerManager().GetMainPlayerNumber())
-            GetCoopSpirit()->AddExperience(orb->ExperiencePoints);
-        orb->OnCollected(*this);
-    }
-    void OnCollision(ECollideType type, const C3DVector& position, const C3DVector& normal, CThing* thing);
-};
 
-void CThingPlayerCreature::OnCollision(ECollideType type, const C3DVector& position, const C3DVector& normal, CThing* thing)
+void CThingPlayerCreature::OnCollision(ECollideType collide_type, const C3DVector& pos, const C3DVector& normal, CThing* thing)
 {
-    CThingCreatureBase::OnCollision(type, position, normal, thing);
-    if (Dead || !thing || thing->Dead || thing->InLimbo || type != 1)
+    CThingCreatureBase::OnCollision(collide_type, pos, normal, thing);
+    if (Dead || !thing || thing->IsDead() || thing->IsInLimbo() || collide_type != COLLIDE_TYPE_THING_SOLID)
         return;
     CollidedWithThing = true;
     LastThingCollisionNormal = normal;
-    LastThingCollisionPosition = position;
-    if (thing->ThingType == 5) {
+    LastThingCollisionPosition = pos;
+    if (thing->GetType() == 5) {
         OnCollisionWithObject(thing);
         return;
     }
-    CTCDExperienceOrb* orb;
-    if (!thing->HasTC(0x69) || !thing->GetTCDriver(&orb))
+    CTCDExperienceOrb* experience_orb;
+    if (!thing->HasTC(TCI_EXPERIENCE_ORB) || !thing->GetTCDriver(&experience_orb))
         return;
-    CollectExperienceOrb(orb, GetPlayerManager().GetMainPlayer().GetPControlledCreature());
+    CThing* hero = GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+    CTCDExperienceOrb* orb = experience_orb;
+    CTCHeroExperience* hero_experience;
+    if (hero && hero->GetTC(TCI_HERO_EXPERIENCE, &hero_experience))
+        hero_experience->AddExperience(orb->ExperiencePoints);
+    if (PlayerNumber != GetPlayerManager().GetMainPlayerNumber()) {
+        CTCCoopSpirit* coop_spirit;
+        GetTC(TCI_COOP_SPIRIT, &coop_spirit);
+        coop_spirit->AddExperience(orb->ExperiencePoints);
+    }
+    orb->OnCollected(*this);
 }

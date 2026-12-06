@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0051eab0	ACCEPT	?PreparePrimitivesForEngine@CThingManager@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	?PreparePrimitivesForEngine@CThingManager@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	agent BEH17 (PRIORITY beh17): the reinterpret_cast over the opaque Interpolate dropped; Interpolate typed by the add-only FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO_INTERPOLATE opt-in (object identical to HEAD)

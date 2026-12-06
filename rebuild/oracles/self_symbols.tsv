@@ -2752,7 +2752,7 @@ address	symbol	status	leaf_given
 004c8c00	?UpdateThingScanInclusion@CThing@@IAEXXZ	RELOCATION_MATCH	UpdateThingScanInclusion
 004c8c90	?IsUnderScriptControl@CThing@@QBE_NXZ	RELOCATION_MATCH	?IsUnderScriptControl@CThing@@QBE_NXZ
 004c8cf0	?SetInLimbo@CThing@@QAEX_N@Z	RELOCATION_MATCH	SetInLimbo
-004c8da0	?OnCollision@CThing@@QAEXJJJPAV1@@Z	RELOCATION_MATCH	?OnCollision@CThing@@QAEXJJJPAV1@@Z
+004c8da0	?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z	RELOCATION_MATCH	?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z
 004c8e50	?SetAsDrawable@CThing@@UAEX_N@Z	RELOCATION_MATCH	SetAsDrawable
 004c8fb0	?CopyTCIfExists@CThing@@QAEXABVCTCBase@@@Z	RELOCATION_MATCH	CopyTCIfExists
 004c9030	??0CThing@@QAE@K@Z	RELOCATION_MATCH	??0CThing
@@ -7312,7 +7312,7 @@ address	symbol	status	leaf_given
 00666830	?UnsheatheAllWeapons@CThingCreatureBase@@QAEXXZ	RELOCATION_MATCH	UnsheatheAllWeapons
 00666850	?vfunc_71@CThingPlayerCreature@@QAEPAXJ@Z	RELOCATION_MATCH	vfunc_71
 00666d10	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ	RELOCATION_MATCH	?GetCombatTypeDef@CThingCreatureBase@@QBEABVCCombatTypeDef@@XZ
-00667310	?OnCollision@CThingCreatureBase@@QAEXW4ECollideType@@PAVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingCreatureBase
+00667310	?OnCollision@CThingCreatureBase@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingCreatureBase@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
 00667c00	?GetPrefferedCombatDistance@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	?GetPrefferedCombatDistance@CThingCreatureBase@@QBEMXZ
 00668a50	?SetAsFinished@CAnimSet@@QAEXJ@Z	MATCH	SetAsFinished
 00668ab0	??RCThingFindHeightZBelowAt@@QAE_NPAVCThing@@@Z	RELOCATION_MATCH	??RCThingFindHeightZBelowAt
@@ -8216,7 +8216,7 @@ address	symbol	status	leaf_given
 006ac140	?ResetThingReactions@CThingPlayerCreature@@IAEXXZ	RELOCATION_MATCH	?ResetThingReactions@CThingPlayerCreature@@IAEXXZ
 006ac390	?IsExpressionAvailable@CThingPlayerCreature@@QAE_NABVCCharString@@@Z	RELOCATION_MATCH	IsExpressionAvailable
 006ac910	?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z	RELOCATION_MATCH	?Create@CThingPlayerCreature@@SIPAV1@JABVC3DVector@@JABVCThingPlayerCreatureInit@@@Z
-006ad580	?OnCollision@CThingPlayerCreature@@QAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingPlayerCreature
+006ad580	?OnCollision@CThingPlayerCreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingPlayerCreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
 006ae460	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 006ae5c0	??$GetTCDriver@VCTCDExperienceOrb@@@CThing@@QAE_NPAPAVCTCDExperienceOrb@@@Z	MATCH	GetTCDriver
 006ae830	??$GetAllLeafThings@VCThingAICreature@@U?$CResultList@PAVCThingAICreature@@@@VCThingFilter_None@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_None@@AAU?$CResultList@PAVCThingAICreature@@@@@Z	RELOCATION_MATCH	GetAllLeafThings
@@ -12365,7 +12365,7 @@ address	symbol	status	leaf_given
 00830eb0	?SetHasInformation@CThingAICreature@@QAEX_N000@Z	RELOCATION_MATCH	SetHasInformation
 00831f80	??0CThingAICreature@@QAE@XZ	RELOCATION_MATCH	??0CThingAICreature
 008326a0	?UpdateMovement@CThingAICreature@@IAEXM@Z	RELOCATION_MATCH	?UpdateMovement@CThingAICreature@@IAEXM@Z
-00832840	?OnCollision@CThingAICreature@@QAEXW4ECollideType@@PAVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	OnCollision
+00832840	?OnCollision@CThingAICreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingAICreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
 008328d0	?OnHeroPush@CThingAICreature@@QAEXABVCThing@@MABVC3DVector@@@Z	RELOCATION_MATCH	OnHeroPush
 00832e60	?OnDie@CThingAICreature@@UAEXXZ	RELOCATION_MATCH	?OnDie@CThingAICreature@@UAEXXZ
 00833010	?SetNewBrain@CThingAICreature@@QAEXV?$CDefPointer@$$CBVCBrainDef@@@@@Z	RELOCATION_MATCH	SetNewBrain
@@ -12421,7 +12421,7 @@ address	symbol	status	leaf_given
 00838b60	?IsGivingHeroStatChangesOnBeingHit@CThingGameObject@@QBE_NXZ	MATCH	IsGivingHeroStatChangesOnBeingHit
 00838ba0	?EditWorldUpdate@CThingCreatureBase@@QAE_NXZ	RELOCATION_MATCH	EditWorldUpdate
 00838bc0	?GetMeleeHitParameters@CThingGameObject@@QBEXPAVCHitLocation@NHitLocations@@AAVCThing@@PAV4@ABVC3DVector@@3AAVCHitParameters@@@Z	RELOCATION_MATCH	GetMeleeHitParameters
-00839080	?OnCollision@CThingGameObject@@QAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	OnCollision
+00839080	?OnCollision@CThingGameObject@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingGameObject@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
 00839940	?OnHit@CThingGameObject@@UAEXAAVCHitParameters@@@Z	RELOCATION_MATCH	?OnHit@CThingGameObject@@UAEXAAVCHitParameters@@@Z
 0083aea0	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
 0083af30	??0CEventHitBy@@QAE@PAVCHitParameters@@@Z	RELOCATION_MATCH	??0CEventHitBy@
@@ -29239,3 +29239,4 @@ address	symbol	status	leaf_given
 00432180	?Alloc@CControlsDef@@SIPAVCDefClassBase@@XZ	RELOCATION_MATCH	?Alloc@CControlsDef@@SIPAVCDefClassBase@@XZ
 0067c4d0	??0CBlurredAttitudesDef@@QAE@XZ	RELOCATION_MATCH	??0CBlurredAttitudesDef@@QAE@XZ
 00679560	??0COpinionReactionManagerDef@@QAE@XZ	RELOCATION_MATCH	??0COpinionReactionManagerDef@@QAE@XZ
+007037d0	?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	RELOCATION_MATCH	?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z

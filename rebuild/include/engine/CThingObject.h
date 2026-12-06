@@ -52,6 +52,14 @@ protected:
     virtual void OnHit(CHitParameters& params);                        // 0x007039A0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTHINGOBJECT_ONCOLLISION
+    // BEH17 add-only opt-in (slot-41 unit, row 0x007037D0): Ego_r.pdb (0x005527A0) / FableWin.pdb (0x01D86230)
+    // ?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z (protected virtual override of CThing slot 41; retail
+    // CThingObject vftable 0x01264DCC slot 41 = 0x007037D0). Needs FABLE_RETAIL_CTHING_ORIGINAL_VTABLE. Declaration only: no layout change.
+protected:
+    virtual void OnCollision(ECollideType collide_type, const C3DVector& pos, const C3DVector& normal, CThing* thing);   // 0x007037D0
+public:
+#endif
 #ifdef FABLE_RETAIL_CTHINGOBJECT_CREATE
     // Retail opt-in (chunk 1003, row 0x005B3AEF CTCInventoryClothing::OnInitialActivate): Ego_r.pdb
     // ?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z (static __fastcall, out of line at 0x00703210:

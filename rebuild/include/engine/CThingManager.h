@@ -263,6 +263,12 @@ public:
     // below as its Ego_r.pdb type ThingLList (engine/ThingLList.h; +0x84, the same 8 bytes): no size or offset change.
     void AddToRenderList(CThing& thing);                                // 0x0051DF80
 #endif
+#ifdef FABLE_RETAIL_CTHINGMANAGER_ADDTOUPDATELIST
+public:
+    // BEH17 add-only opt-in (slot-41 unit, row 0x004C8DA0 CThing::OnCollision): Ego_r.pdb / FableWin.pdb
+    // ?AddToUpdateList@CThingManager@@QAEXAAVCThing@@@Z, out of line in retail at 0x0051EC50 (landed). Declaration only.
+    void AddToUpdateList(CThing& thing);                                // 0x0051EC50
+#endif
 #ifdef FABLE_RETAIL_CTHINGMANAGER_FILLRENDERLISTS
 public:
     // Opt-in (egod e14, row 0x0051EA30): Ego_r.pdb / FableWin.pdb ?GetTypeList@CThingManager@@QAEAAV?$list@PAVCClass@@...@std@@E@Z (public,

@@ -1,0 +1,2 @@
+address	wrong	right	sources
+007c81f0	?OnCollision@CTCHitOnCollision@@QAEXPAVC3DVector@@0PAVCThing@@@Z	?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z	Ego_r 0x007C6EA0 + FableWin 0x0271E7A0 (both PDB sets); engine/CTCHitOnCollision.h declares it; called by 0x00667310 on TCI_HIT_ON_COLLISION 200. Applied in rs41 TABLE_CHANGES (binding only; 0x007C81F0 unlanded)

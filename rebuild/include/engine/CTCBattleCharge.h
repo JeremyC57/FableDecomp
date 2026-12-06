@@ -30,6 +30,11 @@ public:
     const CIntelligentPointer<CThing>& GetPTarget() const { return PTarget; }
     bool GetIsZTargetting() const { return IsZTargetting; }
 #endif
+#ifdef FABLE_RETAIL_CTCBATTLECHARGE_SETTHINGCOLLISIONPTR
+    // BEH17 add-only (BEH16 HEADER_REQUESTS 2, granted rsM): FableWin.pdb ?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z
+    // (one PDB set), retail 0x004CC000; stores CollidedThing (+0x24, needs _STARTUP_PASS24 + _CREATEHIT_PASS27 to define it).
+    void SetThingCollisionPtr(CThing* thing);
+#endif
 #ifdef FABLE_RETAIL_CTCBATTLECHARGE_VSLOTS
 // agentFAM04 (2026-11-11): retail virtuals and the private cleanup they share (Ego_r.pdb / FableWin.pdb spellings;
 // TLC vtable slots aligned with the Xbox 360 Test PDB order). Declarations only (no layout change).

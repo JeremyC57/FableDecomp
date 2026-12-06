@@ -72,6 +72,12 @@ public:
     virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);   // 0x006AA2E0 UAE
     virtual bool SetActionForMelee(const CCreatureAbilityDef& ability);                     // 0x006AABE0 UAE
     void OnCollisionWithObject(CThing* thing);                                             // 0x006ACA30 QAE
+#ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_ONCOLLISION
+    // BEH17 add-only opt-in (slot-41 unit, row 0x006AD580): Ego_r.pdb (0x0054AEE0) / FableWin.pdb (0x01DF0CF0)
+    // ?OnCollision@CThingPlayerCreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z, retail 0x006AD580 = slot 41 of the vtable
+    // 0x012457FC (RTTI). The override of CThing slot 41: needs FABLE_RETAIL_CTHING_ORIGINAL_VTABLE. Declaration only.
+    virtual void OnCollision(ECollideType collide_type, const C3DVector& pos, const C3DVector& normal, CThing* thing);   // 0x006AD580 UAE
+#endif
 #ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_CREATEANDADD
     // Nested opt-in (chunk 2039, row 0x006ACA30 OnCollisionWithObject): Ego_r.pdb / FableWin.pdb
     // ?CreateAndAddObjectToInventory@CThingPlayerCreature@@QAEPAVCThingObject@@JJ_NABVCCharString@@@Z, out of line in retail at

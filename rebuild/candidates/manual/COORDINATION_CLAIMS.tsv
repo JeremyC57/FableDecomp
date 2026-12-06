@@ -1728,3 +1728,4 @@ date	account	item	kind	status	note
 2026-12-06	A	DEF12 runs tbd (0x006772D0 CThingBaseDef ctor) and pdcbG (0x004303F0 + 0x00430430 / 0x00431DF0)	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH16 runs rsM (0x0051EAB0 CThingManager port) and rsBC (0x004CC000 SetThingCollisionPtr + binder 0x004C8DA0)	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF13 runs ctl, tbdG, fe, blur, orm, d13, stl (13 rows: CControlsDef / CFrontEndDef R1 thin rows, ParentDefClassBase debt, def13 respells, IsAbleToSneak)	naming	done	agent finished; coordinator lands
+2026-12-06	A	BEH17 runs rsI (0x0051EAB0 typed Interpolate), rsBD (0x004CC000 CTCBattleCharge.h), rs41 (CThing slot 41 unit, 6 rows)	naming	done	agent finished; coordinator lands

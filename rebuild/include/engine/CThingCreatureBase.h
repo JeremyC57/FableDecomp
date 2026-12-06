@@ -130,6 +130,13 @@ public:
  virtual bool IsToUnsheatheItemsAfterCutscenes() const = 0;
  virtual CSoundPair GetSoundPair(const CCharString & p0) const;
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ONCOLLISION
+public:
+ // BEH17 add-only opt-in (slot-41 unit, row 0x00667310): Ego_r.pdb (0x00544410) / FableWin.pdb (0x01D8EC80)
+ // ?OnCollision@CThingCreatureBase@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z, retail 0x00667310 = slot 41 of the
+ // CThingCreatureBase vftable 0x0125AC0C (RTTI). The override of CThing slot 41: needs FABLE_RETAIL_CTHING_ORIGINAL_VTABLE. Declaration only.
+ virtual void OnCollision(ECollideType p0, const C3DVector& p1, const C3DVector& p2, CThing* p3);
+#endif
 
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ATTACKEDBY
 public:

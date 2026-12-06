@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004cc000   RELOCATION_MATCH PASS   SetThingCollisionPtr
+
+WINS: 1
+  004cc000 RELOCATION_MATCH CTCBattleCharge::?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z

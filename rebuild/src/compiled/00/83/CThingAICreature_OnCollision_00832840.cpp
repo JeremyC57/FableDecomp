@@ -1,5 +1,5 @@
-// CThingAICreature::OnCollision(ECollideType type, C3DVector* position, C3DVector* normal, CThing* other) -- base collision handling, then (both alive) a collision with the thing the creature perceives makes it directly aware of it
-// Leaf: OnCollision
+// CThingAICreature::OnCollision(ECollideType collide_type, const C3DVector& pos, const C3DVector& normal, CThing* thing) -- base collision handling, then (both alive) a collision with the thing the creature perceives makes it directly aware of it
+// Leaf: ?OnCollision@CThingAICreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00832840, 141 bytes (`ret 10h`).
@@ -13,39 +13,52 @@
 //   CVectorMap +0x44.
 // Shape: the agent160 GetTC model with the component in a named local (esi) used twice; the type test sits inside the
 //   alive block.
-#include "engine/C3DVector.h"
-enum ECollideType { COLLIDE_NONE = 0, COLLIDE_LANDSCAPE = 1 };
-class CTCBase;
+// Agent BEH17 (2026-12-06), slot-41 unit (port, R522-7): the self is the PDB virtual
+//   ?OnCollision@CThingAICreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z (Ego_r 0x00539E10 / FableWin 0x01D74860). The local
+//   CThingCreatureBase / CThingAICreature models are replaced by engine/CThingAICreature.h (new add-only FABLE_RETAIL_CTHINGAICREATURE_ONCOLLISION)
+//   and engine/CThingCreatureBase.h (FABLE_RETAIL_CTHINGCREATUREBASE_ONCOLLISION: the callee binds the 0x00667310 self of this unit);
+//   COLLIDE_TYPE_THING_SOLID = 1 is engine/ECollideType.h. CTCPerceiveThing stays a local declaration as at HEAD: engine/CTCPerceiveThing.h
+//   defines SetAsDirectlyAwareOfPerceivedThing inline where retail calls it out of line (0x007449B0).
+#define FABLE_RETAIL_STLP_SET_EMPTY
+#define FABLE_RETAIL_STLP_MAP_EMPTY
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ONCOLLISION
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_ONCOLLISION
+#define FABLE_RETAIL_CWORLD
+#include "fable_string.h"
+#include "engine/ECollideType.h"
+#include "engine/C3DVector.h"
 #include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CWorld { public:
-};
-class CThing;
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CWorld.h"
+
 class CTCPerceiveThing { public:
     const CThing* GetPerceivedThing() const;                // 0x007446A0 Ego_r/FableWin ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ (agentNF16)
     void SetAsDirectlyAwareOfPerceivedThing();  // 0x007449B0
 };
 
-class CThingCreatureBase : public CThing { public:
-    void OnCollision(ECollideType type, C3DVector* position, C3DVector* normal, CThing* other);     // 0x00667310
-};
-
-class CThingAICreature : public CThingCreatureBase { public:
-    void OnCollision(ECollideType type, C3DVector* position, C3DVector* normal, CThing* other);
-};
-
-void CThingAICreature::OnCollision(ECollideType type, C3DVector* position, C3DVector* normal, CThing* other)
+void CThingAICreature::OnCollision(ECollideType collide_type, const C3DVector& pos, const C3DVector& normal, CThing* thing)
 {
-    CThingCreatureBase::OnCollision(type, position, normal, other);
-    if (!Dead && other && !other->IsDead()) {
+    CThingCreatureBase::OnCollision(collide_type, pos, normal, thing);
+    if (!Dead && thing && !thing->IsDead()) {
         if (HasTC(TCI_PERCEIVE_THING)) {
             CTCPerceiveThing* perceive = ((CTCPerceiveThing*)&GetTC(TCI_PERCEIVE_THING));
-            if (perceive->GetPerceivedThing() == other)
+            if (perceive->GetPerceivedThing() == thing)
                 perceive->SetAsDirectlyAwareOfPerceivedThing();
         }
-        if (type == COLLIDE_LANDSCAPE)
+        if (collide_type == COLLIDE_TYPE_THING_SOLID)
             GetWorld();
     }
 }

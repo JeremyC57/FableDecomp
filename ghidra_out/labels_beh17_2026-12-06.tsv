@@ -1,0 +1,8 @@
+address	name	evidence
+004c8da0	CThing::OnCollision	Landed self (PDB), landing_beh17_rs41
+00839080	CThingGameObject::OnCollision	Landed self (PDB), landing_beh17_rs41
+007037d0	CThingObject::OnCollision	Landed self (PDB), landing_beh17_rs41
+00667310	CThingCreatureBase::OnCollision	Landed self (PDB), landing_beh17_rs41
+006ad580	CThingPlayerCreature::OnCollision	Landed self (PDB), landing_beh17_rs41
+00832840	CThingAICreature::OnCollision	Landed self (PDB), landing_beh17_rs41
+007c81f0	CTCHitOnCollision::OnCollision	Table binding (PDB), landing_beh17_rs41

@@ -1,0 +1,22 @@
+addr       parity           behav  name
+004c8da0   WARN SHARED_HEADER_AVAILABLE CTCAssassinRush (engine/CTCAssassinRush.h)
+004c8da0   RELOCATION_MATCH PASS   OnCollision
+00667310   RELOCATION_MATCH PASS   OnCollision
+006ad580   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+006ad580   WARN SHARED_HEADER_AVAILABLE CTCDExperienceOrb (engine/CTCDExperienceOrb.h)
+006ad580   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006ad580   WARN SHARED_HEADER_AVAILABLE CTCCoopSpirit (engine/CTCCoopSpirit.h)
+006ad580   RELOCATION_MATCH PASS   OnCollision
+007037d0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+007037d0   RELOCATION_MATCH PASS   OnCollision
+00832840   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+00832840   RELOCATION_MATCH PASS   OnCollision
+00839080   RELOCATION_MATCH PASS   OnCollision
+
+WINS: 6
+  004c8da0 RELOCATION_MATCH CThing::?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z
+  00667310 RELOCATION_MATCH CThingCreatureBase::?OnCollision@CThingCreatureBase@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
+  006ad580 RELOCATION_MATCH CThingPlayerCreature::?OnCollision@CThingPlayerCreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
+  007037d0 RELOCATION_MATCH CThingObject::?OnCollision@CThingObject@@MAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
+  00832840 RELOCATION_MATCH CThingAICreature::?OnCollision@CThingAICreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z
+  00839080 RELOCATION_MATCH CThingGameObject::?OnCollision@CThingGameObject@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z

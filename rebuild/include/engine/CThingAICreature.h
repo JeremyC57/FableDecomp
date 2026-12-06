@@ -65,6 +65,13 @@ public:
  virtual float GetMaxFlyingSpeed(const C3DVector&) const;
 #endif
 #endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_ONCOLLISION
+public:
+ // BEH17 add-only opt-in (slot-41 unit, row 0x00832840): Ego_r.pdb (0x00539E10) / FableWin.pdb (0x01D74860)
+ // ?OnCollision@CThingAICreature@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z, retail 0x00832840 = slot 41 of the CThingAICreature
+ // vftable 0x0127293C (RTTI). The override of CThing slot 41: needs FABLE_RETAIL_CTHING_ORIGINAL_VTABLE. Declaration only.
+ virtual void OnCollision(ECollideType p0, const C3DVector& p1, const C3DVector& p2, CThing* p3);
+#endif
 
 public:
 #ifdef FABLE_RETAIL_KID_MOTHER_REFERENCE_PASS23

@@ -24,9 +24,9 @@
 // _MOREACCESS, IsAffectedByBulletTime QBE under _STATEACCESS). CWorld::GetBulletTimeManager (FableWin, inline) and
 // CBulletTimeManager::IsBulletTimeActive / ConvertInterpolateToBulletTimeInterpolate are the shared headers' (_INTERPOLATE:
 // Override +0x0C then the map's node count +4, as the 0x007EA2F0 precedent). CEnginePrimitivePrepareInfo / CCamera are the
-// shared headers' (CCamera copy ctor 0x0049D380 under FABLE_RETAIL_CCAMERA_CTORS); the default CEnginePrimitivePrepareInfo
-// keeps Interpolate opaque (+0x00, 0x34 bytes), so the copy's interpolation is viewed as engine/CInterpolationInfo.h's class
-// (HEADER_REQUESTS: a typed non-const Interpolate opt-in would remove the cast).
+// shared headers' (CCamera copy ctor 0x0049D380 under FABLE_RETAIL_CCAMERA_CTORS); the default CEnginePrimitivePrepareInfo with
+// the add-only FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO_INTERPOLATE opt-in types Interpolate as engine/CInterpolationInfo.h's class
+// (Ego_r.pdb +0x00, 0x34 bytes; the implicit copy stays inline: rep movsd + the CCamera copy ctor).
 #define FABLE_RETAIL_STLP_SET_EMPTY
 #define FABLE_RETAIL_STLP_MAP_EMPTY
 #define FABLE_RETAIL_CCHARSTRING
@@ -44,6 +44,7 @@
 #define FABLE_RETAIL_CBULLETTIMEMANAGER
 #define FABLE_RETAIL_CBULLETTIMEMANAGER_INTERPOLATE
 #define FABLE_RETAIL_CCAMERA_CTORS
+#define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO_INTERPOLATE
 #include "fable_string.h"
 #include "engine/CThing.h"
 #include "engine/CThingManager.h"
@@ -58,16 +59,15 @@ void CThingManager::PreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo
 {
     g_LatchForceResendPrimitives = FirstRenderOfFrame;
     CEnginePrimitivePrepareInfo bulletTimeInfo = info;
-    CInterpolationInfo& bulletTimeInterpolate = *reinterpret_cast<CInterpolationInfo*>(bulletTimeInfo.Interpolate);
     bool bulletTime;
     if (!World.GetBulletTimeManager().IsBulletTimeActive()) {
         bulletTime = false;
     } else {
         bulletTime = true;
-        bulletTimeInterpolate.Current.WFInterpolate =
-            World.GetBulletTimeManager().ConvertInterpolateToBulletTimeInterpolate(bulletTimeInterpolate.Current.WFInterpolate);
-        bulletTimeInterpolate.Last.WFInterpolate =
-            World.GetBulletTimeManager().ConvertInterpolateToBulletTimeInterpolate(bulletTimeInterpolate.Last.WFInterpolate);
+        bulletTimeInfo.Interpolate.Current.WFInterpolate =
+            World.GetBulletTimeManager().ConvertInterpolateToBulletTimeInterpolate(bulletTimeInfo.Interpolate.Current.WFInterpolate);
+        bulletTimeInfo.Interpolate.Last.WFInterpolate =
+            World.GetBulletTimeManager().ConvertInterpolateToBulletTimeInterpolate(bulletTimeInfo.Interpolate.Last.WFInterpolate);
     }
     CThing* thing = RenderList.Head;
     while (thing) {

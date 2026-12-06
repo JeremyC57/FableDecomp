@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+004cc000	ACCEPT	?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z	?SetThingCollisionPtr@CTCBattleCharge@@QAEXPAVCThing@@@Z	agent BEH17 (PRIORITY beh17): local CTCBattleCharge model dropped; engine/CTCBattleCharge.h add-only FABLE_RETAIL_CTCBATTLECHARGE_SETTHINGCOLLISIONPTR declaration (object identical to HEAD)

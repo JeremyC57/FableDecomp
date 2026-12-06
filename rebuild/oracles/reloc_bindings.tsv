@@ -14128,7 +14128,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?RenderUpdate@CThing@@UAE_NPBVCInterpolationInfo@@@Z	004c7460	00836ad0
 ?SetTrackName@CThingTrackNode@@QAEXABVCCharString@@@Z	00836ee0	00836ee0
 ?GetDisplayEngine@CThingTrackNode@@QAEPAVCDisplayEngine@@XZ	004c7a70	00837040
-?OnCollision@CThing@@QAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z	004c8da0	00839080
+?OnCollision@CThing@@UAEXW4ECollideType@@ABVC3DVector@@1PAV1@@Z	004c8da0	00839080
 ??0CEventHitBase@@QAE@PAVCHitParameters@@@Z	00811760	0083af30
 ?ConstructFromParams@CThingGameObject@@IAE_NJABVC3DVector@@JKABVCCharString@@PAVCThingPhysical@@2_N@Z	008388d0	0083b340
 ?GetDisplayEngine@@YAPAVCDisplayEngine@@XZ	004c7a70	0083b3b0
@@ -24744,7 +24744,7 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?OnActionUseCommon@CTCCarriedActionUseTrophy@@AAEXAAVCThing@@@Z	007edee0	007edfb0
 ?AddMoney@CTCHeroStats@@QAEXJ_N@Z	0057b327	00813c50
 ?SetBoastAsMade@CQuestManager@@QAEXJVCCharString@@@Z	004b1a80	00813c50
-?OnCollision@CThingCreatureBase@@QAEXW4ECollideType@@PAVC3DVector@@1PAVCThing@@@Z	00667310	00832840
+?OnCollision@CThingCreatureBase@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	00667310	00832840
 ?SetAsDirectlyAwareOfPerceivedThing@CTCPerceiveThing@@QAEXXZ	007449b0	00832840
 ?ActivateQuest@CQuestManager@@QAE_NABVCCharString@@_N1@Z	004b4a10	00843fc0
 ?GetInventoryType@CTCInventoryItem@@QBE?AW4ETCInterfaceType@@XZ	005d9030	00849700
@@ -25338,7 +25338,7 @@ _g_LookAtTurnSpeed	0138cba8	0092ace0
 ?Push@CInputEventQueue@@QAEXABVCInputEvent@@@Z	00a0dfc0	0068fb90
 ?AddExperience@CTCCoopSpirit@@QAEXJ@Z	0066fb00	006ad580
 ?AddExperience@CTCHeroExperience@@QAEXJ@Z	006d77c0	006ad580
-?OnCollision@CThingCreatureBase@@QAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	00667310	006ad580
+?OnCollision@CThingCreatureBase@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	00667310	006ad580
 ?OnCollisionWithObject@CThingPlayerCreature@@QAEXPAVCThing@@@Z	006aca30	006ad580
 ?TransferIn@?$CPersistTraits@VCFaction@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAVCFaction@@@Z	006ba480	006ba8b0
 ?g_nightEnd_0125d620@@3MB	0125d620	006bb210
@@ -25570,7 +25570,7 @@ __aullrem	00bfebb0	00770e80
 ?RefreshScriptThings@CRedefinerList@NUISystem@@QAEXABUCActionInputVector@@@Z	00556a40	00557000
 ?UpdateUndefinedWarning@CRedefinerList@NUISystem@@IAEXM@Z	00556810	00557000
 ?IsCurfewTime@CTCVillage@@QBE_NXZ	00658db3	00658e73
-?OnCollision@CThingGameObject@@QAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	00839080	007037d0
+?OnCollision@CThingGameObject@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	00839080	007037d0
 ??0CCreatureAction_AddRealObjectToInventory@@QAE@PAVCThingCreatureBase@@PAVCThingObject@@@Z	007eb030	007eb110
 ?AddThingNotSolidTo@CTCSolidToThing@@QAEXPAVCThing@@@Z	00770fa0	00845ce0
 ?BlendInLevel@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@QBEXAAVCBlendedEnvironmentTheme@2@ABV32@MABVCEnvironmentThemeResourcePallette@2@@Z	008886e0	008889c0
@@ -33870,8 +33870,8 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?Reset@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@Z	00b23170	00b22310
 ?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z	00b23240	00b22310
 ??_7CCreatureAction_HeroRangedWeaponUseDummy@?A0x13af75c9@@6B@	01259bd4	0062e9b0
-?OnCollision@CTCHitOnCollision@@QAEXPAVC3DVector@@0PAVCThing@@@Z	007c81f0	00667310
-?OnCollision@CThingGameObject@@QAEXW4ECollideType@@PAVC3DVector@@1PAVCThing@@@Z	00839080	00667310
+?OnCollision@CTCHitOnCollision@@QAEXABVC3DVector@@0AAVCThing@@@Z	007c81f0	00667310
+?OnCollision@CThingGameObject@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z	00839080	00667310
 ??_7CCombatAction_GenericResponseToExplosion@@6B@	0125aedc	0066a5b0
 ??_7CCombatAction_GenericBreakOffDrain@@6B@	0125bf6c	00690db0
 ??_7CCreatureAction_RiseUp@@6B@	01268c9c	0074dac0

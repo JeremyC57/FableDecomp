@@ -150,7 +150,7 @@ address	set	witnessed_by_other_row	symbol
 00430340	fablewin	y	?SetQuit@CNewFrontendGameComponent@@UAEXXZ
 004303d0	fablewin	y	?IsParentDef@CParentDefClassBase@@UBE_NXZ
 00430430	fablewin	n	??0CControlsDef@@QAE@XZ
-004304a0	fablewin	n	??1CControlsDef@@UAE@XZ
+004304a0	fablewin	y	??1CControlsDef@@UAE@XZ
 004311df	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EMusicSetType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EMusicSetType@@@Z
 00431be0	fablewin	n	??0CUIIconsDef@NUISystem@@QAE@XZ
 00431df0	fablewin	n	??0CFrontEndDef@@QAE@XZ
@@ -162,6 +162,7 @@ address	set	witnessed_by_other_row	symbol
 00433d3a	fablewin	y	?Reset@?$CCountedPointer@VCStartupDefinitionManager@@@@QAEXPAVCStartupDefinitionManager@@@Z
 00433f90	fablewin	n	??0CEngineDef@@QAE@XZ
 004340d0	fablewin	n	??0CEngineVideoOptionsDef@@QAE@XZ
+00434110	fablewin	n	?GetSizeofClass@CEngineVideoOptionsDef@@UAEKXZ
 00434240	fablewin	n	??0CConfigOptionsDefaultsDef@@QAE@XZ
 00434740	fablewin	y	??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z
 004347d0	fablewin	n	?ToC2DCoordI@C2DVector@@QBE?AVC2DCoordI@@XZ
@@ -1839,7 +1840,7 @@ address	set	witnessed_by_other_row	symbol
 0067be50	fablewin	n	??0?$map@W4EOpinionReactionType@@MU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@@std@@QAE@XZ
 0067c320	fablewin	n	?GetMatchType@CReactionMatch_Sphere@@UBE?AW4EReactionMatchType@@XZ
 0067c490	fablewin	y	??4CBlurredAttitudesDef@@QAEAAV0@ABV0@@Z
-0067c510	fablewin	n	?GetSizeofClass@CBlurredAttitudesDef@@UAEKXZ
+0067c510	fablewin	y	?GetSizeofClass@CBlurredAttitudesDef@@UAEKXZ
 0067f5d0	fablewin	n	?GetType@CPhysicalPrimitiveMesh@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ
 0067f700	fablewin	n	?GetType@CPhysicalPrimitiveSphere@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ
 0067f760	fablewin	n	?GetType@CPhysicalPrimitiveCylinder@NHitLocations@@UBE?AW4EPhysicalPrimitiveType@2@XZ

@@ -49,6 +49,13 @@ public:
  virtual void ForceAnim(long p0, bool p1);
  virtual long GetMaterialOnHitByMelee() const;
 #endif
+#ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_ONCOLLISION
+public:
+ // BEH17 add-only opt-in (slot-41 unit): Ego_r.pdb (0x00814110) / FableWin.pdb (0x027F0A50)
+ // ?OnCollision@CThingGameObject@@UAEXW4ECollideType@@ABVC3DVector@@1PAVCThing@@@Z, retail 0x00839080 = slot 41 of the CThingGameObject
+ // vftable 0x01244F7C (RTTI). The override of CThing slot 41: needs FABLE_RETAIL_CTHING_ORIGINAL_VTABLE. Declaration only, no new slot.
+ virtual void OnCollision(ECollideType p0, const C3DVector& p1, const C3DVector& p2, CThing* p3);
+#endif
 #ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_WORLDUPDATE
 public:
  // NF66 opt-in (row 0x006666A0): Ego_r.pdb / FableWin.pdb ?WorldUpdate@CThingGameObject@@UAE_NXZ, the CThing slot-19 override, out of
