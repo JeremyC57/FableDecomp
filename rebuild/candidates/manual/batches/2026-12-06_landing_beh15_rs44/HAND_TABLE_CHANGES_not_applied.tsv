@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?RemoveFromRenderList@CThingManager@@QAEXPAVCThing@@@Z	0051e000	0051eab0	NF501 witness: leaf relocation of landed row 0051eab0 (func, other_spelling; target agree_pdb)

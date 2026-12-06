@@ -2737,14 +2737,14 @@ address	symbol	status	leaf_given
 004c77d0	?OnLevelUnload@CThing@@UAEXXZ	MATCH	?OnLevelUnload@CThing@@UAEXXZ
 004c7820	?SendMessageW@CThing@@QAEXPAUCMessage@@@Z	MATCH	SendMessageW
 004c7880	?SetAsGameStatePersisted@CThing@@QAEX_N@Z	MATCH	SetAsGameStatePersisted
-004c78f0	?IsRenderedThisFrame@CThing@@QAE_NXZ	MATCH	IsRenderedThisFrame
+004c78f0	?IsRenderedThisFrame@CThing@@QBE_NXZ	MATCH	?IsRenderedThisFrame@CThing@@QBE_NXZ
 004c7930	?CThing_IsLevelLess@@YI_NPBVCThing@@@Z	MATCH	IsLevelLess
 004c7950	?GetPhysPos@CThing@@QBE?AVC3DVector@@XZ	MATCH	GetPhysPos
 004c7a80	?CAnimateThing_GetMeshBank@@YIPAVCMeshDataBank@@PAVCAnimateThing@@@Z	RELOCATION_MATCH	GetMeshBank
 004c7aa0	?GetDisplayEngine@@YAPAVCDisplayEngine@@XZ	RELOCATION_MATCH	GetDisplayEngine
 004c7ac0	?AddToRenderList@CThing@@QAEXXZ	RELOCATION_MATCH	?AddToRenderList@CThing@@QAEXXZ
 004c7bd0	?IsForceNoSerialise@CThing@@QBE_NXZ	MATCH	?IsForceNoSerialise@CThing@@QBE_NXZ
-004c7bf0	?IsFrameUpdated@CThing@@QAE_NXZ	MATCH	IsFrameUpdated
+004c7bf0	?IsFrameUpdated@CThing@@UBE_NXZ	MATCH	?IsFrameUpdated@CThing@@UBE_NXZ
 004c7cf0	?OnKill@CThing@@MAEXXZ	RELOCATION_MATCH	?OnKill@CThing@@MAEXXZ
 004c7d50	?OnDie@CThing@@MAEXXZ	RELOCATION_MATCH	?OnDie@CThing@@
 004c7ff0	?CreateUID@CThing@@QAEXXZ	RELOCATION_MATCH	CreateUID
@@ -4414,7 +4414,7 @@ address	symbol	status	leaf_given
 0051e210	?RemapUIDForSerialisation@CThingManager@@QBE_K_N0K_K@Z	RELOCATION_MATCH	?RemapUIDForSerialisation@CThingManager@@QBE_K_N0K_K@Z
 0051e530	?GetNonLocalThingChecksum@CThingManager@@QBEKXZ	MATCH	?GetNonLocalThingChecksum@CThingManager@@QBEKXZ
 0051e5a0	?ActivateAfterLoading@CThingManager@@AAEXJ@Z	RELOCATION_MATCH	?ActivateAfterLoading@CThingManager@@AAEXJ@Z
-0051eab0	?PreparePrimitivesForEngine@CThingManager@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	PreparePrimitivesForEngine
+0051eab0	?PreparePrimitivesForEngine@CThingManager@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	?PreparePrimitivesForEngine@CThingManager@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 0051ebd0	?RenderUpdateThings@CThingManager@@QAEXABVCRenderUpdateContext@@@Z	MATCH	RenderUpdateThings
 0051ecc0	?RemoveFromUpdateList@CThingManager@@QAEXAAVCThing@@@Z	MATCH	RemoveFromUpdateList
 0051ed80	?GetPThingWithUID@CThingManager@@QAEPAVCThing@@_K@Z	RELOCATION_MATCH	GetPThingWithUID
@@ -9188,7 +9188,7 @@ address	symbol	status	leaf_given
 00703590	?DrawPreparePrimitivesForRendering@CThingObject@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	DrawPreparePrimitivesForRendering
 00703780	?vfunc_64@CThingObject@@UAE_NXZ	RELOCATION_MATCH	vfunc_64
 007038d0	?OnDie@CThingObject@@MAEXXZ	RELOCATION_MATCH	?OnDie@CThingObject@@MAEXXZ
-007040e0	?IsFrameUpdated@CThingObject@@QBE_NXZ	RELOCATION_MATCH	?IsFrameUpdated@CThingObject
+007040e0	?IsFrameUpdated@CThingObject@@UBE_NXZ	RELOCATION_MATCH	?IsFrameUpdated@CThingObject@@UBE_NXZ
 00704280	?CThingObject_scalar_deleting_destructor@@YIPAXPAVCThingObject@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007042a0	??1CSharedOwner_007042a0@@QAE@XZ	RELOCATION_MATCH	??1CSharedOwner_007042a0@
 00704730	?GetNullScriptThing@CGameScriptThingManager@@QAE?AVCScriptThing@@XZ	RELOCATION_MATCH	GetNullScriptThing
@@ -19026,7 +19026,7 @@ address	symbol	status	leaf_given
 00a37130	?DeleteAllClasses@CClassFactory_Retail@@QAEXXZ	MATCH	DeleteAllClasses
 00a37160	?UnregisterFromFactory@CClass_Retail@@QAEXPAUCClassFactory_Retail@@@Z	RELOCATION_MATCH	Unregister
 00a371f0	?RegisterAllocatedClass@CClassFactory@@IAEXAAVCClass@@J_N@Z	RELOCATION_MATCH	?RegisterAllocatedClass@CClassFactory@@IAEXAAVCClass@@J_N@Z
-00a372d0	??0CClass_Calls@@QAE@PAUCClassFactory_Calls@@K_N@Z	RELOCATION_MATCH	??0CClass@
+00a372d0	??0CClass@@QAE@AAVCClassFactory@@K_N@Z	RELOCATION_MATCH	??0CClass@@QAE@AAVCClassFactory@@K_N@Z
 00a37300	?ReregisterAllocatedClass@CClassFactory_Retail@@QAEXPAUCClass_Retail@@K_N@Z	RELOCATION_MATCH	ReregisterAllocatedClass
 00a37360	??1CClassFactory@@UAE@XZ	RELOCATION_MATCH	??1CClassFactory
 00a37680	?DoublyLinkedList_InitNode_12bytes_v4@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	DoublyLinkedList_InitNode_12bytes_v4

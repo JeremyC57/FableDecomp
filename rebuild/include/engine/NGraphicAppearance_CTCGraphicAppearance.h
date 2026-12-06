@@ -168,6 +168,13 @@ protected:
  void SetPrimitive(const CEnginePrimitivePrepareInfo&,const C3DPositionInterpolator&,const C3DOrientationInterpolator&);
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_ISCHANGED
+ // Opt-in (agent BEH15, run rs44: CThing::IsRenderedThisFrame 0x004C78F0 / IsFrameUpdated 0x004C7BF0; needs _SETPRIMITIVE, which declares the
+ // protected GetUpdatePrimitiveReasons): FableWin.pdb ?IsChanged@CTCGraphicAppearance@NGraphicAppearance@@QBE_NXZ (public const inline; one PDB:
+ // FableWin debug\thing.obj #41 0x01CF0130, between CThing::IsRenderedThisFrame #40 0x01CF00C0 and GetUpdatePrimitiveReasons #42 0x01CF0150;
+ // no Ego_r.pdb / Fable.exe out-of-line copy: retail reads +0x58 / +0x59 in place, `movzx eax,cl ; test eax,eax`). No layout change.
+ bool IsChanged() const { return GetUpdatePrimitiveReasons() != 0; }
+#endif
 #ifdef FABLE_RETAIL_CTCGRAPHICAPPEARANCE_SETFORCERESEND
  // Overlay opt-in (row 0x007BF790 CTCShotDefinitionBase::Init): FableWin.pdb ?SetForceResendEveryRenderFrame@CTCGraphicAppearance@NGraphicAppearance@@QAEX_N@Z
  // (0x017DD73C), inline in retail (`or byte ptr [eax+59h],2`, 0x007BF9FE).

@@ -1,0 +1,24 @@
+addr       parity           behav  name
+0051eab0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0051eab0   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0051eab0   WARN SHARED_HEADER_AVAILABLE CInterpolationInfo (engine/CInterpolationInfo.h)
+0051eab0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitivePrepareInfo (engine/CEnginePrimitivePrepareInfo.h)
+0051eab0   WARN SHARED_HEADER_AVAILABLE CBulletTimeManager (engine/CBulletTimeManager.h)
+0051eab0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0051eab0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0051eab0   WARN SHARED_HEADER_AVAILABLE ThingLList (engine/ThingLList.h)
+0051eab0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+0051eab0   RELOCATION_MATCH PASS   PreparePrimitivesForEngine
+007040e0   RELOCATION_MATCH PASS   IsFrameUpdated
+
+WINS: 2
+  0051eab0 RELOCATION_MATCH CThingManager::?PreparePrimitivesForEngine@CThingManager@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  007040e0 RELOCATION_MATCH CThingObject::?IsFrameUpdated@CThingObject@@UBE_NXZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+004c78f0   MATCH            PASS   IsRenderedThisFrame
+004c7bf0   MATCH            PASS   IsFrameUpdated
+
+WINS: 2
+  004c78f0 MATCH CThing::?IsRenderedThisFrame@CThing@@QBE_NXZ
+  004c7bf0 MATCH CThing::?IsFrameUpdated@CThing@@UBE_NXZ

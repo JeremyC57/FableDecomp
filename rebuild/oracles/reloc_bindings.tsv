@@ -2212,7 +2212,7 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CTCQuestCard@@6B@	01264c44	007026a0
 ??_7CThingObject@@6B@	01264dcc	007031c0
 ?HasProperty@CTCBase@@QAE_NK@Z	0087c420	00703780
-?IsFrameUpdated@CThing@@QBE_NXZ	004c7bf0	007040e0
+?IsFrameUpdated@CThing@@UBE_NXZ	004c7bf0	007040e0
 ?Free@CThingObject@@QAEXXZ	004c73b0	00704280
 ??1CThingGameObject@@QAE@XZ	00838a00	007042a0
 ?FrameUpdate@CGameScriptThing@@QAEXXZ	008d0190	007047d0
@@ -4197,7 +4197,7 @@ _iswdigit	00bfede2	00a0ce90
 @callee@12	00a35150	00a35310
 ?SortRecords@@YIXPAUCRecord38@@0UCRecordCompare@@@Z	00a351b0	00a35330
 ?resize@CMeshVolumeVector@@QAEXIABUSMeshVolumePair@@@Z	00a35430	00a35580
-??_7CClass_Calls@@6B@	0129cf60	00a372d0
+??_7CClass@@6B@	0129cf60	00a372d0
 ??1SClassList@@QAE@XZ	00a376a0	00a37360
 ??_7CClassFactory@@6B@	0129cf70	00a37360
 @FableBaseDtor_00a379c0@4	00a376a0	00a379c0
@@ -6884,7 +6884,7 @@ _wcsrchr	00bfedb2	009a5340
 ??1CNavigationAreaUpdate@@QAE@XZ	0051d530	0050af10
 ?ActivateNavigationMap@CNavigatorManager@@QAEXJ@Z	00a16050	0050af10
 ?ResetAssignedInputs@CUserProfileManager@@QAEXXZ	004085f0	00408c90
-?IsRenderedThisFrame@CThing@@QAE_NXZ	004c78f0	0051eab0
+?IsRenderedThisFrame@CThing@@QBE_NXZ	004c78f0	0051eab0
 ?find@CUIDToThingMap@@QAEPAUCUIDToThingNode@@AB_K@Z	00527d80	0051f340
 ?IsForceNoSerialise@CThing@@QBE_NXZ	004c7bd0	00522600
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0083be90
@@ -41200,3 +41200,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?Transfer@CUIDef@NUISystem@@UAEXAAVCPersistContext@@@Z	00631c60	0062fe60
 ?g_RollingWithProjectileWeaponEnabled@@3_NA	013b86e6	0062d3d0
 ??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z	0085c190	0062d3d0
+?Save@CClass@@UAEXAAVCCharString@@@Z	00a19ab0	00a372d0

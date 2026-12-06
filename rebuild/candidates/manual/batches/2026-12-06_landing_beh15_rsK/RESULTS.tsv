@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00a372d0	ACCEPT	??0CClass_Calls@@QAE@PAUCClassFactory_Calls@@K_N@Z	??0CClass@@QAE@AAVCClassFactory@@K_N@Z	agent BEH15 port (R522-7): row-local CClass_Calls / CClassFactory_Calls stand-ins removed; engine/CClass.h FABLE_RETAIL_CCLASS_CTOR (BEH14 staged) + engine/CClassFactory.h new FABLE_RETAIL_CCLASSFACTORY_REGISTERALLOCATEDCLASS; Ego_r + FableWin spelling

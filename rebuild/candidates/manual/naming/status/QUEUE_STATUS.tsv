@@ -11097,7 +11097,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13994	PRIORITY def9	00842460	??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z	closed	
 13995	PRIORITY def9	0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	closed	
 13996	PRIORITY def9	0062e9b0	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0xe59e1aad@@QAE@AAVCThingCreatureBase@@@Z	open	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x
-13997	PRIORITY def9	0085c190	??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z	open	??0CCombatAction_ControlledStrafeJump
+13997	PRIORITY def9	0085c190	??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z	closed	
 13998	PRIORITY def9	005cc091	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ	partial	??1CAggregate_005cc091@ || ??1CBase_005cc091@@QAE@XZ || ??1CCreatureAction_UnsheatheItemFromInventory@@QAE@XZ
 13999	PRIORITY def9	006290e0	??1CCreatureAction_UseObject@@UAE@XZ	closed	
 14000	PRIORITY def9	013b8b04	?g_pUndoYesNoDialog@@3PAVCYesNo@NUISystem@@A	partial	?g_pUndoYesNoDialog@@3PAVCComponent@NUISystem@@A
@@ -11133,3 +11133,6 @@ line	tag	address	correct_symbol	status	other_spellings
 14031	PRIORITY def12	01230ba0	??_7CDefPointeeBase@@6B@	partial	?CHairCardDef_vftable@@3QAXA || ?CPhysicsDef_vftable@@3QAXA || ?CTCInventoryItem_vftable@@3QBXB || ?CThingMultiArrowShotDef_vftable@@3PBXB || ?HHQ_vtbl@@3HA || ?PTR__vector_deleting_destructor__01230ba0@@3PAXA || ?WaypointDestroyVtbl_01230ba0@@3QBQAXB || ?g_CAICreatureWillPowerIndicatorDef_vftable@@3QAXA || ?g_CActivateQuestDef_vftable@@3QAXA || ?g_CBedDef_vftable@@3QAXA || ?g_CBettingDef_vftable@
 14032	PRIORITY beh14	013b8a20	?NoThings@CThing@@2JA	open	?g_thingCount@@3JA
 14033	PRIORITY beh14	00a372d0	??0CClass@@QAE@AAVCClassFactory@@K_N@Z	closed	
+14034	PRIORITY def13	00434110	?GetSizeofClass@CEngineVideoOptionsDef@@UAEKXZ	no_binding	
+14035	PRIORITY def13	006314b0	?GetSizeofClass@CUIDef@NUISystem@@UAEKXZ	no_binding	
+14036	PRIORITY def13	00631510	??_GCUIDef@NUISystem@@UAEPAXI@Z	no_binding	

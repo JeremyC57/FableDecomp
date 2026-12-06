@@ -6053,7 +6053,6 @@ T3	emit ?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ	(none)	1	1	
 T3	emit ?FinishAction@CCreatureActionHeroJump@@UAEXXZ	(none)	1	1		0085baf0
 T3	emit ??_GCCreatureActionHeroJump@@UAEPAXI@Z	(none)	1	1		0085bc20
 T3	emit ??_GCCreatureActionHero180RunningTurn@@UAEPAXI@Z	(none)	1	1		0085bc40
-T3	emit ??_GCCombatAction_ControlledStrafeJump@@UAEPAXI@Z	(none)	1	1		0085c310
 T3	emit ??_GCCreatureAction_GetOutOfBed@@UAEPAXI@Z	(none)	1	1		00860100
 T3	emit ?IsPreventingNormalMovement@CCreatureAction_GetUpFromSitting@@UBE_NXZ	(none)	1	1		008601b0
 T3	emit ?IsPreventingLookTurning@CCreatureAction_GetUpFromSitting@@UBE_NXZ	(none)	1	1		008601c0

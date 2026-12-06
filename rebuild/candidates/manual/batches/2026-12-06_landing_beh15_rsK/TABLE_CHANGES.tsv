@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	??_7CClass_Calls@@6B@ -> ??_7CClass@@6B@	0129cf60	00a372d0	agent BEH15 rsK: the CClass ctor row 0x00A372D0 now stores the vftable of the shared engine/CClass.h class (??_7CClass@@6B@, retail 0x0129CF60) instead of the stand-in CClass_Calls

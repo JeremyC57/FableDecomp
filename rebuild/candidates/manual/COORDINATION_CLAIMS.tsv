@@ -1724,3 +1724,4 @@ date	account	item	kind	status	note
 2026-12-06	A	BEH14 landed: rsV (3), rsL (2)	naming	done	coordinator landed batches/2026-12-06_landing_beh14_*
 2026-12-06	A	DEF11 runs pdcbE (4) and csj (2), batch b1 (0x0062D3D0); pdcbG held on 0x006772D0	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF11 landed: pdcbE (4), csj (2), b1 (0x0062D3D0); pdcbG held on 0x006772D0	naming	done	coordinator landed batches/2026-12-06_landing_def11_*
+2026-12-06	A	BEH15 runs rsK (CClass ctor) and rs44 (CThing slot 44 unit)	naming	done	agent finished; coordinator lands

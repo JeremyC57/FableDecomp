@@ -1,4 +1,5 @@
 // CThingManager::PreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo& info) -- prepare every thing on the render list (bullet-time things get a rescaled copy of the info) and drop the ones no longer rendered
+// Leaf: ?PreparePrimitivesForEngine@CThingManager@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0051EAB0, length 276 bytes (+ int3 padding), `ret 4`.
 // Callees: CCamera copy constructor @ 0x0049D380 (out of line), CBulletTimeManager::ConvertInterpolateToBulletTimeInterpolate
@@ -78,7 +79,7 @@ public:
     CThing*       m_pNextRender;                               // +0x80
     unsigned char _pad84[0x91 - 0x84];
     unsigned char Dead : 1;                                    // +0x91 bit 0
-    bool IsRenderedThisFrame();                                // 0x004C78F0
+    bool IsRenderedThisFrame() const;                          // 0x004C78F0 ?IsRenderedThisFrame@CThing@@QBE_NXZ (Ego_r + FableWin; agent BEH15 rs44 rename: const added)
     bool IsAffectedByBulletTime() const;                             // 0x004C9920
 };
 

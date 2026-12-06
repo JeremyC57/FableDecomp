@@ -1,38 +1,26 @@
-// CClass::CClass(CClassFactory*, unsigned long, bool) -- base CBaseIntelligentPointer(), own vtable, Type = (unsigned char)type, then factory->RegisterAllocatedClass(this, type, local)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A372D0, length 43 bytes.
-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x0099A380 (vtable 0x0129A7D8, null PData),
-// CClassFactory::RegisterAllocatedClass(CClass*, unsigned long, bool) @ 0x00A371F0 (manifest
-// auto-name "CClass_AddAllocation": links the class into the factory's ClassList and into
-// ClassTypeInfo[type].TypeList and records both list positions in the class). Vtable 0x0129CF60 = CClass.
-// Layout = engine/CClass.h (ClassListPos +8, TypeListPos +0xc, Type +0x10, 0x11 bytes) with the
-// flattened +4 word being CBaseIntelligentPointer::PData; the header is a flat POD, hence the
-// `_Calls` model carrying the real base and the constructor. The two list positions are left to the
-// register call. The vtable and Type stores are scheduled between the argument pushes.
-struct CClassFactory_Calls;
-
+// CClass::CClass(CClassFactory&, unsigned long, bool) -- base CBaseObject(), own vtable, Type = (unsigned char)type, then
+// factory.RegisterAllocatedClass(*this, type, local)
+// Leaf: ??0CClass@@QAE@AAVCClassFactory@@K_N@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A372D0, length 43 bytes, `ret 0Ch`. CClass vtable 0x0129CF60.
+// Name: Ego_r.pdb + FableWin.pdb ??0CClass@@QAE@AAVCClassFactory@@K_N@Z (public; Ego_r 0x00B76B50, between RegisterAllocatedClass
+//   0x00B76980 and MoveAllocatedClassInLists 0x00B76BB0 = retail 0x00A371F0 / 0x00A37300). Declared by engine/CClass.h
+//   FABLE_RETAIL_CCLASS_CTOR (agent BEH14, staged for rsC).
+// Callees: CBaseObject::CBaseObject (CBaseIntelligentPointer @ 0x0099A380), ?RegisterAllocatedClass@CClassFactory@@IAEXAAVCClass@@J_N@Z
+//   @ 0x00A371F0 (protected; engine/CClassFactory.h FABLE_RETAIL_CCLASSFACTORY_REGISTERALLOCATEDCLASS: the friend CClass and the call).
+// Agent BEH15 port (R522-7): the row-local stand-ins CClass_Calls / CClassFactory_Calls and the made-up self spelling
+//   ??0CClass_Calls@@QAE@PAUCClassFactory_Calls@@K_N@Z are gone; the shared engine/CClass.h / engine/CClassFactory.h model the class.
+// Shape: the vtable and Type stores are scheduled between the argument pushes; the two list positions are left to the register call.
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CCLASS_CTOR
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CCLASSFACTORY_REGISTERALLOCATEDCLASS
+#include "engine/CClass.h"
+#include "engine/CClassFactory.h"
 
-struct CClass_Calls : CBaseObject {
-    void*         ClassListPos;                             // +0x08 list<CClass*>::iterator (node pointer)
-    void*         TypeListPos;                              // +0x0c
-    unsigned char Type;                                     // +0x10
-    virtual void v00();                                     // own vtable 0x0129CF60
-    CClass_Calls(CClassFactory_Calls* factory, unsigned long type, bool local);
-};
-
-struct CClassFactory_Calls {
-};
-
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
-//   0x00A371F0 ?RegisterAllocatedClass@CClassFactory@@IAEXAAVCClass@@J_N@Z (was ?RegisterAllocatedClass@CClassFactory_Calls@@QAEXPAUCClass_Calls@@K_N@Z)
-class CClass;
-struct CClass_Calls;
-class CClassFactory { public: protected: void RegisterAllocatedClass(CClass&, long, bool); public: friend struct ::CClass_Calls; };
-CClass_Calls::CClass_Calls(CClassFactory_Calls* factory, unsigned long type, bool local)
+CClass::CClass(CClassFactory& factory, unsigned long type, bool local)
     : CBaseObject()
     , Type((unsigned char)type)
 {
-    reinterpret_cast<CClassFactory*>(factory)->RegisterAllocatedClass(*reinterpret_cast<CClass*>(this), type, local);
+    factory.RegisterAllocatedClass(*this, type, local);
 }

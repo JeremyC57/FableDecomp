@@ -1,0 +1,6 @@
+address	run	kind	note
+00a372d0	rsK	port	row-local CClass_Calls / CClassFactory_Calls stand-ins removed; engine/CClass.h _CTOR (BEH14 staged) + engine/CClassFactory.h new _REGISTERALLOCATEDCLASS (friend + protected decl)
+004c78f0	rs44	port	row-local CThing / CTCGraphicAppearance / CThingBaseDef models removed; Option S owner (also defines IsFrameUpdated); CThing.h ORIGINAL_VTABLE + _MOREACCESS + _HASBASEDEF; appearance header new _ISCHANGED (FableWin IsChanged)
+004c7bf0	rs44	port	row-local models removed; Option S thin row of 0x004C78F0
+0051eab0	rs44	rename	binder: `const` added to the callee declaration in a local CThing model that already has its vptr (qualifier only; no layout / member / slot change); objmap MAP_EQUAL under RENAME_MAP
+007040e0	rs44	port	binder: local CThing had NO vptr (a rename could not make the UBE spelling), so full port onto engine/CThingObject.h (new _ISFRAMEUPDATED) over CThing.h ORIGINAL_VTABLE + _GETTC_EXPANDED, CTCCarryable.h, CTCPhysicsBase.h

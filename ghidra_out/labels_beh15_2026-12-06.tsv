@@ -1,0 +1,5 @@
+address	name	evidence
+00a372d0	CClass::CClass	Landed self (PDB), landing_beh15_rsK
+0129cf60	CClass::vftable	Landed table (PDB), landing_beh15_rsK
+004c78f0	CThing::IsRenderedThisFrame	Landed self (PDB), landing_beh15_rs44
+004c7bf0	CThing::IsFrameUpdated	Landed self (PDB), landing_beh15_rs44

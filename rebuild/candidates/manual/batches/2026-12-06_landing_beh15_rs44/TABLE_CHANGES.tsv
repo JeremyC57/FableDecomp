@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?IsRenderedThisFrame@CThing@@QAE_NXZ -> ?IsRenderedThisFrame@CThing@@QBE_NXZ	004c78f0	0051eab0	agent BEH15 rs44: binder 0x0051EAB0 respelt with its callee 0x004C78F0 (const added; RENAME_MAP.tsv, object identical)
+replace	?IsFrameUpdated@CThing@@QBE_NXZ -> ?IsFrameUpdated@CThing@@UBE_NXZ	004c7bf0	007040e0	agent BEH15 rs44: binder 0x007040E0 ported onto engine/CThingObject.h over CThing.h ORIGINAL_VTABLE; its base call now binds the slot-44 self

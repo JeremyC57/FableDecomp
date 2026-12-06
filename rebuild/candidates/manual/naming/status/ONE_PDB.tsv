@@ -2864,7 +2864,7 @@ address	set	witnessed_by_other_row	symbol
 0085bc00	fablewin	y	?IsClearingMovementVector@CCreatureActionHeroRunningStop@@UBE_NXZ
 0085bc10	fablewin	y	?IsActionReadyForInterruption@CCreatureActionHeroRunningStop@@UBE_NXZ
 0085bce0	fablewin	n	??0CCreatureActionHero180RunningTurn@@QAE@ABV0@@Z
-0085c2f0	fablewin	n	?IsToFaceTarget@CCombatAction_ControlledStrafeJump@@UBE_NXZ
+0085c2f0	fablewin	y	?IsToFaceTarget@CCombatAction_ControlledStrafeJump@@UBE_NXZ
 0085ca00	fablewin	y	?Reset@?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@UAEXXZ
 008600d0	fablewin	n	?GetAnimExtraFlags@CCreatureAction_GetOutOfBed@@UBEKXZ
 008600e0	fablewin	n	?IsUsingAnimationMovement@CCreatureAction_GetOutOfBed@@UBE_NXZ

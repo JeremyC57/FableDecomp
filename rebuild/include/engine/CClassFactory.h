@@ -61,6 +61,13 @@ public:
     bool CanAllocateClassInfo(bool flag) const;                         // 0x00A36F70
 protected:
 #endif
+#ifdef FABLE_RETAIL_CCLASSFACTORY_REGISTERALLOCATEDCLASS
+    // Opt-in (agent BEH15, row 0x00A372D0 CClass::CClass): Ego_r.pdb + FableWin.pdb ?RegisterAllocatedClass@CClassFactory@@IAEXAAVCClass@@J_N@Z
+    // (protected), retail 0x00A371F0 (landed under that spelling). CClass's ctor calls it (`push local ; push type ; push this ; call`), so
+    // CClass is a friend of CClassFactory (access only). Declarations only; no layout change.
+    friend class CClass;
+    void RegisterAllocatedClass(CClass&, long, bool);                  // 0x00A371F0
+#endif
     std::vector<CClassTypeInfo> ClassTypeInfo;                          // +4 (header wave 2026-11-03: typed for row 0x00522A20, ClassTypeInfo.size())
     unsigned long MaxClassTypeID;
     unsigned long NoAllocatedClasses;

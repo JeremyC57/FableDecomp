@@ -1,43 +1,40 @@
-// Behaviour test for CThing::IsFrameUpdated @ 0x004C7BF0: no def, always-update def, rendered this frame or forced -> true.
-#include <cstdio>
-struct CTCGraphicAppearance {
-    unsigned char UpdatePrimitiveReasons;
-    unsigned char SelfIlluminating : 1;
-    unsigned char ForceResendEveryRenderFrame : 1;
-    unsigned char ResendPrimsEveryRenderFrame : 1;
-    long WasRendered() const
-    {
-        if (!UpdatePrimitiveReasons && ResendPrimsEveryRenderFrame)
-            return 1;
-        return UpdatePrimitiveReasons;
-    }
+// Behaviour test for the rs44 Option S unit (linked with the row object of 0x004C7BF0): CThing::IsRenderedThisFrame() const (0x004C78F0) is
+// true for a drawable thing whose appearance has update reasons pending (+0x58) or resends every frame (+0x59 bit 2); CThing::IsFrameUpdated()
+// const (0x004C7BF0, called qualified) is true with no base def, AlwaysFrameUpdate (def +0x41 bit 1), rendered this frame, or ForceFrameUpdate
+// (+0x92 bit 3). The thing is raw storage with a stand-in vptr whose slot 27 (+0x6c) answers DrawIsDrawable.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHING_MOREACCESS
+#include <stdio.h>
+#include "fable_string.h"
+#include "engine/CThing.h"
+static bool g_drawable = true;
+struct FakeVT {
+    virtual void v00() {} virtual void v01() {} virtual void v02() {} virtual void v03() {} virtual void v04() {} virtual void v05() {}
+    virtual void v06() {} virtual void v07() {} virtual void v08() {} virtual void v09() {} virtual void v10() {} virtual void v11() {}
+    virtual void v12() {} virtual void v13() {} virtual void v14() {} virtual void v15() {} virtual void v16() {} virtual void v17() {}
+    virtual void v18() {} virtual void v19() {} virtual void v20() {} virtual void v21() {} virtual void v22() {} virtual void v23() {}
+    virtual void v24() {} virtual void v25() {} virtual void v26() {}
+    virtual bool DrawIsDrawable() const { return g_drawable; }   // slot 27 (+0x6c)
 };
-class CThingBaseDef { public: unsigned char AvailableInEditor : 1; unsigned char AlwaysFrameUpdate : 1; };
-class CThing { public:
-    bool drawable;
-    CTCGraphicAppearance* PTCGraphicAppearance;
-    CThingBaseDef* PBaseDef;
-    unsigned char ForceFrameUpdate : 1;
-    virtual bool DrawIsDrawable() { return drawable; }
-    bool IsRenderedThisFrame()
-    {
-        return DrawIsDrawable() && PTCGraphicAppearance && PTCGraphicAppearance->WasRendered();
-    }
-    bool IsFrameUpdated()
-    {
-        return !PBaseDef || PBaseDef->AlwaysFrameUpdate || IsRenderedThisFrame() || ForceFrameUpdate;
-    }
-};
-int main()
+int main(void)
 {
-    CTCGraphicAppearance ga; ga.UpdatePrimitiveReasons = 0; ga.SelfIlluminating = 0; ga.ForceResendEveryRenderFrame = 0; ga.ResendPrimsEveryRenderFrame = 0;
-    CThingBaseDef def; def.AvailableInEditor = 1; def.AlwaysFrameUpdate = 0;
-    CThing t; t.drawable = true; t.PTCGraphicAppearance = &ga; t.PBaseDef = &def; t.ForceFrameUpdate = 0;
-    if (t.IsFrameUpdated()) { std::printf("004c7bf0_TEST FAIL\n"); return 1; }
-    t.ForceFrameUpdate = 1; if (!t.IsFrameUpdated()) { std::printf("004c7bf0_TEST FAIL\n"); return 1; }
-    t.ForceFrameUpdate = 0; ga.UpdatePrimitiveReasons = 1; if (!t.IsFrameUpdated()) { std::printf("004c7bf0_TEST FAIL\n"); return 1; }
-    ga.UpdatePrimitiveReasons = 0; def.AlwaysFrameUpdate = 1; if (!t.IsFrameUpdated()) { std::printf("004c7bf0_TEST FAIL\n"); return 1; }
-    def.AlwaysFrameUpdate = 0; t.PBaseDef = 0; if (!t.IsFrameUpdated()) { std::printf("004c7bf0_TEST FAIL\n"); return 1; }
-    std::printf("004c7bf0_TEST PASS\n");
-    return 0;
+    static long thing[0x98 / 4]; static unsigned char ga[0x5c]; static unsigned char def[0x70]; FakeVT vt;
+    thing[0] = *(long*)&vt; thing[0x64 / 4] = (long)ga; thing[0x70 / 4] = (long)def;
+    unsigned char* flags = (unsigned char*)thing + 0x92;
+    const CThing* t = (const CThing*)thing;
+    bool ok = !t->IsRenderedThisFrame() && !t->CThing::IsFrameUpdated();
+    ga[0x58] = 2; ok = ok && t->IsRenderedThisFrame() && t->CThing::IsFrameUpdated();
+    g_drawable = false; ok = ok && !t->IsRenderedThisFrame() && !t->CThing::IsFrameUpdated(); g_drawable = true;
+    ga[0x58] = 0; ga[0x59] = 4; ok = ok && t->IsRenderedThisFrame();
+    ga[0x59] = 3; ok = ok && !t->IsRenderedThisFrame();
+    thing[0x64 / 4] = 0; ok = ok && !t->IsRenderedThisFrame(); thing[0x64 / 4] = (long)ga;
+    *flags = 8; ok = ok && t->CThing::IsFrameUpdated(); *flags = 0xF7; ok = ok && !t->CThing::IsFrameUpdated(); *flags = 0;
+    def[0x41] = 2; ok = ok && t->CThing::IsFrameUpdated(); def[0x41] = 0xFD; ok = ok && !t->CThing::IsFrameUpdated(); def[0x41] = 0;
+    thing[0x70 / 4] = 0; ok = ok && t->CThing::IsFrameUpdated();
+    printf(ok ? "004c7bf0_TEST PASS\n" : "004c7bf0_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

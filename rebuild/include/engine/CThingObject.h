@@ -119,6 +119,13 @@ public:
 public:
     static unsigned long __fastcall StatGetTypeFlags() { return 0x807; }
 #endif
+#ifdef FABLE_RETAIL_CTHINGOBJECT_ISFRAMEUPDATED
+    // Opt-in (agent BEH15, run rs44, row 0x007040E0): Ego_r.pdb + FableWin.pdb ?IsFrameUpdated@CThingObject@@UBE_NXZ (public const virtual,
+    // CThingObject vtable 0x01264DCC slot 44; Ego_r 0x005528B0, FableWin debug\thing_object.obj 0x01D871B0), CThing's slot-44 override.
+    // Needs FABLE_RETAIL_CTHING_ORIGINAL_VTABLE (there it overrides slot 44 and adds no slot). Declaration only, no layout change.
+public:
+    virtual bool IsFrameUpdated() const;                          // slot 44, 0x007040E0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(104, sizeof(CThingObject)==0xe0);
 #endif
