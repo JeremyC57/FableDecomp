@@ -12,12 +12,12 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 305 new tier-1 rows (Alloc factories, CWorld / CPlayer handlers, DeleteData, console setters, level
-  scripts) and 53 respells through land_check (standbase: CModeStandBase ctor + 22 binders, T3 nf314 closed; modeunits: 30 NCreatureMode
-  ctors). Known functions 57,836 / 58,161; original catalog unchanged; agree_pdb 33,351. Records: `batches/2026-12-06_landing_*`.
-- **Running:** DEF round four (u1 CAIScratchpadDef AAE run, RecentreCamera / Close respell runs, then tier 1b from
-  `pending/2026-12-06_alloc_factories/POOL_T1B.tsv`); BEH round six (26 tier-1 rows in its header set, 15 no-header state groups, the 8
-  hold-out ctor units as a run, then the CModeBase port, T3 nf298).
+- **Landed so far (2026-12-06):** 358 new tier-1 / 1b rows and 56 respells (standbase, modeunits, and DEF's scratchpad / recentre /
+  close runs). Known functions 57,889 / 58,214; original catalog unchanged; agree_pdb 33,354. Records: `batches/2026-12-06_landing_*`.
+- **Running:** DEF round five (respell runs 0x005AC0FE OpenActualWantedInventoryPC, GetPlayer 0x0049D850, RemoveFromInterface
+  0x00A0D2D0, RunTextCommand 0x009EC710; then tier 1b outside BEH's header set). BEH2 (fresh agent replacing BEH, whose context ran out;
+  brief `pending/2026-12-06_alloc_factories/BRIEF_BEH2.md`): 6 tier-1 rows, 15 no-header state groups, 8 hold-out ctor units, CModeBase port.
+  115 tier-1b rows in BEH's header set wait for BEH2 (`batches/2026-12-06_landing_def4/T1B_FOR_BEH.tsv`).
 - **Held:** R1 (owner: declared vs compiler-generated default ctors) gates the inline Alloc rows, R3's 11 and R5; u3 0x00848730 +
   0x0073FCE0 (+ Alloc 0x00742710) under RN-W2B-1; 0x00740340 (+ Alloc 0x00742850) under T3 nf455 b2h; 0x009D8690 MicroThreadReturn.
   Open follow-up: by FableWin's inline flag the 70 landed out-of-line level-script Alloc rows belong in the in-class form.
