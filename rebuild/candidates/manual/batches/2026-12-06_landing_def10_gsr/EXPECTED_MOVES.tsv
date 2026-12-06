@@ -1,0 +1,4 @@
+# written 2026-12-06 by agent DEF10 BEFORE landing, measured: naming_status --dump-rec of wt_DEF10 (8e8b1d0314) v a symlink sandbox (gen/trk.py) with rows/006f5700.cpp, tests/006f5700_test.cpp and reloc_bindings.tsv minus the TABLE_CHANGES delete (without the delete only 0x006F5700 moves)
+address	from	to	why
+006f5700	rtti_identified	agree_pdb	self leaf = the PDB spelling (Ego_r + FableWin)
+008562f0	split_fixable	agree_pdb	the second name ?virtual_tgt@GS@@QAEDXZ (witness 0x006F5700) is deleted: one address, one name

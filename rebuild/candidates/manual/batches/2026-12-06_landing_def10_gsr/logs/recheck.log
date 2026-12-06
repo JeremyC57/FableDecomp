@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006f5700   RELOCATION_MATCH PASS   IsUsingAnimationMovement
+
+WINS: 1
+  006f5700 RELOCATION_MATCH CCombatAction_GenericStrikeResponseBase::?IsUsingAnimationMovement@CCombatAction_GenericStrikeResponseBase@@MBE_NXZ

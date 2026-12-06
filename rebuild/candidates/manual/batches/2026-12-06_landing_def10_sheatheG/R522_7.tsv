@@ -1,0 +1,6 @@
+run	address	kind	diff orig/ -> rows/ (R522-7)
+sheatheG	006a08f0	PORT	local pair model (??_GSPairCPhysicsMeshInfoCountedPointer_006a08f0) replaced by an Option S thin row of the owner 0x0069FFD0 (shared engine/CCreatureAction_SheatheItemToInventory.h, existing R1 IMPLICIT_DTOR opt-in); no header edited
+sheatheG	0069ef80	NEITHER (TU emitter)	self, model, defines and header unchanged; one anonymous-namespace DestroyOne emitter added (ruling 5) so the TU instantiates the implicit dtor
+sheatheG	0069ffd0	NEITHER (TU emitter)	as 0x0069EF80
+gsr	006f5700	PORT	free stand-in over a row-local `struct GS` dropped; the member defined through the shared engine/CCombatAction_GenericStrikeResponseBase.h with one new add-only declaration opt-in (runs/gsr/HEADERS, hdrcheck2 =same, 16 includers identical); test rewritten onto the header (links the row object)
+pdcbG (HELD)	004303f0	PORT	local packed CMemoryBlockOverlay model (two stand-in table lines) replaced by an Option S thin row of the landed owner 0x00430370 (shared engine/CParentDefClassBase.h, existing opt-ins); no header edited, owner unchanged

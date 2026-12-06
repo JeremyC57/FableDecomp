@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0069ef80   RELOCATION_MATCH PASS   CCreatureAction_SheatheItemToInventory
+0069ffd0   RELOCATION_MATCH PASS   CCreatureAction_SheatheItemToInventory
+
+WINS: 2
+  0069ef80 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory::??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z
+  0069ffd0 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory::??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+006a08f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  006a08f0 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory::??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z

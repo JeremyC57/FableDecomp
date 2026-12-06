@@ -2150,7 +2150,6 @@ _JR_Helper@8	00687d50	006a40b0
 ??_7CCreatureAction_ScreamerBackOff@@6B@	0126249c	006f5650
 ??0CCombatAction_GenericStrikeResponseBase@@QAE@XZ	00867950	006f5690
 ??_7CCombatAction_StrikeResponseMazeDoForcePush@@6B@	012625e4	006f5690
-?virtual_tgt@GS@@QAEDXZ	008562f0	006f5700
 ??_7CCombatAction_StrikeResponseScorpionKing@@6B@	01262874	006f5790
 ??_7CCreatureAction_BanditKingGetHit@@6B@	01263bac	006f5a40
 ??0CCreatureAction_GenericAimProjectileWeapon@@QAE@XZ	008bfb00	006f5a70
@@ -41182,3 +41181,5 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?IsRunnable@CAIStateGroup_CleanHouse@@MAE_NXZ	00917b50	008fff18
 ?OnReplace@CAIStateGroup_CleanHouse@@UAEXXZ	00917d60	008fff18
 ?GetBuilding@CAIStateGroup_CleanWork@@MAEPAVCThingBuilding@@XZ	00917db0	008fff58
+?Clone@CCreatureAction_SheatheItemToInventory@@EBEPAVCCreatureActionBase@@XZ	006a0c20	0069ef80
+?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	008562f0	006f5700

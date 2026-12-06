@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?Clone@CCreatureAction_SheatheItemToInventory@@EBEPAVCCreatureActionBase@@XZ	006a0c20	0069ef80	HP26 slot witness: ??_7CCreatureAction_SheatheItemToInventory@@6B@ slot 11 emitted by landed row 0069ef80 (self; target agree_pdb)

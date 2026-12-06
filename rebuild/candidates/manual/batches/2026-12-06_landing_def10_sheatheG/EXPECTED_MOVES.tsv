@@ -1,0 +1,3 @@
+# written 2026-12-06 by agent DEF10 BEFORE landing, measured: naming_status --dump-rec of wt_DEF10 (8e8b1d0314) v a symlink sandbox (gen/trk.py) with rows/0069ef80.cpp, rows/0069ffd0.cpp, rows/006a08f0.cpp
+address	from	to	why
+006a08f0	rtti_identified	agree_pdb	self leaf = Ego_d ??_G spelling (one PDB), slot 0 of the RTTI vftable 0x0125C83C

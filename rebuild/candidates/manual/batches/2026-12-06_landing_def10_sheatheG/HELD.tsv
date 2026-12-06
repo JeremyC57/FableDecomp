@@ -1,0 +1,5 @@
+address	leaf / unit	verdict	reason
+0062d190	?EAUseProjectileWeaponThirdPerson@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (DIFFER 493 v 492)	batches/b2: 30 builds (DEF9 14 spellings + DEF10 16: 8 tail forms, 3 flag sets, 5 bisection diagnostics) never give `al` for the ternary temp: dl, or cl when the z-target block changes; global 0x01375751 left unbound (it goes with this row)
+00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	HELD (RULINGS_NEEDED 1)	callee 0x0085A960 (LTCG-convention std::for_each, three stand-in names already): a port would add a fourth name or keep local STLport-internal iterators
+0085c190 0062d3d0 0062bb70 0062b8e0 0062ae50 0062cbb0 00404c70 0062a180 0062aa70 0062ab00 013b8a98 013b8aac	scope item 4 remainder	NOT RUN (context)	0x0062CBB0 (CWorld::EATempWorldEventForWhateverYouWant, bound at 0x0121B9B0) is long (>0x29C bytes); untouched
+004303f0	??_GCParentDefClassBase@@UAEPAXI@Z (runs/pdcbG)	HELD (NF532-4, RULINGS_NEEDED 2)	RM PASS strict and every other check passes; the CUIDef ctor TUs 0x0062FE60 / 0x006303C0 carry a short copy

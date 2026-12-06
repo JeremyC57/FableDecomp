@@ -1,0 +1,3 @@
+address	name	evidence
+006a08f0	CCreatureAction_SheatheItemToInventory::`scalar deleting destructor'	Landed self (PDB name sets), landing_def10
+006f5700	CCombatAction_GenericStrikeResponseBase::IsUsingAnimationMovement	Landed self (PDB name sets), landing_def10

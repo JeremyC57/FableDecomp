@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	008562f0	006f5700	NF501 witness: leaf relocation of landed row 006f5700 (func, self; target agree_pdb)

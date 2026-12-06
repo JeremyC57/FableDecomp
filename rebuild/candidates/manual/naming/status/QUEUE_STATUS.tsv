@@ -11081,7 +11081,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13978	PRIORITY beh8	00900c54	??_GCAIStateGroup_HoverAttack@@UAEPAXI@Z	open	?CAIStateGroup_HoverAttack_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_HoverAttack@@HI@Z
 13979	PRIORITY beh8	00900d41	??_GCAIStateGroup_HoverAttackArea@@UAEPAXI@Z	open	?CAIStateGroup_HoverAttackArea_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_HoverAttackArea@@HI@Z
 13980	PRIORITY beh8	009032e0	??_GCAIStateGroup_JackOfBladesStage3@@UAEPAXI@Z	no_binding	
-13981	PRIORITY beh8	008ff29f	??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z	open	?CAIStateGroup_MinionSitAtWork_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+13981	PRIORITY beh8	008ff29f	??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z	closed	
 13982	PRIORITY beh8	008ff2fe	??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z	open	?CAIStateGroup_MinionSitAtSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z
 13983	PRIORITY beh8	008fedbf	??_GCAIStateGroup_MinionGuardFollowPlayer@@UAEPAXI@Z	closed	
 13984	PRIORITY beh8	008ff3fc	??_GCAIStateGroup_MinionGuardHeardYellForHelp@@UAEPAXI@Z	closed	
@@ -11125,7 +11125,8 @@ line	tag	address	correct_symbol	status	other_spellings
 14023	PRIORITY beh11	00902885	??_GCAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEPAXI@Z	closed	
 14024	PRIORITY beh11	00917a10	?IsRunnable@CAIStateGroup_Clean@@MAE_NXZ	closed	
 14025	PRIORITY beh11	00917af0	?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	closed	
-14026	PRIORITY beh12	008ff29f	??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z	open	?CAIStateGroup_MinionSitAtWork_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+14026	PRIORITY beh12	008ff29f	??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z	closed	
 14027	PRIORITY beh12	005296b0	??0CThing@@IAE@K@Z	open	??0CThing@@QAE@J@Z || ??0CThingPhysical || ??0CThingPhysical@@QAE@K@Z
-14028	PRIORITY beh12	008fff58	??_GCAIStateGroup_CleanWork@@UAEPAXI@Z	no_binding	
-14029	PRIORITY beh12	008fff18	??_GCAIStateGroup_CleanHouse@@UAEPAXI@Z	no_binding	
+14028	PRIORITY beh12	008fff58	??_GCAIStateGroup_CleanWork@@UAEPAXI@Z	closed	
+14029	PRIORITY beh12	008fff18	??_GCAIStateGroup_CleanHouse@@UAEPAXI@Z	closed	
+14030	PRIORITY beh13	013b8a20	?NoThings@CThing@@2JA	open	?g_thingCount@@3JA

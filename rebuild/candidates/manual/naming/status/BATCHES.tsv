@@ -6264,7 +6264,6 @@ T3	emit ??_ECAIStateGroup_MinionWatchFires@@UAEPAXI@Z	(none)	1	1		008ff074
 T3	emit ??_ECAIStateGroup_MinionReactToUnconsciousPerson@@UAEPAXI@Z	(none)	1	1		008ff108
 T3	emit ??_GCAIStateGroup_MinionReactToEnemy@@UAEPAXI@Z	(none)	1	1		008ff152
 T3	emit ??_GCAIStateGroup_UsesSeat@@UAEPAXI@Z	(none)	1	1		008ff22b
-T3	emit ??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z	(none)	1	1		008ff29f
 T3	emit ??_GCAIStateGroup_MinionSitAtInn@@UAEPAXI@Z	(none)	1	1		008ff2d0
 T3	emit ??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z	(none)	1	1		008ff2fe
 T3	emit ??_GCAIStateGroup_SitRoundCampfire@@UAEPAXI@Z	(none)	1	1		008ff3b2
@@ -6297,8 +6296,6 @@ T3	emit ??_ECAIStateGroup_StayNearSchool@@UAEPAXI@Z	(none)	1	1		008ffe3c
 T3	emit ??_ECAIStateGroup_ThrowLogsOnFire@@UAEPAXI@Z	(none)	1	1		008ffe7c
 T3	emit ??_ECAIStateGroup_IdleAtHome@@UAEPAXI@Z	(none)	1	1		008ffebc
 T3	emit ??_GCAIStateGroup_Clean@@UAEPAXI@Z	(none)	1	1		008ffed8
-T3	emit ??_ECAIStateGroup_CleanHouse@@UAEPAXI@Z	(none)	1	1		008fff18
-T3	emit ??_GCAIStateGroup_CleanWork@@UAEPAXI@Z	(none)	1	1		008fff58
 T3	emit ??_GCAIStateGroup_SitForMeal@@UAEPAXI@Z	(none)	1	1		008fff98
 T3	emit ??_ECAIStateGroup_PrepareMeal@@UAEPAXI@Z	(none)	1	1		008fffe2
 T3	emit ??_ECAIStateGroup_LightHomeCandle@@UAEPAXI@Z	(none)	1	1		0090002f

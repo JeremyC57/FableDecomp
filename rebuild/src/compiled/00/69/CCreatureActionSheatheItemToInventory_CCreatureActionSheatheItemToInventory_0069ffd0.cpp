@@ -10,6 +10,11 @@
 //   binders (0x006DD980, 0x007ECE60, 0x007EDCD0) are respelt in this run (DEF7 ruling 2: one unit).
 // Port: the shared engine/CCreatureAction_SheatheItemToInventory.h (declares this ctor and GetAnimationToUse) with the R1 IMPLICIT_DTOR opt-in, over
 //   the prelude of the landed sibling 0x0069F0F0 (as 0x0069EF80, runs/sheathe2).
+// TU (agent DEF10, 2026-12-06, run sheatheG; DEF9 landing ruling 5): this TU stores vftable 0x0125C83C, so VC7.1 emits slot 0
+//   ??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z (0x006A08F0) here as a pick-any COMDAT. It expands PFollowUpAction's counted-pointer
+//   release inline (retail's 96 bytes) only when the implicit ~CCreatureAction_SheatheItemToInventory is also instantiated in the TU; without
+//   that it calls ~CCountedPointer out of line (43 bytes, NEQ at 0x006A08F0, NF532-4). The emitter below destroys by name (the landed
+//   0x0048C950 DestroyOne form, in an anonymous namespace so the object gains no external symbol); it is scaffolding, never called, ungraded.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -45,4 +50,12 @@ CCreatureAction_SheatheItemToInventory::CCreatureAction_SheatheItemToInventory(C
     : CCreatureActionBase(creature, -1.0f, 0.55f, CAnimationEntry(GetRandomAnimFromName(creature, GetAnimationToUse(creature)), 4), CSoundPair(), priority, 150)
     , PFollowUpAction(followUp)
 {
+}
+
+namespace {
+// Emission helper: destroying the object by name instantiates the implicit destructor in this TU (see TU above).
+void DestroyOne(CCreatureAction_SheatheItemToInventory* object)
+{
+    object->CCreatureAction_SheatheItemToInventory::~CCreatureAction_SheatheItemToInventory();
+}
 }

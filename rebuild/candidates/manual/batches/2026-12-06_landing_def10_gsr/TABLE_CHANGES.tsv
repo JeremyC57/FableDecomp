@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?virtual_tgt@GS@@QAEDXZ	008562f0	006f5700	no landed row references the stand-in after this run (its one witness now calls ?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ, the self of 0x008562F0, run cab6): 0x008562F0 keeps one name

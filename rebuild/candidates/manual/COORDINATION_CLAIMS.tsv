@@ -1718,3 +1718,5 @@ date	account	item	kind	status	note
 2026-12-06	A	BEH12 landed: rsG (6), rsA (4), b1 + b2 (5 Allocs); rsC, GameMaster, SitOutside held	naming	done	coordinator landed batches/2026-12-06_landing_beh12_*
 2026-12-06	A	BEH13 runs rsU (CThing unit), rsG (2 ??_G), rsW (MinionSitAtWork), batch b1 (CThing::Alloc); rsC held	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH13 landed: rsU (CThing unit) + b1 (CThing::Alloc), rsG (2), rsW (3); rsC held	naming	done	coordinator landed batches/2026-12-06_landing_beh13_*
+2026-12-06	A	DEF10 runs sheatheG (3) and gsr (1); pdcbG, 0x0062D190, 0x00857D10 held	naming	done	agent finished; coordinator lands
+2026-12-06	A	DEF10 landed: sheatheG (3), gsr (1); pdcbG, 0x0062D190, 0x00857D10 held	naming	done	coordinator landed batches/2026-12-06_landing_def10_*

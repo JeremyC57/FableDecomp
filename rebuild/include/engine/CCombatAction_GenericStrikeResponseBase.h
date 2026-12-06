@@ -53,6 +53,13 @@ public:
     virtual bool IsToCauseRecoil() const;
 protected:
 #endif
+#ifdef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_ISUSINGANIMATIONMOVEMENT
+    // Opt-in (agent DEF10, 2026-12-06, row 0x006F5700): declaration only, no layout change. Ego_r.pdb (0x0071BC70) + FableWin.pdb (0x023F2050)
+    // ?IsUsingAnimationMovement@CCombatAction_GenericStrikeResponseBase@@MBE_NXZ (protected, const); it overrides CCombatActionBase's
+    // IsUsingAnimationMovement (retail vftable slot; the body tail-calls CCombatActionBase::IsUsingAnimationMovement 0x008562F0): no new slot.
+protected:
+    virtual bool IsUsingAnimationMovement() const;
+#endif
 };
 FABLE_STATIC_ASSERT_AT(32, sizeof(CCombatAction_GenericStrikeResponseBase)==0x148);
 #endif
