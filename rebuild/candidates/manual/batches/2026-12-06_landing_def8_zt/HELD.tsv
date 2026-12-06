@@ -1,0 +1,6 @@
+address	leaf / unit	verdict	reason
+005cc091	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ (+ binders 0x006DF970, 0x008CD820, table replace)	HELD (T3)	T3_PORT_QUEUE nf423 names 0x005CC091 and route4-identity names 0x006DF970: T3-named rows are held; land_check holds stage would stop it (RULINGS_NEEDED line 1)
+004303f0	??_GCParentDefClassBase@@UAEPAXI@Z (slot reader: ??_E)	HELD (T3, research done)	T3 route4-identity; NOTES has the body reading; RULINGS_NEEDED line 2
+0085c190	??0CCombatAction_ControlledStrafeJump@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVC3DVector@@2@Z	NOT AUTHORED (context)	needs the C3DVector-member opt-in in the granted header's VIRTUAL_MODEL (DEF7 ruling 2 accepted it); next agent
+0062ca20 0062d190 0062d3d0 0062bb70 0062b8e0 0062b5b0 0062ae50	CWorld rows	NOT AUTHORED (context)	BEST AFTER: 0x0062B5B0 after runs/useobj, 0x0062D190 after runs/hrdummy, 0x0062CA20 after runs/sheathe1; 0x0062D3D0 after 0x0085C190; 0x0062BB70 / 0x0062B8E0 after 0x005CC091 (held); 0x0062AE50 needs a third form (DEF7 b2)
+0062cbb0 00404c70 00cb48a0 00cb3570 0062a180 0062aa70 0062ab00 013b8a98 013b8aac	scope items 2-3	NOT AUTHORED (context)	untouched

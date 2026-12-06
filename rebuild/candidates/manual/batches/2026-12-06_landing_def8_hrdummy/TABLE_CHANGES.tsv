@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	??_7CCreatureAction_HeroRangedWeaponUseDummy@@6B@ -> ??_7CCreatureAction_HeroRangedWeaponUseDummy@?A0x13af75c9@@6B@	01259bd4	0062e9b0	the owner now emits the anonymous-namespace vftable (exe RTTI hash on the table line, GOTCHAS 501; precedent ??_7CCreatureAction_ScreamerIntoAggressive@?A0x6cb5dcbb@@6B@ witness 0096db60)

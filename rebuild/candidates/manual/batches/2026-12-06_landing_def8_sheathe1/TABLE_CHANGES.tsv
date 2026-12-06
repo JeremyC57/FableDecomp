@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??0CCreatureAction_SheatheItemToInventory@@QAE@PAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	0069ffd0	006dd980	no landed row binds the pointer form after this run (006dd980 / 007ece60 / 007edcd0 respelt, owner 0069ffd0 respelt); the AAV line (witness 00692f30) stays

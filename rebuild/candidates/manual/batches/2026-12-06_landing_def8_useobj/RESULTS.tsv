@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+006290e0	ACCEPT	DestroyMembers	??1CCreatureAction_UseObject@@UAE@XZ	PRIORITY def9 (FableWin name set; Ego_r + FableWin type records: public virtual compiler-generated); shared header + existing USEOBJECT_IMPLICIT_DTOR opt-in (R1); HEAD strict SHARED_HEADER_AVAILABLE -> new RELOCATION_MATCH PASS strict

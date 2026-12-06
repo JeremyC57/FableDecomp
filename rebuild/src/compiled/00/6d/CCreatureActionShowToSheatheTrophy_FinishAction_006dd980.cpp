@@ -1,7 +1,7 @@
 // CCreatureAction_ShowToSheatheTrophy::FinishAction() -- finish showing the trophy, then hand the creature a stack-built "sheathe trophy" action (sheathe item to inventory, kind 1002)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006DD980, length 153 bytes (+ int3 padding).
 // Callees: CCreatureAction_ShowTrophy::FinishAction @ 0x00845850 (direct base call), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8,
-// twice), CCreatureAction_SheatheItemToInventory::CCreatureAction_SheatheItemToInventory(CThingCreatureBase*, CCreatureActionBase*, long) @ 0x0069FFD0,
+// twice), CCreatureAction_SheatheItemToInventory::CCreatureAction_SheatheItemToInventory(CThingCreatureBase&, CCreatureActionBase*, long) @ 0x0069FFD0,
 // CThingCreatureBase::SetCurrentAction(CCreatureActionBase*) @ 0x006644F0 (bool result dropped), the count block's destroy function (`call [eax+4]`),
 // operator delete @ 0x00BFE9BC, CCreatureActionBase::~CCreatureActionBase @ 0x00693EF0 (manifest "CPhysicsMeshInfo::~CPhysicsMeshInfo" is propagated).
 // Shape: a 0xb0-byte CCreatureAction_SheatheTrophy local (vtable 0x0125FB14, rtti-vtables.tsv): its inline constructor evaluates the owner first,
@@ -66,11 +66,11 @@ class CCreatureActionBase { public:                // retail sizeof 0xa8
 };
 class CCreatureAction_SheatheItemToInventory : public CCreatureActionBase { public:   // retail sizeof 0xb0
     CCountedPointer_CCreatureActionBase PNextAction;   // +0xa8 follow-up action
-    CCreatureAction_SheatheItemToInventory(CThingCreatureBase* owner, CCreatureActionBase* next, long kind);   // 0x0069FFD0
+    CCreatureAction_SheatheItemToInventory(CThingCreatureBase& owner, CCreatureActionBase* next, long kind);   // 0x0069FFD0 (Ego_r + FableWin: reference; respelt, agent DEF8 runs/sheathe1)
 };
 class CCreatureAction_SheatheTrophy : public CCreatureAction_SheatheItemToInventory { public:   // vtable 0x0125FB14
     virtual void v00();
-    CCreatureAction_SheatheTrophy(CThingCreatureBase* owner) : CCreatureAction_SheatheItemToInventory(owner, 0, 1002) { }
+    CCreatureAction_SheatheTrophy(CThingCreatureBase* owner) : CCreatureAction_SheatheItemToInventory(*owner, 0, 1002) { }
 };
 
 class CCreatureAction_ShowTrophy : public CCreatureActionBase { public:

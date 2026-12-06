@@ -13280,7 +13280,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00629000	Dtor_CCreatureActionBaseBase_00629000	_global	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00629000.cpp
 00629020	~CAggregate_00629020	_unattributed	__fastcall	void	2	allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_> *,pair<CCharString,CSymbolMap::CSymbolInfo> *	1	yes	accepted									
 00629060	~CCreatureAction_ActivateQuest	CCreatureAction_ActivateQuest	__fastcall	void	2	allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_> *,pair<CCharString,CSymbolMap::CSymbolInfo> *	1	yes	accepted									
-006290e0	Dtor_CCreatureActionBaseBase_006290e0	_global	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006290e0.cpp
+006290e0	~CCreatureAction_UseObject	CCreatureAction_UseObject	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006290e0.cpp
 00629110	~CAggregate_00629110	_unattributed	__fastcall	void	2	allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_> *,pair<CCharString,CSymbolMap::CSymbolInfo> *	1	yes	accepted									
 00629240	EAControlledCreatureDeactivateZTarget	CWorld	unknown	undefined	0		0			discovered	gapscan							
 006292a0	EACreatureCheat	CWorld	unknown	undefined	0		0			discovered	gapscan							
@@ -13367,7 +13367,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0062e840	GetAllThings	CThingSearchTools	__thiscall	void	3	CThingSearchTools *,CThingFilter_HasScriptName *,vector<CThing*,std::allocator<CThing*>_> *	1	yes	accepted									
 0062e8e0	StdList_Dtor_0062e8e0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CActiveFile_OnReadFinished_0062e8e0.cpp
 0062e900	~CCombatActionBase	CCombatActionBase	__thiscall	void	1	CTCLightningOrb *	1	yes	accepted									
-0062e9b0	CCreatureAction_HeroRangedWeaponUseDummy	CCreatureAction_HeroRangedWeaponUseDummy	__thiscall	undefined	2	CCombatAction_GenericResponseToDecapitation *,CThingCreatureBase *	0	yes	accepted									
+0062e9b0	CCreatureAction_HeroRangedWeaponUseDummy	?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy	__thiscall	undefined	2	CCombatAction_GenericResponseToDecapitation *,CThingCreatureBase *	0	yes	accepted									
 0062e9f0	PerformAction	CCombatActionBase	__thiscall	void	1	CCombatActionBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CCombatActionBase_PerformAction_0062e9f0.cpp
 0062ea00	GetAnimDelayTime	CCombatActionBase	__thiscall	long	1	CCombatActionBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CCombatActionBase_GetAnimDelayTimeCCombatActionBaseUBE_0062ea00.cpp
 0062ea10	AllowsCombinationAnims	CCombatActionBase	__thiscall	bool	1	CCombatActionBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CCombatActionBase_AllowsCombinationAnims_0062ea10.cpp
@@ -13382,8 +13382,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0062eab0	IsToHitProneThings	CCombatActionBase	__thiscall	bool	1	CCombatActionBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CCombatActionBase_IsToHitProneThings_0062eab0.cpp
 0062eac0	GetIsToFaceTargetCone	CCombatActionBase	__thiscall	float	1	CCombatActionBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CCombatActionBase_GetIsToFaceTargetCone_0062eac0.cpp
 0062ead0	GetIsToFaceTargetMinDist	CCombatActionBase	__thiscall	float	1	CCombatActionBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CCombatActionBase_GetIsToFaceTargetMinDist_0062ead0.cpp
-0062eae0	vfunc_12	?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0062eb00	`scalar_deleting_destructor'	?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CLandscapeBackgroundPatch_vectordeletingdestructor_0062eb00.cpp
+0062eae0	Initialise	?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0062eb00	`scalar deleting destructor'	?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CLandscapeBackgroundPatch_vectordeletingdestructor_0062eb00.cpp
 0062eb20	Clone	CCreatureAction_GiveItemToThing	__thiscall	CCreatureActionBase *	0		1	yes	accepted									
 0062eb50	CCreatureAction_GiveItemToThing	CCreatureAction_GiveItemToThing	__thiscall	void	1	const CCreatureAction_GiveItemToThing &	0	yes	accepted									
 0062ebc0	CCreatureActionBase(const CCreatureActionBase&)	CCreatureActionBase	__thiscall	undefined	2	CCreatureActionBase *,CCreatureActionBase *	0	yes	accepted									
@@ -13412,7 +13412,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0062f2c0	CCreatureAction_ThrowGameObject	CCreatureAction_ThrowGameObject	__thiscall	undefined	2	CAbilityTrackLevelDef *,CAbilityTrackLevelDef *	0	yes	accepted									
 0062f300	Clone	CCreatureAction_Talk	__thiscall	CCreatureActionBase *	1	CCreatureAction_Talk *	1	yes	accepted									
 0062f330	CCreatureAction_Talk	CCreatureAction_Talk	__thiscall	undefined	2	CCreatureAction_PickUpJug *,CCreatureAction_PickUpJug *	0	yes	accepted									
-0062f380	Clone	CCreatureAction_HeroRangedWeaponUseDummy	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0062f380	Clone	?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0062f3b0	CCombatActionBase(const CCombatActionBase&)	CCombatActionBase	__thiscall	undefined	2	CCombatActionBase *,CCombatActionBase *	0	yes	accepted									
 0062f590	vector	std::vector<const CAnimationEntry*>	__fastcall	undefined	0		0	yes	accepted									
 0062f5d0	std_vector_Allocate_4Byte	_global	unknown	undefined	0		0	yes	accepted									

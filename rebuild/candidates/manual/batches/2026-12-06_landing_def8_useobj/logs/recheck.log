@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006290e0   RELOCATION_MATCH PASS   Dtor_CCreatureActionBaseBase_006290e0
+
+WINS: 1
+  006290e0 RELOCATION_MATCH _global::??1CCreatureAction_UseObject@@UAE@XZ

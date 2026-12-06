@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007ea290   MATCH            PASS   IsZTargetable
+
+WINS: 1
+  007ea290 MATCH CTCTargeted::?IsZTargetable@CTCTargeted@@QBE_NXZ

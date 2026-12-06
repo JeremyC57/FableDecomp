@@ -1,24 +1,6 @@
-// CCreatureAction_HeroRangedWeaponUseDummy::Clone() -- new CCreatureAction_HeroRangedWeaponUseDummy(*this) with the implicit copy constructor inlined
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0062F380, oracle length 47 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push edi ; push 0x114 ; mov edi,ecx ; call operator new ; mov esi,eax ; add esp,4 ; test esi,esi ; je N ; push edi ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase(const CCombatActionBase&) ; pop edi ; mov dword ptr [esi],offset CCreatureAction_HeroRangedWeaponUseDummy::`vftable' ; mov eax,esi ; pop esi ; ret ; N: pop edi ; xor eax,eax ; pop esi ; ret
-// Virtual clone of a class that adds no data to its base: the implicit copy constructor is
-// inlined as the base copy constructor @ 0x0062F3B0 plus this class's vtable store
-// (0x01259BD4, named through rtti-vtables.tsv). sizeof = 0x114. One of 196 bodies of this shape.
-class CCombatActionBase { public:
-    virtual void v00();
-    unsigned char _body[0x114 - 4];    // sizeof(CCombatActionBase) = sizeof(CCreatureAction_HeroRangedWeaponUseDummy) = 0x114
-    CCombatActionBase(const CCombatActionBase& other);     // 0x0062F3B0
-};
-
-struct CCreatureAction_HeroRangedWeaponUseDummy : CCombatActionBase {
-    virtual void v00();                    // own vtable; copy constructor implicit
-    CCombatActionBase* Clone();
-};
-
-CCombatActionBase* CCreatureAction_HeroRangedWeaponUseDummy::Clone()
-{
-    return new CCreatureAction_HeroRangedWeaponUseDummy(*this);
-}
+// ?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy::Clone() const -- new (0x114) copy of *this: the implicit copy constructor inlined (base copy ctor 0x0062F3B0 + vptr store)
+// Leaf: ?Clone@CCreatureAction_HeroRangedWeaponUseDummy@?A0x
+// Names: ?Clone@CCreatureAction_HeroRangedWeaponUseDummy@?A0x13af75c9@@UBEPAVCCreatureActionBase@@XZ (Ego_r.pdb + FableWin.pdb, PDB hash ?A0xe59e1aad; retail vftable 0x01259BD4 slot 11)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0062F380, 47 bytes. Agent DEF8 (2026-12-06, PRIORITY def9 unit 0x0062E9B0): was a global-namespace stand-in model (?Clone@CCreatureAction_HeroRangedWeaponUseDummy@@QAEPAVCCombatActionBase@@XZ, no Leaf line).
+// Option S thin row: the bodies, the class model and the evidence live in the owner row 0x0062E9B0, included below with no code of its own.
+#include "../src/compiled/00/62/CCreatureActionHeroRangedWeaponUseDummy_CCreatureActionHeroRangedWeaponUseDummy_0062e9b0.cpp"

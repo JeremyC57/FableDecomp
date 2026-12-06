@@ -1,0 +1,3 @@
+# written 2026-12-06 by agent DEF8 BEFORE landing, measured: naming_status --dump-rec of wt_DEF8 (83198efed4) v a symlink sandbox (gen/trk.py) with the 4 rows and TABLE_CHANGES.tsv applied
+address	from	to	why
+0069ffd0	split_fixable	agree_pdb	self + every binder spell the PDB (AAV) form; the pointer-form table line is deleted

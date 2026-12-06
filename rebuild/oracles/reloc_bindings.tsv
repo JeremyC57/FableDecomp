@@ -24053,7 +24053,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?Load@CLevelLoaderObject@@QAEXPAVCASuspendableProcess@@@Z	006c2170	006c2710
 ?erase@CObjectList@@QAE?AUiterator@1@U21@@Z	006c2ba0	006c2710
 ??_7CCreatureAction_ShowToSheatheTrophy@@6B@	0125f9f4	006dd8f0
-??0CCreatureAction_SheatheItemToInventory@@QAE@PAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	0069ffd0	006dd980
 ??_7CCreatureAction_SheatheTrophy@@6B@	0125fb14	006dd980
 ?FinishAction@CCreatureAction_ShowTrophy@@UAEXXZ	00845850	006dd980
 ?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ	006622a0	006e0df0
@@ -33879,7 +33878,7 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?InterpolateTo@CSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@QAEXABV123@M@Z	00b211b0	00b22310
 ?Reset@?$CCountedPointer@VCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplinePosParamData@CPSCSplineBase@NParticleEngine@@@Z	00b23170	00b22310
 ?Reset@?$CCountedPointer@VCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@@QAEXPAVCSplineRandomOffsetData@CPSCSplineBase@NParticleEngine@@@Z	00b23240	00b22310
-??_7CCreatureAction_HeroRangedWeaponUseDummy@@6B@	01259bd4	0062e9b0
+??_7CCreatureAction_HeroRangedWeaponUseDummy@?A0x13af75c9@@6B@	01259bd4	0062e9b0
 ?OnCollision@CTCHitOnCollision@@QAEXPAVC3DVector@@0PAVCThing@@@Z	007c81f0	00667310
 ?OnCollision@CThingGameObject@@QAEXW4ECollideType@@PAVC3DVector@@1PAVCThing@@@Z	00839080	00667310
 ??_7CCombatAction_GenericResponseToExplosion@@6B@	0125aedc	0066a5b0
@@ -41150,3 +41149,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?Update@CAIStateGroup_GoToBed@@UAEXXZ	0092d7c0	008febc5
 ?Update@CAIStateGroup_MinionSleep@@UAEXXZ	0092da20	008febc5
 ?IsRunnable@CAIStateGroup_MinionSleep@@UAE_NXZ	0092e130	008febc5
+?PerformAction@CCreatureAction_SheatheItemToInventory@@UAEXXZ	0069f4f0	0069ef80

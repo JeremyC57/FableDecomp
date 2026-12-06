@@ -1708,3 +1708,5 @@ date	account	item	kind	status	note
 2026-12-06	A	DEF7 respell runs cuiicons (0x00431C20 / 0x00431DD0 / 0x00456948) and actz (0x00842460), then b1 0x00432E00	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF7 landed: runs cuiicons + actz (4 respells), b1 0x00432E00; 0x0062AE50 held (register allocation)	naming	done	coordinator landed batches/2026-12-06_landing_def7_{cuiicons,b1,actz}
 2026-12-06	A	BEH10 runs rsA (0x00962B80) / rsB (0x009340F0) / rsG (5 ??_G thin rows), trimmed by the coordinator (R522-7 holds)	naming	done	agent finished; coordinator lands
+2026-12-06	A	DEF8 runs zt, useobj, hrdummy, sheathe2, sheathe1 (12 rows)	naming	done	agent finished; coordinator lands
+2026-12-06	A	DEF8 landed: runs zt, useobj, hrdummy, sheathe2, sheathe1 (11 rows)	naming	done	coordinator landed batches/2026-12-06_landing_def8_*

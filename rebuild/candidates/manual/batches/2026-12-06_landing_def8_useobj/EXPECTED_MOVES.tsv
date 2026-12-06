@@ -1,0 +1,4 @@
+# written 2026-12-06 by agent DEF8 BEFORE landing, measured: naming_status --dump-rec of wt_DEF8 (83198efed4) v a symlink sandbox (gen/trk.py) with rows/006290e0.cpp AND relabel.tsv applied
+# (without the relabel the move is split_fixable -> catalog_standin: the catalog name _global::Dtor_CCreatureActionBaseBase_006290e0 is a stand-in)
+address	from	to	why
+006290e0	split_fixable	agree_pdb	self leaf = the bound PDB spelling; catalog relabelled

@@ -681,3 +681,5 @@
 - (A, 2026-12-06) `recheck.py <out> ...` needs `<out>` to exist (mkdir first), else FileNotFoundError on payload.json.
 - land_check `land` writes the rows (source, self_symbols) before it applies TABLE_CHANGES: a bad table verb (e.g. `remove`, not `delete`) fails after the rows landed; restore them to HEAD before re-running (2026-12-06).
 - `cl` under Wine needs an absolute `/Fo` out dir: a relative one is read as an input file and cl spins at 100% CPU (agent DEF5, 2026-12-06).
+- 2026-12-06: the session disk fills from landing scratch (lvw_* grade dirs, lc_*/headwd) and finished agents' worktrees; delete committed landing dirs and `git worktree remove --force` finished `wt_*` before a big landing (`df -h /tmp`).
+- 2026-12-06: apply_table.py applies nothing when one add line is already bound under another witness (`MISS dup add`): drop that line and re-apply.

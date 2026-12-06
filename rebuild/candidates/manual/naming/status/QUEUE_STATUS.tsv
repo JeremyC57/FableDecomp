@@ -11048,7 +11048,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13943	PRIORITY beh8	009174d0	?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	open	?InitStateGroup@CAIStateGroup_Clean@@QAEXHH@Z
 13944	PRIORITY beh8	0092b3e0	?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ	no_binding	
 13945	PRIORITY beh8	00934100	?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ	no_binding	
-13946	PRIORITY beh8	009340f0	?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	open	?CAIStateGroup_MinionKidGroupTag_OnReplace@@YIXPAUCAIStateGroup_MinionKidGroupTag@@@Z
+13946	PRIORITY beh8	009340f0	?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	closed	
 13947	PRIORITY beh8	00934920	?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ	open	?IsRunnable@CAIStateGroup_MinionKidGroupTag@@QAE_NXZ
 13948	PRIORITY beh8	00938ed0	?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ	closed	
 13949	PRIORITY beh8	0093d030	?Update@CAIStateGroup_ButterflyWander@@UAEXXZ	closed	
@@ -11068,14 +11068,14 @@ line	tag	address	correct_symbol	status	other_spellings
 13964	PRIORITY beh8	00902134	?GetPOwnerObject@CAIStateGroup_MinionSitOnSeat@@MAE_NPAPAVCThing@@@Z	no_binding	
 13965	PRIORITY beh8	0096f570	?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	closed	
 13966	PRIORITY beh8	0096f490	?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	closed	
-13967	PRIORITY beh8	00962b80	?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ	open	?OnReplace@CAIStateGroup_VersusEnemyBase_Methods@@QAEXXZ
+13967	PRIORITY beh8	00962b80	?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ	closed	
 13969	PRIORITY beh8	00970610	?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	no_binding	
-13970	PRIORITY beh8	008ff932	??_GCAIStateGroup_BirdStartled@@UAEPAXI@Z	no_binding	
-13971	PRIORITY beh8	008ff872	??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z	no_binding	
+13970	PRIORITY beh8	008ff932	??_GCAIStateGroup_BirdStartled@@UAEPAXI@Z	closed	
+13971	PRIORITY beh8	008ff872	??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z	closed	
 13972	PRIORITY beh8	009011ca	??_GCAIStateGroup_DeedReactionRootFromSleep@@UAEPAXI@Z	no_binding	
 13973	PRIORITY beh8	008ff9d6	??_GCAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@UAEPAXI@Z	no_binding	
 13974	PRIORITY beh8	00902352	??_GCAIStateGroup_MeleeCombatNearby@@UAEPAXI@Z	no_binding	
-13975	PRIORITY beh8	008febc5	??_GCAIStateGroup_MinionSleep@@UAEPAXI@Z	open	?CAIStateGroup_MinionSleep_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+13975	PRIORITY beh8	008febc5	??_GCAIStateGroup_MinionSleep@@UAEPAXI@Z	closed	
 13976	PRIORITY beh8	00900c19	??_GCAIStateGroup_HoverWander@@UAEPAXI@Z	open	?CAIStateGroup_HoverWander_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_HoverWander@@HI@Z
 13977	PRIORITY beh8	00900d06	??_GCAIStateGroup_HoverKeepInArea@@UAEPAXI@Z	open	?CAIStateGroup_HoverKeepInArea_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_HoverKeepInArea@@HI@Z
 13978	PRIORITY beh8	00900c54	??_GCAIStateGroup_HoverAttack@@UAEPAXI@Z	open	?CAIStateGroup_HoverAttack_scalar_deleting_destructor@@YIPAXPAUCAIStateGroup_HoverAttack@@HI@Z
@@ -11083,8 +11083,8 @@ line	tag	address	correct_symbol	status	other_spellings
 13980	PRIORITY beh8	009032e0	??_GCAIStateGroup_JackOfBladesStage3@@UAEPAXI@Z	no_binding	
 13981	PRIORITY beh8	008ff29f	??_GCAIStateGroup_MinionSitAtWork@@UAEPAXI@Z	open	?CAIStateGroup_MinionSitAtWork_ScalarDeletingDestructor@@YIPAXPAXHI@Z
 13982	PRIORITY beh8	008ff2fe	??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z	open	?CAIStateGroup_MinionSitAtSchool_ScalarDeletingDestructor@@YIPAXPAXHI@Z
-13983	PRIORITY beh8	008fedbf	??_GCAIStateGroup_MinionGuardFollowPlayer@@UAEPAXI@Z	no_binding	
-13984	PRIORITY beh8	008ff3fc	??_GCAIStateGroup_MinionGuardHeardYellForHelp@@UAEPAXI@Z	no_binding	
+13983	PRIORITY beh8	008fedbf	??_GCAIStateGroup_MinionGuardFollowPlayer@@UAEPAXI@Z	closed	
+13984	PRIORITY beh8	008ff3fc	??_GCAIStateGroup_MinionGuardHeardYellForHelp@@UAEPAXI@Z	closed	
 13985	PRIORITY beh8	00900b93	??_GCAIStateGroup_MinionReactToCrimeFromSleep@@UAEPAXI@Z	no_binding	
 13986	PRIORITY beh8	008fe394	??1CAIStateGroup_DeedReactionRoot@@UAE@XZ	open	?CAIStateGroup_DeedReactionRootFromSleep_Destruct@@YIXPAX@Z || ?CAIStateGroup_DeedReactionRoot_Destruct@@YIXPAX@Z || @FableDestVal_008fe394@4
 13987	PRIORITY beh8	008fd8d7	??1CAIStateGroup_MeleeCombatNearbyBase@@UAE@XZ	open	?CAIStateGroup_MeleeCombatNearby2_Destruct@@YIXPAX@Z || ?CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose_Destruct@@YIXPAX@Z || ?CAIStateGroup_MeleeCombatNearbyBase_Destruct@@YIXPAX@Z || ?CAIStateGroup_MeleeCombatNearby_Destruct@@YIXPAX@Z || @FableDestVal_008fd8d7@4
@@ -11105,3 +11105,6 @@ line	tag	address	correct_symbol	status	other_spellings
 14002	PRIORITY def10	004303f0	??_ECParentDefClassBase@@UAEPAXI@Z	no_binding	
 14003	PRIORITY def10	007ea290	?IsZTargetable@CTCTargeted@@QBE_NXZ	partial	?CTCTargeted_IsZTargetable@@YI_NPAVCTCTargeted@@@Z
 14004	PRIORITY def10	0069ef80	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z	closed	
+14005	PRIORITY beh10	008feb97	??_GCAIStateGroup_GoToBed@@UAEPAXI@Z	open	?CAIStateGroup_GoToBed_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+14006	PRIORITY beh10	004c9030	??0CThing@@IAE@K@Z	partial	??0CThing || ??0CThing@@QAE@K@Z || ??0CThing@N_004c9030@@QAE@J@Z
+14007	PRIORITY beh10	00917af0	?InitStateGroup@CAIStateGroup_CleanHouse@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	open	?InitStateGroup@CAIStateGroup_CleanHouse@@UAEXAAVCAIBrain@@AAVCThingAICreature@@@Z

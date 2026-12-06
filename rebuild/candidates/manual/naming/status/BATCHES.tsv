@@ -6259,12 +6259,10 @@ T3	emit ??_GCAIStateGroup_HoverMovementBase@@MAEPAXI@Z	(none)	1	1		008fe105
 T3	emit ??_GCAIStateGroup_ServeFood@@UAEPAXI@Z	(none)	1	1		008fe62d
 T3	emit ??_ECAIStateGroup_MinionWander@@UAEPAXI@Z	(none)	1	1		008feb4f
 T3	emit ??_GCAIStateGroup_GoToBed@@UAEPAXI@Z	(none)	1	1		008feb97
-T3	emit ??_ECAIStateGroup_MinionSleep@@UAEPAXI@Z	(none)	1	1		008febc5
 T3	emit ??_ECAIStateGroup_MinionWorkInInn@@UAEPAXI@Z	(none)	1	1		008fec05
 T3	emit ??_ECAIStateGroup_MinionReactToCriminal@@UAEPAXI@Z	(none)	1	1		008fecd0
 T3	emit ??_GCAIStateGroup_MinionGuardReactToCriminal@@UAEPAXI@Z	(none)	1	1		008fed2b
 T3	emit ??_ECAIStateGroup_MinionGuardReactToBribe@@UAEPAXI@Z	(none)	1	1		008fed75
-T3	emit ??_ECAIStateGroup_MinionGuardFollowPlayer@@UAEPAXI@Z	(none)	1	1		008fedbf
 T3	emit ??_GCAIStateGroup_MinionGossip@@UAEPAXI@Z	(none)	1	1		008fee2d
 T3	emit ??_GCAIStateGroup_BanditGossip@@UAEPAXI@Z	(none)	1	1		008fee6d
 T3	emit ??_ECAIStateGroup_MinionMotherProtectFamily@@UAEPAXI@Z	(none)	1	1		008feead
@@ -6282,7 +6280,6 @@ T3	emit ??_GCAIStateGroup_MinionSitAtInn@@UAEPAXI@Z	(none)	1	1		008ff2d0
 T3	emit ??_GCAIStateGroup_MinionSitAtSchool@@UAEPAXI@Z	(none)	1	1		008ff2fe
 T3	emit ??_ECAIStateGroup_MinionSitAtHome@@UAEPAXI@Z	(none)	1	1		008ff36f
 T3	emit ??_GCAIStateGroup_SitRoundCampfire@@UAEPAXI@Z	(none)	1	1		008ff3b2
-T3	emit ??_ECAIStateGroup_MinionGuardHeardYellForHelp@@UAEPAXI@Z	(none)	1	1		008ff3fc
 T3	emit ??_ECAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEPAXI@Z	(none)	1	1		008ff43c
 T3	emit ??_GCAIStateGroup_MinionGuardReactToBodyFoundMessage@@UAEPAXI@Z	(none)	1	1		008ff486
 T3	emit ??_ECAIStateGroup_SeekEnemy@@UAEPAXI@Z	(none)	1	1		008ff514
@@ -6292,9 +6289,7 @@ T3	emit ??_ECAIStateGroup_NonVillageGuardPatrol@@UAEPAXI@Z	(none)	1	1		008ff5fa
 T3	emit ??_GCAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z	(none)	1	1		008ff744
 T3	emit ??_ECAIStateGroup_ButterflyWander@@UAEPAXI@Z	(none)	1	1		008ff7f2
 T3	emit ??_ECAIStateGroup_FireflyWander@@UAEPAXI@Z	(none)	1	1		008ff832
-T3	emit ??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z	(none)	1	1		008ff872
 T3	emit ??_GCAIStateGroup_BirdFlyToFood@@UAEPAXI@Z	(none)	1	1		008ff8b2
-T3	emit ??_GCAIStateGroup_BirdStartled@@UAEPAXI@Z	(none)	1	1		008ff932
 T3	emit ??_GCAIStateGroup_MeleeCombatNearbyBase@@UAEPAXI@Z	(none)	1	1		008ff972
 T3	emit ??_ECAIStateGroup_MeleeCombatNearby2@@UAEPAXI@Z	(none)	1	1		008ff9a4
 T3	emit ??_ECAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@UAEPAXI@Z	(none)	1	1		008ff9d6
@@ -6457,7 +6452,6 @@ T3	emit ??_ECCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z	(none)	1	1		00923b60
 T3	emit ??_ECCreatureAction_AddFoodToTable@@UAEPAXI@Z	(none)	1	1		00923b90
 T3	emit ?IsStillValid@CAIStateGroup_MinionGuardReactToCriminal@@UBE_NXZ	(none)	1	1		00932980
 T3	emit ??_GCCreatureAction_KickCreature@@UAEPAXI@Z	(none)	1	1		00933fa0
-T3	emit ?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	(none)	1	1		009340f0
 T3	emit ?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ	(none)	1	1		009352b0
 T3	emit ??_GCCreatureAction_PickCrop@@UAEPAXI@Z	(none)	1	1		00940680
 T3	emit ?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@	(none)	1	1		009425e0
@@ -6856,7 +6850,6 @@ T3	emit ?IsStillValid@CAIStateGroup_StealStealableItem@@UBE_NXZ	CAIStateGroup_St
 T3	emit ?Update@CAIStateGroup_SummonerSummon@@UAEXXZ	CAIStateGroup_SummonerSummon_Methods	1	1		0096e610
 T3	emit ?InitStateGroup@CAIStateGroup_TavernKeeper@@MAEXABVCWorld@@AAVCThingAICreature@@	CAIStateGroup_TavernKeeper_Methods	1	1		009685c0
 T3	emit ?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ	CAIStateGroup_TavernServer	1	1	engine/CAIStateGroup_TavernServer.h	00966a90
-T3	emit ?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ	CAIStateGroup_VersusEnemyBase_Methods	1	1		00962b80
 T3	emit ?IsRunnableLeaf@CAIStateGroup_WhisperRetreat@@MAE_NXZ	CAIStateGroup_WhisperRetreat	1	1	engine/CAIStateGroup_WhisperRetreat.h	0096a7a0
 T3	emit ?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	CAIStateGroup_WorkAtSchool	1	1	engine/CAIStateGroup_WorkAtSchool.h	009429c0
 T3	emit ?InitStateGroup@CAIStateGroup_WorkHammerAnvil@@MAEXABVCWorld@@AAVCThingAICreatur	CAIStateGroup_WorkHammerAnvil_Methods	1	1		00944cd0

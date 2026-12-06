@@ -1,31 +1,32 @@
-// Leaf: DestroyMembers
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x006290E0, 22 bytes. Catalog name: std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>.
-// True shape: the body is a CCreatureActionBase-derived action's destructor, not a pair destroy --
-// it destroys the derived class's one CIntelligentPointer member at +0xa8
-// (CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10), then tail-calls the base
-// CCreatureActionBase::~CCreatureActionBase @ 0x00693EF0 (that body stores vtable 0x01259D24, whose
-// RTTI is .?AVCCreatureActionBase@@). Retail CCreatureActionBase is 0xa8 bytes (PDB 0xb4, GOTCHAS
-// wave 25), so the engine header's PDB layout is not used for the base. __thiscall, this = ecx.
-#define CCreatureActionBase CCreatureActionBasePdb
-#include "engine/CCreatureActionBase.h"
-#undef CCreatureActionBase
-
-class CCreatureActionBase { public:                    // retail 0xa8 bytes
-    unsigned char _base[0xa8 - 4];
-    virtual ~CCreatureActionBase();                     // 0x00693EF0
-};
-class CBaseObject;
-class CBaseObjectPointer;
+// CCreatureAction_UseObject::~CCreatureAction_UseObject() -- the implicit destructor's own COMDAT: destroy PUsedThing (+0xA8,
+// CIntelligentPointer<CThing>: ~CBaseIntelligentPointer 0x00A01C10), then ~CCreatureActionBase 0x00693EF0 by tail call (no vptr store)
+// Leaf: ??1CCreatureAction_UseObject@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006290E0, 22 bytes. Catalog name (wrong, label propagated): std::_Dest_val<...CMusicManager...>.
+// Name: FableWin.pdb name set (one PDB; Ego_r.pdb + FableWin.pdb type records mark the destructor `public virtual compiler-generated`);
+//   reloc_bindings binds this spelling at 0x006290E0 (witness 0x0093EA90). Agent DEF8 (2026-12-06, PRIORITY def9): respelt from the
+//   stand-in ?DestroyMembers@CCreatureAction_006290e0@@QAEXXZ (local 0xa8-byte base model) onto the shared engine/CCreatureAction_UseObject.h
+//   with its existing FABLE_RETAIL_CCREATUREACTION_USEOBJECT_IMPLICIT_DTOR opt-in (R1: no user-declared destructor, as row 0x00940960).
+// Shape: no vtable store, VC7.1's implicit destructor (GOTCHAS 73); DestroyOne (a destruction by name, ungraded) makes VC7.1 emit the
+//   out-of-line implicit ??1 (precedent: landed 0x0048C950 ~CCreatureAction_SheatheItemToInventory).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTION_USEOBJECT
+#define FABLE_RETAIL_CCREATUREACTION_USEOBJECT_IMPLICIT_DTOR
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CIntelligentPointer.h"
-struct CCreatureAction_006290e0 : CCreatureActionBase {
-    CBaseIntelligentPointer Pointer;            // +0xa8
-    void DestroyMembers();
-};
-
-void CCreatureAction_006290e0::DestroyMembers()
+#include "engine/CCreatureActionBase.h"
+#include "engine/CRightHandedSet.h"
+#include "engine/CCreatureAction_UseObject.h"
+// Emission helper: destroying the object by name is what makes VC7.1 emit the out-of-line implicit ??1.
+void DestroyOne(CCreatureAction_UseObject* object)
 {
-    Pointer.CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    this->CCreatureActionBase::~CCreatureActionBase();
+    object->CCreatureAction_UseObject::~CCreatureAction_UseObject();
 }

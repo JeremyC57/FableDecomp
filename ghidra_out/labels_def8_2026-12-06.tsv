@@ -1,0 +1,9 @@
+address	name	evidence
+007ea290	CTCTargeted::IsZTargetable	Landed self (PDB name sets; anonymous-namespace rows use the exe RTTI hash), landing_def8
+006290e0	CCreatureAction_UseObject::~CCreatureAction_UseObject	Landed self (PDB name sets; anonymous-namespace rows use the exe RTTI hash), landing_def8
+0062e9b0	`anonymous namespace'::CCreatureAction_HeroRangedWeaponUseDummy::CCreatureAction_HeroRangedWeaponUseDummy	Landed self (PDB name sets; anonymous-namespace rows use the exe RTTI hash), landing_def8
+0062f380	`anonymous namespace'::CCreatureAction_HeroRangedWeaponUseDummy::Clone	Landed self (PDB name sets; anonymous-namespace rows use the exe RTTI hash), landing_def8
+0062eae0	`anonymous namespace'::CCreatureAction_HeroRangedWeaponUseDummy::Initialise	Landed self (PDB name sets; anonymous-namespace rows use the exe RTTI hash), landing_def8
+0062eb00	`anonymous namespace'::CCreatureAction_HeroRangedWeaponUseDummy::`scalar deleting destructor'	Landed self (PDB name sets; anonymous-namespace rows use the exe RTTI hash), landing_def8
+0069ef80	CCreatureAction_SheatheItemToInventory::CCreatureAction_SheatheItemToInventory	Landed self (PDB name sets; anonymous-namespace rows use the exe RTTI hash), landing_def8
+0069ffd0	CCreatureAction_SheatheItemToInventory::CCreatureAction_SheatheItemToInventory	Landed self (PDB name sets; anonymous-namespace rows use the exe RTTI hash), landing_def8

@@ -1,0 +1,8 @@
+# written 2026-12-06 by agent DEF8 BEFORE landing, measured: naming_status --dump-rec of wt_DEF8 (83198efed4) v a symlink sandbox (gen/trk.py) with the 4 rows,
+# relabel.tsv (auto-re-candidates), self_symbols.tsv lines as land_scripted 4b writes them (graded symbols; the per-TU ?A0x hash differs by path, normalised)
+# TABLE_CHANGES.tsv (the ??_7 replace: a data target, no status move) and DESCRIPTIVE_NAMES.tsv (the PDB-hash spellings, which is how naming_status resolves anonymous-namespace aliases; precedent 0x008E2A90 two-source:pdb).
+# 0062e9b0 stays agree_descriptive (its line is replaced). Without the DESCRIPTIVE_NAMES lines: 0062e9b0 -> agree_unverified, 0062eae0 / 0062f380 -> agree_unverified, 0062eb00 -> agree_std.
+address	from	to	why
+0062eae0	standin	agree_descriptive	gapscan ?Hook@T@@QAEXXZ -> ?Initialise@...@?A0x (FableWin PDB spelling via DESCRIPTIVE_NAMES)
+0062eb00	agree_unverified	agree_descriptive	free stand-in -> ??_G...@?A0x (FableWin)
+0062f380	agree_unverified	agree_descriptive	global stand-in -> ?Clone@...@?A0x (Ego_r + FableWin)

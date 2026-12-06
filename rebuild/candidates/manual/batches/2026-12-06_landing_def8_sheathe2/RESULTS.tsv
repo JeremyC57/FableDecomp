@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0069ef80	ACCEPT	??0CCreatureAction_SheatheItemToInventory@@QAE@PAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z	PRIORITY def10 (Ego_r + FableWin, reference); port onto the shared header (0x0069F0F0 sibling prelude, R1 IMPLICIT_DTOR opt-in); HEAD strict SHARED_HEADER_AVAILABLE x5 -> new RELOCATION_MATCH PASS strict; vftable 70 slots 0 mismatch

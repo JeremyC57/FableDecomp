@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0069ef80   RELOCATION_MATCH PASS   CCreatureAction_SheatheItemToInventory
+
+WINS: 1
+  0069ef80 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory::??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z

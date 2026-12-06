@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+0062e9b0	ACCEPT	??0CCreatureAction_HeroRangedWeaponUseDummy@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x	PRIORITY def9 (Ego_r + FableWin, reference, exe RTTI hash); Option S owner; RELOCATION_MATCH PASS strict; vftable 81 slots 0 mismatch
+0062f380	ACCEPT	?Clone@CCreatureAction_HeroRangedWeaponUseDummy@@QAEPAVCCombatActionBase@@XZ	?Clone@CCreatureAction_HeroRangedWeaponUseDummy@?A0x	ruling 1 (DEF7 b1): non-zero slot 11 stand-in respelt in the same run; S thin row; RELOCATION_MATCH PASS strict
+0062eae0	ACCEPT	?Hook@T@@QAEXXZ	?Initialise@CCreatureAction_HeroRangedWeaponUseDummy@?A0x	R524-1: non-zero slot 12 over the gapscan stand-in; FableWin (one PDB); S thin row; MATCH PASS strict
+0062eb00	ACCEPT	?CCreatureAction_HeroRangedWeaponUseDummy_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_HeroRangedWeaponUseDummy@@HI@Z	??_GCCreatureAction_HeroRangedWeaponUseDummy@?A0x	slot 0 respelt (cheap, ruling 1); FableWin (one PDB); S thin row; RELOCATION_MATCH PASS strict

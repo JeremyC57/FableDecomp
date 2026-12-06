@@ -1,7 +1,7 @@
 // CTCCarriedActionUseBase::vfunc_32(CThingCreatureBase* user) -- default "use" of a carried item: make the user sheathe it back into the inventory (kind 100)
 //
 // Retail 0x007ECE60, 123 bytes (`ret 4`). Callees: CCreatureAction_SheatheItemToInventory::
-// CCreatureAction_SheatheItemToInventory(CThingCreatureBase*, CCreatureActionBase*, long) @ 0x0069FFD0,
+// CCreatureAction_SheatheItemToInventory(CThingCreatureBase&, CCreatureActionBase*, long) @ 0x0069FFD0,
 // CThingCreatureBase::SetCurrentAction(CCreatureActionBase*) @ 0x006644F0 (bool result dropped), the
 // count block's destroy function (`call [eax+4]`), operator delete @ 0x00BFE9BC,
 // CCreatureActionBase::~CCreatureActionBase @ 0x00693EF0 (manifest "CPhysicsMeshInfo::~CPhysicsMeshInfo").
@@ -44,7 +44,7 @@ class CCreatureActionBase { public:                // retail sizeof 0xa8
 };
 class CCreatureAction_SheatheItemToInventory : public CCreatureActionBase { public:   // retail sizeof 0xb0
     CCountedPointer_CCreatureActionBase PNextAction;   // +0xa8 follow-up action
-    CCreatureAction_SheatheItemToInventory(CThingCreatureBase* owner, CCreatureActionBase* next, long kind);   // 0x0069FFD0
+    CCreatureAction_SheatheItemToInventory(CThingCreatureBase& owner, CCreatureActionBase* next, long kind);   // 0x0069FFD0 (Ego_r + FableWin: reference; respelt, agent DEF8 runs/sheathe1)
 };
 
 class CTCCarriedActionUseBase { public:
@@ -54,5 +54,5 @@ class CTCCarriedActionUseBase { public:
 
 void CTCCarriedActionUseBase::vfunc_32(CThingCreatureBase* user)
 {
-    user->SetCurrentAction(CCreatureAction_SheatheItemToInventory(user, 0, 100));
+    user->SetCurrentAction(CCreatureAction_SheatheItemToInventory(*user, 0, 100));
 }

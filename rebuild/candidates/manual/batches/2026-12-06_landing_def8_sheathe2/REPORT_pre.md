@@ -1,0 +1,5 @@
+- screen (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/land_def8b/sheathe2): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+- holds: claim DEF8 done; no T3 line, live lock or open claim names any of the 1 rows
+- results: RESULTS.tsv has one header and one line per row (1)
+- stale: orig/ equals HEAD (2 files); head/payload.json equals a fresh payload for all 1 rows
+- stale: HEAD graded into headwd/ and pk_all run on all 1 HEAD objects (pk_head_<addr>.tsv)

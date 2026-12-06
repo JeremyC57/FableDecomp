@@ -77308,7 +77308,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006290e0'
-        Module = '_global'
+        Module = 'CCreatureAction_UseObject'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006290e0.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006290e0_test.cpp'
         PassPattern = 'PASS_006290e0'
@@ -98600,7 +98600,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0062eae0'
-        Module = '_gapscan'
+        Module = '?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy'
         Source = '00/62/gapscan_sub0062eae0_0062eae0.cpp'
         TestSource = '00/62/gapscan_sub0062eae0_0062eae0_test.cpp'
         PassPattern = 'PASS_0062eae0'
@@ -140123,7 +140123,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0062f380'
-        Module = 'CCreatureAction_HeroRangedWeaponUseDummy'
+        Module = '?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy'
         Source = '00/62/CCreatureActionHeroRangedWeaponUseDummy_Clone_0062f380.cpp'
         TestSource = '00/62/CCreatureActionHeroRangedWeaponUseDummy_Clone_0062f380_test.cpp'
         PassPattern = '0062f380_TEST PASS'
@@ -155672,7 +155672,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0062e9b0'
-        Module = 'CCreatureAction_HeroRangedWeaponUseDummy'
+        Module = '?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy'
         Source = '00/62/CCreatureActionHeroRangedWeaponUseDummy_CCreatureActionHeroRangedWeaponUseDummy_0062e9b0.cpp'
         TestSource = '00/62/CCreatureActionHeroRangedWeaponUseDummy_CCreatureActionHeroRangedWeaponUseDummy_0062e9b0_test.cpp'
         PassPattern = '0062e9b0_TEST PASS'

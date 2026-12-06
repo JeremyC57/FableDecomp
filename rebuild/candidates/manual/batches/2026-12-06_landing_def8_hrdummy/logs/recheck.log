@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0062e9b0   RELOCATION_MATCH PASS   CCreatureAction_HeroRangedWeaponUseDummy
+
+WINS: 1
+  0062e9b0 RELOCATION_MATCH CCreatureAction_HeroRangedWeaponUseDummy::??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+0062eae0   MATCH            PASS   vfunc_12
+0062eb00   WARN STANDIN_LEAF ??_GCCreatureAction_HeroRangedWeaponUseDummy@?A0x3a7ed0ee@@UAEPAXI@Z (catalog ?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy::`scalar_deleting_destructor'; names another function)
+0062eb00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0062f380   RELOCATION_MATCH PASS   Clone
+
+WINS: 3
+  0062eae0 MATCH _gapscan::?Initialise@CCreatureAction_HeroRangedWeaponUseDummy@?A0x
+  0062eb00 RELOCATION_MATCH ?A0x13af75c9::CCreatureAction_HeroRangedWeaponUseDummy::??_GCCreatureAction_HeroRangedWeaponUseDummy@?A0x
+  0062f380 RELOCATION_MATCH CCreatureAction_HeroRangedWeaponUseDummy::?Clone@CCreatureAction_HeroRangedWeaponUseDummy@?A0x

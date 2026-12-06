@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+007ea290	ACCEPT	?CTCTargeted_IsZTargetable@@YI_NPAVCTCTargeted@@@Z	?IsZTargetable@CTCTargeted@@QBE_NXZ	PRIORITY def10 (Ego_r + FableWin); shared header retail branch + existing ISZTARGETABLE_DECL opt-in; HEAD strict SHARED_HEADER_AVAILABLE -> new MATCH PASS strict

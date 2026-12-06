@@ -7,7 +7,7 @@
 // CThingPlayerCreature*) @ 0x00843610, CThingCreatureBase::SetCurrentAction @ 0x006644F0,
 // ~CBaseIntelligentPointer @ 0x00A01C10 (the criminal pointer at action +0xa8),
 // ~CCreatureActionBase @ 0x00693EF0, CCreatureAction_SheatheItemToInventory::
-// CCreatureAction_SheatheItemToInventory(CThingCreatureBase*, CCreatureActionBase*, long) @ 0x0069FFD0
+// CCreatureAction_SheatheItemToInventory(CThingCreatureBase&, CCreatureActionBase*, long) @ 0x0069FFD0
 // and its destructor @ 0x0048C950 (an out-of-line COMDAT copy; manifest label "_Dest_val<..>" is
 // propagated across the identical body).
 // Shape: two 0xb0-byte action temporaries passed straight from their constructors; the live test
@@ -44,7 +44,7 @@ class CCreatureAction_DeclarePlayerACriminal : public CCreatureActionBase { publ
 };
 class CCreatureAction_SheatheItemToInventory : public CCreatureActionBase { public:   // retail sizeof 0xb0
     unsigned char PNextAction[8];                   // +0xa8 CCountedPointer<CCreatureActionBase>
-    CCreatureAction_SheatheItemToInventory(CThingCreatureBase* owner, CCreatureActionBase* next, long kind);   // 0x0069FFD0
+    CCreatureAction_SheatheItemToInventory(CThingCreatureBase& owner, CCreatureActionBase* next, long kind);   // 0x0069FFD0 (Ego_r + FableWin: reference; respelt, agent DEF8 runs/sheathe1)
     ~CCreatureAction_SheatheItemToInventory();      // 0x0048C950 (out-of-line copy)
 };
 
@@ -68,6 +68,6 @@ void CTCCarriedActionUseFish::vfunc_32(CThingCreatureBase* user)
     else
     {
         CThingCreatureBase* holder = ParentThing;
-        holder->SetCurrentAction(CCreatureAction_SheatheItemToInventory(holder, 0, 100));
+        holder->SetCurrentAction(CCreatureAction_SheatheItemToInventory(*holder, 0, 100));
     }
 }

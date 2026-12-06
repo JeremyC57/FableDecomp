@@ -1,0 +1,26 @@
+addr       parity           behav  name
+0069ffd0   RELOCATION_MATCH PASS   CCreatureAction_SheatheItemToInventory
+006dd980   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006dd980   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006dd980   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006dd980   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+006dd980   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SheatheItemToInventory (engine/CCreatureAction_SheatheItemToInventory.h)
+006dd980   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ShowTrophy (engine/CCreatureAction_ShowTrophy.h)
+006dd980   RELOCATION_MATCH PASS   FinishAction
+007ece60   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007ece60   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+007ece60   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SheatheItemToInventory (engine/CCreatureAction_SheatheItemToInventory.h)
+007ece60   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+007ece60   RELOCATION_MATCH PASS   vfunc_32
+007edcd0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+007edcd0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+007edcd0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DeclarePlayerACriminal (engine/CCreatureAction_DeclarePlayerACriminal.h)
+007edcd0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SheatheItemToInventory (engine/CCreatureAction_SheatheItemToInventory.h)
+007edcd0   WARN RELOC_NAME: ??0CCreatureAction_DeclarePlayerACriminal@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z -> 00843610 labelled 'CCreatureAction_UseWallMount::CCreatureAction_UseWallMount'
+007edcd0   RELOCATION_MATCH PASS   vfunc_32
+
+WINS: 4
+  0069ffd0 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory::??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z
+  006dd980 RELOCATION_MATCH CCreatureAction_ShowToSheatheTrophy::FinishAction
+  007ece60 RELOCATION_MATCH CTCCarriedActionUseBase::vfunc_32
+  007edcd0 RELOCATION_MATCH CTCCarriedActionUseFish::vfunc_32

@@ -6570,7 +6570,7 @@ address	symbol	status	leaf_given
 00629000	?DestroyMembers@CCreatureAction_00629000@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 00629020	??1CAggregate_00629020@@QAE@XZ	RELOCATION_MATCH	??1CAggregate_00629020@
 00629060	??1CAggregate_00629060@@QAE@XZ	RELOCATION_MATCH	??1CCreatureAction_ActivateQuest@
-006290e0	?DestroyMembers@CCreatureAction_006290e0@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
+006290e0	??1CCreatureAction_UseObject@@UAE@XZ	RELOCATION_MATCH	??1CCreatureAction_UseObject@@UAE@XZ
 00629110	??1CAggregate_00629110@@QAE@XZ	RELOCATION_MATCH	??1CAggregate_00629110@
 00629390	?EASetFreeCameraMode@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	EASetFreeCameraMode
 00629420	?EAUseFreeCamera@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	EAUseFreeCamera
@@ -6616,11 +6616,11 @@ address	symbol	status	leaf_given
 0062e840	??$GetAllThings@VCThingMarker@@U?$CResultVector@PAVCThingMarker@@@@VCThingFilter_HasScriptName@@@CThingSearchToolsMethods@@QAEXABVCThingFilter_HasScriptName@@AAU?$CResultVector@PAVCThingMarker@@@@@Z	RELOCATION_MATCH	GetAllThings
 0062e8e0	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 0062e900	??1CCombatActionBase@@UAE@XZ	RELOCATION_MATCH	??1CCombatActionBase
-0062e9b0	??0CCreatureAction_HeroRangedWeaponUseDummy@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_HeroRangedWeaponUseDummy@
+0062e9b0	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0xa6057fe2@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x
 0062e9f0	?PerformAction@CCombatActionBase@@UAEXXZ	MATCH	?PerformAction@CCombatActionBase@@UAEXXZ
 0062ea00	?GetAnimDelayTime@CCombatActionBase@@UBEJXZ	MATCH	?GetAnimDelayTime@CCombatActionBase@@UBEJXZ
-0062eae0	?Hook@T@@QAEXXZ	MATCH	vfunc_12
-0062eb00	?CCreatureAction_HeroRangedWeaponUseDummy_scalar_deleting_destructor@@YIPAXPAUCCreatureAction_HeroRangedWeaponUseDummy@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0062eae0	?Initialise@CCreatureAction_HeroRangedWeaponUseDummy@?A0x24865feb@@UAEXXZ	MATCH	?Initialise@CCreatureAction_HeroRangedWeaponUseDummy@?A0x
+0062eb00	??_GCCreatureAction_HeroRangedWeaponUseDummy@?A0x3a7ed0ee@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_HeroRangedWeaponUseDummy@?A0x
 0062eb20	?Clone@CCreatureAction_GiveItemToThing@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_GiveItemToThing@@UBEPAVCCreatureActionBase@@XZ
 0062ebc0	??0CCreatureActionBase@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCreatureActionBase
 0062ed20	?CCreatureActionBase_scalar_deleting_destructor@@YIPAXPAVCCreatureActionBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -6647,7 +6647,7 @@ address	symbol	status	leaf_given
 0062f2c0	??0CCreatureAction_ThrowGameObject@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCreatureAction_ThrowGameObject@
 0062f300	?Clone@CCreatureAction_Talk@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 0062f330	??0CCreatureAction_Talk@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCreatureAction_Talk@
-0062f380	?Clone@CCreatureAction_HeroRangedWeaponUseDummy@@QAEPAVCCombatActionBase@@XZ	RELOCATION_MATCH	Clone
+0062f380	?Clone@CCreatureAction_HeroRangedWeaponUseDummy@?A0xfdb424f3@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_HeroRangedWeaponUseDummy@?A0x
 0062f3b0	??0CCombatActionBase@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCombatActionBase
 0062f590	??0?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@
 0062f5d0	??0?$_Vector_base@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@QAE@IABV?$allocator@PBVCAnimationEntry@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@PBVCAnimationEntry@@
@@ -8034,7 +8034,7 @@ address	symbol	status	leaf_given
 0069edc0	?SetVWindow@CView3DBase@NDisplayView@@UAEXABVC2DBoxF@@@Z	MATCH	?SetVWindow@CView3DBase@
 0069ede0	??0CEngineInterpolationInfo@@QAE@ABVCInterpolationInfo@@@Z	RELOCATION_MATCH	??0CEngineInterpolationInfo@
 0069eed0	??_GCTCParamsBase@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0069ef80	??0CCreatureAction_SheatheItemToInventory@@QAE@PAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z	RELOCATION_MATCH	??0CCreatureAction_SheatheItemToInventory@
+0069ef80	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z	RELOCATION_MATCH	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z
 0069f1f0	??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAE@PAVCCreatureActionBase@@PAVCThingCreatureBase@@ABVCCharString@@PAVCThing@@JJ0@Z	RELOCATION_MATCH	??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@
 0069f230	??0CCreatureAction_UseObject@@QAE@AAVCThingCreatureBase@@AAVCThing@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_UseObject@
 0069f3e0	?GetAnimationToUse@CCreatureAction_SheatheItemToInventory@@CI?AVCCharString@@ABVCThing@@@Z	RELOCATION_MATCH	GetAnimationToUse
@@ -8047,7 +8047,7 @@ address	symbol	status	leaf_given
 0069f8b0	?FinishAction@CCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEXXZ	RELOCATION_MATCH	FinishAction
 0069f980	?GetAnimationToUse@CCreatureAction_UnsheatheItemFromInventory@@CI?AVCCharString@@ABVCThing@@0@Z	RELOCATION_MATCH	GetAnimationToUse
 0069fc40	?FinishAction@CCreatureAction_UnsheatheItemFromInventory@@UAEXXZ	RELOCATION_MATCH	FinishAction
-0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@PAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	RELOCATION_MATCH	??0CCreatureAction_SheatheItemToInventory@@QAE@PAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z
+0069ffd0	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z	RELOCATION_MATCH	??0CCreatureAction_SheatheItemToInventory@@QAE@AAVCThingCreatureBase@@PAVCCreatureActionBase@@J@Z
 006a06e0	??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z	RELOCATION_MATCH	??0CTCParamsPhysicsBase@
 006a0730	??_GCTCParamsPhysicsBase@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 006a07a0	??_GCEventBase_Derived_006a07a0@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CEventBase_Derived_006a07a0
@@ -8687,7 +8687,7 @@ address	symbol	status	leaf_given
 006dd6c0	??1CAggregate_006dd6c0@@QAE@XZ	RELOCATION_MATCH	??1CCreatureAction_ShowToSheatheTrophy@
 006dd760	?SendPauseEvent@CTCTrophy@@AAEX_N@Z	RELOCATION_MATCH	?SendPauseEvent@CTCTrophy@@AAEX_N@Z
 006dd8f0	?FinishAction@CCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEXXZ	RELOCATION_MATCH	FinishAction
-006dd980	?FinishAction@CCreatureAction_ShowToSheatheTrophy@@UAEXXZ	RELOCATION_MATCH	FinishAction
+006dd980	?FinishAction@CCreatureAction_ShowToSheatheTrophy@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_ShowToSheatheTrophy@@UAEXXZ
 006dda20	?OnCreate@CTCTrophy@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCTrophy@@UAEXXZ
 006dda50	?EndMinigame@CTCTrophy@@QAEXXZ	RELOCATION_MATCH	EndMinigame
 006ddae0	??0CTCTrophy@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CTCTrophy
@@ -11652,7 +11652,7 @@ address	symbol	status	leaf_given
 007ebb30	?Clone@CCreatureAction_LookThroughWindow@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_LookThroughWindow@@UBEPAVCCreatureActionBase@@XZ
 007ebbc0	?OnActionUse@CTCActionUseAcceptBoast@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	OnActionUse
 007ebdd0	??1CTCActionUseBed@@UAE@XZ	RELOCATION_MATCH	??1CTCActionUseBed
-007ece60	?vfunc_32@CTCCarriedActionUseBase@@QAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	vfunc_32
+007ece60	?vfunc_32@CTCCarriedActionUseBase@@QAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	?vfunc_32@CTCCarriedActionUseBase@@QAEXPAVCThingCreatureBase@@@Z
 007ecee0	?OnActionUse@CTCCarriedActionUseLamp@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	OnActionUse
 007ed040	??_GCCreatureAction_DropWeapon@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_DropWeapon@@UAEPAXI@Z
 007ed140	?Clone@CCreatureAction_DropWeapon@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_DropWeapon@@UBEPAVCCreatureActionBase@@XZ
@@ -11668,7 +11668,7 @@ address	symbol	status	leaf_given
 007ed870	?OnActionUse@CTCCarriedActionUseShow@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	OnActionUse
 007ed9f0	?Clone@CCreatureAction_ShowItemToThing@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_ShowItemToThing@@UBEPAVCCreatureActionBase@@XZ
 007edb80	?IsWallMountTargeted@CTCCarriedActionUseFish@@QAE_NPAVCThing@@@Z	RELOCATION_MATCH	IsWallMountTargeted
-007edcd0	?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	vfunc_32
+007edcd0	?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z
 007edd60	?OnActionUse@CTCCarriedActionUsePotion@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	OnActionUse
 007eddf0	?OnActionUse@CTCCarriedActionUseWallMount@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	OnActionUse
 007edfb0	?OnActionUse@CTCCarriedActionUseTrophy@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	OnActionUse
@@ -29216,3 +29216,4 @@ address	symbol	status	leaf_given
 0096f490	?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	MATCH	?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ
 00962b80	?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ
 009340f0	?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	RELOCATION_MATCH	?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ
+007ea290	?IsZTargetable@CTCTargeted@@QBE_NXZ	MATCH	?IsZTargetable@CTCTargeted@@QBE_NXZ

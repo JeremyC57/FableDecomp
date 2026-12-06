@@ -1,0 +1,12 @@
+run	address	kind	diff orig/ -> rows/ (R522-7, coordinator 2026-12-06)
+zt	007ea290	PORT	local padded struct CTCTargeted (pad0 / f0c / f10) dropped; the row includes engine/CTCTargeted.h (retail branch) with its EXISTING opt-in FABLE_RETAIL_CTCTARGETED_ISZTARGETABLE_DECL; no header edited (no opt-in added, so no =same / includer compare needed); test rewritten onto the header
+useobj	006290e0	PORT	local 0xa8 CCreatureActionBase model + CCreatureAction_006290e0 stand-in struct dropped; shared engine/CCreatureAction_UseObject.h with its EXISTING opt-in FABLE_RETAIL_CCREATUREACTION_USEOBJECT_IMPLICIT_DTOR (+ CCreatureActionBase / CIntelligentPointer retail branches); no header edited; test unchanged
+hrdummy	0062e9b0	PORT	local CSoundPair / CCombatActionBase (v00) models dropped for the shared CSoundPair.h / CCombatActionBase.h (existing opt-ins only); the class itself is declared in the row (anonymous namespace) because NO engine/CCreatureAction_HeroRangedWeaponUseDummy.h exists (the no-header precedent of BRIEF_COMMON step 2); no header edited
+hrdummy	0062f380	PORT	local CCombatActionBase pad model dropped; thin #include of the owner (Option S)
+hrdummy	0062eae0	PORT	gapscan `struct T { void Hook(); }` dropped; thin #include of the owner (Option S)
+hrdummy	0062eb00	PORT	local CCombatActionBase / struct stand-in dropped; thin #include of the owner (Option S)
+sheathe2	0069ef80	PORT	local CCharString / CSoundPair / CAnimationEntry / CCreatureActionBase / CCountedPointer / class models dropped; shared CCreatureAction_SheatheItemToInventory.h with EXISTING opt-ins (R1 IMPLICIT_DTOR as landed 0x0048C950; the 0x0069F0F0 prelude); no header edited
+sheathe1	0069ffd0	PORT	as 0x0069EF80 (same headers, existing opt-ins); no header edited
+sheathe1	006dd980	RENAME	3 lines: the local ctor declaration's first parameter CThingCreatureBase* -> CThingCreatureBase& (signature qualifier of a callee name), the call argument owner -> *owner, a comment; no virtual, member, class or layout change; objdump -d identical HEAD v new
+sheathe1	007ece60	RENAME	same 3-line change (user -> *user); code identical
+sheathe1	007edcd0	RENAME	same 3-line change (holder -> *holder); code identical
