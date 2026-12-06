@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00431df0	ACCEPT	??0CFrontEndDef@@QAE@XZ	??0CFrontEndDef@@QAE@XZ	R1 form (def12_pdcbG ruling 4): Option S thin row of the landed CFrontEndDef::Alloc 0x00433080, no ctor declaration (both PDBs: compiler-generated); RELOCATION_MATCH PASS strict

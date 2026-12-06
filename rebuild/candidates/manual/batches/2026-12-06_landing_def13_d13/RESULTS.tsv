@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00434110	ACCEPT	?Get@T@@QAEHXZ	?GetSizeofClass@CEngineVideoOptionsDef@@UAEKXZ	PRIORITY def13 respell: FableWin spelling (one PDB set: proven), slot 20 of ??_7CEngineVideoOptionsDef@@6B@; shared header; MATCH PASS strict
+006314b0	ACCEPT	?GetSizeofClass@CUIDef@@QAEHXZ	?GetSizeofClass@CUIDef@NUISystem@@UAEKXZ	PRIORITY def13 respell: Ego_r + FableWin spelling, slot 20 of ??_7CUIDef@NUISystem@@6B@; shared header; MATCH PASS strict
+00631510	ACCEPT	?ScalarDeletingDestructor@CUIDef@@QAEPAXI@Z	??_GCUIDef@NUISystem@@UAEPAXI@Z	PRIORITY def13 respell: Ego_d spelling (one PDB set: proven), slot 0 of ??_7CUIDef@NUISystem@@6B@; Option S thin row of the landed 0x0062FE60; RELOCATION_MATCH PASS strict

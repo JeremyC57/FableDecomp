@@ -1,29 +1,10 @@
-// CFrontEndDef::CFrontEndDef() -- the definition's default constructor: the def bases, then the empty member vector
+// CFrontEndDef::CFrontEndDef() -- the compiler-generated default constructor: the def bases, then the CFrontEndDef members
 // Leaf: ??0CFrontEndDef@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00431DF0, 60 bytes, thiscall, plain `ret`.
-// Identity (proven): stores vtable 0x01230FBC (RTTI .?AVCFrontEndDef@@); Ego_r.pdb CFrontEndDef is CParentDefClassBase plus vAttractModeMovie (vector<CCharString>) and three graphic longs.
-// Callees: CResource::CResource() 0x009FBEC0.
-// Model (DEF12 port, 2026-12-06; pdcbG unit, PRIORITY def13 ??1 debt): the shared engine/CFrontEndDef.h (_TRANSFER / _HP28_DECLS / _ALLOC as the
-//   landed CFrontEndDef::Alloc 0x00433080, plus the new add-only _CTOR_DECL) over CParentDefClassBase.h with FABLE_RETAIL_CPARENTDEFCLASSBASE (R1).
-//   Both PDBs mark this default ctor compiler-generated; 0x00431DF0 is that implicit ctor's COMDAT, defined through the declaration the HEAD row already had (RULINGS_NEEDED 4: an Option S thin row of the
-//   landed Alloc / owner would be the implicit form).
-//   Replaces the row-local novtable chain whose ??1CParentDefClassBase@@UAE@XZ copy was 1 instruction; this object's copy is now 0x00430300's (12).
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CDEFSTRINGTABLE
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CPARENTDEFCLASSBASE
-#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
-#define FABLE_RETAIL_CVECTORMAP_CTOR
-#define FABLE_RETAIL_CFRONTENDDEF_TRANSFER
-#define FABLE_RETAIL_CFRONTENDDEF_HP28_DECLS
-#define FABLE_RETAIL_CFRONTENDDEF_ALLOC
-#define FABLE_RETAIL_CFRONTENDDEF_CTOR_DECL
-#include "fable_string.h"
-#include "engine/CDefString.h"
-#include "engine/CVectorMap.h"
-#define FABLE_PDCB_TYPED_MEMBERS
-#include "engine/CFrontEndDef.h"
-
-CFrontEndDef::CFrontEndDef()
-{
-}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00431DF0, 60 bytes, thiscall, plain `ret` (no retail caller: the implicit ctor's kept COMDAT).
+// Name: FableWin.pdb ??0CFrontEndDef@@QAE@XZ (one PDB set: proven); stores vftable 0x01230FBC (RTTI .?AVCFrontEndDef@@ : CParentDefClassBase).
+// R1 form (agent DEF13, 2026-12-06, PRIORITY def14 / def12_pdcbG ruling 4): Ego_r.pdb and FableWin.pdb both mark CFrontEndDef's default ctor
+//   compiler-generated (CFrontEndDef(0) [public compiler-generated] in both type records), so the class declares none: Option S thin row of the
+//   landed CFrontEndDef::Alloc 0x00433080 (engine/CFrontEndDef.h, no ctor declaration), whose `new CFrontEndDef` makes the TU emit the implicit
+//   ctor's COMDAT ??0CFrontEndDef@@QAE@XZ in retail's form (symeq-identical to the DEF12 declared-ctor row). The owner is unchanged; the header's
+//   FABLE_RETAIL_CFRONTENDDEF_CTOR_DECL opt-in has no user after this row.
+#include "../src/compiled/00/43/CFrontEndDef_Alloc_00433080.cpp"

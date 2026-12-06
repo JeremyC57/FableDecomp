@@ -1,0 +1,78 @@
+# NF532-4 census (agent DEF13): 74 sources naming the opinion maps / COpinionReactionManagerDef.h (x/census_orm_list.txt; run row substituted), overlay HEADERS; symeq.py hash per symbol
+# columns: tag, status, _M_erase<Attitude,float> (0x004DA360), _M_erase<Reaction,bool> (0x004507FB), clear<Attitude,float> (0x004DBA86), clear<Reaction,bool> (0x0045110C)
+# RUN_00679560 here is the pre-MERASE_DECL_ONLY form; the final row emits no _M_erase (nosym) and the two clear copies 0553e1ab9cc8 / 8ac65f869704 = the landed ~COpinionReactionManagerDef 0x00678460's
+COpinionReactionMaskDef_Transfer_0045de67	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+COpinionReactionMaskDef_COpinionReactionMaskDef_00456ce1	OK	nosym:insns=0	419e172e4701:insns=21	nosym:insns=0	e32a901969cd:insns=16
+COpinionReactionManagerDef_Alloc_0044c2e8	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+COpinionReactionMaskDef_operator_0045dd05	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+COpinionSourceDef_COpinionSourceDef_00456ffe	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+COpinionSourceDef_Alloc_0045f15f	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+COpinionSourceDef_Transfer_0045f178	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CPersistContext_TransferMapboolEOpinionReactionType_0045dee9	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+COpinionSourceDef_operator_0045ee9b	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+global_GFSerialiseMapBinaryIn_0045df5e	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+global_GFSerialiseMapBinaryOut_0045df1e	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+stdRbtreeEOpinionReactionTypestdpairconstEOpinionReactionTypeboolstdSelect1ststd_Merase_004507fb	OK	nosym:insns=0	419e172e4701:insns=21	nosym:insns=0	nosym:insns=0
+stdRbtree_insertunique_0045e074	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+stdRbtree_Minsert_0045e0fa	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+global_GFSerialiseVectorBinaryIn_00472123	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+stdRbtreeEOpinionAttitudeTypestdpairconstEOpinionAttitudeTypefloatstdSelect1stst_Merase_004da360	OK	932d9a69d2a6:insns=21	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CShopDef_Transfer_004ecb4d	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CPersistContext_TransferMapfloatEOpinionAttitudeType_004ecd36	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+global_GFSerialiseMapBinaryIn_004ecdac	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+stdRbtree_Minsert_004ecee6	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CShopDef_operator_004e9813	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+stdRbtree_insertunique_004ece60	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+COpinionReactionManagerDef_COpinionReactionManagerDef_00678460	OK	nosym:insns=0	nosym:insns=0	0553e1ab9cc8:insns=19	8ac65f869704:insns=19
+COpinionReactionManagerDef_Copy_0067ce40	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+COpinionReactionManagerDef_Transfer_00679740	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+COpinionReactionManagerDef_operator_0067ce50	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+COpinionReactionManager_GetToleranceToBeingHit_00701940	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CTCCreatureOpinionOfHero_SetOpinionReactionMask_00681cd0	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CShopDef_Test_007773a0	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+COpinionReactionManager_GetReactionMatchStrength_00701590	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CTCShop_GetAttitudeBuyPriceMultiplier_007735d0	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CTCShop_IsBarberShop_00772490	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CTCShop_GetAttitudeSellPriceMultiplier_00773790	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CTCShop_IsTattooShop_00772510	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CTCShop_IsTitleShop_00772590	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+COracleTablet_RemoveCursedTablets_00cfee30	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCQBreakSiegeScriptCGuardHoldingBandit_Init_00d1e310	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCQAwakeningTheOracleScriptCNecropolisGate_Main_00d00050	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCQHangingTreeEvilScriptCHTEAssaultGuard_Main_00d6aea0	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQHangingTreeEvilScriptCHTEAudience_Main_00d6b240	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQDragonBossFightScriptCDragon_Main_00d25a00	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQHangingTreeGoodScriptCHTGAudience_Main_00d72200	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQHangingTreeGoodScriptCHTGBoss_Main_00d72590	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQHangingTreeGoodScriptCHTGFreedomFighter_Main_00d701c0	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQHeroSoulsArenaScriptCDyingVillager_Main_00d7f460	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQHeroSoulsGuildmasterScriptCGuardInWoods_Main_00d864b0	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQHeroSoulsArenaScriptCHSAScreamingVillager_Main_00d7f880	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQHobbeCaveScriptCHobbeLeader_Main_00d8fa30	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCQHobbeToothContestScriptCDrinkingHobbe_Main_00d9bf60	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQHobbeCaveScriptCJamesCommentMarkerAdv_Main_00d90b30	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCQHobbeCaveScriptCJamesCommentMarker_Main_00d907b0	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCQNewOakValeIntroScriptCOVIDeadFather_Main_00db8300	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQOrchardFarmRaidScriptCOrchardFarmWhisper_Main_00dcf0b0	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQPrisonEscapeRescueMotherScriptCGuardMotherEscape_Main_00dd84b0	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQTraderConflictEvilScriptCTCGuardSpawnPoint_Main_00df7bf0	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQMinionCampScriptCMCSpawnPoint_Main_00d9ee20	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCQTraderConflictGoodScriptCTCBanditHostageKeeper_Main_00dfba60	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQTraderEscortScriptCFleshEatingBalverine_Main_00e02470	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQTraderConflictEvilScriptCIsAGuard_Main_00df9710	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCQTraderEscortScriptCDarkwoodRockTroll_Init_00e03bf0	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCQREscortTraderScriptCMBanditTrigger_Main_00e1e960	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQWaspBossScriptCHornetDrone_Main_00e11dc0	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCVBodyGuardScriptCHenchmanRegionExitComment_Main_00e5f8f0	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQTraderEscortScriptCInfectedBalverine_Main_00e02950	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCVKnotholeGladeGatesScriptCKGGSurpriseBalverine_Main_00ea0b10	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCVSwordInTheStoneScriptCSwordOfStrength_Main_00ed54d0	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCQWizardBattleScriptCInitialScreamerPoint_Main_00e1bc70	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCMarkTestScriptsScriptCGift_Main_00efd740	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCPersonalScriptEmptyScriptCGhostDude_Main_00ef45b0	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCVMazeResearchScriptCHistoryBookcase_Main_00ea7b40	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCPersonalScriptEmptyScriptCOpinionMan_Main_00ef7800	CLANGFAIL	/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF13/rebuild/src/compiled/0
+NScriptCGlobalGiveHeroItemsFromRewardChestScript_Main_00eec410	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+NScriptCPersonalScriptEmptyScriptCLeader_Main_00ef3f00	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0	nosym:insns=0
+RUN_00679560	OK	d04782eea741:insns=23	430ea4bb96a9:insns=23	0553e1ab9cc8:insns=19	8ac65f869704:insns=19
+CENSUS_DONE

@@ -1,0 +1,13 @@
+# NF532-4 census (agent DEF13): HEAD sources naming CBlurredAttitudesDef and resize (10): one-argument resize / two-argument resize / ??4CBlurredAttitudesDef; new run objects (all three): 1fd703176931 / 3f253a27868a / (??4: EQ retail 0x0067C490 per pk)
+CBlurredAttitudesDefVector_Minsertoverflow_0067cb20	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0
+stdvectorCBlurredAttitudesDef_resize_0067d610	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0
+stdvector_resize_0067cdd0	OK	nosym:insns=0	3f253a27868a:insns=44	nosym:insns=0
+CBlurredAttitudesDef_scalardeletingdestructor_0067c520	OK	1fd703176931:insns=45	nosym:insns=0	nosym:insns=0
+CBlurredAttitudesDefVector_Mfillinsert_0067cc50	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CPersistContext_TransferVectorOfSubComponentsCBlurredAttitudesDe_0067d6b0	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0
+stdvector_erase_0067cad0	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0
+stdvector_erase_004721f1	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0
+stdvector_Mfillinsert_00472220	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0
+global_GFSerialiseVectorBinaryIn_00472123	OK	nosym:insns=0	nosym:insns=0	nosym:insns=0
+CENSUS_DONE
+# ??4CDefClassBase: the new objects' 9a72e75e50a5 = std_copy_0067c7e0's (evidence/SYMEQ.txt)

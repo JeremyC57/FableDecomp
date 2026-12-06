@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00677360	ACCEPT	?CThingBaseDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCThingBaseDef@@UAEPAXI@Z	PRIORITY def14 respell: Ego_r ??_G spelling (one PDB set: proven), slot 0 of ??_7CThingBaseDef@@6B@; Option S thin row of the landed 0x006772D0; RELOCATION_MATCH PASS strict

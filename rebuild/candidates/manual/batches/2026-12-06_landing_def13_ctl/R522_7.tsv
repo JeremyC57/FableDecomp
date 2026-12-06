@@ -1,0 +1,14 @@
+address	symbol	form	what
+00432180	?Alloc@CControlsDef@@SIPAVCDefClassBase@@XZ	PORT	runs/ctl owner: row-local novtable chain + declared inline ctor -> shared CParentDefClassBase.h, CControlsDef declared in the row, no ctor (R1)
+00430430	??0CControlsDef@@QAE@XZ	PORT	runs/ctl: declared-ctor row -> Option S thin row of 0x00432180 (R1 implicit form)
+00430480	??_GCControlsDef@@UAEPAXI@Z	RENAME+PORT	runs/ctl: made-up ScalarDeletingDestructor stand-in -> Option S thin row of 0x00432180
+00677360	??_GCThingBaseDef@@UAEPAXI@Z	RENAME+PORT	runs/tbdG: free stand-in -> Option S thin row of the landed 0x006772D0
+00431df0	??0CFrontEndDef@@QAE@XZ	PORT	runs/fe: declared-ctor row -> Option S thin row of the landed Alloc 0x00433080 (R1 implicit form)
+0067c520	??_GCBlurredAttitudesDef@@UAEPAXI@Z	PORT	runs/blur owner TU: two-argument resize defined, PDB implicit assignment chain (ruling 1)
+0067c4d0	??0CBlurredAttitudesDef@@QAE@XZ	PORT	runs/blur: second ctor definition (row-local chain, ??1 debt) -> Option S thin row of 0x0067C520
+0067d610	?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXI@Z	RENAME+PORT	runs/blur: made-up CBlurredAttitudesDefVector stand-in -> Option S thin row of 0x0067C520
+00679560	??0COpinionReactionManagerDef@@QAE@XZ	PORT	runs/orm: row-local chain -> shared headers + 2 add-only opt-ins + MERASE_DECL_ONLY
+00434110	?GetSizeofClass@CEngineVideoOptionsDef@@UAEKXZ	RENAME+PORT	runs/d13: stand-in struct T -> engine/CEngineVideoOptionsDef.h
+006314b0	?GetSizeofClass@CUIDef@NUISystem@@UAEKXZ	RENAME+PORT	runs/d13: global stand-in -> engine/NUISystem_CUIDef.h
+00631510	??_GCUIDef@NUISystem@@UAEPAXI@Z	RENAME+PORT	runs/d13: global stand-in -> Option S thin row of the landed 0x0062FE60
+00746eb0	?IsAbleToSneak@CTCStealth@@QBE_NXZ	RENAME+PORT	runs/stl: free stand-in over struct S -> engine/CTCStealth.h member

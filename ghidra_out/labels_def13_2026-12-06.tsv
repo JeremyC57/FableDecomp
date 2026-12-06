@@ -1,0 +1,9 @@
+address	name	evidence
+00432180	CControlsDef::Alloc	Landed self (PDB), landing_def13_ctl
+00430480	CControlsDef::`scalar deleting destructor'	Landed self (FableWin), landing_def13_ctl
+00677360	CThingBaseDef::`scalar deleting destructor'	Landed self (Ego_r), landing_def13_tbdG
+0067d610	std::vector<CBlurredAttitudesDef>::resize	Landed self (Ego_r), landing_def13_blur
+00434110	CEngineVideoOptionsDef::GetSizeofClass	Landed self (FableWin), landing_def13_d13
+006314b0	NUISystem::CUIDef::GetSizeofClass	Landed self (PDB), landing_def13_d13
+00631510	NUISystem::CUIDef::`scalar deleting destructor'	Landed self (Ego_d), landing_def13_d13
+00746eb0	CTCStealth::IsAbleToSneak	Landed self (PDB), landing_def13_stl

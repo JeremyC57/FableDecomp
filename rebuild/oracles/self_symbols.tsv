@@ -456,7 +456,7 @@ address	symbol	status	leaf_given
 004303d0	?IsParentDef@CParentDefClassBase@@UBE_NXZ	MATCH	?IsParentDef@CParentDefClassBase@@UBE_NXZ
 004303e0	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ	MATCH	?GetPSubDefInfoMap@CParentDefClassBase@@UAEPAV?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@XZ
 004303f0	??_GCParentDefClassBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCParentDefClassBase@@UAEPAXI@Z
-00430480	?ScalarDeletingDestructor@CControlsDef@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00430480	??_GCControlsDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCControlsDef@@UAEPAXI@Z
 004308f0	?GetSizeofClass@CUIMiscThingsDef@@QAEHXZ	MATCH	GetSizeofClass
 00431242	??$TransferMap@KK@CPersistContext@@QAEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@@Z	RELOCATION_MATCH	??$TransferMap@KK@CPersistContext@@QAEXAAV?$map@
 00431277	?WriteState_00431277@@YIXPAVCDataOutputStream@@PAUSTree@@@Z	RELOCATION_MATCH	less<unsigned long>>
@@ -490,7 +490,7 @@ address	symbol	status	leaf_given
 00433fd0	?Get@T@@QAEHXZ	MATCH	GetSizeofClass
 00433fe0	?Transfer@CEngineDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CEngineDef@@UAEXAAVCPersistContext@@@Z
 004340b0	??_GCEngineDef@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00434110	?Get@T@@QAEHXZ	MATCH	GetSizeofClass
+00434110	?GetSizeofClass@CEngineVideoOptionsDef@@UAEKXZ	MATCH	?GetSizeofClass@CEngineVideoOptionsDef@@UAEKXZ
 00434120	?Transfer@CEngineVideoOptionsDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CEngineVideoOptionsDef@@UAEXAAVCPersistContext@@@Z
 00434220	??_GCEngineVideoOptionsDef@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00434340	??_GCConfigOptionsDefaultsDef@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -6679,9 +6679,9 @@ address	symbol	status	leaf_given
 00631220	??4?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@4@U?$less@W4ETableSprites@NUISystem@@@4@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@4@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$_Rb_tree@W4ETableSprites@NUISystem@@
 006312e0	??4?$_Rb_tree@KU?$pair@$$CBKVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBKVCCharString@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCCharString@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$_Rb_tree@KU?$pair@$$CBKVCCharString@@
 006313a0	??4?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4?$CVectorMap@KVCSubDefInfo@CDefClassBase@@V?$CKeyPairCompareLess@KVCSubDefInfo@CDefClassBase@@@@@@QAEAAV0@ABV0@@Z
-006314b0	?GetSizeofClass@CUIDef@@QAEHXZ	MATCH	GetSizeofClass
+006314b0	?GetSizeofClass@CUIDef@NUISystem@@UAEKXZ	MATCH	?GetSizeofClass@CUIDef@NUISystem@@UAEKXZ
 006314c0	??$__copy@PBVCUIStateDef@NUISystem@@PAV12@H@std@@YIPAVCUIStateDef@NUISystem@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PBVCUIStateDef@NUISystem@@PAV12@H@std@@YIPAVCUIStateDef@NUISystem@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
-00631510	?ScalarDeletingDestructor@CUIDef@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00631510	??_GCUIDef@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCUIDef@NUISystem@@UAEPAXI@Z
 00631560	?UninitCopy_CElement124_006250b0_00631560@@YIPAUCElement124_006250b0@@PAU1@00UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitCopy_CElement124_006250b0_00631560
 00632260	??$Transfer@W4EType@NUISystem@@@CPersistContext@@QAEXAAW4EType@NUISystem@@@Z	RELOCATION_MATCH	??$Transfer@
 00632340	??$Transfer@W4ETableExpansionTypes@NUISystem@@@CPersistContext@@QAEXAAW4ETableExpansionTypes@NUISystem@@@Z	RELOCATION_MATCH	??$Transfer@
@@ -7509,7 +7509,7 @@ address	symbol	status	leaf_given
 00676ad0	?CThingComponentSet_dtor@@YIXPAVCThingComponentSet@@@Z	RELOCATION_MATCH	??1CThingComponentSet@
 00676be0	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@CThingBaseDef@@UAEXAAVCPersistContext@@@Z
 00677350	?GetSizeofClass@CThingBaseDef@@UAEKXZ	MATCH	?GetSizeofClass@CThingBaseDef@@UAEKXZ
-00677360	?CThingBaseDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00677360	??_GCThingBaseDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCThingBaseDef@@UAEPAXI@Z
 00677390	?Copy@CThingBaseDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
 006773f0	?Transfer@CActionUseDef_Transfer@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
 00677540	??0CReactionMatch_SecondaryAxisMRShifted@@QAE@W4EOpinionReactionType@@W4EOpinion@@MMMMMM@Z	RELOCATION_MATCH	??0CReactionMatch_SecondaryAxisMRShifted
@@ -7583,7 +7583,7 @@ address	symbol	status	leaf_given
 0067d190	??4CRetailTree_0067d250@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	??4CRetailTree_0067d250@
 0067d2f0	??4CRetailTree_0067d3b0@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	??4CRetailTree_0067d3b0@
 0067d5c0	??$_M_allocate_and_copy@PBVCBlurredAttitudesDef@@@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@IAEPAVCBlurredAttitudesDef@@IPBV2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@
-0067d610	?resize@CBlurredAttitudesDefVector@@QAEXI@Z	RELOCATION_MATCH	resize
+0067d610	?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXI@Z
 0067d6b0	??$TransferVectorOfSubComponents@VCBlurredAttitudesDef@@@CPersistContext@@QAEXAAU?$vector@VCBlurredAttitudesDef@@@@@Z	RELOCATION_MATCH	TransferVectorOfSubComponents
 0067d7d0	?TransferBinaryOut@?$CPersistTraits@VCEngineGraphic@@@@QAEXAAVCDataOutputStream@@ABVCEngineGraphic@@@Z	RELOCATION_MATCH	TransferBinaryOut
 0067d830	?TransferBinaryIn@?$CPersistTraits@VCEngineGraphic@@@@QAEXPAVCMemoryDataInputStream@@PAVCEngineGraphic@@@Z	RELOCATION_MATCH	?TransferBinaryIn@?$CPersistTraits@VCEngineGraphic@@
@@ -10038,7 +10038,7 @@ address	symbol	status	leaf_given
 00746bc0	??1?$CDefPointer@$$CBVCBedDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCBedDef@@@@QAE@XZ
 00746bf0	?GetClassTypeName@CTCBed@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCBed@@UBE?AVCCharString@@XZ
 00746ce0	?CTCBed_scalar_deleting_destructor@@YIPAXPAVCTCBed@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00746eb0	?EditWorldUpdate@@YI_NPAUS@@@Z	RELOCATION_MATCH	EditWorldUpdate
+00746eb0	?IsAbleToSneak@CTCStealth@@QBE_NXZ	RELOCATION_MATCH	?IsAbleToSneak@CTCStealth@@QBE_NXZ
 00747090	?ClearDangerStatus@CTCStealth@@AAEXXZ	RELOCATION_MATCH	?ClearDangerStatus@CTCStealth@@AAEXXZ
 007470e0	?SetAsRunningAwayFromCombat@CTCStealth@@QAEXXZ	RELOCATION_MATCH	SetAsRunningAwayFromCombat
 007471a0	?IsAbleToFlourishDangerThings@CTCStealth@@QBE_NXZ	RELOCATION_MATCH	IsAbleToFlourishDangerThings
@@ -29236,3 +29236,6 @@ address	symbol	status	leaf_given
 006772d0	??0CThingBaseDef@@QAE@XZ	RELOCATION_MATCH	??0CThingBaseDef@@QAE@XZ
 00430430	??0CControlsDef@@QAE@XZ	RELOCATION_MATCH	??0CControlsDef@@QAE@XZ
 00431df0	??0CFrontEndDef@@QAE@XZ	RELOCATION_MATCH	??0CFrontEndDef@@QAE@XZ
+00432180	?Alloc@CControlsDef@@SIPAVCDefClassBase@@XZ	RELOCATION_MATCH	?Alloc@CControlsDef@@SIPAVCDefClassBase@@XZ
+0067c4d0	??0CBlurredAttitudesDef@@QAE@XZ	RELOCATION_MATCH	??0CBlurredAttitudesDef@@QAE@XZ
+00679560	??0COpinionReactionManagerDef@@QAE@XZ	RELOCATION_MATCH	??0COpinionReactionManagerDef@@QAE@XZ

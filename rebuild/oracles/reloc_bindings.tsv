@@ -13618,7 +13618,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEAAU01@ABU01@@Z	00431f90	0067c720
 ?__uninitialized_copy@@YIPAVCBlurredAttitudesDef@@PAV1@00ABU__false_type@@@Z	0067c9f0	0067cb20
 ?__uninitialized_fill_n@@YIPAVCBlurredAttitudesDef@@PAV1@KABV1@ABU__false_type@@@Z	0067ca70	0067cb20
-?resize@CBlurredAttitudesDefVector@@QAEXIABVCBlurredAttitudesDef@@@Z	0067cdd0	0067d610
 ?__unguarded_linear_insert@@YIXPAVCDegradableInfo@@V1@VCIsHealth1GTHealth2@CDegradableDef@@@Z	0067e550	0067ee30
 ??$__copy@PAVCDegradableInfo@@PAV1@H@std@@YIPAVCDegradableInfo@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	0067e590	0067f220
 ?sort@@YIXPAU?$pair@JJ@@0V?$CKeyPairCompareLess@JJ@@@Z	006813a0	00680a40
@@ -41202,3 +41201,12 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?GetSizeofClass@CControlsDef@@UAEKXZ	00430470	00430430
 ?Copy@CControlsDef@@UAEXPBVCDefClassBase@@@Z	00431e70	00430430
 ?Transfer@CControlsDef@@UAEXAAVCPersistContext@@@Z	004330f0	00430430
+?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXIABVCBlurredAttitudesDef@@@Z	0067cdd0	0067d610
+?GetSizeofClass@CBlurredAttitudesDef@@UAEKXZ	0067c510	0067c4d0
+?Copy@CBlurredAttitudesDef@@UAEXPBVCDefClassBase@@@Z	0067c980	0067c4d0
+?Transfer@CBlurredAttitudesDef@@UAEXAAVCPersistContext@@@Z	0067cdb0	0067c4d0
+??1CControlsDef@@UAE@XZ	004304a0	00430480
+??1CUIDef@NUISystem@@UAE@XZ	006301a0	00631510
+?GetSizeofClass@CUIDef@NUISystem@@UAEKXZ	006314b0	00631510
+?Transfer@COpinionReactionManagerDef@@UAEXAAVCPersistContext@@@Z	00679740	00679560
+?Copy@COpinionReactionManagerDef@@UAEXPBVCDefClassBase@@@Z	0067ce40	00679560

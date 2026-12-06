@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00746eb0	ACCEPT	?EditWorldUpdate@@YI_NPAUS@@@Z	?IsAbleToSneak@CTCStealth@@QBE_NXZ	def11_b1 ruling 4 respell: Ego_r + FableWin CTCStealth member (TU placement, the stealth-TC callers 0x0062AA70 / 0x0062AB00, the const-bool shape); shared header; RELOCATION_MATCH strict (see grade)

@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+0067c520	ACCEPT	??_GCBlurredAttitudesDef@@UAEPAXI@Z	??_GCBlurredAttitudesDef@@UAEPAXI@Z	R522-7 PORT of the owner TU (def12_pdcbG ruling 1): two-argument resize defined, implicit PDB assignment chain; RELOCATION_MATCH PASS strict; one NEQ pick-any ??4CDefClassBase symeq-identical to the landed 0x0067C7E0's (NF532-4)
+0067c4d0	ACCEPT	??0CBlurredAttitudesDef@@QAE@XZ	??0CBlurredAttitudesDef@@QAE@XZ	PRIORITY def14 ??1CParentDefClassBase debt: Option S thin row of 0x0067C520 (??1 copy now 0x00430300's 12 insns); RELOCATION_MATCH PASS strict
+0067d610	ACCEPT	?resize@CBlurredAttitudesDefVector@@QAEXI@Z	?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXI@Z	respell (Ego_r.pdb, one PDB set: proven) + Option S thin row of 0x0067C520; RELOCATION_MATCH PASS strict

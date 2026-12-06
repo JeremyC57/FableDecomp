@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+add	?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXIABVCBlurredAttitudesDef@@@Z	0067cdd0	0067d610	NF501 witness: leaf relocation of landed row 0067d610 (func, self; target agree_std)
+add	?GetSizeofClass@CBlurredAttitudesDef@@UAEKXZ	0067c510	0067c4d0	HP26 slot witness: ??_7CBlurredAttitudesDef@@6B@ slot 20 emitted by landed row 0067c4d0 (self; target agree_pdb)
+add	?Copy@CBlurredAttitudesDef@@UAEXPBVCDefClassBase@@@Z	0067c980	0067c4d0	HP26 slot witness: ??_7CBlurredAttitudesDef@@6B@ slot 19 emitted by landed row 0067c4d0 (self; target agree_pdb)
+add	?Transfer@CBlurredAttitudesDef@@UAEXAAVCPersistContext@@@Z	0067cdb0	0067c4d0	HP26 slot witness: ??_7CBlurredAttitudesDef@@6B@ slot 18 emitted by landed row 0067c4d0 (self; target agree_pdb)
+add	??1CControlsDef@@UAE@XZ	004304a0	00430480	NF501 witness: leaf relocation of landed row 00430480 (func, self; target agree_pdb)
+add	??1CUIDef@NUISystem@@UAE@XZ	006301a0	00631510	NF501 witness: leaf relocation of landed row 00631510 (func, self; target agree_pdb)
+add	?GetSizeofClass@CUIDef@NUISystem@@UAEKXZ	006314b0	00631510	HP26 slot witness: ??_7CUIDef@NUISystem@@6B@ slot 20 emitted by landed row 00631510 (self; target agree_pdb)
+add	?Transfer@COpinionReactionManagerDef@@UAEXAAVCPersistContext@@@Z	00679740	00679560	HP26 slot witness: ??_7COpinionReactionManagerDef@@6B@ slot 18 emitted by landed row 00679560 (self; target agree_pdb)
+add	?Copy@COpinionReactionManagerDef@@UAEXPBVCDefClassBase@@@Z	0067ce40	00679560	HP26 slot witness: ??_7COpinionReactionManagerDef@@6B@ slot 19 emitted by landed row 00679560 (self; target agree_pdb)

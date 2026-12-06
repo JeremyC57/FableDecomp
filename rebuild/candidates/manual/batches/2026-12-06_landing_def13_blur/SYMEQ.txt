@@ -1,0 +1,10 @@
+# symeq.py on the final graded objects (lvw_new_st): ??4CDefClassBase v the landed std::__copy row 0x0067C7E0 (HEAD source, gen/scan1.sh: 9a72e75e50a5)
+9a72e75e50a5 insns=37 0067c4d0.obj ??4CDefClassBase@@QAEAAV0@ABV0@@Z
+9a72e75e50a5 insns=37 0067d610.obj ??4CDefClassBase@@QAEAAV0@ABV0@@Z
+9a72e75e50a5 insns=37 0067c520.obj ??4CDefClassBase@@QAEAAV0@ABV0@@Z
+f476d3e250ae insns=12 0067c4d0.obj ??1CParentDefClassBase@@UAE@XZ
+f476d3e250ae insns=12 0067d610.obj ??1CParentDefClassBase@@UAE@XZ
+f476d3e250ae insns=12 0067c520.obj ??1CParentDefClassBase@@UAE@XZ
+954b80ceb747 insns=19 0067c4d0.obj ??_GCParentDefClassBase@@UAEPAXI@Z
+954b80ceb747 insns=19 0067d610.obj ??_GCParentDefClassBase@@UAEPAXI@Z
+954b80ceb747 insns=19 0067c520.obj ??_GCParentDefClassBase@@UAEPAXI@Z

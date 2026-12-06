@@ -1,0 +1,4 @@
+# written 2026-12-06 by agent DEF13 BEFORE landing, measured: naming_status --dump-rec of wt_DEF13 (3e0ee609b4) v a symlink sandbox (gen/trk.py) with runs/blur rows/, runs/orm rows/ + HEADERS/ and reloc_bindings.tsv less the TABLE_CHANGES delete line
+address	from	to	why
+0067cdd0	split_unknown	agree_std	the TABLE_CHANGES delete leaves the address one name, its own row leaf (the STLport two-argument resize spelling)
+0067d610	split_unknown	split_fixable	self leaf = the Ego_r std::vector<CBlurredAttitudesDef>::resize(unsigned) spelling; the second name ?resize@?$vector@VCBlurredAttitudesDef@@@@QAEXJ@Z stays bound by witness 0x0067D6B0 (NAME_FIXES 1)

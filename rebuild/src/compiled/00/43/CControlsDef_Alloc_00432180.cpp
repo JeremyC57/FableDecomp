@@ -1,99 +1,55 @@
-// CControlsDef::Alloc() -- the def class's static allocator: `new CControlsDef` (inlined default constructor), or null when the allocation fails
+// CControlsDef::Alloc() -- the def class's static allocator: `new CControlsDef` (the implicit default constructor inlined), or null when the
+//   allocation fails
 // Leaf: ?Alloc@CControlsDef@@SIPAVCDefClassBase@@XZ
-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Retail: Fable.exe @ 0x00432180, 82 bytes, static __fastcall (no arguments), plain `ret`.
 // Identity (proven): Ego_r.pdb / FableWin.pdb ?Alloc@CControlsDef@@SIPAVCDefClassBase@@XZ; the object it builds stores vtable 0x01230E84
-// (RTTI .?AVCControlsDef@@, bases CParentDefClassBase / CDefClassBase / CDefPointeeBase / CResource), and the
-// `operator new(0x50)` size matches the class (Ego_r.pdb CControlsDef 0x58 less 8 (the 16-byte debug vector + tail padding)). Callers: CompileDefsPlatformSpecific (0x0042F6DE), CStartupDefinitionManager::InitAndCompilePlatformSpecific (0x00433C0C) and CGameDefinitionManager::InitAndCompile (0x0044D57F) register it as the def class's allocator.
-// Callees: operator new @ 0x00BFEA1A (MSVCR71 scalar new; the `cmp esi,ebx ; je` is the new-expression's null guard),
-// CResource::CResource() @ 0x009FBEC0.
-// Shape: the inlined constructor chain, then the most-derived vtable, then Controls' empty STLport vector (+0x3C/+0x40/+0x44 zeroed from ebx); the Toggle* flags stay uninitialised.
-// Model: the def-base chain of the landed CEngineDef::CEngineDef 0x00433F90 (engine/CResource.h, CDefClassBase.h and
-// CParentDefClassBase.h flatten the vptr, so the polymorphic bases are written out locally; NOTES.md "Header debt").
-void* __cdecl operator new(unsigned int size);           // 0x00BFEA1A
-class CResourceList;
-class CResource {                                        // Ego_r.pdb 0x1C (CIVCountedPointeeBase: vptr, IVRefCount)
-public:
-    CResource();                                         // 0x009FBEC0
-    virtual ~CResource();                                // 0x009FC550
-    unsigned long  IVRefCount;                           // +0x04
-    CResourceList* ResourceList;                         // +0x08
-    CResource*     PrevResource;                         // +0x0C
-    CResource*     NextResource;                         // +0x10
-    unsigned long  ResourceSize;                         // +0x14
-    unsigned long  LastUsedFrame;                        // +0x18
-};
-class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
-public:
-    virtual ~CDefPointeeBase() { }
-};
-class CDefinitionManager;
-#pragma pack(push, 1)
-class CDefClassBase : public CDefPointeeBase {           // vtable 0x01230BCC
-public:
-    class CSubDefInfo { public:
-        long DefIndex;
-        long OriginalParentDefIndex;
-    };
-    CDefClassBase() : PDefManager(0)
-    {
-        Setup = false;
-        Template = false;
-        DefaultValsApplied = false;
-    }
-    CDefinitionManager* PDefManager;                     // +0x1C
-    unsigned long       GlobalIndex;                     // +0x20
-    unsigned char       Setup : 1;                       // +0x24
-    unsigned char       Template : 1;
-    unsigned char       DefaultValsApplied : 1;
-};
-#pragma pack(pop)
-class CDefString {
-public:
-    CDefString() : TablePos(-1) { }
-    long TablePos;
-};
-#include "engine/CArray.h"
-template <class K, class V> class CKeyPairCompareLess { };
-template <class K, class V, class TCompare> class CVectorMap {   // retail 0x10 bytes
-public:
-    CVectorMap() : Dirty(false) { }
-    CArray<std::pair<K, V> > Data;                       // +0x00
-    TCompare                 Compare;                    // +0x0C
-    bool                     Dirty;                      // +0x0D
-};
-#pragma pack(push, 1)
-class CParentDefClassBase : public CDefClassBase {       // vtable 0x01230CBC
-public:
-    CDefString InstantiationName;                        // +0x25
-    CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
-};
-#pragma pack(pop)
-class C2DVector { public:
-    float X, Y;
-};
-class CActionInputControl { public:                      // 0x1C bytes (landed 0x0040ED10 / 0x00405DB0 layout)
-    long GameAction;                                     // +0x00
-    long ControllerType;                                 // +0x04
-    long KeyboardKey;                                    // +0x08
-    long XboxButton;                                     // +0x0C
-    long MouseButton;                                    // +0x10
-    C2DVector ControlDirection;                          // +0x14
-};
-class CControlsDef : public CParentDefClassBase {        // vtable 0x01230E84
-public:
-    CControlsDef() { }
-    static CDefClassBase* __fastcall Alloc();
-    std::vector<CActionInputControl, std::allocator<CActionInputControl> > Controls;   // +0x3C (Ego_r +0x40)
-    bool ToggleZTarget;                                  // +0x48 (Ego_r +0x50)
-    bool ToggleSpells;                                   // +0x49
-    bool ToggleSneak;                                    // +0x4A
-    bool ToggleExpressionMenu;                           // +0x4B
-    bool ToggleExpressionShift;                          // +0x4C
-    bool FlourishNeedsAttackButtonHeld;                  // +0x4D
-};
+//   (RTTI .?AVCControlsDef@@, bases CParentDefClassBase / CDefClassBase / CDefPointeeBase / CResource), and the `operator new(0x50)` size
+//   matches the class (CControlsDef::GetSizeofClass 0x00430470 returns 0x50). Callers: CompileDefsPlatformSpecific (0x0042F6DE),
+//   CStartupDefinitionManager::InitAndCompilePlatformSpecific (0x00433C0C) and CGameDefinitionManager::InitAndCompile (0x0044D57F) register it.
+// Callees: operator new @ 0x00BFEA1A (the `cmp esi,ebx ; je` is the new-expression's null guard), CResource::CResource() @ 0x009FBEC0.
+// Shape: the inlined implicit constructor chain, then the most-derived vtable, then Controls' empty STLport vector (+0x3C/+0x40/+0x44 zeroed
+//   from ebx); the Toggle* flags stay uninitialised.
+// Model (agent DEF13, 2026-12-06, R522-7 PORT; PRIORITY def14 R1 form, def12_pdcbG ruling 4): was a row-local novtable chain with a declared
+//   inline `CControlsDef() { }` (its CVectorMap had no destructor: a 1-instruction ??1CParentDefClassBase copy, an incomplete CControlsDef vftable).
+//   Now the shared engine/CParentDefClassBase.h (FABLE_RETAIL_CPARENTDEFCLASSBASE: the inline base ctors, typed CDefString / CVectorMap members,
+//   ~CParentDefClassBase compiler-generated) with CControlsDef declared here over it (engine/ has no CControlsDef.h): the Ego_r.pdb members at
+//   retail offsets and the PDB def overrides (the complete vftable 0x01230E84). Ego_r.pdb and FableWin.pdb both mark CControlsDef's default
+//   ctor, copy ctor, operator= and virtual dtor compiler-generated (R1): none is declared. This TU therefore emits, as pick-any COMDATs in
+//   retail's form, the implicit ctor ??0CControlsDef@@QAE@XZ (0x00430430), ??_GCControlsDef@@UAEPAXI@Z (0x00430480) and ~CControlsDef
+//   ??1CControlsDef@@UAE@XZ (0x004304A0); 0x00430430 and 0x00430480 are Option S thin rows of this one.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPARENTDEFCLASSBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+#define FABLE_RETAIL_CVECTORMAP_CTOR
+#include "fable_string.h"
+#include "engine/CDefString.h"
+#include "engine/CVectorMap.h"
+#define FABLE_PDCB_TYPED_MEMBERS
+#include "engine/CParentDefClassBase.h"
+#include "engine/CActionInputControl.h"
+#include "stlport/fable_containers.h"
 
-CDefClassBase* __fastcall CControlsDef::Alloc()
+class CPersistContext;
+class CControlsDef : public CParentDefClassBase {                // vftable 0x01230E84 (RTTI .?AVCControlsDef@@ : CParentDefClassBase)
+public:
+    static CDefClassBase* FABLE_FASTCALL Alloc();                // 0x00432180 (public static)
+    virtual void Transfer(CPersistContext&);                     // slot 18 0x004330F0
+    virtual void Copy(const CDefClassBase*);                     // slot 19 0x00431E70
+    virtual unsigned long GetSizeofClass();                      // slot 20 0x00430470
+    std::vector<CActionInputControl> Controls;                   // +0x3C
+    bool ToggleZTarget;                                          // +0x48
+    bool ToggleSpells;                                           // +0x49
+    bool ToggleSneak;                                            // +0x4A
+    bool ToggleExpressionMenu;                                   // +0x4B
+    bool ToggleExpressionShift;                                  // +0x4C
+    bool FlourishNeedsAttackButtonHeld;                          // +0x4D
+};
+FABLE_STATIC_ASSERT(offsetof(CControlsDef, Controls) == 0x3C);
+FABLE_STATIC_ASSERT(sizeof(CControlsDef) == 0x50);
+
+CDefClassBase* FABLE_FASTCALL CControlsDef::Alloc()
 {
     return new CControlsDef;
 }

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00679560   RELOCATION_MATCH PASS   COpinionReactionManagerDef
+
+WINS: 1
+  00679560 RELOCATION_MATCH COpinionReactionManagerDef::??0COpinionReactionManagerDef@@QAE@XZ

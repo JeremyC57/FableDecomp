@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00746eb0   RELOCATION_MATCH PASS   IsAbleToSneak
+
+WINS: 1
+  00746eb0 RELOCATION_MATCH CTCStealth::?IsAbleToSneak@CTCStealth@@QBE_NXZ

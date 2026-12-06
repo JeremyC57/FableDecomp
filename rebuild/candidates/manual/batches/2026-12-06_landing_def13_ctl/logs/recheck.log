@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00432180   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00432180 RELOCATION_MATCH CControlsDef::?Alloc@CControlsDef@@SIPAVCDefClassBase@@XZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+00430430   RELOCATION_MATCH PASS   CControlsDef
+00430480   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00430430 RELOCATION_MATCH CControlsDef::??0CControlsDef@@QAE@XZ
+  00430480 RELOCATION_MATCH CControlsDef::??_GCControlsDef@@UAEPAXI@Z

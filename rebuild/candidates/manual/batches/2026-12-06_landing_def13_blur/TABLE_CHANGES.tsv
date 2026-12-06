@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?resize@CBlurredAttitudesDefVector@@QAEXIABVCBlurredAttitudesDef@@@Z	0067cdd0	0067d610	made-up struct scope; its one witness (0x0067D610) now defines the STLport two-argument resize in its own TU (owner 0x0067C520), the spelling 0x0067CDD0's own row leaf already has

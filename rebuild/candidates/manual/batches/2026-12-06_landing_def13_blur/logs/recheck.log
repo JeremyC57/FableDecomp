@@ -1,0 +1,13 @@
+addr       parity           behav  name
+0067c520   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  0067c520 RELOCATION_MATCH CBlurredAttitudesDef::??_GCBlurredAttitudesDef@@UAEPAXI@Z
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+0067c4d0   RELOCATION_MATCH PASS   CBlurredAttitudesDef
+0067d610   RELOCATION_MATCH PASS   resize
+
+WINS: 2
+  0067c4d0 RELOCATION_MATCH CBlurredAttitudesDef::??0CBlurredAttitudesDef@@QAE@XZ
+  0067d610 RELOCATION_MATCH std::vector<CBlurredAttitudesDef>::?resize@?$vector@VCBlurredAttitudesDef@@V?$allocator@VCBlurredAttitudesDef@@@std@@@std@@QAEXI@Z

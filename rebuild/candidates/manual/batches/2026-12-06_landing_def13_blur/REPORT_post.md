@@ -1,0 +1,1 @@
+- re-witness (slot reader, 3 rows): rows with a missing pair 1 of 3; control 1 of 1 table lines reproduced (0 through a slot), 0 not

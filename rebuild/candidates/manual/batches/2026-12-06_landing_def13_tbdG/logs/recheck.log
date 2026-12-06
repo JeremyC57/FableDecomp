@@ -1,0 +1,6 @@
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+00677360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00677360 RELOCATION_MATCH CThingBaseDef::??_GCThingBaseDef@@UAEPAXI@Z

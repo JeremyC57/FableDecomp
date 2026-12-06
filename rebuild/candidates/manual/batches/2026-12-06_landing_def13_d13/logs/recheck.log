@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00434110   MATCH            PASS   GetSizeofClass
+006314b0   MATCH            PASS   GetSizeofClass
+
+WINS: 2
+  00434110 MATCH CEngineVideoOptionsDef::?GetSizeofClass@CEngineVideoOptionsDef@@UAEKXZ
+  006314b0 MATCH NUISystem::CUIDef::?GetSizeofClass@CUIDef@NUISystem@@UAEKXZ
+# ---- option S members (LANDVERIFY_STRICT_LEAF=1)
+addr       parity           behav  name
+00631510   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00631510 RELOCATION_MATCH NUISystem::CUIDef::??_GCUIDef@NUISystem@@UAEPAXI@Z

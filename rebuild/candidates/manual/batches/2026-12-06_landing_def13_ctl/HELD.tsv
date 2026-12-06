@@ -1,0 +1,7 @@
+address	leaf / unit	verdict	reason
+0062aa70 0062ab00	CWorld::EAControlledCreatureStopSneaking / StartSneaking	NOT RUN (context)	callers of 0x00746EB0 (runs/stl gives them ?IsAbleToSneak@CTCStealth@@QBE_NXZ to bind); 140 / 149 B: player lookup 0x0049D850 / 0x00487DC0, IS_THING_ALIVE, TCI_STEALTH LowerBound, IsSneaking +0x0F, action ctors 0x0062D7F0 / 0x0062D740, SetCurrentAction 0x006644F0, ~CCreatureActionBase 0x00693EF0
+0067d6b0	CPersistContext::TransferVectorOfSubComponents<CBlurredAttitudesDef>	NOT RUN (context)	NAME_FIXES 1: the binder of the made-up ?resize@?$vector@VCBlurredAttitudesDef@@@@QAEXJ@Z at 0x0067D610; needs a port off its row-local CBlurredAttitudesDef stand-in
+0062cbb0 00404c70 0062a180 00cb48a0 00cb3570	scope item 3	NOT RUN (context)	673 B / DXUT ImeUi (2,160 + 348 B callees) / 1,492 B
+013b8a98 013b8aac	PRIORITY def7 / def8 data-global respells	NOT RUN (context)	every landed emitter of the other spelling moves (multi-row campaigns)
+(R1 follow-up)	def side	PARTLY RUN	0x00430430 / 0x00431DF0 done (runs/ctl, runs/fe); CBlurredAttitudesDef kept declared (RULINGS 3); the rest of R1_OPTIN_LIST.tsv not reviewed
+00431e40	??_GCFrontEndDef@@UAEPAXI@Z (landed)	FOLLOW-UP (found)	its object emits a pre-existing 11-insn ??0CFrontEndDef copy (runs/fe evidence/CENSUS.tsv); an Option S thin row of the Alloc 0x00433080 would close it

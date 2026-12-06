@@ -1,17 +1,12 @@
-#pragma optimize("t", on)
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-// Naming (NF423 gen, 2026-11-25): the callee 0x00450BA0 now binds its PDB spelling ??1CThingComponentSet@@QAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?DestructMember_00450ba0@@YIXPAX@Z.
-class CThingComponentSet { public: ~CThingComponentSet(); };
-void* __fastcall CThingBaseDef_CompositeScalarDeletingDestructor(void* def, int, unsigned int flags)
-{
-    reinterpret_cast<CThingComponentSet*>(static_cast<unsigned char*>(def) + 57)->CThingComponentSet::~CThingComponentSet();
-    ((CParentDefClassBase*)(def))->CParentDefClassBase::~CParentDefClassBase();
-    if (flags & 1)
-        operator delete(def);
-    return def;
-}
+// CThingBaseDef::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: the implicit ~CThingBaseDef
+//   expanded inline (~CThingComponentSet 0x00450BA0 on the Components member at +0x39, then ~CParentDefClassBase 0x00430300), then operator delete
+//   when bit 0 of flags is set; returns this
+// Leaf: ??_GCThingBaseDef@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00677360, 38 bytes (+ int3 padding to 40), thiscall, `ret 4`; slot 0 of vftable ??_7CThingBaseDef@@6B@ 0x0125B664.
+// Name (agent DEF13, 2026-12-06, PRIORITY def14): Ego_r.pdb ??_GCThingBaseDef@@UAEPAXI@Z (one PDB set: proven; FableWin.pdb names the slot's
+//   ??_ECThingBaseDef@@UAEPAXI@Z, VC7.1's weak alias of ??_G) and the retail RTTI vftable placement. Was the free stand-in
+//   ?CThingBaseDef_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z over a qualified ~CThingComponentSet / ~CParentDefClassBase call pair.
+// Model: Option S thin row (the 0x004303F0 pattern): the landed owner 0x006772D0 (??0CThingBaseDef@@QAE@XZ, engine/CThingBaseDef.h over
+//   CParentDefClassBase.h; ~CThingBaseDef compiler-generated in both PDBs) stores the vptr, so its TU emits ??_7CThingBaseDef@@6B@ and this slot-0
+//   ??_G as a pick-any COMDAT, already in retail's 38-byte form (byte compare 0 diffs; the owner is unchanged).
+#include "../src/compiled/00/67/CThingBaseDef_CThingBaseDef_006772d0.cpp"

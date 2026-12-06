@@ -1,0 +1,7 @@
+# symeq.py on the graded new objects (lvw_new_st)
+0553e1ab9cc8 insns=19 00679560.obj ?clear@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpi
+8ac65f869704 insns=19 00679560.obj ?clear@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpi
+nosym        insns=0 00679560.obj ?_M_erase@?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4E
+nosym        insns=0 00679560.obj ?_M_erase@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4E
+f476d3e250ae insns=12 00679560.obj ??1CParentDefClassBase@@UAE@XZ
+954b80ceb747 insns=19 00679560.obj ??_GCParentDefClassBase@@UAEPAXI@Z

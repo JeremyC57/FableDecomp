@@ -42,6 +42,12 @@ public:
     virtual void Copy(const CDefClassBase*);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_COPINIONREACTIONMANAGERDEF_DTOR_DECL
+    // Opt-in (agent DEF12, 2026-12-06, row 0x00679560): declaration only, no layout change. Both PDBs mark ~COpinionReactionManagerDef user-declared
+    // (public virtual); out of line at 0x00678460 (landed row, Leaf ??1COpinionReactionManagerDef@@UAE@XZ), called by retail ??_G 0x0067C570.
+public:
+    virtual ~COpinionReactionManagerDef();                               // 0x00678460
+#endif
 };
 FABLE_STATIC_ASSERT_AT(905,offsetof(COpinionReactionManagerDef,Matches)==0xa8);
 FABLE_STATIC_ASSERT_AT(906,offsetof(COpinionReactionManagerDef,FrequencyTraits)==0x324);

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00679560	ACCEPT	??0COpinionReactionManagerDef@@QAE@XZ	??0COpinionReactionManagerDef@@QAE@XZ	R522-7 PORT (PRIORITY def14 orm): row-local chain -> shared headers + two add-only opt-ins (CReactionFrequencyTraitsArray.h _CTOR, COpinionReactionManagerDef.h _DTOR_DECL) + FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY; RELOCATION_MATCH PASS strict; 2 NEQ pick-any clear copies symeq-identical to the landed 0x00678460's (NF532-4)

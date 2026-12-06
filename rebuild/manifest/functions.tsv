@@ -1155,7 +1155,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004303f0	`scalar deleting destructor'	CParentDefClassBase	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\43\0x004303F0_global_CMemoryBlock_Destructor.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\global_CMemoryBlockDestructor_004303f0.cpp
 00430430	CControlsDef	CControlsDef	__thiscall	undefined	1	CBlurredAttitudesDef *	0	yes	accepted									
 00430470	GetSizeofClass	CControlsDef	__thiscall	ulong	1	CControlsDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CControlsDef_GetSizeofClass_00430470.cpp
-00430480	`scalar_deleting_destructor'	CControlsDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CLandscapeBackgroundPatch_vectordeletingdestructor_00430480.cpp
+00430480	`scalar deleting destructor'	CControlsDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CLandscapeBackgroundPatch_vectordeletingdestructor_00430480.cpp
 004304a0	~CControlsDef	CControlsDef	__thiscall	void	1	CCompressedMemoryDataInputStream *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\43\CCompressedMemoryDataInputStream_CCompressedMemoryDataInputStream_004304a0.cpp
 004304e0	CUIMiscThingsDef	NUISystem::CUIMiscThingsDef	__thiscall	undefined	1	CUIMiscThingsDef *	0	yes	accepted									
 004308f0	GetSizeofClass	NUISystem::CUIMiscThingsDef	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -13459,7 +13459,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00631420	~CRetailTree_erase00630d90	CRetailTree_erase00630d90	unknown	undefined	0		0	yes	accepted									
 006314b0	GetSizeofClass	NUISystem::CUIDef	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006314c0	__copy	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00631510	`scalar_deleting_destructor'	NUISystem::CUIDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\63\CLandscapeBackgroundPatch_vectordeletingdestructor_00631510.cpp
+00631510	`scalar deleting destructor'	NUISystem::CUIDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\63\CLandscapeBackgroundPatch_vectordeletingdestructor_00631510.cpp
 00631560	UninitCopy_CElement124_006250b0_00631560	_global	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00631590	_M_allocate_and_copy<NUISystem::CUIStateDef const *>	std::vector<NUISystem::CUIStateDef, std::allocator<NUISystem::CUIStateDef>>	unknown	undefined	0		0	yes	accepted									
 006315e0	operator=	std::vector<NUISystem::CUIStateDef, std::allocator<NUISystem::CUIStateDef>>	unknown	undefined	0		0	yes	accepted									
@@ -15086,7 +15086,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00676be0	Transfer	CThingBaseDef	__thiscall	void	2	CThingBaseDef *,CPersistContext &	1	yes	accepted									
 006772d0	CThingBaseDef	CThingBaseDef	__thiscall	undefined	1	CThingBaseDef *	0	yes	accepted									
 00677350	GetSizeofClass	CThingBaseDef	__thiscall	ulong	1	CThingBaseDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\CThingBaseDef_GetSizeofClass_00677350.cpp
-00677360	`scalar_deleting_destructor'	CThingBaseDef	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\CEngineSubPrimitiveText_scalardeletingdestructor_00677360.cpp
+00677360	`scalar deleting destructor'	CThingBaseDef	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\CEngineSubPrimitiveText_scalardeletingdestructor_00677360.cpp
 00677390	Copy	CThingBaseDef	__thiscall	CThingBaseDef *	2	CThingBaseDef *,CThingBaseDef *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\67\CThingBaseDef_CopyCThingBaseDefUAEXPBVCDefClassBaseZ_00677390.cpp
 006773f0	Transfer	CActionUseDef	__thiscall	void	2	CActionUseDef *,CPersistContext &	1	yes	accepted									
 00677520	`scalar deleting destructor'	CReactionMatch	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -19951,7 +19951,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00746ce0	`scalar_deleting_destructor'	CTCBed	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CLandscapeBackgroundPatch_vectordeletingdestructor_00746ce0.cpp
 00746d00	~CTCBed	CTCBed	__thiscall	void	1	C3DAnimationBlendState *	1	yes	accepted									
 00746db0	GetStabPosOnThing	NStealth	__fastcall	C3DVector	1	CThing *	1	yes	accepted									
-00746eb0	EditWorldUpdate	CThingPlayerCreature	__thiscall	bool	1	CThingPlayerCreature *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CThingPlayerCreature_EditWorldUpdate_00746eb0.cpp
+00746eb0	IsAbleToSneak	CTCStealth	__thiscall	bool	1	CThingPlayerCreature *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CThingPlayerCreature_EditWorldUpdate_00746eb0.cpp
 00746ec0	GetPositionToMoveToForStabOn	CTCStealth	unknown	undefined	0		0	yes	accepted									
 00747020	GetSneakingSpeed	CTCStealth	__thiscall	float	2	CMap *,float	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\DrawGetSeaLevel_DrawGetSeaLevel_00747020.cpp
 00747030	SetActionPermittedToSneak	CTCStealth	__thiscall	void	1	CAIStateGroup_BuyFromSeller *	1	yes	accepted									

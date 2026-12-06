@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00432180	ACCEPT	?Alloc@CControlsDef@@SIPAVCDefClassBase@@XZ	?Alloc@CControlsDef@@SIPAVCDefClassBase@@XZ	R522-7 PORT (PRIORITY def14 R1 form): row-local novtable chain with a declared inline ctor -> shared CParentDefClassBase.h, CControlsDef declared here with no ctor (both PDBs: compiler-generated); RELOCATION_MATCH PASS strict; its object emits 0x00430430 / 0x00430480 / 0x004304A0 in retail form
+00430430	ACCEPT	??0CControlsDef@@QAE@XZ	??0CControlsDef@@QAE@XZ	R1 form (def12_pdcbG ruling 4): Option S thin row of 0x00432180, no ctor declaration; RELOCATION_MATCH PASS strict
+00430480	ACCEPT	?ScalarDeletingDestructor@CControlsDef@@QAEPAXI@Z	??_GCControlsDef@@UAEPAXI@Z	PRIORITY def14 respell: FableWin ??_G spelling (one PDB set: proven), slot 0 of ??_7CControlsDef@@6B@; Option S thin row of 0x00432180; RELOCATION_MATCH PASS strict

@@ -34061,7 +34061,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00746eb0'
-        Module = 'CThingPlayerCreature'
+        Module = 'CTCStealth'
         Source = '00/74/CThingPlayerCreature_EditWorldUpdate_00746eb0.cpp'
         TestSource = '00/74/CThingPlayerCreature_EditWorldUpdate_00746eb0_test.cpp'
         PassPattern = '00746eb0_TEST PASS'
