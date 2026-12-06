@@ -1,0 +1,2 @@
+address	wrong landed spelling	right spelling	sources
+013b8a20	?g_thingCount@@3JA	?NoThings@CThing@@2JA	Ego_d carved PUB32 (one PDB set; the only @CThing@@2JA public static long in the three sets) + usage: the image references 0x013B8A20 exactly twice, `inc` in the CThing ctor 0x004C9110 and `dec` in the dtor 0x004C831C (a live-thing count), between the CThing statics PCurrentThingManager 0x013B8A1C and TCsToBeRemoved 0x013B8A24. Respell lands with rsC (binder 0x004C9030) and needs a CThing.h static-member opt-in

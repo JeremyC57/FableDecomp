@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?OnLevelUnload@CThing@@QAEXXZ -> ?OnLevelUnload@CThing@@UAEXXZ	004c77d0	00833ba0	agent BEH14 rsL: binder 0x00833BA0 respelt with its callee 0x004C77D0 (RENAME_MAP.tsv; object identical)

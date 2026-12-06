@@ -37,7 +37,7 @@ class CAIBrain { public:
 
 class CThing { public:
     virtual void v00();
-    void OnLevelUnload();                           // 0x004C77D0 (base implementation)
+    virtual void OnLevelUnload();                   // 0x004C77D0 (base implementation; Ego_r + FableWin ?OnLevelUnload@CThing@@UAEXXZ, slot 43)
 };
 
 class CThingAICreature : public CThing { public:

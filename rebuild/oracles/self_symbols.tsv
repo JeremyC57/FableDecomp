@@ -2727,14 +2727,14 @@ address	symbol	status	leaf_given
 004c7000	?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 004c72d0	?SaveSerialiseCreatableTCs@CThing@@QAEXAAVCCharString@@@Z	RELOCATION_MATCH	SaveSerialiseCreatableTCs
 004c73b0	?DeleteArray_004c73b0@@YIXPAX@Z	RELOCATION_MATCH	DeleteArray_004c73b0
-004c7470	?ValidateThing@CThing@@QAE_NJ@Z	MATCH	ValidateThing
+004c7470	?ValidateThing@CThing@@UBE_NAAVCCharString@@@Z	MATCH	?ValidateThing@CThing@@UBE_NAAVCCharString@@@Z
 004c74b0	?DrawGetEditDrawInfo@CThing@@QAE_NPAUCEditContext@@PAUSEditDrawInfo@@@Z	RELOCATION_MATCH	DrawGetEditDrawInfo
 004c74f0	?SetCurrentThingManager@@YIXPAX@Z	RELOCATION_MATCH	SetCurrentThingManager
 004c7500	?IsFreeForDeletion@CThing@@QBE_NXZ	MATCH	?IsFreeForDeletion@CThing@@QBE_NXZ
-004c7540	?DrawPreparePrimitivesForRendering@CThing@@QAE_NPAUCRenderContext@@@Z	MATCH	DrawPreparePrimitivesForRendering
+004c7540	?DrawPreparePrimitivesForRendering@CThing@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	MATCH	?DrawPreparePrimitivesForRendering@CThing@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
 004c75a0	?Hook@T@@QAEXXZ	MATCH	sub_004c75a0
 004c7770	?SetAsGameStatePersisted@@YIXPAVCThing@@PAX_N@Z	MATCH	SetAsActivated
-004c77d0	?OnLevelUnload@CThing@@QAEXXZ	MATCH	OnLevelUnload
+004c77d0	?OnLevelUnload@CThing@@UAEXXZ	MATCH	?OnLevelUnload@CThing@@UAEXXZ
 004c7820	?SendMessageW@CThing@@QAEXPAUCMessage@@@Z	MATCH	SendMessageW
 004c7880	?SetAsGameStatePersisted@CThing@@QAEX_N@Z	MATCH	SetAsGameStatePersisted
 004c78f0	?IsRenderedThisFrame@CThing@@QAE_NXZ	MATCH	IsRenderedThisFrame
@@ -2798,7 +2798,7 @@ address	symbol	status	leaf_given
 004ccc30	??1list_T_004ccc30@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_004ccc30@std@@
 004cd0c0	??$__linear_insert@PAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@U12@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@std@@YIXPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@0@0U10@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@Z	RELOCATION_MATCH	??$__linear_insert@
 004cd130	?SortHeap_004cd130@@YIXPAUSPair@@0USLess@@@Z	RELOCATION_MATCH	pair<ETCInterfaceType,CTCBase*>*,CKeyPairCompareLess<ETCInterfaceType,CTCBase*>>
-004cd1a0	?SerialiseGameState@CThing@@QAE_NH@Z	MATCH	SerialiseGameState
+004cd1a0	?SerialiseGameState@CThing@@UAE_NAAVCPersistContext@@@Z	MATCH	?SerialiseGameState@CThing@@UAE_NAAVCPersistContext@@@Z
 004cd2a0	??0CPairVectorWithFlag@@QAE@XZ	MATCH	??0CPairVectorWithFlag
 004cd2b0	??0CPairVectorWithFlag@@QAE@ABU0@@Z	RELOCATION_MATCH	??0CPairVectorWithFlag
 004cd2d0	?push_back@CPointerRecordList@@QAEXABUSPointerRecord@@@Z	RELOCATION_MATCH	push_back

@@ -1720,3 +1720,5 @@ date	account	item	kind	status	note
 2026-12-06	A	BEH13 landed: rsU (CThing unit) + b1 (CThing::Alloc), rsG (2), rsW (3); rsC held	naming	done	coordinator landed batches/2026-12-06_landing_beh13_*
 2026-12-06	A	DEF10 runs sheatheG (3) and gsr (1); pdcbG, 0x0062D190, 0x00857D10 held	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF10 landed: sheatheG (3), gsr (1); pdcbG, 0x0062D190, 0x00857D10 held	naming	done	coordinator landed batches/2026-12-06_landing_def10_*
+2026-12-06	A	BEH14 runs rsV (3 CThing slot ports) and rsL (OnLevelUnload + binder); rsC staged headers not landed	naming	done	agent finished; coordinator lands
+2026-12-06	A	BEH14 landed: rsV (3), rsL (2)	naming	done	coordinator landed batches/2026-12-06_landing_beh14_*

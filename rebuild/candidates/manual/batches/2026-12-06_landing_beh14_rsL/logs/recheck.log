@@ -1,0 +1,10 @@
+addr       parity           behav  name
+004c77d0   MATCH            PASS   OnLevelUnload
+00833ba0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00833ba0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00833ba0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+00833ba0   RELOCATION_MATCH PASS   OnLevelUnload
+
+WINS: 2
+  004c77d0 MATCH CThing::?OnLevelUnload@CThing@@UAEXXZ
+  00833ba0 RELOCATION_MATCH CThingAICreature::?OnLevelUnload@CThingAICreature@@UAEXXZ

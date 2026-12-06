@@ -2780,7 +2780,7 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?OnPropertyChanged@CThingCreature@@QAEXJ@Z	004c9840	0082fe00
 ?Erase@CSuspenderSet@@QAEKABQAX@Z	00835960	00833a10
 ?InsertUnique@CSuspenderSet@@QAE?AUSSuspenderInsertResult@@ABQAX@Z	00835560	00833a10
-?OnLevelUnload@CThing@@QAEXXZ	004c77d0	00833ba0
+?OnLevelUnload@CThing@@UAEXXZ	004c77d0	00833ba0
 ?Destroy_00834970@@YIXPAX@Z	00834970	00834d30
 ??_7CAnimFilterAnyGroup@@6B@	0127261c	008350d0
 ?CActiveFile_sub_834F90@@YIXPAUCActiveFile@@@Z	00834f90	00835120

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+004c7470   MATCH            PASS   ValidateThing
+004c7540   MATCH            PASS   DrawPreparePrimitivesForRendering
+004cd1a0   MATCH            PASS   SerialiseGameState
+
+WINS: 3
+  004c7470 MATCH CThing::?ValidateThing@CThing@@UBE_NAAVCCharString@@@Z
+  004c7540 MATCH CThing::?DrawPreparePrimitivesForRendering@CThing@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z
+  004cd1a0 MATCH CThing::?SerialiseGameState@CThing@@UAE_NAAVCPersistContext@@@Z

@@ -353,7 +353,6 @@ T1	other	CTCAIScratchpad	6	12	engine/CTCAIScratchpad.h	008ae660 013bae1d 013bae1
 T1	other	CUserProfileManager	6	6	engine/CUserProfileManager.h	00406cc0 004071c0 00407370 00407cd0 0040a740 0040d2a0
 T1	other	GetAllThingsInRoughArea	6	7		0063fd40 007197c0 00725f10 008e3eb0 0091a750 00978250
 T1	other	set	6	13		004ad460 004ad4a0 00514400 00738dc0 00826000 00ad3a10
-T1	other	CCombatActionBase	5	11	engine/CCombatActionBase.h	008562f0 008571c0 00857520 00859a20 00859ef0
 T1	other	CModeBase	5	14		00739e20 0073a760 0073a7d0 0073ac50 012673cc
 T1	other	CQuestManager	5	6	engine/CQuestManager.h	004af670 004b0160 004b1d30 004b2ca0 004b4260
 T1	other	CScriptThing	5	29	engine/CScriptThing.h	004aa840 004abe90 007046d0 01238c8c 0143e8e0
@@ -364,6 +363,7 @@ T1	other	pair	5	9		004d9d2f 0059256c 00592dfb 005930f3 00cba700
 T1	other	remove_if	5	5		004b91a0 004b9250 00711800 007118c0 0073e790
 T1	other	CBaseIntelligentPointer	4	50		00a01b10 00a01b50 00a01b90 00a01c10
 T1	other	CChangingStateComponent	4	8		0052c730 0052cab0 0052ccf0 0052cf40
+T1	other	CCombatActionBase	4	10	engine/CCombatActionBase.h	008571c0 00857520 00859a20 00859ef0
 T1	other	CPlayerGui	4	6	engine/CPlayerGui.h	004374d0 00438010 00438440 00438570
 T1	other	CResource	4	5	engine/CResource.h	009fbec0 009fbf20 009fbf70 009fc550
 T1	other	CScreenEffectPriorityStack	4	6		00880e50 008814c0 00881690 00881780
@@ -5980,7 +5980,6 @@ T3	emit ??_GCCombatSequenceGeneric@@UAEPAXI@Z	(none)	1	1		006f1750
 T3	emit ?IsToFaceTargetAtStart@CCreatureAction_ScreamerDrainAttack@@UBE_NXZ	(none)	1	1		006f5550
 T3	emit ?IsToFaceTarget@CCreatureAction_ScreamerDrainAttack@@UBE_NXZ	(none)	1	1		006f5560
 T3	emit ?GetAnimationTransitionInTime@CCreatureAction_ScreamerDrainAttack@@UBEJXZ	(none)	1	1		006f5570
-T3	emit ?IsUsingAnimationMovement@CCombatAction_GenericStrikeResponseBase@@MBE_NXZ	(none)	1	1		006f5700
 T3	emit ??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z	(none)	1	1		006f7e40
 T3	emit ??_ECCombatAction_StrikeResponseMazeDoForcePush@@UAEPAXI@Z	(none)	1	1		006f7ec0
 T3	emit ??_GCCombatAction_StrikeResponseScorpionKing@@UAEPAXI@Z	(none)	1	1		006f7f00
@@ -7547,7 +7546,6 @@ T3	emit ?WaitForEntityToFinishPerformingTasks@CScriptGameResourceObjectScriptedT
 T3	emit ?Wait@CScriptGameResourceObjectScriptedThingBase@@UAEXM@Z	S	1	1		007e7480
 T3	emit ?EventScanEnd@CJoystick@@MBEXPAVCInputEventScanInfo@@@Z	S	1	1		009e41c0
 T3	emit ??_GCCreatureAction_JackScream@@UAEPAXI@Z	SPairCMember_0062e900CountedPointer_00977440	1	1		00977440
-T3	emit ??_ECCreatureAction_SheatheItemToInventory@@UAEPAXI@Z	SPairCPhysicsMeshInfoCountedPointer_006a08f0	1	1		006a08f0
 T3	emit ??_GCCreatureAction_SitDown@@UAEPAXI@Z	SPairCPhysicsMeshInfoCountedPointer_008ac330	1	1		008ac330
 T3	emit ?OnActivate@CAIStateGroup_MazeShieldedChase@@UAEXXZ	ShieldMethods	1	1		009547d0
 T3	emit ?FrameEnd@CEngineSimulationManager@@UAEXABVCEngineComponentParams@@@Z	SimulationListsNative	1	1		00b819e0

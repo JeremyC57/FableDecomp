@@ -12,14 +12,13 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 654 new tier-1 / 1b rows and 187 respells / ports (latest: DEF10's SheatheItemToInventory deleting
-  destructor unit and the GenericStrikeResponseBase port, `batches/2026-12-06_landing_def10_*`). Known functions 58,184 / 58,509; original
-  catalog unchanged; agree_pdb 33,447. Naming: today's new rows all track as agree_pdb; one descriptive name (0x013BAFF0 static). COMDAT
-  identity proofs use `coordinator/symeq.py` (GOTCHAS 2026-12-06).
+- **Landed so far (2026-12-06):** 654 new tier-1 / 1b rows and 192 respells / ports (latest: BEH14's four CThing vftable-slot ports and a
+  binder, `batches/2026-12-06_landing_beh14_*`). Known functions 58,184 / 58,509; original catalog unchanged; agree_pdb 33,451. Naming:
+  today's new rows all track as agree_pdb; one descriptive name (0x013BAFF0 static). COMDAT identity proofs use `coordinator/symeq.py`.
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
-- **Running:** BEH14 (brief `BRIEF_BEH14.md`). DEF11 (brief `BRIEF_DEF11.md`): pdcbG as a unit with the CUIDef ctors, 0x0085C190, the CWorld
-  rows, 0x0062CBB0, DXUT ImeUi, 0x0062A180 / 0x0062AA70 / 0x0062AB00, 0x013B8A98 / 0x013B8AAC.
+- **Running:** DEF11 (brief `BRIEF_DEF11.md`). BEH15 (brief `BRIEF_BEH15.md`): CThing slots 15 / 41 / 44, then rsC with BEH14's staged
+  CThing.h / CClass.h opt-ins and NoThings; vtgate2 retail-length fix; 0x00970610 / 0x0095B280; the remaining behaviour rows.
 - **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,
   relocations included, to one a landed object already carries (RN-DEF6-1, RN-DEF3-4, RN-DEF4-2); a leaf-referenced NEQ copy holds a row
   even for a spelling-only change (RN-W2B-1, RN-DEF3-1, RN-DEF4-1). land_check `land` writes rows before TABLE_CHANGES (GOTCHAS). Every `??_7` a row emits, base vftables

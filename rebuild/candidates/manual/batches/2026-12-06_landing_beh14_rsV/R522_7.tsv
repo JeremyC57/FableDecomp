@@ -1,0 +1,6 @@
+address	run	kind	note
+004cd1a0	rsV	port	row-local stand-in CThing (QAE, int arg) removed; engine/CThing.h ORIGINAL_VTABLE (no header change)
+004c7470	rsV	port	row-local CThing / CTCBase / pair models removed; engine/CThing.h ORIGINAL_VTABLE + engine/CTCBase.h _SERIALISE
+004c7540	rsV	port	row-local CThing / CTCDriverBase models removed; engine/CThing.h ORIGINAL_VTABLE + _TCDRIVER, engine/CTCDriverBase.h
+004c77d0	rsL	port	row-local CThing / CTCBase / pair models removed; engine/CThing.h ORIGINAL_VTABLE + engine/CTCBase.h _SERIALISE
+00833ba0	rsL	rename	binder: `virtual` added to the callee declaration in a local CThing model that already has its vptr (no layout / member / slot change); object identical under RENAME_MAP

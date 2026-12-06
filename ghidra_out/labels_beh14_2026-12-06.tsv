@@ -1,0 +1,5 @@
+address	name	evidence
+004cd1a0	CThing::SerialiseGameState	Landed self (Ego_r + FableWin), landing_beh14
+004c7470	CThing::ValidateThing	Landed self (Ego_r + FableWin), landing_beh14
+004c7540	CThing::DrawPreparePrimitivesForRendering	Landed self (Ego_r + FableWin), landing_beh14
+004c77d0	CThing::OnLevelUnload	Landed self (Ego_r + FableWin), landing_beh14

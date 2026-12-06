@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+004cd1a0	ACCEPT	?SerialiseGameState@CThing@@QAE_NH@Z	?SerialiseGameState@CThing@@UAE_NAAVCPersistContext@@@Z	agent BEH14 port (R522-7): row-local stand-in CThing (QAE, int) removed; on engine/CThing.h FABLE_RETAIL_CTHING_ORIGINAL_VTABLE (slot 3, Ego_r + FableWin spelling)
+004c7470	ACCEPT	?ValidateThing@CThing@@QAE_NJ@Z	?ValidateThing@CThing@@UBE_NAAVCCharString@@@Z	agent BEH14 port (R522-7): row-local CThing / CTCBase / pair models removed; engine/CThing.h ORIGINAL_VTABLE + engine/CTCBase.h (_SERIALISE IsToBeRemoved); slot 18, Ego_r + FableWin spelling
+004c7540	ACCEPT	?DrawPreparePrimitivesForRendering@CThing@@QAE_NPAUCRenderContext@@@Z	?DrawPreparePrimitivesForRendering@CThing@@UAE_NABVCEnginePrimitivePrepareInfo@@@Z	agent BEH14 port (R522-7): row-local CThing / CTCDriverBase models removed; engine/CThing.h ORIGINAL_VTABLE + _TCDRIVER, engine/CTCDriverBase.h; slot 36, Ego_r + FableWin spelling

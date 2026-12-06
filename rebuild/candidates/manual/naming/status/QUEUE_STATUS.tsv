@@ -10645,7 +10645,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13485	nf323	008601b0	?IsPreventingNormalMovement@CCreatureAction_GetUpFromSitting@@UBE_NXZ	no_binding	
 13486	nf323	0062d7c0	?IsPreventingNormalMovement@CCreatureAction_StartSneaking@@UBE_NXZ	closed	
 13487	nf323	0062d860	?IsPreventingNormalMovement@CCreatureAction_StopSneaking@@UBE_NXZ	closed	
-13488	nf323	008562f0	?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	partial	?virtual_tgt@GS@@QAEDXZ
+13488	nf323	008562f0	?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	closed	
 13489	nf323	00941bb0	?IsUsingAnimationMovement@CCreatureAction_PlayHopscotch@@UBE_NXZ	closed	
 13490	nf323	008562e0	?IsVitalStrike@CCombatActionBase@@MBE_NXZ	closed	
 13491	nf323	008b6530	?OnAnimationLoaded@CCreatureAction_GetUpFromSitting@@UAEXXZ	closed	
@@ -11111,10 +11111,10 @@ line	tag	address	correct_symbol	status	other_spellings
 14008	PRIORITY def11	00856190	?IsActionReadyForInterruptionByMovement@CCombatActionBase@@UBE_NABVC3DVector@@@Z	closed	
 14009	PRIORITY def11	008562d0	?IsBlockCounter@CCombatActionBase@@MBE_NXZ	closed	
 14010	PRIORITY def11	008562e0	?IsVitalStrike@CCombatActionBase@@MBE_NXZ	closed	
-14011	PRIORITY def11	008562f0	?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	partial	?virtual_tgt@GS@@QAEDXZ
+14011	PRIORITY def11	008562f0	?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	closed	
 14012	PRIORITY def11	00856300	?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ	closed	
 14013	PRIORITY def11	00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@XZ	open	GetWeaponTrailUsedInStrikeAction
-14014	PRIORITY def11	006a08f0	??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z	no_binding	
+14014	PRIORITY def11	006a08f0	??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z	closed	
 14016	PRIORITY def11	006924b0	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z	partial	?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z
 14017	PRIORITY def11	00668610	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z	closed	
 14018	PRIORITY beh11	00917050	?GetPNearestFreeLogPile@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@@XZ	partial	?GetPLogPile@CAIStateGroup_ThrowLogsOnFire@@QAEPAVCThing@@XZ
@@ -11130,3 +11130,4 @@ line	tag	address	correct_symbol	status	other_spellings
 14028	PRIORITY beh12	008fff58	??_GCAIStateGroup_CleanWork@@UAEPAXI@Z	closed	
 14029	PRIORITY beh12	008fff18	??_GCAIStateGroup_CleanHouse@@UAEPAXI@Z	closed	
 14030	PRIORITY beh13	013b8a20	?NoThings@CThing@@2JA	open	?g_thingCount@@3JA
+14031	PRIORITY def12	01230ba0	??_7CDefPointeeBase@@6B@	partial	?CHairCardDef_vftable@@3QAXA || ?CPhysicsDef_vftable@@3QAXA || ?CTCInventoryItem_vftable@@3QBXB || ?CThingMultiArrowShotDef_vftable@@3PBXB || ?HHQ_vtbl@@3HA || ?PTR__vector_deleting_destructor__01230ba0@@3PAXA || ?WaypointDestroyVtbl_01230ba0@@3QBQAXB || ?g_CAICreatureWillPowerIndicatorDef_vftable@@3QAXA || ?g_CActivateQuestDef_vftable@@3QAXA || ?g_CBedDef_vftable@@3QAXA || ?g_CBettingDef_vftable@

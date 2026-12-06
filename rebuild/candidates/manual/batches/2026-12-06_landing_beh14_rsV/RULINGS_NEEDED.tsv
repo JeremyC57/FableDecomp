@@ -1,0 +1,3 @@
+question	rows blocked
+1. vtgate2 RETAIL_LONGER on ??_7CThing is a false positive: the dword after slot 45 (0x01239B74) is 0x00444E45 = the bytes "END\0" (a string; 7 references to 0x01239B74; the following dwords spell "DefinitionSubType"), not a slot. Retail CThing has 46 slots (0..45), the ORIGINAL_VTABLE model's count. Accept the RETAIL_LONGER line for ??_7CThing on this proof (or narrow vtgate2: a next dword that is not an instruction start / is printable ASCII)?	rsC 0x004C9030 (when built)
+2. R522-7: is adding `virtual` to a callee declaration in a binder's row-local model that already has a vptr (QAE -> UAE, no new vptr / member / slot / layout) a rename (as rsL 0x00833BA0 is filed) or a port?	rsL 0x00833BA0 (and the same shape for binders 0x007040E0 / 0x00839080)
