@@ -41088,3 +41088,6 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ??0CAIStateGroup_BoastingCrowdMember@@QAE@XZ	009010c4	00902aa0
 ??0CAIStateGroup_SleepOnFloor@@QAE@XZ	0090181d	00902c13
 ??0CAIStateGroup_MinionBehaviourSad@@QAE@XZ	00902825	00902e25
+??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@@Z	007413c0	00742c10
+??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z	0073fc10	007426f0
+??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z	0073ff70	00742770

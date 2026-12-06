@@ -409395,6 +409395,27 @@ $catalog = @(
         TestSource = '00/90/CAIStateGroupMinionBehaviourSad_Alloc_00902e25_test.cpp'
         PassPattern = '00902e25_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00742c10'
+        Module = 'NCreatureMode::CModeDrained'
+        Source = '00/74/NCreatureModeCModeDrained_Alloc_00742c10.cpp'
+        TestSource = '00/74/NCreatureModeCModeDrained_Alloc_00742c10_test.cpp'
+        PassPattern = '00742c10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007426f0'
+        Module = 'NCreatureMode::CModeCarryingPlateStand'
+        Source = '00/74/NCreatureModeCModeCarryingPlateStand_Alloc_007426f0.cpp'
+        TestSource = '00/74/NCreatureModeCModeCarryingPlateStand_Alloc_007426f0_test.cpp'
+        PassPattern = '007426f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742770'
+        Module = 'NCreatureMode::CModeSitFloor'
+        Source = '00/74/NCreatureModeCModeSitFloor_Alloc_00742770.cpp'
+        TestSource = '00/74/NCreatureModeCModeSitFloor_Alloc_00742770_test.cpp'
+        PassPattern = '00742770_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

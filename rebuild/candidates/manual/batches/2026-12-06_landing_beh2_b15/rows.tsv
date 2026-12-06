@@ -1,0 +1,4 @@
+address	module	name	length
+00742c10	NCreatureMode::CModeDrained	Alloc	34
+007426f0	NCreatureMode::CModeCarryingPlateStand	Alloc	31
+00742770	NCreatureMode::CModeSitFloor	Alloc	31

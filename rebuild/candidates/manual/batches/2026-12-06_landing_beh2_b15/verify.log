@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00742c10   RELOCATION_MATCH PASS   Alloc
+007426f0   RELOCATION_MATCH PASS   Alloc
+00742770   RELOCATION_MATCH PASS   Alloc
+
+WINS: 3
+  00742c10 RELOCATION_MATCH NCreatureMode::CModeDrained::?Alloc@CModeDrained@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007426f0 RELOCATION_MATCH NCreatureMode::CModeCarryingPlateStand::?Alloc@CModeCarryingPlateStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00742770 RELOCATION_MATCH NCreatureMode::CModeSitFloor::?Alloc@CModeSitFloor@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+
+LANDED 3 wins into src/compiled + tests + catalog + oracle
+  NCreatureModeCModeDrained_Alloc_00742c10
+  NCreatureModeCModeCarryingPlateStand_Alloc_007426f0
+  NCreatureModeCModeSitFloor_Alloc_00742770

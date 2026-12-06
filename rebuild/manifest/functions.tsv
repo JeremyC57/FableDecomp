@@ -58233,3 +58233,6 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00902aa0	CAIStateGroup_BoastingCrowdMember::Alloc	CAIStateGroup_BoastingCrowdMember	unknown	undefined	0		0			discovered	function_partition							
 00902c13	CAIStateGroup_SleepOnFloor::Alloc	CAIStateGroup_SleepOnFloor	unknown	undefined	0		0			discovered	function_partition							
 00902e25	CAIStateGroup_MinionBehaviourSad::Alloc	CAIStateGroup_MinionBehaviourSad	unknown	undefined	0		0			discovered	function_partition							
+00742c10	NCreatureMode::CModeDrained::Alloc	NCreatureMode::CModeDrained	unknown	undefined	0		0			discovered	function_partition							
+007426f0	NCreatureMode::CModeCarryingPlateStand::Alloc	NCreatureMode::CModeCarryingPlateStand	unknown	undefined	0		0			discovered	function_partition							
+00742770	NCreatureMode::CModeSitFloor::Alloc	NCreatureMode::CModeSitFloor	unknown	undefined	0		0			discovered	function_partition							
