@@ -5,19 +5,20 @@ naming debt, the order of work). This session's details: `docs/journal/2026-11/2
 of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the end of `docs/pipeline/GOTCHAS.md`. Agent rules:
 `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md`. The 2026-11-01 page is at the end of
 `docs/journal/HANDOFF_ARCHIVE.md`.
-## Account A, 2026-12-06 (tier-1 Alloc factories: two agents, round one landed)
+## Account A, 2026-12-06 (tier-1 Alloc factories: two agents, rounds landing)
 - **Owner (2026-12-06): "Start with two agents opus 5.5 high"** on the referenced queue's tier 1 (530 `Alloc` factories). Agents DEF
   (def classes) and BEH (state groups, modes, scripts, things), disjoint header sets; plan in `pending/2026-12-06_alloc_factories/`.
 - **Round one landed:** BEH 50 + DEF 48 new rows, 77 add-only header opt-ins, 1,058 includers regraded PASS. Known functions 57,629 / 57,954;
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 358 new tier-1 / 1b rows and 56 respells (standbase, modeunits, and DEF's scratchpad / recentre /
-  close runs). Known functions 57,889 / 58,214; original catalog unchanged; agree_pdb 33,354. Records: `batches/2026-12-06_landing_*`.
-- **Running:** DEF round five (respell runs 0x005AC0FE OpenActualWantedInventoryPC, GetPlayer 0x0049D850, RemoveFromInterface
-  0x00A0D2D0, RunTextCommand 0x009EC710; then tier 1b outside BEH's header set). BEH2 (fresh agent replacing BEH, whose context ran out;
-  brief `pending/2026-12-06_alloc_factories/BRIEF_BEH2.md`): 6 tier-1 rows, 15 no-header state groups, 8 hold-out ctor units, CModeBase port.
-  115 tier-1b rows in BEH's header set wait for BEH2 (`batches/2026-12-06_landing_def4/T1B_FOR_BEH.tsv`).
+- **Landed so far (2026-12-06):** 392 new tier-1 / 1b rows and 64 respells (latest: DEF round five, runs wanted / getplayer /
+  runtextcommand + b14, `batches/2026-12-06_landing_def5_*`). Known functions 57,923 / 58,248; original catalog unchanged; agree_pdb
+  33,363. Records: `batches/2026-12-06_landing_*`.
+- **Running:** BEH3 (fresh agent; brief `pending/2026-12-06_alloc_factories/BRIEF_BEH3.md`) on the 115 tier-1b rows in BEH's header set
+  (`batches/2026-12-06_landing_def4/T1B_FOR_BEH.tsv`). DEF round six: the removefrominterface run (0x00A0D2D0 + 0x00A0D3D0, waits on the
+  T3 nf303 census: STANDIN 1, WRONGCLASS 12), respell runs for the six `PRIORITY def5` NAME_FIXES lines that hold tier-1b rows, its
+  HEADER_REQUESTS (CCreatureAction_Talk / ThrowGameObject / GiveItemToThing), and the 6 tier-1b rows not reached.
 - **Held:** R1 (owner: declared vs compiler-generated default ctors) gates the inline Alloc rows, R3's 11 and R5; u3 0x00848730 +
   0x0073FCE0 (+ Alloc 0x00742710) under RN-W2B-1; 0x00740340 (+ Alloc 0x00742850) under T3 nf455 b2h; 0x009D8690 MicroThreadReturn.
   Open follow-up: by FableWin's inline flag the 70 landed out-of-line level-script Alloc rows belong in the in-class form.
