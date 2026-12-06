@@ -449,6 +449,15 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CINVENTORYDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x0045BD24 CInventoryDef::Alloc): declarations only, no layout change. The out-of-line default constructor
+    // 0x004550AC (??0CInventoryDef@@QAE@XZ, Ego_r.pdb + FableWin.pdb; both PDBs' type records mark it compiler-generated, declared here per the
+    // tailjmp recipe of the 2026-12-06 Alloc brief, ruling requested in agent DEF NOTES) and ?Copy@CInventoryDef@@UAEXPBVCDefClassBase@@@Z, which
+    // the retail RTTI vftable placement (ghidra_out/labels_rtti_port.tsv) names at 0x0045A154 and both PDBs' CInventoryDef records declare.
+public:
+    CInventoryDef();
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(817, offsetof(CInventoryDef, InitialCategoryMovementRepeatDelay) == 0x3C);
 FABLE_STATIC_ASSERT_AT(818, offsetof(CInventoryDef, InitialInventoryClothingItems) == 0x5C);

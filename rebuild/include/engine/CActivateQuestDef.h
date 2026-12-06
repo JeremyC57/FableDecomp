@@ -24,6 +24,19 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CACTIVATEQUESTDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x004D8A32 CActivateQuestDef::Alloc): the static allocator ?Alloc@CActivateQuestDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CACTIVATEQUESTDEF_CTOR_DECL
+    // Opt-in (agent DEF, 2026-12-06, row 0x004D8A32 CActivateQuestDef::Alloc): declaration only, no layout change. ??0CActivateQuestDef@@QAE@XZ (FableWin.pdb name set only: one PDB) is the
+    // landed out-of-line default constructor 0x004D5056; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+public:
+    CActivateQuestDef();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(20, sizeof(CActivateQuestDef) == 0x30);
 #endif

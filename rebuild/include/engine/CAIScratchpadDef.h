@@ -72,6 +72,20 @@ public:
 public:
     CAIScratchpadDef& operator=(const CAIScratchpadDef&);
 #endif
+#ifdef FABLE_RETAIL_CAISCRATCHPADDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x004D4E07 CAIScratchpadDef::Alloc): the static allocator ?Alloc@CAIScratchpadDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CAISCRATCHPADDEF_CTOR_DECL
+    // Opt-in (agent DEF, 2026-12-06, row 0x004D4E07 CAIScratchpadDef::Alloc): declaration only, no layout change. ??0CAIScratchpadDef@@AAE@XZ (Ego_r.pdb + FableWin.pdb, private) is the
+    // landed out-of-line default constructor 0x007ABB30; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records list this default ctor as user-declared (not compiler-generated), as declared here; both
+    // name sets spell it private (AAE). The landed row 0x007ABB30 still emits the public ??0CAIScratchpadDef@@QAE@XZ (agent DEF NAME_FIXES.tsv).
+private:
+    CAIScratchpadDef();
+public:
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(69, sizeof(CAIScratchpadDef) == 0x9c);

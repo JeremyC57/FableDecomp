@@ -21,6 +21,19 @@ public:
     virtual void Copy(const CDefClassBase*);
     CCombatAbilityUseProjectileWeaponDef& operator=(const CCombatAbilityUseProjectileWeaponDef&);
 #endif
+#ifdef FABLE_RETAIL_CCOMBATABILITYUSEPROJECTILEWEAPONDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x0044FDFC CCombatAbilityUseProjectileWeaponDef::Alloc): declarations only, no layout change.
+    // ??0CCombatAbilityUseProjectileWeaponDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x0044C59D; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records list this default ctor as user-declared (not compiler-generated), as declared here.
+    // CDefClassBase pure-virtual overrides that both PDBs' CCombatAbilityUseProjectileWeaponDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CCombatAbilityUseProjectileWeaponDef@@UAEXAAVCPersistContext@@@Z 0x00452BB4 (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CCombatAbilityUseProjectileWeaponDef@@UAEKXZ 0x0044C5B9 (FableWin.pdb name set only: one PDB)
+public:
+    CCombatAbilityUseProjectileWeaponDef();
+    virtual void Transfer(CPersistContext&);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #else
 class CCombatAbilityUseProjectileWeaponDef:public CSubDefClassBase {public:CCombatAbilityProjectileAttackData CombatAbility;

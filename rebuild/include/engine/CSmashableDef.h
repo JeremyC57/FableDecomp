@@ -33,13 +33,21 @@ public:
     unsigned char _pad_0x26[0x2];                            // +0x26
     long          ReplacementObject_Val;                     // +0x28 CDefIndex::Val
     long          SmashParticleEmitter;                      // +0x2c
+#ifdef FABLE_RETAIL_CSMASHABLEDEF_CTOR_DECL
+    // Opt-in (agent DEF, 2026-12-06, row 0x0044F775 CSmashableDef::Alloc): declaration only, no layout change. ??0CSmashableDef@@QAE@XZ (FableWin.pdb name set only: one PDB) is the
+    // landed out-of-line default constructor 0x0044C213; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+public:
+    CSmashableDef();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CSmashableDef) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CSmashableDef, Smashable) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CSmashableDef, _pad_0x26) == 0x26);
-FABLE_STATIC_ASSERT(offsetof(CSmashableDef, ReplacementObject_Val) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CSmashableDef, SmashParticleEmitter) == 0x2c);
+FABLE_STATIC_ASSERT_AT(38, sizeof(CSmashableDef) == 0x30);
+FABLE_STATIC_ASSERT_AT(39, offsetof(CSmashableDef, Smashable) == 0x25);
+FABLE_STATIC_ASSERT_AT(40, offsetof(CSmashableDef, _pad_0x26) == 0x26);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CSmashableDef, ReplacementObject_Val) == 0x28);
+FABLE_STATIC_ASSERT_AT(42, offsetof(CSmashableDef, SmashParticleEmitter) == 0x2c);
 #else
 #pragma pack(push, 1)
 class CSmashableDef {

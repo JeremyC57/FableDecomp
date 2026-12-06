@@ -26,8 +26,21 @@ public:
     CHeroAbilityStatPackage StatsNeeded;
     long ComboMultiplierLowerBound;
     long ComboMultiplierUpperBound;
+#ifdef FABLE_RETAIL_CMELEECOMBATABILITYDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x004625E2 CMeleeCombatAbilityDef::Alloc): the static allocator ?Alloc@CMeleeCombatAbilityDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CMELEECOMBATABILITYDEF_CTOR_DECL
+    // Opt-in (agent DEF, 2026-12-06, row 0x004625E2 CMeleeCombatAbilityDef::Alloc): declaration only, no layout change. ??0CMeleeCombatAbilityDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the
+    // landed out-of-line default constructor 0x00458C19; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+public:
+    CMeleeCombatAbilityDef();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CMeleeCombatAbilityDef) == 0x7c);
-FABLE_STATIC_ASSERT(offsetof(CMeleeCombatAbilityDef, AbilityButtonGraphicOverride) == 0x4c);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CMeleeCombatAbilityDef) == 0x7c);
+FABLE_STATIC_ASSERT_AT(31, offsetof(CMeleeCombatAbilityDef, AbilityButtonGraphicOverride) == 0x4c);
 #endif
 #endif

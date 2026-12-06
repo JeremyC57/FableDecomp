@@ -59,6 +59,18 @@ public:
     virtual void Copy(const CDefClassBase*);
     CAppearanceDef& operator=(const CAppearanceDef&);
 #endif
+#ifdef FABLE_RETAIL_CAPPEARANCEDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x0046CDE6 CAppearanceDef::Alloc): declarations only, no layout change.
+    // ??0CAppearanceDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x0046A130; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CAppearanceDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CAppearanceDef@@UAEXAAVCPersistContext@@@Z 0x00473504 (Ego_r.pdb + FableWin.pdb)
+public:
+    CAppearanceDef();
+    virtual void Transfer(CPersistContext&);
+#endif
 };
 #pragma pack(pop)
 #ifdef FABLE_RETAIL_CAPPEARANCEDEF_COMPLETE

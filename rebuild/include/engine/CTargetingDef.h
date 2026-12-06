@@ -74,6 +74,20 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CTARGETINGDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x004546F5 CTargetingDef::Alloc): declarations only, no layout change.
+    // ??0CTargetingDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x004538CB; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CTargetingDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CTargetingDef@@UAEXAAVCPersistContext@@@Z 0x0045D923 (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CTargetingDef@@UAEXPBVCDefClassBase@@@Z 0x0045D724 (Ego_r.pdb + FableWin.pdb)
+public:
+    CTargetingDef();
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(65, sizeof(CTargetingDef) == 0x90);
 #endif // FABLE_ENGINE_CTARGETINGDEF_H

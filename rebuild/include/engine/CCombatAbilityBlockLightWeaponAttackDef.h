@@ -14,6 +14,19 @@ public:
 #ifdef FABLE_RETAIL_CCOMBATABILITYBLOCKLIGHTWEAPONATTACKDEF_ALLOC
  static class CDefClassBase* FABLE_FASTCALL Alloc();
 #endif
+#ifdef FABLE_RETAIL_CCOMBATABILITYBLOCKLIGHTWEAPONATTACKDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x00454A1C CCombatAbilityBlockLightWeaponAttackDef::Alloc): declarations only, no layout change.
+    // ??0CCombatAbilityBlockLightWeaponAttackDef@@QAE@XZ (FableWin.pdb name set only: one PDB) is the landed out-of-line default constructor 0x00453E84; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records list this default ctor as user-declared (not compiler-generated), as declared here.
+    // CDefClassBase pure-virtual overrides that both PDBs' CCombatAbilityBlockLightWeaponAttackDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Copy@CCombatAbilityBlockLightWeaponAttackDef@@UAEXPBVCDefClassBase@@@Z 0x00461B98 (FableWin.pdb name set only: one PDB)
+    //   ?GetSizeofClass@CCombatAbilityBlockLightWeaponAttackDef@@UAEKXZ 0x00453E9A (Ego_r.pdb + FableWin.pdb)
+public:
+    CCombatAbilityBlockLightWeaponAttackDef();
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #else
 #ifdef FABLE_RETAIL_CCOMBATABILITYBLOCKLIGHTWEAPONATTACKDEF_ALLOC

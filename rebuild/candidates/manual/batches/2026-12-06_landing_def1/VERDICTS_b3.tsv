@@ -1,0 +1,21 @@
+address	class	verdict	reason_or_blocker	headers_touched
+0044fdbd	CCombatAbilityStrafeDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_DEF_OVERRIDES	engine/CCombatAbilityStrafeDef.h
+0044fdfc	CCombatAbilityUseProjectileWeaponDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCOMBATABILITYUSEPROJECTILEWEAPONDEF_DEF_OVERRIDES	engine/CCombatAbilityUseProjectileWeaponDef.h
+004549ea	CCombatAbilityBlockUnarmedAttackDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCOMBATABILITYBLOCKUNARMEDATTACKDEF_DEF_OVERRIDES	engine/CCombatAbilityBlockUnarmedAttackDef.h
+00454a1c	CCombatAbilityBlockLightWeaponAttackDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCOMBATABILITYBLOCKLIGHTWEAPONATTACKDEF_DEF_OVERRIDES	engine/CCombatAbilityBlockLightWeaponAttackDef.h
+00454a4e	CCombatAbilityBlockHeavyWeaponAttackDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCOMBATABILITYBLOCKHEAVYWEAPONATTACKDEF_DEF_OVERRIDES	engine/CCombatAbilityBlockHeavyWeaponAttackDef.h
+00454a80	CCombatAbilityBlockProjectileWeaponAttackDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCOMBATABILITYBLOCKPROJECTILEWEAPONATTACKDEF_DEF_OVERRIDES	engine/CCombatAbilityBlockProjectileWeaponAttackDef.h
+0044f7e5	CHeroMarriageDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CHEROMARRIAGEDEF_DEF_OVERRIDES	engine/CHeroMarriageDef.h
+0044fa3b	CTattooDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTATTOODEF_DEF_OVERRIDES	engine/CTattooDef.h
+004546f5	CTargetingDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTARGETINGDEF_DEF_OVERRIDES	engine/CTargetingDef.h
+0045be0d	CSkyDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSKYDEF_DEF_OVERRIDES	engine/CSkyDef.h
+004e3d15	CWeaponDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CWEAPONDEF_ALLOC, FABLE_RETAIL_CWEAPONDEF_CTOR_DECL	engine/CWeaponDef.h
+004e5cf2	CTrapDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTRAPDEF_ALLOC, FABLE_RETAIL_CTRAPDEF_CTOR_DECL	engine/CTrapDef.h
+004615e5	CArmourDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CARMOURDEF_DEF_OVERRIDES	engine/CArmourDef.h
+00461329	CObjectFamilyDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_COBJECTFAMILYDEF_ALLOC, FABLE_RETAIL_COBJECTFAMILYDEF_DEF_OVERRIDES	engine/CObjectFamilyDef.h
+004d7f7b	CTrophyDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CTROPHYDEF_ALLOC, FABLE_RETAIL_CTROPHYDEF_DEF_OVERRIDES	engine/CTrophyDef.h
+0045cdf0	CEntitySoundDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CENTITYSOUNDDEF_DEF_OVERRIDES	engine/CEntitySoundDef.h
+0046cde6	CAppearanceDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CAPPEARANCEDEF_DEF_OVERRIDES	engine/CAppearanceDef.h
+0045c4f4	CCombatTypeDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCOMBATTYPEDEF_DEF_OVERRIDES	engine/CCombatTypeDef.h
+0045c2ca	CMaterialDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CMATERIALDEF_DEF_OVERRIDES	engine/CMaterialDef.h
+004ebae7	CHeroExperienceDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CHEROEXPERIENCEDEF_ALLOC, FABLE_RETAIL_CHEROEXPERIENCEDEF_DEF_OVERRIDES	engine/CHeroExperienceDef.h

@@ -18,8 +18,13 @@ public:
     virtual unsigned long GetSizeofClass();
     CDefString OnHitParticle, OnStrikeParticle, DefaultParticle, AttackTargetParticle;
     float MeleeTargetRange;
+#ifdef FABLE_RETAIL_CCOOPSPIRITDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x0044F931 CCoopSpiritDef::Alloc): the static allocator ?Alloc@CCoopSpiritDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CCoopSpiritDef)==60);
+FABLE_STATIC_ASSERT_AT(22, sizeof(CCoopSpiritDef)==60);
 #endif
 #else
 #ifndef FABLE_ENGINE_CCOOPSPIRITDEF_H
@@ -53,13 +58,13 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CCoopSpiritDef) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CCoopSpiritDef, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CCoopSpiritDef, OnHitParticle_TablePos) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CCoopSpiritDef, OnStrikeParticle_TablePos) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CCoopSpiritDef, DefaultParticle_TablePos) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CCoopSpiritDef, AttackTargetParticle_TablePos) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CCoopSpiritDef, MeleeTargetRange) == 0x38);
+FABLE_STATIC_ASSERT_AT(56, sizeof(CCoopSpiritDef) == 0x3c);
+FABLE_STATIC_ASSERT_AT(57, offsetof(CCoopSpiritDef, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(58, offsetof(CCoopSpiritDef, OnHitParticle_TablePos) == 0x28);
+FABLE_STATIC_ASSERT_AT(59, offsetof(CCoopSpiritDef, OnStrikeParticle_TablePos) == 0x2c);
+FABLE_STATIC_ASSERT_AT(60, offsetof(CCoopSpiritDef, DefaultParticle_TablePos) == 0x30);
+FABLE_STATIC_ASSERT_AT(61, offsetof(CCoopSpiritDef, AttackTargetParticle_TablePos) == 0x34);
+FABLE_STATIC_ASSERT_AT(62, offsetof(CCoopSpiritDef, MeleeTargetRange) == 0x38);
 
 #endif // FABLE_ENGINE_CCOOPSPIRITDEF_H
 

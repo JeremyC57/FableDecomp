@@ -1,0 +1,149 @@
+addr       parity           behav  name
+0044f73d   RELOCATION_MATCH PASS   Alloc
+0044f775   RELOCATION_MATCH PASS   Alloc
+0044f7ad   RELOCATION_MATCH PASS   Alloc
+0044f931   RELOCATION_MATCH PASS   Alloc
+004545d8   RELOCATION_MATCH PASS   Alloc
+00456037   RELOCATION_MATCH PASS   Alloc
+0045c0c8   RELOCATION_MATCH PASS   Alloc
+0045c0e1   RELOCATION_MATCH PASS   Alloc
+00462433   RELOCATION_MATCH PASS   Alloc
+004d8411   RELOCATION_MATCH PASS   Alloc
+0045d70b   RELOCATION_MATCH PASS   Alloc
+0045e53c   RELOCATION_MATCH PASS   Alloc
+00460289   RELOCATION_MATCH PASS   Alloc
+0046063c   RELOCATION_MATCH PASS   Alloc
+00461b82   RELOCATION_MATCH PASS   Alloc
+00461ebd   RELOCATION_MATCH PASS   Alloc
+004e13ad   RELOCATION_MATCH PASS   Alloc
+004e213b   RELOCATION_MATCH PASS   Alloc
+004e26bc   RELOCATION_MATCH PASS   Alloc
+004e2d3b   RELOCATION_MATCH PASS   Alloc
+0046023b   RELOCATION_MATCH PASS   Alloc
+00461f5e   RELOCATION_MATCH PASS   Alloc
+004625e2   RELOCATION_MATCH PASS   Alloc
+00462f93   RELOCATION_MATCH PASS   Alloc
+004d8a32   RELOCATION_MATCH PASS   Alloc
+004e0d4c   RELOCATION_MATCH PASS   Alloc
+0045bd24   RELOCATION_MATCH PASS   Alloc
+00461188   RELOCATION_MATCH PASS   Alloc
+0044fdbd   RELOCATION_MATCH PASS   Alloc
+0044fdfc   RELOCATION_MATCH PASS   Alloc
+004549ea   RELOCATION_MATCH PASS   Alloc
+00454a1c   RELOCATION_MATCH PASS   Alloc
+00454a4e   RELOCATION_MATCH PASS   Alloc
+00454a80   RELOCATION_MATCH PASS   Alloc
+0044f7e5   RELOCATION_MATCH PASS   Alloc
+0044fa3b   RELOCATION_MATCH PASS   Alloc
+004546f5   RELOCATION_MATCH PASS   Alloc
+0045be0d   RELOCATION_MATCH PASS   Alloc
+004e3d15   RELOCATION_MATCH PASS   Alloc
+004e5cf2   RELOCATION_MATCH PASS   Alloc
+004615e5   RELOCATION_MATCH PASS   Alloc
+00461329   RELOCATION_MATCH PASS   Alloc
+004d7f7b   RELOCATION_MATCH PASS   Alloc
+0045cdf0   RELOCATION_MATCH PASS   Alloc
+0046cde6   RELOCATION_MATCH PASS   Alloc
+0045c4f4   RELOCATION_MATCH PASS   Alloc
+0045c2ca   RELOCATION_MATCH PASS   Alloc
+004ebae7   RELOCATION_MATCH PASS   Alloc
+
+WINS: 48
+  0044f73d RELOCATION_MATCH CCarrySlotDef::?Alloc@CCarrySlotDef@@SIPAVCDefClassBase@@XZ
+  0044f775 RELOCATION_MATCH CSmashableDef::?Alloc@CSmashableDef@@SIPAVCDefClassBase@@XZ
+  0044f7ad RELOCATION_MATCH CActionUseDef::?Alloc@CActionUseDef@@SIPAVCDefClassBase@@XZ
+  0044f931 RELOCATION_MATCH CCoopSpiritDef::?Alloc@CCoopSpiritDef@@SIPAVCDefClassBase@@XZ
+  004545d8 RELOCATION_MATCH CDegradableDef::?Alloc@CDegradableDef@@SIPAVCDefClassBase@@XZ
+  00456037 RELOCATION_MATCH CSpecialEffectsDef::?Alloc@CSpecialEffectsDef@@SIPAVCDefClassBase@@XZ
+  0045c0c8 RELOCATION_MATCH CEnvironmentDef::?Alloc@CEnvironmentDef@@SIPAVCDefClassBase@@XZ
+  0045c0e1 RELOCATION_MATCH CEnvironmentThemeDaySetDef::?Alloc@CEnvironmentThemeDaySetDef@@SIPAVCDefClassBase@@XZ
+  00462433 RELOCATION_MATCH CHeroCombatDef::?Alloc@CHeroCombatDef@@SIPAVCDefClassBase@@XZ
+  004d8411 RELOCATION_MATCH CShopItemDef::?Alloc@CShopItemDef@@SIPAVCDefClassBase@@XZ
+  0045d70b RELOCATION_MATCH CExpressionDef::?Alloc@CExpressionDef@@SIPAVCDefClassBase@@XZ
+  0045e53c RELOCATION_MATCH COpinionDeedEffectsDef::?Alloc@COpinionDeedEffectsDef@@SIPAVCDefClassBase@@XZ
+  00460289 RELOCATION_MATCH CSpecialAbilitiesFireballSpellDef::?Alloc@CSpecialAbilitiesFireballSpellDef@@SIPAVCDefClassBase@@XZ
+  0046063c RELOCATION_MATCH CSpecialAbilitiesThunderLightningStormDef::?Alloc@CSpecialAbilitiesThunderLightningStormDef@@SIPAVCDefClassBase@@XZ
+  00461b82 RELOCATION_MATCH CHitLocationDef::?Alloc@CHitLocationDef@@SIPAVCDefClassBase@@XZ
+  00461ebd RELOCATION_MATCH CCombatSequenceDef::?Alloc@CCombatSequenceDef@@SIPAVCDefClassBase@@XZ
+  004e13ad RELOCATION_MATCH CKrakenDef::?Alloc@CKrakenDef@@SIPAVCDefClassBase@@XZ
+  004e213b RELOCATION_MATCH CVillageDef::?Alloc@CVillageDef@@SIPAVCDefClassBase@@XZ
+  004e26bc RELOCATION_MATCH CShopDef::?Alloc@CShopDef@@SIPAVCDefClassBase@@XZ
+  004e2d3b RELOCATION_MATCH CTavernGameDef::?Alloc@CTavernGameDef@@SIPAVCDefClassBase@@XZ
+  0046023b RELOCATION_MATCH CSpecialAbilitiesTurncoatSpellDef::?Alloc@CSpecialAbilitiesTurncoatSpellDef@@SIPAVCDefClassBase@@XZ
+  00461f5e RELOCATION_MATCH CGlobalDef::?Alloc@CGlobalDef@@SIPAVCDefClassBase@@XZ
+  004625e2 RELOCATION_MATCH CMeleeCombatAbilityDef::?Alloc@CMeleeCombatAbilityDef@@SIPAVCDefClassBase@@XZ
+  00462f93 RELOCATION_MATCH CPlayerGuiDef::?Alloc@CPlayerGuiDef@@SIPAVCDefClassBase@@XZ
+  004d8a32 RELOCATION_MATCH CActivateQuestDef::?Alloc@CActivateQuestDef@@SIPAVCDefClassBase@@XZ
+  004e0d4c RELOCATION_MATCH CBossDef::?Alloc@CBossDef@@SIPAVCDefClassBase@@XZ
+  0045bd24 RELOCATION_MATCH CInventoryDef::?Alloc@CInventoryDef@@SIPAVCDefClassBase@@XZ
+  00461188 RELOCATION_MATCH CSoundDef::?Alloc@CSoundDef@@SIPAVCDefClassBase@@XZ
+  0044fdbd RELOCATION_MATCH CCombatAbilityStrafeDef::?Alloc@CCombatAbilityStrafeDef@@SIPAVCDefClassBase@@XZ
+  0044fdfc RELOCATION_MATCH CCombatAbilityUseProjectileWeaponDef::?Alloc@CCombatAbilityUseProjectileWeaponDef@@SIPAVCDefClassBase@@XZ
+  004549ea RELOCATION_MATCH CCombatAbilityBlockUnarmedAttackDef::?Alloc@CCombatAbilityBlockUnarmedAttackDef@@SIPAVCDefClassBase@@XZ
+  00454a1c RELOCATION_MATCH CCombatAbilityBlockLightWeaponAttackDef::?Alloc@CCombatAbilityBlockLightWeaponAttackDef@@SIPAVCDefClassBase@@XZ
+  00454a4e RELOCATION_MATCH CCombatAbilityBlockHeavyWeaponAttackDef::?Alloc@CCombatAbilityBlockHeavyWeaponAttackDef@@SIPAVCDefClassBase@@XZ
+  00454a80 RELOCATION_MATCH CCombatAbilityBlockProjectileWeaponAttackDef::?Alloc@CCombatAbilityBlockProjectileWeaponAttackDef@@SIPAVCDefClassBase@@XZ
+  0044f7e5 RELOCATION_MATCH CHeroMarriageDef::?Alloc@CHeroMarriageDef@@SIPAVCDefClassBase@@XZ
+  0044fa3b RELOCATION_MATCH CTattooDef::?Alloc@CTattooDef@@SIPAVCDefClassBase@@XZ
+  004546f5 RELOCATION_MATCH CTargetingDef::?Alloc@CTargetingDef@@SIPAVCDefClassBase@@XZ
+  0045be0d RELOCATION_MATCH CSkyDef::?Alloc@CSkyDef@@SIPAVCDefClassBase@@XZ
+  004e3d15 RELOCATION_MATCH CWeaponDef::?Alloc@CWeaponDef@@SIPAVCDefClassBase@@XZ
+  004e5cf2 RELOCATION_MATCH CTrapDef::?Alloc@CTrapDef@@SIPAVCDefClassBase@@XZ
+  004615e5 RELOCATION_MATCH CArmourDef::?Alloc@CArmourDef@@SIPAVCDefClassBase@@XZ
+  00461329 RELOCATION_MATCH CObjectFamilyDef::?Alloc@CObjectFamilyDef@@SIPAVCDefClassBase@@XZ
+  004d7f7b RELOCATION_MATCH CTrophyDef::?Alloc@CTrophyDef@@SIPAVCDefClassBase@@XZ
+  0045cdf0 RELOCATION_MATCH CEntitySoundDef::?Alloc@CEntitySoundDef@@SIPAVCDefClassBase@@XZ
+  0046cde6 RELOCATION_MATCH CAppearanceDef::?Alloc@CAppearanceDef@@SIPAVCDefClassBase@@XZ
+  0045c4f4 RELOCATION_MATCH CCombatTypeDef::?Alloc@CCombatTypeDef@@SIPAVCDefClassBase@@XZ
+  0045c2ca RELOCATION_MATCH CMaterialDef::?Alloc@CMaterialDef@@SIPAVCDefClassBase@@XZ
+  004ebae7 RELOCATION_MATCH CHeroExperienceDef::?Alloc@CHeroExperienceDef@@SIPAVCDefClassBase@@XZ
+
+LANDED 48 wins into src/compiled + tests + catalog + oracle
+  CCarrySlotDef_Alloc_0044f73d
+  CSmashableDef_Alloc_0044f775
+  CActionUseDef_Alloc_0044f7ad
+  CCoopSpiritDef_Alloc_0044f931
+  CDegradableDef_Alloc_004545d8
+  CSpecialEffectsDef_Alloc_00456037
+  CEnvironmentDef_Alloc_0045c0c8
+  CEnvironmentThemeDaySetDef_Alloc_0045c0e1
+  CHeroCombatDef_Alloc_00462433
+  CShopItemDef_Alloc_004d8411
+  CExpressionDef_Alloc_0045d70b
+  COpinionDeedEffectsDef_Alloc_0045e53c
+  CSpecialAbilitiesFireballSpellDef_Alloc_00460289
+  CSpecialAbilitiesThunderLightningStormDef_Alloc_0046063c
+  CHitLocationDef_Alloc_00461b82
+  CCombatSequenceDef_Alloc_00461ebd
+  CKrakenDef_Alloc_004e13ad
+  CVillageDef_Alloc_004e213b
+  CShopDef_Alloc_004e26bc
+  CTavernGameDef_Alloc_004e2d3b
+  CSpecialAbilitiesTurncoatSpellDef_Alloc_0046023b
+  CGlobalDef_Alloc_00461f5e
+  CMeleeCombatAbilityDef_Alloc_004625e2
+  CPlayerGuiDef_Alloc_00462f93
+  CActivateQuestDef_Alloc_004d8a32
+  CBossDef_Alloc_004e0d4c
+  CInventoryDef_Alloc_0045bd24
+  CSoundDef_Alloc_00461188
+  CCombatAbilityStrafeDef_Alloc_0044fdbd
+  CCombatAbilityUseProjectileWeaponDef_Alloc_0044fdfc
+  CCombatAbilityBlockUnarmedAttackDef_Alloc_004549ea
+  CCombatAbilityBlockLightWeaponAttackDef_Alloc_00454a1c
+  CCombatAbilityBlockHeavyWeaponAttackDef_Alloc_00454a4e
+  CCombatAbilityBlockProjectileWeaponAttackDef_Alloc_00454a80
+  CHeroMarriageDef_Alloc_0044f7e5
+  CTattooDef_Alloc_0044fa3b
+  CTargetingDef_Alloc_004546f5
+  CSkyDef_Alloc_0045be0d
+  CWeaponDef_Alloc_004e3d15
+  CTrapDef_Alloc_004e5cf2
+  CArmourDef_Alloc_004615e5
+  CObjectFamilyDef_Alloc_00461329
+  CTrophyDef_Alloc_004d7f7b
+  CEntitySoundDef_Alloc_0045cdf0
+  CAppearanceDef_Alloc_0046cde6
+  CCombatTypeDef_Alloc_0045c4f4
+  CMaterialDef_Alloc_0045c2ca
+  CHeroExperienceDef_Alloc_004ebae7

@@ -23,6 +23,19 @@ public:
     virtual void Copy(const CDefClassBase*);
     CCombatAbilityStrafeDef& operator=(const CCombatAbilityStrafeDef&);
 #endif
+#ifdef FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x0044FDBD CCombatAbilityStrafeDef::Alloc): declarations only, no layout change.
+    // ??0CCombatAbilityStrafeDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x0044C57D; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records list this default ctor as user-declared (not compiler-generated), as declared here.
+    // CDefClassBase pure-virtual overrides that both PDBs' CCombatAbilityStrafeDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CCombatAbilityStrafeDef@@UAEXAAVCPersistContext@@@Z 0x00452B93 (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CCombatAbilityStrafeDef@@UAEKXZ 0x0044C599 (FableWin.pdb name set only: one PDB)
+public:
+    CCombatAbilityStrafeDef();
+    virtual void Transfer(CPersistContext&);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #else
 class CCombatAbilityStrafeDef:public CSubDefClassBase {public:CCombatAbilityStrafingData CombatAbility;

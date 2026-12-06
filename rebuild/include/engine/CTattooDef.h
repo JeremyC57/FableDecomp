@@ -77,6 +77,18 @@ public:
     virtual void Copy(const CDefClassBase*);
     CTattooDef& operator=(const CTattooDef&);
 #endif
+#ifdef FABLE_RETAIL_CTATTOODEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x0044FA3B CTattooDef::Alloc): declarations only, no layout change.
+    // ??0CTattooDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x0044C3AA; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CTattooDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CTattooDef@@UAEXAAVCPersistContext@@@Z 0x004529AE (Ego_r.pdb + FableWin.pdb)
+public:
+    CTattooDef();
+    virtual void Transfer(CPersistContext&);
+#endif
 };
 #ifdef FABLE_RETAIL_CTATTOODEF_MEMBERS
 FABLE_STATIC_ASSERT_AT(60, sizeof(CTattooDef) == 0x60);

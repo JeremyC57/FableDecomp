@@ -16,8 +16,13 @@ public:
     virtual unsigned long GetSizeofClass();                  // slot 20
     long      Type;                                          // +0x28
     CShopItem Item;                                          // +0x2C
+#ifdef FABLE_RETAIL_CSHOPITEMDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x004D8411 CShopItemDef::Alloc): the static allocator ?Alloc@CShopItemDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CShopItemDef) == 0x48);
+FABLE_STATIC_ASSERT_AT(20, sizeof(CShopItemDef) == 0x48);
 #endif // FABLE_ENGINE_CSHOPITEMDEF_H
 #else
 #ifndef FABLE_ENGINE_CSHOPITEMDEF_H
@@ -54,16 +59,16 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CShopItemDef) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(CShopItemDef, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CShopItemDef, Type) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CShopItemDef, Item_Quantity) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CShopItemDef, Item_PriceMultiplier) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CShopItemDef, Item_MaxStock) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CShopItemDef, Item_RestockPeriod) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CShopItemDef, Item_RestockPeriodRandomness) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CShopItemDef, Item_SalesPerDay) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(CShopItemDef, Item_SalesPerDayRandomness) == 0x44);
+FABLE_STATIC_ASSERT_AT(57, sizeof(CShopItemDef) == 0x48);
+FABLE_STATIC_ASSERT_AT(58, offsetof(CShopItemDef, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(59, offsetof(CShopItemDef, Type) == 0x28);
+FABLE_STATIC_ASSERT_AT(60, offsetof(CShopItemDef, Item_Quantity) == 0x2c);
+FABLE_STATIC_ASSERT_AT(61, offsetof(CShopItemDef, Item_PriceMultiplier) == 0x30);
+FABLE_STATIC_ASSERT_AT(62, offsetof(CShopItemDef, Item_MaxStock) == 0x34);
+FABLE_STATIC_ASSERT_AT(63, offsetof(CShopItemDef, Item_RestockPeriod) == 0x38);
+FABLE_STATIC_ASSERT_AT(64, offsetof(CShopItemDef, Item_RestockPeriodRandomness) == 0x3c);
+FABLE_STATIC_ASSERT_AT(65, offsetof(CShopItemDef, Item_SalesPerDay) == 0x40);
+FABLE_STATIC_ASSERT_AT(66, offsetof(CShopItemDef, Item_SalesPerDayRandomness) == 0x44);
 
 #endif // FABLE_ENGINE_CSHOPITEMDEF_H
 #endif // FABLE_RETAIL_CSHOPITEMDEF

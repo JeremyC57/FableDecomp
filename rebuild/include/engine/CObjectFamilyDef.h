@@ -24,6 +24,23 @@ public:
 #endif
 private:
     std::vector<CObjectFamilyEntry> Objects;
+#ifdef FABLE_RETAIL_COBJECTFAMILYDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x00461329 CObjectFamilyDef::Alloc): the static allocator ?Alloc@CObjectFamilyDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_COBJECTFAMILYDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x00461329 CObjectFamilyDef::Alloc): declarations only, no layout change.
+    // ??0CObjectFamilyDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x0045851D; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CObjectFamilyDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Copy@CObjectFamilyDef@@UAEXPBVCDefClassBase@@@Z 0x004611D6 (Ego_r.pdb + FableWin.pdb)
+public:
+    CObjectFamilyDef();
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(16, sizeof(CObjectFamilyDef)==0x48);
 #endif

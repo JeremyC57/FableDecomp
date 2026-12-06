@@ -27,7 +27,20 @@ public:
     long NumShotsToFireBeforeIdle;
     float SecondsIdle;
     float SecondsBetweenShots;
+#ifdef FABLE_RETAIL_CTRAPDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x004E5CF2 CTrapDef::Alloc): the static allocator ?Alloc@CTrapDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CTRAPDEF_CTOR_DECL
+    // Opt-in (agent DEF, 2026-12-06, row 0x004E5CF2 CTrapDef::Alloc): declarations only, no layout change.
+    // ??0CTrapDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x004E3E2A; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+public:
+    CTrapDef();
+#endif
 };
-FABLE_STATIC_ASSERT(offsetof(CTrapDef, TrapDamage) == 0x44);
-FABLE_STATIC_ASSERT(sizeof(CTrapDef) == 0x64);
+FABLE_STATIC_ASSERT_AT(31, offsetof(CTrapDef, TrapDamage) == 0x44);
+FABLE_STATIC_ASSERT_AT(32, sizeof(CTrapDef) == 0x64);
 #endif

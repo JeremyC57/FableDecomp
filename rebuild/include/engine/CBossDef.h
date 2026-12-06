@@ -13,6 +13,14 @@ public:
  std::vector<long> PhaseHealthPercent,Shots,TwinBladeMissesBeforeLunge;
  long TwinBladeStuckLoops;
  float TwinBladeTimeBeforeLunge;
+#ifdef FABLE_RETAIL_CBOSSDEF_CTOR_DECL
+    // Opt-in (agent DEF, 2026-12-06, row 0x004E0D4C CBossDef::Alloc): declaration only, no layout change. ??0CBossDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the
+    // landed out-of-line default constructor 0x004DE8C2; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+public:
+    CBossDef();
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CBossDef)==84);
+FABLE_STATIC_ASSERT_AT(17, sizeof(CBossDef)==84);
 #endif

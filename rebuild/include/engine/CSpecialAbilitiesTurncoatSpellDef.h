@@ -46,5 +46,13 @@ public:
     virtual void Copy(const CDefClassBase*);
     CSpecialAbilitiesTurncoatSpellDef& operator=(const CSpecialAbilitiesTurncoatSpellDef&);
 #endif
+#ifdef FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_CTOR_DECL
+    // Opt-in (agent DEF, 2026-12-06, row 0x0046023B CSpecialAbilitiesTurncoatSpellDef::Alloc): declaration only, no layout change. ??0CSpecialAbilitiesTurncoatSpellDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the
+    // landed out-of-line default constructor 0x00457A83; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+public:
+    CSpecialAbilitiesTurncoatSpellDef();
+#endif
 };
 #endif

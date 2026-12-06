@@ -1,0 +1,21 @@
+address	class	verdict	reason_or_blocker	headers_touched
+0045d70b	CExpressionDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0045e53c	COpinionDeedEffectsDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+00460289	CSpecialAbilitiesFireballSpellDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0046063c	CSpecialAbilitiesThunderLightningStormDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+00461b82	CHitLocationDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+00461ebd	CCombatSequenceDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+004e13ad	CKrakenDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+004e213b	CVillageDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+004e26bc	CShopDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+004e2d3b	CTavernGameDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0046023b	CSpecialAbilitiesTurncoatSpellDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_CTOR_DECL	engine/CSpecialAbilitiesTurncoatSpellDef.h
+00461f5e	CGlobalDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+004625e2	CMeleeCombatAbilityDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CMELEECOMBATABILITYDEF_ALLOC, FABLE_RETAIL_CMELEECOMBATABILITYDEF_CTOR_DECL	engine/CMeleeCombatAbilityDef.h
+00462f93	CPlayerGuiDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CPLAYERGUIDEF_CTOR_DECL	engine/CPlayerGuiDef.h
+004d8a32	CActivateQuestDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CACTIVATEQUESTDEF_ALLOC, FABLE_RETAIL_CACTIVATEQUESTDEF_CTOR_DECL	engine/CActivateQuestDef.h
+004e0d4c	CBossDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CBOSSDEF_CTOR_DECL	engine/CBossDef.h
+004d4e07	CAIScratchpadDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CAISCRATCHPADDEF_ALLOC, FABLE_RETAIL_CAISCRATCHPADDEF_CTOR_DECL; binds the private ??0CAIScratchpadDef@@AAE@XZ at 0x007ABB30 (both PDB name sets): land together with the NAME_FIXES.tsv respell of that landed row (it emits QAE)	engine/CAIScratchpadDef.h
+0045bd24	CInventoryDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CINVENTORYDEF_DEF_OVERRIDES	engine/CInventoryDef.h
+0045e7b9	COpinionPersonalityDef	HELD	DIFFER(22v22): `push 58h` vs retail `push 54h`. engine/COpinionPersonalityDef.h models sizeof 0x58 (AttitudeEnabled opaque 0x10 at +0x44, ToleranceToBeingHit +0x54; also 0x58 under _ATTITUDEMAP), but retail allocates 0x54 and GetSizeofClass 0x00456FB8 returns 0x54. Needs a layout fix (not add-only): the member after the 12-byte STLport map sits at +0x50, not +0x54. Opt-ins (ALLOC, DEF_OVERRIDES), source, test, one-row payload and the DIFFER log are in batches/b2/held/, not in the overlay or the b2 payload.	-
+00461188	CSoundDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSOUNDDEF_DEF_OVERRIDES	engine/CSoundDef.h

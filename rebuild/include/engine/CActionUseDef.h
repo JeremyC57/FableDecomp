@@ -35,15 +35,23 @@ public:
     bool          IgnoreActionPoints;                        // +0x2d
     unsigned char _pad_0x2e[0x2];                            // +0x2e
     unsigned char TutorialCategory[0x4];                     // +0x30 ETutorialCategory
+#ifdef FABLE_RETAIL_CACTIONUSEDEF_CTOR_DECL
+    // Opt-in (agent DEF, 2026-12-06, row 0x0044F7AD CActionUseDef::Alloc): declaration only, no layout change. ??0CActionUseDef@@QAE@XZ (FableWin.pdb name set only: one PDB) is the
+    // landed out-of-line default constructor 0x0044C253; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+public:
+    CActionUseDef();
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CActionUseDef) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CActionUseDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CActionUseDef, AnimationGroup_TablePos) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CActionUseDef, SnapToActionPoint) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CActionUseDef, IgnoreActionPoints) == 0x2d);
-FABLE_STATIC_ASSERT(offsetof(CActionUseDef, _pad_0x2e) == 0x2e);
-FABLE_STATIC_ASSERT(offsetof(CActionUseDef, TutorialCategory) == 0x30);
+FABLE_STATIC_ASSERT_AT(40, sizeof(CActionUseDef) == 0x34);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CActionUseDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(42, offsetof(CActionUseDef, AnimationGroup_TablePos) == 0x28);
+FABLE_STATIC_ASSERT_AT(43, offsetof(CActionUseDef, SnapToActionPoint) == 0x2c);
+FABLE_STATIC_ASSERT_AT(44, offsetof(CActionUseDef, IgnoreActionPoints) == 0x2d);
+FABLE_STATIC_ASSERT_AT(45, offsetof(CActionUseDef, _pad_0x2e) == 0x2e);
+FABLE_STATIC_ASSERT_AT(46, offsetof(CActionUseDef, TutorialCategory) == 0x30);
 #else
 #pragma pack(push, 1)
 class CActionUseDef {

@@ -54,6 +54,23 @@ class CHeroExperienceDef:public CSubDefClassBase {public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CHEROEXPERIENCEDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x004EBAE7 CHeroExperienceDef::Alloc): the static allocator ?Alloc@CHeroExperienceDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CHEROEXPERIENCEDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x004EBAE7 CHeroExperienceDef::Alloc): declarations only, no layout change.
+    // ??0CHeroExperienceDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x004EB9E8; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CHeroExperienceDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Copy@CHeroExperienceDef@@UAEXPBVCDefClassBase@@@Z 0x004F9145 (Ego_r.pdb + FableWin.pdb)
+public:
+    CHeroExperienceDef();
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(45, sizeof(CHeroExperienceDef)==0xb4);
 #endif

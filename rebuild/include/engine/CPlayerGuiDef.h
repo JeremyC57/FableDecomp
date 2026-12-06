@@ -490,6 +490,14 @@ public:
 // ?Alloc@CPlayerGuiDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
 public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUIDEF_CTOR_DECL
+    // Opt-in (agent DEF, 2026-12-06, row 0x00462F93 CPlayerGuiDef::Alloc): declaration only, no layout change. ??0CPlayerGuiDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the
+    // landed out-of-line default constructor 0x00459BB6; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+public:
+    CPlayerGuiDef();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(489, sizeof(CPlayerGuiDef) == 0xab4);
 FABLE_STATIC_ASSERT_AT(490, offsetof(CPlayerGuiDef, InventoryNoMovementSound) == 0x03c);

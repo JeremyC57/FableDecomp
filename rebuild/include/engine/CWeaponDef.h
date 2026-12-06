@@ -115,6 +115,19 @@ public:
     CCharString   UnsheatheToNormalAnim;                             // +0xd8
     CCharString   SheatheFromCombatAnim;                             // +0xdc
     CCharString   SheatheFromNormalAnim;                             // +0xe0
+#ifdef FABLE_RETAIL_CWEAPONDEF_ALLOC
+// Opt-in (agent DEF, 2026-12-06, row 0x004E3D15 CWeaponDef::Alloc): the static allocator ?Alloc@CWeaponDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+// Declaration only (elaborated `class`: needs no include); no layout change.
+public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
+#ifdef FABLE_RETAIL_CWEAPONDEF_CTOR_DECL
+    // Opt-in (agent DEF, 2026-12-06, row 0x004E3D15 CWeaponDef::Alloc): declarations only, no layout change.
+    // ??0CWeaponDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x004E2612; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+public:
+    CWeaponDef();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(92, offsetof(CWeaponDef, Class) == 0x2c);
 FABLE_STATIC_ASSERT_AT(93, offsetof(CWeaponDef, Damage) == 0x44);

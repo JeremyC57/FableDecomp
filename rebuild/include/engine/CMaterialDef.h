@@ -38,6 +38,20 @@ public: long GetRandomSlideFootParticleEffect() const;
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CMATERIALDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x0045C2CA CMaterialDef::Alloc): declarations only, no layout change.
+    // ??0CMaterialDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x00455CD1; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CMaterialDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CMaterialDef@@UAEXAAVCPersistContext@@@Z 0x0046923D (Ego_r.pdb + FableWin.pdb)
+    //   ?Copy@CMaterialDef@@UAEXPBVCDefClassBase@@@Z 0x0045C10D (Ego_r.pdb + FableWin.pdb)
+public:
+    CMaterialDef();
+    virtual void Transfer(CPersistContext&);
+    virtual void Copy(const CDefClassBase*);
+#endif
 };
 // Layout: original parent base, native OnHit reads +44/+48; six STL containers contract by4bytes.
 FABLE_STATIC_ASSERT_AT(17, offsetof(CMaterialDef,OnHitRumbleLevel)==0x44);

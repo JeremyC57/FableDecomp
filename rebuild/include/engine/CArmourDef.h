@@ -50,6 +50,20 @@ public:
     virtual void Copy(const CDefClassBase*);
     CArmourDef& operator=(const CArmourDef&);
 #endif
+#ifdef FABLE_RETAIL_CARMOURDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x004615E5 CArmourDef::Alloc): declarations only, no layout change.
+    // ??0CArmourDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb) is the landed out-of-line default constructor 0x00458573; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records mark this default ctor compiler-generated (implicit in retail's class); it is declared
+    // here, per the tailjmp recipe of the 2026-12-06 Alloc brief, so the factory calls the landed copy (ruling requested, agent DEF NOTES).
+    // CDefClassBase pure-virtual overrides that both PDBs' CArmourDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Transfer@CArmourDef@@UAEXAAVCPersistContext@@@Z 0x004615FB (Ego_r.pdb + FableWin.pdb)
+    //   ?GetSizeofClass@CArmourDef@@UAEKXZ 0x0045859D (Ego_r.pdb + FableWin.pdb)
+public:
+    CArmourDef();
+    virtual void Transfer(CPersistContext&);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(9, offsetof(CArmourDef,DamageTypeResponse)==0x48);
 FABLE_STATIC_ASSERT_AT(10, sizeof(CArmourDef)==0x6c);

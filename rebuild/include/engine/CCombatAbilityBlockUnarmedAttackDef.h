@@ -14,6 +14,19 @@ public:
 #ifdef FABLE_RETAIL_CCOMBATABILITYBLOCKUNARMEDATTACKDEF_ALLOC
  static class CDefClassBase* FABLE_FASTCALL Alloc();
 #endif
+#ifdef FABLE_RETAIL_CCOMBATABILITYBLOCKUNARMEDATTACKDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x004549EA CCombatAbilityBlockUnarmedAttackDef::Alloc): declarations only, no layout change.
+    // ??0CCombatAbilityBlockUnarmedAttackDef@@QAE@XZ (FableWin.pdb name set only: one PDB) is the landed out-of-line default constructor 0x00453E6A; Alloc reaches it by a tail `jmp` after operator new.
+    // Ego_r.pdb and FableWin.pdb type records list this default ctor as user-declared (not compiler-generated), as declared here.
+    // CDefClassBase pure-virtual overrides that both PDBs' CCombatAbilityBlockUnarmedAttackDef type records declare, at the addresses the retail RTTI vftable placement
+    // (ghidra_out/labels_rtti_port.tsv) names:
+    //   ?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z 0x00463BDB (FableWin.pdb name set only: one PDB)
+    //   ?GetSizeofClass@CCombatAbilityBlockUnarmedAttackDef@@UAEKXZ 0x00453E80 (FableWin.pdb name set only: one PDB)
+public:
+    CCombatAbilityBlockUnarmedAttackDef();
+    virtual void Copy(const CDefClassBase*);
+    virtual unsigned long GetSizeofClass();
+#endif
 };
 #else
 #ifdef FABLE_RETAIL_CCOMBATABILITYBLOCKUNARMEDATTACKDEF_ALLOC

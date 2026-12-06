@@ -1,0 +1,11 @@
+address	class	verdict	reason_or_blocker	headers_touched
+0044f73d	CCarrySlotDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCARRYSLOTDEF_CTOR_DECL	engine/CCarrySlotDef.h
+0044f775	CSmashableDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSMASHABLEDEF_CTOR_DECL	engine/CSmashableDef.h
+0044f7ad	CActionUseDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CACTIONUSEDEF_CTOR_DECL	engine/CActionUseDef.h
+0044f931	CCoopSpiritDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CCOOPSPIRITDEF_ALLOC	engine/CCoopSpiritDef.h
+004545d8	CDegradableDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+00456037	CSpecialEffectsDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0045c0c8	CEnvironmentDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+0045c0e1	CEnvironmentThemeDaySetDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+00462433	CHeroCombatDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: none (existing opt-ins only)	-
+004d8411	CShopItemDef	RELOCATION_MATCH	strict headers + strict leaf, test PASS; opt-ins: FABLE_RETAIL_CSHOPITEMDEF_ALLOC	engine/CShopItemDef.h

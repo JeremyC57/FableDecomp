@@ -48,6 +48,15 @@ public:
     virtual void Copy(const CDefClassBase*);
     CSoundDef& operator=(const CSoundDef&);
 #endif
+#ifdef FABLE_RETAIL_CSOUNDDEF_DEF_OVERRIDES
+    // Opt-in (agent DEF, 2026-12-06, row 0x00461188 CSoundDef::Alloc): declarations only, no layout change. The out-of-line default constructor
+    // 0x00458413 (??0CSoundDef@@QAE@XZ, Ego_r.pdb + FableWin.pdb; both PDBs' type records mark it compiler-generated, declared here per the
+    // tailjmp recipe of the 2026-12-06 Alloc brief, ruling requested in agent DEF NOTES) and ?Transfer@CSoundDef@@UAEXAAVCPersistContext@@@Z, which
+    // the retail RTTI vftable placement (ghidra_out/labels_rtti_port.tsv) names at 0x0046A9CE and both PDBs' CSoundDef records declare.
+public:
+    CSoundDef();
+    virtual void Transfer(CPersistContext&);
+#endif
 };
 FABLE_STATIC_ASSERT_AT(30, sizeof(CSoundBankEntry)==20);
 FABLE_STATIC_ASSERT_AT(31, sizeof(CAtmosBankEntry)==8);
