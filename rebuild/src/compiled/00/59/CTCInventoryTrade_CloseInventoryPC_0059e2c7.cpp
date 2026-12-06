@@ -14,8 +14,6 @@
 //   PlaySoundW (slot 40) with SoundExit +0x1A8; CThing::GetTC (0x00410DE0 / 0x0040F020) and CTCInventoryWeapons::CheckForSoldWieldedWeapons
 //   0x005CB780; InventoryTradeOpen +0x218 / InventoryTradeInitialised +0x219 cleared.
 // Header: overlay opt-in FABLE_RETAIL_CTCINVENTORYTRADE_CLOSEINVENTORY (the two virtual declarations).
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE
@@ -35,6 +33,7 @@
 #define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // RN-DEF2-1 (def7): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V); outside the class through FableWin's public fastcall accessor GetPreviousSelected (inline)
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CMANAGER_MENUCOUNT
 #define FABLE_RETAIL_CGAMECOMPONENT
@@ -48,6 +47,12 @@
 #define FABLE_RETAIL_CWORLD_QUESTCOMPLETIONUI
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_VOLUME
 #define FABLE_RETAIL_CDEFSTRINGTABLE
+// LowerBound 0x0040F020 (60 bytes) is the /O2 copy: FABLE_RETAIL_CVECTORMAP_COMPONENT_LOWERBOUND_OWNER_PASS26 defines the
+//   CVectorMap<ETCInterfaceType, CTCBase*> instance, included before the size pragmas (the landed 0x005ACEDA form; def7 pk hygiene).
+#define FABLE_RETAIL_CVECTORMAP_COMPONENT_LOWERBOUND_OWNER_PASS26
+#include "engine/CVectorMap.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/ETCInterfaceType.h"
@@ -77,7 +82,7 @@ void CTCInventoryTrade::CloseInventoryPC()
     ItemsToSell.clear();
     NUISystem::CManager::GetInstance()->ClearObservers();
     NUISystem::CManager::GetInstance()->ClearActionParams();
-    NUISystem::CList::GPreviousSelected.clear();
+    NUISystem::CList::GetPreviousSelected().clear();
     NUISystem::CManager::GetInstance()->ClearBastardChild();
     CMainGameComponent::Get()->GetDisplayEngine().Get3DEngine().Enable3DSceneRendering(true);
     GetWorld().SetAsStarting3DRendering();

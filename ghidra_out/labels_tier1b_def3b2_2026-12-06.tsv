@@ -1,0 +1,3 @@
+address	name	evidence
+0062a920	CWorld::EAControlledCreatureTalk	Leaf symbol of the landed source (?EAControlledCreatureTalk@CWorld@@QAEXPBVCGameEvent@@@Z), Ego_r + FableWin; bound by landed callers (REFERENCED_QUEUE tier 1b)
+0062a9c0	CWorld::EAControlledCreatureLearnExpression	Leaf symbol of the landed source (?EAControlledCreatureLearnExpression@CWorld@@QAEXPBVCGameEvent@@@Z), Ego_r + FableWin; bound by landed callers (REFERENCED_QUEUE tier 1b)

@@ -1431,7 +1431,7 @@ _helper@16	005810da	00581266
 ?FreeElements@@YGXPAPAX0@Z	0059aa64	0059ac77
 ??0CMember_0059aaf9Member@@QAE@XZ	0059aaf9	0059adf0
 ?ListNode_AllocateNode_0059b06e@@YGXK@Z	0059af5f	0059b06e
-?g_frontEndNodeList@@3UCNodeList@@A	013b8a98	00621c80
+?g_frontEndNodeList@@3UCNodeList@@A	013b8a98	0047e07f
 _FableRegionXform_5b1546	004292c0	005b1546
 _RegionXformPtr	004292c0	005b1876
 _SetMiniMapRegionExitTextOffsetX_helper	004292c0	005b1890
@@ -30728,9 +30728,6 @@ _wcscpy	00bfed76	00999850
 ?CycleAssignedAbilities@CTCInventoryAbilities@@QAEX_N@Z	005f64dd	005f694d
 ?_M_fill_insert@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAEXPAW4EHeroAbility@@IABW43@@Z	005f9633	005f9df8
 ?SetPDef@CTCInventoryBase_Map@@QAEXJ@Z	005bdb4d	00602e30
-??4CQuestCard@@QAEAAU0@ABU0@@Z	006255b0	00621720
-?BaseCloseInventory@CTCInventoryQuests@@QAEXXZ	005bd597	00621720
-?__destroy_aux@@YIXPAUCQuestCard@@0ABU__false_type@@@Z	005c2a8e	00621720
 ??0?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@1@@Z	00655b33	0064f659
 ??_7CDrawQuestInfo@NPlayerGui@@6B@	0125a688	0064f659
 ?g_maxNumberOfAttackers@@3JA	01375728	00747890
@@ -41107,3 +41104,5 @@ _MAX_SECTION_SCORE	01301cf4	00f3e120
 ?SetGreetedThingReactingTo@CAIStateGroup_OpinionReactionRoot@@AAEXXZ	0095f830	009845d0
 ?POINT_CALL_FRIEND_DISTANCE@@3MB	013bc3ac	009866c0
 ??0CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00dc3df0	00dc3d70
+??4CCategory@NInventory@@QAEAAV01@ABV01@@Z	006255b0	00621c80
+??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z	00843470	0062a9c0

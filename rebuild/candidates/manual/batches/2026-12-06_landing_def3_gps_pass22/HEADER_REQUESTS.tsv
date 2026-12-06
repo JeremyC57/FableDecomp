@@ -1,0 +1,2 @@
+header	owner	request	rows
+rebuild/include/stlport (fable_containers.h list / vector / map)	not DEF	declaration-only opt-ins for list<CList*>::size 0x0042B707 / pop_front 0x0053C7D9, vector<CComponent*>::erase 0x00485468, vector<bool>::erase 0x0053C7EF, vector<map>::erase 0x0053CD05, map<ulong,CUIState>::operator[] 0x0042D5B1, and CCountedPointer<CComponent> copy ctor 0x00428928 (engine/CCountedPointer.h) -- only if RN-DEF3-1 holds the rows	0x0053A0A1 0x0053B321 0x00549440

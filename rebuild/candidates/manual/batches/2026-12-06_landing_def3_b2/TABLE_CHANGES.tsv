@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z	00843470	0062a9c0	the call to 0x00843470 in this row; Ego_r.pdb + FableWin.pdb (engine/CCreatureAction_LearnExpression.h _CTOR); the landed row's Leaf (BEH4 run ctorref); no line binds 0x00843470 itself (repo root: only the two vtable lines it witnesses)

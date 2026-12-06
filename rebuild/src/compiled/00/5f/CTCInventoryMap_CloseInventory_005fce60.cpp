@@ -26,6 +26,7 @@
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // RN-DEF2-1 (def7): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V); outside the class through FableWin's public fastcall accessor GetPreviousSelected (inline)
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CMANAGER_MENUCOUNT
 #define FABLE_RETAIL_CGAMECOMPONENT
@@ -78,7 +79,7 @@ void CTCInventoryMap::CloseInventory()
         Components.clear();
         NUISystem::CManager::GetInstance()->ClearObservers();
         NUISystem::CManager::GetInstance()->ClearActionParams();
-        NUISystem::CList::GPreviousSelected.clear();
+        NUISystem::CList::GetPreviousSelected().clear();
         NUISystem::CManager::GetInstance()->ClearBastardChild();
         CMainGameComponent::Get()->GetDisplayEngine().Get3DEngine().CutscenePreload(false, false);
         NUISystem::CManager::OnCloseMenus();

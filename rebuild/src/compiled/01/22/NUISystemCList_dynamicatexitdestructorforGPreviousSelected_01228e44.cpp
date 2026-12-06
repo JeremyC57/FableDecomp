@@ -11,6 +11,7 @@
 // Pragma: `#pragma optimize("s", on)` -- the retail CList TU is size-optimised (the initializer 0x0121A6AC and ~list 0x0053C9BC).
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // RN-DEF2-1 (def7): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V); outside the class through FableWin's public fastcall accessor GetPreviousSelected (inline)
 #define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
 #include "engine/NUISystem_CList.h"
 

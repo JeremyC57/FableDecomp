@@ -15,8 +15,6 @@
 //   slot 56 CutscenePreload; CWorld::SetAsStarting3DRendering (inline GetFrame 0x0049D870 into +0x8C); CUserProfileManager::Get
 //   0x0040D2A0 with the inline GetSoundVolume / GetDialogueVolume; PSoundManager SetGainFader (slot 46); NUISystem::CManager
 //   GetMiscThingsDef (slot 42) + PlaySoundW (slot 40) with SoundExit +0x1A8; NUISystem::CManager::OnCloseMenus 0x0041D165.
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE
@@ -38,6 +36,7 @@
 #define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // RN-DEF2-1 (def7): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V); outside the class through FableWin's public fastcall accessor GetPreviousSelected (inline)
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CMANAGER_MENUCOUNT
 #define FABLE_RETAIL_CGAMECOMPONENT
@@ -51,6 +50,13 @@
 #define FABLE_RETAIL_CWORLD_QUESTCOMPLETIONUI
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_VOLUME
 #define FABLE_RETAIL_CDEFSTRINGTABLE
+// LowerBound 0x0040F020 (60 bytes) is the /O2 copy: FABLE_RETAIL_CVECTORMAP_COMPONENT_LOWERBOUND_OWNER_PASS26 defines the
+//   CVectorMap<ETCInterfaceType, CTCBase*> instance, included before the size pragmas (the landed 0x005ACEDA form; def7 pk hygiene).
+#define FABLE_RETAIL_CVECTORMAP_COMPONENT_LOWERBOUND_OWNER_PASS26
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_DECL_ONLY   // Clear 0x0041BE70 out of line (called), no pick-any copy
+#include "engine/CVectorMap.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_algorithm.h"
@@ -84,7 +90,7 @@ void CTCInventory::CloseInventory()
     NUISystem::CManager::GetInstance()->ClearBastardChild();
     NUISystem::CManager::GetInstance()->ClearObservers();
     NUISystem::CManager::GetInstance()->ClearActionParams();
-    NUISystem::CList::GPreviousSelected.clear();
+    NUISystem::CList::GetPreviousSelected().clear();
     {
     NInventory::CTCInventoryBase* weapons = 0;
     NInventory::CTCInventoryBase* map = 0;

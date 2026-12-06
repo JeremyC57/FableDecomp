@@ -409843,6 +409843,20 @@ $catalog = @(
         TestSource = '00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageSkeleton_Alloc_00dc3d70_test.cpp'
         PassPattern = '00dc3d70_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0062a9c0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureLearnExpression_0062a9c0.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureLearnExpression_0062a9c0_test.cpp'
+        PassPattern = '0062a9c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062a920'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureTalk_0062a920.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureTalk_0062a920_test.cpp'
+        PassPattern = '0062a920_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

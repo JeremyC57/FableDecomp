@@ -8,7 +8,7 @@
 //   GetAbilityLevel (nf44:7) / SetAbilityLevelTo, CTCHeroExperience ModifyTrainableStatLevel / UpgradeTrainableStat,
 //   CPlayerGui::GetPHeroInfoScreensManager 0x00437CD0 -> NHeroInformationScreens::CManager::SelectScreenOfType 0x0066E799, the UI manager's
 //   CObservable / CManager virtuals (retail vtable 0x01230134: slot 6 ClearObservers, 29 ClearActionParams, 37 ClearBastardChild, 2
-//   AddObserver; the landed ResetA / ResetB / ResetC / SetMousePointer), NUISystem::CList::GPreviousSelected.clear() (0x004855A3 on
+//   AddObserver; the landed ResetA / ResetB / ResetC / SetMousePointer), NUISystem::CList::GetPreviousSelected().clear() (0x004855A3 on
 //   0x013B8A98, the 0x00625A20 / 0x0059E2C7 idiom; was g_UIList.clear()) and the pointer's CObserver::ObserveEvent(UI_EVENT_MOUSE_MOVEMENT = 0x19) (slot 3 of the
 //   +4 base); my overlay opt-ins CTCHEROSTATS_SPENTEXPERIENCE (Ego_r / FableWin inline AddSpentExperience / GetExperienceSpentOn) and
 //   CTCINVENTORYABILITIES_UPGRADEABILITY. Locals as Ego_d.pdb names them (ForGood, it, it1, total, i, the component it).
@@ -19,6 +19,7 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // RN-DEF2-1 (def7): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V); outside the class through FableWin's public fastcall accessor GetPreviousSelected (inline)
 #define FABLE_RETAIL_CTCHEROEXPERIENCE
 #define FABLE_RETAIL_CTCHEROEXPERIENCE_UPGRADESTAT
 #define FABLE_RETAIL_CTCHEROEXPERIENCE_MODIFYLEVEL
@@ -93,7 +94,7 @@ void CTCInventoryExperience::CloseInventoryInternalPC(bool ForGood)
     }
     NUISystem::CManager::GetInstance()->ClearObservers();
     NUISystem::CManager::GetInstance()->ClearActionParams();
-    NUISystem::CList::GPreviousSelected.clear();
+    NUISystem::CList::GetPreviousSelected().clear();
     NUISystem::CManager::GetInstance()->ClearBastardChild();
     if (!ForGood) {
         NUISystem::CManager::GetInstance()->AddObserver(PMousePointer);

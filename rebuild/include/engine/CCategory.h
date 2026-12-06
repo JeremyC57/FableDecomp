@@ -68,6 +68,13 @@ private:
  bool Selected,DisplayItems;
 public:
  void GetAllItemsInCategory(std::vector<std::pair<long,long> >&) const;
+#ifdef FABLE_RETAIL_CCATEGORY_ASSIGN_DECL
+ // Opt-in (agent DEF2, 2026-12-06; rows 0x00621C80 / 0x00621720 CTCInventoryQuests::CloseInventory(PC)): the copy assignment
+ // ??4CCategory@NInventory@@QAEAAV01@ABV01@@Z, out of line in retail at 0x006255B0 (the landed row; both rows call it from the inline
+ // Categories.clear() copy loop). Declaration only, as FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_COPY_DECL: the implicit body would add a
+ // leaf-referenced pick-any copy that differs from 0x006255B0 (121 v 120 bytes). Same spelling and access as the implicit one; no layout change.
+ CCategory& operator=(const CCategory& other);                                                  // 0x006255B0
+#endif
 #ifdef FABLE_RETAIL_CCATEGORY_SETASSELECTED
  // hand3c opt-in (row 0x00621A20 CTCInventoryQuests::InitialiseQuestCardList): Ego_r.pdb / FableWin.pdb ?SetAsSelected@CCategory@NInventory@@QAEX_N@Z,
  // out of line in retail at 0x005BC934 (`push 1 ; mov ecx,eax ; call`, 0x00621C3A). Declaration only.

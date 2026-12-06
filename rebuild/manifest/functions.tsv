@@ -58297,3 +58297,5 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00984940	CAIStateGroup_OpinionReactionRoot::ThumbsDownUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
 009866c0	CAIStateGroup_OpinionReactionRoot::PointUpdate	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
 00dc3d70	NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton::Alloc	NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton	unknown	undefined	0		0			discovered	function_partition							
+0062a9c0	CWorld::EAControlledCreatureLearnExpression	CWorld	unknown	undefined	0		0			discovered	function_partition							
+0062a920	CWorld::EAControlledCreatureTalk	CWorld	unknown	undefined	0		0			discovered	function_partition							

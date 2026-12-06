@@ -185,5 +185,12 @@ public:
     virtual NHeroInformationScreens::EScreenType GetScreenType() const;
     virtual bool IsInventoryScreen() const;
 #endif // FABLE_RETAIL_CTCINVENTORYQUESTS_HISCREEN
+#ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_CLOSEINVENTORY
+// Opt-in (agent DEF2, 2026-12-06; row 0x00621C80): Ego_r.pdb 0x005995F0 / FableWin.pdb 0x01F7DE00 ?CloseInventory@CTCInventoryQuests@@UAEXXZ,
+// the override of NInventory::CTCInventoryBase::CloseInventory (slot 31): vtable 0x012585B4 slot 31 = 0x00621C80. Declaration only
+// (no layout change; the vtable exists).
+public:
+    virtual void CloseInventory();                                                                 // 31 0x00621C80
+#endif // FABLE_RETAIL_CTCINVENTORYQUESTS_CLOSEINVENTORY
 };
 #endif

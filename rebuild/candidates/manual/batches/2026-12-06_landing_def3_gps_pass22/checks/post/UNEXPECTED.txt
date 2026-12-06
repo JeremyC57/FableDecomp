@@ -1,0 +1,90 @@
+post: 0057770a: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+post: 005778ca: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+post: 00587847: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+post: 00589d30: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+post: 0059c8ae: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+post: 0059e2c7: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+post: 0059f304: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+post: 005fce60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayEngine@CMainGameComponent@@QAEAAVCDisplayEngine@@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Get3DEngine@CDisplayEngine@@QAEAAVCIEngine@@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	16	-	n	n	?SetAsStarting3DRendering@CWorld@@QAEXXZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCList@NUISystem@@@2@I@Z
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QBEPAVCUIMiscThingsDef@NUISystem@@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QAEXXZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAPAVCComponent@NUISystem@@PAPAV12@@std@@YAPAPAVCComponent@NUISystem@@PAPAV12@00ABU__true_type@0@@Z
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCCategory@NInventory@@V12@@std@@YAXPAVCCategory@NInventory@@00@Z
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0ABU__true_type@0@@Z
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QBEPAVCUIMiscThingsDef@NUISystem@@XZ
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAVCCategory@NInventory@@PAV12@@std@@YAPAVCCategory@NInventory@@PAV12@00ABU__false_type@0@@Z
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCCategory@NInventory@@@std@@YAXPAVCCategory@NInventory@@0@Z
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCComponent@NUISystem@@PAV12@@std@@YAXPAPAVCComponent@NUISystem@@00@Z
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	57	-	n	n	?erase@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@PAV34@0@Z
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0@Z
+post: 00621720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	49	-	n	n	?clear@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEXXZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetDisplayEngine@CMainGameComponent@@QAEAAVCDisplayEngine@@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Get3DEngine@CDisplayEngine@@QAEAAVCIEngine@@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	16	-	n	n	?SetAsStarting3DRendering@CWorld@@QAEXXZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBEIXZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCList@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCList@NUISystem@@@2@I@Z
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QBEPAVCUIMiscThingsDef@NUISystem@@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QAEXXZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__copy_ptrs@PAPAVCComponent@NUISystem@@PAPAV12@@std@@YAPAPAVCComponent@NUISystem@@PAPAV12@00ABU__true_type@0@@Z
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCCategory@NInventory@@V12@@std@@YAXPAVCCategory@NInventory@@00@Z
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0ABU__true_type@0@@Z
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@I@Z
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QAE@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCUIMiscThingsDef@NUISystem@@@@QBEPAVCUIMiscThingsDef@NUISystem@@XZ
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAVCCategory@NInventory@@PAV12@@std@@YAPAVCCategory@NInventory@@PAV12@00ABU__false_type@0@@Z
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCCategory@NInventory@@@std@@YAXPAVCCategory@NInventory@@0@Z
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAPAVCComponent@NUISystem@@PAV12@@std@@YAXPAPAVCComponent@NUISystem@@00@Z
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	57	-	n	n	?erase@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEPAVCCategory@NInventory@@PAV34@0@Z
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0@Z
+post: 00621c80: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	49	-	n	n	?clear@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAEXXZ
+post: 0057770a: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c830	b	pickany	18	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+post: 005778ca: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c830	b	pickany	18	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+post: 00587847: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	12	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 00589d30: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	12	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 0059e2c7: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	12	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 0059f304: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	12	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 005fce60: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0047cfc2	b,c	pickany	18	17	n	n	?GetSoundVolume@CUserProfileManager@@QBEMXZ
+post: 005fce60: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0047cfd3	b,c	pickany	18	17	n	n	?GetDialogueVolume@CUserProfileManager@@QBEMXZ
+post: 005fce60: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004855a3	b	pickany	47	39	n	n	?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ
+post: 005fce60: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00485aa7	b	pickany	58	30	n	n	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@0@Z
+post: 005fce60: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00485d25	b	pickany	41	11	n	n	?clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ
+post: 00621720: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0047cfc2	b,c	pickany	18	17	n	n	?GetSoundVolume@CUserProfileManager@@QBEMXZ
+post: 00621720: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0047cfd3	b,c	pickany	18	17	n	n	?GetDialogueVolume@CUserProfileManager@@QBEMXZ
+post: 00621c80: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0047cfc2	b,c	pickany	18	17	n	n	?GetSoundVolume@CUserProfileManager@@QBEMXZ
+post: 00621c80: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0047cfd3	b,c	pickany	18	17	n	n	?GetDialogueVolume@CUserProfileManager@@QBEMXZ
+post: pk_all --leaf: 6 finding(s)
+  00621720: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	004855a3	b	pickany	47	39	n	n	?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ
+  00621720: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	00485aa7	b	pickany	58	30	n	n	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@0@Z
+  00621720: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	00485d25	b	pickany	41	11	n	n	?clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ
+  00621c80: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	004855a3	b	pickany	47	39	n	n	?clear@?$_List_base@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ
+  00621c80: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	00485aa7	b	pickany	58	30	n	n	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@0@Z
+  00621c80: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	00485d25	b	pickany	41	11	n	n	?clear@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ

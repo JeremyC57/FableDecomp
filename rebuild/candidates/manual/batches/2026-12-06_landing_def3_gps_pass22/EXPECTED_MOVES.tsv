@@ -1,0 +1,4 @@
+# written 2026-12-06 by agent DEF3; measured with a sandbox naming_status dry run (runwork/trk: cp -rs tree of worktree e7ac4d786b, naming_status.py copy with git() stubbed; base agree_pdb 33,373; HEAD + this run (TABLE_CHANGES applied; the HAND_TABLE_CHANGES rewitness not applied): exactly these 2 moves, agree_pdb 33,375)
+address	from	to	why
+00621720	agree_unverified	agree_pdb	self respelt to the PDB ?CloseInventoryPC@CTCInventoryQuests@@UAEXXZ (both PDB name sets)
+00621c80	agree_unverified	agree_pdb	self respelt to the PDB ?CloseInventory@CTCInventoryQuests@@UAEXXZ (both PDB name sets)

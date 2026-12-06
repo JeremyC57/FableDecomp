@@ -1,0 +1,14 @@
+address	unit	kind	note
+0048573d	0048573d	-	self unchanged; the global reference moves 2V -> 1V
+0057770a	0057770a	-	self unchanged; the global reference moves 2V -> 1V
+005778ca	005778ca	-	self unchanged; the global reference moves 2V -> 1V
+00587847	00587847	-	self unchanged; the global reference moves 2V -> 1V; LowerBound 0x0040F020 copy made EQ (PASS26 instance before the size pragmas)
+00589d30	00589d30	-	self unchanged; the global reference moves 2V -> 1V; LowerBound 0x0040F020 copy made EQ (PASS26 instance before the size pragmas)
+0059c8ae	0059c8ae	-	self unchanged; the global reference moves 2V -> 1V
+0059e2c7	0059e2c7	-	self unchanged; the global reference moves 2V -> 1V; LowerBound 0x0040F020 copy made EQ (PASS26 instance before the size pragmas)
+0059f304	0059f304	-	self unchanged; the global reference moves 2V -> 1V; LowerBound 0x0040F020 copy made EQ (PASS26 instance before the size pragmas)
+005fce60	005fce60	-	self unchanged; the global reference moves 2V -> 1V
+00621720	00621720	-	self respelt QAE -> UAE (virtual; DEF2 previousselected port) and global onto the PASS22 form
+00621c80	00621c80	-	self respelt QAE -> UAE (virtual; DEF2 previousselected port) and global onto the PASS22 form
+0121a6ac	0121a6ac	-	self unchanged; the global reference moves 2V -> 1V
+01228e44	01228e44	-	self unchanged; the global reference moves 2V -> 1V

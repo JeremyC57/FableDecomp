@@ -9,7 +9,7 @@
 // NF79 port (round 7, q10970; also the q10959 / q10960 binder): NF76's 0x005778CA recipe (same macro block, with the vector range erase
 //   0x00485AA7 out of line instead of the single erase); the undo part is the PC twin's text; then, in place of the PC component walk, a
 //   `count` loop deleting every component and Components.clear() (erase(begin, end) 0x00485AA7), the UI manager's ClearObservers /
-//   ClearActionParams, NUISystem::CList::GPreviousSelected.clear() and ClearBastardChild. Locals as Ego_d.pdb names them (ForGood, it, it1,
+//   ClearActionParams, NUISystem::CList::GetPreviousSelected().clear() and ClearBastardChild. Locals as Ego_d.pdb names them (ForGood, it, it1,
 //   total, i, count). Was the placeholder vfunc_89 over local models (undo maps, CTCHeroStats / CTCHeroExperience / CTCHeroAbilities,
 //   NUISystem::CManager slots ResetA / ResetB / ResetC, g_UIList, CHeroInfoScreens::SetScreenType, CPlayerGui::GetHeroInfoScreens,
 //   OnInventoryClosed).
@@ -20,6 +20,7 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // RN-DEF2-1 (def7): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V); outside the class through FableWin's public fastcall accessor GetPreviousSelected (inline)
 #define FABLE_RETAIL_CTCHEROEXPERIENCE
 #define FABLE_RETAIL_CTCHEROEXPERIENCE_UPGRADESTAT
 #define FABLE_RETAIL_CTCHEROEXPERIENCE_MODIFYLEVEL
@@ -88,6 +89,6 @@ void CTCInventoryExperience::CloseInventoryInternal(bool ForGood)
     Components.clear();
     NUISystem::CManager::GetInstance()->ClearObservers();
     NUISystem::CManager::GetInstance()->ClearActionParams();
-    NUISystem::CList::GPreviousSelected.clear();
+    NUISystem::CList::GetPreviousSelected().clear();
     NUISystem::CManager::GetInstance()->ClearBastardChild();
 }

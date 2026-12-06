@@ -1,0 +1,2 @@
+engine/CTCInventoryQuests.h	FABLE_RETAIL_CTCINVENTORYQUESTS_CLOSEINVENTORY	add-only opt-in (headers/engine/CTCInventoryQuests.h = HEAD + this opt-in and its comment; declaration only)
+engine/CCategory.h	FABLE_RETAIL_CCATEGORY_ASSIGN_DECL	add-only opt-in (headers/engine/CCategory.h = HEAD + this opt-in and its comment; the copy-assignment declaration only)

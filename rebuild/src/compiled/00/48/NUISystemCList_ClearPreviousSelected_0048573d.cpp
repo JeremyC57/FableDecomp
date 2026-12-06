@@ -17,6 +17,7 @@
 #define FABLE_RETAIL_C2DBOXF
 #define FABLE_RETAIL_CUIDEF
 #define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // RN-DEF2-1 (def7): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V); outside the class through FableWin's public fastcall accessor GetPreviousSelected (inline)
 #define FABLE_RETAIL_CLIST_CLEARPREVIOUSSELECTED
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE

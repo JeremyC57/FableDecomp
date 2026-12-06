@@ -6520,8 +6520,8 @@ address	symbol	status	leaf_given
 0061b530	?ProcessInventoryInputUp@CTCInventoryQuests@@UAEXXZ	RELOCATION_MATCH	?ProcessInventoryInputUp@CTCInventoryQuests@@UAEXXZ
 0061b560	?ProcessInventoryInputDown@CTCInventoryQuests@@UAEXXZ	RELOCATION_MATCH	?ProcessInventoryInputDown@CTCInventoryQuests@@UAEXXZ
 0061b5f0	?CTCInventoryQuests_ProcessButtonBReleased@@YIXPAVCTCInventoryQuests@@@Z	RELOCATION_MATCH	ProcessButtonBReleased
-00621720	?CloseInventoryPC@CTCInventoryQuests@@QAEXXZ	RELOCATION_MATCH	?CloseInventoryPC@CTCInventoryQuests@@QAEXXZ
-00621c80	?CloseInventory@CTCInventoryQuests@@QAEXXZ	RELOCATION_MATCH	?CloseInventory@CTCInventoryQuests@@QAEXXZ
+00621720	?CloseInventoryPC@CTCInventoryQuests@@UAEXXZ	RELOCATION_MATCH	?CloseInventoryPC@CTCInventoryQuests@@UAEXXZ
+00621c80	?CloseInventory@CTCInventoryQuests@@UAEXXZ	RELOCATION_MATCH	?CloseInventory@CTCInventoryQuests@@UAEXXZ
 00623110	??$fill@PAU?$pair@MVCWideString@@@std@@U12@@std@@YIXPAU?$pair@MVCWideString@@@0@0ABU10@@Z	RELOCATION_MATCH	??$fill@PAU?$pair@MVCWideString@@@std@@
 006231b0	??$__uninitialized_fill_n@PAVCQuestCardItem@@IV1@@std@@YIPAVCQuestCardItem@@PAV1@IABV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@PAVCQuestCardItem@@IV1@@std@@
 006232f0	??$swap@VCTestQuest@@@std@@YIXAAVCTestQuest@@0@Z	RELOCATION_MATCH	??$swap@
@@ -29199,3 +29199,13 @@ address	symbol	status	leaf_given
 005ac0ee	?OpenActualSellInventoryPC@CTCInventoryTrade@@QAEXXZ	RELOCATION_MATCH	?OpenActualSellInventoryPC@CTCInventoryTrade@@QAEXXZ
 0055ddf0	?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ	RELOCATION_MATCH	?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ
 00a0d3d0	??1CAInputProcess@@UAE@XZ	RELOCATION_MATCH	??1CAInputProcess@@UAE@XZ
+0048573d	?ClearPreviousSelected@CList@NUISystem@@SIXXZ	RELOCATION_MATCH	?ClearPreviousSelected@CList@NUISystem@@SIXXZ
+0057770a	?CloseInventoryInternal@CTCInventoryExperience@@UAEX_N@Z	RELOCATION_MATCH	?CloseInventoryInternal@CTCInventoryExperience@@UAEX_N@Z
+005778ca	?CloseInventoryInternalPC@CTCInventoryExperience@@UAEX_N@Z	RELOCATION_MATCH	?CloseInventoryInternalPC@CTCInventoryExperience@@UAEX_N@Z
+00587847	?ClosePCInventory@CTCInventory@@QAEX_N@Z	RELOCATION_MATCH	?ClosePCInventory@CTCInventory@@QAEX_N@Z
+00589d30	?CloseInventory@CTCInventory@@UAEXXZ	RELOCATION_MATCH	?CloseInventory@CTCInventory@@UAEXXZ
+0059e2c7	?CloseInventoryPC@CTCInventoryTrade@@UAEXXZ	RELOCATION_MATCH	?CloseInventoryPC@CTCInventoryTrade@@UAEXXZ
+0059f304	?CloseInventory@CTCInventoryTrade@@UAEXXZ	RELOCATION_MATCH	?CloseInventory@CTCInventoryTrade@@UAEXXZ
+005fce60	?CloseInventory@CTCInventoryMap@@UAEXXZ	RELOCATION_MATCH	?CloseInventory@CTCInventoryMap@@UAEXXZ
+0121a6ac	_$E1	RELOCATION_MATCH	_$E1
+01228e44	_$E2	RELOCATION_MATCH	_$E2

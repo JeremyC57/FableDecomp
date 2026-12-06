@@ -13,8 +13,6 @@
 //   stand-ins are gone). The two discarded lookups are GetTC calls whose CVectorMap::LowerBound (FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND,
 //   an ordinary inline body) VC7.1 expands and then drops as dead; the later two exceed the inline budget and call it out of line.
 //   Overlay opt-ins: FABLE_RETAIL_CTCINGAMEMENU_CLOSEPC, FABLE_RETAIL_CREDEFINERLIST_CANCEL, FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLOSE.
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CTCBASE
@@ -35,6 +33,7 @@
 #define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_PASS22_SLIDER_PROCESS_EVENT   // RN-DEF2-1 (def7): NUISystem::CList::GPreviousSelected 0x013B8A98 is the protected static (Ego_d 1V); outside the class through FableWin's public fastcall accessor GetPreviousSelected (inline)
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CMANAGER_MENUCOUNT
 #define FABLE_RETAIL_CGAMECOMPONENT
@@ -52,6 +51,12 @@
 #define FABLE_RETAIL_CREDEFINERLIST_CANCEL
 #define FABLE_RETAIL_CTCHEROONLINESCOREBOARD_CLOSE
 #define FABLE_RETAIL_CDEFSTRINGTABLE
+// LowerBound 0x0040F020 (60 bytes) is the /O2 copy: FABLE_RETAIL_CVECTORMAP_COMPONENT_LOWERBOUND_OWNER_PASS26 defines the
+//   CVectorMap<ETCInterfaceType, CTCBase*> instance, included before the size pragmas (the landed 0x005ACEDA form; def7 pk hygiene).
+#define FABLE_RETAIL_CVECTORMAP_COMPONENT_LOWERBOUND_OWNER_PASS26
+#include "engine/CVectorMap.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/ETCInterfaceType.h"
@@ -102,7 +107,7 @@ void CTCInventory::ClosePCInventory(bool closeInGameMenu)
     NUISystem::CManager::GetInstance()->ClearBastardChild();
     NUISystem::CManager::GetInstance()->ClearObservers();
     NUISystem::CManager::GetInstance()->ClearActionParams();
-    NUISystem::CList::GPreviousSelected.clear();
+    NUISystem::CList::GetPreviousSelected().clear();
     if (PSoundManager) {
         PSoundManager->SetGainFader(0x10, CUserProfileManager::Get().GetSoundVolume(), 0.0f);
         PSoundManager->SetGainFader(0x40, CUserProfileManager::Get().GetDialogueVolume(), 0.0f);
