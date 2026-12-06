@@ -1,0 +1,8 @@
+address	leaf / unit	verdict	reason
+0040efb0	runs/d18b	HELD (land_check T3 nf300)	strict RM PASS, pk 0 NEQ; the family-unit T3 line holds it: RULINGS 2
+0062ae50	?EAControlledCreatureZTarget@CWorld@@QAEXPBVCGameEvent@@@Z (held/0062ae50)	HELD DIFFER (132 v 126 insns)	DEF7 b2 draft recompiled against HEAD 81d9989781 (ActivateZTarget now AAV): same register miss (player esi + spill v retail ebp; frame 0xb0 v 0xac); no new lever
+0062b8e0 0062bb70	CWorld::EAControlledCreatureUnsheatheMeleeWeapon / ...RangedWeapon	HELD (not authored)	both destroy a CCreatureAction_UnsheatheItemFromInventory temporary through 0x005CC091, still the stand-in self ??1CAggregate_005cc091@@QAE@XZ under T3 nf423 line 3020 (header form); author after that port
+0062cbb0	?EATempWorldEventForWhateverYouWant@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (not authored)	CThing-family headers (BEH) and a GetRandom declaration needed: HEADER_REQUESTS 1-2 (DEF15 decode stands)
+0062d190	?EAUseProjectileWeaponThirdPerson@CWorld@@QAEXPBVCGameEvent@@@Z	HELD (not re-attempted)	30 builds by DEF9 / DEF10 (al v dl, one register); no lever outside their VARIANTS.txt
+0062a180	?EAControlledCreaturePlayerInteraction@CWorld@@QAEXPBVCGameEvent@@@Z	NOT RUN (context)	1,492 B
+(t1b quest-script rows)	$S/w23/t1b_unlanded.tsv	NOT RUN (context)	scope 4

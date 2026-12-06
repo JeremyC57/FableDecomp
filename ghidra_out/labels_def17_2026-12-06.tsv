@@ -1,0 +1,3 @@
+address	name	evidence
+0067bfb0	CPersistContext::Transfer<std::list<CReactionMatch *> >	Landed self (one-argument TLC convention), landing_def17_d18
+004ab420	std::_List_base<CReactionMatch *>::~_List_base	Landed self (STLport + Ego_r member type), landing_def17_d18

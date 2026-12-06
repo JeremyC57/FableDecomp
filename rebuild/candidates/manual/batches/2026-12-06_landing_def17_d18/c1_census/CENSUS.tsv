@@ -1,0 +1,54 @@
+address	compile	symbols (U = referenced, T = defined code, B = defined data)	source
+0041da2d	OK	U:?g_ActiveListHead@NUISystem@@3PAUComponentNode@1@A U:?g_pActiveScrollingViewport@NUISystem@@3PAVCScrollingViewport@1@A 	NUISystemCManager_ScrollMenu_0041da2d.cpp
+0041e6d3	OK	U:?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	NUISystemCManager_Action_0041e6d3.cpp
+0042b707	OK	(none)	stdlist_size_0042b707.cpp
+0047d78b	OK	(none)	CTCInGameMenu_CloseInGameMenu_0047d78b.cpp
+0047e07f	OK	U:?g_frontEndNodeList@@3UCNodeList@@A 	CTCInGameMenu_CTCInGameMenu_0047e07f.cpp
+004855a3	OK	(none)	stdListbase_clear_004855a3.cpp
+0048573d	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	NUISystemCList_ClearPreviousSelected_0048573d.cpp
+0053673b	OK	U:?g_ComponentList@NUISystem@@3V?$list@PAVCComponent@NUISystem@@@std@@A 	NUISystemCList_ProcessEvent_0053673b.cpp
+005367f3	OK	U:?g_ComponentList@NUISystem@@3V?$list@PAVCComponent@NUISystem@@@std@@A 	NUISystemCList_Update_005367f3.cpp
+00536a30	OK	U:?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A 	NUISystemCList_Die_00536a30.cpp
+0053852b	OK	U:?g_ListRegistry@@3V?$list@PAVCList@NUISystem@@U?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	NUISystemCList_SaveState_0053852b.cpp
+0053a0a1	OK	U:?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	NUISystemCList_ChangeState_0053a0a1.cpp
+0053b321	OK	U:?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	NUISystemCList_RemoveChild_0053b321.cpp
+0053b7f0	OK	U:?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A 	NUISystemCList_CList_0053b7f0.cpp
+0053c7d9	OK	(none)	stdlist_popfront_0053c7d9.cpp
+0053c9bc	OK	(none)	stdlist_list_0053c9bc.cpp
+0053ca3c	OK	(none)	stdlist_pushfront_0053ca3c.cpp
+0053d200	OK	U:?g_PendingList@NUISystem@@3PAUSListNode@1@A 	NUISystemCMenuEntry_ProcessEvent_0053d200.cpp
+0053ddd0	OK	U:?MenuStack_013b8a98@NUISystem@@3UStack@1@A 	NUISystemCMenuEntry_vfunc156_0053ddd0.cpp
+0053e950	OK	T:?GetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIPAV12@XZ T:?SetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIXPAV12@@Z U:?g_pActiveScrollingViewport@NUISystem@@3PAVCScrollingViewport@1@A 	NUISystemCScrollingViewport_CScrollingViewport_0053e950.cpp
+0053ebf0	OK	U:?g_pActiveScrollingViewport@NUISystem@@3PAVCScrollingViewport@1@A 	NUISystemCScrollingViewport_ChangeState_0053ebf0.cpp
+0053fc10	OK	T:?GetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIPAV12@XZ T:?SetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIXPAV12@@Z U:?g_pActiveScrollingViewport@NUISystem@@3PAVCScrollingViewport@1@A 	NUISystemCScrollingViewport_vectordeletingdestructor_0053fc10.cpp
+0053fc20	OK	T:?GetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIPAV12@XZ T:?SetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIXPAV12@@Z U:?g_pActiveScrollingViewport@NUISystem@@3PAVCScrollingViewport@1@A 	NUISystemCScrollingViewport_vectordeletingdestructor_0053fc20.cpp
+0053fc30	OK	U:?g_pActiveScrollingViewport@NUISystem@@3PAVCScrollingViewport@1@A 	NUISystemCScrollingViewport_scalardeletingdestructor_0053fc30.cpp
+00549440	OK	U:?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	NUISystemCTextSlider_ProcessEvent_00549440.cpp
+00555cf0	OK	U:?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	NUISystemCScrollableList_vfunc1_00555cf0.cpp
+0056be00	OK	U:?g_BoastList@@3PAUSListNode@@A 	CTCBoastUI_GlobalUpdate_0056be00.cpp
+0057770a	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	CTCInventoryExperience_CloseInventoryInternal_0057770a.cpp
+005778ca	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	CTCInventoryExperience_CloseInventoryInternalPC_005778ca.cpp
+00587847	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	CTCInventory_ClosePCInventory_00587847.cpp
+00587a41	OK	U:?g_ListRegistry@@3UCListRegistry@@A 	CTCInventory_DeleteMenuComponents_00587a41.cpp
+00589d30	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	CTCInventory_CloseInventory_00589d30.cpp
+0059c8ae	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	CTCInventoryTrade_DeleteComponents_0059c8ae.cpp
+0059e2c7	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	CTCInventoryTrade_CloseInventoryPC_0059e2c7.cpp
+0059f304	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	CTCInventoryTrade_CloseInventory_0059f304.cpp
+005e41e0	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	CTCQuestCompletionUI_CTCQuestCompletionUI_005e41e0.cpp
+005fce60	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	CTCInventoryMap_CloseInventory_005fce60.cpp
+00621720	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	CTCInventoryQuests_CloseInventoryPC_00621720.cpp
+00621c80	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	CTCInventoryQuests_CloseInventory_00621c80.cpp
+00625a20	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	CTCQuickAccessMenu_CTCQuickAccessMenu_00625a20.cpp
+00625ed0	OK	U:?g_QuickAccessList@@3UCNodeList@@A 	CTCQuickAccessMenu_GlobalUpdate_00625ed0.cpp
+0121a6ac	OK	B:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	NUISystemCList_EGPreviousSelected_0121a6ac.cpp
+0121a6f0	OK	(none)	staticinit_ConsoleVarScoreboardUserName_0121a6f0.cpp
+0121a710	OK	(none)	staticinit_ConsoleVarScoreboardPassword_0121a710.cpp
+0121a730	OK	(none)	staticinit_ConsoleVarScoreboardSelectedClan_0121a730.cpp
+0121a750	OK	(none)	staticinit_ConsoleVarScoreboardServerIPAddress_0121a750.cpp
+0121a770	OK	(none)	staticinit_ConsoleVarServerScoresAgent_0121a770.cpp
+01228e44	OK	B:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	NUISystemCList_dynamicatexitdestructorforGPreviousSelected_01228e44.cpp
+0041c9c0	OK	(none)	CSurface_scalardeletingdestructor_0041c9c0.cpp
+0041ca52	OK	(none)	CTCInventory_SetComponentSlotToSwap_0041ca52.cpp
+0053e8e0	OK	(none)	NUISystemCMenuEntry_scalardeletingdestructor_0053e8e0.cpp
+0054ac90	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	NUISystemCSlider_ProcessEvent_0054ac90.cpp
+00559a90	OK	U:?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A 	NUISystemCScrollBar_ProcessEvent_00559a90.cpp

@@ -4583,7 +4583,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ab300	Reset	CCountedPointer<CAtmosProcess>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 004ab370	Reset	CCountedPointer<CScriptInfoManager>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 004ab3f0	list	std::list<T_0xc_004ab3f0>	unknown	undefined	0		0	yes	accepted									
-004ab420	~list	std::list<T_004ab420>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CGuiControlTreePane_SortTreeRecursively_004ab420.cpp
+004ab420	~_List_base	std::_List_base<CReactionMatch*>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CGuiControlTreePane_SortTreeRecursively_004ab420.cpp
 004ab470	ListNode_AllocateSelfLinked	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\global_ListNodeAllocateSelfLinked_004ab470.cpp
 004ab490	~_List_base	std::_List_base<CThing*>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CGuiControlTreePane_SortTreeRecursively_004ab490.cpp
 004ab4d0	vector_Initialize_Circular	std	__fastcall	void **	3	void **,void *,void *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\global_ListSentinelDefaultConstruct004ab4d0_004ab4d0.cpp
@@ -15165,7 +15165,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0067be00	~CRetailTree_erase0067a800	CRetailTree_erase0067a800	unknown	undefined	0		0	yes	accepted									
 0067be50	map	std::map<EOpinionReactionType, float, std::less<EOpinionReactionType>, std::allocator<std::pair<EOpinionReactionType const, float>>>	unknown	undefined	0		0	yes	review-medium									
 0067be90	~CRetailTree_erase0067a840	CRetailTree_erase0067a840	unknown	undefined	0		0	yes	accepted									
-0067bfb0	TransferReactionMatchList_0067bfb0	CPersistContext	unknown	undefined	0		0	yes	accepted									
+0067bfb0	Transfer<std::list<CReactionMatch*> >	CPersistContext	unknown	undefined	0		0	yes	accepted									
 0067c020	GFSerialiseMapBinaryIn	_global	__thiscall	void	3	CPersistTraits<std::list<COpinionTransientOffset,std::allocator<COpinionTransientOffset>_>_> *,CMemoryDataInputStream *,list<COpinionTransientOffset,std::allocator<COpinionTransientOffset>_> *	1	yes	accepted									
 0067c110	GFSerialiseMapBinaryIn	_global	__thiscall	void	3	CPersistTraits<std::list<COpinionTransientOffset,std::allocator<COpinionTransientOffset>_>_> *,CMemoryDataInputStream *,list<COpinionTransientOffset,std::allocator<COpinionTransientOffset>_> *	1	yes	accepted									
 0067c200	GFSerialiseMapBinaryIn	_global	__thiscall	void	3	CPersistTraits<std::list<COpinionTransientOffset,std::allocator<COpinionTransientOffset>_>_> *,CMemoryDataInputStream *,list<COpinionTransientOffset,std::allocator<COpinionTransientOffset>_> *	1	yes	accepted									

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?TransferBinaryIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	006782b0	0067bfb0	NF501 witness: leaf relocation of landed row 0067bfb0 (func, self; target agree_pdb)

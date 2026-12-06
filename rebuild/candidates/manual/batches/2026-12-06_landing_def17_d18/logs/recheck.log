@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004ab420   RELOCATION_MATCH PASS   ~_List_base
+0067bfb0   RELOCATION_MATCH PASS   list<CReactionMatch*> >
+
+WINS: 2
+  004ab420 RELOCATION_MATCH std::_List_base<CReactionMatch*>::??1?$_List_base@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAE@XZ
+  0067bfb0 RELOCATION_MATCH CPersistContext::??$Transfer@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@CPersistContext@@QAEXAAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z

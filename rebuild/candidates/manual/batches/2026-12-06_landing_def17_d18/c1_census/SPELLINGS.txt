@@ -1,0 +1,15 @@
+15 ?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A
+6 ?g_pActiveScrollingViewport@NUISystem@@3PAVCScrollingViewport@1@A
+5 ?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A
+3 ?SetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIXPAV12@@Z
+3 ?GetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIPAV12@XZ
+2 ?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A
+2 ?g_ComponentList@NUISystem@@3V?$list@PAVCComponent@NUISystem@@@std@@A
+1 ?g_frontEndNodeList@@3UCNodeList@@A
+1 ?g_QuickAccessList@@3UCNodeList@@A
+1 ?g_PendingList@NUISystem@@3PAUSListNode@1@A
+1 ?g_ListRegistry@@3V?$list@PAVCList@NUISystem@@U?$allocator@PAVCList@NUISystem@@@std@@@std@@A
+1 ?g_ListRegistry@@3UCListRegistry@@A
+1 ?g_BoastList@@3PAUSListNode@@A
+1 ?g_ActiveListHead@NUISystem@@3PAUComponentNode@1@A
+1 ?MenuStack_013b8a98@NUISystem@@3UStack@1@A

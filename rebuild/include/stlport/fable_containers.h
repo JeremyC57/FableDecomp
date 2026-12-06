@@ -1885,6 +1885,16 @@ public:
     _List_base(const _Alloc&);
     ~_List_base();
 #else
+#if defined(FABLE_RETAIL_STLP_LIST_BASE_CTOR_NO_NULL_STORE)
+    // Per-TU opt-in (agent DEF17, row 0x0067BFB0 CPersistContext::Transfer<list<CReactionMatch*> >; coordinator ruling 2,
+    // landing_def16_d17): retail allocates the head node, self-links it and only then stores it into _M_node (`push 0Ch ; call
+    // malloc ; mov [eax],eax ; mov [eax+4],eax ; mov [esp+8],eax`): no `_M_node(a, 0)` null store first. The node pointer is the
+    // proxy's initial value, so nothing is stored into the object before allocate. Same members; constructor body only.
+    _List_base(const _Alloc&) : _M_node(allocator<_List_node<_Tp> >(),_M_create_head()) { }
+    static _List_node<_Tp>* _M_create_head() {
+        _List_node<_Tp>* n=allocator<_List_node<_Tp> >().allocate(1);n->_M_next=n;n->_M_prev=n;return n;
+    }
+#else
 #ifdef FABLE_RETAIL_STLP_LIST_BASE_CONVERT_ALLOCATOR
     // Retail opt-in (acctC agentC31, row 0x00601310 CTCInventoryMap::ConstructQuestsScreenPC): STLport 4.6 _list.h
     // `_List_base(const allocator_type& __a) : _M_node(_STLP_CONVERT_ALLOCATOR(__a, _Node), (_Node*)0)`, where for a compiler with
@@ -1901,6 +1911,7 @@ public:
     _List_base(const _Alloc&) : _M_node(allocator<_List_node<_Tp> >(),0) {
         _List_node<_Tp>* n=_M_node.allocate(1);n->_M_next=n;n->_M_prev=n;_M_node._M_data=n;
     }
+#endif
 #endif
 #if defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29)
     // Inline-budget: the list and its base both expand this destruction sequence at native 004046B0.

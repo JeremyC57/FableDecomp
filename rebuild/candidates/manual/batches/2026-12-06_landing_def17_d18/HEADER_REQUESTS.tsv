@@ -1,0 +1,4 @@
+header	why	rows
+engine/CThingAICreature.h, engine/CThingAICreatureInit (CThing family, BEH)	0x0062CBB0 needs CThingAICreature::Create(def, pos, 4, init) 0x00833800, a CThingAICreatureInit(CCharString, CCharString, flags...) ctor, CThingAICreature::Kill(bool) 0x004C9B80 / GetPos 0x004C73D0 and CWorld::GetAllThings<CThingAICreature, vector, CThingFilter_None> 0x0052B270 (two bound spellings QAE / QBE+allocator) through the shared headers (DEF15 decode, HELD.tsv)	0062cbb0
+engine/CQuakeWorld.h (or wherever CWorld::GetRandom lives)	0x0062CBB0 calls GetRandom 0x0049D810 (CQuakeRandom&); no header declares it	0062cbb0
+engine/COpinionReactionManager.h (not in my set; not in BRIEF_BEH20 set by grep)	add-only ~COpinionReactionManager declaration + a per-type list dtor path, to port 0x004AC800 off its row-local CReactionMatchList (NAME_FIXES 3); not attempted (context)	004ac800

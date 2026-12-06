@@ -1,0 +1,4 @@
+address	kind	note
+0067bfb0	port	runs/d18: off row-local list / traits stand-ins onto the shared one-argument Transfer<T> body + _List_base no-null-store ctor opt-in (PRIORITY def18)
+004ab420	port	runs/d18: off a row-local list over a placeholder element onto stlport ~_List_base<CReactionMatch*> (PRIORITY def18)
+0040efb0	port	runs/d18b: off the row-local CMemoryDataInputStreamReader stand-in onto engine/CMemoryDataInputStream.h (PRIORITY def18; HELD on T3 nf300)

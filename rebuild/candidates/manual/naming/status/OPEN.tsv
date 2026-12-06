@@ -18033,7 +18033,6 @@ target	status	tier	fix	klass	n_spellings	pdb_spelling	self_leaf	landed	catalog	s
 0050bd80	standin	T3	standin	T	1		?Get@T@@QAEHXZ	y	sub_0050bd80	00/50/gapscan_sub0050bd80_0050bd80.cpp	?Get@T@@QAEHXZ (self)	
 0050ed10	standin	T3	standin	T	1		?Get@T@@QAE_NXZ	y	sub_0050ed10	00/50/gapscan_sub0050ed10_0050ed10.cpp	?Get@T@@QAE_NXZ (self)	
 00511d40	standin	T3	standin	T	1		?VecDel@T@@QAEPAXI@Z	y	_global::ScalarDeletingDtor_00511d40	00/51/CLandscapeBackgroundPatch_vectordeletingdestructor_00511d40.cpp	?VecDel@T@@QAEPAXI@Z (self)	
-005297a0	standin	T3	standin	T	1		?Get@T@@QAE_NXZ	y	Stub_ReturnZero	00/52/global_StubReturnZero_005297a0.cpp	?Get@T@@QAE_NXZ (self)	
 0053cdc3	standin	T3	standin	T	1		?Get@T@@QAEHXZ	y	NUISystem::CList::vfunc_142	00/53/gapscan_sub0053cdc3_0053cdc3.cpp	?Get@T@@QAEHXZ (self)	
 0053cde1	standin	T3	standin	T	1		?Get@T@@QAEMXZ	y	NUISystem::CList::vfunc_148	00/53/gapscan_sub0053cde1_0053cde1.cpp	?Get@T@@QAEMXZ (self)	
 0053cdf2	standin	T3	standin	T	1		?Set@T@@QAEXH@Z	y	NUISystem::CList::vfunc_150	00/53/gapscan_sub0053cdf2_0053cdf2.cpp	?Set@T@@QAEXH@Z (self)	

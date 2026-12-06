@@ -87499,7 +87499,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ab420'
-        Module = 'std::list<T_004ab420>'
+        Module = 'std::_List_base<CReactionMatch*>'
         Source = '00/4a/stdlistT004ab420_list_004ab420.cpp'
         TestSource = '00/4a/stdlistT004ab420_list_004ab420_test.cpp'
         PassPattern = '004ab420_TEST PASS'

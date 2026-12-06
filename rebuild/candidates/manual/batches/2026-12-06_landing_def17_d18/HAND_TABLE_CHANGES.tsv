@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??1CReactionMatchList@@QAE@XZ	004ab420	0067bfb0->004ac800	the line's witness 0x0067BFB0 no longer emits the made-up list dtor (it calls ~_List_base<CReactionMatch*>); its remaining emitter is COpinionReactionManager::~COpinionReactionManager 0x004AC800 (row-local CReactionMatchList member stand-in; NAME_FIXES 3). Keep the line until 0x004AC800 is ported.

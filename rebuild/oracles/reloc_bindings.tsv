@@ -1882,7 +1882,7 @@ _RbIncrement	004292c0	0065ce56
 ?Erase@CRetailTree_erase0067a7c0@@QAEXPAUnode@1@@Z	0067a7c0	0067b630
 ?Erase@CRetailTree_erase0067a800@@QAEXPAUnode@1@@Z	0067a800	0067b6c0
 ?Erase@CRetailTree_erase0067a840@@QAEXPAUnode@1@@Z	0067a840	0067b750
-??1CReactionMatchList@@QAE@XZ	004ab420	0067bfb0
+??1CReactionMatchList@@QAE@XZ	004ab420	004ac800
 ??_7CReactionMatch_Sphere@@6B@	0125b7c4	0067c2f0
 ??4CRetailVector_long@@QAEAAU0@ABU0@@Z	00431f90	0067c490
 ??4CSubObject_00471e44@@QAEAAU0@ABU0@@Z	00471e44	0067c490
@@ -13588,8 +13588,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Reset@?$CCountedPointer@VCWoundMorphs@@@@QAEXPAVCWoundMorphs@@@Z	00675060	006765a0
 ?TransferBinaryIn@CDefString@@QAEXPAVCMemoryDataInputStream@@@Z	0044fc00	006773f0
 ?CreateFromType@CReactionFrequencyTraits@@SIPAV1@W4EReactionFrequencyType@@@Z	006ff930	006778a0
-?TransferBinaryIn@CPersistTraitsReactionMatchList@@QAEXPAVCMemoryDataInputStream@@PAUCReactionMatchList@@@Z	006782b0	0067bfb0
-?TransferBinaryOut@CPersistTraitsReactionMatchList@@QAEXPAVCDataOutputStream@@PAUCReactionMatchList@@@Z	00678250	0067bfb0
 ??0COpinionSet@@QAE@ABV0@@Z	00477428	0067c2f0
 ??4?$vector@U?$pair@KVCSubDefInfo@CDefClassBase@@@std@@@std@@QAEAAU01@ABU01@@Z	00431f90	0067c720
 ?__uninitialized_copy@@YIPAVCBlurredAttitudesDef@@PAV1@00ABU__false_type@@@Z	0067c9f0	0067cb20
@@ -41202,3 +41200,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?insert_unique@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EOpinionReactionType@@W4EOpinionAttitudeType@@@2@@Z	0067ba30	0067c020
 ?insert_unique@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EOpinionReactionType@@W4EOpinionTargetingConditionType@@@2@@Z	0067baf0	0067c110
 ?insert_unique@?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBW4EOpinionReactionType@@M@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EOpinionReactionType@@M@std@@@2@@std@@_N@2@ABU?$pair@$$CBW4EOpinionReactionType@@M@2@@Z	0067bbb0	0067c200
+?TransferBinaryIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@@QAEXAAVCMemoryDataInputStream@@AAV?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@@Z	006782b0	0067bfb0

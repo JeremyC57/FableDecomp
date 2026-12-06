@@ -1,4 +1,4 @@
-// Behaviour test for std::list<T_004ab420>::~list() (0x004AB420): every node and then the sentinel are freed once;
+// Behaviour test for std::_List_base<CReactionMatch*>::~_List_base() (0x004AB420): every node and then the sentinel are freed once;
 // an empty list frees only the sentinel.
 #include <cstdio>
 #include <cstdlib>

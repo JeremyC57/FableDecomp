@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?TransferBinaryIn@CPersistTraitsReactionMatchList@@QAEXPAVCMemoryDataInputStream@@PAUCReactionMatchList@@@Z	006782b0	0067bfb0	row-local traits stand-in spelling (in neither PDB name set); its one emitter 0x0067BFB0 now calls the Ego_r + FableWin ?TransferBinaryIn@?$CPersistTraits@V?$list@PAVCReactionMatch@@...@@QAEXAAVCMemoryDataInputStream@@AAV?$list@..@Z (T3 nf374 0x006782B0)
+delete	?TransferBinaryOut@CPersistTraitsReactionMatchList@@QAEXPAVCDataOutputStream@@PAUCReactionMatchList@@@Z	00678250	0067bfb0	as above for TransferBinaryOut (0x00678250); one emitter, 0x0067BFB0
