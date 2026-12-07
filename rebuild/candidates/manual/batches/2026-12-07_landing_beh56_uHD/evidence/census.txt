@@ -1,0 +1,5 @@
+# grep of rebuild/src, rebuild/tests, rebuild/include (worktree HEAD) for FABLE_RETAIL_CAFILE_SETCALLBACKS / DebugMessage / '#include .*(0099aa90|00402510).cpp'
+FABLE_RETAIL_CAFILE_SETCALLBACKS definers: rebuild/src/compiled/00/99/CDiskFileWin32_Write_0099aa90.cpp, rebuild/src/compiled/00/40/global_GFMain_00402510.cpp
+DebugMessage text: the Write row, the Write test (self-contained, defines its own), engine/CAFile.h
+row-including units: none
+retail imm32 0x013BCA00: 0x00401612 0x0040257A 0x0099A521 0x0099A532 0x0099AB58 0x0099AE81 (tools/immrefs.py)

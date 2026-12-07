@@ -1,0 +1,9 @@
+address	path
+00dd1ef0	rebuild/src/compiled/00/dd/NScriptCQOrchardFarmRaidScript_Alloc_00dd1ef0.cpp
+00dd1ef0_test	rebuild/tests/00/dd/NScriptCQOrchardFarmRaidScript_Alloc_00dd1ef0_test.cpp
+00e24c30	rebuild/src/compiled/00/e2/NScriptCQREscortTraderScript_Alloc_00e24c30.cpp
+00e24c30_test	rebuild/tests/00/e2/NScriptCQREscortTraderScript_Alloc_00e24c30_test.cpp
+00ed0e00	rebuild/src/compiled/00/ed/NScriptCVSickChildScript_Alloc_00ed0e00.cpp
+00ed0e00_test	rebuild/tests/00/ed/NScriptCVSickChildScript_Alloc_00ed0e00_test.cpp
+00ee8be0	rebuild/src/compiled/00/ee/NScriptCCSOakValeRevisitedScript_Alloc_00ee8be0.cpp
+00ee8be0_test	rebuild/tests/00/ee/NScriptCCSOakValeRevisitedScript_Alloc_00ee8be0_test.cpp

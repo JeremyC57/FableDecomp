@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?DebugMessage@@3P6IXPBD@ZA	013bca00	0099aa90	agent BEH56 uHD (R55-4 form): descriptive free name for the CAFile hard-disk error callback storage; its only definers of the referencing header path (FABLE_RETAIL_CAFILE_SETCALLBACKS) are 0x0099AA90 and 0x00402510, both in this run and both now reference the Ego_d private static (evidence/census.txt)
+add	?m_harddiskErrorCallback@CAFile@@0P6IXPBD@ZA	013bca00	0099aa90	agent BEH56 uHD (R55-4 form): Ego_d PUB32 private static (one PDB, used as proven); written by the inline FableWin ?SetHardDiskErrorCallback@CAFile@@SIXP6IXPBD@Z@Z (GFMain 0x0040257A; out-of-line COMDAT 0x00401610), read by CDiskFileWin32::Write 0x0099AB57

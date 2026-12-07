@@ -1,0 +1,13 @@
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCCrateTeamMember_IsThingCarryingCrate_00dced10.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCTeamSpawn_CTeamSpawn_00dcd160.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCCrateTeamMember_Main_00dce230.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCTeamSpawn_CTeamSpawn_00dcf700.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCTeamSpawn_Alloc_00dcd0e0.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCTeamSpawn_GetParentScript_00dcd1c0.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCCrateTeamMember_SetState_00dcec50.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCCrateTeamMember_GoOnPatrol_00dcec70.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCTeamSpawn_Init_00dcd1d0.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCTeamSpawn_Main_00dcd350.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScriptCTeamSpawn_scalardeletingdestructor_00dcf6e0.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_DoCutsceneIfRequired_00dcfa60.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH56/rebuild/src/compiled/00/dc/NScriptCQOrchardFarmRaidScript_MakeTeamMemberComment_00dcda80.cpp

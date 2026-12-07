@@ -1823,8 +1823,8 @@ line	tag	address	correct_symbol	status	other_spellings
 2071	c618	006668a0	?GetPossibleCombatAnimations@CThingCreatureBase@@QBE_NABVCCharString@@AAV?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@@Z	partial	?GetPossibleCombatAnimations@CThingCreatureBase@@QBE_NABVCCharString@@AAU?$CRetailVector@PBVCAnimationEntry@@@@@Z || ?GetPossibleCombatAnimations@CThingCreatureBase@@QBE_NABVCCharString@@AAUCAnimationEntryVector@@@Z
 2077	c619	0049c6f0	?GetAllThingMapsInArea@CThingSearchTools@@IBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z	partial	?GetAllThingMapsInArea@CThingSearchTools_Calls@@QBEXABVC2DBoxI@@AAU?$RetailVector@PAVCThingMap@NThingMap@@@@@Z
 2078	c619	0049c700	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools@@IBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z	partial	?ClipAndConvertWorldMapAreaToLocalArea@CThingSearchTools_Calls@@QBE?AVC2DBoxI@@ABVCThingMap@NThingMap@@ABV2@@Z
-2079	c619	0045c95a	??$GFSerialiseMapBinaryIn@JKU?$less@K@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z	partial	?GFSerialiseMapBinaryIn_ULongLong@@YIXPAVCMemoryDataInputStream@@PAUCULongLongMap@@@Z
-2080	c619	0045c91d	??$GFSerialiseMapBinaryOut@JKU?$less@K@std@@@@YIXAAVCDataOutputStream@@ABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z	partial	?GFSerialiseMapBinaryOut_ULongLong@@YIXPAVCDataOutputStream@@PBUCULongLongMap@@@Z
+2079	c619	0045c95a	??$GFSerialiseMapBinaryIn@JKU?$less@K@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z	closed	
+2080	c619	0045c91d	??$GFSerialiseMapBinaryOut@JKU?$less@K@std@@@@YIXAAVCDataOutputStream@@ABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z	closed	
 2081	c619	0045ca09	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@_N@2@ABU?$pair@$$CBKJ@2@@Z	closed	
 2082	c619	009d2dd0	?_M_find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@2@ABVCCharString@@@Z	open	??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@K@std@@@1@ABVCCharString@@@Z || ?find@CStringSectionMap@CodeSections@@QAEPAU_Rb_tree_node@2@ABVCCharString@@@Z
 2084	c619	00a18b50	?HasCollidedWithTriangleAt@CPhysicsMesh@@ABE...	open	?HasCollidedWithTriangleAt@CPhysicsMesh@@ABE_NABVC3DTriangle2@@MABVC3DVector@@1MAAV3@2@Z
@@ -11215,8 +11215,8 @@ line	tag	address	correct_symbol	status	other_spellings
 14215	PRIORITY def39	005bfa44	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@ABEXAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@_N@Z	closed	
 14216	PRIORITY def39	0137ee78	?ItemIndex@CInputProcessQuickAccessItems@@0JA	closed	
 14220	PRIORITY def40	005bfa8e	?ConfiscateAllItems@CTCInventoryBase@NInventory@@QAEXXZ	partial	?ConfiscateAllItems@InventoryMethods@@QAEXXZ || ?DoIt@@YIXPAX@Z
-14231	PRIORITY def48	0057a28b	??_G	no_binding	
-14244	PRIORITY def48	005d88fa	??_GCTCInventoryStats	no_binding	
-14251	PRIORITY beh55	0099abd0	?GetPosition@CDiskFileWin32@@UBEJXZ	closed	
-14252	PRIORITY beh55	0099aa90	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	partial	?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z
-14256	PRIORITY beh56	013d27ec	?g_staticInflate@@3USStaticInflateState@@A	closed	
+14231	PRIORITY def49	0057a28b	??_G	no_binding	
+14244	PRIORITY def48	005d88fa	??_GCTCInventoryStats	open	??_GCTCInventoryStats@@UAEPAXI@Z
+14252	PRIORITY beh55	0099abd0	?GetPosition@CDiskFileWin32@@UBEJXZ	closed	
+14253	PRIORITY beh55	0099aa90	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	partial	?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z
+14257	PRIORITY beh56	013d27ec	?g_staticInflate@@3USStaticInflateState@@A	closed	

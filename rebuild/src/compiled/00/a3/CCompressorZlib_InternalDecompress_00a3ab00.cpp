@@ -14,12 +14,15 @@
 //   (?InternalDecompress@CCompressorZlib_Retail@@QAEKPBXKPAXK@Z) calling the made-up free ZlibAlloc / ZlibFree. Now the member on
 //   engine/CCompressorZlib.h at the PDB spelling ?InternalDecompress@CCompressorZlib@@QAEKPBXKPAXK@Z (Ego_r 0x00B95950 + FableWin
 //   0x031FB480; already bound to 0x00A3AB00), installing the PDB private statics ?Alloc@CCompressorZlib@@CAPAXPAXII@Z (0x00A3A9C0) and
-//   ?Free@CCompressorZlib@@CAXPAX0@Z (0x00A3AA00) through the header's add-only FABLE_RETAIL_CCOMPRESSORZLIB_ALLOCATORS. The static
-//   stream keeps its landed descriptive spelling g_staticInflate (Ego_d PUB32 has ?InflateStream@CCompressorZlib@@0Uz_stream_s@@A and
-//   ?InflateInitialised@CCompressorZlib@@0_NA, one PDB with no address: a lead, RULINGS_NEEDED).
+//   ?Free@CCompressorZlib@@CAXPAX0@Z (0x00A3AA00) through the header's add-only FABLE_RETAIL_CCOMPRESSORZLIB_ALLOCATORS.
+// Respell (agent BEH56, 2026-12-07; ruling R55-4): the row-local descriptive struct ?g_staticInflate@@3USStaticInflateState@@A is split
+//   into the Ego_d private statics (one PDB) ?InflateStream@CCompressorZlib@@0Uz_stream_s@@A (0x013D27EC) and
+//   ?InflateInitialised@CCompressorZlib@@0_NA (0x013D2824, the former +0x38 field), declared by the header's add-only
+//   FABLE_RETAIL_CCOMPRESSORZLIB_INFLATE_STATICS. Every retail reference to 0x013D27EC..0x013D2824 is in this function.
 #define FABLE_RETAIL_CACOMPRESSOR
 #define FABLE_RETAIL_CCOMPRESSORZLIB
 #define FABLE_RETAIL_CCOMPRESSORZLIB_ALLOCATORS
+#define FABLE_RETAIL_CCOMPRESSORZLIB_INFLATE_STATICS
 #include "engine/CCompressorZlib.h"
 
 #define ZLIB_VERSION "1.2.1"
@@ -29,28 +32,22 @@ extern "C" int __cdecl z_inflateReset(z_stream_s* strm);                        
 extern "C" int __cdecl z_inflate(z_stream_s* strm, int flush);                                       // 0x00C02470
 #define inflateInit(strm) z_inflateInit_((strm), ZLIB_VERSION, sizeof(z_stream_s))
 
-struct SStaticInflateState {
-    z_stream_s Stream;                                          // 0x013D27EC
-    bool       Initialised;                                     // 0x013D2824
-};
-extern SStaticInflateState g_staticInflate;                     // 0x013D27EC
-
 unsigned long CCompressorZlib::InternalDecompress(const void* source, unsigned long sourceSize, void* dest, unsigned long destSize)
 {
     if (sourceSize == 0)
         return 0;
-    g_staticInflate.Stream.next_in = (unsigned char*)source;
-    g_staticInflate.Stream.avail_in = sourceSize;
-    g_staticInflate.Stream.next_out = (unsigned char*)dest;
-    g_staticInflate.Stream.avail_out = destSize;
-    if (!g_staticInflate.Initialised) {
-        g_staticInflate.Stream.zalloc = Alloc;
-        g_staticInflate.Stream.zfree = Free;
-        inflateInit(&g_staticInflate.Stream);
-        g_staticInflate.Initialised = true;
+    InflateStream.next_in = (unsigned char*)source;
+    InflateStream.avail_in = sourceSize;
+    InflateStream.next_out = (unsigned char*)dest;
+    InflateStream.avail_out = destSize;
+    if (!InflateInitialised) {
+        InflateStream.zalloc = Alloc;
+        InflateStream.zfree = Free;
+        inflateInit(&InflateStream);
+        InflateInitialised = true;
     } else {
-        z_inflateReset(&g_staticInflate.Stream);
+        z_inflateReset(&InflateStream);
     }
-    z_inflate(&g_staticInflate.Stream, Z_FINISH);
-    return g_staticInflate.Stream.total_out;
+    z_inflate(&InflateStream, Z_FINISH);
+    return InflateStream.total_out;
 }

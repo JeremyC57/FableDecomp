@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?g_bCompileFrontendDefinitions@@3_NA	013b8648	00402510	NF501 witness: leaf relocation of landed row 00402510 (data, other_spelling; target agree_pdb)
+add	??_ECDiskFileWin32@@UAEPAXI@Z	004016b0	00402510	HP26 slot witness: ??_7CDiskFileWin32@@6B@ slot 0 emitted by landed row 00402510 (other_spelling; target rtti_identified)

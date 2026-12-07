@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00a3ab00	ACCEPT	?InternalDecompress@CCompressorZlib@@QAEKPBXKPAXK@Z	?InternalDecompress@CCompressorZlib@@QAEKPBXKPAXK@Z	agent BEH56 uIS (ruling R55-4): CCompressorZlib::InternalDecompress on the Ego_d private statics InflateStream / InflateInitialised (was the descriptive row-local g_staticInflate struct); self unchanged; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

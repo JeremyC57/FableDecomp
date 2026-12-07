@@ -352,6 +352,7 @@ address	set	witnessed_by_other_row	symbol
 00452d8e	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EObjectAugmentationType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EObjectAugmentationType@@@Z
 00452e42	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EHeroAbility@@@@QAEXAAVCMemoryDataInputStream@@AAW4EHeroAbility@@@Z
 00453884	fablewin	n	?GetSizeofClass@CDegradableDef@@UAEKXZ
+00453888	fablewin	n	??0CSpecialEffectsStringMap@@QAE@XZ
 00453bc4	fablewin	y	??1CHitLocationsDef@@UAE@XZ
 00453e1a	fablewin	y	??1CCombatAbilityBlockingData@@UAE@XZ
 00453e6a	fablewin	y	??0CCombatAbilityBlockUnarmedAttackDef@@QAE@XZ
@@ -451,6 +452,7 @@ address	set	witnessed_by_other_row	symbol
 00459abe	fablewin	y	??1CBrainDef@@UAE@XZ
 00459b53	fablewin	n	?GetSizeofClass@CPlayerInventoryDef@@UAEKXZ
 0045c64d	fablewin	y	??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z
+0045c95a	fablewin	y	??$GFSerialiseMapBinaryIn@JKU?$less@K@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z
 0045d183	fablewin	y	??4?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
 0045dadb	fablewin	y	??$GFSerialiseMapBinaryIn@MW4ETargetingType@@U?$less@W4ETargetingType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ETargetingType@@MU?$less@W4ETargetingType@@@std@@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@@Z
 0045db8f	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ETargetingType@@@@QAEXAAVCMemoryDataInputStream@@AAW4ETargetingType@@@Z

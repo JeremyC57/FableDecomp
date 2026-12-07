@@ -1,0 +1,9 @@
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentBEH56/runs/nS1): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+OK   holds: claim BEH56 done; no T3 line, live lock or open claim names any of the 4 rows
+OK   results: RESULTS.tsv has one header and one line per row (4)
+FAIL stale: 4 rows.txt address(es) have no orig/<addr>.cpp
+      00dd1ef0
+      00e24c30
+      00ed0e00
+      00ee8be0
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentBEH56/lc/nS1_nc/UNEXPECTED.txt

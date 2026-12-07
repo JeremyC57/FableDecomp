@@ -411400,6 +411400,34 @@ $catalog = @(
         TestSource = '00/90/CAIStateGroupVersusRockTroll_Alloc_00902e75_test.cpp'
         PassPattern = '00902e75_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00dd1ef0'
+        Module = 'NScript::CQ_OrchardFarmRaidScript'
+        Source = '00/dd/NScriptCQOrchardFarmRaidScript_Alloc_00dd1ef0.cpp'
+        TestSource = '00/dd/NScriptCQOrchardFarmRaidScript_Alloc_00dd1ef0_test.cpp'
+        PassPattern = '00dd1ef0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e24c30'
+        Module = 'NScript::CQR_EscortTraderScript'
+        Source = '00/e2/NScriptCQREscortTraderScript_Alloc_00e24c30.cpp'
+        TestSource = '00/e2/NScriptCQREscortTraderScript_Alloc_00e24c30_test.cpp'
+        PassPattern = '00e24c30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ed0e00'
+        Module = 'NScript::CV_SickChildScript'
+        Source = '00/ed/NScriptCVSickChildScript_Alloc_00ed0e00.cpp'
+        TestSource = '00/ed/NScriptCVSickChildScript_Alloc_00ed0e00_test.cpp'
+        PassPattern = '00ed0e00_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ee8be0'
+        Module = 'NScript::CCS_OakValeRevisitedScript'
+        Source = '00/ee/NScriptCCSOakValeRevisitedScript_Alloc_00ee8be0.cpp'
+        TestSource = '00/ee/NScriptCCSOakValeRevisitedScript_Alloc_00ee8be0_test.cpp'
+        PassPattern = '00ee8be0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

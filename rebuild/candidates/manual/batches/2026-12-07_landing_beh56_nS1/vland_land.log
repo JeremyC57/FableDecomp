@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00dd1ef0   RELOCATION_MATCH PASS   Alloc
+00e24c30   RELOCATION_MATCH PASS   Alloc
+00ed0e00   RELOCATION_MATCH PASS   Alloc
+00ee8be0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 4
+  00dd1ef0 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::?Alloc@CQ_OrchardFarmRaidScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e24c30 RELOCATION_MATCH NScript::CQR_EscortTraderScript::?Alloc@CQR_EscortTraderScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ed0e00 RELOCATION_MATCH NScript::CV_SickChildScript::?Alloc@CV_SickChildScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ee8be0 RELOCATION_MATCH NScript::CCS_OakValeRevisitedScript::?Alloc@CCS_OakValeRevisitedScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+
+LANDED 4 wins into src/compiled + tests + catalog + oracle
+  NScriptCQOrchardFarmRaidScript_Alloc_00dd1ef0
+  NScriptCQREscortTraderScript_Alloc_00e24c30
+  NScriptCVSickChildScript_Alloc_00ed0e00
+  NScriptCCSOakValeRevisitedScript_Alloc_00ee8be0

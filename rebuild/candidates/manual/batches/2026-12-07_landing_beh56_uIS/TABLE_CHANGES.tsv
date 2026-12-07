@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?g_staticInflate@@3USStaticInflateState@@A	013d27ec	00a3ab00	agent BEH56 uIS (ruling R55-4): the descriptive row-local struct name, split into the Ego_d private statics ?InflateStream@CCompressorZlib@@0Uz_stream_s@@A (013d27ec) and ?InflateInitialised@CCompressorZlib@@0_NA (013d2824); 0x00A3AB00 is its only referencer (row grep + retail scan evidence/retail_refs.tsv)
+add	?InflateStream@CCompressorZlib@@0Uz_stream_s@@A	013d27ec	00a3ab00	agent BEH56 uIS (ruling R55-4): Ego_d PUB32 private static (one PDB, used as proven); z_stream_s at 0x013D27EC, every field reference (next_in +0 .. zfree +0x24, total_out +0x14) is in 0x00A3AB00
+add	?InflateInitialised@CCompressorZlib@@0_NA	013d2824	00a3ab00	agent BEH56 uIS (ruling R55-4): Ego_d PUB32 private static (one PDB, used as proven); the bool at 0x013D27EC + sizeof(z_stream_s) 0x38, read 0x00A3AB21 / written 0x00A3AB5E; next bound datum 0x013D2825

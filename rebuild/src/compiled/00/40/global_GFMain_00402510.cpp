@@ -10,6 +10,7 @@
 // The four helpers of this file (GFInitialise / GFUninitialise / GFHandleSystemInitError / GFGetBuildNumber2) are landed rows of
 // their own and are called out of line here.
 // Leaf: ?GFMain@@YIJPAUHINSTANCE__@@PADH@Z
+// Agent BEH56 (2026-12-07): engine/CAFile.h (add-only FABLE_RETAIL_CAFILE_HARDDISKCALLBACK_STATIC, defined above) spells the 0x013BCA00 store of the inline SetHardDiskErrorCallback (0x0040257A) as the Ego_d private static ?m_harddiskErrorCallback@CAFile@@0P6IXPBD@ZA (was the descriptive ?DebugMessage@@3P6IXPBD@ZA).
 // Flags: /Gr /GS
 #define FABLE_RETAIL_CRESOURCE_PRIVATE_MEMBERS
 #define FABLE_RETAIL_IVREFCOUNT_PRIVATE
@@ -17,6 +18,7 @@
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_CDISKFILEWIN32_ISOPEN_INLINE
 #define FABLE_RETAIL_CAFILE_SETCALLBACKS
+#define FABLE_RETAIL_CAFILE_HARDDISKCALLBACK_STATIC
 #define FABLE_RETAIL_CAFILE_CURRENTPATH
 #define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
 #define FABLE_RETAIL_CTHREADEDFILE

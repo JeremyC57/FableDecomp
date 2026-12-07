@@ -1,0 +1,205 @@
+== 0099aa90
+  LIT ??_C@_0BD@DOMBEDCF@Null?5dst?5parameter?$AA@
+  OK  ??0CCharString@@QAE@PBDJ@Z pdb=egor,fabl 0099ebf0:DEF
+  OK  ??0CCharString@@QAE@ABV0@@Z pdb=egor,fabl 0099ec30:DEF
+  OK  ??BCCharString@@QBEPBDXZ pdb=egor,fabl 0099e4c0:DEF
+  OK  ??1CCharString@@QAE@XZ pdb=egor,fabl 0099eae0:DEF
+  ??  __TI2?AVCBBBFileException@@ pdb=NONE 01369380:unlanded
+  ??  __CxxThrowException@8 pdb=NONE 00bfeb84:landed
+  LIT ??_C@_0BN@NIIGHKML@File?5is?5not?5open?5for?5writing?$AA@
+  ??  __imp__WriteFile@20 pdb=NONE 0143fda4:unlanded
+  ??  ?m_harddiskErrorCallback@CAFile@@0P6IXPBD@ZA pdb=NONE NOBIND
+  LIT ??_C@_00CNPNBAHC@?$AA@
+  LIT ??_C@_0BD@FAJOICCE@Error?5writing?5file?$AA@
+XCHECK 0099aa90.obj 4 to review
+== 00402510
+  ??  ___security_cookie pdb=NONE 0139c8a8:unlanded
+  LIT ??_C@_0BD@BLMFCBKI@Parse?5Command?5Line?$AA@
+  OK  ??0CCharString@@QAE@PBDJ@Z pdb=egor,fabl 0099ebf0:DEF
+  OK  ?StartProfile@NProfileTimer@@YIXABVCCharString@@J@Z pdb=egor,fabl 009d8240:DEF
+  OK  ??1CCharString@@QAE@XZ pdb=egor,fabl 0099eae0:DEF
+  OK  ??0CSystemManagerInit@@QAE@XZ pdb=egor,fabl 00403b10:DEF
+  OK  ??0CWideString@@QAE@XZ pdb=egor,fabl 0099aed0:DEF
+  OK  ?DoDirtyDisc@@YIXXZ pdb=egor,fabl 0041a710:DEF
+  ??  ?m_errorCallback@CAFile@@0P6IXXZA pdb=NONE 013bc9fc:unlanded
+  ??  ?m_errorCallback@CThreadedFileManager@@0P6IXXZA pdb=NONE 013bc860:unlanded
+  OK  ?GFHardDiskError@@YIXPBD@Z pdb=egor,fabl 00401b60:DEF
+  ??  ?m_harddiskErrorCallback@CAFile@@0P6IXPBD@ZA pdb=NONE NOBIND
+  ??  ?HardDiskErrorCallback@CThreadedFileManager@@0P6IXPBD@ZA pdb=NONE 013bc864:unlanded
+  OK  ?GetProjectPath@CAFile@@SI?AVCWideString@@XZ pdb=egor,fabl 00997510:DEF
+  OK  ?SetCurrentPath@CAFile@@SIXABVCWideString@@@Z pdb=egor,fabl 009974f0:DEF
+  OK  ??1CWideString@@QAE@XZ pdb=egor,fabl 0099b510:DEF
+  ??  ?g_bFrontEndFlag_137548F@@3_NA pdb=NONE 0137548f:unlanded
+  ??  ?InitialiseConsoleVariables@@YIXXZ pdb=NONE 00413c50:DEF
+  OK  ?EndProfile@NProfileTimer@@YIXJ@Z pdb=egor,fabl 009d8250:DEF
+  LIT ??_C@_0BK@CKOAPKJL@Setup?5Basic?5install?5files?$AA@
+  ??  ?GAllowDataGeneration@@3_NA pdb=NONE 01375459:unlanded
+  ??  ?g_bSaveBinaryDefinitions@@3_NA pdb=NONE 0138e188:unlanded
+  ??  ?g_bCheckDefDependencies@@3_NA pdb=NONE 0138e189:unlanded
+  ??  ?g_bSaveBinarySoundSymbols@@3_NA pdb=NONE 0138dd3b:unlanded
+  ??  ?g_bUseCompiledSoundSymbols@@3_NA pdb=NONE 013b8619:unlanded
+  ??  ?g_bLoadBinarySoundSymbols@@3_NA pdb=NONE 013bc9f0:unlanded
+  ??  ?g_bRunFromDVD@@3_NA pdb=NONE 013b8615:unlanded
+  ??  ?GPreventInstallation@@3_NA pdb=NONE 01375447:unlanded
+  ??  ?GIgnoreTimestampOnInstall@@3_NA pdb=NONE 013b860b:unlanded
+  OK  ?Get@?$CTBaseSingleton@VCFileInstaller@@@@SIAAVCFileInstaller@@XZ pdb=egor,fabl 00404440:DEF
+  ??  ?GStartVTuneDisabled@@3_NA pdb=NONE 013b8634:unlanded
+  ??  ?DisableVTuneCollection@@YIXXZ pdb=NONE 009d81e0:landed
+  ??  ?GUseAsyncLoadingMemoryHandler@@3_NA pdb=NONE 01375457:unlanded
+  OK  ?SetEnableFailureHandling@CBankFileAsync@@SIX_N@Z pdb=egor,fabl 009d5240:DEF
+  ??  ?PClass@?$CTBaseSingleton@VCFileInstaller@@@@0V?$CCountedPointer@VCFileInstaller@@@@A pdb=NONE 013ca818:unlanded
+  ??  ??3@YAXPAX@Z pdb=NONE 00bfe9bc:landed
+  LIT ??_C@_0P@MFEIMHDA@Setup?5Language?$AA@
+  LIT ??_C@_1CG@BLDIJNBF@?$AA?2?$AAl?$AAa?$AAn?$AAg?$AA_?$AAs?$AAe?$AAt?$AAt?$AAi?$AAn?$AAg?$AAs?$AA?4?$AAt?$AAx?$AAt?$AA?$AA@
+  ??  ?GetLanguageFolder@NLocalisation@@YI?AVCCharString@@XZ pdb=egor,fabl 00415530:landed
+  OK  ?ToWideString@CCharString@@QBE?AVCWideString@@XZ pdb=egor,fabl 0099e480:DEF
+  LIT ??_C@_1BG@JBHLEDNN@?$AAD?$AAa?$AAt?$AAa?$AA?2?$AAl?$AAa?$AAn?$AAg?$AA?2?$AA?$AA@
+  ??  ??H@YI?AVCWideString@@PBGABV0@@Z pdb=NONE 0099bff0:DEF
+  ??  ??H@YI?AVCWideString@@ABV0@PBG@Z pdb=NONE 0099bf30:DEF
+  OK  ?PathExists@CAFile@@SI_NABVCWideString@@@Z pdb=egor,fabl 00999230:DEF
+  OK  ??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z pdb=egor,fabl 0099ad80:DEF
+  OK  ??0CCharString@@QAE@XZ pdb=egor,fabl 0099e4b0:DEF
+  OK  ?LoadFromFile@CCharString@@QAEXAAVCAFile@@PAVCASuspendableProcess@@J@Z pdb=egor,fabl 0099f2e0:DEF
+  LIT ??_C@_00CNPNBAHC@?$AA@
+  OK  ??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z pdb=egor,fabl 00404720:DEF
+  OK  ??0CPersistContext@@QAE@AAVCStringParser@@P6IXABVCCharString@@@Z_NPBVCDefinitionManager@@PBVCSymbolMap@@PAV2@@Z pdb=egor,fabl 009badd0:DEF
+  ??  ?g_bLeftAlignText@@3_NA pdb=NONE 013b861b:unlanded
+  LIT ??_C@_0O@HHPODDOP@LeftAlignText?$AA@
+  OK  ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z pdb=egor,fabl 004045c0:DEF
+  ??  ?GNoHangulWordWrap@@3_NA pdb=NONE 013b861c:unlanded
+  LIT ??_C@_0BB@LPENFINF@NoHangulWordWrap?$AA@
+  ??  ?GDisableCapsLock@@3_NA pdb=NONE 013b864f:unlanded
+  LIT ??_C@_0BA@JJBLFFOJ@DisableCapsLock?$AA@
+  OK  ?LoadIMESettings@CIME@NUISystem@@SIXAAVCPersistContext@@@Z pdb=egor,fabl 00405350:DEF
+  ??  ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ pdb=fabl 004046b0:landed
+  OK  ??1CBaseClass@@UAE@XZ pdb=egor,fabl 0099a2e0:DEF
+  ??  ??_7CDiskFileWin32@@6B@ pdb=NONE 0122d06c:unlanded
+  OK  ?Close@CDiskFileWin32@@UAEXXZ pdb=egor,fabl 0099a920:DEF
+  ??  ??1CAFile@@UAE@XZ pdb=fabl 0099a300:landed
+  ??  ?SetLeftAlignText@CXMVPlayer@@SIX_N@Z pdb=egor,fabl 009bc890:landed
+  ??  ?SetNoHangulWordWrap@CXMVPlayer@@SIX_N@Z pdb=egor,fabl 009bc8a0:landed
+  LIT ??_C@_0BJ@OGHKOKLI@Setup?5basic?5retail?5banks?$AA@
+  ??  ?g_bRuntimeLevelFiles@@3_NA pdb=NONE 013b8616:unlanded
+  ??  ?GBankFileManager@NBankFileManager@@3VCBankFileManager@@A pdb=NONE 013ca79c:unlanded
+  OK  ?SetUsingRetailBanks@CBankFileManager@@QAEX_N@Z pdb=egor,fabl 009a76d0:DEF
+  LIT ??_C@_0L@CNBELOLM@GBANK_MAIN?$AA@
+  LIT ??_C@_0O@IIFOHNJA@GBANK_MAIN_PC?$AA@
+  OK  ?SetBankAlias@CBankFileManager@@QAEXABVCCharString@@0@Z pdb=egor,fabl 009a8150:DEF
+  LIT ??_C@_09PDKHLGKA@GBANK_GUI?$AA@
+  LIT ??_C@_0N@HNDEPGE@GBANK_GUI_PC?$AA@
+  LIT ??_C@_0BA@NHNKJBAE@GBANK_FRONT_END?$AA@
+  LIT ??_C@_0BD@CNNDAFBI@GBANK_FRONT_END_PC?$AA@
+  LIT ??_C@_0O@PDGADMCM@PARTICLE_MAIN?$AA@
+  LIT ??_C@_0BB@CLJAIKFC@PARTICLE_MAIN_PC?$AA@
+  LIT ??_C@_0BC@BKCFLCJD@PARTICLE_FRONTEND?$AA@
+  LIT ??_C@_0BF@EGCEDDEM@PARTICLE_FRONTEND_PC?$AA@
+  ??  ?g_bStartMainGame@@3_NA pdb=NONE 013b8605:unlanded
+  LIT ??_C@_17DJDGHMOI@?$AAp?$AAc?$AA?2?$AA?$AA@
+  ??  ??0CWideString@@QAE@PBG@Z pdb=NONE 0099b6b0:DEF
+  LIT ??_C@_1BK@NKCGMNAG@?$AAg?$AAr?$AAa?$AAp?$AAh?$AAi?$AAc?$AAs?$AA?4?$AAb?$AAi?$AAg?$AA?$AA@
+  OK  ?GetGraphicBankDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ pdb=egor,fabl 0041a100:DEF
+  OK  ?OpenRetailBank@CBankFileManager@@QAEXABVCWideString@@_N@Z pdb=egor,fabl 009a8840:DEF
+  LIT ??_C@_1BK@BMBHBNHC@?$AAt?$AAe?$AAx?$AAt?$AAu?$AAr?$AAe?$AAs?$AA?4?$AAb?$AAi?$AAg?$AA?$AA@
+  OK  ??H@YI?AVCWideString@@ABV0@0@Z pdb=egor,fabl 0099be70:DEF
+  LIT ??_C@_1BK@FCAAJPJC@?$AAd?$AAi?$AAa?$AAl?$AAo?$AAg?$AAu?$AAe?$AA?4?$AAb?$AAi?$AAg?$AA?$AA@
+  OK  ?GetHDDialogueDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ pdb=egor,fabl 0041a330:DEF
+  LIT ??_C@_1BI@OOPLGDB@?$AAe?$AAf?$AAf?$AAe?$AAc?$AAt?$AAs?$AA?4?$AAb?$AAi?$AAg?$AA?$AA@
+  OK  ?GetHDMiscDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ pdb=egor,fabl 0041a0c0:DEF
+  LIT ??_C@_1BC@KNBGDBBI@?$AAt?$AAe?$AAx?$AAt?$AA?4?$AAb?$AAi?$AAg?$AA?$AA@
+  LIT ??_C@_1BC@EMABFIGG@?$AAt?$AAe?$AAm?$AAp?$AA?4?$AAb?$AAi?$AAg?$AA?$AA@
+  OK  ?GetMiscDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ pdb=egor,fabl 0041a0a0:DEF
+  LIT ??_C@_1BI@KPEONFPM@?$AAs?$AAh?$AAa?$AAd?$AAe?$AAr?$AAs?$AA?4?$AAb?$AAi?$AAg?$AA?$AA@
+  OK  ?GetShaderBankDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ pdb=egor,fabl 0041a1e0:DEF
+  LIT ??_C@_1BE@LJDNHEHJ@?$AAf?$AAo?$AAn?$AAt?$AAs?$AA?4?$AAb?$AAi?$AAg?$AA?$AA@
+  OK  ?GetFontBankDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ pdb=egor,fabl 0041a120:DEF
+  LIT ??_C@_1DC@NEIAMECE@?$AAd?$AAa?$AAt?$AAa?$AA?2?$AAd?$AAe?$AAf?$AAs?$AA?2?$AAR?$AAe?$AAt?$AAa?$AAi?$AAl?$AAH?$AAe?$AAa?$AAd@
+  OK  ?SetHeaderDir@NBankFileManager@@YIXABVCWideString@@@Z pdb=egor,fabl 009a76c0:DEF
+  LIT ??_C@_1CG@JLDNOCI@?$AAD?$AAa?$AAt?$AAa?$AA?2?$AAC?$AAo?$AAm?$AAp?$AAi?$AAl?$AAe?$AAd?$AAD?$AAe?$AAf?$AAs?$AA?2?$AA?$AA@
+  LIT ??_C@_1BM@MPLFBJJK@?$AAb?$AAa?$AAn?$AAk?$AAs?$AA_?$AAd?$AAv?$AAd?$AA?4?$AAi?$AAn?$AAi?$AA?$AA@
+  LIT ??_C@_1BE@HOGLFOOO@?$AAb?$AAa?$AAn?$AAk?$AAs?$AA?4?$AAi?$AAn?$AAi?$AA?$AA@
+  OK  ?OpenIniFile@CBankFileManager@@QAEXABVCWideString@@@Z pdb=egor,fabl 009a8170:DEF
+  LIT ??_C@_1CM@BANAOBJK@?$AAd?$AAa?$AAt?$AAa?$AA?2?$AAd?$AAe?$AAf?$AAs?$AA?2?$AAD?$AAe?$AAv?$AAH?$AAe?$AAa?$AAd?$AAe?$AAr?$AAs@
+  LIT ??_C@_1DO@JDKDGINI@?$AAD?$AAa?$AAt?$AAa?$AA?2?$AAC?$AAo?$AAm?$AAp?$AAi?$AAl?$AAe?$AAd?$AAD?$AAe?$AAf?$AAs?$AA?2?$AAD?$AAe@
+  ??  ??4CWideString@@QAEABV0@PBG@Z pdb=NONE 0099b800:DEF
+  LIT ??_C@_0BP@OCMPAEBO@Setup?5definition?5manager?5table?$AA@
+  ??  ?CompiledDefDirectory@CDefinitionManager@@1VCWideString@@A pdb=NONE 013ca7dc:unlanded
+  OK  ??4CWideString@@QAEABV0@ABV0@@Z pdb=egor,fabl 0099b7d0:DEF
+  LIT ??_C@_1BE@JCLGJGCA@?$AAn?$AAa?$AAm?$AAe?$AAs?$AA?4?$AAb?$AAi?$AAn?$AA?$AA@
+  ??  ?GDefStringTable@@3VCDefStringTable@@A pdb=NONE 013ca828:unlanded
+  OK  ?SetTableFilename@CDefStringTable@@QAEXABVCWideString@@@Z pdb=egor,fabl 009d4a40:DEF
+  ??  ?g_bUseCompiledDefs@@3_NA pdb=NONE 013b8617:unlanded
+  ??  ?g_bLoadBinaryDefinitions@@3_NA pdb=NONE 013ca7d8:unlanded
+  OK  ?LoadTable@CDefStringTable@@QAEX_N@Z pdb=egor,fabl 009d4c30:DEF
+  OK  ?GetUserDataDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ pdb=egor,fabl 0041a4c0:DEF
+  ??  ?GetAsCharArray@CWideString@@QBEPBGXZ pdb=NONE 0099af10:DEF
+  ??  __imp__CreateFileW@28 pdb=NONE 0143fe2c:unlanded
+  ??  __imp__CloseHandle@4 pdb=NONE 0143fe30:unlanded
+  OK  ?TestDirForValidFilePermissions@@YIKABVCWideString@@@Z pdb=egor,fabl 00402130:DEF
+  OK  ?GetSaveDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ pdb=egor,fabl 0041a540:DEF
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CDataBank@NGameText@@QAE@XZ pdb=egor,fabl 009c85a0:DEF
+  OK  ?GetMyDocumentsDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ pdb=egor,fabl 0041a430:DEF
+  ??  ?Reset@?$CCountedPointer@VCDataBank@NGameText@@@@QAEXPAVCDataBank@NGameText@@@Z pdb=fabl 00403e40:landed
+  OK  ?GetTextBankName@NLocalisation@@YI?AVCCharString@@XZ pdb=egor,fabl 00415260:DEF
+  OK  ?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z pdb=egor,fabl 009cc410:DEF
+  OK  ?GetPTextEntry@CDataBank@NGameText@@QBE?AV?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@K_N@Z pdb=egor,fabl 009c9070:DEF
+  OK  ?GetText@CTextEntry@NGameText@@QBE?AVCWideString@@XZ pdb=egor,fabl 009c7a40:DEF
+  LIT ??_C@_0BP@CBAILGNG@TEXT_GUI_WINLOGO_ERROR_CAPTION?$AA@
+  ??  ?NullChar@CCharString@@1DB pdb=NONE 0129aaf4:unlanded
+  OK  ?Calc@CCRC@@SIKKPBXK@Z pdb=egor,fabl 004014a0:DEF
+  OK  ?GFGetSystemManager@@YIPAVCSystemManager@@XZ pdb=egor,fabl 009a4ec0:DEF
+  ??  __imp__MessageBoxW@16 pdb=NONE 014402c8:unlanded
+  LIT ??_C@_0O@MPCFANOJ@Setup?5library?$AA@
+  ??  ?GSoundOn@@3_NA pdb=NONE 01375449:unlanded
+  ??  ?GForcePrimary@@3_NA pdb=NONE 013b8604:unlanded
+  ??  ?GResolutionDepth@@3JA pdb=NONE 01375464:unlanded
+  ??  ?GResolutionWidth@@3JA pdb=NONE 0137545c:unlanded
+  ??  ?GResolutionHeight@@3JA pdb=NONE 01375460:unlanded
+  ??  ?GZBufferDepth@@3JA pdb=NONE 01375468:unlanded
+  ??  ?GResolutionRefreshRate@@3JA pdb=NONE 013b8624:unlanded
+  ??  ?g_PresentationInterval@@3_NA pdb=NONE 013b8628:unlanded
+  ??  ?GPushBufferSize@@3JA pdb=NONE 01375474:unlanded
+  ??  ?GKickoffSize@@3JA pdb=NONE 01375478:unlanded
+  ??  ?GAntialiasingOn@@3_NA pdb=NONE 013b8607:unlanded
+  ??  ?GAntialiasing9x@@3_NA pdb=NONE 013b8608:unlanded
+  OK  ?GFIsSystemErrorFailure@@YI_NW4ESystemCode@@@Z pdb=egor,fabl 00401bc0:DEF
+  OK  ?GetWindowTitle@@YI?AVCWideString@@XZ pdb=egor,fabl 004023f0:DEF
+  ??  ?g_bFrontEndFlag_137544A@@3_NA pdb=NONE 0137544a:unlanded
+  OK  ?GetCacheDir@NResourceDirectoryNames@@YI?AVCWideString@@XZ pdb=egor,fabl 0041a180:DEF
+  OK  ?GetStreamingFontBankName@NLocalisation@@YI?AVCCharString@@XZ pdb=egor,fabl 00415440:DEF
+  OK  ??4CCharString@@QAEABV0@ABV0@@Z pdb=egor,fabl 0099efb0:DEF
+  ??  ?GAllowBackgroundProcessing@@3_NA pdb=NONE 013b861e:unlanded
+  ??  ?GSkipConfigDetection@@3_NA pdb=NONE 013b861d:unlanded
+  ??  ?g_bCompileFrontendDefinitions@@3_NA pdb=NONE NOBIND
+  ??  ?g_bParticlesEnabled@@3_NA pdb=NONE 01375754:unlanded
+  OK  ?DoEULAThings@EULA@@YIHXZ pdb=egor,fabl 00401fe0:DEF
+  ??  _exit pdb=NONE 00401284:landed
+  OK  ?GFConfigDetection@@YI_NXZ pdb=egor,fabl 004017b0:DEF
+  OK  ?GFFreeConfigDetection@@YI_NXZ pdb=egor,fabl 00401b20:DEF
+  ??  ?g_FeatureA@@3_NA pdb=NONE 013750a4:unlanded
+  ??  ?g_FeatureF@@3_NA pdb=NONE 013750aa:unlanded
+  ??  ?g_FeatureG@@3_NA pdb=NONE 013750ab:unlanded
+  OK  ?SetUseFixedFunction@CStreamingFontBank@@SIX_N@Z pdb=egor,fabl 009a0ef0:DEF
+  OK  ?ProcessWinMessage@CIME@NUISystem@@SI_NPAUHWND__@@IIJAAJ@Z pdb=egor,fabl 00404c70:DEF
+  OK  ?FilterMessage@CIME@NUISystem@@SI_NPAUtagMSG@@@Z pdb=egor,fabl 00404ce0:DEF
+  ??  ?Initialise@CSystemManager@@QAE?AW4ESystemCode@@PBVCSystemManagerInit@@@Z pdb=egor,fabl 009a6610:landed
+  OK  ?Get@CIME@NUISystem@@SIAAV12@XZ pdb=egor,fabl 00404a80:DEF
+  OK  ?Initialise@CIME@NUISystem@@QAEXPAUHWND__@@@Z pdb=egor,fabl 00405650:DEF
+  LIT ??_C@_0P@IOAGAGFP@End?5basic?5init?$AA@
+  OK  ?GenerateMetFilesFromLugFiles@CMainGameComponent@@SIXXZ pdb=egor,fabl 00418c3b:DEF
+  ??  ?GFInitialise@@YI_NXZ pdb=NONE 004022b0:DEF
+  LIT ??_C@_11LOCGONAA@?$AA?$AA@
+  ??  ??9CWideString@@QBE_NPBG@Z pdb=NONE 0099b150:DEF
+  OK  ?Get@CUserProfileManager@@SIAAV1@XZ pdb=egor,fabl 0040d2a0:DEF
+  OK  ?SetProfileName@CUserProfileManager@@QAEXABVCWideString@@_N@Z pdb=egor,fabl 0040d400:DEF
+  ??  ?GGame@@3VCGame@@A pdb=NONE 013b83d0:unlanded
+  OK  ?Play@CGame@@QAEXXZ pdb=egor,fabl 00412f90:DEF
+  ??  ?GFUninitialise@@YAXXZ pdb=NONE 00401b80:DEF
+  ??  ?GFHandleSystemInitError@@YGXK@Z pdb=NONE 00401c00:DEF
+  ??  ?GAME_REG_KEY@CSystemRegistry@@2VCWideString@@B pdb=NONE 013bca28:unlanded
+  OK  ??0CSystemRegistry@@QAE@ABVCWideString@@J@Z pdb=egor,fabl 0099cf10:DEF
+  ??  ?GFX_RESET_KEY_NAME@CSystemRegistry@@2VCWideString@@B pdb=NONE 013bca2c:unlanded
+  OK  ?WriteBOOL@CSystemRegistry@@QBEXABVCWideString@@H@Z pdb=egor,fabl 0099d100:DEF
+  OK  ??1CSystemRegistry@@QAE@XZ pdb=egor,fabl 0099cf70:DEF
+  ??  @__security_check_cookie@4 pdb=egor,fabl 00bfe9f9:landed
+XCHECK 00402510.obj 78 to review

@@ -1,0 +1,3 @@
+# DESCRIPTIVE_REMOVE (agent BEH56, run uIS): the rebuild/oracles/descriptive_names.tsv line of 0x013D27EC, which this run respells to the Ego_d private statics (ruling R55-4); remove it when the run lands.
+address	symbol	basis	note
+013d27ec	?g_staticInflate@@3USStaticInflateState@@A	style	replaced by ?InflateStream@CCompressorZlib@@0Uz_stream_s@@A (013d27ec) + ?InflateInitialised@CCompressorZlib@@0_NA (013d2824), Ego_d PUB32, one PDB, no descriptive line needed

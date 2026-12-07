@@ -3692,7 +3692,6 @@ __imp__GlobalFree@4	0143fdf8	0098eb20
 __imp__SetFilePointer@16	0143fde8	0099a560
 __imp__FlushFileBuffers@4	0143fda8	0099a920
 ??0CStringFileArgument@@QAE@ABU0@@Z	0099ec30	0099ac90
-?DebugMessage@@3P6IXPBD@ZA	013bca00	0099aa90
 __TI2?AVCBBBFileException@@	01369380	0099aa90
 ?g_EmptyCharString_0129A8E0@@3PADA	0129a8e0	0099af00
 ?g_FableEmptyWideString_0129A8E0@@3PAGA	0129a8e0	0099af10
@@ -4092,7 +4091,6 @@ _vsprintf	00bfedd0	00a381d0
 ?Destroy_00a3a2f0@@YIXPAX@Z	00a3a2f0	00a3a380
 ?Alloc@CCompressorZlib@@CAPAXPAXII@Z	00a3a9c0	00a3aa10
 ?Free@CCompressorZlib@@CAXPAX0@Z	00a3aa00	00a3aa10
-?g_staticInflate@@3USStaticInflateState@@A	013d27ec	00a3ab00
 ?InternalCompress@CCompressorZlib_Retail@@QAEKPBXKPAXK@Z	00a3aa40	00a3add0
 ?DeallocateUnusedMemory@?$CArray@E@@QAEXXZ	009b5db0	00a3add0
 __aulldiv	00bfee00	00a3add0
@@ -41765,3 +41763,10 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?CompressAsImage@CCompressorZlib@@UAEXPBXKPAXKJJJAAVCCompressionInfo@@@Z	0052ae10	0044b120
 ?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z	00a3abe0	0044b120
 ?Compress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z	00a3ac40	0044b120
+?InflateStream@CCompressorZlib@@0Uz_stream_s@@A	013d27ec	00a3ab00
+?InflateInitialised@CCompressorZlib@@0_NA	013d2824	00a3ab00
+?m_harddiskErrorCallback@CAFile@@0P6IXPBD@ZA	013bca00	0099aa90
+??0CQ_OrchardFarmRaidScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00dcc040	00dd1ef0
+??0CQR_EscortTraderScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00e1db00	00e24c30
+??0CV_SickChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00ec53c0	00ed0e00
+??0CCS_OakValeRevisitedScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00ee8100	00ee8be0

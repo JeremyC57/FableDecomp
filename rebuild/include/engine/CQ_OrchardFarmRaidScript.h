@@ -53,6 +53,12 @@ public:
         CCrateTeamManager* EnemyTeam;                                    // +0x3c
     };
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);
+#ifdef FABLE_RETAIL_CQ_ORCHARDFARMRAIDSCRIPT_CTOR_DECL
+    // Opt-in (agent BEH56, 2026-12-07, row 0x00DD1EF0 NScript::CQ_OrchardFarmRaidScript::Alloc): the constructor 0x00DCC040
+    // ??0CQ_OrchardFarmRaidScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb; public, user-declared).
+    // Declaration only, no layout change.
+    CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);   // 0x00DCC040
+#endif
     virtual void RegisterMain();
     virtual void Main();                                                 // 0x00DCC770
     virtual void Init();                                                 // 0x00DCC140

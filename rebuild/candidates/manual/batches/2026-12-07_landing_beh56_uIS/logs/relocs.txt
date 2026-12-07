@@ -1,0 +1,10 @@
+== 00a3ab00
+  ??  ?InflateStream@CCompressorZlib@@0Uz_stream_s@@A pdb=NONE NOBIND
+  ??  ?InflateInitialised@CCompressorZlib@@0_NA pdb=NONE NOBIND
+  LIT ??_C@_05FBEGEHED@1?42?41?$AA@
+  OK  ?Alloc@CCompressorZlib@@CAPAXPAXII@Z pdb=egor,fabl 00a3a9c0:DEF
+  OK  ?Free@CCompressorZlib@@CAXPAX0@Z pdb=egor,fabl 00a3aa00:DEF
+  OK  _z_inflateInit_ pdb=egor,fabl 00c02310:DEF
+  OK  _z_inflateReset pdb=egor,fabl 00c021f0:DEF
+  ??  _z_inflate pdb=egor,fabl 00c02470:landed
+XCHECK 00a3ab00.obj 3 to review

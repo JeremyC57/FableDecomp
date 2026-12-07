@@ -1,0 +1,9 @@
+# Data layout at 0x013D27E8..0x013D2828 (agent BEH56 uIS; addresses only). Retail references come from an imm32 scan of the whole PE
+# (tools/immrefs.py over every dword 0x013D27EC..0x013D2824 the function touches): every hit is inside 0x00A3AB00..0x00A3AB8A (retail_refs.tsv).
+0x013D27E8  ?CurrentFilename@CCRCSymbolMap@@2VCWideString@@A (bound, data_vas.tsv; 4 bytes)
+0x013D27EC  ?InflateStream@CCompressorZlib@@0Uz_stream_s@@A  sizeof(z_stream_s) = 0x38 (CCompressorZlib.h FABLE_STATIC_ASSERT_AT(58)); fields used: +0x00 next_in, +0x04 avail_in, +0x0C next_out, +0x10 avail_out, +0x14 total_out, +0x20 zalloc, +0x24 zfree
+0x013D2824  ?InflateInitialised@CCompressorZlib@@0_NA  = 0x013D27EC + 0x38 (1 byte: mov al,[..] / mov byte ptr [..],1)
+0x013D2825  ?g_VideoSysInitDisabled_013d2825@@3_NA (bound, witness 00a3b9d0): the next datum starts 1 byte after the bool
+# The landed struct SStaticInflateState {z_stream_s; bool;} had sizeof 0x3C and so overlapped the bound data at 0x013D2825 / 0x013D2826; the
+# two statics end at 0x013D2825 exactly. Every relocation keeps its retail address: the row grades RELOCATION_MATCH under strict leaf + headers,
+# and the witness stage reproduces both table lines (logs/witsim_*).

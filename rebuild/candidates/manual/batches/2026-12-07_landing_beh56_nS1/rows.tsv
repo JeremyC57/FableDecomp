@@ -1,0 +1,5 @@
+address	module	name	length
+00dd1ef0	NScript::CQ_OrchardFarmRaidScript	Alloc	40
+00e24c30	NScript::CQR_EscortTraderScript	Alloc	40
+00ed0e00	NScript::CV_SickChildScript	Alloc	37
+00ee8be0	NScript::CCS_OakValeRevisitedScript	Alloc	40

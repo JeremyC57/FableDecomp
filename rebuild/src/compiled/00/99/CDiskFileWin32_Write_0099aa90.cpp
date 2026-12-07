@@ -7,13 +7,16 @@
 //   FableWin; already bound to 0x0099AA90, witness 0x00A382E0; slot 4 of ??_7CDiskFileWin32@@6B@), the exception on
 //   engine/CBBBFileException.h, the same form as the landed sibling Read 0x0099A960 (callees 0x0099EBF0 / 0x0099EC30 / 0x0099E4C0 /
 //   0x0099EAE0 / _CxxThrowException 0x00BFEB84 in both). The hard-disk error callback 0x013BCA00 (Ego_d ?m_harddiskErrorCallback@CAFile@@,
-//   one PDB) keeps its landed spelling through engine/CAFile.h's FABLE_RETAIL_CAFILE_SETCALLBACKS.
+//   one PDB) is read through engine/CAFile.h (FABLE_RETAIL_CAFILE_SETCALLBACKS + the add-only FABLE_RETAIL_CAFILE_HARDDISKCALLBACK_STATIC).
+// Respell (agent BEH56, 2026-12-07; R55-4's form): the callback storage 0x013BCA00 is the CAFile private static
+//   ?m_harddiskErrorCallback@CAFile@@0P6IXPBD@ZA (Ego_d PUB32, one PDB), was the descriptive free ?DebugMessage@@3P6IXPBD@ZA.
 #define FABLE_RETAIL_CAFILE_NOVTABLE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_CAFILE_ERRORCALLBACK
 #define FABLE_RETAIL_CAFILE_SETCALLBACKS
+#define FABLE_RETAIL_CAFILE_HARDDISKCALLBACK_STATIC
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_CDISKFILEWIN32
 #define FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS
@@ -35,8 +38,8 @@ void CDiskFileWin32::Write(const void* data, long size, CASuspendableProcess*)
     }
     unsigned long written;
     if (WriteFile(WinFileHandle, data, size, &written, 0) != 1) {
-        if (DebugMessage)
-            DebugMessage("");
+        if (m_harddiskErrorCallback)
+            m_harddiskErrorCallback("");
         CCharString message("Error writing file", -1);
         throw CBBBFileException(message, CBBBFileException::CANNOT_WRITE);
     }

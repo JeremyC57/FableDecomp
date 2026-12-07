@@ -1,0 +1,2 @@
+item	what	when
+013bca00 / engine/CAFile.h	the default FABLE_RETAIL_CAFILE_SETCALLBACKS branch still declares the descriptive extern ?DebugMessage@@3P6IXPBD@ZA (no landed user after uHD; its table and descriptive lines are removed): collapse the branch onto FABLE_RETAIL_CAFILE_HARDDISKCALLBACK_STATIC (both definers define both macros)	after uHD lands (a non-add-only cleanup with no includer change)

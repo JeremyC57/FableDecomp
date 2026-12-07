@@ -1,0 +1,6 @@
+== 0099aa90
+GATE2 OK
+== 00402510
+00402510.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK

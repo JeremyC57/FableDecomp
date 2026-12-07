@@ -58517,3 +58517,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0090279b	CAIStateGroup_MazeTutorialBattleRespondToLightning::Alloc	CAIStateGroup_MazeTutorialBattleRespondToLightning	unknown	undefined	0		0			discovered	function_partition							
 00902a0e	CAIStateGroup_HoverHornetQueenTakeDamage::Alloc	CAIStateGroup_HoverHornetQueenTakeDamage	unknown	undefined	0		0			discovered	function_partition							
 00902e75	CAIStateGroup_VersusRockTroll::Alloc	CAIStateGroup_VersusRockTroll	unknown	undefined	0		0			discovered	function_partition							
+00dd1ef0	NScript::CQ_OrchardFarmRaidScript::Alloc	NScript::CQ_OrchardFarmRaidScript	unknown	undefined	0		0			discovered	function_partition							
+00e24c30	NScript::CQR_EscortTraderScript::Alloc	NScript::CQR_EscortTraderScript	unknown	undefined	0		0			discovered	function_partition							
+00ed0e00	NScript::CV_SickChildScript::Alloc	NScript::CV_SickChildScript	unknown	undefined	0		0			discovered	function_partition							
+00ee8be0	NScript::CCS_OakValeRevisitedScript::Alloc	NScript::CCS_OakValeRevisitedScript	unknown	undefined	0		0			discovered	function_partition							

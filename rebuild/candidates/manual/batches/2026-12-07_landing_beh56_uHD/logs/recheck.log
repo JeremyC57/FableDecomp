@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00402510   WARN RELOC_NAME: ?DisableVTuneCollection@@YIXXZ -> 009d81e0 labelled '_global::ClearPendingFlag_009d81e0'
+00402510   WARN RELOC_NAME: ?GetLanguageFolder@NLocalisation@@YI?AVCCharString@@XZ -> 00415530 labelled '_global::MakeCCharString_English_00415530'
+00402510   WARN RELOC_NAME: ??1CAFile@@UAE@XZ -> 0099a300 labelled 'CBaseClassNonCopyable::~CBaseClassNonCopyable'
+00402510   WARN RELOC_NAME: ?SetNoHangulWordWrap@CXMVPlayer@@SIX_N@Z -> 009bc8a0 labelled '_global::SetLeftAlignText'
+00402510   RELOCATION_MATCH PASS   GFMain
+0099aa90   RELOCATION_MATCH PASS   Write
+
+WINS: 2
+  00402510 RELOCATION_MATCH _global::?GFMain@@YIJPAUHINSTANCE__@@PADH@Z
+  0099aa90 RELOCATION_MATCH CDiskFileWin32::?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z

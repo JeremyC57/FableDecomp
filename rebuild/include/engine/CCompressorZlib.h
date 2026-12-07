@@ -71,6 +71,14 @@ private:
     static void* __cdecl Alloc(void*,unsigned int,unsigned int);   // 0x00A3A9C0
     static void __cdecl Free(void*,void*);                           // 0x00A3AA00
 #endif
+#ifdef FABLE_RETAIL_CCOMPRESSORZLIB_INFLATE_STATICS
+    // Opt-in (agent BEH56, row 0x00A3AB00 InternalDecompress; ruling R55-4): the static inflate state, two private statics in Ego_d PUB32
+    // (one PDB): ?InflateStream@CCompressorZlib@@0Uz_stream_s@@A (retail 0x013D27EC, 0x38 bytes) and ?InflateInitialised@CCompressorZlib@@0_NA
+    // (0x013D2824 = 0x013D27EC + sizeof(z_stream_s)). Declarations only; static data adds nothing to the object layout.
+private:
+    static z_stream_s InflateStream;                                // 0x013D27EC
+    static bool InflateInitialised;                                 // 0x013D2824
+#endif
 private:
     void Initialise();
     z_stream_s Stream;

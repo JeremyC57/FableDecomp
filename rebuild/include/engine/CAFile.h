@@ -13,7 +13,7 @@ class CASuspendableProcess;
 class CFileInformation;
 enum FileAccessType { FILE_ACCESS_NULL=0, FILE_ACCESS_READ=1, FILE_ACCESS_READ_WRITE=2, FILE_ACCESS_READ_WRITE_CREATE=3, FILE_ACCESS_CREATE=4 };
 // Original CAFile virtual order from Ego_r TPI and native CDiskFileWin32 vtable.
-#ifdef FABLE_RETAIL_CAFILE_SETCALLBACKS
+#if defined(FABLE_RETAIL_CAFILE_SETCALLBACKS) && !defined(FABLE_RETAIL_CAFILE_HARDDISKCALLBACK_STATIC)
 // Storage of the hard-disk error callback, 0x013BCA00: Ego_d.pdb ?m_harddiskErrorCallback@CAFile@@0P6IXPBD@ZA (a private static);
 // spelled here as the landed rows spell the address (?DebugMessage@@3P6IXPBD@ZA, CDiskFileWin32::Write 0x0099AA90; NAME_FIXES).
 extern void (__fastcall* DebugMessage)(const char*);                // 0x013BCA00
@@ -50,7 +50,19 @@ public:
     // ?SetHardDiskErrorCallback@CAFile@@SIXP6IXPBD@Z@Z, inline in retail (GFMain stores 0x013BC9FC / 0x013BCA00 in place at
     // 0x00402566 / 0x00402579). Needs FABLE_RETAIL_CAFILE_ERRORCALLBACK.
     static void __fastcall SetErrorCallback(ErrorCallbackType callback) { m_errorCallback = callback; }
+#ifdef FABLE_RETAIL_CAFILE_HARDDISKCALLBACK_STATIC
+    // Add-only opt-in (agent BEH56, 2026-12-07; ruling R55-4's form): the storage, 0x013BCA00, as the Ego_d PUB32 private static
+    // ?m_harddiskErrorCallback@CAFile@@0P6IXPBD@ZA (one PDB; replaces the descriptive free ?DebugMessage@@3P6IXPBD@ZA for the rows that
+    // define it: CDiskFileWin32::Write 0x0099AA90, GFMain 0x00402510). Write reads it in place (0x0099AB57 `mov eax,[13BCA00h]`); the friend
+    // grants that access and changes no code or layout.
+    static void __fastcall SetHardDiskErrorCallback(void (__fastcall* callback)(const char*)) { m_harddiskErrorCallback = callback; }
+private:
+    static void (__fastcall* m_harddiskErrorCallback)(const char*);   // 0x013BCA00
+    friend class CDiskFileWin32;
+public:
+#else
     static void __fastcall SetHardDiskErrorCallback(void (__fastcall* callback)(const char*)) { DebugMessage = callback; }
+#endif
 #endif
 #ifdef FABLE_RETAIL_CAFILE_CURRENTPATH
     // b24c4 opt-in (row 0x00402510 GFMain): Ego_r.pdb + FableWin.pdb ?SetCurrentPath@CAFile@@SIXABVCWideString@@@Z and
