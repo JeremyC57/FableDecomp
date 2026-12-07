@@ -1770,3 +1770,4 @@ date	account	item	kind	status	note
 2026-12-07	A	BEH38 run uWT (CCombatActionBase::GetWeaponTrailUsedInStrikeAction onto the PDB for_each spelling)	naming	done	agent finished; coordinator lands
 2026-12-07	A	DEF32 run gf (CMenuEntry::GForceProcessing protected respell, g_MenuTimer extern removed); he held (R32-2)	naming	done	agent finished; coordinator lands
 2026-12-07	A	BEH39 runs uCP pP1 pP2 pP3 (AIAction_CombatPerformActionAndWait port, four pool Allocs)	naming	done	agent finished; coordinator lands
+2026-12-07	A	DEF33 runs he hs (CTCHeroExperience ctor / implicit dtor / ~_List_base unit under R32-2, two slot owners); hs2 held	naming	done	agent finished; coordinator lands

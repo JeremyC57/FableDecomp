@@ -1,0 +1,15 @@
+addr       parity           behav  name
+006d7170   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006d7170   WARN SHARED_HEADER_AVAILABLE CHeroExperienceDef (engine/CHeroExperienceDef.h)
+006d7170   WARN SHARED_HEADER_AVAILABLE CHeroCombatDef (engine/CHeroCombatDef.h)
+006d7170   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+006d7170   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006d7170   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d7170   HEADER_POLICY    -      CTCHeroExperience
+006db7e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006db7e0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006db7e0   HEADER_POLICY    -      ~CTCHeroExperience
+006da9a0   LEAF_MISMATCH(?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) PASS   StdList_Clear_006da9a0
+
+WINS: 0
+EXIT 0

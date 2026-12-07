@@ -1,0 +1,44 @@
+# symeq (coordinator symeq.py: llvm-objdump -d -r of the symbol, addresses stripped, sha1) of the he TU's copy v every census carrier; census: 4251 landed rows compiled with their catalog flags (gen/census.py; candidate set in NOTES)
+== [0] ?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXXZ
+  he: e7f53530cfa6 insns=23 006db7e0.obj
+  he: e7f53530cfa6 insns=23 006d7170.obj
+        1 f26f90158cca insns=21 NUISystemCList_SaveState_0053852b.obj
+        1 f26f90158cca insns=21 CGuiControlTreePane_SortTreeRecursively_0053c8a9.obj
+== [1] ??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z
+  he: 1c3b9680fba2 insns=12 006db7e0.obj
+  he: 1c3b9680fba2 insns=12 006d7170.obj
+        1 656fa409b527 insns=11 stdlist_list_0053cb20.obj
+        1 15502505d620 insns=12 global_ListSentinelInit_0053c94a.obj
+        1 15502505d620 insns=12 NUISystemCList_SaveState_0053852b.obj
+== [2] ??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ
+  he: 482511f99526 insns=29 006db7e0.obj
+  he: 482511f99526 insns=29 006d7170.obj
+        1 c39e9255b76e insns=11 std_list_T_0053c965_dtor_0053c965.obj
+        1 c39e9255b76e insns=11 NUISystemCList_SaveState_0053852b.obj
+== [3] ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+  he: e431ad58c385 insns=22 006db7e0.obj
+  he: e431ad58c385 insns=22 006d7170.obj
+        1 ea33361591ac insns=20 CThingManager_OnLevelUnload_00525d90.obj
+        1 e431ad58c385 insns=22 stdvector_vector_00514160.obj
+        1 e431ad58c385 insns=22 std_uninitializedfillnCRegionunsignedintCRegion_0051ba50.obj
+        1 e431ad58c385 insns=22 std_uninitializedcopyCRegionCRegion_0051b420.obj
+        1 e431ad58c385 insns=22 STLvector_pushback_00f38860.obj
+        1 e431ad58c385 insns=22 STLvector_Minsertoverflow_00f38770.obj
+        1 e431ad58c385 insns=22 STL_uninitializedfilln_00f384e0.obj
+        1 e431ad58c385 insns=22 STL_uninitializedcopy_00f38440.obj
+        1 e431ad58c385 insns=22 NUISystemCText_SetValue_0054fbc0.obj
+        1 e431ad58c385 insns=22 CTriangleStripifier2_FillInTriStrip_00f3bdd0.obj
+        1 e431ad58c385 insns=22 CTCTavernGameSpotTheAddition_FrameUpdate_007d8e20.obj
+        1 e431ad58c385 insns=22 CTCShop_StockDisplay_00774c60.obj
+        1 e431ad58c385 insns=22 CTCShop_GetSaleItemsToPlace_00773ee0.obj
+        1 e431ad58c385 insns=22 CTCInventoryQuests_OpenInventory_00622a00.obj
+        1 e431ad58c385 insns=22 CTCInventoryQuests_ConstructQuestList_0061b610.obj
+        1 e431ad58c385 insns=22 CTCInventoryQuests_ConstructQuestListPC_0061e6d0.obj
+        1 e431ad58c385 insns=22 CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0.obj
+        1 e431ad58c385 insns=22 CTCInventoryMap_CreateMiniMapMarkers_00603000.obj
+        1 e431ad58c385 insns=22 CTCInventoryMap_ConstructRegionDescriptionShops_006001e0.obj
+        1 e431ad58c385 insns=22 CTCInventoryMap_ConstructRegionDescriptionBuyableBuildings_00600b60.obj
+        1 e431ad58c385 insns=22 CGPUScratchBufferTextureManager_AllocteMemoryPage_00f37660.obj
+== [4] ??0?$vector@JV?$allocator@J@std@@@std@@QAE@I@Z
+  he: nosym        insns=0 006db7e0.obj
+  he: nosym        insns=0 006d7170.obj

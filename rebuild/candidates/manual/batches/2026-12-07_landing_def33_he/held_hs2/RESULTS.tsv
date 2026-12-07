@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+006d8b00	HELD	?OnInitialActivate@CTCHeroExperience_Retail@@QAEXXZ	?OnInitialActivate@CTCHeroExperience@@UAEXXZ	port onto engine/CTCHeroExperience.h MEMBER_TYPES + UPGRADESTAT and the REQUESTED stlport/fable_containers.h FABLE_RETAIL_STLP_LIST_RESIZE_DECL; strict headers + leaf RELOCATION_MATCH PASS (graded with the request overlay); pk 0 NEQ

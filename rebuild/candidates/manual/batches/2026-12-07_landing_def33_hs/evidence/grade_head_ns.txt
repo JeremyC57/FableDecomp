@@ -1,0 +1,10 @@
+addr       parity           behav  name
+006d6330   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d6330   MATCH            PASS   DrawPreparePrimitivesForRendering
+006d8ca0   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d8ca0   RELOCATION_MATCH PASS   Copy
+
+WINS: 2
+  006d6330 MATCH CTCHeroExperience::DrawPreparePrimitivesForRendering
+  006d8ca0 RELOCATION_MATCH CTCHeroExperience::Copy
+EXIT 0

@@ -1,45 +1,16 @@
-#include "rebuild_abi.h"
-// Leaf: SortTreeRecursively
-
-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
-// __fastcall (modeled as __fastcall this-only), void return.
-//
-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
-// deleting every node until it loops back to the head, resets the head to
-// the empty (self-referential) state, then frees the head node itself.
-// Callee 0x7c8114 is operator delete.
-
-class TreeNode
-{ public:
-    TreeNode* next;   // +0x0
-    TreeNode* prev;   // +0x4
-};
-
-struct TreeList
-{
-    TreeNode* head;   // +0x0
-};
-
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
-{
-    TreeNode* head = thisptr->head;   // mov eax,[edi]
-    TreeNode* cur = head->next;       // mov esi,[eax]
-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
-    {
-        TreeNode* n = cur;            // mov eax,esi
-        cur = cur->next;              // mov esi,[esi]
-        free(n);    // push eax / call
-    }
-
-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
-
-    TreeNode* h = thisptr->head;      // mov edi,[edi]
-    if (h != 0)                       // test edi,edi / je
-    {
-        free(h);    // push edi / call
-    }
-}
+// std::_List_base<std::pair<EDamageAttribute,long>, std::allocator<std::pair<EDamageAttribute,long> > >::~_List_base() -- STLport list base
+//   destructor of CTCHeroExperience::AttackHistory: free every node (clear expanded), re-link the sentinel to itself, free the sentinel
+// Leaf: ??1?$_List_base@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006DA9A0, speed TU (the loop head aligned by `lea esp,[esp+0]`, `add esp,4` after each free).
+// Identity: its only caller is the implicit ~CTCHeroExperience 0x006DB7E0 (`lea ecx,[esi+50h] ; call 6DA9A0h`), +0x50 = Ego_r.pdb
+//   CTCHeroExperience::AttackHistory, list<std::pair<EDamageAttribute,long> > (ghidra_out/struct_layouts_egor.tsv; retail STLport list 4
+//   bytes). STLport 4.6's ~list is empty and inline; the clear + deallocate body is ~_List_base's (_list.h), as the landed ~_List_base
+//   rows 0x0042AB73 / 0x0053C965 (the latter the /Os pair<long,long> copy, clear out of line). STL instances have no PDB names (plain
+//   STLport spelling). Was a row-local fastcall model with a propagated label (CGuiControlTreePane::SortTreeRecursively, catalog
+//   StdList_Clear_006da9a0); ~CTCHeroExperience bound it as the made-up ??1CAttackHistoryList@@QAE@XZ.
+// Model: stlport/fable_containers.h (FABLE_RETAIL_STLP_LIST); the explicit instantiation emits the destructor as its own COMDAT, clear
+//   expanded at /O2 as retail. engine/EDamageAttribute.h (both raw PDBs' enumerators).
+#define FABLE_RETAIL_STLP_LIST
+#include "engine/EDamageAttribute.h"
+#include "stlport/fable_containers.h"
+template std::_List_base<std::pair<EDamageAttribute, long>, std::allocator<std::pair<EDamageAttribute, long> > >::~_List_base();

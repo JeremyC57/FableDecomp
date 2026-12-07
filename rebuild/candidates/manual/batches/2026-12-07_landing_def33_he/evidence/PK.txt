@@ -1,0 +1,13 @@
+006d7170 head NEQ=0 new NEQ=4 lr=0
+   NEW: 0053c8a9	47	39	n	?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXXZ
+   NEW: 005d82f3	56	52	n	??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+   NEW: 0053c94a	32	27	n	??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z
+   NEW: 0053c965	62	23	n	??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ
+006db7e0 head NEQ=0 new NEQ=4 lr=1
+   NEW: 0053c8a9	47	39	n	?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXXZ
+   NEW: 005d82f3	56	52	n	??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+   NEW: 0053c94a	32	27	n	??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z
+   NEW: 0053c965	62	23	y	??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ
+006da9a0 head NEQ=0 new NEQ=0 lr=0
+# with --addrs (_Vector_base<long>(n,a) -> 0x0050FA40): 006d7170 / 006db7e0 NEQ=3 each (the three pair<long,long> list copies, DEBT.tsv); pk_new_*_addrs0050fa40.tsv
+# vector<long>(n, const long&, alloc) EQ 91=91 at 0x00512630 (b) in both objects; no vector<long>(size_type) copy is emitted any more

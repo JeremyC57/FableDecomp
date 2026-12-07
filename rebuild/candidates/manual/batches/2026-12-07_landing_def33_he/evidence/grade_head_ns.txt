@@ -1,0 +1,21 @@
+addr       parity           behav  name
+006d7170   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006d7170   WARN SHARED_HEADER_AVAILABLE CHeroExperienceDef (engine/CHeroExperienceDef.h)
+006d7170   WARN SHARED_HEADER_AVAILABLE CHeroCombatDef (engine/CHeroCombatDef.h)
+006d7170   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+006d7170   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+006d7170   WARN SHARED_HEADER_AVAILABLE CTCHeroExperience (engine/CTCHeroExperience.h)
+006d7170   RELOCATION_MATCH PASS   CTCHeroExperience
+006db7e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006db7e0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006db7e0   WARN RELOC_NAME: ??1CAttackHistoryList@@QAE@XZ -> 006da9a0 labelled '_global::StdList_Clear_006da9a0'
+006db7e0   WARN RELOC_NAME: ??1CPickupList@@QAE@XZ -> 0053c965 labelled 'std::_List_base<std::pair<long, long>, std::allocator<std::pair<long, long>>>::~_List_base'
+006db7e0   RELOCATION_MATCH PASS   ~CTCHeroExperience
+006da9a0   WARN STANDIN_LEAF ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z (catalog _global::StdList_Clear_006da9a0; address-only name)
+006da9a0   RELOCATION_MATCH PASS   StdList_Clear_006da9a0
+
+WINS: 3
+  006d7170 RELOCATION_MATCH CTCHeroExperience::??0CTCHeroExperience@@QAE@AAVCThing@@@Z
+  006db7e0 RELOCATION_MATCH CTCHeroExperience::??1CTCHeroExperience
+  006da9a0 RELOCATION_MATCH _global::SortTreeRecursively
+EXIT 0

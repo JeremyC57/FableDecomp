@@ -87670,7 +87670,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006da9a0'
-        Module = '_global'
+        Module = 'std::_List_base<std::pair<EDamageAttribute, long>, std::allocator<std::pair<EDamageAttribute, long>>>'
         Source = '00/6d/CGuiControlTreePane_SortTreeRecursively_006da9a0.cpp'
         TestSource = '00/6d/CGuiControlTreePane_SortTreeRecursively_006da9a0_test.cpp'
         PassPattern = 'PASS_006da9a0'

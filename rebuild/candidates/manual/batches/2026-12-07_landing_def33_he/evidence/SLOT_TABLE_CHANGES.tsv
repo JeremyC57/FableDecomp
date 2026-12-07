@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?HasFrameUpdate@CTCHeroExperience@@UBE_NXZ	006db540	006db7e0	derived: ??_7CTCHeroExperience@@6B@ slot 8 (PDB spelling; emitted by the ctor/dtor TU vftable)
+add	?GetInterfaceType@CTCHeroExperience@@UBE?AW4ETCInterfaceType@@XZ	006db510	006db7e0	derived: ??_7CTCHeroExperience@@6B@ slot 21 (PDB spelling; emitted by the ctor/dtor TU vftable)
+add	?IsComponentSerialisable@CTCHeroExperience@@UBE_NXZ	006db550	006db7e0	derived: ??_7CTCHeroExperience@@6B@ slot 23 (PDB spelling; emitted by the ctor/dtor TU vftable)

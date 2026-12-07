@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+add	?DrawPreparePrimitivesForRendering@CTCHeroExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	006d6330	006d7170	HP26 slot witness: ??_7CTCHeroExperience@@6B@ slot 11 emitted by landed row 006d7170 (self; target agree_pdb)
+add	?OnCreate@CTCHeroExperience@@UAEXXZ	006d6ee0	006d7170	HP26 slot witness: ??_7CTCHeroExperience@@6B@ slot 4 emitted by landed row 006d7170 (self; target agree_pdb)
+add	?FrameUpdate@CTCHeroExperience@@UAEXXZ	006d8580	006d7170	HP26 slot witness: ??_7CTCHeroExperience@@6B@ slot 9 emitted by landed row 006d7170 (self; target agree_pdb)
+add	?Copy@CTCHeroExperience@@UAEXABVCTCBase@@@Z	006d8ca0	006d7170	HP26 slot witness: ??_7CTCHeroExperience@@6B@ slot 12 emitted by landed row 006d7170 (self; target agree_pdb)
+add	?OnSerialise@CTCHeroExperience@@MAEXAAVCPersistContext@@_N@Z	006d8e30	006d7170	HP26 slot witness: ??_7CTCHeroExperience@@6B@ slot 1 emitted by landed row 006d7170 (self; target agree_pdb)
+add	?GetInterfaceType@CTCHeroExperience@@UBE?AW4ETCInterfaceType@@XZ	006db510	006d7170	HP26 slot witness: ??_7CTCHeroExperience@@6B@ slot 21 emitted by landed row 006d7170 (self; target agree_pdb)
+add	?GetClassTypeName@CTCHeroExperience@@UBE?AVCCharString@@XZ	006db520	006d7170	HP26 slot witness: ??_7CTCHeroExperience@@6B@ slot 22 emitted by landed row 006d7170 (self; target agree_pdb)
+add	?HasFrameUpdate@CTCHeroExperience@@UBE_NXZ	006db540	006d7170	HP26 slot witness: ??_7CTCHeroExperience@@6B@ slot 8 emitted by landed row 006d7170 (self; target agree_pdb)
+add	?IsComponentSerialisable@CTCHeroExperience@@UBE_NXZ	006db550	006d7170	HP26 slot witness: ??_7CTCHeroExperience@@6B@ slot 23 emitted by landed row 006d7170 (self; target agree_pdb)

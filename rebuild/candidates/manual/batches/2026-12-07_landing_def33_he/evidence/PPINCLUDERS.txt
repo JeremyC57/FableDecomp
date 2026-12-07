@@ -1,0 +1,2 @@
+engine/CTCHeroExperience.h: headers-in-closure=1 includer rows=93 differing=0
+tests including the header: 11 differing=0

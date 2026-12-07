@@ -1,0 +1,9 @@
+he orig 006d7170 = main
+he orig 006d7170_test = main
+he orig 006da9a0 = main
+he orig 006da9a0_test = main
+he orig 006db7e0 = main
+he orig 006db7e0_test = main
+he add 006da9a0 present_in_main=0
+he delete 006da9a0 present_in_main=1
+he delete 0053c965 present_in_main=1

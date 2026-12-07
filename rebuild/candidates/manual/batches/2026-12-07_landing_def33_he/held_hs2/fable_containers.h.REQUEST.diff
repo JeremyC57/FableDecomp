@@ -1,0 +1,6 @@
+2264a2265,2269
+> #ifdef FABLE_RETAIL_STLP_LIST_RESIZE_DECL
+>     // Per-TU opt-in (agent DEF33, row 0x006D8B00 CTCHeroExperience::OnInitialActivate): STLport 4.6 list::resize(size_type, const _Tp&),
+>     // called out of line in retail (list<pair<EDamageAttribute,long> >::resize 0x006DB9D0, the landed row's self). Declaration only.
+>     void resize(size_t new_size,const _Tp& x);
+> #endif

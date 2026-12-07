@@ -1,0 +1,12 @@
+# bsearch.py: each COMDAT body of the object, relocation fields wildcarded, searched over Fable.exe's code sections (retail has no ICF: identical 4-byte-element bodies sit at several addresses)
+== DEF32 form (vector(size_type) member initialisers), x/o/he/row.obj
+98B hits=0xa96100 ??0?$vector@JV?$allocator@J@std@@@std@@QAE@I@Z
+56B hits=0x4104f0,0x419f10,0x4b7e00,0x4cd9d0,0x50fa40,0x50fce0,0x512a60,0x534b80 ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+== this run (vector(n, value) member initialisers), the graded 006db7e0 object
+91B hits=0x512630 ??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z
+56B hits=0x4104f0,0x419f10,0x4b7e00,0x4cd9d0,0x50fa40,0x50fce0,0x512a60,0x534b80 ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+47B hits=0x4042d0,0x4367c0,0x43f270,0x43f2a0,0x43f2d0,0x44b770,0x48c6d0,0x48c700 ?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXXZ
+32B hits=0x404690,0x4046f0,0x4b88c0,0x4b88e0,0x4b8920,0x4b96d0,0x4ba400,0x4bada0 ??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U
+62B hits=0x4046b0,0x436900,0x43fcf0,0x43fd40,0x43fd80,0x44b970,0x48ca00,0x48ca60 ??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ
+62B hits=0x4046b0,0x436900,0x43fcf0,0x43fd40,0x43fd80,0x44b970,0x48ca00,0x48ca60 ??1?$_List_base@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute
+# 0x00A96100 = vector<unsigned long>(n) (landed self ??0?$vector@KV?$allocator@K@std@@@std@@QAE@I@Z); 0x00512630 = the address reloc_bindings binds vector<long>(n, const long&, alloc) to (witness 0x00F3BDD0)

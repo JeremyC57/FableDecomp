@@ -1,0 +1,2 @@
+# the ctor/dtor TU (runs/he rows/006db7e0.cpp, cl /O2): objdump -dr of its ~_List_base<pair<long,long> > copy v its ~_List_base<pair<EDamageAttribute,long> > copy (the latter EQ retail 0x006DA9A0 by pk): 31 instructions, relocations by symbol, no difference
+IDENTICAL_CODE

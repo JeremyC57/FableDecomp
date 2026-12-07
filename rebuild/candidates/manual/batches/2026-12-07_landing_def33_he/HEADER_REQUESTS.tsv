@@ -1,0 +1,3 @@
+header	request	rows
+stlport/fable_containers.h (not in the DEF set; BRIEF_BEH39's set does not name it either)	add-only opt-in FABLE_RETAIL_STLP_LIST_RESIZE_DECL inside class list: `void resize(size_t new_size,const _Tp& x);` (declaration only; retail calls list<pair<EDamageAttribute,long> >::resize 0x006DB9D0 out of line). Diff: runs/hs2/fable_containers.h.REQUEST.diff (5 lines). Graded with it as an overlay: 0x006D8B00 strict headers + strict leaf RELOCATION_MATCH PASS	006d8b00 (runs/hs2)
+engine/CTCInGameMenu.h (granted; not attempted, context)	the full retail-layout variant for ~CTCInGameMenu 0x0047E07F (DEF32's request carried)	0047e07f

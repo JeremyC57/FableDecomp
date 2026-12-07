@@ -1,0 +1,4 @@
+address	old	new
+006da9a0	split_unknown	agree_std
+006d6330	agree_unverified	agree_pdb
+006d8ca0	standin	agree_pdb

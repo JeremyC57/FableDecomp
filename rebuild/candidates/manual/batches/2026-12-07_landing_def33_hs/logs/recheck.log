@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006d6330   MATCH            PASS   DrawPreparePrimitivesForRendering
+006d8ca0   RELOCATION_MATCH PASS   Copy
+
+WINS: 2
+  006d6330 MATCH CTCHeroExperience::?DrawPreparePrimitivesForRendering@CTCHeroExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
+  006d8ca0 RELOCATION_MATCH CTCHeroExperience::?Copy@CTCHeroExperience@@UAEXABVCTCBase@@@Z

@@ -1,0 +1,6 @@
+address	name	reason	next step
+006d8b00	CTCHeroExperience::OnInitialActivate (runs/hs2)	needs the stlport/fable_containers.h list::resize declaration (HEADER_REQUESTS; not my header); row, tables, moves and grades ready (strict RM PASS with the request overlay, pk 0 NEQ, relsym 0, vtgate2 OK); land_check pre: T3 nf378 names the row	grant the opt-in (or land it), close T3 nf378, then land hs2 after he and hs (RESULTS verdict HELD -> ACCEPT; HEADERS/ needs the granted fable_containers.h)
+0047e07f	CTCInGameMenu::~CTCInGameMenu (campaign run 4)	not attempted (context)	the full retail-layout CTCInGameMenu.h variant + port (DEF32 HELD row comment)
+0056be00 / 00625ed0	CTCBoastUI::GlobalUpdate / CTCQuickAccessMenu::GlobalUpdate (campaign run 5)	not attempted (context)	full ports (landing def27_lr R27-3)
+0056fc5d	CTCInventoryExperience::GlobalUpdate	not attempted; NOTE its HEAD object does reference the made-up ??1CPickupList@@QAE@XZ (call 0x0056FDB8 -> 0x0053C965), contrary to the def31 note	port onto engine/CTCHeroExperience.h MEMBER_TYPES (Pickups list) + NUISystem_CList.h; then the HAND re-witness line of run he can be deleted
+0062a180 / 0062d3d0 / 0062bb70 / 0062b8e0 / 0062ae50	CWorld rows	CWorld.h is the BEH lane's	after BEH39

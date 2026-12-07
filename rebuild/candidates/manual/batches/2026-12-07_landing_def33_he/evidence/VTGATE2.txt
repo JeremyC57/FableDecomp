@@ -1,0 +1,11 @@
+006d7170.obj ??_7CTCHeroExperience@@6B@ retail 0125f6c4 slots 28 BAD notes 0
+  0 OK 006db7c0 ??_ECTCHeroExperience@@UAEPAXI@Z ??_G bytes EQ (30)
+  6 BAD 006d8b00 ?OnInitialActivate@CTCHeroExperience@@UAEXXZ want ?OnInitialActivate@CTCHeroExperience_Retail@@QAEXXZ
+  11 BAD 006d6330 ?DrawPreparePrimitivesForRendering@CTCHeroExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z want ?DrawPreparePrimitivesForRendering@CTCHeroExperience@@QAEXH@Z
+  12 BAD 006d8ca0 ?Copy@CTCHeroExperience@@UAEXABVCTCBase@@@Z want ?Copy@CTCHeroExperience_Retail@@QAEXPBU1@@Z;Copy
+006db7e0.obj ??_7CTCHeroExperience@@6B@ retail 0125f6c4 slots 28 BAD notes 0
+  0 OK 006db7c0 ??_ECTCHeroExperience@@UAEPAXI@Z ??_G bytes EQ (30)
+  6 BAD 006d8b00 ?OnInitialActivate@CTCHeroExperience@@UAEXXZ want ?OnInitialActivate@CTCHeroExperience_Retail@@QAEXXZ
+  11 BAD 006d6330 ?DrawPreparePrimitivesForRendering@CTCHeroExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z want ?DrawPreparePrimitivesForRendering@CTCHeroExperience@@QAEXH@Z
+  12 BAD 006d8ca0 ?Copy@CTCHeroExperience@@UAEXABVCTCBase@@@Z want ?Copy@CTCHeroExperience_Retail@@QAEXPBU1@@Z;Copy
+GATE2 BAD

@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+006d6330	ACCEPT	?DrawPreparePrimitivesForRendering@CTCHeroExperience@@QAEXH@Z	?DrawPreparePrimitivesForRendering@CTCHeroExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	port onto engine/CTCHeroExperience.h (the retail branch declares the override); strict headers + leaf MATCH PASS; pk 0 NEQ
+006d8ca0	ACCEPT	?Copy@CTCHeroExperience_Retail@@QAEXPBU1@@Z	?Copy@CTCHeroExperience@@UAEXABVCTCBase@@@Z	port onto engine/CTCHeroExperience.h MEMBER_TYPES + UPGRADESTAT, fable_containers.h STLP_VECTOR_ASSIGN; strict headers + leaf RELOCATION_MATCH PASS; pk 0 NEQ

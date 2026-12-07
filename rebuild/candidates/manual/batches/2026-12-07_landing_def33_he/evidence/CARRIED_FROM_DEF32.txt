@@ -1,0 +1,7 @@
+Carried unchanged from DEF32's runs/he (wt_DEF32), valid because the header is byte-identical (overlay = wt_DEF33 base + HEADERS.diff, and the
+repo's CTCHeroExperience.h equals wt_DEF33's) and the includer set is the same (repo and wt_DEF33: 93 rows + 11 tests):
+  HDRCHECK2.txt, PPINCLUDERS.txt (the includer preprocess compare), VTGATE.txt, MAINCHECK.txt, SYMEQ_LISTBASE.txt,
+  SLOTX.txt / SLOT_TABLE_CHANGES.tsv / SLOT_ok.tsv (the 3 derived slot lines; the vftable symbols are unchanged: VTGATE2.txt re-run by DEF33),
+  MOVES_WITH_DERIVED.txt (DEF32's two moves incl. 0x0053C965; superseded by MOVES.txt: with the HAND re-witness line 0x0053C965 does not move).
+Re-run by DEF33 on wt_DEF33: grade_*, pk_*, PK.txt, RELSYM.txt, PPCHECK.txt, VTGATE2.txt, MOVES.txt, land_check_*, plus the new
+SYMEQ_CENSUS.txt, LINK.txt, BSEARCH.txt, ADDRS_vector_base_0050fa40.tsv, pk_new_*_addrs0050fa40.tsv.

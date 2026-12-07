@@ -1,0 +1,25 @@
+# leaf ??0CTCHeroExperience@@QAE@AAVCThing@@@Z  source_a=no  source a unavailable: reloc_identity RELOC_UNCHECKED (leaf 346 bytes v retail 344; no single object block of the retail length)
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCHeroStatsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@VCHeroStatsDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@VCHeroStatsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4?$CDefPointer@VCHeroStatsDef@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCHeroExperienceDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@VCHeroExperienceDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCHeroCombatDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@VCHeroCombatDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@U?$CListNode@USPickup@@@@@@QAE@ABU?$CAllocator@U?$CListNode@USPickup@@@@@@PAU?$CListNode@USPickup@@@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@U?$CListNode@USPickup@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$CAllocator@U?$CListNode@USPickup@@@@@@QAEPAU?$CListNode@USPickup@@@@K@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@U?$CListNode@USAttack@@@@@@QAE@ABU?$CAllocator@U?$CListNode@USAttack@@@@@@PAU?$CListNode@USAttack@@@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@U?$CListNode@USAttack@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$CAllocator@U?$CListNode@USAttack@@@@@@QAEPAU?$CListNode@USAttack@@@@K@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@J@@QAE@ABU?$CAllocator@J@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$CAllocator@J@@QAEPAJK@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$UninitializedFillN@J@@YAPAJPAJKABJ@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?GetHeroStatsDef@CGameDefinitionManager@@QBE?AV?$CDefPointer@VCHeroStatsDef@@@@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailList@USPickup@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailList@USAttack@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0?$CVectorBase@J@@QAE@KABU?$CAllocator@J@@@Z
+NOADDR	NOADDR	-	-	pickany	98	-	n	n	??0?$CRetailVector@J@@QAE@K@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCTCHeroExperience@@UAEPAXI@Z

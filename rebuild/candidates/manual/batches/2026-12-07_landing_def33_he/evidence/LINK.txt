@@ -1,0 +1,14 @@
+# gen/linkord.sh: link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, objects in the order given; gen/kept.py: the body the link kept per symbol
+== retail order: 01_CGuiControlTreePane_SortTreeRecursively_0053c8a9.obj 02_global_ListSentinelInit_0053c94a.obj 03_std_list_T_0053c965_dtor_0053c965.obj 04_he_006db7e0.obj 
+  kept from 01_CGuiControlTreePane_SortTreeRecursively_0053c8a9.obj: 21 insns, 39 bytes  ?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@s
+  kept from 02_global_ListSentinelInit_0053c94a.obj: 12 insns, 27 bytes  ??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@
+  kept from 03_std_list_T_0053c965_dtor_0053c965.obj: 11 insns, 23 bytes  ??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@
+  kept from 04_he_006db7e0.obj: 22 insns, 56 bytes  ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@
+  kept from 04_he_006db7e0.obj: 32 insns, 91 bytes  ??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z
+== reversed order: 01_he_006db7e0.obj 02_CGuiControlTreePane_SortTreeRecursively_0053c8a9.obj 03_global_ListSentinelInit_0053c94a.obj 04_std_list_T_0053c965_dtor_0053c965.obj 
+  kept from 01_he_006db7e0.obj: 23 insns, 47 bytes  ?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@s
+  kept from 01_he_006db7e0.obj: 12 insns, 32 bytes  ??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@
+  kept from 01_he_006db7e0.obj: 29 insns, 62 bytes  ??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@
+  kept from 01_he_006db7e0.obj: 22 insns, 56 bytes  ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@
+  kept from 01_he_006db7e0.obj: 32 insns, 91 bytes  ??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z
+LNK2005: none in either order (31 unresolved externals each, not listed)

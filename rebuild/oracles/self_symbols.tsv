@@ -8614,7 +8614,7 @@ address	symbol	status	leaf_given
 006d61b0	??_GCBrainOutput@@QAEPAXI@Z	RELOCATION_MATCH	??_GCBrainOutput@@QAEPAXI@Z
 006d6210	?DeleteData@?$CCountedPointer@VCBrainOutput@@@@SIXPAX@Z	RELOCATION_MATCH	DeleteData
 006d6260	?Reset@CCountedPointer_006d6210@@QAEXPAX@Z	RELOCATION_MATCH	?Reset@CCountedPointer_006d6210@@QAEXPAX@Z
-006d6330	?DrawPreparePrimitivesForRendering@CTCHeroExperience@@QAEXH@Z	MATCH	DrawPreparePrimitivesForRendering
+006d6330	?DrawPreparePrimitivesForRendering@CTCHeroExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	MATCH	?DrawPreparePrimitivesForRendering@CTCHeroExperience@@UAEXABVCEnginePrimitivePrepareInfo@@@Z
 006d6340	?ApplyPenaltyForDeath@CTCHeroExperience_Methods@@QAEXXZ	MATCH	ApplyPenaltyForDeath
 006d6370	?IsAbleToBreakDownDoors@CTCHeroExperience@@QBE_NXZ	RELOCATION_MATCH	IsAbleToBreakDownDoors
 006d6470	?ForceSpendableExperienceTo@CTCHeroExperience@@QAEXJ@Z	MATCH	?ForceSpendableExperienceTo@CTCHeroExperience@@QAEXJ@Z
@@ -8654,7 +8654,7 @@ address	symbol	status	leaf_given
 006d8ad0	?UpdateAbilitiesForAllStats@CTCHeroExperience_Methods@@QAEX_N@Z	RELOCATION_MATCH	UpdateAbilitiesForAllStats
 006d8b00	?OnInitialActivate@CTCHeroExperience_Retail@@QAEXXZ	RELOCATION_MATCH	OnInitialActivate
 006d8b50	?SetExperienceStatus@CTCHeroExperience@@QAEXABU?$CRetailVector@J@@@Z	RELOCATION_MATCH	SetExperienceStatus
-006d8ca0	?Copy@CTCHeroExperience_Retail@@QAEXPBU1@@Z	RELOCATION_MATCH	Copy
+006d8ca0	?Copy@CTCHeroExperience@@UAEXABVCTCBase@@@Z	RELOCATION_MATCH	?Copy@CTCHeroExperience@@UAEXABVCTCBase@@@Z
 006d8e30	?OnSerialise@CTCHeroExperience@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	OnSerialise
 006d93a0	?Release@?$CDefPointer@$$CBVCHeroExperienceDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCHeroExperienceDef@@@@QAEXXZ
 006d9e70	_Advance	MATCH	sub_006d9e70
@@ -8662,7 +8662,7 @@ address	symbol	status	leaf_given
 006da000	??1?$CDefPointer@$$CBVCHeroExperienceDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCHeroExperienceDef@@@@QAE@XZ
 006da140	?Decrement@CRetailTreeIterator@@QAEAAU1@XZ	MATCH	Decrement
 006da980	??0list_T_0x8_006da980@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_006da980@std@@
-006da9a0	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
+006da9a0	??1?$_List_base@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@QAE@XZ
 006daa40	??0_Rb_tree_base_node0x18_006daa40@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x18_006daa40@std@@
 006dadd0	??$__find_if@PBJV?$binder2nd@U?$greater@J@std@@@std@@@std@@YIPBJPBJ0V?$binder2nd@U?$greater@J@std@@@0@ABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find_if@
 006daec0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
@@ -8671,7 +8671,7 @@ address	symbol	status	leaf_given
 006db340	?_M_fill_insert@?$list@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@W4EDamageAttribute@@J@std@@@2@IABU?$pair@W4EDamageAttribute@@J@2@@Z	RELOCATION_MATCH	?_M_fill_insert@
 006db520	?GetClassTypeName@CTCHeroExperience@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCHeroExperience@@UBE?AVCCharString@@XZ
 006db7c0	?CTCHeroExperience_scalar_deleting_destructor@@YIPAXPAVCTCHeroExperience@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-006db7e0	??1CTCHeroExperience@@UAE@XZ	RELOCATION_MATCH	??1CTCHeroExperience
+006db7e0	??1CTCHeroExperience@@UAE@XZ	RELOCATION_MATCH	??1CTCHeroExperience@@UAE@XZ
 006db8c0	?_M_insert_overflow@?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@@2@@std@@IAEXPAU?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@2@ABU32@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@U?$pair@W4EAttackHistoryType@@W4EDamageAttribute@@@std@@V?$allocator@
 006db9d0	?resize@?$list@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@QAEXIABU?$pair@W4EDamageAttribute@@J@2@@Z	RELOCATION_MATCH	?resize@
 006dba30	?_Cons_val@@YIXPAUPairDst@@PAUPairSrc@@@Z	RELOCATION_MATCH	??0?$pair@
@@ -29286,3 +29286,4 @@ address	symbol	status	leaf_given
 00902a0e	?Alloc@CAIStateGroup_HoverHornetQueenTakeDamage@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_HoverHornetQueenTakeDamage@@SIPAVCAIStateGroupBase@@XZ
 008ffe58	?Alloc@CAIStateGroup_ThrowLogsOnFire@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_ThrowLogsOnFire@@SIPAVCAIStateGroupBase@@XZ
 00902e75	?Alloc@CAIStateGroup_VersusRockTroll@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_VersusRockTroll@@SIPAVCAIStateGroupBase@@XZ
+006d7170	??0CTCHeroExperience@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCHeroExperience@@QAE@AAVCThing@@@Z
