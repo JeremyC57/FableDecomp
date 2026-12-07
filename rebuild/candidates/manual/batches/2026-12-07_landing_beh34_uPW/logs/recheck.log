@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006ad9d0   RELOCATION_MATCH PASS   WorldUpdate
+
+WINS: 1
+  006ad9d0 RELOCATION_MATCH CThingPlayerCreature::?WorldUpdate@CThingPlayerCreature@@UAE_NXZ

@@ -1,0 +1,6 @@
+run	address	kind	note
+uMN	005d9050	port+respell	padded stand-in structs -> shared headers; self ?CCategory_GetCategoryIdentifier@@YIHPAUCCategory@@@Z -> ?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ (Ego_r + FableWin); relabel
+uIS	006621a0	port+respell	padded stand-in structs -> shared headers; self ?M@S@@QAEDXZ -> ?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ (Ego_r + FableWin); relabel
+uES	0084af30	port+respell	row-local models -> shared headers (new NEntityEvents_CEventSoldItem.h); self PAX0_N -> AAVCThing@@0_N (Ego_r + FableWin): a parameter-type change, so a port, not R522-7
+uES	00849380	port (header move)	row-local CEventSoldItem declaration -> the new shared header; object identical to HEAD
+uPW	006ad9d0	port	uUA debt: row-local models -> shared headers; self unchanged

@@ -1,0 +1,6 @@
+address	name	evidence
+005d9050	CTCInventoryItem::GetMaxNumberOfItems	Landed self (PDB), landing_beh34_uMN
+006621a0	CThingCreatureBase::IsAbleToStrafe	Landed self (PDB), landing_beh34_uIS
+0084af30	NEntityEvents::CEventSoldItem::CEventSoldItem	Landed self (PDB), landing_beh34_uES
+00849380	CCreatureAction_BuyThingFromShop::PerformAction	Landed self (PDB), landing_beh34_uES
+006ad9d0	CThingPlayerCreature::WorldUpdate	Landed self (PDB), landing_beh34_uPW

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006621a0   MATCH            PASS   IsAbleToStrafe
+
+WINS: 1
+  006621a0 MATCH CThingCreatureBase::?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ

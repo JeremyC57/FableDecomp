@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+006621a0	ACCEPT	?M@S@@QAEDXZ	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	agent BEH34 uIS: stand-in self -> Ego_r 0x0053D020 + FableWin 0x01D9D1D0 ?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ (Ego_r order = retail 0x00662110..0x00662210), the landed GetDefHoverSlowSpeed 0x006620E0 form on the shared headers; relabel; MATCH + test PASS (strict leaf, strict headers)

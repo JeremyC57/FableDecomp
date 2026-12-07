@@ -1,0 +1,3 @@
+header	opt-in / request	rows	note
+engine/NEntityEvents_CEventSoldItem.h	NEW (with _VIRTUALS opt-in)	0084af30 00849380	outside both lanes sets (not in BRIEF_DEF28 = DEF27 = DEF26 set); created under landing beh33 ruling 1; hdrcheck2 NEW, 0 includers
+engine/CCreatureActionBase.h	request: declarations for the retail virtual slots 4 (+0x10), 11 (+0x2C, Clone), 12 (+0x30), 26 (+0x68) and the out-of-line callees 0x00692EC0, 0x00692F30, 0x00669280, members +0x61 / +0x74, spelt from the PDB name sets (the HEAD row's names OnReplaced / Start / IsCombatAction / TakeOver / State are its own and unchecked; GetPrecedingAction 0x00692F30 is PDB, NF386)	006644f0	outside the BEH set; needed for the 0x006644F0 full port (held)

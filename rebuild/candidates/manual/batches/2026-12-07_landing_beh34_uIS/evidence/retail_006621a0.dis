@@ -1,0 +1,5 @@
+6621a0	mov    eax,DWORD PTR [ecx+0xe0]
+6621a6	mov    al,BYTE PTR [eax+0x148]
+6621ac	shr    al,1
+6621ae	and    al,0x1
+6621b0	ret

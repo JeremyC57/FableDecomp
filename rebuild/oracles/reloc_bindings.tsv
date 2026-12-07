@@ -41356,3 +41356,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?IsScrolling@CList@NUISystem@@UBE_NXZ	0053ce41	0053b7f0
 ?IsInverted@CList@NUISystem@@UBE_NXZ	0053ce50	0053b7f0
 ?SetRecomputeOffsets@CList@NUISystem@@MAEX_N@Z	0053ce7a	0053b7f0
+?GetType@CEventSoldItem@NEntityEvents@@UBE?AW4EEventType@2@XZ	00811cf0	0084af30

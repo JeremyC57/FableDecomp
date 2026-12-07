@@ -17,87 +17,64 @@
 // vectors are cleared with chained `X = Y = Z = 0.0f` (Z first; a C3DVector temporary goes through the frame), which
 // is what makes VC7.1 keep 0 (and the flag mask 2) in ebx; the look component comes through the out-parameter
 // GetInterface (component in eax, moved to ecx after the push), the weapon trail through the plain entry pick.
-#include "fable_compiler.h"
-class CTCBase;
-#include "engine/C3DVector.h"
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CTCLook {
-public:
-    bool TrackNearestInterestingThing(bool force);             // 0x00753840
-};
-class CTCWeaponTrail {
-public:
-    void UpdateWeaponTrails();                                 // 0x0076EFA0
-};
-#pragma pack(push, 1)
-class CThingPhysical { public:
-    const C3DVector& PeekLastPos() const;    // 0x006A4D10 ?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ (Ego_r donor order Kill/PeekPos/PeekLastPos/OnCreate)
-    virtual void v00();  // moved from CThingCreatureBase: the inserted base owns the vptr (vtable order unchanged)
-    const C3DVector& PeekPos() const;                      // 0x006A4D00
-};
-class CThingCreatureBase : public CThingPhysical {
-public:
-    unsigned char _pad04[0x20 - 0x04];
-    unsigned long m_presentBits[9];                            // +0x20
-    CInterfaceMap m_interfaces;                                // +0x44
-    unsigned char _pad54[0xb8];
-    C3DVector     MovementVector;                              // +0x10c
-    unsigned char _pad118[0x15d - 0x118];
-    unsigned char m_updateFlags;                               // +0x15d bit 1: last position valid
-    unsigned char _pad15e[0x1cc - 0x15e];
-    bool HasTC(long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
-            return true;
-        return false;
-    }
-    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        CInterfaceMap* map = &m_interfaces;
-        CInterfaceMap::value_type* it = map->LowerBound(type);
-        return ((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (HasTC(interfaceType)) {
-            *ppOut = (T*)GetTC(interfaceType);
-            return true;
-        }
-        return false;
-    }
-    protected: void UpdateAction(); public:                                       // 0x006643C0 (Ego_r + FableWin: protected, ?UpdateAction@CThingCreatureBase@@IAEXXZ)
-    virtual bool WorldUpdate();                                // 0x006666A0 (Ego_r.pdb ?WorldUpdate@CThingCreatureBase@@UAE_NXZ, a virtual; NF70 q10814)
-    protected: void UpdateAnimation(float step); public:                          // 0x00665860
-};
-class CThingPlayerCreature : public CThingCreatureBase {
-public:
-    bool      CollidedWithThing;                               // +0x1cc
-    C3DVector LastThingCollisionNormal;                        // +0x1cd
-    C3DVector LastThingCollisionPosition;                      // +0x1d9
-    void UpdatePlayerControl();                                // 0x006AD970
-    virtual bool WorldUpdate();   // Ego_r.pdb ?WorldUpdate@CThingPlayerCreature@@UAE_NXZ (the override; NF70)
-};
-#pragma pack(pop)
+// Agent BEH34 (2026-12-07): full port onto the shared headers (the uUA debt: BEH32's R522-7 in-place access rename kept the row-local
+//   models; the 0x00834760 CThingAICreature::WorldUpdate port's form): CThingPlayerCreature.h `_WORLDUPDATE` (new add-only opt-in: the
+//   WorldUpdate override and the public UpdatePlayerControl), CThingCreatureBase.h `_WORLDUPDATE` / `_UPDATEANIMATION` / `_UPDATEACTION`,
+//   CThingPhysical.h `_PEEKLASTPOS`, CThing.h GetTC expanded, CTCLook.h (TrackNearestInterestingThing), CTCWeaponTrail.h
+//   `_UPDATEWEAPONTRAILS`; the +0x15D bit 1 is CThingCreatureBase::UpdateMovementVectorThisFrame (Ego_r bitfield).
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE_WORLDUPDATE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGPHYSICAL_PEEKLASTPOS
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_WORLDUPDATE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEANIMATION
+#define FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEACTION
+#define FABLE_RETAIL_CTCWEAPONTRAIL_UPDATEWEAPONTRAILS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_NOT_EQUAL
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CLOOKDEF
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CThing.h"
+#include "engine/CDefPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/EMovementType.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingCreatureDef.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CTCLook.h"
+#include "engine/CTCWeaponTrail.h"
 
 bool CThingPlayerCreature::WorldUpdate()
 {
     UpdateAction();
     CThingCreatureBase::WorldUpdate();
-    if (m_updateFlags & 2)
+    if (UpdateMovementVectorThisFrame)
         MovementVector = PeekPos() - PeekLastPos();
-    m_updateFlags |= 2;
+    UpdateMovementVectorThisFrame = true;
     CTCLook* look;
-    if (GetInterface(&look, 0x43))
+    if (GetTC(TCI_LOOK, &look))
         look->TrackNearestInterestingThing(true);
     UpdatePlayerControl();
     UpdateAnimation(0.0f);
     CollidedWithThing = false;
     LastThingCollisionNormal.X = LastThingCollisionNormal.Y = LastThingCollisionNormal.Z = 0.0f;
     LastThingCollisionPosition.X = LastThingCollisionPosition.Y = LastThingCollisionPosition.Z = 0.0f;
-    if (HasTC(0x4c))
-        ((CTCWeaponTrail*)GetTC(0x4c))->UpdateWeaponTrails();
+    CTCWeaponTrail* weapon_trail;
+    if (GetTC(TCI_WEAPON_TRAIL, &weapon_trail))
+        weapon_trail->UpdateWeaponTrails();
     return false;
 }

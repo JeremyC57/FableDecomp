@@ -1,0 +1,5 @@
+# symeq.py ??_GCEventBase@NEntityEvents@@UAEPAXI@Z: uES 0x0084AF30 object (es.obj) vs the HEAD objects of landed rows 0x00669300 / 0x007C1000 (compiled from the worktree HEAD sources, no overlay)
+c25e82a3fbc6 insns=11 es.obj
+c25e82a3fbc6 insns=11 NEntityEventsCEventDied_CEventDied_00669300.obj
+c25e82a3fbc6 insns=11 NThingShotCTCShotDefinitionBase_OnCollisionProper_007c1000.obj
+# retail slot 0 of 0x0124F2C4 = 0x0057A502 (29 bytes): the same body with 'pop ecx' where the /O2 copies have 'add esp,4' (an /Os copy chosen by the linker)

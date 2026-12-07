@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?GetType@CEventSoldItem@NEntityEvents@@UBE?AW4EEventType@2@XZ	00811cf0	0084af30	HP26 slot witness: ??_7CEventSoldItem@NEntityEvents@@6B@ slot 1 emitted by landed row 0084af30 (self; target agree_pdb)

@@ -1,0 +1,15 @@
+5d9050	mov    ecx,DWORD PTR [ecx+0xc]
+5d9053	test   ecx,ecx
+5d9055	je     0x5d905a
+5d9057	inc    DWORD PTR [ecx+0x4]
+5d905a	mov    eax,DWORD PTR [ecx+0x4]
+5d905d	push   esi
+5d905e	mov    esi,DWORD PTR [ecx+0x40]
+5d9061	dec    eax
+5d9062	mov    DWORD PTR [ecx+0x4],eax
+5d9065	jne    0x5d906c
+5d9067	mov    eax,DWORD PTR [ecx]
+5d9069	call   DWORD PTR [eax+0x4]
+5d906c	mov    eax,esi
+5d906e	pop    esi
+5d906f	ret

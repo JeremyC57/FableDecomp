@@ -12156,7 +12156,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005d8ec0	OnDie	CTCInventoryItem	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 005d8ef0	GetRHSetFromOrientation	CTCInventoryItem	__fastcall	CRightHandedSet	1	EInventoryObjectOrientation	1	yes	accepted									
 005d9030	GetInventoryType	CTCInventoryItem	__thiscall	ETCInterfaceType	1	const CTCInventoryItem *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CTCInventoryItem_GetInventoryType_005d9030.cpp
-005d9050	GetCategoryIdentifier	NInventory::CCategory	__thiscall	EInventoryCategoryIdentifier	1	CCategory *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CCategory_GetCategoryIdentifier_005d9050.cpp
+005d9050	GetMaxNumberOfItems	CTCInventoryItem	__thiscall	EInventoryCategoryIdentifier	1	CCategory *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CCategory_GetCategoryIdentifier_005d9050.cpp
 005d9070	GetDescription	CTCInventoryItem	__thiscall	CWideString	1	CTCInventoryItem *	1	yes	accepted									
 005d91f0	GetInventoryCategory	CTCInventoryItem	__thiscall	EInventoryCategoryIdentifier	1	CCategory *	1	yes	accepted									
 005d9270	IsToNotPersistUntilQuestCompleted	CTCInventoryItem	__thiscall	bool	1	CTCWeapon *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CTCWeapon_IsAnalogueLoading_005d9270.cpp
@@ -14607,7 +14607,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00662160	GetEyeGraphic	CThingCreatureBase	__thiscall	ulong	1	CVertexBufferWin32 *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CVertexBufferWin32_CVertexBufferWin32DoSizeof_00662160.cpp
 00662170	GetMember_dword0xe0_deref0x124_00662170	_global	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CPixelShader_CountReferences_00662170.cpp
 00662190	GetAirResistance	CTCPhysicsBase	__thiscall	float	1	CTCPhysicsBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CTCPhysicsBase_GetAirResistance_00662190.cpp
-006621a0	AreDefaultValsApplied	CPersistContext_TransferableSubComponent<CCreatureStatsDef>	__thiscall	bool	1	CPersistContext_TransferableSubComponent<CCreatureStatsDef> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CPersistContextTransferableSubComponentCCreatureStatsDef_AreDefaultValsApplied_006621a0.cpp
+006621a0	IsAbleToStrafe	CThingCreatureBase	__thiscall	bool	1	CPersistContext_TransferableSubComponent<CCreatureStatsDef> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CPersistContextTransferableSubComponentCCreatureStatsDef_AreDefaultValsApplied_006621a0.cpp
 006621c0	IsFreeToFinishAction	CThingCreatureBase	__thiscall	bool	1	CThingCreatureBase *	1	yes	accepted									
 00662210	IsFreeToPerformAction	CThingCreatureBase	__thiscall	bool	2	CThingCreatureBase *,CCreatureActionBase *	1	yes	accepted									
 006622a0	IsPerformingAnyAction	CThingCreatureBase	__thiscall	bool	1	CThingCreatureBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CThingCreatureBase_IsPerformingAnyAction_006622a0.cpp

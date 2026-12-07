@@ -1,0 +1,88 @@
+6ad9d0	sub    esp,0x10
+6ad9d3	push   ebx
+6ad9d4	push   esi
+6ad9d5	push   edi
+6ad9d6	mov    esi,ecx
+6ad9d8	call   0x6643c0
+6ad9dd	mov    ecx,esi
+6ad9df	call   0x6666a0
+6ad9e4	mov    al,BYTE PTR [esi+0x15d]
+6ad9ea	mov    bl,0x2
+6ad9ec	test   bl,al
+6ad9ee	je     0x6ada36
+6ad9f0	mov    ecx,esi
+6ad9f2	call   0x6a4d10
+6ad9f7	mov    ecx,esi
+6ad9f9	mov    edi,eax
+6ad9fb	call   0x6a4d00
+6ada00	fld    DWORD PTR [eax]
+6ada02	fsub   DWORD PTR [edi]
+6ada04	fstp   DWORD PTR [esp+0x10]
+6ada08	mov    ecx,DWORD PTR [esp+0x10]
+6ada0c	fld    DWORD PTR [eax+0x4]
+6ada0f	fsub   DWORD PTR [edi+0x4]
+6ada12	fstp   DWORD PTR [esp+0x14]
+6ada16	mov    edx,DWORD PTR [esp+0x14]
+6ada1a	fld    DWORD PTR [eax+0x8]
+6ada1d	lea    eax,[esi+0x10c]
+6ada23	fsub   DWORD PTR [edi+0x8]
+6ada26	mov    DWORD PTR [eax],ecx
+6ada28	mov    DWORD PTR [eax+0x4],edx
+6ada2b	fstp   DWORD PTR [esp+0x18]
+6ada2f	mov    ecx,DWORD PTR [esp+0x18]
+6ada33	mov    DWORD PTR [eax+0x8],ecx
+6ada36	or     BYTE PTR [esi+0x15d],bl
+6ada3c	test   BYTE PTR [esi+0x28],0x8
+6ada40	je     0x6ada73
+6ada42	lea    edx,[esp+0xc]
+6ada46	lea    edi,[esi+0x44]
+6ada49	push   edx
+6ada4a	mov    ecx,edi
+6ada4c	mov    DWORD PTR [esp+0x10],0x43
+6ada54	call   0x40f020
+6ada59	mov    edi,DWORD PTR [edi+0x4]
+6ada5c	cmp    eax,edi
+6ada5e	je     0x6ada65
+6ada60	cmp    DWORD PTR [eax],0x43
+6ada63	jle    0x6ada67
+6ada65	mov    eax,edi
+6ada67	mov    eax,DWORD PTR [eax+0x4]
+6ada6a	push   0x1
+6ada6c	mov    ecx,eax
+6ada6e	call   0x753840
+6ada73	mov    ecx,esi
+6ada75	call   0x6ad970
+6ada7a	xor    ebx,ebx
+6ada7c	push   ebx
+6ada7d	mov    ecx,esi
+6ada7f	call   0x665860
+6ada84	mov    BYTE PTR [esi+0x1cc],bl
+6ada8a	mov    DWORD PTR [esi+0x1d5],ebx
+6ada90	mov    DWORD PTR [esi+0x1d1],ebx
+6ada96	mov    DWORD PTR [esi+0x1cd],ebx
+6ada9c	mov    DWORD PTR [esi+0x1e1],ebx
+6adaa2	mov    DWORD PTR [esi+0x1dd],ebx
+6adaa8	mov    DWORD PTR [esi+0x1d9],ebx
+6adaae	mov    eax,DWORD PTR [esi+0x28]
+6adab1	test   ah,0x10
+6adab4	je     0x6adae3
+6adab6	lea    eax,[esp+0xc]
+6adaba	add    esi,0x44
+6adabd	push   eax
+6adabe	mov    ecx,esi
+6adac0	mov    DWORD PTR [esp+0x10],0x4c
+6adac8	call   0x40f020
+6adacd	mov    esi,DWORD PTR [esi+0x4]
+6adad0	cmp    eax,esi
+6adad2	je     0x6adad9
+6adad4	cmp    DWORD PTR [eax],0x4c
+6adad7	jle    0x6adadb
+6adad9	mov    eax,esi
+6adadb	mov    ecx,DWORD PTR [eax+0x4]
+6adade	call   0x76efa0
+6adae3	pop    edi
+6adae4	pop    esi
+6adae5	xor    al,al
+6adae7	pop    ebx
+6adae8	add    esp,0x10
+6adaeb	ret

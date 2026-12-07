@@ -7270,7 +7270,7 @@ address	symbol	status	leaf_given
 00662160	?GetEyeGraphic@CThingCreatureBase@@QBEABVCEngineGraphic@@XZ	MATCH	?GetEyeGraphic@CThingCreatureBase@@QBEABVCEngineGraphic@@XZ
 00662170	?CPixelShader_CountReferences@@YIKPAVCPixelShader@@@Z	MATCH	CountReferences
 00662190	?CTCPhysicsBase_GetAirResistance@@YIMPBVCTCPhysicsBase@@@Z	MATCH	GetAirResistance
-006621a0	?M@S@@QAEDXZ	MATCH	AreDefaultValsApplied
+006621a0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	MATCH	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ
 006622c0	?CCombatAction_IsToCauseRecoilCommon@CClass_006622c0@@QAE_NXZ	MATCH	CCombatAction_IsToCauseRecoilCommon
 006622d0	?UpdateBodyReorientation@CThingCreatureBase@@IAEXXZ	RELOCATION_MATCH	?UpdateBodyReorientation@CThingCreatureBase@@IAEXXZ
 006624f0	?SetAttackedByCreature@CThingCreatureBase@@QAEXPAV1@@Z	RELOCATION_MATCH	SetAttackedByCreature
@@ -12563,7 +12563,7 @@ address	symbol	status	leaf_given
 0084ae00	??0CEventReceivedMoney@NEntityEvents@@QAE@AAVCThing@@J@Z	RELOCATION_MATCH	??0CEventReceivedMoney@NEntityEvents@@QAE@AAVCThing@@J@Z
 0084ae50	??_GCEventBase_Derived_0084ae50@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CEventBase_Derived_0084ae50
 0084ae80	??0CEventReceivedItem@NEntityEvents@@QAE@PAX0_N@Z	RELOCATION_MATCH	??0CEventReceivedItem@
-0084af30	??0CEventSoldItem@NEntityEvents@@QAE@PAX0_N@Z	RELOCATION_MATCH	??0CEventSoldItem@
+0084af30	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	RELOCATION_MATCH	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z
 0084afe0	??_GCEventBase_Derived_0084afe0@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CEventBase_Derived_0084afe0
 0084b010	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAXJABUCIVCountedPointer@@JJ@Z	RELOCATION_MATCH	??0CEventExpressionPerformedTo@
 0084b0d0	??_GCEventBase_Derived_0084b0d0@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CEventBase_Derived_0084b0d0
@@ -29271,3 +29271,4 @@ address	symbol	status	leaf_given
 0082fd90	?WorldUpdateBulletTime@CThingAICreature@@UAEXXZ	RELOCATION_MATCH	?WorldUpdateBulletTime@CThingAICreature@@UAEXXZ
 00856b10	?GetCombatManager@CCombatActionBase@@IAEAAVCCombatManager@@XZ	RELOCATION_MATCH	?GetCombatManager@CCombatActionBase@@IAEAAVCCombatManager@@XZ
 00849700	?PerformAction@CCreatureAction_StealThingFromShop@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_StealThingFromShop@@UAEXXZ
+005d9050	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ	MATCH	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ

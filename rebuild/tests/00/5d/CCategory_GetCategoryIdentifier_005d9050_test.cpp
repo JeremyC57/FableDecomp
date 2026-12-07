@@ -1,68 +1,23 @@
+// Behaviour test for CTCInventoryItem::GetMaxNumberOfItems() const (0x005D9050): the def's MaxNumberItems (+0x40) read through a by-value
+// def-pointer copy (add-ref, read, release; the release deletes through virtual slot 1 when the count reaches zero).
 #include <stdio.h>
-
-typedef int EInventoryCategoryIdentifier;
-
-struct RefObj {
-    void** vtbl;
-    int    refcnt;
-    char   pad[0x40 - 8];
-    int    catId;
-};
-
-struct CCategory {
-    char pad[0xc];
-    RefObj* m0c;
-};
-
-static int g_deleted = 0;
-
-void __fastcall FakeDel(RefObj* p) {
-    g_deleted = 1;
-}
-
-struct SmartRef {
-    RefObj* p;
-    SmartRef(RefObj* q) : p(q) { if (p) p->refcnt++; }
-    ~SmartRef() {
-        if (--p->refcnt == 0) {
-            typedef void (__fastcall *Del)(RefObj*);
-            ((Del)(p->vtbl[1]))(p);
-        }
-    }
-};
-
-EInventoryCategoryIdentifier __fastcall CCategory_GetCategoryIdentifier(CCategory* self)
+struct CDefPointee { virtual void Slot0() {} virtual void Destroy() { ++Deleted; } long RefCount; static int Deleted; };
+int CDefPointee::Deleted = 0;
+struct CInventoryItemDef : CDefPointee { char Pad[0x40 - 8]; long MaxNumberItems; };
+template <class T> struct CDefPointer { T* Object;
+    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) ++Object->RefCount; }
+    ~CDefPointer() { if (--Object->RefCount == 0) Object->Destroy(); }
+    T* operator->() const { return Object; } };
+struct CTCInventoryItem { void* Vptr; void* Parent; long Pad; CDefPointer<CInventoryItemDef> PDef;
+    long GetMaxNumberOfItems() const { CDefPointer<CInventoryItemDef> definition(PDef); return definition->MaxNumberItems; } };
+int main()
 {
-    SmartRef ref(self->m0c);
-    EInventoryCategoryIdentifier id = self->m0c->catId;
-    return id;
-}
-
-int main() {
-    void* vt[2];
-    vt[0] = 0;
-    vt[1] = (void*)&FakeDel;
-
-    RefObj obj;
-    obj.vtbl = vt;
-    obj.refcnt = 5;      // held elsewhere: not last ref
-    obj.catId = 42;
-
-    CCategory cat;
-    cat.m0c = &obj;
-
-    int r = CCategory_GetCategoryIdentifier(&cat);
-    // refcount 5 -> +1 =6 -> -1 =5, not zero: no delete
-    if (r == 42 && obj.refcnt == 5 && g_deleted == 0) {
-        // last-ref delete path
-        obj.refcnt = 0;   // copy makes it 1, dtor makes it 0 -> delete
-        g_deleted = 0;
-        int r2 = CCategory_GetCategoryIdentifier(&cat);
-        if (r2 == 42 && g_deleted == 1) {
-            printf("PARITY_OK\n");
-            return 0;
-        }
-    }
-    printf("FAIL\n");
-    return 1;
+    CInventoryItemDef def; def.RefCount = 5; def.MaxNumberItems = 42;
+    CTCInventoryItem* item = (CTCInventoryItem*)new char[sizeof(CTCInventoryItem)]; item->PDef.Object = &def;
+    if ((char*)&def.MaxNumberItems - (char*)&def != 0x40 || (char*)&item->PDef - (char*)item != 0x0C) { printf("FAIL\n"); return 1; }
+    if (item->GetMaxNumberOfItems() != 42 || def.RefCount != 5 || CDefPointee::Deleted != 0) { printf("FAIL\n"); return 1; }
+    def.RefCount = 0; def.MaxNumberItems = 7;
+    if (item->GetMaxNumberOfItems() != 7 || CDefPointee::Deleted != 1) { printf("FAIL\n"); return 1; }
+    printf("PARITY_OK\n");
+    return 0;
 }

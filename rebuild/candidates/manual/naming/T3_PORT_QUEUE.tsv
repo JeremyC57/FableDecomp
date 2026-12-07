@@ -331,7 +331,6 @@ tracker	0x00DFDE30	SELF PORT, callers already agree on ??0?$vector@VCScriptThing
 nf296	0x006925A0	4-byte owner body (defines ?M@C_006925a0@@; the table also binds a CCombatActionBase spelling): identity research, likely shared	NF296
 nf296	0x00662170	13-byte owner body (defines CPixelShader_CountReferences): identity research	NF296
 nf296	0x00661E70	12-byte owner body (CTCPhysicsStandard_CanCollideWithLandscape): identity research	NF296
-nf296	0x006621A0	17-byte owner body (?M@S@@): identity research	NF296
 nf296	0x004BFFC0	5-byte jmp owner (_Forward): identity research	NF296
 nf296	0x00CB7D60	owner defines CScriptManager::FindScriptBinding; donor body is IsEntityScriptBound: self port / identity	NF296
 nf296	0x0073A840	owner defines func_0073a840: self port	NF296

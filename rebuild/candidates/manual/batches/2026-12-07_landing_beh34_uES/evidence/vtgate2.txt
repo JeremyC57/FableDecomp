@@ -1,0 +1,10 @@
+== 0084af30
+0084af30.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+0084af30.obj ??_7CEventBase@NEntityEvents@@6B@ retail 0124f2c4 slots 5 BAD notes 1
+  0 BAD 0057a502 ??_ECEventBase@NEntityEvents@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0084af30.obj ??_7CEventSoldItem@NEntityEvents@@6B@ retail 01272378 slots 5 OK notes 0
+  0 OK 00811e90 ??_ECEventSoldItem@NEntityEvents@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 BAD
+== 00849380
+GATE2 OK

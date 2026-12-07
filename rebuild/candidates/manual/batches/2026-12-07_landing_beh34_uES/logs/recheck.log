@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00849380   RELOCATION_MATCH PASS   PerformAction
+0084af30   RELOCATION_MATCH PASS   CEventSoldItem
+
+WINS: 2
+  00849380 RELOCATION_MATCH CCreatureAction_BuyThingFromShop::?PerformAction@CCreatureAction_BuyThingFromShop@@UAEXXZ
+  0084af30 RELOCATION_MATCH NEntityEvents::CEventSoldItem::??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z

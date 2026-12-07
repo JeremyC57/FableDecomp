@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+006ad9d0	ACCEPT	?WorldUpdate@CThingPlayerCreature@@UAE_NXZ	?WorldUpdate@CThingPlayerCreature@@UAE_NXZ	agent BEH34 uPW: full port onto the shared headers (uUA debt; the 0x00834760 form): CThingPlayerCreature.h _WORLDUPDATE (new add-only opt-in), CThingCreatureBase.h _WORLDUPDATE / _UPDATEANIMATION / _UPDATEACTION, CThingPhysical.h _PEEKLASTPOS, CThing.h GetTC expanded, CTCLook.h, CTCWeaponTrail.h _UPDATEWEAPONTRAILS; self unchanged; HEAD test; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

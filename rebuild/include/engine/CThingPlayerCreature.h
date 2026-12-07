@@ -227,6 +227,15 @@ protected:
     void ApplyImpulseVelocity(const C3DVector& impulse);
 public:
 #endif // FABLE_RETAIL_CTHINGPLAYERCREATURE_CONTROLLEDMOVE
+#ifdef FABLE_RETAIL_CTHINGPLAYERCREATURE_WORLDUPDATE
+public:
+    // Opt-in (agent BEH34, 2026-12-07, row 0x006AD9D0): Ego_r.pdb 0x0054B1C0 / FableWin.pdb 0x01DEDEA0 ?WorldUpdate@CThingPlayerCreature@@UAE_NXZ
+    // (the CThing slot-19 override; needs FABLE_RETAIL_CTHINGCREATUREBASE_WORLDUPDATE for the base declaration) and Ego_r.pdb 0x0054AC40 /
+    // FableWin.pdb 0x01DEDFE0 ?UpdatePlayerControl@CThingPlayerCreature@@QAEXXZ (public, out of line at 0x006AD970). Declarations only: an
+    // override adds no slot and no layout.
+    virtual bool WorldUpdate();                                          // 0x006AD9D0
+    void UpdatePlayerControl();                                          // 0x006AD970
+#endif // FABLE_RETAIL_CTHINGPLAYERCREATURE_WORLDUPDATE
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(178, sizeof(CThingPlayerCreature)==0x208);

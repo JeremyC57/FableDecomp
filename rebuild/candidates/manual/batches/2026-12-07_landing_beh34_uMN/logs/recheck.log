@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005d9050   MATCH            PASS   GetMaxNumberOfItems
+
+WINS: 1
+  005d9050 MATCH CTCInventoryItem::?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ

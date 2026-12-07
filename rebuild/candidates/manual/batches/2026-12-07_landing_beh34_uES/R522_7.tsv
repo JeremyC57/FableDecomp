@@ -1,0 +1,3 @@
+run	address	kind	note
+uES	0084af30	port+respell	row-local models -> shared headers (new NEntityEvents_CEventSoldItem.h); self PAX0_N -> AAVCThing@@0_N (Ego_r + FableWin): a parameter-type change, so a port, not R522-7
+uES	00849380	port (header move)	row-local CEventSoldItem declaration -> the new shared header; object identical to HEAD

@@ -1,0 +1,8 @@
+address	old	new
+005d9050	split_fixable	agree_pdb
+006621a0	split_fixable	agree_pdb
+0084af30	split_fixable	agree_pdb
+0053c8d0	agree_descriptive	agree_std
+00535f38	agree_descriptive	agree_std
+005357e0	agree_descriptive	agree_std
+0053c7b9	agree_descriptive	agree_std

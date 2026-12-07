@@ -35506,7 +35506,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006621a0'
-        Module = 'CPersistContext_TransferableSubComponent<CCreatureStatsDef>'
+        Module = 'CThingCreatureBase'
         Source = '00/66/CPersistContextTransferableSubComponentCCreatureStatsDef_AreDefaultValsApplied_006621a0.cpp'
         TestSource = '00/66/CPersistContextTransferableSubComponentCCreatureStatsDef_AreDefaultValsApplied_006621a0_test.cpp'
         PassPattern = '006621a0_TEST PASS'
@@ -63644,7 +63644,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005d9050'
-        Module = 'CCategory'
+        Module = 'CTCInventoryItem'
         Source = '00/5d/CCategory_GetCategoryIdentifier_005d9050.cpp'
         TestSource = '00/5d/CCategory_GetCategoryIdentifier_005d9050_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Oa'

@@ -17,6 +17,9 @@
 //   ?GetMainGameComponent@CThing@@QAEPAVCMainGameComponent@@XZ), 0x005D9050 ?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ (Ego_r + FableWin;
 //   was the made-up GetMaxNumberItems), 0x0084AF30 ??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z (Ego_r 0x005261A0 + FableWin 0x01DDDA50; was the pointer
 //   spelling ...@PAVCThing@@0_N@Z).
+// Agent BEH34 (2026-12-07): NEntityEvents::CEventSoldItem moved from the row-local declaration to the new shared
+//   engine/NEntityEvents_CEventSoldItem.h (landing beh33 ruling 1: the header comes with the second row, the ctor 0x0084AF30); same class
+//   shape (ctor + the three protected members on the default CEventBase); object identical to HEAD.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -78,19 +81,10 @@
 #include "engine/CTCShop.h"
 #include "engine/CTCEntityEvents.h"
 #include "engine/NEntityEvents_CEventHitBase.h"
+#include "engine/NEntityEvents_CEventSoldItem.h"
 #include "engine/ThingAlive.h"
 #include "engine/CCreatureActionBase.h"
 
-namespace NEntityEvents {
-class CEventSoldItem : public CEventBase {
-public:
-    CEventSoldItem(CThing& thing_buying_item, CThing& item_sold, bool kill_sold_item);   // 0x0084AF30
-protected:
-    CIntelligentPointer<CThing> ThingBuyingItem;             // +0x08
-    CIntelligentPointer<CThing> ItemSold;                    // +0x10
-    bool KillSoldItem;                                       // +0x18
-};
-}
 
 class CCreatureAction_BuyThingFromShop : public CCreatureActionBase {
 public:

@@ -1,0 +1,6 @@
+address	wrong_landed_spelling	right_spelling	sources	status
+0093e5e0	?IsInCombatMode@CThing@@QAE_NXZ (callee 0x006621A0, emitted from a row-local CThing)	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	Ego_r 0x0053D020 + FableWin 0x01D9D1D0; self of 0x006621A0 after uIS	lead (port: moving the member to CThingCreatureBase is a model change, ruling 2; T3 nf296 line 349)
+0096ee90	?IsInCombatMode@CThing@@QAE_NXZ (callee 0x006621A0, emitted from a row-local CThing)	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	as above	lead (port; T3 nf296 line 349)
+00811040	??1CEventSoldItem@NEntityEvents@@QAE@XZ (self)	??1CEventSoldItem@NEntityEvents@@UAE@XZ	Ego_r 0x00807160 + FableWin 0x025A93E0 (virtual)	lead (the dtor row's local model makes it non-virtual; a port onto NEntityEvents_CEventSoldItem.h _VIRTUALS)
+00811e90	?ScalarDeletingDestructor@CEventSoldItem@@QAEPAXI@Z (self)	??_GCEventSoldItem@NEntityEvents@@UAEPAXI@Z	Ego_r 0x00526210 (??_G); FableWin 0x01DDDB20 has ??_E (one name per set)	lead (compiler-generated deleting dtor; which of ??_G / ??_E is the retail vtable slot needs a ruling)
+0084ae80	??0CEventReceivedItem@NEntityEvents@@QAE@PAX0_N@Z (self, stand-in)	??0CEventReceivedItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	Ego_r 0x005260A0 + FableWin 0x01DC68F0; bound by 0x00844BC0	lead (the uES twin: a port onto NEntityEvents_CEventReceivedItem.h, the same recipe)

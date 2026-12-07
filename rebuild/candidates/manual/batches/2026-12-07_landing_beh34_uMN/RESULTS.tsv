@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005d9050	ACCEPT	?CCategory_GetCategoryIdentifier@@YIHPAUCCategory@@@Z	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ	agent BEH34 uMN: stand-in self -> Ego_r 0x00559FA0 + FableWin 0x01E00D80 ?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ, the landed GetInventoryType 0x005D9030 form on the shared headers; relabel; MATCH + test PASS (strict leaf, strict headers)

@@ -1759,3 +1759,4 @@ date	account	item	kind	status	note
 2026-12-07	A	BEH32 runs uUA uCM uSW (UpdateAction access unit, nf305 binders, CThingSwitch ports)	naming	done	agent finished; coordinator lands
 2026-12-07	A	BEH33 runs uMC uCG uSH uWB (nf305 last binder, CreatureGenerator, shop PerformAction, WorldUpdateBulletTime)	naming	done	agent finished; coordinator lands
 2026-12-07	A	DEF27 run lr (g_ListRegistry cascade: CList::Die, ~CList and five STLport respells)	naming	done	agent finished; coordinator lands
+2026-12-07	A	BEH34 runs uMN uIS uES uPW (stand-in selves, CEventSoldItem ctor unit, CThingPlayerCreature::WorldUpdate port)	naming	done	agent finished; coordinator lands

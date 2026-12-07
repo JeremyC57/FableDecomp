@@ -3,7 +3,7 @@
 | rows | kind |
 |---|---|
 | 0x00536A30 NUISystem::CList::Die and 0x0053B7F0 ~CList ported onto the shared headers (existing opt-ins; ~CList destroys its action lists by the wf12 / NF423 qualified-dtor + `::operator delete` recipe) | port x2 |
-| 0x0053C8D0 -> STLport `std::find<list<CList*>::iterator, CList*>`, 0x00535F38 -> `__find<CList*>` (DEF26 name fix), 0x005357E0 -> `~_List_base<CCountedPointer<CAction>>` (descriptive lines: no PDB carries these instantiations), 0x0053C7B9 -> the already-bound `list<CList*>::erase`, 0x0053CD46 -> `~vector<map<unsigned long,CUIState>>` (FableWin, one PDB set); relabel x4 | respell x5 |
+| 0x0053C8D0 -> STLport `std::find<list<CList*>::iterator, CList*>`, 0x00535F38 -> `__find<CList*>` (DEF26 name fix), 0x005357E0 -> `~_List_base<CCountedPointer<CAction>>` (plain STLport instantiations, tracked agree_std; the descriptive lines first added here were removed at landing beh34), 0x0053C7B9 -> the already-bound `list<CList*>::erase`, 0x0053CD46 -> `~vector<map<unsigned long,CUIState>>` (FableWin, one PDB set); relabel x4 | respell x5 |
 
 TABLE_CHANGES: 11 deletes (the g_ListRegistry list-form line, the made-up find / erase / Construct, CActionList, CStatesVector, OnReadFinished
 binders, the three made-up `??_7CList` lines) and 4 adds (the three real `??_7CList@NUISystem@@6B...@` and ~_List_base).
