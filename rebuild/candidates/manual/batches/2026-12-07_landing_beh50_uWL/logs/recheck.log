@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008bc790   RELOCATION_MATCH PASS   CCreatureAction_CastWillLightningSpell
+008bca00   RELOCATION_MATCH PASS   CCreatureAction_CastWillLightningSpell
+008bcbe0   RELOCATION_MATCH PASS   CCreatureAction_ReleaseWillLightningSpell
+
+WINS: 3
+  008bc790 RELOCATION_MATCH CCreatureAction_CastWillLightningSpell::??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bca00 RELOCATION_MATCH CCreatureAction_CastWillLightningSpell::??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JMAAVCThing@@@Z
+  008bcbe0 RELOCATION_MATCH CCreatureAction_ReleaseWillLightningSpell::??0CCreatureAction_ReleaseWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z

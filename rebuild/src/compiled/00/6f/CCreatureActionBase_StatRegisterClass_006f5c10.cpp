@@ -19,6 +19,14 @@
 //   CCreatureAction_SummonCreatures.h) moved onto that header with the nf257 SUMMONCREATURES_OVERRIDES opt-in, which declares the default
 //   constructor 0x008B83C0 this row calls (??0CCreatureAction_SummonCreatures@@QAE@XZ, unchanged); its ctor stays out of line, so no vtable.
 // NF264 (2026-11-22, q12750): two declaration-only opt-ins, so the 30 prototype vtables bind slot 66 as retail: CCombatActionBase::AllowsCombinationAnims 0x0062EA10 (29) and the Scorpion King override 0x006F57B0 (1).
+// Slots (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): the eleven base-slot derived lines came from prototype vftables that bound
+//   a derived override to the base spelling. Declaration-only opt-ins now give those slots the override's own PDB spelling (each the landed self at its
+//   address): ScreamerDrainAttack FinishAction / Clone (slots 4 / 11; the existing _FINISHACTION + the new _CLONE), NymphGetHitDie FinishAction (slot 4,
+//   new _FINISHACTION), NymphGetHit Initialise / FrameUpdate (slots 12 / 56, new _OVERRIDES), StrikeResponseScorpionKing Initialise (slot 12, new
+//   _INITIALISE), GenericFireProjectileWeapon FinishAction (slot 4, inherited by HobbeSpellcasterFire; new _PROTOTYPE_FINISHACTION),
+//   GenericStrikeResponseBase IsAlwaysPhysicsPushableBySelfAvoidance (slot 33, inherited; new _ISALWAYSPHYSICSPUSHABLE), and the row-local
+//   HobbeSpellcasterAim's FinishAction / Initialise (slots 4 / 12); and the same defect found here, SummonerFlameSlice FinishAction (slot 4 = 0x008CAD10,
+//   new _FINISHACTION). No code change; self unchanged.
 // Port (agent BEH48, 2026-12-07, run uNA3; landing beh46 ruling 2): the row-local CCreatureAction_InterruptableNearAttack model moved onto the hand-written
 //   engine/CCreatureAction_InterruptableNearAttack.h (_VIRTUAL_MODEL + the new inline _DEFAULT_CTOR, FableWin ??0CCreatureAction_InterruptableNearAttack@@QAE@XZ,
 //   one PDB): the prototype `new` expands it as before. Self unchanged.
@@ -82,6 +90,14 @@
 #define FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLENEARATTACK_VIRTUAL_MODEL
 #define FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLENEARATTACK_DEFAULT_CTOR
 #define FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSESCORPIONKING_ALLOWSCOMBINATIONANIMS
+#define FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINATTACK_FINISHACTION          // BEH50 uDS: the derived slot overrides (landing beh48 DERIVED_skipped_multitarget)
+#define FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINATTACK_CLONE
+#define FABLE_RETAIL_CCREATUREACTION_NYMPHGETHITDIE_FINISHACTION
+#define FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_OVERRIDES
+#define FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSESCORPIONKING_INITIALISE
+#define FABLE_RETAIL_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON_PROTOTYPE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_ISALWAYSPHYSICSPUSHABLE
+#define FABLE_RETAIL_CCREATUREACTION_SUMMONERFLAMESLICE_FINISHACTION
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
@@ -174,6 +190,8 @@ public:
 class CCreatureAction_HobbeSpellcasterAim : public CCreatureAction_GenericAimProjectileWeapon {
 public:
     CCreatureAction_HobbeSpellcasterAim() { }
+    virtual void FinishAction();                                        // slot 4, 0x008C99C0 (BEH50 uDS; Ego_r 0x00901050 + FableWin 0x029F6220)
+    virtual void Initialise();                                          // slot 12, 0x008C9BA0 (BEH50 uDS; Ego_r 0x00901260 + FableWin 0x029F60E0)
     CIntelligentPointer<CThing> PEffect;
 };
 class CCreatureAction_HobbeSpellcasterFire : public CCreatureAction_GenericFireProjectileWeapon {

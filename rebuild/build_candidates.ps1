@@ -145594,7 +145594,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008b6450'
-        Module = '_global'
+        Module = 'CCombatSequence_WillForcePushLongRange'
         Source = '00/8b/global_AllocCCombatSequenceWillForcePushLongRange_008b6450.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWillForcePushLongRange_008b6450_test.cpp'
         PassPattern = '008b6450_TEST PASS'

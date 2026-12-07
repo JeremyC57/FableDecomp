@@ -12,6 +12,12 @@ public:
     // ?FinishAction@CCreatureAction_ScreamerDrainAttack@@UAEXXZ (the CCombatActionBase slot-4 override, 0x008B9010). Declaration only.
     virtual void FinishAction();                                         // slot 4, 0x008B9010
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINATTACK_CLONE
+    // Opt-in (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): declaration only, no layout change, no new slot. Ego_r.pdb 0x0071E090 + FableWin.pdb
+    // 0x023F1410 ?Clone@CCreatureAction_ScreamerDrainAttack@@UBEPAVCCreatureActionBase@@XZ (public virtual const; vftable slot 11 = 0x006F8210), so the
+    // prototype vftable that row 0x006F5C10 emits binds slot 11 to the class's own Clone, not CCombatActionBase's.
+    virtual CCreatureActionBase* Clone() const;                          // slot 11, 0x006F8210
+#endif
 };
 FABLE_STATIC_ASSERT_AT(11, sizeof(CCreatureAction_ScreamerDrainAttack) == 0x11c);
 #else

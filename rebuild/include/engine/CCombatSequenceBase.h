@@ -82,6 +82,13 @@ public:
 protected:
     void CloneActions(const CCombatSequenceBase& other);
 #endif
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_STATREGISTERCLASS
+    // Opt-in (agent BEH50, 2026-12-07, run uFC, row 0x008B0D10): declaration only, no layout change. Ego_r.pdb 0x008EBDB0 + FableWin.pdb 0x02A2EFE0
+    // ?StatRegisterClass@CCombatSequenceBase@@SIXABV?$map@VCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z...@std@@@std@@@Z (public static
+    // __fastcall, out of line at 0x008B08B0). Needs a complete CCharString and std::map (fable_string.h, stlport/fable_map.h) in the including row.
+public:
+    static void __fastcall StatRegisterClass(const std::map<CCharString, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&)>& special_sequences);   // 0x008B08B0
+#endif
 private:
     bool Running;
     long NoAvailableActions, CurrentActionIndex;

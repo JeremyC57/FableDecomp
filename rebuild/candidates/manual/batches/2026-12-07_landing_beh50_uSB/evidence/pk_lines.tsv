@@ -1,0 +1,12 @@
+EQ	EQ	00405c10	pickany	5	5	??2@YAPAXIPAX@Z
+EQ_AMBIG	NEQ	00429a45	pickany	31	29	??_GCAnimFilterBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00834cd0	pickany	31	31	??_GCAnimFilterBase@@UAEPAXI@Z
+EQ	EQ	00739db0	pickany	19	19	??1CAnimFilterOfGroup@@UAE@XZ
+EQ_AMBIG	EQ	004a9730	pickany	37	37	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	006a2ba0	pickany	37	37	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0080dec0	pickany	37	37	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ_AMBIG	EQ	0080e1a0	pickany	37	37	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
+EQ	EQ	006f0810	pickany	137	137	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z
+EQ	EQ	004dcfbb	pickany	14	14	??1?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@XZ
+EQ	EQ	008cc310	pickany	30	30	??_GCModeSummonerSummon@NCreatureMode@@UAEPAXI@Z
+EQ	EQ	008cc330	pickany	50	50	??1CModeSummonerSummon@NCreatureMode@@UAE@XZ

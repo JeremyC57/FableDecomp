@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?CreateSeqWillForcePushLongRange@@YIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z -> ?Create@CCombatSequence_WillForcePushLongRange@@SIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z	008b6450	008b0d10	agent BEH50 uFC: the made-up free factory (in no PDB set) -> the Ego_r.pdb 0x008EE0F0 + FableWin.pdb 0x02A37710 static Create that the ported binder 008b0d10 now emits and the ported self 008b6450 defines

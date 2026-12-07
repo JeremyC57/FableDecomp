@@ -17,6 +17,12 @@ public:
 public:
     virtual bool IsUsingAnimationMovement() const;
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHITDIE_FINISHACTION
+    // Opt-in (agent BEH50, 2026-12-07, run uDS, rows 0x008C9FC0 / 0x006F5C10): declaration only, no layout change, no new slot. Ego_r.pdb 0x00901650 + FableWin.pdb 0x02A2EFB0
+    // ?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ (public virtual; vftable slot 4 = 0x008C9FC0, the RTTI-port label too).
+public:
+    virtual void FinishAction();                                         // slot 4, 0x008C9FC0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(13, sizeof(CCreatureAction_NymphGetHitDie) == 0x14c);
 #else

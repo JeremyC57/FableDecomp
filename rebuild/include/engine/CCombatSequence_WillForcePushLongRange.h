@@ -50,6 +50,13 @@ public:
     // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x0127A30C, at 0x008B6471) and keeps a COMDAT copy (vtable store 0x008B5344). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
     CCombatSequence_WillForcePushLongRange(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
 #endif
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE_CREATE
+    // Opt-in (agent BEH50, 2026-12-07, run uFC, row 0x008B6450 and its binder 0x008B0D10): declaration only, no layout change, no slot. Ego_r.pdb 0x008EE0F0 +
+    // FableWin.pdb 0x02A37710 ?Create@CCombatSequence_WillForcePushLongRange@@SIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z (public static __fastcall):
+    // the factory CCombatManager::RegisterCombatSequences registers; retail expands the inline constructor in it.
+public:
+    static CCombatSequenceBase* __fastcall Create(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008B6450
+#endif
 };
 FABLE_STATIC_ASSERT_AT(20, sizeof(CCombatSequence_WillForcePushLongRange) == 0x28);   // pinned at its old line (BEH47)
 #else // flattened Ego_r layout (the landed default, unchanged)

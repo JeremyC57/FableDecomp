@@ -31669,7 +31669,7 @@ __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ?CreateSeqWhisperTooCloseLeapBack@@YIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z	008b6110	008b0d10
 ?CreateSeqWillEnflame@@YIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z	008b63d0	008b0d10
 ?CreateSeqWillForcePush@@YIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z	008b6410	008b0d10
-?CreateSeqWillForcePushLongRange@@YIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z	008b6450	008b0d10
+?Create@CCombatSequence_WillForcePushLongRange@@SIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z	008b6450	008b0d10
 ?CreateSeqWillLightning@@YIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z	008b6390	008b0d10
 ?CreateSeqWillPhysicalShield@@YIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z	008b6490	008b0d10
 ?CreateSeqWillPhysicalShieldNonMelee@@YIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z	008b64d0	008b0d10
@@ -33653,7 +33653,6 @@ _time	00bfed22	008405f0
 ??_7CCreatureAction_CastWillReclaimUndeadFollower@@6B@	0127d5bc	008bc5e0
 ??_7CCreatureAction_BuildUpWillSummonSpell@@6B@	0127d864	008bc6d0
 ??_7CCreatureAction_ReleaseWillSummonSpell@@6B@	0127d9cc	008bc730
-?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCSpecialAbilitiesLightningSpellDef@@@@@Z	007a35d0	008bc790
 ??_7CCreatureAction_BuildUpWillLightningSpell@@6B@	0127dc8c	008bcb80
 ??_7CCreatureAction_CastWillFireballSpell@@6B@	0127df4c	008bcd10
 ??_7CCreatureAction_BuildFireballSpell@@6B@	0127e094	008bcdb0
@@ -41739,3 +41738,14 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ??$__copy@PBVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	005c132c	005c1f42
 ?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@IAEXXZ	005fa018	005fa1ba
 ??$_M_allocate_and_copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@IAEPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@IPBU21@0@Z	005f9a3c	005fa1ba
+?Clone@CCreatureAction_ReleaseWillLightningSpell@@UBEPAVCCreatureActionBase@@XZ	008be990	008bcbe0
+?Clone@CCreatureAction_ScreamerDrainAttack@@UBEPAVCCreatureActionBase@@XZ	006f8210	006f5c10
+?FinishAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ	008bf500	006f5c10
+?FinishAction@CCreatureAction_HobbeSpellcasterAim@@UAEXXZ	008c99c0	006f5c10
+?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ	008c9fc0	006f5c10
+?FinishAction@CCreatureAction_ScreamerDrainAttack@@UAEXXZ	008b9010	006f5c10
+?FrameUpdate@CCreatureAction_NymphGetHit@@UAEXXZ	008c9e60	006f5c10
+?Initialise@CCombatAction_StrikeResponseScorpionKing@@UAEXXZ	008c4b80	006f5c10
+?Initialise@CCreatureAction_HobbeSpellcasterAim@@UAEXXZ	008c9ba0	006f5c10
+?Initialise@CCreatureAction_NymphGetHit@@UAEXXZ	008ca220	006f5c10
+?IsAlwaysPhysicsPushableBySelfAvoidance@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ	00865b50	006f5c10

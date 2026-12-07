@@ -1,0 +1,11 @@
+863110:	push   esi
+863111:	mov    esi,ecx
+863113:	call   0x73d860
+863118:	test   BYTE PTR [esp+0x8],0x1
+86311d:	je     0x863128
+86311f:	push   esi
+863120:	call   0xbfe9bc
+863125:	add    esp,0x4
+863128:	mov    eax,esi
+86312a:	pop    esi
+86312b:	ret    0x4

@@ -12,20 +12,27 @@
 // agentNF69 (q10820): the tail call is CCombatSequenceBase::StatRegisterClass 0x008B08B0 (static __fastcall, ecx = &RegisteredCombatSequences,
 // its by-reference parameter; Ego_d publics + Ego_r.pdb 0x008EBDB0; docs/journal/2026-11/EGOD_FINDINGS.md section 1; Ego_d puts both
 // functions in combat_sequence.obj). Was a local CCombatManager / CCharString model and the CCombatSequenceMap::PostRegister stand-in.
-// CCombatSequenceBase has no shared header (engine/CCombatSequenceBase.h is quarantined): declared below with that static only.
+// Port (agent BEH50, 2026-12-07, run uFC): CCombatSequenceBase is now the shared engine/CCombatSequenceBase.h (FABLE_RETAIL_CCOMBATSEQUENCEBASE + the new
+//   declaration-only _STATREGISTERCLASS, Ego_r.pdb + FableWin.pdb, public static) in place of the row-local class with that static only; and the
+//   COMBAT_SEQUENCE_WILL_FORCE_PUSH_LONG_RANGE factory 0x008B6450 is the PDB static ?Create@CCombatSequence_WillForcePushLongRange@@SIPAVCCombatSequenceBase@@
+//   AAVCThingCreatureBase@@0@Z (Ego_r.pdb 0x008EE0F0 + FableWin.pdb 0x02A37710; engine/CCombatSequence_WillForcePushLongRange.h _VIRTUAL_MODEL + the new _CREATE),
+//   was the made-up free ?CreateSeqWillForcePushLongRange@@YIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z. The other 62 factories keep their
+//   CreateSeq* declarations (a family lead: each sequence's static Create, NOTES).
 // Shape: straight-line calls in source order; the names are implicit const char* -> CCharString conversions built in
 // the by-value parameter slot; the last call is a tail call (`lea ecx,[esi+4] ; pop esi ; jmp`).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCOMBATMANAGER_REGISTERCOMBATSEQUENCES
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_STATREGISTERCLASS
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE_CREATE
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 class CThingCreatureBase;
-class CCombatSequenceBase {
-public:
-    static void __fastcall StatRegisterClass(const std::map<CCharString, CCombatSequenceBase* (__fastcall*)(CThingCreatureBase&, CThingCreatureBase&)>& special_sequences);   // 0x008B08B0
-};
+#include "engine/CCombatSequenceBase.h"
+#include "engine/CCombatSequence_WillForcePushLongRange.h"
 #include "engine/CCombatManager.h"
 CCombatSequenceBase* __fastcall CreateSeqBanditAttackMiddle(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B56D0
 CCombatSequenceBase* __fastcall CreateSeqBanditAttackSide(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5710
@@ -70,7 +77,6 @@ CCombatSequenceBase* __fastcall CreateSeqVillagerComboAttackUnblockable(CThingCr
 CCombatSequenceBase* __fastcall CreateSeqVillagerNearAttack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5F50
 CCombatSequenceBase* __fastcall CreateSeqWillLightning(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6390
 CCombatSequenceBase* __fastcall CreateSeqWillForcePush(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6410
-CCombatSequenceBase* __fastcall CreateSeqWillForcePushLongRange(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6450
 CCombatSequenceBase* __fastcall CreateSeqWillEnflame(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B63D0
 CCombatSequenceBase* __fastcall CreateSeqWillPhysicalShield(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6490
 CCombatSequenceBase* __fastcall CreateSeqWillPhysicalShieldNonMelee(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B64D0
@@ -135,7 +141,7 @@ void CCombatManager::RegisterCombatSequences()
     RegisterCombatSequence(CreateSeqVillagerNearAttack, "COMBAT_SEQUENCE_VILLAGER_NEAR_ATTACK");
     RegisterCombatSequence(CreateSeqWillLightning, "COMBAT_SEQUENCE_WILL_LIGHTNING");
     RegisterCombatSequence(CreateSeqWillForcePush, "COMBAT_SEQUENCE_WILL_FORCE_PUSH");
-    RegisterCombatSequence(CreateSeqWillForcePushLongRange, "COMBAT_SEQUENCE_WILL_FORCE_PUSH_LONG_RANGE");
+    RegisterCombatSequence(CCombatSequence_WillForcePushLongRange::Create, "COMBAT_SEQUENCE_WILL_FORCE_PUSH_LONG_RANGE");
     RegisterCombatSequence(CreateSeqWillEnflame, "COMBAT_SEQUENCE_WILL_ENFLAME");
     RegisterCombatSequence(CreateSeqWillPhysicalShield, "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD");
     RegisterCombatSequence(CreateSeqWillPhysicalShieldNonMelee, "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD_NON_MELEE");

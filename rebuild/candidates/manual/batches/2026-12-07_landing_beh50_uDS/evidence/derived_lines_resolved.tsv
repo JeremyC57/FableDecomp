@@ -1,0 +1,12 @@
+skipped_line_symbol	target	witness	vftable_slot	resolution
+?Clone@CCombatActionBase@@MBEPAVCCreatureActionBase@@XZ	0062f710	00908160	TrollWhackGroundBase 11	correct as it stands (the target's own self); skipped only because the ScreamerDrainAttack line below made the symbol multi-target; applicable once uDS lands
+?Clone@CCombatActionBase@@MBEPAVCCreatureActionBase@@XZ	006f8210	006f5c10	ScreamerDrainAttack 11	slot now ?Clone@CCreatureAction_ScreamerDrainAttack@@UBEPAVCCreatureActionBase@@XZ (new _CLONE) = landed self
+?FinishAction@CCreatureActionBase@@UAEXXZ	008b9010	006f5c10	ScreamerDrainAttack 4	slot now ?FinishAction@CCreatureAction_ScreamerDrainAttack@@UAEXXZ (existing NF93 _FINISHACTION) = landed self
+?FinishAction@CCreatureActionBase@@UAEXXZ	008bf500	006f5c10	HobbeSpellcasterFire 4	slot now ?FinishAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ (inherited; new _PROTOTYPE_FINISHACTION) = landed self
+?FinishAction@CCreatureActionBase@@UAEXXZ	008c99c0	006f5c10	HobbeSpellcasterAim 4	slot now ?FinishAction@CCreatureAction_HobbeSpellcasterAim@@UAEXXZ (row-local class, no header) = landed self
+?FinishAction@CCreatureActionBase@@UAEXXZ	008c9fc0	006f5c10	NymphGetHitDie 4	slot now ?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ (new _FINISHACTION); self respelt from ?FinishAction@CCreatureAction_Die@@UAEXXZ (0x008ED830's PDB name) in this run
+?FrameUpdate@CCreatureActionBase@@MAEXXZ	008c9e60	006f5c10	NymphGetHit 56	slot now ?FrameUpdate@CCreatureAction_NymphGetHit@@UAEXXZ (new _OVERRIDES) = landed self
+?Initialise@CCreatureActionBase@@UAEXXZ	008c4b80	006f5c10	StrikeResponseScorpionKing 12	slot now ?Initialise@CCombatAction_StrikeResponseScorpionKing@@UAEXXZ (new _INITIALISE) = landed self
+?Initialise@CCreatureActionBase@@UAEXXZ	008c9ba0	006f5c10	HobbeSpellcasterAim 12	slot now ?Initialise@CCreatureAction_HobbeSpellcasterAim@@UAEXXZ (row-local class) = landed self
+?Initialise@CCreatureActionBase@@UAEXXZ	008ca220	006f5c10	NymphGetHit 12	slot now ?Initialise@CCreatureAction_NymphGetHit@@UAEXXZ (new _OVERRIDES) = landed self
+?IsAlwaysPhysicsPushableBySelfAvoidance@CCreatureActionBase@@UBE_NXZ	00865b50	006f5c10	StrikeResponseMazeDoForcePush 33 (+ 4 more GenericStrikeResponseBase tables)	slot now ?IsAlwaysPhysicsPushableBySelfAvoidance@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ (inherited; new _ISALWAYSPHYSICSPUSHABLE) = landed self

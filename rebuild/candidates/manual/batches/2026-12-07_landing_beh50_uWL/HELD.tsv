@@ -1,0 +1,7 @@
+address	row	reason	what it needs
+00859a20 callers (008cf610 + 008c40f0 008c91e0 008c55b0 008cc8a0 008cda30 008cf700 008cd820 008c8f70 008ec470 ...)	the public ?FinishAction@CCombatActionBase@@QAEXXZ binder form (PDB: MAEXXZ, protected)	not started (context): a per-row port family (about 30 local-model FinishAction rows call the base FinishAction)	per-row ports onto CCombatActionBase.h _FINISHACTION (the uFA recipe), then the table line deleted
+the other 62 CreateSeq* factories	?Alloc_CCombatSequence_<X> selves / ?CreateSeq<X> binder lines in 0x008B0D10	not started (context)	the uFC form per class (a _CREATE opt-in per sequence header, the binder line respelt); NAME_FIXES family lead
+00525cd0	CThingManager::OnLevelsUnload	left by the brief until DEF42 landed; DEF42 landed at hand-back (fable_containers.h FABLE_RETAIL_STLP_MEM_FUN1_PTR / _BIND2ND now in main), not attempted on the old worktree	as BEH49 HELD
+008ccd70 008ccc10 00c26240 00693b30 00693c70 009624d0 0096fcd0 0096ff10 00669230 00663f50 008fd010 0093d180 009212c0 013b86d5	the rest of the PRIORITY beh50 queue and scope 4	not started (context)	as the NAME_FIXES_QUEUE lines say
+pool (57)	$S/w23/beh_unlanded.tsv	not started (context)	-
+006f8180 006f8980 006f8390 008c9f40 008edb90 008edbd0 008ed650 0073d860 00861e00	NymphGetHitDie / MazeDoForcePush / Die slot selves and ctors seen in uDS	leads only (NAME_FIXES.tsv)	uGA form for the ??_G; Clone / FrameUpdate respells onto the headers uDS touches

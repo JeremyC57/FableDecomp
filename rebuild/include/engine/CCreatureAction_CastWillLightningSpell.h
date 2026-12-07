@@ -60,6 +60,14 @@ public:
     // 0x02A1DF90 ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z (public).
     CCreatureAction_CastWillLightningSpell(CThingCreatureBase& creature, long level, float secs);   // 0x008BC8C0
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTWILLLIGHTNINGSPELL_VM_CTORS
+    // Opt-in (agent BEH50, 2026-12-07, run uWL, rows 0x008BC790 / 0x008BCA00): declarations only, no layout change. The class's other two user-declared
+    // constructors, in this (VIRTUAL_MODEL) class so that their out-of-line rows emit the full vftable 0x0127DB2C (uLS `_VM_CTOR` form), public:
+    // Ego_r.pdb 0x008F4D80 + FableWin.pdb 0x02A1D9B0 ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z and
+    // Ego_r.pdb 0x008F5020 + FableWin.pdb 0x02A1E410 ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JMAAVCThing@@@Z.
+    CCreatureAction_CastWillLightningSpell(CThingCreatureBase& creature);                                  // 0x008BC790
+    CCreatureAction_CastWillLightningSpell(CThingCreatureBase& creature, long level, float secs, CThing& target);   // 0x008BCA00
+#endif
 public:
     long          Level;                                     // +0x114
     float         Secs;                                      // +0x118

@@ -1,0 +1,2 @@
+kind	verdict	address	section	linkage	ours_len	retail_len	symbol
+EQ	EQ	008be430	c	pickany	87	87	??0CCreatureAction_CastPhysicalShieldSpell@@QAE@ABV0@@Z

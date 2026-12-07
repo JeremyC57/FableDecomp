@@ -1,0 +1,6 @@
+addr       parity           behav  name
+008bddc0   WARN STANDIN_LEAF ??_GCCreatureAction_CastPhysicalShieldSpell@@UAEPAXI@Z (catalog CCreatureAction_CastPhysicalShieldSpell::`scalar_deleting_destructor'; names another function)
+008bddc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  008bddc0 RELOCATION_MATCH CCreatureAction_CastPhysicalShieldSpell::??_GCCreatureAction_CastPhysicalShieldSpell@@UAEPAXI@Z

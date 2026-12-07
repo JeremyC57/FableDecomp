@@ -24,10 +24,16 @@ public:
     virtual void PerformAction();                                         // slot 3 0x008BDAC0 ?PerformAction@CCreatureAction_ReleaseWillLightningSpell@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x008BAA90 ?FinishAction@CCreatureAction_ReleaseWillLightningSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008BE990 ?Clone@CCreatureAction_ReleaseWillLightningSpell@@UBEPAVCCreatureActionBase@@XZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_RELEASEWILLLIGHTNINGSPELL_VM_CTOR
+    // Opt-in (agent BEH50, 2026-12-07, run uWL, row 0x008BCBE0): declaration only, no layout change. The user-declared constructor, in this
+    // (VIRTUAL_MODEL) class so that its out-of-line row emits the full vftable 0x0127DDEC: Ego_r.pdb 0x008F5210 + FableWin.pdb 0x02A1ED30
+    // ??0CCreatureAction_ReleaseWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z (public).
+    CCreatureAction_ReleaseWillLightningSpell(CThingCreatureBase& creature);   // 0x008BCBE0
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ReleaseWillLightningSpell) == 0x114);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_ReleaseWillLightningSpell) == 0x114);   // pinned at its old line (BEH50)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_ReleaseWillLightningSpell {

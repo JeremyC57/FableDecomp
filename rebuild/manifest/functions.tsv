@@ -28036,7 +28036,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008b6390	Alloc_CCombatSequence_WillLightning	_global	__thiscall	CBase *	3	CFirstPersonInit *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *	1	yes	accepted									
 008b63d0	Alloc_CCombatSequence_WillEnflame	_global	__thiscall	CBase *	3	CFirstPersonInit *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *	1	yes	accepted									
 008b6410	Alloc_CCombatSequence_WillForcePush	_global	__thiscall	CBase *	3	CFirstPersonInit *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *	1	yes	accepted									
-008b6450	Alloc_CCombatSequence_WillForcePushLongRange	_global	__thiscall	CBase *	3	CFirstPersonInit *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *	1	yes	accepted									
+008b6450	Create	CCombatSequence_WillForcePushLongRange	__thiscall	CBase *	3	CFirstPersonInit *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *	1	yes	accepted									
 008b6490	Alloc_CCombatSequence_WillPhysicalShield	_global	__thiscall	CBase *	3	CFirstPersonInit *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *	1	yes	accepted									
 008b64d0	Alloc_CCombatSequence_WillPhysicalShieldNonMelee	_global	__thiscall	CBase *	3	CFirstPersonInit *,CGameCameraManager *,CDefPointer<CCameraModeDef_const_> *	1	yes	accepted									
 008b6520	Initialise	CCreatureAction_ProjectileCrouch	__thiscall	void	1	CCombatActionBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8b\CCreatureActionProjectileCrouch_InitialiseCCreatureActionProjectileCrouchUAEXXZ_008b6520.cpp

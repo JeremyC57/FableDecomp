@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00863110	ACCEPT	?CModeStandBase_scalar_deleting_destructor@@YIPAXPAUCModeStandBase@@HI@Z	??_GCModeStandBase@@UAEPAXI@Z	uSB ??_G of the abstract CModeStandBase; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

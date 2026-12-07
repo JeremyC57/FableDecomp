@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+008b6450	ACCEPT	?Alloc_CCombatSequence_WillForcePushLongRange@@YIPAUCCombatSequence_WillForcePushLongRange@@PAVCThingCreatureBase@@0@Z	?Create@CCombatSequence_WillForcePushLongRange@@SIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z	uFC static Create + binder; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008b0d10	ACCEPT	?RegisterCombatSequences@CCombatManager@@AAEXXZ	?RegisterCombatSequences@CCombatManager@@AAEXXZ	uFC static Create + binder; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

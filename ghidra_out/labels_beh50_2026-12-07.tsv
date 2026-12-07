@@ -1,0 +1,7 @@
+address	name	evidence
+00863110	CModeStandBase::`scalar_deleting_destructor'	Landed self (Ego_r, one PDB), landing_beh50_uSB
+008b6450	CCombatSequence_WillForcePushLongRange::Create	Landed self (PDB), landing_beh50_uFC
+008bca00	CCreatureAction_CastWillLightningSpell::CCreatureAction_CastWillLightningSpell	Landed self (PDB), landing_beh50_uWL
+008bcbe0	CCreatureAction_ReleaseWillLightningSpell::CCreatureAction_ReleaseWillLightningSpell	Landed self (PDB), landing_beh50_uWL
+008bddc0	CCreatureAction_CastPhysicalShieldSpell::`scalar_deleting_destructor'	Landed self (FableWin, one PDB), landing_beh50_uSG
+008c9fc0	CCreatureAction_NymphGetHitDie::FinishAction	Landed self (PDB), landing_beh50_uDS

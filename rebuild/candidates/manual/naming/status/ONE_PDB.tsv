@@ -1628,6 +1628,7 @@ address	set	witnessed_by_other_row	symbol
 005c1390	fablewin	n	??_GCItem@NInventory@@QAEPAXI@Z
 005c14a6	fablewin	y	??0CPerItemData@NInventory@@QAE@XZ
 005c1537	fablewin	y	??_GCPerItemData@NInventory@@QAEPAXI@Z
+005c1f03	fablewin	n	??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z
 005cbdd2	fablewin	y	??$?9VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z
 005cbdfa	fablewin	y	??$?8VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z
 005cc300	fablewin	y	??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@@Z

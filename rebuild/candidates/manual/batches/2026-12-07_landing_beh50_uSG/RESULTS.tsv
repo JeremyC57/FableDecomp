@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008bddc0	ACCEPT	?CCreatureAction_CastPhysicalShieldSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastPhysicalShieldSpell@@HI@Z	??_GCCreatureAction_CastPhysicalShieldSpell@@UAEPAXI@Z	uSG R48-3 copy-ctor ??_G; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

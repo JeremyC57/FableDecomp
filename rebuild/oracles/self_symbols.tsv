@@ -12921,7 +12921,7 @@ address	symbol	status	leaf_given
 00861e00	??0CModeStandBase@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeStandBase@@QAE@AAVCThing@@@Z
 00863030	?UpperBound@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QBEPAU?$pair@KVCAnimationEntry@@@@ABK@Z	MATCH	UpperBound
 00863090	?Reset@CCountedPointer_0073cc90@@QAEXPAX@Z	RELOCATION_MATCH	Reset
-00863110	?CModeStandBase_scalar_deleting_destructor@@YIPAXPAUCModeStandBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00863110	??_GCModeStandBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeStandBase@@UAEPAXI@Z
 00863130	?remove@?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXABQAVCThing@@@Z	RELOCATION_MATCH	?remove@?$list@PAVCThing@@
 008631b0	?RemoveCreature@CCreatureInteraction@@QAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	RemoveCreature
 00863260	?EnableNavigator@CTCPhysicsNavigator@@QAEX_N@Z	MATCH	EnableNavigator
@@ -14275,7 +14275,7 @@ address	symbol	status	leaf_given
 008b6390	?Alloc_CCombatSequence_WillLightning@@YIPAUCCombatSequence_WillLightning@@PAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	Alloc_CCombatSequence_WillLightning
 008b63d0	?Alloc_CCombatSequence_WillEnflame@@YIPAUCCombatSequence_WillEnflame@@PAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	Alloc_CCombatSequence_WillEnflame
 008b6410	?Alloc_CCombatSequence_WillForcePush@@YIPAUCCombatSequence_WillForcePush@@PAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	Alloc_CCombatSequence_WillForcePush
-008b6450	?Alloc_CCombatSequence_WillForcePushLongRange@@YIPAUCCombatSequence_WillForcePushLongRange@@PAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	Alloc_CCombatSequence_WillForcePushLongRange
+008b6450	?Create@CCombatSequence_WillForcePushLongRange@@SIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	?Create@CCombatSequence_WillForcePushLongRange@@SIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z
 008b6490	?Alloc_CCombatSequence_WillPhysicalShield@@YIPAUCCombatSequence_WillPhysicalShield@@PAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	Alloc_CCombatSequence_WillPhysicalShield
 008b64d0	?Alloc_CCombatSequence_WillPhysicalShieldNonMelee@@YIPAUCCombatSequence_WillPhysicalShieldNonMelee@@PAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	Alloc_CCombatSequence_WillPhysicalShieldNonMelee
 008b6520	_CCreatureAction_ProjectileCrouch_Initialise	RELOCATION_MATCH	Initialise
@@ -14394,11 +14394,11 @@ address	symbol	status	leaf_given
 008bc5e0	??0CCreatureAction_CastWillReclaimUndeadFollower@@QAE@PAVCThingCreatureBase@@PAVCThingGameObject@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillReclaimUndeadFollower@
 008bc6d0	??0CCreatureAction_BuildUpWillSummonSpell@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_BuildUpWillSummonSpell@
 008bc730	??0CCreatureAction_ReleaseWillSummonSpell@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_ReleaseWillSummonSpell@
-008bc790	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillLightningSpell
+008bc790	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z
 008bc8c0	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z
-008bca00	??0CCreatureAction_CastWillLightningSpell@@QAE@PAVCThingCreatureBase@@JJPAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillLightningSpell
+008bca00	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JMAAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JMAAVCThing@@@Z
 008bcb80	??0CCreatureAction_BuildUpWillLightningSpell@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_BuildUpWillLightningSpell@
-008bcbe0	??0CCreatureAction_ReleaseWillLightningSpell@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_ReleaseWillLightningSpell
+008bcbe0	??0CCreatureAction_ReleaseWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_ReleaseWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z
 008bcd10	??0CCreatureAction_CastWillFireballSpell@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillFireballSpell@
 008bcd60	??0CCreatureAction_CastWillFireballSpell@@QAE@PAVCThingCreatureBase@@J_NJ@Z	RELOCATION_MATCH	??0CCreatureAction_CastWillFireballSpell@
 008bcdb0	??0CCreatureAction_BuildFireballSpell@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_BuildFireballSpell@
@@ -14495,7 +14495,7 @@ address	symbol	status	leaf_given
 008bdd60	??_GCCreatureAction_CastWillEnflameSpell@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_CastWillEnflameSpell@@UAEPAXI@Z
 008bdd80	??_GCCreatureAction_BuildUpWillEnflameSpell@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_BuildUpWillEnflameSpell@@UAEPAXI@Z
 008bdda0	??_GCCreatureAction_ReleaseWillEnflameSpell@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_ReleaseWillEnflameSpell@@UAEPAXI@Z
-008bddc0	?CCreatureAction_CastPhysicalShieldSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastPhysicalShieldSpell@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008bddc0	??_GCCreatureAction_CastPhysicalShieldSpell@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_CastPhysicalShieldSpell@@UAEPAXI@Z
 008bdde0	??_GCCreatureAction_BuildUpPhysicalShieldSpell@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_BuildUpPhysicalShieldSpell@@UAEPAXI@Z
 008bde00	?CCreatureAction_ReleasePhysicalShieldSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ReleasePhysicalShieldSpell@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008bde20	??_GCCreatureAction_RemovePhysicalShieldSpell@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_RemovePhysicalShieldSpell@@UAEPAXI@Z
@@ -29348,3 +29348,5 @@ address	symbol	status	leaf_given
 005bf9e3	?InitialActivate@CTCInventoryBase@NInventory@@UAEXXZ	RELOCATION_MATCH	?InitialActivate@CTCInventoryBase@NInventory@@UAEXXZ
 00621a20	?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ	RELOCATION_MATCH	?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ
 005c1f03	??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z
+008b0d10	?RegisterCombatSequences@CCombatManager@@AAEXXZ	RELOCATION_MATCH	?RegisterCombatSequences@CCombatManager@@AAEXXZ
+008c9fc0	?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ

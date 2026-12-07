@@ -1,0 +1,26 @@
+8b6450:	push   ebx
+8b6451:	push   esi
+8b6452:	push   edi
+8b6453:	push   0x28
+8b6455:	mov    edi,edx
+8b6457:	mov    ebx,ecx
+8b6459:	call   0xbfea1a
+8b645e:	mov    esi,eax
+8b6460:	add    esp,0x4
+8b6463:	test   esi,esi
+8b6465:	je     0x8b647c
+8b6467:	push   edi
+8b6468:	push   ebx
+8b6469:	mov    ecx,esi
+8b646b:	call   0x8b0ab0
+8b6470:	pop    edi
+8b6471:	mov    DWORD PTR [esi],0x127a30c
+8b6477:	mov    eax,esi
+8b6479:	pop    esi
+8b647a:	pop    ebx
+8b647b:	ret
+8b647c:	pop    edi
+8b647d:	pop    esi
+8b647e:	xor    eax,eax
+8b6480:	pop    ebx
+8b6481:	ret

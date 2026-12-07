@@ -1,0 +1,2 @@
+target	site	kind	caller_row_binds
+0x008B6450	0x008B11AC	imm32 (push, in 0x008B0D10)	no E8/E9 call site; the binder 0x008B0D10 is ported in this run onto ?Create@CCombatSequence_WillForcePushLongRange@@SIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z (TABLE_CHANGES replace)

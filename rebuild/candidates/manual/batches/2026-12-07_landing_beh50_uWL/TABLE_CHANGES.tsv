@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCSpecialAbilitiesLightningSpellDef@@@@@Z	007a35d0	008bc790	agent BEH50 uWL: the same-TU strong GetDef stand-in (auto_inline off; in no PDB set) that 008bc790 / 008bca00 / 008bcbe0 defined and called (source grep: no other row); the ported rows call the PDB template ??$GetDef@VCSpecialAbilitiesLightningSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@@Z, already bound to 007a35d0 (witness 008548b0)

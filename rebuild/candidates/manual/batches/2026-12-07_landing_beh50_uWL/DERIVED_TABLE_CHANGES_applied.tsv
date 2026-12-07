@@ -1,0 +1,12 @@
+action	symbol	target	witness	note
+add	?Clone@CCreatureAction_ReleaseWillLightningSpell@@UBEPAVCCreatureActionBase@@XZ	008be990	008bcbe0	HP26 slot witness: ??_7CCreatureAction_ReleaseWillLightningSpell@@6B@ slot 11 emitted by landed row 008bcbe0 (self; target agree_pdb)
+add	?Clone@CCreatureAction_ScreamerDrainAttack@@UBEPAVCCreatureActionBase@@XZ	006f8210	006f5c10	HP26 slot witness: ??_7CCreatureAction_ScreamerDrainAttack@@6B@ slot 11 emitted by landed row 006f5c10 (self; target agree_pdb)
+add	?FinishAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ	008bf500	006f5c10	HP26 slot witness: ??_7CCreatureAction_HobbeSpellcasterFire@@6B@ slot 4 emitted by landed row 006f5c10 (self; target agree_pdb)
+add	?FinishAction@CCreatureAction_HobbeSpellcasterAim@@UAEXXZ	008c99c0	006f5c10	HP26 slot witness: ??_7CCreatureAction_HobbeSpellcasterAim@@6B@ slot 4 emitted by landed row 006f5c10 (self; target agree_pdb)
+add	?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ	008c9fc0	006f5c10	HP26 slot witness: ??_7CCreatureAction_NymphGetHitDie@@6B@ slot 4 emitted by landed row 006f5c10 (self; target agree_pdb)
+add	?FinishAction@CCreatureAction_ScreamerDrainAttack@@UAEXXZ	008b9010	006f5c10	HP26 slot witness: ??_7CCreatureAction_ScreamerDrainAttack@@6B@ slot 4 emitted by landed row 006f5c10 (self; target agree_pdb)
+add	?FrameUpdate@CCreatureAction_NymphGetHit@@UAEXXZ	008c9e60	006f5c10	HP26 slot witness: ??_7CCreatureAction_NymphGetHit@@6B@ slot 56 emitted by landed row 006f5c10 (self; target agree_pdb)
+add	?Initialise@CCombatAction_StrikeResponseScorpionKing@@UAEXXZ	008c4b80	006f5c10	HP26 slot witness: ??_7CCombatAction_StrikeResponseScorpionKing@@6B@ slot 12 emitted by landed row 006f5c10 (self; target agree_pdb)
+add	?Initialise@CCreatureAction_HobbeSpellcasterAim@@UAEXXZ	008c9ba0	006f5c10	HP26 slot witness: ??_7CCreatureAction_HobbeSpellcasterAim@@6B@ slot 12 emitted by landed row 006f5c10 (self; target agree_pdb)
+add	?Initialise@CCreatureAction_NymphGetHit@@UAEXXZ	008ca220	006f5c10	HP26 slot witness: ??_7CCreatureAction_NymphGetHit@@6B@ slot 12 emitted by landed row 006f5c10 (self; target agree_pdb)
+add	?IsAlwaysPhysicsPushableBySelfAvoidance@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ	00865b50	006f5c10	HP26 slot witness: ??_7CCombatAction_StrikeResponseMazeDoForcePush@@6B@ slot 33 emitted by landed row 006f5c10 (self; target agree_pdb)

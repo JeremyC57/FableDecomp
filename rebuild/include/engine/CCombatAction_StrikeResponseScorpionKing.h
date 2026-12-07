@@ -14,6 +14,11 @@ public:
     // = 0x006F57B0 (body `mov al,1 ; ret`; every other CCombatActionBase table has 0x0062EA10 there). Declaration only.
     virtual bool AllowsCombinationAnims() const;                         // 0x006F57B0
 #endif
+#ifdef FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSESCORPIONKING_INITIALISE
+    // Opt-in (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): declaration only, no layout change, no new slot. Ego_r.pdb 0x008FBD80 +
+    // FableWin.pdb 0x02A25A30 ?Initialise@CCombatAction_StrikeResponseScorpionKing@@UAEXXZ (public virtual; vftable slot 12 = 0x008C4B80).
+    virtual void Initialise();                                           // slot 12, 0x008C4B80
+#endif
 };
 FABLE_STATIC_ASSERT_AT(12, sizeof(CCombatAction_StrikeResponseScorpionKing) == 0x148);
 #else

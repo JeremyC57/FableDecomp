@@ -60,6 +60,13 @@ protected:
 protected:
     virtual bool IsUsingAnimationMovement() const;
 #endif
+#ifdef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_ISALWAYSPHYSICSPUSHABLE
+    // Opt-in (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): declaration only, no layout change, no new slot. Ego_r.pdb 0x0083B850 +
+    // FableWin.pdb 0x0281DCF0 ?IsAlwaysPhysicsPushableBySelfAvoidance@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ (public virtual const;
+    // 0x00865B50), so the derived prototype vftables row 0x006F5C10 emits inherit it at slot 33, as retail.
+public:
+    virtual bool IsAlwaysPhysicsPushableBySelfAvoidance() const;         // slot 33, 0x00865B50
+#endif
 };
 FABLE_STATIC_ASSERT_AT(32, sizeof(CCombatAction_GenericStrikeResponseBase)==0x148);
 #endif

@@ -1,0 +1,2 @@
+target	site	kind	caller_row_binds
+0x00863110	0x01276D8C	vftable 0x01276D8C slot 0 (RTTI .?AVCModeStandBase@@)	no E8/E9 call site; only the vftable references it (immrefs.py)

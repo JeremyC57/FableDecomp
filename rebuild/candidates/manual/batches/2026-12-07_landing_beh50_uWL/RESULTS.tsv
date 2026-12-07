@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+008bc790	ACCEPT	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z	uWL port onto the shared headers (GETDEF_GLOBAL_BODY); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008bca00	ACCEPT	??0CCreatureAction_CastWillLightningSpell@@QAE@PAVCThingCreatureBase@@JJPAVCThing@@@Z	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JMAAVCThing@@@Z	uWL port onto the shared headers (GETDEF_GLOBAL_BODY); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008bcbe0	ACCEPT	??0CCreatureAction_ReleaseWillLightningSpell@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_ReleaseWillLightningSpell@@QAE@AAVCThingCreatureBase@@@Z	uWL port onto the shared headers (GETDEF_GLOBAL_BODY); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

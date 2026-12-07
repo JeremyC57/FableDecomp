@@ -1,0 +1,5 @@
+target	site	kind	caller_row_binds
+0x008BC790	-	-	no E8/E9 call site and no imm32 / data reference in the image (immrefs.py); self spelling unchanged
+0x008BCA00	0x00955522	call	0x009552C0 (manifest row, no compiled row): nothing bound
+0x008BCA00	0x00956433	call	0x00956380 (CAIStateGroupMazeTutorialBattleRespondToLightning Update): ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JMAAVCThing@@@Z (reloc_bindings witness 00956380, already the PDB spelling)
+0x008BCBE0	0x007A2966	call	no manifest row covers the site (0x007A1B20 ends at 0x007A2638): nothing bound

@@ -1,0 +1,2 @@
+target	site	kind	caller_row_binds
+0x008C9FC0	0x012640DC	vftable slot 4 (CCreatureAction_NymphGetHitDie 0x012640CC)	no E8/E9 call site; the only reference is the vftable, which row 0x006F5C10 (this run) emits with the new spelling
