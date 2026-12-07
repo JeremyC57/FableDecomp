@@ -52,6 +52,20 @@
 #define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM_RESERVESIZE
 #define FABLE_RETAIL_CTHINGMANAGER_RUNTIMESAVE
+#define FABLE_RETAIL_CTHINGMANAGER_RUNTIMESAVEENTITIES
+#define FABLE_RETAIL_CENTITYRUNTIMEPERSISTENCE_SETLEVELSCRIPT
+#define FABLE_RETAIL_CTHINGMANAGER
+#define FABLE_RETAIL_CTHINGMANAGER_LEVELSUNLOAD
+#define FABLE_RETAIL_CTHING_LEVELUNLOADFLAGS
+#define FABLE_RETAIL_CTHING_IS_THING_ALIVE_PASS30
+#define FABLE_RETAIL_CCLASSFACTORY_GETCLASSLIST
+#define FABLE_RETAIL_CTHING_LEVELPERSISTENCE
+#define FABLE_RETAIL_CQUESTMANAGER
+#define FABLE_RETAIL_CQUESTMANAGER_ONDEACTIVATEENTITY
+#define FABLE_RETAIL_STLP_MEM_FUN_PTR
+#define FABLE_RETAIL_STLP_MEM_FUN1_PTR
+#define FABLE_RETAIL_STLP_BIND2ND
+#define FABLE_RETAIL_STLP_FOR_EACH_BODY
 #define FABLE_RETAIL_CENTITYRUNTIMEPERSISTENCE_SETGAMESCRIPT
 #define FABLE_RETAIL_CTHING_HASTC_FORCEINLINE
 #define FABLE_RETAIL_CVECTORMAP_ORIGINAL_FIND
@@ -60,6 +74,7 @@
 #define FABLE_RETAIL_CTCINVENTORYITEM_INVENTORYACCESS
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
+#include "stlport/fable_algorithm.h"
 #include "engine/CThingManager.h"
 
 #include "engine/CMainGameComponent.h"
@@ -73,6 +88,7 @@
 #include "engine/CWorldMap.h"
 #include "engine/CMemoryDataOutputStream.h"
 #include "engine/CCompressorZlib.h"
+#include "engine/CQuestManager.h"
 
 #include "engine/fable_script_text.h"
 
@@ -360,6 +376,43 @@ void NThingManager::CEntityRuntimePersistence::SetGamePersistentSaveData(long in
     info.Valid = true;
 }
 
+// Option S unit, agent BEH53 (2026-12-07): thing_manager.obj's RuntimeSaveEntities 0x005239C0, SaveThingsOnLevelReadyForUnloading 0x005252B0,
+//   OnLevelsUnload 0x00525CD0 and OnLevelUnload 0x00525D90 join this owner in retail address order (Ego_r.pdb + FableWin.pdb module streams list
+//   all of them in thing_manager.obj); each address is a thin row that includes this file. VC7.1 needs every callee body of the chain
+//   visible (RuntimeSaveEntities reads the two savers above, SaveThings reads RuntimeSaveEntities, OnLevelsUnload reads SaveThings), which
+//   retires the same-TU stand-ins the four rows carried (R42-2 / R51-A / R52-1). Macros added for them: _RUNTIMESAVEENTITIES,
+//   _SETLEVELSCRIPT, _CTHINGMANAGER, _LEVELSUNLOAD, _LEVELUNLOADFLAGS, _LEVELPERSISTENCE (IsToKillOnLevelUnload), IS_THING_ALIVE,
+//   _GETCLASSLIST, CQuestManager + _ONDEACTIVATEENTITY, the STLport functors (landing def42) and stlport/fable_algorithm.h; the bodies above
+//   are unchanged and still byte-match.
+// 0x0137548C: the global bool read only here (initialised true in .data; no PDB data symbol bound; descriptive, rebuild/oracles/descriptive_names.tsv).
+extern bool g_bRuntimeSaveBinary;                                      // 0x0137548C (descriptive)
+
+void CThingManager::RuntimeSaveEntities(long section, const std::vector<CThing*>& things, bool gamePersistent)
+{
+    std::vector<CCharString> names;
+    SerialisingGameState = true;
+    if (gamePersistent) {
+        if (g_bRuntimeSaveBinary) {
+            CMemoryDataOutputStream stream;
+            stream.ReserveSize(0x2000);
+            SaveEntitiesBinary(stream, 2, things, names);
+            EntityRuntimePersistence.SetGamePersistentSaveData(section, stream.PeekData(), stream.GetLength());
+            CCharString noScript("");
+            EntityRuntimePersistence.SetGamePersistentScript(section, noScript);
+        } else {
+            CCharString script;
+            SaveEntitiesToScript(script, 2, things, names);
+            EntityRuntimePersistence.SetGamePersistentScript(section, script);
+            EntityRuntimePersistence.SetGamePersistentSaveData(section, 0, 0);
+        }
+    } else {
+        CCharString script;
+        SaveEntitiesToScript(script, 2, things, names);
+        EntityRuntimePersistence.SetLevelPersistentScript(section, script);
+    }
+    SerialisingGameState = false;
+}
+
 void CThingManager::RuntimeSaveGamePersistentEntitiesInLoadedMaps(bool binary)
 {
     for (long map = 1; map < WorldMap.GetNoMaps(); ++map) {
@@ -424,4 +477,55 @@ void CThingManager::RuntimeSaveGameHero(bool binary)
         }
         SerialisingGameState = false;
     }
+}
+
+// SaveThingsOnLevelReadyForUnloading 0x005252B0 (Ego_r 0x0052EF10 / FableWin 0x01D31E70): the source shape is FableWin's debug body
+//   (FableWin 0x01D31E70, every inline call visible): GetClassList, the VC6 for-scope `if (0) {} else for` loop (FableWin `xor eax,eax ; je ;
+//   jmp`, GOTCHAS hand3c), the FableWin-only inline flag accessors, IS_THING_ALIVE(pthing). The loop form is what makes VC7.1 call push_back
+//   0x00436C80 out of line at all three sites, as retail does (with a plain `for` the toDelete push_back is expanded in place). FableWin also
+//   carries a debug ASSERT on pthing's map number (thing_manager.cpp line 326) that retail compiles to nothing; it is left out (no byte
+//   change either way).
+void CThingManager::SaveThingsOnLevelReadyForUnloading(long level, bool saveThings, std::vector<CThing*>& toDelete)
+{
+    std::vector<CThing*> gameStateThings;
+    std::vector<CThing*> levelThings;
+    std::list<CClass*>& classes = GetClassList();
+    if (false) {} else for (std::list<CClass*>::iterator it = classes.begin(); it != classes.end(); ++it) {
+        CThing* pthing = static_cast<CThing*>(*it);
+        if (pthing->GetCurrentMapNumber() == level) {
+            if (!pthing->IsToKillOnLevelUnload()) {
+                pthing->OnNonKillingLevelUnload();
+                pthing->SetInLimbo(true);
+                CQuestManager::Get().OnDeactivateEntity(*pthing, true);
+            } else if (!pthing->IsGloballyLoaded() && (pthing->IsPersistOnUnloadWhenInLimbo() || !pthing->IsInLimbo())
+                       && pthing->IsDeletedOnOwnerLevelOutOfScope()) {
+                toDelete.push_back(pthing);
+                if (saveThings && IS_THING_ALIVE(pthing)) {
+                    if (pthing->IsGameStatePersisted())
+                        gameStateThings.push_back(pthing);
+                    else if (pthing->IsLevelPersistent())
+                        levelThings.push_back(pthing);
+                }
+            }
+        }
+    }
+    RuntimeSaveEntities(level, gameStateThings, true);
+    RuntimeSaveEntities(level, levelThings, false);
+}
+
+// OnLevelsUnload 0x00525CD0 / OnLevelUnload 0x00525D90: BEH51's header port (landing beh52 held_uLU), now on the real SaveThings body.
+void CThingManager::OnLevelsUnload(const std::vector<long>& levels, bool saveThings)
+{
+    std::vector<CThing*> things;
+    for (unsigned long i = 0; i < levels.size(); ++i)
+        SaveThingsOnLevelReadyForUnloading(levels[i], saveThings, things);
+    std::for_each(things.begin(), things.end(), std::mem_fun(&CThing::OnLevelUnload));
+    std::for_each(things.begin(), things.end(), std::bind2nd(std::mem_fun(&CThing::Kill), false));
+    UpdateDeaths();
+}
+
+void CThingManager::OnLevelUnload(long level, bool saveThings)
+{
+    std::vector<long> levels(1, level);
+    OnLevelsUnload(levels, saveThings);
 }

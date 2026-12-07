@@ -714,6 +714,14 @@ public:
     bool IsKillLocked() const { return KillLocked != 0; }
     bool IsGloballyLoaded() const { return GloballyLoaded != 0; }
     bool IsDeathPersistent() const { return DeathPersistent != 0; }
+#ifdef FABLE_RETAIL_CTHING_LEVELUNLOADFLAGS
+    // Opt-in (agent BEH53, row 0x005252B0 CThingManager::SaveThingsOnLevelReadyForUnloading): FableWin.pdb (one PDB)
+    // ?IsDeletedOnOwnerLevelOutOfScope@CThing@@QBE_NXZ (0x01D32230) and ?IsPersistOnUnloadWhenInLimbo@CThing@@QAE_NXZ (non-const,
+    // 0x01D32270), both emitted in thing_manager.obj right after SaveThingsOnLevelReadyForUnloading (FableWin 0x01D31E70); inline in
+    // retail, which tests +0x92 bits 0 / 6 in place (0x00525337 / 0x00525340). Bodies only: no layout change.
+    bool IsDeletedOnOwnerLevelOutOfScope() const { return DeletedOnOwnerLevelOutOfScope!=0; }
+    bool IsPersistOnUnloadWhenInLimbo() { return PersistOnUnloadWhenInLimbo!=0; }
+#endif
 #ifdef FABLE_RETAIL_CTHING_SETASDEATHPERSISTENT   // nested in FABLE_RETAIL_CTHING_STATEACCESS
     // Retail opt-in (Q18, row 0x009644F0 CAIStateGroup_StealStealableItem::OnReplace): FableWin.pdb ?SetAsDeathPersistent@CThing@@QAEXXZ,
     //   inline in retail (0x00964751 `or byte ptr [edi+93h],2` = DeathPersistent, bit 17 of the +0x91 run). Body only: no layout change.

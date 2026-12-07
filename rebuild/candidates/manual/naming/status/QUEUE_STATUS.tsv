@@ -702,7 +702,7 @@ line	tag	address	correct_symbol	status	other_spellings
 707	541	005bc4b2	?GetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QBEJXZ	closed	
 708	541	005bc4b6	?SetSelectedCategoryIndex@CTCInventoryBase@NInventory@@QAEXJ@Z	partial	?Set@T@@QAEXH@Z
 709	541	005bc4c4	?GetBuildingThing@CTCInventoryBase@NInventory@@QBEPAVCThing@@XZ	closed	
-710	541	005bd4ea	?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ	partial	?OpenInventory@CTCInventoryBase@@QAEXXZ || ?OpenInventory@CTCInventoryBase_Stats@@QAEXXZ || ?OpenInventory@CTCInventoryBase_Weapons@@QAEXXZ
+710	541	005bd4ea	?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ	partial	?OpenInventory@CTCInventoryBase@@QAEXXZ || ?OpenInventory@CTCInventoryBase_Weapons@@QAEXXZ
 711	541	0077dbc0	?GetQuestCards@CTCHeroCentre@@QBE_NAAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z	closed	
 712	541	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
 713	541	00623560	?_M_erase@?$_Rb_tree@PAVCThing@@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@U?$less@PAVCThing@@@3@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@2@@Z	partial	?Erase@CRetailTree_erase00623560@@QAEXPAUnode@1@@Z
@@ -7859,7 +7859,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9965	land1115gb	005b2efe	?insert_unique@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@2@@Z	closed	
 9966	land1115gb	005b31cf	?insert@?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@2@@Z	closed	
 9967	land1115gb	005bd597	?CloseInventory@CTCInventoryBase@NInventory@@UAEXXZ	closed	
-9968	land1115gb	005bfb96	?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z	partial	?Copy@CTCInventoryBase@@QAEXPBVCTCBase@@@Z || ?Copy@CTCInventoryBase@@UAEXPBU1@@Z
+9968	land1115gb	005bfb96	?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z	partial	?Copy@CTCInventoryBase@@UAEXPBU1@@Z
 9969	land1115gb	005e3ea0	?IsHeroControlledByPlayer@CTCQuestCompletionUI@@ABE_NXZ	closed	
 9970	land1115gb	00630d90	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBKVCCharString@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCCharString@@@std@@@2@@Z	closed	
 9971	land1115gb	00632d30	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBKVCCharString@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCCharString@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCCharString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCCharString@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVCCharString@@@2@0@Z	closed	
@@ -8512,7 +8512,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10659	land1117fu	0058119b	?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEIABQAX@Z	partial	?erase@?$_Rb_tree@ || ?erase@CMultiplierMap@@QAEKABQAX@Z
 10660	land1117fu	00800020	?UpdateActionSpeedMultiplier@CTCHaste@@AAEXXZ	partial	UpdateActionSpeedMultiplier
 10661	land1117fu	00464ace	?_M_insert_overflow@?$vector@KV?$allocator@K@std@@@std@@IAEXPAKABKABU__true_type@2@I_N@Z	partial	??$_M_insert_overflow@USScalarTag@@@CHandleVector@@QAEXPAKABKABUSScalarTag@@K_N@Z || ?InsertGrow_00464ace@CRetailVector_dword@@QAEXPAJABJABUSScalarTag@@K_N@Z || ?_M_insert_overflow@CULongArray@@QAEXPAKABKABU__true_type@@K_N@Z
-10662	land1117fu	005cdccb	?FrameUpdate@CTCInventoryStats@@UAEXXZ	no_binding	
+10662	land1117fu	005cdccb	?FrameUpdate@CTCInventoryStats@@UAEXXZ	closed	
 10663	land1117fu	004df86c	??0?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	partial	??0CLongLongMap@@QAE@XZ
 10664	land1117fu	004dd2b1	??1?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ	partial	??1CLongLongMap@@QAE@XZ
 10665	land1117fu	00a792e0	?ClearNodes@CNavQuadTree@@AAEXXZ	closed	
@@ -11002,7 +11002,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13896	PRIORITY def6	013b8a98	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	open	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?g_BoastList@@3PAUSListNode@@A || ?g_QuickAccessList@@3UCNodeList@@A || ?g_frontEndNodeList@@3UCNodeList@@A
 13897	PRIORITY beh4	008545f0	?Initialise@CCreatureAction_SpiritAttack@@UAEXXZ	closed	
 13898	PRIORITY def7	013b8a98	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	partial	?g_BoastList@@3PAUSListNode@@A || ?g_QuickAccessList@@3UCNodeList@@A || ?g_frontEndNodeList@@3UCNodeList@@A
-13899	PRIORITY def7	005c2a8e	??	open	??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z || ?AutoTinyFinishRead_005c2a8e@@YIXPAX0PAD@Z
+13899	PRIORITY def7	005c2a8e	??	open	??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z
 13900	PRIORITY beh5	006ceef0	?WantsNiceGift@CTCWife@@QAE_NXZ	closed	
 13901	PRIORITY beh5	006ced50	?GetAppearanceChangedNoticed@CTCWife@@QAE_NAAW4EWifeAppearanceCategories@@@Z	closed	
 13902	PRIORITY beh5	0062e0b0	??_GCCreatureAction_Talk@@UAEPAXI@Z	closed	
@@ -11215,4 +11215,4 @@ line	tag	address	correct_symbol	status	other_spellings
 14215	PRIORITY def39	005bfa44	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@ABEXAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@_N@Z	closed	
 14216	PRIORITY def39	0137ee78	?ItemIndex@CInputProcessQuickAccessItems@@0JA	closed	
 14220	PRIORITY def40	005bfa8e	?ConfiscateAllItems@CTCInventoryBase@NInventory@@QAEXXZ	partial	?ConfiscateAllItems@InventoryMethods@@QAEXXZ || ?DoIt@@YIXPAX@Z
-14231	PRIORITY def45	0057a28b	??_G	no_binding	
+14231	PRIORITY def46	0057a28b	??_G	no_binding	

@@ -8900,7 +8900,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00526f50	CUnprovenStringRecord_00526f50	CUnprovenStringRecord_00526f50	__thiscall	undefined	1	QuestData *	0	yes	accepted									
 00526fe0	CopyBackward_SNamedPair0C_00526fe0	_global	__fastcall	CEntry *	4	CEntry *,CEntry *,CEntry *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00527170	ScalarDeletingDestructor_COwner_00527170	_unattributed	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
-005271b0	func_005271b0	CThingFilter_IsValid	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted									
+005271b0	vcall{172}	CThing	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted									
 005271c0	func_005271c0	CThingFilter_IsValid	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece)					
 00527200	ReplaceAll	CCharString	unknown	undefined	0		0	yes	accepted									
 00527300	Alloc	CThingDeadCreature	unknown	undefined	0		0			discovered	gapscan							

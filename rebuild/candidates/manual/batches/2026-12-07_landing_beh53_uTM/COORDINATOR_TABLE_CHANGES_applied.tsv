@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?SaveThingList@CThingManager@@QAEXAAVCCharString@@JAAU?$CRetailVector@PAVCThing@@@@PAUCStringVector@@@Z	00521eb0	00522600	coordinator landing beh53: made-up second spelling of SaveEntitiesToScript; the ported owner unit no longer emits it
+delete	?SaveThingList@CThingManager@@QAEXAAVCCharString@@JAAU?$CRetailPtrVector@PAVCThing@@@@PAU?$CRetailVector@VCCharString@@@@@Z	00521eb0	00522880	coordinator landing beh53: as above

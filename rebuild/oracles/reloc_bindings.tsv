@@ -6601,8 +6601,8 @@ _wcscmp	00bfe94c	004fdab0
 ?FrameUpdate@CGameScriptThingManager@@QAEXXZ	007047d0	004b4490
 ?ResetPositionOfAllQuestCards@CQuestManager@@QAEXXZ	004afca0	004b4490
 ?erase@?$vector@M@@QAEPAMPAM0@Z	00440550	00d766c0
-?PrepareForLevelUnload_005271b0@CThing@@QAE_NXZ	005271b0	00525cd0
-?SaveThingsOnLevelReadyForUnloading@CThingManager@@QAEXJ_NPAUCThingVector@@@Z	005252b0	00525cd0
+??_9@$BKM@AE	005271b0	00525cd0
+?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	005252b0	00525cd0
 ??0CCategory@@QAE@ABU0@@Z	005c2086	005c2c65
 ?UninitializedCopy@@YIPAUCCategory@@PBU1@0PAU1@ABU__false_type@@@Z	005c2929	005c2c65
 ?UninitializedFillN@@YIPAUCCategory@@PAU1@KABU1@ABU__false_type@@@Z	005c2954	005c2c65
@@ -13142,8 +13142,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCOldFileFormatMapHeader8@@VCOldFileFormatMapHeader7@@@@SI?AV?$CCountedPointer@VCOldFileFormatMapHeader8@@@@PAX@Z	0051b940	0051c2f0
 ?DeleteData@?$CCountedPointer@VCFileFormatMapHeader@@@@SIXPAX@Z	0050cdd0	0051c2f0
 ?InsertGrow@CRetailVector_CRegion@@QAEXPAVCRegion@@ABV2@ABUSScalarTag@@K_N@Z	0051cf10	0051d200
-?SaveThingList@CThingManager@@QAEXAAVCCharString@@JAAU?$CRetailVector@PAVCThing@@@@PAUCStringVector@@@Z	00521eb0	00522600
-?SaveThingList@CThingManager@@QAEXAAVCCharString@@JAAU?$CRetailPtrVector@PAVCThing@@@@PAU?$CRetailVector@VCCharString@@@@@Z	00521eb0	00522880
 ?_M_insert_overflow@?$CResultVector@PAVCThingAICreature@@@@QAEXPAPAVCThingAICreature@@ABQAV2@ABU__true_type@@K_N@Z	00515cc0	0052b270
 ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	0052e580	0052eec0
 ?push_back@CComponentVector@NUISystem@@QAEXABQAVCComponent@2@@Z	00486024	0053fcd0
@@ -21407,7 +21405,7 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ?GetHeadPos@CTCLook@@ABE?AVC3DVector@@XZ	00751b30	00753380
 ?GetPNearestInterestingThing@CTCTargetingBase@@QBEPAVCThing@@XZ	007f5860	00753380
 ?Init@CAnimSet@@AAEXAAVCAnimateThing@@ABVCAnimInit@@M@Z	0070d1a0	0070d780
-??1CMemoryDataOutputStream@@QAE@XZ	00996b30	005239c0
+??1CMemoryDataOutputStream@@QAE@XZ	00996b30	006f92a0
 ?SetLevelPersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z	00523790	005239c0
 ?g_bRuntimeSaveBinary@@3_NA	0137548c	005239c0
 ??_ECTable@NUISystem@@UAEPAXI@Z	005540d0	00553fd0
@@ -33271,7 +33269,6 @@ _sc_fDefaultShortReverbCrossfeedGainMatrix	012bf088	00c75ce0
 ?GetAllDummyObjectNames@C3DMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	00a35b30	004bdb40
 ?erase@?$_Rb_tree@PAXU?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@U?$_Select1st@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXVCBulletTimeInfo@CBulletTimeManager@@@std@@@2@@std@@QAEIABQAX@Z	004c6b60	004c6140
 ?Get@CEngineManager@@SIAAU1@XZ	00436fb0	004feec0
-?OnLevelsUnload@CThingManager@@QAEXABUCLongArray@@_N@Z	00525cd0	004feec0
 ?OnRegionUnloaded@CQuestManager@@QAEXABVCCharString@@@Z	004afc30	004feec0
 ?UnloadAllMapsExceptPlayerPos@CWorldMap@@IAEXXZ	004ff390	00502500
 ?UnloadRegion@CWorldMap@@IAEXJ_N@Z	004feec0	00502500
@@ -33283,7 +33280,7 @@ _sc_fDefaultShortReverbCrossfeedGainMatrix	012bf088	00c75ce0
 ?AllocateMapThingUID@CWorldMap@@QAE_KJ@Z	004fb330	0051e100
 ?GFCalcThingUID@@YI_K_K0@Z	0051d990	0051e210
 ?OnDeactivateEntity@CQuestManager@@QAEXAAVCThing@@_N@Z	004afb00	005252b0
-?SavePersistentState@CThingManager@@QAEXJAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z	005239c0	005252b0
+?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z	005239c0	005252b0
 ?IS_THING_ALIVE@@YI_NABV?$CIntelligentPointer@VCThingAICreature@@@@@Z	004ab8f0	0065935e
 ?InitCreaturePosition@CThingAICreature@@QAEXXZ	006d5ac0	0065935e
 ?RequiresAutoPlacement@CThingAICreature@@QAE_NXZ	00833710	0065935e

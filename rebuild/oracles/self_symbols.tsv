@@ -798,7 +798,7 @@ address	symbol	status	leaf_given
 0044a570	??0CStringOwner_0044a570@@QAE@XZ	RELOCATION_MATCH	CStringOwner_0044a570
 0044a5a0	??0?$CIntelligentPointer@VCThingPlayerCreature@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0044ac20	@DeleteIfSet@4	MATCH	sub_0044ac20
-0044b120	??$__uninitialized_copy@PAVCCharString@@PAV1@@std@@YIPAVCCharString@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	__uninitialized_copy<CCharString *,CCharString *>
+0044b120	??$__uninitialized_copy@PAVCCharString@@PAV1@@std@@YIPAVCCharString@@PAV1@00ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_copy@PAVCCharString@@PAV1@@std@@YIPAVCCharString@@PAV1@00ABU__false_type@0@@Z
 0044b150	??$__uninitialized_fill_n@PAVCCharString@@IV1@@std@@YIPAVCCharString@@PAV1@IABV1@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n
 0044b620	?Release@?$CDefPointer@$$CBVCPlayerDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCPlayerDef@@@@QAEXXZ
 0044b7e0	?TransferIn@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableComponent@_K@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
@@ -4431,11 +4431,11 @@ address	symbol	status	leaf_given
 005215f0	?OnDeleteClass@CThingManager@@QAEXAAVCThing@@@Z	RELOCATION_MATCH	OnDeleteClass
 00521ae0	?LoadFromFile@CThingManager@@QAEXV?$CCountedPointer@VCAFile@@@@JV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@4@PAVCASuspendableProcess@@H@Z	RELOCATION_MATCH	?LoadFromFile@CThingManager@@QAEXV?$CCountedPointer@VCAFile@@@@JV?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@AAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@4@PAVCASuspendableProcess@@H@Z
 00522600	?SaveToScript@CThingManager@@QAEXAAVCCharString@@JAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	RELOCATION_MATCH	?SaveToScript@CThingManager@@QAEXAAVCCharString@@JAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
-00522880	?SaveMainPlayerCreatureState@CThingManager@@QAEXAAVCCharString@@@Z	RELOCATION_MATCH	SaveMainPlayerCreatureState
+00522880	?SaveMainPlayerCreatureState@CThingManager@@QAEXAAVCCharString@@@Z	RELOCATION_MATCH	?SaveMainPlayerCreatureState@CThingManager@@QAEXAAVCCharString@@@Z
 00523440	??1CThingManager@@UAE@XZ	RELOCATION_MATCH	??1CThingManager
-00523b40	?RuntimeSaveGameHero@CThingManager@@AAEX_N@Z	RELOCATION_MATCH	RuntimeSaveGameHero
-005252b0	?SaveThingsOnLevelReadyForUnloading@CThingManager@@QAEXJ_NPAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	SaveThingsOnLevelReadyForUnloading
-00525cd0	?OnLevelsUnload@CThingManager@@QAEXABUCLongVector@@_N@Z	RELOCATION_MATCH	OnLevelsUnload
+00523b40	?RuntimeSaveGameHero@CThingManager@@AAEX_N@Z	RELOCATION_MATCH	?RuntimeSaveGameHero@CThingManager@@AAEX_N@Z
+005252b0	?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+00525cd0	?OnLevelsUnload@CThingManager@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@_N@Z	RELOCATION_MATCH	?OnLevelsUnload@CThingManager@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@_N@Z
 00525df0	?Destroy@Pair@@QAEXXZ	RELOCATION_MATCH	CRegisteredMusicEntry>_>
 00525f10	??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 00525ff0	??0CStringOwner_00525ff0@@QAE@XZ	RELOCATION_MATCH	CStringOwner_00525ff0
@@ -4445,7 +4445,7 @@ address	symbol	status	leaf_given
 00526e40	??$__uninitialized_fill_n@PAUCEntry@CSharerParserOutputToDebugContextMapper@@IU12@@std@@YIPAUCEntry@CSharerParserOutputToDebugContextMapper@@PAU12@IABU12@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@
 00526fe0	?CopyBackward_SNamedPair0C_00526fe0@@YIPAUSNamedPair0C@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	RELOCATION_MATCH	CopyBackward_SNamedPair0C_00526fe0
 00527170	??_GCOwner_00527170@@QAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_COwner_00527170
-005271b0	?func_005271b0@CSlot43Owner_Retail@@QAEXXZ	MATCH	func_005271b0
+005271b0	??_9@$BKM@AE	MATCH	??_9@$BKM@AE
 005271c0	??0SFilterRecord_Retail@@QAE@_NABVCCharString@@JJ01@Z	RELOCATION_MATCH	func_005271c0
 00527200	?ReplaceAll@CCharString@@QAEXABV1@0@Z	RELOCATION_MATCH	?ReplaceAll@CCharString@@
 00527320	?Alloc@CThingObject@@SIPAVCClass@@XZ	RELOCATION_MATCH	?Alloc@CThingObject
@@ -29019,9 +29019,9 @@ address	symbol	status	leaf_given
 00b33390	?ProcessPrimitiveStats@CEnginePrimitiveRenderer@@QBEXABV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@W4EEnginePrimitiveStatIndex@@AAKAAV?$CArray@VCCharString@@@@@Z	RELOCATION_MATCH	ProcessPrimitiveStats
 00d773e0	?MonitorRegionPresence@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	RELOCATION_MATCH	MonitorRegionPresence
 00f2d6e0	?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
-00523cf0	?RuntimeSaveGamePersistentEntitiesInLoadedMaps@CThingManager@@AAEX_N@Z	RELOCATION_MATCH	RuntimeSaveGamePersistentEntitiesInLoadedMaps
-00521eb0	?SaveEntitiesToScript@CThingManager@@QAEXAAVCCharString@@JABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@4@@Z	RELOCATION_MATCH	SaveEntitiesToScript
-00522160	?SaveEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataOutputStream@@JABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@4@@Z	RELOCATION_MATCH	SaveEntitiesBinary
+00523cf0	?RuntimeSaveGamePersistentEntitiesInLoadedMaps@CThingManager@@AAEX_N@Z	RELOCATION_MATCH	?RuntimeSaveGamePersistentEntitiesInLoadedMaps@CThingManager@@AAEX_N@Z
+00521eb0	?SaveEntitiesToScript@CThingManager@@QAEXAAVCCharString@@JABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@4@@Z	RELOCATION_MATCH	?SaveEntitiesToScript@CThingManager@@QAEXAAVCCharString@@JABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@4@@Z
+00522160	?SaveEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataOutputStream@@JABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@4@@Z	RELOCATION_MATCH	?SaveEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataOutputStream@@JABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@4@@Z
 0099ef90	?Reserve@CCharString@@QAEXJ@Z	RELOCATION_MATCH	Reserve
 00981410	?AIAction_InteractWith@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingAICreature@@@@VCCharString@@H_N@Z	RELOCATION_MATCH	?AIAction_InteractWith@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@VCThingAICreature@@@@VCCharString@@H_N@Z
 0097e270	?SetThingToNotAvoid@CAIStateGroupBase@@IAEXPBVCThing@@@Z	RELOCATION_MATCH	?SetThingToNotAvoid@CAIStateGroupBase@@IAEXPBVCThing@@@Z
@@ -29353,3 +29353,4 @@ address	symbol	status	leaf_given
 005c18c6	??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z
 005c00a0	??1CTCInventoryBase@NInventory@@UAE@XZ	RELOCATION_MATCH	??1CTCInventoryBase@NInventory@@UAE@XZ
 0066e7a6	?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z	MATCH	?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z
+005239c0	?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z	RELOCATION_MATCH	?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z

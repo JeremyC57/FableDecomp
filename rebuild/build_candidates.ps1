@@ -219272,7 +219272,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005271b0'
-        Module = 'CThingFilter_IsValid'
+        Module = 'CThing'
         Source = '00/52/CThingFilterIsValid_func005271b0_005271b0.cpp'
         TestSource = '00/52/CThingFilterIsValid_func005271b0_005271b0_test.cpp'
         PassPattern = '005271b0_TEST PASS'

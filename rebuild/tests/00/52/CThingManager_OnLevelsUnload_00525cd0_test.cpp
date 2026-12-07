@@ -10,7 +10,7 @@ static const char* g_log[64]; static int g_logN = 0;
 class CThing {
 public:
     long Level; bool Ready; int Prepared; int Killed; bool KillArg;
-    bool PrepareForLevelUnload_005271b0() { ++Prepared; g_log[g_logN++] = "prepare"; return true; }
+    virtual void OnLevelUnload() { ++Prepared; g_log[g_logN++] = "prepare"; }   // slot 43 in retail (via the vcall thunk 0x005271B0)
     void Kill(bool immediately) { ++Killed; KillArg = immediately; g_log[g_logN++] = "kill"; }
 };
 struct CLongVector {
@@ -95,13 +95,13 @@ void CThingManager::OnLevelsUnload(const CLongVector& levels, bool flag)
     CThingVector things;
     for (unsigned long i = 0; i < levels.size(); ++i)
         SaveThingsOnLevelReadyForUnloading(levels[i], flag, &things);
-    for_each(things.begin(), things.end(), mem_fun(&CThing::PrepareForLevelUnload_005271b0));
+    for_each(things.begin(), things.end(), mem_fun(&CThing::OnLevelUnload));
     for_each(things.begin(), things.end(), bind2nd(mem_fun(&CThing::Kill), false));
     UpdateDeaths();
 }
 int main()
 {
-    static CThing t[4]; memset(t, 0, sizeof(t));
+    static CThing t[4]; for (int k = 0; k < 4; ++k) { t[k].Level = 0; t[k].Ready = false; t[k].Prepared = 0; t[k].Killed = 0; t[k].KillArg = false; }
     t[0].Level = 1; t[0].Ready = true; t[1].Level = 2; t[1].Ready = true; t[2].Level = 1; t[2].Ready = false; t[3].Level = 3; t[3].Ready = true;
     for (int i = 0; i < 4; ++i) g_things[i] = &t[i]; g_thingCount = 4;
     long levels[2] = { 1, 2 }; CLongVector lv; lv._M_start = levels; lv._M_finish = levels + 2; lv._M_end_of_storage = levels + 2;

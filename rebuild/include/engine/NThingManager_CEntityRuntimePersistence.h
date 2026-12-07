@@ -63,6 +63,11 @@ public:
     // Opt-in (row 0x00523CF0): Ego_r.pdb ?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z (0x005237F0, landed).
     void SetGamePersistentScript(long,const CCharString&);              // 0x005237F0
 #endif
+#ifdef FABLE_RETAIL_CENTITYRUNTIMEPERSISTENCE_SETLEVELSCRIPT
+    // Opt-in (agent BEH53, row 0x005239C0 CThingManager::RuntimeSaveEntities): Ego_r.pdb 0x0052E1C0 / FableWin.pdb 0x01D436A0
+    // ?SetLevelPersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z (retail 0x00523790, landed). Declaration only.
+    void SetLevelPersistentScript(long,const CCharString&);             // 0x00523790
+#endif
     const CCharString* GetLevelPersistentScript(long level) const {   // PDB QBEPBVCCharString@@J (Ego_r + FableWin); inline in 0x00522720
         if((unsigned long)level<LevelPersistentEntityScripts.size() && LevelPersistentEntityScripts[level].Valid)
             return &LevelPersistentEntityScripts[level].Script;

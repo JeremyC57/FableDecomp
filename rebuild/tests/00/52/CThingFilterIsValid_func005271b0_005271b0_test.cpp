@@ -1,7 +1,8 @@
 #include <cstdio>
-// Behaviour of func_005271b0 (0x005271B0): forwards to the object's virtual slot 43.
+// Behaviour of the vcall{172} thunk ??_9@$BKM@AE (0x005271B0): a call through the member pointer &CThing::OnLevelUnload reaches the
+// object's own slot-43 override (the thunk jumps through [vtbl+0ACh]).
 static int g_hits = 0;
-struct CSlot43Owner_Retail {
+struct CThing {
     virtual long v00() { return 0; }
     virtual long v01() { return 1; }
     virtual long v02() { return 2; }
@@ -45,13 +46,13 @@ struct CSlot43Owner_Retail {
     virtual long v40() { return 40; }
     virtual long v41() { return 41; }
     virtual long v42() { return 42; }
-    virtual void vfunc_43() { ++g_hits; }
-    void func_005271b0();
+    virtual void OnLevelUnload() { }                       // slot 43
 };
-void CSlot43Owner_Retail::func_005271b0() { vfunc_43(); }
+struct CDerivedThing : CThing { virtual void OnLevelUnload() { ++g_hits; } };
 int main()
 {
-    CSlot43Owner_Retail o; o.func_005271b0(); o.func_005271b0();
+    void (CThing::*f)() = &CThing::OnLevelUnload;          // the member pointer is the vcall thunk
+    CDerivedThing d; CThing* o = &d; (o->*f)(); (o->*f)();
     if (g_hits != 2) { std::printf("005271b0_TEST FAIL\n"); return 1; }
     std::printf("005271b0_TEST PASS\n"); return 0;
 }

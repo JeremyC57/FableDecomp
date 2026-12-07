@@ -1,0 +1,6 @@
+address	note
+004afb00	CQuestManager::OnDeactivateEntity's self row models CQuestManager locally; engine/CQuestManager.h now declares the member (uTM `_ONDEACTIVATEENTITY`): re-port onto the header (lead, not done)
+004c7cf0	CThing::OnKill declares a local CQuestManager / CTBaseSingletonNoDefaultAlloc with OnDeactivateEntity; the header now carries both: re-port (lead, not done)
+00523790	SetLevelPersistentScript's self row models CEntityRuntimePersistence locally; the shared header now declares it (uTM `_SETLEVELSCRIPT`): re-port (lead, not done)
+005237f0	SetGamePersistentScript: same local CEntityRuntimePersistence model; the header declares it (`_SETGAMESCRIPT`, landed): re-port (lead, not done)
+00523910	SetGamePersistentSaveDataCompressed: same local model (header has `ENTITY_LOAD_BINARY_PASS30`): re-port (lead, not done)

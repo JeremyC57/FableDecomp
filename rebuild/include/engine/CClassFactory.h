@@ -75,6 +75,12 @@ protected:
     // Opt-in (row 0x00523CF0 CThingManager::RuntimeSaveGamePersistentEntitiesInLoadedMaps): Ego_r.pdb ClassList is std::list<CClass*>
     // (STLport 4.6: one node pointer, same 4 bytes); the row walks it (`mov ecx,[edi+18h] ; mov eax,[ecx]`).
     std::list<CClass*> ClassList;                                       // +18
+#ifdef FABLE_RETAIL_CCLASSFACTORY_GETCLASSLIST
+    // Opt-in (agent BEH53, row 0x005252B0 CThingManager::SaveThingsOnLevelReadyForUnloading): FableWin.pdb (one PDB)
+    // ?GetClassList@CClassFactory@@IAEAAV?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@XZ (protected; FableWin 0x01D317F0, called
+    // once at 0x01D31EAD); inline in retail (the row reads +0x18 in place, 0x005252BE). Body only: no layout change.
+    std::list<CClass*>& GetClassList() { return ClassList; }
+#endif
 #else
     unsigned long ClassList[1]; // std::list<CClass*> +18
 #endif

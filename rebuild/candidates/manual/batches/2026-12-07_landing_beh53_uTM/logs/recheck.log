@@ -1,0 +1,59 @@
+addr       parity           behav  name
+0044b120   RELOCATION_MATCH PASS   __uninitialized_copy<CCharString*, CCharString*>
+004feec0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CNavigatorManager (engine/CNavigatorManager.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+004feec0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+004feec0   RELOCATION_MATCH PASS   UnloadRegion
+00521eb0   RELOCATION_MATCH PASS   SaveEntitiesToScript
+00522160   RELOCATION_MATCH PASS   SaveEntitiesBinary
+00522600   RELOCATION_MATCH PASS   SaveToScript
+00522880   RELOCATION_MATCH PASS   SaveMainPlayerCreatureState
+005239c0   RELOCATION_MATCH PASS   RuntimeSaveEntities
+00523b40   RELOCATION_MATCH PASS   RuntimeSaveGameHero
+00523cf0   RELOCATION_MATCH PASS   RuntimeSaveGamePersistentEntitiesInLoadedMaps
+005252b0   RELOCATION_MATCH PASS   SaveThingsOnLevelReadyForUnloading
+00525cd0   WARN RELOC_NAME: ??_9@$BKM@AE -> 005271b0 labelled 'CThing::vcall{172}'
+00525cd0   RELOCATION_MATCH PASS   OnLevelsUnload
+00525d90   RELOCATION_MATCH PASS   OnLevelUnload
+005271b0   WARN STANDIN_LEAF ??_9@$BKM@AE (catalog CThing::vcall{172}; names another function)
+005271b0   MATCH            PASS   vcall{172}
+00528040   MATCH            PASS   __distance
+00528090   MATCH            PASS   __advance
+0052b6a0   RELOCATION_MATCH PASS   _M_range_insert
+
+WINS: 16
+  0044b120 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCCharString@@PAV1@@std@@YIPAVCCharString@@PAV1@00ABU__false_type@0@@Z
+  004feec0 RELOCATION_MATCH CWorldMap::?UnloadRegion@CWorldMap@@IAEXJ_N@Z
+  00521eb0 RELOCATION_MATCH CThingManager::?SaveEntitiesToScript@CThingManager@@QAEXAAVCCharString@@JABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@4@@Z
+  00522160 RELOCATION_MATCH CThingManager::?SaveEntitiesBinary@CThingManager@@QAEXAAVCMemoryDataOutputStream@@JABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@4@@Z
+  00522600 RELOCATION_MATCH CThingManager::?SaveToScript@CThingManager@@QAEXAAVCCharString@@JAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z
+  00522880 RELOCATION_MATCH CThingManager::?SaveMainPlayerCreatureState@CThingManager@@QAEXAAVCCharString@@@Z
+  005239c0 RELOCATION_MATCH CThingManager::?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z
+  00523b40 RELOCATION_MATCH CThingManager::?RuntimeSaveGameHero@CThingManager@@AAEX_N@Z
+  00523cf0 RELOCATION_MATCH CThingManager::?RuntimeSaveGamePersistentEntitiesInLoadedMaps@CThingManager@@AAEX_N@Z
+  005252b0 RELOCATION_MATCH CThingManager::?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
+  00525cd0 RELOCATION_MATCH CThingManager::?OnLevelsUnload@CThingManager@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@_N@Z
+  00525d90 RELOCATION_MATCH CThingManager::?OnLevelUnload@CThingManager@@QAEXJ_N@Z
+  005271b0 MATCH CThing::??_9@$BKM@AE
+  00528040 MATCH std::??$__distance@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@0@0ABUinput_iterator_tag@0@@Z
+  00528090 MATCH std::??$__advance@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@I@std@@YAXAAU?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@0@IABUbidirectional_iterator_tag@0@@Z
+  0052b6a0 RELOCATION_MATCH std::vector<CCharString>::??$_M_range_insert@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEXPAVCCharString@@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@1@1ABUbidirectional_iterator_tag@1@@Z
+# ---- includers of the landed files
+addr       parity           behav  name
+0049b180   RELOCATION_MATCH PASS   __copy_backward_ptrs<CCharString*, CCharString*>
+00523860   RELOCATION_MATCH PASS   SetGamePersistentSaveData
+00527fc0   RELOCATION_MATCH PASS   _Const_traits<CCharString>>,CCharString *>
+00528140   RELOCATION_MATCH PASS   _Const_traits<CCharString>>,CCharString *,int>
+
+WINS: 4
+  0049b180 RELOCATION_MATCH std::??$__copy_backward_ptrs@PAVCCharString@@PAV1@@std@@YIPAVCCharString@@PAV1@00ABU__false_type@0@@Z
+  00523860 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::?SetGamePersistentSaveData@CEntityRuntimePersistence@NThingManager@@QAEXJPBXK@Z
+  00527fc0 RELOCATION_MATCH std::??$__uninitialized_copy@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@PAVCCharString@@@std@@YIPAVCCharString@@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@0@0PAV1@ABU__false_type@0@@Z
+  00528140 RELOCATION_MATCH std::??$__copy@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@std@@PAVCCharString@@H@std@@YIPAVCCharString@@U?$_Rb_tree_iterator@VCCharString@@U?$_Const_traits@VCCharString@@@std@@@0@0PAV1@ABUinput_iterator_tag@0@PAH@Z

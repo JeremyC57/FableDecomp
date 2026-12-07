@@ -236,6 +236,25 @@ public:
     // (retail 0x0051EAB0, landed).
     void PreparePrimitivesForEngine(const CEnginePrimitivePrepareInfo& info);   // 0x0051EAB0
 #endif
+#ifdef FABLE_RETAIL_CTHINGMANAGER_LEVELSUNLOAD
+public:
+    // BEH51 add-only opt-in (rows 0x00525CD0 / 0x00525D90 / 0x005252B0): Ego_r.pdb / FableWin.pdb
+    // ?OnLevelsUnload@CThingManager@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@_N@Z (Ego_r 0x0052F080, FableWin 0x01D31BD0; retail 0x00525CD0),
+    // ?OnLevelUnload@CThingManager@@QAEXJ_N@Z (Ego_r 0x0052FBD0, FableWin 0x01D31B50; retail 0x00525D90) and the private
+    // ?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z (Ego_r
+    // 0x0052EF10, FableWin 0x01D31E70; retail 0x005252B0). Declarations only: no layout change.
+    void OnLevelsUnload(const std::vector<long>& levels, bool saveThings);   // 0x00525CD0
+    void OnLevelUnload(long level, bool saveThings);                        // 0x00525D90
+private:
+    void SaveThingsOnLevelReadyForUnloading(long level, bool saveThings, std::vector<CThing*>& toDelete);   // 0x005252B0
+public:
+#endif
+#ifdef FABLE_RETAIL_CTHINGMANAGER_RUNTIMESAVEENTITIES
+    // Opt-in (agent BEH53, row 0x005239C0): Ego_r.pdb 0x0052E3A0 / FableWin.pdb 0x01D34740
+    // ?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z (public; retail 0x005239C0).
+    // Declaration only: no layout change.
+    void RuntimeSaveEntities(long section, const std::vector<CThing*>& things, bool gamePersistent);   // 0x005239C0
+#endif
 #ifdef FABLE_RETAIL_CTHINGMANAGER_PEEKPLAYERMANAGER
     // Opt-in (wf14, row 0x004C9920 CThing::IsAffectedByBulletTime): FableWin.pdb ?PeekPlayerManager@CThingManager@@QBEABVCPlayerManager@@XZ
     // (0x01CF6220) / ?GetPlayerManager@CThingManager@@QAEAAVCPlayerManager@@XZ (0x01CF6260), inline in retail (`mov ecx,[ecx+30h]`

@@ -1,0 +1,4 @@
+address	name	evidence
+005252b0	CThingManager::SaveThingsOnLevelReadyForUnloading	Landed self (PDB), landing_beh53_uTM
+00525cd0	CThingManager::OnLevelsUnload	Landed self (PDB), landing_beh53_uTM
+005271b0	CThing::`vcall'{172}	Landed self (VC7.1 vcall thunk ??_9@$BKM@AE for CThing slot 43), landing_beh53_uTM

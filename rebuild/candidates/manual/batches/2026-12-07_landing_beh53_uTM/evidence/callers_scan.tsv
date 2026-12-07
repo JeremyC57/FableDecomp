@@ -1,0 +1,9 @@
+symbol	retail_address	caller_site	caller_row	binds_new
+?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z	005239c0	005253a9	005252b0	yes (this run; was the stand-in ?SavePersistentState@CThingManager@@QAEXJAAV...)
+?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z	005239c0	005253b7	005252b0	yes (same)
+?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	005252b0	00525d12	00525cd0	yes (this run)
+??_9@$BKM@AE	005271b0	00525d37	00525cd0	yes (this run)
+?OnLevelsUnload@CThingManager@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@_N@Z	00525cd0	004feefc	004feec0	yes (this run; was the made-up CLongArray spelling)
+?OnLevelsUnload@CThingManager@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@_N@Z	00525cd0	00525dc4	00525d90	yes
+?OnLevelUnload@CThingManager@@QAEXJ_N@Z	00525d90	004fee55	004fede0	unchanged (self not respelt)
+imm32: no pointer to 005239c0 005252b0 00525cd0 005271b0 00525d90 anywhere in the image (immrefs.py)

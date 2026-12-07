@@ -1,0 +1,13 @@
+0049b180.obj ??_7CCompressorZlib@@6B@ retail 01245974 slots 8 BAD notes 0
+  0 OK 0052ae40 ??_ECCompressorZlib@@UAEPAXI@Z ??_G bytes EQ (30)
+  7 BAD 00a3abe0 ?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z want ?Decompress@CCompressorZlib_Retail@@UAEXPBUSCompressedBlock@@KPAXKPAUSCompressedBlockInfo@@@Z
+00523860.obj ??_7CCompressorZlib@@6B@ retail 01245974 slots 8 BAD notes 0
+  0 OK 0052ae40 ??_ECCompressorZlib@@UAEPAXI@Z ??_G bytes EQ (30)
+  7 BAD 00a3abe0 ?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z want ?Decompress@CCompressorZlib_Retail@@UAEXPBUSCompressedBlock@@KPAXKPAUSCompressedBlockInfo@@@Z
+00528140.obj ??_7CCompressorZlib@@6B@ retail 01245974 slots 8 BAD notes 0
+  0 OK 0052ae40 ??_ECCompressorZlib@@UAEPAXI@Z ??_G bytes EQ (30)
+  7 BAD 00a3abe0 ?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z want ?Decompress@CCompressorZlib_Retail@@UAEXPBUSCompressedBlock@@KPAXKPAUSCompressedBlockInfo@@@Z
+00527fc0.obj ??_7CCompressorZlib@@6B@ retail 01245974 slots 8 BAD notes 0
+  0 OK 0052ae40 ??_ECCompressorZlib@@UAEPAXI@Z ??_G bytes EQ (30)
+  7 BAD 00a3abe0 ?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z want ?Decompress@CCompressorZlib_Retail@@UAEXPBUSCompressedBlock@@KPAXKPAUSCompressedBlockInfo@@@Z
+GATE2 BAD

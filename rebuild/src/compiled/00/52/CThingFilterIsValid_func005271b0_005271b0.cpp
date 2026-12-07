@@ -1,58 +1,37 @@
-// CThingFilter_IsValid::func_005271b0() -- forward to the object's own virtual slot 43
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005271B0, length 8 bytes (16 with padding). Caller 0x00525D37 (a loop over
-// an array of object pointers). The catalogue row 005271b0 (70 bytes) held this body and the record constructor at
-// 0x005271C0 (skipped ledger, chunk 904); its manifest class CThingFilter_IsValid is propagated (the real owner carries
-// at least 44 virtual slots), so the class is modelled locally under that name.
-// Shape: `mov eax,[ecx] ; jmp [eax+0ACh]`.
-struct CSlot43Owner_Retail {
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual void v30();
-    virtual void v31();
-    virtual void v32();
-    virtual void v33();
-    virtual void v34();
-    virtual void v35();
-    virtual void v36();
-    virtual void v37();
-    virtual void v38();
-    virtual void v39();
-    virtual void v40();
-    virtual void v41();
-    virtual void v42();
-    virtual void vfunc_43();                   // slot 43 (+0xac)
-    void func_005271b0();
-};
+// [thunk]: __fastcall 'vcall'{172,{flat}}' -- compiler-generated vcall thunk for the member pointer &CThing::OnLevelUnload (CThing vftable slot 43): jump through [this->vtbl+0ACh]
+// Leaf: ??_9@$BKM@AE
+// Flags:
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005271B0, 8 bytes: `mov eax,[ecx] ; jmp [eax+0ACh]` (then int3 padding). The only copy of these
+//   bytes in Fable.exe (a scan of the image for 8B 01 FF A0 AC 00 00 00 finds one function start).
+// Identity (two sources): (1) CThingManager::OnLevelsUnload 0x00525CD0 runs for_each(things, mem_fun(&CThing::OnLevelUnload)) and calls
+//   0x005271B0 directly from the inlined mem_fun_t (0x00525D37); CThing vftable 0x01239ABC slot 43 (+0xAC) is 0x004C77D0
+//   ?OnLevelUnload@CThing@@UAEXXZ (Ego_r 0x004C9DC0 / FableWin 0x01CF9C00), so the member pointer is a virtual's and VC7.1 emits this
+//   thunk for it; (2) the compiled reproduction: a TU on the shared headers that takes &CThing::OnLevelUnload emits ??_9@$BKM@AE with
+//   these bytes (EQ), and so does 0x00525CD0's row. Ego_d.pdb carries a CThing vcall thunk too (??_9CThing@@$BLI@AE, +0xB8 in the debug
+//   vftable). VC7.1 names __fastcall vcall thunks without the class (`??_9@$B<offset>@AE`, the landed 0x0043E420 ??_9@$BA@AE precedent),
+//   so the symbol is ??_9@$BKM@AE (0xAC). Was the made-up CSlot43Owner_Retail::func_005271b0 (row) and CThing::PrepareForLevelUnload_005271b0
+//   (the 0x00525CD0 caller's spelling).
+// TU (agent BEH52, landing beh51 ruling R51-A; the R48-3 helper form): the thunk is a pick-any COMDAT that every TU taking the member
+//   pointer emits (retail keeps thing_manager.obj's copy, past OnLevelsUnload 0x00525CD0). Its bytes depend on nothing but CThing's slot
+//   order, so this row takes the member pointer in an unnamed-namespace helper (internal, no address) under 0x00525CD0's headers and macros
+//   instead of including 0x00525CD0's row: the object then holds this thunk and none of 0x00525CD0's same-TU SaveThings stand-in.
+#define FABLE_RETAIL_STLP_MEM_FUN_PTR
+#define FABLE_RETAIL_STLP_MEM_FUN1_PTR
+#define FABLE_RETAIL_STLP_BIND2ND
+#define FABLE_RETAIL_STLP_FOR_EACH_BODY
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#include "engine/CThing.h"
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CTHINGMANAGER
+#define FABLE_RETAIL_CTHINGMANAGER_LEVELSUNLOAD
+#include "engine/CThingManager.h"
 
-void CSlot43Owner_Retail::func_005271b0()
+namespace {
+typedef void (CThing::*CThingVoidMember)();
+CThingVoidMember TakeOnLevelUnloadMemberPointer()
 {
-    vfunc_43();
+    return &CThing::OnLevelUnload;
+}
 }

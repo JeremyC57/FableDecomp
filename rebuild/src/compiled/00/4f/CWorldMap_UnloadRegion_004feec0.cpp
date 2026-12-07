@@ -1,6 +1,10 @@
 // CWorldMap::UnloadRegion(long region, bool b) -- unloads every map of a region: tells the quest manager and the thing manager, then for each loaded map clears its active flag, removes it from the engine and the loaded-map list and releases the map; then drops each map from the thing-map manager and the navigator, clears the loaded region and posts the region-unloaded message
 // Leaf: ?UnloadRegion@CWorldMap@@IAEXJ_N@Z
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+// Respell (agent BEH51, 2026-12-07, T3 nf310 0x00525CD0): the region's map list is the shared engine/CArray.h CArray<long> (a public
+//   STLport vector<long>, the same 12 bytes) instead of the local CLongArray, so the OnLevelsUnload call binds the Ego_r / FableWin
+//   ?OnLevelsUnload@CThingManager@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@_N@Z (0x00525CD0's self) instead of the made-up
+//   ?OnLevelsUnload@CThingManager@@QAEXABUCLongArray@@_N@Z. LoadedMaps keeps the local CLongArray (its Erase / Find shape). Bytes unchanged.
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004FEEC0, 444 bytes (+ int3 padding), `ret 8`. PDB ?UnloadRegion@CWorldMap@@IAEXJ_N@Z.
 // Callees: the quest manager (global 0x013B89FC) OnRegionUnloaded 0x004AFC30 (const CCharString&), CWorld virtual slot 3
@@ -86,13 +90,13 @@ struct CMapInfo {                                            // 0x48 bytes
     bool                  Activated;                         // +0x26
     unsigned char         _rest[0x21];                       // +0x27 .. +0x48
 };
+#include "engine/CArray.h"
 struct CRegion {                                             // 0x58 bytes
-    CLongArray    Maps;                                      // +0x00
+    CArray<long>  Maps;                                      // +0x00
     unsigned char _pad0c[0x0c];
     CCharString   Name;                                      // +0x18
     unsigned char _rest[0x58 - 0x1c];
 };
-#include "engine/CArray.h"
 
 class CQuestManager { public:
     void OnRegionUnloaded(const CCharString& region);      // 0x004AFC30
@@ -104,7 +108,7 @@ struct CEngineManager {
     void SetMapAsUnloaded(long map);                                // 0x00640430
 };
 struct CThingManager {
-    void OnLevelsUnload(const CLongArray& maps, bool b);     // 0x00525CD0
+    void OnLevelsUnload(const std::vector<long>& maps, bool b);     // 0x00525CD0
 };
 struct CThingMapManager {
     void RemoveGameMap(long map);                            // 0x00638340
@@ -151,7 +155,7 @@ public:
 
 void CWorldMap::UnloadRegion(long region, bool b)
 {
-    CLongArray& maps = Regions[region].Maps;
+    CArray<long>& maps = Regions[region].Maps;
     RegionUnloading = true;
     CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().OnRegionUnloaded(Regions[region].Name);
     World->GetThingManager()->OnLevelsUnload(maps, b);

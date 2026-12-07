@@ -123,6 +123,13 @@ private:
 }
 #endif
 class CQuestManager : public CTBaseSingletonNoDefaultAlloc<CQuestManager> {
+#ifdef FABLE_RETAIL_CQUESTMANAGER_ONDEACTIVATEENTITY
+public:
+    // Opt-in (agent BEH53, row 0x005252B0): Ego_r.pdb 0x004B5100 / FableWin.pdb 0x01C5DD30
+    // ?OnDeactivateEntity@CQuestManager@@QAEXAAVCThing@@_N@Z (retail 0x004AFB00, landed). Declaration only.
+    void OnDeactivateEntity(CThing& thing, bool levelUnloading);        // 0x004AFB00
+private:
+#endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_ONREGIONLOADED
 public:
     // Opt-in (Account B, row 0x00500540 CWorldMap::LoadRegion): Ego_r.pdb 0x004B5200 and FableWin.pdb 0x01C5E290
