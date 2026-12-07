@@ -107,8 +107,9 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
 - **Running:** DEF49 (brief `BRIEF_DEF49.md`): R48-2 (the CSpecialEffectsDef ??_G retail form), R48-3 (port the CActionParam emitters first), 0x0045C91D, 0x005BF77D, the narrow ports, nf308, campaign runs 4-5.
-  BEH56 (brief `BRIEF_BEH56.md`): R55-4's inflate statics, the nf283 binders 0x00B2C8E0 / 0x0055D070, the R522_7 leads, 0x005248B0,
-  BEH50's eight vftable leads, the 0x00859A20 FinishAction callers, then the scope-4 leads and the pool (57).
+  BEH56 (brief `BRIEF_BEH56.md`), redirected 2026-12-07 (owner: "one on naming, one on the 58"): the 58 unlanded tier-1 rows
+  (`$S/w23/tier1_left.tsv`: the 57 BEH pool rows + 0x009D8690 MicroThreadReturn), batch by batch. The DEF lane carries naming; the
+  `PRIORITY beh56` naming lines wait until the 58 are done.
 - **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,
   relocations included, to one a landed object already carries (RN-DEF6-1, RN-DEF3-4, RN-DEF4-2); a leaf-referenced NEQ copy holds a row
   even for a spelling-only change (RN-W2B-1, RN-DEF3-1, RN-DEF4-1). land_check `land` writes rows before TABLE_CHANGES (GOTCHAS). Every `??_7` a row emits, base vftables
