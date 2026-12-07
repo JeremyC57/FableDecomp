@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005c0436   RELOCATION_MATCH PASS   allocate
+
+WINS: 1
+  005c0436 RELOCATION_MATCH std::allocator<NInventory::CItem>::?allocate@?$allocator@VCItem@NInventory@@@std@@QAEPAVCItem@NInventory@@IPBX@Z

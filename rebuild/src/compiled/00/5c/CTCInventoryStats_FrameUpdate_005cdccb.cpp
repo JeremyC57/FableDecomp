@@ -1,4 +1,8 @@
 // CTCInventoryStats::FrameUpdate() -- counts the creatures the hero killed last frame: walks the owner's entity-event list and, for every kill event (type 0x22) stamped with the previous world frame, bumps that creature's entry in CreaturesKilled (inserting it at 1)
+// Leaf: ?FrameUpdate@CTCInventoryStats@@UAEXXZ
+// Respell (agent DEF45, 2026-12-07, the 0x005CD2FE destructor's vftable): the self moves to the Ego_r + FableWin public virtual spelling
+//   (the global class of engine/CTCInventoryStats.h): the row-local class leaves namespace NInventory and the method is declared virtual
+//   (the vptr takes the +0x00 word). Narrow: the leaf bytes and every other spelling are unchanged; it fails strict headers exactly as at HEAD.
 // Inline-budget: __declspec(noinline) through FABLE_RETAIL_STLP_TREE_MFIND_NOINLINE -- retail calls the map<unsigned long,long> _M_find
 //   COMDAT 0x005D83B3 out of line with its body visible (the job of the old same-TU stand-in); recheck_final.log RELOCATION_MATCH PASS.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
@@ -102,13 +106,11 @@ class CWorld { public:
 };
 enum { ENTITY_EVENT_CREATURE_KILLED = 0x22 };
 
-namespace NInventory {
-struct CTCInventoryStats {
-    unsigned char _pad00[0x04];
+class CTCInventoryStats { public:
+    virtual void FrameUpdate();                      // slot 9 (the vptr is +0x00)
     CThing*       ParentThing;                       // +0x04
     unsigned char _pad08[0x134 - 0x08];
     std::map<unsigned long, long> CreaturesKilled;     // +0x134
-    void FrameUpdate();
 };
 void CTCInventoryStats::FrameUpdate()
 {
@@ -129,5 +131,4 @@ void CTCInventoryStats::FrameUpdate()
             }
         }
     }
-}
 }

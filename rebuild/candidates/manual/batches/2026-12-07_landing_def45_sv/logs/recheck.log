@@ -1,0 +1,21 @@
+addr       parity           behav  name
+005ccf86   RELOCATION_MATCH PASS   OpenInventory
+005cd074   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005cd074   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005cd074   RELOCATION_MATCH PASS   ConstructScreen
+005cdc1c   RELOCATION_MATCH PASS   Copy
+005cdccb   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005cdccb   WARN SHARED_HEADER_AVAILABLE CTCEntityEvents (engine/CTCEntityEvents.h)
+005cdccb   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+005cdccb   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005cdccb   RELOCATION_MATCH PASS   FrameUpdate
+005d8797   MATCH            PASS   OnItemSelected
+0066e7a6   MATCH            PASS   Copy
+
+WINS: 6
+  005ccf86 RELOCATION_MATCH CTCInventoryStats::?OpenInventory@CTCInventoryStats@@UAEXXZ
+  005cd074 RELOCATION_MATCH CTCInventoryStats::?ConstructScreen@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  005cdc1c RELOCATION_MATCH CTCInventoryStats::?Copy@CTCInventoryStats@@UAEXABVCTCBase@@@Z
+  005cdccb RELOCATION_MATCH CTCInventoryStats::?FrameUpdate@CTCInventoryStats@@UAEXXZ
+  005d8797 MATCH CTCInventoryStats::?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z
+  0066e7a6 MATCH NHeroInformationScreens::CBase::?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z

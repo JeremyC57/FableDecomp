@@ -1,0 +1,3 @@
+address	from	to	why
+005c00a0	split_fixable	agree_pdb	its last made-up binder ??1CTCInventoryBase_Retail@@UAE@XZ (witness 005cd2fe, ported here) deleted
+01254adc	split_unknown	split_fixable	the CTCInventoryStats primary vftable: the made-up _Retail line replaced by the Ego_d name; the ctor 0x005CD2A6's ??_7CTCInventoryStats@@6BCTCInventoryBase@@@ line remains (NAME_FIXES)

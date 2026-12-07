@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005c0436	ACCEPT	?allocate@CRetailAllocator_20@@QAEPAUelement@1@KPBX@Z	?allocate@?$allocator@VCItem@NInventory@@@std@@QAEPAVCItem@NInventory@@IPBX@Z	respell: explicit instantiation of allocator<NInventory::CItem>::allocate, the spelling the table already binds (witness 005c276c); strict RELOCATION_MATCH PASS

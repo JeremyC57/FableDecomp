@@ -1,0 +1,51 @@
+# R41-1 census (agent DEF45) for runs ic / mc / al: 1,957 landed rows (sources including NInventory_CTCInventoryBase.h / CTCInventory*.h / CCategory.h or naming CItemVector, CCategoryVector, AutoTiny, CRetailAllocator, vector<CItem|CCategory>, CTCInventory::Copy), compiled with catalog flags (census2.py), 0 CLFAIL.
+# symbol index (D = defines code, U = references):
+#     0	?Copy@CTCInventory@@UAEXABVCTCBase@@@Z
+#     1	?Copy@CTCInventory@@QAEXPBVCTCBase@@@Z
+#     2	?Copy@CTCInventoryBase@@QAEXPBVCTCBase@@@Z
+#     3	?_M_clear@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXXZ
+#     4	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z
+#     5	?AutoTinyFinishRead_005c2a8e@@YIXPAX0PAD@Z
+#     6	?allocate@?$allocator@VCItem@NInventory@@@std@@QAEPAVCItem@NInventory@@IPBX@Z
+#     7	?allocate@CRetailAllocator_20@@QAEPAUelement@1@KPBX@Z
+00/47/CActiveFile_OnReadFinished_00471a4f.cpp	D:4	U:
+00/47/CActiveFile_OnReadFinished_004773ce.cpp	D:4	U:
+00/47/CActiveFile_OnReadFinished_00478469.cpp	D:4	U:
+00/47/CActiveFile_OnReadFinished_004786ac.cpp	D:4	U:
+00/47/CEnvironmentThemeDefVector_clear_00473023.cpp	D:4	U:
+00/49/CActiveFile_OnReadFinished_004940e3.cpp	D:4	U:
+00/49/CRetailAllocator20_allocate_00493503.cpp	D:7	U:
+00/4d/CActiveFile_OnReadFinished_004df88a.cpp	D:4	U:
+00/4d/CActiveFile_OnReadFinished_004df907.cpp	D:4	U:
+00/4d/CActiveFile_OnReadFinished_004dfa66.cpp	D:4	U:
+00/4d/stdvectorCCardPositionsDefstdallocatorCCardPositionsDef_vector_004dfa12.cpp	D:4	U:
+00/4e/CActiveFile_OnReadFinished_004e1b08.cpp	D:4	U:
+00/4e/CActiveFile_OnReadFinished_004e40a0.cpp	D:4	U:
+00/4e/CActiveFile_OnReadFinished_004eb80e.cpp	D:4	U:
+00/4e/CVectorMaplongCIntelligentPointerCThingCKeyPairCompareLesslongCIntelligentPointe_CVectorMap_004e34ec.cpp	D:4	U:
+00/4e/stdvectorstdpairNHitLocationsCHitLocationlongstdallocatorstdpairNHitLocationsCHi_vector_004e6dd2.cpp	D:4	U:
+00/58/CTCInventory_Copy_00583a6d.cpp	D:1	U:2
+00/59/CActiveFile_OnReadFinished_00594c10.cpp	D:4	U:
+00/5b/CActiveFile_OnReadFinished_005bc0a3.cpp	D:4	U:
+00/5b/stdvectorCDefPointerCThingBaseDefconststdallocatorCDefPointerCThingBaseDefconst_vector_005b31ac.cpp	D:4	U:
+00/5b/stdvectorstdvectorstdpairlonglongstdallocatorstdpairlonglongstdallocatorstdvecto_vector_005bc080.cpp	D:4	U:
+00/5b/OnReadFinished_OnReadFinished_005bc2d7.cpp	D:4	U:
+00/5c/CActiveFile_OnReadFinished_005c2c42.cpp	D:4	U:5
+00/5c/CRetailAllocator20_allocate_005c0436.cpp	D:7	U:
+00/5c/CRetailVector20_reserve_005c2013.cpp	D:	U:6
+00/5c/stdVectorbaseNInventoryCItemstdallocatorNInventoryCItem_Vectorbase_005c0932.cpp	D:	U:6
+00/5c/stdvector_Minsertoverflow_005c276c.cpp	D:	U:6
+00/5f/CActiveFile_OnReadFinished_005f9f37.cpp	D:4	U:
+00/5f/stdvectorCDefPointerCHeroAbilityDefconststdallocatorCDefPointerCHeroAbilityDefco_vector_005f9f14.cpp	D:4	U:
+00/65/CActiveFile_OnReadFinished_006568cf.cpp	D:4	U:
+00/78/CActiveFile_OnReadFinished_007890c7.cpp	D:4	U:
+00/78/CActiveFile_OnReadFinished_007898cc.cpp	D:4	U:
+00/cd/CActiveFile_OnReadFinished_00cd325f.cpp	D:4	U:
+00/cd/CActiveFile_OnReadFinished_00cd3d0b.cpp	D:4	U:
+00/cd/stdvectorCScreenFilterSThingByPassstdallocatorCScreenFilterSThingByPass_vector_00cd3c8b.cpp	D:4	U:
+CENSUS_DONE 1957
+# Reading: no landed object defines the three new selves (0, 3, 6), so no pick-any copy changes address or verdict.
+# The deleted binders are referenced only by their run's own row: 2 by 0x00583A6D, 5 by 0x005C2C42.
+# The old made-up selves are multi-self placeholders shared with other rows (4 OnReadFinished: 29 objects; 7 CRetailAllocator_20::allocate:
+# 0x005C0436 and 0x00493503). Each run removes only its own address from that set.
+# 6 (the allocate std spelling) is referenced by 0x005C0932 / 0x005C2013 / 0x005C276C, which are already bound to 0x005C0436.

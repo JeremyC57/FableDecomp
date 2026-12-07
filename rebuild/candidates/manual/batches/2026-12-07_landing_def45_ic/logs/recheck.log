@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00583a6d   RELOCATION_MATCH PASS   Copy
+
+WINS: 1
+  00583a6d RELOCATION_MATCH CTCInventory::?Copy@CTCInventory@@UAEXABVCTCBase@@@Z

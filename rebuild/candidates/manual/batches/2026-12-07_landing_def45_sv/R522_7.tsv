@@ -1,0 +1,12 @@
+address	note
+005cd2fe	port onto engine/CTCInventoryStats.h (local CTCInventoryBase_Retail / CBase / CCreatureKillMap stand-ins -> shared complete-method base, CBase _PASS22_DTOR, std::map)
+004518e1	respell onto stlport/fable_map.h (local _Rb_tree_T_004518e1 placeholder -> STLport _Rb_tree<unsigned long, pair<const unsigned long,long>, ...>)
+005cdc1c	port onto engine/CTCInventoryStats.h (local CTCInventoryBase / CBase / padded Stats stand-ins -> shared)
+005ccf86	port onto engine/CTCInventoryStats.h + C2DBoxF / CInventoryDef / CDefPointer (local CTCInventoryBase_Stats / CDefPointer / C2DBoxF stand-ins -> shared)
+005d8797	port onto engine/CTCInventoryStats.h (made-up free __stdcall Clear -> the virtual member)
+0066e7a6	respell onto engine/NHeroInformationScreens_CBase.h (shared placeholder T::Hook -> CBase::Copy)
+00583a6d	port onto engine/CTCInventory.h complete class (local CLongVector / CTCBase / CTCInventoryBase stand-ins -> shared)
+005c2c42	port onto stlport/fable_containers.h + engine/NInventory_CTCInventoryBase.h (local AutoTinyActiveFile stand-in -> STLport _M_clear)
+005c0436	respell onto stlport/fable_containers.h (local CRetailAllocator_20 -> STLport allocator<NInventory::CItem>)
+005cdccb	narrow respell only (row-local model kept; out of NInventory, method virtual)
+005cd074	narrow respell only (row-local model kept; out of NInventory, method virtual)

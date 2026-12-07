@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Copy@CTCInventoryBase@@QAEXPBVCTCBase@@@Z	005bfb96	00583a6d	made-up non-virtual pointer-taking stand-in of the witness's old model (one of the two stale Copy lines, landing def44 DERIVED_skipped_conflict); the port calls the target's self ?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z; census: no other landed object references it

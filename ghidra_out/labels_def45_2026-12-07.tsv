@@ -1,0 +1,10 @@
+address	name	evidence
+00583a6d	CTCInventory::Copy	Landed self (PDB), landing_def45_ic
+005c0436	std::allocator<NInventory::CItem>::allocate	Landed self (std:: template structure), landing_def45_al
+005c2c42	std::vector<NInventory::CCategory>::_M_clear	Landed self (std:: template structure), landing_def45_mc
+005ccf86	CTCInventoryStats::OpenInventory	Landed self (PDB), landing_def45_sv
+005cd074	CTCInventoryStats::ConstructScreen	Landed self (PDB), landing_def45_sv
+005cdc1c	CTCInventoryStats::Copy	Landed self (PDB), landing_def45_sv
+005cdccb	CTCInventoryStats::FrameUpdate	Landed self (PDB), landing_def45_sv
+005d8797	CTCInventoryStats::OnItemSelected	Landed self (PDB), landing_def45_sv
+0066e7a6	NHeroInformationScreens::CBase::Copy	Landed self (PDB), landing_def45_sv

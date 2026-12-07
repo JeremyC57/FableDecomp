@@ -878,7 +878,7 @@ line	tag	address	correct_symbol	status	other_spellings
 884	566	006649c0	?UnsheatheMeleeWeapon@CThingCreatureBase@@QAEXXZ	closed	
 885	566	00664a10	?UnsheatheRangedWeapon@CThingCreatureBase@@QAEXXZ	closed	
 886	566	00666830	?UnsheatheAllWeapons@CThingCreatureBase@@QAEXXZ	closed	
-887	566	006925e0	?GetPercentageComplete@CCreatureActionBase@@QBEMXZ	partial	?GetAnimationFraction@CCombatActionBase@@QAEMXZ || ?GetProgress@CCombatActionBase@@QAEMXZ || ?GetProgressRatio@CCombatActionBase@@QAEMXZ
+887	566	006925e0	?GetPercentageComplete@CCreatureActionBase@@QBEMXZ	partial	?GetAnimationFraction@CCombatActionBase@@QAEMXZ || ?GetProgressRatio@CCombatActionBase@@QAEMXZ
 888	566	006a1540	?IsThingCarryingWeapon@CTCCarrying@@SI_NABVCThing@@@Z	partial	IsThingCarryingWeapon
 889	566	0073a840	?RefreshCurrentMode@CTCCreatureModeManager@@QAEXXZ	partial	?RestartCurrentMode@CTCCreatureModeManager@@QAEXXZ || ?UpdateFrontMode@CTCCreatureModeManager@@QAEXXZ || func_0073a840
 890	566	007aed10	?GetBossPhase@CTCBoss@@QBEJXZ	closed	
@@ -3365,7 +3365,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3853	c707	00594f78	??_GCVirtualKeyboard@@QAEPAXI@Z	open	`vector_deleting_destructor'
 3854	c707	00851720	??1CVirtualKeyboard@@QAE@XZ	closed	
 3855	c707	0084cf40	?SetRightStickLookAround@CBase@NCameraModes@@QAEXABVC2DVector@@@Z	closed	
-3856	c707	006925e0	?GetPercentageComplete@CCreatureActionBase@@QBEMXZ	partial	?GetAnimationFraction@CCombatActionBase@@QAEMXZ || ?GetProgress@CCombatActionBase@@QAEMXZ || ?GetProgressRatio@CCombatActionBase@@QAEMXZ
+3856	c707	006925e0	?GetPercentageComplete@CCreatureActionBase@@QBEMXZ	partial	?GetAnimationFraction@CCombatActionBase@@QAEMXZ || ?GetProgressRatio@CCombatActionBase@@QAEMXZ
 3857	c707	006925a0	?HasPerformedAction@CCreatureActionBase@@QBE_NXZ	partial	?IsChestOpen@CCreatureAction_OpenChest@@QAE_NXZ
 3858	c708	005567b0	?ClearList@CRedefinerList@NUISystem@@IAEXXZ	closed	
 3859	c708	00557840	?ResetButtonCounts@CKeyRedefiner@NUISystem@@SIXXZ	closed	
@@ -10503,7 +10503,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13340	land1123nf294	009cc190	?EntryExists@CBankFile@@QBE_NK@Z	partial	?EntryExists@CDataBank@NGameText@@QAE_NK@Z || ?EntryExists@CLipSyncDataBank@@QAE_NJ@Z
 13341	land1123nf294	009ccb20	?WritePadding@CBankFile@@AAEXK@Z	partial	?WriteZeros@CBankFile_Retail@@QAEXK@Z || WritePadding
 13342	land1123nf292	0070d920	?Init@CAnimateThing@@QAEXABVCAnimInit@@@Z	closed	
-13343	land1123nf292	006925e0	?GetPercentageComplete@CCreatureActionBase@@QBEMXZ	partial	?GetAnimationFraction@CCombatActionBase@@QAEMXZ || ?GetProgress@CCombatActionBase@@QAEMXZ || ?GetProgressRatio@CCombatActionBase@@QAEMXZ
+13343	land1123nf292	006925e0	?GetPercentageComplete@CCreatureActionBase@@QBEMXZ	partial	?GetAnimationFraction@CCombatActionBase@@QAEMXZ || ?GetProgressRatio@CCombatActionBase@@QAEMXZ
 13344	land1123nf293	009cbd10	?GetEnumerationType@CBankFile@@MBE?AVCCharString@@K@Z	closed	
 13345	land1123nf293	0040a740	?Save@CUserProfileManager@@QAEXXZ	partial	Save
 13346	land1123nf293	00842960	??0CCreatureAction_PlayIntoLoopOutOfAnimation@@AAE@AAVCThingCreatureBase@@ABVCCharString@@_NJJ@Z	open	??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@PAVCThingCreatureBase@@ABVCCharString@@_NJJ@Z
@@ -11198,14 +11198,14 @@ line	tag	address	correct_symbol	status	other_spellings
 14161	PRIORITY beh32	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
 14162	PRIORITY beh33	0093e2d0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
 14163	PRIORITY beh32	006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	closed	
-14164	PRIORITY beh52	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
+14164	PRIORITY beh53	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
 14167	PRIORITY beh34	006621a0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	closed	
 14168	PRIORITY beh34	0084af30	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	closed	
 14169	PRIORITY beh34	005d9050	?GetMaxNumberOfItems@CTCInventoryItem@@...	open	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ
 14170	PRIORITY beh35	0093e5e0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	open	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
 14174	PRIORITY beh36	00858cc0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	open	?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
-14176	PRIORITY beh52	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
-14177	PRIORITY beh52	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
+14176	PRIORITY beh53	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
+14177	PRIORITY beh53	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
 14181	PRIORITY beh37	00669230	?SetKiller@CThingDeadCreature	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
 14183	PRIORITY beh37	006e0de0	?Detach@CTCDParticleEmitter@@QAEXXZ	closed	
 14192	PRIORITY beh42	008cc0b0	??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	closed	

@@ -1290,7 +1290,7 @@ T3	other	CTCInventoryStats	4	4	engine/CTCInventoryStats.h	004d2fdc 005cc862 005c
 T3	other	IS_THING_ALIVE	4	9		0048c740 004a88f0 004ab8f0 00655d04
 T3	other	CCombatRing	3	4		006e8790 006e8b60 006ebee0
 T3	other	CComponent	3	4		0052e830 005303f0 00535c10
-T3	other	CCreatureActionBase	3	7	engine/CCreatureActionBase.h	00692380 006925a0 006925e0
+T3	other	CCreatureActionBase	3	6	engine/CCreatureActionBase.h	00692380 006925a0 006925e0
 T3	other	CDrawQuestInfo	3	5		006463f0 0064f6dc 00654593
 T3	other	CGameJoystickManager	3	4	engine/CGameJoystickManager.h	0049bb30 0049bb40 0049bb50
 T3	other	CManager	3	5	engine/CManager.h	0041ce6a 006f9720 006f9790
@@ -6784,7 +6784,6 @@ T3	emit ?PerformAction@CCreatureAction_JackFloatUp@@UAEXXZ	CCreatureAction_JackF
 T3	emit ?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_LeapLong	1	1	engine/CCreatureAction_LeapLong.h	008b8900
 T3	emit ?PerformAction@CCreatureAction_NymphGetHit@@UAEXXZ	CCreatureAction_NymphGetHit	1	1	engine/CCreatureAction_NymphGetHit.h	008ca310
 T3	emit ?Clone@CCreatureAction_NymphGetHitDie@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_NymphGetHitDie	1	1	engine/CCreatureAction_NymphGetHitDie.h	006f8980
-T3	emit ?FrameUpdate@CCreatureAction_NymphGetHitDie@@UAEXXZ	CCreatureAction_NymphGetHitDie	1	1	engine/CCreatureAction_NymphGetHitDie.h	008c9f40
 T3	emit ?OnAnimationLoaded@CCreatureAction_NymphGetHit@@UAEXXZ	CCreatureAction_NymphGetHit_Methods	1	1		008c9dd0
 T3	emit ?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_NymphTeleportIntoLimbo	1	1		008cab70
 T3	emit ?OnFollowUpActionFailedToAdd@CCreatureAction_OpenChest@@UAEXXZ	CCreatureAction_OpenChest	1	1	engine/CCreatureAction_OpenChest.h	00842bc0

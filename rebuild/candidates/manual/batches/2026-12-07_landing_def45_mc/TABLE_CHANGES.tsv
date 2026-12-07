@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?AutoTinyFinishRead_005c2a8e@@YIXPAX0PAD@Z	005c2a8e	005c2c42	made-up free stand-in of the witness's old model (DEF44 NAME_FIXES; rewitnessed to 005c2c42 by landing def44 da); the port calls the target's self ??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z (landing def44 da); census: no other landed object references it

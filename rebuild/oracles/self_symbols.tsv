@@ -5459,7 +5459,7 @@ address	symbol	status	leaf_given
 00582a16	?IsButtonHeldForExpression@CTCInventory@@QBE_NABVCCharString@@@Z	RELOCATION_MATCH	IsButtonHeldForExpression
 005836d2	?IsLoadMenuReceivingInput@CTCInventory@@QBE_NXZ	RELOCATION_MATCH	IsLoadMenuReceivingInput
 0058376c	?IsSaveMenuReceivingInput@CTCInventory@@QBE_NXZ	RELOCATION_MATCH	?IsSaveMenuReceivingInput@CTCInventory@@QBE_NXZ
-00583a6d	?Copy@CTCInventory@@QAEXPBVCTCBase@@@Z	RELOCATION_MATCH	Copy
+00583a6d	?Copy@CTCInventory@@UAEXABVCTCBase@@@Z	RELOCATION_MATCH	?Copy@CTCInventory@@UAEXABVCTCBase@@@Z
 00583a92	?UseContextSensitiveItem@CTCInventory@@QAEXJ@Z	RELOCATION_MATCH	UseContextSensitiveItem
 00583bd5	?OpenQuickAccessMenu@CTCInventory@@QAEXXZ	RELOCATION_MATCH	OpenQuickAccessMenu
 00583cd4	?RemoveItemFromInventory@CTCInventory@@UAEXJJ@Z	RELOCATION_MATCH	RemoveItemFromInventory
@@ -5854,7 +5854,7 @@ address	symbol	status	leaf_given
 005bfcd9	??0CCategory_Retail@@QAE@VCDefPointer@@PAUCTCInventoryBase@@J@Z	RELOCATION_MATCH	??0CCategory_Retail
 005bff07	??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCInventoryBase
 005c024a	?AddCategory@CTCInventoryBase_Retail@@QAEXPAU1@JPAVCThing@@@Z	RELOCATION_MATCH	AddCategory
-005c0436	?allocate@CRetailAllocator_20@@QAEPAUelement@1@KPBX@Z	RELOCATION_MATCH	allocate
+005c0436	?allocate@?$allocator@VCItem@NInventory@@@std@@QAEPAVCItem@NInventory@@IPBX@Z	RELOCATION_MATCH	?allocate@?$allocator@VCItem@NInventory@@@std@@QAEPAVCItem@NInventory@@IPBX@Z
 005c04eb	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
 005c053d	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
 005c058f	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
@@ -5906,7 +5906,7 @@ address	symbol	status	leaf_given
 005c2aa9	?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@
 005c2ad8	??$GFSerialiseVectorBinaryIn@VCItem@NInventory@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCItem@NInventory@@@std@@@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryIn
 005c2c1f	??1?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ
-005c2c42	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+005c2c42	?_M_clear@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXXZ
 005c2c65	?_M_insert_overflow@CCategoryVector@@QAEXPAUCCategory@@ABU2@ABU__false_type@@K_N@Z	RELOCATION_MATCH	_M_insert_overflow
 005c2d16	?CTCInventoryBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 005c2d32	?PushBack_CElement44_005c2086_005c2d32@CRetailVector_CElement44_005c2086@@QAEXABUCElement44_005c2086@@@Z	RELOCATION_MATCH	push_back
@@ -5968,16 +5968,16 @@ address	symbol	status	leaf_given
 005cc9ad	?GetCreatureGroupAsString@CTCInventoryStats@NInventory@@QAE?AVCWideString@@K@Z	RELOCATION_MATCH	GetCreatureGroupAsString
 005ccbbd	?GetHeroSexualityAsString@CTCInventoryStats@NInventory@@QAE?AVCWideString@@J@Z	RELOCATION_MATCH	GetHeroSexualityAsString
 005ccf0e	?CreateTitle@CTCInventoryStats@@QAEXABVCWideString@@PAVCComponent@NUISystem@@_N@Z	RELOCATION_MATCH	CreateTitle
-005ccf86	?OpenInventory@CTCInventoryStats@@QAEXXZ	RELOCATION_MATCH	OpenInventory@CTCInventoryStats
+005ccf86	?OpenInventory@CTCInventoryStats@@UAEXXZ	RELOCATION_MATCH	?OpenInventory@CTCInventoryStats@@UAEXXZ
 005ccffc	?CreateTitlePC@CTCInventoryStats@@QAEXABVCWideString@@PAVCComponent@NUISystem@@_N@Z	RELOCATION_MATCH	CreateTitlePC
-005cd074	?ConstructScreen@CTCInventoryStats@NInventory@@QAEPAVCComponent@NUISystem@@PAV34@@Z	RELOCATION_MATCH	ConstructScreen
+005cd074	?ConstructScreen@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z	RELOCATION_MATCH	?ConstructScreen@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
 005cd2fe	??1CTCInventoryStats@@UAE@XZ	RELOCATION_MATCH	??1CTCInventoryStats
 005cd33f	?OnCreate@CTCInventoryStats@@UAEXXZ	RELOCATION_MATCH	OnCreate
 005cd433	?BuildRenownString@CTCInventoryStats@@QAE?AVCWideString@@XZ	RELOCATION_MATCH	BuildRenownString
 005cd6b7	?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@3@@Z	RELOCATION_MATCH	?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@3@@Z
 005cd767	?InitialiseMannequin@CTCInventoryStats@@QAEXXZ	RELOCATION_MATCH	InitialiseMannequin@CTCInventoryStats
-005cdc1c	?Copy@CTCInventoryStats@@UAEXPBUCTCInventoryBase@@@Z	RELOCATION_MATCH	?Copy@CTCInventoryStats@@
-005cdccb	?FrameUpdate@CTCInventoryStats@NInventory@@QAEXXZ	RELOCATION_MATCH	FrameUpdate
+005cdc1c	?Copy@CTCInventoryStats@@UAEXABVCTCBase@@@Z	RELOCATION_MATCH	?Copy@CTCInventoryStats@@UAEXABVCTCBase@@@Z
+005cdccb	?FrameUpdate@CTCInventoryStats@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCInventoryStats@@UAEXXZ
 005cdd86	?CreateExperienceSliders@CTCInventoryStats@@QAE?AV?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@J_N@Z	RELOCATION_MATCH	CreateExperienceSliders
 005d66ba	?SetCreatureAsKilled@CTCInventoryStats@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	SetCreatureAsKilled
 005d7fab	?OnSerialise@CTCInventoryStats@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCInventoryStats
@@ -6000,7 +6000,7 @@ address	symbol	status	leaf_given
 005d86e5	?GetInterface_0x42@CThingComponents_005d86e5@@QAE_NPAPAVCTCBase@@@Z	RELOCATION_MATCH	GetInterface_0x42
 005d8730	?erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEIABK@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@
 005d877d	?GetClassTypeName@CTCInventoryStats@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCInventoryStats@@UBE?AVCCharString@@XZ
-005d8797	_Clear@8	MATCH	OnItemSelected
+005d8797	?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z	MATCH	?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z
 005d88fa	?CTCInventoryStats_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 005d8c6a	?Transfer_long_@CPersistContext@@QAEXPADPAJ@Z	RELOCATION_MATCH	Transfer<long>
 005d8cb0	?Get@T@@QAEHXZ	MATCH	vfunc_1
@@ -29352,3 +29352,4 @@ address	symbol	status	leaf_given
 008c9fc0	?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ
 005c18c6	??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z
 005c00a0	??1CTCInventoryBase@NInventory@@UAE@XZ	RELOCATION_MATCH	??1CTCInventoryBase@NInventory@@UAE@XZ
+0066e7a6	?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z	MATCH	?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z

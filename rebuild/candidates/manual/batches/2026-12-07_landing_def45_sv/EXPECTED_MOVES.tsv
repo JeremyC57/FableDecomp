@@ -1,0 +1,7 @@
+address	from	to	why
+005ccf86	agree_unverified	agree_pdb	self respelt from the row-local QAE ?OpenInventory@CTCInventoryStats@@QAEXXZ to the Ego_r + FableWin public virtual (port onto the shared headers); its stand-in callee binder ?OpenInventory@CTCInventoryBase_Stats@@ deleted
+005cd074	agree_unverified	agree_pdb	self respelt from the made-up NInventory-scoped QAE spelling to the Ego_r + FableWin global public virtual (narrow)
+005cdc1c	agree_unverified	agree_pdb	self respelt from the pointer-taking ?Copy@CTCInventoryStats@@UAEXPBUCTCInventoryBase@@@Z to the Ego_r + FableWin reference spelling (port)
+005cdccb	agree_unverified	agree_pdb	self respelt from the made-up NInventory-scoped QAE spelling to the Ego_r + FableWin global public virtual (narrow)
+005d8797	standin	agree_pdb	self respelt from the made-up free _Clear@8 to FableWin ?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z (one PDB)
+0066e7a6	split_unknown	split_fixable	self respelt from the shared placeholder ?Hook@T@@QAEXH@Z to Ego_r + FableWin ?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z; 0x005CDC1C's made-up binder deleted; 0x005F3DC6's ?Copy@CInventoryScreenBase@@ binder remains (NAME_FIXES)

@@ -1,0 +1,47 @@
+# R41-1 census (agent DEF45): 715 landed rows (sources naming map<unsigned long,long>, CTCInventoryStats, CSpecialEffects, CVertexGroupBlock, NHeroInformationScreens, the old stand-in names), compiled with catalog flags (census2.py), 0 CLFAIL.
+# symbol index (D = defines code, U = references):
+#     0	??1?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ
+#     1	?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z
+#     2	?Copy@CTCInventoryStats@@UAEXABVCTCBase@@@Z
+#     3	?OpenInventory@CTCInventoryStats@@UAEXXZ
+#     4	?FrameUpdate@CTCInventoryStats@@UAEXXZ
+#     5	?ConstructScreen@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+#     6	??1CTCInventoryStats@@UAE@XZ
+#     7	?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z
+#     8	??_7CTCInventoryStats@@6BCTCInventoryBase@NInventory@@@
+#     9	??_GCTCInventoryStats@@UAEPAXI@Z
+#    10	??1CCreatureKillMap@@QAE@XZ
+#    11	??1CTCInventoryBase_Retail@@UAE@XZ
+#    12	??_7CTCInventoryStats@@6BCTCInventoryBase_Retail@@@
+#    13	?Copy@CBase@NHeroInformationScreens@@UAEXPBV12@@Z
+#    14	?OpenInventory@CTCInventoryBase_Stats@@QAEXXZ
+#    15	??1_Rb_tree_T_004518e1@std@@QAE@XZ
+#    16	_Clear@8
+#    17	?Copy@CTCInventoryStats@@UAEXPBUCTCInventoryBase@@@Z
+#    18	?OpenInventory@CTCInventoryStats@@QAEXXZ
+#    19	?FrameUpdate@CTCInventoryStats@NInventory@@QAEXXZ
+#    20	?ConstructScreen@CTCInventoryStats@NInventory@@QAEPAVCComponent@NUISystem@@PAV34@@Z
+#    21	?Hook@T@@QAEXH@Z
+#    22	?clear@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEXXZ
+00/45/stdRbtree_operator_0045c79e.cpp	D:22	U:
+00/45/global_GFSerialiseMapBinaryIn_0045c95a.cpp	D:	U:22
+00/45/stdRbtreeT004518e1_Rbtree_004518e1.cpp	D:15	U:
+00/5c/CTCInventoryStats_FrameUpdate_005cdccb.cpp	D:19	U:
+00/5c/CTCInventoryStats_CTCInventoryStats_005cd2fe.cpp	D:6,9	U:9,10,11
+00/5c/CTCInventoryStats_Copy_005cdc1c.cpp	D:17	U:13
+00/5c/CTCInventoryStats_OpenInventory_005ccf86.cpp	D:18	U:14
+00/5c/NInventoryCTCInventoryStats_ConstructScreen_005cd074.cpp	D:20	U:
+00/5d/CPersistContext_TransferMaplongunsignedlong_005d8978.cpp	D:	U:22
+00/5d/CTCInventoryStats_scalardeletingdestructor_005d88fa.cpp	D:	U:6
+00/5d/stdRbtree_erase_005d8561.cpp	D:	U:22
+00/a9/CVertexGroupBlock_CVertexGroupBlock_00a96da0.cpp	D:0,22	U:
+00/a9/N3DPrimitiveCAnimatedBlock_InitialiseFromMeshFileData_00a90ae0.cpp	D:0,22	U:
+00/ad/CVertexGroupBlockList_RemoveAllSubsets_00ad9770.cpp	D:	U:0
+00/ad/CVertexGroupBlockOptimiser_AddBlocks_00ad9f10.cpp	D:0,22	U:
+00/ad/CVertexGroupBlockOptimiser_FindBestStartingBlock_00ad94f0.cpp	D:0,22	U:
+00/ad/CVertexGroupBlockOptimiser_ReorderInput_00ad9980.cpp	D:	U:0
+00/ad/STLlistCVertexGroupBlock_pushback_00adce10.cpp	D:	U:0
+00/ad/std_ConstructCVertexGroupBlockCVertexGroupBlock_00adc310.cpp	D:	U:0
+00/ad/stdlist_operator_00add020.cpp	D:0,22	U:
+00/ad/stdvector_Minsertoverflow_00adce60.cpp	D:	U:0
+CENSUS_DONE 715

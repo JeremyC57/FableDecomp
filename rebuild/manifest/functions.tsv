@@ -11865,7 +11865,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005c0121	OnCreate	NInventory::CTCInventoryBase	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
 005c024a	AddCategory	CTCInventoryBase	__thiscall	void	4	CTCInventoryBase *,CTCInventoryBase *,long,CThing *	1	yes	accepted									
 005c03f7	CIVCountedPointer_Release_005c03f7	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_005c03f7.cpp
-005c0436	allocate	CRetailAllocator_20	unknown	undefined	0		0	yes	accepted									
+005c0436	allocate	std::allocator<NInventory::CItem>	unknown	undefined	0		0	yes	accepted									
 005c04bf	~CCountedPointer	CCountedPointer<NInventory::CPerItemData>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005c04bf.cpp
 005c04eb	ShareData	CCountedPointer<NUISystem::CAction>	__thiscall	void	3	CCountedPointer<NUISystem::CAction> *,CAction *,CCPPointerInfo *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CCountedPointerNUISystemCAction_ShareData_005c04eb.cpp
 005c0511	ReleaseData	CCountedPointer<std::vector<NInventory::CItem, std::allocator<NInventory::CItem> >>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005c0511.cpp
@@ -11965,7 +11965,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005c2ad8	GFSerialiseVectorBinaryIn	_global	__fastcall	void	2	CMemoryDataInputStream *,vector<NInventory::CItem,std::allocator<NInventory::CItem>_> *	1	yes	accepted									
 005c2b8b	TransferVector<NInventory::CItem>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,vector<unsigned_long,std::allocator<unsigned_long>_> *	1	yes	accepted									
 005c2c1f	~vector	std::vector<NInventory::CCategory>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CActiveFile_OnReadFinished_005c2c1f.cpp
-005c2c42	StdList_Dtor_005c2c42	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CActiveFile_OnReadFinished_005c2c42.cpp
+005c2c42	_M_clear	std::vector<NInventory::CCategory>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CActiveFile_OnReadFinished_005c2c42.cpp
 005c2c65	_M_insert_overflow	std::vector<CCategory>	unknown	undefined	0		0	yes	accepted									
 005c2d16	`scalar_deleting_destructor'	NInventory::CTCInventoryBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CLandscapeBackgroundPatch_vectordeletingdestructor_005c2d16.cpp
 005c2d32	push_back	std::vector<NInventory::CCategory>	unknown	undefined	0		0	yes	accepted									
@@ -12087,7 +12087,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005ccf0e	CreateTitle	CTCInventoryStats	__thiscall	void	4	CTCInventoryStats *,CWideString *,CComponent *,bool	1	yes	accepted									
 005ccf86	OpenInventory	CTCInventoryStats	__thiscall	void	1	CTCInventoryStats *	1	yes	accepted									
 005ccffc	CreateTitlePC	CTCInventoryStats	__thiscall	void	4	CTCInventoryStats *,CWideString *,CComponent *,bool	1	yes	accepted									
-005cd074	ConstructScreen	NInventory::CTCInventoryStats	__thiscall	CComponent *	2	CTCInventoryStats *,CComponent *	1	yes	accepted									
+005cd074	ConstructScreen	CTCInventoryStats	__thiscall	CComponent *	2	CTCInventoryStats *,CComponent *	1	yes	accepted									
 005cd2a6	CTCInventoryStats	CTCInventoryStats	__thiscall	undefined	2	CTCHero *,CThing *	0	yes	accepted									
 005cd2fe	~CTCInventoryStats	CTCInventoryStats	__thiscall	void	1	CTCInventoryStats *	1	yes	accepted									
 005cd33f	OnCreate	CTCInventoryStats	__thiscall	void	1	CTCInventoryStats *	1	yes	accepted									
@@ -14864,7 +14864,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0066e73d	Close	NHeroInformationScreens::CManager	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CXMVPlaybackInfo_CXMVPlaybackInfo_0066e73d.cpp
 0066e742	PlayScreenUpdateSound	NHeroInformationScreens::CManager	unknown	undefined	0		0	yes	accepted									
 0066e799	SelectScreenOfType	NHeroInformationScreens::CManager	__thiscall	void	2	CObservable *,CObserver *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CObservable_AddExclusiveObserver_0066e799.cpp
-0066e7a6	Nop_ret4_0066e7a6	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\global_E2_0066e7a6.cpp
+0066e7a6	Copy	NHeroInformationScreens::CBase	unknown	undefined	0		0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\global_E2_0066e7a6.cpp
 0066e7bd	GetCurrentScreen	NHeroInformationScreens::CManager	__thiscall	CBase *	1	CManager *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CManager_GetCurrentScreen_0066e7bd.cpp
 0066e7e1	GetScreenAtScrollIndex	NHeroInformationScreens::CManager	__thiscall	CBase *	2	CManager *,long	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CManager_GetScreenAtScrollIndex_0066e7e1.cpp
 0066e845	ProcessNextScreenAction	NHeroInformationScreens::CManager	__thiscall	void	3	CManager *,long,long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CManager_ProcessNextScreenAction_0066e845.cpp

@@ -1,4 +1,8 @@
-// NInventory::CTCInventoryStats::ConstructScreen(NUISystem::CComponent* topLevel) -- creates the UI_STATS_LIST screen, touches its three entries, and wires the experience entry's select / back actions (type 3: go to the top-level menu screen in state 0 / 1); returns the screen
+// CTCInventoryStats::ConstructScreen(NUISystem::CComponent* topLevel) -- creates the UI_STATS_LIST screen, touches its three entries, and wires the experience entry's select / back actions (type 3: go to the top-level menu screen in state 0 / 1); returns the screen
+// Leaf: ?ConstructScreen@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+// Respell (agent DEF45, 2026-12-07, the 0x005CD2FE destructor's vftable): the self moves to the Ego_r + FableWin public virtual spelling
+//   (the global class of engine/CTCInventoryStats.h): the row-local class leaves namespace NInventory and the method is declared virtual
+//   (the vptr takes the +0x00 word). Narrow: the leaf bytes and every other spelling are unchanged; it fails strict headers exactly as at HEAD.
 // Binder respelling (agentFAM13, FAM12 notes): the scope-end releases of the two local action pointers call 0x00429160, which is
 //   ?ReleaseData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXXZ (FableWin.pdb; the destructor is the 5-byte jmp COMDAT 0x00429B72):
 //   per-TU opt-in FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY (the inline destructor expands to the out-of-line ReleaseData).
@@ -78,9 +82,8 @@ class CManager { public:
 };
 }
 
-namespace NInventory {
-struct CTCInventoryStats {
-    NUISystem::CComponent* ConstructScreen(NUISystem::CComponent* topLevel);
+class CTCInventoryStats { public:
+    virtual NUISystem::CComponent* ConstructScreen(NUISystem::CComponent* topLevel);   // slot 77
 };
 NUISystem::CComponent* CTCInventoryStats::ConstructScreen(NUISystem::CComponent* topLevel)
 {
@@ -115,5 +118,4 @@ NUISystem::CComponent* CTCInventoryStats::ConstructScreen(NUISystem::CComponent*
         }
     }
     return screen;
-}
 }

@@ -20988,7 +20988,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c2c42'
-        Module = '_global'
+        Module = 'std::vector<NInventory::CCategory>'
         Source = '00/5c/CActiveFile_OnReadFinished_005c2c42.cpp'
         TestSource = '00/5c/CActiveFile_OnReadFinished_005c2c42_test.cpp'
         PassPattern = 'AUTO_TINY_005c2c42_TEST PASS'
@@ -120774,7 +120774,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0066e7a6'
-        Module = '_global'
+        Module = 'NHeroInformationScreens::CBase'
         Source = '00/66/global_E2_0066e7a6.cpp'
         TestSource = '00/66/global_E2_0066e7a6_test.cpp'
         PassPattern = 'PASS_0066e7a6'
@@ -148646,7 +148646,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c0436'
-        Module = 'CRetailAllocator_20'
+        Module = 'std::allocator<NInventory::CItem>'
         Source = '00/5c/CRetailAllocator20_allocate_005c0436.cpp'
         TestSource = '00/5c/CRetailAllocator20_allocate_005c0436_test.cpp'
         PassPattern = '005c0436_TEST PASS'
@@ -271615,7 +271615,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005cd074'
-        Module = 'NInventory::CTCInventoryStats'
+        Module = 'CTCInventoryStats'
         Source = '00/5c/NInventoryCTCInventoryStats_ConstructScreen_005cd074.cpp'
         TestSource = '00/5c/NInventoryCTCInventoryStats_ConstructScreen_005cd074_test.cpp'
         PassPattern = '005cd074_TEST PASS'

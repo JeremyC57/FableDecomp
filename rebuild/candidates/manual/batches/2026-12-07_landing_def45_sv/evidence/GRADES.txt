@@ -1,0 +1,31 @@
+== head_ns (vland --recheck-landed; st = LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1) EXIT 0
+005d8797   MATCH            PASS   OnItemSelected
+005cdc1c   WARN RELOC_NAME: ?Copy@CBase@NHeroInformationScreens@@UAEXPBV12@@Z -> 0066e7a6 labelled '_global::Nop_ret4_0066e7a6'
+005cdc1c   RELOCATION_MATCH PASS   Copy
+005ccf86   RELOCATION_MATCH PASS   OpenInventory
+005cdccb   RELOCATION_MATCH PASS   FrameUpdate
+005cd074   RELOCATION_MATCH PASS   ConstructScreen
+0066e7a6   MATCH            PASS   Nop_ret4_0066e7a6
+== head_st (vland --recheck-landed; st = LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1) EXIT 0
+005d8797   LEAF_MISMATCH(_Clear@8) PASS   OnItemSelected
+005cdc1c   HEADER_POLICY    -      Copy
+005ccf86   HEADER_POLICY    -      OpenInventory
+005cdccb   HEADER_POLICY    -      FrameUpdate
+005cd074   HEADER_POLICY    -      ConstructScreen
+0066e7a6   MATCH            PASS   Nop_ret4_0066e7a6
+== new_ns (vland --recheck-landed; st = LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1) EXIT 0
+005d8797   MATCH            PASS   OnItemSelected
+005cdc1c   WARN RELOC_NAME: ?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z -> 0066e7a6 labelled '_global::Nop_ret4_0066e7a6'
+005cdc1c   RELOCATION_MATCH PASS   Copy
+005ccf86   RELOCATION_MATCH PASS   OpenInventory
+005cdccb   RELOCATION_MATCH PASS   FrameUpdate
+005cd074   RELOCATION_MATCH PASS   ConstructScreen
+0066e7a6   MATCH            PASS   Nop_ret4_0066e7a6
+== new_st (vland --recheck-landed; st = LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1) EXIT 0
+005d8797   MATCH            PASS   OnItemSelected
+005cdc1c   WARN RELOC_NAME: ?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z -> 0066e7a6 labelled '_global::Nop_ret4_0066e7a6'
+005cdc1c   RELOCATION_MATCH PASS   Copy
+005ccf86   RELOCATION_MATCH PASS   OpenInventory
+005cdccb   HEADER_POLICY    -      FrameUpdate
+005cd074   HEADER_POLICY    -      ConstructScreen
+0066e7a6   MATCH            PASS   Nop_ret4_0066e7a6

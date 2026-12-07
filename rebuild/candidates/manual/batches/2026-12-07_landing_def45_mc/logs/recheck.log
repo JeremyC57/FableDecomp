@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005c2c42   RELOCATION_MATCH PASS   _M_clear
+
+WINS: 1
+  005c2c42 RELOCATION_MATCH std::vector<NInventory::CCategory>::?_M_clear@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXXZ

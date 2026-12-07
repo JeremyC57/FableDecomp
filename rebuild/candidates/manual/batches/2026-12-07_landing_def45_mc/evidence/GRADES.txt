@@ -1,0 +1,9 @@
+== head_ns (vland --recheck-landed; st = LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1) EXIT 0
+005c2c42   WARN RELOC_NAME: ?AutoTinyFinishRead_005c2a8e@@YIXPAX0PAD@Z -> 005c2a8e labelled 'std::__destroy_aux<NInventory::CCategory*>'
+005c2c42   RELOCATION_MATCH PASS   StdList_Dtor_005c2c42
+== head_st (vland --recheck-landed; st = LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1) EXIT 0
+005c2c42   LEAF_MISMATCH(?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z) PASS   StdList_Dtor_005c2c42
+== new_ns (vland --recheck-landed; st = LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1) EXIT 0
+005c2c42   RELOCATION_MATCH PASS   StdList_Dtor_005c2c42
+== new_st (vland --recheck-landed; st = LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1) EXIT 0
+005c2c42   RELOCATION_MATCH PASS   StdList_Dtor_005c2c42

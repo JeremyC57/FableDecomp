@@ -1474,7 +1474,6 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?Apply@TransferHelper@@QAEXPAVCPersistContext@@PAVCStringParser@@I@Z	00a3e0d0	005cbe9d
 ?Region_ExitTextOffsetX_Alloc@@YAPAXPAX@Z	004292c0	005cbf58
 ??1CMember_0048afb0@@QAE@XZ	0048afb0	005cc091
-?OpenInventory@CTCInventoryBase_Stats@@QAEXXZ	005bd4ea	005ccf86
 ??0CBase@NHeroInformationScreens@@QAE@XZ	0066e734	005cd2a6
 ??0CCreatureKillMap@@QAE@XZ	004533c5	005cd2a6
 ??_7CTCInventoryStats@@6BCBase@NHeroInformationScreens@@@	01254ac4	005cd2a6
@@ -13198,7 +13197,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?push_back@?$list@VCHeroMarriageInfo@@@std@@QAEXABVCHeroMarriageInfo@@@Z	0058056f	005810da
 ?__copy@std@@YI?AV?$back_insert_iterator@V?$vector@VCHeroMarriageInfo@@@std@@@1@U?$_List_iterator@VCHeroMarriageInfo@@@1@0V21@ABUinput_iterator_tag@1@PAH@Z	005810ae	0058123a
 ?GetLookDir_helper@@YGXPAVC3DVector@@PAVCRightHandedSet@@PAD@Z	00581266	005813a0
-?Copy@CTCInventoryBase@@QAEXPBVCTCBase@@@Z	005bfb96	00583a6d
 ?ConstructItemEntry@CTCInventory@@QAEXJJPAVCList@NUISystem@@PAVCComponent@3@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0058a0c7	0058ef79
 ?ConstructItemEntryPC@CTCInventory@@QAEXJJPAVCList@NUISystem@@PAVCComponent@3@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	0058e208	00590198
 ?g_inventoryItemRotationAxis@@3VC3DVector@@A	0137cc74	00591e8c
@@ -13220,7 +13218,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?TransferBinaryIn@?$CPersistTraits@VCItem@NInventory@@@@QBEXAAUCMemoryDataInputStreamReader@@PAVCItem@NInventory@@@Z	005c19a3	005c2ad8
 ?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z	005c2aa9	005c2ad8
 ?SetThingAsActiveWeapon@CTCInventoryWeapons@@QAEXJPAVCComponent@NUISystem@@@Z	005cb2b0	005cb742
-?Copy@CBase@NHeroInformationScreens@@UAEXPBV12@@Z	0066e7a6	005cdc1c
 ?SendMessage@CThing@@QAEXPAVCBaseClass@@@Z	004c7820	005d8d50
 ?s_CachedItemDef@CTCInventoryItem@@2V?$CDefPointer@$$CBVCInventoryItemDef@@@@A	013b8c18	005d9320
 ?s_CachedThingDef@CTCInventoryItem@@2V?$CDefPointer@$$CBUCThingDef@@@@A	013b8c14	005d9320
@@ -15437,7 +15434,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 @CActiveFile_Helper_005bac05@4	005bac05	005bb090
 ?AutoTinyFinishRead_005bbdcc@@YIXPAX0PAD@Z	005bbdcc	005bc080
 ?AutoTinyFinishRead_005bc29e@@YIXPAX0PAD@Z	005bc29e	005bc2d7
-?AutoTinyFinishRead_005c2a8e@@YIXPAX0PAD@Z	005c2a8e	005c2c42
 ?AutoTinyFinishRead_005f939f@@YIXPAX0PAD@Z	005f939f	005f9f14
 ?AutoTinyFinishRead_00440bd0@@YIXPAX0PAD@Z	00440bd0	006568cf
 ?CActiveFile_Base_00742290@@YIXPAUCActiveFile@@@Z	00742290	00743250
@@ -41753,3 +41749,5 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?FrameUpdate@CCreatureAction_NymphGetHitDie@@UAEXXZ	008c9f40	006f5c10
 ?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ	00908da0	008b6350
 ?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ	00907670	008b5b50
+?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z	005bfb96	005cdc1c
+?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z	0066e7a6	005cdc1c

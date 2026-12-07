@@ -1,0 +1,18 @@
+post: 005ccf86: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+post: 005ccf86: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCInventoryDef@@@@QAE@ABV0@@Z
+post: 005ccf86: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCInventoryDef@@@@QBEPBVCInventoryDef@@XZ
+post: 005ccf86: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ
+post: 005ccf86: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ
+post: 005ccf86: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCInventoryDef@@@@QBEPBVCInventoryDef@@XZ
+post: 005ccf86: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	19	-	n	n	?GetPDef@CTCInventoryBase@NInventory@@IBE?AV?$CDefPointer@$$CBVCInventoryDef@@@@XZ
+post: 005cdc1c: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+post: 005cd074: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0053fd00	b	pickany	8	162	n	n	??1CAction@NUISystem@@QAE@XZ
+post: 005cd074: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00429f43	a2,b	pickany	12	21	n	y	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z
+post: 005cdc1c: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 005cdc1c: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	004365b0	a,b,c	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+post: 005cdccb: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c830	b	pickany	18	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+post: 005cdccb: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	004365b0	a,b,c	strong	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+post: derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 2} misses 0
+multi-target before 22 after 22 new []
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 2} misses 0
+multi-target before 22 after 23 new ['?v00@CActionParam@NUISystem@@UAEXXZ']

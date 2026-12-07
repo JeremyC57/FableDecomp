@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00583a6d	ACCEPT	?Copy@CTCInventory@@QAEXPBVCTCBase@@@Z	?Copy@CTCInventory@@UAEXABVCTCBase@@@Z	port onto engine/CTCInventory.h ORIGINAL_COMPLETE_CLASS_PASS22 + STLP_VECTOR_ASSIGN; Ego_r + FableWin public virtual; strict RELOCATION_MATCH PASS

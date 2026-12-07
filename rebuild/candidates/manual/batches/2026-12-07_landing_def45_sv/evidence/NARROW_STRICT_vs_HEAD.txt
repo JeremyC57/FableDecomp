@@ -1,0 +1,4 @@
+== 005cdccb: strict lines, HEAD (<) v new (>)
+exit 0
+== 005cd074: strict lines, HEAD (<) v new (>)
+exit 0

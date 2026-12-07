@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?Copy@CBase@NHeroInformationScreens@@UAEXPBV12@@Z	0066e7a6	005cdc1c	made-up virtual pointer-taking stand-in of the witness's old model; the port calls the target's new self ?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z (Ego_r + FableWin, this run); census: no other landed object references it
+delete	?OpenInventory@CTCInventoryBase_Stats@@QAEXXZ	005bd4ea	005ccf86	made-up stand-in base of the witness's old model (T3 nf302's 005ccf86 binder); the port calls the target's self ?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ; census: no other landed object references it

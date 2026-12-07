@@ -1,38 +1,33 @@
+// CTCInventory::Copy(const CTCBase& other) -- copies the inventory base, then the quick-access item list
+// Leaf: ?Copy@CTCInventory@@UAEXABVCTCBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00583A6D, 37 bytes; size-optimised TU. Calls NInventory::CTCInventoryBase::Copy 0x005BFB96 qualified,
+//   then vector<long>::operator= 0x00454886 on QuickAccessItems (+0x148).
+// Port (agent DEF45, 2026-12-07, the stale ?Copy@CTCInventoryBase@@QAEXPBVCTCBase@@@Z line at 0x005BFB96, landing def44
+//   DERIVED_skipped_conflict): onto engine/CTCInventory.h ORIGINAL_COMPLETE_CLASS_PASS22 (with the complete-method
+//   NInventory_CTCInventoryBase.h set the 0x005CD2FE destructor uses) and fable_containers.h FABLE_RETAIL_STLP_VECTOR_ASSIGN (operator=
+//   out of line, as retail calls it). The self moves to the Ego_r + FableWin public virtual reference spelling; was the row-local model
+//   ?Copy@CTCInventory@@QAEXPBVCTCBase@@@Z with a made-up pointer-taking base Copy.
 #pragma optimize("s", on)
-// CTCInventory::Copy(const CTCBase* other) -- copies the base inventory state, then the other inventory's quick-access assignments
-// Leaf: Copy
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00583A6D, length 37 bytes; size-optimised TU ("s").
-// Callees: NInventory::CTCInventoryBase::Copy(const CTCBase*) 0x005BFB96,
-//          std::vector<long>::operator=(const vector&) 0x00454886 (out of line; manifest label
-//          "CActiveFile::operator=" is a byte-identical propagation).
-// Vtable slot 12 of CTCInventory (catalog label "vfunc_12"). Ego_r PDB: ?Copy@CTCInventory@@UAEXPBVCTCBase@@@Z
-// (the manifest gives the base overload as (CTCInventoryBase*, CTCBase*)).
-// Retail layout: QuickAccessItems is the 12-byte {first,last,end} vector<long> at +0x148 (PDB header +0x168),
-// so `this` is modelled locally.
-// Shape: the argument is downcast to CTCInventory with no adjustment (the inventory component is the primary
-// base), so `&other->QuickAccessItems` is `add edi,148h`.
-struct CLongVector {
-    long* first;                                     // +0x00
-    long* last;                                      // +0x04
-    long* end_of_storage;                            // +0x08
-    CLongVector& operator=(const CLongVector& other);    // 0x00454886
-};
-
-class CTCBase { public:
-    unsigned char _pad_0x000[0x148];
-};
-
-struct CTCInventoryBase : CTCBase {
-    void Copy(const CTCBase* other);                 // 0x005BFB96
-};
-
-class CTCInventory : public CTCInventoryBase { public:
-    CLongVector QuickAccessItems;                    // +0x148 (PDB +0x168)
-    void Copy(const CTCBase* other);
-};
-
-void CTCInventory::Copy(const CTCBase* other)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#define FABLE_RETAIL_CTCINVENTORYBASE_MENUDISPLAYLISTS
+#define FABLE_RETAIL_CTCINVENTORYBASE_SERIALISED_PASS27
+#define FABLE_RETAIL_CTCINVENTORYBASE_PDEF
+#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+#define FABLE_RETAIL_CTCINVENTORYBASE_GETPDEF_INLINE
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCInventory.h"
+void CTCInventory::Copy(const CTCBase& other)
 {
-    CTCInventoryBase::Copy(other);
-    QuickAccessItems = static_cast<const CTCInventory*>(other)->QuickAccessItems;
+    NInventory::CTCInventoryBase::Copy(other);
+    QuickAccessItems = static_cast<const CTCInventory&>(other).QuickAccessItems;
 }

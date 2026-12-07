@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z	005bfb96	005cdc1c	NF501 witness: leaf relocation of landed row 005cdc1c (func, self; target split_fixable)
+add	?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z	0066e7a6	005cdc1c	NF501 witness: leaf relocation of landed row 005cdc1c (func, self; target split_fixable)

@@ -1,0 +1,6 @@
+005cdc1c SAME ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+005cdc1c SAME ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+005cdccb SAME ??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+005cdccb SAME ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+005cd074 SAME ??1CAction@NUISystem@@QAE@XZ
+005cd074 SAME ?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z

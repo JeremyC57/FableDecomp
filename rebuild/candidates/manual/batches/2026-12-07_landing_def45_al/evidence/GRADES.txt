@@ -1,0 +1,8 @@
+== head_ns (vland --recheck-landed; st = LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1) EXIT 0
+005c0436   RELOCATION_MATCH PASS   allocate
+== head_st (vland --recheck-landed; st = LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1) EXIT 0
+005c0436   LEAF_MISMATCH(?allocate@CRetailAllocator_20@@QAEPAUelement@1@KPBX@Z) PASS   allocate
+== new_ns (vland --recheck-landed; st = LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1) EXIT 0
+005c0436   RELOCATION_MATCH PASS   allocate
+== new_st (vland --recheck-landed; st = LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1) EXIT 0
+005c0436   RELOCATION_MATCH PASS   allocate

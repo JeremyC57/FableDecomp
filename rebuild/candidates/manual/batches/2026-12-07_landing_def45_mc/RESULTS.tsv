@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005c2c42	ACCEPT	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	?_M_clear@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@IAEXXZ	port: the 0x005C1F1F recipe with NInventory::CCategory (template structure, plain std spelling); strict RELOCATION_MATCH PASS
