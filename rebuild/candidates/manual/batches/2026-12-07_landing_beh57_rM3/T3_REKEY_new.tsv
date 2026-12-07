@@ -1,0 +1,1 @@
+nf298	0x0073eac0	entry 37 (ENTRIES line 38): global polymorphic CModeBase is the base of each binder's own mode class (PDB CTCCreatureModeManager::CModeBase; the CModeCrouch ctor also took CThing* for CThing&: respelt by BEH57 rM3): nesting a base can change RTTI / vtable names: port	NF298 skipped-port

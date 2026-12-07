@@ -1,5 +1,5 @@
-// NScript::CQ_OpeningGraveyardSecretPassageScript::CQ_OpeningGraveyardSecretPassageScript(void* data, CGameScriptInterface* game) -- quest-script ctor: script base and interface/data pair, vtable 0x012DA11C, the four hero_object strings
-// Leaf: ??0CQ_OpeningGraveyardSecretPassageScript
+// NScript::CQ_OpeningGraveyardSecretPassageScript::CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) -- quest-script ctor: script base and interface/data pair, vtable 0x012DA11C, the four hero_object strings
+// Leaf: ??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00DC2570, length 59 bytes (+ int3 padding), `ret 8`.
 // Identity: its only caller is the factory 0x00DCBFD0 (`push 74h ; call operator new`), registered at 0x00CD7156 under
 //   "S_QOGSP"; the vtable 0x012DA11C holds Init 0x00DC25B0 and Main 0x00DC26B0 (manifest "CQ_SecretPassageScript::Init" /
@@ -18,13 +18,19 @@ class CGameScriptInterface;
 
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
+// Respell (agent BEH57, 2026-12-07, R56-3): the constructor's made-up self ??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z is the PDB
+//   ??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (FableWin): (CScriptDataBase* data,
+//   CGameScriptInterfaceBase& game), the signature its Alloc calls; narrow port on R37-2 / R51-C terms
+//   (the row's local models are unchanged; strict headers fail as at HEAD). Same bytes.
+class CScriptDataBase;
+class CGameScriptInterfaceBase;
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptBase.h"
 
 struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument-carrying intermediate base (landed model)
-    CGameScriptInterface* Game;                         // +0x40 (second argument)
+    CGameScriptInterfaceBase* Game;                         // +0x40 (second argument)
     void*                 Data;                         // +0x44 (first argument, the script data)
-    CQuestScriptObject(void* data, CGameScriptInterface* game) : CScriptBase(), Game(game), Data(data) { }
+    CQuestScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), Data(data) { }
 };
 
 class CCharString { public:
@@ -52,10 +58,10 @@ class CQ_OpeningGraveyardSecretPassageScript : public CQuestScriptObject { publi
     long FriendliesKilled;                              // +0x6c
     bool VisitorsAttacked;                              // +0x70
     virtual ~CQ_OpeningGraveyardSecretPassageScript();
-    CQ_OpeningGraveyardSecretPassageScript(void* data, CGameScriptInterface* game);
+    CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
 };
 
-CQ_OpeningGraveyardSecretPassageScript::CQ_OpeningGraveyardSecretPassageScript(void* data, CGameScriptInterface* game)
+CQ_OpeningGraveyardSecretPassageScript::CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CQuestScriptObject(data, game)
 {
 }

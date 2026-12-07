@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given
+00d2f5f0	?Alloc@CQ_EndGameFocalSitesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CQ_EndGameFocalSitesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00dcbfd0	?Alloc@CQ_OpeningGraveyardSecretPassageScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CQ_OpeningGraveyardSecretPassageScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e54260	?Alloc@CV_BeardyBaldyScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CV_BeardyBaldyScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e62730	?Alloc@CV_BodyGuardScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CV_BodyGuardScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

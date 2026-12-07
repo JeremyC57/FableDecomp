@@ -15,6 +15,16 @@ public:
     // ??0CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z), declared only.
     CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
 #endif
+#ifdef FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH56, 2026-12-07, row 0x00DCBFD0 NScript::CQ_OpeningGraveyardSecretPassageScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88
+    // form): the script factory ?Alloc@CQ_OpeningGraveyardSecretPassageScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+    // (Ego_r.pdb + FableWin.pdb; public static __fastcall), defined in the class, and the constructor 0x00DC2570 (FableWin.pdb, one PDB; the
+    // same declaration as _CTORS above, made here only when _CTORS is not defined). Declaration and in-class Alloc body only, no layout change.
+#ifndef FABLE_RETAIL_CQ_OPENINGGRAVEYARDSECRETPASSAGESCRIPT_CTORS
+    CQ_OpeningGraveyardSecretPassageScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);   // 0x00DC2570
+#endif
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CQ_OpeningGraveyardSecretPassageScript(data, game); }
+#endif
     bool finished_quest;
     bool DoorChange;
     bool ZombieCamPlayed;

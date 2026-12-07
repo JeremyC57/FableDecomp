@@ -1,0 +1,5 @@
+address	module	name	length
+00d2f5f0	NScript::CQ_EndGameFocalSitesScript	Alloc	40
+00dcbfd0	NScript::CQ_OpeningGraveyardSecretPassageScript	Alloc	37
+00e54260	NScript::CV_BeardyBaldyScript	Alloc	40
+00e62730	NScript::CV_BodyGuardScript	Alloc	40

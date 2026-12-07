@@ -1,5 +1,5 @@
-// CV_MazeResearchScript::CV_MazeResearchScript(void* data, CGameScriptInterface* game) -- quest-script ctor: script base, interface/data pair, vtable 0x012EE444, the empty Sword script thing and the empty cut-scene flag map
-// Leaf: ??0CV_MazeResearchScript
+// CV_MazeResearchScript::CV_MazeResearchScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) -- quest-script ctor: script base, interface/data pair, vtable 0x012EE444, the empty Sword script thing and the empty cut-scene flag map
+// Leaf: ??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00EA76E0, length 101 bytes (padded to 112), `ret 8`.
 // Catalog label "CV_MurderTwistFinalScript" is wrong: the factory 0x00EA8690 (this ctor) is registered at 0x00CD8F62
@@ -13,6 +13,11 @@
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+// Respell (agent BEH57, 2026-12-07, R56-3): the constructor's made-up self ??0CV_MazeResearchScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z is the PDB
+//   ??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (FableWin): (CScriptDataBase* data,
+//   CGameScriptInterfaceBase& game), the signature its Alloc calls; narrow port on R37-2 / R51-C terms
+//   (the row's local models are unchanged; strict headers fail as at HEAD). Same bytes.
+class CScriptDataBase;
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
@@ -24,9 +29,9 @@ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"
 struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument-carrying intermediate base
-    CGameScriptInterface* Game;                    // +0x40 (second argument)
+    CGameScriptInterfaceBase* Game;                    // +0x40 (second argument)
     void*                 Data;                    // +0x44 (first argument, the script data)
-    CQuestScriptObject(void* data, CGameScriptInterface* game) : CScriptBase(), Game(game), Data(data) { }
+    CQuestScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), Data(data) { }
 };
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_BASE_OBJECT
@@ -89,11 +94,11 @@ public:   // vtable 0x012EE444
     CScriptThing Sword;                            // +0x4c
     CRetailMap<0x18> cs_flags;                     // +0x58
     virtual void v00();
-    CV_MazeResearchScript(void* data, CGameScriptInterface* game);
+    CV_MazeResearchScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
 };
 } // namespace NScript
 using NScript::CV_MazeResearchScript;
-NScript::CV_MazeResearchScript::CV_MazeResearchScript(void* data, CGameScriptInterface* game)
+NScript::CV_MazeResearchScript::CV_MazeResearchScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CQuestScriptObject(data, game)
 {
 }

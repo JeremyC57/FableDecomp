@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00d2f5f0   RELOCATION_MATCH PASS   Alloc
+00dcbfd0   RELOCATION_MATCH PASS   Alloc
+00e54260   RELOCATION_MATCH PASS   Alloc
+00e62730   RELOCATION_MATCH PASS   Alloc
+
+WINS: 4
+  00d2f5f0 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::?Alloc@CQ_EndGameFocalSitesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00dcbfd0 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::?Alloc@CQ_OpeningGraveyardSecretPassageScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e54260 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?Alloc@CV_BeardyBaldyScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e62730 RELOCATION_MATCH NScript::CV_BodyGuardScript::?Alloc@CV_BodyGuardScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

@@ -411428,6 +411428,125 @@ $catalog = @(
         TestSource = '00/ee/NScriptCCSOakValeRevisitedScript_Alloc_00ee8be0_test.cpp'
         PassPattern = '00ee8be0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00ee90a0'
+        Module = 'NScript::CGlobal_WatchForHeroDeathScript'
+        Source = '00/ee/NScriptCGlobalWatchForHeroDeathScript_Alloc_00ee90a0.cpp'
+        TestSource = '00/ee/NScriptCGlobalWatchForHeroDeathScript_Alloc_00ee90a0_test.cpp'
+        PassPattern = '00ee90a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00eea3e0'
+        Module = 'NScript::CExpression_FollowScript'
+        Source = '00/ee/NScriptCExpressionFollowScript_Alloc_00eea3e0.cpp'
+        TestSource = '00/ee/NScriptCExpressionFollowScript_Alloc_00eea3e0_test.cpp'
+        PassPattern = '00eea3e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00eea740'
+        Module = 'NScript::CExpression_WaitScript'
+        Source = '00/ee/NScriptCExpressionWaitScript_Alloc_00eea740.cpp'
+        TestSource = '00/ee/NScriptCExpressionWaitScript_Alloc_00eea740_test.cpp'
+        PassPattern = '00eea740_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00eeae70'
+        Module = 'NScript::CExpression_DigScript'
+        Source = '00/ee/NScriptCExpressionDigScript_Alloc_00eeae70.cpp'
+        TestSource = '00/ee/NScriptCExpressionDigScript_Alloc_00eeae70_test.cpp'
+        PassPattern = '00eeae70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00eebd70'
+        Module = 'NScript::CExpression_PicklockScript'
+        Source = '00/ee/NScriptCExpressionPicklockScript_Alloc_00eebd70.cpp'
+        TestSource = '00/ee/NScriptCExpressionPicklockScript_Alloc_00eebd70_test.cpp'
+        PassPattern = '00eebd70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00eec390'
+        Module = 'NScript::CExpression_StealScript'
+        Source = '00/ee/NScriptCExpressionStealScript_Alloc_00eec390.cpp'
+        TestSource = '00/ee/NScriptCExpressionStealScript_Alloc_00eec390_test.cpp'
+        PassPattern = '00eec390_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00eec750'
+        Module = 'NScript::CGlobal_GiveHeroItemsFromRewardChestScript'
+        Source = '00/ee/NScriptCGlobalGiveHeroItemsFromRewardChestScript_Alloc_00eec750.cpp'
+        TestSource = '00/ee/NScriptCGlobalGiveHeroItemsFromRewardChestScript_Alloc_00eec750_test.cpp'
+        PassPattern = '00eec750_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00eecea0'
+        Module = 'NScript::CGlobal_OpenChestScript'
+        Source = '00/ee/NScriptCGlobalOpenChestScript_Alloc_00eecea0.cpp'
+        TestSource = '00/ee/NScriptCGlobalOpenChestScript_Alloc_00eecea0_test.cpp'
+        PassPattern = '00eecea0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d2f5f0'
+        Module = 'NScript::CQ_EndGameFocalSitesScript'
+        Source = '00/d2/NScriptCQEndGameFocalSitesScript_Alloc_00d2f5f0.cpp'
+        TestSource = '00/d2/NScriptCQEndGameFocalSitesScript_Alloc_00d2f5f0_test.cpp'
+        PassPattern = '00d2f5f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00dcbfd0'
+        Module = 'NScript::CQ_OpeningGraveyardSecretPassageScript'
+        Source = '00/dc/NScriptCQOpeningGraveyardSecretPassageScript_Alloc_00dcbfd0.cpp'
+        TestSource = '00/dc/NScriptCQOpeningGraveyardSecretPassageScript_Alloc_00dcbfd0_test.cpp'
+        PassPattern = '00dcbfd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e54260'
+        Module = 'NScript::CV_BeardyBaldyScript'
+        Source = '00/e5/NScriptCVBeardyBaldyScript_Alloc_00e54260.cpp'
+        TestSource = '00/e5/NScriptCVBeardyBaldyScript_Alloc_00e54260_test.cpp'
+        PassPattern = '00e54260_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e62730'
+        Module = 'NScript::CV_BodyGuardScript'
+        Source = '00/e6/NScriptCVBodyGuardScript_Alloc_00e62730.cpp'
+        TestSource = '00/e6/NScriptCVBodyGuardScript_Alloc_00e62730_test.cpp'
+        PassPattern = '00e62730_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d84af0'
+        Module = 'NScript::CQ_HeroSoulsMotherScript'
+        Source = '00/d8/NScriptCQHeroSoulsMotherScript_Alloc_00d84af0.cpp'
+        TestSource = '00/d8/NScriptCQHeroSoulsMotherScript_Alloc_00d84af0_test.cpp'
+        PassPattern = '00d84af0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ea8690'
+        Module = 'NScript::CV_MazeResearchScript'
+        Source = '00/ea/NScriptCVMazeResearchScript_Alloc_00ea8690.cpp'
+        TestSource = '00/ea/NScriptCVMazeResearchScript_Alloc_00ea8690_test.cpp'
+        PassPattern = '00ea8690_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742730'
+        Module = 'NCreatureMode::CModeCrouch'
+        Source = '00/74/NCreatureModeCModeCrouch_Alloc_00742730.cpp'
+        TestSource = '00/74/NCreatureModeCModeCrouch_Alloc_00742730_test.cpp'
+        PassPattern = '00742730_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742850'
+        Module = 'NCreatureMode::CModeJackOfBladesFloat'
+        Source = '00/74/NCreatureModeCModeJackOfBladesFloat_Alloc_00742850.cpp'
+        TestSource = '00/74/NCreatureModeCModeJackOfBladesFloat_Alloc_00742850_test.cpp'
+        PassPattern = '00742850_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007430a0'
+        Module = 'NCreatureMode::CModeIntangible'
+        Source = '00/74/NCreatureModeCModeIntangible_Alloc_007430a0.cpp'
+        TestSource = '00/74/NCreatureModeCModeIntangible_Alloc_007430a0_test.cpp'
+        PassPattern = '007430a0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

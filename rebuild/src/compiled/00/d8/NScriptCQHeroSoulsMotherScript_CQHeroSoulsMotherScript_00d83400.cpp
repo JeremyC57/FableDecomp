@@ -1,5 +1,5 @@
-// CQ_HeroSoulsMotherScript::CQ_HeroSoulsMotherScript(void* data, CGameScriptInterface* game) -- quest-script ctor: script base, interface/data pair, own vtable, the empty cut-scene argument map and the super-screamer timer
-// Leaf: ??0CQ_HeroSoulsMotherScript
+// CQ_HeroSoulsMotherScript::CQ_HeroSoulsMotherScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) -- quest-script ctor: script base, interface/data pair, own vtable, the empty cut-scene argument map and the super-screamer timer
+// Leaf: ??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00D83400, length 103 bytes (padded to 112), `ret 8`.
@@ -18,6 +18,11 @@
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+// Respell (agent BEH57, 2026-12-07, R56-3): the constructor's made-up self ??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z is the PDB
+//   ??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r + FableWin): (CScriptDataBase* data,
+//   CGameScriptInterfaceBase& game), the signature its Alloc calls; narrow port on R37-2 / R51-C terms
+//   (the row's local models are unchanged; strict headers fail as at HEAD). Same bytes.
+class CScriptDataBase;
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
@@ -29,9 +34,9 @@ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"
 struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument-carrying intermediate base: both words stored before the derived vtable
-    CGameScriptInterface* Game;                    // +0x40 (second argument)
+    CGameScriptInterfaceBase* Game;                    // +0x40 (second argument)
     void*                 Data;                    // +0x44 (first argument, the script data)
-    CQuestScriptObject(void* data, CGameScriptInterface* game) : CScriptBase(), Game(game), Data(data) { }
+    CQuestScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), Data(data) { }
 };
 struct _Rb_tree_node_base {
     char                _M_color;                  // +0x00
@@ -66,11 +71,11 @@ public:   // vtable 0x012D45F0
     bool             QuestStartScreened;           // +0x64
     bool             GotSuperScreamer;             // +0x65
     CTimer           NewSuperScreamerTimer;        // +0x68
-    CQ_HeroSoulsMotherScript(void* data, CGameScriptInterface* game);
+    CQ_HeroSoulsMotherScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
 };
 } // namespace NScript
 using NScript::CQ_HeroSoulsMotherScript;
-NScript::CQ_HeroSoulsMotherScript::CQ_HeroSoulsMotherScript(void* data, CGameScriptInterface* game)
+NScript::CQ_HeroSoulsMotherScript::CQ_HeroSoulsMotherScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CQuestScriptObject(data, game)
 {
 }

@@ -1,0 +1,4 @@
+address	class	verdict	reason	headers
+00742730	NCreatureMode::CModeCrouch	RELOCATION_MATCH	CModeSad 0x00742530 form: class declared in the row on the shared base header, out-of-line ctor (rM3 self)	-
+00742850	NCreatureMode::CModeJackOfBladesFloat	RELOCATION_MATCH	CModeSad 0x00742530 form: class declared in the row on the shared base header, out-of-line ctor (rM3 self)	-
+007430a0	NCreatureMode::CModeIntangible	RELOCATION_MATCH	CModeSad 0x00742530 form: class declared in the row on the shared base header, out-of-line ctor (rM3 self)	-

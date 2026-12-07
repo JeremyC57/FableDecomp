@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+00742730	?Alloc@CModeCrouch@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeCrouch@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+00742850	?Alloc@CModeJackOfBladesFloat@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeJackOfBladesFloat@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+007430a0	?Alloc@CModeIntangible@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeIntangible@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z

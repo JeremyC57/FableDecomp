@@ -1,0 +1,32 @@
+== 00ee90a0
+# leaf ?Alloc@CGlobal_WatchForHeroDeathScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00ee8e80	o	strong	27	27	n	n	??0CGlobal_WatchForHeroDeathScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00ee90d0	o	pickany	30	30	n	n	??_GCGlobal_WatchForHeroDeathScript@NScript@@UAEPAXI@Z
+== 00eea3e0
+# leaf ?Alloc@CExpression_FollowScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00ee9f50	o	strong	27	27	n	n	??0CExpression_FollowScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00eea410	o	pickany	30	30	n	n	??_GCExpression_FollowScript@NScript@@UAEPAXI@Z
+== 00eea740
+# leaf ?Alloc@CExpression_WaitScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00eea430	o	strong	27	27	n	n	??0CExpression_WaitScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00eea770	o	pickany	30	30	n	n	??_GCExpression_WaitScript@NScript@@UAEPAXI@Z
+== 00eeae70
+# leaf ?Alloc@CExpression_DigScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00eea790	o	strong	27	27	n	n	??0CExpression_DigScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00eeaea0	o	pickany	30	30	n	n	??_GCExpression_DigScript@NScript@@UAEPAXI@Z
+== 00eebd70
+# leaf ?Alloc@CExpression_PicklockScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00eeb780	o	strong	27	27	n	n	??0CExpression_PicklockScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00eebda0	o	pickany	30	30	n	n	??_GCExpression_PicklockScript@NScript@@UAEPAXI@Z
+== 00eec390
+# leaf ?Alloc@CExpression_StealScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00eebdc0	o	strong	27	27	n	n	??0CExpression_StealScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00eec3c0	o	pickany	30	30	n	n	??_GCExpression_StealScript@NScript@@UAEPAXI@Z
+== 00eec750
+# leaf ?Alloc@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00eec3e0	o	strong	27	27	n	n	??0CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00eec780	o	pickany	30	30	n	n	??_GCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEPAXI@Z
+== 00eecea0
+# leaf ?Alloc@CGlobal_OpenChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00eec7a0	o	strong	27	27	n	n	??0CGlobal_OpenChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+EQ	EQ	00eeced0	o	pickany	30	30	n	n	??_GCGlobal_OpenChestScript@NScript@@UAEPAXI@Z

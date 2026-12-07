@@ -1,0 +1,42 @@
+# link.exe VC7.1 pairs: new Alloc object + each landed object of its compiland (ctor row, ??_G row) + CLevelScriptNoMasterBase rows; then HEAD baselines
+00ee90a0+00ee8e80 (??0CGlobal_WatchForHeroDeathScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00ee90a0+00ee90d0 (??0CGlobal_WatchForHeroDeathScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00ee90a0+00cdd2f0 clean
+00ee90a0+00cdd310 clean
+00eea3e0+00ee9f50 (??0CExpression_FollowScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eea3e0+00eea410 (??0CExpression_FollowScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eea3e0+00cdd2f0 clean
+00eea3e0+00cdd310 clean
+00eea740+00eea430 (??0CExpression_WaitScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eea740+00eea770 (??0CExpression_WaitScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eea740+00cdd2f0 clean
+00eea740+00cdd310 clean
+00eeae70+00eea790 (??0CExpression_DigScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eeae70+00eeaea0 (??0CExpression_DigScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eeae70+00cdd2f0 clean
+00eeae70+00cdd310 clean
+00eebd70+00eeb780 (??0CExpression_PicklockScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eebd70+00eebda0 (??0CExpression_PicklockScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eebd70+00cdd2f0 clean
+00eebd70+00cdd310 clean
+00eec390+00eebdc0 (??0CExpression_StealScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eec390+00eec3c0 (??0CExpression_StealScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eec390+00cdd2f0 clean
+00eec390+00cdd310 clean
+00eec750+00eec3e0 (??0CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eec750+00eec780 (??0CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eec750+00cdd2f0 clean
+00eec750+00cdd310 clean
+00eecea0+00eec7a0 (??0CGlobal_OpenChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eecea0+00eeced0 (??0CGlobal_OpenChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+00eecea0+00cdd2f0 clean
+00eecea0+00cdd310 clean
+all8 new objects together LNK2005=0
+HEAD 00ee8e80+00ee90d0 (??0CGlobal_WatchForHeroDeathScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+HEAD 00ee9f50+00eea410 (??0CExpression_FollowScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+HEAD 00eea430+00eea770 (??0CExpression_WaitScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+HEAD 00eea790+00eeaea0 (??0CExpression_DigScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+HEAD 00eeb780+00eebda0 (??0CExpression_PicklockScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+HEAD 00eebdc0+00eec3c0 (??0CExpression_StealScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+HEAD 00eec3e0+00eec780 (??0CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)
+HEAD 00eec7a0+00eeced0 (??0CGlobal_OpenChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z)

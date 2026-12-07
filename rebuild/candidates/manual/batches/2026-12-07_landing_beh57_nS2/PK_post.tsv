@@ -1,0 +1,4 @@
+00d2f5f0	EQ=0	NEQ=0	NOADDR=1	NOADDR ?GetScriptAlloc@?A0xd0dd80f4@@YAP6IPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@ZXZ;
+00dcbfd0	EQ=0	NEQ=0	NOADDR=1	NOADDR ?GetScriptAlloc@?A0x536e3b3f@@YAP6IPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@ZXZ;
+00e54260	EQ=0	NEQ=0	NOADDR=1	NOADDR ?GetScriptAlloc@?A0x44c029b3@@YAP6IPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@ZXZ;
+00e62730	EQ=0	NEQ=0	NOADDR=0	;

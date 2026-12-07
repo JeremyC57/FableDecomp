@@ -1,0 +1,28 @@
+0073fdb0.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 1 BAD notes 0
+  0 BAD 00bfea08 ?v00@CAnimFilterBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a code address (function entry, or after CC / C3 / C2 xx 00)
+0073fdb0.obj ??_7CAnimFilterOf2Groups@@6B@ retail 01267578 slots 1 BAD notes 0
+  0 BAD 0073ea00 ?v00@CAnimFilterBase@@UAEXXZ want ?Accepts@CAnimFilterOf2Groups@@UAEJABUCAnimInfo@@@Z
+  RETAIL_LONGER next dword 0073ea70 is a code address (function entry, or after CC / C3 / C2 xx 00)
+0073fdb0.obj ??_7CModeCrouch@NCreatureMode@@6B@ retail 01267b34 slots 1 BAD notes 0
+  0 BAD 0073fe70 ?v00@CModeCrouch@NCreatureMode@@UAEXXZ want ?CModeCrouch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 0073fe40 is a code address (function entry, or after CC / C3 / C2 xx 00)
+00740340.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00740340.obj ??_7CAnimFilterOfGroup@@6B@ retail 01267568 slots 1 BAD notes 0
+  0 BAD 0073e940 ?v00@CAnimFilterOfGroup@@UAEXXZ want ??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z
+  RETAIL_LONGER next dword 0073e9a0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+00740340.obj ??_7CModeJackOfBladesFloat@NCreatureMode@@6B@ retail 01267d10 slots 1 BAD notes 0
+  0 BAD 00740400 ?v00@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ want ?CModeJackOfBladesFloat_scalar_deleting_destructor@@YIPAXPAUCModeJackOfBladesFloat@@HI@Z
+  RETAIL_LONGER next dword 007403e0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+00741db0.obj ??_7CAnimFilterOfGroup@@6B@ retail 01267568 slots 1 BAD notes 0
+  0 BAD 0073e940 ?v00@CAnimFilterOfGroup@@UAEXXZ want ??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z
+  RETAIL_LONGER next dword 0073e9a0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CIntelligentPointerThing@@6B@ retail vftable not found
+00741db0.obj ??_7CModeDragonBase@NCreatureMode@@6B@ retail 012684e0 slots 1 BAD notes 0
+  0 BAD 00741d60 ?v00@CModeDragonBase@NCreatureMode@@UAEXXZ want ??_GCModeDragonBase@NCreatureMode@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00bfea08 is a code address (function entry, or after CC / C3 / C2 xx 00)
+00741db0.obj ??_7CModeIntangible@NCreatureMode@@6B@ retail 01268514 slots 1 BAD notes 0
+  0 BAD 00741eb0 ?v00@CModeIntangible@NCreatureMode@@UAEXXZ want ?CModeIntangible_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00741ea0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

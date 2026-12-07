@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00d83400	00d84af0	agent BEH57 nS3: the PDB constructor the new Alloc row calls; equals run rS2's respelt self of the ctor row (land rS2 first); no binding line names the ctor yet
+add	??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00ea76e0	00ea8690	agent BEH57 nS3: the PDB constructor the new Alloc row calls; equals run rS2's respelt self of the ctor row (land rS2 first); no binding line names the ctor yet

@@ -1,0 +1,2 @@
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 8} misses 0
+multi-target before 22 after 23 new ['?v00@CAnimFilterBase@@UAEXXZ']

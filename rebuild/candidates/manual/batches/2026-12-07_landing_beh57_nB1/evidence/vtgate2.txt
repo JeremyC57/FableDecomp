@@ -1,0 +1,9 @@
+??_7CGlobal_WatchForHeroDeathScript@NScript@@6B@ retail vftable not found
+??_7CExpression_FollowScript@NScript@@6B@ retail vftable not found
+??_7CExpression_WaitScript@NScript@@6B@ retail vftable not found
+??_7CExpression_DigScript@NScript@@6B@ retail vftable not found
+??_7CExpression_PicklockScript@NScript@@6B@ retail vftable not found
+??_7CExpression_StealScript@NScript@@6B@ retail vftable not found
+??_7CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@6B@ retail vftable not found
+??_7CGlobal_OpenChestScript@NScript@@6B@ retail vftable not found
+GATE2 BAD

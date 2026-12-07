@@ -1,0 +1,12 @@
+== 00742730
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  ??  ??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z pdb=egor,fabl 0073fdb0:landed
+XCHECK 00742730.obj 2 to review
+== 00742850
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z pdb=egor,fabl 00740340:DEF
+XCHECK 00742850.obj 1 to review
+== 007430a0
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z pdb=egor,fabl 00741db0:DEF
+XCHECK 007430a0.obj 1 to review

@@ -1,5 +1,8 @@
-// NCreatureMode::CModeIntangible::CModeIntangible(CThing*, CCreatureActionBase*) -- CModeDragonBase(thing, "") then an untimed intangible phase (Timer -1, was damageable) holding the action to run on deactivation
-// Leaf: ??0CModeIntangible
+// NCreatureMode::CModeIntangible::CModeIntangible(CThing&, CCreatureActionBase*) -- CModeDragonBase(thing, "") then an untimed intangible phase (Timer -1, was damageable) holding the action to run on deactivation
+// Leaf: ??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z
+// Respell (agent BEH57, 2026-12-07, R56-3): the made-up self ??0CModeIntangible@NCreatureMode@@QAE@PAVCThing@@PAVCCreatureActionBase@@@Z (CThing*) is the PDB
+//   ??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z (Ego_r + FableWin; CThing&): the parameter only, the base is still given the same pointer. Narrow
+//   port on R37-2 / R51-C terms (local models unchanged; strict headers fail as at HEAD). Same bytes.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00741DB0, 224 bytes (`ret 8`). Vtables 0x012684E0 (NCreatureMode::CModeDragonBase,
 // stored by its inline ctor) and 0x01268514 (NCreatureMode::CModeIntangible).
@@ -153,11 +156,11 @@ struct CModeIntangible : CModeDragonBase { // vtable 0x01268514
     bool                                  WasDamageable;       // +0x38
     CCountedPointer<CCreatureActionBase>  PActionOnDeactivate; // +0x3c
     virtual void v00();
-    CModeIntangible(CThing* thing, CCreatureActionBase* actionOnDeactivate);
+    CModeIntangible(CThing& thing, CCreatureActionBase* actionOnDeactivate);
 };
 
-CModeIntangible::CModeIntangible(CThing* thing, CCreatureActionBase* actionOnDeactivate)
-    : CModeDragonBase(thing, "")
+CModeIntangible::CModeIntangible(CThing& thing, CCreatureActionBase* actionOnDeactivate)
+    : CModeDragonBase(&thing, "")
     , Timer(-1)
     , WasDamageable(true)
     , PActionOnDeactivate(actionOnDeactivate)

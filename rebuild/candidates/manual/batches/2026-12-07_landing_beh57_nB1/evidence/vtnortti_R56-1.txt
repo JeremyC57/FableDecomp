@@ -1,0 +1,8 @@
+# R56-1: each RETAIL_LONGER above reads vt+0x14, the first slot of the next bound no-RTTI vftable (reloc_bindings line: symbol / target / witness)
+012f5470+0x14 = 012f5484: ??_7?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@6B@ 012f5484 00ee8eb0
+012f55b8+0x14 = 012f55cc: ??_7?$CSpawnedFunc@VCExpression_FollowScript@NScript@@@@6B@ 012f55cc 00ee9f80
+012f55f8+0x14 = 012f560c: ??_7?$CSpawnedFunc@VCExpression_WaitScript@NScript@@@@6B@ 012f560c 00eea680
+012f56d0+0x14 = 012f56e4: ??_7?$CSpawnedFunc@VCExpression_PicklockScript@NScript@@@@6B@ 012f56e4 00eebcb0
+012f5700+0x14 = 012f5714: ??_7?$CSpawnedFunc@VCExpression_StealScript@NScript@@@@6B@ 012f5714 00eec2d0
+012f5730+0x14 = 012f5744: ??_7?$CSpawnedFunc@VCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@@@6B@ 012f5744 00eec690
+012f5760+0x14 = 012f5774: ??_7?$CSpawnedFunc@VCGlobal_OpenChestScript@NScript@@@@6B@ 012f5774 00eec7d0

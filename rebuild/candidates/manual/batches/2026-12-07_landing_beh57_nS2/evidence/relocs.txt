@@ -1,0 +1,16 @@
+== 00d2f5f0
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z pdb=egor,fabl 00d2a820:DEF
+XCHECK 00d2f5f0.obj 1 to review
+== 00dcbfd0
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z pdb=fabl 00dc2570:DEF
+XCHECK 00dcbfd0.obj 1 to review
+== 00e54260
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CV_BeardyBaldyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z pdb=egor,fabl 00e4f5b0:DEF
+XCHECK 00e54260.obj 1 to review
+== 00e62730
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z pdb=egor,fabl 00e5d140:DEF
+XCHECK 00e62730.obj 1 to review

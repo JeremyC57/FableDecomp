@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00d2a820   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2a820   RELOCATION_MATCH PASS   CQ_EndGameFocalSitesScript
+00dc2570   WARN SHARED_HEADER_AVAILABLE CQ_OpeningGraveyardSecretPassageScript (engine/CQ_OpeningGraveyardSecretPassageScript.h)
+00dc2570   RELOCATION_MATCH PASS   CQ_OpeningGraveyardSecretPassageScript
+00e4f5b0   WARN SHARED_HEADER_AVAILABLE CV_BeardyBaldyScript (engine/CV_BeardyBaldyScript.h)
+00e4f5b0   RELOCATION_MATCH PASS   CV_BeardyBaldyScript
+00e5d140   WARN SHARED_HEADER_AVAILABLE CCounter (engine/CCounter.h)
+00e5d140   WARN SHARED_HEADER_AVAILABLE CV_BodyGuardScript (engine/CV_BodyGuardScript.h)
+00e5d140   RELOCATION_MATCH PASS   CV_BodyGuardScript
+00d83400   RELOCATION_MATCH PASS   CQ_HeroSoulsMotherScript
+00ea76e0   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+00ea76e0   RELOCATION_MATCH PASS   CV_MazeResearchScript
+
+WINS: 6
+  00d2a820 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00dc2570 RELOCATION_MATCH NScript::CQ_OpeningGraveyardSecretPassageScript::??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e4f5b0 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::??0CV_BeardyBaldyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00e5d140 RELOCATION_MATCH NScript::CV_BodyGuardScript::??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00d83400 RELOCATION_MATCH NScript::CQ_HeroSoulsMotherScript::??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ea76e0 RELOCATION_MATCH NScript::CV_MazeResearchScript::??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

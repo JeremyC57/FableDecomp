@@ -9872,7 +9872,7 @@ address	symbol	status	leaf_given
 0073fcb0	?CModeCarryingPlateStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073fce0	??0CModeCarryingGoodsStand@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingGoodsStand@
 0073fd80	?CModeCarryingGoodsStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0073fdb0	??0CModeCrouch@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeCrouch@
+0073fdb0	??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z
 0073fe70	?CModeCrouch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073ff40	?CModeSitChair_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073ff70	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z
@@ -9883,7 +9883,7 @@ address	symbol	status	leaf_given
 00740220	?CModeStunned_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00740250	??0CModeDazed@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	CModeDazed
 00740310	?CModeDazed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00740340	??0CModeJackOfBladesFloat@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeJackOfBladesFloat
+00740340	??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z
 00740400	?CModeJackOfBladesFloat_scalar_deleting_destructor@@YIPAXPAUCModeJackOfBladesFloat@@HI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 00740520	?CModeJackOfBladesScream_scalar_deleting_destructor@@YIPAXPAUCModeJackOfBladesScream@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00740570	??0CModeJackOfBladesDeath@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeJackOfBladesDeath@NCreatureMode@@QAE@AAVCThing@@@Z
@@ -9942,7 +9942,7 @@ address	symbol	status	leaf_given
 00741c10	?CModeDragonHover_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00741c40	??0CModeHitByEpicSpell@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeHitByEpicSpell@NCreatureMode@@QAE@AAVCThing@@@Z
 00741ce0	?CModeHitByEpicSpell_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00741db0	??0CModeIntangible@NCreatureMode@@QAE@PAVCThing@@PAVCCreatureActionBase@@@Z	RELOCATION_MATCH	??0CModeIntangible
+00741db0	??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z	RELOCATION_MATCH	??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z
 00741eb0	?CModeIntangible_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00741ee0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeBriarRoseConcentrate
 00741fd0	?Get@T@@QAE_NXZ	MATCH	vfunc_11
@@ -25280,7 +25280,7 @@ address	symbol	status	leaf_given
 00d27c00	?EndMission@CV_ChapelOfEvilScript@@QAEXXZ	RELOCATION_MATCH	?EndMission@CV_ChapelOfEvilScript@@
 00d29680	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_EndGameScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_EndGameScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00d29800	??_G?$CActiveEntityScript@VCQ_EndGameScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCQ_EndGameScript@NScript@@@@UAEPAXI@Z
-00d2a820	??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	RELOCATION_MATCH	??0CQ_EndGameFocalSitesScript
+00d2a820	??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00d2d570	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_EndGameFocalSitesScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_EndGameFocalSitesScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00d2d700	??_G?$CActiveEntityScript@VCQ_EndGameFocalSitesScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCQ_EndGameFocalSitesScript@NScript@@@@UAEPAXI@Z
 00d2d800	?Get@T@@QAEHXZ	MATCH	GetParentScript
@@ -25383,7 +25383,7 @@ address	symbol	status	leaf_given
 00d80ba0	?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CQ_HeroSoulsArenaScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00d80c30	??0CQ_HeroSoulsBriarScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	RELOCATION_MATCH	??0CQ_HeroSoulsBriarScript
 00d80cc0	?Init@CQ_HeroSoulsBriarScript@NScript@@QAEXXZ	RELOCATION_MATCH	Init
-00d83400	??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	RELOCATION_MATCH	??0CQ_HeroSoulsMotherScript
+00d83400	??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00d83470	?Init@CQ_HeroSoulsMotherScript@NScript@@QAEXXZ	RELOCATION_MATCH	Init
 00d835d0	?Main@CQ_HeroSoulsMotherScript@NScript@@UAEXXZ	RELOCATION_MATCH	Main
 00d83dc0	?Main@CSummonerToKill@CQ_HeroSoulsMotherScript@NScript@@QAEXXZ	RELOCATION_MATCH	Main
@@ -25453,7 +25453,7 @@ address	symbol	status	leaf_given
 00dbff80	?OnPredicateFail@COakValeBanditRaidBandit@@UAEXXZ	RELOCATION_MATCH	OnPredicateFail
 00dc0300	?PopulateLevel@CQ_OakValeBanditRaidScript@NScript@@QAE_NXZ	RELOCATION_MATCH	PopulateLevel
 00dc2170	?CanThingSeeAnythingInVector@CQ_OakValeBanditRaidScript@NScript@@QAEJAAVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z	MATCH	?CanThingSeeAnythingInVector@CQ_OakValeBanditRaidScript@NScript@@QAEJAAVCScriptThing@@AAV?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@@Z
-00dc2570	??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	RELOCATION_MATCH	??0CQ_OpeningGraveyardSecretPassageScript
+00dc2570	??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00dc37f0	?WatchForArmour@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAEXXZ	RELOCATION_MATCH	WatchForArmour
 00dc3cf0	?InitializeVariables@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAEXXZ	RELOCATION_MATCH	InitializeVariables
 00dca660	?Fire_CDispatcher_00dca660@CDispatcher_00dca660@@QAEXXZ	RELOCATION_MATCH	Fire_CDispatcher_00dca660
@@ -25647,7 +25647,7 @@ address	symbol	status	leaf_given
 00e4b350	??_G?$CActiveEntityScript@VCV_BanditTollScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_BanditTollScript@NScript@@@@UAEPAXI@Z
 00e4b5b0	?Main@CTollBandit@CV_BanditTollScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CTollBandit@CV_BanditTollScript@NScript@@EAEXXZ
 00e4e0e0	?SetUpBanditToll@CTollBandit@CV_BanditTollScript@NScript@@AAEXXZ	RELOCATION_MATCH	?SetUpBanditToll@CTollBandit@CV_BanditTollScript@NScript@@AAEXXZ
-00e4f5b0	??0CV_BeardyBaldyScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	RELOCATION_MATCH	??0CV_BeardyBaldyScript
+00e4f5b0	??0CV_BeardyBaldyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CV_BeardyBaldyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00e503d0	?WatchForBeardyBaldyDeath@CV_BeardyBaldyScript@NScript@@QAEXXZ	RELOCATION_MATCH	WatchForBeardyBaldyDeath
 00e504c0	?WatchForBarberLadyDeath@CV_BeardyBaldyScript@NScript@@QAEXXZ	RELOCATION_MATCH	WatchForBarberLadyDeath
 00e50650	?GoTalkToBeardyBaldy@CV_BeardyBaldyScript@@QAEXXZ	RELOCATION_MATCH	GoTalkToBeardyBaldy
@@ -25667,7 +25667,7 @@ address	symbol	status	leaf_given
 00e57530	?LookForBook@CBS_Teacher@@QAEXXZ	RELOCATION_MATCH	LookForBook
 00e5cf20	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_BeggarAndChildScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_BeggarAndChildScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00e5d080	??_G?$CActiveEntityScript@VCV_BeggarAndChildScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_BeggarAndChildScript@NScript@@@@UAEPAXI@Z
-00e5d140	??0CV_BodyGuardScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	RELOCATION_MATCH	??0CV_BodyGuardScript
+00e5d140	??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00e5d1f0	?Init@CV_BodyGuardScript@NScript@@QAEXXZ	RELOCATION_MATCH	Init
 00e5d4f0	?Main@CV_BodyGuardScript@NScript@@UAEXXZ	RELOCATION_MATCH	Main
 00e5d900	?CheckForHenchmanFiredOverride@CV_BodyGuardScript@NScript@@QAEXXZ	RELOCATION_MATCH	CheckForHenchmanFiredOverride
@@ -25824,7 +25824,7 @@ address	symbol	status	leaf_given
 00ea5780	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_LostTraderScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_LostTraderScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00ea5900	??_G?$CActiveEntityScript@VCV_LostTraderScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_LostTraderScript@NScript@@@@UAEPAXI@Z
 00ea7610	?Fire_CDispatcher_00ea7610@CDispatcher_00ea7610@@QAEXXZ	RELOCATION_MATCH	Fire_CDispatcher_00ea7610
-00ea76e0	??0CV_MazeResearchScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z	RELOCATION_MATCH	??0CV_MazeResearchScript
+00ea76e0	??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00ea7b40	?Main@CHistoryBookcase@@QAEXXZ	RELOCATION_MATCH	Main
 00ea7ef0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_MazeResearchScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_MazeResearchScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00ea8070	??_G?$CActiveEntityScript@VCV_MazeResearchScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_MazeResearchScript@NScript@@@@UAEPAXI@Z
@@ -29385,3 +29385,20 @@ address	symbol	status	leaf_given
 005f0dc5	?AssignAbilityPC@CTCInventoryAbilities@@QAEXJKPAVCComponent@NUISystem@@@Z	RELOCATION_MATCH	?AssignAbilityPC@CTCInventoryAbilities@@QAEXJKPAVCComponent@NUISystem@@@Z
 005f1526	?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
 005f519f	?ConstructScreen@CTCInventoryAbilities@@UAEPAVCComponent@NUISystem@@PAV23@@Z	RELOCATION_MATCH	?ConstructScreen@CTCInventoryAbilities@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+00ee90a0	?Alloc@CGlobal_WatchForHeroDeathScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CGlobal_WatchForHeroDeathScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eea3e0	?Alloc@CExpression_FollowScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CExpression_FollowScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eea740	?Alloc@CExpression_WaitScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CExpression_WaitScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eeae70	?Alloc@CExpression_DigScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CExpression_DigScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eebd70	?Alloc@CExpression_PicklockScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CExpression_PicklockScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eec390	?Alloc@CExpression_StealScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CExpression_StealScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eec750	?Alloc@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eecea0	?Alloc@CGlobal_OpenChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CGlobal_OpenChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00d2f5f0	?Alloc@CQ_EndGameFocalSitesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CQ_EndGameFocalSitesScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00dcbfd0	?Alloc@CQ_OpeningGraveyardSecretPassageScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CQ_OpeningGraveyardSecretPassageScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e54260	?Alloc@CV_BeardyBaldyScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CV_BeardyBaldyScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e62730	?Alloc@CV_BodyGuardScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CV_BodyGuardScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00d84af0	?Alloc@CQ_HeroSoulsMotherScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CQ_HeroSoulsMotherScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00ea8690	?Alloc@CV_MazeResearchScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CV_MazeResearchScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00742730	?Alloc@CModeCrouch@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeCrouch@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+00742850	?Alloc@CModeJackOfBladesFloat@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeJackOfBladesFloat@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+007430a0	?Alloc@CModeIntangible@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeIntangible@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z

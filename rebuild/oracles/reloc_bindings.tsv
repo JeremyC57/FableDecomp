@@ -41770,3 +41770,12 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?Copy@CSpecialEffectsDef@@UAEXPBVCDefClassBase@@@Z	0045c77f	00454629
 ?GetSizeofClass@CSpecialEffectsDef@@UAEKXZ	00454643	00454629
 ?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z	0045c8c3	00454629
+??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00d2a820	00d2f5f0
+??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00dc2570	00dcbfd0
+??0CV_BeardyBaldyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00e4f5b0	00e54260
+??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00e5d140	00e62730
+??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00d83400	00d84af0
+??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00ea76e0	00ea8690
+??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z	0073fdb0	00742730
+??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z	00740340	00742850
+??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z	00741db0	007430a0

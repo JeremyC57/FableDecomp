@@ -1,0 +1,2 @@
+== nS2rS2 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+LNK2001 unresolved: 39

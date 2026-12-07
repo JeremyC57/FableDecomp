@@ -1,0 +1,17 @@
+address	path
+00ee90a0	rebuild/src/compiled/00/ee/NScriptCGlobalWatchForHeroDeathScript_Alloc_00ee90a0.cpp
+00ee90a0_test	rebuild/tests/00/ee/NScriptCGlobalWatchForHeroDeathScript_Alloc_00ee90a0_test.cpp
+00eea3e0	rebuild/src/compiled/00/ee/NScriptCExpressionFollowScript_Alloc_00eea3e0.cpp
+00eea3e0_test	rebuild/tests/00/ee/NScriptCExpressionFollowScript_Alloc_00eea3e0_test.cpp
+00eea740	rebuild/src/compiled/00/ee/NScriptCExpressionWaitScript_Alloc_00eea740.cpp
+00eea740_test	rebuild/tests/00/ee/NScriptCExpressionWaitScript_Alloc_00eea740_test.cpp
+00eeae70	rebuild/src/compiled/00/ee/NScriptCExpressionDigScript_Alloc_00eeae70.cpp
+00eeae70_test	rebuild/tests/00/ee/NScriptCExpressionDigScript_Alloc_00eeae70_test.cpp
+00eebd70	rebuild/src/compiled/00/ee/NScriptCExpressionPicklockScript_Alloc_00eebd70.cpp
+00eebd70_test	rebuild/tests/00/ee/NScriptCExpressionPicklockScript_Alloc_00eebd70_test.cpp
+00eec390	rebuild/src/compiled/00/ee/NScriptCExpressionStealScript_Alloc_00eec390.cpp
+00eec390_test	rebuild/tests/00/ee/NScriptCExpressionStealScript_Alloc_00eec390_test.cpp
+00eec750	rebuild/src/compiled/00/ee/NScriptCGlobalGiveHeroItemsFromRewardChestScript_Alloc_00eec750.cpp
+00eec750_test	rebuild/tests/00/ee/NScriptCGlobalGiveHeroItemsFromRewardChestScript_Alloc_00eec750_test.cpp
+00eecea0	rebuild/src/compiled/00/ee/NScriptCGlobalOpenChestScript_Alloc_00eecea0.cpp
+00eecea0_test	rebuild/tests/00/ee/NScriptCGlobalOpenChestScript_Alloc_00eecea0_test.cpp

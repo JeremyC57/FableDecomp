@@ -1,0 +1,3 @@
+address	class	verdict	reason	headers
+00d84af0	NScript::CQ_HeroSoulsMotherScript	RELOCATION_MATCH	out-of-line Alloc calling the ctor 0x00D83400 (rS2 self); class declared in the row (Ego_r layout)	-
+00ea8690	NScript::CV_MazeResearchScript	RELOCATION_MATCH	out-of-line Alloc calling the ctor 0x00EA76E0 (rS2 self); class declared in the row (Ego_r layout)	-

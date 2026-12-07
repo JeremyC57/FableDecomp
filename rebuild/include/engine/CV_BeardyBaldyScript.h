@@ -95,6 +95,17 @@ public:
         long lastRandomSpeechIdx1;                                       // +0x1c
         long lastRandomSpeechIdx2;                                       // +0x20
     };
+#ifdef FABLE_RETAIL_CV_BEARDYBALDYSCRIPT_ALLOC_DECLS
+    // Opt-in (agent BEH, 2026-12-06, row 0x00E54260 NScript::CV_BeardyBaldyScript::Alloc; EXTRA_RULES AUTH30 R2, the nf88 form): the
+    // constructor 0x00E4F5B0 ??0CV_BeardyBaldyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb +
+    // FableWin.pdb; public, user-declared) and the script factory
+    // ?Alloc@CV_BeardyBaldyScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r.pdb + FableWin.pdb;
+    // public static __fastcall), defined in the class so that a row taking its address emits it pick-any. Declaration and in-class Alloc
+    // body only, no layout change.
+public:
+    CV_BeardyBaldyScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);          // 0x00E4F5B0
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) { return new CV_BeardyBaldyScript(data, game); }
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(79, sizeof(NScript::CV_BeardyBaldyScript) == 0xA4);

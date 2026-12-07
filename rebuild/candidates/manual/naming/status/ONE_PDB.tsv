@@ -351,6 +351,7 @@ address	set	witnessed_by_other_row	symbol
 00452aa1	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4ECompositeBlendType@@@@QAEXAAVCMemoryDataInputStream@@AAW4ECompositeBlendType@@@Z
 00452d8e	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EObjectAugmentationType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EObjectAugmentationType@@@Z
 00452e42	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EHeroAbility@@@@QAEXAAVCMemoryDataInputStream@@AAW4EHeroAbility@@@Z
+004533c5	fablewin	y	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ
 00453884	fablewin	n	?GetSizeofClass@CDegradableDef@@UAEKXZ
 00453888	fablewin	n	??0CSpecialEffectsStringMap@@QAE@XZ
 00453bc4	fablewin	y	??1CHitLocationsDef@@UAE@XZ
@@ -362,7 +363,7 @@ address	set	witnessed_by_other_row	symbol
 00453eb8	fablewin	y	??0CCombatAbilityBlockProjectileWeaponAttackDef@@QAE@XZ
 00453ece	fablewin	n	?GetSizeofClass@CCombatAbilityBlockProjectileWeaponAttackDef@@UAEKXZ
 00454038	fablewin	n	?Copy@CDragonActionNapalmDef@@UAEXPBVCDefClassBase@@@Z
-00454643	fablewin	n	?GetSizeofClass@CSpecialEffectsDef@@UAEKXZ
+00454643	fablewin	y	?GetSizeofClass@CSpecialEffectsDef@@UAEKXZ
 00454690	fablewin	y	?GetSizeofClass@CTextureReplacementDef@@UAEKXZ
 00454b88	fablewin	n	?GetSizeofClass@CThingBuildingDef@@UAEKXZ
 00454d3b	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EReverbEnvironmentType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EReverbEnvironmentType@@@Z

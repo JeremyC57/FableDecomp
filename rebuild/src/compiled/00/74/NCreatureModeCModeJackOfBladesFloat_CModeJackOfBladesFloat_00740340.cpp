@@ -1,5 +1,8 @@
-// NCreatureMode::CModeJackOfBladesFloat::CModeJackOfBladesFloat(CThing* thing) -- CModeStandBase(thing), own vtable, the "JACK_OF_BLADES_FLOAT" filter, two null emitter pointers
-// Leaf: ??0CModeJackOfBladesFloat
+// NCreatureMode::CModeJackOfBladesFloat::CModeJackOfBladesFloat(CThing& thing) -- CModeStandBase(thing), own vtable, the "JACK_OF_BLADES_FLOAT" filter, two null emitter pointers
+// Leaf: ??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z
+// Respell (agent BEH57, 2026-12-07, R56-3): the made-up self ??0CModeJackOfBladesFloat@NCreatureMode@@QAE@PAVCThing@@@Z (CThing*) is the PDB
+//   ??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z (Ego_r + FableWin; CThing&): the parameter only, the base is still given the same pointer. Narrow
+//   port on R37-2 / R51-C terms (local models unchanged; strict headers fail as at HEAD). Same bytes.
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00740340 (`ret 4`). Vtable 0x01267D10 = NCreatureMode::CModeJackOfBladesFloat (rtti-vtables.tsv).
 // Callees: CModeStandBase::CModeStandBase(CThing*) @ 0x00861E00 (manifest label "CTCCreatureNavigation" is propagated;
@@ -61,11 +64,11 @@ struct CModeJackOfBladesFloat : CModeStandBase {   // vtable 0x01267D10
     CIntelligentPointer<CThing> PEmitter;          // +0x74
     CIntelligentPointer<CThing> PEmitter2;         // +0x7c
     virtual void v00();
-    CModeJackOfBladesFloat(CThing* thing);
+    CModeJackOfBladesFloat(CThing& thing);
 };
 
-CModeJackOfBladesFloat::CModeJackOfBladesFloat(CThing* thing)
-    : CModeStandBase(thing)
+CModeJackOfBladesFloat::CModeJackOfBladesFloat(CThing& thing)
+    : CModeStandBase(&thing)
     , Filter("JACK_OF_BLADES_FLOAT")
 {
 }

@@ -1,0 +1,7 @@
+address	path
+00742730	rebuild/src/compiled/00/74/NCreatureModeCModeCrouch_Alloc_00742730.cpp
+00742730_test	rebuild/tests/00/74/NCreatureModeCModeCrouch_Alloc_00742730_test.cpp
+00742850	rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesFloat_Alloc_00742850.cpp
+00742850_test	rebuild/tests/00/74/NCreatureModeCModeJackOfBladesFloat_Alloc_00742850_test.cpp
+007430a0	rebuild/src/compiled/00/74/NCreatureModeCModeIntangible_Alloc_007430a0.cpp
+007430a0_test	rebuild/tests/00/74/NCreatureModeCModeIntangible_Alloc_007430a0_test.cpp

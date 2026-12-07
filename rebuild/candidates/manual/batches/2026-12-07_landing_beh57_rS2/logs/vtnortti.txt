@@ -1,0 +1,24 @@
+??_7CQ_EndGameFocalSitesScript@NScript@@6B@ retail vftable not found
+??_7CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012da11c
+00dc2570.obj ??_7CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@ retail 012da11c slots 5 BAD notes 1
+  0 BAD 00dcc000 ??_ECQ_OpeningGraveyardSecretPassageScript@NScript@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00dc26b0 ?RegisterMain@CScriptBase@@MAEXXZ want ?RegisterMain@CQ_OpeningGraveyardSecretPassageScript@NScript@@UAEXXZ
+  2 BAD 00dc27c0 ?Main@CScriptBase@@MAEXXZ want ?Main@CQ_OpeningGraveyardSecretPassageScript@NScript@@UAEXXZ
+  3 BAD 00dc25b0 ?Init@CScriptBase@@MAEXXZ want ?Init@CQ_OpeningGraveyardSecretPassageScript@NScript@@UAEXXZ
+  4 BAD 00dc2770 ?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z want ?OnPersist@CQ_OpeningGraveyardSecretPassageScript@NScript@@UAEXAAVCPersistContext@@@Z
+??_7CV_BeardyBaldyScript@NScript@@6B@ retail vftable not found
+??_7CV_BodyGuardScript@NScript@@6B@ retail vftable not found
+??_7CQ_HeroSoulsMotherScript@NScript@@6B@ retail vftable not found
+00ea76e0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 1 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 004aa8b0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CV_MazeResearchScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012ee444
+00ea76e0.obj ??_7CV_MazeResearchScript@NScript@@6B@ retail 012ee444 slots 6 BAD notes 1
+  0 BAD 00ea86c0 ??_ECV_MazeResearchScript@NScript@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (40; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00ea7760 ?RegisterMain@CScriptBase@@MAEXXZ want ?RegisterMain@CV_MazeResearchScript@NScript@@UAEXXZ
+  2 BAD 00ea7800 ?Main@CScriptBase@@MAEXXZ want ?Main@CV_MazeResearchScript@NScript@@UAEXXZ
+  3 BAD 00ea7750 ?Init@CScriptBase@@MAEXXZ want ?Init@CV_MazeResearchScript@NScript@@UAEXXZ
+  4 BAD 00ea80a0 ?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z want ?OnPersist@CV_MazeResearchScript@NScript@@UAEXAAVCPersistContext@@@Z
+  5 BAD 00ea8050 ?v00@CV_MazeResearchScript@NScript@@UAEXXZ want ??_G?$CSpawnedFunc@VCV_MazeResearchScript@NScript@@@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00a44880 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

@@ -1,0 +1,10 @@
+??_7CQ_EndGameFocalSitesScript@NScript@@6B@ retail vftable not found
+??_7CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@ retail vftable not found
+??_7CV_BeardyBaldyScript@NScript@@6B@ retail vftable not found
+??_7CV_BodyGuardScript@NScript@@6B@ retail vftable not found
+??_7CQ_HeroSoulsMotherScript@NScript@@6B@ retail vftable not found
+00ea76e0.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 1 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 004aa8b0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CV_MazeResearchScript@NScript@@6B@ retail vftable not found
+GATE2 BAD

@@ -1,0 +1,64 @@
+== ??0CGlobal_WatchForHeroDeathScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+c6d44e8dac9e insns=9 00ee90a0.obj
+c6d44e8dac9e insns=9 00ee8e80.obj
+c6d44e8dac9e insns=9 00ee90d0.obj
+== ??_GCGlobal_WatchForHeroDeathScript@NScript@@UAEPAXI@Z
+03a0fe76ad5c insns=11 00ee90a0.obj
+8dfe182e90ab insns=11 00ee8e80.obj
+03a0fe76ad5c insns=11 00ee90d0.obj
+== ??0CExpression_FollowScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+a7004dffc135 insns=9 00eea3e0.obj
+a7004dffc135 insns=9 00ee9f50.obj
+a7004dffc135 insns=9 00eea410.obj
+== ??_GCExpression_FollowScript@NScript@@UAEPAXI@Z
+03a0fe76ad5c insns=11 00eea3e0.obj
+3b31feeccaee insns=11 00ee9f50.obj
+03a0fe76ad5c insns=11 00eea410.obj
+== ??0CExpression_WaitScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+3f498302b11a insns=9 00eea740.obj
+3f498302b11a insns=9 00eea430.obj
+3f498302b11a insns=9 00eea770.obj
+== ??_GCExpression_WaitScript@NScript@@UAEPAXI@Z
+03a0fe76ad5c insns=11 00eea740.obj
+60cbb08822eb insns=11 00eea430.obj
+03a0fe76ad5c insns=11 00eea770.obj
+== ??0CExpression_DigScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+2d76c2731152 insns=9 00eeae70.obj
+2d76c2731152 insns=9 00eea790.obj
+2d76c2731152 insns=9 00eeaea0.obj
+== ??_GCExpression_DigScript@NScript@@UAEPAXI@Z
+03a0fe76ad5c insns=11 00eeae70.obj
+5845a8d6b268 insns=11 00eea790.obj
+03a0fe76ad5c insns=11 00eeaea0.obj
+== ??0CExpression_PicklockScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+b7efe0174144 insns=9 00eebd70.obj
+b7efe0174144 insns=9 00eeb780.obj
+b7efe0174144 insns=9 00eebda0.obj
+== ??_GCExpression_PicklockScript@NScript@@UAEPAXI@Z
+03a0fe76ad5c insns=11 00eebd70.obj
+a1816230b8cb insns=11 00eeb780.obj
+03a0fe76ad5c insns=11 00eebda0.obj
+== ??0CExpression_StealScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+c5804a571c58 insns=9 00eec390.obj
+c5804a571c58 insns=9 00eebdc0.obj
+c5804a571c58 insns=9 00eec3c0.obj
+== ??_GCExpression_StealScript@NScript@@UAEPAXI@Z
+03a0fe76ad5c insns=11 00eec390.obj
+39928cbea7a8 insns=11 00eebdc0.obj
+03a0fe76ad5c insns=11 00eec3c0.obj
+== ??0CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+593ee422ba7e insns=9 00eec750.obj
+593ee422ba7e insns=9 00eec3e0.obj
+593ee422ba7e insns=9 00eec780.obj
+== ??_GCGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEPAXI@Z
+03a0fe76ad5c insns=11 00eec750.obj
+4f6cff4ade8f insns=11 00eec3e0.obj
+03a0fe76ad5c insns=11 00eec780.obj
+== ??0CGlobal_OpenChestScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+f0484c89684e insns=9 00eecea0.obj
+f0484c89684e insns=9 00eec7a0.obj
+f0484c89684e insns=9 00eeced0.obj
+== ??_GCGlobal_OpenChestScript@NScript@@UAEPAXI@Z
+03a0fe76ad5c insns=11 00eecea0.obj
+ef783c3f1684 insns=11 00eec7a0.obj
+03a0fe76ad5c insns=11 00eeced0.obj

@@ -1,0 +1,40 @@
+== 00ee90a0
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CScriptBase@@QAE@XZ pdb=egor,fabl 00cb8110:DEF
+  ??  ??_7CGlobal_WatchForHeroDeathScript@NScript@@6B@ pdb=NONE 012f5470:unlanded
+XCHECK 00ee90a0.obj 2 to review
+== 00eea3e0
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CScriptBase@@QAE@XZ pdb=egor,fabl 00cb8110:DEF
+  ??  ??_7CExpression_FollowScript@NScript@@6B@ pdb=NONE 012f55b8:unlanded
+XCHECK 00eea3e0.obj 2 to review
+== 00eea740
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CScriptBase@@QAE@XZ pdb=egor,fabl 00cb8110:DEF
+  ??  ??_7CExpression_WaitScript@NScript@@6B@ pdb=NONE 012f55f8:unlanded
+XCHECK 00eea740.obj 2 to review
+== 00eeae70
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CScriptBase@@QAE@XZ pdb=egor,fabl 00cb8110:DEF
+  ??  ??_7CExpression_DigScript@NScript@@6B@ pdb=NONE 012f5628:unlanded
+XCHECK 00eeae70.obj 2 to review
+== 00eebd70
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CScriptBase@@QAE@XZ pdb=egor,fabl 00cb8110:DEF
+  ??  ??_7CExpression_PicklockScript@NScript@@6B@ pdb=NONE 012f56d0:unlanded
+XCHECK 00eebd70.obj 2 to review
+== 00eec390
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CScriptBase@@QAE@XZ pdb=egor,fabl 00cb8110:DEF
+  ??  ??_7CExpression_StealScript@NScript@@6B@ pdb=NONE 012f5700:unlanded
+XCHECK 00eec390.obj 2 to review
+== 00eec750
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CScriptBase@@QAE@XZ pdb=egor,fabl 00cb8110:DEF
+  ??  ??_7CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@6B@ pdb=NONE 012f5730:unlanded
+XCHECK 00eec750.obj 2 to review
+== 00eecea0
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CScriptBase@@QAE@XZ pdb=egor,fabl 00cb8110:DEF
+  ??  ??_7CGlobal_OpenChestScript@NScript@@6B@ pdb=NONE 012f5760:unlanded
+XCHECK 00eecea0.obj 2 to review

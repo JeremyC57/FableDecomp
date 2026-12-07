@@ -1,0 +1,9 @@
+address	class	verdict	reason	headers
+00ee90a0	NScript::CGlobal_WatchForHeroDeathScript	RELOCATION_MATCH	Alloc with the owner ctor out of line in the TU (Option S, R48-1), inlined by /O2 as retail; vftable gated by vtnortti (R56-1)	-
+00eea3e0	NScript::CExpression_FollowScript	RELOCATION_MATCH	Alloc with the owner ctor out of line in the TU (Option S, R48-1), inlined by /O2 as retail; vftable gated by vtnortti (R56-1)	-
+00eea740	NScript::CExpression_WaitScript	RELOCATION_MATCH	Alloc with the owner ctor out of line in the TU (Option S, R48-1), inlined by /O2 as retail; vftable gated by vtnortti (R56-1)	-
+00eeae70	NScript::CExpression_DigScript	RELOCATION_MATCH	Alloc with the owner ctor out of line in the TU (Option S, R48-1), inlined by /O2 as retail; vftable gated by vtnortti (R56-1)	-
+00eebd70	NScript::CExpression_PicklockScript	RELOCATION_MATCH	Alloc with the owner ctor out of line in the TU (Option S, R48-1), inlined by /O2 as retail; vftable gated by vtnortti (R56-1)	-
+00eec390	NScript::CExpression_StealScript	RELOCATION_MATCH	Alloc with the owner ctor out of line in the TU (Option S, R48-1), inlined by /O2 as retail; vftable gated by vtnortti (R56-1)	-
+00eec750	NScript::CGlobal_GiveHeroItemsFromRewardChestScript	RELOCATION_MATCH	Alloc with the owner ctor out of line in the TU (Option S, R48-1), inlined by /O2 as retail; vftable gated by vtnortti (R56-1)	-
+00eecea0	NScript::CGlobal_OpenChestScript	RELOCATION_MATCH	Alloc with the owner ctor out of line in the TU (Option S, R48-1), inlined by /O2 as retail; vftable gated by vtnortti (R56-1)	-

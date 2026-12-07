@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00ee90a0   RELOCATION_MATCH PASS   Alloc
+00eea3e0   RELOCATION_MATCH PASS   Alloc
+00eea740   RELOCATION_MATCH PASS   Alloc
+00eeae70   RELOCATION_MATCH PASS   Alloc
+00eebd70   RELOCATION_MATCH PASS   Alloc
+00eec390   RELOCATION_MATCH PASS   Alloc
+00eec750   RELOCATION_MATCH PASS   Alloc
+00eecea0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 8
+  00ee90a0 RELOCATION_MATCH NScript::CGlobal_WatchForHeroDeathScript::?Alloc@CGlobal_WatchForHeroDeathScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eea3e0 RELOCATION_MATCH NScript::CExpression_FollowScript::?Alloc@CExpression_FollowScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eea740 RELOCATION_MATCH NScript::CExpression_WaitScript::?Alloc@CExpression_WaitScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eeae70 RELOCATION_MATCH NScript::CExpression_DigScript::?Alloc@CExpression_DigScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eebd70 RELOCATION_MATCH NScript::CExpression_PicklockScript::?Alloc@CExpression_PicklockScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eec390 RELOCATION_MATCH NScript::CExpression_StealScript::?Alloc@CExpression_StealScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eec750 RELOCATION_MATCH NScript::CGlobal_GiveHeroItemsFromRewardChestScript::?Alloc@CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eecea0 RELOCATION_MATCH NScript::CGlobal_OpenChestScript::?Alloc@CGlobal_OpenChestScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

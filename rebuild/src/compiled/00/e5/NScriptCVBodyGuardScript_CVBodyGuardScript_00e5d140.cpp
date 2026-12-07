@@ -1,5 +1,5 @@
-// CV_BodyGuardScript::CV_BodyGuardScript(void* data, CGameScriptInterface* game) -- quest-script ctor: script base, interface/data pair, vtable 0x012E6E4C, the stood-still counter, four chat/commentary timers, the empty henchman list and the four respawn timers
-// Leaf: ??0CV_BodyGuardScript
+// CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) -- quest-script ctor: script base, interface/data pair, vtable 0x012E6E4C, the stood-still counter, four chat/commentary timers, the empty henchman list and the four respawn timers
+// Leaf: ??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E5D140, length 174 bytes (`ret 8`; 176 with padding).
@@ -19,6 +19,11 @@
 //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+// Respell (agent BEH57, 2026-12-07, R56-3): the constructor's made-up self ??0CV_BodyGuardScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z is the PDB
+//   ??0CV_BodyGuardScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r + FableWin): (CScriptDataBase* data,
+//   CGameScriptInterfaceBase& game), the signature its Alloc calls; narrow port on R37-2 / R51-C terms
+//   (the row's local models are unchanged; strict headers fail as at HEAD). Same bytes.
+class CScriptDataBase;
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
@@ -37,9 +42,9 @@ class CScriptThing;
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"
 struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument-carrying intermediate base
-    CGameScriptInterface* Game;                             // +0x40 (second argument)
+    CGameScriptInterfaceBase* Game;                             // +0x40 (second argument)
     void*                 Data;                             // +0x44 (first argument, the script data)
-    CQuestScriptObject(void* data, CGameScriptInterface* game) : CScriptBase(), Game(game), Data(data) { }
+    CQuestScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), Data(data) { }
 };
 
 template <class T> struct allocator { allocator() { } };
@@ -72,13 +77,13 @@ public:            // vtable 0x012E6E4C
     long     ConversationIndex;                             // +0x70
     CTimer   HenchmanDeadRespawnTimer[4];                   // +0x74
     long     HenchmanGlobalStatus[4];                       // +0x84
-    CV_BodyGuardScript(void* data, CGameScriptInterface* game);
+    CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     virtual void v00();
 };
 } // namespace NScript
 using NScript::CV_BodyGuardScript;
 
-NScript::CV_BodyGuardScript::CV_BodyGuardScript(void* data, CGameScriptInterface* game)
+NScript::CV_BodyGuardScript::CV_BodyGuardScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CQuestScriptObject(data, game)
 {
 }

@@ -1,0 +1,11 @@
+post: 00d2a820: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+post: 00dc2570: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+post: 00e4f5b0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+post: 00e5d140: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+post: 00d83400: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+post: 00ea76e0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CQuestScriptObject@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+post: 00dc2570: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00dcc000	c	pickany	30	50	n	n	??_GCQ_OpeningGraveyardSecretPassageScript@NScript@@UAEPAXI@Z
+post: 00e5d140: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00e62780	b	pickany	71	163	n	n	??1CV_BodyGuardScript@NScript@@UAE@XZ
+post: 00ea76e0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004ab170	bf,c	pickany	30	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+post: derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 4} misses 0
+multi-target before 22 after 22 new []

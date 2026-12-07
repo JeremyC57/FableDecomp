@@ -1,0 +1,5 @@
+address	path
+00d84af0	rebuild/src/compiled/00/d8/NScriptCQHeroSoulsMotherScript_Alloc_00d84af0.cpp
+00d84af0_test	rebuild/tests/00/d8/NScriptCQHeroSoulsMotherScript_Alloc_00d84af0_test.cpp
+00ea8690	rebuild/src/compiled/00/ea/NScriptCVMazeResearchScript_Alloc_00ea8690.cpp
+00ea8690_test	rebuild/tests/00/ea/NScriptCVMazeResearchScript_Alloc_00ea8690_test.cpp

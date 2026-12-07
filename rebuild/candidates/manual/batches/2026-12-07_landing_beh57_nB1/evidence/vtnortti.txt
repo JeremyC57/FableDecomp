@@ -1,0 +1,32 @@
+??_7CGlobal_WatchForHeroDeathScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f5470
+00ee90a0.obj ??_7CGlobal_WatchForHeroDeathScript@NScript@@6B@ retail 012f5470 slots 5 BAD notes 0
+  0 OK 00ee90d0 ??_ECGlobal_WatchForHeroDeathScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00ee9080 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CExpression_FollowScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f55b8
+00eea3e0.obj ??_7CExpression_FollowScript@NScript@@6B@ retail 012f55b8 slots 5 BAD notes 0
+  0 OK 00eea410 ??_ECExpression_FollowScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00eea3c0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CExpression_WaitScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f55f8
+00eea740.obj ??_7CExpression_WaitScript@NScript@@6B@ retail 012f55f8 slots 5 BAD notes 0
+  0 OK 00eea770 ??_ECExpression_WaitScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00eea720 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CExpression_DigScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f5628
+00eeae70.obj ??_7CExpression_DigScript@NScript@@6B@ retail 012f5628 slots 5 OK notes 0
+  0 OK 00eeaea0 ??_ECExpression_DigScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+??_7CExpression_PicklockScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f56d0
+00eebd70.obj ??_7CExpression_PicklockScript@NScript@@6B@ retail 012f56d0 slots 5 BAD notes 0
+  0 OK 00eebda0 ??_ECExpression_PicklockScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00eebd50 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CExpression_StealScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f5700
+00eec390.obj ??_7CExpression_StealScript@NScript@@6B@ retail 012f5700 slots 5 BAD notes 0
+  0 OK 00eec3c0 ??_ECExpression_StealScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00eec370 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f5730
+00eec750.obj ??_7CGlobal_GiveHeroItemsFromRewardChestScript@NScript@@6B@ retail 012f5730 slots 5 BAD notes 0
+  0 OK 00eec780 ??_ECGlobal_GiveHeroItemsFromRewardChestScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00eec730 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CGlobal_OpenChestScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f5760
+00eecea0.obj ??_7CGlobal_OpenChestScript@NScript@@6B@ retail 012f5760 slots 5 BAD notes 0
+  0 OK 00eeced0 ??_ECGlobal_OpenChestScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00eec870 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0073fdb0   WARN SHARED_HEADER_AVAILABLE CAnimFilterBase (engine/CAnimFilterBase.h)
+0073fdb0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOf2Groups (engine/CAnimFilterOf2Groups.h)
+0073fdb0   RELOCATION_MATCH PASS   CModeCrouch
+00740340   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00740340   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00740340   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+00740340   RELOCATION_MATCH PASS   CModeJackOfBladesFloat
+00741db0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00741db0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00741db0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+00741db0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00741db0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00741db0   WARN SHARED_HEADER_AVAILABLE CModeDragonBase (engine/CModeDragonBase.h)
+00741db0   RELOCATION_MATCH PASS   CModeIntangible
+
+WINS: 3
+  0073fdb0 RELOCATION_MATCH NCreatureMode::CModeCrouch::??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z
+  00740340 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesFloat::??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z
+  00741db0 RELOCATION_MATCH NCreatureMode::CModeIntangible::??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z

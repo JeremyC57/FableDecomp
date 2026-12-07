@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00d84af0   RELOCATION_MATCH PASS   Alloc
+00ea8690   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  00d84af0 RELOCATION_MATCH NScript::CQ_HeroSoulsMotherScript::?Alloc@CQ_HeroSoulsMotherScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00ea8690 RELOCATION_MATCH NScript::CV_MazeResearchScript::?Alloc@CV_MazeResearchScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

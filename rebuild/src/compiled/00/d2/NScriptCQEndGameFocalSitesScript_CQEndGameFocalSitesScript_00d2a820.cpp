@@ -1,5 +1,5 @@
-// CQ_EndGameFocalSitesScript::CQ_EndGameFocalSitesScript(void* owner, CGameScriptInterface* game) -- quest-script constructor: script base, interface/owner pair, vtable 0x012CBEB4, two arrays of five empty strings and two registered timers
-// Leaf: ??0CQ_EndGameFocalSitesScript
+// CQ_EndGameFocalSitesScript::CQ_EndGameFocalSitesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) -- quest-script constructor: script base, interface/owner pair, vtable 0x012CBEB4, two arrays of five empty strings and two registered timers
+// Leaf: ??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
@@ -20,6 +20,11 @@ class CCharString { public:
 
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+// Respell (agent BEH57, 2026-12-07, R56-3): the constructor's made-up self ??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z is the PDB
+//   ??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r + FableWin): (CScriptDataBase* data,
+//   CGameScriptInterfaceBase& game), the signature its Alloc calls; narrow port on R37-2 / R51-C terms
+//   (the row's local models are unchanged; strict headers fail as at HEAD). Same bytes.
+class CScriptDataBase;
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
@@ -34,9 +39,9 @@ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 #include "engine/CScriptBase.h"
 
 struct __declspec(novtable) CScriptObject : CScriptBase {
-    CGameScriptInterface* m_pGame;                   // +0x40
+    CGameScriptInterfaceBase* m_pGame;                   // +0x40
     void* m_pOwner;                                  // +0x44
-    CScriptObject(void* owner, CGameScriptInterface* game) : CScriptBase(), m_pGame(game), m_pOwner(owner) { }
+    CScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), m_pGame(&game), m_pOwner(data) { }
 };
 
 #include "engine/C3DVector.h"
@@ -57,12 +62,12 @@ public:  // vtable 0x012CBEB4
     CTimer      WorldTimer;                          // +0x8c
     bool        JackReached;                         // +0x90
     virtual void v00();
-    CQ_EndGameFocalSitesScript(void* owner, CGameScriptInterface* game);
+    CQ_EndGameFocalSitesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
 };
 } // namespace NScript
 using NScript::CQ_EndGameFocalSitesScript;
 
-NScript::CQ_EndGameFocalSitesScript::CQ_EndGameFocalSitesScript(void* owner, CGameScriptInterface* game)
-    : CScriptObject(owner, game)
+NScript::CQ_EndGameFocalSitesScript::CQ_EndGameFocalSitesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
+    : CScriptObject(data, game)
 {
 }

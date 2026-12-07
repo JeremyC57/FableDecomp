@@ -1,0 +1,9 @@
+address	path
+00d2f5f0	rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScript_Alloc_00d2f5f0.cpp
+00d2f5f0_test	rebuild/tests/00/d2/NScriptCQEndGameFocalSitesScript_Alloc_00d2f5f0_test.cpp
+00dcbfd0	rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScript_Alloc_00dcbfd0.cpp
+00dcbfd0_test	rebuild/tests/00/dc/NScriptCQOpeningGraveyardSecretPassageScript_Alloc_00dcbfd0_test.cpp
+00e54260	rebuild/src/compiled/00/e5/NScriptCVBeardyBaldyScript_Alloc_00e54260.cpp
+00e54260_test	rebuild/tests/00/e5/NScriptCVBeardyBaldyScript_Alloc_00e54260_test.cpp
+00e62730	rebuild/src/compiled/00/e6/NScriptCVBodyGuardScript_Alloc_00e62730.cpp
+00e62730_test	rebuild/tests/00/e6/NScriptCVBodyGuardScript_Alloc_00e62730_test.cpp

@@ -1,0 +1,8 @@
+== 00d84af0
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CQ_HeroSoulsMotherScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z pdb=egor,fabl 00d83400:DEF
+XCHECK 00d84af0.obj 1 to review
+== 00ea8690
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z pdb=fabl 00ea76e0:DEF
+XCHECK 00ea8690.obj 1 to review

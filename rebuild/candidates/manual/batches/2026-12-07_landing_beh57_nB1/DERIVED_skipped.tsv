@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+add	??_7CQ_EndGameFocalSitesScript@NScript@@6B@	012cbeb4	00d2a820	NF501 witness: leaf relocation of landed row 00d2a820 (vftable, no_self; target untracked)
+add	??_7CQ_HeroSoulsMotherScript@NScript@@6B@	012d45f0	00d83400	NF501 witness: leaf relocation of landed row 00d83400 (vftable, no_self; target untracked)
+add	??_7CV_BeardyBaldyScript@NScript@@6B@	012e5790	00e4f5b0	NF501 witness: leaf relocation of landed row 00e4f5b0 (vftable, no_self; target untracked)
+add	??_7CV_BodyGuardScript@NScript@@6B@	012e6e4c	00e5d140	NF501 witness: leaf relocation of landed row 00e5d140 (vftable, no_self; target untracked)
+add	?v00@CIntelligentPointerThing@@UAEXXZ	004a9710	00741db0	HP26 slot witness: ??_7CIntelligentPointerThing@@6B@ slot 0 emitted by landed row 00741db0 (other_spelling; target agree_pdb)
+add	?v00@CAnimFilterOfGroup@@UAEXXZ	0073e940	00740340	HP26 slot witness: ??_7CAnimFilterOfGroup@@6B@ slot 0 emitted by landed row 00740340 (other_spelling; target agree_pdb)
+add	?v00@CAnimFilterBase@@UAEXXZ	0073ea00	0073fdb0	HP26 slot witness: ??_7CAnimFilterOf2Groups@@6B@ slot 0 emitted by landed row 0073fdb0 (other_spelling; target agree_descriptive)
+add	?v00@CModeCrouch@NCreatureMode@@UAEXXZ	0073fe70	0073fdb0	HP26 slot witness: ??_7CModeCrouch@NCreatureMode@@6B@ slot 0 emitted by landed row 0073fdb0 (other_spelling; target agree_unverified)
+add	?v00@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ	00740400	00740340	HP26 slot witness: ??_7CModeJackOfBladesFloat@NCreatureMode@@6B@ slot 0 emitted by landed row 00740340 (other_spelling; target agree_unverified)
+add	?v00@CModeDragonBase@NCreatureMode@@UAEXXZ	00741d60	00741db0	HP26 slot witness: ??_7CModeDragonBase@NCreatureMode@@6B@ slot 0 emitted by landed row 00741db0 (other_spelling; target agree_pdb)
+add	?v00@CModeIntangible@NCreatureMode@@UAEXXZ	00741eb0	00741db0	HP26 slot witness: ??_7CModeIntangible@NCreatureMode@@6B@ slot 0 emitted by landed row 00741db0 (other_spelling; target agree_unverified)
+add	?v00@CAnimFilterBase@@UAEXXZ	00bfea08	0073fdb0	HP26 slot witness: ??_7CAnimFilterBase@@6B@ slot 0 emitted by landed row 0073fdb0 (other_spelling; target agree_std)

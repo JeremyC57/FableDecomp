@@ -1,0 +1,1 @@
+none (no header touched: the 7 header-less classes are declared in the row on engine/CScriptBase.h; 0x00EEC390 uses engine/CExpression_StealScript.h unchanged)

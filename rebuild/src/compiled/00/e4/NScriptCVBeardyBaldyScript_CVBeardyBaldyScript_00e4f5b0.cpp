@@ -1,5 +1,5 @@
-// CV_BeardyBaldyScript::CV_BeardyBaldyScript(void* data, CGameScriptInterface* game) -- quest-script ctor: script base, interface/data pair, vtable 0x012E5790, the three required-hair strings, the registered random-speech timer and ten empty speech strings
-// Leaf: ??0CV_BeardyBaldyScript
+// CV_BeardyBaldyScript::CV_BeardyBaldyScript(CScriptDataBase* data, CGameScriptInterfaceBase& game) -- quest-script ctor: script base, interface/data pair, vtable 0x012E5790, the three required-hair strings, the registered random-speech timer and ten empty speech strings
+// Leaf: ??0CV_BeardyBaldyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pGameScriptInterface (0x0143E8F8) is pDSTGame, a CGameScriptInterfaceBase* (ESTABLISHED_SPELLINGS; the
 //   virtual slots are the base interface's) -- name-only (the bytes are unchanged).
@@ -16,6 +16,11 @@
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
 //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+// Respell (agent BEH57, 2026-12-07, R56-3): the constructor's made-up self ??0CV_BeardyBaldyScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z is the PDB
+//   ??0CV_BeardyBaldyScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z (Ego_r + FableWin): (CScriptDataBase* data,
+//   CGameScriptInterfaceBase& game), the signature its Alloc calls; narrow port on R37-2 / R51-C terms
+//   (the row's local models are unchanged; strict headers fail as at HEAD). Same bytes.
+class CScriptDataBase;
 #define FABLE_RETAIL_NSCRIPT
 #include "engine/CGameScriptInterface.h"
 extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
@@ -27,9 +32,9 @@ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #include "engine/CScriptBase.h"
 struct __declspec(novtable) CQuestScriptObject : CScriptBase {   // the argument-carrying intermediate base
-    CGameScriptInterface* Game;                    // +0x40 (second argument)
+    CGameScriptInterfaceBase* Game;                    // +0x40 (second argument)
     void*                 Data;                    // +0x44 (first argument, the script data)
-    CQuestScriptObject(void* data, CGameScriptInterface* game) : CScriptBase(), Game(game), Data(data) { }
+    CQuestScriptObject(CScriptDataBase* data, CGameScriptInterfaceBase& game) : CScriptBase(), Game(&game), Data(data) { }
 };
 #include "engine/CCountedPointer.h"
 #define FABLE_RETAIL_BASE_OBJECT
@@ -82,11 +87,11 @@ public:   // vtable 0x012E5790
     CCharString RandomSpeech[10];                  // +0x78
     long BeardyBaldyPhase;                         // +0xa0
     virtual void v00();
-    CV_BeardyBaldyScript(void* data, CGameScriptInterface* game);
+    CV_BeardyBaldyScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
 };
 } // namespace NScript
 using NScript::CV_BeardyBaldyScript;
-NScript::CV_BeardyBaldyScript::CV_BeardyBaldyScript(void* data, CGameScriptInterface* game)
+NScript::CV_BeardyBaldyScript::CV_BeardyBaldyScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CQuestScriptObject(data, game)
 {
 }

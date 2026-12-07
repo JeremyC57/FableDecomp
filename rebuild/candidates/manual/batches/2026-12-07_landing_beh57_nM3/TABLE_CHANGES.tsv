@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z	0073fdb0	00742730	agent BEH57 nM3: the PDB constructor the new Alloc row calls; equals run rM3's respelt self of the ctor row (land rM3 first); no binding line names the ctor yet
+add	??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z	00740340	00742850	agent BEH57 nM3: the PDB constructor the new Alloc row calls; equals run rM3's respelt self of the ctor row (land rM3 first); no binding line names the ctor yet
+add	??0CModeIntangible@NCreatureMode@@QAE@AAVCThing@@PAVCCreatureActionBase@@@Z	00741db0	007430a0	agent BEH57 nM3: the PDB constructor the new Alloc row calls; equals run rM3's respelt self of the ctor row (land rM3 first); no binding line names the ctor yet

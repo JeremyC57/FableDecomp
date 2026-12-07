@@ -1,0 +1,4 @@
+address	module	name	length
+00742730	NCreatureMode::CModeCrouch	Alloc	31
+00742850	NCreatureMode::CModeJackOfBladesFloat	Alloc	34
+007430a0	NCreatureMode::CModeIntangible	Alloc	33
