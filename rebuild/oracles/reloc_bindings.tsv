@@ -1585,8 +1585,6 @@ _MAX_ABILITY_LEVEL	01256188	005edea3
 ??4CTestQuest@@QAEAAV0@ABV0@@Z	004a8f50	00624800
 ??_7CUIStateDef@@6B@	0125871c	006250b0
 ??4CAssignedMember@@QAEAAU0@ABU0@@Z	0045bc09	00625350
-??4CItemVector@@QAEAAU0@ABU0@@Z	005c1f42	006255b0
-??4CElement44_006255b0@@QAEAAU0@ABU0@@Z	006255b0	00625820
 ??_7CTCQuickAccessMenu@@6B@	01258b74	006259e0
 ?base_helper@@YIXPAUCActiveFile@@@Z	0062e2b0	0062e820
 ?base_0x62e2b0@@YIXPAUCActiveFile@@@Z	0062e2b0	0062e8e0
@@ -8843,11 +8841,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?__uninitialized_copy@@YIPAUSValue04@@PBU1@0PAU1@ABU__false_type@@@Z	005ba146	005bb4e6
 ?allocate@?$allocator@UCItem@@@std@@QAEPAUCItem@@IPBX@Z	005c0436	005c0932
 ??4CItem_Assignable@@QAEAAU0@ABU0@@Z	005c0c24	005c135e
-?_M_allocate_and_copy@CItemVector@@QAEPAUCInvItem@@IPBU2@0@Z	005c144a	005c1f42
-?_M_clear@CItemVector@@QAEXXZ	005c1f1f	005c1f42
-?__copy@@YIPAUCInvItem@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	005c132c	005c1f42
-?__destroy_aux@@YIXPAUCInvItem@@0ABU__false_type@@@Z	005c18c6	005c1f42
-?__uninitialized_copy@@YIPAUCInvItem@@PBU1@0PAU1@ABU__false_type@@@Z	005c10cc	005c1f42
 ?ToCharString@CWideString@@QBE?AVCCharString@@XZ	0099b2c0	005cc772
 ?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z	0040f0a0	0059a238
 ?GetCreatureGroupAsString@CTCInventoryStats@@QAE?AVCWideString@@K@Z	005cc9ad	005cd6b7
@@ -13310,8 +13303,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z	005f8c63	005fa1ba
 ??$__destroy_aux@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@0ABU__false_type@0@@Z	005f9a7d	005fa1ba
 ??$__uninitialized_copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	005f9132	005fa1ba
-?_M_allocate_and_copy@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@2@IPBU32@0@Z	005f9a3c	005fa1ba
-?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEXXZ	005fa018	005fa1ba
 ??$__introsort_loop@PAU?$pair@JW4EHeroAbility@@@std@@U12@HV?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@00HV?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z	005fa26b	005fa26b
 ??$__median@U?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIABU?$pair@JW4EHeroAbility@@@0@ABU10@00V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z	005f84c6	005fa26b
 ??$__unguarded_partition@PAU?$pair@JW4EHeroAbility@@@std@@U12@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIPAU?$pair@JW4EHeroAbility@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z	005f8c9b	005fa26b
@@ -15142,7 +15133,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AutoTinyScalarDestructor_00414ea0@@YIXPAX@Z	00414ea0	005c18ef
 @FableH1_5c281c@4	00414ea0	005c1981
 ?AutoTinyScalarDestructor_005c1e30@@YIXPAX@Z	005c1e30	005c1f03
-@FableH1_5c281c_005c1e30@4	005c1e30	005c281c
 ?AutoTinyScalarDestructor_005f8736@@YIXPAX@Z	005f8736	005f8d31
 @InnerDtor_0051a110@4	0051a110	006191d0
 ?CQuestInfoElementMiniGameBar_Destruct@@YIXPAX@Z	0064a515	00656873
@@ -15464,7 +15454,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AutoTinyFinishRead_005bc29e@@YIXPAX0PAD@Z	005bc29e	005bc2d7
 ?AutoTinyFinishRead_005c2a8e@@YIXPAX0PAD@Z	005c2a8e	005c2c1f
 ?AutoTinyFinishRead_005f939f@@YIXPAX0PAD@Z	005f939f	005f9f14
-?AutoTinyFinishRead_005f9a7d@@YIXPAX0PAD@Z	005f9a7d	005fa018
 ?AutoTinyFinishRead_00440bd0@@YIXPAX0PAD@Z	00440bd0	006568cf
 ?CActiveFile_Base_00742290@@YIXPAUCActiveFile@@@Z	00742290	00743250
 ?AutoTinyFinishRead_00770670@@YIXPAX0PAD@Z	00770670	007898cc
@@ -41746,3 +41735,8 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?PerformAction@CCreatureAction_CastPhysicalShieldSpell@@UAEXXZ	008bd990	008bb6f0
 ?PerformAction@CCreatureAction_TrollAngryGroundPound@@UAEXXZ	008c63a0	00908000
 ?PerformAction@CCreatureAction_TrollProjectileAttack@@UAEXXZ	008c6430	009080b0
+??4?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAV01@ABV01@@Z	005c1f42	006255b0
+??$_M_allocate_and_copy@PBVCItem@NInventory@@@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEPAVCItem@NInventory@@IPBV23@0@Z	005c144a	005c1f42
+??$__copy@PBVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	005c132c	005c1f42
+?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@IAEXXZ	005fa018	005fa1ba
+??$_M_allocate_and_copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@IAEPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@IPBU21@0@Z	005f9a3c	005fa1ba

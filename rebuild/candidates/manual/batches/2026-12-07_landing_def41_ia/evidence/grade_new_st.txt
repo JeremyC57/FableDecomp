@@ -1,0 +1,14 @@
+addr       parity           behav  name
+005c1f42   WARN RELOC_NAME: ?_M_clear@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEXXZ -> 005c1f1f labelled '_global::StdList_Dtor_005c1f1f'
+005c1f42   WARN RELOC_NAME: ??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z -> 005c18c6 labelled '_global::ForEachElem0x14__vector_deleting_destruct_005c18c6'
+005c1f42   RELOCATION_MATCH PASS   operator=
+006255b0   RELOCATION_MATCH PASS   operator=
+005bfb96   RELOCATION_MATCH PASS   Copy
+00625820   RELOCATION_MATCH PASS   Copy_CElement44_006255b0_00625820
+
+WINS: 4
+  005c1f42 RELOCATION_MATCH std::vector<NInventory::CItem>::??4?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAV01@ABV01@@Z
+  006255b0 RELOCATION_MATCH NInventory::CCategory::??4CCategory@NInventory@@QAEAAV01@ABV01@@Z
+  005bfb96 RELOCATION_MATCH NInventory::CTCInventoryBase::?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z
+  00625820 RELOCATION_MATCH _global::??$__copy@PAVCCategory@NInventory@@PAV12@H@std@@YIPAVCCategory@NInventory@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+EXIT 0

@@ -1,0 +1,23 @@
+relsym: 4 objects, 1 problems, 0 vftables unbound at the retail address
+005c1f42 new:       3 EQ      10 NOADDR  head:       3 EQ       1 NEQ       5 NOADDR 
+  GAINED 005c1f42 ??$_Construct@VCItem@NInventory@@V12@@std@@YAXPAVCItem@NInventory@@ABV12@@Z
+  GAINED 005c1f42 ??$_Destroy@PAVCItem@NInventory@@@std@@YAXPAVCItem@NInventory@@0@Z
+  GAINED 005c1f42 ??$__copy@PBVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+  GAINED 005c1f42 ??$__copy_ptrs@PBVCItem@NInventory@@PAV12@@std@@YAPAVCItem@NInventory@@PBV12@0PAV12@ABU__false_type@0@@Z
+  GAINED 005c1f42 ??$__destroy@PAVCItem@NInventory@@V12@@std@@YAXPAVCItem@NInventory@@00@Z
+  GAINED 005c1f42 ??$__uninitialized_copy@PBVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABU__false_type@0@@Z
+  GAINED 005c1f42 ??0__false_type@std@@QAE@XZ
+  GAINED 005c1f42 ??0bidirectional_iterator_tag@std@@QAE@XZ
+  GAINED 005c1f42 ??0forward_iterator_tag@std@@QAE@XZ
+  GAINED 005c1f42 ??0random_access_iterator_tag@std@@QAE@XZ
+  GAINED 005c1f42 ?capacity@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ
+  GAINED 005c1f42 ?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ
+006255b0 new:       1 EQ       3 NOADDR  head:       1 EQ       1 NOADDR 
+  GAINED 006255b0 ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+  GAINED 006255b0 ?Release@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAEXXZ
+005bfb96 new:      14 NOADDR  head:      14 NOADDR 
+00625820 new:  head: 
+005bfb96.obj	vftables=0	slots=0	UNBOUND=0
+006255b0.obj	vftables=0	slots=0	UNBOUND=0
+00625820.obj	vftables=0	slots=0	UNBOUND=0
+005c1f42.obj	vftables=0	slots=0	UNBOUND=0

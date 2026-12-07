@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005c281c	ACCEPT	?OnDie@CTCMapwho@@QAEXXZ	?DeleteData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@SIXPAX@Z	respell: Ego_r + FableWin CCountedPointer<vector<NInventory::CItem> >::DeleteData (the 0x00BB6330 recipe; = the 005c29ce table spelling); strict RM PASS

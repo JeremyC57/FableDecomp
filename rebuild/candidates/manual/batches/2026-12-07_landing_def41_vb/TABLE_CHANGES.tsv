@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	@FableH1_5c281c_005c1e30@4	005c1e30	005c281c	made-up spelling of the witness's old model (respelt in this run, its only emitter); the call now binds the target's landed STLport self (in the table, witness 005c2739)

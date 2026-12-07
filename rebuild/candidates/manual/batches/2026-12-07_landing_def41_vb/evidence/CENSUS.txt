@@ -1,0 +1,30 @@
+# carrier census (gen/census.py, VC7.1, catalog flags): 768 landed rows in three lists (354 direct + 364 transitive includers of NInventory_CTCInventoryBase.h / CCategory.h / CTCInventoryAbilities.h / CTCInventoryQuests.h or naming CCategory / CHeroAbilityDef; 50 more rows naming NInventory and CItem outside those), 0 CLFAIL
+# symbols (index):
+#       0	??4?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAV01@ABV01@@Z
+#       1	??$__copy@PAVCCategory@NInventory@@PAV12@H@std@@YIPAVCCategory@NInventory@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+#       2	??4?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+#       3	?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@IAEXXZ
+#       4	??$_M_allocate_and_copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@IAEPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@IPBU21@0@Z
+#       5	?DeleteData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@SIXPAX@Z
+#       6	??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z
+# carriers (rowfile, symbol indexes):
+00/62/CTCInventoryQuests_CloseInventory_00621c80.cpp	1
+00/62/CTCInventoryQuests_CloseInventoryPC_00621720.cpp	1
+00/62/CTCInventoryQuests_InitialiseQuestCardList_00621a20.cpp	1
+# symeq of symbol 1 (??$__copy<CCategory*>) per carrier v runs/ia's 00625820 leaf:
+0e62db79541a insns=30 CTCInventoryQuests_CloseInventoryPC_00621720.obj
+0e62db79541a insns=30 CTCInventoryQuests_CloseInventory_00621c80.obj
+0e62db79541a insns=30 CTCInventoryQuests_InitialiseQuestCardList_00621a20.obj
+0e62db79541a insns=30 00625820.obj
+# third list (rows naming NInventory + CItem outside the first two): carriers
+00/5c/CCountedPointer_Reset_005c29ce.cpp	5
+00/5b/NInventoryCTCInventoryBase_InitialActivate_005bf9e3.cpp	5 6
+# symeq of symbol 5 (DeleteData) v runs/vb's 005c281c leaf:
+eaeaf85e8fca insns=4 CCountedPointer_Reset_005c29ce.obj
+e0529de428b1 insns=5 NInventoryCTCInventoryBase_InitialActivate_005bf9e3.obj
+bff54bc11ef5 insns=10 005c281c.obj
+# symeq of symbol 6 (??_G vector<CItem>) v runs/vg's 005c1f03 leaf:
+ceddea256287 insns=16 NInventoryCTCInventoryBase_InitialActivate_005bf9e3.obj
+45d622aa5953 insns=11 005c1f03.obj
+# both DeleteData copies already read NEQ at 0x005C281C at HEAD (F41-1); the 005bf9e3 ??_G copy is NOADDR at HEAD and becomes NEQ when vg lands (F41-2)
+# no carrier for symbols 0, 2, 3, 4

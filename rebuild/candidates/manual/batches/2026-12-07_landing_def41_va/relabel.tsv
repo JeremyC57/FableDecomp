@@ -1,0 +1,2 @@
+005fa018	std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >	_M_clear
+005f9a3c	std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >	_M_allocate_and_copy<const pair<long,CDefPointer<const CHeroAbilityDef> >*>

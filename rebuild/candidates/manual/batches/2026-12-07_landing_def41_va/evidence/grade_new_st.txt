@@ -1,0 +1,13 @@
+addr       parity           behav  name
+005fa1ba   WARN RELOC_NAME: ??$_M_allocate_and_copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@IAEPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@IPBU21@0@Z -> 005f9a3c labelled '_global::std_allocate_array'
+005fa1ba   WARN RELOC_NAME: ?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@IAEXXZ -> 005fa018 labelled '_global::StdList_Dtor_005fa018'
+005fa1ba   RELOCATION_MATCH PASS   operator=
+005fa018   RELOCATION_MATCH PASS   StdList_Dtor_005fa018
+005f9a3c   WARN STANDIN_LEAF ??$_M_allocate_and_copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@IAEPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@IPBU21@0@Z (catalog _global::std_allocate_array; names another function)
+005f9a3c   RELOCATION_MATCH PASS   std_allocate_array
+
+WINS: 3
+  005fa1ba RELOCATION_MATCH std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >::??4?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  005fa018 RELOCATION_MATCH _global::?_M_clear@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@IAEXXZ
+  005f9a3c RELOCATION_MATCH std::vector<std::pair<long, CDefPointer<const CHeroAbilityDef> >>::??$_M_allocate_and_copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@IAEPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@IPBU21@0@Z
+EXIT 0

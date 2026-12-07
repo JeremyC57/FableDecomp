@@ -1,0 +1,23 @@
+addr       parity           behav  name
+005c1f42   WARN RELOC_NAME: ?_M_allocate_and_copy@CItemVector@@QAEPAUCInvItem@@IPBU2@0@Z -> 005c144a labelled 'std::vector<NInventory::CItem, std::allocator<NInventory::CItem>>::_M_allocate_and_copy<NInventory::CItem const *>'
+005c1f42   WARN RELOC_NAME: ?_M_clear@CItemVector@@QAEXXZ -> 005c1f1f labelled '_global::StdList_Dtor_005c1f1f'
+005c1f42   WARN RELOC_NAME: ?__copy@@YIPAUCInvItem@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z -> 005c132c labelled 'std::__copy<NInventory::CItem const *, NInventory::CItem *, int>'
+005c1f42   WARN RELOC_NAME: ?__destroy_aux@@YIXPAUCInvItem@@0ABU__false_type@@@Z -> 005c18c6 labelled '_global::ForEachElem0x14__vector_deleting_destruct_005c18c6'
+005c1f42   WARN RELOC_NAME: ?__uninitialized_copy@@YIPAUCInvItem@@PBU1@0PAU1@ABU__false_type@@@Z -> 005c10cc labelled 'std::__uninitialized_copy<NInventory::CItem const*,NInventory::CItem*>'
+005c1f42   WARN STANDIN_LEAF ??4CItemVector@@QAEAAU0@ABU0@@Z (catalog std::vector<NInventory::CItem>::operator=; names another function)
+005c1f42   RELOCATION_MATCH PASS   operator=
+006255b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006255b0   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+006255b0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006255b0   WARN SHARED_HEADER_AVAILABLE CItem (engine/CItem.h)
+006255b0   WARN SHARED_HEADER_AVAILABLE CCategory (engine/CCategory.h)
+006255b0   RELOCATION_MATCH PASS   operator=
+005bfb96   RELOCATION_MATCH PASS   Copy
+00625820   RELOCATION_MATCH PASS   Copy_CElement44_006255b0_00625820
+
+WINS: 4
+  005c1f42 RELOCATION_MATCH std::vector<NInventory::CItem>::??4
+  006255b0 RELOCATION_MATCH NInventory::CCategory::??4CCategory
+  005bfb96 RELOCATION_MATCH NInventory::CTCInventoryBase::?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z
+  00625820 RELOCATION_MATCH _global::Copy_CElement44_006255b0_00625820
+EXIT 0

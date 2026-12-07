@@ -1,0 +1,2 @@
+005c1f42 UNDEF not in PDB sets / bindings: ??$_M_allocate_and_copy@PBVCItem@NInventory@@@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEPAVCItem@NInventory@@IPBV23@0@Z
+relsym: 4 objects, 1 problems, 0 vftables unbound at the retail address

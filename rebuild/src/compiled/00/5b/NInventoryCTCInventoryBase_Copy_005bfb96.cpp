@@ -15,9 +15,9 @@
 //   vector<long>) typed. The self was the made-up ?Copy@CTCInventoryBase@NInventory@@UAEXPBV12@@Z (pointer parameter); the name is
 //   Ego_r.pdb + FableWin.pdb ?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z. The made-up CItemVector / CSerialisedItemsPointer /
 //   CSerialisedSelectedItemsPointer / CLongVector binders go: the calls bind the targets' selves (STLport / CCountedPointer spellings).
-//   One stand-in kept: ConfiscatedItems is assigned through the row-local CItemVector (??4CItemVector@@QAEAAU0@ABU0@@Z, the self of the
-//   landed row-local 0x005C1F42 and the binder of 0x006255B0); the STLport vector<NInventory::CItem>::operator= spelling would give
-//   0x005C1F42 a second spelling until that row is ported (NAME_FIXES).
+// Stand-in dropped (agent DEF41, 2026-12-07; ruling R40-1's follow-up): ConfiscatedItems is assigned through the shared header's
+//   std::vector<NInventory::CItem> (FABLE_RETAIL_STLP_VECTOR_ASSIGN declares the out-of-line STLport operator=), binding
+//   ??4?$vector@VCItem@NInventory@@...@std@@QAEAAV01@ABV01@@Z, 0x005C1F42's self after its port in the same run.
 #pragma optimize("s", on)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -39,9 +39,6 @@ namespace std {
 template<> vector<NInventory::CItem>::~vector();
 template<> vector<long>& vector<long>::operator=(const vector<long>&);
 }
-struct CItemVector {                                   // stand-in for std::vector<NInventory::CItem>::operator= (0x005C1F42, row-local there)
-    CItemVector& operator=(const CItemVector& other);
-};
 namespace NInventory {
 void CTCInventoryBase::Copy(const CTCBase& base)
 {
@@ -49,7 +46,7 @@ void CTCInventoryBase::Copy(const CTCBase& base)
     InventorySelectionState = other.InventorySelectionState;
     SerialisedItems = other.SerialisedItems;
     SerialisedSelectedItems = other.SerialisedSelectedItems;
-    reinterpret_cast<CItemVector&>(ConfiscatedItems) = reinterpret_cast<const CItemVector&>(other.ConfiscatedItems);
+    ConfiscatedItems = other.ConfiscatedItems;
     PDef = other.PDef;
     GlobalDefIndex = other.GlobalDefIndex;
     SelectedCategoryIndex = other.SelectedCategoryIndex;

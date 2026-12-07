@@ -1,48 +1,22 @@
-// std::vector<std::pair<long, CDefPointer<const CHeroAbilityDef> >>::_M_allocate_and_copy(unsigned int n, const T* first, const T* last) -- STLport growth helper: allocate n elements and copy-construct [first, last) into the block, return it
-// Leaf: ?_M_allocate_and_copy@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@
+// std::vector<std::pair<long, CDefPointer<const CHeroAbilityDef> > >::_M_allocate_and_copy<const pair*>(size_type n, first, last) -- STLport growth helper: allocate n elements and copy-construct [first, last) into the block, return it
+// Leaf: ??$_M_allocate_and_copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@IAEPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@IPBU21@0@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005F9A3C, 50 bytes, thiscall `ret 0Ch` (`this` unused: the allocator is empty), frame pointer.
-// Identity (proven): reloc_bindings names this ?_M_allocate_and_copy@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@...; caller the vector growth 0x005FA1BA.
+//   Caller: vector<pair<long, CDefPointer<const CHeroAbilityDef> > >::operator= 0x005FA1BA (grow arm).
 // Callees: malloc 0x00BFEA0E (allocator::allocate), __uninitialized_copy(first, last, result, const __false_type&) 0x005F9132
-//   (__fastcall; the empty tag temporary homed in the dead n slot, `lea eax,[ebp+0Bh]`).
-// Shape (family K095, representative 0x0045F008): the landed STLport `_M_allocate_and_copy` (0x00AD04E0) in a frame/size TU
-//   (`optimize("y", off)` + `("s", on)`) with the copy out of line.
-#include "fable_compiler.h"
-#pragma optimize("y", off)
+//   (__fastcall, out of line: FABLE_STLP_OUTOFLINE_UNINIT_COPY; the empty tag temporary homed in the dead n slot, `lea eax,[ebp+0Bh]`).
+// Port (agent DEF41, 2026-12-07; with 0x005FA1BA): the landed 0x009F65E0 recipe (FABLE_RETAIL_STLP_VECTOR_C +
+//   FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22: STLport 4.6 _vector.h's protected member template, defined in class).
+//   The self was ?_M_allocate_and_copy@?$vector@...@IAEPAU...@IPBU32@0@Z, a non-template member; STLport 4.6 declares it a member template
+//   (_STLP_MEMBER_TEMPLATES, VC7.1), as the landed selves of 0x005C144A / 0x009F65E0 spell it. No `#pragma optimize("y", off)`: the
+//   frame comes in size mode without it.
 #pragma optimize("s", on)
-extern "C" void* __cdecl malloc(unsigned int size);       // 0x00BFEA0E
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefPointer.h"
 class CHeroAbilityDef;
-template <class T> class CDefPointer { public: CDefPointer(const CDefPointer& o); void* PObject; };
-namespace std {
-struct __true_type { __true_type() { } };
-struct __false_type { __false_type() { } };
-template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
-template <class T> class allocator {
-public:
-    allocator() { }
-    FABLE_FORCEINLINE T* allocate(unsigned int n) { return n != 0 ? (T*)malloc(n * sizeof(T)) : 0; }   // size TU: forced inline
-};
-template <class V, class T, class A> class _STLP_alloc_proxy : public A {
-public:
-    V _M_data;
-};
-template <class InputIter, class ForwardIter>
-ForwardIter __fastcall __uninitialized_copy(InputIter first, InputIter last, ForwardIter result, const __false_type&);   // 0x005F9132
-template <class T, class A> class _Vector_base {
-public:
-    T* _M_start;                                          // +0x00
-    T* _M_finish;                                         // +0x04
-    _STLP_alloc_proxy<T*, T, A> _M_end_of_storage;        // +0x08
-};
-template <class T, class A = allocator<T> > class vector : protected _Vector_base<T, A> {
-public:
-    protected:
-    T* _M_allocate_and_copy(unsigned int n, const T* first, const T* last)
-    {
-        T* result = this->_M_end_of_storage.allocate(n);
-        __uninitialized_copy(first, last, result, __false_type());
-        return result;
-    }
-    public:
-};
-template std::pair<long, CDefPointer<const CHeroAbilityDef> >* vector<std::pair<long, CDefPointer<const CHeroAbilityDef> > >::_M_allocate_and_copy(unsigned int, const std::pair<long, CDefPointer<const CHeroAbilityDef> >*, const std::pair<long, CDefPointer<const CHeroAbilityDef> >*);
-}   // namespace std
+
+template std::pair<long, CDefPointer<const CHeroAbilityDef> >* std::vector<std::pair<long, CDefPointer<const CHeroAbilityDef> > >::_M_allocate_and_copy<const std::pair<long, CDefPointer<const CHeroAbilityDef> >*>(unsigned int, const std::pair<long, CDefPointer<const CHeroAbilityDef> >*, const std::pair<long, CDefPointer<const CHeroAbilityDef> >*);

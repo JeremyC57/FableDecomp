@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	??4CItemVector@@QAEAAU0@ABU0@@Z	005c1f42	006255b0	made-up row-local spelling of the witness's old model (the witness is the only emitter; ported in this run)
+delete	?_M_allocate_and_copy@CItemVector@@QAEPAUCInvItem@@IPBU2@0@Z	005c144a	005c1f42	made-up row-local spelling of the witness's old model (the witness is the only emitter; ported in this run)
+delete	?_M_clear@CItemVector@@QAEXXZ	005c1f1f	005c1f42	made-up row-local spelling of the witness's old model (the witness is the only emitter; ported in this run)
+delete	?__copy@@YIPAUCInvItem@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	005c132c	005c1f42	made-up row-local spelling of the witness's old model (the witness is the only emitter; ported in this run)
+delete	?__destroy_aux@@YIXPAUCInvItem@@0ABU__false_type@@@Z	005c18c6	005c1f42	made-up row-local spelling of the witness's old model (the witness is the only emitter; ported in this run)
+delete	?__uninitialized_copy@@YIPAUCInvItem@@PBU1@0PAU1@ABU__false_type@@@Z	005c10cc	005c1f42	made-up row-local spelling of the witness's old model (the witness is the only emitter; ported in this run)
+delete	??4CElement44_006255b0@@QAEAAU0@ABU0@@Z	006255b0	00625820	made-up row-local spelling of the witness's old model (the witness is the only emitter; ported in this run)
+add	??4?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAV01@ABV01@@Z	005c1f42	006255b0	the target's new self (STLport vector<NInventory::CItem>::operator=); 0x005BFB96 calls it too after this run
+add	??$_M_allocate_and_copy@PBVCItem@NInventory@@@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEPAVCItem@NInventory@@IPBV23@0@Z	005c144a	005c1f42	the target's landed self (STLport member template _M_allocate_and_copy<const NInventory::CItem*>)
+add	??$__copy@PBVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z	005c132c	005c1f42	the target's landed self (STLport random-access __copy<const NInventory::CItem*, NInventory::CItem*, int>)

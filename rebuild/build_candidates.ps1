@@ -21009,7 +21009,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005fa018'
-        Module = '_global'
+        Module = 'std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >'
         Source = '00/5f/CActiveFile_OnReadFinished_005fa018.cpp'
         TestSource = '00/5f/CActiveFile_OnReadFinished_005fa018_test.cpp'
         PassPattern = 'AUTO_TINY_005fa018_TEST PASS'
@@ -40884,7 +40884,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c281c'
-        Module = 'CTCMapwho'
+        Module = 'CCountedPointer<std::vector<NInventory::CItem> >'
         Source = '00/5c/CTCMapwho_OnDie_005c281c.cpp'
         TestSource = '00/5c/CTCMapwho_OnDie_005c281c_test.cpp'
         PassPattern = 'OD_5c281c_OK'
@@ -170222,7 +170222,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00625820'
-        Module = '_global'
+        Module = 'std'
         Source = '00/62/global_CopyCElement44006255b000625820_00625820.cpp'
         TestSource = '00/62/global_CopyCElement44006255b000625820_00625820_test.cpp'
         PassPattern = '00625820_TEST PASS'
@@ -335462,7 +335462,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f9a3c'
-        Module = 'std::vector<std::pair<long, CDefPointer<const CHeroAbilityDef> >>'
+        Module = 'std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >'
         Source = '00/5f/stdvectorstdpairlongCDefPointerconstCHeroAbilityDef_Mallocateandcopy_005f9a3c.cpp'
         TestSource = '00/5f/stdvectorstdpairlongCDefPointerconstCHeroAbilityDef_Mallocateandcopy_005f9a3c_test.cpp'
         PassPattern = '005f9a3c_TEST PASS'

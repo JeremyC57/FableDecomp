@@ -41,7 +41,6 @@ T1	standin_alias	CThing	3	4	engine/CThing.h	004c7e50 004c9c40 013b8a1c
 T1	standin_alias	GFSerialiseVectorBinaryIn	3	3		00463f9c 0046caf4 004e89f7
 T1	standin_alias	C3DMeshFileMaterialChunk	2	1	engine/C3DMeshFileMaterialChunk.h	00ac0e50 00ac0ee0
 T1	standin_alias	CBankFileAsync	2	4	engine/CBankFileAsync.h	009d5f80 009d6490
-T1	standin_alias	CCharString	2	2		0099efe0 0099f2e0
 T1	standin_alias	CChunkedFileSuperChunk	2	2	engine/CChunkedFileSuperChunk.h	00aa8400 0129e4f0
 T1	standin_alias	CCompressorZlib	2	2	engine/CCompressorZlib.h	00a3aa40 01245974
 T1	standin_alias	CDynamicObjectHeap	2	1	engine/CDynamicObjectHeap.h	00b48d40 012a20f0
@@ -77,6 +76,7 @@ T1	standin_alias	CBlurredAttitudesDef	1	1	engine/CBlurredAttitudesDef.h	0125b8ac
 T1	standin_alias	CBufferedFileDataOutputStream	1	1	engine/CBufferedFileDataOutputStream.h	00994520
 T1	standin_alias	CCRCSymbolMap	1	1	engine/CCRCSymbolMap.h	00a38500
 T1	standin_alias	CCategory	1	1	engine/CCategory.h	006255b0
+T1	standin_alias	CCharString	1	1		0099f2e0
 T1	standin_alias	CChunkedFileChunk	1	1	engine/CChunkedFileChunk.h	0129e474
 T1	standin_alias	CChunkedFileRawDataChunk	1	1	engine/CChunkedFileRawDataChunk.h	0129e4b8
 T1	standin_alias	CChunkedFileSaver	1	2		00aa7c70
@@ -95,7 +95,6 @@ T1	standin_alias	CCreatureAction_GenericFireProjectileWeapon	1	1	engine/CCreatur
 T1	standin_alias	CCreatureAction_StrafeBackward	1	1	engine/CCreatureAction_StrafeBackward.h	008bfd40
 T1	standin_alias	CCreatureAction_StrafeForward	1	1	engine/CCreatureAction_StrafeForward.h	008bfce0
 T1	standin_alias	CCreatureAction_SummonerFlameSlice	1	1	engine/CCreatureAction_SummonerFlameSlice.h	012b8fcc
-T1	standin_alias	CCreatureAction_TrollWhackGroundBase	1	1	engine/CCreatureAction_TrollWhackGroundBase.h	008c61c0
 T1	standin_alias	CCriticalSectionLock	1	1	engine/CCriticalSectionLock.h	00a629a0
 T1	standin_alias	CDataBank	1	1		009c8660
 T1	standin_alias	CDataInputStream	1	1	engine/CDataInputStream.h	00993b20
@@ -997,7 +996,6 @@ T3	signature	CAIStateGroup_JackDragon	2	2	engine/CAIStateGroup_JackDragon.h	0095
 T3	signature	CAIStateGroup_MinionReactToPlayerInteraction	2	3	engine/CAIStateGroup_MinionReactToPlayerInteraction.h	0092ecd0 0092ed40
 T3	signature	CCombatManager	2	3	engine/CCombatManager.h	006e8c30 006ed9e0
 T3	signature	CCreatureAction_CastAssassinRush	2	2	engine/CCreatureAction_CastAssassinRush.h	008ce040 008ce100
-T3	signature	CCreatureAction_CastWillLightningSpell	2	2	engine/CCreatureAction_CastWillLightningSpell.h	008bc8c0 008bca00
 T3	signature	CCreatureAction_FinishFireballSpell	2	2	engine/CCreatureAction_FinishFireballSpell.h	008bce10 008bce50
 T3	signature	CCreatureAction_PlayAnimation	2	3	engine/CCreatureAction_PlayAnimation.h	00842570 008425e0
 T3	signature	CDefinitionManager	2	3	engine/CDefinitionManager.h	009b02e0 009b0470
@@ -1068,9 +1066,9 @@ T3	signature	CCreatureAction_BlockBase	1	1	engine/CCreatureAction_BlockBase.h	00
 T3	signature	CCreatureAction_BlockRespond	1	1	engine/CCreatureAction_BlockRespond.h	00855b50
 T3	signature	CCreatureAction_BlowHorn	1	1	engine/CCreatureAction_BlowHorn.h	00842ec0
 T3	signature	CCreatureAction_BriarRoseShotFarOutof	1	1	engine/CCreatureAction_BriarRoseShotFarOutof.h	008c39a0
-T3	signature	CCreatureAction_CastPhysicalShieldSpell	1	1	engine/CCreatureAction_CastPhysicalShieldSpell.h	008bb6f0
 T3	signature	CCreatureAction_CastStrengthBerserk	1	1	engine/CCreatureAction_CastStrengthBerserk.h	008e6880
 T3	signature	CCreatureAction_CastStrengthMultiStrike	1	1	engine/CCreatureAction_CastStrengthMultiStrike.h	008e6a70
+T3	signature	CCreatureAction_CastWillLightningSpell	1	1	engine/CCreatureAction_CastWillLightningSpell.h	008bca00
 T3	signature	CCreatureAction_DragonFireBlastBase	1	1	engine/CCreatureAction_DragonFireBlastBase.h	00953630
 T3	signature	CCreatureAction_DragonLand	1	1	engine/CCreatureAction_DragonLand.h	00953370
 T3	signature	CCreatureAction_DragonRearUpFull	1	1	engine/CCreatureAction_DragonRearUpFull.h	00953120
@@ -1098,7 +1096,6 @@ T3	signature	CCreatureAction_SpiritHitResponse	1	1	engine/CCreatureAction_Spirit
 T3	signature	CCreatureAction_StabbedToDeath	1	1	engine/CCreatureAction_StabbedToDeath.h	0087e7a0
 T3	signature	CCreatureAction_StartBlocking	1	1	engine/CCreatureAction_StartBlocking.h	00855be0
 T3	signature	CCreatureAction_TeleportOut	1	1	engine/CCreatureAction_TeleportOut.h	008bcfb0
-T3	signature	CCreatureAction_TrollAngryGroundPound	1	1	engine/CCreatureAction_TrollAngryGroundPound.h	00908000
 T3	signature	CCreatureAction_TrollGetProjectile	1	1	engine/CCreatureAction_TrollGetProjectile.h	009082d0
 T3	signature	CCreatureAction_TrollThrowProjectile	1	2	engine/CCreatureAction_TrollThrowProjectile.h	008c7400
 T3	signature	CCreatureAction_UndeadReturnToEarth	1	1	engine/CCreatureAction_UndeadReturnToEarth.h	008ec6a0
@@ -6001,18 +5998,11 @@ T3	emit ?IsThingADoor@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	(none)	1	1	
 T3	emit ?IsThingSmashable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	(none)	1	1		008a0f10
 T3	emit ?IsThingSearchable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	(none)	1	1		008a0f40
 T3	emit ??_ECCombatAction_RecoverFromStunned@@UAEPAXI@Z	(none)	1	1		008ae280
-T3	emit ?IsToPreferSequenceWhenValid@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	(none)	1	1		008b5370
-T3	emit ?GetZone@CCombatSequence_WillForcePushLongRange@@UBEKXZ	(none)	1	1		008b5380
-T3	emit ?IsInterruptableDueToZoneChange@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	(none)	1	1		008b5390
-T3	emit ?IsInterruptable@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	(none)	1	1		008b53a0
-T3	emit ?IsToEvadeAllHits@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	(none)	1	1		008b53b0
-T3	emit ?IsMeleeSequence@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	(none)	1	1		008b53c0
 T3	emit ??_ECCombatSequence_WillPhysicalShieldNonMelee@@UAEPAXI@Z	(none)	1	1		008b5530
 T3	emit ?Initialise@CCreatureAction_ProjectileCrouch@@UAEXXZ	(none)	1	1		008b6520
 T3	emit ?PerformAction@CCreatureAction_RiseUp@@UAEXXZ	(none)	1	1		008b76a0
 T3	emit ??_GCCreatureAction_PlayCombatAnimationWithLooking@@UAEPAXI@Z	(none)	1	1		008b8720
 T3	emit ??_ECCreatureAction_LeapLong@@UAEPAXI@Z	(none)	1	1		008b8740
-T3	emit ??_ECCreatureAction_MidAttackSide@@UAEPAXI@Z	(none)	1	1		008b8760
 T3	emit ??_GCCreatureAction_GoUnderground@@UAEPAXI@Z	(none)	1	1		008b8780
 T3	emit ??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z	(none)	1	1		008b87c0
 T3	emit ??_ECCreatureAction_Charge@@UAEPAXI@Z	(none)	1	1		008b87e0
@@ -6020,7 +6010,6 @@ T3	emit ??_ECCreatureAction_ChargeStrike@@UAEPAXI@Z	(none)	1	1		008b8800
 T3	emit ??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z	(none)	1	1		008b8820
 T3	emit ??_GCCreatureAction_ScreamerDie@@UAEPAXI@Z	(none)	1	1		008b91e0
 T3	emit ??_ECCreatureAction_CastWillForceSpell@@UAEPAXI@Z	(none)	1	1		008bdd00
-T3	emit ??_GCCreatureAction_CastWillEnflameSpell@@UAEPAXI@Z	(none)	1	1		008bdd60
 T3	emit ??_GCCreatureAction_CastPhysicalShieldSpell@@UAEPAXI@Z	(none)	1	1		008bddc0
 T3	emit ??_GCCreatureAction_ReleasePhysicalShieldSpell@@UAEPAXI@Z	(none)	1	1		008bde00
 T3	emit ??_GCCreatureAction_CastWillTurncoatSpell@@UAEPAXI@Z	(none)	1	1		008bde40
@@ -6030,7 +6019,6 @@ T3	emit ??_ECCreatureAction_CastWillHarvestSoulSpell@@UAEPAXI@Z	(none)	1	1		008b
 T3	emit ??_GCCreatureAction_CastWillRaiseDeadSpell@@UAEPAXI@Z	(none)	1	1		008bdfc0
 T3	emit ??_ECCreatureAction_CastWillReclaimUndeadFollower@@UAEPAXI@Z	(none)	1	1		008bdfe0
 T3	emit ??_ECCreatureAction_CastWillSummonSpell@@UAEPAXI@Z	(none)	1	1		008be010
-T3	emit ??_GCCreatureAction_CastWillLightningSpell@@UAEPAXI@Z	(none)	1	1		008be070
 T3	emit ??_GCCreatureAction_CastWillFireballSpell@@UAEPAXI@Z	(none)	1	1		008be0d0
 T3	emit ??_GCCreatureAction_FinishFireballSpell@@UAEPAXI@Z	(none)	1	1		008be110
 T3	emit ??_ECCreatureAction_TeleportOut@@UAEPAXI@Z	(none)	1	1		008be130
@@ -6041,8 +6029,6 @@ T3	emit ??_ECCreatureAction_ReleaseAndLoopUnholyPowerSpell@@UAEPAXI@Z	(none)	1	1
 T3	emit ??_GCCreatureAction_GenericAimProjectileWeapon@@UAEPAXI@Z	(none)	1	1		008bffc0
 T3	emit ??_ECCreatureAction_GenericLoadProjectileWeapon@@UAEPAXI@Z	(none)	1	1		008bffe0
 T3	emit ??_GCCreatureAction_GenericFireProjectileWeapon@@UAEPAXI@Z	(none)	1	1		008c0000
-T3	emit ??_GCCreatureAction_GenericLeaderCommand@@UAEPAXI@Z	(none)	1	1		008c0020
-T3	emit ??_ECCreatureAction_UnblockableMidAttack@@UAEPAXI@Z	(none)	1	1		008c0040
 T3	emit ??_GCCreatureAction_DiagonalStrafeBL@@UAEPAXI@Z	(none)	1	1		008c0060
 T3	emit ??_ECCreatureAction_DiagonalStrafeBR@@UAEPAXI@Z	(none)	1	1		008c0080
 T3	emit ??_ECCreatureAction_StrafeForward@@UAEPAXI@Z	(none)	1	1		008c00a0
@@ -6290,17 +6276,6 @@ T3	emit ??_ECAIStateGroup_ScorpionKing@@UAEPAXI@Z	(none)	1	1		0090343a
 T3	emit ??_GCAIStateGroup_WhisperPotionCombat@@UAEPAXI@Z	(none)	1	1		0090348f
 T3	emit ??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z	(none)	1	1		009054d0
 T3	emit ??_ECCreatureAction_FodderIdle@@UAEPAXI@Z	(none)	1	1		00907590
-T3	emit ?GetEffectName@CCreatureAction_TrollProjectileAttack@@MBE_NAAVCCharString@@@Z	(none)	1	1		00908140
-T3	emit ??_GCCreatureAction_TrollWhackGroundBase@@UAEPAXI@Z	(none)	1	1		00908460
-T3	emit ??_ECCreatureAction_TrollAngryGroundPound@@UAEPAXI@Z	(none)	1	1		00908480
-T3	emit ??_GCCreatureAction_TrollProjectileAttack@@UAEPAXI@Z	(none)	1	1		009084a0
-T3	emit ??_GCCreatureAction_TrollTunnel@@UAEPAXI@Z	(none)	1	1		009084d0
-T3	emit ??_GCCreatureAction_TrollIdle@@UAEPAXI@Z	(none)	1	1		00908510
-T3	emit ??_ECCreatureAction_WalkOutOf@@UAEPAXI@Z	(none)	1	1		00908570
-T3	emit ??_GCCreatureAction_WalkInto@@UAEPAXI@Z	(none)	1	1		00908590
-T3	emit ?IsValid@CCombatSequenceWhisperAttackBigCombo@@UBE_NXZ	(none)	1	1		00908d80
-T3	emit ?IsValid@CCombatSequenceWhisperAttack360@@UBE_NXZ	(none)	1	1		00908d90
-T3	emit ??_GCCreatureAction_MidAttack360@@UAEPAXI@Z	(none)	1	1		0090a7c0
 T3	emit ??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z	(none)	1	1		00910c90
 T3	emit ??_GCCreatureAction_PickUpGoods@@UAEPAXI@Z	(none)	1	1		00916610
 T3	emit ??_GCAIStateGroup_Gaze@@UAEPAXI@Z	(none)	1	1		00918ee0
@@ -6355,7 +6330,6 @@ T3	emit ??_ECCreatureAction_JumpOutFromCover@@UAEPAXI@Z	(none)	1	1		0097b4c0
 T3	emit ??_GCCreatureAction_ScorpionUnblockableLeftTurnAttack@@UAEPAXI@Z	(none)	1	1		0097c9c0
 T3	emit ??_ECCreatureAction_ScorpionUnblockableRightTurnAttack@@UAEPAXI@Z	(none)	1	1		0097c9e0
 T3	emit ??_ECCreatureAction_ScorpionPrepareTailPlunge@@UAEPAXI@Z	(none)	1	1		0097ca00
-T3	emit ??_ECCreatureAction_VillagerAttackKnockdown@@UAEPAXI@Z	(none)	1	1		0097d130
 T3	emit ??_ECCreatureAction_VillagerAdvance@@UAEPAXI@Z	(none)	1	1		0097d150
 T3	emit ??_GCCreatureAction_VillagerBackOff@@UAEPAXI@Z	(none)	1	1		0097d170
 T3	emit ??_GCCreatureAction_MagicBlast@@UAEPAXI@Z	(none)	1	1		009821e0
@@ -6780,9 +6754,6 @@ T3	emit ?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreature
 T3	emit ?Clone@CCombatAction_StrikeResponseMazeDoForcePush@@EBEPAVCCreatureActionBase@@X	CCombatAction_StrikeResponseMazeDoForcePush	1	1		006f8390
 T3	emit ?Clone@CCombatAction_StrikeResponseScorpionKing@@EBEPAVCCreatureActionBase@@XZ	CCombatAction_StrikeResponseScorpionKing	1	1	engine/CCombatAction_StrikeResponseScorpionKing.h	006f8500
 T3	emit ??_GCCombatManager@@UAEPAXI@Z	CCombatManager	1	1	engine/CCombatManager.h	006f5120
-T3	emit ??_ECCombatSequenceWhisperAttack360@@UAEPAXI@Z	CCombatSequenceWhisperAttack360	1	1	engine/CCombatSequenceWhisperAttack360.h	008b4b60
-T3	emit ??_GCCombatSequenceWhisperAttackBigCombo@@UAEPAXI@Z	CCombatSequenceWhisperAttackBigCombo	1	1	engine/CCombatSequenceWhisperAttackBigCombo.h	008b4ae0
-T3	emit ??_ECCombatSequence_WillForcePushLongRange@@UAEPAXI@Z	CCombatSequence_WillForcePushLongRange	1	1	engine/CCombatSequence_WillForcePushLongRange.h	008b53d0
 T3	emit ??_ECCombatTypeDef@@UAEPAXI@Z	CCombatTypeDef	1	1	engine/CCombatTypeDef.h	00455de3
 T3	emit ?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z	CCompressedMemoryDataInputStream_Retail	1	1		00994a40
 T3	emit ??_ECCompressedMemoryDataInputStream@@UAEPAXI@Z	CCompressedMemoryDataInputStream_Retail	1	1		00997240
@@ -6856,9 +6827,7 @@ T3	emit ?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ
 T3	emit ?PerformAction@CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@UAEXXZ	CCreatureAction_SummonerLightningOrbOutOfGroundSmash	1	1		008cb500
 T3	emit ?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ	CCreatureAction_TentacleRise	1	1	engine/CCreatureAction_TentacleRise.h	008cf610
 T3	emit ?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ	CCreatureAction_TentacleStrikeInto	1	1	engine/CCreatureAction_TentacleStrikeInto.h	008cf700
-T3	emit ?PerformAction@CCreatureAction_TrollAngryGroundPound@@UAEXXZ	CCreatureAction_TrollAngryGroundPound_Methods	1	1		008c63a0
 T3	emit ?PerformAction@CCreatureAction_TrollGroundPound@@UAEXXZ	CCreatureAction_TrollGroundPound	1	1	engine/CCreatureAction_TrollGroundPound.h	008c6b20
-T3	emit ?Clone@CCreatureAction_TrollProjectileAttack@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_TrollProjectileAttack	1	1	engine/CCreatureAction_TrollProjectileAttack.h	009085b0
 T3	emit ?FrameUpdate@CCreatureAction_TrollThrowProjectile@@UAEXXZ	CCreatureAction_TrollThrowProjectile	1	1	engine/CCreatureAction_TrollThrowProjectile.h	008c67a0
 T3	emit ?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ	CCreatureAction_UndeadReturnToEarth	1	1	engine/CCreatureAction_UndeadReturnToEarth.h	008ec700
 T3	emit ?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_UndeadRiseUp	1	1	engine/CCreatureAction_UndeadRiseUp.h	0074df80

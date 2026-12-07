@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005c281c   WARN STANDIN_LEAF ?DeleteData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@SIXPAX@Z (catalog CTCMapwho::OnDie; names another function)
+005c281c   RELOCATION_MATCH PASS   OnDie
+
+WINS: 1
+  005c281c RELOCATION_MATCH CTCMapwho::?DeleteData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@SIXPAX@Z
+EXIT 0

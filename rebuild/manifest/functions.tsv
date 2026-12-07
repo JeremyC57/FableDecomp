@@ -11951,7 +11951,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005c2118	TransferIn	CPersistTraits<NInventory::CItem>	__thiscall	void	4	CPersistTraits<NInventory::CItem> *,CPersistContext *,CStringParser *,CItem *	1	yes	accepted									
 005c2739	~CCategory	NInventory::CCategory	__thiscall	void	1	CCreatureAction_FireMissileWeapon *	1	yes	accepted									
 005c276c	_M_insert_overflow	std::vector<NInventory::CItem, std::allocator<NInventory::CItem>>	unknown	undefined	0		0	yes	accepted									
-005c281c	OnDie	CTCMapwho	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CTCMapwho_OnDie_005c281c.cpp
+005c281c	DeleteData	CCountedPointer<std::vector<NInventory::CItem> >	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CTCMapwho_OnDie_005c281c.cpp
 005c2831	_M_fill_insert	std::vector<NInventory::CItem>	unknown	undefined	0		0	yes	accepted									
 005c2929	UninitCopy_CElement44_005c2086_005c2929	_global	__fastcall	CArray<CRandomAppearanceMorph::CBodyPartMesh> *	5	CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,allocator<CArray<CRandomAppearanceMorph::CBodyPartMesh>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 005c2954	UninitFillN_CElement44_005c2086_005c2954	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
@@ -12836,7 +12836,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005f9992	GetInterface_0x91	_unattributed	unknown	undefined	0		0	yes	accepted									
 005f99de	GetInterface_0x68	_unattributed	unknown	undefined	0		0	yes	accepted									
 005f9a29	_Umove<EWeaponClass*>	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5f\std_Umove_005f9a29.cpp
-005f9a3c	std_allocate_array	_global	unknown	undefined	0		0	yes	accepted									
+005f9a3c	_M_allocate_and_copy<const pair<long,CDefPointer<const CHeroAbilityDef> >*>	std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >	unknown	undefined	0		0	yes	accepted									
 005f9a7d	__destroy_aux	std	__fastcall	void	3	pair<unsigned_long,CAnimationEntry> *,pair<unsigned_long,CAnimationEntry> *,allocator<std::pair<unsigned_long,CAnimationEntry>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5f\Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_005f9a7d.cpp
 005f9a98	__linear_insert	std	unknown	undefined	0		0	yes	accepted									
 005f9adb	__linear_insert	std	unknown	undefined	0		0	yes	accepted									
@@ -12860,7 +12860,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005f9f14	~vector	std::vector<CDefPointer<CHeroAbilityDef const>,std::allocator<CDefPointer<CHeroAbilityDef const>>>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5f\CActiveFile_OnReadFinished_005f9f14.cpp
 005f9f37	StdList_Dtor_005f9f37	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5f\CActiveFile_OnReadFinished_005f9f37.cpp
 005f9f5a	operator=	std::vector<CDefPointer<const CHeroAbilityDef> >	unknown	undefined	0		0	yes	accepted									
-005fa018	StdList_Dtor_005fa018	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5f\CActiveFile_OnReadFinished_005fa018.cpp
+005fa018	_M_clear	std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5f\CActiveFile_OnReadFinished_005fa018.cpp
 005fa03b	make_heap<CThing**,CThingCompare_BestForTargeting2>	std	__fastcall	void	3	CThing * *,CThing * *,CThingCompare_BestForTargeting2	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5f\global_makeheapCThingCThingCompareBestForTargeting2_005fa03b.cpp
 005fa07f	make_heap<CThing**,CThingCompare_BestForTargeting2>	std	__fastcall	void	3	CThing * *,CThing * *,CThingCompare_BestForTargeting2	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5f\global_makeheapCThingCThingCompareBestForTargeting2_005fa07f.cpp
 005fa0c3	ConstructString	NGameText	__fastcall	bool	2	CWideString *,long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5f\global_ConstructString_005fa0c3.cpp
@@ -13248,7 +13248,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006256e0	Transfer	CPersistContext	unknown	undefined	0		0	yes	accepted									
 00625730	TransferBinaryIn	CPersistTraits<NUISystem::EStateChangeType>	__thiscall	void	3	CPersistTraits<float> *,CMemoryDataInputStream *,float *	1	yes	accepted									
 006257c0	sort<CTestQuest *, CTestQuestNameCompare>	std	unknown	undefined	0		0	yes	accepted									
-00625820	Copy_CElement44_006255b0_00625820	_global	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00625820	__copy<NInventory::CCategory*,NInventory::CCategory*,int>	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00625910	OnCreate	CTCQuickAccessMenu	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00625920	Deactivate	CTCQuickAccessMenu	__thiscall	void	1	CTCCreditsUI *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\CTCCreditsUI_CTCCreditsUIDeactivate_00625920.cpp
 00625930	IsActive	CTCQuickAccessMenu	__thiscall	bool	1	CTCInventoryBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\62\GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_00625930.cpp

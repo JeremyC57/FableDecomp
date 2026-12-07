@@ -1,0 +1,4 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+005c281c new:       1 NOADDR  head: 
+  GAINED 005c281c ??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z
+005c281c.obj	vftables=0	slots=0	UNBOUND=0

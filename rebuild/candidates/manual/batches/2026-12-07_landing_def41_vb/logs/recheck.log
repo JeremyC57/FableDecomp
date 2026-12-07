@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005c281c   RELOCATION_MATCH PASS   DeleteData
+
+WINS: 1
+  005c281c RELOCATION_MATCH CCountedPointer<std::vector<NInventory::CItem> >::?DeleteData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@SIXPAX@Z

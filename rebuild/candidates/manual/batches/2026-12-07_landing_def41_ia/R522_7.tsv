@@ -1,0 +1,10 @@
+address	note
+005c1f42	port onto fable_containers.h (row-local CInvItem / CItemVector model -> the STLport vector<NInventory::CItem>::operator= instance over the shared CItem; self spelling changes)
+006255b0	port onto engine/CCategory.h (row-local CCategory / CItemVector / smart-pointer stand-ins -> the shared complete CCategory; self unchanged, one callee spelling changes)
+005bfb96	port (R40-1 follow-up): the row-local CItemVector stand-in and its reinterpret_cast go; one callee spelling changes; self unchanged
+00625820	port onto fable_containers.h (row-local element / tag stand-ins -> the STLport random-access __copy instance over the shared CCategory; self spelling changes)
+005fa1ba	port onto fable_containers.h (row-local one-argument vector -> the STLport vector<pair<...> >::operator= instance; self gains the allocator argument; the frame pragma goes)
+005fa018	respell by a new source on fable_containers.h (shared made-up free function -> STLport _M_clear instance)
+005f9a3c	port onto fable_containers.h (row-local non-template member -> the STLport member template instance; self spelling changes; the frame pragma goes)
+005c281c	respell by a new source on CCountedPointer.h (made-up CTCMapwho::OnDie -> the PDB DeleteData instance)
+005c1f03	respell by a new source on fable_containers.h (made-up free fastcall -> the compiler-emitted ??_G of vector<NInventory::CItem>)

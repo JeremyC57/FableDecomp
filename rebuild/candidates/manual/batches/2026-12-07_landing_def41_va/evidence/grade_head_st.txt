@@ -1,0 +1,11 @@
+addr       parity           behav  name
+005fa1ba   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005fa1ba   WARN SHARED_HEADER_AVAILABLE CHeroAbilityDef (engine/CHeroAbilityDef.h)
+005fa1ba   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005fa1ba   HEADER_POLICY    -      operator=
+005fa018   LEAF_MISMATCH(?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z) PASS   StdList_Dtor_005fa018
+005f9a3c   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005f9a3c   HEADER_POLICY    -      std_allocate_array
+
+WINS: 0
+EXIT 0

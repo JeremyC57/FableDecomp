@@ -1,0 +1,5 @@
+address	from	to	why
+005c1f42	agree_unverified	agree_pdb	self respelt from the made-up ??4CItemVector@@ to the Ego_r + FableWin STLport vector<NInventory::CItem>::operator=; its callers 0x006255B0 / 0x005BFB96 bind it (one table add)
+006255b0	split_fixable	agree_pdb	the made-up ??4CElement44_006255b0@@ binder of 0x00625820 deleted (that row ported in this run)
+00625820	split_unknown	agree_std	self respelt from the made-up ?Copy_CElement44_006255b0_00625820@@ to the STLport __copy<CCategory*> the table already binds (witness 00621a20)
+005c144a	split_unknown	agree_std	not a run row: the made-up ?_M_allocate_and_copy@CItemVector@@ binder of 0x005C1F42 deleted; the port binds its STLport self (table add)

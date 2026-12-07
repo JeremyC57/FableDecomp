@@ -1,0 +1,22 @@
+# leaf ??4?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAEAAV01@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?capacity@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@00@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??4?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ
+EQ	EQ	005f853e	a2,b	pickany	58	58	n	y	??4?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEAAU01@ABU01@@Z
+EQ	ADDR_CONFLICT(EQ)	00592dfb	b,c	pickany	26	26	n	y	??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z
+EQ	EQ	005f8578	a2,c	pickany	26	26	n	y	??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z
+EQ	EQ	005f8c63	a,b	pickany	45	45	y	y	??$__copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$_Construct@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@ABU10@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$__copy_ptrs@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@@std@@YAPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+EQ	EQ	005f9132	a,b	pickany	43	43	y	y	??$__uninitialized_copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z

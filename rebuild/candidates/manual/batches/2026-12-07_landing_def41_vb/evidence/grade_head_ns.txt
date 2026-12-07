@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005c281c   WARN SHARED_HEADER_AVAILABLE CTCMapwho (engine/CTCMapwho.h)
+005c281c   RELOCATION_MATCH PASS   OnDie
+
+WINS: 1
+  005c281c RELOCATION_MATCH CTCMapwho::OnDie
+EXIT 0

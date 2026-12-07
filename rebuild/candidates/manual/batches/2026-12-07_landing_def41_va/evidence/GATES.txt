@@ -1,0 +1,38 @@
+relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+005fa1ba new:       6 EQ      15 NOADDR  head:       6 NOADDR 
+  GAINED 005fa1ba ??$_Construct@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@ABU10@@Z
+  GAINED 005fa1ba ??$__copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABUrandom_access_iterator_tag@0@PAH@Z
+  GAINED 005fa1ba ??$__destroy@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@00@Z
+  GAINED 005fa1ba ??$__uninitialized_copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+  GAINED 005fa1ba ??0?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@ABV0@@Z
+  GAINED 005fa1ba ??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z
+  GAINED 005fa1ba ??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z
+  GAINED 005fa1ba ??0bidirectional_iterator_tag@std@@QAE@XZ
+  GAINED 005fa1ba ??0forward_iterator_tag@std@@QAE@XZ
+  GAINED 005fa1ba ??1?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ
+  GAINED 005fa1ba ??2@YAPAXIPAX@Z
+  GAINED 005fa1ba ??4?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEAAV0@ABV0@@Z
+  GAINED 005fa1ba ??4?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEAAU01@ABU01@@Z
+  GAINED 005fa1ba ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+  GAINED 005fa1ba ?Release@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEXXZ
+  GAINED 005fa1ba ?capacity@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QBEIXZ
+  GAINED 005fa1ba ?size@?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QBEIXZ
+005fa018 new:       4 NOADDR  head: 
+  GAINED 005fa018 ??$_Destroy@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@0@Z
+  GAINED 005fa018 ??$__destroy@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@00@Z
+  GAINED 005fa018 ??0__false_type@std@@QAE@XZ
+  GAINED 005fa018 ?deallocate@?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@2@I@Z
+005f9a3c new:       4 EQ       7 NOADDR  head:       2 NOADDR 
+  GAINED 005f9a3c ??$_Construct@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@U12@@std@@YAXPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@ABU10@@Z
+  GAINED 005f9a3c ??$__uninitialized_copy@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+  GAINED 005f9a3c ??0?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@ABV0@@Z
+  GAINED 005f9a3c ??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z
+  GAINED 005f9a3c ??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z
+  GAINED 005f9a3c ??1?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAE@XZ
+  GAINED 005f9a3c ??2@YAPAXIPAX@Z
+  GAINED 005f9a3c ?AddRef@CIVCountedPointeeBase@@QBEXXZ
+  GAINED 005f9a3c ?Release@?$CDefPointer@$$CBVCHeroAbilityDef@@@@QAEXXZ
+  GAINED 005f9a3c ?allocate@?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@2@IPBX@Z
+005fa1ba.obj	vftables=0	slots=0	UNBOUND=0
+005f9a3c.obj	vftables=0	slots=0	UNBOUND=0
+005fa018.obj	vftables=0	slots=0	UNBOUND=0

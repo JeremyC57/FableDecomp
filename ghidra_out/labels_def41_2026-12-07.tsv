@@ -1,0 +1,7 @@
+address	name	evidence
+005c1f42	std::vector<NInventory::CItem>::operator=	Landed self (PDB, Ego_r + FableWin), landing_def41_ia
+005c281c	CCountedPointer<std::vector<NInventory::CItem> >::DeleteData	Landed self (PDB, Ego_r + FableWin), landing_def41_vb
+005f9a3c	std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >::_M_allocate_and_copy<const pair<long,CDefPointer<const CHeroAbilityDef> >*>	Landed self (std:: template structure), landing_def41_va
+005fa018	std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >::_M_clear	Landed self (std:: template structure), landing_def41_va
+005fa1ba	std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >::operator=	Landed self (PDB, Ego_r + FableWin), landing_def41_va
+00625820	std::__copy<NInventory::CCategory*,NInventory::CCategory*,int>	Landed self (std:: template structure), landing_def41_ia

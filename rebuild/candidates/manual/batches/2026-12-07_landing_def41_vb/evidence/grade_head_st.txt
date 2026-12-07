@@ -1,0 +1,6 @@
+addr       parity           behav  name
+005c281c   WARN SHARED_HEADER_AVAILABLE CTCMapwho (engine/CTCMapwho.h)
+005c281c   HEADER_POLICY    -      OnDie
+
+WINS: 0
+EXIT 0

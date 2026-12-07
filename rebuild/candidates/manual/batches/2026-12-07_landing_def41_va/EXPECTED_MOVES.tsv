@@ -1,0 +1,5 @@
+address	from	to	why
+005fa1ba	split_unknown	split_fixable	self respelt to the allocator form (Ego_r + FableWin); the caller 0x005F3DC6 still binds the made-up ??4CAbilityEntryVector@@ (NAME_FIXES, R38-1 debt)
+005fa018	split_unknown	agree_std	self respelt from the shared made-up ?OnReadFinished@@ to the STLport _M_clear; the one-argument binder line replaced by the allocator form
+005f9a3c	split_unknown	agree_std	self respelt to the STLport member template _M_allocate_and_copy<const pair*>; the non-template binder line replaced
+005f9a7d	split_unknown	agree_std	not a run row: its last made-up binder (?AutoTinyFinishRead_005f9a7d@@, witness 005fa018) deleted
