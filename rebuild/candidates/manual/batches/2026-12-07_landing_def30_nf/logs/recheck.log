@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00535fbe   RELOCATION_MATCH PASS   ShareData
+0053c8a9   RELOCATION_MATCH PASS   clear
+0053c94a   RELOCATION_MATCH PASS   _List_base
+0053c965   RELOCATION_MATCH PASS   ~_List_base
+0053e8b0   MATCH            PASS   GetActions
+
+WINS: 5
+  00535fbe RELOCATION_MATCH CCountedPointer<NUISystem::CListArrow>::?ShareData@?$CCountedPointer@VCListArrow@NUISystem@@@@QAEXPAVCListArrow@NUISystem@@PAVCCPPointerInfo@@@Z
+  0053c8a9 RELOCATION_MATCH std::_List_base<std::pair<long, long>, std::allocator<std::pair<long, long>>>::?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXXZ
+  0053c94a RELOCATION_MATCH std::_List_base<std::pair<long, long>, std::allocator<std::pair<long, long>>>::??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z
+  0053c965 RELOCATION_MATCH std::_List_base<std::pair<long, long>, std::allocator<std::pair<long, long>>>::??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ
+  0053e8b0 MATCH NUISystem::CMenuEntry::?GetActions@CMenuEntry@NUISystem@@UAEPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@XZ

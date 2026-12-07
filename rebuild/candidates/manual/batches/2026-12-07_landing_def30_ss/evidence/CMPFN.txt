@@ -1,0 +1,5 @@
+new 50 ret 50
+11c11
+< mov edi,DWORD PTR
+---
+> mov edi,DWORD PTR 

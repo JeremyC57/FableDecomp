@@ -1,0 +1,7 @@
+# leaf ??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@U?$pair@JJ@std@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@U?$pair@JJ@std@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?allocate@?$allocator@U?$_List_node@U?$pair@JJ@std@@@std@@@std@@QAEPAU?$_List_node@U?$pair@JJ@std@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@U?$pair@JJ@std@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@U?$pair@JJ@std@@@std@@U12@V?$allocator@U?$_List_node@U?$pair@JJ@std@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@U?$pair@JJ@std@@@std@@U12@V?$allocator@U?$_List_node@U?$pair@JJ@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@U?$pair@JJ@std@@@std@@@1@PAU?$_List_node@U?$pair@JJ@std@@@1@@Z

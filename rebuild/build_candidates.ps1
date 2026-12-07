@@ -69686,7 +69686,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00535fbe'
-        Module = 'CCountedPointer<NUISystem::CAction>'
+        Module = 'CCountedPointer<NUISystem::CListArrow>'
         Source = '00/53/CCountedPointerNUISystemCAction_ShareData_00535fbe.cpp'
         TestSource = '00/53/CCountedPointerNUISystemCAction_ShareData_00535fbe_test.cpp'
         PassPattern = 'PASS_00535fbe'
@@ -69805,7 +69805,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053c965'
-        Module = 'std'
+        Module = 'std::_List_base<std::pair<long, long>, std::allocator<std::pair<long, long>>>'
         Source = '00/53/std_list_T_0053c965_dtor_0053c965.cpp'
         TestSource = '00/53/std_list_T_0053c965_dtor_0053c965_test.cpp'
         PassPattern = '0053c965_TEST PASS'
@@ -74258,7 +74258,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053c8a9'
-        Module = '_global'
+        Module = 'std::_List_base<std::pair<long, long>, std::allocator<std::pair<long, long>>>'
         Source = '00/53/CGuiControlTreePane_SortTreeRecursively_0053c8a9.cpp'
         TestSource = '00/53/CGuiControlTreePane_SortTreeRecursively_0053c8a9_test.cpp'
         PassPattern = 'PASS_0053c8a9'
@@ -97385,7 +97385,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053e8b0'
-        Module = '_gapscan'
+        Module = 'NUISystem::CMenuEntry'
         Source = '00/53/gapscan_sub0053e8b0_0053e8b0.cpp'
         TestSource = '00/53/gapscan_sub0053e8b0_0053e8b0_test.cpp'
         PassPattern = 'PASS_0053e8b0'
@@ -125845,7 +125845,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053c94a'
-        Module = '_global'
+        Module = 'std::_List_base<std::pair<long, long>, std::allocator<std::pair<long, long>>>'
         Source = '00/53/global_ListSentinelInit_0053c94a.cpp'
         TestSource = '00/53/global_ListSentinelInit_0053c94a_test.cpp'
         PassPattern = 'CIRCULARINIT_0053c94a_PASS'

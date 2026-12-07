@@ -1,0 +1,8 @@
+# leaf ?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetRestoring@CManager@NUISystem@@QAE_NXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?empty@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCUIDef@NUISystem@@@@QBEPBVCUIDef@NUISystem@@XZ

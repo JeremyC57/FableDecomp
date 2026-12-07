@@ -1,0 +1,7 @@
+# leaf ?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@NUISystem@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@NUISystem@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CComponentDef@NUISystem@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CDefPointer@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCDefPointer@NUISystem@@QBEPAUCComponentDef@1@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetParentList@CMenuEntry@NUISystem@@QBEPAVCComponent@2@XZ

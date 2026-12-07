@@ -1,0 +1,37 @@
+--- a/rebuild/include/engine/NUISystem_CMenuEntry.h	2026-12-07 02:24:24.918216092 +0000
++++ b/rebuild/include/engine/NUISystem_CMenuEntry.h	2026-12-07 03:02:44.504902101 +0000
+@@ -10,6 +10,15 @@
+ // component constructor ends with its GetDataFromDef; the catalog's "InitializeRumbleActions" is in neither PDB); sizeof 0x1BC.
+ // Overrides are not declared (no row calls them).
+ #include "engine/NUISystem_CClickable.h"
++#if defined(FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS) && !defined(FABLE_RETAIL_CMENUENTRY_GETACTIONS)
++#error "FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS (slots 155 / 156) needs FABLE_RETAIL_CMENUENTRY_GETACTIONS (slot 154)"
++#endif
++#ifdef FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS
++// Opt-in (agent DEF30): the double at 0x013B8AA0, the time of the last menu-entry action (GoForward 0x0053D720 / GoBackwards
++// 0x0053DDD0 store GFGetTime() there; ProcessEvent 0x0053D200 waits InputDelay after it). No PDB name set has it (likely a file static of
++// ui_menu_entry.cpp); g_MenuTimer is the spelling the landed GoForward row 0x0053D720 already binds (descriptive, DESCRIPTIVE_NAMES).
++extern double g_MenuTimer;                                              // 0x013B8AA0
++#endif
+ #if defined(FABLE_RETAIL_CMENUENTRY_GETACTIONS) && !(defined(FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS) && defined(FABLE_RETAIL_CMENUENTRY_ACTIONLISTS))
+ #error "FABLE_RETAIL_CMENUENTRY_GETACTIONS (slot 154) needs FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS + FABLE_RETAIL_CMENUENTRY_ACTIONLISTS (slots 150-153)"
+ #endif
+@@ -74,6 +83,18 @@
+     // ?GetActions@CMenuEntry@NUISystem@@UAEPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@XZ
+     // (public virtual); RestoreState calls it as `call [ebx+268h]` on a UI_TYPE_MENU_ENTRY child. Declaration only: no layout change.
+     virtual std::list<CCountedPointer<CAction> >* GetActions();             // 154 0x0053E8B0
++#ifdef FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS
++    // Opt-in (agent DEF30, rows 0x0053D200 CMenuEntry::ProcessEvent / 0x0053DDD0 GoBackwards): the CObserver slot-1 override
++    // ?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z (public; secondary vtable 0x01246604 slot 1 = 0x0053D200) and the last two
++    // new virtuals, slots 155 / 156 of 0x0124662C (0x0053D720 / 0x0053DDD0): ?GoForward@CMenuEntry@NUISystem@@MAEXXZ /
++    // ?GoBackwards@CMenuEntry@NUISystem@@MAEXXZ (protected), Ego_r.pdb (release\ui_menu_entry.obj 10 / 17 / 22) + FableWin.pdb.
++    // ProcessEvent calls them as `call [eax+26Ch]` / `call [edx+270h]`. Declarations only: no layout change.
++    virtual void ProcessEvent(EEvent event);
++protected:
++    virtual void GoForward();                                           // 155 0x0053D720
++    virtual void GoBackwards();                                         // 156 0x0053DDD0
++public:
++#endif
+ #endif
+ #endif
+ #ifdef FABLE_RETAIL_CMENUENTRY_UNSELECTED_VISIBLE

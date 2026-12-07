@@ -7103,11 +7103,6 @@ __imp__VirtualFree@12	0143fd40	00caa3c0
 ?CopyIcePatchEntries@@YIPAUSIcePatchEntry@@PAU1@00ABUSRandomAccessIteratorTag@@PAJ@Z	00b7ac20	00b71fb0
 ?ProcessSeaLoading@CEngineWaterRenderer@@AAE_NXZ	00b6dc40	00b71fb0
 ?CalculateMatrix@C3DBoundingBox@@QBEXAAVCMatrix3x4@@@Z	00adebc0	00b9d980
-??0?$list@U?$pair@JJ@std@@U?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABU?$allocator@U?$pair@JJ@std@@@1@@Z	0053c94a	0053852b
-??0?$list@U?$pair@JJ@std@@U?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV01@@Z	0053cb20	0053852b
-??1?$list@U?$pair@JJ@std@@U?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ	0053c965	0053852b
-?g_ListRegistry@@3V?$list@PAVCList@NUISystem@@U?$allocator@PAVCList@NUISystem@@@std@@@std@@A	013b8a98	0053852b
-?insert@?$list@U?$pair@JJ@std@@U?$allocator@U?$pair@JJ@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@JJ@std@@@2@U32@ABU?$pair@JJ@2@@Z	0053ca7b	0053852b
 ?AnimHasEmbeddedEvent@CManager@@QAE_NJJ@Z	006f90d0	006f9790
 ?GetEmbeddedEventFrame@CManager@@QAEMJJ@Z	006f9130	006f9790
 ?GetEventFrame@CManager@@QAEMJJ@Z	006f96c0	006f9790
@@ -23909,9 +23904,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?g_FrontendHeldRepeatDelay_00494380@@3NA	012384e8	00494380
 ?g_FrontendInitialRepeatDelay_00494380@@3NA	012384e0	00494380
 ?ProcessEvent@CClickable@NUISystem@@UAEXW4EEvent@2@@Z	0055ad60	0053d200
-?g_IgnoreInputDelay@NUISystem@@3_NA	013b8aa8	0053d200
-?g_LastInputTime@NUISystem@@3NA	013b8aa0	0053d200
-?g_PendingList@NUISystem@@3PAUSListNode@1@A	013b8a98	0053d200
 ?Cancel@CRedefinerList@NUISystem@@SIXXZ	00556470	0053ddd0
 ?LastMenuTime_013b8aa0@NUISystem@@3NA	013b8aa0	0053ddd0
 ?MenuStack_013b8a98@NUISystem@@3UStack@1@A	013b8a98	0053ddd0
@@ -41371,3 +41363,7 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?FrameUpdate@CCreatureAction_WaspQueenDie@@UAEXXZ	008c3f20	008c52c0
 ?FinishAction@CCreatureAction_WaspQueenDie@@UAEXXZ	008c5370	008c52c0
 ?HasFrameUpdate@CCreatureAction_WaspQueenDie@@UBE_NXZ	008c5b70	008c52c0
+?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXXZ	0053c8a9	0053c965
+?insert@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@2@U32@ABU?$pair@JJ@2@@Z	0053ca7b	0053852b
+??0?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV01@@Z	0053cb20	0053852b
+??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ	0053c965	0053852b

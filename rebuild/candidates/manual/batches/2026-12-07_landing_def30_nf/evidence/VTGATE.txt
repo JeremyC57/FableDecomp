@@ -1,0 +1,5 @@
+0053c94a.obj	vftables=0	slots=0	UNBOUND=0
+00535fbe.obj	vftables=0	slots=0	UNBOUND=0
+0053e8b0.obj	vftables=0	slots=0	UNBOUND=0
+0053c8a9.obj	vftables=0	slots=0	UNBOUND=0
+0053c965.obj	vftables=0	slots=0	UNBOUND=0

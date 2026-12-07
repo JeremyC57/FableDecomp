@@ -1,0 +1,4 @@
+address	from	to	why
+00535fbe	split_fixable	agree_pdb	self respelt to the bound PDB spelling ShareData<CListArrow> (landing def29_su NAME_FIXES); port onto engine/CCountedPointer.h; relabel
+0053c8a9	standin	agree_std	self respelt to the STLport _List_base<pair<long,long> >::clear; TABLE_CHANGES add (witness 0x0053C965); relabel
+0053e8b0	standin	agree_pdb	self respelt to its PDB name CMenuEntry::GetActions (landing def29_su NAME_FIXES); port onto engine/NUISystem_CMenuEntry.h; relabel

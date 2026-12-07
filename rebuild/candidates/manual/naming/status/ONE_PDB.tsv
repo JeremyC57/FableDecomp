@@ -2947,7 +2947,7 @@ address	set	witnessed_by_other_row	symbol
 0087c760	fablewin	n	?GetType@CEventAttackedWithFlourishWithoutHittingAnything@NEntityEvents@@UBE?AW4EEventType@2@XZ
 0087e3b0	fablewin	y	??$sort_heap@PAPBVCAnimationEntry@@VCTurningAnimCompare@?A0x37766ae9@@@std@@YIXPAPBVCAnimationEntry@@0VCTurningAnimCompare@?A0x37766ae9@@@Z
 0087e510	fablewin	n	?IsToPerformActionOnStrike@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ
-0087e520	fablewin	n	?GetAnimationTransitionInTime@CCreatureAction_GeneralInterruptedAttack@@UBEJXZ
+0087e520	fablewin	y	?GetAnimationTransitionInTime@CCreatureAction_GeneralInterruptedAttack@@UBEJXZ
 0087fe50	fablewin	n	?GetAnimDelayTime@CCreatureAction_StabbedToDeath@@UBEJXZ
 0087ff20	fablewin	n	?GetLifeTime@CEventKillLocked@NEntityEvents@@UBEJXZ
 00880020	fablewin	n	?IsToPerformActionOnStrike@CCombatAction_KickThingOnGround@@UBE_NXZ
@@ -3238,6 +3238,7 @@ address	set	witnessed_by_other_row	symbol
 008c3ad0	fablewin	n	?GetAnimationTransitionInTime@CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@UBEJXZ
 008c3ae0	fablewin	n	?GetAnimDelayTime@CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@UBEJXZ
 008c3d10	fablewin	n	??0CCreatureAction_BriarRoseShotFarOutof@@QAE@ABV0@@Z
+008c5b70	fablewin	y	?HasFrameUpdate@CCreatureAction_WaspQueenDie@@UBE_NXZ
 008c5b90	fablewin	n	?IsBlockable@CCreatureAction_ScorpionChargeInto@@UBE_NXZ
 008c5ba0	fablewin	n	?IsToFaceMovementDirection@CCreatureAction_ScorpionChargeInto@@UBE_NXZ
 008c5bb0	fablewin	n	?IsToRetainSafeDistance@CCreatureAction_ScorpionChargeInto@@UBE_NXZ

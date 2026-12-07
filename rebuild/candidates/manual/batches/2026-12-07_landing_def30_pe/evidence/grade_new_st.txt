@@ -1,0 +1,3 @@
+0053d200   RELOCATION_MATCH PASS   ProcessEvent
+  0053d200 RELOCATION_MATCH NUISystem::CMenuEntry::?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z
+EXIT 0

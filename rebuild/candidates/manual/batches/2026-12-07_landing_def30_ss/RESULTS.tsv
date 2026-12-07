@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0053852b	ACCEPT	?SaveState@CList@NUISystem@@UAE?AUCListState@2@XZ	?SaveState@CList@NUISystem@@UAE?AUCListState@2@XZ	port onto engine/NUISystem_CList.h + NUISystem_CListState.h + stlport/fable_containers.h (existing opt-ins only; the size pragma after the includes, R29-2); strict headers + leaf RELOCATION_MATCH PASS (2 RELOC_NAME warnings: the catalog stand-in labels of 0x0053C94A / 0x0053C965, relabelled by run nf); pk 0 NEQ, every gained pick-any copy EQ

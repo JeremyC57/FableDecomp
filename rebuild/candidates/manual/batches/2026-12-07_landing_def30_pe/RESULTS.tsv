@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0053d200	ACCEPT	?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z	?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z	port onto engine/NUISystem_CMenuEntry.h (+ add-only FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS) / NUISystem_CList.h / NUISystem_CManager.h / NUISystem_CUIDef.h; strict headers + leaf RELOCATION_MATCH PASS; pk 0 NEQ

@@ -1,0 +1,5 @@
+0053852b   WARN RELOC_NAME: ??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z -> 0053c94a labelled 'List_Sentinel_Init'
+0053852b   WARN RELOC_NAME: ??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ -> 0053c965 labelled 'std::list<T_0053c965>::~list'
+0053852b   RELOCATION_MATCH PASS   SaveState
+  0053852b RELOCATION_MATCH NUISystem::CList::?SaveState@CList@NUISystem@@UAE?AUCListState@2@XZ
+EXIT 0

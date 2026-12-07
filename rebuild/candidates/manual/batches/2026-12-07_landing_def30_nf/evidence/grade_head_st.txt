@@ -1,0 +1,9 @@
+  WARN leaf 'vfunc_154' matches no symbol in 0053e8b0.obj; graded the largest function
+0053e8b0   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   vfunc_154
+00535fbe   LEAF_MISMATCH(?ShareData@CCPtr@@QAEXPAXPAJ@Z) PASS   ShareData
+0053c94a   LEAF_MISMATCH(?List_Sentinel_Init@@YIPAPAXPAPAXPAX1@Z) PASS   List_Sentinel_Init
+0053c965   LEAF_MISMATCH(??1list_T_0053c965@std@@QAE@XZ) PASS   ~list
+0053c8a9   WARN STANDIN_LEAF ?Clear@List@@QAEXXZ (catalog _global::StdList_Clear_0053c8a9; generic placeholder)
+0053c8a9   RELOCATION_MATCH PASS   StdList_Clear_0053c8a9
+  0053c8a9 RELOCATION_MATCH _global::?Clear@List@@QAEXXZ
+EXIT 0

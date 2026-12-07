@@ -1,0 +1,5 @@
+address	name	reason	next step
+00587a41	CTCInventory::DeleteMenuComponents	not attempted (context)	scope 3
+0053ddd0	NUISystem::CMenuEntry::GoBackwards	not attempted (context)	scope 3
+0047e07f / 0056be00 / 00625ed0	campaign runs 4-5 (full ports)	not attempted (context)	scope 4, as landing def27_lr R27-3
+0062a180 / 0062d3d0 / 0062bb70 / 0062b8e0 / 0062ae50	CWorld rows	not attempted (context)	scope 4; CWorld.h is the BEH lane's: HEADER_REQUESTS

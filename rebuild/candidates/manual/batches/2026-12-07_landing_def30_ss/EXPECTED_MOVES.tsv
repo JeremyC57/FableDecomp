@@ -1,0 +1,3 @@
+address	from	to	why
+0053c94a	split_unknown	agree_std	the made-up struct-allocator list ctor binding (witness 0x0053852B) is deleted (TABLE_CHANGES); only the STLport _List_base spelling (= the self after run nf) remains
+0053cb20	split_fixable	agree_pdb	the copy ctor 0x0053CB20 gains the STLport binding ??0?$list@U?$pair@JJ@std@@V?$allocator..@QAE@ABV01@@Z (TABLE_CHANGES add) and loses the struct-allocator one

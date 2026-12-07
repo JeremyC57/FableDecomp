@@ -4640,7 +4640,7 @@ address	symbol	status	leaf_given
 00535c10	?ScalarDeletingDestructor@CComponent@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00535e5a	?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z	RELOCATION_MATCH	allocate
 00535f38	??$__find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@ABUinput_iterator_tag@0@@Z	MATCH	??$__find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@ABUinput_iterator_tag@0@@Z
-00535fbe	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
+00535fbe	?ShareData@?$CCountedPointer@VCListArrow@NUISystem@@@@QAEXPAVCListArrow@NUISystem@@PAVCCPPointerInfo@@@Z	RELOCATION_MATCH	?ShareData@?$CCountedPointer@VCListArrow@NUISystem@@@@QAEXPAVCListArrow@NUISystem@@PAVCCPPointerInfo@@@Z
 0053605f	?ScrollUp@CList@NUISystem@@UAEX_N0@Z	MATCH	ScrollUp
 00536088	?ScrollDown@CList@NUISystem@@UAEX_N0@Z	MATCH	ScrollDown
 00536189	?AllScrollingChildrenDeleting@CList@NUISystem@@UAE_NXZ	MATCH	?AllScrollingChildrenDeleting@CList@NUISystem@@UAE_NXZ
@@ -4662,7 +4662,7 @@ address	symbol	status	leaf_given
 005383a4	?AddChildDynamically@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?AddChildDynamically@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
 0053843b	?AddNonScrollingChild@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?AddNonScrollingChild@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
 00538465	?AddNonScrollingChildDynamically@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?AddNonScrollingChildDynamically@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
-0053852b	?SaveState@CList@NUISystem@@UAE?AUCListState@2@XZ	RELOCATION_MATCH	SaveState
+0053852b	?SaveState@CList@NUISystem@@UAE?AUCListState@2@XZ	RELOCATION_MATCH	?SaveState@CList@NUISystem@@UAE?AUCListState@2@XZ
 0053b0bf	?ComputeScrollBarPosition@CList@NUISystem@@MAEXXZ	RELOCATION_MATCH	?ComputeScrollBarPosition@CList@NUISystem
 0053b63e	??0CList@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CList@NUISystem@@QAE@J@Z
 0053b7f0	??1CList@NUISystem@@UAE@XZ	RELOCATION_MATCH	??1CList@NUISystem@@UAE@XZ
@@ -4670,8 +4670,8 @@ address	symbol	status	leaf_given
 0053c7b9	?erase@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@2@U32@@Z	RELOCATION_MATCH	?erase@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@2@U32@@Z
 0053c7ef	?erase@?$vector@E@std@@QAEPAEPAE@Z	RELOCATION_MATCH	erase
 0053c8d0	??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z	RELOCATION_MATCH	??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z
-0053c94a	?List_Sentinel_Init@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	List_Sentinel_Init
-0053c965	??1list_T_0053c965@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_0053c965@std@@
+0053c94a	??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z	RELOCATION_MATCH	??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z
+0053c965	??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ
 0053c9a1	?StdList_Initialize@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	StdList_Initialize
 0053ca7b	?std_list_node_insert@@YGPAPAUInsertNode_0053ca7b@@PAPAU1@PAU1@K@Z	RELOCATION_MATCH	std_list_node_insert
 0053caa0	??$_Insert@V?$CListIterator@PAVCClass@@@@@?$CList@PAVCClass@@@@QAEXV?$CListIterator@PAVCClass@@@@00Uinput_iterator_tag@std@@@Z	RELOCATION_MATCH	_Insert
@@ -4704,7 +4704,7 @@ address	symbol	status	leaf_given
 0053d150	?AddChild@CMenuEntry@NUISystem@@UAEXAAUCComponentPointer@2@@Z	RELOCATION_MATCH	AddChild
 0053d170	?AddChildDynamically@CMenuEntry@NUISystem@@UAEXAAUCComponentPointer@2@@Z	RELOCATION_MATCH	AddChildDynamically
 0053d190	?Initialise@CMenuEntry@NUISystem@@UAEXXZ	RELOCATION_MATCH	Initialise
-0053d200	?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	ProcessEvent
+0053d200	?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z
 0053d3b0	?ChangeState@CMenuEntry@NUISystem@@QAEXK@Z	RELOCATION_MATCH	ChangeState
 0053d540	?OnHovered@CMenuEntry@NUISystem@@MAEXXZ	MATCH	OnHovered
 0053d600	?OnLeftUnclicked@CMenuEntry@NUISystem@@UAEXXZ	MATCH	OnLeftUnclicked
@@ -4713,7 +4713,7 @@ address	symbol	status	leaf_given
 0053d720	?GoForward@CMenuEntry@NUISystem@@MAEXXZ	RELOCATION_MATCH	?GoForward@CMenuEntry@NUISystem
 0053d970	?OnUnhovered@CMenuEntry@NUISystem@@MAEXXZ	RELOCATION_MATCH	OnUnhovered
 0053ddd0	?GoBackwards@CMenuEntry@NUISystem@@MAEXXZ	RELOCATION_MATCH	vfunc_156
-0053e8b0	?Get@T@@QAEHXZ	MATCH	vfunc_154
+0053e8b0	?GetActions@CMenuEntry@NUISystem@@UAEPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@XZ	MATCH	?GetActions@CMenuEntry@NUISystem@@UAEPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@XZ
 0053eda0	?ScrollChildren@CScrollingViewport@NUISystem@@UAEX_N@Z	RELOCATION_MATCH	ScrollChildren
 0053f120	??0CScrollingViewport@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CScrollingViewport@
 0053f810	?Initialise@CScrollingViewport@NUISystem@@UAEXXZ	RELOCATION_MATCH	Initialise
@@ -29279,3 +29279,4 @@ address	symbol	status	leaf_given
 0093d180	?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@IBE_NXZ	RELOCATION_MATCH	?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@IBE_NXZ
 0093e5e0	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
 0096ee90	?Update@CAIStateGroup_MeleeCombatNearby@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MeleeCombatNearby@@MAEXXZ
+0053c8a9	?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXXZ

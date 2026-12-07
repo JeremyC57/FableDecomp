@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0053d200   RELOCATION_MATCH PASS   ProcessEvent
+
+WINS: 1
+  0053d200 RELOCATION_MATCH NUISystem::CMenuEntry::?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z

@@ -1,0 +1,7 @@
+address	old	new
+00535fbe	split_fixable	agree_pdb
+0053c8a9	standin	agree_std
+0053e8b0	standin	agree_pdb
+0053c94a	split_unknown	agree_std
+0053cb20	split_fixable	agree_pdb
+013b8aa8	split_unknown	agree_unverified

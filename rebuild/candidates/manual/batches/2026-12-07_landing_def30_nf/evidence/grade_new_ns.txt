@@ -1,0 +1,13 @@
+0053e8b0   MATCH            PASS   vfunc_154
+00535fbe   RELOCATION_MATCH PASS   ShareData
+0053c94a   WARN STANDIN_LEAF ??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z (catalog List_Sentinel_Init; names another function)
+0053c94a   RELOCATION_MATCH PASS   List_Sentinel_Init
+0053c965   WARN STANDIN_LEAF ??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ (catalog std::list<T_0053c965>::~list; names another function)
+0053c965   RELOCATION_MATCH PASS   ~list
+0053c8a9   RELOCATION_MATCH PASS   StdList_Clear_0053c8a9
+  0053e8b0 MATCH _gapscan::?GetActions@CMenuEntry@NUISystem@@UAEPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@XZ
+  00535fbe RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::?ShareData@?$CCountedPointer@VCListArrow@NUISystem@@@@QAEXPAVCListArrow@NUISystem@@PAVCCPPointerInfo@@@Z
+  0053c94a RELOCATION_MATCH _global::??0?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JJ@std@@@1@@Z
+  0053c965 RELOCATION_MATCH std::??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ
+  0053c8a9 RELOCATION_MATCH _global::?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXXZ
+EXIT 0

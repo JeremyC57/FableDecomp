@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0053852b   RELOCATION_MATCH PASS   SaveState
+
+WINS: 1
+  0053852b RELOCATION_MATCH NUISystem::CList::?SaveState@CList@NUISystem@@UAE?AUCListState@2@XZ

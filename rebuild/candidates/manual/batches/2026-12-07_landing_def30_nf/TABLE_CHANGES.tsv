@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXXZ	0053c8a9	0053c965	STLport _List_base<pair<long,long> >::clear, called out of line by the respelt ~_List_base 0x0053C965 (FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE); the target 0x0053C8A9 is respelt to the same spelling in this run (same unit); no binding of 0x0053C8A9 exists in HEAD (the stand-in ?clear@list_T_0053c965 was unbound); plain std:: spelling

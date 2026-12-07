@@ -1,0 +1,12 @@
+# DEF30: DEF29's census (agentDEF29 runs/ss/evidence/CENSUS.txt) re-cited: the four g_ListRegistry rows it compiled (Die 0x00536A30, ~CList 0x0053B7F0, DeleteMenuComponents 0x00587A41, SaveState) are unchanged since (landings def29_su / rs touched 0x0053CE97 / 0x0053CEAE / 0x0053CED4 / 0x00536C64 only); a text grep of rebuild/src + tests for g_ListRegistry finds only those four rows + their tests
+# census (DEF29 run ss): landed sources that could spell the five deleted lines, compiled; columns: tag OK refs(g_ListRegistry std form) refs(list ctor U-alloc) refs(list copy ctor U-alloc) refs(~list U-alloc) refs(insert U-alloc)
+NUISystemCList_Die_00536a30	OK	0	0	0	0	0
+NUISystemCList_SaveState_0053852b	OK	1	1	1	1	1
+NUISystemCList_CList_0053b7f0	OK	0	0	0	0	0
+CTCInventory_DeleteMenuComponents_00587a41	OK	0	0	0	0	0
+CMemoryDataOutputStream_Clear_00996b60	OK	0	0	0	0	0
+std_sortheap_00bef350	OK	0	0	0	0	0
+stdRbtreelongpairconstlongpairlonglongSelect1stlesslong_Minsert_00616f90	OK	0	0	0	0	0
+global_ListPushFrontWrapper0053cae8_0053cae8	OK	0	0	0	0	0
+global_ListSentinelInit_0053c94a	OK	0	0	0	0	0
+stdlist_list_0053cb20	OK	0	0	0	0	0
