@@ -1,0 +1,6 @@
+address	name	evidence
+0093e2d0	CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose::Update	Landed self (PDB), landing_beh33_uMC
+0074baa0	CTCCreatureGenerator::UpdateCreatureTrigger	Landed self (PDB), landing_beh33_uCG
+00849700	CCreatureAction_StealThingFromShop::PerformAction	Landed self (PDB), landing_beh33_uSH
+00849380	CCreatureAction_BuyThingFromShop::PerformAction	Landed self (PDB), landing_beh33_uSH
+0082fd90	CThingAICreature::WorldUpdateBulletTime	Landed self (PDB), landing_beh33_uWB

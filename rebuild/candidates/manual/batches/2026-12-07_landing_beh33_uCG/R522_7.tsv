@@ -1,0 +1,2 @@
+run	address	kind	note
+uCG	0074baa0	port	row-local CTCCreatureGenerator (retail offsets) / CThingCreatureBase / CListNode / C2DVector models -> engine/CTCCreatureGenerator.h retail branch + CThingCreatureBase.h; self unchanged (pays the BEH28 uWF R522-7 rename debt)

@@ -1,0 +1,3 @@
+post: 0082fd90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?BV0@ABV0@@Z
+post: pk_all --leaf: 1 finding(s)
+  0082fd90: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	00c25970	b,c	pickany	33	33	n	n	?GetMagnitude@C3DVector@@QBEMXZ

@@ -1,0 +1,203 @@
+  93e2d0:	push   ebp
+  93e2d1:	mov    ebp,esp
+  93e2d3:	and    esp,0xfffffff8
+  93e2d6:	sub    esp,0x50
+  93e2d9:	push   ebx
+  93e2da:	push   ebp
+  93e2db:	push   esi
+  93e2dc:	mov    esi,ecx
+  93e2de:	lea    ebx,[esi+0x14]
+  93e2e1:	push   edi
+  93e2e2:	mov    ecx,ebx
+  93e2e4:	call   0xa01b50
+  93e2e9:	test   eax,eax
+  93e2eb:	je     0x93e54f
+  93e2f1:	mov    ecx,ebx
+  93e2f3:	call   0xa01b50
+  93e2f8:	test   BYTE PTR [eax+0x91],0x1
+  93e2ff:	jne    0x93e54f
+  93e305:	mov    eax,DWORD PTR [esi+0x4]
+  93e308:	mov    edi,DWORD PTR [eax+0x18]
+  93e30b:	push   0x1
+  93e30d:	mov    ecx,ebx
+  93e30f:	call   0xa01b50
+  93e314:	push   eax
+  93e315:	push   edi
+  93e316:	mov    ecx,edi
+  93e318:	call   0x661ed0
+  93e31d:	mov    ecx,eax
+  93e31f:	call   0x6edc50
+  93e324:	mov    ecx,DWORD PTR [esi+0x4]
+  93e327:	mov    eax,DWORD PTR [ecx+0x18]
+  93e32a:	test   DWORD PTR [eax+0x24],0x100000
+  93e331:	je     0x93e360
+  93e333:	lea    edi,[eax+0x44]
+  93e336:	lea    edx,[esp+0x10]
+  93e33a:	push   edx
+  93e33b:	mov    ecx,edi
+  93e33d:	mov    DWORD PTR [esp+0x14],0x34
+  93e345:	call   0x40f020
+  93e34a:	mov    edi,DWORD PTR [edi+0x4]
+  93e34d:	cmp    eax,edi
+  93e34f:	je     0x93e356
+  93e351:	cmp    DWORD PTR [eax],0x34
+  93e354:	jle    0x93e358
+  93e356:	mov    eax,edi
+  93e358:	mov    ecx,DWORD PTR [eax+0x4]
+  93e35b:	mov    eax,DWORD PTR [ecx]
+  93e35d:	call   DWORD PTR [eax+0x24]
+  93e360:	mov    ecx,DWORD PTR [esi+0x4]
+  93e363:	mov    ecx,DWORD PTR [ecx+0x18]
+  93e366:	call   0x6621a0
+  93e36b:	test   al,al
+  93e36d:	je     0x93e376
+  93e36f:	mov    ecx,esi
+  93e371:	call   0x93d7a0
+  93e376:	mov    edx,DWORD PTR [esi]
+  93e378:	mov    ecx,esi
+  93e37a:	call   DWORD PTR [edx+0x3c]
+  93e37d:	mov    eax,DWORD PTR [esi+0x4]
+  93e380:	mov    ecx,DWORD PTR [eax+0x18]
+  93e383:	call   0x662410
+  93e388:	test   al,al
+  93e38a:	je     0x93e3a4
+  93e38c:	mov    ecx,DWORD PTR [esi+0x4]
+  93e38f:	mov    edi,DWORD PTR [ecx+0x18]
+  93e392:	mov    ecx,esi
+  93e394:	call   0x8fcfc0
+  93e399:	mov    ecx,DWORD PTR [eax+0x4c]
+  93e39c:	push   0x1
+  93e39e:	push   edi
+  93e39f:	call   0x6ea450
+  93e3a4:	xor    ebp,ebp
+  93e3a6:	mov    ecx,ebx
+  93e3a8:	call   0xa01b50
+  93e3ad:	test   eax,eax
+  93e3af:	je     0x93e529
+  93e3b5:	mov    ecx,ebx
+  93e3b7:	call   0xa01b50
+  93e3bc:	test   BYTE PTR [eax+0x91],0x1
+  93e3c3:	jne    0x93e529
+  93e3c9:	mov    ecx,esi
+  93e3cb:	call   0x8fd010
+  93e3d0:	test   al,al
+  93e3d2:	jne    0x93e529
+  93e3d8:	mov    edx,DWORD PTR [esi]
+  93e3da:	push   0x1
+  93e3dc:	mov    ecx,esi
+  93e3de:	call   DWORD PTR [edx+0x38]
+  93e3e1:	test   al,al
+  93e3e3:	je     0x93e529
+  93e3e9:	mov    eax,DWORD PTR [esi+0x4]
+  93e3ec:	mov    ecx,DWORD PTR [eax+0x18]
+  93e3ef:	call   0x662410
+  93e3f4:	test   al,al
+  93e3f6:	je     0x93e529
+  93e3fc:	lea    ecx,[esp+0x58]
+  93e400:	mov    DWORD PTR [esp+0x2c],0x0
+  93e408:	mov    DWORD PTR [esp+0x30],ebp
+  93e40c:	mov    DWORD PTR [esp+0x34],0x0
+  93e414:	mov    DWORD PTR [esp+0x38],ebp
+  93e418:	mov    DWORD PTR [esp+0x3c],ebp
+  93e41c:	call   0xa01b10
+  93e421:	mov    eax,DWORD PTR [esp+0x3c]
+  93e425:	cmp    eax,ebp
+  93e427:	mov    DWORD PTR [esp+0x58],0x1237f1c
+  93e42f:	mov    DWORD PTR [esp+0x18],ebp
+  93e433:	mov    DWORD PTR [esp+0x1c],ebp
+  93e437:	je     0x93e456
+  93e439:	dec    DWORD PTR [eax]
+  93e43b:	mov    eax,DWORD PTR [esp+0x3c]
+  93e43f:	cmp    DWORD PTR [eax],ebp
+  93e441:	jne    0x93e456
+  93e443:	mov    ecx,DWORD PTR [eax+0x8]
+  93e446:	call   DWORD PTR [eax+0x4]
+  93e449:	mov    ecx,DWORD PTR [esp+0x3c]
+  93e44d:	push   ecx
+  93e44e:	call   0xbfe9bc
+  93e453:	add    esp,0x4
+  93e456:	or     DWORD PTR [esp+0x18],0x20
+  93e45b:	mov    ecx,ebx
+  93e45d:	mov    DWORD PTR [esp+0x3c],ebp
+  93e461:	mov    DWORD PTR [esp+0x38],ebp
+  93e465:	call   0xa01b50
+  93e46a:	mov    edi,eax
+  93e46c:	mov    eax,DWORD PTR [esp+0x18]
+  93e470:	or     eax,0x4
+  93e473:	lea    ecx,[esp+0x10]
+  93e477:	mov    DWORD PTR [esp+0x18],eax
+  93e47b:	call   0xa01b10
+  93e480:	push   edi
+  93e481:	lea    ecx,[esp+0x14]
+  93e485:	mov    DWORD PTR [esp+0x14],0x1237f1c
+  93e48d:	call   0xa01b90
+  93e492:	lea    ecx,[esp+0x10]
+  93e496:	call   0xa01b50
+  93e49b:	push   eax
+  93e49c:	lea    ecx,[esp+0x5c]
+  93e4a0:	call   0xa01b90
+  93e4a5:	lea    ecx,[esp+0x10]
+  93e4a9:	call   0xa01c10
+  93e4ae:	mov    ecx,DWORD PTR [esi+0x4]
+  93e4b1:	lea    edx,[esp+0x18]
+  93e4b5:	push   edx
+  93e4b6:	mov    DWORD PTR [esp+0x20],0x11
+  93e4be:	call   0x88b8f0
+  93e4c3:	mov    ecx,DWORD PTR [esi+0x4]
+  93e4c6:	mov    eax,DWORD PTR [ecx]
+  93e4c8:	call   DWORD PTR [eax+0x8]
+  93e4cb:	mov    ecx,esi
+  93e4cd:	call   0x8fd010
+  93e4d2:	test   al,al
+  93e4d4:	jne    0x93e511
+  93e4d6:	lea    ecx,[esp+0x58]
+  93e4da:	call   0xa01c10
+  93e4df:	mov    eax,DWORD PTR [esp+0x3c]
+  93e4e3:	cmp    eax,ebp
+  93e4e5:	je     0x93e504
+  93e4e7:	dec    DWORD PTR [eax]
+  93e4e9:	mov    eax,DWORD PTR [esp+0x3c]
+  93e4ed:	cmp    DWORD PTR [eax],ebp
+  93e4ef:	jne    0x93e504
+  93e4f1:	mov    ecx,DWORD PTR [eax+0x8]
+  93e4f4:	call   DWORD PTR [eax+0x4]
+  93e4f7:	mov    ecx,DWORD PTR [esp+0x3c]
+  93e4fb:	push   ecx
+  93e4fc:	call   0xbfe9bc
+  93e501:	add    esp,0x4
+  93e504:	mov    DWORD PTR [esp+0x38],ebp
+  93e508:	mov    DWORD PTR [esp+0x3c],ebp
+  93e50c:	jmp    0x93e3a6
+  93e511:	mov    ecx,esi
+  93e513:	call   0x8fcf40
+  93e518:	lea    ecx,[esp+0x18]
+  93e51c:	call   0x6d60c0
+  93e521:	pop    edi
+  93e522:	pop    esi
+  93e523:	pop    ebp
+  93e524:	pop    ebx
+  93e525:	mov    esp,ebp
+  93e527:	pop    ebp
+  93e528:	ret
+  93e529:	mov    edx,DWORD PTR [esi+0x4]
+  93e52c:	mov    ecx,DWORD PTR [edx+0x18]
+  93e52f:	call   0x662410
+  93e534:	test   al,al
+  93e536:	je     0x93e54f
+  93e538:	mov    eax,DWORD PTR [esi+0x4]
+  93e53b:	mov    edi,DWORD PTR [eax+0x18]
+  93e53e:	mov    ecx,esi
+  93e540:	call   0x8fcfc0
+  93e545:	mov    ecx,DWORD PTR [eax+0x4c]
+  93e548:	push   ebp
+  93e549:	push   edi
+  93e54a:	call   0x6ea450
+  93e54f:	mov    ecx,esi
+  93e551:	call   0x8fcf40
+  93e556:	pop    edi
+  93e557:	pop    esi
+  93e558:	pop    ebp
+  93e559:	pop    ebx
+  93e55a:	mov    esp,ebp
+  93e55c:	pop    ebp
+  93e55d:	ret

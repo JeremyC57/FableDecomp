@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0074baa0   RELOCATION_MATCH PASS   UpdateCreatureTrigger
+
+WINS: 1
+  0074baa0 RELOCATION_MATCH CTCCreatureGenerator::?UpdateCreatureTrigger@CTCCreatureGenerator@@IAEXJ@Z

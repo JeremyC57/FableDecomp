@@ -1,0 +1,3 @@
+address	row	reason	what the port needs
+006ad9d0 006644f0	uUA in-place R522-7 rows (0x0082FD90 done in uWB)	not started (BEH33 context)	CThingPlayerCreature.h / CThingCreatureBase.h _UPDATEACTION, CCountedPointer.h; 0x006644F0 needs T3PORT=006644f0:nf310 (line 1016)
+pool	$S/w23/beh_unlanded.tsv (61 rows)	not started (BEH33 context); two of the smallest rows carry earlier holds (0x00742710 RN-W2B-1, 0x00742850 T3 nf455 b2h: landing_beh5_units_alloc)	

@@ -1,0 +1,2 @@
+source	address	unit	note
+nf305	0x00661ED0	0x0093E2D0	agent BEH33 uMC: the last binder 0x0093E2D0 ported onto the shared headers (CThingCreatureBase.h GetCombatManager reference return; the row-local CThing / ??_7CIntelligentPointer@@6B@ models gone); with landing_beh32_uCM (0x008B0610 / 0x00856B10 ported) all three binders relocate to ?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ (the self of 0x00661ED0); TABLE_CHANGES deletes the last made-up line -> close the line when uMC lands

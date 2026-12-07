@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0093e2d0	ACCEPT	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ	agent BEH33 uMC (T3 nf305): full port onto the shared headers (no header change; existing opt-ins only); binds 0x00661ED0 as its PDB self and 0x006621A0 as ?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ; RELOCATION_MATCH + PASS strict headers + strict leaf (HEAD test, PassPattern 0093e2d0_TEST PASS)

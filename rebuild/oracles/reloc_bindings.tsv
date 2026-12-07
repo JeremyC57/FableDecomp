@@ -24664,7 +24664,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?ActivateQuest@CQuestManager@@QAE_NABVCCharString@@_N1@Z	004b4a10	00843fc0
 ?GetInventoryType@CTCInventoryItem@@QBE?AW4ETCInterfaceType@@XZ	005d9030	00849700
 ?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ	005d9050	00849700
-?PeekComponent@CThing@@QAEPAVCMainGameComponent@@XZ	004c7a70	00849700
 ?SetText@CSubtitleRenderer@@QAEXABVCFontBank@@ABVCCharString@@KM_N2@Z	00492ed1	00849700
 ?IsBlocking@CTCCombat@@QBE_NXZ	007331e0	0085bd70
 ??_7CDisplacementMonochromeEffectColourEntry@CScreenEffectPriorityStack@NScreenEffect@@6B@	01277ff8	00881780
@@ -29606,8 +29605,6 @@ _CODA_SourceQueueBuffer@16	00c35a10	00c49470
 ?SetStockState@CTCShop@@QAEXJ@Z	00773c00	00927df0
 ?RemoveStockItemsFromShop@CTCShop@@QAEXXZ	00773e10	00927ea0
 ?StockDisplay@CTCShop@@QAEXXZ	00774c60	00927ea0
-?GetCombatManager@CThing@@QAEPAVCCombatManager@@XZ	00661ed0	0093e2d0
-?IsInCombatMode@CThing@@QAE_NXZ	006621a0	0093e2d0
 ?AlertAlliesInVicinity@CAIStateGroup_MeleeCombatNearby2@@AAE_NXZ	0093dfc0	0093e5e0
 ?AttackEnemy@CAIStateGroup_MeleeCombatNearby2@@AAEXXZ	0093dde0	0093e5e0
 ?MoveToEnemyCreatureCombatPosition@CAIStateGroup_MeleeCombatNearby2@@AAE_NXZ	0093e090	0093e5e0
@@ -34611,9 +34608,7 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 ??0CEventTalkedToAnyone@NEntityEvents@@QAE@AAVCThing@@@Z	0084b100	00845900
 ?remove@?$list@JV?$allocator@J@std@@@std@@QAEXABJ@Z	0084ace0	00846100
 ?SetVelocity@CThingObject@@QAEXABVC3DVector@@@Z	006a4dc0	00846410
-??0CEventSoldItem@NEntityEvents@@QAE@PAVCThing@@0_N@Z	0084af30	00849380
-?GetMainGameComponent@CThing@@QAEPAVCMainGameComponent@@XZ	004c7a70	00849380
-?GetMaxNumberItems@CTCInventoryItem@@QBEJXZ	005d9050	00849380
+??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	0084af30	00849380
 ?IsSpaceInInventoryForItem@CTCInventoryBase@NInventory@@QBE_NJ@Z	005bf2ed	00849380
 ?SetBulletTimeSlowdownMultiplier@CBulletTimeManager@@QAEXJPAXM@Z	004c6170	008579d0
 ?UpdateActionRunningTime@CCreatureActionBase@@UAEXXZ	00692480	008579d0

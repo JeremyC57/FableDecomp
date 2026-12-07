@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0082fd90   RELOCATION_MATCH PASS   WorldUpdateBulletTime
+
+WINS: 1
+  0082fd90 RELOCATION_MATCH CThingAICreature::?WorldUpdateBulletTime@CThingAICreature@@UAEXXZ

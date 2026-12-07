@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?PeekComponent@CThing@@QAEPAVCMainGameComponent@@XZ	004c7a70	00849700	agent BEH33 uSH: made-up non-const pointer binder of 0x004C7A70 emitted only by 0x00849700 (ported here onto CThing.h: ?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ, Ego_r + FableWin, already bound w 0x00728000)
+delete	?GetMainGameComponent@CThing@@QAEPAVCMainGameComponent@@XZ	004c7a70	00849380	agent BEH33 uSH: made-up binder of 0x004C7A70 emitted only by 0x00849380 (ported here onto the PDB PeekComponent const)
+delete	?GetMaxNumberItems@CTCInventoryItem@@QBEJXZ	005d9050	00849380	agent BEH33 uSH: made-up spelling (in no PDB set) emitted only by 0x00849380; the port binds ?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ (Ego_r 0x00559FA0 + FableWin 0x01E00D80; already bound w 0x00849700)
+replace	??0CEventSoldItem@NEntityEvents@@QAE@PAVCThing@@0_N@Z -> ??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	0084af30	00849380	agent BEH33 uSH: the pointer spelling (in no PDB set) -> the Ego_r 0x005261A0 + FableWin 0x01DDDA50 ctor spelling (CThing& references); emitted only by 0x00849380

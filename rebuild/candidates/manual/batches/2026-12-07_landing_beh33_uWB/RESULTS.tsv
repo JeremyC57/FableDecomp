@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0082fd90	ACCEPT	?WorldUpdateBulletTime@CThingAICreature@@UAEXXZ	?WorldUpdateBulletTime@CThingAICreature@@UAEXXZ	agent BEH33 uWB: full port onto the shared headers (the 0x00834760 recipe; CWorld slot 8 GetGameLODCentre replaces the local CCamera model); add-only opt-in CThingAICreature.h _WORLDUPDATEBULLETTIME; retires BEH32 uUA R522-7 debt; RELOCATION_MATCH + PASS strict headers + strict leaf (HEAD test)

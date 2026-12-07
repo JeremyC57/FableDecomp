@@ -1,0 +1,134 @@
+  74baa0:	sub    esp,0x20
+  74baa3:	push   esi
+  74baa4:	mov    esi,ecx
+  74baa6:	mov    cl,BYTE PTR [esi+0x50]
+  74baa9:	test   cl,cl
+  74baab:	je     0x74bac5
+  74baad:	mov    al,BYTE PTR [esi+0x88]
+  74bab3:	test   al,al
+  74bab5:	jne    0x74bae9
+  74bab7:	mov    eax,DWORD PTR [esi+0x18]
+  74baba:	cmp    DWORD PTR [eax],eax
+  74babc:	je     0x74bac5
+  74babe:	mov    eax,DWORD PTR [esp+0x28]
+  74bac2:	mov    DWORD PTR [esi+0x58],eax
+  74bac5:	mov    al,BYTE PTR [esi+0x88]
+  74bacb:	test   al,al
+  74bacd:	jne    0x74bae9
+  74bacf:	test   cl,cl
+  74bad1:	je     0x74bade
+  74bad3:	mov    eax,DWORD PTR [esi+0x18]
+  74bad6:	cmp    DWORD PTR [eax],eax
+  74bad8:	jne    0x74bc0e
+  74bade:	mov    eax,DWORD PTR [esi+0x54]
+  74bae1:	test   eax,eax
+  74bae3:	je     0x74bc0e
+  74bae9:	mov    eax,DWORD PTR [esi+0x20]
+  74baec:	push   ebp
+  74baed:	mov    ebp,DWORD PTR [esi+0x1c]
+  74baf0:	cmp    ebp,eax
+  74baf2:	je     0x74bc0d
+  74baf8:	push   ebx
+  74baf9:	push   edi
+  74bafa:	lea    ebx,[ebx+0x0]
+  74bb00:	mov    ecx,ebp
+  74bb02:	call   0xa01b50
+  74bb07:	mov    edi,eax
+  74bb09:	mov    bl,0x1
+  74bb0b:	mov    ecx,edi
+  74bb0d:	mov    BYTE PTR [esp+0x13],bl
+  74bb11:	call   0x4c73d0
+  74bb16:	mov    ecx,DWORD PTR [eax]
+  74bb18:	mov    edx,DWORD PTR [eax+0x4]
+  74bb1b:	mov    DWORD PTR [esp+0x24],ecx
+  74bb1f:	mov    ecx,DWORD PTR [esi+0x4]
+  74bb22:	mov    DWORD PTR [esp+0x28],edx
+  74bb26:	call   0x4c73d0
+  74bb2b:	mov    ecx,DWORD PTR [eax]
+  74bb2d:	mov    edx,DWORD PTR [eax+0x4]
+  74bb30:	mov    eax,DWORD PTR [esp+0x34]
+  74bb34:	mov    DWORD PTR [esp+0x18],ecx
+  74bb38:	sub    eax,DWORD PTR [esi+0x58]
+  74bb3b:	mov    DWORD PTR [esp+0x14],eax
+  74bb3f:	fild   DWORD PTR [esp+0x14]
+  74bb43:	push   ecx
+  74bb44:	mov    DWORD PTR [esp+0x20],edx
+  74bb48:	fstp   DWORD PTR [esp]
+  74bb4b:	call   0x415fd3
+  74bb50:	call   0xbfea70
+  74bb55:	cmp    eax,DWORD PTR [esi+0x34]
+  74bb58:	jge    0x74bb5e
+  74bb5a:	xor    cl,cl
+  74bb5c:	jmp    0x74bb62
+  74bb5e:	mov    cl,BYTE PTR [esp+0x13]
+  74bb62:	mov    al,BYTE PTR [esi+0x88]
+  74bb68:	test   al,al
+  74bb6a:	jne    0x74bbb4
+  74bb6c:	fld    DWORD PTR [esp+0x18]
+  74bb70:	fsub   DWORD PTR [esp+0x24]
+  74bb74:	fld    DWORD PTR [esp+0x1c]
+  74bb78:	fsub   DWORD PTR [esp+0x28]
+  74bb7c:	fld    DWORD PTR [esi+0x2c]
+  74bb7f:	fld    st(1)
+  74bb81:	fmul   st,st(2)
+  74bb83:	fld    st(3)
+  74bb85:	fmul   st,st(4)
+  74bb87:	faddp  st(1),st
+  74bb89:	fld    st(1)
+  74bb8b:	fmul   st,st(2)
+  74bb8d:	fcompp
+  74bb8f:	fstp   st(0)
+  74bb91:	fnstsw ax
+  74bb93:	fstp   st(0)
+  74bb95:	test   ah,0x41
+  74bb98:	fstp   st(0)
+  74bb9a:	jne    0x74bbe2
+  74bb9c:	mov    al,BYTE PTR [esi+0x5c]
+  74bb9f:	test   al,al
+  74bba1:	je     0x74bba5
+  74bba3:	xor    bl,bl
+  74bba5:	test   bl,bl
+  74bba7:	mov    edx,DWORD PTR [esp+0x34]
+  74bbab:	mov    DWORD PTR [esi+0x58],edx
+  74bbae:	mov    BYTE PTR [esi+0x5c],0x1
+  74bbb2:	je     0x74bbbf
+  74bbb4:	test   cl,cl
+  74bbb6:	je     0x74bbbf
+  74bbb8:	mov    al,BYTE PTR [esi+0x4c]
+  74bbbb:	test   al,al
+  74bbbd:	jne    0x74bbe8
+  74bbbf:	mov    al,BYTE PTR [esi+0x4f]
+  74bbc2:	test   al,al
+  74bbc4:	je     0x74bbca
+  74bbc6:	test   cl,cl
+  74bbc8:	jne    0x74bbe8
+  74bbca:	mov    eax,DWORD PTR [esi+0x20]
+  74bbcd:	add    ebp,0x8
+  74bbd0:	cmp    ebp,eax
+  74bbd2:	jne    0x74bb00
+  74bbd8:	pop    edi
+  74bbd9:	pop    ebx
+  74bbda:	pop    ebp
+  74bbdb:	pop    esi
+  74bbdc:	add    esp,0x20
+  74bbdf:	ret    0x4
+  74bbe2:	mov    BYTE PTR [esi+0x5c],0x0
+  74bbe6:	jmp    0x74bbbf
+  74bbe8:	mov    eax,DWORD PTR [esp+0x34]
+  74bbec:	mov    DWORD PTR [esi+0x58],eax
+  74bbef:	mov    eax,DWORD PTR [esi+0x54]
+  74bbf2:	test   eax,eax
+  74bbf4:	jle    0x74bbfa
+  74bbf6:	dec    eax
+  74bbf7:	mov    DWORD PTR [esi+0x54],eax
+  74bbfa:	push   edi
+  74bbfb:	mov    ecx,esi
+  74bbfd:	call   0x74b2b0
+  74bc02:	mov    cl,BYTE PTR [esi+0x88]
+  74bc08:	pop    edi
+  74bc09:	mov    BYTE PTR [esi+0x4f],cl
+  74bc0c:	pop    ebx
+  74bc0d:	pop    ebp
+  74bc0e:	pop    esi
+  74bc0f:	add    esp,0x20
+  74bc12:	ret    0x4

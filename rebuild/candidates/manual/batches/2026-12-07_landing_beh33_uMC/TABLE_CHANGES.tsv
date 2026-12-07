@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?GetCombatManager@CThing@@QAEPAVCCombatManager@@XZ	00661ed0	0093e2d0	agent BEH33 uMC (T3 nf305): made-up CThing / pointer binder spelling emitted only by 0x0093E2D0 (ported here onto engine/CThingCreatureBase.h: ?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ, the self of 0x00661ED0, Ego_r + FableWin)
+delete	?IsInCombatMode@CThing@@QAE_NXZ	006621a0	0093e2d0	agent BEH33 uMC: made-up CThing binder of 0x006621A0 emitted only by 0x0093E2D0; the port binds the PDB ?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ (Ego_r 0x0053D020 + FableWin 0x01D9D1D0; already bound, witness 0x0097E140)

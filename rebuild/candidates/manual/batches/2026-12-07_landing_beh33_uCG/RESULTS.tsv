@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0074baa0	ACCEPT	?UpdateCreatureTrigger@CTCCreatureGenerator@@IAEXJ@Z	?UpdateCreatureTrigger@CTCCreatureGenerator@@IAEXJ@Z	agent BEH33 uCG: full port onto engine/CTCCreatureGenerator.h retail branch (_UNDEAD / _TRIGGERERS / GENERATOR_FRAME_PASS29, the FrameUpdate 0x0074C130 set) + CThingCreatureBase.h; retires the BEH28 uWF R522-7 debt; RELOCATION_MATCH + PASS strict headers + strict leaf (HEAD test)

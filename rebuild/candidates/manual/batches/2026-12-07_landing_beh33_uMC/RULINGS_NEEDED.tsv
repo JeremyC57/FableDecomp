@@ -1,0 +1,3 @@
+question	rows blocked	default
+uSH 0x00849380: NEntityEvents::CEventSoldItem has no engine header; it is declared in the row on NEntityEvents_CEventHitBase.h (the no-header precedent rule). Should it instead be a new shared NEntityEvents_CEventSoldItem.h (the CEventReceivedItem twin, outside both lanes sets)?	none (uSH stands either way)	keep the row-local declaration; a shared header when a second row needs the class
+uMC closes T3 nf305 (line 907) as a hand step (T3_PORTED.tsv); land_check needed no T3PORT for 0x0093E2D0 (the line names 0x00661ED0). Close the line on uMC?	none	close

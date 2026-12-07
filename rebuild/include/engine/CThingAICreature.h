@@ -176,6 +176,12 @@ public:
     // value: `push ecx ; mov ecx,esp ; mov [ecx],eax ; inc [eax+4]`). Declaration only: no layout change.
     void SetNewBrain(CDefPointer<const CBrainDef> brain);                // 0x00833010
 #endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_WORLDUPDATEBULLETTIME
+    // Opt-in (agent BEH33, 2026-12-07, row 0x0082FD90): Ego_r.pdb 0x00536B40 / FableWin.pdb 0x01D727E0
+    // ?WorldUpdateBulletTime@CThingAICreature@@UAEXXZ, the CThing slot-20 override (needs a CThing branch that declares slot 20, e.g.
+    // FABLE_RETAIL_CTHING_LOADSINGLE + _DRAWABLE). Declaration only: an override adds no slot and no layout.
+    virtual void WorldUpdateBulletTime();                                // 0x0082FD90
+#endif
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_WORLDUPDATE
     // Opt-in (agent BEH32, 2026-12-06, row 0x00834760): Ego_r.pdb 0x0053AE60 / FableWin.pdb 0x01D72860 ?WorldUpdate@CThingAICreature@@UAE_NXZ
     // (the CThing slot-19 override, retail 0x00834760) and Ego_r.pdb 0x00539C40 / FableWin.pdb 0x01D72BF0 ?UpdateMovement@CThingAICreature@@IAEXM@Z

@@ -232,6 +232,12 @@ public:
     ETCInterfaceType GetInventoryType() const;                                        // 0x005D9030
     const CThing* GetInventoryOwner() const;                                          // 0x005D8E90
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYITEM_GETMAXNUMBEROFITEMS_MEMBER
+    // Nested opt-in (agent BEH33, row 0x00849700 CCreatureAction_StealThingFromShop::PerformAction): Ego_r.pdb 0x00559FA0 / FableWin.pdb
+    // 0x01E00D80 ?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ, the const member overload, out of line in retail at 0x005D9050 (Ego_r order
+    // after GetInventoryType 0x00559F80 = retail 0x005D9030). Declaration only: no layout change.
+    long GetMaxNumberOfItems() const;                                                 // 0x005D9050
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYITEM_ADDTOINVENTORY
     // Nested opt-in (chunk 1003, row 0x005B3AEF CTCInventoryClothing::OnInitialActivate): Ego_r.pdb / FableWin.pdb
     // ?AddToInventory@CTCInventoryItem@@QAE_NAAVCTCInventoryBase@NInventory@@_N1J11@Z (the inventory by reference; out of line at

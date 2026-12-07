@@ -1,0 +1,4 @@
+address	wrong_landed_spelling	right_spelling	sources	status
+006621a0	?M@S@@QAEDXZ (self of the pick-any shared body; catalog label CPersistContext_TransferableSubComponent<CCreatureStatsDef>::AreDefaultValsApplied, propagated)	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	Ego_r 0x0053D020 + FableWin 0x01D9D1D0; bound by callers 0x0097E140 and (uMC) 0x0093E2D0	lead only (not done in these runs: the body is shared by several labels; label_trust before a respell)
+0084af30	??0CEventSoldItem@NEntityEvents@@QAE@PAX0_N@Z (self, stand-in)	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	Ego_r 0x005261A0 + FableWin 0x01DDDA50; uSH binds it from 0x00849380	lead only (self respell of 0x0084AF30 not done here)
+005d9050	?CCategory_GetCategoryIdentifier@@YIHPAUCCategory@@@Z (self, stand-in)	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ	Ego_r 0x00559FA0 + FableWin 0x01E00D80; bound by 0x00849700 / 0x00849380	lead only (catalog label propagated; label_trust first)

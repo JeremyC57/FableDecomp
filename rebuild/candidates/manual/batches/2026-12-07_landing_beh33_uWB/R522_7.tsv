@@ -1,0 +1,2 @@
+run	address	kind	note
+uWB	0082fd90	port	row-local C3DVector / CCamera / CThing* models -> CThingAICreature.h (+ new add-only _WORLDUPDATEBULLETTIME), CThingCreatureBase.h, CWorld.h, C3DVector.h; self unchanged (pays the uUA in-place debt for this row)

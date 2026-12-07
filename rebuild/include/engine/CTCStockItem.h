@@ -49,6 +49,11 @@ public:
 #ifdef FABLE_RETAIL_CTCSTOCKITEM_SETASFORSALE
     void SetAsForSale(bool for_sale) { ForSale = for_sale; }    // ?SetAsForSale@CTCStockItem@@QAEX_N@Z (inline)
 #endif
+#ifdef FABLE_RETAIL_CTCSTOCKITEM_GETPRICE
+    // Nested opt-in (agent BEH33, row 0x00849380 CCreatureAction_BuyThingFromShop::PerformAction): FableWin.pdb 0x01DDDB60
+    // ?GetPrice@CTCStockItem@@QBEJXZ (one PDB set), inline in retail (the row reads Price +0x10 in place). Body only: no layout change.
+    long GetPrice() const { return Price; }
+#endif
 #ifdef FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS
     // Add-only opt-in (header agent HP31, 2026-11-30, rows 0x007F4E80 / 0x007F4ED0 / 0x007F5050): the CTCBase overrides of slots 4, 6
     // and 1 of the retail vtable 0x01240C1C (rtti-vtables-full: each address in that one slot only) and the public const GetShopTC

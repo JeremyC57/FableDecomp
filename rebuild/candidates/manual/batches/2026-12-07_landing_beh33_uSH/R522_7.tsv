@@ -1,0 +1,3 @@
+run	address	kind	note
+uSH	00849700	port	row-local shop models -> shared headers; self unchanged; made-up PeekComponent binder line deleted
+uSH	00849380	port	row-local shop models -> shared headers; self unchanged; made-up GetMainGameComponent / GetMaxNumberItems lines deleted, CEventSoldItem ctor respelt

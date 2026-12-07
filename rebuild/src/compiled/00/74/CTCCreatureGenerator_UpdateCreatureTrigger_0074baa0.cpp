@@ -1,87 +1,66 @@
 // CTCCreatureGenerator::UpdateCreatureTrigger(long frame) -- self-triggering: (re)arms the activation frame while waiting for the last batch to die, gives up when no triggers are left, then walks the triggerer creatures; a creature that enters the self-trigger radius (2D) fires a generation if the reset interval has passed since the last activation, and an external trigger fires on the interval alone; firing stamps the activation frame, spends one trigger, creates the creatures and latches ExternalTrigger to UndeadTriggered
 // Leaf: ?UpdateCreatureTrigger@CTCCreatureGenerator@@IAEXJ@Z
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0074BAA0, 384 bytes (`ret 4`).
 // Callees: CIntelligentPointer<CThingCreatureBase>::GetPItem() @ 0x00A01B50, CThing::GetPos() @ 0x004C73D0,
 // CMainGameComponent::ConvertWFToSeconds(float) @ 0x00415FD3 (float / frames-per-second), _ftol @ 0x00BFEA70,
 // CTCCreatureGenerator::CreateCreatures(CThingCreatureBase*) @ 0x0074B2B0.
-// Layout: local model as the landed OnCreate 0x00749EA0 (engine/CTCCreatureGenerator.h is the Ego_r.pdb layout, 0x10 high
-// from GenParams: retail CArray 0xc, STLport list one word): CreatedCreatures (list node) +0x18, CreatureTriggerers +0x1c,
-// GenParams +0x28 (SelfTriggerRadius +0x2c, SelfTriggerResetInterval +0x34), Active +0x4c, ExternalTrigger +0x4f,
-// WaitForAllCreaturesDead +0x50, NumTriggersLeft +0x54, ActivationFrame +0x58, LastSpaceTest +0x5c, UndeadTriggered +0x88.
-#include "engine/C3DVector.h"
-class C2DVector { public:
-    float X, Y;
-    C2DVector(const C3DVector& v) : X(v.X), Y(v.Y) { }
-};
-#include "engine/CThing.h"
-class CThingCreatureBase : public CThing { public:
-};
-class CBaseObject;
-class CBaseObjectPointer;
+// Agent BEH33 (2026-12-07): ported onto the shared headers. The row-local CTCCreatureGenerator / CThingCreatureBase / CListNode / C2DVector
+//   models are gone for engine/CTCCreatureGenerator.h's retail branch (FABLE_RETAIL_CTCCREATUREGENERATOR with _UNDEAD (the typed
+//   std::list CreatedCreatures +0x18), _TRIGGERERS (the typed vector CreatureTriggerers +0x1c) and FABLE_RETAIL_GENERATOR_FRAME_PASS29 (the
+//   protected UpdateCreatureTrigger(long) declaration, Ego_r + FableWin IAEXJ@Z), the FrameUpdate 0x0074C130 set) and
+//   engine/CThingCreatureBase.h; members by their Ego_r names (GenParams.SelfTriggerRadius +0x2c, GenParams.SelfTriggerResetInterval +0x34).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-struct CListNode {
-    CListNode* Next;
-    CListNode* Prev;
-};
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCCREATUREGENERATOR
+#define FABLE_RETAIL_CTCCREATUREGENERATOR_UNDEAD
+#define FABLE_RETAIL_CTCCREATUREGENERATOR_TRIGGERERS
+#define FABLE_RETAIL_GENERATOR_FRAME_PASS29
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_CONVERTWFTOSECONDS
-#include "engine/CMainGameComponent.h"                // agent BEH28 uWF: 0x00415FD3 ?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z (was the made-up ?DivideByGameSpeed@@YGMM@Z)
-
-class CTCCreatureGenerator { public:
-    void*                          __vftable;              // +0x00
-    CThing*                        ParentThing;            // +0x04
-    unsigned char                  _pad08[0x10];           // +0x08
-    CListNode*                     CreatedCreatures;       // +0x18 list<CIntelligentPointer<CThing> > node
-    CIntelligentPointer<CThingCreatureBase>*  TriggerersStart;        // +0x1c vector<CIntelligentPointer<CThingCreatureBase> >
-    CIntelligentPointer<CThingCreatureBase>*  TriggerersFinish;       // +0x20
-    unsigned char                  _pad24[0x8];            // +0x24
-    float                          SelfTriggerRadius;      // +0x2c GenParams
-    unsigned char                  _pad30[0x4];            // +0x30
-    long                           SelfTriggerResetInterval; // +0x34
-    unsigned char                  _pad38[0x14];           // +0x38
-    bool                           Active;                 // +0x4c
-    bool                           Initialised;            // +0x4d
-    bool                           ReadyToInitialise;      // +0x4e
-    bool                           ExternalTrigger;        // +0x4f
-    bool                           WaitForAllCreaturesDead;// +0x50
-    unsigned char                  _pad51[0x3];            // +0x51
-    long                           NumTriggersLeft;        // +0x54
-    long                           ActivationFrame;        // +0x58
-    bool                           LastSpaceTest;          // +0x5c
-    unsigned char                  _pad5d[0x2b];           // +0x5d
-    bool                           UndeadTriggered;        // +0x88
-protected:
-    void CreateCreatures(CThingCreatureBase* creature);    // 0x0074B2B0 ?CreateCreatures@CTCCreatureGenerator@@IAEXPAVCThingCreatureBase@@@Z (protected in Ego_r.pdb / FableWin.pdb; landing 2026-11-03c)
-public:
-    protected:
-    void UpdateCreatureTrigger(long frame);
-    public:
-};
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/C3DVector.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
+#include "engine/CTCBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CArray.h"
+#include "engine/CDefIndex.h"
+#include "engine/CMainGameComponent.h"
+#include "engine/CTCCreatureGenerator.h"
 
 void CTCCreatureGenerator::UpdateCreatureTrigger(long frame)
 {
-    if (WaitForAllCreaturesDead && !UndeadTriggered && CreatedCreatures->Next != CreatedCreatures)
+    if (WaitForAllCreaturesDead && !UndeadTriggered && !CreatedCreatures.empty())
         ActivationFrame = frame;
     if (!UndeadTriggered) {
-        if (WaitForAllCreaturesDead && CreatedCreatures->Next != CreatedCreatures)
+        if (WaitForAllCreaturesDead && !CreatedCreatures.empty())
             return;
         if (NumTriggersLeft == 0)
             return;
     }
-    for (CIntelligentPointer<CThingCreatureBase>* it = TriggerersStart; it != TriggerersFinish; ++it) {
+    for (std::vector<CIntelligentPointer<CThingCreatureBase> >::iterator it = CreatureTriggerers.begin(); it != CreatureTriggerers.end(); ++it) {
         CThingCreatureBase* creature = it->Get();
         bool spaceTrigger = true;
         bool timeTrigger = true;
         C3DVector creaturePos(creature->GetPos());
-        C3DVector myPos(ParentThing->GetPos());
-        if ((long)CMainGameComponent::ConvertWFToSeconds((float)(frame - ActivationFrame)) < SelfTriggerResetInterval)
+        C3DVector myPos(GetParentThing().GetPos());
+        if ((long)CMainGameComponent::ConvertWFToSeconds((float)(frame - ActivationFrame)) < GenParams.SelfTriggerResetInterval)
             timeTrigger = false;
         if (!UndeadTriggered) {
             float dx = myPos.X - creaturePos.X;
             float dy = myPos.Y - creaturePos.Y;
-            float r = SelfTriggerRadius;
+            float r = GenParams.SelfTriggerRadius;
             if (dx * dx + dy * dy < r * r) {
                 if (LastSpaceTest)
                     spaceTrigger = false;

@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf305	0x00661ED0	port	binder 0x008b0610 / 0x0093e2d0 / 0x00856b10: free GetCombatManager, CThing::GetCombatManager returning a pointer, and an address-named stub: ports [2026-12-07 landing_beh32_uCM: 0x008B0610 / 0x00856B10 ported; 0x0093E2D0 left: open]

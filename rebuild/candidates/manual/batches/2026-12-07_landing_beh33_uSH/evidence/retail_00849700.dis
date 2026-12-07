@@ -1,0 +1,224 @@
+  849700:	sub    esp,0x10
+  849703:	push   ebp
+  849704:	push   esi
+  849705:	mov    esi,ecx
+  849707:	lea    ebp,[esi+0xa8]
+  84970d:	mov    ecx,ebp
+  84970f:	mov    DWORD PTR [esp+0x10],esi
+  849713:	call   0xa01b50
+  849718:	test   eax,eax
+  84971a:	je     0x8499c9
+  849720:	mov    ecx,ebp
+  849722:	call   0xa01b50
+  849727:	test   BYTE PTR [eax+0x91],0x1
+  84972e:	jne    0x8499c9
+  849734:	push   edi
+  849735:	mov    ecx,ebp
+  849737:	call   0xa01b50
+  84973c:	test   DWORD PTR [eax+0x20],0x4000000
+  849743:	je     0x849771
+  849745:	lea    edi,[eax+0x44]
+  849748:	lea    eax,[esp+0x10]
+  84974c:	push   eax
+  84974d:	mov    ecx,edi
+  84974f:	mov    DWORD PTR [esp+0x14],0x1a
+  849757:	call   0x4365b0
+  84975c:	mov    edi,DWORD PTR [edi+0x4]
+  84975f:	cmp    eax,edi
+  849761:	je     0x849768
+  849763:	cmp    DWORD PTR [eax],0x1a
+  849766:	jle    0x84976a
+  849768:	mov    eax,edi
+  84976a:	mov    ecx,DWORD PTR [eax+0x4]
+  84976d:	mov    DWORD PTR [esp+0x10],ecx
+  849771:	add    esi,0x8
+  849774:	push   ebx
+  849775:	mov    ecx,esi
+  849777:	call   0xa01b50
+  84977c:	mov    ecx,DWORD PTR [esp+0x14]
+  849780:	mov    ebx,eax
+  849782:	call   0x5d9030
+  849787:	mov    edi,eax
+  849789:	cmp    edi,0x112
+  84978f:	jb     0x8497a3
+  849791:	push   0x122e068
+  849796:	call   0xbfeaf2
+  84979b:	add    esp,0x4
+  84979e:	jmp    0xbfeaec
+  8497a3:	mov    ecx,edi
+  8497a5:	and    ecx,0x1f
+  8497a8:	mov    edx,0x1
+  8497ad:	shl    edx,cl
+  8497af:	mov    eax,edi
+  8497b1:	shr    eax,0x5
+  8497b4:	test   DWORD PTR [ebx+eax*4+0x20],edx
+  8497b8:	je     0x8497e1
+  8497ba:	lea    ecx,[esp+0x10]
+  8497be:	add    ebx,0x44
+  8497c1:	push   ecx
+  8497c2:	mov    ecx,ebx
+  8497c4:	mov    DWORD PTR [esp+0x14],edi
+  8497c8:	call   0x40f020
+  8497cd:	mov    ebx,DWORD PTR [ebx+0x4]
+  8497d0:	cmp    eax,ebx
+  8497d2:	je     0x8497d8
+  8497d4:	cmp    edi,DWORD PTR [eax]
+  8497d6:	jge    0x8497da
+  8497d8:	mov    eax,ebx
+  8497da:	mov    edx,DWORD PTR [eax+0x4]
+  8497dd:	mov    DWORD PTR [esp+0x10],edx
+  8497e1:	mov    ecx,ebp
+  8497e3:	call   0xa01b50
+  8497e8:	movzx  eax,WORD PTR [eax+0x8c]
+  8497ef:	mov    ecx,DWORD PTR [esp+0x10]
+  8497f3:	push   eax
+  8497f4:	call   0x5bf2ed
+  8497f9:	test   al,al
+  8497fb:	jne    0x84986d
+  8497fd:	lea    ecx,[esp+0x10]
+  849801:	call   0x99e4b0
+  849806:	mov    ecx,DWORD PTR [esp+0x14]
+  84980a:	call   0x5d9050
+  84980f:	cmp    eax,0x1
+  849812:	lea    ecx,[esp+0x10]
+  849816:	jne    0x84981f
+  849818:	push   0x12758b8
+  84981d:	jmp    0x849824
+  84981f:	push   0x127582c
+  849824:	call   0x99efe0
+  849829:	mov    ecx,esi
+  84982b:	call   0xa01b50
+  849830:	mov    ecx,eax
+  849832:	call   0x4c7a70
+  849837:	mov    edx,DWORD PTR [eax+0x1614c]
+  84983d:	push   0x1
+  84983f:	push   0x0
+  849841:	push   0x40400000
+  849846:	push   0x0
+  849848:	lea    ecx,[esp+0x20]
+  84984c:	push   ecx
+  84984d:	mov    ecx,DWORD PTR ds:0x13b8790
+  849853:	push   edx
+  849854:	add    ecx,0x18
+  849857:	call   0x492ed1
+  84985c:	lea    ecx,[esp+0x10]
+  849860:	call   0x99eae0
+  849865:	pop    ebx
+  849866:	pop    edi
+  849867:	pop    esi
+  849868:	pop    ebp
+  849869:	add    esp,0x10
+  84986c:	ret
+  84986d:	push   0xffffffff
+  84986f:	push   0x122d70e
+  849874:	lea    ecx,[esp+0x1c]
+  849878:	call   0x99ebf0
+  84987d:	mov    ecx,esi
+  84987f:	call   0xa01b50
+  849884:	mov    ecx,esi
+  849886:	mov    edi,eax
+  849888:	call   0xa01b50
+  84988d:	mov    ecx,ebp
+  84988f:	mov    ebx,eax
+  849891:	call   0xa01b50
+  849896:	movzx  ebp,WORD PTR [eax+0x8c]
+  84989d:	movsx  ecx,BYTE PTR [edi+0x90]
+  8498a4:	lea    eax,[esp+0x14]
+  8498a8:	push   eax
+  8498a9:	push   0x0
+  8498ab:	push   0x0
+  8498ad:	push   ecx
+  8498ae:	mov    ecx,ebx
+  8498b0:	call   0x4c73d0
+  8498b5:	mov    edx,eax
+  8498b7:	mov    ecx,ebp
+  8498b9:	call   0x703210
+  8498be:	lea    ecx,[esp+0x14]
+  8498c2:	mov    edi,eax
+  8498c4:	call   0x99eae0
+  8498c9:	test   DWORD PTR [edi+0x20],0x4000000
+  8498d0:	je     0x8498fc
+  8498d2:	lea    edx,[esp+0x1c]
+  8498d6:	add    edi,0x44
+  8498d9:	push   edx
+  8498da:	mov    ecx,edi
+  8498dc:	mov    DWORD PTR [esp+0x20],0x1a
+  8498e4:	call   0x40f020
+  8498e9:	mov    edi,DWORD PTR [edi+0x4]
+  8498ec:	cmp    eax,edi
+  8498ee:	je     0x8498f5
+  8498f0:	cmp    DWORD PTR [eax],0x1a
+  8498f3:	jle    0x8498f7
+  8498f5:	mov    eax,edi
+  8498f7:	mov    ecx,DWORD PTR [eax+0x4]
+  8498fa:	jmp    0x849900
+  8498fc:	mov    ecx,DWORD PTR [esp+0x1c]
+  849900:	mov    eax,DWORD PTR [esp+0x10]
+  849904:	push   0x0
+  849906:	push   0x0
+  849908:	push   0x0
+  84990a:	push   0x1
+  84990c:	push   0x0
+  84990e:	push   eax
+  84990f:	call   0x5d8d50
+  849914:	mov    ecx,DWORD PTR [esp+0x18]
+  849918:	add    ecx,0xa8
+  84991e:	call   0xa01b50
+  849923:	test   DWORD PTR [eax+0x24],0x80000
+  84992a:	je     0x849956
+  84992c:	lea    ecx,[esp+0x1c]
+  849930:	lea    edi,[eax+0x44]
+  849933:	push   ecx
+  849934:	mov    ecx,edi
+  849936:	mov    DWORD PTR [esp+0x20],0x33
+  84993e:	call   0x40f020
+  849943:	mov    edi,DWORD PTR [edi+0x4]
+  849946:	cmp    eax,edi
+  849948:	je     0x84994f
+  84994a:	cmp    DWORD PTR [eax],0x33
+  84994d:	jle    0x849951
+  84994f:	mov    eax,edi
+  849951:	mov    eax,DWORD PTR [eax+0x4]
+  849954:	jmp    0x84995a
+  849956:	mov    eax,DWORD PTR [esp+0x1c]
+  84995a:	lea    ecx,[eax+0xd]
+  84995d:	call   0xa01b50
+  849962:	mov    ecx,esi
+  849964:	mov    edi,eax
+  849966:	call   0xa01b50
+  84996b:	mov    ecx,DWORD PTR [esp+0x18]
+  84996f:	mov    ebx,eax
+  849971:	call   0x692940
+  849976:	mov    ebp,DWORD PTR [eax+0x60]
+  849979:	push   0x0
+  84997b:	push   0x0
+  84997d:	push   0x0
+  84997f:	push   edi
+  849980:	mov    ecx,esi
+  849982:	call   0xa01b50
+  849987:	push   eax
+  849988:	mov    ecx,ebx
+  84998a:	call   0x4c73d0
+  84998f:	push   eax
+  849990:	push   0x32
+  849992:	push   0x1c
+  849994:	mov    ecx,ebp
+  849996:	call   0x687540
+  84999b:	push   0xffffffff
+  84999d:	push   0x1268a5c
+  8499a2:	lea    ecx,[esp+0x20]
+  8499a6:	call   0x99ebf0
+  8499ab:	lea    edx,[esp+0x18]
+  8499af:	push   edx
+  8499b0:	mov    ecx,esi
+  8499b2:	call   0xa01b50
+  8499b7:	mov    ecx,eax
+  8499b9:	call   0x662110
+  8499be:	lea    ecx,[esp+0x18]
+  8499c2:	call   0x99eae0
+  8499c7:	pop    ebx
+  8499c8:	pop    edi
+  8499c9:	pop    esi
+  8499ca:	pop    ebp
+  8499cb:	add    esp,0x10
+  8499ce:	ret

@@ -1,0 +1,6 @@
+run	address	kind	note
+uMC	0093e2d0	port	row-local models -> engine/CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose.h (+Base _MOVE, CThingCreatureBase.h, campfire_types.h CBrainOutput, CAIBrain.h, CWorld.h, CCombatManager.h, CTCPerceiveThing.h); retires BEH32 uCM R522-7 debt; self unchanged
+uCG	0074baa0	port	row-local CTCCreatureGenerator (retail offsets) / CThingCreatureBase / CListNode / C2DVector models -> engine/CTCCreatureGenerator.h retail branch + CThingCreatureBase.h; self unchanged (pays the BEH28 uWF R522-7 rename debt)
+uSH	00849700	port	row-local shop models -> shared headers; self unchanged; made-up PeekComponent binder line deleted
+uSH	00849380	port	row-local shop models -> shared headers; self unchanged; made-up GetMainGameComponent / GetMaxNumberItems lines deleted, CEventSoldItem ctor respelt
+uWB	0082fd90	port	row-local C3DVector / CCamera / CThing* models -> CThingAICreature.h (+ new add-only _WORLDUPDATEBULLETTIME), CThingCreatureBase.h, CWorld.h, C3DVector.h; self unchanged (pays the uUA in-place debt for this row)

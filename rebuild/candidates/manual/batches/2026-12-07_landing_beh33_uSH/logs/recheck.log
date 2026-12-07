@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00849380   WARN RELOC_NAME: ?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ -> 005d9050 labelled 'NInventory::CCategory::GetCategoryIdentifier'
+00849380   RELOCATION_MATCH PASS   PerformAction
+00849700   WARN RELOC_NAME: ?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ -> 005d9050 labelled 'NInventory::CCategory::GetCategoryIdentifier'
+00849700   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 2
+  00849380 RELOCATION_MATCH CCreatureAction_BuyThingFromShop::?PerformAction@CCreatureAction_BuyThingFromShop@@UAEXXZ
+  00849700 RELOCATION_MATCH CCreatureAction_StealThingFromShop::?PerformAction@CCreatureAction_StealThingFromShop@@UAEXXZ
