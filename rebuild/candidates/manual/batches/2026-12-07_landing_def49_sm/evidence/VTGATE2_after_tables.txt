@@ -1,0 +1,18 @@
+== 00454629 vtgate2
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00454629.obj ??_7CSpecialEffectsDef@@6B@ retail 0123300c slots 25 OK notes 0
+  0 OK 00454647 ??_ECSpecialEffectsDef@@UAEPAXI@Z ??_G bytes EQ (44)
+GATE2 OK
+== 00454629 vtmi
+00454629.obj ??_7CSpecialEffectsDef@@6B@ retail 0123300c slots 25 OK notes 0
+  0 OK 00454647 ??_ECSpecialEffectsDef@@UAEPAXI@Z ??_G bytes EQ (44)
+GATE2 OK
+== 00454647 vtgate2
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00454647.obj ??_7CSpecialEffectsDef@@6B@ retail 0123300c slots 25 OK notes 0
+  0 OK 00454647 ??_ECSpecialEffectsDef@@UAEPAXI@Z ??_G bytes EQ (44)
+GATE2 OK
+== 00454647 vtmi
+00454647.obj ??_7CSpecialEffectsDef@@6B@ retail 0123300c slots 25 OK notes 0
+  0 OK 00454647 ??_ECSpecialEffectsDef@@UAEPAXI@Z ??_G bytes EQ (44)
+GATE2 OK

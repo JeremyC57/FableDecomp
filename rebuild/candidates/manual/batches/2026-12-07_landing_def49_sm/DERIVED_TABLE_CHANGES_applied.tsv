@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?Copy@CSpecialEffectsDef@@UAEXPBVCDefClassBase@@@Z	0045c77f	00454629	HP26 slot witness: ??_7CSpecialEffectsDef@@6B@ slot 19 emitted by landed row 00454629 (self; target agree_pdb)
+add	?GetSizeofClass@CSpecialEffectsDef@@UAEKXZ	00454643	00454629	HP26 slot witness: ??_7CSpecialEffectsDef@@6B@ slot 20 emitted by landed row 00454629 (self; target agree_pdb)
+add	?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z	0045c8c3	00454629	HP26 slot witness: ??_7CSpecialEffectsDef@@6B@ slot 18 emitted by landed row 00454629 (self; target agree_pdb)

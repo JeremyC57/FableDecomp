@@ -1,0 +1,12 @@
+== grade_new_ns
+005eeff2   RELOCATION_MATCH PASS   GetMagicListUIComponent
+005f1b10   RELOCATION_MATCH PASS   ConstructPCMagicList
+005f519f   RELOCATION_MATCH PASS   ConstructScreen
+== grade_new_st
+005eeff2   RELOCATION_MATCH PASS   GetMagicListUIComponent
+005f1b10   RELOCATION_MATCH PASS   ConstructPCMagicList
+005f519f   RELOCATION_MATCH PASS   ConstructScreen
+== grade_head_st
+005eeff2   RELOCATION_MATCH PASS   GetMagicListUIComponent
+005f1b10   RELOCATION_MATCH PASS   ConstructPCMagicList
+005f519f   RELOCATION_MATCH PASS   ConstructScreen

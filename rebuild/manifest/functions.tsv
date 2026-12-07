@@ -2385,7 +2385,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0045460a	~CDegradableDef	CDegradableDef	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CTCInventoryItem_OnDie_0045460a.cpp
 00454629	CSpecialEffectsDef	CSpecialEffectsDef	__thiscall	undefined	1	CAIStateGroupBase *	0	yes	accepted									
 00454643	GetSizeofClass	CSpecialEffectsDef	__thiscall	ulong	1	CSpecialEffectsDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CSpecialEffectsDef_GetSizeofClass_00454643.cpp
-00454647	`scalar_deleting_destructor'	CSpecialEffectsDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CLandscapeBackgroundPatch_vectordeletingdestructor_00454647.cpp
+00454647	`scalar deleting destructor'	CSpecialEffectsDef	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CLandscapeBackgroundPatch_vectordeletingdestructor_00454647.cpp
 00454673	CTextureReplacementDef	CTextureReplacementDef	__thiscall	undefined	1	CAIStateGroup_WhisperPotionCombat *	0	yes	accepted									
 00454690	GetSizeofClass	CTextureReplacementDef	__thiscall	ulong	1	CTextureReplacementDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CTextureReplacementDef_GetSizeofClass_00454690.cpp
 004546af	CAppearanceModifierDef	CAppearanceModifierDef	__thiscall	undefined	1	CAIStateGroup_HoverHornetQueen *	0	yes	accepted									

@@ -6268,7 +6268,7 @@ address	set	witnessed_by_other_row	symbol
 00ec4670	fablewin	n	?Init@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ
 00ec4680	fablewin	n	?OnPredicateFail@CRTFE_Sparrow@CV_RockTrollFirstEncounterScript@NScript@@EAEXXZ
 00ec48d0	fablewin	n	?SuspendableProcess@?$CActiveEntityScript@VCV_RockTrollFirstEncounterScript@NScript@@@@UAEXXZ
-00ec53c0	fablewin	n	??0CV_SickChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00ec53c0	fablewin	y	??0CV_SickChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00ec54d0	fablewin	n	?SuspendableProcess@?$CSpawnedFunc@VCV_SickChildScript@NScript@@@@UAEXXZ
 00ec5bb0	fablewin	n	?GetEntityScriptName@?$CEntityScriptBinding@VCV_SickChildScript@NScript@@@@UBEABVCCharString@@XZ
 00ec5c60	fablewin	n	?GetParentScript@CSickChildsMother@CV_SickChildScript@NScript@@UBEPAVCScriptBase@@XZ
@@ -9804,6 +9804,7 @@ address	set	witnessed_by_other_row	symbol
 013bc470	egod	y	?SingletonInstance@CShaderRenderManager@@0V1@A
 013bc860	egod	y	?m_errorCallback@CThreadedFileManager@@0P6IXXZA
 013bc9fc	egod	y	?m_errorCallback@CAFile@@0P6IXXZA
+013bca00	egod	y	?m_harddiskErrorCallback@CAFile@@0P6IXPBD@ZA
 013bca10	egod	y	?CurrentPath@NFile@@3VCWideString@@A
 013bca20	egod	y	?NoStrings@CWideString@@1JA
 013bca24	egod	y	?NullString@CWideString@@2V1@A
@@ -9843,6 +9844,8 @@ address	set	witnessed_by_other_row	symbol
 013d27c4	egod	y	?MaximumNumberOfStates@CAStarState@CNavigatorAStar@@2JA
 013d27c8	egod	y	?NumberOfClosedStatesDuringMaximumNumberOfStates@CAStarState@CNavigatorAStar@@2JA
 013d27cc	egod	y	?NumberOfOpenStatesDuringMaximumNumberOfStates@CAStarState@CNavigatorAStar@@2JA
+013d27ec	egod	y	?InflateStream@CCompressorZlib@@0Uz_stream_s@@A
+013d2824	egod	y	?InflateInitialised@CCompressorZlib@@0_NA
 013d2838	egod	y	?PActiveProcess@CASuspendableProcess@@1PAV1@A
 013d2d70	egod	y	?ClothMemoryPool@N3DMeshAllocators@@3PAVCMovableResourceMemoryPool@@A
 013d2e10	egod	y	?RandomSeed@NParticleEngine@@3KA

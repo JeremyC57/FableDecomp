@@ -1,0 +1,8 @@
+005ce0e6	new	GATE2 OK	BAD=0	2 vftables
+005ce0e6	head	GATE2 BAD	BAD=3	2 vftables
+005d1f0c	new	GATE2 OK	BAD=0	3 vftables
+005d1f0c	head	GATE2 BAD	BAD=5	3 vftables
+005f0dc5	new	GATE2 OK	BAD=0	3 vftables
+005f0dc5	head	GATE2 BAD	BAD=5	3 vftables
+005f1526	new	GATE2 OK	BAD=0	3 vftables
+005f1526	head	GATE2 BAD	BAD=5	3 vftables

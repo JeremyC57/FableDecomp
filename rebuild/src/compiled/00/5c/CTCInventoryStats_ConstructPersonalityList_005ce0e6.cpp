@@ -38,6 +38,9 @@
 //   FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ (existing shared opt-in) serves the ConvertMap body only: its plain CWideString::operator==
 //   is refused the same way (size 40, frequency 25, no score; tools/inl/cmplain.txt) where retail expands it (0x005CD6EB
 //   `mov eax,[esi+8] ; cmp eax,[ebp-4] ; je` .. the compare call 0x005CD701).
+// CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSTATE_INLINE_DTOR opt-in(s) define the derived dtor inline, as retail's
+//   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSTATE_INLINE_DTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING

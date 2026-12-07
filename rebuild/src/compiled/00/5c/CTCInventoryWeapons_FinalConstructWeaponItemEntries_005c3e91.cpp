@@ -21,6 +21,9 @@
 //   half after (0x005C3FCC v 0x005C40A3); the static GetEngineGraphic returns a non-POD CEngineGraphic (FABLE_RETAIL_CENGINEGRAPHIC_CTOR:
 //   hidden result in ecx). VC7.1 hoists the viewport's CActionParam (null-guarded) out of the loop and keeps offset + i in the dead
 //   viewport argument slot. miscDef, damage and parent are unused (as in retail).
+// CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 opt-in(s) define the derived dtor inline, as retail's
+//   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING

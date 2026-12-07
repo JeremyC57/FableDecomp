@@ -17,6 +17,10 @@
 // Header: engine/CTCInventoryClothing.h FABLE_RETAIL_CTCINVENTORYCLOTHING_LISTS (ConstructScreen, CreateMenuDesc, ConstructClothingList);
 //   graded with FABLE_HDR_OVERLAY=$A/hdr.
 // Name fix (agentNF7 2026-11-10): 0x0042AF3C is CDefinitionManager::GetDef<CThingBaseDef> (FableWin.pdb; NF5/NF6 STATUS): the out handle retyped CDefPointer<const CThingBaseDef> (shared engine/CThingBaseDef.h), so the template binds that instantiation.
+// CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 / FABLE_RETAIL_CACTIONPARAMSTATE_INLINE_DTOR opt-in(s) define the derived dtor inline, as retail's
+//   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
+#define FABLE_RETAIL_CACTIONPARAMSTATE_INLINE_DTOR
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING

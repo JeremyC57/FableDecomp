@@ -16,6 +16,9 @@
 //   in both arms of the worn test (two template literals, two temporaries sets: 0x005B6C88 / 0x005B6D02).
 // Header: engine/CTCInventoryClothing.h FABLE_RETAIL_CTCINVENTORYCLOTHING_LISTS (AddClothingMenuEntry), engine/NUISystem_CMenuEntry.h
 //   FABLE_RETAIL_CMENUENTRY_UNSELECTED_VISIBLE (slots 152 / 153); graded with FABLE_HDR_OVERLAY=$A/hdr.
+// CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 opt-in(s) define the derived dtor inline, as retail's
+//   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING

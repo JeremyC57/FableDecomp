@@ -18,6 +18,9 @@
 // AddThingActionParam / 152 AddActionOnUnselected / 153 AddActionOnVisible (were descriptive SetHeader / SetText / SetItemCount /
 // AddEntry / AddSpecialAction / AddChildAtEnd / Clear / SetUserValue / AddFocusAction / AddUnfocusAction). The function itself is the
 // private ?ConstructClothingList@CTCInventoryClothing@@AAE..AAV?$vector..@Z (Ego_r.pdb; engine/CTCInventoryClothing.h _LISTS).
+// CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 opt-in(s) define the derived dtor inline, as retail's
+//   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING

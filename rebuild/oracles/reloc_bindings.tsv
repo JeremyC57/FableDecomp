@@ -289,10 +289,7 @@ _FreeThing@4	00451b82	00453630
 ?Copy@CMemberDef@@QAEXPAU1@@Z	00453ef1	00453f3f
 ?Dtor@CFlash@@QAEXH@Z	00451c83	00454404
 ?CTCInventoryItem_vftable@@3QBXB	01230ba0	0045460a
-??0CMember_004533c5@@QAE@XZ	004533c5	00454629
 ??_7CSpecialEffectsDef@@6B@	0123300c	00454629
-?CMember_dtor_004518e1@@YIXPAUCMember@@@Z	004518e1	00454647
-?g_vtbl@@3HB	01230ba0	00454647
 ??_7CTextureReplacementDef@@6B@	01233074	00454673
 ??_7CAppearanceModifierDef@@6B@	012330dc	004546af
 ?g_CLandscapeBackgroundPatch_vftable@@3PAXA	01230ba0	0045470e
@@ -41770,3 +41767,6 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ??0CQR_EscortTraderScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00e1db00	00e24c30
 ??0CV_SickChildScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00ec53c0	00ed0e00
 ??0CCS_OakValeRevisitedScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	00ee8100	00ee8be0
+?Copy@CSpecialEffectsDef@@UAEXPBVCDefClassBase@@@Z	0045c77f	00454629
+?GetSizeofClass@CSpecialEffectsDef@@UAEKXZ	00454643	00454629
+?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z	0045c8c3	00454629

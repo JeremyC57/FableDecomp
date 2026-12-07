@@ -5,6 +5,10 @@
 //   (/Gr: this TU's free template functions are __fastcall -- retail's vector<EHeroAbility>(size_type) COMDAT 0x005F8EC0 calls
 //   ??$uninitialized_fill_n@...@std@@YI... 0x005F8220 with ecx/edx; with /Gr that COMDAT RELOCATION_MATCHes too; the row is the same either way)
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005EEFF2, 5619 bytes, `ret 8`. Biased frame (lea ebp,[esp-70h]): optimize("s",on) alone.
+// CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 / FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR opt-in(s) define the derived dtor inline, as retail's
+//   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #define FABLE_RETAIL_STLP_LIST

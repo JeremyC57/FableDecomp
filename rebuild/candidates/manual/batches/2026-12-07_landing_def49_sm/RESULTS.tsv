@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00454629	ACCEPT	??0CSpecialEffectsDef@@QAE@XZ	??0CSpecialEffectsDef@@QAE@XZ	port onto engine/CSpecialEffectsDef.h + CSubDefClassBase.h (FABLE_RETAIL_CSUBDEFCLASSBASE_IMPLICIT_DTOR; implicit ctor / dtor per Ego_r + FableWin); strict RELOCATION_MATCH PASS
+00454647	ACCEPT	?CSpecialEffectsDef_scalar_deleting_destructor@@YIPAXPAVCSpecialEffectsDef@@HE@Z	??_GCSpecialEffectsDef@@UAEPAXI@Z	respell (FableWin.pdb one PDB) + port: header-based ??_G emitter (implicit ~CSpecialEffectsDef expanded under /Os, R48-2); strict RELOCATION_MATCH PASS
+0045c8c3	ACCEPT	?Transfer@S@@QAEXPAVCPersistContext@@@Z	?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z	respell (Ego_r.pdb + FableWin.pdb) + port onto engine/CSpecialEffectsDef.h + CPersistContext.h (slot 18); strict RELOCATION_MATCH PASS

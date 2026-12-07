@@ -1,0 +1,24 @@
+== 00454629
+      9 EQ      18 NOADDR 
+EQ	??_GCDefPointeeBase@@UAEPAXI@Z
+EQ	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U
+EQ	?clear@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$p
+EQ	??0?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pa
+EQ	??1?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@
+EQ	??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@
+EQ	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std
+EQ	??0CSpecialEffectsStringMap@@QAE@XZ
+EQ	??_GCSpecialEffectsDef@@UAEPAXI@Z
+== 00454647
+      9 EQ      18 NOADDR 
+EQ	??_GCDefPointeeBase@@UAEPAXI@Z
+EQ	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U
+EQ	?clear@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$p
+EQ	??0?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pa
+EQ	??1?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@
+EQ	??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@
+EQ	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std
+EQ	??0CSpecialEffectsStringMap@@QAE@XZ
+EQ	??0CSpecialEffectsDef@@QAE@XZ
+== 0045c8c3
+

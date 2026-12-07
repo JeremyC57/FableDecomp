@@ -1,32 +1,31 @@
-// CSpecialEffectsDef::CSpecialEffectsDef() -- base CSubDefClassBase(), this vtable, then the embedded CMember_004533c5 member at +0x28
-// Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CSpecialEffectsDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00454629, oracle length 26 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; lea ecx,[esi+0x28] ; mov dword ptr [esi],offset CSpecialEffectsDef::`vftable' ; call CMember_004533c5::CMember_004533c5 ; mov eax,esi ; pop esi ; ret
-// Default constructor: base CSubDefClassBase() @ 0x0044C0C0, this class's vtable (0x0123300C, named
-// through rtti-vtables.tsv), then the member object at +0x28 is constructed out of line
-// @ 0x004533C5. Base and member class names come from unique manifest labels, else from the
-// callee address. One of 16 bodies of this shape.
-class CSubDefClassBase { public:
-    virtual void v00();
-    CSubDefClassBase();                           // 0x0044C0C0
-};
-
-struct CMember_004533c5 {
-    CMember_004533c5();                              // 0x004533C5
-};
-
-class CSpecialEffectsDef : public CSubDefClassBase { public:
-    unsigned char _pad[0x24];
-    CMember_004533c5 m_member;                       // +0x28
-    virtual void v00();
-    CSpecialEffectsDef();
-};
-
-CSpecialEffectsDef::CSpecialEffectsDef()
-    : CSubDefClassBase()
-    , m_member()
+// CSpecialEffectsDef::CSpecialEffectsDef() -- the compiler-generated default constructor: base CSubDefClassBase() (out of line), this
+//   class's vftable, then the member SpecialEffectsMap (CSpecialEffectsStringMap, +0x28) whose implicit ctor expands to the out-of-line
+//   STLport map() 0x004533C5; returns this
+// Leaf: ??0CSpecialEffectsDef@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00454629, 26 bytes, thiscall, plain `ret` (size-optimised def module); stores vftable 0x0123300C
+//   (??_7CSpecialEffectsDef@@6B@, 25 slots), so this TU also emits the pick-any ??_GCSpecialEffectsDef@@UAEPAXI@Z (retail 0x00454647).
+// Port (DEF49, R48-2 / T3 nf303): was a row-local model binding the made-up ??0CMember_004533c5@@QAE@XZ at map(); now engine/CSpecialEffectsDef.h
+//   (FABLE_RETAIL_CSPECIALEFFECTSDEF_DEF_OVERRIDES: Transfer slot 18, GetSizeofClass slot 20; _COPY: Copy slot 19, so the class is not
+//   abstract). Default ctor and dtor are implicit: Ego_r.pdb / FableWin.pdb mark ~CSpecialEffectsDef `compiler-generated`.
+// Callees: CSubDefClassBase::CSubDefClassBase 0x0044C0C0 (??0CSubDefClassBase@@QAE@XZ, landed); std::map<unsigned long,long>::map()
+//   0x004533C5 (??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ, FableWin.pdb, landed).
+// Shape: FABLE_RETAIL_CSUBDEFCLASSBASE_IMPLICIT_DTOR (Ego_r.pdb + FableWin.pdb: ~CSubDefClassBase is `public virtual compiler-generated`)
+//   makes the base dtor implicit; VC7.1 /Os then expands the implicit ~CSpecialEffectsDef inside ??_GCSpecialEffectsDef as retail does
+//   (with the user-declared inline base dtor it called ~CSpecialEffectsDef out of line; DEF48 held/sm_b).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSUBDEFCLASSBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_COPY
+#define FABLE_RETAIL_CSPECIALEFFECTSDEF_DEF_OVERRIDES
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_CTOR_NOINLINE
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#include "engine/CSpecialEffectsDef.h"
+#pragma optimize("s", on)   // after the include: the header's inline base COMDATs (??_GCDefPointeeBase) keep retail's /O2 bodies
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit default constructor (this row's leaf), the vftable and its scalar
+// deleting destructor. Internal to this TU (anonymous namespace); never called.
+void EmitCSpecialEffectsDef()
 {
+    delete new CSpecialEffectsDef;
+}
 }

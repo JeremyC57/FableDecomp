@@ -6,6 +6,9 @@
 //   registers the movie, the description and the tick container through AddPositionChild (slot 124, +0x1F0).
 // Frame: as the console twin 0x00570332, the blank CWideString sits in its own block so the textBank reference shares its slot
 //   with the blank line and showMorality and the first if-block temporaries share `cost`'s (frame 0xD8).
+// CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 opt-in(s) define the derived dtor inline, as retail's
+//   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING

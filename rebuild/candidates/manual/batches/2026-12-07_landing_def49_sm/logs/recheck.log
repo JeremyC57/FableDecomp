@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00454629   RELOCATION_MATCH PASS   CSpecialEffectsDef
+00454647   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045c8c3   RELOCATION_MATCH PASS   Transfer
+
+WINS: 3
+  00454629 RELOCATION_MATCH CSpecialEffectsDef::??0CSpecialEffectsDef@@QAE@XZ
+  00454647 RELOCATION_MATCH CSpecialEffectsDef::??_GCSpecialEffectsDef@@UAEPAXI@Z
+  0045c8c3 RELOCATION_MATCH CSpecialEffectsDef::?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z

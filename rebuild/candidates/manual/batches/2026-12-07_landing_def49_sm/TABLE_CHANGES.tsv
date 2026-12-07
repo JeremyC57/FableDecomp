@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??0CMember_004533c5@@QAE@XZ	004533c5	00454629	made-up member class of the witness's old row-local model (R47-3 / R47-4; the last map() binder); the port calls the target's self ??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ (FableWin.pdb), already bound (witness 005cd2a6)
+delete	?CMember_dtor_004518e1@@YIXPAUCMember@@@Z	004518e1	00454647	made-up free function of the witness's old row-local model; the port calls the target's self ??1?$_Rb_tree@KU?$pair@$$CBKJ@std@@..@QAE@XZ, already bound (witness 005cd2fe)
+delete	?g_vtbl@@3HB	01230ba0	00454647	made-up global of the witness's old row-local model; the port stores ??_7CDefPointeeBase@@6B@, already bound at 0x01230BA0

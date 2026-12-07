@@ -1,0 +1,10 @@
+same ../src/compiled/00/40/CUserProfileManager_GetConfigOptionsDefaultsDef_004083e0.cpp
+same ../src/compiled/00/40/CUserProfileManager_GetMaxShadowDetail_00408550.cpp
+same ../src/compiled/00/40/CUserProfileManager_GetMaxMeshDetail_004085a0.cpp
+...
+same ../tests/01/21/CGameDefinitionManager_PClass_initializer_0121a389_test.cpp
+same ../tests/01/21/CStartupDefinitionManager_dynamicinitializerforPClass_0121a2dc_test.cpp
+same ../tests/01/21/global_ESTrapCycle_0121f074_test.cpp
+same ../tests/01/22/CStartupDefinitionManager_dynamicatexitdestructorforPClass_01228af1_test.cpp
+same ../tests/01/22/CGameDefinitionManager_PClass_atexit_destructor_01228ba2_test.cpp
+# lines: 4224; first-column tally:  4224 same;

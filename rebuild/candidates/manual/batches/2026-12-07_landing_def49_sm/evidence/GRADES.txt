@@ -1,0 +1,20 @@
+== grade_new_ns
+00454629   RELOCATION_MATCH PASS   CSpecialEffectsDef
+00454647   WARN STANDIN_LEAF ??_GCSpecialEffectsDef@@UAEPAXI@Z (catalog CSpecialEffectsDef::`scalar_deleting_destructor'; names another function)
+00454647   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0045c8c3   RELOCATION_MATCH PASS   Transfer
+== grade_new_st
+00454629   RELOCATION_MATCH PASS   CSpecialEffectsDef
+00454647   WARN STANDIN_LEAF ??_GCSpecialEffectsDef@@UAEPAXI@Z (catalog CSpecialEffectsDef::`scalar_deleting_destructor'; names another function)
+00454647   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0045c8c3   RELOCATION_MATCH PASS   Transfer
+== grade_head_st
+00454629   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+00454629   WARN SHARED_HEADER_AVAILABLE CSpecialEffectsDef (engine/CSpecialEffectsDef.h)
+00454629   HEADER_POLICY    -      CSpecialEffectsDef
+00454647   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+00454647   WARN SHARED_HEADER_AVAILABLE CSpecialEffectsDef (engine/CSpecialEffectsDef.h)
+00454647   HEADER_POLICY    -      `scalar_deleting_destructor'
+0045c8c3   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045c8c3   WARN GENERIC_STRUCT module=CSpecialEffectsDef (use engine/CSpecialEffectsDef.h)
+0045c8c3   HEADER_POLICY    -      Transfer

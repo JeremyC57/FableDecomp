@@ -1,0 +1,2 @@
+0045c8c3 UNDEF not in PDB sets / bindings: ??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z
+relsym: 3 objects, 1 problems, 0 vftables unbound at the retail address

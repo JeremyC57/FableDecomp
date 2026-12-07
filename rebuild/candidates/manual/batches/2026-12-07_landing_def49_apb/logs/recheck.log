@@ -1,0 +1,22 @@
+addr       parity           behav  name
+005ce0e6   WARN RELOC_NAME: ??0?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCWideString@@J@std@@@1@@Z -> 005d84b6 labelled 'DoublyLinkedList_InitSentinelNode'
+005ce0e6   WARN RELOC_NAME: ??1?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ -> 005d864b labelled 'std::list<T_005d864b>::~list'
+005ce0e6   RELOCATION_MATCH PASS   ConstructPersonalityList
+005d1f0c   WARN RELOC_NAME: ??0?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCWideString@@J@std@@@1@@Z -> 005d84b6 labelled 'DoublyLinkedList_InitSentinelNode'
+005d1f0c   WARN RELOC_NAME: ??1?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ -> 005d864b labelled 'std::list<T_005d864b>::~list'
+005d1f0c   RELOCATION_MATCH PASS   ConstructPersonalityListPC
+005f0dc5   WARN RELOC_NAME: ?erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@2@@2@@Z -> 0057926b labelled 'ListNode_RemoveByData'
+005f0dc5   RELOCATION_MATCH PASS   AssignAbilityPC
+005f1526   RELOCATION_MATCH PASS   ConstructPCItemLists
+
+WINS: 4
+  005ce0e6 RELOCATION_MATCH CTCInventoryStats::?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  005d1f0c RELOCATION_MATCH CTCInventoryStats::?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  005f0dc5 RELOCATION_MATCH CTCInventoryAbilities::?AssignAbilityPC@CTCInventoryAbilities@@QAEXJKPAVCComponent@NUISystem@@@Z
+  005f1526 RELOCATION_MATCH CTCInventoryAbilities::?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+# ---- includers of the landed files
+addr       parity           behav  name
+005cd6b7   RELOCATION_MATCH PASS   ConvertMap
+
+WINS: 1
+  005cd6b7 RELOCATION_MATCH CTCInventoryStats::?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@3@@Z

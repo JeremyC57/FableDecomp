@@ -14,9 +14,16 @@ namespace NUISystem {
 class CActionParamState : public CActionParam {
 public:
     CActionParamState(unsigned long state) : CActionParam(UI_ACTION_PARAM_TYPE_STATE), State(state) { }
+#ifdef FABLE_RETAIL_CACTIONPARAMSTATE_INLINE_DTOR
+    // DEF48 opt-in (row 0x0047CE87 ??_GCActionParamState@NUISystem@@UAEPAXI@Z): retail's deleting destructor expands this destructor
+    // and CActionParam's inline one (a single CActionParam vftable 0x0122F83C store, then operator delete), as the SLONG twin
+    // FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27; FableWin.pdb ??1CActionParamState@NUISystem@@UAE@XZ is the debug build's copy.
+    virtual ~CActionParamState() { }
+#else
     virtual ~CActionParamState();
+#endif
     unsigned long State;                                              // +0x08
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CActionParamState) == 0xc);
+FABLE_STATIC_ASSERT_AT(21, sizeof(NUISystem::CActionParamState) == 0xc);
 #endif

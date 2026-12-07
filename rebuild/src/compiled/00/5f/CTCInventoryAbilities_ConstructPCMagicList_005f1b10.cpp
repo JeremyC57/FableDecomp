@@ -6,6 +6,10 @@
 //   0x005F2F3B, 0x005F3430 load Abilities._M_start before the index and add 1 into a new register); `descriptionText` named
 //   (retail loads description.Data into edi before the L"" temp, 0x005F3420); loop-1 bound `count` set in an if / else (per-arm
 //   stores 0x005F1BED / 0x005F1BF2).
+// CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 / FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR opt-in(s) define the derived dtor inline, as retail's
+//   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #ifdef _MSC_VER
 #pragma optimize("s", on)

@@ -1,0 +1,29 @@
+post: 005eeff2: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+post: 005eeff2: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c7c0	b	pickany	18	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+post: 005eeff2: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c830	b	pickany	18	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+post: 005eeff2: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 005eeff2: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	0040f020	a,b	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+post: 005eeff2: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0053fd00	a2,b	pickany	20	162	n	y	??1CAction@NUISystem@@QAE@XZ
+post: 005f1b10: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+post: 005f1b10: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c7c0	b	pickany	18	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+post: 005f1b10: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 005f1b10: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c830	b	pickany	18	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+post: 005f1b10: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	0040f020	a,b	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+post: 005f1b10: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	005f9e60	a,b	pickany	78	69	y	y	??A?$map@W4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@std@@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@6@@std@@QAEAAPAVCComponent@NUISystem@@ABW4EUISpellCategory@CTCInventoryAbilities@@@Z
+post: 005f1b10: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	005f9ea5	a,b	pickany	78	69	y	y	??A?$map@W4EHeroAbility@@PAVCComponent@NUISystem@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAEAAPAVCComponent@NUISystem@@ABW4EHeroAbility@@@Z
+post: 005f1b10: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0053fd00	a2,b	pickany	20	162	n	y	??1CAction@NUISystem@@QAE@XZ
+post: 005f1b10: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	005f9495	a2,b	pickany	184	180	n	y	?_M_insert_overflow@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@IAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z
+post: 005f519f: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+post: 005f519f: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c7c0	b	pickany	18	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+post: 005f519f: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c830	b	pickany	18	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+post: 005f519f: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0040f020	b	pickany	61	60	n	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+post: 005f519f: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	005f8ec0	b,c	pickany	50	47	n	y	??0?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@I@Z
+post: 005f519f: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00410de0	b,c	pickany	31	63	n	y	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+post: 005f519f: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 005f519f: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0053fd00	a2,b	pickany	20	162	n	y	??1CAction@NUISystem@@QAE@XZ
+post: 005f519f: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	005f9495	a2,b	pickany	184	180	n	y	?_M_insert_overflow@?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@IAEXPAW4EHeroAbility@@ABW43@ABU__false_type@2@I_N@Z
+post: 005f519f: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0059400c	b	pickany	184	181	n	y	?_M_insert_overflow@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@IAEXPAU?$pair@JJ@2@ABU32@ABU__false_type@2@I_N@Z
+post: 005f519f: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	005947b6	b	pickany	55	57	n	y	?push_back@?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXABU?$pair@JJ@2@@Z
+post: 005f519f: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	005f4c8f	a,b	strong	1323	1296	y	y	?GetExpressionsListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z
+post: pk_all --leaf: 1 finding(s)
+  005f519f: leaf-referenced NEQ (not no self / table line in the run) NEQ	NEQ	005eeff2	a,b,c	strong	4284	5619	y	y	?GetMagicListUIComponent@CTCInventoryAbilities@@QAEPAVCComponent@NUISystem@@AAJPAV23@@Z

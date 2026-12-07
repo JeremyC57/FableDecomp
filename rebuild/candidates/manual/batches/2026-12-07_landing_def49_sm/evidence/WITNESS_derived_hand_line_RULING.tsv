@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z	0045c8d3	0045c8c3	NF501 witness: leaf relocation of landed row 0045c8c3 (func, self; target agree_descriptive)

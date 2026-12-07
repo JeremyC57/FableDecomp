@@ -12,6 +12,9 @@
 //   tutorial sound (AddSoundAction 0x0056F615) and a CHANGE_ALPHA 0x28 action on the two other category sliders.
 // Frame: the subtitle CText* is one local reused by all three branches, each description CText* its own local (retail keeps
 //   the subtitle pointers at [ebp+68h] and the description pointers at [ebp+6Ch] across the CCharString temp).
+// CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 opt-in(s) define the derived dtor inline, as retail's
+//   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING

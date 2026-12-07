@@ -1,0 +1,3 @@
+address	name	evidence
+00454647	CSpecialEffectsDef::`scalar deleting destructor'	Landed self (one PDB: FableWin), landing_def49_sm
+0045c8c3	CSpecialEffectsDef::Transfer	Landed self (PDB: Ego_r + FableWin), landing_def49_sm

@@ -22,9 +22,15 @@ public:
 #else
     CSubDefClassBase();                                                  // 0x0044C0C0
 #endif
+#ifdef FABLE_RETAIL_CSUBDEFCLASSBASE_IMPLICIT_DTOR
+    // DEF49 opt-in (row 0x00454647 ??_GCSpecialEffectsDef, R48-2): Ego_r.pdb and FableWin.pdb both mark ~CSubDefClassBase
+    // `public virtual compiler-generated` (TPI 0xB319 / 0xCA72 field lists), so no dtor is declared: the implicit one (virtual through
+    // CDefClassBase). With it, a /Os derived ??_G expands the implicit derived dtor as retail does (0x00454647). Declarations only.
+#else
     virtual ~CSubDefClassBase() { }                                      // slot 0  0x0044F620 (scalar deleting; inline dtor)
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CSubDefClassBase) == 0x25);
+FABLE_STATIC_ASSERT_AT(27, sizeof(CSubDefClassBase) == 0x25);
 
 #endif // FABLE_RETAIL_DEF_CLASS_BASE
 #endif // FABLE_ENGINE_CSUBDEFCLASSBASE_H

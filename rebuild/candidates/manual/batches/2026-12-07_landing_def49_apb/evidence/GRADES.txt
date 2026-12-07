@@ -1,0 +1,15 @@
+== grade_new_ns
+005ce0e6   RELOCATION_MATCH PASS   ConstructPersonalityList
+005d1f0c   RELOCATION_MATCH PASS   ConstructPersonalityListPC
+005f0dc5   RELOCATION_MATCH PASS   AssignAbilityPC
+005f1526   RELOCATION_MATCH PASS   ConstructPCItemLists
+== grade_new_st
+005ce0e6   RELOCATION_MATCH PASS   ConstructPersonalityList
+005d1f0c   RELOCATION_MATCH PASS   ConstructPersonalityListPC
+005f0dc5   RELOCATION_MATCH PASS   AssignAbilityPC
+005f1526   RELOCATION_MATCH PASS   ConstructPCItemLists
+== grade_head_st
+005ce0e6   RELOCATION_MATCH PASS   ConstructPersonalityList
+005d1f0c   RELOCATION_MATCH PASS   ConstructPersonalityListPC
+005f0dc5   RELOCATION_MATCH PASS   AssignAbilityPC
+005f1526   RELOCATION_MATCH PASS   ConstructPCItemLists

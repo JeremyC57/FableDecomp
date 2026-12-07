@@ -12,7 +12,8 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 667 new tier-1 / 1b rows and 958 respells / ports (latest: BEH56's
+- **Landed so far (2026-12-06):** 667 new tier-1 / 1b rows and 979 respells / ports (latest: DEF49's
+  CSpecialEffectsDef ??_G in retail's form (R48-2) and 18 CActionParam emitter ports (agree_pdb 34,057); BEH56's
   four tier-1 script Allocs and the CCompressorZlib / CAFile Ego_d statics; tier 1 has 54 rows left (agree_pdb 34,054); DEF48's
   CSpecialEffectsStringMap ctor / Transfer and the CTCInventoryStats ??_G (agree_pdb 34,051); BEH55's
   CDiskFileWin32::GetPosition out of line, CDiskFileWin32::Write and the CCompressorZlib Decompress pair (agree_pdb 34,048); DEF47's
@@ -103,11 +104,12 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   closed; BEH19's 0x00835AA0 CThingDeadCreature::CreateFromDef (rsC held for its
   binder cascade); DEF15's COpinionReactionManagerDef::Transfer
   nf311 binder port with its two TransferMap owners, six nf311 lines closed, `batches/2026-12-06_landing_def15_*`; before it BEH18's CThing
-  slot 15). Unlanded pool rows: BEH 57, tier-1b 71 (mostly quest scripts + 6 CWorld), other 1. Known functions 58,188 / 58,513; original catalog unchanged; agree_pdb 34,054. vtgate2 is `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
+  slot 15). Unlanded pool rows: BEH 57, tier-1b 71 (mostly quest scripts + 6 CWorld), other 1. Known functions 58,188 / 58,513; original catalog unchanged; agree_pdb 34,057. vtgate2 is `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
   0x013B86E6 global). COMDAT identity proofs use `coordinator/symeq.py`.
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
-- **Running:** DEF49 (brief `BRIEF_DEF49.md`): R48-2 (the CSpecialEffectsDef ??_G retail form), R48-3 (port the CActionParam emitters first), 0x0045C91D, 0x005BF77D, the narrow ports, nf308, campaign runs 4-5.
+- **Running:** DEF50 (brief `BRIEF_DEF50.md`, the naming lane): Q49-1 (implicit ~CSubDefClassBase as the header default), Q49-3's evidence and the
+  CActionParam frame-pointer ports, F49-5, 0x0041C88F / 0x00578A8D, 0x0045C91D, then DEF49's open list.
   BEH57 (brief `BRIEF_BEH57.md`; owner: "one on naming, one on the 58"): the 54 tier-1 rows left (`$S/w23/tier1_left.tsv`), batch by batch:
   the 9 NScript no-RTTI siblings (R56-1), the script and NCreatureMode Allocs with their callee ctor respells (R56-3), the 25 CAIStateGroup
   rows, 0x009D8690 (R56-4). The DEF lane carries naming.

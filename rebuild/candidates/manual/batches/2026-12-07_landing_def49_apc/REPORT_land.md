@@ -1,0 +1,1 @@
+- lander: 3 landed, 0 held; no table step

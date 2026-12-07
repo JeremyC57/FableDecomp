@@ -1,0 +1,5 @@
+address	from	to	why
+004518e1	split_unknown	agree_std	its made-up binder ?CMember_dtor_004518e1@@ (witness 00454647) deleted; the ported witness calls the target's self ??1?$_Rb_tree@KU?$pair@$$CBKJ@std@@..@QAE@XZ (template structure), already bound (witness 005cd2fe)
+004533c5	split_fixable	agree_pdb	the last made-up binder ??0CMember_004533c5@@ (witness 00454629) deleted (F48-2 closed); the ported witness calls the FableWin.pdb self ??0?$map@KJ..@QAE@XZ, already bound (witness 005cd2a6)
+00454647	rtti_identified	agree_pdb	self respelt from the made-up ?CSpecialEffectsDef_scalar_deleting_destructor@@ to the FableWin.pdb ??_GCSpecialEffectsDef@@UAEPAXI@Z (one PDB)
+0045c8c3	rtti_identified	agree_pdb	self respelt from the made-up ?Transfer@S@@ to the Ego_r.pdb + FableWin.pdb ?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z

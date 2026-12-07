@@ -76,6 +76,15 @@ public:
     // override of CDefClassBase::Copy. Declaration only; no layout change.
     virtual void Copy(const CDefClassBase*);
 #endif
+#ifdef FABLE_RETAIL_CSPECIALEFFECTSDEF_DEF_OVERRIDES
+    // DEF48 opt-in (rows 0x00454629 CSpecialEffectsDef::CSpecialEffectsDef and its scalar deleting destructor 0x00454647): the other two
+    // overrides of CDefClassBase's pure slots, so the implicit default constructor and vftable 0x0123300C can be emitted (the class is not
+    // abstract): ?Transfer@CSpecialEffectsDef@@UAEXAAVCPersistContext@@@Z (slot 18; Ego_r.pdb + FableWin.pdb, 0x0045C8C3) and
+    // ?GetSizeofClass@CSpecialEffectsDef@@UAEKXZ (slot 20; FableWin.pdb, one PDB). Pair with FABLE_RETAIL_CSPECIALEFFECTSDEF_COPY
+    // (slot 19). Declarations only; no layout change. Default ctor and dtor stay implicit (R1).
+    virtual void Transfer(CPersistContext&);
+    virtual unsigned long GetSizeofClass();
+#endif
 #ifdef FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
     // Retail opt-in (chunk 782, row 0x007941D0): FableWin.pdb ?StatGetTypeName@CSpecialEffectsDef@@SI?AVCCharString@@XZ, inline (the
     // class-name literal GetSubDef<CSpecialEffectsDef> 0x00669580 builds for its lookup; the landed 0x00669580 body). Needs fable_string.h.

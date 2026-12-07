@@ -5,6 +5,10 @@
 //   0x0053FDE0 / AddParam(param) 0x0053FDB0, CCountedPointer<CAction>(CAction*) 0x0042AA29 / ReleaseData 0x00429160,
 //   list<CActionParam*>::push_back 0x0042B646, CSprite slot 145 SetGraphicIndex, CComponent slots 74 AddActionOnDropped /
 //   75 AddActionOnDroppedNowhere and CObserver slot 3 ObserveEvent (on the component's CObserver base, +4).
+// CActionParam ??_G copies (DEF49, R48-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27 / FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR opt-in(s) define the derived dtor inline, as retail's
+//   deleting destructors expand it (one CActionParam vftable store; 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #ifdef _MSC_VER
 #pragma optimize("s", on)
