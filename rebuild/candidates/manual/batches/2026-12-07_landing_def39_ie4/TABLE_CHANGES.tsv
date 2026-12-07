@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	?GetPlayerMode@CTCInventoryExperience@@UBE?AW4EPlayerMode@@XZ	0056e593	0057832d	CBase vftable 0x0124F108 slot 1 emitted by this run's row = the target's landed self (Ego_r + FableWin; no second spelling)
+add	?GetScreenType@CTCInventoryExperience@@UBE?AW4EScreenType@NHeroInformationScreens@@XZ	0056e597	0057832d	CBase vftable 0x0124F108 slot 2 emitted by this run's row = the target's landed self (Ego_r + FableWin; no second spelling)
+add	?IsInventoryScreen@CTCInventoryExperience@@UBE_NXZ	0057a260	0057832d	CBase vftable 0x0124F108 slot 3 emitted by this run's row = the target's landed self (Ego_r + FableWin; no second spelling)
+delete	??0CAnimatorList@@QAE@ABU?$CAllocator@VCSliderAnimator@@@@@Z	005792bf	0057832d	made-up row-local member type of the old 0x0057832D model (witness in this run); the port calls the target's new self (this run)
+add	??0?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAE@ABV?$allocator@VCSliderAnimator@@@1@@Z	005792bf	0057832d	the port's call of the Animators constructor: the target's new self (this run; std:: by template structure; no second spelling)

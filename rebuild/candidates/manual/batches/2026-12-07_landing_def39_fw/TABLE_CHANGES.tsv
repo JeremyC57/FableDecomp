@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+delete	?ProcessButtonBReleased@CTCInventoryBase_Retail@@QAEXXZ	005bc66f	005fd0b0	stand-in binder of the old row-local model of the witness (in this run); the port calls the target's PDB self (F38-2)
+delete	?CTCInventoryQuests_HelperB@@YIXPAVCTCInventoryQuests@@@Z	005bc66f	0061b5f0	made-up binder of the old free stand-in witness (in this run); the port calls the target's PDB self (F38-2)
+delete	@Tail_005bc66f@4	005bc66f	00576c39	made-up binder of the old extern "C" witness (in this run); the port calls the target's PDB self (F38-2)
+delete	@Helper_00576c0b@4	00576c0b	00576c39	made-up binder of the old extern "C" witness (in this run); the port calls the target's PDB self
+delete	?vfunc_83@CTCInventoryBase_Retail@@QAEXPAVCThing@@@Z	005bf4ed	005c2e82	stand-in binder of the old row-local model of the witness (in this run); the port calls the target's PDB self (F38-2)
+delete	?IsThing@CTCInventoryWeapons@@SI_NPAVCThing@@PAUCIntelligentPointer@@@Z	005cbdfa	005c2e82	made-up binder of the old row-local model of the witness (in this run); the port calls the target's new self (FableWin operator==<CThing>, this run)
+delete	?ConfiscateItems@CTCInventoryBase_Retail@@QAEXABUCItemVector@@@Z	005bfb01	005c99fd	stand-in binder of the old row-local model of the witness (in this run); the port calls the target's PDB self (F38-2)
+add	?ProcessExperienceActionAssign@CTCInventoryExperience@@QAEXXZ	00576c0b	00576c39	the port's call: the target's self (Ego_r + FableWin; no second spelling)
+add	??$?8VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z	005cbdfa	005c2e82	the port's two calls: the target's new self (this run; FableWin.pdb, one PDB; no second spelling)

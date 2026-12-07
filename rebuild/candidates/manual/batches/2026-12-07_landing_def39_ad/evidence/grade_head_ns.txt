@@ -1,0 +1,12 @@
+00579616   WARN STANDIN_LEAF ??1list_T_00579616@std@@QAE@XZ (catalog std::list<T_00579616>::~list; address-only name)
+00579616   RELOCATION_MATCH PASS   ~list
+005f8fe6   WARN STANDIN_LEAF ??1list_T_005f8fe6@std@@QAE@XZ (catalog std::list<T_005f8fe6>::~list; address-only name)
+005f8fe6   RELOCATION_MATCH PASS   ~list
+005fa0e7   WARN RELOC_NAME: ?AutoTinyFinishRead_005f9a7d@@YIXPAX0PAD@Z -> 005f9a7d labelled 'std::__destroy_aux'
+005fa0e7   RELOCATION_MATCH PASS   StdList_Dtor_005fa0e7
+005f3cfe   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+005f3cfe   WARN RELOC_NAME: ??1CAbilityComponentMap@@QAE@XZ -> 00579616 labelled 'std::list<T_00579616>::~list'
+005f3cfe   WARN RELOC_NAME: ??1CSpellCategoryComponentMap@@QAE@XZ -> 005f8fe6 labelled 'std::list<T_005f8fe6>::~list'
+005f3cfe   WARN RELOC_NAME: ??1CHeroAbilityDefEntryVector@@QAE@XZ -> 005fa0e7 labelled '_global::StdList_Dtor_005fa0e7'
+005f3cfe   RELOCATION_MATCH PASS   ~CTCInventoryAbilities
+EXIT 0

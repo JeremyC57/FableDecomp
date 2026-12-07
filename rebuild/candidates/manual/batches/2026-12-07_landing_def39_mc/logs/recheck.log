@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0072db90   RELOCATION_MATCH PASS   CTCInventoryMagic
+
+WINS: 1
+  0072db90 RELOCATION_MATCH CTCInventoryMagic::??0CTCInventoryMagic@@QAE@AAVCThing@@@Z

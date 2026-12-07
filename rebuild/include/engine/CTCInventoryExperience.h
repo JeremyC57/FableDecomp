@@ -132,6 +132,12 @@ public:
     void UpdateExperienceSpendLevelUp();                                   // 0x005721FA
     void ProcessExperienceActionAssign();                                  // 0x00576C0B
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_PROCESSBUTTONBRELEASED
+    // DEF39 opt-in (row 0x00576C39, F38-2): Ego_r.pdb + FableWin.pdb ?ProcessButtonBReleased@CTCInventoryExperience@@UAEXXZ (public, the
+    // override of NInventory::CTCInventoryBase slot 59, vtable 0x0124F11C slot 59 = 0x00576C39). Declaration only, no layout change.
+    // Needs FABLE_RETAIL_CTCINVENTORYBASE_VTABLE.
+    virtual void ProcessButtonBReleased();                                 // 59 0x00576C39
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDVALUES
     // NF79 opt-in (round 7, row 0x00574576 OpenInventoryOld): Ego_r.pdb + FableWin.pdb ?InitialiseExperienceSpendValues@CTCInventoryExperience@@QAEXXZ
     // (0x005724CD) and ?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ (0x0056F03D), public, out of line. Declarations only.

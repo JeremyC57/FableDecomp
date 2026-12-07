@@ -1,0 +1,14 @@
+005fd0b0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005fd0b0   HEADER_POLICY    -      ProcessButtonBReleased
+0061b5f0   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0061b5f0   HEADER_POLICY    -      ProcessButtonBReleased
+00576c39   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+00576c39   HEADER_POLICY    -      ProcessButtonBReleased
+005c2e82   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+005c2e82   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005c2e82   HEADER_POLICY    -      vfunc_83
+005c99fd   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005c99fd   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005c99fd   HEADER_POLICY    -      ConfiscateItems
+005cbdfa   LEAF_MISMATCH(@Is_94b330@8) PASS   IsCreatureAssignedToTask
+EXIT 0

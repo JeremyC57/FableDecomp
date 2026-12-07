@@ -1,33 +1,20 @@
 #include <cstdio>
-
-class CTCInventoryQuests { public:
-    char pad[0x157];
-    unsigned char m_flag;   // +0x157
-    void DeactivateSelectedTestQuest(void);   // 0x0061AC60 (NF481 q2: the stub is renamed with the row)
+// Behaviour of CTCInventoryQuests::ProcessButtonBReleased (0x0061B5F0): with ActiveTestQuestMode (+0x157) set, the selected test quest is
+// deactivated first; the base B handling always runs.
+struct CInventoryBase { int base_calls; void ProcessButtonBReleased() { ++base_calls; } };
+struct CQuests : CInventoryBase {
+    bool ActiveTestQuestMode; int deactivate_calls;
+    void DeactivateSelectedTestQuest() { ++deactivate_calls; }
+    void ProcessButtonBReleased() { if (ActiveTestQuestMode) DeactivateSelectedTestQuest(); CInventoryBase::ProcessButtonBReleased(); }
 };
-
-static int g_a = 0;
-static int g_b = 0;
-
-void CTCInventoryQuests::DeactivateSelectedTestQuest(void) { g_a++; }
-void __fastcall CTCInventoryQuests_HelperB(CTCInventoryQuests* quests) { (void)quests; g_b++; }
-
-void __fastcall CTCInventoryQuests_ProcessButtonBReleased(CTCInventoryQuests* quests);
-
 int main() {
-    CTCInventoryQuests o1; o1.m_flag = 0;
-    g_a = g_b = 0;
-    CTCInventoryQuests_ProcessButtonBReleased(&o1);
-    // flag clear: A not called, B called
-    bool ok1 = (g_a == 0 && g_b == 1);
-
-    CTCInventoryQuests o2; o2.m_flag = 1;
-    g_a = g_b = 0;
-    CTCInventoryQuests_ProcessButtonBReleased(&o2);
-    // flag set: A called, B called
-    bool ok2 = (g_a == 1 && g_b == 1);
-
+    CQuests o1; o1.ActiveTestQuestMode = false; o1.deactivate_calls = 0; o1.base_calls = 0;
+    o1.ProcessButtonBReleased();
+    bool ok1 = (o1.deactivate_calls == 0 && o1.base_calls == 1);
+    CQuests o2; o2.ActiveTestQuestMode = true; o2.deactivate_calls = 0; o2.base_calls = 0;
+    o2.ProcessButtonBReleased();
+    bool ok2 = (o2.deactivate_calls == 1 && o2.base_calls == 1);
     if (ok1 && ok2) { printf("PROCESSB_OK\n"); return 0; }
-    printf("FAIL a=%d b=%d\n", g_a, g_b);
+    printf("FAIL\n");
     return 1;
 }

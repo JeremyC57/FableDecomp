@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?g_QuickAccessChargeSlot@@3JA	0137ee78	0068e3c0	made-up global of the old row-local model of the witness (in this run); the port reads the private static ItemIndex
+delete	?g_QuickAccessChargeButton@@3JA	0137ee7c	0068e450	made-up global of the witness (in this run); the respell reads the private static ButtonIndex
+delete	?g_quickAccessChargeItem_0137ee78@@3JA	0137ee78	0068e4d0	made-up global of the old row-local model of the witness (in this run); the port reads ItemIndex
+delete	?g_quickAccessChargeSlot_0137ee7c@@3JA	0137ee7c	0068e4d0	made-up global of the old row-local model of the witness (in this run); the port reads ButtonIndex
+add	?ItemIndex@CInputProcessQuickAccessItems@@0JA	0137ee78	0068e3c0	Ego_d PUB32 data name (one PDB); the port's read (no second spelling once the made-up lines go); one line per (symbol, target): the run's other witnesses of this pair are not added (apply_table refuses a duplicate pair)
+add	?ButtonIndex@CInputProcessQuickAccessItems@@0JA	0137ee7c	0068e450	Ego_d PUB32 data name (one PDB); one line per (symbol, target): the run's other witnesses of this pair are not added (apply_table refuses a duplicate pair)

@@ -165,6 +165,23 @@ public:
     virtual ETCInterfaceType GetInterfaceType() const;  // slot 21, 0x005CC4DD
 public:
 #endif // FABLE_RETAIL_CTCINVENTORYWEAPONS_VSLOTS3
+#ifdef FABLE_RETAIL_CTCINVENTORYWEAPONS_ONITEMRETURNED
+// DEF39 opt-in (row 0x005C2E82, F38-2): Ego_r.pdb + FableWin.pdb ?OnItemReturnedToInventory@CTCInventoryWeapons@@MAEXAAVCThing@@@Z (protected,
+// the override of NInventory::CTCInventoryBase slot 83, vtable 0x01253FF4 slot 83 = 0x005C2E82). Declaration only, no layout change.
+// Needs FABLE_RETAIL_CTCINVENTORYBASE_VTABLE.
+protected:
+    virtual void OnItemReturnedToInventory(CThing& item);  // slot 83, 0x005C2E82
+public:
+#endif // FABLE_RETAIL_CTCINVENTORYWEAPONS_ONITEMRETURNED
+#ifdef FABLE_RETAIL_CTCINVENTORYWEAPONS_CONFISCATEITEMS
+// DEF39 opt-in (row 0x005C99FD, F38-2): Ego_r.pdb + FableWin.pdb
+// ?ConfiscateItems@CTCInventoryWeapons@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z (protected, the override
+// of NInventory::CTCInventoryBase slot 85, vtable 0x01253FF4 slot 85 = 0x005C99FD). Declaration only, no layout change. Needs
+// FABLE_RETAIL_CTCINVENTORYBASE_VTABLE.
+protected:
+    virtual void ConfiscateItems(const std::vector<NInventory::CItem>& items);  // slot 85, 0x005C99FD
+public:
+#endif // FABLE_RETAIL_CTCINVENTORYWEAPONS_CONFISCATEITEMS
 #ifdef FABLE_RETAIL_CTCINVENTORYWEAPONS_HISCREEN
 // agentFAM13 (2026-11-12): the NHeroInformationScreens::CBase overrides this declaration lacks (the secondary vtable at +0x130,
 // slots 0 GetScreenName / 1 GetPlayerMode / 2 GetScreenType / 3 IsInventoryScreen, engine/NHeroInformationScreens_CBase.h);

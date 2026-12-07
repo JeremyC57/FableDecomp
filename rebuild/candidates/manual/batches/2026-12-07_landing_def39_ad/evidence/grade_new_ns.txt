@@ -1,0 +1,10 @@
+00579616   WARN STANDIN_LEAF ??1?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@XZ (catalog std::list<T_00579616>::~list; names another function)
+00579616   RELOCATION_MATCH PASS   ~list
+005f8fe6   WARN STANDIN_LEAF ??1?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ (catalog std::list<T_005f8fe6>::~list; names another function)
+005f8fe6   RELOCATION_MATCH PASS   ~list
+005fa0e7   RELOCATION_MATCH PASS   StdList_Dtor_005fa0e7
+005f3cfe   WARN RELOC_NAME: ??1?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@XZ -> 00579616 labelled 'std::list<T_00579616>::~list'
+005f3cfe   WARN RELOC_NAME: ??1?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ -> 005f8fe6 labelled 'std::list<T_005f8fe6>::~list'
+005f3cfe   WARN RELOC_NAME: ??1?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAE@XZ -> 005fa0e7 labelled '_global::StdList_Dtor_005fa0e7'
+005f3cfe   RELOCATION_MATCH PASS   ~CTCInventoryAbilities
+EXIT 0

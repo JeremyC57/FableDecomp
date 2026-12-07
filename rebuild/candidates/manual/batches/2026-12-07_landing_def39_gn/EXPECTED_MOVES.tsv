@@ -1,0 +1,2 @@
+address	from	to	why
+005bfa44	split_unknown	split_fixable	the self is now the PDB spelling (with the 005bfd5e hand line); the outside binders of 005bfa8e (stand-in self) and 005bfb96 (wrong self, NAME_FIXES) remain

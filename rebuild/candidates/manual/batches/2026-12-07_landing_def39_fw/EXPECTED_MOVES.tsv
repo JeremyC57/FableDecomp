@@ -1,0 +1,10 @@
+address	from	to	why
+00576c0b	split_fixable	agree_pdb	the made-up @Helper_00576c0b@4 binder of witness 00576c39 is deleted (TABLE_CHANGES); only the PDB self remains
+00576c39	agree_unverified	agree_pdb	self respelt to the Ego_r + FableWin ?ProcessButtonBReleased@CTCInventoryExperience@@UAEXXZ
+005bc66f	split_fixable	agree_pdb	F38-2: the three outside stand-in binders (witnesses 005fd0b0 / 0061b5f0 / 00576c39, all in this run) are deleted; the ports bind the PDB self
+005bf4ed	split_fixable	agree_pdb	F38-2: the stand-in binder of witness 005c2e82 (this run) is deleted; the port binds the PDB self
+005bfb01	split_fixable	agree_pdb	F38-2: the stand-in binder of witness 005c99fd (this run) is deleted; the port binds the PDB self
+005c2e82	agree_unverified	agree_pdb	self respelt to the Ego_r + FableWin ?OnItemReturnedToInventory@CTCInventoryWeapons@@MAEXAAVCThing@@@Z (relabel.tsv)
+005c99fd	agree_unverified	agree_pdb	self respelt to the Ego_r + FableWin ?ConfiscateItems@CTCInventoryWeapons@@MAEXABV?$vector@...@Z
+005cbdfa	split_unknown	agree_pdb	self respelt to the FableWin (one PDB) operator==<CThing>; the made-up IsThing binder of witness 005c2e82 is deleted (relabel.tsv)
+0061b5f0	agree_unverified	agree_pdb	self respelt to the Ego_r + FableWin ?ProcessButtonBReleased@CTCInventoryQuests@@UAEXXZ

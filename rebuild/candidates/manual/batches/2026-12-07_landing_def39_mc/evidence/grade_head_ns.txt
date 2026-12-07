@@ -1,0 +1,2 @@
+0072db90   RELOCATION_MATCH PASS   CTCInventoryMagic
+EXIT 0

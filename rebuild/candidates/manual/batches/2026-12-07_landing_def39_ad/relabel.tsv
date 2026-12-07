@@ -1,0 +1,3 @@
+00579616	std::_Rb_tree<EHeroAbility,std::pair<const EHeroAbility,NUISystem::CComponent*>,std::_Select1st<std::pair<const EHeroAbility,NUISystem::CComponent*> >,std::less<EHeroAbility>,std::allocator<std::pair<const EHeroAbility,NUISystem::CComponent*> > >	~_Rb_tree
+005f8fe6	std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory,std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*>,std::_Select1st<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> >,std::less<CTCInventoryAbilities::EUISpellCategory>,std::allocator<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> > >	~_Rb_tree
+005fa0e7	std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >	~vector

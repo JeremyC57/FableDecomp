@@ -1,0 +1,5 @@
+0057832d   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0057832d   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0057832d   HEADER_POLICY    -      CTCInventoryExperience
+005792bf   LEAF_MISMATCH(?CircularListInitialize_005792bf@@YIPAPAXPAPAXPAX1@Z) PASS   CTCInventoryExperience_Constructor
+EXIT 0

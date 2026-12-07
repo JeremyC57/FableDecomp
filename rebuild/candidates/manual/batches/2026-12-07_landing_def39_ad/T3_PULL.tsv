@@ -1,0 +1,3 @@
+source	address	unit	reason
+nf334	0x005F3CFE	port	005f3cfe destructor family: binders call X_Destruct / ??_G row-stub stand-ins for the PDB destructor; flat shared header (vm=0); class port (NF334 D1)
+nf399	0x00579616	identity	two table names at one address: ??1CAbilityComponentMap@@QAE@XZ (witness 005f3cfe) and ??1?$_Rb_tree<EHeroAbility, pair<const EHeroAbility, NUISystem::CComponent*>, ...> (witness 0057846f); the second is right by the same E8 + E9 (0x0057985B ~map thunk) pattern as 0x005796AB; port 0x005F3CFE's caller model and delete the stand-in line.

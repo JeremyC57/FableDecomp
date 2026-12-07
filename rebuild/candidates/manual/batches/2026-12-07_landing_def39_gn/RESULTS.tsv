@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005bfa44	ACCEPT	GetAllNonEmptyInventoryItems	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@ABEXAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@_N@Z	narrow respell (R37-2 form): the CTCInventoryBase_Retail stand-in self becomes the Ego_r + FableWin private const NInventory::CTCInventoryBase member with the PDB vector<NInventory::CItem>& parameter; the 0x005BF97D binder kept (stand-in self there); strict headers + strict leaf RELOCATION_MATCH PASS (HEAD failed strict leaf only)

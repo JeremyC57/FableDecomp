@@ -1,0 +1,10 @@
+relsym: 6 objects, 0 problems, 0 vftables unbound at the retail address
+005fd0b0 new:  head: 
+0061b5f0 new:  head: 
+00576c39 new:  head: 
+005c2e82 new:       1 NOADDR  head:       1 NOADDR 
+005c99fd new:       3 NOADDR  head:       1 NOADDR 
+  GAINED 005c99fd ??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+  GAINED 005c99fd ?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+  GAINED 005c99fd ?GetDefGlobalIndex@CThing@@QBEKXZ
+005cbdfa new:  head: 

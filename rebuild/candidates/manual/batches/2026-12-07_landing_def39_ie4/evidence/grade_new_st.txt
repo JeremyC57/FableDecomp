@@ -1,0 +1,6 @@
+0057832d   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0057832d   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0057832d   HEADER_POLICY    -      CTCInventoryExperience
+005792bf   WARN STANDIN_LEAF ??0?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAE@ABV?$allocator@VCSliderAnimator@@@1@@Z (catalog CTCInventoryExperience_Constructor; names another function)
+005792bf   RELOCATION_MATCH PASS   CTCInventoryExperience_Constructor
+EXIT 0

@@ -1,0 +1,9 @@
+relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+0068e3c0 new:       3 EQ       5 NOADDR  head:       2 EQ       2 NOADDR 
+  GAINED 0068e3c0 ??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z
+  GAINED 0068e3c0 ?AddSLONG@CGameEvent@@QAEXJ@Z
+  GAINED 0068e3c0 ?GetPlayerNumber@CThing@@QBEKXZ
+  GAINED 0068e3c0 ?IsDead@CThing@@QBE_NXZ
+  GAINED 0068e3c0 ?SetPlayer@CGameEvent@@QAEXJ@Z
+0068e450 new:  head: 
+0068e4d0 new:  head: 

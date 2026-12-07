@@ -1,0 +1,7 @@
+0068e3c0   RELOCATION_MATCH PASS   CancelQuickAccessCharge
+0068e450   RELOCATION_MATCH PASS   Update
+0068e4d0   RELOCATION_MATCH PASS   Cleanup
+  0068e3c0 RELOCATION_MATCH CInputProcessQuickAccessItems::?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ
+  0068e450 RELOCATION_MATCH CInputProcessQuickAccessItems::?Update@CInputProcessQuickAccessItems@@UAEXAAVCProcessedInput@@@Z
+  0068e4d0 RELOCATION_MATCH CInputProcessQuickAccessItems::?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ
+EXIT 0

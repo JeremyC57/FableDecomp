@@ -1,0 +1,13 @@
+address	name	evidence
+005792bf	std::list<CSliderAnimator>::list	Landed self (std:: template structure), landing_def39_ie4
+00579616	std::_Rb_tree<EHeroAbility,std::pair<const EHeroAbility,NUISystem::CComponent*>,std::_Select1st<std::pair<const EHeroAbility,NUISystem::CComponent*> >,std::less<EHeroAbility>,std::allocator<std::pair<const EHeroAbility,NUISystem::CComponent*> > >::~_Rb_tree	Landed self (std:: template structure), landing_def39_ad
+00576c39	CTCInventoryExperience::ProcessButtonBReleased	Landed self (PDB), landing_def39_fw
+005bfa44	NInventory::CTCInventoryBase::GetAllNonEmptyInventoryItems	Landed self (PDB), landing_def39_gn
+005c2e82	CTCInventoryWeapons::OnItemReturnedToInventory	Landed self (PDB), landing_def39_fw
+005c99fd	CTCInventoryWeapons::ConfiscateItems	Landed self (PDB), landing_def39_fw
+005cbdfa	operator==<CThing>	Landed self (FableWin, one PDB), landing_def39_fw
+005f3cfe	CTCInventoryAbilities::~CTCInventoryAbilities	Landed self (PDB), landing_def39_ad
+005f8fe6	std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory,std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*>,std::_Select1st<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> >,std::less<CTCInventoryAbilities::EUISpellCategory>,std::allocator<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> > >::~_Rb_tree	Landed self (std:: template structure), landing_def39_ad
+005fa0e7	std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >::~vector	Landed self (FableWin, one PDB), landing_def39_ad
+0061b5f0	CTCInventoryQuests::ProcessButtonBReleased	Landed self (PDB), landing_def39_fw
+0068e450	CInputProcessQuickAccessItems::Update	Landed self (PDB), landing_def39_qa

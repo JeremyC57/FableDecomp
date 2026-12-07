@@ -1,0 +1,13 @@
+0068e3c0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+0068e3c0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0068e3c0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0068e3c0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0068e3c0   RELOCATION_MATCH PASS   CancelQuickAccessCharge
+0068e450   RELOCATION_MATCH PASS   Update
+0068e4d0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0068e4d0   WARN SHARED_HEADER_AVAILABLE CInputProcessQuickAccessItems (engine/CInputProcessQuickAccessItems.h)
+0068e4d0   RELOCATION_MATCH PASS   Cleanup
+  0068e3c0 RELOCATION_MATCH CInputProcessQuickAccessItems::?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ
+  0068e450 RELOCATION_MATCH CInputProcessQuickAccessItems::Update
+  0068e4d0 RELOCATION_MATCH CInputProcessQuickAccessItems::?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ
+EXIT 0

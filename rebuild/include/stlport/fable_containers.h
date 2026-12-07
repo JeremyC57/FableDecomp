@@ -1902,6 +1902,15 @@ public:
         _List_node<_Tp>* n=allocator<_List_node<_Tp> >().allocate(1);n->_M_next=n;n->_M_prev=n;return n;
     }
 #else
+#if defined(FABLE_RETAIL_STLP_LIST_BASE_CTOR_FORCEINLINE)
+    // Per-TU inline control (agent DEF39, 2026-12-07, row 0x005792BF list<CSliderAnimator>::list(const allocator_type&); like
+    // FABLE_RETAIL_STLP_VECTOR_DTOR_FORCEINLINE, inline budget): the default _List_base constructor body, expanded into list(a) in a size TU
+    // (retail `and dword ptr [esi],0 ; push 24h ; call malloc ; mov [eax],eax ; mov [eax+4],eax ; mov [esi],eax ; pop ecx`), where /Os
+    // otherwise calls it out of line. Same body as the default.
+    FABLE_FORCEINLINE _List_base(const _Alloc&) : _M_node(allocator<_List_node<_Tp> >(),0) {
+        _List_node<_Tp>* n=_M_node.allocate(1);n->_M_next=n;n->_M_prev=n;_M_node._M_data=n;
+    }
+#else
 #ifdef FABLE_RETAIL_STLP_LIST_BASE_CONVERT_ALLOCATOR
     // Retail opt-in (acctC agentC31, row 0x00601310 CTCInventoryMap::ConstructQuestsScreenPC): STLport 4.6 _list.h
     // `_List_base(const allocator_type& __a) : _M_node(_STLP_CONVERT_ALLOCATOR(__a, _Node), (_Node*)0)`, where for a compiler with
@@ -1920,6 +1929,7 @@ public:
     }
 #endif
 #endif
+#endif // FABLE_RETAIL_STLP_LIST_BASE_CTOR_FORCEINLINE
 #if defined(FABLE_RETAIL_SUBTITLE_LIST_BASE_PASS29)
     // Inline-budget: the list and its base both expand this destruction sequence at native 004046B0.
     FABLE_FORCEINLINE ~_List_base() { clear();_M_node.deallocate(_M_node._M_data,1); }

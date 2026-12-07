@@ -1,0 +1,5 @@
+address	note
+005bfa44	narrow port, not an in-place rename: class (CTCInventoryBase_Retail -> NInventory::CTCInventoryBase), namespace, access (private), const and the parameter type (row-local CItemVector -> std::vector<NInventory::CItem>) change; the callee binder is kept through the row-local CItemVector
+0068e450	in place on the existing shared-header model: two made-up globals become the class statics (one more existing header opt-in defined); full-self Leaf
+0072db90	one existing header opt-in added (FABLE_RETAIL_CTCINVENTORYMAGIC_PASS22_DTOR); leaf unchanged
+0057832d	narrow port: the secondary base becomes the shared header and three overrides are declared; two member types become their PDB types

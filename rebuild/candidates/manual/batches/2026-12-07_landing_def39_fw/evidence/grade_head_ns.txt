@@ -1,0 +1,24 @@
+005fd0b0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005fd0b0   RELOCATION_MATCH PASS   ProcessButtonBReleased
+0061b5f0   WARN SHARED_HEADER_AVAILABLE CTCInventoryQuests (engine/CTCInventoryQuests.h)
+0061b5f0   WARN RELOC_NAME: ?CTCInventoryQuests_HelperB@@YIXPAVCTCInventoryQuests@@@Z -> 005bc66f labelled 'NInventory::CTCInventoryBase::ProcessButtonBReleased'
+0061b5f0   RELOCATION_MATCH PASS   ProcessButtonBReleased
+00576c39   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+00576c39   RELOCATION_MATCH PASS   ProcessButtonBReleased
+005c2e82   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+005c2e82   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005c2e82   WARN RELOC_NAME: ?IsThing@CTCInventoryWeapons@@SI_NPAVCThing@@PAUCIntelligentPointer@@@Z -> 005cbdfa labelled 'CVillageTaskCarryCrate::IsCreatureAssignedToTask'
+005c2e82   WARN RELOC_NAME: ?vfunc_83@CTCInventoryBase_Retail@@QAEXPAVCThing@@@Z -> 005bf4ed labelled 'NInventory::CTCInventoryBase::OnItemReturnedToInventory'
+005c2e82   RELOCATION_MATCH PASS   vfunc_83
+005c99fd   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005c99fd   WARN SHARED_HEADER_AVAILABLE CTCInventoryWeapons (engine/CTCInventoryWeapons.h)
+005c99fd   RELOCATION_MATCH PASS   ConfiscateItems
+005cbdfa   WARN STANDIN_LEAF @Is_94b330@8 (catalog CVillageTaskCarryCrate::IsCreatureAssignedToTask; names another function)
+005cbdfa   RELOCATION_MATCH PASS   IsCreatureAssignedToTask
+  005fd0b0 RELOCATION_MATCH CTCInventoryMap::?ProcessButtonBReleased@CTCInventoryMap@@UAEXXZ
+  0061b5f0 RELOCATION_MATCH CTCInventoryQuests::ProcessButtonBReleased
+  00576c39 RELOCATION_MATCH CTCInventoryExperience::ProcessButtonBReleased
+  005c2e82 RELOCATION_MATCH CTCInventoryWeapons::?vfunc_83@CTCInventoryWeapons@@QAEXPAVCThing@@@Z
+  005c99fd RELOCATION_MATCH CTCInventoryWeapons::ConfiscateItems@CTCInventoryWeapons
+  005cbdfa RELOCATION_MATCH CVillageTaskCarryCrate::IsCreatureAssignedToTask
+EXIT 0

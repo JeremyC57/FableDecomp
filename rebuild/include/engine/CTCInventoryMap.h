@@ -299,6 +299,12 @@ public:
     virtual void CloseInventory();                                       // slot 31 0x005FCE60
     void ResetPrimitiveHandles();                                        // 0x005FC510
 #endif // FABLE_RETAIL_CTCINVENTORYMAP_CLOSEINVENTORY
+#ifdef FABLE_RETAIL_CTCINVENTORYMAP_PROCESSBUTTONBRELEASED
+// DEF39 opt-in (row 0x005FD0B0, F38-2): Ego_r.pdb + FableWin.pdb ?ProcessButtonBReleased@CTCInventoryMap@@UAEXXZ (public, the override of
+// NInventory::CTCInventoryBase slot 59, vtable 0x01257B88 = 0x005FD0B0). Declaration only (no layout change). Needs FABLE_RETAIL_CTCINVENTORYBASE_VTABLE.
+public:
+    virtual void ProcessButtonBReleased();                               // slot 59 0x005FD0B0
+#endif // FABLE_RETAIL_CTCINVENTORYMAP_PROCESSBUTTONBRELEASED
 #ifdef FABLE_RETAIL_CTCINVENTORYMAP_MINIMAPMARKERS
  public:
  // Ego_r.pdb 0x00652B10 / FableWin.pdb 0x02093750 ?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z (retail 0x00603000).

@@ -1,0 +1,4 @@
+address	from	to	why
+00579616	split_unknown	agree_std	self respelt to the STLport ~_Rb_tree (= the 0x0057846F binder); the made-up ??1CAbilityComponentMap@@QAE@XZ binder of 0x005F3CFE deleted
+005f8fe6	split_unknown	agree_std	self respelt to the STLport ~_Rb_tree; the made-up ??1CSpellCategoryComponentMap@@QAE@XZ binder of 0x005F3CFE deleted
+005fa0e7	split_unknown	agree_pdb	self respelt to the STLport ~vector<pair<long, CDefPointer<const CHeroAbilityDef> > > (measured agree_pdb); the made-up ??1CHeroAbilityDefEntryVector@@QAE@XZ binder of 0x005F3CFE deleted

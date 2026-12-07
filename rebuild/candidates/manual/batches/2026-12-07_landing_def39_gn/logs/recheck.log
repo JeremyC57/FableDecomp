@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005bfa44   RELOCATION_MATCH PASS   GetAllNonEmptyInventoryItems
+
+WINS: 1
+  005bfa44 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@ABEXAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@_N@Z

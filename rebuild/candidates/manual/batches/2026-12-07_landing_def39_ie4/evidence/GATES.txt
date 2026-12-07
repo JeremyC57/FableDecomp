@@ -1,0 +1,23 @@
+relsym: 2 objects, 1 problems, 0 vftables unbound at the retail address
+0057832d new:       2 EQ      28 NOADDR  head:      22 NOADDR 
+  GAINED 0057832d ??0?$_List_iterator@VCSliderAnimator@@U?$_Nonconst_traits@VCSliderAnimator@@@std@@@std@@QAE@XZ
+  GAINED 0057832d ??0?$allocator@VCSliderAnimator@@@std@@QAE@XZ
+  GAINED 0057832d ??0_List_iterator_base@std@@QAE@XZ
+  GAINED 0057832d ??1?$_List_base@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAE@XZ
+  GAINED 0057832d ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCSliderAnimator@@@std@@U12@V?$allocator@U?$_List_node@VCSliderAnimator@@@std@@@2@@std@@QAE@XZ
+  GAINED 0057832d ??1?$allocator@U?$_List_node@VCSliderAnimator@@@std@@@std@@QAE@XZ
+  GAINED 0057832d ??1?$allocator@VCSliderAnimator@@@std@@QAE@XZ
+  GAINED 0057832d ??1?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAE@XZ
+  GAINED 0057832d ?clear@?$_List_base@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAEXXZ
+  GAINED 0057832d ?deallocate@?$allocator@U?$_List_node@VCSliderAnimator@@@std@@@std@@QAEXPAU?$_List_node@VCSliderAnimator@@@2@I@Z
+005792bf new:       2 EQ       8 NOADDR  head: 
+  GAINED 005792bf ??0?$_List_base@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAE@ABV?$allocator@VCSliderAnimator@@@1@@Z
+  GAINED 005792bf ??0?$_STLP_alloc_proxy@PAU?$_List_node@VCSliderAnimator@@@std@@U12@V?$allocator@U?$_List_node@VCSliderAnimator@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCSliderAnimator@@@std@@@1@PAU?$_List_node@VCSliderAnimator@@@1@@Z
+  GAINED 005792bf ??0?$allocator@U?$_List_node@VCSliderAnimator@@@std@@@std@@QAE@ABV01@@Z
+  GAINED 005792bf ??0?$allocator@U?$_List_node@VCSliderAnimator@@@std@@@std@@QAE@XZ
+  GAINED 005792bf ??1?$_List_base@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAE@XZ
+  GAINED 005792bf ??1?$_STLP_alloc_proxy@PAU?$_List_node@VCSliderAnimator@@@std@@U12@V?$allocator@U?$_List_node@VCSliderAnimator@@@std@@@2@@std@@QAE@XZ
+  GAINED 005792bf ??1?$allocator@U?$_List_node@VCSliderAnimator@@@std@@@std@@QAE@XZ
+  GAINED 005792bf ?allocate@?$allocator@U?$_List_node@VCSliderAnimator@@@std@@@std@@QAEPAU?$_List_node@VCSliderAnimator@@@2@IPBX@Z
+  GAINED 005792bf ?clear@?$_List_base@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAEXXZ
+  GAINED 005792bf ?deallocate@?$allocator@U?$_List_node@VCSliderAnimator@@@std@@@std@@QAEXPAU?$_List_node@VCSliderAnimator@@@2@I@Z

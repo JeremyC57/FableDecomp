@@ -1,0 +1,3 @@
+id	address	flag	evidence
+F39-1	0072db90 / 0072dbe0	R38-5: the 97-byte ANY copy in 0x0072DB90's object and 0x0072DBE0's NODUPLICATES definition of ??1CTCInventoryMagic@@UAE@XZ make VC7.1 link.exe fail LNK2005 in both orders, so no link order could keep retail's bytes; fixed at the source in runs/mc (other rows that emit an implicit ~CTCInventoryMagic copy were not censused)	runs/mc/evidence/LINK_ctor_dtor_HEAD.txt, COMDAT.txt
+F39-2	0057832d	F38-3 second half: a virtual dtor on the narrow primary model emits a framed ??_G (the TU's optimize("y", off)), NEQ vs retail 0x0057A28B; the primary port must model the ctor's frame differently or keep ??_G out of the TU	runs/ie4/README.md (probe x/ie3)

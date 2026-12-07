@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00579616   RELOCATION_MATCH PASS   ~_Rb_tree
+005f3cfe   RELOCATION_MATCH PASS   ~CTCInventoryAbilities
+005f8fe6   RELOCATION_MATCH PASS   ~_Rb_tree
+005fa0e7   RELOCATION_MATCH PASS   ~vector
+
+WINS: 4
+  00579616 RELOCATION_MATCH std::_Rb_tree<EHeroAbility,std::pair<const EHeroAbility,NUISystem::CComponent*>,std::_Select1st<std::pair<const EHeroAbility,NUISystem::CComponent*> >,std::less<EHeroAbility>,std::allocator<std::pair<const EHeroAbility,NUISystem::CComponent*> > >::??1?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@XZ
+  005f3cfe RELOCATION_MATCH CTCInventoryAbilities::??1CTCInventoryAbilities@@UAE@XZ
+  005f8fe6 RELOCATION_MATCH std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory,std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*>,std::_Select1st<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> >,std::less<CTCInventoryAbilities::EUISpellCategory>,std::allocator<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> > >::??1?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ
+  005fa0e7 RELOCATION_MATCH std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >::??1?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAE@XZ

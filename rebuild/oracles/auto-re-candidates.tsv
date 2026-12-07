@@ -2980,7 +2980,7 @@ address	name	length	bytes
 005f9f14	std::vector<CDefPointer<CHeroAbilityDef const>,std::allocator<CDefPointer<CHeroAbilityDef const>>>::~vector	35	51568bf18b56048b0e8d44240750e878f4ffff8b3685f6740756e8e14a6000595e59c3
 005f9f37	_global::StdList_Dtor_005f9f37	35	51568bf18b56048b0e8d44240750e855f4ffff8b3685f6740756e8be4a6000595e59c3
 005fa018	_global::StdList_Dtor_005fa018	35	51568bf18b56048b0e8d44240750e852faffff8b3685f6740756e8dd496000595e59c3
-005fa0e7	_global::StdList_Dtor_005fa0e7	35	51568bf18b56048b0e8d44240750e883f9ffff8b3685f6740756e80e496000595e59c3
+005fa0e7	std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >::~vector	35	51568bf18b56048b0e8d44240750e883f9ffff8b3685f6740756e80e496000595e59c3
 0065605f	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> >::_M_clear	35	51568bf18b56048b0e8d44240750e8de97deff8b3685f6740756e896895a00595e59c3
 006568cf	_global::StdList_Dtor_006568cf	35	51568bf18b56048b0e8d44240750e8eea2deff8b3685f6740756e826815a00595e59c3
 00593235	_global::RbTree_Clear_00593235	41	568bf1837e0400741e8b06ff7004e886f9ffff8b068940088b06836004008b0689400c836604005ec3
@@ -9921,7 +9921,7 @@ address	name	length	bytes
 004e81fb	std::_Rb_tree<EDamageAttribute, std::pair<EDamageAttribute const, CHeroStatIncreaseData>, std::_Select1st<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>, std::less<EDamageAttribute>, std::allocator<std::pair<EDamageAttribute const, CHeroStatIncreaseData>>>::~_Rb_tree	23	568bf1e846f5ffff8b3685f6740756e805687100595ec3
 004eb98f	std::list<T_004eb98f>::~list	23	568bf1e87bc8ffff8b3685f6740756e871307100595ec3
 0053c965	std::_List_base<std::pair<long, long>, std::allocator<std::pair<long, long>>>::~_List_base	23	568bf1e83cffffff8b3685f6740756e89b206c00595ec3
-00579616	std::list<T_00579616>::~list	23	568bf1e835fdffff8b3685f6740756e8ea536800595ec3
+00579616	std::_Rb_tree<EHeroAbility,std::pair<const EHeroAbility,NUISystem::CComponent*>,std::_Select1st<std::pair<const EHeroAbility,NUISystem::CComponent*> >,std::less<EHeroAbility>,std::allocator<std::pair<const EHeroAbility,NUISystem::CComponent*> > >::~_Rb_tree	23	568bf1e835fdffff8b3685f6740756e8ea536800595ec3
 0057988c	std::list<T_0057988c>::~list	23	568bf1e82ffdffff8b3685f6740756e874516800595ec3
 00579faa	std::_Rb_tree<EHeroTrainableStatType,std::pair<const EHeroTrainableStatType,SExpSpendUndo>,std::_Select1st<std::pair<const EHeroTrainableStatType,SExpSpendUndo> >,std::less<EHeroTrainableStatType>,std::allocator<std::pair<const EHeroTrainableStatType,SExpSpendUndo> > >::~_Rb_tree	23	568bf1e8f1feffff8b3685f6740756e8564a6800595ec3
 00579fc1	std::list<T_00579fc1>::~list	23	568bf1e803ffffff8b3685f6740756e83f4a6800595ec3
@@ -11988,7 +11988,7 @@ address	name	length	bytes
 0059b098	std::_Rb_tree<FRONTEND_SCREEN,std::pair<const FRONTEND_SCREEN,NUISystem::CComponent*>,std::_Select1st<std::pair<const FRONTEND_SCREEN,NUISystem::CComponent*> >,std::less<FRONTEND_SCREEN>,std::allocator<std::pair<const FRONTEND_SCREEN,NUISystem::CComponent*> > >::~_Rb_tree	23	568bf1e88afeffff8b3685f6740756e868396600595ec3
 005b2847	std::list<T_005b2847>::~list	23	568bf1e852f9ffff8b3685f6740756e8b9c16400595ec3
 005d864b	std::list<T_005d864b>::~list	23	568bf1e8c4feffff8b3685f6740756e8b5636200595ec3
-005f8fe6	std::list<T_005f8fe6>::~list	23	568bf1e8a2f8ffff8b3685f6740756e81a5a6000595ec3
+005f8fe6	std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory,std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*>,std::_Select1st<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> >,std::less<CTCInventoryAbilities::EUISpellCategory>,std::allocator<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> > >::~_Rb_tree	23	568bf1e8a2f8ffff8b3685f6740756e81a5a6000595ec3
 005f900a	std::_List_base<CWideString, std::allocator<CWideString>>::~_List_base	23	568bf1e86bfbffff8b3685f6740756e8f6596000595ec3
 00cd31d2	std::_Rb_tree<CCharString,std::pair<CCharString const ,EScriptActiveStatus>,std::_Select1st<std::pair<CCharString const ,EScriptActiveStatus>>,std::less<CCharString>,std::allocator<std::pair<CCharString const ,EScriptActiveStatus>>>::~_Rb_tree	23	568bf1e8b1fbffff8b3685f6740756e82eb8f2ff595ec3
 004da4c2	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e83245720085ff598bf775e65f5e5bc20400
@@ -13002,7 +13002,7 @@ address	name	length	bytes
 00686a70	CTCBase::GetWorld	9	a11c8a3b018b4024c3
 00686a80	CTCBase::PeekWorld	9	a11c8a3b018b4024c3
 0073a680	CTCCreatureModeManager::CModeBase::GetWorld	9	a11c8a3b018b4024c3
-005cbdfa	CVillageTaskCarryCrate::IsCreatureAssignedToTask	21	568bf18bcae84c5d430033c93bf00f94c18ac15ec3
+005cbdfa	_global::operator==<CThing>	21	568bf18bcae84c5d430033c93bf00f94c18ac15ec3
 00654cb9	operator==<CThingPhysical const>	21	568bf18bcae88dce3a0033c93bf00f94c18ac15ec3
 0084a950	CVillageTaskCarryCrate::IsCreatureAssignedToTask	21	568bf18bcae8f6711b0033c93bf00f94c18ac15ec3
 00933250	_global::operator==<CThingPlayerCreature>	21	568bf18bcae8f6e80c0033c93bf00f94c18ac15ec3
@@ -14319,7 +14319,7 @@ address	name	length	bytes
 004db72d	ListNode_InitSelfLinked_14	27	568bf18326006a14e8d432720089008940048906598bc65ec20400
 0053c94a	std::_List_base<std::pair<long, long>, std::allocator<std::pair<long, long>>>::_List_base	27	568bf18326006a10e8b7206c0089008940048906598bc65ec20400
 0053c9a1	_global::StdList_Ctor_0053c9a1	27	568bf18326006a0ce860206c0089008940048906598bc65ec20400
-005792bf	CTCInventoryExperience_Constructor	27	568bf18326006a24e84257680089008940048906598bc65ec20400
+005792bf	std::list<CSliderAnimator>::list	27	568bf18326006a24e84257680089008940048906598bc65ec20400
 0057fda2	CTCHeroStats_Constructor	27	568bf18326006a20e85fec670089008940048906598bc65ec20400
 005931da	DoublyLinkedList_InitHead	27	568bf18326006a0ce827b8660089008940048906598bc65ec20400
 0059326d	_global::StdList_Ctor_0059326d	27	568bf18326006a10e894b7660089008940048906598bc65ec20400
@@ -30422,7 +30422,7 @@ address	name	length	bytes
 005bf482	NInventory::CTCInventoryBase::GetAllItems	33	56578bf98b7720eb0eff74240c8bcee830feffff83c62c3b772475ed5f5ec20400
 005bf8cb	NInventory::CTCInventoryBase::InitialiseInventoryWithItems	79	558bec515153568b75088b460457894df88b0e2bc16a14995bf7fb33ff897dfc85c076248d040f8b4df850e8a8fbffff8b0e8b46042bc16a14995bf7fbff45fc83c7143945fc72dc5f5e5bc9c20400
 005bf91a	NInventory::CTCInventoryBase::ReturnAllConfiscatedItems	79	5356578bf98db7ac0000008b46042b066a149959f7f933db85c076235533ed8b0603c5508bcfe85efbffff8b46042b066a149959f7f94383c5143bd872e15dff76048bceff36e8672500005f5e5bc3
-005bfa44	CTCInventoryBase::GetAllNonEmptyInventoryItems	37	56578bf98b7720eb12ff7424108bceff742410e821ffffff83c62c3b772475e95f5ec20800
+005bfa44	NInventory::CTCInventoryBase::GetAllNonEmptyInventoryItems	37	56578bf98b7720eb12ff7424108bceff742410e821ffffff83c62c3b772475e95f5ec20800
 005bfa69	CTCInventoryBase::GetAllInventoryItemsOfType	37	56578bf98b7720eb12ff7424108bceff742410e834ffffff83c62c3b772475e95f5ec20800
 005bfa8e	CTCInventoryBase::ConfiscateAllItems	56	558bec83ec0c33c0568945f48945f88945fc6a018d45f4508bf1e897ffffff8b068d4df4518bceff90540100008d4df4e86d2300005ec9c3
 005bfac6	CTCInventoryBase::ConfiscateAllItemsOfType	59	558bec83ec0c33c0568945f48945f88945fc8d45f450ff75088bf1e883ffffff8b068d4df4518bceff90540100008d4df4e8342300005ec9c20400
@@ -30634,7 +30634,7 @@ address	name	length	bytes
 0059d9c2	CTCInventoryTrade::ApplyHairCard	78	558bec51568b71046a5e8d4e20e80c34e7ff84c074338d45fc83c644508bcec745fc5e000000e83316e7ff8b76043bc6740583385e7e028bc68b4d088b4004ff71288bc8e8458f16005ec9c20400
 005c2aa9	std::vector<NInventory::CItem>::resize	47	558bec83ec1433c08945ec8945f08945f48945f88945fc8d45ec50ff7508e847ffffff8d4df4e8ebd9ffffc9c20400
 005c2e02	CTCInventoryWeapons::OnItemHighlighted	27	56ff7424088bf1e8b296ffffff7424088bcee8149fffff5ec20400
-005c2e82	CTCInventoryWeapons::vfunc_83	89	56578b7c240c8bf18d96340100008bcfe8638f000084c075328d96410100008bcfe8528f000084c075210fb7878c0000003b866001000074123b8664010000740a578bcee822c6ffffeb096a018bcfe81a5ef0ff5f5ec20400
+005c2e82	CTCInventoryWeapons::OnItemReturnedToInventory	89	56578b7c240c8bf18d96340100008bcfe8638f000084c075328d96410100008bcfe8528f000084c075210fb7878c0000003b866001000074123b8664010000740a578bcee822c6ffffeb096a018bcfe81a5ef0ff5f5ec20400
 005c30d3	CTCInventoryWeapons::RefreshActiveWeaponData	71	568bf1578dbe340100008bcfe85c92f0ff84c0740f8bcfe861ea4300508bcee81dc3ffff8dbe410100008bcfe83c92f0ff84c0740f8bcfe841ea4300508bcee8fdc2ffff5f5ec3
 005c9962	CTCInventoryWeapons::RefreshSheathedWeapons	92	558bec515153568b7104894dfc6a298d4e2033dbe86574e4ff84c074268d45f883c644508bcec745f829000000e81ccce6ff8b76043bc674058338297e028bc68b5804807b0c008b4dfc5e5b7407e84ce7ffffc9c3e870bbffffc9c3
 005c99be	CTCInventoryWeapons::GetTimeWieldedWeapon	63	558bec83ec0c568d45f450ff750833f68975f48975f88975fce88d60ffff8b45f43b45f8740a8b40083bc674038b70108d4df4e83a84ffff8bc65ec9c20400

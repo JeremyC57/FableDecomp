@@ -29,6 +29,15 @@
 //   0x0056EEF6), declared on the row-local CBase model and the class (was a shared `v00` that emitted the made-up this-adjustor thunk
 //   ?v00@CTCInventoryExperience@@WBDA@AEXXZ). The list keeps its stand-in (0x005792BF HELD). Narrow (R37-2): the row-local
 //   CTCInventoryBase / CBase / CTCInventoryExperience models stay.
+// Port (agent DEF39, 2026-12-07, F38-3 first half): the secondary base is the shared engine/NHeroInformationScreens_CBase.h
+//   (_ORIGINAL_MEMBERS_PASS22: both PDBs' CBase with its four virtuals and the out-of-line CBase() 0x0066E734), and the class declares
+//   the other three CBase overrides (Ego_r + FableWin ?GetPlayerMode@CTCInventoryExperience@@UBE?AW4EPlayerMode@@XZ 0x0056E593,
+//   ?GetScreenType@CTCInventoryExperience@@UBE?AW4EScreenType@NHeroInformationScreens@@XZ 0x0056E597, ?IsInventoryScreen@CTCInventoryExperience@@UBE_NXZ
+//   0x0057A260, each the target's landed self), so the emitted CBase vftable 0x0124F108 has retail's four slots (was 1, RETAIL_LONGER).
+//   The primary table keeps its narrow one-slot model (`v00`, F38-3 second half: HELD).
+// Port (agent DEF39, 2026-12-07): Animators +0x1A4 / AnimIt +0x1A8 are their Ego_r.pdb types std::list<CSliderAnimator> / its iterator
+//   (stlport/fable_containers.h, engine/CSliderAnimator.h); the list constructor is an explicit-specialization declaration (the self 0x005792BF
+//   gets in this run), so the made-up CAnimatorList / CAnimatorIterator models and their ??0CAnimatorList binder go.
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
 #include "rebuild_abi.h"
@@ -55,12 +64,8 @@ struct CTCInventoryBase {
     unsigned char _base[0x12c];                             // +0x04 .. +0x130
     CTCInventoryBase(CThing* thing);                        // 0x005BFF07
 };
-namespace NHeroInformationScreens {
-class CBase { public:                                              // vtable 0x0123A3E0
-    virtual CWideString GetScreenName() const;                     // slot 0 (pure in the shared header)
-    CBase();                                                // 0x0066E734
-};
-}
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#include "engine/NHeroInformationScreens_CBase.h"                  // vtable 0x0123A3E0: slots 0..2 pure, 3 IsInventoryScreen; CBase() 0x0066E734
 
 
 template <class T> struct CAllocator { CAllocator() { } };
@@ -77,16 +82,8 @@ template <class T> struct CVectorBase {                     // STLport _Vector_b
 template <class T> struct CVector : CVectorBase<T> {        // STLport vector (release: 0xc bytes)
     explicit CVector(const CAllocator<T>& a = CAllocator<T>()) : CVectorBase<T>(a) { }
 };
-class CSliderAnimator;
-struct SAnimatorNode;
-struct CAnimatorList {                                      // STLport list<CSliderAnimator> (release: node pointer)
-    SAnimatorNode* _M_node;
-    explicit CAnimatorList(const CAllocator<CSliderAnimator>& a = CAllocator<CSliderAnimator>());   // 0x005792BF
-};
-struct CAnimatorIterator {
-    SAnimatorNode* _M_node;
-    CAnimatorIterator() { }
-};
+#include "engine/CSliderAnimator.h"
+template<> std::list<CSliderAnimator>::list(const std::allocator<CSliderAnimator>&);   // 0x005792BF
 class CEnginePrimitiveHandle { public: long Handle; };
 struct ExperienceSpendEvent { bool enable; bool initiate; long time; };
 struct ExperienceSpendInfo { long currentSpend; long initialSpend; long levelUpSpend; };
@@ -102,8 +99,8 @@ class CTCInventoryExperience : public CTCInventoryBase, public NHeroInformationS
     CVector<CEnginePrimitiveHandle> ExperienceAbilityMagicPrimitiveHandles; // +0x188
     CVector<CEnginePrimitiveHandle> ExperiencePureMagicPrimitiveHandles;    // +0x194
     bool OpenedExperienceSpending;                                          // +0x1A0
-    CAnimatorList Animators;                                                // +0x1A4
-    CAnimatorIterator AnimIt;                                               // +0x1A8
+    std::list<CSliderAnimator> Animators;                                   // +0x1A4
+    std::list<CSliderAnimator>::iterator AnimIt;                            // +0x1A8
     long OrigGeneral;                                                       // +0x1AC
     long OrigStrength;                                                      // +0x1B0
     long OrigSkill;                                                         // +0x1B4
@@ -137,6 +134,9 @@ class CTCInventoryExperience : public CTCInventoryBase, public NHeroInformationS
     long PointsWill;                                                        // +0x26C
     virtual void v00();
     virtual CWideString GetScreenName() const;                              // CBase slot 0, 0x0056EEF6
+    virtual EPlayerMode GetPlayerMode() const;                              // CBase slot 1, 0x0056E593
+    virtual NHeroInformationScreens::EScreenType GetScreenType() const;     // CBase slot 2, 0x0056E597
+    virtual bool IsInventoryScreen() const;                                 // CBase slot 3, 0x0057A260
     CTCInventoryExperience(CThing& thing);
 };
 

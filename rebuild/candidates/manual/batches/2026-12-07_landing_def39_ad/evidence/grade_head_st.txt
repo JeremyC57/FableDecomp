@@ -1,0 +1,6 @@
+00579616   LEAF_MISMATCH(??1list_T_00579616@std@@QAE@XZ) PASS   ~list
+005f8fe6   LEAF_MISMATCH(??1list_T_005f8fe6@std@@QAE@XZ) PASS   ~list
+005fa0e7   LEAF_MISMATCH(?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z) PASS   StdList_Dtor_005fa0e7
+005f3cfe   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+005f3cfe   HEADER_POLICY    -      ~CTCInventoryAbilities
+EXIT 0

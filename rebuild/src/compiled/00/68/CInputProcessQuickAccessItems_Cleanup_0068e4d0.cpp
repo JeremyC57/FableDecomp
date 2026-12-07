@@ -1,31 +1,32 @@
-// CInputProcessQuickAccessItems::Cleanup() -- when the player (+0x18) is in mode 0x1c (CPlayer::HasMode @ 0x00634160) and a quick-access charge is pending (0x0137EE78 != -1), cancel it (0x0068E3C0) and reset both global charge words (0x0137EE78 / 0x0137EE7C) to -1
+// CInputProcessQuickAccessItems::Cleanup() -- when the player (MyPlayer +0x18) is charging a quick-access item (PLAYER_MODE_CHARGE_QUICK_ACCESS,
+//   CPlayer::HasMode @ 0x00634160) and a charge is pending (ItemIndex != -1), cancel it (0x0068E3C0) and reset both indices
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0068E4D0, length 64 bytes.
 // Leaf: ?Cleanup@CInputProcessQuickAccessItems@@UAEXXZ
 // Shape: `this` in esi, `cmp dword ptr [g],-1`, two global stores.
-// Naming (WN1C wfn1, 2026-12-01): the callee 0x0068E3C0 binds its Ego_r.pdb / FableWin.pdb spelling
-//   ?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ (private, as engine/CInputProcessQuickAccessItems.h _UPDATE declares
-//   it); was the public ...@@QAEXXZ. Access-only respell in the row-local model (R522-7): no layout change.
-extern long g_quickAccessChargeItem_0137ee78;      // 0x0137EE78
-extern long g_quickAccessChargeSlot_0137ee7c;      // 0x0137EE7C
+// Port (agent DEF39, 2026-12-07, landing def38 skipped adds): onto engine/CInputProcessQuickAccessItems.h (_INPUTPROCESS_VTABLE: Cleanup slot 3;
+//   _UPDATE: the private CancelQuickAccessCharge, AAE; _PROCESS_PASS26: the private statics) and engine/CInputProcessGameBase.h / CPlayer.h
+//   (MyPlayer, HasMode); was a row-local CInputProcessQuickAccessItems model with the made-up globals ?g_quickAccessChargeItem_0137ee78@@3JA /
+//   ?g_quickAccessChargeSlot_0137ee7c@@3JA. The globals 0x0137EE78 / 0x0137EE7C are ?ItemIndex@CInputProcessQuickAccessItems@@0JA /
+//   ?ButtonIndex@CInputProcessQuickAccessItems@@0JA (Ego_d PUB32 data names, one PDB; the landed ProcessInput 0x0068E510 binds the same two).
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_INPUTPROCESS
+#define FABLE_RETAIL_INPUTPROCESS_VTABLE
+#define FABLE_RETAIL_CAINPUTPROCESS_ADDTOINTERFACE
+#define FABLE_RETAIL_CAINPUTPROCESS_INIT
+#define FABLE_RETAIL_CINPUTPROCESSQUICKACCESSITEMS_UPDATE
+#define FABLE_RETAIL_CINPUTPROCESSQUICKACCESSITEMS_PROCESS_PASS26
+#include "fable_compiler.h"
 #include "engine/EPlayerMode.h"
-class CPlayer { public:
-    bool HasMode(EPlayerMode mode) const;                       // 0x00634160 ?HasMode@CPlayer@@QBE_NW4EPlayerMode@@@Z (agentNF16)
-};
-class CInputProcessQuickAccessItems { public:
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
-    unsigned char _pad04[0x14];
-    CPlayer*      m_pPlayer;                       // +0x18
-private:
-    void CancelQuickAccessCharge();                // 0x0068E3C0
-public:
-    virtual void Cleanup();
-};
+#include "engine/CPlayer.h"
+#include "engine/CInputProcessGameBase.h"
+class CInputEvent;
+#include "engine/CInputProcessQuickAccessItems.h"
 
 void CInputProcessQuickAccessItems::Cleanup()
 {
-    if (m_pPlayer->HasMode((EPlayerMode)0x1c) && g_quickAccessChargeItem_0137ee78 != -1) {
+    if (MyPlayer->HasMode(PLAYER_MODE_CHARGE_QUICK_ACCESS) && ItemIndex != -1) {
         CancelQuickAccessCharge();
-        g_quickAccessChargeItem_0137ee78 = -1;
-        g_quickAccessChargeSlot_0137ee7c = -1;
+        ItemIndex = -1;
+        ButtonIndex = -1;
     }
 }

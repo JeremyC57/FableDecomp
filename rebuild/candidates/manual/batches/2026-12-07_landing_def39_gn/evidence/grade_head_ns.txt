@@ -1,0 +1,2 @@
+005bfa44   RELOCATION_MATCH PASS   GetAllNonEmptyInventoryItems
+EXIT 0

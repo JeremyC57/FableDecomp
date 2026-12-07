@@ -1,0 +1,8 @@
+0072db90.obj ??_7CTCInventoryMagic@@6BCBase@NHeroInformationScreens@@@ retail 012668d8 slots 4 OK notes 0
+0072db90.obj ??_7CTCInventoryMagic@@6BCTCInventoryBase@NInventory@@@ retail 012668ec slots 86 BAD notes 0
+  0 OK 0072dd30 ??_ECTCInventoryMagic@@UAEPAXI@Z ??_G bytes EQ (30)
+  11 BAD 0072dac0 ?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@UAEXABVCEnginePrimitivePrepareInfo@@@Z want ?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@QAEXPAUCViewport@@@Z
+  12 BAD 005bfb96 ?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z want ?Copy@CTCInventoryBase;?Copy@CTCInventoryBase@@QAEXPBVCTCBase@@@Z;?Copy@CTCInventoryBase@@UAEXPBU1@@Z;?Copy@CTCInventoryBase@NInventory@@UAEXPBV12@@Z
+  33 BAD 0072dd10 ?OnItemSelected@CTCInventoryMagic@@UAEXJAA_N@Z want _Clear@8
+  77 BAD 0057a233 ?ConstructScreen@CTCInventoryBase@NInventory@@UAEPAVCComponent@NUISystem@@PAV34@@Z want ?ConstructScreen@CTCInventoryBase@@QAEHH@Z
+GATE2 BAD

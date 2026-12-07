@@ -46,7 +46,6 @@ T1	standin_alias	CBankFileAsync	2	4	engine/CBankFileAsync.h	009d5f80 009d6490
 T1	standin_alias	CCharString	2	4		0099efe0 0099f2e0
 T1	standin_alias	CChunkedFileSuperChunk	2	2	engine/CChunkedFileSuperChunk.h	00aa8400 0129e4f0
 T1	standin_alias	CCompressorZlib	2	2	engine/CCompressorZlib.h	00a3aa40 01245974
-T1	standin_alias	CCreatureAction_StrafeForward	2	2	engine/CCreatureAction_StrafeForward.h	008bfce0 008bfd00
 T1	standin_alias	CDynamicObjectHeap	2	1	engine/CDynamicObjectHeap.h	00b48d40 012a20f0
 T1	standin_alias	CEngineInternalPrimitiveAnimatedMesh	2	2	engine/CEngineInternalPrimitiveAnimatedMesh.h	00bd2920 00bd9250
 T1	standin_alias	CEngineSkyRenderer	2	1	engine/CEngineSkyRenderer.h	00b64550 00b66190
@@ -88,24 +87,16 @@ T1	standin_alias	CCombatAbilityData	1	1	engine/CCombatAbilityData.h	01232484
 T1	standin_alias	CCombatActionBase	1	1	engine/CCombatActionBase.h	0062f3b0
 T1	standin_alias	CCombatAction_GenericStrikeResponseBase	1	1	engine/CCombatAction_GenericStrikeResponseBase.h	006f83c0
 T1	standin_alias	CCombatManager	1	1	engine/CCombatManager.h	006eae20
-T1	standin_alias	CCombatSequenceBase	1	1	engine/CCombatSequenceBase.h	008b0650
 T1	standin_alias	CConsole	1	1	engine/CConsole.h	009eaf80
 T1	standin_alias	CConsoleCommandBase	1	1	engine/CConsoleCommandBase.h	0122e638
 T1	standin_alias	CConsoleCommandLine	1	1	engine/CConsoleCommandLine.h	0129c400
 T1	standin_alias	CContractionReference	1	1		00ad1fc0
 T1	standin_alias	CCreatureAction_CallSpouseHome	1	1	engine/CCreatureAction_CallSpouseHome.h	00933cc0
-T1	standin_alias	CCreatureAction_FodderIdle	1	1	engine/CCreatureAction_FodderIdle.h	009074c0
-T1	standin_alias	CCreatureAction_FodderPrimaryAttack	1	1	engine/CCreatureAction_FodderPrimaryAttack.h	00907320
-T1	standin_alias	CCreatureAction_FodderSecondaryAttack	1	1	engine/CCreatureAction_FodderSecondaryAttack.h	00907440
-T1	standin_alias	CCreatureAction_FodderUnblockablePrimaryAttack	1	1	engine/CCreatureAction_FodderUnblockablePrimaryAttack.h	009073a0
 T1	standin_alias	CCreatureAction_GenericFireProjectileWeapon	1	1	engine/CCreatureAction_GenericFireProjectileWeapon.h	008bfa40
-T1	standin_alias	CCreatureAction_LeapLong	1	1	engine/CCreatureAction_LeapLong.h	008b8190
 T1	standin_alias	CCreatureAction_StrafeBackward	1	1	engine/CCreatureAction_StrafeBackward.h	008bfd40
+T1	standin_alias	CCreatureAction_StrafeForward	1	1	engine/CCreatureAction_StrafeForward.h	008bfce0
 T1	standin_alias	CCreatureAction_SummonerFlameSlice	1	1	engine/CCreatureAction_SummonerFlameSlice.h	012b8fcc
 T1	standin_alias	CCreatureAction_TrollWhackGroundBase	1	1	engine/CCreatureAction_TrollWhackGroundBase.h	008c61c0
-T1	standin_alias	CCreatureAction_UnblockableMidAttack	1	1	engine/CCreatureAction_UnblockableMidAttack.h	008bfbe0
-T1	standin_alias	CCreatureAction_VillagerAdvance	1	1	engine/CCreatureAction_VillagerAdvance.h	0097cff0
-T1	standin_alias	CCreatureAction_VillagerAttack	1	1	engine/CCreatureAction_VillagerAttack.h	0097cf30
 T1	standin_alias	CCriticalSectionLock	1	1	engine/CCriticalSectionLock.h	00a629a0
 T1	standin_alias	CDataBank	1	1		009c8660
 T1	standin_alias	CDataInputStream	1	1	engine/CDataInputStream.h	00993b20
@@ -325,7 +316,7 @@ T1	signature	deque	1	1		0059b4fe
 T1	signature	list	1	1		009be100
 T1	signature	pair	1	1		005e0e20
 T1	other	vector	100	167		00412a50 00414ea0 00431f90 00432ee9 0043cac0 004406d0 004433f0 00454886 00456263 0045bc09 00460c41 004624c6 00462cb0 00462e78 0046eabd 0046eecf 00471e44 0047876b 0047ba50 0047bb90 00485d30 00486024 004ad520 004ae040 004cc290 004e24ba 004ea398 004f9408 00514160 00514eb0 0051b4c0 0051bcd0 005290e0 0052c6a0 00535470 00535ad0 005947b6 005b3325 005bb346 005bba5b 005bbdf1 00624a30 0062ed40 00639810 00656806 00657037 0066e630 0066e6d0 006714b0 00673e10 006741e0 00674300 00674400 00674520 006753f0 00675980 00681340 00696fe0 006b58f0 006e22f0 006e6a30 006f19f0 006f43c0 006fc2d0 00708830 007398b0 0074da40 0076fb00 0077e580 00787340 0078915c 0081df50 00824dd0 0086ea80 008ac970 008adf90 0098ccc0 009b4d80 009b4f30 009b8350 009cb1f0 009cb2a0 009f9930 00a016f0 00a01820 00a2b970 00a5e9c0 00a80ee0 00a83d70 00a84940 00aa9330 00aafd90 00aeca80 00bbdd40 00bc5e90 00bcc3b0 00beeb80 00d34f00 00f25d20 00f25f90
-T1	other	GetSubDef	50	80		0042b0a2 0042b248 004dc858 00580034 005936c2 005da180 0065f604 0065f7b4 00669580 00696130 006a2fa0 006cd2f0 006d3dc0 006d3ef0 0071f930 00722d30 0072ef60 0073dbe0 0074f7d0 00751190 00778900 0077d080 007815a0 00787060 0079c4b0 007b44e0 007b5680 007bb920 007be7ea 007e1230 007e1d30 007e5820 007e8200 007ea960 007f16b0 007f1ee0 007f5560 007f87a0 008c33e0 008c3510 008c5a50 008c78f0 008c79b0 008c7a70 008cbff0 008cd0d0 008e3240 008e3300 008f00f0 00956590
+T1	other	GetSubDef	50	79		0042b0a2 0042b248 004dc858 00580034 005936c2 005da180 0065f604 0065f7b4 00669580 00696130 006a2fa0 006cd2f0 006d3dc0 006d3ef0 0071f930 00722d30 0072ef60 0073dbe0 0074f7d0 00751190 00778900 0077d080 007815a0 00787060 0079c4b0 007b44e0 007b5680 007bb920 007be7ea 007e1230 007e1d30 007e5820 007e8200 007ea960 007f16b0 007f1ee0 007f5560 007f87a0 008c33e0 008c3510 008c5a50 008c78f0 008c79b0 008c7a70 008cbff0 008cd0d0 008e3240 008e3300 008f00f0 00956590
 T1	other	CCountedPointer	24	62	engine/CCountedPointer.h	00403d20 00413590 0041915a 00429c15 0056c050 005c07e4 005c0800 005c1946 00654b0a 00654b94 00654c1e 00654c63 006e7ab0 007044b0 00704580 008ab1e0 00a36ec0 00aa4460 00ae9450 00ae94a0 00b3e4a0 00b3e510 00cb8d30 00ce10b0
 T1	other	CIntelligentPointer	22	55	engine/CIntelligentPointer.h	004a96f0 004a9760 0050f380 00655145 0065e0f8 00668b60 01231c4c 01237f1c 01238c6c 0123e7d8 0123e7e0 01244344 0125a26c 0125a858 0125a894 0125a8a4 0125aaec 0125c29c 0127b4d8 0128b080 0128b088 0128b0b0
 T1	other	(none)	19	34		004978a0 00cbfb7d 0129a168 0129ba40 0129cb44 013961e8 013961f0 013b7cd8 013b8384 013b8388 013b861b 013b864f 013ca828 013cb498 013cd550 013d2880 01437450 01437884 0143e8f8
@@ -510,7 +501,6 @@ T1	other	CCodeSectionManager	1	1	engine/CCodeSectionManager.h	009f0320
 T1	other	CCombatAbilityProjectileAttackData	1	1	engine/CCombatAbilityProjectileAttackData.h	0044c4d5
 T1	other	CCombatAbilityStrafingData	1	1	engine/CCombatAbilityStrafingData.h	0044c4ab
 T1	other	CCombatRing	1	1		006ec380
-T1	other	CCombatSequenceBase	1	2	engine/CCombatSequenceBase.h	008b0b10
 T1	other	CCompositeBlendDesc	1	1	engine/CCompositeBlendDesc.h	005ba48a
 T1	other	CConversationAttitude	1	1	engine/CConversationAttitude.h	004cd9c0
 T1	other	CCreatureAction_AddFoodToTable	1	1		00922f50
@@ -521,7 +511,7 @@ T1	other	CCreatureAction_ShowItemToThing	1	1	engine/CCreatureAction_ShowItemToTh
 T1	other	CCreatureAction_StartEatingAtTable	1	1		01296c9c
 T1	other	CCreatureAction_StartFillingTankard	1	1	engine/CCreatureAction_StartFillingTankard.h	00842a80
 T1	other	CCreatureAction_StopFillingTankard	1	1	engine/CCreatureAction_StopFillingTankard.h	00842af0
-T1	other	CCreatureAction_StrafeBackward	1	2	engine/CCreatureAction_StrafeBackward.h	008bfd60
+T1	other	CCreatureAction_StrafeBackward	1	1	engine/CCreatureAction_StrafeBackward.h	008bfd60
 T1	other	CCreatureAction_TrollGroundPound	1	1	engine/CCreatureAction_TrollGroundPound.h	0094e5f0
 T1	other	CCreatureAction_UnsheatheWeapons	1	1	engine/CCreatureAction_UnsheatheWeapons.h	008b7cf0
 T1	other	CCreatureAction_UseWallMount	1	1	engine/CCreatureAction_UseWallMount.h	00843610
@@ -1008,7 +998,8 @@ T3	signature	CAIStateGroup_JackDragon	2	2	engine/CAIStateGroup_JackDragon.h	0095
 T3	signature	CAIStateGroup_MinionReactToPlayerInteraction	2	3	engine/CAIStateGroup_MinionReactToPlayerInteraction.h	0092ecd0 0092ed40
 T3	signature	CCombatManager	2	3	engine/CCombatManager.h	006e8c30 006ed9e0
 T3	signature	CCreatureAction_CastAssassinRush	2	2	engine/CCreatureAction_CastAssassinRush.h	008ce040 008ce100
-T3	signature	CCreatureAction_CastWillEnflameSpell	2	3	engine/CCreatureAction_CastWillEnflameSpell.h	008bb450 008bb500
+T3	signature	CCreatureAction_CastWillEnflameSpell	2	2	engine/CCreatureAction_CastWillEnflameSpell.h	008bb450 008bb500
+T3	signature	CCreatureAction_CastWillLightningSpell	2	2	engine/CCreatureAction_CastWillLightningSpell.h	008bc8c0 008bca00
 T3	signature	CCreatureAction_FinishFireballSpell	2	2	engine/CCreatureAction_FinishFireballSpell.h	008bce10 008bce50
 T3	signature	CCreatureAction_PlayAnimation	2	3	engine/CCreatureAction_PlayAnimation.h	00842570 008425e0
 T3	signature	CDefinitionManager	2	3	engine/CDefinitionManager.h	009b02e0 009b0470
@@ -1082,7 +1073,6 @@ T3	signature	CCreatureAction_BriarRoseShotFarOutof	1	1	engine/CCreatureAction_Br
 T3	signature	CCreatureAction_CastPhysicalShieldSpell	1	1	engine/CCreatureAction_CastPhysicalShieldSpell.h	008bb6f0
 T3	signature	CCreatureAction_CastStrengthBerserk	1	1	engine/CCreatureAction_CastStrengthBerserk.h	008e6880
 T3	signature	CCreatureAction_CastStrengthMultiStrike	1	1	engine/CCreatureAction_CastStrengthMultiStrike.h	008e6a70
-T3	signature	CCreatureAction_CastWillLightningSpell	1	1	engine/CCreatureAction_CastWillLightningSpell.h	008bca00
 T3	signature	CCreatureAction_DragonFireBlastBase	1	1	engine/CCreatureAction_DragonFireBlastBase.h	00953630
 T3	signature	CCreatureAction_DragonLand	1	1	engine/CCreatureAction_DragonLand.h	00953370
 T3	signature	CCreatureAction_DragonRearUpFull	1	1	engine/CCreatureAction_DragonRearUpFull.h	00953120
@@ -1091,9 +1081,13 @@ T3	signature	CCreatureAction_FillBucket	1	1	engine/CCreatureAction_FillBucket.h	
 T3	signature	CCreatureAction_GetItemOutOfPocket	1	1	engine/CCreatureAction_GetItemOutOfPocket.h	00945410
 T3	signature	CCreatureAction_GetOutOfBed	1	1	engine/CCreatureAction_GetOutOfBed.h	00860060
 T3	signature	CCreatureAction_GoUnderground	1	1	engine/CCreatureAction_GoUnderground.h	008b8110
+T3	signature	CCreatureAction_InterruptableFarAttack	1	1	engine/CCreatureAction_InterruptableFarAttack.h	00906b40
 T3	signature	CCreatureAction_JackFloatUp	1	1	engine/CCreatureAction_JackFloatUp.h	00977290
 T3	signature	CCreatureAction_JackScream	1	1	engine/CCreatureAction_JackScream.h	00977100
 T3	signature	CCreatureAction_JackShotFloat	1	1	engine/CCreatureAction_JackShotFloat.h	00976f30
+T3	signature	CCreatureAction_MidAttack360	1	1	engine/CCreatureAction_MidAttack360.h	0090a700
+T3	signature	CCreatureAction_MidAttackFacing	1	1	engine/CCreatureAction_MidAttackFacing.h	0090a690
+T3	signature	CCreatureAction_MidAttackSide	1	1	engine/CCreatureAction_MidAttackSide.h	008b8200
 T3	signature	CCreatureAction_OnGenerate	1	1	engine/CCreatureAction_OnGenerate.h	0074dbb0
 T3	signature	CCreatureAction_OpenChest	1	1	engine/CCreatureAction_OpenChest.h	007ee7e0
 T3	signature	CCreatureAction_RiseUp	1	1	engine/CCreatureAction_RiseUp.h	0074dac0
@@ -1110,8 +1104,12 @@ T3	signature	CCreatureAction_SpiritHitResponse	1	1	engine/CCreatureAction_Spirit
 T3	signature	CCreatureAction_StabbedToDeath	1	1	engine/CCreatureAction_StabbedToDeath.h	0087e7a0
 T3	signature	CCreatureAction_StartBlocking	1	1	engine/CCreatureAction_StartBlocking.h	00855be0
 T3	signature	CCreatureAction_TeleportOut	1	1	engine/CCreatureAction_TeleportOut.h	008bcfb0
+T3	signature	CCreatureAction_TrollAngryGroundPound	1	1	engine/CCreatureAction_TrollAngryGroundPound.h	00908000
 T3	signature	CCreatureAction_TrollGetProjectile	1	1	engine/CCreatureAction_TrollGetProjectile.h	009082d0
+T3	signature	CCreatureAction_TrollIdle	1	1	engine/CCreatureAction_TrollIdle.h	00908270
+T3	signature	CCreatureAction_TrollPursue	1	2	engine/CCreatureAction_TrollPursue.h	00908340
 T3	signature	CCreatureAction_TrollThrowProjectile	1	2	engine/CCreatureAction_TrollThrowProjectile.h	008c7400
+T3	signature	CCreatureAction_TrollTunnel	1	1	engine/CCreatureAction_TrollTunnel.h	00908160
 T3	signature	CCreatureAction_UndeadReturnToEarth	1	1	engine/CCreatureAction_UndeadReturnToEarth.h	008ec6a0
 T3	signature	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	1	1	engine/CCreatureAction_UnsheatheItemFromInventoryWithHasteAction.h	0069f1f0
 T3	signature	CCrimeStatBar	1	1		00654392
@@ -1452,8 +1450,6 @@ T3	other	CCrateTeamManager	1	1		00cdb3c0
 T3	other	CCreatureAction_Die	1	2	engine/CCreatureAction_Die.h	008ed650
 T3	other	CCreatureAction_KrakenLowAttackLoop	1	2		009255e0
 T3	other	CCreatureAction_KrakenLowAttackOutOf	1	2		00925680
-T3	other	CCreatureAction_MidAttack360	1	2	engine/CCreatureAction_MidAttack360.h	0090a700
-T3	other	CCreatureAction_MidAttackFacing	1	2	engine/CCreatureAction_MidAttackFacing.h	0090a690
 T3	other	CCreatureAction_ReloadMissileWeapon	1	1	engine/CCreatureAction_ReloadMissileWeapon.h	00929e60
 T3	other	CCreatureAction_ShopkeeperPutAway	1	1	engine/CCreatureAction_ShopkeeperPutAway.h	00927dd0
 T3	other	CCreatureAction_SummonerLightningOrbInto	1	1	engine/CCreatureAction_SummonerLightningOrbInto.h	00719c30
@@ -4471,9 +4467,7 @@ T3	-	CCoverListOwner_00786580	1	2		00786580
 T3	-	CCreatureActionHeroJump_00c08a80	1	2		00c08a80
 T3	-	CCreatureAction_007ed420	1	2		007ed420
 T3	-	CCreatureAction_CastWillDrainLifeSpell	1	2		008bbba0
-T3	-	CCreatureAction_CastWillLightningSpell	1	2	engine/CCreatureAction_CastWillLightningSpell.h	008bc8c0
 T3	-	CCreatureAction_DragonTakeOffIntoFlying	1	2	engine/CCreatureAction_DragonTakeOffIntoFlying.h	009533e0
-T3	-	CCreatureAction_InterruptableFarAttack	1	2	engine/CCreatureAction_InterruptableFarAttack.h	00906b40
 T3	-	CCreatureAction_KrakenHighAttackInto	1	2		00925700
 T3	-	CCreatureAction_KrakenHighAttackLoop	1	3		00925780
 T3	-	CCreatureAction_KrakenHighAttackOutOf	1	3		00925820
@@ -4483,15 +4477,10 @@ T3	-	CCreatureAction_KrakenLowPoseInto	1	2		00925440
 T3	-	CCreatureAction_KrakenRiseUp	1	2		00925330
 T3	-	CCreatureAction_KrakenRoarInto	1	2		009258a0
 T3	-	CCreatureAction_KrakenRoarOutOf	1	2		009259b0
-T3	-	CCreatureAction_MidAttackSide	1	2	engine/CCreatureAction_MidAttackSide.h	008b8200
 T3	-	CCreatureAction_PickUpGoods	1	2	engine/CCreatureAction_PickUpGoods.h	00916590
 T3	-	CCreatureAction_PickUpThingAtTable	1	3		008440c0
 T3	-	CCreatureAction_SummonerCharge	1	2		012971ec
 T3	-	CCreatureAction_SummonerLightningIdle	1	2		00970240
-T3	-	CCreatureAction_TrollAngryGroundPound	1	2	engine/CCreatureAction_TrollAngryGroundPound.h	00908000
-T3	-	CCreatureAction_TrollIdle	1	2	engine/CCreatureAction_TrollIdle.h	00908270
-T3	-	CCreatureAction_TrollPursue	1	3	engine/CCreatureAction_TrollPursue.h	00908340
-T3	-	CCreatureAction_TrollTunnel	1	2	engine/CCreatureAction_TrollTunnel.h	00908160
 T3	-	CCreatureAction_UnsheatheWeapons	1	2	engine/CCreatureAction_UnsheatheWeapons.h	008b85d0
 T3	-	CCriticalSectionObject_012b8fc8	1	5		012b8fc8
 T3	-	CDamageQuery_00c19850	1	2		00c19850
@@ -6022,7 +6011,6 @@ T3	emit ?IsThingAChest@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	(none)	1	1
 T3	emit ?IsThingADoor@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	(none)	1	1		008a0ee0
 T3	emit ?IsThingSmashable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	(none)	1	1		008a0f10
 T3	emit ?IsThingSearchable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	(none)	1	1		008a0f40
-T3	emit ??_GCCreatureAction_ForcePushInto@@UAEPAXI@Z	(none)	1	1		008ae260
 T3	emit ??_ECCombatAction_RecoverFromStunned@@UAEPAXI@Z	(none)	1	1		008ae280
 T3	emit ?GetName@CCombatSequence_VillagerComboUnblockable@@UBE?AVCCharString@@XZ	(none)	1	1		008b4820
 T3	emit ?IsToPreferSequenceWhenValid@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	(none)	1	1		008b5370
@@ -6313,8 +6301,6 @@ T3	emit ??_GCAIStateGroup_CreatureTakeCover@@UAEPAXI@Z	(none)	1	1		00903408
 T3	emit ??_ECAIStateGroup_ScorpionKing@@UAEPAXI@Z	(none)	1	1		0090343a
 T3	emit ??_GCAIStateGroup_WhisperPotionCombat@@UAEPAXI@Z	(none)	1	1		0090348f
 T3	emit ??_GCScriptGameResourceObjectScriptedThing@@UAEPAXI@Z	(none)	1	1		009054d0
-T3	emit ??_GCCreatureAction_BanditKingAdvance@@UAEPAXI@Z	(none)	1	1		00906f00
-T3	emit ??_GCCreatureAction_BanditKingBackOff@@UAEPAXI@Z	(none)	1	1		00906f20
 T3	emit ?OnCreate@CCombatSequence_KingScorpionTailPlunge@@UAEXXZ	(none)	1	1		00906fe0
 T3	emit ??_ECCreatureAction_FodderIdle@@UAEPAXI@Z	(none)	1	1		00907590
 T3	emit ?GetEffectName@CCreatureAction_TrollAngryGroundPound@@MBE_NAAVCCharString@@@Z	(none)	1	1		00908090

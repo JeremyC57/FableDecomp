@@ -1,0 +1,5 @@
+row.obj ??_7CBase@NHeroInformationScreens@@6B@ retail 0123a3e0 slots 4 OK notes 0
+row.obj ??_7CTCInventoryAbilities@@6BCBase@NHeroInformationScreens@@@ retail 01256ac0 slots 4 OK notes 0
+row.obj ??_7CTCInventoryAbilities@@6BCTCInventoryBase@NInventory@@@ retail 01256ad4 slots 86 OK notes 0
+  0 OK 005fa461 ??_ECTCInventoryAbilities@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

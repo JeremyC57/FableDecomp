@@ -1,0 +1,11 @@
+00576c0b	split_fixable	agree_pdb
+00576c39	agree_unverified	agree_pdb
+005bc66f	split_fixable	agree_pdb
+005bf4ed	split_fixable	agree_pdb
+005bfb01	split_fixable	agree_pdb
+005c2e82	agree_unverified	agree_pdb
+005c99fd	agree_unverified	agree_pdb
+005cbdfa	split_unknown	agree_pdb
+0061b5f0	agree_unverified	agree_pdb
+0137ee78	split_unknown	agree_pdb
+0137ee7c	split_unknown	agree_pdb

@@ -18,12 +18,18 @@
 // (0x012668D8). The constructor is the PDB's ??0CTCInventoryMagic@@QAE@AAVCThing@@@Z (CThing&; the row spelled CThing*), declared by
 // the overlay opt-in FABLE_RETAIL_CTCINVENTORYMAGIC_CTOR; the base constructor is ??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z
 // (both PDBs). Were local CTCInventoryBase / NHeroInformationScreens::CBase / CTCInventoryMagic models and a vector stand-in.
+// R38-5 (agent DEF39, 2026-12-07): the class also declares its destructor and the retail overrides (FABLE_RETAIL_CTCINVENTORYMAGIC_PASS22_DTOR,
+//   the landed dtor 0x0072DBE0's model: Ego_r + FableWin ??1CTCInventoryMagic@@UAE@XZ, out of line in this retail TU). Without it VC7.1
+//   generated an implicit destructor here, a 97-byte select-any COMDAT that read NEQ against retail's 91 bytes and that a link with
+//   0x0072DBE0's own (NODUPLICATES) definition refuses in either order (LNK2005); now ??1 is an undefined external. The leaf bytes are
+//   unchanged; the emitted vftables gain the overrides (CBase table OK; the primary's remaining BAD slots are target-side stand-ins).
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE
 #define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
 #define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
 #define FABLE_RETAIL_CTCINVENTORYMAGIC_PASS22
 #define FABLE_RETAIL_CTCINVENTORYMAGIC_CTOR
+#define FABLE_RETAIL_CTCINVENTORYMAGIC_PASS22_DTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #include "engine/CDefPointer.h"

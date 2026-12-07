@@ -21016,7 +21016,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005fa0e7'
-        Module = '_global'
+        Module = 'std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >'
         Source = '00/5f/CActiveFile_OnReadFinished_005fa0e7.cpp'
         TestSource = '00/5f/CActiveFile_OnReadFinished_005fa0e7_test.cpp'
         PassPattern = 'AUTO_TINY_005fa0e7_TEST PASS'
@@ -69812,7 +69812,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00579616'
-        Module = 'std'
+        Module = 'std::_Rb_tree<EHeroAbility,std::pair<const EHeroAbility,NUISystem::CComponent*>,std::_Select1st<std::pair<const EHeroAbility,NUISystem::CComponent*> >,std::less<EHeroAbility>,std::allocator<std::pair<const EHeroAbility,NUISystem::CComponent*> > >'
         Source = '00/57/std_list_T_00579616_dtor_00579616.cpp'
         TestSource = '00/57/std_list_T_00579616_dtor_00579616_test.cpp'
         PassPattern = '00579616_TEST PASS'
@@ -84288,7 +84288,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f8fe6'
-        Module = 'std'
+        Module = 'std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory,std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*>,std::_Select1st<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> >,std::less<CTCInventoryAbilities::EUISpellCategory>,std::allocator<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> > >'
         Source = '00/5f/std_list_T_005f8fe6_dtor_005f8fe6.cpp'
         TestSource = '00/5f/std_list_T_005f8fe6_dtor_005f8fe6_test.cpp'
         PassPattern = '005f8fe6_TEST PASS'
@@ -91433,7 +91433,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005cbdfa'
-        Module = 'CVillageTaskCarryCrate'
+        Module = '_global'
         Source = '00/5c/CVillageTaskCarryCrate_IsCreatureAssignedToTask_005cbdfa.cpp'
         TestSource = '00/5c/CVillageTaskCarryCrate_IsCreatureAssignedToTask_005cbdfa_test.cpp'
         PassPattern = 'PASS_005cbdfa'
@@ -125859,7 +125859,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005792bf'
-        Module = '_global'
+        Module = 'std::list<CSliderAnimator>'
         Source = '00/57/global_CircularListInitialize005792bf_005792bf.cpp'
         TestSource = '00/57/global_CircularListInitialize005792bf_005792bf_test.cpp'
         PassPattern = 'CIRCULARINIT_005792bf_PASS'
@@ -214754,7 +214754,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bfa44'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/CTCInventoryBase_GetAllNonEmptyInventoryItems_005bfa44.cpp'
         TestSource = '00/5b/CTCInventoryBase_GetAllNonEmptyInventoryItems_005bfa44_test.cpp'
         PassPattern = '005bfa44_TEST PASS'

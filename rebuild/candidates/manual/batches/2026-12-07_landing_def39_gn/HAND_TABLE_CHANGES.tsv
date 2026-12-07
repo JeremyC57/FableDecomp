@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@ABEXAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@_N@Z	005bfa44	005bfd5e	the derived add skipped at landing def38 (mg DERIVED_skipped_second_spelling.tsv): the landed OnSerialise object calls 0x005BFA44 by this PDB spelling, = the target's new self after this run. Apply after land.

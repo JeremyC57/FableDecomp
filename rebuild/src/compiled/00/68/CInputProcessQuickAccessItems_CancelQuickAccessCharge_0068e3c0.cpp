@@ -1,68 +1,83 @@
-// CInputProcessQuickAccessItems::CancelQuickAccessCharge() -- if the controlled creature is alive, queue game event 0x29 (cancel quick-access charge) for its player carrying the charging quick-access slot and a zero byte
+// CInputProcessQuickAccessItems::CancelQuickAccessCharge() -- the quick-access charge is called off: for a live controlled hero, post game
+//   event 0x29 (the charge end) carrying the item index and a zero byte
 // Leaf: ?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ
-// Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
-// Flags: /GS
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0068E3C0, length 141 bytes.
-// Callees: CPlayer::PeekPControlledCreature @ 0x00487DD0 (MyPlayer +0x18), CMemoryBuffer::Copy(unsigned long, const void*)
-// @ 0x009F1760 (landed), CMainGameComponent::AddGameEvent(const CGameEvent&) @ 0x0041649C on the global component
-// @ 0x013B86A0, __security_check_cookie @ 0x00BFE9F9. Global 0x0137EE78 = the quick-access slot being charged.
-// Model: CGameEvent as the landed CTCInventoryBase::AddCloseInventoryEvent 0x005BC527 (Ego_r.pdb, 40 bytes, over an empty
-// CMemoryBuffer); AddLong / AddUBYTE are inline `Copy(sizeof v, &v)` with the by-value argument homed in the frame. The
-// creature's player number is the byte at +0x90; its dead flag bit 0 of +0x91.
-struct CMemoryBuffer {
-};
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x009F1760 ?AddData@CGameEvent@@QAEXJPBX@Z (was ?Copy@CMemoryBuffer@@QAEXKPBX@Z)
-class CGameEvent : public CMemoryBuffer { public:
-    long          Type;                            // +0x00
-    signed char   Player;                          // +0x04
-    unsigned char Data[32];                        // +0x05
-    unsigned char EndPos;                          // +0x25
-    bool          Valid;                           // +0x26
-    bool          Replacement;                     // +0x27
-    CGameEvent(long type) : Type(type), Player(-1), EndPos(0), Valid(true), Replacement(false) { }
-    void AddLong(long value) { reinterpret_cast<CGameEvent*>(this)->AddData(sizeof(value), &value); }
-    void AddUBYTE(unsigned char value) { reinterpret_cast<CGameEvent*>(this)->AddData(1, &value); }
- public: void AddData(long, void const*); };
-class CMainGameComponent {
-protected:
-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
-public:
-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
-private: public:
-    void AddGameEvent(const CGameEvent& event);    // 0x0041649C
-};
-extern long g_QuickAccessChargeSlot;               // 0x0137EE78
-class CThingCreatureBase { public:
-    unsigned char _pad00[0x90];
-    signed char   m_playerNumber;                  // +0x90
-    unsigned char m_dead : 1;                      // +0x91 bit 0
-    unsigned char m_91_1 : 7;
-};
-class CThingPlayerCreature : public CThingCreatureBase { };
-// NF59 (round 7, queue q10503): the input process is engine/CInputProcessQuickAccessItems.h (opt-in
-//   FABLE_RETAIL_CINPUTPROCESSQUICKACCESSITEMS_UPDATE declares this member private, Ego_r.pdb 0x006BA6A0 + FableWin.pdb 0x021E61E0
-//   ?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ) over engine/CInputProcessGameBase.h, and the player engine/CPlayer.h
-//   (PeekPControlledCreature 0x00487DD0), the include block of its caller 0x0068E450; the local CPlayer / CInputProcessGameBase /
-//   CInputProcessQuickAccessItems models (public QAE) are gone.
-#define FABLE_RETAIL_PLAYER
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0068E3C0, 133 bytes.
+// Port (agent DEF39, 2026-12-07, landing def38 skipped adds): onto the shared headers with the landed ProcessInput 0x0068E510's model and
+//   body (its object carries this function as a pick-any copy): engine/CInputProcessQuickAccessItems.h (_UPDATE: private, AAE;
+//   _PROCESS_PASS26: the private statics), CGameEvent.h, CMainGameComponent.h, CThingPlayerCreature.h, CPlayer.h, ThingAlive.h. Was a
+//   row-local CGameEvent / CMainGameComponent / CThingCreatureBase model with the made-up global ?g_QuickAccessChargeSlot@@3JA; the
+//   global 0x0137EE78 is ?ItemIndex@CInputProcessQuickAccessItems@@0JA (Ego_d PUB32 data name, one PDB; the landed 0x0068E510 binds it).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_INPUTPROCESS
+#define FABLE_RETAIL_INPUTPROCESS_ZTARGET
+#define FABLE_RETAIL_INPUTPROCESS_QUICKACCESS_PASS26
 #define FABLE_RETAIL_CINPUTPROCESSQUICKACCESSITEMS_UPDATE
-#include "fable_compiler.h"
-#include "engine/CPlayer.h"
-#include "engine/CInputProcessGameBase.h"
+#define FABLE_RETAIL_CINPUTPROCESSQUICKACCESSITEMS_PROCESS_PASS26
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_ISOPEN_PASS26
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_EXPRESSION_FRAME
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY
+#define FABLE_RETAIL_CLOTHING_DEFS
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_REGIONLOAD_ACCESSORS
+#define FABLE_RETAIL_CWORLD_DEFINITION_REFERENCE_PASS23
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CGAMEEVENT_INLINE
+#define FABLE_RETAIL_CGAMEEVENT_DEFAULT_CONSTRUCTOR_PASS26
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CMAINGAMECOMPONENT_ADDGAMEEVENT
+#define FABLE_RETAIL_CGAMEEVENT_INLINE_ADDMORE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_IS_THING_ALIVE
+#include "fable_string.h"
+#include "engine/EGameAction.h"
+#include "engine/CInputEvent.h"
 #include "engine/CInputProcessQuickAccessItems.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/CPlayer.h"
+#include "engine/CPlayerGui.h"
+#include "engine/CGamePlayerInterface.h"
+#include "engine/CTCInventory.h"
+#include "engine/CInventoryItemDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CWorld.h"
+#include "engine/CGameEvent.h"
+#include "engine/CProcessedInput.h"
+#include "engine/ThingAlive.h"
+#include "engine/CMainGameComponent.h"
 
 void CInputProcessQuickAccessItems::CancelQuickAccessCharge()
 {
-    const CThingCreatureBase* creature = MyPlayer->PeekPControlledCreature();
-    if (creature && !creature->m_dead) {
-        CGameEvent gameEvent(0x29);
-        gameEvent.Player = creature->m_playerNumber;
-        gameEvent.AddLong(g_QuickAccessChargeSlot);
-        gameEvent.AddUBYTE(0);
-        CMainGameComponent::Get()->AddGameEvent(gameEvent);
-    }
+ const CThingPlayerCreature* phero=MyPlayer->PeekPControlledCreature();
+ if (IS_THING_ALIVE(phero)) {
+  CGameEvent game_event(0x29);
+  game_event.SetPlayer(phero->GetPlayerNumber());
+  game_event.AddSLONG(ItemIndex);
+  game_event.AddUBYTE(0);
+  CMainGameComponent::Get()->AddGameEvent(game_event);
+ }
 }

@@ -54,6 +54,13 @@ public:
     // (public, non-virtual; outside the MEMBERS block, no layout change), out of line at 0x0061A040 in the CTCInventoryQuests TU. Declaration only.
     CThing* GetSelectedCategoryAssociation();                                                      // 0x0061A040
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_PROCESSBUTTONBRELEASED
+    // DEF39 opt-in (row 0x0061B5F0, F38-2): Ego_r.pdb + FableWin.pdb ?ProcessButtonBReleased@CTCInventoryQuests@@UAEXXZ (public, the override of
+    // NInventory::CTCInventoryBase slot 59 ProcessButtonBReleased, vtable 0x012585B4 = 0x0061B5F0) and ?DeactivateSelectedTestQuest@CTCInventoryQuests@@QAEXXZ
+    // (public, non-virtual, out of line at 0x0061AC60). Declarations only, no layout change. Needs FABLE_RETAIL_CTCINVENTORYBASE_VTABLE.
+    virtual void ProcessButtonBReleased();                                                         // 59 0x0061B5F0
+    void DeactivateSelectedTestQuest();                                                            // 0x0061AC60
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYQUESTS_MEMBERS
     // Retail opt-in (chunk 1023, row 0x0061A6A0): the slot-4 override ?OnCreate@CTCInventoryQuests@@UAEXXZ (vtable 0x012585B4) and the
     // first members after the NHeroInformationScreens::CBase subobject (+0x130), Ego_r.pdb names and order at the retail offsets the

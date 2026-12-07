@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00576c39   RELOCATION_MATCH PASS   ProcessButtonBReleased
+005c2e82   WARN RELOC_NAME: ??$?8VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z -> 005cbdfa labelled '_global::operator==<CThing>'
+005c2e82   RELOCATION_MATCH PASS   OnItemReturnedToInventory
+005c99fd   RELOCATION_MATCH PASS   ConfiscateItems
+005cbdfa   RELOCATION_MATCH PASS   operator==<CThing>
+005fd0b0   RELOCATION_MATCH PASS   ProcessButtonBReleased
+0061b5f0   RELOCATION_MATCH PASS   ProcessButtonBReleased
+
+WINS: 6
+  00576c39 RELOCATION_MATCH CTCInventoryExperience::?ProcessButtonBReleased@CTCInventoryExperience@@UAEXXZ
+  005c2e82 RELOCATION_MATCH CTCInventoryWeapons::?OnItemReturnedToInventory@CTCInventoryWeapons@@MAEXAAVCThing@@@Z
+  005c99fd RELOCATION_MATCH CTCInventoryWeapons::?ConfiscateItems@CTCInventoryWeapons@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
+  005cbdfa RELOCATION_MATCH _global::??$?8VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z
+  005fd0b0 RELOCATION_MATCH CTCInventoryMap::?ProcessButtonBReleased@CTCInventoryMap@@UAEXXZ
+  0061b5f0 RELOCATION_MATCH CTCInventoryQuests::?ProcessButtonBReleased@CTCInventoryQuests@@UAEXXZ

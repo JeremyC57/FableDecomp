@@ -1,0 +1,9 @@
+# leaf ?CancelQuickAccessCharge@CInputProcessQuickAccessItems@@AAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetPlayerNumber@CThing@@QBEKXZ
+EQ	EQ	004159b0	b	pickany	27	27	n	n	??0CGameEvent@@QAE@J@Z
+EQ	EQ	004159e0	b,c	pickany	15	15	n	n	?AddUBYTE@CGameEvent@@QAEXE@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?SetPlayer@CGameEvent@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?AddSLONG@CGameEvent@@QAEXJ@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+EQ	EQ	0043dbf0	b	pickany	21	21	n	n	??$IS_THING_ALIVE@PBVCThingPlayerCreature@@@@YI_NABQBVCThingPlayerCreature@@@Z

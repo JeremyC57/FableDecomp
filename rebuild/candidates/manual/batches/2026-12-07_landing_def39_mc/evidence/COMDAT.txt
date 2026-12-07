@@ -1,0 +1,3 @@
+0072db90.obj ??1CTCInventoryMagic@@UAE@XZ section 39 selection ANY length 97
+0072db90.obj ??1CTCInventoryMagic@@UAE@XZ section 0 selection None length 0
+m_0072dbe0.obj ??1CTCInventoryMagic@@UAE@XZ section 26 selection NODUPLICATES length 91
