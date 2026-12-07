@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00865e20   RELOCATION_MATCH PASS   FinishAction
+008b69d0   RELOCATION_MATCH PASS   FinishAction
+008b93b0   RELOCATION_MATCH PASS   FinishAction
+008c3f00   RELOCATION_MATCH PASS   FinishAction
+008cabe0   RELOCATION_MATCH PASS   FinishAction
+
+WINS: 5
+  00865e20 RELOCATION_MATCH CCombatAction_GenericResponseToDecapitation::?FinishAction@CCombatAction_GenericResponseToDecapitation@@UAEXXZ
+  008b69d0 RELOCATION_MATCH CCreatureAction_UnsheatheWeapons::?FinishAction@CCreatureAction_UnsheatheWeapons@@UAEXXZ
+  008b93b0 RELOCATION_MATCH CCreatureAction_ForcePushOutOf::?FinishAction@CCreatureAction_ForcePushOutOf@@UAEXXZ
+  008c3f00 RELOCATION_MATCH CCreatureAction_ScorpionKingDeath::?FinishAction@CCreatureAction_ScorpionKingDeath@@UAEXXZ
+  008cabe0 RELOCATION_MATCH CCreatureAction_SummonerLightningOrbInto::?FinishAction@CCreatureAction_SummonerLightningOrbInto@@UAEXXZ

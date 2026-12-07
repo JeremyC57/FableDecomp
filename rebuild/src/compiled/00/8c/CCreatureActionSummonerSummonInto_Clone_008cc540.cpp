@@ -3,15 +3,12 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008CC540, 47 bytes: operator new(0x114) 0x00BFEA1A, null test, CCombatActionBase(const CCombatActionBase&) 0x0062F3B0, C's vftable store;
 //   a public const virtual __thiscall returning CCreatureActionBase* (0 when the allocation fails).
 // Identity (NF425, 2026-11-25): self ?Clone@CCreatureAction_SummonerSummonInto@@UBEPAVCCreatureActionBase@@XZ: RTTI placement +
-//   Ego_r/FableWin; base copy constructor ??0CCombatActionBase@@QAE@ABV0@@Z 0x0062F3B0 (Ego_r/FableWin; MELEE_COPYCTOR / COPYCTOR
-//   opt-in).
-// Respell (NF425; NF427 retail override set): was the stand-in self ?Clone@CCreatureAction_SummonerSummonInto@@QAEPAVCCombatActionBase@@XZ (non-virtual,
-//   non-const); now the real virtual member, so the RTTI-placed name is defined.
-// Overrides (NF427): no engine/CCreatureAction_SummonerSummonInto.h exists, so the local class declares the class's retail override
-//   set: every slot of retail vftable 0x01282E34 that differs from CCombatActionBase's (evidence/slotdiff.tsv), each RTTI-placed and in
-//   a PDB name set; the emitted ??_7CCreatureAction_SummonerSummonInto@@6B@ names all 81 of retail's slots (0 DIFF, 0 WRONG).
-// Header: no engine header defines CCreatureAction_SummonerSummonInto (header debt); a local class over its RTTI direct base
-//   CCombatActionBase (engine/CCombatActionBase.h).
+//   Ego_r 0x00903A70 / FableWin 0x029F0850; base copy constructor ??0CCombatActionBase@@QAE@ABV0@@Z 0x0062F3B0 (Ego_r/FableWin; MELEE_COPYCTOR opt-in).
+// Port (agent BEH41, uSI): the row-local class (header debt, NF427) replaced by the shared engine/CCreatureAction_SummonerSummonInto.h
+//   (agent BEH40 uSS; `_OVERRIDES` declares slot 4 FinishAction and slot 11 Clone). The prelude is the landed ctor 0x008CBCF0's text verbatim
+//   (the CCombatActionBase MELEE branch with the override opt-ins of the landed 0x00955620 plus TARGETCTOR), so this object's ??_7 /
+//   ??_G pick-any copies equal the ctor's: ??_7CCreatureAction_SummonerSummonInto@@6B@ binds all 81 slots as retail 0x01282E34. The same
+//   prelude text is in the four rows of the class (ctor 0x008CBCF0, Clone 0x008CC540, FinishAction 0x008CB060, deleting destructor 0x008CC410).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
@@ -35,6 +32,8 @@
 #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
 #define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
 #define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_SUMMONERSUMMONINTO
+#define FABLE_RETAIL_CCREATUREACTION_SUMMONERSUMMONINTO_OVERRIDES
 #include "fable_string.h"
 #include "engine/fable_ai_action_enums.h"
 #include "engine/C3DVector.h"
@@ -46,14 +45,7 @@
 #include "engine/CCombatActionBase.h"
 #include "engine/CSoundPair.h"
 #include "engine/CTCPhysicsBase.h"
-
-class CCreatureActionBase;
-class CCreatureAction_SummonerSummonInto : public CCombatActionBase
-{
-public:
-    virtual void FinishAction();                                      // slot 4 ?FinishAction@CCreatureAction_SummonerSummonInto@@UAEXXZ (egor+fablewin)
-    virtual CCreatureActionBase* Clone() const;                       // slot 11 ?Clone@CCreatureAction_SummonerSummonInto@@UBEPAVCCreatureActionBase@@XZ (egor+fablewin)
-};
+#include "engine/CCreatureAction_SummonerSummonInto.h"
 
 CCreatureActionBase* CCreatureAction_SummonerSummonInto::Clone() const
 {

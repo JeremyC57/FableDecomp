@@ -1,0 +1,2 @@
+address	row	reason	what it needs
+008c92c0 00906c60 00906e40	the other three callers of the 0x008C9410 ctor (BanditKingGetHit::FinishAction, CCombatSequence_BanditKingAttack / _SpinAround::OnCreate)	they emit the made-up ...@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@JJ@Z form (one line, witness 0x008C92C0) on row-local models; changing the parameter types is a port, not an in-place rename	ports onto engine/CCreatureAction_BanditKingAttack.h `_CTOR` (this run), then delete the JJ line (0x008C9410 then moves split_fixable -> agree_pdb)

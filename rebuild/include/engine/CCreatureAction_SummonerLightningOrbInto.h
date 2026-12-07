@@ -19,10 +19,15 @@ class CThingCreatureBase; class CThing;
 class CCreatureAction_SummonerLightningOrbInto : public CCombatActionBase {
 public:
     CCreatureAction_SummonerLightningOrbInto(CThingCreatureBase& creature, CThing& target);   // 0x008CBD90
+#ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERLIGHTNINGORBINTO_FINISHACTION
+    // Add-only opt-in (agent BEH41, uFA: row 0x008CABE0): Ego_r + FableWin ?FinishAction@CCreatureAction_SummonerLightningOrbInto@@UAEXXZ
+    // (public virtual, vftable slot 4). Declaration only; the includer defines FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION.
+    virtual void FinishAction();                                         // slot 4 0x008CABE0
+#endif
 private:
     CIntelligentPointer<CThing> POrb;                                    // +0x114
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SummonerLightningOrbInto) == 0x11c);
+FABLE_STATIC_ASSERT_AT(25, sizeof(CCreatureAction_SummonerLightningOrbInto) == 0x11c);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_SummonerLightningOrbInto {

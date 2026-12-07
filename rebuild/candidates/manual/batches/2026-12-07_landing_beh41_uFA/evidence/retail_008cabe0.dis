@@ -1,0 +1,11 @@
+8cabe0:	push   esi
+8cabe1:	mov    esi,ecx
+8cabe3:	call   0x6925a0
+8cabe8:	test   al,al
+8cabea:	jne    0x8cabf3
+8cabec:	mov    eax,DWORD PTR [esi]
+8cabee:	mov    ecx,esi
+8cabf0:	call   DWORD PTR [eax+0xc]
+8cabf3:	mov    ecx,esi
+8cabf5:	pop    esi
+8cabf6:	jmp    0x859a20

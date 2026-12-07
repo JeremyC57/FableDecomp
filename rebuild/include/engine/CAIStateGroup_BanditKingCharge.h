@@ -28,7 +28,13 @@ protected:
     virtual bool IsRunnable();                                            // slot 11 0x009612F0 ?IsRunnable@CAIStateGroup_BanditKingCharge@@MAE_NXZ
     virtual void Update();                                                // slot 12 0x00961790 ?Update@CAIStateGroup_BanditKingCharge@@MAEXXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BANDITKINGCHARGE_UPDATE
+    // Add-only opt-in (agent BEH41, uBK: row 0x00961790 Update): the member's real type (Ego_r struct_layouts
+    // CIntelligentPointer<CThingPlayerCreature> Player +0x14), same 8 bytes; the includer includes engine/CIntelligentPointer.h first.
+    CIntelligentPointer<CThingPlayerCreature> Player;        // +0x14
+#else
     unsigned char Player[0x8];                               // +0x14 CIntelligentPointer<CThingPlayerCreature>
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_BANDITKINGCHARGE_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x00902AF0 CAIStateGroup_BanditKingCharge::Alloc, which tail-jumps to it): the out-of-line default
     // constructor 0x00901226 ??0CAIStateGroup_BanditKingCharge@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from

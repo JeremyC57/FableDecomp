@@ -1,0 +1,2 @@
+8c94b0:	mov    al,BYTE PTR [ecx+0x114]
+8c94b6:	ret

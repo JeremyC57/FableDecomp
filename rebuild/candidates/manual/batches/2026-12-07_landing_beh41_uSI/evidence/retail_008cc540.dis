@@ -1,0 +1,21 @@
+8cc540:	push   esi
+8cc541:	push   edi
+8cc542:	push   0x114
+8cc547:	mov    edi,ecx
+8cc549:	call   0xbfea1a
+8cc54e:	mov    esi,eax
+8cc550:	add    esp,0x4
+8cc553:	test   esi,esi
+8cc555:	je     0x8cc56a
+8cc557:	push   edi
+8cc558:	mov    ecx,esi
+8cc55a:	call   0x62f3b0
+8cc55f:	pop    edi
+8cc560:	mov    DWORD PTR [esi],0x1282e34
+8cc566:	mov    eax,esi
+8cc568:	pop    esi
+8cc569:	ret
+8cc56a:	pop    edi
+8cc56b:	xor    eax,eax
+8cc56d:	pop    esi
+8cc56e:	ret

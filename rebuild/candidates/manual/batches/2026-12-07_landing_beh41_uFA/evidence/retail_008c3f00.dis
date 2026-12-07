@@ -1,0 +1,10 @@
+8c3f00:	push   esi
+8c3f01:	mov    esi,ecx
+8c3f03:	call   0x859a20
+8c3f08:	push   0x1
+8c3f0a:	lea    ecx,[esi+0x8]
+8c3f0d:	call   0xa01b50
+8c3f12:	mov    ecx,eax
+8c3f14:	call   0x4c9b80
+8c3f19:	pop    esi
+8c3f1a:	ret

@@ -1,0 +1,13 @@
+address	name	evidence
+00865e20	CCombatAction_GenericResponseToDecapitation::FinishAction	Landed self (PDB), landing_beh41_uFA
+008b69d0	CCreatureAction_UnsheatheWeapons::FinishAction	Landed self (PDB), landing_beh41_uFA
+008b93b0	CCreatureAction_ForcePushOutOf::FinishAction	Landed self (PDB), landing_beh41_uFA
+008c3f00	CCreatureAction_ScorpionKingDeath::FinishAction	Landed self (PDB), landing_beh41_uFA
+008c9410	CCreatureAction_BanditKingAttack::CCreatureAction_BanditKingAttack	Landed self (PDB), landing_beh41_uBK
+008c94b0	CCreatureAction_BanditKingAttack::IsToFaceTarget	Landed self (PDB), landing_beh41_uBK
+008c97e0	CCreatureAction_BanditKingAttack::Clone	Landed self (PDB), landing_beh41_uBK
+008cabe0	CCreatureAction_SummonerLightningOrbInto::FinishAction	Landed self (PDB), landing_beh41_uFA
+008cb060	CCreatureAction_SummonerSummonInto::FinishAction	Landed self (PDB), landing_beh41_uSI
+008cc410	CCreatureAction_SummonerSummonInto::`scalar_deleting_destructor'	Landed self (PDB), landing_beh41_uSI
+008cc540	CCreatureAction_SummonerSummonInto::Clone	Landed self (PDB), landing_beh41_uSI
+00961790	CAIStateGroup_BanditKingCharge::Update	Landed self (PDB), landing_beh41_uBK

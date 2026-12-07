@@ -1,0 +1,11 @@
+addr       parity           behav  name
+008c9410   RELOCATION_MATCH PASS   CCreatureAction_BanditKingAttack
+008c94b0   MATCH            PASS   IsToFaceTarget
+008c97e0   RELOCATION_MATCH PASS   Clone
+00961790   RELOCATION_MATCH PASS   Update
+
+WINS: 4
+  008c9410 RELOCATION_MATCH CCreatureAction_BanditKingAttack::??0CCreatureAction_BanditKingAttack@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N2@Z
+  008c94b0 MATCH CCreatureAction_BanditKingAttack::?IsToFaceTarget@CCreatureAction_BanditKingAttack@@UBE_NXZ
+  008c97e0 RELOCATION_MATCH CCreatureAction_BanditKingAttack::?Clone@CCreatureAction_BanditKingAttack@@UBEPAVCCreatureActionBase@@XZ
+  00961790 RELOCATION_MATCH CAIStateGroup_BanditKingCharge::?Update@CAIStateGroup_BanditKingCharge@@MAEXXZ

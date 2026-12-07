@@ -1,0 +1,11 @@
+8b93b0:	push   esi
+8b93b1:	mov    esi,ecx
+8b93b3:	call   0x6925a0
+8b93b8:	test   al,al
+8b93ba:	jne    0x8b93c3
+8b93bc:	mov    eax,DWORD PTR [esi]
+8b93be:	mov    ecx,esi
+8b93c0:	call   DWORD PTR [eax+0xc]
+8b93c3:	mov    ecx,esi
+8b93c5:	pop    esi
+8b93c6:	jmp    0x859a20

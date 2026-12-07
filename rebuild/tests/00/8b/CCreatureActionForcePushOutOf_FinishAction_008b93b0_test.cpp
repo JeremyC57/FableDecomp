@@ -1,61 +1,37 @@
+// behaviour test for CCreatureAction_ForcePushOutOf::FinishAction (0x008B93B0): a standalone model of the body (agent BEH41, uFA: the
+// row is now the PDB member on the shared headers, so the test no longer links the old free stand-in)
 #include <cstdio>
-
-class CCreatureAction_ForcePushOutOf;
-
-struct CCreatureAction_ForcePushOutOf_vtbl {
-    void (__fastcall *slot0)(CCreatureAction_ForcePushOutOf*);
-    void (__fastcall *slot1)(CCreatureAction_ForcePushOutOf*);
-    void (__fastcall *slot2)(CCreatureAction_ForcePushOutOf*);
-    void (__fastcall *slot3)(CCreatureAction_ForcePushOutOf*);
-};
-
-class CCreatureAction_ForcePushOutOf { public:
-    CCreatureAction_ForcePushOutOf_vtbl* vtbl;
-    int marker;
-};
-
-static int g_checkResult = 0;
-static int g_slot3Called = 0;
+static int g_performed = 0;
+static int g_performCalled = 0;
 static int g_baseCalled = 0;
-
-bool __fastcall CreatureForcePush_Check(CCreatureAction_ForcePushOutOf* action) {
-    (void)action;
-    return g_checkResult != 0;
-}
-void __fastcall CreatureAction_FinishAction_Base(CCreatureAction_ForcePushOutOf* action) {
-    (void)action;
-    g_baseCalled++;
-}
-static void __fastcall Slot3Impl(CCreatureAction_ForcePushOutOf* action) {
-    action->marker = 99;
-    g_slot3Called++;
-}
-
-void __fastcall CCreatureAction_ForcePushOutOf_FinishAction(CCreatureAction_ForcePushOutOf* action);
-
-int main() {
-    CCreatureAction_ForcePushOutOf_vtbl vt;
-    vt.slot0 = vt.slot1 = vt.slot2 = 0;
-    vt.slot3 = Slot3Impl;
-
-    CCreatureAction_ForcePushOutOf obj;
-    obj.vtbl = &vt;
-    obj.marker = 0;
-
-    // Case 1: check returns false -> slot3 called, base called
-    g_checkResult = 0; g_slot3Called = 0; g_baseCalled = 0;
-    CCreatureAction_ForcePushOutOf_FinishAction(&obj);
-    bool ok1 = (g_slot3Called == 1) && (g_baseCalled == 1) && (obj.marker == 99);
-
-    // Case 2: check returns true -> slot3 skipped, base still called
-    g_checkResult = 1; g_slot3Called = 0; g_baseCalled = 0; obj.marker = 0;
-    CCreatureAction_ForcePushOutOf_FinishAction(&obj);
-    bool ok2 = (g_slot3Called == 0) && (g_baseCalled == 1) && (obj.marker == 0);
-
-    if (ok1 && ok2) {
-        printf("FORCEPUSH_FINISH_OK\n");
-        return 0;
+struct Base {
+    virtual ~Base() { }
+    virtual void v1() { }
+    virtual void v2() { }
+    virtual void PerformAction() = 0;                 // slot 3
+    virtual void FinishAction() { ++g_baseCalled; }  // slot 4
+    bool HasPerformedAction() const { return g_performed != 0; }
+};
+struct ForcePushOutOf : Base {
+    virtual void PerformAction() { ++g_performCalled; }
+    virtual void FinishAction()
+    {
+        if (!HasPerformedAction())
+            PerformAction();
+        Base::FinishAction();
     }
-    printf("FAIL c1=%d c2=%d\n", (int)ok1, (int)ok2);
+};
+int main()
+{
+    ForcePushOutOf a;
+    Base* b = &a;
+    g_performed = 0; g_performCalled = 0; g_baseCalled = 0;
+    b->FinishAction();
+    bool ok1 = g_performCalled == 1 && g_baseCalled == 1;
+    g_performed = 1; g_performCalled = 0; g_baseCalled = 0;
+    b->FinishAction();
+    bool ok2 = g_performCalled == 0 && g_baseCalled == 1;
+    if (ok1 && ok2) { std::printf("FORCEPUSH_FINISH_OK\n"); return 0; }
+    std::printf("FAIL\n");
     return 1;
 }

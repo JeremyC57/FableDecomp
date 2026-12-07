@@ -18,7 +18,13 @@ class CSoundPair;
 class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
+// Opt-in FABLE_RETAIL_CCREATUREACTION_BANDITKINGATTACK_NATURAL_TAIL (agent BEH41, uBK: Clone 0x008C97E0): retail's implicit copy constructor copies only the two flag bytes, so
+// the two tail bytes are alignment padding (pack 4, no member), not the flat model's _pad_0x116 member; sizeof stays 0x118.
+#ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGATTACK_NATURAL_TAIL
+#pragma pack(push, 4)
+#else
 #pragma pack(push, 1)
+#endif
 class CCreatureAction_BanditKingAttack : public CCombatActionBase {
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C97E0 ?Clone@CCreatureAction_BanditKingAttack@@UBEPAVCCreatureActionBase@@XZ
@@ -26,16 +32,26 @@ public:
     virtual bool IsBlockable() const;                                     // slot 29 0x008C94A0 ?IsBlockable@CCreatureAction_BanditKingAttack@@UBE_NXZ
     virtual bool IsToCauseRecoil() const;                                 // slot 46 0x008C8080 ?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x008C94B0 ?IsToFaceTarget@CCreatureAction_BanditKingAttack@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGATTACK_CTOR
+    // Add-only opt-in (agent BEH41, uBK: row 0x008C9410): the user-declared ctor, Ego_r 0x00900C60 + FableWin 0x02A098C0
+    // ??0CCreatureAction_BanditKingAttack@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N2@Z (public; the target is a creature reference).
+    // The includer declares CThingCreatureBase / CCharString (CCombatActionBase.h SOUNDCTOR / TARGETCTOR do).
+    CCreatureAction_BanditKingAttack(CThingCreatureBase& creature, CThingCreatureBase& target, const CCharString& animName, bool faceTarget, bool forceCauseRecoil);   // 0x008C9410
+#endif
 public:
     bool          FaceTarget;                                // +0x114
     bool          ForceCauseRecoil;                          // +0x115
+#ifndef FABLE_RETAIL_CCREATUREACTION_BANDITKINGATTACK_NATURAL_TAIL
     unsigned char _pad_0x116[0x2];                           // +0x116
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BanditKingAttack) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BanditKingAttack, FaceTarget) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BanditKingAttack, ForceCauseRecoil) == 0x115);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BanditKingAttack, _pad_0x116) == 0x116);
+FABLE_STATIC_ASSERT_AT(35, sizeof(CCreatureAction_BanditKingAttack) == 0x118);
+FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureAction_BanditKingAttack, FaceTarget) == 0x114);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CCreatureAction_BanditKingAttack, ForceCauseRecoil) == 0x115);
+#ifndef FABLE_RETAIL_CCREATUREACTION_BANDITKINGATTACK_NATURAL_TAIL
+FABLE_STATIC_ASSERT_AT(38, offsetof(CCreatureAction_BanditKingAttack, _pad_0x116) == 0x116);
+#endif
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BanditKingAttack {

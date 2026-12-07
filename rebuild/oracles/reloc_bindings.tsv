@@ -2853,7 +2853,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCreatureAction_BeStunned@@6B@	01276e24	00865940
 ?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ	00856170	00865cf0
 ?r_h2@@YI_NPAX@Z	006622c0	00865e00
-?FinishAction_00859a20@Base@@UAEXXZ	00859a20	00865e20
 ?Initialise@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UAEXXZ	00865eb0	00866ce0
 ??_7CCreatureAction_BeDazed@@6B@	01276f54	008683d0
 ??_7CCombatAction_GenericStrikeResponse@@6B@	012771fc	00868500
@@ -3134,8 +3133,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCombatSequence_WillForcePushLongRange@@6B@	0127a30c	008b6450
 ??_7CCombatSequence_WillPhysicalShield@@6B@	0127a364	008b6490
 ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@	0127a3b4	008b64d0
-?UnsheatheWeapons_BaseFinishAction@@YIXPAUCCreatureAction_UnsheatheWeapons_Methods@@@Z	00859a20	008b69d0
-?UnsheatheWeapons_CheckPredicate@@YI_NPAUCCreatureAction_UnsheatheWeapons_Methods@@@Z	006925a0	008b69d0
 ?Refresh@CMiniMapDisplay@@QAEXXZ	0082b7c0	008b7640
 ?g_pGameUI_013b8790@@3PAUCGameUI@@A	013b8790	008b7640
 ??_7CCreatureAction_PlayCombatAnimation@@6B@	0127a604	008b7f80
@@ -3201,8 +3198,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCreatureAction_NymphSummonInto@@6B@	0128220c	008caa40
 ??_7CCreatureAction_NymphShot@@6B@	012824b4	008cab10
 ??_7CCreatureAction_NymphIdleAfterShot@@6B@	012825fc	008cab40
-?BaseFinishAction@CCreatureAction_Base@@QAEXXZ	00859a20	008cabe0
-?Check@CCreatureAction_SummonerLightningOrbInto@@QAE_NXZ	006925a0	008cabe0
 ??_7CCreatureAction_SummonerSummonInto@@6B@	01282e34	008cbcf0
 ??_7CCreatureAction_SummonerLightningOrbInto@@6B@	012830ec	008cbd90
 ??0CCreatureAction_UnsheatheWeapons@@QAE@XZ	008b8560	008cbee0
@@ -14138,8 +14133,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetMiniMapDisplay@CGameUI@@QAEPAVCMiniMapDisplay@@J@Z	00437ce0	008b7640
 ?SummonCreatures@CTCAISummon@@QAEJPBVC3DVector@@@Z	007fe040	008b7a20
 ?ShouldPlayUnsheatheWeaponAction@@YI_NPAVCThing@@W4EUnsheatheWeaponType@@PA_N2@Z	008b7cf0	008b7ed0
-?CreatureAction_FinishAction_Base@@YIXPAVCCreatureAction_ForcePushOutOf@@@Z	00859a20	008b93b0
-?CreatureForcePush_Check@@YI_NPAVCCreatureAction_ForcePushOutOf@@@Z	006925a0	008b93b0
 ?SetPTarget@CTCWillEnflame@@QAEXPAVCThing@@_N@Z	007a4350	008ba220
 ?ReclaimUndeadFollower@CTCSpecialAbilities@@QAEXAAVCThingGameObject@@@Z	0072b3b0	008baa00
 ?GetReleaseAnimName@CTCFireballSpell@@QBE?AVCCharString@@XZ	007c86f0	008bab70
@@ -34104,7 +34097,7 @@ __imp__GlobalAlloc@8	0143fdd4	009c5310
 ??0CModeBriarRoseTeleportIntangible@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c3700	008c1f70
 ??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z	008c7c00	008c7600
 ?IncrementBossPhase@CTCBoss@@QAEXXZ	007aed20	008c7600
-??0CModeSummonerSummon@@QAE@PAVCThing@@0@Z	008cc0b0	008cb060
+??0CModeSummonerSummon@NCreatureMode@@QAE@PAVCThing@@0@Z	008cc0b0	008cb060
 ??0CModeSummonerLightningOrb@@QAE@PAVCThing@@0@Z	008cc180	008cb1a0
 ??0CModeDragonRearUp@@QAE@PAVCThing@@M@Z	008d84f0	008f39a0
 ??0CModeDragonStrafeBurninate@@QAE@PAVCThing@@ABUCVectorC3DVector@@ABVC3DVector@@MM22@Z	008e1580	008f4320
@@ -34799,8 +34792,7 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?Clear@CMap@CRuntimeScriptedEntityPersist@NScript@@QAEXXZ	00cbc660	00cb8440
 ?erase@?$vector@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@V?$allocator@U?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@@2@@std@@QAEPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@2@PAU32@0@Z	00cbbda0	00cb8440
 ??_7CV_ArcheryCompetitionScript@NScript@@6B@	012e2ee4	00e32350
-??0CCreatureAction_BanditKingAttack@@QAE@PAVCThing@@0ABVCCharString@@_N2@Z	008c9410	00961790
-?AIAction_CombatPerformActionAndWait@CAIStateGroup_BanditKingCharge@@QAEJPAVCCreatureActionBase@@_N@Z	0097da40	00961790
+??0CCreatureAction_BanditKingAttack@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N2@Z	008c9410	00961790
 ?HasMode@CTCCreatureModeManager@@QAE_NJ@Z	0073a8a0	009624d0
 ?SetTextureTransformCount@CShaderRenderManager@@QAEXJ@Z	00988630	00b24850
 ?SetUVCompressionVertexShaderConstant@CShaderRenderManager@@QAEXMMMM@Z	00988730	00b24850
@@ -41369,3 +41361,8 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	00857d10	008cbcf0
 ?FinishAction@CCreatureAction_SummonerSummonInto@@UAEXXZ	008cb060	008cbcf0
 ?Clone@CCreatureAction_SummonerSummonInto@@UBEPAVCCreatureActionBase@@XZ	008cc540	008cbcf0
+?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ	008c8080	008c9410
+?IsKnockdownStrike@CCreatureAction_BanditKingAttack@@UBE_NXZ	008c9490	008c9410
+?IsBlockable@CCreatureAction_BanditKingAttack@@UBE_NXZ	008c94a0	008c9410
+?IsToFaceTarget@CCreatureAction_BanditKingAttack@@UBE_NXZ	008c94b0	008c9410
+?Clone@CCreatureAction_BanditKingAttack@@UBEPAVCCreatureActionBase@@XZ	008c97e0	008c9410

@@ -1,0 +1,10 @@
+865e20:	push   esi
+865e21:	mov    esi,ecx
+865e23:	call   0x859a20
+865e28:	push   0x1
+865e2a:	lea    ecx,[esi+0x8]
+865e2d:	call   0xa01b50
+865e32:	mov    ecx,eax
+865e34:	call   0x4c9b80
+865e39:	pop    esi
+865e3a:	ret

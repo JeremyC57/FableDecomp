@@ -1,0 +1,37 @@
+8c9410:	sub    esp,0xc
+8c9413:	push   esi
+8c9414:	push   edi
+8c9415:	push   0xffffffff
+8c9417:	mov    esi,ecx
+8c9419:	push   0x127ac80
+8c941e:	lea    ecx,[esp+0x10]
+8c9422:	call   0x99ebf0
+8c9427:	mov    edi,DWORD PTR [esp+0x18]
+8c942b:	lea    eax,[esp+0x8]
+8c942f:	push   eax
+8c9430:	mov    edx,edi
+8c9432:	lea    ecx,[esp+0x10]
+8c9436:	call   0x8561a0
+8c943b:	mov    ecx,DWORD PTR [esp+0x1c]
+8c943f:	push   eax
+8c9440:	push   0x96
+8c9445:	push   ecx
+8c9446:	push   edi
+8c9447:	mov    ecx,esi
+8c9449:	call   0x857f30
+8c944e:	lea    ecx,[esp+0x8]
+8c9452:	call   0x99eae0
+8c9457:	mov    ecx,DWORD PTR [esp+0x20]
+8c945b:	mov    dl,BYTE PTR [esp+0x24]
+8c945f:	mov    al,BYTE PTR [esp+0x28]
+8c9463:	push   ecx
+8c9464:	mov    ecx,esi
+8c9466:	mov    DWORD PTR [esi],0x1281b0c
+8c946c:	mov    BYTE PTR [esi+0x114],dl
+8c9472:	mov    BYTE PTR [esi+0x115],al
+8c9478:	call   0x8574d0
+8c947d:	pop    edi
+8c947e:	mov    eax,esi
+8c9480:	pop    esi
+8c9481:	add    esp,0xc
+8c9484:	ret    0x14

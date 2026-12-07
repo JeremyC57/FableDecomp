@@ -1,0 +1,10 @@
+addr       parity           behav  name
+008cb060   RELOCATION_MATCH PASS   FinishAction
+008cc410   WARN STANDIN_LEAF ??_GCCreatureAction_SummonerSummonInto@@UAEPAXI@Z (catalog CCreatureAction_SummonerSummonInto::`scalar_deleting_destructor'; names another function)
+008cc410   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008cc540   RELOCATION_MATCH PASS   Clone
+
+WINS: 3
+  008cb060 RELOCATION_MATCH CCreatureAction_SummonerSummonInto::?FinishAction@CCreatureAction_SummonerSummonInto@@UAEXXZ
+  008cc410 RELOCATION_MATCH CCreatureAction_SummonerSummonInto::??_GCCreatureAction_SummonerSummonInto@@UAEPAXI@Z
+  008cc540 RELOCATION_MATCH CCreatureAction_SummonerSummonInto::?Clone@CCreatureAction_SummonerSummonInto@@UBEPAVCCreatureActionBase@@XZ

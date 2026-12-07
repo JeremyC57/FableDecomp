@@ -1,64 +1,75 @@
 // CCreatureAction_SummonerSummonInto::FinishAction() -- base FinishAction, then when the summoner has a mode manager and the target is present and alive, add a new summoning mode (owner, target)
 // Leaf: ?FinishAction@CCreatureAction_SummonerSummonInto@@UAEXXZ
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets).
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008CB060, length 186 bytes (+ int3 padding), plain `ret` (virtual).
-// Callees: CCombatActionBase::FinishAction @ 0x00859A20, CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface 0x31 =
-// CTCCreatureModeManager), operator new @ 0x00BFEA1A (0x90 bytes), CModeSummonerSummon::CModeSummonerSummon(CThing*, CThing*)
-// @ 0x008CC0B0 (vtable 0x01282BA0), CCountedPointer<CModeBase>::CCountedPointer(CModeBase*) @ 0x00718A00 (out of
-// line, built in the argument area), CTCCreatureModeManager::AddMode(CCountedPointer<CModeBase>) @ 0x0073ACC0.
-// Shape: the landed CCreatureAction_BriarRoseIntoInvulnerable::Initialise (0x008C1E80) with the base FinishAction in place of the
-// animation prelude (`this` kept in edi until the out pointer spill reuses the frame word): the owner argument goes through the intelligent pointer's inline `operator CThing*()` (fetched
-// before the target), the `new` null test selects 0 for the counted pointer.
-// Layout: owner CIntelligentPointer +8, target +0xa8.
-// Naming (NF144, 2026-11-20; q6408): the local empty `struct CModeBase { };` and the local CTCCreatureModeManager replaced by the shared
-//   engine/CTCCreatureModeManager.h (ADDMODEPOINTER, nested CModeBase); 0x0073ACC0 now binds the Ego_r.pdb
-//   ?AddMode@CTCCreatureModeManager@@QAE_NV?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@@Z (was ...QAE_NV?$CCountedPointer@UCModeBase@@@@@Z) and
-//   0x00718A00 the FableWin.pdb ??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@PAVCModeBase@CTCCreatureModeManager@@@Z (was
-//   ??0?$CCountedPointer@UCModeBase@@@@QAE@PAUCModeBase@@@Z). The header-less mode class keeps its token and its constructor spelling, now on
-//   the shared CModeBase (the landed 0x0096DBC0 shape), its pad resized so sizeof stays the retail allocation.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008CB060, 186 bytes (+ int3 padding), plain `ret` (virtual); vftable 0x01282E34 slot 4.
+// Callees: CCombatActionBase::FinishAction 0x00859A20 (?FinishAction@CCombatActionBase@@MAEXXZ), CBaseIntelligentPointer::GetPItem 0x00A01B50,
+//   CVectorMap::LowerBound 0x0040F020 (the inline GetTC of interface 0x31 = CTCCreatureModeManager), operator new 0x00BFEA1A (0x90 bytes),
+//   NCreatureMode::CModeSummonerSummon ctor 0x008CC0B0 (vtable 0x01282BA0), CCountedPointer<CModeBase>(CModeBase*) 0x00718A00 (out of line,
+//   built in the argument area), CTCCreatureModeManager::AddMode(CCountedPointer<CModeBase>) 0x0073ACC0.
+// Port (agent BEH41, uSI): the row-local CCombatActionBase / CBaseIntelligentPointer / class models replaced by the shared
+//   engine/CCreatureAction_SummonerSummonInto.h (agent BEH40 uSS) on the landed ctor 0x008CBCF0's prelude text verbatim (so this object's
+//   ??_7 / ??_G pick-any copies equal the other three rows'): PCreature (CIntelligentPointer<CThingCreatureBase> +0x08) and PTarget
+//   (CIntelligentPointer<CThing> +0xA8) are the header's, the base call binds the protected PDB ?FinishAction@CCombatActionBase@@MAEXXZ.
+// Mode class: no engine header models NCreatureMode::CModeSummonerSummon, so it is declared here in its namespace over the shared
+//   CTCCreatureModeManager::CModeBase (the landed 0x008C48A0 ScorpionTailPlunge form), padded to the retail allocation 0x90. Its ctor is
+//   spelt as its landed self (0x008CC0B0 ??0CModeSummonerSummon@NCreatureMode@@QAE@PAVCThing@@0@Z, pointers), not the PDB references
+//   (Ego_r 0x00903890 + FableWin 0x029F0A90 ??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z): emitting the PDB spelling ahead of
+//   the 0x008CC0B0 port would give that address a second spelling (NAME_FIXES lead). The global-namespace stand-in
+//   ??0CModeSummonerSummon@@QAE@PAVCThing@@0@Z this row emitted is replaced (TABLE_CHANGES).
 #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_ADDMODEPOINTER
-class CTCBase;
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CBaseObject;
-struct CBaseIntelligentPointer {
-    void*   __vftable;
-    CThing* m_pItem;                            // +0x04
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    operator CThing*() const { return ((CThing*)GetPItem()); }
-};
-
-#include "engine/CTCCreatureModeManager.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_SUMMONERSUMMONINTO
+#define FABLE_RETAIL_CCREATUREACTION_SUMMONERSUMMONINTO_OVERRIDES
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
 #include "engine/CCountedPointer.h"
-struct CModeSummonerSummon : CTCCreatureModeManager::CModeBase {
-    unsigned char _pad[0x90 - 0x1c];
-    CModeSummonerSummon(CThing* owner, CThing* target);         // 0x008CC0B0
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_SummonerSummonInto.h"
+#include "engine/CThing.h"
+#include "engine/CTCCreatureModeManager.h"
+
+namespace NCreatureMode {
+class CModeSummonerSummon : public CTCCreatureModeManager::CModeBase {
+public:
+    CModeSummonerSummon(CThing* owner, CThing* target);         // 0x008CC0B0 (landed self spelling)
     virtual unsigned long GetType() const;
+    unsigned char _pad[0x90 - 0x1c];
 };
-
-class CCombatActionBase {
-public:
-    protected: virtual void FinishAction(); public:                // 0x00859A20
-    unsigned char           _pad04[4];
-    CBaseIntelligentPointer PCreature;          // +0x08
-    unsigned char           _pad10[0xa8 - 0x10];
-    CBaseIntelligentPointer PTarget;            // +0xa8
-    unsigned char           _padb0[0x114 - 0xb0];
-};
-
-class CCreatureAction_SummonerSummonInto : public CCombatActionBase {
-public:
-    virtual void FinishAction();
-};
+}
 
 void CCreatureAction_SummonerSummonInto::FinishAction()
 {
     CCombatActionBase::FinishAction();
     CTCCreatureModeManager* modeManager;
-    if (((CThing*)PCreature.GetPItem())->GetTC(TCI_ENTITY_MODE_MANAGER, &modeManager) && PTarget.GetPItem() && !((CThing*)PTarget.GetPItem())->IsDead())
-        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new CModeSummonerSummon(PCreature, ((CThing*)PTarget.GetPItem()))));
+    if (PCreature.Get()->GetTC(TCI_ENTITY_MODE_MANAGER, &modeManager) && PTarget.Get() && !PTarget.Get()->IsDead())
+        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new NCreatureMode::CModeSummonerSummon(PCreature.Get(), PTarget.Get())));
 }

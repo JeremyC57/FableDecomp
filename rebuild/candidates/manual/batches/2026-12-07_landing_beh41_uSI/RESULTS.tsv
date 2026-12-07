@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+008cc540	ACCEPT	?Clone@CCreatureAction_SummonerSummonInto@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_SummonerSummonInto@@UBEPAVCCreatureActionBase@@XZ	port (BEH41 uSI: SummonerSummonInto family onto engine/CCreatureAction_SummonerSummonInto.h); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008cc410	ACCEPT	?CCreatureAction_SummonerSummonInto_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerSummonInto@@HI@Z	??_GCCreatureAction_SummonerSummonInto@@UAEPAXI@Z	port+respell (BEH41 uSI: SummonerSummonInto family onto engine/CCreatureAction_SummonerSummonInto.h); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008cb060	ACCEPT	?FinishAction@CCreatureAction_SummonerSummonInto@@UAEXXZ	?FinishAction@CCreatureAction_SummonerSummonInto@@UAEXXZ	port (BEH41 uSI: SummonerSummonInto family onto engine/CCreatureAction_SummonerSummonInto.h); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

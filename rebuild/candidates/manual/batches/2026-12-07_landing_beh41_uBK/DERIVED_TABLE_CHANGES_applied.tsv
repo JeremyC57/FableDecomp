@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	?IsToCauseRecoil@CCreatureAction_BanditKingAttack@@UBE_NXZ	008c8080	008c9410	HP26 slot witness: ??_7CCreatureAction_BanditKingAttack@@6B@ slot 46 emitted by landed row 008c9410 (self; target agree_pdb)
+add	?IsKnockdownStrike@CCreatureAction_BanditKingAttack@@UBE_NXZ	008c9490	008c9410	HP26 slot witness: ??_7CCreatureAction_BanditKingAttack@@6B@ slot 19 emitted by landed row 008c9410 (self; target agree_pdb)
+add	?IsBlockable@CCreatureAction_BanditKingAttack@@UBE_NXZ	008c94a0	008c9410	HP26 slot witness: ??_7CCreatureAction_BanditKingAttack@@6B@ slot 29 emitted by landed row 008c9410 (self; target agree_pdb)
+add	?IsToFaceTarget@CCreatureAction_BanditKingAttack@@UBE_NXZ	008c94b0	008c9410	HP26 slot witness: ??_7CCreatureAction_BanditKingAttack@@6B@ slot 73 emitted by landed row 008c9410 (self; target agree_pdb)
+add	?Clone@CCreatureAction_BanditKingAttack@@UBEPAVCCreatureActionBase@@XZ	008c97e0	008c9410	HP26 slot witness: ??_7CCreatureAction_BanditKingAttack@@6B@ slot 11 emitted by landed row 008c9410 (self; target agree_pdb)
