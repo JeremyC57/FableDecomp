@@ -1,0 +1,11 @@
+# pk_all per carrier object, HEAD object v run object; plain tables, then with --addrs = sd's 0x004518E1 respell simulated; status counts, then the NEQ lines with sd (address, symbol)
+00ad94f0 head plain:  3 EQ  4 NEQ  47 NOADDR | with sd:  3 EQ  5 NEQ  46 NOADDR 
+   NEQ 004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+   NEQ 004507a1 ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@s
+   NEQ 00451046 ?clear@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@
+   NEQ 004518e1 ??1?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@
+   NEQ 00a96e40 ??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z
+00ad94f0 new plain:  5 EQ  2 NEQ  47 NOADDR | with sd:  6 EQ  2 NEQ  46 NOADDR 
+   NEQ 004292c0 ?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+   NEQ 00a96e40 ??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z
+

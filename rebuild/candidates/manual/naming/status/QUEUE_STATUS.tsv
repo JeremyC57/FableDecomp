@@ -2738,7 +2738,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3131	cg10	004fb150	?GetLoadedRegion@CWorldMap@@QBEJXZ	partial	DrawGetEnvironment
 3132	cg10	004fc180	?GetRegion@CWorldMap@@QBEABVCRegion@@J@Z	partial	?GetRegion@CWorldMap_Retail@@QAEAAUCRegion_Retail@@J@Z
 3133	cg10	00514c10	?insert_unique@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Nonconst_traits@K@std@@@std@@_N@2@ABK@Z	partial	?helper2@CTCLook@@QAE_NPAULoc@@PAUArg@@@Z || ?insert@?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABK@Z || ?insert_unique@?$_Rb_tree@
-3134	cg10	005252b0	?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	open	?SaveThingsOnLevelReadyForUnloading@CThingManager@@QAEXJ_NPAUCThingVector@@@Z
+3134	cg10	005252b0	?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	closed	
 3135	cg10	005812df	??A?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAEAAUMirroredCriminalStatus@CTCHeroStats@@ABVCCharString@@@Z	partial	??A?$map || ??ACCrimeStatusMap@@QAEAAUMirroredCriminalStatus@@ABVCCharString@@@Z
 3136	cg10	005baa41	??_G?$CDefPointer@$$CBVCAppearanceModifierDef@@@@QAEPAXI@Z	closed	
 3137	cg10	005bb190	?clear@?$_List_base@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@V?$allocator@V?$CDefPointer@$$CBVCAppearanceModifierDef@@@@@std@@@std@@QAEXXZ	partial	@CActiveFile_OnReadHelper@4
@@ -4548,7 +4548,7 @@ line	tag	address	correct_symbol	status	other_spellings
 5155	land0411zf	007beff0	?GetPWeapon@CTCShotDefinitionBase@NThingShot@@QBEPAVCThing@@XZ	partial	?GetPWeapon@CTCWeaponHolder_77@@QAEPAVCThing@@XZ
 5156	land0411zf	00b39f70	??1CEnginePrimitiveAttachmentManager@@UAE@XZ	closed	
 5157	land0411zf	00b3a760	?clear@?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXXZ	closed	
-5158	land0411zf	005239c0	?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z	partial	?SavePersistentState@CThingManager@@QAEXJAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z
+5158	land0411zf	005239c0	?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z	closed	
 5159	land0411zf	00c44e80	?Update@CAmbientEmitter@@QAEXXZ	closed	
 5160	land0411zf	00c44dc0	?UpdateVolume@CAmbientEmitter@@QAEXXZ	closed	
 5161	land0411zf	00c384e0	?IsFinished@CAmbientSourceDef@@QBE_NXZ	closed	
@@ -9375,8 +9375,8 @@ line	tag	address	correct_symbol	status	other_spellings
 11612	land1120nf109	00c54190	?Update@CSalSwReverb@@UAEXPBVCCodaEnvironment@@@Z	open	?SetProperties@CDecodedStream@@UAEXPBUSSourceUpdate@@@Z
 11613	land1120nf108	004b85d0	?TransferBinaryIn@?$CPersistTraits@H@@QAEXAAVCMemoryDataInputStream@@AAH@Z	partial	?TransferBinaryIn@?$CPersistTraits@UCQuestActivityRecord@@@@QBEXAAUCMemoryDataInputStreamReader@@PAUCQuestActivityRecord@@@Z
 11614	land1120nf108	0051ac70	??$__destroy_aux@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z	open	??$__destroy_aux@PAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@std@@YIXPAV?$set@KU?$less@K@std@@V?$allocator@K@2@@0@0ABU__false_type@0@@Z || DestroyRange_Tree_0051ac70
-11615	land1120nf108	005239c0	?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z	partial	?SavePersistentState@CThingManager@@QAEXJAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z
-11616	land1120nf108	005252b0	?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	open	?SaveThingsOnLevelReadyForUnloading@CThingManager@@QAEXJ_NPAUCThingVector@@@Z
+11615	land1120nf108	005239c0	?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z	closed	
+11616	land1120nf108	005252b0	?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	closed	
 11617	land1120nf108	00a35b30	?GetAllDummyObjectNames@C3DMeshObject@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	closed	
 11618	land1120nf110	006a7f30	??RCThingFilter_HasTrackName@@QBE_NABVCThingTrackNode@@@Z	partial	??RCThingFilter_HasScriptData@@QBE_NPAVCThing@@@Z
 11619	land1120nf110	0080e480	??RCThingFilter_IsAffectedByExplosions@?A0x41ace303@@QBE_NABVCThing@@@Z	open	??RCThingFilter_IsAffectedByExplosions@?A0x90a7d03b@@QBE_NABVCThing@@@Z || ??RCThingFilter_IsAffectedByObstructions
@@ -11198,14 +11198,14 @@ line	tag	address	correct_symbol	status	other_spellings
 14161	PRIORITY beh32	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
 14162	PRIORITY beh33	0093e2d0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
 14163	PRIORITY beh32	006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	closed	
-14164	PRIORITY beh53	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
+14164	PRIORITY beh54	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
 14167	PRIORITY beh34	006621a0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	closed	
 14168	PRIORITY beh34	0084af30	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	closed	
 14169	PRIORITY beh34	005d9050	?GetMaxNumberOfItems@CTCInventoryItem@@...	open	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ
 14170	PRIORITY beh35	0093e5e0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	open	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
 14174	PRIORITY beh36	00858cc0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	open	?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
-14176	PRIORITY beh53	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
-14177	PRIORITY beh53	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
+14176	PRIORITY beh54	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
+14177	PRIORITY beh54	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
 14181	PRIORITY beh37	00669230	?SetKiller@CThingDeadCreature	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
 14183	PRIORITY beh37	006e0de0	?Detach@CTCDParticleEmitter@@QAEXXZ	closed	
 14192	PRIORITY beh42	008cc0b0	??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	closed	

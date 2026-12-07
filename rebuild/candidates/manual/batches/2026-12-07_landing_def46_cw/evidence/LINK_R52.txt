@@ -1,0 +1,3 @@
+# R52-1 link test (VC7.1 link.exe /dll /noentry /force:unresolved): runs/cv's four objects, runs/sd's two, and the other landed definers of the tree members (0x00A90AE0, 0x0045C79E; census objects at HEAD), in both orders
+== lnk_all: LNK2005 0, LNK4006 0, LNK1169 0
+== lnk_all_rev: LNK2005 0, LNK4006 0, LNK1169 0

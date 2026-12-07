@@ -1,0 +1,7 @@
+address	note
+00a96da0	pick-any fix (runs/cv): + FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER (stlport/fable_map.h); leaf unchanged
+00add020	pick-any fix (runs/cv): + FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER; leaf unchanged
+00ad9f10	pick-any fix (runs/cv): + FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER; leaf unchanged; row-local optimiser model kept (narrow, HEADER_POLICY as at HEAD)
+00ad94f0	pick-any fix (runs/cw): row-local size specializations on its row-local STL model (R46-1); leaf unchanged; narrow (HEADER_POLICY as at HEAD)
+005cd2fe	DEF45 port onto engine/CTCInventoryStats.h (runs/sd, re-gated unchanged)
+004518e1	DEF45 respell onto stlport/fable_map.h (runs/sd, re-gated unchanged)

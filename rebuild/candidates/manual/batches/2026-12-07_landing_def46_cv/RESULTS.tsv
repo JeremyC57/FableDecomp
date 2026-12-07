@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00a96da0	ACCEPT	??1CVertexGroupBlock@@QAE@XZ	??1CVertexGroupBlock@@QAE@XZ	pick-any fix (R45-1): FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER; _M_erase / clear / ~_Rb_tree copies become retail's /Os bodies (NEQ 2 -> 0); leaf and strict verdict unchanged
+00add020	ACCEPT	??4?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEAAV01@ABV01@@Z	??4?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEAAV01@ABV01@@Z	pick-any fix (R45-1): FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER; tree copies EQ (NEQ 2 -> 0); leaf and strict verdict unchanged
+00ad9f10	ACCEPT	?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z	?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z	pick-any fix (R45-1): FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER; tree copies EQ (NEQ 8 -> 6, the other six untouched); narrow: strict verdict lines identical to HEAD's (HEADER_POLICY, row-local optimiser model)

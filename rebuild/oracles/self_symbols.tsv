@@ -982,7 +982,7 @@ address	symbol	status	leaf_given
 00451876	?ListNode_Init_G@ListNodeOwner_00451876@@QAEPAU1@KK@Z	RELOCATION_MATCH	ListNode_Init_G
 004518a0	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 004518b7	?ListNode_Init_H@ListNodeOwner_004518b7@@QAEPAU1@KK@Z	RELOCATION_MATCH	ListNode_Init_H
-004518e1	??1_Rb_tree_T_004518e1@std@@QAE@XZ	RELOCATION_MATCH	??1_Rb_tree_T_004518e1@std@@
+004518e1	??1?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ
 00451916	?ListNode_Init_I@ListNodeOwner_00451916@@QAEPAU1@KK@Z	RELOCATION_MATCH	ListNode_Init_I
 00451957	?ListNode_Init_J@ListNodeOwner_00451957@@QAEPAU1@KK@Z	RELOCATION_MATCH	ListNode_Init_J
 00451981	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
@@ -5971,7 +5971,7 @@ address	symbol	status	leaf_given
 005ccf86	?OpenInventory@CTCInventoryStats@@UAEXXZ	RELOCATION_MATCH	?OpenInventory@CTCInventoryStats@@UAEXXZ
 005ccffc	?CreateTitlePC@CTCInventoryStats@@QAEXABVCWideString@@PAVCComponent@NUISystem@@_N@Z	RELOCATION_MATCH	CreateTitlePC
 005cd074	?ConstructScreen@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z	RELOCATION_MATCH	?ConstructScreen@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
-005cd2fe	??1CTCInventoryStats@@UAE@XZ	RELOCATION_MATCH	??1CTCInventoryStats
+005cd2fe	??1CTCInventoryStats@@UAE@XZ	RELOCATION_MATCH	??1CTCInventoryStats@@UAE@XZ
 005cd33f	?OnCreate@CTCInventoryStats@@UAEXXZ	RELOCATION_MATCH	OnCreate
 005cd433	?BuildRenownString@CTCInventoryStats@@QAE?AVCWideString@@XZ	RELOCATION_MATCH	BuildRenownString
 005cd6b7	?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@3@@Z	RELOCATION_MATCH	?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@3@@Z
@@ -29354,3 +29354,7 @@ address	symbol	status	leaf_given
 005c00a0	??1CTCInventoryBase@NInventory@@UAE@XZ	RELOCATION_MATCH	??1CTCInventoryBase@NInventory@@UAE@XZ
 0066e7a6	?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z	MATCH	?Copy@CBase@NHeroInformationScreens@@QAEXABV12@@Z
 005239c0	?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z	RELOCATION_MATCH	?RuntimeSaveEntities@CThingManager@@QAEXJABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@_N@Z
+00a96da0	??1CVertexGroupBlock@@QAE@XZ	RELOCATION_MATCH	??1CVertexGroupBlock@@QAE@XZ
+00ad9f10	?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z	RELOCATION_MATCH	?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z
+00add020	??4?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEAAV01@ABV01@@Z
+00ad94f0	?FindBestStartingBlock@CVertexGroupBlockOptimiser@@AAEKXZ	RELOCATION_MATCH	?FindBestStartingBlock@CVertexGroupBlockOptimiser@@AAEKXZ

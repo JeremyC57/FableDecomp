@@ -1,0 +1,34 @@
+# R41-1 census for sd's 0x004518E1 respell (agent DEF46), with runs/cv applied (the four CVertexGroupBlock-family rows rebuilt).
+# Candidates: every landed source whose clang -E text (static-assert lines dropped) names map<unsigned long,long> or its _Rb_tree
+#   (183 of the 8,879 transitive stlport/fable_map.h includers), plus 45 row-local-model sources naming _Rb_tree / map with
+#   unsigned long,long; minus the four cv rows (their run objects are checked below). 221 rows compiled with VC7.1 (catalog flags), 0 CLFAIL.
+# symbol index: 0 ~_Rb_tree (the new 0x004518E1 self), 1 clear (0x00451046), 2 _M_erase (0x004507A1); D = defines code, U = references
+00/45/stdRbtree_operator_0045c79e.cpp	D:1,2	U:
+00/45/global_GFSerialiseMapBinaryIn_0045c95a.cpp	D:	U:1
+00/5d/stdRbtree_erase_005d8561.cpp	D:	U:1
+00/5d/CPersistContext_TransferMaplongunsignedlong_005d8978.cpp	D:	U:1
+00/a9/N3DPrimitiveCAnimatedBlock_InitialiseFromMeshFileData_00a90ae0.cpp	D:0,1,2	U:
+00/ad/CVertexGroupBlockList_RemoveAllSubsets_00ad9770.cpp	D:	U:0
+00/ad/CVertexGroupBlockOptimiser_ReorderInput_00ad9980.cpp	D:	U:0
+00/ad/stdvector_Minsertoverflow_00adce60.cpp	D:	U:0
+00/ad/STLlistCVertexGroupBlock_pushback_00adce10.cpp	D:	U:0
+00/ad/std_ConstructCVertexGroupBlockCVertexGroupBlock_00adc310.cpp	D:	U:0
+CENSUS_DONE 221
+# U-only objects (0x00AD9770 / 0x00AD9980 / 0x00ADCE60 / 0x00ADCE10 / 0x00ADC310): the reference is from their pick-any ~map<unsigned long,long>
+#   copy (NOADDR), never from the leaf (objdump -dr of each object).
+# symeq of index 0 against sd's new 0x004518E1 object (retail 23 bytes, 11 insns); cv run objects, then the same rows' HEAD objects:
+e87537ed098d insns=11 004518e1.obj
+e87537ed098d insns=11 N3DPrimitiveCAnimatedBlock_InitialiseFromMeshFileData_00a90ae0.obj
+e87537ed098d insns=11 00ad94f0.obj
+e87537ed098d insns=11 00ad9f10.obj
+e87537ed098d insns=11 00add020.obj
+e87537ed098d insns=11 00a96da0.obj
+9f447fdb493c insns=25 00ad94f0.obj
+9f447fdb493c insns=25 00ad9f10.obj
+9f447fdb493c insns=25 00add020.obj
+9f447fdb493c insns=25 00a96da0.obj
+# Result: after cv, every landed definer of the spelling (0x00A90AE0 and the four cv rows) carries the retail body; HEAD's four 25-insn
+#   copies are gone. 0x0045C79E defines clear / _M_erase only (unchanged by either run). No object gains a NEQ copy from the respell.
+# Typedef check (clang -E keeps typedef names): every map<K,V> spelling in rebuild/include and rebuild/src/compiled was listed; the only
+#   non-builtin key types with a long value are NUISystem enums, CComponent* (_ComponentKey, 0x0042D1B7) and CIndexedArray's T (CCharString).
+#   No typedef'd spelling of map<unsigned long,long> exists, so the candidate set needs nothing added.

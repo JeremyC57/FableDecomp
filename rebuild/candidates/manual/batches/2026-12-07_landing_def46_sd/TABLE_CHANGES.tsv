@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??1CCreatureKillMap@@QAE@XZ	004518e1	005cd2fe	made-up member-type dtor of the witness's old row-local model; the port calls the target's new self (this run: ~_Rb_tree<unsigned long, pair<const unsigned long, long>, ...>, template structure); census: no other landed object references it
+delete	??1CTCInventoryBase_Retail@@UAE@XZ	005c00a0	005cd2fe	made-up stand-in base of the witness's old model (T3 nf303 line 709, R44-1); the port tail-jumps to the target's self ??1CTCInventoryBase@NInventory@@UAE@XZ (Ego_r + FableWin); census: no other landed object references it
+delete	??_7CTCInventoryStats@@6BCTCInventoryBase_Retail@@@	01254adc	005cd2fe	the old model's MI vftable name (made-up base); replaced by the line below
+add	??_7CTCInventoryStats@@6BCTCInventoryBase@NInventory@@@	01254adc	005cd2fe	the port's primary-base vftable (Ego_d carved name set, one PDB); the TU emits it and vtmi checks all 90 slots against retail 0x01254ADC (evidence/VTMI.txt)

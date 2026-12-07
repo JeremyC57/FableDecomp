@@ -13338,7 +13338,7 @@ address	name	length	bytes
 0044be30	CPlayer::`scalar deleting destructor'	30	568bf1e8e8c10300f644240801740956e8772b7b0083c4048bc65ec20400
 0044c1f6	CCarrySlotDef::GetSizeofClass	4	6a3858c3
 0044c2e2	CHeroMarriageDef::GetSizeofClass	6	b8c8000000c3
-004518e1	std::_Rb_tree<T_004518e1>::~_Rb_tree	23	568bf1e85df7ffff8b3685f6740756e81fd17a00595ec3
+004518e1	std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::~_Rb_tree	23	568bf1e85df7ffff8b3685f6740756e81fd17a00595ec3
 00451b07	std::list<T_00451b07>::~list	23	568bf1e8cbf7ffff8b3685f6740756e8f9ce7a00595ec3
 0045324f	std::map<T_0045324f>::map	25	558bec51568d45ff508d45ff508bf1e8d6e4ffff8bc65ec9c3
 0045326d	std::map<T_0045326d>::map	25	558bec51568d45ff508d45ff508bf1e8f9e4ffff8bc65ec9c3

@@ -1,0 +1,7 @@
+post: 00a96da0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	23	-	n	n	?ReferenceVertexGroupBlockDtor@?A0x64233ca3@@YAXXZ
+post: 00ad9f10: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	005d83b3	b	pickany	56	56	n	n	??$_M_find@K@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@1@ABK@Z
+post: 00ad9f10: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00a96e40	b	pickany	19	161	n	n	??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z
+post: 00ad9f10: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00a96e40	b,c	pickany	19	161	n	n	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z
+post: 00ad9f10: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	00adb960	a,b,c	pickany	179	209	y	y	?reserve@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@QAEXI@Z
+post: 00ad9f10: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	00ad92e0	a,b,c	strong	147	155	y	y	?InsertBlock@CVertexGroupBlockOptimiser@@AAEXKAAK@Z
+post: 00ad9f10: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	00adce10	a,b	pickany	69	69	y	y	?push_back@?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEXABVCVertexGroupBlock@@@Z

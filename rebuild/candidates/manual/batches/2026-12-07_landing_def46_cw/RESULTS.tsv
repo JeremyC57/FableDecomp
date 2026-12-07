@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00ad94f0	ACCEPT	?FindBestStartingBlock@CVertexGroupBlockOptimiser@@AAEKXZ	?FindBestStartingBlock@CVertexGroupBlockOptimiser@@AAEKXZ	pick-any fix (R45-1): row-local size specializations (the row keeps its row-local STL model; RULINGS_NEEDED R46-1); tree copies EQ (NEQ 4 -> 2); narrow: strict verdict lines identical to HEAD's (HEADER_POLICY)

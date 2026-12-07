@@ -1,0 +1,5 @@
+005cd2fe.obj ??_7CBase@NHeroInformationScreens@@6B@ retail 0123a3e0 slots 4 OK notes 0
+005cd2fe.obj ??_7CTCInventoryStats@@6BCBase@NHeroInformationScreens@@@ retail 01254ac4 slots 4 OK notes 0
+005cd2fe.obj ??_7CTCInventoryStats@@6BCTCInventoryBase@NInventory@@@ retail 01254adc slots 90 OK notes 0
+  0 OK 005d88fa ??_ECTCInventoryStats@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

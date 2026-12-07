@@ -1,0 +1,9 @@
+post: 004518e1: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@std@@@std@@QAE@XZ
+post: 004518e1: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@I@Z
+post: 004518e1: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@std@@@2@@std@@QAE@XZ
+post: 004518e1: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ
+post: 005cd2fe: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ
+post: derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+multi-target before 22 after 22 new []
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 22} misses 0
+multi-target before 22 after 22 new []

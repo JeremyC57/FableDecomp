@@ -1,0 +1,33 @@
+# R45-3 evidence (agent DEF46, 2026-12-07): which single name does 0x005F9BB2 carry?
+## Retail body (27 bytes, 0x005F9BB2..0x005F9BCC)
+push esi / push edi / mov edi,[esp+0Ch] / push edi / mov esi,ecx / call 0x005F9074 / mov al,[edi+0Dh] / mov [esi+0Dh],al / pop edi /
+mov eax,esi / pop esi / ret 4
+- callee 0x005F9074: self ??4?$vector@U?$pair@JW4EHeroAbility@@@std@@V?$allocator@U?$pair@JW4EHeroAbility@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  (vector<pair<long,EHeroAbility>>::operator=, RELOCATION_MATCH)
+- retail references to 0x005F9BB2 (E8 / E9 / pointer scan of every section): exactly one, `call` at 0x005F3E28 inside 0x005F3DC6
+  CTCInventoryAbilities::Copy, with ecx = this+0x16C and the argument other+0x16C, after vector<long> op= (+0x148, 0x00454886) and
+  vector<pair<long,CDefPointer<const CHeroAbilityDef>>> op= (+0x160, 0x005FA1BA).
+## Names bound at the address (repo tables, wt_DEF46 HEAD)
+- self_symbols: ??4CTavernTableDef@@QAEAAV0@ABV0@@Z. The same self is also claimed by 0x00485125 and 0x004853BD, so it is multi-target.
+  Both of those bodies are `call 0x0099B720 ; copy byte +4`, again not CTavernTableDef's.
+- reloc_bindings (binders):
+  - ??4CAbilityButtonMap@@QAEAAU0@ABU0@@Z -> 005f9bb2, witness 005f3dc6 (made-up class, in no PDB set);
+  - ?AssignBase_005f9074@BaseDef@@QAEPAU1@PBU1@@Z -> 005f9074, witness 005f9bb2 (the self row's made-up callee).
+- fold_list.tsv: no line for 0x005F9BB2. T3: nf374 lines keyed 0x005F9BB2 and 0x005F9074 (standin_alias port).
+## PDB name sets
+- ??4CTavernTableDef@@QAEAAV0@ABV0@@Z: Ego_r 0x004F91F9 (release\tc_register.obj, 33 bytes) and FableWin 0x01BB1851 (debug, 49 bytes).
+  Ego_d carved: none.
+- The CVectorMap<long,EHeroAbility> operator= is in no PDB set. FableWin carries the same form for other CVectorMap instances, e.g.
+  ??4?$CVectorMap@W4EReactionSpeechType@@JV?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@@QAEAAV0@ABV0@@Z.
+## Layout check
+- Ego_r CTavernTableDef: 39 bytes, the def base plus AddTankards +37 and HighQualityTankards +38. Its operator= cannot be a vector<pair<long,
+  EHeroAbility>> assignment plus one byte at +0xD. The Ego_r code size (33 bytes) is only indicative: Ego_r's compiler and STL are not
+  retail's (Dinkumware layouts).
+- Ego_r CVectorMap<long,EHeroAbility,CKeyPairCompareLess<long,EHeroAbility>>: vector (16 bytes in Ego_r; 12 in TLC retail), Compare, Dirty.
+  The retail layout puts Compare at +0xC and Dirty at +0xD, and the body copies Dirty after the vector.
+- Ego_r CTCInventoryAbilities::AbilityButtons is that CVectorMap. It is the third member Copy assigns, matching the retail call sequence.
+## Reading
+- 0x005F9BB2 is CVectorMap<long,EHeroAbility>::operator=, the implicit copy assignment.
+- Nothing shows an identical-code fold with CTavernTableDef::operator=. The self is a shape-propagated placeholder; three addresses carry it.
+- The landed spellings of the same class already bind 0x005F7F4C / 0x005F7F89 LowerBound and 0x005FA47D Sort
+  (?Sort@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEXXZ).

@@ -1,0 +1,4 @@
+005cd2fe.obj ??_7CBase@NHeroInformationScreens@@6B@ retail 0123a3e0 slots 4 OK notes 0
+005cd2fe.obj ??_7CTCInventoryStats@@6BCBase@NHeroInformationScreens@@@ retail 01254ac4 slots 4 OK notes 0
+??_7CTCInventoryStats@@6BCTCInventoryBase@NInventory@@@ retail vftable not found
+GATE2 BAD

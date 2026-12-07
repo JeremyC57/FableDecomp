@@ -1818,4 +1818,42 @@ template<> FABLE_FORCEINLINE set<unsigned long>::~set() {}
 #pragma inline_depth()
 #endif
 #endif
+#if defined(FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER) && defined(_MSC_VER)
+// DEF46 opt-in (2026-12-07; the CVertexGroupBlock-family rows 0x00A96DA0 / 0x00ADD020 / 0x00AD9F10, R45-1). Fidelity: scaffolding, not retail.
+// Those /O2 TUs expand map<unsigned long, long>'s tree members inline and also emit them as pick-any COMDATs. Retail kept the size-optimised
+// copies: _M_erase 0x004507A1 (45 bytes; the plain /O2 copy is 51), clear 0x00451046 (41; /O2 51) and ~_Rb_tree 0x004518E1 (23; the /O2 copy expands clear, 66).
+// These explicit specializations are the stlport/fable_map.h bodies above under optimize("s"), as the owners' TUs compiled them (the
+// FABLE_RETAIL_STLP_TREE_ULONG_ULONG_SIZE_OWNER_PASS26 / FABLE_RETAIL_STLP_GROUP_MEMBER_TREE_CLEAR_SIZE_OWNER pattern). Owner check: the owner
+// rows 0x004507A1, 0x00451046 and 0x004518E1 each set `#pragma optimize("s", on)` themselves. Needs no use of these members before this
+// point; never in an owner row (an explicit instantiation of a specialized member is ill-formed). `#pragma optimize("", on)` below returns
+// to the command-line settings (VC7.1 has no push / pop for optimize), so a row that uses this opt-in must not carry a row-head optimize
+// pragma before its include of this header.
+#pragma optimize("s", on)
+namespace std {
+typedef _Rb_tree<unsigned long, pair<const unsigned long, long>, _Select1st<pair<const unsigned long, long> >, less<unsigned long>,
+                 allocator<pair<const unsigned long, long> > > CULongLongTreeSizeOwner;
+template<> inline void CULongLongTreeSizeOwner::_M_erase(_Rb_tree_node<pair<const unsigned long, long> >* x)
+{
+    while(x!=0) {
+        _M_erase(static_cast<_Rb_tree_node<pair<const unsigned long, long> >*>(x->_M_right));
+        _Rb_tree_node<pair<const unsigned long, long> >* y=static_cast<_Rb_tree_node<pair<const unsigned long, long> >*>(x->_M_left);
+        _Destroy(&x->_M_value_field);
+        this->_M_header.deallocate(x,1);
+        x=y;
+    }
+}
+template<> inline void CULongLongTreeSizeOwner::clear()
+{
+    if(_M_node_count!=0) {
+        _M_erase(static_cast<_Rb_tree_node<pair<const unsigned long, long> >*>(this->_M_header._M_data->_M_parent));
+        this->_M_header._M_data->_M_left=this->_M_header._M_data;
+        this->_M_header._M_data->_M_parent=0;
+        this->_M_header._M_data->_M_right=this->_M_header._M_data;
+        _M_node_count=0;
+    }
+}
+template<> inline CULongLongTreeSizeOwner::~_Rb_tree() { clear(); }
+}
+#pragma optimize("", on)
+#endif
 #endif

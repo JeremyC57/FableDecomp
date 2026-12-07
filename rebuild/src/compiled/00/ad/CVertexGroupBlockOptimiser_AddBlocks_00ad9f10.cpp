@@ -19,6 +19,10 @@
 #define FABLE_RETAIL_STLP_LIST_PUSHBACK_NOINLINE
 #define FABLE_RETAIL_STLP_LIST_ASSIGN_POPBACK_DECL
 #define FABLE_RETAIL_STLP_SORT2
+// Pick-any (agent DEF46, 2026-12-07, R45-1): FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER (stlport/fable_map.h; Fidelity: scaffolding, not
+//   retail) gives this TU's pick-any map<unsigned long, long> tree copies the size-optimised bodies retail kept: _M_erase 0x004507A1,
+//   clear 0x00451046 and ~_Rb_tree 0x004518E1 (each owner row sets optimize("s", on)). The leaf and every other COMDAT are unchanged.
+#define FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_STLP_TREE_CONSTFIND_NOINLINE
 #define FABLE_RETAIL_CVERTEXGROUPBLOCK_MEMBERS

@@ -1,0 +1,18 @@
+# clang -E -P of every landed source / test that includes stlport/fable_map.h (transitively; 8,879 files): run overlay first v the worktree headers
+#  15 DIFF  8864 same 
+# the 15 DIFF files differ by one blank line only (clang -P line-skip heuristic; the new block is 38 skipped lines); with blank lines removed:
+same-nonblank rebuild/src/compiled/00/b3/CEngineResourceManager_CEngineResourceManager_00b3cb30.cpp
+same-nonblank rebuild/src/compiled/00/9a/stdRbtree_insertunique_009abb10.cpp
+same-nonblank rebuild/src/compiled/00/9a/stdRbtreeiterator_operator_009aa320.cpp
+same-nonblank rebuild/src/compiled/00/9a/CBankFileManager_SetBankAlias_009a8150.cpp
+same-nonblank rebuild/src/compiled/00/9a/CBankFileManager_GetRetailHeaderFilePath_009a7ed0.cpp
+same-nonblank rebuild/src/compiled/00/9a/CBankFileManager_GetDevBankFilePath_009a7ca0.cpp
+same-nonblank rebuild/src/compiled/00/9a/CBankFileManager_GetRetailBankFilePath_009a7d40.cpp
+same-nonblank rebuild/src/compiled/00/9a/CBankFileManager_BankExists_009a80b0.cpp
+same-nonblank rebuild/src/compiled/00/9a/stdRbtree_Mlowerbound_009aad60.cpp
+same-nonblank rebuild/src/compiled/00/9a/stdRbtreeCCharStringstdpairconstCCharStringCBankFileManagerCBankInfostdSelect1st_Minsert_009ab120.cpp
+same-nonblank rebuild/src/compiled/00/9a/stdRbtreeiterator_operator_009a9e20.cpp
+same-nonblank rebuild/src/compiled/00/9a/CBankFileManager_GetDevHeaderFilePath_009a7e20.cpp
+same-nonblank rebuild/src/compiled/00/9a/stdmap_operator_009ac530.cpp
+same-nonblank rebuild/src/compiled/00/9a/stdRbtreeCCharStringstdpairconstCCharStringNBankFileManagerCContainedBankstdSele_Minsert_009aaf70.cpp
+same-nonblank rebuild/src/compiled/00/9c/CBankFile_WriteSymbolHeaderFile_009cf3a0.cpp

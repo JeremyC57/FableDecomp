@@ -341,7 +341,6 @@ T1	other	CQuestManager	5	6	engine/CQuestManager.h	004af670 004b0160 004b1d30 004
 T1	other	CScriptThing	5	29	engine/CScriptThing.h	004aa840 004abe90 007046d0 01238c8c 0143e8e0
 T1	other	CTCInventoryItem	5	7	engine/CTCInventoryItem.h	005d8e50 005d97f0 005d98b0 005d9aa0 013b8c14
 T1	other	CThingCreatureBase	5	8	engine/CThingCreatureBase.h	00661d20 00662a00 00662ef0 00662fa0 00666d10
-T1	other	CThingManager	5	8	engine/CThingManager.h	0051ed80 005202b0 00521eb0 005239c0 013b8a80
 T1	other	CUserProfileManager	5	5	engine/CUserProfileManager.h	00406cc0 004071c0 00407370 00407cd0 0040d2a0
 T1	other	pair	5	9		004d9d2f 0059256c 00592dfb 005930f3 00cba700
 T1	other	remove_if	5	5		004b91a0 004b9250 00711800 007118c0 0073e790
@@ -378,6 +377,7 @@ T1	other	CTCCombat	3	2	engine/CTCCombat.h	00734190 00734210 007352d0
 T1	other	CTCDExplosion	3	3	engine/CTCDExplosion.h	0080c460 0080c500 0080cbf0
 T1	other	CTCInventory	3	2	engine/CTCInventory.h	005829cd 00584157 0058502d
 T1	other	CTavernTableDef	3	3	engine/CTavernTableDef.h	00485125 004853bd 005f9bb2
+T1	other	CThingManager	3	5	engine/CThingManager.h	0051ed80 005202b0 013b8a80
 T1	other	GetDef	3	3		00528760 00593666 0079bd80
 T1	other	GetPBestThingInRoughArea	3	3		00937420 00937690 0093cdb0
 T1	other	LSocket	3	3	engine/LSocket.h	008f86f0 008f8a80 008fa120
@@ -1019,7 +1019,6 @@ T3	signature	CTCRegionFollower	2	3	engine/CTCRegionFollower.h	006aeb60 006aee40
 T3	signature	CTCShop	2	3	engine/CTCShop.h	00773aa0 00773c00
 T3	signature	CTCShopKeeper	2	2	engine/CTCShopKeeper.h	00798d90 00798dd0
 T3	signature	CThingCompare_BestForTargeting2	2	4	engine/CThingCompare_BestForTargeting2.h	007f9e70 007f9f00
-T3	signature	CThingManager	2	3	engine/CThingManager.h	0051ebd0 00525cd0
 T3	signature	CUserProfileManager	2	2	engine/CUserProfileManager.h	005485b0 00548610
 T3	signature	(none)	1	1		0042e3ce
 T3	signature	AddEngineComponent	1	1		00b2a010
@@ -1220,6 +1219,7 @@ T3	signature	CThingCreatureBase	1	1	engine/CThingCreatureBase.h	00662620
 T3	signature	CThingFilter_IsNotList	1	2	engine/CThingFilter_IsNotList.h	006a7eb0
 T3	signature	CThingFilter_NoiseCameFromThing	1	1		006a81f0
 T3	signature	CThingFilter_NoiseCanBeHeardFromPosition	1	1		006a8240
+T3	signature	CThingManager	1	1	engine/CThingManager.h	0051ebd0
 T3	signature	CThreadedFileManager	1	1	engine/CThreadedFileManager.h	0098ebc0
 T3	signature	CV_BookCollectingScript	1	1	engine/CV_BookCollectingScript.h	00e54310
 T3	signature	CV_ChickenKickingScript	1	1		00e62830
@@ -4912,7 +4912,6 @@ T3	-	CSharedEntryTable	1	2		00c2a3d0
 T3	-	CShuffleBag_00c42a70	1	2		00c42a70
 T3	-	CSkeletalMorphEntryVector	1	2		00a72690
 T3	-	CSkeletalMorphs	1	2		0081ae50
-T3	-	CSlot43Owner_Retail	1	2		005271b0
 T3	-	CSlotRequest_00c38cd0	1	2		00c38cd0
 T3	-	CSlotTable_00c3a110	1	3		00c3a110
 T3	-	CSlotTable_00c3a310	1	3		00c3a310
@@ -5026,7 +5025,6 @@ T3	-	CThingFilter_NoiseCameFromThing	1	2		00809210
 T3	-	CThingFilter_ViableProjectileAimingTarget	1	2		008077b0
 T3	-	CThingFindHeightZBelowAt	1	2		00668ab0
 T3	-	CThingGraphicByPassFlagState	1	2		00c308f0
-T3	-	CThingManager	1	2	engine/CThingManager.h	005252b0
 T3	-	CThingMap	1	2		0085d370
 T3	-	CThingMapManagerClearView	1	2		006380c0
 T3	-	CThingOwner_007504e0	1	2		007504e0

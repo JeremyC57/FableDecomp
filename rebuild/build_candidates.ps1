@@ -93792,7 +93792,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004518e1'
-        Module = 'std::_Rb_tree<T_004518e1>'
+        Module = 'std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >'
         Source = '00/45/stdRbtreeT004518e1_Rbtree_004518e1.cpp'
         TestSource = '00/45/stdRbtreeT004518e1_Rbtree_004518e1_test.cpp'
         PassPattern = '004518e1_TEST PASS'

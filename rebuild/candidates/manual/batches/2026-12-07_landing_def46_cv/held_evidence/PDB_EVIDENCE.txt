@@ -1,0 +1,29 @@
+# 0x005BF77D (nf303 line 851): PDB evidence for CDefPointer's release form (agent DEF46, 2026-12-07; DEF45 HEADER_REQUESTS engine/CDefPointer.h)
+# Question: does any PDB support a release with no "Object = 0" store (DEF45's overlay probe FABLE_RETAIL_CDEFPOINTER_RELEASE_PROBE_NONULL)?
+#
+# 1. Names. The two release-build name sets carry no Release / Reset of CDefPointer out of line (Ego_r 0 / 0; Ego_d carved 0 / 0).
+#    FableWin.pdb (debug) has 249 ??1?$CDefPointer@ and 249 ?Release@?$CDefPointer@ (one Release per destructor instance: the destructor
+#    calls Release()). Names give no body form.
+# 2. Sizes: ghidra_out/egor_obj_functions.tsv (Ego_r.pdb = the TLC release build, S_GPROC32 code_size) has two out-of-line destructors:
+#      .\Release\dene_scripting_tools.obj  va 00cb44ed  24 bytes  ??1?$CDefPointer@$$CBVCCutsceneDef@@@@QAE@XZ
+#      .\Release\register_scripts.obj  va 00cc3520  29 bytes  ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+#      release\user_profile_manager.obj  va 00cc3520  29 bytes  ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+#      Release\particle_data_bank.obj  va 00cc3520  29 bytes  ??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+# 3. Measured with VC7.1 on engine/CDefPointer.h (x/cdp; explicit instantiation of ~CDefPointer<const X>), body bytes:
+#      HEAD Release (null store)        /Os 24 (and [esi],0)   /O2 27 (mov dword [esi],0)
+#      DEF45 probe (no null store)      /Os 23                 /O2 24
+#      RELEASE_POINTEE (null store)     /Os 24                 /O2 27
+#      RELEASE_COUNTREF (null store)    /Os 28                 /O2 35
+#      RELEASE_SELFDELETING_POINTEE     /Os 13                 /O2 16   (no store; other semantics)
+# 4. Retail's own out-of-line copies store the null: 0x0044B930 ~CDefPointer<const CPlayerDef> and 0x005ED330 ~CDefPointer<const CTavernGameDef>
+#    (27 bytes each, MATCH rows): push esi / mov esi,ecx / mov ecx,[esi] / test / je / dec [ecx+4] / jne / mov eax,[ecx] / call [eax+4] /
+#    mov dword [esi],0 / pop esi / ret.
+# Reading: the retail evidence decides it. Retail's out-of-line copies (item 4) are the HEAD null-store body to the byte (27 bytes, /O2).
+#   The Ego_r sizes are indicative only. Its compiler and flags are not shown to be retail's (cl 13.10.3077, /O2): its layouts are
+#   Dinkumware (_Tree<_Tmap_traits>, 16-byte vectors), not retail's STLport, and its 29-byte copy matches no measured form. Its 24-byte
+#   copy equals the null-store /Os body, and the 29 is longer than every no-store form measured, which is consistent, but not proof.
+#   No PDB name or size supports a no-store release.
+# Conclusion: no PDB evidence for a no-null-store release form can be found, and the sizes that exist point the other way, so the
+#   HEADER_REQUESTS line is withdrawn (not landable on evidence). The missing store at 0x005BF77D must then come from the row's source
+#   shape, not the header: either a release whose local dies with no escaping address (VC7.1 drops the dead store), or a release that is
+#   not through a CDefPointer local at all. Which one is not settled here (no port attempt: scope 2 asked for the evidence only).

@@ -9,6 +9,10 @@
 // NF275 (2026-11-22, nf273 ruling 2b): the destructor is the header's inline body (FABLE_RETAIL_CVERTEXGROUPBLOCK_DTOR_INLINE), emitted here
 //   as a pick-any COMDAT like every includer's copy, so the self row no longer defines it strongly against the inline copies of
 //   0x00AD94F0 / 0x00ADCE60 (LNK4006).
+// Pick-any (agent DEF46, 2026-12-07, R45-1): FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER (stlport/fable_map.h; Fidelity: scaffolding, not
+//   retail) gives this TU's pick-any map<unsigned long, long> tree copies the size-optimised bodies retail kept: _M_erase 0x004507A1,
+//   clear 0x00451046 and ~_Rb_tree 0x004518E1 (each owner row sets optimize("s", on)). The leaf and every other COMDAT are unchanged.
+#define FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_CVERTEXGROUPBLOCK_MEMBERS
 #define FABLE_RETAIL_CVERTEXGROUPBLOCK_DTOR_INLINE

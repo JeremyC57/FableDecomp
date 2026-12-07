@@ -1,0 +1,17 @@
+== head ns
+005cd2fe   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005cd2fe   WARN RELOC_NAME: ??1CCreatureKillMap@@QAE@XZ -> 004518e1 labelled 'std::_Rb_tree<T_004518e1>::~_Rb_tree'
+005cd2fe   WARN RELOC_NAME: ??1CTCInventoryBase_Retail@@UAE@XZ -> 005c00a0 labelled 'NInventory::CTCInventoryBase::~CTCInventoryBase'
+005cd2fe   RELOCATION_MATCH PASS   ~CTCInventoryStats
+004518e1   WARN STANDIN_LEAF ??1_Rb_tree_T_004518e1@std@@QAE@XZ (catalog std::_Rb_tree<T_004518e1>::~_Rb_tree; address-only name)
+004518e1   RELOCATION_MATCH PASS   ~_Rb_tree
+== head st
+005cd2fe   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005cd2fe   HEADER_POLICY    -      ~CTCInventoryStats
+004518e1   LEAF_MISMATCH(??1_Rb_tree_T_004518e1@std@@QAE@XZ) PASS   ~_Rb_tree
+== new ns
+005cd2fe   RELOCATION_MATCH PASS   ~CTCInventoryStats
+004518e1   RELOCATION_MATCH PASS   ~_Rb_tree
+== new st
+005cd2fe   RELOCATION_MATCH PASS   ~CTCInventoryStats
+004518e1   RELOCATION_MATCH PASS   ~_Rb_tree

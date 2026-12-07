@@ -32,6 +32,19 @@ namespace std{template<class P>struct _Select1st{const typename P::first_type&op
 friend int ::main();
 #endif
 };}
+// Pick-any (agent DEF46, 2026-12-07, R45-1; Fidelity: scaffolding, not retail): this row keeps its row-local STL model, so the
+//   stlport/fable_map.h opt-in FABLE_RETAIL_STLP_TREE_ULONG_LONG_SIZE_OWNER cannot reach it. The same three explicit specializations, on the
+//   local model's own text, compile map<unsigned long, long>'s tree members under optimize("s") as the owner rows do (_M_erase 0x004507A1,
+//   clear 0x00451046, ~_Rb_tree 0x004518E1, each `#pragma optimize("s", on)`), so the pick-any copies this TU emits are retail's kept
+//   bodies. The leaf and every other COMDAT are unchanged. optimize("", on) returns to the command-line settings.
+#pragma optimize("s", on)
+namespace std {
+typedef _Rb_tree<unsigned long,pair<const unsigned long,long>,_Select1st<pair<const unsigned long,long> >,less<unsigned long>,allocator<pair<const unsigned long,long> > > CULongLongTreeSizeOwner;
+template<> inline void CULongLongTreeSizeOwner::_M_erase(_Link_type node){while(node){_M_erase(static_cast<_Link_type>(node->_M_right));_Link_type left=static_cast<_Link_type>(node->_M_left);node->_M_value_field.~pair();this->_M_header.deallocate(node,1);node=left;}}
+template<> inline void CULongLongTreeSizeOwner::clear(){if(_M_node_count){_M_erase(_M_root());_M_leftmost()=this->_M_header._M_data;_M_root()=0;_M_rightmost()=this->_M_header._M_data;_M_node_count=0;}}
+template<> inline CULongLongTreeSizeOwner::~_Rb_tree(){clear();}
+}
+#pragma optimize("", on)
 namespace std{template<class T,class A>class _Vector_base{protected:T*_M_start,*_M_finish;_STLP_alloc_proxy<T*,T,A>_M_end_of_storage;public:_Vector_base(const A&a):_M_start(0),_M_finish(0),_M_end_of_storage(a,0){}~_Vector_base(){if(_M_start)_M_end_of_storage.deallocate(_M_start,(unsigned int)(_M_end_of_storage._M_data-_M_start));}};template<class T,class A=allocator<T> >class vector:public _Vector_base<T,A>{public:vector():_Vector_base<T,A>(A()){}vector(const vector&);~vector(){for(T*p=this->_M_start;p!=this->_M_finish;++p)p->~T();}unsigned int size()const{return this->_M_finish-this->_M_start;}const T&operator[](unsigned int i)const{return this->_M_start[i];}};}
 // Layout: true CArray/vector base supported by empty donorCArray and nativeunadjustedvectorcalls.
 template<class T>class CArray:public std::vector<T>{};
