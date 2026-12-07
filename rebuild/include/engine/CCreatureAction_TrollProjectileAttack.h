@@ -34,16 +34,37 @@ protected:
     virtual bool GetEffectName(CCharString&) const;                       // slot 82 0x00908140 ?GetEffectName@CCreatureAction_TrollProjectileAttack@@MBE_NAAVCCharString@@@Z
 public:
     virtual bool IsInterruptableDueToZoneChange() const;                  // slot 83 0x00908130 ?IsInterruptableDueToZoneChange@CCreatureAction_TrollProjectileAttack@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLPROJECTILEATTACK_CTOR
+    // Opt-in (agent BEH49, 2026-12-07, run uTP, row 0x009080B0): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven; 0x02B41A50)
+    // ??0CCreatureAction_TrollProjectileAttack@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@@Z (public; user-declared). Out of line in retail.
+    CCreatureAction_TrollProjectileAttack(CThingCreatureBase& creature, CThingCreatureBase& target, const CCharString& animName);   // 0x009080B0
+#endif
 public:
     bool             OverriddenAnim;                         // +0x114
+#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLPROJECTILEATTACK_ANIMNAME
+    // Opt-in (agent BEH49, 2026-12-07, run uTP): the PDB member types (Ego_r.pdb CCreatureAction_TrollProjectileAttack: bool OverriddenAnim, CCharString
+    // AnimName), same offsets and size. The three alignment bytes are unnamed bit-fields, not a member: the implicit copy constructor (FableWin
+    // ??0CCreatureAction_TrollProjectileAttack@@QAE@ABV0@@Z, expanded in Clone 0x009085B0) copies OverriddenAnim then AnimName and nothing between, as
+    // retail does. For the rows that construct, copy or destroy AnimName (0x009080B0 `call 0x0099EC30` on +0x118, 0x009085B0, ??_G 0x009084A0 `call
+    // 0x0099EAE0` on +0x118). Needs fable_string.h first.
+    unsigned char : 8, : 8, : 8;                             // +0x115
+    CCharString      AnimName;                               // +0x118
+#else
     unsigned char    _pad_0x115[0x3];                        // +0x115
     CCharStringData* AnimName_PStringData;                   // +0x118 CCharString::PStringData
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_TrollProjectileAttack) == 0x11c);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_TrollProjectileAttack, OverriddenAnim) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_TrollProjectileAttack, _pad_0x115) == 0x115);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_TrollProjectileAttack, AnimName_PStringData) == 0x118);
+FABLE_STATIC_ASSERT_AT(43, sizeof(CCreatureAction_TrollProjectileAttack) == 0x11c);   // pinned at its old line (BEH49)
+FABLE_STATIC_ASSERT_AT(44, offsetof(CCreatureAction_TrollProjectileAttack, OverriddenAnim) == 0x114);   // pinned at its old line (BEH49)
+#ifndef FABLE_RETAIL_CCREATUREACTION_TROLLPROJECTILEATTACK_ANIMNAME
+FABLE_STATIC_ASSERT_AT(45, offsetof(CCreatureAction_TrollProjectileAttack, _pad_0x115) == 0x115);   // pinned at its old line (BEH49)
+#endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLPROJECTILEATTACK_ANIMNAME
+FABLE_STATIC_ASSERT(offsetof(CCreatureAction_TrollProjectileAttack, AnimName) == 0x118);
+#else
+FABLE_STATIC_ASSERT_AT(46, offsetof(CCreatureAction_TrollProjectileAttack, AnimName_PStringData) == 0x118);   // pinned at its old line (BEH49)
+#endif
 #else
 #pragma pack(push, 1)
 class CCreatureAction_TrollProjectileAttack {

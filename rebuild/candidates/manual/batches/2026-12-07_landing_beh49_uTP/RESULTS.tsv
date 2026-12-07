@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+009080b0	ACCEPT	??0CCreatureAction_TrollProjectileAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	??0CCreatureAction_TrollProjectileAttack@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@@Z	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+009079c0	ACCEPT	?OnCreate@CCombatSequence_TrollProjectileAttack@@UAEXXZ	?OnCreate@CCombatSequence_TrollProjectileAttack@@UAEXXZ	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+009085b0	ACCEPT	?Clone@CCreatureAction_TrollProjectileAttack@@QAEPAVCCombatActionBase@@XZ	?Clone@CCreatureAction_TrollProjectileAttack@@UBEPAVCCreatureActionBase@@XZ	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00908140	ACCEPT	_CCreatureAction_TrollProjectileAttack_GetEffectName@4	?GetEffectName@CCreatureAction_TrollProjectileAttack@@MBE_NAAVCCharString@@@Z	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+009084a0	ACCEPT	?CCreatureAction_TrollProjectileAttack_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_TrollProjectileAttack@@UAEPAXI@Z	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

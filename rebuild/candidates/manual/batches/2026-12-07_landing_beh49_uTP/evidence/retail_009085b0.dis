@@ -1,0 +1,27 @@
+9085b0:	push   esi
+9085b1:	push   edi
+9085b2:	push   0x11c
+9085b7:	mov    edi,ecx
+9085b9:	call   0xbfea1a
+9085be:	mov    esi,eax
+9085c0:	add    esp,0x4
+9085c3:	test   esi,esi
+9085c5:	je     0x9085f8
+9085c7:	push   edi
+9085c8:	mov    ecx,esi
+9085ca:	call   0x62f3b0
+9085cf:	mov    DWORD PTR [esi],0x128e3ac
+9085d5:	mov    al,BYTE PTR [edi+0x114]
+9085db:	add    edi,0x118
+9085e1:	push   edi
+9085e2:	lea    ecx,[esi+0x118]
+9085e8:	mov    BYTE PTR [esi+0x114],al
+9085ee:	call   0x99ec30
+9085f3:	pop    edi
+9085f4:	mov    eax,esi
+9085f6:	pop    esi
+9085f7:	ret
+9085f8:	pop    edi
+9085f9:	xor    eax,eax
+9085fb:	pop    esi
+9085fc:	ret

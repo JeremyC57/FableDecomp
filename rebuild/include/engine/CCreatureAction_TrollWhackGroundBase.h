@@ -17,7 +17,16 @@
 // ?WhackGround@CCreatureAction_TrollWhackGroundBase@@AAEXXZ. Needs engine/CCombatActionBase.h (retail) first.
 class CCreatureAction_TrollWhackGroundBase : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_PERFORMACTION_BODY
+    // Opt-in (agent BEH49, 2026-12-07, run uTG, row 0x008C63A0): the body of PerformAction in class (no layout change, same slot 3). Ego_r.pdb 0x008FEBF0 +
+    // FableWin.pdb ?PerformAction@CCreatureAction_TrollWhackGroundBase@@UAEXXZ; retail 0x008C6390 is `jmp WhackGround` (0x008C61C0), and the derived
+    // TrollAngryGroundPound::PerformAction 0x008C63A0 (same retail TU) inlines it as a direct `call 0x008C61C0`. Only a row that inlines the base call
+    // opts in; the out-of-line row 0x008C6390 keeps the declaration below. WhackGround is private: the body is the class's own. Inferred: the body's
+    // visibility to the derived TU (in class here); retail could equally have had it out of line earlier in the same .cpp (same bytes).
+    virtual void PerformAction() { WhackGround(); }                      // 0x008C6390
+#else
     virtual void PerformAction();                                        // 0x008C6390
+#endif
     virtual void Initialise();                                           // 0x008C5FD0
 protected:
     virtual void InitAnimation();                                        // slot 81, 0x00907F90

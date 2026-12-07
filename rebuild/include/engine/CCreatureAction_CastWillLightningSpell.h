@@ -54,6 +54,12 @@ public:
     virtual void PerformAction();                                         // slot 3 0x008BDAB0 ?PerformAction@CCreatureAction_CastWillLightningSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008BE910 ?Clone@CCreatureAction_CastWillLightningSpell@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008B9C90 ?Initialise@CCreatureAction_CastWillLightningSpell@@UAEXXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTWILLLIGHTNINGSPELL_VM_CTOR
+    // Opt-in (agent BEH49, 2026-12-07, run uLS, row 0x008BC8C0): declaration only, no layout change. The `_MAZE` branch's user-declared constructor
+    // (uON4 `_CTOR`), in this (VIRTUAL_MODEL) class so that its out-of-line row emits the full vftable 0x0127DB2C: Ego_r.pdb 0x008F4EC0 + FableWin.pdb
+    // 0x02A1DF90 ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z (public).
+    CCreatureAction_CastWillLightningSpell(CThingCreatureBase& creature, long level, float secs);   // 0x008BC8C0
+#endif
 public:
     long          Level;                                     // +0x114
     float         Secs;                                      // +0x118

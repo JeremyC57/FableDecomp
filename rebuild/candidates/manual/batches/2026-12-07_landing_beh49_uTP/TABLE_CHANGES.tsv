@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	??0CCreatureAction_TrollProjectileAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z -> ??0CCreatureAction_TrollProjectileAttack@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@@Z	009080b0	009079c0	agent BEH49 uTP: the pointer form (in no PDB set) -> the FableWin.pdb spelling (one PDB, 0x02B41A50) that the ported caller 009079c0 now emits and the ported self 009080b0 defines
+delete	?ctor@FableEffectResult_00908140@@QAEPAXPBD@Z	0099efe0	00908140	agent BEH49 uTP: a made-up member of a row-local result struct (in no PDB set), emitted only by 00908140 (source grep); the ported row calls ??4CCharString@@QAEABV0@PBD@Z, already bound

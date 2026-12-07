@@ -1,0 +1,9 @@
+# leaf ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z  source_a=yes  
+EQ	EQ	00415d70	b,c	pickany	25	25	n	n	?GetString@CDefString@@QBE?AVCCharString@@XZ
+EQ	EQ	007a2df0	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAEXXZ
+EQ	EQ	00415dd0	b,c	pickany	25	25	n	n	??BCDefString@@QBE?AVCCharString@@XZ
+EQ	EQ	007a3170	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@QAE@XZ
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterface
+EQ	EQ	007a35d0	a,b	pickany	108	108	y	y	??$GetDef@VCSpecialAbilitiesLightningSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesLightningSpellDef@@@@@Z
+EQ	EQ	00410de0	b,c	pickany	63	63	n	n	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+EQ	EQ	004118c0	b	pickany	58	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z

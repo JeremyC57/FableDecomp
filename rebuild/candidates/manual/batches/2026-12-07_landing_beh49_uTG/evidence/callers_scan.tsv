@@ -1,0 +1,3 @@
+target	site	kind	caller_row_binds
+0x00908000	0x00907968	call	0x00907930 CCombatSequenceTrollOpeningGroundPound OnCreate: ??0CCreatureAction_TrollAngryGroundPound@@QAE@AAVCThingCreatureBase@@0@Z (reloc_bindings witness)
+0x008C63A0	-	-	vftable slot 3 only

@@ -1,0 +1,14 @@
+addr       parity           behav  name
+009079c0   RELOCATION_MATCH PASS   OnCreate
+009080b0   RELOCATION_MATCH PASS   CCreatureAction_TrollProjectileAttack
+00908140   RELOCATION_MATCH PASS   GetEffectName
+009084a0   WARN STANDIN_LEAF ??_GCCreatureAction_TrollProjectileAttack@@UAEPAXI@Z (catalog CCreatureAction_TrollProjectileAttack::`scalar_deleting_destructor'; names another function)
+009084a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009085b0   RELOCATION_MATCH PASS   Clone
+
+WINS: 5
+  009079c0 RELOCATION_MATCH CCombatSequence_TrollProjectileAttack::?OnCreate@CCombatSequence_TrollProjectileAttack@@UAEXXZ
+  009080b0 RELOCATION_MATCH CCreatureAction_TrollProjectileAttack::??0CCreatureAction_TrollProjectileAttack@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@@Z
+  00908140 RELOCATION_MATCH CCreatureAction_TrollProjectileAttack::?GetEffectName@CCreatureAction_TrollProjectileAttack@@MBE_NAAVCCharString@@@Z
+  009084a0 RELOCATION_MATCH CCreatureAction_TrollProjectileAttack::??_GCCreatureAction_TrollProjectileAttack@@UAEPAXI@Z
+  009085b0 RELOCATION_MATCH CCreatureAction_TrollProjectileAttack::?Clone@CCreatureAction_TrollProjectileAttack@@UBEPAVCCreatureActionBase@@XZ

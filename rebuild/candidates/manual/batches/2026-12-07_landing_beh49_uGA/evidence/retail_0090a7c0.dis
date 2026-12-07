@@ -1,0 +1,11 @@
+90a7c0:	push   esi
+90a7c1:	mov    esi,ecx
+90a7c3:	call   0x62e900
+90a7c8:	test   BYTE PTR [esp+0x8],0x1
+90a7cd:	je     0x90a7d8
+90a7cf:	push   esi
+90a7d0:	call   0xbfe9bc
+90a7d5:	add    esp,0x4
+90a7d8:	mov    eax,esi
+90a7da:	pop    esi
+90a7db:	ret    0x4

@@ -1,0 +1,39 @@
+addr       parity           behav  name
+008b8760   WARN STANDIN_LEAF ??_GCCreatureAction_MidAttackSide@@UAEPAXI@Z (catalog CCreatureAction_MidAttackSide::`scalar_deleting_destructor'; names another function)
+008b8760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008bdd60   WARN STANDIN_LEAF ??_GCCreatureAction_CastWillEnflameSpell@@UAEPAXI@Z (catalog CCreatureAction_CastWillEnflameSpell::`scalar_deleting_destructor'; names another function)
+008bdd60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008be070   WARN STANDIN_LEAF ??_GCCreatureAction_CastWillLightningSpell@@UAEPAXI@Z (catalog CCreatureAction_CastWillLightningSpell::`scalar_deleting_destructor'; names another function)
+008be070   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008c0020   WARN STANDIN_LEAF ??_GCCreatureAction_GenericLeaderCommand@@UAEPAXI@Z (catalog CCreatureAction_GenericLeaderCommand::`scalar_deleting_destructor'; names another function)
+008c0020   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008c0040   WARN STANDIN_LEAF ??_GCCreatureAction_UnblockableMidAttack@@UAEPAXI@Z (catalog CCreatureAction_UnblockableMidAttack::`scalar_deleting_destructor'; names another function)
+008c0040   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00908460   WARN STANDIN_LEAF ??_GCCreatureAction_TrollWhackGroundBase@@UAEPAXI@Z (catalog CCreatureAction_TrollWhackGroundBase::`scalar_deleting_destructor'; names another function)
+00908460   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009084d0   WARN STANDIN_LEAF ??_GCCreatureAction_TrollTunnel@@UAEPAXI@Z (catalog CCreatureAction_TrollTunnel::`scalar_deleting_destructor'; names another function)
+009084d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00908510   WARN STANDIN_LEAF ??_GCCreatureAction_TrollIdle@@UAEPAXI@Z (catalog CCreatureAction_TrollIdle::`scalar_deleting_destructor'; names another function)
+00908510   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00908570   WARN STANDIN_LEAF ??_GCCreatureAction_WalkOutOf@@UAEPAXI@Z (catalog CCreatureAction_WalkOutOf::`scalar_deleting_destructor'; names another function)
+00908570   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00908590   WARN STANDIN_LEAF ??_GCCreatureAction_WalkInto@@UAEPAXI@Z (catalog CCreatureAction_WalkInto::`scalar_deleting_destructor'; names another function)
+00908590   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0090a7c0   WARN STANDIN_LEAF ??_GCCreatureAction_MidAttack360@@UAEPAXI@Z (catalog CCreatureAction_MidAttack360::`scalar_deleting_destructor'; names another function)
+0090a7c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0097d130   WARN STANDIN_LEAF ??_GCCreatureAction_VillagerAttackKnockdown@@UAEPAXI@Z (catalog CCreatureAction_VillagerAttackKnockdown::`scalar_deleting_destructor'; names another function)
+0097d130   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 12
+  008b8760 RELOCATION_MATCH CCreatureAction_MidAttackSide::??_GCCreatureAction_MidAttackSide@@UAEPAXI@Z
+  008bdd60 RELOCATION_MATCH CCreatureAction_CastWillEnflameSpell::??_GCCreatureAction_CastWillEnflameSpell@@UAEPAXI@Z
+  008be070 RELOCATION_MATCH CCreatureAction_CastWillLightningSpell::??_GCCreatureAction_CastWillLightningSpell@@UAEPAXI@Z
+  008c0020 RELOCATION_MATCH CCreatureAction_GenericLeaderCommand::??_GCCreatureAction_GenericLeaderCommand@@UAEPAXI@Z
+  008c0040 RELOCATION_MATCH CCreatureAction_UnblockableMidAttack::??_GCCreatureAction_UnblockableMidAttack@@UAEPAXI@Z
+  00908460 RELOCATION_MATCH CCreatureAction_TrollWhackGroundBase::??_GCCreatureAction_TrollWhackGroundBase@@UAEPAXI@Z
+  009084d0 RELOCATION_MATCH CCreatureAction_TrollTunnel::??_GCCreatureAction_TrollTunnel@@UAEPAXI@Z
+  00908510 RELOCATION_MATCH CCreatureAction_TrollIdle::??_GCCreatureAction_TrollIdle@@UAEPAXI@Z
+  00908570 RELOCATION_MATCH CCreatureAction_WalkOutOf::??_GCCreatureAction_WalkOutOf@@UAEPAXI@Z
+  00908590 RELOCATION_MATCH CCreatureAction_WalkInto::??_GCCreatureAction_WalkInto@@UAEPAXI@Z
+  0090a7c0 RELOCATION_MATCH CCreatureAction_MidAttack360::??_GCCreatureAction_MidAttack360@@UAEPAXI@Z
+  0097d130 RELOCATION_MATCH CCreatureAction_VillagerAttackKnockdown::??_GCCreatureAction_VillagerAttackKnockdown@@UAEPAXI@Z

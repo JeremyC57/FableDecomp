@@ -1,0 +1,6 @@
+address	old	new
+009080b0	agree_unverified	agree_pdb
+00908140	rtti_identified	agree_pdb
+009084a0	rtti_identified	agree_pdb
+009085b0	rtti_identified	agree_pdb
+0099efe0	split_fixable	agree_pdb

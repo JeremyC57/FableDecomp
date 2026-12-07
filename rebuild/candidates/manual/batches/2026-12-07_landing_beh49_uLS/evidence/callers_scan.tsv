@@ -1,0 +1,2 @@
+target	site	kind	caller_row_binds
+0x008BC8C0	0x00909174	call	0x00909140 (CCombatSequence_WillLightning OnCreate): ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z (reloc_bindings witness)

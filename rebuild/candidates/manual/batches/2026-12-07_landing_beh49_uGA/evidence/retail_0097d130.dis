@@ -1,0 +1,11 @@
+97d130:	push   esi
+97d131:	mov    esi,ecx
+97d133:	call   0x62e900
+97d138:	test   BYTE PTR [esp+0x8],0x1
+97d13d:	je     0x97d148
+97d13f:	push   esi
+97d140:	call   0xbfe9bc
+97d145:	add    esp,0x4
+97d148:	mov    eax,esi
+97d14a:	pop    esi
+97d14b:	ret    0x4

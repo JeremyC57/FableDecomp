@@ -1,0 +1,8 @@
+8c63a0:	push   esi
+8c63a1:	mov    esi,ecx
+8c63a3:	call   0x8c61c0
+8c63a8:	lea    ecx,[esi+0x8]
+8c63ab:	call   0xa01b50
+8c63b0:	or     BYTE PTR [eax+0x1c8],0x40
+8c63b7:	pop    esi
+8c63b8:	ret

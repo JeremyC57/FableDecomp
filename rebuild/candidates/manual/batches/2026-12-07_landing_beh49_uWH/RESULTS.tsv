@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00908d80	ACCEPT	?CCombatSequenceWhisperAttackBigCombo_IsValid@@YIEPAUS@@@Z	?IsValid@CCombatSequenceWhisperAttackBigCombo@@UBE_NXZ	port + respell onto the shared headers; MATCH + test PASS (strict leaf, strict headers)
+00908d90	ACCEPT	?CCombatSequenceWhisperAttack360_IsValid@@YIEPAUS@@@Z	?IsValid@CCombatSequenceWhisperAttack360@@UBE_NXZ	port + respell onto the shared headers; MATCH + test PASS (strict leaf, strict headers)
+008b4ae0	ACCEPT	?ScalarDeletingDestructor@CCombatSequenceWhisperAttackBigCombo@@QAEPAXI@Z	??_GCCombatSequenceWhisperAttackBigCombo@@UAEPAXI@Z	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008b4b60	ACCEPT	?ScalarDeletingDestructor@CCombatSequenceWhisperAttack360@@QAEPAXI@Z	??_GCCombatSequenceWhisperAttack360@@UAEPAXI@Z	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

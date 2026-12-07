@@ -1,0 +1,18 @@
+addr       parity           behav  name
+008b5370   MATCH            PASS   IsToPreferSequenceWhenValid
+008b5380   MATCH            PASS   GetZone
+008b5390   MATCH            PASS   IsInterruptableDueToZoneChange
+008b53a0   MATCH            PASS   IsInterruptable
+008b53b0   MATCH            PASS   IsToEvadeAllHits
+008b53c0   MATCH            PASS   IsMeleeSequence
+008b53d0   WARN STANDIN_LEAF ??_GCCombatSequence_WillForcePushLongRange@@UAEPAXI@Z (catalog CCombatSequence_WillForcePushLongRange::`scalar_deleting_destructor'; names another function)
+008b53d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 7
+  008b5370 MATCH CCombatSequence_WillForcePushLongRange::?IsToPreferSequenceWhenValid@CCombatSequence_WillForcePushLongRange@@UBE_NXZ
+  008b5380 MATCH CCombatSequence_WillForcePushLongRange::?GetZone@CCombatSequence_WillForcePushLongRange@@UBEKXZ
+  008b5390 MATCH CCombatSequence_WillForcePushLongRange::?IsInterruptableDueToZoneChange@CCombatSequence_WillForcePushLongRange@@UBE_NXZ
+  008b53a0 MATCH CCombatSequence_WillForcePushLongRange::?IsInterruptable@CCombatSequence_WillForcePushLongRange@@UBE_NXZ
+  008b53b0 MATCH CCombatSequence_WillForcePushLongRange::?IsToEvadeAllHits@CCombatSequence_WillForcePushLongRange@@UBE_NXZ
+  008b53c0 MATCH CCombatSequence_WillForcePushLongRange::?IsMeleeSequence@CCombatSequence_WillForcePushLongRange@@UBE_NXZ
+  008b53d0 RELOCATION_MATCH CCombatSequence_WillForcePushLongRange::??_GCCombatSequence_WillForcePushLongRange@@UAEPAXI@Z

@@ -1,0 +1,8 @@
+address	verdict	old	new	reason
+008b5370	ACCEPT	?CCombatSequence_WillForcePushLongRange_IsToPreferSequenceWhenValid@@YI_NXZ	?IsToPreferSequenceWhenValid@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	port + respell onto the shared headers; MATCH + test PASS (strict leaf, strict headers)
+008b5380	ACCEPT	?CCombatSequence_WillForcePushLongRange_GetZone@@YIHXZ	?GetZone@CCombatSequence_WillForcePushLongRange@@UBEKXZ	port + respell onto the shared headers; MATCH + test PASS (strict leaf, strict headers)
+008b5390	ACCEPT	?CCombatSequence_WillForcePushLongRange_IsInterruptableDueToZoneChange@@YI_NXZ	?IsInterruptableDueToZoneChange@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	port + respell onto the shared headers; MATCH + test PASS (strict leaf, strict headers)
+008b53a0	ACCEPT	?CCombatSequence_WillForcePushLongRange_IsInterruptable@@YI_NXZ	?IsInterruptable@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	port + respell onto the shared headers; MATCH + test PASS (strict leaf, strict headers)
+008b53b0	ACCEPT	?CCombatSequence_WillForcePushLongRange_IsToEvadeAllHits@@YI_NXZ	?IsToEvadeAllHits@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	port + respell onto the shared headers; MATCH + test PASS (strict leaf, strict headers)
+008b53c0	ACCEPT	?CCombatSequence_WillForcePushLongRange_IsMeleeSequence@@YI_NXZ	?IsMeleeSequence@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	port + respell onto the shared headers; MATCH + test PASS (strict leaf, strict headers)
+008b53d0	ACCEPT	?ScalarDeletingDestructor@CCombatSequence_WillForcePushLongRange@@QAEPAXI@Z	??_GCCombatSequence_WillForcePushLongRange@@UAEPAXI@Z	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

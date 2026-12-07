@@ -10,6 +10,17 @@
 // polymorphic retail class. RTTI .?AVCCombatSequence_WillForcePushLongRange@@ : CCombatSequenceBase; no members of its own (0x28).
 // Ego_r.pdb virtuals: ?OnCreate@..@@UAEXXZ (0x00909520), ?IsValid@..@@UBE_NXZ (0x00909A00), ?OnStart@..@@UAEXXZ (0x00909B50),
 // ?GetName@..@@UBE?AVCCharString@@XZ. The includer supplies CCombatSequenceBase (no shared header), as for CCombatSequenceGeneric.
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE_VIRTUAL_MODEL
+// Opt-in (agent BEH49, 2026-12-07, run uFP, rows 0x008B5370..0x008B53D0): the polymorphic retail class with its full override list, declarations
+// only (no layout change). Retail vftable 0x0127A30C (RTTI .?AVCCombatSequence_WillForcePushLongRange@@ : CCombatSequenceBase), 20 slots: slot 19
+// IsToEvadeAllHits is this class's own (CCombatSequenceBase's vftable 0x01278FEC has 19), as in CCombatSequence_WillForcePush.h. Turns on the
+// class below with OnCreate and the _OVERRIDES list, on the shared base header. Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE (the including row).
+#include "engine/CCombatSequenceBase.h"
+class CCharString;
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE_ONCREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE_OVERRIDES
+#endif
 #ifdef FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE
 #include <stddef.h>
 #include "rebuild_abi.h"
@@ -20,6 +31,24 @@ public:
     // Opt-in (agent BEH47, 2026-12-07, run uON3, row 0x00909520): declaration only, no layout change, no new slot (overrides CCombatSequenceBase's
     // slot 1). Ego_r.pdb + FableWin.pdb ?OnCreate@CCombatSequence_WillForcePushLongRange@@UAEXXZ (public virtual).
     virtual void OnCreate();                                              // slot 1 0x00909520
+#endif
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE_OVERRIDES
+    // Opt-in (agent BEH49, 2026-12-07, run uFP): declarations only, no layout change. Slots of vftable 0x0127A30C; spellings FableWin.pdb (one PDB
+    // unless noted): the six slot selves 0x008B5370..0x008B53C0 were made-up free __fastcall functions before this run.
+    virtual CCharString GetName() const;                                  // slot 2 0x008B5350 Ego_r 0x008ED190 + FableWin 0x02A37830
+    virtual bool IsInterruptable() const;                                 // slot 5 0x008B53A0 FableWin 0x02A378B0
+    virtual bool IsInterruptableDueToZoneChange() const;                  // slot 6 0x008B5390 FableWin 0x02A378A0
+    virtual bool IsMeleeSequence() const;                                 // slot 7 0x008B53C0 FableWin 0x02A378D0
+    virtual bool IsToPreferSequenceWhenValid() const;                     // slot 13 0x008B5370 FableWin 0x02A37870
+    virtual unsigned long GetZone() const;                                // slot 15 0x008B5380 FableWin 0x02A37880
+    virtual void OnStart();                                               // slot 17 0x00909B50 Ego_r 0x009301A0 + FableWin 0x02B46600
+    virtual bool IsToEvadeAllHits() const;                                // slot 19 0x008B53B0 FableWin 0x02A378C0 (new slot)
+#endif
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE_INLINE_CTOR
+    // Opt-in (agent BEH49, 2026-12-07, run uFP, row 0x008B53D0): no layout change. FableWin.pdb only (one PDB; 0x02A377F0)
+    // ??0CCombatSequence_WillForcePushLongRange@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x0127A30C, at 0x008B6471) and keeps a COMDAT copy (vtable store 0x008B5344). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_WillForcePushLongRange(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
 #endif
 };
 FABLE_STATIC_ASSERT_AT(20, sizeof(CCombatSequence_WillForcePushLongRange) == 0x28);   // pinned at its old line (BEH47)

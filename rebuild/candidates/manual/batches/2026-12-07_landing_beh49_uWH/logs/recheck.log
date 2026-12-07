@@ -1,0 +1,13 @@
+addr       parity           behav  name
+008b4ae0   WARN STANDIN_LEAF ??_GCCombatSequenceWhisperAttackBigCombo@@UAEPAXI@Z (catalog CCombatSequenceWhisperAttackBigCombo::`scalar_deleting_destructor'; names another function)
+008b4ae0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4b60   WARN STANDIN_LEAF ??_GCCombatSequenceWhisperAttack360@@UAEPAXI@Z (catalog CCombatSequenceWhisperAttack360::`scalar_deleting_destructor'; names another function)
+008b4b60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00908d80   MATCH            PASS   IsValid
+00908d90   MATCH            PASS   IsValid
+
+WINS: 4
+  008b4ae0 RELOCATION_MATCH CCombatSequenceWhisperAttackBigCombo::??_GCCombatSequenceWhisperAttackBigCombo@@UAEPAXI@Z
+  008b4b60 RELOCATION_MATCH CCombatSequenceWhisperAttack360::??_GCCombatSequenceWhisperAttack360@@UAEPAXI@Z
+  00908d80 MATCH CCombatSequenceWhisperAttackBigCombo::?IsValid@CCombatSequenceWhisperAttackBigCombo@@UBE_NXZ
+  00908d90 MATCH CCombatSequenceWhisperAttack360::?IsValid@CCombatSequenceWhisperAttack360@@UBE_NXZ

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?DoBase@CCreatureAction_TrollAngryGroundPound_Methods@@QAEXXZ	008c61c0	008c63a0	agent BEH49 uTG: a made-up member of a row-local _Methods struct (in no PDB set), emitted only by 008c63a0 (source grep); the ported row calls ?WhackGround@CCreatureAction_TrollWhackGroundBase@@AAEXXZ through the inlined base PerformAction, already bound

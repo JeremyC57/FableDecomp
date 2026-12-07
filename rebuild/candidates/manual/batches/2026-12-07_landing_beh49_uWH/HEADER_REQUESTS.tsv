@@ -1,0 +1,2 @@
+header	request	rows
+stlport/fable_containers.h	STLport 4.6 _function_base.h mem_fun1_t / mem_fun (the one-argument pointer form) and binder2nd / bind2nd, as per-TU opt-ins (FABLE_RETAIL_STLP_MEM_FUN / _MEM_FUN_PTR hold only mem_fun_t and const_mem_fun_ref_t), with for_each: CThingManager::OnLevelsUnload 0x00525CD0 runs for_each(things, mem_fun(&CThing::<0x005271B0>)) and for_each(things, bind2nd(mem_fun(&CThing::Kill), false)) over vector<CThing*> (the def lane)	0x00525CD0 (then the R37-4 debt in 0x00525D90)

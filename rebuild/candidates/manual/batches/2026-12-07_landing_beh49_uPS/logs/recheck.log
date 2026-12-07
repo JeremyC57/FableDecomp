@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008bb6f0   RELOCATION_MATCH PASS   CCreatureAction_CastPhysicalShieldSpell
+
+WINS: 1
+  008bb6f0 RELOCATION_MATCH CCreatureAction_CastPhysicalShieldSpell::??0CCreatureAction_CastPhysicalShieldSpell@@QAE@AAVCThingCreatureBase@@J_NABVCCharString@@JM@Z

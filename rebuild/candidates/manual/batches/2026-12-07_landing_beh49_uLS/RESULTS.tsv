@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008bc8c0	ACCEPT	??0CCreatureAction_CastWillLightningSpell@@QAE@PAVCThingCreatureBase@@JJ@Z	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

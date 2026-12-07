@@ -24,10 +24,16 @@ public:
     virtual bool IsMeleeSequence() const;                                 // slot 7 0x008B4AD0 ?IsMeleeSequence@CCombatSequenceWhisperAttackBigCombo@@UBE_NXZ
     virtual bool IsValid() const;                                         // slot 12 0x00908D80 ?IsValid@CCombatSequenceWhisperAttackBigCombo@@UBE_NXZ
     virtual unsigned long GetZone() const;                                // slot 15 0x008B4AC0 ?GetZone@CCombatSequenceWhisperAttackBigCombo@@UBEKXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCEWHISPERATTACKBIGCOMBO_INLINE_CTOR
+    // Opt-in (agent BEH49, 2026-12-07, run uWH, row 0x008B4AE0): no layout change. FableWin.pdb only (one PDB; 0x02A35840)
+    // ??0CCombatSequenceWhisperAttackBigCombo@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x01279DFC, at 0x008B6071) and keeps a COMDAT copy (vtable store 0x008B4A94). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequenceWhisperAttackBigCombo(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequenceWhisperAttackBigCombo) == 0x28);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCombatSequenceWhisperAttackBigCombo) == 0x28);   // pinned at its old line (BEH49)
 #else
 #pragma pack(push, 1)
 struct CCombatSequenceWhisperAttackBigCombo {

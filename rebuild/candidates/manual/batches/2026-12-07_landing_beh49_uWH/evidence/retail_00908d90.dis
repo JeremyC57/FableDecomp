@@ -1,0 +1,6 @@
+908d90:	mov    eax,DWORD PTR [ecx+0x20]
+908d93:	mov    al,BYTE PTR [eax+0x6c]
+908d96:	shr    al,0x5
+908d99:	not    al
+908d9b:	and    al,0x1
+908d9d:	ret

@@ -1,0 +1,9 @@
+target	direct_E8_E9_sites
+0x008B5370	0
+0x008B5380	0
+0x008B5390	0
+0x008B53A0	0
+0x008B53B0	0
+0x008B53C0	0
+0x008B53D0	0
+# vftable-only (slots of 0x0127A30C); no other landed source names the old made-up spellings

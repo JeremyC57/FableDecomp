@@ -1,0 +1,9 @@
+address	row	reason	what it needs
+00525cd0	CThingManager::OnLevelsUnload (+ the R37-4 strong stand-in in 0x00525D90)	not ported: the body needs STLport mem_fun1_t / binder2nd / bind2nd (not in stlport/fable_containers.h; the def lane's header) and the PDB name of the callee 0x005271B0 (landed as a made-up ?PrepareForLevelUnload_005271b0@CThing member)	HEADER_REQUESTS 1, then a port onto engine/CThingManager.h (BEH lane) + the templates
+008bddc0	CastPhysicalShieldSpell ??_G (made-up free self)	not started (found in uPS)	the uGA form (Clone row 0x008BE400)
+008bc790 008bca00 008bcbe0	the other CastWillLightningSpell ctors (0x008BCA00 still the pointer form) and ReleaseWillLightningSpell: same-TU strong GetDef stand-ins	not started (context)	the uLS form (GETDEF_GLOBAL_BODY)
+008b6450	the WillForcePushLongRange allocator (made-up Alloc_ self / CreateSeq binder)	not started	verify ?Create@CCombatSequence_WillForcePushLongRange@@SI... (Ego_r + FableWin)
+(DERIVED_skipped_multitarget: 11 lines)	base-slot derived lines	not started (context)	as landing beh48
+00693b30 00693c70 008ccd70 008ccc10 00c26240 009624d0 0096fcd0 0096ff10	scope 4	not started (context)	as BEH48 HELD
+(FinishAction callers, SetKiller + OnDie, the pool 57)	scope 4	not started (context)	as BEH48 HELD
+013b86d5 008fd010 0093d180 009212c0 00863110	the other PRIORITY beh49 queue lines (GCombatStressTestDebug, IsStopping, 0x0093D180 / 0x009212C0 full ports, the CModeStandBase ??_E CONFLICT)	not started (context)	as the NAME_FIXES_QUEUE lines say

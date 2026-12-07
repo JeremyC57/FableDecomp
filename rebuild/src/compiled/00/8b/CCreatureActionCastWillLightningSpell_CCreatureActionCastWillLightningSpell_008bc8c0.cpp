@@ -1,161 +1,89 @@
-// CCreatureAction_CastWillLightningSpell::CCreatureAction_CastWillLightningSpell(CThingCreatureBase*, long, long) -- combat action 150 with its two spell parameters stored: WILL_CAST_LIGHTNING animation, load the lightning spell def and play its cast sound on the creature's sound component
-// Leaf: ??0CCreatureAction_CastWillLightningSpell
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
-// Retail: Fable.exe (TLC, VC7.1) @ 0x008BC8C0, 318 bytes (320 with padding), `ret 0Ch`; vtable 0x0127DB2C. Overload of
-//   the one-argument constructor 0x008BC790 (same body with the two members zeroed).
-// Callees: CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) 0x00858030, CCharString(const char*, long)
-//   0x0099EBF0 ("WILL_CAST_LIGHTNING" 0x0127DC70, "SPECIAL_ABILITIES_LIGHTNING_SPELL_DEF" 0x01235B14), ~CCharString
-//   0x0099EAE0, CCombatActionBase::SetCombatAnimation 0x008574D0, CGameDefinitionManager::Get 0x0044C6B0 (__fastcall),
-//   CDefinitionManager::GetGlobalIndexFromClassIndex 0x009AD390, GetDef<CSpecialAbilitiesLightningSpellDef> 0x007A35D0,
-//   CBaseIntelligentPointer::GetPItem 0x00A01B50, CVectorMap::LowerBound 0x0040F020 (inlined GetInterface type 0x10,
-//   the CTCSoundPlayer component: bit 16 of the presence word at +0x20), CDefStringTable::GetString 0x009D49B0 on
-//   GDefStringTable 0x013CA828, CTCSoundPlayer::PlaySound 0x0066BD00.
-// Layout: retail CCombatActionBase is 0x114 bytes (PCreature +0x08); this class's members +0x114/+0x118 take the two
-//   arguments; the
-//   lightning def's cast-sound string id at +0x110 (the def's RefCount +0x04, Destroy in vtable slot 1).
-// Shape: init list (zero CSoundPair temporary, member zero) with the vtable/member stores scheduled into the first
-//   string's pushes; the two def-name strings are named locals in their own blocks and the cast sound a named local
-//   in the if block, all homed in the dead `owner` argument slot; the def pointer is a CDefPointer local declared
-//   after the animation block (shares the CSoundPair's frame words) released by the retry-10 DecRefToZero form.
-//   GetDef needs its same-TU stand-in body (below, under auto_inline(off)): without it the def lands in the argument
-//   slot, is reloaded for the release and the frame/registers differ (LTCG knowledge that the pointer it fills does
-//   not escape).
+// CCreatureAction_CastWillLightningSpell::CCreatureAction_CastWillLightningSpell(CThingCreatureBase&, long, float) -- the out-of-line constructor:
+//   CCombatActionBase(creature, 150, CSoundPair()), Level / Secs, SetCombatAnimation("WILL_CAST_LIGHTNING"), then the lightning def's InitSound
+//   played on the creature's sound player
+// Leaf: ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008BC8C0, 318 bytes, thiscall, `ret 0Ch`; vtable 0x0127DB2C.
+// Name: Ego_r.pdb 0x008F4EC0 + FableWin.pdb 0x02A1DF90 ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z (public, user-declared).
+// Callees: ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z 0x00858030, CCharString ctor 0x0099EBF0 / dtor 0x0099EAE0,
+//   ?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z 0x008574D0, CGameDefinitionManager::Get 0x0044C6B0,
+//   CDefinitionManager::GetGlobalIndexFromClassIndex 0x009AD390, ??$GetDef@VCSpecialAbilitiesLightningSpellDef@@@CDefinitionManager@@... 0x007A35D0
+//   (the folded GetDef<T> COMDAT, bound by the landed 0x008548B0), the TC map lower bound 0x0040F020, CDefStringTable::GetString 0x009D49B0 on
+//   GDefStringTable 0x013CA828 (the inline CDefString -> CCharString conversion of InitSound, +0x110 retail), CTCSoundPlayer::PlayAttachedCriteria 0x0066BD00.
+// Port + respell (agent BEH49, 2026-12-07, run uLS): was the pointer form ??0CCreatureAction_CastWillLightningSpell@@QAE@PAVCThingCreatureBase@@JJ@Z over
+//   row-local CCombatActionBase / CThing / CDefPointer / CDefinitionManager models, with a same-TU strong stand-in body of GetDef under auto_inline(off)
+//   (?GetDef@CDefinitionManager@@QBE_NJPAV?$CDefPointer@VCSpecialAbilitiesLightningSpellDef@@@@@Z, in no PDB set). Now the PDB reference form on the
+//   shared headers (engine/CCreatureAction_CastWillLightningSpell.h _VIRTUAL_MODEL + the new _VM_CTOR) defined out of line, and GetDef is the shared
+//   template GetDef<T> with its body visible (FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY, __declspec(noinline), + the retail re-reading
+//   SetDynamicCast, as the witness 0x008548B0). Retail's TU saw the template body: that is why VC7.1 keeps def.Object in ebx across the calls after
+//   GetDef (a declaration-only GetDef re-reads it after every call; trial in NOTES). The TU's pick-any GetDef<T> copy is pk_all EQ to 0x007A35D0 (108 bytes; run evidence/pk_eq_lines.tsv).
+//   The callers already bind this spelling (0x00909140; landing beh47 ruling 2: split_fixable until this port).
 #include "fable_compiler.h"
-class CThingCreatureBase;
-class CTCBase;
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    ~CCharString();                                   // 0x0099EAE0
-};
-class CSoundPair { public: long FirstSound; long LastSound; CSoundPair() : FirstSound(0), LastSound(0) { } };
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
+#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCSOUNDPLAYER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_CASTWILLLIGHTNINGSPELL_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_CASTWILLLIGHTNINGSPELL_VM_CTOR
+#include "rebuild_abi.h"
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CDefPointer.h"
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CTCSoundPlayer.h"
+#include "engine/CParentDefClassBase.h"
+#include "engine/CDefString.h"
+#include "engine/CSpecialAbilitiesLightningSpellDef.h"
+#include "engine/CGameDefinitionManager.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_CastWillLightningSpell.h"
 
-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
-
-class CSpecialAbilitiesLightningSpellDef { public:
-    virtual void v00();
-    virtual void Destroy();                           // slot 1
-    long RefCount;                                    // +0x04
-    unsigned char _pad08[0x110 - 0x08];
-    long CastSound;                                   // +0x110 CDefString id
-};
-template<class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    ~CDefPointer() { if (Object) { if (DecRefToZero(Object->RefCount)) Object->Destroy(); } }
-    T* operator->() const { return Object; }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            if (Object) {
-                if (--Object->RefCount == 0)
-                    Object->Destroy();
-                Object = 0;
-            }
-            Object = other.Object;
-            if (Object)
-                ++Object->RefCount;
-        }
-        return *this;
-    }
-};
-class CDefinitionManager { public:
-    long GetGlobalIndexFromClassIndex(const CCharString& className, long classIndex) const;   // 0x009AD390
-    bool GetDef(long index, CDefPointer<CSpecialAbilitiesLightningSpellDef>* out) const;      // 0x007A35D0
-    CDefPointer<CSpecialAbilitiesLightningSpellDef> GetPDefFromGlobalIndex(long index) const; // 0x009AD9E0
-};
-#pragma auto_inline(off)
-// Same-TU stand-in for the out-of-line GetDef<CSpecialAbilitiesLightningSpellDef> 0x007A35D0 (the landed body of that
-// address, CDefinitionManager_GetDef007a35d0): compiled above the caller so VC7.1 sees that the def pointer it fills
-// does not escape (retail's LTCG knowledge), which keeps the def in ebx for the release at the end.
-bool CDefinitionManager::GetDef(long index, CDefPointer<CSpecialAbilitiesLightningSpellDef>* out) const
-{
-    if (index <= 0)
-        return false;
-    CDefPointer<CSpecialAbilitiesLightningSpellDef> def = GetPDefFromGlobalIndex(index);
-    if (def.Object) {
-        *out = def;
-        return true;
-    }
-    return false;
-}
-#pragma auto_inline(on)
-class CGameDefinitionManager : public CDefinitionManager { public:
-    static CGameDefinitionManager& __fastcall Get();  // 0x0044C6B0
-};
-class CDefStringTable {
-public:
-    CCharString GetString(long) const;   // 0x009D49B0
-};
-extern CDefStringTable GDefStringTable;   // 0x013CA828 ?GDefStringTable@@3VCDefStringTable@@A (ESTABLISHED; naming wave 21)              // 0x013CA828
-
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];                   // +0x20
-    CInterfaceMap m_interfaces;                       // +0x44
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-class CTCSoundPlayer { public:                                     // interface type 0x10
-public:
-    unsigned long PlayAttachedCriteria(const CCharString&, bool, bool, bool, long);   // 0x0066BD00
-};
-
-class CCombatActionBase { public:                            // retail sizeof 0x114
-    virtual void v00();
-    unsigned char _pad04[4];
-    CIntelligentPointer<CThing> PCreature;                // +0x08
-    unsigned char _pad10[0x114 - 0x10];
-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
-public:
-    void SetCombatAnimation(const CCharString&);   // 0x008574D0
-};
-class CCreatureAction_CastWillLightningSpell : public CCombatActionBase { public:   // vtable 0x0127DB2C
-    long m_spellState;                                // +0x114
-    long m_spellParam;                                // +0x118
-    virtual void v00();
-    CCreatureAction_CastWillLightningSpell(CThingCreatureBase* owner, long state, long param);
-};
-
-CCreatureAction_CastWillLightningSpell::CCreatureAction_CastWillLightningSpell(CThingCreatureBase* owner, long state, long param)
-    : CCombatActionBase(*owner, 150, CSoundPair()), m_spellState(state), m_spellParam(param)
+CCreatureAction_CastWillLightningSpell::CCreatureAction_CastWillLightningSpell(CThingCreatureBase& creature, long level, float secs)
+    : CCombatActionBase(creature, 150, CSoundPair())
+    , Level(level)
+    , Secs(secs)
 {
     {
-        CCharString animation("WILL_CAST_LIGHTNING");
-        SetCombatAnimation(animation);
+        CCharString name("WILL_CAST_LIGHTNING");
+        SetCombatAnimation(name);
     }
-    CDefPointer<CSpecialAbilitiesLightningSpellDef> def;
+    CDefPointer<const CSpecialAbilitiesLightningSpellDef> def;
     long index;
     {
         CCharString name("SPECIAL_ABILITIES_LIGHTNING_SPELL_DEF");
@@ -163,8 +91,6 @@ CCreatureAction_CastWillLightningSpell::CCreatureAction_CastWillLightningSpell(C
     }
     CGameDefinitionManager::Get().GetDef(index, &def);
     CTCSoundPlayer* sound;
-    if (PCreature.GetPItem()->GetInterface(&sound, 0x10)) {
-        CCharString castSound = GDefStringTable.GetString(def->CastSound);
-        sound->PlayAttachedCriteria(castSound, 0, 0, 0, -1);
-    }
+    if (PCreature->GetTC(&sound))
+        sound->PlayAttachedCriteria(def->InitSound, false, false, false, -1);
 }

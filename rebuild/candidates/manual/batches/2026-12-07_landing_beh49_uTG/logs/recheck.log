@@ -1,0 +1,10 @@
+addr       parity           behav  name
+008c63a0   RELOCATION_MATCH PASS   PerformAction
+00908000   RELOCATION_MATCH PASS   CCreatureAction_TrollAngryGroundPound
+00908480   WARN STANDIN_LEAF ??_GCCreatureAction_TrollAngryGroundPound@@UAEPAXI@Z (catalog CCreatureAction_TrollAngryGroundPound::`scalar_deleting_destructor'; names another function)
+00908480   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  008c63a0 RELOCATION_MATCH CCreatureAction_TrollAngryGroundPound::?PerformAction@CCreatureAction_TrollAngryGroundPound@@UAEXXZ
+  00908000 RELOCATION_MATCH CCreatureAction_TrollAngryGroundPound::??0CCreatureAction_TrollAngryGroundPound@@QAE@AAVCThingCreatureBase@@0@Z
+  00908480 RELOCATION_MATCH CCreatureAction_TrollAngryGroundPound::??_GCCreatureAction_TrollAngryGroundPound@@UAEPAXI@Z

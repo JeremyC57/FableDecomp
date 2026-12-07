@@ -1,0 +1,3 @@
+nf319	0x008C63A0	port	008c63a0 skipped-port ?PerformAction@CCreatureAction_TrollAngryGroundPound@@UAEXXZ census (NF299 Q4 form, evidence/flat_census.tsv; 1-in-10 sample opened, NOTES): engine/<X>.h has only the flat model (`void* __vftable` m
+nf322	0x008C63A0	port	008c63a0 skipped-port ?PerformAction@CCreatureAction_TrollAngryGroundPound@@UAEXXZ CCreatureAction family: the base models (CCombatActionBase under several feature switches, CCreatureActionBase, CCreatureAction_BlockBase flat, TrollWhackGround
+nF325	0x008C63A0	port	008c63a0 skipped-port ?PerformAction@CCreatureAction_TrollAngryGroundPound@@UAEXXZ NF325 order 9 (carry-over, untouched): CCreatureAction family left to NF323 per the NF325 brief; NF322 reason: CCreatureAction family: the 

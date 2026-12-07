@@ -1,0 +1,14 @@
+target	direct_E8_E9_sites
+0x0097D130	0
+0x008C0020	0
+0x008C0040	0
+0x008B8760	0
+0x00908570	0
+0x00908590	0
+0x008BDD60	0
+0x009084D0	0
+0x00908510	0
+0x0090A7C0	0
+0x008BE070	0
+0x00908460	0
+# vftable slot 0 only (scan: tools/callers.py, no E8/E9 site)

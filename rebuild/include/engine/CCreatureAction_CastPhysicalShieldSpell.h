@@ -10,6 +10,15 @@ public:virtual void Initialise();
  // the destructor stays implicit (the temporary's release calls ~CCombatActionBase 0x0062E900 directly). No layout change.
  CCreatureAction_CastPhysicalShieldSpell(CThingCreatureBase&,long,bool,const CCharString&,long,float);
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTPHYSICALSHIELD_OVERRIDES
+ // Opt-in (agent BEH49, 2026-12-07, run uPS, row 0x008BB6F0): declarations only, no layout change, no new slot. The two overrides of vftable 0x0127BDCC
+ // this class does not otherwise declare (with RTTI_DECLS' PerformAction and Initialise above: the full list, slots 3 / 4 / 11 / 12), so that the out-of-line
+ // ctor row emits the full vftable: Ego_r.pdb + FableWin.pdb ?FinishAction@CCreatureAction_CastPhysicalShieldSpell@@UAEXXZ (slot 4, 0x008BA790) and
+ // ?Clone@CCreatureAction_CastPhysicalShieldSpell@@UBEPAVCCreatureActionBase@@XZ (slot 11, 0x008BE400), public.
+public:
+ virtual void FinishAction();                                         // slot 4 0x008BA790
+ virtual CCreatureActionBase* Clone() const;                          // slot 11 0x008BE400
+#endif
 private:bool ImmediateCast,OneAnimCast;long LevelToCast,TimeLimit;float ShieldHealth;
 #ifdef FABLE_RETAIL_CCREATUREACTION_CASTPHYSICALSHIELDSPELL_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement

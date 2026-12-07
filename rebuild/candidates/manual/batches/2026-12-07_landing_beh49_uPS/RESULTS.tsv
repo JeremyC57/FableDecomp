@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008bb6f0	ACCEPT	??0CCreatureAction_CastPhysicalShieldSpell@@QAE@PAVCThingCreatureBase@@J_NABVCCharString@@JM@Z	??0CCreatureAction_CastPhysicalShieldSpell@@QAE@AAVCThingCreatureBase@@J_NABVCCharString@@JM@Z	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

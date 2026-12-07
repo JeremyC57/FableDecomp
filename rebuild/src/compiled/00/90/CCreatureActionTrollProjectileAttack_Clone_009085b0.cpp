@@ -1,27 +1,54 @@
-// CCreatureAction_TrollProjectileAttack::Clone() -- new CCreatureAction_TrollProjectileAttack(*this): the implicit copy constructor inlined over the out-of-line CCombatActionBase copy, this class's vtable (0x0128E3AC), the flag at +0x114 and the custom animation name at +0x118 copied
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009085B0, length 80 bytes.
-// Callees: operator new @ 0x00BFEA1A (0x11c bytes, null-checked), CCombatActionBase::CCombatActionBase(const CCombatActionBase&) @ 0x0062F3B0,
-// CCharString::CCharString(const CCharString&) @ 0x0099EC30 (the member copy runs out of line; CCharString is modelled locally because fable_string.h inlines it).
-// Shape: the landed Clone family (0x008C3D60) with a byte and a string member: the byte is read before the source pointer is advanced to the string
-// (`add edi,118h`) and stored after the destination address is formed. sizeof = 0x11c (the byte at +0x114 is padded to the string at +0x118).
-class CCharString { public:                        // one pointer; the copy constructor runs out of line
-    void* m_pStringData;
-    CCharString(const CCharString& other);   // 0x0099EC30
-};
-class CCombatActionBase { public:                  // retail sizeof 0x114
-    virtual void v00();
-    unsigned char _body[0x114 - 4];
-    CCombatActionBase(const CCombatActionBase& other);   // 0x0062F3B0
-};
+// CCreatureAction_TrollProjectileAttack::Clone() const -- a heap copy of the action through the implicit copy constructor
+// Leaf: ?Clone@CCreatureAction_TrollProjectileAttack@@UBEPAVCCreatureActionBase@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x009085B0, thiscall. Identity: slot 11 of vftable 0x0128E3AC; Ego_r.pdb 0x0092EAE0 + FableWin.pdb 0x02B41AE0
+//   ?Clone@CCreatureAction_TrollProjectileAttack@@UBEPAVCCreatureActionBase@@XZ (public virtual const).
+// Callees: operator new 0x00BFEA1A, ??0CCombatActionBase@@QAE@ABV0@@Z 0x0062F3B0 and ??0CCharString@@QAE@ABV0@@Z 0x0099EC30 (the implicit copy constructor
+//   expanded: base copy, vtable, OverriddenAnim, AnimName).
+// Port + respell (agent BEH49, 2026-12-07, run uTP): was ?Clone@CCreatureAction_TrollProjectileAttack@@QAEPAVCCombatActionBase@@XZ (non-virtual, wrong return
+//   type: in no PDB set) over a row-local class; now the virtual member on engine/CCreatureAction_TrollProjectileAttack.h (_VIRTUAL_MODEL + _ANIMNAME), the
+//   landed Clone form (0x00908750).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_TROLLPROJECTILEATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_TROLLPROJECTILEATTACK_ANIMNAME
+#define FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_CLASS
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_TrollProjectileAttack.h"
 
-class CCreatureAction_TrollProjectileAttack : public CCombatActionBase { public:   // vtable 0x0128E3AC; sizeof 0x11c
-    unsigned char m_useCustomAnimation;     // +0x114
-    CCharString m_customAnimation;          // +0x118
-    virtual void v00();                     // implicit copy constructor
-    CCombatActionBase* Clone();
-};
-
-CCombatActionBase* CCreatureAction_TrollProjectileAttack::Clone()
+CCreatureActionBase* CCreatureAction_TrollProjectileAttack::Clone() const
 {
     return new CCreatureAction_TrollProjectileAttack(*this);
 }

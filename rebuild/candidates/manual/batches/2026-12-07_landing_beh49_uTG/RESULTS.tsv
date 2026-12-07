@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+008c63a0	ACCEPT	?PerformAction@CCreatureAction_TrollAngryGroundPound_Methods@@QAEXXZ	?PerformAction@CCreatureAction_TrollAngryGroundPound@@UAEXXZ	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00908000	ACCEPT	??0CCreatureAction_TrollAngryGroundPound@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_TrollAngryGroundPound@@QAE@AAVCThingCreatureBase@@0@Z	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00908480	ACCEPT	?CCreatureAction_TrollAngryGroundPound_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TrollAngryGroundPound@@HI@Z	??_GCCreatureAction_TrollAngryGroundPound@@UAEPAXI@Z	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
