@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+008ccb80	ACCEPT	??0CCreatureAction_BalverineCorneredJumpIntoSky@@QAE@PAVCThingCreatureBase@@PAVCThing@@PAVC3DVector@@@Z	??0CCreatureAction_BalverineCorneredJumpIntoSky@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z	port + respell to the PDB reference forms; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008ccd30	ACCEPT	??0CCreatureAction_BalverineBreakOffFromCombatLong@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_BalverineBreakOffFromCombatLong@@QAE@AAVCThingCreatureBase@@0@Z	port + respell to the PDB reference forms; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0094f730	ACCEPT	?Update@CJumpAtFleeingMethods@@QAEXXZ	?Update@CAIStateGroup_BalverineJumpAtFleeingEnemy@@MAEXXZ	port + respell to the PDB reference forms; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0094f640	ACCEPT	?Update@CCorneredMethods@@QAEXXZ	?Update@CAIStateGroup_BalverineCornered@@MAEXXZ	port + respell to the PDB reference forms; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

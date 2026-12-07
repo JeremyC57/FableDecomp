@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00739e40   MATCH            PASS   AnimUpdate
+
+WINS: 1
+  00739e40 MATCH CTCCreatureModeManager::CModeBase::?AnimUpdate@CModeBase@CTCCreatureModeManager@@UAEXAAVCAnimateThing@@@Z

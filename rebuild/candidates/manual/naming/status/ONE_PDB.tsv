@@ -3287,7 +3287,7 @@ address	set	witnessed_by_other_row	symbol
 008caad0	fablewin	n	??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@ABV0@@Z
 008cbf60	fablewin	n	?Release@?$CDefPointer@$$CBVCSummonerDef@@@@QAEXXZ
 008cbf90	fablewin	n	??1?$CDefPointer@$$CBVCSummonerDef@@@@QAE@XZ
-008cc170	fablewin	n	?GetAnimFilter@CModeSummonerSummon@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+008cc170	fablewin	y	?GetAnimFilter@CModeSummonerSummon@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 008cc240	fablewin	n	?GetType@CModeSummonerLightningOrb@NCreatureMode@@UBEKXZ
 008cc250	fablewin	n	?GetAnimFilter@CModeSummonerLightningOrb@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 008cc3c0	fablewin	n	?IsKnockdownStrike@CCreatureAction_SummonerUnsheatheStrike@@UBE_NXZ
@@ -3303,9 +3303,9 @@ address	set	witnessed_by_other_row	symbol
 008cd1e0	fablewin	n	?GetAnimationTransitionInTime@CCreatureAction_BalverineDropInFromSky@@UBEJXZ
 008cd1f0	fablewin	n	?GetAnimDelayTime@CCreatureAction_BalverineDropInFromSky@@UBEJXZ
 008cd200	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_BalverineDropInFromSky@@UBE_NXZ
-008cd210	fablewin	n	?IsKnockdownStrike@CCreatureAction_BalverineLungeAttack@@UBE_NXZ
-008cd220	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_BalverineLungeAttack@@UBE_NXZ
-008cd230	fablewin	n	?IsToRetainSafeDistance@CCreatureAction_BalverineLungeAttack@@UBE_NXZ
+008cd210	fablewin	y	?IsKnockdownStrike@CCreatureAction_BalverineLungeAttack@@UBE_NXZ
+008cd220	fablewin	y	?IsToFaceTargetAtStart@CCreatureAction_BalverineLungeAttack@@UBE_NXZ
+008cd230	fablewin	y	?IsToRetainSafeDistance@CCreatureAction_BalverineLungeAttack@@UBE_NXZ
 008cd240	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_BalverineBreakOffFromCombat@@UBE_NXZ
 008cd250	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_BalverineBreakOffFromCombatLong@@UBE_NXZ
 008ceb50	fablewin	n	?SetPItemRemoved@CTCBulletTime@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z

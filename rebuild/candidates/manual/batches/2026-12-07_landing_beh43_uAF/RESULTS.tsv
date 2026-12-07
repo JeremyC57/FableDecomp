@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0073e940	ACCEPT	?Accepts@CAnimFilterOfGroup@@UAEJABUCAnimInfo@@@Z	??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z	port + respell (landing beh42 ruling 5); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0073e9a0	ACCEPT	?Clone@CAnimFilterOfGroup@@UAEPAV1@XZ	?Clone@CAnimFilterOfGroup@@UBEPAVCAnimFilterBase@@XZ	port + respell (landing beh42 ruling 5); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

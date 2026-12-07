@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00739e40	ACCEPT	?AnimUpdate@CModeBase@@QAEXH@Z	?AnimUpdate@CModeBase@CTCCreatureModeManager@@UAEXAAVCAnimateThing@@@Z	port + respell (landing beh42 ruling 5); MATCH + test PASS (strict leaf, strict headers)

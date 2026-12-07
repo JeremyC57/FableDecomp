@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?CModeSummonerSummon_dtor@@YIXPAUCModeSummonerSummon@@@Z	008cc330	008cc310	agent BEH43 uMS2: a made-up free stand-in for the implicit destructor (in no PDB set); 0x008CC310 was its only emitter (grep of rebuild/src) and now calls 0x008CC330 by its PDB self ??1CModeSummonerSummon@NCreatureMode@@UAE@XZ (Ego_r 0x00903940 + FableWin 0x029F0C10)

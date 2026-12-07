@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008cc310   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008cc330   RELOCATION_MATCH PASS   ~CModeSummonerSummon
+
+WINS: 2
+  008cc310 RELOCATION_MATCH NCreatureMode::CModeSummonerSummon::??_GCModeSummonerSummon@NCreatureMode@@UAEPAXI@Z
+  008cc330 RELOCATION_MATCH NCreatureMode::CModeSummonerSummon::??1CModeSummonerSummon@NCreatureMode@@UAE@XZ

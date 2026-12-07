@@ -1,0 +1,10 @@
+address	name	evidence
+00739e40	CTCCreatureModeManager::CModeBase::AnimUpdate	Landed self (PDB), landing_beh43_uAU
+0073e940	CAnimFilterOfGroup::operator()	Landed self (PDB), landing_beh43_uAF
+0073e9a0	CAnimFilterOfGroup::Clone	Landed self (PDB), landing_beh43_uAF
+008cc310	NCreatureMode::CModeSummonerSummon::`scalar_deleting_destructor'	Landed self (PDB), landing_beh43_uMS2
+008cc330	NCreatureMode::CModeSummonerSummon::~CModeSummonerSummon	Landed self (PDB), landing_beh43_uMS2
+008ccb80	CCreatureAction_BalverineCorneredJumpIntoSky::CCreatureAction_BalverineCorneredJumpIntoSky	Landed self (PDB), landing_beh43_uBV
+008ccd30	CCreatureAction_BalverineBreakOffFromCombatLong::CCreatureAction_BalverineBreakOffFromCombatLong	Landed self (PDB), landing_beh43_uBV
+0094f640	CAIStateGroup_BalverineCornered::Update	Landed self (PDB), landing_beh43_uBV
+0094f730	CAIStateGroup_BalverineJumpAtFleeingEnemy::Update	Landed self (PDB), landing_beh43_uBV

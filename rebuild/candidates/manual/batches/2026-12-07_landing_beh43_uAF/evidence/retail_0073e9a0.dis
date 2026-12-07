@@ -1,0 +1,16 @@
+73e9a0:	push   esi
+73e9a1:	push   0xc
+73e9a3:	mov    esi,ecx
+73e9a5:	call   0xbfea1a
+73e9aa:	add    esp,0x4
+73e9ad:	test   eax,eax
+73e9af:	je     0x73e9be
+73e9b1:	add    esi,0x4
+73e9b4:	push   esi
+73e9b5:	mov    ecx,eax
+73e9b7:	call   0x73e8f0
+73e9bc:	pop    esi
+73e9bd:	ret
+73e9be:	xor    eax,eax
+73e9c0:	pop    esi
+73e9c1:	ret

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+008ccb80   RELOCATION_MATCH PASS   CCreatureAction_BalverineCorneredJumpIntoSky
+008ccd30   RELOCATION_MATCH PASS   CCreatureAction_BalverineBreakOffFromCombatLong
+0094f640   RELOCATION_MATCH PASS   Update
+0094f730   RELOCATION_MATCH PASS   Update
+
+WINS: 4
+  008ccb80 RELOCATION_MATCH CCreatureAction_BalverineCorneredJumpIntoSky::??0CCreatureAction_BalverineCorneredJumpIntoSky@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z
+  008ccd30 RELOCATION_MATCH CCreatureAction_BalverineBreakOffFromCombatLong::??0CCreatureAction_BalverineBreakOffFromCombatLong@@QAE@AAVCThingCreatureBase@@0@Z
+  0094f640 RELOCATION_MATCH CAIStateGroup_BalverineCornered::?Update@CAIStateGroup_BalverineCornered@@MAEXXZ
+  0094f730 RELOCATION_MATCH CAIStateGroup_BalverineJumpAtFleeingEnemy::?Update@CAIStateGroup_BalverineJumpAtFleeingEnemy@@MAEXXZ

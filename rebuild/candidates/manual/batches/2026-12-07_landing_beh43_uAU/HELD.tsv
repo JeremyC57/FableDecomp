@@ -1,0 +1,8 @@
+address	row	reason	what it needs
+008ccd70	CCreatureAction_BalverineCorneredJumpIntoSky::FinishAction (685 bytes)	not started (context); calls 0x008CCC10 (DropInFromSky ctor under a made-up LungeAttack spelling), 0x008CCBD0, CModeIntangible	the 0x008CCC10 / 0x008CCBD0 DropInFromSky ctor ports first, then the FinishAction port (the uBV / uBL prelude)
+009624d0	CAIStateGroup_IceTrollPoundGroundAttack::Update	not started (context)	as BEH42's HELD (callee respells 0x0094E5F0 / 0x0073A8A0, then the uBV / uBK form)
+0096fcd0 0096ff10	Summoner LightningAttack / Charge Update	not started (context)	the callee ports first
+008cf610 (+ nine)	the public ?FinishAction@CCombatActionBase@@QAEXXZ 0x00859A20 callers	not started (context)	per-row ports onto CCombatActionBase.h _FINISHACTION
+(20 rows)	the CCombatSequence OnCreate pass (ruling 9; incl. 0x009068A0 RELEASEDATA, 0x008B0750 / 0x008B0780)	not started (context)	the uBA route; each row also fails strict on other row-local classes (BEH42 notes), so each is a full port
+00663f50 00669230	SetKiller + OnDie	not started (context)	BEH37 held_uSK
+pool (57)	$S/w23/beh_unlanded.tsv	not started (context)	BEH39 pooltri2 triage stands

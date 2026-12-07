@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	??1CModeSummonerSummon@NCreatureMode@@UAE@XZ	008cc330	008cc310	NF501 witness: leaf relocation of landed row 008cc310 (func, self; target agree_pdb)
+add	?AnimUpdate@CModeBase@CTCCreatureModeManager@@UAEXAAVCAnimateThing@@@Z	00739e40	008cc310	HP26 slot witness: ??_7CModeBase@CTCCreatureModeManager@@6B@ slot 2 emitted by landed row 008cc310 (self; target agree_pdb)
+add	?GetAnimFilter@CModeBase@CTCCreatureModeManager@@UBEABVCAnimFilterBase@@XZ	00739e50	008cc310	HP26 slot witness: ??_7CModeBase@CTCCreatureModeManager@@6B@ slot 4 emitted by landed row 008cc310 (self; target agree_pdb)
+add	??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z	0073e940	008cc310	HP26 slot witness: ??_7CAnimFilterOfGroup@@6B@ slot 0 emitted by landed row 008cc310 (self; target agree_pdb)
+add	?Clone@CAnimFilterOfGroup@@UBEPAVCAnimFilterBase@@XZ	0073e9a0	008cc310	HP26 slot witness: ??_7CAnimFilterOfGroup@@6B@ slot 1 emitted by landed row 008cc310 (self; target agree_pdb)

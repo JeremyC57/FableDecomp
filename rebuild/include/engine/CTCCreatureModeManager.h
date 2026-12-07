@@ -32,7 +32,15 @@ public:
         // 0x0073EAC0 (the mode factories call it on the new object with the thing). Declaration only; no layout change.
         CModeBase(CThing& parent_thing);                                                         // 0x0073EAC0
 #endif
+#ifdef FABLE_RETAIL_CMODEBASE_INLINE_DTOR
+        // Retail opt-in (agent BEH43, run uMS2, row 0x008CC310): the destructor as retail expands it inside the deleting destructor
+        // ??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z 0x00739EE0 (vptr 0x012673CC, then the member filter's implicit destructor: ~Group
+        // 0x0099EAE0 and the CAnimFilterBase vptr 0x0122FFCC; Ego_r + FableWin ??1CModeBase@CTCCreatureModeManager@@UAE@XZ). Needs the typed
+        // WeaponBasedFilter (FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29) with FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR. No layout change.
+        virtual ~CModeBase() {}
+#else
         virtual ~CModeBase();
+#endif
 #ifdef FABLE_RETAIL_CMODEBASE_ORIGINAL_GETTYPE_PASS26
         virtual NCreatureMode::EMode GetType()const=0;
 #else

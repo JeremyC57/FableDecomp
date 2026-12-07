@@ -1,14 +1,17 @@
+// Behaviour test for 0x008CC310 NCreatureMode::CModeSummonerSummon scalar deleting destructor (agent BEH43, run uMS2): a standalone model
+// (the destructor, then operator delete when bit 0 of the flags is set; returns this). HEAD's test modelled the header class under its own
+// name; renamed to a model type (nf425 test rule). Same registered pass line.
 #include <cstdio>
 
-struct CModeSummonerSummon {
+struct SummonerSummonModel {
     void* vftable;
     int destroyed;
 };
 
 static int g_freed = 0;
-static CModeSummonerSummon* g_last_dtor = 0;
+static SummonerSummonModel* g_last_dtor = 0;
 
-void __fastcall CModeSummonerSummon_dtor(CModeSummonerSummon* mode)
+void __fastcall ModelDestructor(SummonerSummonModel* mode)
 {
     g_last_dtor = mode;
     mode->destroyed = 1;
@@ -20,9 +23,9 @@ void operator delete(void* p)
     (void)p;
 }
 
-void* __fastcall CModeSummonerSummon_scalar_deleting_destructor(CModeSummonerSummon* mode, int edx_unused, unsigned int flags)
+void* __fastcall ModelScalarDeletingDestructor(SummonerSummonModel* mode, int edx_unused, unsigned int flags)
 {
-    CModeSummonerSummon_dtor(mode);
+    ModelDestructor(mode);
     if (flags & 1)
         operator delete(mode);
     return mode;
@@ -30,21 +33,21 @@ void* __fastcall CModeSummonerSummon_scalar_deleting_destructor(CModeSummonerSum
 
 int main()
 {
-    CModeSummonerSummon a;
+    SummonerSummonModel a;
     a.destroyed = 0;
     g_freed = 0;
     g_last_dtor = 0;
-    void* r = CModeSummonerSummon_scalar_deleting_destructor(&a, 0, 0);
+    void* r = ModelScalarDeletingDestructor(&a, 0, 0);
     if (r != &a || a.destroyed != 1 || g_freed != 0 || g_last_dtor != &a) {
         std::printf("FAIL no-free path\n");
         return 1;
     }
 
-    CModeSummonerSummon b;
+    SummonerSummonModel b;
     b.destroyed = 0;
     g_freed = 0;
     g_last_dtor = 0;
-    void* r2 = CModeSummonerSummon_scalar_deleting_destructor(&b, 0, 1);
+    void* r2 = ModelScalarDeletingDestructor(&b, 0, 1);
     if (r2 != &b || b.destroyed != 1 || g_freed != 1 || g_last_dtor != &b) {
         std::printf("FAIL free path\n");
         return 1;

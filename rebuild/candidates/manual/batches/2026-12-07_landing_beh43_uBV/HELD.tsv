@@ -1,0 +1,2 @@
+address	row	reason	what it needs
+008ccd70	CCreatureAction_BalverineCorneredJumpIntoSky::FinishAction (685 bytes)	not started in this run (context); it calls 0x008CCC10 (not the LungeAttack ctor 0x008CCC70: its made-up binder ??0CCreatureAction_BalverineLungeAttack@N_008ccc10@@... names the CCreatureAction_BalverineDropInFromSky (creature, target) ctor 0x008CCC10, vftable 0x0128390C, under LungeAttack), the DropInFromSky pointer form and the CModeIntangible ctor	a port onto the Balverine headers with the 0x008CCC10 identity settled first (NAME_FIXES lead)

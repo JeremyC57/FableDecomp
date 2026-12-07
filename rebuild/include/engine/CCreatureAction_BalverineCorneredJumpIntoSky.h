@@ -32,12 +32,17 @@ public:
     virtual void FrameUpdate();                                           // slot 56 0x008CC7A0 ?FrameUpdate@CCreatureAction_BalverineCorneredJumpIntoSky@@UAEXXZ
     virtual bool IsMovementUsingPhysics() const;                          // slot 59 0x008CD1A0 ?IsMovementUsingPhysics@CCreatureAction_BalverineCorneredJumpIntoSky@@UBE_NXZ
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x008CD190 ?IsToFaceTargetAtStart@CCreatureAction_BalverineCorneredJumpIntoSky@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINECORNEREDJUMPINTOSKY_CTOR
+    // Opt-in (agent BEH43, 2026-12-07, run uBV, row 0x008CCB80): declaration only, no layout change. Ego_r.pdb (0x00904100) + FableWin.pdb
+    // (0x029F6370) ??0CCreatureAction_BalverineCorneredJumpIntoSky@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z (public; user-declared).
+    CCreatureAction_BalverineCorneredJumpIntoSky(CThingCreatureBase& creature, CThingCreatureBase& target, const C3DVector& end_pos);   // 0x008CCB80
+#endif
 public:
     C3DVector*    EndPos;                                    // +0x114
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BalverineCorneredJumpIntoSky) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BalverineCorneredJumpIntoSky, EndPos) == 0x114);
+FABLE_STATIC_ASSERT_AT(39, sizeof(CCreatureAction_BalverineCorneredJumpIntoSky) == 0x118);   // pinned at its old line (BEH43 uBV)
+FABLE_STATIC_ASSERT_AT(40, offsetof(CCreatureAction_BalverineCorneredJumpIntoSky, EndPos) == 0x114);   // pinned at its old line (BEH43 uBV)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BalverineCorneredJumpIntoSky {

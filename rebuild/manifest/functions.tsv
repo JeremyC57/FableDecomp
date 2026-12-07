@@ -19513,7 +19513,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0073e750	CCountedPointer_Release_0073e750	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0073e750.cpp
 0073e790	remove_if	std::list<CCountedPointer<CModeBase> >	__thiscall	void	2	list<CCountedPointer<CTCCreatureModeManager::CModeBase>,std::allocator<CCountedPointer<CTCCreatureModeManager::CModeBase>_>_> *,CIsType	1	yes	accepted									
 0073e8f0	CAnimFilterOfGroup	CAnimFilterOfGroup	__thiscall	void	2	CConsole *,CCharString *	1	yes	accepted									
-0073e940	Accepts	CAnimFilterOfGroup	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0073e940	operator()	CAnimFilterOfGroup	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073e970	`scalar deleting destructor'	CAnimFilterOfGroup	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									
 0073e9a0	Clone	CAnimFilterOfGroup	__thiscall	CAnimFilterBase *	1	CAnimFilterOfGroup *	1	yes	accepted									
 0073e9d0	CAnimFilterOf2Groups	CAnimFilterOf2Groups	__thiscall	void	1	CAIStateGroup_CreatureUseCoverBase *	1	yes	accepted									
@@ -28876,7 +28876,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008cc250	GetAnimFilter	NCreatureMode::CModeSummonerLightningOrb	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 008cc260	`scalar_deleting_destructor'	NCreatureMode::CModeSummonerLightningOrb	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8c\CLandscapeBackgroundPatch_vectordeletingdestructor_008cc260.cpp
 008cc280	~CModeStandNamed_008cc280	CModeStandNamed_008cc280	__thiscall	void	1	CAIStateGroup_CarryCrateAndFollow *	1	yes	accepted									
-008cc310	`scalar_deleting_destructor'	NCreatureMode::CModeSummonerSummon	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8c\CLandscapeBackgroundPatch_vectordeletingdestructor_008cc310.cpp
+008cc310	`scalar deleting destructor'	NCreatureMode::CModeSummonerSummon	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8c\CLandscapeBackgroundPatch_vectordeletingdestructor_008cc310.cpp
 008cc330	~CModeSummonerSummon	NCreatureMode::CModeSummonerSummon	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 008cc370	CCreatureAction_SheatheWeapons	CCreatureAction_SheatheWeapons	__thiscall	undefined	2	CCreatureAction_SheatheWeapons *,CThingCreatureBase *	0	yes	accepted									
 008cc3c0	IsKnockdownStrike	CCreatureAction_SummonerUnsheatheStrike	__thiscall	bool	1	CCreatureAction_SummonerUnsheatheStrike *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8c\CCreatureActionSummonerUnsheatheStrike_IsKnockdownStrike_008cc3c0.cpp

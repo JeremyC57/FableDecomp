@@ -1,0 +1,16 @@
+8cc330:	push   esi
+8cc331:	mov    esi,ecx
+8cc333:	mov    eax,DWORD PTR [esi+0x7c]
+8cc336:	test   eax,eax
+8cc338:	je     0x8cc343
+8cc33a:	push   eax
+8cc33b:	call   0xbfea14
+8cc340:	add    esp,0x4
+8cc343:	lea    ecx,[esi+0x74]
+8cc346:	call   0xa01c10
+8cc34b:	lea    ecx,[esi+0x6c]
+8cc34e:	call   0x99eae0
+8cc353:	mov    DWORD PTR [esi+0x68],0x122ffcc
+8cc35a:	mov    ecx,esi
+8cc35c:	pop    esi
+8cc35d:	jmp    0x73d860

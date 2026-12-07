@@ -2275,7 +2275,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2647	c656	00487550	?PrepareForLoad@CPlayer@@QAEXXZ	closed	
 2648	c656	00634870	?ResetModes@CPlayer@@QAEXXZ	closed	
 2649	c656	00833a10	?SuspendAI@CThingAICreature@@QAEX_NPAX@Z	closed	
-2650	c656	00861d00	?OnDeactivate@CModeStandBase@@UAEXXZ	partial	?CMode_Base_OnActivate@@YIXPAX@Z || ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z || ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z || ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ || ?StandDeactivate@ModeScreamer@@QAEXXZ
+2650	c656	00861d00	?OnDeactivate@CModeStandBase@@UAEXXZ	partial	?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z || ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z || ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ || ?StandDeactivate@ModeScreamer@@QAEXXZ
 2651	c656	00693ef0	??1CCreatureActionBase@@UAE@XZ	partial	??1CCreatureActionBase || ??1CCreatureAction_PlayAnimationBase@@QAE@XZ
 2652	c656	00cd4fd0	??$_Destroy@VCElement@CDataMarkerOutput@@@std@@YIXPAVCElement@CDataMarkerOutput@@@Z	open	@FableDestVal_00cd4fd0@4
 2653	c657	007c75e0	?OnRemove@CTCTurncoatSpell@@UAEXXZ	no_binding	
@@ -3355,7 +3355,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3843	c705	008fcfa0	?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	partial	@Act_940bd0_A@0
 3844	c705	00b3bc90	?SetupEditorAnimation@CEngineResourceManager@@QAEKABVCWideString@@@Z	closed	
 3845	c705	00a242c0	?PeekAnimation@CMeshDataBank@@QBEPBVC3DAnimationInfo@@K@Z	closed	
-3846	c705	00861d00	?OnDeactivate@CModeStandBase@@UAEXXZ	partial	?CMode_Base_OnActivate@@YIXPAX@Z || ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z || ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z || ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ || ?StandDeactivate@ModeScreamer@@QAEXXZ
+3846	c705	00861d00	?OnDeactivate@CModeStandBase@@UAEXXZ	partial	?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z || ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z || ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ || ?StandDeactivate@ModeScreamer@@QAEXXZ
 3847	c705	00833a10	?SuspendAI@CThingAICreature@@QAEX_NPAX@Z	closed	
 3848	c705	008dba90	?KillBeamEffect@CModeDragonFireBeam@NCreatureMode@@AAEXXZ	closed	
 3849	c705	00aac2e0	?Shutdown@CSoundEmitterLH@@UAEXXZ	open	?StopAllSamples@CSoundEmitterLH@@UAEXXZ
@@ -3383,7 +3383,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3871	c708	004c9b80	?Kill@CThing@@QAEX_N@Z	partial	?Kill@CThing@NCreatureMode@@QAEX_N@Z || ?Kill@CThing@X_006e11f0@@QAEX_N@Z
 3872	c708	00857520	?Initialise@CCombatActionBase@@UAEXXZ	partial	?BaseInit@CCreatureAction_ScorpionRecover_Methods@@QAEXXZ || ?CCreatureAction_Base_Initialise@@YIXPAUCCreatureAction_Base@@@Z
 3873	c708	00859a20	?FinishAction@CCombatActionBase@@MAEXXZ	partial	?FinishAction@CCombatActionBase@@QAEXXZ
-3874	c708	008621a0	?OnActivate@CModeStandBase@@UAEXXZ	partial	?BaseMode_OnActivate@@YIXPAX@Z || ?OnActivate@CModeStandBase@@QAEXXZ || ?OnActivate@CModeStandBase@NCreatureMode@@QAEXXZ
+3874	c708	008621a0	?OnActivate@CModeStandBase@@UAEXXZ	partial	?OnActivate@CModeStandBase@@QAEXXZ || ?OnActivate@CModeStandBase@NCreatureMode@@QAEXXZ
 3875	c708	00a66ae0	??_GCKeyboard@@UAEPAXI@Z	partial	??_ECKeyboard@@UAEPAXI@Z
 3876	c708	00a673b0	??_GCMouse@@UAEPAXI@Z	partial	??_ECMouse@@UAEPAXI@Z
 3877	c708	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
@@ -4578,8 +4578,8 @@ line	tag	address	correct_symbol	status	other_spellings
 5186	land0411zg	00c266e0	??0CPooledResource@@QAE@XZ	closed	
 5187	land0411zg	00c1e970	?GetBlockOffset@CStreamBlockReader@@...	open	?GetStreamBlockOffset@@YIKPAVCStreamBlockReader@@K@Z
 5188	land0411zg	00c1e990	?GetBlockTail@CStreamBlockReader@@...	open	?GetStreamBlockTail@@YIJPAVCStreamBlockReader@@JJ@Z
-5190	land0411zg	00861d00	?OnDeactivate@CModeStandBase@@UAEXXZ	partial	?CMode_Base_OnActivate@@YIXPAX@Z || ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z || ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z || ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ || ?StandDeactivate@ModeScreamer@@QAEXXZ
-5191	land0411zg	008621a0	?OnActivate@CModeStandBase@@UAEXXZ	partial	?BaseMode_OnActivate@@YIXPAX@Z || ?OnActivate@CModeStandBase@@QAEXXZ || ?OnActivate@CModeStandBase@NCreatureMode@@QAEXXZ
+5190	land0411zg	00861d00	?OnDeactivate@CModeStandBase@@UAEXXZ	partial	?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z || ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z || ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ || ?StandDeactivate@ModeScreamer@@QAEXXZ
+5191	land0411zg	008621a0	?OnActivate@CModeStandBase@@UAEXXZ	partial	?OnActivate@CModeStandBase@@QAEXXZ || ?OnActivate@CModeStandBase@NCreatureMode@@QAEXXZ
 5192	land0411zh	009e2590	?TransferIn@CPersistTraitsSLONG@@SIXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	partial	?TransferIn@@YIXPAVCPersistContext@@PAVCStringParser@@PAJ@Z || TransferIn
 5193	land0411zh	009e9080	?TransferIn@?$CPersistTraits@E@@QAEXAAVCPersistContext@@AAVCStringParser@@AAE@Z	closed	
 5194	land0411zh	005d8167	?TransferIn@?$CPersistTraits@J@@QAEXAAVCPersistContext@@AAVCStringParser@@AAJ@Z	closed	
@@ -5427,7 +5427,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7384	land1011aq	0082a890	?AddMarker@CMiniMapDisplay@@QAEXABVCThing@@J@Z	closed	
 7385	land1011aq	00833a10	?SuspendAI@CThingAICreature@@QAEX_NPAX@Z	closed	
 7386	land1011aq	0084eaf0	??$GetRollingAverage@VC3DVector@@@CTools@NCameraModes@@QBE?AVC3DVector@@ABV2@0M@Z	closed	
-7387	land1011aq	00861d00	?OnDeactivate@CModeStandBase@@UAEXXZ	partial	?CMode_Base_OnActivate@@YIXPAX@Z || ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z || ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z || ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ || ?StandDeactivate@ModeScreamer@@QAEXXZ
+7387	land1011aq	00861d00	?OnDeactivate@CModeStandBase@@UAEXXZ	partial	?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z || ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z || ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ || ?StandDeactivate@ModeScreamer@@QAEXXZ
 7388	land1011aq	00883fd0	?insert_unique@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@_N@2@ABQAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@Z	partial	?insert_unique@?$_Rb_tree@
 7389	land1011aq	008e8a10	??RCIsImposterHit@?A0xacdf2dc5@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z	open	??RCIsImposterHit@?A0x4c72bf35@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z || ??RCIsImposterHit@?A0xd2e22ad2@@QBE_NABV?$CIntelligentPointer@VCThing@@@@@Z
 7390	land1011aq	008fcf40	?Terminate@CAIStateGroupBase@@QAEXXZ	partial	?Terminate@CAIStateGroup_WorkHammerAnvil_Methods@@QAEXXZ || ?Terminate@CAIStateGroup_WorkSawingWood_Methods@@QAEXXZ || ?Terminate@CJumpAtFleeingMethods@@QAEXXZ || ?f4@@YIXPAX@Z
@@ -6730,7 +6730,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8730	land1011ch	0072e290	?CreateChildThings@CTCMeshAutomaticEntityCreator@@AAEXXZ	closed	
 8731	land1011ch	007502d0	?InitClosed@CTCChest@@AAEXXZ	closed	
 8732	land1011ch	007832b0	?Shutdown@CTCBoastingCrowdControl@@QAEXXZ	closed	
-8733	land1011ch	00861d00	?OnDeactivate@CModeStandBase@@UAEXXZ	partial	?CMode_Base_OnActivate@@YIXPAX@Z || ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z || ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z || ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ || ?StandDeactivate@ModeScreamer@@QAEXXZ
+8733	land1011ch	00861d00	?OnDeactivate@CModeStandBase@@UAEXXZ	partial	?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z || ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z || ?OnDeactivate@CModeStandBase@NCreatureMode@@QAEXXZ || ?StandDeactivate@ModeScreamer@@QAEXXZ
 8734	land1011ch	0137f9b4	?DummyRHSet@CTCPhysicsBase@@1VCRightHandedSet@@A	closed	
 8735	land1011ch	006afe00	?GetMass@CTCPhysicsBase@@QBEMXZ	closed	
 8737	land1011ci	00912700	?GetRandomFlightPos@CAIStateGroup_FlyingThingBase@@IBE_NABVC3DVector@@MAAV2@_N@Z	closed	
@@ -11198,15 +11198,15 @@ line	tag	address	correct_symbol	status	other_spellings
 14158	PRIORITY beh32	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
 14159	PRIORITY beh33	0093e2d0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
 14160	PRIORITY beh32	006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	closed	
-14161	PRIORITY beh42	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
+14161	PRIORITY beh43	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
 14164	PRIORITY beh34	006621a0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	closed	
 14165	PRIORITY beh34	0084af30	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	closed	
 14166	PRIORITY beh34	005d9050	?GetMaxNumberOfItems@CTCInventoryItem@@...	open	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ
 14167	PRIORITY beh35	0093e5e0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	open	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
 14171	PRIORITY beh36	00858cc0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	open	?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
-14173	PRIORITY beh42	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
-14174	PRIORITY beh42	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
+14173	PRIORITY beh43	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
+14174	PRIORITY beh43	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
 14178	PRIORITY beh37	00669230	?SetKiller@CThingDeadCreature	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
 14180	PRIORITY beh37	006e0de0	?Detach@CTCDParticleEmitter@@QAEXXZ	closed	
-14189	PRIORITY beh42	008cc0b0	??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	open	??0CModeSummonerSummon || ??0CModeSummonerSummon@NCreatureMode@@QAE@PAVCThing@@0@Z
-14191	PRIORITY beh42	008c9670	??_GCCreatureAction_BanditKingAttack@@UAEPAXI@Z	no_binding	
+14189	PRIORITY beh42	008cc0b0	??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	closed	
+14191	PRIORITY beh42	008c9670	??_GCCreatureAction_BanditKingAttack@@UAEPAXI@Z	closed	

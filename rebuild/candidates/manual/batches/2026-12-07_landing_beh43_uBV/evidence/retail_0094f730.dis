@@ -1,0 +1,75 @@
+94f730:	sub    esp,0x11c
+94f736:	mov    eax,ds:0x1375550
+94f73b:	push   ebx
+94f73c:	push   esi
+94f73d:	push   edi
+94f73e:	mov    esi,ecx
+94f740:	mov    DWORD PTR [esp+0xc],eax
+94f744:	call   0x49d870
+94f749:	mov    DWORD PTR [esp+0x10],eax
+94f74d:	fild   DWORD PTR [esp+0x10]
+94f751:	fild   DWORD PTR [esp+0xc]
+94f755:	fmul   DWORD PTR ds:0x129334c
+94f75b:	faddp  st(1),st
+94f75d:	call   0xbfea70
+94f762:	lea    edi,[esi+0x14]
+94f765:	mov    ecx,edi
+94f767:	mov    DWORD PTR [esi+0x1c],eax
+94f76a:	call   0xa01b50
+94f76f:	test   eax,eax
+94f771:	je     0x94f805
+94f777:	mov    ecx,edi
+94f779:	call   0xa01b50
+94f77e:	mov    cl,BYTE PTR [eax+0x91]
+94f784:	mov    bl,0x1
+94f786:	test   bl,cl
+94f788:	jne    0x94f805
+94f78a:	mov    ecx,DWORD PTR [esi+0x4]
+94f78d:	push   ebp
+94f78e:	mov    ebp,DWORD PTR [ecx+0x18]
+94f791:	push   0x0
+94f793:	mov    ecx,edi
+94f795:	call   0xa01b50
+94f79a:	push   eax
+94f79b:	push   ebp
+94f79c:	lea    ecx,[esp+0x24]
+94f7a0:	call   0x8ccc70
+94f7a5:	push   eax
+94f7a6:	mov    ecx,esi
+94f7a8:	call   0x97da40
+94f7ad:	lea    ecx,[esp+0x18]
+94f7b1:	mov    ebp,eax
+94f7b3:	call   0x62e900
+94f7b8:	cmp    ebp,0x2
+94f7bb:	pop    ebp
+94f7bc:	jne    0x94f805
+94f7be:	mov    ecx,edi
+94f7c0:	call   0xa01b50
+94f7c5:	test   eax,eax
+94f7c7:	je     0x94f805
+94f7c9:	mov    ecx,edi
+94f7cb:	call   0xa01b50
+94f7d0:	test   BYTE PTR [eax+0x91],bl
+94f7d6:	jne    0x94f805
+94f7d8:	mov    edx,DWORD PTR [esi+0x4]
+94f7db:	mov    ebx,DWORD PTR [edx+0x18]
+94f7de:	push   0x0
+94f7e0:	mov    ecx,edi
+94f7e2:	call   0xa01b50
+94f7e7:	push   eax
+94f7e8:	push   ebx
+94f7e9:	lea    ecx,[esp+0x20]
+94f7ed:	call   0x8ccd30
+94f7f2:	push   eax
+94f7f3:	mov    ecx,esi
+94f7f5:	call   0x97da40
+94f7fa:	lea    ecx,[esp+0x14]
+94f7fe:	mov    edi,eax
+94f800:	call   0x62e900
+94f805:	mov    ecx,esi
+94f807:	call   0x8fcf40
+94f80c:	pop    edi
+94f80d:	pop    esi
+94f80e:	pop    ebx
+94f80f:	add    esp,0x11c
+94f815:	ret

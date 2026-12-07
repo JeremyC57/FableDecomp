@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+008cc310	ACCEPT	?CModeSummonerSummon_scalar_deleting_destructor@@YIPAXPAUCModeSummonerSummon@@HI@Z	??_GCModeSummonerSummon@NCreatureMode@@UAEPAXI@Z	port (landing beh42 ruling 5); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008cc330	ACCEPT	??1CModeSummonerSummon@NCreatureMode@@UAE@XZ	??1CModeSummonerSummon@NCreatureMode@@UAE@XZ	port (landing beh42 ruling 5); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

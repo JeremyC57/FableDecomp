@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0073e940   RELOCATION_MATCH PASS   operator()
+0073e9a0   RELOCATION_MATCH PASS   Clone
+
+WINS: 2
+  0073e940 RELOCATION_MATCH CAnimFilterOfGroup::??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z
+  0073e9a0 RELOCATION_MATCH CAnimFilterOfGroup::?Clone@CAnimFilterOfGroup@@UBEPAVCAnimFilterBase@@XZ

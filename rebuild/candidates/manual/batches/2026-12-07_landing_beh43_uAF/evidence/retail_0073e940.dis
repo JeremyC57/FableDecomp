@@ -1,0 +1,13 @@
+73e940:	mov    eax,DWORD PTR [esp+0x4]
+73e944:	push   esi
+73e945:	mov    esi,ecx
+73e947:	mov    ecx,DWORD PTR [eax+0x8]
+73e94a:	push   ecx
+73e94b:	mov    ecx,0x13ca828
+73e950:	call   0x9d4a20
+73e955:	sub    eax,DWORD PTR [esi+0x8]
+73e958:	neg    eax
+73e95a:	sbb    eax,eax
+73e95c:	inc    eax
+73e95d:	pop    esi
+73e95e:	ret    0x4

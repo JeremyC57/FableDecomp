@@ -35,10 +35,15 @@ public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CD3D0 ?Clone@CCreatureAction_BalverineBreakOffFromCombatLong@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008CC760 ?Initialise@CCreatureAction_BalverineBreakOffFromCombatLong@@UAEXXZ
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x008CD250 ?IsToFaceTargetAtStart@CCreatureAction_BalverineBreakOffFromCombatLong@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINEBREAKOFFFROMCOMBATLONG_CTOR
+    // Opt-in (agent BEH43, 2026-12-07, run uBV, row 0x008CCD30): declaration only, no layout change. Ego_r.pdb (0x009042B0) + FableWin.pdb
+    // (0x029F7D30) ??0CCreatureAction_BalverineBreakOffFromCombatLong@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared).
+    CCreatureAction_BalverineBreakOffFromCombatLong(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008CCD30
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BalverineBreakOffFromCombatLong) == 0x114);
+FABLE_STATIC_ASSERT_AT(41, sizeof(CCreatureAction_BalverineBreakOffFromCombatLong) == 0x114);   // pinned at its old line (BEH43 uBV)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BalverineBreakOffFromCombatLong {
