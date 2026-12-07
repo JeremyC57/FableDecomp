@@ -1,0 +1,20 @@
+# pk_all --addrs simulation of runs/mp's three respells (the three new selves at their retail addresses), NEQ/EQ lines only
+== 0045106f
+== 004518b7
+EQ EQ ??0?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$
+== 004533c5
+EQ EQ ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pai
+EQ EQ ?clear@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$
+EQ EQ ??0?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$
+EQ EQ ??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK
+EQ EQ ??1?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK
+== 00a96e40
+EQ EQ ?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z
+EQ EQ ?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z
+EQ EQ ??0?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$
+SELF SELF ??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK
+== 00a96e40 HEAD object, same --addrs
+EQ EQ ?_S_minimum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z
+EQ EQ ?_S_maximum@_Rb_tree_node_base@std@@SAPAU12@PAU12@@Z
+NEQ NEQ ??0?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$
+SELF SELF ??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK

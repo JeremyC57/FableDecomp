@@ -1,0 +1,6 @@
+# pk_all --addrs simulation with runs/mp's three new selves at their retail addresses (ct lands after mp); non-NOADDR lines
+== 005cd2a6
+EQ EQ ??0?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$
+EQ EQ ??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBK
+EQ EQ ??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ
+== 004d2fdc

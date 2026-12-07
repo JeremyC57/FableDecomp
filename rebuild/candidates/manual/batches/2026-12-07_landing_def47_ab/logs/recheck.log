@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005f3dc6   RELOCATION_MATCH PASS   Copy
+005f9bb2   RELOCATION_MATCH PASS   operator=
+
+WINS: 2
+  005f3dc6 RELOCATION_MATCH CTCInventoryAbilities::?Copy@CTCInventoryAbilities@@UAEXABVCTCBase@@@Z
+  005f9bb2 RELOCATION_MATCH CVectorMap<long,EHeroAbility,CKeyPairCompareLess<long,EHeroAbility> >::??4?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEAAV0@ABV0@@Z

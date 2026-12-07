@@ -3651,7 +3651,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451046'
-        Module = '_global'
+        Module = 'std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >'
         Source = '00/45/CTCCarryable_OnKill_00451046.cpp'
         TestSource = '00/45/CTCCarryable_OnKill_00451046_test.cpp'
         PassPattern = 'CTCCarryable_00451046_TEST PASS'
@@ -3756,7 +3756,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004507a1'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >'
         Source = '00/45/LTextTreeWalkThrough_BuildTreeArray_004507a1.cpp'
         TestSource = '00/45/LTextTreeWalkThrough_BuildTreeArray_004507a1_test.cpp'
         PassPattern = 'LTextTreeWalkThrough_004507a1_TEST PASS'
@@ -47828,7 +47828,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f9bb2'
-        Module = 'CTavernTableDef'
+        Module = 'CVectorMap<long,EHeroAbility,CKeyPairCompareLess<long,EHeroAbility> >'
         Source = '00/5f/CTavernTableDef_operator_005f9bb2.cpp'
         TestSource = '00/5f/CTavernTableDef_operator_005f9bb2_test.cpp'
         PassPattern = 'TAVERN_ASSIGN_OK'
@@ -93841,7 +93841,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004533c5'
-        Module = 'std::map<T_004533c5>'
+        Module = 'std::map<unsigned long,long,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >'
         Source = '00/45/std_map_T_004533c5_map_004533c5.cpp'
         TestSource = '00/45/std_map_T_004533c5_map_004533c5_test.cpp'
         PassPattern = '004533c5_TEST PASS'
@@ -123336,7 +123336,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045106f'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<const unsigned long,long>,std::allocator<std::pair<const unsigned long,long> > >'
         Source = '00/45/global_ListNodeAllocateNodeVariantH_0045106f.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantH_0045106f_test.cpp'
         PassPattern = 'LISTNODE_H_PASS'
@@ -123720,7 +123720,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004518b7'
-        Module = '_global'
+        Module = 'std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >'
         Source = '00/45/global_ListNodeInitH_004518b7.cpp'
         TestSource = '00/45/global_ListNodeInitH_004518b7_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'

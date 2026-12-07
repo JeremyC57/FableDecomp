@@ -1,0 +1,29 @@
+== head_ns
+0045106f   RELOCATION_MATCH PASS   ListNode_AllocateNode_Variant_H
+004518b7   RELOCATION_MATCH PASS   ListNode_Init_H
+004533c5   RELOCATION_MATCH PASS   map
+  0045106f RELOCATION_MATCH _global::ListNode_AllocateNode_Variant_H
+  004518b7 RELOCATION_MATCH _global::ListNode_Init_H
+  004533c5 RELOCATION_MATCH std::map<T_004533c5>::?map@map_T_004533c5@std@@
+EXIT 0
+== head_st
+0045106f   LEAF_MISMATCH(?ListNode_AllocateNode_Variant_H@@YIPAPAXPAPAXPAX1@Z) PASS   ListNode_AllocateNode_Variant_H
+004518b7   LEAF_MISMATCH(?ListNode_Init_H@ListNodeOwner_004518b7@@QAEPAU1@KK@Z) PASS   ListNode_Init_H
+004533c5   LEAF_MISMATCH(?map@map_T_004533c5@std@@QAEPAU12@XZ) PASS   map
+EXIT 0
+== new_ns
+0045106f   RELOCATION_MATCH PASS   ListNode_AllocateNode_Variant_H
+004518b7   RELOCATION_MATCH PASS   ListNode_Init_H
+004533c5   RELOCATION_MATCH PASS   map
+  0045106f RELOCATION_MATCH _global::??0?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBKJ@std@@@1@@Z
+  004518b7 RELOCATION_MATCH _global::??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$p
+  004533c5 RELOCATION_MATCH std::map<T_004533c5>::??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ
+EXIT 0
+== new_st
+0045106f   RELOCATION_MATCH PASS   ListNode_AllocateNode_Variant_H
+004518b7   RELOCATION_MATCH PASS   ListNode_Init_H
+004533c5   RELOCATION_MATCH PASS   map
+  0045106f RELOCATION_MATCH _global::??0?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBKJ@std@@@1@@Z
+  004518b7 RELOCATION_MATCH _global::??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$p
+  004533c5 RELOCATION_MATCH std::map<T_004533c5>::??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ
+EXIT 0

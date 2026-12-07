@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+005ce0e6	ACCEPT	?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z	?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z	relabel only (manifest vfunc_86 -> ConstructPersonalityList, Ego_r + FableWin); source unchanged; strict RELOCATION_MATCH PASS as at HEAD
+005d1f0c	ACCEPT	?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z	?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z	relabel only (manifest vfunc_89 -> ConstructPersonalityListPC, Ego_r + FableWin); source unchanged; strict RELOCATION_MATCH PASS as at HEAD

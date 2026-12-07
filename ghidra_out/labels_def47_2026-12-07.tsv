@@ -1,0 +1,13 @@
+address	name	evidence
+005f9bb2	CVectorMap<long,EHeroAbility,CKeyPairCompareLess<long,EHeroAbility> >::operator=	Landed self (one PDB: FableWin 0x01EB6AD2), landing_def47_ab
+005f3dc6	CTCInventoryAbilities::Copy	Landed self (PDB), landing_def47_ab
+00a96e40	std::map<unsigned long,long,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::map	Landed self (copy ctor, PDB), landing_def47_mc
+0045106f	std::_Rb_tree_base<std::pair<const unsigned long,long>,std::allocator<std::pair<const unsigned long,long> > >::_Rb_tree_base	Landed self (STLport template structure), landing_def47_mp
+004518b7	std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::_Rb_tree	Landed self (STLport template structure), landing_def47_mp
+004533c5	std::map<unsigned long,long,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::map	Landed self (one PDB: FableWin; R47-4), landing_def47_mp
+005cd2a6	CTCInventoryStats::CTCInventoryStats	Landed self (PDB), landing_def47_ct
+004d2fdc	CTCInventoryStats::Alloc	Landed self (PDB), landing_def47_ct
+005ce0e6	CTCInventoryStats::ConstructPersonalityList	Landed self (PDB), landing_def47_rl
+005d1f0c	CTCInventoryStats::ConstructPersonalityListPC	Landed self (PDB), landing_def47_rl
+004507a1	std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::_M_erase	Landed self (STLport, table-bound spelling), landing_def47_tr
+00451046	std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::clear	Landed self (STLport, table-bound spelling), landing_def47_tr

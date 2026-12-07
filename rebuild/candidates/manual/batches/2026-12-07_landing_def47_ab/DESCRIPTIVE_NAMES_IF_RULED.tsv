@@ -1,0 +1,2 @@
+address	symbol	basis	note
+005f9bb2	??4?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEAAV0@ABV0@@Z	one-source:pdb	ONLY IF R47-1 rules a line is wanted: FableWin.pdb 0x01EB6AD2 (debug tc_inventory_abilities.obj) only; template structure: the only retail caller 0x005F3DC6 assigns AbilityButtons (+0x16C), Ego_r CTCInventoryAbilities::AbilityButtons = CVectorMap<long,EHeroAbility,CKeyPairCompareLess<long,EHeroAbility> >; the implicit operator= (vector operator= 0x005F9074 + Dirty +0xD) (R46-2)

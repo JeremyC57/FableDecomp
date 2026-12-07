@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/tools/vtmi.py", line 14, in <module>
+    E=open(os.environ['FABLE_EXE'],'rb').read(); pe=struct.unpack_from('<I',E,0x3c)[0]; ns=struct.unpack_from('<H',E,pe+6)[0]; so=pe+24+struct.unpack_from('<H',E,pe+20)[0]
+           ~~~~~~~~~~^^^^^^^^^^^^^
+  File "<frozen os>", line 717, in __getitem__
+KeyError: 'FABLE_EXE'

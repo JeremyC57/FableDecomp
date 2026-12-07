@@ -2,7 +2,7 @@ address	set	witnessed_by_other_row	symbol
 00401374	fablewin	y	__matherr
 00401650	fablewin	y	?IsIOFinished@CAFile@@UBE_NXZ
 00401660	fablewin	y	?GetAlignment@CAFile@@UBEJXZ
-00401670	fablewin	n	?GetLength@CDiskFileWin32@@UBEJXZ
+00401670	fablewin	y	?GetLength@CDiskFileWin32@@UBEJXZ
 004016f0	fablewin	y	??0CDisplayManagerInit@@QAE@XZ
 00403600	fablewin	y	?DeleteData@?$CCountedPointer@VCAProgressDisplay@@@@SIXPAX@Z
 00403630	fablewin	y	?DeleteData@?$CCountedPointer@VCFileInstaller@@@@SIXPAX@Z

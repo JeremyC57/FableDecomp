@@ -1,0 +1,1 @@
+symbols bound to 2+ targets (reloc_bindings + self_symbols): before 1168 after all six runs 1168 new [] gone 0

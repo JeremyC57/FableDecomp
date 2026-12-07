@@ -220,7 +220,6 @@ fpair_00a03bb0	00a03bb0	00445920
 ?FreeNode@@YGXPAX@Z	004506ed	00450edf
 ?ReleaseThing@@YGXPAX@Z	0045071a	00450f50
 ?FreeChunk@@YGXPAX@Z	00450774	00450ff9
-?FreeThing@@YGXPAX@Z	004507a1	00451046
 ?ReleaseThing@@YGXI@Z	004507fb	0045110c
 ?FreeNode@@YGXH@Z	0045087c	004511a6
 _Freer@4	004508a9	004511f3
@@ -236,7 +235,6 @@ _Freer@4	004508a9	004511f3
 ?CActiveFile_Notify@@YIXPAUCActiveFile@@@Z	00450fac	0045185f
 ?ListNode_AllocateNode_Variant_G@@YGXK@Z	00451022	00451876
 ?Close@CActiveFile@@QAEXXZ	00450ff9	004518a0
-?ListNode_AllocateNode_Variant_H@@YGXK@Z	0045106f	004518b7
 ?ListNode_AllocateNode_Variant_I@@YGXK@Z	004510e8	00451916
 ?ListNode_AllocateNode_Variant_J@@YGXK@Z	00451135	00451957
 @CActiveFile_helper@4	0045110c	00451981
@@ -658,7 +656,6 @@ _FreeThing@4	00451b82	00453630
 ??0CTCSpecialAbilities@@QAE@AAVCThing@@@Z	0072c6e0	004d2d98
 ??_7CTCUndeadSoul@@6B@	0123a364	004d2ddb
 ??0CTCInventoryWeapons@@QAE@PAVCThing@@@Z	005c3947	004d2eba
-??0CTCInventoryStats@@QAE@PAVCThing@@@Z	005cd2a6	004d2fdc
 ??0CTCInventoryTrade@@QAE@PAVCThing@@@Z	0059eb0c	004d3075
 ??0CTCScriptedControl@@QAE@AAVCThing@@@Z	007156b0	004d311e
 ??_7CTCMeshAutomaticEntityCreator@@6B@	0123a54c	004d3161
@@ -1475,9 +1472,7 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?Region_ExitTextOffsetX_Alloc@@YAPAXPAX@Z	004292c0	005cbf58
 ??1CMember_0048afb0@@QAE@XZ	0048afb0	005cc091
 ??0CBase@NHeroInformationScreens@@QAE@XZ	0066e734	005cd2a6
-??0CCreatureKillMap@@QAE@XZ	004533c5	005cd2a6
 ??_7CTCInventoryStats@@6BCBase@NHeroInformationScreens@@@	01254ac4	005cd2a6
-??_7CTCInventoryStats@@6BCTCInventoryBase@@@	01254adc	005cd2a6
 ?insert@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@VCWideString@@J@std@@@2@U32@ABU?$pair@VCWideString@@J@2@@Z	005d8626	005d86b2
 ?CPersistContext_TransferHelper@@YGXPADPAJ1@Z	005d8978	005d8c6a
 ??_7CMessageOnPickup@@6B@	012554e0	005d8c90
@@ -1524,10 +1519,6 @@ _MAX_ABILITY_LEVEL	01256188	005edea3
 ?LearnAbility@CThingPlayerCreature@@QAE_NJ_NJ0@Z	006ac690	005ee0e7
 ?LowerBound@CButtonMap@@QAEPAUSButtonEntry@@ABJ@Z	005f7f89	005ee31d
 ?UpdateWillMorph@CTCInventoryAbilities@@QAEXXZ	005ee887	005eeee6
-??4CAbilityButtonMap@@QAEAAU0@ABU0@@Z	005f9bb2	005f3dc6
-??4CAbilityEntryVector@@QAEAAU0@ABU0@@Z	005fa1ba	005f3dc6
-?Copy@CInventoryScreenBase@@UAEXPBU1@@Z	0066e7a6	005f3dc6
-?Copy@CTCInventoryBase@@UAEXPBU1@@Z	005bfb96	005f3dc6
 ?push_back@CHeroAbilityDefPointerVector@@QAEXABUCHeroAbilityDefPointer@@@Z	005fa3a5	005f4c45
 ??0value_type@CRetailList_node0xc@@QAE@ABU01@@Z	0099b720	005f80a1
 ?Helper@CForwarder_005f823b@@QAEPAXPAXABUSScalarTag@@J@Z	005f7b76	005f823b
@@ -1545,7 +1536,6 @@ _MAX_ABILITY_LEVEL	01256188	005edea3
 ?Helper@CForwarder_005f911d@@QAEPAXPAXABUSScalarTag@@J@Z	005f8c63	005f911d
 ?del_helper@@YGXPAXHH@Z	005f8db7	005f93c1
 ?FableUmove_construct_005f9a29@@YGXPAUFableUmoveElem_005f9a29@@PAD@Z	005f9379	005f9a29
-?AssignBase_005f9074@BaseDef@@QAEPAU1@PBU1@@Z	005f9074	005f9bb2
 ?Helper@CForwarder_005f9c88@@QAE?AUSResult@@USHandle@@PAX@Z	005f9714	005f9c88
 ?h_005fa0c3@@YGHHHH@Z	005f9d4e	005fa0c3
 ?h_005fa0d5@@YGHHHH@Z	005f9da3	005fa0d5
@@ -12691,7 +12681,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__unguarded_linear_insert@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@U10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z	00448520	00448910
 ?BuildTreeArray@CLTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z	00450747	00450747
 ?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z	00450774	00450774
-?BuildTreeArray@CTreeWalk@@QAEXPAVTreeNode@@@Z	004507a1	004507a1
 ?GetLookDirHelper@@YGXPAVC3DVector@@PAVCRightHandedSet@@PAE@Z	004516e7	00453210
 ??4CInventoryItemDef@@QAEAAV0@ABV0@@Z	0045370a	00453705
 ??4CHeroMarriageDef@@QAEAAV0@ABV0@@Z	00453911	0045390c
@@ -41770,3 +41759,10 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?IsOpen@CDiskFileWin32@@UBE_NXZ	00401680	004fbde0
 ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	00401690	004fbde0
 ?GetFileInformation@CAFile@@UAE?AVCFileInformation@@XZ	00412090	009b08c0
+??4?$vector@U?$pair@JW4EHeroAbility@@@std@@V?$allocator@U?$pair@JW4EHeroAbility@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	005f9074	005f9bb2
+??4?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEAAV0@ABV0@@Z	005f9bb2	005f3dc6
+??4?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	005fa1ba	005f3dc6
+??0?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBKJ@std@@@1@@Z	0045106f	004518b7
+??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKJ@std@@@1@@Z	004518b7	004533c5
+??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ	004533c5	005cd2a6
+??0CTCInventoryStats@@QAE@AAVCThing@@@Z	005cd2a6	004d2fdc

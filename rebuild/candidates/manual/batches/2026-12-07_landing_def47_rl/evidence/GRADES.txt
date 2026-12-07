@@ -1,0 +1,24 @@
+== head_ns
+005ce0e6   RELOCATION_MATCH PASS   ConstructPersonalityList
+005d1f0c   RELOCATION_MATCH PASS   ConstructPersonalityListPC
+  005ce0e6 RELOCATION_MATCH CTCInventoryStats::?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  005d1f0c RELOCATION_MATCH CTCInventoryStats::?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+EXIT 0
+== head_st
+005ce0e6   RELOCATION_MATCH PASS   ConstructPersonalityList
+005d1f0c   RELOCATION_MATCH PASS   ConstructPersonalityListPC
+  005ce0e6 RELOCATION_MATCH CTCInventoryStats::?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  005d1f0c RELOCATION_MATCH CTCInventoryStats::?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+EXIT 0
+== new_ns
+005ce0e6   RELOCATION_MATCH PASS   ConstructPersonalityList
+005d1f0c   RELOCATION_MATCH PASS   ConstructPersonalityListPC
+  005ce0e6 RELOCATION_MATCH CTCInventoryStats::?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  005d1f0c RELOCATION_MATCH CTCInventoryStats::?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+EXIT 0
+== new_st
+005ce0e6   RELOCATION_MATCH PASS   ConstructPersonalityList
+005d1f0c   RELOCATION_MATCH PASS   ConstructPersonalityListPC
+  005ce0e6 RELOCATION_MATCH CTCInventoryStats::?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  005d1f0c RELOCATION_MATCH CTCInventoryStats::?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+EXIT 0

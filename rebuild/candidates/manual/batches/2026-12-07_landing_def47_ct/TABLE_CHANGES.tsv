@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	??0CCreatureKillMap@@QAE@XZ	004533c5	005cd2a6	made-up member-type ctor of the witness's old row-local model (R45-4); the port calls the target's new self ??0?$map@KJU?$less@K@std@@..@QAE@XZ (runs/mp; FableWin.pdb, one PDB); census: no other landed object references it
+delete	??_7CTCInventoryStats@@6BCTCInventoryBase@@@	01254adc	005cd2a6	the old model's made-up primary vftable name (R45-4); the port emits ??_7CTCInventoryStats@@6BCTCInventoryBase@NInventory@@@ (Ego_d carved, one PDB), already bound at 01254adc (witness 005cd2fe)
+delete	??0CTCInventoryStats@@QAE@PAVCThing@@@Z	005cd2a6	004d2fdc	made-up pointer-parameter ctor spelling of the witness's old generated model; the ported witness calls the target's new self ??0CTCInventoryStats@@QAE@AAVCThing@@@Z (Ego_r + FableWin)
+add	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ	004533c5	005cd2a6	the target's new self, which the ported witness calls (witness derive, leaf pair)
+add	??0CTCInventoryStats@@QAE@AAVCThing@@@Z	005cd2a6	004d2fdc	the target's new self, which the ported witness calls (witness derive, leaf pair)

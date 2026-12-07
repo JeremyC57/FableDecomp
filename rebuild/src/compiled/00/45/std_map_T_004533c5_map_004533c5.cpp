@@ -1,31 +1,16 @@
-// std::map<T_004533c5>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x004518B7); kept as the landed by-value method shape returning this
-// Leaf: ?map@map_T_004533c5@std@@
-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/45/CDisplayManager_CopyBackBufferToTexture_004533c5.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x004518B7 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
-#pragma optimize("s",on)
-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
-// __fastcall CTexture* (CDisplayManager*)
-//
-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
-// callee-saved register (esi) across the call, and returns `this` cast to
-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
-// are distinct source objects that happen to share the reused slot.
+// std::map<unsigned long, long, less<unsigned long>, allocator<pair<const unsigned long, long> > >::map() -- STLport 4.6 _map.h no-argument
+//   constructor: `_M_t(Compare(), allocator_type())`, the two empty temporaries in one reused frame byte, then the tree constructor
+//   _Rb_tree(const Compare&, const allocator_type&) 0x004518B7 out of line; returns `this`
+// Leaf: ??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ
+// Respell (agent DEF47, 2026-12-07, R45-4 / PRIORITY def47): was the placeholder ?map@map_T_004533c5@std@@QAEPAU12@XZ. The 0x004DF86C recipe
+//   (map<long, long>::map()). Name: FableWin.pdb 0x01953FFE carries this exact spelling (one PDB). Callers (retail E8 scan): CTCInventoryStats::
+//   CTCInventoryStats 0x005CD2A6 (CreaturesKilled +0x134, a bare map<unsigned long, long> member in Ego_r.pdb), CSpecialEffectsDef 0x00454629,
+//   CPersistContext::Transfer<CSpecialEffectsStringMap> 0x0045C8D3 and 0x00453888 (`push esi ; call ; mov eax,esi ; ret`: the wrapper
+//   constructor of CSpecialEffectsStringMap, whose only member ContainmentMap is map<unsigned long, long> at +0).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004533C5, 25 bytes, frame-pointer size TU.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#include "stlport/fable_map.h"
 
-
-namespace std {
-struct map_T_004533c5 {
-    void _Rb_tree_004518b7(char* a, char* b);
-    map_T_004533c5* map();
-};
-}
-
-std::map_T_004533c5* std::map_T_004533c5::map()
-{
-    char* p;
-    char* q;
-    { char a; p = &a; }
-    { char b; q = &b; }
-    _Rb_tree_004518b7(p, q);
-    return (map_T_004533c5*)this;
-}
+template std::map<unsigned long, long, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, long> > >::map();

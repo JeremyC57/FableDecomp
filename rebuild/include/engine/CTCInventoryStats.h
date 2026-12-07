@@ -82,6 +82,13 @@ public: CWideString GetCreatureGroupAsString(unsigned long);   // 0x005CC9AD ?Ge
 public: CWideString GetFatnessAsString(float);
 public: CWideString GetHeroSexualityAsString(EHeroSexuality);
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYSTATS_CTOR
+// Opt-in (agent DEF47, 2026-12-07, rows 0x005CD2A6 / 0x004D2FDC): Ego_r.pdb + FableWin.pdb ??0CTCInventoryStats@@QAE@AAVCThing@@@Z (public; a
+// CThing& constructor, so user-declared: R1) and ?Alloc@CTCInventoryStats@@SIPAVCTCBase@@AAVCThing@@@Z (public static __fastcall
+// factory), both out of line in retail (0x005CD2A6 / 0x004D2FDC). Declarations only: no layout or vtable change.
+public: CTCInventoryStats(CThing &);
+public: static CTCBase * __fastcall Alloc(CThing &);
+#endif
 private: std::map<unsigned long,long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const ,long> > > CreaturesKilled;
 private: CThing * pMannequin;
 private: bool UseMannequin;

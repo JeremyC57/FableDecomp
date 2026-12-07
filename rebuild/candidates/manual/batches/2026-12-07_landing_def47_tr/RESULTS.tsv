@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+004507a1	ACCEPT	?BuildTreeArray@CTreeWalk@@QAEXPAVTreeNode@@@Z	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z	respell onto stlport/fable_map.h (explicit instantiation under optimize("s"); template structure, the spelling already bound here); strict RELOCATION_MATCH PASS
+00451046	ACCEPT	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	?clear@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEXXZ	respell onto stlport/fable_map.h (template structure, the spelling already bound here by 0x005D8561); strict RELOCATION_MATCH PASS

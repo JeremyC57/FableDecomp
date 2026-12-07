@@ -1,0 +1,4 @@
+00/a9/stdmap_map_00a96e40.cpp	D:0	U:
+CENSUS_DONE 221
+CENSUS_DONE 12
+# census gap check (DEF47): all 20 table witnesses with a bound symbol containing pair@$$CBKJ@std@@ are in the compiled lists (list3 empty)

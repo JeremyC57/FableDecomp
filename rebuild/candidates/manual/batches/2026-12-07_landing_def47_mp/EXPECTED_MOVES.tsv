@@ -1,0 +1,4 @@
+address	from	to	why
+0045106f	split_unknown	agree_std	self respelt from the made-up ?ListNode_AllocateNode_Variant_H@@ to STLport's _Rb_tree_base<pair<const unsigned long,long>,..> constructor (template structure); its made-up binder (witness 004518b7) deleted
+004518b7	standin	agree_std	self respelt from the made-up ?ListNode_Init_H@ListNodeOwner_004518b7@@ to STLport's _Rb_tree<unsigned long,..>(const less&, const allocator&) (template structure)
+004533c5	split_fixable	split_pdb_multi	self respelt from the placeholder ?map@map_T_004533c5@std@@ to the FableWin.pdb map<unsigned long,long>::map(); the binder ??0CSpecialEffectsStringMap@@QAE@XZ (witness 0045c8d3) is also a FableWin.pdb name (of 0x00453888, the struct's wrapper ctor), so two PDB spellings now meet here (R47-4, NAME_FIXES); the other made-up binders remain (runs/ct deletes one)

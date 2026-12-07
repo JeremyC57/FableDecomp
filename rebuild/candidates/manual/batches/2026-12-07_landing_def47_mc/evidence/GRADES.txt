@@ -1,0 +1,14 @@
+== head_ns
+00a96e40   RELOCATION_MATCH PASS   map
+  00a96e40 RELOCATION_MATCH std::map::??0?$map@
+EXIT 0
+== head_st
+00a96e40   LEAF_MISMATCH(??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@) PASS   map
+EXIT 0
+== new_ns
+00a96e40   RELOCATION_MATCH PASS   map
+  00a96e40 RELOCATION_MATCH std::map::??0?$map@
+EXIT 0
+== new_st
+00a96e40   LEAF_MISMATCH(??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@) PASS   map
+EXIT 0

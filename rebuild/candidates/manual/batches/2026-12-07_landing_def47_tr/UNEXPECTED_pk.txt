@@ -1,0 +1,5 @@
+post: 004507a1: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@I@Z
+post: 004507a1: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@$$CBKJ@std@@@std@@YAXPAU?$pair@$$CBKJ@0@@Z
+post: 00451046: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@I@Z
+post: 00451046: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@$$CBKJ@std@@@std@@YAXPAU?$pair@$$CBKJ@0@@Z
+post: re-witness control: the table holds no line witnessed by these rows (nothing to reproduce)

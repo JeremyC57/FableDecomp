@@ -135,5 +135,17 @@ public:
     _Rep_type _M_t;
     map(const map<_Key, _Tp, _Compare, _Alloc>& __x) : _M_t(__x._M_t) { }
 };
+// Pick-any (agent DEF47, 2026-12-07, R41-1 for runs/mp; Fidelity: scaffolding, not retail; the R46-1 form): this row keeps its row-local STL
+//   model. Its /O2 pick-any copy of _Rb_tree_base<pair<const unsigned long, long> >'s constructor would read NEQ at 0x0045106F once runs/mp
+//   respells that address (retail keeps the size-optimised body there: `and [esi],0`, `pop ecx`). The explicit specialization, on the local
+//   model's own text, compiles that copy under optimize("s") as the owner row 0x0045106F does (`#pragma optimize("s", on)`); the leaf still
+//   expands it inline and every other COMDAT is unchanged. optimize("", on) returns to the command-line settings.
+#pragma optimize("s", on)
+template<> inline _Rb_tree_base<pair<const unsigned long, long>, allocator<pair<const unsigned long, long> > >::_Rb_tree_base(const allocator_type& __a)
+    : _M_header(_M_node_allocator_type(__a), (_Node*)0)
+{
+    _M_header._M_data = _M_header.allocate(1);
+}
+#pragma optimize("", on)
 template map<unsigned long, long >::map(const map<unsigned long, long >&);
 }

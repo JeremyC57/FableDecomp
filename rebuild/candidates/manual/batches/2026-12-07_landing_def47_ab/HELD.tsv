@@ -1,0 +1,10 @@
+address	name	reason	next step
+005d88fa	CTCInventoryStats ??_G (nf334)	not attempted (context). Evidence gathered: runs/ct's ctor object and the landed dtor 0x005CD2FE both emit ??_GCTCInventoryStats with bytes EQ to 0x005D88FA (stock vtmi, 28 bytes); the derived slot line ??_E -> 005d88fa waits on it	R48-3 / nf88 helper form on engine/CTCInventoryStats.h (the implicit copy ctor in an unnamed-namespace helper emits the vftable and ??_G); gate: every landed definer of ??_G / ??_E CTCInventoryStats EQ at 0x005D88FA and no non-EQ gained copy at a table address; then pull nf334
+00453888 / 00454629 / 0045c8d3	the three made-up / misplaced binders of map() 0x004533C5	not attempted (context)	NAME_FIXES; port onto engine/CSpecialEffectsDef.h; 0x00453888 self -> ??0CSpecialEffectsStringMap@@QAE@XZ (FableWin)
+005bf77d	NInventory::CTCInventoryBase::GetResurrectionItemInInventory (nf303 line 851)	not attempted (context)	DEF46 PDB_EVIDENCE.txt: a source shape on the HEAD release form in which no CDefPointer local's address escapes
+00ad94f0	CVertexGroupBlockOptimiser::FindBestStartingBlock full port	not attempted (context)	as DEF46 HELD (216 vs 186; vector<bool> as retail's byte vector)
+005c2086 / 005c2d16 / 005bf97d / 00898840 / 00895a10 / 005c2831	DEF45's NAME_FIXES	not attempted (context)	as DEF45 NAME_FIXES
+005cdccb / 005cd074	CTCInventoryStats FrameUpdate / ConstructScreen full header ports	not attempted (context)	as DEF45 HELD
+00621a20 / 005c1ecc	F42-1 / F42-2	not attempted (context)	as DEF43 HELD
+0057a28b / 0057832d / 004e7cc3 / 00606d20 / 005ee418 / 005bdc77 / 005bf4ed / 005faf10 / 005bfa44 / 0047e07f / 0056be00 / 00625ed0 / 0062a180 / 0062d3d0 / 0062bb70 / 0062b8e0 / 0062ae50	nf308, the older narrow rows, campaign runs 4-5, the CWorld rows, R40-3	not attempted (context)	as DEF44 / DEF45 / DEF46 HELD
+00485125 / 004853bd	??4CTavernTableDef@@ (self of both, now no longer shared with 0x005F9BB2)	left alone (brief)	each body: base operator= 0x0099B720 + one byte at +4; find the class from the callers before respelling

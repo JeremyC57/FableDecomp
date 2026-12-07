@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	??_ECTCInventoryStats@@UAEPAXI@Z	005d88fa	005cd2a6	HP26 slot witness: ??_7CTCInventoryStats@@6BCTCInventoryBase@NInventory@@@ slot 0 emitted by landed row 005cd2a6 (other_spelling; target agree_unverified)
+add	??_ECActionParam@NUISystem@@UAEPAXI@Z	0041c88f	005ce0e6	HP26 slot witness: ??_7CActionParam@NUISystem@@6B@ slot 0 emitted by landed row 005ce0e6 (other_spelling; target agree_std)
+add	??_ECActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	005d1f0c	HP26 slot witness: ??_7CActionParamULONG@NUISystem@@6B@ slot 0 emitted by landed row 005d1f0c (other_spelling; target agree_std)
+add	??_ECActionParamState@NUISystem@@UAEPAXI@Z	0047ce87	005ce0e6	HP26 slot witness: ??_7CActionParamState@NUISystem@@6B@ slot 0 emitted by landed row 005ce0e6 (other_spelling; target agree_std)
+add	??_ECActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	005d1f0c	HP26 slot witness: ??_7CActionParamSLONG@NUISystem@@6B@ slot 0 emitted by landed row 005d1f0c (other_spelling; target agree_std)

@@ -1,0 +1,1 @@
+nf303	0x00A96E40	port (census)	binder -: entry 718: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 3; tools/census303.py, evidence/census.tsv). One of the stand-ins is the STLport _Rb_tree member the map member forwards to (nf104 fold); the others are made-up classes.

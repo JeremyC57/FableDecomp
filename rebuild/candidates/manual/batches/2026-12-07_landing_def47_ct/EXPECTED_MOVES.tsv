@@ -1,0 +1,4 @@
+address	from	to	why
+004d2fdc	split_fixable	agree_pdb	self respelt from the made-up ?CTCInventoryStats_Alloc@@ to the Ego_r + FableWin ?Alloc@CTCInventoryStats@@SIPAVCTCBase@@AAVCThing@@@Z (already bound by 004ee23f)
+005cd2a6	agree_unverified	agree_pdb	the ctor ported onto the shared header with its Ego_r + FableWin self; the made-up pointer-parameter binder (witness 004d2fdc) deleted
+01254adc	split_fixable	agree_pdb	its made-up ??_7CTCInventoryStats@@6BCTCInventoryBase@@@ line (witness 005cd2a6, ported here) deleted (R45-4 ends the split)

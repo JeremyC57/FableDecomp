@@ -1,0 +1,6 @@
+address	from	to	why
+005bfb96	split_fixable	agree_pdb	its last stale binder ?Copy@CTCInventoryBase@@UAEXPBU1@@Z (witness 005f3dc6, ported here) deleted
+005f9074	split_fixable	agree_pdb	its made-up binder ?AssignBase_005f9074@BaseDef@@ (witness 005f9bb2, respelt here) deleted
+005f9bb2	split_fixable	agree_pdb	self respelt to the FableWin.pdb CVectorMap<long,EHeroAbility>::operator= and its made-up binder ??4CAbilityButtonMap@@ deleted (R46-2)
+005fa1ba	split_fixable	agree_pdb	its made-up binder ??4CAbilityEntryVector@@ (witness 005f3dc6) deleted
+0066e7a6	split_fixable	agree_pdb	its made-up binder ?Copy@CInventoryScreenBase@@ (witness 005f3dc6) deleted

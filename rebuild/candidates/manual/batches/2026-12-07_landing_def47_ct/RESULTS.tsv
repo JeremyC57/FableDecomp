@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+005cd2a6	ACCEPT	??0CTCInventoryStats@@QAE@PAVCThing@@@Z	??0CTCInventoryStats@@QAE@AAVCThing@@@Z	full port onto engine/CTCInventoryStats.h (new add-only opt-in FABLE_RETAIL_CTCINVENTORYSTATS_CTOR); Ego_r + FableWin self; vtmi GATE2 OK; strict RELOCATION_MATCH PASS
+004d2fdc	ACCEPT	?CTCInventoryStats_Alloc@@YIPAVCTCInventoryStats@@PAVCThing@@@Z	?Alloc@CTCInventoryStats@@SIPAVCTCBase@@AAVCThing@@@Z	full port onto engine/CTCInventoryStats.h (same opt-in); Ego_r + FableWin self; strict RELOCATION_MATCH PASS

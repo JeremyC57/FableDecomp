@@ -1,0 +1,11 @@
+address	note
+005f3dc6	full port (runs/ab) onto engine/CTCInventoryAbilities.h; was the row-local model
+005f9bb2	respell (runs/ab) onto engine/CVectorMap.h; was a row-local model with a made-up base
+0045106f	respell (runs/mp) onto stlport/fable_map.h; was a made-up free function
+004518b7	respell (runs/mp) onto stlport/fable_map.h; was a made-up owner class
+004533c5	respell (runs/mp) onto stlport/fable_map.h; was a placeholder
+00a96e40	pick-any fix (runs/mc): row-local optimize("s") _Rb_tree_base ctor specialization; leaf unchanged (narrow, as HEAD)
+005cd2a6	full port (runs/ct) onto engine/CTCInventoryStats.h (+ FABLE_RETAIL_CTCINVENTORYSTATS_CTOR); was the row-local model
+004d2fdc	full port (runs/ct) onto engine/CTCInventoryStats.h; was a generated row-local factory
+004507a1	respell (runs/tr) onto stlport/fable_map.h; was a made-up row-local class
+00451046	respell (runs/tr) onto stlport/fable_map.h; was a made-up shared free function

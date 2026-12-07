@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004d2fdc   RELOCATION_MATCH PASS   Alloc
+005cd2a6   RELOCATION_MATCH PASS   CTCInventoryStats
+
+WINS: 2
+  004d2fdc RELOCATION_MATCH CTCInventoryStats::?Alloc@CTCInventoryStats@@SIPAVCTCBase@@AAVCThing@@@Z
+  005cd2a6 RELOCATION_MATCH CTCInventoryStats::??0CTCInventoryStats@@QAE@AAVCThing@@@Z

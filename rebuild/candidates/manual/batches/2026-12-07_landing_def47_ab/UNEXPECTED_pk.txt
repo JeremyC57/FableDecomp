@@ -1,0 +1,3 @@
+post: 005f9bb2: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	18	-	n	n	??4?$CArray@U?$pair@JW4EHeroAbility@@@std@@@@QAEAAV0@ABV0@@Z
+post: 005f9bb2: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	14	-	n	n	?AssignAbilityButtons@?A0x9e5bb7cd@@YAXAAV?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@ABV2@@Z
+post: 005f3dc6: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	18	-	n	n	??4?$CArray@U?$pair@JW4EHeroAbility@@@std@@@@QAEAAV0@ABV0@@Z

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00a96e40	ACCEPT	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV01@@Z	R41-1 carrier for runs/mp: its /O2 pick-any _Rb_tree_base<pair<const unsigned long,long>,..> ctor copy compiled under optimize("s") (row-local explicit specialization, the R46-1 form); leaf and every other COMDAT unchanged; strict verdict line identical to HEAD (LEAF_MISMATCH, narrow)

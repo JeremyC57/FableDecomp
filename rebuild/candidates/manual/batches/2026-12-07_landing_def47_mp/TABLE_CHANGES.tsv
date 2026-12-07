@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?ListNode_AllocateNode_Variant_H@@YGXK@Z	0045106f	004518b7	made-up free function of the witness's old row-local model; the respelt witness calls the target's new self (_Rb_tree_base<pair<const unsigned long,long>,..>::_Rb_tree_base(const allocator&), template structure); census: no other landed object references it
+add	??0?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBKJ@std@@@1@@Z	0045106f	004518b7	the target's new self, which the respelt witness calls (witness derive, leaf pair; template structure)
+add	??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKJ@std@@@1@@Z	004518b7	004533c5	the target's new self, which the respelt witness calls (witness derive, leaf pair; template structure)

@@ -516,7 +516,7 @@ address	name	length	bytes
 00450f50	_global::RbTree_Clear_00450f50	41	568bf1837e0400741e8b06ff7004e8b7f7ffff8b068940088b06836004008b0689400c836604005ec3
 00450fac	_global::RbTree_Clear_00450fac	41	568bf1837e0400741e8b06ff7004e888f7ffff8b068940088b06836004008b0689400c836604005ec3
 00450ff9	_global::RbTree_Clear_00450ff9	41	568bf1837e0400741e8b06ff7004e868f7ffff8b068940088b06836004008b0689400c836604005ec3
-00451046	_global::RbTree_Clear_00451046	41	568bf1837e0400741e8b06ff7004e848f7ffff8b068940088b06836004008b0689400c836604005ec3
+00451046	std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::clear	41	568bf1837e0400741e8b06ff7004e848f7ffff8b068940088b06836004008b0689400c836604005ec3
 004510bf	std::_Rb_tree<ETargetingType, std::pair<ETargetingType const, float>, std::_Select1st<std::pair<ETargetingType const, float>>, std::less<ETargetingType>, std::allocator<std::pair<ETargetingType const, float>>>::clear	41	568bf1837e0400741e8b06ff7004e8fcf6ffff8b068940088b06836004008b0689400c836604005ec3
 0045110c	_global::RbTree_Clear_0045110c	41	568bf1837e0400741e8b06ff7004e8dcf6ffff8b068940088b06836004008b0689400c836604005ec3
 00451159	_global::RbTree_Clear_00451159	41	568bf1837e0400741e8b06ff7004e8bcf6ffff8b068940088b06836004008b0689400c836604005ec3
@@ -531,7 +531,7 @@ address	name	length	bytes
 0045071a	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e8dae27a0085ff598bf775e65f5e5bc20400
 00450747	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e8ade27a0085ff598bf775e65f5e5bc20400
 00450774	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e880e27a0085ff598bf775e65f5e5bc20400
-004507a1	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e853e27a0085ff598bf775e65f5e5bc20400
+004507a1	std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::_M_erase	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e853e27a0085ff598bf775e65f5e5bc20400
 004507ce	std::_Rb_tree<ETargetingType, std::pair<ETargetingType const, float>, std::_Select1st<std::pair<ETargetingType const, float>>, std::less<ETargetingType>, std::allocator<std::pair<ETargetingType const, float>>>::_M_erase	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e826e27a0085ff598bf775e65f5e5bc20400
 004507fb	std::_Rb_tree<EOpinionReactionType, std::pair<EOpinionReactionType const, bool>, std::_Select1st<std::pair<EOpinionReactionType const, bool>>, std::less<EOpinionReactionType>, std::allocator<std::pair<EOpinionReactionType const, bool>>>::_M_erase	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e8f9e17a0085ff598bf775e65f5e5bc20400
 00450828	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e8cce17a0085ff598bf775e65f5e5bc20400
@@ -6783,7 +6783,7 @@ address	name	length	bytes
 005d8c6a	CPersistContext::Transfer<long>	27	558bec518365fc008d45fc50ff750cff7508e8f7fcffffc9c20800
 005f8220	_global::FillN_dword_005f8220	27	85d28bc1761285c074088b4c24048b09890883c0044a75eec20400
 005f9a7d	std::__destroy_aux	27	56578bfa8bf1eb0a8bcee8aaecffff83c6083bf775f25f5ec20400
-005f9bb2	CTavernTableDef::operator=	27	56578b7c240c578bf1e8b4f4ffff8a470d88460d5f8bc65ec20400
+005f9bb2	CVectorMap<long,EHeroAbility,CKeyPairCompareLess<long,EHeroAbility> >::operator=	27	56578b7c240c578bf1e8b4f4ffff8a470d88460d5f8bc65ec20400
 0062ea80	CCombatActionBase::GetActionMovementVector	27	8b442404c70000000000c740040000803fc7400800000000c20400
 00659085	CTCVillage::InitialiseSecuritySweeps	27	568bf18d4e5ce86c6e000083661000c786b80000000000a0415ec3
 00661ea0	CThingCreatureBase::SetUpdateMovementVectorThisFrame	27	8a4424048a915d010000d0e032c2240232d088915d010000c20400
@@ -13345,7 +13345,7 @@ address	name	length	bytes
 00453309	std::map<T_00453309>::map	25	558bec51568d45ff508d45ff508bf1e8c8e4ffff8bc65ec9c3
 0045336d	std::map<T_0045336d>::map	25	558bec51568d45ff508d45ff508bf1e8b4e4ffff8bc65ec9c3
 0045338b	std::map<ECombatCreatureType,long,std::less<ECombatCreatureType>,std::allocator<std::pair<ECombatCreatureType const,long>>>::map	25	558bec51568d45ff508d45ff508bf1e8d7e4ffff8bc65ec9c3
-004533c5	std::map<T_004533c5>::map	25	558bec51568d45ff508d45ff508bf1e8dee4ffff8bc65ec9c3
+004533c5	std::map<unsigned long,long,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::map	25	558bec51568d45ff508d45ff508bf1e8dee4ffff8bc65ec9c3
 00453429	std::map<T_00453429>::map	25	558bec51568d45ff508d45ff508bf1e8d9e4ffff8bc65ec9c3
 00453447	std::map<EOpinionReactionType,bool,std::less<EOpinionReactionType>,std::allocator<std::pair<EOpinionReactionType const,bool>>>::map	25	558bec51568d45ff508d45ff508bf1e8fce4ffff8bc65ec9c3
 00453465	std::map<EOpinionDeedType,bool,std::less<EOpinionDeedType>,std::allocator<std::pair<EOpinionDeedType const,bool>>>::map	25	558bec51568d45ff508d45ff508bf1e81fe5ffff8bc65ec9c3
@@ -13976,7 +13976,7 @@ address	name	length	bytes
 00451135	ListNode_AllocateNode_Variant_J	22	568bf18326006a18e8ccd87a008906598bc65ec20400
 00451269	ListNode_AllocateNode_Variant_N	22	568bf18326006a18e898d77a008906598bc65ec20400
 004510e8	ListNode_AllocateNode_Variant_I	22	568bf18326006a18e819d97a008906598bc65ec20400
-0045106f	ListNode_AllocateNode_Variant_H	22	568bf18326006a18e892d97a008906598bc65ec20400
+0045106f	std::_Rb_tree_base<std::pair<const unsigned long,long>,std::allocator<std::pair<const unsigned long,long> > >::_Rb_tree_base	22	568bf18326006a18e892d97a008906598bc65ec20400
 00430022	Queue_Initialize	22	568bf18326006a18e8dfe97c008906598bc65ec20400
 0042acec	std::_Rb_tree_base<std::pair<long const,EEngine2DLayer>,std::allocator<std::pair<long const,EEngine2DLayer> > >::_Rb_tree_base	22	568bf18326006a18e8153d7d008906598bc65ec20400
 004511cf	ListNode_AllocateNode_Variant_L	22	568bf18326006a18e832d87a008906598bc65ec20400
@@ -14030,7 +14030,7 @@ address	name	length	bytes
 004517bb	ListNode_Init_D	42	56ff74240c8bf1e865f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 004517e5	ListNode_Init_E	42	56ff74240c8bf1e888f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 00451835	ListNode_Init_F	42	56ff74240c8bf1e894f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
-004518b7	ListNode_Init_H	42	56ff74240c8bf1e8acf7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
+004518b7	std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::_Rb_tree	42	56ff74240c8bf1e8acf7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 00451916	ListNode_Init_I	42	56ff74240c8bf1e8c6f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 00451957	ListNode_Init_J	42	56ff74240c8bf1e8d2f7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800
 00451998	ListNode_Init_K	42	56ff74240c8bf1e8def7ffff8b0e33c089460488018b0e8941048b068940088b0689400c8bc65ec20800

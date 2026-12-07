@@ -1,0 +1,6 @@
+0045106f	004518be	004518b7	ListNode_Init_H
+004518b7	004533d4	004533c5	std::map<T_004533c5>::map
+004533c5	0045388b	00453888	_unattributed::CStringOwner_00453888
+004533c5	0045463a	00454629	CSpecialEffectsDef::CSpecialEffectsDef
+004533c5	0045c8e9	0045c8d3	CPersistContext::Transfer<CSpecialEffectsStringMap>
+004533c5	005cd2d2	005cd2a6	CTCInventoryStats::CTCInventoryStats

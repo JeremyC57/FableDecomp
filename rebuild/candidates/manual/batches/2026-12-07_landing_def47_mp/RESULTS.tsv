@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+0045106f	ACCEPT	?ListNode_AllocateNode_Variant_H@@YIPAPAXPAPAXPAX1@Z	??0?$_Rb_tree_base@U?$pair@$$CBKJ@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBKJ@std@@@1@@Z	respell onto stlport/fable_map.h (explicit instantiation under optimize("s"); template structure); strict RELOCATION_MATCH PASS
+004518b7	ACCEPT	?ListNode_Init_H@ListNodeOwner_004518b7@@QAEPAU1@KK@Z	??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKJ@std@@@1@@Z	respell onto stlport/fable_map.h (template structure); strict RELOCATION_MATCH PASS
+004533c5	ACCEPT	?map@map_T_004533c5@std@@QAEPAU12@XZ	??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ	respell onto stlport/fable_map.h (the 0x004DF86C recipe; FableWin.pdb one PDB); strict RELOCATION_MATCH PASS

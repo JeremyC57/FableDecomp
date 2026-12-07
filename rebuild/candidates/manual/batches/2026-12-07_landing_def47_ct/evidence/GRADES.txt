@@ -1,0 +1,22 @@
+== head_ns
+005cd2a6   RELOCATION_MATCH PASS   CTCInventoryStats
+004d2fdc   RELOCATION_MATCH PASS   Alloc
+  005cd2a6 RELOCATION_MATCH CTCInventoryStats::??0CTCInventoryStats@@QAE@PAVCThing@@@Z
+  004d2fdc RELOCATION_MATCH CTCInventoryStats::Alloc
+EXIT 0
+== head_st
+005cd2a6   HEADER_POLICY    -      CTCInventoryStats
+004d2fdc   HEADER_POLICY    -      Alloc
+EXIT 0
+== new_ns
+005cd2a6   RELOCATION_MATCH PASS   CTCInventoryStats
+004d2fdc   RELOCATION_MATCH PASS   Alloc
+  005cd2a6 RELOCATION_MATCH CTCInventoryStats::??0CTCInventoryStats@@QAE@AAVCThing@@@Z
+  004d2fdc RELOCATION_MATCH CTCInventoryStats::?Alloc@CTCInventoryStats@@SIPAVCTCBase@@AAVCThing@@@Z
+EXIT 0
+== new_st
+005cd2a6   RELOCATION_MATCH PASS   CTCInventoryStats
+004d2fdc   RELOCATION_MATCH PASS   Alloc
+  005cd2a6 RELOCATION_MATCH CTCInventoryStats::??0CTCInventoryStats@@QAE@AAVCThing@@@Z
+  004d2fdc RELOCATION_MATCH CTCInventoryStats::?Alloc@CTCInventoryStats@@SIPAVCTCBase@@AAVCThing@@@Z
+EXIT 0

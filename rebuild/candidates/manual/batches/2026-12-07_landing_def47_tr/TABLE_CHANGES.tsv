@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?BuildTreeArray@CTreeWalk@@QAEXPAVTreeNode@@@Z	004507a1	004507a1	the old self's made-up recursion binder (the row calling itself); the respelt row recurses through its new self ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@..@AAEXPAU?$_Rb_tree_node@..@Z, already bound here
+delete	?FreeThing@@YGXPAX@Z	004507a1	00451046	made-up free function of the witness's old model; the respelt witness (clear) calls the target's new self, already bound here

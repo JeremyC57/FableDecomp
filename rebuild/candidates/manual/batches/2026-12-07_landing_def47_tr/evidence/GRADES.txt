@@ -1,0 +1,22 @@
+== head_ns
+004507a1   RELOCATION_MATCH PASS   BuildTreeArray
+00451046   RELOCATION_MATCH PASS   RbTree_Clear_00451046
+  004507a1 RELOCATION_MATCH LTextTreeWalkThrough::BuildTreeArray
+  00451046 RELOCATION_MATCH _global::OnKill
+EXIT 0
+== head_st
+004507a1   LEAF_MISMATCH(?BuildTreeArray@CTreeWalk@@QAEXPAVTreeNode@@@Z) PASS   BuildTreeArray
+00451046   HEADER_POLICY    -      RbTree_Clear_00451046
+EXIT 0
+== new_ns
+004507a1   RELOCATION_MATCH PASS   BuildTreeArray
+00451046   RELOCATION_MATCH PASS   RbTree_Clear_00451046
+  004507a1 RELOCATION_MATCH LTextTreeWalkThrough::?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree
+  00451046 RELOCATION_MATCH _global::?clear@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEXXZ
+EXIT 0
+== new_st
+004507a1   RELOCATION_MATCH PASS   BuildTreeArray
+00451046   RELOCATION_MATCH PASS   RbTree_Clear_00451046
+  004507a1 RELOCATION_MATCH LTextTreeWalkThrough::?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree
+  00451046 RELOCATION_MATCH _global::?clear@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEXXZ
+EXIT 0

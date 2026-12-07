@@ -1,0 +1,22 @@
+== head_ns
+005f9bb2   RELOCATION_MATCH PASS   operator=
+005f3dc6   RELOCATION_MATCH PASS   Copy
+  005f9bb2 RELOCATION_MATCH CTavernTableDef::??4CTavernTableDef@
+  005f3dc6 RELOCATION_MATCH CTCInventoryAbilities::?Copy@CTCInventoryAbilities@@UAEXABVCTCBase@@@Z
+EXIT 0
+== head_st
+005f9bb2   HEADER_POLICY    -      operator=
+005f3dc6   HEADER_POLICY    -      Copy
+EXIT 0
+== new_ns
+005f9bb2   RELOCATION_MATCH PASS   operator=
+005f3dc6   RELOCATION_MATCH PASS   Copy
+  005f9bb2 RELOCATION_MATCH CTavernTableDef::??4?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEAAV0@ABV0@@Z
+  005f3dc6 RELOCATION_MATCH CTCInventoryAbilities::?Copy@CTCInventoryAbilities@@UAEXABVCTCBase@@@Z
+EXIT 0
+== new_st
+005f9bb2   RELOCATION_MATCH PASS   operator=
+005f3dc6   RELOCATION_MATCH PASS   Copy
+  005f9bb2 RELOCATION_MATCH CTavernTableDef::??4?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEAAV0@ABV0@@Z
+  005f3dc6 RELOCATION_MATCH CTCInventoryAbilities::?Copy@CTCInventoryAbilities@@UAEXABVCTCBase@@@Z
+EXIT 0
