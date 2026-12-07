@@ -1,31 +1,15 @@
-// std::map<T_00579842>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x005795EC); kept as the landed by-value method shape returning this
-// Leaf: ?map@map_T_00579842@std@@
-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/57/CDisplayManager_CopyBackBufferToTexture_00579842.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x005795EC (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
-#pragma optimize("s",on)
-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
-// __fastcall CTexture* (CDisplayManager*)
-//
-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
-// callee-saved register (esi) across the call, and returns `this` cast to
-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
-// are distinct source objects that happen to share the reused slot.
-
-
-namespace std {
-struct map_T_00579842 {
-    void _Rb_tree_005795ec(char* a, char* b);
-    map_T_00579842* map();
-};
-}
-
-std::map_T_00579842* std::map_T_00579842::map()
-{
-    char* p;
-    char* q;
-    { char a; p = &a; }
-    { char b; q = &b; }
-    _Rb_tree_005795ec(p, q);
-    return (map_T_00579842*)this;
-}
+// std::map<EHeroAbility, NUISystem::CComponent*>::map() -- STLport 4.6 _map.h no-argument constructor (FABLE_RETAIL_STLP_MAP):
+//   `_M_t(_Compare(), allocator_type())`, the two empty temporaries passed to the out-of-line _Rb_tree(comp, alloc) 0x005795EC
+// Leaf: ??0?$map@W4EHeroAbility@@PAVCComponent@NUISystem@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00579842, 25 bytes (size TU; frame: the reused [ebp-1] temporary slot).
+// Identity: FableWin.pdb (one PDB) spelling of the UnassignedIcons / AbilitiesMenuEntries map constructor (Ego_r.pdb CTCInventoryAbilities member types: EHeroAbility keys,
+//   NUISystem::CComponent* values); called from CTCInventoryAbilities::CTCInventoryAbilities 0x005F3BCF (x2: UnassignedIcons, AbilitiesMenuEntries) and CTCInventoryExperience::CTCInventoryExperience 0x0057832D.
+// Port (agent DEF36, ruling R35-3): was the made-up ?map@map_T_00579842@std@@QAEPAU12@XZ (a by-value method over two char temporaries); now stlport/fable_map.h,
+//   explicit instantiation (precedent 0x0042BF35).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_MAP
+#include "rebuild_abi.h"
+#include "stlport/fable_map.h"
+#include "engine/EHeroAbility.h"
+namespace NUISystem { class CComponent; }
+template std::map<EHeroAbility, NUISystem::CComponent*>::map();

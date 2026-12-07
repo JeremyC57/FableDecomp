@@ -1,0 +1,10 @@
+address	name	evidence
+0050fa40	std::_Vector_base<long, std::allocator<long>>::_Vector_base	Landed self (PDB), landing_def36_vb
+00d38f30	std::vector<long, std::allocator<long>>::vector	Landed self (PDB), landing_def36_vb
+005f895f	std::_Rb_tree_base<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>>>::_Rb_tree_base	Landed self (PDB), landing_def36_rt
+005f8fbc	std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory, std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>, std::_Select1st<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>>, std::less<CTCInventoryAbilities::EUISpellCategory>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>>>::_Rb_tree	Landed self (PDB), landing_def36_rt
+005f9452	std::map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*>::map	Landed self (PDB), landing_def36_rt
+0057937c	std::_Rb_tree_base<std::pair<EHeroAbility const, NUISystem::CComponent*>, std::allocator<std::pair<EHeroAbility const, NUISystem::CComponent*>>>::_Rb_tree_base	Landed self (PDB), landing_def36_rt
+005795ec	std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, NUISystem::CComponent*>, std::_Select1st<std::pair<EHeroAbility const, NUISystem::CComponent*>>, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, NUISystem::CComponent*>>>::_Rb_tree	Landed self (PDB), landing_def36_rt
+00579842	std::map<EHeroAbility, NUISystem::CComponent*>::map	Landed self (PDB), landing_def36_rt
+0066e734	NHeroInformationScreens::CBase::CBase	Landed self (PDB), landing_def36_hc

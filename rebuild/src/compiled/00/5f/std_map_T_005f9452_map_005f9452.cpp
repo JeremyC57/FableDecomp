@@ -1,31 +1,18 @@
-// std::map<T_005f9452>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x005F8FBC); kept as the landed by-value method shape returning this
-// Leaf: ?map@map_T_005f9452@std@@
-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/5f/CDisplayManager_CopyBackBufferToTexture_005f9452.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x005F8FBC (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
-#pragma optimize("s",on)
-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
-// __fastcall CTexture* (CDisplayManager*)
-//
-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
-// callee-saved register (esi) across the call, and returns `this` cast to
-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
-// are distinct source objects that happen to share the reused slot.
-
-
-namespace std {
-struct map_T_005f9452 {
-    void _Rb_tree_005f8fbc(char* a, char* b);
-    map_T_005f9452* map();
-};
-}
-
-std::map_T_005f9452* std::map_T_005f9452::map()
-{
-    char* p;
-    char* q;
-    { char a; p = &a; }
-    { char b; q = &b; }
-    _Rb_tree_005f8fbc(p, q);
-    return (map_T_005f9452*)this;
-}
+// std::map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*>::map() -- STLport 4.6 _map.h no-argument constructor (FABLE_RETAIL_STLP_MAP):
+//   `_M_t(_Compare(), allocator_type())`, the two empty temporaries passed to the out-of-line _Rb_tree(comp, alloc) 0x005F8FBC
+// Leaf: ??0?$map@W4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@std@@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@6@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005F9452, 25 bytes (size TU; frame: the reused [ebp-1] temporary slot).
+// Identity: FableWin.pdb (one PDB) spelling of the CategoriesLists map constructor (Ego_r.pdb CTCInventoryAbilities member types: CTCInventoryAbilities::EUISpellCategory keys,
+//   NUISystem::CComponent* values); called from CTCInventoryAbilities::CTCInventoryAbilities 0x005F3BCF.
+// Port (agent DEF36, ruling R35-3): was the made-up ?map@map_T_005f9452@std@@QAEPAU12@XZ (a by-value method over two char temporaries); now stlport/fable_map.h,
+//   explicit instantiation (precedent 0x0042BF35).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYABILITIES
+#define FABLE_RETAIL_CTCINVENTORYABILITIES_MAGIC
+#include "rebuild_abi.h"
+#include "stlport/fable_map.h"
+#include "engine/CTCInventoryAbilities.h"
+template std::map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*>::map();

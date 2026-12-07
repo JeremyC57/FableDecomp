@@ -1,0 +1,3 @@
+address	from	to	why
+0050fa40	split_unknown	agree_std	self respelt _Vector_base<void*> -> _Vector_base<long> (R35-1 (a)); the row-local one-argument binder line deleted
+00d38f30	split_fixable	agree_pdb	self respelt to the FableWin.pdb vector<long>(size_type) spelling the landed binder 0x00D38D20 already binds

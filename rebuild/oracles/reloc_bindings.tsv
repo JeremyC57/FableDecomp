@@ -1319,7 +1319,6 @@ _sub	004292c0	00578df1
 ?Helper@CForwarder_005790e7@@QAEPAXPAXABUSScalarTag@@J@Z	00578cf7	005790e7
 ?AllocateInsertNode_0057929a@@YGPAUInsertNode_0057929a@@K@Z	00578f1a	0057929a
 ?ListNode_AllocateNode_00579599@@YGXK@Z	0057932f	00579599
-?ListNode_AllocateNode_005795ec@@YGXK@Z	0057937c	005795ec
 ?ListNode_AllocateNode_0057962d@@YGXK@Z	005793a0	0057962d
 ?ListNode_AllocateNode_00579657@@YGXK@Z	005793c4	00579657
 ?ListNode_AllocateNode_00579681@@YGXK@Z	00579411	00579681
@@ -1568,7 +1567,6 @@ _MAX_ABILITY_LEVEL	01256188	005edea3
 ?Helper@CForwarder_005f8e58@@QAEPAXPAXABUSScalarTag@@J@Z	005f7e52	005f8e58
 ?InsertBefore@ListWrapper_005f8f50@@QAEXPAKUListIterator_005f8f50@@K@Z	005f88c8	005f8f50
 ?InsertBefore@ListWrapper_005f8f6f@@QAEXPAKUListIterator_005f8f6f@@K@Z	005f891f	005f8f6f
-?ListNode_AllocateNode_005f8fbc@@YGXK@Z	005f895f	005f8fbc
 ?Helper@CForwarder_005f911d@@QAEPAXPAXABUSScalarTag@@J@Z	005f8c63	005f911d
 ?del_helper@@YGXPAXHH@Z	005f8db7	005f93c1
 ?FableUmove_construct_005f9a29@@YGXPAUFableUmoveElem_005f9a29@@PAD@Z	005f9379	005f9a29
@@ -1838,7 +1836,6 @@ _RbIncrement	004292c0	0065ce56
 ?Initialise@CPixelFormat@@QAEXJJJJ_N@Z	009e3790	0066c750
 ?SetRegionMapExtents@CRegionMinimap_Methods@@QAEXH@Z	0066c630	0066cc40
 ?Uninitialise@CTexture@@QAEXXZ	009f9f70	0066ccf0
-??_7CBase@@6B@	0123a3e0	0066e734
 ??_7CTCCoopSpirit@@6B@	0125b264	00670050
 ?UpdateLocalJostling@CTCCoopSpirit@@AAEXXZ	0066fb80	00670a10
 ?UpdateMovement@CTCCoopSpirit@@AAEXXZ	00670820	00670a10
@@ -10432,7 +10429,6 @@ _ImmAssociateContext@8	00cb5564	00cb5130
 ??0TeleportData@CQ_BountyHuntScript@NScript@@QAE@ABU012@@Z	00d18c50	00d18c00
 ??$__uninitialized_copy@_N@std@@YIPA_NPB_N0PA_NABU__true_type@0@@Z	00d34f40	00d34f00
 ??4?$vector@_N@std@@QAEAAV01@ABV01@@Z	00462e78	00d34fd0
-??0?$_Vector_base@J@std@@QAE@IABV?$allocator@J@1@@Z	0050fa40	00d38f30
 ??_7CQ_HeroSoulsThunderScript@NScript@@6B@	012d3488	00d7acb0
 ??_7CQ_HeroSoulsGuildmasterScript@NScript@@6B@	012d4804	00d84b50
 ?_M_create_node@?$list@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEPAU?$_List_node@VCScriptThing@@@2@ABVCScriptThing@@@Z	00da0200	00da01e0
@@ -41380,3 +41376,8 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?GetAnimFilter@CModeBase@CTCCreatureModeManager@@UBEABVCAnimFilterBase@@XZ	00739e50	008cc310
 ??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z	0073e940	008cc310
 ?Clone@CAnimFilterOfGroup@@UBEPAVCAnimFilterBase@@XZ	0073e9a0	008cc310
+??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z	0050fa40	00d38f30
+??0?$_Rb_tree_base@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@1@@Z	0057937c	005795ec
+??0?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAE@ABU?$less@W4EHeroAbility@@@1@ABV?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@1@@Z	005795ec	00579842
+??0?$_Rb_tree_base@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@1@@Z	005f895f	005f8fbc
+??0?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@QAE@ABU?$less@W4EUISpellCategory@CTCInventoryAbilities@@@1@ABV?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@1@@Z	005f8fbc	005f9452

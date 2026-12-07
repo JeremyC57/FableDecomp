@@ -1,0 +1,5 @@
+# includer preprocess compare (clang -E -P, overlay runs/vb/HEADERS first v the worktree rebuild/include): every landed row / test / header naming __LINE__ (2,959 files: the only way a line-marker-free preprocess of an unchanged-macro includer can change, since the new block is #ifdef FABLE_RETAIL_STLP_VECTOR_BASE_N_DECL_ONLY with the old body as #else and no landed file defines that macro: grep 0 hits) + 300 random includers of engine/ or fable_containers.h; 3256 files
+# same: 3254  DIFF: 2 (the two R34-1 tests: their own abort() macro expands __LINE__ in fable_containers.h below the insert; ruled test-only in landing def34_vs R34-1)
+DIFF tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp
+DIFF tests/00/64/NPlayerGuiCDrawReceivedItems_Draw_0064e978_test.cpp
+# R34-1 tests re-graded with FABLE_HDR_OVERLAY=runs/vb/HEADERS (recheck.py payload + vland --recheck-landed): 0064ae80 RELOCATION_MATCH PASS, 0064e978 RELOCATION_MATCH PASS (grade WARNs RELOC_NAME / RELOC_CONFLICT are the rows' own, unrelated to the header)

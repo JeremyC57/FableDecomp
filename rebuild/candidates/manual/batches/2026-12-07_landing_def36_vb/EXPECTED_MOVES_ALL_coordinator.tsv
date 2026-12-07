@@ -1,0 +1,10 @@
+address	old	new
+0050fa40	split_unknown	agree_std
+00d38f30	split_fixable	agree_pdb
+0057937c	split_unknown	agree_std
+005795ec	standin	agree_std
+00579842	split_unknown	split_fixable
+005f895f	split_unknown	agree_std
+005f8fbc	standin	agree_std
+005f9452	split_unknown	split_fixable
+0123a3e0	split_fixable	agree_pdb

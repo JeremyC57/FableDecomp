@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??0?$_Vector_base@J@std@@QAE@IABV?$allocator@J@1@@Z	0050fa40	00d38f30	row-local one-argument template spelling of the base call (the old 0x00D38F30 model); the port calls 0x0050FA40's new self ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z (SELF_SYMBOLS); no other landed object binds this line (witness 0x00D38F30 only, which is in the run)

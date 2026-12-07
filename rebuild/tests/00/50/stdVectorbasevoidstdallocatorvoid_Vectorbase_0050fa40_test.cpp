@@ -1,4 +1,4 @@
-// Behaviour test for 0x0050FA40 std::_Vector_base<void*>::_Vector_base(n, a): start = malloc(n * 4) (null for n == 0),
+// Behaviour test for 0x0050FA40 std::_Vector_base<long>::_Vector_base(n, a): start = malloc(n * 4) (null for n == 0),
 // finish = start, end of storage = start + n.
 #include <cstdio>
 #include <cstdlib>
@@ -29,11 +29,11 @@ public:
 
 int main()
 {
-    allocator_model<void*> a;
-    vector_base_model<void*, allocator_model<void*> > v(5, a);
+    allocator_model<long> a;
+    vector_base_model<long, allocator_model<long> > v(5, a);
     if (v._M_start == 0 || v._M_finish != v._M_start || v._M_end_of_storage._M_data != v._M_start + 5) { std::printf("0050fa40_TEST FAIL\n"); return 1; }
     std::free(v._M_start);
-    vector_base_model<void*, allocator_model<void*> > e(0, a);
+    vector_base_model<long, allocator_model<long> > e(0, a);
     if (e._M_start != 0 || e._M_finish != 0 || e._M_end_of_storage._M_data != 0) { std::printf("0050fa40_TEST FAIL\n"); return 1; }
     std::printf("0050fa40_TEST PASS\n");
     return 0;

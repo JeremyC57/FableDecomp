@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??_7CBase@@6B@	0123a3e0	0066e734	landing def36 hc: made-up vftable spelling orphaned by the port; 0x0123A3E0 keeps ??_7CBase@NHeroInformationScreens@@6B@ (witness 005b7049)

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z	0050fa40	00d38f30	NF501 witness: leaf relocation of landed row 00d38f30 (func, self; target agree_std)

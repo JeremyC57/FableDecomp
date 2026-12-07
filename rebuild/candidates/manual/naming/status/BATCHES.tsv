@@ -202,6 +202,7 @@ T1	signature	(none)	6	6		00497890 005578a0 00778610 00cbed00 00cbed82 0143e90c
 T1	signature	CEnvironmentSpellEffectInterface	5	2	engine/CEnvironmentSpellEffectInterface.h	00884e90 00884f60 00884fe0 008854a0 00885680
 T1	signature	CChangingStateComponent	4	4		0052cab0 01245db4 01245dbc 01245de4
 T1	signature	CWorldMap	4	3	engine/CWorldMap.h	00500eb0 00501990 00501d30 01244ab4
+T1	signature	CAIStateGroupBase	3	5	engine/CAIStateGroupBase.h	0097da40 00980770 00980bd0
 T1	signature	CClickable	3	1		0124bd00 0124bd08 0124bd2c
 T1	signature	CDraggable	3	2		0124ba68 0124ba70 0124ba94
 T1	signature	CDynamicList	3	1		01246e18 01246e20 01246e44
@@ -224,7 +225,6 @@ T1	signature	CTextSlider	3	1		01248a60 01248a68 01248a8c
 T1	signature	CThingCreatureBase	3	4	engine/CThingCreatureBase.h	00662550 00664d40 006668a0
 T1	signature	CViewport	3	1		01249a30 01249a38 01249a5c
 T1	signature	CZoomingComponent	3	1		01247d98 01247da0 01247dc4
-T1	signature	CAIStateGroupBase	2	3	engine/CAIStateGroupBase.h	00980770 00980bd0
 T1	signature	CBankFileAsyncData	2	1	engine/CBankFileAsyncData.h	0129b8a0 0129b8b4
 T1	signature	CDraggableInto	2	1		0124b2a8 0124b2b0
 T1	signature	CEnginePrimitiveManagerOcclusionBase	2	3	engine/CEnginePrimitiveManagerOcclusionBase.h	00b90270 00b903d0
@@ -255,7 +255,6 @@ T1	signature	CChunkedFileChunk	1	1	engine/CChunkedFileChunk.h	00aa75c0
 T1	signature	CCombatManager	1	2	engine/CCombatManager.h	006e9360
 T1	signature	CComponent	1	3		00533b50
 T1	signature	CConsole	1	1	engine/CConsole.h	009ed190
-T1	signature	CCreatureAction_BalverineLungeAttack	1	1	engine/CCreatureAction_BalverineLungeAttack.h	008ccc70
 T1	signature	CCreatureAction_PlayAnimation	1	1	engine/CCreatureAction_PlayAnimation.h	00843a80
 T1	signature	CCreatureAction_UnsheatheItemFromInventory	1	1	engine/CCreatureAction_UnsheatheItemFromInventory.h	0069f0f0
 T1	signature	CDataBank	1	1		0129b528
@@ -333,7 +332,7 @@ T1	other	list	15	18		00463871 004ba390 004c3460 00517720 00519420 0055c4c0 00579
 T1	other	map	12	17		004df86c 005692b0 005698a0 005bbbf3 0062ee80 006f33a0 00721640 00802190 008267c0 00a96e40 00ad6140 00cd3d2e
 T1	other	CCharString	11	125		0099e4b0 0099e960 0099eae0 0099eaf0 0099ebf0 0099ec30 0099ed10 0099efb0 0129aaf4 013bd800 013bd804
 T1	other	NEngineInternal	10	25	engine/NEngineInternal.h	01436e18 01436e1c 01436e24 01436e48 01436e58 01436e74 01436e84 01436e88 01436e8c 01436ea8
-T1	other	CAIStateGroupBase	9	23	engine/CAIStateGroupBase.h	008fcec0 008fcf40 008fcfa0 0097d6f0 0097da40 0097e200 0097e380 0097f870 00c3f760
+T1	other	CAIStateGroupBase	8	19	engine/CAIStateGroupBase.h	008fcec0 008fcf40 008fcfa0 0097d6f0 0097e200 0097e380 0097f870 00c3f760
 T1	other	CTCGraphicAppearance	8	12		004bd200 004bd390 004bde90 004be490 004be4e0 004c08c0 004c12d0 013b8a04
 T1	other	sort_heap	8	8		00497570 00594b8d 007590c0 0081c7d0 0086c890 009b5af0 00a81d90 00a81e80
 T1	other	CTCInventoryBase	7	11		005bc499 005bc65b 005bc68e 005bd273 005bd4ea 005bff07 005c0121
@@ -606,7 +605,6 @@ T1	other	CModeKnockedDown	1	1		01267e78
 T1	other	CModeSitBase	1	1		008d7ca0
 T1	other	CModeSitFloor	1	1		01267bbc
 T1	other	CModeSleepBed	1	1		01275760
-T1	other	CModeSummonerSummon	1	1		008cc330
 T1	other	CMovableResource	1	2	engine/CMovableResource.h	0129b860
 T1	other	CMovableResourceMemoryPool	1	1	engine/CMovableResourceMemoryPool.h	00a62e20
 T1	other	CNavQuadTree	1	1	engine/CNavQuadTree.h	00a79240
@@ -6785,7 +6783,6 @@ T3	RTTI names ??_GCAnimFilterNoGroup@@UAEPAXI@Z	CAnimFilterBase	1	1	engine/CAnim
 T3	RTTI names ??_GCAnimFilterAnyGroup@@UAEPAXI@Z	CAnimFilterBase	1	1	engine/CAnimFilterBase.h	00834cd0
 T3	emit ?Clone@CAnimFilterOf2Groups@@UBEPAVCAnimFilterBase@@XZ	CAnimFilterOf2Groups	1	1	engine/CAnimFilterOf2Groups.h	0073ea70
 T3	emit ?Clone@CAnimFilterOf3Groups@@UBEPAVCAnimFilterBase@@XZ	CAnimFilterOf3Groups	1	1		0073e2f0
-T3	emit ?Clone@CAnimFilterOfGroup@@UBEPAVCAnimFilterBase@@XZ	CAnimFilterOfGroup	1	1	engine/CAnimFilterOfGroup.h	0073e9a0
 T3	emit ?Copy@CAnimatingObjectDef@@UAEXPBVCDefClassBase@@@Z	CAnimatingObjectDef	1	1	engine/CAnimatingObjectDef.h	004ebbf2
 T3	emit ??_ECAppearanceModifierDef@@UAEPAXI@Z	CAppearanceModifierDef	1	1	engine/CAppearanceModifierDef.h	004563fe
 T3	emit ??_GCAugmentationDef@@UAEPAXI@Z	CAugmentationDef	1	1	engine/CAugmentationDef.h	0044ff31
@@ -6924,7 +6921,6 @@ T3	emit ?Copy@CContainerRewardHeroDef@@UAEXPBVCDefClassBase@@@Z	CContainerReward
 T3	emit ?Transfer@CContainerRewardHeroDef@@UAEXAAVCPersistContext@@@Z	CContainerRewardHeroDef	1	1	engine/CContainerRewardHeroDef.h	004e8987
 T3	emit ??_GCContainmentVolume@@UAEPAXI@Z	CContainmentVolume	1	1	engine/CContainmentVolume.h	00a758e0
 T3	emit ??_ECContextSensitiveItemDef@@UAEPAXI@Z	CContextSensitiveItemDef	1	1	engine/CContextSensitiveItemDef.h	0044f98d
-T3	emit ?Update@CAIStateGroup_BalverineCornered@@MAEXXZ	CCorneredMethods	1	1		0094f640
 T3	emit ?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z	CCreatureAbilityDef	1	1		00459353
 T3	emit ??_GCCreatureAbilityDef@@UAEPAXI@Z	CCreatureAbilityDef	1	1		00459407
 T3	emit ?Clone@CCreatureAction_BanditKingGetHit@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BanditKingGetHit	1	1	engine/CCreatureAction_BanditKingGetHit.h	006f8830
@@ -7249,7 +7245,6 @@ T3	emit ?Transfer@CInterestingToVillagersDef@@UAEXAAVCPersistContext@@@Z	CIntere
 T3	emit ??_ECJackDragonDef@@UAEPAXI@Z	CJackDragonDef	1	1	engine/CJackDragonDef.h	0044ffbd
 T3	emit ?EventScanStart@CJoystick@@MBE_NPAVCInputEventScanInfo@@PAVCInputEvent@@@Z	CJoystick	1	1	engine/CJoystick.h	009e4230
 T3	emit ??_ECJoystick@@UAEPAXI@Z	CJoystick	1	1	engine/CJoystick.h	009e4980
-T3	emit ?Update@CAIStateGroup_BalverineJumpAtFleeingEnemy@@MAEXXZ	CJumpAtFleeingMethods	1	1		0094f730
 T3	emit ?GetKeyName@CKeyboardDX@@UBE_NW4EInputKey@@AAVCWideString@@@Z	CKeyboardDX	1	1		00ab6180
 T3	emit ?IsKeyPressed@CKeyboardDX@@UAE_NW4EInputKey@@@Z	CKeyboardDX	1	1		00ab6220
 T3	emit ??_GCMessageEventDef@@UAEPAXI@Z	CLBP_Vtbl	1	1		0045585a

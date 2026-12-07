@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0066e734   RELOCATION_MATCH PASS   CBase
+
+WINS: 1
+  0066e734 RELOCATION_MATCH NHeroInformationScreens::CBase::??0CBase@NHeroInformationScreens@@QAE@XZ

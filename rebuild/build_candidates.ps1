@@ -94121,7 +94121,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00579842'
-        Module = 'std::map<T_00579842>'
+        Module = 'std::map<EHeroAbility, NUISystem::CComponent*>'
         Source = '00/57/std_map_T_00579842_map_00579842.cpp'
         TestSource = '00/57/std_map_T_00579842_map_00579842_test.cpp'
         PassPattern = '00579842_TEST PASS'
@@ -94247,7 +94247,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f9452'
-        Module = 'std::map<T_005f9452>'
+        Module = 'std::map<CTCInventoryAbilities::EUISpellCategory, NUISystem::CComponent*>'
         Source = '00/5f/std_map_T_005f9452_map_005f9452.cpp'
         TestSource = '00/5f/std_map_T_005f9452_map_005f9452_test.cpp'
         PassPattern = '005f9452_TEST PASS'
@@ -124640,7 +124640,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0057937c'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EHeroAbility const, NUISystem::CComponent*>, std::allocator<std::pair<EHeroAbility const, NUISystem::CComponent*>>>'
         Source = '00/57/global_Alloc24ByteStruct17_0057937c.cpp'
         TestSource = '00/57/global_Alloc24ByteStruct17_0057937c_test.cpp'
         PassPattern = 'ALLOC22_0057937c_PASS'
@@ -124738,7 +124738,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f895f'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>>>'
         Source = '00/5f/global_Allocate24ByteVariant3_005f895f.cpp'
         TestSource = '00/5f/global_Allocate24ByteVariant3_005f895f_test.cpp'
         PassPattern = 'ALLOC22_005f895f_PASS'
@@ -125137,7 +125137,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005795ec'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, NUISystem::CComponent*>, std::_Select1st<std::pair<EHeroAbility const, NUISystem::CComponent*>>, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, NUISystem::CComponent*>>>'
         Source = '00/57/global_ContainerInitSmall2_005795ec.cpp'
         TestSource = '00/57/global_ContainerInitSmall2_005795ec_test.cpp'
         PassPattern = 'LISTINIT_005795ec_PASS'
@@ -125235,7 +125235,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f8fbc'
-        Module = '_global'
+        Module = 'std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory, std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>, std::_Select1st<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>>, std::less<CTCInventoryAbilities::EUISpellCategory>, std::allocator<std::pair<CTCInventoryAbilities::EUISpellCategory const, NUISystem::CComponent*>>>'
         Source = '00/5f/global_RenderInitializeNode24ByteVar3_005f8fbc.cpp'
         TestSource = '00/5f/global_RenderInitializeNode24ByteVar3_005f8fbc_test.cpp'
         PassPattern = 'LISTINIT_005f8fbc_PASS'
@@ -289660,7 +289660,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0050fa40'
-        Module = 'std::_Vector_base<void*,std::allocator<void*> >'
+        Module = 'std::_Vector_base<long, std::allocator<long>>'
         Source = '00/50/stdVectorbasevoidstdallocatorvoid_Vectorbase_0050fa40.cpp'
         TestSource = '00/50/stdVectorbasevoidstdallocatorvoid_Vectorbase_0050fa40_test.cpp'
         PassPattern = '0050fa40_TEST PASS'

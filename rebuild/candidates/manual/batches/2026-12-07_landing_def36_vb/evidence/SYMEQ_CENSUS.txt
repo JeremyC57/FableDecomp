@@ -1,0 +1,41 @@
+# symeq (coordinator symeq.py: llvm-objdump -d -r of the symbol, addresses stripped, sha1) of 0x0050FA40's new copy (runs/vb, strict RM PASS) v every census carrier at wt_DEF36 HEAD; census: gen/census.py over 6433 landed rows with their catalog flags (DEF33's 4,251-row candidate set + every row naming vector<long> / vector<void*> / allocator<void*> / _Vector_base); 0 CLFAIL. The first pass died with a container restart before its CENSUS_DONE line; its unfinished tail (94 rows from the last carrier back 40 rows: 16 after it, 71 in flight, 7 already reported) was re-run to completion. Limit of that set: rows reaching vector<long> only through an engine header were not in it, so a delta pass compiled the 969 more rows that directly include one of the 122 non-stlport headers naming vector<long> / vector<void*> / _Vector_base / CArray<long|void> (CENSUS_DONE 969, 0 CLFAIL; listed under [0] delta). Rows reaching those headers only transitively are still not compiled.
+== [0] ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+  run vb: e431ad58c385 insns=22 0050fa40.obj
+        e431ad58c385 insns=22 std_uninitializedcopyCRegionCRegion_0051b420.obj
+        e431ad58c385 insns=22 std_uninitializedfillnCRegionunsignedintCRegion_0051ba50.obj
+        e431ad58c385 insns=22 stdvector_vector_00514160.obj
+        e431ad58c385 insns=22 stdvectorunsignedlongstdallocatorunsignedlong_vector_00512630.obj
+        ea33361591ac insns=20 CThingManager_OnLevelUnload_00525d90.obj
+        e431ad58c385 insns=22 NUISystemCText_SetValue_0054fbc0.obj
+        e431ad58c385 insns=22 CTCInventoryMap_GetRelativePosOnMiniMap_005fbaa0.obj
+        e431ad58c385 insns=22 CTCInventoryMap_ConstructRegionDescriptionBuyableBuildings_00600b60.obj
+        e431ad58c385 insns=22 CTCInventoryMap_ConstructRegionDescriptionShops_006001e0.obj
+        e431ad58c385 insns=22 CTCInventoryMap_CreateMiniMapMarkers_00603000.obj
+        e431ad58c385 insns=22 CTCInventoryQuests_ConstructQuestListPC_0061e6d0.obj
+        e431ad58c385 insns=22 CTCInventoryQuests_ConstructQuestList_0061b610.obj
+        e431ad58c385 insns=22 CTCInventoryQuests_OpenInventory_00622a00.obj
+        e431ad58c385 insns=22 CIDrawEnvironmentParamsCThemeChannel_CThemeChannel_006b6010.obj
+        e431ad58c385 insns=22 stdvector_Mfillinsert_006b6b30.obj
+        e431ad58c385 insns=22 stdvector_Minsertoverflow_006b6990.obj
+        e431ad58c385 insns=22 CTCHeroExperience_CTCHeroExperience_006d7170.obj
+        e431ad58c385 insns=22 CTCHeroExperience_CTCHeroExperience_006db7e0.obj
+        e431ad58c385 insns=22 CTCShop_GetSaleItemsToPlace_00773ee0.obj
+        e431ad58c385 insns=22 CTCShop_StockDisplay_00774c60.obj
+        e431ad58c385 insns=22 CTCTavernGameSpotTheAddition_FrameUpdate_007d8e20.obj
+        e431ad58c385 insns=22 NEnvironmentInternalCBlendedEnvironmentTheme_CBlendedEnvironmentTheme_008894a0.obj
+        e431ad58c385 insns=22 CGPUScratchBufferTextureManager_AllocteMemoryPage_00f37660.obj
+        e431ad58c385 insns=22 CTriangleStripifier2_FillInTriStrip_00f3bdd0.obj
+        e431ad58c385 insns=22 STL_uninitializedcopy_00f38440.obj
+        e431ad58c385 insns=22 STL_uninitializedfilln_00f384e0.obj
+        e431ad58c385 insns=22 STLvector_Minsertoverflow_00f38770.obj
+        e431ad58c385 insns=22 STLvector_pushback_00f38860.obj
+        e431ad58c385 insns=22 stdvector_vector_00f386d0.obj
+  [0] delta (969 rows):
+        e431ad58c385 insns=22 NParticleEngineCPSCRenderSprite_PreparePrimitives_00afcc30.obj
+        e431ad58c385 insns=22 NParticleEngineCParticle_SetPrimitiveInfo_00afe9b0.obj
+        e431ad58c385 insns=22 NParticleEngineCPSCRenderMesh_PreparePrimitives_00b03ca0.obj
+        e431ad58c385 insns=22 NParticleEngineCPSCDecalRenderer_PreparePrimitives_00b1f200.obj
+        1d03bff61061 insns=23 CTriangleStripifier2_BuildVertexAndPolyMaps_00f3e6b0.obj
+        e431ad58c385 insns=22 CTriangleStripifier2_FindBestStartVertex_00f3e120.obj
+== [1] ??0?$_Vector_base@PAXV?$allocator@PAX@std@@@std@@QAE@IABV?$allocator@PAX@1@@Z (the old self)
+  only carrier: 0x0050FA40's HEAD object itself (respelt by this run); after the run no landed object defines it (0x00450E3A's binder 0x00477428 references it undefined)

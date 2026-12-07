@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?ListNode_AllocateNode_005f8fbc@@YGXK@Z	005f895f	005f8fbc	made-up row-local base-constructor call of the old 0x005F8FBC model (witness in this run); the port calls 0x005F895F's new self (SELF_SYMBOLS)
+delete	?ListNode_AllocateNode_005795ec@@YGXK@Z	0057937c	005795ec	made-up row-local base-constructor call of the old 0x005795EC model (witness in this run); the port calls 0x0057937C's new self (SELF_SYMBOLS)

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0066e734	ACCEPT	??0CBase@@QAE@XZ	??0CBase@NHeroInformationScreens@@QAE@XZ	port onto engine/NHeroInformationScreens_CBase.h (existing ORIGINAL_MEMBERS_PASS22 opt-in): was the row-local global-scope ??0CBase@@QAE@XZ; Ego_r.pdb + FableWin.pdb spelling, already bound here (witness 0x005CD2A6); strict RELOCATION_MATCH PASS

@@ -1,0 +1,7 @@
+address	from	to	why
+0057937c	split_unknown	agree_std	self respelt to the STLport _Rb_tree_base<pair<const EHeroAbility, CComponent*> > constructor
+005795ec	standin	agree_std	self respelt to the STLport _Rb_tree<EHeroAbility, ...> constructor; made-up base-call line deleted
+00579842	split_unknown	split_fixable	self respelt to the FableWin map<EHeroAbility, CComponent*> constructor; the made-up ??0CAbilityComponentMap binder line (witness outside the run) remains
+005f895f	split_unknown	agree_std	self respelt to the STLport _Rb_tree_base<pair<const EUISpellCategory, CComponent*> > constructor
+005f8fbc	standin	agree_std	self respelt to the STLport _Rb_tree<EUISpellCategory, ...> constructor; made-up base-call line deleted
+005f9452	split_unknown	split_fixable	self respelt to the FableWin map<EUISpellCategory, CComponent*> constructor; the made-up ??0CSpellCategoryComponentMap binder line (witness outside the run) remains

@@ -1,0 +1,3 @@
+address	note
+0050fa40	R35-1 calls it a rename; done as a port onto stlport/fable_containers.h (explicit instantiation, precedent 0x005D82F3) because the row-local model's template argument changes (void* -> long), which is more than name / access / qualifiers. Same bytes, strict RM PASS (runs/vb)
+0066e734	port, not an in-place rename: the global-scope row-local class moves into namespace NHeroInformationScreens and its made-up virtual becomes the retail four (three pure) via the shared header (runs/hc)

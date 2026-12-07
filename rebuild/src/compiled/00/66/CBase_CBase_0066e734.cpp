@@ -1,17 +1,18 @@
-// CBase::CBase() -- root polymorphic class: only the vtable store
-// Leaf: ??0CBase@
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0066E734, oracle length 9 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax, ecx ; mov dword ptr [eax], 0x123a3e0 ; ret 
-// Default constructor of a root polymorphic class with nothing to initialise: installs the vtable
-// (0x0123A3E0, rtti-vtables.tsv) and returns `this`. One of the tiny-body shapes.
-struct CBase {
-    virtual void v00();
-    CBase();
-};
+// NHeroInformationScreens::CBase::CBase() -- information-screen base constructor: only the vtable store
+// Leaf: ??0CBase@NHeroInformationScreens@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0066E734, 9 bytes: `mov eax,ecx ; mov dword ptr [eax],0x0123A3E0 ; ret`.
+// Identity: Ego_r.pdb + FableWin.pdb ??0CBase@NHeroInformationScreens@@QAE@XZ (both name sets hold the constructor); reloc_bindings
+//   already binds that spelling here (witness 0x005CD2A6, the CTCInventoryStats constructor's second-base call). The vftable it stores
+//   is NHeroInformationScreens::CBase's 0x0123A3E0 (bound ??_7CBase@NHeroInformationScreens@@6B@, witness 0x005B7049; Ego_d PUB32):
+//   slots 0..2 _purecall 0x00BFEA08 (retail: GetScreenName / GetPlayerMode / GetScreenType are pure), slot 3
+//   IsInventoryScreen 0x004D2E41.
+// Port (agent DEF36, NAME_FIXES DEF35): was a row-local `struct CBase { virtual void v00(); CBase(); }` at global scope (self
+//   ??0CBase@@QAE@XZ); a namespace move is more than a name / access / qualifier respell (R522-7), so the row now takes the shared
+//   engine/NHeroInformationScreens_CBase.h with its existing FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22 class
+//   (Ego_r.pdb members: CBase(), ~CBase(), Copy, the three pure virtuals, IsInventoryScreen). No header change.
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#include "engine/NHeroInformationScreens_CBase.h"
 
-CBase::CBase()
+NHeroInformationScreens::CBase::CBase()
 {
 }

@@ -843,12 +843,19 @@ template<class _Tp, class _Alloc> class _Vector_base {
 public:
     _Vector_base(const _Alloc& a)
         : _M_start(0), _M_finish(0), _M_end_of_storage(a,0) { }
+#ifdef FABLE_RETAIL_STLP_VECTOR_BASE_N_DECL_ONLY
+    // R35-1 opt-in (agent DEF36, 2026-12-07, row 0x00D38F30 vector<long>(size_type); like FABLE_RETAIL_STLP_VECTOR_BASE_DTOR_DECL_ONLY):
+    // that TU calls the sized base constructor out of line (`call 0x0050FA40` at 0x00D38F3E, the _Vector_base<long> COMDAT) where the
+    // inline body below would be expanded. Declaration only: the TU calls the base constructor out of line.
+    _Vector_base(size_t n,const _Alloc& a);
+#else
     _Vector_base(size_t n,const _Alloc& a)
         : _M_start(0), _M_finish(0), _M_end_of_storage(a,0) {
         _M_start=_M_end_of_storage.allocate(n);
         _M_finish=_M_start;
         _M_end_of_storage._M_data=_M_start+n;
     }
+#endif
 #ifdef FABLE_RETAIL_STLP_VECTOR_BASE_DTOR_FREE_UNTESTED
     // NF71 opt-in (round 7, row 0x008F95D0 LSocket::SendBlock): that TU releases its local vector<char> with a bare `push ecx ; call free`
     // (0x008F96B8; ReceiveBlock 0x008F9B20 `push esi ; call free` too) while the LAddress strings next to it keep their null test.

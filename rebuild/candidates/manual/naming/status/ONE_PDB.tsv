@@ -2272,6 +2272,7 @@ address	set	witnessed_by_other_row	symbol
 00739a70	fablewin	n	??0?$multimap@W4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@U?$less@W4ECombatAbilityDataType@@@3@V?$allocator@U?$pair@$$CBW4ECombatAbilityDataType@@U?$pair@V?$CCountedPointer@VCCombatAbilityData@@@@VCCombatAbility@@@std@@@std@@@3@@std@@QAE@XZ
 00739d10	fablewin	n	?HasFrameUpdate@CTCCombat@@EBE_NXZ
 00739df0	fablewin	y	??1CAnimFilterOf3Groups@@UAE@XZ
+00739e40	fablewin	y	?AnimUpdate@CModeBase@CTCCreatureModeManager@@UAEXAAVCAnimateThing@@@Z
 00739e80	fablewin	y	?IsIdleMode@CModeBase@CTCCreatureModeManager@@UBE_NXZ
 00739e90	fablewin	y	?IsAllowingPlayerSpecialMovementMoves@CModeBase@CTCCreatureModeManager@@UBE_NXZ
 00739ea0	fablewin	y	?IsRemoveOnDeactivate@CModeBase@CTCCreatureModeManager@@UBE_NXZ
@@ -3295,11 +3296,11 @@ address	set	witnessed_by_other_row	symbol
 008cc3e0	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_SummonerUnsheatheStrike@@UBE_NXZ
 008cd050	fablewin	n	?Release@?$CDefPointer@$$CBVCBalverineBattleDef@@@@QAEXXZ
 008cd0b0	fablewin	n	??1?$CDefPointer@$$CBVCBalverineBattleDef@@@@QAE@XZ
-008cd190	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_BalverineCorneredJumpIntoSky@@UBE_NXZ
-008cd1a0	fablewin	n	?IsMovementUsingPhysics@CCreatureAction_BalverineCorneredJumpIntoSky@@UBE_NXZ
-008cd1b0	fablewin	n	?IsToCauseRecoil@CCreatureAction_BalverineCorneredJumpIntoSky@@UBE_NXZ
-008cd1c0	fablewin	n	?GetAnimationTransitionInTime@CCreatureAction_BalverineCorneredJumpIntoSky@@UBEJXZ
-008cd1d0	fablewin	n	?GetAnimDelayTime@CCreatureAction_BalverineCorneredJumpIntoSky@@UBEJXZ
+008cd190	fablewin	y	?IsToFaceTargetAtStart@CCreatureAction_BalverineCorneredJumpIntoSky@@UBE_NXZ
+008cd1a0	fablewin	y	?IsMovementUsingPhysics@CCreatureAction_BalverineCorneredJumpIntoSky@@UBE_NXZ
+008cd1b0	fablewin	y	?IsToCauseRecoil@CCreatureAction_BalverineCorneredJumpIntoSky@@UBE_NXZ
+008cd1c0	fablewin	y	?GetAnimationTransitionInTime@CCreatureAction_BalverineCorneredJumpIntoSky@@UBEJXZ
+008cd1d0	fablewin	y	?GetAnimDelayTime@CCreatureAction_BalverineCorneredJumpIntoSky@@UBEJXZ
 008cd1e0	fablewin	n	?GetAnimationTransitionInTime@CCreatureAction_BalverineDropInFromSky@@UBEJXZ
 008cd1f0	fablewin	n	?GetAnimDelayTime@CCreatureAction_BalverineDropInFromSky@@UBEJXZ
 008cd200	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_BalverineDropInFromSky@@UBE_NXZ
@@ -3307,7 +3308,7 @@ address	set	witnessed_by_other_row	symbol
 008cd220	fablewin	y	?IsToFaceTargetAtStart@CCreatureAction_BalverineLungeAttack@@UBE_NXZ
 008cd230	fablewin	y	?IsToRetainSafeDistance@CCreatureAction_BalverineLungeAttack@@UBE_NXZ
 008cd240	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_BalverineBreakOffFromCombat@@UBE_NXZ
-008cd250	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_BalverineBreakOffFromCombatLong@@UBE_NXZ
+008cd250	fablewin	y	?IsToFaceTargetAtStart@CCreatureAction_BalverineBreakOffFromCombatLong@@UBE_NXZ
 008ceb50	fablewin	n	?SetPItemRemoved@CTCBulletTime@@QAEXV?$CIntelligentPointer@VCThing@@@@@Z
 008ceb90	fablewin	n	?PerformAction@CCreatureAction_CastTimeSpell@@UAEXXZ
 008ceba0	fablewin	n	?PerformAction@CCreatureAction_BuildUpTimeSpell@@UAEXXZ
