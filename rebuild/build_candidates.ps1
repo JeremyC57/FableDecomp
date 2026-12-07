@@ -17808,7 +17808,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00579353'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EHeroAbility,std::pair<const EHeroAbility,NUISystem::CComponent*>,std::_Select1st<std::pair<const EHeroAbility,NUISystem::CComponent*> >,std::less<EHeroAbility>,std::allocator<std::pair<const EHeroAbility,NUISystem::CComponent*> > >'
         Source = '00/57/CTCCarryable_OnKill_00579353.cpp'
         TestSource = '00/57/CTCCarryable_OnKill_00579353_test.cpp'
         PassPattern = 'AUTO_TINY_00579353_TEST PASS'
@@ -17956,7 +17956,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00578fa1'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<EHeroAbility,std::pair<const EHeroAbility,NUISystem::CComponent*>,std::_Select1st<std::pair<const EHeroAbility,NUISystem::CComponent*> >,std::less<EHeroAbility>,std::allocator<std::pair<const EHeroAbility,NUISystem::CComponent*> > >'
         Source = '00/57/LTextTreeWalkThrough_BuildTreeArray_00578fa1.cpp'
         TestSource = '00/57/LTextTreeWalkThrough_BuildTreeArray_00578fa1_test.cpp'
         PassPattern = 'AUTO_TINY_00578fa1_TEST PASS'
@@ -21086,7 +21086,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f8890'
-        Module = '_global'
+        Module = 'std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory,std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*>,std::_Select1st<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> >,std::less<CTCInventoryAbilities::EUISpellCategory>,std::allocator<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> > >'
         Source = '00/5f/CTCCarryable_OnKill_005f8890.cpp'
         TestSource = '00/5f/CTCCarryable_OnKill_005f8890_test.cpp'
         PassPattern = 'AUTO_TINY_005f8890_TEST PASS'
@@ -21128,7 +21128,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005f80f4'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory,std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*>,std::_Select1st<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> >,std::less<CTCInventoryAbilities::EUISpellCategory>,std::allocator<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> > >'
         Source = '00/5f/LTextTreeWalkThrough_BuildTreeArray_005f80f4.cpp'
         TestSource = '00/5f/LTextTreeWalkThrough_BuildTreeArray_005f80f4_test.cpp'
         PassPattern = 'AUTO_TINY_005f80f4_TEST PASS'
@@ -90935,7 +90935,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c1e30'
-        Module = '_global'
+        Module = 'std::vector<NInventory::CItem>'
         Source = '00/5c/CActiveFile_OnReadFinished_005c1e30.cpp'
         TestSource = '00/5c/CActiveFile_OnReadFinished_005c1e30_test.cpp'
         PassPattern = 'PASS_005c1e30'
@@ -214768,7 +214768,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bfa8e'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/CTCInventoryBase_ConfiscateAllItems_005bfa8e.cpp'
         TestSource = '00/5b/CTCInventoryBase_ConfiscateAllItems_005bfa8e_test.cpp'
         PassPattern = '005bfa8e_TEST PASS'

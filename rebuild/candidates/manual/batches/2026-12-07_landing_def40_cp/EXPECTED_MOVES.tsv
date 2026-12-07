@@ -1,0 +1,4 @@
+address	from	to	why
+005bfb96	split_unknown	split_fixable	self respelt to the PDB ?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z; the derived Copy callers 0x00583A6D / 0x005F3DC6 still bind made-up spellings (NAME_FIXES)
+005c07e4	split_fixable	agree_pdb	the made-up ??4CSerialisedItemsPointer@@ binder of 0x005BFB96 deleted; the port binds the target's CCountedPointer self
+005c0800	split_fixable	agree_pdb	the made-up ??4CSerialisedSelectedItemsPointer@@ binder of 0x005BFB96 deleted; the port binds the target's CCountedPointer self

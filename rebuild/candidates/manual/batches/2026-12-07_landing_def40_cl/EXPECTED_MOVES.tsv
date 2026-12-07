@@ -1,0 +1,5 @@
+address	from	to	why
+00578fa1	standin	agree_std	self respelt from the made-up ?BuildTreeArray@@ to the STLport _Rb_tree<EHeroAbility, ...>::_M_erase (bound by 0x00579353's new body)
+005f80f4	standin	agree_std	self respelt from the made-up ?BuildTreeArray@@ to the STLport _Rb_tree<EUISpellCategory, ...>::_M_erase (bound by 0x005F8890's new body)
+00579353	split_unknown	agree_std	self respelt from the made-up ?OnKill@@ to the STLport _Rb_tree<EHeroAbility, ...>::clear (= the 0x005F1B10 binder)
+005f8890	split_unknown	agree_std	self respelt from the made-up ?OnKill@@ to the STLport _Rb_tree<EUISpellCategory, ...>::clear (= the 0x005F1B10 binder)

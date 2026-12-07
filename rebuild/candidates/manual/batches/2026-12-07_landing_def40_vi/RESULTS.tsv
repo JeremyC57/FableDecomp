@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005c1e30	ACCEPT	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	??1?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ	respell: explicit instantiation on fable_containers.h (the 0x005FA0E7 recipe, CItem from the shared header); strict RM PASS (HEAD strict HEADER_POLICY)

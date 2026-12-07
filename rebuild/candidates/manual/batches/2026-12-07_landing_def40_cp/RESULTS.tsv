@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005bfb96	ACCEPT	?Copy@CTCInventoryBase@NInventory@@UAEXPBV12@@Z	?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z	port onto NInventory_CTCInventoryBase.h's complete-method model + new add-only MENUDISPLAYLISTS; one stand-in kept (the ??4CItemVector call, = 0x005C1F42's self); strict headers + strict leaf RM PASS (HEAD strict HEADER_POLICY)

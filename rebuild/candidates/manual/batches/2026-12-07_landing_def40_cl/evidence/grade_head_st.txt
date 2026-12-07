@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00578fa1   LEAF_MISMATCH(?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNode) PASS   BuildTreeArray
+005f80f4   LEAF_MISMATCH(?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNode) PASS   BuildTreeArray
+00579353   LEAF_MISMATCH(?OnKill@@YIXPAUAutoTinyOwnedList@@@Z) PASS   RbTree_Clear_00579353
+005f8890   LEAF_MISMATCH(?OnKill@@YIXPAUAutoTinyOwnedList@@@Z) PASS   RbTree_Clear_005f8890
+
+WINS: 0
+EXIT 0

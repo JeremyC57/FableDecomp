@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@QBEXAAUCItemVector@@_N@Z	005bfa44	005bfb96	made-up row-local spelling of the witness's old model (in this run, the only emitter); the port calls the target's PDB self (already in the table, witness 005bfd5e)
+delete	??4CSerialisedItemsPointer@@QAEAAU0@ABU0@@Z	005c07e4	005bfb96	made-up member-type spelling of the witness's old model (in this run, the only emitter); the port calls the target's self ??4?$CCountedPointer@V?$vector@VCItem@NInventory@@...@@QAEAAV0@ABV0@@Z
+delete	??4CSerialisedSelectedItemsPointer@@QAEAAU0@ABU0@@Z	005c0800	005bfb96	made-up member-type spelling of the witness's old model (in this run, the only emitter); the port calls the target's self ??4?$CCountedPointer@V?$vector@VCCharString@@...@@QAEAAV0@ABV0@@Z

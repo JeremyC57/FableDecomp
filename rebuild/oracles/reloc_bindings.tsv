@@ -1459,8 +1459,7 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?PushBack@CItemVectorCalls@@QAEXABUCItem@@@Z	005c2996	005bf97d
 ?GetAllNonEmptyInventoryItemsInCategory@CCategory_Retail@@QAEXAAUCItemVector@@_N@Z	005bf97d	005bfa44
 ?GetAllInventoryItemsOfTypeInCategory@CCategory_Retail@@QAEXJAAUCItemVector@@@Z	005bf9b5	005bfa69
-??1CItemVector@@QAE@XZ	005c1e30	005bfa8e
-?GetAllNonEmptyInventoryItems@CTCInventoryBase_Retail@@QAEXAAUCItemVector@@_N@Z	005bfa44	005bfa8e
+??1CItemVector@@QAE@XZ	005c1e30	005bfac6
 ?GetAllInventoryItemsOfType@CTCInventoryBase_Retail@@QAEXJAAUCItemVector@@@Z	005bfa69	005bfac6
 ?resize@CItemVector@@QAEXK@Z	005c2aa9	005bfcd9
 ??0CCategory@NInventory@@QAE@UCDefPointer@@PAUCTCInventoryBase_Retail@@J@Z	005bfcd9	005c024a
@@ -15465,7 +15464,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 @CActiveFile_Helper_005bac05@4	005bac05	005bb090
 ?AutoTinyFinishRead_005bbdcc@@YIXPAX0PAD@Z	005bbdcc	005bc080
 ?AutoTinyFinishRead_005bc29e@@YIXPAX0PAD@Z	005bc29e	005bc2d7
-?Consume_005c18c6@@YIXPAX0PAD@Z	005c18c6	005c1e30
 ?AutoTinyFinishRead_005c2a8e@@YIXPAX0PAD@Z	005c2a8e	005c2c1f
 ?AutoTinyFinishRead_005f939f@@YIXPAX0PAD@Z	005f939f	005f9f14
 ?AutoTinyFinishRead_005f9a7d@@YIXPAX0PAD@Z	005f9a7d	005fa018
@@ -32629,9 +32627,6 @@ _MAX_NODE_SIZE	01230894	00a770b0
 ?GetInventoryCategory@CTCInventoryItem@@QBEJXZ	005d91f0	005bf414
 ?UpdateItemStatsForThing@CCategory@NInventory@@QAEXABVCThing@@@Z	005bf16e	005bf414
 ?AddInventoryItem@CTCInventoryBase@NInventory@@AAE_NABVCItem@2@@Z	005bf4a3	005bf8cb
-??4CSerialisedItemsPointer@@QAEAAU0@ABU0@@Z	005c07e4	005bfb96
-??4CSerialisedSelectedItemsPointer@@QAEAAU0@ABU0@@Z	005c0800	005bfb96
-?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@QBEXAAUCItemVector@@_N@Z	005bfa44	005bfb96
 ?GlobalUpdateTCs@CTCBase@@1V?$list@PAVCTCBase@@V?$allocator@PAVCTCBase@@@std@@@std@@A	013ba8ac	00686df0
 ?_M_insert_overflow@?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@IAEXPAVCEngineTextureMorph@@ABV3@ABU__false_type@2@I_N@Z	006cb390	006ca8c0
 ??0C3DSkeletalMorph@@QAE@XZ	00a44e80	007865e0
@@ -41713,3 +41708,7 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?PerformAction@CCreatureAction_CastWillEnflameSpell@@UAEXXZ	008ba370	008bb450
 ?PerformAction@CCreatureAction_TrollPursue@@UAEXXZ	008c6050	00908340
 ?PerformAction@CCreatureAction_TrollWhackGroundBase@@UAEXXZ	008c6390	00908160
+?_M_erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@2@@Z	00578fa1	00579353
+?_M_erase@?$_Rb_tree@W4EUISpellCategory@CTCInventoryAbilities@@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@4@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@2@@Z	005f80f4	005f8890
+??4?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEAAV0@ABV0@@Z	005c07e4	005bfb96
+??4?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEAAV0@ABV0@@Z	005c0800	005bfb96

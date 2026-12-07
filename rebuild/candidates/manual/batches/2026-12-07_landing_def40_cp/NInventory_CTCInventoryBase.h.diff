@@ -1,0 +1,9 @@
+735a736,741
+> #ifdef FABLE_RETAIL_CTCINVENTORYBASE_MENUDISPLAYLISTS
+>  // Opt-in (agent DEF40, 2026-12-07, row 0x005BFB96 NInventory::CTCInventoryBase::Copy): the two display lists typed as their Ego_r.pdb
+>  // vector<long,std::allocator<long> > (STLport 12 bytes each, same offsets: retail +0x94 / +0xA0; Copy assigns both through the out-of-line
+>  // vector<long>::operator= 0x00454886). Type only: no layout change.
+>  std::vector<long> MenuDisplayListItem,MenuDisplayListCategory;
+> #else
+736a743
+> #endif

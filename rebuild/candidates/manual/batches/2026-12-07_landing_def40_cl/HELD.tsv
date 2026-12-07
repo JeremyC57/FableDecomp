@@ -1,0 +1,10 @@
+address	name	reason	next step
+0057a28b	CTCInventoryExperience ??_G	self still the made-up ?ScalarDeletingDestructor@CTCInventoryExperience@@QAEPAXI@Z; a lone ??_G row needs an inline construction (R40-3)	after R40-3; the bytes are proven (x/p2 11 / 11 instructions; runs/ie5's ctor TU emits the identical ??_G)
+005fa018 / 005fa1ba	vector<pair<long, CDefPointer<const CHeroAbilityDef> > >::_M_clear / operator=	0x005F9A7D's last made-up binder sits in 0x005FA018; respelling it to the STLport _M_clear (IAE, with the allocator argument) gives it a second spelling unless 0x005FA1BA (row-local one-argument vector, its self and _M_clear binder lack the allocator) is ported in the same run (NAME_FIXES)	port both onto fable_containers.h (the NF68 0x009F6890 operator= recipe: VECTOR_C + ALLOCATE_COPY_DECL + CLEAR_DECL + the fastcall helpers 0x005F8C63 / 0x005F9132 / 0x005F9A7D)
+005c1f42	vector<NInventory::CItem>::operator=	self ??4CItemVector@@ (row-local); runs/cp keeps calling it so	port onto fable_containers.h with 0x006255B0's call (NAME_FIXES)
+0057832d	full primary vftable	narrow one-slot table (now ??_E); 12 of retail's 91 slot owners carry stand-in / split / non-virtual selves (runs/ie5/README.md)	respell those slot owners (the DEF38 sa / sb / sm pattern), then the CTCInventoryExperience.h port (the 0x005F3BCF recipe)
+004e7cc3 / 00606d20	CTCInventoryClothing / CTCInventoryMap ctors, primary base (T3 nf308)	not attempted (context)	as DEF39 HELD
+005ee418 / 005f3dc6 / 005bdc77 / 005bf4ed / 005bfb01 / 005faf10 / 005bfa44	full header ports of the narrow rows (R38-1 / R39-1 debt)	not attempted (context); 0x005F3DC6's Copy binder now has a PDB target (runs/cp)	cheapest first
+0047e07f	CTCInGameMenu::~CTCInGameMenu (campaign run 4)	not attempted (context)	as DEF35-39 HELD
+0056be00 / 00625ed0	campaign run 5	not attempted (context)	full ports (landing def27_lr R27-3)
+0062a180 / 0062d3d0 / 0062bb70 / 0062b8e0 / 0062ae50	0x0062A180 + CWorld rows	not attempted (context); CWorld.h is the BEH lane's	next def agent, HEADER_REQUESTS to BEH where an opt-in is needed

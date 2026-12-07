@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005bfb96   WARN RELOC_NAME: ??1?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ -> 005c1e30 labelled '_global::StdList_Dtor_005c1e30'
+005bfb96   RELOCATION_MATCH PASS   Copy
+
+WINS: 1
+  005bfb96 RELOCATION_MATCH NInventory::CTCInventoryBase::?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z
+EXIT 0

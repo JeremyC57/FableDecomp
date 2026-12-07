@@ -1,0 +1,2 @@
+address	from	to	why
+005bfa8e	split_unknown	split_fixable	self respelt to the PDB ?ConfiscateAllItems@CTCInventoryBase@NInventory@@QAEXXZ; its two callers 0x008986D0 / 0x008987E0 still bind made-up spellings (NAME_FIXES)

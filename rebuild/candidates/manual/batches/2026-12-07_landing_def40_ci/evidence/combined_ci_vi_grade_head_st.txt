@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005c1e30   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+005c1e30   HEADER_POLICY    -      StdList_Dtor_005c1e30
+005bfa8e   LEAF_MISMATCH(?ConfiscateAllItems@CTCInventoryBase_Retail@@QAEXXZ) PASS   ConfiscateAllItems
+
+WINS: 0
+EXIT 0

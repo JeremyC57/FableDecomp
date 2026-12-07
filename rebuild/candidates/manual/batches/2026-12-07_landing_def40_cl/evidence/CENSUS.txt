@@ -1,0 +1,22 @@
+census: 130 rows (x/cl_list.txt), carriers:
+00/57/std_map_T_00579842_map_00579842.cpp	0 2
+00/5f/std_map_T_005f9452_map_005f9452.cpp	1 3
+00/5f/CTCInventoryAbilities_ConstructScreen_005f519f.cpp	0 1 2 3
+CENSUS_DONE 130
+symeq (sha1 of the normalised disassembly + relocations):
+00578fa1
+228cea7d9d17 insns=21 00578fa1.obj
+228cea7d9d17 insns=21 CTCInventoryAbilities_ConstructScreen_005f519f.obj
+228cea7d9d17 insns=21 std_map_T_00579842_map_00579842.obj
+005f80f4
+92df6c2c8aef insns=21 005f80f4.obj
+92df6c2c8aef insns=21 CTCInventoryAbilities_ConstructScreen_005f519f.obj
+92df6c2c8aef insns=21 std_map_T_005f9452_map_005f9452.obj
+00579353
+2e0fd916f71d insns=16 00579353.obj
+2e0fd916f71d insns=16 CTCInventoryAbilities_ConstructScreen_005f519f.obj
+2e0fd916f71d insns=16 std_map_T_00579842_map_00579842.obj
+005f8890
+4258bab3c9a3 insns=16 005f8890.obj
+4258bab3c9a3 insns=16 CTCInventoryAbilities_ConstructScreen_005f519f.obj
+4258bab3c9a3 insns=16 std_map_T_005f9452_map_005f9452.obj

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0057832d	ACCEPT	??0CTCInventoryExperience@@QAE@AAVCThing@@@Z	??0CTCInventoryExperience@@QAE@AAVCThing@@@Z	narrow (R37-2 / R39-1 form): primary slot 0 is the virtual destructor (??_E, vtmi slot OK; HEAD BAD with the made-up v00), optimize("y", off) dropped (frame kept); the ??_G COMDAT equals retail 0x0057A28B; strict headers fail exactly as at HEAD (same two warnings), strict leaf RM PASS

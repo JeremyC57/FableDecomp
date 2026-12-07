@@ -1,0 +1,10 @@
+addr       parity           behav  name
+005bfb96   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005bfb96   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+005bfb96   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005bfb96   WARN SHARED_HEADER_AVAILABLE CItem (engine/CItem.h)
+005bfb96   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005bfb96   HEADER_POLICY    -      Copy
+
+WINS: 0
+EXIT 0

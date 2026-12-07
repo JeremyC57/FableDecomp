@@ -1,0 +1,2 @@
+id	address	flag	evidence
+F40-1	005bf9e3 / 00621a20	pre-existing: both landed objects define a pick-any ~vector<NInventory::CItem> copy (7 / 24 instructions) that reads NEQ at 0x005C1E30 in their HEAD objects already (the table maps the spelling there); not caused by any DEF40 run (R38-4 pattern; DESTROY_AUX_FASTCALL_DECL / DISPATCH_FORCEINLINE in those TUs would make them EQ)	runs/vi/evidence/CENSUS.txt; pk_all of the census objects

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??1CItemVector@@QAE@XZ	005c1e30	005bfa8e -> 005bfac6	agent DEF40 ci: the old witness 0x005BFA8E (ported here) no longer emits it; five landed rows outside the run still do (sources 005bfac6 005bfc90 005bf77d 005c99be 005c00a0; 0x005BFAC6's HEAD object references it, evidence/REWITNESS.txt), new witness 005bfac6 (landed source unchanged). The made-up spelling itself is NAME_FIXES (005c1e30).

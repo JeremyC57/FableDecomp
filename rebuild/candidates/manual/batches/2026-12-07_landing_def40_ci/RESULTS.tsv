@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005bfa8e	ACCEPT	?ConfiscateAllItems@CTCInventoryBase_Retail@@QAEXXZ	?ConfiscateAllItems@CTCInventoryBase@NInventory@@QAEXXZ	port onto NInventory_CTCInventoryBase.h's complete-method model (the 0x005BF91A / 0x005BFD5E form); strict RM PASS (HEAD strict LEAF_MISMATCH)

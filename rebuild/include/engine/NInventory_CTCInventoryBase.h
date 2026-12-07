@@ -733,7 +733,14 @@ private:
  bool Dying,CategoryMoving;
  float CategoryMovement,CategoryMovementDirection;
 #ifdef FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#ifdef FABLE_RETAIL_CTCINVENTORYBASE_MENUDISPLAYLISTS
+ // Opt-in (agent DEF40, 2026-12-07, row 0x005BFB96 NInventory::CTCInventoryBase::Copy): the two display lists typed as their Ego_r.pdb
+ // vector<long,std::allocator<long> > (STLport 12 bytes each, same offsets: retail +0x94 / +0xA0; Copy assigns both through the out-of-line
+ // vector<long>::operator= 0x00454886). Type only: no layout change.
+ std::vector<long> MenuDisplayListItem,MenuDisplayListCategory;
+#else
  unsigned char MenuDisplayListItem[12],MenuDisplayListCategory[12];
+#endif
  std::vector<CItem> ConfiscatedItems;
 public:
 #if !defined(FABLE_RETAIL_CTCINVENTORYBASE_VTABLE) && !defined(FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22)

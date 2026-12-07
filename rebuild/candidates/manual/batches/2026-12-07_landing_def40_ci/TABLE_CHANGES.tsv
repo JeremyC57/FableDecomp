@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetAllNonEmptyInventoryItems@CTCInventoryBase_Retail@@QAEXAAUCItemVector@@_N@Z	005bfa44	005bfa8e	made-up stand-in spelling of the witness's old row-local model (in this run, the only emitter); the port calls the target's PDB self (already in the table, witness 005bfd5e)

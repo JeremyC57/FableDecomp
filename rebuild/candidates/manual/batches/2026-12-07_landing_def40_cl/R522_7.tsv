@@ -1,0 +1,9 @@
+address	note
+0057832d	narrow port (not an in-place rename): the primary slot's made-up v00 becomes the virtual destructors of the row-local base and the class, and the TU's optimize("y", off) pragma goes; leaf unchanged
+005bfb96	port onto the shared header (self spelling, parameter type and the class model change; one new add-only header opt-in)
+005bfa8e	port onto the shared header (class, namespace, the callee and local types change)
+005c1e30	respell by a new source on fable_containers.h (made-up free function -> STLport ~vector instance)
+00578fa1	respell by new sources on fable_map.h (made-up free functions -> STLport _Rb_tree members)
+005f80f4	respell by new sources on fable_map.h (made-up free functions -> STLport _Rb_tree members)
+00579353	respell by new sources on fable_map.h (made-up free functions -> STLport _Rb_tree members)
+005f8890	respell by new sources on fable_map.h (made-up free functions -> STLport _Rb_tree members)

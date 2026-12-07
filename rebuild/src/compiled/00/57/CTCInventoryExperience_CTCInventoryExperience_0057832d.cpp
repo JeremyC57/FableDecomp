@@ -1,9 +1,8 @@
 // CTCInventoryExperience::CTCInventoryExperience(CThing*) -- builds the CTCInventoryBase and NHeroInformationScreens::CBase bases, stores both vtables, constructs the tutorial-sound / undo / upgradable maps, the primitive-handle and spend vectors and the slider-animator list, and clears the fade time, mouse pointer and the rebuild / undo / opened flags
 // Leaf: ??0CTCInventoryExperience@@QAE@AAVCThing@@@Z
 // Naming (NF456, r454b): the constructor takes `CThing&`, ??0CTCInventoryExperience@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCInventoryExperience@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057832D, 322 bytes, `ret 4`. Size TU with a frame pointer:
-//   `#pragma optimize("y", off)` + `("s", on)` (the list's default allocator argument lives in the argument slot,
-//   `lea eax,[ebp+0Bh]`). Vtables 0x0124F11C (primary) and 0x0124F108 (NHeroInformationScreens::CBase at +0x130).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0057832D, 322 bytes, `ret 4`. Size TU (`#pragma optimize("s", on)`); the frame pointer
+//   comes without `optimize("y", off)` now (DEF40: the list's default allocator argument lives in the argument slot, `lea eax,[ebp+0Bh]`). Vtables 0x0124F11C (primary) and 0x0124F108 (NHeroInformationScreens::CBase at +0x130).
 // Callees: CTCInventoryBase::CTCInventoryBase(CThing*) @ 0x005BFF07, NHeroInformationScreens::CBase::CBase @ 0x0066E734
 //   (as the landed sibling ctor CTCInventoryStats 0x005CD2A6), the STLport map default ctors @ 0x00579B0A / 0x0057A0E8 /
 //   0x0057A106 / 0x0057986E / 0x00579842 (manifest "CDisplayManager::CopyBackBufferToTexture" is propagated) and the
@@ -35,6 +34,13 @@
 //   ?GetScreenType@CTCInventoryExperience@@UBE?AW4EScreenType@NHeroInformationScreens@@XZ 0x0056E597, ?IsInventoryScreen@CTCInventoryExperience@@UBE_NXZ
 //   0x0057A260, each the target's landed self), so the emitted CBase vftable 0x0124F108 has retail's four slots (was 1, RETAIL_LONGER).
 //   The primary table keeps its narrow one-slot model (`v00`, F38-3 second half: HELD).
+// Port (agent DEF40, 2026-12-07, F38-3 / F39-2 second half): the primary table's one slot is the virtual destructor (both bases and the
+//   class declare `virtual ~...();`, the class's out of line at 0x0057846F), so slot 0 is `??_ECTCInventoryExperience@@UAEPAXI@Z` as in
+//   retail (vtmi slot 0 OK) and the made-up undefined ?v00@CTCInventoryExperience@@UAEXXZ goes. The TU's `#pragma optimize("y", off)` is
+//   dropped: the ctor keeps retail's frame without it (leaf bytes and relocations unchanged), and the ??_G COMDAT the vftable pulls in is
+//   frameless and identical to retail 0x0057A28B (push esi / call ~CTCInventoryExperience / test [esp+8],1 / operator delete / ret 4).
+//   DEF39's probe (x/ie3) kept the pragma, which framed the ??_G. The rest of the primary table stays narrow (R39-1 debt: 12 of its slot
+//   owners still carry stand-in or split selves).
 // Port (agent DEF39, 2026-12-07): Animators +0x1A4 / AnimIt +0x1A8 are their Ego_r.pdb types std::list<CSliderAnimator> / its iterator
 //   (stlport/fable_containers.h, engine/CSliderAnimator.h); the list constructor is an explicit-specialization declaration (the self 0x005792BF
 //   gets in this run), so the made-up CAnimatorList / CAnimatorIterator models and their ??0CAnimatorList binder go.
@@ -52,7 +58,6 @@ template<> std::map<EHeroTrainableStatType, SExpSpendUndo>::map();              
 template<> std::map<EHeroAbility, SExpSpendUndo>::map();                                       // 0x0057A106
 template<> std::map<EHeroTrainableStatType, NUISystem::CComponent*>::map();                    // 0x0057986E
 template<> std::map<EHeroAbility, NUISystem::CComponent*>::map();                              // 0x00579842
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 class CThing;
 struct CComponent;
@@ -60,7 +65,7 @@ struct CViewport;
 struct CYesNo;
 
 struct CTCInventoryBase {
-    virtual void v00();
+    virtual ~CTCInventoryBase();
     unsigned char _base[0x12c];                             // +0x04 .. +0x130
     CTCInventoryBase(CThing* thing);                        // 0x005BFF07
 };
@@ -132,7 +137,7 @@ class CTCInventoryExperience : public CTCInventoryBase, public NHeroInformationS
     long PointsStrength;                                                    // +0x264
     long PointsSkill;                                                       // +0x268
     long PointsWill;                                                        // +0x26C
-    virtual void v00();
+    virtual ~CTCInventoryExperience();
     virtual CWideString GetScreenName() const;                              // CBase slot 0, 0x0056EEF6
     virtual EPlayerMode GetPlayerMode() const;                              // CBase slot 1, 0x0056E593
     virtual NHeroInformationScreens::EScreenType GetScreenType() const;     // CBase slot 2, 0x0056E597

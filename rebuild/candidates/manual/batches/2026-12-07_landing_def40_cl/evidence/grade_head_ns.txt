@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00578fa1   WARN RELOC_CONFLICT: ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z -> 00578fa1 here, 004508a9 in landed 004508a9
+00578fa1   WARN STANDIN_LEAF ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z (catalog LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray; free function lacks its class)
+00578fa1   RELOCATION_MATCH PASS   BuildTreeArray
+005f80f4   WARN RELOC_CONFLICT: ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z -> 005f80f4 here, 004508a9 in landed 004508a9
+005f80f4   WARN STANDIN_LEAF ?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z (catalog LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray; free function lacks its class)
+005f80f4   RELOCATION_MATCH PASS   BuildTreeArray
+00579353   WARN RELOC_NAME: ?AutoTinyFreeListAllocation_00578fa1@@YGXPAX@Z -> 00578fa1 labelled 'LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray'
+00579353   RELOCATION_MATCH PASS   RbTree_Clear_00579353
+005f8890   WARN RELOC_NAME: ?AutoTinyFreeListAllocation_005f80f4@@YGXPAX@Z -> 005f80f4 labelled 'LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray'
+005f8890   RELOCATION_MATCH PASS   RbTree_Clear_005f8890
+
+WINS: 4
+  00578fa1 RELOCATION_MATCH LTextTreeWalkThrough::BuildTreeArray
+  005f80f4 RELOCATION_MATCH LTextTreeWalkThrough::BuildTreeArray
+  00579353 RELOCATION_MATCH _global::OnKill
+  005f8890 RELOCATION_MATCH _global::OnKill
+EXIT 0

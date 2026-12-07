@@ -1,0 +1,3 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+0057832d new:       2 EQ      29 NOADDR  head:       2 EQ      28 NOADDR 
+  GAINED 0057832d ??_GCTCInventoryExperience@@UAEPAXI@Z

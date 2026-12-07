@@ -161,7 +161,7 @@ line	tag	address	correct_symbol	status	other_spellings
 160	523	00835a20	?Create@CTCDNone@@SIPAVCThing@@JABVC3DVector@@_N@Z	closed	
 161	523	0085fb30	?IsAbleToBeAttacked@NCreatureMode@@YI_NABVCThing@@@Z	closed	
 162	523	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
-163	523	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
+163	523	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 164	523	0099ec30	??0CCharString@@QAE@ABV0@@Z	partial	??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z || ??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z || ??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z || ??0CCharString@FableCons_009ee180@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a31e70@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a49b70@@QAE@ABV01@@Z || ??0CCharString@FableCopy_00527bb0@@QAE@ABU01@@Z || ??0CCharString@FableCopy_00566430@@QAE@ABU0
 165	523	009ad410	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	partial	?CountObjects@ObjContainer@@QAEHH@Z || ?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z || ?GetDefGlobalIndexFromName@CDefinitionManager_Retail@@QBEJABVCCharString@@@Z
 166	523	009ad9e0	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDefPointer@$$CBVCDefClassBase@@@@J@Z	closed	
@@ -363,7 +363,7 @@ line	tag	address	correct_symbol	status	other_spellings
 367	529	00988190	?DisablePixelShaders@CShaderRenderManager@@QAEXXZ	closed	
 368	529	0099b2c0	?ToCharString@CWideString@@QBE?AVCCharString@@XZ	closed	
 369	529	00998c90	?ExpandPath@CAFile@@SI?AVCWideString@@ABV2@0@Z	closed	
-370	529	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
+370	529	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 371	529	009ccdc0	?FindIndexBySymbol@CBankFile@@QBEKABVCCharString@@@Z	partial	?FindIndexBySymbol@CBankFileCallView@@QBEKABVCCharString@@@Z || ?GetFont@CFontBank@NUISystem@@QAEPAUCFont@2@ABVCCharString@2@@Z
 372	529	009cd620	?AddEntry@CBankFile@@QAEXABVCCharString@@K0V?$CCountedPointer@VCBankStateBlock@@@@@Z	partial	?AddEntry@CGraphicDataBank@@QAEXABVCCharString@@K0V?$CCountedPointer@UCBankStateBlock@@@@@Z
 373	529	009ce8d0	?BeginUpdateEntries@CBankFile@@QAEXXZ	closed	
@@ -651,7 +651,7 @@ line	tag	address	correct_symbol	status	other_spellings
 656	538	0099b800	??4CWideString@@QAEABV0@PB_W@Z	open	??4CWideString@@QAEABV0@PBG@Z
 657	538	0099b150	??9CWideString@@QBE_NPB_W@Z	open	??9CWideString@@QBE_NPBG@Z
 658	538	0099efb0	??4CCharString@@QAEABV0@ABV0@@Z	partial	??4SymbolString@@QAEAAU0@ABU0@@Z
-659	538	0099efe0	??4CCharString@@QAEABV0@PBD@Z	partial	?ctor@FableEffectResult_00908090@@QAEPAXPBD@Z || ?ctor@FableEffectResult_00908140@@QAEPAXPBD@Z || ?ctor@FableEffectResult_009081d0@@QAEPAXPBD@Z
+659	538	0099efe0	??4CCharString@@QAEABV0@PBD@Z	partial	?ctor@FableEffectResult_00908140@@QAEPAXPBD@Z
 660	538	00999230	?PathExists@CAFile@@SI_NABVCWideString@@@Z	closed	
 661	538	00999a30	?IsPathFile@CAFile@@SI_NABVCWideString@@@Z	closed	
 662	538	00999760	?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PA_W@Z	open	?StartFileScan@CAFile@@SI_NABVCWideString@@AAVCFileScanInfo@1@PAG@Z
@@ -900,7 +900,7 @@ line	tag	address	correct_symbol	status	other_spellings
 906	566	0099a2e0	??1CBaseClass@@UAE@XZ	partial	??1CBase@@UAE@XZ || ??1CBase@NParticleEngine@@QAE@XZ || ??1CBase_0099a2e0@@QAE@XZ
 907	566	0099a300	??1CBaseClassNonCopyable@@MAE@XZ	partial	??1CAFile@@UAE@XZ || ??1CActionBase@CTCScriptedControl@@UAE@XZ || ??1CActionTurnToFacePosition@NTCScriptedControl@@UAE@XZ || ??1CBaseClass@NFactory006ac910@@UAE@XZ || ??1CBaseClass@N_0099a300@@UAE@XZ || ??1CBaseClassNonCopyable@@QAE@XZ || ??1CBaseClassNonCopyable@@UAE@XZ || ??1CBaseClassNonCopyable@X_006e11f0@@UAE@XZ || ??1CTCParamsPhysicsBase@@UAE@XZ || ?BaseDtor_0099a300@@YIXPAX@Z || ?BaseDtor_5
 908	566	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
-909	566	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
+909	566	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 910	566	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ || ?GetPItem@CBa
 911	566	00a01c10	??1CBaseIntelligentPointer@@UAE@XZ	partial	??1BaseIntelligentPointer@@UAE@XZ || ??1CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ || ??1CBaseIntelligentPointer@N006a2e20@@QAE@XZ || ??1CBaseIntelligentPointer@N0080df90@@QAE@XZ || ??1CBaseIntelligentPointer@NCreatureMode@@QAE@XZ || ??1CBaseIntelligentPointer@NRemap006a23e0@@UAE@XZ || ??1CBaseIntelligentPointerCtor@@QAE@XZ || ??1CIntelligentPointer@@QAE@XZ || ??1CMember_00a01c10@@QAE@XZ |
 912	566	00a44620	??1CSuspendableProcessMicrothread@@MAE@XZ	partial	??1CSuspendableProcessMicrothread || ??1CSuspendableProcessMicrothread@@UAE@XZ || ?CLevelLoader_Destruct@@YIXPAX@Z
@@ -972,7 +972,7 @@ line	tag	address	correct_symbol	status	other_spellings
 978	571	0099a3b0	??4CBaseObject@@IAEAAV0@ABV0@@Z	partial	?CopyBase@CScriptGameResourceObjectScriptedThingBase@Row00e80d60@@QAEXABU12@@Z
 979	571	0099a430	??1CBaseObject@@MAE@XZ	partial	??1CBaseObjectDtor@@UAE@XZ
 980	571	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
-981	571	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
+981	571	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 982	571	0099efb0	??4CCharString@@QAEABV0@ABV0@@Z	partial	??4SymbolString@@QAEAAU0@ABU0@@Z
 983	571	0099f570	??H@YI?AVCCharString@@ABV0@0@Z	closed	
 984	571	009ac700	??A?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEAAVCCharString@@ABV2@@Z	closed	
@@ -1411,7 +1411,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1464	597	0099ec30	??0CCharString@@QAE@ABV0@@Z	partial	??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z || ??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z || ??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z || ??0CCharString@FableCons_009ee180@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a31e70@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a49b70@@QAE@ABV01@@Z || ??0CCharString@FableCopy_00527bb0@@QAE@ABU01@@Z || ??0CCharString@FableCopy_00566430@@QAE@ABU0
 1465	597	0099efb0	??4CCharString@@QAEABV0@ABV0@@Z	partial	??4SymbolString@@QAEAAU0@ABU0@@Z
 1466	597	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
-1467	597	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
+1467	597	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 1468	597	004abe90	??0CScriptThing@@QAE@ABV0@@Z	partial	??0CAliveScriptThing@@QAE@ABVCScriptThing@@@Z || ??0CElement12_004abe90@@QAE@ABU0@@Z || ??0CScriptThing@@QAE@PAX@Z || ??0CScriptThingCopy@@QAE@ABVCScriptThing@@@Z || ??0CScriptThingRetail@@QAE@ABU0@@Z || ??0CScriptThingStored@@QAE@ABUCScriptThingParam@@@Z || ??0CScriptThingStored@@QAE@ABUCScriptThingRuntime@@@Z || ??0CScriptThing_Calls@@QAE@ABU0@@Z || ??0ScriptThingCopy@@QAE@ABVCScriptThing@@@Z ||
 1469	597	004aa840	??1CScriptThing@@UAE@XZ	partial	??1CScriptThing@@QAE@XZ || ??1CScriptThingCopy@@UAE@XZ || ??1CScriptThingParam@@UAE@XZ || ??1CScriptThingRuntime@@UAE@XZ || ??1ScriptMethods@@UAE@XZ || ??1ScriptThingCopy@@QAE@XZ
 1470	597	006e7b40	??0CScriptThing@@QAE@XZ	closed	
@@ -2805,10 +2805,10 @@ line	tag	address	correct_symbol	status	other_spellings
 3198	cg10	0099e900	??9CCharString@@QBE_NABV0@@Z	closed	
 3199	cg10	0099ea60	?AllocStringData@CCharString@@IAEPAVCCharStringData@@PBDJ@Z	closed	
 3200	cg10	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
-3201	cg10	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
+3201	cg10	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 3202	cg10	0099ec30	??0CCharString@@QAE@ABV0@@Z	partial	??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z || ??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z || ??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z || ??0CCharString@FableCons_009ee180@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a31e70@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a49b70@@QAE@ABV01@@Z || ??0CCharString@FableCopy_00527bb0@@QAE@ABU01@@Z || ??0CCharString@FableCopy_00566430@@QAE@ABU0
 3203	cg10	0099efb0	??4CCharString@@QAEABV0@ABV0@@Z	partial	??4SymbolString@@QAEAAU0@ABU0@@Z
-3204	cg10	0099efe0	??4CCharString@@QAEABV0@PBD@Z	partial	?ctor@FableEffectResult_00908090@@QAEPAXPBD@Z || ?ctor@FableEffectResult_00908140@@QAEPAXPBD@Z || ?ctor@FableEffectResult_009081d0@@QAEPAXPBD@Z
+3204	cg10	0099efe0	??4CCharString@@QAEABV0@PBD@Z	partial	?ctor@FableEffectResult_00908140@@QAEPAXPBD@Z
 3205	cg10	009ad390	?GetGlobalIndexFromClassIndex@CDefinitionManager@@QBEJABVCCharString@@J@Z	closed	
 3206	cg10	009ada10	?GetPDefFromGlobalIndex@CDefinitionManager@@IAE?AV?$CDefPointer@VCDefClassBase@@@@J@Z	closed	
 3207	cg10	009b9570	?CalcInQuotes@CStringParser@@IBE_N_NPBD1@Z	closed	
@@ -5163,7 +5163,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7086	land1011v	0099b510	??1CWideString@@QAE@XZ	partial	?Invoke_0099b510@AutoTinyThunkTarget@@QAEXXZ || @SubMemberDtor@4
 7087	land1011v	0099bff0	??H@YI?AVCWideString@@PBGABV0@@Z	partial	??H@YI?AVCWideString
 7088	land1011v	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
-7089	land1011v	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
+7089	land1011v	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 7090	land1011v	0099efb0	??4CCharString@@QAEABV0@ABV0@@Z	partial	??4SymbolString@@QAEAAU0@ABU0@@Z
 7091	land1011v	009ad410	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	partial	?CountObjects@ObjContainer@@QAEHH@Z || ?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z || ?GetDefGlobalIndexFromName@CDefinitionManager_Retail@@QBEJABVCCharString@@@Z
 7092	land1011v	009e21d0	?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	closed	
@@ -5443,9 +5443,9 @@ line	tag	address	correct_symbol	status	other_spellings
 7400	land1011aq	0099ba70	?Sprintf@CWideString@@QAAXPB_WZZ	open	?Sprintf@CWideString@@QAAXPBGZZ
 7401	land1011aq	0099be70	??H@YI?AVCWideString@@ABV0@0@Z	closed	
 7402	land1011aq	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
-7403	land1011aq	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
+7403	land1011aq	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 7404	land1011aq	0099ec30	??0CCharString@@QAE@ABV0@@Z	partial	??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z || ??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z || ??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z || ??0CCharString@FableCons_009ee180@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a31e70@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a49b70@@QAE@ABV01@@Z || ??0CCharString@FableCopy_00527bb0@@QAE@ABU01@@Z || ??0CCharString@FableCopy_00566430@@QAE@ABU0
-7405	land1011aq	0099efe0	??4CCharString@@QAEABV0@PBD@Z	partial	?ctor@FableEffectResult_00908090@@QAEPAXPBD@Z || ?ctor@FableEffectResult_00908140@@QAEPAXPBD@Z || ?ctor@FableEffectResult_009081d0@@QAEPAXPBD@Z
+7405	land1011aq	0099efe0	??4CCharString@@QAEABV0@PBD@Z	partial	?ctor@FableEffectResult_00908140@@QAEPAXPBD@Z
 7406	land1011aq	009d49b0	?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z	partial	?GetString@CDefStringTable@NErase005dcf70@@QAE?AUCCharString@2@H@Z
 7407	land1011aq	009d5df0	??0CBankFileAsyncData@@AAE@KKPAVCMovableResourceMemoryPool@@AAVCBankFileAsync@@@Z	closed	
 7408	land1011aq	009de3f0	?Draw2DBox@CRenderManager2D@@QAE_NABVC2DBoxF@@ABVCRGBColour@@K@Z	closed	
@@ -5652,9 +5652,9 @@ line	tag	address	correct_symbol	status	other_spellings
 7624	land1011bb	0099a2d0	??0CBaseClass@@QAE@XZ	partial	??0CBase@N_0099a2d0@@QAE@XZ || ??0CBase@N_0099a2d0@NHeroInformationScreens@@QAE@XZ || ??0CBaseClass || ??0CBaseNative@@QAE@XZ
 7625	land1011bb	0099a2e0	??1CBaseClass@@UAE@XZ	partial	??1CBase@@UAE@XZ || ??1CBase@NParticleEngine@@QAE@XZ || ??1CBase_0099a2e0@@QAE@XZ
 7626	land1011bb	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
-7627	land1011bb	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
+7627	land1011bb	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 7628	land1011bb	0099ec30	??0CCharString@@QAE@ABV0@@Z	partial	??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z || ??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z || ??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z || ??0CCharString@FableCons_009ee180@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a31e70@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a49b70@@QAE@ABV01@@Z || ??0CCharString@FableCopy_00527bb0@@QAE@ABU01@@Z || ??0CCharString@FableCopy_00566430@@QAE@ABU0
-7629	land1011bb	0099efe0	??4CCharString@@QAEABV0@PBD@Z	partial	?ctor@FableEffectResult_00908090@@QAEPAXPBD@Z || ?ctor@FableEffectResult_00908140@@QAEPAXPBD@Z || ?ctor@FableEffectResult_009081d0@@QAEPAXPBD@Z
+7629	land1011bb	0099efe0	??4CCharString@@QAEABV0@PBD@Z	partial	?ctor@FableEffectResult_00908140@@QAEPAXPBD@Z
 7630	land1011bb	009ac700	??A?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@std@@QAEAAVCCharString@@ABV2@@Z	closed	
 7631	land1011bb	009ad410	?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z	partial	?CountObjects@ObjContainer@@QAEHH@Z || ?GetDefGlobalIndexFromName@CDefinitionManagerAdapter@X_006e11f0@@QAEHABUCCharString@2@@Z || ?GetDefGlobalIndexFromName@CDefinitionManager_Retail@@QBEJABVCCharString@@@Z
 7632	land1011bb	009c4420	?BeginDecompressionThread@CFileInstaller@@KAXPAX@Z	closed	
@@ -6027,7 +6027,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8016	land1011bu	0099b7d0	??4CWideString@@QAEABV0@ABV0@@Z	closed	
 8017	land1011bu	0099bf30	??H@YI?AVCWideString@@ABV0@PBG@Z	closed	
 8018	land1011bu	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
-8019	land1011bu	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
+8019	land1011bu	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 8020	land1011bu	0099ec30	??0CCharString@@QAE@ABV0@@Z	partial	??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z || ??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z || ??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z || ??0CCharString@FableCons_009ee180@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a31e70@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a49b70@@QAE@ABV01@@Z || ??0CCharString@FableCopy_00527bb0@@QAE@ABU01@@Z || ??0CCharString@FableCopy_00566430@@QAE@ABU0
 8021	land1011bu	0099efb0	??4CCharString@@QAEABV0@ABV0@@Z	partial	??4SymbolString@@QAEAAU0@ABU0@@Z
 8022	land1011bu	009a4ec0	?GFGetSystemManager@@YIPAVCSystemManager@@XZ	closed	
@@ -6842,7 +6842,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8843	land1011cr	0099e4b0	??0CCharString@@QAE@XZ	partial	??0CCharString@N006d41f0@@QAE@XZ || ?HelperReset@C3DAnimationBlendState@@QAEXXZ || ?Init@SubInit@@QAEXXZ || ?Release@SubB@@QAE_JXZ
 8844	land1011cr	0099e4c0	??BCCharString@@QBEPBDXZ	closed	
 8845	land1011cr	0099eae0	??1CCharString@@QAE@XZ	partial	??1CCharString2@@QAE@XZ || ??1CCharString@N006d41f0@@QAE@XZ || ??1CCharString@NErase005dcf70@@QAE@XZ || ??1CCharString@NFactory007f1b70@@QAE@XZ || ??1CCharString@NManager00820e20@@QAE@XZ || ??1CCharString@NUISystem@@QAE@XZ || ??1CCharString@X_006e11f0@@QAE@XZ || ??1CCharString@X_009eb590@@QAE@XZ || ??1CCharString@std@@QAE@XZ || ??1CInstanceCountedBase@@UAE@XZ || ??1CSectionName@@QAE@XZ || ??1CSubO
-8846	land1011cr	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@CCharString@@QAEXPBDH@Z || ?ctor@Str@@QAEXPBDH@Z
+8846	land1011cr	0099ebf0	??0CCharString@@QAE@PBDJ@Z	partial	??0CCharString2@@QAE@HH@Z || ??0CCharString@@QAE@PBDH@Z || ??0CCharString@NFactory007f1b70@@QAE@PBDH@Z || ??0CCharString@X_006e11f0@@QAE@PBDH@Z || ??0CRetailString@@QAE@PBDJ@Z || ??0CSectionName@@QAE@PBDH@Z || ??0InitGuard@@QAE@PAHH@Z || ??0ScopedGuard@@QAE@PBDH@Z || ?ctor@Str@@QAEXPBDH@Z
 8847	land1011cr	0099ec30	??0CCharString@@QAE@ABV0@@Z	partial	??0CCharString@FableCons_007696a0@@QAE@ABV01@@Z || ??0CCharString@FableCons_00786d60@@QAE@ABV01@@Z || ??0CCharString@FableCons_009edfe0@@QAE@ABV01@@Z || ??0CCharString@FableCons_009ee180@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a31e70@@QAE@ABV01@@Z || ??0CCharString@FableCons_00a49b70@@QAE@ABV01@@Z || ??0CCharString@FableCopy_00527bb0@@QAE@ABU01@@Z || ??0CCharString@FableCopy_00566430@@QAE@ABU0
 8848	land1011cr	0099efb0	??4CCharString@@QAEABV0@ABV0@@Z	partial	??4SymbolString@@QAEAAU0@ABU0@@Z
 8849	land1011cr	0099f690	??H@YI?AVCCharString@@PBDABV0@@Z	partial	??H@YI?AVCCharString
@@ -11036,7 +11036,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13930	PRIORITY beh7	00954e30	?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ	closed	
 13931	PRIORITY beh7	00954cd0	?IsRunnable@CAIStateGroup_MazeTutorialBattleUseShield@@UAE_NXZ	no_binding	
 13932	PRIORITY beh7	009092c0	?OnCreate@CCombatSequence_WillPhysicalShield@@UAEXXZ	closed	
-13933	PRIORITY beh7	008bb450	??0CCreatureAction_CastWillEnflameSpell@@QAE@AAVCThingCreatureBase@@J@Z	partial	??0CCreatureAction_CastWillEnflameSpell@@QAE@PAVCThingCreatureBase@@J@Z
+13933	PRIORITY beh7	008bb450	??0CCreatureAction_CastWillEnflameSpell@@QAE@AAVCThingCreatureBase@@J@Z	closed	
 13934	PRIORITY beh7	00900313	??_GCAIStateGroup_HandyMan@@UAEPAXI@Z	no_binding	
 13935	PRIORITY beh7	0090062b	??_GCAIStateGroup_NymphAttack@@UAEPAXI@Z	no_binding	
 13936	PRIORITY beh7	009003b6	??_GCAIStateGroup_EarthTroll@@UAEPAXI@Z	no_binding	
@@ -11198,19 +11198,19 @@ line	tag	address	correct_symbol	status	other_spellings
 14161	PRIORITY beh32	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
 14162	PRIORITY beh33	0093e2d0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
 14163	PRIORITY beh32	006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	closed	
-14164	PRIORITY beh48	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
+14164	PRIORITY beh49	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
 14167	PRIORITY beh34	006621a0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	closed	
 14168	PRIORITY beh34	0084af30	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	closed	
 14169	PRIORITY beh34	005d9050	?GetMaxNumberOfItems@CTCInventoryItem@@...	open	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ
 14170	PRIORITY beh35	0093e5e0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	open	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
 14174	PRIORITY beh36	00858cc0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	open	?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
-14176	PRIORITY beh48	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
-14177	PRIORITY beh48	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
+14176	PRIORITY beh49	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
+14177	PRIORITY beh49	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
 14181	PRIORITY beh37	00669230	?SetKiller@CThingDeadCreature	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
 14183	PRIORITY beh37	006e0de0	?Detach@CTCDParticleEmitter@@QAEXXZ	closed	
 14192	PRIORITY beh42	008cc0b0	??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	closed	
 14194	PRIORITY beh42	008c9670	??_GCCreatureAction_BanditKingAttack@@UAEPAXI@Z	closed	
-14203	PRIORITY beh48	00863110	??_ECModeStandBase@@UAEPAXI@Z	no_binding	
+14203	PRIORITY beh49	00863110	??_ECModeStandBase@@UAEPAXI@Z	no_binding	
 14214	PRIORITY def38	0056eef6	?v00@CTCInventoryExperience@@WBDA@AEXXZ	open	?GetScreenName@CTCInventoryExperience@@UBE?AVCWideString@@XZ
 14215	PRIORITY def39	005bfa44	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@ABEXAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@_N@Z	partial	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@QBEXAAUCItemVector@@_N@Z || ?GetAllNonEmptyInventoryItems@CTCInventoryBase_Retail@@QAEXAAUCItemVector@@_N@Z
 14216	PRIORITY def39	0137ee78	?ItemIndex@CInputProcessQuickAccessItems@@0JA	closed	

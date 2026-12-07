@@ -1,0 +1,9 @@
+relsym: 4 objects, 0 problems, 0 vftables unbound at the retail address
+00578fa1 new:       2 NOADDR  head: 
+  GAINED 00578fa1 ??$_Destroy@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@std@@YAXPAU?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@0@@Z
+  GAINED 00578fa1 ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@2@I@Z
+005f80f4 new:       2 NOADDR  head: 
+  GAINED 005f80f4 ??$_Destroy@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@std@@YAXPAU?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@0@@Z
+  GAINED 005f80f4 ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@2@I@Z
+00579353 new:  head: 
+005f8890 new:  head: 

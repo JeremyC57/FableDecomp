@@ -1,0 +1,4 @@
+rewitness check: HEAD source of 0x005BFAC6 compiled (base flags), undefined refs:
+00000000 T ??0CItemVector@@QAE@XZ
+         U ??1CItemVector@@QAE@XZ
+         U ?GetAllInventoryItemsOfType@CTCInventoryBase_Retail@@QAEXJAAUCItemVector@@@Z

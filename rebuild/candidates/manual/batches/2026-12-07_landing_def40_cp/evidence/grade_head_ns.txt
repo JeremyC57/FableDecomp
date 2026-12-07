@@ -1,0 +1,12 @@
+addr       parity           behav  name
+005bfb96   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+005bfb96   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+005bfb96   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005bfb96   WARN SHARED_HEADER_AVAILABLE CItem (engine/CItem.h)
+005bfb96   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005bfb96   WARN RELOC_NAME: ??1CItemVector@@QAE@XZ -> 005c1e30 labelled '_global::StdList_Dtor_005c1e30'
+005bfb96   RELOCATION_MATCH PASS   Copy
+
+WINS: 1
+  005bfb96 RELOCATION_MATCH NInventory::CTCInventoryBase::?Copy@CTCInventoryBase
+EXIT 0
