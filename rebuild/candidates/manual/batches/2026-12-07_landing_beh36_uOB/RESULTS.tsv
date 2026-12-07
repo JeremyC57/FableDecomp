@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00858cc0	ACCEPT	?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z	?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z	port (BEH36 uOB); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0087cf90	ACCEPT	??0CCreatureAction_GeneralInterruptedAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@VCCharString@@@Z	??0CCreatureAction_GeneralInterruptedAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@VCCharString@@@Z	port (BEH36 uOB); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008c52c0	ACCEPT	?FinishAction@CCreatureAction_WaspQueenDeath@@QAEXXZ	?FinishAction@CCreatureAction_WaspQueenDeath@@UAEXXZ	port (BEH36 uOB); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

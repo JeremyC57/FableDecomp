@@ -1,0 +1,48 @@
+8c52c0:	sub    esp,0x120
+8c52c6:	push   esi
+8c52c7:	mov    esi,ecx
+8c52c9:	push   edi
+8c52ca:	lea    edi,[esi+0x114]
+8c52d0:	mov    ecx,edi
+8c52d2:	call   0xa01b50
+8c52d7:	test   eax,eax
+8c52d9:	je     0x8c5302
+8c52db:	mov    ecx,edi
+8c52dd:	call   0xa01b50
+8c52e2:	test   BYTE PTR [eax+0x91],0x1
+8c52e9:	jne    0x8c5302
+8c52eb:	mov    ecx,edi
+8c52ed:	call   0xa01b50
+8c52f2:	mov    ecx,DWORD PTR [eax+0x28]
+8c52f5:	test   ch,0x8
+8c52f8:	je     0x8c5302
+8c52fa:	mov    ecx,DWORD PTR [eax+0x5c]
+8c52fd:	call   0x6e0de0
+8c5302:	mov    ecx,esi
+8c5304:	call   0x859a20
+8c5309:	add    esi,0x8
+8c530c:	mov    ecx,esi
+8c530e:	call   0xa01b50
+8c5313:	lea    ecx,[esp+0x8]
+8c5317:	push   ecx
+8c5318:	push   0xfa
+8c531d:	xor    edi,edi
+8c531f:	push   eax
+8c5320:	lea    ecx,[esp+0x1c]
+8c5324:	mov    DWORD PTR [esp+0x14],edi
+8c5328:	mov    DWORD PTR [esp+0x18],edi
+8c532c:	call   0x858030
+8c5331:	lea    edx,[esp+0x10]
+8c5335:	push   edx
+8c5336:	mov    ecx,esi
+8c5338:	mov    DWORD PTR [esp+0x14],0x1280d84
+8c5340:	mov    DWORD PTR [esp+0x128],edi
+8c5347:	call   0xa01b50
+8c534c:	mov    ecx,eax
+8c534e:	call   0x6644f0
+8c5353:	lea    ecx,[esp+0x10]
+8c5357:	call   0x62e900
+8c535c:	pop    edi
+8c535d:	pop    esi
+8c535e:	add    esp,0x120
+8c5364:	ret

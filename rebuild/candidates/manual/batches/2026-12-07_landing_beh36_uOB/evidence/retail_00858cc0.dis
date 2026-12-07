@@ -1,0 +1,97 @@
+858cc0:	mov    eax,DWORD PTR [esp+0x4]
+858cc4:	sub    esp,0x11c
+858cca:	push   ebx
+858ccb:	push   ebp
+858ccc:	push   esi
+858ccd:	push   edi
+858cce:	push   eax
+858ccf:	mov    ebp,ecx
+858cd1:	call   0x6927f0
+858cd6:	lea    esi,[ebp+0xa8]
+858cdc:	mov    ecx,esi
+858cde:	call   0xa01b50
+858ce3:	test   eax,eax
+858ce5:	je     0x858df0
+858ceb:	mov    ecx,esi
+858ced:	call   0xa01b50
+858cf2:	mov    cl,BYTE PTR [eax+0x91]
+858cf8:	mov    bl,0x1
+858cfa:	test   bl,cl
+858cfc:	jne    0x858df0
+858d02:	lea    edi,[ebp+0x8]
+858d05:	mov    ecx,edi
+858d07:	call   0xa01b50
+858d0c:	test   eax,eax
+858d0e:	je     0x858df0
+858d14:	mov    ecx,edi
+858d16:	call   0xa01b50
+858d1b:	test   BYTE PTR [eax+0x91],bl
+858d21:	jne    0x858df0
+858d27:	mov    ecx,edi
+858d29:	mov    BYTE PTR [esp+0x13],bl
+858d2d:	call   0xa01b50
+858d32:	test   BYTE PTR [eax+0x28],0x40
+858d36:	je     0x858d76
+858d38:	lea    ecx,[esp+0x14]
+858d3c:	lea    esi,[eax+0x44]
+858d3f:	push   ecx
+858d40:	mov    ecx,esi
+858d42:	mov    DWORD PTR [esp+0x18],0x46
+858d4a:	call   0x4365b0
+858d4f:	mov    esi,DWORD PTR [esi+0x4]
+858d52:	cmp    eax,esi
+858d54:	je     0x858d5b
+858d56:	cmp    DWORD PTR [eax],0x46
+858d59:	jle    0x858d5d
+858d5b:	mov    eax,esi
+858d5d:	mov    ecx,DWORD PTR [eax+0x4]
+858d60:	call   0x6a1440
+858d65:	test   eax,eax
+858d67:	je     0x858d71
+858d69:	test   BYTE PTR [eax+0x91],bl
+858d6f:	je     0x858d76
+858d71:	mov    BYTE PTR [esp+0x13],0x0
+858d76:	mov    ecx,edi
+858d78:	call   0xa01b50
+858d7d:	mov    cl,BYTE PTR [eax+0x10]
+858d80:	mov    ebx,0x2
+858d85:	cmp    cl,bl
+858d87:	je     0x858d9f
+858d89:	mov    ecx,edi
+858d8b:	call   0xa01b50
+858d90:	mov    ecx,eax
+858d92:	call   0x666d10
+858d97:	cmp    DWORD PTR [eax+0x98],ebx
+858d9d:	je     0x858df0
+858d9f:	mov    al,BYTE PTR [esp+0x13]
+858da3:	test   al,al
+858da5:	je     0x858df0
+858da7:	lea    ecx,[ebp+0xa8]
+858dad:	call   0xa01b50
+858db2:	mov    ecx,edi
+858db4:	mov    ebx,eax
+858db6:	call   0xa01b50
+858dbb:	mov    edx,DWORD PTR [ebp+0x0]
+858dbe:	mov    ecx,ebp
+858dc0:	mov    esi,eax
+858dc2:	call   DWORD PTR [edx+0x10]
+858dc5:	push   ecx
+858dc6:	mov    ecx,esp
+858dc8:	push   0xffffffff
+858dca:	push   0x12764f0
+858dcf:	call   0x99ebf0
+858dd4:	push   ebx
+858dd5:	push   esi
+858dd6:	lea    ecx,[esp+0x24]
+858dda:	call   0x87cf90
+858ddf:	push   eax
+858de0:	mov    ecx,esi
+858de2:	call   0x6644f0
+858de7:	lea    ecx,[esp+0x18]
+858deb:	call   0x62e900
+858df0:	pop    edi
+858df1:	pop    esi
+858df2:	pop    ebp
+858df3:	pop    ebx
+858df4:	add    esp,0x11c
+858dfa:	ret    0x4

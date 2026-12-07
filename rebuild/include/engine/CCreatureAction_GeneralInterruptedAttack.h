@@ -25,9 +25,15 @@ public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0087E710 ?Clone@CCreatureAction_GeneralInterruptedAttack@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x0087CA30 ?Initialise@CCreatureAction_GeneralInterruptedAttack@@UAEXXZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_GENERALINTERRUPTEDATTACK_CTOR
+    // Opt-in (agent BEH36 uOB, 2026-12-07; declaration only, no layout change): Ego_r 0x00840FC0 + FableWin 0x02873EA0
+    // ??0CCreatureAction_GeneralInterruptedAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@VCCharString@@@Z (retail 0x0087CF90, landed;
+    // the animation name by value). The base ctor and SetCombatAnimation come from CCombatActionBase.h's first (full PDB) branch, which FABLE_RETAIL_KRAKEN_ROAR selects.
+    CCreatureAction_GeneralInterruptedAttack(CThingCreatureBase& creature, CThing& target, CCharString anim_name);
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_GeneralInterruptedAttack) == 0x114);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_GeneralInterruptedAttack) == 0x114);   // pinned (BEH36 uOB): the CTOR opt-in moved its line
 #else
 #pragma pack(push, 1)
 class CCreatureAction_GeneralInterruptedAttack {

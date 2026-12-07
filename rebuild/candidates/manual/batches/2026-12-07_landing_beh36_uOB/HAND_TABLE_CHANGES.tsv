@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?FinishAction@CCombatActionBase@@QAEXXZ	00859a20	008cf610	agent BEH36 uOB: 0x008C52C0 (ported here) now emits the self spelling ?FinishAction@CCombatActionBase@@MAEXXZ; 0x008CF610 (row-local CCombatActionBase, public non-virtual FinishAction, as about ten other CCreatureAction FinishAction rows) still emits the QAE form: witness moved there

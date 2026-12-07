@@ -6,6 +6,10 @@
 //   (NF557-3). Second check (NF542-2): the Ego_r twin 0x00944140 calls LowerBound, GetPItem x2, LowerBound, IsCreatureValidFollower, AddFollower
 //   (CTCFollowed), GetPItem, LowerBound, AddFollower (CTCRegionFollower), IsAbleToMove, RemoveMovementBlockingModes and two indirect calls (`ret`),
 //   retail's sequence. Was the row-local public non-virtual ?OnActivate@CAIStateGroup_MinionFollowThing@@QAEXXZ.
+// Port (agent BEH36 uMF, 2026-12-07; partial, the NF557-3 shape): the two movement helpers move from the row-local global `(CThing*)` declarations
+//   (made-up ?IsAbleToMove@@YI_NPAVCThing@@@Z / ?RemoveMovementBlockingModes@@YIXPAVCThing@@@Z) onto the shared engine/NCreatureMode.h opt-ins
+//   `_ISABLETOMOVE` / `_REMOVEMOVEMENTBLOCKINGMODES` (Ego_r + FableWin, namespace NCreatureMode, by reference). The other helper classes keep HEAD's
+//   row-local models (debt: a full port onto CThing.h / CTCFollowed.h / CTCRegionFollower.h / CTCPhysicsBase.h).
 // CAIStateGroup_MinionFollowThing::OnActivate() -- start following: clear the creature's follow-stopped flag, join the followee's follower list (and, with an expression, its 0x7a list when valid), unblock movement, and make the creature unpushable by the hero (remembering the old state)
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009212C0, length 384 bytes (+ int3 padding).
@@ -129,8 +133,9 @@ class CBaseObject;
 class CBaseObjectPointer;
 #include "engine/CIntelligentPointer.h"
 #include "engine/CAIStateGroup_MinionFollowThing.h"
-bool __fastcall IsAbleToMove(CThing* thing);                  // 0x0085F3E0
-void __fastcall RemoveMovementBlockingModes(CThing* thing);   // 0x0085F600
+#define FABLE_RETAIL_NCREATUREMODE_ISABLETOMOVE
+#define FABLE_RETAIL_NCREATUREMODE_REMOVEMOVEMENTBLOCKINGMODES
+#include "engine/NCreatureMode.h"   // ?IsAbleToMove@NCreatureMode@@YI_NABVCThing@@@Z 0x0085F3E0, ?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z 0x0085F600
 
 // The brain's creature (CAIBrain +0x18), read through an inline accessor as HEAD's model did (the engine base keeps PBrain protected).
 inline CThing* GetBrainCreature(CAIBrain* brain) { return brain->PCreature; }
@@ -157,8 +162,8 @@ void CAIStateGroup_MinionFollowThing::OnActivate()
             FollowerAdded = true;
         }
     }
-    if (!IsAbleToMove(GetBrainCreature(PBrain)))
-        RemoveMovementBlockingModes(GetBrainCreature(PBrain));
+    if (!NCreatureMode::IsAbleToMove(*GetBrainCreature(PBrain)))
+        NCreatureMode::RemoveMovementBlockingModes(*GetBrainCreature(PBrain));
     if (!AvoidDynamicObstacles) {
         PreviousPushableByHero = ((CThingPhysicsSub*)GetBrainCreature(PBrain)->m_pSub60)->IsPushableByHero();
         ((CThingPhysicsSub*)GetBrainCreature(PBrain)->m_pSub60)->SetPushableByHero(false);

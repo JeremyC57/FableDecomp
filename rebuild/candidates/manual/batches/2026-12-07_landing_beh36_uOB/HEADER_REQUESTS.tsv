@@ -1,0 +1,3 @@
+header	opt-in / request	rows	note
+engine/CCreatureAction_GeneralInterruptedAttack.h	add-only FABLE_RETAIL_CCREATUREACTION_GENERALINTERRUPTEDATTACK_CTOR + static assert pinned at 30 (applied in runs/uOB/HEADERS)	0087cf90 00858cc0	not in BEH set nor BRIEF_DEF29's (DEF28's + CCountedPointer.h); edited add-only under the brief's rule; hdrcheck2 =same, includers 3/3 SAME
+engine/CCreatureAction_WaspQueenLashOutAttack.h	add-only FABLE_RETAIL_CCREATUREACTION_WASPQUEENLASHOUTATTACK_CTOR + static assert pinned at 35 (applied in runs/uHQ/HEADERS)	0095b280	as above; hdrcheck2 =same, includers 7/7 SAME

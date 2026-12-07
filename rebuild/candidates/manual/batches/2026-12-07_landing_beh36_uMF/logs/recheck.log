@@ -1,0 +1,8 @@
+addr       parity           behav  name
+009212c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009212c0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009212c0   WARN SHARED_HEADER_AVAILABLE CTCFollowed (engine/CTCFollowed.h)
+009212c0   RELOCATION_MATCH PASS   OnActivate
+
+WINS: 1
+  009212c0 RELOCATION_MATCH CAIStateGroup_MinionFollowThing::?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ

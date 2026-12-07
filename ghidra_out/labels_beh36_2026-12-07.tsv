@@ -1,0 +1,6 @@
+address	name	evidence
+00858cc0	CCombatActionBase::OnBlowBlocked	Landed self (PDB), landing_beh36_uOB
+0087cf90	CCreatureAction_GeneralInterruptedAttack::CCreatureAction_GeneralInterruptedAttack	Landed self (PDB), landing_beh36_uOB
+008c52c0	CCreatureAction_WaspQueenDeath::FinishAction	Landed self (PDB), landing_beh36_uOB
+0095b280	CAIStateGroup_HoverHornetQueenTakeDamage::Update	Landed self (PDB), landing_beh36_uHQ
+009212c0	CAIStateGroup_MinionFollowThing::OnActivate	Landed self (PDB), landing_beh36_uMF

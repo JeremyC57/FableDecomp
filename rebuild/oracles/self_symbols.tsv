@@ -13155,7 +13155,7 @@ address	symbol	status	leaf_given
 0087c8b0	?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ	MATCH	?IsAbleToBeAttacked@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ
 0087c900	?IsToFaceTarget@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ	RELOCATION_MATCH	?IsToFaceTarget@CCreatureAction_InterruptableMidAttackAutoTurn@@UBE_NXZ
 0087cb10	?FrameUpdate@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
-0087cf90	??0CCreatureAction_GeneralInterruptedAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@VCCharString@@@Z	RELOCATION_MATCH	??0CCreatureAction_GeneralInterruptedAttack@
+0087cf90	??0CCreatureAction_GeneralInterruptedAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@VCCharString@@@Z	RELOCATION_MATCH	??0CCreatureAction_GeneralInterruptedAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@VCCharString@@@Z
 0087da90	??$__median@PBVCAnimationEntry@@VCTurningAnimCompare@?A0x033a1492@@@std@@YIABQBVCAnimationEntry@@ABQBV1@00VCTurningAnimCompare@?A0x033a1492@@@Z	RELOCATION_MATCH	??$__median@
 0087db50	??$__find_if@PAPBVCAnimationEntry@@V?$unary_negate@VCTurningAnimCompare@?A0xbeadf149@@@std@@@std@@YIPAPBVCAnimationEntry@@PAPBV1@0V?$unary_negate@VCTurningAnimCompare@?A0xbeadf149@@@0@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@
 0087dc30	??$__unguarded_linear_insert@PAPBVCAnimationEntry@@PBV1@VCTurningAnimCompare@?A0xc5e0664a@@@std@@YIXPAPBVCAnimationEntry@@PBV1@VCTurningAnimCompare@?A0xc5e0664a@@@Z	RELOCATION_MATCH	??$__unguarded_linear_insert@
@@ -14710,7 +14710,7 @@ address	symbol	status	leaf_given
 008c4cb0	?Initialise@CCreatureAction_WaspQueenDeath@@UAEXXZ	RELOCATION_MATCH	Initialise
 008c4f50	??0CCreatureAction_ScorpionChargeStrike@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_ScorpionChargeStrike@
 008c52b0	?FinishAction@CCreatureAction_ScorpionSummon@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_ScorpionSummon@@UAEXXZ
-008c52c0	?FinishAction@CCreatureAction_WaspQueenDeath@@QAEXXZ	RELOCATION_MATCH	FinishAction
+008c52c0	?FinishAction@CCreatureAction_WaspQueenDeath@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_WaspQueenDeath@@UAEXXZ
 008c5490	?FinishAction@CCreatureAction_ScorpionChargeInto@@UAEXXZ	RELOCATION_MATCH	FinishAction
 008c55b0	?FinishAction@CCreatureAction_ScorpionCharge@@QAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_ScorpionCharge
 008c58f0	??0CCountedPointer_008c57e0@@QAE@PAX@Z	RELOCATION_MATCH	CCountedPointer(T*)
@@ -16848,7 +16848,7 @@ address	symbol	status	leaf_given
 0095ab30	?OnReplace@CAIStateGroup_HoverHornetQueen_Methods@@QAEXXZ	RELOCATION_MATCH	OnReplace
 0095ab50	?SetUpCirclePoints@CAIStateGroup_HoverHornetQueen@@IAEXXZ	RELOCATION_MATCH	?SetUpCirclePoints@CAIStateGroup_HoverHornetQueen@@IAEXXZ
 0095b020	?GoToSpawnPoint@CAIStateGroup_HoverHornetQueen@@IAEXXZ	RELOCATION_MATCH	?GoToSpawnPoint@CAIStateGroup_HoverHornetQueen@@IAEXXZ
-0095b280	?Update@CAIStateGroupHoverHornetQueenTakeDamageMethods@@QAEXXZ	RELOCATION_MATCH	Update
+0095b280	?Update@CAIStateGroup_HoverHornetQueenTakeDamage@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_HoverHornetQueenTakeDamage@@UAEXXZ
 0095b3e0	?SetupArena@CAIStateGroup_HoverHornetQueen@@IAEXXZ	RELOCATION_MATCH	?SetupArena@CAIStateGroup_HoverHornetQueen@@IAEXXZ
 0095b5a0	?IsRunnable@CAIStateGroup_HoverHornetQueen@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_HoverHornetQueen@@UAE_NXZ
 0095b680	?PlayIdle@CAIStateGroup_HoverHornetQueen@@IAEXXZ	RELOCATION_MATCH	?PlayIdle@CAIStateGroup_HoverHornetQueen@@IAEXXZ

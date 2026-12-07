@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00858cc0   RELOCATION_MATCH PASS   OnBlowBlocked
+0087cf90   RELOCATION_MATCH PASS   CCreatureAction_GeneralInterruptedAttack
+008c52c0   WARN RELOC_NAME: ?Detach@CTCDParticleEmitter@@QAEXXZ -> 006e0de0 labelled '_global::TailJmp_ClearAttachments_006e0de0'
+008c52c0   RELOCATION_MATCH PASS   FinishAction
+
+WINS: 3
+  00858cc0 RELOCATION_MATCH CCombatActionBase::?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
+  0087cf90 RELOCATION_MATCH CCreatureAction_GeneralInterruptedAttack::??0CCreatureAction_GeneralInterruptedAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@VCCharString@@@Z
+  008c52c0 RELOCATION_MATCH CCreatureAction_WaspQueenDeath::?FinishAction@CCreatureAction_WaspQueenDeath@@UAEXXZ

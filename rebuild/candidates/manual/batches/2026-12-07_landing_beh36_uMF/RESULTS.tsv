@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009212c0	ACCEPT	?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ	?OnActivate@CAIStateGroup_MinionFollowThing@@MAEXXZ	partial port (BEH36 uMF); RELOCATION_MATCH + test PASS (strict leaf, headers non-strict as HEAD)

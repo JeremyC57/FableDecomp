@@ -6992,7 +6992,6 @@ __imp__UpdateWindow@4	01440384	009a64b0
 ?EntryExists@CDataBank@NGameText@@QAE_NK@Z	009cc190	007f4b60
 ?ReadData@CBankFileAsync@@QAEXKPAXK@Z	009cbf60	009d5970
 ?GetEventTime@C3DAnimationStats@@QBEMJ@Z	00a4eae0	00a36df0
-?CreatureOnBlowBlocked@CCombatActionBase@@QAEX_N@Z	006927f0	00858cc0
 ??0CActionPlayAnimation@NTCScriptedControl@@QAE@ABVCCharString@@_N1J1J11111@Z	009034f0	009049f0
 ?ActivateFeat@CQuestManager@@QAE_NJ@Z	004af300	004b1590
 ?clear@CObjectiveList@@QAEXXZ	004b8c50	004b1590
@@ -13717,8 +13716,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__merge_sort_with_buffer@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@PAU12@HVCAnimSetItPriorityLessThan@@@std@@YIXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@00PAHVCAnimSetItPriorityLessThan@@@Z	007116b0	00711920
 ??$__stable_sort_adaptive@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@PAU12@HVCAnimSetItPriorityLessThan@@@std@@YIXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@00HVCAnimSetItPriorityLessThan@@@Z	00711920	00711920
 ??$__inplace_stable_sort@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@VCAnimSetItPriorityLessThan@@@std@@YIXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@0VCAnimSetItPriorityLessThan@@@Z	00711640	00711b80
-?IsAbleToMove@@YI_NPAVCThing@@@Z	0085f3e0	009212c0
-?RemoveMovementBlockingModes@@YIXPAVCThing@@@Z	0085f600	009212c0
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180
 ?OnEntityInterrupted@CQuestManager@@QAEXAAVCThing@@@Z	004afbb0	00713850
 ??0CActionTalkedTo@NTCScriptedControl@@QAE@PAVCThing@@PAVCBaseObject@@@Z	00712df0	00714d30
@@ -14072,7 +14069,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SetAnimation@CCreatureActionBase@@QAEXPBVCAnimationEntry@@MM@Z	00693030	00857520
 ?SetNextComboChainPos@CTCCombat@@QAEXPAVCCombatActionBase@@@Z	00734570	00857520
 ??0CCreatureActionBase@@QAE@JPAVCThingCreatureBase@@@Z	00693dc0	00857e40
-??0CCreatureAction_GeneralInterruptedAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@VCCharString@@@Z	0087cf90	00858cc0
+??0CCreatureAction_GeneralInterruptedAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@VCCharString@@@Z	0087cf90	00858cc0
 ??0CCombatAction_ControlledStrafeJump@@QAE@ABV0@@Z	0085c360	0085c330
 ?IsCreatureValidForTask@CVillageTaskCarryCrate@@QBE_NABVCThing@@@Z	008614b0	00861530
 ?IsCreatureMoreAppropriateForTask@CVillageTaskCarryCrate@@QBE_NABVCThing@@@Z	00861530	00861670
@@ -14359,7 +14356,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0095aa60
 ?GetPPlayerManager@CAIStateGroup_HoverHornetQueenTakeDamage@@QAEPAVCPlayerManager@@XZ	008fcf90	0095aa60
 ?GetPPlayerManager@CAIStateGroup_HoverHornetQueen@@QAEPAVCPlayerManager@@XZ	008fcf90	0095b5a0
-?RegisterCombatant@CCombatManager@@QAEXPAVCThing@@0_N@Z	006edc50	0095b280
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABUCMessageEventFilter_IsLeaderDeath@@@Z	0095e6d0	0095e350
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	0095e350
 ??RCMessageEventFilter_IsMyDeadLeader@@QBE_NABVCMessageEvent@@@Z	006af3f0	0095e6d0
@@ -32970,7 +32966,6 @@ _kRadiansPerHz	012bed78	00c6c000
 ??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z	008ce100	0072caa0
 ??0CCombatAction_WillForcePushInto@@QAE@AAVCThingCreatureBase@@@Z	008c38b0	008c2810
 ?GetSubDef@CDefClassBase@@QBE_NAAUCMazeBattleDefPointer@@@Z	008c3510	008c2810
-?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z	006644f0	00858cc0
 ??$FindMostRecentDeed@VCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@@CTCCreatureOpinionOfHero@@QBEPBVCOpinionDeed@@ABVCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@PAJ_N@Z	006610c7	0092d060
 ?FRAMES_BETWEEN_CHECKING_IS_STILL_VALID@?A0xba3f3c5b@@3JA	0138d2d4	009580e0
 ?GetWorkspaceSize@CCompressorZlib@@SAJXZ	00a3a7d0	00996230
@@ -33804,8 +33799,8 @@ _time	00bfed22	008405f0
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCAICreatureWillPowerIndicatorDef@@@@@Z	008c5a50	008c44b0
 ??_7CCreatureAction_ScorpionCharge@@6B@	01281024	008c4ea0
 ??_7CCreatureAction_ScorpionChargeStrike@@6B@	01281184	008c4f50
-?ClearAttachments_006e0de0@CTCDParticleEmitter@@QAEXXZ	006e0de0	008c52c0
-?FinishAction@CCombatActionBase@@QAEXXZ	00859a20	008c52c0
+?Detach@CTCDParticleEmitter@@QAEXXZ	006e0de0	008c52c0
+?FinishAction@CCombatActionBase@@QAEXXZ	00859a20	008cf610
 ??0CCreatureAction_BanditKingStuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@J11@Z	008c94d0	008c8c30
 ??_7CCreatureAction_BanditKingUnstuck@@6B@	01281d9c	008c8c30
 ??0CCreatureAction_BanditKingUnstuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008c95b0	008c8f70
@@ -34970,8 +34965,7 @@ _z_inflateInit_	00c02310	00a3a840
 ??0CCreatureAction_DragonTakeOffIntoFlying@@QAE@PAVCThingCreatureBase@@ABUCVector3DList@@@Z	009533e0	00951b20
 ??1CCreatureAction_DragonTakeOffIntoFlying@@UAE@XZ	00953470	00951b20
 ?push_back@CVector3DList@@QAEXABVC3DVector@@@Z	0066e630	00951b20
-??0CCreatureAction_DragonRoar@@QAE@PAVCThing@@0@Z	0095cac0	0095b280
-?AIAction_CombatPerformActionAndWait@CAIStateGroupHoverHornetQueenTakeDamageMethods@@QAEJPAVCCreatureActionBase@@_N@Z	0097da40	0095b280
+??0CCreatureAction_WaspQueenLashOutAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0095cac0	0095b280
 ??_7CCreatureAction_BeetleLand@@6B@	01299734	00982c70
 ??0CPixelShader@@QAE@XZ	00a5ec00	0098ab00
 ??_7CShaderRenderManager@@6B@	0129a080	0098ab00
@@ -41370,3 +41364,10 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?RestoreState@CList@NUISystem@@UAEXAAUCListState@2@@Z	00536c64	0053ce97
 ?SetActionOnScrollUp@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0053ce97	0053ceae
 ?SetActionOnScrollDown@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0053ced4	0053ce97
+?Initialise@CCreatureAction_GeneralInterruptedAttack@@UAEXXZ	0087ca30	0087cf90
+?GetAnimationTransitionInTime@CCreatureAction_GeneralInterruptedAttack@@UBEJXZ	0087e520	0087cf90
+?Clone@CCreatureAction_GeneralInterruptedAttack@@UBEPAVCCreatureActionBase@@XZ	0087e710	0087cf90
+?Initialise@CCreatureAction_WaspQueenDie@@UAEXXZ	008c3e50	008c52c0
+?FrameUpdate@CCreatureAction_WaspQueenDie@@UAEXXZ	008c3f20	008c52c0
+?FinishAction@CCreatureAction_WaspQueenDie@@UAEXXZ	008c5370	008c52c0
+?HasFrameUpdate@CCreatureAction_WaspQueenDie@@UBE_NXZ	008c5b70	008c52c0

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0095b280	ACCEPT	?Update@CAIStateGroupHoverHornetQueenTakeDamageMethods@@QAEXXZ	?Update@CAIStateGroup_HoverHornetQueenTakeDamage@@UAEXXZ	port (BEH36 uHQ); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

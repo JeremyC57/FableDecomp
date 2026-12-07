@@ -1,8 +1,8 @@
 // Behaviour test for 0x008C52C0 CCreatureAction_WaspQueenDeath::FinishAction: runs the reconstructed body over stubbed
-// callees; checks the emitter guards and ClearAttachments, the base call and the WaspQueenDie(owner, 0) restart.
+// callees; checks the emitter guards and Detach (agent BEH36 uOB: the PDB name of 0x006E0DE0), the base call and the WaspQueenDie(owner, 0) restart.
 #include <cstdio>
 static int g_cleared = 0;
-class CTCDParticleEmitter { public: void ClearAttachments_006e0de0() { ++g_cleared; } };
+class CTCDParticleEmitter { public: void Detach() { ++g_cleared; } };
 class CThing { public:
     unsigned long m_interfaceBits28; CTCDParticleEmitter* m_pParticleEmitter; unsigned char m_flags91;
     bool GetTCParticleEmitter(CTCDParticleEmitter** out) { if (m_interfaceBits28 & 0x800) { *out = m_pParticleEmitter; return true; } return false; }
@@ -36,7 +36,7 @@ void CCreatureAction_WaspQueenDeath::FinishAction()
 {
     CTCDParticleEmitter* emitter;
     if (PEmitter.GetPItem() && !(PEmitter.GetPItem()->m_flags91 & 1) && PEmitter.GetPItem()->GetTCParticleEmitter(&emitter))
-        emitter->ClearAttachments_006e0de0();
+        emitter->Detach();
     CCombatActionBase::FinishAction();
     PCreature.GetPItem()->SetCurrentAction(CCreatureAction_WaspQueenDie(PCreature.GetPItem(), 0));
 }

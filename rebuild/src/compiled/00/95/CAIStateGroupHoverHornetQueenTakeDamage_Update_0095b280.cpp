@@ -1,134 +1,97 @@
 // CAIStateGroup_HoverHornetQueenTakeDamage::Update() -- advance the boss phase when ready; on a range attack hit within 90 frames of the last one, count it, and on the third register the target with the combat manager, mark the queen ready to attack and perform the dragon roar; terminate
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0095B280, length 352 bytes (+ int3 padding).
-// Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface, 0xad = CTCBoss, bit 13 of +0x34),
-//          CTCBoss::IsReadyForPhaseChange @ 0x007AEE90 / IncrementBossPhase @ 0x007AED20, CAIStateGroupBase::GetPWorld
-//          @ 0x008FCFC0, CWorld::GetWorldFrame @ 0x0049D870, CThingCreatureBase::GetCombatManager @ 0x00661ED0 /
-//          IsCombatant @ 0x00662410, CCombatManager::RegisterCombatant @ 0x006EDC50 / SetAttackerAsReadyToAttack
-//          @ 0x006EA450, CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CCreatureAction_DragonRoar ctor @ 0x0095CAC0
-//          (creature, target; ret 8), CAIStateGroupBase::AIAction_CombatPerformActionAndWait @ 0x0097DA40,
-//          ~CCombatActionBase @ 0x0062E900, CAIStateGroupBase::Terminate @ 0x008FCF40.
-// Shape: the boss lookup is the out-parameter GetInterface (miss path reads the never-written slot, which shares the
-//          key's home); the 0x114-byte action temporary fills the rest of the 0x118 frame.
-// Layout: engine/CAIStateGroup_HoverHornetQueenTakeDamage.h (bIsRangeAttack +0x1d, RangeAttackCount +0x20,
-//          FrameOfLastHit +0x24); PTarget (intelligent pointer) at +0x14 as in the landed IsRunnable 0x0095AA60.
-#include "fable_compiler.h"
-#define CAIStateGroup_HoverHornetQueenTakeDamage CAIStateGroup_HoverHornetQueenTakeDamageLayout
-#include "engine/CAIStateGroup_HoverHornetQueenTakeDamage.h"
-#undef CAIStateGroup_HoverHornetQueenTakeDamage
-
-class CWorld;
-class CAIStateGroupBase
-{
-public:
-    void Terminate();   // 0x008FCF40
-protected:
-    CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
-};
-class CAIStateGroup_EnemyCreatureBase : public CAIStateGroupBase
-{
-public:
-};
-class CAIStateGroup_HoverMovementBase : public CAIStateGroup_EnemyCreatureBase
-{
-public:
-};
-class CAIStateGroup_HoverHornetQueenTakeDamage : public CAIStateGroup_HoverMovementBase, public CAIStateGroup_HoverHornetQueenTakeDamageLayout
-{
-};
-
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CCombatManager;
-// Naming (NF481 gen): 0x00662410 ?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ (was ?IsCombatant@CThing@@QAE_NXZ, MEMBER)
-class CThingCreatureBase { public: bool IsInMeleeAsAttacker(void) const; };  // NF481: PDB declaration (bodiless, r3)
-class CThing { public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                 // +0x44
-    CCombatManager* GetCombatManager();         // 0x00661ED0
-    bool IsCombatant();                         // 0x00662410
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingCreatureBase;   // NF34: the PDB parameter type (no layout needed)
-class CCombatManager { public:
-    void RegisterCombatant(CThing* creature, CThing* target, bool flag);   // 0x006EDC50
-    void SetAttackerAsReadyToAttack(const CThingCreatureBase& attacker, bool ready);   // 0x006EA450 (NF34: Ego_r + FableWin ?SetAttackerAsReadyToAttack@CCombatManager@@QAEXABVCThingCreatureBase@@_N@Z)
-};
-class CTCBoss { public:                                // interface 0xad
-    bool IsReadyForPhaseChange() const;               // 0x007AEE90
-    void IncrementBossPhase();                  // 0x007AED20
-};
-class CWorld { public:
-    unsigned char _pad[0x4c];
-    CCombatManager* PCombatManager;             // +0x4c
-    static long __fastcall GetFrame();                // 0x0049D870 (static: the world pointer is evaluated and dropped)
-};
-class CBaseObject;
+// Leaf: ?Update@CAIStateGroup_HoverHornetQueenTakeDamage@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0095B280, length 352 bytes (+ int3 padding); virtual slot 12 of the class vftable.
+// Port (agent BEH36 uHQ, 2026-12-07): the row-local CAIStateGroupBase / CThing / CCombatManager / CTCBoss / CWorld / CAIBrain / action models and the
+// made-up CAIStateGroupHoverHornetQueenTakeDamageMethods class replaced by the shared headers (the landed 0x0095A3B0 OnReplace configuration of
+// CAIStateGroup_HoverHornetQueenTakeDamage.h `_VIRTUAL_MODEL`, the 0x0093E5E0 AI preamble, the 0x00858CC0 / 0x0087E710 action preamble). Self
+// ?Update@CAIStateGroup_HoverHornetQueenTakeDamage@@UAEXXZ (Ego_r + FableWin; was the stand-in ...Methods@@QAEXXZ). Callees, all PDB spellings:
+// GetTC<CTCBoss> inline (TCI_BOSS 173: bit 13 of +0x34, LowerBound 0x0040F020; the miss path keeps the unwritten local, as retail),
+// CTCBoss::IsReadyForPhaseChange 0x007AEE90 / IncrementBossPhase 0x007AED20, CAIStateGroupBase::GetWorld 0x008FCFC0, CWorld::GetFrame 0x0049D870
+// (static: the world is evaluated and dropped), CThingCreatureBase::GetCombatManager 0x00661ED0 / IsInMeleeAsAttacker 0x00662410,
+// ?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z 0x006EDC50 (was the made-up PAVCThing form), CWorld's inline combat
+// manager (+0x4C) ::SetAttackerAsReadyToAttack 0x006EA450, ??0CCreatureAction_WaspQueenLashOutAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+// 0x0095CAC0 (was the made-up DragonRoar; new add-only opt-in `_CTOR`), the protected
+// ?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCombatActionBase@@_N@Z 0x0097DA40, ~CCombatActionBase 0x0062E900,
+// CAIStateGroupBase::Terminate 0x008FCF40. The state group's target is the EnemyCreatureBase PTargetThing (+0x14).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAISTATEGROUPBASE_COMBATPERFORMACTION
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE
+#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_VSLOTS
+#define FABLE_RETAIL_CAISTATEGROUP_HOVERMOVEMENTBASE_MOVETOPOSANDFACEPOS
+#define FABLE_RETAIL_CAISTATEGROUP_HOVERHORNETQUEENTAKEDAMAGE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_COMBATMANAGER
+#define FABLE_RETAIL_CCOMBATMANAGER
+#define FABLE_RETAIL_CCOMBATMANAGER_SETATTACKERREADY
+#define FABLE_RETAIL_CTCBOSS_EFFECTS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTION_WASPQUEENLASHOUTATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_WASPQUEENLASHOUTATTACK_CTOR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_KRAKEN_ROAR
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
 #include "engine/CIntelligentPointer.h"
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-class CCreatureActionBase { public:
-    virtual ~CCreatureActionBase();             // vptr +0x00 (Ego_r.pdb ??1CCreatureActionBase@@UAE@XZ: virtual)
-    unsigned char _body[0xa4];                  // +0x04..+0xa7
-};
-class CCombatActionBase : public CCreatureActionBase { public:
-    unsigned char _combat[0x6c];                // +0xa8..+0x113
-    virtual ~CCombatActionBase();               // 0x0062E900 (NF181 q4411: virtual, Ego_r.pdb / FableWin.pdb ??1CCombatActionBase@@UAE@XZ)
-};
-class CCreatureAction_DragonRoar : public CCombatActionBase { public:
-    CCreatureAction_DragonRoar(CThing* creature, CThing* target);   // 0x0095CAC0
-};
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CWorld.h"
+#include "engine/CCombatManager.h"
+#include "engine/CTCBoss.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_WaspQueenLashOutAttack.h"
+#include "engine/CAIStateGroup_HoverHornetQueenTakeDamage.h"
 
-struct CAIStateGroupHoverHornetQueenTakeDamageMethods : CAIStateGroup_HoverHornetQueenTakeDamage {
-    CAIBrain* Brain() const { return *(CAIBrain* const*)_pad_0x04; }
-    CThing* GetCreature() const { return Brain()->PCreature; }
-    CBaseIntelligentPointer& PTarget() { return *(CBaseIntelligentPointer*)_pad_0x14; }
-    long AIAction_CombatPerformActionAndWait(CCreatureActionBase* action, bool wait);   // 0x0097DA40
-    void Update();
-};
-
-void CAIStateGroupHoverHornetQueenTakeDamageMethods::Update()
+void CAIStateGroup_HoverHornetQueenTakeDamage::Update()
 {
-    CTCBoss* boss;
-    GetCreature()->GetInterface(&boss, 0xad);
-    if (boss->IsReadyForPhaseChange())
-        boss->IncrementBossPhase();
+    CTCBoss* ptc_boss;
+    GetCreature().GetTC(TCI_BOSS, &ptc_boss);
+    if (ptc_boss->IsReadyForPhaseChange())
+        ptc_boss->IncrementBossPhase();
     if (bIsRangeAttack) {
-        long elapsed = GetWorld().GetFrame() - FrameOfLastHit;
+        long frames_since_last_hit = GetWorld().GetFrame() - FrameOfLastHit;
         FrameOfLastHit = GetWorld().GetFrame();
-        if (elapsed < 90) {
+        if (frames_since_last_hit < 90) {
             if (++RangeAttackCount >= 3) {
-                CCombatManager* combat = GetCreature()->GetCombatManager();
-                if (!reinterpret_cast<const CThingCreatureBase*>(GetCreature())->IsInMeleeAsAttacker()) {
-                    CThing* creature = GetCreature();
-                    combat->RegisterCombatant(creature, ((CThing*)PTarget().GetPItem()), true);
+                CCombatManager& combat_manager = GetCreature().GetCombatManager();
+                if (!GetCreature().IsInMeleeAsAttacker()) {
+                    CThingAICreature& creature = GetCreature();
+                    combat_manager.RegisterCombatant(creature, *PTargetThing, true);
                 }
-                if (reinterpret_cast<const CThingCreatureBase*>(GetCreature())->IsInMeleeAsAttacker()) {
-                    CThing* creature = GetCreature();
-                    CWorld* world = &GetWorld();
-                    world->PCombatManager->SetAttackerAsReadyToAttack(*(const CThingCreatureBase*)creature, true);
+                if (GetCreature().IsInMeleeAsAttacker()) {
+                    CThingAICreature& creature = GetCreature();
+                    GetWorld().GetCombatManager().SetAttackerAsReadyToAttack(creature, true);
                 }
-                CThing* creature = GetCreature();
-                AIAction_CombatPerformActionAndWait(&CCreatureAction_DragonRoar(creature, ((CThing*)PTarget().GetPItem())), false);
+                CThingAICreature& creature = GetCreature();
+                AIAction_CombatPerformActionAndWait(CCreatureAction_WaspQueenLashOutAttack(creature, *PTargetThing), false);
                 Terminate();
                 return;
             }

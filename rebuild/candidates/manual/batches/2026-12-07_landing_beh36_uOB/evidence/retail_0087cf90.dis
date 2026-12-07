@@ -1,0 +1,27 @@
+87cf90:	sub    esp,0x8
+87cf93:	mov    edx,DWORD PTR [esp+0xc]
+87cf97:	xor    eax,eax
+87cf99:	push   esi
+87cf9a:	mov    DWORD PTR [esp+0x4],eax
+87cf9e:	mov    DWORD PTR [esp+0x8],eax
+87cfa2:	lea    eax,[esp+0x4]
+87cfa6:	push   eax
+87cfa7:	mov    esi,ecx
+87cfa9:	mov    ecx,DWORD PTR [esp+0x18]
+87cfad:	push   0xc8
+87cfb2:	push   ecx
+87cfb3:	push   edx
+87cfb4:	mov    ecx,esi
+87cfb6:	call   0x857f30
+87cfbb:	lea    eax,[esp+0x18]
+87cfbf:	push   eax
+87cfc0:	mov    ecx,esi
+87cfc2:	mov    DWORD PTR [esi],0x1277a14
+87cfc8:	call   0x8574d0
+87cfcd:	lea    ecx,[esp+0x18]
+87cfd1:	call   0x99eae0
+87cfd6:	mov    eax,esi
+87cfd8:	pop    esi
+87cfd9:	add    esp,0x8
+87cfdc:	ret    0xc
+87cfdf:	int3

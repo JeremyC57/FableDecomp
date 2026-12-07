@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?IsAbleToMove@@YI_NPAVCThing@@@Z	0085f3e0	009212c0	agent BEH36 uMF: 0x009212C0 (the last emitter since the beh35 uMB rewitness) now binds ?IsAbleToMove@NCreatureMode@@YI_NABVCThing@@@Z (bound, witness 00714370); grep finds no other landed declaration of the global pointer form
+delete	?RemoveMovementBlockingModes@@YIXPAVCThing@@@Z	0085f600	009212c0	agent BEH36 uMF: as above; ?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z (bound, witness 00714370)

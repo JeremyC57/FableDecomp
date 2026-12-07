@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	?Initialise@CCreatureAction_GeneralInterruptedAttack@@UAEXXZ	0087ca30	0087cf90	HP26 slot witness: ??_7CCreatureAction_GeneralInterruptedAttack@@6B@ slot 12 emitted by landed row 0087cf90 (self; target agree_pdb)
+add	?GetAnimationTransitionInTime@CCreatureAction_GeneralInterruptedAttack@@UBEJXZ	0087e520	0087cf90	HP26 slot witness: ??_7CCreatureAction_GeneralInterruptedAttack@@6B@ slot 8 emitted by landed row 0087cf90 (self; target agree_pdb)
+add	?Clone@CCreatureAction_GeneralInterruptedAttack@@UBEPAVCCreatureActionBase@@XZ	0087e710	0087cf90	HP26 slot witness: ??_7CCreatureAction_GeneralInterruptedAttack@@6B@ slot 11 emitted by landed row 0087cf90 (self; target agree_pdb)
+add	?Initialise@CCreatureAction_WaspQueenDie@@UAEXXZ	008c3e50	008c52c0	HP26 slot witness: ??_7CCreatureAction_WaspQueenDie@@6B@ slot 12 emitted by landed row 008c52c0 (self; target agree_pdb)
+add	?FrameUpdate@CCreatureAction_WaspQueenDie@@UAEXXZ	008c3f20	008c52c0	HP26 slot witness: ??_7CCreatureAction_WaspQueenDie@@6B@ slot 56 emitted by landed row 008c52c0 (self; target agree_pdb)
+add	?FinishAction@CCreatureAction_WaspQueenDie@@UAEXXZ	008c5370	008c52c0	HP26 slot witness: ??_7CCreatureAction_WaspQueenDie@@6B@ slot 4 emitted by landed row 008c52c0 (self; target agree_pdb)
+add	?HasFrameUpdate@CCreatureAction_WaspQueenDie@@UBE_NXZ	008c5b70	008c52c0	HP26 slot witness: ??_7CCreatureAction_WaspQueenDie@@6B@ slot 81 emitted by landed row 008c52c0 (other_spelling; target rtti_identified)

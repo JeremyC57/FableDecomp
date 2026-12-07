@@ -1,0 +1,2 @@
+run	address	kind	note
+uMF	009212c0	partial port	the two NCreatureMode helpers onto NCreatureMode.h (namespace, by reference); other helper models row-local as HEAD (headers non-strict as HEAD)

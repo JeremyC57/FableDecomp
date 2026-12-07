@@ -1,0 +1,6 @@
+run	address	kind	note
+uOB	00858cc0	port	row-local models -> shared headers; binds SetCurrentAction(const CCreatureActionBase&), CCreatureActionBase::OnBlowBlocked and the PDB ctor; self unchanged
+uOB	0087cf90	port+respell	??0CCreatureAction_GeneralInterruptedAttack PAV/PAV (stand-in) -> AAV/AAV (Ego_r + FableWin) on shared headers
+uOB	008c52c0	port+respell	?FinishAction@CCreatureAction_WaspQueenDeath QAE (stand-in) -> UAE (Ego_r + FableWin); binds Detach (was ClearAttachments_006e0de0)
+uHQ	0095b280	port+respell	?Update@...Methods@@QAEXXZ (made-up class) -> ?Update@CAIStateGroup_HoverHornetQueenTakeDamage@@UAEXXZ; binds RegisterCombatant / LashOutAttack ctor / AIAction PDB forms
+uMF	009212c0	partial port	the two NCreatureMode helpers onto NCreatureMode.h (namespace, by reference); other helper models row-local as HEAD (headers non-strict as HEAD)

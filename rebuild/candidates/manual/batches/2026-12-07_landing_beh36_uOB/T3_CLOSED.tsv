@@ -1,0 +1,3 @@
+source	address	unit	reason
+nf314	0x008C52C0	port	NF314 entry 76: the fix changes the CCreatureAction_WaspQueenDie vtable the row emits
+nf324	0x00858CC0	held	00858cc0 table binder of 0x006927F0 still references ?CreatureOnBlowBlocked@CCombatActionBase@@QAEX_N@Z; NF324 landed the self on its virtual PDB spelling, so this caller needs a respell (binder route)

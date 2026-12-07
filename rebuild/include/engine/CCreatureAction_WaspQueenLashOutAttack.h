@@ -30,9 +30,14 @@ public:
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x0095CB30 ?IsToFaceTargetAtStart@CCreatureAction_WaspQueenLashOutAttack@@UBE_NXZ
     virtual bool IsToRetainSafeDistance() const;                          // slot 81 0x0095CB20 ?IsToRetainSafeDistance@CCreatureAction_WaspQueenLashOutAttack@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_WASPQUEENLASHOUTATTACK_CTOR
+    // Opt-in (agent BEH36 uHQ, 2026-12-07; declaration only, no layout change): Ego_r + FableWin
+    // ??0CCreatureAction_WaspQueenLashOutAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (retail 0x0095CAC0, landed; `ret 8`).
+    CCreatureAction_WaspQueenLashOutAttack(CThingCreatureBase& creature, CThing& target);
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_WaspQueenLashOutAttack) == 0x114);
+FABLE_STATIC_ASSERT_AT(35, sizeof(CCreatureAction_WaspQueenLashOutAttack) == 0x114);   // pinned (BEH36 uHQ): the CTOR opt-in moved its line
 #else
 #pragma pack(push, 1)
 class CCreatureAction_WaspQueenLashOutAttack {

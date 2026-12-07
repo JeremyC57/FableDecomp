@@ -1259,7 +1259,6 @@ nf314	0x0099E960	port (census)	census: stand-in classes CCharStringCmp / Str / C
 nf314	0x00697E20	port	0x00698D10 binds a stand-in parameter struct; 0x00699970 is an NF313 witness; 0x0069E3D0 the wrong class.
 nf314	0x009D2110	port	stand-ins (CFilenameVector, a free CInner_dtor, CSmallFilenameVector); census SAMECLS was a parse artefact.
 nf314	0x004E1437	port	NF314 entry 66: a virtual ~CTCBase in the local model makes the row emit the CTCKraken vtable (DIFFER 94v88)
-nf314	0x008C52C0	port	NF314 entry 76: the fix changes the CCreatureAction_WaspQueenDie vtable the row emits
 nf314	0x00717AA0	port	NF314 entry 73: the namespace re-scope renames an implicit base destructor onto a non-PDB spelling (NF307 D1)
 nf315	0x00738980	port	ENTRIES line 15: 0x00738F90 (`T**` -> `const T**`, local -> pointer-to-const) is byte-equal in .text but the compiler-emitted `/alternatename` line of the member-template declaration changes with it (evidence/drectve_00738f90.txt): a .drectve change is T3 (prefix; NF303 Q2). Reverted, locks released. 0x00733950 NF312 witness; 0x00734570 / 0x00738F30 / 0x00738C90 bind the made-up GetComboDef: T3
 nf315	0x004C2E90	port	ENTRIES line 17: 0x004C3360 binds the free fastcall stand-in @SymbolPair_Dtor@4 (in neither PDB) for a member destructor: T3; 0x00BD9250 is in T3_PORT_QUEUE
@@ -2374,7 +2373,6 @@ nf324	0x00BE8DC0	port	00be8dc0 skipped-port ?IsPatch@CLandscapeBackgroundPatch@@
 nf324	0x00BF6B40	held	00bf6b40 skipped-held ?RelocateData@CLandscapeBackgroundTreeNode@@EAEXJPAX0J@Z triage (switch): model: engine/CLandscapeBackgroundTreeNode.h declares RelocateData only under #if FABLE_RETAIL_LANDSCAPE_BACKGROUND_TREE_NODE_PASS22,
 nf324	0x00BF8CC0	port	00bf8cc0 skipped-port ?IsPatch@CLandscapeBackgroundSubNodeSplitBranch@@UAE_NXZ triage (header): model: engine/CLandscapeBackgroundSubNodeSplitBranch.h does not declare IsPatch (add-only opt-in)
 nf324	0x00BF8CD0	port	00bf8cd0 skipped-port ?RelocateData@CLandscapeBackgroundSubNodeSplitBranch@@UAEXJPAX0J@Z triage (header): model: engine/CLandscapeBackgroundSubNodeSplitBranch.h does not declare RelocateData (add-only opt-in)
-nf324	0x00858CC0	held	00858cc0 table binder of 0x006927F0 still references ?CreatureOnBlowBlocked@CCombatActionBase@@QAEX_N@Z; NF324 landed the self on its virtual PDB spelling, so this caller needs a respell (binder route)
 nf324	0x00B47980	held	00b47980 table binder of 0x00BACDA0 still references ?FrameEnd@CEnginePrimitiveManager@@QAEXXZ; NF324 landed the self on its virtual PDB spelling, so this caller needs a respell (binder route)
 nf326	0x004AA840	port	004aa840 skipped-port ??1CScriptThing@@UAE@XZ binders bind ~CScriptThing through stand-in classes (CScriptThingCopy / CScriptThingParam / CScriptThingRuntime / ScriptMethods / ScriptThingCopy) or the non-virtual QAE form (
 nf326	0x004ABE90	port	004abe90 skipped-port ??0CScriptThing@@QAE@ABV0@@Z binders bind the copy constructor through stand-in classes (CAliveScriptThing, CElement12_004abe90, CScriptThingCopy, CScriptThingRetail, CScriptThingStored, CScriptThing_
