@@ -1,0 +1,6 @@
+pk_all on HEAD's 0x009D87F0 object (orig source compiled the vland way), worktree bindings:
+# leaf ?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z  source_a=yes  
+NEQ	NEQ	004861df	b	pickany	25	24	n	n	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z
+symeq HEAD v run object:
+7d3a9990b09c insns=9 h87f0.obj
+7d3a9990b09c insns=9 n87f0.obj

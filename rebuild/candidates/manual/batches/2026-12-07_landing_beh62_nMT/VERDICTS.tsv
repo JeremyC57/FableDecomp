@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+009d8690	MicroThread	RELOCATION_MATCH	strict headers + strict leaf, test PASS, no WARN; plain C++ (the lea ebx,[ebx+0] is VC7.1 loop-head padding); references _PActiveScript (run uMT's spelling, land uMT first)	none

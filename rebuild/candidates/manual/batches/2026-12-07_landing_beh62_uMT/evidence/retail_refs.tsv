@@ -1,0 +1,5 @@
+ref_insn	function	mnemonic	landed
+0x009D8620	0x009d8620	mov    eax,ds:0x13ca894	no
+0x009D8690	0x009d8690	mov    ecx,DWORD PTR ds:0x13ca894	no
+0x009D8818	0x009d87f0	mov    DWORD PTR ds:0x13ca894,ebx	yes
+0x009D8890	0x009d8890	cmp    DWORD PTR ds:0x13ca894,ecx	yes

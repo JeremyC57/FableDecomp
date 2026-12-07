@@ -5088,7 +5088,7 @@ va	section	kind	evidence
 0x013CA868	.data	bound	?s_allocationFlags@CBankFileAsync@@2KA (witness 009d5240)
 0x013CA86C	.data	bound	?g_tree_013ca86c@@3UCRetailTree_node0x28@@A (witness 012240c0)
 0x013CA878	.data	bound	?LogFile@NProfileTimer@@3VCDiskFileWin32@@A (witness 01224100)
-0x013CA894	.data	bound	?g_pActiveMicroThread@MicroThread@@3PAVMicroThreadInfo@1@A (witness 009d8890)
+0x013CA894	.data	bound	_PActiveScript (witness 009d87f0)
 0x013CA898	.data	bound	?PGlobalStackPointer@MicroThread@@3PAEA (witness 009d87f0)
 0x013CA89C	.data	bound	?g_stackSize@MicroThread@@3KA (witness 009d86b0)
 0x013CA8A0	.data	bound	?g_pStackTop@MicroThread@@3PAEA (witness 009d86b0)

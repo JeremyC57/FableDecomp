@@ -1,0 +1,3 @@
+address	wrong_landed_spelling	right_spelling	sources	status
+013ca8a0	?StackTop@MicroThread@@3PAEA (0x009D87F0) || ?g_pStackTop@MicroThread@@3PAEA (0x009D86B0): a split, neither in a PDB set	PScriptStackTop (Ego_d S_LDATA32 order PActiveScript / PGlobalStackPointer / ThreadStackSize / PScriptStackTop / PScriptStackTopWithChecksum = 0x013CA894..0x013CA8A4)	Ego_d order only (2026-11-18 egod_asm_009d8650 README: do not respell on order alone)	open, not in uMT
+009d88b0	?MicroThreadDetails_scalar_deleting_destructor@@YIPAXPAUMicroThreadDetails@@HI@Z (made-up free-function self)	??_GMicroThreadDetails@MicroThread@@UAEPAXI@Z	FableWin 0x02F6D620 + vftable 0x0129B938 slot 2 (Ego_r 0x00B2BC10 has the ??_E form)	open, not in uMT

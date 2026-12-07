@@ -12,7 +12,8 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 713 new tier-1 / 1b rows and 1,066 respells / ports (latest: DEF52's
+- **Landed so far (2026-12-06):** 714 new tier-1 / 1b rows and 1,068 respells / ports (latest: BEH62's
+  MicroThreadReturn with 0x013CA894 respelt to Ego_d's PActiveScript; tier 1 has 7 rows left (agree_pdb 34,095); DEF52's
   EBOOL ??_G respell with its five definers and 19 CActionParam inline-dtor ports (agree_pdb 34,095); BEH61's
   MeleeCombatNearby2 / CalextestData / JackOfBladesStage3 Allocs with 3 slot respells; tier 1 has 8 rows left (agree_pdb 34,094); DEF51's
   implicit ~CSubDefClassBase default (Q50-1, four opt-out rows as debt) and 0x0054A480 respelt to CActionParamFloat (agree_pdb 34,093); BEH60's
@@ -118,8 +119,8 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
 - **Running:** DEF53 (brief `BRIEF_DEF53.md`, the naming lane): the Q50-2 binding preconditions, then the binding under the
   reachability rule (Q52-2), then the `PRIORITY def53` / `def52` lines.
-  BEH62 (brief `BRIEF_BEH62.md`; owner: "one on naming, one on the 58"): the 8 tier-1 rows left (`$S/w23/tier1_left.tsv`):
-  0x009D8690 (R56-4, ruled), PerformAction, the class-unit respells, 0x00900D9E, 0x00EE9450.
+  BEH63 (brief `BRIEF_BEH63.md`; owner: "one on naming, one on the 58"): the 7 tier-1 rows left (`$S/w23/tier1_left.tsv`):
+  PerformAction (BEH62's census), the class-unit respells, 0x00900D9E, 0x00EE9450.
 - **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,
   relocations included, to one a landed object already carries (RN-DEF6-1, RN-DEF3-4, RN-DEF4-2); a leaf-referenced NEQ copy holds a row
   even for a spelling-only change (RN-W2B-1, RN-DEF3-1, RN-DEF4-1). land_check `land` writes rows before TABLE_CHANGES (GOTCHAS). Every `??_7` a row emits, base vftables

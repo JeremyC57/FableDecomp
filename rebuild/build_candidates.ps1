@@ -411750,6 +411750,13 @@ $catalog = @(
         TestSource = '00/90/CAIStateGroupJackOfBladesStage3_Alloc_009032bc_test.cpp'
         PassPattern = '009032bc_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '009d8690'
+        Module = 'MicroThread'
+        Source = '00/9d/MicroThread_MicroThreadReturn_009d8690.cpp'
+        TestSource = '00/9d/MicroThread_MicroThreadReturn_009d8690_test.cpp'
+        PassPattern = '009d8690_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

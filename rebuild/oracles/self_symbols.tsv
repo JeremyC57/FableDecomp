@@ -18050,7 +18050,7 @@ address	symbol	status	leaf_given
 009d8640	?DeleteData@@YIXPAUIDataHolder@@@Z	MATCH	DeleteData
 009d86b0	?SetStack@MicroThread@@YIXPAEK@Z	RELOCATION_MATCH	SetStack
 009d8710	?CreateMicroThread@MicroThread@@YIPAVMicroThreadInfo@1@P6AXPAX@Z0@Z	RELOCATION_MATCH	CreateMicroThread
-009d8890	?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ	RELOCATION_MATCH	MicroThreadStackSize
+009d8890	?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ	RELOCATION_MATCH	?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ
 009d88b0	?MicroThreadDetails_scalar_deleting_destructor@@YIPAXPAUMicroThreadDetails@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 009d8c10	??0CUnattributed_009d8c10@@QAE@XZ	RELOCATION_MATCH	InitWideStringAndCountedPointerAt14
 009d8c30	?CompareQuickDrawTriDepth@@YAHPBX0@Z	MATCH	?CompareQuickDrawTriDepth@
@@ -29480,3 +29480,5 @@ address	symbol	status	leaf_given
 00626750	?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
 00627be0	?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z	RELOCATION_MATCH	?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISystem@@AAJPAV23@@Z
 00628000	?Activate@CTCQuickAccessMenu@@QAEXXZ	RELOCATION_MATCH	?Activate@CTCQuickAccessMenu@@QAEXXZ
+009d87f0	?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z	RELOCATION_MATCH	?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z
+009d8690	?MicroThreadReturn@MicroThread@@YIXXZ	RELOCATION_MATCH	?MicroThreadReturn@MicroThread@@YIXXZ

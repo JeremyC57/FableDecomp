@@ -1,0 +1,3 @@
+address	change	note
+009d8890	class key of MicroThreadDetails struct -> class (PDB ?AV); the referenced global extern MicroThreadInfo* g_pActiveMicroThread -> TU-static MicroThreadDetails* PActiveScript; // Leaf: line added	uMT, RELOCATION_MATCH, bytes unchanged
+009d87f0	TU-static ActiveThread (MicroThreadInfo*) -> PActiveScript (MicroThreadDetails*, the Ego_d type)	uMT, disassembly identical to HEAD

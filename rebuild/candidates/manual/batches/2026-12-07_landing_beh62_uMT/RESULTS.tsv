@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+009d8890	ACCEPT	?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ	?MicroThreadStackSize@MicroThreadDetails@MicroThread@@UBEIXZ	agent BEH62 uMT (R56-4): 0x013CA894 respelt to Ego_d S_LDATA32 PActiveScript (TU-static, _PActiveScript); bytes unchanged; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+009d87f0	ACCEPT	?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z	?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z	agent BEH62 uMT (R56-4): 0x013CA894 respelt to Ego_d S_LDATA32 PActiveScript (TU-static, _PActiveScript); bytes unchanged; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

@@ -11,7 +11,7 @@ struct ByteVector {
 };
 struct Info { bool Dead; ByteVector Stack; };
 static unsigned char g_stack[128];
-static Info* ActiveThread;
+static Info* PActiveScript;
 static unsigned char* PGlobalStackPointer;
 static unsigned char* StackTop = g_stack + 128;
 static void RestoreStack(ByteVector& s) { PGlobalStackPointer = StackTop - s.size(); std::memmove(PGlobalStackPointer, s.begin(), s.size()); }
@@ -20,11 +20,11 @@ static void MicroThreadSleep()
 {
     // the thread runs: it checks its image is in place, pushes 4 bytes, and may die
     PGlobalStackPointer -= 4; PGlobalStackPointer[0] = 0xAA; PGlobalStackPointer[3] = 0xBB;
-    if (ActiveThread->Stack.size() == 6) ActiveThread->Dead = true;
+    if (PActiveScript->Stack.size() == 6) PActiveScript->Dead = true;
 }
 static bool SwitchToMicroThread(Info* info)
 {
-    ActiveThread = info;
+    PActiveScript = info;
     RestoreStack(info->Stack);
     MicroThreadSleep();
     PreserveStack(info->Stack);
@@ -34,7 +34,7 @@ int main()
 {
     Info t; t.Dead = false; t.Stack.n = 2; t.Stack.buf[0] = 1; t.Stack.buf[1] = 2;
     bool alive = SwitchToMicroThread(&t);
-    if (!alive || ActiveThread != &t || t.Stack.size() != 6 || t.Stack.buf[0] != 0xAA || t.Stack.buf[3] != 0xBB
+    if (!alive || PActiveScript != &t || t.Stack.size() != 6 || t.Stack.buf[0] != 0xAA || t.Stack.buf[3] != 0xBB
         || t.Stack.buf[4] != 1 || t.Stack.buf[5] != 2) { std::printf("009d87f0_TEST FAIL\n"); return 1; }
     alive = SwitchToMicroThread(&t);             // size 6 on entry: the simulated thread dies
     if (alive || t.Stack.size() != 10 || t.Stack.buf[8] != 1) { std::printf("009d87f0_TEST FAIL\n"); return 1; }

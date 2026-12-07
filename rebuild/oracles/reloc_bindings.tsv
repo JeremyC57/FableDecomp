@@ -14278,7 +14278,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?find@CStringMap@@QAEPAUSStringNode@@ABVCCharString@@@Z	0042b467	009d4f90
 ?AddString@CDefStringTable@@QAEJABVCCharString@@@Z	009d4f90	009d5080
 ?OpenFileReadWrite@CBankFile@@UAEXABVCWideString@@KK@Z	009d1160	009d5200
-?g_pActiveMicroThread@MicroThread@@3PAVMicroThreadInfo@1@A	013ca894	009d8890
 ?Draw2DLine@CRenderManager2D@@QAE_NABVC2DVector@@0ABVCRGBColour@@K@Z	009dd960	009de140
 ?GetFontInfo@CFontDataBank@@QBEPAVCFontDataBankEntry@@K@Z	00a635e0	009e2ba0
 ?GetFontInfo@CStreamingFontDataBank@@QBEPAVCStreamingFontDataBankEntry@@K@Z	00a5f090	009e2c10
@@ -18958,7 +18957,7 @@ _drftf1@20	00c98e80	00c9bc10
 ??0C2DBoxI@@QAE@ABVC2DCoordI@@J@Z	00434740	007881ad
 ?PGlobalStackPointer@MicroThread@@3PAEA	013ca898	009d87f0
 ?StackTop@MicroThread@@3PAEA	013ca8a0	009d87f0
-_ActiveThread	013ca894	009d87f0
+_PActiveScript	013ca894	009d87f0
 ??0CFrontendGameComponent@@QAE@AAVCGame@@ABVCFrontendGameComponentInit@@@Z	00496070	0049dcc0
 ??0CVsyncCallbackTimerInfo@@QAE@XZ	009f7020	009f7050
 ?g_VsyncCPUFrameCount@@3JA	013cb4f0	009f7050
