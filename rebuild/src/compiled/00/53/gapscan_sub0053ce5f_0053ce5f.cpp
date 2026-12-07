@@ -1,10 +1,15 @@
-// Member getter at this+0x1d8. __fastcall this=ecx. pack(1) keeps the field at
-// the retail byte offset (natural alignment would shift an odd one).
-#pragma pack(push,1)
-struct T {
-    char pad[0x1d8];
-    int field;
-    int Get();
-};
-#pragma pack(pop)
-int T::Get() { return this->field; }
+// NUISystem::CList::GetScrollBar() -- the scroll bar component
+// Leaf: ?GetScrollBar@CList@NUISystem@@UAEPAVCComponent@2@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0053CE5F, 7 bytes; CList TU (size-optimised): `mov eax,[ecx+1D8h] ; ret`. Slot 175 of ??_7CList@NUISystem@@6BCUIInterface@1@@
+//   (0x012462E4; engine/NUISystem_CList.h PDB slot order, landing def27_lr evidence/MIVT.txt).
+// Names: ?GetScrollBar@CList@NUISystem@@UAEPAVCComponent@2@XZ (Ego_r + FableWin name sets). Was: ?Get@T@@QAEHXZ (a row-local model); now the shared header
+//   engine/NUISystem_CList.h (FABLE_RETAIL_CLIST: retail sizeof 0x1FC; members from +0x1C8 sit at retail offsets only with it).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CLIST
+#pragma optimize("s", on)
+#include "engine/NUISystem_CList.h"
+namespace NUISystem {
+CComponent* CList::GetScrollBar() { return PScrollBar; }
+}

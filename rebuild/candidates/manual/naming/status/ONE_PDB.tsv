@@ -2775,7 +2775,7 @@ address	set	witnessed_by_other_row	symbol
 0080dec0	fablewin	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
 0080e1a0	fablewin	n	??0?$CIntelligentPointer@VCThing@@@@QAE@ABV0@@Z
 00811ce0	fablewin	n	?GetType@CEventReceivedItem@NEntityEvents@@UBE?AW4EEventType@2@XZ
-00811cf0	fablewin	n	?GetType@CEventSoldItem@NEntityEvents@@UBE?AW4EEventType@2@XZ
+00811cf0	fablewin	y	?GetType@CEventSoldItem@NEntityEvents@@UBE?AW4EEventType@2@XZ
 00811eb0	fablewin	n	?GetType@CEventKilledCreature@NEntityEvents@@UBE?AW4EEventType@2@XZ
 00811ee0	fablewin	n	?GetType@CEventPerformedSpecialAbility@NEntityEvents@@UBE?AW4EEventType@2@XZ
 00812100	fablewin	n	?GetType@CEventShownItem@NEntityEvents@@UBE?AW4EEventType@2@XZ

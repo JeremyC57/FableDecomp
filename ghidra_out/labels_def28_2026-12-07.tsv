@@ -1,0 +1,22 @@
+address	name	evidence
+005362f2	NUISystem::CList::AreThereAnyDeletions	Landed self (PDB), landing_def28_cs
+0053633e	NUISystem::CList::ScrollToLastChild	Landed self (PDB), landing_def28_cs
+00536b22	NUISystem::CList::ExecuteActions	Landed self (PDB), landing_def28_cs
+005383a4	NUISystem::CList::AddChildDynamically	Landed self (PDB), landing_def28_cs
+0053843b	NUISystem::CList::AddNonScrollingChild	Landed self (PDB), landing_def28_cs
+00538465	NUISystem::CList::AddNonScrollingChildDynamically	Landed self (PDB), landing_def28_cs
+0053cdc3	NUISystem::CList::GetSelectedChild	Landed self (PDB), landing_def28_cs
+0053cde1	NUISystem::CList::GetAlphaOffset	Landed self (PDB), landing_def28_cs
+0053cde8	NUISystem::CList::SetLastInputTimeToBeNow	Landed self (PDB), landing_def28_cs
+0053cdf2	NUISystem::CList::SetNextScrollingChildAlpha	Landed self (PDB), landing_def28_cs
+0053ce17	NUISystem::CList::SetDefaultChild	Landed self (PDB), landing_def28_cs
+0053ce24	NUISystem::CList::GetScrollingChildren	Landed self (PDB), landing_def28_cs
+0053ce2b	NUISystem::CList::GetNonScrollingChildren	Landed self (PDB), landing_def28_cs
+0053ce5f	NUISystem::CList::GetScrollBar	Landed self (PDB), landing_def28_cs
+0053ce66	NUISystem::CList::GetScrollBarOutside	Landed self (PDB), landing_def28_cs
+0053ce6d	NUISystem::CList::SetInitialPositionDummy	Landed self (PDB), landing_def28_cs
+0053b63e	NUISystem::CList::CList	Landed self (PDB), landing_def28_cc
+0053b717	NUISystem::CList::CList	Landed self (PDB), landing_def28_cc
+0053ce87	NUISystem::CList::`vector deleting destructor'`adjustor{4}'	Landed self (PDB), landing_def28_cc
+0053ce8f	NUISystem::CList::`vector deleting destructor'`adjustor{24}'	Landed self (compiler adjustor-thunk spelling from the retail layout; no PDB set carries it; 0x0054DA60 precedent), landing_def28_cc
+0053cfa6	NUISystem::CList::`scalar deleting destructor'	Landed self (PDB), landing_def28_cc

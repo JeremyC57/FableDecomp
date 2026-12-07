@@ -12,6 +12,11 @@ class CListState;
 // Complete original class; native base15c, three vectors12 and bit-vector16.
 class CList : public CChangingStateComponent {
 public: CList(long); virtual ~CList();
+#ifdef FABLE_RETAIL_CLIST_COPY_CTOR
+// Opt-in (agent DEF28, row 0x0053B717): Ego_r.pdb 0x005B4806 / FableWin.pdb 0x02192FB2 ??0CList@NUISystem@@QAE@ABV01@@Z, user-declared
+// (retail 0x0053B717 calls the base copy constructor, then sets the same defaults as CList(long)), public. Declaration only.
+public: CList(const CList&);
+#endif
 public: virtual void Initialise();
 public: virtual void Update(float);
 public: virtual void ChangeState(unsigned long);

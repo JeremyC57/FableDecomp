@@ -1,0 +1,9 @@
+# 0x0053CE97 SetActionOnScrollUp (0x0053CED4 is the same with +0x1BC). Transcript of the three trial compiles (objects deleted); mnemonics only.
+retail (23 B):            mov eax,[esp+4] ; push [eax+4] ; add ecx,1B4h ; push [eax] ; call ShareData 0x0053CEAE ; ret 4
+/Os, header operator=:    add ecx,1B4h ; jmp ??4?$CCountedPointer@VCAction@NUISystem@@@@QAEAAV0@ABV0@@Z           (11 B; grade DIFFER 11v23)
+/O2 + SHAREDATA_DECL_ONLY: mov eax,[esp+4] ; mov edx,[eax+4] ; mov eax,[eax] ; push edx ; push eax ; add ecx,1B4h ; call ShareData ; ret 4
+/Os + /Ob2:               add ecx,1B4h ; jmp ??4..                                                               (as /Os)
+/O2, header default:      ShareData body expanded inline (release / delete path), 0x54 B
+HEAD's row-local model (`void operator=(const CActionPointer&) { ShareData(p.Data, p.Info); }`) expands under the same /Os pragma: the
+difference is the operator='s return (*this, CCountedPointer&) or its being a class-template member. Untried: the pragma placed after the
+includes (no effect expected: the pragma is per function at its definition).

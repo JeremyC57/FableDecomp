@@ -1,0 +1,37 @@
+--- rebuild/include/engine/NUISystem_CList.h	2026-12-07 00:58:46.825910668 +0000
++++ overlay/engine/NUISystem_CList.h	2026-12-07 01:12:41.231627450 +0000
+@@ -12,6 +12,11 @@
+ // Complete original class; native base15c, three vectors12 and bit-vector16.
+ class CList : public CChangingStateComponent {
+ public: CList(long); virtual ~CList();
++#ifdef FABLE_RETAIL_CLIST_COPY_CTOR
++// Opt-in (agent DEF28, row 0x0053B717): Ego_r.pdb 0x005B4806 / FableWin.pdb 0x02192FB2 ??0CList@NUISystem@@QAE@ABV01@@Z, user-declared
++// (retail 0x0053B717 calls the base copy constructor, then sets the same defaults as CList(long)), public. Declaration only.
++public: CList(const CList&);
++#endif
+ public: virtual void Initialise();
+ public: virtual void Update(float);
+ public: virtual void ChangeState(unsigned long);
+--- rebuild/include/engine/NUISystem_CChangingStateComponent.h	2026-12-07 00:58:46.825910668 +0000
++++ overlay/engine/NUISystem_CChangingStateComponent.h	2026-12-07 01:12:41.231468953 +0000
+@@ -8,6 +8,12 @@
+     enum EChangingStateComponentState {UI_NO_CHANGING=0,UI_CHILDREN_CHANGING=1,UI_INTERNAL_CHANGING=2,UI_LAST=4};
+     CChangingStateComponent(long);
+     virtual ~CChangingStateComponent();
++#ifdef FABLE_RETAIL_CCHANGINGSTATECOMPONENT_COPY_CTOR
++    // Opt-in (agent DEF28, row 0x0053B717 CList(const CList&)): Ego_r.pdb 0x005A7860 / FableWin.pdb 0x02283940
++    // ??0CChangingStateComponent@NUISystem@@QAE@ABV01@@Z, user-declared (the landed body 0x0052CCA0 starts an empty StatesToDo list:
++    // not a member-wise copy), public. Declaration only; no layout change.
++    CChangingStateComponent(const CChangingStateComponent&);
++#endif
+     virtual void Initialise(); // slot inherited
+     virtual void Update(float); // slot inherited
+     virtual void ForceState(unsigned long, bool); // slot inherited
+@@ -46,6 +52,6 @@
+     bool PreviousUpdateChanged; // +154
+     unsigned long PreviousState; // +158
+ };
+-FABLE_STATIC_ASSERT(sizeof(CChangingStateComponent)==0x15c);
++FABLE_STATIC_ASSERT_AT(49, sizeof(CChangingStateComponent)==0x15c);
+ }
+ #endif

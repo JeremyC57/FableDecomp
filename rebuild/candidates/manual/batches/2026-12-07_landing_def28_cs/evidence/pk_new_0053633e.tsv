@@ -1,0 +1,6 @@
+# leaf ?ScrollToLastChild@CList@NUISystem@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?empty@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@_NV?$allocator@_N@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@_NV?$allocator@_N@std@@@std@@QAEPA_NXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$vector@_NV?$allocator@_N@std@@@std@@QAEAA_NI@Z

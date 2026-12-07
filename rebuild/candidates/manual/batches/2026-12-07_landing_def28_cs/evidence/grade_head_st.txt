@@ -1,0 +1,36 @@
+addr       parity           behav  name
+005383a4   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+005383a4   HEADER_POLICY    -      AddChildDynamically
+00536b22   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00536b22   HEADER_POLICY    -      vfunc_131
+  WARN leaf 'vfunc_142' matches no symbol in 0053cdc3.obj; graded the largest function
+0053cdc3   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   vfunc_142
+0053843b   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0053843b   HEADER_POLICY    -      vfunc_145
+00538465   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+00538465   HEADER_POLICY    -      vfunc_146
+  WARN leaf 'vfunc_148' matches no symbol in 0053cde1.obj; graded the largest function
+0053cde1   LEAF_MISMATCH(?Get@T@@QAEMXZ) PASS   vfunc_148
+0053cde8   LEAF_MISMATCH(?vfunc_149@CClass_0053cde8@@QAEXXZ) PASS   vfunc_149
+  WARN leaf 'vfunc_150' matches no symbol in 0053cdf2.obj; graded the largest function
+0053cdf2   LEAF_MISMATCH(?Set@T@@QAEXH@Z) PASS   vfunc_150
+  WARN leaf 'vfunc_158' matches no symbol in 0053ce17.obj; graded the largest function
+0053ce17   LEAF_MISMATCH(?Set@T@@QAEXH@Z) PASS   vfunc_158
+  WARN leaf 'vfunc_163' matches no symbol in 0053ce24.obj; graded the largest function
+0053ce24   LEAF_MISMATCH(?GetAddr@T@@QAEPAUSub@@XZ) PASS   vfunc_163
+  WARN leaf 'vfunc_164' matches no symbol in 0053ce2b.obj; graded the largest function
+0053ce2b   LEAF_MISMATCH(?GetAddr@T@@QAEPAUSub@@XZ) PASS   vfunc_164
+005362f2   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+005362f2   HEADER_POLICY    -      AreThereAnyDeletions
+  WARN leaf 'vfunc_175' matches no symbol in 0053ce5f.obj; graded the largest function
+0053ce5f   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   vfunc_175
+  WARN leaf 'vfunc_176' matches no symbol in 0053ce66.obj; graded the largest function
+0053ce66   LEAF_MISMATCH(?Get@T@@QAEHXZ) PASS   vfunc_176
+  WARN leaf 'vfunc_177' matches no symbol in 0053ce6d.obj; graded the largest function
+0053ce6d   LEAF_MISMATCH(?Set@T@@QAEXH@Z) PASS   vfunc_177
+0053633e   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0053633e   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0053633e   HEADER_POLICY    -      ScrollToLastChild
+
+WINS: 0
+EXIT 0

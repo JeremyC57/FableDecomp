@@ -9330,14 +9330,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005361d3	SetNonScrollingChildrenStates	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005362ad	SetDefaultChild	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005362f2	AreThereAnyDeletions	NUISystem::CList	__thiscall	bool	1	CList *	1	yes	accepted									
-0053633e	ScrollToLastChild	CList	__thiscall	void	1	CList *	1	yes	accepted									
+0053633e	ScrollToLastChild	NUISystem::CList	__thiscall	void	1	CList *	1	yes	accepted									
 005363ea	ScrollToFirstChild	NUISystem::CList	__thiscall	void	1	CList *	1	yes	accepted									
 0053664c	ComputeScrollBarZoom	CList	__thiscall	void	1	CList *	1	yes	accepted									
 005366ff	OnActivate	NUISystem::CList	__thiscall	void	1	CList *	1	yes	accepted									
 0053673b	ProcessEvent	NUISystem::CList	__thiscall	void	2	CList *,EEvent	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CList_ProcessEvent_0053673b.cpp
 005367f3	Update	NUISystem::CList	__thiscall	void	2	CList *,float	1	yes	accepted									
 00536a30	Die	NUISystem::CList	__thiscall	void	1	CList *	1	yes	accepted									
-00536b22	vfunc_131	NUISystem::CList	__thiscall	void	2	CComponent *,list<CCountedPointer<NUISystem::CAction>,std::allocator<CCountedPointer<NUISystem::CAction>_>_> *	1	yes	accepted									
+00536b22	ExecuteActions	NUISystem::CList	__thiscall	void	2	CComponent *,list<CCountedPointer<NUISystem::CAction>,std::allocator<CCountedPointer<NUISystem::CAction>_>_> *	1	yes	accepted									
 00536b4f	InitialiseOffsets	NUISystem::CList	__thiscall	void	2	CList *,ulong	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CList_InitialiseOffsets_00536b4f.cpp
 00536c64	RestoreState	NUISystem::CList	__thiscall	void	2	CList *,CListState *	1	yes	accepted									
 00536dd9	ScrollUntilChild	NUISystem::CList	__thiscall	void	2	CList *,CComponent *	1	yes	accepted									
@@ -9351,8 +9351,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0053822b	GetDataFromDef	NUISystem::CList	__thiscall	void	1	CList *	1	yes	accepted									
 005383a4	AddChildDynamically	NUISystem::CList	__thiscall	void	2	CList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 005383dd	AddScrollingChild	NUISystem::CList	__thiscall	void	2	CList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-0053843b	vfunc_145	NUISystem::CList	__thiscall	void	2	CList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00538465	vfunc_146	NUISystem::CList	__thiscall	void	2	CList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
+0053843b	AddNonScrollingChild	NUISystem::CList	__thiscall	void	2	CList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
+00538465	AddNonScrollingChildDynamically	NUISystem::CList	__thiscall	void	2	CList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 0053848f	AddActionOnInactive	NUISystem::CList	__thiscall	void	2	CList *,CCountedPointer<NUISystem::CAction> *	1	yes	accepted									
 005384dd	AddActionOnInactive	CList	__thiscall	void	2	CList *,CCountedPointer<NUISystem::CAction> *	1	yes	accepted									
 0053852b	SaveState	NUISystem::CList	__thiscall	CListState	1	CList *	1	yes	accepted									
@@ -9362,7 +9362,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0053ad07	AddScrollingChildAndSetOffsets	NUISystem::CList	__thiscall	void	2	CList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 0053b0bf	ComputeScrollBarPosition	NUISystem::CList	__thiscall	void	1	CList *	1	yes	accepted									
 0053b321	RemoveChild	NUISystem::CList	__thiscall	void	2	CList *,ulong	1	yes	accepted									
-0053b63e	CList	CList	__thiscall	undefined	2	CList *,long	0	yes	accepted									
+0053b63e	CList	NUISystem::CList	__thiscall	undefined	2	CList *,long	0	yes	accepted									
 0053b717	CList	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan							
 0053b7f0	~CList	NUISystem::CList	__thiscall	void	1	CList *	1	yes	accepted									
 0053b91e	Initialise	CList	__thiscall	void	1	CList *	1	yes	accepted									
@@ -9401,29 +9401,29 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0053cd46	~vector	std::vector<std::map<unsigned long,NUISystem::CUIState> >	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CActiveFile_OnReadFinished_0053cd46.cpp
 0053cd69	erase	std::vector<std::map<unsigned long,NUISystem::CUIState> >	unknown	undefined	0		0	yes	accepted									
 0053cda0	StdList_Dtor_0053cda0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CActiveFile_OnReadFinished_0053cda0.cpp
-0053cdc3	vfunc_142	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053cdc3	GetSelectedChild	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053cdca	GetPositionOffset	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053cde1	vfunc_148	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053cde8	vfunc_149	_unattributed	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053cdf2	vfunc_150	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053cde1	GetAlphaOffset	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053cde8	SetLastInputTimeToBeNow	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053cdf2	SetNextScrollingChildAlpha	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053cdff	SetNextScrollingChildPosition	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053ce17	vfunc_158	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053ce24	vfunc_163	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053ce2b	vfunc_164	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053ce17	SetDefaultChild	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053ce24	GetScrollingChildren	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053ce2b	GetNonScrollingChildren	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053ce32	IsWrapping	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053ce41	IsScrolling	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053ce50	IsInverted	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053ce5f	vfunc_175	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053ce66	vfunc_176	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053ce6d	vfunc_177	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053ce5f	GetScrollBar	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053ce66	GetScrollBarOutside	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053ce6d	SetInitialPositionDummy	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053ce7a	SetRecomputeOffsets	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053ce87	Override_0053cfa6	_unattributed	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053ce8f	Override_0053cfa6	_unattributed	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053ce87	`vector deleting destructor'`adjustor{4}'	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0053ce8f	`vector deleting destructor'`adjustor{24}'	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053ce97	SetActionOnScrollUp	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053ceae	ShareData	CCountedPointer<NUISystem::CAction>	__thiscall	void	3	CCountedPointer<NUISystem::CAction> *,CAction *,CCPPointerInfo *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CCountedPointerNUISystemCAction_ShareData_0053ceae.cpp
 0053ced4	SetActionOnScrollDown	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0053cef6	_M_insert_overflow	std::vector<std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>, std::allocator<std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>>>	unknown	undefined	0		0	yes	accepted									
-0053cfa6	`scalar_deleting_destructor'	NUISystem::CList	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CLandscapeBackgroundPatch_vectordeletingdestructor_0053cfa6.cpp
+0053cfa6	`scalar deleting destructor'	NUISystem::CList	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CLandscapeBackgroundPatch_vectordeletingdestructor_0053cfa6.cpp
 0053cfc2	push_back	std::vector<std::map<unsigned long,NUISystem::CUIState> >	unknown	undefined	0		0	yes	accepted									
 0053d000	MakeUnavailableDynamically	NUISystem::CMenuEntry	__thiscall	void	1	CMenuEntry *	1	yes	accepted									
 0053d060	MakeAvailable	NUISystem::CMenuEntry	__thiscall	void	1	CMenuEntry *	1	yes	accepted									

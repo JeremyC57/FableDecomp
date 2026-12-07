@@ -18365,6 +18365,7 @@ $catalog = @(
         Module = 'NUISystem::CList'
         Source = '00/53/NUISystemCList_scalardeletingdestructor_0053cfa6.cpp'
         TestSource = '00/53/NUISystemCList_scalardeletingdestructor_0053cfa6_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'AUTO_TINY_0053cfa6_TEST PASS'
     }
     [pscustomobject]@{
@@ -97285,63 +97286,63 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053cdc3'
-        Module = '_gapscan'
+        Module = 'NUISystem::CList'
         Source = '00/53/gapscan_sub0053cdc3_0053cdc3.cpp'
         TestSource = '00/53/gapscan_sub0053cdc3_0053cdc3_test.cpp'
         PassPattern = 'PASS_0053cdc3'
     }
     [pscustomobject]@{
         Address = '0053cde1'
-        Module = '_gapscan'
+        Module = 'NUISystem::CList'
         Source = '00/53/gapscan_sub0053cde1_0053cde1.cpp'
         TestSource = '00/53/gapscan_sub0053cde1_0053cde1_test.cpp'
         PassPattern = 'PASS_0053cde1'
     }
     [pscustomobject]@{
         Address = '0053cdf2'
-        Module = '_gapscan'
+        Module = 'NUISystem::CList'
         Source = '00/53/gapscan_sub0053cdf2_0053cdf2.cpp'
         TestSource = '00/53/gapscan_sub0053cdf2_0053cdf2_test.cpp'
         PassPattern = 'PASS_0053cdf2'
     }
     [pscustomobject]@{
         Address = '0053ce17'
-        Module = '_gapscan'
+        Module = 'NUISystem::CList'
         Source = '00/53/gapscan_sub0053ce17_0053ce17.cpp'
         TestSource = '00/53/gapscan_sub0053ce17_0053ce17_test.cpp'
         PassPattern = 'PASS_0053ce17'
     }
     [pscustomobject]@{
         Address = '0053ce24'
-        Module = '_gapscan'
+        Module = 'NUISystem::CList'
         Source = '00/53/gapscan_sub0053ce24_0053ce24.cpp'
         TestSource = '00/53/gapscan_sub0053ce24_0053ce24_test.cpp'
         PassPattern = 'PASS_0053ce24'
     }
     [pscustomobject]@{
         Address = '0053ce2b'
-        Module = '_gapscan'
+        Module = 'NUISystem::CList'
         Source = '00/53/gapscan_sub0053ce2b_0053ce2b.cpp'
         TestSource = '00/53/gapscan_sub0053ce2b_0053ce2b_test.cpp'
         PassPattern = 'PASS_0053ce2b'
     }
     [pscustomobject]@{
         Address = '0053ce5f'
-        Module = '_gapscan'
+        Module = 'NUISystem::CList'
         Source = '00/53/gapscan_sub0053ce5f_0053ce5f.cpp'
         TestSource = '00/53/gapscan_sub0053ce5f_0053ce5f_test.cpp'
         PassPattern = 'PASS_0053ce5f'
     }
     [pscustomobject]@{
         Address = '0053ce66'
-        Module = '_gapscan'
+        Module = 'NUISystem::CList'
         Source = '00/53/gapscan_sub0053ce66_0053ce66.cpp'
         TestSource = '00/53/gapscan_sub0053ce66_0053ce66_test.cpp'
         PassPattern = 'PASS_0053ce66'
     }
     [pscustomobject]@{
         Address = '0053ce6d'
-        Module = '_gapscan'
+        Module = 'NUISystem::CList'
         Source = '00/53/gapscan_sub0053ce6d_0053ce6d.cpp'
         TestSource = '00/53/gapscan_sub0053ce6d_0053ce6d_test.cpp'
         PassPattern = 'PASS_0053ce6d'
@@ -158392,16 +158393,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053ce87'
-        Module = '_unattributed'
+        Module = 'NUISystem::CList'
         Source = '00/53/unattributed_Override0053cfa6_0053ce87.cpp'
         TestSource = '00/53/unattributed_Override0053cfa6_0053ce87_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0053ce87_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0053ce8f'
-        Module = '_unattributed'
+        Module = 'NUISystem::CList'
         Source = '00/53/unattributed_Override0053cfa6_0053ce8f.cpp'
         TestSource = '00/53/unattributed_Override0053cfa6_0053ce8f_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0053ce8f_TEST PASS'
     }
     [pscustomobject]@{
@@ -184838,7 +184841,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053cde8'
-        Module = '_unattributed'
+        Module = 'NUISystem::CList'
         Source = '00/53/unattributed_vfunc149_0053cde8.cpp'
         TestSource = '00/53/unattributed_vfunc149_0053cde8_test.cpp'
         PassPattern = '0053cde8_TEST PASS'
@@ -237171,7 +237174,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053633e'
-        Module = 'NUISystem_CList'
+        Module = 'NUISystem::CList'
         Source = '00/53/NUISystemCList_ScrollToLastChild_0053633e.cpp'
         TestSource = '00/53/NUISystemCList_ScrollToLastChild_0053633e_test.cpp'
         PassPattern = '0053633e_TEST PASS'
@@ -237185,9 +237188,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053b63e'
-        Module = 'NUISystem_CList'
+        Module = 'NUISystem::CList'
         Source = '00/53/NUISystemCList_CList_0053b63e.cpp'
         TestSource = '00/53/NUISystemCList_CList_0053b63e_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0053b63e_TEST PASS'
     }
     [pscustomobject]@{
@@ -351221,6 +351225,7 @@ $catalog = @(
         Module = 'NUISystem::CList'
         Source = '00/53/NUISystemCList_CList_0053b717.cpp'
         TestSource = '00/53/NUISystemCList_CList_0053b717_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0053b717_TEST PASS'
     }
     [pscustomobject]@{

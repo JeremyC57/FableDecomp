@@ -1,0 +1,5 @@
+address	wrong landed spelling	right spelling	sources
+0053ce97	?SetActionOnScrollUp@CList@NUISystem@@UAEXAAUCActionPointer@2@@Z	?SetActionOnScrollUp@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	Ego_r + FableWin; slot 154 (still CONFLICT: held, HELD.tsv)
+0053ced4	?SetActionOnScrollDown@CList@NUISystem@@UAEXAAUCActionPointer@2@@Z	?SetActionOnScrollDown@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	Ego_r + FableWin; slot 155 (held)
+00536c64	?RestoreState@CList@NUISystem@@QAEXABULongList@2@@Z	?RestoreState@CList@NUISystem@@UAEXAAUCListState@2@@Z	Ego_r + FableWin; slot 160 (held)
+0053ceae	?ShareData@CCPtr@@QAEXPAXPAJ@Z	?ShareData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCAction@NUISystem@@PAVCCPPointerInfo@@@Z	Ego_r + FableWin; row ready in held/cs_setters/ (strict RM PASS), held with its callers

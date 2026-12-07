@@ -1,0 +1,14 @@
+0053633e	NUISystem::CList	ScrollToLastChild
+00536b22	NUISystem::CList	ExecuteActions
+0053843b	NUISystem::CList	AddNonScrollingChild
+00538465	NUISystem::CList	AddNonScrollingChildDynamically
+0053cdc3	NUISystem::CList	GetSelectedChild
+0053cde1	NUISystem::CList	GetAlphaOffset
+0053cde8	NUISystem::CList	SetLastInputTimeToBeNow
+0053cdf2	NUISystem::CList	SetNextScrollingChildAlpha
+0053ce17	NUISystem::CList	SetDefaultChild
+0053ce24	NUISystem::CList	GetScrollingChildren
+0053ce2b	NUISystem::CList	GetNonScrollingChildren
+0053ce5f	NUISystem::CList	GetScrollBar
+0053ce66	NUISystem::CList	GetScrollBarOutside
+0053ce6d	NUISystem::CList	SetInitialPositionDummy

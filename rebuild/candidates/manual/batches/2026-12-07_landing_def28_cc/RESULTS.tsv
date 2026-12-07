@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+0053b63e	ACCEPT	??0CList@NUISystem@@QAE@J@Z	??0CList@NUISystem@@QAE@J@Z	port onto engine/NUISystem_CList.h (FABLE_RETAIL_CLIST_GETDATAFROMDEF): deletes the made-up ?CList*VTable arrays; strict headers + leaf RELOCATION_MATCH PASS (/Gr, FLAGS.tsv)
+0053b717	ACCEPT	??0CList@NUISystem@@QAE@ABV01@@Z	??0CList@NUISystem@@QAE@ABV01@@Z	port onto engine/NUISystem_CList.h with add-only opt-ins FABLE_RETAIL_CLIST_COPY_CTOR + FABLE_RETAIL_CCHANGINGSTATECOMPONENT_COPY_CTOR; strict headers + leaf RELOCATION_MATCH PASS (/Gr, FLAGS.tsv)
+0053ce87	ACCEPT	?Override_0053cfa6@CMulti_0053cfa6@@W3AEXXZ	??_ECList@NUISystem@@W3AEPAXI@Z	respell (CObserver vftable slot 0): ??_E adjustor{4} thunk from the CList(long) TU; strict headers + leaf RELOCATION_MATCH PASS (/Gr, FLAGS.tsv)
+0053ce8f	ACCEPT	?Override_0053cfa6@CMulti_0053cfa6@@WBI@AEXXZ	??_ECList@NUISystem@@WBI@AEPAXI@Z	respell (CActionParam vftable slot 0): ??_E adjustor{24} thunk from the CList(long) TU; strict headers + leaf RELOCATION_MATCH PASS (/Gr, FLAGS.tsv)
+0053cfa6	ACCEPT	?CList_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCList@NUISystem@@UAEPAXI@Z	respell (CList vftable CONFLICT slot 0): the scalar ??_G emitted by the CList(long) TU, byte-equal to retail; strict headers + leaf RELOCATION_MATCH PASS (/Gr, FLAGS.tsv)

@@ -1,0 +1,7 @@
+address	from	to	why
+0053ce87	standin	agree_pdb	self ?Override_0053cfa6@CMulti_0053cfa6@@W3AEXXZ -> ??_ECList@NUISystem@@W3AEPAXI@Z (Ego_d); made-up binder deleted
+0053ce8f	standin	agree_std	self ?Override_0053cfa6@CMulti_0053cfa6@@WBI@AEXXZ -> ??_ECList@NUISystem@@WBI@AEPAXI@Z (compiler-generated for the retail layout; no PDB set: agree_std)
+0053cfa6	split_unknown	agree_pdb	self ?CList_ScalarDeletingDestructor@@YIPAXPAXHI@Z -> ??_GCList@NUISystem@@UAEPAXI@Z; ??_E UAE binder added, made-up Override binder deleted
+012462b4	split_fixable	agree_pdb	made-up ?CListCountedObserverVTable deleted (its emitters 0x0053B63E / 0x0053B717 ported); only ??_7CList@NUISystem@@6BCActionParam@1@@ remains
+012462bc	split_fixable	agree_pdb	made-up ?CListObserverVTable deleted; only ??_7CList@NUISystem@@6BCObserver@1@@ remains
+012462e4	split_fixable	agree_pdb	made-up ?CListPrimaryVTable deleted; only ??_7CList@NUISystem@@6BCUIInterface@1@@ remains

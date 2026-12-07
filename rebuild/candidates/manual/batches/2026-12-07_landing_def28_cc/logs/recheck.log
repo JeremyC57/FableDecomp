@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0053b63e   RELOCATION_MATCH PASS   CList
+0053b717   RELOCATION_MATCH PASS   CList
+0053ce87   WARN RELOC_NAME: ??_ECList@NUISystem@@UAEPAXI@Z -> 0053cfa6 labelled 'NUISystem::CList::`scalar deleting destructor''
+0053ce87   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+0053ce8f   WARN RELOC_NAME: ??_ECList@NUISystem@@UAEPAXI@Z -> 0053cfa6 labelled 'NUISystem::CList::`scalar deleting destructor''
+0053ce8f   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+0053cfa6   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  0053b63e RELOCATION_MATCH NUISystem::CList::??0CList@NUISystem@@QAE@J@Z
+  0053b717 RELOCATION_MATCH NUISystem::CList::??0CList@NUISystem@@QAE@ABV01@@Z
+  0053ce87 RELOCATION_MATCH NUISystem::CList::??_ECList@NUISystem@@W3AEPAXI@Z
+  0053ce8f RELOCATION_MATCH NUISystem::CList::??_ECList@NUISystem@@WBI@AEPAXI@Z
+  0053cfa6 RELOCATION_MATCH NUISystem::CList::??_GCList@NUISystem@@UAEPAXI@Z

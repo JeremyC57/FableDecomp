@@ -1,0 +1,7 @@
+# leaf ?MakeOne@@YAPAXXZ  source_a=yes  
+NOREAD	ADDR_CONFLICT(NEQ)	0053cfa6	b	strong	1	28	n	n	?Override_0053cfa6@CMulti_0053cfa6@@UAEXXZ
+NOREAD	NOREAD	7d53cfa6	a	strong	1	-	n	n	?Override_0053cfa6@CMulti_0053cfa6@@UAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CFirstBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSecondBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	??0CMulti_0053cfa6@@QAE@XZ
+SELF	SELF	-	-	pickany	8	-	n	n	?Override_0053cfa6@CMulti_0053cfa6@@W3AEXXZ

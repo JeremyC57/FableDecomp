@@ -1,0 +1,6 @@
+address	CompilerFlags	note
+0053b63e	/O2 /Oy /W3 /Gr	set in build_candidates.ps1 BEFORE land_scripted (R27-1: the NUISystem TUs are /Gr); without it the TU's pick-any ~vector<map<unsigned long,CUIState> > copy is NEQ 30 v 35 against 0x0053CD46 (evidence/PK_catalogflags.txt)
+0053b717	/O2 /Oy /W3 /Gr	set in build_candidates.ps1 BEFORE land_scripted (R27-1: the NUISystem TUs are /Gr); without it the TU's pick-any ~vector<map<unsigned long,CUIState> > copy is NEQ 30 v 35 against 0x0053CD46 (evidence/PK_catalogflags.txt)
+0053ce87	/O2 /Oy /W3 /Gr	set in build_candidates.ps1 BEFORE land_scripted (R27-1: the NUISystem TUs are /Gr); without it the TU's pick-any ~vector<map<unsigned long,CUIState> > copy is NEQ 30 v 35 against 0x0053CD46 (evidence/PK_catalogflags.txt)
+0053ce8f	/O2 /Oy /W3 /Gr	set in build_candidates.ps1 BEFORE land_scripted (R27-1: the NUISystem TUs are /Gr); without it the TU's pick-any ~vector<map<unsigned long,CUIState> > copy is NEQ 30 v 35 against 0x0053CD46 (evidence/PK_catalogflags.txt)
+0053cfa6	/O2 /Oy /W3 /Gr	set in build_candidates.ps1 BEFORE land_scripted (R27-1: the NUISystem TUs are /Gr); without it the TU's pick-any ~vector<map<unsigned long,CUIState> > copy is NEQ 30 v 35 against 0x0053CD46 (evidence/PK_catalogflags.txt)

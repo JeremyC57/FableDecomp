@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?CListPrimaryVTable@NUISystem@@3QBQBXB	012462e4	0053b63e	made-up row-local vtable array; its two emitters 0x0053B63E / 0x0053B717 (census: no other landed source) are ported in this unit and store the real ??_7CList@NUISystem@@6BCUIInterface@1@@ (bound, witness 0x0053B7F0)
+delete	?CListObserverVTable@NUISystem@@3QBQBXB	012462bc	0053b63e	made-up row-local vtable array; its two emitters 0x0053B63E / 0x0053B717 (census: no other landed source) are ported in this unit and store the real ??_7CList@NUISystem@@6BCObserver@1@@ (bound, witness 0x0053B7F0)
+delete	?CListCountedObserverVTable@NUISystem@@3QBQBXB	012462b4	0053b63e	made-up row-local vtable array; its two emitters 0x0053B63E / 0x0053B717 (census: no other landed source) are ported in this unit and store the real ??_7CList@NUISystem@@6BCActionParam@1@@ (bound, witness 0x0053B7F0)
+delete	?Override_0053cfa6@CMulti_0053cfa6@@UAEXXZ	0053cfa6	0053ce87	made-up; its two emitters 0x0053CE87 / 0x0053CE8F (census) are respelt in this unit and jump to ??_ECList@NUISystem@@UAEPAXI@Z
+add	??_ECList@NUISystem@@UAEPAXI@Z	0053cfa6	0053ce87	the adjustor thunks' jump target (??_E alias of the scalar ??_G 0x0053CFA6, NF424); precedent ??_ECFrontEndList@NUISystem@@UAEPAXI@Z -> 0x0054DA70 (witness 0x0054DA50); Ego_d carves the spelling

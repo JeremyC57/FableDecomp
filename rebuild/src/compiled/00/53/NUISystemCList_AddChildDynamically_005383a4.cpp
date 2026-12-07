@@ -1,45 +1,23 @@
-// NUISystem::CList::AddChildDynamically(CComponent_005383a4* child) -- the base CChangingStateComponent adds the child (0x0052CAB0), then the last scrolling child's component (the 8-byte pairs at +0xb0, index size()-1) is appended to the pointer vector at +0x170 (push_back @ 0x00486024)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005383A4, length 57 bytes.
-// Leaf: AddChildDynamically
-// Shape: the size-optimised frame-pointer module, the appended pointer homed in the dead argument slot, `ret 4`.
-#pragma optimize("y", off)
+// NUISystem::CList::AddChildDynamically(CCountedPointer<CComponent>&) -- the base adds the child, then the newest child joins the non-scrolling children
+// Leaf: ?AddChildDynamically@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005383A4, 57 bytes; CList TU (size-optimised). Slot 60 of ??_7CList@NUISystem@@6BCUIInterface@1@@
+//   (0x012462E4; engine/NUISystem_CList.h PDB slot order, landing def27_lr evidence/MIVT.txt).
+// Names: ?AddChildDynamically@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z (Ego_r + FableWin name sets). Was: ?AddChildDynamically@CList@NUISystem@@QAEXPAUCComponent_005383a4@@@Z (a row-local model); now the shared header
+//   engine/NUISystem_CList.h (FABLE_RETAIL_CLIST: retail sizeof 0x1FC).
+// Callees: CChangingStateComponent::AddChildDynamically 0x0052CAB0 (qualified base call), STLport vector<CComponent*>::push_back
+//   0x00486024 (out of line: FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE, as the landed CList::Initialise 0x0053B91E). The child read is
+//   CComponent::Children (+0xB0, 8-byte counted pointers) at size()-1; its Data is homed in the dead argument slot.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CLIST
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
 #pragma optimize("s", on)
-struct CComponent_005383a4;
-struct SChildEntry_005383a4 {                         // 8 bytes
-    CComponent_005383a4* m_pComponent;
-    long              m_index;
-};
-struct CRetailVector_005383a4 {                       // VC7.1 Dinkumware vector: first / last / end
-    SChildEntry_005383a4* m_first;
-    SChildEntry_005383a4* m_last;
-    SChildEntry_005383a4* m_end;
-    unsigned long size() const { return m_last - m_first; }
-    CComponent_005383a4* LastComponent() const { return m_first[size() - 1].m_pComponent; }
-};
-struct CRetailPointerVector_005383a4 {                // a vector of component pointers
-    CComponent_005383a4** m_first;
-    CComponent_005383a4** m_last;
-    CComponent_005383a4** m_end;
-    void push_back(CComponent_005383a4* const& value);   // 0x00486024
-};
-
-struct CChangingStateComponent_005383a4 {
-    unsigned char _pad00[0xb0];
-    CRetailVector_005383a4 m_scrollingChildren;       // +0xb0
-    unsigned char _padbc[0xb4];
-    CRetailPointerVector_005383a4 m_dynamicChildren;  // +0x170
-    void AddChildDynamically(CComponent_005383a4* child);   // 0x0052CAB0
-};
-
+#include "engine/NUISystem_CList.h"
 namespace NUISystem {
-class CList : public CChangingStateComponent_005383a4 { public:
-    void AddChildDynamically(CComponent_005383a4* child);
-};
-}
-
-void NUISystem::CList::AddChildDynamically(CComponent_005383a4* child)
+void CList::AddChildDynamically(CCountedPointer<CComponent>& child)
 {
-    CChangingStateComponent_005383a4::AddChildDynamically(child);
-    CComponent_005383a4* last = m_scrollingChildren.m_first[m_scrollingChildren.size() - 1].m_pComponent;
-    m_dynamicChildren.push_back(last);
+    CChangingStateComponent::AddChildDynamically(child);
+    NonScrollingChildren.push_back(Children[Children.size() - 1].Get());
+}
 }

@@ -1,0 +1,14 @@
+addr       parity           behav  name
+0053b63e   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0053b63e   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0053b63e   HEADER_POLICY    -      CList
+0053b717   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0053b717   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0053b717   HEADER_POLICY    -      CList
+0053cfa6   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0053cfa6   HEADER_POLICY    -      `scalar_deleting_destructor'
+0053ce87   LEAF_MISMATCH(?Override_0053cfa6@CMulti_0053cfa6@@W3AEXXZ) PASS   Override_0053cfa6
+0053ce8f   LEAF_MISMATCH(?Override_0053cfa6@CMulti_0053cfa6@@WBI@AEXXZ) PASS   Override_0053cfa6
+
+WINS: 0
+EXIT 0

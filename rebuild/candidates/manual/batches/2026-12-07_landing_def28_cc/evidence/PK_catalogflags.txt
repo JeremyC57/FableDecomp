@@ -1,0 +1,7 @@
+# pkcmp HEAD strict v new strict, the cc rows graded WITHOUT /Gr (catalog flags; first cc grade, strict leaf RELOCATION_MATCH PASS x5 either way)
+0053b63e head NEQ=0 lr=0 new NEQ=1 lr=0 newonly=1   NEW: 0053cd46 30 35 n ??1?$vector@V?$map@KVCUIState@NUISystem@@..@std@@QAE@XZ
+0053b717 head NEQ=0 lr=0 new NEQ=1 lr=0 newonly=1   NEW: 0053cd46 30 35 n (same pick-any copy)
+0053ce87 head NEQ=1 lr=0 new NEQ=1 lr=0 newonly=1   NEW: 0053cd46 30 35 n (same pick-any copy)
+0053ce8f head NEQ=1 lr=0 new NEQ=1 lr=0 newonly=1   NEW: 0053cd46 30 35 n (same pick-any copy)
+0053cfa6 head NEQ=0 lr=0 new NEQ=1 lr=0 newonly=1   NEW: 0053cd46 30 35 n (same pick-any copy)
+# with // Flags: /Gr (evidence/PK.txt): new NEQ=0 in all five (the ~vector copy's __destroy_aux call is __fastcall only under /Gr; R27-1)
