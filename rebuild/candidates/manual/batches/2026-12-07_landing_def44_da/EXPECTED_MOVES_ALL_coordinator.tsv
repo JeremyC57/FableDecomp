@@ -1,0 +1,12 @@
+address	from	to
+0057a233	agree_unverified	agree_pdb
+005c0932	split_unknown	agree_std
+005c10cc	split_unknown	agree_std
+005c10f7	split_unknown	agree_std
+005c132c	split_unknown	agree_std
+005c140e	split_unknown	split_fixable
+005c1474	standin	agree_std
+005c1e30	split_fixable	agree_pdb
+005c1f1f	split_unknown	agree_std
+005c2013	split_unknown	agree_pdb
+005c2c1f	split_unknown	agree_pdb

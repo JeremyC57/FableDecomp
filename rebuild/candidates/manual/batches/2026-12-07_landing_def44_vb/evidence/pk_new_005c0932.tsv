@@ -1,0 +1,5 @@
+# leaf ??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@IABV?$allocator@VCItem@NInventory@@@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCItem@NInventory@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCItem@NInventory@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCItem@NInventory@@V12@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCItem@NInventory@@V12@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV?$allocator@VCItem@NInventory@@@1@PAVCItem@NInventory@@@Z

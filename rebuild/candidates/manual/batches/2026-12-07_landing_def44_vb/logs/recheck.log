@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005c0932   RELOCATION_MATCH PASS   _Vector_base
+005c140e   RELOCATION_MATCH PASS   vector
+
+WINS: 2
+  005c0932 RELOCATION_MATCH std::_Vector_base<NInventory::CItem, std::allocator<NInventory::CItem> >::??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@IABV?$allocator@VCItem@NInventory@@@1@@Z
+  005c140e RELOCATION_MATCH std::vector<NInventory::CItem>::??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV01@@Z

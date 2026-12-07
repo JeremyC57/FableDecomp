@@ -1,0 +1,12 @@
+# leaf ??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV01@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCItem@NInventory@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCItem@NInventory@@V12@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCItem@NInventory@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCItem@NInventory@@@std@@QAEXPAVCItem@NInventory@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$_Construct@VCItem@NInventory@@V12@@std@@YAXPAVCItem@NInventory@@ABV12@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?get_allocator@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBE?AV?$allocator@VCItem@NInventory@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ
+EQ	EQ	005c10cc	a,b	pickany	43	43	y	y	??$__uninitialized_copy@PBVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABU__false_type@0@@Z

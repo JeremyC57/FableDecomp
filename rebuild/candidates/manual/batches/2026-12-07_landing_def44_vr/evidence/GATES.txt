@@ -1,0 +1,5 @@
+relsym: 1 objects, 1 problems, 0 vftables unbound at the retail address
+005c2013 new:       3 NOADDR  head:       3 NOADDR 
+  GAINED 005c2013 ?_M_set@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEXPAVCItem@NInventory@@00@Z
+  GAINED 005c2013 ?capacity@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ
+  GAINED 005c2013 ?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ

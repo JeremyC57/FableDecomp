@@ -1,0 +1,13 @@
+== head ns
+005c2013   WARN RELOC_NAME: ?_M_allocate_and_copy@CRetailVector20@@QAEPAUSRecord20@@KPAU2@0@Z -> 005c10f7 labelled 'std::vector<NInventory::CItem, std::allocator<NInventory::CItem>>::_M_allocate_and_copy<NInventory::CItem *>'
+005c2013   RELOCATION_MATCH PASS   reserve
+EXIT 0
+== head st
+005c2013   LEAF_MISMATCH(?reserve@CRetailVector20@@QAEXK@Z) PASS   reserve
+EXIT 0
+== new ns
+005c2013   RELOCATION_MATCH PASS   reserve
+EXIT 0
+== new st
+005c2013   RELOCATION_MATCH PASS   reserve
+EXIT 0

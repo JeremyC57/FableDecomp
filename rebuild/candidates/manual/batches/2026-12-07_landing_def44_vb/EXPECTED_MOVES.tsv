@@ -1,0 +1,4 @@
+address	from	to	why
+005c0932	split_unknown	agree_std	self respelt from the global-CItem _Vector_base to the NInventory::CItem template-structure spelling; its made-up binder ?Initialize@CRetailVector20_005c140e@@ (witness 005c140e, ported here) deleted
+005c10cc	split_unknown	agree_std	its made-up binder ?UninitCopy_005c10cc@@ (witness 005c140e, ported here) deleted; the landed leaf is the STLport spelling
+005c140e	split_unknown	split_fixable	self respelt to the Ego_r + FableWin copy constructor; its caller 0x005C2086 (CCategory copy constructor) still binds the made-up ??0CItemVector@@QAE@ABU0@@Z (NAME_FIXES)

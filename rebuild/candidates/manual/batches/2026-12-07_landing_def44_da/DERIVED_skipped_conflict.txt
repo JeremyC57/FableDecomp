@@ -1,0 +1,2 @@
+CONFLICT ?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z 005bfb96 has ['?Copy@CTCInventoryBase@@QAEXPBVCTCBase@@@Z', '?Copy@CTCInventoryBase@@UAEXPBU1@@Z']
+CONFLICT ??_ECTCInventoryBase@NInventory@@UAEPAXI@Z 005c2d16 has ['?CTCInventoryBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z']

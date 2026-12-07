@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?reserve@CItemVector@@QAEXK@Z	005c2013	005bfb01	made-up stand-in spelling of the witness's old (narrow) model; the port calls the target's self (respelt by runs/vr: land after vr); census: no other referencer
+delete	?push_back@CItemVector@@QAEXABUCItem@@@Z	005c2996	005bfb01	made-up stand-in spelling of the witness's old model (DEF43 NAME_FIXES 005c2996); the port calls the target's self (DEF43 runs/ca, already table-bound, witness 005bf9b5); no other landed source spells it

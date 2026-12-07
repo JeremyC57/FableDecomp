@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005bfb01	ACCEPT	?ConfiscateItems@CTCInventoryBase@NInventory@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z	?ConfiscateItems@CTCInventoryBase@NInventory@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z	full header port of the narrow row onto engine/NInventory_CTCInventoryBase.h complete methods + CONFISCATED (shared vector<NInventory::CItem>); self unchanged (Ego_r + FableWin protected virtual); reserve / push_back bind their targets' selves

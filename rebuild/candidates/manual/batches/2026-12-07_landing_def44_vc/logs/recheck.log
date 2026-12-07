@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005c1474   RELOCATION_MATCH PASS   CItem*>
+
+WINS: 1
+  005c1474 RELOCATION_MATCH std::??$__copy_ptrs@PBVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABU__false_type@0@@Z

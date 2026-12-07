@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??$_M_allocate_and_copy@PAVCItem@NInventory@@@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEPAVCItem@NInventory@@IPAV23@0@Z	005c10f7	005c2013	the target's landed // Leaf: spelling (template structure; no self_symbols line, no table line yet), called by the port; relsym needs the binding
+delete	?_M_allocate_and_copy@CRetailVector20@@QAEPAUSRecord20@@KPAU2@0@Z	005c10f7	005c2013	made-up stand-in spelling of the witness's old model, replaced by the add above; census: no other referencer
+delete	?_M_clear@CRetailVector20@@QAEXXZ	005c1f1f	005c2013	made-up stand-in spelling (DEF43 NAME_FIXES 005c1f1f); the port calls the target's self, already table-bound (witness 005c276c); no other source names CRetailVector20 in code
+delete	?allocate@CAllocProxy20@@QAEPAUSRecord20@@KPBX@Z	005c0436	005c2013	made-up stand-in spelling of the witness's old model; the port calls allocator<NInventory::CItem>::allocate, already table-bound at 005c0436 (witness 005c276c); no other source names CAllocProxy20

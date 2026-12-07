@@ -1,0 +1,3 @@
+address	from	to	why
+005c132c	split_unknown	agree_std	its made-up binder ?Helper@CForwarder_005c1474@@ (witness 005c1474, ported here) deleted (DEF41 NAME_FIXES)
+005c1474	standin	agree_std	self respelt from the made-up CForwarder_005c1474 member to the STLport __copy_ptrs<const CItem*, CItem*> (template structure)

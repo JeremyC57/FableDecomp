@@ -1,0 +1,2 @@
+005c2a8e	std	__destroy_aux<NInventory::CCategory*>
+005c2c1f	std::vector<NInventory::CCategory>	~vector

@@ -1,0 +1,12 @@
+== head ns
+005bfb01   RELOCATION_MATCH PASS   ConfiscateItems
+EXIT 0
+== head st
+005bfb01   RELOCATION_MATCH PASS   ConfiscateItems
+EXIT 0
+== new ns
+005bfb01   RELOCATION_MATCH PASS   ConfiscateItems
+EXIT 0
+== new st
+005bfb01   RELOCATION_MATCH PASS   ConfiscateItems
+EXIT 0

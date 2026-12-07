@@ -1,0 +1,8 @@
+# leaf ??1?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCCategory@NInventory@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCCategory@NInventory@@@std@@QAEXPAVCCategory@NInventory@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCCategory@NInventory@@V12@@std@@YAXPAVCCategory@NInventory@@00@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCCategory@NInventory@@V12@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCCategory@NInventory@@@std@@YAXPAVCCategory@NInventory@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ

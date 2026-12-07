@@ -1,0 +1,6 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+005c1474 new:       1 EQ       3 NOADDR  head:       1 NOADDR 
+  GAINED 005c1474 ??$__copy@PBVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+  GAINED 005c1474 ??0bidirectional_iterator_tag@std@@QAE@XZ
+  GAINED 005c1474 ??0forward_iterator_tag@std@@QAE@XZ
+  GAINED 005c1474 ??0random_access_iterator_tag@std@@QAE@XZ

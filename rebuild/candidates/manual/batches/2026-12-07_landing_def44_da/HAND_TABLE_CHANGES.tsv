@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?AutoTinyFinishRead_005c2a8e@@YIXPAX0PAD@Z	005c2a8e	005c2c1f -> 005c2c42	agent DEF44 da: the old witness 0x005C2C1F (respelt here) no longer emits it; 0x005C2C42 (the vector<NInventory::CCategory> _M_clear row, outside this run) still references it (U) at HEAD (evidence/CENSUS.txt); it retires with that row's port

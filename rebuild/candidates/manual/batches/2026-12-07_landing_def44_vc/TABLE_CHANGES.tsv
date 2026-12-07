@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Helper@CForwarder_005c1474@@QAEPAXPAXABUSScalarTag@@J@Z	005c132c	005c1474	made-up stand-in spelling of the witness's old model (DEF41 NAME_FIXES 005c132c); the port's pick-any __copy<const CItem*, CItem*, int> (EQ at 005c132c) is the target's landed leaf, already table-bound (witness 005c1f42); no other source names CForwarder_005c1474

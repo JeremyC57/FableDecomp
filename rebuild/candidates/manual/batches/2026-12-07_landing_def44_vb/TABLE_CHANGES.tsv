@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?allocate@?$allocator@UCItem@@@std@@QAEPAUCItem@@IPBX@Z	005c0436	005c0932	made-up global-CItem spelling of the witness's old model (a local STLport stand-in over engine/CItem.h); the port calls the spelling the table already binds at 005c0436 (witness 005c276c); census: no other landed object references it
+delete	?Initialize@CRetailVector20_005c140e@@QAEXJABUSScalarTag@@@Z	005c0932	005c140e	made-up stand-in spelling of the witness's old model; the port calls the target's self (respelt in this run); census: no other referencer
+delete	?UninitCopy_005c10cc@@YIPAUSElement20_005c140e@@PAU1@00ABUSScalarTag@@@Z	005c10cc	005c140e	made-up free stand-in spelling of the witness's old model; the port's pick-any __uninitialized_copy<const CItem*, CItem*> (EQ at 005c10cc) is the target's landed leaf, already table-bound (witness 005c144a); census: no other referencer

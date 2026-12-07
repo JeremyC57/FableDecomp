@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005c1474	ACCEPT	?Forward_CForwarder_005c1474@CForwarder_005c1474@@QAEPAXPAX0@Z	??$__copy_ptrs@PBVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABU__false_type@0@@Z	port onto stlport/fable_containers.h's __copy_ptrs (COPY_PTRS_FALSE_NOINLINE + COPY_NOINLINE); template structure (plain std:: spelling, no PDB set; the 0x005C1F42 TU's own COMDAT and the landed siblings' spelling)

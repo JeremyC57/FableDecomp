@@ -1,0 +1,30 @@
+== head ns
+005c2a8e   RELOCATION_MATCH PASS   ForEachElem0x2c__CCreatureAction_FireMiss_005c2a8e
+005c2c1f   WARN RELOC_NAME: ?AutoTinyFinishRead_005c2a8e@@YIXPAX0PAD@Z -> 005c2a8e labelled '_global::ForEachElem0x2c__CCreatureAction_FireMiss_005c2a8e'
+005c2c1f   RELOCATION_MATCH PASS   StdList_Dtor_005c2c1f
+0057a233   MATCH            PASS   ConstructScreen
+005c00a0   WARN RELOC_NAME: ??1CCategoryVector@@QAE@XZ -> 005c2c1f labelled '_global::StdList_Dtor_005c2c1f'
+005c00a0   RELOCATION_MATCH PASS   ~CTCInventoryBase
+EXIT 0
+== head st
+005c2a8e   HEADER_POLICY    -      ForEachElem0x2c__CCreatureAction_FireMiss_005c2a8e
+005c2c1f   LEAF_MISMATCH(?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z) PASS   StdList_Dtor_005c2c1f
+0057a233   LEAF_MISMATCH(?ConstructScreen@CTCInventoryBase@@QAEHH@Z) PASS   ConstructScreen
+005c00a0   HEADER_POLICY    -      ~CTCInventoryBase
+EXIT 0
+== new ns
+005c2a8e   RELOCATION_MATCH PASS   ForEachElem0x2c__CCreatureAction_FireMiss_005c2a8e
+005c2c1f   WARN RELOC_NAME: ??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z -> 005c2a8e labelled '_global::ForEachElem0x2c__CCreatureAction_FireMiss_005c2a8e'
+005c2c1f   RELOCATION_MATCH PASS   StdList_Dtor_005c2c1f
+0057a233   MATCH            PASS   ConstructScreen
+005c00a0   WARN RELOC_NAME: ??1?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ -> 005c2c1f labelled '_global::StdList_Dtor_005c2c1f'
+005c00a0   RELOCATION_MATCH PASS   ~CTCInventoryBase
+EXIT 0
+== new st
+005c2a8e   RELOCATION_MATCH PASS   ForEachElem0x2c__CCreatureAction_FireMiss_005c2a8e
+005c2c1f   WARN RELOC_NAME: ??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z -> 005c2a8e labelled '_global::ForEachElem0x2c__CCreatureAction_FireMiss_005c2a8e'
+005c2c1f   RELOCATION_MATCH PASS   StdList_Dtor_005c2c1f
+0057a233   MATCH            PASS   ConstructScreen
+005c00a0   WARN RELOC_NAME: ??1?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ -> 005c2c1f labelled '_global::StdList_Dtor_005c2c1f'
+005c00a0   RELOCATION_MATCH PASS   ~CTCInventoryBase
+EXIT 0

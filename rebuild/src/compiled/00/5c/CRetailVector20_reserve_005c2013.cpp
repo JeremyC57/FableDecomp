@@ -1,58 +1,34 @@
-// CRetailVector20::reserve(unsigned long) -- STLport vector<T>::reserve for a 20-byte element (file-installer records)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2013, length 115 bytes (`ret 4`; size TU with frame pointer).
-// Callees: vector::_M_allocate_and_copy(n, first, last) @ 0x005C10F7, vector::_M_clear() @ 0x005C1F1F (manifest
-// label "CActiveFile::OnReadFinished" is propagated), CRetailAllocator_20::allocate(n, hint) @ 0x005C0436 (landed).
-// Label: the manifest's "CActiveFile::ReserveSpace" does not fit -- `this` is the vector itself ({start,
-// finish, end of storage} at +0/+4/+8, CActiveFile holds file handles there); the only caller (0x005BFB32)
-// reserves `size() + n` elements. The element type is named by its size, like the landed allocator.
-//
-// Shape: STLport `reserve`: `capacity() < n` (signed `idiv` by 20 through `push 14h ; pop edi`, unsigned
-// compare), the old size computed before the reallocation and kept in the frame word, then either
-// _M_allocate_and_copy + _M_clear (a buffer exists) or the end-of-storage allocator's allocate(n, 0) (on
-// `&_M_end_of_storage`, kept in ebx), and the inline _M_set(start, start + size, start + n). The frame pointer
-// with `leave` and the push/pop constant are `optimize("s", on)`.
-// Leaf: ?reserve@CRetailVector20
-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+// std::vector<NInventory::CItem>::reserve(size_type n) -- STLport 4.6 reserve: when the capacity is below n, take the old size, then either
+//   _M_allocate_and_copy + _M_clear (storage exists) or the allocator's allocate(n, 0), and set start / finish / end of storage
+// Leaf: ?reserve@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2013, 115 bytes, thiscall `ret 4`; frame-pointer size TU (`push 14h ; pop edi` for the
+//   20-byte element's `idiv`, the old size in the frame word, `&_M_end_of_storage` kept in ebx).
+// Callees: _M_allocate_and_copy<NInventory::CItem*> 0x005C10F7, _M_clear 0x005C1F1F, std::allocator<NInventory::CItem>::allocate 0x005C0436.
+//   Only caller: NInventory::CTCInventoryBase::ConfiscateItems 0x005BFB01 (reserves size() + n).
+// Identity: Ego_r.pdb + FableWin.pdb ?reserve@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXI@Z.
+// Port (agent DEF44, 2026-12-07; DEF43 HELD / NAME_FIXES 005c1f1f): from the made-up ?reserve@CRetailVector20@@QAEXK@Z (a local 20-byte
+//   stand-in whose calls bound the made-up ?_M_allocate_and_copy@CRetailVector20@@, ?_M_clear@CRetailVector20@@ and ?allocate@CAllocProxy20@@)
+//   onto stlport/fable_containers.h's reserve with the shared NInventory::CItem, explicitly instantiated. No header change: the body is the
+//   existing FABLE_RETAIL_STLP_VECTOR_RESERVE + _RESERVE_ALLOCATE_AND_COPY opt-in (the 0x0077E580 form; DEF43's "no body" note predates
+//   reading that block); _M_allocate_and_copy and _M_clear are declaration only (ALLOCATE_COPY_DECL, CLEAR_DECL: retail calls them) and
+//   allocate is declared as an explicit specialization. Every call binds its target's self / existing table spelling. Matched on the first
+//   compile.
 #pragma optimize("s", on)
-
-struct SRecord20 {
-    unsigned char bytes[20];
-};
-
-struct CAllocProxy20 {                          // _STLP_alloc_proxy<SRecord20*, ...>: the allocator + its pointer
-    SRecord20* _M_data;
-    SRecord20* allocate(unsigned long count, const void* hint = 0);   // 0x005C0436
-};
-
-struct CRetailVector20 {
-    SRecord20* _M_start;                        // +0x00
-    SRecord20* _M_finish;                       // +0x04
-    CAllocProxy20 _M_end_of_storage;            // +0x08
-    unsigned long size() const { return _M_finish - _M_start; }
-    unsigned long capacity() const { return _M_end_of_storage._M_data - _M_start; }
-    SRecord20* _M_allocate_and_copy(unsigned long count, SRecord20* first, SRecord20* last);   // 0x005C10F7
-    void _M_clear();                            // 0x005C1F1F
-    void _M_set(SRecord20* start, SRecord20* finish, SRecord20* endOfStorage)
-    {
-        _M_start = start;
-        _M_finish = finish;
-        _M_end_of_storage._M_data = endOfStorage;
-    }
-    void reserve(unsigned long count);
-};
-
-void CRetailVector20::reserve(unsigned long count)
-{
-    if (capacity() < count) {
-        const unsigned long oldSize = size();
-        SRecord20* buffer;
-        if (_M_start != 0) {
-            buffer = _M_allocate_and_copy(count, _M_start, _M_finish);
-            _M_clear();
-        } else {
-            buffer = _M_end_of_storage.allocate(count);
-        }
-        _M_set(buffer, buffer + oldSize, buffer + count);
-    }
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_C
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE
+#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
+#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_DECL
+#define FABLE_RETAIL_STLP_VECTOR_CLEAR_DECL
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/NInventory_CTCInventoryBase.h"
+namespace std {
+template<> NInventory::CItem* allocator<NInventory::CItem>::allocate(size_t n, const void* hint);
 }
+template void std::vector<NInventory::CItem>::reserve(size_type);

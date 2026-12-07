@@ -1,0 +1,32 @@
+# R41-1 census (agent DEF44, runs/vb / vr / vc / cf): 632 landed rows (the CCategory list of runs/da plus rows naming CONFISCATED / vector<NInventory::CItem> / engine/CItem.h / CRetailVector20 / SRecord20 / NInventory::CItem), compiled with VC7.1 (catalog flags); per object the listed symbols it defines (D, code) or references (U). Symbol index (0-based):
+#  0: ??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@IABV?$allocator@VCItem@NInventory@@@1@@Z
+#  1: ??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV01@@Z
+#  2: ??0?$_Vector_base@UCItem@@V?$allocator@UCItem@@@std@@@std@@QAE@IABV?$allocator@UCItem@@@1@@Z
+#  3: ?allocate@?$allocator@UCItem@@@std@@QAEPAUCItem@@IPBX@Z
+#  4: ?Initialize@CRetailVector20_005c140e@@QAEXJABUSScalarTag@@@Z
+#  5: ?UninitCopy_005c10cc@@YIPAUSElement20_005c140e@@PAU1@00ABUSScalarTag@@@Z
+#  6: ??0CRetailVector20_005c140e@@QAE@ABU0@@Z
+#  7: ??0CItemVector@@QAE@ABU0@@Z
+#  8: ?reserve@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXI@Z
+#  9: ?reserve@CRetailVector20@@QAEXK@Z
+#  10: ?reserve@CItemVector@@QAEXK@Z
+#  11: ?_M_allocate_and_copy@CRetailVector20@@QAEPAUSRecord20@@KPAU2@0@Z
+#  12: ?Helper@CForwarder_005c1474@@QAEPAXPAXABUSScalarTag@@J@Z
+#  13: ?Forward_CForwarder_005c1474@CForwarder_005c1474@@QAEPAXPAX0@Z
+#  14: ??$_M_allocate_and_copy@PAVCItem@NInventory@@@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEPAVCItem@NInventory@@IPAV23@0@Z
+#  15: ??$__uninitialized_copy@PBVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABU__false_type@0@@Z
+#  16: ??$__copy@PBVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABUrandom_access_iterator_tag@0@PAH@Z
+00/5b/NInventoryCTCInventoryBase_ConfiscateItems_005bfb01.cpp	D:	U:10
+00/5c/CCategory_CCategory_005c2086.cpp	D:	U:7
+00/5c/CRetailVector20005c140e_CRetailVector20005c140e_005c140e.cpp	D:6	U:4,5
+00/5c/CRetailVector20_reserve_005c2013.cpp	D:9	U:11
+00/5c/stdVectorbaseNInventoryCItemstdallocatorNInventoryCItem_Vectorbase_005c0932.cpp	D:2	U:3
+00/5c/std_copy_005c132c.cpp	D:16	U:
+00/5c/std_uninitializedcopyNInventoryCItemconstNInventoryCItem_005c10cc.cpp	D:15	U:
+00/5c/stdvectorNInventoryCItem_Mallocateandcopy_005c10f7.cpp	D:14	U:
+00/5c/stdvectorNInventoryCItem_Mallocateandcopy_005c144a.cpp	D:	U:15
+00/5c/stdvectorNInventoryCItem_operator_005c1f42.cpp	D:15,16	U:
+CENSUS_DONE 632
+# CLFAIL: 0
+# The YI __copy_ptrs<const CItem*, CItem*> spelling: no listed row defines FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE / PASS22_FLARE_ABI / CTCTARGETINGPLAYER_UPDATE_LIST (the only ways the header emits it), so no carrier.
+# Follow-up (llvm-nm, not a source grep): 6 landed rows naming CItemVector / CRetailVector20 (0x005BF9B5, 0x005BF97D, 0x005BBDF1, 0x006CE230, 0x005C1F1F, 0x005C2086) compiled with VC7.1: none defines or references ?push_back@CItemVector@@QAEXABUCItem@@@Z, ?_M_clear@CRetailVector20@@QAEXXZ or ?allocate@CAllocProxy20@@QAEPAUSRecord20@@KPBX@Z (CENSUS_DONE 6, 0 CLFAIL), so the cf / vr deletes stand.

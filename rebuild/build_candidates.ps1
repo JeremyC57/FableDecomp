@@ -20981,7 +20981,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c2c1f'
-        Module = '_global'
+        Module = 'std::vector<NInventory::CCategory>'
         Source = '00/5c/CActiveFile_OnReadFinished_005c2c1f.cpp'
         TestSource = '00/5c/CActiveFile_OnReadFinished_005c2c1f_test.cpp'
         PassPattern = 'AUTO_TINY_005c2c1f_TEST PASS'
@@ -47793,7 +47793,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c2a8e'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5c/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_005c2a8e.cpp'
         TestSource = '00/5c/Destroyrangestdallocatorstd_pairunsignedlongCAnimationEntry_005c2a8e_test.cpp'
         PassPattern = 'DESTROYRANGE_OK'
@@ -175682,7 +175682,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c1474'
-        Module = '_unattributed'
+        Module = 'std'
         Source = '00/5c/unattributed_ForwardCForwarder005c1474_005c1474.cpp'
         TestSource = '00/5c/unattributed_ForwardCForwarder005c1474_005c1474_test.cpp'
         PassPattern = '005c1474_TEST PASS'
@@ -201315,7 +201315,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c140e'
-        Module = 'CRetailVector20_005c140e'
+        Module = 'std::vector<NInventory::CItem>'
         Source = '00/5c/CRetailVector20005c140e_CRetailVector20005c140e_005c140e.cpp'
         TestSource = '00/5c/CRetailVector20005c140e_CRetailVector20005c140e_005c140e_test.cpp'
         PassPattern = '005c140e_TEST PASS'
@@ -222207,7 +222207,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c2013'
-        Module = 'CRetailVector20'
+        Module = 'std::vector<NInventory::CItem>'
         Source = '00/5c/CRetailVector20_reserve_005c2013.cpp'
         TestSource = '00/5c/CRetailVector20_reserve_005c2013_test.cpp'
         PassPattern = '005c2013_TEST PASS'

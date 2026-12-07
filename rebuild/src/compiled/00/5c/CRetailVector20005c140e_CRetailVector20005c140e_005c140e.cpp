@@ -1,26 +1,24 @@
-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: this row's object is byte-identical without it (size mode keeps the
-//   leaf's frame; T3 nf416 audit).
+// std::vector<NInventory::CItem>::vector(const vector& x) -- STLport copy constructor: the sized base constructor for x.size() items
+//   (0x005C0932), then the range copied into the new storage (the __fastcall __uninitialized_copy 0x005C10CC) and the finish set
+// Leaf: ??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV01@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C140E, 60 bytes, thiscall `ret 4`, returns this. Frame-pointer size TU: optimize("s", on)
+//   (`push 14h ; pop ecx ; cdq ; idiv ecx` for size(); the allocator and tag temporaries homed at `[ebp+0Bh]`, the dead high byte of the
+//   argument slot).
+// Identity: Ego_r.pdb + FableWin.pdb ??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV01@@Z.
+// Port (agent DEF44, 2026-12-07; DEF41 / DEF43 NAME_FIXES): from the made-up ??0CRetailVector20_005c140e@@QAE@ABU0@@Z (a local 20-byte
+//   stand-in whose calls bound the made-up ?Initialize@CRetailVector20_005c140e@@ and ?UninitCopy_005c10cc@@) onto stlport/fable_containers.h's
+//   vector copy constructor with the shared NInventory::CItem, explicitly instantiated. The sized base constructor is declaration only
+//   (FABLE_RETAIL_STLP_VECTOR_BASE_N_DECL_ONLY: it binds 0x005C0932's self, respelt in this run); __uninitialized_copy is the out-of-line
+//   __fastcall COMDAT (FABLE_STLP_OUTOFLINE_UNINIT_COPY, the 0x005C1F42 form), whose pick-any copy here reads EQ at 0x005C10CC.
 #pragma optimize("s", on)
-// CRetailVector20_005c140e::CRetailVector20_005c140e(const CRetailVector20_005c140e& other) -- the VC6 vector copy constructor for 20-byte elements: allocate for the source's count (its byte span divided by 20), then uninitialised-copy the range and set the end
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C140E, length 60 bytes.
-// Callees: the initialiser @ 0x005C0932 (on `this`: the count and the allocator tag by address), the range copy @ 0x005C10CC (`__fastcall`: the source first / last, this
-// vector's first and the tag; returns the new end). Shape: a frame pointer and the size-optimised module (`push 14h ; pop ecx ; cdq ; idiv ecx`), the tag
-// temporary homed at `[ebp+0Bh]`; `this` is returned, `ret 4`. The chunk label "CExpressionSet::Add" is propagated; named by effect.
-struct SScalarTag { SScalarTag() { } };
-
-struct SElement20_005c140e { unsigned char _body[20]; };
-SElement20_005c140e* __fastcall UninitCopy_005c10cc(SElement20_005c140e* first, SElement20_005c140e* last, SElement20_005c140e* dest, const SScalarTag& tag);   // 0x005C10CC
-
-struct CRetailVector20_005c140e {
-    SElement20_005c140e* m_pFirst;
-    SElement20_005c140e* m_pLast;
-    SElement20_005c140e* m_pEnd;
-    void Initialize(long count, const SScalarTag& tag);   // 0x005C0932
-    CRetailVector20_005c140e(const CRetailVector20_005c140e& other);
-};
-
-CRetailVector20_005c140e::CRetailVector20_005c140e(const CRetailVector20_005c140e& other)
-{
-    Initialize((long)((char*)other.m_pLast - (char*)other.m_pFirst) / 20, SScalarTag());
-    m_pLast = UninitCopy_005c10cc(other.m_pFirst, other.m_pLast, m_pFirst, SScalarTag());
-}
+#define FABLE_RETAIL_STLP_VECTOR_BASE_N_DECL_ONLY
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/NInventory_CTCInventoryBase.h"
+template std::vector<NInventory::CItem>::vector(const std::vector<NInventory::CItem>&);

@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0057a233   MATCH            PASS   ConstructScreen
+005c00a0   RELOCATION_MATCH PASS   ~CTCInventoryBase
+005c2a8e   RELOCATION_MATCH PASS   CCategory*>
+005c2c1f   RELOCATION_MATCH PASS   ~vector
+
+WINS: 4
+  0057a233 MATCH NInventory::CTCInventoryBase::?ConstructScreen@CTCInventoryBase@NInventory@@UAEPAVCComponent@NUISystem@@PAV34@@Z
+  005c00a0 RELOCATION_MATCH NInventory::CTCInventoryBase::??1CTCInventoryBase@NInventory@@UAE@XZ
+  005c2a8e RELOCATION_MATCH std::??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z
+  005c2c1f RELOCATION_MATCH std::vector<NInventory::CCategory>::??1?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ

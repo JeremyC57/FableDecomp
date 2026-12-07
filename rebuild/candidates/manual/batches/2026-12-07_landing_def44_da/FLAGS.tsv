@@ -1,0 +1,2 @@
+id	address	flag	evidence
+F44-1	004118c0 (?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z)	a TU on engine/CThing.h with FABLE_RETAIL_CTHING_GETTC_EXPANDED (with or without FABLE_RETAIL_CTHING_HASTC_FORCEINLINE) that inlines HasTC still emits an 8-byte pick-any HasTC COMDAT (the bitset test), and the table maps that spelling to 0x004118C0, a 58-byte function: pk reads it NEQ. A recipe note for ports onto CThing.h (not new debt from any run here; held 0x005BF77D attempts only)	held/005bf77d/ (attempt pk: NEQ 004118c0 8 v 58)

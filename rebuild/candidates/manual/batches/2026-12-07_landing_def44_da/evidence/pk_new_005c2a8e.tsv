@@ -1,0 +1,7 @@
+# leaf ??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?Release@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAE@XZ
+EQ	EQ	005c2739	a,b	pickany	40	40	y	y	??1CCategory@NInventory@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCCategory@NInventory@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCCategory@NInventory@@@std@@YAXPAVCCategory@NInventory@@@Z

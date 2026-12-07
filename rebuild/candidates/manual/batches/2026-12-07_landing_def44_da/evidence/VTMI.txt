@@ -1,0 +1,7 @@
+VTG_EXTRA 005c2a8e ??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z
+VTG_EXTRA 005c2c1f ??1?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ
+VTG_EXTRA 0057a233 ?ConstructScreen@CTCInventoryBase@NInventory@@UAEPAVCComponent@NUISystem@@PAV34@@Z
+VTG_EXTRA 005c00a0 ??1CTCInventoryBase@NInventory@@UAE@XZ
+005c00a0.obj ??_7CTCInventoryBase@NInventory@@6B@ retail 01253dbc slots 86 OK notes 0
+  0 OK 005c2d16 ??_ECTCInventoryBase@NInventory@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

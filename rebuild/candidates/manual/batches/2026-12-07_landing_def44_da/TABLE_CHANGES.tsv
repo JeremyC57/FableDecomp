@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??1CItemVector@@QAE@XZ	005c1e30	005c00a0	made-up stand-in spelling of the witness's old model (T3 nf303); the port calls the target's STLport self ??1?$vector@VCItem@NInventory@@...@std@@QAE@XZ; census: no other landed object references it (0x005BF77D only defines a same-named inline copy of its own stand-in vector, evidence/CENSUS.txt)
+delete	??1CCategoryVector@@QAE@XZ	005c2c1f	005c00a0	made-up stand-in spelling of the witness's old model; the port calls the target's self (respelt in this run to FableWin ~vector<NInventory::CCategory>); census: no other landed object references it

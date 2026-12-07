@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005c2013	ACCEPT	?reserve@CRetailVector20@@QAEXK@Z	?reserve@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXI@Z	port onto stlport/fable_containers.h's reserve (the existing VECTOR_RESERVE + RESERVE_ALLOCATE_AND_COPY body; ALLOCATE_COPY_DECL, CLEAR_DECL); Ego_r + FableWin

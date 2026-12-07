@@ -1,0 +1,4 @@
+address	from	to	why
+0057a233	agree_unverified	agree_pdb	self respelt from the made-up ?ConstructScreen@CTCInventoryBase@@QAEHH@Z to FableWin's public virtual NInventory spelling (one PDB), which the landed CTCInventoryMagic vftable emitters 0x0072DB90 / 0x0072DBE0 already reference
+005c1e30	split_fixable	agree_pdb	its last made-up binder ??1CItemVector@@QAE@XZ (witness 005c00a0, ported here) deleted
+005c2c1f	split_unknown	agree_pdb	self respelt from the made-up free ?OnReadFinished@@ to FableWin ~vector<NInventory::CCategory> (one PDB); its made-up binder ??1CCategoryVector@@QAE@XZ (witness 005c00a0) deleted

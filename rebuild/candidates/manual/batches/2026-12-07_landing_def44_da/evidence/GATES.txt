@@ -1,0 +1,37 @@
+relsym: 4 objects, 0 problems, 0 vftables unbound at the retail address
+005c2a8e new:       1 EQ       5 NOADDR  head: 
+  GAINED 005c2a8e ??$_Destroy@VCCategory@NInventory@@@std@@YAXPAVCCategory@NInventory@@@Z
+  GAINED 005c2a8e ??1?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAE@XZ
+  GAINED 005c2a8e ??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+  GAINED 005c2a8e ??1CCategory@NInventory@@QAE@XZ
+  GAINED 005c2a8e ??_GCCategory@NInventory@@QAEPAXI@Z
+  GAINED 005c2a8e ?Release@?$CDefPointer@$$CBVCInventoryCategoryDef@@@@QAEXXZ
+005c2c1f new:       7 NOADDR  head: 
+  GAINED 005c2c1f ??$_Destroy@PAVCCategory@NInventory@@@std@@YAXPAVCCategory@NInventory@@0@Z
+  GAINED 005c2c1f ??$__destroy@PAVCCategory@NInventory@@V12@@std@@YAXPAVCCategory@NInventory@@00@Z
+  GAINED 005c2c1f ??0__false_type@std@@QAE@XZ
+  GAINED 005c2c1f ??1?$_STLP_alloc_proxy@PAVCCategory@NInventory@@V12@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ
+  GAINED 005c2c1f ??1?$_Vector_base@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ
+  GAINED 005c2c1f ??1?$allocator@VCCategory@NInventory@@@std@@QAE@XZ
+  GAINED 005c2c1f ?deallocate@?$allocator@VCCategory@NInventory@@@std@@QAEXPAVCCategory@NInventory@@I@Z
+0057a233 new:  head: 
+005c00a0 new:       1 EQ      21 NOADDR  head:       7 NOADDR 
+  GAINED 005c00a0 ??$_Destroy@PAJ@std@@YAXPAJ0@Z
+  GAINED 005c00a0 ??$_Destroy@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0@Z
+  GAINED 005c00a0 ??$__destroy@PAJJ@std@@YAXPAJ00@Z
+  GAINED 005c00a0 ??$__destroy@PAPAVCComponent@NUISystem@@PAV12@@std@@YAXPAPAVCComponent@NUISystem@@00@Z
+  GAINED 005c00a0 ??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+  GAINED 005c00a0 ??$__destroy_aux@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0ABU__true_type@0@@Z
+  GAINED 005c00a0 ??0__true_type@std@@QAE@XZ
+  GAINED 005c00a0 ??1?$CDefPointer@$$CBVCInventoryDef@@@@QAE@XZ
+  GAINED 005c00a0 ??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+  GAINED 005c00a0 ??1?$_STLP_alloc_proxy@PAPAVCComponent@NUISystem@@PAV12@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+  GAINED 005c00a0 ??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+  GAINED 005c00a0 ??1?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+  GAINED 005c00a0 ??1?$allocator@J@std@@QAE@XZ
+  GAINED 005c00a0 ??1?$allocator@PAVCComponent@NUISystem@@@std@@QAE@XZ
+  GAINED 005c00a0 ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+  GAINED 005c00a0 ??1?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+  GAINED 005c00a0 ?Release@?$CDefPointer@$$CBVCInventoryDef@@@@QAEXXZ
+  GAINED 005c00a0 ?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+  GAINED 005c00a0 ?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z

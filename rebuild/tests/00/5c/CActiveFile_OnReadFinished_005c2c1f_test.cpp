@@ -1,47 +1,29 @@
+// Behaviour test for std::vector<NInventory::CCategory>::~vector (0x005C2C1F): the elements are destroyed first (the range destroy),
+// then the storage is freed only when allocated. Self-contained model of the STLport destructor.
 #include <cstdio>
-struct AutoTinyActiveFile
-{
-    void* resource;
-    void* reader;
+#include <cstdlib>
+#include <new>
+static int g_destroyed; static int g_frees;
+struct Category { unsigned char body[0x2c]; ~Category() { ++g_destroyed; } };
+struct CategoryVector {
+    Category* start; Category* finish; Category* end_of_storage;
+    ~CategoryVector()
+    {
+        for (Category* p = start; p != finish; ++p) p->~Category();
+        if (start) { std::free(start); ++g_frees; }
+    }
 };
-static int g_AutoTinyFinishReadCalls = 0;
-static int g_AutoTinyReleaseResourceCalls = 0;
-static void* g_AutoTinyFinishedResource = 0;
-static void* g_AutoTinyFinishedReader = 0;
-void __fastcall AutoTinyFinishRead_005c2a8e(void* resource, void* reader, char* status)
-{
-    ++g_AutoTinyFinishReadCalls;
-    g_AutoTinyFinishedResource = resource;
-    g_AutoTinyFinishedReader = reader;
-    *status = 1;
-}
-void __cdecl AutoTinyReleaseResource(void*)
-{
-    ++g_AutoTinyReleaseResourceCalls;
-}
-void __fastcall OnReadFinished(AutoTinyActiveFile* self)
-{
-    char status;
-    AutoTinyFinishRead_005c2a8e(self->resource, self->reader, &status);
-    if (self->resource != 0)
-        AutoTinyReleaseResource(self->resource);
-}
 int main()
 {
-    int resource = 0;
-    int reader = 0;
-    AutoTinyActiveFile present = {&resource, &reader};
-    OnReadFinished(&present);
-    if (g_AutoTinyFinishReadCalls != 1 ||
-        g_AutoTinyReleaseResourceCalls != 1 ||
-        g_AutoTinyFinishedResource != &resource ||
-        g_AutoTinyFinishedReader != &reader)
-        return 1;
-    AutoTinyActiveFile absent = {0, &reader};
-    OnReadFinished(&absent);
-    if (g_AutoTinyFinishReadCalls != 2 ||
-        g_AutoTinyReleaseResourceCalls != 1)
-        return 1;
+    {
+        CategoryVector v;
+        v.start = static_cast<Category*>(std::malloc(2 * sizeof(Category)));
+        new (v.start) Category; new (v.start + 1) Category;
+        v.finish = v.start + 2; v.end_of_storage = v.finish;
+    }
+    if (g_destroyed != 2 || g_frees != 1) return 1;
+    { CategoryVector empty = { 0, 0, 0 }; }
+    if (g_destroyed != 2 || g_frees != 1) return 1;
     std::printf("AUTO_TINY_005c2c1f_TEST PASS\n");
     return 0;
 }

@@ -1,0 +1,8 @@
+address	name	evidence
+0057a233	NInventory::CTCInventoryBase::ConstructScreen	Landed self (FableWin, one PDB), landing_def44_da
+005c0932	std::_Vector_base<NInventory::CItem>::_Vector_base	Landed self (std:: template structure), landing_def44_vb
+005c140e	std::vector<NInventory::CItem>::vector	Landed self (PDB, Ego_r + FableWin), landing_def44_vb
+005c1474	std::__copy_ptrs<NInventory::CItem const*,NInventory::CItem*>	Landed self (std:: template structure), landing_def44_vc
+005c2013	std::vector<NInventory::CItem>::reserve	Landed self (PDB, Ego_r + FableWin), landing_def44_vr
+005c2a8e	std::__destroy_aux<NInventory::CCategory*>	Landed self (std:: template structure), landing_def44_da
+005c2c1f	std::vector<NInventory::CCategory>::~vector	Landed self (FableWin, one PDB), landing_def44_da

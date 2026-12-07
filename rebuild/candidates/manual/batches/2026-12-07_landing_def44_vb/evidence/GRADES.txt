@@ -1,0 +1,18 @@
+== head ns
+005c0932   RELOCATION_MATCH PASS   _Vector_base
+005c140e   WARN RELOC_NAME: ?Initialize@CRetailVector20_005c140e@@QAEXJABUSScalarTag@@@Z -> 005c0932 labelled 'std::_Vector_base<NInventory::CItem, std::allocator<NInventory::CItem> >::_Vector_base'
+005c140e   WARN RELOC_NAME: ?UninitCopy_005c10cc@@YIPAUSElement20_005c140e@@PAU1@00ABUSScalarTag@@@Z -> 005c10cc labelled 'std::__uninitialized_copy<NInventory::CItem const*,NInventory::CItem*>'
+005c140e   RELOCATION_MATCH PASS   CRetailVector20_005c140e
+EXIT 0
+== head st
+005c0932   LEAF_MISMATCH(??0?$_Vector_base@UCItem@@V?$allocator@UCItem@@@std@@@std@@Q) PASS   _Vector_base
+005c140e   LEAF_MISMATCH(??0CRetailVector20_005c140e@@QAE@ABU0@@Z) PASS   CRetailVector20_005c140e
+EXIT 0
+== new ns
+005c0932   RELOCATION_MATCH PASS   _Vector_base
+005c140e   RELOCATION_MATCH PASS   CRetailVector20_005c140e
+EXIT 0
+== new st
+005c0932   RELOCATION_MATCH PASS   _Vector_base
+005c140e   RELOCATION_MATCH PASS   CRetailVector20_005c140e
+EXIT 0

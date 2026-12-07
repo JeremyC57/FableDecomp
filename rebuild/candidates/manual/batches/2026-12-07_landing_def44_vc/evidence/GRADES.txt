@@ -1,0 +1,14 @@
+== head ns
+005c1474   WARN RELOC_NAME: ?Helper@CForwarder_005c1474@@QAEPAXPAXABUSScalarTag@@J@Z -> 005c132c labelled 'std::__copy<NInventory::CItem const *, NInventory::CItem *, int>'
+005c1474   WARN STANDIN_LEAF ?Forward_CForwarder_005c1474@CForwarder_005c1474@@QAEPAXPAX0@Z (catalog _unattributed::Forward_CForwarder_005c1474; address-only name)
+005c1474   RELOCATION_MATCH PASS   Forward_CForwarder_005c1474
+EXIT 0
+== head st
+005c1474   LEAF_MISMATCH(?Forward_CForwarder_005c1474@CForwarder_005c1474@@QAEPAXPAX0) PASS   Forward_CForwarder_005c1474
+EXIT 0
+== new ns
+005c1474   RELOCATION_MATCH PASS   Forward_CForwarder_005c1474
+EXIT 0
+== new st
+005c1474   RELOCATION_MATCH PASS   Forward_CForwarder_005c1474
+EXIT 0

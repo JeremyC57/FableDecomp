@@ -1,0 +1,18 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+005c0932 new:       4 NOADDR  head:       1 NOADDR 
+  GAINED 005c0932 ??0?$_STLP_alloc_proxy@PAVCItem@NInventory@@V12@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV?$allocator@VCItem@NInventory@@@1@PAVCItem@NInventory@@@Z
+  GAINED 005c0932 ??0?$allocator@VCItem@NInventory@@@std@@QAE@ABV01@@Z
+  GAINED 005c0932 ??1?$_STLP_alloc_proxy@PAVCItem@NInventory@@V12@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ
+  GAINED 005c0932 ??1?$allocator@VCItem@NInventory@@@std@@QAE@XZ
+005c140e new:       2 EQ       9 NOADDR  head:       1 NOADDR 
+  GAINED 005c140e ??$_Construct@VCItem@NInventory@@V12@@std@@YAXPAVCItem@NInventory@@ABV12@@Z
+  GAINED 005c140e ??$__uninitialized_copy@PBVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABU__false_type@0@@Z
+  GAINED 005c140e ??0?$allocator@VCItem@NInventory@@@std@@QAE@ABV01@@Z
+  GAINED 005c140e ??0__false_type@std@@QAE@XZ
+  GAINED 005c140e ??1?$_STLP_alloc_proxy@PAVCItem@NInventory@@V12@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ
+  GAINED 005c140e ??1?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ
+  GAINED 005c140e ??1?$allocator@VCItem@NInventory@@@std@@QAE@XZ
+  GAINED 005c140e ??2@YAPAXIPAX@Z
+  GAINED 005c140e ?deallocate@?$allocator@VCItem@NInventory@@@std@@QAEXPAVCItem@NInventory@@I@Z
+  GAINED 005c140e ?get_allocator@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBE?AV?$allocator@VCItem@NInventory@@@2@XZ
+  GAINED 005c140e ?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ

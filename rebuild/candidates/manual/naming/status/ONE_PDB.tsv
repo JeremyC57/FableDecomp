@@ -3158,11 +3158,11 @@ address	set	witnessed_by_other_row	symbol
 008b5450	fablewin	y	?IsInterruptableDueToZoneChange@CCombatSequence_WillPhysicalShield@@UBE_NXZ
 008b5460	fablewin	y	?IsInterruptable@CCombatSequence_WillPhysicalShield@@UBE_NXZ
 008b5470	fablewin	y	?IsMeleeSequence@CCombatSequence_WillPhysicalShield@@UBE_NXZ
-008b54e0	fablewin	n	?IsToPreferSequenceWhenValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
-008b54f0	fablewin	n	?GetZone@CCombatSequence_WillPhysicalShieldNonMelee@@UBEKXZ
-008b5500	fablewin	n	?IsInterruptableDueToZoneChange@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
-008b5510	fablewin	n	?IsInterruptable@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
-008b5520	fablewin	n	?IsMeleeSequence@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
+008b54e0	fablewin	y	?IsToPreferSequenceWhenValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
+008b54f0	fablewin	y	?GetZone@CCombatSequence_WillPhysicalShieldNonMelee@@UBEKXZ
+008b5500	fablewin	y	?IsInterruptableDueToZoneChange@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
+008b5510	fablewin	y	?IsInterruptable@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
+008b5520	fablewin	y	?IsMeleeSequence@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
 008b8660	fablewin	n	?IsToFaceTarget@CCreatureAction_PlayCombatAnimation@@UBE_NXZ
 008b8690	fablewin	n	?IsPreventingLookTurning@CCreatureAction_PlayCombatAnimationWithLooking@@UBE_NXZ
 008b86a0	fablewin	n	?IsToEvadeAllHits@CCreatureAction_GoUnderground@@UBE_NXZ

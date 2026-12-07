@@ -1,0 +1,10 @@
+address	note
+005c2a8e	port onto stlport/fable_containers.h __destroy_aux (NOINLINE_FASTCALL) + the shared NInventory::CCategory (local AnimPair / AllocPair stand-ins -> shared)
+005c2c1f	port onto stlport/fable_containers.h ~vector + the shared NInventory::CCategory (AutoTinyActiveFile stand-in -> STLport)
+0057a233	port onto engine/NInventory_CTCInventoryBase.h complete methods (local global-scope CTCInventoryBase stand-in -> shared)
+005c00a0	port onto engine/NInventory_CTCInventoryBase.h complete methods (CPODVector / CItemVector / CCategoryVector / local CDefPointer / CTCBase stand-ins -> shared)
+005c0932	respell onto stlport/fable_containers.h _Vector_base + the shared NInventory::CItem (local STLport stand-in over engine/CItem.h -> shared)
+005c140e	port onto stlport/fable_containers.h vector copy constructor (CRetailVector20_005c140e stand-in -> STLport)
+005c2013	port onto stlport/fable_containers.h reserve (CRetailVector20 / CAllocProxy20 stand-ins -> STLport)
+005c1474	port onto stlport/fable_containers.h __copy_ptrs (CForwarder_005c1474 stand-in -> STLport)
+005bfb01	full header port of the narrow row (row-local CItemVector + 86-slot local class -> engine/NInventory_CTCInventoryBase.h complete methods + CONFISCATED)

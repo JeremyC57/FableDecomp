@@ -1,0 +1,4 @@
+address	from	to	why
+005c10f7	split_unknown	agree_std	its made-up binder ?_M_allocate_and_copy@CRetailVector20@@ (witness 005c2013, ported here) replaced by the landed leaf's STLport spelling (table add)
+005c1f1f	split_unknown	agree_std	its made-up binder ?_M_clear@CRetailVector20@@ (witness 005c2013, ported here) deleted (DEF43 NAME_FIXES)
+005c2013	split_unknown	split_fixable	self respelt to the Ego_r + FableWin reserve; its caller 0x005BFB01 still binds the made-up ?reserve@CItemVector@@ until runs/cf

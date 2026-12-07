@@ -5276,7 +5276,7 @@ address	symbol	status	leaf_given
 0057a0e8	??0?$map@W4EHeroTrainableStatType@@USExpSpendUndo@@U?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ	RELOCATION_MATCH	??0?$map@W4EHeroTrainableStatType@@USExpSpendUndo@@U?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ
 0057a106	??0?$map@W4EHeroAbility@@USExpSpendUndo@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ	RELOCATION_MATCH	??0?$map@W4EHeroAbility@@USExpSpendUndo@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ
 0057a230	?OnItemDeselected@CTCInventoryBase@NInventory@@UAEXJAA_N@Z	MATCH	?OnItemDeselected@CTCInventoryBase@NInventory@@UAEXJAA_N@Z
-0057a233	?ConstructScreen@CTCInventoryBase@@QAEHH@Z	MATCH	ConstructScreen
+0057a233	?ConstructScreen@CTCInventoryBase@NInventory@@UAEPAVCComponent@NUISystem@@PAV34@@Z	MATCH	?ConstructScreen@CTCInventoryBase@NInventory@@UAEPAVCComponent@NUISystem@@PAV34@@Z
 0057a23c	?GetClassTypeName@CTCInventoryExperience@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCInventoryExperience@@UBE?AVCCharString@@XZ
 0057a253	_Clear@8	MATCH	OnItemSelected
 0057a28b	?ScalarDeletingDestructor@CTCInventoryExperience@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -5860,7 +5860,7 @@ address	symbol	status	leaf_given
 005c058f	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
 005c0754	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 005c0923	?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ	MATCH	?Size@?$CPersistContext_TransferableVector@VCItem@NInventory@@@@EAEJXZ
-005c0932	??0?$_Vector_base@UCItem@@V?$allocator@UCItem@@@std@@@std@@QAE@IABV?$allocator@UCItem@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@
+005c0932	??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@IABV?$allocator@VCItem@NInventory@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@IABV?$allocator@VCItem@NInventory@@@1@@Z
 005c0c99	?GetDef_005c0c99@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CInventoryCategoryDef>
 005c0d9d	??$GetPFirstLeafThing@VCThingFilter_HasTC@@VCThingBuilding@@@CThingSearchToolsMethods@@QAE_NABVCThingFilter_HasTC@@PAPAVCThingBuilding@@@Z	RELOCATION_MATCH	GetPFirstLeafThing
 005c0e41	?TransferOut@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCCharString@@J@Z	RELOCATION_MATCH	TransferOut
@@ -5873,8 +5873,8 @@ address	symbol	status	leaf_given
 005c13cd	??$find_if@PBVCItem@NInventory@@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@std@@@std@@YIPBVCItem@NInventory@@PBV12@0V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@0@@Z	RELOCATION_MATCH	find_if
 005c13e3	??$find_if@PAVCItem@NInventory@@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@std@@@std@@YIPAVCItem@NInventory@@PAV12@0V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@0@@Z	RELOCATION_MATCH	find_if
 005c13f9	?Forward_CForwarder_005c13f9@CForwarder_005c13f9@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_005c13f9
-005c140e	??0CRetailVector20_005c140e@@QAE@ABU0@@Z	RELOCATION_MATCH	??0CRetailVector20_005c140e@
-005c1474	?Forward_CForwarder_005c1474@CForwarder_005c1474@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_005c1474
+005c140e	??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV01@@Z
+005c1474	??$__copy_ptrs@PBVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__copy_ptrs@PBVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABU__false_type@0@@Z
 005c1489	?Forward_CForwarder_005c1489@CForwarder_005c1489@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_005c1489
 005c14c4	??0CPerItemData@@QAE@ABU0@@Z	RELOCATION_MATCH	??0CPerItemData
 005c155b	?GetInterface_0x48@CThingComponents_005c155b@@QAE_NPAPAVCTCBase@@@Z	RELOCATION_MATCH	GetInterface_0x48
@@ -5892,7 +5892,7 @@ address	symbol	status	leaf_given
 005c1ecc	?erase@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@PAV34@0@Z	RELOCATION_MATCH	?erase@?$vector@VCItem@NInventory@@
 005c1f1f	?_M_clear@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEXXZ	RELOCATION_MATCH	?_M_clear@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEXXZ
 005c1f42	??4?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAV01@ABV01@@Z
-005c2013	?reserve@CRetailVector20@@QAEXK@Z	RELOCATION_MATCH	?reserve@CRetailVector20
+005c2013	?reserve@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?reserve@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXI@Z
 005c2086	??0CCategory@@QAE@ABU0@@Z	RELOCATION_MATCH	??0CCategory@
 005c20d8	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	RELOCATION_MATCH	TransferIn
 005c281c	?DeleteData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@SIXPAX@Z
@@ -5905,7 +5905,7 @@ address	symbol	status	leaf_given
 005c2a5c	?ClearEntry@CSoundPairTable_005c2a5c@@QAEXJ@Z	RELOCATION_MATCH	ClearEntry
 005c2aa9	?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@
 005c2ad8	??$GFSerialiseVectorBinaryIn@VCItem@NInventory@@@@YIXAAUCMemoryDataInputStreamReader@@AAV?$vector@VCItem@NInventory@@@std@@@Z	RELOCATION_MATCH	GFSerialiseVectorBinaryIn
-005c2c1f	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
+005c2c1f	??1?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ
 005c2c42	?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 005c2c65	?_M_insert_overflow@CCategoryVector@@QAEXPAUCCategory@@ABU2@ABU__false_type@@K_N@Z	RELOCATION_MATCH	_M_insert_overflow
 005c2d16	?CTCInventoryBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -28140,7 +28140,7 @@ address	symbol	status	leaf_given
 0085baf0	@CCreatureActionHeroJump_FinishAction@4	RELOCATION_MATCH	@CCreatureActionHeroJump_FinishAction@4
 008d70a0	?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z	RELOCATION_MATCH	?AnimUpdate@CModeDragonFlyingBase@@QAEXAAVCAnimateThing@@@Z
 00454b4c	?Dest_val@@YIXPAUPair@@@Z	RELOCATION_MATCH	?Dest_val@@YIXPAUPair@@@Z
-005c2a8e	?_Destroy_range@@YIXPAUAnimPair@@0PAUAllocPair@@@Z	RELOCATION_MATCH	?_Destroy_range@@YIXPAUAnimPair@@0PAUAllocPair@@@Z
+005c2a8e	??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z
 00855500	?Initialise@CCreatureAction_BlockRespond@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_BlockRespond@@UAEXXZ
 008c2810	?FinishAction@CCombatAction_StrikeResponseMazeDoForcePush@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCombatAction_StrikeResponseMazeDoForcePush@@UAEXXZ
 008cf610	?FinishAction@CCreatureAction_TentacleRise@@QAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_TentacleRise@@QAEXXZ
@@ -29351,3 +29351,4 @@ address	symbol	status	leaf_given
 008b0d10	?RegisterCombatSequences@CCombatManager@@AAEXXZ	RELOCATION_MATCH	?RegisterCombatSequences@CCombatManager@@AAEXXZ
 008c9fc0	?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ
 005c18c6	??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z
+005c00a0	??1CTCInventoryBase@NInventory@@UAE@XZ	RELOCATION_MATCH	??1CTCInventoryBase@NInventory@@UAE@XZ

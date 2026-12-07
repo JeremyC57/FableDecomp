@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005bfb01   RELOCATION_MATCH PASS   ConfiscateItems
+
+WINS: 1
+  005bfb01 RELOCATION_MATCH NInventory::CTCInventoryBase::?ConfiscateItems@CTCInventoryBase@NInventory@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
