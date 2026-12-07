@@ -1480,8 +1480,10 @@ address	set	witnessed_by_other_row	symbol
 00535800	fablewin	y	??4?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAV01@ABV01@@Z
 00535900	fablewin	y	??1?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@QAE@XZ
 00535ab0	egod	n	??_GCComponent@NUISystem@@W3AEPAXI@Z
+00535fbe	fablewin	y	?ShareData@?$CCountedPointer@VCListArrow@NUISystem@@@@QAEXPAVCListArrow@NUISystem@@PAVCCPPointerInfo@@@Z
 0053c9bc	fablewin	y	??1?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE@XZ
 0053ca3c	fablewin	y	?push_front@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXABQAVCList@NUISystem@@@Z
+0053cb20	fablewin	y	??0?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV01@@Z
 0053cb7f	fablewin	n	??_G?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEPAXI@Z
 0053cb9b	fablewin	y	??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@ABV01@@Z
 0053cd46	fablewin	y	??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@XZ

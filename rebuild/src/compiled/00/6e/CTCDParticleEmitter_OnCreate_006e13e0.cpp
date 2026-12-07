@@ -1,4 +1,5 @@
 // CTCDParticleEmitter::OnCreate() -- mark a dependent emitter's thing as not game-state persisted, clear the attachments, then create the particle emitter at the thing's position; if the manager cannot create it yet, wait ~0.9 s for the particle to load, keeping the creation parameters
+// Leaf: ?OnCreate@CTCDParticleEmitter@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -84,7 +85,8 @@ class CTCDParticleEmitter : public CTCDriverBase  {
     bool ResetEmitterOrientation : 1;
     bool AttachedToCamera : 1;
     bool Moving : 1;
-    void ClearAttachments();                    // 0x006E0AF0
+    protected: void ClearAttachments();         // 0x006E0AF0 (protected: Ego_r 0x005351A0 + FableWin ?ClearAttachments@CTCDParticleEmitter@@IAEXXZ; BEH37 uDT R522-7)
+    public:
     private:
     void SetPEmitter(NParticleEngine::CParticleEmitter* emitter);
     public:

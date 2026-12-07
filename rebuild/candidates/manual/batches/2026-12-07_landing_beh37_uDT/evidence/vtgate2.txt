@@ -1,0 +1,16 @@
+== 006e0de0
+GATE2 OK
+== 006e0af0
+006e0af0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+== 006e0be0
+006e0be0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+== 006e0db0
+GATE2 OK
+== 006e13e0
+GATE2 OK
+== 008b8f30
+GATE2 OK

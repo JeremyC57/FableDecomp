@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00962a90   RELOCATION_MATCH PASS   OnActivate
+
+WINS: 1
+  00962a90 RELOCATION_MATCH CAIStateGroup_VersusEnemyBase::?OnActivate@CAIStateGroup_VersusEnemyBase@@UAEXXZ

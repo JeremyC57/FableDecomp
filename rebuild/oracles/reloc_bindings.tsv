@@ -2070,7 +2070,7 @@ _JR_Helper@8	00687d50	006a40b0
 ??_7CTCDParticleEmitter@@6B@	0125feec	006dff30
 ?EnterTimelineEnd@CParticleEmitter@NParticleEngine@@QAEXXZ	00aed250	006e05f0
 ?Kill@CParticleEmitter@NParticleEngine@@QAEXXZ	00aee8c0	006e0a60
-?ClearAttachments@CTCDParticleEmitter@@QAEXXZ	006e0af0	006e0db0
+?ClearAttachments@CTCDParticleEmitter@@IAEXXZ	006e0af0	006e0db0
 ?UpdateEmitterCameraAttachment@CTCDParticleEmitter@@AAEX_N@Z	006e0230	006e0db0
 ?Notify@Target4@@QAEXXZ	006e0f10	006e0fa0
 ?IsParticleCreationDisabled@CTCDParticleEmitter@@IBE_NXZ	006e0df0	006e0fc0
@@ -24680,7 +24680,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?AIAction_WaitForMessage@CAIStateGroupBase@@QAEJJABV?$CFilter_Bind3@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@VCMessageEventFilter_IsTargettedAtThing@@@@PAPAVCMessageEvent@@@Z	0091a670	00947e20
 ?GetPaymentRequestReplyMessage@CAIStateGroup_GoToPub@@IAE_NXZ	00947e20	0094a840
 ?StopCurrentSpeech@CTCTalk@@QAEXXZ	006e2e60	0095f660
-?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z	006edc50	00962a90
 ??$GetSubDef@UCWhisperRetreatDef@@@CDefClassBase@@QAE_NAAV?$CDefPointer@UCWhisperRetreatDef@@@@@Z	00956590	0096a7a0
 ?GetCombatTypeDef@CThing@@QAEPAVCCombatTypeDef@@XZ	00666d10	008b8bc0
 ?CanBeTargeted@CTCLightningTarget@@QAE_NPAUSMatch@1@ABQAVCThing@@@Z	00970190	0096f770

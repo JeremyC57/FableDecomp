@@ -1,0 +1,2 @@
+run	address	kind	note
+uWC	008c5e90	port+respell	generated stand-in (padded CBase_0062f3b0, ?Clone@CCreatureAction_WaspQueenDie@@QAEPAUCBase_0062f3b0@@XZ) -> ?Clone@CCreatureAction_WaspQueenDie@@UBEPAVCCreatureActionBase@@XZ (Ego_r + FableWin) on the landed 0x008C52C0 preamble (shared CCombatActionBase.h / CCreatureActionBase.h; WaspQueenDie row-declared as 0x008C52C0 declares it)

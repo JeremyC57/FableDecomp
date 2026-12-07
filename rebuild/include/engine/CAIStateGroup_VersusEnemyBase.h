@@ -39,6 +39,13 @@ public:
     virtual void OnReplace();                                            // slot 10 0x00962B80
 protected:
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE_ONACTIVATE
+    // Opt-in (agent BEH37 uVE, row 0x00962A90): declaration only, no layout change. Retail vftable 0x0128CBA4 slot 2 = 0x00962A90,
+    // Ego_r.pdb + FableWin.pdb ?OnActivate@CAIStateGroup_VersusEnemyBase@@UAEXXZ (public virtual; overrides CAIStateGroupBase slot 2).
+public:
+    virtual void OnActivate();                                           // slot 2 0x00962A90
+protected:
+#endif
 };
 #else
 #pragma pack(push, 1)

@@ -1,0 +1,8 @@
+address	wrong_landed_spelling	right_spelling	sources	status
+006e0de0	_Forward (self, extern "C" stand-in); catalog _global::TailJmp_ClearAttachments_006e0de0	?Detach@CTCDParticleEmitter@@QAEXXZ / CTCDParticleEmitter::Detach	Ego_r 0x005354A0 + FableWin 0x01D682A0	fixed in uDT (port + respell + relabel)
+006e0af0	?ClearAttachments@CTCDParticleEmitter@@QAEXXZ (self + binders 0x006E0BE0 / 0x006E0DB0 / 0x006E13E0)	?ClearAttachments@CTCDParticleEmitter@@IAEXXZ	Ego_r 0x005351A0 + FableWin	fixed in uDT (R522-7 access unit)
+006e0de0	?ClearAttachments_006e0de0@CTCDParticleEmitter@@QAEXXZ (binder 0x008B8F30; its line was replaced in landing beh36 uOB, so 0x008B8F30's call was unbound)	?Detach@CTCDParticleEmitter@@QAEXXZ	as above	fixed in uDT (in-place rename)
+008c5e90	?Clone@CCreatureAction_WaspQueenDie@@QAEPAUCBase_0062f3b0@@XZ (self, stand-in)	?Clone@CCreatureAction_WaspQueenDie@@UBEPAVCCreatureActionBase@@XZ	Ego_r + FableWin	fixed in uWC (port + respell)
+00669230	?AssignTarget_00669230@CClass_00669230@@QAEXPAVCBaseObject@@@Z (self); binder 0x00663F50 ?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z	?SetKiller@CThingDeadCreature@@QAEXPBVCThingCreatureBase@@@Z	Ego_r 0x00545500 + FableWin 0x01D93310	fixed in uSK (pending the binder ruling)
+006edc50	?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z (binder 0x00962A90, row-local)	?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z	Ego_r + FableWin	fixed in uVE (port)
+00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@QAEPAVCTCWeaponTrail@@PAJ@Z (self, stand-in)	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	Ego_r 0x00838280 + FableWin 0x0282BBE0	lead (HELD: LTCG for_each callee)

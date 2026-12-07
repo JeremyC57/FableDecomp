@@ -1,0 +1,33 @@
+addr       parity           behav  name
+006e0af0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006e0af0   RELOCATION_MATCH PASS   ClearAttachments
+006e0be0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+006e0be0   WARN SHARED_HEADER_AVAILABLE CEntitySoundDef (engine/CEntitySoundDef.h)
+006e0be0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+006e0be0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006e0be0   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+006e0be0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+006e0be0   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+006e0be0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006e0be0   WARN RELOC_NAME: ?RemoveDependentThing@CTCDependentThings@@QAEXPAVCThing@@@Z -> 0071a940 labelled 'CTCParticleAttachmentTracker::SetParticleAsAttached'
+006e0be0   RELOCATION_MATCH PASS   AttachToThing
+006e0db0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006e0db0   RELOCATION_MATCH PASS   AttachToCamera
+006e0de0   RELOCATION_MATCH PASS   Detach
+006e13e0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+006e13e0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006e13e0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006e13e0   WARN SHARED_HEADER_AVAILABLE CParticleEmitterManager (engine/CParticleEmitterManager.h)
+006e13e0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+006e13e0   RELOCATION_MATCH PASS   OnCreate
+008b8f30   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008b8f30   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008b8f30   RELOCATION_MATCH PASS   FinishAction
+
+WINS: 6
+  006e0af0 RELOCATION_MATCH CTCDParticleEmitter::?ClearAttachments@CTCDParticleEmitter@@IAEXXZ
+  006e0be0 RELOCATION_MATCH CTCDParticleEmitter::?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+  006e0db0 RELOCATION_MATCH CTCDParticleEmitter::?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z
+  006e0de0 RELOCATION_MATCH CTCDParticleEmitter::?Detach@CTCDParticleEmitter@@QAEXXZ
+  006e13e0 RELOCATION_MATCH CTCDParticleEmitter::?OnCreate@CTCDParticleEmitter@@UAEXXZ
+  008b8f30 RELOCATION_MATCH CCreatureAction_ScreamerDie::?FinishAction@CCreatureAction_ScreamerDie@@UAEXXZ

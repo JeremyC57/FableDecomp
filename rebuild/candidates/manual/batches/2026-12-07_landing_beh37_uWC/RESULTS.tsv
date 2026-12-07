@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008c5e90	ACCEPT	?Clone@CCreatureAction_WaspQueenDie@@QAEPAUCBase_0062f3b0@@XZ	?Clone@CCreatureAction_WaspQueenDie@@UBEPAVCCreatureActionBase@@XZ	port+respell (BEH37 uWC); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

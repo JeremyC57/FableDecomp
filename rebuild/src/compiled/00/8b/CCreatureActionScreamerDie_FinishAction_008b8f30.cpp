@@ -4,7 +4,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008B8F30, length 132 bytes.
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the effect pointer at +0x114 three times, PCreature at +8 once),
 // CVectorMap::LowerBound @ 0x0040F020 (the inlined GetInterface lookup for type 0x4b = bit 11 of the bitset dword at +0x28, `test ch,8`),
-// CTCDParticleEmitter::ClearAttachments @ 0x006E0DE0, CCombatActionBase::FinishAction @ 0x00859A20 (direct base call),
+// CTCDParticleEmitter::Detach @ 0x006E0DE0, CCombatActionBase::FinishAction @ 0x00859A20 (direct base call),
 // CThing::Kill(bool) @ 0x004C9B80.
 // Shape: the landed IS_THING_ALIVE idiom on the +0x114 pointer, then a NULL-INITIALISED emitter pointer (`xor edi,edi`, pushed inside
 // the if: edi is only live there) filled by the out-parameter GetInterface and used unconditionally. `this` rides in ebx.
@@ -32,7 +32,7 @@ inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
 }
 
 class CTCDParticleEmitter { public:                // interface type 0x4b component
-    void ClearAttachments_006e0de0();                // 0x006E0DE0
+    void Detach();                                   // 0x006E0DE0 (Ego_r 0x005354A0 + FableWin ?Detach@CTCDParticleEmitter@@QAEXXZ; BEH37 uDT name-only respell, was the stand-in ClearAttachments_006e0de0)
 };
 
 class CCombatActionBase { public:                  // retail sizeof 0x114
@@ -53,7 +53,7 @@ void CCreatureAction_ScreamerDie::FinishAction()
     if (IS_THING_ALIVE(PEffect)) {
         CTCDParticleEmitter* pEmitter = 0;
         PEffect.Get()->GetTC(TCI_PARTICLE_EMITTER, &pEmitter);
-        pEmitter->ClearAttachments_006e0de0();
+        pEmitter->Detach();
     }
     CCombatActionBase::FinishAction();
     PCreature.Get()->Kill(true);

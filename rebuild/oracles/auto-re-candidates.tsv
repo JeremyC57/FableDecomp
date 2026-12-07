@@ -10810,7 +10810,7 @@ address	name	length	bytes
 006d5ac0	_global::Forward_InitCreaturePosition_via0x1a8_006d5ac0	11	8b89a8010000e9e5601b00
 006d5ad0	CThingAICreature::GetCurrentStateGroupScriptPriority	11	8b89a8010000e9855c1b00
 006d5ae0	CThingAICreature::GetCurrentStateGroupType	11	8b89a8010000e9955c1b00
-006e0de0	_global::TailJmp_ClearAttachments_006e0de0	5	e90bfdffff
+006e0de0	CTCDParticleEmitter::Detach	5	e90bfdffff
 006e7270	_global::Forward_EndScreenFadeOut_via0xc_006e7270	8	8b490ce918dad4ff
 006e7280	CGameScriptInterface::StartLetterBoxMode	8	8b490ce918d9d4ff
 006f90b0	_global::GetGlobal_013babb4_006f90b0	6	a1b4ab3b01c3

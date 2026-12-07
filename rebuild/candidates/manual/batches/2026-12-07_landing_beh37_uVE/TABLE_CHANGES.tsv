@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?RegisterCombatant@CCombatManager@@QAEXPAVCThingAICreature@@PAVCThing@@_N@Z	006edc50	00962a90	agent BEH37 uVE: the row-local pointer form; 0x00962A90 (its only emitter, grep) is ported here onto the PDB ?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z (bound, witness 009540f0)

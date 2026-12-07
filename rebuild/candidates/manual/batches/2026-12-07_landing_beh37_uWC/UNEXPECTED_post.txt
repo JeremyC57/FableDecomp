@@ -1,0 +1,4 @@
+post: 008c5e90: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCCreatureAction_WaspQueenDie@@UAEPAXI@Z
+post: re-witness control: the table holds no line witnessed by these rows (nothing to reproduce)
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 2} misses 0
+multi-target before 22 after 22 new []

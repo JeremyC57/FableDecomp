@@ -1,0 +1,34 @@
+962a90:	push   esi
+962a91:	mov    esi,ecx
+962a93:	mov    eax,DWORD PTR [esi+0x4]
+962a96:	mov    ecx,DWORD PTR [eax+0x18]
+962a99:	call   0x662410
+962a9e:	test   al,al
+962aa0:	jne    0x962ae6
+962aa2:	push   edi
+962aa3:	lea    edi,[esi+0x14]
+962aa6:	mov    ecx,edi
+962aa8:	call   0xa01b50
+962aad:	test   eax,eax
+962aaf:	je     0x962ae5
+962ab1:	mov    ecx,edi
+962ab3:	call   0xa01b50
+962ab8:	test   BYTE PTR [eax+0x91],0x1
+962abf:	jne    0x962ae5
+962ac1:	mov    ecx,DWORD PTR [esi+0x4]
+962ac4:	push   ebx
+962ac5:	mov    ebx,DWORD PTR [ecx+0x18]
+962ac8:	mov    ecx,esi
+962aca:	call   0x8fcfc0
+962acf:	mov    esi,DWORD PTR [eax+0x4c]
+962ad2:	push   0x1
+962ad4:	mov    ecx,edi
+962ad6:	call   0xa01b50
+962adb:	push   eax
+962adc:	push   ebx
+962add:	mov    ecx,esi
+962adf:	call   0x6edc50
+962ae4:	pop    ebx
+962ae5:	pop    edi
+962ae6:	pop    esi
+962ae7:	ret

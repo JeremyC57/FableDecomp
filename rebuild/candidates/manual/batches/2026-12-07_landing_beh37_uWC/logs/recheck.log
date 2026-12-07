@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008c5e90   RELOCATION_MATCH PASS   Clone
+
+WINS: 1
+  008c5e90 RELOCATION_MATCH CCreatureAction_WaspQueenDie::?Clone@CCreatureAction_WaspQueenDie@@UBEPAVCCreatureActionBase@@XZ

@@ -1,0 +1,7 @@
+run	address	kind	note
+uDT	006e0de0	port+respell	extern "C" forwarder stand-in `_Forward` -> ?Detach@CTCDParticleEmitter@@QAEXXZ (Ego_r 0x005354A0 + FableWin 0x01D682A0) on the shared CTCDParticleEmitter.h (FULL branch, no header edit); relabel _global::TailJmp_ClearAttachments_006e0de0 -> CTCDParticleEmitter::Detach
+uDT	006e0af0	R522-7 rename	self access rename in place: the row-local model's ClearAttachments declaration public -> protected (Ego_r 0x005351A0 + FableWin ?ClearAttachments@CTCDParticleEmitter@@IAEXXZ); no other change; non-strict grade = HEAD
+uDT	006e0be0	R522-7 rename	in-place callee rebind: `protected: void ClearAttachments(); public:` in the row-local model (call site 0x006E0BE9); non-strict grade = HEAD; pk NEQ set identical to HEAD's object (logs/PK_head_inplace.tsv)
+uDT	006e0db0	R522-7 rename	the same in-place callee rebind (call site 0x006E0DB3); non-strict grade = HEAD
+uDT	006e13e0	R522-7 rename	the same in-place callee rebind (call site 0x006E13F8); `// Leaf:` line added (its tracked self ?OnCreate@CTCDParticleEmitter@@UAEXXZ); non-strict grade = HEAD; pk NEQ set identical to HEAD's object
+uDT	008b8f30	R522-7 rename	in-place callee rename: the row-local stand-in ClearAttachments_006e0de0 -> Detach (call site 0x008B8F92; name only, same model); non-strict grade = HEAD

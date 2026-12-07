@@ -1,0 +1,2 @@
+006e0be0	EQ=3	NEQ=2	NOADDR=12	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z leaf=y reach=y;?SetAlwaysUpdate@CTCDParticleEmitter@@QAEX_N@Z leaf=n reach=n;
+006e13e0	EQ=0	NEQ=1	NOADDR=2	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z leaf=n reach=n;

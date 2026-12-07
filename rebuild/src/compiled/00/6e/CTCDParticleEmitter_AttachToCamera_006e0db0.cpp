@@ -29,7 +29,8 @@ class CTCDParticleEmitter { public:
     bool ResetEmitterOrientation : 1;
     bool AttachedToCamera : 1;                              // bit 6
     bool Moving : 1;
-    void ClearAttachments();                                // 0x006E0AF0
+protected: void ClearAttachments();                     // 0x006E0AF0 (protected: Ego_r 0x005351A0 + FableWin ?ClearAttachments@CTCDParticleEmitter@@IAEXXZ; BEH37 uDT R522-7)
+public:
 private:
     void UpdateEmitterCameraAttachment(bool force);         // 0x006E0230
 public:

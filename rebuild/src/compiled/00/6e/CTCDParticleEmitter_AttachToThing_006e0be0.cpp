@@ -164,7 +164,8 @@ class CTCDParticleEmitter { public:
     bool AttachedToThing : 1;                               // +0x45 bit 0
     bool AlwaysUpdate : 1;                                  // +0x45 bit 1
     bool Asleep : 1;
-    void ClearAttachments();                                // 0x006E0AF0
+protected: void ClearAttachments();                     // 0x006E0AF0 (protected: Ego_r 0x005351A0 + FableWin ?ClearAttachments@CTCDParticleEmitter@@IAEXXZ; BEH37 uDT R522-7)
+public:
     void UpdateEmitterThingAttachment(bool force, float blend);   // 0x006DFFB0
     void SetAlwaysUpdate(bool update)
     {

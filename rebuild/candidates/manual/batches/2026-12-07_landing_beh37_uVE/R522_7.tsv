@@ -1,0 +1,2 @@
+run	address	kind	note
+uVE	00962a90	port	row-local models -> shared headers (the landed 0x009547D0 preamble, strict); binds ?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z (by reference); add-only CAIStateGroup_VersusEnemyBase.h _ONACTIVATE; self unchanged

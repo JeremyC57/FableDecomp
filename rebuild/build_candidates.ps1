@@ -76036,7 +76036,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e0de0'
-        Module = '_global'
+        Module = 'CTCDParticleEmitter'
         Source = '00/6e/CTCDParticleEmitter_ClearAttachments_006e0de0.cpp'
         TestSource = '00/6e/CTCDParticleEmitter_ClearAttachments_006e0de0_test.cpp'
         PassPattern = 'PASS_006e0de0'

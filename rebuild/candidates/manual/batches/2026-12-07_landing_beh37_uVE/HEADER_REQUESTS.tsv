@@ -1,0 +1,4 @@
+header	set	opt-in	rows	note
+engine/CThingDeadCreature.h	BEH (engine/CThing*.h)	FABLE_RETAIL_CTHINGDEADCREATURE_SETKILLER (add-only, declaration)	00669230	hdrcheck2 =same x13 (default + 12 macros); includer proof 32/32 SAME; not in BRIEF_DEF30's set (DEF29's: CDefClassBase.h, CSubDefClassBase.h, *Def.h, C2DVector.h, COpinionReactionManager.h, CReactionFrequencyTraitsArray.h, CSmallVector.h, CThingComponentSet.h, CCountedPointer.h, NUISystem headers)
+engine/CAIStateGroup_VersusEnemyBase.h	BEH (engine/CAIStateGroup*.h)	FABLE_RETAIL_CAISTATEGROUP_VERSUSENEMYBASE_ONACTIVATE (add-only, declaration)	00962a90	hdrcheck2 =same; includer proof 8/8 SAME; not in BRIEF_DEF30's set (DEF29's: CDefClassBase.h, CSubDefClassBase.h, *Def.h, C2DVector.h, COpinionReactionManager.h, CReactionFrequencyTraitsArray.h, CSmallVector.h, CThingComponentSet.h, CCountedPointer.h, NUISystem headers)
+engine/CTCDParticleEmitter.h	(read-only)	FULL branch used unchanged	006e0de0	no edit

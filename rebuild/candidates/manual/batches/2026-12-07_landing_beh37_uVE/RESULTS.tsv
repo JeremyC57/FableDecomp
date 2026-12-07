@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00962a90	ACCEPT	?OnActivate@CAIStateGroup_VersusEnemyBase@@UAEXXZ	?OnActivate@CAIStateGroup_VersusEnemyBase@@UAEXXZ	port (BEH37 uVE); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

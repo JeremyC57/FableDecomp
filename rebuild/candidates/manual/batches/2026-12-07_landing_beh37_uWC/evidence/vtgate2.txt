@@ -1,0 +1,6 @@
+== 008c5e90
+008c5e90.obj ??_7CCreatureAction_WaspQueenDie@@6B@ retail 01280d84 slots 82 BAD notes 0
+  0 OK 008c5cd0 ??_ECCreatureAction_WaspQueenDie@@UAEPAXI@Z ??_G bytes EQ (30)
+  11 BAD 008c5e90 ?Clone@CCreatureAction_WaspQueenDie@@UBEPAVCCreatureActionBase@@XZ want ?Clone@CCreatureAction_WaspQueenDie@@QAEPAUCBase_0062f3b0@@XZ
+  43 BAD 00857d10 ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z want ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@QAEPAVCTCWeaponTrail@@PAJ@Z;GetWeaponTrailUsedInStrikeAction
+GATE2 BAD

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	?ClearAttachments@CTCDParticleEmitter@@QAEXXZ -> ?ClearAttachments@CTCDParticleEmitter@@IAEXXZ	006e0af0	006e0db0	agent BEH37 uDT: R522-7 access unit: ClearAttachments is protected in Ego_r 0x005351A0 + FableWin (CTCDParticleEmitter.h declares it so); the self 0x006E0AF0 and all four retail callers (0x006E0BE0, 0x006E0DB0, 0x006E0DE0 jmp, 0x006E13E0; callsites scan) emit the IAE spelling after this run; no landed row emits the QAE form

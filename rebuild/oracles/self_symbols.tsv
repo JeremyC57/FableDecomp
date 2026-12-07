@@ -8708,7 +8708,7 @@ address	symbol	status	leaf_given
 006e0730	?OnSerialise@CTCDParticleEmitter@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	OnSerialise
 006e0a60	?OnKill@CTCDParticleEmitter@@UAEXXZ	RELOCATION_MATCH	OnKill
 006e0db0	?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z	RELOCATION_MATCH	?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z
-006e0de0	_Forward	RELOCATION_MATCH	_Forward
+006e0de0	?Detach@CTCDParticleEmitter@@QAEXXZ	RELOCATION_MATCH	?Detach@CTCDParticleEmitter@@QAEXXZ
 006e0df0	?IsParticleCreationDisabled@CTCDParticleEmitter@@IBE_NXZ	RELOCATION_MATCH	?IsParticleCreationDisabled@CTCDParticleEmitter@@IBE_NXZ
 006e0fa0	?OnDie@CTCDParticleEmitter@@QAEXXZ	RELOCATION_MATCH	OnDie
 006e0fc0	?OnSetInLimbo@CTCDParticleEmitter@@UAEX_N@Z	RELOCATION_MATCH	OnSetInLimbo
@@ -8716,7 +8716,7 @@ address	symbol	status	leaf_given
 006e1080	?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z	RELOCATION_MATCH	?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z
 006e11a0	?SetEmitterUpdateParameters@CTCDParticleEmitter@@QAEXABV?$CParticleUpdateParameters@KK@NParticleEngine@@@Z	RELOCATION_MATCH	SetEmitterUpdateParameters
 006e11f0	?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z	RELOCATION_MATCH	?Create@X_006e11f0@@YIPAUCThing@1@HHMABUC3DVector@1@_N@Z
-006e13e0	?OnCreate@CTCDParticleEmitter@@UAEXXZ	RELOCATION_MATCH	OnCreate
+006e13e0	?OnCreate@CTCDParticleEmitter@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCDParticleEmitter@@UAEXXZ
 006e14e0	?CreateParticleWaitingFor@CTCDParticleEmitter@@AAEXXZ	RELOCATION_MATCH	?CreateParticleWaitingFor@CTCDParticleEmitter@@AAEXXZ
 006e1620	?FrameUpdate@CTCDParticleEmitter@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCDParticleEmitter@@UAEXXZ
 006e1ad0	?ScalarDeletingDestructor@CParticleUpdateParamDesc@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -14738,7 +14738,7 @@ address	symbol	status	leaf_given
 008c5d40	??0CCreatureAction_ScorpionChargeInto@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCreatureAction_ScorpionChargeInto@
 008c5d90	?Clone@CCreatureAction_ScorpionCharge@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 008c5e10	?Clone@CCreatureAction_ScorpionChargeStrike@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
-008c5e90	?Clone@CCreatureAction_WaspQueenDie@@QAEPAUCBase_0062f3b0@@XZ	RELOCATION_MATCH	Clone
+008c5e90	?Clone@CCreatureAction_WaspQueenDie@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_WaspQueenDie@@UBEPAVCCreatureActionBase@@XZ
 008c5ed0	?Clone@CCreatureAction_WaspQueenDiveAttack@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 008c5f90	?Initialise@CCreatureAction_TrollSwipe@@UAEXXZ	RELOCATION_MATCH	Initialise
 008c5fd0	?Initialise@Fable_TrollInit_008c5fd0@@QAEXXZ	RELOCATION_MATCH	Initialise
@@ -28106,7 +28106,7 @@ address	symbol	status	leaf_given
 004c9560	?OnCreate@CThing@@UAE_NXZ	RELOCATION_MATCH	?OnCreate@CThing@@UAE_NXZ
 005b36e9	?OnCreate@CTCInventoryClothing@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCInventoryClothing@@UAEXXZ
 005dab10	?IsUsableBy@CTCWeapon@@QBE_NABVCThing@@@Z	RELOCATION_MATCH	?IsUsableBy@CTCWeapon@@QBE_NABVCThing@@@Z
-006e0af0	?ClearAttachments@CTCDParticleEmitter@@QAEXXZ	RELOCATION_MATCH	?ClearAttachments@CTCDParticleEmitter@@QAEXXZ
+006e0af0	?ClearAttachments@CTCDParticleEmitter@@IAEXXZ	RELOCATION_MATCH	?ClearAttachments@CTCDParticleEmitter@@IAEXXZ
 0088e440	?SetThingHasInformation@CGameScriptInterface@@UBEXABVCScriptThing@@_N11@Z	RELOCATION_MATCH	?SetThingHasInformation@CGameScriptInterface@@UBEXABVCScriptThing@@_N11@Z
 0088e480	?ClearThingHasInformation@CGameScriptInterface@@UBEXABVCScriptThing@@@Z	RELOCATION_MATCH	?ClearThingHasInformation@CGameScriptInterface@@UBEXABVCScriptThing@@@Z
 00897940	?EntityForceMarriageToHero@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z	RELOCATION_MATCH	?EntityForceMarriageToHero@CGameScriptInterface@@UBEXABVCScriptThing@@_N@Z
@@ -29280,3 +29280,5 @@ address	symbol	status	leaf_given
 0093e5e0	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
 0096ee90	?Update@CAIStateGroup_MeleeCombatNearby@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MeleeCombatNearby@@MAEXXZ
 0053c8a9	?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXXZ
+006e0be0	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	RELOCATION_MATCH	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z
+008b8f30	?FinishAction@CCreatureAction_ScreamerDie@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_ScreamerDie@@UAEXXZ

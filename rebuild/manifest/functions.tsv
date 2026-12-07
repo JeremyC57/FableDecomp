@@ -17432,7 +17432,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006e0af0	ClearAttachments	CTCDParticleEmitter	__thiscall	void	1	CTCDParticleEmitter *	1	yes	accepted									
 006e0be0	AttachToThing	CTCDParticleEmitter	__thiscall	void	6	CTCDParticleEmitter *,CThing *,long,CCharString *,long,float	1	yes	accepted									
 006e0db0	AttachToCamera	CTCDParticleEmitter	__thiscall	void	3	CTCDParticleEmitter *,long,float	1	yes	accepted									
-006e0de0	TailJmp_ClearAttachments_006e0de0	_global	__thiscall	void	1	CTCDParticleEmitter *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6e\CTCDParticleEmitter_ClearAttachments_006e0de0.cpp
+006e0de0	Detach	CTCDParticleEmitter	__thiscall	void	1	CTCDParticleEmitter *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6e\CTCDParticleEmitter_ClearAttachments_006e0de0.cpp
 006e0df0	IsParticleCreationDisabled	CTCDParticleEmitter	__thiscall	bool	1	CTCDParticleEmitter *	1	yes	accepted									
 006e0e80	SendCreationCriteriaSound	CTCDParticleEmitter	__fastcall	void	1	CThing *	1	yes	accepted									
 006e0f10	SendDestructionCriteriaSound	CTCDParticleEmitter	__fastcall	void	1	CThing *	1	yes	accepted									

@@ -1,0 +1,7 @@
+address	verdict	old	new	reason
+006e0de0	ACCEPT	_Forward	?Detach@CTCDParticleEmitter@@QAEXXZ	port+respell _Forward -> Detach (BEH37 uDT; relabel); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+006e0af0	ACCEPT	?ClearAttachments@CTCDParticleEmitter@@QAEXXZ	?ClearAttachments@CTCDParticleEmitter@@IAEXXZ	R522-7 self access rename in place (QAE -> IAE); RELOCATION_MATCH + test PASS (strict leaf, non-strict headers = HEAD)
+006e0be0	ACCEPT	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	?AttachToThing@CTCDParticleEmitter@@QAEXAAVCThing@@JABVCCharString@@JM@Z	R522-7 in-place callee rebind (ClearAttachments protected); RELOCATION_MATCH + test PASS (strict leaf, non-strict headers = HEAD)
+006e0db0	ACCEPT	?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z	?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z	R522-7 in-place callee rebind (ClearAttachments protected); RELOCATION_MATCH + test PASS (strict leaf, non-strict headers = HEAD)
+006e13e0	ACCEPT	?OnCreate@CTCDParticleEmitter@@UAEXXZ	?OnCreate@CTCDParticleEmitter@@UAEXXZ	R522-7 in-place callee rebind (ClearAttachments protected; // Leaf: line added); RELOCATION_MATCH + test PASS (strict leaf, non-strict headers = HEAD)
+008b8f30	ACCEPT	?FinishAction@CCreatureAction_ScreamerDie@@UAEXXZ	?FinishAction@CCreatureAction_ScreamerDie@@UAEXXZ	R522-7 in-place callee rename (ClearAttachments_006e0de0 -> Detach); RELOCATION_MATCH + test PASS (strict leaf, non-strict headers = HEAD)

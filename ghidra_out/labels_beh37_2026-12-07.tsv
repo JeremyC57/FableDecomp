@@ -1,0 +1,9 @@
+address	name	evidence
+00962a90	CAIStateGroup_VersusEnemyBase::OnActivate	Landed self (PDB), landing_beh37_uVE
+006e0af0	CTCDParticleEmitter::ClearAttachments	Landed self (PDB), landing_beh37_uDT
+006e0be0	CTCDParticleEmitter::AttachToThing	Landed self (PDB), landing_beh37_uDT
+006e0db0	CTCDParticleEmitter::AttachToCamera	Landed self (PDB), landing_beh37_uDT
+006e0de0	CTCDParticleEmitter::Detach	Landed self (PDB), landing_beh37_uDT
+006e13e0	CTCDParticleEmitter::OnCreate	Landed self (PDB), landing_beh37_uDT
+008b8f30	CCreatureAction_ScreamerDie::FinishAction	Landed self (PDB), landing_beh37_uDT
+008c5e90	CCreatureAction_WaspQueenDie::Clone	Landed self (PDB), landing_beh37_uWC

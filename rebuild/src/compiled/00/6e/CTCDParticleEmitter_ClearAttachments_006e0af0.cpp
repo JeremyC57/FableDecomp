@@ -1,5 +1,5 @@
 // CTCDParticleEmitter::ClearAttachments() -- detach the emitter: a still-living attached thing gets this emitter's thing as a dependent (interface 0xd8), then the attachment pointer, name, flags and index are reset and the emitter is flagged to reset its position and orientation
-// Leaf: ?ClearAttachments@CTCDParticleEmitter@@QAEXXZ
+// Leaf: ?ClearAttachments@CTCDParticleEmitter@@IAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E0AF0, 225 bytes (plain `ret`).
 // Callees: CBaseIntelligentPointer ctor @ 0x00A01B10 / GetPItem @ 0x00A01B50 / SetPItem @ 0x00A01B90 / dtor @ 0x00A01C10
@@ -56,12 +56,15 @@ class CTCDParticleEmitter { public:
     bool AttachedToThing : 1;                           // +0x45 bit 0
     bool AlwaysUpdate : 1;
     bool Asleep : 1;
+protected:
     void ClearAttachments();
 };
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x0071A8F0 ?SetParticleAsDetached@CTCParticleAttachmentTracker@@QAEXAAVCThing@@@Z (was ?AddDependentThing@CTCDependentThings@@QAEXPAVCThing@@@Z)
+// Naming (agent BEH37 uDT, R522-7 access only): ClearAttachments is protected in Ego_r 0x005351A0 + FableWin.pdb (?ClearAttachments@CTCDParticleEmitter@@IAEXXZ,
+//   as engine/CTCDParticleEmitter.h declares it); the row-local model declares it protected. No other change.
 class CTCParticleAttachmentTracker { public: void SetParticleAsDetached(CThing&); };
 void CTCDParticleEmitter::ClearAttachments()
 {
