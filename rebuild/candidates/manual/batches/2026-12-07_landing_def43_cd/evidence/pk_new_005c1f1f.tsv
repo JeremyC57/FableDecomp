@@ -1,0 +1,5 @@
+# leaf ?_M_clear@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCItem@NInventory@@@std@@QAEXPAVCItem@NInventory@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCItem@NInventory@@V12@@std@@YAXPAVCItem@NInventory@@00@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCItem@NInventory@@@std@@YAXPAVCItem@NInventory@@0@Z

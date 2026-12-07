@@ -1,0 +1,3 @@
+address	from	to	why
+005bfa69	split_fixable	agree_pdb	not a run row (state after runs/ca; cb does not touch it): its last made-up binder (the pointer-form CTCInventoryBase_Retail spelling, witness 005c99be) deleted; land after ca
+005c99be	agree_unverified	agree_pdb	self respelt from the non-const ?GetTimeWieldedWeapon@CTCInventoryWeapons@@QAEJJ@Z to the Ego_r + FableWin public const QBE spelling

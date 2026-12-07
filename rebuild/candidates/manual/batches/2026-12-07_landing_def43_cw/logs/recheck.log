@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005c99be   RELOCATION_MATCH PASS   GetTimeWieldedWeapon
+
+WINS: 1
+  005c99be RELOCATION_MATCH CTCInventoryWeapons::?GetTimeWieldedWeapon@CTCInventoryWeapons@@QBEJJ@Z

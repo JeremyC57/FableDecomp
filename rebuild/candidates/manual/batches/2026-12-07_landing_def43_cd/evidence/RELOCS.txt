@@ -1,0 +1,3 @@
+  005c1f1f.obj BOUND 005c18c6/w005c1ecc ??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z
+  005c1f1f.obj BOUND 00bfea14/w00408900 _free
+  005c18c6.obj BOUND 00bfe9bc/w00403db0 ??3@YAXPAX@Z

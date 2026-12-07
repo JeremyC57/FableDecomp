@@ -1,0 +1,2 @@
+005c1f1f	std::vector<NInventory::CItem>	_M_clear
+005c18c6	std	__destroy_aux<NInventory::CItem*>

@@ -20974,7 +20974,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c1f1f'
-        Module = '_global'
+        Module = 'std::vector<NInventory::CItem>'
         Source = '00/5c/CActiveFile_OnReadFinished_005c1f1f.cpp'
         TestSource = '00/5c/CActiveFile_OnReadFinished_005c1f1f_test.cpp'
         PassPattern = 'AUTO_TINY_005c1f1f_TEST PASS'
@@ -91847,7 +91847,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c18c6'
-        Module = '_global'
+        Module = 'std'
         Source = '00/5c/DestroyrangestdallocatorNCreatureHitNotification_CFlash_005c18c6.cpp'
         TestSource = '00/5c/DestroyrangestdallocatorNCreatureHitNotification_CFlash_005c18c6_test.cpp'
         PassPattern = 'PASS_005c18c6'
@@ -127735,7 +127735,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bf9b5'
-        Module = 'CCategory'
+        Module = 'NInventory::CCategory'
         Source = '00/5b/CCategory_GetAllInventoryItemsOfTypeInCategory_005bf9b5.cpp'
         TestSource = '00/5b/CCategory_GetAllInventoryItemsOfTypeInCategory_005bf9b5_test.cpp'
         PassPattern = '005bf9b5_TEST PASS'
@@ -168401,7 +168401,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c2996'
-        Module = '_global'
+        Module = 'std::vector<NInventory::CItem>'
         Source = '00/5c/global_PushBackCElement20005c08e6005c2996_005c2996.cpp'
         TestSource = '00/5c/global_PushBackCElement20005c08e6005c2996_005c2996_test.cpp'
         PassPattern = '005c2996_TEST PASS'
@@ -214761,7 +214761,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bfa69'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/CTCInventoryBase_GetAllInventoryItemsOfType_005bfa69.cpp'
         TestSource = '00/5b/CTCInventoryBase_GetAllInventoryItemsOfType_005bfa69_test.cpp'
         PassPattern = '005bfa69_TEST PASS'
@@ -214775,14 +214775,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bfac6'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/CTCInventoryBase_ConfiscateAllItemsOfType_005bfac6.cpp'
         TestSource = '00/5b/CTCInventoryBase_ConfiscateAllItemsOfType_005bfac6_test.cpp'
         PassPattern = '005bfac6_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005bfc90'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/CTCInventoryBase_GetBestFishWeight_005bfc90.cpp'
         TestSource = '00/5b/CTCInventoryBase_GetBestFishWeight_005bfc90_test.cpp'
         PassPattern = '005bfc90_TEST PASS'

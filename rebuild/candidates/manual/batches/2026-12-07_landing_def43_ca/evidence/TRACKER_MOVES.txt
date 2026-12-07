@@ -1,0 +1,5 @@
+005bf9b5	split_unknown	agree_pdb
+005bfa69	split_unknown	split_fixable
+005bfc90	split_unknown	split_fixable
+005c08e6	split_fixable	agree_pdb
+005c2996	split_unknown	split_fixable

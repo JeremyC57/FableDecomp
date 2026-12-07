@@ -1,0 +1,2 @@
+# includer compare: clang -E of every landed source / test that includes engine/CCategory.h directly or through one of the 12 headers that include it (x/ccat_hdrs.txt), with and without the overlay
+    582 same

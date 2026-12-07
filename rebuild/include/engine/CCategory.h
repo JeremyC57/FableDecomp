@@ -196,6 +196,13 @@ public:
  // out of line at 0x005BC99C. Declaration only: no layout change.
  long GetHighlightedItem() const;                                                              // 0x005BC99C
 #endif
+#ifdef FABLE_RETAIL_CCATEGORY_ITEMSOFTYPE
+ // DEF43 opt-in (row 0x005BF9B5, the ??1CItemVector emitter chain): Ego_r.pdb (0x0062284F) + FableWin.pdb (0x02363F78)
+ // ?GetAllInventoryItemsOfTypeInCategory@CCategory@NInventory@@QBEXJAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
+ // (public const), out of line at 0x005BF9B5 (called by CTCInventoryBase::GetAllInventoryItemsOfType 0x005BFA69). Declaration only.
+public:
+ void GetAllInventoryItemsOfTypeInCategory(long itemType, std::vector<CItem>& items) const;   // 0x005BF9B5
+#endif
 };
 FABLE_STATIC_ASSERT_AT(67, sizeof(CCategory)==44);
 }

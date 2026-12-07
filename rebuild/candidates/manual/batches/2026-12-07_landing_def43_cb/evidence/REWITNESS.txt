@@ -1,0 +1,7 @@
+rewitness check: HEAD sources compiled (base flags, no overlay), llvm-nm lines naming ??1CItemVector@@QAE@XZ:
+005c99be:          U ??1CItemVector@@QAE@XZ
+005c00a0:          U ??1CItemVector@@QAE@XZ
+005bf77d: 00000000 T ??1CItemVector@@QAE@XZ
+new objects of runs/ca + runs/cb (strict grade): none reference or define it:
+005bfac6: 0
+005bfc90: 0

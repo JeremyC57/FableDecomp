@@ -1,0 +1,14 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+005c99be new:      12 NOADDR  head:       3 NOADDR 
+  GAINED 005c99be ??0?$_STLP_alloc_proxy@PAVCItem@NInventory@@V12@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV?$allocator@VCItem@NInventory@@@1@PAVCItem@NInventory@@@Z
+  GAINED 005c99be ??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV?$allocator@VCItem@NInventory@@@1@@Z
+  GAINED 005c99be ??0?$allocator@VCItem@NInventory@@@std@@QAE@ABV01@@Z
+  GAINED 005c99be ??0?$allocator@VCItem@NInventory@@@std@@QAE@XZ
+  GAINED 005c99be ??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV?$allocator@VCItem@NInventory@@@1@@Z
+  GAINED 005c99be ??1?$_STLP_alloc_proxy@PAVCItem@NInventory@@V12@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ
+  GAINED 005c99be ??1?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ
+  GAINED 005c99be ??1?$allocator@VCItem@NInventory@@@std@@QAE@XZ
+  GAINED 005c99be ?Get@?$CCountedPointer@VCPerItemData@NInventory@@@@QBEPAVCPerItemData@NInventory@@XZ
+  GAINED 005c99be ?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ
+  GAINED 005c99be ?deallocate@?$allocator@VCItem@NInventory@@@std@@QAEXPAVCItem@NInventory@@I@Z
+  GAINED 005c99be ?end@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetAllInventoryItemsOfType@CTCInventoryBase_Retail@@QAEXJAAUCItemVector@@@Z	005bfa69	005bfac6	made-up stand-in spelling of the witness's old model; its two emitters (0x005BFAC6 here, 0x005BFC90 in runs/ca) are both ported, so land after ca; the calls bind the target's PDB self (added by runs/ca, witness 005bfc90)

@@ -1,0 +1,4 @@
+# leaf ?GetAllInventoryItemsOfTypeInCategory@CCategory@NInventory@@QBEXJAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z  source_a=yes  
+EQ	EQ	005bc46c	b	pickany	9	9	n	n	?IsSlotEmpty@CItem@NInventory@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEPBVCItem@NInventory@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEPBVCItem@NInventory@@XZ

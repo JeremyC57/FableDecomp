@@ -1,0 +1,28 @@
+# vland --recheck-landed, overlay /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentDEF43/HEADERS; HEAD grades from runwork/ce_work (the combined five-row grade)
+## new ns
+005c2996   RELOCATION_MATCH PASS   PushBack_CElement20_005c08e6_005c2996
+005bf9b5   RELOCATION_MATCH PASS   GetAllInventoryItemsOfTypeInCategory
+005bfa69   RELOCATION_MATCH PASS   GetAllInventoryItemsOfType
+005bfc90   RELOCATION_MATCH PASS   GetBestFishWeight
+WINS: 4
+EXIT 0
+## new st
+005c2996   RELOCATION_MATCH PASS   PushBack_CElement20_005c08e6_005c2996
+005bf9b5   RELOCATION_MATCH PASS   GetAllInventoryItemsOfTypeInCategory
+005bfa69   RELOCATION_MATCH PASS   GetAllInventoryItemsOfType
+005bfc90   RELOCATION_MATCH PASS   GetBestFishWeight
+WINS: 4
+EXIT 0
+## head ns / st (ce)
+runwork/ce_work/grade_head_ns.txt:005c2996   WARN RELOC_NAME: ??0CElement20_005c08e6@@QAE@ABU0@@Z -> 005c08e6 labelled 'NInventory::CItem::CItem'
+runwork/ce_work/grade_head_ns.txt:005c2996   WARN RELOC_NAME: ?InsertGrow@CRetailVector_CElement20_005c08e6@@QAEXPAUCElement20_005c08e6@@ABU2@ABUSScalarTag@@K_N@Z -> 005c276c labelled 'std::vector<NInventory::CItem, std::allocator<NInventory::CItem>>::_M_insert_overflow'
+runwork/ce_work/grade_head_ns.txt:005c2996   RELOCATION_MATCH PASS   PushBack_CElement20_005c08e6_005c2996
+runwork/ce_work/grade_head_ns.txt:005bf9b5   RELOCATION_MATCH PASS   GetAllInventoryItemsOfTypeInCategory
+runwork/ce_work/grade_head_ns.txt:005bfa69   RELOCATION_MATCH PASS   GetAllInventoryItemsOfType
+runwork/ce_work/grade_head_ns.txt:005bfc90   RELOCATION_MATCH PASS   GetBestFishWeight
+runwork/ce_work/grade_head_ns.txt:WINS: 5
+runwork/ce_work/grade_head_st.txt:005c2996   LEAF_MISMATCH(?PushBack_CElement20_005c08e6_005c2996@CRetailVector_CElemen) PASS   PushBack_CElement20_005c08e6_005c2996
+runwork/ce_work/grade_head_st.txt:005bf9b5   LEAF_MISMATCH(?GetAllInventoryItemsOfTypeInCategory@CCategory_Methods@@QAE) PASS   GetAllInventoryItemsOfTypeInCategory
+runwork/ce_work/grade_head_st.txt:005bfa69   LEAF_MISMATCH(?GetAllInventoryItemsOfType@CTCInventoryBase_Retail@@QAEXJAA) PASS   GetAllInventoryItemsOfType
+runwork/ce_work/grade_head_st.txt:005bfc90   LEAF_MISMATCH(?GetBestFishWeight@CTCInventoryBase_Retail@@QAEMJ@Z) PASS   GetBestFishWeight
+runwork/ce_work/grade_head_st.txt:WINS: 0

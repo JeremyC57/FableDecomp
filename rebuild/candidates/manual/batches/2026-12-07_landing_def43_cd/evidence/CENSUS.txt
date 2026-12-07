@@ -1,0 +1,18 @@
+# cd census (gen/census.py, VC7.1 catalog flags) over 318 landed rows naming CItem / CONFISCATED / CCategory / ALL_ITEMS_CHAIN / PERITEMDATA (DEF42's CItem list narrowed); 0 CLFAIL
+# symbols: 0 __destroy_aux<CItem*> (005c18c6 new self), 1 _M_clear<CItem> (005c1f1f new self), 2 ??_GCItem (005c1390)
+00/5b/NInventoryCTCInventoryBase_ReturnAllConfiscatedItems_005bf91a.cpp	0 2
+00/5b/NInventoryCTCInventoryBase_RemoveAllConfiscatedItems_005bf969.cpp	0 2
+00/5c/stdvector_erase_005c1ecc.cpp	0 2
+00/5c/CLandscapeBackgroundPatch_vectordeletingdestructor_005c1390.cpp	2
+CENSUS_DONE 318
+# symeq __destroy_aux<CItem*>: new leaf first, then carriers
+d7825d894d4f insns=14 005c18c6.obj
+d7825d894d4f insns=14 NInventoryCTCInventoryBase_ReturnAllConfiscatedItems_005bf91a.obj
+d7825d894d4f insns=14 NInventoryCTCInventoryBase_RemoveAllConfiscatedItems_005bf969.obj
+d7825d894d4f insns=14 stdvector_erase_005c1ecc.obj
+# symeq ??_GCItem: new 005c18c6 object first, then carriers
+2eac6d596eb4 insns=12 005c18c6.obj
+2eac6d596eb4 insns=12 CLandscapeBackgroundPatch_vectordeletingdestructor_005c1390.obj
+2eac6d596eb4 insns=12 NInventoryCTCInventoryBase_RemoveAllConfiscatedItems_005bf969.obj
+2eac6d596eb4 insns=12 NInventoryCTCInventoryBase_ReturnAllConfiscatedItems_005bf91a.obj
+2eac6d596eb4 insns=12 stdvector_erase_005c1ecc.obj

@@ -1,50 +1,39 @@
-// CTCInventoryBase::GetBestFishWeight(long fishType) -- returns the best recorded weight of the first stack of `fishType` (its per-item data's BestFishWeight), or 0 when there is none
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BFC90, length 73 bytes. Frame-pointer size TU: optimize("s", on)
-// (`and dword ptr [..],0` zero stores).
-// Callees: CTCInventoryBase::GetAllInventoryItemsOfType(long, vector<CItem>&) @ 0x005BFA69, std::vector<NInventory::CItem>::~vector @ 0x005C1E30.
-// Models: engine/CItem.h matches the retail CItem (0x14 bytes) but holds the counted pointer as an opaque Data/Info pair whose
-// pointee type (NInventory::CPerItemData) has no header; the local CItem_Retail repeats the header's names with the pointee typed.
-// Retail CPerItemData: the PDB layout with its leading std::vector<long> 12 bytes wide, so BestFishWeight sits at +0x20 (PDB +0x24).
-// Shape: the float result is a named local; VC homes it in the dead `fishType` argument slot (`[ebp+8]`) across the vector
-// destructor and copies the member with integer moves; the else arm is a literal `fldz`.
-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: this row's object is byte-identical without it (size mode keeps the
-//   leaf's frame; T3 nf416 audit).
+// NInventory::CTCInventoryBase::GetBestFishWeight(long fishType) const -- returns the best recorded weight of the first stack of `fishType`
+//   (its per-item data's BestFishWeight), or 0 when there is none
+// Leaf: ?GetBestFishWeight@CTCInventoryBase@NInventory@@QBEMJ@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BFC90, 73 bytes, thiscall `ret 4`; frame-pointer size-optimised TU (`and dword ptr [..],0`
+//   zero stores of the inline STLport vector constructor).
+// Callees: GetAllInventoryItemsOfType(long, vector<CItem>&) const @ 0x005BFA69, std::vector<NInventory::CItem>::~vector @ 0x005C1E30.
+// Shape: the float result is a named local; VC homes it in the dead `fishType` argument slot (`[ebp+8]`) across the vector destructor and
+//   copies the member with integer moves; the else arm is a literal `fldz`. The module has no C++ EH, so no unwind frame around the local.
+// Port (agent DEF43, 2026-12-07; DEF42 HELD, a ??1CItemVector emitter): from the stand-in ?GetBestFishWeight@CTCInventoryBase_Retail@@QAEMJ@Z
+//   onto engine/NInventory_CTCInventoryBase.h's complete-method model (the 0x005BFA8E form: ORIGINAL_COMPLETE_METHODS_PASS22, CONFISCATED,
+//   the vector<CItem> destructor declared as an explicit specialization) and NInventory::CPerItemData (PERITEMDATA: BestFishWeight +0x20).
+//   The name is Ego_r.pdb + FableWin.pdb ?GetBestFishWeight@CTCInventoryBase@NInventory@@QBEMJ@Z (public const). The made-up
+//   ??1CItemVector@@QAE@XZ and ?GetAllInventoryItemsOfType@CTCInventoryBase_Retail@@ calls now bind the targets' PDB selves.
 #pragma optimize("s", on)
-struct CPerItemData_Retail {
-    unsigned char Augmentations[0xC];                            // +0x00 std::vector<long> (retail 12 bytes)
-    long          NumberOfKills;                                 // +0x0C
-    long          TimeWielded;                                   // +0x10
-    long          BestTrophyWitnessesAheadToDate;                // +0x14
-    bool          QuestPersistent;                               // +0x18
-    long          QuestPersistentRefCount;                       // +0x1C
-    float         BestFishWeight;                                // +0x20
-};
-struct CItem_Retail {
-    long                 ItemType;                               // +0x00
-    long                 NumberOfItems;                          // +0x04
-    CPerItemData_Retail* PPerItemData_Data;                      // +0x08 CCountedPointer<CPerItemData>::Data
-    void*                PPerItemData_Info;                      // +0x0C
-    long                 AverageBoughtPrice;                     // +0x10
-};
-struct CItemVector {
-    CItem_Retail* first;
-    CItem_Retail* last;
-    CItem_Retail* end_of_storage;
-    CItemVector() : first(0), last(0), end_of_storage(0) {}
-    ~CItemVector();                                              // 0x005C1E30
-};
-struct CTCInventoryBase_Retail {
-    void GetAllInventoryItemsOfType(long itemType, CItemVector& items);       // 0x005BFA69
-    float GetBestFishWeight(long fishType);
-};
-float CTCInventoryBase_Retail::GetBestFishWeight(long fishType)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA
+#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+#include "engine/NInventory_CTCInventoryBase.h"
+namespace std {
+template<> vector<NInventory::CItem>::~vector();
+}
+namespace NInventory {
+float CTCInventoryBase::GetBestFishWeight(long fishType) const
 {
-    CItemVector items;
+    std::vector<CItem> items;
     GetAllInventoryItemsOfType(fishType, items);
     float best;
-    if (items.first != items.last && items.first->PPerItemData_Data != 0)
-        best = items.first->PPerItemData_Data->BestFishWeight;
+    if (items.begin() != items.end() && items.begin()->PPerItemData.Get() != 0)
+        best = items.begin()->PPerItemData.Get()->BestFishWeight;
     else
         best = 0.0f;
     return best;
+}
 }

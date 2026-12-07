@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005bfac6	ACCEPT	?ConfiscateAllItemsOfType@CTCInventoryBase_Retail@@QAEXJ@Z	?ConfiscateAllItemsOfType@CTCInventoryBase@NInventory@@QAEXJ@Z	port onto engine/NInventory_CTCInventoryBase.h complete methods (the 0x005BFA8E form), ~vector explicit specialization; Ego_r + FableWin public

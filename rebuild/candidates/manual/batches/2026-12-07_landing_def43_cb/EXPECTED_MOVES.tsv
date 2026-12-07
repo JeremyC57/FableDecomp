@@ -1,0 +1,2 @@
+address	from	to	why
+005bfac6	split_unknown	split_fixable	self respelt to the Ego_r + FableWin spelling; its caller 0x00898840 still binds the made-up ?ConfiscateAllItemsOfType@InventoryMethods@@ (NAME_FIXES); state after runs/ca

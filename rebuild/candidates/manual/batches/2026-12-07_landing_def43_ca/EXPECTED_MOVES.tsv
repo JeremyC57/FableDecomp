@@ -1,0 +1,6 @@
+address	from	to	why
+005bf9b5	split_unknown	agree_pdb	self respelt from the stand-in CCategory_Methods spelling to the Ego_r + FableWin NInventory::CCategory spelling; its caller 0x005BFA69 binds it (table add)
+005bfa69	split_unknown	split_fixable	self respelt to the Ego_r + FableWin protected const spelling; the binder of 0x005C99BE (made-up CTCInventoryBase_Retail, pointer form) stays until that row ports (NAME_FIXES)
+005bfc90	split_unknown	split_fixable	self respelt to the Ego_r + FableWin spelling; its caller 0x00895A10 still binds the made-up ?GetBestFishWeight@CTCInventory_Retail@@ (NAME_FIXES)
+005c08e6	split_fixable	agree_pdb	not a run row: the made-up ??0CElement20_005c08e6@@ binder of 0x005C2996 deleted (the port calls the PDB self, already bound)
+005c2996	split_unknown	split_fixable	self respelt from the generated PushBack_CElement20 stand-in to the Ego_r + FableWin STLport push_back; the made-up binders of 0x005BF97D and 0x005BFB01 stay until those rows port (NAME_FIXES)

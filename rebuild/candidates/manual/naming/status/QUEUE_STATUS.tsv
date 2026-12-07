@@ -9862,7 +9862,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12261	land1120nf195	00a98600	?resize@?$vector@V?$CCountedPointer@VC3DClothPrimitive@@@@V?$allocator@V?$CCountedPointer@VC3DClothPrimitive@@@@@std@@@std@@QAEXI@Z	no_binding	
 12262	land1120nf195	013ca300	?AlphaMaskUVAdd@CStreamingFontBank@@2VC2DVector@@A	closed	
 12263	land1120nf195	00485aa7	?erase@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEPAPAVCComponent@NUISystem@@PAPAV34@0@Z	partial	?erase@?$CPODVector@PAVCComponent@NUISystem@@@@QAEPAPAVCComponent@NUISystem@@PAPAV23@0@Z || ?erase@CComponentVector@@QAEPAPAVCComponent@NUISystem@@PAPAV23@0@Z || ?erase@CComponentVector@@QAEXPAPAVCComponent@NUISystem@@0@Z
-12267	land1120nf196	008bca00	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JMAAVCThing@@@Z	partial	??0CCreatureAction_CastWillLightningSpell
+12267	land1120nf196	008bca00	??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JMAAVCThing@@@Z	closed	
 12268	land1120nf196	0065d639	??$IS_THING_DEAD@PAVCThingAICreature@@@@YI_NABQAVCThingAICreature@@@Z	partial	?IS_THING_DEAD@@YI_NPAPAVCThing@@@Z
 12269	land1120nf196	004a88f0	??$IS_THING_ALIVE@PAVCThingAICreature@@@@YI_NABQAVCThingAICreature@@@Z	partial	??$IS_THING_ALIVE@VCThing@@@@YI_NABQAVCThing@@@Z || ?IS_THING_ALIVE@@YI_NPBUCThingHolder@@@Z
 12270	land1120nf196	0072f0e0	?SetRespawnable@CTCDummyVillager@@QAEX_N@Z	partial	EnableNavigator
@@ -11198,19 +11198,19 @@ line	tag	address	correct_symbol	status	other_spellings
 14161	PRIORITY beh32	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
 14162	PRIORITY beh33	0093e2d0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
 14163	PRIORITY beh32	006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	closed	
-14164	PRIORITY beh50	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
+14164	PRIORITY beh51	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
 14167	PRIORITY beh34	006621a0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	closed	
 14168	PRIORITY beh34	0084af30	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	closed	
 14169	PRIORITY beh34	005d9050	?GetMaxNumberOfItems@CTCInventoryItem@@...	open	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ
 14170	PRIORITY beh35	0093e5e0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	open	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
 14174	PRIORITY beh36	00858cc0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	open	?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
-14176	PRIORITY beh50	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
-14177	PRIORITY beh50	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
+14176	PRIORITY beh51	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
+14177	PRIORITY beh51	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
 14181	PRIORITY beh37	00669230	?SetKiller@CThingDeadCreature	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
 14183	PRIORITY beh37	006e0de0	?Detach@CTCDParticleEmitter@@QAEXXZ	closed	
 14192	PRIORITY beh42	008cc0b0	??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	closed	
 14194	PRIORITY beh42	008c9670	??_GCCreatureAction_BanditKingAttack@@UAEPAXI@Z	closed	
-14203	PRIORITY beh50	00863110	??_ECModeStandBase@@UAEPAXI@Z	no_binding	
+14203	PRIORITY beh50	00863110	??_ECModeStandBase@@UAEPAXI@Z	open	??_GCModeStandBase@@UAEPAXI@Z
 14214	PRIORITY def38	0056eef6	?v00@CTCInventoryExperience@@WBDA@AEXXZ	open	?GetScreenName@CTCInventoryExperience@@UBE?AVCWideString@@XZ
 14215	PRIORITY def39	005bfa44	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@ABEXAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@_N@Z	closed	
 14216	PRIORITY def39	0137ee78	?ItemIndex@CInputProcessQuickAccessItems@@0JA	closed	

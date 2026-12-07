@@ -1,26 +1,30 @@
-// CTCInventoryBase::GetAllInventoryItemsOfType(long itemType, std::vector<NInventory::CItem>& items) -- appends every category's stacks of `itemType` to `items`
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BFA69, length 37 bytes; size TU.
-// Callees: CCategory::GetAllInventoryItemsOfTypeInCategory(long, vector<CItem>&) @ 0x005BF9B5.
-// Retail CTCInventoryBase: no engine header; Categories at +0x20.
-// Callers: ConfiscateAllItemsOfType 0x005BFAC6 and GetBestFishWeight 0x005BFC90 pass (type, &items).
+// NInventory::CTCInventoryBase::GetAllInventoryItemsOfType(long itemType, std::vector<NInventory::CItem>& items) const -- appends every
+//   category's stacks of `itemType` to `items`
+// Leaf: ?GetAllInventoryItemsOfType@CTCInventoryBase@NInventory@@IBEXJAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BFA69, 37 bytes, thiscall `ret 8`; size-optimised TU.
+// Callee: NInventory::CCategory::GetAllInventoryItemsOfTypeInCategory(long, vector<CItem>&) const @ 0x005BF9B5, per 44-byte category of
+//   Categories (+0x20 / +0x24). Callers: ConfiscateAllItemsOfType 0x005BFAC6, GetBestFishWeight 0x005BFC90, CTCInventoryWeapons::
+//   GetTimeWieldedWeapon 0x005C99BE.
+// Port (agent DEF43, 2026-12-07; DEF42 HELD): from the stand-in ?GetAllInventoryItemsOfType@CTCInventoryBase_Retail@@QAEXJAAUCItemVector@@@Z
+//   onto engine/NInventory_CTCInventoryBase.h's complete-method model (FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22, the
+//   0x005BFA8E form), which declares the Ego_r.pdb + FableWin.pdb spelling: protected const (IBE). The made-up
+//   ?GetAllInventoryItemsOfTypeInCategory@CCategory_Retail@@ binder goes: the call binds 0x005BF9B5's PDB self (CCategory.h opt-in
+//   FABLE_RETAIL_CCATEGORY_ITEMSOFTYPE).
 #pragma optimize("s", on)
-struct CItemVector;
-struct CCategory_Retail {
-    unsigned char _body[0x2C];
-    void GetAllInventoryItemsOfTypeInCategory(long itemType, CItemVector& items);   // 0x005BF9B5
-};
-struct CCategoryVector {
-    CCategory_Retail* first;
-    CCategory_Retail* last;
-    CCategory_Retail* end_of_storage;
-};
-struct CTCInventoryBase_Retail {
-    unsigned char   _pad_0x00[0x20];
-    CCategoryVector Categories;                                  // +0x20
-    void GetAllInventoryItemsOfType(long itemType, CItemVector& items);
-};
-void CTCInventoryBase_Retail::GetAllInventoryItemsOfType(long itemType, CItemVector& items)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
+#define FABLE_RETAIL_CCATEGORY_ITEMSOFTYPE
+#include "engine/NInventory_CTCInventoryBase.h"
+
+namespace NInventory {
+void CTCInventoryBase::GetAllInventoryItemsOfType(long itemType, std::vector<CItem>& items) const
 {
-    for (CCategory_Retail* it = Categories.first; it != Categories.last; ++it)
+    for (std::vector<CCategory>::const_iterator it = Categories.begin(); it != Categories.end(); ++it)
         it->GetAllInventoryItemsOfTypeInCategory(itemType, items);
+}
 }

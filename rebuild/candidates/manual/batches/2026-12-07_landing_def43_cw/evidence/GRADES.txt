@@ -1,0 +1,13 @@
+# vland --recheck-landed, overlay /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentDEF43/HEADERS
+## head ns
+005c99be   RELOCATION_MATCH PASS   GetTimeWieldedWeapon
+WINS: 1
+## head st
+005c99be   HEADER_POLICY    -      GetTimeWieldedWeapon
+WINS: 0
+## new ns
+005c99be   RELOCATION_MATCH PASS   GetTimeWieldedWeapon
+WINS: 1
+## new st
+005c99be   RELOCATION_MATCH PASS   GetTimeWieldedWeapon
+WINS: 1

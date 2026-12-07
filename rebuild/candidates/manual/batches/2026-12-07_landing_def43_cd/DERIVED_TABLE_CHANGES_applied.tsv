@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??_GCItem@NInventory@@QAEPAXI@Z	005c1390	005c18c6	NF501 witness: leaf relocation of landed row 005c18c6 (func, self; target agree_pdb)

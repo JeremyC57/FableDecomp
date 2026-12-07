@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?DestroyRange20@@YIXPAUSRecord20@@0PAUCRetailAllocator20@@@Z	005c18c6	005c1f1f	made-up generated-shape spelling of the witness's old model (in this run, the only emitter); the port calls the target's STLport self, already in the table (witness 005c1ecc) and respelt here

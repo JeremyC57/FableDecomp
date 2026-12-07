@@ -1,0 +1,9 @@
+address	note
+005c2996	port onto stlport/fable_containers.h vector + the shared NInventory::CItem (generated CRetailVector_CElement20 stand-in -> STLport push_back; OVERFLOW_DECL_ONLY)
+005bf9b5	port onto engine/CCategory.h PASS22 NInventory::CCategory + new opt-in FABLE_RETAIL_CCATEGORY_ITEMSOFTYPE (CCategory_Methods / CItemVectorCalls stand-ins -> shared)
+005bfa69	port onto engine/NInventory_CTCInventoryBase.h complete methods (CTCInventoryBase_Retail / CCategory_Retail stand-ins -> shared; IBE)
+005bfc90	port onto engine/NInventory_CTCInventoryBase.h complete methods + PERITEMDATA (local CItem_Retail / CPerItemData_Retail / CItemVector -> shared)
+005bfac6	port onto engine/NInventory_CTCInventoryBase.h complete methods (85-slot local vtable model / CItemVector -> shared)
+005c1f1f	port onto stlport/fable_containers.h vector + the shared NInventory::CItem (CRetailVector20 stand-in -> STLport _M_clear)
+005c18c6	port onto stlport/fable_containers.h __destroy_aux + the shared NInventory::CItem (local CFlash stand-in -> STLport)
+005c99be	port onto engine/CTCInventoryWeapons.h (METHODS) over the complete CTCInventoryBase model (local CItem / CItemVector / CTCInventoryBase_Retail -> shared; self QAE -> QBE)

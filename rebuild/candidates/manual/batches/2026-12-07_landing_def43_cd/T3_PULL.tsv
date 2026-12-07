@@ -1,0 +1,1 @@
+nf409	0x005C18C6	respell	self stand-in ?Destroy_range_flash@@YIXPAUCFlash@@0PAUAllocTag@@@Z (local CFlash) for the table-bound ??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z (witness 005c1ecc); its callee stand-in ?Dtor_005c1390@CFlash@@QAEXH@Z is ??_GCItem@NInventory@@QAEPAXI@Z (b3).

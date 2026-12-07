@@ -1,0 +1,11 @@
+addr       parity           behav  name
+005bf9b5   RELOCATION_MATCH PASS   GetAllInventoryItemsOfTypeInCategory
+005bfa69   RELOCATION_MATCH PASS   GetAllInventoryItemsOfType
+005bfc90   RELOCATION_MATCH PASS   GetBestFishWeight
+005c2996   RELOCATION_MATCH PASS   push_back
+
+WINS: 4
+  005bf9b5 RELOCATION_MATCH NInventory::CCategory::?GetAllInventoryItemsOfTypeInCategory@CCategory@NInventory@@QBEXJAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
+  005bfa69 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetAllInventoryItemsOfType@CTCInventoryBase@NInventory@@IBEXJAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
+  005bfc90 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetBestFishWeight@CTCInventoryBase@NInventory@@QBEMJ@Z
+  005c2996 RELOCATION_MATCH std::vector<NInventory::CItem>::?push_back@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXABVCItem@NInventory@@@Z

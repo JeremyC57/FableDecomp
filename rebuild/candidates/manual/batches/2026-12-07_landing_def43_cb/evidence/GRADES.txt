@@ -1,0 +1,14 @@
+# vland --recheck-landed, overlay /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentDEF43/HEADERS; HEAD grades from runwork/ce_work (the combined five-row grade)
+## new ns
+005bfac6   RELOCATION_MATCH PASS   ConfiscateAllItemsOfType
+WINS: 1
+EXIT 0
+## new st
+005bfac6   RELOCATION_MATCH PASS   ConfiscateAllItemsOfType
+WINS: 1
+EXIT 0
+## head ns / st (ce)
+runwork/ce_work/grade_head_ns.txt:005bfac6   RELOCATION_MATCH PASS   ConfiscateAllItemsOfType
+runwork/ce_work/grade_head_ns.txt:WINS: 5
+runwork/ce_work/grade_head_st.txt:005bfac6   LEAF_MISMATCH(?ConfiscateAllItemsOfType@CTCInventoryBase_Retail@@QAEXJ@Z) PASS   ConfiscateAllItemsOfType
+runwork/ce_work/grade_head_st.txt:WINS: 0

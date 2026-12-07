@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005c99be	ACCEPT	?GetTimeWieldedWeapon@CTCInventoryWeapons@@QAEJJ@Z	?GetTimeWieldedWeapon@CTCInventoryWeapons@@QBEJJ@Z	port onto engine/CTCInventoryWeapons.h (METHODS) over NInventory_CTCInventoryBase.h complete methods + PERITEMDATA, ~vector explicit specialization; Ego_r + FableWin public const (access2's measured QBE)

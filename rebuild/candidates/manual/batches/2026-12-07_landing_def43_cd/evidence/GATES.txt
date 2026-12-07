@@ -1,0 +1,11 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+005c1f1f new:       4 NOADDR  head:       1 NOADDR 
+  GAINED 005c1f1f ??$_Destroy@PAVCItem@NInventory@@@std@@YAXPAVCItem@NInventory@@0@Z
+  GAINED 005c1f1f ??$__destroy@PAVCItem@NInventory@@V12@@std@@YAXPAVCItem@NInventory@@00@Z
+  GAINED 005c1f1f ??0__false_type@std@@QAE@XZ
+  GAINED 005c1f1f ?deallocate@?$allocator@VCItem@NInventory@@@std@@QAEXPAVCItem@NInventory@@I@Z
+005c18c6 new:       2 EQ       2 NOADDR  head: 
+  GAINED 005c18c6 ??$_Destroy@VCItem@NInventory@@@std@@YAXPAVCItem@NInventory@@@Z
+  GAINED 005c18c6 ??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+  GAINED 005c18c6 ??1CItem@NInventory@@QAE@XZ
+  GAINED 005c18c6 ??_GCItem@NInventory@@QAEPAXI@Z

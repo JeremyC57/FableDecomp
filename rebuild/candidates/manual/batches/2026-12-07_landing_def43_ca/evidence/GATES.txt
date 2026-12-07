@@ -1,0 +1,24 @@
+relsym: 4 objects, 1 problems, 0 vftables unbound at the retail address
+005c2996 new:       1 EQ       2 NOADDR  head:       1 EQ       1 NOADDR 
+  GAINED 005c2996 ??$_Construct@VCItem@NInventory@@V12@@std@@YAXPAVCItem@NInventory@@ABV12@@Z
+  GAINED 005c2996 ??0__false_type@std@@QAE@XZ
+005bf9b5 new:       1 EQ       2 NOADDR  head: 
+  GAINED 005bf9b5 ?IsSlotEmpty@CItem@NInventory@@QBE_NXZ
+  GAINED 005bf9b5 ?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEPBVCItem@NInventory@@XZ
+  GAINED 005bf9b5 ?end@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEPBVCItem@NInventory@@XZ
+005bfa69 new:       2 NOADDR  head: 
+  GAINED 005bfa69 ?begin@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QBEPBVCCategory@NInventory@@XZ
+  GAINED 005bfa69 ?end@?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QBEPBVCCategory@NInventory@@XZ
+005bfc90 new:      12 NOADDR  head:       1 NOADDR 
+  GAINED 005bfc90 ??0?$_STLP_alloc_proxy@PAVCItem@NInventory@@V12@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV?$allocator@VCItem@NInventory@@@1@PAVCItem@NInventory@@@Z
+  GAINED 005bfc90 ??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV?$allocator@VCItem@NInventory@@@1@@Z
+  GAINED 005bfc90 ??0?$allocator@VCItem@NInventory@@@std@@QAE@ABV01@@Z
+  GAINED 005bfc90 ??0?$allocator@VCItem@NInventory@@@std@@QAE@XZ
+  GAINED 005bfc90 ??0?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@ABV?$allocator@VCItem@NInventory@@@1@@Z
+  GAINED 005bfc90 ??1?$_STLP_alloc_proxy@PAVCItem@NInventory@@V12@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ
+  GAINED 005bfc90 ??1?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ
+  GAINED 005bfc90 ??1?$allocator@VCItem@NInventory@@@std@@QAE@XZ
+  GAINED 005bfc90 ?Get@?$CCountedPointer@VCPerItemData@NInventory@@@@QBEPAVCPerItemData@NInventory@@XZ
+  GAINED 005bfc90 ?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ
+  GAINED 005bfc90 ?deallocate@?$allocator@VCItem@NInventory@@@std@@QAEXPAVCItem@NInventory@@I@Z
+  GAINED 005bfc90 ?end@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ

@@ -1,0 +1,4 @@
+005c2996	std::vector<NInventory::CItem>	push_back
+005bf9b5	NInventory::CCategory	GetAllInventoryItemsOfTypeInCategory
+005bfa69	NInventory::CTCInventoryBase	GetAllInventoryItemsOfType
+005bfc90	NInventory::CTCInventoryBase	GetBestFishWeight

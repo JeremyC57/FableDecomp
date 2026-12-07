@@ -1,50 +1,25 @@
-// CRetailVector20::_M_clear() -- STLport vector<T>::_M_clear for the 20-byte file-installer record: destroy every element, then give the buffer back
-// Leaf: _M_clear
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C1F1F, length 35 bytes (size TU). Callees: the element destroy loop
-// _Destroy_range(first, last, allocator&) @ 0x005C18C6 (`__fastcall`, 0x14-byte stride; manifest label names the
-// NCreatureHitNotification::CFlash instantiation), free @ 0x00BFEA14 (the allocator's deallocate, inlined).
-// Called by vector::reserve @ 0x005C2013 (landed as CRetailVector20::reserve) after the elements were moved to a new
-// buffer. The catalog name "CFileInstaller::CActiveFile::OnReadFinished" is a propagated label: `this` is the vector
-// itself ({start, finish, end of storage} at +0/+4/+8) and nothing here touches a file.
-//
-// Every element is destroyed first, whether or not there is a buffer (the loop simply runs zero times when start and
-// finish are both null), and only the release of the storage is guarded against a null buffer: that is the
-// allocator's deallocate() contract, which must accept the null pointer an empty vector holds.
-//
-// Matching: the stateless element allocator is a one-byte stack temporary whose address is pushed
-// (`lea eax,[esp+7]`), the deallocate is the inline `if (p) free(p)`, and `optimize("s")` gives the `pop ecx`
-// argument clean-up and the single `push ecx` frame slot.
+// std::vector<NInventory::CItem>::_M_clear() -- STLport: destroy every element (the out-of-line __fastcall __destroy_aux 0x005C18C6), then
+//   give the buffer back (the allocator's inline `if (p) free(p)`)
+// Leaf: ?_M_clear@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C1F1F, 35 bytes, thiscall plain `ret`; size-optimised TU.
+// Retail bytes:  push ecx ; push esi ; mov esi,ecx ; mov edx,[esi+4] ; mov ecx,[esi] ; lea eax,[esp+7] ; push eax ; call __destroy_aux ;
+//   mov esi,[esi] ; test esi,esi ; je E ; push esi ; call free ; pop ecx ; E: pop esi ; pop ecx ; ret
+// Identity: the table already binds ?_M_clear@?$vector@VCItem@NInventory@@...@IAEXXZ here (witness 0x005C276C _M_insert_overflow, the landed
+//   STLport self); its other caller is vector<NInventory::CItem>::reserve 0x005C2013. Template structure (STLport 4.6 protected _M_clear of
+//   vector<NInventory::CItem>); in no PDB name set (STLport member of a template instance).
+// Port (agent DEF43, 2026-12-07; DEF41 NAME_FIXES 005c1f1f): from the generated stand-in ?_M_clear@CRetailVector20@@QAEXXZ (manifest label
+//   StdList_Dtor) onto stlport/fable_containers.h's vector and the shared NInventory::CItem, with the 0x005C1E30 ~vector macro set
+//   (__destroy_aux declared __fastcall and out of line, the _Destroy / __destroy dispatch expanded). The made-up ?DestroyRange20@@ binder goes.
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void* block);                       // 0x00BFEA14
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+#define FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#include "rebuild_abi.h"
+#include "stlport/fable_containers.h"
+#include "engine/NInventory_CTCInventoryBase.h"
 
-struct SRecord20 {
-    unsigned char bytes[20];
-};
-
-struct CRetailAllocator20 {                                      // stateless element allocator
-};
-
-void __fastcall DestroyRange20(SRecord20* first, SRecord20* last, CRetailAllocator20* allocator);   // 0x005C18C6
-
-struct CAllocProxy20 {                                           // _STLP_alloc_proxy<SRecord20*, ...>: the allocator + its pointer
-    SRecord20* _M_data;
-    void deallocate(SRecord20* block, unsigned long count)
-    {
-        if (block != 0)
-            free(block);
-    }
-};
-
-struct CRetailVector20 {
-    SRecord20*    _M_start;                                      // +0x00
-    SRecord20*    _M_finish;                                     // +0x04
-    CAllocProxy20 _M_end_of_storage;                             // +0x08
-    void _M_clear();
-};
-
-void CRetailVector20::_M_clear()
-{
-    CRetailAllocator20 allocator;
-    DestroyRange20(_M_start, _M_finish, &allocator);
-    _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
-}
+template void std::vector<NInventory::CItem>::_M_clear();

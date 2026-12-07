@@ -1,0 +1,4 @@
+005c2996 OK 005c276c ?_M_insert_overflow@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std
+005bf9b5 OK 005c2996 ?push_back@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXABV
+005bfa69 OK 005bf9b5 ?GetAllInventoryItemsOfTypeInCategory@CCategory@NInventory@@QBEXJAAV?$vector@VCItem@NInven
+005bfc90 OK 005bfa69 ?GetAllInventoryItemsOfType@CTCInventoryBase@NInventory@@IBEXJAAV?$vector@VCItem@NInventor

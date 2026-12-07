@@ -1,0 +1,11 @@
+# push_back<CItem> carrier census: gen/census.py (VC7.1, catalog flags) over 204 landed rows (DEF42's 1,703-row CItem list narrowed to sources naming push_back / back_inserter / PushBack)
+CENSUS_DONE 204
+# no carrier lines: no landed object defines ?push_back@?$vector@VCItem@NInventory@@...@Z; 0 CLFAIL
+
+# completeness check: the current tree's sources naming push_back / back_inserter and an inventory header or macro (126); the 6 not in the 204-row list compiled too (x/census_pb_extra.txt): 0 carriers, 0 CLFAIL
+00/5b/CTCInventoryClothing_AddClothingMenuEntry_005b4771.cpp
+00/5e/CTCInventoryAbilities_AddAbilityToCorrectList_005eefb7.cpp
+00/5f/CTCInventoryAbilities_GetAvailableAbilityDefs_005f4c45.cpp
+00/5f/CTCInventoryAbilities_ResetAssignedAbilitiesPC_005f6a6f.cpp
+00/5f/CTCInventoryAbilities_SetExpressionToButton_005f66d9.cpp
+00/61/CTCInventoryMap_OpenInventory_006116e0.cpp

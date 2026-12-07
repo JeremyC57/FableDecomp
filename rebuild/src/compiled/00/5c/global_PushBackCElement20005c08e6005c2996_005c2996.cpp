@@ -1,40 +1,24 @@
-#pragma optimize("s",on)
-// CRetailVector_CElement20_005c08e6::push_back(const CElement20_005c08e6*) -- placement-copy at `last` when there is room (20-byte elements, copy ctor @ 0x005C08E6), else InsertGrow @ 0x005C276C
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2996, oracle length 56 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+4] ; cmp ecx,[esi+8] ; je G ; test ecx,ecx ; je S ; mov eax,[esp+8] ; push eax ; call CElement20_005c08e6::CElement20_005c08e6(const CElement20_005c08e6&) ; S: add dword ptr [esi+4],0x14 ; pop esi ; ret 4 ; G: mov eax,[esp+8] ; push 1 ; push 1 ; lea edx,[esp+10h] ; push edx ; push eax ; push ecx ; mov ecx,esi ; call InsertGrow ; pop esi ; ret 4
-// Retail vector push_back for 20-byte elements {first, last, end}: with spare capacity the element
-// is copy-constructed in place at `last` (placement new, hence the null test) through the
-// out-of-line copy constructor @ 0x005C08E6 and `last` advances; when full, the reallocating
-// insert @ 0x005C276C is called for one element with `noTail` set. Its third argument is a
-// const reference to an empty tag object (Dinkumware-style iterator category): the compiler homes
-// that 1-byte temporary in this function's dead argument slot, which is the address retail pushes.
-// The element type is named from the copy constructor's label when unique. One of 12 bodies.
-#include <new>
+// std::vector<NInventory::CItem>::push_back(const NInventory::CItem& x) -- STLport append: copy-construct x at _M_finish when there is room
+//   (the out-of-line NInventory::CItem copy constructor 0x005C08E6) and advance, else _M_insert_overflow (0x005C276C) for one element at the end
+// Leaf: ?push_back@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXABVCItem@NInventory@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005C2996, 56 bytes, thiscall `ret 4`; frame-pointer size-optimised TU (`push ebp ; mov ebp,esp`,
+//   the empty __false_type tag homed in the dead argument slot `[ebp+0Bh]`).
+// Identity: Ego_r.pdb + FableWin.pdb ?push_back@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXABVCItem@NInventory@@@Z;
+//   its callees are the landed NInventory::CItem copy constructor 0x005C08E6 (??0CItem@NInventory@@QAE@ABV01@@Z) and
+//   vector<NInventory::CItem>::_M_insert_overflow 0x005C276C (the __false_type overload); its callers are CCategory::
+//   GetAllInventoryItemsOfTypeInCategory 0x005BF9B5, GetAllNonEmptyInventoryItemsInCategory 0x005BF97D and ConfiscateItems 0x005BFB01.
+// Shape: STLport 4.6 push_back exactly (the 0x0049417D / 0x005BBA94 form): placement new's null test, `this` kept in esi.
+// Port (agent DEF43, 2026-12-07; DEF40 / DEF41 NAME_FIXES 005c1e30, DEF42 HELD): from the generated stand-in
+//   ?PushBack_CElement20_005c08e6_005c2996@CRetailVector_CElement20_005c08e6@@ onto the shared stlport/fable_containers.h vector and the
+//   NInventory::CItem of engine/NInventory_CTCInventoryBase.h (CONFISCATED). The made-up ??0CElement20_005c08e6@@ and InsertGrow binders go.
+// Model: explicit instantiation emits the member as its own COMDAT, as retail kept the used inline member.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+#include "engine/NInventory_CTCInventoryBase.h"
 
-struct CElement20_005c08e6 {
-    unsigned char _body[0x14];
-    CElement20_005c08e6(const CElement20_005c08e6& other);           // 0x005C08E6
-};
-
-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary                 // empty iterator-category tag: its 1-byte temporary lives in a dead stack slot
-
-struct CRetailVector_CElement20_005c08e6 {
-    CElement20_005c08e6* first;
-    CElement20_005c08e6* last;
-    CElement20_005c08e6* end;
-    void InsertGrow(CElement20_005c08e6* where, const CElement20_005c08e6& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x005C276C
-    void PushBack_CElement20_005c08e6_005c2996(const CElement20_005c08e6& value);
-};
-
-void CRetailVector_CElement20_005c08e6::PushBack_CElement20_005c08e6_005c2996(const CElement20_005c08e6& value)
-{
-    if (last != end) {
-        new (last) CElement20_005c08e6(value);
-        ++last;
-    }
-    else
-        InsertGrow(last, value, SScalarTag(), 1, true);
-}
+template void std::vector<NInventory::CItem>::push_back(const NInventory::CItem&);

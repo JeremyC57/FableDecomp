@@ -1,0 +1,3 @@
+access2	0x005C99BE	self respell	access_fix --wide measured ?GetTimeWieldedWeapon@CTCInventoryWeapons@@QAEJJ@Z -> ?GetTimeWieldedWeapon@CTCInventoryWeapons@@QBEJJ@Z (no object (head ('RELOCATION_MATCH', 'PASS'), new ('SRC_FAIL', 'PASS'))
+nf317	0x005C99BE	port	?GetTimeWieldedWeapon@CTCInventoryWeapons@@QAEJJ@Z: the const self forces const on GetAllInventoryItemsOfType, bound on the stand-in class CTCInventoryBase_Retail with CItemVector* (PDB IBE on NInventory::CTCInve
+nf321	0x005C99BE	port	005c99be skipped-port ?GetTimeWieldedWeapon@CTCInventoryWeapons@@QBEJJ@Z const self forces const onto GetAllInventoryItemsOfType on the stand-in CTCInventoryBase_Retail (PDB NInventory::CTCInventoryBase, vector&); its vect

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetAllInventoryItemsOfType@CTCInventoryBase_Retail@@QAEXJPAUCItemVector@@@Z	005bfa69	005c99be	made-up stand-in spelling (pointer form) of the witness's old model (in this run, the only emitter); the port calls the target's PDB self (added by runs/ca, witness 005bfc90)

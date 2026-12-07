@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??1CItemVector@@QAE@XZ	005c1e30	005bfac6 -> 005c00a0	agent DEF43 cb: the old witness 0x005BFAC6 (ported here) no longer emits it, nor do 0x005BFC90 (runs/ca) or 0x005C99BE (runs/cw); 0x005C00A0's HEAD object references it (U); 0x005BF77D defines a same-named inline copy (T), not a reference (evidence/REWITNESS.txt)

@@ -1458,9 +1458,7 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?EndMinigame@CTCTrophy@@QAEXXZ	006dda50	005bf4ed
 ?PushBack@CItemVectorCalls@@QAEXABUCItem@@@Z	005c2996	005bf97d
 ?GetAllNonEmptyInventoryItemsInCategory@CCategory_Retail@@QAEXAAUCItemVector@@_N@Z	005bf97d	005bfa44
-?GetAllInventoryItemsOfTypeInCategory@CCategory_Retail@@QAEXJAAUCItemVector@@@Z	005bf9b5	005bfa69
-??1CItemVector@@QAE@XZ	005c1e30	005bfac6
-?GetAllInventoryItemsOfType@CTCInventoryBase_Retail@@QAEXJAAUCItemVector@@@Z	005bfa69	005bfac6
+??1CItemVector@@QAE@XZ	005c1e30	005c00a0
 ?resize@CItemVector@@QAEXK@Z	005c2aa9	005bfcd9
 ??0CCategory@NInventory@@QAE@UCDefPointer@@PAUCTCInventoryBase_Retail@@J@Z	005bfcd9	005c024a
 ??1CCategory@NInventory@@QAE@XZ	005c2739	005c024a
@@ -1473,15 +1471,12 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?Helper@CForwarder_005c1474@@QAEPAXPAXABUSScalarTag@@J@Z	005c132c	005c1474
 ?Helper@CForwarder_005c1489@@QAEPAXPAXABUSScalarTag@@J@Z	005c135e	005c1489
 ??0CLongVector@@QAE@ABU0@@Z	00514160	005c14c4
-?DestroyRange20@@YIXPAUSRecord20@@0PAUCRetailAllocator20@@@Z	005c18c6	005c1f1f
 ?_M_allocate_and_copy@CRetailVector20@@QAEPAUSRecord20@@KPAU2@0@Z	005c10f7	005c2013
 ?_M_clear@CRetailVector20@@QAEXXZ	005c1f1f	005c2013
 ?allocate@CAllocProxy20@@QAEPAUSRecord20@@KPBX@Z	005c0436	005c2013
 ??0CElement44_005c2086@@QAE@ABU0@@Z	005c2086	005c2929
-?InsertGrow@CRetailVector_CElement20_005c08e6@@QAEXPAUCElement20_005c08e6@@ABU2@ABUSScalarTag@@K_N@Z	005c276c	005c2996
 ?InsertGrow@CRetailVector_CElement44_005c2086@@QAEXPAUCElement44_005c2086@@ABU2@ABUSScalarTag@@K_N@Z	005c2c65	005c2d32
 ?OpenInventory@CTCInventoryBase_Weapons@@QAEXXZ	005bd4ea	005c2f27
-?GetAllInventoryItemsOfType@CTCInventoryBase_Retail@@QAEXJPAUCItemVector@@@Z	005bfa69	005c99be
 ?GetHighlightedItem@CTCInventoryBase_Retail@@QAEJXZ	005bcae3	005cbd12
 ?Apply@TransferHelper@@QAEXPAVCPersistContext@@PAVCStringParser@@I@Z	00a3e0d0	005cbe9d
 ?Region_ExitTextOffsetX_Alloc@@YAPAXPAX@Z	004292c0	005cbf58
@@ -37637,7 +37632,6 @@ _UPSIDE_DOWN_FORTY_FIVE_DEGREES_ORIENTATION	013b8be4	0121acd0
 ?dtor_scalar_529ad0@@YIXPAVCThingHolySite@@@Z	00529ad0	00529ab0
 ?Dtor@COk@@QAEXXZ	0052ccf0	0042990f
 ?erase@CMultiplierMap@@QAEKABQAX@Z	0058119b	0079d2d0
-??0CElement20_005c08e6@@QAE@ABU0@@Z	005c08e6	005c2996
 ?GetScriptSpriteBySymbol@CDrawQuestInfo@NPlayerGui@@QAEJABVCCharString@@@Z	0064a37b	0064f885
 ??0?$CVector@PBVCBase@NHeroInformationScreens@@@NHeroInformationScreens@@QAE@IABQBVCBase@1@ABUCAllocator@1@@Z	0066ecbe	0066eab7
 ?Dtor@CTCBandit@@QAEXXZ	00686830	0076d980
@@ -41749,3 +41743,8 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?Initialise@CCreatureAction_HobbeSpellcasterAim@@UAEXXZ	008c9ba0	006f5c10
 ?Initialise@CCreatureAction_NymphGetHit@@UAEXXZ	008ca220	006f5c10
 ?IsAlwaysPhysicsPushableBySelfAvoidance@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ	00865b50	006f5c10
+?_M_insert_overflow@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEXPAVCItem@NInventory@@ABV34@ABU__false_type@2@I_N@Z	005c276c	005c2996
+?push_back@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXABVCItem@NInventory@@@Z	005c2996	005bf9b5
+?GetAllInventoryItemsOfTypeInCategory@CCategory@NInventory@@QBEXJAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z	005bf9b5	005bfa69
+?GetAllInventoryItemsOfType@CTCInventoryBase@NInventory@@IBEXJAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z	005bfa69	005bfc90
+??_GCItem@NInventory@@QAEPAXI@Z	005c1390	005c18c6

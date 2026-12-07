@@ -11849,15 +11849,15 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005bf91a	ReturnAllConfiscatedItems	NInventory::CTCInventoryBase	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
 005bf969	RemoveAllConfiscatedItems	NInventory::CTCInventoryBase	unknown	undefined	0		0	yes	accepted									
 005bf97d	GetAllNonEmptyInventoryItemsInCategory	CCategory	__thiscall	void	3	CCategory *,vector<NInventory::CItem,std::allocator<NInventory::CItem>_> *,bool	1	yes	accepted									
-005bf9b5	GetAllInventoryItemsOfTypeInCategory	CCategory	__thiscall	void	3	CCategory *,long,vector<NInventory::CItem,std::allocator<NInventory::CItem>_> *	1	yes	accepted									
+005bf9b5	GetAllInventoryItemsOfTypeInCategory	NInventory::CCategory	__thiscall	void	3	CCategory *,long,vector<NInventory::CItem,std::allocator<NInventory::CItem>_> *	1	yes	accepted									
 005bf9e3	InitialActivate	NInventory::CTCInventoryBase	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
 005bfa44	GetAllNonEmptyInventoryItems	NInventory::CTCInventoryBase	__thiscall	void	3	CTCInventoryBase *,long,vector<NInventory::CItem,std::allocator<NInventory::CItem>_> *	1	yes	accepted									
-005bfa69	GetAllInventoryItemsOfType	CTCInventoryBase	__thiscall	void	3	CTCInventoryBase *,long,vector<NInventory::CItem,std::allocator<NInventory::CItem>_> *	1	yes	accepted									
+005bfa69	GetAllInventoryItemsOfType	NInventory::CTCInventoryBase	__thiscall	void	3	CTCInventoryBase *,long,vector<NInventory::CItem,std::allocator<NInventory::CItem>_> *	1	yes	accepted									
 005bfa8e	ConfiscateAllItems	NInventory::CTCInventoryBase	__thiscall	void	1	CTCInventoryBase *	1	yes	accepted									
-005bfac6	ConfiscateAllItemsOfType	CTCInventoryBase	__thiscall	void	2	CTCInventoryBase *,long	1	yes	accepted									
+005bfac6	ConfiscateAllItemsOfType	NInventory::CTCInventoryBase	__thiscall	void	2	CTCInventoryBase *,long	1	yes	accepted									
 005bfb01	ConfiscateItems	NInventory::CTCInventoryBase	__thiscall	void	2	CTCInventoryBase *,vector<NInventory::CItem,std::allocator<NInventory::CItem>_> *	1	yes	accepted									
 005bfb96	Copy	NInventory::CTCInventoryBase	__thiscall	void	2	CTCInventoryBase *,CTCBase *	1	yes	accepted									
-005bfc90	GetBestFishWeight	CTCInventoryBase	__thiscall	float	2	CTCInventoryBase *,long	1	yes	accepted									
+005bfc90	GetBestFishWeight	NInventory::CTCInventoryBase	__thiscall	float	2	CTCInventoryBase *,long	1	yes	accepted									
 005bfcd9	CCategory	NInventory::CCategory	__thiscall	undefined	4	CCategory *,CDefPointer<CInventoryCategoryDef_const_>,CTCInventoryBase *,long	0	yes	accepted									
 005bfd5e	OnSerialise	CTCInventoryBase	__thiscall	void	3	CTCInventoryBase *,CPersistContext *,bool	1	yes	accepted									
 005bff07	CTCInventoryBase	NInventory::CTCInventoryBase	__thiscall	undefined	2	CTCInventoryBase *,CThing *	0	yes	accepted									
@@ -11932,7 +11932,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005c171f	GetInterface_0x2	_unattributed	unknown	undefined	0		0	yes	accepted									
 005c176a	__find_if	std	unknown	undefined	0		0	yes	accepted									
 005c1818	__find_if	std	unknown	undefined	0		0	yes	accepted									
-005c18c6	ForEachElem0x14__vector_deleting_destruct_005c18c6	_global	__fastcall	void	4	CFlash *,CFlash *,allocator<NCreatureHitNotification::CFlash> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\DestroyrangestdallocatorNCreatureHitNotification_CFlash_005c18c6.cpp
+005c18c6	__destroy_aux<NInventory::CItem*>	std	__fastcall	void	4	CFlash *,CFlash *,allocator<NCreatureHitNotification::CFlash> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\DestroyrangestdallocatorNCreatureHitNotification_CFlash_005c18c6.cpp
 005c18ef	`scalar deleting destructor'	std::vector<CCharString>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CLandscapeBackgroundPatch_vectordeletingdestructor_005c18ef.cpp
 005c190b	_Ucopy<std::pair<long,CCountedPointer<CContainmentVolume>_>*>	std::vector<std::pair<long,CCountedPointer<CContainmentVolume>_>,std::allocator<std::pair<long,CCountedPointer<CContainmentVolume>_>_>_>	__thiscall	pair<long,CCountedPointer<CContainmentVolume>_> *	4	vector<std::pair<long,CCountedPointer<CContainmentVolume>_>,std::allocator<std::pair<long,CCountedPointer<CContainmentVolume>_>_>_> *,pair<long,class_CCountedPointer<class_CContainmentVolume>_> *,pair<long,class_CCountedPointer<class_CContainmentVolume>_> *,pair<long,class_CCountedPointer<class_CContainmentVolume>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\Ucopystd_pairlongCCountedPointerCContainmentVolume_005c190b.cpp
 005c1921	find_if	std	__thiscall	pair<long,CCountedPointer<CContainmentVolume>_> *	4	vector<std::pair<long,CCountedPointer<CContainmentVolume>_>,std::allocator<std::pair<long,CCountedPointer<CContainmentVolume>_>_>_> *,pair<long,class_CCountedPointer<class_CContainmentVolume>_> *,pair<long,class_CCountedPointer<class_CContainmentVolume>_> *,pair<long,class_CCountedPointer<class_CContainmentVolume>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\Ucopystd_pairlongCCountedPointerCContainmentVolume_005c1921.cpp
@@ -11943,7 +11943,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005c1e91	Reset	CCountedPointer	__thiscall	void	2	CCountedPointer<std::vector<CCharString,std::allocator<CCharString>_>_> *,vector<CCharString,std::allocator<CCharString>_> *	1	yes	accepted									
 005c1ecc	erase	std::vector	unknown	undefined	0		0	yes	accepted									
 005c1f03	`scalar deleting destructor'	std::vector<NInventory::CItem>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CLandscapeBackgroundPatch_vectordeletingdestructor_005c1f03.cpp
-005c1f1f	StdList_Dtor_005c1f1f	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CActiveFile_OnReadFinished_005c1f1f.cpp
+005c1f1f	_M_clear	std::vector<NInventory::CItem>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CActiveFile_OnReadFinished_005c1f1f.cpp
 005c1f42	operator=	std::vector<NInventory::CItem>	unknown	undefined	0		0	yes	accepted									
 005c2013	reserve	CRetailVector20	unknown	undefined	0		0	yes	accepted									
 005c2086	CCategory	CCategory	__thiscall	undefined	2	CCategory *,CCategory *	0	yes	accepted									
@@ -11956,7 +11956,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005c2929	UninitCopy_CElement44_005c2086_005c2929	_global	__fastcall	CArray<CRandomAppearanceMorph::CBodyPartMesh> *	5	CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,allocator<CArray<CRandomAppearanceMorph::CBodyPartMesh>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 005c2954	UninitFillN_CElement44_005c2086_005c2954	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 005c297a	ScalarDeletingDtor_005c297a	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CLandscapeBackgroundPatch_vectordeletingdestructor_005c297a.cpp
-005c2996	PushBack_CElement20_005c08e6_005c2996	_global	unknown	undefined	0		0	yes	accepted									
+005c2996	push_back	std::vector<NInventory::CItem>	unknown	undefined	0		0	yes	accepted									
 005c29ce	Reset	CCountedPointer	__thiscall	void	2	CCountedPointer<std::vector<CCharString,std::allocator<CCharString>_>_> *,vector<CCharString,std::allocator<CCharString>_> *	1	yes	accepted									
 005c2a13	resize	CRetailVector_elem20	__thiscall	void	2	CArray<std::pair<unsigned_long,CSoundPair>_> *,pair<unsigned_long,CSoundPair> *	1	yes	accepted									
 005c2a5c	ClearEntry	_unattributed	__thiscall	undefined	4	CAC_HighScorePost *,CV_ArcheryCompetitionScript *,CScriptDataBase *,CScriptThing *	0	yes	accepted									

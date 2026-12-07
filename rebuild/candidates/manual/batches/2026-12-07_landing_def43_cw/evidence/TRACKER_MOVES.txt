@@ -1,0 +1,12 @@
+# trkrun cw alone (before ca: 005bfa69 would read standin, so cw lands after ca)
+005bfa69	split_unknown	standin
+005c99be	agree_unverified	agree_pdb
+# trkrun ca cb cd cw (cumulative)
+005bf9b5	split_unknown	agree_pdb
+005bfa69	split_unknown	agree_pdb
+005bfac6	split_unknown	split_fixable
+005bfc90	split_unknown	split_fixable
+005c08e6	split_fixable	agree_pdb
+005c18c6	split_unknown	agree_std
+005c2996	split_unknown	split_fixable
+005c99be	agree_unverified	agree_pdb

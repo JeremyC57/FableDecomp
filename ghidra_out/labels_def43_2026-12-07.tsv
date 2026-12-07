@@ -1,0 +1,9 @@
+address	name	evidence
+005bf9b5	NInventory::CCategory::GetAllInventoryItemsOfTypeInCategory	Landed self (PDB, Ego_r + FableWin), landing_def43_ca
+005bfa69	NInventory::CTCInventoryBase::GetAllInventoryItemsOfType	Landed self (PDB, Ego_r + FableWin), landing_def43_ca
+005bfac6	NInventory::CTCInventoryBase::ConfiscateAllItemsOfType	Landed self (PDB, Ego_r + FableWin), landing_def43_cb
+005bfc90	NInventory::CTCInventoryBase::GetBestFishWeight	Landed self (PDB, Ego_r + FableWin), landing_def43_ca
+005c18c6	std::__destroy_aux<NInventory::CItem*>	Landed self (std:: template structure), landing_def43_cd
+005c1f1f	std::vector<NInventory::CItem>::_M_clear	Landed self (std:: template structure), landing_def43_cd
+005c2996	std::vector<NInventory::CItem>::push_back	Landed self (std:: template structure), landing_def43_ca
+005c99be	CTCInventoryWeapons::GetTimeWieldedWeapon	Landed self (PDB), landing_def43_cw

@@ -1,0 +1,17 @@
+# vland --recheck-landed, overlay /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentDEF43/HEADERS
+## head ns
+005c1f1f   RELOCATION_MATCH PASS   StdList_Dtor_005c1f1f
+005c18c6   RELOCATION_MATCH PASS   ForEachElem0x14__vector_deleting_destruct_005c18c6
+WINS: 2
+## head st
+005c1f1f   LEAF_MISMATCH(?_M_clear@CRetailVector20@@QAEXXZ) PASS   StdList_Dtor_005c1f1f
+005c18c6   RELOCATION_MATCH PASS   ForEachElem0x14__vector_deleting_destruct_005c18c6
+WINS: 1
+## new ns
+005c1f1f   RELOCATION_MATCH PASS   StdList_Dtor_005c1f1f
+005c18c6   RELOCATION_MATCH PASS   ForEachElem0x14__vector_deleting_destruct_005c18c6
+WINS: 2
+## new st
+005c1f1f   RELOCATION_MATCH PASS   StdList_Dtor_005c1f1f
+005c18c6   RELOCATION_MATCH PASS   ForEachElem0x14__vector_deleting_destruct_005c18c6
+WINS: 2

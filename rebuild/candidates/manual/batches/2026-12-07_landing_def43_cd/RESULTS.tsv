@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+005c1f1f	ACCEPT	?_M_clear@CRetailVector20@@QAEXXZ	?_M_clear@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEXXZ	port onto stlport/fable_containers.h vector + the shared NInventory::CItem (the 0x005C1E30 ~vector macro set); STLport template structure, already table-bound here
+005c18c6	ACCEPT	?Destroy_range_flash@@YIXPAUCFlash@@0PAUAllocTag@@@Z	??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z	port onto stlport/fable_containers.h __destroy_aux (NOINLINE_FASTCALL) + the shared NInventory::CItem with its implicit destructor (TRANSFERIN, the 0x005C1390 form); STLport template structure, already table-bound here (T3 nf409)

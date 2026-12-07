@@ -1,0 +1,8 @@
+addr       parity           behav  name
+005c18c6   WARN RELOC_NAME: ??_GCItem@NInventory@@QAEPAXI@Z -> 005c1390 labelled 'NInventory::CItem::`scalar deleting destructor''
+005c18c6   RELOCATION_MATCH PASS   CItem*>
+005c1f1f   RELOCATION_MATCH PASS   _M_clear
+
+WINS: 2
+  005c18c6 RELOCATION_MATCH std::??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z
+  005c1f1f RELOCATION_MATCH std::vector<NInventory::CItem>::?_M_clear@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@IAEXXZ
