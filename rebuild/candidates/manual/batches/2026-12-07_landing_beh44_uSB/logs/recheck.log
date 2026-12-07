@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00692450   RELOCATION_MATCH PASS   ReinitialiseActionID
+008b0750   MATCH            PASS   IsNextActionInSequenceStrikeAction
+008b0780   RELOCATION_MATCH PASS   GetNextActionInSequence
+
+WINS: 3
+  00692450 RELOCATION_MATCH CCreatureActionBase::?ReinitialiseActionID@CCreatureActionBase@@QAEXXZ
+  008b0750 MATCH CCombatSequenceBase::?IsNextActionInSequenceStrikeAction@CCombatSequenceBase@@QBE_NXZ
+  008b0780 RELOCATION_MATCH CCombatSequenceBase::?GetNextActionInSequence@CCombatSequenceBase@@QAEPAVCCombatActionBase@@XZ

@@ -1,6 +1,5 @@
 // CCombatSequence_TrollDoubleSwipeNonMelee::OnCreate() -- queue two CCreatureAction_TrollSwipe actions for the sequence's creature and target, then the base OnCreate
 // Leaf: ?OnCreate@CCombatSequence_TrollDoubleSwipeNonMelee@@UAEXXZ
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00907840, 237 bytes, thiscall, plain `ret`.
 // Identity (proven): vtable 0x0127976C (RTTI .?AVCCombatSequence_TrollDoubleSwipeNonMelee@@) slot 1 (OnCreate; CCombatSequenceBase::OnCreate 0x008B0650 is the base call); Ego_r.pdb ?OnCreate@CCombatSequence_TrollDoubleSwipeNonMelee@@UAEXXZ; both actions store vtable 0x0128E654 (RTTI .?AVCCreatureAction_TrollSwipe@@, Ego_r.pdb ??0CCreatureAction_TrollSwipe@@QAE@AAVCThingCreatureBase@@0@Z, inline here), code 150, 0x114 bytes.
 // Callees: operator new 0x00BFEA1A (0x114 bytes), CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing&, long,
@@ -8,54 +7,61 @@
 //   CCombatSequenceBase::PushAction(CCombatAction&) 0x008B0B10, CCombatSequenceBase::OnCreate() 0x008B0650, operator delete 0x00BFE9BC.
 // Shape (family L095): the landed CCombatSequenceWhisperBoast::OnCreate 0x0090A0B0 model with the one CCombatAction local reset and
 //   pushed twice.
-#include "engine/CThing.h"
-class CThingCreatureBase : public CThing { };
-class CSoundPair {
-public:
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-    long FirstSound;
-    long LastSound;
-};
-class CCombatActionBase {                                // retail sizeof 0x114
-public:
-    CCombatActionBase(CThingCreatureBase& owner, CThing& target, long actionCode, const CSoundPair& sound);   // 0x00857F30
-    virtual ~CCombatActionBase();
-    unsigned char _body[0x114 - 4];
-};
-class CCreatureAction_TrollSwipe : public CCombatActionBase {               // retail 0x114 bytes
-public:
-    CCreatureAction_TrollSwipe(CThingCreatureBase& owner, CThingCreatureBase& target) : CCombatActionBase(owner, target, 150, CSoundPair()) { }
-    virtual ~CCreatureAction_TrollSwipe();
-};
+// Agent BEH44 (2026-12-07, the CCombatSequence OnCreate pass, landing beh42 ruling 7): port onto the shared headers (the uBA route) --
+//   engine/CCombatSequence_TrollDoubleSwipeNonMelee.h (_VIRTUAL_MODEL) over engine/CCombatSequenceBase.h (FABLE_RETAIL_CCOMBATSEQUENCEBASE + _ACCESSORS: the protected FableWin.pdb
+//   GetCreature / GetTarget references and PushAction), engine/CCombatAction.h and engine/CCreatureAction_TrollSwipe.h (_VIRTUAL_MODEL + the new _INLINE_CTOR opt-in).
+//   Was the row-local CCombatAction / CCombatSequenceBase / action-class models.
+// Pick-any: FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA makes the emitted ReleaseData<CCombatActionBase> copy symeq to its owner 0x0085A640.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_TROLLSWIPE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_TROLLSWIPE_INLINE_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the pick-any ReleaseData<CCombatActionBase> COMDAT then equals its owner row 0x0085A640
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLDOUBLESWIPENONMELEE_VIRTUAL_MODEL
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
 #include "engine/CCountedPointer.h"
-class CCombatAction {                                    // Ego_r.pdb, 8 bytes
-public:
-    CCountedPointer<CCombatActionBase> CreatureAction;   // +0x00
-};
-class CCombatSequenceBase {                              // Ego_r.pdb 44 bytes (retail: 12-byte vector)
-public:
-    virtual ~CCombatSequenceBase();
-    virtual void OnCreate();                             // 0x008B0650
-    bool Running;                                        // +0x04
-    long NoAvailableActions;                             // +0x08
-    long CurrentActionIndex;                             // +0x0C
-    unsigned char CombatActions[0x0c];                   // +0x10 vector<CCombatAction> (12 bytes, not touched here)
-    CThingCreatureBase* Creature;                        // +0x1C
-    CThingCreatureBase* Target;                          // +0x20
-    bool CreateCalled;                                   // +0x24
-protected:
-    void PushAction(CCombatAction& action);              // 0x008B0B10
-};
-class CCombatSequence_TrollDoubleSwipeNonMelee : public CCombatSequenceBase {
-public:
-    virtual void OnCreate();
-};
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_TrollSwipe.h"
+#include "engine/CCombatAction.h"
+#include "engine/CCombatSequence_TrollDoubleSwipeNonMelee.h"
+
 void CCombatSequence_TrollDoubleSwipeNonMelee::OnCreate()
 {
     CCombatAction action;
-    action.CreatureAction.Reset(new CCreatureAction_TrollSwipe(*Creature, *Target));
+    action.CreatureAction.Reset(new CCreatureAction_TrollSwipe(GetCreature(), GetTarget()));
     PushAction(action);
-    action.CreatureAction.Reset(new CCreatureAction_TrollSwipe(*Creature, *Target));
+    action.CreatureAction.Reset(new CCreatureAction_TrollSwipe(GetCreature(), GetTarget()));
     PushAction(action);
     CCombatSequenceBase::OnCreate();
 }

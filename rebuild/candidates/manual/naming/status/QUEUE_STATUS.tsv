@@ -114,7 +114,7 @@ line	tag	address	correct_symbol	status	other_spellings
 113	522	00533bc0	?RemoveChild@CComponent@NUISystem@@UAEXK@Z	closed	
 114	522	00533cc0	?AddChildDynamically@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	partial	?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
 115	522	01238c6c	??_7?$CIntelligentPointer@VCThing@@@@6B@	partial	??_7?$CIntelligentPointer@UCThing@N006e4bd0@@@N006e4bd0@@6B@ || ??_7?$CIntelligentPointer@UCThing@NCreatureMode@@@NCreatureMode@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableCopy_006a3130@@@FableCopy_006a3130@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableCopy_006a31d0@@@FableCopy_006a31d0@@6B@ || ??_7?$CIntelligentPointer@VCThing@FableFill_006a3180@@@FableFill_006a3180@@6B@ || ??_7?$CIntelligent
-116	522	0123a3e0	??_7CBase@NHeroInformationScreens@@6B@	partial	??_7CBase@@6B@
+116	522	0123a3e0	??_7CBase@NHeroInformationScreens@@6B@	closed	
 117	522	0124f11c	??_7CTCInventoryExperience@@6BCTCInventoryBase@NInventory@@@	partial	??_7CTCInventoryExperience@@6BCTCInventoryBase@@@
 118	522	00a01b10	??0CBaseIntelligentPointer@@QAE@XZ	partial	??0BaseIntelligentPointer@@QAE@XZ || ??0CBaseIntelligentPointer@FableCopy_006a3130@@QAE@XZ || ??0CBaseIntelligentPointer@FableCopy_006a31d0@@QAE@XZ || ??0CBaseIntelligentPointer@FableFill_006a3180@@QAE@XZ || ??0CBaseIntelligentPointer@FableFill_006a3220@@QAE@XZ || ??0CBaseIntelligentPointer@FableHeap_006a3300@@QAE@XZ || ??0CBaseIntelligentPointer@N006e4bd0@@QAE@XZ || ??0CBaseIntelligentPointer@N00
 119	523	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	closed	
@@ -11177,37 +11177,37 @@ line	tag	address	correct_symbol	status	other_spellings
 14105	PRIORITY def26	00556540	?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ	closed	
 14120	PRIORITY def31	013b8aa0	?GLastInputTime@CMenuEntry@NUISystem@@1NA	closed	
 14121	PRIORITY def32	013b8aa8	?GForceProcessing@CMenuEntry@NUISystem@@1_NA	closed	
-14128	PRIORITY def36	00512630	??0CLongFillVector@@QAE@KABJABUSAllocator@@@Z	partial	??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z
-14129	PRIORITY def36	0066e734	??0CBase@NHeroInformationScreens@@QAE@XZ	partial	??0CBase@ || ??0CInventoryListenerBase@@QAE@XZ || ??0CInventoryMapListener@@QAE@XZ
-14132	PRIORITY beh24	008367b0	??0CThingSoundEmitter	open	??0CThingSoundEmitter@@QAE@XZ
-14133	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z
-14135	PRIORITY beh25	00838580	?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z	closed	
-14136	PRIORITY beh25	00529b00	??0CThingPhysical@@IAE@K@Z	open	??0CThingSwitch@@QAE@XZ
-14138	PRIORITY beh26	00529b00	??0CThingSwitch@@...	open	??0CThingSwitch@@QAE@XZ
-14139	PRIORITY beh26	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
-14140	PRIORITY beh27	004c7a70	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	closed	
-14141	PRIORITY beh28	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	closed	
-14142	PRIORITY beh27	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
-14143	PRIORITY beh27	0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	closed	
-14144	PRIORITY beh28	006a89e0	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	open	??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z
-14145	PRIORITY beh28	00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	closed	
-14148	PRIORITY beh29	008018b0	?Clear@CTCIdleScheduler@@QAEXXZ	closed	
-14149	PRIORITY beh29	004c7a00	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ	closed	
-14150	PRIORITY beh29	00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	closed	
-14155	PRIORITY beh30	00957b80	?IsRunnable@HandyMan@...	open	?UpdateFocusAttentionOnThingEmote@CAIStateGroupBehaviourBase@@IAE_NXZ
-14158	PRIORITY beh32	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
-14159	PRIORITY beh33	0093e2d0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
-14160	PRIORITY beh32	006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	closed	
-14161	PRIORITY beh44	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
-14164	PRIORITY beh34	006621a0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	closed	
-14165	PRIORITY beh34	0084af30	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	closed	
-14166	PRIORITY beh34	005d9050	?GetMaxNumberOfItems@CTCInventoryItem@@...	open	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ
-14167	PRIORITY beh35	0093e5e0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	open	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
-14171	PRIORITY beh36	00858cc0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	open	?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
-14173	PRIORITY beh44	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
-14174	PRIORITY beh44	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
-14178	PRIORITY beh37	00669230	?SetKiller@CThingDeadCreature	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
-14180	PRIORITY beh37	006e0de0	?Detach@CTCDParticleEmitter@@QAEXXZ	closed	
-14189	PRIORITY beh42	008cc0b0	??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	closed	
-14191	PRIORITY beh42	008c9670	??_GCCreatureAction_BanditKingAttack@@UAEPAXI@Z	closed	
-14200	PRIORITY beh44	00863110	??_ECModeStandBase@@UAEPAXI@Z	no_binding	
+14128	PRIORITY def37	00512630	??0CLongFillVector@@QAE@KABJABUSAllocator@@@Z	partial	??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z
+14129	PRIORITY def36	0066e734	??0CBase@NHeroInformationScreens@@QAE@XZ	partial	??0CInventoryListenerBase@@QAE@XZ || ??0CInventoryMapListener@@QAE@XZ
+14135	PRIORITY beh24	008367b0	??0CThingSoundEmitter	open	??0CThingSoundEmitter@@QAE@XZ
+14136	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z
+14138	PRIORITY beh25	00838580	?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z	closed	
+14139	PRIORITY beh25	00529b00	??0CThingPhysical@@IAE@K@Z	open	??0CThingSwitch@@QAE@XZ
+14141	PRIORITY beh26	00529b00	??0CThingSwitch@@...	open	??0CThingSwitch@@QAE@XZ
+14142	PRIORITY beh26	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
+14143	PRIORITY beh27	004c7a70	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	closed	
+14144	PRIORITY beh28	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	closed	
+14145	PRIORITY beh27	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
+14146	PRIORITY beh27	0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	closed	
+14147	PRIORITY beh28	006a89e0	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	open	??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z
+14148	PRIORITY beh28	00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	closed	
+14151	PRIORITY beh29	008018b0	?Clear@CTCIdleScheduler@@QAEXXZ	closed	
+14152	PRIORITY beh29	004c7a00	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ	closed	
+14153	PRIORITY beh29	00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	closed	
+14158	PRIORITY beh30	00957b80	?IsRunnable@HandyMan@...	open	?UpdateFocusAttentionOnThingEmote@CAIStateGroupBehaviourBase@@IAE_NXZ
+14161	PRIORITY beh32	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
+14162	PRIORITY beh33	0093e2d0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
+14163	PRIORITY beh32	006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	closed	
+14164	PRIORITY beh44	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
+14167	PRIORITY beh34	006621a0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	closed	
+14168	PRIORITY beh34	0084af30	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	closed	
+14169	PRIORITY beh34	005d9050	?GetMaxNumberOfItems@CTCInventoryItem@@...	open	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ
+14170	PRIORITY beh35	0093e5e0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	open	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
+14174	PRIORITY beh36	00858cc0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	open	?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
+14176	PRIORITY beh44	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
+14177	PRIORITY beh44	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
+14181	PRIORITY beh37	00669230	?SetKiller@CThingDeadCreature	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
+14183	PRIORITY beh37	006e0de0	?Detach@CTCDParticleEmitter@@QAEXXZ	closed	
+14192	PRIORITY beh42	008cc0b0	??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	closed	
+14194	PRIORITY beh42	008c9670	??_GCCreatureAction_BanditKingAttack@@UAEPAXI@Z	closed	
+14203	PRIORITY beh44	00863110	??_ECModeStandBase@@UAEPAXI@Z	no_binding	

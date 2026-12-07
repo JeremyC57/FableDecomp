@@ -1,0 +1,8 @@
+address	row	reason	what it needs
+008b0a60 008b0ab0 008b0b10 008b3430 008b0b60	CCombatSequenceBase ~dtor / ctor / PushAction / ??_G, CCombatSequenceGeneric::OnCreateSpecial (the remaining 5 of the 20 row-local-CCombatAction rows)	not started (context)	the header's std::vector<CCombatAction> must reproduce the retail inline vector code: _Destroy_range 0x008B3010 (fastcall first/last + tag), free 0x00BFEA14 (not operator delete), push_back -> _M_insert_overflow 0x008B3350; a CCombatSequenceBase ctor/dtor declaration opt-in (Ego_r ??0CCombatSequenceBase@@QAE@AAVCThingCreatureBase@@0@Z, ??1..@@UAE@XZ; both bound by existing lines). 0x008B0B10 has five made-up AddAction binder lines witnessed by other rows
+008ccd70	CCreatureAction_BalverineCorneredJumpIntoSky::FinishAction	not started (context)	as BEH43 HELD (0x008CCC10 / 0x008CCBD0 DropInFromSky ctor ports first)
+00c26240	catalog-name lead	not started (context)	as BEH43 NAME_FIXES
+009624d0 0096fcd0 0096ff10	IceTrollPoundGroundAttack / Summoner Update	not started (context)	as BEH43 HELD
+008cf610 (+ nine)	public ?FinishAction@CCombatActionBase@@QAEXXZ callers of 0x00859A20	not started (context)	as BEH43 HELD
+00663f50 00669230	SetKiller + OnDie	not started (context)	BEH37 held_uSK
+pool (57)	$S/w23/beh_unlanded.tsv	not started (context)	BEH39 pooltri2 triage stands

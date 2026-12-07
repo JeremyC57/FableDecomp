@@ -26,14 +26,19 @@ public:
     virtual bool IsKnockdownStrike() const;                               // slot 19 0x0097D0D0 ?IsKnockdownStrike@CCreatureAction_VillagerAttackKnockdown@@UBE_NXZ
     virtual bool IsBlockable() const;                                     // slot 29 0x0097D0E0 ?IsBlockable@CCreatureAction_VillagerAttackKnockdown@@UBE_NXZ
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x0097D0C0 ?IsToFaceTarget@CCreatureAction_VillagerAttackKnockdown@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_VILLAGERATTACKKNOCKDOWN_CTOR
+    // Opt-in (agent BEH44, 2026-12-07, run uK3, rows 0x00908A20 / 0x00908B50): declaration only, no layout change. Ego_r.pdb (0x009A2B60) + FableWin.pdb (0x02C75030)
+    // ??0CCreatureAction_VillagerAttackKnockdown@@QAE@AAVCThingCreatureBase@@0_N@Z (public; user-declared in both type records).
+    CCreatureAction_VillagerAttackKnockdown(CThingCreatureBase& creature, CThingCreatureBase& target, bool blockable);   // 0x0097CF90
+#endif
 public:
     bool          Blockable;                                 // +0x114
     unsigned char _pad_0x115[0x3];                           // +0x115
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_VillagerAttackKnockdown) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_VillagerAttackKnockdown, Blockable) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_VillagerAttackKnockdown, _pad_0x115) == 0x115);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CCreatureAction_VillagerAttackKnockdown) == 0x118);   // pinned at its old line (BEH44)
+FABLE_STATIC_ASSERT_AT(35, offsetof(CCreatureAction_VillagerAttackKnockdown, Blockable) == 0x114);   // pinned at its old line (BEH44)
+FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureAction_VillagerAttackKnockdown, _pad_0x115) == 0x115);   // pinned at its old line (BEH44)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_VillagerAttackKnockdown {

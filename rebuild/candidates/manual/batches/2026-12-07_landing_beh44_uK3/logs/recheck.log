@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009064b0   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+009064b0   RELOCATION_MATCH PASS   OnCreate
+00908a20   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00908a20   RELOCATION_MATCH PASS   OnCreate
+00908b50   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00908b50   RELOCATION_MATCH PASS   OnCreate
+00909ba0   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00909ba0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 4
+  009064b0 RELOCATION_MATCH CCombatSequence_NonInterruptableBoxStrafe::?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@UAEXXZ
+  00908a20 RELOCATION_MATCH CCombatSequence_VillagerCombo::?OnCreate@CCombatSequence_VillagerCombo@@UAEXXZ
+  00908b50 RELOCATION_MATCH CCombatSequence_VillagerComboUnblockable::?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ
+  00909ba0 RELOCATION_MATCH CCombatSequenceWhisperAdvance::?OnCreate@CCombatSequenceWhisperAdvance@@UAEXXZ

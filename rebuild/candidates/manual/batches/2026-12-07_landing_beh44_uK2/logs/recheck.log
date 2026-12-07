@@ -1,0 +1,15 @@
+addr       parity           behav  name
+009066c0   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+009066c0   RELOCATION_MATCH PASS   OnCreate
+00907750   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00907750   RELOCATION_MATCH PASS   OnCreate
+00907840   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00907840   RELOCATION_MATCH PASS   OnCreate
+00909cb0   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00909cb0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 4
+  009066c0 RELOCATION_MATCH CCombatSequence_BanditAttackMiddle::?OnCreate@CCombatSequence_BanditAttackMiddle@@UAEXXZ
+  00907750 RELOCATION_MATCH CCombatSequence_TrollDoubleSwipe::?OnCreate@CCombatSequence_TrollDoubleSwipe@@UAEXXZ
+  00907840 RELOCATION_MATCH CCombatSequence_TrollDoubleSwipeNonMelee::?OnCreate@CCombatSequence_TrollDoubleSwipeNonMelee@@UAEXXZ
+  00909cb0 RELOCATION_MATCH CCombatSequenceWhisperAttackCombo::?OnCreate@CCombatSequenceWhisperAttackCombo@@UAEXXZ

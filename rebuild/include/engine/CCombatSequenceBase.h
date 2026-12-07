@@ -4,6 +4,9 @@
 #include "rebuild_abi.h"   // HP8 header health (2026-11-29): FABLE_STATIC_ASSERT_AT below is defined there; every includer already has it
 #include "stlport/fable_containers.h"
 class CCombatAction; class CThingCreatureBase; class CCharString;
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_NEXTACTION
+class CCombatActionBase;   // BEH44 opt-in below
+#endif
 enum ECombatSequenceType; enum ECombatSequenceInterruptionType;
 class CCombatSequenceBase {
 public:
@@ -58,6 +61,14 @@ protected:
     CThingCreatureBase& GetTarget() { return Target; }
     const CThingCreatureBase& GetTarget() const { return Target; }
     void PushAction(CCombatAction& action);                                // 0x008B0B10
+#endif
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_NEXTACTION
+    // Opt-in (agent BEH44, 2026-12-07, run uSB, rows 0x008B0750 / 0x008B0780): declarations only, no layout change. Ego_r.pdb + FableWin.pdb
+    // ?IsNextActionInSequenceStrikeAction@CCombatSequenceBase@@QBE_NXZ and ?GetNextActionInSequence@CCombatSequenceBase@@QAEPAVCCombatActionBase@@XZ
+    // (public, out of line). Needs a complete CCombatAction (engine/CCombatAction.h) and CCombatActionBase in the defining row.
+public:
+    bool IsNextActionInSequenceStrikeAction() const;                       // 0x008B0750
+    CCombatActionBase* GetNextActionInSequence();                          // 0x008B0780
 #endif
 private:
     bool Running;

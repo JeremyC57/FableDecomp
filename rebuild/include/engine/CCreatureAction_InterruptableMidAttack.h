@@ -51,12 +51,19 @@ public:
     virtual bool IsPartOfComboChain() const;                              // slot 16 0x006F58B0 ?IsPartOfComboChain@CCreatureAction_InterruptableMidAttack@@UBE_NXZ
     virtual void FrameUpdate();                                           // slot 56 0x0087C840 ?FrameUpdate@CCreatureAction_InterruptableMidAttack@@UAEXXZ
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F58A0 ?IsToFaceTargetAtStart@CCreatureAction_InterruptableMidAttack@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEMIDATTACK_INLINE_CTOR
+    // Opt-in (agent BEH44, 2026-12-07, rows 0x009066C0 / 0x00909CB0): no layout change. Ego_r.pdb (0x008EB600) + FableWin.pdb (0x02A9AFF0)
+    // ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (public; user-declared). Inline: retail expands it in the OnCreate
+    // callers (base ctor with priority 150 and a zeroed CSoundPair, then the vtable 0x01262EDC; InterruptTime is left unset) and keeps the COMDAT copy
+    // 0x008AE160. Needs engine/CSoundPair.h.
+    CCreatureAction_InterruptableMidAttack(CThingCreatureBase& creature, CThing& target) : CCombatActionBase(creature, target, 150, CSoundPair()) { }
+#endif
 public:
     long          InterruptTime;                             // +0x114
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_InterruptableMidAttack) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_InterruptableMidAttack, InterruptTime) == 0x114);
+FABLE_STATIC_ASSERT_AT(58, sizeof(CCreatureAction_InterruptableMidAttack) == 0x118);   // pinned at its old line (BEH44)
+FABLE_STATIC_ASSERT_AT(59, offsetof(CCreatureAction_InterruptableMidAttack, InterruptTime) == 0x114);   // pinned at its old line (BEH44)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_InterruptableMidAttack {

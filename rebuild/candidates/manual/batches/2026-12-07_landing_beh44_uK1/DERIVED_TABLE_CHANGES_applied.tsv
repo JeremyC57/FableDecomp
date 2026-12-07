@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+add	?Clone@CCreatureAction_CombatBoast@@UBEPAVCCreatureActionBase@@XZ	006f8710	009069e0	HP26 slot witness: ??_7CCreatureAction_CombatBoast@@6B@ slot 11 emitted by landed row 009069e0 (self; target agree_pdb)
+add	?Clone@CCreatureAction_CombatIdle@@UBEPAVCCreatureActionBase@@XZ	006f86e0	00906940	HP26 slot witness: ??_7CCreatureAction_CombatIdle@@6B@ slot 11 emitted by landed row 00906940 (self; target agree_pdb)
+add	?Clone@CCreatureAction_InterruptableMidAttack@@UBEPAVCCreatureActionBase@@XZ	006f8640	009066c0	HP26 slot witness: ??_7CCreatureAction_InterruptableMidAttack@@6B@ slot 11 emitted by landed row 009066c0 (self; target agree_pdb)
+add	?Clone@CCreatureAction_LeapBack@@UBEPAVCCreatureActionBase@@XZ	006f8680	009068a0	HP26 slot witness: ??_7CCreatureAction_LeapBack@@6B@ slot 11 emitted by landed row 009068a0 (self; target agree_pdb)
+add	?Clone@CCreatureAction_TrollSwipe@@UBEPAVCCreatureActionBase@@XZ	00908630	00907750	HP26 slot witness: ??_7CCreatureAction_TrollSwipe@@6B@ slot 11 emitted by landed row 00907750 (self; target agree_pdb)
+add	?Initialise@CCreatureAction_TrollSwipe@@UAEXXZ	008c5f90	00907750	HP26 slot witness: ??_7CCreatureAction_TrollSwipe@@6B@ slot 12 emitted by landed row 00907750 (self; target agree_pdb)
+add	?IsBlockable@CCreatureAction_TrollSwipe@@UBE_NXZ	00908230	00907750	HP26 slot witness: ??_7CCreatureAction_TrollSwipe@@6B@ slot 29 emitted by landed row 00907750 (self; target agree_pdb)
+add	?IsKnockdownStrike@CCreatureAction_TrollSwipe@@UBE_NXZ	00908240	00907750	HP26 slot witness: ??_7CCreatureAction_TrollSwipe@@6B@ slot 19 emitted by landed row 00907750 (self; target agree_pdb)
+add	?IsPartOfComboChain@CCreatureAction_TrollSwipe@@UBE_NXZ	00908260	00907750	HP26 slot witness: ??_7CCreatureAction_TrollSwipe@@6B@ slot 16 emitted by landed row 00907750 (self; target agree_pdb)
+add	?IsToFaceTargetAtStart@CCreatureAction_TrollSwipe@@UBE_NXZ	00908250	00907750	HP26 slot witness: ??_7CCreatureAction_TrollSwipe@@6B@ slot 74 emitted by landed row 00907750 (self; target agree_pdb)

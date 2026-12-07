@@ -1,0 +1,18 @@
+addr       parity           behav  name
+009068a0   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+009068a0   RELOCATION_MATCH PASS   OnCreate
+00906940   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00906940   RELOCATION_MATCH PASS   OnCreate
+009069e0   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+009069e0   RELOCATION_MATCH PASS   OnCreate
+0090a0b0   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+0090a0b0   RELOCATION_MATCH PASS   OnCreate
+0090a150   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+0090a150   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 5
+  009068a0 RELOCATION_MATCH CCombatSequence_BanditIdleNear::?OnCreate@CCombatSequence_BanditIdleNear@@UAEXXZ
+  00906940 RELOCATION_MATCH CCombatSequence_BanditIdleMiddle::?OnCreate@CCombatSequence_BanditIdleMiddle@@UAEXXZ
+  009069e0 RELOCATION_MATCH CCombatSequence_BanditBoast::?OnCreate@CCombatSequence_BanditBoast@@UAEXXZ
+  0090a0b0 RELOCATION_MATCH CCombatSequenceWhisperBoast::?OnCreate@CCombatSequenceWhisperBoast@@UAEXXZ
+  0090a150 RELOCATION_MATCH CCombatSequenceWhisperIdles::?OnCreate@CCombatSequenceWhisperIdles@@UAEXXZ

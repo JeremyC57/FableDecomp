@@ -27,10 +27,16 @@ public:
     virtual bool IsKnockdownStrike() const;                               // slot 19 0x00908240 ?IsKnockdownStrike@CCreatureAction_TrollSwipe@@UBE_NXZ
     virtual bool IsBlockable() const;                                     // slot 29 0x00908230 ?IsBlockable@CCreatureAction_TrollSwipe@@UBE_NXZ
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x00908250 ?IsToFaceTargetAtStart@CCreatureAction_TrollSwipe@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLSWIPE_INLINE_CTOR
+    // Opt-in (agent BEH44, 2026-12-07, rows 0x00907750 / 0x00907840): no layout change. FableWin.pdb only (one PDB; 0x02B41080)
+    // ??0CCreatureAction_TrollSwipe@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared). Inline: retail expands it in the OnCreate callers (base ctor
+    // with priority 150 and a zeroed CSoundPair, then the vtable 0x0128E654) and keeps the COMDAT copy 0x009081F0. Needs engine/CSoundPair.h.
+    CCreatureAction_TrollSwipe(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatActionBase(creature, target, 150, CSoundPair()) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_TrollSwipe) == 0x114);
+FABLE_STATIC_ASSERT_AT(33, sizeof(CCreatureAction_TrollSwipe) == 0x114);   // pinned at its old line (BEH44)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_TrollSwipe {

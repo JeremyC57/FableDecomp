@@ -1,0 +1,17 @@
+address	name	evidence
+00692450	CCreatureActionBase::ReinitialiseActionID	Landed self (PDB), landing_beh44_uSB
+008b0750	CCombatSequenceBase::IsNextActionInSequenceStrikeAction	Landed self (PDB), landing_beh44_uSB
+008b0780	CCombatSequenceBase::GetNextActionInSequence	Landed self (PDB), landing_beh44_uSB
+009064b0	CCombatSequence_NonInterruptableBoxStrafe::OnCreate	Landed self (PDB), landing_beh44_uK3
+009066c0	CCombatSequence_BanditAttackMiddle::OnCreate	Landed self (PDB), landing_beh44_uK2
+009068a0	CCombatSequence_BanditIdleNear::OnCreate	Landed self (PDB), landing_beh44_uK1
+00906940	CCombatSequence_BanditIdleMiddle::OnCreate	Landed self (PDB), landing_beh44_uK1
+009069e0	CCombatSequence_BanditBoast::OnCreate	Landed self (PDB), landing_beh44_uK1
+00907750	CCombatSequence_TrollDoubleSwipe::OnCreate	Landed self (PDB), landing_beh44_uK2
+00907840	CCombatSequence_TrollDoubleSwipeNonMelee::OnCreate	Landed self (PDB), landing_beh44_uK2
+00908a20	CCombatSequence_VillagerCombo::OnCreate	Landed self (PDB), landing_beh44_uK3
+00908b50	CCombatSequence_VillagerComboUnblockable::OnCreate	Landed self (PDB), landing_beh44_uK3
+00909ba0	CCombatSequenceWhisperAdvance::OnCreate	Landed self (PDB), landing_beh44_uK3
+00909cb0	CCombatSequenceWhisperAttackCombo::OnCreate	Landed self (PDB), landing_beh44_uK2
+0090a0b0	CCombatSequenceWhisperBoast::OnCreate	Landed self (PDB), landing_beh44_uK1
+0090a150	CCombatSequenceWhisperIdles::OnCreate	Landed self (PDB), landing_beh44_uK1

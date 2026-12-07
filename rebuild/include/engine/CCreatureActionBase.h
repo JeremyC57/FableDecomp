@@ -327,6 +327,15 @@ public:
 #endif
 #endif
 #ifdef FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#ifdef FABLE_RETAIL_CCREATUREACTIONBASE_REINITIALISEACTIONID
+    // Opt-in (agent BEH44, 2026-12-07, run uSB, rows 0x00692450 / 0x008B0780): declarations only, no layout change. Ego_r.pdb (0x00518DA0) +
+    // FableWin.pdb (0x01DB53C0) ?ReinitialiseActionID@CCreatureActionBase@@QAEXXZ (public, out of line at 0x00692450) and the private static
+    // counter it advances, ?StaticCurrentActionID@CCreatureActionBase@@0JA (Ego_d carved PUB32 only: one PDB; retail 0x013BA8B4).
+public:
+    void ReinitialiseActionID();                                         // 0x00692450
+private:
+    static long StaticCurrentActionID;                                   // 0x013BA8B4
+#endif
 protected:
  CIntelligentPointer<CThingCreatureBase> PCreature;
 #ifdef FABLE_RETAIL_DRAGON_SWOOP_PASS29

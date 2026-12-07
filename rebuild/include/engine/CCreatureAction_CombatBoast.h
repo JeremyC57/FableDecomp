@@ -40,10 +40,16 @@ public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8710 ?Clone@CCreatureAction_CombatBoast@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008B6E60 ?Initialise@CCreatureAction_CombatBoast@@UAEXXZ
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F5970 ?IsToFaceTargetAtStart@CCreatureAction_CombatBoast@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_COMBATBOAST_INLINE_CTOR
+    // Opt-in (agent BEH44, 2026-12-07, rows 0x009069E0 / 0x0090A0B0): no layout change. Ego_r.pdb (0x0092D6C0) + FableWin.pdb (0x02B3F890)
+    // ??0CCreatureAction_CombatBoast@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared). Inline: retail expands it in the OnCreate callers (base ctor
+    // with priority 50 and a zeroed CSoundPair, then the vtable 0x012633FC) and keeps the COMDAT copy 0x00906B00. Needs engine/CSoundPair.h.
+    CCreatureAction_CombatBoast(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatActionBase(creature, target, 50, CSoundPair()) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CombatBoast) == 0x114);
+FABLE_STATIC_ASSERT_AT(46, sizeof(CCreatureAction_CombatBoast) == 0x114);   // pinned at its old line (BEH44)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_CombatBoast {

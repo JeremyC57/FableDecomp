@@ -1,0 +1,55 @@
+9069e0:	sub    esp,0x10
+9069e3:	push   ebx
+9069e4:	push   esi
+9069e5:	push   edi
+9069e6:	xor    ebx,ebx
+9069e8:	push   0x114
+9069ed:	mov    esi,ecx
+9069ef:	mov    DWORD PTR [esp+0x10],ebx
+9069f3:	mov    DWORD PTR [esp+0x14],ebx
+9069f7:	call   0xbfea1a
+9069fc:	mov    edi,eax
+9069fe:	add    esp,0x4
+906a01:	cmp    edi,ebx
+906a03:	je     0x906a2b
+906a05:	mov    ecx,DWORD PTR [esi+0x20]
+906a08:	mov    edx,DWORD PTR [esi+0x1c]
+906a0b:	lea    eax,[esp+0x14]
+906a0f:	push   eax
+906a10:	push   0x32
+906a12:	push   ecx
+906a13:	push   edx
+906a14:	mov    ecx,edi
+906a16:	mov    DWORD PTR [esp+0x24],ebx
+906a1a:	mov    DWORD PTR [esp+0x28],ebx
+906a1e:	call   0x857f30
+906a23:	mov    DWORD PTR [edi],0x12633fc
+906a29:	jmp    0x906a2d
+906a2b:	xor    edi,edi
+906a2d:	push   edi
+906a2e:	lea    ecx,[esp+0x10]
+906a32:	call   0x905fd0
+906a37:	lea    eax,[esp+0xc]
+906a3b:	push   eax
+906a3c:	mov    ecx,esi
+906a3e:	call   0x8b0b10
+906a43:	mov    ecx,esi
+906a45:	call   0x8b0650
+906a4a:	mov    eax,DWORD PTR [esp+0x10]
+906a4e:	cmp    eax,ebx
+906a50:	je     0x906a6f
+906a52:	dec    DWORD PTR [eax]
+906a54:	mov    eax,DWORD PTR [esp+0x10]
+906a58:	cmp    DWORD PTR [eax],ebx
+906a5a:	jne    0x906a6f
+906a5c:	mov    ecx,DWORD PTR [eax+0x8]
+906a5f:	call   DWORD PTR [eax+0x4]
+906a62:	mov    ecx,DWORD PTR [esp+0x10]
+906a66:	push   ecx
+906a67:	call   0xbfe9bc
+906a6c:	add    esp,0x4
+906a6f:	pop    edi
+906a70:	pop    esi
+906a71:	pop    ebx
+906a72:	add    esp,0x10
+906a75:	ret

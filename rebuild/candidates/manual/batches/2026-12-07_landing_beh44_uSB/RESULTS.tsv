@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00692450	ACCEPT	?CCreatureActionBase_ReinitialiseActionID@@YIXPAVCCreatureActionBase@@@Z	?ReinitialiseActionID@CCreatureActionBase@@QAEXXZ	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008b0750	ACCEPT	?IsNextActionInSequenceStrikeAction@CCombatSequenceBase_Retail@@QAE_NXZ	?IsNextActionInSequenceStrikeAction@CCombatSequenceBase@@QBE_NXZ	port + respell onto the shared headers; MATCH + test PASS (strict leaf, strict headers)
+008b0780	ACCEPT	?GetNextActionInSequence@CCombatSequenceBase_Retail@@QAEPAVCCombatActionBase@@XZ	?GetNextActionInSequence@CCombatSequenceBase@@QAEPAVCCombatActionBase@@XZ	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

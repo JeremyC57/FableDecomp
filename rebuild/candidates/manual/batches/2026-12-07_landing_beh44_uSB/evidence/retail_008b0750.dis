@@ -1,0 +1,18 @@
+8b0750:	mov    eax,DWORD PTR [ecx+0xc]
+8b0753:	test   eax,eax
+8b0755:	jl     0x8b0776
+8b0757:	mov    edx,DWORD PTR [ecx+0x14]
+8b075a:	sub    edx,DWORD PTR [ecx+0x10]
+8b075d:	sar    edx,0x3
+8b0760:	cmp    eax,edx
+8b0762:	jae    0x8b0776
+8b0764:	mov    ecx,DWORD PTR [ecx+0x10]
+8b0767:	mov    ecx,DWORD PTR [ecx+eax*8]
+8b076a:	mov    edx,DWORD PTR [ecx]
+8b076c:	call   DWORD PTR [edx+0x40]
+8b076f:	test   al,al
+8b0771:	je     0x8b0776
+8b0773:	mov    al,0x1
+8b0775:	ret
+8b0776:	xor    al,al
+8b0778:	ret

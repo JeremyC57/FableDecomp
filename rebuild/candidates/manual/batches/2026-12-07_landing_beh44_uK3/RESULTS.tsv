@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+009064b0	ACCEPT	?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@QAEXXZ	?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@UAEXXZ	OnCreate port onto the shared headers (uBA route); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00909ba0	ACCEPT	?OnCreate@CCombatSequenceWhisperAdvance@@QAEXXZ	?OnCreate@CCombatSequenceWhisperAdvance@@UAEXXZ	OnCreate port onto the shared headers (uBA route); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00908a20	ACCEPT	?OnCreate@CCombatSequence_VillagerCombo@@QAEXXZ	?OnCreate@CCombatSequence_VillagerCombo@@UAEXXZ	OnCreate port onto the shared headers (uBA route); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00908b50	ACCEPT	?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ	?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ	OnCreate port onto the shared headers (uBA route); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

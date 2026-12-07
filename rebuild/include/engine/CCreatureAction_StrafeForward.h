@@ -47,10 +47,15 @@ public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0270 ?Clone@CCreatureAction_StrafeForward@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008BEE60 ?Initialise@CCreatureAction_StrafeForward@@UAEXXZ
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x008BFF70 ?IsToFaceTarget@CCreatureAction_StrafeForward@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_STRAFEFORWARD_CTOR
+    // Opt-in (agent BEH44, 2026-12-07, run uK3, rows 0x00909BA0): declaration only, no layout change. Ego_r.pdb (0x008F7F50) + FableWin.pdb (0x02A03740)
+    // ??0CCreatureAction_StrafeForward@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared in both type records).
+    CCreatureAction_StrafeForward(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008BFD00
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_StrafeForward) == 0x114);
+FABLE_STATIC_ASSERT_AT(53, sizeof(CCreatureAction_StrafeForward) == 0x114);   // pinned at its old line (BEH44)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_StrafeForward {

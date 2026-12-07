@@ -49,10 +49,16 @@ public:
     virtual void Initialise();                                            // slot 12 0x008B6550 ?Initialise@CCreatureAction_LeapBack@@UAEXXZ
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F58E0 ?IsToFaceTarget@CCreatureAction_LeapBack@@UBE_NXZ
     virtual float GetIsToFaceTargetCone() const;                          // slot 78 0x006F58F0 ?GetIsToFaceTargetCone@CCreatureAction_LeapBack@@UBEMXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_LEAPBACK_INLINE_CTOR
+    // Opt-in (agent BEH44, 2026-12-07, row 0x009068A0): no layout change. FableWin.pdb only (one PDB; 0x02B3EB50) ??0CCreatureAction_LeapBack@@QAE@AAVCThingCreatureBase@@0@Z
+    // (public; user-declared). Inline: retail expands it in the OnCreate callers (base ctor with priority 50 and a zeroed CSoundPair, then
+    // the vtable 0x01263024) and keeps a COMDAT copy at 0x00906A80. Needs engine/CSoundPair.h and engine/CThingCreatureBase.h.
+    CCreatureAction_LeapBack(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatActionBase(creature, target, 50, CSoundPair()) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_LeapBack) == 0x114);
+FABLE_STATIC_ASSERT_AT(55, sizeof(CCreatureAction_LeapBack) == 0x114);   // pinned at its old line (BEH44 uK1)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_LeapBack {

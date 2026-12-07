@@ -1,0 +1,82 @@
+9066c0:	sub    esp,0x10
+9066c3:	push   ebx
+9066c4:	push   esi
+9066c5:	push   edi
+9066c6:	xor    ebx,ebx
+9066c8:	push   0x118
+9066cd:	mov    esi,ecx
+9066cf:	mov    DWORD PTR [esp+0x10],ebx
+9066d3:	mov    DWORD PTR [esp+0x14],ebx
+9066d7:	call   0xbfea1a
+9066dc:	mov    edi,eax
+9066de:	add    esp,0x4
+9066e1:	cmp    edi,ebx
+9066e3:	je     0x90670e
+9066e5:	mov    ecx,DWORD PTR [esi+0x20]
+9066e8:	mov    edx,DWORD PTR [esi+0x1c]
+9066eb:	lea    eax,[esp+0x14]
+9066ef:	push   eax
+9066f0:	push   0x96
+9066f5:	push   ecx
+9066f6:	push   edx
+9066f7:	mov    ecx,edi
+9066f9:	mov    DWORD PTR [esp+0x24],ebx
+9066fd:	mov    DWORD PTR [esp+0x28],ebx
+906701:	call   0x857f30
+906706:	mov    DWORD PTR [edi],0x1262edc
+90670c:	jmp    0x906710
+90670e:	xor    edi,edi
+906710:	push   edi
+906711:	lea    ecx,[esp+0x10]
+906715:	call   0x905fd0
+90671a:	lea    eax,[esp+0xc]
+90671e:	push   eax
+90671f:	mov    ecx,esi
+906721:	call   0x8b0b10
+906726:	push   0x118
+90672b:	call   0xbfea1a
+906730:	mov    edi,eax
+906732:	add    esp,0x4
+906735:	cmp    edi,ebx
+906737:	je     0x906762
+906739:	mov    edx,DWORD PTR [esi+0x20]
+90673c:	mov    eax,DWORD PTR [esi+0x1c]
+90673f:	lea    ecx,[esp+0x14]
+906743:	push   ecx
+906744:	push   0x96
+906749:	push   edx
+90674a:	push   eax
+90674b:	mov    ecx,edi
+90674d:	mov    DWORD PTR [esp+0x24],ebx
+906751:	mov    DWORD PTR [esp+0x28],ebx
+906755:	call   0x857f30
+90675a:	mov    DWORD PTR [edi],0x1262edc
+906760:	jmp    0x906764
+906762:	xor    edi,edi
+906764:	push   edi
+906765:	lea    ecx,[esp+0x10]
+906769:	call   0x905fd0
+90676e:	lea    ecx,[esp+0xc]
+906772:	push   ecx
+906773:	mov    ecx,esi
+906775:	call   0x8b0b10
+90677a:	mov    ecx,esi
+90677c:	call   0x8b0650
+906781:	mov    eax,DWORD PTR [esp+0x10]
+906785:	cmp    eax,ebx
+906787:	je     0x9067a6
+906789:	dec    DWORD PTR [eax]
+90678b:	mov    eax,DWORD PTR [esp+0x10]
+90678f:	cmp    DWORD PTR [eax],ebx
+906791:	jne    0x9067a6
+906793:	mov    ecx,DWORD PTR [eax+0x8]
+906796:	call   DWORD PTR [eax+0x4]
+906799:	mov    edx,DWORD PTR [esp+0x10]
+90679d:	push   edx
+90679e:	call   0xbfe9bc
+9067a3:	add    esp,0x4
+9067a6:	pop    edi
+9067a7:	pop    esi
+9067a8:	pop    ebx
+9067a9:	add    esp,0x10
+9067ac:	ret

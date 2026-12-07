@@ -1,0 +1,4 @@
+692450:	mov    eax,ds:0x13ba8b4
+692455:	mov    DWORD PTR [ecx+0x28],eax
+692458:	inc    DWORD PTR ds:0x13ba8b4
+69245e:	ret

@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+009066c0	ACCEPT	?OnCreate@CCombatSequence_BanditAttackMiddle@@UAEXXZ	?OnCreate@CCombatSequence_BanditAttackMiddle@@UAEXXZ	OnCreate port onto the shared headers (uBA route); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00909cb0	ACCEPT	?OnCreate@CCombatSequenceWhisperAttackCombo@@UAEXXZ	?OnCreate@CCombatSequenceWhisperAttackCombo@@UAEXXZ	OnCreate port onto the shared headers (uBA route); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00907840	ACCEPT	?OnCreate@CCombatSequence_TrollDoubleSwipeNonMelee@@UAEXXZ	?OnCreate@CCombatSequence_TrollDoubleSwipeNonMelee@@UAEXXZ	OnCreate port onto the shared headers (uBA route); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00907750	ACCEPT	?OnCreate@CCombatSequence_TrollDoubleSwipe@@UAEXXZ	?OnCreate@CCombatSequence_TrollDoubleSwipe@@UAEXXZ	OnCreate port onto the shared headers (uBA route); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

@@ -13918,7 +13918,7 @@ address	symbol	status	leaf_given
 008b06b0	?IsSequenceWithActions@CCombatSequenceGeneric@@UBE_NXZ	MATCH	?IsSequenceWithActions@CCombatSequenceGeneric@@UBE_NXZ
 008b06e0	?GetFramesToPredictTargetPosition@CCombatSequenceGeneric@@MBEJXZ	RELOCATION_MATCH	?GetFramesToPredictTargetPosition@CCombatSequenceGeneric@@MBEJXZ
 008b0700	?GetName@CCombatSequenceGeneric@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetName@CCombatSequenceGeneric@@UBE?AVCCharString@@XZ
-008b0750	?IsNextActionInSequenceStrikeAction@CCombatSequenceBase_Retail@@QAE_NXZ	MATCH	IsNextActionInSequenceStrikeAction
+008b0750	?IsNextActionInSequenceStrikeAction@CCombatSequenceBase@@QBE_NXZ	MATCH	?IsNextActionInSequenceStrikeAction@CCombatSequenceBase@@QBE_NXZ
 008b14c0	?Get@T@@QAEHXZ	MATCH	sub_008b14c0
 008b2140	?Move_CountedPointer_008b2140@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	RELOCATION_MATCH	Move_CountedPointer_008b2140
 008b2290	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
@@ -16027,7 +16027,7 @@ address	symbol	status	leaf_given
 009062a0	?OnCreate@CCombatSequence_BanditAttackSide@@UAEXXZ	RELOCATION_MATCH	OnCreate
 00906330	?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ
 00906380	?OnCreate@CCombatSequence_BanditUnblockableAttack@@QAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_BanditUnblockableAttack@@QAEXXZ
-009064b0	?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@QAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@QAEXXZ
+009064b0	?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_NonInterruptableBoxStrafe@@UAEXXZ
 00906630	?OnCreate@CCombatSequence_BanditAttackFar@@UAEXXZ	RELOCATION_MATCH	OnCreate
 009067b0	?OnCreate@CCombatSequence_BanditAttackNear@@UAEXXZ	RELOCATION_MATCH	OnCreate
 00906a80	??0CCreatureAction_LeapBack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_LeapBack@
@@ -16123,7 +16123,7 @@ address	symbol	status	leaf_given
 00908750	?Clone@CCreatureAction_TrollAngryGroundPound@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_TrollAngryGroundPound@@UBEPAVCCreatureActionBase@@XZ
 00908780	?OnCreate@CCombatSequence_VillagerAttack@@UAEXXZ	RELOCATION_MATCH	OnCreate
 009088d0	?OnCreate@CCombatSequence_VillagerStepIn@@UAEXXZ	RELOCATION_MATCH	OnCreate
-00908a20	?OnCreate@CCombatSequence_VillagerCombo@@QAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_VillagerCombo@@QAEXXZ
+00908a20	?OnCreate@CCombatSequence_VillagerCombo@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_VillagerCombo@@UAEXXZ
 00908b50	?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ
 00908c80	?OnCreate@CCombatSequence_VillagerNearAttack@@UAEXXZ	RELOCATION_MATCH	OnCreate
 00908da0	?IsValid@CCombatSequence_BattleCharge_Retail@@UAE_NXZ	RELOCATION_MATCH	IsValid
@@ -16141,7 +16141,7 @@ address	symbol	status	leaf_given
 00909780	?IsValid@CCombatSequence_WillPhysicalShield@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_WillPhysicalShield@@UBE_NXZ
 00909830	?IsValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ
 009098e0	?IsValid@CCombatSequence_WillForcePush@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_WillForcePush@@UBE_NXZ
-00909ba0	?OnCreate@CCombatSequenceWhisperAdvance@@QAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequenceWhisperAdvance@@QAEXXZ
+00909ba0	?OnCreate@CCombatSequenceWhisperAdvance@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequenceWhisperAdvance@@UAEXXZ
 00909da0	?OnCreate@CCombatSequenceWhisperAttack360@@UAEXXZ	RELOCATION_MATCH	OnCreate
 00909fd0	?OnCreate@CCombatSequenceWhisperStrikeStrafeBack@@UAEXXZ	RELOCATION_MATCH	OnCreate
 0090a4c0	?OnCreate@CCombatSequenceUnblockableFacing@@UAEXXZ	RELOCATION_MATCH	OnCreate
@@ -27818,7 +27818,7 @@ address	symbol	status	leaf_given
 0072c3c0	?OnSetInLimbo@CTCSpecialAbilities@@UAEX_N@Z	RELOCATION_MATCH	?OnSetInLimbo@CTCSpecialAbilities@@UAEX_N@Z
 00733ee0	?IsMeleeFlourishValid@CTCCombat@@QBE_NXZ	RELOCATION_MATCH	
 008444a0	?PerformAction@CCreatureAction_KickCreature@@UAEXXZ	RELOCATION_MATCH	
-008b0780	?GetNextActionInSequence@CCombatSequenceBase_Retail@@QAEPAVCCombatActionBase@@XZ	RELOCATION_MATCH	
+008b0780	?GetNextActionInSequence@CCombatSequenceBase@@QAEPAVCCombatActionBase@@XZ	RELOCATION_MATCH	?GetNextActionInSequence@CCombatSequenceBase@@QAEPAVCCombatActionBase@@XZ
 009061e0	?OnCreate@CCombatSequence_BanditAdvanceFar@@UAEXXZ	RELOCATION_MATCH	
 00937d20	?IsRunnable@CAIStateGroup_MinionReactToUnconsciousPerson@@UAE_NXZ	RELOCATION_MATCH	
 00954190	?OnActivate@CAIStateGroup_MazeTutorialBattle@@UAEXXZ	RELOCATION_MATCH	
@@ -29294,3 +29294,13 @@ address	symbol	status	leaf_given
 00865e20	?FinishAction@CCombatAction_GenericResponseToDecapitation@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCombatAction_GenericResponseToDecapitation@@UAEXXZ
 008c3f00	?FinishAction@CCreatureAction_ScorpionKingDeath@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_ScorpionKingDeath@@UAEXXZ
 008cc330	??1CModeSummonerSummon@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeSummonerSummon@NCreatureMode@@UAE@XZ
+009068a0	?OnCreate@CCombatSequence_BanditIdleNear@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_BanditIdleNear@@UAEXXZ
+00906940	?OnCreate@CCombatSequence_BanditIdleMiddle@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_BanditIdleMiddle@@UAEXXZ
+009069e0	?OnCreate@CCombatSequence_BanditBoast@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_BanditBoast@@UAEXXZ
+0090a0b0	?OnCreate@CCombatSequenceWhisperBoast@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequenceWhisperBoast@@UAEXXZ
+0090a150	?OnCreate@CCombatSequenceWhisperIdles@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequenceWhisperIdles@@UAEXXZ
+009066c0	?OnCreate@CCombatSequence_BanditAttackMiddle@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_BanditAttackMiddle@@UAEXXZ
+00907750	?OnCreate@CCombatSequence_TrollDoubleSwipe@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_TrollDoubleSwipe@@UAEXXZ
+00907840	?OnCreate@CCombatSequence_TrollDoubleSwipeNonMelee@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_TrollDoubleSwipeNonMelee@@UAEXXZ
+00909cb0	?OnCreate@CCombatSequenceWhisperAttackCombo@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequenceWhisperAttackCombo@@UAEXXZ
+00692450	?ReinitialiseActionID@CCreatureActionBase@@QAEXXZ	RELOCATION_MATCH	?ReinitialiseActionID@CCreatureActionBase@@QAEXXZ

@@ -5166,6 +5166,7 @@ address	set	witnessed_by_other_row	symbol
 00d37470	fablewin	n	?GetParentScript@CFH_Villager@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ
 00d37cd0	fablewin	n	?GetParentScript@CFH_MemorialCutsceneMarker@CQ_FireHeartScript@NScript@@UBEPAVCScriptBase@@XZ
 00d38ca0	fablewin	n	?SuspendableProcess@?$CActiveEntityScript@VCQ_FireHeartScript@NScript@@@@UAEXXZ
+00d38f30	fablewin	y	??0?$vector@JV?$allocator@J@std@@@std@@QAE@I@Z
 00d3b390	fablewin	n	??0CQ_GuildTrainingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00d3bbe0	fablewin	n	?SuspendableProcess@?$CSpawnedFunc@VCQ_GuildTrainingScript@NScript@@@@UAEXXZ
 00d3c8e0	fablewin	n	?GetEntityScriptName@?$CEntityScriptBinding@VCQ_GuildTrainingScript@NScript@@@@UBEABVCCharString@@XZ
@@ -6933,6 +6934,7 @@ address	set	witnessed_by_other_row	symbol
 01239abc	egod	y	??_7CThing@@6B@
 0123a024	egod	y	??_7CTCRotate@@6B@
 0123a364	egod	y	??_7CTCUndeadSoul@@6B@
+0123a3e0	egod	y	??_7CBase@NHeroInformationScreens@@6B@
 0123a54c	egod	y	??_7CTCMeshAutomaticEntityCreator@@6B@
 0123a61c	egod	y	??_7CBuyHouseDef@@6B@
 0123a69c	egod	y	??_7CWifeDef@@6B@
