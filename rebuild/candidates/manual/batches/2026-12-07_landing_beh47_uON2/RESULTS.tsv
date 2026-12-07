@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00906d20	ACCEPT	?OnCreate@CCombatSequence_BanditKingBackOff@@UAEXXZ	?OnCreate@CCombatSequence_BanditKingBackOff@@UAEXXZ	port onto the shared CCombatSequence / action headers (uON2, nf303); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00906db0	ACCEPT	?OnCreate@CCombatSequence_BanditKingAdvance@@UAEXXZ	?OnCreate@CCombatSequence_BanditKingAdvance@@UAEXXZ	port onto the shared CCombatSequence / action headers (uON2, nf303); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0090a550	ACCEPT	?OnCreate@CCombatSequence_WillForcePush@@UAEXXZ	?OnCreate@CCombatSequence_WillForcePush@@UAEXXZ	port onto the shared CCombatSequence / action headers (uON2, nf303); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

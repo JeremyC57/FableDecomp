@@ -29,14 +29,19 @@ public:
     virtual bool IsToEvadeAllHits() const;                                // slot 45 0x008B86C0 ?IsToEvadeAllHits@CCreatureAction_LeapLong@@UBE_NXZ
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x008B86B0 ?IsToFaceTargetAtStart@CCreatureAction_LeapLong@@UBE_NXZ
     virtual bool IsToRetainSafeDistance() const;                          // slot 81 0x008B86D0 ?IsToRetainSafeDistance@CCreatureAction_LeapLong@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_LEAPLONG_CTOR
+    // Opt-in (agent BEH47, 2026-12-07, run uON1): declaration only, no layout change. Ego_r.pdb (0x008F0F10) + FableWin.pdb (0x029FD6B0)
+    // ??0CCreatureAction_LeapLong@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared).
+    CCreatureAction_LeapLong(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008B8190
+#endif
 public:
     bool          Landed;                                    // +0x114
     unsigned char _pad_0x115[0x3];                           // +0x115
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_LeapLong) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_LeapLong, Landed) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_LeapLong, _pad_0x115) == 0x115);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CCreatureAction_LeapLong) == 0x118);   // pinned at its old line (BEH47)
+FABLE_STATIC_ASSERT_AT(38, offsetof(CCreatureAction_LeapLong, Landed) == 0x114);   // pinned at its old line (BEH47)
+FABLE_STATIC_ASSERT_AT(39, offsetof(CCreatureAction_LeapLong, _pad_0x115) == 0x115);   // pinned at its old line (BEH47)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_LeapLong {

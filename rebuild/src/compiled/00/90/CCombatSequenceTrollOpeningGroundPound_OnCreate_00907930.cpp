@@ -1,72 +1,65 @@
-// CCombatSequence_TrollOpeningGroundPound::OnCreate() -- clear the +0x28 word, queue a new CCombatAction_00908000(owner, target) through a counted pointer, then run the base OnCreate
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00907930, 137 bytes (incl. padding).
-// Callees: operator new 0x00BFEA1A, action constructor 0x00908000, CCountedPointer::Reset 0x00905FD0,
-//          AddAction 0x008B0B10, base OnCreate 0x008B0650, operator delete 0x00BFE9BC.
-//
-// Shape: the landed CCombatSequence_TrollRockPursue (0x00907BE0) counted-pointer OnCreate preceded
-// by a body store `m_28 = 0` (the sequence's own word right after the 0x28-byte base, scheduled
-// between `push 0x114` and the counted pointer's zero stores). The two-argument action constructor
-// @ 0x00908000 (manifest label CCombatAction_StabThing, propagated) takes the owner (+0x1c) and the
-// target (+0x20). Counted pointer: default-constructed, assigned through Reset, released inline.
-// The engine header for the sequence only carries a flattened base blob, so it is modelled locally.
-class CThingCreatureBase;
-class CThing;
-
-struct SCountBlock {
-    long m_references;                      // +0
-    void (__fastcall* m_pfnDestroy)(void*); // +4
-    void* m_pObject;                        // +8
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-};
-
-struct CCombatAction_00908000 : CCombatActionBase {
-    unsigned char _body[0x110];             // sizeof = 0x114
-    CCombatAction_00908000(CThingCreatureBase* owner, CThing* target);   // 0x00908000
-};
-
-struct CCountedPointer {
-    CCombatActionBase* m_pObject;           // +0
-    SCountBlock* m_pCount;                  // +4
-    CCountedPointer() : m_pObject(0), m_pCount(0) { }
-    CCountedPointer& operator=(CCombatActionBase* object) { Reset(object); return *this; }
-    void Reset(CCombatActionBase* object);  // 0x00905FD0
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-struct CCombatSequenceBase_008b0650 {
-    virtual void v00();
-    unsigned char _pad[0x18];
-    CThingCreatureBase* m_pOwner;           // +0x1c
-    CThing* m_pTarget;                      // +0x20
-    unsigned char _pad24[4];
-    void AddAction(const CCountedPointer& action);   // 0x008B0B10
-    virtual void OnCreate();                // 0x008B0650
-};
-
-struct CCombatSequence_TrollOpeningGroundPound : CCombatSequenceBase_008b0650 {
-    long m_poundState;                      // +0x28 cleared on create
-    virtual void OnCreate();
-};
+// CCombatSequence_TrollOpeningGroundPound::OnCreate() -- clear WFNextHappen, then queue a new CCreatureAction_TrollAngryGroundPound for the sequence's creature and target, then the base OnCreate
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00907930, 137 bytes, thiscall, plain `ret`.
+// Leaf: ?OnCreate@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ
+// Identity (proven): slot 1 (OnCreate) of CCombatSequence_TrollOpeningGroundPound vftable 0x012797BC; Ego_r.pdb + FableWin.pdb ?OnCreate@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ (the row's landed Leaf).
+// Callees: operator new 0x00BFEA1A; CCreatureAction_TrollAngryGroundPound ctor 0x00908000 (FableWin reference form (one PDB); new _CTOR); CCountedPointer<CCombatActionBase>::Reset 0x00905FD0,
+//   ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z 0x008B0B10, ?OnCreate@CCombatSequenceBase@@UAEXXZ 0x008B0650, the count block's deleter and operator delete 0x00BFE9BC.
+// Port (agent BEH47, 2026-12-07, run uON4; landing beh46 ruling 1, nf303): onto the shared headers (the BEH46 uOC route) -- engine/CCombatSequence_TrollOpeningGroundPound.h (_VIRTUAL_MODEL)
+//   over engine/CCombatSequenceBase.h (FABLE_RETAIL_CCOMBATSEQUENCEBASE + _ACCESSORS: the protected FableWin.pdb GetCreature / GetTarget references and PushAction),
+//   engine/CCombatAction.h and engine/CCreatureAction_TrollAngryGroundPound.h.
+//   Was: the row-local CCombatAction_00908000 / CCombatAction_StabThing / CCombatSequenceBase_008b0650 / CCountedPointer models (made-up binders ?AddAction@CCombatSequenceBase_008b0650@@QAEXABUCCountedPointer@@@Z,
+//   ?OnCreate@CCombatSequenceBase_008b0650@@UAEXXZ, ?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z, the pointer-form action ctor binder).
+// Pick-any: FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA makes the emitted ReleaseData<CCombatActionBase> copy symeq to its owner 0x0085A640.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_CLASS
+#define FABLE_RETAIL_CCREATUREACTION_TROLLANGRYGROUNDPOUND_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_TROLLANGRYGROUNDPOUND_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the pick-any ReleaseData<CCombatActionBase> COMDAT then equals its owner row 0x0085A640
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLOPENINGGROUNDPOUND_VIRTUAL_MODEL
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_TrollAngryGroundPound.h"
+#include "engine/CCombatAction.h"
+#include "engine/CCombatSequence_TrollOpeningGroundPound.h"
 
 void CCombatSequence_TrollOpeningGroundPound::OnCreate()
 {
-    m_poundState = 0;
-    CCountedPointer action;
-    action = new CCombatAction_00908000(m_pOwner, m_pTarget);
-    AddAction(action);
-    CCombatSequenceBase_008b0650::OnCreate();
+    WFNextHappen = 0;
+    CCombatAction action;
+    action.CreatureAction.Reset(new CCreatureAction_TrollAngryGroundPound(GetCreature(), GetTarget()));
+    PushAction(action);
+    CCombatSequenceBase::OnCreate();
 }

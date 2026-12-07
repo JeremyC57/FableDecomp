@@ -27,10 +27,15 @@ public:
     virtual bool IsBlockable() const;                                     // slot 29 0x00907420 ?IsBlockable@CCreatureAction_FodderUnblockablePrimaryAttack@@UBE_NXZ
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x00907410 ?IsToFaceTargetAtStart@CCreatureAction_FodderUnblockablePrimaryAttack@@UBE_NXZ
     virtual bool IsToRetainSafeDistance() const;                          // slot 81 0x00907400 ?IsToRetainSafeDistance@CCreatureAction_FodderUnblockablePrimaryAttack@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_FODDERUNBLOCKABLEPRIMARYATTACK_CTOR
+    // Opt-in (agent BEH47, 2026-12-07, run uON1): declaration only, no layout change. FableWin.pdb (0x02B40570; one PDB, used as proven)
+    // ??0CCreatureAction_FodderUnblockablePrimaryAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (public; user-declared).
+    CCreatureAction_FodderUnblockablePrimaryAttack(CThingCreatureBase& creature, CThing& target);   // 0x009073A0
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_FodderUnblockablePrimaryAttack) == 0x114);
+FABLE_STATIC_ASSERT_AT(33, sizeof(CCreatureAction_FodderUnblockablePrimaryAttack) == 0x114);   // pinned at its old line (BEH47)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_FodderUnblockablePrimaryAttack {

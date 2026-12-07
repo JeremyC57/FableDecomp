@@ -47,10 +47,15 @@ public:
     virtual bool IsVitalStrike() const;                                   // slot 18 0x006F5830 ?IsVitalStrike@CCreatureAction_InterruptableFarAttack@@UBE_NXZ
     virtual bool IsKnockdownStrike() const;                               // slot 19 0x006F5840 ?IsKnockdownStrike@CCreatureAction_InterruptableFarAttack@@UBE_NXZ
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F5850 ?IsToFaceTargetAtStart@CCreatureAction_InterruptableFarAttack@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEFARATTACK_CTOR
+    // Opt-in (agent BEH47, 2026-12-07, run uON4): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven)
+    // ??0CCreatureAction_InterruptableFarAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (public; user-declared). The ctor row's landed self is still the pointer form (NAME_FIXES lead).
+    CCreatureAction_InterruptableFarAttack(CThingCreatureBase& creature, CThing& target);   // 0x00906B40
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_InterruptableFarAttack) == 0x114);
+FABLE_STATIC_ASSERT_AT(53, sizeof(CCreatureAction_InterruptableFarAttack) == 0x114);   // pinned at its old line (BEH47)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_InterruptableFarAttack {

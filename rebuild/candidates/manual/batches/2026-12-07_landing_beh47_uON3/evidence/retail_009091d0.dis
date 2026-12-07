@@ -1,0 +1,81 @@
+9091d0:	sub    esp,0xc
+9091d3:	push   ebx
+9091d4:	push   esi
+9091d5:	xor    ebx,ebx
+9091d7:	push   edi
+9091d8:	mov    DWORD PTR [esp+0xc],ebx
+9091dc:	push   0x118
+9091e1:	mov    esi,ecx
+9091e3:	mov    DWORD PTR [esp+0x14],ebx
+9091e7:	mov    DWORD PTR [esp+0x18],ebx
+9091eb:	call   0xbfea1a
+9091f0:	mov    edi,eax
+9091f2:	add    esp,0x4
+9091f5:	test   edi,edi
+9091f7:	je     0x909225
+9091f9:	push   0xffffffff
+9091fb:	push   0x12801d0
+909200:	lea    ecx,[esp+0x14]
+909204:	call   0x99ebf0
+909209:	mov    eax,DWORD PTR [esi+0x20]
+90920c:	mov    ecx,DWORD PTR [esi+0x1c]
+90920f:	mov    ebx,0x1
+909214:	push   ebx
+909215:	lea    edx,[esp+0x10]
+909219:	push   edx
+90921a:	push   eax
+90921b:	push   ecx
+90921c:	mov    ecx,edi
+90921e:	call   0x8b7f80
+909223:	jmp    0x909227
+909225:	xor    eax,eax
+909227:	push   eax
+909228:	lea    ecx,[esp+0x14]
+90922c:	call   0x905fd0
+909231:	test   bl,0x1
+909234:	je     0x90923f
+909236:	lea    ecx,[esp+0xc]
+90923a:	call   0x99eae0
+90923f:	lea    eax,[esp+0x10]
+909243:	push   eax
+909244:	mov    ecx,esi
+909246:	call   0x8b0b10
+90924b:	push   0x11c
+909250:	call   0xbfea1a
+909255:	add    esp,0x4
+909258:	test   eax,eax
+90925a:	je     0x90926b
+90925c:	mov    ecx,DWORD PTR [esi+0x1c]
+90925f:	push   0x2
+909261:	push   ecx
+909262:	mov    ecx,eax
+909264:	call   0x8bb450
+909269:	jmp    0x90926d
+90926b:	xor    eax,eax
+90926d:	push   eax
+90926e:	lea    ecx,[esp+0x14]
+909272:	call   0x905fd0
+909277:	lea    ecx,[esp+0x10]
+90927b:	push   ecx
+90927c:	mov    ecx,esi
+90927e:	call   0x8b0b10
+909283:	mov    ecx,esi
+909285:	call   0x8b0650
+90928a:	mov    eax,DWORD PTR [esp+0x14]
+90928e:	test   eax,eax
+909290:	pop    edi
+909291:	pop    esi
+909292:	pop    ebx
+909293:	je     0x9092b3
+909295:	dec    DWORD PTR [eax]
+909297:	mov    eax,DWORD PTR [esp+0x8]
+90929b:	cmp    DWORD PTR [eax],0x0
+90929e:	jne    0x9092b3
+9092a0:	mov    ecx,DWORD PTR [eax+0x8]
+9092a3:	call   DWORD PTR [eax+0x4]
+9092a6:	mov    edx,DWORD PTR [esp+0x8]
+9092aa:	push   edx
+9092ab:	call   0xbfe9bc
+9092b0:	add    esp,0x4
+9092b3:	add    esp,0xc
+9092b6:	ret

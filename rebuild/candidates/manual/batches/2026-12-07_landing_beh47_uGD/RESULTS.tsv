@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00906f20	ACCEPT	?CCreatureAction_BanditKingBackOff_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BanditKingBackOff@@HI@Z	??_GCCreatureAction_BanditKingBackOff@@UAEPAXI@Z	port + respell of the made-up ??_G self to the compiler member (uGD); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00906f00	ACCEPT	?CCreatureAction_BanditKingAdvance_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BanditKingAdvance@@HI@Z	??_GCCreatureAction_BanditKingAdvance@@UAEPAXI@Z	port + respell of the made-up ??_G self to the compiler member (uGD); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008ae260	ACCEPT	?CCreatureAction_ForcePushInto_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ForcePushInto@@HI@Z	??_GCCreatureAction_ForcePushInto@@UAEPAXI@Z	port + respell of the made-up ??_G self to the compiler member (uGD); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

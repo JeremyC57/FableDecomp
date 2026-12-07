@@ -1,75 +1,63 @@
-// CCombatSequenceWhisperAttack360::OnCreate() -- counted pointer to a new CCombatAction_0090a700(m_1c, m_20) (0x114 bytes) added through AddAction @ 0x008B0B10, then the base OnCreate @ 0x008B0650; the temporary is released inline
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00909DA0, oracle length 130 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  sub esp,8 ; push esi ; push 0x114 ; mov esi,ecx ; mov dword ptr [esp+8],0 ; mov dword ptr [esp+0Ch],0 ; call operator new ; add esp,4 ; test eax,eax ; je Z ; mov ecx,[esi+0x20] ; mov edx,[esi+0x1c] ; push ecx ; push edx ; mov ecx,eax ; call CCombatAction_0090a700::CCombatAction_0090a700 ; jmp J ; Z: xor eax,eax ; J: push eax ; lea ecx,[esp+8] ; call CCountedPointer::Reset ; lea eax,[esp+4] ; push eax ; mov ecx,esi ; call AddAction ; mov ecx,esi ; call CCombatSequenceBase_008b0650::OnCreate ; mov eax,[esp+8] ; test eax,eax ; pop esi ; je E ; dec dword ptr [eax] ; mov eax,[esp+4] ; cmp dword ptr [eax],0 ; jne E ; mov ecx,[eax+8] ; call [eax+4] ; mov ecx,[esp+4] ; push ecx ; call operator delete ; add esp,4 ; E: add esp,8 ; ret
-// Virtual OnCreate of a combat sequence: a new CCombatAction_0090a700 (0x114 bytes, constructor @ 0x0090A700
-// over the sequence's two pointer members at +0x1c and +0x20) is wrapped in a counted
-// pointer -- default-constructed (both fields zeroed, the stores scheduled before the
-// allocation) and assigned through the out-of-line Reset @ 0x00905FD0, which allocates the
-// count block -- handed to AddAction @ 0x008B0B10 (its label
-// `std::vector::push_back` is propagated: the callee also bumps a count at +8), and the base
-// OnCreate @ 0x008B0650 runs (its manifest label is propagated). The temporary's destructor is
-// inlined: decrement the block's count and, at zero, call its destroy function with the object
-// in ecx and delete the block; the stores nulling a dead local are elided. The sequence class
-// is this body's manifest module; the action class is named by its constructor when the label
-// is unique. One of 18 bodies of this shape.
-class CThingCreatureBase;
-class CThing;
-
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-};
-
-struct CCombatAction_0090a700 : CCombatActionBase {
-    unsigned char _body[0x110];        // sizeof(CCombatAction_0090a700) = 0x114
-    CCombatAction_0090a700(CThingCreatureBase* owner, CThing* target);   // 0x0090A700
-};
-
-struct CCountedPointer {
-    CCombatActionBase* m_pObject;          // +0
-    SCountBlock* m_pCount;                 // +4
-    CCountedPointer() : m_pObject(0), m_pCount(0) { }
-    CCountedPointer& operator=(CCombatActionBase* object) { Reset(object); return *this; }
-    void Reset(CCombatActionBase* object); // 0x00905FD0
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-struct CCombatSequenceBase_008b0650 {
-    virtual void v00();
-    unsigned char _pad[0x18];
-    CThingCreatureBase* m_1c;               // +0x1c owner
-    CThing* m_20;                           // +0x20 target
-    void AddAction(const CCountedPointer& action);   // 0x008B0B10
-    virtual void OnCreate();               // 0x008B0650
-};
-
-struct CCombatSequenceWhisperAttack360 : CCombatSequenceBase_008b0650 {
-    virtual void OnCreate();
-};
+// CCombatSequenceWhisperAttack360::OnCreate() -- queue a new CCreatureAction_MidAttack360 for the sequence's creature and target, then the base OnCreate
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00909DA0, 130 bytes, thiscall, plain `ret`.
+// Leaf: ?OnCreate@CCombatSequenceWhisperAttack360@@UAEXXZ
+// Identity (proven): slot 1 (OnCreate) of CCombatSequenceWhisperAttack360 vftable 0x01279E4C; Ego_r.pdb + FableWin.pdb ?OnCreate@CCombatSequenceWhisperAttack360@@UAEXXZ (the row's landed Leaf).
+// Callees: operator new 0x00BFEA1A; CCreatureAction_MidAttack360 ctor 0x0090A700 (Ego_r + FableWin reference form; the NEW hand-written header); CCountedPointer<CCombatActionBase>::Reset 0x00905FD0,
+//   ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z 0x008B0B10, ?OnCreate@CCombatSequenceBase@@UAEXXZ 0x008B0650, the count block's deleter and operator delete 0x00BFE9BC.
+// Port (agent BEH47, 2026-12-07, run uON4; landing beh46 ruling 1, nf303): onto the shared headers (the BEH46 uOC route) -- engine/CCombatSequenceWhisperAttack360.h (_VIRTUAL_MODEL)
+//   over engine/CCombatSequenceBase.h (FABLE_RETAIL_CCOMBATSEQUENCEBASE + _ACCESSORS: the protected FableWin.pdb GetCreature / GetTarget references and PushAction),
+//   engine/CCombatAction.h and engine/CCreatureAction_MidAttack360.h.
+//   Was: the row-local CCombatAction_0090a700 / CCombatSequenceBase_008b0650 / CCountedPointer models (made-up binders ?AddAction@CCombatSequenceBase_008b0650@@QAEXABUCCountedPointer@@@Z,
+//   ?OnCreate@CCombatSequenceBase_008b0650@@UAEXXZ, ?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z, the pointer-form action ctor binder).
+// Pick-any: FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA makes the emitted ReleaseData<CCombatActionBase> copy symeq to its owner 0x0085A640.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_MIDATTACK360_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_MIDATTACK360_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the pick-any ReleaseData<CCombatActionBase> COMDAT then equals its owner row 0x0085A640
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERATTACK360_VIRTUAL_MODEL
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_MidAttack360.h"
+#include "engine/CCombatAction.h"
+#include "engine/CCombatSequenceWhisperAttack360.h"
 
 void CCombatSequenceWhisperAttack360::OnCreate()
 {
-    CCountedPointer action;                // zeroed before the allocation (GOTCHAS: ctor-argument form zeroes after)
-    action = new CCombatAction_0090a700(m_1c, m_20);
-    AddAction(action);
-    CCombatSequenceBase_008b0650::OnCreate();
+    CCombatAction action;
+    action.CreatureAction.Reset(new CCreatureAction_MidAttack360(GetCreature(), GetTarget()));
+    PushAction(action);
+    CCombatSequenceBase::OnCreate();
 }

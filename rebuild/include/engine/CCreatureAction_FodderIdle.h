@@ -24,10 +24,15 @@ public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00907640 ?Clone@CCreatureAction_FodderIdle@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008B6790 ?Initialise@CCreatureAction_FodderIdle@@UAEXXZ
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x00907520 ?IsToFaceTarget@CCreatureAction_FodderIdle@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_FODDERIDLE_CTOR
+    // Opt-in (agent BEH47, 2026-12-07, run uON1): declaration only, no layout change. FableWin.pdb (0x02B40B50; one PDB, used as proven)
+    // ??0CCreatureAction_FodderIdle@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (public; user-declared).
+    CCreatureAction_FodderIdle(CThingCreatureBase& creature, CThing& target);   // 0x009074C0
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_FodderIdle) == 0x114);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_FodderIdle) == 0x114);   // pinned at its old line (BEH47)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_FodderIdle {

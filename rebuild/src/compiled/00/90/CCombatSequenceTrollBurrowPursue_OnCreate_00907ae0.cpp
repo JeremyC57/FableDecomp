@@ -1,72 +1,64 @@
-// CCombatSequence_TrollBurrowPursue::OnCreate() -- queue a new CCombatAction_00908160(owner) through a counted pointer, then run the base OnCreate
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00907AE0, 126 bytes (incl. padding).
-// Callees: operator new 0x00BFEA1A, action constructor 0x00908160, CCountedPointer::Reset 0x00905FD0,
-//          AddAction 0x008B0B10, base OnCreate 0x008B0650, operator delete 0x00BFE9BC.
-//
-// Shape: the landed CCombatSequence_TrollRockPursue (0x00907BE0) counted-pointer OnCreate, with a
-// one-argument action constructor (0x00908160, its manifest label CCreatureAction_BattleChargeTurnLeft
-// is propagated over identical bodies) that takes only the sequence owner at +0x1c. The counted
-// pointer is default-constructed (both zero stores scheduled before the allocation), assigned through
-// the out-of-line Reset, passed to AddAction by reference, and released inline (count decrement,
-// destroy function with the object in ecx, delete of the count block). The engine header for the
-// sequence only carries a flattened base blob, so the class is modelled locally.
-// The owner is read through an inline const accessor (GetOwner): the plain member read gives the
-// same instructions but colours the AddAction argument edx and the delete argument eax (retail: eax, ecx).
-class CThingCreatureBase;
-
-struct SCountBlock {
-    long m_references;                      // +0
-    void (__fastcall* m_pfnDestroy)(void*); // +4
-    void* m_pObject;                        // +8
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-};
-
-struct CCombatAction_00908160 : CCombatActionBase {
-    unsigned char _body[0x110];             // sizeof = 0x114
-    CCombatAction_00908160(CThingCreatureBase* owner);   // 0x00908160
-};
-
-struct CCountedPointer {
-    CCombatActionBase* m_pObject;           // +0
-    SCountBlock* m_pCount;                  // +4
-    CCountedPointer() : m_pObject(0), m_pCount(0) { }
-    CCountedPointer& operator=(CCombatActionBase* object) { Reset(object); return *this; }
-    void Reset(CCombatActionBase* object);  // 0x00905FD0
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-struct CCombatSequenceBase_008b0650 {
-    virtual void v00();
-    unsigned char _pad[0x18];
-    CThingCreatureBase* m_pOwner;           // +0x1c
-    void* m_pTarget;                        // +0x20
-    CThingCreatureBase* GetOwner() const { return m_pOwner; }
-    void AddAction(const CCountedPointer& action);   // 0x008B0B10
-    virtual void OnCreate();                // 0x008B0650
-};
-
-struct CCombatSequence_TrollBurrowPursue : CCombatSequenceBase_008b0650 {
-    virtual void OnCreate();
-};
+// CCombatSequence_TrollBurrowPursue::OnCreate() -- queue a new CCreatureAction_TrollTunnel for the sequence's creature, then the base OnCreate
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00907AE0, 126 bytes, thiscall, plain `ret`.
+// Leaf: ?OnCreate@CCombatSequence_TrollBurrowPursue@@UAEXXZ
+// Identity (proven): slot 1 (OnCreate) of CCombatSequence_TrollBurrowPursue vftable 0x0127985C; Ego_r.pdb + FableWin.pdb ?OnCreate@CCombatSequence_TrollBurrowPursue@@UAEXXZ (the row's landed Leaf).
+// Callees: operator new 0x00BFEA1A; CCreatureAction_TrollTunnel ctor 0x00908160 (FableWin reference form (one PDB); new _CTOR); CCountedPointer<CCombatActionBase>::Reset 0x00905FD0,
+//   ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z 0x008B0B10, ?OnCreate@CCombatSequenceBase@@UAEXXZ 0x008B0650, the count block's deleter and operator delete 0x00BFE9BC.
+// Port (agent BEH47, 2026-12-07, run uON4; landing beh46 ruling 1, nf303): onto the shared headers (the BEH46 uOC route) -- engine/CCombatSequence_TrollBurrowPursue.h (_VIRTUAL_MODEL)
+//   over engine/CCombatSequenceBase.h (FABLE_RETAIL_CCOMBATSEQUENCEBASE + _ACCESSORS: the protected FableWin.pdb GetCreature / GetTarget references and PushAction),
+//   engine/CCombatAction.h and engine/CCreatureAction_TrollTunnel.h.
+//   Was: the row-local CCombatAction_00908160 / CCombatSequenceBase_008b0650 / CCountedPointer models (made-up binders ?AddAction@CCombatSequenceBase_008b0650@@QAEXABUCCountedPointer@@@Z,
+//   ?OnCreate@CCombatSequenceBase_008b0650@@UAEXXZ, ?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z, the pointer-form action ctor binder).
+// Pick-any: FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA makes the emitted ReleaseData<CCombatActionBase> copy symeq to its owner 0x0085A640.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_CLASS
+#define FABLE_RETAIL_CCREATUREACTION_TROLLTUNNEL_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_TROLLTUNNEL_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the pick-any ReleaseData<CCombatActionBase> COMDAT then equals its owner row 0x0085A640
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLBURROWPURSUE_VIRTUAL_MODEL
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_TrollTunnel.h"
+#include "engine/CCombatAction.h"
+#include "engine/CCombatSequence_TrollBurrowPursue.h"
 
 void CCombatSequence_TrollBurrowPursue::OnCreate()
 {
-    CCountedPointer action;
-    action = new CCombatAction_00908160(GetOwner());
-    AddAction(action);
-    CCombatSequenceBase_008b0650::OnCreate();
+    CCombatAction action;
+    action.CreatureAction.Reset(new CCreatureAction_TrollTunnel(GetCreature()));
+    PushAction(action);
+    CCombatSequenceBase::OnCreate();
 }

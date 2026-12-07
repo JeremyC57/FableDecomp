@@ -1,0 +1,4 @@
+address	name	evidence
+008ae260	CCreatureAction_ForcePushInto::`scalar_deleting_destructor'	Landed self (PDB), landing_beh47_uGD
+00906f00	CCreatureAction_BanditKingAdvance::`scalar_deleting_destructor'	Landed self (PDB), landing_beh47_uGD
+00906f20	CCreatureAction_BanditKingBackOff::`scalar_deleting_destructor'	Landed self (PDB), landing_beh47_uGD

@@ -8,8 +8,13 @@
 class CCreatureAction_MidAttackSide : public CCombatActionBase {
 public:
     CCreatureAction_MidAttackSide();                                   // 0x008B81E0
+#ifdef FABLE_RETAIL_CCREATUREACTION_MIDATTACKSIDE_CTOR
+    // Opt-in (agent BEH47, 2026-12-07, run uON4): declaration only, no layout change. Ego_r.pdb + FableWin.pdb
+    // ??0CCreatureAction_MidAttackSide@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared). The ctor row's landed self is still the pointer form (NAME_FIXES lead).
+    CCreatureAction_MidAttackSide(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008B8200
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_MidAttackSide) == 0x114);
+FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_MidAttackSide) == 0x114);   // pinned at its old line (BEH47)
 #else
 // CCreatureAction_MidAttackSide (new, chunk Q12): RTTI .?AVCCreatureAction_MidAttackSide@@ : CCombatActionBase (ghidra_out/rtti_bases.tsv),
 // no members of its own (Ego_r.pdb 300 bytes = CCombatActionBase; retail 0x114). Initialise is vtable slot 0x0127AB6C's entry

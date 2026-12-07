@@ -1344,6 +1344,7 @@ address	set	witnessed_by_other_row	symbol
 004e7d3e	fablewin	y	?OnItemSelectedInHand@CTCInventoryBase@NInventory@@UAEXAAVCThing@@AA_N@Z
 004e7d41	fablewin	y	?ProcessButtonWhitePressed@CTCInventoryBase@NInventory@@UAEXXZ
 004e7d42	fablewin	y	?ProcessButtonWhiteReleased@CTCInventoryBase@NInventory@@UAEXXZ
+004e7d43	fablewin	y	?ProcessTradeAction@CTCInventoryBase@NInventory@@UAEXXZ
 004e7d44	fablewin	y	?ProcessAugmentAction@CTCInventoryBase@NInventory@@UAEXXZ
 004e7d45	fablewin	y	?ProcessQuestActivateAction@CTCInventoryBase@NInventory@@UAE_NXZ
 004e7d48	fablewin	y	?IncrementQuestCardItemSelection@CTCInventoryBase@NInventory@@UAEXXZ
@@ -1575,7 +1576,11 @@ address	set	witnessed_by_other_row	symbol
 0057953e	fablewin	y	?push_front@?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAEXABVCSliderAnimator@@@Z
 0057955a	fablewin	y	?push_back@?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAEXABVCSliderAnimator@@@Z
 00579842	fablewin	y	??0?$map@W4EHeroAbility@@PAVCComponent@NUISystem@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ
+0057986e	fablewin	y	??0?$map@W4EHeroTrainableStatType@@PAVCComponent@NUISystem@@U?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ
 005799de	fablewin	y	??_G?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@QAEPAXI@Z
+00579b0a	fablewin	y	??0?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ
+0057a0e8	fablewin	y	??0?$map@W4EHeroTrainableStatType@@USExpSpendUndo@@U?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ
+0057a106	fablewin	y	??0?$map@W4EHeroAbility@@USExpSpendUndo@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ
 0057a25d	fablewin	n	?IsComponentSerialisable@CTCInventoryExperience@@UBE_NXZ
 0057a260	fablewin	n	?IsInventoryScreen@CTCInventoryExperience@@UBE_NXZ
 0057a376	fablewin	y	??0CHeroMarriageInfo@@QAE@_K0W4EMarriageState@@_N@Z
@@ -1678,6 +1683,7 @@ address	set	witnessed_by_other_row	symbol
 005f9b1e	fablewin	y	??$sort_heap@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
 005f9b5a	fablewin	y	??$sort_heap@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@@Z
 005f9ea5	fablewin	y	??A?$map@W4EHeroAbility@@PAVCComponent@NUISystem@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAEAAPAVCComponent@NUISystem@@ABW4EHeroAbility@@@Z
+005fa39c	fablewin	y	?OnItemSelected@CTCInventoryAbilities@@UAEXJAA_N@Z
 005fa39f	fablewin	y	?IsComponentSerialisable@CTCInventoryAbilities@@UBE_NXZ
 005fa3a2	fablewin	y	?HasFrameUpdate@CTCInventoryAbilities@@UBE_NXZ
 005fa47d	fablewin	y	?Sort@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEXXZ

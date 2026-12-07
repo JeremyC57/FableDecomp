@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00906d20   RELOCATION_MATCH PASS   OnCreate
+00906db0   RELOCATION_MATCH PASS   OnCreate
+0090a550   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 3
+  00906d20 RELOCATION_MATCH CCombatSequence_BanditKingBackOff::?OnCreate@CCombatSequence_BanditKingBackOff@@UAEXXZ
+  00906db0 RELOCATION_MATCH CCombatSequence_BanditKingAdvance::?OnCreate@CCombatSequence_BanditKingAdvance@@UAEXXZ
+  0090a550 RELOCATION_MATCH CCombatSequence_WillForcePush::?OnCreate@CCombatSequence_WillForcePush@@UAEXXZ

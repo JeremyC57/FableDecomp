@@ -23,10 +23,15 @@ class CCreatureAction_TrollPursue : public CCombatActionBase {
 public:
     virtual void PerformAction();                                         // slot 3 0x008C6050 ?PerformAction@CCreatureAction_TrollPursue@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x009086C0 ?Clone@CCreatureAction_TrollPursue@@UBEPAVCCreatureActionBase@@XZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLPURSUE_CTOR
+    // Opt-in (agent BEH47, 2026-12-07, run uON4): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven)
+    // ??0CCreatureAction_TrollPursue@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared). The ctor row's landed self is still the pointer form (NAME_FIXES lead).
+    CCreatureAction_TrollPursue(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x00908340
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_TrollPursue) == 0x114);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureAction_TrollPursue) == 0x114);   // pinned at its old line (BEH47)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_TrollPursue {

@@ -1,0 +1,43 @@
+907ec0:	sub    esp,0x8
+907ec3:	push   esi
+907ec4:	push   0x114
+907ec9:	mov    esi,ecx
+907ecb:	mov    DWORD PTR [esp+0x8],0x0
+907ed3:	mov    DWORD PTR [esp+0xc],0x0
+907edb:	call   0xbfea1a
+907ee0:	add    esp,0x4
+907ee3:	test   eax,eax
+907ee5:	je     0x907ef8
+907ee7:	mov    ecx,DWORD PTR [esi+0x20]
+907eea:	mov    edx,DWORD PTR [esi+0x1c]
+907eed:	push   ecx
+907eee:	push   edx
+907eef:	mov    ecx,eax
+907ef1:	call   0x908270
+907ef6:	jmp    0x907efa
+907ef8:	xor    eax,eax
+907efa:	push   eax
+907efb:	lea    ecx,[esp+0x8]
+907eff:	call   0x905fd0
+907f04:	lea    eax,[esp+0x4]
+907f08:	push   eax
+907f09:	mov    ecx,esi
+907f0b:	call   0x8b0b10
+907f10:	mov    ecx,esi
+907f12:	call   0x8b0650
+907f17:	mov    eax,DWORD PTR [esp+0x8]
+907f1b:	test   eax,eax
+907f1d:	pop    esi
+907f1e:	je     0x907f3e
+907f20:	dec    DWORD PTR [eax]
+907f22:	mov    eax,DWORD PTR [esp+0x4]
+907f26:	cmp    DWORD PTR [eax],0x0
+907f29:	jne    0x907f3e
+907f2b:	mov    ecx,DWORD PTR [eax+0x8]
+907f2e:	call   DWORD PTR [eax+0x4]
+907f31:	mov    ecx,DWORD PTR [esp+0x4]
+907f35:	push   ecx
+907f36:	call   0xbfe9bc
+907f3b:	add    esp,0x4
+907f3e:	add    esp,0x8
+907f41:	ret

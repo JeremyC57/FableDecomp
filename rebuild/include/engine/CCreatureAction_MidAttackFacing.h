@@ -24,10 +24,15 @@ public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0090A7E0 ?Clone@CCreatureAction_MidAttackFacing@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008B65D0 ?Initialise@CCreatureAction_MidAttackFacing@@UAEXXZ
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x0090A6F0 ?IsToFaceTargetAtStart@CCreatureAction_MidAttackFacing@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_MIDATTACKFACING_CTOR
+    // Opt-in (agent BEH47, 2026-12-07, run uON4): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven)
+    // ??0CCreatureAction_MidAttackFacing@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared). The ctor row's landed self is still the pointer form (NAME_FIXES lead).
+    CCreatureAction_MidAttackFacing(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x0090A690
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_MidAttackFacing) == 0x114);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_MidAttackFacing) == 0x114);   // pinned at its old line (BEH47)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_MidAttackFacing {

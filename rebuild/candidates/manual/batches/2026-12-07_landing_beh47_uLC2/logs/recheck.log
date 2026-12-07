@@ -1,0 +1,9 @@
+addr       parity           behav  name
+008b0ab0   WARN RELOC_NAME: ??$__copy@PAVCCombatAction@@PAV1@H@std@@YIPAVCCombatAction@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z -> 008b25c0 labelled '_global::Move_CountedPointer_008b25c0'
+008b0ab0   WARN RELOC_NAME: ??$__destroy_aux@PAVCCombatAction@@@std@@YIXPAVCCombatAction@@0ABU__false_type@0@@Z -> 008b3010 labelled '_global::DestroyRange_CountedPointer_008b3010'
+008b0ab0   RELOCATION_MATCH PASS   CCombatSequenceBase
+008b0b10   RELOCATION_MATCH PASS   PushAction
+
+WINS: 2
+  008b0ab0 RELOCATION_MATCH CCombatSequenceBase::??0CCombatSequenceBase@@QAE@AAVCThingCreatureBase@@0@Z
+  008b0b10 RELOCATION_MATCH CCombatSequenceBase::?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z

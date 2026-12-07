@@ -28,10 +28,16 @@ public:
     virtual bool IsToEvadeAllHits() const;                                // slot 45 0x009081C0 ?IsToEvadeAllHits@CCreatureAction_TrollTunnel@@UBE_NXZ
 protected:
     virtual bool GetEffectName(CCharString&) const;                       // slot 82 0x009081D0 ?GetEffectName@CCreatureAction_TrollTunnel@@MBE_NAAVCCharString@@@Z
+#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLTUNNEL_CTOR
+public:
+    // Opt-in (agent BEH47, 2026-12-07, run uON4): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven)
+    // ??0CCreatureAction_TrollTunnel@@QAE@AAVCThingCreatureBase@@@Z (public; user-declared). The ctor row's landed self is still the pointer form (NAME_FIXES lead).
+    CCreatureAction_TrollTunnel(CThingCreatureBase& creature);   // 0x00908160
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_TrollTunnel) == 0x114);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CCreatureAction_TrollTunnel) == 0x114);   // pinned at its old line (BEH47)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_TrollTunnel {

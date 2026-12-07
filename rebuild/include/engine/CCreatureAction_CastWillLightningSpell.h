@@ -15,6 +15,12 @@ class CThing;
 class CCreatureAction_CastWillLightningSpell : public CCombatActionBase {
 public:
     CCreatureAction_CastWillLightningSpell(CThingCreatureBase& creature, long level, float secs, CThing& target); // 0x008BCA00
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTWILLLIGHTNINGSPELL_CTOR
+    // Opt-in (agent BEH47, 2026-12-07, run uON4, row 0x00909140): declaration only, no layout change. Ego_r.pdb + FableWin.pdb
+    // ??0CCreatureAction_CastWillLightningSpell@@QAE@AAVCThingCreatureBase@@JM@Z (public; user-declared). The ctor row's landed self is still
+    // ...@@QAE@PAVCThingCreatureBase@@JJ@Z (NAME_FIXES lead: a port, the second parameter is the float the callers push).
+    CCreatureAction_CastWillLightningSpell(CThingCreatureBase& creature, long level, float secs);   // 0x008BC8C0
+#endif
     long Level;
     float Secs;
 protected:
@@ -53,9 +59,9 @@ public:
     float         Secs;                                      // +0x118
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastWillLightningSpell) == 0x11c);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastWillLightningSpell, Level) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastWillLightningSpell, Secs) == 0x118);
+FABLE_STATIC_ASSERT_AT(56, sizeof(CCreatureAction_CastWillLightningSpell) == 0x11c);   // pinned at its old line (BEH47)
+FABLE_STATIC_ASSERT_AT(57, offsetof(CCreatureAction_CastWillLightningSpell, Level) == 0x114);   // pinned at its old line (BEH47)
+FABLE_STATIC_ASSERT_AT(58, offsetof(CCreatureAction_CastWillLightningSpell, Secs) == 0x118);   // pinned at its old line (BEH47)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_CastWillLightningSpell {

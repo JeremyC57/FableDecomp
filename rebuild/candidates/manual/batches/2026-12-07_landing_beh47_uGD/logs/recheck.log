@@ -1,0 +1,12 @@
+addr       parity           behav  name
+008ae260   WARN STANDIN_LEAF ??_GCCreatureAction_ForcePushInto@@UAEPAXI@Z (catalog CCreatureAction_ForcePushInto::`scalar_deleting_destructor'; names another function)
+008ae260   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00906f00   WARN STANDIN_LEAF ??_GCCreatureAction_BanditKingAdvance@@UAEPAXI@Z (catalog CCreatureAction_BanditKingAdvance::`scalar_deleting_destructor'; names another function)
+00906f00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00906f20   WARN STANDIN_LEAF ??_GCCreatureAction_BanditKingBackOff@@UAEPAXI@Z (catalog CCreatureAction_BanditKingBackOff::`scalar_deleting_destructor'; names another function)
+00906f20   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  008ae260 RELOCATION_MATCH CCreatureAction_ForcePushInto::??_GCCreatureAction_ForcePushInto@@UAEPAXI@Z
+  00906f00 RELOCATION_MATCH CCreatureAction_BanditKingAdvance::??_GCCreatureAction_BanditKingAdvance@@UAEPAXI@Z
+  00906f20 RELOCATION_MATCH CCreatureAction_BanditKingBackOff::??_GCCreatureAction_BanditKingBackOff@@UAEPAXI@Z

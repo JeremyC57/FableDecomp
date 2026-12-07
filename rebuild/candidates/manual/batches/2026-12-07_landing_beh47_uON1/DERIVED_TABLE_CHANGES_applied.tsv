@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?Clone@CCreatureAction_BanditKingAdvance@@UBEPAVCCreatureActionBase@@XZ	00906f40	00906db0	HP26 slot witness: ??_7CCreatureAction_BanditKingAdvance@@6B@ slot 11 emitted by landed row 00906db0 (self; target agree_pdb)
+add	?Clone@CCreatureAction_BanditKingBackOff@@UBEPAVCCreatureActionBase@@XZ	00906f70	00906d20	HP26 slot witness: ??_7CCreatureAction_BanditKingBackOff@@6B@ slot 11 emitted by landed row 00906d20 (self; target agree_pdb)
+add	?Clone@CCreatureAction_ForcePushInto@@UBEPAVCCreatureActionBase@@XZ	008ae2f0	0090a550	HP26 slot witness: ??_7CCreatureAction_ForcePushInto@@6B@ slot 11 emitted by landed row 0090a550 (self; target agree_pdb)

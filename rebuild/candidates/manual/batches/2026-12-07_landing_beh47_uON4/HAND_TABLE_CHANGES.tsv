@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z	00905fd0	009062a0 -> 00906050	agent BEH47 uON4: the old witness (ported here) no longer emits it; 7 landed rows outside the 27 still do (object census: 00906050 009067b0 009079c0 00907d00 00909e30 00909fd0 0090a1f0), new witness 00906050 (landed source unchanged). Not an nf303 line (0x00905FD0 is CCountedPointer<CCombatActionBase>::Reset)

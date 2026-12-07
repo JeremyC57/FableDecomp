@@ -1,70 +1,63 @@
-// CCombatSequence_WillLightning::OnCreate() -- queue a new CCreatureAction_CastWillLightningSpell(owner, 2, 2.0f) through a counted pointer, then run the base OnCreate
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00909140, 133 bytes (incl. padding).
-// Callees: operator new 0x00BFEA1A, CCreatureAction_CastWillLightningSpell ctor 0x008BC8C0,
-//          CCountedPointer::Reset 0x00905FD0, AddAction 0x008B0B10, base OnCreate 0x008B0650,
-//          operator delete 0x00BFE9BC.
-//
-// Shape: the landed counted-pointer OnCreate family (CCombatSequence_TrollRockPursue 0x00907BE0).
-// The 0x11C-byte action takes (owner, long, float) per its manifest prototype; the float 2.0f is
-// pushed as the immediate 0x40000000. Counted pointer default-constructed, assigned through
-// Reset, released inline. The engine header for the sequence only carries a flattened base blob.
-// The owner goes through an inline const accessor: a direct member read colours the AddAction
-// argument edx and the delete argument eax (retail: eax, ecx), as in TrollBurrowPursue 0x00907AE0.
-class CThingCreatureBase;
-
-struct SCountBlock {
-    long m_references;                      // +0
-    void (__fastcall* m_pfnDestroy)(void*); // +4
-    void* m_pObject;                        // +8
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-};
-
-class CCreatureAction_CastWillLightningSpell : public CCombatActionBase { public:
-    unsigned char _body[0x118];             // sizeof = 0x11c
-    CCreatureAction_CastWillLightningSpell(CThingCreatureBase* owner, long level, float duration);   // 0x008BC8C0
-};
-
-struct CCountedPointer {
-    CCombatActionBase* m_pObject;           // +0
-    SCountBlock* m_pCount;                  // +4
-    CCountedPointer() : m_pObject(0), m_pCount(0) { }
-    CCountedPointer& operator=(CCombatActionBase* object) { Reset(object); return *this; }
-    void Reset(CCombatActionBase* object);  // 0x00905FD0
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-struct CCombatSequenceBase_008b0650 {
-    virtual void v00();
-    unsigned char _pad[0x18];
-    CThingCreatureBase* m_pOwner;           // +0x1c
-    void* m_pTarget;                        // +0x20
-    CThingCreatureBase* GetOwner() const { return m_pOwner; }
-    void AddAction(const CCountedPointer& action);   // 0x008B0B10
-    virtual void OnCreate();                // 0x008B0650
-};
-
-struct CCombatSequence_WillLightning : CCombatSequenceBase_008b0650 {
-    virtual void OnCreate();
-};
+// CCombatSequence_WillLightning::OnCreate() -- queue a new CCreatureAction_CastWillLightningSpell for the sequence's creature (level 2, 2 seconds), then the base OnCreate
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00909140, 133 bytes, thiscall, plain `ret`.
+// Leaf: ?OnCreate@CCombatSequence_WillLightning@@UAEXXZ
+// Identity (proven): slot 1 (OnCreate) of CCombatSequence_WillLightning vftable 0x0127A20C; Ego_r.pdb + FableWin.pdb ?OnCreate@CCombatSequence_WillLightning@@UAEXXZ (the row's landed Leaf).
+// Callees: operator new 0x00BFEA1A; CCreatureAction_CastWillLightningSpell ctor 0x008BC8C0 (Ego_r + FableWin reference form (creature, level, secs); new _CTOR in the _MAZE class); CCountedPointer<CCombatActionBase>::Reset 0x00905FD0,
+//   ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z 0x008B0B10, ?OnCreate@CCombatSequenceBase@@UAEXXZ 0x008B0650, the count block's deleter and operator delete 0x00BFE9BC.
+// Port (agent BEH47, 2026-12-07, run uON4; landing beh46 ruling 1, nf303): onto the shared headers (the BEH46 uOC route) -- engine/CCombatSequence_WillLightning.h (_VIRTUAL_MODEL)
+//   over engine/CCombatSequenceBase.h (FABLE_RETAIL_CCOMBATSEQUENCEBASE + _ACCESSORS: the protected FableWin.pdb GetCreature / GetTarget references and PushAction),
+//   engine/CCombatAction.h and engine/CCreatureAction_CastWillLightningSpell.h.
+//   Was: the row-local CCombatSequenceBase_008b0650 / CCountedPointer models (made-up binders ?AddAction@CCombatSequenceBase_008b0650@@QAEXABUCCountedPointer@@@Z,
+//   ?OnCreate@CCombatSequenceBase_008b0650@@UAEXXZ, ?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z).
+// Pick-any: FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA makes the emitted ReleaseData<CCombatActionBase> copy symeq to its owner 0x0085A640.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_CASTWILLLIGHTNINGSPELL_MAZE
+#define FABLE_RETAIL_CCREATUREACTION_CASTWILLLIGHTNINGSPELL_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the pick-any ReleaseData<CCombatActionBase> COMDAT then equals its owner row 0x0085A640
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLLIGHTNING_VIRTUAL_MODEL
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_CastWillLightningSpell.h"
+#include "engine/CCombatAction.h"
+#include "engine/CCombatSequence_WillLightning.h"
 
 void CCombatSequence_WillLightning::OnCreate()
 {
-    CCountedPointer action;
-    action = new CCreatureAction_CastWillLightningSpell(GetOwner(), 2, 2.0f);
-    AddAction(action);
-    CCombatSequenceBase_008b0650::OnCreate();
+    CCombatAction action;
+    action.CreatureAction.Reset(new CCreatureAction_CastWillLightningSpell(GetCreature(), 2, 2.0f));
+    PushAction(action);
+    CCombatSequenceBase::OnCreate();
 }

@@ -16,8 +16,13 @@
 class CCombatSequence_WillForcePushLongRange : public CCombatSequenceBase {
 public:
     virtual bool IsValid() const;                                        // 0x00909A00
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE_ONCREATE
+    // Opt-in (agent BEH47, 2026-12-07, run uON3, row 0x00909520): declaration only, no layout change, no new slot (overrides CCombatSequenceBase's
+    // slot 1). Ego_r.pdb + FableWin.pdb ?OnCreate@CCombatSequence_WillForcePushLongRange@@UAEXXZ (public virtual).
+    virtual void OnCreate();                                              // slot 1 0x00909520
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_WillForcePushLongRange) == 0x28);
+FABLE_STATIC_ASSERT_AT(20, sizeof(CCombatSequence_WillForcePushLongRange) == 0x28);   // pinned at its old line (BEH47)
 #else // flattened Ego_r layout (the landed default, unchanged)
 #include <stddef.h>
 #include "rebuild_abi.h"
@@ -34,8 +39,8 @@ struct CCombatSequence_WillForcePushLongRange {
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_WillForcePushLongRange) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CCombatSequence_WillForcePushLongRange, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CCombatSequence_WillForcePushLongRange) == 0x28);   // pinned at its old line (BEH47)
+FABLE_STATIC_ASSERT_AT(38, offsetof(CCombatSequence_WillForcePushLongRange, __vftable) == 0x0);   // pinned at its old line (BEH47)
 
 #endif // FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE
 

@@ -11212,3 +11212,5 @@ line	tag	address	correct_symbol	status	other_spellings
 14194	PRIORITY beh42	008c9670	??_GCCreatureAction_BanditKingAttack@@UAEPAXI@Z	closed	
 14203	PRIORITY beh47	00863110	??_ECModeStandBase@@UAEPAXI@Z	no_binding	
 14214	PRIORITY def38	0056eef6	?v00@CTCInventoryExperience@@WBDA@AEXXZ	open	?GetScreenName@CTCInventoryExperience@@UBE?AVCWideString@@XZ
+14215	PRIORITY def39	005bfa44	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@ABEXAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@_N@Z	open	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@QBEXAAUCItemVector@@_N@Z || ?GetAllNonEmptyInventoryItems@CTCInventoryBase_Retail@@QAEXAAUCItemVector@@_N@Z || GetAllNonEmptyInventoryItems
+14216	PRIORITY def39	0137ee78	?ItemIndex@CInputProcessQuickAccessItems@@0JA	open	?g_QuickAccessChargeSlot@@3JA || ?g_quickAccessChargeItem_0137ee78@@3JA

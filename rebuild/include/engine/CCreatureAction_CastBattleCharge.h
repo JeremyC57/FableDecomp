@@ -9,6 +9,11 @@
 class CCreatureAction_CastBattleCharge : public CCombatActionBase {
 public:
     CCreatureAction_CastBattleCharge();                                   // 0x008CE3C0
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_CTOR
+    // Opt-in (agent BEH47, 2026-12-07, run uON3, row 0x00909070): declaration only, no layout change. Ego_r.pdb (0x00905760) + FableWin.pdb (0x029F96F0)
+    // ??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJ@Z (public; user-declared), out of line at 0x008CE290.
+    CCreatureAction_CastBattleCharge(CThingCreatureBase& creature, CThing& target, bool is_z_targetting, long level);   // 0x008CE290
+#endif
     bool Override;
     C3DVector Dir;
     float Distance;

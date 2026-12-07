@@ -1,82 +1,69 @@
-// CCombatSequence_WillForcePushLongRange::OnCreate() -- queue the force-push "into" combat animation and the force-push release cast, then the base OnCreate
+// CCombatSequence_WillForcePushLongRange::OnCreate() -- queue the force-push "into" combat animation and a level-1 CCreatureAction_CastWillForceSpell with its release animation, then the base OnCreate
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00909520, 276 bytes, thiscall, plain `ret`.
 // Leaf: ?OnCreate@CCombatSequence_WillForcePushLongRange@@UAEXXZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00909520, 288 bytes (incl. int3 padding).
-// Callees: operator new 0x00BFEA1A, CCharString(const char*, long) 0x0099EBF0, ~CCharString 0x0099EAE0,
-//          CCreatureAction_PlayCombatAnimation(owner, target, const CCharString&, bool) 0x008B7F80 (0x118 bytes),
-//          CCreatureAction_CastWillForceSpell(owner, long, bool, const CCharString&) 0x008BB200 (0x11c bytes),
-//          CCountedPointer::Reset 0x00905FD0, AddAction 0x008B0B10, base OnCreate 0x008B0650,
-//          operator delete 0x00BFE9BC.
-// Shape: same as 0x009079C0 TrollProjectileAttack: the CCharString argument is an implicit conversion inside
-// the new-expression, constructed only when operator new succeeded, so VC7.1 tracks it with flag bits in
-// ebx (`mov ebx,1` doubles as the `true` argument: `push ebx`). Owner/target are read through inline const
-// getters. Strings: "ST_FORCE_PUSH_INTO" (0x012801A0), "ST_FORCE_PUSH_RELEASE" (0x01280B8C).
-class CThingCreatureBase;
-class CThing;
-
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);  // 0x0099EBF0
-    ~CCharString();                              // 0x0099EAE0
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-    unsigned char _body[0x110];
-};
-class CCreatureAction_PlayCombatAnimation : public CCombatActionBase { public:
-    unsigned char _body2[4];                // sizeof 0x118
-    CCreatureAction_PlayCombatAnimation(CThingCreatureBase& owner, CThingCreatureBase& target, const CCharString& anim, bool flag); // 0x008B7F80
-};
-class CCreatureAction_CastWillForceSpell : public CCombatActionBase { public:
-    unsigned char _body2[8];                // sizeof 0x11c
-    CCreatureAction_CastWillForceSpell(CThingCreatureBase& owner, long level, bool flag, const CCharString& anim);   // Ego_r + FableWin AAV // 0x008BB200
-};
-
-struct SCountBlock {
-    long m_references;
-    void (__fastcall* m_pfnDestroy)(void*);
-    void* m_pObject;
-};
-struct CCountedPointer {
-    CCombatActionBase* m_pObject;
-    SCountBlock* m_pCount;
-    CCountedPointer() : m_pObject(0), m_pCount(0) { }
-    CCountedPointer& operator=(CCombatActionBase* object) { Reset(object); return *this; }
-    void Reset(CCombatActionBase* object);  // 0x00905FD0
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-class CCombatSequenceBase { public:
-    virtual void v00();
-    unsigned char _pad[0x18];
-    CThingCreatureBase* m_pCreature;        // +0x1c
-    CThingCreatureBase* m_pTarget;          // +0x20
-    CThingCreatureBase* GetCreature() const { return m_pCreature; }
-    CThingCreatureBase* GetTarget() const { return m_pTarget; }
-    void AddAction(const CCountedPointer& action);   // 0x008B0B10
-    virtual void OnCreate();                // 0x008B0650
-};
-struct CCombatSequence_WillForcePushLongRange : CCombatSequenceBase {
-    virtual void OnCreate();
-};
+// Identity (proven): slot 1 (OnCreate) of CCombatSequence_WillForcePushLongRange vftable 0x0127A30C; Ego_r.pdb + FableWin.pdb ?OnCreate@CCombatSequence_WillForcePushLongRange@@UAEXXZ (the row's landed Leaf).
+// Callees: operator new 0x00BFEA1A; CCreatureAction_PlayCombatAnimation ctor 0x008B7F80 (Ego_r + FableWin, landed in the reference form); CCreatureAction_CastWillForceSpell ctor 0x008BB200 (Ego_r 0x008F3720 + FableWin 0x02A164E0, landed in the reference form; the header _CLASS declaration); CCountedPointer<CCombatActionBase>::Reset 0x00905FD0,
+//   ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z 0x008B0B10, ?OnCreate@CCombatSequenceBase@@UAEXXZ 0x008B0650, the count block's deleter and operator delete 0x00BFE9BC.
+// Port (agent BEH47, 2026-12-07, run uON3; landing beh46 ruling 1, nf303): onto the shared headers (the BEH46 uOC route) -- engine/CCombatSequence_WillForcePushLongRange.h (the existing FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE class + the new declaration-only _ONCREATE)
+//   over engine/CCombatSequenceBase.h (FABLE_RETAIL_CCOMBATSEQUENCEBASE + _ACCESSORS: the protected FableWin.pdb GetCreature / GetTarget references and PushAction),
+//   engine/CCombatAction.h and engine/CCreatureAction_PlayCombatAnimation.h, engine/CCreatureAction_CastWillForceSpell.h.
+//   Was: the row-local CCombatSequenceBase / CCountedPointer / action models (made-up binder ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z for PushAction,
+//   and the other row-local stand-ins wsweep lists in the run README).
+// Pick-any: FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA makes the emitted ReleaseData<CCombatActionBase> copy symeq to its owner 0x0085A640.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_PLAYCOMBATANIMATION
+#define FABLE_RETAIL_JACK_STAGE2_UPDATE
+#define FABLE_RETAIL_CCREATUREACTION_CASTWILLFORCESPELL_CLASS
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the pick-any ReleaseData<CCombatActionBase> COMDAT then equals its owner row 0x0085A640
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE_ONCREATE
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_PlayCombatAnimation.h"
+#include "engine/CCreatureAction_CastWillForceSpell.h"
+#include "engine/CCombatAction.h"
+#include "engine/CCombatSequenceBase.h"
+#include "engine/CCombatSequence_WillForcePushLongRange.h"
 
 void CCombatSequence_WillForcePushLongRange::OnCreate()
 {
-    CCountedPointer action;
-    action = new CCreatureAction_PlayCombatAnimation(*GetCreature(), *GetTarget(), "ST_FORCE_PUSH_INTO", true);
-    AddAction(action);
-    action = new CCreatureAction_CastWillForceSpell(*GetCreature(), 1, true, "ST_FORCE_PUSH_RELEASE");
-    AddAction(action);
+    CCombatAction action;
+    action.CreatureAction.Reset(new CCreatureAction_PlayCombatAnimation(GetCreature(), GetTarget(), "ST_FORCE_PUSH_INTO", true));
+    PushAction(action);
+    action.CreatureAction.Reset(new CCreatureAction_CastWillForceSpell(GetCreature(), 1, true, "ST_FORCE_PUSH_RELEASE"));
+    PushAction(action);
     CCombatSequenceBase::OnCreate();
 }

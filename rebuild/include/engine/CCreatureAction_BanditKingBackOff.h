@@ -24,10 +24,16 @@ public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00906F70 ?Clone@CCreatureAction_BanditKingBackOff@@UBEPAVCCreatureActionBase@@XZ
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x00906C40 ?IsToFaceTarget@CCreatureAction_BanditKingBackOff@@UBE_NXZ
     virtual float GetIsToFaceTargetCone() const;                          // slot 78 0x00906C50 ?GetIsToFaceTargetCone@CCreatureAction_BanditKingBackOff@@UBEMXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGBACKOFF_INLINE_CTOR
+    // Opt-in (agent BEH47, 2026-12-07, run uON2): no layout change. FableWin.pdb only (one PDB; 0x02B3FC50) ??0CCreatureAction_BanditKingBackOff@@QAE@AAVCThingCreatureBase@@0@Z
+    // (public; two parameters, so user-declared). Inline: retail expands it in CCombatSequence_BanditKingBackOff::OnCreate (the out-of-line
+    // CCreatureAction_StrafeBackward ctor, then the vtable 0x0128DA6C). Needs FABLE_RETAIL_CCREATUREACTION_STRAFEBACKWARD_CTOR (the base ctor's declaration).
+    CCreatureAction_BanditKingBackOff(CThingCreatureBase& creature, CThingCreatureBase& target) : CCreatureAction_StrafeBackward(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BanditKingBackOff) == 0x114);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_BanditKingBackOff) == 0x114);   // pinned at its old line (BEH47)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BanditKingBackOff {

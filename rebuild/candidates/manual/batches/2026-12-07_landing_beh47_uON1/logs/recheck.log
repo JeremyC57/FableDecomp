@@ -1,0 +1,23 @@
+addr       parity           behav  name
+009070e0   RELOCATION_MATCH PASS   OnCreate
+00907170   RELOCATION_MATCH PASS   OnCreate
+00907200   RELOCATION_MATCH PASS   OnCreate
+00907290   RELOCATION_MATCH PASS   OnCreate
+009076c0   RELOCATION_MATCH PASS   OnCreate
+00908780   RELOCATION_MATCH PASS   OnCreate
+009088d0   RELOCATION_MATCH PASS   OnCreate
+00908e00   RELOCATION_MATCH PASS   OnCreate
+00908e90   RELOCATION_MATCH PASS   OnCreate
+00908fe0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 10
+  009070e0 RELOCATION_MATCH CCombatSequence_FodderMainAttack::?OnCreate@CCombatSequence_FodderMainAttack@@UAEXXZ
+  00907170 RELOCATION_MATCH CCombatSequence_FodderUnblockableMainAttack::?OnCreate@CCombatSequence_FodderUnblockableMainAttack@@UAEXXZ
+  00907200 RELOCATION_MATCH CCombatSequence_FodderSecondaryAttack::?OnCreate@CCombatSequence_FodderSecondaryAttack@@UAEXXZ
+  00907290 RELOCATION_MATCH CCombatSequence_FodderCombatIdle::?OnCreate@CCombatSequence_FodderCombatIdle@@UAEXXZ
+  009076c0 RELOCATION_MATCH CCombatSequence_TrollRockShuffleBack::?OnCreate@CCombatSequence_TrollRockShuffleBack@@UAEXXZ
+  00908780 RELOCATION_MATCH CCombatSequence_VillagerAttack::?OnCreate@CCombatSequence_VillagerAttack@@UAEXXZ
+  009088d0 RELOCATION_MATCH CCombatSequence_VillagerStepIn::?OnCreate@CCombatSequence_VillagerStepIn@@UAEXXZ
+  00908e00 RELOCATION_MATCH CCombatSequenceWhisperLunge::?OnCreate@CCombatSequenceWhisperLunge@@UAEXXZ
+  00908e90 RELOCATION_MATCH CCombatSequenceWhisperTooCloseLeapBack::?OnCreate@CCombatSequenceWhisperTooCloseLeapBack@@UAEXXZ
+  00908fe0 RELOCATION_MATCH CCombatSequenceWhisperSortYourselfOut::?OnCreate@CCombatSequenceWhisperSortYourselfOut@@UAEXXZ

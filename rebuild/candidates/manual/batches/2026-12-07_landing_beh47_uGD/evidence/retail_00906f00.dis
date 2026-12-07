@@ -1,0 +1,11 @@
+906f00:	push   esi
+906f01:	mov    esi,ecx
+906f03:	call   0x62e900
+906f08:	test   BYTE PTR [esp+0x8],0x1
+906f0d:	je     0x906f18
+906f0f:	push   esi
+906f10:	call   0xbfe9bc
+906f15:	add    esp,0x4
+906f18:	mov    eax,esi
+906f1a:	pop    esi
+906f1b:	ret    0x4

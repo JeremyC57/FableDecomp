@@ -1,0 +1,76 @@
+909070:	sub    esp,0xc
+909073:	push   ebx
+909074:	push   ebp
+909075:	push   esi
+909076:	mov    esi,ecx
+909078:	mov    ecx,DWORD PTR ds:0x13b86a0
+90907e:	push   edi
+90907f:	call   0x4167c8
+909084:	mov    DWORD PTR [esi+0x28],eax
+909087:	mov    eax,DWORD PTR [esi+0x1c]
+90908a:	mov    ecx,DWORD PTR [eax+0x70]
+90908d:	lea    edx,[esp+0x10]
+909091:	xor    ebp,ebp
+909093:	push   edx
+909094:	xor    ebx,ebx
+909096:	mov    DWORD PTR [esp+0x14],ebp
+90909a:	call   0x8e3240
+90909f:	test   al,al
+9090a1:	mov    edi,DWORD PTR [esp+0x10]
+9090a5:	je     0x9090aa
+9090a7:	mov    ebx,DWORD PTR [edi+0x48]
+9090aa:	push   0x130
+9090af:	mov    DWORD PTR [esp+0x18],ebp
+9090b3:	mov    DWORD PTR [esp+0x1c],ebp
+9090b7:	call   0xbfea1a
+9090bc:	add    esp,0x4
+9090bf:	cmp    eax,ebp
+9090c1:	je     0x9090da
+9090c3:	mov    edx,DWORD PTR [esi+0x20]
+9090c6:	mov    edi,DWORD PTR [esi+0x1c]
+9090c9:	push   ebx
+9090ca:	push   ebp
+9090cb:	push   edx
+9090cc:	push   edi
+9090cd:	mov    ecx,eax
+9090cf:	call   0x8ce290
+9090d4:	mov    edi,DWORD PTR [esp+0x10]
+9090d8:	jmp    0x9090dc
+9090da:	xor    eax,eax
+9090dc:	push   eax
+9090dd:	lea    ecx,[esp+0x18]
+9090e1:	call   0x905fd0
+9090e6:	lea    eax,[esp+0x14]
+9090ea:	push   eax
+9090eb:	mov    ecx,esi
+9090ed:	call   0x8b0b10
+9090f2:	mov    ecx,esi
+9090f4:	call   0x8b0650
+9090f9:	mov    eax,DWORD PTR [esp+0x18]
+9090fd:	cmp    eax,ebp
+9090ff:	je     0x90911e
+909101:	dec    DWORD PTR [eax]
+909103:	mov    eax,DWORD PTR [esp+0x18]
+909107:	cmp    DWORD PTR [eax],ebp
+909109:	jne    0x90911e
+90910b:	mov    ecx,DWORD PTR [eax+0x8]
+90910e:	call   DWORD PTR [eax+0x4]
+909111:	mov    ecx,DWORD PTR [esp+0x18]
+909115:	push   ecx
+909116:	call   0xbfe9bc
+90911b:	add    esp,0x4
+90911e:	cmp    edi,ebp
+909120:	mov    DWORD PTR [esp+0x14],ebp
+909124:	mov    DWORD PTR [esp+0x18],ebp
+909128:	je     0x909136
+90912a:	dec    DWORD PTR [edi+0x4]
+90912d:	jne    0x909136
+90912f:	mov    edx,DWORD PTR [edi]
+909131:	mov    ecx,edi
+909133:	call   DWORD PTR [edx+0x4]
+909136:	pop    edi
+909137:	pop    esi
+909138:	pop    ebp
+909139:	pop    ebx
+90913a:	add    esp,0xc
+90913d:	ret

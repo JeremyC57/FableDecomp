@@ -32,10 +32,16 @@ public:
     virtual bool IsBlockable() const;                                     // slot 29 0x00908080 ?IsBlockable@CCreatureAction_TrollAngryGroundPound@@UBE_NXZ
 protected:
     virtual bool GetEffectName(CCharString&) const;                       // slot 82 0x00908090 ?GetEffectName@CCreatureAction_TrollAngryGroundPound@@MBE_NAAVCCharString@@@Z
+#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLANGRYGROUNDPOUND_CTOR
+public:
+    // Opt-in (agent BEH47, 2026-12-07, run uON4): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven)
+    // ??0CCreatureAction_TrollAngryGroundPound@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared). The ctor row's landed self is still the pointer form (NAME_FIXES lead).
+    CCreatureAction_TrollAngryGroundPound(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x00908000
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_TrollAngryGroundPound) == 0x114);
+FABLE_STATIC_ASSERT_AT(38, sizeof(CCreatureAction_TrollAngryGroundPound) == 0x114);   // pinned at its old line (BEH47)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_TrollAngryGroundPound {

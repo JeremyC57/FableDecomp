@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00909070   RELOCATION_MATCH PASS   OnCreate
+009091d0   RELOCATION_MATCH PASS   OnCreate
+00909520   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 3
+  00909070 RELOCATION_MATCH CCombatSequence_BattleCharge::?OnCreate@CCombatSequence_BattleCharge@@UAEXXZ
+  009091d0 RELOCATION_MATCH CCombatSequence_WillEnflame::?OnCreate@CCombatSequence_WillEnflame@@UAEXXZ
+  00909520 RELOCATION_MATCH CCombatSequence_WillForcePushLongRange::?OnCreate@CCombatSequence_WillForcePushLongRange@@UAEXXZ

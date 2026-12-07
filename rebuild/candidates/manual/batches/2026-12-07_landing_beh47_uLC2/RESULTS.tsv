@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+008b0ab0	ACCEPT	??0CCombatSequenceBase@@QAE@AAVCThingCreatureBase@@0@Z	??0CCombatSequenceBase@@QAE@AAVCThingCreatureBase@@0@Z	port (BEH45 rows re-gated on BEH47's HEAD; uLC2); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008b0b10	ACCEPT	?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z	?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z	port (BEH45 rows re-gated on BEH47's HEAD; uLC2); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

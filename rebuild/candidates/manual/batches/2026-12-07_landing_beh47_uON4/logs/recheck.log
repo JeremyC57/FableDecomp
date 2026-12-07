@@ -1,0 +1,25 @@
+addr       parity           behav  name
+009062a0   RELOCATION_MATCH PASS   OnCreate
+00906630   RELOCATION_MATCH PASS   OnCreate
+00907930   RELOCATION_MATCH PASS   OnCreate
+00907ae0   RELOCATION_MATCH PASS   OnCreate
+00907b60   RELOCATION_MATCH PASS   OnCreate
+00907be0   RELOCATION_MATCH PASS   OnCreate
+00907c70   RELOCATION_MATCH PASS   OnCreate
+00907ec0   RELOCATION_MATCH PASS   OnCreate
+00909140   RELOCATION_MATCH PASS   OnCreate
+00909da0   RELOCATION_MATCH PASS   OnCreate
+0090a4c0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 11
+  009062a0 RELOCATION_MATCH CCombatSequence_BanditAttackSide::?OnCreate@CCombatSequence_BanditAttackSide@@UAEXXZ
+  00906630 RELOCATION_MATCH CCombatSequence_BanditAttackFar::?OnCreate@CCombatSequence_BanditAttackFar@@UAEXXZ
+  00907930 RELOCATION_MATCH CCombatSequence_TrollOpeningGroundPound::?OnCreate@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ
+  00907ae0 RELOCATION_MATCH CCombatSequence_TrollBurrowPursue::?OnCreate@CCombatSequence_TrollBurrowPursue@@UAEXXZ
+  00907b60 RELOCATION_MATCH CCombatSequence_TrollBurrowPursueNoZone::?OnCreate@CCombatSequence_TrollBurrowPursueNoZone@@UAEXXZ
+  00907be0 RELOCATION_MATCH CCombatSequence_TrollRockPursue::?OnCreate@CCombatSequence_TrollRockPursue@@UAEXXZ
+  00907c70 RELOCATION_MATCH CCombatSequence_TrollRockPursueNoZone::?OnCreate@CCombatSequence_TrollRockPursueNoZone@@UAEXXZ
+  00907ec0 RELOCATION_MATCH CCombatSequence_TrollRockIdle::?OnCreate@CCombatSequence_TrollRockIdle@@UAEXXZ
+  00909140 RELOCATION_MATCH CCombatSequence_WillLightning::?OnCreate@CCombatSequence_WillLightning@@UAEXXZ
+  00909da0 RELOCATION_MATCH CCombatSequenceWhisperAttack360::?OnCreate@CCombatSequenceWhisperAttack360@@UAEXXZ
+  0090a4c0 RELOCATION_MATCH CCombatSequenceUnblockableFacing::?OnCreate@CCombatSequenceUnblockableFacing@@UAEXXZ

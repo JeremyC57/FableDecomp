@@ -24,10 +24,15 @@ public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0097D200 ?Clone@CCreatureAction_VillagerAdvance@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x0097CEB0 ?Initialise@CCreatureAction_VillagerAdvance@@UAEXXZ
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x0097D0F0 ?IsToFaceTarget@CCreatureAction_VillagerAdvance@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_VILLAGERADVANCE_CTOR
+    // Opt-in (agent BEH47, 2026-12-07, run uON1): declaration only, no layout change. Ego_r.pdb (0x009A2BC0) + FableWin.pdb (0x02C752F0)
+    // ??0CCreatureAction_VillagerAdvance@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared).
+    CCreatureAction_VillagerAdvance(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x0097CFF0
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_VillagerAdvance) == 0x114);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_VillagerAdvance) == 0x114);   // pinned at its old line (BEH47)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_VillagerAdvance {
