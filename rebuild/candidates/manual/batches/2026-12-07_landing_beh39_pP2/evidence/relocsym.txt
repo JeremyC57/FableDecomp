@@ -1,0 +1,2 @@
+RELOCSYM 008ffe58 OK relocs ['??0CAIStateGroup_MoveGoodsBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_ThrowLogsOnFire@@6B@']  unreferenced_copies 6 
+RELOCSYM_CHECK OK

@@ -1,0 +1,2 @@
+0090279b	CAIStateGroup_MazeTutorialBattleRespondToLightning	36	?Alloc@CAIStateGroup_MazeTutorialBattleRespondToLightning@@SIPAVCAIStateGroupBase@@XZ	??2@YAPAXI@Z;??0CAIStateGroup_MazeBase@@QAE@XZ;??_7CAIStateGroup_MazeTutorialBattleRespondToLightning@@6B@
+00902a0e	CAIStateGroup_HoverHornetQueenTakeDamage	36	?Alloc@CAIStateGroup_HoverHornetQueenTakeDamage@@SIPAVCAIStateGroupBase@@XZ	??2@YAPAXI@Z;??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ;??_7CAIStateGroup_HoverHornetQueenTakeDamage@@6B@

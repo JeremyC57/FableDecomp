@@ -1,4 +1,5 @@
 // Behaviour test for 0x0097DA40 CAIStateGroupBase::AIAction_CombatPerformActionAndWait (model copy over stub brain/creature).
+// BEH39 uCP: the copy follows the ported body (SetAsPerformAction, GetCreature(), PeekPCurrentAction(), the action by const reference).
 #include <cstdio>
 #ifndef _MSC_VER
 #define __fastcall
@@ -17,6 +18,7 @@ struct CCountedPointer {
 class CBrainOutput { public:
     unsigned long Flags; CCountedPointer PAction; CBaseIntelligentPointer PTarget;
     CBrainOutput() : Flags(0) {}
+    void SetAsPerformAction(const class CCreatureActionBase& action);
 };
 class CCreatureActionBase { public:
     long ID;
@@ -30,6 +32,7 @@ class CThingCreatureBase { public:
     CCreatureActionBase* CurrentAction;
     bool IsFreeToPerformAction(const CCreatureActionBase*) { return g_yields >= g_freeAfter; }
     bool IsPerformingAnyAction() { return CurrentAction != 0; }
+    const CCreatureActionBase* PeekPCurrentAction() const { return CurrentAction; }
 };
 class CAIBrain { public:
     CThing* Creature;
@@ -41,7 +44,8 @@ class CAIBrain { public:
 class CAIStateGroupBase { public:
     CAIBrain* PBrain;
     bool IsStopping() { return ++g_stoppingCalls > g_stopAfter; }
-    long Run(CCreatureActionBase* action, bool stop);
+    CThingCreatureBase& GetCreature() const { return *(CThingCreatureBase*)PBrain->Creature; }
+    long Run(const CCreatureActionBase& action, bool stop);
 };
 static CThingCreatureBase g_creature;
 static int g_postYield = -1;
@@ -54,18 +58,18 @@ void CAIBrain::Yield()
 }
 static void Reset(CCreatureActionBase* current) { g_yields = 0; g_postYield = -1; g_stoppingCalls = 0; g_postedAction = 0; g_postedFlags = 0; g_creature.CurrentAction = current; }
 
-long CAIStateGroupBase::Run(CCreatureActionBase* action, bool stopWhenReplaced)
+void CBrainOutput::SetAsPerformAction(const CCreatureActionBase& action) { Flags |= 8; PAction.Reset(action.Clone()); }
+long CAIStateGroupBase::Run(const CCreatureActionBase& action, bool wait)
 {
     if (IsStopping())
         return 1;
-    long id = action->GetActionID();
+    long id = action.GetActionID();
     CBrainOutput output;
-    output.Flags |= 8;
-    output.PAction.Reset(action->Clone());
+    output.SetAsPerformAction(action);
     PBrain->SetBrainOutput(output);
     PBrain->Yield();
-    while (((CThingCreatureBase*)PBrain->Creature)->IsPerformingAnyAction() && !IsStopping() &&
-           (!stopWhenReplaced || id == ((CThingCreatureBase*)PBrain->Creature)->CurrentAction->GetActionID()))
+    while (GetCreature().IsPerformingAnyAction() && !IsStopping() &&
+           (!wait || id == GetCreature().PeekPCurrentAction()->GetActionID()))
         PBrain->Yield();
     if (IsStopping())
         return 1;
@@ -80,14 +84,14 @@ int main()
     CAIStateGroupBase group; group.PBrain = &brain;
     CCreatureActionBase action; action.ID = 5; CCreatureActionBase other; other.ID = 9;
     Reset(&action); g_performYields = 3; g_freeAfter = 0;
-    if (group.Run(&action, false) != 2 || g_postedFlags != 8 || g_postedAction != &action) return fail(1);
+    if (group.Run(action, false) != 2 || g_postedFlags != 8 || g_postedAction != &action) return fail(1);
     if (g_yields != 4 || g_released != 1) return fail(2);   // one yield after posting, three while performing
     Reset(&action); g_performYields = 10; g_replaceWith = &other; g_replaceAt = 2;
-    if (group.Run(&action, true) != 2 || g_yields != 3 || g_released != 2) return fail(3);   // replaced: stop waiting
+    if (group.Run(action, true) != 2 || g_yields != 3 || g_released != 2) return fail(3);   // replaced: stop waiting
     g_replaceAt = -1;
     Reset(&action); g_stopAfter = 0;
-    if (group.Run(&action, false) != 1 || g_postedAction != 0) return fail(4);   // stopping at once
+    if (group.Run(action, false) != 1 || g_postedAction != 0) return fail(4);   // stopping at once
     g_stopAfter = 1000;
-    std::printf("%s_TEST PASS\n", "0097da40");
+    std::printf("0097da40_TEST PASS\n");
     return 0;
 }

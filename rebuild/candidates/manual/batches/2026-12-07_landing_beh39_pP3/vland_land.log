@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00902e75   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00902e75 RELOCATION_MATCH CAIStateGroup_VersusRockTroll::?Alloc@CAIStateGroup_VersusRockTroll@@SIPAVCAIStateGroupBase@@XZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupVersusRockTroll_Alloc_00902e75

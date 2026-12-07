@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0097da40   RELOCATION_MATCH PASS   AIAction_CombatPerformActionAndWait
+
+WINS: 1
+  0097da40 RELOCATION_MATCH CAIStateGroupBase::?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCombatActionBase@@_N@Z

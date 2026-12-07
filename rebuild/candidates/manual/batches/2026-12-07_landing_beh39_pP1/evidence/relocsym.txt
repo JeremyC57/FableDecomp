@@ -1,0 +1,3 @@
+RELOCSYM 0090279b OK relocs ['??0CAIStateGroup_MazeBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_MazeTutorialBattleRespondToLightning@@6B@']  unreferenced_copies 12 
+RELOCSYM 00902a0e OK relocs ['??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_HoverHornetQueenTakeDamage@@6B@']  unreferenced_copies 16 
+RELOCSYM_CHECK OK

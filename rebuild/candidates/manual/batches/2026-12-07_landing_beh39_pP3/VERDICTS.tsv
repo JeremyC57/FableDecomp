@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00902e75	CAIStateGroup_VersusRockTroll	RELOCATION_MATCH	R1 implicit ctor (both PDBs compiler-generated); VersusEnemyBase base of the landed 0x00902BA2 + its RTTI_DECLS / ONACTIVATE / ONREPLACE opt-ins + new add-only VERSUSROCKTROLL_R1_DECLS	engine/CAIStateGroup_VersusRockTroll.h _R1_DECLS

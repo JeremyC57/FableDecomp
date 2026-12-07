@@ -1,0 +1,3 @@
+008ffe58.obj ??_7CAIStateGroup_ThrowLogsOnFire@@6B@ retail 012899c4 slots 14 OK notes 0
+  0 OK 008ffe7c ??_ECAIStateGroup_ThrowLogsOnFire@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

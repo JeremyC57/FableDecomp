@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0090279b   RELOCATION_MATCH PASS   Alloc
+00902a0e   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  0090279b RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleRespondToLightning::?Alloc@CAIStateGroup_MazeTutorialBattleRespondToLightning@@SIPAVCAIStateGroupBase@@XZ
+  00902a0e RELOCATION_MATCH CAIStateGroup_HoverHornetQueenTakeDamage::?Alloc@CAIStateGroup_HoverHornetQueenTakeDamage@@SIPAVCAIStateGroupBase@@XZ

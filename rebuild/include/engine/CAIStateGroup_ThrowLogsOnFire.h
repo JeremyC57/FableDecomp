@@ -19,6 +19,10 @@
 #include "engine/CAIStateGroup_MoveGoodsBase.h"
 class CThingObject;
 class CAIStateGroup_ThrowLogsOnFire : public CAIStateGroup_MoveGoodsBase {
+#ifdef FABLE_RETAIL_CAISTATEGROUP_THROWLOGSONFIRE_R1_DECLS   // agent BEH39 (row 0x008FFE58 Alloc, R1 implicit ctor): declaration only, no layout change
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                   // 0x008FFE58 ?Alloc@CAIStateGroup_ThrowLogsOnFire@@SIPAVCAIStateGroupBase@@XZ (Ego_r + FableWin)
+#endif
 public:
     virtual bool IsRunnable();                                            // slot 11 0x00917110
     virtual void Update();                                                // slot 12 0x00917130
@@ -26,7 +30,7 @@ private:
     CThingObject* GetPNearestFreeLogPile() const;                         // 0x00917050
     CThingObject* GetPNearestBonfire() const;                             // 0x009170B0
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_ThrowLogsOnFire) == 0x1c);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CAIStateGroup_ThrowLogsOnFire) == 0x1c);
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC

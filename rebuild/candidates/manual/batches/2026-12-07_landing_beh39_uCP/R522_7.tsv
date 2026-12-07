@@ -1,0 +1,2 @@
+run	address	kind	note
+uCP	0097da40	port+respell	row-local models -> shared headers (campfire_types.h CBRAINOUTPUT_ONLY, CAIBrain.h, CAIStateGroupBase.h _COMBATPERFORMACTION, CThingCreatureBase.h _ACTIONQUERY / _ANIMATION, CCreatureActionBase.h _GETACTIONID); self QAEJPAVCCreatureActionBase -> IAE?AW4EAIActionReturn@@ABVCCombatActionBase (Ego_r 0x00848800 + FableWin 0x028923F0)

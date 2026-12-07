@@ -1,0 +1,2 @@
+RELOCSYM 00902e75 OK relocs ['??0CAIStateGroup_VersusEnemyBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_VersusRockTroll@@6B@']  unreferenced_copies 12 
+RELOCSYM_CHECK OK

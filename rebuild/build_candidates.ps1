@@ -411372,6 +411372,34 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00838580_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0090279b'
+        Module = 'CAIStateGroup_MazeTutorialBattleRespondToLightning'
+        Source = '00/90/CAIStateGroupMazeTutorialBattleRespondToLightning_Alloc_0090279b.cpp'
+        TestSource = '00/90/CAIStateGroupMazeTutorialBattleRespondToLightning_Alloc_0090279b_test.cpp'
+        PassPattern = '0090279b_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902a0e'
+        Module = 'CAIStateGroup_HoverHornetQueenTakeDamage'
+        Source = '00/90/CAIStateGroupHoverHornetQueenTakeDamage_Alloc_00902a0e.cpp'
+        TestSource = '00/90/CAIStateGroupHoverHornetQueenTakeDamage_Alloc_00902a0e_test.cpp'
+        PassPattern = '00902a0e_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008ffe58'
+        Module = 'CAIStateGroup_ThrowLogsOnFire'
+        Source = '00/8f/CAIStateGroupThrowLogsOnFire_Alloc_008ffe58.cpp'
+        TestSource = '00/8f/CAIStateGroupThrowLogsOnFire_Alloc_008ffe58_test.cpp'
+        PassPattern = '008ffe58_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902e75'
+        Module = 'CAIStateGroup_VersusRockTroll'
+        Source = '00/90/CAIStateGroupVersusRockTroll_Alloc_00902e75.cpp'
+        TestSource = '00/90/CAIStateGroupVersusRockTroll_Alloc_00902e75_test.cpp'
+        PassPattern = '00902e75_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

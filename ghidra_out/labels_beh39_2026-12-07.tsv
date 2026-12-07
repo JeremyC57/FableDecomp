@@ -1,0 +1,6 @@
+address	name	evidence
+0097da40	CAIStateGroupBase::AIAction_CombatPerformActionAndWait	Landed self (PDB), landing_beh39_uCP
+0090279b	CAIStateGroup_MazeTutorialBattleRespondToLightning::Alloc	Landed new row (PDB), landing_beh39_pP1
+00902a0e	CAIStateGroup_HoverHornetQueenTakeDamage::Alloc	Landed new row (PDB), landing_beh39_pP1
+008ffe58	CAIStateGroup_ThrowLogsOnFire::Alloc	Landed new row (PDB), landing_beh39_pP2
+00902e75	CAIStateGroup_VersusRockTroll::Alloc	Landed new row (PDB), landing_beh39_pP3

@@ -1,0 +1,7 @@
+00902e75.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00902e75.obj ??_7CAIStateGroup_VersusEnemyBase@@6B@ retail 0128cba4 slots 15 OK notes 0
+  0 OK 00901422 ??_ECAIStateGroup_VersusEnemyBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00902e75.obj ??_7CAIStateGroup_VersusRockTroll@@6B@ retail 0128d21c slots 15 OK notes 0
+  0 OK 00902b86 ??_ECAIStateGroup_VersusRockTroll@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

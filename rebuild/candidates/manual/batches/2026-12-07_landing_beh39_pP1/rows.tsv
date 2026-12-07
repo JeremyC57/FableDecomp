@@ -1,0 +1,3 @@
+address	module	name	length
+0090279b	CAIStateGroup_MazeTutorialBattleRespondToLightning	Alloc	36
+00902a0e	CAIStateGroup_HoverHornetQueenTakeDamage	Alloc	36

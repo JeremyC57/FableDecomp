@@ -1,0 +1,101 @@
+  97da40:	sub    esp,0x48
+  97da43:	push   esi
+  97da44:	mov    esi,ecx
+  97da46:	call   0x8fd010
+  97da4b:	test   al,al
+  97da4d:	jne    0x97db28
+  97da53:	push   ebx
+  97da54:	push   ebp
+  97da55:	push   edi
+  97da56:	mov    edi,DWORD PTR [esp+0x5c]
+  97da5a:	mov    ecx,edi
+  97da5c:	call   0x692620
+  97da61:	lea    ecx,[esp+0x10]
+  97da65:	mov    ebp,eax
+  97da67:	call   0x835620
+  97da6c:	mov    ebx,DWORD PTR [esp+0x10]
+  97da70:	mov    eax,DWORD PTR [edi]
+  97da72:	or     ebx,0x8
+  97da75:	mov    ecx,edi
+  97da77:	mov    DWORD PTR [esp+0x10],ebx
+  97da7b:	call   DWORD PTR [eax+0x2c]
+  97da7e:	push   eax
+  97da7f:	lea    ecx,[esp+0x34]
+  97da83:	call   0x668d90
+  97da88:	lea    ecx,[esp+0x10]
+  97da8c:	push   ecx
+  97da8d:	mov    ecx,DWORD PTR [esi+0x4]
+  97da90:	call   0x88b8f0
+  97da95:	mov    ecx,DWORD PTR [esi+0x4]
+  97da98:	mov    edx,DWORD PTR [ecx]
+  97da9a:	call   DWORD PTR [edx+0x8]
+  97da9d:	mov    eax,DWORD PTR [esi+0x4]
+  97daa0:	mov    ecx,DWORD PTR [eax+0x18]
+  97daa3:	call   0x6622a0
+  97daa8:	test   al,al
+  97daaa:	je     0x97daeb
+  97daac:	mov    bl,BYTE PTR [esp+0x60]
+  97dab0:	mov    ecx,esi
+  97dab2:	call   0x8fd010
+  97dab7:	test   al,al
+  97dab9:	jne    0x97daeb
+  97dabb:	test   bl,bl
+  97dabd:	je     0x97dad4
+  97dabf:	mov    ecx,DWORD PTR [esi+0x4]
+  97dac2:	mov    edx,DWORD PTR [ecx+0x18]
+  97dac5:	mov    ecx,DWORD PTR [edx+0x100]
+  97dacb:	call   0x692620
+  97dad0:	cmp    ebp,eax
+  97dad2:	jne    0x97daeb
+  97dad4:	mov    ecx,DWORD PTR [esi+0x4]
+  97dad7:	mov    eax,DWORD PTR [ecx]
+  97dad9:	call   DWORD PTR [eax+0x8]
+  97dadc:	mov    ecx,DWORD PTR [esi+0x4]
+  97dadf:	mov    ecx,DWORD PTR [ecx+0x18]
+  97dae2:	call   0x6622a0
+  97dae7:	test   al,al
+  97dae9:	jne    0x97dab0
+  97daeb:	mov    ecx,esi
+  97daed:	call   0x8fd010
+  97daf2:	test   al,al
+  97daf4:	pop    edi
+  97daf5:	pop    ebp
+  97daf6:	pop    ebx
+  97daf7:	lea    ecx,[esp+0x44]
+  97dafb:	je     0x97db34
+  97dafd:	call   0xa01c10
+  97db02:	mov    eax,DWORD PTR [esp+0x28]
+  97db06:	test   eax,eax
+  97db08:	je     0x97db28
+  97db0a:	dec    DWORD PTR [eax]
+  97db0c:	mov    eax,DWORD PTR [esp+0x28]
+  97db10:	cmp    DWORD PTR [eax],0x0
+  97db13:	jne    0x97db28
+  97db15:	mov    ecx,DWORD PTR [eax+0x8]
+  97db18:	call   DWORD PTR [eax+0x4]
+  97db1b:	mov    edx,DWORD PTR [esp+0x28]
+  97db1f:	push   edx
+  97db20:	call   0xbfe9bc
+  97db25:	add    esp,0x4
+  97db28:	mov    eax,0x1
+  97db2d:	pop    esi
+  97db2e:	add    esp,0x48
+  97db31:	ret    0x8
+  97db34:	call   0xa01c10
+  97db39:	mov    eax,DWORD PTR [esp+0x28]
+  97db3d:	test   eax,eax
+  97db3f:	je     0x97db5f
+  97db41:	dec    DWORD PTR [eax]
+  97db43:	mov    eax,DWORD PTR [esp+0x28]
+  97db47:	cmp    DWORD PTR [eax],0x0
+  97db4a:	jne    0x97db5f
+  97db4c:	mov    ecx,DWORD PTR [eax+0x8]
+  97db4f:	call   DWORD PTR [eax+0x4]
+  97db52:	mov    eax,DWORD PTR [esp+0x28]
+  97db56:	push   eax
+  97db57:	call   0xbfe9bc
+  97db5c:	add    esp,0x4
+  97db5f:	mov    eax,0x2
+  97db64:	pop    esi
+  97db65:	add    esp,0x48
+  97db68:	ret    0x8

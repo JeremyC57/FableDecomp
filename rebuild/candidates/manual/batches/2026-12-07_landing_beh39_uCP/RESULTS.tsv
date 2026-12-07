@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0097da40	ACCEPT	?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@QAEJPAVCCreatureActionBase@@_N@Z	?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCombatActionBase@@_N@Z	port+respell (BEH39 uCP, landing beh38 ruling 3: self ahead of its made-up binders); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

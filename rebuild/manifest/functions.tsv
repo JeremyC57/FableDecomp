@@ -58513,3 +58513,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0062aa70	CWorld::EAControlledCreatureStopSneaking	CWorld	unknown	undefined	0		0			discovered	function_partition							
 0062ab00	CWorld::EAControlledCreatureStartSneaking	CWorld	unknown	undefined	0		0			discovered	function_partition							
 00838580	CThingNoise::ConstructFromParams	CThingNoise	unknown	undefined	0		0			discovered	function_partition							
+008ffe58	CAIStateGroup_ThrowLogsOnFire::Alloc	CAIStateGroup_ThrowLogsOnFire	unknown	undefined	0		0			discovered	function_partition							
+0090279b	CAIStateGroup_MazeTutorialBattleRespondToLightning::Alloc	CAIStateGroup_MazeTutorialBattleRespondToLightning	unknown	undefined	0		0			discovered	function_partition							
+00902a0e	CAIStateGroup_HoverHornetQueenTakeDamage::Alloc	CAIStateGroup_HoverHornetQueenTakeDamage	unknown	undefined	0		0			discovered	function_partition							
+00902e75	CAIStateGroup_VersusRockTroll::Alloc	CAIStateGroup_VersusRockTroll	unknown	undefined	0		0			discovered	function_partition							

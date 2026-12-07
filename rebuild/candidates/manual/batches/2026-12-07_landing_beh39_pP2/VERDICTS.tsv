@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+008ffe58	CAIStateGroup_ThrowLogsOnFire	RELOCATION_MATCH	R1 implicit ctor (both PDBs compiler-generated); preamble of the landed 0x00917110 (VIRTUAL_MODEL) + two add-only opt-ins	engine/CAIStateGroup_ThrowLogsOnFire.h _R1_DECLS; engine/CAIStateGroup_MoveGoodsBase.h _ALLOC_DECLS
