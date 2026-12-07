@@ -1,53 +1,33 @@
-// NEntityEvents::CEventSoldItem::~CEventSoldItem() -- this class's vtable; when the event owns the item (+0x18) and the item at +0x10 is live and not flagged (bit 0 of +0x91), kill it; then the two intelligent pointers at +0x10 / +8 destroyed out of line and the CEventBase vtable
-// Leaf: ??1CEventSoldItem@NEntityEvents@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00811040, length 88 bytes.
-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (three times, on +0x10: out of line each time), CThing::Kill @ 0x004C9B80 (on the item, 0),
-// CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10 twice. Vtables 0x01272378 = NEntityEvents::CEventSoldItem, 0x0124F2C4 = CEventBase (rtti-vtables.tsv).
-// Shape: the ownership byte through al before the vtable store's `je`, the pointer address kept in edi across the three accessor calls; members destroyed in
-// reverse order, the inlined base destructor last.
+// NEntityEvents::CEventSoldItem::~CEventSoldItem() -- when the event is to kill the sold item (KillSoldItem +0x18) and the item (ItemSold +0x10) is alive, kill it; then the two intelligent pointers and the inline CEventBase destructor
+// Leaf: ??1CEventSoldItem@NEntityEvents@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00811040, length 88 bytes. Ego_r.pdb 0x00807160 + FableWin.pdb 0x025A93E0
+//   ??1CEventSoldItem@NEntityEvents@@UAE@XZ (virtual; slot 0 of vtable 0x01272378 is its deleting dtor 0x00811E90).
+// Port + respell (agent BEH35, 2026-12-07): was ??1CEventSoldItem@NEntityEvents@@QAE@XZ on a row-local CEventBase / CBaseIntelligentPointer /
+//   CThing_00811040 model (non-virtual); now engine/NEntityEvents_CEventSoldItem.h (`_VIRTUALS`: the virtual dtor) on NEntityEvents_CEventHitBase.h
+//   (CEventBase under the established FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION branch: the inline empty virtual dtor, retail slot order), the
+//   retail CIntelligentPointer.h, CThing.h (Kill(bool) 0x004C9B80, IsDead +0x91 bit 0) and ThingAlive.h (IS_THING_ALIVE, two GetPItem calls).
+// Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (three times), CThing::Kill 0x004C9B80, ~CBaseIntelligentPointer 0x00A01C10 twice.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
+#define FABLE_RETAIL_NENTITYEVENTS_CEVENTSOLDITEM_VIRTUALS
+#define FABLE_RETAIL_IS_THING_ALIVE
+#include "fable_string.h"
 #include "engine/CThing.h"
-struct CThing_00811040 {
-    unsigned char _pad[0x91];
-    unsigned char m_flags;                         // +0x91
-};
-
-// Naming (NF480 gen, 2026-11-28): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / both PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
-//   0x00A01B50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ (was ?GetPItem@CBaseIntelligentPointer@@QAEPAUCThing_00811040@@XZ)
-class CBaseObject;
-struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
-    virtual void v00();
-    void* m_pItem;                                 // +0x04
-    CBaseObject* GetPItem() const;                      // 0x00A01B50
-    virtual ~CBaseIntelligentPointer();                    // 0x00A01C10
-};
-
-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
-    virtual void v00();
-};
-
-namespace NEntityEvents {
-class CEventBase { public:                                // vtable 0x0124F2C4
-    virtual void v00();
-    long m_eventType;                              // +0x04
-    ~CEventBase() { }
-};
-
-struct CEventSoldItem : CEventBase {                      // vtable 0x01272378
-    CIntelligentPointer m_giver;                   // +0x08
-    CIntelligentPointer m_item;                    // +0x10
-    bool                m_ownsItem;                // +0x18
-    virtual void v00();
-    ~CEventSoldItem();
-};
-}
+#include "engine/CIntelligentPointer.h"
+#include "engine/ThingAlive.h"
+#include "engine/NEntityEvents_CEventSoldItem.h"
 
 NEntityEvents::CEventSoldItem::~CEventSoldItem()
 {
-    if (m_ownsItem) {
-        if (reinterpret_cast<CThing_00811040*>(m_item.GetPItem())) {
-            if (!(reinterpret_cast<CThing_00811040*>(m_item.GetPItem())->m_flags & 1))
-                ((CThing*)(reinterpret_cast<CThing_00811040*>(m_item.GetPItem())))->Kill(0);
-        }
-    }
+    if (KillSoldItem && IS_THING_ALIVE(ItemSold))
+        ItemSold->Kill(false);
 }

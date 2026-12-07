@@ -1,4 +1,5 @@
-// 0096ee90 behaviour test: CAIStateGroup_MeleeCombatNearby::Update (match.cpp body), host stand-ins. C++03, g++ -w.
+// 0096ee90 behaviour test: CAIStateGroup_MeleeCombatNearby::Update (agent BEH35 port: the PDB spellings IsAbleToStrafe const,
+// NCreatureMode::IsAbleToMove(const CThing&) / RemoveMovementBlockingModes(CThing&), RegisterCombatant by reference), host stand-ins. C++03, g++ -w.
 #include <stdio.h>
 #include <string>
 static int g_fail = 0;
@@ -13,11 +14,13 @@ class CThing { public:
     int CombatantFrames;                        // IsInMeleeAsAttacker() true while g_frame < this
     bool Movable;
     bool IsDead() const { return Dead; }
-    bool IsInCombatMode() { return CombatMode; }
+    bool IsAbleToStrafe() const { return CombatMode; }
     bool IsInMeleeAsAttacker() const { return g_frame < CombatantFrames; }
 };
-static bool IsAbleToMove(CThing* thing) { return thing->Movable; }
-static void RemoveMovementBlockingModes(CThing* thing) { thing->Movable = true; logs("unblock"); }
+namespace NCreatureMode {
+static bool IsAbleToMove(const CThing& thing) { return thing.Movable; }
+static void RemoveMovementBlockingModes(CThing& thing) { thing.Movable = true; logs("unblock"); }
+}
 
 struct CBaseIntelligentPointer {
     CThing* m_pItem;
@@ -39,7 +42,7 @@ static bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 }
 class CCombatManager { public:
     CThing* LastCreature; CThing* LastTarget;
-    void RegisterCombatant(CThing* creature, CThing* target, bool flag) { (void)flag; LastCreature = creature; LastTarget = target; logs("register"); }
+    void RegisterCombatant(CThing& creature, CThing& target, bool flag) { (void)flag; LastCreature = &creature; LastTarget = &target; logs("register"); }
 };
 class CWorld { public: CCombatManager* PCombatManager; };
 class CAIBrain { public: CThing* PCreature; };
@@ -74,16 +77,16 @@ void CAIStateGroup_MeleeCombatNearby::Update()
         goto stop;
     {
         AlertAlliesInVicinity();
-        if (!IsAbleToMove(GetCreature()))
-            RemoveMovementBlockingModes(GetCreature());
+        if (!NCreatureMode::IsAbleToMove(*GetCreature()))
+            NCreatureMode::RemoveMovementBlockingModes(*GetCreature());
         if (IS_THING_ALIVE(PEnemy)) {
             CThing* creature = GetCreature();
             CCombatManager* combat = GetPWorld()->PCombatManager;
-            combat->RegisterCombatant(creature, PEnemy.GetPItem(), true);
+            combat->RegisterCombatant(*creature, *PEnemy.GetPItem(), true);
             if (AIAction_LookAtThing(1, CIntelligentPointer<const CThing>(PEnemy), 0x21, 0.0027777f) == 1)
                 goto done;
         }
-        bool strafing = GetCreature()->IsInCombatMode();
+        bool strafing = GetCreature()->IsAbleToStrafe();
         if (ShouldGoStraightIntoStrafe()) {
             AddStrafeMode();
             strafing = false;

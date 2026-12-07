@@ -1,124 +1,72 @@
-// CThingCreatureBase::SetCurrentAction(const CCreatureActionBase& action) -- make `action` (its preceding action when it has one, else a clone) the creature's current action when the creature is free to perform it: the new action takes over from the old one and starts; if it is still current afterwards, update it now during a frame update and tell the unfinished old action it was replaced. A refused combat action is offered to the combat component (0x30) as the possible queued action
-// NF86 (round 7, q11115): the local CCountBlock / CCountedPointer stand-in is replaced by the shared engine/CCountedPointer.h (Reset declared
-//   only: FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL), so the call at 0x00668D90 binds the explicit instantiation NF83 landed there,
-//   ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z (was ?Reset_00668d90@..).
+// CThingCreatureBase::SetCurrentAction(const CCreatureActionBase& action) -- make `action` (its preceding action when it has one, else a clone) the creature's current action when the creature is free to perform it: the new action takes the old action's animation entry as its preceding one and is initialised; if it is still current afterwards, update it now during a frame update and finish the unfinished old action. A refused queuable action is offered to the combat component as the possible queued action
 // Leaf: ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
-// NF84 (round 7, q11050 binder): the local CThingCreatureBase model's IsFreeToPerformAction respelt in place to the Ego_r.pdb /
-//   FableWin.pdb form ?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z (const, by const reference; the
-//   landed self row 0x00662210 defines it), as NF83 did in 0x00662210 itself; the call passes the action by reference.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006644F0, length 384 bytes (`ret 4`).
-//   Signature from Ego_r.pdb `?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z`; the
-//   CCountedPointer overload follows at 0x00664670.
-// Callees: CThingCreatureBase::IsFreeToPerformAction @ 0x00662210, CCreatureActionBase::HasPrecedingAction @ 0x00692EC0,
-//   CCreatureActionBase::GetPrecedingAction(CCreatureActionBase*&) @ 0x00692F30, the action's virtual slot 11 (+0x2c, its
-//   counted clone), CCountedPointer::Reset(T*) @ 0x00668D90, the new action's take-over call @ 0x00669280 (manifest
-//   "CFrontEndScreen::AddActionOnLeftClicked" is propagated) with the old action's member at +0x74, the action's virtual
-//   slot 12 (+0x30, start) and slot 4 (+0x10, replaced), CThingCreatureBase::UpdateAction @ 0x006643C0, the action's
-//   virtual slot 26 (+0x68, a combat action test), LowerBound @ 0x0040F020, CTCCombat::SetPossibleQueuedAction
-//   @ 0x007332A0, the count block's destroy function pointer, operator delete @ 0x00BFE9BC.
-// Layout (retail): interface bitset +0x20 (component 0x30 = bit 16 of +0x24), interface map +0x44,
-//   CThingCreatureBase::PCurrentAction +0x100 (Ego_r.pdb +0x11c), CurrentlyFrameUpdating bit 0 of +0x15c (PDB +0x184);
-//   CCreatureActionBase +0x61 a finished flag, +0x74 the state handed to the successor. CCountedPointer {object, block},
-//   the 12-byte block {references, destroy(object) __fastcall, object}.
-// Shape: the old and new actions are local counted copies (inline copy/release); the refused-action branch uses the
-//   out-parameter GetInterface (bitset test + lookup in one inline bool) so the component lands in eax like retail.
-#include "fable_compiler.h"
-class CTCBase;
-
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006644F0, length 384 bytes (`ret 4`). Ego_r.pdb 0x005428E0-area / FableWin.pdb
+//   ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z; the CCountedPointer overload follows at 0x00664670.
+// Port (agent BEH35, 2026-12-07; pays the uUA in-place debt, T3 nf310): the row-local CThing / CThingCreatureBase / CCreatureActionBase /
+//   CTCCombat / CVectorMap models replaced by the shared headers. The action's virtual slots are the retail CCreatureActionBase ones
+//   (engine/CCreatureActionBase.h retail branch, CBaseObject's two slots first): +0x10 FinishAction, +0x2C Clone, +0x30 Initialise,
+//   +0x68 IsQueuable (were the made-up OnReplaced / Clone / Start / IsCombatAction). The take-over call 0x00669280 is
+//   ?SetPPreceedingAnimationEntry@CCreatureActionBase@@QAEXAAV?$CCountedPointer@VCAnimationEntry@@@@@Z (Ego_r + FableWin; was the
+//   made-up TakeOver(const CActionState&)) on the old action's PAnimEntry +0x74 through FableWin's inline non-const GetPAnimationEntry;
+//   the finished test is FableWin's inline IsFinished (+0x61); the queued-action offer binds Ego_r / FableWin
+//   ?SetPossibleQueuedAction@CTCCombat@@QAE_NABVCCreatureActionBase@@@Z (was the made-up pointer form); the component lookup is
+//   CThing::GetTC<CTCCombat>(TCI_COMBAT) (the UsingComponents bit 16 of +0x24, CVectorMap::LowerBound 0x0040F020).
+// Layout (retail): CThingCreatureBase::PCurrentAction +0x100, CurrentlyFrameUpdating bit 0 of +0x15C; CCreatureActionBase Finished +0x61,
+//   PAnimEntry +0x74 (engine/CCreatureActionBase.h FULL_MEMBERS, sizeof 0xA8).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEACTION
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCCOMBAT
+#define FABLE_RETAIL_CTCCOMBAT_SETPOSSIBLEQUEUEDACTION
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTIONBASE_SETCURRENTACTION
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
-#include "engine/CCountedPointer.h"                    // NF86: CCountedPointer<T> {Data, Info}; Reset(T*) out of line (0x00668D90)
-
-struct CActionState { unsigned char _body[4]; };
-class CCreatureActionBase { public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void OnReplaced();                          // slot 4 (+0x10)
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
-    virtual CCreatureActionBase* Clone() const;         // slot 11 (+0x2c)
-    virtual void Start();                               // slot 12 (+0x30)
-    virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25();
-    virtual bool IsCombatAction() const;                // slot 26 (+0x68)
-    unsigned char _pad04[0x61 - 4];
-    bool          Finished;                             // +0x61
-    unsigned char _pad62[0x74 - 0x62];
-    CActionState  State;                                // +0x74
-    bool HasPrecedingAction() const;                    // 0x00692EC0
-    // NF386 (2026-11-24): ?GetPrecedingAction@CCreatureActionBase@@QBEXAAPAV1@@Z (Ego_r.pdb + FableWin.pdb; landed self 0x00692F30): by reference.
-    void GetPrecedingAction(CCreatureActionBase*& out) const;   // 0x00692F30
-    void TakeOver(const CActionState& state);           // 0x00669280
-};
-
-class CTCCombat { public:
-    bool SetPossibleQueuedAction(const CCreatureActionBase* action);   // 0x007332A0
-};
-
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
-template <class K, class V> class CKeyPairCompareLess;
-template <class K, class V, class TCompare> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> SEntry;
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const ETCInterfaceType& type);               // 0x0040F020
-};
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CThing { public:
-    unsigned char  _pad00[0x20];
-    unsigned long  m_presentBits[9];                    // +0x20
-    CInterfaceMap  m_interfaces;                        // +0x44
-    FABLE_FORCEINLINE bool GetInterface(long type, CTCBase** out)
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
-            ETCInterfaceType key = (ETCInterfaceType)(type);
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(key);
-            if (it == map->last || type < it->first)
-                it = map->last;
-            *out = it->second;
-            return true;
-        }
-        return false;
-    }
-};
-
-class CThingCreatureBase : public CThing { public:
-    unsigned char _pad4c[0x100 - 0x4c];
-    CCountedPointer<CCreatureActionBase> PCurrentAction;   // +0x100
-    unsigned char _pad108[0x15c - 0x108];
-    unsigned char CurrentlyFrameUpdating : 1;           // +0x15c bit 0
-    bool IsFreeToPerformAction(const CCreatureActionBase& action) const;   // 0x00662210
-    protected: void UpdateAction(); public:                                // 0x006643C0 (Ego_r + FableWin: protected, ?UpdateAction@CThingCreatureBase@@IAEXXZ)
-    bool SetCurrentAction(const CCreatureActionBase& action);
-};
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CThing.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"                    // Reset(T*) out of line (0x00668D90)
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/ECombatAbilityDataType.h"
+#include "engine/CTCCombat.h"
 
 bool CThingCreatureBase::SetCurrentAction(const CCreatureActionBase& action)
 {
     if (IsFreeToPerformAction(action)) {
-        CCountedPointer<CCreatureActionBase> oldAction = PCurrentAction;
+        CCountedPointer<CCreatureActionBase> old_action = PCurrentAction;
         if (action.HasPrecedingAction()) {
-            CCreatureActionBase* preceding = 0;
-            action.GetPrecedingAction(preceding);
-            PCurrentAction.Reset(preceding);
+            CCreatureActionBase* preceding_action = 0;
+            action.GetPrecedingAction(preceding_action);
+            PCurrentAction.Reset(preceding_action);
         } else {
             PCurrentAction.Reset(action.Clone());
         }
-        CCountedPointer<CCreatureActionBase> newAction = PCurrentAction;
-        if (oldAction.Get())
-            newAction->TakeOver(oldAction->State);
-        newAction->Start();
-        if (newAction.Get() != PCurrentAction.Get())
+        CCountedPointer<CCreatureActionBase> new_action = PCurrentAction;
+        if (old_action.Get())
+            new_action->SetPPreceedingAnimationEntry(old_action->GetPAnimationEntry());
+        new_action->Initialise();
+        if (new_action.Get() != PCurrentAction.Get())
             return false;
         if (CurrentlyFrameUpdating)
             UpdateAction();
-        if (oldAction.Get() && !oldAction->Finished)
-            oldAction->OnReplaced();
+        if (old_action.Get() && !old_action->IsFinished())
+            old_action->FinishAction();
         return true;
     }
-    CTCBase* combat;
-    if (action.IsCombatAction() && GetInterface(0x30, &combat))
-        ((CTCCombat*)combat)->SetPossibleQueuedAction(&action);
+    CTCCombat* combat;
+    if (action.IsQueuable() && GetTC(TCI_COMBAT, &combat))
+        combat->SetPossibleQueuedAction(action);
     return false;
 }

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00810fe0   RELOCATION_MATCH PASS   ~CEventReceivedItem
+00811040   RELOCATION_MATCH PASS   ~CEventSoldItem
+00811e70   WARN STANDIN_LEAF ??_GCEventReceivedItem@NEntityEvents@@UAEPAXI@Z (catalog NEntityEvents::CEventReceivedItem::`scalar_deleting_destructor'; names another function)
+00811e70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00811e90   WARN STANDIN_LEAF ??_GCEventSoldItem@NEntityEvents@@UAEPAXI@Z (catalog NEntityEvents::CEventSoldItem::`scalar_deleting_destructor'; names another function)
+00811e90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0084ae80   RELOCATION_MATCH PASS   CEventReceivedItem
+
+WINS: 5
+  00810fe0 RELOCATION_MATCH NEntityEvents::CEventReceivedItem::??1CEventReceivedItem@NEntityEvents@@UAE@XZ
+  00811040 RELOCATION_MATCH NEntityEvents::CEventSoldItem::??1CEventSoldItem@NEntityEvents@@UAE@XZ
+  00811e70 RELOCATION_MATCH NEntityEvents::CEventReceivedItem::??_GCEventReceivedItem@NEntityEvents@@UAEPAXI@Z
+  00811e90 RELOCATION_MATCH NEntityEvents::CEventSoldItem::??_GCEventSoldItem@NEntityEvents@@UAEPAXI@Z
+  0084ae80 RELOCATION_MATCH NEntityEvents::CEventReceivedItem::??0CEventReceivedItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z

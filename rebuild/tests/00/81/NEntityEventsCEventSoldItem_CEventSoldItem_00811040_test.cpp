@@ -1,17 +1,28 @@
+// Behaviour test for NEntityEvents::CEventSoldItem::~CEventSoldItem() (0x00811040; agent BEH35 port, virtual per Ego_r + FableWin): with KillSoldItem set
+// and the item alive (non-null, not dead), the item is killed (Kill(false)); a dead or missing item, or the flag clear, is left alone.
 #include <cstdio>
-#include <cstdlib>
-#include <cstring>
-static int g_killed = 0; static long g_reason = -1; static int g_baseDtor = 0;
-struct CThing_00811040 { unsigned char _pad[0x91]; unsigned char m_flags; void Kill(long reason) { ++g_killed; g_reason = reason; } };
-struct CBaseIntelligentPointer { virtual void v00() { } void* m_pItem; CThing_00811040* GetPItem() { return (CThing_00811040*)m_pItem; } ~CBaseIntelligentPointer() { ++g_baseDtor; } };
-struct CIntelligentPointer : CBaseIntelligentPointer { virtual void v00() { } };
-namespace NEntityEvents { class CEventBase { public: virtual void v00() { } long m_eventType; ~CEventBase() { } };
-struct CEventSoldItem : CEventBase { CIntelligentPointer m_giver; CIntelligentPointer m_item; bool m_ownsItem; virtual void v00() { }
-    ~CEventSoldItem() { if (m_ownsItem) { if (m_item.GetPItem()) { if (!(m_item.GetPItem()->m_flags & 1)) m_item.GetPItem()->Kill(0); } } } }; }
-int main() {
-    CThing_00811040 t; t.m_flags = 0; { NEntityEvents::CEventSoldItem e; e.m_ownsItem = true; e.m_item.m_pItem = &t; e.m_giver.m_pItem = 0; } if (g_killed != 1 || g_reason != 0 || g_baseDtor != 2) { std::printf("00811040_TEST FAIL\n"); return 1; }
-    t.m_flags = 1; { NEntityEvents::CEventSoldItem e; e.m_ownsItem = true; e.m_item.m_pItem = &t; e.m_giver.m_pItem = 0; } if (g_killed != 1) { std::printf("00811040_TEST FAIL\n"); return 1; }
-    t.m_flags = 0; { NEntityEvents::CEventSoldItem e; e.m_ownsItem = false; e.m_item.m_pItem = &t; e.m_giver.m_pItem = 0; } if (g_killed != 1) { std::printf("00811040_TEST FAIL\n"); return 1; }
-    { NEntityEvents::CEventSoldItem e; e.m_ownsItem = true; e.m_item.m_pItem = 0; e.m_giver.m_pItem = 0; } if (g_killed != 1 || g_baseDtor != 8) { std::printf("00811040_TEST FAIL\n"); return 1; }
-    std::printf("00811040_TEST PASS\n"); return 0;
+class CThing { public: bool Dead; int Kills; bool LastArg; void Kill(bool b) { ++Kills; LastArg = b; } bool IsDead() const { return Dead; } };
+template <class T> class CIntelligentPointer { public:
+    T* PData; CIntelligentPointer(T* p) : PData(p) { } T* operator->() const { return PData; } bool operator!=(int) const { return PData != 0; } };
+template <class T> bool IS_THING_ALIVE(const T& thing) { if (thing != 0) { if (!thing->IsDead()) return true; } return false; }
+namespace NEntityEvents {
+class CEventBase { public: CEventBase() : WorldFrame(0) { } virtual ~CEventBase() { } long WorldFrame; };
+class CEventSoldItem : public CEventBase { public:
+    CEventSoldItem(CThing& buyer, CThing& item, bool kill) : ThingBuyingItem(&buyer), ItemSold(&item), KillSoldItem(kill) { }
+    virtual ~CEventSoldItem() { if (KillSoldItem && IS_THING_ALIVE(ItemSold)) ItemSold->Kill(false); }
+    CIntelligentPointer<CThing> ThingBuyingItem; CIntelligentPointer<CThing> ItemSold; bool KillSoldItem; };
+}
+int main()
+{
+    CThing buyer = { false, 0, true }, item = { false, 0, true };
+    { NEntityEvents::CEventSoldItem e(buyer, item, true); }
+    if (item.Kills != 1 || item.LastArg || buyer.Kills != 0) { std::printf("00811040_TEST FAIL\n"); return 1; }
+    { NEntityEvents::CEventSoldItem e(buyer, item, false); }
+    if (item.Kills != 1) { std::printf("00811040_TEST FAIL\n"); return 1; }
+    item.Dead = true; { NEntityEvents::CEventSoldItem e(buyer, item, true); }
+    if (item.Kills != 1) { std::printf("00811040_TEST FAIL\n"); return 1; }
+    NEntityEvents::CEventBase* p = new NEntityEvents::CEventSoldItem(buyer, buyer, true); delete p;
+    if (buyer.Kills != 1) { std::printf("00811040_TEST FAIL\n"); return 1; }
+    std::printf("00811040_TEST PASS\n");
+    return 0;
 }

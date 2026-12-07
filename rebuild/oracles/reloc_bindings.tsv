@@ -13718,8 +13718,8 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$__merge_sort_with_buffer@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@PAU12@HVCAnimSetItPriorityLessThan@@@std@@YIXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@00PAHVCAnimSetItPriorityLessThan@@@Z	007116b0	00711920
 ??$__stable_sort_adaptive@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@PAU12@HVCAnimSetItPriorityLessThan@@@std@@YIXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@00HVCAnimSetItPriorityLessThan@@@Z	00711920	00711920
 ??$__inplace_stable_sort@PAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@VCAnimSetItPriorityLessThan@@@std@@YIXPAU?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@0@0VCAnimSetItPriorityLessThan@@@Z	00711640	00711b80
-?IsAbleToMove@@YI_NPAVCThing@@@Z	0085f3e0	0096ee90
-?RemoveMovementBlockingModes@@YIXPAVCThing@@@Z	0085f600	0096ee90
+?IsAbleToMove@@YI_NPAVCThing@@@Z	0085f3e0	009212c0
+?RemoveMovementBlockingModes@@YIXPAVCThing@@@Z	0085f600	009212c0
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	00713180
 ?OnEntityInterrupted@CQuestManager@@QAEXAAVCThing@@@Z	004afbb0	00713850
 ??0CActionTalkedTo@NTCScriptedControl@@QAE@PAVCThing@@PAVCBaseObject@@@Z	00712df0	00714d30
@@ -14360,7 +14360,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0095aa60
 ?GetPPlayerManager@CAIStateGroup_HoverHornetQueenTakeDamage@@QAEPAVCPlayerManager@@XZ	008fcf90	0095aa60
 ?GetPPlayerManager@CAIStateGroup_HoverHornetQueen@@QAEPAVCPlayerManager@@XZ	008fcf90	0095b5a0
-?RegisterCombatant@CCombatManager@@QAEXPAVCThing@@0_N@Z	006edc50	0093e5e0
+?RegisterCombatant@CCombatManager@@QAEXPAVCThing@@0_N@Z	006edc50	0095b280
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABUCMessageEventFilter_IsLeaderDeath@@@Z	0095e6d0	0095e350
 ?PeekWorld@CAIStateGroupBase@@IBEABVCWorld@@XZ	008fcfa0	0095e350
 ??RCMessageEventFilter_IsMyDeadLeader@@QBE_NABVCMessageEvent@@@Z	006af3f0	0095e6d0
@@ -29592,8 +29592,8 @@ _CODA_SourceQueueBuffer@16	00c35a10	00c49470
 ?AlertAlliesInVicinity@CAIStateGroup_MeleeCombatNearby2@@AAE_NXZ	0093dfc0	0093e5e0
 ?AttackEnemy@CAIStateGroup_MeleeCombatNearby2@@AAEXXZ	0093dde0	0093e5e0
 ?MoveToEnemyCreatureCombatPosition@CAIStateGroup_MeleeCombatNearby2@@AAE_NXZ	0093e090	0093e5e0
-?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@QAE_NXZ	0093d180	0093e5e0
-?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@QAEXXZ	0093d140	0093e5e0
+?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@IBE_NXZ	0093d180	0093e5e0
+?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ	0093d140	0093e5e0
 ??$GetDef@VCMessageEventDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCMessageEventDef@@@@@Z	007923c0	00958840
 ?AIAction_FindAGuardAndYellForHelp@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@VC3DVector@@K_N@Z	0097fea0	00958840
 ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventDef@@ABVC3DVector@@PAVCThing@@2J@Z	00687730	00958840
@@ -32293,8 +32293,8 @@ __wcsicmp	00f3fb84	00599e3f
 ??$__copy_aux@U?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@std@@U?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@2@@std@@YI?AU?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U?$_Deque_iterator@PAVCComponent@NUISystem@@U?$_Const_traits@PAVCComponent@NUISystem@@@std@@@0@0U10@ABU__false_type@0@@Z	0059b2cc	0059b49b
 ?_M_reallocate_map@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXI_N@Z	0059b0c3	0059b4d8
 ?GetPrecedingAction@CCreatureActionBase@@QBEXAAPAV1@@Z	00692f30	006644f0
-?SetPossibleQueuedAction@CTCCombat@@QAE_NPBVCCreatureActionBase@@@Z	007332a0	006644f0
-?TakeOver@CCreatureActionBase@@QAEXABUCActionState@@@Z	00669280	006644f0
+?SetPossibleQueuedAction@CTCCombat@@QAE_NABVCCreatureActionBase@@@Z	007332a0	006644f0
+?SetPPreceedingAnimationEntry@CCreatureActionBase@@QAEXAAV?$CCountedPointer@VCAnimationEntry@@@@@Z	00669280	006644f0
 ?DeleteData@?$CCountedPointer@VCHitParameters@@@@SIXPAX@Z	00812150	00812280
 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z	00858030	0085ff10
 ??0CCreatureAction_GetUpFromSitting@@QAE@AAVCThingCreatureBase@@ABVCCharString@@J_N@Z	00860150	0085ff10
@@ -41364,3 +41364,6 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?GetScrollBar@CList@NUISystem@@UAEPAVCComponent@2@XZ	0053ce5f	0053b63e
 ?GetScrollBarOutside@CList@NUISystem@@UAEPAVCComponent@2@XZ	0053ce66	0053b63e
 ?SetInitialPositionDummy@CList@NUISystem@@UAEXPAVCComponent@2@@Z	0053ce6d	0053b63e
+??1CEventReceivedItem@NEntityEvents@@UAE@XZ	00810fe0	00811e70
+??1CEventSoldItem@NEntityEvents@@UAE@XZ	00811040	00811e90
+?GetType@CEventReceivedItem@NEntityEvents@@UBE?AW4EEventType@2@XZ	00811ce0	00810fe0

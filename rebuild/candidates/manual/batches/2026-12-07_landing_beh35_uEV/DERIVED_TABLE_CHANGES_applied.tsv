@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??1CEventReceivedItem@NEntityEvents@@UAE@XZ	00810fe0	00811e70	NF501 witness: leaf relocation of landed row 00811e70 (func, self; target agree_pdb)
+add	??1CEventSoldItem@NEntityEvents@@UAE@XZ	00811040	00811e90	NF501 witness: leaf relocation of landed row 00811e90 (func, self; target agree_pdb)
+add	?GetType@CEventReceivedItem@NEntityEvents@@UBE?AW4EEventType@2@XZ	00811ce0	00810fe0	HP26 slot witness: ??_7CEventReceivedItem@NEntityEvents@@6B@ slot 1 emitted by landed row 00810fe0 (self; target agree_pdb)

@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+006644f0	ACCEPT	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	port (BEH35 uSC); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00669280	ACCEPT	?SetPreceedingPAnimEntry@CCreatureActionBase@@QAEXABV?$CCountedPointer@VCAnimationEntry@@@@@Z	?SetPPreceedingAnimationEntry@CCreatureActionBase@@QAEXAAV?$CCountedPointer@VCAnimationEntry@@@@@Z	port (BEH35 uSC); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+007332a0	ACCEPT	?SetPossibleQueuedAction@CTCCombat_Methods@@QAE_NPAUCCreatureAction@@@Z	?SetPossibleQueuedAction@CTCCombat@@QAE_NABVCCreatureActionBase@@@Z	port (BEH35 uSC); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00661f20	ACCEPT	?IsActionPointFree@CTCUserActionPointBase_Retail@@QAE_NXZ	?HasQueuedActions@CThingCreatureBase@@QBE_NXZ	port (BEH35 uSC); MATCH + test PASS (strict leaf, strict headers)

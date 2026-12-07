@@ -406,6 +406,21 @@ protected:
 #else
 protected: unsigned char _pad_0x08[0xa0];
 #endif
+#if defined(FABLE_RETAIL_CCREATUREACTIONBASE_SETCURRENTACTION) && defined(FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS)
+    // Opt-in (agent BEH35, 2026-12-07, rows 0x006644F0 CThingCreatureBase::SetCurrentAction / 0x00669280): the members SetCurrentAction uses.
+    // Ego_r.pdb 0x005198C0 + FableWin.pdb 0x01DB4E50 ?HasPrecedingAction@CCreatureActionBase@@QBE_NXZ (out of line, retail 0x00692EC0);
+    // Ego_r.pdb 0x00519940 + FableWin.pdb 0x01DB4ED0 ?GetPrecedingAction@CCreatureActionBase@@QBEXAAPAV1@@Z (out of line, retail 0x00692F30);
+    // Ego_r.pdb 0x00545550 + FableWin.pdb 0x01D941B0 ?SetPPreceedingAnimationEntry@CCreatureActionBase@@QAEXAAV?$CCountedPointer@VCAnimationEntry@@@@@Z
+    // (out of line, retail 0x00669280: Ego_r order SetKiller 0x00545500 / this / CEventDied ctor 0x005455B0 = retail 0x00669230 / 0x00669280 /
+    // 0x00669300); FableWin.pdb only (one PDB set, inline): ?GetPAnimationEntry@CCreatureActionBase@@QAEAAV?$CCountedPointer@VCAnimationEntry@@@@XZ
+    // and ?IsFinished@CCreatureActionBase@@QBE_NXZ. No layout change.
+public:
+    bool HasPrecedingAction() const;                                     // 0x00692EC0
+    void GetPrecedingAction(CCreatureActionBase*& action) const;         // 0x00692F30
+    void SetPPreceedingAnimationEntry(CCountedPointer<CAnimationEntry>& entry);   // 0x00669280
+    CCountedPointer<CAnimationEntry>& GetPAnimationEntry() { return PAnimEntry; }
+    bool IsFinished() const { return Finished; }
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTIONBASE_REGISTEREDACTIONS
     // Retail opt-in (wfE11, row 0x006F5C10 CCreatureActionBase::StatRegisterClass): the static action-prototype map (Ego_r.pdb / FableWin.pdb
     // `dynamic initializer for 'CCreatureActionBase::RegisteredActions'`; retail 0x013BA8C8, insert_unique 0x006F5400; private like

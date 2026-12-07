@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00661f20   MATCH            PASS   HasQueuedActions
+006644f0   RELOCATION_MATCH PASS   SetCurrentAction
+00669280   RELOCATION_MATCH PASS   SetPPreceedingAnimationEntry
+007332a0   RELOCATION_MATCH PASS   SetPossibleQueuedAction
+
+WINS: 4
+  00661f20 MATCH CThingCreatureBase::?HasQueuedActions@CThingCreatureBase@@QBE_NXZ
+  006644f0 RELOCATION_MATCH CThingCreatureBase::?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+  00669280 RELOCATION_MATCH CCreatureActionBase::?SetPPreceedingAnimationEntry@CCreatureActionBase@@QAEXAAV?$CCountedPointer@VCAnimationEntry@@@@@Z
+  007332a0 RELOCATION_MATCH CTCCombat::?SetPossibleQueuedAction@CTCCombat@@QAE_NABVCCreatureActionBase@@@Z

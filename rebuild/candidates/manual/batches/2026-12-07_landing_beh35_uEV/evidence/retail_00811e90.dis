@@ -1,0 +1,11 @@
+811e90	push   esi
+811e91	mov    esi,ecx
+811e93	call   0x811040
+811e98	test   BYTE PTR [esp+0x8],0x1
+811e9d	je     0x811ea8
+811e9f	push   esi
+811ea0	call   0xbfe9bc
+811ea5	add    esp,0x4
+811ea8	mov    eax,esi
+811eaa	pop    esi
+811eab	ret    0x4

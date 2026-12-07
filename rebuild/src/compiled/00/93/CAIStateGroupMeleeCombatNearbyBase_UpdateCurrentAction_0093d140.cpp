@@ -1,36 +1,37 @@
-// CAIStateGroup_MeleeCombatNearbyBase::UpdateCurrentAction() -- let the creature finish its current action
-// once it is free to do so.
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0093D140, length 47 bytes (+ int3 padding).
-// Callees on the brain's creature (PBrain->Creature, re-read for every call): IsPerformingAnyAction
-// @ 0x006622A0, IsFreeToFinishAction @ 0x006621C0, FinishCurrentAction @ 0x00662650 (tail jump).
-// Shape: `if (a() && b()) c();` with the creature read through PBrain each time (no local), which is what
-// gives the three separate `mov [esi+4] ; mov [+18h]` pairs and the sibling-call `jmp` at the end.
-// Name fix (agentNF24): 0x006621C0 respelled CThingCreatureBase::IsFreeToFinishAction() const (Ego_r/FableWin ?IsFreeToFinishAction@CThingCreatureBase@@QBE_NXZ; was non-const)
-class CThingCreatureBase { public:
-    bool IsFreeToFinishAction() const;            // 0x006621C0
-    void FinishCurrentAction();             // 0x00662650
-public:
-    bool IsPerformingAnyAction() const;   // 0x006622A0
-};
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThingCreatureBase* Creature;           // +0x18
-};
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                       // +0x04
-    unsigned char _pad[0xc];                // +0x08..+0x13
-};
-
-struct CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase {
-    unsigned char PEnemy[8];                // +0x14 CIntelligentPointer<CThingCreatureBase>
-    void UpdateCurrentAction();
-};
+// CAIStateGroup_MeleeCombatNearbyBase::UpdateCurrentAction() -- let the creature finish its current action once it is free to do so.
+// Leaf: ?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0093D140, 47 bytes. Ego_r.pdb 0x00960EE0 + FableWin.pdb 0x02B8F820
+//   ?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ (protected).
+// Port + access respell (agent BEH35, 2026-12-07): was `QAE` on a row-local CAIStateGroupBase / CAIBrain / CThingCreatureBase model; now
+//   engine/CAIStateGroup_MeleeCombatNearbyBase.h (_MOVE: the protected member), CAIStateGroupBase.h / CAIBrain.h (the inline GetCreature:
+//   PBrain->PCreature, re-read for every call) and CThingCreatureBase.h (_ACTIONQUERY IsPerformingAnyAction 0x006622A0, _FREETOFINISH
+//   IsFreeToFinishAction 0x006621C0, _FINISHACTION FinishCurrentAction 0x00662650, the sibling-call `jmp`).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FREETOFINISH
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBY_MOVE
+#define FABLE_RETAIL_C3DVECTOR
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CAIStateGroup_MeleeCombatNearbyBase.h"
 
 void CAIStateGroup_MeleeCombatNearbyBase::UpdateCurrentAction()
 {
-    if (PBrain->Creature->IsPerformingAnyAction() && PBrain->Creature->IsFreeToFinishAction())
-        PBrain->Creature->FinishCurrentAction();
+    if (GetCreature().IsPerformingAnyAction() && GetCreature().IsFreeToFinishAction())
+        GetCreature().FinishCurrentAction();
 }

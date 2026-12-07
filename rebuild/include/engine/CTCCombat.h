@@ -84,6 +84,12 @@ public:
  // IsMeleeBlockCounterValid 0x0074B420 / SetPossibleQueuedAction 0x0074B430 = retail 0x00733290 / 0x007332A0). Declaration only.
  bool IsMeleeBlockCounterValid() const;                                                  // 0x00733290
 #endif
+#ifdef FABLE_RETAIL_CTCCOMBAT_SETPOSSIBLEQUEUEDACTION
+ // Opt-in (agent BEH35, 2026-12-07, rows 0x007332A0 and its caller 0x006644F0): Ego_r.pdb 0x0074B430 + FableWin.pdb 0x025023F0
+ // ?SetPossibleQueuedAction@CTCCombat@@QAE_NABVCCreatureActionBase@@@Z (public), out of line in retail at 0x007332A0. Declaration only.
+public:
+ bool SetPossibleQueuedAction(const class CCreatureActionBase& action);                 // 0x007332A0
+#endif
 #ifdef FABLE_RETAIL_CTCCOMBAT_FLOURISH
  // Nested opt-in (agent1022, row 0x0078C210 CTCBerserk::CTCBerserk): Ego_r.pdb / FableWin.pdb ?AddMeleeFlourishAbility@CTCCombat@@QAEXJ@Z
  // (retail 0x00736640, landed). Declaration only.

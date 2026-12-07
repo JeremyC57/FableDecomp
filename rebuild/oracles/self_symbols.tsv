@@ -7258,7 +7258,7 @@ address	symbol	status	leaf_given
 00661ed0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	RELOCATION_MATCH	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ
 00661ee0	?CountReferences@@YIHPAUOuter@@@Z	MATCH	CountReferences
 00661ef0	?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z	MATCH	?PerformBlockedReaction@CThingCreatureBase@@QAEXPAV1@_N@Z
-00661f20	?IsActionPointFree@CTCUserActionPointBase_Retail@@QAE_NXZ	MATCH	IsActionPointFree
+00661f20	?HasQueuedActions@CThingCreatureBase@@QBE_NXZ	MATCH	?HasQueuedActions@CThingCreatureBase@@QBE_NXZ
 00661f90	?GetCombatRadius@CThingCreatureBase@@QBEMXZ	RELOCATION_MATCH	GetCombatRadius
 00661ff0	?CountReferences@@YIHPAUOuter@@@Z	MATCH	GetSex
 00662020	?Getter_FieldE0_FC@@YIIPBUGetter_FieldE0_FC_OuterOverlay@@@Z	MATCH	Getter_FieldE0_FC
@@ -9726,7 +9726,7 @@ address	symbol	status	leaf_given
 007330f0	?StatRegisterClass@CTCCombat@@SIXXZ	MATCH	?StatRegisterClass@CTCCombat@@SIXXZ
 007331a0	?IsAbleToBeKnockedDown@CTCCombat@@QBE_NXZ	RELOCATION_MATCH	?IsAbleToBeKnockedDown@CTCCombat@@QBE_NXZ
 00733230	?SetStartingToBlock@CTCCombat@@QAEX_N@Z	MATCH	?SetStartingToBlock@CTCCombat@@QAEX_N@Z
-007332a0	?SetPossibleQueuedAction@CTCCombat_Methods@@QAE_NPAUCCreatureAction@@@Z	RELOCATION_MATCH	SetPossibleQueuedAction
+007332a0	?SetPossibleQueuedAction@CTCCombat@@QAE_NABVCCreatureActionBase@@@Z	RELOCATION_MATCH	?SetPossibleQueuedAction@CTCCombat@@QAE_NABVCCreatureActionBase@@@Z
 007332d0	?fn_007332d0@@YIXPAUOH@@HH@Z	RELOCATION_MATCH	OnHit
 00733340	?IsUsable@CCombatAbility@@QBE_NXZ	MATCH	IsUsable
 00733360	?Update@CCombatAbility_Retail@@QAEXABUCCombatAbilityData_Calls@@@Z	RELOCATION_MATCH	Update
@@ -12006,8 +12006,8 @@ address	symbol	status	leaf_given
 008119a0	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
 00811d10	??_GCEventBase_Derived_00811d10@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CEventBase_Derived_00811d10
 00811e20	??$__find_if@U?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@VCIsEventOfTypeAfterFrame@NEntityEvents@@@std@@YI?AU?$_List_iterator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@U?$_Const_traits@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@0@U10@0VCIsEventOfTypeAfterFrame@NEntityEvents@@ABUinput_iterator_tag@0@@Z	MATCH	__find_if
-00811e70	?CEventReceivedItem_scalar_deleting_destructor@@YIPAXPAUCEventReceivedItem@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00811e90	?ScalarDeletingDestructor@CEventSoldItem@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00811e70	??_GCEventReceivedItem@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventReceivedItem@NEntityEvents@@UAEPAXI@Z
+00811e90	??_GCEventSoldItem@NEntityEvents@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventSoldItem@NEntityEvents@@UAEPAXI@Z
 00811ec0	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00811ef0	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00812030	??$remove_if@VCPred_EventExpired@NEntityEvents@@@?$list@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAEXVCPred_EventExpired@NEntityEvents@@@Z	RELOCATION_MATCH	??$remove_if@VCPred_EventExpired@NEntityEvents@@@?$list@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@
@@ -12562,7 +12562,7 @@ address	symbol	status	leaf_given
 0084ad60	??$for_each@PAPAVCTCPerceiveThing@@V?$mem_fun_t@XVCTCPerceiveThing@@@std@@@std@@YI?AV?$mem_fun_t@XVCTCPerceiveThing@@@0@PAPAVCTCPerceiveThing@@0V10@@Z	MATCH	for_each
 0084ae00	??0CEventReceivedMoney@NEntityEvents@@QAE@AAVCThing@@J@Z	RELOCATION_MATCH	??0CEventReceivedMoney@NEntityEvents@@QAE@AAVCThing@@J@Z
 0084ae50	??_GCEventBase_Derived_0084ae50@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CEventBase_Derived_0084ae50
-0084ae80	??0CEventReceivedItem@NEntityEvents@@QAE@PAX0_N@Z	RELOCATION_MATCH	??0CEventReceivedItem@
+0084ae80	??0CEventReceivedItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	RELOCATION_MATCH	??0CEventReceivedItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z
 0084af30	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	RELOCATION_MATCH	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z
 0084afe0	??_GCEventBase_Derived_0084afe0@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor_CEventBase_Derived_0084afe0
 0084b010	??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAXJABUCIVCountedPointer@@JJ@Z	RELOCATION_MATCH	??0CEventExpressionPerformedTo@
@@ -16594,7 +16594,7 @@ address	symbol	status	leaf_given
 0093c7b0	?MoveTowardsEnemy@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z	RELOCATION_MATCH	?MoveTowardsEnemy@CAIStateGroup_StealthSeekEnemy@@AAEXPBVCTCPerceiveThing@@@Z
 0093cb20	?Update@CAIStateGroup_NonVillageGuardPatrol@@UAEXXZ	RELOCATION_MATCH	Update
 0093d030	?Update@CAIStateGroup_ButterflyWander@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_ButterflyWander@@UAEXXZ
-0093d140	?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@QAEXXZ	RELOCATION_MATCH	UpdateCurrentAction
+0093d140	?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ	RELOCATION_MATCH	?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ
 0093d170	?IsTimingCritical@CAIStateGroup_MeleeCombatNearbyBase@@UBE_NXZ	MATCH	?IsTimingCritical@CAIStateGroup_MeleeCombatNearbyBase@@UBE_NXZ
 0093d720	?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@UAEXXZ	RELOCATION_MATCH	OnReadyToAttack
 0093db70	?GetProximityToBeConsideredNearToEnemyCreature@CAIStateGroup_MeleeCombatNearby2@@ABEMXZ	RELOCATION_MATCH	?GetProximityToBeConsideredNearToEnemyCreature@CAIStateGroup_MeleeCombatNearby2@@ABEMXZ
@@ -29273,3 +29273,9 @@ address	symbol	status	leaf_given
 00849700	?PerformAction@CCreatureAction_StealThingFromShop@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_StealThingFromShop@@UAEXXZ
 005d9050	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ	MATCH	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ
 0053b717	??0CList@NUISystem@@QAE@ABV01@@Z	RELOCATION_MATCH	??0CList@NUISystem@@QAE@ABV01@@Z
+00669280	?SetPPreceedingAnimationEntry@CCreatureActionBase@@QAEXAAV?$CCountedPointer@VCAnimationEntry@@@@@Z	RELOCATION_MATCH	?SetPPreceedingAnimationEntry@CCreatureActionBase@@QAEXAAV?$CCountedPointer@VCAnimationEntry@@@@@Z
+00810fe0	??1CEventReceivedItem@NEntityEvents@@UAE@XZ	RELOCATION_MATCH	??1CEventReceivedItem@NEntityEvents@@UAE@XZ
+00811040	??1CEventSoldItem@NEntityEvents@@UAE@XZ	RELOCATION_MATCH	??1CEventSoldItem@NEntityEvents@@UAE@XZ
+0093d180	?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@IBE_NXZ	RELOCATION_MATCH	?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@IBE_NXZ
+0093e5e0	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
+0096ee90	?Update@CAIStateGroup_MeleeCombatNearby@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MeleeCombatNearby@@MAEXXZ

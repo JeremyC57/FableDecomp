@@ -1,0 +1,143 @@
+6644f0	sub    esp,0xc
+6644f3	push   esi
+6644f4	push   edi
+6644f5	mov    edi,DWORD PTR [esp+0x18]
+6644f9	mov    esi,ecx
+6644fb	push   edi
+6644fc	mov    DWORD PTR [esp+0xc],esi
+664500	call   0x662210
+664505	test   al,al
+664507	je     0x664622
+66450d	mov    eax,DWORD PTR [esi+0x100]
+664513	add    esi,0x100
+664519	push   ebp
+66451a	mov    ebp,DWORD PTR [esi+0x4]
+66451d	test   ebp,ebp
+66451f	mov    DWORD PTR [esp+0x10],eax
+664523	je     0x664528
+664525	inc    DWORD PTR [ebp+0x0]
+664528	mov    ecx,edi
+66452a	call   0x692ec0
+66452f	test   al,al
+664531	je     0x66454e
+664533	lea    ecx,[esp+0x1c]
+664537	push   ecx
+664538	mov    ecx,edi
+66453a	mov    DWORD PTR [esp+0x20],0x0
+664542	call   0x692f30
+664547	mov    edx,DWORD PTR [esp+0x1c]
+66454b	push   edx
+66454c	jmp    0x664556
+66454e	mov    eax,DWORD PTR [edi]
+664550	mov    ecx,edi
+664552	call   DWORD PTR [eax+0x2c]
+664555	push   eax
+664556	mov    ecx,esi
+664558	call   0x668d90
+66455d	mov    edi,DWORD PTR [esi+0x4]
+664560	test   edi,edi
+664562	push   ebx
+664563	mov    ebx,DWORD PTR [esi]
+664565	je     0x664569
+664567	inc    DWORD PTR [edi]
+664569	mov    eax,DWORD PTR [esp+0x14]
+66456d	test   eax,eax
+66456f	je     0x66457c
+664571	add    eax,0x74
+664574	push   eax
+664575	mov    ecx,ebx
+664577	call   0x669280
+66457c	mov    edx,DWORD PTR [ebx]
+66457e	mov    ecx,ebx
+664580	call   DWORD PTR [edx+0x30]
+664583	cmp    ebx,DWORD PTR [esi]
+664585	pop    ebx
+664586	je     0x6645c2
+664588	test   edi,edi
+66458a	je     0x66459f
+66458c	dec    DWORD PTR [edi]
+66458e	jne    0x66459f
+664590	mov    ecx,DWORD PTR [edi+0x8]
+664593	call   DWORD PTR [edi+0x4]
+664596	push   edi
+664597	call   0xbfe9bc
+66459c	add    esp,0x4
+66459f	test   ebp,ebp
+6645a1	je     0x6645b7
+6645a3	dec    DWORD PTR [ebp+0x0]
+6645a6	jne    0x6645b7
+6645a8	mov    ecx,DWORD PTR [ebp+0x8]
+6645ab	call   DWORD PTR [ebp+0x4]
+6645ae	push   ebp
+6645af	call   0xbfe9bc
+6645b4	add    esp,0x4
+6645b7	pop    ebp
+6645b8	pop    edi
+6645b9	xor    al,al
+6645bb	pop    esi
+6645bc	add    esp,0xc
+6645bf	ret    0x4
+6645c2	mov    ecx,DWORD PTR [esp+0xc]
+6645c6	test   BYTE PTR [ecx+0x15c],0x1
+6645cd	je     0x6645d4
+6645cf	call   0x6643c0
+6645d4	mov    ecx,DWORD PTR [esp+0x10]
+6645d8	test   ecx,ecx
+6645da	je     0x6645e8
+6645dc	mov    al,BYTE PTR [ecx+0x61]
+6645df	test   al,al
+6645e1	jne    0x6645e8
+6645e3	mov    eax,DWORD PTR [ecx]
+6645e5	call   DWORD PTR [eax+0x10]
+6645e8	test   edi,edi
+6645ea	je     0x6645ff
+6645ec	dec    DWORD PTR [edi]
+6645ee	jne    0x6645ff
+6645f0	mov    ecx,DWORD PTR [edi+0x8]
+6645f3	call   DWORD PTR [edi+0x4]
+6645f6	push   edi
+6645f7	call   0xbfe9bc
+6645fc	add    esp,0x4
+6645ff	test   ebp,ebp
+664601	je     0x664617
+664603	dec    DWORD PTR [ebp+0x0]
+664606	jne    0x664617
+664608	mov    ecx,DWORD PTR [ebp+0x8]
+66460b	call   DWORD PTR [ebp+0x4]
+66460e	push   ebp
+66460f	call   0xbfe9bc
+664614	add    esp,0x4
+664617	pop    ebp
+664618	pop    edi
+664619	mov    al,0x1
+66461b	pop    esi
+66461c	add    esp,0xc
+66461f	ret    0x4
+664622	mov    edx,DWORD PTR [edi]
+664624	mov    ecx,edi
+664626	call   DWORD PTR [edx+0x68]
+664629	test   al,al
+66462b	je     0x664666
+66462d	test   DWORD PTR [esi+0x24],0x10000
+664634	je     0x664666
+664636	lea    eax,[esp+0x18]
+66463a	add    esi,0x44
+66463d	push   eax
+66463e	mov    ecx,esi
+664640	mov    DWORD PTR [esp+0x1c],0x30
+664648	call   0x40f020
+66464d	mov    esi,DWORD PTR [esi+0x4]
+664650	cmp    eax,esi
+664652	je     0x664659
+664654	cmp    DWORD PTR [eax],0x30
+664657	jle    0x66465b
+664659	mov    eax,esi
+66465b	mov    eax,DWORD PTR [eax+0x4]
+66465e	push   edi
+66465f	mov    ecx,eax
+664661	call   0x7332a0
+664666	pop    edi
+664667	xor    al,al
+664669	pop    esi
+66466a	add    esp,0xc
+66466d	ret    0x4

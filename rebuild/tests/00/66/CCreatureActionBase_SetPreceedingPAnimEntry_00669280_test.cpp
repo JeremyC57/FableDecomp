@@ -1,3 +1,5 @@
+// Behaviour test for CCreatureActionBase::SetPPreceedingAnimationEntry(CCountedPointer<CAnimationEntry>&) (0x00669280; agent BEH35 respell of the
+// descriptive SetPreceedingPAnimEntry to the Ego_r + FableWin name, by non-const reference): counted-pointer assignment into +0x7C.
 class CCPPointerInfo { public:
     long  Count;                                         // +0x00
     void (__fastcall *Destroy)(void* item);              // +0x04
@@ -36,9 +38,9 @@ public:
     CCountedPointer<CAnimationEntry> PAnimEntry;             // +0x74
     CCountedPointer<CAnimationEntry> PPreceedingPAnimEntry;  // +0x7C
     unsigned char                    _pad84[0xb4 - 0x84];
-    void SetPreceedingPAnimEntry(const CCountedPointer<CAnimationEntry>& entry);
+    void SetPPreceedingAnimationEntry(CCountedPointer<CAnimationEntry>& entry);
 };
-void CCreatureActionBase::SetPreceedingPAnimEntry(const CCountedPointer<CAnimationEntry>& entry)
+void CCreatureActionBase::SetPPreceedingAnimationEntry(CCountedPointer<CAnimationEntry>& entry)
 {
     PPreceedingPAnimEntry = entry;
 }
@@ -58,15 +60,15 @@ int main()
     CCountedPointer<CAnimationEntry> b; b.Data = (CAnimationEntry*)&item_b; b.Info = NewInfo(&item_b);
     bool ok = (char*)&s->PPreceedingPAnimEntry - (char*)s == 0x7c;
     s->PPreceedingPAnimEntry.Data = 0; s->PPreceedingPAnimEntry.Info = 0;
-    s->SetPreceedingPAnimEntry(a);
+    s->SetPPreceedingAnimationEntry(a);
     ok = ok && s->PPreceedingPAnimEntry.Data == a.Data && s->PPreceedingPAnimEntry.Info == a.Info && a.Info->Count == 2 && g_destroyed == 0;
-    s->SetPreceedingPAnimEntry(a);                                 // same block: unchanged
+    s->SetPPreceedingAnimationEntry(a);                                 // same block: unchanged
     ok = ok && a.Info->Count == 2;
     a.Info->Count = 1;                           // the member holds the last reference
-    s->SetPreceedingPAnimEntry(b);
+    s->SetPPreceedingAnimationEntry(b);
     ok = ok && g_destroyed == 1 && g_destroyed_item == &item_a && s->PPreceedingPAnimEntry.Info == b.Info && b.Info->Count == 2;
     CCountedPointer<CAnimationEntry> none; none.Data = 0; none.Info = 0;
-    s->SetPreceedingPAnimEntry(none);
+    s->SetPPreceedingAnimationEntry(none);
     ok = ok && b.Info->Count == 1 && g_destroyed == 1 && s->PPreceedingPAnimEntry.Info == 0 && s->PPreceedingPAnimEntry.Data == 0;
     std::printf(ok ? "00669280_TEST PASS\n" : "00669280_TEST FAIL\n");
     return ok ? 0 : 1;

@@ -1,0 +1,5 @@
+run	address	kind	note
+uMB	0093e5e0	port	T3 nf296 unit 4: IsInCombatMode (row-local CThing) -> CThingCreatureBase::IsAbleToStrafe; shared headers
+uMB	0096ee90	port	as 0093e5e0, plus NCreatureMode::IsAbleToMove / RemoveMovementBlockingModes
+uMB	0093d140	port+access	QAE -> IAE (Ego_r + FableWin protected) on the shared headers
+uMB	0093d180	R522-7 in place	QAE -> IBE (protected const): access + qualifier only; graded non-strict headers as HEAD

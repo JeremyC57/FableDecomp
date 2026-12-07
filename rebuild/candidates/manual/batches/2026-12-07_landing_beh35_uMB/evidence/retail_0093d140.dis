@@ -1,0 +1,18 @@
+93d140	push   esi
+93d141	mov    esi,ecx
+93d143	mov    eax,DWORD PTR [esi+0x4]
+93d146	mov    ecx,DWORD PTR [eax+0x18]
+93d149	call   0x6622a0
+93d14e	test   al,al
+93d150	je     0x93d16d
+93d152	mov    ecx,DWORD PTR [esi+0x4]
+93d155	mov    ecx,DWORD PTR [ecx+0x18]
+93d158	call   0x6621c0
+93d15d	test   al,al
+93d15f	je     0x93d16d
+93d161	mov    edx,DWORD PTR [esi+0x4]
+93d164	mov    ecx,DWORD PTR [edx+0x18]
+93d167	pop    esi
+93d168	jmp    0x662650
+93d16d	pop    esi
+93d16e	ret

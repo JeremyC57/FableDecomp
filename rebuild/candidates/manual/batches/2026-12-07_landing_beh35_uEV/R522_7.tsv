@@ -1,0 +1,6 @@
+run	address	kind	note
+uEV	00811040	port+respell	QAE -> UAE virtual dtor on NEntityEvents_CEventSoldItem.h _VIRTUALS
+uEV	00811e90	respell (thin row)	?ScalarDeletingDestructor@CEventSoldItem stand-in -> ??_GCEventSoldItem@NEntityEvents (includes ctor 0x0084AF30)
+uEV	0084ae80	port+respell	PAX stand-in -> AAVCThing (Ego_r + FableWin), the uES recipe
+uEV	00810fe0	port+respell	QAE -> UAE virtual dtor
+uEV	00811e70	respell (thin row)	made-up __fastcall stand-in -> ??_GCEventReceivedItem@NEntityEvents (includes ctor 0x0084AE80 of this run)

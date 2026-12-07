@@ -1,0 +1,31 @@
+669280	mov    eax,DWORD PTR [esp+0x4]
+669284	push   ebx
+669285	mov    ebx,DWORD PTR [eax]
+669287	push   esi
+669288	push   edi
+669289	mov    edi,DWORD PTR [eax+0x4]
+66928c	mov    esi,ecx
+66928e	mov    eax,DWORD PTR [esi+0x80]
+669294	cmp    eax,edi
+669296	je     0x6692cd
+669298	test   eax,eax
+66929a	je     0x6692be
+66929c	dec    DWORD PTR [eax]
+66929e	mov    eax,DWORD PTR [esi+0x80]
+6692a4	cmp    DWORD PTR [eax],0x0
+6692a7	jne    0x6692be
+6692a9	mov    ecx,DWORD PTR [eax+0x8]
+6692ac	call   DWORD PTR [eax+0x4]
+6692af	mov    eax,DWORD PTR [esi+0x80]
+6692b5	push   eax
+6692b6	call   0xbfe9bc
+6692bb	add    esp,0x4
+6692be	test   edi,edi
+6692c0	mov    DWORD PTR [esi+0x7c],ebx
+6692c3	mov    DWORD PTR [esi+0x80],edi
+6692c9	je     0x6692cd
+6692cb	inc    DWORD PTR [edi]
+6692cd	pop    edi
+6692ce	pop    esi
+6692cf	pop    ebx
+6692d0	ret    0x4

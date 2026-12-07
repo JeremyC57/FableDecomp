@@ -1,0 +1,29 @@
+811040	push   esi
+811041	mov    esi,ecx
+811043	mov    al,BYTE PTR [esi+0x18]
+811046	test   al,al
+811048	mov    DWORD PTR [esi],0x1272378
+81104e	je     0x811080
+811050	push   edi
+811051	lea    edi,[esi+0x10]
+811054	mov    ecx,edi
+811056	call   0xa01b50
+81105b	test   eax,eax
+81105d	je     0x81107f
+81105f	mov    ecx,edi
+811061	call   0xa01b50
+811066	test   BYTE PTR [eax+0x91],0x1
+81106d	jne    0x81107f
+81106f	push   0x0
+811071	mov    ecx,edi
+811073	call   0xa01b50
+811078	mov    ecx,eax
+81107a	call   0x4c9b80
+81107f	pop    edi
+811080	lea    ecx,[esi+0x10]
+811083	call   0xa01c10
+811088	lea    ecx,[esi+0x8]
+81108b	call   0xa01c10
+811090	mov    DWORD PTR [esi],0x124f2c4
+811096	pop    esi
+811097	ret

@@ -1,40 +1,30 @@
-// NEntityEvents::CEventReceivedItem::CEventReceivedItem(void* giver, void* item, bool ownsItem) -- the event base (type 0), this class's vtable, the two intelligent pointers at +8 / +0x10 set to the giver and the item, the ownership byte at +0x18
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084AE80, length 85 bytes.
-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 and SetPItem @ 0x00A01B90 twice (the CIntelligentPointer vtable 0x01238C6C stored between
-// them each time). Vtable 0x01272360 = NEntityEvents::CEventReceivedItem (rtti-vtables.tsv). Shape: the base's type word precedes the vtable, each pointer's address is
-// formed with `lea edi`; the byte is loaded into dl last; `ret 0Ch`.
-struct __declspec(novtable) CEventBase_NEntityEvents {   // NEntityEvents::CEventBase (vtable 0x0124F2C4, never stored by a derived constructor)
-    virtual void v00();
-    long m_eventType;                              // +0x04
-    CEventBase_NEntityEvents() : m_eventType(0) { }
-};
+// NEntityEvents::CEventReceivedItem::CEventReceivedItem(CThing& thing_giving_item, CThing& item_received, bool kill_received_item) -- the event's base (WorldFrame 0), the giver and the item as intelligent pointers (set in member order), the kill flag
+// Leaf: ??0CEventReceivedItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0084AE80, 87 bytes, `ret 0Ch`. Ego_r.pdb 0x005260A0 + FableWin.pdb 0x01DC68F0; bound by 0x00844BC0
+//   CCreatureAction_GiveItemToThing::PerformAction (engine/NEntityEvents_CEventReceivedItem.h, FABLE_RETAIL_GIVE_ITEM_ACTION_PASS26).
+// Port + respell (agent BEH35, 2026-12-07; the BEH34 uES recipe for the CEventSoldItem twin 0x0084AF30): was the stand-in
+//   ??0CEventReceivedItem@NEntityEvents@@QAE@PAX0_N@Z on a row-local `__declspec(novtable)` CEventBase and void* intelligent pointers; now
+//   engine/NEntityEvents_CEventReceivedItem.h (add-only neutral FABLE_RETAIL_NENTITYEVENTS_CEVENTRECEIVEDITEM + _VIRTUALS) on NEntityEvents_CEventHitBase.h
+//   (CEventBase under FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION: the inline WorldFrame(0) ctor and empty virtual dtor in retail slot order),
+//   CIntelligentPointer.h (ctor 0x00A01B10, SetPItem 0x00A01B90, vtable 0x01238C6C) and CThing.h.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTCSHOTDEFINITIONBASE_COLLISION
+#define FABLE_RETAIL_NENTITYEVENTS_CEVENTRECEIVEDITEM
+#define FABLE_RETAIL_NENTITYEVENTS_CEVENTRECEIVEDITEM_VIRTUALS
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/NEntityEvents_CEventReceivedItem.h"
 
-struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
-    virtual void v00();
-    void* m_pItem;                                 // +0x04
-    CBaseIntelligentPointer();                     // 0x00A01B10
-    void SetPItem(void* item);                     // 0x00A01B90
-};
-
-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
-};
-
-namespace NEntityEvents {
-class CEventReceivedItem : public CEventBase_NEntityEvents { public:        // vtable 0x01272360
-    CIntelligentPointer m_giver;                   // +0x08
-    CIntelligentPointer m_item;                    // +0x10
-    bool                m_ownsItem;                // +0x18
-    virtual void v00();
-    CEventReceivedItem(void* giver, void* item, bool ownsItem);
-};
-}
-
-NEntityEvents::CEventReceivedItem::CEventReceivedItem(void* giver, void* item, bool ownsItem)
-    : CEventBase_NEntityEvents()
-    , m_giver(giver)
-    , m_item(item)
-    , m_ownsItem(ownsItem)
+NEntityEvents::CEventReceivedItem::CEventReceivedItem(CThing& thing_giving_item, CThing& item_received, bool kill_received_item)
+    : ThingGivingItem(&thing_giving_item)
+    , ItemReceived(&item_received)
+    , KillReceivedItem(kill_received_item)
 {
 }

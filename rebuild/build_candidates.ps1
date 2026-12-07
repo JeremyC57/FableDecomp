@@ -128064,7 +128064,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00661f20'
-        Module = 'CTCUserActionPointBase'
+        Module = 'CThingCreatureBase'
         Source = '00/66/CTCUserActionPointBase_IsActionPointFree_00661f20.cpp'
         TestSource = '00/66/CTCUserActionPointBase_IsActionPointFree_00661f20_test.cpp'
         PassPattern = '00661f20_TEST PASS'

@@ -14587,7 +14587,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00661ed0	GetCombatManager	CThingCreatureBase	__thiscall	CCombatManager *	1	CThingCreatureBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CThingCreatureBase_GetCombatManager_00661ed0.cpp
 00661ee0	GetMember_dword0xe0_deref0xf8_00661ee0	_global	__thiscall	ulong	1	CPixelShader *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CPixelShader_CountReferences_00661ee0.cpp
 00661ef0	PerformBlockedReaction	CThingCreatureBase	__thiscall	void	3	CThingCreatureBase *,CThingCreatureBase *,bool	1	yes	accepted									
-00661f20	IsActionPointFree	_global	__thiscall	bool	1	CTCUserActionPointBase *	1	yes	accepted									
+00661f20	HasQueuedActions	CThingCreatureBase	__thiscall	bool	1	CTCUserActionPointBase *	1	yes	accepted									
 00661f70	IsChild	CThingCreatureBase	__thiscall	bool	1	CThingCreatureBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CThingCreatureBase_IsChild_00661f70.cpp
 00661f90	GetCombatRadius	CThingCreatureBase	__thiscall	float	1	CThingCreatureBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CThingCreatureBase_GetCombatRadius_00661f90.cpp
 00661fc0	IsIndestructible	CThingCreatureBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -14741,7 +14741,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00669110	operator()<CThingBuilding>	CFilter_Bind2<CThingFilter_OverlappingSphere, CThingFilter_PosInContainmentVolume>	unknown	undefined	0		0	yes	accepted									
 006691c0	ClearAttackedByCreature	CThingCreatureBase	__thiscall	void	1	CAIStateGroup_MinionPutOutFires *	1	yes	accepted									
 00669230	SetKiller	CThingDeadCreature	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
-00669280	SetPreceedingPAnimEntry	CCreatureActionBase	__thiscall	void	2	CFrontEndScreen *,CCountedPointer<NUISystem::CAction> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CFrontEndScreen_AddActionOnLeftClicked_00669280.cpp
+00669280	SetPPreceedingAnimationEntry	CCreatureActionBase	__thiscall	void	2	CFrontEndScreen *,CCountedPointer<NUISystem::CAction> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CFrontEndScreen_AddActionOnLeftClicked_00669280.cpp
 00669300	CEventDied	NEntityEvents::CEventDied	__thiscall	undefined	3	CEventDied *,CThing *,CThing *	0	yes	accepted									
 00669350	GetType	NEntityEvents::CEventDied	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00669360	`scalar deleting destructor'	NEntityEvents::CEventDied	__thiscall	void *	2	CLandscapeBackgroundSubNodeSplitBranch *,uint	1	yes	accepted									

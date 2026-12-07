@@ -141,6 +141,13 @@ bool __fastcall IsToEvadeAllHits(const CThing& thing);                  // 0x008
 class CThing;
 namespace NCreatureMode { bool __fastcall IsAbleToMove(const CThing& thing); }   // 0x0085F3E0
 #endif
+#ifdef FABLE_RETAIL_NCREATUREMODE_REMOVEMOVEMENTBLOCKINGMODES
+// Opt-in (agent BEH35, 2026-12-07, row 0x0096EE90 CAIStateGroup_MeleeCombatNearby::Update): Ego_r.pdb 0x00834270 + FableWin.pdb 0x02832980
+// ?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z (static `__fastcall` free function), out of line in retail at 0x0085F600.
+// Declaration only.
+class CThing;
+namespace NCreatureMode { void __fastcall RemoveMovementBlockingModes(CThing& thing); }   // 0x0085F600
+#endif
 #ifdef FABLE_RETAIL_NCREATUREMODE_LIGHTNINGABLE
 // Nested opt-in (chunk 2015, row 0x007A0D90 CTCWillLightning::GetTargets): Ego_r.pdb ?IsLightningable@NCreatureMode@@YI_NABVCThing@@@Z, the
 // static `__fastcall` thing query out of line at 0x0085FAA0 (landed; `mov ecx,<thing> ; call`, 0x007A0E98 / 0x007A1029). Declaration only.

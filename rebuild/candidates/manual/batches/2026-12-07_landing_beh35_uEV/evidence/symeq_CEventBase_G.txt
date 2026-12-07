@@ -1,0 +1,9 @@
+# symeq.py ??_GCEventBase@NEntityEvents@@UAEPAXI@Z: the five uEV row objects (overlay = runs/uEV/HEADERS; 00811e70 on the shadow root with the new 0x0084AE80) v the HEAD objects of landed rows 0x00669300 (CEventDied ctor) and 0x0084AF30 (CEventSoldItem ctor, BEH34 uES)
+c25e82a3fbc6 insns=11 00811040.obj
+c25e82a3fbc6 insns=11 00811e90.obj
+c25e82a3fbc6 insns=11 0084ae80.obj
+c25e82a3fbc6 insns=11 00810fe0.obj
+c25e82a3fbc6 insns=11 00811e70.obj
+c25e82a3fbc6 insns=11 head_00669300.obj
+c25e82a3fbc6 insns=11 head_0084af30.obj
+# retail slot 0 of 0x0124F2C4 = 0x0057A502 (29 bytes): the same body with 'pop ecx' where the /O2 copies have 'add esp,4' (an /Os copy the linker kept); beh34 ruling 1 waived this copy for 0x0084AF30

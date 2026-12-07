@@ -1,0 +1,3 @@
+header	opt-in / request	rows	note
+engine/CTCCombat.h	add-only FABLE_RETAIL_CTCCOMBAT_SETPOSSIBLEQUEUEDACTION (applied in runs/uSC/HEADERS)	007332a0 006644f0	not in BEH set nor in BRIEF_DEF28 (= DEF27) set; edited add-only per the brief (checked, noted); hdrcheck2 =same, includer proof SAME
+engine/NEntityEvents_CEventReceivedItem.h	add-only neutral FABLE_RETAIL_NENTITYEVENTS_CEVENTRECEIVEDITEM + _VIRTUALS (applied in runs/uEV/HEADERS)	0084ae80 00810fe0 00811e70	not in BEH set nor DEF28 set; the CEventSoldItem twin; hdrcheck2 =same, includer 0x00844BC0 SAME

@@ -1,0 +1,14 @@
+run	address	kind	note
+uSC	006644f0	port	uUA debt: row-local models -> shared headers; self unchanged
+uSC	00669280	port+respell	SetPreceedingPAnimEntry (descriptive, ABV) -> SetPPreceedingAnimationEntry (Ego_r + FableWin, AAV)
+uSC	007332a0	port+respell	CTCCombat_Methods stand-in -> CTCCombat::SetPossibleQueuedAction ABV (Ego_r + FableWin)
+uSC	00661f20	port+respell	IsActionPointFree stand-in -> CThingCreatureBase::HasQueuedActions (Ego_r + FableWin)
+uMB	0093e5e0	port	T3 nf296 unit 4: IsInCombatMode (row-local CThing) -> CThingCreatureBase::IsAbleToStrafe; shared headers
+uMB	0096ee90	port	as 0093e5e0, plus NCreatureMode::IsAbleToMove / RemoveMovementBlockingModes
+uMB	0093d140	port+access	QAE -> IAE (Ego_r + FableWin protected) on the shared headers
+uMB	0093d180	R522-7 in place	QAE -> IBE (protected const): access + qualifier only; graded non-strict headers as HEAD
+uEV	00811040	port+respell	QAE -> UAE virtual dtor on NEntityEvents_CEventSoldItem.h _VIRTUALS
+uEV	00811e90	respell (thin row)	?ScalarDeletingDestructor@CEventSoldItem stand-in -> ??_GCEventSoldItem@NEntityEvents (includes ctor 0x0084AF30)
+uEV	0084ae80	port+respell	PAX stand-in -> AAVCThing (Ego_r + FableWin), the uES recipe
+uEV	00810fe0	port+respell	QAE -> UAE virtual dtor
+uEV	00811e70	respell (thin row)	made-up __fastcall stand-in -> ??_GCEventReceivedItem@NEntityEvents (includes ctor 0x0084AE80 of this run)

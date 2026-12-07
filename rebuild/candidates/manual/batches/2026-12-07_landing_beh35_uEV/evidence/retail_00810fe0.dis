@@ -1,0 +1,29 @@
+810fe0	push   esi
+810fe1	mov    esi,ecx
+810fe3	mov    al,BYTE PTR [esi+0x18]
+810fe6	test   al,al
+810fe8	mov    DWORD PTR [esi],0x1272360
+810fee	je     0x811020
+810ff0	push   edi
+810ff1	lea    edi,[esi+0x10]
+810ff4	mov    ecx,edi
+810ff6	call   0xa01b50
+810ffb	test   eax,eax
+810ffd	je     0x81101f
+810fff	mov    ecx,edi
+811001	call   0xa01b50
+811006	test   BYTE PTR [eax+0x91],0x1
+81100d	jne    0x81101f
+81100f	push   0x0
+811011	mov    ecx,edi
+811013	call   0xa01b50
+811018	mov    ecx,eax
+81101a	call   0x4c9b80
+81101f	pop    edi
+811020	lea    ecx,[esi+0x10]
+811023	call   0xa01c10
+811028	lea    ecx,[esi+0x8]
+81102b	call   0xa01c10
+811030	mov    DWORD PTR [esi],0x124f2c4
+811036	pop    esi
+811037	ret

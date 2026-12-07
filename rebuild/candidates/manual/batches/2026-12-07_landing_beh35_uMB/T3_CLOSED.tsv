@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf296	0x006621a0	entry 610: unit 4. Local CThingCreatureBase: IsInCombatMode / UsesCreatureModes (QAE) -> IsAbleToStrafe const (Ego_r + FableWin QBE; 17-byte body; the donor ShouldGoStraightIntoStrafe, both Cleanup and the JackOfBlades Cleanup call it) in 4 rows. Left (skipped-port): 0x0093E5E0 / 0x0096EE90 declare 	NF296 done-partial

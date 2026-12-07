@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+rewitness	?RegisterCombatant@CCombatManager@@QAEXPAVCThing@@0_N@Z	006edc50	0095b280	agent BEH35 uMB: 0x0093E5E0 / 0x0096EE90 (ported here onto the self spelling ?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z) stop emitting the made-up pointer form; 0x0095B280 (row-local CCombatManager) still emits it: witness moved there (NAME_FIXES lead)
+rewitness	?IsAbleToMove@@YI_NPAVCThing@@@Z	0085f3e0	009212c0	agent BEH35 uMB: 0x0096EE90 (ported here onto ?IsAbleToMove@NCreatureMode@@YI_NABVCThing@@@Z) stops emitting the made-up global form; 0x009212C0 still emits it: witness moved there (NAME_FIXES lead)
+rewitness	?RemoveMovementBlockingModes@@YIXPAVCThing@@@Z	0085f600	009212c0	agent BEH35 uMB: 0x0096EE90 (ported here onto ?RemoveMovementBlockingModes@NCreatureMode@@YIXAAVCThing@@@Z) stops emitting the made-up global form; 0x009212C0 still emits it: witness moved there (NAME_FIXES lead)

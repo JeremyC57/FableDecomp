@@ -1,32 +1,41 @@
-// CTCCombat::SetPossibleQueuedAction(CCreatureAction*) -- when the parent creature already has queued actions, the action is queued behind them and true is returned; otherwise false
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007332A0, length 40 bytes (+ int3 padding).
-// Callees: CThingCreatureBase "has queued actions" @ 0x00661F20 (the action list at +0x108 is non-empty;
-// landed under the propagated label CTCUserActionPointBase::IsActionPointFree), CThingCreatureBase queue
-// action @ 0x00664490 (appends a 0x10-byte node to that list; manifest "PhysicsSegment_AssignSegment" is
-// propagated).
+// CTCCombat::SetPossibleQueuedAction(const CCreatureActionBase& action) -- when the parent creature already has queued actions, the action is queued behind them and true is returned; otherwise false
+// Leaf: ?SetPossibleQueuedAction@CTCCombat@@QAE_NABVCCreatureActionBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007332A0, length 40 bytes (+ int3 padding). Ego_r.pdb 0x0074B430 + FableWin.pdb 0x025023F0
+//   ?SetPossibleQueuedAction@CTCCombat@@QAE_NABVCCreatureActionBase@@@Z (Ego_r order IsMeleeBlockCounterValid 0x0074B420 / this =
+//   retail 0x00733290 / 0x007332A0).
+// Port + respell (agent BEH35, 2026-12-07): was the stand-in ?SetPossibleQueuedAction@CTCCombat_Methods@@QAE_NPAUCCreatureAction@@@Z on a
+//   row-local derived struct and CThingCreatureBase model; now the shared engine/CTCCombat.h retail class (add-only
+//   _SETPOSSIBLEQUEUEDACTION) and engine/CThingCreatureBase.h (HasQueuedActions 0x00661F20 Ego_r + FableWin, add-only _HASQUEUEDACTIONS;
+//   AddQueuedAction 0x00664490 under the existing _ACTIONQUERY).
 // Layout = engine/CTCCombat.h: ParentCreature +0x24.
-// Shape: `if (test) { call; return true; } return false;` -- the parent creature is re-read from `this`
-// for each call (esi = this), `mov al,1` / `xor al,al` byte returns.
+// Shape: the parent creature is re-read from `this` for each call (esi = this), `mov al,1` / `xor al,al` byte returns.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
+#define FABLE_RETAIL_CTHINGCREATUREBASE_HASQUEUEDACTIONS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTCCOMBAT
+#define FABLE_RETAIL_CTCCOMBAT_SETPOSSIBLEQUEUEDACTION
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CThing.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/ECombatAbilityDataType.h"
 #include "engine/CTCCombat.h"
 
-struct CCreatureAction;
-
-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x00664490 ?AddQueuedAction@CThingCreatureBase@@QAEXABVCCreatureActionBase@@@Z (was ?QueueAction@CThingCreatureBase@@QAEXPAUCCreatureAction@@@Z)
-class CCreatureActionBase;
-class CThingCreatureBase { public:
-    bool HasQueuedActions() const;                                // 0x00661F20
- public: void AddQueuedAction(CCreatureActionBase const&); };
-
-struct CTCCombat_Methods : CTCCombat {
-    bool SetPossibleQueuedAction(CCreatureAction* action);
-};
-
-bool CTCCombat_Methods::SetPossibleQueuedAction(CCreatureAction* action)
+bool CTCCombat::SetPossibleQueuedAction(const CCreatureActionBase& action)
 {
     if (ParentCreature->HasQueuedActions()) {
-        reinterpret_cast<CThingCreatureBase*>(ParentCreature)->AddQueuedAction(*reinterpret_cast<CCreatureActionBase const*>(action));
+        ParentCreature->AddQueuedAction(action);
         return true;
     }
     return false;

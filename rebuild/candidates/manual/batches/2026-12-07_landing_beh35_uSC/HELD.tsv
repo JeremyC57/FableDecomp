@@ -1,0 +1,3 @@
+address	row	reason	what it needs
+pool	$S/w23/beh_unlanded.tsv (61 rows)	not started (context: scopes 1-3 fully gated first)	the next agent; the smallest rows each need their callee ctor ported first (e.g. 0x00742730 -> 0x0073FDB0); 0x00742710 RN-W2B-1 and 0x00742850 T3 nf455 b2h stay held
+0093d180	ShouldGoStraightIntoStrafe (uMB, in place)	landed in place (access + const) on its HEAD row-local model; not a full port	a port of the XY float math onto C3DVector.h / C2DVector.h (C2DVector.h is DEF set: read-only use)

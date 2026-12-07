@@ -464,6 +464,11 @@ public:
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
     void AddQueuedAction(const CCreatureActionBase&);
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_HASQUEUEDACTIONS
+    // Opt-in (agent BEH35, 2026-12-07, row 0x007332A0 CTCCombat::SetPossibleQueuedAction): Ego_r.pdb 0x0053CD70 + FableWin.pdb 0x01D93C10
+    // ?HasQueuedActions@CThingCreatureBase@@QBE_NXZ (public const), out of line in retail at 0x00661F20. Declaration only: no layout change.
+    bool HasQueuedActions() const;                                       // 0x00661F20
+#endif
     // Chunk 751 (row 0x0072C930 CTCSpecialAbilities::SetupFireballSpell): Ego_r.pdb ?IsFreeToPerformAction@CThingCreatureBase@@QBE_NABVCCreatureActionBase@@@Z,
     // out of line in retail at 0x00662210. Declaration only: no layout change.
     bool IsFreeToPerformAction(const CCreatureActionBase&) const;       // 0x00662210

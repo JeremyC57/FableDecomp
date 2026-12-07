@@ -1,0 +1,16 @@
+7332a0	push   esi
+7332a1	mov    esi,ecx
+7332a3	mov    ecx,DWORD PTR [esi+0x24]
+7332a6	call   0x661f20
+7332ab	test   al,al
+7332ad	je     0x7332c2
+7332af	mov    eax,DWORD PTR [esp+0x8]
+7332b3	mov    ecx,DWORD PTR [esi+0x24]
+7332b6	push   eax
+7332b7	call   0x664490
+7332bc	mov    al,0x1
+7332be	pop    esi
+7332bf	ret    0x4
+7332c2	xor    al,al
+7332c4	pop    esi
+7332c5	ret    0x4

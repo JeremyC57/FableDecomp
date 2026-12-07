@@ -1,0 +1,7 @@
+661f20	mov    eax,DWORD PTR [ecx+0x108]
+661f26	mov    edx,DWORD PTR [eax]
+661f28	xor    ecx,ecx
+661f2a	cmp    edx,eax
+661f2c	setne  cl
+661f2f	mov    al,cl
+661f31	ret

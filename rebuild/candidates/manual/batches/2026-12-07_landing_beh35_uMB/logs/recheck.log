@@ -1,0 +1,21 @@
+addr       parity           behav  name
+0093d140   RELOCATION_MATCH PASS   UpdateCurrentAction
+0093d180   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0093d180   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093d180   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0093d180   WARN SHARED_HEADER_AVAILABLE CFilter_Bind3 (engine/CFilter_Bind3.h)
+0093d180   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0093d180   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+0093d180   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0093d180   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0093d180   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+0093d180   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MeleeCombatNearbyBase (engine/CAIStateGroup_MeleeCombatNearbyBase.h)
+0093d180   RELOCATION_MATCH PASS   ShouldGoStraightIntoStrafe
+0093e5e0   RELOCATION_MATCH PASS   Update
+0096ee90   RELOCATION_MATCH PASS   Update
+
+WINS: 4
+  0093d140 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyBase::?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ
+  0093d180 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearbyBase::?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@IBE_NXZ
+  0093e5e0 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby2::?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
+  0096ee90 RELOCATION_MATCH CAIStateGroup_MeleeCombatNearby::?Update@CAIStateGroup_MeleeCombatNearby@@MAEXXZ

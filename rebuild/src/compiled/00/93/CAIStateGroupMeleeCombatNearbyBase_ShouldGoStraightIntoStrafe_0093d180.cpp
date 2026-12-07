@@ -1,5 +1,5 @@
 // CAIStateGroup_MeleeCombatNearbyBase::ShouldGoStraightIntoStrafe() -- in combat mode, with a live enemy and the
-// Leaf: ?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@QAE_NXZ
+// Leaf: ?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@IBE_NXZ
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // group running: strafe straight away when the creature is nearer the enemy (XY plane) than its preferred combat
 // position is.
@@ -162,10 +162,11 @@ struct CAIStateGroup_MeleeCombatNearbyBase : CAIStateGroupBase {
     CBaseIntelligentPointer PEnemy;             // +0x14 CIntelligentPointer<CThingCreatureBase>
     bool Archer;                                // +0x1c
     CThingCreatureBase* GetPEnemy() const { return (CThingCreatureBase*)PEnemy.GetPItem(); }
-    bool ShouldGoStraightIntoStrafe();
+protected:
+    bool ShouldGoStraightIntoStrafe() const;   // R522-7 (agent BEH35): protected const, Ego_r.pdb 0x00960F20 + FableWin.pdb 0x02B8F890 ?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@IBE_NXZ
 };
 
-bool CAIStateGroup_MeleeCombatNearbyBase::ShouldGoStraightIntoStrafe()
+bool CAIStateGroup_MeleeCombatNearbyBase::ShouldGoStraightIntoStrafe() const
 {
     if (((CThingCreatureBase*)PBrain->PCreature)->IsAbleToStrafe() && IS_THING_ALIVE(PEnemy) && !IsStopping()) {
         CThingCreatureBase* self = (CThingCreatureBase*)PBrain->PCreature;

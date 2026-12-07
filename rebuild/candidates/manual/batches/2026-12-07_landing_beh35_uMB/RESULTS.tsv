@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+0093e5e0	ACCEPT	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ	port (BEH35 uMB); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0096ee90	ACCEPT	?Update@CAIStateGroup_MeleeCombatNearby@@MAEXXZ	?Update@CAIStateGroup_MeleeCombatNearby@@MAEXXZ	port (BEH35 uMB); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0093d140	ACCEPT	?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@QAEXXZ	?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ	port (BEH35 uMB); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0093d180	ACCEPT	?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@QAE_NXZ	?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@IBE_NXZ	R522-7 in place (BEH35 uMB); RELOCATION_MATCH + test PASS (strict leaf; headers non-strict: R522-7 in place on the HEAD row-local model, as HEAD)

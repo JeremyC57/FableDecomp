@@ -1485,6 +1485,7 @@ address	set	witnessed_by_other_row	symbol
 0053cb7f	fablewin	n	??_G?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAEPAXI@Z
 0053cb9b	fablewin	y	??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@ABV01@@Z
 0053cd46	fablewin	y	??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@XZ
+0053ce87	egod	n	??_GCList@NUISystem@@W3AEPAXI@Z
 0053e8a0	fablewin	n	?IsClickable@CMenuEntry@NUISystem@@UBE_NXZ
 0053e8c0	egod	n	??_GCMenuEntry@NUISystem@@W3AEPAXI@Z
 0053fbe0	fablewin	y	?GetDynamicSize@CViewport@NUISystem@@UBE?AVC2DVector@@XZ
@@ -7204,6 +7205,9 @@ address	set	witnessed_by_other_row	symbol
 0124605c	egod	y	??_7CComponent@NUISystem@@6BCActionParam@1@@
 01246064	egod	y	??_7CComponent@NUISystem@@6BCObserver@1@@
 0124608c	egod	y	??_7CComponent@NUISystem@@6BCUIInterface@1@@
+012462b4	egod	y	??_7CList@NUISystem@@6BCActionParam@1@@
+012462bc	egod	y	??_7CList@NUISystem@@6BCObserver@1@@
+012462e4	egod	y	??_7CList@NUISystem@@6BCUIInterface@1@@
 012465fc	egod	y	??_7CMenuEntry@NUISystem@@6BCActionParam@1@@
 01246604	egod	y	??_7CMenuEntry@NUISystem@@6BCObserver@1@@
 0124662c	egod	y	??_7CMenuEntry@NUISystem@@6BCUIInterface@1@@

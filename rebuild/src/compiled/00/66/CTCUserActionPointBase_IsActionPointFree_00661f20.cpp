@@ -1,37 +1,29 @@
-// CTCUserActionPointBase::IsActionPointFree() -- the user list at +0x108 is non-empty
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00661F20, oracle length 18 bytes.
-// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
-//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
-//
-// Retail bytes:  mov eax,[ecx+108h] ; mov edx,[eax] ; xor ecx,ecx ; cmp edx,eax ; setne cl ; mov al,cl ; ret
-// True when the std::list at +0x108 has at least one node (sentinel->next != sentinel). The
-// register-width `setne cl ; mov al,cl` is the plain `return a != b;` bool form.
-class CThing;
-// Retail std::list (4 bytes: sentinel pointer) with an iterator OBJECT; begin()/end() are
-// re-read from `this` on every use (see docs/pipeline/GOTCHAS.md).
-template<class T> struct CRetailList {
-    struct node { node* next; node* prev; T value; };
-    node* head;
-    struct iterator {
-        node* p; explicit iterator(node* q) : p(q) {}
-        T& operator*() const { return p->value; }
-        iterator& operator++() { p = p->next; return *this; }
-        bool operator!=(const iterator& o) const { return p != o.p; }
-        bool operator==(const iterator& o) const { return p == o.p; }
-    };
-    iterator begin() { return iterator(head->next); }
-    iterator end() { return iterator(head); }
-    bool empty() const { return head->next == head; }
-    T& front() { return *begin(); }
-};
+// CThingCreatureBase::HasQueuedActions() const -- the creature's queued-action list (PQueuedActions +0x108) is non-empty
+// Leaf: ?HasQueuedActions@CThingCreatureBase@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00661F20, 18 bytes (`ret`). Ego_r.pdb 0x0053CD70 + FableWin.pdb 0x01D93C10
+//   ?HasQueuedActions@CThingCreatureBase@@QBE_NXZ; bound so by the landed caller 0x007332A0 CTCCombat::SetPossibleQueuedAction.
+// Port + respell (agent BEH35, 2026-12-07): was the stand-in ?IsActionPointFree@CTCUserActionPointBase_Retail@@QAE_NXZ (a row-local struct with a
+//   list "Users" at +0x108; the manifest label CTCUserActionPointBase::IsActionPointFree was propagated). Class model: engine/CThingCreatureBase.h
+//   retail branch (PQueuedActions, std::list<CCountedPointer<CCreatureActionBase> > at +0x108) with the add-only _HASQUEUEDACTIONS opt-in.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_HASQUEUEDACTIONS
+#define FABLE_RETAIL_C3DVECTOR
+#include "fable_string.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CThing.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
 
-struct CTCUserActionPointBase_Retail {
-    unsigned char        _pad_0x00[0x108];
-    CRetailList<CThing*> Users;             // +0x108 (name from use)
-    bool IsActionPointFree();
-};
-
-bool CTCUserActionPointBase_Retail::IsActionPointFree()
+bool CThingCreatureBase::HasQueuedActions() const
 {
-    return !this->Users.empty();
+    return !PQueuedActions.empty();
 }

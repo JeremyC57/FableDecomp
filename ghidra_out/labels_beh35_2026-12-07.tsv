@@ -1,0 +1,14 @@
+address	name	evidence
+00661f20	CThingCreatureBase::HasQueuedActions	Landed self (PDB), landing_beh35_uSC
+006644f0	CThingCreatureBase::SetCurrentAction	Landed self (PDB), landing_beh35_uSC
+00669280	CCreatureActionBase::SetPPreceedingAnimationEntry	Landed self (PDB), landing_beh35_uSC
+007332a0	CTCCombat::SetPossibleQueuedAction	Landed self (PDB), landing_beh35_uSC
+0093d140	CAIStateGroup_MeleeCombatNearbyBase::UpdateCurrentAction	Landed self (PDB), landing_beh35_uMB
+0093d180	CAIStateGroup_MeleeCombatNearbyBase::ShouldGoStraightIntoStrafe	Landed self (PDB), landing_beh35_uMB
+0093e5e0	CAIStateGroup_MeleeCombatNearby2::Update	Landed self (PDB), landing_beh35_uMB
+0096ee90	CAIStateGroup_MeleeCombatNearby::Update	Landed self (PDB), landing_beh35_uMB
+00810fe0	NEntityEvents::CEventReceivedItem::~CEventReceivedItem	Landed self (PDB), landing_beh35_uEV
+00811040	NEntityEvents::CEventSoldItem::~CEventSoldItem	Landed self (PDB), landing_beh35_uEV
+00811e70	NEntityEvents::CEventReceivedItem::`scalar_deleting_destructor'	Landed self (PDB), landing_beh35_uEV
+00811e90	NEntityEvents::CEventSoldItem::`scalar_deleting_destructor'	Landed self (PDB), landing_beh35_uEV
+0084ae80	NEntityEvents::CEventReceivedItem::CEventReceivedItem	Landed self (PDB), landing_beh35_uEV

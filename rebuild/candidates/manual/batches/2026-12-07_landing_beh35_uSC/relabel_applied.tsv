@@ -1,0 +1,2 @@
+00669280	CCreatureActionBase	SetPPreceedingAnimationEntry
+00661f20	CThingCreatureBase	HasQueuedActions

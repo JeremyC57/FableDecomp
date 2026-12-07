@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?TakeOver@CCreatureActionBase@@QAEXABUCActionState@@@Z -> ?SetPPreceedingAnimationEntry@CCreatureActionBase@@QAEXAAV?$CCountedPointer@VCAnimationEntry@@@@@Z	00669280	006644f0	agent BEH35 uSC: the made-up TakeOver binder of 0x00669280 becomes the Ego_r + FableWin spelling the ported 0x006644F0 emits (= the respelt self of 0x00669280 in this run)
+replace	?SetPossibleQueuedAction@CTCCombat@@QAE_NPBVCCreatureActionBase@@@Z -> ?SetPossibleQueuedAction@CTCCombat@@QAE_NABVCCreatureActionBase@@@Z	007332a0	006644f0	agent BEH35 uSC: the made-up pointer form becomes the Ego_r + FableWin by-reference spelling the ported 0x006644F0 emits (= the respelt self of 0x007332A0 in this run)

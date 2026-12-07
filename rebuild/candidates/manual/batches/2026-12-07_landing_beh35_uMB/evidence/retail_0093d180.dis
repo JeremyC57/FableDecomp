@@ -1,0 +1,81 @@
+93d180	sub    esp,0x18
+93d183	push   esi
+93d184	mov    esi,ecx
+93d186	mov    eax,DWORD PTR [esi+0x4]
+93d189	mov    ecx,DWORD PTR [eax+0x18]
+93d18c	push   edi
+93d18d	call   0x6621a0
+93d192	test   al,al
+93d194	je     0x93d264
+93d19a	lea    edi,[esi+0x14]
+93d19d	mov    ecx,edi
+93d19f	call   0xa01b50
+93d1a4	test   eax,eax
+93d1a6	je     0x93d264
+93d1ac	mov    ecx,edi
+93d1ae	call   0xa01b50
+93d1b3	test   BYTE PTR [eax+0x91],0x1
+93d1ba	jne    0x93d264
+93d1c0	mov    ecx,esi
+93d1c2	call   0x8fd010
+93d1c7	test   al,al
+93d1c9	jne    0x93d264
+93d1cf	mov    ecx,DWORD PTR [esi+0x4]
+93d1d2	mov    ecx,DWORD PTR [ecx+0x18]
+93d1d5	push   ebx
+93d1d6	push   ecx
+93d1d7	lea    edx,[esp+0x1c]
+93d1db	push   edx
+93d1dc	call   0x661ed0
+93d1e1	mov    ecx,eax
+93d1e3	call   0x6ea770
+93d1e8	mov    eax,DWORD PTR [esi+0x4]
+93d1eb	mov    ebx,DWORD PTR [eax+0x18]
+93d1ee	mov    ecx,edi
+93d1f0	call   0xa01b50
+93d1f5	mov    ecx,eax
+93d1f7	call   0x4c73d0
+93d1fc	mov    ecx,ebx
+93d1fe	mov    esi,eax
+93d200	call   0x4c73d0
+93d205	fld    DWORD PTR [eax]
+93d207	fsub   DWORD PTR [esi]
+93d209	mov    ecx,edi
+93d20b	fstp   DWORD PTR [esp+0xc]
+93d20f	fld    DWORD PTR [eax+0x4]
+93d212	fsub   DWORD PTR [esi+0x4]
+93d215	fstp   DWORD PTR [esp+0x10]
+93d219	call   0xa01b50
+93d21e	mov    ecx,eax
+93d220	call   0x4c73d0
+93d225	fld    DWORD PTR [esp+0x18]
+93d229	fsub   DWORD PTR [eax]
+93d22b	pop    ebx
+93d22c	fld    DWORD PTR [esp+0x18]
+93d230	fsub   DWORD PTR [eax+0x4]
+93d233	fld    DWORD PTR [esp+0xc]
+93d237	fmul   DWORD PTR [esp+0xc]
+93d23b	fld    DWORD PTR [esp+0x8]
+93d23f	fmul   DWORD PTR [esp+0x8]
+93d243	faddp  st(1),st
+93d245	fld    st(1)
+93d247	fmul   st,st(2)
+93d249	fld    st(3)
+93d24b	fmul   st,st(4)
+93d24d	faddp  st(1),st
+93d24f	fcompp
+93d251	fnstsw ax
+93d253	fstp   st(0)
+93d255	test   ah,0x41
+93d258	fstp   st(0)
+93d25a	jne    0x93d264
+93d25c	pop    edi
+93d25d	mov    al,0x1
+93d25f	pop    esi
+93d260	add    esp,0x18
+93d263	ret
+93d264	pop    edi
+93d265	xor    al,al
+93d267	pop    esi
+93d268	add    esp,0x18
+93d26b	ret

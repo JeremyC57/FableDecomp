@@ -1,0 +1,27 @@
+84ae80	push   esi
+84ae81	mov    esi,ecx
+84ae83	push   edi
+84ae84	lea    edi,[esi+0x8]
+84ae87	mov    ecx,edi
+84ae89	mov    DWORD PTR [esi+0x4],0x0
+84ae90	mov    DWORD PTR [esi],0x1272360
+84ae96	call   0xa01b10
+84ae9b	mov    eax,DWORD PTR [esp+0xc]
+84ae9f	push   eax
+84aea0	mov    ecx,edi
+84aea2	mov    DWORD PTR [edi],0x1238c6c
+84aea8	call   0xa01b90
+84aead	lea    edi,[esi+0x10]
+84aeb0	mov    ecx,edi
+84aeb2	call   0xa01b10
+84aeb7	mov    ecx,DWORD PTR [esp+0x10]
+84aebb	push   ecx
+84aebc	mov    ecx,edi
+84aebe	mov    DWORD PTR [edi],0x1238c6c
+84aec4	call   0xa01b90
+84aec9	mov    dl,BYTE PTR [esp+0x14]
+84aecd	pop    edi
+84aece	mov    BYTE PTR [esi+0x18],dl
+84aed1	mov    eax,esi
+84aed3	pop    esi
+84aed4	ret    0xc

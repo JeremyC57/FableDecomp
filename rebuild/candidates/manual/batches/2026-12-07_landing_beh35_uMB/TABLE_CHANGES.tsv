@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+replace	?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@QAE_NXZ -> ?ShouldGoStraightIntoStrafe@CAIStateGroup_MeleeCombatNearbyBase@@IBE_NXZ	0093d180	0093e5e0	agent BEH35 uMB: access / const respell of 0x0093D180 (Ego_r + FableWin protected const), its binders 0x0093E5E0 / 0x0096EE90 ported here
+replace	?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@QAEXXZ -> ?UpdateCurrentAction@CAIStateGroup_MeleeCombatNearbyBase@@IAEXXZ	0093d140	0093e5e0	agent BEH35 uMB: access respell of 0x0093D140 (Ego_r + FableWin protected), its binders 0x0093E5E0 / 0x0096EE90 ported here

@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+00811040	ACCEPT	??1CEventSoldItem@NEntityEvents@@QAE@XZ	??1CEventSoldItem@NEntityEvents@@UAE@XZ	port (BEH35 uEV); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00811e90	ACCEPT	?ScalarDeletingDestructor@CEventSoldItem@@QAEPAXI@Z	??_GCEventSoldItem@NEntityEvents@@UAEPAXI@Z	port (BEH35 uEV); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0084ae80	ACCEPT	??0CEventReceivedItem@NEntityEvents@@QAE@PAX0_N@Z	??0CEventReceivedItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	port (BEH35 uEV); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00810fe0	ACCEPT	??1CEventReceivedItem@NEntityEvents@@QAE@XZ	??1CEventReceivedItem@NEntityEvents@@UAE@XZ	port (BEH35 uEV); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00811e70	ACCEPT	?CEventReceivedItem_scalar_deleting_destructor@@YIPAXPAUCEventReceivedItem@@HI@Z	??_GCEventReceivedItem@NEntityEvents@@UAEPAXI@Z	port (BEH35 uEV); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
