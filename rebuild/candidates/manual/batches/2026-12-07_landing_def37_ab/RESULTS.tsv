@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005f3bcf	ACCEPT	??0CTCInventoryAbilities@@QAE@AAVCThing@@@Z	??0CTCInventoryAbilities@@QAE@AAVCThing@@@Z	port onto engine/CTCInventoryAbilities.h + stlport (R35-3 follow-up, DEF36 HELD plan): the row-local CLongFillVector / CHeroAbilityDefEntryVector / CSpellCategoryComponentMap / CAbilityComponentMap model replaced by the header's STLport members; self unchanged (Ego_r + FableWin); strict RELOCATION_MATCH PASS

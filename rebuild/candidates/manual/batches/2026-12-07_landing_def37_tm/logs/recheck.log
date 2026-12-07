@@ -1,0 +1,8 @@
+addr       parity           behav  name
+004cd9d0   RELOCATION_MATCH PASS   _Vector_base
+00525d90   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+00525d90   RELOCATION_MATCH PASS   OnLevelUnload
+
+WINS: 2
+  004cd9d0 RELOCATION_MATCH std::_Vector_base::??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@IABV?$allocator@K@1@@Z
+  00525d90 RELOCATION_MATCH CThingManager::?OnLevelUnload@CThingManager@@QAEXJ_N@Z

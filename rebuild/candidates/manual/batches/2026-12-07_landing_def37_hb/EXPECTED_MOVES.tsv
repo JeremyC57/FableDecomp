@@ -1,0 +1,4 @@
+address	from	to	why
+0066e734	split_fixable	agree_pdb	the two made-up binder spellings of the CBase ctor (CInventoryListenerBase / CInventoryMapListener) deleted; both ctors bind ??0CBase@NHeroInformationScreens@@QAE@XZ
+01243558	split_fixable	agree_pdb	the made-up ??_7CTCInventoryClothing@@6BCInventoryListenerBase@@@ line deleted
+01257a84	split_fixable	agree_pdb	the made-up ??_7CTCInventoryMap@@6BCInventoryMapListener@@@ line deleted

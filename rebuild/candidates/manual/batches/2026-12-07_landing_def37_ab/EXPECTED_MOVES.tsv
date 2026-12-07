@@ -1,0 +1,4 @@
+address	from	to	why
+00512630	split_unknown	agree_std	the made-up ??0CLongFillVector binder line (witness 0x005F3BCF) deleted; the port calls the self vector<long>(n, v, a)
+005f9452	split_fixable	agree_pdb	the made-up ??0CSpellCategoryComponentMap binder line deleted; the port binds the FableWin.pdb map spelling (= self)
+005f9bfe	split_unknown	agree_std	the made-up ??0CHeroAbilityDefEntryVector binder line deleted; the port binds the self vector<pair<long, CDefPointer<const CHeroAbilityDef> > >(n, v, a)

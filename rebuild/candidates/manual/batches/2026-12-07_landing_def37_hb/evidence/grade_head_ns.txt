@@ -1,0 +1,11 @@
+004e7cc3   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+004e7cc3   WARN RELOC_NAME: ??0CInventoryListenerBase@@QAE@XZ -> 0066e734 labelled 'NHeroInformationScreens::CBase::CBase'
+004e7cc3   WARN RELOC_NAME: ??0CSuitPartMap@@QAE@XZ -> 004df7ff labelled 'std::map<T_004df7ff>::map'
+004e7cc3   WARN RELOC_NAME: ??0CMorphHandleMap@@QAE@XZ -> 004e76df labelled 'CDisplayManager::CopyBackBufferToTexture'
+004e7cc3   WARN RELOC_NAME: ??0CComponentItemMap@@QAE@XZ -> 004df81d labelled 'std::map<T_004df81d>::map'
+004e7cc3   RELOCATION_MATCH PASS   CTCInventoryClothing
+00606d20   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00606d20   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00606d20   WARN RELOC_NAME: ??0CInventoryMapListener@@QAE@XZ -> 0066e734 labelled 'NHeroInformationScreens::CBase::CBase'
+00606d20   RELOCATION_MATCH PASS   CTCInventoryMap
+EXIT 0

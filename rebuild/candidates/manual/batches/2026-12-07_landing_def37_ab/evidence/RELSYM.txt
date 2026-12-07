@@ -1,0 +1,2 @@
+005f3bcf UNDEF not in PDB sets / bindings: ??0?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAE@IABU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@1@ABV?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@1@@Z
+relsym: 1 objects, 1 problems, 0 vftables unbound at the retail address

@@ -1,0 +1,28 @@
+--- /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF37/rebuild/include/engine/CTCInventoryAbilities.h	2026-12-07 07:51:48.940144877 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentDEF37/runs/ab/HEADERS/engine/CTCInventoryAbilities.h	2026-12-07 08:10:32.038858859 +0000
+@@ -287,6 +287,25 @@
+     virtual EPlayerMode GetPlayerMode() const;
+     virtual NHeroInformationScreens::EScreenType GetScreenType() const;
+ #endif // FABLE_RETAIL_CTCINVENTORYABILITIES_HISCREEN
++#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_CTOR_VSLOTS
++// Add-only opt-in (agent DEF37, 2026-12-07, row 0x005F3BCF CTCInventoryAbilities::CTCInventoryAbilities, which emits both vftables
++// 0x01256AD4 / 0x01256AC0): the remaining overrides of the class, declarations only (no layout change; an override adds no slot). With
++// _ONSERIALISE (slot 1), _VSLOTS (8, 23), _VSLOTS3 (21) and _HISCREEN (CBase 1, 2) every retail slot of both tables names its override.
++// Spellings: Ego_r.pdb + FableWin.pdb, except OnItemSelected (FableWin.pdb only, one PDB).
++public:
++    virtual void OnCreate();                                                        // slot 4, 0x005F4A86
++    virtual void OnInitialActivate();                                               // slot 6, 0x005F6B47
++    virtual void FrameUpdate();                                                     // slot 9, 0x005EE418
++    virtual void Copy(const CTCBase& other);                                        // slot 12, 0x005F3DC6
++    virtual void OnKill();                                                          // slot 14, 0x005EDF76
++    virtual CCharString GetClassTypeName() const;                                   // slot 22, 0x005FA385
++    virtual void OpenInventory();                                                   // slot 30, 0x005F05E5
++    virtual void OnItemSelected(long itemDefIndex, bool& handled);                  // slot 33, 0x005FA39C (FableWin.pdb, one PDB)
++#ifndef FABLE_RETAIL_CTCINVENTORYABILITIES_SCREEN
++    virtual NUISystem::CComponent* ConstructScreen(NUISystem::CComponent* parent);  // slot 77, 0x005F519F
++#endif
++    virtual CWideString GetScreenName() const;                                      // CBase slot 0, 0x005EDFA2
++#endif // FABLE_RETAIL_CTCINVENTORYABILITIES_CTOR_VSLOTS
+ };
+ FABLE_STATIC_ASSERT_AT(219, sizeof(CTCInventoryAbilities)==0x1d8);
+ #else // FABLE_RETAIL_CTCINVENTORYABILITIES

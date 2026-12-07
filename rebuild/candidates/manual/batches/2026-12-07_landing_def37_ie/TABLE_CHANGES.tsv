@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??0CAbilityComponentMap@@QAE@XZ	00579842	0057832d	made-up row-local member type of the old CTCInventoryExperience ctor model (witness in this run); the port calls the target's self map<EHeroAbility, CComponent*>() (bound by run ab's add, witness the CTCInventoryAbilities ctor)

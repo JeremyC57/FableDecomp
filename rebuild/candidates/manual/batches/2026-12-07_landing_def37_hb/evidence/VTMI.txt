@@ -1,0 +1,11 @@
+004e7cc3.obj ??_7CTCInventoryClothing@@6BCBase@NHeroInformationScreens@@@ retail 01243558 slots 4 OK notes 0
+004e7cc3.obj ??_7CTCInventoryClothing@@6BCTCInventoryBase@@@ retail 0124356c slots 1 BAD notes 0
+  0 OK 004e7d7b ??_ECTCInventoryClothing@@UAEPAXI@Z ??_G bytes EQ (28)
+  RETAIL_LONGER next dword 005b369a is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD
+00606d20.obj ??_7CTCInventoryMap@@6BCBase@NHeroInformationScreens@@@ retail 01257a84 slots 4 BAD notes 0
+  0 BAD 005faf10 ?GetScreenName@CTCInventoryMap@@UBE?AVCWideString@@XZ want ?vfunc_0@CTCInventoryMap@@UAE?AVCWideString@@XZ
+00606d20.obj ??_7CTCInventoryMap@@6BCTCInventoryBase@@@ retail 01257a9c slots 1 BAD notes 0
+  0 BAD 00619f50 ?v00@CTCInventoryMap@@UAEXXZ want ??_ECTCInventoryMap@@UAEPAXI@Z;??_GCTCInventoryMap@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00606300 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

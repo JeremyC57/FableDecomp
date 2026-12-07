@@ -1,6 +1,11 @@
 // CTCInventoryClothing::CTCInventoryClothing(CThing& thing) -- construct the clothing inventory: the inventory base, the listener base at +0x130, the menu-entry vector, the three maps, and the mannequin / list members
-// Leaf: ??0CTCInventoryClothing
+// Leaf: ??0CTCInventoryClothing@@QAE@AAVCThing@@@Z
 // Naming (NF455, r454b): the constructor takes `CThing&`, ??0CTCInventoryClothing@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCInventoryClothing@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
+// Port (agent DEF37, 2026-12-07, R36-1 / T3 nf303 entry 65): the secondary base at +0x130 is NHeroInformationScreens::CBase from
+//   engine/NHeroInformationScreens_CBase.h (Ego_r.pdb + FableWin.pdb; RTTI / Ego_d PUB32 ??_7CTCInventoryClothing@@6BCBase@NHeroInformationScreens@@@),
+//   with the class's three / four CBase overrides in their PDB spellings, so the ctor calls ??0CBase@NHeroInformationScreens@@QAE@XZ and
+//   emits the secondary vftable under its retail name; was a made-up row-local listener class. The primary base keeps its row-local
+//   global-scope model (T3 nf308).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004E7CC3, length 120 bytes, `ret 4`.
 // Label correction: the catalog row says "CTCHero::CTCHero", but the vtable stores are CTCInventoryClothing's (primary
 // 0x0124356C, the secondary listener side 0x01243558 at +0x130; rtti-vtables.tsv).
@@ -23,11 +28,8 @@ public:
     virtual ~CTCInventoryBase();
     unsigned char _pad04[0x130 - 0x04];
 };
-class CInventoryListenerBase {                  // secondary base, vtable stored by its out-of-line ctor
-public:
-    CInventoryListenerBase();                   // 0x0066E734
-    virtual void OnNotify();
-};
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#include "engine/NHeroInformationScreens_CBase.h"   // secondary base: CBase() 0x0066E734 (out of line), vtable 0x0123A3E0
 struct CMenuEntry { long Part; CComponent* Component; };
 template <class T> struct CStorageProxy {      // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
     T* _M_data;
@@ -52,7 +54,7 @@ struct CComponentItemMap {                      // map<NUISystem::CComponent*, l
     CComponentItemMap();                        // 0x004DF81D
 };
 
-class CTCInventoryClothing : public CTCInventoryBase, public CInventoryListenerBase {   // vtables 0x0124356C / 0x01243558
+class CTCInventoryClothing : public CTCInventoryBase, public NHeroInformationScreens::CBase {   // vtables 0x0124356C / 0x01243558
 public:
     CMenuEntryVector  ClothingMenuEntries;      // +0x134
     CSuitPartMap      CurrentClothingSelected;  // +0x140
@@ -64,7 +66,10 @@ public:
     CComponent*       ClothingList;             // +0x16c
     CTCInventoryClothing(CThing& thing);
     virtual ~CTCInventoryClothing();
-    virtual void OnNotify();
+    // NHeroInformationScreens::CBase overrides (secondary vtable 0x01243558 slots 0-2; Ego_r.pdb + FableWin.pdb spellings)
+    virtual CWideString GetScreenName() const;                                  // 0x005B3555
+    virtual EPlayerMode GetPlayerMode() const;                                  // 0x005B34CD
+    virtual NHeroInformationScreens::EScreenType GetScreenType() const;         // 0x005B34D1
 };
 
 CTCInventoryClothing::CTCInventoryClothing(CThing& thing)

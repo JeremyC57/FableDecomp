@@ -1,0 +1,2 @@
+005f3bcf   RELOCATION_MATCH PASS   CTCInventoryAbilities
+EXIT 0

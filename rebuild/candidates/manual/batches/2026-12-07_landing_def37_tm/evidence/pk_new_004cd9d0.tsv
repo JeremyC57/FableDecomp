@@ -1,0 +1,3 @@
+# leaf ??0?$_Vector_base@KV?$allocator@K@std@@@std@@QAE@IABV?$allocator@K@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAKKV?$allocator@K@std@@@std@@QAE@ABV?$allocator@K@1@PAK@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@K@std@@QAEPAKI@Z

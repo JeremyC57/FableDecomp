@@ -1,5 +1,10 @@
 // CTCInventoryMap::CTCInventoryMap(CThing& thing) -- construct the inventory map screen component: both bases, empty region/log-book/primitive containers and maps, an empty region-correspondence list, the screen flags and counters at their start values
-// Leaf: CTCInventoryMap
+// Leaf: ??0CTCInventoryMap@@QAE@AAVCThing@@@Z
+// Port (agent DEF37, 2026-12-07, R36-1 / T3 nf303 entry 65): the secondary base at +0x130 is NHeroInformationScreens::CBase from
+//   engine/NHeroInformationScreens_CBase.h (Ego_r.pdb + FableWin.pdb; RTTI / Ego_d PUB32 ??_7CTCInventoryMap@@6BCBase@NHeroInformationScreens@@@),
+//   with the class's three / four CBase overrides in their PDB spellings, so the ctor calls ??0CBase@NHeroInformationScreens@@QAE@XZ and
+//   emits the secondary vftable under its retail name; was a made-up row-local listener class. The primary base keeps its row-local
+//   global-scope model (T3 nf308).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00606D20, 608 bytes (`ret 4`). Label correction: the catalog calls this
 //   row "CPSCOrbit::CPSCOrbit"; it stores CTCInventoryMap's RTTI vtable 0x01257A9C (the second-base vtable 0x01257A84 at
 //   +0x130) and is called from CTCInventoryMap::Alloc 0x004D2F13 after operator new(0x258).
@@ -69,13 +74,10 @@ public:
     unsigned char _body[0x130 - 4];
     CTCInventoryBase(CThing& thing);                 // 0x005BFF07
 };
-class CInventoryMapListener {                        // the second base (+0x130), vtable 0x01257A84 in CTCInventoryMap
-public:
-    virtual void l00();
-    CInventoryMapListener();                         // 0x0066E734
-};
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#include "engine/NHeroInformationScreens_CBase.h"   // the second base (+0x130): CBase() 0x0066E734 (out of line); vtable 0x01257A84 here
 
-class CTCInventoryMap : public CTCInventoryBase, public CInventoryMapListener {
+class CTCInventoryMap : public CTCInventoryBase, public NHeroInformationScreens::CBase {
 public:
     CRetailVector       VisitedRegions;              // +0x134
     float               AccumFadeTime;               // +0x140
@@ -117,6 +119,11 @@ public:
     long                LastEventFrame;              // +0x250
     unsigned long       RegionEventLife;             // +0x254
     virtual void v00();
+    // NHeroInformationScreens::CBase overrides (secondary vtable 0x01257A84 slots 0-3; Ego_r.pdb + FableWin.pdb spellings)
+    virtual CWideString GetScreenName() const;                                  // 0x005FAF10
+    virtual EPlayerMode GetPlayerMode() const;                                  // 0x005FA8E0
+    virtual NHeroInformationScreens::EScreenType GetScreenType() const;         // 0x005FA8F0
+    virtual bool IsInventoryScreen() const;                                     // 0x005FA590
     CTCInventoryMap(CThing& thing);
 };
 

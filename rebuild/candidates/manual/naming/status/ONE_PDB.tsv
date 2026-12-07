@@ -3000,6 +3000,14 @@ address	set	witnessed_by_other_row	symbol
 008b0440	fablewin	n	?StatGetName@CCombatSequenceWhisperSortYourselfOut@@SI?AVCCharString@@XZ
 008b04c0	fablewin	n	?StatGetName@CCombatSequence2StrikeCombo@@SI?AVCCharString@@XZ
 008b3180	fablewin	y	??4?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QAEAAV01@ABV01@@Z
+008b3290	fablewin	y	?GetCombatSequenceType@CCombatSequenceBase@@UBE?AW4ECombatSequenceType@@XZ
+008b32a0	fablewin	y	?GetCombatSequenceInterruptionType@CCombatSequenceBase@@UBE?AW4ECombatSequenceInterruptionType@@XZ
+008b32b0	fablewin	y	?IsValid@CCombatSequenceBase@@UBE_NXZ
+008b32c0	fablewin	y	?IsToPreferSequenceWhenValid@CCombatSequenceBase@@UBE_NXZ
+008b32d0	fablewin	y	?IsSequenceWithActions@CCombatSequenceBase@@UBE_NXZ
+008b32e0	fablewin	y	?GetFramesToPredictTargetPosition@CCombatSequenceBase@@MBEJXZ
+008b32f0	fablewin	y	?OnStart@CCombatSequenceBase@@MAEXXZ
+008b3300	fablewin	y	?OnStop@CCombatSequenceBase@@MAEXXZ
 008b34f0	fablewin	n	?GetZone@CCombatSequence_GenericRangedAttack@@UBEKXZ
 008b35d0	fablewin	n	?GetZone@CCombatSequence_BanditUnblockableAttack@@UBEKXZ
 008b35e0	fablewin	n	?GetCombatSequenceType@CCombatSequence_BanditUnblockableAttack@@UBE?AW4ECombatSequenceType@@XZ
@@ -3864,6 +3872,7 @@ address	set	witnessed_by_other_row	symbol
 00903610	fablewin	n	??0CActionWait@NTCScriptedControl@@QAE@J@Z
 00903660	fablewin	n	??0CActionStopScripting@NTCScriptedControl@@QAE@XZ
 00905320	fablewin	n	?IsNull@CScriptGameResourceObjectScriptedThing@@UBE_NXZ
+00906a80	fablewin	n	??0CCreatureAction_LeapBack@@QAE@AAVCThingCreatureBase@@0@Z
 00906ba0	fablewin	n	??0CCreatureAction_InterruptableNearAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 00906c00	fablewin	y	?IsToFaceTarget@CCreatureAction_BanditKingAdvance@@UBE_NXZ
 00906c10	fablewin	y	?GetIsToFaceTargetCone@CCreatureAction_BanditKingAdvance@@UBEMXZ
@@ -3888,6 +3897,7 @@ address	set	witnessed_by_other_row	symbol
 00908120	fablewin	n	?GetIsToFaceTargetCone@CCreatureAction_TrollProjectileAttack@@UBEMXZ
 00908130	fablewin	n	?IsInterruptableDueToZoneChange@CCreatureAction_TrollProjectileAttack@@UBE_NXZ
 009081c0	fablewin	y	?IsToEvadeAllHits@CCreatureAction_TrollTunnel@@UBE_NXZ
+009081f0	fablewin	n	??0CCreatureAction_TrollSwipe@@QAE@AAVCThingCreatureBase@@0@Z
 00908230	fablewin	y	?IsBlockable@CCreatureAction_TrollSwipe@@UBE_NXZ
 00908240	fablewin	y	?IsKnockdownStrike@CCreatureAction_TrollSwipe@@UBE_NXZ
 00908250	fablewin	y	?IsToFaceTargetAtStart@CCreatureAction_TrollSwipe@@UBE_NXZ

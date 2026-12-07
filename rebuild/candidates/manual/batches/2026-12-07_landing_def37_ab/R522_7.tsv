@@ -1,0 +1,7 @@
+address	note
+005f3bcf	port, not an in-place rename: the row-local model (made-up member types, made-up base and vftable classes) moves onto engine/CTCInventoryAbilities.h, NInventory_CTCInventoryBase.h and the STLport headers; self unchanged
+00525d90	port: the row-local STLport model is replaced by stlport/fable_containers.h (R35-1 debt); self unchanged
+004cd9d0	comment and Leaf-line edit only (the Leaf becomes the full self spelling for strict leaf); bytes unchanged
+0057832d	port: one member type (made-up CAbilityComponentMap) becomes the STLport map; self unchanged
+004e7cc3	port: the made-up secondary base class becomes NHeroInformationScreens::CBase from its shared header (namespace + retail virtuals, more than a rename); self unchanged
+00606d20	port: as 0x004E7CC3 (made-up CInventoryMapListener); self unchanged

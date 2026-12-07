@@ -1,0 +1,4 @@
+0057832d   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0057832d   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0057832d   HEADER_POLICY    -      CTCInventoryExperience
+EXIT 0

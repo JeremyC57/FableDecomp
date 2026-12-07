@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??0CInventoryListenerBase@@QAE@XZ	0066e734	004e7cc3	made-up row-local secondary-base spelling (witness in this run); the port binds the PDB spelling, already in the table
+delete	??_7CTCInventoryClothing@@6BCInventoryListenerBase@@@	01243558	004e7cc3	made-up row-local secondary-base spelling (witness in this run); the port binds the PDB spelling, already in the table
+delete	??0CInventoryMapListener@@QAE@XZ	0066e734	00606d20	made-up row-local secondary-base spelling (witness in this run); the port binds the PDB spelling, already in the table
+delete	??_7CTCInventoryMap@@6BCInventoryMapListener@@@	01257a84	00606d20	made-up row-local secondary-base spelling (witness in this run); the port binds the PDB spelling, already in the table

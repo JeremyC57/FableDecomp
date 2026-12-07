@@ -1,0 +1,2 @@
+header	owner lane	request	rows
+engine/CThingManager.h	BEH (engine/CThing*.h)	an add-only opt-in declaring Ego_r.pdb / FableWin.pdb ?OnLevelUnload@CThingManager@@QAEXJ_N@Z (0x00525D90), ?OnLevelsUnload@CThingManager@@QAEXABV?$vector@JV?$allocator@J@std@@@std@@_N@Z (0x00525CD0) and the private ?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z (all three in both PDB name sets), so 0x00525D90 can drop its row-local CThingManager and pass strict headers	00525d90

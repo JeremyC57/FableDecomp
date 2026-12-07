@@ -16,6 +16,17 @@
 // Layout: Ego_r.pdb member order with the retail 12-byte STLport maps/vectors and the 4-byte list (Animators +0x1A4 and
 //   AnimIt +0x1A8 as read by GlobalUpdate 0x0056FC5D; the spend vectors +0x1E0/+0x1EC/+0x1F8 as the landed
 //   UpdateExperienceSpendLevelUp 0x005721FA). The PDB header is flattened with debug 16-byte containers, so not used.
+// Port (agent DEF37, 2026-12-07, R36-2 follow-up): UpgradableAbilities +0x230 is the STLport map<EHeroAbility, NUISystem::CComponent*>
+//   of stlport/fable_map.h (Ego_r.pdb member type; FableWin.pdb ctor spelling, the self of 0x00579842), its constructor declared as an
+//   explicit specialization (no COMDAT here); was the made-up CAbilityComponentMap. The other four maps and the list keep their row-local
+//   stand-ins until their constructors' selves are ported (tutorial-sound / stat-undo / ability-undo / stat-component maps, the list).
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
+#include "rebuild_abi.h"
+#include "stlport/fable_map.h"
+#include "engine/EHeroAbility.h"
+namespace NUISystem { class CComponent; }
+template<> std::map<EHeroAbility, NUISystem::CComponent*>::map();                              // 0x00579842
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 class CThing;
@@ -39,7 +50,6 @@ struct CTutorialSoundMap { unsigned char _body[0xc]; CTutorialSoundMap(); };    
 struct CStatUndoMap { unsigned char _body[0xc]; CStatUndoMap(); };                   // 0x0057A0E8
 struct CAbilityUndoMap { unsigned char _body[0xc]; CAbilityUndoMap(); };             // 0x0057A106
 struct CStatComponentMap { unsigned char _body[0xc]; CStatComponentMap(); };         // 0x0057986E
-struct CAbilityComponentMap { unsigned char _body[0xc]; CAbilityComponentMap(); };   // 0x00579842
 
 template <class T> struct CAllocator { CAllocator() { } };
 template <class V, class A> struct CAllocProxy : A {      // STLport _STLP_alloc_proxy
@@ -104,7 +114,7 @@ class CTCInventoryExperience : public CTCInventoryBase, public NHeroInformationS
     bool DestroyEverything;                                                 // +0x21C
     long PreviousScreenType;                                                // +0x220 EScreenType
     CStatComponentMap UpgradableStats;                                      // +0x224
-    CAbilityComponentMap UpgradableAbilities;                               // +0x230
+    std::map<EHeroAbility, NUISystem::CComponent*> UpgradableAbilities;     // +0x230
     CVector<CComponent*> ExpSliders;                                        // +0x23C
     CVector<CCharString> TutorialsPlayed;                                   // +0x248
     float AccumFadeTime;                                                    // +0x254

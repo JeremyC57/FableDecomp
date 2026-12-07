@@ -1,0 +1,2 @@
+row.obj ??_7CBase@NHeroInformationScreens@@6B@ retail 0123a3e0 slots 4 OK notes 0
+GATE2 OK

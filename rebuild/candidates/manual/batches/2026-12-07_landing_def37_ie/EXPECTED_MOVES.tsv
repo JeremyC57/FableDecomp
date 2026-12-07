@@ -1,0 +1,2 @@
+address	from	to	why
+00579842	split_fixable	agree_pdb	the made-up ??0CAbilityComponentMap binder line deleted; the FableWin.pdb map spelling (= self) is bound by runs/ab's add (moves measured with ab applied first)

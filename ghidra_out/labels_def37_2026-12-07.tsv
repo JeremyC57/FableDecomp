@@ -1,0 +1,7 @@
+address	name	evidence
+004cd9d0	std::_Vector_base<unsigned long, std::allocator<unsigned long>>::_Vector_base	Landed self (PDB), landing_def37_tm
+004e7cc3	CTCInventoryClothing::CTCInventoryClothing	Landed self (PDB), landing_def37_hb
+00525d90	CThingManager::OnLevelUnload	Landed self (PDB), landing_def37_tm
+0057832d	CTCInventoryExperience::CTCInventoryExperience	Landed self (PDB), landing_def37_ie
+005f3bcf	CTCInventoryAbilities::CTCInventoryAbilities	Landed self (PDB), landing_def37_ab
+00606d20	CTCInventoryMap::CTCInventoryMap	Landed self (PDB), landing_def37_hb

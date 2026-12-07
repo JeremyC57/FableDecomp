@@ -1,0 +1,6 @@
+004e7cc3   WARN SHARED_HEADER_AVAILABLE CTCInventoryClothing (engine/CTCInventoryClothing.h)
+004e7cc3   HEADER_POLICY    -      CTCInventoryClothing
+00606d20   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+00606d20   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00606d20   HEADER_POLICY    -      CTCInventoryMap
+EXIT 0

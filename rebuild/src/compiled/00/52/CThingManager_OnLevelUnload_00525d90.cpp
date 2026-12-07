@@ -1,50 +1,14 @@
 // 00525d90 CThingManager::OnLevelUnload
 // Leaf: ?OnLevelUnload@CThingManager@@QAEXJ_N@Z
 // Flags:
-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-extern "C" void __cdecl free(void* p);                // 0x00BFEA14
-namespace std {
-template <class _Tp> class allocator { public:
-    allocator() {}
-    _Tp* allocate(unsigned int __n, const void* = 0) { return (_Tp*)malloc(__n * sizeof(_Tp)); }
-    void deallocate(_Tp* __p, unsigned int) { free(__p); }
-};
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value p) : _MaybeReboundAlloc(__a), _M_data(p) {}
-};
-template <class _ForwardIter, class _Size, class _Tp>
-inline _ForwardIter uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp& __x)
-{
-    for ( ; __n > 0; --__n, ++__first)
-        *__first = __x;
-    return __first;
-}
-template <class _Tp, class _Alloc> class _Vector_base { public:
-    _Vector_base(const _Alloc&__a):_M_start(0),_M_finish(0),_M_end_of_storage(__a,0){}
-    _Vector_base(unsigned int __n, const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a,0)
-    {
-        _M_start = _M_end_of_storage.allocate(__n);
-        _M_finish = _M_start;
-        _M_end_of_storage._M_data = _M_start + __n;
-    }
-    ~_Vector_base() { if(_M_start) _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
-protected:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector : public _Vector_base<_Tp, _Alloc> { public:
-    vector(const _Alloc&__a=_Alloc()):_Vector_base<_Tp,_Alloc>(__a){}
-    const _Tp*begin()const{return this->_M_start;}const _Tp*end()const{return this->_M_finish;}
-    vector(unsigned int __n, const _Tp& __val, const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__n, __a)
-    {
-        this->_M_finish = uninitialized_fill_n(this->_M_start, __n, __val);
-    }
-};
-}
+// Retail 0x00525D90, 74 bytes, `ret 8`. vector<long>(1, level) expanded inline (malloc(4), no size test: n is the constant 1), the levels
+//   vector passed to OnLevelsUnload 0x00525CD0, its storage freed inline.
+// Port (agent DEF37, 2026-12-07, R35-1 debt): the row-local STLport model (allocator / _STLP_alloc_proxy / _Vector_base / vector, whose
+//   allocate dropped the n != 0 test, so its _Vector_base<long>(n, a) copy read NEQ at 0x0050FA40) replaced by stlport/fable_containers.h;
+//   the pick-any copies this TU emits (vector<long>(n, v, a) 0x00512630, _Vector_base<long>(n, a) 0x0050FA40, ~vector<long> 0x00CD2D0B)
+//   are now EQ their owners. CThingManager stays the row-local declaration (engine/CThingManager.h declares neither OnLevelUnload nor
+//   OnLevelsUnload; header request filed), as at HEAD.
+#include "stlport/fable_containers.h"
 class CThing;
 class CThingManager {
 private:void SaveThingsOnLevelReadyForUnloading(long,bool,std::vector<CThing*>&);

@@ -1,0 +1,8 @@
+Probe (final row minus its last line, the trailing #pragma optimize("", on); same overlay headers; cl1 base flags):
+leaf: identical instruction text to the graded object (87 = 87 retail); ??_GCTCInventoryAbilities@@UAEPAXI@Z unchanged (11 instructions, EQ 0x005FA461)
+pk_all without the pragma: 2 EQ, 2 NEQ, 86 NOADDR
+  EQ 005f8736 new=26 retail=26 leafref=y ??1?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@XZ
+  NEQ 0050fa40 new=52 retail=56 leafref=n ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+  NEQ 00512630 new=44 retail=91 leafref=y ??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z
+  EQ 00cd2d0b new=14 retail=14 leafref=n ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ
+with the pragma (graded object): 4 EQ (adds 0x0050FA40 56/56 and 0x00512630 91/91), 0 NEQ

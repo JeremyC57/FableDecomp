@@ -1,0 +1,15 @@
+005f3bcf.obj ??_7CTCInventoryAbilities@@6BCBase@NHeroInformationScreens@@@ retail 01256ac0 slots 4 OK notes 0
+005f3bcf.obj ??_7CTCInventoryAbilities@@6BCTCInventoryBase@NInventory@@@ retail 01256ad4 slots 86 BAD notes 1
+  0 OK 005fa461 ??_ECTCInventoryAbilities@@UAEPAXI@Z ??_G bytes EQ (28)
+  9 BAD 005ee418 ?FrameUpdate@CTCInventoryAbilities@@UAEXXZ want ?FrameUpdate@CTCInventoryAbilities@@QAEXXZ;FrameUpdate
+  12 BAD 005f3dc6 ?Copy@CTCInventoryAbilities@@UAEXABVCTCBase@@@Z want ?Copy@CTCInventoryAbilities;?Copy@CTCInventoryAbilities@@UAEXPBUCTCInventoryBase@@@Z
+  33 BAD 005fa39c ?OnItemSelected@CTCInventoryAbilities@@UAEXJAA_N@Z want ?OnItemSelected@CTCInventoryAbilities@@QAEXHH@Z
+  35 BAD 0057a230 ?OnItemDeselected@CTCInventoryBase@NInventory@@UAEXJAA_N@Z want ?OnItemDeselected@CTCInventoryBase@@QAEXHH@Z
+  49 BAD 005bdc77 ?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ want ?GetInventoryGuildValidity@CTCInventoryBase_Retail@@QAE_NXZ
+  52 OK 005bc68d ?ProcessButtonXPressed@CTCInventoryBase@NInventory@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+  59 BAD 005bc66f ?ProcessButtonBReleased@CTCInventoryBase@NInventory@@UAEXXZ want ?CTCInventoryBase_ProcessButtonBReleased@@YIXPAUCTCInventoryBase@@@Z;?CTCInventoryQuests_HelperB@@YIXPAVCTCInventoryQuests@@@Z;?ProcessButtonBReleased@CTCInventoryBase_Retail@@QAEXXZ;@Tail_005bc66f@4
+  68 BAD 004e7d43 ?ProcessTradeAction@CTCInventoryBase@NInventory@@UAEXXZ want ?ProcessTradeAction@CTCInventoryBase@@QAEXXZ
+  76 BAD 004e7d4d ?GetCategoryNameFromAssociation@CTCInventoryBase@NInventory@@UBE?AVCWideString@@PAVCThing@@@Z want ?GetEmptyItemText@CTCInventoryBase_Retail@@QAE?AVCWideString@@J@Z;GetEmptyItemText
+  83 BAD 005bf4ed ?OnItemReturnedToInventory@CTCInventoryBase@NInventory@@MAEXAAVCThing@@@Z want ?OnItemReturnedToInventory@CTCInventoryBase_Retail@@UAEXAAVCThing@@@Z;?vfunc_83@CTCInventoryBase_Retail@@QAEXPAVCThing@@@Z;OnItemReturnedToInventory
+  85 BAD 005bfb01 ?ConfiscateItems@CTCInventoryBase@NInventory@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z want ?ConfiscateItems@CTCInventoryBase@NInventory@@MAEX;?ConfiscateItems@CTCInventoryBase_Retail@@QAEXABUCItemVector@@@Z
+GATE2 BAD

@@ -1,0 +1,2 @@
+00606d20 UNDEF not in PDB sets / bindings: ?v00@CTCInventoryMap@@UAEXXZ
+relsym: 2 objects, 1 problems, 0 vftables unbound at the retail address

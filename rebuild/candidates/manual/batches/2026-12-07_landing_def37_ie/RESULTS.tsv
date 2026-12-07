@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0057832d	ACCEPT	??0CTCInventoryExperience@@QAE@AAVCThing@@@Z	??0CTCInventoryExperience@@QAE@AAVCThing@@@Z	port (R36-2 follow-up): UpgradableAbilities typed as STLport map<EHeroAbility, NUISystem::CComponent*> (stlport/fable_map.h, ctor as explicit specialization); was the made-up CAbilityComponentMap; self unchanged; RELOCATION_MATCH PASS

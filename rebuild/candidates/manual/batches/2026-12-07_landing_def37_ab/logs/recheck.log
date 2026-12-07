@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005f3bcf   RELOCATION_MATCH PASS   CTCInventoryAbilities
+
+WINS: 1
+  005f3bcf RELOCATION_MATCH CTCInventoryAbilities::??0CTCInventoryAbilities@@QAE@AAVCThing@@@Z

@@ -1,0 +1,24 @@
+# leaf ??0CTCInventoryExperience@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CAnimatorIterator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@VCSliderAnimator@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@VCEnginePrimitiveHandle@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@UExperienceSpendInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@PAUCComponent@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$CAllocProxy@PAVCEnginePrimitiveHandle@@U?$CAllocator@VCEnginePrimitiveHandle@@@@@@QAE@ABU?$CAllocator@VCEnginePrimitiveHandle@@@@PAVCEnginePrimitiveHandle@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$CAllocProxy@PAUExperienceSpendInfo@@U?$CAllocator@UExperienceSpendInfo@@@@@@QAE@ABU?$CAllocator@UExperienceSpendInfo@@@@PAUExperienceSpendInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$CAllocProxy@PAJU?$CAllocator@J@@@@QAE@ABU?$CAllocator@J@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$CAllocProxy@PAPAUCComponent@@U?$CAllocator@PAUCComponent@@@@@@QAE@ABU?$CAllocator@PAUCComponent@@@@PAPAUCComponent@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$CAllocProxy@PAVCCharString@@U?$CAllocator@VCCharString@@@@@@QAE@ABU?$CAllocator@VCCharString@@@@PAVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@VCEnginePrimitiveHandle@@@@QAE@ABU?$CAllocator@VCEnginePrimitiveHandle@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@UExperienceSpendInfo@@@@QAE@ABU?$CAllocator@UExperienceSpendInfo@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@J@@QAE@ABU?$CAllocator@J@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@PAUCComponent@@@@QAE@ABU?$CAllocator@PAUCComponent@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@VCCharString@@@@QAE@ABU?$CAllocator@VCCharString@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVector@VCEnginePrimitiveHandle@@@@QAE@ABU?$CAllocator@VCEnginePrimitiveHandle@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVector@UExperienceSpendInfo@@@@QAE@ABU?$CAllocator@UExperienceSpendInfo@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVector@J@@QAE@ABU?$CAllocator@J@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVector@PAUCComponent@@@@QAE@ABU?$CAllocator@PAUCComponent@@@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVector@VCCharString@@@@QAE@ABU?$CAllocator@VCCharString@@@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?v00@CTCInventoryExperience@@WBDA@AEXXZ

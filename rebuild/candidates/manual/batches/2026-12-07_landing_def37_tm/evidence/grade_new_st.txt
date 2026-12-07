@@ -1,0 +1,4 @@
+00525d90   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+00525d90   HEADER_POLICY    -      OnLevelUnload
+004cd9d0   RELOCATION_MATCH PASS   _Vector_base
+EXIT 0

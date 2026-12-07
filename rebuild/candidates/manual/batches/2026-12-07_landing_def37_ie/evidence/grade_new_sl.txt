@@ -1,0 +1,9 @@
+0057832d   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0057832d   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0057832d   WARN RELOC_NAME: ??0CTutorialSoundMap@@QAE@XZ -> 00579b0a labelled 'std::map<T_00579b0a>::map'
+0057832d   WARN RELOC_NAME: ??0CStatUndoMap@@QAE@XZ -> 0057a0e8 labelled 'std::map<T_0057a0e8>::map'
+0057832d   WARN RELOC_NAME: ??0CAbilityUndoMap@@QAE@XZ -> 0057a106 labelled 'std::map<T_0057a106>::map'
+0057832d   WARN RELOC_NAME: ??0CAnimatorList@@QAE@ABU?$CAllocator@VCSliderAnimator@@@@@Z -> 005792bf labelled 'CTCInventoryExperience_Constructor'
+0057832d   WARN RELOC_NAME: ??0CStatComponentMap@@QAE@XZ -> 0057986e labelled 'CDisplayManager::CopyBackBufferToTexture'
+0057832d   RELOCATION_MATCH PASS   CTCInventoryExperience
+EXIT 0

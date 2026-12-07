@@ -384,6 +384,22 @@ private:
 #ifdef FABLE_RETAIL_QUICKACCESS_MAGIC_TEST_PASS27
 public: CTCInventoryBase(CThing&);
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYBASE_LIFETIMES
+// Add-only opt-in (agent DEF37, 2026-12-07, row 0x005F3BCF CTCInventoryAbilities::CTCInventoryAbilities, which calls the base ctor out of
+// line and emits the derived vftable 0x01256AD4 with FABLE_RETAIL_CTCINVENTORYBASE_VTABLE): Ego_r.pdb + FableWin.pdb
+// ??0CTCInventoryBase@NInventory@@QAE@AAVCThing@@@Z (0x005BFF07), ??1CTCInventoryBase@NInventory@@UAE@XZ (out of line at 0x005C00A0; else
+// the TU emits a 25-byte implicit copy) and ?InitialActivate@CTCInventoryBase@NInventory@@UAEXXZ (the CTCBase slot-5 override, 0x005BF9E3).
+// Declarations only; the destructor and the override add no slot. Access returns to the class default (private) after the block.
+public:
+#ifndef FABLE_RETAIL_QUICKACCESS_MAGIC_TEST_PASS27
+ CTCInventoryBase(CThing&);
+#endif
+#ifndef FABLE_RETAIL_CTCINVENTORYBASE_PASS22_DTOR
+ virtual ~CTCInventoryBase();
+ virtual void InitialActivate();
+#endif
+private:
+#endif
 
 #ifdef FABLE_RETAIL_CTCINVENTORYBASE_PASS22_DTOR
 // Ego_r00622F92 / FableWin02364804; native005C00A0, kept out of line.
