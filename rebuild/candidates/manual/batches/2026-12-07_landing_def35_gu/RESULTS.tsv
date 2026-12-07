@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0056fc5d	ACCEPT	?GlobalUpdate@CTCInventoryExperience@@QAEX_N@Z	?GlobalUpdate@CTCInventoryExperience@@UAEX_N@Z	port onto engine/CTCInventoryExperience.h (+ add-only GLOBALUPDATE / SPENDEVENT opt-ins), NInventory_CTCInventoryBase.h, NUISystem_CList.h / NUISystem_CListState.h, CSliderAnimator.h; strict RELOCATION_MATCH PASS

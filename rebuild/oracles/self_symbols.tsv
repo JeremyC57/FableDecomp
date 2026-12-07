@@ -5195,7 +5195,7 @@ address	symbol	status	leaf_given
 0056f26f	?GetExperienceStatName@CTCInventoryExperience@@QAE?AVCWideString@@J@Z	RELOCATION_MATCH	GetExperienceStatName
 0056f2bd	?GetExperienceAbilityName@CTCInventoryExperience@@QAE?AVCWideString@@J@Z	RELOCATION_MATCH	GetExperienceAbilityName
 0056fad7	?OpenInventory@CTCInventoryExperience@@UAEXXZ	RELOCATION_MATCH	?OpenInventory@CTCInventoryExperience@@UAEXXZ
-0056fc5d	?GlobalUpdate@CTCInventoryExperience@@QAEX_N@Z	RELOCATION_MATCH	GlobalUpdate
+0056fc5d	?GlobalUpdate@CTCInventoryExperience@@UAEX_N@Z	RELOCATION_MATCH	?GlobalUpdate@CTCInventoryExperience@@UAEX_N@Z
 0056fdc3	?GetExperienceStatDescription@CTCInventoryExperience@@QAE?AVCWideString@@JJ@Z	RELOCATION_MATCH	GetExperienceStatDescription
 0056fe7c	?GetExperienceAbilityDescription@CTCInventoryExperience@@QAE?AVCWideString@@JJ@Z	RELOCATION_MATCH	GetExperienceAbilityDescription
 005721fa	?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ	RELOCATION_MATCH	UpdateExperienceSpendLevelUp

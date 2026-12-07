@@ -1,0 +1,1 @@
+vtgate2: the new object emits 0 ??_7 symbols (llvm-nm); nothing to gate

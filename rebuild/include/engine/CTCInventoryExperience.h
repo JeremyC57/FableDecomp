@@ -72,6 +72,15 @@ struct SExpSpendUndo {
     long aSkill;
     long aWill;
 };
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDEVENT
+// Opt-in (agent DEF35, 2026-12-07, row 0x0056FC5D GlobalUpdate): Ego_r.pdb ExperienceSpendEvent (global struct, 8 bytes: enable +0,
+// initiate +1, time +4; struct_layouts_egor.tsv), the type of ExperienceSpendAdd +0x1c8 / ExperienceSpendRemove +0x1d0 below.
+struct ExperienceSpendEvent {
+    bool enable;
+    bool initiate;
+    long time;
+};
+#endif
 class CTCInventoryExperience : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
 public:
 #ifdef FABLE_RETAIL_QUICKACCESS_MAGIC_TEST_PASS27
@@ -129,6 +138,11 @@ public:
     void InitialiseExperienceSpendValues();                                         // 0x005724CD
     void ResetExperienceSpendValues();                                              // 0x0056F03D
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_GLOBALUPDATE
+    // Opt-in (agent DEF35, 2026-12-07, row 0x0056FC5D): Ego_r.pdb / FableWin.pdb ?GlobalUpdate@CTCInventoryExperience@@UAEX_N@Z, the
+    // CTCBase slot-26 override (public virtual, out of line at 0x0056FC5D). Declaration only.
+    virtual void GlobalUpdate(bool paused);                                         // 26 0x0056FC5D
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_VIRTUALS
     // Opt-in (chunk 1005): the Ego_r.pdb virtual overrides of the rows of that chunk (vtable 0x0124F11C; slot 29 = 0x0056EF2D,
     // 31 = 0x0056F30B, 86 = 0x00577216 OpenInventoryInternal, 87 = 0x00577AC0 OpenInventoryInternalPC above, 89 / 90 the
@@ -182,8 +196,13 @@ public:
     long statIndicatorPos;                                           // +0x1bc
     long statIndicatorMax;                                           // +0x1c0
     NUISystem::CYesNo* pYesNo;                                       // +0x1c4 (RTTI .?AVCYesNo@NUISystem@@)
+#ifdef FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDEVENT
+    ExperienceSpendEvent ExperienceSpendAdd;                         // +0x1c8
+    ExperienceSpendEvent ExperienceSpendRemove;                      // +0x1d0
+#else
     unsigned char ExperienceSpendAdd[0x8];                           // +0x1c8 ExperienceSpendEvent
     unsigned char ExperienceSpendRemove[0x8];                        // +0x1d0 ExperienceSpendEvent
+#endif
     NUISystem::CViewport* pViewport;                                 // +0x1d8
     NUISystem::CViewport* pTextViewport;                             // +0x1dc
     unsigned char ExperienceSpendValuesPool[0xc];                    // +0x1e0 vector<ExperienceSpendInfo>

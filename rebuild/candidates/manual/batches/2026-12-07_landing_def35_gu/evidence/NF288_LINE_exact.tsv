@@ -1,0 +1,1 @@
+nf288	0x005BDD39	virtual, not compiled: the self 0x005BDD39 defines the stand-in ?GlobalUpdate@CTCInventoryBase_Retail@@UAEXM@Z (float parameter); binders 0x0056FC5D / 0x00591E8C declare it non-virtual (QAE) in local base models of classes that override it, 0x0059B717 / 0x005C2DFD bind _ForwardTarget_005bdd39 stand-	NF288 entry 20 (decision)

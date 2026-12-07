@@ -1,0 +1,4 @@
+header	request	rows
+stlport/fable_containers.h (granted only with a PDB-proven name, R34-3)	opt-in FABLE_RETAIL_STLP_VECTOR_BASE_SIZE_DECL_ONLY around _Vector_base(size_t n,const _Alloc& a) (DEF34's request, unchanged)	00d38f30 (R35-1)
+stlport/fable_map.h (not in DEF35's set)	possibly an out-of-line / decl-only tree-base constructor form for the 0x005F895F / 0x0057937C respells (to be confirmed when R35-3 is granted)	005f3bcf (R35-3)
+engine/CTCInGameMenu.h (granted; not attempted)	the full retail-layout variant for ~CTCInGameMenu 0x0047E07F (carried)	0047e07f

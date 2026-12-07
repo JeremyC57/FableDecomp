@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??1CPickupList@@QAE@XZ	0053c965	0056fc5d	made-up row-local CPickupList (R33-2, re-witnessed by 0x0056FC5D only); the port destroys the CListState through the inline ~CListState and calls the self's STLport spelling ??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ (0x0053C965, pk_all EQ)

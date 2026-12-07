@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0056fc5d   RELOCATION_MATCH PASS   GlobalUpdate
+
+WINS: 1
+  0056fc5d RELOCATION_MATCH CTCInventoryExperience::?GlobalUpdate@CTCInventoryExperience@@UAEX_N@Z
