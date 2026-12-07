@@ -1,0 +1,2 @@
+8b32c0:	xor    al,al
+8b32c2:	ret

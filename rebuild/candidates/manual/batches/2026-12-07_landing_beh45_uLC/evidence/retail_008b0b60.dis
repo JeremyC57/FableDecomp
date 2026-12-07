@@ -1,0 +1,159 @@
+8b0b60:	push   ebp
+8b0b61:	mov    ebp,esp
+8b0b63:	and    esp,0xfffffff8
+8b0b66:	sub    esp,0x1c
+8b0b69:	push   ebx
+8b0b6a:	push   esi
+8b0b6b:	mov    esi,ecx
+8b0b6d:	mov    ecx,DWORD PTR [esi+0x28]
+8b0b70:	mov    eax,DWORD PTR [ecx+0x54]
+8b0b73:	cmp    eax,DWORD PTR [ecx+0x58]
+8b0b76:	push   edi
+8b0b77:	jne    0x8b0c0f
+8b0b7d:	mov    edx,DWORD PTR [ecx]
+8b0b7f:	lea    eax,[esp+0x18]
+8b0b83:	push   eax
+8b0b84:	call   DWORD PTR [edx+0x28]
+8b0b87:	mov    ecx,DWORD PTR [eax]
+8b0b89:	push   ecx
+8b0b8a:	lea    edx,[esp+0x18]
+8b0b8e:	push   edx
+8b0b8f:	mov    ecx,0x13ca828
+8b0b94:	call   0x9d49b0
+8b0b99:	mov    edi,DWORD PTR [ebp+0x8]
+8b0b9c:	lea    eax,[esp+0x14]
+8b0ba0:	push   eax
+8b0ba1:	mov    ecx,edi
+8b0ba3:	call   0x6f1360
+8b0ba8:	cmp    eax,DWORD PTR [edi]
+8b0baa:	je     0x8b0bf9
+8b0bac:	mov    eax,DWORD PTR [eax+0x14]
+8b0baf:	mov    edx,DWORD PTR [esi+0x20]
+8b0bb2:	mov    ecx,DWORD PTR [esi+0x1c]
+8b0bb5:	call   eax
+8b0bb7:	push   eax
+8b0bb8:	lea    ecx,[esp+0x24]
+8b0bbc:	call   0x6ef6f0
+8b0bc1:	mov    edi,DWORD PTR [esp+0x20]
+8b0bc5:	mov    edx,DWORD PTR [edi]
+8b0bc7:	mov    ecx,edi
+8b0bc9:	call   DWORD PTR [edx+0x4]
+8b0bcc:	lea    eax,[edi+0x10]
+8b0bcf:	push   eax
+8b0bd0:	lea    ecx,[esi+0x10]
+8b0bd3:	call   0x8b3180
+8b0bd8:	mov    ecx,DWORD PTR [edi+0x8]
+8b0bdb:	mov    edi,DWORD PTR [esp+0x24]
+8b0bdf:	test   edi,edi
+8b0be1:	mov    DWORD PTR [esi+0x8],ecx
+8b0be4:	je     0x8b0bf9
+8b0be6:	dec    DWORD PTR [edi]
+8b0be8:	jne    0x8b0bf9
+8b0bea:	mov    ecx,DWORD PTR [edi+0x8]
+8b0bed:	call   DWORD PTR [edi+0x4]
+8b0bf0:	push   edi
+8b0bf1:	call   0xbfe9bc
+8b0bf6:	add    esp,0x4
+8b0bf9:	lea    ecx,[esp+0x14]
+8b0bfd:	call   0x99eae0
+8b0c02:	mov    BYTE PTR [esi+0x24],0x1
+8b0c06:	pop    edi
+8b0c07:	pop    esi
+8b0c08:	pop    ebx
+8b0c09:	mov    esp,ebp
+8b0c0b:	pop    ebp
+8b0c0c:	ret    0x4
+8b0c0f:	mov    eax,DWORD PTR [ecx+0x54]
+8b0c12:	cmp    eax,DWORD PTR [ecx+0x58]
+8b0c15:	mov    DWORD PTR [esp+0x14],eax
+8b0c19:	je     0x8b0d03
+8b0c1f:	jmp    0x8b0c25
+8b0c21:	mov    eax,DWORD PTR [esp+0x14]
+8b0c25:	mov    edx,DWORD PTR [eax]
+8b0c27:	mov    eax,DWORD PTR [esi+0x20]
+8b0c2a:	mov    ecx,DWORD PTR [esi+0x1c]
+8b0c2d:	push   eax
+8b0c2e:	push   ecx
+8b0c2f:	xor    ebx,ebx
+8b0c31:	xor    edi,edi
+8b0c33:	lea    ecx,[esp+0x28]
+8b0c37:	mov    DWORD PTR [esp+0x20],ebx
+8b0c3b:	mov    DWORD PTR [esp+0x24],edi
+8b0c3f:	call   0x857430
+8b0c44:	mov    ecx,DWORD PTR [eax+0x4]
+8b0c47:	test   ecx,ecx
+8b0c49:	mov    eax,DWORD PTR [eax]
+8b0c4b:	je     0x8b0c5e
+8b0c4d:	mov    ebx,eax
+8b0c4f:	mov    eax,DWORD PTR [ecx]
+8b0c51:	mov    edi,ecx
+8b0c53:	inc    eax
+8b0c54:	mov    DWORD PTR [esp+0x18],ebx
+8b0c58:	mov    DWORD PTR [esp+0x1c],edi
+8b0c5c:	mov    DWORD PTR [ecx],eax
+8b0c5e:	mov    eax,DWORD PTR [esp+0x24]
+8b0c62:	test   eax,eax
+8b0c64:	je     0x8b0c84
+8b0c66:	dec    DWORD PTR [eax]
+8b0c68:	mov    eax,DWORD PTR [esp+0x24]
+8b0c6c:	cmp    DWORD PTR [eax],0x0
+8b0c6f:	jne    0x8b0c84
+8b0c71:	mov    ecx,DWORD PTR [eax+0x8]
+8b0c74:	call   DWORD PTR [eax+0x4]
+8b0c77:	mov    edx,DWORD PTR [esp+0x24]
+8b0c7b:	push   edx
+8b0c7c:	call   0xbfe9bc
+8b0c81:	add    esp,0x4
+8b0c84:	mov    eax,DWORD PTR [esi+0x14]
+8b0c87:	lea    ecx,[esi+0x10]
+8b0c8a:	xor    edx,edx
+8b0c8c:	cmp    eax,DWORD PTR [ecx+0x8]
+8b0c8f:	mov    DWORD PTR [esp+0x20],edx
+8b0c93:	mov    DWORD PTR [esp+0x24],edx
+8b0c97:	je     0x8b0cae
+8b0c99:	cmp    eax,edx
+8b0c9b:	je     0x8b0ca8
+8b0c9d:	cmp    edi,edx
+8b0c9f:	mov    DWORD PTR [eax],ebx
+8b0ca1:	mov    DWORD PTR [eax+0x4],edi
+8b0ca4:	je     0x8b0ca8
+8b0ca6:	inc    DWORD PTR [edi]
+8b0ca8:	add    DWORD PTR [ecx+0x4],0x8
+8b0cac:	jmp    0x8b0cc2
+8b0cae:	push   0x1
+8b0cb0:	push   0x1
+8b0cb2:	lea    edx,[esp+0x1b]
+8b0cb6:	push   edx
+8b0cb7:	lea    edx,[esp+0x24]
+8b0cbb:	push   edx
+8b0cbc:	push   eax
+8b0cbd:	call   0x8b3350
+8b0cc2:	mov    ecx,DWORD PTR [esi+0x8]
+8b0cc5:	inc    ecx
+8b0cc6:	test   edi,edi
+8b0cc8:	mov    DWORD PTR [esi+0x8],ecx
+8b0ccb:	je     0x8b0ce0
+8b0ccd:	dec    DWORD PTR [edi]
+8b0ccf:	jne    0x8b0ce0
+8b0cd1:	mov    ecx,DWORD PTR [edi+0x8]
+8b0cd4:	call   DWORD PTR [edi+0x4]
+8b0cd7:	push   edi
+8b0cd8:	call   0xbfe9bc
+8b0cdd:	add    esp,0x4
+8b0ce0:	mov    ecx,DWORD PTR [esi+0x28]
+8b0ce3:	mov    edx,DWORD PTR [ecx+0x58]
+8b0ce6:	xor    eax,eax
+8b0ce8:	mov    DWORD PTR [esp+0x18],eax
+8b0cec:	mov    DWORD PTR [esp+0x1c],eax
+8b0cf0:	mov    eax,DWORD PTR [esp+0x14]
+8b0cf4:	add    eax,0x4
+8b0cf7:	cmp    eax,edx
+8b0cf9:	mov    DWORD PTR [esp+0x14],eax
+8b0cfd:	jne    0x8b0c21
+8b0d03:	pop    edi
+8b0d04:	mov    BYTE PTR [esi+0x24],0x1
+8b0d08:	pop    esi
+8b0d09:	pop    ebx
+8b0d0a:	mov    esp,ebp
+8b0d0c:	pop    ebp
+8b0d0d:	ret    0x4

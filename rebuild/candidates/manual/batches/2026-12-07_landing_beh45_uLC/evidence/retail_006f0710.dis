@@ -1,0 +1,7 @@
+6f0710:	mov    eax,DWORD PTR [ecx]
+6f0712:	call   DWORD PTR [eax+0xc]
+6f0715:	sub    eax,0x2
+6f0718:	neg    eax
+6f071a:	sbb    eax,eax
+6f071c:	inc    eax
+6f071d:	ret

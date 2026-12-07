@@ -18,10 +18,13 @@
 //   CCombatSequenceBase::CloneActions (Ego_r ?CloneActions@CCombatSequenceBase@@IAEXABV1@@Z 0x008EC0D0, between PushAction and
 //   OnCreateSpecial; FableWin 0x02A37EB0); Fable.exe has no out-of-line body for it (PushAction ends 0x008B0B5F, this starts
 //   0x008B0B60), so it was inlined here: vector operator= 0x008B3180 + the NoAvailableActions copy. The loop re-reads Def->ActionList's end each iteration.
-// Layout: retail CCombatSequenceBase (no shared header): Running +4, NoAvailableActions +8, CurrentActionIndex +0xC, CombatActions +0x10
-//   (STLport vector, 12 bytes), Creature +0x1C, Target +0x20, CreateCalled +0x24; CCombatSequenceGeneric::Def +0x28;
-//   CCombatSequenceDef::ActionList +0x54 (Ego_r +0x58); CCombatAction = { CCountedPointer<CCombatActionBase> CreatureAction } (8 bytes).
-// Headers: hdr overlay opt-ins FABLE_RETAIL_CCOMBATSEQUENCEGENERIC_ONCREATESPECIAL (engine/CCombatSequenceGeneric.h) and
+// Model (agent BEH45, 2026-12-07, run uLC): the shared engine/CCombatSequenceBase.h (Ego_r.pdb members; NEW opt-in
+//   FABLE_RETAIL_CCOMBATSEQUENCEBASE_CLONEACTIONS: the protected CloneActions declaration; _ACCESSORS: PushAction and the protected inline
+//   GetCreature / GetTarget, FableWin.pdb) with its std::vector<CCombatAction> and engine/CCombatAction.h, was a row-local CCombatSequenceBase /
+//   CCombatAction. The members are private in the shared class, so the derived body reads the creature and target through
+//   GetCreature() / GetTarget() and sets CreateCalled through the qualified CCombatSequenceBase::OnCreate() (0x008B0650, `mov byte
+//   [ecx+24h],1`, Ego_r + FableWin ?OnCreate@CCombatSequenceBase@@UAEXXZ, defined just before in the retail source and expanded here) --
+//   the derived OnCreate rows' own pattern. Opt-ins: FABLE_RETAIL_CCOMBATSEQUENCEGENERIC_ONCREATESPECIAL (engine/CCombatSequenceGeneric.h),
 //   FABLE_RETAIL_CCOMBATACTIONBASE_GETPCOMBATACTIONFROMENUM (engine/CCombatActionBase.h). No extra compiler flags.
 // Descriptive (not PDB) names: the typedef TSequenceCreator, the parameter `specials`, the locals.
 #define FABLE_RETAIL_CCHARSTRING
@@ -38,43 +41,29 @@
 #include "engine/CDefClassBase.h"
 #include "engine/CDefPointer.h"
 #include "engine/CCountedPointer.h"
-
-class CThingCreatureBase;
 #include "engine/EActionRegisteredType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCOMBATACTIONBASE_GETPCOMBATACTIONFROMENUM
-#include "engine/CCombatActionBase.h"                       // GetPCombatActionFromEnum 0x00857430
-
-class CCombatAction {
-public:
-    CCountedPointer<CCombatActionBase> CreatureAction;      // +0x00
-};
-
-#define FABLE_RETAIL_CCOMBATSEQUENCEDEF                       // HP13 (RHP12-2): the class from its generated header (Ego_r.pdb layout at retail offsets)
+#include "engine/CCombatActionBase.h"
+#include "engine/CCombatAction.h"
+#define FABLE_RETAIL_CCOMBATSEQUENCEDEF
 #include "engine/CCombatSequenceDef.h"
-
-class CCombatSequenceBase {
-public:
-    virtual ~CCombatSequenceBase();                         // slot 0
-    virtual void OnCreate();                                // slot 1
-    bool                          Running;                  // +0x04
-    long                          NoAvailableActions;       // +0x08
-    long                          CurrentActionIndex;       // +0x0C
-    std::vector<CCombatAction>    CombatActions;            // +0x10
-    CThingCreatureBase*           Creature;                 // +0x1C
-    CThingCreatureBase*           Target;                   // +0x20
-    bool                          CreateCalled;             // +0x24
-protected:
-    void PushAction(CCombatAction& action);                 // 0x008B0B10
-    void CloneActions(const CCombatSequenceBase& other);    // Ego_r 0x008EC0D0 (inlined in Fable.exe)
-};
-
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_VIRTUALS
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_CLONEACTIONS
+#include "engine/CCombatSequenceBase.h"
 #define FABLE_RETAIL_CCOMBATSEQUENCEGENERIC
 #define FABLE_RETAIL_CCOMBATSEQUENCEGENERIC_ONCREATESPECIAL
 #include "engine/CCombatSequenceGeneric.h"
 
 typedef CCombatSequenceBase* (__fastcall* TSequenceCreator)(CThingCreatureBase&, CThingCreatureBase&);
+
+void CCombatSequenceBase::OnCreate()
+{
+    CreateCalled = true;
+}
 
 void CCombatSequenceBase::PushAction(CCombatAction& action)
 {
@@ -88,7 +77,6 @@ inline void CCombatSequenceBase::CloneActions(const CCombatSequenceBase& other)
     NoAvailableActions = other.NoAvailableActions;
 }
 
-
 void CCombatSequenceGeneric::OnCreateSpecial(const std::map<CCharString, TSequenceCreator>& specials)
 {
     if (Def->ActionList.empty()) {
@@ -96,7 +84,7 @@ void CCombatSequenceGeneric::OnCreateSpecial(const std::map<CCharString, TSequen
         std::map<CCharString, TSequenceCreator>::const_iterator found = specials.find(name);
         if (found != specials.end()) {
             TSequenceCreator creator = (*found).second;
-            CCountedPointer<CCombatSequenceBase> sequence(creator(*Creature, *Target));
+            CCountedPointer<CCombatSequenceBase> sequence(creator(GetCreature(), GetTarget()));
             sequence->OnCreate();
             CloneActions(*sequence);
         }
@@ -105,9 +93,9 @@ void CCombatSequenceGeneric::OnCreateSpecial(const std::map<CCharString, TSequen
         for (std::vector<EActionRegisteredType>::const_iterator it = Def->ActionList.begin(); it != Def->ActionList.end(); ++it) {
             CCombatAction action;
             EActionRegisteredType type = *it;
-            action.CreatureAction = CCombatActionBase::GetPCombatActionFromEnum(type, *Creature, *Target);
+            action.CreatureAction = CCombatActionBase::GetPCombatActionFromEnum(type, GetCreature(), GetTarget());
             PushAction(action);
         }
     }
-    CreateCalled = true;
+    CCombatSequenceBase::OnCreate();
 }

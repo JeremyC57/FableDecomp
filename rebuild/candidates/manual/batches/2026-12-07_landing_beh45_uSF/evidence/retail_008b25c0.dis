@@ -1,0 +1,51 @@
+8b25c0:	push   ecx
+8b25c1:	push   ebx
+8b25c2:	mov    ebx,ecx
+8b25c4:	sub    edx,ebx
+8b25c6:	sar    edx,0x3
+8b25c9:	test   edx,edx
+8b25cb:	jle    0x8b262a
+8b25cd:	push   ebp
+8b25ce:	push   esi
+8b25cf:	mov    esi,DWORD PTR [esp+0x14]
+8b25d3:	push   edi
+8b25d4:	mov    DWORD PTR [esp+0x10],edx
+8b25d8:	mov    edi,DWORD PTR [ebx+0x4]
+8b25db:	mov    eax,DWORD PTR [esi+0x4]
+8b25de:	cmp    eax,edi
+8b25e0:	mov    ebp,DWORD PTR [ebx]
+8b25e2:	je     0x8b260f
+8b25e4:	test   eax,eax
+8b25e6:	je     0x8b2604
+8b25e8:	dec    DWORD PTR [eax]
+8b25ea:	mov    eax,DWORD PTR [esi+0x4]
+8b25ed:	cmp    DWORD PTR [eax],0x0
+8b25f0:	jne    0x8b2604
+8b25f2:	mov    ecx,DWORD PTR [eax+0x8]
+8b25f5:	call   DWORD PTR [eax+0x4]
+8b25f8:	mov    eax,DWORD PTR [esi+0x4]
+8b25fb:	push   eax
+8b25fc:	call   0xbfe9bc
+8b2601:	add    esp,0x4
+8b2604:	test   edi,edi
+8b2606:	mov    DWORD PTR [esi],ebp
+8b2608:	mov    DWORD PTR [esi+0x4],edi
+8b260b:	je     0x8b260f
+8b260d:	inc    DWORD PTR [edi]
+8b260f:	mov    eax,DWORD PTR [esp+0x10]
+8b2613:	add    ebx,0x8
+8b2616:	add    esi,0x8
+8b2619:	dec    eax
+8b261a:	mov    DWORD PTR [esp+0x10],eax
+8b261e:	jne    0x8b25d8
+8b2620:	pop    edi
+8b2621:	mov    eax,esi
+8b2623:	pop    esi
+8b2624:	pop    ebp
+8b2625:	pop    ebx
+8b2626:	pop    ecx
+8b2627:	ret    0xc
+8b262a:	mov    eax,DWORD PTR [esp+0xc]
+8b262e:	pop    ebx
+8b262f:	pop    ecx
+8b2630:	ret    0xc

@@ -1,41 +1,14 @@
-// _Destroy_range<CCountedPointer*> -- run the inlined CCountedPointer destructor on [first, last)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008B3010, oracle length 76 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push edi ; mov edi,edx ; mov esi,ecx ; cmp esi,edi ; je E ; L: mov eax,[esi+4] ; test eax,eax ; je N ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne N ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; N: mov dword ptr [esi],0 ; mov dword ptr [esi+4],0 ; add esi,8 ; cmp esi,edi ; jne L ; E: pop edi ; pop esi ; ret 4
-// Dinkumware `_Destroy_range` (`__fastcall`: first in ecx, last in edx, the by-value allocator
-// on the stack) for CCountedPointer elements {object, count block}: each element's destructor is
-// inlined -- decrement the block's count, at zero call its destroy function (slot +4, object in
-// ecx) and delete the block through the flag-tested operator delete @ 0x00BFE9BC, then null
-// both fields. One of 13 bodies of this shape.
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-};
+// std::__destroy_aux<CCombatAction*>(CCombatAction* first, CCombatAction* last, const __false_type&) -- destroy every CCombatAction in [first, last): each releases its counted pointer
+// Leaf: ??$__destroy_aux@PAVCCombatAction@@@std@@YIXPAVCCombatAction@@0ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008B3010, 76 bytes, __fastcall (first ecx, last edx, the tag by reference on the stack, `ret 4`).
+// Name: the STLport 4.6 _construct.h instance the CCombatSequenceBase TU calls out of line (~CCombatSequenceBase 0x008B0A60, ??_G 0x008B3430,
+//   the ctor 0x008B0AB0); the existing binder line (witness 0x008B3430) already spells it. Plain std:: spelling (no PDB carries this instance).
+// Port + respell (agent BEH45, 2026-12-07, run uSF): was the made-up free ?DestroyRange_CountedPointer_008b3010@@YIXPAUCCountedPointer@@0UCRetailAllocator@@@Z
+//   over a row-local CCountedPointer; now the shared stlport/fable_containers.h body (FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL, the macro the
+//   run uLC rows use) over engine/CCombatAction.h, emitted by explicit instantiation (the uLC objects' pick-any copies are EQ).
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#include "stlport/fable_containers.h"
+#include "engine/CCombatAction.h"
 
-struct CCountedPointer {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-struct CRetailAllocator { };
-
-void __fastcall DestroyRange_CountedPointer_008b3010(CCountedPointer* first, CCountedPointer* last, CRetailAllocator allocator)
-{
-    for (; first != last; ++first)
-        first->~CCountedPointer();
-}
+template void __fastcall std::__destroy_aux<CCombatAction*>(CCombatAction* first, CCombatAction* last, const std::__false_type&);

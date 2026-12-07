@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?DestroyRange@@YIXPAVCCombatAction@@0ABUSNonscalarPtrIteratorTag@@@Z	008b3010	008b0a60	agent BEH45 uLC: the made-up free DestroyRange / SNonscalarPtrIteratorTag spelling (in no PDB set) of the range destroy, emitted only by the row-local model of 0x008B0A60; the ported row calls ??$__destroy_aux@PAVCCombatAction@@@std@@YIXPAVCCombatAction@@0ABU__false_type@0@@Z, already bound at 0x008B3010 (witness 0x008B3430)

@@ -1,0 +1,19 @@
+addr       parity           behav  name
+006f7fb0   WARN STANDIN_LEAF ??_GCCreatureAction_InterruptableMidAttack@@UAEPAXI@Z (catalog CCreatureAction_InterruptableMidAttack::`scalar_deleting_destructor'; names another function)
+006f7fb0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006f7fd0   WARN STANDIN_LEAF ??_GCCreatureAction_LeapBack@@UAEPAXI@Z (catalog CCreatureAction_LeapBack::`scalar_deleting_destructor'; names another function)
+006f7fd0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006f8030   WARN STANDIN_LEAF ??_GCCreatureAction_CombatBoast@@UAEPAXI@Z (catalog CCreatureAction_CombatBoast::`scalar_deleting_destructor'; names another function)
+006f8030   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00906a80   RELOCATION_MATCH PASS   CCreatureAction_LeapBack
+009081f0   RELOCATION_MATCH PASS   CCreatureAction_TrollSwipe
+009084f0   WARN STANDIN_LEAF ??_GCCreatureAction_TrollSwipe@@UAEPAXI@Z (catalog CCreatureAction_TrollSwipe::`scalar_deleting_destructor'; names another function)
+009084f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 6
+  006f7fb0 RELOCATION_MATCH CCreatureAction_InterruptableMidAttack::??_GCCreatureAction_InterruptableMidAttack@@UAEPAXI@Z
+  006f7fd0 RELOCATION_MATCH CCreatureAction_LeapBack::??_GCCreatureAction_LeapBack@@UAEPAXI@Z
+  006f8030 RELOCATION_MATCH CCreatureAction_CombatBoast::??_GCCreatureAction_CombatBoast@@UAEPAXI@Z
+  00906a80 RELOCATION_MATCH CCreatureAction_LeapBack::??0CCreatureAction_LeapBack@@QAE@AAVCThingCreatureBase@@0@Z
+  009081f0 RELOCATION_MATCH CCreatureAction_TrollSwipe::??0CCreatureAction_TrollSwipe@@QAE@AAVCThingCreatureBase@@0@Z
+  009084f0 RELOCATION_MATCH CCreatureAction_TrollSwipe::??_GCCreatureAction_TrollSwipe@@UAEPAXI@Z

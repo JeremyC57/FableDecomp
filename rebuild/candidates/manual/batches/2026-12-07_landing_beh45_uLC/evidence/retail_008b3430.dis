@@ -1,0 +1,22 @@
+8b3430:	push   esi
+8b3431:	mov    esi,ecx
+8b3433:	mov    DWORD PTR [esi],0x1278fec
+8b3439:	mov    edx,DWORD PTR [esi+0x14]
+8b343c:	mov    ecx,DWORD PTR [esi+0x10]
+8b343f:	lea    eax,[esp+0x8]
+8b3443:	push   eax
+8b3444:	call   0x8b3010
+8b3449:	mov    eax,DWORD PTR [esi+0x10]
+8b344c:	test   eax,eax
+8b344e:	je     0x8b3459
+8b3450:	push   eax
+8b3451:	call   0xbfea14
+8b3456:	add    esp,0x4
+8b3459:	test   BYTE PTR [esp+0x8],0x1
+8b345e:	je     0x8b3469
+8b3460:	push   esi
+8b3461:	call   0xbfe9bc
+8b3466:	add    esp,0x4
+8b3469:	mov    eax,esi
+8b346b:	pop    esi
+8b346c:	ret    0x4

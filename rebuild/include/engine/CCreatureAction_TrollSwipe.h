@@ -33,6 +33,11 @@ public:
     // with priority 150 and a zeroed CSoundPair, then the vtable 0x0128E654) and keeps the COMDAT copy 0x009081F0. Needs engine/CSoundPair.h.
     CCreatureAction_TrollSwipe(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatActionBase(creature, target, 150, CSoundPair()) { }
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLSWIPE_CTOR
+    // Opt-in (agent BEH45, 2026-12-07, run uCT, row 0x009081F0): declaration only, no layout change. FableWin.pdb only (one PDB; 0x02B41080)
+    // ??0CCreatureAction_TrollSwipe@@QAE@AAVCThingCreatureBase@@0@Z: the out-of-line COMDAT copy's own row (the _INLINE_CTOR body, defined there).
+    CCreatureAction_TrollSwipe(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x009081F0
+#endif
 public:
 };
 #pragma pack(pop)

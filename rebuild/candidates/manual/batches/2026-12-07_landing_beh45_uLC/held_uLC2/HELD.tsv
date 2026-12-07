@@ -1,0 +1,2 @@
+address	row	reason	what it needs
+008b0ab0 008b0b10	CCombatSequenceBase ctor / PushAction (run uLC2, graded ACCEPT 2/2)	land_check T3 holds: nf293 FAMILY UNIT (0x008B0AB0) and nf303 census (0x008B0B10); this run retires neither	a ruling (RULINGS_NEEDED 1); with T3PORT for the two lines land_check pre PASS (runs/uLC2/logs/land_check_pre_noclaim_t3skip.log)

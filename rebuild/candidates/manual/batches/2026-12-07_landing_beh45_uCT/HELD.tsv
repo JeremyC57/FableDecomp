@@ -1,0 +1,2 @@
+address	row	reason	what it needs
+0097cf90	CCreatureAction_VillagerAttackKnockdown ctor (EQ 94/94 on uK3's _CTOR; work/held_vk/)	its emitted vtable 0x01298F74 reads BAD at slot 11 Clone 0x0097D1C0 and slot 29 IsBlockable 0x0097D0E0 (made-up selves)	IsBlockable ports EQ (T3PORT nf319 / nf322 / nF325); Clone needs the header's `_pad_0x115[3]` member gone from the copied layout (the implicit copy copies it; retail copies Blockable only): a header-layout ruling or a user copy ctor the PDB does not have

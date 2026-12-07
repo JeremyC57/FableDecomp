@@ -1,0 +1,21 @@
+== 008b0ab0
+008b0ab0.obj ??_7CCombatSequenceBase@@6B@ retail 01278fec slots 19 BAD notes 0
+  0 OK 008b3430 ??_ECCombatSequenceBase@@UAEPAXI@Z ??_G bytes EQ (63)
+  3 BAD 008b3290 ?GetCombatSequenceType@CCombatSequenceBase@@UBE?AW4ECombatSequenceType@@XZ want ?CCombatSequenceBase_GetCombatSequenceType@@YIHXZ
+  4 BAD 008b32a0 ?GetCombatSequenceInterruptionType@CCombatSequenceBase@@UBE?AW4ECombatSequenceInterruptionType@@XZ want ?CCombatSequenceBase_GetCombatSequenceInterruptionType@@YIHXZ
+  5 BAD 006f06e0 ?IsInterruptable@CCombatSequenceBase@@UBE_NXZ want ?CCombatSequenceBase_IsInterruptable@@YI_NPAUCCombatSequenceBase006f06e0@@PAX@Z
+  6 BAD 006f06f0 ?IsInterruptableDueToZoneChange@CCombatSequenceBase@@UBE_NXZ want ?CCombatSequenceBase_IsInterruptableDueToZoneChange@@YI_NPAUS@@@Z
+  7 BAD 006f0700 ?IsMeleeSequence@CCombatSequenceBase@@UBE_NXZ want ?CCombatSequenceBase_IsMeleeSequence@@YIHPAVCCombatSequenceBase@@PAX@Z
+  8 BAD 006f0710 ?IsBreakIntoMeleeSequence@CCombatSequenceBase@@UBE_NXZ want ?CCombatSequenceBase_IsBreakIntoMeleeSequence@@YI_NPAUS@@@Z
+  9 BAD 006f0720 ?IsBoastSequence@CCombatSequenceBase@@UBE_NXZ want ?CCombatSequenceBase_IsBoastSequence@@YI_NPAUS@@@Z
+  10 BAD 006f0730 ?IsOuterRingSequence@CCombatSequenceBase@@UBE_NXZ want ?CCombatSequenceBase_IsOuterRingSequence@@YI_NPAUS@@@Z
+  11 BAD 006f0740 ?IsAllowedOnOuterRing@CCombatSequenceBase@@UBE_NXZ want ?CCombatSequenceBase_IsAllowedOnOuterRing@@YIIPAVCCombatSequenceBase@@PAX@Z
+  12 BAD 008b32b0 ?IsValid@CCombatSequenceBase@@UBE_NXZ want ?CCombatSequenceBase_IsValid@@YI_NXZ
+  13 BAD 008b32c0 ?IsToPreferSequenceWhenValid@CCombatSequenceBase@@UBE_NXZ want ?CCombatSequenceBase_IsToPreferSequenceWhenValid@@YI_NXZ
+  14 BAD 008b32d0 ?IsSequenceWithActions@CCombatSequenceBase@@UBE_NXZ want ?CCombatSequenceBase_IsSequenceWithActions@@YI_NXZ
+  16 BAD 008b32e0 ?GetFramesToPredictTargetPosition@CCombatSequenceBase@@MBEJXZ want ?CCombatSequenceBase_GetFramesToPredictTargetPosition@@YIHXZ
+  17 BAD 008b32f0 ?OnStart@CCombatSequenceBase@@MAEXXZ want ?CCombatSequenceBase_OnStart@@YIXXZ
+  18 BAD 008b3300 ?OnStop@CCombatSequenceBase@@MAEXXZ want ?CCombatSequenceBase_OnStop@@YIXXZ
+GATE2 BAD
+== 008b0b10
+GATE2 OK

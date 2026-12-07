@@ -11,6 +11,11 @@ enum ECombatSequenceType; enum ECombatSequenceInterruptionType;
 class CCombatSequenceBase {
 public:
     virtual ~CCombatSequenceBase();
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR
+    // Opt-in (agent BEH45, 2026-12-07, rows 0x008B0AB0 / 0x008B3430): declaration only, no layout change. Ego_r.pdb + FableWin.pdb
+    // ??0CCombatSequenceBase@@QAE@AAVCThingCreatureBase@@0@Z (public; the class's only constructor, out of line at 0x008B0AB0).
+    CCombatSequenceBase(CThingCreatureBase& creature, CThingCreatureBase& target);  // 0x008B0AB0
+#endif
 #ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_VIRTUALS
     // HP10 opt-in (2026-11-29, RHP8-4 / RHP9-6): the retail slot list of vftable 0x01278FEC (19 slots). Slots 1, 2 and 15 are
     // _purecall (0x00BFEA08) in retail, so they are pure here; names and signatures from every descendant override at those slots
@@ -69,6 +74,13 @@ protected:
 public:
     bool IsNextActionInSequenceStrikeAction() const;                       // 0x008B0750
     CCombatActionBase* GetNextActionInSequence();                          // 0x008B0780
+#endif
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCEBASE_CLONEACTIONS
+    // Opt-in (agent BEH45, 2026-12-07, row 0x008B0B60): declaration only, no layout change. Ego_r.pdb 0x008EC0D0 + FableWin.pdb
+    // ?CloneActions@CCombatSequenceBase@@IAEXABV1@@Z (protected; Fable.exe keeps no out-of-line copy: CCombatSequenceGeneric::OnCreateSpecial
+    // expands it, vector operator= 0x008B3180 + the NoAvailableActions copy).
+protected:
+    void CloneActions(const CCombatSequenceBase& other);
 #endif
 private:
     bool Running;

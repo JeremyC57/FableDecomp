@@ -1,0 +1,3 @@
+vt_008b0ab0.obj ??_7CCombatSequenceBase@@6B@ retail 01278fec slots 19 OK notes 0
+  0 OK 008b3430 ??_ECCombatSequenceBase@@UAEPAXI@Z ??_G bytes EQ (63)
+GATE2 OK

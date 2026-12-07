@@ -1,0 +1,2 @@
+8b0650:	mov    BYTE PTR [ecx+0x24],0x1
+8b0654:	ret

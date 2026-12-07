@@ -9674,7 +9674,7 @@ address	name	length	bytes
 007e2780	_global::SetMemberConst_007e2780	5	c6411401c3
 007f7700	CTCActivationReceptorBase::Deactivate	5	c6410c00c3
 0088b6e0	CAIBrain::EnableCreatureAutoPlacing	8	c6818f00000000c3
-008b0650	_global::SetMemberConst_008b0650	5	c6412401c3
+008b0650	CCombatSequenceBase::OnCreate	5	c6412401c3
 008fcf40	CAIStateGroupBase::Terminate	5	c6411001c3
 008fcf50	_global::SetMemberConst_008fcf50	5	c6411000c3
 00988700	CShaderRenderManager::SetSoftwareFixedFunctionEnable	13	8a442404888194030000c20400

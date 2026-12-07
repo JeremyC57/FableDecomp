@@ -1,0 +1,8 @@
+== 008b0ab0
+  ??  ??_7CCombatSequenceBase@@6B@ pdb=NONE 01278fec:unlanded
+  ??  ??$__copy@PAVCCombatAction@@PAV1@H@std@@YIPAVCCombatAction@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z pdb=NONE 008b25c0:landed
+  ??  ??$__destroy_aux@PAVCCombatAction@@@std@@YIXPAVCCombatAction@@0ABU__false_type@0@@Z pdb=NONE 008b3010:landed
+XCHECK 008b0ab0.obj 3 to review
+== 008b0b10
+  ??  ?_M_insert_overflow@?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@IAEXPAVCCombatAction@@ABV3@ABU__false_type@2@I_N@Z pdb=NONE 008b3350:DEF
+XCHECK 008b0b10.obj 1 to review

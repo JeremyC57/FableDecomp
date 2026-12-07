@@ -1,34 +1,50 @@
-// CCreatureAction_TrollSwipe::CCreatureAction_TrollSwipe(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x009081F0, oracle length 58 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  sub esp,8 ; mov edx,[thing] ; xor eax,eax ; push esi ; mov [esp+4],eax ; mov [esp+8],eax ; lea eax,[esp+4] ; push eax ; mov esi,ecx ; mov ecx,[owner] ; push 0x96 ; push ecx ; push edx ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase ; mov dword ptr [esi],offset CCreatureAction_TrollSwipe::`vftable' ; mov eax,esi ; pop esi ; add esp,8 ; ret 8
-// Two-argument combat-action constructor: the base @ 0x00857F30 takes the owner, the thing,
-// the action code 150 (0x96) and a two-dword sound pair built zeroed on the stack by its inline
-// constructor; then this class's vtable (0x0128E654, rtti-vtables.tsv).
-// One of 14 bodies of this shape.
+// CCreatureAction_TrollSwipe::CCreatureAction_TrollSwipe(CThingCreatureBase& creature, CThingCreatureBase& target) -- the out-of-line COMDAT copy of the inline constructor: CCombatActionBase(creature, target, 150, CSoundPair()), then the vtable
+// Leaf: ??0CCreatureAction_TrollSwipe@@QAE@AAVCThingCreatureBase@@0@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009081F0, 58 bytes, thiscall; vtable 0x0128E654.
+// Name: FableWin.pdb 0x02B41080 only (one PDB, used as proven) (public, user-declared).
+// Port + respell (agent BEH45, 2026-12-07, run uCT): was the made-up pointer form ??0CCreatureAction_TrollSwipe@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z over a row-local class
+//   (BEH44 NAME_FIXES); now the reference form on the shared action header (declaration-only opt-in FABLE_RETAIL_CCREATUREACTION_TROLLSWIPE_CTOR,
+//   the VIRTUAL_MODEL class) defined out of line, as the COMDAT the OnCreate callers' inline expansion leaves behind. Callee
+//   ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z 0x00857F30 (Ego_r + FableWin; bound, witness 0x00906380).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_TROLLSWIPE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_TROLLSWIPE_CTOR
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_TrollSwipe.h"
 
-class CThingCreatureBase;
-class CThing;
-
-class CSoundPair { public:
-    long m_first;
-    long m_second;
-    CSoundPair() : m_first(0), m_second(0) { }
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
-};
-
-class CCreatureAction_TrollSwipe : public CCombatActionBase { public:
-    virtual void v00();
-    CCreatureAction_TrollSwipe(CThingCreatureBase* owner, CThing* thing);
-};
-
-CCreatureAction_TrollSwipe::CCreatureAction_TrollSwipe(CThingCreatureBase* owner, CThing* thing)
-    : CCombatActionBase(owner, thing, 150, CSoundPair())
+CCreatureAction_TrollSwipe::CCreatureAction_TrollSwipe(CThingCreatureBase& creature, CThingCreatureBase& target)
+    : CCombatActionBase(creature, target, 150, CSoundPair())
 {
 }

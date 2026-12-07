@@ -1,0 +1,11 @@
+6f8030:	push   esi
+6f8031:	mov    esi,ecx
+6f8033:	call   0x62e900
+6f8038:	test   BYTE PTR [esp+0x8],0x1
+6f803d:	je     0x6f8048
+6f803f:	push   esi
+6f8040:	call   0xbfe9bc
+6f8045:	add    esp,0x4
+6f8048:	mov    eax,esi
+6f804a:	pop    esi
+6f804b:	ret    0x4

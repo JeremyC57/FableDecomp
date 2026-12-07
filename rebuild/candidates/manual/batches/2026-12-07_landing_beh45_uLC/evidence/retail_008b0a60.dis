@@ -1,0 +1,18 @@
+8b0a60:	push   ecx
+8b0a61:	push   esi
+8b0a62:	mov    esi,ecx
+8b0a64:	mov    DWORD PTR [esi],0x1278fec
+8b0a6a:	mov    edx,DWORD PTR [esi+0x14]
+8b0a6d:	mov    ecx,DWORD PTR [esi+0x10]
+8b0a70:	lea    eax,[esp+0x7]
+8b0a74:	push   eax
+8b0a75:	call   0x8b3010
+8b0a7a:	mov    esi,DWORD PTR [esi+0x10]
+8b0a7d:	test   esi,esi
+8b0a7f:	je     0x8b0a8a
+8b0a81:	push   esi
+8b0a82:	call   0xbfea14
+8b0a87:	add    esp,0x4
+8b0a8a:	pop    esi
+8b0a8b:	pop    ecx
+8b0a8c:	ret

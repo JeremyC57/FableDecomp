@@ -1,0 +1,2 @@
+8b32b0:	mov    al,0x1
+8b32b2:	ret

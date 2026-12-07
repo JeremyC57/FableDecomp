@@ -68083,7 +68083,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008b0650'
-        Module = '_global'
+        Module = 'CCombatSequenceBase'
         Source = '00/8b/CXMVPlaybackInfo_CXMVPlaybackInfo_008b0650.cpp'
         TestSource = '00/8b/CXMVPlaybackInfo_CXMVPlaybackInfo_008b0650_test.cpp'
         PassPattern = 'OK_008b0650'

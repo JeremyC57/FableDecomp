@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+008b3010	ACCEPT	?DestroyRange_CountedPointer_008b3010@@YIXPAUCCountedPointer@@0UCRetailAllocator@@@Z	??$__destroy_aux@PAVCCombatAction@@@std@@YIXPAVCCombatAction@@0ABU__false_type@0@@Z	respell the stale self onto the PDB / STLport spelling; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008b25c0	ACCEPT	?Move_CountedPointer_008b25c0@@YIPAUCCountedPointer@@PAU1@00USIteratorTag@@1@Z	??$__copy@PAVCCombatAction@@PAV1@H@std@@YIPAVCCombatAction@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	respell the stale self onto the PDB / STLport spelling; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+006926b0	ACCEPT	?IsPartOfComboChain@CCreatureActionBase@@UBE_NXZ	?IsPartOfComboChain@CCreatureActionBase@@UBE_NXZ	respell the stale self onto the PDB / STLport spelling; MATCH + test PASS (strict leaf, strict headers)

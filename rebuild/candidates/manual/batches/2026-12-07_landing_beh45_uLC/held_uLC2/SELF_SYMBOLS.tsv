@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+008b0ab0	??0CCombatSequenceBase@@QAE@AAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	??0CCombatSequenceBase@@QAE@AAVCThingCreatureBase@@0@Z
+008b0b10	?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z	RELOCATION_MATCH	?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z

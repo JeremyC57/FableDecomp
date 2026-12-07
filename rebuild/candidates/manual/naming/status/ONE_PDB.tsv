@@ -3888,10 +3888,10 @@ address	set	witnessed_by_other_row	symbol
 00908120	fablewin	n	?GetIsToFaceTargetCone@CCreatureAction_TrollProjectileAttack@@UBEMXZ
 00908130	fablewin	n	?IsInterruptableDueToZoneChange@CCreatureAction_TrollProjectileAttack@@UBE_NXZ
 009081c0	fablewin	y	?IsToEvadeAllHits@CCreatureAction_TrollTunnel@@UBE_NXZ
-00908230	fablewin	n	?IsBlockable@CCreatureAction_TrollSwipe@@UBE_NXZ
-00908240	fablewin	n	?IsKnockdownStrike@CCreatureAction_TrollSwipe@@UBE_NXZ
-00908250	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_TrollSwipe@@UBE_NXZ
-00908260	fablewin	n	?IsPartOfComboChain@CCreatureAction_TrollSwipe@@UBE_NXZ
+00908230	fablewin	y	?IsBlockable@CCreatureAction_TrollSwipe@@UBE_NXZ
+00908240	fablewin	y	?IsKnockdownStrike@CCreatureAction_TrollSwipe@@UBE_NXZ
+00908250	fablewin	y	?IsToFaceTargetAtStart@CCreatureAction_TrollSwipe@@UBE_NXZ
+00908260	fablewin	y	?IsPartOfComboChain@CCreatureAction_TrollSwipe@@UBE_NXZ
 00908330	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_TrollGetProjectile@@UBE_NXZ
 0090a6f0	fablewin	n	?IsToFaceTargetAtStart@CCreatureAction_MidAttackFacing@@UBE_NXZ
 0090c060	fablewin	y	??RCAddFreeBenchToList@@QBEXABV?$CIntelligentPointer@VCThing@@@@@Z

@@ -1,0 +1,28 @@
+8b3010:	push   esi
+8b3011:	push   edi
+8b3012:	mov    edi,edx
+8b3014:	mov    esi,ecx
+8b3016:	cmp    esi,edi
+8b3018:	je     0x8b3057
+8b301a:	lea    ebx,[ebx+0x0]
+8b3020:	mov    eax,DWORD PTR [esi+0x4]
+8b3023:	test   eax,eax
+8b3025:	je     0x8b3043
+8b3027:	dec    DWORD PTR [eax]
+8b3029:	mov    eax,DWORD PTR [esi+0x4]
+8b302c:	cmp    DWORD PTR [eax],0x0
+8b302f:	jne    0x8b3043
+8b3031:	mov    ecx,DWORD PTR [eax+0x8]
+8b3034:	call   DWORD PTR [eax+0x4]
+8b3037:	mov    eax,DWORD PTR [esi+0x4]
+8b303a:	push   eax
+8b303b:	call   0xbfe9bc
+8b3040:	add    esp,0x4
+8b3043:	mov    DWORD PTR [esi],0x0
+8b3049:	mov    DWORD PTR [esi+0x4],0x0
+8b3050:	add    esi,0x8
+8b3053:	cmp    esi,edi
+8b3055:	jne    0x8b3020
+8b3057:	pop    edi
+8b3058:	pop    esi
+8b3059:	ret    0x4

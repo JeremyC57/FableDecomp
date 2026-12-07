@@ -1,0 +1,7 @@
+address	old	new
+006f7fb0	rtti_identified	agree_pdb
+006f7fd0	rtti_identified	agree_pdb
+006f8030	rtti_identified	agree_pdb
+00906a80	agree_unverified	agree_pdb
+009081f0	agree_unverified	agree_pdb
+009084f0	rtti_identified	agree_pdb

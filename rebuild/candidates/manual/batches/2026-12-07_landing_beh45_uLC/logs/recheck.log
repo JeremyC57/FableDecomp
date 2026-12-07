@@ -1,0 +1,43 @@
+addr       parity           behav  name
+006f06e0   MATCH            PASS   IsInterruptable
+006f06f0   MATCH            PASS   IsInterruptableDueToZoneChange
+006f0700   MATCH            PASS   IsMeleeSequence
+006f0710   MATCH            PASS   IsBreakIntoMeleeSequence
+006f0720   MATCH            PASS   IsBoastSequence
+006f0730   MATCH            PASS   IsOuterRingSequence
+006f0740   MATCH            PASS   IsAllowedOnOuterRing
+008b0650   MATCH            PASS   OnCreate
+008b0a60   WARN RELOC_NAME: ??$__destroy_aux@PAVCCombatAction@@@std@@YIXPAVCCombatAction@@0ABU__false_type@0@@Z -> 008b3010 labelled '_global::DestroyRange_CountedPointer_008b3010'
+008b0a60   RELOCATION_MATCH PASS   ~CCombatSequenceBase
+008b0b60   RELOCATION_MATCH PASS   OnCreateSpecial
+008b3290   MATCH            PASS   GetCombatSequenceType
+008b32a0   MATCH            PASS   GetCombatSequenceInterruptionType
+008b32b0   MATCH            PASS   IsValid
+008b32c0   MATCH            PASS   IsToPreferSequenceWhenValid
+008b32d0   MATCH            PASS   IsSequenceWithActions
+008b32e0   MATCH            PASS   GetFramesToPredictTargetPosition
+008b32f0   MATCH            PASS   OnStart
+008b3300   MATCH            PASS   OnStop
+008b3430   WARN RELOC_NAME: ??$__destroy_aux@PAVCCombatAction@@@std@@YIXPAVCCombatAction@@0ABU__false_type@0@@Z -> 008b3010 labelled '_global::DestroyRange_CountedPointer_008b3010'
+008b3430   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 19
+  006f06e0 MATCH CCombatSequenceBase::?IsInterruptable@CCombatSequenceBase@@UBE_NXZ
+  006f06f0 MATCH CCombatSequenceBase::?IsInterruptableDueToZoneChange@CCombatSequenceBase@@UBE_NXZ
+  006f0700 MATCH CCombatSequenceBase::?IsMeleeSequence@CCombatSequenceBase@@UBE_NXZ
+  006f0710 MATCH CCombatSequenceBase::?IsBreakIntoMeleeSequence@CCombatSequenceBase@@UBE_NXZ
+  006f0720 MATCH CCombatSequenceBase::?IsBoastSequence@CCombatSequenceBase@@UBE_NXZ
+  006f0730 MATCH CCombatSequenceBase::?IsOuterRingSequence@CCombatSequenceBase@@UBE_NXZ
+  006f0740 MATCH CCombatSequenceBase::?IsAllowedOnOuterRing@CCombatSequenceBase@@UBE_NXZ
+  008b0650 MATCH CCombatSequenceBase::?OnCreate@CCombatSequenceBase@@UAEXXZ
+  008b0a60 RELOCATION_MATCH CCombatSequenceBase::??1CCombatSequenceBase@@UAE@XZ
+  008b0b60 RELOCATION_MATCH CCombatSequenceGeneric::?OnCreateSpecial@CCombatSequenceGeneric@@UAEXABV?$map@VCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@ZU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@P6IPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z@std@@@5@@std@@@Z
+  008b3290 MATCH CCombatSequenceBase::?GetCombatSequenceType@CCombatSequenceBase@@UBE?AW4ECombatSequenceType@@XZ
+  008b32a0 MATCH CCombatSequenceBase::?GetCombatSequenceInterruptionType@CCombatSequenceBase@@UBE?AW4ECombatSequenceInterruptionType@@XZ
+  008b32b0 MATCH CCombatSequenceBase::?IsValid@CCombatSequenceBase@@UBE_NXZ
+  008b32c0 MATCH CCombatSequenceBase::?IsToPreferSequenceWhenValid@CCombatSequenceBase@@UBE_NXZ
+  008b32d0 MATCH CCombatSequenceBase::?IsSequenceWithActions@CCombatSequenceBase@@UBE_NXZ
+  008b32e0 MATCH CCombatSequenceBase::?GetFramesToPredictTargetPosition@CCombatSequenceBase@@MBEJXZ
+  008b32f0 MATCH CCombatSequenceBase::?OnStart@CCombatSequenceBase@@MAEXXZ
+  008b3300 MATCH CCombatSequenceBase::?OnStop@CCombatSequenceBase@@MAEXXZ
+  008b3430 RELOCATION_MATCH CCombatSequenceBase::??_GCCombatSequenceBase@@UAEPAXI@Z

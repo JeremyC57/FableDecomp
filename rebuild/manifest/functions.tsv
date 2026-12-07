@@ -27632,7 +27632,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008b0600	DecrementScriptCounter	CGameScriptThing	__thiscall	void	1	CGameScriptThing *	1	yes	accepted									
 008b0610	IsZoneValid	CCombatSequenceBase	__thiscall	bool	1	CCombatSequenceBase *	1	yes	accepted									
 008b0640	Stop	CCombatSequenceBase	__thiscall	void	1	CCombatSequenceBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8b\CCombatSequenceBase_Stop_008b0640.cpp
-008b0650	SetMemberConst_008b0650	_global	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8b\CXMVPlaybackInfo_CXMVPlaybackInfo_008b0650.cpp
+008b0650	OnCreate	CCombatSequenceBase	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8b\CXMVPlaybackInfo_CXMVPlaybackInfo_008b0650.cpp
 008b0660	GetZone	CCombatSequenceGeneric	__thiscall	ulong	1	CCombatSequenceGeneric *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8b\CCombatSequenceGeneric_GetZone_008b0660.cpp
 008b0670	GetCombatSequenceType	CCombatSequenceGeneric	__thiscall	ECombatSequenceType	1	CCombatSequenceGeneric *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8b\CCombatSequenceGeneric_GetCombatSequenceType_008b0670.cpp
 008b0680	GetCombatSequenceInterruptionType	CCombatSequenceGeneric	__thiscall	ECombatSequenceInterruptionType	1	CCombatSequenceGeneric *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8b\CCombatSequenceGeneric_GetCombatSequenceInterruptionType_008b0680.cpp

@@ -55,6 +55,11 @@ public:
     // the vtable 0x01263024) and keeps a COMDAT copy at 0x00906A80. Needs engine/CSoundPair.h and engine/CThingCreatureBase.h.
     CCreatureAction_LeapBack(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatActionBase(creature, target, 50, CSoundPair()) { }
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_LEAPBACK_CTOR
+    // Opt-in (agent BEH45, 2026-12-07, run uCT, row 0x00906A80): declaration only, no layout change. FableWin.pdb only (one PDB; 0x02B3EB50)
+    // ??0CCreatureAction_LeapBack@@QAE@AAVCThingCreatureBase@@0@Z: the out-of-line COMDAT copy's own row (the _INLINE_CTOR body, defined there).
+    CCreatureAction_LeapBack(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x00906A80
+#endif
 public:
 };
 #pragma pack(pop)

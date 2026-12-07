@@ -1,0 +1,24 @@
+post: 008b0a60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+post: 008b0a60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCCombatAction@@@std@@QAE@XZ
+post: 008b0a60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCCombatAction@@@std@@QAEXPAVCCombatAction@@I@Z
+post: 008b0a60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCCombatAction@@V1@V?$allocator@VCCombatAction@@@std@@@std@@QAE@XZ
+post: 008b0a60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QAE@XZ
+post: 008b0a60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCombatAction@@QAE@XZ
+post: 008b0a60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_GCCombatAction@@QAEPAXI@Z
+post: 008b0a60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Destroy@VCCombatAction@@@std@@YAXPAVCCombatAction@@@Z
+post: 008b0a60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCCombatAction@@V1@@std@@YAXPAVCCombatAction@@00@Z
+post: 008b0a60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCCombatAction@@@std@@YAXPAVCCombatAction@@0@Z
+post: 008b0a60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QAE@XZ
+post: 008b3430: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCCombatAction@@@std@@QAE@XZ
+post: 008b3430: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCCombatAction@@@std@@QAEXPAVCCombatAction@@I@Z
+post: 008b3430: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCCombatAction@@V1@V?$allocator@VCCombatAction@@@std@@@std@@QAE@XZ
+post: 008b3430: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QAE@XZ
+post: 008b3430: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAVCCombatAction@@V1@@std@@YAXPAVCCombatAction@@00@Z
+post: 008b3430: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAVCCombatAction@@@std@@YAXPAVCCombatAction@@0@Z
+post: 008b3430: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@QAE@XZ
+post: 008b0b60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetCreature@CCombatSequenceBase@@IAEAAVCThingCreatureBase@@XZ
+post: 008b0b60: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTarget@CCombatSequenceBase@@IAEAAVCThingCreatureBase@@XZ
+post: 008b0b60: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0085a640	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ
+post: 008b0b60: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	008b3350	a,a2,b,c	pickany	254	218	y	y	?_M_insert_overflow@?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@IAEXPAVCCombatAction@@ABV3@ABU__false_type@2@I_N@Z
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 16} misses 0
+multi-target before 22 after 22 new []

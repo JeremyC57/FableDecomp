@@ -33703,7 +33703,6 @@ _time	00bfed22	008405f0
 ??_7CCombatAction_GenericStrikeResponseKnockdown@@6B@	01277344	008679c0
 ??_7CCombatAction_KickThingOnGround@@6B@	01277d3c	0087fd20
 ??_7CCombatSequenceBase@@6B@	01278fec	008b0a60
-?DestroyRange@@YIXPAVCCombatAction@@0ABUSNonscalarPtrIteratorTag@@@Z	008b3010	008b0a60
 ??_7CCreatureAction_GoUnderground@@6B@	0127a894	008b8110
 ??_7CCreatureAction_BuildWillForceSpell@@6B@	0127b674	008bb2c0
 ??_7CCreatureAction_CastWillEnflameSpell@@6B@	0127b9dc	008bb450
@@ -41391,3 +41390,18 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?IsKnockdownStrike@CCreatureAction_TrollSwipe@@UBE_NXZ	00908240	00907750
 ?IsPartOfComboChain@CCreatureAction_TrollSwipe@@UBE_NXZ	00908260	00907750
 ?IsToFaceTargetAtStart@CCreatureAction_TrollSwipe@@UBE_NXZ	00908250	00907750
+?GetCombatSequenceInterruptionType@CCombatSequenceBase@@UBE?AW4ECombatSequenceInterruptionType@@XZ	008b32a0	008b0a60
+?GetCombatSequenceType@CCombatSequenceBase@@UBE?AW4ECombatSequenceType@@XZ	008b3290	008b0a60
+?GetFramesToPredictTargetPosition@CCombatSequenceBase@@MBEJXZ	008b32e0	008b0a60
+?IsAllowedOnOuterRing@CCombatSequenceBase@@UBE_NXZ	006f0740	008b0a60
+?IsBoastSequence@CCombatSequenceBase@@UBE_NXZ	006f0720	008b0a60
+?IsBreakIntoMeleeSequence@CCombatSequenceBase@@UBE_NXZ	006f0710	008b0a60
+?IsInterruptable@CCombatSequenceBase@@UBE_NXZ	006f06e0	008b0a60
+?IsInterruptableDueToZoneChange@CCombatSequenceBase@@UBE_NXZ	006f06f0	008b0a60
+?IsMeleeSequence@CCombatSequenceBase@@UBE_NXZ	006f0700	008b0a60
+?IsOuterRingSequence@CCombatSequenceBase@@UBE_NXZ	006f0730	008b0a60
+?IsSequenceWithActions@CCombatSequenceBase@@UBE_NXZ	008b32d0	008b0a60
+?IsToPreferSequenceWhenValid@CCombatSequenceBase@@UBE_NXZ	008b32c0	008b0a60
+?IsValid@CCombatSequenceBase@@UBE_NXZ	008b32b0	008b0a60
+?OnStart@CCombatSequenceBase@@MAEXXZ	008b32f0	008b0a60
+?OnStop@CCombatSequenceBase@@MAEXXZ	008b3300	008b0a60

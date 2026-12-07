@@ -1,0 +1,9 @@
+addr       parity           behav  name
+006926b0   MATCH            PASS   IsPartOfComboChain
+008b25c0   RELOCATION_MATCH PASS   Move_CountedPointer_008b25c0
+008b3010   RELOCATION_MATCH PASS   DestroyRange_CountedPointer_008b3010
+
+WINS: 3
+  006926b0 MATCH CCreatureActionBase::?IsPartOfComboChain@CCreatureActionBase@@UBE_NXZ
+  008b25c0 RELOCATION_MATCH _global::??$__copy@PAVCCombatAction@@PAV1@H@std@@YIPAVCCombatAction@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  008b3010 RELOCATION_MATCH _global::??$__destroy_aux@PAVCCombatAction@@@std@@YIXPAVCCombatAction@@0ABU__false_type@0@@Z

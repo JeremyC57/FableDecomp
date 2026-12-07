@@ -1,0 +1,5 @@
+6f0740:	mov    eax,DWORD PTR [ecx]
+6f0742:	call   DWORD PTR [eax+0x3c]
+6f0745:	shr    eax,0x7
+6f0748:	and    eax,0x1
+6f074b:	ret
