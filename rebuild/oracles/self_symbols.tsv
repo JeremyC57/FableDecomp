@@ -15630,7 +15630,7 @@ address	symbol	status	leaf_given
 008fe8cb	??0CAIStateGroup_OnHeroPush@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_OnHeroPush@
 008fe8f0	??0CAIStateGroup_AvoidRegionExit@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_AvoidRegionExit@
 008fe93b	_Forward	RELOCATION_MATCH	_Forward
-008fe95b	??0CAIStateGroup_ScriptingBase@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_ScriptingBase@
+008fe95b	??0?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE@XZ	RELOCATION_MATCH	??0?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE@XZ
 008fe971	??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 008fe983	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 008fe995	??0?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
@@ -15641,7 +15641,7 @@ address	symbol	status	leaf_given
 008fe9ef	??0?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 008fea01	??0?$CIntelligentPointer@VCVillageTaskCrowd@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 008fea13	??0?$CIntelligentPointer@$$CBVCMessageEvent@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
-008fea25	?CAIStateGroup_ScriptingBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008fea25	??_G?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@UAEPAXI@Z
 008fea41	??_G?$CIntelligentPointer@VCThingDeadCreature@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CIntelligentPointer@VCThingDeadCreature@@@@UAEPAXI@Z
 008fea5d	??_G?$CIntelligentPointer@VCVillageTaskTorch@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CIntelligentPointer@VCVillageTaskTorch@@@@UAEPAXI@Z
 008fea79	??_G?$CIntelligentPointer@VCVillageTaskPatrol@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CIntelligentPointer@VCVillageTaskPatrol@@@@UAEPAXI@Z
@@ -15675,8 +15675,8 @@ address	symbol	status	leaf_given
 008fef1d	??0CAIStateGroup_MinionKidGroupTag@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_MinionKidGroupTag@
 008fef2f	?CAIStateGroup_MinionKidGroupTag_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008fef6f	??_GCAIStateGroup_MinionKidCalledToMother@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008fef8b	??0CAIStateGroup_PerformAction@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_PerformAction@
-008fef9d	?CAIStateGroup_PerformAction_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008fef8b	??0CAIStateGroup_PerformAction@@QAE@XZ	RELOCATION_MATCH	??0CAIStateGroup_PerformAction@@QAE@XZ
+008fef9d	??_GCAIStateGroup_PerformAction@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_PerformAction@@UAEPAXI@Z
 008fefdd	?CAIStateGroup_MinionFaceHero_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008ff027	??_GCAIStateGroup_MinionPutOutFires@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionPutOutFires@@UAEPAXI@Z
 008ff071	?AllowPriorityOverlap@CAIStateGroup_MinionWatchFires@@UAE_NXZ	MATCH	AllowPriorityOverlap
@@ -16542,8 +16542,8 @@ address	symbol	status	leaf_given
 00934000	??0CCreatureAction_KickCreature@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCreatureAction_KickCreature@
 00934090	?InitStateGroup@CAIStateGroup_MinionKidGroupTag@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	RELOCATION_MATCH	InitStateGroup
 00934100	?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ	RELOCATION_MATCH	?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ
-00935160	?Check@Condition@NCondition00935160@@QAE_NXZ	RELOCATION_MATCH	?Check@Condition@NCondition00935160@@QAE_NXZ
-009352c0	?Update@CAIStateGroup_PerformAction@@UAEXXZ	RELOCATION_MATCH	Update
+00935160	?CanFire@?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE_NXZ	RELOCATION_MATCH	?CanFire@?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE_NXZ
+009352c0	?Update@CAIStateGroup_PerformAction@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_PerformAction@@UAEXXZ
 00935500	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 00935530	?Cleanup@CAIStateGroup_MinionFaceHero@@UAEXXZ	RELOCATION_MATCH	Cleanup
 009357f0	?Update@CAIStateGroup_MinionFaceHero@@QAEXXZ	RELOCATION_MATCH	Update
@@ -29482,3 +29482,5 @@ address	symbol	status	leaf_given
 00628000	?Activate@CTCQuickAccessMenu@@QAEXXZ	RELOCATION_MATCH	?Activate@CTCQuickAccessMenu@@QAEXXZ
 009d87f0	?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z	RELOCATION_MATCH	?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z
 009d8690	?MicroThreadReturn@MicroThread@@YIXXZ	RELOCATION_MATCH	?MicroThreadReturn@MicroThread@@YIXXZ
+009352b0	?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ
+00902021	?Alloc@CAIStateGroup_PerformAction@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_PerformAction@@SIPAVCAIStateGroupBase@@XZ

@@ -3331,7 +3331,7 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ??_7CAIStateGroup_SkillPractice@@6B@	0128af1c	008fe8a6
 ??_7CAIStateGroup_OnHeroPush@@6B@	0128af6c	008fe8cb
 ??_7CAIStateGroup_AvoidRegionExit@@6B@	0128afc0	008fe8f0
-??_7CAIStateGroup_ScriptingBase@@6B@	0128b044	008fe95b
+??_7?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@6B@	0128b044	008fe95b
 ??_7CAIStateGroup_MinionWander@@6B@	0128b0c8	008feb3d
 ??_7CAIStateGroup_GoToBed@@6B@	0128b104	008feb6b
 ??0CAIStateGroup_GoToBed@@QAE@XZ	008feb6b	008febb3
@@ -25270,7 +25270,6 @@ __aullrem	00bfebb0	00770e80
 ??$IS_THING_ALIVE@PAVCThingCreatureBase@@@@YI_NABQAVCThingCreatureBase@@@Z	005c05c0	005be119
 ?FinishCurrentAction@CThingCreatureBase@@QAEXXZ	00662650	005be119
 ?UpdateCurrentAction@CCombatManager@@QAEXPAVCThingCreatureBase@@@Z	006e8400	006eabb0
-?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ	004c73d0	00935160
 ?_M_erase@?$_Rb_tree@PAVCTexture@@U?$pair@QAVCTexture@@UCExternalTextureAllocationInfo@CEngineResourceManager@@@std@@U?$_Select1st@U?$pair@QAVCTexture@@UCExternalTextureAllocationInfo@CEngineResourceManager@@@std@@@3@U?$less@PAVCTexture@@@3@V?$allocator@U?$pair@QAVCTexture@@UCExternalTextureAllocationInfo@CEngineResourceManager@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@QAVCTexture@@UCExternalTextureAllocationInfo@CEngineResourceManager@@@std@@@2@@Z	00b3e6e0	00b3e6e0
 ??_7CScriptDataBase@@6B@	012c270c	00cd4500
 ??_7CalextestData@NScript@@6B@	012c2718	00cd4620
@@ -34109,7 +34108,7 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?InformationGivenFlag@CThingCreatureFlags@@QAE_NXZ	00830100	0090f290
 ??_7CIntelligentPointerCreature@@6B@	0123e7d8	009352c0
 ?AIAction_SpeakToTarget@CAIStateGroupBase@@QAEJJUCIntelligentPointerCreature@@UCIntelligentPointerConstThing@@K_NJ2@Z	00980bd0	009352c0
-?Fired@CAIStateGroup_ScriptingBase@@QAEXXZ	009350c0	009352c0
+?Fired@?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAEXXZ	009350c0	009352c0
 ?StartScreenFadeOut@CDisplayEngine@@QAEXMMVCRGBColour@@M@Z	00434c00	006cf920
 ?GetAirResistance@CTCPhysicsBase@@QBEMXZ	006afde0	00724010
 ?HasPhysicsMesh@C3DMeshInfo@@QBE_NXZ	00a23c40	00724010
@@ -37677,7 +37676,7 @@ _Unlink_0042a34e	0042a34e	00519560
 ??0C3DAnimFileHelpersChunk@N_008bfa40@@QAE@XZ	008bfa40	006f5ac0
 ??0C3DAnimFileHelpersChunk@N_008bfd40@@QAE@XZ	008bfd40	006f5650
 ??0CTCCameraCollision@N_008ec850@@QAE@PAVCThing@@@Z	008ec850	007710d0
-??0CInterestingToVillagersDef@N_008fe95b@@QAE@XZ	008fe95b	008fef8b
+??0?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE@XZ	008fe95b	008fef8b
 ?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z	00905fd0	009061e0
 ?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z	0090dee0	0090ca60
 ??0CCreatureAction_BriarRoseForcePush@@QAE@AAVCThingCreatureBase@@0@Z	009572a0	00956fe0
@@ -41932,3 +41931,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?IsRunnable@CAIStateGroup_JackOfBladesStage3@@MAE_NXZ	009725b0	009032bc
 ?OnActivate@CAIStateGroup_JackOfBladesStage3@@UAEXXZ	00972670	009032bc
 ?Update@CAIStateGroup_JackOfBladesStage3@@UAEXXZ	009756b0	009032bc
+?CanFire@?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE_NXZ	00935160	009352b0

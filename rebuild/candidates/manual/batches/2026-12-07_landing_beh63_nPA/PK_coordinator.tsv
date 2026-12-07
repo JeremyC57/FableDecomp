@@ -1,0 +1,5 @@
+# leaf ?Alloc@CAIStateGroup_PerformAction@@SIPAVCAIStateGroupBase@@XZ  source_a=yes  
+EQ	EQ	008fd288	a2,b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@UAE@XZ
+EQ	EQ	008fef8b	c	pickany	18	18	n	n	??0CAIStateGroup_PerformAction@@QAE@XZ
+EQ	EQ	008fef9d	c	pickany	28	28	n	n	??_GCAIStateGroup_PerformAction@@UAEPAXI@Z

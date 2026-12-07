@@ -1,0 +1,9 @@
+address	name	evidence
+00902021	CAIStateGroup_PerformAction::Alloc	Landed self (PDB), landing_beh63_nPA (new tier-1)
+008fe95b	CAIStateGroup_ScriptingBase<CAIStateGroupBase>::CAIStateGroup_ScriptingBase	Landed self (one PDB), landing_beh63_uPA (respell)
+008fea25	CAIStateGroup_ScriptingBase<CAIStateGroupBase>::`scalar deleting destructor'	Landed self (PDB), landing_beh63_uPA (respell)
+008fef8b	CAIStateGroup_PerformAction::CAIStateGroup_PerformAction	Landed self (PDB), landing_beh63_uPA (respell)
+008fef9d	CAIStateGroup_PerformAction::`scalar deleting destructor'	Landed self (PDB), landing_beh63_uPA (respell)
+00935160	CAIStateGroup_ScriptingBase<CAIStateGroupBase>::CanFire	Landed self (PDB), landing_beh63_uPA (port)
+009352b0	CAIStateGroup_PerformAction::IsRunnable	Landed self (PDB), landing_beh63_uPA (respell)
+009352c0	CAIStateGroup_PerformAction::Update	Landed self (PDB), landing_beh63_uPA (respell)

@@ -30282,7 +30282,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008fe928	GetName	CAIStateGroup_SummonerSummon	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CActionDoCreatureAction_GetActionName_008fe928.cpp
 008fe93b	~CAIStateGroupInfo	CAIStateGroupInfo	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	unmeasured	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_008fe93b.cpp
 008fe940	CAIStateGroupInfo	CAIStateGroupInfo	__thiscall	undefined	2	CComboMultiplierData *,CComboMultiplierData *	0	yes	accepted									
-008fe95b	CAIStateGroup_ScriptingBase	CAIStateGroup_ScriptingBase	__thiscall	undefined	1	CInterestingToVillagersDef *	0	yes	accepted									
+008fe95b	CAIStateGroup_ScriptingBase	CAIStateGroup_ScriptingBase<CAIStateGroupBase>	__thiscall	undefined	1	CInterestingToVillagersDef *	0	yes	accepted									
 008fe971	CIntelligentPointer	CIntelligentPointer<CThingDeadCreature>	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 008fe983	CIntelligentPointer	CIntelligentPointer<const CThingTrackNode>	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 008fe995	CIntelligentPointer	CIntelligentPointer<CVillageTaskTorch>	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
@@ -30293,7 +30293,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008fe9ef	CIntelligentPointer	CIntelligentPointer<CVillageTaskCarryCrate>	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 008fea01	CIntelligentPointer	CIntelligentPointer<CVillageTaskCrowd>	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 008fea13	CIntelligentPointer	CIntelligentPointer<const CMessageEvent>	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-008fea25	`scalar_deleting_destructor'	CAIStateGroup_ScriptingBase<CAIStateGroupBase>	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008fea25.cpp
+008fea25	`scalar deleting destructor'	CAIStateGroup_ScriptingBase<CAIStateGroupBase>	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008fea25.cpp
 008fea41	`scalar_deleting_destructor'	CIntelligentPointer<CThingDeadCreature>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CLandscapeBackgroundPatch_vectordeletingdestructor_008fea41.cpp
 008fea5d	`scalar_deleting_destructor'	CIntelligentPointer<CVillageTaskTorch>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CLandscapeBackgroundPatch_vectordeletingdestructor_008fea5d.cpp
 008fea79	`scalar_deleting_destructor'	CIntelligentPointer<CVillageTaskPatrol>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CLandscapeBackgroundPatch_vectordeletingdestructor_008fea79.cpp
@@ -30335,7 +30335,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008fef2f	`scalar_deleting_destructor'	CAIStateGroup_MinionKidGroupTag	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008fef2f.cpp
 008fef6f	`scalar deleting destructor'	CAIStateGroup_MinionKidCalledToMother	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008fef6f.cpp
 008fef8b	CAIStateGroup_PerformAction	CAIStateGroup_PerformAction	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
-008fef9d	`scalar_deleting_destructor'	CAIStateGroup_PerformAction	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008fef9d.cpp
+008fef9d	`scalar deleting destructor'	CAIStateGroup_PerformAction	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CAssoc_scalardeletingdestructor_008fef9d.cpp
 008fefb9	CAIStateGroup_MinionFaceHero	CAIStateGroup_MinionFaceHero	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
 008fefdd	`scalar_deleting_destructor'	CAIStateGroup_MinionFaceHero	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8f\CEngineSubPrimitiveText_scalardeletingdestructor_008fefdd.cpp
 008ff003	CAIStateGroup_MinionPutOutFires	CAIStateGroup_MinionPutOutFires	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
@@ -31736,7 +31736,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00934f20	operator()<CThing>	CThingCompare_NearestGroupByMember	__thiscall	CThing *	3	CThingCompare_NearestGroupByMember *,CThing *,CThing *	1	yes	accepted									
 00935040	GetPBestThing<CThingFilter_HasTC, CThingCompare_NearestGroupByMember, CThing>	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,CThingFilter_HasDefGlobalIndex *,CThingCompare_Nearest *,CThing * *	1	yes	accepted									
 009350c0	Fired	CAIStateGroup_ScriptingBase<CAIStateGroupBase>	__thiscall	void	1	CAIStateGroup_ScriptingBase<CAIStateGroupBase> *	1	yes	accepted									
-00935160	Check	Condition	unknown	undefined	0		0	yes	accepted									
+00935160	CanFire	CAIStateGroup_ScriptingBase<CAIStateGroupBase>	unknown	undefined	0		0	yes	accepted									
 009352b0	IsRunnable	CAIStateGroup_PerformAction	__thiscall	bool	1	CAIStateGroup_PerformAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\93\CAIStateGroupPerformAction_IsRunnable_009352b0.cpp
 009352c0	Update	CAIStateGroup_PerformAction	__thiscall	void	1	CAIStateGroup_PerformAction *	1	yes	accepted									
 00935500	CIntelligentPointer	CIntelligentPointer<const CThing>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CIntelligentPointer<class_CThing_const_> *	0	yes	accepted									
@@ -58568,3 +58568,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cd4a60	NScript::CalextestData::Alloc	NScript::CalextestData	unknown	undefined	0		0			discovered	function_partition							
 009032bc	CAIStateGroup_JackOfBladesStage3::Alloc	CAIStateGroup_JackOfBladesStage3	unknown	undefined	0		0			discovered	function_partition							
 009d8690	MicroThread::MicroThreadReturn	MicroThread	unknown	undefined	0		0			discovered	function_partition							
+00902021	CAIStateGroup_PerformAction::Alloc	CAIStateGroup_PerformAction	unknown	undefined	0		0			discovered	function_partition							

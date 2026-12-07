@@ -3976,7 +3976,6 @@ T3	-	HasEvent	3	6		008d4f80 008e89d0 00956650
 T3	-	InsertionSort	3	6		00758fc0 0081c4f0 00a34150
 T3	-	IsContaining	3	6		00a75730 00a75790 00a757f0
 T3	-	LSocket	3	6	engine/LSocket.h	008f86a0 008f9820 013bb000
-T3	-	MicroThread	3	5		009d8710 013ca894 013ca8a0
 T3	-	NSpeechGainManager	3	6	engine/NSpeechGainManager.h	013bab94 013baba0 013baba4
 T3	-	PKCMailbox	3	7		00c1d9d0 00c1da30 00c1dc40
 T3	-	Vec	3	6		00440a70 00581266 007b9830
@@ -4127,6 +4126,7 @@ T3	-	GetPBestLeafThing	2	5		00936070 00936950
 T3	-	GetPBestThing	2	4		009650c0 00965e80
 T3	-	GetPFirstLeafThing	2	4		005c0d9d 00685ee0
 T3	-	LTextTreeWalkThrough	2	5		00450774 00451b4b
+T3	-	MicroThread	2	4		009d8710 013ca8a0
 T3	-	NAnimationEvents	2	3		013babb4 013babbc
 T3	-	NCombatActionHelpers	2	3		013baff4 013baff8
 T3	-	Object	2	3		00c213c0 00c21c20

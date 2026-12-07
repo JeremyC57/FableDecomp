@@ -1,0 +1,2 @@
+address	symbol	debt	re-port
+00935160	?CanFire@?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE_NXZ	reads CTCAIScratchpad::ActionFrequency / ScriptingStateGroup / MaxHeroReactionDistance as public members instead of the FableWin inline getters (GetActionFrequency exists; the other two need HEADER_REQUESTS line 1)	re-port onto the three getters once the header declares them (bytes unchanged expected: inline accessors)

@@ -5,6 +5,26 @@
 // Retail evidence: 0 trusted landed function(s); reconciliation clean.
 // Members are original Lionhead names; `_pad_*` are unnamed bytes; opaque
 // `unsigned char X[N]` members carry their real (composite/template) type in a comment.
+#ifdef FABLE_RETAIL_CAISTATEGROUP_PERFORMACTION
+// Retail opt-in (agent BEH63, add-only): the real class, Ego_r.pdb sizeof 0x18 = CAIStateGroup_ScriptingBase<CAIStateGroupBase> (0x18, the base's
+// NextFrameFireable +0x14) with no members of its own. Retail vftable 0x0128B398 (RTTI .?AVCAIStateGroup_PerformAction@@): slot 0 ??_G 0x008FEF9D,
+// slot 11 IsRunnable 0x009352B0, slot 12 Update 0x009352C0; the rest are CAIStateGroupBase's. Names: ?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ /
+// ?Update@CAIStateGroup_PerformAction@@UAEXXZ (Ego_r + FableWin), ??_GCAIStateGroup_PerformAction@@UAEPAXI@Z (FableWin; the dtor is implicit).
+// R1: Ego_r + FableWin mark the default ctor public compiler-generated; it is declared here for the out-of-line ctor row 0x008FEF8B (its
+// COMDAT, the NF467 form), and FABLE_RETAIL_CAISTATEGROUP_PERFORMACTION_R1_IMPLICIT_CTOR drops it for the Alloc 0x00902021, which inlines it.
+#include "engine/CAIStateGroup_ScriptingBase.h"
+class CAIStateGroup_PerformAction : public CAIStateGroup_ScriptingBase<CAIStateGroupBase> {
+public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_PERFORMACTION_R1_IMPLICIT_CTOR
+    CAIStateGroup_PerformAction();                                       // 0x008FEF8B
+#endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+    static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
+    virtual bool IsRunnable();                                           // slot 11 0x009352B0
+    virtual void Update();                                               // slot 12 0x009352C0
+};
+#else // the generated Ego_r layout (the landed default, unchanged)
 #include <stddef.h>
 #include "rebuild_abi.h"
 
@@ -23,5 +43,6 @@ static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FAS
 
 FABLE_STATIC_ASSERT_AT(18, sizeof(CAIStateGroup_PerformAction) == 0x18);
 FABLE_STATIC_ASSERT_AT(19, offsetof(CAIStateGroup_PerformAction, __vftable) == 0x0);
+#endif // FABLE_RETAIL_CAISTATEGROUP_PERFORMACTION
 
 #endif // FABLE_ENGINE_CAISTATEGROUP_PERFORMACTION_H

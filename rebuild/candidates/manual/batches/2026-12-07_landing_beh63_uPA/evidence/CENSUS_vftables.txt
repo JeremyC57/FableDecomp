@@ -1,0 +1,23 @@
+# R58-3 census (agent BEH63 uPA): landed sources / tables naming the two classes of retail vftables 0x0128B044 / 0x0128B398
+## reloc_bindings.tsv
+3334:??_7CAIStateGroup_ScriptingBase@@6B@	0128b044	008fe95b
+3347:??_7CAIStateGroup_PerformAction@@6B@	0128b398	008fef8b
+25273:?GetPosition@CThing@NCondition00935160@@QBEABUC3DVector@2@XZ	004c73d0	00935160
+28237:?Alloc@CAIStateGroup_PerformAction@@SIPAVCAIStateGroupBase@@XZ	00902021	0121f86f
+28439:?GetName@CAIStateGroup_PerformAction@@SI?AVCCharString@@XZ	008fd46b	0121f86f
+34112:?Fired@CAIStateGroup_ScriptingBase@@QAEXXZ	009350c0	009352c0
+37680:??0CInterestingToVillagersDef@N_008fe95b@@QAE@XZ	008fe95b	008fef8b
+## landed sources (rebuild/src/compiled) naming CAIStateGroup_ScriptingBase / CAIStateGroup_PerformAction
+rebuild/src/compiled/00/7a/CTCAIScratchpad_IsComponentSerialisable_007acdd0.cpp
+rebuild/src/compiled/00/8f/CAIStateGroupPerformAction_CAIStateGroupPerformAction_008fef8b.cpp
+rebuild/src/compiled/00/8f/CAIStateGroupPerformAction_GetName_008fd46b.cpp
+rebuild/src/compiled/00/8f/CAIStateGroupPerformAction_scalardeletingdestructor_008fef9d.cpp
+rebuild/src/compiled/00/8f/CAIStateGroupScriptingBaseCAIStateGroupBase_scalardeletingdestructor_008fea25.cpp
+rebuild/src/compiled/00/8f/CAIStateGroupScriptingBase_CAIStateGroupScriptingBase_008fe95b.cpp
+rebuild/src/compiled/00/93/CAIStateGroupPerformAction_IsRunnable_009352b0.cpp
+rebuild/src/compiled/00/93/CAIStateGroupPerformAction_Update_009352c0.cpp
+rebuild/src/compiled/00/93/CAIStateGroupScriptingBaseCAIStateGroupBase_Fired_009350c0.cpp
+rebuild/src/compiled/01/21/CAIBrain_dynamicinitializerforStateGroupInfoobjectsymbolE_0121f86f.cpp
+## retail vftables (rtti-vtables-full.tsv): slot address
+0128b044: 0=008fea25 1=008fcec0 2=008fd26f 3=008fd270 4=008fd273 5=008fd276 6=008fcfe0 7=008fd279 8=008fd27c 9=008fd280 10=008fd281 11=008fd282 12=00bfea08 13=008fd285 
+0128b398: 0=008fef9d 1=008fcec0 2=008fd26f 3=008fd270 4=008fd273 5=008fd276 6=008fcfe0 7=008fd279 8=008fd27c 9=008fd280 10=008fd281 11=009352b0 12=009352c0 13=008fd285 

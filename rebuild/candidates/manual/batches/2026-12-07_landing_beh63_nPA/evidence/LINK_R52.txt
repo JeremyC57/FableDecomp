@@ -1,0 +1,4 @@
+== nPA_uPA (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00902021.obj : error LNK2005: "public: __thiscall CAIStateGroup_PerformAction::CAIStateGroup_PerformAction(void)" (??0CAIStateGroup_PerformAction@@QAE@XZ) already defined in 008fef8b.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 40

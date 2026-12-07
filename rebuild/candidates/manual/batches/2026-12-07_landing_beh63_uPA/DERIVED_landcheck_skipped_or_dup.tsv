@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?v00@CIntelligentPointerConstThing@@UAEXXZ	0048a4f0	009352c0	HP26 slot witness: ??_7CIntelligentPointerConstThing@@6B@ slot 0 emitted by landed row 009352c0 (other_spelling; target agree_pdb)
+add	?v00@CIntelligentPointerCreature@@UAEXXZ	004d6915	009352c0	HP26 slot witness: ??_7CIntelligentPointerCreature@@6B@ slot 0 emitted by landed row 009352c0 (other_spelling; target agree_pdb)
+add	??_E?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@UAEPAXI@Z	008fea25	008fe95b	HP26 slot witness: ??_7?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@6B@ slot 0 emitted by landed row 008fe95b (self; target agree_pdb)
+add	??_ECAIStateGroup_PerformAction@@UAEPAXI@Z	008fef9d	008fef8b	HP26 slot witness: ??_7CAIStateGroup_PerformAction@@6B@ slot 0 emitted by landed row 008fef8b (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ	009352b0	008fef8b	HP26 slot witness: ??_7CAIStateGroup_PerformAction@@6B@ slot 11 emitted by landed row 008fef8b (self; target agree_pdb)
+add	?Update@CAIStateGroup_PerformAction@@UAEXXZ	009352c0	008fef8b	HP26 slot witness: ??_7CAIStateGroup_PerformAction@@6B@ slot 12 emitted by landed row 008fef8b (self; target agree_pdb)

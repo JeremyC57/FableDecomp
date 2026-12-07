@@ -1,0 +1,31 @@
+addr       parity           behav  name
+008fe95b   RELOCATION_MATCH PASS   CAIStateGroup_ScriptingBase
+008fea25   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008fef8b   RELOCATION_MATCH PASS   CAIStateGroup_PerformAction
+008fef9d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00935160   RELOCATION_MATCH PASS   CanFire
+009352b0   RELOCATION_MATCH PASS   IsRunnable
+009352c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CTCAIScratchpad (engine/CTCAIScratchpad.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayCombatAnimation (engine/CCreatureAction_PlayCombatAnimation.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CPlayerManager (engine/CPlayerManager.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ScriptingBase (engine/CAIStateGroup_ScriptingBase.h)
+009352c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_PerformAction (engine/CAIStateGroup_PerformAction.h)
+009352c0   RELOCATION_MATCH PASS   Update
+
+WINS: 7
+  008fe95b RELOCATION_MATCH CAIStateGroup_ScriptingBase<CAIStateGroupBase>::??0?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE@XZ
+  008fea25 RELOCATION_MATCH CAIStateGroup_ScriptingBase<CAIStateGroupBase>::??_G?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@UAEPAXI@Z
+  008fef8b RELOCATION_MATCH CAIStateGroup_PerformAction::??0CAIStateGroup_PerformAction@@QAE@XZ
+  008fef9d RELOCATION_MATCH CAIStateGroup_PerformAction::??_GCAIStateGroup_PerformAction@@UAEPAXI@Z
+  00935160 RELOCATION_MATCH CAIStateGroup_ScriptingBase<CAIStateGroupBase>::?CanFire@?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE_NXZ
+  009352b0 RELOCATION_MATCH CAIStateGroup_PerformAction::?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ
+  009352c0 RELOCATION_MATCH CAIStateGroup_PerformAction::?Update@CAIStateGroup_PerformAction@@UAEXXZ

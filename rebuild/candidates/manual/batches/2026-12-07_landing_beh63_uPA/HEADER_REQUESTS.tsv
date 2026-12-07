@@ -1,0 +1,2 @@
+header	why	rows
+engine/CTCAIScratchpad.h	add-only declarations of the FableWin inline getters ?GetScriptingStateGroup@CTCAIScratchpad@@QBE?AW4EScriptingStateGroups@@XZ (now only under FABLE_RETAIL_MINION_FOLLOW_UPDATE_PASS29) and ?GetMaxHeroReactionDistance@CTCAIScratchpad@@QBEMXZ (absent), so CanFire can read them as retail did; not in the BEH set (def lane / shared)	00935160 (landed-ready as is: the members are public, the inline getters emit nothing; re-port line in DEBT.tsv)

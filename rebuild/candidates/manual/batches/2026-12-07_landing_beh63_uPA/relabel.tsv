@@ -1,0 +1,4 @@
+008fe95b	CAIStateGroup_ScriptingBase<CAIStateGroupBase>	CAIStateGroup_ScriptingBase
+008fea25	CAIStateGroup_ScriptingBase<CAIStateGroupBase>	`scalar deleting destructor'
+008fef9d	CAIStateGroup_PerformAction	`scalar deleting destructor'
+00935160	CAIStateGroup_ScriptingBase<CAIStateGroupBase>	CanFire

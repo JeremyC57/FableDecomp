@@ -1,0 +1,3 @@
+CHANGED engine/CAIStateGroup_PerformAction.h default=same[18] FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC=same[20] FABLE_RETAIL_CAISTATEGROUP_PERFORMACTION=DIFF[18] FABLE_RETAIL_CAISTATEGROUP_PERFORMACTION_R1_IMPLICIT_CTOR=same[18]
+CHANGED engine/CAIStateGroup_ScriptingBase.h default=same[34] FABLE_RETAIL_CAISTATEGROUP_SCRIPTINGBASE_UNIT=DIFF[34]
+includer proof (tools/incproof.sh, clang -E with / without the overlay): 4 includers, 4 SAME

@@ -1,0 +1,1 @@
+nf290	0x00980BD0	T3: binders 0x009812C0 / 0x009352C0 pass the stand-ins UCIntelligentPointerCreature / UCIntelligentPointerThing / UCIntelligentPointerConstThing (0x009352C0 also long for both enums); 0x0092FAB0 already binds the PDB spelling; the self 0x00980BD0 has no landed source	NF290 entry 37 (skipped-port)

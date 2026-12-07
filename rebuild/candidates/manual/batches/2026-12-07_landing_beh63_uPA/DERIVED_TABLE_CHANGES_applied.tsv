@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ	009352b0	008fef8b	BEH63 uPA slot witness: ??_7CAIStateGroup_PerformAction@@6B@ slot 11 emitted by 008fef8b (Ego_r + FableWin; = 0x009352B0 new self)
+add	?Update@CAIStateGroup_PerformAction@@UAEXXZ	009352c0	008fef8b	BEH63 uPA slot witness: ??_7CAIStateGroup_PerformAction@@6B@ slot 12 emitted by 008fef8b (Ego_r + FableWin; = 0x009352C0 self)
+add	?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ	009352b0	00902021	BEH63 slot witness: ??_7CAIStateGroup_PerformAction@@6B@ slot 11 emitted by new row 00902021 (Ego_r + FableWin; = 0x009352B0 self after uPA; bound nowhere else)
+add	?Update@CAIStateGroup_PerformAction@@UAEXXZ	009352c0	00902021	BEH63 slot witness: ??_7CAIStateGroup_PerformAction@@6B@ slot 12 emitted by new row 00902021 (Ego_r + FableWin; = 0x009352C0 self; bound nowhere else)

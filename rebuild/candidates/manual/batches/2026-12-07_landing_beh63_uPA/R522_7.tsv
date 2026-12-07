@@ -1,0 +1,8 @@
+address	change	note
+008fe95b	made-up non-template local model -> the shared template header's protected ctor (one PDB), on the new add-only opt-in	uPA, MATCH bytes, RELOCATION_MATCH
+008fea25	free __fastcall stand-in -> the template's ??_G (thin row including 0x008FE95B, NF467 form)	uPA, RELOCATION_MATCH
+008fef8b	base call ??0CInterestingToVillagersDef@N_008fe95b@@ -> the template ctor; real class on the new add-only header opt-in; /Os	uPA, RELOCATION_MATCH
+008fef9d	free __fastcall stand-in -> ??_GCAIStateGroup_PerformAction@@UAEPAXI@Z (thin row including 0x008FEF8B)	uPA, RELOCATION_MATCH
+00935160	row-local structs (NCondition00935160::Condition::Check) -> CanFire on the template header (327-byte re-port, Fired form)	uPA, RELOCATION_MATCH
+009352b0	extern "C" stub -> ?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ on the real class	uPA, RELOCATION_MATCH
+009352c0	local non-template ScriptingBase model -> a local template model (Fired call respelt; self unchanged)	uPA, RELOCATION_MATCH

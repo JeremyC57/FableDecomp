@@ -204052,7 +204052,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008fe95b'
-        Module = 'CAIStateGroup_ScriptingBase'
+        Module = 'CAIStateGroup_ScriptingBase<CAIStateGroupBase>'
         Source = '00/8f/CAIStateGroupScriptingBase_CAIStateGroupScriptingBase_008fe95b.cpp'
         TestSource = '00/8f/CAIStateGroupScriptingBase_CAIStateGroupScriptingBase_008fe95b_test.cpp'
         PassPattern = '008fe95b_TEST PASS'
@@ -275592,7 +275592,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00935160'
-        Module = '_global'
+        Module = 'CAIStateGroup_ScriptingBase<CAIStateGroupBase>'
         Source = '00/93/global_CParticleMorphsCanMorphBeQuickAssigned_00935160.cpp'
         TestSource = '00/93/global_CParticleMorphsCanMorphBeQuickAssigned_00935160_test.cpp'
         PassPattern = '00935160_TEST PASS'
@@ -411756,6 +411756,13 @@ $catalog = @(
         Source = '00/9d/MicroThread_MicroThreadReturn_009d8690.cpp'
         TestSource = '00/9d/MicroThread_MicroThreadReturn_009d8690_test.cpp'
         PassPattern = '009d8690_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902021'
+        Module = 'CAIStateGroup_PerformAction'
+        Source = '00/90/CAIStateGroupPerformAction_Alloc_00902021.cpp'
+        TestSource = '00/90/CAIStateGroupPerformAction_Alloc_00902021_test.cpp'
+        PassPattern = '00902021_TEST PASS'
     }
 )
 

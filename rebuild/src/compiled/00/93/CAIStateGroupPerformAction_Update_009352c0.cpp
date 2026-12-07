@@ -1,3 +1,4 @@
+// Leaf: ?Update@CAIStateGroup_PerformAction@@UAEXXZ
 // CAIStateGroup_PerformAction::Update() -- scripted "perform action": while the perceived thing lives and the scratchpad says FaceHeroForAction, keep looking at it; then loop on the scratchpad's scripting state group (1: play the scratchpad's Action as a combat animation at the hero, 2: speak to the hero) while the action is still running; mark the group fired and terminate (state 0 terminates at once)
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 004365b0: ?LowerBound@CInterfaceMap@@QBEPBUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z; 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009352C0, length 572 bytes (+ int3 padding), plain `ret` (virtual).
@@ -126,10 +127,16 @@ public:
     long AIAction_SpeakToTarget(long repeat, CIntelligentPointerCreature speaker, CIntelligentPointerConstThing target,
         unsigned long speech, bool interrupt, long priority, bool wait);   // 0x00980BD0
 };
-struct CAIStateGroup_ScriptingBase : CAIStateGroupBase {
+// Respell (agent BEH63, the PerformAction unit): the base is the template CAIStateGroup_ScriptingBase<CAIStateGroupBase> (retail vftable 0x0128B044,
+//   RTTI .?AV?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@), so the Fired call binds 0x009350C0's own self
+//   ?Fired@?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAEXXZ (Ego_r + FableWin; protected); it was the made-up non-template
+//   ?Fired@CAIStateGroup_ScriptingBase@@QAEXXZ (a split of 0x009350C0). Local model kept (no layout: Fired takes no member).
+template<class TBase> class CAIStateGroup_ScriptingBase : public TBase {
+protected:
     void Fired();                               // 0x009350C0
 };
-struct CAIStateGroup_PerformAction : CAIStateGroup_ScriptingBase {
+class CAIStateGroup_PerformAction : public CAIStateGroup_ScriptingBase<CAIStateGroupBase> {
+public:
     virtual void Update();
 };
 
