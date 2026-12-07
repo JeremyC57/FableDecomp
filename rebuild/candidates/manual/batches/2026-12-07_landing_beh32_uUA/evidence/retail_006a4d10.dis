@@ -1,0 +1,3 @@
+  6a4d10:	mov    eax,DWORD PTR [ecx+0x60]
+  6a4d13:	add    eax,0x18
+  6a4d16:	ret

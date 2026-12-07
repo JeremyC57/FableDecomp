@@ -90,6 +90,12 @@ public:
     CThingPhysical(unsigned long type);                                  // 0x005296B0
 #endif
     const C3DVector& PeekPos() const;
+#ifdef FABLE_RETAIL_CTHINGPHYSICAL_PEEKLASTPOS
+    // Opt-in (agent BEH32, 2026-12-06, row 0x00834760 CThingAICreature::WorldUpdate): Ego_r.pdb 0x00683D50 / FableWin.pdb 0x01F20580
+    // ?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ, out of line in retail at 0x006A4D10 (Ego_r order PeekPos 0x00683D40 / PeekLastPos =
+    // retail 0x006A4D00 / 0x006A4D10). Declaration only: no layout change.
+    const C3DVector& PeekLastPos() const;                                // 0x006A4D10
+#endif
 #ifdef FABLE_RETAIL_CREATURE_NAV_FLEE_COVER_PASS30
     // Ego_r 0x00683E20 and FableWin 0x01F20B00, native 0x006A4DD0.
     float GetMapSizeZBelowAt(const C3DVector&) const;

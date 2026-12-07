@@ -1,0 +1,22 @@
+  8b0610:	push   esi
+  8b0611:	mov    esi,ecx
+  8b0613:	mov    eax,DWORD PTR [esi]
+  8b0615:	push   edi
+  8b0616:	call   DWORD PTR [eax+0x40]
+  8b0619:	mov    ecx,DWORD PTR [esi+0x1c]
+  8b061c:	mov    edx,DWORD PTR [esi+0x20]
+  8b061f:	push   eax
+  8b0620:	push   ecx
+  8b0621:	push   edx
+  8b0622:	call   0x661ed0
+  8b0627:	mov    ecx,eax
+  8b0629:	call   0x6e99b0
+  8b062e:	mov    edi,eax
+  8b0630:	mov    eax,DWORD PTR [esi]
+  8b0632:	mov    ecx,esi
+  8b0634:	call   DWORD PTR [eax+0x3c]
+  8b0637:	test   eax,edi
+  8b0639:	pop    edi
+  8b063a:	setne  al
+  8b063d:	pop    esi
+  8b063e:	ret

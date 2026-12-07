@@ -7297,7 +7297,7 @@ address	symbol	status	leaf_given
 00663ba0	?GetMovementSpeedFromCreatureMode@CThingCreatureBase@@IBEMABVC3DVector@@W4EMovementType@@@Z	RELOCATION_MATCH	?GetMovementSpeedFromCreatureMode@CThingCreatureBase@@IBEMABVC3DVector@@W4EMovementType@@@Z
 00663e90	?vfunc_68@CThingPlayerCreature@@QAEXJ_N@Z	RELOCATION_MATCH	vfunc_68
 00663f50	?OnDie@CThingCreatureBase@@UAEXXZ	RELOCATION_MATCH	?OnDie@CThingCreatureBase@@UAEXXZ
-006643c0	?UpdateAction@CThingCreatureBase@@QAEXXZ	RELOCATION_MATCH	UpdateAction
+006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	RELOCATION_MATCH	?UpdateAction@CThingCreatureBase@@IAEXXZ
 00664680	?CreateDefaultWeapons@CThingCreatureBase@@IAEXXZ	RELOCATION_MATCH	?CreateDefaultWeapons@CThingCreatureBase@@IAEXXZ
 006647f0	?SheatheAllWeapons@CThingCreatureBase@@QAEXXZ	RELOCATION_MATCH	SheatheAllWeapons
 00664c60	?IsAbleToRecoverFromStunned@CThingCreatureBase@@QBE_NXZ	RELOCATION_MATCH	IsAbleToRecoverFromStunned
@@ -8126,7 +8126,7 @@ address	symbol	status	leaf_given
 006a4b80	?CThingPhysical_SetScale@@YIXPAVCThingPhysical@@HM@Z	RELOCATION_MATCH	?CThingPhysical_SetScale@@YIXPAVCThingPhysical@@HM@Z
 006a4ba0	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z	RELOCATION_MATCH	?Save@CThingPhysical@@MAEXAAVCCharString@@@Z
 006a4cf0	_Forward	RELOCATION_MATCH	_Forward
-006a4d10	?M@C006a4d10@@QAEJXZ	MATCH	PeekLastPos
+006a4d10	?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ	MATCH	?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ
 006a4d20	?OnCreate@CThingPhysical@@MAE_NXZ	RELOCATION_MATCH	OnCreate
 006a4d90	?CanBlockNavigatingCreature@CThingPhysical@@UBE_NXZ	MATCH	?CanBlockNavigatingCreature@CThingPhysical@@UBE_NXZ
 006a4dd0	?GetMapSizeZBelowAt@CThingPhysical@@QBEMABVC3DVector@@@Z	RELOCATION_MATCH	AddChild
@@ -13909,7 +13909,7 @@ address	symbol	status	leaf_given
 008afc40	?SaySpeech@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@K@Z	RELOCATION_MATCH	SaySpeech
 008afd00	?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Select1st@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKVTSpeechGroupInfo@CombatDialogueManager@@@2@@Z	RELOCATION_MATCH	?insert_unique@?$_Rb_tree@
 008b0600	?DecrementScriptCounter@CGameScriptThing@@QAEXXZ	MATCH	DecrementScriptCounter
-008b0610	?IsZoneValid@CCombatSequenceBase_Retail@@QAE_NXZ	RELOCATION_MATCH	IsZoneValid
+008b0610	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ	RELOCATION_MATCH	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
 008b0640	?Stop@C@@QAEXXZ	MATCH	Stop
 008b0660	?GetZone@CCombatSequenceGeneric@@MBEKXZ	MATCH	?GetZone@CCombatSequenceGeneric@@MBEKXZ
 008b0670	?GetCombatSequenceType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceType@@XZ	MATCH	?GetCombatSequenceType@CCombatSequenceGeneric@@UBE?AW4ECombatSequenceType@@XZ
@@ -29266,3 +29266,7 @@ address	symbol	status	leaf_given
 00549440	?ProcessEvent@CTextSlider@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	?ProcessEvent@CTextSlider@NUISystem@@UAEXW4EEvent@2@@Z
 00555cf0	?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z
 0053673b	?ProcessEvent@CList@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	?ProcessEvent@CList@NUISystem@@UAEXW4EEvent@2@@Z
+006644f0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	RELOCATION_MATCH	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+006ad9d0	?WorldUpdate@CThingPlayerCreature@@UAE_NXZ	RELOCATION_MATCH	?WorldUpdate@CThingPlayerCreature@@UAE_NXZ
+0082fd90	?WorldUpdateBulletTime@CThingAICreature@@UAEXXZ	RELOCATION_MATCH	?WorldUpdateBulletTime@CThingAICreature@@UAEXXZ
+00856b10	?GetCombatManager@CCombatActionBase@@IAEAAVCCombatManager@@XZ	RELOCATION_MATCH	?GetCombatManager@CCombatActionBase@@IAEAAVCCombatManager@@XZ

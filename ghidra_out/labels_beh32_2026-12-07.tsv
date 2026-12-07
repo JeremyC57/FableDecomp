@@ -1,0 +1,11 @@
+address	name	evidence
+006643c0	CThingCreatureBase::UpdateAction	Landed self (PDB), landing_beh32_uUA
+0082fd90	CThingAICreature::WorldUpdateBulletTime	Landed self (PDB), landing_beh32_uUA
+006ad9d0	CThingPlayerCreature::WorldUpdate	Landed self (PDB), landing_beh32_uUA
+006644f0	CThingCreatureBase::SetCurrentAction	Landed self (PDB), landing_beh32_uUA
+00834760	CThingAICreature::WorldUpdate	Landed self (PDB), landing_beh32_uUA
+006a4d10	CThingPhysical::PeekLastPos	Landed self (PDB), landing_beh32_uUA
+008b0610	CCombatSequenceBase::IsZoneValid	Landed self (PDB), landing_beh32_uCM
+00856b10	CCombatActionBase::GetCombatManager	Landed self (PDB), landing_beh32_uCM
+0083c800	CThingSwitch::TriggerPlayerResetWhenLeaves	Landed self (PDB), landing_beh32_uSW
+0083ca90	CThingSwitch::SwitchTriggerPlayerOnlyOnceInArea	Landed self (PDB), landing_beh32_uSW

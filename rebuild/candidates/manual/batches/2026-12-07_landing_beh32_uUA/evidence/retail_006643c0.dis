@@ -1,0 +1,77 @@
+  6643c0:	push   ecx
+  6643c1:	push   esi
+  6643c2:	mov    esi,ecx
+  6643c4:	mov    ecx,DWORD PTR [esi+0x100]
+  6643ca:	test   ecx,ecx
+  6643cc:	push   edi
+  6643cd:	je     0x66448c
+  6643d3:	mov    al,BYTE PTR [ecx+0x60]
+  6643d6:	test   al,al
+  6643d8:	jne    0x6643f4
+  6643da:	mov    eax,DWORD PTR [ecx]
+  6643dc:	call   DWORD PTR [eax+0x1c]
+  6643df:	test   eax,eax
+  6643e1:	je     0x6643f4
+  6643e3:	mov    ecx,DWORD PTR [esi+0x100]
+  6643e9:	mov    al,BYTE PTR [ecx+0x61]
+  6643ec:	test   al,al
+  6643ee:	je     0x66448c
+  6643f4:	mov    edi,DWORD PTR [esi+0x104]
+  6643fa:	test   edi,edi
+  6643fc:	mov    ecx,DWORD PTR [esi+0x100]
+  664402:	je     0x664406
+  664404:	inc    DWORD PTR [edi]
+  664406:	call   0x6929a0
+  66440b:	test   edi,edi
+  66440d:	je     0x664422
+  66440f:	dec    DWORD PTR [edi]
+  664411:	jne    0x664422
+  664413:	mov    ecx,DWORD PTR [edi+0x8]
+  664416:	call   DWORD PTR [edi+0x4]
+  664419:	push   edi
+  66441a:	call   0xbfe9bc
+  66441f:	add    esp,0x4
+  664422:	mov    eax,DWORD PTR [esi+0x108]
+  664428:	cmp    DWORD PTR [eax],eax
+  66442a:	lea    edi,[esi+0x108]
+  664430:	je     0x66448c
+  664432:	mov    ecx,DWORD PTR [esi+0x100]
+  664438:	test   ecx,ecx
+  66443a:	je     0x66444c
+  66443c:	mov    al,BYTE PTR [ecx+0x61]
+  66443f:	test   al,al
+  664441:	jne    0x66444c
+  664443:	mov    edx,DWORD PTR [ecx]
+  664445:	call   DWORD PTR [edx+0x6c]
+  664448:	test   al,al
+  66444a:	je     0x66448c
+  66444c:	mov    ecx,DWORD PTR [esi+0x100]
+  664452:	test   ecx,ecx
+  664454:	je     0x664462
+  664456:	mov    al,BYTE PTR [ecx+0x61]
+  664459:	test   al,al
+  66445b:	jne    0x664462
+  66445d:	mov    eax,DWORD PTR [ecx]
+  66445f:	call   DWORD PTR [eax+0x10]
+  664462:	mov    eax,DWORD PTR [edi]
+  664464:	cmp    DWORD PTR [eax],eax
+  664466:	je     0x66448c
+  664468:	mov    ecx,eax
+  66446a:	mov    edx,DWORD PTR [ecx]
+  66446c:	mov    eax,DWORD PTR [edx+0x8]
+  66446f:	push   eax
+  664470:	mov    ecx,esi
+  664472:	call   0x6644f0
+  664477:	push   ecx
+  664478:	mov    ecx,DWORD PTR [edi]
+  66447a:	mov    edx,DWORD PTR [ecx]
+  66447c:	mov    eax,esp
+  66447e:	mov    DWORD PTR [eax],edx
+  664480:	lea    eax,[esp+0xc]
+  664484:	push   eax
+  664485:	mov    ecx,edi
+  664487:	call   0x669af0
+  66448c:	pop    edi
+  66448d:	pop    esi
+  66448e:	pop    ecx
+  66448f:	ret

@@ -1,4 +1,5 @@
 // CThingCreatureBase::UpdateAction() -- tick the current creature action (unless it is still waiting to start), then, when actions are queued and the current one is done or yields, finish it and promote the queue's front
+// Leaf: ?UpdateAction@CThingCreatureBase@@IAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006643C0, length 208 bytes, `ret`.
 // Callees: CCreatureActionBase::Update @ 0x006929A0 (engine_api.tsv), CThingCreatureBase::SetCurrentAction(CCreatureActionBase*)
 //   @ 0x006644F0, list<CCountedPointer<CCreatureActionBase>>::erase(iterator) @ 0x00669AF0 (manifest names the
@@ -91,7 +92,7 @@ class CThingCreatureBase { public:
         return false;
     }
     bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
-    void UpdateAction();
+    protected: void UpdateAction();                     // 0x006643C0 self: protected in Ego_r 0x00542720 + FableWin 0x01D93650 (?UpdateAction@CThingCreatureBase@@IAEXXZ)
 };
 
 void CThingCreatureBase::UpdateAction()

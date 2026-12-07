@@ -1,0 +1,4 @@
+  856b10:	add    ecx,0x8
+  856b13:	call   0xa01b50
+  856b18:	mov    ecx,eax
+  856b1a:	jmp    0x661ed0

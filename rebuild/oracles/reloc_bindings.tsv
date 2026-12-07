@@ -6599,7 +6599,6 @@ __imp__realloc	01440054	00c90fc0
 ??_7CModeDragonStrafe@NCreatureMode@@6B@	012686c8	007438a0
 ??_7CTCPerceiveThing@@6B@	012688cc	007445e0
 ?find_weapon_class@@YIPBW4EWeaponClass@@PBW41@0ABW41@ABUrandom_access_iterator_tag@@@Z	0065d9ee	007fe670
-?UpdateAction@CThingCreatureBase@@QAEXXZ	006643c0	0082fd90
 ?UpdateAnimation@CThingCreatureBase@@IAEXM@Z	00665860	0082fd90
 ?SetAttitude@CTCVillage_Retail@@QAEXJ@Z	0065bfbc	0089fe20
 ??_7CStreamingFontBankStateBlock@@6B@	0129d594	00a5f290
@@ -14047,7 +14046,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?UpdateAI@CThingAICreature@@IAE_N_NABVCBrainOutput@@AAVC3DVector@@@Z	006d5d30	008326a0
 ?UpdateBrain@CThingAICreature@@QAE_NJPAVCBrainOutput@@@Z	006d5a90	008326a0
 ?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@UCAIBrainDef@@@@@Z	0079bd80	00833a70
-?GetCamera@CThingCreatureBase@@QBEPAVCCamera@@XZ	004c7aa0	00834760
 ?PrepareForDraw@CTCGraphicAppearance@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	004be4e0	00835ac0
 ?ConstructFromParams@CThingSoundEmitter@@IAE_NABVC3DVector@@PBVCThing@@_N@Z	00836910	008369f0
 ?GetPosition@CTCPhysicsBase@@QBE?AVC3DVector@@M@Z	0049d150	00836ad0
@@ -15163,7 +15161,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DestructSecondMember_007b9830@@YIXPAX@Z	007b9830	007bab30
 ?DestructFirstMember_00440c40@@YIXPAX@Z	00440c40	007dd1c0
 ?DestructSecondMember_0075f2b0@@YIXPAX@Z	0075f2b0	007dd1c0
-?dv_h2_00661ed0@@YIXPAX@Z	00661ed0	00856b10
 ?CModeExplosiveForcePushed_Destruct@@YIXPAX@Z	00739e20	00868100
 ?g_CAIStateGroup_HoverMovementBase_vftable@@3QAXA	0128a1dc	008fe105
 ??1CAIStateGroup_UsesSeat@@UAE@XZ	008fd544	008fff98
@@ -34729,7 +34726,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?_M_fill_insert@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXPAPAVCEngineSceneGridCell@@IABQAV3@@Z	00b97250	00b94540
 ?DeregisterAttackingCombatant@CCombatManager@@AAEXAAVCThingCreatureBase@@@Z	006ed510	006ed8c0
 ?erase@?$_Rb_tree@_KU?$pair@$$CB_KUCCombatantInfo@@@std@@U?$_Select1st@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KUCCombatantInfo@@@std@@@2@@std@@QAEIAB_K@Z	006f50b0	006ed8c0
-?GetCombatManager@@YAPAVCCombatManager@@XZ	00661ed0	008b0610
 ??_7?$CIntelligentPointer@$$CBVCMessageEvent@@@@6B@	0128b0c0	0090eec0
 ?FindCallHomeEvent@CAIStateGroup_MinionKidCalledToMother@@AAEPBVCMessageEvent@@XZ	0090ee20	0090eec0
 ?CreatureWantsPlayersAttention@CAIStateGroup_MinionHasInformation@@ABE_NXZ	0090f290	0090f470
@@ -41325,3 +41321,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z	00661ea0	0089b780
 ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A	013b8ac4	00556540
 ?insert_unique@?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@_N@2@ABQAVCComponent@NUISystem@@@Z	00535240	00531ba0
+?UpdateAction@CThingCreatureBase@@IAEXXZ	006643c0	006644f0

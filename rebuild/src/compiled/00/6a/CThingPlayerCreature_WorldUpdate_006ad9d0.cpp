@@ -68,7 +68,7 @@ public:
         }
         return false;
     }
-    void UpdateAction();                                       // 0x006643C0
+    protected: void UpdateAction(); public:                                       // 0x006643C0 (Ego_r + FableWin: protected, ?UpdateAction@CThingCreatureBase@@IAEXXZ)
     virtual bool WorldUpdate();                                // 0x006666A0 (Ego_r.pdb ?WorldUpdate@CThingCreatureBase@@UAE_NXZ, a virtual; NF70 q10814)
     protected: void UpdateAnimation(float step); public:                          // 0x00665860
 };

@@ -1,0 +1,110 @@
+  834760:	mov    al,ds:0x13b86d5
+  834765:	sub    esp,0x10
+  834768:	test   al,al
+  83476a:	push   esi
+  83476b:	push   edi
+  83476c:	mov    esi,ecx
+  83476e:	je     0x834786
+  834770:	call   0x4c7ae0
+  834775:	push   eax
+  834776:	mov    ecx,esi
+  834778:	call   0x4c7a60
+  83477d:	mov    edx,eax
+  83477f:	mov    ecx,esi
+  834781:	call   0x834530
+  834786:	or     BYTE PTR [esi+0x15c],0x1
+  83478d:	mov    ecx,esi
+  83478f:	call   0x6643c0
+  834794:	mov    ecx,esi
+  834796:	call   0x6666a0
+  83479b:	test   BYTE PTR [esi+0x15d],0x2
+  8347a2:	je     0x8347ea
+  8347a4:	mov    ecx,esi
+  8347a6:	call   0x6a4d10
+  8347ab:	mov    ecx,esi
+  8347ad:	mov    edi,eax
+  8347af:	call   0x6a4d00
+  8347b4:	fld    DWORD PTR [eax]
+  8347b6:	fsub   DWORD PTR [edi]
+  8347b8:	fstp   DWORD PTR [esp+0xc]
+  8347bc:	mov    ecx,DWORD PTR [esp+0xc]
+  8347c0:	fld    DWORD PTR [eax+0x4]
+  8347c3:	fsub   DWORD PTR [edi+0x4]
+  8347c6:	fstp   DWORD PTR [esp+0x10]
+  8347ca:	mov    edx,DWORD PTR [esp+0x10]
+  8347ce:	fld    DWORD PTR [eax+0x8]
+  8347d1:	lea    eax,[esi+0x10c]
+  8347d7:	fsub   DWORD PTR [edi+0x8]
+  8347da:	mov    DWORD PTR [eax],ecx
+  8347dc:	mov    DWORD PTR [eax+0x4],edx
+  8347df:	fstp   DWORD PTR [esp+0x14]
+  8347e3:	mov    ecx,DWORD PTR [esp+0x14]
+  8347e7:	mov    DWORD PTR [eax+0x8],ecx
+  8347ea:	mov    dl,BYTE PTR [esi+0x15d]
+  8347f0:	or     dl,0x2
+  8347f3:	push   ebp
+  8347f4:	mov    ecx,esi
+  8347f6:	mov    BYTE PTR [esi+0x15d],dl
+  8347fc:	call   0x4c7aa0
+  834801:	mov    ecx,esi
+  834803:	mov    ebp,eax
+  834805:	call   0x6a4d00
+  83480a:	mov    edx,DWORD PTR [ebp+0x0]
+  83480d:	mov    edi,eax
+  83480f:	lea    eax,[esp+0x10]
+  834813:	push   eax
+  834814:	mov    ecx,ebp
+  834816:	call   DWORD PTR [edx+0x20]
+  834819:	fld    DWORD PTR [eax]
+  83481b:	fsub   DWORD PTR [edi]
+  83481d:	pop    ebp
+  83481e:	fld    DWORD PTR [eax+0x4]
+  834821:	fsub   DWORD PTR [edi+0x4]
+  834824:	fld    DWORD PTR [eax+0x8]
+  834827:	mov    al,BYTE PTR [esi+0x91]
+  83482d:	test   al,0x1
+  83482f:	fsub   DWORD PTR [edi+0x8]
+  834832:	fld    st(0)
+  834834:	fmul   st,st(1)
+  834836:	fld    st(2)
+  834838:	fmul   st,st(3)
+  83483a:	faddp  st(1),st
+  83483c:	fld    st(3)
+  83483e:	fmul   st,st(4)
+  834840:	faddp  st(1),st
+  834842:	fsqrt
+  834844:	fstp   st(3)
+  834846:	fstp   st(0)
+  834848:	fstp   st(0)
+  83484a:	fstp   DWORD PTR [esp+0x8]
+  83484e:	jne    0x834899
+  834850:	mov    edi,DWORD PTR [esp+0x8]
+  834854:	push   edi
+  834855:	mov    ecx,esi
+  834857:	call   0x8326a0
+  83485c:	push   edi
+  83485d:	mov    ecx,esi
+  83485f:	call   0x665860
+  834864:	mov    eax,DWORD PTR [esi+0x28]
+  834867:	test   ah,0x10
+  83486a:	je     0x834899
+  83486c:	lea    ecx,[esp+0x8]
+  834870:	lea    edi,[esi+0x44]
+  834873:	push   ecx
+  834874:	mov    ecx,edi
+  834876:	mov    DWORD PTR [esp+0xc],0x4c
+  83487e:	call   0x40f020
+  834883:	mov    edi,DWORD PTR [edi+0x4]
+  834886:	cmp    eax,edi
+  834888:	je     0x83488f
+  83488a:	cmp    DWORD PTR [eax],0x4c
+  83488d:	jle    0x834891
+  83488f:	mov    eax,edi
+  834891:	mov    ecx,DWORD PTR [eax+0x4]
+  834894:	call   0x76efa0
+  834899:	and    BYTE PTR [esi+0x15c],0xfe
+  8348a0:	pop    edi
+  8348a1:	xor    al,al
+  8348a3:	pop    esi
+  8348a4:	add    esp,0x10
+  8348a7:	ret

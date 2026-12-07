@@ -1596,7 +1596,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1785	c605	0057f6e9	?TransferIn@?$CPersistContext_TransferableVector@J@@EAEXAAVCPersistContext@@AAVCStringParser@@J@Z	closed	
 1786	c605	0041e5f2	?GetInstance@CManager@NUISystem@@SIPAV12@XZ	closed	
 1787	c605	0041cf47	?GetUIScale@CManager@NUISystem@@QBE?AVC2DVector@@XZ	closed	
-1788	c605	0052e580	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	partial	?ConvertToScreen@@YI?AVC2DVector@@V1@@Z
+1788	c605	0052e580	?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	closed	
 1789	c605	0052e530	?UnConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	closed	
 1790	c605	0052e9c0	?ChangePosition@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z	closed	
 1791	c605	0052f3b0	?IsUsingRelativePosition@CComponent@NUISystem@@UBE_NXZ	closed	
@@ -11172,25 +11172,25 @@ line	tag	address	correct_symbol	status	other_spellings
 14092	PRIORITY def21	0052f140	?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z	closed	
 14094	PRIORITY def23	0042b72b	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@...	open	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z
 14097	PRIORITY def23	005367f3	?Update@CList@NUISystem@@...	open	?Update@CList@NUISystem@@UAEXM@Z
-14099	PRIORITY def26	00531ba0	?AddPositionChild@CComponent@NUISystem@@...	open	AddPositionChild
+14099	PRIORITY def26	00531ba0	?AddPositionChild@CComponent@NUISystem@@...	open	?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z
 14102	PRIORITY def25	00555cf0	?ProcessEvent@CScrollableList@NUISystem@@UAEXW4EEvent@2@@Z	closed	
 14104	PRIORITY def26	00556540	?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ	closed	
-14106	PRIORITY beh24	008367b0	??0CThingSoundEmitter	open	??0CThingSoundEmitter@@QAE@XZ
-14107	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z
-14109	PRIORITY beh25	00838580	?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z	closed	
-14110	PRIORITY beh25	00529b00	??0CThingPhysical@@IAE@K@Z	open	??0CThingSwitch@@QAE@XZ
-14112	PRIORITY beh26	00529b00	??0CThingSwitch@@...	open	??0CThingSwitch@@QAE@XZ
-14113	PRIORITY beh26	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
-14114	PRIORITY beh27	004c7a70	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	partial	?GetMainGameComponent@CThing@@QAEPAVCMainGameComponent@@XZ || ?PeekComponent@CThing@@QAEPAVCMainGameComponent@@XZ
-14115	PRIORITY beh28	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	closed	
-14116	PRIORITY beh27	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
-14117	PRIORITY beh27	0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	closed	
-14118	PRIORITY beh28	006a89e0	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	open	??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z
-14119	PRIORITY beh28	00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	closed	
-14122	PRIORITY beh29	008018b0	?Clear@CTCIdleScheduler@@QAEXXZ	closed	
-14123	PRIORITY beh29	004c7a00	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ	closed	
-14124	PRIORITY beh29	00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	closed	
-14129	PRIORITY beh30	00957b80	?IsRunnable@HandyMan@...	open	?UpdateFocusAttentionOnThingEmote@CAIStateGroupBehaviourBase@@IAE_NXZ
-14132	PRIORITY beh32	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
-14133	PRIORITY beh32	006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	open	?UpdateAction@CThingCreatureBase@@QAEXXZ
-14134	PRIORITY beh32	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
+14107	PRIORITY beh24	008367b0	??0CThingSoundEmitter	open	??0CThingSoundEmitter@@QAE@XZ
+14108	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z
+14110	PRIORITY beh25	00838580	?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z	closed	
+14111	PRIORITY beh25	00529b00	??0CThingPhysical@@IAE@K@Z	open	??0CThingSwitch@@QAE@XZ
+14113	PRIORITY beh26	00529b00	??0CThingSwitch@@...	open	??0CThingSwitch@@QAE@XZ
+14114	PRIORITY beh26	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
+14115	PRIORITY beh27	004c7a70	?PeekComponent@CThing@@QBEABVCMainGameComponent@@XZ	partial	?GetMainGameComponent@CThing@@QAEPAVCMainGameComponent@@XZ || ?PeekComponent@CThing@@QAEPAVCMainGameComponent@@XZ
+14116	PRIORITY beh28	00411010	??$Transfer@VCCharString@@@CPersistContext@@QAEXPBDAAVCCharString@@@Z	closed	
+14117	PRIORITY beh27	007031c0	??0CThingObject@@...	open	??0CThingObject@@QAE@XZ
+14118	PRIORITY beh27	0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	closed	
+14119	PRIORITY beh28	006a89e0	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	open	??RCThingFilter_IsPreferredFirePoint@@QBE_NABVCThing@@@Z
+14120	PRIORITY beh28	00415fd3	?ConvertWFToSeconds@CMainGameComponent@@SIMM@Z	closed	
+14123	PRIORITY beh29	008018b0	?Clear@CTCIdleScheduler@@QAEXXZ	closed	
+14124	PRIORITY beh29	004c7a00	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ	closed	
+14125	PRIORITY beh29	00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	closed	
+14130	PRIORITY beh30	00957b80	?IsRunnable@HandyMan@...	open	?UpdateFocusAttentionOnThingEmote@CAIStateGroupBehaviourBase@@IAE_NXZ
+14133	PRIORITY beh32	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
+14134	PRIORITY beh32	006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	open	?UpdateAction@CThingCreatureBase@@QAEXXZ
+14135	PRIORITY beh32	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA

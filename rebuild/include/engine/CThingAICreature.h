@@ -176,6 +176,15 @@ public:
     // value: `push ecx ; mov ecx,esp ; mov [ecx],eax ; inc [eax+4]`). Declaration only: no layout change.
     void SetNewBrain(CDefPointer<const CBrainDef> brain);                // 0x00833010
 #endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_WORLDUPDATE
+    // Opt-in (agent BEH32, 2026-12-06, row 0x00834760): Ego_r.pdb 0x0053AE60 / FableWin.pdb 0x01D72860 ?WorldUpdate@CThingAICreature@@UAE_NXZ
+    // (the CThing slot-19 override, retail 0x00834760) and Ego_r.pdb 0x00539C40 / FableWin.pdb 0x01D72BF0 ?UpdateMovement@CThingAICreature@@IAEXM@Z
+    // (protected, out of line at 0x008326A0). Declarations only: an override adds no slot and no layout.
+    virtual bool WorldUpdate();                                          // 0x00834760
+protected:
+    void UpdateMovement(float distanceToCamera);                         // 0x008326A0
+public:
+#endif
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_WIFE_QUERIES
     // Overlay opt-in (wfD4, row 0x006D1E30 CTCWife::FrameUpdate): Ego_r.pdb 0x00536F40 / FableWin.pdb 0x01D731C0
     // ?IsBrainUpdateZoneActiveThisFrame@CThingAICreature@@QBE_NXZ, out of line in retail at 0x00830130 (`mov ecx,[ecx+1A8h] ; jmp 0x0088B810`,

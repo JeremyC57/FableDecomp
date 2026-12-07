@@ -35,7 +35,7 @@ protected:
     CWorld& GetWorld();   // 0x004C7AA0 (Ego_r.pdb ?GetWorld@CThing@@IAEAAVCWorld@@XZ)
 };
 class CThingCreatureBase : public CThing { public:
-    void UpdateAction();                        // 0x006643C0
+    protected: void UpdateAction(); public:                        // 0x006643C0 (Ego_r + FableWin: protected, ?UpdateAction@CThingCreatureBase@@IAEXXZ)
     protected: void UpdateAnimation(float distanceToCamera); public:   // 0x00665860
 };
 class CThingAICreature : public CThingCreatureBase { public:  // vtable 0x0127293C

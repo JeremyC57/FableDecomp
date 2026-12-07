@@ -1,0 +1,2 @@
+source	address	unit	note
+nf305	0x00661ED0	0x008B0610 0x0093E2D0 0x00856B10	agent BEH32 uCM: all three binders now relocate to ?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ (the self of 0x00661ED0): 0x008B0610 and 0x00856B10 ported onto the shared headers (selves respelt to Ego_r + FableWin), 0x0093E2D0 rebound in place (R522-7; its full port stays queued as debt); TABLE_CHANGES deletes the three made-up lines -> close the line when uCM lands

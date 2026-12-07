@@ -1756,3 +1756,4 @@ date	account	item	kind	status	note
 2026-12-06	A	DEF25 runs rm (COpinionReactionManagerDef::operator= unit, 4 rows) and sl (CScrollableList::ProcessEvent)	naming	done	agent finished; coordinator lands
 2026-12-06	A	BEH31 run uTP (0x0089B780 EntityTeleportToPosition, last T3 nf437 row; 0x00661EA0 SetUpdateMovementVectorThisFrame)	naming	done	agent finished; coordinator lands
 2026-12-06	A	DEF26 runs ba (0x00531BA0 AddPositionChild, C2DVector.h arm) and rd (0x013B8AC4 PRedefinerList + CanAcceptChanges unit, 6 rows)	naming	done	agent finished; coordinator lands
+2026-12-07	A	BEH32 runs uUA uCM uSW (UpdateAction access unit, nf305 binders, CThingSwitch ports)	naming	done	agent finished; coordinator lands

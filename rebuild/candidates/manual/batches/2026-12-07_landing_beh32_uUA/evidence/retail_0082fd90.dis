@@ -1,0 +1,46 @@
+  82fd90:	sub    esp,0xc
+  82fd93:	push   ebx
+  82fd94:	push   esi
+  82fd95:	push   edi
+  82fd96:	mov    esi,ecx
+  82fd98:	call   0x6643c0
+  82fd9d:	mov    ecx,esi
+  82fd9f:	call   0x4c8ba0
+  82fda4:	mov    ecx,esi
+  82fda6:	call   0x4c7aa0
+  82fdab:	mov    ecx,esi
+  82fdad:	mov    ebx,eax
+  82fdaf:	call   0x6a4d00
+  82fdb4:	lea    ecx,[esp+0xc]
+  82fdb8:	mov    edi,eax
+  82fdba:	mov    eax,DWORD PTR [ebx]
+  82fdbc:	push   ecx
+  82fdbd:	mov    ecx,ebx
+  82fdbf:	call   DWORD PTR [eax+0x20]
+  82fdc2:	fld    DWORD PTR [eax]
+  82fdc4:	fsub   DWORD PTR [edi]
+  82fdc6:	push   ecx
+  82fdc7:	fld    DWORD PTR [eax+0x4]
+  82fdca:	mov    ecx,esi
+  82fdcc:	fsub   DWORD PTR [edi+0x4]
+  82fdcf:	fld    DWORD PTR [eax+0x8]
+  82fdd2:	fsub   DWORD PTR [edi+0x8]
+  82fdd5:	fld    st(0)
+  82fdd7:	fmul   st,st(1)
+  82fdd9:	fld    st(2)
+  82fddb:	fmul   st,st(3)
+  82fddd:	faddp  st(1),st
+  82fddf:	fld    st(3)
+  82fde1:	fmul   st,st(4)
+  82fde3:	faddp  st(1),st
+  82fde5:	fsqrt
+  82fde7:	fstp   st(3)
+  82fde9:	fstp   st(0)
+  82fdeb:	fstp   st(0)
+  82fded:	fstp   DWORD PTR [esp]
+  82fdf0:	call   0x665860
+  82fdf5:	pop    edi
+  82fdf6:	pop    esi
+  82fdf7:	pop    ebx
+  82fdf8:	add    esp,0xc
+  82fdfb:	ret

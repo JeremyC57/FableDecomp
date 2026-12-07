@@ -1,0 +1,117 @@
+  83ca90:	sub    esp,0x18
+  83ca93:	push   esi
+  83ca94:	mov    esi,ecx
+  83ca96:	mov    al,BYTE PTR [esi+0xdc]
+  83ca9c:	test   al,al
+  83ca9e:	jne    0x83cbfc
+  83caa4:	push   ebx
+  83caa5:	push   ebp
+  83caa6:	push   edi
+  83caa7:	call   0x6a4d00
+  83caac:	fld    DWORD PTR [eax]
+  83caae:	fsub   DWORD PTR [esi+0xd0]
+  83cab4:	mov    ecx,esi
+  83cab6:	fstp   DWORD PTR [esp+0x18]
+  83caba:	call   0x6a4d00
+  83cabf:	fld    DWORD PTR [eax+0x4]
+  83cac2:	mov    ecx,esi
+  83cac4:	fsub   DWORD PTR [esi+0xd0]
+  83caca:	fstp   DWORD PTR [esp+0x1c]
+  83cace:	call   0x6a4d00
+  83cad3:	fld    DWORD PTR [eax]
+  83cad5:	mov    ecx,esi
+  83cad7:	fadd   DWORD PTR [esi+0xd0]
+  83cadd:	fstp   DWORD PTR [esp+0x20]
+  83cae1:	call   0x6a4d00
+  83cae6:	fld    DWORD PTR [eax+0x4]
+  83cae9:	xor    ebx,ebx
+  83caeb:	fadd   DWORD PTR [esi+0xd0]
+  83caf1:	fstp   DWORD PTR [esp+0x24]
+  83caf5:	push   ebx
+  83caf6:	mov    ecx,esi
+  83caf8:	call   0x4c79f0
+  83cafd:	mov    ecx,eax
+  83caff:	call   0x449910
+  83cb04:	mov    ecx,eax
+  83cb06:	call   0x99a330
+  83cb0b:	test   al,al
+  83cb0d:	je     0x83cbef
+  83cb13:	push   ebx
+  83cb14:	mov    ecx,esi
+  83cb16:	call   0x4c7a00
+  83cb1b:	mov    ecx,eax
+  83cb1d:	call   0x4498c0
+  83cb22:	mov    ecx,eax
+  83cb24:	call   0x487dc0
+  83cb29:	mov    ebp,eax
+  83cb2b:	test   ebp,ebp
+  83cb2d:	je     0x83cbef
+  83cb33:	mov    ecx,ebp
+  83cb35:	call   0x6a4d00
+  83cb3a:	mov    eax,DWORD PTR [eax+0x4]
+  83cb3d:	mov    ecx,ebp
+  83cb3f:	mov    DWORD PTR [esp+0x10],eax
+  83cb43:	call   0x6a4d00
+  83cb48:	fld    DWORD PTR [eax]
+  83cb4a:	fcom   DWORD PTR [esp+0x18]
+  83cb4e:	fnstsw ax
+  83cb50:	test   ah,0x1
+  83cb53:	jne    0x83cbed
+  83cb59:	fcomp  DWORD PTR [esp+0x20]
+  83cb5d:	fnstsw ax
+  83cb5f:	test   ah,0x5
+  83cb62:	jp     0x83cbef
+  83cb68:	fld    DWORD PTR [esp+0x10]
+  83cb6c:	fcomp  DWORD PTR [esp+0x1c]
+  83cb70:	fnstsw ax
+  83cb72:	test   ah,0x1
+  83cb75:	jne    0x83cbef
+  83cb77:	fld    DWORD PTR [esp+0x10]
+  83cb7b:	fcomp  DWORD PTR [esp+0x24]
+  83cb7f:	fnstsw ax
+  83cb81:	test   ah,0x5
+  83cb84:	jp     0x83cbef
+  83cb86:	inc    DWORD PTR [esi+0xe4]
+  83cb8c:	mov    BYTE PTR [esi+0xdc],0x1
+  83cb93:	test   BYTE PTR [esi+0x28],0x4
+  83cb97:	je     0x83cbef
+  83cb99:	lea    ecx,[esp+0x14]
+  83cb9d:	lea    edi,[esi+0x44]
+  83cba0:	push   ecx
+  83cba1:	mov    ecx,edi
+  83cba3:	mov    DWORD PTR [esp+0x18],0x42
+  83cbab:	call   0x40f020
+  83cbb0:	mov    edi,DWORD PTR [edi+0x4]
+  83cbb3:	cmp    eax,edi
+  83cbb5:	je     0x83cbbc
+  83cbb7:	cmp    DWORD PTR [eax],0x42
+  83cbba:	jle    0x83cbbe
+  83cbbc:	mov    eax,edi
+  83cbbe:	mov    edi,DWORD PTR [eax+0x4]
+  83cbc1:	push   0x10
+  83cbc3:	call   0xbfea1a
+  83cbc8:	add    esp,0x4
+  83cbcb:	test   eax,eax
+  83cbcd:	je     0x83cbe1
+  83cbcf:	push   ebp
+  83cbd0:	mov    ecx,eax
+  83cbd2:	call   0x83cf20
+  83cbd7:	push   eax
+  83cbd8:	mov    ecx,edi
+  83cbda:	call   0x8113c0
+  83cbdf:	jmp    0x83cbef
+  83cbe1:	xor    eax,eax
+  83cbe3:	push   eax
+  83cbe4:	mov    ecx,edi
+  83cbe6:	call   0x8113c0
+  83cbeb:	jmp    0x83cbef
+  83cbed:	fstp   st(0)
+  83cbef:	inc    ebx
+  83cbf0:	cmp    ebx,0x4
+  83cbf3:	jl     0x83caf5
+  83cbf9:	pop    edi
+  83cbfa:	pop    ebp
+  83cbfb:	pop    ebx
+  83cbfc:	pop    esi
+  83cbfd:	add    esp,0x18
+  83cc00:	ret

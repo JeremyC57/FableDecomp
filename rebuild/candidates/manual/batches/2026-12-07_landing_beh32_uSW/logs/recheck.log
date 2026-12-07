@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0083c800   RELOCATION_MATCH PASS   TriggerPlayerResetWhenLeaves
+0083ca90   RELOCATION_MATCH PASS   SwitchTriggerPlayerOnlyOnceInArea
+
+WINS: 2
+  0083c800 RELOCATION_MATCH CThingSwitch::?TriggerPlayerResetWhenLeaves@CThingSwitch@@IAEXXZ
+  0083ca90 RELOCATION_MATCH CThingSwitch::?SwitchTriggerPlayerOnlyOnceInArea@CThingSwitch@@IAEXXZ

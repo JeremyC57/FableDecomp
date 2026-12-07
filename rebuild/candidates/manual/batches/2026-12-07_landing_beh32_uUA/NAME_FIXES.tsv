@@ -1,0 +1,8 @@
+address	wrong landed spelling	right spelling	sources	status
+006643c0	?UpdateAction@CThingCreatureBase@@QAEXXZ (self; binder spelling in 0x0082FD90 / 0x00834760 / 0x006AD9D0 / 0x006644F0)	?UpdateAction@CThingCreatureBase@@IAEXXZ	Ego_r 0x00542720 + FableWin 0x01D93650	done in uUA (R522-7 in place + port of 0x00834760)
+004c7aa0	?GetCamera@CThingCreatureBase@@QBEPAVCCamera@@XZ (binder spelling in 0x00834760)	?GetWorld@CThing@@IAEAAVCWorld@@XZ	Ego_r + FableWin (BEH29 uSB)	done in uUA (port, TABLE_CHANGES delete)
+006a4d10	?M@C006a4d10@@QAEJXZ (self; catalog CThing::GetLastPosition)	?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ	Ego_r 0x00683D50 + FableWin 0x01F20580; Ego_r order PeekPos / PeekLastPos = retail 0x006A4D00 / 0x006A4D10	done in uUA (+relabel)
+008b0610	?IsZoneValid@CCombatSequenceBase_Retail@@QAE_NXZ (self; stand-in class, non-const)	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ	Ego_r 0x008EBB00 + FableWin 0x02A38530; the landed caller 0x006EB600 binds it	uCM
+00856b10	?Dest_val@@YIXPAX@Z (self, made up)	?GetCombatManager@CCombatActionBase@@IAEAAVCCombatManager@@XZ	Ego_r 0x008369D0 + FableWin 0x02829500; Ego_r order const / this = retail 0x00856B00 / 0x00856B10; binder 0x008BF800 binds it	uCM
+00661ed0	?GetCombatManager@@YAPAVCCombatManager@@XZ (0x008B0610), ?GetCombatManager@CThing@@QAEPAVCCombatManager@@XZ (0x0093E2D0), ?dv_h2_00661ed0@@YIXPAX@Z (0x00856B10)	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	Ego_r 0x0053CD20 + FableWin 0x01D8B270	uCM (T3 nf305)
+013b86d5	?g_CombatStressTestEnabled@@3_NA (descriptive data name)	possibly ?GCombatStressTestDebug@NGlobalConsole@@3_NA	Ego_d carved PUB32 only, no address; one source	lead only (carried from BEH31, not applied)

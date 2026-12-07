@@ -1,0 +1,13 @@
+post: 00834760: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	18	-	n	n	?__stl_throw_out_of_range@std@@YAXPBD@Z
+post: 00834760: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+post: 00834760: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+post: 00834760: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+post: 00834760: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	15	-	n	n	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+post: 00834760: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	13	-	n	n	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+post: 00834760: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+post: 00834760: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	112	-	n	n	??$GetTC@VCTCWeaponTrail@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCWeaponTrail@@@Z
+post: 006a4d10: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QBEPBVCTCPhysicsBase@@XZ
+post: 006a4d10: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLastPosition@CTCPhysicsBase@@QBEABVC3DVector@@XZ
+post: 006643c0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	006622a0	b	pickany	23	26	n	n	?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ
+post: derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+multi-target before 22 after 22 new []

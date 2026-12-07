@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00856b10   RELOCATION_MATCH PASS   GetCombatManager
+008b0610   RELOCATION_MATCH PASS   IsZoneValid
+
+WINS: 2
+  00856b10 RELOCATION_MATCH CCombatActionBase::?GetCombatManager@CCombatActionBase@@IAEAAVCCombatManager@@XZ
+  008b0610 RELOCATION_MATCH CCombatSequenceBase::?IsZoneValid@CCombatSequenceBase@@QBE_NXZ

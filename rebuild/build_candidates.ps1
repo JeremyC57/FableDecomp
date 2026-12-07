@@ -69320,7 +69320,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006a4d10'
-        Module = 'CThing'
+        Module = 'CThingPhysical'
         Source = '00/6a/CThing_GetLastPosition_006a4d10.cpp'
         TestSource = '00/6a/CThing_GetLastPosition_006a4d10_test.cpp'
         PassPattern = 'OK_006a4d10'

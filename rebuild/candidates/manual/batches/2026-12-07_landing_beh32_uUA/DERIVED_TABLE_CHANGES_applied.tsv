@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?UpdateAction@CThingCreatureBase@@IAEXXZ	006643c0	006644f0	NF501 witness: leaf relocation of landed row 006644f0 (func, self; target agree_pdb)

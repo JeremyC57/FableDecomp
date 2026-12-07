@@ -1,0 +1,33 @@
+addr       parity           behav  name
+006643c0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+006643c0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006643c0   RELOCATION_MATCH PASS   UpdateAction
+006644f0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+006644f0   WARN SHARED_HEADER_AVAILABLE CTCCombat (engine/CTCCombat.h)
+006644f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006644f0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006644f0   WARN RELOC_NAME: ?TakeOver@CCreatureActionBase@@QAEXABUCActionState@@@Z -> 00669280 labelled 'CCreatureActionBase::SetPreceedingPAnimEntry'
+006644f0   RELOCATION_MATCH PASS   SetCurrentAction
+006a4d10   MATCH            PASS   PeekLastPos
+006ad9d0   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+006ad9d0   WARN SHARED_HEADER_AVAILABLE CTCWeaponTrail (engine/CTCWeaponTrail.h)
+006ad9d0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+006ad9d0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+006ad9d0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+006ad9d0   RELOCATION_MATCH PASS   WorldUpdate
+0082fd90   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+0082fd90   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0082fd90   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0082fd90   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0082fd90   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0082fd90   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0082fd90   RELOCATION_MATCH PASS   WorldUpdateBulletTime
+00834760   RELOCATION_MATCH PASS   WorldUpdate
+
+WINS: 6
+  006643c0 RELOCATION_MATCH CThingCreatureBase::?UpdateAction@CThingCreatureBase@@IAEXXZ
+  006644f0 RELOCATION_MATCH CThingCreatureBase::?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+  006a4d10 MATCH CThingPhysical::?PeekLastPos@CThingPhysical@@QBEABVC3DVector@@XZ
+  006ad9d0 RELOCATION_MATCH CThingPlayerCreature::?WorldUpdate@CThingPlayerCreature@@UAE_NXZ
+  0082fd90 RELOCATION_MATCH CThingAICreature::?WorldUpdateBulletTime@CThingAICreature@@UAEXXZ
+  00834760 RELOCATION_MATCH CThingAICreature::?WorldUpdate@CThingAICreature@@UAE_NXZ

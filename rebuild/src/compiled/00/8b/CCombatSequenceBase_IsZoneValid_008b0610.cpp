@@ -1,70 +1,38 @@
-// CCombatSequenceBase::IsZoneValid() -- does the defender's predicted combat zone intersect this sequence's zone mask
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008B0610, length 47 bytes (+ int3 padding).
-// Callees: GetFramesToPredictTargetPosition (vslot 16, `call [eax+40h]`), GetCombatManager @ 0x00661ED0
-// (no arguments: the world's combat manager), CCombatManager::GetDefenderZone @ 0x006E99B0
-// (defender, attacker, frames ahead), GetZone (vslot 15, `call [eax+3Ch]`).
-// Argument evaluation is right to left (frames first), then the manager, then the zone mask; the bool
-// is `(zone & GetZone()) != 0` (zone first: retail tests `eax, edi`) written with the ternary so VC7.1
-// emits the bare `setne al`.
-// Retail std::vector is {first, last, end_of_storage} (12 bytes, no allocator slot; the Ego_r
-// PDB layouts carry a 16-byte vector, so every member after one sits 4 bytes lower in retail).
+// CCombatSequenceBase::IsZoneValid() const -- does the defender's predicted combat zone intersect this sequence's zone mask
+// Leaf: ?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008B0610, length 47 bytes (+ int3 padding). Ego_r.pdb 0x008EBB00 / FableWin.pdb 0x02A38530
+//   ?IsZoneValid@CCombatSequenceBase@@QBE_NXZ (const; the landed caller 0x006EB600 binds that spelling).
+// Callees: GetFramesToPredictTargetPosition (slot 16, `call [eax+40h]`), CThingCreatureBase::GetCombatManager 0x00661ED0 on Creature
+//   (`mov ecx,[esi+1Ch]` is both the second GetDefenderZone argument and `this`; Ego_r 0x0053CD20 / FableWin 0x01D8B270
+//   ?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ: a reference member is not const in a const method, so the non-const
+//   overload), CCombatManager::GetDefenderZone 0x006E99B0 (defender Target, attacker Creature, frames ahead), GetZone (slot 15, `call [eax+3Ch]`).
+// Port (agent BEH32, 2026-12-06, T3 nf305): the stand-in CCombatSequenceBase_Retail model and the free `GetCombatManager()` (HEAD's binder
+//   spelling ?GetCombatManager@@YAPAVCCombatManager@@XZ, in no PDB set) replaced by engine/CCombatSequenceBase.h (Creature +0x1C, Target +0x20
+//   as references), engine/CThingCreatureBase.h and engine/CCombatManager.h. The frame count goes through a local: written inline, VC7.1
+//   loads the Creature reference before the slot-16 call and keeps it in edi (49 v 47 bytes); retail loads it after, into ecx. The bool is
+//   `(zone & GetZone()) != 0` written with the ternary
+//   so VC7.1 emits the bare `setne al` (HEAD's form).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATMANAGER
 #define FABLE_RETAIL_COMBAT_DEFENDER_ZONE_PASS23
-#include "engine/ECombatZone.h"                   // enum ECombatZone (both PDBs)
-template<class T> struct CRetailVector {
-    T* first;
-    T* last;
-    T* end_of_storage;
-    unsigned long size() const { return (unsigned long)(last - first); }
-};
-class CThingCreatureBase;
-class CCombatActionBase;
-struct SCountBlock;
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/ECombatZone.h"
+#include "engine/CCombatManager.h"
+#include "engine/CCombatSequenceBase.h"
 
-class CCombatAction { public:                     // CCountedPointer<CCombatActionBase>, 8 bytes
-    CCombatActionBase* CreatureAction;     // +0 the pointee
-    SCountBlock*       m_pCount;           // +4 the shared count block
-};
-
-struct CCombatSequenceBase_Retail {        // vtable 0x01278FEC
-    virtual ~CCombatSequenceBase_Retail();                      // slot 0
-    virtual void OnCreate();                                    // slot 1
-    virtual void GetName();                                     // slot 2 (CCharString by value in the real class)
-    virtual long GetCombatSequenceType();                       // slot 3
-    virtual long GetCombatSequenceInterruptionType();           // slot 4
-    virtual bool IsInterruptable();                             // slot 5
-    virtual bool IsInterruptableDueToZoneChange();              // slot 6
-    virtual bool IsMeleeSequence();                             // slot 7
-    virtual bool IsBreakIntoMeleeSequence();                    // slot 8
-    virtual bool IsBoastSequence();                             // slot 9
-    virtual bool IsOuterRingSequence();                         // slot 10
-    virtual bool IsAllowedOnOuterRing();                        // slot 11
-    virtual bool IsValid();                                     // slot 12
-    virtual bool IsToPreferSequenceWhenValid();                 // slot 13
-    virtual bool IsSequenceWithActions();                       // slot 14
-    virtual long GetZone();                                     // slot 15 (ECombatZone bit mask)
-    virtual long GetFramesToPredictTargetPosition();            // slot 16
-    virtual void OnStart();                                     // slot 17
-    virtual void OnStop();                                      // slot 18
-
-    bool                         Running;              // +0x04
-    long                         NoAvailableActions;   // +0x08
-    long                         CurrentActionIndex;   // +0x0c
-    CRetailVector<CCombatAction> CombatActions;        // +0x10 (PDB +0x10, 16 bytes there)
-    CThingCreatureBase*          Creature;             // +0x1c (PDB +0x20)
-    CThingCreatureBase*          Target;               // +0x20 (PDB +0x24)
-    bool                         CreateCalled;         // +0x24 (PDB +0x28)
-
-    bool IsZoneValid();
-};
-
-class CCombatManager { public:
-    // 0x006E99B0: ?GetDefenderZone@CCombatManager@@QBE?AW4ECombatZone@@ABVCThingCreatureBase@@0J@Z (Ego_r.pdb + FableWin.pdb)
-    ECombatZone GetDefenderZone(const CThingCreatureBase& defender, const CThingCreatureBase& attacker, long framesAhead) const;
-};
-
-CCombatManager* GetCombatManager();            // 0x00661ED0
-
-bool CCombatSequenceBase_Retail::IsZoneValid()
+bool CCombatSequenceBase::IsZoneValid() const
 {
-    return (GetZone() & GetCombatManager()->GetDefenderZone(*Target, *Creature, GetFramesToPredictTargetPosition())) != 0 ? true : false;
+    long frames = GetFramesToPredictTargetPosition();
+    return (GetZone() & Creature.GetCombatManager().GetDefenderZone(Target, Creature, frames)) != 0 ? true : false;
 }

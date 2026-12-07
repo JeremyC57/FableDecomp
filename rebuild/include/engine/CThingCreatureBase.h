@@ -337,6 +337,13 @@ public:
     // 0x00661ED0). Declaration only: no layout change.
     void SetUpdateMovementVectorThisFrame(bool);                     // 0x00661EA0
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_UPDATEACTION
+    // Opt-in (agent BEH32, 2026-12-06, row 0x00834760 CThingAICreature::WorldUpdate): Ego_r.pdb 0x00542720 / FableWin.pdb 0x01D93650
+    // ?UpdateAction@CThingCreatureBase@@IAEXXZ (protected), out of line in retail at 0x006643C0. Declaration only: no layout change.
+protected:
+    void UpdateAction();                                             // 0x006643C0
+public:
+#endif
 protected:
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ISFOLLOWINGTELEPORTERS
 public:

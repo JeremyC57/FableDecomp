@@ -90,7 +90,7 @@ class CThingCreatureBase : public CThing { public:
     unsigned char _pad108[0x15c - 0x108];
     unsigned char CurrentlyFrameUpdating : 1;           // +0x15c bit 0
     bool IsFreeToPerformAction(const CCreatureActionBase& action) const;   // 0x00662210
-    void UpdateAction();                                // 0x006643C0
+    protected: void UpdateAction(); public:                                // 0x006643C0 (Ego_r + FableWin: protected, ?UpdateAction@CThingCreatureBase@@IAEXXZ)
     bool SetCurrentAction(const CCreatureActionBase& action);
 };
 

@@ -1,0 +1,6 @@
+address	row	reason	what the port needs
+0074baa0	?UpdateCreatureTrigger@CTCCreatureGenerator@@IAEXJ@Z	not started for context (debt, not a hold)	as BEH29 HELD.tsv (CTCCreatureGenerator.h retail branch + CThingCreatureBase.h)
+00849700 00849380	0x004C7A70 last made-up binders (shop PerformAction local models, 719 / 886 bytes)	not started for context	as BEH29 HELD.tsv
+0093e2d0	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ	full port not started (uCM rebinds GetCombatManager in place, R522-7)	shared headers; removes the local ??_7CIntelligentPointer@@6B@ (vtgate2 BAD at HEAD and in uCM)
+0082fd90 006ad9d0 006644f0 006643c0	the four uUA in-place R522-7 rows	full ports not started (debt, not a hold)	CThingCreatureBase.h (uUA adds _UPDATEACTION), CThingAICreature.h / CThingPlayerCreature.h, CCountedPointer.h
+pool	$S/w23/beh_unlanded.tsv (61 rows)	not started for context	

@@ -1,0 +1,2 @@
+- pk_all --leaf on all 6 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 1 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+- re-witness (slot reader, 6 rows): rows with a missing pair 4 of 6; control 13 of 13 table lines reproduced (0 through a slot), 0 not
