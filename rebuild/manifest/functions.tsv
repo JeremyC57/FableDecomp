@@ -11942,7 +11942,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005c1e30	~vector	std::vector<NInventory::CItem>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CActiveFile_OnReadFinished_005c1e30.cpp
 005c1e91	Reset	CCountedPointer	__thiscall	void	2	CCountedPointer<std::vector<CCharString,std::allocator<CCharString>_>_> *,vector<CCharString,std::allocator<CCharString>_> *	1	yes	accepted									
 005c1ecc	erase	std::vector	unknown	undefined	0		0	yes	accepted									
-005c1f03	ScalarDeletingDtor_005c1f03	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CLandscapeBackgroundPatch_vectordeletingdestructor_005c1f03.cpp
+005c1f03	`scalar deleting destructor'	std::vector<NInventory::CItem>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CLandscapeBackgroundPatch_vectordeletingdestructor_005c1f03.cpp
 005c1f1f	StdList_Dtor_005c1f1f	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CActiveFile_OnReadFinished_005c1f1f.cpp
 005c1f42	operator=	std::vector<NInventory::CItem>	unknown	undefined	0		0	yes	accepted									
 005c2013	reserve	CRetailVector20	unknown	undefined	0		0	yes	accepted									

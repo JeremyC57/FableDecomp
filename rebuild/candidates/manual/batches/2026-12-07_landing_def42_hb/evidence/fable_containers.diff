@@ -1,0 +1,28 @@
+2682a2683,2701
+> #ifdef FABLE_RETAIL_STLP_MEM_FUN1_PTR
+> // Per-TU opt-in (agent DEF42 for the BEH lane, row 0x00525CD0 CThingManager::OnLevelsUnload): STLport 4.6 _function_base.h mem_fun1_t
+> // and its mem_fun overload (the one-argument pointer form; FableWin.pdb ??$mem_fun@XVCThing@@_N@std@@...V?$mem_fun1_t@XVCThing@@_N@0@...
+> // and ??$_For_each@PAPAVCThing@@V?$binder2nd@V?$mem_fun1_t@XVCThing@@_N@std@@@std@@...: a class holding the 4-byte member pointer, under
+> // bind2nd(mem_fun(&CThing::Kill), false)). Templates only (no code unless a TU instantiates them); coexists with
+> // FABLE_RETAIL_STLP_MEM_FUN_PTR's mem_fun overload. Plain STLport text, as that overload: retail inlines mem_fun (FableWin's YI spelling
+> // is the Lionhead /Gr default, which a /Gr row gets with no header change).
+> template<class _Ret,class _Tp,class _Arg> class mem_fun1_t : public binary_function<_Tp*,_Arg,_Ret> {
+>     typedef _Ret (_Tp::*__fun_type)(_Arg);
+> public:
+>     explicit mem_fun1_t(__fun_type __pf) : _M_f(__pf) {}
+>     _Ret operator()(_Tp* __p, _Arg __x) const { return (__p->*_M_f)(__x); }
+> private:
+>     __fun_type _M_f;
+> };
+> template<class _Ret,class _Tp,class _Arg> inline mem_fun1_t<_Ret,_Tp,_Arg> mem_fun(_Ret (_Tp::*__f)(_Arg)) {
+>     return mem_fun1_t<_Ret,_Tp,_Arg>(__f);
+> }
+> #endif
+3679a3699,3705
+> #ifdef FABLE_RETAIL_STLP_BIND2ND
+> // Per-TU opt-in (agent DEF42 for the BEH lane, row 0x00525CD0 CThingManager::OnLevelsUnload): STLport 4.6 _function.h binder2nd / bind2nd
+> // (FableWin.pdb ??$bind2nd@V?$mem_fun1_t@XVCThing@@_N@std@@_N@std@@...V?$binder2nd@...@0@...: class binder2nd). The one STLport-original
+> // definition is stlport/member_binders.h (which also carries const_mem_fun1_ref_t); it is pulled in here, after every base it needs, so a
+> // TU gets one binder2nd whichever of the two headers it includes first.
+> #include "stlport/member_binders.h"
+> #endif

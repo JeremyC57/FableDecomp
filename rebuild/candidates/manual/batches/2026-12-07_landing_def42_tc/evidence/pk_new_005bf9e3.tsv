@@ -1,0 +1,10 @@
+# leaf ?InitialActivate@CTCInventoryBase@NInventory@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAXI@Z
+EQ	EQ	005c281c	a2,b,c	pickany	21	21	n	n	?DeleteData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@SIXPAX@Z
+EQ	EQ	005c1981	a2,b	pickany	21	21	n	n	?DeleteData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@SIXPAX@Z
+EQ	EQ	005c29ce	b,c	pickany	59	59	n	n	?Reset@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
+EQ	EQ	005c1e91	b,c	pickany	59	59	n	n	?Reset@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@QAEXPAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z

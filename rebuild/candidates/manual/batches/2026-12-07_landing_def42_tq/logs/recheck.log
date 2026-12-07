@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00621a20   WARN RELOC_NAME: ??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z -> 005c2a8e labelled '_global::ForEachElem0x2c__CCreatureAction_FireMiss_005c2a8e'
+00621a20   RELOCATION_MATCH PASS   InitialiseQuestCardList
+
+WINS: 1
+  00621a20 RELOCATION_MATCH CTCInventoryQuests::?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ

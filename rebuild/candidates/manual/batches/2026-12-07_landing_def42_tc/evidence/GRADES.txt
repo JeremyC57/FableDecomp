@@ -1,0 +1,19 @@
+# vland --recheck-landed, overlay none (no header change); HEAD = worktree sources
+## head_ns
+005bf9e3   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005bf9e3   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+005bf9e3   WARN SHARED_HEADER_AVAILABLE CItem (engine/CItem.h)
+005bf9e3   RELOCATION_MATCH PASS   InitialActivate
+005c29ce   RELOCATION_MATCH PASS   Reset
+## head_st
+005bf9e3   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+005bf9e3   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+005bf9e3   WARN SHARED_HEADER_AVAILABLE CItem (engine/CItem.h)
+005bf9e3   HEADER_POLICY    -      InitialActivate
+005c29ce   LEAF_MISMATCH(?Reset@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$all) PASS   Reset
+## new_ns
+005bf9e3   RELOCATION_MATCH PASS   InitialActivate
+005c29ce   RELOCATION_MATCH PASS   Reset
+## new_st
+005bf9e3   RELOCATION_MATCH PASS   InitialActivate
+005c29ce   RELOCATION_MATCH PASS   Reset

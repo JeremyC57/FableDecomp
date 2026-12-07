@@ -1,0 +1,6 @@
+post: 00621a20: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004a9760	b,c	pickany	15	26	n	n	??4?$CIntelligentPointer@VCThing@@@@QAEAAV0@ABV0@@Z
+post: 00621a20: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	005c2739	b	pickany	43	40	n	n	??1CCategory@NInventory@@QAE@XZ
+post: 00621a20: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	006255b0	a2,b,c	pickany	121	120	n	y	??4CCategory@NInventory@@QAEAAV01@ABV01@@Z
+post: 00621a20: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	004ac940	a,a2,b,c	pickany	266	265	y	y	?_M_insert_overflow@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@IAEXPAV?$CIntelligentPointer@VCThing@@@@ABV3@ABU__false_type@2@I_N@Z
+post: pk_all --leaf: 1 finding(s)
+  00621a20: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	005c2a8e	a,b	pickany	67	27	y	y	??$__destroy_aux@PAVCCategory@NInventory@@@std@@YIXPAVCCategory@NInventory@@0ABU__false_type@0@@Z

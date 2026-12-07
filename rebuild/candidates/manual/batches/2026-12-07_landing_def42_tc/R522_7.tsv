@@ -1,0 +1,3 @@
+address	note
+005bf9e3	port onto engine/NInventory_CTCInventoryBase.h (row-local CCharString / CDefinitionManager / NInventory::CItem / CTCInventoryBase stand-ins -> the shared PASS22 complete class with SERIALISED_PASS27, fable_string.h, CGameDefinitionManager.h; self unchanged)
+005c29ce	port onto the shared NInventory::CItem and the STLport vector of stlport/fable_containers.h (row-local allocator / vector stand-ins -> shared; self unchanged; leaf line now the full spelling)

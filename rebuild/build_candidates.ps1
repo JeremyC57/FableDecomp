@@ -18419,7 +18419,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005c1f03'
-        Module = '_global'
+        Module = 'std::vector<NInventory::CItem>'
         Source = '00/5c/CLandscapeBackgroundPatch_vectordeletingdestructor_005c1f03.cpp'
         TestSource = '00/5c/CLandscapeBackgroundPatch_vectordeletingdestructor_005c1f03_test.cpp'
         PassPattern = 'AUTO_TINY_005c1f03_TEST PASS'

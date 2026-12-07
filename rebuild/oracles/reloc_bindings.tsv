@@ -15132,7 +15132,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??1CVirtualKeyboard@@QAE@XZ	00851720	00594f78
 ?AutoTinyScalarDestructor_00414ea0@@YIXPAX@Z	00414ea0	005c18ef
 @FableH1_5c281c@4	00414ea0	005c1981
-?AutoTinyScalarDestructor_005c1e30@@YIXPAX@Z	005c1e30	005c1f03
 ?AutoTinyScalarDestructor_005f8736@@YIXPAX@Z	005f8736	005f8d31
 @InnerDtor_0051a110@4	0051a110	006191d0
 ?CQuestInfoElementMiniGameBar_Destruct@@YIXPAX@Z	0064a515	00656873

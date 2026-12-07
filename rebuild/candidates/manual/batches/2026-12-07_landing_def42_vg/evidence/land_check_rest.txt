@@ -1,0 +1,3 @@
+FAIL holds(rows): 1 row(s) would be held
+      005c1f03 T3 nf303
+STOPPED

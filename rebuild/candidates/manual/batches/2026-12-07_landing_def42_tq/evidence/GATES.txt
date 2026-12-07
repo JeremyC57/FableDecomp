@@ -1,0 +1,2 @@
+relsym: 1 objects, 0 problems, 0 vftables unbound at the retail address
+00621a20 new:      13 EQ       4 EQ_AMBIG       5 NEQ      77 NOADDR  head:      13 EQ       4 EQ_AMBIG       8 NEQ      84 NOADDR 

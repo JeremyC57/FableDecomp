@@ -1,0 +1,4 @@
+relsym: 2 objects, 0 problems, 0 vftables unbound at the retail address
+005bf9e3 new:       4 EQ       5 NOADDR  head:       2 EQ       4 NEQ      22 NOADDR 
+005c29ce new:       2 EQ       2 NOADDR  head:       2 NEQ       1 NOADDR 
+  GAINED 005c29ce ??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z

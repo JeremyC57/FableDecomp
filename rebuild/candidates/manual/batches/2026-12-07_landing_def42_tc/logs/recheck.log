@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005bf9e3   RELOCATION_MATCH PASS   InitialActivate
+005c29ce   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  005bf9e3 RELOCATION_MATCH NInventory::CTCInventoryBase::?InitialActivate@CTCInventoryBase@NInventory@@UAEXXZ
+  005c29ce RELOCATION_MATCH CCountedPointer::?Reset@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z

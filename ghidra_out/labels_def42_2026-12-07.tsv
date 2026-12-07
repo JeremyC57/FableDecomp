@@ -1,0 +1,2 @@
+address	name	evidence
+005c1f03	std::vector<NInventory::CItem>::`scalar_deleting_destructor'	Landed self (FableWin, one PDB), landing_def42_vg

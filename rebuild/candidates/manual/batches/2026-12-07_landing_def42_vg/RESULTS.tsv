@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005c1f03	ACCEPT	?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z	respell: FableWin (one PDB) ??_G of vector<NInventory::CItem> (the 0x005C1390 emission recipe); strict RM PASS; HELD by T3 nf303 until the five emitters port (ruling needed)

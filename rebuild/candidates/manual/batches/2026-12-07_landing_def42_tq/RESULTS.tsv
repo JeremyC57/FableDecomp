@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00621a20	ACCEPT	?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ	?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ	TU fix: ~vector<NInventory::CItem> declared as an explicit specialization; self unchanged (FableWin); the expanded ~vector / __destroy_aux<CItem*> / ??_GCItem copies are gone (3 of the 8 HEAD NEQ: F40-1 and the T3 nf416 debt, whose line T3_PULL.tsv retires); leaf symeq-identical

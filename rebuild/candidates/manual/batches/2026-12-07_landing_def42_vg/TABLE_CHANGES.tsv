@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?AutoTinyScalarDestructor_005c1e30@@YIXPAX@Z	005c1e30	005c1f03	made-up spelling of the witness's old model (respelt in this run, its only emitter); the call now binds the target's landed STLport self (in the table, witness 005c2739)

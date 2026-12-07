@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005c1f03   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  005c1f03 RELOCATION_MATCH std::vector<NInventory::CItem>::??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z

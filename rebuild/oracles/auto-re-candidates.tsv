@@ -2609,7 +2609,7 @@ address	name	length	bytes
 00594f78	CVirtualKeyboard::`scalar deleting destructor'	28	568bf1e8a0c72b00f644240801740756e82f9a6600598bc65ec20400
 005b320f	CTCInventoryTrade::`scalar_deleting_destructor'	28	568bf1e831bafefff644240801740756e898b76400598bc65ec20400
 005c18ef	std::vector<CCharString>::`scalar deleting destructor'	28	568bf1e8a935e5fff644240801740756e8b8d06300598bc65ec20400
-005c1f03	_global::ScalarDeletingDtor_005c1f03	28	568bf1e825fffffff644240801740756e8a4ca6300598bc65ec20400
+005c1f03	std::vector<NInventory::CItem>::`scalar deleting destructor'	28	568bf1e825fffffff644240801740756e8a4ca6300598bc65ec20400
 005c297a	_global::ScalarDeletingDtor_005c297a	28	568bf1e8b7fdfffff644240801740756e82dc06300598bc65ec20400
 005c2d16	NInventory::CTCInventoryBase::`scalar_deleting_destructor'	28	568bf1e882d3fffff644240801740756e891bc6300598bc65ec20400
 005cc512	CTCInventoryWeapons::`scalar_deleting_destructor'	28	568bf1e8d674fffff644240801740756e895246300598bc65ec20400

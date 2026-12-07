@@ -36,6 +36,9 @@
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
 #define FABLE_RETAIL_CQUESTMANAGER
+// F40-1 (agent DEF42, 2026-12-07): ~vector<NInventory::CItem> declared as an explicit specialization (out of line at 0x005C1E30, as
+//   retail's NInventory TUs call it), so this TU no longer defines the expanded pick-any ~vector / __destroy_aux<CItem> / ??_GCItem copies
+//   that read NEQ at 0x005C1E30 / 0x005C18C6 / 0x005C1390. Leaf bytes unchanged (symeq-identical to the previous source's).
 #define FABLE_RETAIL_CTCQUESTCARD
 #define FABLE_RETAIL_CTCQUESTCARD_ACCESSORS
 #define FABLE_RETAIL_CTCQUESTCARD_STATGETINTERFACETYPE
@@ -62,6 +65,9 @@
 #include "engine/CQuestManager.h"
 #include "engine/NInventory_CTCInventoryBase.h"
 #include "engine/CTCInventoryQuests.h"
+namespace std {
+template<> vector<NInventory::CItem>::~vector();
+}
 
 void CTCInventoryQuests::InitialiseQuestCardList()
 {

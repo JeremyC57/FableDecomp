@@ -1,0 +1,11 @@
+# vland --recheck-landed, overlay none; HEAD = worktree source
+## head_ns
+005c1f03   WARN RELOC_NAME: ?AutoTinyScalarDestructor_005c1e30@@YIXPAX@Z -> 005c1e30 labelled 'std::vector<NInventory::CItem>::~vector'
+005c1f03   RELOCATION_MATCH PASS   ScalarDeletingDtor_005c1f03
+## head_st
+005c1f03   WARN RELOC_NAME: ?AutoTinyScalarDestructor_005c1e30@@YIXPAX@Z -> 005c1e30 labelled 'std::vector<NInventory::CItem>::~vector'
+005c1f03   RELOCATION_MATCH PASS   ScalarDeletingDtor_005c1f03
+## new_ns
+005c1f03   RELOCATION_MATCH PASS   ScalarDeletingDtor_005c1f03
+## new_st
+005c1f03   RELOCATION_MATCH PASS   ScalarDeletingDtor_005c1f03

@@ -6249,7 +6249,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8248	land1011cd	0056dbf0	??$__destroy_aux@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@YIXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@0ABU__false_type@0@@Z	closed	
 8249	land1011cd	005c0df0	??$__uninitialized_copy@PAVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z	closed	
 8250	land1011cd	005c0e1b	??$__uninitialized_fill_n@PAVCItem@NInventory@@IV12@@std@@YIPAVCItem@NInventory@@PAV12@IABV12@ABU__false_type@0@@Z	partial	?FableUmove_construct_005c1140@@YGXPAUFableUmoveElem_005c1140@@PAD@Z
-8251	land1011cd	005c10cc	??$__uninitialized_copy@PBVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABU__false_type@0@@Z	partial	?UninitCopy_005c10cc@@YIPAUSElement20_005c140e@@PAU1@00ABUSScalarTag@@@Z || ?__uninitialized_copy@@YIPAUCInvItem@@PBU1@0PAU1@ABU__false_type@@@Z
+8251	land1011cd	005c10cc	??$__uninitialized_copy@PBVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PBV12@0PAV12@ABU__false_type@0@@Z	partial	?UninitCopy_005c10cc@@YIPAUSElement20_005c140e@@PAU1@00ABUSScalarTag@@@Z
 8252	land1011cd	005f7a1d	??$__uninitialized_fill_n@PAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@IV1@@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@IABV1@ABU__false_type@0@@Z	closed	
 8253	land1011cd	005f9379	??$__uninitialized_fill_n@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@IU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PAU10@IABU10@ABU__false_type@0@@Z	partial	?FableUmove_construct_005f9a29@@YGXPAUFableUmoveElem_005f9a29@@PAD@Z
 8254	land1011cd	00612860	??$__uninitialized_fill_n@PAVC2DCoordI@@IV1@@std@@YIPAVC2DCoordI@@PAV1@IABV1@ABU__false_type@0@@Z	partial	?FableUmove_construct_0065571a@@YGXPAUFableUmoveElem_0065571a@@PAD@Z
@@ -10814,7 +10814,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13694	nf409	004e25f1	??1CObjectAugmentationParticleSet@@QAE@XZ	closed	
 13695	nf409	004e7772	?_M_erase@?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@2@@Z	closed	
 13696	nf409	005c1390	??_GCItem@NInventory@@QAEPAXI@Z	closed	
-13697	nf409	005c18c6	??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z	partial	?DestroyRange20@@YIXPAUSRecord20@@0PAUCRetailAllocator20@@@Z || ?Destroy_range_flash@@YIXPAUCFlash@@0PAUAllocTag@@@Z || ?__destroy_aux@@YIXPAUCInvItem@@0ABU__false_type@@@Z
+13697	nf409	005c18c6	??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z	partial	?DestroyRange20@@YIXPAUSRecord20@@0PAUCRetailAllocator20@@@Z || ?Destroy_range_flash@@YIXPAUCFlash@@0PAUAllocTag@@@Z
 13698	nf409	00656ead	??_GCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@QAEPAXI@Z	closed	
 13699	nf409	00657016	?DeleteData@?$CCountedPointer@VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@@SIXPAX@Z	open	?Destroy_00657016@@YIXPAX@Z
 13700	nf409	00657138	??0?$CCountedPointer@VCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@@QAE@PAVCQuestInfoElementCounterList@CDrawQuestInfo@NPlayerGui@@@Z	closed	
@@ -11215,4 +11215,4 @@ line	tag	address	correct_symbol	status	other_spellings
 14215	PRIORITY def39	005bfa44	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@ABEXAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@_N@Z	closed	
 14216	PRIORITY def39	0137ee78	?ItemIndex@CInputProcessQuickAccessItems@@0JA	closed	
 14220	PRIORITY def40	005bfa8e	?ConfiscateAllItems@CTCInventoryBase@NInventory@@QAEXXZ	partial	?ConfiscateAllItems@InventoryMethods@@QAEXXZ || ?DoIt@@YIXPAX@Z
-14231	PRIORITY def41	0057a28b	??_G	no_binding	
+14231	PRIORITY def42	0057a28b	??_G	no_binding	

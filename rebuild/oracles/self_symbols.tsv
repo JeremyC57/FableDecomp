@@ -5900,7 +5900,7 @@ address	symbol	status	leaf_given
 005c2929	?UninitCopy_CElement44_005c2086_005c2929@@YIPAUCElement44_005c2086@@PAU1@00UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitCopy_CElement44_005c2086_005c2929
 005c2954	?UninitFillN_CElement44_005c2086_005c2954@@YIPAUCElement44_005c2086@@PAU1@KABU1@UCRetailAllocator@@@Z	RELOCATION_MATCH	UninitFillN_CElement44_005c2086_005c2954
 005c2996	?PushBack_CElement20_005c08e6_005c2996@CRetailVector_CElement20_005c08e6@@QAEXABUCElement20_005c08e6@@@Z	RELOCATION_MATCH	PushBack_CElement20_005c08e6_005c2996
-005c29ce	?Reset@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@V?$vector@VCItem@NInventory@@
+005c29ce	?Reset@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXPAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
 005c2a13	?resize@CRetailVector_elem20@@QAEXKABUSElement20@@@Z	RELOCATION_MATCH	resize
 005c2a5c	?ClearEntry@CSoundPairTable_005c2a5c@@QAEXJ@Z	RELOCATION_MATCH	ClearEntry
 005c2aa9	?resize@?$vector@VCItem@NInventory@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@
@@ -29345,3 +29345,6 @@ address	symbol	status	leaf_given
 00908d80	?IsValid@CCombatSequenceWhisperAttackBigCombo@@UBE_NXZ	MATCH	?IsValid@CCombatSequenceWhisperAttackBigCombo@@UBE_NXZ
 00908d90	?IsValid@CCombatSequenceWhisperAttack360@@UBE_NXZ	MATCH	?IsValid@CCombatSequenceWhisperAttack360@@UBE_NXZ
 00908140	?GetEffectName@CCreatureAction_TrollProjectileAttack@@MBE_NAAVCCharString@@@Z	RELOCATION_MATCH	?GetEffectName@CCreatureAction_TrollProjectileAttack@@MBE_NAAVCCharString@@@Z
+005bf9e3	?InitialActivate@CTCInventoryBase@NInventory@@UAEXXZ	RELOCATION_MATCH	?InitialActivate@CTCInventoryBase@NInventory@@UAEXXZ
+00621a20	?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ	RELOCATION_MATCH	?InitialiseQuestCardList@CTCInventoryQuests@@QAEXXZ
+005c1f03	??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z	RELOCATION_MATCH	??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z

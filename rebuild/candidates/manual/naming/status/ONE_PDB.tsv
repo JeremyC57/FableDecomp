@@ -1711,6 +1711,7 @@ address	set	witnessed_by_other_row	symbol
 00624520	fablewin	n	??0?$map@PAVCThing@@PAVCComponent@NUISystem@@U?$less@PAVCThing@@@std@@V?$allocator@U?$pair@QAVCThing@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ
 00624da0	fablewin	n	?OnChangeCategory@CTCInventoryQuests@@UAEXXZ
 00624db0	fablewin	n	?IsComponentSerialisable@CTCInventoryQuests@@UBE_NXZ
+006255b0	fablewin	y	??4CCategory@NInventory@@QAEAAV01@ABV01@@Z
 00625730	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EStateChangeType@NUISystem@@@@QAEXAAVCMemoryDataInputStream@@AAW4EStateChangeType@NUISystem@@@Z
 00628e80	fablewin	n	?GetUHUGE@CGameEventDataPackage@@QAE_KXZ
 00628ee0	fablewin	y	??1CCreatureAction_GiveItemToThing@@UAE@XZ

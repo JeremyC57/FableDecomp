@@ -1,0 +1,42 @@
+# carrier census (gen/census.py, VC7.1, catalog flags) over 1,703 landed rows: every row naming CItem, or including (directly or through another header) a header that names CItem; 0 CLFAIL
+# symbols (index):
+     0	??1?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ
+     1	?DeleteData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@SIXPAX@Z
+     2	??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z
+     3	?ReleaseData@?$CCountedPointer@V?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@@QAEXXZ
+     4	??_GCItem@NInventory@@QAEPAXI@Z
+     5	??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z
+     6	?DeleteData@?$CCountedPointer@V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@@SIXPAX@Z
+     7	??_G?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAXI@Z
+     8	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+# carriers at HEAD (rowfile, symbol indexes); 14 more rows carry only symbol 8 (~vector<CCharString>), not listed
+00/5b/NInventoryCTCInventoryBase_InitialActivate_005bf9e3.cpp	0 1 2 6 7 8
+00/5b/NInventoryCTCInventoryBase_ReturnAllConfiscatedItems_005bf91a.cpp	4 5
+00/5b/NInventoryCTCInventoryBase_RemoveAllConfiscatedItems_005bf969.cpp	4 5
+00/62/CTCInventoryQuests_InitialiseQuestCardList_00621a20.cpp	0 4 5
+00/5c/CCountedPointerstdvectorNInventoryCItemstdallocatorNInventoryCItem_operator_005c07e4.cpp	3
+00/5c/CTCMapwho_OnDie_005c281c.cpp	1 2
+00/5c/stdvector_erase_005c1ecc.cpp	4 5
+00/5c/CActiveFile_OnReadFinished_005c1e30.cpp	0
+00/5c/CLandscapeBackgroundPatch_vectordeletingdestructor_005c1390.cpp	4
+00/5c/CCountedPointerstdvectorNInventoryCItemstdallocatorNInventoryCItem_ReleaseData_005c0511.cpp	3
+00/5c/CCountedPointer_Reset_005c29ce.cpp	1 3
+# symbol 2 (??_G vector<NInventory::CItem>, vg's self) symeq per carrier v vg's leaf
+45d622aa5953 insns=11 005c1f03.obj
+45d622aa5953 insns=11 005bf9e3.obj
+45d622aa5953 insns=11 005c29ce.obj
+45d622aa5953 insns=11 CTCMapwho_OnDie_005c281c.obj
+ceddea256287 insns=16 NInventoryCTCInventoryBase_InitialActivate_005bf9e3.obj
+#   order: vg leaf 005c1f03, tc 005bf9e3, tc 005c29ce, HEAD 005c281c (vb), HEAD 005bf9e3 (the F41-2 copy tc replaces)
+# symbol 1 (DeleteData) symeq: tc 005bf9e3, tc 005c29ce, HEAD 005c281c (the self), HEAD 005c29ce, HEAD 005bf9e3
+bff54bc11ef5 insns=10 005bf9e3.obj
+bff54bc11ef5 insns=10 005c29ce.obj
+bff54bc11ef5 insns=10 CTCMapwho_OnDie_005c281c.obj
+eaeaf85e8fca insns=4 CCountedPointer_Reset_005c29ce.obj
+e0529de428b1 insns=5 NInventoryCTCInventoryBase_InitialActivate_005bf9e3.obj
+# symbols 3 / 4 / 5 carriers 005bf91a / 005bf969 / 005c1ecc / 005c07e4: pk_all EQ on every copy except 005c1ecc's unrelated ReleaseData<CPerItemData> (pre-existing NEQ at 005c04bf); 00621a20's 4 / 5 copies go with runs/tq
+# scope notes: the seed excluded stlport/fable_containers.h. Its only CItem mention is a comment (line 504, an NF416 opt-in note); it declares no
+#   NInventory::CItem, so a TU can only instantiate these symbols by naming CItem itself or including a CItem-naming header, which the list covers.
+# 0x00621C80 / 0x00621720 (CTCInventoryQuests, same ResetCategoryList as 0x00621A20) are in the 1,703 and carry none of the nine symbols.
+# table witnesses: every reloc_bindings.tsv line witnessed by 005bf9e3 (1) / 005c29ce (2) / 00621a20 (3) is still a relocation of the new
+#   object (llvm-objdump -r); no line loses its emitter, so tc / tq need no rewitness or delete.

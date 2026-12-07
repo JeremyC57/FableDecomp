@@ -1,0 +1,2 @@
+# trkrun tc then vg: the sum (tc 0 + vg 1)
+005c1f03	standin	agree_pdb
