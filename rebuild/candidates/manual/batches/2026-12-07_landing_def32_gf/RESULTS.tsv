@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0041e6d3	ACCEPT	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?Action@CManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	respell of 0x013B8AA8 ?GForceProcessing@CMenuEntry@NUISystem@@2_NA -> @@1_NA (Ego_d, protected static) via FABLE_RETAIL_CMENUENTRY_GFORCEPROCESSING; non-strict RELOCATION_MATCH PASS as HEAD (strict HEADER_POLICY as HEAD: row-local models, HEAD debt); warnings, pk, relsym, vtgate2 identical to HEAD
+0053d200	ACCEPT	?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z	?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z	respell of 0x013B8AA8 to ?GForceProcessing@CMenuEntry@NUISystem@@1_NA (Ego_d, protected static); strict headers + leaf RELOCATION_MATCH PASS; pk 0 NEQ

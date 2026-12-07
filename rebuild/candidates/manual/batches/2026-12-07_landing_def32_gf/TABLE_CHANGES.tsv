@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GForceProcessing@CMenuEntry@NUISystem@@1_NA	013b8aa8	0041e6d3	Ego_d.pdb protected static bool of NUISystem::CMenuEntry (ghidra_out/egod_carved_names.tsv PUB32, one PDB; next to ?GLastInputTime@CMenuEntry@NUISystem@@1NA 0x013B8AA0); emitted undefined by CManager::Action 0x0041E6D3 (through the inline GSetForceProcessing) and CMenuEntry::ProcessEvent 0x0053D200 once they define FABLE_RETAIL_CMENUENTRY_GFORCEPROCESSING
+delete	?GForceProcessing@CMenuEntry@NUISystem@@2_NA	013b8aa8	0041e6d3	the public spelling of the same static (the ACTION opt-in); census (objects of all 52 landed includers of engine/NUISystem_CMenuEntry.h): only HEAD 0x0041E6D3 and 0x0053D200 emit it, both in this run; no landed source or test spells @@2_NA

@@ -70,6 +70,7 @@
 #define FABLE_RETAIL_C2DEXTENTSI_FORCEINLINE_CTOR
 #define FABLE_RETAIL_CSURFACE_FORCEINLINE_DTOR
 #define FABLE_RETAIL_CMENUENTRY_ACTION
+#define FABLE_RETAIL_CMENUENTRY_GFORCEPROCESSING   // respell (agent DEF32): 0x013B8AA8 is Ego_d.pdb ?GForceProcessing@CMenuEntry@NUISystem@@1_NA (protected static, one PDB); stored here only through the inline GSetForceProcessing; was the public `2_NA`
 #define FABLE_RETAIL_CSPRITE_PUBLIC_TEXTURE
 #define FABLE_RETAIL_CTEXTURE
 #define FABLE_RETAIL_CTEXTURE_SIZED

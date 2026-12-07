@@ -6845,7 +6845,6 @@ T3	RTTI names ??_ECCombatAbilityProjectileAttackData@@UAEPAXI@Z	CCombatAbilityDa
 T3	emit ?Copy@CCombatAbilityBlockUnarmedAttackDef@@UAEXPBVCDefClassBase@@@Z	CCombatAbilityFlourishCounterAttackDef	1	1	engine/CCombatAbilityFlourishCounterAttackDef.h	00463bdb
 T3	emit ?Copy@CCombatAbilityFlourishCounterAttackDef@@UAEXPBVCDefClassBase@@@Z	CCombatAbilityFlourishCounterAttackDef_Methods	1	1		00453ed2
 T3	emit ?Copy@CCombatAbilityGetHitCounterAttackDef@@UAEXPBVCDefClassBase@@@Z	CCombatAbilityGetHitCounterAttackDef	1	1	engine/CCombatAbilityGetHitCounterAttackDef.h	00453f3f
-T3	emit ?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	CCombatActionBase	1	1	engine/CCombatActionBase.h	00857d10
 T3	emit ?Clone@CCombatAction_GenericResponseToDrain@@UBEPAVCCreatureActionBase@@XZ	CCombatAction_GenericResponseToDrain	1	1	engine/CCombatAction_GenericResponseToDrain.h	0066a880
 T3	emit ?Clone@CCombatAction_GenericStrikeResponse@@EBEPAVCCreatureActionBase@@XZ	CCombatAction_GenericStrikeResponse	1	1	engine/CCombatAction_GenericStrikeResponse.h	00868500
 T3	emit ?SetHitter@CCombatAction_GenericStrikeResponseBase@@UAEXABVCThing@@@Z	CCombatAction_GenericStrikeResponseBase	1	1	engine/CCombatAction_GenericStrikeResponseBase.h	006f5720

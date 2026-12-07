@@ -10631,7 +10631,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13471	nf323	008565b0	?GetAnimationIndex@CCombatActionBase@@UBEJXZ	closed	
 13472	nf323	008571a0	?GetAnimationTransitionInTime@CCombatActionBase@@UBEJXZ	closed	
 13473	nf323	00865a80	?GetAnimationTransitionInTime@CCreatureAction_BeDazed@@UBEJXZ	closed	
-13474	nf323	00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	open	GetWeaponTrailUsedInStrikeAction
+13474	nf323	00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	closed	
 13475	nf323	008546a0	?Initialise@CCreatureAction_SpiritReturnToHero@@UAEXXZ	closed	
 13476	nf323	00856240	?InitialiseActionMovement@CCombatActionBase@@MAEXXZ	closed	
 13477	nf323	00856170	?IsActionReadyForInterruption@CCombatActionBase@@UBE_NXZ	closed	
@@ -11113,7 +11113,7 @@ line	tag	address	correct_symbol	status	other_spellings
 14010	PRIORITY def11	008562e0	?IsVitalStrike@CCombatActionBase@@MBE_NXZ	closed	
 14011	PRIORITY def11	008562f0	?IsUsingAnimationMovement@CCombatActionBase@@MBE_NXZ	closed	
 14012	PRIORITY def11	00856300	?IsMovementUsingPhysics@CCombatActionBase@@MBE_NXZ	closed	
-14013	PRIORITY def11	00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@XZ	open	GetWeaponTrailUsedInStrikeAction
+14013	PRIORITY def11	00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@XZ	open	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z
 14014	PRIORITY def11	006a08f0	??_GCCreatureAction_SheatheItemToInventory@@UAEPAXI@Z	closed	
 14016	PRIORITY def11	006924b0	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z	partial	?GetAnimationFromName@@YIABVCAnimationEntry@@PAVCThingCreatureBase@@ABVCCharString@@@Z
 14017	PRIORITY def11	00668610	?DeleteData@?$CCountedPointer@VCCreatureActionBase@@@@SIXPAX@Z	closed	
@@ -11196,13 +11196,13 @@ line	tag	address	correct_symbol	status	other_spellings
 14148	PRIORITY beh32	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
 14149	PRIORITY beh33	0093e2d0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
 14150	PRIORITY beh32	006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	closed	
-14151	PRIORITY beh38	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
+14151	PRIORITY beh39	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
 14154	PRIORITY beh34	006621a0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	closed	
 14155	PRIORITY beh34	0084af30	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	closed	
 14156	PRIORITY beh34	005d9050	?GetMaxNumberOfItems@CTCInventoryItem@@...	open	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ
 14157	PRIORITY beh35	0093e5e0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	open	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
 14161	PRIORITY beh36	00858cc0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	open	?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
-14163	PRIORITY beh38	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
-14164	PRIORITY beh38	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
+14163	PRIORITY beh39	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
+14164	PRIORITY beh39	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
 14168	PRIORITY beh37	00669230	?SetKiller@CThingDeadCreature	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
 14170	PRIORITY beh37	006e0de0	?Detach@CTCDParticleEmitter@@QAEXXZ	closed	

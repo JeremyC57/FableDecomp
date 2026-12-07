@@ -1768,3 +1768,4 @@ date	account	item	kind	status	note
 2026-12-07	A	BEH37 runs uVE uDT uWC (VersusEnemyBase::OnActivate, Detach / ClearAttachments access unit, WaspQueenDie::Clone); uSK held	naming	done	agent finished; coordinator lands
 2026-12-07	A	DEF31 runs gl dm (CMenuEntry::GLastInputTime unit with GoForward / GoBackwards, CTCInventory::DeleteMenuComponents)	naming	done	agent finished; coordinator lands
 2026-12-07	A	BEH38 run uWT (CCombatActionBase::GetWeaponTrailUsedInStrikeAction onto the PDB for_each spelling)	naming	done	agent finished; coordinator lands
+2026-12-07	A	DEF32 run gf (CMenuEntry::GForceProcessing protected respell, g_MenuTimer extern removed); he held (R32-2)	naming	done	agent finished; coordinator lands

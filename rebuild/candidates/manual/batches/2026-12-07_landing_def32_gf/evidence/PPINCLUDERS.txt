@@ -1,0 +1,5 @@
+DIFF /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF32/rebuild/src/compiled/00/53/NUISystemCMenuEntry_GoForward_0053d720.cpp
+DIFF /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF32/rebuild/src/compiled/00/53/NUISystemCMenuEntry_vfunc156_0053ddd0.cpp
+DIFF /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF32/rebuild/src/compiled/00/53/NUISystemCMenuEntry_ProcessEvent_0053d200.cpp
+engine/NUISystem_CMenuEntry.h: headers-in-closure=1 includer rows=52 differing=3
+test same

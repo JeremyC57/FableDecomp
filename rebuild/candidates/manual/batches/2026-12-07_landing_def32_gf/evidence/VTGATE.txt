@@ -1,0 +1,5 @@
+0053d200.obj	vftables=0	slots=0	UNBOUND=0
+0041e6d3.obj	vftables=3	slots=5	UNBOUND=3
+   UNBOUND ??_7CAnimFilterBase@@6B@ slot 0 ?Accept@CAnimFilterBase@@UBE_NPBVCAnimationEntry@@@Z
+   UNBOUND ??_7CAnimFilterBase@@6B@ slot 1 ?Clone@CAnimFilterBase@@UBEPAV1@XZ
+   UNBOUND ??_7CAnimFilterNoGroup@@6B@ slot 0 ?Accept@CAnimFilterNoGroup@@UBE_NPBVCAnimationEntry@@@Z

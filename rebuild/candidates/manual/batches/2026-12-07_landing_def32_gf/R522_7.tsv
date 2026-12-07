@@ -1,0 +1,3 @@
+address	note
+0041e6d3	run gf: in-place respell of the 0x013B8AA8 static (public CMenuEntry::GForceProcessing @@2_NA -> the protected @@1_NA, Ego_d): access only, through the add-only header opt-in FABLE_RETAIL_CMENUENTRY_GFORCEPROCESSING (one #define); no model change
+0053d200	run gf: the same respell (one #define + a comment); no model change

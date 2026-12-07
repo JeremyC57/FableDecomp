@@ -1,0 +1,6 @@
+address	name	reason	next step
+0047e07f	CTCInGameMenu::~CTCInGameMenu (campaign run 4)	not attempted (context): needs a full engine/CTCInGameMenu.h retail-layout variant (granted, add-only); ~CTCInGameMenu is user-declared in both PDBs (public virtual), so it stores its vtable as retail does	next agent: the variant + port (row comment lists every member and callee)
+0056be00 / 00625ed0	CTCBoastUI::GlobalUpdate / CTCQuickAccessMenu::GlobalUpdate (campaign run 5)	not attempted (context)	full ports (landing def27_lr R27-3; held_r4_r5)
+006d8b00 / 006d6330 / 006d8ca0	CTCHeroExperience slot owners with made-up selves	not in scope (found by run he vtgate2)	port onto engine/CTCHeroExperience.h MEMBER_TYPES (NAME_FIXES)
+0062a180 / 0062d3d0 / 0062bb70 / 0062b8e0 / 0062ae50	CWorld rows	CWorld.h is the BEH lane's	after BEH38
+0056fc5d	CTCInventoryExperience::GlobalUpdate	not attempted (carried from DEF31): its row-local CPickupList model is the CList SaveState / RestoreState slot types; it does not bind 0x0053C965	a port onto NUISystem_CList.h / NUISystem_CListState.h (DEF set)

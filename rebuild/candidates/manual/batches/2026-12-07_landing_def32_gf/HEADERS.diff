@@ -1,0 +1,51 @@
+--- engine/NUISystem_CMenuEntry.h	2026-12-07 03:49:12.570518517 +0000
++++ engine/NUISystem_CMenuEntry.h	2026-12-07 03:54:51.549440693 +0000
+@@ -13,12 +13,6 @@
+ #if defined(FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS) && !defined(FABLE_RETAIL_CMENUENTRY_GETACTIONS)
+ #error "FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS (slots 155 / 156) needs FABLE_RETAIL_CMENUENTRY_GETACTIONS (slot 154)"
+ #endif
+-#ifdef FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS
+-// Opt-in (agent DEF30): the double at 0x013B8AA0, the time of the last menu-entry action (GoForward 0x0053D720 / GoBackwards
+-// 0x0053DDD0 store GFGetTime() there; ProcessEvent 0x0053D200 waits InputDelay after it). No PDB name set has it (likely a file static of
+-// ui_menu_entry.cpp); g_MenuTimer is the spelling the landed GoForward row 0x0053D720 already binds (descriptive, DESCRIPTIVE_NAMES).
+-extern double g_MenuTimer;                                              // 0x013B8AA0
+-#endif
+ #if defined(FABLE_RETAIL_CMENUENTRY_GETACTIONS) && !(defined(FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS) && defined(FABLE_RETAIL_CMENUENTRY_ACTIONLISTS))
+ #error "FABLE_RETAIL_CMENUENTRY_GETACTIONS (slot 154) needs FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS + FABLE_RETAIL_CMENUENTRY_ACTIONLISTS (slots 150-153)"
+ #endif
+@@ -56,10 +50,14 @@
+     // inline in retail (LOAD_WEAPON_MENU_ENTRY_NAME 0x004242A8 tests +0x198 in place), and ?GSetForceProcessing@CMenuEntry@NUISystem@@SIX_N@Z,
+     // inline in retail (WIELD 0x0041E7A6 / SCROLL_PHOTO_UP 0x00426571 store the byte 0x013B8AA8 in place). The static's own name is
+     // not in the name sets (GForceProcessing is descriptive). No layout change.
++    // (Agent DEF32: it is: Ego_d.pdb ?GForceProcessing@CMenuEntry@NUISystem@@1_NA, a protected static; FABLE_RETAIL_CMENUENTRY_GFORCEPROCESSING
++    // below declares it there, and this public declaration stays only for includers that do not define that macro.)
+     bool IsMenuEntryAvailable() const { return IsAvailable; }
+     static void FABLE_FASTCALL GSetForceProcessing(bool force) { GForceProcessing = force; }
++#ifndef FABLE_RETAIL_CMENUENTRY_GFORCEPROCESSING
+     static bool GForceProcessing;                                   // 0x013B8AA8
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS
+     // Retail opt-in (chunk 890, row 0x0056AD40 CTCBoastUI::Activate): the first two virtuals CMenuEntry introduces after CClickable's
+     // last slot (149 OnRightUnclicked), in vtable order (rtti-vtables CMenuEntry 0x0124662C: slot 150 0x0053DCD0, 151 0x0053DD50;
+@@ -127,10 +125,18 @@
+     // Opt-in (agent DEF31, rows 0x0053D720 GoForward / 0x0053DDD0 GoBackwards / 0x0053D200 ProcessEvent): the double at 0x013B8AA0,
+     // Ego_d.pdb ?GLastInputTime@CMenuEntry@NUISystem@@1NA (protected static; ghidra_out/egod_carved_names.tsv, one PDB), next to the
+     // CMenuEntry static GForceProcessing 0x013B8AA8. GoForward / GoBackwards store GFGetTime() there (`fstp qword ptr ds:13B8AA0h`),
+-    // ProcessEvent waits InputDelay after it. Static: no layout change. (Replaces the descriptive extern g_MenuTimer above for rows
+-    // that define this macro.)
++    // ProcessEvent waits InputDelay after it. Static: no layout change. (It replaced DEF30's descriptive extern g_MenuTimer, which agent
++    // DEF32 removed once no landed row used it.)
+     static double GLastInputTime;                                   // 0x013B8AA0
+ #endif
++#ifdef FABLE_RETAIL_CMENUENTRY_GFORCEPROCESSING
++    // Opt-in (agent DEF32, rows 0x0041E6D3 CManager::Action / 0x0053D200 CMenuEntry::ProcessEvent): the bool at 0x013B8AA8 with its retail
++    // access, Ego_d.pdb ?GForceProcessing@CMenuEntry@NUISystem@@1_NA (protected static; ghidra_out/egod_carved_names.tsv PUB32, one PDB),
++    // next to GLastInputTime 0x013B8AA0. ProcessEvent reads it (skips the input delay); non-members store it only through the inline public
++    // GSetForceProcessing (FableWin.pdb ?GSetForceProcessing@CMenuEntry@NUISystem@@SIX_N@Z, FABLE_RETAIL_CMENUENTRY_ACTION), which is why
++    // the protected access compiles in CManager::Action. Replaces the public declaration in the ACTION block. Static: no layout change.
++    static bool GForceProcessing;                                   // 0x013B8AA8
++#endif
+ };
+ }
+ FABLE_STATIC_ASSERT_AT(90, sizeof(NUISystem::CMenuEntry) == 0x1bc);

@@ -15,6 +15,8 @@
 //   and copies it to ecx where retail loads ecx (two spellings tried, held/pe1 / pe2).
 // Respell (agent DEF31): 0x013B8AA0 is Ego_d.pdb ?GLastInputTime@CMenuEntry@NUISystem@@1NA (protected static double; one PDB), for the
 //   descriptive g_MenuTimer; one unit with GoForward 0x0053D720 and GoBackwards 0x0053DDD0 (FABLE_RETAIL_CMENUENTRY_GLASTINPUTTIME).
+// Respell (agent DEF32): 0x013B8AA8 is Ego_d.pdb ?GForceProcessing@CMenuEntry@NUISystem@@1_NA (protected static bool; one PDB), for the
+//   public `2_NA` the ACTION opt-in declared; one unit with its other binder CManager::Action 0x0041E6D3 (FABLE_RETAIL_CMENUENTRY_GFORCEPROCESSING).
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
@@ -30,6 +32,7 @@
 #define FABLE_RETAIL_CMENUENTRY_GETACTIONS
 #define FABLE_RETAIL_CMENUENTRY_GOFORWARD_BACKWARDS
 #define FABLE_RETAIL_CMENUENTRY_GLASTINPUTTIME
+#define FABLE_RETAIL_CMENUENTRY_GFORCEPROCESSING
 #include "engine/CDefPointer.h"
 #include "engine/C2DVector.h"
 #include "engine/GFGetTime.h"

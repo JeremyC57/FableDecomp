@@ -1,0 +1,3 @@
+address	from	to	why
+0053c965	split_unknown	agree_std	the made-up ??1CPickupList@@QAE@XZ (only HEAD 0x006DB7E0 emitted it) is deleted; the one bound name is the STLport ~_List_base<pair<long,long> >
+006da9a0	split_unknown	agree_std	the made-up ??1CAttackHistoryList@@QAE@XZ is deleted; the self and the binder both spell the STLport ~_List_base<pair<EDamageAttribute,long> >

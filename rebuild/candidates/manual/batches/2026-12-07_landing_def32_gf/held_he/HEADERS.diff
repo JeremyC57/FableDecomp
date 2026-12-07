@@ -1,0 +1,40 @@
+--- engine/CTCHeroExperience.h	2026-12-07 03:49:12.542518515 +0000
++++ engine/CTCHeroExperience.h	2026-12-07 04:07:45.616510926 +0000
+@@ -34,6 +34,10 @@
+ #include "engine/CHeroStatsDef.h"
+ #include "stlport/fable_containers.h"
+ #endif
++#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_MEMBER_TYPES
++#include "engine/EDamageAttribute.h"
++#include "stlport/fable_containers.h"
++#endif
+ #ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_MULTISTRIKE
+ #include "engine/CComboMultiplierData.h"
+ #include "engine/CWorld.h"
+@@ -223,8 +227,25 @@
+ public: virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+ public: virtual void Copy(const CTCBase &);
+ protected: virtual void OnSerialise(CPersistContext &,bool);
++#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_CTOR_IMPLICIT_DTOR
++// Opt-in (agent DEF32, rows 0x006D7170 CTCHeroExperience::CTCHeroExperience / 0x006DB7E0 ~CTCHeroExperience; R1 "the way retail does"):
++// the constructor Ego_r.pdb / FableWin.pdb ??0CTCHeroExperience@@QAE@AAVCThing@@@Z (public, user-declared), and NO destructor declaration:
++// both PDBs' type records mark ~CTCHeroExperience `public virtual compiler-generated` (Ego_r / FableWin LF_ONEMETHOD), and retail's
++// 0x006DB7E0 is that implicit destructor (no vtable store; a user-declared one stores 0x0125F6C4 first). The TU that defines the
++// constructor emits the vtable 0x0125F6C4, ??_G 0x006DB7C0 and the implicit ??1CTCHeroExperience@@UAE@XZ as retail's tc_hero_experience.obj.
++public: CTCHeroExperience(CThing& parent);                               // 0x006D7170
++#else
+ public: virtual ~CTCHeroExperience();
+-#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_MULTISTRIKE
++#endif
++#if defined(FABLE_RETAIL_CTCHEROEXPERIENCE_MEMBER_TYPES)
++// Opt-in (agent DEF32, row 0x006DB7E0 ~CTCHeroExperience): every member with its Ego_r.pdb type (ghidra_out/struct_layouts_egor.tsv
++// CTCHeroExperience) on the retail STLport containers (vector 12 bytes, list 4): StatExperiencePoints / TrainableStatLevels /
++// ExperienceSpentOnStats std::vector<long> (+0x18 / +0x24 / +0x44), Pickups std::list<std::pair<long,long> > (+0x40), AttackHistory
++// std::list<std::pair<EDamageAttribute,long> > (+0x50), the three CDefPointer<const ...Def> (+0x54..+0x5C), so the destructor's implicit
++// member destructors are the real ones (retail calls ~_List_base 0x006DA9A0 / 0x0053C965). Same offsets and size as the other variants;
++// takes precedence over them. Needs FABLE_RETAIL_STLP_LIST (the list layout) before stlport/fable_containers.h.
++private:long FishingLevel,TotalExperiencePoints,ExperiencePointsAvailableToSpend;std::vector<long> StatExperiencePoints,TrainableStatLevels;float ExperienceMultiplierParam,LastExperienceMultiplierParam;long ExperienceAttenuationTimer;bool AbleToGainExperience;std::list<std::pair<long,long> > Pickups;std::vector<long> ExperienceSpentOnStats;std::list<std::pair<EDamageAttribute,long> > AttackHistory;CDefPointer<const CHeroExperienceDef> PDef;CDefPointer<const CHeroCombatDef> PHeroCombatDef;CDefPointer<const CHeroStatsDef> PHeroStatsDef;
++#elif defined(FABLE_RETAIL_CTCHEROEXPERIENCE_MULTISTRIKE)
+ private:long FishingLevel,TotalExperiencePoints,ExperiencePointsAvailableToSpend;unsigned char StatExperiencePoints[12],TrainableStatLevels[12];float ExperienceMultiplierParam,LastExperienceMultiplierParam;long ExperienceAttenuationTimer;bool AbleToGainExperience;unsigned long Pickups;unsigned char ExperienceSpentOnStats[12];std::list<std::pair<EDamageAttribute,long> > AttackHistory;CDefPointer<const CHeroExperienceDef> PDef;CDefPointer<const CHeroCombatDef> PHeroCombatDef;CDefPointer<const CHeroStatsDef> PHeroStatsDef;
+ #elif defined(FABLE_RETAIL_CTCHEROEXPERIENCE_BLOCK_THRESHOLDS)
+ private:long FishingLevel,TotalExperiencePoints,ExperiencePointsAvailableToSpend;std::vector<long> StatExperiencePoints,TrainableStatLevels;float ExperienceMultiplierParam,LastExperienceMultiplierParam;long ExperienceAttenuationTimer;bool AbleToGainExperience;unsigned long Pickups;unsigned char ExperienceSpentOnStats[12];unsigned long AttackHistory;CDefPointer<const CHeroExperienceDef> PDef;CDefPointer<const CHeroCombatDef> PHeroCombatDef;CDefPointer<const CHeroStatsDef> PHeroStatsDef;

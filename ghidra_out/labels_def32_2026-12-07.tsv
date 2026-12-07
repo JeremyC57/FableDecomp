@@ -1,0 +1,4 @@
+address	name	evidence
+0041e6d3	NUISystem::CManager::Action	Landed self (PDB), landing_def32_gf
+0053d200	NUISystem::CMenuEntry::ProcessEvent	Landed self (PDB), landing_def32_gf
+013b8aa8	NUISystem::CMenuEntry::GForceProcessing	Landed binding (Ego_d, one PDB set; protected static), landing_def32_gf
