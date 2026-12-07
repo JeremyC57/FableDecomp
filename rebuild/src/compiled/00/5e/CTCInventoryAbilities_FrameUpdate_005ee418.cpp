@@ -1,5 +1,9 @@
 // CTCInventoryAbilities::FrameUpdate() -- once the inventory is closed and nothing blocks it, gives the pending abilities tutorial through the hero component
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCInventoryAbilities@@UAEXXZ
+// Respell (agent DEF38, 2026-12-07, R37-1): the self is the Ego_r.pdb + FableWin.pdb ?FrameUpdate@CTCInventoryAbilities@@UAEXXZ, the
+//   CTCBase slot-9 override that the CTCInventoryAbilities ctor's vftable 0x01256AD4 emits (was the non-virtual QAE stand-in). Narrow
+//   port (R37-2: the row-local CThing / CWorld / CTCHero / CPlayerGui models fail strict headers at HEAD and still do): CTCBase declares
+//   the virtual, so its vfptr replaces the explicit __vftable word at +0x00; no other change.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
@@ -68,6 +72,8 @@ class CPlayerGui { public:
 
 class CTCBase
 {
+public:
+    virtual void FrameUpdate();        // CTCBase slot 9 (vfptr +0x00)
 protected:
     const CWorld& PeekWorld() const;   // 0x00686A80
 };
@@ -79,14 +85,13 @@ public:
 }
 
 class CTCInventoryAbilities : public NInventory::CTCInventoryBase { public:
-    void*         __vftable;                         // +0x00
-    CThing*       ParentThing;                       // +0x04 CTCBase
+    CThing*       ParentThing;                       // +0x04 CTCBase (after CTCBase's vfptr)
     unsigned char _pad_0x08[0x50];
     bool          InventoryOpen;                     // +0x58 (CTCInventoryBase)
     unsigned char _pad_0x59[0xE7];
     bool          WaitingToGiveTutorial;             // +0x140
 
-    void FrameUpdate();
+    virtual void FrameUpdate();
 };
 
 void CTCInventoryAbilities::FrameUpdate()

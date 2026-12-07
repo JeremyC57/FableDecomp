@@ -87,6 +87,7 @@ T1	standin_alias	CCombatAbilityData	1	1	engine/CCombatAbilityData.h	01232484
 T1	standin_alias	CCombatActionBase	1	1	engine/CCombatActionBase.h	0062f3b0
 T1	standin_alias	CCombatAction_GenericStrikeResponseBase	1	1	engine/CCombatAction_GenericStrikeResponseBase.h	006f83c0
 T1	standin_alias	CCombatManager	1	1	engine/CCombatManager.h	006eae20
+T1	standin_alias	CCombatSequenceBase	1	1	engine/CCombatSequenceBase.h	008b0650
 T1	standin_alias	CConsole	1	1	engine/CConsole.h	009eaf80
 T1	standin_alias	CConsoleCommandBase	1	1	engine/CConsoleCommandBase.h	0122e638
 T1	standin_alias	CConsoleCommandLine	1	1	engine/CConsoleCommandLine.h	0129c400
@@ -101,9 +102,9 @@ T1	standin_alias	CCreatureAction_LeapLong	1	1	engine/CCreatureAction_LeapLong.h	
 T1	standin_alias	CCreatureAction_StrafeBackward	1	1	engine/CCreatureAction_StrafeBackward.h	008bfd40
 T1	standin_alias	CCreatureAction_SummonerFlameSlice	1	1	engine/CCreatureAction_SummonerFlameSlice.h	012b8fcc
 T1	standin_alias	CCreatureAction_TrollWhackGroundBase	1	1	engine/CCreatureAction_TrollWhackGroundBase.h	008c61c0
+T1	standin_alias	CCreatureAction_UnblockableMidAttack	1	1	engine/CCreatureAction_UnblockableMidAttack.h	008bfbe0
 T1	standin_alias	CCreatureAction_VillagerAdvance	1	1	engine/CCreatureAction_VillagerAdvance.h	0097cff0
 T1	standin_alias	CCreatureAction_VillagerAttack	1	1	engine/CCreatureAction_VillagerAttack.h	0097cf30
-T1	standin_alias	CCreatureAction_VillagerBackOff	1	1	engine/CCreatureAction_VillagerBackOff.h	0097d050
 T1	standin_alias	CCriticalSectionLock	1	1	engine/CCriticalSectionLock.h	00a629a0
 T1	standin_alias	CDataBank	1	1		009c8660
 T1	standin_alias	CDataInputStream	1	1	engine/CDataInputStream.h	00993b20
@@ -372,7 +373,6 @@ T1	other	CBaseClass	3	8	engine/CBaseClass.h	0099a2d0 0099a2e0 01231710
 T1	other	CBaseObject	3	3	engine/CBaseObject.h	0099a380 0099a3b0 0099a430
 T1	other	CChangingStateComponent	3	4		0052c730 0052ccf0 0052cf40
 T1	other	CCombatActionBase	3	5	engine/CCombatActionBase.h	008571c0 00857520 00859ef0
-T1	other	CCombatSequenceBase	3	7	engine/CCombatSequenceBase.h	008b0650 008b0a60 008b0b10
 T1	other	CCompressorZlib	3	2	engine/CCompressorZlib.h	00a3a7d0 00a3a9c0 00a3aa00
 T1	other	CDefString	3	6	engine/CDefString.h	0044fc00 004b7980 005fa740
 T1	other	CDisplayManager	3	5	engine/CDisplayManager.h	004df84e 009bef80 009bf5e0
@@ -510,6 +510,7 @@ T1	other	CCodeSectionManager	1	1	engine/CCodeSectionManager.h	009f0320
 T1	other	CCombatAbilityProjectileAttackData	1	1	engine/CCombatAbilityProjectileAttackData.h	0044c4d5
 T1	other	CCombatAbilityStrafingData	1	1	engine/CCombatAbilityStrafingData.h	0044c4ab
 T1	other	CCombatRing	1	1		006ec380
+T1	other	CCombatSequenceBase	1	2	engine/CCombatSequenceBase.h	008b0b10
 T1	other	CCompositeBlendDesc	1	1	engine/CCompositeBlendDesc.h	005ba48a
 T1	other	CConversationAttitude	1	1	engine/CConversationAttitude.h	004cd9c0
 T1	other	CCreatureAction_AddFoodToTable	1	1		00922f50
@@ -1113,7 +1114,6 @@ T3	signature	CCreatureAction_TrollGetProjectile	1	1	engine/CCreatureAction_Troll
 T3	signature	CCreatureAction_TrollThrowProjectile	1	2	engine/CCreatureAction_TrollThrowProjectile.h	008c7400
 T3	signature	CCreatureAction_UndeadReturnToEarth	1	1	engine/CCreatureAction_UndeadReturnToEarth.h	008ec6a0
 T3	signature	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	1	1	engine/CCreatureAction_UnsheatheItemFromInventoryWithHasteAction.h	0069f1f0
-T3	signature	CCreatureAction_VillagerAttackKnockdown	1	1	engine/CCreatureAction_VillagerAttackKnockdown.h	0097cf90
 T3	signature	CCrimeStatBar	1	1		00654392
 T3	signature	CDataBankTextEntry	1	1		009c8340
 T3	signature	CDataOutputStream	1	1	engine/CDataOutputStream.h	00995eb0
@@ -4476,7 +4476,6 @@ T3	-	CCreatureAction_007ed420	1	2		007ed420
 T3	-	CCreatureAction_CastWillDrainLifeSpell	1	2		008bbba0
 T3	-	CCreatureAction_CastWillLightningSpell	1	2	engine/CCreatureAction_CastWillLightningSpell.h	008bc8c0
 T3	-	CCreatureAction_DragonTakeOffIntoFlying	1	2	engine/CCreatureAction_DragonTakeOffIntoFlying.h	009533e0
-T3	-	CCreatureAction_GenericLeaderCommand	1	2	engine/CCreatureAction_GenericLeaderCommand.h	008bfb80
 T3	-	CCreatureAction_InterruptableFarAttack	1	2	engine/CCreatureAction_InterruptableFarAttack.h	00906b40
 T3	-	CCreatureAction_KrakenHighAttackInto	1	2		00925700
 T3	-	CCreatureAction_KrakenHighAttackLoop	1	3		00925780
@@ -4496,7 +4495,6 @@ T3	-	CCreatureAction_TrollAngryGroundPound	1	2	engine/CCreatureAction_TrollAngry
 T3	-	CCreatureAction_TrollIdle	1	2		00908270
 T3	-	CCreatureAction_TrollPursue	1	3	engine/CCreatureAction_TrollPursue.h	00908340
 T3	-	CCreatureAction_TrollTunnel	1	2	engine/CCreatureAction_TrollTunnel.h	00908160
-T3	-	CCreatureAction_UnblockableMidAttack	1	3	engine/CCreatureAction_UnblockableMidAttack.h	008bfbe0
 T3	-	CCreatureAction_UnsheatheWeapons	1	2	engine/CCreatureAction_UnsheatheWeapons.h	008b85d0
 T3	-	CCriticalSectionObject_012b8fc8	1	5		012b8fc8
 T3	-	CDamageQuery_00c19850	1	2		00c19850
@@ -5921,7 +5919,6 @@ T3	emit ?GetAnimationTransitionInTime@CCreatureAction_ScreamerDrainAttack@@UBEJX
 T3	emit ??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z	(none)	1	1		006f7e40
 T3	emit ??_ECCombatAction_StrikeResponseMazeDoForcePush@@UAEPAXI@Z	(none)	1	1		006f7ec0
 T3	emit ??_GCCombatAction_StrikeResponseScorpionKing@@UAEPAXI@Z	(none)	1	1		006f7f00
-T3	emit ??_GCCreatureAction_InterruptableNearAttack@@UAEPAXI@Z	(none)	1	1		006f7f90
 T3	emit ??_ECCreatureAction_BanditKingGetHit@@UAEPAXI@Z	(none)	1	1		006f80f0
 T3	emit ??_ECCreatureAction_HobbeSpellcasterAim@@UAEPAXI@Z	(none)	1	1		006f8110
 T3	emit ??_GCCreatureAction_NymphGetHit@@UAEPAXI@Z	(none)	1	1		006f8160
@@ -6035,7 +6032,6 @@ T3	emit ?IsThingSearchable@CGameScriptInterface@@UBE_NABVCScriptThing@@@Z	(none)
 T3	emit ??_GCCreatureAction_ForcePushInto@@UAEPAXI@Z	(none)	1	1		008ae260
 T3	emit ??_ECCombatAction_RecoverFromStunned@@UAEPAXI@Z	(none)	1	1		008ae280
 T3	emit ?GetName@CCombatSequence_VillagerComboUnblockable@@UBE?AVCCharString@@XZ	(none)	1	1		008b4820
-T3	emit ?GetName@CCombatSequence2StrikeCombo@@UBE?AVCCharString@@XZ	(none)	1	1		008b4f10
 T3	emit ?IsToPreferSequenceWhenValid@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	(none)	1	1		008b5370
 T3	emit ?GetZone@CCombatSequence_WillForcePushLongRange@@UBEKXZ	(none)	1	1		008b5380
 T3	emit ?IsInterruptableDueToZoneChange@CCombatSequence_WillForcePushLongRange@@UBE_NXZ	(none)	1	1		008b5390
@@ -6820,7 +6816,6 @@ T3	emit ?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreature
 T3	emit ?Clone@CCombatAction_StrikeResponseMazeDoForcePush@@EBEPAVCCreatureActionBase@@X	CCombatAction_StrikeResponseMazeDoForcePush	1	1		006f8390
 T3	emit ?Clone@CCombatAction_StrikeResponseScorpionKing@@EBEPAVCCreatureActionBase@@XZ	CCombatAction_StrikeResponseScorpionKing	1	1	engine/CCombatAction_StrikeResponseScorpionKing.h	006f8500
 T3	emit ??_GCCombatManager@@UAEPAXI@Z	CCombatManager	1	1	engine/CCombatManager.h	006f5120
-T3	emit ??_ECCombatSequence2StrikeCombo@@UAEPAXI@Z	CCombatSequence2StrikeCombo	1	1	engine/CCombatSequence2StrikeCombo.h	008b4f50
 T3	emit ??_ECCombatSequenceJacksCombo@@UAEPAXI@Z	CCombatSequenceJacksCombo	1	1	engine/CCombatSequenceJacksCombo.h	008b4ed0
 T3	emit ??_ECCombatSequenceNonInterruptable2StrikeCombo@@UAEPAXI@Z	CCombatSequenceNonInterruptable2StrikeCombo	1	1	engine/CCombatSequenceNonInterruptable2StrikeCombo.h	008b5050
 T3	emit ??_GCCombatSequenceUnblockableFacing@@UAEPAXI@Z	CCombatSequenceUnblockableFacing	1	1	engine/CCombatSequenceUnblockableFacing.h	008b4fd0
@@ -6848,7 +6843,6 @@ T3	emit ??_ECCombatSequence_BanditKingAttack@@UAEPAXI@Z	CCombatSequence_BanditKi
 T3	emit ??_GCCombatSequence_BanditKingBackOff@@UAEPAXI@Z	CCombatSequence_BanditKingBackOff	1	1	engine/CCombatSequence_BanditKingBackOff.h	008b3bc0
 T3	emit ??_ECCombatSequence_BanditKingSpinAround@@UAEPAXI@Z	CCombatSequence_BanditKingSpinAround	1	1	engine/CCombatSequence_BanditKingSpinAround.h	008b3c40
 T3	emit ??_ECCombatSequence_BanditUnblockableAttack@@UAEPAXI@Z	CCombatSequence_BanditUnblockableAttack	1	1	engine/CCombatSequence_BanditUnblockableAttack.h	008b35f0
-T3	emit ?OnCreate@CCombatSequence_BanditUnblockableAttack@@UAEXXZ	CCombatSequence_BanditUnblockableAttack	1	1	engine/CCombatSequence_BanditUnblockableAttack.h	00906380
 T3	emit ??_ECCombatSequence_BattleCharge@@UAEPAXI@Z	CCombatSequence_BattleCharge	1	1	engine/CCombatSequence_BattleCharge.h	008b50e0
 T3	emit ??_GCCombatSequence_FodderCombatIdle@@UAEPAXI@Z	CCombatSequence_FodderCombatIdle	1	1	engine/CCombatSequence_FodderCombatIdle.h	008b3e60
 T3	emit ??_GCCombatSequence_FodderMainAttack@@UAEPAXI@Z	CCombatSequence_FodderMainAttack	1	1	engine/CCombatSequence_FodderMainAttack.h	008b3cc0
@@ -6882,8 +6876,6 @@ T3	emit ??_GCCombatSequence_WillEnflame@@UAEPAXI@Z	CCombatSequence_WillEnflame	1
 T3	emit ??_ECCombatSequence_WillForcePush@@UAEPAXI@Z	CCombatSequence_WillForcePush	1	1	engine/CCombatSequence_WillForcePush.h	008b5310
 T3	emit ??_ECCombatSequence_WillForcePushLongRange@@UAEPAXI@Z	CCombatSequence_WillForcePushLongRange	1	1	engine/CCombatSequence_WillForcePushLongRange.h	008b53d0
 T3	emit ??_GCCombatSequence_WillLightning@@UAEPAXI@Z	CCombatSequence_WillLightning	1	1	engine/CCombatSequence_WillLightning.h	008b5190
-T3	emit ??_ECCombatSequence_WillPhysicalShield@@UAEPAXI@Z	CCombatSequence_WillPhysicalShield	1	1	engine/CCombatSequence_WillPhysicalShield.h	008b5480
-T3	emit ?OnCreate@CCombatSequence_WillPhysicalShield@@UAEXXZ	CCombatSequence_WillPhysicalShield	1	1	engine/CCombatSequence_WillPhysicalShield.h	009092c0
 T3	emit ??_ECCombatTypeDef@@UAEPAXI@Z	CCombatTypeDef	1	1	engine/CCombatTypeDef.h	00455de3
 T3	emit ?InternalReadUnbuffered@CCompressedMemoryDataInputStream@@EAEXPAEJ@Z	CCompressedMemoryDataInputStream_Retail	1	1		00994a40
 T3	emit ??_ECCompressedMemoryDataInputStream@@UAEPAXI@Z	CCompressedMemoryDataInputStream_Retail	1	1		00997240
@@ -6965,8 +6957,6 @@ T3	emit ?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ	CCreatureActio
 T3	emit ?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_UndeadRiseUp	1	1	engine/CCreatureAction_UndeadRiseUp.h	0074df80
 T3	emit ?FinishAction@CCreatureAction_UndeadRiseUp@@UAEXXZ	CCreatureAction_UndeadRiseUp	1	1	engine/CCreatureAction_UndeadRiseUp.h	008ec470
 T3	emit ?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatur	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	1	1	engine/CCreatureAction_UnsheatheItemFromInventoryWithHasteAction.h	006a0ef0
-T3	emit ?Clone@CCreatureAction_VillagerAttackKnockdown@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_VillagerAttackKnockdown	1	1	engine/CCreatureAction_VillagerAttackKnockdown.h	0097d1c0
-T3	emit ?IsBlockable@CCreatureAction_VillagerAttackKnockdown@@UBE_NXZ	CCreatureAction_VillagerAttackKnockdown_Methods	1	1		0097d0e0
 T3	emit ?PerformAction@CCreatureAction_WhisperSommersaultBackward@@UAEXXZ	CCreatureAction_WhisperSommersaultBackward	1	1		008c0620
 T3	emit ?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultBackward@@UBE_NXZ	CCreatureAction_WhisperSommersaultBackward	1	1		0096bff0
 T3	emit ?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultForward@@UBE_NXZ	CCreatureAction_WhisperSommersaultForward	1	1		0096bf70

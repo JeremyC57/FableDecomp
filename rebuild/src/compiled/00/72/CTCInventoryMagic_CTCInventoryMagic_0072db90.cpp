@@ -8,6 +8,9 @@
 // the vtable stores). This module is speed-optimised (aligned bodies, the argument loaded into eax
 // and pushed rather than a pass-through `push [esp+n]`).
 // Leaf: ??0CTCInventoryMagic@@QAE@AAVCThing@@@Z
+// F37-1 (agent DEF38, 2026-12-07): the base header's overload pair AddItemToInventory is declared index-first (both PASS22 branches),
+//   so this constructor's vftable 0x012668EC carries the CThing& overload in slot 80 (0x005BF654, ret 14h) and the index one in slot 81
+//   (0x005BF32D, ret 18h), as retail; they were swapped. The leaf is unchanged.
 
 // NF52 (round 7): moved onto engine/CTCInventoryMagic.h (FABLE_RETAIL_CTCINVENTORYMAGIC_PASS22: NInventory::CTCInventoryBase +
 // NHeroInformationScreens::CBase, the STLport vector<CEnginePrimitiveHandle>), so the two vtable stores bind the class's real vftables

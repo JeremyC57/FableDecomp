@@ -1,0 +1,20 @@
+# leaf ?ReturnAllConfiscatedItems@CTCInventoryBase@NInventory@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@XZ
+EQ	EQ	005c12fa	a2,b	pickany	50	50	n	y	??$__copy@PAVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+EQ	EQ	005c04bf	a2,b	pickany	44	44	n	y	??1?$CCountedPointer@VCPerItemData@NInventory@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEAAVCItem@NInventory@@I@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??$__copy_ptrs@PAVCItem@NInventory@@PAV12@@std@@YAPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CItem@NInventory@@QAE@XZ
+EQ	EQ	005c1390	a2,c	pickany	31	31	n	y	??_GCItem@NInventory@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??$_Destroy@VCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@@Z
+EQ	EQ	005c18c6	a2,b	pickany	29	29	n	y	??$__destroy_aux@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??$__destroy@PAVCItem@NInventory@@V12@@std@@YIXPAVCItem@NInventory@@00@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??$_Destroy@PAVCItem@NInventory@@@std@@YIXPAVCItem@NInventory@@0@Z
+EQ	EQ	005c1ecc	a,b,c	pickany	55	55	y	y	?erase@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAVCItem@NInventory@@PAV34@0@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?clear@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXXZ

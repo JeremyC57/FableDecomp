@@ -1,0 +1,9 @@
+addr       parity           behav  name
+005faf10   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+005faf10   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005faf10   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005faf10   RELOCATION_MATCH PASS   vfunc_0
+
+WINS: 1
+  005faf10 RELOCATION_MATCH CTCInventoryMap::?GetScreenName@CTCInventoryMap@@UBE?AVCWideString@@XZ
+EXIT 0

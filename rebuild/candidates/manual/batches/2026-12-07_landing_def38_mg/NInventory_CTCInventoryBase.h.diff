@@ -1,0 +1,23 @@
+210c210
+< // Generated copy/assignment and pseudo closures stay implicit. Recorded overload order is a hypothesis.
+---
+> // Generated copy/assignment and pseudo closures stay implicit. Recorded overload order is a hypothesis; F37-1 (DEF38): AddItemToInventory is declared index-first, so VC7.1 (which reverses an adjacent virtual overload pair) emits the CThing& overload in slot 80, as retail (0x005BF654 ret 14h; 81 = 0x005BF32D ret 18h).
+326a327
+>  virtual bool AddItemToInventory(long,long,bool,bool,long,bool);
+330d330
+<  virtual bool AddItemToInventory(long,long,bool,bool,long,bool);
+657c657,658
+< // VC7.1 reverses this overload group; native slots80/81 are index then thing.
+---
+> // F37-1 (DEF38): declared index-first like the #else branch, so VC7.1's reversal puts the CThing& overload in slot 80 (as retail).
+>  virtual bool AddItemToInventory(long itemDefIndex,long count,bool a,bool b,long c,bool d);
+661d661
+<  virtual bool AddItemToInventory(long itemDefIndex,long count,bool a,bool b,long c,bool d);
+663c663
+<  virtual bool AddItemToInventory(long itemDefIndex, long count, bool a, bool b, long c, bool d);   // 80 0x005BF654 (Trade 0x0059C6DD)
+---
+>  virtual bool AddItemToInventory(long itemDefIndex, long count, bool a, bool b, long c, bool d);   // 81 0x005BF32D (Trade 0x0059C710), ret 18h
+665c665
+<  virtual bool AddItemToInventory(CThing& item, bool a, bool b, long c, bool d);             // 81 0x005BF32D (Trade 0x0059C710)
+---
+>  virtual bool AddItemToInventory(CThing& item, bool a, bool b, long c, bool d);             // 80 0x005BF654 (Trade 0x0059C6DD), ret 14h

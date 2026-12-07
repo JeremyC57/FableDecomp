@@ -1,5 +1,10 @@
 // NInventory::CTCInventoryBase::OnItemReturnedToInventory(CThing& item) -- after refreshing the item's category stats, a trophy whose minigame is running is put in limbo and its minigame ended; any other returned item thing is killed
-// Leaf: OnItemReturnedToInventory
+// Leaf: ?OnItemReturnedToInventory@CTCInventoryBase@NInventory@@MAEXAAVCThing@@@Z
+// Respell (agent DEF38, 2026-12-07, R37-1): the self is the Ego_r.pdb + FableWin.pdb protected virtual
+//   ?OnItemReturnedToInventory@CTCInventoryBase@NInventory@@MAEXAAVCThing@@@Z (slot 83, emitted by the CTCInventoryAbilities ctor's table
+//   0x01256AD4); was ?OnItemReturnedToInventory@CTCInventoryBase_Retail@@UAEXAAVCThing@@@Z. Narrow port (R37-2: the row-local CTCTrophy
+//   fails strict headers at HEAD and still does): class, namespace and access only; the UpdateItemStatsForThing call keeps its landed
+//   binder spelling through a bodiless CTCInventoryBase_Retail declaration (0x005BF414's own respell is separate; `this` is the same).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the empty local std::bitset stand-in is the STLport bitset<274> (36 bytes) of stlport/fable_containers.h, test() declared only under FABLE_RETAIL_STLP_BITSET_TEST_DECL (retail calls 0x00410DE0); bitset pad _pad_0x21[0x23] removed.
 // Naming wave 18: the interface-presence stand-in CPresenceBits is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BF4ED, length 105 bytes. Frame-pointer size TU: optimize("s", on).
@@ -30,14 +35,19 @@ class CTCTrophy { public:                                   // interface type 0x
     void EndMinigame();                              // 0x006DDA50
 };
 
-struct CTCInventoryBase_Retail {
-    virtual void OnItemReturnedToInventory(CThing& item);
+struct CTCInventoryBase_Retail {                         // binder model only: 0x005BF414's landed spelling (no layout used)
     void UpdateItemStatsForThing(const CThing& item);    // 0x005BF414
 };
+namespace NInventory {
+class CTCInventoryBase {
+protected:
+    virtual void OnItemReturnedToInventory(CThing& item);
+};
+}
 
-void CTCInventoryBase_Retail::OnItemReturnedToInventory(CThing& item)
+void NInventory::CTCInventoryBase::OnItemReturnedToInventory(CThing& item)
 {
-    UpdateItemStatsForThing(item);
+    reinterpret_cast<CTCInventoryBase_Retail*>(this)->UpdateItemStatsForThing(item);
     CTCTrophy* trophy;
     if (item.GetTC(TCI_TROPHY, &trophy) && trophy->MinigameInProgress) {
         item.SetInLimbo(true);

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?GetScreenName@CTCInventoryMap@@UBE?AVCWideString@@XZ	005faf10	00606d20	R37-1 slot witness: secondary vftable 0x01257A84 slot 0 emitted by landed row 00606d20 binds the target's new self spelling (= self; the derived add skipped at landing def37_hb)

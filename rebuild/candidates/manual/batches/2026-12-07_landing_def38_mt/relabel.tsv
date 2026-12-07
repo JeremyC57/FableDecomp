@@ -1,0 +1,12 @@
+00579b0a	std::map<CCharString, unsigned long>	map
+00579599	std::_Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, unsigned long>>>	_Rb_tree
+0057932f	std::_Rb_tree_base<std::pair<CCharString const, unsigned long>, std::allocator<std::pair<CCharString const, unsigned long>>>	_Rb_tree_base
+0057a0e8	std::map<EHeroTrainableStatType, SExpSpendUndo>	map
+0057962d	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroTrainableStatType const, SExpSpendUndo>>, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, SExpSpendUndo>>>	_Rb_tree
+005793a0	std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, SExpSpendUndo>, std::allocator<std::pair<EHeroTrainableStatType const, SExpSpendUndo>>>	_Rb_tree_base
+0057a106	std::map<EHeroAbility, SExpSpendUndo>	map
+00579657	std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroAbility const, SExpSpendUndo>>, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo>>>	_Rb_tree
+005793c4	std::_Rb_tree_base<std::pair<EHeroAbility const, SExpSpendUndo>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo>>>	_Rb_tree_base
+0057986e	std::map<EHeroTrainableStatType, NUISystem::CComponent*>	map
+00579681	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>, std::_Select1st<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>>, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>>>	_Rb_tree
+00579411	std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>, std::allocator<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>>>	_Rb_tree_base

@@ -1,0 +1,6 @@
+row.obj ??_7CTCInventoryExperience@@6BCBase@NHeroInformationScreens@@@ retail 0124f108 slots 1 BAD notes 0
+  RETAIL_LONGER next dword 0056e593 is a code address (function entry, or after CC / C3 / C2 xx 00)
+row.obj ??_7CTCInventoryExperience@@6BCTCInventoryBase@@@ retail 0124f11c slots 1 BAD notes 0
+  0 BAD 0057a28b ?v00@CTCInventoryExperience@@UAEXXZ want ?ScalarDeletingDestructor@CTCInventoryExperience@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00578797 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

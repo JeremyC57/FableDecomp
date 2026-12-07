@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?GetScreenName@CTCInventoryExperience@@UBE?AVCWideString@@XZ	0056eef6	0057832d	HP26 slot witness: ??_7CTCInventoryExperience@@6BCBase@NHeroInformationScreens@@@ slot 0 emitted by landed row 0057832d (self; target agree_pdb)

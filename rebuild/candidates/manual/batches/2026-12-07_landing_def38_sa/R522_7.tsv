@@ -1,0 +1,28 @@
+address	note
+005ee418	narrow port, not an in-place rename: the row-local CTCBase gains the slot-9 virtual (its vfptr replaces the explicit __vftable word); self respelt QAE -> UAE
+005f3dc6	narrow port: the override's parameter type changes (const CTCInventoryBase* -> const CTCBase&); self respelt
+005fa39c	port: the row-local class becomes engine/CTCInventoryAbilities.h; self respelt
+0057a230	port: onto engine/NInventory_CTCInventoryBase.h; self respelt (namespace, virtual, parameter types)
+004e7d43	port: onto engine/NInventory_CTCInventoryBase.h; self respelt (namespace, virtual)
+004e7d4d	port: onto engine/NInventory_CTCInventoryBase.h; the made-up GetEmptyItemText(long) becomes GetCategoryNameFromAssociation(CThing*) const (name, parameter, const)
+005bc66f	port: the free __fastcall stand-in becomes the member on engine/NInventory_CTCInventoryBase.h
+005bdc77	narrow port: class and namespace change, the method becomes virtual (CTCBase gains a declared virtual dtor for the vfptr)
+005bf4ed	narrow port: class / namespace / access change plus a bodiless binder declaration for the UpdateItemStatsForThing call
+005bfb01	narrow port: the parameter becomes the PDB const std::vector<NInventory::CItem>& (more than a rename)
+005faf10	in-place rename only (name vfunc_0 -> GetScreenName and the const qualifier); listed for completeness
+0072dbe0	header change (F37-1, runs/mg); row comment only, self unchanged
+0072db90	header change (F37-1, runs/mg); row comment only, self unchanged
+008b3350	port: the row-local namespace std model is replaced by stlport/fable_containers.h (existing opt-ins); self unchanged
+0057932f	port: the stand-in self (made-up free function / class / by-value method) becomes an STLport explicit instantiation on stlport/fable_map.h (runs/mt)
+005793a0	port: the stand-in self (made-up free function / class / by-value method) becomes an STLport explicit instantiation on stlport/fable_map.h (runs/mt)
+005793c4	port: the stand-in self (made-up free function / class / by-value method) becomes an STLport explicit instantiation on stlport/fable_map.h (runs/mt)
+00579411	port: the stand-in self (made-up free function / class / by-value method) becomes an STLport explicit instantiation on stlport/fable_map.h (runs/mt)
+00579599	port: the stand-in self (made-up free function / class / by-value method) becomes an STLport explicit instantiation on stlport/fable_map.h (runs/mt)
+0057962d	port: the stand-in self (made-up free function / class / by-value method) becomes an STLport explicit instantiation on stlport/fable_map.h (runs/mt)
+00579657	port: the stand-in self (made-up free function / class / by-value method) becomes an STLport explicit instantiation on stlport/fable_map.h (runs/mt)
+00579681	port: the stand-in self (made-up free function / class / by-value method) becomes an STLport explicit instantiation on stlport/fable_map.h (runs/mt)
+0057986e	port: the stand-in self (made-up free function / class / by-value method) becomes an STLport explicit instantiation on stlport/fable_map.h (runs/mt)
+00579b0a	port: the stand-in self (made-up free function / class / by-value method) becomes an STLport explicit instantiation on stlport/fable_map.h (runs/mt)
+0057a0e8	port: the stand-in self (made-up free function / class / by-value method) becomes an STLport explicit instantiation on stlport/fable_map.h (runs/mt)
+0057a106	port: the stand-in self (made-up free function / class / by-value method) becomes an STLport explicit instantiation on stlport/fable_map.h (runs/mt)
+0057832d	narrow port (runs/ie2): four member types and the CBase slot-0 declaration change; self unchanged

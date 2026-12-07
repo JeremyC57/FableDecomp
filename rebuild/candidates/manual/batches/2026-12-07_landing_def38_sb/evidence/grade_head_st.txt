@@ -1,0 +1,11 @@
+0057a230   LEAF_MISMATCH(?OnItemDeselected@CTCInventoryBase@@QAEXHH@Z) PASS   OnItemDeselected
+005bdc77   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+005bdc77   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+005bdc77   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005bdc77   HEADER_POLICY    -      GetInventoryGuildValidity
+005bc66f   MATCH            PASS   ProcessButtonBReleased
+004e7d43   LEAF_MISMATCH(?ProcessTradeAction@CTCInventoryBase@@QAEXXZ) PASS   ProcessTradeAction
+004e7d4d   LEAF_MISMATCH(?GetEmptyItemText@CTCInventoryBase_Retail@@QAE?AVCWideString) PASS   GetEmptyItemText
+005bf4ed   WARN SHARED_HEADER_AVAILABLE CTCTrophy (engine/CTCTrophy.h)
+005bf4ed   HEADER_POLICY    -      OnItemReturnedToInventory
+005bfb01   LEAF_MISMATCH(?ConfiscateItems@CTCInventoryBase@NInventory@@MAEXAAUCItemVe) PASS   ConfiscateItems

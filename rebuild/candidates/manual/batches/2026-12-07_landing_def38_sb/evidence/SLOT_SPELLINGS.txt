@@ -1,0 +1,8 @@
+# slot symbol emitted by the landed ctor objects (landing def37 ab / hb VTMI evidence) v this run's new self
+0057a230 slot 35 emitted ?OnItemDeselected@CTCInventoryBase@NInventory@@UAEXJAA_N@Z self ?OnItemDeselected@CTCInventoryBase@NInventory@@UAEXJAA_N@Z EQUAL
+004e7d43 slot 68 emitted ?ProcessTradeAction@CTCInventoryBase@NInventory@@UAEXXZ self ?ProcessTradeAction@CTCInventoryBase@NInventory@@UAEXXZ EQUAL
+004e7d4d slot 76 emitted ?GetCategoryNameFromAssociation@CTCInventoryBase@NInventory@@UBE?AVCWideString@@PAVCThing@@@Z self ?GetCategoryNameFromAssociation@CTCInventoryBase@NInventory@@UBE?AVCWideString@@PAVCThing@@@Z EQUAL
+005bc66f slot 59 emitted ?ProcessButtonBReleased@CTCInventoryBase@NInventory@@UAEXXZ self ?ProcessButtonBReleased@CTCInventoryBase@NInventory@@UAEXXZ EQUAL
+005bdc77 slot 49 emitted ?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ self ?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ EQUAL
+005bf4ed slot 83 emitted ?OnItemReturnedToInventory@CTCInventoryBase@NInventory@@MAEXAAVCThing@@@Z self ?OnItemReturnedToInventory@CTCInventoryBase@NInventory@@MAEXAAVCThing@@@Z EQUAL
+005bfb01 slot 85 emitted ?ConfiscateItems@CTCInventoryBase@NInventory@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z self ?ConfiscateItems@CTCInventoryBase@NInventory@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z EQUAL

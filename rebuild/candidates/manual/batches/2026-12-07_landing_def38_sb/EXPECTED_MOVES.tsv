@@ -1,0 +1,8 @@
+address	from	to	why
+004e7d43	agree_unverified	agree_pdb	the self is now the PDB spelling the inventory ctor vftables emit (R37-1); no other spelling binds it
+004e7d4d	standin	agree_pdb	the self is now the PDB spelling the inventory ctor vftables emit (R37-1); no other spelling binds it
+0057a230	agree_unverified	agree_pdb	the self is now the PDB spelling the inventory ctor vftables emit (R37-1); no other spelling binds it
+005bc66f	split_unknown	split_fixable	the self is now the PDB spelling (R37-1); landed stand-in binder lines of outside rows remain (their witnesses' respell is separate)
+005bdc77	standin	agree_pdb	the self is now the PDB spelling the inventory ctor vftables emit (R37-1); no other spelling binds it
+005bf4ed	split_unknown	split_fixable	the self is now the PDB spelling (R37-1); landed stand-in binder lines of outside rows remain (their witnesses' respell is separate)
+005bfb01	split_unknown	split_fixable	the self is now the PDB spelling (R37-1); landed stand-in binder lines of outside rows remain (their witnesses' respell is separate)

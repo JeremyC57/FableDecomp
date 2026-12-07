@@ -1,5 +1,10 @@
-// NInventory::CTCInventoryBase::ConfiscateItems(vector<NInventory::CItem>& items) -- moves every confiscatable stack of `items` into ConfiscatedItems and removes it from the inventory (virtual slot 79)
-// Leaf: ?ConfiscateItems@CTCInventoryBase@NInventory@@MAEX
+// NInventory::CTCInventoryBase::ConfiscateItems(const vector<NInventory::CItem>& items) -- moves every confiscatable stack of `items` into ConfiscatedItems and removes it from the inventory (virtual slot 79)
+// Leaf: ?ConfiscateItems@CTCInventoryBase@NInventory@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
+// Respell (agent DEF38, 2026-12-07, R37-1): the self is the full Ego_r.pdb + FableWin.pdb spelling (slot 85, emitted by the
+//   CTCInventoryAbilities ctor's table 0x01256AD4); was ...MAEXAAUCItemVector@@@Z (the Leaf pinned the prefix). Narrow port (R37-2): the
+//   parameter is the PDB `const std::vector<NInventory::CItem>&` (STLport, stlport/fable_containers.h; NInventory::CItem named, not
+//   defined, here); the body reads it through the row-local CItemVector model (the same three words), so the member's reserve /
+//   push_back keep their landed binder spellings (0x005C2013 / 0x005C2996: separate respells).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BFB01, length 149 bytes. Frame-pointer size TU: optimize("s", on).
 // Callees: vector<CItem>::reserve @ 0x005C2013 (manifest "CActiveFile::ReserveSpace", propagated), the item-type test
 // @ 0x005D9790 (__fastcall, manifest "IsBuyable"), vector<CItem>::push_back @ 0x005C2996, virtual slot 79 (+0x13C,
@@ -14,7 +19,9 @@
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
 #pragma optimize("s", on)
+#include "stlport/fable_containers.h"
 #include "engine/CItem.h"
+namespace NInventory { class CItem; }                         // the PDB element class (named only)
 
 struct CItemVector {                                           // std::vector<NInventory::CItem>
     CItem* _M_start;
@@ -124,15 +131,16 @@ public:
     unsigned char _pad_0x04[0xA8];
     CItemVector ConfiscatedItems;                              // +0xAC
 protected:
-    virtual void ConfiscateItems(CItemVector& items);                 // slot 85 (+0x154)
+    virtual void ConfiscateItems(const std::vector<NInventory::CItem>& items);   // slot 85 (+0x154)
 };
 
 } // namespace NInventory
-void NInventory::CTCInventoryBase::ConfiscateItems(CItemVector& items)
+void NInventory::CTCInventoryBase::ConfiscateItems(const std::vector<NInventory::CItem>& source)
 {
+    CItemVector& items = const_cast<CItemVector&>(reinterpret_cast<const CItemVector&>(source));
     ConfiscatedItems.reserve(ConfiscatedItems.size() + items.size());
     for (unsigned long i = 0; i < items.size(); ++i) {
-        CItem& item = items[i];
+        ::CItem& item = items[i];
         if (CTCInventoryItem::IsConfiscatable(item.ItemType)) {
             ConfiscatedItems.push_back(item);
             RemoveItemsOfType(item.ItemType, item.NumberOfItems);

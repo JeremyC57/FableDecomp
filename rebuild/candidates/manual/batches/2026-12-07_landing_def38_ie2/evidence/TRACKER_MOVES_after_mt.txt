@@ -1,0 +1,12 @@
+0057932f	split_unknown	agree_std
+005793a0	split_unknown	agree_std
+005793c4	split_unknown	agree_std
+00579411	split_unknown	agree_std
+00579599	standin	agree_std
+0057962d	standin	agree_std
+00579657	standin	agree_std
+00579681	split_unknown	agree_std
+0057986e	split_unknown	agree_pdb
+00579b0a	split_unknown	agree_pdb
+0057a0e8	split_unknown	agree_pdb
+0057a106	split_unknown	agree_pdb

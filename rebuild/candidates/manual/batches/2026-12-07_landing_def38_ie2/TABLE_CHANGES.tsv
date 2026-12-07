@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+delete	??0CTutorialSoundMap@@QAE@XZ	00579b0a	0057832d	made-up row-local member type of the old 0x0057832D model (witness in this run); the port calls the target's self spelling (runs/mt)
+delete	??0CStatUndoMap@@QAE@XZ	0057a0e8	0057832d	made-up row-local member type of the old 0x0057832D model (witness in this run); the port calls the target's self spelling (runs/mt)
+delete	??0CAbilityUndoMap@@QAE@XZ	0057a106	0057832d	made-up row-local member type of the old 0x0057832D model (witness in this run); the port calls the target's self spelling (runs/mt)
+delete	??0CStatComponentMap@@QAE@XZ	0057986e	0057832d	made-up row-local member type of the old 0x0057832D model (witness in this run); the port calls the target's self spelling (runs/mt)
+add	??0?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ	00579b0a	0057832d	the port's call of this map constructor: the target's self after runs/mt (no second spelling)
+add	??0?$map@W4EHeroTrainableStatType@@USExpSpendUndo@@U?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ	0057a0e8	0057832d	the port's call of this map constructor: the target's self after runs/mt (no second spelling)
+add	??0?$map@W4EHeroAbility@@USExpSpendUndo@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ	0057a106	0057832d	the port's call of this map constructor: the target's self after runs/mt (no second spelling)
+add	??0?$map@W4EHeroTrainableStatType@@PAVCComponent@NUISystem@@U?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ	0057986e	0057832d	the port's call of this map constructor: the target's self after runs/mt (no second spelling)

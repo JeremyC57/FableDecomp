@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+005ee418	ACCEPT	FrameUpdate	?FrameUpdate@CTCInventoryAbilities@@UAEXXZ	narrow respell port (R37-1, R37-2): CTCBase declares the slot-9 virtual so the override mangles UAE (was QAE); its vfptr replaces the explicit __vftable word; strict headers fails as at HEAD (same 7 warnings), strict leaf RM PASS
+005f3dc6	ACCEPT	?Copy@CTCInventoryAbilities	?Copy@CTCInventoryAbilities@@UAEXABVCTCBase@@@Z	narrow respell port (R37-1, R37-2): the override's parameter is the PDB const CTCBase& (was const CTCInventoryBase*); base-call binders unchanged; strict headers fails as at HEAD (same warning), strict leaf RM PASS
+005fa39c	ACCEPT	OnItemSelected	?OnItemSelected@CTCInventoryAbilities@@UAEXJAA_N@Z	port onto engine/CTCInventoryAbilities.h (the landed ctor's opt-ins; _CTOR_VSLOTS declares the override): FableWin.pdb (one PDB) spelling; strict headers + strict leaf MATCH PASS

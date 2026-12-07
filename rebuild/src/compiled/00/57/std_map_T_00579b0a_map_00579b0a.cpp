@@ -1,31 +1,14 @@
-// std::map<T_00579b0a>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00579599); kept as the landed by-value method shape returning this
-// Leaf: ?map@map_T_00579b0a@std@@
-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/57/CDisplayManager_CopyBackBufferToTexture_00579b0a.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00579599 (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
-#pragma optimize("s",on)
-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
-// __fastcall CTexture* (CDisplayManager*)
-//
-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
-// callee-saved register (esi) across the call, and returns `this` cast to
-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
-// are distinct source objects that happen to share the reused slot.
-
-
-namespace std {
-struct map_T_00579b0a {
-    void _Rb_tree_00579599(char* a, char* b);
-    map_T_00579b0a* map();
-};
-}
-
-std::map_T_00579b0a* std::map_T_00579b0a::map()
-{
-    char* p;
-    char* q;
-    { char a; p = &a; }
-    { char b; q = &b; }
-    _Rb_tree_00579599(p, q);
-    return (map_T_00579b0a*)this;
-}
+// std::map<CCharString, unsigned long>::map() -- STLport 4.6 _map.h no-argument constructor (FABLE_RETAIL_STLP_MAP): `_M_t(_Compare(), allocator_type())`,
+//   the two empty temporaries passed to the out-of-line _Rb_tree(comp, alloc) 0x00579599
+// Leaf: ??0?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00579B0A, /Os.
+//   Ego_r.pdb member type of CTCInventoryExperience::TutorialSoundHandles (+0x134): map<CCharString, unsigned long>; the call chain map 0x00579B0A -> _Rb_tree 0x00579599 -> _Rb_tree_base 0x0057932F is
+//   the CTCInventoryExperience ctor 0x0057832D's (member order +0x134 / +0x140 / +0x14C / +0x224, `lea ecx,[esi+off] ; call`). Name: FableWin.pdb (one PDB)
+//   carries this map() spelling, as for the precedent EHeroAbility / CComponent* chain 0x00579842 / 0x005795EC / 0x0057937C (DEF36 rt).
+// Port (agent DEF38, 2026-12-07, scope 4: the 0x0057832D map ctors' stand-in selves first): was the stand-in ?map@map_T_00579b0a@std@@QAEPAU12@XZ.
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_MAP
+#include "rebuild_abi.h"
+#include "stlport/fable_map.h"
+#include "fable_string.h"
+template std::map<CCharString, unsigned long>::map();

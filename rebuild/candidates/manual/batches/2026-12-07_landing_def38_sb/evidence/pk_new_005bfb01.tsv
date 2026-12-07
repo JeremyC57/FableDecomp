@@ -1,0 +1,4 @@
+# leaf ?ConfiscateItems@CTCInventoryBase@NInventory@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CItemVector@@QAEPAUCItem@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?size@CItemVector@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACItemVector@@QAEAAUCItem@@K@Z

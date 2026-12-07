@@ -207,7 +207,7 @@ enum ETextLayout { TEXT_LAYOUT_LEFT = 0, TEXT_LAYOUT_CENTRE = 1, TEXT_LAYOUT_RIG
 class CTCInventoryBase : public CTCBase {
 #ifdef FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
 // Full actual real method signatures/access/kinds from both original TPI211-member records.
-// Generated copy/assignment and pseudo closures stay implicit. Recorded overload order is a hypothesis.
+// Generated copy/assignment and pseudo closures stay implicit. Recorded overload order is a hypothesis; F37-1 (DEF38): AddItemToInventory is declared index-first, so VC7.1 (which reverses an adjacent virtual overload pair) emits the CThing& overload in slot 80, as retail (0x005BF654 ret 14h; 81 = 0x005BF32D ret 18h).
 public:
  enum EInventorySelectionState { INVENTORY_SELECTION_STATE_CATEGORIES=0,INVENTORY_SELECTION_STATE_ITEMS=1,INVENTORY_SELECTION_STATE_MAX_STATES=2 };
  enum ESelectionState { SELECTION_STATE_NONE=0,SELECTION_STATE_OFF=1,SELECTION_STATE_ON=2,SELECTION_STATE_SEL=3,SELECTION_STATE_MAX=4 };
@@ -324,10 +324,10 @@ protected:
  void RemoveItemFromInventory(CThing&);
 public:
  virtual void RemoveItemFromInventory(long,long);
+ virtual bool AddItemToInventory(long,long,bool,bool,long,bool);
 protected:
  virtual bool AddItemToInventory(CThing&,bool,bool,long,bool);
 public:
- virtual bool AddItemToInventory(long,long,bool,bool,long,bool);
  virtual std::vector<NUISystem::CComponent *,std::allocator<NUISystem::CComponent *> >& GetComponents();
  long GetBoughtPrice(long) const;
  unsigned long GetMiniMapGraphic(CRegion&) const;
@@ -654,15 +654,15 @@ public:
  virtual void GetItemDescription(CWideString& text, long itemDefIndex, bool a) const;       // 78 0x005BC6B3
  virtual void RemoveItemFromInventory(long itemDefIndex, long count);                       // 79 0x005BF3C6 (Trade 0x0059C747)
 #ifdef FABLE_RETAIL_CTCINVENTORYBASE_PASS22_DTOR
-// VC7.1 reverses this overload group; native slots80/81 are index then thing.
+// F37-1 (DEF38): declared index-first like the #else branch, so VC7.1's reversal puts the CThing& overload in slot 80 (as retail).
+ virtual bool AddItemToInventory(long itemDefIndex,long count,bool a,bool b,long c,bool d);
 protected:
  virtual bool AddItemToInventory(CThing& item,bool a,bool b,long c,bool d);
 public:
- virtual bool AddItemToInventory(long itemDefIndex,long count,bool a,bool b,long c,bool d);
 #else
- virtual bool AddItemToInventory(long itemDefIndex, long count, bool a, bool b, long c, bool d);   // 80 0x005BF654 (Trade 0x0059C6DD)
+ virtual bool AddItemToInventory(long itemDefIndex, long count, bool a, bool b, long c, bool d);   // 81 0x005BF32D (Trade 0x0059C710), ret 18h
 protected:
- virtual bool AddItemToInventory(CThing& item, bool a, bool b, long c, bool d);             // 81 0x005BF32D (Trade 0x0059C710)
+ virtual bool AddItemToInventory(CThing& item, bool a, bool b, long c, bool d);             // 80 0x005BF654 (Trade 0x0059C6DD), ret 14h
 public:
 #endif
  virtual std::vector<NUISystem::CComponent*>& GetComponents();                              // 82 0x004E7D62 (lea eax,[ecx+0Ch])

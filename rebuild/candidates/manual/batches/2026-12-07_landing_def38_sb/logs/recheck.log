@@ -1,0 +1,21 @@
+addr       parity           behav  name
+004e7d43   MATCH            PASS   ProcessTradeAction
+004e7d4d   RELOCATION_MATCH PASS   GetCategoryNameFromAssociation
+0057a230   MATCH            PASS   OnItemDeselected
+005bc66f   MATCH            PASS   ProcessButtonBReleased
+005bdc77   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasTC (engine/CThingFilter_HasTC.h)
+005bdc77   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+005bdc77   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005bdc77   RELOCATION_MATCH PASS   GetInventoryGuildValidity
+005bf4ed   WARN SHARED_HEADER_AVAILABLE CTCTrophy (engine/CTCTrophy.h)
+005bf4ed   RELOCATION_MATCH PASS   OnItemReturnedToInventory
+005bfb01   RELOCATION_MATCH PASS   ConfiscateItems
+
+WINS: 7
+  004e7d43 MATCH NInventory::CTCInventoryBase::?ProcessTradeAction@CTCInventoryBase@NInventory@@UAEXXZ
+  004e7d4d RELOCATION_MATCH NInventory::CTCInventoryBase::?GetCategoryNameFromAssociation@CTCInventoryBase@NInventory@@UBE?AVCWideString@@PAVCThing@@@Z
+  0057a230 MATCH NInventory::CTCInventoryBase::?OnItemDeselected@CTCInventoryBase@NInventory@@UAEXJAA_N@Z
+  005bc66f MATCH CTCInventoryBase::?ProcessButtonBReleased@CTCInventoryBase@NInventory@@UAEXXZ
+  005bdc77 RELOCATION_MATCH NInventory::CTCInventoryBase::?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ
+  005bf4ed RELOCATION_MATCH NInventory::CTCInventoryBase::?OnItemReturnedToInventory@CTCInventoryBase@NInventory@@MAEXAAVCThing@@@Z
+  005bfb01 RELOCATION_MATCH NInventory::CTCInventoryBase::?ConfiscateItems@CTCInventoryBase@NInventory@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z

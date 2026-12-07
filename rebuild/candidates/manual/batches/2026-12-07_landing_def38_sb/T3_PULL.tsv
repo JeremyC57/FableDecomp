@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf378	0x005BDC77	port	self respell to ?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ needs a port: local CTCInventoryBase_Retail model (derived from CTCBase); PDB ?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ (virtual): header port

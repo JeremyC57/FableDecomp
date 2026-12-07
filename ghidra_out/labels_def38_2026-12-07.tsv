@@ -1,0 +1,24 @@
+address	name	evidence
+004e7d43	NInventory::CTCInventoryBase::ProcessTradeAction	Landed self (PDB), landing_def38_sb
+004e7d4d	NInventory::CTCInventoryBase::GetCategoryNameFromAssociation	Landed self (PDB), landing_def38_sb
+0057932f	std::_Rb_tree_base<std::pair<CCharString const, unsigned long>, std::allocator<std::pair<CCharString const, unsigned long>>>::_Rb_tree_base	Landed self (PDB), landing_def38_mt
+005793a0	std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, SExpSpendUndo>, std::allocator<std::pair<EHeroTrainableStatType const, SExpSpendUndo>>>::_Rb_tree_base	Landed self (PDB), landing_def38_mt
+005793c4	std::_Rb_tree_base<std::pair<EHeroAbility const, SExpSpendUndo>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo>>>::_Rb_tree_base	Landed self (PDB), landing_def38_mt
+00579411	std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>, std::allocator<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>>>::_Rb_tree_base	Landed self (PDB), landing_def38_mt
+00579599	std::_Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, unsigned long>>>::_Rb_tree	Landed self (PDB), landing_def38_mt
+0057962d	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroTrainableStatType const, SExpSpendUndo>>, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, SExpSpendUndo>>>::_Rb_tree	Landed self (PDB), landing_def38_mt
+00579657	std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroAbility const, SExpSpendUndo>>, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo>>>::_Rb_tree	Landed self (PDB), landing_def38_mt
+00579681	std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>, std::_Select1st<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>>, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>>>::_Rb_tree	Landed self (PDB), landing_def38_mt
+0057986e	std::map<EHeroTrainableStatType, NUISystem::CComponent*>::map	Landed self (PDB), landing_def38_mt
+00579b0a	std::map<CCharString, unsigned long>::map	Landed self (PDB), landing_def38_mt
+0057a0e8	std::map<EHeroTrainableStatType, SExpSpendUndo>::map	Landed self (PDB), landing_def38_mt
+0057a106	std::map<EHeroAbility, SExpSpendUndo>::map	Landed self (PDB), landing_def38_mt
+0057a230	NInventory::CTCInventoryBase::OnItemDeselected	Landed self (PDB), landing_def38_sb
+005bc66f	NInventory::CTCInventoryBase::ProcessButtonBReleased	Landed self (PDB), landing_def38_sb
+005bdc77	NInventory::CTCInventoryBase::GetInventoryGuildValidity	Landed self (PDB), landing_def38_sb
+005bf4ed	NInventory::CTCInventoryBase::OnItemReturnedToInventory	Landed self (PDB), landing_def38_sb
+005bfb01	NInventory::CTCInventoryBase::ConfiscateItems	Landed self (PDB), landing_def38_sb
+005ee418	CTCInventoryAbilities::FrameUpdate	Landed self (PDB), landing_def38_sa
+005f3dc6	CTCInventoryAbilities::Copy	Landed self (PDB), landing_def38_sa
+005fa39c	CTCInventoryAbilities::OnItemSelected	Landed self (PDB), landing_def38_sa
+005faf10	CTCInventoryMap::GetScreenName	Landed self (PDB), landing_def38_sm

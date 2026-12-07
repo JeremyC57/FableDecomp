@@ -1,0 +1,2 @@
+# slot symbol emitted by the landed ctor objects (landing def37 ab / hb VTMI evidence) v this run's new self
+005faf10 slot 0 emitted ?GetScreenName@CTCInventoryMap@@UBE?AVCWideString@@XZ self ?GetScreenName@CTCInventoryMap@@UBE?AVCWideString@@XZ EQUAL

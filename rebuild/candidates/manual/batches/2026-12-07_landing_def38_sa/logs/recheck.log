@@ -1,0 +1,18 @@
+addr       parity           behav  name
+005ee418   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005ee418   WARN SHARED_HEADER_AVAILABLE CTCHero (engine/CTCHero.h)
+005ee418   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+005ee418   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+005ee418   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+005ee418   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+005ee418   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+005ee418   RELOCATION_MATCH PASS   FrameUpdate
+005f3dc6   WARN SHARED_HEADER_AVAILABLE CTCInventoryAbilities (engine/CTCInventoryAbilities.h)
+005f3dc6   WARN RELOC_NAME: ?Copy@CInventoryScreenBase@@UAEXPBU1@@Z -> 0066e7a6 labelled '_global::Nop_ret4_0066e7a6'
+005f3dc6   RELOCATION_MATCH PASS   Copy
+005fa39c   MATCH            PASS   OnItemSelected
+
+WINS: 3
+  005ee418 RELOCATION_MATCH CTCInventoryAbilities::?FrameUpdate@CTCInventoryAbilities@@UAEXXZ
+  005f3dc6 RELOCATION_MATCH CTCInventoryAbilities::?Copy@CTCInventoryAbilities@@UAEXABVCTCBase@@@Z
+  005fa39c MATCH CTCInventoryAbilities::?OnItemSelected@CTCInventoryAbilities@@UAEXJAA_N@Z

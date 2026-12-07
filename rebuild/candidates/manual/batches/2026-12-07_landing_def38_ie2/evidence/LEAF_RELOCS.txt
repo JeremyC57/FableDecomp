@@ -1,0 +1,13 @@
+# 0x0057832D leaf relocations, HEAD row v ie2 row (instruction bytes identical; only these names differ)
+5,7c5,7
+< 			30: DISP32	??0CTutorialSoundMap@@QAE@XZ
+< 			3b: DISP32	??0CStatUndoMap@@QAE@XZ
+< 			46: DISP32	??0CAbilityUndoMap@@QAE@XZ
+---
+> 			30: DISP32	??0?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ
+> 			3b: DISP32	??0?$map@W4EHeroTrainableStatType@@USExpSpendUndo@@U?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ
+> 			46: DISP32	??0?$map@W4EHeroAbility@@USExpSpendUndo@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ
+9c9
+< 			ee: DISP32	??0CStatComponentMap@@QAE@XZ
+---
+> 			ee: DISP32	??0?$map@W4EHeroTrainableStatType@@PAVCComponent@NUISystem@@U?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ

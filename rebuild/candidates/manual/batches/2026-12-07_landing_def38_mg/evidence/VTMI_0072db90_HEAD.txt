@@ -1,0 +1,25 @@
+row.obj ??_7CTCInventoryMagic@@6BCBase@NHeroInformationScreens@@@ retail 012668d8 slots 4 BAD notes 0
+  0 BAD 0072db00 __purecall want ?GetScreenName@CTCInventoryMagic@@UBE?AVCWideString@@XZ;GetScreenName
+  1 BAD 0072daa0 __purecall want ?GetPlayerMode@CTCInventoryMagic@@UBE?AW4EPlayerMode@@XZ
+  2 BAD 0072dab0 __purecall want ?GetScreenType@CTCInventoryMagic@@UBE?AW4EScreenType@NHeroInformationScreens@@XZ
+row.obj ??_7CTCInventoryMagic@@6BCTCInventoryBase@NInventory@@@ retail 012668ec slots 86 BAD notes 0
+  0 OK 0072dd30 ??_ECTCInventoryMagic@@UAEPAXI@Z ??_G bytes EQ (30)
+  4 BAD 0072dc70 ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ want ?OnCreate@CTCInventoryMagic@@UAEXXZ
+  11 BAD 0072dac0 ?DrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z want ?DrawPreparePrimitivesForRendering@CTCInventoryMagic@@QAEXPAUCViewport@@@Z
+  12 BAD 005bfb96 ?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z want ?Copy@CTCInventoryBase;?Copy@CTCInventoryBase@@QAEXPBVCTCBase@@@Z;?Copy@CTCInventoryBase@@UAEXPBU1@@Z;?Copy@CTCInventoryBase@NInventory@@UAEXPBV12@@Z
+  21 BAD 0072dce0 __purecall want ?GetInterfaceType@CTCInventoryMagic@@UBE?AW4ETCInterfaceType@@XZ
+  22 BAD 0072dcf0 __purecall want ?GetClassTypeName@CTCInventoryMagic@@UBE?AVCCharString@@XZ
+  30 BAD 0072db70 ?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ want ?OpenInventory@CTCInventoryMagic@@UAEXXZ
+  33 BAD 0072dd10 __purecall want _Clear@8
+  35 BAD 0057a230 ?OnItemDeselected@CTCInventoryBase@NInventory@@UAEXJAA_N@Z want ?OnItemDeselected@CTCInventoryBase@@QAEXHH@Z
+  37 BAD 0072dd20 ?OnChangeCategory@CTCInventoryBase@NInventory@@UAEXXZ want ?OnChangeCategory@CTCInventoryMagic@@UAEXXZ
+  49 BAD 005bdc77 ?GetInventoryGuildValidity@CTCInventoryBase@NInventory@@UAE_NXZ want ?GetInventoryGuildValidity@CTCInventoryBase_Retail@@QAE_NXZ
+  59 BAD 005bc66f ?ProcessButtonBReleased@CTCInventoryBase@NInventory@@UAEXXZ want ?CTCInventoryBase_ProcessButtonBReleased@@YIXPAUCTCInventoryBase@@@Z;?CTCInventoryQuests_HelperB@@YIXPAVCTCInventoryQuests@@@Z;?ProcessButtonBReleased@CTCInventoryBase_Retail@@QAEXXZ;@Tail_005bc66f@4
+  68 BAD 004e7d43 ?ProcessTradeAction@CTCInventoryBase@NInventory@@UAEXXZ want ?ProcessTradeAction@CTCInventoryBase@@QAEXXZ
+  76 BAD 004e7d4d ?GetCategoryNameFromAssociation@CTCInventoryBase@NInventory@@UBE?AVCWideString@@PAVCThing@@@Z want ?GetEmptyItemText@CTCInventoryBase_Retail@@QAE?AVCWideString@@J@Z;GetEmptyItemText
+  77 BAD 0057a233 ?ConstructScreen@CTCInventoryBase@NInventory@@UAEPAVCComponent@NUISystem@@PAV34@@Z want ?ConstructScreen@CTCInventoryBase@@QAEHH@Z
+  80 BAD 005bf654 ?AddItemToInventory@CTCInventoryBase@NInventory@@UAE_NJJ_N0J0@Z want ?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z
+  81 BAD 005bf32d ?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z want ?AddItemToInventory@CTCInventoryBase@NInventory@@UAE_NJJ_N0J0@Z
+  83 BAD 005bf4ed ?OnItemReturnedToInventory@CTCInventoryBase@NInventory@@MAEXAAVCThing@@@Z want ?OnItemReturnedToInventory@CTCInventoryBase_Retail@@UAEXAAVCThing@@@Z;?vfunc_83@CTCInventoryBase_Retail@@QAEXPAVCThing@@@Z;OnItemReturnedToInventory
+  85 BAD 005bfb01 ?ConfiscateItems@CTCInventoryBase@NInventory@@MAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z want ?ConfiscateItems@CTCInventoryBase@NInventory@@MAEX;?ConfiscateItems@CTCInventoryBase_Retail@@QAEXABUCItemVector@@@Z
+GATE2 BAD

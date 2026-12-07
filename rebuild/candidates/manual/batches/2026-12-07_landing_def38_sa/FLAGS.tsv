@@ -1,0 +1,4 @@
+id	address	flag	evidence
+F38-1	0072db90	the CTCInventoryMagic ctor's object (FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22) also emitted vftable slots 80 / 81 swapped, as F37-1's dtor did; fixed in runs/mg with the dtor's	runs/mg/evidence/VTMI_0072db90_HEAD.txt / _NEW.txt
+F38-2	005bc66f / 005bf4ed / 005bfb01	after runs/sb the selves are PDB spellings, but outside stand-in binder lines keep them split_fixable (witnesses 005fd0b0, 0061b5f0, 00576c39, 005c2e82, 005c99fd)	NAME_FIXES.tsv
+F38-3	0057832d	the CBase vftable 0x0124F108 still gates BAD at table level (the row-local CBase model has 1 slot, retail 4: RETAIL_LONGER), HEAD too; the primary vftable 0x0124F11C keeps the row-local `??_7CTCInventoryExperience@@6BCTCInventoryBase@@@` name and slot 0 `?v00@CTCInventoryExperience@@UAEXXZ` (undefined external, HEAD too) for the ??_E at 0x0057A28B: the primary-base port (as nf308 for the Clothing / Map ctors)	runs/ie2/evidence/VTMI_NEW.txt, RELSYM.txt

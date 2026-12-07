@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0057832d	ACCEPT	??0CTCInventoryExperience@@QAE@AAVCThing@@@Z	??0CTCInventoryExperience@@QAE@AAVCThing@@@Z	narrow port (R37-2) after runs/mt: the four made-up map member types become their Ego_r.pdb STLport maps (explicit-specialization ctor declarations); the CBase slot 0 is GetScreenName() const (retires the made-up thunk spelling); strict leaf RM PASS, strict headers HEADER_POLICY with the same warnings as HEAD

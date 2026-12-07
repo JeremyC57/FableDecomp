@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0057832d   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0057832d   WARN SHARED_HEADER_AVAILABLE CTCInventoryExperience (engine/CTCInventoryExperience.h)
+0057832d   WARN RELOC_NAME: ??0CAnimatorList@@QAE@ABU?$CAllocator@VCSliderAnimator@@@@@Z -> 005792bf labelled 'CTCInventoryExperience_Constructor'
+0057832d   RELOCATION_MATCH PASS   CTCInventoryExperience
+
+WINS: 1
+  0057832d RELOCATION_MATCH CTCInventoryExperience::??0CTCInventoryExperience@@QAE@AAVCThing@@@Z

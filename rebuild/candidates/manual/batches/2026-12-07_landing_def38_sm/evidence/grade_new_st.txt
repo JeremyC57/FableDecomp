@@ -1,0 +1,8 @@
+addr       parity           behav  name
+005faf10   WARN SHARED_HEADER_AVAILABLE CInventoryDef (engine/CInventoryDef.h)
+005faf10   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005faf10   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+005faf10   HEADER_POLICY    -      vfunc_0
+
+WINS: 0
+EXIT 0

@@ -1,0 +1,1 @@
+# trkrun mg + ov against the worktree: no status moves

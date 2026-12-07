@@ -1,0 +1,7 @@
+004e7d43	agree_unverified	agree_pdb
+004e7d4d	standin	agree_pdb
+0057a230	agree_unverified	agree_pdb
+005bc66f	split_unknown	split_fixable
+005bdc77	standin	agree_pdb
+005bf4ed	split_unknown	split_fixable
+005bfb01	split_unknown	split_fixable

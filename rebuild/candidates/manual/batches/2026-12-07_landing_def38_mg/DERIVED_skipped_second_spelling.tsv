@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@ABEXAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@_N@Z	005bfa44	005bfd5e	NF501 witness: leaf relocation of landed row 005bfd5e (func, other_spelling; target split_unknown)
+add	?ItemIndex@CInputProcessQuickAccessItems@@0JA	0137ee78	0068e510	NF501 witness: leaf relocation of landed row 0068e510 (data, no_self; target split_unknown)
+add	?ButtonIndex@CInputProcessQuickAccessItems@@0JA	0137ee7c	0068e510	NF501 witness: leaf relocation of landed row 0068e510 (data, no_self; target split_unknown)

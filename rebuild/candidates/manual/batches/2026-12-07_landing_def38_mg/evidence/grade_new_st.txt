@@ -1,0 +1,55 @@
+addr       parity           behav  name
+004b1d30   WARN RELOC_NAME: ?SetQuestPersistFlagForAllItems@CTCInventoryBase@NInventory@@QAEX_N@Z -> 005bcf4c labelled 'NInventory::CTCInventoryBase::SetQuestPersistentFlagForItems'
+004b1d30   RELOCATION_MATCH PASS   SetQuestAsCompleted
+00581a6d   RELOCATION_MATCH PASS   ProcessButtonAReleased
+00581ae1   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00581ae1   HEADER_POLICY    -      ProcessButtonXReleased
+00587749   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00587749   HEADER_POLICY    -      ProcessDPadUpReleased
+00590235   RELOCATION_MATCH PASS   GetItemsListUIComponent
+00591b7f   RELOCATION_MATCH PASS   UpdateContextSensitiveItems
+005b34d5   RELOCATION_MATCH PASS   ProcessButtonAReleased
+005bd9b2   RELOCATION_MATCH PASS   SelectHighlightedItem
+005bdcb4   RELOCATION_MATCH PASS   HighlightNextItem
+005bdcdc   RELOCATION_MATCH PASS   HighlightPreviousItem
+005bf8cb   RELOCATION_MATCH PASS   InitialiseInventoryWithItems
+005bd4ce   MATCH            PASS   IsTrackingSelectedItems
+005bfd5e   WARN RELOC_NAME: ??1?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ -> 005c1e30 labelled '_global::StdList_Dtor_005c1e30'
+005bfd5e   RELOCATION_MATCH PASS   OnSerialise
+005bf91a   RELOCATION_MATCH PASS   ReturnAllConfiscatedItems
+005bdd04   RELOCATION_MATCH PASS   SelectHighlightedItem
+005c2e2a   RELOCATION_MATCH PASS   ProcessButtonAReleased
+0064ae80   WARN RELOC_NAME: ?IsAbilityAvailable@CTCSpecialAbilities@@QBE_NW4EHeroAbility@@@Z -> 0072c430 labelled 'CTCSpecialAbilities::CTCSpecialAbilities::GetAbilityAvailability'
+0064ae80   RELOCATION_MATCH PASS   DrawAbilityButton
+0064db2b   RELOCATION_MATCH PASS   DrawAbilityList
+0064a9c8   RELOCATION_MATCH PASS   DisplayNextMessage
+0064a639   RELOCATION_MATCH PASS   Draw
+0068e510   RELOCATION_MATCH PASS   ProcessInput
+0072db90   RELOCATION_MATCH PASS   CTCInventoryMagic
+0072dbe0   RELOCATION_MATCH PASS   ~CTCInventoryMagic
+00895430   RELOCATION_MATCH PASS   IsDPadButtonHeldForExpression
+
+WINS: 22
+  004b1d30 RELOCATION_MATCH CQuestManager::?SetQuestAsCompleted@CQuestManager@@QAE_NABVCCharString@@_N11@Z
+  00581a6d RELOCATION_MATCH CTCInventory::?ProcessButtonAReleased@CTCInventory@@UAEXXZ
+  00590235 RELOCATION_MATCH CTCInventory::?GetItemsListUIComponent@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+  00591b7f RELOCATION_MATCH CTCInventory::?UpdateContextSensitiveItems@CTCInventory@@QAEXXZ
+  005b34d5 RELOCATION_MATCH CTCInventoryClothing::?ProcessButtonAReleased@CTCInventoryClothing@@UAEXXZ
+  005bd9b2 RELOCATION_MATCH NInventory::CCategory::?SelectHighlightedItem@CCategory@NInventory@@QAEXAA_N@Z
+  005bdcb4 RELOCATION_MATCH NInventory::CTCInventoryBase::?HighlightNextItem@CTCInventoryBase@NInventory@@QAEXXZ
+  005bdcdc RELOCATION_MATCH NInventory::CTCInventoryBase::?HighlightPreviousItem@CTCInventoryBase@NInventory@@QAEXXZ
+  005bf8cb RELOCATION_MATCH NInventory::CTCInventoryBase::?InitialiseInventoryWithItems@CTCInventoryBase@NInventory@@AAEXABV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@@Z
+  005bd4ce MATCH NInventory::CTCInventoryBase::?IsTrackingSelectedItems@CTCInventoryBase@NInventory@@QBE_NXZ
+  005bfd5e RELOCATION_MATCH NInventory::CTCInventoryBase::?OnSerialise@CTCInventoryBase@NInventory@@MAEXAAVCPersistContext@@_N@Z
+  005bf91a RELOCATION_MATCH NInventory::CTCInventoryBase::?ReturnAllConfiscatedItems@CTCInventoryBase@NInventory@@UAEXXZ
+  005bdd04 RELOCATION_MATCH NInventory::CTCInventoryBase::?SelectHighlightedItem@CTCInventoryBase@NInventory@@QAEXAA_N@Z
+  005c2e2a RELOCATION_MATCH CTCInventoryWeapons::?ProcessButtonAReleased@CTCInventoryWeapons@@UAEXXZ
+  0064ae80 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtons::?DrawAbilityButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@JJJM@Z
+  0064db2b RELOCATION_MATCH NPlayerGui::CDrawAbilityButtons::?DrawAbilityList@CDrawAbilityButtons@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@M@Z
+  0064a9c8 RELOCATION_MATCH NPlayerGui::CDrawGuildSeal::?DisplayNextMessage@CDrawGuildSeal@NPlayerGui@@QAEXXZ
+  0064a639 RELOCATION_MATCH NPlayerGui::CDrawGuildSeal::?Draw@CDrawGuildSeal@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z
+  0068e510 RELOCATION_MATCH CInputProcessQuickAccessItems::?ProcessInput@CInputProcessQuickAccessItems@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+  0072db90 RELOCATION_MATCH CTCInventoryMagic::??0CTCInventoryMagic@@QAE@AAVCThing@@@Z
+  0072dbe0 RELOCATION_MATCH CTCInventoryMagic::??1CTCInventoryMagic@@UAE@XZ
+  00895430 RELOCATION_MATCH CGameScriptInterface::?IsDPadButtonHeldForExpression@CGameScriptInterface@@UBE_NABVCCharString@@@Z
+EXIT 0

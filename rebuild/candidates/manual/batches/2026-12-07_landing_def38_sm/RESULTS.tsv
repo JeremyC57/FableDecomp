@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005faf10	ACCEPT	vfunc_0	?GetScreenName@CTCInventoryMap@@UBE?AVCWideString@@XZ	in-place rename (R37-1): vfunc_0 -> GetScreenName, const (name + qualifier); relabel.tsv; strict headers fails as at HEAD (same 3 warnings), strict leaf RM PASS

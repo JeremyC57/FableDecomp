@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?FrameUpdate@CTCInventoryAbilities@@UAEXXZ	005ee418	005f3bcf	R37-1 slot witness: the vftable 0x01256AD4 emitted by landed row 005f3bcf binds this slot to the target's new self spelling (= self; the derived add skipped at landing def37_ab)
+add	?Copy@CTCInventoryAbilities@@UAEXABVCTCBase@@@Z	005f3dc6	005f3bcf	R37-1 slot witness: the vftable 0x01256AD4 emitted by landed row 005f3bcf binds this slot to the target's new self spelling (= self; the derived add skipped at landing def37_ab)
+add	?OnItemSelected@CTCInventoryAbilities@@UAEXJAA_N@Z	005fa39c	005f3bcf	R37-1 slot witness: the vftable 0x01256AD4 emitted by landed row 005f3bcf binds this slot to the target's new self spelling (= self; the derived add skipped at landing def37_ab)

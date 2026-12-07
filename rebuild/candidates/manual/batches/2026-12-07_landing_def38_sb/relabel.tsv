@@ -1,0 +1,2 @@
+005bdc77	NInventory::CTCInventoryBase	GetInventoryGuildValidity
+004e7d4d	NInventory::CTCInventoryBase	GetCategoryNameFromAssociation

@@ -1,0 +1,4 @@
+# slot symbol emitted by the landed ctor objects (landing def37 ab / hb VTMI evidence) v this run's new self
+005ee418 slot 9 emitted ?FrameUpdate@CTCInventoryAbilities@@UAEXXZ self ?FrameUpdate@CTCInventoryAbilities@@UAEXXZ EQUAL
+005f3dc6 slot 12 emitted ?Copy@CTCInventoryAbilities@@UAEXABVCTCBase@@@Z self ?Copy@CTCInventoryAbilities@@UAEXABVCTCBase@@@Z EQUAL
+005fa39c slot 33 emitted ?OnItemSelected@CTCInventoryAbilities@@UAEXJAA_N@Z self ?OnItemSelected@CTCInventoryAbilities@@UAEXJAA_N@Z EQUAL

@@ -1,0 +1,7 @@
+# post-rename census (gen/census.py): 116 landed rows whose source names the new spellings' classes / members / map types, compiled with catalog flags; carriers of the 23 new selves (sa / sb / sm / mt)
+00/9f/CCodeSectionManager_CCodeSectionManager_009f0320.cpp	11 20
+CENSUS_DONE 116
+CENSUS_EXIT 0
+# carrier copies v retail (pk_all --addrs with the new selves):
+NEQ 0057932f 27 v 22 leafref n reach n
+NEQ 00579b0a 54 v 25 leafref n reach n

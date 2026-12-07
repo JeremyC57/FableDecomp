@@ -20,12 +20,28 @@
 //   of stlport/fable_map.h (Ego_r.pdb member type; FableWin.pdb ctor spelling, the self of 0x00579842), its constructor declared as an
 //   explicit specialization (no COMDAT here); was the made-up CAbilityComponentMap. The other four maps and the list keep their row-local
 //   stand-ins until their constructors' selves are ported (tutorial-sound / stat-undo / ability-undo / stat-component maps, the list).
+// Port (agent DEF38, 2026-12-07, after runs/mt): the other four maps are their Ego_r.pdb member types on stlport/fable_map.h, each
+//   constructor an explicit-specialization declaration (the selves runs/mt gives 0x00579B0A / 0x0057A0E8 / 0x0057A106 / 0x0057986E):
+//   map<CCharString, unsigned long> TutorialSoundHandles, map<EHeroTrainableStatType, SExpSpendUndo> UndoableStatBuys, map<EHeroAbility,
+//   SExpSpendUndo> UndoableAbilityBuys, map<EHeroTrainableStatType, NUISystem::CComponent*> UpgradableStats (was CTutorialSoundMap /
+//   CStatUndoMap / CAbilityUndoMap / CStatComponentMap, made up); CCharString is fable_string.h's. The CBase vftable's slot 0 is the
+//   override GetScreenName() const (Ego_r + FableWin ?GetScreenName@CTCInventoryExperience@@UBE?AVCWideString@@XZ, the self of
+//   0x0056EEF6), declared on the row-local CBase model and the class (was a shared `v00` that emitted the made-up this-adjustor thunk
+//   ?v00@CTCInventoryExperience@@WBDA@AEXXZ). The list keeps its stand-in (0x005792BF HELD). Narrow (R37-2): the row-local
+//   CTCInventoryBase / CBase / CTCInventoryExperience models stay.
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY
 #include "rebuild_abi.h"
 #include "stlport/fable_map.h"
 #include "engine/EHeroAbility.h"
+#include "engine/EHeroTrainableStatType.h"
+#include "fable_string.h"
+struct SExpSpendUndo;                                   // Ego_r.pdb global record (named only: the map constructors are declarations)
 namespace NUISystem { class CComponent; }
+template<> std::map<CCharString, unsigned long>::map();                                        // 0x00579B0A
+template<> std::map<EHeroTrainableStatType, SExpSpendUndo>::map();                             // 0x0057A0E8
+template<> std::map<EHeroAbility, SExpSpendUndo>::map();                                       // 0x0057A106
+template<> std::map<EHeroTrainableStatType, NUISystem::CComponent*>::map();                    // 0x0057986E
 template<> std::map<EHeroAbility, NUISystem::CComponent*>::map();                              // 0x00579842
 #pragma optimize("y", off)
 #pragma optimize("s", on)
@@ -41,15 +57,11 @@ struct CTCInventoryBase {
 };
 namespace NHeroInformationScreens {
 class CBase { public:                                              // vtable 0x0123A3E0
-    virtual void v00();
+    virtual CWideString GetScreenName() const;                     // slot 0 (pure in the shared header)
     CBase();                                                // 0x0066E734
 };
 }
 
-struct CTutorialSoundMap { unsigned char _body[0xc]; CTutorialSoundMap(); };         // 0x00579B0A
-struct CStatUndoMap { unsigned char _body[0xc]; CStatUndoMap(); };                   // 0x0057A0E8
-struct CAbilityUndoMap { unsigned char _body[0xc]; CAbilityUndoMap(); };             // 0x0057A106
-struct CStatComponentMap { unsigned char _body[0xc]; CStatComponentMap(); };         // 0x0057986E
 
 template <class T> struct CAllocator { CAllocator() { } };
 template <class V, class A> struct CAllocProxy : A {      // STLport _STLP_alloc_proxy
@@ -78,12 +90,11 @@ struct CAnimatorIterator {
 class CEnginePrimitiveHandle { public: long Handle; };
 struct ExperienceSpendEvent { bool enable; bool initiate; long time; };
 struct ExperienceSpendInfo { long currentSpend; long initialSpend; long levelUpSpend; };
-class CCharString { void* PStringData; };
 
 class CTCInventoryExperience : public CTCInventoryBase, public NHeroInformationScreens::CBase { public:
-    CTutorialSoundMap TutorialSoundHandles;                                 // +0x134
-    CStatUndoMap UndoableStatBuys;                                          // +0x140
-    CAbilityUndoMap UndoableAbilityBuys;                                    // +0x14C
+    std::map<CCharString, unsigned long> TutorialSoundHandles;              // +0x134
+    std::map<EHeroTrainableStatType, SExpSpendUndo> UndoableStatBuys;       // +0x140
+    std::map<EHeroAbility, SExpSpendUndo> UndoableAbilityBuys;              // +0x14C
     CVector<CEnginePrimitiveHandle> ExperiencePrimitiveHandles;             // +0x158
     CVector<CEnginePrimitiveHandle> ExperienceStrengthPrimitiveHandles;     // +0x164
     CVector<CEnginePrimitiveHandle> ExperienceSkillPrimitiveHandles;        // +0x170
@@ -113,7 +124,7 @@ class CTCInventoryExperience : public CTCInventoryBase, public NHeroInformationS
     long NumItems;                                                          // +0x218
     bool DestroyEverything;                                                 // +0x21C
     long PreviousScreenType;                                                // +0x220 EScreenType
-    CStatComponentMap UpgradableStats;                                      // +0x224
+    std::map<EHeroTrainableStatType, NUISystem::CComponent*> UpgradableStats;   // +0x224
     std::map<EHeroAbility, NUISystem::CComponent*> UpgradableAbilities;     // +0x230
     CVector<CComponent*> ExpSliders;                                        // +0x23C
     CVector<CCharString> TutorialsPlayed;                                   // +0x248
@@ -125,6 +136,7 @@ class CTCInventoryExperience : public CTCInventoryBase, public NHeroInformationS
     long PointsSkill;                                                       // +0x268
     long PointsWill;                                                        // +0x26C
     virtual void v00();
+    virtual CWideString GetScreenName() const;                              // CBase slot 0, 0x0056EEF6
     CTCInventoryExperience(CThing& thing);
 };
 

@@ -62023,7 +62023,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0057986e'
-        Module = '_global'
+        Module = 'std::map<EHeroTrainableStatType, NUISystem::CComponent*>'
         Source = '00/57/global_CopyBackBufferToTexture_0057986e.cpp'
         TestSource = '00/57/global_CopyBackBufferToTexture_0057986e_test.cpp'
         PassPattern = 'PARITY_OK'
@@ -94128,21 +94128,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00579b0a'
-        Module = 'std::map<T_00579b0a>'
+        Module = 'std::map<CCharString, unsigned long>'
         Source = '00/57/std_map_T_00579b0a_map_00579b0a.cpp'
         TestSource = '00/57/std_map_T_00579b0a_map_00579b0a_test.cpp'
         PassPattern = '00579b0a_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0057a0e8'
-        Module = 'std::map<T_0057a0e8>'
+        Module = 'std::map<EHeroTrainableStatType, SExpSpendUndo>'
         Source = '00/57/std_map_T_0057a0e8_map_0057a0e8.cpp'
         TestSource = '00/57/std_map_T_0057a0e8_map_0057a0e8_test.cpp'
         PassPattern = '0057a0e8_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0057a106'
-        Module = 'std::map<T_0057a106>'
+        Module = 'std::map<EHeroAbility, SExpSpendUndo>'
         Source = '00/57/std_map_T_0057a106_map_0057a106.cpp'
         TestSource = '00/57/std_map_T_0057a106_map_0057a106_test.cpp'
         PassPattern = '0057a106_TEST PASS'
@@ -124633,7 +124633,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0057932f'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<CCharString const, unsigned long>, std::allocator<std::pair<CCharString const, unsigned long>>>'
         Source = '00/57/global_Alloc24ByteStruct16_0057932f.cpp'
         TestSource = '00/57/global_Alloc24ByteStruct16_0057932f_test.cpp'
         PassPattern = 'ALLOC22_0057932f_PASS'
@@ -124647,21 +124647,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005793a0'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, SExpSpendUndo>, std::allocator<std::pair<EHeroTrainableStatType const, SExpSpendUndo>>>'
         Source = '00/57/global_Alloc72ByteStruct_005793a0.cpp'
         TestSource = '00/57/global_Alloc72ByteStruct_005793a0_test.cpp'
         PassPattern = 'ALLOC22_005793a0_PASS'
     }
     [pscustomobject]@{
         Address = '005793c4'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EHeroAbility const, SExpSpendUndo>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo>>>'
         Source = '00/57/global_Alloc72ByteStruct2_005793c4.cpp'
         TestSource = '00/57/global_Alloc72ByteStruct2_005793c4_test.cpp'
         PassPattern = 'ALLOC22_005793c4_PASS'
     }
     [pscustomobject]@{
         Address = '00579411'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>, std::allocator<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>>>'
         Source = '00/57/global_Alloc24ByteStruct18_00579411.cpp'
         TestSource = '00/57/global_Alloc24ByteStruct18_00579411_test.cpp'
         PassPattern = 'ALLOC22_00579411_PASS'
@@ -125130,7 +125130,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00579599'
-        Module = '_global'
+        Module = 'std::_Rb_tree<CCharString, std::pair<CCharString const, unsigned long>, std::_Select1st<std::pair<CCharString const, unsigned long>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, unsigned long>>>'
         Source = '00/57/global_ContainerInitSmall1_00579599.cpp'
         TestSource = '00/57/global_ContainerInitSmall1_00579599_test.cpp'
         PassPattern = 'LISTINIT_00579599_PASS'
@@ -125144,21 +125144,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0057962d'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroTrainableStatType const, SExpSpendUndo>>, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, SExpSpendUndo>>>'
         Source = '00/57/global_ContainerInitMedium1_0057962d.cpp'
         TestSource = '00/57/global_ContainerInitMedium1_0057962d_test.cpp'
         PassPattern = 'LISTINIT_0057962d_PASS'
     }
     [pscustomobject]@{
         Address = '00579657'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EHeroAbility, std::pair<EHeroAbility const, SExpSpendUndo>, std::_Select1st<std::pair<EHeroAbility const, SExpSpendUndo>>, std::less<EHeroAbility>, std::allocator<std::pair<EHeroAbility const, SExpSpendUndo>>>'
         Source = '00/57/global_ContainerInitMedium2_00579657.cpp'
         TestSource = '00/57/global_ContainerInitMedium2_00579657_test.cpp'
         PassPattern = 'LISTINIT_00579657_PASS'
     }
     [pscustomobject]@{
         Address = '00579681'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EHeroTrainableStatType, std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>, std::_Select1st<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>>, std::less<EHeroTrainableStatType>, std::allocator<std::pair<EHeroTrainableStatType const, NUISystem::CComponent*>>>'
         Source = '00/57/global_ContainerInitSmall3_00579681.cpp'
         TestSource = '00/57/global_ContainerInitSmall3_00579681_test.cpp'
         PassPattern = 'LISTINIT_00579681_PASS'
@@ -214579,7 +214579,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e7d4d'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/4e/CTCInventoryBase_GetEmptyItemText_004e7d4d.cpp'
         TestSource = '00/4e/CTCInventoryBase_GetEmptyItemText_004e7d4d_test.cpp'
         PassPattern = '004e7d4d_TEST PASS'
@@ -214663,7 +214663,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005bdc77'
-        Module = 'CTCInventoryBase'
+        Module = 'NInventory::CTCInventoryBase'
         Source = '00/5b/CTCInventoryBase_GetInventoryGuildValidity_005bdc77.cpp'
         TestSource = '00/5b/CTCInventoryBase_GetInventoryGuildValidity_005bdc77_test.cpp'
         PassPattern = '005bdc77_TEST PASS'

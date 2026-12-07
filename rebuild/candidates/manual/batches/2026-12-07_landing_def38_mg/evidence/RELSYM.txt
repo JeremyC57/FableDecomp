@@ -1,0 +1,2 @@
+00590235 UNDEF not in PDB sets / bindings: ?TITLE_NAME@?A0xf9975e32@@3VCCharString@@A
+relsym: 24 objects, 1 problems, 0 vftables unbound at the retail address
