@@ -1,0 +1,5 @@
+# gen/trkruns.sh dm (dm alone) v the worktree, then gl + dm; moves.py output
+004855a3	split_unknown	agree_std
+# gl + dm
+004855a3	split_unknown	agree_std
+013b8aa0	split_unknown	agree_pdb

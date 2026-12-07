@@ -1,0 +1,2 @@
+address	note
+0053d200	run gl: in-place respell of the 0x013B8AA0 global (g_MenuTimer -> the protected static CMenuEntry::GLastInputTime, Ego_d): name / scope / access only, through the add-only header opt-in FABLE_RETAIL_CMENUENTRY_GLASTINPUTTIME; no model change (the row was already on the shared headers). GoForward 0x0053D720 / GoBackwards 0x0053DDD0 / DeleteMenuComponents 0x00587A41 are full ports, not R522-7

@@ -1,0 +1,24 @@
+# leaf ?GoForward@CMenuEntry@NUISystem@@MAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@CComponentVector@NUISystem@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ACComponentVector@NUISystem@@QAEAAV?$CCountedPointer@VCComponent@NUISystem@@@1@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCComponent@NUISystem@@@NUISystem@@QBEPAVCComponent@1@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CDefPointer@UCFrontEndManagerDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@UCFrontEndManagerDef@@@@QBEPAUCFrontEndManagerDef@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@PAUCActionParam_@NUISystem@@@@QBEAAPAUCActionParam_@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@PAUCActionParam_@NUISystem@@@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_List_iterator@PAUCActionParam_@NUISystem@@@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@J@@QBEAAJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@J@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9?$_List_iterator@J@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CDefPointer@UCMenuDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@UCMenuDef@@@@QBEPAUCMenuDef@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAUCActionParam_@NUISystem@@@@QAE@PAU?$_List_node@PAUCActionParam_@NUISystem@@@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@J@@QAE@PAU?$_List_node@J@@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	?PlayForwardSound@CMenuEntry@NUISystem@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CPodList@PAUCActionParam_@NUISystem@@@@QBE?AU?$_List_iterator@PAUCActionParam_@NUISystem@@@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CPodList@PAUCActionParam_@NUISystem@@@@QBE?AU?$_List_iterator@PAUCActionParam_@NUISystem@@@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$CPodList@J@@QBE?AU?$_List_iterator@J@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$CPodList@J@@QBE?AU?$_List_iterator@J@@XZ

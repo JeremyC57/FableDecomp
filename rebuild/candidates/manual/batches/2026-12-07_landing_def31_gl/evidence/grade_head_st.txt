@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0053d200   RELOCATION_MATCH PASS   ProcessEvent
+0053d720   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0053d720   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0053d720   HEADER_POLICY    -      GoForward
+0053ddd0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0053ddd0   HEADER_POLICY    -      vfunc_156
+
+WINS: 1
+  0053d200 RELOCATION_MATCH NUISystem::CMenuEntry::?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z
+EXIT 0

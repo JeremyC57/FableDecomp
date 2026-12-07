@@ -226,7 +226,6 @@ T1	signature	CViewport	3	1		01249a30 01249a38 01249a5c
 T1	signature	CZoomingComponent	3	1		01247d98 01247da0 01247dc4
 T1	signature	CAIStateGroupBase	2	3	engine/CAIStateGroupBase.h	00980770 00980bd0
 T1	signature	CBankFileAsyncData	2	1	engine/CBankFileAsyncData.h	0129b8a0 0129b8b4
-T1	signature	CCombatManager	2	3	engine/CCombatManager.h	006e9360 006edc50
 T1	signature	CDraggableInto	2	1		0124b2a8 0124b2b0
 T1	signature	CEnginePrimitiveManagerOcclusionBase	2	3	engine/CEnginePrimitiveManagerOcclusionBase.h	00b90270 00b903d0
 T1	signature	CManager	2	2	engine/CManager.h	0041db84 0066e9e9
@@ -253,6 +252,7 @@ T1	signature	CBlurredAttitudesDef	1	1	engine/CBlurredAttitudesDef.h	0067c6d0
 T1	signature	CCRCSymbolMap	1	1	engine/CCRCSymbolMap.h	013d27e8
 T1	signature	CCharString	1	1		0099e5f0
 T1	signature	CChunkedFileChunk	1	1	engine/CChunkedFileChunk.h	00aa75c0
+T1	signature	CCombatManager	1	2	engine/CCombatManager.h	006e9360
 T1	signature	CComponent	1	3		00533b50
 T1	signature	CConsole	1	1	engine/CConsole.h	009ed190
 T1	signature	CCreatureAction_PlayAnimation	1	1	engine/CCreatureAction_PlayAnimation.h	00843a80
@@ -1644,7 +1644,6 @@ T3	other	CTCCreatureGroupBoastingCrowd	1	1	engine/CTCCreatureGroupBoastingCrowd.
 T3	other	CTCCreatureGroupTag	1	3	engine/CTCCreatureGroupTag.h	008138e0
 T3	other	CTCCreatureModeManager	1	3	engine/CTCCreatureModeManager.h	0073a840
 T3	other	CTCCreatureNavigation	1	1	engine/CTCCreatureNavigation.h	006cb9d0
-T3	other	CTCDParticleEmitter	1	1	engine/CTCDParticleEmitter.h	006e0de0
 T3	other	CTCDegradableBarrier	1	1		004d3e99
 T3	other	CTCDivineWrath	1	1	engine/CTCDivineWrath.h	004d4a99
 T3	other	CTCDoor	1	1	engine/CTCDoor.h	00730610
@@ -7017,7 +7016,6 @@ T3	emit ?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAV
 T3	emit ?FinishAction@CCreatureAction_UnsheatheWeapons@@UAEXXZ	CCreatureAction_UnsheatheWeapons_Methods	1	1		008b69d0
 T3	emit ?Clone@CCreatureAction_VillagerAttackKnockdown@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_VillagerAttackKnockdown	1	1	engine/CCreatureAction_VillagerAttackKnockdown.h	0097d1c0
 T3	emit ?IsBlockable@CCreatureAction_VillagerAttackKnockdown@@UBE_NXZ	CCreatureAction_VillagerAttackKnockdown_Methods	1	1		0097d0e0
-T3	emit ?Clone@CCreatureAction_WaspQueenDie@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_WaspQueenDie	1	1		008c5e90
 T3	emit ?PerformAction@CCreatureAction_WhisperSommersaultBackward@@UAEXXZ	CCreatureAction_WhisperSommersaultBackward	1	1		008c0620
 T3	emit ?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultBackward@@UBE_NXZ	CCreatureAction_WhisperSommersaultBackward	1	1		0096bff0
 T3	emit ?IsToEvadeAllHits@CCreatureAction_WhisperSommersaultForward@@UBE_NXZ	CCreatureAction_WhisperSommersaultForward	1	1		0096bf70

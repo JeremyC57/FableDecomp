@@ -1,0 +1,2 @@
+00587a41 head NEQ=1 lr=1 new NEQ=1 lr=0 newonly=1 headonly=1
+   NEW: 004118c0	12	58	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z

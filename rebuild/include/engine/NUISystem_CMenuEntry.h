@@ -123,6 +123,14 @@ protected:
     std::list<CCountedPointer<CAction> >* PPreActions;              // +0x1b0
     std::list<CCountedPointer<CAction> >* PActionsOnUnselected;     // +0x1b4
     std::list<CCountedPointer<CAction> >* PActionsOnVisible;        // +0x1b8
+#ifdef FABLE_RETAIL_CMENUENTRY_GLASTINPUTTIME
+    // Opt-in (agent DEF31, rows 0x0053D720 GoForward / 0x0053DDD0 GoBackwards / 0x0053D200 ProcessEvent): the double at 0x013B8AA0,
+    // Ego_d.pdb ?GLastInputTime@CMenuEntry@NUISystem@@1NA (protected static; ghidra_out/egod_carved_names.tsv, one PDB), next to the
+    // CMenuEntry static GForceProcessing 0x013B8AA8. GoForward / GoBackwards store GFGetTime() there (`fstp qword ptr ds:13B8AA0h`),
+    // ProcessEvent waits InputDelay after it. Static: no layout change. (Replaces the descriptive extern g_MenuTimer above for rows
+    // that define this macro.)
+    static double GLastInputTime;                                   // 0x013B8AA0
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(90, sizeof(NUISystem::CMenuEntry) == 0x1bc);

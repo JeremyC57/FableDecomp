@@ -1,0 +1,6 @@
+0053d200 head NEQ=0 lr=0 new NEQ=0 lr=0 newonly=0 headonly=0
+0053d720 head NEQ=0 lr=0 new NEQ=0 lr=0 newonly=0 headonly=0
+0053ddd0 head NEQ=0 lr=0 new NEQ=3 lr=0 newonly=3 headonly=0
+   NEW: 0042b707	24	16	n	?size@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QBEIXZ
+   NEW: 0053c7b9	34	32	n	?erase@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@P
+   NEW: 0053c7d9	22	22	n	?pop_front@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAEXXZ

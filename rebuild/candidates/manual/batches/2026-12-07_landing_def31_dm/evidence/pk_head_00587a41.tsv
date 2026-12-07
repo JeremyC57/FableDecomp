@@ -1,0 +1,11 @@
+# leaf ?DeleteMenuComponents@CTCInventory@@QAEXXZ  source_a=yes  
+NEQ	NEQ	0040f020	a,b	strong	64	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?HasTC@CThing@@QAE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	?FindTCInline@CThing@@QAEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?Nothing@CTCInventory@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CRetailVector@PAVCComponent@NUISystem@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CRetailVector@PAVCComponent@NUISystem@@@@QBEAAPAVCComponent@NUISystem@@K@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$CRetailVector@PAVCComponent@NUISystem@@@@QAEPAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$CRetailVector@PAVCComponent@NUISystem@@@@QAEPAPAVCComponent@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??$GetInterface@UCTCInterfaceC6@@@CThing@@QAE_NPAPAUCTCInterfaceC6@@J@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?clear@?$CRetailVector@PAVCComponent@NUISystem@@@@QAEXXZ

@@ -4710,9 +4710,9 @@ address	symbol	status	leaf_given
 0053d600	?OnLeftUnclicked@CMenuEntry@NUISystem@@UAEXXZ	MATCH	OnLeftUnclicked
 0053d660	?OnRightClicked@CMenuEntry@NUISystem@@UAEXXZ	MATCH	OnRightClicked
 0053d6c0	?OnObserverRemove@CMenuEntry@NUISystem@@MAEXXZ	MATCH	OnObserverRemove
-0053d720	?GoForward@CMenuEntry@NUISystem@@MAEXXZ	RELOCATION_MATCH	?GoForward@CMenuEntry@NUISystem
+0053d720	?GoForward@CMenuEntry@NUISystem@@MAEXXZ	RELOCATION_MATCH	?GoForward@CMenuEntry@NUISystem@@MAEXXZ
 0053d970	?OnUnhovered@CMenuEntry@NUISystem@@MAEXXZ	RELOCATION_MATCH	OnUnhovered
-0053ddd0	?GoBackwards@CMenuEntry@NUISystem@@MAEXXZ	RELOCATION_MATCH	vfunc_156
+0053ddd0	?GoBackwards@CMenuEntry@NUISystem@@MAEXXZ	RELOCATION_MATCH	?GoBackwards@CMenuEntry@NUISystem@@MAEXXZ
 0053e8b0	?GetActions@CMenuEntry@NUISystem@@UAEPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@XZ	MATCH	?GetActions@CMenuEntry@NUISystem@@UAEPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@XZ
 0053eda0	?ScrollChildren@CScrollingViewport@NUISystem@@UAEX_N@Z	RELOCATION_MATCH	ScrollChildren
 0053f120	??0CScrollingViewport@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CScrollingViewport@
@@ -5473,7 +5473,7 @@ address	symbol	status	leaf_given
 0058509f	?OnItemAdded@CTCInventory@@MAEXJ_N0@Z	RELOCATION_MATCH	OnItemAdded
 005850df	?SetHighlightedItemAsQuickAccessItem@CTCInventory@@QAEXJ@Z	RELOCATION_MATCH	SetHighlightedItemAsQuickAccessItem
 00587749	?ProcessDPadUpReleased@CTCInventory@@UAEXXZ	RELOCATION_MATCH	ProcessDPadUpReleased
-00587a41	?DeleteMenuComponents@CTCInventory@@QAEXXZ	RELOCATION_MATCH	DeleteMenuComponents
+00587a41	?DeleteMenuComponents@CTCInventory@@QAEXXZ	RELOCATION_MATCH	?DeleteMenuComponents@CTCInventory@@QAEXXZ
 00587b93	?OpenPCScoreboard@CTCInventory@@QAEXXZ	RELOCATION_MATCH	OpenPCScoreboard
 0058807d	?OpenPCInventoryMenu@CTCInventory@@QAEXXZ	RELOCATION_MATCH	?OpenPCInventoryMenu@CTCInventory@@QAEXXZ
 00589c55	??1CTCInventory@@UAE@XZ	RELOCATION_MATCH	??1CTCInventory

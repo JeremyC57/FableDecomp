@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00587a41   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00587a41   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00587a41   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00587a41   WARN SHARED_HEADER_AVAILABLE CTCInGameMenu (engine/CTCInGameMenu.h)
+00587a41   HEADER_POLICY    -      DeleteMenuComponents
+
+WINS: 0
+EXIT 0

@@ -1,0 +1,7 @@
+# symeq.py (RN564-2 identity): the three list<CList*> pick-any copies GoBackwards 0x0053DDD0 gains (pk NEQ v retail, not leaf-referenced) v the same symbols in the landed CSlider::ProcessEvent 0x0054AC90 object (row.obj, compiled from HEAD with its /d2inlT256); order size 0x0042B707, pop_front 0x0053C7D9, erase 0x0053C7B9
+1cd40df356d1 insns=11 0053ddd0.obj
+1cd40df356d1 insns=11 row.obj
+dc953c47b02c insns=10 0053ddd0.obj
+dc953c47b02c insns=10 row.obj
+f62983f7a061 insns=13 0053ddd0.obj
+f62983f7a061 insns=13 row.obj

@@ -1,0 +1,2 @@
+address	from	to	why
+013b8aa0	split_unknown	agree_pdb	the three spellings at 0x013B8AA0 (descriptive ?g_MenuTimer@@3NA, made-up ?LastMenuTime_013b8aa0@NUISystem@@3NA) are deleted and the one bound name is ?GLastInputTime@CMenuEntry@NUISystem@@1NA (Ego_d name set)

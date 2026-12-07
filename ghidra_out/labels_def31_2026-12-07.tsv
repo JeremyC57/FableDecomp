@@ -1,0 +1,6 @@
+address	name	evidence
+0053d200	NUISystem::CMenuEntry::ProcessEvent	Landed self (PDB), landing_def31_gl
+0053d720	NUISystem::CMenuEntry::GoForward	Landed self (PDB), landing_def31_gl
+0053ddd0	NUISystem::CMenuEntry::GoBackwards	Landed self (PDB), landing_def31_gl
+00587a41	CTCInventory::DeleteMenuComponents	Landed self (PDB), landing_def31_dm
+013b8aa0	NUISystem::CMenuEntry::GLastInputTime	Landed binding (Ego_d, one PDB set), landing_def31_gl

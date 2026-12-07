@@ -7542,7 +7542,6 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ?_S_maximum@_Rb_tree_node_base@@SAPAU1@PAU1@@Z	0041c800	0042a34e
 ?_S_minimum@_Rb_tree_node_base@@SAPAU1@PAU1@@Z	0041c7e0	0042a34e
 ?ReadPresizedString@CDataInputStream@@QAE?AVCCharString@@XZ	00996390	004fb4f0
-?g_MenuTimer@@3NA	013b8aa0	0053d720
 ??$AllocArrayOfObjects@UCObject@@@CEngineLandscapeMemoryManager@@QAEPAUCObject@@JPAX@Z	00bfbc80	00bfb210
 ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAX@Z	00bd9af0	00bfb210
 ?g_pEngineLandscape@@3PAUSEngineLandscape@@A	01436ea8	00bfb210
@@ -23905,8 +23904,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?g_FrontendInitialRepeatDelay_00494380@@3NA	012384e0	00494380
 ?ProcessEvent@CClickable@NUISystem@@UAEXW4EEvent@2@@Z	0055ad60	0053d200
 ?Cancel@CRedefinerList@NUISystem@@SIXXZ	00556470	0053ddd0
-?LastMenuTime_013b8aa0@NUISystem@@3NA	013b8aa0	0053ddd0
-?MenuStack_013b8a98@NUISystem@@3UStack@1@A	013b8a98	0053ddd0
 ?GetDescriptionScrollingOffset@CManager@NUISystem@@QAEMXZ	0041cf40	0053eda0
 ?IsScrollUnclamped@CManager@NUISystem@@QAE_NXZ	0041cf2c	0053eda0
 ?PushZTargetMode@CGameCameraManager@@QAEXXZ	00698e40	006355d0
@@ -24410,10 +24407,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?SetThingAsQuickAccessItem@CTCInventory@@QAEXJJ_N@Z	00584157	0058509f
 ?ClosePCMapMenu@CTCInventory@@QAEXXZ	00584fe3	00587a41
 ?ClosePCScoreboard@CTCInventory@@QAEXXZ	00584af6	00587a41
-?clear@CEditBoxList@@QAEXXZ	00592ba7	00587a41
-?clear@CListRegistry@@QAEXXZ	004855a3	00587a41
-?erase@?$CRetailVector@PAVCComponent@NUISystem@@@@QAEPAPAVCComponent@NUISystem@@PAPAV23@0@Z	00485aa7	00587a41
-?g_ListRegistry@@3UCListRegistry@@A	013b8a98	00587a41
 ?SetPDef@CTCInventoryBase_Trade@@QAEXJ@Z	005bdb4d	0059c8f2
 ??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z	004107c0	005b369a
 ?IsSaving@CPersistContext@@QBE_NXZ	004aef50	005b369a
@@ -41366,3 +41359,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?insert@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@2@U32@ABU?$pair@JJ@2@@Z	0053ca7b	0053852b
 ??0?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV01@@Z	0053cb20	0053852b
 ??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ	0053c965	0053852b
+?GLastInputTime@CMenuEntry@NUISystem@@1NA	013b8aa0	0053d720

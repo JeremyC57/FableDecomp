@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00587a41   RELOCATION_MATCH PASS   DeleteMenuComponents
+
+WINS: 1
+  00587a41 RELOCATION_MATCH CTCInventory::?DeleteMenuComponents@CTCInventory@@QAEXXZ

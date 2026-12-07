@@ -1,0 +1,9 @@
+# coordinator symeq 2026-12-07 on the landed objects; compare with the agent's evidence hashes
+# ?erase@?$list@PAVCList@NUISystem@@V?$all
+f62983f7a061 insns=13 0053ddd0.obj
+# ?size@?$list@PAVCList@NUISystem@@V?$allo
+1cd40df356d1 insns=11 0053ddd0.obj
+# ?pop_front@?$list@PAVCList@NUISystem@@V?
+dc953c47b02c insns=10 0053ddd0.obj
+# HasTC
+0f0dfb026ae6 insns=5 00587a41.obj

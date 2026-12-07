@@ -1,0 +1,3 @@
+# symeq.py (RN564-2 identity): ?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z (pk NEQ 12 v 58 at 0x004118C0, not leaf-referenced, not reachable) in this run's 0x00587A41 object v the landed ClosePCInventory 0x00587847 object (HEAD source, same opt-ins, compiled here)
+0f0dfb026ae6 insns=5 00587a41.obj
+0f0dfb026ae6 insns=5 00587847.obj

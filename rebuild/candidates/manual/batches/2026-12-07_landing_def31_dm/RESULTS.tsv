@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00587a41	ACCEPT	?DeleteMenuComponents@CTCInventory@@QAEXXZ	?DeleteMenuComponents@CTCInventory@@QAEXXZ	port onto engine/CTCInventory.h / CThing.h / NUISystem_CManager.h / NUISystem_CList.h / CTCInGameMenu.h (the landed ClosePCInventory 0x00587847 opt-ins + the 0x005ACEDA STLport set; no header change); strict headers + leaf RELOCATION_MATCH PASS; pk: HEAD leaf-referenced NEQ gone, 1 gained unreachable NEQ HasTC symeq-identical to 0x00587847; pending R31-1 (in-row empty ClosePCSkillsMenu)

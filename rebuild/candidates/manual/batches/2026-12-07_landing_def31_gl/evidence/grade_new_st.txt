@@ -1,0 +1,10 @@
+addr       parity           behav  name
+0053d200   RELOCATION_MATCH PASS   ProcessEvent
+0053d720   RELOCATION_MATCH PASS   GoForward
+0053ddd0   RELOCATION_MATCH PASS   vfunc_156
+
+WINS: 3
+  0053d200 RELOCATION_MATCH NUISystem::CMenuEntry::?ProcessEvent@CMenuEntry@NUISystem@@UAEXW4EEvent@2@@Z
+  0053d720 RELOCATION_MATCH NUISystem::CMenuEntry::?GoForward@CMenuEntry@NUISystem@@MAEXXZ
+  0053ddd0 RELOCATION_MATCH NUISystem::CMenuEntry::?GoBackwards@CMenuEntry@NUISystem@@MAEXXZ
+EXIT 0
