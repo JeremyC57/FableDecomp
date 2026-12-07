@@ -11,20 +11,30 @@ Five runs land (23 rows), with 2 tracker moves.
 | `..._f5` | F49-5: 0x004E3210 / 0x004E32F9 / 0x004E4552 store the vftable through the inline ~CDefPointeeBase (bound `??_7CDefPointeeBase@@6B@`) instead of the made-up `?g_vtbl@@3HB` | port |
 
 ## Rulings
-1. **Q50-1, ruled: yes, with a keep-declared opt-out (README R1: "a row whose bytes need the declaration keeps it").**
-   - DEF50's trial of the implicit ~CSubDefClassBase as the header default regraded 4,368 includers. Four row leaves (0x00682810, 0x00603000,
-     0x00680050, 0x007CCF50) became newly NEQ, and none newly EQ.
-   - DEF51 builds the default with an opt-out macro defined only in the rows that need the declaration, after proving the includer census
-     complete. It lands only with no newly-NEQ object.
-2. **Q50-2, ruled: accepted in principle, bound last.**
-   - DEF50's q3 evidence:
-     - In each row's own TU, 29 of the 33 category-C copies are the /O2 inline body. That body is byte-identical (relocations masked) to retail's
-       own /O2 copy of the family at 0x0054A480.
-     - All four retail spelling addresses hold the /Os body, and none of the 13 `.text` references to the CActionParam vftable is an /O2 body.
-     - So the retail linker discarded those copies, and they are retail-faithful bytes in their own objects.
-   - The four `??_G` spellings may be bound with those copies listed as retail-discarded debt.
-   - Bind only after the 4 out-of-line copies and 0x0047E196's 2 frame-pointer copies are fixed or held by name, and after the 0x0054A480 /
-     0x0047CEF3 respells.
+1. **Q50-1, ruled (advisor decision on the owner's instruction, 2026-12-07): yes, with an opt-out that is debt, not retail form.**
+   - Both PDBs mark `~CSubDefClassBase` compiler-generated, so retail had one class shape. The owner's R1 words are "do them the way retail
+     does if possible". The README line "a row whose bytes need the declaration keeps it" is a coordinator gloss, so the opt-out is an exception
+     to R1, not an application of it.
+   - The rows that only match with the declaration (DEF50's trial: 0x00682810, 0x00603000, 0x00680050, 0x007CCF50) are matching on a wrong model.
+     Each gets a queue line to re-port under the implicit dtor, and the header comment does not call the opt-out retail's shape.
+   - The run lands only on an object-level regrade of every includer, because the default flip changes every includer's preprocessed text.
+     DEF49 counted 4,224 includers and DEF50 regraded 4,368, so the census is reconciled first.
+   - Expect a land_check pk flag on the opt-out rows (the landing beh55 baseline artefact). Verify it with a one-path compile.
+   - No newly-NEQ object anywhere.
+2. **Q50-2, ruled (advisor decision): approved as a defined exception, not as debt. R41-1 is unchanged for everything else.**
+   - Why it holds: an /O2 file that inlines the constructor must emit its own `??_G` copy, and retail's linker kept the /Os one. So those copies
+     can never equal the bound address. DEF50's q3 evidence shows the /O2 body is retail's own (0x0054A480) and no `.text` reference reaches an
+     /O2 body.
+   - A copy is exempt only if all three hold:
+     - the row's matched leaf references that class's vftable (pk_all: leaf-referenced);
+     - per symbol, every exempt copy is symeq-identical, relocations included (one shape; a second shape holds that symbol's binding);
+     - at least one landed object emits the copy EQ at the bound address.
+   - The 4 out-of-line copies and 0x0047E196's 2 frame-pointer copies are fixed before the binding lands, or come back for their own ruling;
+     they are not "held by name". After the binding, pk would pass them as "also NEQ in HEAD's object", so the binding run is the last gate
+     that catches them.
+   - The exempt copies are listed in their own `RETAIL_DISCARDED.tsv` (object, symbol, evidence), separate from DEBT.tsv. Nothing in it is
+     fixable, and nothing off it may cite this exception.
+   - The 0x0054A480 / 0x0047CEF3 respells land first.
 3. **R50-3 (coordinator), waived and listed: the post pk FAILs on bpb (5 rows), bpa (2) and nfb (1).**
    - Compiled at one path with compiler-local labels normalised (`evidence/pk_one_path_compare.txt`):
      - nfb's 0x00570332 differs from HEAD only in the intended `??_GCActionParamSLONG` copy. Its `bitset::test` is label renumbering

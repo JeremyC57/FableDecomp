@@ -24,20 +24,25 @@ compares.
 
 ## Scope, in order
 Stop when your context runs low.
-1. **Q50-1 (ruled: yes, with the opt-out).** Following README R1 ("a row whose bytes need the declaration keeps it"), make the implicit
-   ~CSubDefClassBase the header default. Add a keep-declared opt-out macro and define it only in the rows whose bytes need it: 0x00682810,
-   0x00603000, 0x00680050, 0x007CCF50, plus any others a **complete** includer census finds.
-   - First prove the census complete: every landed source whose preprocessed text includes CSubDefClassBase.h, tests and Option S thin rows
-     included.
-   - The run lands only if no landed object becomes newly NEQ (R41-1).
-2. **Q50-2 (ruled: accepted in principle; bind last).** The four CActionParam `??_G` spellings may be bound with the proven retail-discarded /O2
-   copies counted as listed debt. The evidence is DEF50's q3/:
-   - the /O2 inline body is byte-identical (relocations masked) to retail's own /O2 copy at 0x0054A480;
-   - none of the 13 `.text` references to 0x0122F83C is an /O2 body.
-   Before binding:
-   - fix or hold, by name, the 4 copies that still call the dtor out of line under their rows' macros, and 0x0047E196's 2 frame-pointer copies;
-   - land the 0x0054A480 / 0x0047CEF3 respells (`??_GCActionParamFloat` / `??_GCActionParamEBOOL`, FableWin) so the family is consistent.
-   The binding run carries a DEBT.tsv that lists every retail-discarded copy (object, symbol, why).
+1. **Q50-1 (advisor decision, 2026-12-07): yes, with an opt-out that is debt, not retail form.**
+   - Make the implicit ~CSubDefClassBase the header default, with a keep-declared opt-out macro defined only in rows that need it (DEF50's
+     trial: 0x00682810, 0x00603000, 0x00680050, 0x007CCF50).
+   - The opt-out rows match on a wrong model: hand back one NAME_FIXES / HELD line each ("re-port under the implicit dtor"). The header comment
+     does not call the opt-out retail's shape.
+   - It lands only on an object-level regrade of EVERY includer, since the flip changes every includer's preprocessed text. Reconcile the
+     census first (DEF49 counted 4,224, DEF50 4,368) and say how you made it complete.
+   - Verify any land_check pk flag with a one-path compile (HEAD source + HEAD header v landed pair, labels normalised).
+   - No newly-NEQ object.
+2. **Q50-2 (advisor decision): a defined exception, not debt. R41-1 is unchanged for everything else.** Bind the four CActionParam `??_G`
+   spellings, with a copy exempt only if all three hold:
+   - the row's matched leaf references that class's vftable;
+   - per symbol, every exempt copy is symeq-identical, relocations included (a second shape holds that symbol's binding);
+   - at least one landed object emits it EQ at the bound address.
+   Also:
+   - First fix the 4 out-of-line copies and 0x0047E196's 2 frame-pointer copies, or bring them back for their own ruling. They are not "held
+     by name".
+   - Land the 0x0054A480 / 0x0047CEF3 respells first.
+   - List the exempt copies in `RETAIL_DISCARDED.tsv` (object, symbol, leaf reference, symeq hash), separate from DEBT.tsv.
 3. **DEF50's held rows.**
    - 0x005A3E47 / 0x005A79E6 (HEADER_REQUESTS: engine/CThingPlayerCreature.h, include-only, which is the BEH lane's; ask in RULINGS_NEEDED).
    - The 4 C-pragma objects.
