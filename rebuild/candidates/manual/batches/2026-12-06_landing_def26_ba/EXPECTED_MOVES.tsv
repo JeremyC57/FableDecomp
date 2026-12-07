@@ -1,0 +1,4 @@
+address	from	to	why
+0052e580	split_fixable	agree_pdb	made-up ?ConvertToScreen@@YI binder deleted; 0x00531BA0 now calls the bound ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI spelling
+00531ba0	agree_unverified	agree_pdb	self respelt QAE -> UAE (Ego_r + FableWin), full Leaf
+00535240	split_unknown	agree_std	made-up CComponentSet::insert_unique binder deleted; 0x00531BA0 emits the STLport _Rb_tree::insert_unique self

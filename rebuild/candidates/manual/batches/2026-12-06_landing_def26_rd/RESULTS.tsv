@@ -1,0 +1,7 @@
+address	verdict	old	new	reason
+00556540	ACCEPT	?CanAcceptChanges@@YA_NXZ	?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ	port onto engine/NUISystem_CRedefinerList.h (+ FABLE_RETAIL_CREDEFINERLIST_PREDEFINERLIST); strict RELOCATION_MATCH PASS; pk 0 NEQ
+00556520	ACCEPT	?IsRedefinerListActive@@YADXZ	?IsRedefinerListActive@CRedefinerList@NUISystem@@SI_NXZ	port onto engine/NUISystem_CRedefinerList.h; strict RELOCATION_MATCH PASS; pk 0 NEQ
+00556470	ACCEPT	?Cancel@CRedefinerList@NUISystem@@SIXXZ	?Cancel@CRedefinerList@NUISystem@@SIXXZ	R522-7 in place: static s_pActiveList -> protected PRedefinerList (name + access), Leaf completed; HEAD grade (strict HEADER_POLICY as HEAD; non-strict RELOCATION_MATCH PASS); pk 0 NEQ
+00557360	ACCEPT	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	R522-7 in place: static rename (name + access), Leaf completed; strict RELOCATION_MATCH PASS (HEAD strict LEAF_MISMATCH on the prefix leaf); relabel.tsv; pk 0 NEQ
+005565c0	ACCEPT	?ResetKeysToDefaults@CRedefinerList@NUISystem@@SIX_N@Z	?ResetKeysToDefaults@CRedefinerList@NUISystem@@SIX_N@Z	R522-7 in place: static rename (name + access); HEAD grade (strict HEADER_POLICY as HEAD; non-strict RELOCATION_MATCH PASS); pk 0 NEQ
+005566a0	ACCEPT	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	R522-7 in place: static rename (name + access), Leaf line added; HEAD grade (strict HEADER_POLICY as HEAD; non-strict RELOCATION_MATCH PASS); pk 3 NEQ = HEAD 3 NEQ (none gained)

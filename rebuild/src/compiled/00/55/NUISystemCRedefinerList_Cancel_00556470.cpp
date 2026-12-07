@@ -1,5 +1,5 @@
 // NUISystem::CRedefinerList::Cancel() -- abandon key redefinition: when a redefiner list is active, deactivate it, reload the user profile without re-applying its video values, then reset the volume of sound groups 0x10, 0x80 and 0x40
-// Leaf: ?Cancel@
+// Leaf: ?Cancel@CRedefinerList@NUISystem@@SIXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00556470, 126 bytes (128 with padding), plain `ret` (Ego_r.pdb
 //   `?Cancel@CRedefinerList@NUISystem@@SIXXZ`: static __fastcall, no arguments).
 // Sound manager (agentSND2, 2026-11-10): PSoundManager is the shared engine/CASoundManager.h one; the local CSoundManagerLH model is gone and its slots carry the header names (SetGainFader slot 46).
@@ -8,7 +8,7 @@
 //   sound manager's SetGainFader (slot 46, +0xb8, 0x00A3E9D0) three times.
 // Callers: NUISystem::CMenuEntry slot 156 0x0053DDD0 (call 0x0053DDED), CTCInventory::ClosePCInventory 0x00587847
 //   (0x00587850) and DeleteMenuComponents 0x00587A41 (0x00587A4A).
-// Data: CRedefinerList::s_pActiveList 0x013B8AC4 (as the landed `??_G` 0x00557360), the sound manager g_pSoundSystem
+// Data: CRedefinerList::PRedefinerList 0x013B8AC4 (as the landed `??_G` 0x00557360), the sound manager g_pSoundSystem
 //   0x013B8394 (CSoundManagerLH, landed CNewFrontendGameComponent::InitialiseSounds 0x0042E17C).
 // Layout: CRedefinerList IsActivated (bool) +0x17c (landed Initialise 0x005566A0); CUserProfileManager
 //   ApplyVideoValuesOnLoad (bool) +0x33 (Ego_r.pdb +51). Local views.
@@ -59,14 +59,16 @@ public:
     virtual void OnDeactivate();                        // slot 141 (+0x234) 0x00556580 (landed)
     unsigned char _body04[0x17c - 0x04];
     bool          IsActivated;                          // +0x17c
-    static CRedefinerList* s_pActiveList;               // 0x013B8AC4
+protected:
+    static CRedefinerList* PRedefinerList;              // 0x013B8AC4 (Ego_d ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A, protected)
+public:
     static void __fastcall Cancel();
 };
 
 void __fastcall CRedefinerList::Cancel()
 {
-    if (s_pActiveList != 0 && s_pActiveList->IsActivated) {
-        s_pActiveList->OnDeactivate();
+    if (PRedefinerList != 0 && PRedefinerList->IsActivated) {
+        PRedefinerList->OnDeactivate();
         CUserProfileManager::Get().ApplyVideoValuesOnLoad = false;
         CUserProfileManager::Get().Load();
         CUserProfileManager::Get().ApplyVideoValuesOnLoad = true;

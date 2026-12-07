@@ -1,0 +1,22 @@
+addr       parity           behav  name
+00556470   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00556470   RELOCATION_MATCH PASS   Cancel
+00556520   RELOCATION_MATCH PASS   IsRedefinerListActive
+00556540   RELOCATION_MATCH PASS   CanAcceptChanges
+005565c0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+005565c0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+005565c0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+005565c0   RELOCATION_MATCH PASS   ResetKeysToDefaults
+005566a0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005566a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005566a0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+005566a0   RELOCATION_MATCH PASS   Initialise
+00557360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  00556470 RELOCATION_MATCH NUISystem::CRedefinerList::?Cancel@CRedefinerList@NUISystem@@SIXXZ
+  00556520 RELOCATION_MATCH NUISystem::CRedefinerList::?IsRedefinerListActive@CRedefinerList@NUISystem@@SI_NXZ
+  00556540 RELOCATION_MATCH NUISystem::CRedefinerList::?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ
+  005565c0 RELOCATION_MATCH NUISystem::CRedefinerList::?ResetKeysToDefaults@CRedefinerList@NUISystem@@SIX_N@Z
+  005566a0 RELOCATION_MATCH NUISystem::CRedefinerList::?Initialise@CRedefinerList@NUISystem@@UAEXXZ
+  00557360 RELOCATION_MATCH NUISystem::CRedefinerList::??_GCRedefinerList@NUISystem@@UAEPAXI@Z

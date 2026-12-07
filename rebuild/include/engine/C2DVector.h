@@ -70,6 +70,13 @@ public:
     // Native0064a83a/0064a85b fixes RHS address scheduling and RHS-first X addition.
     // Plain copy, sum-local, reference, operand reversal and parentheses did not select this DAG.
     C2DVector operator+(const C2DVector& vector) const { return C2DVector(C2DVector(vector).X+X,Y+vector.Y); }
+#elif defined(FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X)
+    // Retail opt-in (agent DEF26, row 0x00531BA0 NUISystem::CComponent::AddPositionChild): the ADD_COPY_RHS_X sums with Y summed first
+    // into a local. That TU's ConvertVector(Position) + RelativeParentPosition reads the returned temporary in place, Y first and then
+    // the right-hand X (0x00531D83: `fld [eax+4] ; fadd [esi+104h] ; fld [esi+100h] ; fadd [eax]`), and its ParentPosition + Position
+    // reads Position first in both components (0x00531CFA); ADD_COPY_RHS_X hoists the right-hand X copy above the Y sum there (one
+    // fxch), and the plain, const-reference and operand-reversed spellings read the left-hand X first.
+    C2DVector operator+(const C2DVector& vector) const { const float y=Y+vector.Y; return C2DVector(C2DVector(vector).X+X,y); }
 #elif defined(FABLE_RETAIL_C2DVECTOR_NAMED_RESULT_ADD)
     C2DVector operator+(const C2DVector& vector) const { C2DVector result(X+vector.X,Y+vector.Y); return result; }
 #else

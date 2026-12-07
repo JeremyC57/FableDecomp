@@ -1,0 +1,1 @@
+- tracker against base.json: exactly the 6 expected moves; agree_pdb 33646, agree_std 5485

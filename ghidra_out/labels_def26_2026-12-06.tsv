@@ -1,0 +1,9 @@
+address	name	evidence
+00531ba0	NUISystem::CComponent::AddPositionChild	Landed self (PDB), landing_def26_ba
+00556540	NUISystem::CRedefinerList::CanAcceptChanges	Landed self (PDB), landing_def26_rd
+00556520	NUISystem::CRedefinerList::IsRedefinerListActive	Landed self (PDB), landing_def26_rd
+00556470	NUISystem::CRedefinerList::Cancel	Landed self (PDB), landing_def26_rd
+00557360	NUISystem::CRedefinerList::`scalar deleting destructor'	Landed self (PDB), landing_def26_rd
+005565c0	NUISystem::CRedefinerList::ResetKeysToDefaults	Landed self (PDB), landing_def26_rd
+005566a0	NUISystem::CRedefinerList::Initialise	Landed self (PDB), landing_def26_rd
+013b8ac4	NUISystem::CRedefinerList::PRedefinerList	Landed binding (Ego_d, one PDB set), landing_def26_rd

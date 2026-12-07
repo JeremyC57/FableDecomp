@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?insert_unique@CComponentSet@NUISystem@@QAE?AUCComponentSetInsertResult@2@ABQAVCComponent@2@@Z	00535240	00531ba0	made-up row-local set struct (CComponentSet); 0x00531BA0 (its only emitter, census) now defines and calls the STLport _Rb_tree<CComponent*,...>::insert_unique COMDAT, the 0x00535240 self (pk EQ)
+delete	?ConvertToScreen@@YI?AVC2DVector@@V1@@Z	0052e580	00531ba0	made-up free function; 0x00531BA0 (its only emitter, census) now calls ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z (Ego_r + FableWin; bound, witness 0x0052EEC0)

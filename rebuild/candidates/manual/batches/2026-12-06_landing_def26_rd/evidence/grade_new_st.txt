@@ -1,0 +1,15 @@
+00556540   RELOCATION_MATCH PASS   CanAcceptChanges
+00556520   RELOCATION_MATCH PASS   IsRedefinerListActive
+00556470   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00557360   WARN STANDIN_LEAF ??_GCRedefinerList@NUISystem@@UAEPAXI@Z (catalog NUISystem::CRedefinerList::`scalar_deleting_destructor'; names another function)
+00557360   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005565c0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+005565c0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+005565c0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+005566a0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005566a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005566a0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+  00556540 RELOCATION_MATCH _global::?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ
+  00556520 RELOCATION_MATCH _global::?IsRedefinerListActive@CRedefinerList@NUISystem@@SI_NXZ
+  00557360 RELOCATION_MATCH NUISystem::CRedefinerList::??_GCRedefinerList@NUISystem@@UAEPAXI@Z
+EXIT 0

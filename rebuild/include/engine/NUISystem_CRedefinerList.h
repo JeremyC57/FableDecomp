@@ -31,6 +31,16 @@ public:
     // __fastcall), out of line at 0x00556470 (the landed row). Declaration only.
     static void __fastcall Cancel();                                // 0x00556470
 #endif
+#ifdef FABLE_RETAIL_CREDEFINERLIST_PREDEFINERLIST
+    // Opt-in (agent DEF26, 2026-12-06, rows 0x00556520 / 0x00556540): Ego_r.pdb + FableWin.pdb ?IsRedefinerListActive@CRedefinerList@NUISystem@@SI_NXZ
+    // (public static __fastcall, out of line at 0x00556520; reloc_bindings witness 0x00689DF0) and the active list, the protected static
+    // ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A at 0x013B8AC4 (Ego_d carved name set only: one PDB), which IsRedefinerListActive,
+    // CanAcceptChanges and Cancel read (`mov eax,ds:13B8AC4h`). Declarations only; static, no layout change.
+    static bool __fastcall IsRedefinerListActive();                 // 0x00556520
+protected:
+    static CRedefinerList* PRedefinerList;                          // 0x013B8AC4
+public:
+#endif
 #ifdef FABLE_RETAIL_CREDEFINERLIST_SETACCEPTBUTTON
     // Opt-in (chunk 880, row 0x0058AF10): ?SetAcceptButton@CRedefinerList@NUISystem@@QAEXPAVCComponent@2@@Z (Ego_r.pdb, public,
     // non-virtual), out of line in retail at 0x00556570 (`mov eax,[esp+4] ; mov [ecx+18Ch],eax ; ret 4`: PAcceptButton +0x18C).

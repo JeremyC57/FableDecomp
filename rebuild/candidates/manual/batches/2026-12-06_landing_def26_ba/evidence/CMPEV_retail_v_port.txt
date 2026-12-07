@@ -1,0 +1,227 @@
+# 0x00531ba0 retail (left) v the port (right), mnemonic + operands, branch/call targets and relocated operands masked; 226 v 226 instructions
+same push ebp | push ebp
+same mov ebp,esp | mov ebp,esp
+same and esp,0xfffffff8 | and esp,0xfffffff8
+same sub esp,0x14 | sub esp,0x14
+same push ebx | push ebx
+same push esi | push esi
+same push edi | push edi
+same mov esi,ecx | mov esi,ecx
+same lea eax,[ebp+0x8] | lea eax,[ebp+0x8]
+same push eax | push eax
+same lea ecx,[esp+0x14] | lea ecx,[esp+0x14]
+same push ecx | push ecx
+same lea ecx,[esi+0x11c] | lea ecx,[esi+0x11c]
+same call | call
+same mov edi,DWORD PTR [ebp+0x8] | mov edi,DWORD PTR [ebp+0x8]
+same mov edx,DWORD PTR [edi] | mov edx,DWORD PTR [edi]
+same push esi | push esi
+same mov ecx,edi | mov ecx,edi
+same call DWORD PTR [edx+0x1f4] | call DWORD PTR [edx+0x1f4]
+same mov eax,DWORD PTR [edi] | mov eax,DWORD PTR [edi]
+same lea ecx,[esi+0x7c] | lea ecx,[esi+0x7c]
+same push ecx | push ecx
+same mov ecx,edi | mov ecx,edi
+same call DWORD PTR [eax+0x50] | call DWORD PTR [eax+0x50]
+same mov edx,DWORD PTR [edi] | mov edx,DWORD PTR [edi]
+same lea eax,[esi+0x108] | lea eax,[esi+0x108]
+same push eax | push eax
+same mov ecx,edi | mov ecx,edi
+same call DWORD PTR [edx+0x1cc] | call DWORD PTR [edx+0x1cc]
+same mov edx,DWORD PTR [esi] | mov edx,DWORD PTR [esi]
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [edx+0x198] | call DWORD PTR [edx+0x198]
+same test al,al | test al,al
+same mov ecx,esi | mov ecx,esi
+same je | je
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same call DWORD PTR [eax+0x19c] | call DWORD PTR [eax+0x19c]
+same test al,al | test al,al
+same lea ebx,[esi+0x34] | lea ebx,[esi+0x34]
+same je | je
+same mov edx,DWORD PTR [edi] | mov edx,DWORD PTR [edi]
+same push ebx | push ebx
+same mov ecx,edi | mov ecx,edi
+same call DWORD PTR [edx+0x48] | call DWORD PTR [edx+0x48]
+same jmp | jmp
+same fld DWORD PTR [ebx+0x4] | fld DWORD PTR [ebx+0x4]
+same lea ecx,[esp+0x10] | lea ecx,[esp+0x10]
+same fld DWORD PTR [ebx] | fld DWORD PTR [ebx]
+same push ecx | push ecx
+same fmul DWORD PTR [esi+0x74] | fmul DWORD PTR [esi+0x74]
+same mov ecx,edi | mov ecx,edi
+same fstp DWORD PTR [esp+0x14] | fstp DWORD PTR [esp+0x14]
+same fmul DWORD PTR [esi+0x78] | fmul DWORD PTR [esi+0x78]
+same fstp DWORD PTR [esp+0x18] | fstp DWORD PTR [esp+0x18]
+same mov eax,DWORD PTR [edi] | mov eax,DWORD PTR [edi]
+same call DWORD PTR [eax+0x48] | call DWORD PTR [eax+0x48]
+same mov edx,DWORD PTR [esi] | mov edx,DWORD PTR [esi]
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [edx+0x1d4] | call DWORD PTR [edx+0x1d4]
+same test al,al | test al,al
+same mov ecx,esi | mov ecx,esi
+same je | je
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same call DWORD PTR [eax+0x19c] | call DWORD PTR [eax+0x19c]
+same sub esp,0x8 | sub esp,0x8
+same test al,al | test al,al
+same mov eax,esp | mov eax,esp
+same je | je
+same mov ecx,DWORD PTR [ebx] | mov ecx,DWORD PTR [ebx]
+same mov DWORD PTR [eax],ecx | mov DWORD PTR [eax],ecx
+same mov edx,DWORD PTR [ebx+0x4] | mov edx,DWORD PTR [ebx+0x4]
+same lea ecx,[esp+0x18] | lea ecx,[esp+0x18]
+same mov DWORD PTR [eax+0x4],edx | mov DWORD PTR [eax+0x4],edx
+same call | call
+same mov eax,DWORD PTR [edi] | mov eax,DWORD PTR [edi]
+same lea ecx,[esp+0x10] | lea ecx,[esp+0x10]
+same push ecx | push ecx
+same mov ecx,edi | mov ecx,edi
+same call DWORD PTR [eax+0x1c8] | call DWORD PTR [eax+0x1c8]
+same pop edi | pop edi
+same pop esi | pop esi
+same pop ebx | pop ebx
+same mov esp,ebp | mov esp,ebp
+same pop ebp | pop ebp
+same ret 0x4 | ret 0x4
+same mov edx,DWORD PTR [ebx] | mov edx,DWORD PTR [ebx]
+same mov DWORD PTR [eax],edx | mov DWORD PTR [eax],edx
+same mov ecx,DWORD PTR [ebx+0x4] | mov ecx,DWORD PTR [ebx+0x4]
+same mov DWORD PTR [eax+0x4],ecx | mov DWORD PTR [eax+0x4],ecx
+same lea ecx,[esp+0x18] | lea ecx,[esp+0x18]
+same call | call
+same fld DWORD PTR [esp+0x10] | fld DWORD PTR [esp+0x10]
+same fmul DWORD PTR [esi+0x110] | fmul DWORD PTR [esi+0x110]
+same fstp DWORD PTR [esp+0x10] | fstp DWORD PTR [esp+0x10]
+same fld DWORD PTR [esp+0x14] | fld DWORD PTR [esp+0x14]
+same fmul DWORD PTR [esi+0x114] | fmul DWORD PTR [esi+0x114]
+same jmp | jmp
+same mov edx,DWORD PTR [esi] | mov edx,DWORD PTR [esi]
+same call DWORD PTR [edx+0x19c] | call DWORD PTR [edx+0x19c]
+same test al,al | test al,al
+same mov ecx,edi | mov ecx,edi
+same je | je
+same mov eax,DWORD PTR [edi] | mov eax,DWORD PTR [edi]
+same push ebx | push ebx
+same call DWORD PTR [eax+0x1c8] | call DWORD PTR [eax+0x1c8]
+same pop edi | pop edi
+same pop esi | pop esi
+same pop ebx | pop ebx
+same mov esp,ebp | mov esp,ebp
+same pop ebp | pop ebp
+same ret 0x4 | ret 0x4
+same fld DWORD PTR [ebx+0x4] | fld DWORD PTR [ebx+0x4]
+same fld DWORD PTR [ebx] | fld DWORD PTR [ebx]
+same fmul DWORD PTR [esi+0x110] | fmul DWORD PTR [esi+0x110]
+same fstp DWORD PTR [esp+0x10] | fstp DWORD PTR [esp+0x10]
+same fmul DWORD PTR [esi+0x114] | fmul DWORD PTR [esi+0x114]
+same jmp | jmp
+same mov edx,DWORD PTR [esi] | mov edx,DWORD PTR [esi]
+same call DWORD PTR [edx+0x19c] | call DWORD PTR [edx+0x19c]
+same test al,al | test al,al
+same je | je
+same fld DWORD PTR [esi+0x34] | fld DWORD PTR [esi+0x34]
+same lea ecx,[esp+0x10] | lea ecx,[esp+0x10]
+same fadd DWORD PTR [esi+0x4c] | fadd DWORD PTR [esi+0x4c]
+same push ecx | push ecx
+same mov ecx,edi | mov ecx,edi
+same fstp DWORD PTR [esp+0x14] | fstp DWORD PTR [esp+0x14]
+same fld DWORD PTR [esi+0x38] | fld DWORD PTR [esi+0x38]
+same fadd DWORD PTR [esi+0x50] | fadd DWORD PTR [esi+0x50]
+same fstp DWORD PTR [esp+0x18] | fstp DWORD PTR [esp+0x18]
+same mov eax,DWORD PTR [edi] | mov eax,DWORD PTR [edi]
+same call DWORD PTR [eax+0x48] | call DWORD PTR [eax+0x48]
+same jmp | jmp
+same fld DWORD PTR [esi+0x38] | fld DWORD PTR [esi+0x38]
+same lea eax,[esp+0x10] | lea eax,[esp+0x10]
+same fld DWORD PTR [esi+0x34] | fld DWORD PTR [esi+0x34]
+same push eax | push eax
+same fmul DWORD PTR [esi+0x74] | fmul DWORD PTR [esi+0x74]
+same mov ecx,edi | mov ecx,edi
+same fstp DWORD PTR [esp+0x14] | fstp DWORD PTR [esp+0x14]
+same fmul DWORD PTR [esi+0x78] | fmul DWORD PTR [esi+0x78]
+same fld DWORD PTR [esp+0x14] | fld DWORD PTR [esp+0x14]
+same fadd DWORD PTR [esi+0x4c] | fadd DWORD PTR [esi+0x4c]
+same fstp DWORD PTR [esp+0x14] | fstp DWORD PTR [esp+0x14]
+same fadd DWORD PTR [esi+0x50] | fadd DWORD PTR [esi+0x50]
+same fstp DWORD PTR [esp+0x18] | fstp DWORD PTR [esp+0x18]
+same mov edx,DWORD PTR [edi] | mov edx,DWORD PTR [edi]
+same call DWORD PTR [edx+0x48] | call DWORD PTR [edx+0x48]
+same mov edx,DWORD PTR [esi] | mov edx,DWORD PTR [esi]
+same mov ecx,esi | mov ecx,esi
+same call DWORD PTR [edx+0x1d4] | call DWORD PTR [edx+0x1d4]
+same test al,al | test al,al
+same mov ecx,esi | mov ecx,esi
+same je | je
+same mov eax,DWORD PTR [esi] | mov eax,DWORD PTR [esi]
+same call DWORD PTR [eax+0x19c] | call DWORD PTR [eax+0x19c]
+same sub esp,0x8 | sub esp,0x8
+same test al,al | test al,al
+same mov eax,esp | mov eax,esp
+same je | je
+same mov ecx,DWORD PTR [esi+0x34] | mov ecx,DWORD PTR [esi+0x34]
+same mov DWORD PTR [eax],ecx | mov DWORD PTR [eax],ecx
+same mov edx,DWORD PTR [esi+0x38] | mov edx,DWORD PTR [esi+0x38]
+same lea ecx,[esp+0x20] | lea ecx,[esp+0x20]
+same mov DWORD PTR [eax+0x4],edx | mov DWORD PTR [eax+0x4],edx
+same call | call
+same fld DWORD PTR [eax+0x4] | fld DWORD PTR [eax+0x4]
+same fadd DWORD PTR [esi+0x104] | fadd DWORD PTR [esi+0x104]
+same fld DWORD PTR [esi+0x100] | fld DWORD PTR [esi+0x100]
+same fadd DWORD PTR [eax] | fadd DWORD PTR [eax]
+same fstp DWORD PTR [esp+0x10] | fstp DWORD PTR [esp+0x10]
+same lea ecx,[esp+0x10] | lea ecx,[esp+0x10]
+same fstp DWORD PTR [esp+0x14] | fstp DWORD PTR [esp+0x14]
+same mov eax,DWORD PTR [edi] | mov eax,DWORD PTR [edi]
+same push ecx | push ecx
+same mov ecx,edi | mov ecx,edi
+same call DWORD PTR [eax+0x1c8] | call DWORD PTR [eax+0x1c8]
+same pop edi | pop edi
+same pop esi | pop esi
+same pop ebx | pop ebx
+same mov esp,ebp | mov esp,ebp
+same pop ebp | pop ebp
+same ret 0x4 | ret 0x4
+same mov edx,DWORD PTR [esi+0x34] | mov edx,DWORD PTR [esi+0x34]
+same mov DWORD PTR [eax],edx | mov DWORD PTR [eax],edx
+same mov ecx,DWORD PTR [esi+0x38] | mov ecx,DWORD PTR [esi+0x38]
+same mov DWORD PTR [eax+0x4],ecx | mov DWORD PTR [eax+0x4],ecx
+same lea ecx,[esp+0x18] | lea ecx,[esp+0x18]
+same call | call
+same fld DWORD PTR [esp+0x10] | fld DWORD PTR [esp+0x10]
+same fmul DWORD PTR [esi+0x110] | fmul DWORD PTR [esi+0x110]
+same fld DWORD PTR [esp+0x14] | fld DWORD PTR [esp+0x14]
+same fmul DWORD PTR [esi+0x114] | fmul DWORD PTR [esi+0x114]
+same fxch st(1) | fxch st(1)
+same jmp | jmp
+same mov edx,DWORD PTR [esi] | mov edx,DWORD PTR [esi]
+same call DWORD PTR [edx+0x19c] | call DWORD PTR [edx+0x19c]
+same test al,al | test al,al
+same je | je
+same fld DWORD PTR [esi+0x100] | fld DWORD PTR [esi+0x100]
+same fadd DWORD PTR [esi+0x34] | fadd DWORD PTR [esi+0x34]
+same fstp DWORD PTR [esp+0x10] | fstp DWORD PTR [esp+0x10]
+same fld DWORD PTR [esi+0x104] | fld DWORD PTR [esi+0x104]
+same fadd DWORD PTR [esi+0x38] | fadd DWORD PTR [esi+0x38]
+same jmp | jmp
+same fld DWORD PTR [esi+0x38] | fld DWORD PTR [esi+0x38]
+same fld DWORD PTR [esi+0x34] | fld DWORD PTR [esi+0x34]
+same fmul DWORD PTR [esi+0x110] | fmul DWORD PTR [esi+0x110]
+same fstp DWORD PTR [esp+0x10] | fstp DWORD PTR [esp+0x10]
+same fmul DWORD PTR [esi+0x114] | fmul DWORD PTR [esi+0x114]
+same fld DWORD PTR [esp+0x10] | fld DWORD PTR [esp+0x10]
+same fadd DWORD PTR [esi+0x100] | fadd DWORD PTR [esi+0x100]
+same fstp DWORD PTR [esp+0x10] | fstp DWORD PTR [esp+0x10]
+same fadd DWORD PTR [esi+0x104] | fadd DWORD PTR [esi+0x104]
+same mov ecx,edi | mov ecx,edi
+same lea eax,[esp+0x10] | lea eax,[esp+0x10]
+same fstp DWORD PTR [esp+0x14] | fstp DWORD PTR [esp+0x14]
+same mov edx,DWORD PTR [edi] | mov edx,DWORD PTR [edi]
+same push eax | push eax
+same call DWORD PTR [edx+0x1c8] | call DWORD PTR [edx+0x1c8]
+same pop edi | pop edi
+same pop esi | pop esi
+same pop ebx | pop ebx
+same mov esp,ebp | mov esp,ebp
+same pop ebp | pop ebp
+same ret 0x4 | ret 0x4

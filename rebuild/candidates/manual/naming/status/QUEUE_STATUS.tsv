@@ -9850,7 +9850,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12240	land1120nf192	00ac0c00	?CreateMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z	closed	
 12241	land1120nf192	013ca300	?AlphaMaskUVAdd@CStreamingFontBank@@2VC2DVector@@A	closed	
 12244	land1120nf193	008f9f50	??1?$_List_base@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE@XZ	partial	??1?$list@PAVLSocket@LHNetworkLib@@V?$allocator@PAVLSocket@LHNetworkLib@@@std@@@std@@QAE@XZ
-12247	land1120nf193	00661ea0	?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z	open	?SetAsGameStatePersisted@CTeleportThing@@QAEX_N@Z
+12247	land1120nf193	00661ea0	?SetUpdateMovementVectorThisFrame@CThingCreatureBase@@QAEX_N@Z	closed	
 12248	land1120nf193	013bae1d	?BettingActive@CTCAIScratchpad@@2_NA	partial	?g_BettingHudEnabled_013bae1d@@3EA || ?g_bBettingInputEnabled@@3_NA
 12251	land1120nf194	0143e90c	?pGlobalScriptDef@@3V?$CDefPointer@$$CBVCScriptDef@@@@A	partial	?pGlobalScriptDef@@3PAVCScriptDef@@A
 12252	land1120nf194	01375748	?GDefaultToUsingPhysicsInCutsceneAnimations@NGlobalConsole@@3_NA	closed	
@@ -11191,4 +11191,6 @@ line	tag	address	correct_symbol	status	other_spellings
 14123	PRIORITY beh29	004c7a00	?GetPlayerManager@CThing@@IAEAAVCPlayerManager@@XZ	closed	
 14124	PRIORITY beh29	00957a20	?UpdateEmote@CAIStateGroupBehaviourBase@@IAE_NXZ	closed	
 14129	PRIORITY beh30	00957b80	?IsRunnable@HandyMan@...	open	?UpdateFocusAttentionOnThingEmote@CAIStateGroupBehaviourBase@@IAE_NXZ
-14132	PRIORITY beh31	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
+14132	PRIORITY beh32	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
+14133	PRIORITY beh32	006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	open	?UpdateAction@CThingCreatureBase@@QAEXXZ
+14134	PRIORITY beh32	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA

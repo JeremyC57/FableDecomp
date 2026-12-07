@@ -1,0 +1,4 @@
+address	from	to	why
+00556520	split_fixable	agree_pdb	self respelt ?IsRedefinerListActive@@YADXZ -> ?IsRedefinerListActive@CRedefinerList@NUISystem@@SI_NXZ (Ego_r + FableWin; bound, witness 0x00689DF0)
+00556540	split_fixable	agree_pdb	self respelt ?CanAcceptChanges@@YA_NXZ -> ?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ (Ego_r + FableWin; bound, witness 0x005966F2)
+013b8ac4	split_unknown	agree_pdb	three made-up spellings deleted; all six emitters spell Ego_d ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A (add line)

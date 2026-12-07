@@ -1,0 +1,11 @@
+00556540   LEAF_MISMATCH(?CanAcceptChanges@@YA_NXZ) PASS   CanAcceptChanges
+00556520   LEAF_MISMATCH(?IsRedefinerListActive@@YADXZ) PASS   IsRedefinerListActive
+00556470   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00557360   LEAF_MISMATCH(??_GCRedefinerList@NUISystem@@UAEPAXI@Z) PASS   `scalar_deleting_destructor'
+005565c0   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+005565c0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+005565c0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+005566a0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+005566a0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+005566a0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+EXIT 0

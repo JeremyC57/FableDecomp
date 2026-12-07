@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00531ba0   RELOCATION_MATCH PASS   AddPositionChild
+
+WINS: 1
+  00531ba0 RELOCATION_MATCH NUISystem::CComponent::?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z

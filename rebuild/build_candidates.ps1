@@ -31140,7 +31140,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00556540'
-        Module = '_global'
+        Module = 'NUISystem::CRedefinerList'
         Source = '00/55/global_CanAcceptChanges_00556540.cpp'
         TestSource = '00/55/global_CanAcceptChanges_00556540_test.cpp'
         PassPattern = 'OK_0x00556540'
@@ -31168,7 +31168,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00556520'
-        Module = '_global'
+        Module = 'NUISystem::CRedefinerList'
         Source = '00/55/global_IsRedefinerListActive_00556520.cpp'
         TestSource = '00/55/global_IsRedefinerListActive_00556520_test.cpp'
         PassPattern = 'OK_0x00556520'

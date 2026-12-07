@@ -1,0 +1,5 @@
+address	kind	note
+00556470	R522-7 (run rd)	row-local static s_pActiveList -> PRedefinerList, public -> protected (Ego_d ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A); surrounding access restored; HEAD grade
+00557360	R522-7 (run rd)	row-local static s_pActiveList -> PRedefinerList, public -> protected (Ego_d ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A); surrounding access restored; HEAD grade
+005565c0	R522-7 (run rd)	row-local static s_pActiveList -> PRedefinerList, public -> protected (Ego_d ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A); surrounding access restored; HEAD grade
+005566a0	R522-7 (run rd)	row-local static s_pActiveList -> PRedefinerList, public -> protected (Ego_d ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A); surrounding access restored; HEAD grade

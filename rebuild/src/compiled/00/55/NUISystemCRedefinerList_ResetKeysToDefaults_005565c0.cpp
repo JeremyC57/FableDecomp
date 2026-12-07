@@ -8,7 +8,7 @@
 //   slots 2 IsObservingEvent / 3 ObserveEvent (event 0x19) and its component slots 14 GetColour (CRGBColour by hidden
 //   pointer into the `push ecx` frame word) / 13 SetColour, the sound manager's SetGainFader (slot 46) three times.
 // Callers: one call at 0x00423080.
-// Data: CRedefinerList::s_pActiveList 0x013B8AC4, the sound manager 0x013B8394 (as Cancel 0x00556470).
+// Data: CRedefinerList::PRedefinerList 0x013B8AC4, the sound manager 0x013B8394 (as Cancel 0x00556470).
 // Layout: CRedefinerList IsActivated +0x17c, Selecting +0x17d, FadeTime +0x180, PAcceptButton +0x18c (landed
 //   CRedefinerList ctor 0x00556350 / OnDeactivate 0x00556580); CComponent's CObserver base at +4. Local views.
 // Shape: FadeList(time, selecting) (Ego_r.pdb `?FadeList@CRedefinerList@NUISystem@@QAEXM_N@Z`) is inline: HideList, then
@@ -66,7 +66,9 @@ public:
     bool          HaveUndefinedControls;                // +0x184
     CComponent*   PUndefinedWarning;                    // +0x188
     CComponent*   PAcceptButton;                        // +0x18c
-    static CRedefinerList* s_pActiveList;               // 0x013B8AC4
+protected:
+    static CRedefinerList* PRedefinerList;              // 0x013B8AC4 (Ego_d ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A, protected)
+public:
     void FadeList(float time, bool selecting)
     {
         HideList(time);
@@ -82,10 +84,10 @@ void __fastcall CRedefinerList::ResetKeysToDefaults(bool wasd)
         CUserProfileManager::Get().ResetAssignedInputsWASD();
     else
         CUserProfileManager::Get().ResetAssignedInputs();
-    if (s_pActiveList != 0)
-        s_pActiveList->FadeList(0.1f, true);
-    if (s_pActiveList != 0) {
-        CComponent* acceptButton = s_pActiveList->PAcceptButton;
+    if (PRedefinerList != 0)
+        PRedefinerList->FadeList(0.1f, true);
+    if (PRedefinerList != 0) {
+        CComponent* acceptButton = PRedefinerList->PAcceptButton;
         if (acceptButton != 0 && !acceptButton->IsObservingEvent(0x19)) {
             acceptButton->ObserveEvent(0x19);
             CRGBColour colour = acceptButton->GetColour();

@@ -1,0 +1,6 @@
+00556470 leaf=?Cancel@CRedefinerList@NUISystem@@SIXXZ defined=1
+005565c0 leaf=?ResetKeysToDefaults@CRedefinerList@NUISystem@@SIX_N@Z defined=1
+005566a0 leaf=?Initialise@CRedefinerList@NUISystem@@UAEXXZ defined=1
+00556540 leaf=?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ defined=1
+00556520 leaf=?IsRedefinerListActive@CRedefinerList@NUISystem@@SI_NXZ defined=1
+00557360 leaf=??_GCRedefinerList@NUISystem@@UAEPAXI@Z defined=1

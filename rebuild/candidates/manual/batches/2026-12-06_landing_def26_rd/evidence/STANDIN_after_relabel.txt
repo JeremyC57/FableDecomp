@@ -1,0 +1,2 @@
+standin_leaf.standin(??_GCRedefinerList@NUISystem@@UAEPAXI@Z, catalog name before relabel `scalar_deleting_destructor'): names another function (the WARN)
+standin_leaf.standin(same, after relabel `scalar deleting destructor'): None (no warning)

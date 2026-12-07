@@ -1,0 +1,4 @@
+??_7CRedefinerList@NUISystem@@6BCGuiControl_00557360@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CRedefinerList@NUISystem@@6BCHoverable_00557360@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+??_7CRedefinerList@NUISystem@@6BCListRoot_00557360@1@@ BAD unhandled vftable form (multiple inheritance / not @@6B@): check by hand
+GATE2 BAD

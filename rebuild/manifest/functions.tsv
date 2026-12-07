@@ -9925,7 +9925,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00557330	ReturnArg_00557330	_unattributed	unknown	undefined	0		0			discovered	gapscan							
 00557340	`vector deleting destructor'	NUISystem::CRedefinerList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00557350	`vector deleting destructor'	NUISystem::CRedefinerList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00557360	`scalar_deleting_destructor'	NUISystem::CRedefinerList	__thiscall	void *	2	CRedefinerList *,uint	1	yes	accepted									
+00557360	`scalar deleting destructor'	NUISystem::CRedefinerList	__thiscall	void *	2	CRedefinerList *,uint	1	yes	accepted									
 00557520	StdList_Clear_00557520	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\CGuiControlTreePane_SortTreeRecursively_00557520.cpp
 00557660	StdList_Ctor_00557660	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\global_CircularLinkedListInitializeSmall_00557660.cpp
 00557680	StdList_Clear_00557680	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\CGuiControlTreePane_SortTreeRecursively_00557680.cpp

@@ -1,0 +1,3 @@
+00557360	NUISystem::CRedefinerList	`scalar deleting destructor'
+00556540	NUISystem::CRedefinerList	CanAcceptChanges
+00556520	NUISystem::CRedefinerList	IsRedefinerListActive

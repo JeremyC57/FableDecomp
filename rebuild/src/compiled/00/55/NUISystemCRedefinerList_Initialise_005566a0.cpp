@@ -1,4 +1,5 @@
 // NUISystem::CRedefinerList::Initialise() -- the scrollable-list initialisation, register as the active redefiner list, then create the undefined-controls warning component from the def, attach it to the parent, initialise it and hide it at its own position
+// Leaf: ?Initialise@CRedefinerList@NUISystem@@UAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x005566A0, length 257 bytes (vtable slot 43 of 0x0124A994).
 // Callees: CScrollableList::Initialise @ 0x00555EB0 (manifest label "CChangingStateComponent::Initialize"), CFrontEndManager::
@@ -6,7 +7,7 @@
 // CCountedPointer(CComponent*) @ 0x00429C15, CScrollableList::HideComponent(CComponent*, float, float, C2DVector, unsigned char)
 // @ 0x00555440, operator delete (import thunk 0x00BFE9BC); component slots 16 GetPosition, 43 Initialise, 51/52 (descriptive
 // SetParent/GetParent), 59 AddChild, 108 GetDef (CDefPointer by hidden pointer), the def's slot 1 when its count reaches 0.
-// Globals: the active redefiner list 0x013B8AC4 (CRedefinerList::s_pActiveList, as the landed `??_G` 0x00557360).
+// Globals: the active redefiner list 0x013B8AC4 (CRedefinerList::PRedefinerList, as the landed `??_G` 0x00557360).
 // Layout: retail = Ego_r.pdb - 0x30: PUndefinedWarning +0x188; the def's warning component definition at +0x1a0.
 // Shape: the def pointer is a CDefPointer local whose null-tested dtor calls the def's inline ReleaseTemporary() over a ref-count
 // base at +4 (the landed 0x00545720 model: `mov esi,[eax+4] ; mov ecx,eax ; add eax,4 ; dec esi`); the warning goes into a
@@ -182,14 +183,16 @@ class CRedefinerList : public CScrollableList { public:
     bool          HaveUndefinedControls;                // +0x184
     CComponent*   PUndefinedWarning;                    // +0x188
     CComponent*   PAcceptButton;                        // +0x18c
-    static CRedefinerList* s_pActiveList;               // 0x013B8AC4
+protected:
+    static CRedefinerList* PRedefinerList;              // 0x013B8AC4 (Ego_d ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A, protected)
+public:
     virtual void Initialise();
 };
 
 void CRedefinerList::Initialise()
 {
     CScrollableList::Initialise();
-    s_pActiveList = this;
+    PRedefinerList = this;
     CDefPointer def = GetDef();
     if (def->UndefinedWarningDef) {
         PUndefinedWarning = CManager::GetInstance()->CreateComponent(def->UndefinedWarningDef);

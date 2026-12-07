@@ -1,0 +1,6 @@
+00556540 head NEQ=0 lr=0 new NEQ=0 lr=0 newonly=0 headonly=0
+00556520 head NEQ=0 lr=0 new NEQ=0 lr=0 newonly=0 headonly=0
+00556470 head NEQ=0 lr=0 new NEQ=0 lr=0 newonly=0 headonly=0
+00557360 head NEQ=0 lr=0 new NEQ=0 lr=0 newonly=0 headonly=0
+005565c0 head NEQ=0 lr=0 new NEQ=0 lr=0 newonly=0 headonly=0
+005566a0 head NEQ=3 lr=1 new NEQ=3 lr=1 newonly=0 headonly=0

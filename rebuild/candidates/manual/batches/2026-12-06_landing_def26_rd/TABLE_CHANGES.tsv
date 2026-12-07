@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?g_obj@@3PAUObj@@A	013b8ac4	00556540	made-up global; 0x00556540 (its only emitter of this spelling) now reads ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A
+delete	?g_redefinerMgr@@3PAURedefinerMgr@@A	013b8ac4	00556520	made-up global; 0x00556520 (its only emitter) now reads ?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A
+delete	?s_pActiveList@CRedefinerList@NUISystem@@2PAV12@A	013b8ac4	00556470	made-up public static name; its four emitters 0x00556470 / 0x00557360 / 0x005565C0 / 0x005566A0 (census: no other landed source) are renamed in this run to the Ego_d protected static
+add	?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A	013b8ac4	00556540	Ego_d carved name set (one PDB set): protected static NUISystem::CRedefinerList::PRedefinerList; emitted by all six rows of this run

@@ -1,0 +1,1 @@
+engine/C2DVector.h: headers-in-closure=1125 includer rows: src=14206 tests=1679; same: src=14206 tests=1679; differing=0 (gen/pp1.sh per row: clang -E -P with the worktree headers v runs/ba/HEADERS first)

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00531ba0	ACCEPT	?AddPositionChild@CComponent@NUISystem@@QAEXPAV12@@Z	?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z	port onto engine/NUISystem_CComponent.h (DEF23 v6 form + C2DVector.h FABLE_RETAIL_C2DVECTOR_ADD_Y_FIRST_COPY_RHS_X); strict RELOCATION_MATCH PASS; pk 1 NEQ (_Rb_global<bool>::_M_decrement 0x004294E2) identical to the landed 0x005331A0 object (symeq)

@@ -1,17 +1,15 @@
-// CanAcceptChanges @ 0x00556540
-struct Obj {
-    char pad[0x17c];
-    char flagA;      // +0x17c
-    char pad2[0x184 - 0x17c - 1];
-    char flagB;      // +0x184
-};
+// NUISystem::CRedefinerList::CanAcceptChanges() -- false only while the active redefiner list is activated and still has undefined controls
+// Leaf: ?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00556540, 35 bytes, static __fastcall (no arguments), Ego_r + FableWin name sets (public static).
+// Port onto engine/NUISystem_CRedefinerList.h: reads the protected static PRedefinerList 0x013B8AC4 (Ego_d, one PDB set), IsActivated +0x17C,
+// HaveUndefinedControls +0x184. Was a row-local global over a made-up `Obj* g_obj`.
+#define FABLE_RETAIL_CREDEFINERLIST_CANACCEPTCHANGES
+#define FABLE_RETAIL_CREDEFINERLIST_PREDEFINERLIST
+#include "engine/NUISystem_CRedefinerList.h"
 
-extern Obj* g_obj;   // ds:0x13b8ac4
-
-bool CanAcceptChanges()
+bool __fastcall NUISystem::CRedefinerList::CanAcceptChanges()
 {
-    Obj* p = g_obj;
-    if (p != 0 && p->flagA != 0 && p->flagB != 0)
+    if (PRedefinerList && PRedefinerList->IsActivated && PRedefinerList->HaveUndefinedControls)
         return false;
     return true;
 }

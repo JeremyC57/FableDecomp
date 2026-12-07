@@ -1,0 +1,3 @@
+00531ba0   RELOCATION_MATCH PASS   AddPositionChild
+  00531ba0 RELOCATION_MATCH NUISystem::CComponent::?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z
+EXIT 0

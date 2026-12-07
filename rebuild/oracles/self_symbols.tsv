@@ -4610,7 +4610,7 @@ address	symbol	status	leaf_given
 00530ce0	?MakeAvailable@CComponent@NUISystem@@UAEXXZ	RELOCATION_MATCH	?MakeAvailable@CComponent@NUISystem@@UAEXXZ
 00530f30	?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z	RELOCATION_MATCH	?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z
 00531000	?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z	RELOCATION_MATCH	?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z
-00531ba0	?AddPositionChild@CComponent@NUISystem@@QAEXPAV12@@Z	RELOCATION_MATCH	AddPositionChild
+00531ba0	?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z	RELOCATION_MATCH	?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z
 00531e50	?AddActionIAmParamOf@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?AddActionIAmParamOf@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
 005334a0	??0CComponent@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CComponent@NUISystem@@QAE@J@Z
 005339b0	?Initialise@CComponent@NUISystem@@UAEXXZ	RELOCATION_MATCH	Initialise
@@ -4921,12 +4921,12 @@ address	symbol	status	leaf_given
 005562f0	?ScalarDeletingDestructor@CScrollableList@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00556330	?Get@T@@QAEDXZ	MATCH	sub_00556330
 00556350	??0CRedefinerList@NUISystem@@QAE@J@Z	RELOCATION_MATCH	??0CRedefinerList@
-00556470	?Cancel@CRedefinerList@NUISystem@@SIXXZ	RELOCATION_MATCH	?Cancel@
-00556520	?IsRedefinerListActive@@YADXZ	RELOCATION_MATCH	IsRedefinerListActive
-00556540	?CanAcceptChanges@@YA_NXZ	RELOCATION_MATCH	CanAcceptChanges
+00556470	?Cancel@CRedefinerList@NUISystem@@SIXXZ	RELOCATION_MATCH	?Cancel@CRedefinerList@NUISystem@@SIXXZ
+00556520	?IsRedefinerListActive@CRedefinerList@NUISystem@@SI_NXZ	RELOCATION_MATCH	?IsRedefinerListActive@CRedefinerList@NUISystem@@SI_NXZ
+00556540	?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ	RELOCATION_MATCH	?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ
 00556580	?OnDeactivate@CRedefinerList@NUISystem@@UAEXXZ	RELOCATION_MATCH	?OnDeactivate@CRedefinerList@NUISystem@@UAEXXZ
 005565c0	?ResetKeysToDefaults@CRedefinerList@NUISystem@@SIX_N@Z	RELOCATION_MATCH	?ResetKeysToDefaults@CRedefinerList@NUISystem@@SIX_N@Z
-005566a0	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	RELOCATION_MATCH	Initialise
+005566a0	?Initialise@CRedefinerList@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Initialise@CRedefinerList@NUISystem@@UAEXXZ
 00556810	?UpdateUndefinedWarning@CRedefinerList@NUISystem@@IAEXM@Z	RELOCATION_MATCH	UpdateUndefinedWarning
 00556930	?FindScriptThingByUid_00556930@@YGPAUCThing_00556930@@JPAUCThingList_00556930@@J@Z	MATCH	FindScriptThingByUid_00556930
 00556980	?NotifyOfRedefinition@CRedefinerList@NUISystem@@QAEXABVCActionInputControl@@PBVCKeyRedefiner@2@@Z	RELOCATION_MATCH	NotifyOfRedefinition
@@ -4934,7 +4934,7 @@ address	symbol	status	leaf_given
 00557080	?Update@CRedefinerList@NUISystem@@UAEXM@Z	RELOCATION_MATCH	Update
 005570f0	?OnActivate@CRedefinerList@NUISystem@@UAEXXZ	RELOCATION_MATCH	?OnActivate@CRedefinerList@NUISystem@@UAEXXZ
 00557330	?ReturnArg_00557330@CClass_00557330@@QAEJJ@Z	MATCH	ReturnArg_00557330
-00557360	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCRedefinerList
+00557360	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCRedefinerList@NUISystem@@UAEPAXI@Z
 00557660	?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	CircularLinkedList_InitializeSmall
 00557680	?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z	RELOCATION_MATCH	SortTreeRecursively
 00557740	?CircularLinkedList_InitializeSmall@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	CircularLinkedList_InitializeSmall
