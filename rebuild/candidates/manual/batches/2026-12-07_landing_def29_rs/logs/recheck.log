@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00536c64   RELOCATION_MATCH PASS   RestoreState
+
+WINS: 1
+  00536c64 RELOCATION_MATCH NUISystem::CList::?RestoreState@CList@NUISystem@@UAEXAAUCListState@2@@Z

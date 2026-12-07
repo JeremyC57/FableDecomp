@@ -1,0 +1,4 @@
+# mivt.py on run su's strict 0x0053CE97 object (the CList vftables; RestoreState's TU emits none), W = tracker sandbox after su + rs + both runs' derived slot lines
+??_7CList@NUISystem@@6BCUIInterface@1@@ 012462e4 {'BOUND': 105, 'SELF': 83}
+??_7CList@NUISystem@@6BCObserver@1@@ 012462bc {'SELF': 6, 'BOUND': 2}
+??_7CList@NUISystem@@6BCActionParam@1@@ 012462b4 {'SELF': 1}

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?ShareData@CActionPointer@NUISystem@@QAEXPAVCAction@2@PAVCCPPointerInfo@@@Z	0053ceae	0053ce97	made-up row-local binder (struct CActionPointer); its only emitters 0x0053CE97 / 0x0053CED4 (census over every landed source spelling CActionPointer, evidence/CENSUS.txt) are ported in this run and call the PDB spelling ?ShareData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCAction@NUISystem@@PAVCCPPointerInfo@@@Z, the self of 0x0053CEAE (this run)

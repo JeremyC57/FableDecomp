@@ -1,0 +1,17 @@
+# census: every landed source (rebuild/src) spelling CActionPointer (16 files), compiled; columns: tag OK refs(?ShareData@CActionPointer@NUISystem..) refs(?ShareData@CCPtr@@QAEXPAXPAJ@Z)
+NUISystemCList_SetDefaultChild_005362ad	OK	0	0
+NUISystemCList_ScrollDown_00536088	OK	0	0
+NUISystemCList_ScrollUpProcess_0053753c	OK	0	0
+NUISystemCList_SetNextScrollingChildPosition_0053cdff	OK	0	0
+NUISystemCList_ScrollUp_0053605f	OK	0	0
+NUISystemCList_SetActionOnScrollDown_0053ced4	OK	1	0
+NUISystemCList_GetPositionOffset_0053cdca	OK	0	0
+NUISystemCList_ScrollDownProcess_00537302	OK	0	0
+NUISystemCList_ScrollUntilChild_00536dd9	OK	0	0
+NUISystemCList_ScrollToFirstChild_005363ea	OK	0	0
+NUISystemCList_ScrollUntilChildContaining_0053706f	OK	0	0
+NUISystemCList_SetActionOnScrollUp_0053ce97	OK	1	0
+NUISystemCScrollableList_Initialise_00555eb0	OK	0	0
+NUISystemCManager_AddActionsListenIgnoreOnList_0041dc9d	OK	0	0
+CThingCreatureBase_FinishCurrentAction_00662650	OK	0	0
+CThingCreatureBase_CThingCreatureBase_00666090	OK	0	0

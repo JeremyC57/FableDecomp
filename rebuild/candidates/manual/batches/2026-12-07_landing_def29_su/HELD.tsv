@@ -1,0 +1,4 @@
+address	name	reason	next step
+00587a41 / 0053d200 / 0053ddd0	CTCInventory::DeleteMenuComponents, CMenuEntry::ProcessEvent, CMenuEntry::GoBackwards (run 3 rest)	not attempted (context): each is a full port of a large row-local model (338 / 420 / 524 bytes; CDefPointer temporaries, bitset / CVectorMap models) whose 0x013B8A98 spelling (g_ListRegistry CListRegistry form, g_PendingList, MenuStack_013b8a98) becomes CList::GetPreviousSelected() (PASS22) / ClearPreviousSelected	next agent; CMenuEntry rows can reuse FABLE_RETAIL_CMENUENTRY_GETACTIONS (run rs)
+0047e07f / 0056be00 / 00625ed0	campaign runs 4-5 (full ports)	not attempted (context)	as landing def27_lr R27-3
+0062a180 / 0062d3d0 / 0062bb70 / 0062b8e0 / 0062ae50	CWorld rows	not attempted (context)	CWorld.h is the BEH lane's: HEADER_REQUESTS

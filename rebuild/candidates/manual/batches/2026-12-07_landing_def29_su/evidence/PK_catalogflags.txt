@@ -1,0 +1,10 @@
+# su rows graded strict with the catalog flags (no /Gr): leaves the same; pk_all v HEAD then shows the TU's pick-any ~vector<map<unsigned long,CUIState> > copy NEQ (measured here; same finding as def28_cc evidence/PK_catalogflags.txt)
+0053ce97   RELOCATION_MATCH PASS   SetActionOnScrollUp
+0053ced4   RELOCATION_MATCH PASS   SetActionOnScrollDown
+0053ceae   RELOCATION_MATCH PASS   ShareData
+0053ce97 head NEQ=0 lr=0 new NEQ=1 lr=0 newonly=1 headonly=0
+   NEW: 0053cd46	30	35	n	??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUI
+0053ced4 head NEQ=0 lr=0 new NEQ=1 lr=0 newonly=1 headonly=0
+   NEW: 0053cd46	30	35	n	??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUI
+0053ceae head NEQ=0 lr=0 new NEQ=1 lr=0 newonly=1 headonly=0
+   NEW: 0053cd46	30	35	n	??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUI

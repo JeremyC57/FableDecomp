@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?ShareData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCAction@NUISystem@@PAVCCPPointerInfo@@@Z	0053ceae	0053ce97	NF501 witness: leaf relocation of landed row 0053ce97 (func, self; target agree_pdb)
+add	?RestoreState@CList@NUISystem@@UAEXAAUCListState@2@@Z	00536c64	0053ce97	HP26 slot witness: ??_7CList@NUISystem@@6BCUIInterface@1@@ slot 160 emitted by landed row 0053ce97 (self; target agree_pdb)
+add	?SetActionOnScrollUp@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0053ce97	0053ceae	HP26 slot witness: ??_7CList@NUISystem@@6BCUIInterface@1@@ slot 154 emitted by landed row 0053ceae (self; target agree_pdb)
+add	?SetActionOnScrollDown@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0053ced4	0053ce97	HP26 slot witness: ??_7CList@NUISystem@@6BCUIInterface@1@@ slot 155 emitted by landed row 0053ce97 (self; target agree_pdb)

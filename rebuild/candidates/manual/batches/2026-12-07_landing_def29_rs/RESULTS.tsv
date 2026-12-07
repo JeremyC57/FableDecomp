@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00536c64	ACCEPT	?RestoreState@CList@NUISystem@@QAEXABULongList@2@@Z	?RestoreState@CList@NUISystem@@UAEXAAUCListState@2@@Z	port onto engine/NUISystem_CList.h + NUISystem_CListState.h + NUISystem_CMenuEntry.h (add-only FABLE_RETAIL_CMENUENTRY_GETACTIONS) + NUISystem_CManager.h (add-only FABLE_RETAIL_CMANAGER_SETRESTORING); strict headers + leaf RELOCATION_MATCH PASS

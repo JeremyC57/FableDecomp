@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0053ce97   RELOCATION_MATCH PASS   SetActionOnScrollUp
+0053ceae   RELOCATION_MATCH PASS   ShareData
+0053ced4   RELOCATION_MATCH PASS   SetActionOnScrollDown
+
+WINS: 3
+  0053ce97 RELOCATION_MATCH NUISystem::CList::?SetActionOnScrollUp@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  0053ceae RELOCATION_MATCH CCountedPointer<NUISystem::CAction>::?ShareData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCAction@NUISystem@@PAVCCPPointerInfo@@@Z
+  0053ced4 RELOCATION_MATCH NUISystem::CList::?SetActionOnScrollDown@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z

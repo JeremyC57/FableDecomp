@@ -1762,3 +1762,4 @@ date	account	item	kind	status	note
 2026-12-07	A	BEH34 runs uMN uIS uES uPW (stand-in selves, CEventSoldItem ctor unit, CThingPlayerCreature::WorldUpdate port)	naming	done	agent finished; coordinator lands
 2026-12-07	A	DEF28 runs cs cc (CList vftable slot owners, CList ctor / copy ctor / ??_G unit)	naming	done	agent finished; coordinator lands
 2026-12-07	A	BEH35 runs uSC uMB uEV (SetCurrentAction unit, IsAbleToStrafe callers, CEventSoldItem / CEventReceivedItem family)	naming	done	agent finished; coordinator lands
+2026-12-07	A	DEF29 runs su rs (CList inline action setters with ShareData, RestoreState); ss held (R29-2)	naming	done	agent finished; coordinator lands

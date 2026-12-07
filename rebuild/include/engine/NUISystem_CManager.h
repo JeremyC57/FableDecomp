@@ -124,6 +124,11 @@ public: NUISystem::CComponent * GetCorrectComponentInterface(NUISystem::CCompone
 // inline in retail (the row tests Restoring +0xA4 in place: `call GetInstance ; cmp byte ptr [eax+0A4h],bl`). No layout change.
 public: bool GetRestoring() { return Restoring; }
 #endif
+#ifdef FABLE_RETAIL_CMANAGER_SETRESTORING
+// Opt-in (agent DEF29, row 0x00536C64 CList::RestoreState): FableWin.pdb ?SetRestoring@CManager@NUISystem@@QAEX_N@Z (public; one PDB set,
+// FableWin 0x0219DE1F), inline in retail (RestoreState stores the byte +0xA4 in place: `mov byte ptr [edx+0A4h],1` / `,0`). No layout change.
+public: void SetRestoring(bool restoring) { Restoring = restoring; }
+#endif
 public: virtual bool GetMouseDisabled();
 public: NUISystem::CComponent * CreateComponent(const CCharString &,bool);
 public: NUISystem::CComponent * CreateComponent(long);

@@ -84157,6 +84157,7 @@ $catalog = @(
         Module = 'CCountedPointer<NUISystem::CAction>'
         Source = '00/53/CCountedPointerNUISystemCAction_ShareData_0053ceae.cpp'
         TestSource = '00/53/CCountedPointerNUISystemCAction_ShareData_0053ceae_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'PASS_0053ceae'
     }
     [pscustomobject]@{
@@ -280756,6 +280757,7 @@ $catalog = @(
         Module = 'NUISystem::CList'
         Source = '00/53/NUISystemCList_SetActionOnScrollUp_0053ce97.cpp'
         TestSource = '00/53/NUISystemCList_SetActionOnScrollUp_0053ce97_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0053ce97_TEST PASS'
     }
     [pscustomobject]@{
@@ -280763,6 +280765,7 @@ $catalog = @(
         Module = 'NUISystem::CList'
         Source = '00/53/NUISystemCList_SetActionOnScrollDown_0053ced4.cpp'
         TestSource = '00/53/NUISystemCList_SetActionOnScrollDown_0053ced4_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0053ced4_TEST PASS'
     }
     [pscustomobject]@{

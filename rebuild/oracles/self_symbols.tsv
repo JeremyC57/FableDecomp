@@ -4653,7 +4653,7 @@ address	symbol	status	leaf_given
 005367f3	?Update@CList@NUISystem@@UAEXM@Z	RELOCATION_MATCH	?Update@CList@NUISystem@@UAEXM@Z
 00536a30	?Die@CList@NUISystem@@UAEXXZ	RELOCATION_MATCH	?Die@CList@NUISystem@@UAEXXZ
 00536b22	?ExecuteActions@CList@NUISystem@@MAEXPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@@Z	RELOCATION_MATCH	?ExecuteActions@CList@NUISystem@@MAEXPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@@Z
-00536c64	?RestoreState@CList@NUISystem@@QAEXABULongList@2@@Z	RELOCATION_MATCH	RestoreState
+00536c64	?RestoreState@CList@NUISystem@@UAEXAAUCListState@2@@Z	RELOCATION_MATCH	?RestoreState@CList@NUISystem@@UAEXAAUCListState@2@@Z
 00536dd9	?ScrollUntilChild@CList@NUISystem@@UAEXPAVCComponent@2@@Z	RELOCATION_MATCH	?ScrollUntilChild@CList@NUISystem@@UAEXPAVCComponent@2@@Z
 0053706f	?ScrollUntilChildContaining@CList@NUISystem@@UAEXPAVCComponent@2@@Z	RELOCATION_MATCH	?ScrollUntilChildContaining@CList@NUISystem@@UAEXPAVCComponent@2@@Z
 00537302	?ScrollDownProcess@CList@NUISystem@@MAEXXZ	RELOCATION_MATCH	ScrollDownProcess
@@ -4695,9 +4695,9 @@ address	symbol	status	leaf_given
 0053ce6d	?SetInitialPositionDummy@CList@NUISystem@@UAEXPAVCComponent@2@@Z	MATCH	?SetInitialPositionDummy@CList@NUISystem@@UAEXPAVCComponent@2@@Z
 0053ce87	??_ECList@NUISystem@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECList@NUISystem@@W3AEPAXI@Z
 0053ce8f	??_ECList@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECList@NUISystem@@WBI@AEPAXI@Z
-0053ce97	?SetActionOnScrollUp@CList@NUISystem@@UAEXAAUCActionPointer@2@@Z	RELOCATION_MATCH	SetActionOnScrollUp
-0053ceae	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
-0053ced4	?SetActionOnScrollDown@CList@NUISystem@@UAEXAAUCActionPointer@2@@Z	RELOCATION_MATCH	SetActionOnScrollDown
+0053ce97	?SetActionOnScrollUp@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?SetActionOnScrollUp@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+0053ceae	?ShareData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCAction@NUISystem@@PAVCCPPointerInfo@@@Z	RELOCATION_MATCH	?ShareData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCAction@NUISystem@@PAVCCPPointerInfo@@@Z
+0053ced4	?SetActionOnScrollDown@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	RELOCATION_MATCH	?SetActionOnScrollDown@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
 0053cfa6	??_GCList@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCList@NUISystem@@UAEPAXI@Z
 0053d130	?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ	MATCH	?OnLeftClicked@CMenuEntry@NUISystem@@UAEXXZ
 0053d140	?OnRightUnclicked@CMenuEntry@NUISystem@@UAEXXZ	MATCH	?OnRightUnclicked@CMenuEntry@NUISystem@@UAEXXZ

@@ -13230,7 +13230,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SaveThingList@CThingManager@@QAEXAAVCCharString@@JAAU?$CRetailPtrVector@PAVCThing@@@@PAU?$CRetailVector@VCCharString@@@@@Z	00521eb0	00522880
 ?_M_insert_overflow@?$CResultVector@PAVCThingAICreature@@@@QAEXPAPAVCThingAICreature@@ABQAV2@ABU__true_type@@K_N@Z	00515cc0	0052b270
 ?ConvertVector@CUIScreenUnitConverter@NUISystem@@SI?AVC2DVector@@V3@@Z	0052e580	0052eec0
-?ShareData@CActionPointer@NUISystem@@QAEXPAVCAction@2@PAVCCPPointerInfo@@@Z	0053ceae	0053ce97
 ?push_back@CComponentVector@NUISystem@@QAEXABQAVCComponent@2@@Z	00486024	0053fcd0
 ??H@YI?AVCWideString@@ABV0@G@Z	0099c120	0053fe50
 ?Get@CIME@NUISystem@@SIAAV12@XZ	00404a80	005401b0
@@ -41367,3 +41366,7 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ??1CEventReceivedItem@NEntityEvents@@UAE@XZ	00810fe0	00811e70
 ??1CEventSoldItem@NEntityEvents@@UAE@XZ	00811040	00811e90
 ?GetType@CEventReceivedItem@NEntityEvents@@UBE?AW4EEventType@2@XZ	00811ce0	00810fe0
+?ShareData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCAction@NUISystem@@PAVCCPPointerInfo@@@Z	0053ceae	0053ce97
+?RestoreState@CList@NUISystem@@UAEXAAUCListState@2@@Z	00536c64	0053ce97
+?SetActionOnScrollUp@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0053ce97	0053ceae
+?SetActionOnScrollDown@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0053ced4	0053ce97

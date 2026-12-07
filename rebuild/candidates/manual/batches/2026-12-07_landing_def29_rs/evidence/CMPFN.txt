@@ -1,0 +1,5 @@
+new 130 ret 130
+36c36
+< fld DWORD PTR
+---
+> fld DWORD PTR 

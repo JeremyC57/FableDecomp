@@ -1,0 +1,6 @@
+== 0053ce97 ?SetActionOnScrollUp@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z (strict object v retail, normalized mnemonics)
+new 6 ret 6
+== 0053ced4 ?SetActionOnScrollDown@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z (strict object v retail, normalized mnemonics)
+new 6 ret 6
+== 0053ceae ?ShareData@?$CCountedPointer@VCAction@NUISystem@@@@QAEXPAVCAction@NUISystem@@PAVCCPPointerInfo@@@Z (strict object v retail, normalized mnemonics)
+new 16 ret 16

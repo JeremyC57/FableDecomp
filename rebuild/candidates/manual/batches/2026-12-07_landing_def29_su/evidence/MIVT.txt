@@ -1,0 +1,13 @@
+# mivt.py (gen/mivt.py reads W's tables) on the strict 0x0053CE97 object: W = the worktree (before), then W = the tracker sandbox x/trk_sud/sbx (this run's SELF_SYMBOLS + TABLE_CHANGES + the two derived slot lines applied)
+== before
+  CONFLICT	CList@NUISystem@@6BCUIInte#154	0053ce97	?SetActionOnScrollUp@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	has=['?SetActionOnScrollUp@CList@NUISystem@@UAEXAAUCActionPointer@2@@Z']
+  CONFLICT	CList@NUISystem@@6BCUIInte#155	0053ced4	?SetActionOnScrollDown@CList@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	has=['?SetActionOnScrollDown@CList@NUISystem@@UAEXAAUCActionPointer@2@@Z']
+  CONFLICT	CList@NUISystem@@6BCUIInte#160	00536c64	?RestoreState@CList@NUISystem@@UAEXAAUCListState@2@@Z	has=['?RestoreState@CList@NUISystem@@QAEXABULongList@2@@Z']
+??_7CList@NUISystem@@6BCUIInterface@1@@ 012462e4 {'BOUND': 105, 'SELF': 80, 'CONFLICT': 3}
+??_7CList@NUISystem@@6BCObserver@1@@ 012462bc {'SELF': 6, 'BOUND': 2}
+??_7CList@NUISystem@@6BCActionParam@1@@ 012462b4 {'SELF': 1}
+== after
+  CONFLICT	CList@NUISystem@@6BCUIInte#160	00536c64	?RestoreState@CList@NUISystem@@UAEXAAUCListState@2@@Z	has=['?RestoreState@CList@NUISystem@@QAEXABULongList@2@@Z']
+??_7CList@NUISystem@@6BCUIInterface@1@@ 012462e4 {'BOUND': 105, 'SELF': 82, 'CONFLICT': 1}
+??_7CList@NUISystem@@6BCObserver@1@@ 012462bc {'SELF': 6, 'BOUND': 2}
+??_7CList@NUISystem@@6BCActionParam@1@@ 012462b4 {'SELF': 1}

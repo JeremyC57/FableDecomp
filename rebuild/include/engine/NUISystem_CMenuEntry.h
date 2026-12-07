@@ -10,6 +10,9 @@
 // component constructor ends with its GetDataFromDef; the catalog's "InitializeRumbleActions" is in neither PDB); sizeof 0x1BC.
 // Overrides are not declared (no row calls them).
 #include "engine/NUISystem_CClickable.h"
+#if defined(FABLE_RETAIL_CMENUENTRY_GETACTIONS) && !(defined(FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS) && defined(FABLE_RETAIL_CMENUENTRY_ACTIONLISTS))
+#error "FABLE_RETAIL_CMENUENTRY_GETACTIONS (slot 154) needs FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS + FABLE_RETAIL_CMENUENTRY_ACTIONLISTS (slots 150-153)"
+#endif
 namespace NUISystem {
 class CMenuEntry : public CClickable {
 public:
@@ -65,6 +68,13 @@ public:
     // `call [eax+260h]` / `call [eax+264h]`. Declarations only: no layout change.
     virtual void AddActionOnUnselected(CCountedPointer<CAction>& action);   // 152 0x0053E2A0
     virtual void AddActionOnVisible(CCountedPointer<CAction>& action);      // 153 0x0053E3C0
+#ifdef FABLE_RETAIL_CMENUENTRY_GETACTIONS
+    // Nested opt-in (agent DEF29, row 0x00536C64 CList::RestoreState): the next new virtual, slot 154 of 0x0124662C (0x0053E8B0
+    // `mov eax,[ecx+1A4h] ; ret`, PActions), Ego_r.pdb / FableWin.pdb
+    // ?GetActions@CMenuEntry@NUISystem@@UAEPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@XZ
+    // (public virtual); RestoreState calls it as `call [ebx+268h]` on a UI_TYPE_MENU_ENTRY child. Declaration only: no layout change.
+    virtual std::list<CCountedPointer<CAction> >* GetActions();             // 154 0x0053E8B0
+#endif
 #endif
 #ifdef FABLE_RETAIL_CMENUENTRY_UNSELECTED_VISIBLE
     // Retail opt-in (chunk 1003, row 0x005B6A66 CTCInventoryClothing::ConstructClothingListPC): the next two virtuals CMenuEntry

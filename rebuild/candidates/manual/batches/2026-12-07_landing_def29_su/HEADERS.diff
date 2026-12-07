@@ -1,0 +1,22 @@
+--- engine/NUISystem_CList.h	2026-12-07 01:42:18.438065910 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentDEF29/runs/su/HEADERS/engine/NUISystem_CList.h	2026-12-07 01:49:37.200580120 +0000
+@@ -38,8 +38,19 @@
+ public: virtual void AddScrollingChildDynamicallyAndSetOffsets(CCountedPointer<NUISystem::CComponent> &);
+ public: virtual void AddActionOnInactive(CCountedPointer<NUISystem::CAction> &);
+ public: virtual void AddActionOnSelected(CCountedPointer<NUISystem::CAction> &);
++#ifdef FABLE_RETAIL_CLIST_INLINE_ACTION_SETTERS
++// Opt-in (agent DEF29, rows 0x0053CE97 / 0x0053CED4): the two action setters are in-class inline members of the original header.
++// Ego_r.pdb release\ui_list.obj compiles them in its deferred inline block (indices 72-90: GetSelectedChild ... SetRecomputeOffsets,
++// SetActionOnScrollUp 89 / SetActionOnScrollDown 90, CCountedPointer<CAction>::ShareData 87), FableWin.pdb debug\ui_list.obj emits them
++// right after CList::CList in this declaration order (indices 2-19, the setters 8 / 9); retail keeps them in the ui_list COMDAT tail
++// (0x0053CE97 / 0x0053CED4, ShareData 0x0053CEAE between). Compiled as deferred inline functions, VC7.1 /Os expands the inline
++// CCountedPointer& operator= into them (an out-of-line definition tail-jumps to ??4 instead). Same signatures (Ego_r + FableWin).
++public: virtual void SetActionOnScrollUp(CCountedPointer<NUISystem::CAction> & action) { CPActionOnScrollUp = action; }
++public: virtual void SetActionOnScrollDown(CCountedPointer<NUISystem::CAction> & action) { CPActionOnScrollDown = action; }
++#else
+ public: virtual void SetActionOnScrollUp(CCountedPointer<NUISystem::CAction> &);
+ public: virtual void SetActionOnScrollDown(CCountedPointer<NUISystem::CAction> &);
++#endif
+ public: virtual void InitialiseOffsets(unsigned long);
+ public: virtual void SetDefaultChild(long);
+ public: virtual void SetDefaultChild(NUISystem::CComponent *);

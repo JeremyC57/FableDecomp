@@ -1,0 +1,10 @@
+== base -> su + rs (cumulative; su's 3 moves + rs's 1)
+00536c64	agree_unverified	agree_pdb
+0053ce97	agree_unverified	agree_pdb
+0053ceae	split_unknown	agree_pdb
+0053ced4	agree_unverified	agree_pdb
+== same with both runs' derived slot lines applied
+00536c64	agree_unverified	agree_pdb
+0053ce97	agree_unverified	agree_pdb
+0053ceae	split_unknown	agree_pdb
+0053ced4	agree_unverified	agree_pdb

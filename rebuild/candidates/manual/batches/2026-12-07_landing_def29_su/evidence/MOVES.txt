@@ -1,0 +1,8 @@
+== su (relabel none, SELF_SYMBOLS + TABLE_CHANGES applied, run sources swapped in)
+0053ce97	agree_unverified	agree_pdb
+0053ceae	split_unknown	agree_pdb
+0053ced4	agree_unverified	agree_pdb
+== su + the two derived slot lines (HAND_TABLE_CHANGES_DERIVED_expected.tsv) applied
+0053ce97	agree_unverified	agree_pdb
+0053ceae	split_unknown	agree_pdb
+0053ced4	agree_unverified	agree_pdb

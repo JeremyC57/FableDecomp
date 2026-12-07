@@ -1,0 +1,5 @@
+address	name	evidence
+0053ce97	NUISystem::CList::SetActionOnScrollUp	Landed self (PDB), landing_def29_su
+0053ceae	CCountedPointer<NUISystem::CAction>::ShareData	Landed self (PDB), landing_def29_su
+0053ced4	NUISystem::CList::SetActionOnScrollDown	Landed self (PDB), landing_def29_su
+00536c64	NUISystem::CList::RestoreState	Landed self (PDB), landing_def29_rs

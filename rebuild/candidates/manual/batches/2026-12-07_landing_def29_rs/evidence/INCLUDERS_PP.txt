@@ -1,0 +1,2 @@
+engine/NUISystem_CMenuEntry.h: headers-in-closure=1 includer rows(src+tests)=48 differing=0
+engine/NUISystem_CManager.h: headers-in-closure=1 includer rows(src+tests)=376 differing=0

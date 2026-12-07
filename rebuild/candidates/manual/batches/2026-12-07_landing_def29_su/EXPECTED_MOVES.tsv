@@ -1,0 +1,4 @@
+address	from	to	why
+0053ce97	agree_unverified	agree_pdb	self respelt to its PDB name (CList vftable CONFLICT slot owner, held by DEF28 under R28-1); port onto engine/NUISystem_CList.h (inline setter opt-in)
+0053ced4	agree_unverified	agree_pdb	self respelt to its PDB name (CList vftable CONFLICT slot owner, held by DEF28 under R28-1); port onto engine/NUISystem_CList.h (inline setter opt-in)
+0053ceae	split_unknown	agree_pdb	self respelt from the stand-in ?ShareData@CCPtr@@QAEXPAXPAJ@Z to the PDB instantiation name (Ego_r + FableWin)

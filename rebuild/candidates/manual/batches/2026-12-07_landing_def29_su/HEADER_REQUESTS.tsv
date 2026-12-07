@@ -1,0 +1,2 @@
+header	why	rows
+stlport/fable_containers.h	(optional, not blocking) list rbegin() / rend() + reverse_iterator typedefs (STLport 4.6.2 _list.h): run ss builds the reverse_iterator from end() / begin() with existing opt-ins and matches; rbegin / rend would be the original spelling	0053852b (run ss, ready)

@@ -1,0 +1,40 @@
+--- engine/NUISystem_CMenuEntry.h	2026-12-07 01:42:18.438065910 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentDEF29/runs/rs/HEADERS/engine/NUISystem_CMenuEntry.h	2026-12-07 02:01:31.458828705 +0000
+@@ -10,6 +10,9 @@
+ // component constructor ends with its GetDataFromDef; the catalog's "InitializeRumbleActions" is in neither PDB); sizeof 0x1BC.
+ // Overrides are not declared (no row calls them).
+ #include "engine/NUISystem_CClickable.h"
++#if defined(FABLE_RETAIL_CMENUENTRY_GETACTIONS) && !(defined(FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS) && defined(FABLE_RETAIL_CMENUENTRY_ACTIONLISTS))
++#error "FABLE_RETAIL_CMENUENTRY_GETACTIONS (slot 154) needs FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS + FABLE_RETAIL_CMENUENTRY_ACTIONLISTS (slots 150-153)"
++#endif
+ namespace NUISystem {
+ class CMenuEntry : public CClickable {
+ public:
+@@ -65,6 +68,13 @@
+     // `call [eax+260h]` / `call [eax+264h]`. Declarations only: no layout change.
+     virtual void AddActionOnUnselected(CCountedPointer<CAction>& action);   // 152 0x0053E2A0
+     virtual void AddActionOnVisible(CCountedPointer<CAction>& action);      // 153 0x0053E3C0
++#ifdef FABLE_RETAIL_CMENUENTRY_GETACTIONS
++    // Nested opt-in (agent DEF29, row 0x00536C64 CList::RestoreState): the next new virtual, slot 154 of 0x0124662C (0x0053E8B0
++    // `mov eax,[ecx+1A4h] ; ret`, PActions), Ego_r.pdb / FableWin.pdb
++    // ?GetActions@CMenuEntry@NUISystem@@UAEPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@XZ
++    // (public virtual); RestoreState calls it as `call [ebx+268h]` on a UI_TYPE_MENU_ENTRY child. Declaration only: no layout change.
++    virtual std::list<CCountedPointer<CAction> >* GetActions();             // 154 0x0053E8B0
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CMENUENTRY_UNSELECTED_VISIBLE
+     // Retail opt-in (chunk 1003, row 0x005B6A66 CTCInventoryClothing::ConstructClothingListPC): the next two virtuals CMenuEntry
+--- engine/NUISystem_CManager.h	2026-12-07 01:42:18.438065910 +0000
++++ /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentDEF29/runs/rs/HEADERS/engine/NUISystem_CManager.h	2026-12-07 01:56:32.552142290 +0000
+@@ -124,6 +124,11 @@
+ // inline in retail (the row tests Restoring +0xA4 in place: `call GetInstance ; cmp byte ptr [eax+0A4h],bl`). No layout change.
+ public: bool GetRestoring() { return Restoring; }
+ #endif
++#ifdef FABLE_RETAIL_CMANAGER_SETRESTORING
++// Opt-in (agent DEF29, row 0x00536C64 CList::RestoreState): FableWin.pdb ?SetRestoring@CManager@NUISystem@@QAEX_N@Z (public; one PDB set,
++// FableWin 0x0219DE1F), inline in retail (RestoreState stores the byte +0xA4 in place: `mov byte ptr [edx+0A4h],1` / `,0`). No layout change.
++public: void SetRestoring(bool restoring) { Restoring = restoring; }
++#endif
+ public: virtual bool GetMouseDisabled();
+ public: NUISystem::CComponent * CreateComponent(const CCharString &,bool);
+ public: NUISystem::CComponent * CreateComponent(long);

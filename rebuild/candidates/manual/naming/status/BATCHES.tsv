@@ -806,7 +806,6 @@ T3	standin_alias	CTCTrapBase	3	3	engine/CTCTrapBase.h	00787c1b 00787c23 00788388
 T3	standin_alias	CTCTurncoat	3	4	engine/CTCTurncoat.h	007c76d0 007c7810 007c7890
 T3	standin_alias	CTCVillage	3	3	engine/CTCVillage.h	00658561 006588dc 00658ea0
 T3	standin_alias	CThingAICreature	3	3	engine/CThingAICreature.h	006d5ac0 008302d0 008302e0
-T3	standin_alias	CThingCreatureBase	3	3	engine/CThingCreatureBase.h	00661e80 00661f20 00662030
 T3	standin_alias	GetDefaultVal	3	3		00cdca40 00cdca50 00cdca60
 T3	standin_alias	GetPFirstLeafThing	3	3		005800d6 006156e0 006698d0
 T3	standin_alias	(none)	2	2		00401377 00405c10
@@ -841,6 +840,7 @@ T3	standin_alias	CTCHeroSpecialMovement	2	2	engine/CTCHeroSpecialMovement.h	007e
 T3	standin_alias	CTCInventoryExperience	2	2	engine/CTCInventoryExperience.h	00572672 00572689
 T3	standin_alias	CTCInventoryTrade	2	2	engine/CTCInventoryTrade.h	0042d437 0042d44a
 T3	standin_alias	CTCPhysicsBase	2	2	engine/CTCPhysicsBase.h	006af790 006afcb0
+T3	standin_alias	CThingCreatureBase	2	2	engine/CThingCreatureBase.h	00661e80 00662030
 T3	standin_alias	CVirtualKeyboard	2	2	engine/CVirtualKeyboard.h	00851890 00851920
 T3	standin_alias	C2DLineF	1	1	engine/C2DLineF.h	00a577b0
 T3	standin_alias	C3DAnimFileSequenceChunk	1	1	engine/C3DAnimFileSequenceChunk.h	00aaf800
@@ -1165,7 +1165,6 @@ T3	signature	CEngineWorldMap	1	1	engine/CEngineWorldMap.h	00b423f0
 T3	signature	CEnvironmentSpellEffectInterface	1	1	engine/CEnvironmentSpellEffectInterface.h	008859f0
 T3	signature	CEventExpressionPerformedTo	1	2		0084b010
 T3	signature	CEventHitThing	1	1		008110a0
-T3	signature	CEventReceivedItem	1	1		0084ae80
 T3	signature	CFileInstaller	1	2	engine/CFileInstaller.h	009c3a60
 T3	signature	CGameEventPackage	1	1	engine/CGameEventPackage.h	009f1650
 T3	signature	CGraphicInfoFrame	1	1	engine/CGraphicInfoFrame.h	009fe550
@@ -3960,7 +3959,6 @@ T3	-	CBankFile_Retail	4	7		009cc300 009cc450 009d0ef0 009d0fc0
 T3	-	CBasePin	4	9	engine/CBasePin.h	00ca53c0 00ca53f0 00ca7c80 00cac070
 T3	-	CCategory_Retail	4	8		005bc7a6 005bc7ee 005bdac5 005bf97d
 T3	-	CChickenSign	4	8		00c1b9c0 00c1baa0 00c1bbf0 00c1bc90
-T3	-	CCreatureActionBase	4	10	engine/CCreatureActionBase.h	00669280 00693dc0 013ba8b4 013ba8c8
 T3	-	CHandleBasedMemoryPool	4	8	engine/CHandleBasedMemoryPool.h	00a02570 00a028f0 00a030d0 00a032f0
 T3	-	CMainGameComponent	4	7	engine/CMainGameComponent.h	00416219 00c31b60 00c31b70 00c31b80
 T3	-	CMemoryAllocatorFixedSize	4	7	engine/CMemoryAllocatorFixedSize.h	00a65e70 00a66160 00a661d0 00a66260
@@ -3986,6 +3984,7 @@ T3	-	CActivationReceptor_00c38b20	3	6		00c38b10 00c38b20 00c39130
 T3	-	CAmbientSource	3	5		00c47050 00c470e0 00c47300
 T3	-	CAudioSystem	3	7		00c3d090 00c3d610 00c3dde0
 T3	-	CCodaContext	3	6	engine/CCodaContext.h	00c3da60 00c3db80 00c3dfd0
+T3	-	CCreatureActionBase	3	8	engine/CCreatureActionBase.h	00693dc0 013ba8b4 013ba8c8
 T3	-	CCreatureAction_SummonerChargeSuccess	3	3		00970370 00970420 0129733c
 T3	-	CEngineSubPrimitiveRenderer	3	5	engine/CEngineSubPrimitiveRenderer.h	00b842d0 00b84320 00b84400
 T3	-	CFader	3	7		00c25e80 00c25f40 00c25ff0
@@ -4001,7 +4000,6 @@ T3	-	CSoundPlayParameters	3	9		00c1bbe0 00c1bc10 00c1bd10
 T3	-	CString	3	9	engine/CString.h	00c0ba40 00c0dab0 00c0de00
 T3	-	CTCAvoidRegionExit	3	10	engine/CTCAvoidRegionExit.h	013baef8 013baefc 013baf00
 T3	-	CTCCombat	3	6	engine/CTCCombat.h	00733620 00733750 00733950
-T3	-	CTCCombat_Methods	3	6		007332a0 00733690 00734570
 T3	-	CTCInventoryBase	3	7		005bd699 005bfb01 005bfb96
 T3	-	CTCPhysicsBase_Methods	3	6		006af6d0 006af700 006b01d0
 T3	-	CTextTreeWalkThrough	3	6		004506c0 00451b82 004857e0
@@ -4128,6 +4126,7 @@ T3	-	CSoundSystem	2	5		00c091f0 012b1e24
 T3	-	CSplinePosParamData	2	4		00b20b10 00b21a00
 T3	-	CStateVariableFilter	2	3		00c6b9d0 00c6bae0
 T3	-	CTCAIScratchpad	2	6	engine/CTCAIScratchpad.h	013bae50 013bae5c
+T3	-	CTCCombat_Methods	2	4		00733690 00734570
 T3	-	CTCCreatureGroup	2	4	engine/CTCCreatureGroup.h	00812e20 00813100
 T3	-	CTCCreatureGroupBoastingCrowd	2	4	engine/CTCCreatureGroupBoastingCrowd.h	00784260 00784920
 T3	-	CTCHeroAttachableAppearanceModifiers	2	4	engine/CTCHeroAttachableAppearanceModifiers.h	00706000 007066a0

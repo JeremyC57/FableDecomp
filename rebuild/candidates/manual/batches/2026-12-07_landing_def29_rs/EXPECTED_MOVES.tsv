@@ -1,0 +1,2 @@
+address	from	to	why
+00536c64	agree_unverified	agree_pdb	self respelt to its PDB name (CList vftable slot 160 CONFLICT owner, held by DEF28); port onto the shared NUISystem headers
