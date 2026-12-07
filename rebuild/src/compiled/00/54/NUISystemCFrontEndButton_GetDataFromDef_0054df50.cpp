@@ -117,7 +117,8 @@ enum EActionParamType { };
 class CActionParam {
 public:
     CActionParam(EActionParamType type) : ActionParamType(type) { }
-    virtual ~CActionParam();
+    virtual ~CActionParam() { }             // DEF52: inline, as engine/NUISystem_CComponent.h (user-declared public virtual in both PDBs);
+                                            //   this TU's ??_GCActionParam@NUISystem copy then expands it (the /O2 inline body, no out-of-line call)
     EActionParamType ActionParamType;                       // +0x04
 };
 class CAction {                                             // retail 0x10 bytes

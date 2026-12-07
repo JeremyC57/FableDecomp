@@ -1,0 +1,13 @@
+# symeq (relocations included) of the CActionParam-family ??_G copies in the 17 oc + od objects, compiled at the landed state. 47f4026e5097 = /O2 inline body (retail 0x0054A480's form); b74d9e1c349c = /Os inline body
+== ??_GCActionParam@NUISystem@@UAEPAXI@Z
+b74d9e1c349c: 005c5f11.obj 005c574e.obj 0058807d.obj
+47f4026e5097: 00549b20.obj 00544d20.obj 0054df50.obj 0054b4b0.obj 005a6ca1.obj 00626750.obj 00627be0.obj 00628000.obj 00626110.obj 00577ac0.obj 006096e0.obj 00601310.obj 00535ab0.obj 00535ac0.obj
+== ??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+b74d9e1c349c: 0058807d.obj
+47f4026e5097: 00549b20.obj 0054b4b0.obj 005a6ca1.obj 00626750.obj 00627be0.obj 00628000.obj 00626110.obj 00577ac0.obj
+== ??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
+b74d9e1c349c: 005c5f11.obj 005c574e.obj
+47f4026e5097: 00544d20.obj 006096e0.obj 00601310.obj
+== ??_GCActionParamFloat@NUISystem@@UAEPAXI@Z
+47f4026e5097: 0054b4b0.obj
+# HEAD strict-header warnings (head_vland.log): 00535ab0 / 00535ac0 C2DVector,CObserver,CRGBColour; 0054df50 CDefPointer,CHoverable,CIVCountedPointeeBase,CObserver; 0058807d CThingPlayerCreature

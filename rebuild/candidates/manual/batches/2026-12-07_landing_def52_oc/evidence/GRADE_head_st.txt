@@ -1,0 +1,15 @@
+00535ab0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00535ab0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00535ab0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00535ab0   HEADER_POLICY    -      `vector deleting destructor'
+00535ac0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00535ac0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00535ac0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00535ac0   HEADER_POLICY    -      `vector deleting destructor'
+0054df50   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+0054df50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0054df50   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0054df50   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0054df50   HEADER_POLICY    -      GetDataFromDef
+00544d20   RELOCATION_MATCH PASS   ProcessEvent
+  00544d20 RELOCATION_MATCH NUISystem::CSpellContainerList::?ProcessEvent@CSpellContainerList@NUISystem@@UAEXW4EEvent@2@@Z

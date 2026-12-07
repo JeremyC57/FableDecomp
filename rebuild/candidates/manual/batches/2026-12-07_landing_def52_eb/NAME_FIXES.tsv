@@ -1,0 +1,3 @@
+address	wrong landed spelling	right spelling	sources
+0047cef3	??_GCActionParam@@UAEPAXI@Z (self; unscoped)	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z	FableWin.pdb (one PDB); RTTI ??_7CActionParamEBOOL@NUISystem@@6B@ 0x012366FC slot 0. Done in run eb
+004292c0	?CMemoryAllocatorVariableSize_GetNoAllocatedAreas@@YAKPAUNode@@@Z (self, made-up)	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	carried (DEF50 / DEF51): STLport spelling bound by 0x00595222; in no PDB name set, so the respell needs a DESCRIPTIVE_NAMES line

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??_ECActionParam@NUISystem@@UAEPAXI@Z	0041c88f	005a3e47	HP26 slot witness: ??_7CActionParam@NUISystem@@6B@ slot 0 emitted by landed row 005a3e47 (other_spelling; target agree_std)
+add	??_ECActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	005a3e47	HP26 slot witness: ??_7CActionParamULONG@NUISystem@@6B@ slot 0 emitted by landed row 005a3e47 (other_spelling; target agree_std)

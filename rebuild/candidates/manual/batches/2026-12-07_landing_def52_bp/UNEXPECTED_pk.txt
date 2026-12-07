@@ -1,0 +1,11 @@
+post: 005a3e47: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 005a3e47: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	005b3167	a,b	pickany	78	69	y	y	??A?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAEAAPAVCComponent@NUISystem@@ABQAV23@@Z
+post: 005a79e6: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 005a79e6: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	005b3167	a,b	pickany	78	69	y	y	??A?$map@PAVCComponent@NUISystem@@PAV12@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@4@@std@@QAEAAPAVCComponent@NUISystem@@ABQAV23@@Z
+post: pk_all --leaf: 4 finding(s)
+  005a3e47: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	004365b0	a,b,c	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+  005a3e47: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	0040f020	a,b	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+  005a79e6: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	004365b0	a,b,c	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+  005a79e6: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	0040f020	a,b	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 2} misses 0
+multi-target before 22 after 22 new []

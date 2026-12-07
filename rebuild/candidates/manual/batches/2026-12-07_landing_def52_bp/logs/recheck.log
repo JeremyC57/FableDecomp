@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005a3e47   RELOCATION_MATCH PASS   ConstructBuyActionsList
+005a79e6   RELOCATION_MATCH PASS   ConstructBuyActionsListPC
+
+WINS: 2
+  005a3e47 RELOCATION_MATCH CTCInventoryTrade::?ConstructBuyActionsList@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z
+  005a79e6 RELOCATION_MATCH CTCInventoryTrade::?ConstructBuyActionsListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z

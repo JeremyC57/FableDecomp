@@ -1,0 +1,13 @@
+00549b20 NEQ->EQ 0 EQ->NEQ 0 other 0 | up: 
+0054b4b0 NEQ->EQ 0 EQ->NEQ 0 other 0 | up: 
+00577ac0 NEQ->EQ 0 EQ->NEQ 0 other 0 | up: 
+005a6ca1 NEQ->EQ 0 EQ->NEQ 0 other 0 | up: 
+00626110 NEQ->EQ 0 EQ->NEQ 0 other 0 | up: 
+00626750 NEQ->EQ 0 EQ->NEQ 0 other 0 | up: 
+00627be0 NEQ->EQ 0 EQ->NEQ 0 other 0 | up: 
+00628000 NEQ->EQ 0 EQ->NEQ 0 other 0 | up: 
+0058807d NEQ->EQ 1 EQ->NEQ 0 other 0 | up: ??_GCActionParamSLONG@NUISystem@@UAEPAXI
+005c574e NEQ->EQ 1 EQ->NEQ 0 other 0 | up: ??_GCActionParamULONG@NUISystem@@UAEPAXI
+005c5f11 NEQ->EQ 1 EQ->NEQ 0 other 0 | up: ??_GCActionParamULONG@NUISystem@@UAEPAXI
+00601310 NEQ->EQ 0 EQ->NEQ 0 other 0 | up: 
+006096e0 NEQ->EQ 0 EQ->NEQ 0 other 0 | up: 

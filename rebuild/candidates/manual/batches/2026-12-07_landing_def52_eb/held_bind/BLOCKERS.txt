@@ -1,0 +1,29 @@
+# Q50-2 binding: every landed copy of the CActionParam-family ??_G spellings, stacked on runs eb + oc + bp + od (DEF52, wt_DEF52)
+# census: 845 catalog sources = textual closure of engine/NUISystem_CComponent.h (CActionParam is a CComponent base) + closures of the 6 headers
+# that define / construct the derived classes + every catalog source naming CActionParam; 0 CLFAIL; 72 definer objects. Self rows' own leaves excluded.
+# symeq b74d9e1c349c = /Os inline body (EQ at the bound address); 47f4026e5097 = /O2 inline body (retail 0x0054A480's form). Columns per copy:
+# COPIES_STACKED_*.tsv (leaf found, leaf -> ??_7X relocation, ??_7X slot -> ??_EX/??_GX relocation, the leaf's vftables). Method: q2class.py.
+??_GCActionParam	50	EQ	-
+??_GCActionParam	1	O2 NOT exempt: leaf reaches ??_7X only via derived ??_7CActionParamFloat	0054b4b0
+??_GCActionParam	6	O2 NOT exempt: leaf reaches ??_7X only via derived ??_7CActionParamSLONG	00549b20 0056ad40 00577ac0 005a6ca1 00626110 00626750
+??_GCActionParam	3	O2 NOT exempt: leaf reaches ??_7X only via derived ??_7CActionParamString	0054df50 0055b040 0055fec0
+??_GCActionParam	2	O2 NOT exempt: leaf reaches ??_7X only via derived ??_7CActionParamULONG	00601310 006096e0
+??_GCActionParam	5	O2 NOT exempt: leaf references no vftable	00535ab0 00535ac0 00544d20 00627be0 00628000
+??_GCActionParam	5	O2 exempt-eligible (Q51-4 cond 1 holds)	00532d90 005334a0 00533720 0054a480 0054db10
+??_GCActionParam	1	frame-pointer d7f26ae05d81	0047e196
+??_GCActionParamEBOOL	5	EQ	-
+??_GCActionParamFloat	1	O2 exempt-eligible (Q51-4 cond 1 holds)	0054b4b0
+??_GCActionParamSLONG	33	EQ	-
+??_GCActionParamSLONG	2	O2 NOT exempt: leaf references no vftable	00627be0 00628000
+??_GCActionParamSLONG	6	O2 exempt-eligible (Q51-4 cond 1 holds)	00549b20 0054b4b0 00577ac0 005a6ca1 00626110 00626750
+??_GCActionParamSLONG	1	O2 out-of-line dtor 98341ec2ef4f	0056ad40
+??_GCActionParamSLONG	4	Os out-of-line dtor fa28863bdc7e	004804de 004830a1 0058578b 0058af10
+??_GCActionParamSLONG	1	frame-pointer 6e2bea93edfa	0047e196
+??_GCActionParamState	5	EQ	-
+??_GCActionParamState	2	Os out-of-line dtor 5b2175036467	004830a1 0058578b
+??_GCActionParamULONG	16	EQ	-
+??_GCActionParamULONG	1	O2 NOT exempt: leaf references no vftable	00544d20
+??_GCActionParamULONG	2	O2 exempt-eligible (Q51-4 cond 1 holds)	00601310 006096e0
+??_GCActionParamULONG	2	Os out-of-line dtor b7f49498f57b	004804de 0058af10
+# Extending at binding time: re-run the closures (all five trees, F52-8) and recompile every new includer and every includer whose source or closure
+# headers changed after wt_DEF52; then q2class.py over the definers.

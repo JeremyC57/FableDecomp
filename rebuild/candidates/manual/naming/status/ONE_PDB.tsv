@@ -3783,6 +3783,7 @@ address	set	witnessed_by_other_row	symbol
 008ff5ac	fablewin	n	?GetStateGroupType@CAIStateGroup_StealthSeekEnemy@@UBE?AW4EAIStateGroupType@@XZ
 008ff7e0	fablewin	n	??0CAIStateGroup_ButterflyWander@@QAE@XZ
 008ff98e	fablewin	n	??0CAIStateGroup_MeleeCombatNearby2@@QAE@XZ
+008ff9a0	fablewin	y	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ
 008ff9c0	fablewin	n	??0CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@QAE@XZ
 008ff9d2	fablewin	n	?GetStateGroupType@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MBE?AW4EAIStateGroupType@@XZ
 008ffcc2	fablewin	n	??0CAIStateGroup_WorkAtSchool@@QAE@XZ
@@ -3881,8 +3882,8 @@ address	set	witnessed_by_other_row	symbol
 00902eef	fablewin	y	??1CAIStateGroup_SummonerLightningAttack@@UAE@XZ
 00902f96	fablewin	n	?GetStateGroupType@CAIStateGroup_CreatureUseCoverBase@@MBE?AW4EAIStateGroupType@@XZ
 00902f9a	fablewin	y	?ProcessCoverThingList@CAIStateGroup_CreatureUseCoverBase@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z
-0090303f	fablewin	n	?GetStateGroupType@CAIStateGroup_JackOfBladesBase@@UBE?AW4EAIStateGroupType@@XZ
-00903043	fablewin	n	?IsTimingCritical@CAIStateGroup_JackOfBladesBase@@UBE_NXZ
+0090303f	fablewin	y	?GetStateGroupType@CAIStateGroup_JackOfBladesBase@@UBE?AW4EAIStateGroupType@@XZ
+00903043	fablewin	y	?IsTimingCritical@CAIStateGroup_JackOfBladesBase@@UBE_NXZ
 009030b9	fablewin	n	??0CAIStateGroup_JackOfBladesStage3@@QAE@XZ
 0090310a	fablewin	n	?GetStateGroupType@CAIStateGroup_Guildmaster@@UBE?AW4EAIStateGroupType@@XZ
 0090313f	fablewin	n	??0CAIStateGroup_CreatureAdvanceInCover@@QAE@XZ

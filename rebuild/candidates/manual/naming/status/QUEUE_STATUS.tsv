@@ -11052,7 +11052,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13947	PRIORITY beh8	00934920	?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ	closed	
 13948	PRIORITY beh8	00938ed0	?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ	closed	
 13949	PRIORITY beh8	0093d030	?Update@CAIStateGroup_ButterflyWander@@UAEXXZ	closed	
-13950	PRIORITY beh8	008ff9a0	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ	open	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2_Methods@@QAEHXZ
+13950	PRIORITY beh8	008ff9a0	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ	closed	
 13951	PRIORITY beh8	009429c0	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	closed	
 13952	PRIORITY beh8	009425e0	?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	closed	
 13954	PRIORITY beh8	0094c7b0	?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ	closed	

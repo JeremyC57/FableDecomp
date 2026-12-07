@@ -49,6 +49,7 @@
 #define FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS
 #define FABLE_RETAIL_CMENUENTRY_ACTIONLISTS
 #define FABLE_RETAIL_CACTIONPARAMSLONG
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF52: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CACTION_INLINE_CTOR
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 // Fidelity: scaffolding, not retail (NF347 measurement, NF350 run dir; T3 nf340 0x005949C3): FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY keeps

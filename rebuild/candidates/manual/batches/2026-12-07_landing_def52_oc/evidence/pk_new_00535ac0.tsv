@@ -1,0 +1,27 @@
+# leaf ??_ECComponent@NUISystem@@WBI@AEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C2DVector@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@NUISystem@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRGBColour@NUISystem@@QAE@EEEE@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionParam@NUISystem@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCActionParam@NUISystem@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CUIInterface@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCUIInterface@NUISystem@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@NUISystem@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@NUISystem@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@KV?$allocator@K@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?_M_empty_initialize@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$_Rb_tree_base@U?$pair@$$CBKVCUIState@NUISystem@@@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?_M_empty_initialize@?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$_Rb_tree_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$list@V?$CCountedPointer@VCAction@NUISystem@@@NUISystem@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$_Rb_tree@PAVCComponent@NUISystem@@PAV12@U?$_Identity@PAVCComponent@NUISystem@@@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE@XZ
+NEQ	NEQ	0042bf35	b,c	pickany	54	25	n	n	??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@XZ
+NEQ	NEQ	0042bed4	b	pickany	32	22	n	n	??0CDeletion@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$set@PAVCComponent@NUISystem@@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@PAVCComponent@NUISystem@@@4@@std@@QAE@XZ
+EQ	EQ	005334a0	b,c	strong	629	629	n	n	??0CComponent@NUISystem@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCComponent@NUISystem@@UAEPAXI@Z
+EQ	EQ	00535ab0	b	pickany	8	8	n	n	??_ECComponent@NUISystem@@W3AEPAXI@Z

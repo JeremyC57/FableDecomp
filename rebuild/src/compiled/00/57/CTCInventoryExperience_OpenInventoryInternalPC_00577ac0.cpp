@@ -34,6 +34,7 @@
 #define FABLE_RETAIL_CDELETION
 #define FABLE_RETAIL_CACTION
 #define FABLE_RETAIL_CACTIONPARAMSLONG
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF52: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CTEXT
 #define FABLE_RETAIL_CMOVIE
 #define FABLE_RETAIL_CDATABANK

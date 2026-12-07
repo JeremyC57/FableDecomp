@@ -1,0 +1,13 @@
+{'table_lines': 20, 'reproduced': 20, 'reproduced_leaf': 20}
+rows by grade: {'RELOCATION_MATCH': 13}
+pairs by (table, self_check, sym_kind):
+  ('missing', 'other_spelling', 'func')	2
+  ('other_witness', 'no_self', 'data')	16
+  ('other_witness', 'no_self', 'func')	3
+  ('other_witness', 'no_self', 'vftable')	1
+  ('other_witness', 'other_spelling', 'func')	6
+  ('other_witness', 'self', 'c')	122
+HAND_TABLE_CHANGES_1.tsv
+PAIRS.tsv
+SLOT_TABLE_CHANGES_1.tsv
+summary.txt

@@ -1,8 +1,10 @@
 // CTCInventoryTrade::ConstructBuyActionsList(NUISystem::CComponent* parent, long itemDefIndex, long count, bool dynamically) -- console shop: builds the buy-actions sub-list for one shop item (the buyable quantity is the stock count capped by the room in the hero's inventory and stepped down until affordable; a "buy" entry plus "buy 10", "buy 50" and "buy all (n)" entries as that quantity allows, never in a barber's, tattooist's or title shop); when the item is affordable, fits (or is a special case) and is in stock, remembers the list in ItemBuyLists[parent], attaches it to the parent and returns true, else returns false
 // Leaf: ?ConstructBuyActionsList@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005A3E47, 1967 bytes, thiscall `ret 10h`, bool in al (bl). Frame-pointer size TU: optimize("y",off) + ("s",on).
+// DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
+// inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -16,6 +18,11 @@
 #define FABLE_RETAIL_CTCINVENTORYTRADE_ACTIONSLISTS
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CINTELLIGENTPOINTER        // DEF52: the five macros the shared engine/CThingPlayerCreature.h needs for its
+#define FABLE_RETAIL_CTHINGPHYSICAL             //   retail branch (CThingPlayerCreature -> CThingCreatureBase -> CThingGameObject ->
+#define FABLE_RETAIL_CTHINGGAMEOBJECT           //   CThingPhysical -> CThing), as the landed includers (0x0083CA90)
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_MAP
@@ -46,10 +53,13 @@
 using namespace NUISystem;
 using NGameText::CDataBank;
 
-class CThingPlayerCreature : public CThing { };
+#include "engine/CThingPlayerCreature.h"   // DEF52 (Q51-2, include-only): the shared model replaces the local empty stand-in
 
 CWideString FABLE_FASTCALL GFIntToWideString(long value);                 // 0x00405F00
 
+// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
+// (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
+#pragma optimize("y", off)
 bool CTCInventoryTrade::ConstructBuyActionsList(CComponent* parent, long itemDefIndex, long count, bool dynamically)
 {
     CManager* manager = CManager::GetInstance();
@@ -124,3 +134,4 @@ bool CTCInventoryTrade::ConstructBuyActionsList(CComponent* parent, long itemDef
     }
     return false;
 }
+#pragma optimize("y", on)

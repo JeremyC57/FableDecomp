@@ -1,0 +1,4 @@
+005a3e47 new vtgate2: GATE2 OK vtmi: GATE2 OK
+005a3e47 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+005a79e6 new vtgate2: GATE2 OK vtmi: GATE2 OK
+005a79e6 head vtgate2: GATE2 BAD vtmi: GATE2 BAD

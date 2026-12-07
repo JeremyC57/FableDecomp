@@ -13,9 +13,15 @@ namespace NUISystem {
 class CActionParamEBOOL : public CActionParam {
 public:
     CActionParamEBOOL(bool value) : CActionParam(UI_ACTION_PARAM_TYPE_EBOOL), Value(value) { }
+#ifdef FABLE_RETAIL_CACTIONPARAMEBOOL_INLINE_DTOR
+    // DEF51 opt-in (0x0047CEF3 respell): user-declared per both PDBs (Ego_r / FableWin LF_ONEMETHOD ~CActionParamEBOOL: `public virtual`, not
+    // compiler-generated), defined inline so a TU emits retail's inline ??_G body (/Os at 0x0047CEF3; stores CActionParam's vftable).
+    virtual ~CActionParamEBOOL() { }
+#else
     virtual ~CActionParamEBOOL();
+#endif
     bool Value;                                                       // +0x08
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CActionParamEBOOL) == 0xc);
+FABLE_STATIC_ASSERT_AT(20, sizeof(NUISystem::CActionParamEBOOL) == 0xc);
 #endif

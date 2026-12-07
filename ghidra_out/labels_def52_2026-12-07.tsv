@@ -1,0 +1,2 @@
+address	name	evidence
+0047cef3	NUISystem::CActionParamEBOOL::`scalar deleting destructor'	Landed self (one PDB: FableWin; RTTI 0x012366FC slot 0), landing_def52_eb

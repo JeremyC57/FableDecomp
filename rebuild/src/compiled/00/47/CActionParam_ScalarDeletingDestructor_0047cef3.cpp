@@ -1,23 +1,18 @@
 #pragma optimize("s",on)
-// Leaf: ScalarDeletingDestructor
-// CActionParam::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0047CEF3, oracle length 29 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CActionParam::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// The compiler-generated deleting destructor for an empty inline `virtual ~CActionParam() {}`: it
-// restores the class's vtable (0x0122F83C, named through rtti-vtables.tsv), frees the object when
-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
-// inline destructor is re-emitted in every translation unit that needs it, which is why 15
-// byte-identical copies exist; this file is the copy at this address.
-struct CActionParam {
-    virtual ~CActionParam() { }
-};
+// NUISystem::CActionParamEBOOL::`scalar deleting destructor'(unsigned int) -- the inline ~CActionParamEBOOL (it stores CActionParam's vftable)
+// Leaf: ??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0047CEF3, oracle length 29 bytes (/Os form: `pop ecx` after operator delete).
+// Identity: FableWin.pdb ??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z (one PDB name set); slot 0 of ??_7CActionParamEBOOL@NUISystem@@6B@
+//   (vtgate2, F49-2). The body stores 0x0122F83C (??_7CActionParam@NUISystem@@6B@): the derived dtor has no work of its own, so VC7.1 drops
+//   the dead CActionParamEBOOL vftable store (DEF50 q3/RETAIL_SCAN.txt).
+// Was: a local `struct CActionParam` with the unscoped made-up self ??_GCActionParam@@UAEPAXI@Z (DEF50 NAME_FIXES; Q50-2 respell, DEF51).
+#define FABLE_RETAIL_CACTIONPARAMEBOOL
+#define FABLE_RETAIL_CACTIONPARAMEBOOL_INLINE_DTOR
+#include "engine/NUISystem_CActionParamEBOOL.h"
 
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
+// VC7.1 emits a class's vftable (and the deleting destructor it references) in a translation unit that constructs the object; this
+// helper is that construction, nothing more.
 void* MakeOne()
 {
-    return new CActionParam;
+    return new NUISystem::CActionParamEBOOL(false);
 }

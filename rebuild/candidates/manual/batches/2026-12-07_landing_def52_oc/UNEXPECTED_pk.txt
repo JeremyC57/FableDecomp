@@ -1,0 +1,15 @@
+post: 00535ab0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionParam@NUISystem@@UAE@XZ
+post: 00535ac0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionParam@NUISystem@@UAE@XZ
+post: 0054df50: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionParam@NUISystem@@UAE@XZ
+post: 00535ab0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0042bf35	b,c	pickany	54	25	n	n	??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@XZ
+post: 00535ab0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0042bed4	b	pickany	32	22	n	n	??0CDeletion@NUISystem@@QAE@XZ
+post: 00535ac0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0042bf35	b,c	pickany	54	25	n	n	??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@XZ
+post: 00535ac0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0042bed4	b	pickany	32	22	n	n	??0CDeletion@NUISystem@@QAE@XZ
+post: 0054df50: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00429b72	b	pickany	53	5	n	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+post: 0054df50: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00429f43	b	pickany	8	21	n	y	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z
+post: 0054df50: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	0054a2a0	a,b,c	pickany	41	218	y	y	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCAction@NUISystem@@@@ABV3@ABU__false_type@2@I_N@Z
+post: 0054df50: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	0042aa29	a,b	pickany	78	62	y	y	??0?$CCountedPointer@VCAction@NUISystem@@@@QAE@PAVCAction@NUISystem@@@Z
+post: 0054df50: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0042b646	b	pickany	45	26	n	n	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z
+post: 00544d20: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0053fdb0	b	pickany	16	44	n	n	?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@@Z
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 4} misses 0
+multi-target before 22 after 22 new []

@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given	note
+00535ab0	??_ECComponent@NUISystem@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECComponent@NUISystem@@W3AEPAXI@Z	self unchanged; CActionParam family inline dtor (Q50-2 precondition)
+00535ac0	??_ECComponent@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECComponent@NUISystem@@WBI@AEPAXI@Z	self unchanged; CActionParam family inline dtor (Q50-2 precondition)
+0054df50	?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ	RELOCATION_MATCH	?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ	self unchanged; CActionParam family inline dtor (Q50-2 precondition)
+00544d20	?ProcessEvent@CSpellContainerList@NUISystem@@UAEXW4EEvent@2@@Z	RELOCATION_MATCH	?ProcessEvent@CSpellContainerList@NUISystem@@UAEXW4EEvent@2@@Z	self unchanged; CActionParam family inline dtor (Q50-2 precondition)

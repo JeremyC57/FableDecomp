@@ -61,6 +61,7 @@
 #define FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS
 #define FABLE_RETAIL_CMENUENTRY_ACTIONLISTS
 #define FABLE_RETAIL_CACTIONPARAMSLONG
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF52: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "fable_assert.h"
 #include "engine/CCountedPointer.h"

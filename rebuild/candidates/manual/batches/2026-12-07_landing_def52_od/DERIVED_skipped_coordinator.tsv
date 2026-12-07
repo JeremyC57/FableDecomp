@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	??_ECActionParam@NUISystem@@UAEPAXI@Z	0041c88f	00549b20	HP26 slot witness: ??_7CActionParam@NUISystem@@6B@ slot 0 emitted by landed row 00549b20 (other_spelling; target agree_std)
+add	??_ECActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	005c574e	HP26 slot witness: ??_7CActionParamULONG@NUISystem@@6B@ slot 0 emitted by landed row 005c574e (other_spelling; target agree_std)
+add	??_ECAnimFilterNoGroup@@UAEPAXI@Z	00429a45	006096e0	HP26 slot witness: ??_7CAnimFilterNoGroup@@6B@ slot 2 emitted by landed row 006096e0 (other_spelling; target rtti_conflict)
+add	??_ECActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	00549b20	HP26 slot witness: ??_7CActionParamSLONG@NUISystem@@6B@ slot 0 emitted by landed row 00549b20 (other_spelling; target agree_std)
+add	??_ECActionParamFloat@NUISystem@@UAEPAXI@Z	0054a480	0054b4b0	HP26 slot witness: ??_7CActionParamFloat@NUISystem@@6B@ slot 0 emitted by landed row 0054b4b0 (self; target agree_pdb)
+add	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@Z	00592bce	00628000	NF501 witness: leaf relocation of landed row 00628000 (func, other_spelling; target split_unknown)

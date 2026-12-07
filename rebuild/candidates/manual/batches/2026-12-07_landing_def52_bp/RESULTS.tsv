@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+005a3e47	ACCEPT	?ConstructBuyActionsList@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z	?ConstructBuyActionsList@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z	port: DEF50 category-B recipe (y-off scoped to the row function, ULONG inline-dtor opt-in) + include-only engine/CThingPlayerCreature.h (Q51-2); leaf unchanged
+005a79e6	ACCEPT	?ConstructBuyActionsListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z	?ConstructBuyActionsListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z	port: DEF50 category-B recipe (y-off scoped to the row function, ULONG inline-dtor opt-in) + include-only engine/CThingPlayerCreature.h (Q51-2); leaf unchanged

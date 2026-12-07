@@ -18,15 +18,12 @@ template<> void std::list<NUISystem::CActionParam*>::push_back(NUISystem::CActio
 #include "engine/NUISystem_CSprite.h"
 #include "engine/NUISystem_CSpellContainer.h"
 #include "engine/NUISystem_CManager.h"
+#define FABLE_RETAIL_CACTIONPARAMULONG
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR   // DEF52: the shared model (was a local CActionParamULONG with an out-of-line dtor); this TU's
+                                              //   ??_GCActionParamULONG copy then expands the dtor (the /O2 inline body, no out-of-line call)
+#include "engine/NUISystem_CActionParamULONG.h"
 
 namespace NUISystem {
-// Ego_r.pdb / FableWin.pdb ??0CActionParamULONG@NUISystem@@QAE@K@Z (inline in retail: vptr 0x0122F844, type 5 = ULONG, value +8
-// after new(0xc)); no shared header carries it.
-class CActionParamULONG : public CActionParam { public:
-    CActionParamULONG(unsigned long value) : CActionParam(UI_ACTION_PARAM_TYPE_ULONG), Value(value) { }
-    virtual ~CActionParamULONG();
-    unsigned long Value;                                                // +0x08
-};
 // RTTI .?AVCSpellContainerList@NUISystem@@ (single base CChangingStateComponent, rtti_bases.tsv); vtable 0x012475C4. New virtuals
 // in slot order (rtti-vtables.tsv 142..152; names Ego_r.pdb ?..@CSpellContainerList@NUISystem@@, slots 144 / 147 / 149 / 150 by
 // their bodies: +0x17C store, CCountedPointer& argument, +0x18C store, +0x190 C2DVector store). Layout Ego_r.pdb - 0x30, minus 4

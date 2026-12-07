@@ -1,0 +1,7 @@
+same NUISystemCManager_Action_0041e6d3.cpp (HEAD-tree 90bc489c new-tree 90bc489c)
+same CPlayerManager_GetMainPlayerJoystickDeviceNumber_00449980.cpp (HEAD-tree 6012e783 new-tree 6012e783)
+same CTCInGameMenu_OpenInGameMenuPC_004804de.cpp (HEAD-tree b6221560 new-tree b6221560)
+same CTCInGameMenu_OpenInGameMenu_004830a1.cpp (HEAD-tree d4497811 new-tree d4497811)
+same CTCInventory_OpenPCOptionsMenu_0058af10.cpp (HEAD-tree 2c6e038e new-tree 2c6e038e)
+same CTCInventoryWeapons_FinalConstructWeaponItemEntriesPC_005c47d5.cpp (HEAD-tree 44672541 new-tree 44672541)
+same CTCInventoryWeapons_FinalConstructWeaponItemEntries_005c3e91.cpp (HEAD-tree 021ad6e0 new-tree 021ad6e0)

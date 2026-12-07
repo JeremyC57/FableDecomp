@@ -26,6 +26,7 @@
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
 #define FABLE_RETAIL_CACTIONPARAMSLONG
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF52: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CACTION_INLINE_CTOR
 #define FABLE_RETAIL_CACTION_ADDPARAM_INLINE
 #include "engine/CDefPointer.h"

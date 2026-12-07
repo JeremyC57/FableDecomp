@@ -1,0 +1,39 @@
+00549b20 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00549b20 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0054b4b0 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0054b4b0 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00577ac0 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00577ac0 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+005a6ca1 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+005a6ca1 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00626110 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00626110 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00626750 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00626750 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00627be0 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00627be0 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00628000 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00628000 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0058807d new vtgate2: GATE2 OK vtmi: GATE2 OK
+0058807d head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+005c574e new vtgate2: GATE2 OK vtmi: GATE2 OK
+005c574e head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+005c5f11 new vtgate2: GATE2 OK vtmi: GATE2 OK
+005c5f11 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00601310 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00601310 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+006096e0 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+006096e0 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00549b20 new-only BAD lines: 0  fixed: 0
+0054b4b0 new-only BAD lines: 0  fixed: 0
+00577ac0 new-only BAD lines: 0  fixed: 0
+005a6ca1 new-only BAD lines: 0  fixed: 0
+00626110 new-only BAD lines: 0  fixed: 0
+00626750 new-only BAD lines: 0  fixed: 0
+00627be0 new-only BAD lines: 0  fixed: 0
+00628000 new-only BAD lines: 0  fixed: 0
+0058807d new-only BAD lines: 0  fixed: 1
+005c574e new-only BAD lines: 0  fixed: 1
+005c5f11 new-only BAD lines: 0  fixed: 1
+00601310 new-only BAD lines: 0  fixed: 0
+006096e0 new-only BAD lines: 0  fixed: 0

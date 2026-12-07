@@ -1,0 +1,4 @@
+005a3e47   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005a3e47   HEADER_POLICY    -      ConstructBuyActionsList
+005a79e6   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005a79e6   HEADER_POLICY    -      ConstructBuyActionsListPC

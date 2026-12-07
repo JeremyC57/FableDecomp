@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00535ab0	ACCEPT	??_ECComponent@NUISystem@@W3AEPAXI@Z	??_ECComponent@NUISystem@@W3AEPAXI@Z	port: CActionParam family dtor inline (Q50-2 precondition: the out-of-line copy becomes the /O2 inline body); leaf unchanged
+00535ac0	ACCEPT	??_ECComponent@NUISystem@@WBI@AEPAXI@Z	??_ECComponent@NUISystem@@WBI@AEPAXI@Z	port: CActionParam family dtor inline (Q50-2 precondition: the out-of-line copy becomes the /O2 inline body); leaf unchanged
+0054df50	ACCEPT	?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ	?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ	port: CActionParam family dtor inline (Q50-2 precondition: the out-of-line copy becomes the /O2 inline body); leaf unchanged
+00544d20	ACCEPT	?ProcessEvent@CSpellContainerList@NUISystem@@UAEXW4EEvent@2@@Z	?ProcessEvent@CSpellContainerList@NUISystem@@UAEXW4EEvent@2@@Z	port: CActionParam family dtor inline (Q50-2 precondition: the out-of-line copy becomes the /O2 inline body); leaf unchanged

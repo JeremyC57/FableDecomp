@@ -1,0 +1,25 @@
+# Census for the EBOOL respell (DEF52, wt_DEF52): which landed objects define the symbols the respell binds or unbinds
+Set (complete, two methods, union = 88 catalog sources; 0 rebuild/tests files reach the header or name the class):
+  (1) textual include closure of rebuild/include/engine/NUISystem_CActionParamEBOOL.h (gen/closure.py over rebuild/ tools/ lift/ refs/ share_openfable/):
+      7 catalog sources, 0 tests, no other header includes it;
+  (2) every rebuild/src/compiled or rebuild/tests file naming CActionParamEBOOL (grep): the same 7;
+  (3) every catalog source with a local `struct|class CActionParam` (81): the unscoped ??_GCActionParam@@UAEPAXI@Z definers.
+Compiled at HEAD with catalog flags (gen/census2.py), 0 CLFAIL. Definers:
+  ??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z : 004804de 004830a1 0058af10 005c47d5 005c3e91 (all five are run rows) -> NEQ at 0x0047CEF3 at HEAD
+     (pk_all --addrs simulation), EQ with FABLE_RETAIL_CACTIONPARAMEBOOL_INLINE_DTOR; no other symbol of those objects changes (pk diff 0 lines).
+     After the run the self row 0047cef3 defines it too (its leaf, RELOCATION_MATCH). symeq: all six copies b74d9e1c349c (one shape).
+  ??_GCActionParam@@UAEPAXI@Z (unscoped, made up): 0041c88f 0041c8c5 0047ce87 0047cebd 0047cef3. The run drops 0047cef3 from the definers and from the
+     self rows of the spelling (self_symbols: 0041c8c5 / 0047ce87 / 0047cebd remain). Retail bytes at 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD /
+     0x0047CEF3 are mnemonic-identical (branch targets masked), so no remaining copy changes verdict.
+  ??_GCActionParam@NUISystem@@UAEPAXI@Z: the new 0047cef3 object gains a NOADDR copy, symeq b74d9e1c349c = the /Os inline body, identical to the copies
+     in 004804de / 004830a1 / 0058af10 / 005c47d5 / 005c3e91 and to retail 0x0041C88F's form (EQ once that spelling is bound).
+Newly NEQ objects: 0. Newly EQ under the binding: the five EBOOL copies.
+How a later landing extends it: re-run gen/closure.py for the header and grep CActionParamEBOOL over rebuild/src/compiled + rebuild/tests; any new file
+  (new includer) or any of the 7 whose source changed after wt_DEF52 is compiled with census2.py and checked with pk_all --addrs=x/addrs_eb.tsv.
+  The header change itself is add-only (hdrcheck2 default=same), so includers that do not define the macro are unchanged by construction.
+Cross-check: the wider 845-source census of the Q50-2 binding (held/bind/, closure of engine/NUISystem_CComponent.h + the CActionParam headers + every
+  source naming CActionParam) finds the same five EBOOL ??_G definers and no other.
+Closure-header clause (Q51-1): the closure of NUISystem_CActionParamEBOOL.h holds no header but itself (cl_EBOOL headers: 1), so an includer
+  changes only if its own source changes or a header in its own include tree that it reaches the EBOOL header through is added; at landing, re-run the
+  closure (catches both new includers and new header paths) and recompile (census2.py + pk_all --addrs) every includer whose source or closure
+  headers changed after wt_DEF52.

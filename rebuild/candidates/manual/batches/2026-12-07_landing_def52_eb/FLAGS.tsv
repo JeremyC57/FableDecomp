@@ -1,0 +1,9 @@
+id	address	flag	evidence
+F52-1	-	the witness stage ran with gen/witness501s_sim.py (the F47-2 simulation copy, as DEF48-51) on the trkrun sandbox; the stock post stage runs at landing	runs/*/evidence/WITNESS*.txt
+F52-2	-	land_check pre stops at the claim line (no DEF52 claim line); lcrest (land_check's own later pre stages) PASS for eb / oc / bp / od	runs/*/evidence/land_check_*.txt
+F52-3	0054df50	relsym's one problem in run oc is the row's made-up helper ?GrowVectorStorage_54df50@@YAPAXPAXI@Z (undefined, in no PDB set), identical at HEAD; not touched by oc	runs/oc/evidence/RELSYM.txt
+F52-4	-	DEF51's Q51-4 text says 0x0054B4B0's leaf stores ??_7CActionParam; at wt_DEF52 its leaf relocates to ??_7CActionParamFloat and ??_7CActionParamSLONG only (q2class.py, leaf symbol found). Its Float copy satisfies condition 1; its base copy does not (Q52-2)	held/bind/COPIES_STACKED_eb_oc_bp.tsv
+F52-5	-	eb's strict grade holds 0x004804DE / 0x004830A1 at HEADER_POLICY exactly as HEAD (Q51-3 parity); if land_check's land stage grades strict it will hold them: that is the ruled case, not a new failure	runs/eb/evidence/GRADE_*_st.txt
+F52-6	-	q2class.py accepts a ??_7X slot relocation to the weak alias ??_EX (VC7.1's slot symbol, aliased to ??_GX) as the Q51-4 "slot -> ??_GX" evidence; the coordinator should confirm that reading before RETAIL_DISCARDED.tsv is written in the Q51-4 form	held/bind/q2class.py
+F52-7	0058807d	strict HEADER_POLICY (local CThingPlayerCreature) at HEAD and new alike in run od (one #define added, local model untouched: R57-3 parity). bp's include-only CThingPlayerCreature.h recipe would clear it: queue line	runs/od/evidence/GRADE_*_st.txt
+F52-8	-	the 845-source binding census walked rebuild/ only (eb's census walked rebuild/ tools/ lift/ refs/ share_openfable/); fine for a held blocker list, the binding run must widen it	held/bind/census_sources.txt

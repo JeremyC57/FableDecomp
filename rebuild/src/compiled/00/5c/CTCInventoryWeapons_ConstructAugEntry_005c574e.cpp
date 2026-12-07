@@ -50,6 +50,7 @@
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CLIST
 #define FABLE_RETAIL_CACTIONPARAMULONG
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR   // DEF52: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"

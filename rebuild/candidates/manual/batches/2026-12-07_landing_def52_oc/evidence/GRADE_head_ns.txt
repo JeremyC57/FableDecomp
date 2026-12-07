@@ -1,0 +1,20 @@
+00535ab0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00535ab0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00535ab0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00535ab0   WARN RELOC_NAME: ??_ECComponent@NUISystem@@UAEPAXI@Z -> 00535c10 labelled 'NUISystem::CComponent::`scalar_deleting_destructor''
+00535ab0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00535ac0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00535ac0   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+00535ac0   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+00535ac0   WARN RELOC_NAME: ??_ECComponent@NUISystem@@UAEPAXI@Z -> 00535c10 labelled 'NUISystem::CComponent::`scalar_deleting_destructor''
+00535ac0   RELOCATION_MATCH PASS   `vector deleting destructor'
+0054df50   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+0054df50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0054df50   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0054df50   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0054df50   RELOCATION_MATCH PASS   GetDataFromDef
+00544d20   RELOCATION_MATCH PASS   ProcessEvent
+  00535ab0 RELOCATION_MATCH NUISystem::CComponent::??_ECComponent@NUISystem@@W3AEPAXI@Z
+  00535ac0 RELOCATION_MATCH NUISystem::CComponent::??_ECComponent@NUISystem@@WBI@AEPAXI@Z
+  0054df50 RELOCATION_MATCH NUISystem::CFrontEndButton::?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ
+  00544d20 RELOCATION_MATCH NUISystem::CSpellContainerList::?ProcessEvent@CSpellContainerList@NUISystem@@UAEXW4EEvent@2@@Z
