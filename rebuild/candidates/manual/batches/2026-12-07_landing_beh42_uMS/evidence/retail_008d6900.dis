@@ -1,0 +1,11 @@
+8d6900:	push   esi
+8d6901:	mov    esi,ecx
+8d6903:	call   0x861d00
+8d6908:	mov    ecx,DWORD PTR [esi+0x4]
+8d690b:	cmp    BYTE PTR [ecx+0x10],0x1
+8d690f:	pop    esi
+8d6910:	jne    0x8d691b
+8d6912:	push   0x0
+8d6914:	push   0x0
+8d6916:	call   0x833a10
+8d691b:	ret

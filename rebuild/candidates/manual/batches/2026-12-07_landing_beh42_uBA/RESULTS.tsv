@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+008c92c0	ACCEPT	?FinishAction@CCreatureAction_BanditKingGetHit@@UAEXXZ	?FinishAction@CCreatureAction_BanditKingGetHit@@UAEXXZ	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00906c60	ACCEPT	?OnCreate@CCombatSequence_BanditKingAttack@@UAEXXZ	?OnCreate@CCombatSequence_BanditKingAttack@@UAEXXZ	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00906e40	ACCEPT	?OnCreate@CCombatSequence_BanditKingSpinAround@@UAEXXZ	?OnCreate@CCombatSequence_BanditKingSpinAround@@UAEXXZ	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008c9670	ACCEPT	?CCreatureAction_BanditKingAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BanditKingAttack@@HI@Z	??_GCCreatureAction_BanditKingAttack@@UAEPAXI@Z	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008b3350	ACCEPT	?_M_insert_overflow@?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@IAEXPAVCCombatAction@@ABV3@ABU__false_type@2@I_N@Z	?_M_insert_overflow@?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@IAEXPAVCCombatAction@@ABV3@ABU__false_type@2@I_N@Z	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

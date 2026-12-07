@@ -1,34 +1,51 @@
-// CCreatureAction_BalverineLungeAttack::CCreatureAction_BalverineLungeAttack(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008CCC70, oracle length 58 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  sub esp,8 ; mov edx,[thing] ; xor eax,eax ; push esi ; mov [esp+4],eax ; mov [esp+8],eax ; lea eax,[esp+4] ; push eax ; mov esi,ecx ; mov ecx,[owner] ; push 0x96 ; push ecx ; push edx ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase ; mov dword ptr [esi],offset CCreatureAction_BalverineLungeAttack::`vftable' ; mov eax,esi ; pop esi ; add esp,8 ; ret 8
-// Two-argument combat-action constructor: the base @ 0x00857F30 takes the owner, the thing,
-// the action code 150 (0x96) and a two-dword sound pair built zeroed on the stack by its inline
-// constructor; then this class's vtable (0x01283A54, rtti-vtables.tsv).
-// One of 14 bodies of this shape.
+// CCreatureAction_BalverineLungeAttack::CCreatureAction_BalverineLungeAttack(CThingCreatureBase&, CThingCreatureBase&) -- CCombatActionBase(creature,
+//   target, 150, a zero CSoundPair), then the class vtable
+// Leaf: ??0CCreatureAction_BalverineLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008CCC70, 58 bytes, `ret 8`. PDB spelling Ego_r 0x009041F0 + FableWin 0x029F74B0. Vtable 0x01283A54,
+//   ??_7CCreatureAction_BalverineLungeAttack@@6B@ (every slot as retail: the header's VIRTUAL_MODEL overrides 4 / 11 / 12 / 19 / 74 / 81).
+// Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing&, long, const CSoundPair&) 0x00857F30.
+// Port + respell (agent BEH42, run uBL): was the row-local CSoundPair / CCombatActionBase / one-slot class models and the pointer-form self
+//   ??0CCreatureAction_BalverineLungeAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z; now engine/CCreatureAction_BalverineLungeAttack.h
+//   (_VIRTUAL_MODEL + the new add-only _CTOR) on the landed BanditKingAttack ctor 0x008C9410 prelude (the SummonerSummonInto MELEE branch).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_BALVERINELUNGEATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_BALVERINELUNGEATTACK_CTOR
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_BalverineLungeAttack.h"
 
-class CThingCreatureBase;
-class CThing;
-
-class CSoundPair { public:
-    long m_first;
-    long m_second;
-    CSoundPair() : m_first(0), m_second(0) { }
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
-};
-
-class CCreatureAction_BalverineLungeAttack : public CCombatActionBase { public:
-    virtual void v00();
-    CCreatureAction_BalverineLungeAttack(CThingCreatureBase* owner, CThing* thing);
-};
-
-CCreatureAction_BalverineLungeAttack::CCreatureAction_BalverineLungeAttack(CThingCreatureBase* owner, CThing* thing)
-    : CCombatActionBase(owner, thing, 150, CSoundPair())
+CCreatureAction_BalverineLungeAttack::CCreatureAction_BalverineLungeAttack(CThingCreatureBase& creature, CThingCreatureBase& target)
+    : CCombatActionBase(creature, target, 150, CSoundPair())
 {
 }

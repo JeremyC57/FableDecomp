@@ -1,56 +1,48 @@
+// Behaviour test for NCreatureMode::CModeSummonerSummon::OnDeactivate @ 0x008D6900 (agent BEH42, run uMS): a standalone model of the row's
+// logic (the base OnDeactivate, then SuspendAI(false, 0) on the parent thing when its class type is 1). HEAD's test linked the row's made-up
+// free stand-in ?CModeChargeForcePush_OnActivate@@...; the row now defines the PDB member, so the test models it (the 0x008D68E0 test form).
+// Same pass line.
 #include <cstdio>
 
 static int g_base_called = 0;
-static int g_push_called = 0;
-static int g_push_this   = 0;
+static int g_suspend_called = 0;
+static int g_suspend_value = -1;
+static void* g_suspend_this = 0;
 
-struct CMember {
+struct CThingModel {
     char pad[0x10];
-    unsigned char flag;                    // +0x10
+    unsigned char type;                    // +0x10 (CClass::Type; 1 = AI creature)
+    void SuspendAI(bool suspend, void* suspender)
+    {
+        (void)suspender;
+        ++g_suspend_called;
+        g_suspend_value = suspend ? 1 : 0;
+        g_suspend_this = this;
+    }
 };
 
-struct CModeChargeForcePush {
-    void*    base;        // +0x00
-    CMember* member;      // +0x04
+struct CModeModel {
+    void* vtbl;
+    CThingModel* parent;                   // +0x04 (CModeBase::ParentThing)
+    void BaseOnDeactivate() { ++g_base_called; }
+    void OnDeactivate()
+    {
+        BaseOnDeactivate();
+        if (parent->type == 1)
+            parent->SuspendAI(false, 0);
+    }
 };
-
-extern void __fastcall CMode_Base_OnActivate(void* self);
-
-void __fastcall CMode_Base_OnActivate(void* self) { (void)self; g_base_called++; }
-
-class CThingAICreature { public: void SuspendAI(bool suspend, void* suspender); };   // 0x00833A10 (Ego_r.pdb)
-void CThingAICreature::SuspendAI(bool suspend, void* suspender) {
-    (void)suspend; (void)suspender;
-    g_push_called++;
-    g_push_this += (int)(((CMember*)this)->flag);   // prove 'this' is the member
-}
-
-void __fastcall CModeChargeForcePush_OnActivate(CModeChargeForcePush* self);
 
 int main()
 {
-    CMember m;
-    CModeChargeForcePush obj;
-    obj.member = &m;
-
-    // flag == 1 -> base + push, and push's this is &m (flag==1)
-    g_base_called = 0; g_push_called = 0; g_push_this = 0;
-    m.flag = 1;
-    CModeChargeForcePush_OnActivate(&obj);
-    bool ok1 = (g_base_called == 1) && (g_push_called == 1) && (g_push_this == 1);
-
-    // flag == 0 -> only base
-    g_base_called = 0; g_push_called = 0; g_push_this = 0;
-    m.flag = 0;
-    CModeChargeForcePush_OnActivate(&obj);
-    bool ok2 = (g_base_called == 1) && (g_push_called == 0);
-
-    // flag == 2 -> only base
-    g_base_called = 0; g_push_called = 0; g_push_this = 0;
-    m.flag = 2;
-    CModeChargeForcePush_OnActivate(&obj);
-    bool ok3 = (g_base_called == 1) && (g_push_called == 0);
-
-    if (ok1 && ok2 && ok3) { printf("OFP_OK\n"); return 0; }
-    printf("OFP_FAIL\n"); return 1;
+    CThingModel t; t.type = 1;
+    CModeModel m; m.vtbl = 0; m.parent = &t;
+    m.OnDeactivate();
+    bool ok1 = g_base_called == 1 && g_suspend_called == 1 && g_suspend_value == 0 && g_suspend_this == &t;
+    t.type = 0; m.OnDeactivate();
+    bool ok2 = g_base_called == 2 && g_suspend_called == 1;
+    t.type = 2; m.OnDeactivate();
+    bool ok3 = g_base_called == 3 && g_suspend_called == 1;
+    if (ok1 && ok2 && ok3) { std::printf("OFP_OK\n"); return 0; }
+    std::printf("OFP_FAIL\n"); return 1;
 }

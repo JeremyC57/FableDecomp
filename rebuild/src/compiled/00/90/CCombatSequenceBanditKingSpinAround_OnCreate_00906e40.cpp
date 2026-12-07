@@ -1,89 +1,71 @@
-class CCombatAction;
-// CCombatSequence_BanditKingSpinAround::OnCreate() -- queue a CCreatureAction_BanditKingAttack on the "REAR_ATTACK" animation (flags 0, 1), then the base OnCreate
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00906E40, 177 bytes (192 with padding), virtual `?OnCreate@CCombatSequence_BanditKingSpinAround@@UAEXXZ`.
-// Callees: operator new 0x00BFEA1A (0x118 bytes), CCharString::CCharString(const char*, long) 0x0099EBF0 ("REAR_ATTACK"
-//   @ 0x01282028), CCreatureAction_BanditKingAttack::CCreatureAction_BanditKingAttack 0x008C9410, CCountedPointer::Reset
-//   0x00905FD0, ~CCharString 0x0099EAE0, AddAction 0x008B0B10, base OnCreate 0x008B0650, operator delete 0x00BFE9BC.
-// Layout: sequence owner +0x1c, target +0x20 (landed sibling OnCreate model); engine header CCombatSequence_BanditKingSpinAround.h
-//   is the PDB size only.
-// Shape: the string temporary lives only on the allocated branch of the new-expression, so its destruction is guarded by
-//   the construction flag (`test bl,1`) -- the same register that carries the constant 1 (last) argument. The literal is
-//   converted implicitly (default length -1), which builds the temporary before the other arguments are pushed.
-// Shape: owner/target reach the action constructor through inline accessors (GetCreature/GetTarget); reading the
-//   members directly rotates the owner/target/argument registers (eax/ecx/edx) in the VC7.1 allocator.
-// Leaf: OnCreate
-class CThingCreatureBase;
-class CThing;
-
-struct SCountBlock {
-    long m_references;                      // +0
-    void (__fastcall* m_pfnDestroy)(void*); // +4
-    void* m_pObject;                        // +8
-};
-
-class CSoundPair { public:                         // the zeroed two-dword sound argument of CCombatActionBase
-    long m_first;
-    long m_second;
-    CSoundPair() : m_first(0), m_second(0) { }
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-    CCombatActionBase() { }
-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
-};
-
-struct CCountedPointer {
-    CCombatActionBase* m_pObject;           // +0
-    SCountBlock* m_pCount;                  // +4
-    CCountedPointer() : m_pObject(0), m_pCount(0) { }
-    CCountedPointer& operator=(CCombatActionBase* object) { Reset(object); return *this; }
-    void Reset(CCombatActionBase* object);  // 0x00905FD0
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-class CCombatSequenceBase { public:
-    virtual void v00();
-    unsigned char _pad[0x18];
-    CThingCreatureBase* m_pOwner;           // +0x1c
-    CThing* m_pTarget;                      // +0x20
-    CThingCreatureBase* GetCreature() const { return m_pOwner; }
-    CThing* GetTarget() const { return m_pTarget; }
-    // Naming (NF439 gen, 2026-11-25): callee 0x008B0B10 binds its PDB spelling ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z (T1 target; was ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z).
-    protected: void PushAction(CCombatAction& action); public:
-    virtual void OnCreate();                // 0x008B0650
-};
-
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                               // 0x0099EAE0
-};
-
-class CCreatureAction_BanditKingAttack : public CCombatActionBase { public:
-    unsigned char _body[0x114];                   // sizeof = 0x118
-    CCreatureAction_BanditKingAttack(CThingCreatureBase* owner, CThing* thing, const CCharString& animation, long first, long second);   // 0x008C9410
-};
-
-struct CCombatSequence_BanditKingSpinAround : CCombatSequenceBase {
-    virtual void OnCreate();
-};
+// CCombatSequence_BanditKingSpinAround::OnCreate() -- queue a CCreatureAction_BanditKingAttack on the "REAR_ATTACK" animation (no face target, forced recoil), then the base OnCreate
+// Leaf: ?OnCreate@CCombatSequence_BanditKingSpinAround@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00906E40, 177 bytes (192 with padding), virtual (vftable slot 1).
+// Callees: operator new 0x00BFEA1A (0x118 bytes), CCharString::CCharString(const char*, long = -1) 0x0099EBF0 ("REAR_ATTACK" @ 0x01282028),
+//   CCreatureAction_BanditKingAttack::CCreatureAction_BanditKingAttack(CThingCreatureBase&, CThingCreatureBase&, const CCharString&, bool, bool)
+//   0x008C9410, CCountedPointer<CCombatActionBase>::Reset(CCombatActionBase*) 0x00905FD0, ~CCharString 0x0099EAE0,
+//   CCombatSequenceBase::PushAction(CCombatAction&) 0x008B0B10, CCombatSequenceBase::OnCreate() 0x008B0650, the count block's deleter and
+//   operator delete 0x00BFE9BC (the CCombatAction's implicit destructor).
+// Agent BEH42 (2026-12-07): port onto the shared headers -- engine/CCombatSequence_BanditKingSpinAround.h (_VIRTUAL_MODEL) over engine/CCombatSequenceBase.h
+//   (FABLE_RETAIL_CCOMBATSEQUENCEBASE + _ACCESSORS: the protected FableWin.pdb GetCreature / GetTarget references and PushAction), the new
+//   engine/CCombatAction.h (Ego_r + FableWin: one CCountedPointer<CCombatActionBase> CreatureAction, implicit special members) and
+//   engine/CCreatureAction_BanditKingAttack.h (_VIRTUAL_MODEL + _CTOR: the PDB ctor ??0CCreatureAction_BanditKingAttack@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@_N2@Z,
+//   Ego_r 0x00900C60 + FableWin 0x02A098C0; the landed 0x008C9410 prelude). Was the row-local CCombatSequenceBase / CCountedPointer / SCountBlock /
+//   CCharString / action models and the made-up ctor form ...@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@JJ@Z.
+// Shape: the string temporary lives only on the allocated branch of the new-expression, so its destruction is guarded by the construction
+//   flag (`test bl,1`); the K043 family form (0x009068A0): a default CCombatAction, its CreatureAction reset to the new-expression, PushAction,
+//   the base OnCreate, then the implicit destructor's release.
+// Pick-any: the TU emits ?ReleaseData@?$CCountedPointer@VCCombatActionBase@@@@QAEXXZ; FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA makes that copy symeq to
+//   the owner 0x0085A640 (without it the two zero stores swap: the landed 0x009068A0 copy).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGATTACK_NATURAL_TAIL
+#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGATTACK_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the pick-any ReleaseData<CCombatActionBase> COMDAT this TU emits then equals its owner row 0x0085A640 (Data, then Info zeroed); the leaf is unchanged
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITKINGSPINAROUND_VIRTUAL_MODEL
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_BanditKingAttack.h"
+#include "engine/CCombatAction.h"
+#include "engine/CCombatSequence_BanditKingSpinAround.h"
 
 void CCombatSequence_BanditKingSpinAround::OnCreate()
 {
-    CCountedPointer action;
-    action = new CCreatureAction_BanditKingAttack(GetCreature(), GetTarget(), "REAR_ATTACK", 0, 1);
-    PushAction(*(CCombatAction*)&(action));
+    CCombatAction action;
+    action.CreatureAction.Reset(new CCreatureAction_BanditKingAttack(GetCreature(), GetTarget(), "REAR_ATTACK", false, true));
+    PushAction(action);
     CCombatSequenceBase::OnCreate();
 }

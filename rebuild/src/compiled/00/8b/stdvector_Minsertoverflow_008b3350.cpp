@@ -1,5 +1,6 @@
 // std::vector::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, size_type fill_len, bool atend) -- (vector<CCombatAction>) STLport growth insert for an 8-byte counted-pointer element: allocate size + max(size, fill_len) elements, copy-construct the head, x (once, or fill_len times) and the tail unless atend, destroy and free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@VCCombatAction@@V?$allocator@
+// Leaf: ?_M_insert_overflow@?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@IAEXPAVCCombatAction@@ABV3@ABU__false_type@2@I_N@Z
+// Leaf (agent BEH42 uBA): the full mangled self (self_symbols.tsv), was its prefix (strict leaf graded LEAF_MISMATCH on the prefix).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008B3350, 218 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
 // Identity: element `CCombatAction`; evidence: the landed CCombatSequenceBase::PushAction 0x008B0B10 calls it for CombatActions (vector<CCombatAction>; CCombatAction is Ego_r's 8-byte { CCountedPointer<CCombatActionBase> CreatureAction; }).
@@ -21,11 +22,7 @@ inline void* operator new(unsigned int, void* p) { return p; }
 #include "engine/CCountedPointer.h"
 
 
-class CCombatActionBase;
-class CCombatAction {                                    // Ego_r: 8 bytes
-public:
-    CCountedPointer<CCombatActionBase> CreatureAction;      // +0x00
-};
+#include "engine/CCombatAction.h"                       // Ego_r: 8 bytes (agent BEH42 uBA: the row-local class moved onto the new shared header)
 
 namespace std {
 

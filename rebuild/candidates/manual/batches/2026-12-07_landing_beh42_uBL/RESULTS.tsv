@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+008ccc70	ACCEPT	??0CCreatureAction_BalverineLungeAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_BalverineLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00907010	ACCEPT	?OnCreate@CCombatSequence_ScorpionLungeAttack@@UAEXXZ	?OnCreate@CCombatSequence_ScorpionLungeAttack@@UAEXXZ	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008cd2a0	ACCEPT	?CCreatureAction_BalverineLungeAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BalverineLungeAttack@@HI@Z	??_GCCreatureAction_BalverineLungeAttack@@UAEPAXI@Z	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

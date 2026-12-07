@@ -1,0 +1,11 @@
+addr       parity           behav  name
+008cb060   RELOCATION_MATCH PASS   FinishAction
+008cc0b0   RELOCATION_MATCH PASS   CModeSummonerSummon
+008d68e0   RELOCATION_MATCH PASS   OnActivate
+008d6900   RELOCATION_MATCH PASS   OnDeactivate
+
+WINS: 4
+  008cb060 RELOCATION_MATCH CCreatureAction_SummonerSummonInto::?FinishAction@CCreatureAction_SummonerSummonInto@@UAEXXZ
+  008cc0b0 RELOCATION_MATCH NCreatureMode::CModeSummonerSummon::??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z
+  008d68e0 RELOCATION_MATCH NCreatureMode::CModeSummonerSummon::?OnActivate@CModeSummonerSummon@NCreatureMode@@UAEXXZ
+  008d6900 RELOCATION_MATCH NCreatureMode::CModeSummonerSummon::?OnDeactivate@CModeSummonerSummon@NCreatureMode@@UAEXXZ

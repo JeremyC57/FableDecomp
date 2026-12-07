@@ -46,10 +46,15 @@ public:
     virtual bool IsKnockdownStrike() const;                               // slot 19 0x008CD210 ?IsKnockdownStrike@CCreatureAction_BalverineLungeAttack@@UBE_NXZ
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x008CD220 ?IsToFaceTargetAtStart@CCreatureAction_BalverineLungeAttack@@UBE_NXZ
     virtual bool IsToRetainSafeDistance() const;                          // slot 81 0x008CD230 ?IsToRetainSafeDistance@CCreatureAction_BalverineLungeAttack@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINELUNGEATTACK_CTOR
+    // Opt-in (agent BEH42, 2026-12-07, run uBL, row 0x008CCC70): declaration only, no layout change. Ego_r.pdb (0x009041F0) + FableWin.pdb
+    // (0x029F74B0) ??0CCreatureAction_BalverineLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared in both type records).
+    CCreatureAction_BalverineLungeAttack(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008CCC70
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BalverineLungeAttack) == 0x114);
+FABLE_STATIC_ASSERT_AT(52, sizeof(CCreatureAction_BalverineLungeAttack) == 0x114);   // pinned at its old line (BEH42 uBL)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BalverineLungeAttack {

@@ -1,0 +1,19 @@
+addr       parity           behav  name
+008b3350   WARN RELOC_NAME: ??$__uninitialized_copy@PAVCCombatAction@@PAV1@@std@@YIPAVCCombatAction@@PAV1@00ABU__false_type@0@@Z -> 008b24f0 labelled 'std::_Uninit_copy<std::_Vector_const_iterator<std::_Vector_val<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>_>,std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>*,std::allocator<std::pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>'
+008b3350   WARN RELOC_NAME: ??$__uninitialized_fill_n@PAVCCombatAction@@IV1@@std@@YIPAVCCombatAction@@PAV1@IABV1@ABU__false_type@0@@Z -> 008b2530 labelled '_global::UninitFillN_CPairCountedRef8_008b2530'
+008b3350   WARN RELOC_NAME: ??$__destroy_aux@PAVCCombatAction@@@std@@YIXPAVCCombatAction@@0ABU__false_type@0@@Z -> 008b3010 labelled '_global::DestroyRange_CountedPointer_008b3010'
+008b3350   RELOCATION_MATCH PASS   _M_insert_overflow
+008c92c0   RELOCATION_MATCH PASS   FinishAction
+008c9670   WARN STANDIN_LEAF ??_GCCreatureAction_BanditKingAttack@@UAEPAXI@Z (catalog CCreatureAction_BanditKingAttack::`scalar_deleting_destructor'; names another function)
+008c9670   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00906c60   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00906c60   RELOCATION_MATCH PASS   OnCreate
+00906e40   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00906e40   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 5
+  008b3350 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@VCCombatAction@@V?$allocator@VCCombatAction@@@std@@@std@@IAEXPAVCCombatAction@@ABV3@ABU__false_type@2@I_N@Z
+  008c92c0 RELOCATION_MATCH CCreatureAction_BanditKingGetHit::?FinishAction@CCreatureAction_BanditKingGetHit@@UAEXXZ
+  008c9670 RELOCATION_MATCH CCreatureAction_BanditKingAttack::??_GCCreatureAction_BanditKingAttack@@UAEPAXI@Z
+  00906c60 RELOCATION_MATCH CCombatSequence_BanditKingAttack::?OnCreate@CCombatSequence_BanditKingAttack@@UAEXXZ
+  00906e40 RELOCATION_MATCH CCombatSequence_BanditKingSpinAround::?OnCreate@CCombatSequence_BanditKingSpinAround@@UAEXXZ

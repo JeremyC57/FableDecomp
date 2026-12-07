@@ -1,0 +1,13 @@
+address	name	evidence
+008b3350	std::vector<CCombatAction,std::allocator<CCombatAction> >::_M_insert_overflow	Landed self (PDB), landing_beh42_uBA
+008c92c0	CCreatureAction_BanditKingGetHit::FinishAction	Landed self (PDB), landing_beh42_uBA
+008c9670	CCreatureAction_BanditKingAttack::`scalar_deleting_destructor'	Landed self (PDB), landing_beh42_uBA
+008cb060	CCreatureAction_SummonerSummonInto::FinishAction	Landed self (PDB), landing_beh42_uMS
+008cc0b0	NCreatureMode::CModeSummonerSummon::CModeSummonerSummon	Landed self (PDB), landing_beh42_uMS
+008ccc70	CCreatureAction_BalverineLungeAttack::CCreatureAction_BalverineLungeAttack	Landed self (PDB), landing_beh42_uBL
+008cd2a0	CCreatureAction_BalverineLungeAttack::`scalar_deleting_destructor'	Landed self (PDB), landing_beh42_uBL
+008d68e0	NCreatureMode::CModeSummonerSummon::OnActivate	Landed self (PDB), landing_beh42_uMS
+008d6900	NCreatureMode::CModeSummonerSummon::OnDeactivate	Landed self (PDB), landing_beh42_uMS
+00906c60	CCombatSequence_BanditKingAttack::OnCreate	Landed self (PDB), landing_beh42_uBA
+00906e40	CCombatSequence_BanditKingSpinAround::OnCreate	Landed self (PDB), landing_beh42_uBA
+00907010	CCombatSequence_ScorpionLungeAttack::OnCreate	Landed self (PDB), landing_beh42_uBL

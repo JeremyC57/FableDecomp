@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+008cc0b0	ACCEPT	??0CModeSummonerSummon@NCreatureMode@@QAE@PAVCThing@@0@Z	??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008cb060	ACCEPT	?FinishAction@CCreatureAction_SummonerSummonInto@@UAEXXZ	?FinishAction@CCreatureAction_SummonerSummonInto@@UAEXXZ	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008d68e0	ACCEPT	?OnActivate@CModeSummonerSummon@@QAEXXZ	?OnActivate@CModeSummonerSummon@NCreatureMode@@UAEXXZ	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008d6900	ACCEPT	?CModeChargeForcePush_OnActivate@@YIXPAUCModeChargeForcePush@@@Z	?OnDeactivate@CModeSummonerSummon@NCreatureMode@@UAEXXZ	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

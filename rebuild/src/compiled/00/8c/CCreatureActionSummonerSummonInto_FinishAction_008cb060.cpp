@@ -9,12 +9,10 @@
 //   engine/CCreatureAction_SummonerSummonInto.h (agent BEH40 uSS) on the landed ctor 0x008CBCF0's prelude text verbatim (so this object's
 //   ??_7 / ??_G pick-any copies equal the other three rows'): PCreature (CIntelligentPointer<CThingCreatureBase> +0x08) and PTarget
 //   (CIntelligentPointer<CThing> +0xA8) are the header's, the base call binds the protected PDB ?FinishAction@CCombatActionBase@@MAEXXZ.
-// Mode class: no engine header models NCreatureMode::CModeSummonerSummon, so it is declared here in its namespace over the shared
-//   CTCCreatureModeManager::CModeBase (the landed 0x008C48A0 ScorpionTailPlunge form), padded to the retail allocation 0x90. Its ctor is
-//   spelt as its landed self (0x008CC0B0 ??0CModeSummonerSummon@NCreatureMode@@QAE@PAVCThing@@0@Z, pointers), not the PDB references
-//   (Ego_r 0x00903890 + FableWin 0x029F0A90 ??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z): emitting the PDB spelling ahead of
-//   the 0x008CC0B0 port would give that address a second spelling (NAME_FIXES lead). The global-namespace stand-in
-//   ??0CModeSummonerSummon@@QAE@PAVCThing@@0@Z this row emitted is replaced (TABLE_CHANGES).
+// Mode class (agent BEH42, run uMS): the shared header engine/NCreatureMode_CModeSummonerSummon.h (new in uMS) replaces the row-local
+//   declaration over CTCCreatureModeManager::CModeBase; the ctor is called by its PDB spelling ??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z
+//   (Ego_r 0x00903890 + FableWin 0x029F0A90; uMS respells the ctor 0x008CC0B0's self to it, TABLE_CHANGES replaces the pointer-form binder line this
+//   row emitted). The arguments are the creature and target references (*PCreature.Get(), *PTarget.Get()).
 #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_ADDMODEPOINTER
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CCHARSTRING
@@ -42,6 +40,9 @@
 #define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
 #define FABLE_RETAIL_CCREATUREACTION_SUMMONERSUMMONINTO
 #define FABLE_RETAIL_CCREATUREACTION_SUMMONERSUMMONINTO_OVERRIDES
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
 #include "fable_string.h"
 #include "engine/fable_ai_action_enums.h"
 #include "engine/C3DVector.h"
@@ -56,20 +57,15 @@
 #include "engine/CCreatureAction_SummonerSummonInto.h"
 #include "engine/CThing.h"
 #include "engine/CTCCreatureModeManager.h"
+#include "engine/CAnimFilterOfGroup.h"
+#include "engine/CModeStandBase.h"
+#include "engine/NCreatureMode_CModeSummonerSummon.h"
 
-namespace NCreatureMode {
-class CModeSummonerSummon : public CTCCreatureModeManager::CModeBase {
-public:
-    CModeSummonerSummon(CThing* owner, CThing* target);         // 0x008CC0B0 (landed self spelling)
-    virtual unsigned long GetType() const;
-    unsigned char _pad[0x90 - 0x1c];
-};
-}
 
 void CCreatureAction_SummonerSummonInto::FinishAction()
 {
     CCombatActionBase::FinishAction();
     CTCCreatureModeManager* modeManager;
     if (PCreature.Get()->GetTC(TCI_ENTITY_MODE_MANAGER, &modeManager) && PTarget.Get() && !PTarget.Get()->IsDead())
-        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new NCreatureMode::CModeSummonerSummon(PCreature.Get(), PTarget.Get())));
+        modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new NCreatureMode::CModeSummonerSummon(*PCreature.Get(), *PTarget.Get())));
 }

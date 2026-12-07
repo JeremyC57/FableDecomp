@@ -1,26 +1,41 @@
-// CModeSummonerSummon::OnActivate  @ 008d68e0
-// __fastcall void OnActivate(CModeSummonerSummon* this)
+// NCreatureMode::CModeSummonerSummon::OnActivate() -- the CModeStandBase OnActivate, then, when the parent thing is an AI creature (class type 1),
+//   SuspendAI(true, 0)
+// Leaf: ?OnActivate@CModeSummonerSummon@NCreatureMode@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008D68E0, 28 bytes, thiscall; vftable 0x01282BA0 slot 5 (its only reference). PDB spelling Ego_r 0x00817C60 + FableWin 0x0285DC80.
+// Callees: CModeStandBase::OnActivate 0x008621A0 (?OnActivate@CModeStandBase@@UAEXXZ, Ego_r + FableWin), CThingAICreature::SuspendAI(bool, void*) 0x00833A10.
+// Port + respell (agent BEH42, run uMS): was the made-up self ?OnActivate@CModeSummonerSummon@@QAEXXZ on a row-local
+//   model calling the base through the made-up free stand-in ?BaseMode_OnActivate@@YIXPAX@Z; now the member of the shared header class
+//   engine/NCreatureMode_CModeSummonerSummon.h over engine/CModeStandBase.h (_ACTIVATE / _DEACTIVATE) and CThingAICreature.h (the landed
+//   CModeDrained::OnDeactivate 0x008DA7A0 form: GetParentThing().GetType() == 1, static_cast to CThingAICreature&).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_PARENTTHING
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_DRAINED   // SuspendAI(bool, void*) declaration (Ego_r + FableWin ?SuspendAI@CThingAICreature@@QAEX_NPAX@Z)
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CModeStandBase.h"
+#include "engine/NCreatureMode_CModeSummonerSummon.h"
 
-class CThingAICreature { public:
-    char pad0[0x10];
-    unsigned char flag;   // +0x10
-public:
-    void SuspendAI(bool, void*);   // 0x00833A10
-};
-
-// base-class OnActivate (direct thiscall member call @ 0x8621a0)
-void __fastcall BaseMode_OnActivate(void* mode);
-
-struct CModeSummonerSummon {
-    void* vtbl;          // +0x00
-    CThingAICreature* state;   // +0x04
-    void OnActivate();
-};
-
-void CModeSummonerSummon::OnActivate()
+void NCreatureMode::CModeSummonerSummon::OnActivate()
 {
-    BaseMode_OnActivate(this);
-    CThingAICreature* s = this->state;
-    if (s->flag == 1)
-        s->SuspendAI(1, 0);
+    CModeStandBase::OnActivate();
+    if (GetParentThing().GetType() == 1)
+        static_cast<CThingAICreature&>(GetParentThing()).SuspendAI(true, 0);
 }

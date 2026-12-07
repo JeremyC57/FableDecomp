@@ -1,87 +1,87 @@
-// CCreatureAction_BanditKingGetHit::FinishAction() -- base FinishAction; when the attacker is alive and flagged (+0x6c bit 3), answer with a CCreatureAction_BanditKingAttack: "REAR_ATTACK" (0, 1) when hit from behind, else "STRIKE_MEDIUM_FRONT" (1, 0)
-// Leaf: FinishAction
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x008C92C0, 235 bytes (240 with padding), virtual FinishAction.
-// Callees: CCombatAction_GenericStrikeResponseBase::FinishAction 0x008663D0, CBaseIntelligentPointer::GetPItem 0x00A01B50, the __fastcall hit-from-behind
-//   test 0x008C7E50 (manifest "CompareActorRotations") (creature in ecx, attacker in edx), CCharString::CCharString(const char*, long = -1) 0x0099EBF0
-//   ("REAR_ATTACK" 0x01282028 / "STRIKE_MEDIUM_FRONT" 0x012778B0), CCreatureAction_BanditKingAttack ctor 0x008C9410,
-//   CThingCreatureBase::SetCurrentAction 0x006644F0, ~CCombatActionBase 0x0062E900, ~CCharString 0x0099EAE0.
-// Layout: retail CCombatActionBase is 0x114 bytes (PCreature +0x08); the attacker pointer is this class's +0x114; the
-//   attacker's flag byte +0x6c.
-// Shape: each branch builds a named animation string, then fetches the action's target creature into a named local,
-//   then the SetCurrentAction statement; the tails (attacker, owner, ctor, call, both
-//   destructors) the compiler merges; the attacker and creature are named locals fetched before the test.
-#define FABLE_RETAIL_CTHING
+// CCreatureAction_BanditKingGetHit::FinishAction() -- base FinishAction; when the thing that hit is alive and a creature (type flags +0x6C bit 3),
+//   answer with a CCreatureAction_BanditKingAttack: "REAR_ATTACK" (no face target, forced recoil) when hit from behind, else
+//   "STRIKE_MEDIUM_FRONT" (face target, no forced recoil)
+// Leaf: ?FinishAction@CCreatureAction_BanditKingGetHit@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008C92C0, 235 bytes (240 with padding), virtual (Ego_r 0x00900B50 + FableWin 0x02A09630).
+// Callees: CCombatAction_GenericStrikeResponseBase::FinishAction 0x008663D0, CBaseIntelligentPointer::GetPItem 0x00A01B50, the __fastcall
+//   hit-from-behind test 0x008C7E50 (landed self CompareActorRotations; creature in ecx, attacker in edx), CCharString::CCharString(const char*,
+//   long = -1) 0x0099EBF0 ("REAR_ATTACK" 0x01282028 / "STRIKE_MEDIUM_FRONT" 0x012778B0), the PDB ctor
+//   CCreatureAction_BanditKingAttack(CThingCreatureBase&, CThingCreatureBase&, const CCharString&, bool, bool) 0x008C9410,
+//   CThingCreatureBase::SetCurrentAction(const CCreatureActionBase&) 0x006644F0, ~CCombatActionBase 0x0062E900 (the temporary's implicit
+//   destructor), ~CCharString 0x0099EAE0.
+// Agent BEH42 (2026-12-07): port onto the shared headers -- engine/CCreatureAction_BanditKingGetHit.h (_PROTOTYPE + the new add-only
+//   _FINISHACTION) over engine/CCombatAction_GenericStrikeResponseBase.h (_TYPED: PThingThatHit CIntelligentPointer<const CThing> +0x114;
+//   _FINISHACTION) and engine/CCreatureAction_BanditKingAttack.h (_VIRTUAL_MODEL + _CTOR, the landed 0x008C9410 prelude), engine/ThingAlive.h
+//   IS_THING_ALIVE. Was the row-local CThingCreatureBase / CCombatActionBase / BanditKingAttack / GenericStrikeResponseBase / GetHit models, the
+//   stand-in member PAttacker and the made-up ctor form ...@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@JJ@Z.
+// Shape (unchanged from the landed row): each branch builds a named animation string, then fetches the action's creature into a named local,
+//   then the SetCurrentAction statement; the attacker and creature are named locals fetched before the hit-from-behind test.
 #define FABLE_RETAIL_CCHARSTRING
-#include "engine/CThing.h"
-
-class CCombatActionBase;
-
-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x006644F0 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z (was ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z)
-class CCreatureActionBase;
-class CThingCreatureBase : public CThing { public:
-    bool SetCurrentAction(CCreatureActionBase const&);   // 0x006644F0
-};
-
-class CBaseObject;
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGATTACK_NATURAL_TAIL
+#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGATTACK_CTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_DEFAULTCTOR   // the GetHit header's inline default ctor names it (declaration only)
+#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_TYPED
+#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_FINISHACTION
+#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGGETHIT_PROTOTYPE
+#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGGETHIT_FINISHACTION
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
 #include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_BanditKingAttack.h"
+#include "engine/ThingAlive.h"
+#include "engine/CCombatAction_GenericStrikeResponseBase.h"
+#include "engine/CCreatureAction_BanditKingGetHit.h"
 
-struct CCreaturePointer : CBaseIntelligentPointer {                       // CIntelligentPointer<CThingCreatureBase>
-    CThingCreatureBase* GetPItem() const { return (CThingCreatureBase*)CBaseIntelligentPointer::GetPItem(); }   // inline over 0x00A01B50
-};
-
-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (p.GetPItem() != 0) {
-        if (!((CThing*)p.GetPItem())->IsDead())
-            return true;
-    }
-    return false;
-}
-
-bool __fastcall IsHitFromBehind(CThingCreatureBase* creature, CThing* attacker);   // 0x008C7E50
-
-class CCombatActionBase { public:                      // retail sizeof 0x114
-    virtual void v00();
-    unsigned char _pad04[4];                    // +0x04
-    CCreaturePointer PCreature;                 // +0x08
-    unsigned char _pad10[0x114 - 0x10];         // +0x10
-    virtual ~CCombatActionBase();                       // 0x0062E900
-};
-
-class CCreatureAction_BanditKingAttack : public CCombatActionBase { public:   // retail sizeof 0x118
-    unsigned char _body[4];
-    CCreatureAction_BanditKingAttack(CThingCreatureBase* owner, CThing* target, const CCharString& animation, long first, long second);   // 0x008C9410
-};
-
-class CCombatAction_GenericStrikeResponseBase : public CCombatActionBase { public:
-public:
-    virtual void FinishAction();   // 0x008663D0
-};
-
-class CCreatureAction_BanditKingGetHit : public CCombatAction_GenericStrikeResponseBase { public:
-    CBaseIntelligentPointer PAttacker;          // +0x114
-    void FinishAction();
-};
+bool __fastcall CompareActorRotations(CThingCreatureBase* creature, CThing* attacker);   // 0x008C7E50 (landed self)
 
 void CCreatureAction_BanditKingGetHit::FinishAction()
 {
     CCombatAction_GenericStrikeResponseBase::FinishAction();
-    if (IS_THING_ALIVE(PAttacker) && (((CThing*)PAttacker.GetPItem())->GetTypeFlags() & 8)) {
-        CThing* attacker = ((CThing*)PAttacker.GetPItem());
-        CThingCreatureBase* creature = PCreature.GetPItem();
-        if (IsHitFromBehind(creature, ((CThing*)PAttacker.GetPItem()))) {
+    if (IS_THING_ALIVE(PThingThatHit) && (PThingThatHit->GetTypeFlags() & 8)) {
+        CThingCreatureBase* attacker = (CThingCreatureBase*)PThingThatHit.Get();
+        CThingCreatureBase* creature = PCreature.Get();
+        if (CompareActorRotations(creature, (CThing*)PThingThatHit.Get())) {
             CCharString animation("REAR_ATTACK");
-            CThingCreatureBase* self = PCreature.GetPItem();
-            self->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingAttack(PCreature.GetPItem(), attacker, animation, 0, 1))));
+            CThingCreatureBase* self = PCreature.Get();
+            self->SetCurrentAction(CCreatureAction_BanditKingAttack(*PCreature.Get(), *attacker, animation, false, true));
         }
         else {
             CCharString animation("STRIKE_MEDIUM_FRONT");
-            CThingCreatureBase* self = PCreature.GetPItem();
-            self->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingAttack(PCreature.GetPItem(), attacker, animation, 1, 0))));
+            CThingCreatureBase* self = PCreature.Get();
+            self->SetCurrentAction(CCreatureAction_BanditKingAttack(*PCreature.Get(), *attacker, animation, true, false));
         }
     }
 }

@@ -3225,8 +3225,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?GetOldTargetFlagsAndReplaceWith@NCreatureMode@@YIKAAVCThing@@W4ETargetingType@@@Z	0085f830	008d66e0
 ?OnActivate@CModeStandBase@NCreatureMode@@QAEXXZ	008621a0	008d66e0
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	008d6860
-?BaseMode_OnActivate@@YIXPAX@Z	008621a0	008d68e0
-?CMode_Base_OnActivate@@YIXPAX@Z	00861d00	008d6900
 ?DragonRear_BaseActivate@@YIXPAUCModeDragonRearUp@@@Z	00861d00	008d69d0
 ?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z	00861d00	008d6a10
 ?h2@FableDestValV_008d6a30_inner@@QAIXD@Z	007e4330	008d6a30
@@ -14140,8 +14138,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@UCTrollGroundPoundDef@@@@@Z	008c79b0	008c6b20
 ??0CCreatureAction_TrollThrowProjectile@@QAE@ABV0@@Z	008c7d80	008c7d50
 ?CompareActorRotations@@YI_NPAVCThingCreatureBase@@PAVCThing@@@Z	008c7e50	008c8080
-??0CCreatureAction_BanditKingAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@JJ@Z	008c9410	008c92c0
-?IsHitFromBehind@@YI_NPAVCThingCreatureBase@@PAVCThing@@@Z	008c7e50	008c92c0
 ?AttachEffectToStaff@@YIPAVCThing@@PAVCThingCreatureBase@@ABVCCharString@@@Z	008c9a40	008c9c80
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCSummonerDef@@@@@Z	008cbff0	008cb940
 ?GetWorld@CCombatActionBase@@QBEPAVCWorld@@XZ	00692950	008cb940
@@ -14212,7 +14208,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCombatAction_00906b40@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	00906b40	00906630
 ??0CCombatAction_008bfd60@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bfd60	00906d20
 ??0CCombatAction_008bfd00@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008bfd00	00906db0
-??0CCombatAction_008ccc70@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008ccc70	00907010
 ??0CCombatAction_00907320@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	00907320	009070e0
 ??0CCombatAction_009073a0@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	009073a0	00907170
 ??0CCombatAction_00907440@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	00907440	00907200
@@ -34091,7 +34086,7 @@ __imp__GlobalAlloc@8	0143fdd4	009c5310
 ??0CModeBriarRoseTeleportIntangible@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	008c3700	008c1f70
 ??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z	008c7c00	008c7600
 ?IncrementBossPhase@CTCBoss@@QAEXXZ	007aed20	008c7600
-??0CModeSummonerSummon@NCreatureMode@@QAE@PAVCThing@@0@Z	008cc0b0	008cb060
+??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	008cc0b0	008cb060
 ??0CModeSummonerLightningOrb@@QAE@PAVCThing@@0@Z	008cc180	008cb1a0
 ??0CModeDragonRearUp@@QAE@PAVCThing@@M@Z	008d84f0	008f39a0
 ??0CModeDragonStrafeBurninate@@QAE@PAVCThing@@ABUCVectorC3DVector@@ABVC3DVector@@MM22@Z	008e1580	008f4320
@@ -41361,3 +41356,15 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?Clone@CCreatureAction_BanditKingAttack@@UBEPAVCCreatureActionBase@@XZ	008c97e0	008c9410
 ?resize@?$list@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@QAEXIABU?$pair@W4EDamageAttribute@@J@2@@Z	006db9d0	006d8b00
 ??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	005d82f3	005d85de
+??0CCreatureAction_BalverineLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z	008ccc70	00907010
+?FinishAction@CCreatureAction_BalverineLungeAttack@@UAEXXZ	008cc8a0	008ccc70
+?Initialise@CCreatureAction_BalverineLungeAttack@@UAEXXZ	008cc8e0	008ccc70
+?IsKnockdownStrike@CCreatureAction_BalverineLungeAttack@@UBE_NXZ	008cd210	008ccc70
+?IsToFaceTargetAtStart@CCreatureAction_BalverineLungeAttack@@UBE_NXZ	008cd220	008ccc70
+?IsToRetainSafeDistance@CCreatureAction_BalverineLungeAttack@@UBE_NXZ	008cd230	008ccc70
+?Clone@CCreatureAction_BalverineLungeAttack@@UBEPAVCCreatureActionBase@@XZ	008cd370	008ccc70
+?GetType@CModeSummonerSummon@NCreatureMode@@UBEKXZ	008cc160	008cc0b0
+?GetAnimFilter@CModeSummonerSummon@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	008cc170	008cc0b0
+?OnActivate@CModeSummonerSummon@NCreatureMode@@UAEXXZ	008d68e0	008cc0b0
+?OnDeactivate@CModeSummonerSummon@NCreatureMode@@UAEXXZ	008d6900	008cc0b0
+?FrameUpdate@CModeSummonerSummon@NCreatureMode@@UAEXXZ	008df9c0	008cc0b0

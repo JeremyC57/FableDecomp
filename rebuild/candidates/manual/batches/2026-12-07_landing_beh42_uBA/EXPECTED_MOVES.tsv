@@ -1,0 +1,4 @@
+address	old	new
+008c7e50	split_unknown	agree_unverified
+008c9410	split_fixable	agree_pdb
+008c9670	rtti_identified	agree_pdb

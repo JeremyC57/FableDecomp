@@ -1,0 +1,86 @@
+8b3350:	push   ecx
+8b3351:	push   ebx
+8b3352:	push   ebp
+8b3353:	push   esi
+8b3354:	push   edi
+8b3355:	mov    edi,ecx
+8b3357:	mov    eax,DWORD PTR [edi+0x4]
+8b335a:	mov    esi,DWORD PTR [edi]
+8b335c:	mov    ecx,DWORD PTR [esp+0x24]
+8b3360:	sub    eax,esi
+8b3362:	sar    eax,0x3
+8b3365:	cmp    eax,ecx
+8b3367:	mov    DWORD PTR [esp+0x10],eax
+8b336b:	lea    ecx,[esp+0x24]
+8b336f:	jb     0x8b3375
+8b3371:	lea    ecx,[esp+0x10]
+8b3375:	mov    ebp,DWORD PTR [ecx]
+8b3377:	add    ebp,eax
+8b3379:	je     0x8b338f
+8b337b:	lea    eax,[ebp*8+0x0]
+8b3382:	push   eax
+8b3383:	call   0xbfea0e
+8b3388:	add    esp,0x4
+8b338b:	mov    ebx,eax
+8b338d:	jmp    0x8b3391
+8b338f:	xor    ebx,ebx
+8b3391:	mov    edx,DWORD PTR [esp+0x18]
+8b3395:	lea    ecx,[esp+0x28]
+8b3399:	push   ecx
+8b339a:	mov    ecx,DWORD PTR [edi]
+8b339c:	push   ebx
+8b339d:	call   0x8b24f0
+8b33a2:	mov    edx,DWORD PTR [esp+0x24]
+8b33a6:	cmp    edx,0x1
+8b33a9:	mov    esi,eax
+8b33ab:	jne    0x8b33ca
+8b33ad:	test   esi,esi
+8b33af:	je     0x8b33c5
+8b33b1:	mov    eax,DWORD PTR [esp+0x1c]
+8b33b5:	mov    edx,DWORD PTR [eax]
+8b33b7:	mov    DWORD PTR [esi],edx
+8b33b9:	mov    eax,DWORD PTR [eax+0x4]
+8b33bc:	test   eax,eax
+8b33be:	mov    DWORD PTR [esi+0x4],eax
+8b33c1:	je     0x8b33c5
+8b33c3:	inc    DWORD PTR [eax]
+8b33c5:	add    esi,0x8
+8b33c8:	jmp    0x8b33dd
+8b33ca:	mov    ecx,DWORD PTR [esp+0x1c]
+8b33ce:	lea    eax,[esp+0x28]
+8b33d2:	push   eax
+8b33d3:	push   ecx
+8b33d4:	mov    ecx,esi
+8b33d6:	call   0x8b2530
+8b33db:	mov    esi,eax
+8b33dd:	mov    al,BYTE PTR [esp+0x28]
+8b33e1:	test   al,al
+8b33e3:	jne    0x8b33f9
+8b33e5:	mov    ecx,DWORD PTR [esp+0x18]
+8b33e9:	lea    edx,[esp+0x28]
+8b33ed:	push   edx
+8b33ee:	mov    edx,DWORD PTR [edi+0x4]
+8b33f1:	push   esi
+8b33f2:	call   0x8b24f0
+8b33f7:	mov    esi,eax
+8b33f9:	mov    edx,DWORD PTR [edi+0x4]
+8b33fc:	mov    ecx,DWORD PTR [edi]
+8b33fe:	lea    eax,[esp+0x28]
+8b3402:	push   eax
+8b3403:	call   0x8b3010
+8b3408:	mov    eax,DWORD PTR [edi]
+8b340a:	test   eax,eax
+8b340c:	je     0x8b3417
+8b340e:	push   eax
+8b340f:	call   0xbfea14
+8b3414:	add    esp,0x4
+8b3417:	lea    ecx,[ebx+ebp*8]
+8b341a:	mov    DWORD PTR [edi],ebx
+8b341c:	mov    DWORD PTR [edi+0x4],esi
+8b341f:	mov    DWORD PTR [edi+0x8],ecx
+8b3422:	pop    edi
+8b3423:	pop    esi
+8b3424:	pop    ebp
+8b3425:	pop    ebx
+8b3426:	pop    ecx
+8b3427:	ret    0x14

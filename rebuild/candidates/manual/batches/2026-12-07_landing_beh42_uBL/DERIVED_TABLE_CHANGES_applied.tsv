@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	??0CCreatureAction_BalverineLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z	008ccc70	00907010	NF501 witness: leaf relocation of landed row 00907010 (func, self; target split_fixable)
+add	?FinishAction@CCreatureAction_BalverineLungeAttack@@UAEXXZ	008cc8a0	008ccc70	HP26 slot witness: ??_7CCreatureAction_BalverineLungeAttack@@6B@ slot 4 emitted by landed row 008ccc70 (self; target agree_pdb)
+add	?Initialise@CCreatureAction_BalverineLungeAttack@@UAEXXZ	008cc8e0	008ccc70	HP26 slot witness: ??_7CCreatureAction_BalverineLungeAttack@@6B@ slot 12 emitted by landed row 008ccc70 (self; target agree_pdb)
+add	?IsKnockdownStrike@CCreatureAction_BalverineLungeAttack@@UBE_NXZ	008cd210	008ccc70	HP26 slot witness: ??_7CCreatureAction_BalverineLungeAttack@@6B@ slot 19 emitted by landed row 008ccc70 (self; target agree_pdb)
+add	?IsToFaceTargetAtStart@CCreatureAction_BalverineLungeAttack@@UBE_NXZ	008cd220	008ccc70	HP26 slot witness: ??_7CCreatureAction_BalverineLungeAttack@@6B@ slot 74 emitted by landed row 008ccc70 (self; target agree_pdb)
+add	?IsToRetainSafeDistance@CCreatureAction_BalverineLungeAttack@@UBE_NXZ	008cd230	008ccc70	HP26 slot witness: ??_7CCreatureAction_BalverineLungeAttack@@6B@ slot 81 emitted by landed row 008ccc70 (self; target agree_pdb)
+add	?Clone@CCreatureAction_BalverineLungeAttack@@UBEPAVCCreatureActionBase@@XZ	008cd370	008ccc70	HP26 slot witness: ??_7CCreatureAction_BalverineLungeAttack@@6B@ slot 11 emitted by landed row 008ccc70 (self; target agree_pdb)

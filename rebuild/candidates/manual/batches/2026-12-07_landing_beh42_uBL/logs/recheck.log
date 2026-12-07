@@ -1,0 +1,11 @@
+addr       parity           behav  name
+008ccc70   RELOCATION_MATCH PASS   CCreatureAction_BalverineLungeAttack
+008cd2a0   WARN STANDIN_LEAF ??_GCCreatureAction_BalverineLungeAttack@@UAEPAXI@Z (catalog CCreatureAction_BalverineLungeAttack::`scalar_deleting_destructor'; names another function)
+008cd2a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00907010   WARN RELOC_NAME: ?OnCreate@CCombatSequenceBase@@UAEXXZ -> 008b0650 labelled '_global::SetMemberConst_008b0650'
+00907010   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 3
+  008ccc70 RELOCATION_MATCH CCreatureAction_BalverineLungeAttack::??0CCreatureAction_BalverineLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z
+  008cd2a0 RELOCATION_MATCH CCreatureAction_BalverineLungeAttack::??_GCCreatureAction_BalverineLungeAttack@@UAEPAXI@Z
+  00907010 RELOCATION_MATCH CCombatSequence_ScorpionLungeAttack::?OnCreate@CCombatSequence_ScorpionLungeAttack@@UAEXXZ

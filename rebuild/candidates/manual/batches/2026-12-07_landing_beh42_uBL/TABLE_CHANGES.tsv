@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??0CCombatAction_008ccc70@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008ccc70	00907010	agent BEH42 uBL: a made-up stand-in class name for the CCreatureAction_BalverineLungeAttack ctor (in no PDB set); 0x00907010 was its only emitter (grep of rebuild/src) and now emits the ctor's PDB spelling ??0CCreatureAction_BalverineLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z, the respelt self of 0x008CCC70 (this run)

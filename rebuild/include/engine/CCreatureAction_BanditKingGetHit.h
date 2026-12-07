@@ -16,6 +16,13 @@ public:
 public:
     virtual bool IsToEvadeAllHits() const;
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGGETHIT_FINISHACTION
+    // Opt-in (agent BEH42, 2026-12-07, row 0x008C92C0): declaration only, no layout change. Ego_r.pdb (0x00900B50) + FableWin.pdb (0x02A09630)
+    // ?FinishAction@CCreatureAction_BanditKingGetHit@@UAEXXZ (public virtual); it overrides CCombatAction_GenericStrikeResponseBase's
+    // FinishAction (that header's _FINISHACTION opt-in): no new slot.
+public:
+    virtual void FinishAction();                                         // 0x008C92C0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_BanditKingGetHit) == 0x148);
 #else
