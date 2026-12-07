@@ -1,81 +1,51 @@
-// CCombatActionBase::IsThingInStruckThingList(const CThingGameObject& thing) const -- find the active strike event that finishes first and report whether the thing is in its struck-thing list
-// Leaf: IsThingInStruckThingList
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00856F00, length 121 bytes (+7 int3 padding), `ret 4`.
-// Label correction: the catalog row says "CTCHeroExperience::GetRoughExperienceLevel" (a `long ()` member); this body is a
-// CCombatActionBase member (FramesRunning +0x1c, StrikeEvents +0xbc) taking one reference and returning bool:
-// Ego_r.pdb ?IsThingInStruckThingList@CCombatActionBase@@QBE_NABVCThingGameObject@@@Z.
-// Callees: std::for_each<list<CCountedPointer<CStrikeEvent>>::const_iterator, CGetActiveStrikeEventThatIsFirstToFinish>
-// @ 0x0085A960 (`__fastcall`: hidden result in ecx, iterators and the 12-byte functor on the stack).
-// Shape: the functor (CurrentFrame = FramesRunning, PBestStrikeEvent = 0, SmallestEndFrame = 1000000) is a NAMED local with
-// the implicit copy ctor: VC keeps it in registers (eax / xor edx / mov esi,0F4240h) and copies it into the argument area
-// through ebx (a temporary argument or a declared copy ctor builds it there with immediates); `end()` is the list head, `begin()` its next; the struck list is searched with an
-// index loop (STLport `*(begin() + i)`, size re-read each pass); one shared `xor al,al` exit.
-// Layout: retail CCreatureActionBase is 0xa8 (PDB 0xb4), so StrikeEvents (PDB +0xc8) sits at +0xbc; CStrikeEvent (0x28 in
-// retail): StruckThingList +0x1c (vector<CThingGameObject*>).
-class CThingGameObject;
-template <class T> struct CRetailVector {       // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    const T* begin() const { return _M_start; }
-    const T* end() const { return _M_finish; }
-    unsigned int size() const { return (unsigned int)(end() - begin()); }
-    const T& operator[](unsigned int n) const { return *(begin() + n); }
-};
-struct CStrikeEvent {
-    bool  Legacy;                               // +0x00
-    bool  PrimaryLegacy;                        // +0x01
-    bool  Weapon;                               // +0x02
-    void* HelperPointName;                      // +0x04 CCharString
-    long  StrikeEventIndex;                     // +0x08
-    long  StartFrame;                           // +0x0c
-    long  EndFrame;                             // +0x10
-    void* PWeapon[2];                           // +0x14 CIntelligentPointer<const CThing>
-    CRetailVector<CThingGameObject*> StruckThingList;   // +0x1c
-};
-#include "engine/CCountedPointer.h"
-struct SStrikeNode {
-    SStrikeNode* _M_next;
-    SStrikeNode* _M_prev;
-    CCountedPointer<CStrikeEvent> _M_data;
-};
-struct CStrikeListConstIterator {               // STLport _List_iterator (one node pointer)
-    SStrikeNode* _M_node;
-    CStrikeListConstIterator(SStrikeNode* n) : _M_node(n) {}
-};
-struct CStrikeEventList {                       // STLport list (4 bytes: the head node)
-    SStrikeNode* _M_node;
-    CStrikeListConstIterator begin() const { return CStrikeListConstIterator(_M_node->_M_next); }
-    CStrikeListConstIterator end() const { return CStrikeListConstIterator(_M_node); }
-};
-struct CGetActiveStrikeEventThatIsFirstToFinish {
-    long          CurrentFrame;
-    CStrikeEvent* PBestStrikeEvent;
-    long          SmallestEndFrame;
-    CGetActiveStrikeEventThatIsFirstToFinish(long frame) : CurrentFrame(frame), PBestStrikeEvent(0), SmallestEndFrame(1000000) {}
-
-};
-CGetActiveStrikeEventThatIsFirstToFinish __fastcall for_each(CStrikeListConstIterator first, CStrikeListConstIterator last,
-                                                             CGetActiveStrikeEventThatIsFirstToFinish f);   // 0x0085A960
-
-class CCombatActionBase {
-public:
-    virtual ~CCombatActionBase();
-    unsigned char    _pad04[0x1c - 0x04];
-    long             FramesRunning;             // +0x1c
-    unsigned char    _pad20[0xbc - 0x20];
-    CStrikeEventList StrikeEvents;              // +0xbc
-    bool IsThingInStruckThingList(const CThingGameObject& thing) const;
-};
+// CCombatActionBase::IsThingInStruckThingList(const CThingGameObject& thing) const -- the active strike event first to finish
+//   exists and the thing is in its struck-thing list.
+// Leaf: ?IsThingInStruckThingList@CCombatActionBase@@QBE_NABVCThingGameObject@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00856F00, 121 bytes (+7 int3 padding), `ret 4`. Self: Ego_r + FableWin (public const).
+// Shape: the struck list (CStrikeEvent::StruckThingList +0x1c, STLport vector<CThingGameObject*>) is searched with an index loop
+//   (`*(begin() + i)`, size re-read each pass); one shared `xor al,al` exit.
+// Port (agent BEH40, the strike-event for_each family): every row-local model (CStrikeEvent, node, iterator, list, functor,
+//   CCombatActionBase) is gone: the full-PDB engine/CCombatActionBase.h branch (FramesRunning +0x1c, StrikeEvents +0xbc, the
+//   CStrikeEvent of FABLE_RETAIL_COMBAT_POSSIBLE_STRIKE) and engine/CCombatActionBase_STLHelpers.h (the const GetPActiveStrikeEvent,
+//   Ego_r 0x008371A0 + FableWin 0x0282BE60, expanded inline as in retail: `FABLE_RETAIL_CCOMBATACTIONBASE_GETPACTIVESTRIKEEVENT_INLINE`).
+// Callee: std::for_each 0x0085A960, spelt as FableWin.pdb 0x0282EE40 (the `_List_const_iterator` instance over the anonymous-
+//   namespace CGetActiveStrikeEventThatIsFirstToFinish; the `?A0x` hash is this TU's) instead of the made-up
+//   `?for_each@@YI?AUCGetActiveStrikeEventThatIsFirstToFinish@@UCStrikeListConstIterator@@0U1@@Z`. `__fastcall` (YI): the functor result through the
+//   hidden pointer in ecx, end (`push ecx` = head) and begin (`push edi` = head->next) pushed after the functor, which is built in
+//   registers (`xor edx,edx`, `mov esi,0F4240h`) and copied into the argument slot by its implicit copy ctor
+//   (`sub esp,0Ch ; mov ebx,esp`); the result is read through the returned pointer (`mov eax,[eax+4]`, GetResult()).
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHING_VIRTUALS
+#define FABLE_RETAIL_CTHINGPHYSICAL_VIRTUALS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_COMBAT_POSSIBLE_STRIKE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_GETPACTIVESTRIKEEVENT_INLINE
+#include "engine/CThingGameObject.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCombatActionBase_STLHelpers.h"
 
 bool CCombatActionBase::IsThingInStruckThingList(const CThingGameObject& thing) const
 {
-    CGetActiveStrikeEventThatIsFirstToFinish finder(FramesRunning);
-    CStrikeEvent* event = for_each(StrikeEvents.begin(), StrikeEvents.end(), finder).PBestStrikeEvent;
-    if (event) {
-        for (unsigned int i = 0; i < event->StruckThingList.size(); ++i)
-            if (event->StruckThingList[i] == &thing)
+    const CStrikeEvent* pstrike_event = GetPActiveStrikeEvent();
+    if (pstrike_event) {
+        for (unsigned int i = 0; i < pstrike_event->StruckThingList.size(); ++i)
+            if (pstrike_event->StruckThingList[i] == &thing)
                 return true;
     }
     return false;

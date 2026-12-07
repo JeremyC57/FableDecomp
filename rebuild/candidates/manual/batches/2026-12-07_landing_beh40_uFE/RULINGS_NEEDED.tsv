@@ -1,0 +1,4 @@
+question	rows blocked	default
+The for_each twin 0x0085A9C0 (FableWin 0x0282EFA0 _List_iterator<_List_val<..> > spelling) cannot be declared while stlport/fable_containers.h owns std::_List_iterator with two parameters. Grant a change to the shared STLport model (HEADER_REQUESTS line 1), or accept the twin + 0x00856E50 on a row-local spelling outside std?	0085a9c0 00856e50	hold until the header is granted
+uFE adds no binding line per new ?A0x token (the PDB for_each spelling is already bound, witness 0x00857D10; tokens differ per build path and merge by the anonymous-namespace rule). Accept, or add one line per emitter as uWT did?	00856f80 00856f00 00856fe0 00857070 008570d0 00857150 (uFE)	accept (no add)
+uSS ports 0x0096E610, which three T3_PORT_QUEUE lines (nf319, nf322, nF325) name as a skipped body port. Set them aside for pre / land (as landing beh37 ruling 1) and retire them once uSS lands?	0096e610 (uSS)	set aside and retire (the run is that port)

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	00857d10	008cbcf0	HP26 slot witness: ??_7CCreatureAction_SummonerSummonInto@@6B@ slot 43 emitted by landed row 008cbcf0 (self; target agree_pdb)
+add	?FinishAction@CCreatureAction_SummonerSummonInto@@UAEXXZ	008cb060	008cbcf0	HP26 slot witness: ??_7CCreatureAction_SummonerSummonInto@@6B@ slot 4 emitted by landed row 008cbcf0 (self; target agree_pdb)
+add	?Clone@CCreatureAction_SummonerSummonInto@@UBEPAVCCreatureActionBase@@XZ	008cc540	008cbcf0	HP26 slot witness: ??_7CCreatureAction_SummonerSummonInto@@6B@ slot 11 emitted by landed row 008cbcf0 (self; target agree_pdb)

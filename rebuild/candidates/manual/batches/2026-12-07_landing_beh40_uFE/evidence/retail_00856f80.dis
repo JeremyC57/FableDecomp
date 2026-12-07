@@ -1,0 +1,36 @@
+856f80:	mov    eax,DWORD PTR [ecx+0x1c]
+856f83:	mov    ecx,DWORD PTR [ecx+0xbc]
+856f89:	sub    esp,0xc
+856f8c:	push   ebx
+856f8d:	push   esi
+856f8e:	push   edi
+856f8f:	mov    edi,DWORD PTR [ecx]
+856f91:	sub    esp,0xc
+856f94:	mov    ebx,esp
+856f96:	mov    DWORD PTR [ebx],eax
+856f98:	xor    edx,edx
+856f9a:	push   ecx
+856f9b:	mov    DWORD PTR [ebx+0x4],edx
+856f9e:	mov    esi,0xf4240
+856fa3:	push   edi
+856fa4:	lea    ecx,[esp+0x20]
+856fa8:	mov    DWORD PTR [ebx+0x8],esi
+856fab:	call   0x85a960
+856fb0:	mov    eax,DWORD PTR [eax+0x4]
+856fb3:	test   eax,eax
+856fb5:	je     0x856fcb
+856fb7:	mov    eax,DWORD PTR [eax+0x8]
+856fba:	cmp    eax,DWORD PTR [esp+0x1c]
+856fbe:	jne    0x856fcb
+856fc0:	mov    al,0x1
+856fc2:	pop    edi
+856fc3:	pop    esi
+856fc4:	pop    ebx
+856fc5:	add    esp,0xc
+856fc8:	ret    0x4
+856fcb:	pop    edi
+856fcc:	pop    esi
+856fcd:	xor    al,al
+856fcf:	pop    ebx
+856fd0:	add    esp,0xc
+856fd3:	ret    0x4

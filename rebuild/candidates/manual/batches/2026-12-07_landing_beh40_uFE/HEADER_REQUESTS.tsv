@@ -1,0 +1,2 @@
+header	set	opt-in	rows	note
+stlport/fable_containers.h (or a sibling) -- a way to spell Dinkumware std::_List_iterator<std::_List_val<T,A> > (one parameter, class) next to STLport std::_List_iterator<_Tp,_Traits>	neither (shared STLport header)	e.g. rename the STLport model into its real STLport namespace / a macro-guarded alias, or a ruling that the twin keeps a row-local spelling	0085a9c0 00856e50	request only; nothing edited

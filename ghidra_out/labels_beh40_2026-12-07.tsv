@@ -1,0 +1,11 @@
+address	name	evidence
+00856f00	CCombatActionBase::IsThingInStruckThingList	Landed self (PDB), landing_beh40_uFE
+00856f80	CCombatActionBase::IsStrikeEvent	Landed self (PDB), landing_beh40_uFE
+00856fe0	CCombatActionBase::IsStrikeEventActive	Landed self (PDB), landing_beh40_uFE
+00857070	CCombatActionBase::GetWeaponUsedInStrikeAction	Landed self (PDB), landing_beh40_uFE
+008570d0	CCombatActionBase::GetStrikeEventHelperName	Landed self (PDB), landing_beh40_uFE
+00857150	CCombatActionBase::IsActionWithStrikeEventHelperName	Landed self (PDB), landing_beh40_uFE
+00857d10	CCombatActionBase::GetWeaponTrailUsedInStrikeAction	Landed self (PDB), landing_beh40_uFE
+0085a960	std::for_each	Landed self (FableWin spelling, one PDB set; anonymous-namespace prefix), landing_beh40_uFE
+008cbcf0	CCreatureAction_SummonerSummonInto::CCreatureAction_SummonerSummonInto	Landed self (PDB), landing_beh40_uSS
+0096e610	CAIStateGroup_SummonerSummon::Update	Landed self (PDB), landing_beh40_uSS

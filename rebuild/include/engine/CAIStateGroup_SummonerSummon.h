@@ -28,7 +28,13 @@ public:
     virtual bool IsRunnable();                                            // slot 11 0x0096E540 ?IsRunnable@CAIStateGroup_SummonerSummon@@UAE_NXZ
     virtual void Update();                                                // slot 12 0x0096E610 ?Update@CAIStateGroup_SummonerSummon@@UAEXXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERSUMMON_UPDATE
+    // Add-only opt-in (agent BEH40, uSS: row 0x0096E610 Update): the member's real type (Ego_r struct_layouts
+    // CIntelligentPointer<CThing> PTarget +0x14), same 8 bytes; the includer includes engine/CIntelligentPointer.h first.
+    CIntelligentPointer<CThing> PTarget;                     // +0x14
+#else
     unsigned char PTarget[0x8];                              // +0x14 CIntelligentPointer<CThing>
+#endif
 #ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERSUMMON_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x00902D5B CAIStateGroup_SummonerSummon::Alloc, which tail-jumps to it): the out-of-line default
     // constructor 0x00901E85 ??0CAIStateGroup_SummonerSummon@@QAE@XZ (Ego_r.pdb + FableWin.pdb; public); Alloc itself comes from

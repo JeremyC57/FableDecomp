@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008cbcf0   RELOCATION_MATCH PASS   CCreatureAction_SummonerSummonInto
+0096e610   RELOCATION_MATCH PASS   Update
+
+WINS: 2
+  008cbcf0 RELOCATION_MATCH CCreatureAction_SummonerSummonInto::??0CCreatureAction_SummonerSummonInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  0096e610 RELOCATION_MATCH CAIStateGroup_SummonerSummon::?Update@CAIStateGroup_SummonerSummon@@UAEXXZ

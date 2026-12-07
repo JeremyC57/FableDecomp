@@ -1,0 +1,35 @@
+85a960:	mov    eax,DWORD PTR [esp+0x8]
+85a964:	push   ebx
+85a965:	mov    ebx,DWORD PTR [esp+0x18]
+85a969:	push   ebp
+85a96a:	mov    ebp,DWORD PTR [esp+0x14]
+85a96e:	push   edi
+85a96f:	mov    edi,DWORD PTR [esp+0x10]
+85a973:	cmp    edi,eax
+85a975:	mov    eax,DWORD PTR [esp+0x1c]
+85a979:	je     0x85a9a0
+85a97b:	push   esi
+85a97c:	lea    esp,[esp+0x0]
+85a980:	mov    edx,DWORD PTR [edi+0x8]
+85a983:	cmp    ebp,DWORD PTR [edx+0xc]
+85a986:	jl     0x85a997
+85a988:	mov    esi,DWORD PTR [edx+0x10]
+85a98b:	cmp    ebp,esi
+85a98d:	jg     0x85a997
+85a98f:	cmp    esi,ebx
+85a991:	jge    0x85a997
+85a993:	mov    eax,edx
+85a995:	mov    ebx,esi
+85a997:	mov    edi,DWORD PTR [edi]
+85a999:	cmp    edi,DWORD PTR [esp+0x18]
+85a99d:	jne    0x85a980
+85a99f:	pop    esi
+85a9a0:	mov    edx,ecx
+85a9a2:	mov    DWORD PTR [edx],ebp
+85a9a4:	pop    edi
+85a9a5:	mov    DWORD PTR [edx+0x4],eax
+85a9a8:	pop    ebp
+85a9a9:	mov    DWORD PTR [edx+0x8],ebx
+85a9ac:	mov    eax,ecx
+85a9ae:	pop    ebx
+85a9af:	ret    0x14

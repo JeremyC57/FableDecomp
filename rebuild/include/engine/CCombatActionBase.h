@@ -17,6 +17,11 @@ public:
     long StrikeEventIndex, StartFrame, EndFrame;
     CIntelligentPointer<const CThing> PWeapon;
     std::vector<CThingGameObject*> StruckThingList;
+#ifdef FABLE_RETAIL_COMBAT_STRIKE_EVENT_ISACTIVE
+    // Add-only opt-in (agent BEH40, the strike-event for_each family): ?IsActive@CStrikeEvent@CCombatActionBase@@QBE_NJ@Z (Ego_r
+    // 0x008362B0 + FableWin 0x02823490; public const, inline in retail: expanded in the for_each COMDATs 0x0085A960 / 0x0085A9C0).
+    bool IsActive(long frame) const { return frame >= StartFrame && frame <= EndFrame; }
+#endif
  };
  FABLE_STATIC_ASSERT_AT(711, offsetof(CStrikeEvent, StruckThingList)==0x1c);
 #endif

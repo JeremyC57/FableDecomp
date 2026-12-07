@@ -12,7 +12,8 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 663 new tier-1 / 1b rows and 513 respells / ports (latest: DEF33's
+- **Landed so far (2026-12-06):** 663 new tier-1 / 1b rows and 523 respells / ports (latest: BEH40's
+  for_each family on the new CCombatActionBase_STLHelpers.h and the SummonerSummon ctor / Update (T3 x3 closed); DEF33's
   CTCHeroExperience ctor / implicit dtor unit under R-LINKORDER-1 (three DEBT copies) and two slot owners; BEH39's
   AIAction_CombatPerformActionAndWait port and four pool Allocs (MazeTutorialBattleRespondToLightning, HoverHornetQueenTakeDamage,
   ThrowLogsOnFire, VersusRockTroll); DEF32's
@@ -56,12 +57,12 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   closed; BEH19's 0x00835AA0 CThingDeadCreature::CreateFromDef (rsC held for its
   binder cascade); DEF15's COpinionReactionManagerDef::Transfer
   nf311 binder port with its two TransferMap owners, six nf311 lines closed, `batches/2026-12-06_landing_def15_*`; before it BEH18's CThing
-  slot 15). Unlanded pool rows: BEH 57, tier-1b 71 (mostly quest scripts + 6 CWorld), other 1. Known functions 58,188 / 58,513; original catalog unchanged; agree_pdb 33,713. vtgate2 is `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
+  slot 15). Unlanded pool rows: BEH 57, tier-1b 71 (mostly quest scripts + 6 CWorld), other 1. Known functions 58,188 / 58,513; original catalog unchanged; agree_pdb 33,715. vtgate2 is `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
   0x013B86E6 global). COMDAT identity proofs use `coordinator/symeq.py`.
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
 - **Running:** DEF34 (brief `BRIEF_DEF34.md`): CTCHeroExperience::OnInitialActivate (list resize opt-in), the vector selves, 0x0056FC5D / 0x006D8AD0, campaign runs 4-5.
-  BEH40 (brief `BRIEF_BEH40.md`): the for_each family on a new shared header, the 0x0097DA40 / 0x00859A20 binders, SetKiller + OnDie, then the pool (57).
+  BEH41 (brief `BRIEF_BEH41.md`): the SummonerSummonInto family, the five 0x0097DA40 forms, SetKiller + OnDie, then the pool (57).
 - **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,
   relocations included, to one a landed object already carries (RN-DEF6-1, RN-DEF3-4, RN-DEF4-2); a leaf-referenced NEQ copy holds a row
   even for a spelling-only change (RN-W2B-1, RN-DEF3-1, RN-DEF4-1). land_check `land` writes rows before TABLE_CHANGES (GOTCHAS). Every `??_7` a row emits, base vftables

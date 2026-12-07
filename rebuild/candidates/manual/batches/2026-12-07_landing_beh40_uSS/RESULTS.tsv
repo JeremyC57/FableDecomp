@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+008cbcf0	ACCEPT	??0CCreatureAction_SummonerSummonInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_SummonerSummonInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	port+respell (BEH40 uSS: SummonerSummonInto ctor + SummonerSummon::Update, a 0x0097DA40 binder); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0096e610	ACCEPT	?Update@CAIStateGroup_SummonerSummon_Methods@@QAEXXZ	?Update@CAIStateGroup_SummonerSummon@@UAEXXZ	port+respell (BEH40 uSS: SummonerSummonInto ctor + SummonerSummon::Update, a 0x0097DA40 binder); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

@@ -1,0 +1,4 @@
+source	address	unit	reason
+nf319	0x0096E610	port	0096e610 skipped-port ?Update@CAIStateGroup_SummonerSummon@@UAEXXZ census (NF299 Q4 form, evidence/flat_census.tsv; 1-in-10 sample opened, NOTES): engine/<X>.h has only the flat model (`void* __vftable` member, no `virtu
+nf322	0x0096E610	port	0096e610 skipped-port ?Update@CAIStateGroup_SummonerSummon@@UAEXXZ mvrow KEEP_ALIAS: local CAIStateGroupBase / CCombatActionBase models and alias accessors (body port)
+nF325	0x0096E610	port	0096e610 skipped-port ?Update@CAIStateGroup_SummonerSummon@@UAEXXZ NF325 order 9 (carry-over, untouched): a body / callee / other-class port that NF322 rulings Q1-Q3 do not cover; NF322 reason: mvrow KEEP_ALIAS: local CAIS

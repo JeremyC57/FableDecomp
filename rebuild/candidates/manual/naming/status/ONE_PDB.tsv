@@ -2083,8 +2083,8 @@ address	set	witnessed_by_other_row	symbol
 006d61b0	fablewin	n	??_GCBrainOutput@@QAEPAXI@Z
 006d93a0	fablewin	n	?Release@?$CDefPointer@$$CBVCHeroExperienceDef@@@@QAEXXZ
 006da000	fablewin	n	??1?$CDefPointer@$$CBVCHeroExperienceDef@@@@QAE@XZ
-006db540	fablewin	n	?HasFrameUpdate@CTCHeroExperience@@UBE_NXZ
-006db550	fablewin	n	?IsComponentSerialisable@CTCHeroExperience@@UBE_NXZ
+006db540	fablewin	y	?HasFrameUpdate@CTCHeroExperience@@UBE_NXZ
+006db550	fablewin	y	?IsComponentSerialisable@CTCHeroExperience@@UBE_NXZ
 006dbfe0	fablewin	n	??0?$CPersistTraits@VCComboMultiplierData@@@@QAE@XZ
 006dc020	fablewin	n	??1?$CPersistTraits@VCComboMultiplierData@@@@QAE@XZ
 006dc1b0	fablewin	n	??0?$CPersistTraits@VCHeroStatIncreaseData@@@@QAE@XZ

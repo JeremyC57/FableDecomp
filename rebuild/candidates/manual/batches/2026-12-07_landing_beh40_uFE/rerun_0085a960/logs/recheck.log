@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0085a960   MATCH            PASS   for_each
+
+WINS: 1
+  0085a960 MATCH std::??$for_each@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x

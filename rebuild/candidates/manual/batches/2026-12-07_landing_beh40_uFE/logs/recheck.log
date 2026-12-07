@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00856f00   RELOCATION_MATCH PASS   IsThingInStruckThingList
+00856f80   RELOCATION_MATCH PASS   IsStrikeEvent
+00856fe0   RELOCATION_MATCH PASS   IsStrikeEventActive
+00857070   RELOCATION_MATCH PASS   GetWeaponUsedInStrikeAction
+008570d0   RELOCATION_MATCH PASS   GetStrikeEventHelperName
+00857150   RELOCATION_MATCH PASS   IsActionWithStrikeEventHelperName
+00857d10   RELOCATION_MATCH PASS   GetWeaponTrailUsedInStrikeAction
+0085a960   MATCH            PASS   for_each
+
+WINS: 8
+  00856f00 RELOCATION_MATCH CCombatActionBase::?IsThingInStruckThingList@CCombatActionBase@@QBE_NABVCThingGameObject@@@Z
+  00856f80 RELOCATION_MATCH CCombatActionBase::?IsStrikeEvent@CCombatActionBase@@UBE_NJ@Z
+  00856fe0 RELOCATION_MATCH CCombatActionBase::?IsStrikeEventActive@CCombatActionBase@@UBE_NXZ
+  00857070 RELOCATION_MATCH CCombatActionBase::?GetWeaponUsedInStrikeAction@CCombatActionBase@@QBEPAVCThing@@XZ
+  008570d0 RELOCATION_MATCH CCombatActionBase::?GetStrikeEventHelperName@CCombatActionBase@@UBE?AVCCharString@@XZ
+  00857150 RELOCATION_MATCH CCombatActionBase::?IsActionWithStrikeEventHelperName@CCombatActionBase@@MBE_NXZ
+  00857d10 RELOCATION_MATCH CCombatActionBase::?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z
+  0085a960 MATCH std::??$for_each@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0xad05d24c@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0xad05d24c@@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@0@0V12@@Z

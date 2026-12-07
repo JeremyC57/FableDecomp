@@ -12,13 +12,10 @@
 //   the functor result through the hidden pointer in ecx, both iterators and the functor pushed. CBaseIntelligentPointer::GetPItem
 //   0x00A01B50; CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound 0x0040F020 (the inline CThing::GetTC, non-const: retail calls the
 //   non-const LowerBound, so the weapon is used through a non-const CThing*).
-// Functor (FableWin.pdb 0x0282BF40 ctor `(long)`, 0x0282BF80 GetResult `QBEPBV..CStrikeEvent`, 0x0282FD70 operator() taking
-//   `const CCountedPointer<CStrikeEvent>&`; Ego_r struct_layouts: CurrentFrame +0, PBestStrikeEvent +4, SmallestEndFrame +8, 12
-//   bytes): initial SmallestEndFrame 1000000 (`mov esi,0F4240h`, as the landed sibling 0x00856F80); the IMPLICIT copy constructor
-//   (the temporary is built in registers and copied into the argument slot `sub esp,0Ch ; mov ebx,esp`). operator() is expanded
-//   only inside the for_each COMDAT: declared here.
-// Iterator: FableWin's `std::_List_const_iterator<std::_List_val<T,allocator<T> > >` (one node pointer) is declared here as the
-//   template-argument spelling of the call only; it is built from the shared STLport list's begin() / end() node.
+// Functor / iterator (agent BEH40): the uWT row-local `std::_List_val` / `std::_List_const_iterator` models and the
+//   anonymous-namespace CGetActiveStrikeEventThatIsFirstToFinish (FableWin.pdb 0x0282BF40 ctor `(long)`, 0x0282BF80 GetResult,
+//   0x0282FD70 operator(); Ego_r struct_layouts CurrentFrame +0, PBestStrikeEvent +4, SmallestEndFrame +8) moved verbatim onto the
+//   shared engine/CCombatActionBase_STLHelpers.h (landing beh38 ruling 1, landing beh39 ruling 3); the call is unchanged.
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCLASS
@@ -42,35 +39,8 @@
 #define FABLE_RETAIL_COMBAT_POSSIBLE_STRIKE
 #include "engine/CThingGameObject.h"
 #include "engine/CThingCreatureBase.h"
-#include "engine/CCombatActionBase.h"
+#include "engine/CCombatActionBase_STLHelpers.h"
 class CTCWeaponTrail;
-
-namespace std {
-template <class _Ty, class _Alloc> class _List_val;
-template <class _Mylist> class _List_const_iterator {
-public:
-    _List_const_iterator(_List_node_base* node) : _Ptr(node) { }
-    _List_node_base* _Ptr;
-};
-template <class _InIt, class _Fn1> _Fn1 FABLE_FASTCALL for_each(_InIt first, _InIt last, _Fn1 func);   // 0x0085A960
-}
-
-namespace {
-class CGetActiveStrikeEventThatIsFirstToFinish {
-public:
-    CGetActiveStrikeEventThatIsFirstToFinish(long current_frame)
-        : CurrentFrame(current_frame), PBestStrikeEvent(0), SmallestEndFrame(1000000) { }
-    void operator()(const CCountedPointer<CCombatActionBase::CStrikeEvent>& strike_event);
-    const CCombatActionBase::CStrikeEvent* GetResult() const { return PBestStrikeEvent; }
-private:
-    long CurrentFrame;                                      // +0x00
-    CCombatActionBase::CStrikeEvent* PBestStrikeEvent;      // +0x04
-    long SmallestEndFrame;                                  // +0x08
-};
-}
-
-typedef std::_List_const_iterator<std::_List_val<CCountedPointer<CCombatActionBase::CStrikeEvent>,
-    std::allocator<CCountedPointer<CCombatActionBase::CStrikeEvent> > > > CStrikeEventConstIterator;
 
 CTCWeaponTrail* CCombatActionBase::GetWeaponTrailUsedInStrikeAction(long& strike_event_index) const
 {

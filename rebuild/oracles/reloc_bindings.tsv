@@ -2819,7 +2819,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCreatureAction_BlockCounter@@6B@	01276324	00855df0
 ??0CCreatureAction_BlockRespond@@QAE@ABV0@@Z	00855e80	00855e50
 ?GetTotalTimeSeconds@CAnimation@@QBEMXZ	00a23ce0	00856dd0
-?for_each@@YI?AUCGetActiveStrikeEventThatIsFirstToFinish@@UCStrikeEventIterator@@0U1@@Z	0085a960	00856f80
 ?GetFrameUpdateTime@CCreatureActionBase@@MBEMXZ	00692bc0	008571c0
 ?GetSpeedVariation@CAnimationEntry@@QAE?AUCSpeedVariationHandle@@XZ	0085ad30	008571c0
 ?ResetCombatState@CCombatActionBase@@QAEXXZ	008561c0	00857520
@@ -7103,7 +7102,6 @@ __imp__VirtualFree@12	0143fd40	00caa3c0
 ?AnimHasEmbeddedEvent@CManager@@QAE_NJJ@Z	006f90d0	006f9790
 ?GetEmbeddedEventFrame@CManager@@QAEMJJ@Z	006f9130	006f9790
 ?GetEventFrame@CManager@@QAEMJJ@Z	006f96c0	006f9790
-?for_each@@YI?AUCGetActiveStrikeEventThatIsFirstToFinish@@UCStrikeListConstIterator@@0U1@@Z	0085a960	00856f00
 ??_7COrbitGame@NCameraModes@@6B@	0125c6dc	00699a50
 __imp__DispatchMessageW@4	01440368	009a4f20
 __imp__PeekMessageW@20	01440370	009a4f20
@@ -14362,8 +14360,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_PickUpThingAtTable@@QAE@ABV0@@Z	0084c9a0	009680d0
 ?WaitForMessage@CAIStateGroup_TavernKeeper@@QAEJJABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@PAPAVCMessageEvent@@@Z	00969760	009683a0
 ??0CCreatureAction_WhisperLand@@QAE@PAVCThingCreatureBase@@@Z	008ccbd0	0096af60
-??0CCreatureAction_SummonerSummonInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008cbcf0	0096e610
-?AIAction_CombatPerformActionAndWait@CAIStateGroup_SummonerSummon_Methods@@QAEJPAVCCombatActionBase@@_N@Z	0097da40	0096e610
+??0CCreatureAction_SummonerSummonInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008cbcf0	0096e610
 ?GetPFirstThingInRoughArea@CThingSearchTools@@QAE_NABVC2DBoxI@@ABUCThingFilter_IsDeadSpouse@@PAPAVCThing@@@Z	0096f260	0096f180
 ?SaySpeech@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@K@Z	008afc40	00970610
 ?GetPPlayerManager@CAIStateGroup_JackOfBladesBase@@QAEPAVCPlayerManager@@XZ	008fcf90	00972280
@@ -41369,3 +41366,6 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?GetClassTypeName@CTCHeroExperience@@UBE?AVCCharString@@XZ	006db520	006d7170
 ?HasFrameUpdate@CTCHeroExperience@@UBE_NXZ	006db540	006d7170
 ?IsComponentSerialisable@CTCHeroExperience@@UBE_NXZ	006db550	006d7170
+?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	00857d10	008cbcf0
+?FinishAction@CCreatureAction_SummonerSummonInto@@UAEXXZ	008cb060	008cbcf0
+?Clone@CCreatureAction_SummonerSummonInto@@UBEPAVCCreatureActionBase@@XZ	008cc540	008cbcf0

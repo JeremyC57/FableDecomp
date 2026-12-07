@@ -1,0 +1,35 @@
+96e610:	sub    esp,0x114
+96e616:	push   esi
+96e617:	mov    esi,ecx
+96e619:	push   edi
+96e61a:	lea    edi,[esi+0x14]
+96e61d:	mov    ecx,edi
+96e61f:	call   0xa01b50
+96e624:	test   eax,eax
+96e626:	je     0x96e665
+96e628:	mov    ecx,edi
+96e62a:	call   0xa01b50
+96e62f:	test   BYTE PTR [eax+0x91],0x1
+96e636:	jne    0x96e665
+96e638:	mov    eax,DWORD PTR [esi+0x4]
+96e63b:	push   ebx
+96e63c:	mov    ebx,DWORD PTR [eax+0x18]
+96e63f:	push   0x0
+96e641:	mov    ecx,edi
+96e643:	call   0xa01b50
+96e648:	push   eax
+96e649:	push   ebx
+96e64a:	lea    ecx,[esp+0x18]
+96e64e:	call   0x8cbcf0
+96e653:	push   eax
+96e654:	mov    ecx,esi
+96e656:	call   0x97da40
+96e65b:	lea    ecx,[esp+0xc]
+96e65f:	call   0x62e900
+96e664:	pop    ebx
+96e665:	mov    ecx,esi
+96e667:	call   0x8fcf40
+96e66c:	pop    edi
+96e66d:	pop    esi
+96e66e:	add    esp,0x114
+96e674:	ret

@@ -1,0 +1,33 @@
+857070:	mov    eax,DWORD PTR [ecx+0x1c]
+857073:	mov    ecx,DWORD PTR [ecx+0xbc]
+857079:	sub    esp,0xc
+85707c:	push   ebx
+85707d:	push   esi
+85707e:	push   edi
+85707f:	mov    edi,DWORD PTR [ecx]
+857081:	sub    esp,0xc
+857084:	mov    ebx,esp
+857086:	mov    DWORD PTR [ebx],eax
+857088:	xor    edx,edx
+85708a:	push   ecx
+85708b:	mov    DWORD PTR [ebx+0x4],edx
+85708e:	mov    esi,0xf4240
+857093:	push   edi
+857094:	lea    ecx,[esp+0x20]
+857098:	mov    DWORD PTR [ebx+0x8],esi
+85709b:	call   0x85a960
+8570a0:	mov    eax,DWORD PTR [eax+0x4]
+8570a3:	test   eax,eax
+8570a5:	je     0x8570bc
+8570a7:	lea    ecx,[eax+0x14]
+8570aa:	call   0xa01b50
+8570af:	test   eax,eax
+8570b1:	je     0x8570bc
+8570b3:	test   BYTE PTR [eax+0x91],0x1
+8570ba:	je     0x8570be
+8570bc:	xor    eax,eax
+8570be:	pop    edi
+8570bf:	pop    esi
+8570c0:	pop    ebx
+8570c1:	add    esp,0xc
+8570c4:	ret

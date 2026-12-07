@@ -12788,7 +12788,7 @@ address	symbol	status	leaf_given
 00856dd0	?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ	RELOCATION_MATCH	?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ
 00856e50	?GetPActiveStrikeEvent@CCombatActionBase@@IAEPAVCStrikeEvent@1@XZ	RELOCATION_MATCH	?GetPActiveStrikeEvent@CCombatActionBase@@
 00856ea0	?GetDamageMultiplier@CCombatActionBase@@UBEMXZ	RELOCATION_MATCH	?GetDamageMultiplier@CCombatActionBase@@UBEMXZ
-00856f00	?IsThingInStruckThingList@CCombatActionBase@@QBE_NABVCThingGameObject@@@Z	RELOCATION_MATCH	IsThingInStruckThingList
+00856f00	?IsThingInStruckThingList@CCombatActionBase@@QBE_NABVCThingGameObject@@@Z	RELOCATION_MATCH	?IsThingInStruckThingList@CCombatActionBase@@QBE_NABVCThingGameObject@@@Z
 00856f80	?IsStrikeEvent@CCombatActionBase@@UBE_NJ@Z	RELOCATION_MATCH	?IsStrikeEvent@CCombatActionBase@@UBE_NJ@Z
 00856fe0	?IsStrikeEventActive@CCombatActionBase@@UBE_NXZ	RELOCATION_MATCH	?IsStrikeEventActive@CCombatActionBase@@UBE_NXZ
 00857030	?IsStrikeEventFinishedBeingActive@CCombatActionBase@@UBE_NXZ	MATCH	?IsStrikeEventFinishedBeingActive@CCombatActionBase@@UBE_NXZ
@@ -12821,7 +12821,7 @@ address	symbol	status	leaf_given
 0085a7d0	??_GCEventBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 0085a840	??0CCountedPointer_0085a5a0@@QAE@PAX@Z	RELOCATION_MATCH	??0?$CCountedPointer@
 0085a8d0	??1?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCMeleeCombatKnockdownEffects@@@@QAE@XZ
-0085a960	??$for_each@V?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@VCGetActiveStrikeEventThatIsFirstToFinish@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@@V?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@0V1@@Z	MATCH	for_each
+0085a960	??$for_each@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x8c15ceaa@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0x8c15ceaa@@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@0@0V12@@Z	MATCH	??$for_each@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x
 0085a9c0	??$for_each@V?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@VCGetActiveStrikeEventThatIsFirstToFinish@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@@V?$CListIterator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@@0V1@@Z	MATCH	for_each
 0085ab00	?AssignTarget_0085ab00@CClass_0085ab00@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	SetAttacker
 0085ab50	??0list_T_0x8_0085ab50@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_0085ab50@std@@
@@ -14850,7 +14850,7 @@ address	symbol	status	leaf_given
 008cb780	?PerformAction@CCreatureAction_SummonerSheatheWeapon@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_SummonerSheatheWeapon@@UAEXXZ
 008cbb90	?Initialise@CCreatureAction_SummonerFlameSlice@@UAEXXZ	RELOCATION_MATCH	Initialise
 008cbca0	??0CCreatureAction_SummonerFlameSlice@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_SummonerFlameSlice@
-008cbcf0	??0CCreatureAction_SummonerSummonInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_SummonerSummonInto@
+008cbcf0	??0CCreatureAction_SummonerSummonInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_SummonerSummonInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 008cbd50	??0CCreatureAction_SummonerSummonOutOf@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_SummonerSummonOutOf@@QAE@AAVCThingCreatureBase@@@Z
 008cbd90	??0CCreatureAction_SummonerLightningOrbInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	RELOCATION_MATCH	??0CCreatureAction_SummonerLightningOrbInto@
 008cbea0	??0CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_SummonerLightningOrbOutOfGroundSmash@
@@ -29287,3 +29287,5 @@ address	symbol	status	leaf_given
 008ffe58	?Alloc@CAIStateGroup_ThrowLogsOnFire@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_ThrowLogsOnFire@@SIPAVCAIStateGroupBase@@XZ
 00902e75	?Alloc@CAIStateGroup_VersusRockTroll@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_VersusRockTroll@@SIPAVCAIStateGroupBase@@XZ
 006d7170	??0CTCHeroExperience@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCHeroExperience@@QAE@AAVCThing@@@Z
+00857070	?GetWeaponUsedInStrikeAction@CCombatActionBase@@QBEPAVCThing@@XZ	RELOCATION_MATCH	?GetWeaponUsedInStrikeAction@CCombatActionBase@@QBEPAVCThing@@XZ
+0096e610	?Update@CAIStateGroup_SummonerSummon@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_SummonerSummon@@UAEXXZ

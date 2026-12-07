@@ -1,62 +1,44 @@
-// std::for_each(std::list<CCountedPointer<CCombatActionBase::CStrikeEvent> >::const_iterator first, std::list<CCountedPointer<CCombatActionBase::CStrikeEvent> >::const_iterator last, CGetActiveStrikeEventThatIsFirstToFinish f) -- among the strike events active on a frame, keeps the one that ends first
-// Leaf: for_each
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0085A960, 82 bytes (+ padding), `ret 14h`. 8 callers in CCombatActionBase (e.g. 0x00856E3B);
-// 0x0085A9C0 is a byte-identical instantiation.
-// SGI/STLport `for_each` over a VC6-era Dinkumware list (node {next, prev, value}); the iterator is a one-pointer class with a user copy ctor, so `__fastcall` passes it on the stack and only the hidden functor pointer is in ecx.
-// Shape: the active test is an inline CStrikeEvent::IsActiveOnFrame(frame) member -- written inline in the functor VC swaps
-// edx/esi (event pointer in esi, end frame in edx); through the member the event stays in edx and the end frame in esi as retail.
-template <class T> struct SListNode {             // VC6-era Dinkumware list node
-    SListNode* next;                              // +0x00
-    SListNode* prev;                              // +0x04
-    T value;                                      // +0x08
-};
-template <class T> class CListIterator {          // list<T>::const_iterator: one node pointer with a user copy ctor
-public:
-    SListNode<T>* m_node;
-    CListIterator(SListNode<T>* node) : m_node(node) {}
-    CListIterator(const CListIterator& o) : m_node(o.m_node) {}
-    T& operator*() const { return m_node->value; }
-    CListIterator& operator++() { m_node = m_node->next; return *this; }
-    bool operator!=(const CListIterator& o) const { return m_node != o.m_node; }
-};
-template <class T> class CCountedPointer {
-public:
-    T* m_pObject;                                 // +0x00
-    void* m_pInfo;                                // +0x04
-    T* operator->() const { return m_pObject; }
-    T* GetPtr() const { return m_pObject; }
-};
-namespace std {
-template <class InputIter, class Function>
-Function __fastcall for_each(InputIter first, InputIter last, Function f)
-{
-    for ( ; first != last; ++first)
-        f(*first);
-    return f;
-}
-}
-class CCombatActionBase {
-public:
-    class CStrikeEvent {
-    public:
-        unsigned char _pad[0xc];
-        long m_startFrame;                        // +0x0C
-        long m_endFrame;                          // +0x10
-        bool IsActiveOnFrame(long frame) const { return frame >= m_startFrame && frame <= m_endFrame; }
-    };
-};
-class CGetActiveStrikeEventThatIsFirstToFinish {
-public:
-    long m_frame;                                 // +0x00
-    const CCombatActionBase::CStrikeEvent* m_pBest;   // +0x04
-    long m_bestEndFrame;                          // +0x08
-    CGetActiveStrikeEventThatIsFirstToFinish(long frame) : m_frame(frame), m_pBest(0), m_bestEndFrame(0x7fffffff) {}
-    void operator()(const CCountedPointer<CCombatActionBase::CStrikeEvent>& ev)
-    {
-        if (ev->IsActiveOnFrame(m_frame) && ev->m_endFrame < m_bestEndFrame) {
-            m_pBest = ev.GetPtr();
-            m_bestEndFrame = ev->m_endFrame;
-        }
-    }
-};
-template CGetActiveStrikeEventThatIsFirstToFinish __fastcall std::for_each(CListIterator<CCountedPointer<CCombatActionBase::CStrikeEvent> >, CListIterator<CCountedPointer<CCombatActionBase::CStrikeEvent> >, CGetActiveStrikeEventThatIsFirstToFinish);
+// std::for_each(_List_const_iterator first, _List_const_iterator last, CGetActiveStrikeEventThatIsFirstToFinish func) over
+//   CCombatActionBase::StrikeEvents -- among the strike events active on the functor's frame, keeps the one that ends first.
+// Leaf: ??$for_each@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0085A960, 82 bytes (+ padding), `__fastcall` (YI) `ret 14h`: the functor result through the
+//   hidden pointer in ecx, both iterators and the 12-byte functor on the stack. Callers: the const CCombatActionBase strike-event
+//   queries (0x00856E10, 0x00856F00, 0x00856F80, 0x00856FE0, 0x00857070, 0x008570D0, 0x00857150, 0x00857D10).
+// Self: FableWin.pdb 0x0282EE40 (one PDB for this spelling; Ego_r 0x0083AD80 names the `_For_each` /
+//   `_List_unchecked_const_iterator` form of the same instance). The `?A0x` hash is per TU (retail ad05d24c).
+// Port (agent BEH40): the row-local SListNode / CListIterator / CCountedPointer / CStrikeEvent / functor models are gone. The
+//   iterator, functor and for_each declaration are engine/CCombatActionBase_STLHelpers.h; the for_each body is STLport's
+//   (stlport/fable_algorithm.h FABLE_RETAIL_STLP_FOR_EACH_BODY); operator() is the functor's (FABLE_RETAIL_STRIKE_EVENT_FOR_EACH_BODY)
+//   on CStrikeEvent::IsActive (Ego_r 0x008362B0 + FableWin 0x02823490, CCombatActionBase.h FABLE_RETAIL_COMBAT_STRIKE_EVENT_ISACTIVE):
+//   through the member the event stays in edx and the end frame in esi, as retail.
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHING_VIRTUALS
+#define FABLE_RETAIL_CTHINGPHYSICAL_VIRTUALS
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_COMBAT_POSSIBLE_STRIKE
+#define FABLE_RETAIL_COMBAT_STRIKE_EVENT_ISACTIVE
+#define FABLE_RETAIL_STRIKE_EVENT_FOR_EACH_BODY
+#define FABLE_RETAIL_STLP_FOR_EACH_BODY
+#include "engine/CThingGameObject.h"
+#include "engine/CThingCreatureBase.h"
+#include "stlport/fable_algorithm.h"
+#include "engine/CCombatActionBase_STLHelpers.h"
+
+template CGetActiveStrikeEventThatIsFirstToFinish FABLE_FASTCALL std::for_each(CStrikeEventConstIterator, CStrikeEventConstIterator,
+    CGetActiveStrikeEventThatIsFirstToFinish);
