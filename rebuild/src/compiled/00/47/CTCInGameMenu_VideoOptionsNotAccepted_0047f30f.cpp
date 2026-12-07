@@ -12,8 +12,10 @@
 //   CYesNo SetYesCallBack / SetNoCallBack (142 / 143);
 //   CObserver ObserveEvent (3) / ObserveAllEvents (6); CObservable RemoveObserver (5) / AddConcurrentExclusiveObserver (9).
 //   The callback is VideoOptionsNotAcceptedConfirmed 0x0047E941 (landed).
+// DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
+// inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #include "fable_compiler.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_STLP_LIST
@@ -41,6 +43,9 @@ void __fastcall VideoOptionsNotAcceptedConfirmed();   // 0x0047E941
 
 using namespace NUISystem;
 
+// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
+// (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
+#pragma optimize("y", off)
 void CTCInGameMenu::VideoOptionsNotAccepted()
 {
     if (!PVideoOptionsNotAcceptedDialog) {
@@ -74,3 +79,4 @@ void CTCInGameMenu::VideoOptionsNotAccepted()
                   CUIScreenUnitConverter::GetBackBufferHeight() * 0.5f - CManager::GetInstance()->GetUIScale().Y * 52.0f);
     PVideoOptionsNotAcceptedDialog->ChangePosition(pos, 0.0f, false);
 }
+#pragma optimize("y", on)

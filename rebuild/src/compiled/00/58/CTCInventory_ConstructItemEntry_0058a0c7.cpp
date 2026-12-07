@@ -15,11 +15,13 @@
 // Shape: the landed CTCInventoryWeapons::FinalConstructWeaponItemEntries 0x005C3E91 spellings; `map[k] = ptr.Get()` (the accessor read
 //   before the visible STLport operator[] call, &defIndex passed directly); VC cross-jumps the four identical quick-access tails.
 // Header: overlay FABLE_HDR_OVERLAY (FABLE_RETAIL_CTCINVENTORY_ITEMENTRY, FABLE_RETAIL_CTCINVENTORYITEM_USEBUTTONACTION).
-#pragma optimize("y", off)
+// DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
+// inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_YOFF_TU   // NF364: Reset<CComponent> 0x00429C6F pick-any copy in this y-off / s-on TU
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_SON_TU   // DEF50: was ..._YOFF_TU (NF364); this TU now keeps y at the command line outside the row function
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_STLP_MAP
@@ -54,6 +56,9 @@
 using NUISystem::CComponent;
 using NUISystem::CAction;
 
+// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
+// (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
+#pragma optimize("y", off)
 void CTCInventory::ConstructItemEntry(long defIndex, long count, NUISystem::CList* list, CComponent* owner,
                                       CCountedPointer<CComponent>& actionsList)
 {
@@ -129,3 +134,4 @@ void CTCInventory::ConstructItemEntry(long defIndex, long count, NUISystem::CLis
     if (CTCInventoryItem::GetUseButtonActionType(defIndex))
         entry->AddChild(actionsList);
 }
+#pragma optimize("y", on)

@@ -1,0 +1,2 @@
+header	why	rows
+engine/CThingPlayerCreature.h	the two category-B rows declare a local CThingPlayerCreature (HEADER_POLICY under strict at HEAD); porting them onto the shared header is a BEH-lane header (CThing*); no edit needed, only an include, but the row port was not attempted	005a3e47 / 005a79e6

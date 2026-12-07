@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+004e3210	ACCEPT	?CMultiStaticMeshDef_scalar_deleting_destructor@@YIPAXPAVCMultiStaticMeshDef@@HE@Z	?CMultiStaticMeshDef_scalar_deleting_destructor@@YIPAXPAVCMultiStaticMeshDef@@HE@Z	F49-5: the inline ~CDefPointeeBase (??_7CDefPointeeBase@@6B@, bound by 0x0042D910) in place of the made-up ?g_vtbl@@3HB; self unchanged
+004e32f9	ACCEPT	?CSoundAtmospheresDef_scalar_deleting_destructor@@YIPAXPAVCSoundAtmospheresDef@@HE@Z	?CSoundAtmospheresDef_scalar_deleting_destructor@@YIPAXPAVCSoundAtmospheresDef@@HE@Z	F49-5: the inline ~CDefPointeeBase (??_7CDefPointeeBase@@6B@, bound by 0x0042D910) in place of the made-up ?g_vtbl@@3HB; self unchanged
+004e4552	ACCEPT	?CClockDef_scalar_deleting_destructor@@YIPAXPAVCClockDef@@HE@Z	?CClockDef_scalar_deleting_destructor@@YIPAXPAVCClockDef@@HE@Z	F49-5: the inline ~CDefPointeeBase (??_7CDefPointeeBase@@6B@, bound by 0x0042D910) in place of the made-up ?g_vtbl@@3HB; self unchanged

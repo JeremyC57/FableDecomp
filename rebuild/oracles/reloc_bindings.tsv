@@ -23388,7 +23388,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?GetUseButtonActionType@CTCInventoryItem@@SI?AW4EInventoryActionType@@J@Z	005d9710	00583e26
 ??A?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAEAAPAVCComponent@NUISystem@@ABJ@Z	005949c3	0058a0c7
 ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ	00429c53	00563920
-??1?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAE@XZ	00578a8d	00570332
 ?GetAbilityGraphicIndex@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z	005ede7f	00570332
 ?GetExperienceAbilityDescription@CTCInventoryExperience@@QAE?AVCWideString@@JJ@Z	0056fe7c	00570332
 ?GetExperienceAbilityMovieName@CTCInventoryExperience@@QAE?AVCWideString@@W4EHeroAbility@@@Z	0056e75f	00570332
@@ -41801,3 +41800,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?OnActivate@CModeBlock@NCreatureMode@@UAEXXZ	008d8ce0	007427b0
 ?AnimUpdate@CModeBlock@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	008d8dd0	007427b0
 ?FrameUpdate@CModeBlock@NCreatureMode@@UAEXXZ	008d8ea0	007427b0
+?ReleaseData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXXZ	00578a8d	00570332

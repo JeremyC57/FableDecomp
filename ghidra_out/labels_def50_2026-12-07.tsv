@@ -1,0 +1,3 @@
+address	name	evidence
+0045c91d	GFSerialiseMapBinaryOut<long,unsigned long,std::less<unsigned long> >	Landed self (one PDB: FableWin), landing_def50_nfa
+00578a8d	CCountedPointer<NUISystem::CComponentContainer>::ReleaseData	Landed self (one PDB: FableWin), landing_def50_nfb

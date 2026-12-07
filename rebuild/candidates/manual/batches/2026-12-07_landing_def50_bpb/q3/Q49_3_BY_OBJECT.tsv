@@ -1,0 +1,36 @@
+row	category	copy	HEAD form	form with the retail inline-dtor opt-ins (row's own TU, catalog flags)	vs retail spelling address	byte-identical (relocs masked) to retail 0x0054A480 (/O2 CActionParamFloat ??_G)	row leaf with opt-ins
+00532d90	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+005334a0	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+00533720	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+00535ab0	C	CActionParam	outofline-dtor	outofline-dtor	NEQ@0041c88f	no	same
+00535ac0	C	CActionParam	outofline-dtor	outofline-dtor	NEQ@0041c88f	no	same
+00544d20	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+00544d20	C	CActionParamULONG	outofline-dtor	outofline-dtor	NEQ@0041c8c5	no	same
+00549b20	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+00549b20	C	CActionParamSLONG	outofline-dtor	O2-inline(add esp,4)	NEQ@0047cebd	yes	same
+0054b4b0	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+0054b4b0	C	CActionParamSLONG	outofline-dtor	O2-inline(add esp,4)	NEQ@0047cebd	yes	same
+0054db10	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+0054df50	C	CActionParam	outofline-dtor	outofline-dtor	NEQ@0041c88f	no	same
+0055b040	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+0055fec0	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+0056ad40	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+0056ad40	C	CActionParamSLONG	outofline-dtor	O2-inline(add esp,4)	NEQ@0047cebd	yes	same
+00577ac0	C-pragma	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+00577ac0	C-pragma	CActionParamSLONG	outofline-dtor	O2-inline(add esp,4)	NEQ@0047cebd	yes	same
+005a6ca1	C-pragma	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+005a6ca1	C-pragma	CActionParamSLONG	outofline-dtor	O2-inline(add esp,4)	NEQ@0047cebd	yes	same
+00601310	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+00601310	C	CActionParamULONG	outofline-dtor	O2-inline(add esp,4)	NEQ@0041c8c5	yes	same
+006096e0	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+006096e0	C	CActionParamULONG	outofline-dtor	O2-inline(add esp,4)	NEQ@0041c8c5	yes	same
+00626110	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+00626110	C	CActionParamSLONG	outofline-dtor	O2-inline(add esp,4)	NEQ@0047cebd	yes	same
+00626750	C	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+00626750	C	CActionParamSLONG	outofline-dtor	O2-inline(add esp,4)	NEQ@0047cebd	yes	same
+00627be0	C-pragma	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+00627be0	C-pragma	CActionParamSLONG	outofline-dtor	O2-inline(add esp,4)	NEQ@0047cebd	yes	same
+00628000	C-pragma	CActionParam	O2-inline(add esp,4)	O2-inline(add esp,4)	NEQ@0041c88f	yes	same
+00628000	C-pragma	CActionParamSLONG	outofline-dtor	O2-inline(add esp,4)	NEQ@0047cebd	yes	same
+0047e196	B (no scoped form found)	CActionParam	framepointer	framepointer	NEQ@0041c88f	no	same
+0047e196	B (no scoped form found)	CActionParamSLONG	outofline-dtor	framepointer	NEQ@0047cebd	no	same

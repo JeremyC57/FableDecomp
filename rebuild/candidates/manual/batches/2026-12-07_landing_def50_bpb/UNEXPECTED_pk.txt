@@ -1,0 +1,20 @@
+post: 00582ace: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0053fd00	a2,b	pickany	20	162	n	y	??1CAction@NUISystem@@QAE@XZ
+post: 0058315b: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0053fd00	a2,b	pickany	20	162	n	y	??1CAction@NUISystem@@QAE@XZ
+post: 0058a0c7: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	005949c3	a,b	pickany	78	69	y	y	??A?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAEAAPAVCComponent@NUISystem@@ABJ@Z
+post: 0058e208: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	005949c3	a,b	pickany	78	69	y	y	??A?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAEAAPAVCComponent@NUISystem@@ABJ@Z
+post: 0059cb90: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0053fd00	a2,b	pickany	20	162	n	y	??1CAction@NUISystem@@QAE@XZ
+post: 0059d270: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0053fd00	a2,b	pickany	20	162	n	y	??1CAction@NUISystem@@QAE@XZ
+post: 0059ed42: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 0059ed42: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0053fd00	a2,b	pickany	20	162	n	y	??1CAction@NUISystem@@QAE@XZ
+post: 0059f51e: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 0059f51e: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0053fd00	a2,b	pickany	20	162	n	y	??1CAction@NUISystem@@QAE@XZ
+post: 0059fee3: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 0059fee3: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0053fd00	a2,b	pickany	20	162	n	y	??1CAction@NUISystem@@QAE@XZ
+post: 005d6748: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: 005d7081: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: pk_all --leaf: 5 finding(s)
+  0059ed42: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	0040f020	a,b	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+  0059f51e: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	0040f020	a,b	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+  0059fee3: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	004365b0	a,b,c	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+  005d6748: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	0040f020	a,b	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+  005d7081: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	0040f020	a,b	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z

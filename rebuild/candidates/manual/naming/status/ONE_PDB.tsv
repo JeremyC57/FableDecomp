@@ -2319,7 +2319,7 @@ address	set	witnessed_by_other_row	symbol
 0073e5b0	fablewin	n	?IsIdleMode@CModeStandRight@NCreatureMode@@UBE_NXZ
 0073e8f0	fablewin	y	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
 0073e9d0	fablewin	n	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z
-0073eb60	fablewin	n	?GetType@CModeNull@NCreatureMode@@UBEKXZ
+0073eb60	fablewin	y	?GetType@CModeNull@NCreatureMode@@UBEKXZ
 0073ebb0	fablewin	y	?GetType@CModeBasic@NCreatureMode@@UBEKXZ
 0073ecf0	fablewin	n	?GetType@CModeStandHappy@NCreatureMode@@UBEKXZ
 0073ed00	fablewin	n	?GetAnimFilter@CModeStandHappy@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
@@ -2366,7 +2366,7 @@ address	set	witnessed_by_other_row	symbol
 00740000	fablewin	n	?GetAnimFilter@CModeSitFloor@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 007400c0	fablewin	y	?GetType@CModeSitBench@NCreatureMode@@UBEKXZ
 007400d0	fablewin	y	?GetAnimFilter@CModeSitBench@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
-00740130	fablewin	n	?GetType@CModeBlock@NCreatureMode@@UBEKXZ
+00740130	fablewin	y	?GetType@CModeBlock@NCreatureMode@@UBEKXZ
 00740200	fablewin	n	?GetType@CModeStunned@NCreatureMode@@UBEKXZ
 00740210	fablewin	n	?GetAnimFilter@CModeStunned@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 007402f0	fablewin	n	?GetType@CModeDazed@NCreatureMode@@UBEKXZ
@@ -3476,10 +3476,10 @@ address	set	witnessed_by_other_row	symbol
 008fd3a1	fablewin	y	?GetName@CAIStateGroup_MinionCuriosity@@SI?AVCCharString@@XZ
 008fd3b4	fablewin	y	?GetName@CAIStateGroup_MinionGossip@@SI?AVCCharString@@XZ
 008fd3c7	fablewin	n	??0CAIStateGroup_MinionGossip@@QAE@XZ
-008fd3d9	fablewin	n	?UseLineOfSight@CAIStateGroup_MinionGossip@@MAE_NXZ
+008fd3d9	fablewin	y	?UseLineOfSight@CAIStateGroup_MinionGossip@@MAE_NXZ
 008fd3e5	fablewin	y	?GetName@CAIStateGroup_BanditGossip@@SI?AVCCharString@@XZ
 008fd3f8	fablewin	n	??0CAIStateGroup_BanditGossip@@QAE@XZ
-008fd40a	fablewin	n	?UseLineOfSight@CAIStateGroup_BanditGossip@@MAE_NXZ
+008fd40a	fablewin	y	?UseLineOfSight@CAIStateGroup_BanditGossip@@MAE_NXZ
 008fd40d	fablewin	y	?GetName@CAIStateGroup_MinionMotherProtectFamily@@SI?AVCCharString@@XZ
 008fd420	fablewin	y	?GetName@CAIStateGroup_MinionKidAnnoy@@SI?AVCCharString@@XZ
 008fd433	fablewin	y	?GetName@CAIStateGroup_MinionKidGroupTag@@SI?AVCCharString@@XZ
@@ -7606,6 +7606,7 @@ address	set	witnessed_by_other_row	symbol
 01267534	egod	y	??_7CModeStandRight@NCreatureMode@@6B@
 01267568	egod	y	??_7CAnimFilterOfGroup@@6B@
 01267578	egod	y	??_7CAnimFilterOf2Groups@@6B@
+01267588	egod	y	??_7CModeNull@NCreatureMode@@6B@
 012675bc	egod	y	??_7CModeBasic@NCreatureMode@@6B@
 012675f0	egod	y	??_7CModeStandHappy@NCreatureMode@@6B@
 01267630	egod	y	??_7CModeStandBored@NCreatureMode@@6B@
@@ -7626,6 +7627,7 @@ address	set	witnessed_by_other_row	symbol
 01267b34	egod	y	??_7CModeCrouch@NCreatureMode@@6B@
 01267b74	egod	y	??_7CModeSitChair@NCreatureMode@@6B@
 01267bfc	egod	y	??_7CModeSitBench@NCreatureMode@@6B@
+01267c3c	egod	y	??_7CModeBlock@NCreatureMode@@6B@
 01267c74	egod	y	??_7CModeStunned@NCreatureMode@@6B@
 01267cc4	egod	y	??_7CModeDazed@NCreatureMode@@6B@
 01267d10	egod	y	??_7CModeJackOfBladesFloat@NCreatureMode@@6B@

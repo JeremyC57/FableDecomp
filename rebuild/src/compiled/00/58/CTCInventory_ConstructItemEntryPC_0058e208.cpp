@@ -10,11 +10,14 @@
 //   "PC_DESCRIPTION_VIEWPORT" 0x012370F4.
 // Shape: the matched console twin 0x0058A0C7 and the landed OpenPCOptionsMenu 0x0058AF10 observe / ignore spellings.
 // Header: overlay FABLE_HDR_OVERLAY (FABLE_RETAIL_CTCINVENTORY_ITEMENTRY, FABLE_RETAIL_CTCINVENTORYITEM_USEBUTTONACTION).
-#pragma optimize("y", off)
+// DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
+// inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_YOFF_TU   // NF364: Reset<CComponent> 0x00429C6F pick-any copy in this y-off / s-on TU
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_SON_TU   // DEF50: was ..._YOFF_TU (NF364); this TU now keeps y at the command line outside the row function
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_STLP_MAP
@@ -58,6 +61,9 @@ using NUISystem::CAction;
 using NUISystem::CActionParamSLONG;
 using NUISystem::CActionParamULONG;
 
+// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
+// (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
+#pragma optimize("y", off)
 void CTCInventory::ConstructItemEntryPC(long defIndex, long count, NUISystem::CList* list, CComponent* owner,
                                         CCountedPointer<CComponent>& actionsList)
 {
@@ -142,3 +148,4 @@ void CTCInventory::ConstructItemEntryPC(long defIndex, long count, NUISystem::CL
         list->AddActionOnInactive(ignore);
     }
 }
+#pragma optimize("y", on)

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+0041dc9d   RELOCATION_MATCH PASS   AddActionsListenIgnoreOnList
+0047e651   RELOCATION_MATCH PASS   VideoOptionsChanged
+0047f30f   RELOCATION_MATCH PASS   VideoOptionsNotAccepted
+00584b86   RELOCATION_MATCH PASS   AssignThingPC
+005a45f6   RELOCATION_MATCH PASS   ConstructSellActionsList
+005a731f   RELOCATION_MATCH PASS   ConstructSellActionsListPC
+
+WINS: 6
+  0041dc9d RELOCATION_MATCH NUISystem::CManager::?AddActionsListenIgnoreOnList@CManager@NUISystem@@UAEXPAVCComponent@2@00W4EEvent@2@@Z
+  0047e651 RELOCATION_MATCH CTCInGameMenu::?VideoOptionsChanged@CTCInGameMenu@@QAEXXZ
+  0047f30f RELOCATION_MATCH CTCInGameMenu::?VideoOptionsNotAccepted@CTCInGameMenu@@QAEXXZ
+  00584b86 RELOCATION_MATCH CTCInventory::?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@@Z
+  005a45f6 RELOCATION_MATCH CTCInventoryTrade::?ConstructSellActionsList@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z
+  005a731f RELOCATION_MATCH CTCInventoryTrade::?ConstructSellActionsListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z

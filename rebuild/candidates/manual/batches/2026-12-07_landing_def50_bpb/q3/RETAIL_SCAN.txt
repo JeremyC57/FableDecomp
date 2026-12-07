@@ -1,0 +1,18 @@
+# stores of ??_7CActionParam@NUISystem@@6B@ (0x0122F83C) as `mov [esi],imm32` in .text: 8
+Os body (test; vft store; je; push; call delete; pop ecx; ret 4): 5 ['0x41c88f', '0x41c8c5', '0x47ce87', '0x47cebd', '0x47cef3']
+O2 body (... call delete; add esp,4; ...): 1 ['0x54a480']
+frame-pointer body (push ebp; mov ebp,esp; test [ebp+8] ...): 0 []
+# every .text reference to 0x0122F83C (address of the imm32 field; instruction by objdump): 13
+0x41c87e mov    DWORD PTR [eax],0x122f83c
+0x41c88a mov    DWORD PTR [ecx],0x122f83c
+0x41c899 mov    DWORD PTR [esi],0x122f83c
+0x41c8cf mov    DWORD PTR [esi],0x122f83c
+0x47ce91 mov    DWORD PTR [esi],0x122f83c
+0x47cec7 mov    DWORD PTR [esi],0x122f83c
+0x47cefd mov    DWORD PTR [esi],0x122f83c
+0x48553c mov    DWORD PTR [esi],0x122f83c
+0x533131 and    al,BYTE PTR [ecx]
+0x5334b8 and    al,BYTE PTR [ecx]
+0x533738 and    al,BYTE PTR [ecx]
+0x54a48a mov    DWORD PTR [esi],0x122f83c
+0x54db28 mov    DWORD PTR [esi],0x122f83c

@@ -1,0 +1,12 @@
+addr       parity           behav  name
+004e3210   WARN RELOC_NAME: ?CMember_dtor_004dfa66@@YIXPAUCMember@@@Z -> 004dfa66 labelled '_global::StdList_Dtor_004dfa66'
+004e3210   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e32f9   WARN RELOC_NAME: ?CMember_dtor_00414ea0@@YIXPAUCMember@@@Z -> 00414ea0 labelled 'std::vector<CCharString, std::allocator<CCharString>>::~vector'
+004e32f9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e4552   WARN RELOC_NAME: ?CMember_dtor@@YIXPAUCMember@@@Z -> 004302cd labelled 'std::list<T_004302cd>::~list'
+004e4552   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  004e3210 RELOCATION_MATCH CMultiStaticMeshDef::?CMultiStaticMeshDef_scalar_deleting_destructor@@YIPAXPAVCMultiStaticMeshDef@@HE@Z
+  004e32f9 RELOCATION_MATCH CSoundAtmospheresDef::?CSoundAtmospheresDef_scalar_deleting_destructor@@YIPAXPAVCSoundAtmospheresDef@@HE@Z
+  004e4552 RELOCATION_MATCH CClockDef::?CClockDef_scalar_deleting_destructor@@YIPAXPAVCClockDef@@HE@Z

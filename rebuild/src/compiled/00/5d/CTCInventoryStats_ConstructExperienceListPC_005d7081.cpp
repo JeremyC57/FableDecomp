@@ -15,8 +15,11 @@
 //   console page has 270 / 20.
 // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
 //   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
+// DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
+// inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -33,7 +36,7 @@
 #define FABLE_RETAIL_CMANAGER
 #define FABLE_RETAIL_CRGBFLOATCOLOUR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_YOFF_TU   // NF364: Reset<CComponent> 0x00429C6F pick-any copy in this y-off / s-on TU
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_SON_TU   // DEF50: was ..._YOFF_TU (NF364); this TU now keeps y at the command line outside the row function
 #define FABLE_RETAIL_CACTIONPARAMULONG
 #define FABLE_RETAIL_CACTIONPARAMSLONG
 #include "engine/ETCInterfaceType.h"
@@ -66,6 +69,9 @@ enum EHeroTrainableStatType {                                     // enumerator 
     HERO_TRAINABLE_STAT_WILL_MAGIC_POWER = 9
 };
 
+// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
+// (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
+#pragma optimize("y", off)
 CComponent* CTCInventoryStats::ConstructExperienceListPC(CComponent* parent)
 {
     NUISystem::CManager* manager = NUISystem::CManager::GetInstance();
@@ -269,3 +275,4 @@ CComponent* CTCInventoryStats::ConstructExperienceListPC(CComponent* parent)
     }
     return list;
 }
+#pragma optimize("y", on)

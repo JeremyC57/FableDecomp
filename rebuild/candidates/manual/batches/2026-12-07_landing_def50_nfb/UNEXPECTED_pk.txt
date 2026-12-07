@@ -1,0 +1,6 @@
+post: 00570332: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0041c830	b	pickany	18	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+post: 00570332: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00429880	c	pickany	92	105	n	n	?GetRGBColour@CRGBFloatColour@@QBE?AVCRGBColour@@XZ
+post: 00570332: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	0040f020	a,b	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+post: 00570332: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004118c0	b	pickany	8	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+post: pk_all --leaf: 1 finding(s)
+  00570332: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	00410de0	a,b,c	pickany	31	63	y	y	?test@?$bitset@$0BBC@@std@@QBE_NI@Z

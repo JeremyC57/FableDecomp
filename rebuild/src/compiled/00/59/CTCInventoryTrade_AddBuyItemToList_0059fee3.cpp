@@ -2,9 +2,11 @@
 // Grade: RELOCATION_MATCH (q.py) -- the unavailable arm is written twice: the outer if tests affordable && (space || special) && quantity > 0, the inner if tests !already_have_special (0x0059FF9A..0x0059FFA0 `cmp ; push -1 ; jne 0x5A0028`: the inner arms' common first push is hoisted, the inner else is tail-merged into the outer else one instruction in); PeekTC(GetInventoryType(item_def), &ptc_inventory) with no inventory_type local (Ego_d has none)
 // Leaf: ?AddBuyItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISystem@@PAVCViewport@3@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0059FEE3, 1556 bytes, thiscall `ret 14h`, bool in al. Frame-pointer size TU: optimize("y",off) + ("s",on).
+// DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
+// inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_YOFF_TU   // NF364: Reset<CComponent> 0x00429C6F pick-any copy in this y-off / s-on TU
-#pragma optimize("y", off)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_SON_TU   // DEF50: was ..._YOFF_TU (NF364); this TU now keeps y at the command line outside the row function
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -52,6 +54,9 @@
 #include "engine/NUISystem_CActionParamString.h"
 using namespace NUISystem;
 
+// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
+// (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
+#pragma optimize("y", off)
 bool CTCInventoryTrade::AddBuyItemToList(long item_def, long quantity, CList* pbuyable_list, CViewport* pviewport, bool dynamic)
 {
     bool buyable = true;
@@ -123,3 +128,4 @@ bool CTCInventoryTrade::AddBuyItemToList(long item_def, long quantity, CList* pb
         pbuyable_list->AddScrollingChildAndSetOffsets(pmenu_entry);
     return buyable;
 }
+#pragma optimize("y", on)

@@ -11,6 +11,9 @@
 //   temporaries with `cost` ([ebp+54h]). That needs the blank CWideString in its own block: a CWideString declared at the bottom of
 //   the description block is live (for c2's frame packer) from the block's opening brace, so it conflicts with textBank and
 //   takes the slot the first-block temporaries need (ours was 0xDC).
+// CActionParam ??_G copies (DEF50, R48-3; the DEF49 batch-A recipe, held there for F49-3): the FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
+//   opt-in defines the derived dtor inline, as retail's deleting destructors expand it (0x0041C88F / 0x0047CEBD); this row's own code is unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING

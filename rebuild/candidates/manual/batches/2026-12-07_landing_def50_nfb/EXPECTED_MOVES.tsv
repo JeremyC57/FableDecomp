@@ -1,0 +1,2 @@
+address	from	to	why
+00578a8d	agree_descriptive	agree_pdb	self respelt from the ??1 dtor spelling (descriptive_names line, one-source caller binding) to the FableWin.pdb ?ReleaseData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXXZ (one PDB); its descriptive_names.tsv line is removed

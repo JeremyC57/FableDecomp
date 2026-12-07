@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00578a8d	ACCEPT	??1?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAE@XZ	?ReleaseData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXXZ	respell 0x00578A8D to ReleaseData (FableWin.pdb, one PDB; 0x00578E4A is the jmp dtor stub) / 0x00570332: inline-dtor opt-in (DEF49 batch-A recipe), F49-3 table line fixed
+00570332	ACCEPT	?AddAbilityToList@CTCInventoryExperience@@AAEXW4EHeroAbility@@PAVCList@NUISystem@@_N@Z	?AddAbilityToList@CTCInventoryExperience@@AAEXW4EHeroAbility@@PAVCList@NUISystem@@_N@Z	respell 0x00578A8D to ReleaseData (FableWin.pdb, one PDB; 0x00578E4A is the jmp dtor stub) / 0x00570332: inline-dtor opt-in (DEF49 batch-A recipe), F49-3 table line fixed

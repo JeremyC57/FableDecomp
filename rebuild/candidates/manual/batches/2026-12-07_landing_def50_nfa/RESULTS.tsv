@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0045c91d	ACCEPT	?WriteState_0045c91d@@YIXPAVCDataOutputStream@@PAUSTree@@@Z	??$GFSerialiseMapBinaryOut@JKU?$less@K@std@@@@YIXAAVCDataOutputStream@@ABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z	respell (FableWin.pdb, one PDB; already bound here by 0x005D8978) + port onto the shared GFSerialiseMapBinaryOut template (the 0x006DC350 form)

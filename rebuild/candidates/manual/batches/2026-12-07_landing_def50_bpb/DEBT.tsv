@@ -1,0 +1,8 @@
+object	symbol	HEAD	new	retail	why
+0059ed42	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@...	64	61	60	R50-3: already NEQ at HEAD, changed by the scoped optimize pragma, still NEQ (R42-2)
+0059f51e	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@...	64	61	60	R50-3: already NEQ at HEAD, changed by the scoped optimize pragma, still NEQ (R42-2)
+0059fee3	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@...	64	61	60	R50-3: already NEQ at HEAD, changed by the scoped optimize pragma, still NEQ (R42-2)
+005d6748	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@...	64	61	60	R50-3: already NEQ at HEAD, changed by the scoped optimize pragma, still NEQ (R42-2)
+005d7081	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@...	64	61	60	R50-3: already NEQ at HEAD, changed by the scoped optimize pragma, still NEQ (R42-2)
+005a45f6	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@...	64	61	60	R50-3: already NEQ at HEAD, changed by the scoped optimize pragma, still NEQ (R42-2)
+005a731f	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@...	64	61	60	R50-3: already NEQ at HEAD, changed by the scoped optimize pragma, still NEQ (R42-2)

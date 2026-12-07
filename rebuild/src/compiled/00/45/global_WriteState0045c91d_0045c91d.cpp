@@ -1,44 +1,32 @@
-#pragma optimize("s",on)
-// WriteState(CDataOutputStream*, STree*) -- writes the count at +4 and, for every node from the leftmost to the head, the two dword fields at +0x10/+0x14 through the stream writers @ 0x00993EB0; successor through the __cdecl helper @ 0x004292C0
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0045C91D, oracle length 61 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; push edi ; mov edi,edx ; push [edi+4] ; mov ebx,ecx ; call Write ; mov eax,[edi] ; mov esi,[eax+8] ; cmp esi,eax ; je E ; L: push [esi+10h] ; mov ecx,ebx ; call Write ; push [esi+14h] ; mov ecx,ebx ; call Write ; push esi ; call Next ; mov esi,eax ; cmp esi,[edi] ; pop ecx ; jne L ; E: pop edi ; pop esi ; pop ebx ; ret
-// __fastcall serialiser of a tree-backed container: the element count at +4 is written first,
-// then every node from the leftmost (+8 of the head) until the head is reached again writes its
-// fields at +0x10 and +0x14 (both as dwords); the successor comes from the __cdecl
-// helper @ 0x004292C0 (its argument popped into ecx: a size TU) and the head is re-read from the
-// tree each iteration. Labels are propagated (`CDataOutputStream::WriteCBYTE`, `GetNoAllocatedAreas`);
-// names are descriptive. One of 12 bodies of this shape.
-struct SNode {
-    unsigned char _pad[0x10];
-    long m_10;                             // +0x10
-    long m_14;                           // +0x14
-};
+// GFSerialiseMapBinaryOut<long, unsigned long, std::less<unsigned long> >(CDataOutputStream& stream, const map<unsigned long, long>& value)
+//   -- writes the element count, then every (key, value) pair in order, each as an SLONG through CDataOutputStream::WriteSLONG
+//   0x00993EB0; the iterator's ++ is the out-of-line STLport _Rb_tree increment 0x004292C0.
+// Leaf: ??$GFSerialiseMapBinaryOut@JKU?$less@K@std@@@@YIXAAVCDataOutputStream@@ABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0045C91D, 61 bytes, __fastcall (stream in ecx, map in edx), `ret`; /Os (`pop ecx` after the cdecl
+//   increment). Called out of line by the landed TransferMap<long, unsigned long> 0x005D8978 (MODE_SAVE_BINARY).
+// Name (DEF50, NAME_FIXES def48 F48-3 / def49): FableWin.pdb ??$GFSerialiseMapBinaryOut@JKU?$less@K@std@@@@YI..@Z (one PDB; Ego_r.pdb has
+//   the <long, long> and other instances, not this one), already
+//   bound at 0x0045C91D by 0x005D8978's relocation. Was the made-up ?WriteState_0045c91d@@YIXPAVCDataOutputStream@@PAUSTree@@@Z on a
+//   row-local tree model. Body: the landed shared-template form of 0x006DC350 (GFSerialiseMapBinaryOut<CComboMultiplierData, long>),
+//   whose key / value traits here are the primary CPersistTraits<T>::TransferBinaryOut (WriteSLONG of the value).
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_STLP_TREE_MERASE_NOINLINE
+#include "engine/CDataOutputStream.h"
+#include "stlport/fable_map.h"
+#include "engine/CPersistTraits.h"
+#pragma optimize("s", on)
 
-struct STree {
-    SNode* m_head;                         // +0 (leftmost at +8 of the head)
-    long m_count;                          // +4
-};
-
-struct SHead {
-    unsigned char _pad[8];
-    SNode* m_leftmost;                     // +8
-};
-
-class CDataOutputStream { public:
-public:
-    void WriteSLONG(long);   // 0x00993EB0
-};
-
-SNode* __cdecl TreeNext_004292c0(SNode* node);   // 0x004292C0
-
-void __fastcall WriteState_0045c91d(CDataOutputStream* out, STree* tree)
+template <class V, class K, class C>
+void __fastcall GFSerialiseMapBinaryOut(CDataOutputStream& stream, const std::map<K, V, C>& value)
 {
-    out->WriteSLONG(tree->m_count);
-    for (SNode* node = ((SHead*)tree->m_head)->m_leftmost; node != (SNode*)tree->m_head; node = TreeNext_004292c0(node)) {
-        out->WriteSLONG(node->m_10);
-        out->WriteSLONG(node->m_14);
+    CPersistTraits<K> keyTraits;
+    CPersistTraits<V> valueTraits;
+    stream.WriteSLONG(value.size());
+    for (typename std::map<K, V, C>::const_iterator it = value.begin(); it != value.end(); ++it) {
+        keyTraits.TransferBinaryOut(stream, it->first);
+        valueTraits.TransferBinaryOut(stream, it->second);
     }
 }
+template void __fastcall GFSerialiseMapBinaryOut<long, unsigned long, std::less<unsigned long> >(
+    CDataOutputStream& stream, const std::map<unsigned long, long, std::less<unsigned long> >& value);

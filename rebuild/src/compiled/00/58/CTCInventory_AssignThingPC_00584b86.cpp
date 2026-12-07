@@ -21,7 +21,10 @@
 //   header (only _quarantine/): a local class on the shared CSubDefClassBase with the Ego_r.pdb member Ability at +0x28 and the inline
 //   StatGetTypeName of the landed 0x005936C2.
 // Locals: previous, manager, old, deletion, icon, sprite, action, isSpell, def, ability, swap are descriptive names.
-#pragma optimize("y", off)
+// DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
+// inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
@@ -84,6 +87,9 @@ public:
     EHeroAbility Ability;                                            // +0x28
 };
 
+// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
+// (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
+#pragma optimize("y", off)
 void CTCInventory::AssignThingPC(long thingIndex, unsigned long slot, CComponent* container)
 {
     long previous = QuickAccessItems[slot];
@@ -138,3 +144,4 @@ void CTCInventory::AssignThingPC(long thingIndex, unsigned long slot, CComponent
     icon->AddActionOnDropped(swap);
     container->AddChildDynamically(icon);
 }
+#pragma optimize("y", on)

@@ -1,0 +1,2 @@
+# census2.py over the 2,228 further landed sources that include engine/NUISystem_CComponentContainer.h or a header that includes it (not naming the class): objects defining (D) or referencing (U) ?ReleaseData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXXZ or ??1?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAE@XZ
+CENSUS_DONE 2228

@@ -1,0 +1,2 @@
+# ppinc.sh (clang -E -P, blank lines ignored) with and without runs/bpb/HEADERS, over every landed source / test whose text names CCountedPointer (14,812 files; the full per-file list is the agent's x/bpb_INCLUDERS_PP_full.txt, md5 c24d43d035f101a33d156c2eae494d35)
+  14812 same

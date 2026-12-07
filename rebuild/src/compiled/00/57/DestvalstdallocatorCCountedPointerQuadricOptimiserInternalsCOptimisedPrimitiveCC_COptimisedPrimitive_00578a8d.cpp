@@ -1,13 +1,19 @@
+// CCountedPointer<NUISystem::CComponentContainer>::ReleaseData() -- release one counted pointer
+// Leaf: ?ReleaseData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00578A8D, 44 bytes, thiscall, `ret`. Callees: the count block's DeleteFunc (indirect), operator delete
+//   0x00BFE9BC.
+// The shared count block's RefCount drops by one; at zero its DeleteFunc runs on the block's Data and the block is freed. Data and then
+// Info are cleared.
+// Name (DEF50, F49-3 / NAME_FIXES def49): FableWin.pdb ?ReleaseData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXXZ (one PDB;
+//   FableWin.pdb also has the ??1 dtor spelling, so the address decides by structure).
+//   Retail 0x00578E4A is `jmp 0x00578A8D`, the 5-byte ~CCountedPointer<CComponentContainer> of the NUISystem TUs, exactly the CAction pair
+//   (ReleaseData 0x00429160, dtor 0x00429B72 `jmp 0x00429160`) and CComponent pair (0x004291DE / 0x00429C72); the landed callers
+//   0x00571280 / 0x00570332 call this address as ReleaseData (FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA). Was the PDB dtor spelling
+//   ??1?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAE@XZ, which names the 0x00578E4A stub.
+// Matching: `this` in ecx; DeleteFunc is __fastcall (Data in ecx); the block goes back through operator delete. The form of the landed
+//   CAction row 0x00429160.
 #pragma optimize("s",on)
-// CCountedPointer<NUISystem::CComponentContainer>::~CCountedPointer() -- release one counted pointer
-// Leaf: ??1?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00578A8D, 44 bytes. Callees: the count block's DeleteFunc (indirect), operator delete 0x00BFE9BC.
-//
-// The shared count block's RefCount drops by one; at zero its DeleteFunc runs on the block's Data and the block is
-// freed. Data and then Info are cleared (the header's destructor body). Retail emits this body under both ~CCountedPointer<T>
-// and ReleaseData<T> (0x0041BC90 / 0x0041BB30 for CTexture); no caller names this copy.
-// Name: the binding table already binds this PDB name here (a landed caller); the self now spells it (one address, one name).
-// Matching: `this` in ecx; DeleteFunc is __fastcall (Data in ecx); the block goes back through operator delete.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #include "engine/CCountedPointer.h"
 namespace NUISystem { class CComponentContainer; }
-template CCountedPointer<NUISystem::CComponentContainer>::~CCountedPointer();
+template void CCountedPointer<NUISystem::CComponentContainer>::ReleaseData();

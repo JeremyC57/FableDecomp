@@ -24,8 +24,10 @@
 //   (count is `long`, as CTCInventoryTrade.h and the landed caller CManager::Action 0x0041E6D3 have it; the old row said unsigned long).
 //   The hero pointer type is engine/CThingPlayerCreature.h's retail branch (FABLE_RETAIL_CTHINGPLAYERCREATURE over the retail creature
 //   chain CTHINGPHYSICAL / CTHINGGAMEOBJECT / CTHINGCREATUREBASE), not the twin's empty local `class CThingPlayerCreature : public CThing`.
+// DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
+// inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -80,6 +82,9 @@ using NGameText::CDataBank;
 CWideString FABLE_FASTCALL GFIntToWideString(long value);                 // 0x00405F00
 
 
+// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
+// (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
+#pragma optimize("y", off)
 bool CTCInventoryTrade::ConstructSellActionsListPC(CComponent* parent, long itemDefIndex, long count, bool dynamically)
 {
     CManager* manager = CManager::GetInstance();
@@ -148,3 +153,4 @@ bool CTCInventoryTrade::ConstructSellActionsListPC(CComponent* parent, long item
     }
     return false;
 }
+#pragma optimize("y", on)

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??1?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAE@XZ	00578a8d	00570332	F49-3: the PDB dtor spelling names the 5-byte stub 0x00578E4A (jmp 0x00578A8D), not this body; the witness calls 0x00578A8D as ?ReleaseData@ (FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA), so the line is not reproduced at HEAD
+add	?ReleaseData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXXZ	00578a8d	00570332	00570332 calls 0x00578A8D as the FableWin.pdb ReleaseData spelling (one PDB); replaces the deleted dtor line

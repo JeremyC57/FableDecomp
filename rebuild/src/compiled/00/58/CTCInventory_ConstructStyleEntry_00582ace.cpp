@@ -21,10 +21,12 @@
 // SetUserValue / AddFocusAction / AddUnfocusAction). The function is Ego_r.pdb
 // ?ConstructStyleEntry@CTCInventory@@QAEXPAVCComponent@NUISystem@@AAV?$vector@..@std@@ABVCCharString@@0@Z (list by pointer, the styles by
 // non-const reference; overlay opt-in FABLE_RETAIL_CTCINVENTORY_STYLEENTRY of engine/CTCInventory.h).
-#pragma optimize("y", off)
+// DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
+// inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_YOFF_TU   // NF364: Reset<CComponent> 0x00429C6F pick-any copy in this y-off / s-on TU
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_SON_TU   // DEF50: was ..._YOFF_TU (NF364); this TU now keeps y at the command line outside the row function
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_STLP_MAP
@@ -56,6 +58,9 @@
 #include "engine/NUISystem_CActionParamString.h"
 using namespace NUISystem;
 
+// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
+// (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
+#pragma optimize("y", off)
 void CTCInventory::ConstructStyleEntry(CComponent* list, std::vector<std::pair<long, long> >& styles, const CCharString& headerDefinition,
                                        CComponent* viewport)
 {
@@ -114,3 +119,4 @@ void CTCInventory::ConstructStyleEntry(CComponent* list, std::vector<std::pair<l
     action->UIActionParams.push_back(list);
     list->AddActionOnInactive(action);
 }
+#pragma optimize("y", on)

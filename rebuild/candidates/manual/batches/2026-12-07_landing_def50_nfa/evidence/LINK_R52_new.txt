@@ -1,0 +1,4 @@
+0045c91d.obj : error LNK2019: unresolved external symbol "public: void __thiscall CDataOutputStream::WriteSLONG(long)" (?WriteSLONG@CDataOutputStream@@QAEXJ@Z) referenced in function "public: void __thiscall CPersistTraits<unsigned long>::TransferBinaryOut(class CDataOutputStream &,unsigned long)" (?TransferBinaryOut@?$CPersistTraits@K@@QAEXAAVCDataOutputStream@@K@Z)
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w23\agentDEF50\x\tmp35vxiz8b\t.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+
+

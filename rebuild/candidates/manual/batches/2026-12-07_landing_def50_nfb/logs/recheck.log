@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00570332   RELOCATION_MATCH PASS   AddAbilityToList
+00578a8d   RELOCATION_MATCH PASS   ReleaseData
+
+WINS: 2
+  00570332 RELOCATION_MATCH CTCInventoryExperience::?AddAbilityToList@CTCInventoryExperience@@AAEXW4EHeroAbility@@PAVCList@NUISystem@@_N@Z
+  00578a8d RELOCATION_MATCH CCountedPointer<NUISystem::CComponentContainer>::?ReleaseData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXXZ

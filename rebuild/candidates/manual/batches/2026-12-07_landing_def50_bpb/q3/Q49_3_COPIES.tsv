@@ -1,0 +1,71 @@
+row	object	copy	bytes	form	vs_retail_spelling_address	vs_0054a480
+00532d90	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00532d90	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+005334a0	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+005334a0	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00533720	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00533720	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00535ab0	head	CActionParam	30	outofline-dtor	NEQ@0041c88f	!=0054a480
+00535ab0	optin	CActionParam	30	outofline-dtor	NEQ@0041c88f	!=0054a480
+00535ac0	head	CActionParam	30	outofline-dtor	NEQ@0041c88f	!=0054a480
+00535ac0	optin	CActionParam	30	outofline-dtor	NEQ@0041c88f	!=0054a480
+00544d20	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00544d20	head	CActionParamULONG	30	outofline-dtor	NEQ@0041c8c5	!=0054a480
+00544d20	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00544d20	optin	CActionParamULONG	30	outofline-dtor	NEQ@0041c8c5	!=0054a480
+00549b20	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00549b20	head	CActionParamSLONG	30	outofline-dtor	NEQ@0047cebd	!=0054a480
+00549b20	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00549b20	optin	CActionParamSLONG	31	O2-inline(add esp,4)	NEQ@0047cebd	==0054a480
+0054b4b0	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+0054b4b0	head	CActionParamSLONG	30	outofline-dtor	NEQ@0047cebd	!=0054a480
+0054b4b0	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+0054b4b0	optin	CActionParamSLONG	31	O2-inline(add esp,4)	NEQ@0047cebd	==0054a480
+0054db10	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+0054db10	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+0054df50	head	CActionParam	30	outofline-dtor	NEQ@0041c88f	!=0054a480
+0054df50	optin	CActionParam	30	outofline-dtor	NEQ@0041c88f	!=0054a480
+0055b040	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+0055b040	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+0055fec0	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+0055fec0	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+0056ad40	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+0056ad40	head	CActionParamSLONG	30	outofline-dtor	NEQ@0047cebd	!=0054a480
+0056ad40	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+0056ad40	optin	CActionParamSLONG	31	O2-inline(add esp,4)	NEQ@0047cebd	==0054a480
+00577ac0	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00577ac0	head	CActionParamSLONG	30	outofline-dtor	NEQ@0047cebd	!=0054a480
+00577ac0	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00577ac0	optin	CActionParamSLONG	31	O2-inline(add esp,4)	NEQ@0047cebd	==0054a480
+005a6ca1	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+005a6ca1	head	CActionParamSLONG	30	outofline-dtor	NEQ@0047cebd	!=0054a480
+005a6ca1	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+005a6ca1	optin	CActionParamSLONG	31	O2-inline(add esp,4)	NEQ@0047cebd	==0054a480
+00601310	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00601310	head	CActionParamULONG	30	outofline-dtor	NEQ@0041c8c5	!=0054a480
+00601310	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00601310	optin	CActionParamULONG	31	O2-inline(add esp,4)	NEQ@0041c8c5	==0054a480
+006096e0	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+006096e0	head	CActionParamULONG	30	outofline-dtor	NEQ@0041c8c5	!=0054a480
+006096e0	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+006096e0	optin	CActionParamULONG	31	O2-inline(add esp,4)	NEQ@0041c8c5	==0054a480
+00626110	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00626110	head	CActionParamSLONG	30	outofline-dtor	NEQ@0047cebd	!=0054a480
+00626110	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00626110	optin	CActionParamSLONG	31	O2-inline(add esp,4)	NEQ@0047cebd	==0054a480
+00626750	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00626750	head	CActionParamSLONG	30	outofline-dtor	NEQ@0047cebd	!=0054a480
+00626750	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00626750	optin	CActionParamSLONG	31	O2-inline(add esp,4)	NEQ@0047cebd	==0054a480
+00627be0	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00627be0	head	CActionParamSLONG	30	outofline-dtor	NEQ@0047cebd	!=0054a480
+00627be0	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00627be0	optin	CActionParamSLONG	31	O2-inline(add esp,4)	NEQ@0047cebd	==0054a480
+00628000	head	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00628000	head	CActionParamSLONG	30	outofline-dtor	NEQ@0047cebd	!=0054a480
+00628000	optin	CActionParam	31	O2-inline(add esp,4)	NEQ@0041c88f	==0054a480
+00628000	optin	CActionParamSLONG	31	O2-inline(add esp,4)	NEQ@0047cebd	==0054a480
+0047e196	head	CActionParam	32	framepointer	NEQ@0041c88f	!=0054a480
+0047e196	head	CActionParamSLONG	31	outofline-dtor	NEQ@0047cebd	!=0054a480
+0047e196	optin	CActionParam	32	framepointer	NEQ@0041c88f	!=0054a480
+0047e196	optin	CActionParamSLONG	32	framepointer	NEQ@0047cebd	!=0054a480

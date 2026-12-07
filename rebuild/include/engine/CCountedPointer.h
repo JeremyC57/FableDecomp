@@ -648,6 +648,32 @@ void CCountedPointer<NUISystem::CComponent>::Reset(NUISystem::CComponent* data)
 #pragma optimize("s", on)
 #endif
 #endif
+#ifdef FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_SON_TU
+#if defined(FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY) || defined(FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_YOFF_TU)
+#error FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_SON_TU and FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY(_YOFF_TU) define the same specialization: use one
+#endif
+// DEF50 opt-in (2026-12-07, R48-3 category B). The sibling of FABLE_RETAIL_CCOUNTEDPOINTER_CCOMPONENT_RESET_SIZE_BODY_YOFF_TU for TUs whose
+// row head sets only `#pragma optimize("s", on)` above its include of this header and scopes `optimize("y", off)` to the row's own
+// function (y at the command line /Oy everywhere else). The optimize state here is already the owner's (s on, y on), so the block sets
+// no pragma and restores none: it only defines the same specialization (the NF352 body, token for token). Fidelity as the NF364 block
+// (scaffolding for link determinism; the owner is 0x00429C6F). Define the macro before the first include of this header, only where
+// the state here is s on + y on with every other setting at the command line. Not with the two blocks above (#error).
+// ?Reset@?$CCountedPointer@VCComponent@NUISystem@@@@QAEXPAVCComponent@NUISystem@@@Z = 0x00429C6F (59 bytes, calls ReleaseData 0x004291DE,
+// stores DeleteData 0x00428B10).
+namespace NUISystem { class CComponent; }
+#if defined(_MSC_VER)
+template<> __declspec(noinline) inline
+#else
+template<> inline
+#endif
+void CCountedPointer<NUISystem::CComponent>::Reset(NUISystem::CComponent* data)
+{
+    ReleaseData();
+    Data = data;
+    if (data)
+        Info = new CCPPointerInfo(1, DeleteData, (void*)Data);
+}
+#endif
 #ifdef FABLE_RETAIL_ORCHARD_FARMER_INLINE_VIRTUAL
 #include "fable_compiler.h"
 #include "fable_assert.h"

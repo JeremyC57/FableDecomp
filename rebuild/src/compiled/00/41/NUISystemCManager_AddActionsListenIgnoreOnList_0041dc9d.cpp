@@ -15,8 +15,10 @@
 // component's CActionParam base at +0x18); the list's slots 67 / 70 are AddActionOnSelected / AddActionOnInactive (were descriptive
 // AddListenAction / AddIgnoreAction); the function is the virtual ?AddActionsListenIgnoreOnList@CManager@NUISystem@@UAE..@Z
 // (Ego_r.pdb; engine/NUISystem_CManager.h).
+// DEF50 (R48-3 category B): the CActionParam inline-dtor opt-ins, so this TU's pick-any ??_GCActionParam* copies expand the
+// inline dtor as retail's 0x0041C88F / 0x0041C8C5 / 0x0047CE87 / 0x0047CEBD do. Row code unchanged.
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR
 #pragma optimize("s", on)
-#pragma optimize("y", off)
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CCHARSTRING
@@ -35,6 +37,9 @@
 #include "engine/NUISystem_CActionParamULONG.h"
 namespace NUISystem {
 
+// DEF50 (R48-3 category B): optimize("y", off) is scoped to this function (it was file-wide), so the TU's pick-any copies
+// (the CActionParam ??_G, list<CActionParam*> insert / _M_create_node, ...) build frame-pointer-omitted as retail's.
+#pragma optimize("y", off)
 void CManager::AddActionsListenIgnoreOnList(CComponent* list, CComponent* first, CComponent* second, EEvent event)
 {
     CCountedPointer<CAction> listenFirst(new CAction);
@@ -58,5 +63,6 @@ void CManager::AddActionsListenIgnoreOnList(CComponent* list, CComponent* first,
     list->AddActionOnSelected(ignoreSecond);
     list->AddActionOnInactive(listenSecond);
 }
+#pragma optimize("y", on)
 
 }

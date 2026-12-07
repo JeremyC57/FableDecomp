@@ -1,0 +1,3 @@
+# leaf ?CClockDef_scalar_deleting_destructor@@YIPAXPAVCClockDef@@HE@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	n	??_GCDefPointeeBase@@UAEPAXI@Z

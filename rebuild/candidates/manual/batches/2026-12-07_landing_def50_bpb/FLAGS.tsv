@@ -1,0 +1,5 @@
+id	address	flag	evidence
+F50-1	-	the witness stage ran with gen/witness501s_sim.py (the F47-2 simulation copy, as DEF48/49) on the trkrun sandbox; the stock post stage runs at landing	x/wit_all/
+F50-2	-	the Q49-1 census ran its first part with the positional coffeq (it over-reports section order / alignment as DIFF); SAME lines are strict; every kept DIFF pair was re-compared with the keyed coffeq (q1/RECOMPARE.txt)	held/q1/
+F50-3	-	early bprobe probes (x/b/probe1-3, probe5-7) compiled without polling the landing marker (the [ -e ] check did not wait); bprobe polls in comp() since; run sources built from probes (runs/nfb 0x00570332 from probe7; bpa/bpb from probe4, whose run script polled once at start) were regraded under polled scripts (grade_run2, land_check); whether a landing ran during the early probes is not recorded	gen/bprobe.py
+F50-4	-	the Q49-1 align-only class: with the implicit base dtor the emitted ??1CSubDefClassBase COMDAT loses its 16-byte alignment (2**4 -> 2**0) in many objects; bytes identical, pk_all does not see alignment	held/q1/
