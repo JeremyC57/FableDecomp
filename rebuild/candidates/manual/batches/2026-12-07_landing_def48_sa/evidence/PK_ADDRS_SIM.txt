@@ -1,0 +1,4 @@
+== 00453888 (addrs: ??0CSpecialEffectsStringMap@@QAE@XZ -> 00453888, the run's TABLE_CHANGES + SELF_SYMBOLS)
+      6 EQ      16 NOADDR 
+== 0045c8d3 (addrs: ??0CSpecialEffectsStringMap@@QAE@XZ -> 00453888, the run's TABLE_CHANGES + SELF_SYMBOLS)
+      8 EQ      18 NOADDR 

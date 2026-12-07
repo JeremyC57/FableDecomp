@@ -1,0 +1,2 @@
+REPRODUCED_SLOT 005cd2a6 ??_ECTCInventoryStats@@UAEPAXI@Z 005d88fa
+{'reproduced': 5, 'reproduced_leaf': 4, 'reproduced_slot': 1, 'table_lines': 5}

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005d88fa   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  005d88fa RELOCATION_MATCH CTCInventoryStats::??_GCTCInventoryStats@@UAEPAXI@Z

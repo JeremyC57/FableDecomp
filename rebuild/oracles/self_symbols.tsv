@@ -1058,7 +1058,7 @@ address	symbol	status	leaf_given
 00453842	?CSmashableDef_Copy@@YIXPAVCSmashableDef@@PAXPBV1@@Z	RELOCATION_MATCH	Copy
 00453867	??0CDegradableDef@@QAE@XZ	RELOCATION_MATCH	??0CDegradableDef@
 00453884	?GetSizeofClass@CDegradableDef@@UAEKXZ	MATCH	?GetSizeofClass@CDegradableDef@@UAEKXZ
-00453888	??0CStringOwner_00453888@@QAE@XZ	RELOCATION_MATCH	CStringOwner_00453888
+00453888	??0CSpecialEffectsStringMap@@QAE@XZ	RELOCATION_MATCH	??0CSpecialEffectsStringMap@@QAE@XZ
 00453899	?Copy@CActionUseDef@@UAEXPBVCDefClassBase@@@Z	MATCH	Copy
 0045389e	??4CBase_00431f10_Derived_0045389e@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	??4_unattributed@
 004538cb	??0CTargetingDef@@QAE@XZ	RELOCATION_MATCH	??0CTargetingDef@
@@ -1395,7 +1395,7 @@ address	symbol	status	leaf_given
 0045c614	??4CCreatureGenerationFamilyDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CCreatureGenerationFamilyDef@@QAEAAV0@ABV0@@Z
 0045c75b	?OnReadFinished_0045c75b@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 0045c8c3	?Transfer@S@@QAEXPAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer
-0045c8d3	??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z	RELOCATION_MATCH	??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@
+0045c8d3	??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z	RELOCATION_MATCH	??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z
 0045c91d	?WriteState_0045c91d@@YIXPAVCDataOutputStream@@PAUSTree@@@Z	RELOCATION_MATCH	WriteState_0045c91d
 0045cb17	?Copy@CHeroAbilityDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CHeroAbilityDef@@UAEXPBVCDefClassBase@@@Z
 0045cb1c	??4CHeroAbilityDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CHeroAbilityDef@
@@ -6001,7 +6001,7 @@ address	symbol	status	leaf_given
 005d8730	?erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEIABK@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@
 005d877d	?GetClassTypeName@CTCInventoryStats@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCInventoryStats@@UBE?AVCCharString@@XZ
 005d8797	?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z	MATCH	?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z
-005d88fa	?CTCInventoryStats_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+005d88fa	??_GCTCInventoryStats@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCInventoryStats@@UAEPAXI@Z
 005d8c6a	?Transfer_long_@CPersistContext@@QAEXPADPAJ@Z	RELOCATION_MATCH	Transfer<long>
 005d8cb0	?Get@T@@QAEHXZ	MATCH	vfunc_1
 005d8e20	?RemoveFromInventory@CTCInventoryItem@@QAEXXZ	RELOCATION_MATCH	RemoveFromInventory

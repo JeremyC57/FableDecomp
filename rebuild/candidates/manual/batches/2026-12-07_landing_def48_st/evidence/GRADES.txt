@@ -1,0 +1,15 @@
+== grade_head_ns.txt
+005d88fa   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005d88fa   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+  005d88fa RELOCATION_MATCH CTCInventoryStats::`scalar_deleting_destructor'
+== grade_head_st.txt
+005d88fa   WARN SHARED_HEADER_AVAILABLE CTCInventoryStats (engine/CTCInventoryStats.h)
+005d88fa   HEADER_POLICY    -      `scalar_deleting_destructor'
+== grade_new_ns.txt
+005d88fa   WARN STANDIN_LEAF ??_GCTCInventoryStats@@UAEPAXI@Z (catalog CTCInventoryStats::`scalar_deleting_destructor'; names another function)
+005d88fa   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+  005d88fa RELOCATION_MATCH CTCInventoryStats::??_GCTCInventoryStats@@UAEPAXI@Z
+== grade_new_st.txt
+005d88fa   WARN STANDIN_LEAF ??_GCTCInventoryStats@@UAEPAXI@Z (catalog CTCInventoryStats::`scalar_deleting_destructor'; names another function)
+005d88fa   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+  005d88fa RELOCATION_MATCH CTCInventoryStats::??_GCTCInventoryStats@@UAEPAXI@Z

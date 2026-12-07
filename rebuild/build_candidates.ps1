@@ -146126,7 +146126,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00453888'
-        Module = '_unattributed'
+        Module = 'CSpecialEffectsStringMap'
         Source = '00/45/unattributed_CStringOwner00453888_00453888.cpp'
         TestSource = '00/45/unattributed_CStringOwner00453888_00453888_test.cpp'
         PassPattern = '00453888_TEST PASS'

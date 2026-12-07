@@ -1,0 +1,5 @@
+00/5c/CTCInventoryStats_CTCInventoryStats_005cd2a6.cpp	D:0	U:0
+00/5c/CTCInventoryStats_CTCInventoryStats_005cd2fe.cpp	D:0	U:0
+00/5d/CTCInventoryStats_scalardeletingdestructor_005d88fa.cpp	D:2	U:
+CENSUS_DONE 138
+# list: the 138 landed sources naming CTCInventoryStats (catalog flags); symbols: ??_GCTCInventoryStats@@UAEPAXI@Z ??_ECTCInventoryStats@@UAEPAXI@Z ?CTCInventoryStats_ScalarDeletingDestructor@@YIPAXPAXHI@Z 

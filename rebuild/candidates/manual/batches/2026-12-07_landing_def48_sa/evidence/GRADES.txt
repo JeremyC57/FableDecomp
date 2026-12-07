@@ -1,0 +1,28 @@
+== grade_head_st.txt
+00453888   LEAF_MISMATCH(??0CStringOwner_00453888@@QAE@XZ) PASS   CStringOwner_00453888
+0045c8d3   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045c8d3   HEADER_POLICY    -      Transfer<CSpecialEffectsStringMap>
+== grade_new_st.txt
+00453888   RELOCATION_MATCH PASS   CStringOwner_00453888
+0045c8d3   WARN RELOC_NAME: ??$GFSerialiseMapBinaryOut@JKU?$less@K@std@@@@YIXAAVCDataOutputStream@@ABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z -> 0045c91d labelled '_global:
+0045c8d3   RELOCATION_MATCH PASS   Transfer<CSpecialEffectsStringMap>
+  00453888 RELOCATION_MATCH _unattributed::??0CSpecialEffectsStringMap@@QAE@XZ
+  0045c8d3 RELOCATION_MATCH CPersistContext::??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z
+== grade_head_ns.txt
+00453888   WARN RELOC_NAME: ??0CMember_004533c5Member@@QAE@XZ -> 004533c5 labelled 'std::map<unsigned long,long,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::map'
+00453888   WARN STANDIN_LEAF ??0CStringOwner_00453888@@QAE@XZ (catalog _unattributed::CStringOwner_00453888; address-only name)
+00453888   RELOCATION_MATCH PASS   CStringOwner_00453888
+0045c8d3   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045c8d3   WARN RELOC_NAME: ??0CSpecialEffectsStringMap@@QAE@XZ -> 004533c5 labelled 'std::map<unsigned long,long,std::less<unsigned long>,std::allocator<std::pair<const unsigned long,long> > >::map'
+0045c8d3   WARN RELOC_NAME: ?GFSerialiseMapBinaryOut_ULongLong@@YIXPAVCDataOutputStream@@PBUCULongLongMap@@@Z -> 0045c91d labelled '_global::WriteState_0045c91d'
+0045c8d3   WARN RELOC_NAME: ?GFSerialiseMapBinaryIn_ULongLong@@YIXPAVCMemoryDataInputStream@@PAUCULongLongMap@@@Z -> 0045c95a labelled 'GFSerialiseMapBinaryIn<long, unsigned long, std::less<unsigned l
+0045c8d3   WARN RELOC_NAME: ??1CULongLongMap@@QAE@XZ -> 004518e1 labelled 'std::_Rb_tree<unsigned long,std::pair<const unsigned long,long>,std::_Select1st<std::pair<const unsigned long,long> >,std::le
+0045c8d3   RELOCATION_MATCH PASS   Transfer<CSpecialEffectsStringMap>
+  00453888 RELOCATION_MATCH _unattributed::CStringOwner_00453888
+  0045c8d3 RELOCATION_MATCH CPersistContext::??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@
+== grade_new_ns.txt
+00453888   RELOCATION_MATCH PASS   CStringOwner_00453888
+0045c8d3   WARN RELOC_NAME: ??$GFSerialiseMapBinaryOut@JKU?$less@K@std@@@@YIXAAVCDataOutputStream@@ABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z -> 0045c91d labelled '_global:
+0045c8d3   RELOCATION_MATCH PASS   Transfer<CSpecialEffectsStringMap>
+  00453888 RELOCATION_MATCH _unattributed::??0CSpecialEffectsStringMap@@QAE@XZ
+  0045c8d3 RELOCATION_MATCH CPersistContext::??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z

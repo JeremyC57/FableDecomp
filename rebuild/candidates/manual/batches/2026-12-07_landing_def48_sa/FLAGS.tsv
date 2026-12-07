@@ -1,0 +1,4 @@
+id	address	flag	evidence
+F48-1	-	the witness stage was run with gen/witness501s_sim.py (F47-2 copy, root = the trkrun sandbox), and gen/wit2.sh adds EXTRA rows (005cd2a6 for runs/st); evidence only, the stock post stage runs at landing with --rewitness-extra 005cd2a6 for st	runs/WITNESS_*.txt
+F48-2	004533c5	after runs/sa the target moves split_pdb_multi -> split_fixable (not to agree): the last made-up binder ??0CMember_004533c5@@ (witness 00454629) waits on R48-2	runs/sa/EXPECTED_MOVES.tsv
+F48-3	0045c91d	the self is the made-up ?WriteState_0045c91d@@ while the PDB GFSerialiseMapBinaryOut spelling is bound there (RELOC_NAME warn in the sa grades); NAME_FIXES	NAME_FIXES.tsv

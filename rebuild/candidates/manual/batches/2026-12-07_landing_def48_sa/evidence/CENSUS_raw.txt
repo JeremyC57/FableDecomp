@@ -1,0 +1,5 @@
+00/45/unattributed_CStringOwner00453888_00453888.cpp	D:	U:2
+00/45/CSpecialEffectsDef_CSpecialEffectsDef_00454629.cpp	D:	U:6
+00/45/CPersistContext_TransferCSpecialEffectsStringMap_0045c8d3.cpp	D:1	U:0,3,4,5
+CENSUS_DONE 98
+# list: landed sources naming CSpecialEffectsStringMap / CSpecialEffectsDef.h / CMember_004533c5 / CULongLongMap / _ULongLong (98, compiled with catalog flags); symbols: ??0CSpecialEffectsStringMap@@QAE@XZ ??1CSpecialEffectsStringMap@@QAE@XZ ??0CMember_004533c5Member@@QAE@XZ ??1CULongLongMap@@QAE@XZ ?GFSerialiseMapBinaryIn_ULongLong@@YIXPAVCMemoryDataInputStream@@PAUCULongLongMap@@@Z ?GFSerialiseMapBinaryOut_ULongLong@@YIXPAVCDataOutputStream@@PBUCULongLongMap@@@Z ??0CMember_004533c5@@QAE@XZ 

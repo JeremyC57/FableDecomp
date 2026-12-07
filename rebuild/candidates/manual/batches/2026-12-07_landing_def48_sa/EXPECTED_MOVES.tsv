@@ -1,0 +1,4 @@
+address	from	to	why
+004533c5	split_pdb_multi	split_fixable	the misplaced FableWin binder ??0CSpecialEffectsStringMap@@QAE@XZ (witness 0045c8d3) and the made-up ??0CMember_004533c5Member@@ (witness 00453888) are deleted; one made-up binder remains (??0CMember_004533c5@@, witness 00454629, HELD: run sb), so the split is fixable, no longer two PDB names (R47-4)
+00453888	standin	agree_pdb	self respelt from the made-up ??0CStringOwner_00453888@@ to the FableWin.pdb ??0CSpecialEffectsStringMap@@QAE@XZ (one PDB); its misplaced binder at 0x004533C5 deleted
+0045c95a	split_fixable	agree_pdb	its made-up binder ?GFSerialiseMapBinaryIn_ULongLong@@ (witness 0045c8d3) deleted; the ported witness calls the Ego_r / FableWin spelling already bound (witness 005d8978)

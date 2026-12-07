@@ -1,0 +1,6 @@
+== HEAD 005cd2a6 with --addrs ??_GCTCInventoryStats@@UAEPAXI@Z -> 005d88fa
+EQ	??_GCTCInventoryStats@@UAEPAXI@Z
+  totals:       4 EQ      12 NOADDR 
+== HEAD 005cd2fe with --addrs ??_GCTCInventoryStats@@UAEPAXI@Z -> 005d88fa
+EQ	??_GCTCInventoryStats@@UAEPAXI@Z
+  totals:       1 EQ       2 NOADDR 

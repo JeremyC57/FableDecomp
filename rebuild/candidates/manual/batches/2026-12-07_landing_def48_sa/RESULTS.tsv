@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00453888	ACCEPT	??0CStringOwner_00453888@@QAE@XZ	??0CSpecialEffectsStringMap@@QAE@XZ	respell + port onto engine/CSpecialEffectsDef.h (implicit ctor; FableWin.pdb one PDB); strict RELOCATION_MATCH PASS
+0045c8d3	ACCEPT	??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z	??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z	port onto engine/CSpecialEffectsDef.h + CPersistContext.h + CPersistTraits.h (self unchanged; descriptive one-argument form); strict RELOCATION_MATCH PASS

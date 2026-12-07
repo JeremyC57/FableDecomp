@@ -1468,9 +1468,9 @@ address	set	witnessed_by_other_row	symbol
 0052abd0	fablewin	n	?IsToUnsheatheItemsAfterCutscenes@CThingPlayerCreature@@UBE_NXZ
 0052abe0	fablewin	n	?IsPlayerCharacter@CThingPlayerCreature@@UBE_NXZ
 0052ada0	fablewin	n	??0CCompressorZlib@@QAE@XZ
-0052ade0	fablewin	n	?Compress@CACompressor@@UAEXPAXK0KAAVCCompressionInfo@@@Z
-0052adf0	fablewin	n	?Decompress@CACompressor@@UAEXPAXK0KAAVCCompressionInfo@@@Z
-0052ae00	fablewin	n	?SetQuality@CACompressor@@UAEXM@Z
+0052ade0	fablewin	y	?Compress@CACompressor@@UAEXPAXK0KAAVCCompressionInfo@@@Z
+0052adf0	fablewin	y	?Decompress@CACompressor@@UAEXPAXK0KAAVCCompressionInfo@@@Z
+0052ae00	fablewin	y	?SetQuality@CACompressor@@UAEXM@Z
 0052af00	fablewin	n	??0?$map@_KU?$pair@VCCharString@@VCWideString@@@std@@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KU?$pair@VCCharString@@VCWideString@@@std@@@std@@@2@@std@@QAE@XZ
 0052d700	egod	n	??_GCChangingStateComponent@NUISystem@@W3AEPAXI@Z
 0052e1a0	fablewin	n	??0?$set@W4EEvent@NUISystem@@U?$less@W4EEvent@NUISystem@@@std@@V?$allocator@W4EEvent@NUISystem@@@4@@std@@QAE@XZ

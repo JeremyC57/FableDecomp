@@ -2304,7 +2304,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00453842	Copy	CSmashableDef	__thiscall	void	2	CSmashableDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CSmashableDef_Copy_00453842.cpp
 00453867	CDegradableDef	CDegradableDef	__thiscall	undefined	1	CAIStateGroup_WhisperPotionCombat *	0	yes	accepted									
 00453884	GetSizeofClass	CDegradableDef	__thiscall	ulong	1	CDegradableDef *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CDegradableDef_GetSizeofClass_00453884.cpp
-00453888	CStringOwner_00453888	_unattributed	__thiscall	undefined	1	list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_> *	0	yes	accepted									
+00453888	CSpecialEffectsStringMap	CSpecialEffectsStringMap	__thiscall	undefined	1	list<CMessageEvent_const*,std::allocator<CMessageEvent_const*>_> *	0	yes	accepted									
 00453899	Copy	CActionUseDef	__thiscall	void	2	CActionUseDef *,CDefClassBase const *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\45\CActionUseDef_Copy_00453899.cpp
 0045389e	operator=	_unattributed	unknown	undefined	0		0	yes	accepted									
 004538cb	CTargetingDef	CTargetingDef	__thiscall	undefined	1	CAIStateGroupBase *	0	yes	accepted									
@@ -12140,7 +12140,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005d8797	OnItemSelected	CTCInventoryStats	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005d87a1	OnChangeCategory	CTCInventoryStats	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005d87b6	insert_unique	std::_Rb_tree<unsigned long, std::pair<unsigned long const, long>, std::_Select1st<std::pair<unsigned long const, long>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, long>>>	unknown	undefined	0		0	yes	accepted									
-005d88fa	`scalar_deleting_destructor'	CTCInventoryStats	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CLandscapeBackgroundPatch_vectordeletingdestructor_005d88fa.cpp
+005d88fa	`scalar deleting destructor'	CTCInventoryStats	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CLandscapeBackgroundPatch_vectordeletingdestructor_005d88fa.cpp
 005d8916	insert	std::map<unsigned long,long,std::less<unsigned long>,std::allocator<std::pair<unsigned long const,long>>>	__thiscall	C2DVector	3	CPersistTraits<C2DVector> *,CPersistContext *,CStringParser *	1	yes	accepted									
 005d8933	operator[]	std::map<unsigned long, long, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, long>>>	__thiscall	long *	2	map<NUISystem::CComponent*,long,std::less<NUISystem::CComponent*>,std::allocator<std::pair<NUISystem::CComponent*_const,long>_>_> *,CComponent * *	1	yes	accepted									
 005d8978	TransferMap<long,unsigned long>	CPersistContext	__thiscall	void	4	CPersistContext *,char *,map<long,long,std::less<long>,std::allocator<std::pair<long_const_,long>_>_> *,long *	1	yes	accepted									

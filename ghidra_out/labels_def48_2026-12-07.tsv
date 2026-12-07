@@ -1,0 +1,3 @@
+address	name	evidence
+00453888	CSpecialEffectsStringMap::CSpecialEffectsStringMap	Landed self (one PDB: FableWin 0x019354B8), landing_def48_sa
+005d88fa	CTCInventoryStats::`scalar deleting destructor'	Landed self (one PDB: FableWin 0x021A895D), landing_def48_st

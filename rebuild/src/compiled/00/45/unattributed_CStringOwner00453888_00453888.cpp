@@ -1,24 +1,26 @@
-// CStringOwner_00453888::CStringOwner_00453888() -- constructs one CMember_004533c5 member at +0x0; the owning class is not identifiable
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00453888, oracle length 12 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CMember_004533c5::CMember_004533c5 ; mov eax,esi ; pop esi ; ret
-// Default constructor of a non-polymorphic class whose only constructed member is a CMember_004533c5
-// at +0x0 (default constructor @ 0x004533C5: stores a null data pointer and bumps the
-// string-instance counter). No vtable store and no other initialisation, so the owning class
-// cannot be named from the body; it is landed under a descriptive placeholder. One of
-// 20 bodies of this shape.
-struct CMember_004533c5Member {
-    CMember_004533c5Member();                        // 0x004533C5
-};
-
-struct CStringOwner_00453888 {
-    CMember_004533c5Member m_string;                 // +0x0
-    CStringOwner_00453888();
-};
-
-CStringOwner_00453888::CStringOwner_00453888()
-    : m_string()
+// CSpecialEffectsStringMap::CSpecialEffectsStringMap() -- the compiler-generated default constructor of the shared header class: its only
+//   member ContainmentMap (std::map<unsigned long, long> at +0) constructed by the out-of-line STLport map() 0x004533C5; returns this
+// Leaf: ??0CSpecialEffectsStringMap@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00453888, 12 bytes, thiscall, plain `ret` (size-optimised def module).
+// Name (DEF48, PRIORITY def48 / R47-4): FableWin.pdb 0x019354B8 ??0CSpecialEffectsStringMap@@QAE@XZ (one PDB; its partner
+//   ??1CSpecialEffectsStringMap@@QAE@XZ is FableWin 0x01935524, retail 0x00453894 `jmp ~_Rb_tree 0x004518E1`). Ego_r.pdb
+//   CSpecialEffectsStringMap { map<unsigned long, long> ContainmentMap; } (engine/CSpecialEffectsDef.h). Was the made-up
+//   ??0CStringOwner_00453888@@QAE@XZ on a row-local model calling the made-up ??0CMember_004533c5Member@@QAE@XZ.
+// Callees: std::map<unsigned long, long>::map() 0x004533C5 (??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ,
+//   FableWin.pdb; landed row).
+// Shape: the 0x004533C5 recipe (FABLE_RETAIL_STLP_MAP + FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE) with FABLE_RETAIL_STLP_MAP_CTOR_NOINLINE,
+//   so this size TU calls map() out of line as retail does. The class declares no constructor (R1: implicit).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_MAP_CTOR_NOINLINE
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#include "engine/CSpecialEffectsDef.h"
+namespace {
+// Fidelity: scaffolding, not retail: makes VC7.1 emit the implicit default constructor (this row's leaf). Internal to this TU
+// (anonymous namespace); never called.
+void EmitCSpecialEffectsStringMap()
 {
+    delete new CSpecialEffectsStringMap;
+}
 }

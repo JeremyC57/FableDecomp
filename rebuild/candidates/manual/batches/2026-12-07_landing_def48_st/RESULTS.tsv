@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+005d88fa	ACCEPT	?CTCInventoryStats_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCInventoryStats@@UAEPAXI@Z	respell (FableWin.pdb one PDB) + port: Option S thin row of the ctor 0x005CD2A6 (ctor-owned unit); strict RELOCATION_MATCH PASS

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??_ECTCInventoryStats@@UAEPAXI@Z	005d88fa	005cd2a6	HP26 slot witness (landing def47_ab DERIVED_skipped.tsv): ??_7CTCInventoryStats@@6BCTCInventoryBase@NInventory@@@ slot 0 emitted by landed row 005cd2a6 (Ego_r.pdb ??_E spelling); the target's self is now ??_GCTCInventoryStats@@UAEPAXI@Z (FableWin.pdb, this run), bytes EQ (stock vtmi)

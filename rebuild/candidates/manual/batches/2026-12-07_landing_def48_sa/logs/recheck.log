@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00453888   RELOCATION_MATCH PASS   CSpecialEffectsStringMap
+0045c8d3   WARN RELOC_NAME: ??$GFSerialiseMapBinaryOut@JKU?$less@K@std@@@@YIXAAVCDataOutputStream@@ABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z -> 0045c91d labelled '_global::WriteState_0045c91d'
+0045c8d3   RELOCATION_MATCH PASS   Transfer<CSpecialEffectsStringMap>
+
+WINS: 2
+  00453888 RELOCATION_MATCH CSpecialEffectsStringMap::??0CSpecialEffectsStringMap@@QAE@XZ
+  0045c8d3 RELOCATION_MATCH CPersistContext::??$Transfer@VCSpecialEffectsStringMap@@@CPersistContext@@QAEXAAVCSpecialEffectsStringMap@@@Z
