@@ -145174,420 +145174,420 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008b5550'
-        Module = '_global'
+        Module = 'CCombatSequence_GenericRangedAttack'
         Source = '00/8b/global_AllocCCombatSequenceGenericRangedAttack_008b5550.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceGenericRangedAttack_008b5550_test.cpp'
         PassPattern = '008b5550_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5590'
-        Module = '_global'
+        Module = 'CCombatSequence_GenericLeader'
         Source = '00/8b/global_AllocCCombatSequenceGenericLeader_008b5590.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceGenericLeader_008b5590_test.cpp'
         PassPattern = '008b5590_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b55d0'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditUnblockableAttack'
         Source = '00/8b/global_AllocCCombatSequenceBanditUnblockableAttack_008b55d0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditUnblockableAttack_008b55d0_test.cpp'
         PassPattern = '008b55d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5610'
-        Module = '_global'
+        Module = 'CCombatSequence_NonInterruptableBoxStrafe'
         Source = '00/8b/global_AllocCCombatSequenceNonInterruptableBoxStrafe_008b5610.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceNonInterruptableBoxStrafe_008b5610_test.cpp'
         PassPattern = '008b5610_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5650'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditAdvanceFar'
         Source = '00/8b/global_AllocCCombatSequenceBanditAdvanceFar_008b5650.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditAdvanceFar_008b5650_test.cpp'
         PassPattern = '008b5650_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5690'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditAttackFar'
         Source = '00/8b/global_AllocCCombatSequenceBanditAttackFar_008b5690.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditAttackFar_008b5690_test.cpp'
         PassPattern = '008b5690_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b56d0'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditAttackMiddle'
         Source = '00/8b/global_AllocCCombatSequenceBanditAttackMiddle_008b56d0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditAttackMiddle_008b56d0_test.cpp'
         PassPattern = '008b56d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5710'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditAttackSide'
         Source = '00/8b/global_AllocCCombatSequenceBanditAttackSide_008b5710.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditAttackSide_008b5710_test.cpp'
         PassPattern = '008b5710_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5750'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditAttackNear'
         Source = '00/8b/global_AllocCCombatSequenceBanditAttackNear_008b5750.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditAttackNear_008b5750_test.cpp'
         PassPattern = '008b5750_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5790'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditIdleNear'
         Source = '00/8b/global_AllocCCombatSequenceBanditIdleNear_008b5790.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditIdleNear_008b5790_test.cpp'
         PassPattern = '008b5790_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b57d0'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditIdleMiddle'
         Source = '00/8b/global_AllocCCombatSequenceBanditIdleMiddle_008b57d0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditIdleMiddle_008b57d0_test.cpp'
         PassPattern = '008b57d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5810'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditBoast'
         Source = '00/8b/global_AllocCCombatSequenceBanditBoast_008b5810.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditBoast_008b5810_test.cpp'
         PassPattern = '008b5810_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5850'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditKingAttack'
         Source = '00/8b/global_AllocCCombatSequenceBanditKingAttack_008b5850.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditKingAttack_008b5850_test.cpp'
         PassPattern = '008b5850_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5890'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditKingAdvance'
         Source = '00/8b/global_AllocCCombatSequenceBanditKingAdvance_008b5890.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditKingAdvance_008b5890_test.cpp'
         PassPattern = '008b5890_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b58d0'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditKingBackOff'
         Source = '00/8b/global_AllocCCombatSequenceBanditKingBackOff_008b58d0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditKingBackOff_008b58d0_test.cpp'
         PassPattern = '008b58d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5910'
-        Module = '_global'
+        Module = 'CCombatSequence_BanditKingSpinAround'
         Source = '00/8b/global_AllocCCombatSequenceBanditKingSpinAround_008b5910.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBanditKingSpinAround_008b5910_test.cpp'
         PassPattern = '008b5910_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5950'
-        Module = '_global'
+        Module = 'CCombatSequence_FodderMainAttack'
         Source = '00/8b/global_AllocCCombatSequenceFodderMainAttack_008b5950.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceFodderMainAttack_008b5950_test.cpp'
         PassPattern = '008b5950_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5990'
-        Module = '_global'
+        Module = 'CCombatSequence_FodderUnblockableMainAttack'
         Source = '00/8b/global_AllocCCombatSequenceFodderUnblockableMainAttack_008b5990.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceFodderUnblockableMainAttack_008b5990_test.cpp'
         PassPattern = '008b5990_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b59d0'
-        Module = '_global'
+        Module = 'CCombatSequence_FodderSecondaryAttack'
         Source = '00/8b/global_AllocCCombatSequenceFodderSecondaryAttack_008b59d0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceFodderSecondaryAttack_008b59d0_test.cpp'
         PassPattern = '008b59d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5a10'
-        Module = '_global'
+        Module = 'CCombatSequence_FodderCombatIdle'
         Source = '00/8b/global_AllocCCombatSequenceFodderCombatIdle_008b5a10.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceFodderCombatIdle_008b5a10_test.cpp'
         PassPattern = '008b5a10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5a50'
-        Module = '_global'
+        Module = 'CCombatSequence_ScorpionLungeAttack'
         Source = '00/8b/global_AllocCCombatSequenceScorpionLungeAttack_008b5a50.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceScorpionLungeAttack_008b5a50_test.cpp'
         PassPattern = '008b5a50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5a90'
-        Module = '_global'
+        Module = 'CCombatSequence_KingScorpionTailPlunge'
         Source = '00/8b/global_AllocCCombatSequenceKingScorpionTailPlunge_008b5a90.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceKingScorpionTailPlunge_008b5a90_test.cpp'
         PassPattern = '008b5a90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5ad0'
-        Module = '_global'
+        Module = 'CCombatSequence_TrollDoubleSwipe'
         Source = '00/8b/global_AllocCCombatSequenceTrollDoubleSwipe_008b5ad0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceTrollDoubleSwipe_008b5ad0_test.cpp'
         PassPattern = '008b5ad0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5b10'
-        Module = '_global'
+        Module = 'CCombatSequence_TrollDoubleSwipeNonMelee'
         Source = '00/8b/global_AllocCCombatSequenceTrollDoubleSwipeNonMelee_008b5b10.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceTrollDoubleSwipeNonMelee_008b5b10_test.cpp'
         PassPattern = '008b5b10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5b50'
-        Module = '_global'
+        Module = 'CCombatSequence_TrollOpeningGroundPound'
         Source = '00/8b/global_AllocCCombatSequenceTrollOpeningGroundPound_008b5b50.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceTrollOpeningGroundPound_008b5b50_test.cpp'
         PassPattern = '008b5b50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5b90'
-        Module = '_global'
+        Module = 'CCombatSequence_TrollProjectileAttack'
         Source = '00/8b/global_AllocCCombatSequenceTrollProjectileAttack_008b5b90.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceTrollProjectileAttack_008b5b90_test.cpp'
         PassPattern = '008b5b90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5bd0'
-        Module = '_global'
+        Module = 'CCombatSequence_TrollBurrowPursue'
         Source = '00/8b/global_AllocCCombatSequenceTrollBurrowPursue_008b5bd0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceTrollBurrowPursue_008b5bd0_test.cpp'
         PassPattern = '008b5bd0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5c10'
-        Module = '_global'
+        Module = 'CCombatSequence_TrollBurrowPursueNoZone'
         Source = '00/8b/global_AllocCCombatSequenceTrollBurrowPursueNoZone_008b5c10.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceTrollBurrowPursueNoZone_008b5c10_test.cpp'
         PassPattern = '008b5c10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5c50'
-        Module = '_global'
+        Module = 'CCombatSequence_TrollRockPursue'
         Source = '00/8b/global_AllocCCombatSequenceTrollRockPursue_008b5c50.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceTrollRockPursue_008b5c50_test.cpp'
         PassPattern = '008b5c50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5c90'
-        Module = '_global'
+        Module = 'CCombatSequence_TrollRockPursueNoZone'
         Source = '00/8b/global_AllocCCombatSequenceTrollRockPursueNoZone_008b5c90.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceTrollRockPursueNoZone_008b5c90_test.cpp'
         PassPattern = '008b5c90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5cd0'
-        Module = '_global'
+        Module = 'CCombatSequence_TrollRockAdvance'
         Source = '00/8b/global_AllocCCombatSequenceTrollRockAdvance_008b5cd0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceTrollRockAdvance_008b5cd0_test.cpp'
         PassPattern = '008b5cd0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5d10'
-        Module = '_global'
+        Module = 'CCombatSequence_TrollRockThrowRock'
         Source = '00/8b/global_AllocCCombatSequenceTrollRockThrowRock_008b5d10.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceTrollRockThrowRock_008b5d10_test.cpp'
         PassPattern = '008b5d10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5d50'
-        Module = '_global'
+        Module = 'CCombatSequence_TrollRockIdle'
         Source = '00/8b/global_AllocCCombatSequenceTrollRockIdle_008b5d50.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceTrollRockIdle_008b5d50_test.cpp'
         PassPattern = '008b5d50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5d90'
-        Module = '_global'
+        Module = 'CCombatSequence_TrollRockShuffleBack'
         Source = '00/8b/global_AllocCCombatSequenceTrollRockShuffleBack_008b5d90.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceTrollRockShuffleBack_008b5d90_test.cpp'
         PassPattern = '008b5d90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5dd0'
-        Module = '_global'
+        Module = 'CCombatSequence_VillagerAttack'
         Source = '00/8b/global_AllocCCombatSequenceVillagerAttack_008b5dd0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceVillagerAttack_008b5dd0_test.cpp'
         PassPattern = '008b5dd0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5e10'
-        Module = '_global'
+        Module = 'CCombatSequence_VillagerBackOff'
         Source = '00/8b/global_AllocCCombatSequenceVillagerBackOff_008b5e10.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceVillagerBackOff_008b5e10_test.cpp'
         PassPattern = '008b5e10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5e50'
-        Module = '_global'
+        Module = 'CCombatSequence_VillagerStepIn'
         Source = '00/8b/global_AllocCCombatSequenceVillagerStepIn_008b5e50.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceVillagerStepIn_008b5e50_test.cpp'
         PassPattern = '008b5e50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5e90'
-        Module = '_global'
+        Module = 'CCombatSequence_VillagerAdvance'
         Source = '00/8b/global_AllocCCombatSequenceVillagerAdvance_008b5e90.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceVillagerAdvance_008b5e90_test.cpp'
         PassPattern = '008b5e90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5ed0'
-        Module = '_global'
+        Module = 'CCombatSequence_VillagerCombo'
         Source = '00/8b/global_AllocCCombatSequenceVillagerCombo_008b5ed0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceVillagerCombo_008b5ed0_test.cpp'
         PassPattern = '008b5ed0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5f10'
-        Module = '_global'
+        Module = 'CCombatSequence_VillagerComboUnblockable'
         Source = '00/8b/global_AllocCCombatSequenceVillagerComboUnblockable_008b5f10.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceVillagerComboUnblockable_008b5f10_test.cpp'
         PassPattern = '008b5f10_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5f50'
-        Module = '_global'
+        Module = 'CCombatSequence_VillagerNearAttack'
         Source = '00/8b/global_AllocCCombatSequenceVillagerNearAttack_008b5f50.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceVillagerNearAttack_008b5f50_test.cpp'
         PassPattern = '008b5f50_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5f90'
-        Module = '_global'
+        Module = 'CCombatSequenceWhisperLunge'
         Source = '00/8b/global_AllocCCombatSequenceWhisperLunge_008b5f90.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWhisperLunge_008b5f90_test.cpp'
         PassPattern = '008b5f90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b5fd0'
-        Module = '_global'
+        Module = 'CCombatSequenceWhisperAdvance'
         Source = '00/8b/global_AllocCCombatSequenceWhisperAdvance_008b5fd0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWhisperAdvance_008b5fd0_test.cpp'
         PassPattern = '008b5fd0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6010'
-        Module = '_global'
+        Module = 'CCombatSequenceWhisperAttackCombo'
         Source = '00/8b/global_AllocCCombatSequenceWhisperAttackCombo_008b6010.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWhisperAttackCombo_008b6010_test.cpp'
         PassPattern = '008b6010_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6050'
-        Module = '_global'
+        Module = 'CCombatSequenceWhisperAttackBigCombo'
         Source = '00/8b/global_AllocCCombatSequenceWhisperAttackBigCombo_008b6050.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWhisperAttackBigCombo_008b6050_test.cpp'
         PassPattern = '008b6050_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6090'
-        Module = '_global'
+        Module = 'CCombatSequenceWhisperAttack360'
         Source = '00/8b/global_AllocCCombatSequenceWhisperAttack360_008b6090.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWhisperAttack360_008b6090_test.cpp'
         PassPattern = '008b6090_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b60d0'
-        Module = '_global'
+        Module = 'CCombatSequenceWhisperStrikeStrafeBack'
         Source = '00/8b/global_AllocCCombatSequenceWhisperStrikeStrafeBack_008b60d0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWhisperStrikeStrafeBack_008b60d0_test.cpp'
         PassPattern = '008b60d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6110'
-        Module = '_global'
+        Module = 'CCombatSequenceWhisperTooCloseLeapBack'
         Source = '00/8b/global_AllocCCombatSequenceWhisperTooCloseLeapBack_008b6110.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWhisperTooCloseLeapBack_008b6110_test.cpp'
         PassPattern = '008b6110_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6150'
-        Module = '_global'
+        Module = 'CCombatSequenceWhisperBoast'
         Source = '00/8b/global_AllocCCombatSequenceWhisperBoast_008b6150.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWhisperBoast_008b6150_test.cpp'
         PassPattern = '008b6150_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6190'
-        Module = '_global'
+        Module = 'CCombatSequenceWhisperSortYourselfOut'
         Source = '00/8b/global_AllocCCombatSequenceWhisperSortYourselfOut_008b6190.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWhisperSortYourselfOut_008b6190_test.cpp'
         PassPattern = '008b6190_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b61d0'
-        Module = '_global'
+        Module = 'CCombatSequenceWhisperStrafeAround'
         Source = '00/8b/global_AllocCCombatSequenceWhisperStrafeAround_008b61d0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWhisperStrafeAround_008b61d0_test.cpp'
         PassPattern = '008b61d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6210'
-        Module = '_global'
+        Module = 'CCombatSequenceWhisperIdles'
         Source = '00/8b/global_AllocCCombatSequenceWhisperIdles_008b6210.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWhisperIdles_008b6210_test.cpp'
         PassPattern = '008b6210_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6250'
-        Module = '_global'
+        Module = 'CCombatSequenceJacksCombo'
         Source = '00/8b/global_AllocCCombatSequenceJacksCombo_008b6250.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceJacksCombo_008b6250_test.cpp'
         PassPattern = '008b6250_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6290'
-        Module = '_global'
+        Module = 'CCombatSequence2StrikeCombo'
         Source = '00/8b/global_AllocCCombatSequence2StrikeCombo_008b6290.cpp'
         TestSource = '00/8b/global_AllocCCombatSequence2StrikeCombo_008b6290_test.cpp'
         PassPattern = '008b6290_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b62d0'
-        Module = '_global'
+        Module = 'CCombatSequenceUnblockableFacing'
         Source = '00/8b/global_AllocCCombatSequenceUnblockableFacing_008b62d0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceUnblockableFacing_008b62d0_test.cpp'
         PassPattern = '008b62d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6310'
-        Module = '_global'
+        Module = 'CCombatSequenceNonInterruptable2StrikeCombo'
         Source = '00/8b/global_AllocCCombatSequenceNonInterruptable2StrikeCombo_008b6310.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceNonInterruptable2StrikeCombo_008b6310_test.cpp'
         PassPattern = '008b6310_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6350'
-        Module = '_global'
+        Module = 'CCombatSequence_BattleCharge'
         Source = '00/8b/global_AllocCCombatSequenceBattleCharge_008b6350.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceBattleCharge_008b6350_test.cpp'
         PassPattern = '008b6350_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6390'
-        Module = '_global'
+        Module = 'CCombatSequence_WillLightning'
         Source = '00/8b/global_AllocCCombatSequenceWillLightning_008b6390.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWillLightning_008b6390_test.cpp'
         PassPattern = '008b6390_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b63d0'
-        Module = '_global'
+        Module = 'CCombatSequence_WillEnflame'
         Source = '00/8b/global_AllocCCombatSequenceWillEnflame_008b63d0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWillEnflame_008b63d0_test.cpp'
         PassPattern = '008b63d0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '008b6410'
-        Module = '_global'
+        Module = 'CCombatSequence_WillForcePush'
         Source = '00/8b/global_AllocCCombatSequenceWillForcePush_008b6410.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWillForcePush_008b6410_test.cpp'
         PassPattern = '008b6410_TEST PASS'
@@ -145601,7 +145601,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008b6490'
-        Module = '_global'
+        Module = 'CCombatSequence_WillPhysicalShield'
         Source = '00/8b/global_AllocCCombatSequenceWillPhysicalShield_008b6490.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWillPhysicalShield_008b6490_test.cpp'
         PassPattern = '008b6490_TEST PASS'
@@ -201868,7 +201868,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008b64d0'
-        Module = '_global'
+        Module = 'CCombatSequence_WillPhysicalShieldNonMelee'
         Source = '00/8b/global_AllocCCombatSequenceWillPhysicalShieldNonMelee_008b64d0.cpp'
         TestSource = '00/8b/global_AllocCCombatSequenceWillPhysicalShieldNonMelee_008b64d0_test.cpp'
         PassPattern = '008b64d0_TEST PASS'

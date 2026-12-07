@@ -1,0 +1,6 @@
+address	row	reason	what it needs
+006f8180 006f8980 006f8390 008c9f40 008edb90 008edbd0 008ed650 0073d860 00861e00	BEH50's NAME_FIXES leads (NymphGetHitDie / MazeDoForcePush / Die slot selves, the CModeStandBase ctor / dtor)	not started (context: scope 1 and the 62-factory run first)	as BEH50 NAME_FIXES.tsv; 0x0073D860 / 0x00861E00 need a CTCCreatureModeManager::CModeBase model from the includer (engine/CModeStandBase.h has none of its own)
+00859a20 callers	the public FinishAction binder family (about 30 rows)	not started (context)	as BEH50 HELD
+scope 4 + older PRIORITY beh51 lines + pool (57)	008ccd70 008ccc10 00c26240 00693b30 00693c70 009624d0 0096fcd0 0096ff10 SetKiller / OnDie; $S/w23/beh_unlanded.tsv	not started (context)	-
+005252b0 005239c0 00521eb0 00522160	the thing_manager.obj same-TU chain behind R51-A	not attempted (each row is a local model on same-TU stand-ins)	full header ports, innermost first; then 0x00525CD0 includes 0x005252B0's real source and its stand-in goes
+0097d130 008c0020 008c0040 + 013b86d5 00669230 00663f50 008fd010 0093d180 009212c0	the other PRIORITY beh51 NAME_FIXES_QUEUE lines	not started (context)	as the queue lines say

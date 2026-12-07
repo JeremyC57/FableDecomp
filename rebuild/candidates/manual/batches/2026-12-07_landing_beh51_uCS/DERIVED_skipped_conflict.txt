@@ -1,0 +1,2 @@
+CONFLICT ?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ 00907670 has ['?OnStart@CCombatSequence_TrollOpeningGroundPound_Retail@@UAE']
+CONFLICT ?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ 00908da0 has ['?IsValid@CCombatSequence_BattleCharge_Retail@@UAE_NXZ']

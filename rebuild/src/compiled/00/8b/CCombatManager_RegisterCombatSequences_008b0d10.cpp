@@ -20,6 +20,9 @@
 //   CreateSeq* declarations (a family lead: each sequence's static Create, NOTES).
 // Shape: straight-line calls in source order; the names are implicit const char* -> CCharString conversions built in
 // the by-value parameter slot; the last call is a tail call (`lea ecx,[esi+4] ; pop esi ; jmp`).
+// Respell (agent BEH51, 2026-12-07, run uCS): 62 more factories are their PDB statics <class>::Create (Ego_r / FableWin), each
+//   declared by the new _CREATE opt-in of its shared engine/<class>.h (with _VIRTUAL_MODEL); their made-up CreateSeq<X> declarations are gone (22 named
+//   made-up classes are the RTTI / PDB ones, e.g. CreateSeqBanditAttackShort = CCombatSequence_BanditAttackNear, WhisperLunge = CCombatSequenceWhisperLunge).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCOMBATMANAGER_REGISTERCOMBATSEQUENCES
@@ -27,139 +30,263 @@
 #define FABLE_RETAIL_CCOMBATSEQUENCEBASE_STATREGISTERCLASS
 #define FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE_VIRTUAL_MODEL
 #define FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSHLONGRANGE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITATTACKMIDDLE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITATTACKMIDDLE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITATTACKSIDE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITATTACKSIDE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_NONINTERRUPTABLEBOXSTRAFE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_NONINTERRUPTABLEBOXSTRAFE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITIDLEMIDDLE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITIDLEMIDDLE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITBOAST_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITBOAST_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_GENERICLEADER_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_GENERICLEADER_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_GENERICRANGEDATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_GENERICRANGEDATTACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITKINGADVANCE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITKINGADVANCE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITKINGBACKOFF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITKINGBACKOFF_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITKINGATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITKINGATTACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITKINGSPINAROUND_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITKINGSPINAROUND_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_FODDERMAINATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_FODDERMAINATTACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_FODDERUNBLOCKABLEMAINATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_FODDERUNBLOCKABLEMAINATTACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_FODDERSECONDARYATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_FODDERSECONDARYATTACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_FODDERCOMBATIDLE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_FODDERCOMBATIDLE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_SCORPIONLUNGEATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_SCORPIONLUNGEATTACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_KINGSCORPIONTAILPLUNGE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_KINGSCORPIONTAILPLUNGE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLDOUBLESWIPE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLDOUBLESWIPE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLDOUBLESWIPENONMELEE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLDOUBLESWIPENONMELEE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLOPENINGGROUNDPOUND_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLOPENINGGROUNDPOUND_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLPROJECTILEATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLPROJECTILEATTACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLBURROWPURSUE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLBURROWPURSUE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLBURROWPURSUENOZONE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLBURROWPURSUENOZONE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKPURSUE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKPURSUE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKPURSUENOZONE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKPURSUENOZONE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKADVANCE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKADVANCE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKTHROWROCK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKTHROWROCK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKIDLE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKIDLE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKSHUFFLEBACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKSHUFFLEBACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERATTACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERBACKOFF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERBACKOFF_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERSTEPIN_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERSTEPIN_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERADVANCE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERADVANCE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERNEARATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERNEARATTACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLLIGHTNING_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLLIGHTNING_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSH_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSH_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLENFLAME_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLENFLAME_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLPHYSICALSHIELD_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLPHYSICALSHIELD_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BATTLECHARGE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BATTLECHARGE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITATTACKNEAR_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITATTACKNEAR_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITADVANCEFAR_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITADVANCEFAR_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITATTACKFAR_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITATTACKFAR_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITIDLENEAR_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITIDLENEAR_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITUNBLOCKABLEATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_BANDITUNBLOCKABLEATTACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERCOMBO_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERCOMBO_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERCOMBOUNBLOCKABLE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_VILLAGERCOMBOUNBLOCKABLE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLPHYSICALSHIELDNONMELEE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_WILLPHYSICALSHIELDNONMELEE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERLUNGE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERLUNGE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERADVANCE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERADVANCE_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERATTACKCOMBO_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERATTACKCOMBO_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERATTACKBIGCOMBO_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERATTACKBIGCOMBO_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERATTACK360_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERATTACK360_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERSTRIKESTRAFEBACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERSTRIKESTRAFEBACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERTOOCLOSELEAPBACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERTOOCLOSELEAPBACK_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERBOAST_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERBOAST_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERSTRAFEAROUND_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERSTRAFEAROUND_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERIDLES_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERIDLES_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEJACKSCOMBO_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEJACKSCOMBO_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCE2STRIKECOMBO_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE2STRIKECOMBO_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEUNBLOCKABLEFACING_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEUNBLOCKABLEFACING_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCENONINTERRUPTABLE2STRIKECOMBO_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCENONINTERRUPTABLE2STRIKECOMBO_CREATE
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERSORTYOURSELFOUT_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCEWHISPERSORTYOURSELFOUT_CREATE
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 class CThingCreatureBase;
 #include "engine/CCombatSequenceBase.h"
 #include "engine/CCombatSequence_WillForcePushLongRange.h"
+#include "engine/CCombatSequence_BanditAttackMiddle.h"
+#include "engine/CCombatSequence_BanditAttackSide.h"
+#include "engine/CCombatSequence_NonInterruptableBoxStrafe.h"
+#include "engine/CCombatSequence_BanditIdleMiddle.h"
+#include "engine/CCombatSequence_BanditBoast.h"
+#include "engine/CCombatSequence_GenericLeader.h"
+#include "engine/CCombatSequence_GenericRangedAttack.h"
+#include "engine/CCombatSequence_BanditKingAdvance.h"
+#include "engine/CCombatSequence_BanditKingBackOff.h"
+#include "engine/CCombatSequence_BanditKingAttack.h"
+#include "engine/CCombatSequence_BanditKingSpinAround.h"
+#include "engine/CCombatSequence_FodderMainAttack.h"
+#include "engine/CCombatSequence_FodderUnblockableMainAttack.h"
+#include "engine/CCombatSequence_FodderSecondaryAttack.h"
+#include "engine/CCombatSequence_FodderCombatIdle.h"
+#include "engine/CCombatSequence_ScorpionLungeAttack.h"
+#include "engine/CCombatSequence_KingScorpionTailPlunge.h"
+#include "engine/CCombatSequence_TrollDoubleSwipe.h"
+#include "engine/CCombatSequence_TrollDoubleSwipeNonMelee.h"
+#include "engine/CCombatSequence_TrollOpeningGroundPound.h"
+#include "engine/CCombatSequence_TrollProjectileAttack.h"
+#include "engine/CCombatSequence_TrollBurrowPursue.h"
+#include "engine/CCombatSequence_TrollBurrowPursueNoZone.h"
+#include "engine/CCombatSequence_TrollRockPursue.h"
+#include "engine/CCombatSequence_TrollRockPursueNoZone.h"
+#include "engine/CCombatSequence_TrollRockAdvance.h"
+#include "engine/CCombatSequence_TrollRockThrowRock.h"
+#include "engine/CCombatSequence_TrollRockIdle.h"
+#include "engine/CCombatSequence_TrollRockShuffleBack.h"
+#include "engine/CCombatSequence_VillagerAttack.h"
+#include "engine/CCombatSequence_VillagerBackOff.h"
+#include "engine/CCombatSequence_VillagerStepIn.h"
+#include "engine/CCombatSequence_VillagerAdvance.h"
+#include "engine/CCombatSequence_VillagerNearAttack.h"
+#include "engine/CCombatSequence_WillLightning.h"
+#include "engine/CCombatSequence_WillForcePush.h"
+#include "engine/CCombatSequence_WillEnflame.h"
+#include "engine/CCombatSequence_WillPhysicalShield.h"
+#include "engine/CCombatSequence_BattleCharge.h"
+#include "engine/CCombatSequence_BanditAttackNear.h"
+#include "engine/CCombatSequence_BanditAdvanceFar.h"
+#include "engine/CCombatSequence_BanditAttackFar.h"
+#include "engine/CCombatSequence_BanditIdleNear.h"
+#include "engine/CCombatSequence_BanditUnblockableAttack.h"
+#include "engine/CCombatSequence_VillagerCombo.h"
+#include "engine/CCombatSequence_VillagerComboUnblockable.h"
+#include "engine/CCombatSequence_WillPhysicalShieldNonMelee.h"
+#include "engine/CCombatSequenceWhisperLunge.h"
+#include "engine/CCombatSequenceWhisperAdvance.h"
+#include "engine/CCombatSequenceWhisperAttackCombo.h"
+#include "engine/CCombatSequenceWhisperAttackBigCombo.h"
+#include "engine/CCombatSequenceWhisperAttack360.h"
+#include "engine/CCombatSequenceWhisperStrikeStrafeBack.h"
+#include "engine/CCombatSequenceWhisperTooCloseLeapBack.h"
+#include "engine/CCombatSequenceWhisperBoast.h"
+#include "engine/CCombatSequenceWhisperStrafeAround.h"
+#include "engine/CCombatSequenceWhisperIdles.h"
+#include "engine/CCombatSequenceJacksCombo.h"
+#include "engine/CCombatSequence2StrikeCombo.h"
+#include "engine/CCombatSequenceUnblockableFacing.h"
+#include "engine/CCombatSequenceNonInterruptable2StrikeCombo.h"
+#include "engine/CCombatSequenceWhisperSortYourselfOut.h"
 #include "engine/CCombatManager.h"
-CCombatSequenceBase* __fastcall CreateSeqBanditAttackMiddle(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B56D0
-CCombatSequenceBase* __fastcall CreateSeqBanditAttackSide(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5710
-CCombatSequenceBase* __fastcall CreateSeqBanditAttackShort(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5750
-CCombatSequenceBase* __fastcall CreateSeqBanditAdvanceLong(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5650
-CCombatSequenceBase* __fastcall CreateSeqNonInterruptableBoxStrafe(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5610
-CCombatSequenceBase* __fastcall CreateSeqBanditAttackLong(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5690
-CCombatSequenceBase* __fastcall CreateSeqBanditIdleShort(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5790
-CCombatSequenceBase* __fastcall CreateSeqBanditUnblockable(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B55D0
-CCombatSequenceBase* __fastcall CreateSeqBanditIdleMiddle(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B57D0
-CCombatSequenceBase* __fastcall CreateSeqBanditBoast(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5810
-CCombatSequenceBase* __fastcall CreateSeqGenericLeader(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5590
-CCombatSequenceBase* __fastcall CreateSeqGenericRangedAttack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5550
-CCombatSequenceBase* __fastcall CreateSeqBanditKingAdvance(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5890
-CCombatSequenceBase* __fastcall CreateSeqBanditKingBackOff(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B58D0
-CCombatSequenceBase* __fastcall CreateSeqBanditKingAttack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5850
-CCombatSequenceBase* __fastcall CreateSeqBanditKingSpinAround(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5910
-CCombatSequenceBase* __fastcall CreateSeqFodderMainAttack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5950
-CCombatSequenceBase* __fastcall CreateSeqFodderUnblockableMainAttack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5990
-CCombatSequenceBase* __fastcall CreateSeqFodderSecondaryAttack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B59D0
-CCombatSequenceBase* __fastcall CreateSeqFodderCombatIdle(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5A10
-CCombatSequenceBase* __fastcall CreateSeqScorpionLungeAttack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5A50
-CCombatSequenceBase* __fastcall CreateSeqKingScorpionTailPlunge(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5A90
-CCombatSequenceBase* __fastcall CreateSeqTrollDoubleSwipe(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5AD0
-CCombatSequenceBase* __fastcall CreateSeqTrollDoubleSwipeNonMelee(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5B10
-CCombatSequenceBase* __fastcall CreateSeqTrollOpeningGroundPound(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5B50
-CCombatSequenceBase* __fastcall CreateSeqTrollProjectileAttack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5B90
-CCombatSequenceBase* __fastcall CreateSeqTrollBurrowPursue(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5BD0
-CCombatSequenceBase* __fastcall CreateSeqTrollBurrowPursueNoZone(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5C10
-CCombatSequenceBase* __fastcall CreateSeqTrollRockPursue(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5C50
-CCombatSequenceBase* __fastcall CreateSeqTrollRockPursueNoZone(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5C90
-CCombatSequenceBase* __fastcall CreateSeqTrollRockAdvance(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5CD0
-CCombatSequenceBase* __fastcall CreateSeqTrollRockThrowRock(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5D10
-CCombatSequenceBase* __fastcall CreateSeqTrollRockIdle(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5D50
-CCombatSequenceBase* __fastcall CreateSeqTrollRockShuffleBack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5D90
-CCombatSequenceBase* __fastcall CreateSeqVillagerAttack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5DD0
-CCombatSequenceBase* __fastcall CreateSeqVillagerBackOff(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5E10
-CCombatSequenceBase* __fastcall CreateSeqVillagerStepIn(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5E50
-CCombatSequenceBase* __fastcall CreateSeqVillagerAdvance(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5E90
-CCombatSequenceBase* __fastcall CreateSeqVillagerComboAttack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5ED0
-CCombatSequenceBase* __fastcall CreateSeqVillagerComboAttackUnblockable(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5F10
-CCombatSequenceBase* __fastcall CreateSeqVillagerNearAttack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5F50
-CCombatSequenceBase* __fastcall CreateSeqWillLightning(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6390
-CCombatSequenceBase* __fastcall CreateSeqWillForcePush(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6410
-CCombatSequenceBase* __fastcall CreateSeqWillEnflame(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B63D0
-CCombatSequenceBase* __fastcall CreateSeqWillPhysicalShield(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6490
-CCombatSequenceBase* __fastcall CreateSeqWillPhysicalShieldNonMelee(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B64D0
-CCombatSequenceBase* __fastcall CreateSeqBattleCharge(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6350
-CCombatSequenceBase* __fastcall CreateSeqWhisperLunge(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5F90
-CCombatSequenceBase* __fastcall CreateSeqWhisperAdvance(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B5FD0
-CCombatSequenceBase* __fastcall CreateSeqWhisperAttackCombo(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6010
-CCombatSequenceBase* __fastcall CreateSeqWhisperAttackCombo_8b6050(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6050
-CCombatSequenceBase* __fastcall CreateSeqWhisperAttack360(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6090
-CCombatSequenceBase* __fastcall CreateSeqWhisperStrikeStrafeBack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B60D0
-CCombatSequenceBase* __fastcall CreateSeqWhisperTooCloseLeapBack(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6110
-CCombatSequenceBase* __fastcall CreateSeqWhisperBoast(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6150
-CCombatSequenceBase* __fastcall CreateSeqWhisperStrafeAround(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B61D0
-CCombatSequenceBase* __fastcall CreateSeqWhisperIdles(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6210
-CCombatSequenceBase* __fastcall CreateSeqJacksCombo(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6250
-CCombatSequenceBase* __fastcall CreateSeqTwoStrike(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6290
-CCombatSequenceBase* __fastcall CreateSeqUnblockableFacing(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B62D0
-CCombatSequenceBase* __fastcall CreateSeqNonInterruptableTwoStrike(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6310
-CCombatSequenceBase* __fastcall CreateSeqWhisperSortYourselfOut(CThingCreatureBase& attacker, CThingCreatureBase& defender);   // 008B6190
 void CCombatManager::RegisterCombatSequences()
 {
-    RegisterCombatSequence(CreateSeqBanditAttackMiddle, "COMBAT_SEQUENCE_BANDIT_ATTACK_MIDDLE");
-    RegisterCombatSequence(CreateSeqBanditAttackSide, "COMBAT_SEQUENCE_BANDIT_ATTACK_SIDE");
-    RegisterCombatSequence(CreateSeqBanditAttackShort, "COMBAT_SEQUENCE_BANDIT_ATTACK_SHORT");
-    RegisterCombatSequence(CreateSeqBanditAdvanceLong, "COMBAT_SEQUENCE_BANDIT_ADVANCE_LONG");
-    RegisterCombatSequence(CreateSeqNonInterruptableBoxStrafe, "COMBAT_SEQUENCE_NON_INTERRUPTABLE_BOX_STRAFE");
-    RegisterCombatSequence(CreateSeqBanditAttackLong, "COMBAT_SEQUENCE_BANDIT_ATTACK_LONG");
-    RegisterCombatSequence(CreateSeqBanditIdleShort, "COMBAT_SEQUENCE_BANDIT_IDLE_SHORT");
-    RegisterCombatSequence(CreateSeqBanditUnblockable, "COMBAT_SEQUENCE_BANDIT_UNBLOCKABLE");
-    RegisterCombatSequence(CreateSeqBanditIdleMiddle, "COMBAT_SEQUENCE_BANDIT_IDLE_MIDDLE");
-    RegisterCombatSequence(CreateSeqBanditBoast, "COMBAT_SEQUENCE_BANDIT_BOAST");
-    RegisterCombatSequence(CreateSeqGenericLeader, "COMBAT_SEQUENCE_GENERIC_LEADER");
-    RegisterCombatSequence(CreateSeqGenericRangedAttack, "COMBAT_SEQUENCE_GENERIC_RANGED_ATTACK");
-    RegisterCombatSequence(CreateSeqBanditKingAdvance, "COMBAT_SEQUENCE_BANDIT_KING_ADVANCE");
-    RegisterCombatSequence(CreateSeqBanditKingBackOff, "COMBAT_SEQUENCE_BANDIT_KING_BACK_OFF");
-    RegisterCombatSequence(CreateSeqBanditKingAttack, "COMBAT_SEQUENCE_BANDIT_KING_ATTACK");
-    RegisterCombatSequence(CreateSeqBanditKingSpinAround, "COMBAT_SEQUENCE_BANDIT_KING_SPIN_AROUND");
-    RegisterCombatSequence(CreateSeqFodderMainAttack, "COMBAT_SEQUENCE_FODDER_MAIN_ATTACK");
-    RegisterCombatSequence(CreateSeqFodderUnblockableMainAttack, "COMBAT_SEQUENCE_FODDER_UNBLOCKABLE_MAIN_ATTACK");
-    RegisterCombatSequence(CreateSeqFodderSecondaryAttack, "COMBAT_SEQUENCE_FODDER_SECONDARY_ATTACK");
-    RegisterCombatSequence(CreateSeqFodderCombatIdle, "COMBAT_SEQUENCE_FODDER_COMBAT_IDLE");
-    RegisterCombatSequence(CreateSeqScorpionLungeAttack, "COMBAT_SEQUENCE_SCORPION_LUNGE_ATTACK");
-    RegisterCombatSequence(CreateSeqKingScorpionTailPlunge, "COMBAT_SEQUENCE_KING_SCORPION_TAIL_PLUNGE");
-    RegisterCombatSequence(CreateSeqTrollDoubleSwipe, "COMBAT_SEQUENCE_TROLL_DOUBLE_SWIPE");
-    RegisterCombatSequence(CreateSeqTrollDoubleSwipeNonMelee, "COMBAT_SEQUENCE_TROLL_DOUBLE_SWIPE_NON_MELEE");
-    RegisterCombatSequence(CreateSeqTrollOpeningGroundPound, "COMBAT_SEQUENCE_TROLL_OPENING_GROUND_POUND");
-    RegisterCombatSequence(CreateSeqTrollProjectileAttack, "COMBAT_SEQUENCE_TROLL_PROJECTILE_ATTACK");
-    RegisterCombatSequence(CreateSeqTrollBurrowPursue, "COMBAT_SEQUENCE_TROLL_BURROW_PURSUE");
-    RegisterCombatSequence(CreateSeqTrollBurrowPursueNoZone, "COMBAT_SEQUENCE_TROLL_BURROW_PURSUE_NO_ZONE");
-    RegisterCombatSequence(CreateSeqTrollRockPursue, "COMBAT_SEQUENCE_TROLL_ROCK_PURSUE");
-    RegisterCombatSequence(CreateSeqTrollRockPursueNoZone, "COMBAT_SEQUENCE_TROLL_ROCK_PURSUE_NO_ZONE");
-    RegisterCombatSequence(CreateSeqTrollRockAdvance, "COMBAT_SEQUENCE_TROLL_ROCK_ADVANCE");
-    RegisterCombatSequence(CreateSeqTrollRockThrowRock, "COMBAT_SEQUENCE_TROLL_ROCK_THROW_ROCK");
-    RegisterCombatSequence(CreateSeqTrollRockIdle, "COMBAT_SEQUENCE_TROLL_ROCK_IDLE");
-    RegisterCombatSequence(CreateSeqTrollRockShuffleBack, "COMBAT_SEQUENCE_TROLL_ROCK_SHUFFLE_BACK");
-    RegisterCombatSequence(CreateSeqVillagerAttack, "COMBAT_SEQUENCE_VILLAGER_ATTACK");
-    RegisterCombatSequence(CreateSeqVillagerBackOff, "COMBAT_SEQUENCE_VILLAGER_BACK_OFF");
-    RegisterCombatSequence(CreateSeqVillagerStepIn, "COMBAT_SEQUENCE_VILLAGER_STEP_IN");
-    RegisterCombatSequence(CreateSeqVillagerAdvance, "COMBAT_SEQUENCE_VILLAGER_ADVANCE");
-    RegisterCombatSequence(CreateSeqVillagerComboAttack, "COMBAT_SEQUENCE_VILLAGER_COMBO_ATTACK");
-    RegisterCombatSequence(CreateSeqVillagerComboAttackUnblockable, "COMBAT_SEQUENCE_VILLAGER_COMBO_ATTACK_UNBLOCKABLE");
-    RegisterCombatSequence(CreateSeqVillagerNearAttack, "COMBAT_SEQUENCE_VILLAGER_NEAR_ATTACK");
-    RegisterCombatSequence(CreateSeqWillLightning, "COMBAT_SEQUENCE_WILL_LIGHTNING");
-    RegisterCombatSequence(CreateSeqWillForcePush, "COMBAT_SEQUENCE_WILL_FORCE_PUSH");
+    RegisterCombatSequence(CCombatSequence_BanditAttackMiddle::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_MIDDLE");
+    RegisterCombatSequence(CCombatSequence_BanditAttackSide::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_SIDE");
+    RegisterCombatSequence(CCombatSequence_BanditAttackNear::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_SHORT");
+    RegisterCombatSequence(CCombatSequence_BanditAdvanceFar::Create, "COMBAT_SEQUENCE_BANDIT_ADVANCE_LONG");
+    RegisterCombatSequence(CCombatSequence_NonInterruptableBoxStrafe::Create, "COMBAT_SEQUENCE_NON_INTERRUPTABLE_BOX_STRAFE");
+    RegisterCombatSequence(CCombatSequence_BanditAttackFar::Create, "COMBAT_SEQUENCE_BANDIT_ATTACK_LONG");
+    RegisterCombatSequence(CCombatSequence_BanditIdleNear::Create, "COMBAT_SEQUENCE_BANDIT_IDLE_SHORT");
+    RegisterCombatSequence(CCombatSequence_BanditUnblockableAttack::Create, "COMBAT_SEQUENCE_BANDIT_UNBLOCKABLE");
+    RegisterCombatSequence(CCombatSequence_BanditIdleMiddle::Create, "COMBAT_SEQUENCE_BANDIT_IDLE_MIDDLE");
+    RegisterCombatSequence(CCombatSequence_BanditBoast::Create, "COMBAT_SEQUENCE_BANDIT_BOAST");
+    RegisterCombatSequence(CCombatSequence_GenericLeader::Create, "COMBAT_SEQUENCE_GENERIC_LEADER");
+    RegisterCombatSequence(CCombatSequence_GenericRangedAttack::Create, "COMBAT_SEQUENCE_GENERIC_RANGED_ATTACK");
+    RegisterCombatSequence(CCombatSequence_BanditKingAdvance::Create, "COMBAT_SEQUENCE_BANDIT_KING_ADVANCE");
+    RegisterCombatSequence(CCombatSequence_BanditKingBackOff::Create, "COMBAT_SEQUENCE_BANDIT_KING_BACK_OFF");
+    RegisterCombatSequence(CCombatSequence_BanditKingAttack::Create, "COMBAT_SEQUENCE_BANDIT_KING_ATTACK");
+    RegisterCombatSequence(CCombatSequence_BanditKingSpinAround::Create, "COMBAT_SEQUENCE_BANDIT_KING_SPIN_AROUND");
+    RegisterCombatSequence(CCombatSequence_FodderMainAttack::Create, "COMBAT_SEQUENCE_FODDER_MAIN_ATTACK");
+    RegisterCombatSequence(CCombatSequence_FodderUnblockableMainAttack::Create, "COMBAT_SEQUENCE_FODDER_UNBLOCKABLE_MAIN_ATTACK");
+    RegisterCombatSequence(CCombatSequence_FodderSecondaryAttack::Create, "COMBAT_SEQUENCE_FODDER_SECONDARY_ATTACK");
+    RegisterCombatSequence(CCombatSequence_FodderCombatIdle::Create, "COMBAT_SEQUENCE_FODDER_COMBAT_IDLE");
+    RegisterCombatSequence(CCombatSequence_ScorpionLungeAttack::Create, "COMBAT_SEQUENCE_SCORPION_LUNGE_ATTACK");
+    RegisterCombatSequence(CCombatSequence_KingScorpionTailPlunge::Create, "COMBAT_SEQUENCE_KING_SCORPION_TAIL_PLUNGE");
+    RegisterCombatSequence(CCombatSequence_TrollDoubleSwipe::Create, "COMBAT_SEQUENCE_TROLL_DOUBLE_SWIPE");
+    RegisterCombatSequence(CCombatSequence_TrollDoubleSwipeNonMelee::Create, "COMBAT_SEQUENCE_TROLL_DOUBLE_SWIPE_NON_MELEE");
+    RegisterCombatSequence(CCombatSequence_TrollOpeningGroundPound::Create, "COMBAT_SEQUENCE_TROLL_OPENING_GROUND_POUND");
+    RegisterCombatSequence(CCombatSequence_TrollProjectileAttack::Create, "COMBAT_SEQUENCE_TROLL_PROJECTILE_ATTACK");
+    RegisterCombatSequence(CCombatSequence_TrollBurrowPursue::Create, "COMBAT_SEQUENCE_TROLL_BURROW_PURSUE");
+    RegisterCombatSequence(CCombatSequence_TrollBurrowPursueNoZone::Create, "COMBAT_SEQUENCE_TROLL_BURROW_PURSUE_NO_ZONE");
+    RegisterCombatSequence(CCombatSequence_TrollRockPursue::Create, "COMBAT_SEQUENCE_TROLL_ROCK_PURSUE");
+    RegisterCombatSequence(CCombatSequence_TrollRockPursueNoZone::Create, "COMBAT_SEQUENCE_TROLL_ROCK_PURSUE_NO_ZONE");
+    RegisterCombatSequence(CCombatSequence_TrollRockAdvance::Create, "COMBAT_SEQUENCE_TROLL_ROCK_ADVANCE");
+    RegisterCombatSequence(CCombatSequence_TrollRockThrowRock::Create, "COMBAT_SEQUENCE_TROLL_ROCK_THROW_ROCK");
+    RegisterCombatSequence(CCombatSequence_TrollRockIdle::Create, "COMBAT_SEQUENCE_TROLL_ROCK_IDLE");
+    RegisterCombatSequence(CCombatSequence_TrollRockShuffleBack::Create, "COMBAT_SEQUENCE_TROLL_ROCK_SHUFFLE_BACK");
+    RegisterCombatSequence(CCombatSequence_VillagerAttack::Create, "COMBAT_SEQUENCE_VILLAGER_ATTACK");
+    RegisterCombatSequence(CCombatSequence_VillagerBackOff::Create, "COMBAT_SEQUENCE_VILLAGER_BACK_OFF");
+    RegisterCombatSequence(CCombatSequence_VillagerStepIn::Create, "COMBAT_SEQUENCE_VILLAGER_STEP_IN");
+    RegisterCombatSequence(CCombatSequence_VillagerAdvance::Create, "COMBAT_SEQUENCE_VILLAGER_ADVANCE");
+    RegisterCombatSequence(CCombatSequence_VillagerCombo::Create, "COMBAT_SEQUENCE_VILLAGER_COMBO_ATTACK");
+    RegisterCombatSequence(CCombatSequence_VillagerComboUnblockable::Create, "COMBAT_SEQUENCE_VILLAGER_COMBO_ATTACK_UNBLOCKABLE");
+    RegisterCombatSequence(CCombatSequence_VillagerNearAttack::Create, "COMBAT_SEQUENCE_VILLAGER_NEAR_ATTACK");
+    RegisterCombatSequence(CCombatSequence_WillLightning::Create, "COMBAT_SEQUENCE_WILL_LIGHTNING");
+    RegisterCombatSequence(CCombatSequence_WillForcePush::Create, "COMBAT_SEQUENCE_WILL_FORCE_PUSH");
     RegisterCombatSequence(CCombatSequence_WillForcePushLongRange::Create, "COMBAT_SEQUENCE_WILL_FORCE_PUSH_LONG_RANGE");
-    RegisterCombatSequence(CreateSeqWillEnflame, "COMBAT_SEQUENCE_WILL_ENFLAME");
-    RegisterCombatSequence(CreateSeqWillPhysicalShield, "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD");
-    RegisterCombatSequence(CreateSeqWillPhysicalShieldNonMelee, "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD_NON_MELEE");
-    RegisterCombatSequence(CreateSeqBattleCharge, "COMBAT_SEQUENCE_BATTLE_CHARGE");
-    RegisterCombatSequence(CreateSeqWhisperLunge, "COMBAT_SEQUENCE_WHISPER_LUNGE");
-    RegisterCombatSequence(CreateSeqWhisperAdvance, "COMBAT_SEQUENCE_WHISPER_ADVANCE");
-    RegisterCombatSequence(CreateSeqWhisperAttackCombo, "COMBAT_SEQUENCE_WHISPER_ATTACK_COMBO");
-    RegisterCombatSequence(CreateSeqWhisperAttackCombo_8b6050, "COMBAT_SEQUENCE_WHISPER_ATTACK_COMBO");
-    RegisterCombatSequence(CreateSeqWhisperAttack360, "COMBAT_SEQUENCE_WHISPER_ATTACK_360");
-    RegisterCombatSequence(CreateSeqWhisperStrikeStrafeBack, "COMBAT_SEQUENCE_WHISPER_STRIKE_STRAFE_BACK");
-    RegisterCombatSequence(CreateSeqWhisperTooCloseLeapBack, "COMBAT_SEQUENCE_WHISPER_TOO_CLOSE_LEAP_BACK");
-    RegisterCombatSequence(CreateSeqWhisperBoast, "COMBAT_SEQUENCE_WHISPER_BOAST");
-    RegisterCombatSequence(CreateSeqWhisperStrafeAround, "COMBAT_SEQUENCE_WHISPER_STRAFE_AROUND");
-    RegisterCombatSequence(CreateSeqWhisperIdles, "COMBAT_SEQUENCE_WHISPER_IDLES");
-    RegisterCombatSequence(CreateSeqJacksCombo, "COMBAT_SEQUENCE_JACKS_COMBO");
-    RegisterCombatSequence(CreateSeqTwoStrike, "COMBAT_SEQUENCE_TWO_STRIKE");
-    RegisterCombatSequence(CreateSeqUnblockableFacing, "COMBAT_SEQUENCE_UNBLOCKABLE_FACING");
-    RegisterCombatSequence(CreateSeqNonInterruptableTwoStrike, "COMBAT_SEQUENCE_NON_INTERRUPTABLE_TWO_STRIKE");
-    RegisterCombatSequence(CreateSeqWhisperSortYourselfOut, "COMBAT_SEQUENCE_WHISPER_SORT_YOURSELF_OUT");
+    RegisterCombatSequence(CCombatSequence_WillEnflame::Create, "COMBAT_SEQUENCE_WILL_ENFLAME");
+    RegisterCombatSequence(CCombatSequence_WillPhysicalShield::Create, "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD");
+    RegisterCombatSequence(CCombatSequence_WillPhysicalShieldNonMelee::Create, "COMBAT_SEQUENCE_WILL_PHYSICAL_SHIELD_NON_MELEE");
+    RegisterCombatSequence(CCombatSequence_BattleCharge::Create, "COMBAT_SEQUENCE_BATTLE_CHARGE");
+    RegisterCombatSequence(CCombatSequenceWhisperLunge::Create, "COMBAT_SEQUENCE_WHISPER_LUNGE");
+    RegisterCombatSequence(CCombatSequenceWhisperAdvance::Create, "COMBAT_SEQUENCE_WHISPER_ADVANCE");
+    RegisterCombatSequence(CCombatSequenceWhisperAttackCombo::Create, "COMBAT_SEQUENCE_WHISPER_ATTACK_COMBO");
+    RegisterCombatSequence(CCombatSequenceWhisperAttackBigCombo::Create, "COMBAT_SEQUENCE_WHISPER_ATTACK_COMBO");
+    RegisterCombatSequence(CCombatSequenceWhisperAttack360::Create, "COMBAT_SEQUENCE_WHISPER_ATTACK_360");
+    RegisterCombatSequence(CCombatSequenceWhisperStrikeStrafeBack::Create, "COMBAT_SEQUENCE_WHISPER_STRIKE_STRAFE_BACK");
+    RegisterCombatSequence(CCombatSequenceWhisperTooCloseLeapBack::Create, "COMBAT_SEQUENCE_WHISPER_TOO_CLOSE_LEAP_BACK");
+    RegisterCombatSequence(CCombatSequenceWhisperBoast::Create, "COMBAT_SEQUENCE_WHISPER_BOAST");
+    RegisterCombatSequence(CCombatSequenceWhisperStrafeAround::Create, "COMBAT_SEQUENCE_WHISPER_STRAFE_AROUND");
+    RegisterCombatSequence(CCombatSequenceWhisperIdles::Create, "COMBAT_SEQUENCE_WHISPER_IDLES");
+    RegisterCombatSequence(CCombatSequenceJacksCombo::Create, "COMBAT_SEQUENCE_JACKS_COMBO");
+    RegisterCombatSequence(CCombatSequence2StrikeCombo::Create, "COMBAT_SEQUENCE_TWO_STRIKE");
+    RegisterCombatSequence(CCombatSequenceUnblockableFacing::Create, "COMBAT_SEQUENCE_UNBLOCKABLE_FACING");
+    RegisterCombatSequence(CCombatSequenceNonInterruptable2StrikeCombo::Create, "COMBAT_SEQUENCE_NON_INTERRUPTABLE_TWO_STRIKE");
+    RegisterCombatSequence(CCombatSequenceWhisperSortYourselfOut::Create, "COMBAT_SEQUENCE_WHISPER_SORT_YOURSELF_OUT");
     CCombatSequenceBase::StatRegisterClass(RegisteredCombatSequences);
 }

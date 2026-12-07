@@ -35,6 +35,13 @@ public:
     CCombatSequence_WillLightning(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
 #endif
 public:
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_WILLLIGHTNING_CREATE
+    // Opt-in (agent BEH51, 2026-12-07, run uCS, row 0x008B6390 and its binder 0x008B0D10): declaration only, no layout change, no slot.
+    // Ego_r.pdb 0x008EE030 + FableWin.pdb 0x02A37090 ?Create@CCombatSequence_WillLightning@@SIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z (public static __fastcall):
+    // the factory CCombatManager::RegisterCombatSequences registers; retail expands the inline constructor in it.
+public:
+    static CCombatSequenceBase* __fastcall Create(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008B6390
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(34, sizeof(CCombatSequence_WillLightning) == 0x28);   // pinned at its old line (BEH48)

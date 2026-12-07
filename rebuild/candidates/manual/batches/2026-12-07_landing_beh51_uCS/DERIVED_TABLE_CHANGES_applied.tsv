@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+add	?GetName@CCombatSequence_WillPhysicalShieldNonMelee@@UBE?AVCCharString@@XZ	008b54c0	008b64d0	HP26 slot witness: ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@ slot 2 emitted by landed row 008b64d0 (self; target agree_pdb)
+add	?GetZone@CCombatSequence_WillPhysicalShieldNonMelee@@UBEKXZ	008b54f0	008b64d0	HP26 slot witness: ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@ slot 15 emitted by landed row 008b64d0 (self; target agree_pdb)
+add	?IsInterruptable@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ	008b5510	008b64d0	HP26 slot witness: ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@ slot 5 emitted by landed row 008b64d0 (self; target agree_pdb)
+add	?IsInterruptableDueToZoneChange@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ	008b5500	008b64d0	HP26 slot witness: ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@ slot 6 emitted by landed row 008b64d0 (self; target agree_pdb)
+add	?IsMeleeSequence@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ	008b5520	008b64d0	HP26 slot witness: ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@ slot 7 emitted by landed row 008b64d0 (self; target agree_pdb)
+add	?IsToPreferSequenceWhenValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ	008b54e0	008b64d0	HP26 slot witness: ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@ slot 13 emitted by landed row 008b64d0 (self; target agree_pdb)
+add	?IsValid@CCombatSequence_WillPhysicalShieldNonMelee@@UBE_NXZ	00909830	008b64d0	HP26 slot witness: ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@ slot 12 emitted by landed row 008b64d0 (self; target agree_pdb)
+add	?OnCreate@CCombatSequence_WillPhysicalShieldNonMelee@@UAEXXZ	009093f0	008b64d0	HP26 slot witness: ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@ slot 1 emitted by landed row 008b64d0 (self; target agree_pdb)
+add	?OnStart@CCombatSequence_WillPhysicalShieldNonMelee@@UAEXXZ	00909890	008b64d0	HP26 slot witness: ??_7CCombatSequence_WillPhysicalShieldNonMelee@@6B@ slot 17 emitted by landed row 008b64d0 (self; target agree_pdb)

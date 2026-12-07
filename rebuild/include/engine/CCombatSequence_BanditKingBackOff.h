@@ -30,6 +30,13 @@ public:
     CCombatSequence_BanditKingBackOff(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
 #endif
 public:
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_BANDITKINGBACKOFF_CREATE
+    // Opt-in (agent BEH51, 2026-12-07, run uCS, row 0x008B58D0 and its binder 0x008B0D10): declaration only, no layout change, no slot.
+    // Ego_r.pdb 0x008ED570 + FableWin.pdb 0x02A31D20 ?Create@CCombatSequence_BanditKingBackOff@@SIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z (public static __fastcall):
+    // the factory CCombatManager::RegisterCombatSequences registers; retail expands the inline constructor in it.
+public:
+    static CCombatSequenceBase* __fastcall Create(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008B58D0
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(29, sizeof(CCombatSequence_BanditKingBackOff) == 0x28);   // pinned at its old line (BEH48)

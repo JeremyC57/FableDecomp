@@ -1,31 +1,56 @@
-// Alloc_CCombatSequence_NonInterruptableBoxStrafe(CThingCreatureBase*, CThingCreatureBase*) -- factory: new CCombatSequence_NonInterruptableBoxStrafe(first, second), constructor inlined over CCombatSequenceBase(first, second)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008B5610, oracle length 50 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; push edi ; push 0x28 ; mov edi,edx ; mov ebx,ecx ; call operator new ; mov esi,eax ; add esp,4 ; test esi,esi ; je N ; push edi ; push ebx ; mov ecx,esi ; call CCombatSequenceBase::CCombatSequenceBase ; pop edi ; mov dword ptr [esi],offset CCombatSequence_NonInterruptableBoxStrafe::`vftable' ; mov eax,esi ; pop esi ; pop ebx ; ret ; N: pop edi ; pop esi ; xor eax,eax ; pop ebx ; ret
-// A __fastcall factory (ecx = first, edx = second): allocates sizeof(CCombatSequence_NonInterruptableBoxStrafe) = 0x28 bytes
-// (operator new @ 0x00BFEA1A, landed-trusted), null-checks the block and runs the inlined
-// constructor, which only forwards both arguments to the base constructor @ 0x008B0AB0 and
-// installs this class's vtable (0x0127912C, named through rtti-vtables.tsv). Argument types
-// follow the base constructor's manifest prototype. One of 62 bodies of this shape.
-class CThingCreatureBase;
+// CCombatSequence_NonInterruptableBoxStrafe::Create(CThingCreatureBase&, CThingCreatureBase&) -- the factory CCombatManager::RegisterCombatSequences registers:
+//   `return new CCombatSequence_NonInterruptableBoxStrafe(creature, target);` with the inline constructor expanded (CCombatSequenceBase ctor, then the vtable)
+// Leaf: ?Create@CCombatSequence_NonInterruptableBoxStrafe@@SIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008B5610, 50 bytes, static __fastcall (ecx = creature, edx = target): operator new(0x28) 0x00BFEA1A, null
+//   test, ??0CCombatSequenceBase@@QAE@AAVCThingCreatureBase@@0@Z 0x008B0AB0, vtable 0x0127912C; 0 when the allocation fails.
+// Name: Ego_r.pdb 0x008ED2B0 + FableWin.pdb 0x02A307B0 ?Create@CCombatSequence_NonInterruptableBoxStrafe@@SIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z
+//   (public static). The registered factory of COMBAT_SEQUENCE_NON_INTERRUPTABLE_BOX_STRAFE (binder 0x008B0D10, ported in this run).
+// Port + respell (agent BEH51, 2026-12-07, run uCS; the BEH50 uFC form): was the made-up free __fastcall
+//   ?Alloc_CCombatSequence_NonInterruptableBoxStrafe@@YIPAUCCombatSequence_NonInterruptableBoxStrafe@@PAVCThingCreatureBase@@0@Z over row-local models (bound in the
+//   binder as the made-up ?CreateSeqNonInterruptableBoxStrafe@@YIPAVCCombatSequenceBase@@AAVCThingCreatureBase@@0@Z). Now the static member on the shared header
+//   engine/CCombatSequence_NonInterruptableBoxStrafe.h (_VIRTUAL_MODEL + _INLINE_CTOR + the new declaration-only _CREATE).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR
+#define FABLE_RETAIL_CCOMBATSEQUENCE_NONINTERRUPTABLEBOXSTRAFE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCOMBATSEQUENCE_NONINTERRUPTABLEBOXSTRAFE_INLINE_CTOR
+#define FABLE_RETAIL_CCOMBATSEQUENCE_NONINTERRUPTABLEBOXSTRAFE_CREATE
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCombatSequence_NonInterruptableBoxStrafe.h"
 
-// Naming (NF443, 2026-11-25): callee-only respell of the base constructor 0x008B0AB0 to its PDB spelling
-//   ??0CCombatSequenceBase@@QAE@AAVCThingCreatureBase@@0@Z (was ??0CCombatSequenceBase@@QAE@PAVCThingCreatureBase@@0@Z):
-//   the parameters are references in both PDBs; the pointer arguments are dereferenced (same pushes).
-class CCombatSequenceBase { public:
-    virtual void v00();
-    unsigned char _body[0x28 - 4];    // sizeof(CCombatSequenceBase) = sizeof(CCombatSequence_NonInterruptableBoxStrafe) = 0x28
-    CCombatSequenceBase(CThingCreatureBase& first, CThingCreatureBase& second);   // 0x008B0AB0
-};
-
-struct CCombatSequence_NonInterruptableBoxStrafe : CCombatSequenceBase {
-    virtual void v00();
-    CCombatSequence_NonInterruptableBoxStrafe(CThingCreatureBase* first, CThingCreatureBase* second) : CCombatSequenceBase(*first, *second) { }
-};
-
-CCombatSequence_NonInterruptableBoxStrafe* __fastcall Alloc_CCombatSequence_NonInterruptableBoxStrafe(CThingCreatureBase* first, CThingCreatureBase* second)
+CCombatSequenceBase* CCombatSequence_NonInterruptableBoxStrafe::Create(CThingCreatureBase& creature, CThingCreatureBase& target)
 {
-    return new CCombatSequence_NonInterruptableBoxStrafe(first, second);
+    return new CCombatSequence_NonInterruptableBoxStrafe(creature, target);
 }
