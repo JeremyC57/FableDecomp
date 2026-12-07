@@ -1638,9 +1638,9 @@ address	set	witnessed_by_other_row	symbol
 005cc4f8	fablewin	n	?OnChangeCategory@CTCInventoryWeapons@@UAEXXZ
 005d8135	fablewin	n	??_GCWideString@@QAEPAXI@Z
 005d8167	fablewin	y	?TransferIn@?$CPersistTraits@J@@QAEXAAVCPersistContext@@AAVCStringParser@@AAJ@Z
-005d8794	fablewin	n	?HasFrameUpdate@CTCInventoryStats@@UBE_NXZ
-005d8797	fablewin	n	?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z
-005d87a1	fablewin	n	?OnChangeCategory@CTCInventoryStats@@UAEXXZ
+005d8794	fablewin	y	?HasFrameUpdate@CTCInventoryStats@@UBE_NXZ
+005d8797	fablewin	y	?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z
+005d87a1	fablewin	y	?OnChangeCategory@CTCInventoryStats@@UAEXXZ
 005d8933	fablewin	y	??A?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEAAJABK@Z
 005dae10	fablewin	n	?HasFrameUpdate@CTCWeapon@@UBE_NXZ
 005dae40	fablewin	n	??1CTCWeapon@@UAE@XZ

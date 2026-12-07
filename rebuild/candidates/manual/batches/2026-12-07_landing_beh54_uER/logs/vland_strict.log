@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00523790   RELOCATION_MATCH PASS   SetLevelPersistentScript
+005237f0   RELOCATION_MATCH PASS   SetGamePersistentScript
+00523910   RELOCATION_MATCH PASS   SetGamePersistentSaveDataCompressed
+
+WINS: 3
+  00523790 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::?SetLevelPersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z
+  005237f0 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z
+  00523910 RELOCATION_MATCH NThingManager::CEntityRuntimePersistence::?SetGamePersistentSaveDataCompressed@CEntityRuntimePersistence@NThingManager@@QAEXJPBXKK@Z

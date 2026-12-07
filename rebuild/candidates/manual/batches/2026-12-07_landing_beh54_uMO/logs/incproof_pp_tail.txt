@@ -1,0 +1,5 @@
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH54/rebuild/src/compiled/01/21/CGameDefinitionManager_PClass_initializer_0121a389.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH54/rebuild/src/compiled/01/22/CEnvironment_dynamicatexitdestructorforinterpolatedtheme_01229390.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH54/rebuild/src/compiled/01/22/staticinit_CDefinitionManagerCompiledDefDirectory_01224050.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH54/rebuild/src/compiled/01/22/CStartupDefinitionManager_dynamicatexitdestructorforPClass_01228af1.cpp
+SAME /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH54/rebuild/src/compiled/01/21/CAIBrain_dynamicinitializerforStateGroupInfoobjectsymbolE_0121f86f.cpp

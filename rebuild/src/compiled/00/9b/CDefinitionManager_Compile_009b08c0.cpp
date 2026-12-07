@@ -22,89 +22,52 @@
 // Globals: bytes 0x013CA7D8 (load binary definitions) and 0x0138E188 (save binary definitions), descriptive names.
 // NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
 //   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
-#define CDefinitionManager CDefinitionManagerLayout
-#include "engine/CDefinitionManager.h"
-#undef CDefinitionManager
-// wfr3 C16 (u29): CFileDataInputStream is engine/CFileDataInputStream.h (FABLE_RETAIL_CFILEDATAINPUTSTREAM on the retail
-//   FABLE_RETAIL_CDATAINPUTSTREAM base): Ego_r / FableWin ??1CFileDataInputStream@@UAE@XZ (0x00994780, that row's self; the local
-//   stream's destructor is called directly) and ??0CFileDataInputStream@@QAE@AAVCAFile@@K@Z (0x00994700). Was a row-local
-//   CFileDataInputStream with a non-virtual destructor (??1CFileDataInputStream@@QAE@XZ).
+// Port (agent BEH54, 2026-12-07): onto the shared headers. The row-local CMemoryDataOutputStream (with the made-up non-virtual
+//   ??1CMemoryDataOutputStream@@QAE@XZ), CDiskFileWin32, CAFile, CWideString / CCharString and the CDefinitionManagerLayout subclass are
+//   gone: engine/CDefinitionManager.h (COMPILE + PATHLISTS + the new COMPILE_BODY opt-in: the four protected callees and CompiledFileName
+//   as CWideString), engine/CDiskFileWin32.h (DEFAULTCTOR: base ctor 0x0099A2F0, vtable 0x0122D06C, Pathname() 0x0099AED0, Opened = false),
+//   engine/CMemoryDataOutputStream.h (the polymorphic retail class: dtor ??1CMemoryDataOutputStream@@UAE@XZ 0x00996B30, Ego_r + FableWin).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CDEFINITIONMANAGER
+#define FABLE_RETAIL_CDEFINITIONMANAGER_COMPILE
+#define FABLE_RETAIL_CDEFINITIONMANAGER_PATHLISTS
+#define FABLE_RETAIL_CDEFINITIONMANAGER_COMPILE_BODY
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_TGA_DISK_POSITION_PASS29     // the header's out-of-line GetPosition (vftable slot 7 = 0x0099ABD0, as retail)
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CFILEDATAINPUTSTREAM
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CDefinitionManager.h"
+#include "engine/CAFile.h"
+#include "engine/CDiskFileWin32.h"
 #include "engine/CDataInputStream.h"
-#include "engine/CDataOutputStream.h"
-#include "engine/GFGetTime.h"                          // 0x009E1BC0 ?GFGetTime@@YINXZ (Ego_r.pdb / FableWin.pdb; NF133 q4294)
-#include "engine/CBaseClassNonCopyable.h"                 // (pulled in by the retail CDataInputStream; was a row-local model)
-class CWideString { public:
-    void* PStringData;
-    CWideString();                                       // 0x0099AED0
-    ~CWideString();                                      // 0x0099B510
-};
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);     // 0x0099EBF0
-    ~CCharString();                                      // 0x0099EAE0
-};
-class CAFile { public: static bool __fastcall PathExists(const CWideString& path); };     // 0x00999230
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-class CASuspendableProcess;
-// Layout: engine/CDiskFileWin32.h (vptr 0x0122D06C, Opened +0x14, Pathname +0x18), as in CDefStringTable::LoadTable.
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:
-    long        AccessType;                              // +0x04
-    long        Position;                                // +0x08
-    long        Length;                                  // +0x0c
-    void*       WinFileHandle;                           // +0x10
-    bool        Opened;                                  // +0x14
-    CWideString Pathname;                                // +0x18
-    CDiskFileWin32() { Opened = false; }
-    virtual ~CDiskFileWin32() { Close(); }
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099A6A0
-    virtual void Close();                                // 0x0099A920
-    virtual void Write(const void* data, long size, CASuspendableProcess* process);              // 0x0099AA90
-};
 #include "engine/CFileDataInputStream.h"
-class CMemoryDataOutputStream : public CDataOutputStream {
-public:
-    unsigned long GetLength() const;   // 0x00994B40 (Ego_r.pdb ?GetLength@CMemoryDataOutputStream@@QBEKXZ)
-private:
-public:
-    void const* PeekData() const;   // 0x00995E70 (Ego_r.pdb ?PeekData@CMemoryDataOutputStream@@QBEPBXXZ)
-private: public:      // 0x18 bytes
-    unsigned char _body[0x10];
-    CMemoryDataOutputStream();                           // 0x00996AF0
-    ~CMemoryDataOutputStream();                          // 0x00996B30
-};
-namespace std {
-template <class _Tp> class allocator { };
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector { public: _Tp* _M_start; _Tp* _M_finish; _Tp* _M_end_of_storage; };
-}
-extern bool g_bLoadBinaryDefinitions;                    // 0x013CA7D8
-extern bool g_bSaveBinaryDefinitions;                    // 0x0138E188
-// Layout: engine/CDefinitionManager.h with the retail 12-byte STLport containers (SymbolPathList +0x40,
-// CompilePathList +0x4c, CompiledFileName +0xb8; landed destructor 0x009B02E0).
-class CDefinitionManager : public CDefinitionManagerLayout {
-public:
-    const std::vector<CWideString>& GetSymbolPathList() const { return *(const std::vector<CWideString>*)SymbolPathList; }
-    const std::vector<CWideString>& GetCompilePathList() const { return *(const std::vector<CWideString>*)CompilePathList; }
-    const CWideString& GetCompiledFileName() const { return *(const CWideString*)&CompiledFileName_PStringData; }
-    bool LoadBinaryDefinitions(CDataInputStream& stream);                             // 0x009AFB90
-    void SaveBinaryDefinitions(CDataOutputStream& stream);                            // 0x009AF7A0
-    void Compile();
-protected:
-    void CheckDependencies(const std::vector<CWideString>& paths);                    // 0x009B05F0
-    void CreateSymbolsFromPathList(const std::vector<CWideString>& paths, bool clear);     // 0x009AEF60
-    void DoCompilePathList(const std::vector<CWideString>& paths, const CCharString& prefix);   // 0x009AF480
-    void RemoveUnusedMemory();                                                        // 0x009AE5F0
-};
+#include "engine/CDataOutputStream.h"
+#include "engine/CMemoryDataOutputStream.h"
+#include "engine/GFGetTime.h"                          // 0x009E1BC0 ?GFGetTime@@YINXZ (Ego_r.pdb / FableWin.pdb; NF133 q4294)
+
+extern bool g_bLoadBinaryDefinitions;                    // 0x013CA7D8 (descriptive, landed)
+extern bool g_bSaveBinaryDefinitions;                    // 0x0138E188 (descriptive, landed)
+
 void CDefinitionManager::Compile()
 {
     GFGetTime();
-    CheckDependencies(GetSymbolPathList());
+    CheckDependencies(SymbolPathList);
     GFGetTime();
-    if (g_bLoadBinaryDefinitions && CAFile::PathExists(GetCompiledFileName())) {
+    if (g_bLoadBinaryDefinitions && CAFile::PathExists(CompiledFileName)) {
         CDiskFileWin32 file;
-        file.Open(GetCompiledFileName(), FILE_ACCESS_READ, 4);
-        CFileDataInputStream stream(*reinterpret_cast<CAFile*>(&file), 0x4000);
+        file.Open(CompiledFileName, FILE_ACCESS_READ, 4);
+        CFileDataInputStream stream(file, 0x4000);
         GFGetTime();
         if (LoadBinaryDefinitions(stream)) {
             GFGetTime();
@@ -112,17 +75,17 @@ void CDefinitionManager::Compile()
         }
     }
     GFGetTime();
-    CreateSymbolsFromPathList(GetSymbolPathList(), true);
-    DoCompilePathList(GetCompilePathList(), "");
+    CreateSymbolsFromPathList(SymbolPathList, true);
+    DoCompilePathList(CompilePathList, "");
     GFGetTime();
     RemoveUnusedMemory();
     if (g_bSaveBinaryDefinitions) {
         CDiskFileWin32 file;
-        file.Open(GetCompiledFileName(), FILE_ACCESS_WRITE, 4);
+        file.Open(CompiledFileName, FILE_ACCESS_CREATE, 4);
         CMemoryDataOutputStream stream;
         GFGetTime();
         SaveBinaryDefinitions(stream);
-        file.Write(((CMemoryDataOutputStream*)&stream)->PeekData(), ((CMemoryDataOutputStream*)&stream)->GetLength(), 0);
+        file.Write(stream.PeekData(), stream.GetLength(), 0);
         GFGetTime();
         file.Close();
     }

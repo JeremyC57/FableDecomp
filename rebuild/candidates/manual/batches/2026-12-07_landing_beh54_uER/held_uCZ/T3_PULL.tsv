@@ -1,0 +1,2 @@
+nf320	0x00A3ABE0	port	00a3abe0 skipped-port ?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z alias-sig; Decompress(const void*, unsigned long, void*, unsigned long, CCompressionInfo&): the body works on local SCompressedBlock 
+nf321	0x00A3ABE0	port	00a3abe0 skipped-port ?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z local SCompressedBlock / SCompressedBlockInfo models and the made-up CCompressorZlib_Retail::InternalDecompress callee; the PDB CCompre

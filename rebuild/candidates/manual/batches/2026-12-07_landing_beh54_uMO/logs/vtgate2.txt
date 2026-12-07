@@ -1,0 +1,17 @@
+== 006f92a0
+006f92a0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  7 BAD 0099abd0 ?GetPosition@CDiskFileWin32@@UBEJXZ want @GetPosition_0099abd0@4
+GATE2 BAD
+== 004fbde0
+004fbde0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  7 BAD 0099abd0 ?GetPosition@CDiskFileWin32@@UBEJXZ want @GetPosition_0099abd0@4
+GATE2 BAD
+== 009b08c0
+009b08c0.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+009b08c0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  7 BAD 0099abd0 ?GetPosition@CDiskFileWin32@@UBEJXZ want @GetPosition_0099abd0@4
+GATE2 BAD

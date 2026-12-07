@@ -1,0 +1,7 @@
+address	name	evidence
+00523790	NThingManager::CEntityRuntimePersistence::SetLevelPersistentScript	Landed self (PDB), landing_beh54_uER
+005237f0	NThingManager::CEntityRuntimePersistence::SetGamePersistentScript	Landed self (PDB), landing_beh54_uER
+00523910	NThingManager::CEntityRuntimePersistence::SetGamePersistentSaveDataCompressed	Landed self (PDB), landing_beh54_uER
+004fbde0	CWorldMap::SaveWorldToBinaryFile	Landed self (PDB), landing_beh54_uMO
+006f92a0	NAnimationEvents::CManager::SaveBinary	Landed self (PDB), landing_beh54_uMO
+009b08c0	CDefinitionManager::Compile	Landed self (PDB), landing_beh54_uMO

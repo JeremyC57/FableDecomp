@@ -16,51 +16,22 @@
 //   unsigned-char temporary that VC homes in the dead `index` argument slot -- then memcpy into SaveData.data()
 //   (the engine's `size() ? first : (T*)this` fallback, as in the landed 0x00523860), then Valid = true.
 // Label: catalog "CThingDeadCreature_SetAnimationData" is wrong.
-extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
+// Port (agent BEH54, 2026-12-07; R522_7 lead of landing beh53): onto engine/NThingManager_CEntityRuntimePersistence.h (the
+//   ENTITY_LOAD_BINARY_PASS30 declaration). The row-local CCharString / CArray / CEntityRuntimePersistence / CEntityScriptArray models are
+//   gone with the made-up ?resize@CEntityScriptArray@CEntityRuntimePersistence@NThingManager@@QAEXI@Z: the table's one-argument resize is
+//   STLport's vector<CEntityScriptInfo>::resize(size_type), out of line at 0x0052C6A0 (FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL), and
+//   SaveData's resize is vector<unsigned char>::resize(size_type, const unsigned char&) out of line at 0x00486189
+//   (FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY) with the zero temporary STLport's resize(n) passes; the buffer is GetAsCArray().
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_ENTITY_LOAD_BINARY_PASS30
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/NThingManager_CEntityRuntimePersistence.h"
+#include <string.h>
 
-class CCharString {
-public:
-    const char* PString;
-    const CCharString& operator=(const CCharString& other);       // 0x0099EFB0
-};
-
-// STLport vector view (start, finish, end of storage); CArray<T> derives from it.
-template <class T> class CArray {
-public:
-    T* _M_start;                                            // +0x0
-    T* _M_finish;                                           // +0x4
-    T* _M_end_of_storage;                                   // +0x8
-    unsigned int size() const { return (unsigned int)(this->_M_finish - this->_M_start); }
-    T& operator[](unsigned int n) { return *(this->_M_start + n); }
-    T* data() { return size() ? this->_M_start : (T*)this; }   // the engine's empty-array buffer fallback
-    void resize(unsigned int new_size, const T& x);         // vector<unsigned char>: 0x00486189
-    void resize(unsigned int new_size) { resize(new_size, T()); }
-};
-
-namespace NThingManager {
-class CEntityRuntimePersistence {
-public:
-    class CEntityScriptInfo {                               // 0x18 bytes in retail (STLport's 12-byte vector)
-    public:
-        CCharString           Script;                       // +0x00
-        CArray<unsigned char> SaveData;                     // +0x04
-        long                  UncompressedSize;             // +0x10
-        bool                  Valid;                        // +0x14
-    };
-    class CEntityScriptArray : public CArray<CEntityScriptInfo> {
-    public:
-        void resize(unsigned int new_size);                 // 0x0052C6A0 (STLport resize(n) -> resize(n, T()))
-    };
-    CEntityScriptArray LevelPersistentEntityScripts;        // +0x00
-    CEntityScriptArray GamePersistentEntityScripts;         // +0x0C
-    // PersistedDeadEntities map +0x18, SaveFormatVersion +0x28 (unused here)
-
-    void SetLevelPersistentScript(long index, const CCharString& script);
-    void SetGamePersistentScript(long index, const CCharString& script);
-    void SetGamePersistentSaveDataCompressed(long index, const void* data, unsigned long size,
-                                             unsigned long uncompressed_size);
-};
-}
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 void NThingManager::CEntityRuntimePersistence::SetGamePersistentSaveDataCompressed(long index, const void* data,
                                                                                   unsigned long size,
@@ -69,7 +40,7 @@ void NThingManager::CEntityRuntimePersistence::SetGamePersistentSaveDataCompress
     GamePersistentEntityScripts.resize(MAX((unsigned int)(index + 1), GamePersistentEntityScripts.size()));
     CEntityScriptInfo& info = GamePersistentEntityScripts[index];
     info.UncompressedSize = uncompressed_size;
-    info.SaveData.resize(size);
-    memcpy(info.SaveData.data(), data, size);
+    info.SaveData.resize(size, 0);
+    memcpy(info.SaveData.GetAsCArray(), data, size);
     info.Valid = true;
 }

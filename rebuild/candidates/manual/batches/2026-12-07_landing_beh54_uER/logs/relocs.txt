@@ -1,0 +1,12 @@
+== 00523790
+  OK  ?resize@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXI@Z pdb=egor,fabl 0052c6a0:DEF
+  OK  ??4CCharString@@QAEABV0@ABV0@@Z pdb=egor,fabl 0099efb0:DEF
+XCHECK 00523790.obj OK
+== 005237f0
+  OK  ?resize@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXI@Z pdb=egor,fabl 0052c6a0:DEF
+  OK  ??4CCharString@@QAEABV0@ABV0@@Z pdb=egor,fabl 0099efb0:DEF
+XCHECK 005237f0.obj OK
+== 00523910
+  OK  ?resize@?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEXI@Z pdb=egor,fabl 0052c6a0:DEF
+  ??  ?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z pdb=NONE 00486189:DEF
+XCHECK 00523910.obj 1 to review

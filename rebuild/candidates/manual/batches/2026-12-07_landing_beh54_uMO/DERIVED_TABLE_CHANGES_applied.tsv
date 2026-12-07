@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?GetLength@CDiskFileWin32@@UBEJXZ	00401670	004fbde0	HP26 slot witness: ??_7CDiskFileWin32@@6B@ slot 9 emitted by landed row 004fbde0 (self; target agree_pdb)
+add	?IsOpen@CDiskFileWin32@@UBE_NXZ	00401680	004fbde0	HP26 slot witness: ??_7CDiskFileWin32@@6B@ slot 10 emitted by landed row 004fbde0 (self; target agree_pdb)
+add	?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	00401690	004fbde0	HP26 slot witness: ??_7CDiskFileWin32@@6B@ slot 11 emitted by landed row 004fbde0 (self; target agree_pdb)
+add	?GetFileInformation@CAFile@@UAE?AVCFileInformation@@XZ	00412090	009b08c0	HP26 slot witness: ??_7CAFile@@6B@ slot 15 emitted by landed row 009b08c0 (self; target agree_pdb)

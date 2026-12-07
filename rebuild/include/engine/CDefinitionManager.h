@@ -57,6 +57,28 @@ public:
     // ?Compile@CDefinitionManager@@QAEXXZ, out of line in retail at 0x009B08C0 (landed). Declaration only, no layout change.
     void Compile();                                                     // 0x009B08C0
 #endif
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_COMPILE_BODY
+    // Opt-in (agent BEH54, 2026-12-07, row 0x009B08C0 CDefinitionManager::Compile itself; use with FABLE_RETAIL_CDEFINITIONMANAGER_COMPILE and
+    // FABLE_RETAIL_CDEFINITIONMANAGER_PATHLISTS): its callees, all out of line in retail, at their Ego_r.pdb / FableWin.pdb spelling and access:
+    // the public ?SaveBinaryDefinitions@CDefinitionManager@@QAEXAAVCDataOutputStream@@@Z 0x009AF7A0 and
+    // ?LoadBinaryDefinitions@CDefinitionManager@@QAE_NAAVCDataInputStream@@@Z 0x009AFB90 (unless the PASS23 / PASS29 opt-ins declare them),
+    // and the protected ?CheckDependencies@CDefinitionManager@@IAEXABV?$vector@VCWideString@@...@Z 0x009B05F0,
+    // ?CreateSymbolsFromPathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@...@_N@Z 0x009AEF60,
+    // ?DoCompilePathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@...@ABVCCharString@@@Z 0x009AF480 and
+    // ?RemoveUnusedMemory@CDefinitionManager@@IAEXXZ 0x009AE5F0. Declarations only; CompiledFileName is typed below (same offset).
+#ifndef FABLE_RETAIL_CDEFINITIONMANAGER_SAVEBINARY_PASS23
+    void SaveBinaryDefinitions(class CDataOutputStream& stream);        // 0x009AF7A0
+#endif
+#if !defined(FABLE_RETAIL_CDEFINITIONMANAGER_SAVEBINARY_PASS23) || !defined(FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29)
+    bool LoadBinaryDefinitions(class CDataInputStream& stream);         // 0x009AFB90
+#endif
+protected:
+    void CheckDependencies(const std::vector<CWideString>& paths);                                   // 0x009B05F0
+    void CreateSymbolsFromPathList(const std::vector<CWideString>& paths, bool clear_symbols);         // 0x009AEF60
+    void DoCompilePathList(const std::vector<CWideString>& paths, const CCharString& prefix);         // 0x009AF480
+    void RemoveUnusedMemory();                                                                       // 0x009AE5F0
+public:
+#endif
 #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_COMPILEDDEFDIR
     // agentFAM09 opt-in (row 0x01224050, its dynamic initializer): Ego_r.pdb / FableWin.pdb `dynamic initializer for
     // 'CDefinitionManager::CompiledDefDirectory'' (default CWideString at 0x013CA7DC; the static setter
@@ -237,7 +259,14 @@ protected:
     void (__fastcall* ErrorCallback)(const CCharString&);
     unsigned char CurrentFilename[4],CompiledFileName[4];
 #else
+#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_COMPILE_BODY
+    // Opt-in (agent BEH54, row 0x009B08C0): Ego_r.pdb CDefinitionManager::CompiledFileName is a CWideString (retail +0xB8: the row passes
+    // `lea ebp,[esi+0B8h]` to PathExists and Open). Same offset and size.
+    unsigned char ErrorCallback[4],CurrentFilename[4];
+    CWideString CompiledFileName;
+#else
     unsigned char ErrorCallback[4],CurrentFilename[4],CompiledFileName[4];
+#endif
 #endif
     unsigned long DependencyCheckCRC;
     bool UseSafeBinaryFormat;

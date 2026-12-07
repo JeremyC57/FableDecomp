@@ -8727,8 +8727,7 @@ __imp__OpenMutexW@12	0143fe24	00403480
 ?ConvertPreviousUnknownVersionUp@?$CReplaceSerialise@VCFileFormatMapHeader@@VCOldFileFormatMapHeader8@@@@SI?AV?$CCountedPointer@VCFileFormatMapHeader@@@@PAX@Z	0051c2f0	0051c890
 ??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@@std@@VCThingFilter_None@@@CThingSearchTools@@QAEXABVCThingFilter_None@@AAV?$vector@PAVCThingAICreature@@@std@@@Z	0052b270	0051f980
 ??$GetAllThings@VCThingAICreature@@V?$vector@PAVCThingAICreature@@@std@@V?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_HasTC@@@@@CThingSearchTools@@QAEXABV?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_HasTC@@@@AAV?$vector@PAVCThingAICreature@@@std@@@Z	0052b300	0051fa00
-?resize@CEntityScriptArray@CEntityRuntimePersistence@NThingManager@@QAEXI@Z	0052c6a0	00523790
-?resize@?$CArray@E@@QAEXIABE@Z	00486189	00523910
+?resize@?$CArray@E@@QAEXIABE@Z	00486189	00bec8d0
 ??0CThingObject@@QAE@XZ	007031c0	00527320
 ??2CThing@@KIPAXI_N@Z	004c7380	00527320
 ?TransferBinaryIn@?$CPersistTraits@UCQuestActivityRecord@@@@QBEXAAUCMemoryDataInputStreamReader@@PAUCQuestActivityRecord@@@Z	004b85d0	00569b30
@@ -21402,7 +21401,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ?GetHeadPos@CTCLook@@ABE?AVC3DVector@@XZ	00751b30	00753380
 ?GetPNearestInterestingThing@CTCTargetingBase@@QBEPAVCThing@@XZ	007f5860	00753380
 ?Init@CAnimSet@@AAEXAAVCAnimateThing@@ABVCAnimInit@@M@Z	0070d1a0	0070d780
-??1CMemoryDataOutputStream@@QAE@XZ	00996b30	006f92a0
 ?SetLevelPersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z	00523790	005239c0
 ?g_bRuntimeSaveBinary@@3_NA	0137548c	005239c0
 ??_ECTable@NUISystem@@UAEPAXI@Z	005540d0	00553fd0
@@ -41768,3 +41766,7 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?HasFrameUpdate@CTCInventoryStats@@UBE_NXZ	005d8794	005cd2fe
 ?OnItemSelected@CTCInventoryStats@@UAEXJAA_N@Z	005d8797	005cd2fe
 ?OnChangeCategory@CTCInventoryStats@@UAEXXZ	005d87a1	005cd2fe
+?GetLength@CDiskFileWin32@@UBEJXZ	00401670	004fbde0
+?IsOpen@CDiskFileWin32@@UBE_NXZ	00401680	004fbde0
+?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ	00401690	004fbde0
+?GetFileInformation@CAFile@@UAE?AVCFileInformation@@XZ	00412090	009b08c0

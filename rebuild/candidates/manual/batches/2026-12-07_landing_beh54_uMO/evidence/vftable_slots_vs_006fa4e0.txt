@@ -1,0 +1,3 @@
+006f92a0 ??_7CDiskFileWin32@@6B@ slot list vs HEAD 006fa4e0: IDENTICAL
+004fbde0 ??_7CDiskFileWin32@@6B@ slot list vs HEAD 006fa4e0: IDENTICAL
+009b08c0 ??_7CDiskFileWin32@@6B@ slot list vs HEAD 006fa4e0: IDENTICAL

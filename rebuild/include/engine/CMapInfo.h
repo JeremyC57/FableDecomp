@@ -30,6 +30,11 @@ public:
  CMapInfo(const CMapInfo& other);
  void LoadBinary(CDataInputStream& stream);
 #endif
+#ifdef FABLE_RETAIL_CMAPINFO_SAVEBINARY
+ // Opt-in (agent BEH54, 2026-12-07, row 0x004FBDE0 CWorldMap::SaveWorldToBinaryFile): Ego_r.pdb 0x004CEA50 / FableWin.pdb 0x01C9FCF0
+ // ?SaveBinary@CMapInfo@@QAEXAAVCDataOutputStream@@@Z, out of line in retail (0x004FB3E0). Declaration only.
+ void SaveBinary(class CDataOutputStream& stream);           // 0x004FB3E0
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CMapInfo)==72);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CMapInfo)==72);
 #endif

@@ -1,0 +1,6 @@
+== HEAD 00523cf0.obj
+00523cf0.obj ??_7CCompressorZlib@@6B@ retail 01245974 slots 8 BAD notes 0
+  7 BAD 00a3abe0 ?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z want ?Decompress@CCompressorZlib_Retail@@UAEXPBUSCompressedBlock@@KPAXKPAUSCompressedBlo
+GATE2 BAD
+== HEAD 00523cf0.obj with VTG_EXTRA = uCZ SELF_SYMBOLS
+GATE2 OK

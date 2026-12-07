@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+006f92a0	ACCEPT	?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	agent BEH54 uMO: port onto the shared headers (stream / file / class models); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+004fbde0	ACCEPT	?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	agent BEH54 uMO: port onto the shared headers (stream / file / class models); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+009b08c0	ACCEPT	?Compile@CDefinitionManager@@QAEXXZ	?Compile@CDefinitionManager@@QAEXXZ	agent BEH54 uMO: port onto the shared headers (stream / file / class models); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

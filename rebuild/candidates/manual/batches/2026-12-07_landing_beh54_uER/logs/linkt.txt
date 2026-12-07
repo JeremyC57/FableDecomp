@@ -1,0 +1,8 @@
+== uER_new (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+005248b0.obj : error LNK2005: "public: void __thiscall NThingManager::CEntityRuntimePersistence::SetGamePersistentScript(long,class CCharString const &)" (?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z) already defined in 005237f0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 21
+== uER_head (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+005248b0.obj : error LNK2005: "public: void __thiscall NThingManager::CEntityRuntimePersistence::SetGamePersistentScript(long,class CCharString const &)" (?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z) already defined in 005237f0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 22

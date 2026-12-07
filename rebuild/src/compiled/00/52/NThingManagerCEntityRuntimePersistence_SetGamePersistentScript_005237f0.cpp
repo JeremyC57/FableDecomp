@@ -1,6 +1,5 @@
 // NThingManager::CEntityRuntimePersistence::SetGamePersistentScript(long index, const CCharString& script) -- grow the game-persistent script table to cover index, store the entity's script there and mark the slot valid
 // Leaf: ?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z
-// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 //
 // Retail 0x005237F0, 111 bytes (then int3 padding), `ret 8` (thiscall).
 // Callees: 0x0052C6A0 vector<CEntityScriptInfo>::resize(size_type), 0x0099EFB0 CCharString::operator=.
@@ -16,41 +15,19 @@
 //   the false arm (the second divide), exactly as the landed 0x00523860 SetGamePersistentSaveData does it. The record is
 //   re-indexed after the string assignment, then Valid = true.
 // Label: catalog "CThingDeadCreature_UpdateBulletTimeAndName" is wrong.
-extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
+// Port (agent BEH54, 2026-12-07; R522_7 lead of landing beh53): onto engine/NThingManager_CEntityRuntimePersistence.h (_SETGAMESCRIPT opt-in). The
+//   row-local CCharString / CEntityRuntimePersistence / CEntityScriptArray models are gone with the made-up
+//   ?resize@CEntityScriptArray@CEntityRuntimePersistence@NThingManager@@QAEXI@Z: the table is the header's CArray<CEntityScriptInfo>
+//   and its one-argument resize is STLport's vector<CEntityScriptInfo>::resize(size_type), out of line at 0x0052C6A0 as retail calls it
+//   (FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the spelling the owner 0x00523CF0 already binds there).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#define FABLE_RETAIL_CENTITYRUNTIMEPERSISTENCE_SETGAMESCRIPT
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/NThingManager_CEntityRuntimePersistence.h"
 
-class CCharString {
-public:
-    const char* PString;
-    const CCharString& operator=(const CCharString& other);       // 0x0099EFB0
-};
-
-// STLport vector view (start, finish, end of storage); CArray<T> derives from it.
-#include "engine/CArray.h"
-
-namespace NThingManager {
-class CEntityRuntimePersistence {
-public:
-    class CEntityScriptInfo {                               // 0x18 bytes in retail (STLport's 12-byte vector)
-    public:
-        CCharString           Script;                       // +0x00
-        CArray<unsigned char> SaveData;                     // +0x04
-        long                  UncompressedSize;             // +0x10
-        bool                  Valid;                        // +0x14
-    };
-    class CEntityScriptArray : public CArray<CEntityScriptInfo> {
-    public:
-        void resize(unsigned int new_size);                 // 0x0052C6A0 (STLport resize(n) -> resize(n, T()))
-    };
-    CEntityScriptArray LevelPersistentEntityScripts;        // +0x00
-    CEntityScriptArray GamePersistentEntityScripts;         // +0x0C
-    // PersistedDeadEntities map +0x18, SaveFormatVersion +0x28 (unused here)
-
-    void SetLevelPersistentScript(long index, const CCharString& script);
-    void SetGamePersistentScript(long index, const CCharString& script);
-    void SetGamePersistentSaveDataCompressed(long index, const void* data, unsigned long size,
-                                             unsigned long uncompressed_size);
-};
-}
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 void NThingManager::CEntityRuntimePersistence::SetGamePersistentScript(long index, const CCharString& script)
 {

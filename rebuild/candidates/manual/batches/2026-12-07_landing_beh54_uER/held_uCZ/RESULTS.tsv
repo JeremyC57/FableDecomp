@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00a3abe0	ACCEPT	?Decompress@CCompressorZlib_Retail@@UAEXPBUSCompressedBlock@@KPAXKPAUSCompressedBlockInfo@@@Z	?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z	agent BEH54 uCZ: port + respell onto engine/CCompressorZlib.h (slot 7 of ??_7CCompressorZlib@@6B@); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

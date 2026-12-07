@@ -1,0 +1,3 @@
+nosym        insns=0 ??_7CDiskFileWin32@@6B@
+nosym        insns=0 ??_7CDiskFileWin32@@6B@
+nosym        insns=0 ??_7CDiskFileWin32@@6B@

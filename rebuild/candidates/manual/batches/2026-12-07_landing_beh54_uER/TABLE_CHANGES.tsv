@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?resize@CEntityScriptArray@CEntityRuntimePersistence@NThingManager@@QAEXI@Z	0052c6a0	00523790	agent BEH54 uER: the made-up CEntityScriptArray container (in no PDB set; an invented name for CArray<CEntityScriptInfo>, per 0x0052C630 header); its three emitters 0x00523790 / 0x005237F0 / 0x00523910 now call STLport vector<CEntityScriptInfo>::resize(size_type) (FableWin.pdb spelling, already bound to 0052c6a0, witness 00523cf0); no other landed source names CEntityScriptArray outside comments and self-contained tests

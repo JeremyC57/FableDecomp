@@ -1,0 +1,17 @@
+0 DIFF 004016b0 ? ??_ECDiskFileWin32@@UAEPAXI@Z
+1 OK 0099a6a0 0099a6a0 ?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+2 OK 0099a920 0099a920 ?Close@CDiskFileWin32@@UAEXXZ
+3 OK 0099a960 0099a960 ?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z
+4 OK 0099aa90 0099aa90 ?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z
+5 OK 0099abf0 0099abf0 ?SetPosition@CDiskFileWin32@@UAEXJ@Z
+6 OK 0099ac90 0099ac90 ?MovePosition@CDiskFileWin32@@UAEXJ@Z
+7 DIFF 0099abd0 ? ?GetPosition@CDiskFileWin32@@UBEJXZ
+8 OK 0099a560 0099a560 ?SetLength@CDiskFileWin32@@UAEXJ@Z
+9 OK 00401670 00401670 ?GetLength@CDiskFileWin32@@UBEJXZ
+10 OK 00401680 00401680 ?IsOpen@CDiskFileWin32@@UBE_NXZ
+11 OK 00401690 00401690 ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ
+12 OK 00401650 00401650 ?IsIOFinished@CAFile@@UBE_NXZ
+13 OK 00401660 00401660 ?GetAlignment@CAFile@@UBEJXZ
+14 OK 0099ae00 0099ae00 ?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ
+15 OK 0099a5a0 0099a5a0 ?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ
+slots 16 diff 2

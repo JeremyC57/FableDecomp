@@ -4150,7 +4150,7 @@ address	symbol	status	leaf_given
 004fb4f0	?LoadBinary@CMapInfo@@QAEXAAVCDataInputStream@@@Z	RELOCATION_MATCH	LoadBinary
 004fb880	?GetMapNumberFromScriptName@CWorldMap@@QBEJABVCCharString@@@Z	RELOCATION_MATCH	GetMapNumberFromScriptName
 004fb920	?GetMapNumberFromMapUID@CWorldMap@@QBEJK@Z	MATCH	GetMapNumberFromMapUID
-004fbde0	?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	RELOCATION_MATCH	SaveWorldToBinaryFile
+004fbde0	?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z	RELOCATION_MATCH	?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z
 004fbf60	?LoadLoadableGlobalThingsForLevel@CWorldMap@@IAEXJ@Z	RELOCATION_MATCH	?LoadLoadableGlobalThingsForLevel@CWorldMap@@IAEXJ@Z
 004fc130	?GetMapAt@CWorldMap_Methods@@QAEPAVCEditMap@@PBVC2DCoordI@@@Z	MATCH	GetMapAt
 004fc190	?GetRegionNumberMapIsIn@CWorldMap@@QBEJJ@Z	RELOCATION_MATCH	GetRegionNumberMapIsIn
@@ -9057,7 +9057,7 @@ address	symbol	status	leaf_given
 006f9130	?GetEmbeddedEventTime@CManager@NAnimationEvents@@QBEMKABVCCharString@@@Z	RELOCATION_MATCH	GetEmbeddedEventTime
 006f91e0	?GetEmbeddedEventNames@CAnimationEventQuery_006f91e0@@QAEXJPAX@Z	RELOCATION_MATCH	GetEmbeddedEventNames
 006f9240	?GetEmbeddedEventNames@CAnimationEventQuery_006f9240@@QAEXJPAX@Z	RELOCATION_MATCH	GetEmbeddedEventNames
-006f92a0	?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	RELOCATION_MATCH	SaveBinary
+006f92a0	?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z	RELOCATION_MATCH	?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z
 006f9430	?EventExists@CManager@NAnimationEvents@@QBE_NJABVCEvent@2@@Z	RELOCATION_MATCH	EventExists
 006f9560	?FindMapValueAt2C@CUnattributed_006f9560@@QAEPAXK@Z	RELOCATION_MATCH	FindMapValueAt2C
 006f9720	?AnimHasEvent@CAnimationEventQuery_006f9720@@QAE_NJJ@Z	RELOCATION_MATCH	AnimHasEvent
@@ -29358,3 +29358,6 @@ address	symbol	status	leaf_given
 00ad9f10	?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z	RELOCATION_MATCH	?AddBlocks@CVertexGroupBlockOptimiser@@AAEXK@Z
 00add020	??4?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEAAV01@ABV01@@Z
 00ad94f0	?FindBestStartingBlock@CVertexGroupBlockOptimiser@@AAEKXZ	RELOCATION_MATCH	?FindBestStartingBlock@CVertexGroupBlockOptimiser@@AAEKXZ
+00523790	?SetLevelPersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z	RELOCATION_MATCH	?SetLevelPersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z
+005237f0	?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z	RELOCATION_MATCH	?SetGamePersistentScript@CEntityRuntimePersistence@NThingManager@@QAEXJABVCCharString@@@Z
+00523910	?SetGamePersistentSaveDataCompressed@CEntityRuntimePersistence@NThingManager@@QAEXJPBXKK@Z	RELOCATION_MATCH	?SetGamePersistentSaveDataCompressed@CEntityRuntimePersistence@NThingManager@@QAEXJPBXKK@Z

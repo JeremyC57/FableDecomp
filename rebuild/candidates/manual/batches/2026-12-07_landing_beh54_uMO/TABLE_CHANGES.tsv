@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??1CMemoryDataOutputStream@@QAE@XZ	00996b30	006f92a0	agent BEH54 uMO: the made-up non-virtual dtor spelling (in no PDB set). Its three emitters 0x006F92A0 / 0x004FBDE0 / 0x009B08C0 now destroy the shared-header polymorphic stream through the PDB ??1CMemoryDataOutputStream@@UAE@XZ (Ego_r + FableWin; already bound to 00996b30, witness 00aad150); no landed source declares a non-virtual stream dtor any more

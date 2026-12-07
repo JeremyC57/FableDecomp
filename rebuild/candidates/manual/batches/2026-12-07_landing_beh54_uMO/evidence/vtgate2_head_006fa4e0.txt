@@ -1,0 +1,3 @@
+006fa4e0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 BAD notes 0
+  7 BAD 0099abd0 ?GetPosition@CDiskFileWin32@@UBEJXZ want @GetPosition_0099abd0@4
+GATE2 BAD

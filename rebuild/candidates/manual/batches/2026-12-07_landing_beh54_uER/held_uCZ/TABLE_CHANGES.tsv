@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?InternalDecompress@CCompressorZlib_Retail@@QAEKPBXKPAXK@Z	00a3ab00	00a3abe0	agent BEH54 uCZ: a made-up class spelling (in no PDB set); its only caller 0x00A3ABE0 now calls the PDB ?InternalDecompress@CCompressorZlib@@QAEKPBXKPAXK@Z (Ego_r 0x00B95950 + FableWin; already bound to 00a3ab00, witness 0051f480). 0x00A3AB00 still defines the made-up spelling as its own leaf (a port lead: its ZlibAlloc / ZlibFree / g_staticInflate models), which needs no table line

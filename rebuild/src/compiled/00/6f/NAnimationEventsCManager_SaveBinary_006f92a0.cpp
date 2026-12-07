@@ -1,115 +1,51 @@
 // NAnimationEvents::CManager::SaveBinary(const CWideString& fileName) -- serialise every animation's extra event list (animation id, event count, then each event's index, two flag bits and time) into a memory stream and write it to a new disk file
 // Leaf: ?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F92A0, length 390 bytes (padded to 400), `ret 4`.
-// Ego_r.pdb: `?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z` (the catalog class "CManager" is this one).
-// Callees: CMemoryDataOutputStream ctor @ 0x00996AF0 / dtor @ 0x00996B30 (manifest "~CCompressedMemoryDataInputStream" is a twin),
-//   CDataOutputStream::WriteSLONG @ 0x00993EB0, WriteULONG @ 0x00993EA0, WriteEBOOL @ 0x00993E30, WriteFLOAT @ 0x00993EE0 (the manifest
-//   names all three 4-byte writers "WriteCBYTE"), CMemoryDataOutputStream::GetLength @ 0x00994B40 (manifest "GetFramesRemaining" is a
-//   twin) and PeekData @ 0x00995E70, CDiskFileWin32(const CWideString&, FileAccessType, unsigned long) @ 0x0099AD80, Write @ 0x0099AA90,
-//   the inlined ~CDiskFileWin32 (vtable 0x0122D06C, Close @ 0x0099A920, ~CWideString @ 0x0099B510, ~CBaseClassNonCopyable @ 0x0099A300) as the landed
-//   CInputManager::StreamInputsFromFile 0x009F5E10.
-// Layout: the manager's per-animation extra events (STLport vector of 12-byte entries: animation id, CEvent array, count) at +0x2c;
-//   CEvent (8 bytes): packed word (index in the low 30 bits, two flags in bits 30/31) and time.
-// Shape: size() is the signed /12 of the pointer difference compared unsigned; the inner count is re-read each pass; the flag bits
-//   are written as `(word & bit) == bit`; the file is a scoped stack object written as Write(PeekData(), GetSize(), 0).
-class CWideString { public:
-    void* PStringData;                              // +0x00
-    ~CWideString();                                 // 0x0099B510
-};
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();                                       // 0x0099A300
-};
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-class CASuspendableProcess;
+// Ego_r.pdb 0x0071E920 / FableWin.pdb 0x023F9650: `?SaveBinary@CManager@NAnimationEvents@@AAEXABVCWideString@@@Z`.
+// Port (agent BEH54, 2026-12-07): onto the shared headers. The row-local CMemoryDataOutputStream (non-virtual made-up
+//   ??1CMemoryDataOutputStream@@QAE@XZ), CDataOutputStream, CDiskFileWin32, CWideString and CManager models are gone; the stream is the
+//   polymorphic retail class (engine/CMemoryDataOutputStream.h), destroyed in place through the PDB ??1CMemoryDataOutputStream@@UAE@XZ
+//   (0x00996B30, Ego_r + FableWin). Source shape from FableWin's debug body 0x023F9650: an index loop over AnimToExtraEventsMap
+//   (CVectorMap = CArray of pair<unsigned long, CSmallVector<CEvent,32> >: size() / operator[]), CSmallVector size() / operator[],
+//   WriteSLONG / WriteULONG / WriteEBOOL / WriteFloat, then CDiskFileWin32(name, FILE_ACCESS_CREATE, 2).Write(PeekData(), GetLength(), 0).
+// Callees: CMemoryDataOutputStream ctor 0x00996AF0 / dtor 0x00996B30, CDataOutputStream::WriteSLONG 0x00993EB0, WriteULONG 0x00993EA0,
+//   WriteEBOOL 0x00993E30, WriteFloat 0x00993EE0, CMemoryDataOutputStream::GetLength 0x00994B40 / PeekData 0x00995E70,
+//   CDiskFileWin32 ctor 0x0099AD80 / Write 0x0099AA90 and the inlined ~CDiskFileWin32 (vtable 0x0122D06C, Close 0x0099A920,
+//   ~CWideString 0x0099B510, ~CBaseClassNonCopyable 0x0099A300).
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_CSMALLVECTOR_CONST_ACCESS
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CAFILE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CMEMORYDATAOUTPUTSTREAM
+#include "fable_string.h"
+#include "engine/NAnimationEvents_CManager.h"
+#include "engine/CDiskFileWin32.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CMemoryDataOutputStream.h"
 
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:                     // vtable 0x0122D06C, 0x1c bytes
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
-    virtual void Close();                           // 0x0099A920 (slot 2)
-    long        AccessType;                         // +0x04
-    long        Position;                           // +0x08
-    long        Length;                             // +0x0c
-    void*       WinFileHandle;                      // +0x10
-    bool        Opened;                             // +0x14
-    CWideString Pathname;                           // +0x18
-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
-    ~CDiskFileWin32() { Close(); }
-public:
-    virtual void Write(const void*, long, CASuspendableProcess*);   // 0x0099AA90
-};
-
-class CDataOutputStream { public:
-    void WriteEBOOL(bool value);                    // 0x00993E30
-    void WriteULONG(unsigned long value);           // 0x00993EA0
-    void WriteSLONG(long value);                    // 0x00993EB0
-public:
-    void WriteFloat(float);   // 0x00993EE0
-};
-
-class CMemoryDataOutputStream : public CDataOutputStream {
-public:
-    unsigned long GetLength() const;   // 0x00994B40 (Ego_r.pdb ?GetLength@CMemoryDataOutputStream@@QBEKXZ)
-private: public:
-    unsigned char _body[0x18];
-    CMemoryDataOutputStream();                      // 0x00996AF0
-    ~CMemoryDataOutputStream();                     // 0x00996B30
-    const void* PeekData() const;                   // 0x00995E70
-};
-
-namespace NAnimationEvents {
-
-class CEvent { public:                                     // 8 bytes
-    unsigned long Packed;                           // index (30 bits), flags in bits 30 and 31
-    float         Time;
-};
-
-struct CEventList {                                 // 8 bytes: the event array and its count
-    CEvent* Data;
-    long    Count;
-    long size() const { return Count; }
-    const CEvent& operator[](long n) const { return Data[n]; }
-};
-
-struct CAnimEvents {                                // 12 bytes
-    unsigned long AnimID;
-    CEventList    Events;
-};
-
-template <class T> struct vector {                  // STLport vector, 12 bytes
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    unsigned long size() const { return _M_finish - _M_start; }
-    T& operator[](unsigned long n) { return _M_start[n]; }
-};
-
-class CManager {
-public:
-    virtual void v00();
-    unsigned char       _pad04[0x28];
-    vector<CAnimEvents> ExtraAnimEvents;            // +0x2c
-    private:
-    void SaveBinary(const CWideString& fileName);
-    public:
-};
-
-void CManager::SaveBinary(const CWideString& fileName)
+void NAnimationEvents::CManager::SaveBinary(const CWideString& fileName)
 {
     CMemoryDataOutputStream stream;
-    stream.WriteSLONG(ExtraAnimEvents.size());
-    for (unsigned long i = 0; i < ExtraAnimEvents.size(); ++i) {
-        stream.WriteSLONG(ExtraAnimEvents[i].AnimID);
-        const CEventList& events = ExtraAnimEvents[i].Events;
+    stream.WriteSLONG(AnimToExtraEventsMap.size());
+    for (unsigned long i = 0; i < AnimToExtraEventsMap.size(); ++i) {
+        stream.WriteSLONG(AnimToExtraEventsMap[i].first);
+        const CSmallVector<CEvent, 32>& events = AnimToExtraEventsMap[i].second;
         stream.WriteSLONG(events.size());
         for (long j = 0; j < events.size(); ++j) {
-            stream.WriteULONG(events[j].Packed & 0x3fffffff);
-            stream.WriteEBOOL((events[j].Packed & 0x40000000) == 0x40000000);
-            stream.WriteEBOOL((events[j].Packed & 0x80000000) == 0x80000000);
+            stream.WriteULONG(events[j].Index);
+            stream.WriteEBOOL(events[j].ExternallyImported == 1);
+            stream.WriteEBOOL(events[j].StopEvent == 1);
             stream.WriteFloat(events[j].Time);
         }
     }
-    CDiskFileWin32 file(fileName, FILE_ACCESS_WRITE, 2);
-    file.Write(stream.PeekData(), ((CMemoryDataOutputStream*)&stream)->GetLength(), 0);
-}
-
+    CDiskFileWin32 file(fileName, FILE_ACCESS_CREATE, 2);
+    file.Write(stream.PeekData(), stream.GetLength(), 0);
 }

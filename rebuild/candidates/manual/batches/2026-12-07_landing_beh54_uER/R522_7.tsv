@@ -1,0 +1,6 @@
+address	note	status
+00523790	SetLevelPersistentScript re-ported onto NThingManager_CEntityRuntimePersistence.h (_SETLEVELSCRIPT)	done (uER)
+005237f0	SetGamePersistentScript (_SETGAMESCRIPT)	done (uER)
+00523910	SetGamePersistentSaveDataCompressed (ENTITY_LOAD_BINARY_PASS30)	done (uER)
+004afb00	CQuestManager::OnDeactivateEntity: local CQuestManager / CThing / CScriptBase models; the header declares the member (_ONDEACTIVATEENTITY)	lead, not done (HELD)
+004c7cf0	CThing::OnKill: local CQuestManager / CTBaseSingletonNoDefaultAlloc	lead, not done (HELD)

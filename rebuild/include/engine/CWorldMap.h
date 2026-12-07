@@ -329,6 +329,11 @@ protected:
     void SetMapPlacement(const C2DBoxI& area, long map);
 public:
 #endif
+#ifdef FABLE_RETAIL_CWORLDMAP_SAVEWORLDTOBINARY
+    // Opt-in (agent BEH54, 2026-12-07, row 0x004FBDE0): Ego_r.pdb 0x004CF6E0 / FableWin.pdb 0x01C7FD20
+    // ?SaveWorldToBinaryFile@CWorldMap@@QAEXAAVCWideString@@@Z (public). Declaration only.
+    void SaveWorldToBinaryFile(CWideString& filename);
+#endif
 #ifdef FABLE_RETAIL_CWORLDMAP_POPULATE
     // Retail opt-in (chunk 879, row 0x00502E90; re-based by agent wfE10): Ego_r.pdb / FableWin.pdb
     // ?PopulateRegionWithVillagers@CWorldMap@@QAEXAAVCThing@@@Z (public, called by PostRegionLoad 0x005064C0). Declaration only.

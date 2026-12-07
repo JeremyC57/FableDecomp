@@ -61,6 +61,12 @@ public:
     void SetMiniMapRegionExitTextOffsetX(const CCharString& exitName, float x);
     void SetMiniMapRegionExitTextOffsetY(const CCharString& exitName, float y);
 #endif
+#ifdef FABLE_RETAIL_CREGION_SAVEBINARY
+    // Opt-in (agent BEH54, 2026-12-07, row 0x004FBDE0 CWorldMap::SaveWorldToBinaryFile): Ego_r.pdb 0x00557E10 / FableWin.pdb 0x01F70650
+    // ?SaveBinary@CRegion@@QAEXAAVCDataOutputStream@@@Z, out of line in retail (0x006BBFD0). Declaration only.
+public:
+    void SaveBinary(class CDataOutputStream& stream);        // 0x006BBFD0
+#endif
 public: const CCharString& GetName() const { return Name; }
     // Codex pass 13 (rows 0x004FD040 / 0x00501450): Ego_r / FableWin accessors; GetDisplayName, GetWorldMapOffset and
     // GetNameGraphicOffset out of line, the rest inline in retail.

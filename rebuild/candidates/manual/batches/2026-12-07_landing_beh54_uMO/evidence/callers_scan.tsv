@@ -1,0 +1,2 @@
+deleted	address	evidence
+??1CMemoryDataOutputStream@@QAE@XZ	00996b30	object-level census (evidence/census_scan.txt over evidence/census_rows_c2.txt + evidence/census_rows_cdiskfile.txt, 196 HEAD objects): no object references it once the three rows are ported; 0x00AAD150 binds the UAE spelling (witness), 0x00996BE0 inlines its dtor

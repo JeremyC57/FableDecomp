@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?resize@?$CArray@E@@QAEXIABE@Z	00486189	00bec8d0	agent BEH54 uER: 0x00523910 (now on the shared header) no longer emits this made-up spelling (in no PDB set; it calls STLport ?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z, the self of 00486189). One other landed row still references it from a row-local CArray model (compiled at HEAD, census evidence/census_scan.txt: 00bec8d0 CEngineInternalPrimitiveMorphInfo::InitialiseHiddenMaterials), so the line stays and moves its witness to 00bec8d0 (outside the run: HAND line)
