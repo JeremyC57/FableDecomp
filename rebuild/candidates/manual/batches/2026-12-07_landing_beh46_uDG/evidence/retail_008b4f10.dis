@@ -1,0 +1,9 @@
+8b4f10:	push   esi
+8b4f11:	mov    esi,DWORD PTR [esp+0x8]
+8b4f15:	push   0xffffffff
+8b4f17:	push   0x1278e74
+8b4f1c:	mov    ecx,esi
+8b4f1e:	call   0x99ebf0
+8b4f23:	mov    eax,esi
+8b4f25:	pop    esi
+8b4f26:	ret    0x4

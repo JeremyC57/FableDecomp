@@ -1,0 +1,20 @@
+8bfb80:	sub    esp,0x8
+8bfb83:	mov    edx,DWORD PTR [esp+0xc]
+8bfb87:	xor    eax,eax
+8bfb89:	push   esi
+8bfb8a:	mov    DWORD PTR [esp+0x4],eax
+8bfb8e:	mov    DWORD PTR [esp+0x8],eax
+8bfb92:	lea    eax,[esp+0x4]
+8bfb96:	push   eax
+8bfb97:	mov    esi,ecx
+8bfb99:	mov    ecx,DWORD PTR [esp+0x18]
+8bfb9d:	push   0x32
+8bfb9f:	push   ecx
+8bfba0:	push   edx
+8bfba1:	mov    ecx,esi
+8bfba3:	call   0x857f30
+8bfba8:	mov    DWORD PTR [esi],0x127f75c
+8bfbae:	mov    eax,esi
+8bfbb0:	pop    esi
+8bfbb1:	add    esp,0x8
+8bfbb4:	ret    0x8

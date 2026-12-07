@@ -1,0 +1,8 @@
+addr       parity           behav  name
+006f7f90   WARN STANDIN_LEAF ??_GCCreatureAction_InterruptableNearAttack@@UAEPAXI@Z (catalog CCreatureAction_InterruptableNearAttack::`scalar_deleting_destructor'; names another function)
+006f7f90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00908c80   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 2
+  006f7f90 RELOCATION_MATCH CCreatureAction_InterruptableNearAttack::??_GCCreatureAction_InterruptableNearAttack@@UAEPAXI@Z
+  00908c80 RELOCATION_MATCH CCombatSequence_VillagerNearAttack::?OnCreate@CCombatSequence_VillagerNearAttack@@UAEXXZ

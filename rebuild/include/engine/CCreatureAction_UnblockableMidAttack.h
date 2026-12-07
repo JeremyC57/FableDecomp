@@ -47,10 +47,15 @@ public:
     virtual bool IsKnockdownStrike() const;                               // slot 19 0x008BFF30 ?IsKnockdownStrike@CCreatureAction_UnblockableMidAttack@@UBE_NXZ
     virtual bool IsBlockable() const;                                     // slot 29 0x008BFF20 ?IsBlockable@CCreatureAction_UnblockableMidAttack@@UBE_NXZ
     virtual bool IsToFaceMovementDirection() const;                       // slot 81 0x008BFF40 ?IsToFaceMovementDirection@CCreatureAction_UnblockableMidAttack@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_UNBLOCKABLEMIDATTACK_CTOR
+    // Opt-in (agent BEH46, 2026-12-07, run uOC, row 0x008BFBE0): declaration only, no layout change. Ego_r.pdb 0x008F7E30 + FableWin.pdb 0x02A03130
+    // ??0CCreatureAction_UnblockableMidAttack@@QAE@AAVCThingCreatureBase@@0@Z (public, user-declared): the out-of-line constructor (its own row; called by CCombatSequence_BanditUnblockableAttack::OnCreate 0x00906380).
+    CCreatureAction_UnblockableMidAttack(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008BFBE0
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_UnblockableMidAttack) == 0x114);
+FABLE_STATIC_ASSERT_AT(53, sizeof(CCreatureAction_UnblockableMidAttack) == 0x114);   // pinned at its old line (BEH46)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_UnblockableMidAttack {

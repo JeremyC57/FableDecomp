@@ -1,0 +1,2 @@
+- hand table lines: all 4 HAND_TABLE_CHANGES lines are in the table
+- tracker against base.json: exactly the 13 expected moves; agree_pdb 33793, agree_std 5507

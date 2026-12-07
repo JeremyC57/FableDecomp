@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??0CCombatAction_0097d050@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	0097d050	00908c80	agent BEH46 uOC2: the made-up CCombatAction_0097d050 stand-in (in no PDB set; T3 nf287) for the VillagerBackOff ctor, emitted only by the row-local model of 0x00908C80 (the only other retail caller, 0x00908810, calls the PDB form); the ported row calls ??0CCreatureAction_VillagerBackOff@@QAE@AAVCThingCreatureBase@@0@Z (bound, witness 00908810)

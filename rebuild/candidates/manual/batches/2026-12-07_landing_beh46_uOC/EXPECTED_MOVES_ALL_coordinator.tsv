@@ -1,0 +1,14 @@
+address	old	new
+008bfb80	split_unknown	agree_pdb
+008bfbe0	split_unknown	split_fixable
+00906380	rtti_identified	agree_pdb
+009092c0	rtti_identified	agree_pdb
+006f7f90	rtti_identified	agree_pdb
+0097d050	split_fixable	agree_pdb
+0097cf90	split_fixable	agree_pdb
+0097d0e0	rtti_identified	agree_pdb
+0097d1c0	rtti_identified	agree_pdb
+008b0a60	split_fixable	agree_pdb
+008b4f10	rtti_identified	agree_pdb
+008b4f50	rtti_identified	agree_pdb
+008b5480	rtti_identified	agree_pdb

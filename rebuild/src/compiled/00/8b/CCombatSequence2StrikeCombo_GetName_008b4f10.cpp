@@ -1,19 +1,17 @@
-// CCombatSequence2StrikeCombo::GetName  @ 008b4f10
-// returns CCharString by value; hidden return buffer ptr is a stack arg.
+// CCombatSequence2StrikeCombo::GetName() const -- the sequence's name, CCharString("COMBAT_SEQUENCE_TWO_STRIKE") into the hidden result
+// Leaf: ?GetName@CCombatSequence2StrikeCombo@@UBE?AVCCharString@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x008B4F10, 22 bytes, thiscall, ret 4. Identity: slot 2 of vftable 0x0127A0CC; Ego_r + FableWin
+//   ?GetName@CCombatSequence2StrikeCombo@@UBE?AVCCharString@@XZ (the sibling 0x008B5410 form).
+// Port + respell (agent BEH46, 2026-12-07, run uDG): was the made-up free __fastcall @CCombatSequence2StrikeCombo_GetName@12 over a row-local
+//   CCharString; now the virtual member on engine/CCombatSequence2StrikeCombo.h (VIRTUAL_MODEL) with fable_string.h's CCharString(const char*, long = -1)
+//   ??0CCharString@@QAE@PBDJ@Z 0x0099EBF0. Needed by the 0x008B4F50 ??_G port (its emitted vtable binds slot 2 here).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCE2STRIKECOMBO_VIRTUAL_MODEL
+#include "fable_string.h"
+#include "engine/CCombatSequence2StrikeCombo.h"
 
-#include "engine/CCombatSequence2StrikeCombo.h"  // retyped onto the PDB layout; byte parity re-verified
-class CCharString { public:
-    char* p;
-    // CCharString::CCharString(char const*, int)  @ 0x99ebf0  (__fastcall)
-    void ctor(const char* s, int n);
-};
-
-
-// __fastcall: self in ecx, hidden return-buffer ptr is first stack arg.
-// Model as free __fastcall: (self=ecx, edx, retbuf).
-extern "C" CCharString* __fastcall CCombatSequence2StrikeCombo_GetName(
-    CCombatSequence2StrikeCombo* sequence, int edx, CCharString* ret)
+CCharString CCombatSequence2StrikeCombo::GetName() const
 {
-    ret->ctor("COMBAT_SEQUENCE_TWO_STRIKE", -1);
-    return ret;
+    return CCharString("COMBAT_SEQUENCE_TWO_STRIKE");
 }

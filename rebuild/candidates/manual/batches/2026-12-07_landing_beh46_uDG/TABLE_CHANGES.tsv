@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?Dtor@CCombatSequence2StrikeCombo@@QAEXXZ	008b0a60	008b4f50	agent BEH46 uDG: the made-up member (in no PDB set) by which the row-local model of 0x008B4F50 bound the base destructor; emitted only by that row (the class name is in the symbol); the ported ??_G calls ??1CCombatSequenceBase@@UAE@XZ (bound, witness 006f1770)
+delete	?Dtor@CCombatSequence_WillPhysicalShield@@QAEXXZ	008b0a60	008b5480	agent BEH46 uDG: the made-up member (in no PDB set) by which the row-local model of 0x008B5480 bound the base destructor; emitted only by that row (the class name is in the symbol); the ported ??_G calls ??1CCombatSequenceBase@@UAE@XZ (bound, witness 006f1770)

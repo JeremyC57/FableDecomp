@@ -18,7 +18,14 @@ class CSoundPair;
 class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
+// Opt-in FABLE_RETAIL_CCREATUREACTION_VILLAGERATTACKKNOCKDOWN_NATURAL_TAIL (agent BEH46, 2026-12-07, run uVK: Clone 0x0097D1C0; landing beh45 ruling 2, the BEH41 BanditKingAttack
+// precedent): retail's implicit copy constructor copies only the Blockable byte, so the three tail bytes are alignment padding (pack 4, no
+// member), not the flat model's _pad_0x115 member; sizeof (0x118) and every offset are unchanged.
+#ifdef FABLE_RETAIL_CCREATUREACTION_VILLAGERATTACKKNOCKDOWN_NATURAL_TAIL
+#pragma pack(push, 4)
+#else
 #pragma pack(push, 1)
+#endif
 class CCreatureAction_VillagerAttackKnockdown : public CCombatActionBase {
 public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0097D1C0 ?Clone@CCreatureAction_VillagerAttackKnockdown@@UBEPAVCCreatureActionBase@@XZ
@@ -33,12 +40,16 @@ public:
 #endif
 public:
     bool          Blockable;                                 // +0x114
+#ifndef FABLE_RETAIL_CCREATUREACTION_VILLAGERATTACKKNOCKDOWN_NATURAL_TAIL
     unsigned char _pad_0x115[0x3];                           // +0x115
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(34, sizeof(CCreatureAction_VillagerAttackKnockdown) == 0x118);   // pinned at its old line (BEH44)
 FABLE_STATIC_ASSERT_AT(35, offsetof(CCreatureAction_VillagerAttackKnockdown, Blockable) == 0x114);   // pinned at its old line (BEH44)
+#ifndef FABLE_RETAIL_CCREATUREACTION_VILLAGERATTACKKNOCKDOWN_NATURAL_TAIL
 FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureAction_VillagerAttackKnockdown, _pad_0x115) == 0x115);   // pinned at its old line (BEH44)
+#endif
 #else
 #pragma pack(push, 1)
 class CCreatureAction_VillagerAttackKnockdown {

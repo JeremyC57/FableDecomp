@@ -1,0 +1,15 @@
+addr       parity           behav  name
+008bfb80   RELOCATION_MATCH PASS   CCreatureAction_GenericLeaderCommand
+008bfbe0   RELOCATION_MATCH PASS   CCreatureAction_UnblockableMidAttack
+00906150   RELOCATION_MATCH PASS   OnCreate
+00906380   RELOCATION_MATCH PASS   OnCreate
+009092c0   RELOCATION_MATCH PASS   OnCreate
+009093f0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 6
+  008bfb80 RELOCATION_MATCH CCreatureAction_GenericLeaderCommand::??0CCreatureAction_GenericLeaderCommand@@QAE@AAVCThingCreatureBase@@0@Z
+  008bfbe0 RELOCATION_MATCH CCreatureAction_UnblockableMidAttack::??0CCreatureAction_UnblockableMidAttack@@QAE@AAVCThingCreatureBase@@0@Z
+  00906150 RELOCATION_MATCH CCombatSequence_GenericLeader::?OnCreate@CCombatSequence_GenericLeader@@UAEXXZ
+  00906380 RELOCATION_MATCH CCombatSequence_BanditUnblockableAttack::?OnCreate@CCombatSequence_BanditUnblockableAttack@@UAEXXZ
+  009092c0 RELOCATION_MATCH CCombatSequence_WillPhysicalShield::?OnCreate@CCombatSequence_WillPhysicalShield@@UAEXXZ
+  009093f0 RELOCATION_MATCH CCombatSequence_WillPhysicalShieldNonMelee::?OnCreate@CCombatSequence_WillPhysicalShieldNonMelee@@UAEXXZ

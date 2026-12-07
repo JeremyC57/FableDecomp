@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z	008b0b10	00908c80 -> 00909070	agent BEH46 uOC2: the old witness (ported in uOC2) no longer emits it; the new witness (outside the run, landed source unchanged) still does, as 0x009091D0 / 0x00909520 (nf303 stays open for them)

@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+008b5480	ACCEPT	?ScalarDeletingDestructor@CCombatSequence_WillPhysicalShield@@QAEPAXI@Z	??_GCCombatSequence_WillPhysicalShield@@UAEPAXI@Z	port onto the shared CCombatSequence headers (uDG); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008b4f50	ACCEPT	?ScalarDeletingDestructor@CCombatSequence2StrikeCombo@@QAEPAXI@Z	??_GCCombatSequence2StrikeCombo@@UAEPAXI@Z	port onto the shared CCombatSequence headers (uDG); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008b4f10	ACCEPT	@CCombatSequence2StrikeCombo_GetName@12	?GetName@CCombatSequence2StrikeCombo@@UBE?AVCCharString@@XZ	port onto the shared CCombatSequence headers (uDG); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

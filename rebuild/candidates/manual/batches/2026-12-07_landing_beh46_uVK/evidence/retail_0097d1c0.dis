@@ -1,0 +1,23 @@
+97d1c0:	push   esi
+97d1c1:	push   edi
+97d1c2:	push   0x118
+97d1c7:	mov    edi,ecx
+97d1c9:	call   0xbfea1a
+97d1ce:	mov    esi,eax
+97d1d0:	add    esp,0x4
+97d1d3:	test   esi,esi
+97d1d5:	je     0x97d1f6
+97d1d7:	push   edi
+97d1d8:	mov    ecx,esi
+97d1da:	call   0x62f3b0
+97d1df:	mov    DWORD PTR [esi],0x1298f74
+97d1e5:	mov    al,BYTE PTR [edi+0x114]
+97d1eb:	mov    BYTE PTR [esi+0x114],al
+97d1f1:	pop    edi
+97d1f2:	mov    eax,esi
+97d1f4:	pop    esi
+97d1f5:	ret
+97d1f6:	pop    edi
+97d1f7:	xor    eax,eax
+97d1f9:	pop    esi
+97d1fa:	ret

@@ -1,0 +1,1 @@
+nf287	0x0097d050	entry 31: binder(s) opened (tri3): stand-in class token ??0CCombatAction_0097d050@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z [00908c80 defines CCombatAction_0097d050]. A respell needs the real class / parameter types (a new or renamed local model, or a port onto the shared header): T3	NF287 skipped-port

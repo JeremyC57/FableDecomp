@@ -24,10 +24,15 @@ public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0097D230 ?Clone@CCreatureAction_VillagerBackOff@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x0097CEF0 ?Initialise@CCreatureAction_VillagerBackOff@@UAEXXZ
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x0097D100 ?IsToFaceTarget@CCreatureAction_VillagerBackOff@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_VILLAGERBACKOFF_CTOR
+    // Opt-in (agent BEH46, 2026-12-07, run uOC, row 0x0097D050): declaration only, no layout change. Ego_r.pdb 0x009A2C20 + FableWin.pdb 0x02C75550
+    // ??0CCreatureAction_VillagerBackOff@@QAE@AAVCThingCreatureBase@@0@Z (public, user-declared): the out-of-line constructor (landed row; called by CCombatSequence_VillagerNearAttack::OnCreate 0x00908C80).
+    CCreatureAction_VillagerBackOff(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x0097D050
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_VillagerBackOff) == 0x114);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_VillagerBackOff) == 0x114);   // pinned at its old line (BEH46)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_VillagerBackOff {

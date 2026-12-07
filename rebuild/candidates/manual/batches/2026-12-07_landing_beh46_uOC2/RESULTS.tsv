@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00908c80	ACCEPT	?OnCreate@CCombatSequence_VillagerNearAttack@@UAEXXZ	?OnCreate@CCombatSequence_VillagerNearAttack@@UAEXXZ	port onto the shared CCombatSequence / action headers (uOC2); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+006f7f90	ACCEPT	?CCreatureAction_InterruptableNearAttack_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_InterruptableNearAttack@@HI@Z	??_GCCreatureAction_InterruptableNearAttack@@UAEPAXI@Z	port onto the shared CCombatSequence / action headers (uOC2); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

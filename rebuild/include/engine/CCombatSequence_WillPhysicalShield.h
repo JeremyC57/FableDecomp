@@ -28,10 +28,16 @@ public:
     virtual bool IsToPreferSequenceWhenValid() const;                     // slot 13 0x008B5430 ?IsToPreferSequenceWhenValid@CCombatSequence_WillPhysicalShield@@UBE_NXZ
     virtual unsigned long GetZone() const;                                // slot 15 0x008B5440 ?GetZone@CCombatSequence_WillPhysicalShield@@UBEKXZ
     virtual void OnStart();                                               // slot 17 0x009097E0 ?OnStart@CCombatSequence_WillPhysicalShield@@UAEXXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_WILLPHYSICALSHIELD_INLINE_CTOR
+    // Opt-in (agent BEH46, 2026-12-07, run uDG, row 0x008B5480): no layout change. FableWin.pdb only (one PDB; 0x02A37A20)
+    // ??0CCombatSequence_WillPhysicalShield@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x0127A364) and keeps a COMDAT copy at 0x008B53F0. Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_WillPhysicalShield(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_WillPhysicalShield) == 0x28);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CCombatSequence_WillPhysicalShield) == 0x28);   // pinned at its old line (BEH46)
 #else
 #pragma pack(push, 1)
 struct CCombatSequence_WillPhysicalShield {

@@ -1,0 +1,31 @@
+97cf90:	sub    esp,0xc
+97cf93:	push   esi
+97cf94:	push   edi
+97cf95:	push   0xffffffff
+97cf97:	mov    esi,ecx
+97cf99:	push   0x0
+97cf9b:	lea    ecx,[esp+0x10]
+97cf9f:	call   0x99ebf0
+97cfa4:	mov    edi,DWORD PTR [esp+0x18]
+97cfa8:	lea    eax,[esp+0x8]
+97cfac:	push   eax
+97cfad:	mov    edx,edi
+97cfaf:	lea    ecx,[esp+0x10]
+97cfb3:	call   0x8561a0
+97cfb8:	mov    ecx,DWORD PTR [esp+0x1c]
+97cfbc:	push   eax
+97cfbd:	push   0x96
+97cfc2:	push   ecx
+97cfc3:	push   edi
+97cfc4:	mov    ecx,esi
+97cfc6:	call   0x857f30
+97cfcb:	lea    ecx,[esp+0x8]
+97cfcf:	call   0x99eae0
+97cfd4:	mov    dl,BYTE PTR [esp+0x20]
+97cfd8:	pop    edi
+97cfd9:	mov    DWORD PTR [esi],0x1298f74
+97cfdf:	mov    BYTE PTR [esi+0x114],dl
+97cfe5:	mov    eax,esi
+97cfe7:	pop    esi
+97cfe8:	add    esp,0xc
+97cfeb:	ret    0xc

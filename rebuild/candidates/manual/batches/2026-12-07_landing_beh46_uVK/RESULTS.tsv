@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+0097cf90	ACCEPT	??0CCreatureAction_VillagerAttackKnockdown@@QAE@PAVCThingCreatureBase@@PAVCThing@@_N@Z	??0CCreatureAction_VillagerAttackKnockdown@@QAE@AAVCThingCreatureBase@@0_N@Z	port onto engine/CCreatureAction_VillagerAttackKnockdown.h (uVK); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0097d1c0	ACCEPT	?Clone@CCreatureAction_VillagerAttackKnockdown@@QAEPAUCBase_0062f3b0@@XZ	?Clone@CCreatureAction_VillagerAttackKnockdown@@UBEPAVCCreatureActionBase@@XZ	port onto engine/CCreatureAction_VillagerAttackKnockdown.h (uVK); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0097d0e0	ACCEPT	?IsBlockable@CCreatureAction_VillagerAttackKnockdown_Methods@@QAEEXZ	?IsBlockable@CCreatureAction_VillagerAttackKnockdown@@UBE_NXZ	port onto engine/CCreatureAction_VillagerAttackKnockdown.h (uVK); MATCH + test PASS (strict leaf, strict headers)

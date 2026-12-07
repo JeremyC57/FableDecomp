@@ -1,0 +1,11 @@
+addr       parity           behav  name
+008b4f10   RELOCATION_MATCH PASS   GetName
+008b4f50   WARN STANDIN_LEAF ??_GCCombatSequence2StrikeCombo@@UAEPAXI@Z (catalog CCombatSequence2StrikeCombo::`scalar_deleting_destructor'; names another function)
+008b4f50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b5480   WARN STANDIN_LEAF ??_GCCombatSequence_WillPhysicalShield@@UAEPAXI@Z (catalog CCombatSequence_WillPhysicalShield::`scalar_deleting_destructor'; names another function)
+008b5480   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 3
+  008b4f10 RELOCATION_MATCH CCombatSequence2StrikeCombo::?GetName@CCombatSequence2StrikeCombo@@UBE?AVCCharString@@XZ
+  008b4f50 RELOCATION_MATCH CCombatSequence2StrikeCombo::??_GCCombatSequence2StrikeCombo@@UAEPAXI@Z
+  008b5480 RELOCATION_MATCH CCombatSequence_WillPhysicalShield::??_GCCombatSequence_WillPhysicalShield@@UAEPAXI@Z

@@ -1,46 +1,54 @@
-// CCreatureAction_VillagerAttackKnockdown::CCreatureAction_VillagerAttackKnockdown(CThingCreatureBase*, CThing*, bool) -- base CCombatActionBase(owner, target, 150, GetSoundPair(owner, null name)), own vtable (0x01298F74), the flag at +0x114 from the argument
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0097CF90, length 96 bytes. The chunk label "CCreatureAction_SummonCreatures" is propagated from the byte-identical body @ 0x008B83E0: the vtable 0x01298F74 is CCreatureAction_VillagerAttackKnockdown (rtti-vtables.tsv).
-// Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 (null text, default length -1: an implicit conversion of the
-// null pointer, re-addressed with `lea`), GetSoundPair(CThingCreatureBase*, const CCharString&) @ 0x008561A0 (__fastcall, 8-byte
-// class result through the hidden pointer in ecx), CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long,
-// const CSoundPair&) @ 0x00857F30, CCharString::~CCharString @ 0x0099EAE0.
-// Shape: the landed 10-body GetSoundPair constructor family (0x008C4F50) with a null name; the byte argument is read after the
-// string temporary dies and stored after the vtable. `ret 0Ch`: three arguments.
-class CThingCreatureBase;
-class CThing;
+// CCreatureAction_VillagerAttackKnockdown::CCreatureAction_VillagerAttackKnockdown(CThingCreatureBase& creature, CThingCreatureBase& target, bool blockable) -- CCombatActionBase(creature, target, 150, GetSoundPair(creature, 0)), then the vtable and Blockable
+// Leaf: ??0CCreatureAction_VillagerAttackKnockdown@@QAE@AAVCThingCreatureBase@@0_N@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0097CF90, 96 bytes, thiscall; vtable 0x01298F74.
+// Name: Ego_r.pdb 0x009A2B60 + FableWin.pdb 0x02C75030 (public, user-declared); the reference form is already bound (binder line, witness 0x00908A20).
+// Port + respell (agent BEH46, 2026-12-07, run uVK; landing beh45 ruling 2; drafted by BEH45, held_vk): was the made-up pointer form
+//   ??0CCreatureAction_VillagerAttackKnockdown@@QAE@PAVCThingCreatureBase@@PAVCThing@@_N@Z over a row-local class (BEH44 NAME_FIXES); now the reference form on
+//   the shared action header (VIRTUAL_MODEL + the landed declaration-only _CTOR, BEH44 uK3) defined out of line. Callees ??0CCharString@@QAE@PBDJ@Z 0x0099EBF0,
+//   the protected static ?GetSoundPair@CCombatActionBase@@KI?AVCSoundPair@@ABVCThingCreatureBase@@ABVCCharString@@@Z 0x008561A0,
+//   ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z 0x00857F30, ??1CCharString@@QAE@XZ 0x0099EAE0. The emitted vftable 0x01298F74
+//   binds slot 11 Clone 0x0097D1C0 and slot 29 IsBlockable 0x0097D0E0, respelt in this run; the NATURAL_TAIL opt-in keeps the three rows' class identical.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_VILLAGERATTACKKNOCKDOWN_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_VILLAGERATTACKKNOCKDOWN_CTOR
+#define FABLE_RETAIL_CCREATUREACTION_VILLAGERATTACKKNOCKDOWN_NATURAL_TAIL   // landing beh45 ruling 2: the tail bytes are padding, not a member
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_VillagerAttackKnockdown.h"
 
-class CCharString { public:                        // one pointer; the default length makes the null pointer convert implicitly
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                         // 0x0099EAE0
-};
-
-class CSoundPair { public:                         // a user constructor makes the 8-byte result return through the hidden pointer
-    long FirstSound;
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-
-
-class CCombatActionBase { public:                  // retail sizeof 0x114
-    // NF123 (2026-11-20, q6403): Ego_r.pdb ?GetSoundPair@CCombatActionBase@@KI?AVCSoundPair@@ABVCThingCreatureBase@@ABVCCharString@@@Z
-    //   (protected static __fastcall, 0x008561A0; engine/CCombatActionBase.h SOUNDCTOR); was a free GetSoundPair(CThingCreatureBase*, ...).
-protected:
-    static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
-public:
-    virtual void v00();
-    unsigned char _body[0x114 - 4];
-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
-};
-
-class CCreatureAction_VillagerAttackKnockdown : public CCombatActionBase { public:   // vtable 0x01298F74
-    unsigned char m_isFromInventory;        // +0x114
-    virtual void v00();
-    CCreatureAction_VillagerAttackKnockdown(CThingCreatureBase* owner, CThing* target, bool isFromInventory);
-};
-
-CCreatureAction_VillagerAttackKnockdown::CCreatureAction_VillagerAttackKnockdown(CThingCreatureBase* owner, CThing* target, bool isFromInventory)
-    : CCombatActionBase(owner, target, 150, GetSoundPair(*owner, 0))
-    , m_isFromInventory(isFromInventory)
+CCreatureAction_VillagerAttackKnockdown::CCreatureAction_VillagerAttackKnockdown(CThingCreatureBase& creature, CThingCreatureBase& target, bool blockable)
+    : CCombatActionBase(creature, target, 150, GetSoundPair(creature, 0))
+    , Blockable(blockable)
 {
 }

@@ -1,0 +1,15 @@
+address	name	evidence
+006f7f90	CCreatureAction_InterruptableNearAttack::`scalar_deleting_destructor'	Landed self (PDB), landing_beh46_uOC2
+008b4f10	CCombatSequence2StrikeCombo::GetName	Landed self (PDB), landing_beh46_uDG
+008b4f50	CCombatSequence2StrikeCombo::`scalar_deleting_destructor'	Landed self (PDB), landing_beh46_uDG
+008b5480	CCombatSequence_WillPhysicalShield::`scalar_deleting_destructor'	Landed self (PDB), landing_beh46_uDG
+008bfb80	CCreatureAction_GenericLeaderCommand::CCreatureAction_GenericLeaderCommand	Landed self (PDB), landing_beh46_uOC
+008bfbe0	CCreatureAction_UnblockableMidAttack::CCreatureAction_UnblockableMidAttack	Landed self (PDB), landing_beh46_uOC
+00906150	CCombatSequence_GenericLeader::OnCreate	Landed self (PDB), landing_beh46_uOC
+00906380	CCombatSequence_BanditUnblockableAttack::OnCreate	Landed self (PDB), landing_beh46_uOC
+00908c80	CCombatSequence_VillagerNearAttack::OnCreate	Landed self (PDB), landing_beh46_uOC2
+009092c0	CCombatSequence_WillPhysicalShield::OnCreate	Landed self (PDB), landing_beh46_uOC
+009093f0	CCombatSequence_WillPhysicalShieldNonMelee::OnCreate	Landed self (PDB), landing_beh46_uOC
+0097cf90	CCreatureAction_VillagerAttackKnockdown::CCreatureAction_VillagerAttackKnockdown	Landed self (PDB), landing_beh46_uVK
+0097d0e0	CCreatureAction_VillagerAttackKnockdown::IsBlockable	Landed self (PDB), landing_beh46_uVK
+0097d1c0	CCreatureAction_VillagerAttackKnockdown::Clone	Landed self (PDB), landing_beh46_uVK

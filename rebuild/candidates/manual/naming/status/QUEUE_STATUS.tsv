@@ -1120,7 +1120,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1132	584	00e0e040	?ActivateNextLamp@CQ_UndeadRisingScript@NScript@@QAEXXZ	closed	
 1133	584	00f3cf50	?CalcSectionPolyMask@CTriangleStripifier2@@AAEJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0AAV?$CArray@_N@@@Z	closed	
 1134	584	00cd23b9	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ	closed	
-1135	584	00512630	??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z	partial	??0CLongFillVector@@QAE@KABJABUSAllocator@@@Z
+1135	584	00512630	??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z	closed	
 1136	584	004676ef	?_M_fill_insert@?$vector@_NV?$allocator@_N@std@@@std@@QAEXPA_NIAB_N@Z	closed	
 1137	584	00451583	??0?$vector@_NV?$allocator@_N@std@@@std@@QAE@IAB_NABV?$allocator@_N@1@@Z	closed	
 1138	585	00bebaa0	?CalcObjectMatrix@CEngineInternalPrimitiveMeshBase@@SIXAAVCMatrix3x4@@ABVC3DVector@@ABVCRightHandedSet@@M@Z	closed	
@@ -6085,7 +6085,7 @@ line	tag	address	correct_symbol	status	other_spellings
 8076	land1011bw	008cb780	?PerformAction@CCreatureAction_SummonerSheatheWeapon@@UAEXXZ	closed	
 8077	land1011bw	00692980	?GetThingManager@CCreatureActionBase@@IAEAAVCThingManager@@XZ	closed	
 8078	land1011bw	00487dd0	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCreature@@XZ	closed	
-8079	land1011bw	005bf654	?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z	no_binding	
+8079	land1011bw	005bf654	?AddItemToInventory@CTCInventoryBase@NInventory@@MAE_NAAVCThing@@_N1J1@Z	closed	
 8080	land1011bw	0089c560	?EntityPostOpinionDeedToAll@CGameScriptInterface@@UBEXABVCScriptThing@@W4EOpinionDeedType@@@Z	closed	
 8081	land1011bw	00898db0	?TakeObjectFromHero@CGameScriptInterface@@UBEXABVCCharString@@@Z	closed	
 8082	land1011bw	007edee0	?OnActionUseCommon@CTCCarriedActionUseTrophy@@AAEXAAVCThing@@@Z	closed	
@@ -11177,8 +11177,8 @@ line	tag	address	correct_symbol	status	other_spellings
 14105	PRIORITY def26	00556540	?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ	closed	
 14120	PRIORITY def31	013b8aa0	?GLastInputTime@CMenuEntry@NUISystem@@1NA	closed	
 14121	PRIORITY def32	013b8aa8	?GForceProcessing@CMenuEntry@NUISystem@@1_NA	closed	
-14128	PRIORITY def37	00512630	??0CLongFillVector@@QAE@KABJABUSAllocator@@@Z	partial	??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z
-14129	PRIORITY def36	0066e734	??0CBase@NHeroInformationScreens@@QAE@XZ	partial	??0CInventoryListenerBase@@QAE@XZ || ??0CInventoryMapListener@@QAE@XZ
+14128	PRIORITY def37	00512630	??0CLongFillVector@@QAE@KABJABUSAllocator@@@Z	open	??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z
+14129	PRIORITY def36	0066e734	??0CBase@NHeroInformationScreens@@QAE@XZ	closed	
 14135	PRIORITY beh24	008367b0	??0CThingSoundEmitter	open	??0CThingSoundEmitter@@QAE@XZ
 14136	PRIORITY beh24	008385b0	?Create@CThingNoise@@...	open	?Create@CThingNoise@@SIPAV1@JABVC3DVector@@M@Z
 14138	PRIORITY beh25	00838580	?ConstructFromParams@CThingNoise@@AAE_NJABVC3DVector@@@Z	closed	
@@ -11211,3 +11211,4 @@ line	tag	address	correct_symbol	status	other_spellings
 14192	PRIORITY beh42	008cc0b0	??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	closed	
 14194	PRIORITY beh42	008c9670	??_GCCreatureAction_BanditKingAttack@@UAEPAXI@Z	closed	
 14203	PRIORITY beh46	00863110	??_ECModeStandBase@@UAEPAXI@Z	no_binding	
+14214	PRIORITY def38	0056eef6	?v00@CTCInventoryExperience@@WBDA@AEXXZ	open	?GetScreenName@CTCInventoryExperience@@UBE?AVCWideString@@XZ

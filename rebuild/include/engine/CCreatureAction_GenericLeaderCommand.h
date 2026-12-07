@@ -50,10 +50,15 @@ public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C01B0 ?Clone@CCreatureAction_GenericLeaderCommand@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x008BF800 ?Initialise@CCreatureAction_GenericLeaderCommand@@UAEXXZ
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x008BFF10 ?IsToFaceTargetAtStart@CCreatureAction_GenericLeaderCommand@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_GENERICLEADERCOMMAND_CTOR
+    // Opt-in (agent BEH46, 2026-12-07, run uOC, row 0x008BFB80): declaration only, no layout change. Ego_r.pdb 0x008F7DD0 + FableWin.pdb 0x02A029D0
+    // ??0CCreatureAction_GenericLeaderCommand@@QAE@AAVCThingCreatureBase@@0@Z (public, user-declared): the out-of-line constructor (its own row; called by CCombatSequence_GenericLeader::OnCreate 0x00906150).
+    CCreatureAction_GenericLeaderCommand(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008BFB80
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_GenericLeaderCommand) == 0x114);
+FABLE_STATIC_ASSERT_AT(56, sizeof(CCreatureAction_GenericLeaderCommand) == 0x114);   // pinned at its old line (BEH46)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_GenericLeaderCommand {

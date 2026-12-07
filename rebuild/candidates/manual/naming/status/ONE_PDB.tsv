@@ -1574,6 +1574,7 @@ address	set	witnessed_by_other_row	symbol
 0056e545	fablewin	y	??0CSliderAnimator@@QAE@PAVCComponent@NUISystem@@MMMM@Z
 0057953e	fablewin	y	?push_front@?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAEXABVCSliderAnimator@@@Z
 0057955a	fablewin	y	?push_back@?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAEXABVCSliderAnimator@@@Z
+00579842	fablewin	y	??0?$map@W4EHeroAbility@@PAVCComponent@NUISystem@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ
 005799de	fablewin	y	??_G?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@QAEPAXI@Z
 0057a25d	fablewin	n	?IsComponentSerialisable@CTCInventoryExperience@@UBE_NXZ
 0057a260	fablewin	n	?IsInventoryScreen@CTCInventoryExperience@@UBE_NXZ
@@ -1673,11 +1674,12 @@ address	set	witnessed_by_other_row	symbol
 005f853e	fablewin	y	??4?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEAAU01@ABU01@@Z
 005f8578	fablewin	n	??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z
 005f8ec0	fablewin	y	??0?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@I@Z
+005f9452	fablewin	y	??0?$map@W4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@std@@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@6@@std@@QAE@XZ
 005f9b1e	fablewin	y	??$sort_heap@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
 005f9b5a	fablewin	y	??$sort_heap@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@@Z
 005f9ea5	fablewin	y	??A?$map@W4EHeroAbility@@PAVCComponent@NUISystem@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAEAAPAVCComponent@NUISystem@@ABW4EHeroAbility@@@Z
-005fa39f	fablewin	n	?IsComponentSerialisable@CTCInventoryAbilities@@UBE_NXZ
-005fa3a2	fablewin	n	?HasFrameUpdate@CTCInventoryAbilities@@UBE_NXZ
+005fa39f	fablewin	y	?IsComponentSerialisable@CTCInventoryAbilities@@UBE_NXZ
+005fa3a2	fablewin	y	?HasFrameUpdate@CTCInventoryAbilities@@UBE_NXZ
 005fa47d	fablewin	y	?Sort@?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEXXZ
 00613180	fablewin	y	??$fill@PAVCUIMiniMapMarker@CTCInventoryMap@@V12@@std@@YIXPAVCUIMiniMapMarker@CTCInventoryMap@@0ABV12@@Z
 006131e0	fablewin	y	??$fill@PAVCUIRegionInfo@CTCInventoryMap@@V12@@std@@YIXPAVCUIRegionInfo@CTCInventoryMap@@0ABV12@@Z
@@ -7196,6 +7198,7 @@ address	set	witnessed_by_other_row	symbol
 012433f4	egod	y	??_7CTCCarrying@@6B@
 0124346c	egod	y	??_7CTCBoastingPodium@@6B@
 012434e4	egod	y	??_7CTCHitLocations@@6B@
+01243558	egod	y	??_7CTCInventoryClothing@@6BCBase@NHeroInformationScreens@@@
 012436cc	egod	y	??_7CTCCreatureHitNotification@@6B@
 0124376c	egod	y	??_7CAnimatingObjectDef@@6B@
 012437d4	egod	y	??_7CPrizeScoreDef@@6B@
@@ -7302,6 +7305,7 @@ address	set	witnessed_by_other_row	symbol
 012560bc	egod	y	??_7CTCTavernGame@@6B@
 01256ac0	egod	y	??_7CTCInventoryAbilities@@6BCBase@NHeroInformationScreens@@@
 01256ad4	egod	y	??_7CTCInventoryAbilities@@6BCTCInventoryBase@NInventory@@@
+01257a84	egod	y	??_7CTCInventoryMap@@6BCBase@NHeroInformationScreens@@@
 012585a0	egod	y	??_7CTCInventoryQuests@@6BCBase@NHeroInformationScreens@@@
 012585b4	egod	y	??_7CTCInventoryQuests@@6BCTCInventoryBase@NInventory@@@
 01258b74	egod	y	??_7CTCQuickAccessMenu@@6B@
