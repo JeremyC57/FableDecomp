@@ -1,0 +1,5 @@
+address	old	new
+008b3fb0	rtti_identified	agree_pdb
+008b4820	rtti_identified	agree_pdb
+008b4860	rtti_identified	agree_pdb
+00906fe0	rtti_identified	agree_pdb

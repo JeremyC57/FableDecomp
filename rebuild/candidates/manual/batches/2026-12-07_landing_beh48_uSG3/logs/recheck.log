@@ -1,0 +1,45 @@
+addr       parity           behav  name
+008b4390   WARN STANDIN_LEAF ??_GCCombatSequence_TrollRockPursueNoZone@@UAEPAXI@Z (catalog CCombatSequence_TrollRockPursueNoZone::`scalar_deleting_destructor'; names another function)
+008b4390   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4400   WARN STANDIN_LEAF ??_GCCombatSequence_TrollRockAdvance@@UAEPAXI@Z (catalog CCombatSequence_TrollRockAdvance::`scalar_deleting_destructor'; names another function)
+008b4400   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4490   WARN STANDIN_LEAF ??_GCCombatSequence_TrollRockThrowRock@@UAEPAXI@Z (catalog CCombatSequence_TrollRockThrowRock::`scalar_deleting_destructor'; names another function)
+008b4490   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4500   WARN STANDIN_LEAF ??_GCCombatSequence_TrollRockIdle@@UAEPAXI@Z (catalog CCombatSequence_TrollRockIdle::`scalar_deleting_destructor'; names another function)
+008b4500   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4570   WARN STANDIN_LEAF ??_GCCombatSequence_TrollRockShuffleBack@@UAEPAXI@Z (catalog CCombatSequence_TrollRockShuffleBack::`scalar_deleting_destructor'; names another function)
+008b4570   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b45f0   WARN STANDIN_LEAF ??_GCCombatSequence_VillagerAttack@@UAEPAXI@Z (catalog CCombatSequence_VillagerAttack::`scalar_deleting_destructor'; names another function)
+008b45f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4660   WARN STANDIN_LEAF ??_GCCombatSequence_VillagerBackOff@@UAEPAXI@Z (catalog CCombatSequence_VillagerBackOff::`scalar_deleting_destructor'; names another function)
+008b4660   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b46e0   WARN STANDIN_LEAF ??_GCCombatSequence_VillagerStepIn@@UAEPAXI@Z (catalog CCombatSequence_VillagerStepIn::`scalar_deleting_destructor'; names another function)
+008b46e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4760   WARN STANDIN_LEAF ??_GCCombatSequence_VillagerAdvance@@UAEPAXI@Z (catalog CCombatSequence_VillagerAdvance::`scalar_deleting_destructor'; names another function)
+008b4760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b47e0   WARN STANDIN_LEAF ??_GCCombatSequence_VillagerCombo@@UAEPAXI@Z (catalog CCombatSequence_VillagerCombo::`scalar_deleting_destructor'; names another function)
+008b47e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b48e0   WARN STANDIN_LEAF ??_GCCombatSequence_VillagerNearAttack@@UAEPAXI@Z (catalog CCombatSequence_VillagerNearAttack::`scalar_deleting_destructor'; names another function)
+008b48e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4960   WARN STANDIN_LEAF ??_GCCombatSequenceWhisperLunge@@UAEPAXI@Z (catalog CCombatSequenceWhisperLunge::`scalar_deleting_destructor'; names another function)
+008b4960   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b49e0   WARN STANDIN_LEAF ??_GCCombatSequenceWhisperAdvance@@UAEPAXI@Z (catalog CCombatSequenceWhisperAdvance::`scalar_deleting_destructor'; names another function)
+008b49e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4a60   WARN STANDIN_LEAF ??_GCCombatSequenceWhisperAttackCombo@@UAEPAXI@Z (catalog CCombatSequenceWhisperAttackCombo::`scalar_deleting_destructor'; names another function)
+008b4a60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 14
+  008b4390 RELOCATION_MATCH CCombatSequence_TrollRockPursueNoZone::??_GCCombatSequence_TrollRockPursueNoZone@@UAEPAXI@Z
+  008b4400 RELOCATION_MATCH CCombatSequence_TrollRockAdvance::??_GCCombatSequence_TrollRockAdvance@@UAEPAXI@Z
+  008b4490 RELOCATION_MATCH CCombatSequence_TrollRockThrowRock::??_GCCombatSequence_TrollRockThrowRock@@UAEPAXI@Z
+  008b4500 RELOCATION_MATCH CCombatSequence_TrollRockIdle::??_GCCombatSequence_TrollRockIdle@@UAEPAXI@Z
+  008b4570 RELOCATION_MATCH CCombatSequence_TrollRockShuffleBack::??_GCCombatSequence_TrollRockShuffleBack@@UAEPAXI@Z
+  008b45f0 RELOCATION_MATCH CCombatSequence_VillagerAttack::??_GCCombatSequence_VillagerAttack@@UAEPAXI@Z
+  008b4660 RELOCATION_MATCH CCombatSequence_VillagerBackOff::??_GCCombatSequence_VillagerBackOff@@UAEPAXI@Z
+  008b46e0 RELOCATION_MATCH CCombatSequence_VillagerStepIn::??_GCCombatSequence_VillagerStepIn@@UAEPAXI@Z
+  008b4760 RELOCATION_MATCH CCombatSequence_VillagerAdvance::??_GCCombatSequence_VillagerAdvance@@UAEPAXI@Z
+  008b47e0 RELOCATION_MATCH CCombatSequence_VillagerCombo::??_GCCombatSequence_VillagerCombo@@UAEPAXI@Z
+  008b48e0 RELOCATION_MATCH CCombatSequence_VillagerNearAttack::??_GCCombatSequence_VillagerNearAttack@@UAEPAXI@Z
+  008b4960 RELOCATION_MATCH CCombatSequenceWhisperLunge::??_GCCombatSequenceWhisperLunge@@UAEPAXI@Z
+  008b49e0 RELOCATION_MATCH CCombatSequenceWhisperAdvance::??_GCCombatSequenceWhisperAdvance@@UAEPAXI@Z
+  008b4a60 RELOCATION_MATCH CCombatSequenceWhisperAttackCombo::??_GCCombatSequenceWhisperAttackCombo@@UAEPAXI@Z

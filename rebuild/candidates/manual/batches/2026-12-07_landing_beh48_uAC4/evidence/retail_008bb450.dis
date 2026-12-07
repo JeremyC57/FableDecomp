@@ -1,0 +1,43 @@
+8bb450:	sub    esp,0x8
+8bb453:	push   esi
+8bb454:	lea    eax,[esp+0x4]
+8bb458:	push   eax
+8bb459:	mov    esi,ecx
+8bb45b:	mov    ecx,DWORD PTR [esp+0x14]
+8bb45f:	push   0x96
+8bb464:	push   ecx
+8bb465:	mov    ecx,esi
+8bb467:	mov    DWORD PTR [esp+0x10],0x0
+8bb46f:	mov    DWORD PTR [esp+0x14],0x0
+8bb477:	call   0x858030
+8bb47c:	mov    edx,DWORD PTR [esp+0x14]
+8bb480:	lea    ecx,[esp+0x4]
+8bb484:	mov    DWORD PTR [esi],0x127b9dc
+8bb48a:	mov    DWORD PTR [esi+0x114],edx
+8bb490:	mov    BYTE PTR [esi+0x118],0x0
+8bb497:	call   0xa01b10
+8bb49c:	push   0x0
+8bb49e:	lea    ecx,[esp+0x8]
+8bb4a2:	mov    DWORD PTR [esp+0x8],0x1238c6c
+8bb4aa:	call   0xa01b90
+8bb4af:	lea    ecx,[esp+0x4]
+8bb4b3:	call   0xa01b50
+8bb4b8:	push   eax
+8bb4b9:	lea    ecx,[esi+0xa8]
+8bb4bf:	call   0xa01b90
+8bb4c4:	lea    ecx,[esp+0x4]
+8bb4c8:	call   0xa01c10
+8bb4cd:	push   0xffffffff
+8bb4cf:	push   0x127b9c0
+8bb4d4:	lea    ecx,[esp+0x18]
+8bb4d8:	call   0x99ebf0
+8bb4dd:	lea    eax,[esp+0x10]
+8bb4e1:	push   eax
+8bb4e2:	mov    ecx,esi
+8bb4e4:	call   0x8574d0
+8bb4e9:	lea    ecx,[esp+0x10]
+8bb4ed:	call   0x99eae0
+8bb4f2:	mov    eax,esi
+8bb4f4:	pop    esi
+8bb4f5:	add    esp,0x8
+8bb4f8:	ret    0x8

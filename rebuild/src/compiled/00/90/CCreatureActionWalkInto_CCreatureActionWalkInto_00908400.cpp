@@ -1,41 +1,53 @@
-// CCreatureAction_WalkInto::CCreatureAction_WalkInto(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 250, zeroed CSoundPair), then the name "ST_WALK_INTO" through the setter @ 0x008574D0
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00908400, oracle length 95 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  sub esp,8 ; mov edx,[thing] ; xor eax,eax ; push esi ; mov [esp+4],eax ; mov [esp+8],eax ; lea eax,[esp+4] ; push eax ; mov esi,ecx ; mov ecx,[owner] ; push 0xfa ; push ecx ; push edx ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase ; push -1 ; push offset lit ; lea ecx,[esp+1Ch] ; mov dword ptr [esi],offset vftable ; call CCharString::CCharString ; lea eax,[esp+14h] ; push eax ; mov ecx,esi ; call setter ; lea ecx,[esp+14h] ; call CCharString::~CCharString ; mov eax,esi ; pop esi ; add esp,8 ; ret 8
-// Two-argument combat-action constructor: the base @ 0x00857F30 takes the owner, the thing,
-// the action code 250 (0xfa) and a two-dword sound pair built zeroed on the stack by its inline
-// constructor; then this class's vtable (0x0128ECFC, rtti-vtables.tsv) and a scoped CCharString passed to the setter @ 0x008574D0 (its manifest label is propagated).
-// One of 11 bodies of this shape.
+// CCreatureAction_WalkInto::CCreatureAction_WalkInto(CThingCreatureBase&, CThingCreatureBase&) -- the out-of-line constructor: CCombatActionBase(creature, target, 250, CSoundPair()), the vtable, then SetCombatAnimation("ST_WALK_INTO")
+// Leaf: ??0CCreatureAction_WalkInto@@QAE@AAVCThingCreatureBase@@0@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00908400, 95 bytes, thiscall; vtable 0x0128ECFC.
+// Name: FableWin.pdb only (one PDB, used as proven; 0x02B428B0) ??0CCreatureAction_WalkInto@@QAE@AAVCThingCreatureBase@@0@Z (public, user-declared).
+// Callees: ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z 0x00857F30,
+//   CCharString::CCharString(const char*, long) 0x0099EBF0, ?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z 0x008574D0, CCharString::~CCharString 0x0099EAE0.
+// Port + respell (agent BEH48, 2026-12-07, run uAC3): was the pointer form ??0CCreatureAction_WalkInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z over a row-local
+//   class; now the PDB reference form on the shared action header (FABLE_RETAIL_CCREATUREACTION_WALKINTO_VIRTUAL_MODEL + _CTOR,
+//   a new declaration-only opt-in of this run, in the generated VIRTUAL_MODEL class) defined out of line, as the BEH46 uOC row 0x008BFBE0. Its only caller 0x00907D00 (this run) now calls this spelling.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_WALKINTO_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_WALKINTO_CTOR
 #include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_WalkInto.h"
 
-class CThingCreatureBase;
-class CThing;
-
-class CSoundPair { public:
-    long m_first;
-    long m_second;
-    CSoundPair() : m_first(0), m_second(0) { }
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
-public:
-    void SetCombatAnimation(const CCharString&);   // 0x008574D0
-};
-
-class CCreatureAction_WalkInto : public CCombatActionBase { public:
-    virtual void v00();
-    CCreatureAction_WalkInto(CThingCreatureBase* owner, CThing* thing);
-};
-
-CCreatureAction_WalkInto::CCreatureAction_WalkInto(CThingCreatureBase* owner, CThing* thing)
-    : CCombatActionBase(owner, thing, 250, CSoundPair())
+CCreatureAction_WalkInto::CCreatureAction_WalkInto(CThingCreatureBase& creature, CThingCreatureBase& target)
+    : CCombatActionBase(creature, target, 250, CSoundPair())
 {
-    {
-        CCharString name("ST_WALK_INTO", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)
-        SetCombatAnimation(name);                     // 0x008574D0
-    }
+    CCharString name("ST_WALK_INTO");
+    SetCombatAnimation(name);
 }

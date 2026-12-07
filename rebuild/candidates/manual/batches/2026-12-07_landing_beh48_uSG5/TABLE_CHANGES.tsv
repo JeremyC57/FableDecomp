@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?ctor@CCharString@@QAEXPBDH@Z	0099ebf0	008b4820	agent BEH48 uSG5: a made-up member (in no PDB set) of the CCharString ctor 0x0099EBF0, emitted only by 008b4820 (source grep: no other row declares CCharString::ctor); the ported row calls ??0CCharString@@QAE@PBDJ@Z, already bound

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?ctor@FableEffectResult_00908090@@QAEPAXPBD@Z	0099efe0	00908090	agent BEH48 uAC2: the made-up stand-in (in no PDB set; a row-local result struct), emitted only by 00908090 (source grep); the ported row calls ??4CCharString@@QAEABV0@PBD@Z, already bound (witness 00404970)
+delete	?ctor@FableEffectResult_009081d0@@QAEPAXPBD@Z	0099efe0	009081d0	agent BEH48 uAC2: the made-up stand-in (in no PDB set; a row-local result struct), emitted only by 009081d0 (source grep); the ported row calls ??4CCharString@@QAEABV0@PBD@Z, already bound (witness 00404970)

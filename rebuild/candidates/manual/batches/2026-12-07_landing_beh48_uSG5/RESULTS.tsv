@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+008b4820	ACCEPT	@CCombatSequence_VillagerComboUnblockable_GetName@12	?GetName@CCombatSequence_VillagerComboUnblockable@@UBE?AVCCharString@@XZ	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00906fe0	ACCEPT	_CCombatSequence_KingScorpionTailPlunge_OnCreate	?OnCreate@CCombatSequence_KingScorpionTailPlunge@@UAEXXZ	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008b4860	ACCEPT	?ScalarDeletingDestructor@CCombatSequence_VillagerComboUnblockable@@QAEPAXI@Z	??_GCCombatSequence_VillagerComboUnblockable@@UAEPAXI@Z	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008b3fb0	ACCEPT	?ScalarDeletingDestructor@CCombatSequence_KingScorpionTailPlunge@@QAEPAXI@Z	??_GCCombatSequence_KingScorpionTailPlunge@@UAEPAXI@Z	port + respell onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

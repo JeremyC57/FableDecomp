@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00909fd0	ACCEPT	?OnCreate@CCombatSequenceWhisperStrikeStrafeBack@@UAEXXZ	?OnCreate@CCombatSequenceWhisperStrikeStrafeBack@@UAEXXZ	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

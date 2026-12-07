@@ -58,13 +58,21 @@ public:
     virtual void Initialise();                                            // slot 12 0x008BA220 ?Initialise@CCreatureAction_CastWillEnflameSpell@@UAEXXZ
     virtual bool IsToEvadeAllHits() const;                                // slot 45 0x008BD930 ?IsToEvadeAllHits@CCreatureAction_CastWillEnflameSpell@@UBE_NXZ
     virtual bool IsAbleToBeAttacked() const;                              // slot 47 0x008BD940 ?IsAbleToBeAttacked@CCreatureAction_CastWillEnflameSpell@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_CASTWILLENFLAMESPELL_VM_CTORS
+    // Opt-in (agent BEH48, 2026-12-07, run uAC4): declarations only, no layout change. The two user-declared constructors of the `_CLASS` branch, in this
+    // (VIRTUAL_MODEL) class so that their out-of-line rows emit the full vftable 0x0127B9DC: Ego_r.pdb 0x008F3990 + FableWin.pdb 0x02A16EB0
+    // ??0CCreatureAction_CastWillEnflameSpell@@QAE@AAVCThingCreatureBase@@J@Z (0x008BB450) and Ego_r.pdb 0x008F3A40 + FableWin.pdb 0x02A17110
+    // ??0CCreatureAction_CastWillEnflameSpell@@QAE@AAVCThingCreatureBase@@PAVCThing@@_NJ@Z (0x008BB500), both public.
+    CCreatureAction_CastWillEnflameSpell(CThingCreatureBase& creature, long level);   // 0x008BB450
+    CCreatureAction_CastWillEnflameSpell(CThingCreatureBase& creature, CThing* target, bool zTargeting, long level);   // 0x008BB500
+#endif
 public:
     long          Level;                                     // +0x114
     bool          IsZTargetting;                             // +0x118
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastWillEnflameSpell) == 0x11c);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastWillEnflameSpell, Level) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastWillEnflameSpell, IsZTargetting) == 0x118);
+FABLE_STATIC_ASSERT_AT(65, sizeof(CCreatureAction_CastWillEnflameSpell) == 0x11c);   // pinned at its old line (BEH48)
+FABLE_STATIC_ASSERT_AT(66, offsetof(CCreatureAction_CastWillEnflameSpell, Level) == 0x114);   // pinned at its old line (BEH48)
+FABLE_STATIC_ASSERT_AT(67, offsetof(CCreatureAction_CastWillEnflameSpell, IsZTargetting) == 0x118);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_CastWillEnflameSpell {

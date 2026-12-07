@@ -16,7 +16,7 @@ public:
     virtual void Initialise();                                            // slot 12 0x008B6690 ?Initialise@CCreatureAction_MidAttack360@@UAEXXZ
 #ifdef FABLE_RETAIL_CCREATUREACTION_MIDATTACK360_CTOR
     // Declaration only. Ego_r.pdb (0x00930D90) + FableWin.pdb (0x02B440E0) ??0CCreatureAction_MidAttack360@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared),
-    // out of line in retail at 0x0090A700. The ctor row's landed self is still the pointer form (NAME_FIXES lead).
+    // out of line in retail at 0x0090A700. The ctor row is ported to this form (agent BEH48, run uAC1).
     CCreatureAction_MidAttack360(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x0090A700
 #endif
 };

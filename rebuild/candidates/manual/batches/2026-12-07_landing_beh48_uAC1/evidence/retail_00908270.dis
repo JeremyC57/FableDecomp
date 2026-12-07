@@ -1,0 +1,30 @@
+908270:	sub    esp,0x8
+908273:	mov    edx,DWORD PTR [esp+0xc]
+908277:	xor    eax,eax
+908279:	push   esi
+90827a:	mov    DWORD PTR [esp+0x4],eax
+90827e:	mov    DWORD PTR [esp+0x8],eax
+908282:	lea    eax,[esp+0x4]
+908286:	push   eax
+908287:	mov    esi,ecx
+908289:	mov    ecx,DWORD PTR [esp+0x18]
+90828d:	push   0x32
+90828f:	push   ecx
+908290:	push   edx
+908291:	mov    ecx,esi
+908293:	call   0x857f30
+908298:	push   0xffffffff
+90829a:	push   0x127a43c
+90829f:	lea    ecx,[esp+0x1c]
+9082a3:	mov    DWORD PTR [esi],0x128e79c
+9082a9:	call   0x99ebf0
+9082ae:	lea    eax,[esp+0x14]
+9082b2:	push   eax
+9082b3:	mov    ecx,esi
+9082b5:	call   0x8574d0
+9082ba:	lea    ecx,[esp+0x14]
+9082be:	call   0x99eae0
+9082c3:	mov    eax,esi
+9082c5:	pop    esi
+9082c6:	add    esp,0x8
+9082c9:	ret    0x8

@@ -26,7 +26,7 @@ public:
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x0090A6F0 ?IsToFaceTargetAtStart@CCreatureAction_MidAttackFacing@@UBE_NXZ
 #ifdef FABLE_RETAIL_CCREATUREACTION_MIDATTACKFACING_CTOR
     // Opt-in (agent BEH47, 2026-12-07, run uON4): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven)
-    // ??0CCreatureAction_MidAttackFacing@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared). The ctor row's landed self is still the pointer form (NAME_FIXES lead).
+    // ??0CCreatureAction_MidAttackFacing@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared). The ctor row is ported to this form (agent BEH48, run uAC1).
     CCreatureAction_MidAttackFacing(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x0090A690
 #endif
 public:

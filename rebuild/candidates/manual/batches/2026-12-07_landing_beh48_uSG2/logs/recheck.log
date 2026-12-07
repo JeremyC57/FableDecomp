@@ -1,0 +1,45 @@
+addr       parity           behav  name
+008b3bc0   WARN STANDIN_LEAF ??_GCCombatSequence_BanditKingBackOff@@UAEPAXI@Z (catalog CCombatSequence_BanditKingBackOff::`scalar_deleting_destructor'; names another function)
+008b3bc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3c40   WARN STANDIN_LEAF ??_GCCombatSequence_BanditKingSpinAround@@UAEPAXI@Z (catalog CCombatSequence_BanditKingSpinAround::`scalar_deleting_destructor'; names another function)
+008b3c40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3cc0   WARN STANDIN_LEAF ??_GCCombatSequence_FodderMainAttack@@UAEPAXI@Z (catalog CCombatSequence_FodderMainAttack::`scalar_deleting_destructor'; names another function)
+008b3cc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3d40   WARN STANDIN_LEAF ??_GCCombatSequence_FodderUnblockableMainAttack@@UAEPAXI@Z (catalog CCombatSequence_FodderUnblockableMainAttack::`scalar_deleting_destructor'; names another function)
+008b3d40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3dc0   WARN STANDIN_LEAF ??_GCCombatSequence_FodderSecondaryAttack@@UAEPAXI@Z (catalog CCombatSequence_FodderSecondaryAttack::`scalar_deleting_destructor'; names another function)
+008b3dc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3e60   WARN STANDIN_LEAF ??_GCCombatSequence_FodderCombatIdle@@UAEPAXI@Z (catalog CCombatSequence_FodderCombatIdle::`scalar_deleting_destructor'; names another function)
+008b3e60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3f10   WARN STANDIN_LEAF ??_GCCombatSequence_ScorpionLungeAttack@@UAEPAXI@Z (catalog CCombatSequence_ScorpionLungeAttack::`scalar_deleting_destructor'; names another function)
+008b3f10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4030   WARN STANDIN_LEAF ??_GCCombatSequence_TrollDoubleSwipe@@UAEPAXI@Z (catalog CCombatSequence_TrollDoubleSwipe::`scalar_deleting_destructor'; names another function)
+008b4030   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b40b0   WARN STANDIN_LEAF ??_GCCombatSequence_TrollDoubleSwipeNonMelee@@UAEPAXI@Z (catalog CCombatSequence_TrollDoubleSwipeNonMelee::`scalar_deleting_destructor'; names another function)
+008b40b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4140   WARN STANDIN_LEAF ??_GCCombatSequence_TrollOpeningGroundPound@@UAEPAXI@Z (catalog CCombatSequence_TrollOpeningGroundPound::`scalar_deleting_destructor'; names another function)
+008b4140   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b41c0   WARN STANDIN_LEAF ??_GCCombatSequence_TrollProjectileAttack@@UAEPAXI@Z (catalog CCombatSequence_TrollProjectileAttack::`scalar_deleting_destructor'; names another function)
+008b41c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4230   WARN STANDIN_LEAF ??_GCCombatSequence_TrollBurrowPursue@@UAEPAXI@Z (catalog CCombatSequence_TrollBurrowPursue::`scalar_deleting_destructor'; names another function)
+008b4230   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b42a0   WARN STANDIN_LEAF ??_GCCombatSequence_TrollBurrowPursueNoZone@@UAEPAXI@Z (catalog CCombatSequence_TrollBurrowPursueNoZone::`scalar_deleting_destructor'; names another function)
+008b42a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4310   WARN STANDIN_LEAF ??_GCCombatSequence_TrollRockPursue@@UAEPAXI@Z (catalog CCombatSequence_TrollRockPursue::`scalar_deleting_destructor'; names another function)
+008b4310   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 14
+  008b3bc0 RELOCATION_MATCH CCombatSequence_BanditKingBackOff::??_GCCombatSequence_BanditKingBackOff@@UAEPAXI@Z
+  008b3c40 RELOCATION_MATCH CCombatSequence_BanditKingSpinAround::??_GCCombatSequence_BanditKingSpinAround@@UAEPAXI@Z
+  008b3cc0 RELOCATION_MATCH CCombatSequence_FodderMainAttack::??_GCCombatSequence_FodderMainAttack@@UAEPAXI@Z
+  008b3d40 RELOCATION_MATCH CCombatSequence_FodderUnblockableMainAttack::??_GCCombatSequence_FodderUnblockableMainAttack@@UAEPAXI@Z
+  008b3dc0 RELOCATION_MATCH CCombatSequence_FodderSecondaryAttack::??_GCCombatSequence_FodderSecondaryAttack@@UAEPAXI@Z
+  008b3e60 RELOCATION_MATCH CCombatSequence_FodderCombatIdle::??_GCCombatSequence_FodderCombatIdle@@UAEPAXI@Z
+  008b3f10 RELOCATION_MATCH CCombatSequence_ScorpionLungeAttack::??_GCCombatSequence_ScorpionLungeAttack@@UAEPAXI@Z
+  008b4030 RELOCATION_MATCH CCombatSequence_TrollDoubleSwipe::??_GCCombatSequence_TrollDoubleSwipe@@UAEPAXI@Z
+  008b40b0 RELOCATION_MATCH CCombatSequence_TrollDoubleSwipeNonMelee::??_GCCombatSequence_TrollDoubleSwipeNonMelee@@UAEPAXI@Z
+  008b4140 RELOCATION_MATCH CCombatSequence_TrollOpeningGroundPound::??_GCCombatSequence_TrollOpeningGroundPound@@UAEPAXI@Z
+  008b41c0 RELOCATION_MATCH CCombatSequence_TrollProjectileAttack::??_GCCombatSequence_TrollProjectileAttack@@UAEPAXI@Z
+  008b4230 RELOCATION_MATCH CCombatSequence_TrollBurrowPursue::??_GCCombatSequence_TrollBurrowPursue@@UAEPAXI@Z
+  008b42a0 RELOCATION_MATCH CCombatSequence_TrollBurrowPursueNoZone::??_GCCombatSequence_TrollBurrowPursueNoZone@@UAEPAXI@Z
+  008b4310 RELOCATION_MATCH CCombatSequence_TrollRockPursue::??_GCCombatSequence_TrollRockPursue@@UAEPAXI@Z

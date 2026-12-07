@@ -22,10 +22,16 @@ public:
     virtual void OnCreate();                                              // slot 1 0x00907BE0 ?OnCreate@CCombatSequence_TrollRockPursue@@UAEXXZ
     virtual CCharString GetName() const;                                  // slot 2 0x008B42E0 ?GetName@CCombatSequence_TrollRockPursue@@UBE?AVCCharString@@XZ
     virtual unsigned long GetZone() const;                                // slot 15 0x008B4300 ?GetZone@CCombatSequence_TrollRockPursue@@UBEKXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKPURSUE_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG2, row 0x008B4310): no layout change. FableWin.pdb only (one PDB; 0x02A33980)
+    // ??0CCombatSequence_TrollRockPursue@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x012798FC, at 0x008B5C71) and keeps a COMDAT copy (vtable store 0x008B42D4). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_TrollRockPursue(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_TrollRockPursue) == 0x28);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CCombatSequence_TrollRockPursue) == 0x28);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 struct CCombatSequence_TrollRockPursue {

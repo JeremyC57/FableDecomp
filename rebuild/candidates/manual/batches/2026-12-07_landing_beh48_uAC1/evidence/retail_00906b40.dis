@@ -1,0 +1,29 @@
+906b40:	sub    esp,0xc
+906b43:	push   esi
+906b44:	push   edi
+906b45:	push   0xffffffff
+906b47:	mov    esi,ecx
+906b49:	push   0x127ac80
+906b4e:	lea    ecx,[esp+0x10]
+906b52:	call   0x99ebf0
+906b57:	mov    edi,DWORD PTR [esp+0x18]
+906b5b:	lea    eax,[esp+0x8]
+906b5f:	push   eax
+906b60:	mov    edx,edi
+906b62:	lea    ecx,[esp+0x10]
+906b66:	call   0x8561a0
+906b6b:	mov    ecx,DWORD PTR [esp+0x1c]
+906b6f:	push   eax
+906b70:	push   0x96
+906b75:	push   ecx
+906b76:	push   edi
+906b77:	mov    ecx,esi
+906b79:	call   0x857f30
+906b7e:	lea    ecx,[esp+0x8]
+906b82:	call   0x99eae0
+906b87:	pop    edi
+906b88:	mov    DWORD PTR [esi],0x1262c4c
+906b8e:	mov    eax,esi
+906b90:	pop    esi
+906b91:	add    esp,0xc
+906b94:	ret    0x8

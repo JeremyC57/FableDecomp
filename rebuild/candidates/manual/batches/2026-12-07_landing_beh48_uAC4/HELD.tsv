@@ -1,0 +1,2 @@
+address	row	reason	what it needs
+008bc8c0	CastWillLightningSpell ctor (pointer form, JJ)	not ported (context): the 318-byte body loads the lightning def through a same-TU GetDef stand-in body under auto_inline(off), plus CVectorMap / CTCSoundPlayer / CDefStringTable row-local models; a strict-header port needs those on shared headers first	the shared-header port (CCreatureAction_CastWillLightningSpell.h VIRTUAL_MODEL + the uON4 _CTOR; the GetDef body the 0x00909070 NOINLINE route uses)

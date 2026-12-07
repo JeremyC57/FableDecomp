@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008bb450   RELOCATION_MATCH PASS   CCreatureAction_CastWillEnflameSpell
+008bb500   RELOCATION_MATCH PASS   CCreatureAction_CastWillEnflameSpell
+
+WINS: 2
+  008bb450 RELOCATION_MATCH CCreatureAction_CastWillEnflameSpell::??0CCreatureAction_CastWillEnflameSpell@@QAE@AAVCThingCreatureBase@@J@Z
+  008bb500 RELOCATION_MATCH CCreatureAction_CastWillEnflameSpell::??0CCreatureAction_CastWillEnflameSpell@@QAE@AAVCThingCreatureBase@@PAVCThing@@_NJ@Z

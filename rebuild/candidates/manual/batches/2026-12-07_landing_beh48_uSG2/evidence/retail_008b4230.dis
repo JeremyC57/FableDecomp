@@ -1,0 +1,11 @@
+8b4230:	push   esi
+8b4231:	mov    esi,ecx
+8b4233:	call   0x8b0a60
+8b4238:	test   BYTE PTR [esp+0x8],0x1
+8b423d:	je     0x8b4248
+8b423f:	push   esi
+8b4240:	call   0xbfe9bc
+8b4245:	add    esp,0x4
+8b4248:	mov    eax,esi
+8b424a:	pop    esi
+8b424b:	ret    0x4

@@ -1,0 +1,18 @@
+87c7c0:	push   ecx
+87c7c1:	push   esi
+87c7c2:	push   0xffffffff
+87c7c4:	mov    esi,ecx
+87c7c6:	push   0x127789c
+87c7cb:	lea    ecx,[esp+0xc]
+87c7cf:	call   0x99ebf0
+87c7d4:	lea    eax,[esp+0x4]
+87c7d8:	push   eax
+87c7d9:	mov    ecx,esi
+87c7db:	call   0x8574d0
+87c7e0:	lea    ecx,[esp+0x4]
+87c7e4:	call   0x99eae0
+87c7e9:	mov    ecx,esi
+87c7eb:	call   0x857520
+87c7f0:	pop    esi
+87c7f1:	pop    ecx
+87c7f2:	ret

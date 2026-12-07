@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00908340	ACCEPT	??0CCreatureAction_TrollPursue@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_TrollPursue@@QAE@AAVCThingCreatureBase@@0@Z	port + respell to the PDB reference form; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00908400	ACCEPT	??0CCreatureAction_WalkInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_WalkInto@@QAE@AAVCThingCreatureBase@@0@Z	port + respell to the PDB reference form; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+009083a0	ACCEPT	??0CCreatureAction_WalkOutOf@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_WalkOutOf@@QAE@AAVCThingCreatureBase@@0@Z	port + respell to the PDB reference form; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00907d00	ACCEPT	?OnCreate@CCombatSequence_TrollRockAdvance@@UAEXXZ	?OnCreate@CCombatSequence_TrollRockAdvance@@UAEXXZ	port + respell to the PDB reference form; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

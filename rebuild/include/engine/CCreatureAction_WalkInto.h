@@ -23,10 +23,16 @@ class CCreatureAction_WalkInto : public CCombatActionBase {
 public:
     virtual void FinishAction();                                          // slot 4 0x008C6060 ?FinishAction@CCreatureAction_WalkInto@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00908720 ?Clone@CCreatureAction_WalkInto@@UBEPAVCCreatureActionBase@@XZ
+#ifdef FABLE_RETAIL_CCREATUREACTION_WALKINTO_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uAC3): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven; 0x02B428B0)
+    // ??0CCreatureAction_WalkInto@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared): out of line in retail at 0x00908400 (its own row; called by
+    // CCombatSequence_TrollRockAdvance::OnCreate 0x00907D00).
+    CCreatureAction_WalkInto(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x00908400
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_WalkInto) == 0x114);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureAction_WalkInto) == 0x114);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_WalkInto {

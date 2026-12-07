@@ -1,0 +1,13 @@
+addr       parity           behav  name
+008b3fb0   WARN STANDIN_LEAF ??_GCCombatSequence_KingScorpionTailPlunge@@UAEPAXI@Z (catalog CCombatSequence_KingScorpionTailPlunge::`scalar_deleting_destructor'; names another function)
+008b3fb0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4820   RELOCATION_MATCH PASS   GetName
+008b4860   WARN STANDIN_LEAF ??_GCCombatSequence_VillagerComboUnblockable@@UAEPAXI@Z (catalog CCombatSequence_VillagerComboUnblockable::`scalar_deleting_destructor'; names another function)
+008b4860   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00906fe0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 4
+  008b3fb0 RELOCATION_MATCH CCombatSequence_KingScorpionTailPlunge::??_GCCombatSequence_KingScorpionTailPlunge@@UAEPAXI@Z
+  008b4820 RELOCATION_MATCH CCombatSequence_VillagerComboUnblockable::?GetName@CCombatSequence_VillagerComboUnblockable@@UBE?AVCCharString@@XZ
+  008b4860 RELOCATION_MATCH CCombatSequence_VillagerComboUnblockable::??_GCCombatSequence_VillagerComboUnblockable@@UAEPAXI@Z
+  00906fe0 RELOCATION_MATCH CCombatSequence_KingScorpionTailPlunge::?OnCreate@CCombatSequence_KingScorpionTailPlunge@@UAEXXZ

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008b8200	ACCEPT	??0CCreatureAction_MidAttackSide@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_MidAttackSide@@QAE@AAVCThingCreatureBase@@0@Z	port + respell to the PDB reference form; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

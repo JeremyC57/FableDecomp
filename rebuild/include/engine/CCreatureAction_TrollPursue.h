@@ -25,7 +25,7 @@ public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x009086C0 ?Clone@CCreatureAction_TrollPursue@@UBEPAVCCreatureActionBase@@XZ
 #ifdef FABLE_RETAIL_CCREATUREACTION_TROLLPURSUE_CTOR
     // Opt-in (agent BEH47, 2026-12-07, run uON4): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven)
-    // ??0CCreatureAction_TrollPursue@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared). The ctor row's landed self is still the pointer form (NAME_FIXES lead).
+    // ??0CCreatureAction_TrollPursue@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared). The ctor row is ported to this form (agent BEH48, run uAC3).
     CCreatureAction_TrollPursue(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x00908340
 #endif
 public:

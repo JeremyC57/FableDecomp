@@ -1,0 +1,11 @@
+addr       parity           behav  name
+008c5fd0   RELOCATION_MATCH PASS   Initialise
+00908090   RELOCATION_MATCH PASS   GetEffectName
+00908160   RELOCATION_MATCH PASS   CCreatureAction_TrollTunnel
+009081d0   RELOCATION_MATCH PASS   GetEffectName
+
+WINS: 4
+  008c5fd0 RELOCATION_MATCH CCreatureAction_TrollWhackGroundBase::?Initialise@CCreatureAction_TrollWhackGroundBase@@UAEXXZ
+  00908090 RELOCATION_MATCH CCreatureAction_TrollAngryGroundPound::?GetEffectName@CCreatureAction_TrollAngryGroundPound@@MBE_NAAVCCharString@@@Z
+  00908160 RELOCATION_MATCH CCreatureAction_TrollTunnel::??0CCreatureAction_TrollTunnel@@QAE@AAVCThingCreatureBase@@@Z
+  009081d0 RELOCATION_MATCH CCreatureAction_TrollTunnel::?GetEffectName@CCreatureAction_TrollTunnel@@MBE_NAAVCCharString@@@Z

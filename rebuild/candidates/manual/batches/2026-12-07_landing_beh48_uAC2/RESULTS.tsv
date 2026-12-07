@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00908160	ACCEPT	??0CCreatureAction_TrollTunnel@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_TrollTunnel@@QAE@AAVCThingCreatureBase@@@Z	port + respell onto the shared header; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008c5fd0	ACCEPT	?Initialise@Fable_TrollInit_008c5fd0@@QAEXXZ	?Initialise@CCreatureAction_TrollWhackGroundBase@@UAEXXZ	port + respell onto the shared header; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00908090	ACCEPT	_CCreatureAction_TrollAngryGroundPound_GetEffectName@4	?GetEffectName@CCreatureAction_TrollAngryGroundPound@@MBE_NAAVCCharString@@@Z	port + respell onto the shared header; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+009081d0	ACCEPT	_CCreatureAction_TrollTunnel_GetEffectName@4	?GetEffectName@CCreatureAction_TrollTunnel@@MBE_NAAVCCharString@@@Z	port + respell onto the shared header; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

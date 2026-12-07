@@ -11,8 +11,8 @@
 //   override set: every slot of retail vftable 0x01262D94 that differs from CCombatActionBase's (evidence/slotdiff.tsv), each
 //   RTTI-placed and in a PDB name set; the emitted ??_7CCreatureAction_InterruptableNearAttack@@6B@ names all 81 of retail's slots (0
 //   DIFF, 0 WRONG).
-// Header: no engine header defines CCreatureAction_InterruptableNearAttack (header debt); a local class over its RTTI direct base
-//   CCombatActionBase (engine/CCombatActionBase.h).
+// Port (agent BEH48, 2026-12-07, run uNA2; landing beh46 ruling 2): onto the hand-written engine/CCreatureAction_InterruptableNearAttack.h (_VIRTUAL_MODEL; the
+//   same override set). Was: a local class over CCombatActionBase (header debt, now paid). Self unchanged.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
@@ -36,6 +36,7 @@
 #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
 #define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
 #define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLENEARATTACK_VIRTUAL_MODEL
 #include "fable_string.h"
 #include "engine/fable_ai_action_enums.h"
 #include "engine/C3DVector.h"
@@ -47,14 +48,7 @@
 #include "engine/CCombatActionBase.h"
 #include "engine/CSoundPair.h"
 #include "engine/CTCPhysicsBase.h"
-
-class CCreatureActionBase;
-class CCreatureAction_InterruptableNearAttack : public CCombatActionBase
-{
-public:
-    virtual CCreatureActionBase* Clone() const;                       // slot 11 ?Clone@CCreatureAction_InterruptableNearAttack@@UBEPAVCCreatureActionBase@@XZ (egor+fablewin)
-    virtual void Initialise();                                        // slot 12 ?Initialise@CCreatureAction_InterruptableNearAttack@@UAEXXZ (egor+fablewin)
-};
+#include "engine/CCreatureAction_InterruptableNearAttack.h"
 
 CCreatureActionBase* CCreatureAction_InterruptableNearAttack::Clone() const
 {

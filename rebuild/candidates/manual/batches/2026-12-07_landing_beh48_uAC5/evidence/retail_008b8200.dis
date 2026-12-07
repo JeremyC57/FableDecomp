@@ -1,0 +1,29 @@
+8b8200:	sub    esp,0xc
+8b8203:	push   esi
+8b8204:	push   edi
+8b8205:	push   0xffffffff
+8b8207:	mov    esi,ecx
+8b8209:	push   0x127ac80
+8b820e:	lea    ecx,[esp+0x10]
+8b8212:	call   0x99ebf0
+8b8217:	mov    edi,DWORD PTR [esp+0x18]
+8b821b:	lea    eax,[esp+0x8]
+8b821f:	push   eax
+8b8220:	mov    edx,edi
+8b8222:	lea    ecx,[esp+0x10]
+8b8226:	call   0x8561a0
+8b822b:	mov    ecx,DWORD PTR [esp+0x1c]
+8b822f:	push   eax
+8b8230:	push   0x96
+8b8235:	push   ecx
+8b8236:	push   edi
+8b8237:	mov    ecx,esi
+8b8239:	call   0x857f30
+8b823e:	lea    ecx,[esp+0x8]
+8b8242:	call   0x99eae0
+8b8247:	pop    edi
+8b8248:	mov    DWORD PTR [esi],0x127ab3c
+8b824e:	mov    eax,esi
+8b8250:	pop    esi
+8b8251:	add    esp,0xc
+8b8254:	ret    0x8

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008b8200   RELOCATION_MATCH PASS   CCreatureAction_MidAttackSide
+
+WINS: 1
+  008b8200 RELOCATION_MATCH CCreatureAction_MidAttackSide::??0CCreatureAction_MidAttackSide@@QAE@AAVCThingCreatureBase@@0@Z

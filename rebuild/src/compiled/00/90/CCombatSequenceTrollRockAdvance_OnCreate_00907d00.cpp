@@ -1,89 +1,78 @@
-class CCombatAction;
-// CCombatSequence_TrollRockAdvance::OnCreate() -- queue walk-into, troll-pursue and walk-out-of actions, then the base OnCreate
+// CCombatSequence_TrollRockAdvance::OnCreate() -- queue a CCreatureAction_WalkInto, a CCreatureAction_TrollPursue and a CCreatureAction_WalkOutOf for the
+//   sequence's creature and target (one CCombatAction local reused), then the base OnCreate
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00907D00, 256 bytes (incl. int3 padding), thiscall, plain `ret`.
 // Leaf: ?OnCreate@CCombatSequence_TrollRockAdvance@@UAEXXZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00907D00, 256 bytes (incl. int3 padding).
-// Callees: operator new 0x00BFEA1A, CCreatureAction_WalkInto ctor 0x00908400,
-//          CCreatureAction_TrollPursue ctor 0x00908340, CCreatureAction_WalkOutOf ctor 0x009083A0, CCountedPointer::Reset 0x00905FD0,
-//          CCombatSequenceBase::AddAction 0x008B0B10, base OnCreate 0x008B0650, operator delete 0x00BFE9BC.
-// Shape: the landed one-action OnCreate family (0x00907BE0 TrollRockPursue) three times over one counted
-// pointer local: it is default-constructed (both words zeroed, the stores scheduled past the first
-// allocation's push), each `new X(owner, target)` (0x114-byte actions; ctors called with the sequence's
-// owner +0x1c and target +0x20) is assigned through the out-of-line Reset and handed to AddAction; the
-// destructor at the end is inlined (decrement the count block, destroy + delete it at zero).
-// The engine header CCombatSequence_TrollRockAdvance.h is a flattened 0x2c-byte blob (no members), so
-// the sequence is modelled locally like the landed relatives. Owner/target go through inline const
-// getters GetCreature()/GetTarget(): direct member reads give a different eax/ecx/edx rotation for the
-// AddAction address temporaries (eax,eax,eax instead of retail's eax,ecx,edx).
-class CThingCreatureBase;
-class CThing;
-
-struct SCountBlock {
-    long m_references;                      // +0
-    void (__fastcall* m_pfnDestroy)(void*); // +4
-    void* m_pObject;                        // +8
-};
-
-class CCombatActionBase { public:
-    virtual void v00();
-};
-
-class CCreatureAction_WalkInto : public CCombatActionBase { public:
-    unsigned char _body[0x110];             // sizeof = 0x114
-    CCreatureAction_WalkInto(CThingCreatureBase* owner, CThing* target);   // 0x00908400
-};
-class CCreatureAction_TrollPursue : public CCombatActionBase { public:
-    unsigned char _body[0x110];
-    CCreatureAction_TrollPursue(CThingCreatureBase* owner, CThing* target);  // 0x00908340
-};
-class CCreatureAction_WalkOutOf : public CCombatActionBase { public:
-    unsigned char _body[0x110];
-    CCreatureAction_WalkOutOf(CThingCreatureBase* owner, CThing* target);  // 0x009083A0
-};
-
-struct CCountedPointer {
-    CCombatActionBase* m_pObject;           // +0
-    SCountBlock* m_pCount;                  // +4
-    CCountedPointer() : m_pObject(0), m_pCount(0) { }
-    CCountedPointer& operator=(CCombatActionBase* object) { Reset(object); return *this; }
-    void Reset(CCombatActionBase* object);  // 0x00905FD0
-    ~CCountedPointer()
-    {
-        if (m_pCount) {
-            --m_pCount->m_references;
-            if (m_pCount->m_references == 0) {
-                m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-                delete m_pCount;
-            }
-        }
-        m_pObject = 0;
-        m_pCount = 0;
-    }
-};
-
-class CCombatSequenceBase { public:
-    virtual void v00();
-    unsigned char _pad[0x18];
-    CThingCreatureBase* m_pCreature;        // +0x1c owner
-    CThing* m_pTarget;                      // +0x20 target
-    CThingCreatureBase* GetCreature() const { return m_pCreature; }
-    CThing* GetTarget() const { return m_pTarget; }
-    // Naming (NF439 gen, 2026-11-25): callee 0x008B0B10 binds its PDB spelling ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z (T1 target; was ?AddAction@CCombatSequenceBase@@QAEXABUCCountedPointer@@@Z).
-    protected: void PushAction(CCombatAction& action); public:
-    virtual void OnCreate();                // 0x008B0650
-};
-
-struct CCombatSequence_TrollRockAdvance : CCombatSequenceBase {
-    virtual void OnCreate();
-};
+// Identity (proven): slot 1 (OnCreate) of CCombatSequence_TrollRockAdvance vftable 0x0127999C; Ego_r.pdb 0x0092E710 + FableWin.pdb 0x02B424F0
+//   ?OnCreate@CCombatSequence_TrollRockAdvance@@UAEXXZ (the row's landed Leaf, unchanged).
+// Callees: operator new 0x00BFEA1A; the action ctors in their FableWin reference forms (one PDB each; ported in this run): WalkInto 0x00908400
+//   ??0CCreatureAction_WalkInto@@QAE@AAVCThingCreatureBase@@0@Z, TrollPursue 0x00908340 ??0CCreatureAction_TrollPursue@@QAE@AAVCThingCreatureBase@@0@Z,
+//   WalkOutOf 0x009083A0 ??0CCreatureAction_WalkOutOf@@QAE@AAVCThingCreatureBase@@0@Z; CCountedPointer<CCombatActionBase>::Reset 0x00905FD0,
+//   ?PushAction@CCombatSequenceBase@@IAEXAAVCCombatAction@@@Z 0x008B0B10, ?OnCreate@CCombatSequenceBase@@UAEXXZ 0x008B0650, the count block's deleter and
+//   operator delete 0x00BFE9BC.
+// Port (agent BEH48, 2026-12-07, run uAC3): onto the shared headers, the uON4 0x00907BE0 TrollRockPursue form -- engine/CCombatSequence_TrollRockAdvance.h
+//   (_VIRTUAL_MODEL) over engine/CCombatSequenceBase.h (FABLE_RETAIL_CCOMBATSEQUENCEBASE + _ACCESSORS: the protected FableWin.pdb GetCreature / GetTarget
+//   references and PushAction), engine/CCombatAction.h and the three action headers (_VIRTUAL_MODEL + _CTOR; WalkOutOf's header is new, hand-written).
+//   Was: row-local SCountBlock / CCountedPointer / CCombatSequenceBase / action models emitting the pointer-form ctor binders
+//   ??0CCreatureAction_{WalkInto,TrollPursue,WalkOutOf}@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z and ?Reset@CCountedPointer@@QAEXPAVCCombatActionBase@@@Z.
+// Pick-any: FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA makes the emitted ReleaseData<CCombatActionBase> copy symeq to its owner 0x0085A640.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA   // the pick-any ReleaseData<CCombatActionBase> COMDAT then equals its owner row 0x0085A640
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE
+#define FABLE_RETAIL_CCOMBATSEQUENCEBASE_ACCESSORS
+#define FABLE_RETAIL_CCREATUREACTION_WALKINTO_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_WALKINTO_CTOR
+#define FABLE_RETAIL_CCREATUREACTION_TROLLPURSUE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_TROLLPURSUE_CTOR
+#define FABLE_RETAIL_CCREATUREACTION_WALKOUTOF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_WALKOUTOF_CTOR
+#define FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKADVANCE_VIRTUAL_MODEL
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CCreatureAction_WalkInto.h"
+#include "engine/CCreatureAction_TrollPursue.h"
+#include "engine/CCreatureAction_WalkOutOf.h"
+#include "engine/CCombatAction.h"
+#include "engine/CCombatSequence_TrollRockAdvance.h"
 
 void CCombatSequence_TrollRockAdvance::OnCreate()
 {
-    CCountedPointer action;
-    action = new CCreatureAction_WalkInto(GetCreature(), GetTarget());
-    PushAction(*(CCombatAction*)&(action));
-    action = new CCreatureAction_TrollPursue(GetCreature(), GetTarget());
-    PushAction(*(CCombatAction*)&(action));
-    action = new CCreatureAction_WalkOutOf(GetCreature(), GetTarget());
-    PushAction(*(CCombatAction*)&(action));
+    CCombatAction action;
+    action.CreatureAction.Reset(new CCreatureAction_WalkInto(GetCreature(), GetTarget()));
+    PushAction(action);
+    action.CreatureAction.Reset(new CCreatureAction_TrollPursue(GetCreature(), GetTarget()));
+    PushAction(action);
+    action.CreatureAction.Reset(new CCreatureAction_WalkOutOf(GetCreature(), GetTarget()));
+    PushAction(action);
     CCombatSequenceBase::OnCreate();
 }

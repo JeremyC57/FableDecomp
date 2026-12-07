@@ -23,10 +23,16 @@ public:
     virtual CCharString GetName() const;                                  // slot 2 0x008B3C00 ?GetName@CCombatSequence_BanditKingSpinAround@@UBE?AVCCharString@@XZ
     virtual bool IsInterruptable() const;                                 // slot 5 0x008B3C30 ?IsInterruptable@CCombatSequence_BanditKingSpinAround@@UBE_NXZ
     virtual unsigned long GetZone() const;                                // slot 15 0x008B3C20 ?GetZone@CCombatSequence_BanditKingSpinAround@@UBEKXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_BANDITKINGSPINAROUND_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG2, row 0x008B3C40): no layout change. FableWin.pdb only (one PDB; 0x02A31FF0)
+    // ??0CCombatSequence_BanditKingSpinAround@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x012794EC, at 0x008B5931) and keeps a COMDAT copy (vtable store 0x008B3BF4). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_BanditKingSpinAround(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_BanditKingSpinAround) == 0x28);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCombatSequence_BanditKingSpinAround) == 0x28);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 struct CCombatSequence_BanditKingSpinAround {

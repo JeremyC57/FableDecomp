@@ -1,0 +1,11 @@
+addr       parity           behav  name
+006f8610   RELOCATION_MATCH PASS   Clone
+0087c7c0   RELOCATION_MATCH PASS   Initialise
+009067b0   RELOCATION_MATCH PASS   OnCreate
+00906ba0   RELOCATION_MATCH PASS   CCreatureAction_InterruptableNearAttack
+
+WINS: 4
+  006f8610 RELOCATION_MATCH CCreatureAction_InterruptableNearAttack::?Clone@CCreatureAction_InterruptableNearAttack@@UBEPAVCCreatureActionBase@@XZ
+  0087c7c0 RELOCATION_MATCH CCreatureAction_InterruptableNearAttack::?Initialise@CCreatureAction_InterruptableNearAttack@@UAEXXZ
+  009067b0 RELOCATION_MATCH CCombatSequence_BanditAttackNear::?OnCreate@CCombatSequence_BanditAttackNear@@UAEXXZ
+  00906ba0 RELOCATION_MATCH CCreatureAction_InterruptableNearAttack::??0CCreatureAction_InterruptableNearAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

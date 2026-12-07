@@ -31,7 +31,7 @@ protected:
 #ifdef FABLE_RETAIL_CCREATUREACTION_TROLLTUNNEL_CTOR
 public:
     // Opt-in (agent BEH47, 2026-12-07, run uON4): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven)
-    // ??0CCreatureAction_TrollTunnel@@QAE@AAVCThingCreatureBase@@@Z (public; user-declared). The ctor row's landed self is still the pointer form (NAME_FIXES lead).
+    // ??0CCreatureAction_TrollTunnel@@QAE@AAVCThingCreatureBase@@@Z (public; user-declared). The ctor row is ported to this form (agent BEH48, run uAC2).
     CCreatureAction_TrollTunnel(CThingCreatureBase& creature);   // 0x00908160
 #endif
 public:

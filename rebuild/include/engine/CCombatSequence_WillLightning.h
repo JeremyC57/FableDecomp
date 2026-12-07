@@ -28,10 +28,16 @@ public:
     virtual bool IsToPreferSequenceWhenValid() const;                     // slot 13 0x008B5140 ?IsToPreferSequenceWhenValid@CCombatSequence_WillLightning@@UBE_NXZ
     virtual unsigned long GetZone() const;                                // slot 15 0x008B5150 ?GetZone@CCombatSequence_WillLightning@@UBEKXZ
     virtual void OnStart();                                               // slot 17 0x00909690 ?OnStart@CCombatSequence_WillLightning@@UAEXXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_WILLLIGHTNING_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG4, row 0x008B5190): no layout change. FableWin.pdb only (one PDB; 0x02A37170)
+    // ??0CCombatSequence_WillLightning@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x0127A20C, at 0x008B63B1) and keeps a COMDAT copy (vtable store 0x008B5114). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_WillLightning(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_WillLightning) == 0x28);
+FABLE_STATIC_ASSERT_AT(34, sizeof(CCombatSequence_WillLightning) == 0x28);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 struct CCombatSequence_WillLightning {

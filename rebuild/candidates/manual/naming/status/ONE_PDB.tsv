@@ -1582,7 +1582,7 @@ address	set	witnessed_by_other_row	symbol
 0057a0e8	fablewin	y	??0?$map@W4EHeroTrainableStatType@@USExpSpendUndo@@U?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ
 0057a106	fablewin	y	??0?$map@W4EHeroAbility@@USExpSpendUndo@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ
 0057a25d	fablewin	n	?IsComponentSerialisable@CTCInventoryExperience@@UBE_NXZ
-0057a260	fablewin	n	?IsInventoryScreen@CTCInventoryExperience@@UBE_NXZ
+0057a260	fablewin	y	?IsInventoryScreen@CTCInventoryExperience@@UBE_NXZ
 0057a376	fablewin	y	??0CHeroMarriageInfo@@QAE@_K0W4EMarriageState@@_N@Z
 0057a4fc	fablewin	y	?OnAdd@CEventBase@NEntityEvents@@UAEXABVCTCEntityEvents@@@Z
 0057a4ff	fablewin	y	?IsReadyToDie@CEventBase@NEntityEvents@@UBE_NXZ
@@ -1627,6 +1627,7 @@ address	set	witnessed_by_other_row	symbol
 005c14a6	fablewin	y	??0CPerItemData@NInventory@@QAE@XZ
 005c1537	fablewin	y	??_GCPerItemData@NInventory@@QAEPAXI@Z
 005cbdd2	fablewin	y	??$?9VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z
+005cbdfa	fablewin	y	??$?8VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z
 005cc300	fablewin	y	??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@@Z
 005cc4f8	fablewin	n	?OnChangeCategory@CTCInventoryWeapons@@UAEXXZ
 005d8135	fablewin	n	??_GCWideString@@QAEPAXI@Z
@@ -1683,6 +1684,7 @@ address	set	witnessed_by_other_row	symbol
 005f9b1e	fablewin	y	??$sort_heap@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
 005f9b5a	fablewin	y	??$sort_heap@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@@Z
 005f9ea5	fablewin	y	??A?$map@W4EHeroAbility@@PAVCComponent@NUISystem@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAEAAPAVCComponent@NUISystem@@ABW4EHeroAbility@@@Z
+005fa0e7	fablewin	y	??1?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAE@XZ
 005fa39c	fablewin	y	?OnItemSelected@CTCInventoryAbilities@@UAEXJAA_N@Z
 005fa39f	fablewin	y	?IsComponentSerialisable@CTCInventoryAbilities@@UBE_NXZ
 005fa3a2	fablewin	y	?HasFrameUpdate@CTCInventoryAbilities@@UBE_NXZ
@@ -9585,6 +9587,8 @@ address	set	witnessed_by_other_row	symbol
 01378e24	egod	y	?LastReturnedIndex@CSubtitledMessage@@0JA
 0137b730	egod	y	?LineCollisionAround4Square@CWorldMap@@1QBVC2DCoordI@@B
 0137dad8	egod	y	?LayerInfo@NThingMap@@3QBVCLayerInfo@1@B
+0137ee78	egod	y	?ItemIndex@CInputProcessQuickAccessItems@@0JA
+0137ee7c	egod	y	?ButtonIndex@CInputProcessQuickAccessItems@@0JA
 01381198	egod	y	?tolerance_band@?1??GetToleranceBand@CApplyAdditionalImpulseIfInCombatAndTooClose@@SIMXZ@4MA
 01384040	egod	y	?BET_CHANGE_FIRST_DELAY@?A0x02ebff64@@3JA
 01384044	egod	y	?BET_CHANGE_REPEAT_DELAY_1@?A0x02ebff64@@3JA

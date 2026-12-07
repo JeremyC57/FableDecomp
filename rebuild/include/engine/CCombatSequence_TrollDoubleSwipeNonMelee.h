@@ -23,10 +23,16 @@ public:
     virtual CCharString GetName() const;                                  // slot 2 0x008B4070 ?GetName@CCombatSequence_TrollDoubleSwipeNonMelee@@UBE?AVCCharString@@XZ
     virtual bool IsMeleeSequence() const;                                 // slot 7 0x008B40A0 ?IsMeleeSequence@CCombatSequence_TrollDoubleSwipeNonMelee@@UBE_NXZ
     virtual unsigned long GetZone() const;                                // slot 15 0x008B4090 ?GetZone@CCombatSequence_TrollDoubleSwipeNonMelee@@UBEKXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_TROLLDOUBLESWIPENONMELEE_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG2, row 0x008B40B0): no layout change. FableWin.pdb only (one PDB; 0x02A32FE0)
+    // ??0CCombatSequence_TrollDoubleSwipeNonMelee@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x0127976C, at 0x008B5B31) and keeps a COMDAT copy (vtable store 0x008B4064). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_TrollDoubleSwipeNonMelee(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_TrollDoubleSwipeNonMelee) == 0x28);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCombatSequence_TrollDoubleSwipeNonMelee) == 0x28);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 struct CCombatSequence_TrollDoubleSwipeNonMelee {

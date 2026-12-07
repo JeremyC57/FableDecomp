@@ -31,10 +31,16 @@ protected:
     virtual void OnStart();                                               // slot 17 0x00906FC0 ?OnStart@CCombatSequence_ScorpionLungeAttack@@MAEXXZ
 public:
     long          LastFrameUsed;                             // +0x28
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_SCORPIONLUNGEATTACK_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG2, row 0x008B3F10): no layout change. FableWin.pdb only (one PDB; 0x02A329C0)
+    // ??0CCombatSequence_ScorpionLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x0127967C, at 0x008B5A71) and keeps a COMDAT copy (vtable store 0x008B3E94). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_ScorpionLungeAttack(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_ScorpionLungeAttack) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CCombatSequence_ScorpionLungeAttack, LastFrameUsed) == 0x28);
+FABLE_STATIC_ASSERT_AT(36, sizeof(CCombatSequence_ScorpionLungeAttack) == 0x2c);   // pinned at its old line (BEH48)
+FABLE_STATIC_ASSERT_AT(37, offsetof(CCombatSequence_ScorpionLungeAttack, LastFrameUsed) == 0x28);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 struct CCombatSequence_ScorpionLungeAttack {

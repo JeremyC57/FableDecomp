@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+006f5c10	ACCEPT	?StatRegisterClass@CCreatureActionBase@@SIXXZ	?StatRegisterClass@CCreatureActionBase@@SIXXZ	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

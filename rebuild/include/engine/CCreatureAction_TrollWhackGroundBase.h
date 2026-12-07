@@ -24,8 +24,18 @@ protected:
     virtual bool GetEffectName(CCharString& name) const;                 // slot 82, 0x00907FA0
 private:
     void WhackGround();                                                  // 0x008C61C0
+#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_INLINE_CTOR
+public:
+    // Opt-in (agent BEH48, 2026-12-07, run uAC2): the two user-declared constructors, inline (no layout change). FableWin.pdb only (one PDB, used as proven)
+    // ??0CCreatureAction_TrollWhackGroundBase@@QAE@AAVCThingCreatureBase@@0@Z (0x02B415C0) and ??0CCreatureAction_TrollWhackGroundBase@@QAE@AAVCThingCreatureBase@@@Z
+    // (0x02B41EA0), public. Retail has no out-of-line copy: the derived ctors TrollAngryGroundPound 0x00908000, TrollProjectileAttack 0x009080B0 and TrollTunnel
+    // 0x00908160 each call the CCombatActionBase ctor (0x00857F30 / 0x00858030) with priority 150 (push 0x96) and a zeroed CSoundPair, then store only their
+    // own vtable (the base's vptr store is dead). Needs engine/CSoundPair.h and FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR / _TARGETCTOR.
+    CCreatureAction_TrollWhackGroundBase(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatActionBase(creature, target, 150, CSoundPair()) { }
+    CCreatureAction_TrollWhackGroundBase(CThingCreatureBase& creature) : CCombatActionBase(creature, 150, CSoundPair()) { }
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_TrollWhackGroundBase) == 0x114);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CCreatureAction_TrollWhackGroundBase) == 0x114);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 class CCreatureAction_TrollWhackGroundBase {
@@ -45,8 +55,8 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_TrollWhackGroundBase) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_TrollWhackGroundBase, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(48, sizeof(CCreatureAction_TrollWhackGroundBase) == 0x114);   // pinned at its old line (BEH48)
+FABLE_STATIC_ASSERT_AT(49, offsetof(CCreatureAction_TrollWhackGroundBase, __vftable) == 0x0);   // pinned at its old line (BEH48)
 
 #endif // FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_CLASS
 

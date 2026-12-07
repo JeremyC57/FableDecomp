@@ -1,36 +1,52 @@
+// CCreatureAction_TrollWhackGroundBase::Initialise() -- the virtual InitAnimation() (slot 81), then CCombatActionBase::Initialise() (a tail jump)
+// Leaf: ?Initialise@CCreatureAction_TrollWhackGroundBase@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008C5FD0, 19 bytes, thiscall. Identity: slot 12 of the CCreatureAction_TrollWhackGroundBase vftable 0x0128E0EC
+//   (and of the derived TrollTunnel 0x0128E504, which does not override it).
+// Name: Ego_r.pdb 0x008FD720 + FableWin.pdb 0x02A27ED0 ?Initialise@CCreatureAction_TrollWhackGroundBase@@UAEXXZ (public virtual).
+// Callees: InitAnimation through the vtable (call [eax+0x144], slot 81 ?InitAnimation@CCreatureAction_TrollWhackGroundBase@@MAEXXZ),
+//   ?Initialise@CCombatActionBase@@UAEXXZ 0x00857520 (qualified, tail jump).
+// Port + respell (agent BEH48, 2026-12-07, run uAC2): was ?Initialise@Fable_TrollInit_008c5fd0@@QAEXXZ, a made-up struct over 81 placeholder slots
+//   (in no PDB set); now the member on engine/CCreatureAction_TrollWhackGroundBase.h (FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_CLASS, wf8).
+//   The out-of-line TrollTunnel ctor 0x00908160 (this run) emits the base and derived vtables, whose slot 12 is this function (vtgate2).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+#define FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_CLASS
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CSoundPair.h"
+#include "engine/CTCPhysicsBase.h"
 #include "engine/CCreatureAction_TrollWhackGroundBase.h"
 
-struct Fable_TrollInit_008c5fd0 : CCreatureAction_TrollWhackGroundBase {
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
-    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f();
-    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
-    virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
-    virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b();
-    virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f();
-    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27();
-    virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b();
-    virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f();
-    virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33();
-    virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37();
-    virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b();
-    virtual void s3c(); virtual void s3d(); virtual void s3e(); virtual void s3f();
-    virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43();
-    virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47();
-    virtual void s48(); virtual void s49(); virtual void s4a(); virtual void s4b();
-    virtual void s4c(); virtual void s4d(); virtual void s4e(); virtual void s4f();
-    virtual void s50();
-    virtual void act();
-    void Initialise();
-};
-
-// Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
-//   0x00857520 ?Initialise@CCombatActionBase@@UAEXXZ (was ?base@Fable_TrollInit_008c5fd0@@QAIXXZ)
-class CCombatActionBase { public: virtual void Initialise(); };
-void Fable_TrollInit_008c5fd0::Initialise() {
-    act();
-    reinterpret_cast<CCombatActionBase*>(this)->CCombatActionBase::Initialise();
+void CCreatureAction_TrollWhackGroundBase::Initialise()
+{
+    InitAnimation();
+    CCombatActionBase::Initialise();
 }

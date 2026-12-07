@@ -15,7 +15,7 @@ public:
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00908660 ?Clone@CCreatureAction_TrollIdle@@UBEPAVCCreatureActionBase@@XZ
 #ifdef FABLE_RETAIL_CCREATUREACTION_TROLLIDLE_CTOR
     // Declaration only. FableWin.pdb only (one PDB; 0x02B42F00) ??0CCreatureAction_TrollIdle@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared),
-    // out of line in retail at 0x00908270. The ctor row's landed self is still the pointer form (NAME_FIXES lead).
+    // out of line in retail at 0x00908270. The ctor row is ported to this form (agent BEH48, run uAC1).
     CCreatureAction_TrollIdle(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x00908270
 #endif
 };

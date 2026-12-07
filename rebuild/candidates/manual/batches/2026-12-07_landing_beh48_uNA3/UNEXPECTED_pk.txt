@@ -1,0 +1,3 @@
+post: 006f5c10: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004294e2	b	pickany	64	57	n	n	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 146} misses 0
+multi-target before 22 after 63 new ['?Clone@CCombatActionBase@@MBEPAVCCreatureActionBase@@XZ', '?FinishAction@CCreatureActionBase@@UAEXXZ', '?FrameUpdate@CCreatureActionBase@@MA

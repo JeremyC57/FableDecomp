@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00906b40	ACCEPT	??0CCreatureAction_InterruptableFarAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_InterruptableFarAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	port + respell to the PDB reference form; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00908270	ACCEPT	??0CCreatureAction_TrollIdle@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_TrollIdle@@QAE@AAVCThingCreatureBase@@0@Z	port + respell to the PDB reference form; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0090a700	ACCEPT	??0CCreatureAction_MidAttack360@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_MidAttack360@@QAE@AAVCThingCreatureBase@@0@Z	port + respell to the PDB reference form; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0090a690	ACCEPT	??0CCreatureAction_MidAttackFacing@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_MidAttackFacing@@QAE@AAVCThingCreatureBase@@0@Z	port + respell to the PDB reference form; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

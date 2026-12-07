@@ -49,7 +49,7 @@ public:
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F5850 ?IsToFaceTargetAtStart@CCreatureAction_InterruptableFarAttack@@UBE_NXZ
 #ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEFARATTACK_CTOR
     // Opt-in (agent BEH47, 2026-12-07, run uON4): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven)
-    // ??0CCreatureAction_InterruptableFarAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (public; user-declared). The ctor row's landed self is still the pointer form (NAME_FIXES lead).
+    // ??0CCreatureAction_InterruptableFarAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (public; user-declared). The ctor row is ported to this form (agent BEH48, run uAC1).
     CCreatureAction_InterruptableFarAttack(CThingCreatureBase& creature, CThing& target);   // 0x00906B40
 #endif
 public:

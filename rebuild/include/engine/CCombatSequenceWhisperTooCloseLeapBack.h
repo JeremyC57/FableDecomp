@@ -23,10 +23,16 @@ public:
     virtual CCharString GetName() const;                                  // slot 2 0x008B4C20 ?GetName@CCombatSequenceWhisperTooCloseLeapBack@@UBE?AVCCharString@@XZ
     virtual bool IsMeleeSequence() const;                                 // slot 7 0x008B4C50 ?IsMeleeSequence@CCombatSequenceWhisperTooCloseLeapBack@@UBE_NXZ
     virtual unsigned long GetZone() const;                                // slot 15 0x008B4C40 ?GetZone@CCombatSequenceWhisperTooCloseLeapBack@@UBEKXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCEWHISPERTOOCLOSELEAPBACK_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG4, row 0x008B4C60): no layout change. FableWin.pdb only (one PDB; 0x02A35E10)
+    // ??0CCombatSequenceWhisperTooCloseLeapBack@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x01279EEC, at 0x008B6131) and keeps a COMDAT copy (vtable store 0x008B4C14). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequenceWhisperTooCloseLeapBack(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequenceWhisperTooCloseLeapBack) == 0x28);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCombatSequenceWhisperTooCloseLeapBack) == 0x28);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 struct CCombatSequenceWhisperTooCloseLeapBack {

@@ -36,6 +36,12 @@ public:
     virtual void OnStart();                                               // slot 17 0x00907670 ?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ
 public:
     long          WFNextHappen;                              // +0x28
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_TROLLOPENINGGROUNDPOUND_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG2, row 0x008B4140): no layout change. FableWin.pdb only (one PDB; 0x02A331D0)
+    // ??0CCombatSequence_TrollOpeningGroundPound@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x012797BC, at 0x008B5B71) and keeps a COMDAT copy (vtable store 0x008B40E4). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_TrollOpeningGroundPound(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(33, sizeof(CCombatSequence_TrollOpeningGroundPound) == 0x2c);

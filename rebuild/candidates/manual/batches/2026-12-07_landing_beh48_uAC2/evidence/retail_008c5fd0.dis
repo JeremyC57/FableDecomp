@@ -1,0 +1,7 @@
+8c5fd0:	push   esi
+8c5fd1:	mov    esi,ecx
+8c5fd3:	mov    eax,DWORD PTR [esi]
+8c5fd5:	call   DWORD PTR [eax+0x144]
+8c5fdb:	mov    ecx,esi
+8c5fdd:	pop    esi
+8c5fde:	jmp    0x857520

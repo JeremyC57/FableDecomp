@@ -36,6 +36,12 @@ public:
     virtual void OnStart();                                               // slot 17 0x00908DE0 ?OnStart@CCombatSequence_BattleCharge@@UAEXXZ
 public:
     long          m_frameOfLastUse;                          // +0x28
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_BATTLECHARGE_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG4, row 0x008B50E0): no layout change. FableWin.pdb only (one PDB; 0x02A36F70)
+    // ??0CCombatSequence_BattleCharge@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x0127A1BC, at 0x008B6371) and keeps a COMDAT copy (vtable store 0x008B5084). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_BattleCharge(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(33, sizeof(CCombatSequence_BattleCharge) == 0x2c);

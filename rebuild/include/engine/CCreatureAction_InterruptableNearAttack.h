@@ -20,7 +20,19 @@ public:
     // vtable 0x01262D94) and keeps the COMDAT copy 0x00906BA0. Needs engine/CSoundPair.h.
     CCreatureAction_InterruptableNearAttack(CThingCreatureBase& creature, CThing& target) : CCombatActionBase(creature, target, 150, CSoundPair()) { }
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLENEARATTACK_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uNA2, row 0x00906BA0): declaration only, no layout change; not with _INLINE_CTOR. The same FableWin.pdb
+    // constructor (one PDB; 0x02B3F570) for the row that defines retail's out-of-line COMDAT copy 0x00906BA0 (the BEH45 LeapBack `_CTOR` form).
+    CCreatureAction_InterruptableNearAttack(CThingCreatureBase& creature, CThing& target);   // 0x00906BA0
+#endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLENEARATTACK_DEFAULT_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uNA2, row 0x006F5C10 CCreatureActionBase::StatRegisterClass): no layout change. FableWin.pdb only (one PDB;
+    // 0x023F2AE0) ??0CCreatureAction_InterruptableNearAttack@@QAE@XZ (public). Inline: the registration prototype `new CCreatureAction_InterruptableNearAttack`
+    // expands it (the protected CCombatActionBase(long) 0x00857E40 with priority 150, then the vtable 0x01262D94), as the sibling `_PROTOTYPE` headers'
+    // default ctors. Needs FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_PRIORITYCTOR (or _PRIORITYCTOR).
+    CCreatureAction_InterruptableNearAttack() : CCombatActionBase(150) { }
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_InterruptableNearAttack) == 0x114);
+FABLE_STATIC_ASSERT_AT(24, sizeof(CCreatureAction_InterruptableNearAttack) == 0x114);   // pinned at its old line (BEH48)
 #endif // FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLENEARATTACK_VIRTUAL_MODEL
 #endif // FABLE_ENGINE_CCREATUREACTION_INTERRUPTABLENEARATTACK_H

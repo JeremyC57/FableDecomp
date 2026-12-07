@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00907d00   RELOCATION_MATCH PASS   OnCreate
+00908340   RELOCATION_MATCH PASS   CCreatureAction_TrollPursue
+009083a0   RELOCATION_MATCH PASS   CCreatureAction_WalkOutOf
+00908400   RELOCATION_MATCH PASS   CCreatureAction_WalkInto
+
+WINS: 4
+  00907d00 RELOCATION_MATCH CCombatSequence_TrollRockAdvance::?OnCreate@CCombatSequence_TrollRockAdvance@@UAEXXZ
+  00908340 RELOCATION_MATCH CCreatureAction_TrollPursue::??0CCreatureAction_TrollPursue@@QAE@AAVCThingCreatureBase@@0@Z
+  009083a0 RELOCATION_MATCH CCreatureAction_WalkOutOf::??0CCreatureAction_WalkOutOf@@QAE@AAVCThingCreatureBase@@0@Z
+  00908400 RELOCATION_MATCH CCreatureAction_WalkInto::??0CCreatureAction_WalkInto@@QAE@AAVCThingCreatureBase@@0@Z

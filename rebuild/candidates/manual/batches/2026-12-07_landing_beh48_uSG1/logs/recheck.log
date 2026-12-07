@@ -1,0 +1,45 @@
+addr       parity           behav  name
+008b3500   WARN STANDIN_LEAF ??_GCCombatSequence_GenericRangedAttack@@UAEPAXI@Z (catalog CCombatSequence_GenericRangedAttack::`scalar_deleting_destructor'; names another function)
+008b3500   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3570   WARN STANDIN_LEAF ??_GCCombatSequence_GenericLeader@@UAEPAXI@Z (catalog CCombatSequence_GenericLeader::`scalar_deleting_destructor'; names another function)
+008b3570   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b35f0   WARN STANDIN_LEAF ??_GCCombatSequence_BanditUnblockableAttack@@UAEPAXI@Z (catalog CCombatSequence_BanditUnblockableAttack::`scalar_deleting_destructor'; names another function)
+008b35f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3660   WARN STANDIN_LEAF ??_GCCombatSequence_NonInterruptableBoxStrafe@@UAEPAXI@Z (catalog CCombatSequence_NonInterruptableBoxStrafe::`scalar_deleting_destructor'; names another function)
+008b3660   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b36d0   WARN STANDIN_LEAF ??_GCCombatSequence_BanditAdvanceFar@@UAEPAXI@Z (catalog CCombatSequence_BanditAdvanceFar::`scalar_deleting_destructor'; names another function)
+008b36d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3750   WARN STANDIN_LEAF ??_GCCombatSequence_BanditAttackFar@@UAEPAXI@Z (catalog CCombatSequence_BanditAttackFar::`scalar_deleting_destructor'; names another function)
+008b3750   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b37d0   WARN STANDIN_LEAF ??_GCCombatSequence_BanditAttackMiddle@@UAEPAXI@Z (catalog CCombatSequence_BanditAttackMiddle::`scalar_deleting_destructor'; names another function)
+008b37d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3850   WARN STANDIN_LEAF ??_GCCombatSequence_BanditAttackSide@@UAEPAXI@Z (catalog CCombatSequence_BanditAttackSide::`scalar_deleting_destructor'; names another function)
+008b3850   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b38d0   WARN STANDIN_LEAF ??_GCCombatSequence_BanditAttackNear@@UAEPAXI@Z (catalog CCombatSequence_BanditAttackNear::`scalar_deleting_destructor'; names another function)
+008b38d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3940   WARN STANDIN_LEAF ??_GCCombatSequence_BanditIdleNear@@UAEPAXI@Z (catalog CCombatSequence_BanditIdleNear::`scalar_deleting_destructor'; names another function)
+008b3940   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b39b0   WARN STANDIN_LEAF ??_GCCombatSequence_BanditIdleMiddle@@UAEPAXI@Z (catalog CCombatSequence_BanditIdleMiddle::`scalar_deleting_destructor'; names another function)
+008b39b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3a30   WARN STANDIN_LEAF ??_GCCombatSequence_BanditBoast@@UAEPAXI@Z (catalog CCombatSequence_BanditBoast::`scalar_deleting_destructor'; names another function)
+008b3a30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3ac0   WARN STANDIN_LEAF ??_GCCombatSequence_BanditKingAttack@@UAEPAXI@Z (catalog CCombatSequence_BanditKingAttack::`scalar_deleting_destructor'; names another function)
+008b3ac0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b3b40   WARN STANDIN_LEAF ??_GCCombatSequence_BanditKingAdvance@@UAEPAXI@Z (catalog CCombatSequence_BanditKingAdvance::`scalar_deleting_destructor'; names another function)
+008b3b40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 14
+  008b3500 RELOCATION_MATCH CCombatSequence_GenericRangedAttack::??_GCCombatSequence_GenericRangedAttack@@UAEPAXI@Z
+  008b3570 RELOCATION_MATCH CCombatSequence_GenericLeader::??_GCCombatSequence_GenericLeader@@UAEPAXI@Z
+  008b35f0 RELOCATION_MATCH CCombatSequence_BanditUnblockableAttack::??_GCCombatSequence_BanditUnblockableAttack@@UAEPAXI@Z
+  008b3660 RELOCATION_MATCH CCombatSequence_NonInterruptableBoxStrafe::??_GCCombatSequence_NonInterruptableBoxStrafe@@UAEPAXI@Z
+  008b36d0 RELOCATION_MATCH CCombatSequence_BanditAdvanceFar::??_GCCombatSequence_BanditAdvanceFar@@UAEPAXI@Z
+  008b3750 RELOCATION_MATCH CCombatSequence_BanditAttackFar::??_GCCombatSequence_BanditAttackFar@@UAEPAXI@Z
+  008b37d0 RELOCATION_MATCH CCombatSequence_BanditAttackMiddle::??_GCCombatSequence_BanditAttackMiddle@@UAEPAXI@Z
+  008b3850 RELOCATION_MATCH CCombatSequence_BanditAttackSide::??_GCCombatSequence_BanditAttackSide@@UAEPAXI@Z
+  008b38d0 RELOCATION_MATCH CCombatSequence_BanditAttackNear::??_GCCombatSequence_BanditAttackNear@@UAEPAXI@Z
+  008b3940 RELOCATION_MATCH CCombatSequence_BanditIdleNear::??_GCCombatSequence_BanditIdleNear@@UAEPAXI@Z
+  008b39b0 RELOCATION_MATCH CCombatSequence_BanditIdleMiddle::??_GCCombatSequence_BanditIdleMiddle@@UAEPAXI@Z
+  008b3a30 RELOCATION_MATCH CCombatSequence_BanditBoast::??_GCCombatSequence_BanditBoast@@UAEPAXI@Z
+  008b3ac0 RELOCATION_MATCH CCombatSequence_BanditKingAttack::??_GCCombatSequence_BanditKingAttack@@UAEPAXI@Z
+  008b3b40 RELOCATION_MATCH CCombatSequence_BanditKingAdvance::??_GCCombatSequence_BanditKingAdvance@@UAEPAXI@Z

@@ -1,0 +1,21 @@
+6f8610:	push   esi
+6f8611:	push   edi
+6f8612:	push   0x114
+6f8617:	mov    edi,ecx
+6f8619:	call   0xbfea1a
+6f861e:	mov    esi,eax
+6f8620:	add    esp,0x4
+6f8623:	test   esi,esi
+6f8625:	je     0x6f863a
+6f8627:	push   edi
+6f8628:	mov    ecx,esi
+6f862a:	call   0x62f3b0
+6f862f:	pop    edi
+6f8630:	mov    DWORD PTR [esi],0x1262d94
+6f8636:	mov    eax,esi
+6f8638:	pop    esi
+6f8639:	ret
+6f863a:	pop    edi
+6f863b:	xor    eax,eax
+6f863d:	pop    esi
+6f863e:	ret

@@ -19,6 +19,9 @@
 //   CCreatureAction_SummonCreatures.h) moved onto that header with the nf257 SUMMONCREATURES_OVERRIDES opt-in, which declares the default
 //   constructor 0x008B83C0 this row calls (??0CCreatureAction_SummonCreatures@@QAE@XZ, unchanged); its ctor stays out of line, so no vtable.
 // NF264 (2026-11-22, q12750): two declaration-only opt-ins, so the 30 prototype vtables bind slot 66 as retail: CCombatActionBase::AllowsCombinationAnims 0x0062EA10 (29) and the Scorpion King override 0x006F57B0 (1).
+// Port (agent BEH48, 2026-12-07, run uNA3; landing beh46 ruling 2): the row-local CCreatureAction_InterruptableNearAttack model moved onto the hand-written
+//   engine/CCreatureAction_InterruptableNearAttack.h (_VIRTUAL_MODEL + the new inline _DEFAULT_CTOR, FableWin ??0CCreatureAction_InterruptableNearAttack@@QAE@XZ,
+//   one PDB): the prototype `new` expands it as before. Self unchanged.
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_STLP_MAP
@@ -76,6 +79,8 @@
 #define FABLE_RETAIL_CCREATUREACTION_SUMMONERDIE_PROTOTYPE
 #define FABLE_RETAIL_CCREATUREACTION_SUMMONCREATURES_OVERRIDES
 #define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS
+#define FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLENEARATTACK_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLENEARATTACK_DEFAULT_CTOR
 #define FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSESCORPIONKING_ALLOWSCOMBINATIONANIMS
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
@@ -148,10 +153,7 @@ class CCreatureAction_MidAttackKnockdown : public CCombatActionBase {
 public:
     CCreatureAction_MidAttackKnockdown() : CCombatActionBase(150) { }
 };
-class CCreatureAction_InterruptableNearAttack : public CCombatActionBase {
-public:
-    CCreatureAction_InterruptableNearAttack() : CCombatActionBase(150) { }
-};
+#include "engine/CCreatureAction_InterruptableNearAttack.h"
 #include "engine/CCreatureAction_BodgeSideStrike.h"
 class CCreatureAction_TurnStrikeLeft : public CCombatActionBase {
 public:

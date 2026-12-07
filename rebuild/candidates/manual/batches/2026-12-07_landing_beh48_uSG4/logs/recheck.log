@@ -1,0 +1,42 @@
+addr       parity           behav  name
+008b4be0   WARN STANDIN_LEAF ??_GCCombatSequenceWhisperStrikeStrafeBack@@UAEPAXI@Z (catalog CCombatSequenceWhisperStrikeStrafeBack::`scalar_deleting_destructor'; names another function)
+008b4be0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4c60   WARN STANDIN_LEAF ??_GCCombatSequenceWhisperTooCloseLeapBack@@UAEPAXI@Z (catalog CCombatSequenceWhisperTooCloseLeapBack::`scalar_deleting_destructor'; names another function)
+008b4c60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4ce0   WARN STANDIN_LEAF ??_GCCombatSequenceWhisperBoast@@UAEPAXI@Z (catalog CCombatSequenceWhisperBoast::`scalar_deleting_destructor'; names another function)
+008b4ce0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4d50   WARN STANDIN_LEAF ??_GCCombatSequenceWhisperSortYourselfOut@@UAEPAXI@Z (catalog CCombatSequenceWhisperSortYourselfOut::`scalar_deleting_destructor'; names another function)
+008b4d50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4dd0   WARN STANDIN_LEAF ??_GCCombatSequenceWhisperStrafeAround@@UAEPAXI@Z (catalog CCombatSequenceWhisperStrafeAround::`scalar_deleting_destructor'; names another function)
+008b4dd0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4e50   WARN STANDIN_LEAF ??_GCCombatSequenceWhisperIdles@@UAEPAXI@Z (catalog CCombatSequenceWhisperIdles::`scalar_deleting_destructor'; names another function)
+008b4e50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4ed0   WARN STANDIN_LEAF ??_GCCombatSequenceJacksCombo@@UAEPAXI@Z (catalog CCombatSequenceJacksCombo::`scalar_deleting_destructor'; names another function)
+008b4ed0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b4fd0   WARN STANDIN_LEAF ??_GCCombatSequenceUnblockableFacing@@UAEPAXI@Z (catalog CCombatSequenceUnblockableFacing::`scalar_deleting_destructor'; names another function)
+008b4fd0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b5050   WARN STANDIN_LEAF ??_GCCombatSequenceNonInterruptable2StrikeCombo@@UAEPAXI@Z (catalog CCombatSequenceNonInterruptable2StrikeCombo::`scalar_deleting_destructor'; names another function)
+008b5050   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b50e0   WARN STANDIN_LEAF ??_GCCombatSequence_BattleCharge@@UAEPAXI@Z (catalog CCombatSequence_BattleCharge::`scalar_deleting_destructor'; names another function)
+008b50e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b5190   WARN STANDIN_LEAF ??_GCCombatSequence_WillLightning@@UAEPAXI@Z (catalog CCombatSequence_WillLightning::`scalar_deleting_destructor'; names another function)
+008b5190   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b5250   WARN STANDIN_LEAF ??_GCCombatSequence_WillEnflame@@UAEPAXI@Z (catalog CCombatSequence_WillEnflame::`scalar_deleting_destructor'; names another function)
+008b5250   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b5310   WARN STANDIN_LEAF ??_GCCombatSequence_WillForcePush@@UAEPAXI@Z (catalog CCombatSequence_WillForcePush::`scalar_deleting_destructor'; names another function)
+008b5310   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 13
+  008b4be0 RELOCATION_MATCH CCombatSequenceWhisperStrikeStrafeBack::??_GCCombatSequenceWhisperStrikeStrafeBack@@UAEPAXI@Z
+  008b4c60 RELOCATION_MATCH CCombatSequenceWhisperTooCloseLeapBack::??_GCCombatSequenceWhisperTooCloseLeapBack@@UAEPAXI@Z
+  008b4ce0 RELOCATION_MATCH CCombatSequenceWhisperBoast::??_GCCombatSequenceWhisperBoast@@UAEPAXI@Z
+  008b4d50 RELOCATION_MATCH CCombatSequenceWhisperSortYourselfOut::??_GCCombatSequenceWhisperSortYourselfOut@@UAEPAXI@Z
+  008b4dd0 RELOCATION_MATCH CCombatSequenceWhisperStrafeAround::??_GCCombatSequenceWhisperStrafeAround@@UAEPAXI@Z
+  008b4e50 RELOCATION_MATCH CCombatSequenceWhisperIdles::??_GCCombatSequenceWhisperIdles@@UAEPAXI@Z
+  008b4ed0 RELOCATION_MATCH CCombatSequenceJacksCombo::??_GCCombatSequenceJacksCombo@@UAEPAXI@Z
+  008b4fd0 RELOCATION_MATCH CCombatSequenceUnblockableFacing::??_GCCombatSequenceUnblockableFacing@@UAEPAXI@Z
+  008b5050 RELOCATION_MATCH CCombatSequenceNonInterruptable2StrikeCombo::??_GCCombatSequenceNonInterruptable2StrikeCombo@@UAEPAXI@Z
+  008b50e0 RELOCATION_MATCH CCombatSequence_BattleCharge::??_GCCombatSequence_BattleCharge@@UAEPAXI@Z
+  008b5190 RELOCATION_MATCH CCombatSequence_WillLightning::??_GCCombatSequence_WillLightning@@UAEPAXI@Z
+  008b5250 RELOCATION_MATCH CCombatSequence_WillEnflame::??_GCCombatSequence_WillEnflame@@UAEPAXI@Z
+  008b5310 RELOCATION_MATCH CCombatSequence_WillForcePush::??_GCCombatSequence_WillForcePush@@UAEPAXI@Z

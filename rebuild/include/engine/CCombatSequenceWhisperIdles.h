@@ -23,10 +23,16 @@ public:
     virtual CCharString GetName() const;                                  // slot 2 0x008B4E10 ?GetName@CCombatSequenceWhisperIdles@@UBE?AVCCharString@@XZ
     virtual bool IsInterruptableDueToZoneChange() const;                  // slot 6 0x008B4E40 ?IsInterruptableDueToZoneChange@CCombatSequenceWhisperIdles@@UBE_NXZ
     virtual unsigned long GetZone() const;                                // slot 15 0x008B4E30 ?GetZone@CCombatSequenceWhisperIdles@@UBEKXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCEWHISPERIDLES_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG4, row 0x008B4E50): no layout change. FableWin.pdb only (one PDB; 0x02A365C0)
+    // ??0CCombatSequenceWhisperIdles@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x0127A02C, at 0x008B6231) and keeps a COMDAT copy (vtable store 0x008B4E04). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequenceWhisperIdles(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequenceWhisperIdles) == 0x28);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCombatSequenceWhisperIdles) == 0x28);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 struct CCombatSequenceWhisperIdles {

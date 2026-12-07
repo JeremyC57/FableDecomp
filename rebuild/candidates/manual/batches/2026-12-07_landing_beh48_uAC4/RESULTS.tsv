@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+008bb450	ACCEPT	??0CCreatureAction_CastWillEnflameSpell@@QAE@PAVCThingCreatureBase@@J@Z	??0CCreatureAction_CastWillEnflameSpell@@QAE@AAVCThingCreatureBase@@J@Z	port + respell to the PDB reference form; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008bb500	ACCEPT	??0CCreatureAction_CastWillEnflameSpell@@QAE@PAVCThingCreatureBase@@PAVCThing@@_NJ@Z	??0CCreatureAction_CastWillEnflameSpell@@QAE@AAVCThingCreatureBase@@PAVCThing@@_NJ@Z	port + respell to the PDB reference form; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

@@ -25,10 +25,16 @@ public:
     virtual ECombatSequenceType GetCombatSequenceType() const;            // slot 3 0x008B35E0 ?GetCombatSequenceType@CCombatSequence_BanditUnblockableAttack@@UBE?AW4ECombatSequenceType@@XZ
     virtual bool IsValid() const;                                         // slot 12 0x00906330 ?IsValid@CCombatSequence_BanditUnblockableAttack@@UBE_NXZ
     virtual unsigned long GetZone() const;                                // slot 15 0x008B35D0 ?GetZone@CCombatSequence_BanditUnblockableAttack@@UBEKXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_BANDITUNBLOCKABLEATTACK_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG1, row 0x008B35F0): no layout change. FableWin.pdb only (one PDB; 0x02A30690)
+    // ??0CCombatSequence_BanditUnblockableAttack@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x012790DC, at 0x008B55F1) and keeps a COMDAT copy (vtable store 0x008B35A4). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_BanditUnblockableAttack(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_BanditUnblockableAttack) == 0x28);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCombatSequence_BanditUnblockableAttack) == 0x28);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 struct CCombatSequence_BanditUnblockableAttack {

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00909fd0   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 1
+  00909fd0 RELOCATION_MATCH CCombatSequenceWhisperStrikeStrafeBack::?OnCreate@CCombatSequenceWhisperStrikeStrafeBack@@UAEXXZ

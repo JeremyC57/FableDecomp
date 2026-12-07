@@ -22,10 +22,16 @@ public:
     virtual void OnCreate();                                              // slot 1 0x00906150 ?OnCreate@CCombatSequence_GenericLeader@@UAEXXZ
     virtual CCharString GetName() const;                                  // slot 2 0x008B3540 ?GetName@CCombatSequence_GenericLeader@@UBE?AVCCharString@@XZ
     virtual unsigned long GetZone() const;                                // slot 15 0x008B3560 ?GetZone@CCombatSequence_GenericLeader@@UBEKXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_GENERICLEADER_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG1, row 0x008B3570): no layout change. FableWin.pdb only (one PDB; 0x02A304B0)
+    // ??0CCombatSequence_GenericLeader@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x0127908C, at 0x008B55B1) and keeps a COMDAT copy (vtable store 0x008B3534). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_GenericLeader(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_GenericLeader) == 0x28);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CCombatSequence_GenericLeader) == 0x28);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 struct CCombatSequence_GenericLeader {

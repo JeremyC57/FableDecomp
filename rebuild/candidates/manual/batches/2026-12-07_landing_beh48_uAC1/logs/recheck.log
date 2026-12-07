@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00906b40   RELOCATION_MATCH PASS   CCreatureAction_InterruptableFarAttack
+00908270   RELOCATION_MATCH PASS   CCreatureAction_TrollIdle
+0090a690   RELOCATION_MATCH PASS   CCreatureAction_MidAttackFacing
+0090a700   RELOCATION_MATCH PASS   CCreatureAction_MidAttack360
+
+WINS: 4
+  00906b40 RELOCATION_MATCH CCreatureAction_InterruptableFarAttack::??0CCreatureAction_InterruptableFarAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00908270 RELOCATION_MATCH CCreatureAction_TrollIdle::??0CCreatureAction_TrollIdle@@QAE@AAVCThingCreatureBase@@0@Z
+  0090a690 RELOCATION_MATCH CCreatureAction_MidAttackFacing::??0CCreatureAction_MidAttackFacing@@QAE@AAVCThingCreatureBase@@0@Z
+  0090a700 RELOCATION_MATCH CCreatureAction_MidAttack360::??0CCreatureAction_MidAttack360@@QAE@AAVCThingCreatureBase@@0@Z

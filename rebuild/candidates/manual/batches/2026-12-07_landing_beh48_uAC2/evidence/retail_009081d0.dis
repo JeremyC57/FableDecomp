@@ -1,0 +1,5 @@
+9081d0:	mov    ecx,DWORD PTR [esp+0x4]
+9081d4:	push   0x128e39c
+9081d9:	call   0x99efe0
+9081de:	mov    al,0x1
+9081e0:	ret    0x4

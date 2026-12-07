@@ -29,10 +29,16 @@ public:
     virtual unsigned long GetZone() const;                                // slot 15 0x008B52C0 ?GetZone@CCombatSequence_WillForcePush@@UBEKXZ
     virtual void OnStart();                                               // slot 17 0x009099B0 ?OnStart@CCombatSequence_WillForcePush@@UAEXXZ
     virtual bool IsToEvadeAllHits() const;                                // slot 19 0x008B52F0 ?IsToEvadeAllHits@CCombatSequence_WillForcePush@@UBE_NXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_WILLFORCEPUSH_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG4, row 0x008B5310): no layout change. FableWin.pdb only (one PDB; 0x02A375C0)
+    // ??0CCombatSequence_WillForcePush@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x0127A2B4, at 0x008B6431) and keeps a COMDAT copy (vtable store 0x008B5284). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_WillForcePush(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_WillForcePush) == 0x28);
+FABLE_STATIC_ASSERT_AT(35, sizeof(CCombatSequence_WillForcePush) == 0x28);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 struct CCombatSequence_WillForcePush {

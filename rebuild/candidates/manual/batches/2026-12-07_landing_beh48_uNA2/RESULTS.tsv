@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00906ba0	ACCEPT	??0CCreatureAction_InterruptableNearAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	??0CCreatureAction_InterruptableNearAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0087c7c0	ACCEPT	?Initialise@CCreatureAction_InterruptableNearAttack@@UAEXXZ	?Initialise@CCreatureAction_InterruptableNearAttack@@UAEXXZ	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+006f8610	ACCEPT	?Clone@CCreatureAction_InterruptableNearAttack@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_InterruptableNearAttack@@UBEPAVCCreatureActionBase@@XZ	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+009067b0	ACCEPT	?OnCreate@CCombatSequence_BanditAttackNear@@UAEXXZ	?OnCreate@CCombatSequence_BanditAttackNear@@UAEXXZ	port onto the shared headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

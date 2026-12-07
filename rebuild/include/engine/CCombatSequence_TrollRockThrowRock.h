@@ -24,10 +24,16 @@ public:
     virtual bool IsInterruptable() const;                                 // slot 5 0x008B4480 ?IsInterruptable@CCombatSequence_TrollRockThrowRock@@UBE_NXZ
     virtual bool IsMeleeSequence() const;                                 // slot 7 0x008B4470 ?IsMeleeSequence@CCombatSequence_TrollRockThrowRock@@UBE_NXZ
     virtual unsigned long GetZone() const;                                // slot 15 0x008B4460 ?GetZone@CCombatSequence_TrollRockThrowRock@@UBEKXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCE_TROLLROCKTHROWROCK_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG3, row 0x008B4490): no layout change. FableWin.pdb only (one PDB; 0x02A33F30)
+    // ??0CCombatSequence_TrollRockThrowRock@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x012799EC, at 0x008B5D31) and keeps a COMDAT copy (vtable store 0x008B4434). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequence_TrollRockThrowRock(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequence_TrollRockThrowRock) == 0x28);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCombatSequence_TrollRockThrowRock) == 0x28);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 struct CCombatSequence_TrollRockThrowRock {

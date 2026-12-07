@@ -23,10 +23,16 @@ public:
     virtual CCharString GetName() const;                                  // slot 2 0x008B5010 ?GetName@CCombatSequenceNonInterruptable2StrikeCombo@@UBE?AVCCharString@@XZ
     virtual bool IsInterruptableDueToZoneChange() const;                  // slot 6 0x008B5040 ?IsInterruptableDueToZoneChange@CCombatSequenceNonInterruptable2StrikeCombo@@UBE_NXZ
     virtual unsigned long GetZone() const;                                // slot 15 0x008B5030 ?GetZone@CCombatSequenceNonInterruptable2StrikeCombo@@UBEKXZ
+#ifdef FABLE_RETAIL_CCOMBATSEQUENCENONINTERRUPTABLE2STRIKECOMBO_INLINE_CTOR
+    // Opt-in (agent BEH48, 2026-12-07, run uSG4, row 0x008B5050): no layout change. FableWin.pdb only (one PDB; 0x02A36D80)
+    // ??0CCombatSequenceNonInterruptable2StrikeCombo@@QAE@AAVCThingCreatureBase@@0@Z (public; two parameters, so user-declared). Inline: retail expands it in the
+    // allocator (CCombatSequenceBase ctor 0x008B0AB0, then the vtable 0x0127A16C, at 0x008B6331) and keeps a COMDAT copy (vtable store 0x008B5004). Needs FABLE_RETAIL_CCOMBATSEQUENCEBASE_CTOR.
+    CCombatSequenceNonInterruptable2StrikeCombo(CThingCreatureBase& creature, CThingCreatureBase& target) : CCombatSequenceBase(creature, target) { }
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatSequenceNonInterruptable2StrikeCombo) == 0x28);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCombatSequenceNonInterruptable2StrikeCombo) == 0x28);   // pinned at its old line (BEH48)
 #else
 #pragma pack(push, 1)
 struct CCombatSequenceNonInterruptable2StrikeCombo {
