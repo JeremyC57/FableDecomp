@@ -1,0 +1,3 @@
+address	name	evidence
+00857d10	CCombatActionBase::GetWeaponTrailUsedInStrikeAction	Landed self (PDB), landing_beh38_uWT
+0085a960	std::for_each<_List_const_iterator<...CStrikeEvent...>, (anonymous)::CGetActiveStrikeEventThatIsFirstToFinish>	Landed binding (FableWin, one PDB set; const callers), landing_beh38_uWT

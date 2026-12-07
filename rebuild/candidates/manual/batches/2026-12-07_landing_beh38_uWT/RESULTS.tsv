@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00857d10	ACCEPT	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@QAEPAVCTCWeaponTrail@@PAJ@Z	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	port+respell (BEH38 uWT, landing beh37 ruling 4); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

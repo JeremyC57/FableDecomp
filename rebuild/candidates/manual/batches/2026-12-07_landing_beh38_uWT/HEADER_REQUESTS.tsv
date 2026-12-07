@@ -1,0 +1,3 @@
+header	set	opt-in	rows	note
+engine/CAnimFilterOf2Groups.h	not BEH (not in BRIEF_BEH / BEH37 / BEH38 sets)	an inline-ctor opt-in (retail inlines ??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z inside mode ctors, e.g. 0x0073FDB0)	0073fdb0 -> pool 00742730	request only; nothing edited
+engine/CAnimFilterOfGroup.h (or its header)	not BEH	an inline-ctor opt-in (0x00744040 CModeHoverNormal ctor inlines it: CCharString operator= then CCRC::Calc)	00744040 -> pool 00744250	request only; nothing edited

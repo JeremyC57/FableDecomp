@@ -1,0 +1,2 @@
+run	address	kind	note
+uWT	00857d10	port+respell	row-local CCombatActionBase / CStrikeEvent / list models and the made-up CGetActiveStrikeEventThatContainsFrame::ForEach -> full-PDB CCombatActionBase.h branch; self QAE..PAJ -> MBE..AAJ (Ego_r 0x00838280 + FableWin 0x0282BBE0)

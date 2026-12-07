@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00857d10   RELOCATION_MATCH PASS   GetWeaponTrailUsedInStrikeAction
+
+WINS: 1
+  00857d10 RELOCATION_MATCH CCombatActionBase::?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z

@@ -2826,7 +2826,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?GetSpeedVariation@CAnimationEntry@@QAE?AUCSpeedVariationHandle@@XZ	0085ad30	008571c0
 ?ResetCombatState@CCombatActionBase@@QAEXXZ	008561c0	00857520
 ?ShouldAttackDecapitate@CTCBerserk_Calls@@QAE_NXZ	0078bfc0	00857cb0
-?ForEach@CGetActiveStrikeEventThatContainsFrame@@QAEAAU1@UCStrikeEventIterator@@0U1@@Z	0085a960	00857d10
 ??_7CCombatActionBase@@6B@	01259e44	00857e40
 ??_7CConstIntelligentPointer@@6B@	01237f1c	00857e40
 ?InitialiseStrikeState@CCombatActionBase@@QAEXXZ	008561c0	00857e40
@@ -41360,3 +41359,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ??0?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@ABV01@@Z	0053cb20	0053852b
 ??1?$_List_base@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE@XZ	0053c965	0053852b
 ?GLastInputTime@CMenuEntry@NUISystem@@1NA	013b8aa0	0053d720
+??$for_each@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@std@@VCGetActiveStrikeEventThatIsFirstToFinish@?A0x71af0cbb@@@std@@YI?AVCGetActiveStrikeEventThatIsFirstToFinish@?A0x71af0cbb@@V?$_List_const_iterator@V?$_List_val@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@V?$allocator@V?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@@std@@@std@@@0@0V12@@Z	0085a960	00857d10

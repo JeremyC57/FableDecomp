@@ -12801,7 +12801,7 @@ address	symbol	status	leaf_given
 008579d0	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ	RELOCATION_MATCH	?UpdateActionRunningTime@CCombatActionBase@@UAEXXZ
 00857b70	?ProcessPlayerControl@CCombatActionBase@@IAEXXZ	RELOCATION_MATCH	?ProcessPlayerControl@CCombatActionBase@@IAEXXZ
 00857cb0	?IsDecapitatingAttack@CCombatActionBase@@MBE_NXZ	RELOCATION_MATCH	?IsDecapitatingAttack@CCombatActionBase@@MBE_NXZ
-00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@QAEPAVCTCWeaponTrail@@PAJ@Z	RELOCATION_MATCH	GetWeaponTrailUsedInStrikeAction
+00857d10	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z	RELOCATION_MATCH	?GetWeaponTrailUsedInStrikeAction@CCombatActionBase@@MBEPAVCTCWeaponTrail@@AAJ@Z
 00857dc0	?SetCombatAnimation@CCombatActionBase@@QAEXABV?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@@Z	RELOCATION_MATCH	?SetCombatAnimation@CCombatActionBase@@QAEXABV?$vector@PBVCAnimationEntry@@V?$allocator@PBVCAnimationEntry@@@std@@@std@@@Z
 00857e40	??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCombatActionBase
 00857f30	??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	RELOCATION_MATCH	??0CCombatActionBase

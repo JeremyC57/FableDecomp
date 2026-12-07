@@ -9652,6 +9652,7 @@ address	set	witnessed_by_other_row	symbol
 013b8a50	egod	y	?MostRecentGroupQueried@CSubtitledMessage@@0VCCharString@@A
 013b8a81	egod	y	?DrawLinkedBuildingsDebug@CThingManager@@0_NA
 013b8a88	egod	y	?HeroSwapInProgress@NThingManager@@3_NA
+013b8aa0	egod	y	?GLastInputTime@CMenuEntry@NUISystem@@1NA
 013b8aac	egod	y	?PViewportListeningToMouse@CScrollingViewport@NUISystem@@1PAV12@A
 013b8ac4	egod	y	?PRedefinerList@CRedefinerList@NUISystem@@1PAV12@A
 013b8ae4	egod	y	?ConsoleVarScoreboardUserName@@3VCCharString@@A
