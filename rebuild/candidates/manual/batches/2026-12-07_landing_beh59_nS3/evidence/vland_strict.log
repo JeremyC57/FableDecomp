@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0090272f   RELOCATION_MATCH PASS   Alloc
+009033a4   RELOCATION_MATCH PASS   Alloc
+009033e4   RELOCATION_MATCH PASS   Alloc
+009034b5   RELOCATION_MATCH PASS   Alloc
+
+WINS: 4
+  0090272f RELOCATION_MATCH CAIStateGroup_MazeShieldedChase::?Alloc@CAIStateGroup_MazeShieldedChase@@SIPAVCAIStateGroupBase@@XZ
+  009033a4 RELOCATION_MATCH CAIStateGroup_CreatureAdvanceInCover::?Alloc@CAIStateGroup_CreatureAdvanceInCover@@SIPAVCAIStateGroupBase@@XZ
+  009033e4 RELOCATION_MATCH CAIStateGroup_CreatureTakeCover::?Alloc@CAIStateGroup_CreatureTakeCover@@SIPAVCAIStateGroupBase@@XZ
+  009034b5 RELOCATION_MATCH CAIStateGroup_CreatureFindCover::?Alloc@CAIStateGroup_CreatureFindCover@@SIPAVCAIStateGroupBase@@XZ

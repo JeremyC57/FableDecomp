@@ -1,0 +1,17 @@
+== ??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ
+51175cb8bd8e insns=13 009029a2.obj
+51175cb8bd8e insns=13 008ff720.obj
+51175cb8bd8e insns=13 009029ea.obj
+== ??1CAIStateGroup_EnemyCreatureBase@@UAE@XZ
+c674151c6dec insns=7 009029a2.obj
+c674151c6dec insns=7 008fd769.obj
+== ??1CAIStateGroupBase@@UAE@XZ
+47afe92e50c9 insns=7 009029a2.obj
+47afe92e50c9 insns=7 008fd288.obj
+== ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+94ca05c38e11 insns=7 009029a2.obj
+94ca05c38e11 insns=7 004d67a6.obj
+== ??0CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@QAE@XZ
+dc338bce66d2 insns=7 009029a2.obj
+nosym        insns=0 008fe16b.obj
+dc338bce66d2 insns=7 00900c76.obj

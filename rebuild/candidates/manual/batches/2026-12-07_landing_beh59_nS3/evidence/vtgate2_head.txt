@@ -1,0 +1,19 @@
+0090272f.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0090272f.obj ??_7CAIStateGroup_MazeBase@@6B@ retail 0128c1ac slots 14 OK notes 0
+  0 OK 00900744 ??_ECAIStateGroup_MazeBase@@UAEPAXI@Z ??_G bytes EQ (28)
+0090272f.obj ??_7CAIStateGroup_MazeShieldedChase@@6B@ retail 0128c260 slots 14 OK notes 1
+  0 OK 009007dd ??_ECAIStateGroup_MazeShieldedChase@@UAEPAXI@Z ??_G bytes EQ (28)
+  12 OK 009552c0 ?Update@CAIStateGroup_MazeShieldedChase@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+009033a4.obj ??_7CAIStateGroup_CreatureAdvanceInCover@@6B@ retail 0128d4e4 slots 24 BAD notes 0
+  0 OK 009033c8 ??_ECAIStateGroup_CreatureAdvanceInCover@@UAEPAXI@Z ??_G bytes EQ (28)
+  2 BAD 00970610 ?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ want ?OnActivate@CAIStateGroupCreatureUseCoverBaseMethods@@QAEXXZ
+009033e4.obj ??_7CAIStateGroup_CreatureTakeCover@@6B@ retail 0128d54c slots 24 BAD notes 1
+  0 OK 00903408 ??_ECAIStateGroup_CreatureTakeCover@@UAEPAXI@Z ??_G bytes EQ (28)
+  2 BAD 00970610 ?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ want ?OnActivate@CAIStateGroupCreatureUseCoverBaseMethods@@QAEXXZ
+  23 OK 00970df0 ?GetCoverThingList@CAIStateGroup_CreatureUseCoverBase@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z NOTE unbound slot, PDB Ego_r+FableWin
+009034b5.obj ??_7CAIStateGroup_CreatureFindCover@@6B@ retail 0128d64c slots 24 BAD notes 1
+  0 OK 009031fa ??_ECAIStateGroup_CreatureFindCover@@UAEPAXI@Z ??_G bytes EQ (28)
+  2 BAD 00970610 ?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ want ?OnActivate@CAIStateGroupCreatureUseCoverBaseMethods@@QAEXXZ
+  23 OK 00970df0 ?GetCoverThingList@CAIStateGroup_CreatureUseCoverBase@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z NOTE unbound slot, PDB Ego_r+FableWin
+GATE2 BAD

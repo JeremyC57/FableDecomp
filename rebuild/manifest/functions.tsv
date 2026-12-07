@@ -58545,3 +58545,13 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00743f90	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::Alloc	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault	unknown	undefined	0		0			discovered	function_partition							
 00742430	NCreatureMode::CModeNull::Alloc	NCreatureMode::CModeNull	unknown	undefined	0		0			discovered	function_partition							
 007427b0	NCreatureMode::CModeBlock::Alloc	NCreatureMode::CModeBlock	unknown	undefined	0		0			discovered	function_partition							
+009025c7	CAIStateGroup_GameMaster::Alloc	CAIStateGroup_GameMaster	unknown	undefined	0		0			discovered	function_partition							
+00901dc5	CAIStateGroup_SkillPractice::Alloc	CAIStateGroup_SkillPractice	unknown	undefined	0		0			discovered	function_partition							
+00902777	CAIStateGroup_MazeTutorialBattleTeleport::Alloc	CAIStateGroup_MazeTutorialBattleTeleport	unknown	undefined	0		0			discovered	function_partition							
+00901e45	CAIStateGroup_AvoidRegionExit::Alloc	CAIStateGroup_AvoidRegionExit	unknown	undefined	0		0			discovered	function_partition							
+009027bf	CAIStateGroup_MazeTutorialBattleUseShield::Alloc	CAIStateGroup_MazeTutorialBattleUseShield	unknown	undefined	0		0			discovered	function_partition							
+0090272f	CAIStateGroup_MazeShieldedChase::Alloc	CAIStateGroup_MazeShieldedChase	unknown	undefined	0		0			discovered	function_partition							
+009033a4	CAIStateGroup_CreatureAdvanceInCover::Alloc	CAIStateGroup_CreatureAdvanceInCover	unknown	undefined	0		0			discovered	function_partition							
+009033e4	CAIStateGroup_CreatureTakeCover::Alloc	CAIStateGroup_CreatureTakeCover	unknown	undefined	0		0			discovered	function_partition							
+009034b5	CAIStateGroup_CreatureFindCover::Alloc	CAIStateGroup_CreatureFindCover	unknown	undefined	0		0			discovered	function_partition							
+009029a2	CAIStateGroup_HoverAttackUnlessTargetIsFleeing::Alloc	CAIStateGroup_HoverAttackUnlessTargetIsFleeing	unknown	undefined	0		0			discovered	function_partition							

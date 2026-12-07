@@ -1,0 +1,4 @@
+post: derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+multi-target before 22 after 23 new ['??_7CIntelligentPointerThing@@6B@']
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 2} misses 0
+multi-target before 22 after 22 new []

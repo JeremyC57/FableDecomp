@@ -1,0 +1,6 @@
+post: 00970610: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Brain@CUseCoverView@@QBEPAVCAIBrain@@XZ
+post: 00970610: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CUseCoverView@@QBEPAVCThingCreatureBase@@XZ
+post: 00970610: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	11	-	n	n	?CreatureHasAnim@CUseCoverView@@QBE_NABVCCharString@@ABVCAnimFilterBase@@@Z
+post: 00902f71: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	54	-	n	n	??_GCAIStateGroup_CreatureUseCoverBase@@MAEPAXI@Z
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 8} misses 0
+multi-target before 22 after 25 new ['??_ECAnimFilterBase@@UAEPAXI@Z', '?v01@CAnimFilterBase@@UAEXXZ', '?v02@CAnimFilterBase@@UAEXXZ']

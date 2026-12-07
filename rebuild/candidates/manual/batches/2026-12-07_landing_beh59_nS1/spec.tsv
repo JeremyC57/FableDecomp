@@ -1,0 +1,3 @@
+009025c7	CAIStateGroup_GameMaster	39	?Alloc@CAIStateGroup_GameMaster@@SIPAVCAIStateGroupBase@@XZ	??2@YAPAXI@Z;??0CAIStateGroup_GoToPub@@QAE@XZ;??_7CAIStateGroup_GameMaster@@6B@
+00901dc5	CAIStateGroup_SkillPractice	36	?Alloc@CAIStateGroup_SkillPractice@@SIPAVCAIStateGroupBase@@XZ	??2@YAPAXI@Z;??0CAIStateGroup_ApprenticeHero@@QAE@XZ;??_7CAIStateGroup_SkillPractice@@6B@
+00902777	CAIStateGroup_MazeTutorialBattleTeleport	36	?Alloc@CAIStateGroup_MazeTutorialBattleTeleport@@SIPAVCAIStateGroupBase@@XZ	??2@YAPAXI@Z;??0CAIStateGroup_MazeBase@@QAE@XZ;??_7CAIStateGroup_MazeTutorialBattleTeleport@@6B@

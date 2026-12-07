@@ -1,0 +1,3 @@
+??_7CIntelligentPointerThing@@6B@ retail vftable not found
+??_7CIntelligentPointerConstThing@@6B@ retail vftable not found
+GATE2 BAD

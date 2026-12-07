@@ -1,0 +1,5 @@
+action	symbol	target	witness	note	reason
+add	??_ECAIStateGroup_HoverMovementBase@@MAEPAXI@Z	008fe105	009029a2	HP26 slot witness: ??_7CAIStateGroup_HoverMovementBase@@6B@ slot 0 emitted by landed row 009029a2 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z	008ff744	009029a2	HP26 slot witness: ??_7CAIStateGroup_EnemyCreatureBase@@6B@ slot 0 emitted by landed row 009029a2 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_HoverAttack@@UAEPAXI@Z	00900c54	009029a2	HP26 slot witness: ??_7CAIStateGroup_HoverAttack@@6B@ slot 0 emitted by landed row 009029a2 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_HoverAttackUnlessTargetIsFleeing@@UAEPAXI@Z	00900c8f	009029a2	HP26 slot witness: ??_7CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@6B@ slot 0 emitted by landed row 009029a2 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed

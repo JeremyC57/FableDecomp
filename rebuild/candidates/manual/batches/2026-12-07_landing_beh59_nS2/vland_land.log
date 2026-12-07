@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00901e45   RELOCATION_MATCH PASS   Alloc
+009027bf   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  00901e45 RELOCATION_MATCH CAIStateGroup_AvoidRegionExit::?Alloc@CAIStateGroup_AvoidRegionExit@@SIPAVCAIStateGroupBase@@XZ
+  009027bf RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleUseShield::?Alloc@CAIStateGroup_MazeTutorialBattleUseShield@@SIPAVCAIStateGroupBase@@XZ
+
+LANDED 2 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupAvoidRegionExit_Alloc_00901e45
+  CAIStateGroupMazeTutorialBattleUseShield_Alloc_009027bf

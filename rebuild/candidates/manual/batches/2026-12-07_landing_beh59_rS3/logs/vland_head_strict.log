@@ -1,0 +1,18 @@
+addr       parity           behav  name
+00970610   WARN SHARED_HEADER_AVAILABLE CAnimFilterBase (engine/CAnimFilterBase.h)
+00970610   WARN SHARED_HEADER_AVAILABLE CAnimFilterAnyGroup (engine/CAnimFilterAnyGroup.h)
+00970610   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00970610   WARN SHARED_HEADER_AVAILABLE CCombatDialogueDef (engine/CCombatDialogueDef.h)
+00970610   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00970610   WARN SHARED_HEADER_AVAILABLE CombatDialogueManager (engine/CombatDialogueManager.h)
+00970610   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+00970610   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00970610   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00970610   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00970610   HEADER_POLICY    -      OnActivate
+00902f71   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00902f71   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EnemyCreatureBase (engine/CAIStateGroup_EnemyCreatureBase.h)
+00902f71   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_CreatureUseCoverBase (engine/CAIStateGroup_CreatureUseCoverBase.h)
+00902f71   HEADER_POLICY    -      ~CAIStateGroup_CreatureUseCoverBase
+
+WINS: 0

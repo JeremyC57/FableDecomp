@@ -1,0 +1,17 @@
+== L_0090272f (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+0090272f.obj : error LNK2005: "public: __thiscall CAIStateGroup_MazeBase::CAIStateGroup_MazeBase(void)" (??0CAIStateGroup_MazeBase@@QAE@XZ) already defined in 00900720.obj
+0090272f.obj : error LNK2005: "public: __thiscall CAIStateGroup_MazeShieldedChase::CAIStateGroup_MazeShieldedChase(void)" (??0CAIStateGroup_MazeShieldedChase@@QAE@XZ) already defined in 009007c7.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 20
+== L_009033a4 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+009033a4.obj : error LNK2005: "public: __thiscall CAIStateGroup_CreatureAdvanceInCover::CAIStateGroup_CreatureAdvanceInCover(void)" (??0CAIStateGroup_CreatureAdvanceInCover@@QAE@XZ) already defined in 0090313f.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 25
+== L_009033e4 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+009033e4.obj : error LNK2005: "public: __thiscall CAIStateGroup_CreatureTakeCover::CAIStateGroup_CreatureTakeCover(void)" (??0CAIStateGroup_CreatureTakeCover@@QAE@XZ) already defined in 0090315b.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 25
+== L_009034b5 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+009034b5.obj : error LNK2005: "public: __thiscall CAIStateGroup_CreatureFindCover::CAIStateGroup_CreatureFindCover(void)" (??0CAIStateGroup_CreatureFindCover@@QAE@XZ) already defined in 009031de.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 25

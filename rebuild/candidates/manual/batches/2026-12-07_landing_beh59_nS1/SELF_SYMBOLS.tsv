@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+009025c7	?Alloc@CAIStateGroup_GameMaster@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_GameMaster@@SIPAVCAIStateGroupBase@@XZ
+00901dc5	?Alloc@CAIStateGroup_SkillPractice@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_SkillPractice@@SIPAVCAIStateGroupBase@@XZ
+00902777	?Alloc@CAIStateGroup_MazeTutorialBattleTeleport@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MazeTutorialBattleTeleport@@SIPAVCAIStateGroupBase@@XZ

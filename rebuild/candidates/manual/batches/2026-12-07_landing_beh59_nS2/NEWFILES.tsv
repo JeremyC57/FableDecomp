@@ -1,0 +1,5 @@
+address	path
+00901e45	rebuild/src/compiled/00/90/CAIStateGroupAvoidRegionExit_Alloc_00901e45.cpp
+00901e45_test	rebuild/tests/00/90/CAIStateGroupAvoidRegionExit_Alloc_00901e45_test.cpp
+009027bf	rebuild/src/compiled/00/90/CAIStateGroupMazeTutorialBattleUseShield_Alloc_009027bf.cpp
+009027bf_test	rebuild/tests/00/90/CAIStateGroupMazeTutorialBattleUseShield_Alloc_009027bf_test.cpp

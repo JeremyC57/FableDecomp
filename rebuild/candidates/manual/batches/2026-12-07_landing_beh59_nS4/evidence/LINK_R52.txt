@@ -1,0 +1,5 @@
+== L_009029a2 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+009029a2.obj : error LNK2005: "public: __thiscall CAIStateGroup_EnemyCreatureBase::CAIStateGroup_EnemyCreatureBase(void)" (??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ) already defined in 008ff720.obj
+009029a2.obj : error LNK2005: "public: __thiscall CAIStateGroup_HoverAttackUnlessTargetIsFleeing::CAIStateGroup_HoverAttackUnlessTargetIsFleeing(void)" (??0CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@QAE@XZ) already defined in 00900c76.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 34

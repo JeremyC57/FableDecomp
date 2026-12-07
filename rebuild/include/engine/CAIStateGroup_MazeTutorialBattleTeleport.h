@@ -8,6 +8,36 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MAZETUTORIALBATTLETELEPORT_VIRTUAL_MODEL
+// Opt-in (agent BEH59, 2026-12-07, row 0x00902777 CAIStateGroup_MazeTutorialBattleTeleport::Alloc; the NF325 VIRTUAL_MODEL form of the landed sibling
+// engine/CAIStateGroup_MazeTutorialBattleRespondToLightning.h): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable
+// 0x0128C2D8 (RTTI .?AVCAIStateGroup_MazeTutorialBattleTeleport@@ : CAIStateGroup_MazeBase), 14 slots; the declared slots are this class's overrides, each in its
+// Ego_r.pdb + FableWin.pdb spelling (GetStateGroupType: FableWin.pdb, one PDB), all public as both PDBs give them. No ctor: R1 (both PDBs compiler-generated).
+// Members: the flat model's, same offsets (asserts). Needs (defined by the including row, above its first #include): FABLE_RETAIL_CAISTATEGROUPBASE,
+// FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS, FABLE_RETAIL_CAISTATEGROUP_MAZEBASE_VIRTUAL_MODEL.
+#include "engine/CAIStateGroup_MazeBase.h"
+#include "engine/C3DVector.h"
+class CAIBrain;
+class CCharString;
+class CThingAICreature;
+enum EAIStateGroupType;
+enum EScriptAIPriority;
+#pragma pack(push, 1)
+class CAIStateGroup_MazeTutorialBattleTeleport : public CAIStateGroup_MazeBase {
+public:
+    static CAIStateGroupBase* FABLE_FASTCALL Alloc();                    // 0x00902777 ?Alloc@CAIStateGroup_MazeTutorialBattleTeleport@@SIPAVCAIStateGroupBase@@XZ
+    virtual void Initialise(CAIBrain&, CThingAICreature&, long, EScriptAIPriority, const CCharString&); // slot 1 0x00953FE0 ?Initialise@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+    virtual void OnActivate();                                            // slot 2 0x009541E0 ?OnActivate@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXXZ
+    virtual EAIStateGroupType GetStateGroupType() const;                  // slot 8 0x0090083D ?GetStateGroupType@CAIStateGroup_MazeTutorialBattleTeleport@@UBE?AW4EAIStateGroupType@@XZ
+    virtual bool IsRunnable();                                            // slot 11 0x00954B50 ?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ
+    virtual void Update();                                                // slot 12 0x00956060 ?Update@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXXZ
+protected:
+    long          FrameOfLastTeleport;                       // +0x20
+    C3DVector     LastTeleportPos;                           // +0x24
+};
+#pragma pack(pop)
+FABLE_STATIC_ASSERT_AT(9024, sizeof(CAIStateGroup_MazeTutorialBattleTeleport) == 0x30);
+#else
 #ifdef FABLE_RETAIL_CAISTATEGROUP_MAZETUTORIALBATTLETELEPORT
 // Retail opt-in (row 0x00956060): polymorphic class over CAIStateGroup_MazeBase (Ego_r.pdb members; vtable 0x0128C2D8,
 // slot 12 ?Update@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXXZ 0x00956060).
@@ -70,4 +100,5 @@ FABLE_STATIC_ASSERT_AT(47, offsetof(CAIStateGroup_MazeTutorialBattleTeleport, La
 FABLE_STATIC_ASSERT_AT(48, offsetof(CAIStateGroup_MazeTutorialBattleTeleport, LastTeleportPos_Z) == 0x2c);
 
 #endif // opt-in
+#endif // FABLE_RETAIL_CAISTATEGROUP_MAZETUTORIALBATTLETELEPORT_VIRTUAL_MODEL
 #endif // FABLE_ENGINE_CAISTATEGROUP_MAZETUTORIALBATTLETELEPORT_H

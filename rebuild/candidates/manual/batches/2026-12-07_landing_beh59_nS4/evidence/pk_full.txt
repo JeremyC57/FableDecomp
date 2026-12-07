@@ -1,0 +1,17 @@
+== 009029a2
+# leaf ?Alloc@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@SIPAVCAIStateGroupBase@@XZ  source_a=yes  
+EQ	EQ	008fd288	a2,b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+EQ	EQ	008fd769	b,c	pickany	19	19	n	n	??1CAIStateGroup_EnemyCreatureBase@@UAE@XZ
+EQ	EQ	008ff720	a,b	pickany	36	36	y	y	??0CAIStateGroup_EnemyCreatureBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCAIStateGroup_EnemyCreatureBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CAIStateGroup_HoverMovementBase@@MAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??_GCAIStateGroup_HoverMovementBase@@MAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CAIStateGroup_HoverAttack@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CAIStateGroup_HoverMovementBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CAIStateGroup_HoverAttack@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??_GCAIStateGroup_HoverAttack@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??_GCAIStateGroup_HoverAttackUnlessTargetIsFleeing@@UAEPAXI@Z

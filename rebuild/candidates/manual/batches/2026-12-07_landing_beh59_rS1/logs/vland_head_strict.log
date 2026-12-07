@@ -1,0 +1,20 @@
+addr       parity           behav  name
+0094c850   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_GameMaster (engine/CAIStateGroup_GameMaster.h)
+0094c850   HEADER_POLICY    -      InitCreaturePosition
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_AimMissileWeapon (engine/CCreatureAction_AimMissileWeapon.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_FireMissileWeapon (engine/CCreatureAction_FireMissileWeapon.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayCombatAnimation (engine/CCreatureAction_PlayCombatAnimation.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0092b3e0   HEADER_POLICY    -      PracticeSkills
+00953fe0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00953fe0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00953fe0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00953fe0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MazeTutorialBattleTeleport (engine/CAIStateGroup_MazeTutorialBattleTeleport.h)
+00953fe0   HEADER_POLICY    -      Initialise
+
+WINS: 0

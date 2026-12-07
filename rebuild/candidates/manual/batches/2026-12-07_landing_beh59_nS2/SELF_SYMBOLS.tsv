@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+00901e45	?Alloc@CAIStateGroup_AvoidRegionExit@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_AvoidRegionExit@@SIPAVCAIStateGroupBase@@XZ
+009027bf	?Alloc@CAIStateGroup_MazeTutorialBattleUseShield@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MazeTutorialBattleUseShield@@SIPAVCAIStateGroupBase@@XZ

@@ -1,0 +1,3 @@
+address	module	name	length
+00901e45	CAIStateGroup_AvoidRegionExit	Alloc	36
+009027bf	CAIStateGroup_MazeTutorialBattleUseShield	Alloc	36

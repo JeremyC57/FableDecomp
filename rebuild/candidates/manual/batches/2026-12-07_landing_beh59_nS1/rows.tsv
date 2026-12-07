@@ -1,0 +1,4 @@
+address	module	name	length
+009025c7	CAIStateGroup_GameMaster	Alloc	39
+00901dc5	CAIStateGroup_SkillPractice	Alloc	36
+00902777	CAIStateGroup_MazeTutorialBattleTeleport	Alloc	36

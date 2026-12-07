@@ -1,0 +1,14 @@
+00901dc5.obj ??_7CAIStateGroup_SkillPractice@@6B@ retail 0128af1c slots 15 BAD notes 0
+  0 OK 00901de9 ??_ECAIStateGroup_SkillPractice@@UAEPAXI@Z ??_G bytes EQ (28)
+  14 BAD 0092b3e0 ?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ want ?PracticeSkills@CAIStateGroup_SkillPractice@@QAE_NXZ
+009025c7.obj ??_7CAIStateGroup_GameMaster@@6B@ retail 0128bfc4 slots 16 BAD notes 0
+  0 OK 00900341 ??_ECAIStateGroup_GameMaster@@UAEPAXI@Z ??_G bytes EQ (28)
+  3 BAD 0094c850 ?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ want ?InitCreaturePosition@CAIStateGroup_GameMaster@@QAE_NXZ
+00902777.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 1
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00902777.obj ??_7CAIStateGroup_MazeBase@@6B@ retail 0128c1ac slots 14 OK notes 0
+  0 OK 00900744 ??_ECAIStateGroup_MazeBase@@UAEPAXI@Z ??_G bytes EQ (28)
+00902777.obj ??_7CAIStateGroup_MazeTutorialBattleTeleport@@6B@ retail 0128c2d8 slots 14 BAD notes 0
+  0 OK 00900841 ??_ECAIStateGroup_MazeTutorialBattleTeleport@@UAEPAXI@Z ??_G bytes EQ (28)
+  1 BAD 00953fe0 ?Initialise@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z want ?Initialise@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z
+GATE2 BAD

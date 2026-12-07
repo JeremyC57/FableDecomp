@@ -1,0 +1,8 @@
+action	symbol	target	witness	note	reason
+add	?v00@CIntelligentPointerConstThing@@UAEXXZ	0048a4f0	0092b3e0	HP26 slot witness: ??_7CIntelligentPointerConstThing@@6B@ slot 0 emitted by landed row 0092b3e0 (other_spelling; target agree_pdb)	derived ??_E / ?v00@ line: not landed
+add	??_ECIntelligentPointerThing@@UAEPAXI@Z	004a9710	0094c850	HP26 slot witness: ??_7CIntelligentPointerThing@@6B@ slot 0 emitted by landed row 0094c850 (other_spelling; target agree_pdb)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_GameMaster@@UAEPAXI@Z	00900341	009025c7	HP26 slot witness: ??_7CAIStateGroup_GameMaster@@6B@ slot 0 emitted by landed row 009025c7 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_MazeBase@@UAEPAXI@Z	00900744	00902777	HP26 slot witness: ??_7CAIStateGroup_MazeBase@@6B@ slot 0 emitted by landed row 00902777 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_MazeTutorialBattleTeleport@@UAEPAXI@Z	00900841	00902777	HP26 slot witness: ??_7CAIStateGroup_MazeTutorialBattleTeleport@@6B@ slot 0 emitted by landed row 00902777 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_SkillPractice@@UAEPAXI@Z	00901de9	00901dc5	HP26 slot witness: ??_7CAIStateGroup_SkillPractice@@6B@ slot 0 emitted by landed row 00901dc5 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_7CIntelligentPointerThing@@6B@	01244344	0094c850	NF501 witness: leaf relocation of landed row 0094c850 (vftable, no_self; target split_fixable) [skipped: row-local stand-in vftable spelling of landed row 0x0094C850, made-up; the same relocation at HEAD]

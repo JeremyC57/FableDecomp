@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+add	?InitStateGroup@CAIStateGroup_ApprenticeHero@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	00929e80	00901dc5	HP26 slot witness: ??_7CAIStateGroup_SkillPractice@@6B@ slot 13 emitted by landed row 00901dc5 (self; target agree_pdb)
+add	??_7CIntelligentPointerThing@@6B@	01244344	0094c850	NF501 witness: leaf relocation of landed row 0094c850 (vftable, no_self; target split_fixable)
+add	?v00@CIntelligentPointerConstThing@@UAEXXZ	0048a4f0	0092b3e0	HP26 slot witness: ??_7CIntelligentPointerConstThing@@6B@ slot 0 emitted by landed row 0092b3e0 (other_spelling; target agree_pdb)
+add	??_ECIntelligentPointerThing@@UAEPAXI@Z	004a9710	0094c850	HP26 slot witness: ??_7CIntelligentPointerThing@@6B@ slot 0 emitted by landed row 0094c850 (other_spelling; target agree_pdb)
+add	?v02@CAnimFilterBase@@UAEXXZ	0041cce4	00970610	HP26 slot witness: ??_7CAnimFilterBase@@6B@ slot 2 emitted by landed row 00970610 (other_spelling; target agree_pdb)
+add	??_ECAnimFilterAnyGroup@@UAEPAXI@Z	00834cc0	00970610	HP26 slot witness: ??_7CAnimFilterAnyGroup@@6B@ slot 0 emitted by landed row 00970610 (other_spelling; target agree_pdb)
+add	?v02@CAnimFilterBase@@UAEXXZ	00834cd0	00970610	HP26 slot witness: ??_7CAnimFilterAnyGroup@@6B@ slot 2 emitted by landed row 00970610 (other_spelling; target rtti_conflict)
+add	?v01@CAnimFilterBase@@UAEXXZ	008350d0	00970610	HP26 slot witness: ??_7CAnimFilterAnyGroup@@6B@ slot 1 emitted by landed row 00970610 (other_spelling; target agree_pdb)
+add	?v00@CAIStateGroup_EnemyCreatureBase@@UAEXXZ	00902f9d	00902f71	HP26 slot witness: ??_7CAIStateGroup_CreatureUseCoverBase@@6B@ slot 0 emitted by landed row 00902f71 (other_spelling; target rtti_identified)
+add	??_ECAIStateGroup_CreatureUseCoverBase@@MAEPAXI@Z	009705d0	00902f71	HP26 slot witness: ??_7CAIStateGroup_CreatureUseCoverBase@@6B@ slot 1 emitted by landed row 00902f71 (other_spelling; target agree_pdb)
+add	??_ECAnimFilterBase@@UAEPAXI@Z	00bfea08	00970610	HP26 slot witness: ??_7CAnimFilterBase@@6B@ slot 0 emitted by landed row 00970610 (other_spelling; target agree_std)
+add	?v01@CAnimFilterBase@@UAEXXZ	00bfea08	00970610	HP26 slot witness: ??_7CAnimFilterBase@@6B@ slot 1 emitted by landed row 00970610 (other_spelling; target agree_std)

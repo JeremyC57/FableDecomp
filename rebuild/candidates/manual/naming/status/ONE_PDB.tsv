@@ -453,6 +453,7 @@ address	set	witnessed_by_other_row	symbol
 00459abe	fablewin	y	??1CBrainDef@@UAE@XZ
 00459b53	fablewin	n	?GetSizeofClass@CPlayerInventoryDef@@UAEKXZ
 0045c64d	fablewin	y	??4?$vector@W4ECreatureGeneratorGenerateType@@V?$allocator@W4ECreatureGeneratorGenerateType@@@std@@@std@@QAEAAV01@ABV01@@Z
+0045c91d	fablewin	y	??$GFSerialiseMapBinaryOut@JKU?$less@K@std@@@@YIXAAVCDataOutputStream@@ABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z
 0045c95a	fablewin	y	??$GFSerialiseMapBinaryIn@JKU?$less@K@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@@Z
 0045d183	fablewin	y	??4?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
 0045dadb	fablewin	y	??$GFSerialiseMapBinaryIn@MW4ETargetingType@@U?$less@W4ETargetingType@@@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$map@W4ETargetingType@@MU?$less@W4ETargetingType@@@std@@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@@Z
@@ -1576,6 +1577,7 @@ address	set	witnessed_by_other_row	symbol
 0056e380	fablewin	n	?GetModeType@CSnapToPoint@NCameraModes@@UBE?AW4EMode@2@XZ
 0056e390	fablewin	n	?OnDieLeaf@CSnapToPoint@NCameraModes@@UAEXXZ
 0056e545	fablewin	y	??0CSliderAnimator@@QAE@PAVCComponent@NUISystem@@MMMM@Z
+00578a8d	fablewin	y	?ReleaseData@?$CCountedPointer@VCComponentContainer@NUISystem@@@@QAEXXZ
 0057953e	fablewin	y	?push_front@?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAEXABVCSliderAnimator@@@Z
 0057955a	fablewin	y	?push_back@?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@QAEXABVCSliderAnimator@@@Z
 00579842	fablewin	y	??0?$map@W4EHeroAbility@@PAVCComponent@NUISystem@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ

@@ -1,0 +1,2 @@
+question	rows blocked
+R1 "if possible" for a base class: engine/CAIStateGroup_CreatureUseCoverBase.h gains FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_CTOR_DECL, declaring the default ctor both PDBs mark compiler-generated, because the VIRTUAL_MODEL models its CIntelligentPointer / vector members as raw bytes and the implicit ctor would otherwise inline (retail calls 0x00902FB9 out of line). Accept as the GoToPub / ApprenticeHero precedent, or require a typed-member model?	009033a4 009033e4 009034b5

@@ -1,0 +1,2 @@
+00970610 4 0128d324:dword(.rdata) 0128d4ec:dword(.rdata) 0128d554:dword(.rdata) 0128d654:dword(.rdata)
+00902f71 4 00902fa0:call 009031fd:call 009033cb:call 0090340b:call

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+009025c7   RELOCATION_MATCH PASS   Alloc
+00901dc5   RELOCATION_MATCH PASS   Alloc
+00902777   RELOCATION_MATCH PASS   Alloc
+
+WINS: 3
+  009025c7 RELOCATION_MATCH CAIStateGroup_GameMaster::?Alloc@CAIStateGroup_GameMaster@@SIPAVCAIStateGroupBase@@XZ
+  00901dc5 RELOCATION_MATCH CAIStateGroup_SkillPractice::?Alloc@CAIStateGroup_SkillPractice@@SIPAVCAIStateGroupBase@@XZ
+  00902777 RELOCATION_MATCH CAIStateGroup_MazeTutorialBattleTeleport::?Alloc@CAIStateGroup_MazeTutorialBattleTeleport@@SIPAVCAIStateGroupBase@@XZ

@@ -1,8 +1,16 @@
 // CAIStateGroup_AvoidRegionExit::IsRunnable() -- recover the live entrance position unless walk-to-marker disallows it.
+// Leaf: ?IsRunnable@CAIStateGroup_AvoidRegionExit@@UAE_NXZ
+// Naming (agent BEH59 rS2, 2026-12-07): respelt from the made-up stand-in ?IsRunnable@CAvoidStateView@@QAE_NXZ to the PDB ?IsRunnable@CAIStateGroup_AvoidRegionExit@@UAE_NXZ
+//   (Ego_r + FableWin; public virtual), as the AvoidRegionExit vftable 0x0128AFC0 binds it at slot 11. The row-local CAvoidStateView goes: the class is the shared
+//   header's FABLE_RETAIL_CAISTATEGROUP_AVOIDREGIONEXIT_VIRTUAL_MODEL (the landed sibling Initialise 0x0092BC50's) over the polymorphic retail CAIStateGroupBase;
+//   its Position is the header's Position_X/Y/Z, assigned as one C3DVector. Bytes unchanged.
 // Plan phase 5 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: the local map's pointer members First/Last are the header CArray base's begin() / end() (STLport vector start +0 / finish +4) re-padded by-value maps +8.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Grade: RELOCATION_MATCH -- compiler-generated vector assignment preserves the retail shared destination-address adjustment (207 bytes).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUP_AVOIDREGIONEXIT_VIRTUAL_MODEL
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CAIBrain.h"
 #include "engine/CThingAICreature.h"
@@ -82,8 +90,7 @@ struct CTCAvoidRegionExit {   // NF301: was the view stand-in CTCAvoidRegionExit
  unsigned char _base[0xc]; CIntelligentPointer<CThingAICreature> EntranceMarker;
  C3DVector GetPosition(); // 0092BD80
 };
-struct CAvoidStateView : CAIStateGroupBase { C3DVector Position; bool IsRunnable(); };
-bool CAvoidStateView::IsRunnable() {
+bool CAIStateGroup_AvoidRegionExit::IsRunnable() {
  CRetailThingView* creature=ThingView(PBrain->Creature);
  if(creature->HasTC(0xaa)) {
   CTCWalkToMarkerView* walk=(CTCWalkToMarkerView*)creature->GetTC(0xaa);
@@ -92,7 +99,7 @@ bool CAvoidStateView::IsRunnable() {
  if(creature->HasTC(0x105)) {
   CTCAvoidRegionExit* avoid=(CTCAvoidRegionExit*)creature->GetTC(0x105);
   if(avoid->EntranceMarker.GetPItem() && !ThingView(avoid->EntranceMarker.GetPItem())->Dead) {
-   Position=avoid->GetPosition();
+   *(C3DVector*)&Position_X=avoid->GetPosition();
    return true;
   }
  }

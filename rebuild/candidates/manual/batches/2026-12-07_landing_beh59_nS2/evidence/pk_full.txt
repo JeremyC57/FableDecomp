@@ -1,0 +1,17 @@
+== 00901e45
+# leaf ?Alloc@CAIStateGroup_AvoidRegionExit@@SIPAVCAIStateGroupBase@@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+EQ	EQ	008fe8f0	c	pickany	18	18	n	n	??0CAIStateGroup_AvoidRegionExit@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCAIStateGroup_AvoidRegionExit@@UAEPAXI@Z
+== 009027bf
+# leaf ?Alloc@CAIStateGroup_MazeTutorialBattleUseShield@@SIPAVCAIStateGroupBase@@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	00900720	a,a2,b	pickany	36	36	y	y	??0CAIStateGroup_MazeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CAIStateGroup_MazeBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCAIStateGroup_MazeBase@@UAEPAXI@Z
+EQ	EQ	0090088f	c	pickany	18	18	n	n	??0CAIStateGroup_MazeTutorialBattleUseShield@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCAIStateGroup_MazeTutorialBattleUseShield@@UAEPAXI@Z

@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0092bcb0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0092bcb0   WARN SHARED_HEADER_AVAILABLE CTCAvoidRegionExit (engine/CTCAvoidRegionExit.h)
+0092bcb0   HEADER_POLICY    -      IsRunnable
+00954cd0   WARN SHARED_HEADER_AVAILABLE CWhisperBattleDef (engine/CWhisperBattleDef.h)
+00954cd0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00954cd0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00954cd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00954cd0   WARN SHARED_HEADER_AVAILABLE CTCBoss (engine/CTCBoss.h)
+00954cd0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00954cd0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00954cd0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00954cd0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00954cd0   HEADER_POLICY    -      IsRunnable
+
+WINS: 0

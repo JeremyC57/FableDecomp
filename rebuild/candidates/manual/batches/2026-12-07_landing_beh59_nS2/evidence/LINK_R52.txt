@@ -1,0 +1,9 @@
+== L_00901e45 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00901e45.obj : error LNK2005: "public: __thiscall CAIStateGroup_AvoidRegionExit::CAIStateGroup_AvoidRegionExit(void)" (??0CAIStateGroup_AvoidRegionExit@@QAE@XZ) already defined in 008fe8f0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 17
+== L_009027bf (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+009027bf.obj : error LNK2005: "public: __thiscall CAIStateGroup_MazeBase::CAIStateGroup_MazeBase(void)" (??0CAIStateGroup_MazeBase@@QAE@XZ) already defined in 00900720.obj
+009027bf.obj : error LNK2005: "public: __thiscall CAIStateGroup_MazeTutorialBattleUseShield::CAIStateGroup_MazeTutorialBattleUseShield(void)" (??0CAIStateGroup_MazeTutorialBattleUseShield@@QAE@XZ) already defined in 0090088f.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 26

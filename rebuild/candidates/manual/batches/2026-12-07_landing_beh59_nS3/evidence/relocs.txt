@@ -1,0 +1,5 @@
+RELOCSYM 0090272f OK relocs ['??0CAIStateGroup_MazeBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_MazeShieldedChase@@6B@']  unreferenced_copies 12 
+RELOCSYM 009033a4 OK relocs ['??0CAIStateGroup_CreatureUseCoverBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_CreatureAdvanceInCover@@6B@']  unreferenced_copies 3 
+RELOCSYM 009033e4 OK relocs ['??0CAIStateGroup_CreatureUseCoverBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_CreatureTakeCover@@6B@']  unreferenced_copies 3 
+RELOCSYM 009034b5 OK relocs ['??0CAIStateGroup_CreatureUseCoverBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_CreatureFindCover@@6B@']  unreferenced_copies 3 
+RELOCSYM_CHECK OK

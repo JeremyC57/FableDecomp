@@ -1,0 +1,4 @@
+address	class	verdict	reason	headers
+009025c7	CAIStateGroup_GameMaster	RELOCATION_MATCH	strict headers + strict leaf, PASS; R1 implicit ctor (GoToPub ctor 0x00900173 out of line); slot 3 bound after rS1	none (engine/CAIStateGroup_GameMaster.h unchanged)
+00901dc5	CAIStateGroup_SkillPractice	RELOCATION_MATCH	strict headers + strict leaf, PASS; no-header in-row class on engine/CAIStateGroup_ApprenticeHero.h; R1 implicit ctor (ApprenticeHero ctor 0x008FE862 out of line); slot 14 bound after rS1	none
+00902777	CAIStateGroup_MazeTutorialBattleTeleport	RELOCATION_MATCH	strict headers + strict leaf, PASS; R1 implicit ctor (MazeBase ctor 0x00900720 out of line); slot 1 bound after rS1	engine/CAIStateGroup_MazeTutorialBattleTeleport.h (add-only VIRTUAL_MODEL opt-in)

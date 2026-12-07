@@ -1,4 +1,10 @@
 // CAIStateGroup_CreatureUseCoverBase::OnActivate() -- cache whether the creature has the dive-for-cover and both jump-out anims, say the combat dialogue's take-cover speech and reset the found-position count
+// Leaf: ?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ
+// Naming (agent BEH59 rS3, 2026-12-07): respelt from the made-up stand-in ?OnActivate@CAIStateGroupCreatureUseCoverBaseMethods@@QAEXXZ to the PDB
+//   ?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ (Ego_r + FableWin; protected virtual), as the AdvanceInCover / TakeCover / FindCover vftables bind it at slot 2.
+//   The class is the shared header's FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_VIRTUAL_MODEL over ENEMYCREATUREBASE_VIRTUAL_MODEL and the polymorphic retail
+//   CAIStateGroupBase (GetWorld: its GOTOBED_WORLD declaration; the landed Cover rows' preamble); the row-local flat base and the _Methods stand-in go, their getters kept
+//   as a forceinline view (no symbol).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00970610, length 336 bytes.
 // Callees: CCharString(const char*, long) @ 0x0099EBF0 / ~CCharString @ 0x0099EAE0, CThingCreatureBase::HasAnim @ 0x00662C70,
 //          CAIStateGroupBase::GetWorld @ 0x008FCFC0, CombatDialogueManager::SaySpeech @ 0x008AFC40.
@@ -10,13 +16,15 @@
 // Layout: engine/CAIStateGroup_CreatureUseCoverBase.h; retail CWorld+0x4C PThingCombatManager, CCombatManager+0x38
 //          DialogueManager (PDB +0x40), CombatDialogueManager+0x0C PDialogueDef (PDB +0x10); +0x48 of the group is the
 //          retail found-position count (PDB places ValidPositionsFound at +0x4C).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAISTATEGROUP_ENEMYCREATUREBASE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_VIRTUAL_MODEL
 #include "engine/CAIStateGroup_CreatureUseCoverBase.h"
 
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
+// CCharString: the shared fable_string.h class the retail CAIStateGroupBase branch includes (ctor 0x0099EBF0, dtor 0x0099EAE0).
 class CAnimFilterBase { public:                                // vtable 0x0122FFCC
     virtual ~CAnimFilterBase() { }
     virtual void v01();
@@ -58,26 +66,22 @@ class CAIBrain { public:
     CThingCreatureBase* PCreature;                      // +0x18
 };
 
-class CAIStateGroupBase { protected:   // engine/CAIStateGroupBase.h flattens the vptr: the getter only
-    CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
-};
-struct CAIStateGroupCreatureUseCoverBaseMethods : public CAIStateGroupBase, CAIStateGroup_CreatureUseCoverBase {
-    CAIBrain* Brain() const { return *(CAIBrain* const*)_pad_0x04; }
+struct CUseCoverView : CAIStateGroup_CreatureUseCoverBase {   // row-local getter view (forceinline only, no symbol): the former _Methods stand-in's getters
+    CAIBrain* Brain() const { return PBrain; }
     CThingCreatureBase* GetCreature() const { return Brain()->PCreature; }
     bool CreatureHasAnim(const CCharString& name, const CAnimFilterBase& filter) const { return GetCreature()->HasAnim(name, filter); }
-    void OnActivate();
 };
 
-void CAIStateGroupCreatureUseCoverBaseMethods::OnActivate()
+void CAIStateGroup_CreatureUseCoverBase::OnActivate()
 {
-    HasDiveAnim = CreatureHasAnim("DIVE_FOR_COVER", CAnimFilterAnyGroup());
-    HasJumpOutAnims = CreatureHasAnim("JUMP_OUT_LEFT", CAnimFilterAnyGroup()) && CreatureHasAnim("JUMP_OUT_RIGHT", CAnimFilterAnyGroup());
+    HasDiveAnim = ((CUseCoverView*)this)->CreatureHasAnim("DIVE_FOR_COVER", CAnimFilterAnyGroup());
+    HasJumpOutAnims = ((CUseCoverView*)this)->CreatureHasAnim("JUMP_OUT_LEFT", CAnimFilterAnyGroup()) && ((CUseCoverView*)this)->CreatureHasAnim("JUMP_OUT_RIGHT", CAnimFilterAnyGroup());
     unsigned long speechGroup;
     {
         CDefPointer<CCombatDialogueDef> def(GetWorld().PThingCombatManager->DialogueManager.PDialogueDef.Object);
         speechGroup = def->TakeCoverSpeechGroup;
     }
-    CThingCreatureBase* creature = GetCreature();
+    CThingCreatureBase* creature = ((CUseCoverView*)this)->GetCreature();
     CWorld* world = &GetWorld();
     world->PThingCombatManager->DialogueManager.SaySpeech(*creature, speechGroup);
     ValidPositionsFound = 0;                            // +0x48 (retail STLport 4.6 header)

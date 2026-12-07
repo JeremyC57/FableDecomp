@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+add	?GetStateGroupType@CAIStateGroup_MazeTutorialBattleUseShield@@UBE?AW4EAIStateGroupType@@XZ	009008a1	009027bf	HP26 slot witness: ??_7CAIStateGroup_MazeTutorialBattleUseShield@@6B@ slot 8 emitted by landed row 009027bf (self; target agree_pdb)
+add	?Initialise@CAIStateGroup_AvoidRegionExit@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	0092bc50	00901e45	HP26 slot witness: ??_7CAIStateGroup_AvoidRegionExit@@6B@ slot 1 emitted by landed row 00901e45 (self; target agree_pdb)
+add	?Update@CAIStateGroup_AvoidRegionExit@@UAEXXZ	0092bc60	00901e45	HP26 slot witness: ??_7CAIStateGroup_AvoidRegionExit@@6B@ slot 12 emitted by landed row 00901e45 (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_AvoidRegionExit@@UAE_NXZ	0092bcb0	00901e45	HP26 slot witness: ??_7CAIStateGroup_AvoidRegionExit@@6B@ slot 11 emitted by landed row 00901e45 (self; target agree_pdb)
+add	?Initialise@CAIStateGroup_MazeTutorialBattleUseShield@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00954080	009027bf	HP26 slot witness: ??_7CAIStateGroup_MazeTutorialBattleUseShield@@6B@ slot 1 emitted by landed row 009027bf (self; target agree_pdb)
+add	?OnReplace@CAIStateGroup_MazeBase@@UAEXXZ	009540c0	009027bf	HP26 slot witness: ??_7CAIStateGroup_MazeBase@@6B@ slot 10 emitted by landed row 009027bf (self; target agree_pdb)
+add	?OnActivate@CAIStateGroup_MazeBase@@UAEXXZ	009540f0	009027bf	HP26 slot witness: ??_7CAIStateGroup_MazeBase@@6B@ slot 2 emitted by landed row 009027bf (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_MazeTutorialBattleUseShield@@UAE_NXZ	00954cd0	009027bf	HP26 slot witness: ??_7CAIStateGroup_MazeTutorialBattleUseShield@@6B@ slot 11 emitted by landed row 009027bf (self; target agree_pdb)
+add	?Update@CAIStateGroup_MazeTutorialBattleUseShield@@UAEXXZ	00956460	009027bf	HP26 slot witness: ??_7CAIStateGroup_MazeTutorialBattleUseShield@@6B@ slot 12 emitted by landed row 009027bf (self; target agree_pdb)

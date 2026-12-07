@@ -1,4 +1,8 @@
 // CAIStateGroup_CreatureUseCoverBase::~CAIStateGroup_CreatureUseCoverBase()
+// Leaf: ??1CAIStateGroup_CreatureUseCoverBase@@MAE@XZ
+// Naming (agent BEH59 rS3, 2026-12-07): respelt from the made-up public ??1CAIStateGroup_CreatureUseCoverBase@@UAE@XZ to the PDB protected
+//   ??1CAIStateGroup_CreatureUseCoverBase@@MAE@XZ (Ego_r + FableWin), the spelling engine/CAIStateGroup_CreatureUseCoverBase.h's VIRTUAL_MODEL declares and the
+//   Cover Allocs' ??_G copies (run nS3) call. Access only (R522-7, R57-3). Bytes unchanged.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00902F71, length 33 bytes.
 // Callees: the cover-list vector destructor @ 0x004406D0 on CoverList (+0x28), CBaseIntelligent
 // Pointer::~CBaseIntelligentPointer @ 0x00A01C10 on PCoverThing (+0x1f), then the
@@ -37,6 +41,7 @@ struct CAIStateGroup_CreatureUseCoverBase : CAIStateGroup_EnemyCreatureBase {   
     CIntelligentPointer PCoverThing;        // +0x1f
     unsigned char _pad_0x27;                // +0x27
     CThingPointerVector CoverList;          // +0x28
+protected:
     ~CAIStateGroup_CreatureUseCoverBase();
 };
 #pragma pack(pop)

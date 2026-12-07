@@ -1,0 +1,5 @@
+address	module	name	length
+0090272f	CAIStateGroup_MazeShieldedChase	Alloc	36
+009033a4	CAIStateGroup_CreatureAdvanceInCover	Alloc	36
+009033e4	CAIStateGroup_CreatureTakeCover	Alloc	36
+009034b5	CAIStateGroup_CreatureFindCover	Alloc	36

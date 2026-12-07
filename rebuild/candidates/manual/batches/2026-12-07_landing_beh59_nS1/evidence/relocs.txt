@@ -1,0 +1,4 @@
+RELOCSYM 009025c7 OK relocs ['??0CAIStateGroup_GoToPub@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_GameMaster@@6B@']  unreferenced_copies 9 
+RELOCSYM 00901dc5 OK relocs ['??0CAIStateGroup_ApprenticeHero@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_SkillPractice@@6B@']  unreferenced_copies 5 
+RELOCSYM 00902777 OK relocs ['??0CAIStateGroup_MazeBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_MazeTutorialBattleTeleport@@6B@']  unreferenced_copies 13 
+RELOCSYM_CHECK OK

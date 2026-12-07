@@ -1,0 +1,14 @@
+== L_009025c7 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+009025c7.obj : error LNK2005: "public: __thiscall CAIStateGroup_GameMaster::CAIStateGroup_GameMaster(void)" (??0CAIStateGroup_GameMaster@@QAE@XZ) already defined in 0090032f.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 21
+== L_00901dc5 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+008fe862.obj : error LNK2005: "public: __thiscall CAIStateGroup_ApprenticeHero::CAIStateGroup_ApprenticeHero(void)" (??0CAIStateGroup_ApprenticeHero@@QAE@XZ) already defined in 008fd288.obj
+00901dc5.obj : error LNK2005: "public: __thiscall CAIStateGroup_SkillPractice::CAIStateGroup_SkillPractice(void)" (??0CAIStateGroup_SkillPractice@@QAE@XZ) already defined in 008fe8a6.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 17
+== L_00902777 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00902777.obj : error LNK2005: "public: __thiscall CAIStateGroup_MazeBase::CAIStateGroup_MazeBase(void)" (??0CAIStateGroup_MazeBase@@QAE@XZ) already defined in 00900720.obj
+00902777.obj : error LNK2005: "public: __thiscall CAIStateGroup_MazeTutorialBattleTeleport::CAIStateGroup_MazeTutorialBattleTeleport(void)" (??0CAIStateGroup_MazeTutorialBattleTeleport@@QAE@XZ) already defined in 0090082b.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 28

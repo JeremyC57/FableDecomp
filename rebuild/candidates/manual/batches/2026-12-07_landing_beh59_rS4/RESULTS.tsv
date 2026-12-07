@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0091e480	ACCEPT	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods@@QAE_NXZ	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	agent BEH59 rS4: vftable slot 15 of CAIStateGroup_HoverAttackUnlessTargetIsFleeing (0x0128C694) respelt from the made-up stand-in class _Methods to the PDB protected virtual member, on the shared header VIRTUAL_MODEL; the helper 0x0091E270 keeps its landed stand-in binding (a stand-in kept, link-tested); RELOCATION_MATCH + PASS strict leaf; retail references: 1 vftable dword

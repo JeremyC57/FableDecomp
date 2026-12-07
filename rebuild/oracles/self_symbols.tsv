@@ -15959,7 +15959,7 @@ address	symbol	status	leaf_given
 00902d57	?GetStateGroupType@CAIStateGroup_SummonerCharge@@UBE?AW4EAIStateGroupType@@XZ	MATCH	?GetStateGroupType@CAIStateGroup_SummonerCharge@@UBE?AW4EAIStateGroupType@@XZ
 00902ed3	?CAIStateGroup_SummonerLightningAttack_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00902f2d	?CAIStateGroup_SummonerCharge_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00902f71	??1CAIStateGroup_CreatureUseCoverBase@@UAE@XZ	RELOCATION_MATCH	??1CAIStateGroup_CreatureUseCoverBase@
+00902f71	??1CAIStateGroup_CreatureUseCoverBase@@MAE@XZ	RELOCATION_MATCH	??1CAIStateGroup_CreatureUseCoverBase@@MAE@XZ
 00902f92	?IsTimingCritical@CAIStateGroup_CreatureUseCoverBase@@UBE_NXZ	MATCH	?IsTimingCritical@CAIStateGroup_CreatureUseCoverBase@@UBE_NXZ
 00902f96	?GetStateGroupType@CAIStateGroup_CreatureUseCoverBase@@MBE?AW4EAIStateGroupType@@XZ	MATCH	?GetStateGroupType@CAIStateGroup_CreatureUseCoverBase@@MBE?AW4EAIStateGroupType@@XZ
 00902f9a	?ProcessCoverThingList@CAIStateGroup_CreatureUseCoverBase@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	MATCH	ProcessCoverThingList
@@ -16313,7 +16313,7 @@ address	symbol	status	leaf_given
 0091d850	?Cleanup@CAIStateGroup_EnemyCreatureBase@@UAEXXZ	RELOCATION_MATCH	Cleanup
 0091db50	?GetEnemy@CAIStateGroup_EnemyCreatureBase@@QAEPAVCThing@@XZ	RELOCATION_MATCH	GetEnemy
 0091dd30	?IsRunnable@CAIStateGroup_EnemyCreatureBase@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
-0091e480	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods@@QAE_NXZ	RELOCATION_MATCH	IsRunnableLeaf
+0091e480	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	RELOCATION_MATCH	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ
 0091e4a0	?IsRunnable@CAIStateGroup_MinionLeaveRegion@@MAE_NXZ	MATCH	?IsRunnable@CAIStateGroup_MinionLeaveRegion@@MAE_NXZ
 0091e4b0	?Update@CAIStateGroup_MinionLeaveRegion_Adapter@@QAEXXZ	RELOCATION_MATCH	Update
 0091e660	??$GetAllThings@VCThing@@U?$CResultVector@PAVCThing@@@@UCThingFilter_HasEitherTC@@@CThingSearchToolsMethods@@QAEXABUCThingFilter_HasEitherTC@@AAU?$CResultVector@PAVCThing@@@@@Z	RELOCATION_MATCH	GetAllThings
@@ -16485,11 +16485,11 @@ address	symbol	status	leaf_given
 0092b260	?end@?$list@USListElement_0092b260@@@@QAE?AU?$_List_iterator@USListElement_0092b260@@@@XZ	MATCH	end
 0092b2b0	?size@?$list@USListElement_0092b2b0@@@@QBEJXZ	MATCH	size
 0092b360	?IsRunnable@CAIStateGroup_SkillPractice@@MAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_SkillPractice@@MAE_NXZ
-0092b3e0	?PracticeSkills@CAIStateGroup_SkillPractice@@QAE_NXZ	RELOCATION_MATCH	PracticeSkills
+0092b3e0	?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ	RELOCATION_MATCH	?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ
 0092b800	?IsRunnable@CAIStateGroup_OnHeroPush@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
 0092bc50	?Initialise@CAIStateGroup_AvoidRegionExit@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	Initialise
 0092bc60	?Update@CAIStateGroup_AvoidRegionExit@@UAEXXZ	RELOCATION_MATCH	Update
-0092bcb0	?IsRunnable@CAvoidStateView@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
+0092bcb0	?IsRunnable@CAIStateGroup_AvoidRegionExit@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_AvoidRegionExit@@UAE_NXZ
 0092bf30	?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MinionWander@@UAE_NXZ
 0092c070	?Update@CAIStateGroup_MinionWander@@UAEXXZ	RELOCATION_MATCH	Update
 0092c2e0	??1CAggregate_0092c2e0@@QAE@XZ	RELOCATION_MATCH	??1CAggregate_0092c2e0@
@@ -16801,7 +16801,7 @@ address	symbol	status	leaf_given
 00954a20	?OnReplace@CAIStateGroup_MazeDefensiveMeleeCombat@@UAEXXZ	RELOCATION_MATCH	OnReplace
 00954b50	?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ
 00954c60	?FindHitEvent@CAIStateGroup_MazeTutorialBattleRespondToLightning@@IAE_NXZ	RELOCATION_MATCH	?FindHitEvent@CAIStateGroup_MazeTutorialBattleRespondToLightning@@IAE_NXZ
-00954cd0	?IsRunnable@CAIStateGroupMazeTutorialBattleUseShieldMethods@@QAE_NXZ	RELOCATION_MATCH	IsRunnable
+00954cd0	?IsRunnable@CAIStateGroup_MazeTutorialBattleUseShield@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MazeTutorialBattleUseShield@@UAE_NXZ
 00954e30	?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ
 009564f0	?Release@?$CDefPointer@$$CBVCWhisperBattleDef@@@@QAEXXZ	MATCH	?Release@?$CDefPointer@$$CBVCWhisperBattleDef@@@@QAEXXZ
 00956520	??1?$CDefPointer@$$CBVCWhisperBattleDef@@@@QAE@XZ	MATCH	??1?$CDefPointer@$$CBVCWhisperBattleDef@@@@QAE@XZ
@@ -17037,7 +17037,7 @@ address	symbol	status	leaf_given
 00970530	?Clone@CCreatureAction_SummonerChargeSuccess@@QAEPAVCCombatActionBase@@XZ	RELOCATION_MATCH	Clone
 009705d0	?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
 00970600	?Init@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	MATCH	?Init@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ
-00970610	?OnActivate@CAIStateGroupCreatureUseCoverBaseMethods@@QAEXXZ	RELOCATION_MATCH	OnActivate
+00970610	?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	RELOCATION_MATCH	?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ
 00970760	?IsLowCover@CAIStateGroup_CreatureUseCoverBase_Methods@@QAE_NPAUCThingCalls@@@Z	RELOCATION_MATCH	IsLowCover
 00970790	?CanSeeTarget@CAIStateGroup_CreatureUseCoverBase@@IAE_NXZ	RELOCATION_MATCH	?CanSeeTarget@CAIStateGroup_CreatureUseCoverBase@@IAE_NXZ
 009708a0	?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@IAEXPBVCThing@@@Z	RELOCATION_MATCH	?RemoveThingFromCoverList@CAIStateGroup_CreatureUseCoverBase@@IAEXPBVCThing@@@Z
@@ -29428,3 +29428,15 @@ address	symbol	status	leaf_given
 005a45f6	?ConstructSellActionsList@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z	RELOCATION_MATCH	?ConstructSellActionsList@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z
 005a731f	?ConstructSellActionsListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z	RELOCATION_MATCH	?ConstructSellActionsListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NUISystem@@JJ_N@Z
 00570332	?AddAbilityToList@CTCInventoryExperience@@AAEXW4EHeroAbility@@PAVCList@NUISystem@@_N@Z	RELOCATION_MATCH	?AddAbilityToList@CTCInventoryExperience@@AAEXW4EHeroAbility@@PAVCList@NUISystem@@_N@Z
+0094c850	?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ	RELOCATION_MATCH	?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ
+00953fe0	?Initialise@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	RELOCATION_MATCH	?Initialise@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+009025c7	?Alloc@CAIStateGroup_GameMaster@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_GameMaster@@SIPAVCAIStateGroupBase@@XZ
+00901dc5	?Alloc@CAIStateGroup_SkillPractice@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_SkillPractice@@SIPAVCAIStateGroupBase@@XZ
+00902777	?Alloc@CAIStateGroup_MazeTutorialBattleTeleport@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MazeTutorialBattleTeleport@@SIPAVCAIStateGroupBase@@XZ
+00901e45	?Alloc@CAIStateGroup_AvoidRegionExit@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_AvoidRegionExit@@SIPAVCAIStateGroupBase@@XZ
+009027bf	?Alloc@CAIStateGroup_MazeTutorialBattleUseShield@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MazeTutorialBattleUseShield@@SIPAVCAIStateGroupBase@@XZ
+0090272f	?Alloc@CAIStateGroup_MazeShieldedChase@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MazeShieldedChase@@SIPAVCAIStateGroupBase@@XZ
+009033a4	?Alloc@CAIStateGroup_CreatureAdvanceInCover@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_CreatureAdvanceInCover@@SIPAVCAIStateGroupBase@@XZ
+009033e4	?Alloc@CAIStateGroup_CreatureTakeCover@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_CreatureTakeCover@@SIPAVCAIStateGroupBase@@XZ
+009034b5	?Alloc@CAIStateGroup_CreatureFindCover@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_CreatureFindCover@@SIPAVCAIStateGroupBase@@XZ
+009029a2	?Alloc@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@SIPAVCAIStateGroupBase@@XZ

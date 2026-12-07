@@ -1,4 +1,8 @@
 // CAIStateGroup_SkillPractice::PracticeSkills() -- practise on a training dummy: without a dummy just idle (true); otherwise pick the practice animations for the dummy type (0 strike, 1 bow load/release, 2 spells; strike and bow unsheathe the weapon), walk to the dummy and repeat 5..14 times: look at the dummy, play the practice (bow: aim then fire; else one or two combat animations), and for strike/spell dummies sometimes wander off and walk back; any failure ends the practice (false); strike/bow sheathe again
+// Leaf: ?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ
+// Naming (agent BEH59 rS1, 2026-12-07): respelt from the made-up ?PracticeSkills@CAIStateGroup_SkillPractice@@QAE_NXZ to the PDB
+//   ?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ (Ego_r + FableWin): protected virtual, as the SkillPractice vftable 0x0128AF1C binds it at slot 14
+//   (Update 0x0092B3A0 calls it through the table). Access and `virtual` only in this row-local model (R522-7, R57-3). Bytes unchanged.
 // Grade: RELOCATION_MATCH (retry A 11a) -- the second world-seed random is a __forceinline Random() without named temporaries (seed*0x24A1+0x24DF stored, then *seed = GFROR13(*seed)); the first is written out with a named `long count = *seed % 10;` so the +5 is a lea into the repetitions register
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0092B3E0, length 932 bytes (+ int3 padding), plain `ret`.
 // Callees: GetDummy @ 0x0092A0C0, AIAction_DoNothing @ 0x0097E200, CCharString(const char*, long) @ 0x0099EBF0 /
@@ -102,7 +106,8 @@ struct CAIStateGroup_SkillPractice : CAIStateGroupBase {
     bool GetDummy();                            // 0x0092A0C0
     bool MoveToAppropriateDummy();              // 0x0092A220
     bool IsDummyTypeLegal(long type);           // 0x00929F70
-    bool PracticeSkills();
+protected:
+    virtual bool PracticeSkills();
 };
 
 bool CAIStateGroup_SkillPractice::PracticeSkills()

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note	reason
+add	??_ECAIStateGroup_MazeBase@@UAEPAXI@Z	00900744	009027bf	HP26 slot witness: ??_7CAIStateGroup_MazeBase@@6B@ slot 0 emitted by landed row 009027bf (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_MazeTutorialBattleUseShield@@UAEPAXI@Z	009008a5	009027bf	HP26 slot witness: ??_7CAIStateGroup_MazeTutorialBattleUseShield@@6B@ slot 0 emitted by landed row 009027bf (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_AvoidRegionExit@@UAEPAXI@Z	00901e69	00901e45	HP26 slot witness: ??_7CAIStateGroup_AvoidRegionExit@@6B@ slot 0 emitted by landed row 00901e45 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed

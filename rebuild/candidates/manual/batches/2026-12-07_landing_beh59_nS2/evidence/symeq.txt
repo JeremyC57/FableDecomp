@@ -1,0 +1,13 @@
+== ??0CAIStateGroup_AvoidRegionExit@@QAE@XZ
+119e512cabdb insns=7 00901e45.obj
+119e512cabdb insns=7 008fe8f0.obj
+== ??0CAIStateGroup_MazeTutorialBattleUseShield@@QAE@XZ
+92cfe7f44734 insns=7 009027bf.obj
+5a20c4bc7e19 insns=7 0090088f.obj
+== ??0CAIStateGroup_MazeBase@@QAE@XZ
+e032c7314575 insns=13 009027bf.obj
+e032c7314575 insns=13 00900720.obj
+== ??1CAIStateGroupBase@@UAE@XZ
+47afe92e50c9 insns=7 00901e45.obj
+47afe92e50c9 insns=7 009027bf.obj
+47afe92e50c9 insns=7 008fd288.obj

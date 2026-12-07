@@ -1,4 +1,9 @@
 // CAIStateGroup_MazeTutorialBattleUseShield::IsRunnable() -- in boss phase 2, with a live combat target, runnable once 8 seconds have passed since the last shield: restamp the frame, fetch the whisper battle def and latch the target
+// Leaf: ?IsRunnable@CAIStateGroup_MazeTutorialBattleUseShield@@UAE_NXZ
+// Naming (agent BEH59 rS2, 2026-12-07): respelt from the made-up stand-in ?IsRunnable@CAIStateGroupMazeTutorialBattleUseShieldMethods@@QAE_NXZ to the PDB
+//   ?IsRunnable@CAIStateGroup_MazeTutorialBattleUseShield@@UAE_NXZ (Ego_r + FableWin; public virtual), as the UseShield vftable 0x0128C350 binds it at slot 11. The class is the
+//   shared header's FABLE_RETAIL_CAISTATEGROUP_MAZETUTORIALBATTLEUSESHIELD_VIRTUAL_MODEL over FABLE_RETAIL_CAISTATEGROUP_MAZEBASE_VIRTUAL_MODEL and the polymorphic retail
+//   CAIStateGroupBase (GetWorld: its GOTOBED_WORLD declaration); the row-local flat base and the _Methods stand-in go, their three getters kept as a forceinline view.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Naming wave 18: the global stand-in FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -15,6 +20,11 @@
 // Layout: engine/CAIStateGroup_MazeTutorialBattleUseShield.h (FrameOfLastShield +0x20); the target intelligent pointer
 //          at +0x14 as in the landed sibling 0x00954B50; PBrain is the first dword at +0x04.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAISTATEGROUP_MAZEBASE_VIRTUAL_MODEL
+#define FABLE_RETAIL_CAISTATEGROUP_MAZETUTORIALBATTLEUSESHIELD_VIRTUAL_MODEL
 #include "engine/CAIStateGroup_MazeTutorialBattleUseShield.h"
 
 class CTCBase;
@@ -127,31 +137,27 @@ class CAIBrain { public:
     CThing* PCreature;                          // +0x18
 };
 
-class CAIStateGroupBase { protected:   // engine/CAIStateGroupBase.h flattens the vptr: the getter only
-    CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
-};
-struct CAIStateGroupMazeTutorialBattleUseShieldMethods : public CAIStateGroupBase, CAIStateGroup_MazeTutorialBattleUseShield {
-    CAIBrain* Brain() const { return *(CAIBrain* const*)_pad_0x04; }
+struct CUseShieldView : CAIStateGroup_MazeTutorialBattleUseShield {   // row-local getter view (forceinline only, no symbol): the former _Methods stand-in's getters
+    CAIBrain* Brain() const { return PBrain; }
     CThing* GetCreature() const { return Brain()->PCreature; }
-    CIntelligentPointer<CThing>& PTarget() { return *(CIntelligentPointer<CThing>*)_pad_0x14; }
-    bool IsRunnable();
+    CIntelligentPointer<CThing>& PTarget() { return *(CIntelligentPointer<CThing>*)PTargetThing; }
 };
 
-bool CAIStateGroupMazeTutorialBattleUseShieldMethods::IsRunnable()
+bool CAIStateGroup_MazeTutorialBattleUseShield::IsRunnable()
 {
     CTCBoss* boss;
-    GetCreature()->GetInterface(&boss, 0xad);
+    ((CUseShieldView*)this)->GetCreature()->GetInterface(&boss, 0xad);
     if (boss->GetBossPhase() == 2) {
         CTCEnemyTracker* tracker;
-        ((const CThing*)GetCreature())->GetInterface(&tracker, 8);
+        ((const CThing*)((CUseShieldView*)this)->GetCreature())->GetInterface(&tracker, 8);
         CThing* target = tracker->GetTarget();
         if (target && !(target->m_flags91 & 1)) {
             float elapsed = (float)(GetWorld().GetFrame() - FrameOfLastShield);
             if (elapsed > (float)CMainGameComponent::GetConstantFPS() * 8.0f) {
             FrameOfLastShield = GetWorld().GetFrame();
             CDefPointer<CWhisperBattleDef> def;
-            GetCreature()->PDef->GetSubDef(&def);
-            PTarget() = CIntelligentPointer<CThing>(target);
+            ((CUseShieldView*)this)->GetCreature()->PDef->GetSubDef(&def);
+            ((CUseShieldView*)this)->PTarget() = CIntelligentPointer<CThing>(target);
             if (def.Object)
                 def.Object->Release();
             return true;

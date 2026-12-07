@@ -1,0 +1,3 @@
+RELOCSYM 00901e45 OK relocs ['??0CAIStateGroupBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_AvoidRegionExit@@6B@']  unreferenced_copies 4 
+RELOCSYM 009027bf OK relocs ['??0CAIStateGroup_MazeBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_MazeTutorialBattleUseShield@@6B@']  unreferenced_copies 12 
+RELOCSYM_CHECK OK

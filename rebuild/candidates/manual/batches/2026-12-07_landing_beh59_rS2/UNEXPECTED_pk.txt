@@ -1,0 +1,5 @@
+post: 00954cd0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Brain@CUseShieldView@@QBEPAVCAIBrain@@XZ
+post: 00954cd0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CUseShieldView@@QBEPAVCThing@@XZ
+post: 00954cd0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PTarget@CUseShieldView@@QAEAAV?$CIntelligentPointer@VCThing@@@@XZ
+post: 0092bcb0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ
+post: 00954cd0: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	00956590	a,b	strong	48	182	y	y	?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCWhisperBattleDef@@@@@Z

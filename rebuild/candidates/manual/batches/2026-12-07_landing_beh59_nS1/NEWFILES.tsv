@@ -1,0 +1,7 @@
+address	path
+009025c7	rebuild/src/compiled/00/90/CAIStateGroupGameMaster_Alloc_009025c7.cpp
+009025c7_test	rebuild/tests/00/90/CAIStateGroupGameMaster_Alloc_009025c7_test.cpp
+00901dc5	rebuild/src/compiled/00/90/CAIStateGroupSkillPractice_Alloc_00901dc5.cpp
+00901dc5_test	rebuild/tests/00/90/CAIStateGroupSkillPractice_Alloc_00901dc5_test.cpp
+00902777	rebuild/src/compiled/00/90/CAIStateGroupMazeTutorialBattleTeleport_Alloc_00902777.cpp
+00902777_test	rebuild/tests/00/90/CAIStateGroupMazeTutorialBattleTeleport_Alloc_00902777_test.cpp

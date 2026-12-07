@@ -1,0 +1,5 @@
+address	class	verdict	reason	headers
+0090272f	CAIStateGroup_MazeShieldedChase	RELOCATION_MATCH	strict, PASS; R1 implicit; no respell needed (slot 12 unlanded, PDB spelling)	none
+009033a4	CAIStateGroup_CreatureAdvanceInCover	RELOCATION_MATCH	strict, PASS; slot 2 bound after rS3; base ctor declared (CTOR_DECL)	engine/CAIStateGroup_CreatureUseCoverBase.h
+009033e4	CAIStateGroup_CreatureTakeCover	RELOCATION_MATCH	as above; slot 23 unlanded, PDB spelling	engine/CAIStateGroup_CreatureUseCoverBase.h
+009034b5	CAIStateGroup_CreatureFindCover	RELOCATION_MATCH	as above; slot 23 unlanded, PDB spelling	engine/CAIStateGroup_CreatureUseCoverBase.h

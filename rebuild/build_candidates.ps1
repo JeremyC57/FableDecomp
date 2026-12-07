@@ -411596,6 +411596,76 @@ $catalog = @(
         TestSource = '00/74/NCreatureModeCModeBlock_Alloc_007427b0_test.cpp'
         PassPattern = '007427b0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '009025c7'
+        Module = 'CAIStateGroup_GameMaster'
+        Source = '00/90/CAIStateGroupGameMaster_Alloc_009025c7.cpp'
+        TestSource = '00/90/CAIStateGroupGameMaster_Alloc_009025c7_test.cpp'
+        PassPattern = '009025c7_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901dc5'
+        Module = 'CAIStateGroup_SkillPractice'
+        Source = '00/90/CAIStateGroupSkillPractice_Alloc_00901dc5.cpp'
+        TestSource = '00/90/CAIStateGroupSkillPractice_Alloc_00901dc5_test.cpp'
+        PassPattern = '00901dc5_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00902777'
+        Module = 'CAIStateGroup_MazeTutorialBattleTeleport'
+        Source = '00/90/CAIStateGroupMazeTutorialBattleTeleport_Alloc_00902777.cpp'
+        TestSource = '00/90/CAIStateGroupMazeTutorialBattleTeleport_Alloc_00902777_test.cpp'
+        PassPattern = '00902777_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00901e45'
+        Module = 'CAIStateGroup_AvoidRegionExit'
+        Source = '00/90/CAIStateGroupAvoidRegionExit_Alloc_00901e45.cpp'
+        TestSource = '00/90/CAIStateGroupAvoidRegionExit_Alloc_00901e45_test.cpp'
+        PassPattern = '00901e45_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009027bf'
+        Module = 'CAIStateGroup_MazeTutorialBattleUseShield'
+        Source = '00/90/CAIStateGroupMazeTutorialBattleUseShield_Alloc_009027bf.cpp'
+        TestSource = '00/90/CAIStateGroupMazeTutorialBattleUseShield_Alloc_009027bf_test.cpp'
+        PassPattern = '009027bf_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0090272f'
+        Module = 'CAIStateGroup_MazeShieldedChase'
+        Source = '00/90/CAIStateGroupMazeShieldedChase_Alloc_0090272f.cpp'
+        TestSource = '00/90/CAIStateGroupMazeShieldedChase_Alloc_0090272f_test.cpp'
+        PassPattern = '0090272f_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009033a4'
+        Module = 'CAIStateGroup_CreatureAdvanceInCover'
+        Source = '00/90/CAIStateGroupCreatureAdvanceInCover_Alloc_009033a4.cpp'
+        TestSource = '00/90/CAIStateGroupCreatureAdvanceInCover_Alloc_009033a4_test.cpp'
+        PassPattern = '009033a4_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009033e4'
+        Module = 'CAIStateGroup_CreatureTakeCover'
+        Source = '00/90/CAIStateGroupCreatureTakeCover_Alloc_009033e4.cpp'
+        TestSource = '00/90/CAIStateGroupCreatureTakeCover_Alloc_009033e4_test.cpp'
+        PassPattern = '009033e4_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009034b5'
+        Module = 'CAIStateGroup_CreatureFindCover'
+        Source = '00/90/CAIStateGroupCreatureFindCover_Alloc_009034b5.cpp'
+        TestSource = '00/90/CAIStateGroupCreatureFindCover_Alloc_009034b5_test.cpp'
+        PassPattern = '009034b5_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009029a2'
+        Module = 'CAIStateGroup_HoverAttackUnlessTargetIsFleeing'
+        Source = '00/90/CAIStateGroupHoverAttackUnlessTargetIsFleeing_Alloc_009029a2.cpp'
+        TestSource = '00/90/CAIStateGroupHoverAttackUnlessTargetIsFleeing_Alloc_009029a2_test.cpp'
+        PassPattern = '009029a2_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

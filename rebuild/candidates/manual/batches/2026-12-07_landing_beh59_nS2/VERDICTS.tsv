@@ -1,0 +1,3 @@
+address	class	verdict	reason	headers
+00901e45	CAIStateGroup_AvoidRegionExit	RELOCATION_MATCH	strict headers + strict leaf, PASS; R1 implicit ctor; slot 11 bound after rS2	none
+009027bf	CAIStateGroup_MazeTutorialBattleUseShield	RELOCATION_MATCH	strict headers + strict leaf, PASS; R1 implicit ctor (MazeBase ctor out of line); slot 11 bound after rS2	none

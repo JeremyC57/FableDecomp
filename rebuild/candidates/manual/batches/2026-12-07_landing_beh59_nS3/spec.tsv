@@ -1,0 +1,4 @@
+0090272f	CAIStateGroup_MazeShieldedChase	36	?Alloc@CAIStateGroup_MazeShieldedChase@@SIPAVCAIStateGroupBase@@XZ	??2@YAPAXI@Z;??0CAIStateGroup_MazeBase@@QAE@XZ;??_7CAIStateGroup_MazeShieldedChase@@6B@
+009033a4	CAIStateGroup_CreatureAdvanceInCover	36	?Alloc@CAIStateGroup_CreatureAdvanceInCover@@SIPAVCAIStateGroupBase@@XZ	??2@YAPAXI@Z;??0CAIStateGroup_CreatureUseCoverBase@@QAE@XZ;??_7CAIStateGroup_CreatureAdvanceInCover@@6B@
+009033e4	CAIStateGroup_CreatureTakeCover	36	?Alloc@CAIStateGroup_CreatureTakeCover@@SIPAVCAIStateGroupBase@@XZ	??2@YAPAXI@Z;??0CAIStateGroup_CreatureUseCoverBase@@QAE@XZ;??_7CAIStateGroup_CreatureTakeCover@@6B@
+009034b5	CAIStateGroup_CreatureFindCover	36	?Alloc@CAIStateGroup_CreatureFindCover@@SIPAVCAIStateGroupBase@@XZ	??2@YAPAXI@Z;??0CAIStateGroup_CreatureUseCoverBase@@QAE@XZ;??_7CAIStateGroup_CreatureFindCover@@6B@

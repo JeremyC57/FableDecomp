@@ -100,6 +100,15 @@ enum EScriptAIPriority;
 #pragma pack(push, 1)
 class CAIStateGroup_CreatureUseCoverBase : public CAIStateGroup_EnemyCreatureBase {
 protected:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_CREATUREUSECOVERBASE_CTOR_DECL
+    // Opt-in (agent BEH59, 2026-12-07, rows 0x009033A4 / 0x009033E4 / 0x009034B5, the three Cover Allocs): declaration only, no layout change.
+    // Both PDBs mark this default ctor compiler-generated, but this branch models the members as raw bytes (no CIntelligentPointer / vector
+    // ctors), so the implicit ctor would inline into the Allocs; retail calls it out of line at 0x00902FB9 (the landed row, self
+    // ??0CAIStateGroup_CreatureUseCoverBase@@QAE@XZ, Ego_r + FableWin). R1 "if possible": the bytes need the declaration.
+public:
+    CAIStateGroup_CreatureUseCoverBase();                                 // 0x00902FB9
+protected:
+#endif
     virtual ~CAIStateGroup_CreatureUseCoverBase();                        // slot 0 0x00902F9D ??_GCAIStateGroup_CreatureUseCoverBase@@MAEPAXI@Z
 public:
     virtual void Initialise(CAIBrain&, CThingAICreature&, long, EScriptAIPriority, const CCharString&); // slot 1 0x009705D0 ?Initialise@CAIStateGroup_CreatureUseCoverBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
@@ -131,20 +140,20 @@ public:
     long          ValidPositionsFound;                       // +0x48
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_CreatureUseCoverBase) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, HasDiveAnim) == 0x1c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, HasJumpOutAnims) == 0x1d);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, TimingCritical) == 0x1e);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, PCoverThing) == 0x1f);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, _pad_0x27) == 0x27);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, CoverList) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, FailedToFindCover) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, _pad_0x35) == 0x35);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, FailedTime) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, FailedToFindCoverAt_X) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, FailedToFindCoverAt_Y) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, FailedToFindCoverAt_Z) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_CreatureUseCoverBase, ValidPositionsFound) == 0x48);
+FABLE_STATIC_ASSERT_AT(134, sizeof(CAIStateGroup_CreatureUseCoverBase) == 0x4c);
+FABLE_STATIC_ASSERT_AT(135, offsetof(CAIStateGroup_CreatureUseCoverBase, HasDiveAnim) == 0x1c);
+FABLE_STATIC_ASSERT_AT(136, offsetof(CAIStateGroup_CreatureUseCoverBase, HasJumpOutAnims) == 0x1d);
+FABLE_STATIC_ASSERT_AT(137, offsetof(CAIStateGroup_CreatureUseCoverBase, TimingCritical) == 0x1e);
+FABLE_STATIC_ASSERT_AT(138, offsetof(CAIStateGroup_CreatureUseCoverBase, PCoverThing) == 0x1f);
+FABLE_STATIC_ASSERT_AT(139, offsetof(CAIStateGroup_CreatureUseCoverBase, _pad_0x27) == 0x27);
+FABLE_STATIC_ASSERT_AT(140, offsetof(CAIStateGroup_CreatureUseCoverBase, CoverList) == 0x28);
+FABLE_STATIC_ASSERT_AT(141, offsetof(CAIStateGroup_CreatureUseCoverBase, FailedToFindCover) == 0x34);
+FABLE_STATIC_ASSERT_AT(142, offsetof(CAIStateGroup_CreatureUseCoverBase, _pad_0x35) == 0x35);
+FABLE_STATIC_ASSERT_AT(143, offsetof(CAIStateGroup_CreatureUseCoverBase, FailedTime) == 0x38);
+FABLE_STATIC_ASSERT_AT(144, offsetof(CAIStateGroup_CreatureUseCoverBase, FailedToFindCoverAt_X) == 0x3c);
+FABLE_STATIC_ASSERT_AT(145, offsetof(CAIStateGroup_CreatureUseCoverBase, FailedToFindCoverAt_Y) == 0x40);
+FABLE_STATIC_ASSERT_AT(146, offsetof(CAIStateGroup_CreatureUseCoverBase, FailedToFindCoverAt_Z) == 0x44);
+FABLE_STATIC_ASSERT_AT(147, offsetof(CAIStateGroup_CreatureUseCoverBase, ValidPositionsFound) == 0x48);
 #else
 #pragma pack(push, 1)
 struct CAIStateGroup_CreatureUseCoverBase {
