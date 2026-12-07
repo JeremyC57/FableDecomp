@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+009032bc	CAIStateGroup_JackOfBladesStage3	RELOCATION_MATCH	strict headers + strict leaf, PASS, no WARN; R1 implicit ctor inlined (base ctor 0x00902FE8 out of line); optimize("s") scoped to the leaf (R60-1: the gained ~vector copy is EQ, symeq-identical to 31 landed copies)	engine/CAIStateGroup_JackOfBladesStage3.h (BEH60 add-only FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESSTAGE3_ALLOC_DECLS; its static assert pinned at line 15)

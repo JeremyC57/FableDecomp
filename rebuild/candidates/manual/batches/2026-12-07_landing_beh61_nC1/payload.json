@@ -1,0 +1,15 @@
+{
+ "result": {
+  "authored": [
+   {
+    "address": "00cd4a60",
+    "module": "NScript::CalextestData",
+    "name": "Alloc",
+    "source_cpp": "// NScript::CalextestData::Alloc() -- the master-script data factory: new CalextestData (operator new 0x00BFEA1A, 4 bytes) with its compiler-generated default\n//   constructor inlined: CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0 (the inline CScriptDataBase ctor's own vtable store is dead), then the\n//   CalextestData vftable 0x012C2718\n// Leaf: ?Alloc@CalextestData@NScript@@SIPAVCScriptDataBase@@XZ\n// Retail: Fable.exe @ 0x00CD4A60, 38 bytes (/O2: push esi ; push 4 ; call operator new ; mov esi,eax ; add esp,4 ; test esi,esi ; je ; mov ecx,esi ;\n//   call CBaseClassNonCopyable::CBaseClassNonCopyable ; mov dword ptr [esi],vftable ; mov eax,esi ; pop esi ; ret ; xor eax,eax ; pop esi ; ret).\n// Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CalextestData@NScript@@SIPAVCScriptDataBase@@XZ (engine/CalextestData.h declares it); sizeof 4 (header assert).\n// R1 (owner, 2026-12-06): Ego_r + FableWin mark the default ctor compiler-generated (R1_CTOR_FLAGS.tsv, landing beh2). Retail inlines it here; its out-of-line\n//   COMDAT is the landed 0x00CD4620 (??0CalextestData@NScript@@QAE@XZ, FableWin name set; this object's copy is pk_all EQ to it);\n//   the row leaves FABLE_RETAIL_NSCRIPT_DATA_CTOR undefined so the implicit ctor inlines, as the landed sibling CEmptyData::Alloc 0x00CD4AC0 does.\n//   Slots 1 / 2 (OnPersist 0x00CD4640, Init 0x00CD4650) bind after rC1.\n#include \"engine/CalextestData.h\"\n\nCScriptDataBase* FABLE_FASTCALL NScript::CalextestData::Alloc()\n{\n    return new CalextestData;\n}\n",
+    "test_cpp": "#include <cstdio>\n// Behaviour of NScript::CalextestData::Alloc: a new 4-byte object whose vftable is in place (base ctor ran), or null.\nstruct Base { int m_set; Base() : m_set(7) {} virtual ~Base() {} virtual int Kind() const { return 0; } };\nstruct D : Base { virtual int Kind() const { return 1; } };\nstatic Base* Alloc() { return new D; }\nint main()\n{\n    Base* b = Alloc();\n    if (!b || b->m_set != 7 || b->Kind() != 1) { std::printf(\"00cd4a60_TEST FAIL\\n\"); return 1; }\n    delete b;\n    std::printf(\"00cd4a60_TEST PASS\\n\");\n    return 0;\n}\n",
+    "pass_pattern": "00cd4a60_TEST PASS",
+    "leaf": "?Alloc@CalextestData@NScript@@SIPAVCScriptDataBase@@XZ"
+   }
+  ]
+ }
+}

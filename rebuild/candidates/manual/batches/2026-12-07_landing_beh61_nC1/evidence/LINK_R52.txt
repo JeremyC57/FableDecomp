@@ -1,0 +1,12 @@
+== nC1_vs_ctor (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00cd4a60.obj : error LNK2005: "public: __thiscall NScript::CalextestData::CalextestData(void)" (??0CalextestData@NScript@@QAE@XZ) already defined in 00cd4620.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 6
+== nC1_vs_ctor_rev (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00cd4a60.obj : error LNK2005: "public: __thiscall NScript::CalextestData::CalextestData(void)" (??0CalextestData@NScript@@QAE@XZ) already defined in 00cd4620.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 6
+== HEAD_precedent_cemptydata (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00cd4ac0.obj : error LNK2005: "public: __thiscall NScript::CEmptyData::CEmptyData(void)" (??0CEmptyData@NScript@@QAE@XZ) already defined in 00cd4660.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 3

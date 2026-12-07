@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008ff9a0   MATCH            PASS   GetStateGroupType
+
+WINS: 1
+  008ff9a0 MATCH CAIStateGroup_MeleeCombatNearby2::?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ

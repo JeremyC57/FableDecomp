@@ -1,0 +1,5 @@
+census	objects	define the copy	symeq
+vec1 (177 landed sources naming vector<CIntelligentPointer<CThing> > + 10 JackOfBlades rows)	187	32 (+9 reference only)	31 x 5137f1727e42 (26 insns: the 0x004406D0 shape; 004406d0.obj among them), 1 x db3f2f0d60f9 (25 insns, 006c3e80.obj), 0 x the old /Os draft c44b6c0afac1
+vec2 (/Os landed sources including a header that reaches the vector type; CWorld.h / CCreatureActionBase.h / fable_containers.h seeds excluded)	486	0	-
+probe: 0x004406D0 source compiled with #pragma optimize("s",on) prepended	1	1	c44b6c0afac1 (= the old draft copy: the same STLport model under /Os)
+this row (optimize("s") scoped to the leaf)	1	1	5137f1727e42 (= 004406d0.obj; pk_all EQ at 0x004406D0)

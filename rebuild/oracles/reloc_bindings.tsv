@@ -41919,3 +41919,17 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?OnReplace@CAIStateGroup_WorkAtSchool@@MAEXXZ	00942c10	00902466
 ?Update@CAIStateGroup_TellStory@@MAEXXZ	00942ee0	0090248a
 ?Update@CAIStateGroup_WorkAtSchool@@MAEXXZ	009432c0	00902466
+?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ	008ff9a0	0090236e
+?IsTimingCritical@CAIStateGroup_MeleeCombatNearbyBase@@UBE_NXZ	0093d170	0090236e
+?IsRunnable@CAIStateGroup_MeleeCombatNearbyBase@@MAE_NXZ	0093d270	0090236e
+?IsStillRunnable@CAIStateGroup_MeleeCombatNearby2@@MBE_N_N@Z	0093db10	0090236e
+?Cleanup@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ	0093e240	0090236e
+?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ	0093e5e0	0090236e
+?GetStateGroupType@CAIStateGroup_JackOfBladesBase@@UBE?AW4EAIStateGroupType@@XZ	0090303f	009032bc
+?IsTimingCritical@CAIStateGroup_JackOfBladesBase@@UBE_NXZ	00903043	009032bc
+?OnReplace@CAIStateGroup_JackOfBladesBase@@UAEXXZ	009718e0	009032bc
+?Initialise@CAIStateGroup_JackOfBladesBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00972040	009032bc
+?OnActivate@CAIStateGroup_JackOfBladesBase@@UAEXXZ	009720c0	009032bc
+?IsRunnable@CAIStateGroup_JackOfBladesStage3@@MAE_NXZ	009725b0	009032bc
+?OnActivate@CAIStateGroup_JackOfBladesStage3@@UAEXXZ	00972670	009032bc
+?Update@CAIStateGroup_JackOfBladesStage3@@UAEXXZ	009756b0	009032bc

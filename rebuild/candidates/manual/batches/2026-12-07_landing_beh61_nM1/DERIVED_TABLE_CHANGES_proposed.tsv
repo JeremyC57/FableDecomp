@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ	008ff9a0	0090236e	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby2@@6B@ slot 8 emitted by landed row 0090236e (self; target agree_pdb)
+add	?IsTimingCritical@CAIStateGroup_MeleeCombatNearbyBase@@UBE_NXZ	0093d170	0090236e	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby2@@6B@ slot 7 emitted by landed row 0090236e (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_MeleeCombatNearbyBase@@MAE_NXZ	0093d270	0090236e	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby2@@6B@ slot 11 emitted by landed row 0090236e (self; target agree_pdb)
+add	?IsStillRunnable@CAIStateGroup_MeleeCombatNearby2@@MBE_N_N@Z	0093db10	0090236e	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby2@@6B@ slot 14 emitted by landed row 0090236e (self; target agree_pdb)
+add	?Cleanup@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ	0093e240	0090236e	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby2@@6B@ slot 9 emitted by landed row 0090236e (self; target agree_pdb)
+add	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ	0093e5e0	0090236e	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby2@@6B@ slot 12 emitted by landed row 0090236e (self; target agree_pdb)

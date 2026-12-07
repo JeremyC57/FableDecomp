@@ -1,0 +1,4 @@
+address	old	new	run
+008ff9a0	rtti_identified	agree_pdb	rM1
+00cd4640	standin	catalog_standin	rC1
+00cd4650	standin	catalog_standin	rC1

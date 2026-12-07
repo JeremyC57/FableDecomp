@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	?GetStateGroupType@CAIStateGroup_JackOfBladesBase@@UBE?AW4EAIStateGroupType@@XZ	0090303f	009032bc	HP26 slot witness: ??_7CAIStateGroup_JackOfBladesBase@@6B@ slot 8 emitted by landed row 009032bc (self; target agree_pdb)
+add	?IsTimingCritical@CAIStateGroup_JackOfBladesBase@@UBE_NXZ	00903043	009032bc	HP26 slot witness: ??_7CAIStateGroup_JackOfBladesBase@@6B@ slot 7 emitted by landed row 009032bc (self; target agree_pdb)
+add	?OnReplace@CAIStateGroup_JackOfBladesBase@@UAEXXZ	009718e0	009032bc	HP26 slot witness: ??_7CAIStateGroup_JackOfBladesBase@@6B@ slot 10 emitted by landed row 009032bc (self; target agree_pdb)
+add	?Initialise@CAIStateGroup_JackOfBladesBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	00972040	009032bc	HP26 slot witness: ??_7CAIStateGroup_JackOfBladesBase@@6B@ slot 1 emitted by landed row 009032bc (self; target agree_pdb)
+add	?OnActivate@CAIStateGroup_JackOfBladesBase@@UAEXXZ	009720c0	009032bc	HP26 slot witness: ??_7CAIStateGroup_JackOfBladesBase@@6B@ slot 2 emitted by landed row 009032bc (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_JackOfBladesStage3@@MAE_NXZ	009725b0	009032bc	HP26 slot witness: ??_7CAIStateGroup_JackOfBladesStage3@@6B@ slot 11 emitted by landed row 009032bc (self; target agree_pdb)
+add	?OnActivate@CAIStateGroup_JackOfBladesStage3@@UAEXXZ	00972670	009032bc	HP26 slot witness: ??_7CAIStateGroup_JackOfBladesStage3@@6B@ slot 2 emitted by landed row 009032bc (self; target agree_pdb)
+add	?Update@CAIStateGroup_JackOfBladesStage3@@UAEXXZ	009756b0	009032bc	HP26 slot witness: ??_7CAIStateGroup_JackOfBladesStage3@@6B@ slot 12 emitted by landed row 009032bc (self; target agree_pdb)

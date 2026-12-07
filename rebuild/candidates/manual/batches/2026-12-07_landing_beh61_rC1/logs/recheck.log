@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00cd4640   MATCH            PASS   sub_00cd4640
+00cd4650   MATCH            PASS   sub_00cd4650
+
+WINS: 2
+  00cd4640 MATCH _gapscan::?OnPersist@CalextestData@NScript@@UAEXAAVCPersistContext@@@Z
+  00cd4650 MATCH _gapscan::?Init@CalextestData@NScript@@UAEXXZ

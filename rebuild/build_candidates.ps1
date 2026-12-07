@@ -411729,6 +411729,27 @@ $catalog = @(
         TestSource = '00/90/CAIStateGroupEatAtTavern_Alloc_00902c83_test.cpp'
         PassPattern = '00902c83_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0090236e'
+        Module = 'CAIStateGroup_MeleeCombatNearby2'
+        Source = '00/90/CAIStateGroupMeleeCombatNearby2_Alloc_0090236e.cpp'
+        TestSource = '00/90/CAIStateGroupMeleeCombatNearby2_Alloc_0090236e_test.cpp'
+        PassPattern = '0090236e_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00cd4a60'
+        Module = 'NScript::CalextestData'
+        Source = '00/cd/NScriptCalextestData_Alloc_00cd4a60.cpp'
+        TestSource = '00/cd/NScriptCalextestData_Alloc_00cd4a60_test.cpp'
+        PassPattern = '00cd4a60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009032bc'
+        Module = 'CAIStateGroup_JackOfBladesStage3'
+        Source = '00/90/CAIStateGroupJackOfBladesStage3_Alloc_009032bc.cpp'
+        TestSource = '00/90/CAIStateGroupJackOfBladesStage3_Alloc_009032bc_test.cpp'
+        PassPattern = '009032bc_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

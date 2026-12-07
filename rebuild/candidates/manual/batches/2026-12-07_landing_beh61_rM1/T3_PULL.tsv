@@ -1,0 +1,4 @@
+source	address	unit	reason
+nf319	0x008FF9A0	port	008ff9a0 skipped-port ?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ census (NF299 Q4 form, evidence/flat_census.tsv; 1-in-10 sample opened, NOTES): engine/<X>.h has only the flat model
+nf322	0x008FF9A0	port	008ff9a0 skipped-port ?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ base CAIStateGroup_MeleeCombatNearbyBase has two competing models (MELEECOMBATNEARBY_MOVE, MELEECOMBATNEARBYBASE with 1 landed definer); not resolved here
+nF325	0x008FF9A0	port	008ff9a0 skipped-port ?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ NF325 order 9 (carry-over, untouched): the base needs its own class-model port first (not a NF322 Q1/Q2 case: the base

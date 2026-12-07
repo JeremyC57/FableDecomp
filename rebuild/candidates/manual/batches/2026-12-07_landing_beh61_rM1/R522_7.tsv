@@ -1,0 +1,4 @@
+address	change	note
+008ff9a0	class key (stand-in _Methods -> real class) + int -> enum EAIStateGroupType + const + virtual + protected, on the new add-only header opt-in	rM1, object identical but the self (MATCH)
+00cd4640	class key (gap-scan stand-in T -> NScript::CalextestData) + access + virtual + parameter type, on the shared header	rC1, MATCH
+00cd4650	class key (gap-scan stand-in T -> NScript::CalextestData) + access + virtual, on the shared header	rC1, MATCH

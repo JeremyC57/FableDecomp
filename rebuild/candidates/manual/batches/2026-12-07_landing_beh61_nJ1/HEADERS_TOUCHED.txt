@@ -1,0 +1,2 @@
+engine/CAIStateGroup_JackOfBladesStage3.h (BEH60 add-only FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESSTAGE3_ALLOC_DECLS; static assert pinned at line 15; includer proof 1 / 1 SAME)
+CHANGED engine/CAIStateGroup_JackOfBladesStage3.h default=same[43] FABLE_RETAIL_CAISTATEGROUP_JACKOFBLADESSTAGE3_ALLOC_DECLS=DIFF[43]

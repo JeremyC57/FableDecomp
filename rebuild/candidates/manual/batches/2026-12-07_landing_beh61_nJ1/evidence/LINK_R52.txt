@@ -1,0 +1,5 @@
+== nJ1_vs_landed (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+009032bc.obj : error LNK2005: "public: __thiscall CAIStateGroup_JackOfBladesBase::CAIStateGroup_JackOfBladesBase(void)" (??0CAIStateGroup_JackOfBladesBase@@QAE@XZ) already defined in 00902fe8.obj
+009032bc.obj : error LNK2005: "public: __thiscall CAIStateGroup_JackOfBladesStage3::CAIStateGroup_JackOfBladesStage3(void)" (??0CAIStateGroup_JackOfBladesStage3@@QAE@XZ) already defined in 009030b9.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 24

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008ff9a0	ACCEPT	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2_Methods@@QAEHXZ	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ	agent BEH61 rM1: CAIStateGroup_MeleeCombatNearby2 vftable 0x0128B99C slot 8 respelt to its PDB spelling (FableWin, one PDB) on the class header's new R1_DECLS opt-in; MATCH + test PASS (strict leaf, strict headers)

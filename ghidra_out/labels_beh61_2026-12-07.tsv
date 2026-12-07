@@ -1,0 +1,7 @@
+address	name	evidence
+0090236e	CAIStateGroup_MeleeCombatNearby2::Alloc	Landed self (PDB), landing_beh61_nM1 (new tier-1)
+00cd4a60	NScript::CalextestData::Alloc	Landed self (PDB), landing_beh61_nC1 (new tier-1)
+009032bc	CAIStateGroup_JackOfBladesStage3::Alloc	Landed self (PDB), landing_beh61_nJ1 (new tier-1)
+008ff9a0	CAIStateGroup_MeleeCombatNearby2::GetStateGroupType	Landed self (one PDB: FableWin), landing_beh61_rM1 (respell)
+00cd4640	NScript::CalextestData::OnPersist	Landed self (one PDB: FableWin), landing_beh61_rC1 (respell)
+00cd4650	NScript::CalextestData::Init	Landed self (one PDB: FableWin), landing_beh61_rC1 (respell)

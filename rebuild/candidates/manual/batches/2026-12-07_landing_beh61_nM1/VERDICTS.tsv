@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+0090236e	CAIStateGroup_MeleeCombatNearby2	RELOCATION_MATCH	strict headers + strict leaf, PASS, no WARN; R1 implicit ctor inlined (base ctor 0x008FF94E out of line, as the landed siblings 0x00902392 / 0x00902DB9); slot 8 bound after rM1	engine/CAIStateGroup_MeleeCombatNearby2.h (add-only opt-in FABLE_RETAIL_CAISTATEGROUP_MELEECOMBATNEARBY2_R1_DECLS, shared with rM1)

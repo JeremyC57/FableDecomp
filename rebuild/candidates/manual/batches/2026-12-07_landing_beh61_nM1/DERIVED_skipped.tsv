@@ -1,0 +1,4 @@
+action	symbol	target	witness	note	reason
+add	??_ECAIStateGroup_MeleeCombatNearbyBase@@UAEPAXI@Z	008ff972	0090236e	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearbyBase@@6B@ slot 0 emitted by landed row 0090236e (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_MeleeCombatNearby2@@UAEPAXI@Z	008ff9a4	0090236e	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby2@@6B@ slot 0 emitted by landed row 0090236e (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@UAEXXZ	0093d720	0090236e	HP26 slot witness: ??_7CAIStateGroup_MeleeCombatNearby2@@6B@ slot 15 emitted by landed row 0090236e (self; target rtti_identified)	not a PDB spelling: Ego_r + FableWin ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ (protected); the landed self UAE is a NAME_FIXES line

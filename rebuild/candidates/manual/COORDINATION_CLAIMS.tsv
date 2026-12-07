@@ -1811,3 +1811,4 @@ date	account	item	kind	status	note
 2026-12-07	A	BEH59 runs rS1-rS4 nS1-nS4	naming	done	agent finished; coordinator lands
 2026-12-07	A	BEH60 runs rK1 rN1 rB1 rG1 rW1 rO1 + 8 batches	naming	done	agent finished; coordinator lands
 2026-12-07	A	DEF51 runs fl q1	naming	done	agent finished; coordinator lands
+2026-12-07	A	BEH61 runs rM1 rC1 + batches nM1 nC1 nJ1	naming	done	agent finished; coordinator lands

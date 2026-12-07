@@ -25157,8 +25157,8 @@ address	symbol	status	leaf_given
 00cd4490	??0CCounter@@QAE@XZ	RELOCATION_MATCH	??0CCounter
 00cd4580	??0CStringOwner_00cd4580@@QAE@XZ	RELOCATION_MATCH	CStringOwner_00cd4580
 00cd45e0	??0SThreeStrings_00cd45e0@@QAE@XZ	RELOCATION_MATCH	??0SThreeStrings_00cd45e0
-00cd4640	?Hook@T@@QAEXH@Z	MATCH	sub_00cd4640
-00cd4650	?Hook@T@@QAEXXZ	MATCH	sub_00cd4650
+00cd4640	?OnPersist@CalextestData@NScript@@UAEXAAVCPersistContext@@@Z	MATCH	?OnPersist@CalextestData@NScript@@UAEXAAVCPersistContext@@@Z
+00cd4650	?Init@CalextestData@NScript@@UAEXXZ	MATCH	?Init@CalextestData@NScript@@UAEXXZ
 00cd4680	?Hook@T@@QAEXH@Z	MATCH	sub_00cd4680
 00cd4690	?Hook@T@@QAEXXZ	MATCH	sub_00cd4690
 00cd46c0	?Hook@T@@QAEXH@Z	MATCH	sub_00cd46c0
@@ -29456,3 +29456,7 @@ address	symbol	status	leaf_given
 00680050	?Validate@CThingObjectDef@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?Validate@CThingObjectDef@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z
 00682810	?InformOfDeed@CTCCreatureOpinionOfHero@@QAEXW4EOpinionDeedType@@JABVCOpinionDeedEffectsDef@@_N@Z	RELOCATION_MATCH	?InformOfDeed@CTCCreatureOpinionOfHero@@QAEXW4EOpinionDeedType@@JABVCOpinionDeedEffectsDef@@_N@Z
 007ccf50	?ApplyEffectOnWeapon@CTCMultiStrike@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	?ApplyEffectOnWeapon@CTCMultiStrike@@QAEXPAVCThing@@@Z
+008ff9a0	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ	MATCH	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ
+0090236e	?Alloc@CAIStateGroup_MeleeCombatNearby2@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MeleeCombatNearby2@@SIPAVCAIStateGroupBase@@XZ
+00cd4a60	?Alloc@CalextestData@NScript@@SIPAVCScriptDataBase@@XZ	RELOCATION_MATCH	?Alloc@CalextestData@NScript@@SIPAVCScriptDataBase@@XZ
+009032bc	?Alloc@CAIStateGroup_JackOfBladesStage3@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_JackOfBladesStage3@@SIPAVCAIStateGroupBase@@XZ

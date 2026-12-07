@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00cd4640	ACCEPT	?Hook@T@@QAEXH@Z	?OnPersist@CalextestData@NScript@@UAEXAAVCPersistContext@@@Z	agent BEH61 rC1: NScript::CalextestData vftable 0x012C2718 slot respelt from the gap-scan stand-in to its PDB spelling (FableWin, one PDB) on engine/CalextestData.h; MATCH + test PASS (strict leaf, strict headers)
+00cd4650	ACCEPT	?Hook@T@@QAEXXZ	?Init@CalextestData@NScript@@UAEXXZ	agent BEH61 rC1: NScript::CalextestData vftable 0x012C2718 slot respelt from the gap-scan stand-in to its PDB spelling (FableWin, one PDB) on engine/CalextestData.h; MATCH + test PASS (strict leaf, strict headers)

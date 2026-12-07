@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00cd4a60	NScript::CalextestData	RELOCATION_MATCH	strict headers + strict leaf, PASS, no WARN; implicit ctor inlined (CBaseClassNonCopyable ctor 0x0099A2F0 + vptr), as the landed sibling 0x00CD4AC0; slots 1 / 2 bound after rC1	none (engine/CalextestData.h as is)

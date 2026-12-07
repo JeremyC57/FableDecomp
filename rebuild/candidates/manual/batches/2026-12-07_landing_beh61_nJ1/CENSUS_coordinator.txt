@@ -1,0 +1,10 @@
+# coordinator census (2026-12-07): symeq (relocations included) of ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z; nJ1's object v a 60-object random sample of landed sources naming CIntelligentPointer<CThingCreatureBase> (no optimize("s")), compiled at HEAD
+03ac7e9d4ed9 insns=11 009032bc.obj
+03ac7e9d4ed9 insns=11 008c37c0.obj
+03ac7e9d4ed9 insns=11 008c3700.obj
+e6f93e1596f9 insns=12 0074cd10.obj
+03ac7e9d4ed9 insns=11 008fec21.obj
+03ac7e9d4ed9 insns=11 008afc40.obj
+03ac7e9d4ed9 insns=11 00900e1e.obj
+03ac7e9d4ed9 insns=11 0094bb20.obj
+# 0x004D6915's own object (the bound row, EQ): 269c1e96a360

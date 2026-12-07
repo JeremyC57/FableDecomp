@@ -58564,3 +58564,6 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00902180	CAIStateGroup_MinionSitAtInn::Alloc	CAIStateGroup_MinionSitAtInn	unknown	undefined	0		0			discovered	function_partition							
 00902d95	CAIStateGroup_MinionSitOutside::Alloc	CAIStateGroup_MinionSitOutside	unknown	undefined	0		0			discovered	function_partition							
 00902c83	CAIStateGroup_EatAtTavern::Alloc	CAIStateGroup_EatAtTavern	unknown	undefined	0		0			discovered	function_partition							
+0090236e	CAIStateGroup_MeleeCombatNearby2::Alloc	CAIStateGroup_MeleeCombatNearby2	unknown	undefined	0		0			discovered	function_partition							
+00cd4a60	NScript::CalextestData::Alloc	NScript::CalextestData	unknown	undefined	0		0			discovered	function_partition							
+009032bc	CAIStateGroup_JackOfBladesStage3::Alloc	CAIStateGroup_JackOfBladesStage3	unknown	undefined	0		0			discovered	function_partition							

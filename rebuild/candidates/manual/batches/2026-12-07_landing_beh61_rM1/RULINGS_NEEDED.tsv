@@ -1,0 +1,2 @@
+question	rows blocked
+R60-1 for 0x009032BC: is optimize("s") scoped to the leaf, then `#pragma optimize("", on)` (the DEF46 / R45-1 pick-any form, Fidelity: scaffolding), acceptable? It makes the gained ~vector<CIntelligentPointer<CThing> > copy EQ and symeq-identical to the 0x004406D0 object. The census found no landed copy identical to the old TU-wide /Os draft, and the shared STLport model needs no port: it is the /O2 vs /Os compile of one model. If not, the alternative is the BEH60 draft with an NF532-4 waiver	009032bc (runs/nJ1)
