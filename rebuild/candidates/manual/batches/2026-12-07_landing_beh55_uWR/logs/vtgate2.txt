@@ -1,0 +1,2 @@
+VTG_EXTRA 0099aa90 ?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z
+GATE2 OK

@@ -89,3 +89,7 @@ int main() {
 }
 template void std::vector<char>::_M_fill_insert(char*,unsigned int,const char&);
 template void std::vector<unsigned short>::_M_fill_insert(unsigned short*,unsigned int,const unsigned short&);
+
+// R54-2 (agent BEH55): engine/CDiskFileWin32.h now declares GetPosition out of line (retail slot 7 = 0x0099ABD0), so this test,
+// which emits the CDiskFileWin32 vtable, defines it as the header-inline body it used before (the cached Position).
+long CDiskFileWin32::GetPosition() const { return Position; }

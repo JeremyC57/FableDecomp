@@ -1,0 +1,3 @@
+address	kind	site
+0099abd0	data pointer (.rdata)	0x0122D088 = ??_7CDiskFileWin32@@6B@ (0x0122D06C) slot 7
+0099abd0	E8/E9 call or jump	none

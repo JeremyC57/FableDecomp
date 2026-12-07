@@ -17,6 +17,11 @@
 #define FABLE_RETAIL_CAFILE
 #define FABLE_RETAIL_CAFILE_SPLITPATH_WIDE
 #define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_ISOPEN_INLINE   // R54-2 (agent BEH55): retail's class shape. Ego_r.pdb / FableWin.pdb ?IsOpen@CDiskFileWin32@@UBE_NXZ
+                                                     // is defined in the class (slot 10 = COMDAT 0x00401680) and GetPosition is out of line
+                                                     // (0x0099ABD0). With only the GetPosition body gone from the header, VC7.1 reorders two
+                                                     // loop-exit reloads (0x00507C30 + 0x1765: ebp / edi); with IsOpen inline as retail has it
+                                                     // the object is identical to HEAD's. This TU emits no CDiskFileWin32 vtable, so no copy.
 #define FABLE_RETAIL_CWORLDMAP
 #define FABLE_RETAIL_CWORLDMAP_LOADWORLDFROMBINARY
 #define FABLE_RETAIL_CWORLDMAP_LOADFROMFILE

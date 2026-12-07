@@ -86,3 +86,7 @@ int main(){CWideString path;filenameExpected=&path;
     }
     puts("0055d070_TEST PASS");return 0;
 }
+
+// R54-2 (agent BEH55): engine/CDiskFileWin32.h now declares GetPosition out of line (retail slot 7 = 0x0099ABD0), so this test,
+// which emits the CDiskFileWin32 vtable, defines it as the header-inline body it used before (the cached Position).
+long CDiskFileWin32::GetPosition() const { return Position; }

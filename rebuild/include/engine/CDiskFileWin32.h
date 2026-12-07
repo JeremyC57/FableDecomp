@@ -32,11 +32,10 @@ public:
     virtual void MovePosition(long);
 // The player-interface constructor emits this vtable. Its slot 7 is the
 // out-of-line Win32 getter at 0x0099ABD0 (Ego_r and FableWin PDBs).
-#if defined(FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29) || defined(FABLE_RETAIL_TGA_DISK_POSITION_PASS29) || defined(FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR)
+// R54-2 (agent BEH55): declared out of line for every includer, the retail way (callers call 0x0099ABD0; no TU emits a copy). The
+// three older per-TU opt-ins (ANIMATION_EVENTS_LOAD_PASS29 / TGA_DISK_POSITION_PASS29 / CGAMEPLAYERINTERFACE_CTOR) gave this same
+// declaration and are now no-ops. The body is below, under FABLE_RETAIL_CDISKFILEWIN32_GETPOSITION_BODY (the owner row only).
     virtual long GetPosition() const;
-#else
-    virtual long GetPosition() const { return Position; }
-#endif
     virtual long GetLength() const { return Length; }
     virtual void SetLength(long);
 #ifdef FABLE_RETAIL_CDISKFILEWIN32_ISOPEN_INLINE
@@ -59,6 +58,20 @@ private:
     CWideString Pathname;
 };
 FABLE_STATIC_ASSERT_AT(43, sizeof(CDiskFileWin32)==0x1c);
+#endif
+#ifdef FABLE_RETAIL_CDISKFILEWIN32_GETPOSITION_BODY
+#ifndef FABLE_ENGINE_CDISKFILEWIN32_GETPOSITION_BODY_H
+#define FABLE_ENGINE_CDISKFILEWIN32_GETPOSITION_BODY_H
+// R54-2: the body of ?GetPosition@CDiskFileWin32@@UBEJXZ (Ego_r.pdb 0x00B04580 / FableWin.pdb 0x02FEDFD0), defined by the owner row
+// 0x0099ABD0 only. Retail queries the Win32 file pointer (SetFilePointer, zero move, FILE_CURRENT; kernel32 import 0x0143FDE8, as the
+// sibling SetPosition 0x0099ABF0) and returns the cached Position (+0x08), discarding the API result.
+extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void*, long, long*, unsigned long);   // 0x0143FDE8
+long CDiskFileWin32::GetPosition() const
+{
+    SetFilePointer(WinFileHandle, 0, 0, 1 /* FILE_CURRENT */);
+    return Position;
+}
+#endif
 #endif
 #else
 #ifndef FABLE_ENGINE_CDISKFILEWIN32_H

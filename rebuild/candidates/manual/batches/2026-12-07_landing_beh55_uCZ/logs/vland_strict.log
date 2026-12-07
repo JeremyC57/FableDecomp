@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00a3abe0   RELOCATION_MATCH PASS   Decompress
+00a3ab00   RELOCATION_MATCH PASS   InternalDecompress
+
+WINS: 2
+  00a3abe0 RELOCATION_MATCH CCompressorZlib::?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z
+  00a3ab00 RELOCATION_MATCH CCompressorZlib::?InternalDecompress@CCompressorZlib@@QAEKPBXKPAXK@Z

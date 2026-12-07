@@ -7859,7 +7859,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9965	land1115gb	005b2efe	?insert_unique@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@2@@Z	closed	
 9966	land1115gb	005b31cf	?insert@?$map@PAVCComponent@NUISystem@@U?$pair@JJ@std@@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@4@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@std@@@2@@2@U32@ABU?$pair@QAVCComponent@NUISystem@@U?$pair@JJ@std@@@2@@Z	closed	
 9967	land1115gb	005bd597	?CloseInventory@CTCInventoryBase@NInventory@@UAEXXZ	closed	
-9968	land1115gb	005bfb96	?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z	partial	?Copy@CTCInventoryBase@@UAEXPBU1@@Z
+9968	land1115gb	005bfb96	?Copy@CTCInventoryBase@NInventory@@UAEXABVCTCBase@@@Z	closed	
 9969	land1115gb	005e3ea0	?IsHeroControlledByPlayer@CTCQuestCompletionUI@@ABE_NXZ	closed	
 9970	land1115gb	00630d90	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBKVCCharString@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCCharString@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCCharString@@@std@@@2@@Z	closed	
 9971	land1115gb	00632d30	?_M_insert@?$_Rb_tree@KU?$pair@$$CBKVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBKVCCharString@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCCharString@@@std@@@2@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCCharString@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCCharString@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBKVCCharString@@@2@0@Z	closed	
@@ -10302,12 +10302,12 @@ line	tag	address	correct_symbol	status	other_spellings
 13119	land1122nf275	00415e83	?OnPreDeviceReset@CMainGameComponent@@UAEXXZ	closed	
 13120	land1122nf275	004197b3	??_GCMainGameComponent@@UAEPAXI@Z	partial	??_ECMainGameComponent@@UAEPAXI@Z
 13121	land1122nf275	009f8b10	??0CRoughFrameCounter@@QAE@XZ	closed	
-13122	land1122nf275	004507a1	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z	partial	?BuildTreeArray@CTreeWalk@@QAEXPAVTreeNode@@@Z || ?EraseSubtree@CRetailTree@@QAEXPAUnode@1@@Z || ?FreeThing@@YGXPAX@Z || ?_M_erase@CGroupToIndexMap@@QAEXPAUCRbNode@@@Z
+13122	land1122nf275	004507a1	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z	partial	?EraseSubtree@CRetailTree@@QAEXPAUnode@1@@Z || ?_M_erase@CGroupToIndexMap@@QAEXPAUCRbNode@@@Z
 13127	land1122nf277	00bfd480	??1CEngineWaterBackgroundSubPatch@@UAE@XZ	closed	
 13132	land1122nf278	00416e78	?GetInputs@CMainGameComponent@@MAEXXZ	closed	
 13133	land1122nf278	00415fe0	?ProcessEvent@CMainGameComponent@@IAEXPBVCGameEvent@@@Z	closed	
 13134	land1122nf278	00415ff2	?EventIsSystemEvent@CMainGameComponent@@IAE_NPBVCGameEvent@@@Z	closed	
-13136	land1122nf278	004507a1	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z	partial	?BuildTreeArray@CTreeWalk@@QAEXPAVTreeNode@@@Z || ?EraseSubtree@CRetailTree@@QAEXPAUnode@1@@Z || ?FreeThing@@YGXPAX@Z || ?_M_erase@CGroupToIndexMap@@QAEXPAUCRbNode@@@Z
+13136	land1122nf278	004507a1	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@@Z	partial	?EraseSubtree@CRetailTree@@QAEXPAUnode@1@@Z || ?_M_erase@CGroupToIndexMap@@QAEXPAUCRbNode@@@Z
 13140	land1122nf279	00bfd420	??0CEngineWaterBackgroundSubPatch@@QAE@PBVCEngineLandscapeMap@@@Z	closed	
 13141	land1122nf279	00ac1f60	?OnPostRelocation@CIndexBuffer@@QAEXXZ	closed	
 13143	land1122nf280	013b8388	?GPInputManager@@3PAVCInputManager@@A	partial	?PInputManager@@3PAVCInputManager@@A
@@ -11215,6 +11215,7 @@ line	tag	address	correct_symbol	status	other_spellings
 14215	PRIORITY def39	005bfa44	?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@ABEXAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@_N@Z	closed	
 14216	PRIORITY def39	0137ee78	?ItemIndex@CInputProcessQuickAccessItems@@0JA	closed	
 14220	PRIORITY def40	005bfa8e	?ConfiscateAllItems@CTCInventoryBase@NInventory@@QAEXXZ	partial	?ConfiscateAllItems@InventoryMethods@@QAEXXZ || ?DoIt@@YIXPAX@Z
-14231	PRIORITY def47	0057a28b	??_G	no_binding	
-14248	PRIORITY beh55	0099abd0	?GetPosition@CDiskFileWin32@@UBEJXZ	no_binding	
-14249	PRIORITY beh55	0099aa90	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	partial	?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z
+14231	PRIORITY def48	0057a28b	??_G	no_binding	
+14244	PRIORITY def48	005d88fa	??_GCTCInventoryStats	no_binding	
+14251	PRIORITY beh55	0099abd0	?GetPosition@CDiskFileWin32@@UBEJXZ	no_binding	
+14252	PRIORITY beh55	0099aa90	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	partial	?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z

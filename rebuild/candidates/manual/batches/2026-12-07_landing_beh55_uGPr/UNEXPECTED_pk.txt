@@ -1,0 +1,5 @@
+post: 009a3460: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	39	-	n	n	?ReadTextFileIntoArray@?A0x6d1434fb@@YIKABVCCharString@@AAV?$CArray@G@@@Z
+post: 009a3460: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0099a300	b	pickany	5	7	n	n	??1CAFile@@UAE@XZ
+post: re-witness control: the table holds no line witnessed by these rows (nothing to reproduce)
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+multi-target before 22 after 22 new []

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0099aa90	ACCEPT	?Write@CDiskFileWriter@@QAEXPBXJPAVCASuspendableProcess@@@Z	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	agent BEH55 uWR (NF283 D2 / BEH54 lead): CDiskFileWin32::Write onto engine/CDiskFileWin32.h + CBBBFileException.h at the PDB spelling (was the made-up row-local CDiskFileWriter on the generated layout); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

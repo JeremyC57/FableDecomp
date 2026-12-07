@@ -1,0 +1,8 @@
+address	row	reason	what it needs
+004afb00 004c7cf0	R522_7 leads (CQuestManager::OnDeactivateEntity / CThing::OnKill)	not attempted (context)	as BEH54 HELD.tsv
+005248b0	LoadFromGameStateScript (HEAD LNK2005 vs 0x005237F0, not new)	not attempted (context)	fold into the thing_manager.obj Option S unit, or declare the same-TU SetGamePersistentScript body only
+013ca7d8 0138e188 0138e189	R54-3 CDefinitionManager statics	not attempted: no address-level second source searched beyond the PDB name sets (only Ego_d PUB32 names them)	an address-level second source
+00b2c8e0	CDiskFileWin32 binder from a local model (nf283's 0x0099A960 line; made-up ?Write@CDiskFileWin32@@QAE... and ?GetLength@CDiskFileWin32@@QBEJXZ lines)	not attempted (context)	port onto CDiskFileWin32.h (land after uGP / uWR)
+006f8180 006f8980 006f8390 008edb90 008edbd0 008ed650 0073d860 00861e00	BEH50 eight vftable leads	not attempted (context)	as BEH52 / BEH53 HELD
+00859a20 callers	public FinishAction binder family	not attempted (context)	relocation survey first
+queue (PRIORITY beh55 lines 14164 14176 14177 14178 14182 14188 14196 14197 14201 14202 14207 14221 14225 14237 14251 14252) + scope-4 leads + pool (57)	-	not attempted (context)	as each queue line says; $S/w23/beh_unlanded.tsv

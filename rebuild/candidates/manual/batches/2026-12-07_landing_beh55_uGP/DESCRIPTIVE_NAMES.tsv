@@ -1,0 +1,3 @@
+address	spelling	kept_by	basis
+013d27ec	?g_staticInflate@@3USStaticInflateState@@A	uCZ (0x00A3AB00)	landed descriptive data name, kept unchanged. Correction to its descriptive_names.tsv basis: it is NOT absent from Ego_d. Ego_d PUB32 carries ?InflateStream@CCompressorZlib@@0Uz_stream_s@@A and ?InflateInitialised@CCompressorZlib@@0_NA (one PDB, no address), which fit 0x013D27EC / 0x013D2824 (RULINGS_NEEDED)
+013bca00	?DebugMessage@@3P6IXPBD@ZA	uWR (0x0099AA90)	landed descriptive data name, kept through engine/CAFile.h's existing extern. Correction to its basis: Ego_d PUB32 has ?m_harddiskErrorCallback@CAFile@@0P6IXPBD@ZA (one PDB, no address); already queued (NAME_FIXES_QUEUE, 2 lines) and named in CAFile.h

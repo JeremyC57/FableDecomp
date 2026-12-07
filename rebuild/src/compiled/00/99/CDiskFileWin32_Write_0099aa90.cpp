@@ -1,33 +1,46 @@
 // CDiskFileWin32::Write -- write requested bytes, update position/length, throw typed file exceptions.
-// Retail0099AA90 length314. Actual disk layout; null buffer checked before count; requested count updates position even on short success.
+// Leaf: ?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z
+// Retail 0x0099AA90, length 314. Null buffer checked before the count; the requested count updates the position even on a short write.
+// Port + respell (agent BEH55, 2026-12-07; T3 nf283 / NF283 D2, BEH54 lead): was the member of the made-up row-local `CDiskFileWriter`
+//   (?Write@CDiskFileWriter@@QAEXPBXJPAVCASuspendableProcess@@@Z) on the generated (non-retail) layout with row-local exception classes.
+//   Now the member on engine/CDiskFileWin32.h at the PDB spelling ?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z (Ego_r +
+//   FableWin; already bound to 0x0099AA90, witness 0x00A382E0; slot 4 of ??_7CDiskFileWin32@@6B@), the exception on
+//   engine/CBBBFileException.h, the same form as the landed sibling Read 0x0099A960 (callees 0x0099EBF0 / 0x0099EC30 / 0x0099E4C0 /
+//   0x0099EAE0 / _CxxThrowException 0x00BFEB84 in both). The hard-disk error callback 0x013BCA00 (Ego_d ?m_harddiskErrorCallback@CAFile@@,
+//   one PDB) keeps its landed spelling through engine/CAFile.h's FABLE_RETAIL_CAFILE_SETCALLBACKS.
+#define FABLE_RETAIL_CAFILE_NOVTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CAFILE
+#define FABLE_RETAIL_CAFILE_ERRORCALLBACK
+#define FABLE_RETAIL_CAFILE_SETCALLBACKS
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CWAVELOADER_PASS22_EXCEPTIONS
 #include "engine/CDiskFileWin32.h"
-#include "fable_string.h"
-// Field-free adapter adds actual99EC30 copy API absent in donor fable_string.h; storage/ownership stays in actual base.
-struct CStringFileArgument:CCharString {
- CStringFileArgument(const char* text,long length):CCharString(text,length){}
- CStringFileArgument(const CStringFileArgument&); //0099EC30 native narrowcopy
-};
-// Actual PDB ctorB04820: CBBBFileException(CCharString by value,EFileExceptionType).
-class CExceptionBase {
-public:
- CExceptionBase(){}
- CExceptionBase(const char*){}
-};
-class CBBBFileException : public CExceptionBase {
-public:
- enum EFileExceptionType {NullBuffer=1,WriteFailed=5,NotOpenForWrite=8};
- EFileExceptionType Type;
- CBBBFileException(CStringFileArgument text,EFileExceptionType type):CExceptionBase(static_cast<const char*>(text)),Type(type){} //99E4C0 conversion, not logging
-};
-class CASuspendableProcess;
-extern "C" __declspec(dllimport) int __stdcall WriteFile(void*,const void*,unsigned long,unsigned long*,void*); //IAT 0x0143FDA4 = KERNEL32.dll!WriteFile (__imp__WriteFile@20)
-extern void (__fastcall* DebugMessage)(const char*); //013BCA00
-struct CDiskFileWriter:CDiskFileWin32 {void Write(const void*,long,CASuspendableProcess*);};
-void CDiskFileWriter::Write(const void* data,long size,CASuspendableProcess*){
- if(!data){CStringFileArgument message("Null dst parameter",-1);throw CBBBFileException(message,CBBBFileException::NullBuffer);}
- if(size==0)return;
- if(*reinterpret_cast<const fable_i32*>(AccessType)!=2){CStringFileArgument message("File is not open for writing",-1);throw CBBBFileException(message,CBBBFileException::NotOpenForWrite);}
- unsigned long written;
- if(WriteFile(WinFileHandle,data,size,&written,0)!=1){if(DebugMessage)DebugMessage("");CStringFileArgument message("Error writing file",-1);throw CBBBFileException(message,CBBBFileException::WriteFailed);}
- Position+=size;if(Position>Length)Length=Position;
+#include "engine/CBBBFileException.h"
+extern "C" __declspec(dllimport) int __stdcall WriteFile(void*,const void*,unsigned long,unsigned long*,void*);   // 0x0143FDA4
+FABLE_FORCEINLINE CBBBFileException::CBBBFileException(CCharString message,EFileExceptionType type) : CExceptionBase(static_cast<const char*>(message)), Type(type) {}
+void CDiskFileWin32::Write(const void* data, long size, CASuspendableProcess*)
+{
+    if (data == 0) {
+        CCharString message("Null dst parameter", -1);
+        throw CBBBFileException(message, CBBBFileException::BAD_PARAMETERS);
+    }
+    if (size == 0)
+        return;
+    if (AccessType != 2) {
+        CCharString message("File is not open for writing", -1);
+        throw CBBBFileException(message, CBBBFileException::NOT_OPEN_FOR_WRITING);
+    }
+    unsigned long written;
+    if (WriteFile(WinFileHandle, data, size, &written, 0) != 1) {
+        if (DebugMessage)
+            DebugMessage("");
+        CCharString message("Error writing file", -1);
+        throw CBBBFileException(message, CBBBFileException::CANNOT_WRITE);
+    }
+    Position += size;
+    if (Position > Length)
+        Length = Position;
 }

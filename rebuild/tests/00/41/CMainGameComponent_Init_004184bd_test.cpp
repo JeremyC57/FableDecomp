@@ -262,3 +262,6 @@ CAFile* CDiskFileWin32::Clone() const{std::abort();return 0;}
 CInputEvent::CInputEvent(){}
 CInputEvent::~CInputEvent(){}
 void CIVCountedPointeeBase::Delete() const{std::abort();}
+// R54-2 (agent BEH55): engine/CDiskFileWin32.h now declares GetPosition out of line (retail slot 7 = 0x0099ABD0), so this test,
+// which emits the CDiskFileWin32 vtable, defines it as the header-inline body it used before (the cached Position).
+long CDiskFileWin32::GetPosition() const { return Position; }

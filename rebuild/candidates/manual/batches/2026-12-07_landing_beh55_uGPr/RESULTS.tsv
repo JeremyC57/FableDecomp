@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009a3460	ACCEPT	?ReadTextFileIntoArray@?A0x4553b1e9@@YIKABVCWideString@@AAV?$CArray@G@@@Z	?ReadTextFileIntoArray@?A0x	agent BEH55 uGP (R54-2): source unchanged; its test emits the CDiskFileWin32 vtable and now defines GetPosition (the former header-inline body), which the header declares out of line; row object identical to HEAD minus the inline GetPosition copy; RELOCATION_MATCH + test PASS (strict)

@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00401630   RELOCATION_MATCH PASS   ~CDiskFileWin32
+00415c30   RELOCATION_MATCH PASS   CDiskFileWin32
+004184bd   RELOCATION_MATCH PASS   Init
+004a1840   RELOCATION_MATCH PASS   Load
+00507c30   WARN RELOC_NAME: ??0?$CArray@D@@QAE@I@Z -> 00410f30 labelled 'std::vector<signed char, std::allocator<signed char>>::vector'
+00507c30   RELOCATION_MATCH PASS   LoadFromFile
+0055d070   RELOCATION_MATCH PASS   GetDescription
+00642aa0   RELOCATION_MATCH PASS   PopulateMinimapThemeList
+0099a960   RELOCATION_MATCH PASS   Read
+0099abd0   RELOCATION_MATCH PASS   GetPosition
+009a3460   RELOCATION_MATCH PASS   ReadTextFileIntoArray
+009f57a0   RELOCATION_MATCH PASS   Update
+
+WINS: 11
+  00401630 RELOCATION_MATCH CDiskFileWin32::??1CDiskFileWin32@@UAE@XZ
+  00415c30 RELOCATION_MATCH CDiskFileWin32::??0CDiskFileWin32@@QAE@XZ
+  004184bd RELOCATION_MATCH CMainGameComponent::?Init@CMainGameComponent@@UAEXXZ
+  004a1840 RELOCATION_MATCH CWorld::?Load@CWorld@@QAEXABVCWideString@@@Z
+  00507c30 RELOCATION_MATCH CWorldMap::?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z
+  0055d070 RELOCATION_MATCH CTCPhotojournalCapture::?GetDescription@CTCPhotojournalCapture@@SI?AVCWideString@@ABV2@@Z
+  00642aa0 RELOCATION_MATCH CMinimapData::?PopulateMinimapThemeList@CMinimapData@@QAEXABVCWorldMap@@J@Z
+  0099a960 RELOCATION_MATCH CDiskFileWin32::?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z
+  0099abd0 RELOCATION_MATCH CDiskFileWin32::?GetPosition@CDiskFileWin32@@UBEJXZ
+  009a3460 RELOCATION_MATCH `anonymous namespace::?ReadTextFileIntoArray@?A0x
+  009f57a0 RELOCATION_MATCH CInputManager::?Update@CInputManager@@UAEXXZ

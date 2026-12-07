@@ -1,0 +1,4 @@
+# 0x00507C30 compiled at one path (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/land_beh55/x507/{head,new}): HEAD source + HEAD CDiskFileWin32.h v landed source + landed header
+objdump -dr diff lines: 0
+objdump -s diff (non-debug sections): only the .debug$S object-path string and the timestamp differ
+land_check's HEAD baseline (lc_uGP/head_vland.log): 00507c30 DIFFER(7661v7661) PASS LoadFromFile  <- HEAD source against the NEW header

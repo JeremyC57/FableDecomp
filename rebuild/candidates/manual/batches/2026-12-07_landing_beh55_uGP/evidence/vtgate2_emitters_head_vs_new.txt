@@ -1,0 +1,19 @@
+# vtgate2 on the 27 former inline-copy emitters: HEAD objects (no VTG_EXTRA) vs the overlay objects (VTG_EXTRA = SELF_SYMBOLS.tsv); BAD slots (slot address symbol) counted
+## HEAD
+      4 0 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z
+      1 0 004120c0 ??_ECMemoryFile@@UAEPAXI@Z
+      2 0 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z
+      1 11 00412070 ?GetPathname@CMemoryFile@@UBE?AVCWideString@@XZ
+      1 14 009e97f0 ?Clone@CMemoryFile@@UBEPAVCAFile@@XZ
+      4 2 00405fa0 ?GetPosition@CDataInputStream@@UBEKXZ
+      4 3 00993c80 ?Close@CDataInputStream@@UAEXXZ
+     27 7 0099abd0 ?GetPosition@CDiskFileWin32@@UBEJXZ
+## new
+      4 0 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z
+      1 0 004120c0 ??_ECMemoryFile@@UAEPAXI@Z
+      2 0 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z
+      1 11 00412070 ?GetPathname@CMemoryFile@@UBE?AVCWideString@@XZ
+      1 14 009e97f0 ?Clone@CMemoryFile@@UBEPAVCAFile@@XZ
+      4 2 00405fa0 ?GetPosition@CDataInputStream@@UBEKXZ
+      4 3 00993c80 ?Close@CDataInputStream@@UAEXXZ
+# only change: the 27 slot-7 BADs at 0099abd0 clear (R54-1); every other BAD is identical at HEAD (pre-existing ??_G / CMemoryFile / CDataInputStream copies)

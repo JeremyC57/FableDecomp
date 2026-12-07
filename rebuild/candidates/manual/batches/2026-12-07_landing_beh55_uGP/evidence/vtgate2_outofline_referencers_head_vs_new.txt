@@ -1,0 +1,16 @@
+# vtgate2 on the 12 landed objects outside the includer regrade that reference ?GetPosition@CDiskFileWin32@@UBEJXZ (out-of-line-macro rows incl. 006fa4e0 and the uMO rows 006f92a0 / 004fbde0 / 009b08c0; unchanged by the header, HEAD objects): HEAD vs VTG_EXTRA = SELF_SYMBOLS.tsv
+## head: GATE2 BAD
+      1 0 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z
+      1 0 0041c9c0 ??_ECSurface@@UAEPAXI@Z
+      1 1 009f4e70 ?SetExclusiveMode@CInputManager@@UAE_N_N@Z
+      1 12 00401650 ?IsIOFinished@CDiskFileWin32@@UBE_NXZ
+      1 13 00401660 ?GetAlignment@CDiskFileWin32@@UBEJXZ
+      1 14 0099ae00 ?Clone@CDiskFileWin32@@UBEPAUCAFile@@XZ
+     12 7 0099abd0 ?GetPosition@CDiskFileWin32@@UBEJXZ
+## new: GATE2 BAD
+      1 0 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z
+      1 0 0041c9c0 ??_ECSurface@@UAEPAXI@Z
+      1 1 009f4e70 ?SetExclusiveMode@CInputManager@@UAE_N_N@Z
+      1 12 00401650 ?IsIOFinished@CDiskFileWin32@@UBE_NXZ
+      1 13 00401660 ?GetAlignment@CDiskFileWin32@@UBEJXZ
+      1 14 0099ae00 ?Clone@CDiskFileWin32@@UBEPAUCAFile@@XZ

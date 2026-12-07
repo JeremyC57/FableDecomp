@@ -1,0 +1,28 @@
+VTG_EXTRA 0099abd0 ?GetPosition@CDiskFileWin32@@UBEJXZ
+VTG_EXTRA 00401630 ??1CDiskFileWin32@@UAE@XZ
+VTG_EXTRA 00415c30 ??0CDiskFileWin32@@QAE@XZ
+VTG_EXTRA 004184bd ?Init@CMainGameComponent@@UAEXXZ
+VTG_EXTRA 004a1840 ?Load@CWorld@@QAEXABVCWideString@@@Z
+VTG_EXTRA 0055d070 ?GetDescription@CTCPhotojournalCapture@@SI?AVCWideString@@ABV2@@Z
+VTG_EXTRA 00642aa0 ?PopulateMinimapThemeList@CMinimapData@@QAEXABVCWorldMap@@J@Z
+VTG_EXTRA 0099a960 ?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z
+VTG_EXTRA 009a3460 ?ReadTextFileIntoArray@?A0x
+VTG_EXTRA 009f57a0 ?Update@CInputManager@@UAEXXZ
+VTG_EXTRA 00507c30 ?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z
+00401630.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00415c30.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+004a1840.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+004a1840.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+0055d070.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+009a3460.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00507c30.obj ??_7?$CTBaseSingleton@VCEngineManager@@@@6B@ retail 0123156c slots 1 OK notes 1
+  0 OK 004360f0 ??_E?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00507c30.obj ??_7CEngineManager@@6B@ retail 01231584 slots 1 OK notes 0
+  0 OK 00437020 ??_ECEngineManager@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

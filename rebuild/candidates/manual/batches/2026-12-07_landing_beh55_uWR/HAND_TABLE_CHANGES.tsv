@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??0CStringFileArgument@@QAE@ABU0@@Z	0099ec30	0099ac90	agent BEH55 uWR: 0x0099AA90 (now on the shared headers) no longer references this made-up row-local copy-ctor spelling (in no PDB set; it calls the bound ??0CCharString@@QAE@ABV0@@Z, as the sibling Read 0x0099A960). Object census (evidence/census_write_definers_scan.tsv): the landed CDiskFileWin32::MovePosition 0x0099AC90 still references it, so the line moves its witness there rather than being deleted

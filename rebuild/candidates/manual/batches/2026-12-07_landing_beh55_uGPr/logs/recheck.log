@@ -1,0 +1,13 @@
+addr       parity           behav  name
+009a3460   RELOCATION_MATCH PASS   ReadTextFileIntoArray
+
+WINS: 1
+  009a3460 RELOCATION_MATCH `anonymous namespace::?ReadTextFileIntoArray@?A0x
+# ---- includers of the landed files
+addr       parity           behav  name
+00401630   RELOCATION_MATCH PASS   ~CDiskFileWin32
+00415c30   RELOCATION_MATCH PASS   CDiskFileWin32
+
+WINS: 2
+  00401630 RELOCATION_MATCH CDiskFileWin32::??1CDiskFileWin32@@UAE@XZ
+  00415c30 RELOCATION_MATCH CDiskFileWin32::??0CDiskFileWin32@@QAE@XZ

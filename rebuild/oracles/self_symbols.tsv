@@ -17450,8 +17450,8 @@ address	symbol	status	leaf_given
 0099a5a0	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	RELOCATION_MATCH	?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ
 0099a920	?Close@CDiskFileWin32@@UAEXXZ	RELOCATION_MATCH	Close
 0099a960	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z	RELOCATION_MATCH	?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z
-0099aa90	?Write@CDiskFileWriter@@QAEXPBXJPAVCASuspendableProcess@@@Z	RELOCATION_MATCH	Write
-0099abd0	@GetPosition_0099abd0@4	RELOCATION_MATCH	GetPosition
+0099aa90	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	RELOCATION_MATCH	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z
+0099abd0	?GetPosition@CDiskFileWin32@@UBEJXZ	RELOCATION_MATCH	?GetPosition@CDiskFileWin32@@UBEJXZ
 0099abf0	?SetPosition@CDiskFileWin32_Methods@@QAEXJ@Z	RELOCATION_MATCH	?SetPosition@
 0099ac90	?MovePosition@CDiskFileWin32@@UAEXJ@Z	RELOCATION_MATCH	?MovePosition@CDiskFileWin32@@UAEXJ@Z
 0099ad80	??0CDiskFileWin32@@QAE@ABVCWideString@@W4FileAccessType@@K@Z	RELOCATION_MATCH	??0CDiskFileWin32@
@@ -19075,7 +19075,7 @@ address	symbol	status	leaf_given
 00a3a950	?DecompressBlock@CCompressorZlib_Retail@@QAEXPBUSCompressedBlock@@KPAX1@Z	MATCH	DecompressBlock
 00a3aa40	?InternalCompress@CCompressorZlib@@QAEKPBXKPAXK@Z	RELOCATION_MATCH	?InternalCompress@CCompressorZlib@@QAEKPBXKPAXK@Z
 00a3ab90	?SetStreamInput@CCompressorZlib@@QAEXPAXK@Z	MATCH	SetStreamInput
-00a3abe0	?Decompress@CCompressorZlib_Retail@@UAEXPBUSCompressedBlock@@KPAXKPAUSCompressedBlockInfo@@@Z	RELOCATION_MATCH	Decompress
+00a3abe0	?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z	RELOCATION_MATCH	?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z
 00a3ac40	?Compress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z	RELOCATION_MATCH	?Compress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z
 00a3add0	?InternalCompress@CCompressorZlib_Retail@@QAEKPBXKAAV?$CArray@E@@@Z	RELOCATION_MATCH	InternalCompress
 00a3ae70	??0CACompressor@@QAE@PAXK@Z	RELOCATION_MATCH	??0CACompressor@
@@ -28948,7 +28948,7 @@ address	symbol	status	leaf_given
 0055d070	?GetDescription@CTCPhotojournalCapture@@SI?AVCWideString@@ABV2@@Z	RELOCATION_MATCH	?GetDescription@CTCPhotojournalCapture@@SI?AVCWideString@@ABV2@@Z
 00401630	??1CDiskFileWin32@@UAE@XZ	RELOCATION_MATCH	??1CDiskFileWin32@@UAE@XZ
 004110d0	?_M_fill_insert@?$vector@DV?$allocator@D@std@@@std@@QAEXPADIABD@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@DV?$allocator@D@std@@@std@@QAEXPADIABD@Z
-009a3460	?ReadTextFileIntoArray@?A0x4553b1e9@@YIKABVCWideString@@AAV?$CArray@G@@@Z	RELOCATION_MATCH	?ReadTextFileIntoArray@?A0x
+009a3460	?ReadTextFileIntoArray@?A0x6d1434fb@@YIKABVCWideString@@AAV?$CArray@G@@@Z	RELOCATION_MATCH	?ReadTextFileIntoArray@?A0x
 004d55d0	?Alloc@CTCCoopSpirit@@SIPAVCTCBase@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CTCCoopSpirit@@SIPAVCTCBase@@AAVCThing@@@Z
 004d55ed	?StatGetClassTypeName@CTCCoopSpirit@@SI?AVCCharString@@XZ	RELOCATION_MATCH	?StatGetClassTypeName@CTCCoopSpirit@@SI?AVCCharString@@XZ
 0066fb10	?AddScore@CTCCoopSpirit@@QAEXJ@Z	MATCH	?AddScore@CTCCoopSpirit@@QAEXJ@Z
@@ -29364,3 +29364,5 @@ address	symbol	status	leaf_given
 005cd2a6	??0CTCInventoryStats@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCInventoryStats@@QAE@AAVCThing@@@Z
 005ce0e6	?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z	RELOCATION_MATCH	?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
 005d1f0c	?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z	RELOCATION_MATCH	?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+004a1840	?Load@CWorld@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	?Load@CWorld@@QAEXABVCWideString@@@Z
+00a3ab00	?InternalDecompress@CCompressorZlib@@QAEKPBXKPAXK@Z	RELOCATION_MATCH	?InternalDecompress@CCompressorZlib@@QAEKPBXKPAXK@Z

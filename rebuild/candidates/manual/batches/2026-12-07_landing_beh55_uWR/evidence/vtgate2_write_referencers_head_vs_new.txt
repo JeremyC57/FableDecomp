@@ -1,0 +1,2 @@
+## head GATE2 BAD slot4BAD=0 allBAD=22
+## new GATE2 BAD slot4BAD=0 allBAD=22

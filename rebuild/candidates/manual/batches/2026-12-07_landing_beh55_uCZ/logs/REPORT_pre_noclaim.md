@@ -1,0 +1,2 @@
+- screen (/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentBEH55/runs/uCZ): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+- FAIL: holds: 1 row(s) would be held

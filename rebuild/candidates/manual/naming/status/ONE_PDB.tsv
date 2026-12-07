@@ -1687,9 +1687,11 @@ address	set	witnessed_by_other_row	symbol
 005f853e	fablewin	y	??4?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAEAAU01@ABU01@@Z
 005f8578	fablewin	n	??0?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@QAE@ABU01@@Z
 005f8ec0	fablewin	y	??0?$vector@W4EHeroAbility@@V?$allocator@W4EHeroAbility@@@std@@@std@@QAE@I@Z
+005f9074	fablewin	y	??4?$vector@U?$pair@JW4EHeroAbility@@@std@@V?$allocator@U?$pair@JW4EHeroAbility@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
 005f9452	fablewin	y	??0?$map@W4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@U?$less@W4EUISpellCategory@CTCInventoryAbilities@@@std@@V?$allocator@U?$pair@$$CBW4EUISpellCategory@CTCInventoryAbilities@@PAVCComponent@NUISystem@@@std@@@6@@std@@QAE@XZ
 005f9b1e	fablewin	y	??$sort_heap@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@0V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
 005f9b5a	fablewin	y	??$sort_heap@PAU?$pair@JJ@std@@V?$CKeyPairCompareLess@JJ@@@std@@YIXPAU?$pair@JJ@0@0V?$CKeyPairCompareLess@JJ@@@Z
+005f9bb2	fablewin	y	??4?$CVectorMap@JW4EHeroAbility@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@@QAEAAV0@ABV0@@Z
 005f9ea5	fablewin	y	??A?$map@W4EHeroAbility@@PAVCComponent@NUISystem@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAEAAPAVCComponent@NUISystem@@ABW4EHeroAbility@@@Z
 005fa0e7	fablewin	y	??1?$vector@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@V?$allocator@U?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@2@@std@@QAE@XZ
 005fa39c	fablewin	y	?OnItemSelected@CTCInventoryAbilities@@UAEXJAA_N@Z
@@ -7320,6 +7322,7 @@ address	set	witnessed_by_other_row	symbol
 01253fe0	egod	y	??_7CTCInventoryWeapons@@6BCBase@NHeroInformationScreens@@@
 01253ff4	egod	y	??_7CTCInventoryWeapons@@6BCTCInventoryBase@NInventory@@@
 01254ac4	egod	y	??_7CTCInventoryStats@@6BCBase@NHeroInformationScreens@@@
+01254adc	egod	y	??_7CTCInventoryStats@@6BCTCInventoryBase@NInventory@@@
 012554fc	egod	y	??_7CTCWeapon@@6B@
 01255670	egod	y	??_7CAnimComponentTransitionInTime@@6B@
 01255698	egod	y	??_7CAnimComponentDelayTime@@6B@

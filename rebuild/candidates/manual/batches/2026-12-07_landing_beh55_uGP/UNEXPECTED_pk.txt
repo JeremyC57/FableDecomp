@@ -1,0 +1,22 @@
+land: lander: {'accepted': 11, 'landed': 10, 'held': 1, 'recheck_failed': 1, 'rejects_queued': 0}
+  {"accepted": 11, "landed": 10, "held": 1, "recheck_failed": 1, "rejects_queued": 0}
+post: 00401630: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	424	-	n	n	?ReadTextFileIntoArray@?A0x18d3cb9c@@YIKABVCWideString@@AAV?$CArray@G@@@Z
+post: 00401630: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	39	-	n	n	?ReadTextFileIntoArray@?A0x18d3cb9c@@YIKABVCCharString@@AAV?$CArray@G@@@Z
+post: 00415c30: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	424	-	n	n	?ReadTextFileIntoArray@?A0x54ed2e70@@YIKABVCWideString@@AAV?$CArray@G@@@Z
+post: 00415c30: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	39	-	n	n	?ReadTextFileIntoArray@?A0x54ed2e70@@YIKABVCCharString@@AAV?$CArray@G@@@Z
+post: 009a3460: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	39	-	n	n	?ReadTextFileIntoArray@?A0x859db5d9@@YIKABVCCharString@@AAV?$CArray@G@@@Z
+post: 00401630: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0099a300	b	pickany	5	7	n	n	??1CAFile@@UAE@XZ
+post: 00415c30: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0099a300	b	pickany	5	7	n	n	??1CAFile@@UAE@XZ
+post: 004a1840: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0099a300	b	pickany	5	7	n	n	??1CAFile@@UAE@XZ
+post: 0055d070: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0099a300	b	pickany	5	7	n	n	??1CAFile@@UAE@XZ
+post: 009a3460: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0099a300	b	pickany	5	7	n	n	??1CAFile@@UAE@XZ
+post: 00507c30: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0050d240	c	pickany	53	53	n	n	?ReleaseData@?$CCountedPointer@VCMap@@@@QAEXXZ
+post: 00507c30: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004046b0	b	pickany	5	62	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+post: 00507c30: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00411910	b	pickany	88	77	n	y	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+post: 00507c30: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0051cf10	a2,b,c	pickany	283	282	n	y	?_M_insert_overflow@?$vector@VCRegion@@V?$allocator@VCRegion@@@std@@@std@@IAEXPAVCRegion@@ABV3@ABU__false_type@2@I_N@Z
+post: 00507c30: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00519a50	b	pickany	294	286	n	y	?_M_insert_overflow@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@IAEXPAVCMapInfo@@ABV3@ABU__false_type@2@I_N@Z
+post: 00507c30: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0051a6d0	b	pickany	323	302	n	y	?_M_fill_insert@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXPAVCMapInfo@@IABV3@@Z
+post: pk_all --leaf: 3 finding(s)
+  00507c30: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	00410f30	a,b	pickany	19	77	y	y	??0?$CArray@D@@QAE@I@Z
+  00507c30: leaf-referenced NEQ (not identical in HEAD and new) NEQ	NEQ	00485ff3	a,b	pickany	50	49	y	y	?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z
+  00507c30: leaf-referenced NEQ (not HEAD has it NEQ leaf-referenced; not identical in HEAD and new) NEQ	NEQ	0051be20	a,b	pickany	100	147	y	y	?resize@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAEXI@Z

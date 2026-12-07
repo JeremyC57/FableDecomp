@@ -1,0 +1,10 @@
+# vtgate2 on the 34 landed emitters of ??_7CCompressorZlib@@6B@ (HEAD census objects): HEAD vs VTG_EXTRA = SELF_SYMBOLS.tsv; BAD slots counted
+## head: GATE2 BAD
+      1 0 00996ed0 ?v00@CDataInputStream@@UAEXXZ
+      1 2 00405fa0 ?GetPosition@CDataInputStream@@UBEKXZ
+      1 3 00993c80 ?Close@CDataInputStream@@UAEXXZ
+     27 7 00a3abe0 ?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z
+## new: GATE2 BAD
+      1 0 00996ed0 ?v00@CDataInputStream@@UAEXXZ
+      1 2 00405fa0 ?GetPosition@CDataInputStream@@UBEKXZ
+      1 3 00993c80 ?Close@CDataInputStream@@UAEXXZ

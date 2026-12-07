@@ -63,6 +63,14 @@ public:
     // the includer declares CArray (engine/CArray.h).
     unsigned long InternalCompress(const void*,unsigned long,CArray<unsigned char>&);
 #endif
+#ifdef FABLE_RETAIL_CCOMPRESSORZLIB_ALLOCATORS
+    // Opt-in (agent BEH55, row 0x00A3AB00 InternalDecompress): the zlib allocator hooks, private statics in Ego_r.pdb / FableWin.pdb /
+    // Ego_d: ?Alloc@CCompressorZlib@@CAPAXPAXII@Z (retail 0x00A3A9C0) and ?Free@CCompressorZlib@@CAXPAX0@Z (0x00A3AA00), both bound.
+    // Declarations only; no layout change.
+private:
+    static void* __cdecl Alloc(void*,unsigned int,unsigned int);   // 0x00A3A9C0
+    static void __cdecl Free(void*,void*);                           // 0x00A3AA00
+#endif
 private:
     void Initialise();
     z_stream_s Stream;

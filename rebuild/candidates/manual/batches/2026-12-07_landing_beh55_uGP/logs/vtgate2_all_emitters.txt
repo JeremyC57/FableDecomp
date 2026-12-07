@@ -1,0 +1,114 @@
+VTG_EXTRA 0099abd0 ?GetPosition@CDiskFileWin32@@UBEJXZ
+VTG_EXTRA 00401630 ??1CDiskFileWin32@@UAE@XZ
+VTG_EXTRA 00415c30 ??0CDiskFileWin32@@QAE@XZ
+VTG_EXTRA 004184bd ?Init@CMainGameComponent@@UAEXXZ
+VTG_EXTRA 004a1840 ?Load@CWorld@@QAEXABVCWideString@@@Z
+VTG_EXTRA 0055d070 ?GetDescription@CTCPhotojournalCapture@@SI?AVCWideString@@ABV2@@Z
+VTG_EXTRA 00642aa0 ?PopulateMinimapThemeList@CMinimapData@@QAEXABVCWorldMap@@J@Z
+VTG_EXTRA 0099a960 ?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z
+VTG_EXTRA 009a3460 ?ReadTextFileIntoArray@?A0x4553b1e9@@YIKABVCWideString@@AAV?$CArray@G@@@Z
+VTG_EXTRA 009f57a0 ?Update@CInputManager@@UAEXXZ
+VTG_EXTRA 00507c30 ?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z
+00401630.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00402510.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00415c30.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00416953.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 BAD notes 1
+  0 BAD 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0047f58b.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 BAD notes 1
+  0 BAD 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0047f58b.obj ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1
+  0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  2 BAD 00405fa0 ?GetPosition@CDataInputStream@@UBEKXZ want ?GetPosition@CDataInputStream_Methods@@QAEKXZ
+  3 BAD 00993c80 ?Close@CDataInputStream@@UAEXXZ want ?CDataInputStream_Close@@YIXPAUDS@@@Z
+004959e0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+004959e0.obj ??_7CStringParser@@6B@ retail 0122d874 slots 1 OK notes 0
+  0 OK 004047d0 ??_ECStringParser@@UAEPAXI@Z ??_G bytes EQ (56)
+0049a0b0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+0049a0b0.obj ??_7CSurface@@6B@ retail 0122f84c slots 1 OK notes 0
+  0 OK 0041c9c0 ??_ECSurface@@UAEPAXI@Z ??_G bytes EQ (36)
+0049f4c0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+004a1840.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+004a1840.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+004a21f0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+004a21f0.obj ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 0
+  0 OK 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD 00405fa0 ?GetPosition@CDataInputStream@@UBEKXZ want ?GetPosition@CDataInputStream_Methods@@QAEKXZ
+  3 BAD 00993c80 ?Close@CDataInputStream@@UAEXXZ want ?CDataInputStream_Close@@YIXPAUDS@@@Z
+004a21f0.obj ??_7CStringParser@@6B@ retail 0122d874 slots 1 OK notes 0
+  0 OK 004047d0 ??_ECStringParser@@UAEPAXI@Z ??_G bytes EQ (56)
+004fe2a0.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+004fe2a0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+004fe2a0.obj ??_7CMemoryFile@@6B@ retail 0122e0fc slots 16 BAD notes 1
+  0 BAD 004120c0 ??_ECMemoryFile@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  11 BAD 00412070 ?GetPathname@CMemoryFile@@UBE?AVCWideString@@XZ want ?CMemoryFile_GetPathname@@YIPAVCWideString@@PBVCMemoryFile@@PAXPAV1@@Z
+  14 BAD 009e97f0 ?Clone@CMemoryFile@@UBEPAVCAFile@@XZ want ?CMemoryFile_Clone@@YIPAVCMemoryFile@@PAV1@@Z
+00507650.obj ??_7?$CTBaseSingleton@VCEngineManager@@@@6B@ retail 0123156c slots 1 OK notes 1
+  0 OK 004360f0 ??_E?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00507650.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00507650.obj ??_7CEngineManager@@6B@ retail 01231584 slots 1 OK notes 0
+  0 OK 00437020 ??_ECEngineManager@@UAEPAXI@Z ??_G bytes EQ (30)
+0055d070.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+0055d180.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00597228.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 BAD notes 1
+  0 BAD 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00597228.obj ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 1
+  0 BAD 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  2 BAD 00405fa0 ?GetPosition@CDataInputStream@@UBEKXZ want ?GetPosition@CDataInputStream_Methods@@QAEKXZ
+  3 BAD 00993c80 ?Close@CDataInputStream@@UAEXXZ want ?CDataInputStream_Close@@YIXPAUDS@@@Z
+00598463.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 BAD notes 1
+  0 BAD 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+006c3620.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+006c37d0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+009a3460.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+009a8840.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+009a8840.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+009c47a0.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+009c47a0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+009d0380.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+009d0380.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+009d4c30.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+009d4c30.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00a38c20.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00a38c20.obj ??_7CMemoryDataInputStream@@6B@ retail 0123675c slots 11 BAD notes 0
+  0 OK 00485420 ??_ECMemoryDataInputStream@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD 00405fa0 ?GetPosition@CDataInputStream@@UBEKXZ want ?GetPosition@CDataInputStream_Methods@@QAEKXZ
+  3 BAD 00993c80 ?Close@CDataInputStream@@UAEXXZ want ?CDataInputStream_Close@@YIXPAUDS@@@Z
+00a60d40.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+00a60d40.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00b3c5d0.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+00b3c5d0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00b3c5d0.obj ??_7CSurface@@6B@ retail 0122f84c slots 1 OK notes 0
+  0 OK 0041c9c0 ??_ECSurface@@UAEPAXI@Z ??_G bytes EQ (36)
+00b61ff0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 BAD

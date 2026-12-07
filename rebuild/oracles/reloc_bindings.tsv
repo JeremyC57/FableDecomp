@@ -3692,10 +3692,9 @@ __imp__GlobalFree@4	0143fdf8	0098eb20
 ?g_initialisedCount_013bca14@@3JA	013bca14	0099a490
 __imp__SetFilePointer@16	0143fde8	0099a560
 __imp__FlushFileBuffers@4	0143fda8	0099a920
-??0CStringFileArgument@@QAE@ABU0@@Z	0099ec30	0099aa90
+??0CStringFileArgument@@QAE@ABU0@@Z	0099ec30	0099ac90
 ?DebugMessage@@3P6IXPBD@ZA	013bca00	0099aa90
 __TI2?AVCBBBFileException@@	01369380	0099aa90
-_CDiskFileWin32_SetFilePointerIAT_0099abd0	0143fde8	0099abd0
 ?g_EmptyCharString_0129A8E0@@3PADA	0129a8e0	0099af00
 ?g_FableEmptyWideString_0129A8E0@@3PAGA	0129a8e0	0099af10
 ?g_emptyWideString@@3PAGA	0129a8e0	0099b070
@@ -4094,10 +4093,7 @@ _vsprintf	00bfedd0	00a381d0
 ?Destroy_00a3a2f0@@YIXPAX@Z	00a3a2f0	00a3a380
 ?Alloc@CCompressorZlib@@CAPAXPAXII@Z	00a3a9c0	00a3aa10
 ?Free@CCompressorZlib@@CAXPAX0@Z	00a3aa00	00a3aa10
-?ZlibAlloc@@YAPAXPAXII@Z	00a3a9c0	00a3ab00
-?ZlibFree@@YAXPAX0@Z	00a3aa00	00a3ab00
 ?g_staticInflate@@3USStaticInflateState@@A	013d27ec	00a3ab00
-?InternalDecompress@CCompressorZlib_Retail@@QAEKPBXKPAXK@Z	00a3ab00	00a3abe0
 ?InternalCompress@CCompressorZlib_Retail@@QAEKPBXKPAXK@Z	00a3aa40	00a3add0
 ?DeallocateUnusedMemory@?$CArray@E@@QAEXXZ	009b5db0	00a3add0
 __aulldiv	00bfee00	00a3add0
@@ -41766,3 +41762,11 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ??0?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKJ@std@@@1@@Z	004518b7	004533c5
 ??0?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE@XZ	004533c5	005cd2a6
 ??0CTCInventoryStats@@QAE@AAVCThing@@@Z	005cd2a6	004d2fdc
+?GetPosition@CDiskFileWin32@@UBEJXZ	0099abd0	00401630
+?CompressAsImage@CACompressor@@UAEXPAXK0KJJJAAVCCompressionInfo@@@Z	0052add0	0044b120
+?Compress@CACompressor@@UAEXPAXK0KAAVCCompressionInfo@@@Z	0052ade0	0044b120
+?Decompress@CACompressor@@UAEXPAXK0KAAVCCompressionInfo@@@Z	0052adf0	0044b120
+?SetQuality@CACompressor@@UAEXM@Z	0052ae00	0044b120
+?CompressAsImage@CCompressorZlib@@UAEXPBXKPAXKJJJAAVCCompressionInfo@@@Z	0052ae10	0044b120
+?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z	00a3abe0	0044b120
+?Compress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z	00a3ac40	0044b120

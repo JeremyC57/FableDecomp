@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??_ECDiskFileWin32@@UAEPAXI@Z	004016b0	00401630	HP26 slot witness: ??_7CDiskFileWin32@@6B@ slot 0 emitted by landed row 00401630 (other_spelling; target rtti_identified)
+add	??_E?$CTBaseSingleton@VCEngineManager@@@@UAEPAXI@Z	004360f0	00507c30	HP26 slot witness: ??_7?$CTBaseSingleton@VCEngineManager@@@@6B@ slot 0 emitted by landed row 00507c30 (other_spelling; target agree_std)
+add	??_ECDiskFileWin32@@UAEPAXI@Z	004016b0	009a3460	HP26 slot witness: ??_7CDiskFileWin32@@6B@ slot 0 emitted by landed row 009a3460 (other_spelling; target rtti_identified)

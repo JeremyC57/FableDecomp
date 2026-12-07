@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0099aa90   RELOCATION_MATCH PASS   Write
+
+WINS: 1
+  0099aa90 RELOCATION_MATCH CDiskFileWin32::?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z

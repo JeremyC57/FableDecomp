@@ -1,0 +1,3 @@
+address	note	status
+004afb00	CQuestManager::OnDeactivateEntity: local CQuestManager / CThing / CScriptBase models	not attempted (context; BEH54 HELD analysis stands)
+004c7cf0	CThing::OnKill: local CQuestManager / CTBaseSingletonNoDefaultAlloc	not attempted (context)

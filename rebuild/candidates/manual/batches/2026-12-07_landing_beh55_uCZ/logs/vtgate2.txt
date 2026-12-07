@@ -1,0 +1,3 @@
+VTG_EXTRA 00a3abe0 ?Decompress@CCompressorZlib@@UAEXPBXKPAXKAAVCCompressionInfo@@@Z
+VTG_EXTRA 00a3ab00 ?InternalDecompress@CCompressorZlib@@QAEKPBXKPAXK@Z
+GATE2 OK

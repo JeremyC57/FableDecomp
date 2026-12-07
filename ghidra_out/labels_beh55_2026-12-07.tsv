@@ -1,0 +1,5 @@
+address	name	evidence
+0099abd0	CDiskFileWin32::GetPosition	Landed self (PDB: Ego_r + FableWin), landing_beh55_uGP
+0099aa90	CDiskFileWin32::Write	Landed self (PDB), landing_beh55_uWR
+00a3abe0	CCompressorZlib::Decompress	Landed self (PDB), landing_beh55_uCZ
+00a3ab00	CCompressorZlib::InternalDecompress	Landed self (PDB: Ego_r + FableWin), landing_beh55_uCZ
