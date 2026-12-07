@@ -1,0 +1,17 @@
+# symeq.py (disassembly + relocations, addresses stripped; sha1 prefix). Last line of each block = run vl's 00512630 object; the others = HEAD objects of landed rows (census_lib.sh, catalog flags).
+## ??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z
+e431ad58c385 insns=22 00514160.obj
+e431ad58c385 insns=22 00ab2160.obj
+e431ad58c385 insns=22 00f3ba70.obj
+e431ad58c385 insns=22 00f3bdd0.obj
+e431ad58c385 insns=22 00f3cf50.obj
+e431ad58c385 insns=22 00f3d980.obj
+e431ad58c385 insns=22 00512630.obj
+## ??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z
+nosym        insns=0 00514160.obj
+42d2f2b2ae07 insns=32 00ab2160.obj
+42d2f2b2ae07 insns=32 00f3ba70.obj
+42d2f2b2ae07 insns=32 00f3bdd0.obj
+42d2f2b2ae07 insns=32 00f3cf50.obj
+42d2f2b2ae07 insns=32 00f3d980.obj
+42d2f2b2ae07 insns=32 00512630.obj

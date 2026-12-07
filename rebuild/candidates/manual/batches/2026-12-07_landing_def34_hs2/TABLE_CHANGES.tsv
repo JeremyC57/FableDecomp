@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?OnStatLevelChange@CTCHeroExperience_Retail@@QAEX_N@Z	006d83b0	006d8b00	made-up row-local class; the port calls the PDB ?OnStatLevelChange@CTCHeroExperience@@AAEX_N@Z (already bound, witness 006d8980)
+delete	?UpdateAbilitiesForStat@CTCHeroExperience_Retail@@QAEXJ_N@Z	006d8170	006d8b00	made-up row-local class; the port calls the PDB ?UpdateAbilitiesForStat@CTCHeroExperience@@AAEXW4EHeroTrainableStatType@@_N@Z (already bound, witness 006d8980)
+delete	?resize@CAttackHistoryList@@QAEXKABUSAttackRecord@@@Z	006db9d0	006d8b00	made-up row-local struct; the port calls the STLport list<pair<EDamageAttribute,long> >::resize (0x006DB9D0 self)
+add	?resize@?$list@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@QAEXIABU?$pair@W4EDamageAttribute@@J@2@@Z	006db9d0	006d8b00	STLport list<pair<EDamageAttribute,long> >::resize(size_type, const pair&) on AttackHistory +0x50 (call at 0x006D8B21); the landed 0x006DB9D0 self; plain STLport spelling (agree_std)

@@ -2262,6 +2262,11 @@ public:
         }
     }
 #endif
+#ifdef FABLE_RETAIL_STLP_LIST_RESIZE_DECL
+    // Per-TU opt-in (agents DEF33 / DEF34, row 0x006D8B00 CTCHeroExperience::OnInitialActivate): STLport 4.6 list::resize(size_type, const _Tp&),
+    // called out of line in retail (list<pair<EDamageAttribute,long> >::resize 0x006DB9D0, the landed row's self). Declaration only.
+    void resize(size_t new_size,const _Tp& x);
+#endif
 };
 #ifdef FABLE_RETAIL_STLP_LIST_ASSIGN_BODY
 // NF78 opt-in: STLport 4.6 _list.c operator=: assign over the existing elements pairwise, then erase the surplus or insert copies of

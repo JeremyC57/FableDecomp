@@ -1,4 +1,4 @@
-// Behaviour test for 0x00512630 std::vector<unsigned long>(n, value): n slots allocated, every one equal to value,
+// Behaviour test for 0x00512630 std::vector<long>(n, value): n slots allocated, every one equal to value,
 // finish == end of storage == start + n; n == 0 leaves all three pointers null.
 #include <cstdio>
 #include <cstdlib>

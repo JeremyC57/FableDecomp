@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006d8b00   RELOCATION_MATCH PASS   OnInitialActivate
+
+WINS: 1
+  006d8b00 RELOCATION_MATCH CTCHeroExperience::?OnInitialActivate@CTCHeroExperience@@UAEXXZ

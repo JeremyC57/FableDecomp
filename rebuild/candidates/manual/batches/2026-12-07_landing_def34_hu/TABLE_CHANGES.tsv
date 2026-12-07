@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?OnStatLevelChange@CTCHeroExperience_Methods@@QAEX_N@Z	006d83b0	006d8ad0	made-up row-local helper; the port calls the PDB ?OnStatLevelChange@CTCHeroExperience@@AAEX_N@Z (already bound, witness 006d8980)
+delete	?UpdateAbilitiesForStat@CTCHeroExperience_Methods@@QAEXJ_N@Z	006d8170	006d8ad0	made-up row-local helper; the port calls the PDB ?UpdateAbilitiesForStat@CTCHeroExperience@@AAEXW4EHeroTrainableStatType@@_N@Z (already bound, witness 006d8980)

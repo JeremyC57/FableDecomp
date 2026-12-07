@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	005d82f3	005d85de	NF501 witness: leaf relocation of landed row 005d85de (func, self; target agree_std)

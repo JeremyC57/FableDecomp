@@ -1,0 +1,3 @@
+address	from	to	why
+005d82f3	split_unknown	agree_std	the mis-bound _Vector_base<long> line deleted; only the self's STLport _Vector_base<NUISystem::CComponent*> spelling remains
+005d85de	split_fixable	agree_std	self respelt to the vector<NUISystem::CComponent*> copy constructor the binder 0x005CDD86 already uses

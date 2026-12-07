@@ -1,0 +1,9 @@
+# gen/trkrun.sh all vs vl hs2 hu (applied in landing order v wt_DEF34): exactly the union of the four EXPECTED_MOVES.tsv files
+address	from	to
+005d82f3	split_unknown	agree_std
+005d85de	split_fixable	agree_std
+006d8170	split_fixable	agree_pdb
+006d83b0	split_fixable	agree_pdb
+006d8ad0	split_fixable	agree_pdb
+006d8b00	standin	agree_pdb
+006db9d0	split_fixable	agree_pdb

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006d8ad0   RELOCATION_MATCH PASS   UpdateAbilitiesForAllStats
+
+WINS: 1
+  006d8ad0 RELOCATION_MATCH CTCHeroExperience::?UpdateAbilitiesForAllStats@CTCHeroExperience@@AAEX_N@Z

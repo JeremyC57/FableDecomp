@@ -289681,7 +289681,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00512630'
-        Module = 'std::vector<unsigned long,std::allocator<unsigned long> >'
+        Module = 'std::vector<long,std::allocator<long> >'
         Source = '00/51/stdvectorunsignedlongstdallocatorunsignedlong_vector_00512630.cpp'
         TestSource = '00/51/stdvectorunsignedlongstdallocatorunsignedlong_vector_00512630_test.cpp'
         PassPattern = '00512630_TEST PASS'
@@ -291061,7 +291061,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005d85de'
-        Module = 'std::vector<long>'
+        Module = 'std::vector<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*> >'
         Source = '00/5d/stdvectorlong_vector_005d85de.cpp'
         TestSource = '00/5d/stdvectorlong_vector_005d85de_test.cpp'
         PassPattern = '005d85de_TEST PASS'

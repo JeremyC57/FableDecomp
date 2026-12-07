@@ -1,0 +1,6 @@
+address	name	evidence
+005d82f3	std::_Vector_base<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*> >::_Vector_base	Landed self (PDB), landing_def34_vs
+005d85de	std::vector<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*> >::vector	Landed self (PDB), landing_def34_vs
+00512630	std::vector<long,std::allocator<long> >::vector	Landed self (PDB), landing_def34_vl
+006d8ad0	CTCHeroExperience::UpdateAbilitiesForAllStats	Landed self (PDB), landing_def34_hu
+006d8b00	CTCHeroExperience::OnInitialActivate	Landed self (PDB), landing_def34_hs2

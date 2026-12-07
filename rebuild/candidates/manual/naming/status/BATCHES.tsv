@@ -2,6 +2,7 @@ tier	fix	klass	n_targets	n_rows_touched	header	targets
 T1	access	(none)	2	1		013bacb4 013bacb8
 T1	access	CBankFile	1	1	engine/CBankFile.h	009d0880
 T1	access	CBankFileAsync	1	1	engine/CBankFileAsync.h	009d5200
+T1	access	CCombatActionBase	1	1	engine/CCombatActionBase.h	00859a20
 T1	access	CDrawQuestInfo	1	1		0064a37b
 T1	access	CEnginePrimitiveManager	1	1	engine/CEnginePrimitiveManager.h	00bacda0
 T1	access	CEnginePrimitiveOcclusionInfo	1	1	engine/CEnginePrimitiveOcclusionInfo.h	00b2f8b0
@@ -255,6 +256,7 @@ T1	signature	CChunkedFileChunk	1	1	engine/CChunkedFileChunk.h	00aa75c0
 T1	signature	CCombatManager	1	2	engine/CCombatManager.h	006e9360
 T1	signature	CComponent	1	3		00533b50
 T1	signature	CConsole	1	1	engine/CConsole.h	009ed190
+T1	signature	CCreatureAction_BanditKingAttack	1	1	engine/CCreatureAction_BanditKingAttack.h	008c9410
 T1	signature	CCreatureAction_PlayAnimation	1	1	engine/CCreatureAction_PlayAnimation.h	00843a80
 T1	signature	CCreatureAction_UnsheatheItemFromInventory	1	1	engine/CCreatureAction_UnsheatheItemFromInventory.h	0069f0f0
 T1	signature	CDataBank	1	1		0129b528
@@ -332,7 +334,7 @@ T1	other	list	16	19		00463871 004ba390 004c3460 00517720 00519420 0055c4c0 00579
 T1	other	map	12	17		004df86c 005692b0 005698a0 005bbbf3 0062ee80 006f33a0 00721640 00802190 008267c0 00a96e40 00ad6140 00cd3d2e
 T1	other	CCharString	11	125		0099e4b0 0099e960 0099eae0 0099eaf0 0099ebf0 0099ec30 0099ed10 0099efb0 0129aaf4 013bd800 013bd804
 T1	other	NEngineInternal	10	25	engine/NEngineInternal.h	01436e18 01436e1c 01436e24 01436e48 01436e58 01436e74 01436e84 01436e88 01436e8c 01436ea8
-T1	other	CAIStateGroupBase	9	24	engine/CAIStateGroupBase.h	008fcec0 008fcf40 008fcfa0 0097d6f0 0097da40 0097e200 0097e380 0097f870 00c3f760
+T1	other	CAIStateGroupBase	9	23	engine/CAIStateGroupBase.h	008fcec0 008fcf40 008fcfa0 0097d6f0 0097da40 0097e200 0097e380 0097f870 00c3f760
 T1	other	CTCGraphicAppearance	8	12		004bd200 004bd390 004bde90 004be490 004be4e0 004c08c0 004c12d0 013b8a04
 T1	other	sort_heap	8	8		00497570 00594b8d 007590c0 0081c7d0 0086c890 009b5af0 00a81d90 00a81e80
 T1	other	CTCInventoryBase	7	11		005bc499 005bc65b 005bc68e 005bd273 005bd4ea 005bff07 005c0121
@@ -356,7 +358,6 @@ T1	other	CUserProfileManager	5	5	engine/CUserProfileManager.h	00406cc0 004071c0 
 T1	other	pair	5	9		004d9d2f 0059256c 00592dfb 005930f3 00cba700
 T1	other	remove_if	5	5		004b91a0 004b9250 00711800 007118c0 0073e790
 T1	other	CBaseIntelligentPointer	4	48		00a01b10 00a01b50 00a01b90 00a01c10
-T1	other	CCombatActionBase	4	10	engine/CCombatActionBase.h	008571c0 00857520 00859a20 00859ef0
 T1	other	CPlayerGui	4	6	engine/CPlayerGui.h	004374d0 00438010 00438440 00438570
 T1	other	CScreenEffectPriorityStack	4	6		00880e50 008814c0 00881690 00881780
 T1	other	CSpawnedFunc	4	5	engine/CSpawnedFunc.h	012ccba4 012e35c4 012ea48c 012f59ac
@@ -372,6 +373,7 @@ T1	other	CBankFile	3	4	engine/CBankFile.h	009cbb80 009ccdc0 009cd620
 T1	other	CBaseClass	3	8	engine/CBaseClass.h	0099a2d0 0099a2e0 01231710
 T1	other	CBaseObject	3	3	engine/CBaseObject.h	0099a380 0099a3b0 0099a430
 T1	other	CChangingStateComponent	3	4		0052c730 0052ccf0 0052cf40
+T1	other	CCombatActionBase	3	5	engine/CCombatActionBase.h	008571c0 00857520 00859ef0
 T1	other	CCombatSequenceBase	3	7	engine/CCombatSequenceBase.h	008b0650 008b0a60 008b0b10
 T1	other	CCompressorZlib	3	2	engine/CCompressorZlib.h	00a3a7d0 00a3a9c0 00a3aa00
 T1	other	CDefString	3	6	engine/CDefString.h	0044fc00 004b7980 005fa740
@@ -1308,7 +1310,7 @@ T3	other	CTCInventoryStats	4	4	engine/CTCInventoryStats.h	004d2fdc 005cc862 005c
 T3	other	IS_THING_ALIVE	4	9		0048c740 004a88f0 004ab8f0 00655d04
 T3	other	CCombatRing	3	4		006e8790 006e8b60 006ebee0
 T3	other	CComponent	3	4		0052e830 005303f0 00535c10
-T3	other	CCreatureActionBase	3	10	engine/CCreatureActionBase.h	00692380 006925a0 006925e0
+T3	other	CCreatureActionBase	3	7	engine/CCreatureActionBase.h	00692380 006925a0 006925e0
 T3	other	CDrawQuestInfo	3	5		006463f0 0064f6dc 00654593
 T3	other	CGameJoystickManager	3	4	engine/CGameJoystickManager.h	0049bb30 0049bb40 0049bb50
 T3	other	CManager	3	5	engine/CManager.h	0041ce6a 006f9720 006f9790
@@ -4480,7 +4482,6 @@ T3	-	CCoverListOwner_00786580	1	2		00786580
 T3	-	CCreatureActionHeroJump_00c08a80	1	2		00c08a80
 T3	-	CCreatureAction_007ed420	1	2		007ed420
 T3	-	CCreatureAction_BalverineLungeAttack	1	3	engine/CCreatureAction_BalverineLungeAttack.h	008ccc70
-T3	-	CCreatureAction_BanditKingAttack	1	3	engine/CCreatureAction_BanditKingAttack.h	008c9410
 T3	-	CCreatureAction_CastWillDrainLifeSpell	1	2		008bbba0
 T3	-	CCreatureAction_CastWillLightningSpell	1	2	engine/CCreatureAction_CastWillLightningSpell.h	008bc8c0
 T3	-	CCreatureAction_DragonTakeOffIntoFlying	1	2	engine/CCreatureAction_DragonTakeOffIntoFlying.h	009533e0
@@ -4715,7 +4716,6 @@ T3	-	CModeJackOfBladesFlash	1	2		008d7e60
 T3	-	CModeScorpionKingExhausted	1	2		008d82b0
 T3	-	CModeSitBase	1	2		00f35a10
 T3	-	CModeSummonerLightningOrb	1	2		008cc180
-T3	-	CModeSummonerSummon	1	2		008cc0b0
 T3	-	CModeThunderLightningStorm	1	2		00740640
 T3	-	CModeWithTwoFilters_0073a5d0	1	2		0073a5d0
 T3	-	CMorphAction_00c3dcd0	1	2		00c3ce50
@@ -6083,7 +6083,6 @@ T3	emit ??_ECCreatureAction_Charge@@UAEPAXI@Z	(none)	1	1		008b87e0
 T3	emit ??_ECCreatureAction_ChargeStrike@@UAEPAXI@Z	(none)	1	1		008b8800
 T3	emit ??_GCCreatureAction_UnsheatheWeapons@@UAEPAXI@Z	(none)	1	1		008b8820
 T3	emit ??_GCCreatureAction_ScreamerDie@@UAEPAXI@Z	(none)	1	1		008b91e0
-T3	emit ?FinishAction@CCreatureAction_ForcePushOutOf@@UAEXXZ	(none)	1	1		008b93b0
 T3	emit ??_ECCreatureAction_CastWillForceSpell@@UAEPAXI@Z	(none)	1	1		008bdd00
 T3	emit ??_GCCreatureAction_CastWillEnflameSpell@@UAEPAXI@Z	(none)	1	1		008bdd60
 T3	emit ??_GCCreatureAction_CastPhysicalShieldSpell@@UAEPAXI@Z	(none)	1	1		008bddc0
@@ -6142,7 +6141,6 @@ T3	emit ??_ECCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z	(none)	1	1		008ca
 T3	emit ??_GCCreatureAction_NymphShot@@UAEPAXI@Z	(none)	1	1		008caa00
 T3	emit ??_GCCreatureAction_NymphIdleAfterShot@@UAEPAXI@Z	(none)	1	1		008caa20
 T3	emit ??_ECCreatureAction_SheatheWeapons@@UAEPAXI@Z	(none)	1	1		008cc3f0
-T3	emit ??_GCCreatureAction_SummonerSummonInto@@UAEPAXI@Z	(none)	1	1		008cc410
 T3	emit ??_ECCreatureAction_SummonerSummonOutOf@@UAEPAXI@Z	(none)	1	1		008cc430
 T3	emit ??_ECCreatureAction_SummonerLightningOrbInto@@UAEPAXI@Z	(none)	1	1		008cc450
 T3	emit ??_ECCreatureAction_SummonerLightningOrbOutOf@@UAEPAXI@Z	(none)	1	1		008cc480
@@ -6725,7 +6723,6 @@ T3	emit ?IsRunnable@CAIStateGroup_SeekEnemy@@UAE_NXZ	CAIStateGroupSeekEnemyMetho
 T3	emit ?InitStateGroup@CAIStateGroup_TavernServer@@MAEXABVCWorld@@AAVCThingAICreature@@	CAIStateGroupTavernServerMethods	1	1		00966930
 T3	emit ?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ	CAIStateGroupTavernServerMethods	1	1		00967650
 T3	emit ?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ	CAIStateGroup_ApprenticeHero	1	1	engine/CAIStateGroup_ApprenticeHero.h	0092a8a0
-T3	emit ?Update@CAIStateGroup_BanditKingCharge@@MAEXXZ	CAIStateGroup_BanditKingCharge	1	1	engine/CAIStateGroup_BanditKingCharge.h	00961790
 T3	emit ?OnReplace@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ	CAIStateGroup_BanditSitRoundCampfire	1	1	engine/CAIStateGroup_BanditSitRoundCampfire.h	0093afc0
 T3	emit ?Initialise@CAIStateGroup_BirdFlyToFood@@UAEXAAVCAIBrain@@AAVCThingAICreature@@J	CAIStateGroup_BirdFlyToFood_Retail	1	1		008fd860
 T3	emit ?IsStillValid@CAIStateGroup_BoastingCrowdMember@@MBE_NXZ	CAIStateGroup_BoastingCrowdMember	1	1		0095e870
@@ -6935,8 +6932,6 @@ T3	emit ??_ECContextSensitiveItemDef@@UAEPAXI@Z	CContextSensitiveItemDef	1	1	eng
 T3	emit ?Update@CAIStateGroup_BalverineCornered@@MAEXXZ	CCorneredMethods	1	1		0094f640
 T3	emit ?Transfer@CCreatureAbilityDef@@UAEXAAVCPersistContext@@@Z	CCreatureAbilityDef	1	1		00459353
 T3	emit ??_GCCreatureAbilityDef@@UAEPAXI@Z	CCreatureAbilityDef	1	1		00459407
-T3	emit ?Clone@CCreatureAction_BanditKingAttack@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BanditKingAttack	1	1	engine/CCreatureAction_BanditKingAttack.h	008c97e0
-T3	emit ?IsToFaceTarget@CCreatureAction_BanditKingAttack@@UBE_NXZ	CCreatureAction_BanditKingAttack_Methods	1	1		008c94b0
 T3	emit ?Clone@CCreatureAction_BanditKingGetHit@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BanditKingGetHit	1	1	engine/CCreatureAction_BanditKingGetHit.h	006f8830
 T3	emit ?PerformAction@CCreatureAction_BanditKingLunge@@UAEXXZ	CCreatureAction_BanditKingLunge	1	1	engine/CCreatureAction_BanditKingLunge.h	008c8180
 T3	emit ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ	CCreatureAction_BanditKingStuck	1	1	engine/CCreatureAction_BanditKingStuck.h	008c8f70
@@ -6950,9 +6945,7 @@ T3	emit ?IsToFaceTargetAtStart@CCreatureAction_BlockRespond@@UBE_NXZ	CCreatureAc
 T3	emit ?Clone@CCreatureAction_BriarRoseConcentrateOutof@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_BriarRoseConcentrateOutof	1	1		008c3d60
 T3	emit ?Clone@CCreatureAction_CastTimeSpell@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_CastTimeSpell	1	1	engine/CCreatureAction_CastTimeSpell.h	008cee70
 T3	emit ?PerformAction@CCreatureAction_CastWillTurncoatSpell@@UAEXXZ	CCreatureAction_CastWillTurncoatSpell	1	1		008b95a0
-T3	RTTI names ?FinishAction@CCombatAction_GenericResponseToDecapitation@@UAEXXZ	CCreatureAction_Die	1	1	engine/CCreatureAction_Die.h	00865e20
 T3	RTTI names ?FinishAction@CCreatureAction_StabbedToDeath@@UAEXXZ	CCreatureAction_Die	1	1	engine/CCreatureAction_Die.h	0087e840
-T3	RTTI names ?FinishAction@CCreatureAction_ScorpionKingDeath@@UAEXXZ	CCreatureAction_Die	1	1	engine/CCreatureAction_Die.h	008c3f00
 T3	RTTI names ?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ	CCreatureAction_Die	1	1	engine/CCreatureAction_Die.h	008c9fc0
 T3	emit ?Clone@CCreatureAction_Die@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_Die	1	1	engine/CCreatureAction_Die.h	008edbd0
 T3	emit ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_DragonFireBlastForward	1	1	engine/CCreatureAction_DragonFireBlastForward.h	00953eb0
@@ -6998,7 +6991,6 @@ T3	emit ?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ	CCreatureAction_SnapDr
 T3	emit ?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ	CCreatureAction_SnapDragonFast	1	1	engine/CCreatureAction_SnapDragonFast.h	008f5220
 T3	emit ?GetAnimationTransitionInTime@CCreatureAction_StabbedToDeath@@UBEJXZ	CCreatureAction_StabbedToDeath_Methods	1	1		0087fe60
 T3	emit ?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_StartEatingAtTable	1	1		0096d4d0
-T3	emit ?FinishAction@CCreatureAction_SummonerLightningOrbInto@@UAEXXZ	CCreatureAction_SummonerLightningOrbInto	1	1	engine/CCreatureAction_SummonerLightningOrbInto.h	008cabe0
 T3	emit ?PerformAction@CCreatureAction_SummonerLightningOrbOutOfGroundSmash@@UAEXXZ	CCreatureAction_SummonerLightningOrbOutOfGroundSmash	1	1		008cb500
 T3	emit ?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ	CCreatureAction_TentacleRise	1	1	engine/CCreatureAction_TentacleRise.h	008cf610
 T3	emit ?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ	CCreatureAction_TentacleStrikeInto	1	1	engine/CCreatureAction_TentacleStrikeInto.h	008cf700
@@ -7010,7 +7002,6 @@ T3	emit ?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ	CCreatureActio
 T3	emit ?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_UndeadRiseUp	1	1	engine/CCreatureAction_UndeadRiseUp.h	0074df80
 T3	emit ?FinishAction@CCreatureAction_UndeadRiseUp@@UAEXXZ	CCreatureAction_UndeadRiseUp	1	1	engine/CCreatureAction_UndeadRiseUp.h	008ec470
 T3	emit ?Clone@CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@EBEPAVCCreatur	CCreatureAction_UnsheatheItemFromInventoryWithHasteAction	1	1	engine/CCreatureAction_UnsheatheItemFromInventoryWithHasteAction.h	006a0ef0
-T3	emit ?FinishAction@CCreatureAction_UnsheatheWeapons@@UAEXXZ	CCreatureAction_UnsheatheWeapons_Methods	1	1		008b69d0
 T3	emit ?Clone@CCreatureAction_VillagerAttackKnockdown@@UBEPAVCCreatureActionBase@@XZ	CCreatureAction_VillagerAttackKnockdown	1	1	engine/CCreatureAction_VillagerAttackKnockdown.h	0097d1c0
 T3	emit ?IsBlockable@CCreatureAction_VillagerAttackKnockdown@@UBE_NXZ	CCreatureAction_VillagerAttackKnockdown_Methods	1	1		0097d0e0
 T3	emit ?PerformAction@CCreatureAction_WhisperSommersaultBackward@@UAEXXZ	CCreatureAction_WhisperSommersaultBackward	1	1		008c0620

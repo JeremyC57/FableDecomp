@@ -1,0 +1,8 @@
+addr       parity           behav  name
+005d82f3   RELOCATION_MATCH PASS   _Vector_base
+005d85de   WARN RELOC_NAME: ?__copy_trivial@std@@YIPAXPBX0PAX@Z -> 00405ba0 labelled 'Std_Move_Backward'
+005d85de   RELOCATION_MATCH PASS   vector
+
+WINS: 2
+  005d82f3 RELOCATION_MATCH std::_Vector_base::??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
+  005d85de RELOCATION_MATCH std::vector<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*> >::??0?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z

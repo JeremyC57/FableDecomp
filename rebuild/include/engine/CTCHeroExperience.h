@@ -192,6 +192,13 @@ private:
     void OnStatLevelChange(bool silent);                                 // 0x006D83B0
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_UPDATEALLSTATS
+    // Opt-in (agent DEF34, row 0x006D8AD0): Ego_r.pdb / FableWin.pdb ?UpdateAbilitiesForAllStats@CTCHeroExperience@@AAEX_N@Z (private, out
+    // of line at retail 0x006D8AD0; it calls the UPGRADESTAT pair). Declaration only: no layout change.
+private:
+    void UpdateAbilitiesForAllStats(bool silent);                        // 0x006D8AD0
+public:
+#endif
 #ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_MODIFYLEVEL
     // Opt-in (chunk 1005, row 0x00576ED1 CTCInventoryExperience::UndoBuyStat): Ego_r.pdb / FableWin.pdb
     // ?ModifyTrainableStatLevel@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z, out of line at 0x006D6810.

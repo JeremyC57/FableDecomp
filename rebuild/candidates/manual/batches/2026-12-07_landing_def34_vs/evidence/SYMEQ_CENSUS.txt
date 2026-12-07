@@ -1,0 +1,10 @@
+# census (gen/census.py, catalog CompilerFlags): 804 landed rows = every compiled source naming vector<CComponent*> / CComponent* > / the _Vector_base<CComponent*> symbol, plus the direct includers of the 13 engine headers declaring a vector<NUISystem::CComponent*> member; limit: transitive includers not compiled. CLFAIL 0.
+# carriers of ??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z:
+00/5d/stdVectorbase_Vectorbase_005d82f3.cpp	0
+# carriers of the vector<CComponent*> copy constructor (sym 1): none
+# symeq.py (disassembly + relocations, addresses stripped; sha1 prefix):
+1d03bff61061 insns=23 stdVectorbase_Vectorbase_005d82f3.obj 
+1d03bff61061 insns=23 005d82f3.obj 
+1d03bff61061 insns=23 005d82f3.obj 
+c72c8c6dc96d insns=26 005d85de.obj 
+# order above: census HEAD object 0x005D82F3 (catalog flags); HEAD grade object 0x005D82F3; run vs 0x005D82F3 (EQ retail, pk leaf RM); run vs 0x005D85DE gained copy (NEQ 51 v 52)

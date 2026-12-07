@@ -1,0 +1,3 @@
+header	request	rows
+stlport/fable_containers.h (granted for the list resize opt-in only; BRIEF_BEH40's set does not name it)	opt-in FABLE_RETAIL_STLP_VECTOR_BASE_SIZE_DECL_ONLY around _Vector_base(size_t n,const _Alloc& a): `#ifdef` declaration-only `_Vector_base(size_t n,const _Alloc& a);` `#else` the existing inline body `#endif` (no change for any includer that does not define it). Tested in an overlay: 0x00D38F30 vector<long>(size_type) then calls the base out of line with retail's mnemonics. Needs R34-3 too	00d38f30
+engine/CTCInGameMenu.h (granted; not attempted)	the full retail-layout variant for ~CTCInGameMenu 0x0047E07F (DEF32's request carried)	0047e07f

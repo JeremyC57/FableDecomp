@@ -1,0 +1,4 @@
+address	from	to	why
+006d8ad0	split_fixable	agree_pdb	self respelt to Ego_r / FableWin ?UpdateAbilitiesForAllStats@CTCHeroExperience@@AAEX_N@Z (the spelling the binder 0x006D8E30 uses)
+006d8170	split_fixable	agree_pdb	AFTER hs2: the last made-up binder (CTCHeroExperience_Methods, witness 006d8ad0) deleted; hs2 deletes the _Retail one
+006d83b0	split_fixable	agree_pdb	AFTER hs2: as 0x006D8170

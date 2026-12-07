@@ -8515,7 +8515,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00512350	AssignTarget_00512350	_unattributed	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 005123a0	uninitialized_fill_n<unsigned short *, unsigned int, unsigned short>	std	__thiscall	ushort *	4	vector<unsigned_short,std::allocator<unsigned_short>_> *,ushort *,uint,ushort *	1	yes	accepted									
 00512410	operator()	CIsHouseLargerThan	__thiscall	bool	3	CIsHouseLargerThan *,CThingBuilding *,CThingBuilding *	1	yes	accepted									
-00512630	vector	std::vector<unsigned long,std::allocator<unsigned long> >	unknown	undefined	0		0	yes	accepted									
+00512630	vector	std::vector<long,std::allocator<long> >	unknown	undefined	0		0	yes	accepted									
 00512780	list	std::list<T_0x10_00512780>	unknown	undefined	0		0	yes	accepted									
 005127a0	~_List_base	std::_List_base<C2DLineF>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CGuiControlTreePane_SortTreeRecursively_005127a0.cpp
 00512870	list	std::list<T_0x8_00512870>	unknown	undefined	0		0	yes	accepted									
@@ -12127,7 +12127,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005d8517	clear	CRetailList_CWideString	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted									
 005d8548	find	std::map<unsigned long, long, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, long>>>	unknown	undefined	0		0			discovered	gapscan							
 005d8561	erase	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
-005d85de	vector	std::vector<long>	__fastcall	undefined	0		0	yes	accepted									
+005d85de	vector	std::vector<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*> >	__fastcall	undefined	0		0	yes	accepted									
 005d8626	insert	std::list<std::pair<CWideString,long> >	__stdcall	void **	3	void **,void *,unsigned long	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\global_ListNodeInsertBefore005d8626_005d8626.cpp
 005d864b	~list	std::list<T_005d864b>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CActiveFile_OnReadFinished_005d864b.cpp
 005d8676	equal_range	std::_Rb_tree	__thiscall	bool	3	CompareDataOffset *,ulong,ulong	1	yes	accepted									

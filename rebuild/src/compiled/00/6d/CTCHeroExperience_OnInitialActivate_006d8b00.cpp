@@ -1,45 +1,31 @@
-// CTCHeroExperience::OnInitialActivate() -- sizes the attack history to ten empty records, then re-evaluates every trainable stat's abilities
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006D8B00, 71 bytes (+9 int3 padding). CTCHeroExperience vtable 0x0125F6C4 slot 6.
-// Callees: list<pair<EDamageAttribute,long>>::resize(n, const value&) @ 0x006DB9D0 (on AttackHistory),
-//          CTCHeroExperience::UpdateAbilitiesForStat(EHeroTrainableStatType, bool) @ 0x006D8170,
-//          CTCHeroExperience::OnStatLevelChange(bool) @ 0x006D83B0.
-//
-// Shape: an 8-byte frame temporary {-1, 0} (pair<EDamageAttribute,long> with an "unset" attribute)
-// filled AFTER its address and the count 10 are pushed -- a value-constructed temporary bound to the
-// callee's const-reference parameter; then the ten-stat loop with `silent = true` and
-// OnStatLevelChange(false). The ten-iteration loop body is UpdateAbilitiesForAllStats' (0x006D8AD0) but
-// written out here (that function's aligned loop head is absent).
-//
-// Layout: the retail AttackHistory list sits at +0x50, not at the PDB's +0x64 (engine/CTCHeroExperience.h):
-// the three vectors ahead of it (StatExperiencePoints, TrainableStatLevels, ExperienceSpentOnStats) are
-// 12 bytes in retail instead of 16 and the Pickups list is a single 4-byte head pointer instead of 12.
-// So `this` is a local descriptive model at the retail offsets.
+// CTCHeroExperience::OnInitialActivate() -- size the attack history to ten "no attack" records, re-evaluate every trainable stat's
+//   abilities (silently), then announce the level change
+// Leaf: ?OnInitialActivate@CTCHeroExperience@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006D8B00, 71 bytes (+9 int3 padding), `ret`. CTCHeroExperience vtable 0x0125F6C4 slot 6.
+// Names: Ego_r.pdb / FableWin.pdb ?OnInitialActivate@CTCHeroExperience@@UAEXXZ (public virtual), the vftable's slot 6 spelling.
+// Callees: std::list<pair<EDamageAttribute,long> >::resize(size_type, const pair&) 0x006DB9D0 (out of line; the landed row's self, STLport
+//   spelling; declared by stlport/fable_containers.h FABLE_RETAIL_STLP_LIST_RESIZE_DECL, the opt-in granted to agent DEF34),
+//   CTCHeroExperience::UpdateAbilitiesForStat 0x006D8170 and OnStatLevelChange 0x006D83B0 (private, Ego_r.pdb / FableWin.pdb;
+//   engine/CTCHeroExperience.h UPGRADESTAT).
+// Shape: the {DAMAGE_NULL, 0} pair temporary is stored after its address and the count are pushed (a value temporary bound to the const
+//   reference), then the ten-stat loop with silent = true and OnStatLevelChange(false).
+// Port (agents DEF33 / DEF34): was a row-local CTCHeroExperience_Retail model (made-up CAttackHistoryList / SAttackRecord, QAEXXZ). Now
+//   engine/CTCHeroExperience.h FABLE_RETAIL_CTCHEROEXPERIENCE_MEMBER_TYPES (AttackHistory std::list<std::pair<EDamageAttribute,long> > +0x50).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_RESIZE_DECL
+#define FABLE_RETAIL_CTCHEROEXPERIENCE
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_MEMBER_TYPES
+#define FABLE_RETAIL_CTCHEROEXPERIENCE_UPGRADESTAT
+#include "engine/CDefPointer.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCHeroExperience.h"
 
-struct SAttackRecord {                 // std::pair<EDamageAttribute,long>
-    long Attribute;
-    long Count;
-    SAttackRecord(long attribute, long count) : Attribute(attribute), Count(count) {}
-};
-
-struct CAttackHistoryList {            // retail list: one head-node pointer
-    void* m_pHead;
-    void resize(unsigned long size, const SAttackRecord& value);   // 0x006DB9D0
-};
-
-struct CTCHeroExperience_Retail {
-    void*              __vftable;             // +0x00
-    unsigned char      _pad_0x04[0x4C];       // +0x04 CTCBase fields, experience counters, vectors, Pickups
-    CAttackHistoryList AttackHistory;         // +0x50 (PDB +0x64)
-
-    void UpdateAbilitiesForStat(long stat, bool silent);   // 0x006D8170
-    void OnStatLevelChange(bool silent);                   // 0x006D83B0
-    void OnInitialActivate();
-};
-
-void CTCHeroExperience_Retail::OnInitialActivate()
+void CTCHeroExperience::OnInitialActivate()
 {
-    AttackHistory.resize(10, SAttackRecord(-1, 0));
+    AttackHistory.resize(10, std::pair<EDamageAttribute, long>(DAMAGE_NULL, 0));
     for (long stat = 0; stat < 10; ++stat)
-        UpdateAbilitiesForStat(stat, true);
+        UpdateAbilitiesForStat((EHeroTrainableStatType)stat, true);
     OnStatLevelChange(false);
 }

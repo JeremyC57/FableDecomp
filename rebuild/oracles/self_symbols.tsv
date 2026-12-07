@@ -4260,7 +4260,7 @@ address	symbol	status	leaf_given
 00512300	?AssignTarget_00512300@CClass_00512300@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	AssignTarget_00512300
 00512350	?AssignTarget_00512350@CClass_00512350@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	AssignTarget_00512350
 00512410	??RCIsHouseLargerThan@@QBE_NPBVCThingBuilding@@0@Z	RELOCATION_MATCH	??R
-00512630	??0?$vector@KV?$allocator@K@std@@@std@@QAE@IABKABV?$allocator@K@1@@Z	RELOCATION_MATCH	??0?$vector@
+00512630	??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z	RELOCATION_MATCH	??0?$vector@JV?$allocator@J@std@@@std@@QAE@IABJABV?$allocator@J@1@@Z
 00512780	??0list_T_0x10_00512780@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x10_00512780@std@@
 00512870	??0list_T_0x8_00512870@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00512870@std@@
 00512890	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
@@ -5985,7 +5985,7 @@ address	symbol	status	leaf_given
 005d8185	?TransferOut@?$CPersistTraits@W4EInputKey@@@@QBEXAAVCPersistContext@@AAVCCharString@@PBW4EInputKey@@@Z	RELOCATION_MATCH	TransferOut
 005d81b9	?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAHH@Z	RELOCATION_MATCH	SetMiniMapRegionExitTextOffsetX
 005d8218	?Distance_005d8218@@YAJABUSIterator@@0@Z	RELOCATION_MATCH	Distance_005d8218
-005d82f3	??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@
+005d82f3	??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
 005d839d	?RBTree_Iterator_SetToMaxNode_005d839d@@YIPAPAXPAPAX@Z	RELOCATION_MATCH	RBTree_Iterator_SetToMaxNode_005d839d
 005d8417	?CMemoryAllocator_RemoveEntry@MapEraseState@@QAEXK@Z	RELOCATION_MATCH	CMemoryAllocator_RemoveEntry
 005d847a	?GetCellBoundingBox@@YADKK@Z	RELOCATION_MATCH	GetCellBoundingBox
@@ -5993,7 +5993,7 @@ address	symbol	status	leaf_given
 005d84f2	?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU_Rb_tree_node_base@2@ABK@Z	MATCH	?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKJ@std@@
 005d8517	?clear@CRetailList_CWideString@@QAEXXZ	RELOCATION_MATCH	clear
 005d8561	?erase@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@2@0@Z	RELOCATION_MATCH	?erase@?$_Rb_tree@
-005d85de	??0?$vector@JV?$allocator@J@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@
+005d85de	??0?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z	RELOCATION_MATCH	??0?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV01@@Z
 005d864b	??1list_T_005d864b@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_005d864b@std@@
 005d8676	?equal_range@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKJ@std@@U?$_Nonconst_traits@U?$pair@$$CBKJ@std@@@2@@std@@U12@@2@ABK@Z	RELOCATION_MATCH	?equal_range@?$_Rb_tree@
 005d86b2	?push_back@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAEXABU?$pair@VCWideString@@J@2@@Z	RELOCATION_MATCH	?push_back@?$list@U?$pair@VCWideString@@J@std@@
@@ -8651,8 +8651,8 @@ address	symbol	status	leaf_given
 006d8580	?FrameUpdate@CTCHeroExperience@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
 006d86d0	?GetOnHitSoundIntensity@CTCHeroExperience@@ABEJXZ	RELOCATION_MATCH	?GetOnHitSoundIntensity@CTCHeroExperience@@ABEJXZ
 006d8770	?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ	RELOCATION_MATCH	?ResetExperiencePickUpMultiplier@CTCHeroExperience@@QAEXXZ
-006d8ad0	?UpdateAbilitiesForAllStats@CTCHeroExperience_Methods@@QAEX_N@Z	RELOCATION_MATCH	UpdateAbilitiesForAllStats
-006d8b00	?OnInitialActivate@CTCHeroExperience_Retail@@QAEXXZ	RELOCATION_MATCH	OnInitialActivate
+006d8ad0	?UpdateAbilitiesForAllStats@CTCHeroExperience@@AAEX_N@Z	RELOCATION_MATCH	?UpdateAbilitiesForAllStats@CTCHeroExperience@@AAEX_N@Z
+006d8b00	?OnInitialActivate@CTCHeroExperience@@UAEXXZ	RELOCATION_MATCH	?OnInitialActivate@CTCHeroExperience@@UAEXXZ
 006d8b50	?SetExperienceStatus@CTCHeroExperience@@QAEXABU?$CRetailVector@J@@@Z	RELOCATION_MATCH	SetExperienceStatus
 006d8ca0	?Copy@CTCHeroExperience@@UAEXABVCTCBase@@@Z	RELOCATION_MATCH	?Copy@CTCHeroExperience@@UAEXABVCTCBase@@@Z
 006d8e30	?OnSerialise@CTCHeroExperience@@MAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	OnSerialise

@@ -1,0 +1,9 @@
+# Preprocess compare (gen/ppinc.sh: clang -E -P with the run overlay first v the worktree rebuild/include) over every compiled row and test that includes stlport/fable_containers.h or any engine/ header (33,106 files).
+same 33104 (engine/ or stlport/fable_containers.h includers); plus 7913 more = every other compiled row and test with a quoted include (fable_string.h, other stlport/ headers ...): same 7913. Total 41,019 files, 2 DIFF:
+DIFF rebuild/tests/00/64/NPlayerGuiCDrawReceivedItems_Draw_0064e978_test.cpp
+DIFF rebuild/tests/00/64/NPlayerGuiCDrawAbilityButtons_DrawAbilityButton_0064ae80_test.cpp
+# both DIFFs: the test's own '#define abort() fixtureAbort(__LINE__)' expands inside fable_containers.h's __stl_throw_out_of_range (line 2362 -> 2367, the 5 opt-in lines above it); no other text differs.
+# recheck-landed of both rows with and without the overlay (runwork/lineck): 0x0064E978 RELOCATION_MATCH PASS, 0x0064AE80 RELOCATION_MATCH PASS in both.
+# macro definers (rebuild/src, tests, include, oracles, tools) in the worktree and the repo:
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF34: 0 files
+/home/user/FableDecomp: 0 files

@@ -1,0 +1,56 @@
+# gen/linkord.sh (VC7.1 3077 link.exe, objects in the order given) + gen/kept.py; symbol ??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
+== vs_retail: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_005d82f3.obj 02_005d85de.obj
+LNK2001 unresolved: 1
+kept from 01_005d82f3.obj: 23 insns, 52 bytes
+  0x00 push esi
+  0x01 xor eax,eax
+  0x03 mov esi,ecx
+  0x05 push edi
+  0x06 mov edi,DWORD PTR [esp+0xc]
+  0x0a cmp edi,eax
+  0x0c mov DWORD PTR [esi],eax
+  0x0e mov DWORD PTR [esi+0x4],eax
+  0x11 mov DWORD PTR [esi+0x8],eax
+  0x14 je 0x1000104d
+  0x16 mov eax,edi
+  0x18 shl eax,0x2
+  0x1b push eax
+  0x1c call 0x10000000
+  0x21 pop ecx
+  0x22 mov DWORD PTR [esi],eax
+  0x24 mov DWORD PTR [esi+0x4],eax
+  0x27 lea eax,[eax+edi*4]
+  0x2a mov DWORD PTR [esi+0x8],eax
+  0x2d pop edi
+  0x2e mov eax,esi
+  0x30 pop esi
+  0x31 ret 0x8
+== vs_rev: link.exe (VC7.1 3077) /dll /noentry /nodefaultlib /force:unresolved /opt:noref /opt:noicf /map, order: 01_005d85de.obj 02_005d82f3.obj
+LNK2001 unresolved: 1
+kept from 01_005d85de.obj: 26 insns, 51 bytes
+  0x00 push ebp
+  0x01 mov ebp,esp
+  0x03 push ebx
+  0x04 mov ebx,DWORD PTR [ebp+0x8]
+  0x07 push esi
+  0x08 mov esi,ecx
+  0x0a xor eax,eax
+  0x0c push edi
+  0x0d lea edi,[esi+0x8]
+  0x10 push eax
+  0x11 mov DWORD PTR [esi],eax
+  0x13 mov DWORD PTR [esi+0x4],eax
+  0x16 push ebx
+  0x17 mov ecx,edi
+  0x19 mov DWORD PTR [edi],eax
+  0x1b call 0x10001013
+  0x20 mov DWORD PTR [esi],eax
+  0x22 mov DWORD PTR [esi+0x4],eax
+  0x25 lea eax,[eax+ebx*4]
+  0x28 mov DWORD PTR [edi],eax
+  0x2a pop edi
+  0x2b mov eax,esi
+  0x2d pop esi
+  0x2e pop ebx
+  0x2f pop ebp
+  0x30 ret 0x8

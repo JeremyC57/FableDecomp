@@ -2053,11 +2053,6 @@ _JR_Helper@8	00687d50	006a40b0
 ?DeleteData@?$CCountedPointer@VCBrainOutput@@@@SIXPAX@Z	006d6210	006d6260
 ?GetParameter@CHeroAbilityStatWeight@@QBEMABVCTCHeroExperience@@@Z	00851bd0	006d6ea0
 ?GetExperienceFallbackMultiplierForMultiplier@CTCHeroExperience@@QBEJJ@Z	006d73d0	006d7de0
-?OnStatLevelChange@CTCHeroExperience_Methods@@QAEX_N@Z	006d83b0	006d8ad0
-?UpdateAbilitiesForStat@CTCHeroExperience_Methods@@QAEXJ_N@Z	006d8170	006d8ad0
-?OnStatLevelChange@CTCHeroExperience_Retail@@QAEX_N@Z	006d83b0	006d8b00
-?UpdateAbilitiesForStat@CTCHeroExperience_Retail@@QAEXJ_N@Z	006d8170	006d8b00
-?resize@CAttackHistoryList@@QAEXKABUSAttackRecord@@@Z	006db9d0	006d8b00
 ?CopyCtor@CWideString@@QAEXPAUPairSrc@@@Z	004f9408	006dba30
 ?clear@CWitnessList@@QAEXXZ	00510d40	006dda20
 ??_7CTCTrophy@@6B@	0125fc54	006ddae0
@@ -8895,7 +8890,6 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z	0040f0a0	0059a238
 ?GetCreatureGroupAsString@CTCInventoryStats@@QAE?AVCWideString@@K@Z	005cc9ad	005cd6b7
 ?push_back@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAEXABU?$pair@VCWideString@@J@2@@Z	005d86b2	005cd6b7
-??0?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@IABV?$allocator@J@1@@Z	005d82f3	005d85de
 ?s_CachedDefIndex@CTCInventoryItem@@2JA	013b8bc8	005d9320
 ?GetRHSetFromOrientation@CTCInventoryItem@@CI?AVCRightHandedSet@@W4EInventoryObjectOrientation@@@Z	005d8ef0	005d9730
 ?LowerBound@?$CVectorMap@KVCAnimationEntry@@V?$CKeyPairCompareLess@KVCAnimationEntry@@@@@@QBEPBU?$pair@KVCAnimationEntry@@@std@@ABK@Z	005df960	005dc020
@@ -41366,3 +41360,5 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?IsBlockable@CCreatureAction_BanditKingAttack@@UBE_NXZ	008c94a0	008c9410
 ?IsToFaceTarget@CCreatureAction_BanditKingAttack@@UBE_NXZ	008c94b0	008c9410
 ?Clone@CCreatureAction_BanditKingAttack@@UBEPAVCCreatureActionBase@@XZ	008c97e0	008c9410
+?resize@?$list@U?$pair@W4EDamageAttribute@@J@std@@V?$allocator@U?$pair@W4EDamageAttribute@@J@std@@@2@@std@@QAEXIABU?$pair@W4EDamageAttribute@@J@2@@Z	006db9d0	006d8b00
+??0?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@IABV?$allocator@PAVCComponent@NUISystem@@@1@@Z	005d82f3	005d85de

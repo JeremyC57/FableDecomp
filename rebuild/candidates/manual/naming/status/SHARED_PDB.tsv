@@ -161,9 +161,7 @@ symbol	target
 ?AddSuccessfulBlockParry@CTCHeroExperience@@QAEXXZ	006d7550
 ?Clear@CScopedMemoryHandle@@QAEXXZ	00a03870
 ?Clear@CScopedMemoryHandle@@QAEXXZ	00a8d190
-?FinishAction@CCreatureAction_Die@@UAEXXZ	00865e20
 ?FinishAction@CCreatureAction_Die@@UAEXXZ	0087e840
-?FinishAction@CCreatureAction_Die@@UAEXXZ	008c3f00
 ?FinishAction@CCreatureAction_Die@@UAEXXZ	008c9fc0
 ?FinishAction@CCreatureAction_Die@@UAEXXZ	008ed830
 ?GFXToY@@YIMM@Z	009e23a0

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+006d8ad0	ACCEPT	?UpdateAbilitiesForAllStats@CTCHeroExperience_Methods@@QAEX_N@Z	?UpdateAbilitiesForAllStats@CTCHeroExperience@@AAEX_N@Z	port onto engine/CTCHeroExperience.h UPGRADESTAT + the add-only FABLE_RETAIL_CTCHEROEXPERIENCE_UPDATEALLSTATS declaration (private, Ego_r.pdb + FableWin.pdb); strict RELOCATION_MATCH PASS; pk 0; relsym 0; vtgate2 OK; the caller 0x006D8E30 already calls this PDB spelling (bound, witness 006d8e30)

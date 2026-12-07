@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+006d8b00	ACCEPT	?OnInitialActivate@CTCHeroExperience_Retail@@QAEXXZ	?OnInitialActivate@CTCHeroExperience@@UAEXXZ	port onto engine/CTCHeroExperience.h MEMBER_TYPES + UPGRADESTAT and the granted stlport/fable_containers.h FABLE_RETAIL_STLP_LIST_RESIZE_DECL (add-only, whole diff inside the new #ifdef); strict headers + leaf RELOCATION_MATCH PASS; pk 0 NEQ; relsym 0; vtgate2 OK

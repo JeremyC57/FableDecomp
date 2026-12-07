@@ -1,0 +1,2 @@
+005d85de	std::vector<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*> >	vector
+00512630	std::vector<long,std::allocator<long> >	vector

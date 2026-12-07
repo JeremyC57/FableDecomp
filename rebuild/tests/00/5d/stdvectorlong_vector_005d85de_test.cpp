@@ -1,4 +1,4 @@
-// behaviour test for 005d85de: STLport vector<long> copy constructor (sized base + memmove copy)
+// behaviour test for 005d85de: STLport vector<NUISystem::CComponent*> copy constructor (sized base + memmove copy; 4-byte POD element modelled as int)
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>

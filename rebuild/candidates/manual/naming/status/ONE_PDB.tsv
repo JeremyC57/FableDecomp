@@ -3264,8 +3264,9 @@ address	set	witnessed_by_other_row	symbol
 008c7ce0	fablewin	n	?GetIsToFaceTargetCone@CCreatureAction_TrollThrowProjectile@@UBEMXZ
 008c7cf0	fablewin	n	?GetAnimationTransitionInTime@CCreatureAction_TrollThrowProjectile@@UBEJXZ
 008c93d0	fablewin	n	?IsToPerformActionOnStrike@CCreatureAction_BanditKingThrowWeapons@@UBE_NXZ
-008c9490	fablewin	n	?IsKnockdownStrike@CCreatureAction_BanditKingAttack@@UBE_NXZ
-008c94a0	fablewin	n	?IsBlockable@CCreatureAction_BanditKingAttack@@UBE_NXZ
+008c9490	fablewin	y	?IsKnockdownStrike@CCreatureAction_BanditKingAttack@@UBE_NXZ
+008c94a0	fablewin	y	?IsBlockable@CCreatureAction_BanditKingAttack@@UBE_NXZ
+008c94b0	fablewin	y	?IsToFaceTarget@CCreatureAction_BanditKingAttack@@UBE_NXZ
 008c9560	fablewin	n	?GetAnimationTransitionInTime@CCreatureAction_BanditKingStuck@@UBEJXZ
 008c9570	fablewin	n	?IsOverrideableByActionOfSamePriority@CCreatureAction_BanditKingStuck@@UBE_NXZ
 008c9580	fablewin	n	??1CCreatureAction_BanditKingStuck@@UAE@XZ
