@@ -1,0 +1,30 @@
+== post_52b0_5cd0 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00525cd0.obj : error LNK2005: "private: void __thiscall CThingManager::SaveThingsOnLevelReadyForUnloading(long,bool,class std::vector<class CThing *,class std::allocator<class CThing *> > &)" (?SaveThingsOnLevelReadyForU
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 2
+== post_52b0_5d90 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00525d90.obj : error LNK2005: "private: void __thiscall CThingManager::SaveThingsOnLevelReadyForUnloading(long,bool,class std::vector<class CThing *,class std::allocator<class CThing *> > &)" (?SaveThingsOnLevelReadyForU
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 1
+== post_5cd0_5d90 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00525d90.obj : error LNK2005: "private: void __thiscall CThingManager::SaveThingsOnLevelReadyForUnloading(long,bool,class std::vector<class CThing *,class std::allocator<class CThing *> > &)" (?SaveThingsOnLevelReadyForU
+00525d90.obj : error LNK2005: "public: void __thiscall CThingManager::OnLevelsUnload(class std::vector<long,class std::allocator<long> > const &,bool)" (?OnLevelsUnload@CThingManager@@QAEXABV?$vector@JV?$allocator@J@std@
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 4
+== post_all5 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00525cd0.obj : error LNK2005: "private: void __thiscall CThingManager::SaveThingsOnLevelReadyForUnloading(long,bool,class std::vector<class CThing *,class std::allocator<class CThing *> > &)" (?SaveThingsOnLevelReadyForU
+00525d90.obj : error LNK2005: "private: void __thiscall CThingManager::SaveThingsOnLevelReadyForUnloading(long,bool,class std::vector<class CThing *,class std::allocator<class CThing *> > &)" (?SaveThingsOnLevelReadyForU
+00525d90.obj : error LNK2005: "public: void __thiscall CThingManager::OnLevelsUnload(class std::vector<long,class std::allocator<long> > const &,bool)" (?OnLevelsUnload@CThingManager@@QAEXABV?$vector@JV?$allocator@J@std@
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 10
+== head_52b0_5cd0 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+LNK2001 unresolved: 2
+== head_5cd0_5d90 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+LNK2001 unresolved: 2
+== head_all5 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+LNK2001 unresolved: 7
+== inl_first (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+005252b0.obj : error LNK2005: "private: void __thiscall CThingManager::SaveThingsOnLevelReadyForUnloading(long,bool,clas
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 3
+inl_vs_52b0 (pick-any stand-in second): LNK2005 too

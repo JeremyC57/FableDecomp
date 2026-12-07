@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetProgress@CCombatActionBase@@QAEMXZ	006925e0	008c9f40	agent BEH52 uNG: the made-up 0x006925E0 progress-getter form (in no PDB set); 0x008C9F40 was its only emitter (grep of rebuild/src + tests) and now calls the bound PDB spelling ?GetPercentageComplete@CCreatureActionBase@@QBEMXZ (Ego_r 0x00518F30 + FableWin 0x01DB9290; witness 008cc7a0)

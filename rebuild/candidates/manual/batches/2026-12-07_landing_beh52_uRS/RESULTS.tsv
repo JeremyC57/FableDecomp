@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00907670	ACCEPT	?OnStart@CCombatSequence_TrollOpeningGroundPound_Retail@@UAEXXZ	?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ	self_symbols.tsv re-key (stale HP7 stand-in self; the Leaf is already the PDB spelling, Ego_r + FableWin) + row-local CWorld / CMainGameComponent -> engine headers; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00908da0	ACCEPT	?IsValid@CCombatSequence_BattleCharge_Retail@@UAE_NXZ	?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ	self_symbols.tsv re-key (stale HP7 stand-in self; the Leaf is already the PDB spelling, Ego_r + FableWin) + row-local CMainGameComponent -> engine/CMainGameComponent.h; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

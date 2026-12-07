@@ -1,0 +1,2 @@
+008c9f40 E8/E9: none; imm32: .rdata 0x012641AC (vftable 0x012640CC slot 56)
+GetProgress@CCombatActionBase (made-up, deleted): emitters by grep of rebuild/src + tests: 0x008C9F40 only

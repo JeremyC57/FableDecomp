@@ -1581,6 +1581,7 @@ address	set	witnessed_by_other_row	symbol
 00579b0a	fablewin	y	??0?$map@VCCharString@@KU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ
 0057a0e8	fablewin	y	??0?$map@W4EHeroTrainableStatType@@USExpSpendUndo@@U?$less@W4EHeroTrainableStatType@@@std@@V?$allocator@U?$pair@$$CBW4EHeroTrainableStatType@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ
 0057a106	fablewin	y	??0?$map@W4EHeroAbility@@USExpSpendUndo@@U?$less@W4EHeroAbility@@@std@@V?$allocator@U?$pair@$$CBW4EHeroAbility@@USExpSpendUndo@@@std@@@4@@std@@QAE@XZ
+0057a233	fablewin	y	?ConstructScreen@CTCInventoryBase@NInventory@@UAEPAVCComponent@NUISystem@@PAV34@@Z
 0057a25d	fablewin	n	?IsComponentSerialisable@CTCInventoryExperience@@UBE_NXZ
 0057a260	fablewin	y	?IsInventoryScreen@CTCInventoryExperience@@UBE_NXZ
 0057a376	fablewin	y	??0CHeroMarriageInfo@@QAE@_K0W4EMarriageState@@_N@Z
@@ -1628,7 +1629,9 @@ address	set	witnessed_by_other_row	symbol
 005c1390	fablewin	y	??_GCItem@NInventory@@QAEPAXI@Z
 005c14a6	fablewin	y	??0CPerItemData@NInventory@@QAE@XZ
 005c1537	fablewin	y	??_GCPerItemData@NInventory@@QAEPAXI@Z
+005c1e30	fablewin	y	??1?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@XZ
 005c1f03	fablewin	n	??_G?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEPAXI@Z
+005c2c1f	fablewin	y	??1?$vector@VCCategory@NInventory@@V?$allocator@VCCategory@NInventory@@@std@@@std@@QAE@XZ
 005cbdd2	fablewin	y	??$?9VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z
 005cbdfa	fablewin	y	??$?8VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z
 005cc300	fablewin	y	??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@@Z

@@ -1,0 +1,5 @@
+post: 008c9f40: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+post: 008c9f40: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+post: 006f5c10: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004294e2	b	pickany	64	57	n	n	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 135} misses 0
+multi-target before 22 after 62 new ['?Clone@CCombatActionBase@@MBEPAVCCreatureActionBase@@XZ', '?FinishAction@CCreatureActionBase@@UAEXXZ', '?FrameUpdate@CCreatureActionBase@@MA

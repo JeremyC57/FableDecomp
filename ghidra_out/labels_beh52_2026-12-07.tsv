@@ -1,0 +1,4 @@
+address	name	evidence
+00907670	CCombatSequence_TrollOpeningGroundPound::OnStart	Landed self (PDB), landing_beh52_uRS
+008c9f40	CCreatureAction_NymphGetHitDie::FrameUpdate	Landed self (PDB, Ego_r + FableWin), landing_beh52_uNG
+00908da0	CCombatSequence_BattleCharge::IsValid	Landed self (PDB), landing_beh52_uRS

@@ -16068,7 +16068,7 @@ address	symbol	status	leaf_given
 009075e0	?Clone@CCreatureAction_FodderUnblockablePrimaryAttack@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 00907610	?Clone@CCreatureAction_FodderSecondaryAttack@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 00907640	?Clone@CCreatureAction_FodderIdle@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
-00907670	?OnStart@CCombatSequence_TrollOpeningGroundPound_Retail@@UAEXXZ	RELOCATION_MATCH	OnStart
+00907670	?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ	RELOCATION_MATCH	?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ
 009076a0	?IsValid@CCombatSequence_TrollOpeningGroundPound@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_TrollOpeningGroundPound@@UBE_NXZ
 009076b0	?OnStart@CCombatSequence_TrollRockAdvance@@UAEXXZ	MATCH	?OnStart@CCombatSequence_TrollRockAdvance@@UAEXXZ
 009076c0	?OnCreate@CCombatSequence_TrollRockShuffleBack@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_TrollRockShuffleBack@@UAEXXZ
@@ -16126,7 +16126,7 @@ address	symbol	status	leaf_given
 00908a20	?OnCreate@CCombatSequence_VillagerCombo@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_VillagerCombo@@UAEXXZ
 00908b50	?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_VillagerComboUnblockable@@UAEXXZ
 00908c80	?OnCreate@CCombatSequence_VillagerNearAttack@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequence_VillagerNearAttack@@UAEXXZ
-00908da0	?IsValid@CCombatSequence_BattleCharge_Retail@@UAE_NXZ	RELOCATION_MATCH	IsValid
+00908da0	?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ	RELOCATION_MATCH	?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ
 00908de0	?OnStart@CCombatSequence_BattleCharge@@UAEXXZ	RELOCATION_MATCH	?OnStart@CCombatSequence_BattleCharge@@UAEXXZ
 00908e00	?OnCreate@CCombatSequenceWhisperLunge@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequenceWhisperLunge@@UAEXXZ
 00908e90	?OnCreate@CCombatSequenceWhisperTooCloseLeapBack@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CCombatSequenceWhisperTooCloseLeapBack@@UAEXXZ
@@ -28076,7 +28076,7 @@ address	symbol	status	leaf_given
 00744d00	?FindAlertEvent@CTCPerceiveAlert@@QAEXXZ	RELOCATION_MATCH	?FindAlertEvent@CTCPerceiveAlert@@QAEXXZ
 00865c20	?FrameUpdate@CCombatAction_GenericStrikeResponseBase@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CCombatAction_GenericStrikeResponseBase@@UAEXXZ
 008c89d0	?PerformAction@CCreatureAction_BanditKingThrowWeapons@@UAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_BanditKingThrowWeapons@@UAEXXZ
-008c9f40	?FrameUpdate@CCreatureAction_NymphGetHitDie@@QAEXXZ	RELOCATION_MATCH	?FrameUpdate@CCreatureAction_NymphGetHitDie@@QAEXXZ
+008c9f40	?FrameUpdate@CCreatureAction_NymphGetHitDie@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CCreatureAction_NymphGetHitDie@@UAEXXZ
 008ca4a0	?Initialise@CCreatureAction_NymphGetHitDie@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_NymphGetHitDie@@UAEXXZ
 008cc9c0	?Initialise@CCreatureAction_BalverineCorneredJumpIntoSky@@UAEXXZ	RELOCATION_MATCH	?Initialise@CCreatureAction_BalverineCorneredJumpIntoSky@@UAEXXZ
 008ccd70	?FinishAction@CCreatureAction_BalverineCorneredJumpIntoSky@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_BalverineCorneredJumpIntoSky@@UAEXXZ

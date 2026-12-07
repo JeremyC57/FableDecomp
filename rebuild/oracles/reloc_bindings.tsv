@@ -3159,7 +3159,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ??_7CCreatureAction_BanditKingChangeWeapons@@6B@	0128180c	008c9720
 ?PerformAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ	008bf280	008c9c80
 @FableBase_8c9dd0@4	00859ef0	008c9dd0
-?GetProgress@CCombatActionBase@@QAEMXZ	006925e0	008c9f40
 ?StartFlyingAround@CTCNymph@@QAEXJ@Z	0080f5e0	008ca110
 ??_7CCreatureAction_NymphSummonInto@@6B@	0128220c	008caa40
 ??_7CCreatureAction_NymphShot@@6B@	012824b4	008cab10
@@ -41751,3 +41750,6 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ??0?$_Vector_base@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAE@IABV?$allocator@VCItem@NInventory@@@1@@Z	005c0932	005c140e
 ?reserve@?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@QAEXI@Z	005c2013	005bfb01
 ?ConstructScreen@CTCInventoryBase@NInventory@@UAEPAVCComponent@NUISystem@@PAV34@@Z	0057a233	005c00a0
+?FrameUpdate@CCreatureAction_NymphGetHitDie@@UAEXXZ	008c9f40	006f5c10
+?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ	00908da0	008b6350
+?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ	00907670	008b5b50

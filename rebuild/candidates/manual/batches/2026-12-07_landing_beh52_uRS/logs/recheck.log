@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00907670   RELOCATION_MATCH PASS   OnStart
+00908da0   RELOCATION_MATCH PASS   IsValid
+
+WINS: 2
+  00907670 RELOCATION_MATCH CCombatSequence_TrollOpeningGroundPound::?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ
+  00908da0 RELOCATION_MATCH CCombatSequence_BattleCharge::?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ

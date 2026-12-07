@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?FrameUpdate@CCreatureAction_NymphGetHitDie@@UAEXXZ	008c9f40	006f5c10	HP26 slot witness: ??_7CCreatureAction_NymphGetHitDie@@6B@ slot 56 emitted by landed row 006f5c10 (self; target agree_pdb)
+add	?IsValid@CCombatSequence_BattleCharge@@UBE_NXZ	00908da0	008b6350	HP26 slot witness: ??_7CCombatSequence_BattleCharge@@6B@ slot 12 emitted by landed row 008b6350 (self; target agree_pdb)
+add	?OnStart@CCombatSequence_TrollOpeningGroundPound@@UAEXXZ	00907670	008b5b50	HP26 slot witness: ??_7CCombatSequence_TrollOpeningGroundPound@@6B@ slot 17 emitted by landed row 008b5b50 (self; target agree_pdb)

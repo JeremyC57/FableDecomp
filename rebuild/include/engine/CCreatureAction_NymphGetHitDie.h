@@ -23,6 +23,12 @@ public:
 public:
     virtual void FinishAction();                                         // slot 4, 0x008C9FC0
 #endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHITDIE_FRAMEUPDATE
+    // Opt-in (agent BEH52, 2026-12-07, run uNG, row 0x008C9F40): declaration only, no layout change, no new slot. Ego_r.pdb 0x009015D0 + FableWin.pdb 0x02A2EF00
+    // ?FrameUpdate@CCreatureAction_NymphGetHitDie@@UAEXXZ (public virtual; overrides CCombatActionBase::FrameUpdate, vftable 0x012640CC).
+public:
+    virtual void FrameUpdate();                                          // slot 56, 0x008C9F40
+#endif
 };
 FABLE_STATIC_ASSERT_AT(13, sizeof(CCreatureAction_NymphGetHitDie) == 0x14c);
 #else

@@ -1,0 +1,3 @@
+00907670 .rdata 0x01279800 (vftable slot)
+00908da0 .rdata 0x0127A1EC (vftable slot)
+E8/E9: none
