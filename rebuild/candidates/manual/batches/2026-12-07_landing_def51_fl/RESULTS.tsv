@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0054a480	ACCEPT	??_GCActionParam@@UAEPAXI@Z	??_GCActionParamFloat@NUISystem@@UAEPAXI@Z	respell (FableWin.pdb, one PDB; RTTI vftable 0x01248CD0 slot 0) + port onto engine/NUISystem_CActionParamFloat.h with the add-only inline-dtor opt-in; strict RELOCATION_MATCH PASS
+0054b4b0	ACCEPT	?GetDataFromDef@CSlider@NUISystem@@QAEXXZ	?GetDataFromDef@CSlider@NUISystem@@QAEXXZ	port: the Float inline-dtor opt-in; leaf unchanged, its ??_GCActionParamFloat copy EQ at 0x0054A480 (was the out-of-line form); strict RELOCATION_MATCH PASS

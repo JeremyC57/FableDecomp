@@ -1,22 +1,17 @@
-// CActionParam::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
-// Leaf: ScalarDeletingDestructor
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0054A480, oracle length 31 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CActionParam::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
-// The compiler-generated deleting destructor for an empty inline `virtual ~CActionParam() {}`: it
-// restores the class's vtable (0x0122F83C, named through rtti-vtables.tsv), frees the object when
-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
-// byte-identical copies exist; this file is the copy at this address.
-struct CActionParam {
-    virtual ~CActionParam() { }
-};
+// NUISystem::CActionParamFloat::`scalar deleting destructor'(unsigned int) -- the inline ~CActionParamFloat (it stores CActionParam's vftable)
+// Leaf: ??_GCActionParamFloat@NUISystem@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0054A480, oracle length 31 bytes (/O2 form: `add esp,4` after operator delete).
+// Identity: FableWin.pdb ??_GCActionParamFloat@NUISystem@@UAEPAXI@Z (one PDB name set; also named in the chunk-752 header comment from Ego_r);
+//   RTTI vftable 0x01248CD0 (NUISystem::CActionParamFloat) slot 0 = 0x0054A480. The body stores 0x0122F83C (??_7CActionParam@NUISystem@@6B@):
+//   the derived dtor has no work of its own, so VC7.1 drops the dead CActionParamFloat vftable store. The only /O2 body of this family in retail
+//   .text (q3/RETAIL_SCAN.txt), next to the NUISystem::CSlider rows that construct CActionParamFloat (0x0054AC90 / 0x0054B4B0).
+// Was: a local `struct CActionParam` with the unscoped made-up self ??_GCActionParam@@UAEPAXI@Z (DEF50 NAME_FIXES; Q50-2 respell, DEF51).
+#define FABLE_RETAIL_CACTIONPARAMFLOAT_INLINE_DTOR
+#include "engine/NUISystem_CActionParamFloat.h"
 
-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
-// unit that constructs the object; this helper is that construction, nothing more.
+// VC7.1 emits a class's vftable (and the deleting destructor it references) in a translation unit that constructs the object; this
+// helper is that construction, nothing more.
 void* MakeOne()
 {
-    return new CActionParam;
+    return new NUISystem::CActionParamFloat(0.0f);
 }

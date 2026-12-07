@@ -4820,7 +4820,7 @@ address	symbol	status	leaf_given
 0054a140	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
 0054a2a0	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@IAEXPAV?$CCountedPointer@VCAction@NUISystem@@@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@
 0054a440	?ScalarDeletingDestructor@CTextSlider@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0054a480	??_GCActionParam@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+0054a480	??_GCActionParamFloat@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamFloat@NUISystem@@UAEPAXI@Z
 0054a4f0	?GetMusicVolume@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
 0054a510	?GetCameraSensitivity@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
 0054a530	?GetTextureDetail@CUserProfileManager@@QBEMXZ	MATCH	?GetTextureDetail@CUserProfileManager@@QBEMXZ
@@ -29451,3 +29451,8 @@ address	symbol	status	leaf_given
 00902180	?Alloc@CAIStateGroup_MinionSitAtInn@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionSitAtInn@@SIPAVCAIStateGroupBase@@XZ
 00902d95	?Alloc@CAIStateGroup_MinionSitOutside@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionSitOutside@@SIPAVCAIStateGroupBase@@XZ
 00902c83	?Alloc@CAIStateGroup_EatAtTavern@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_EatAtTavern@@SIPAVCAIStateGroupBase@@XZ
+0054b4b0	?GetDataFromDef@CSlider@NUISystem@@QAEXXZ	RELOCATION_MATCH	?GetDataFromDef@CSlider@NUISystem@@QAEXXZ
+00603000	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	RELOCATION_MATCH	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+00680050	?Validate@CThingObjectDef@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?Validate@CThingObjectDef@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z
+00682810	?InformOfDeed@CTCCreatureOpinionOfHero@@QAEXW4EOpinionDeedType@@JABVCOpinionDeedEffectsDef@@_N@Z	RELOCATION_MATCH	?InformOfDeed@CTCCreatureOpinionOfHero@@QAEXW4EOpinionDeedType@@JABVCOpinionDeedEffectsDef@@_N@Z
+007ccf50	?ApplyEffectOnWeapon@CTCMultiStrike@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	?ApplyEffectOnWeapon@CTCMultiStrike@@QAEXPAVCThing@@@Z

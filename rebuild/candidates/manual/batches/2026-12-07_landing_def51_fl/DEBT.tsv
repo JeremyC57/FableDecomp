@@ -1,0 +1,5 @@
+object	symbol	HEAD	new	retail	why
+00682810	?InformOfDeed@CTCCreatureOpinionOfHero@@QAEXW4EOpinionDeedType@@JABVCOpinionDeedEffectsDef@@_N@Z	RELOCATION_MATCH	RELOCATION_MATCH (opt-out)	-	Q50-1 amendment 1: matches only with the user-declared ~CSubDefClassBase (FABLE_RETAIL_CSUBDEFCLASSBASE_DECLARED_DTOR), a wrong model (both PDBs: compiler-generated); re-port under the implicit dtor
+00603000	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	RELOCATION_MATCH	RELOCATION_MATCH (opt-out)	-	as above
+00680050	?Validate@CThingObjectDef@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z	RELOCATION_MATCH	RELOCATION_MATCH (opt-out)	-	as above
+007ccf50	?ApplyEffectOnWeapon@CTCMultiStrike@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	RELOCATION_MATCH (opt-out)	-	as above

@@ -1,0 +1,7 @@
+0047ce87 leaf=ScalarDeletingDestructor HEAD[] AFTER[]
+0047cebd leaf=ScalarDeletingDestructor HEAD[] AFTER[]
+0047cef3 leaf=ScalarDeletingDestructor HEAD[] AFTER[]
+0041c88f leaf=??_GCActionParam@@UAEPAXI@Z HEAD[] AFTER[]
+0041c8c5 leaf=ScalarDeletingDestructor HEAD[] AFTER[]
+0054a480 leaf=ScalarDeletingDestructor HEAD[] AFTER[]
+the only landed objects defining ??_GCActionParam@@UAEPAXI@Z (74 sources with a local CActionParam compiled, census2) are the 6 self rows; in each it is the row's own leaf, graded at its own address, so dropping 0x0054A480 from that spelling's targets changes no other object's grade. ??_GCActionParamFloat@NUISystem@@UAEPAXI@Z definers among the 13 sources naming the class: 0x0054B4B0 only (EQ at 0x0054A480 with the opt-in, NEQ without: pk --addrs).

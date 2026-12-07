@@ -3,6 +3,9 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00603000, 9,571 bytes, thiscall `ret 8`.
 // Leaf: ?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+// Q50-1 (DEF51), listed debt: keeps the user-declared ~CSubDefClassBase (engine/CSubDefClassBase.h opt-out; not the retail model,
+// both PDBs mark it compiler-generated). With the implicit dtor VC7.1 swaps two independent loads in this leaf. Re-port under the implicit dtor.
+#define FABLE_RETAIL_CSUBDEFCLASSBASE_DECLARED_DTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_DELETES

@@ -1,0 +1,2 @@
+header	why	rows
+engine/CThingPlayerCreature.h	carried from DEF50: include-only (no edit) port of the two category-B rows off their local CThingPlayerCreature; a BEH-lane header (CThing*)	005a3e47 / 005a79e6

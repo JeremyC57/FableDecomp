@@ -10,6 +10,9 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
+// Q50-1 (DEF51), listed debt: keeps the user-declared ~CSubDefClassBase (engine/CSubDefClassBase.h opt-out; not the retail model,
+// both PDBs mark it compiler-generated). With the implicit dtor VC7.1 swaps two independent loads in this leaf. Re-port under the implicit dtor.
+#define FABLE_RETAIL_CSUBDEFCLASSBASE_DECLARED_DTOR
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING

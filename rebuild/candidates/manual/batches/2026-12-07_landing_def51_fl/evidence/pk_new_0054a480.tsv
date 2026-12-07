@@ -1,0 +1,6 @@
+# leaf ??_GCActionParamFloat@NUISystem@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionParam@NUISystem@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCActionParam@NUISystem@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CActionParamFloat@NUISystem@@QAE@M@Z
+NOADDR	NOADDR	-	-	strong	38	-	n	n	?MakeOne@@YAPAXXZ

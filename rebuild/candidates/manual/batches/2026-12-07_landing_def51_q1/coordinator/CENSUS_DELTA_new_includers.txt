@@ -1,0 +1,4 @@
+files 189934 closure 7373 cpp 4366 headers 584
+delta: 1 files
+SAME	rebuild/src/compiled/00/92/CAIStateGroupCreatureGoUnderground_IsRunnable_00920710.cpp
+CENSUS_DONE 1

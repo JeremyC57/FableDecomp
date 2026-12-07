@@ -1,0 +1,13 @@
+# Q50-1 includer census (DEF51), worktree wt_DEF51 HEAD
+closure (method 1, textual over-approximation): 4365 .cpp = 3769 catalog sources + 596 tests
+pass 1 (HEAD tree v full NEW tree copy):     124 ALIGN     161 DIFF    4080 SAME 
+pass 2 (the 161 DIFF, HEAD and NEW from one tree path, header swapped):     161 DIFF 
+  sources: 2 (0x00DA8510, 0x00E0A510: .text differs only in $SG string-label numbers; pk_all HEAD = NEW, see below)
+  tests (/Od, not byte-graded): 159; behaviour HEAD v NEW (catalog PassPattern): 159 PASS/PASS (45 first run with the default pattern FAIL/FAIL both sides, rerun with catalog PassPattern: 45 PASS/PASS)
+opt-out rows (same path, HEAD source+HEAD header v DEF51 source+NEW header):       4 SAME 
+newly NEQ objects: 0; newly EQ: 0
+pk_all 00da8510 HEAD:       4 NOADDR  NEW:       4 NOADDR  identical symbol/grade lists: yes
+pk_all 00e0a510 HEAD:       1 NEQ       5 NOADDR  NEW:       1 NEQ       5 NOADDR  identical symbol/grade lists: yes
+method 2 (clang -E, line markers, every other landed source/test: 111723 files):       1 ERR rebuild/tests/integration/FableBankReader_test.cpp       1 ERR rebuild/tests/integration/FrontendSaveRows_test.cpp  111642 inc=0 emb=0      79 inc=0 emb=1 
+  the 2 ERR are rebuild/tests/integration/{FableBankReader,FrontendSaveRows}_test.cpp (headers outside the closure; not catalog rows)
+embedded flattened copies (frozen text, keep the declared dtor; unaffected): 79 files

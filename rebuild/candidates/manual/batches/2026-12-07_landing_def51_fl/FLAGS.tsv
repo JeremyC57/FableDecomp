@@ -1,0 +1,6 @@
+id	address	flag	evidence
+F51-1	-	the witness stage ran with gen/witness501s_sim.py (the F47-2 simulation copy, as DEF48-50) on the trkrun sandbox; the stock post stage runs at landing	runs/*/evidence/WITNESS*.txt
+F51-2	-	F50-4 carried: with the implicit ~CSubDefClassBase, 124 includer objects emit ??1CSubDefClassBase with 1-byte instead of 16-byte COMDAT alignment; bytes identical; pk_all does not see alignment	runs/q1/evidence/CENSUS_SUMMARY.txt
+F51-3	-	census pass 1 compiled HEAD and NEW at two include-tree paths, so header __FILE__ strings differ: 161 DIFFs were path artefacts or /Od test changes; pass 2 (one path, header swapped) settled every one. SAME / ALIGN results of pass 1 hold a fortiori	runs/q1/evidence/CENSUS_SUMMARY.txt
+F51-4	0054a480	run fl's 0x0054A480 and 0x0047CEF3 (HEAD) both define ?MakeOne@@YAPAXXZ: LNK2005 in a link of the two, the same at HEAD (the 72 generated CActionParam stand-in rows share the helper name); not new under R52-1	runs/fl/evidence/LINK_R52_*.txt
+F51-5	-	the second-method clang -E sweep (111,723 files) ran in the background at nice 19 concurrently with the census; every gated VC7.1 compile polled the landing marker per compile (census51, trun, grade_run2, gates, lnk, wit, lcall). The clang sweep, closure, coffeq, vtgate2 / vtmi and objdump reads did not poll	gen/

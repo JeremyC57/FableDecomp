@@ -2132,7 +2132,7 @@ line	tag	address	correct_symbol	status	other_spellings
 2477	codex50	009fbec0	??0CResource@@QAE@XZ	partial	??0CResource || ??0CResourceNative@@QAE@XZ
 2478	codex50	0040f020	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	closed	
 2479	codex50	0085f010	?IsKnockedDown@NCreatureMode@@YI_NABVCThing@@@Z	closed	
-2480	codex50	0085f120	?IsUnderground@NCreatureMode@@YI_NABVCThing@@@Z	partial	?h_920710@@YIDPAX@Z
+2480	codex50	0085f120	?IsUnderground@NCreatureMode@@YI_NABVCThing@@@Z	closed	
 2481	codex50	004365b0	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z	closed	
 2482	codex50	0073a6e0	?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@1@XZ	partial	?GetCurrentMode@CModeComponent@@QAEPAUCMode@@XZ || ?GetCurrentMode@CTCCreatureModeManager@@QBEAAVCModeBase@NCreatureMode@@XZ || ?GetCurrentMode@CTCModeOwner@@QAEPAUCMode@@XZ || ?GetCurrentMode@ModeManager@@QBEAAUModeInterface@@XZ || ?GetObject@CTCEpicSpellTarget@@QBEPAUCTypedObject@@XZ || ?GetObject@CTCInterface31@@QBEPAUCTypedObject@@XZ
 2483	codex50	00c0acc0	?CUnprovenFunction_00c0acc0@@YIMMPBMKK@Z	open	?MultiplyMaskedFactors@@YIMMPBMKK@Z
@@ -9641,7 +9641,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11927	land1120nf155	006633a0	?ClearCurrentAction@CThingCreatureBase@@QAEXXZ	closed	
 11928	land1120nf155	00662650	?FinishCurrentAction@CThingCreatureBase@@QAEXXZ	closed	
 11929	land1120nf155	00917330	?InitCreaturePosition@CAIStateGroup_IdleAtHome@@MAE_NXZ	closed	
-11930	land1120nf155	009429c0	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	no_binding	
+11930	land1120nf155	009429c0	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	closed	
 11931	land1120nf155	00966a90	?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ	no_binding	
 11932	land1120nf155	009681a0	?InitCreaturePosition@CAIStateGroup_TavernKeeper@@MAE_NXZ	closed	
 11933	land1120nf155	0090fc50	?InitCreaturePosition@CAIStateGroup_MinionSitAtSchool@@MAE_NXZ	closed	
@@ -11026,12 +11026,12 @@ line	tag	address	correct_symbol	status	other_spellings
 13920	PRIORITY beh7	0090080f	??_GCAIStateGroup_MazeTutorialBattle@@UAEPAXI@Z	no_binding	
 13921	PRIORITY beh7	00902604	??_GCAIStateGroup_RockTroll@@UAEPAXI@Z	no_binding	
 13922	PRIORITY beh7	009026cb	??_GCAIStateGroup_MazeTeleport@@UAEPAXI@Z	no_binding	
-13923	PRIORITY beh7	0091cc90	?Initialise@CAIStateGroup_MinionReactToNoise@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	no_binding	
-13924	PRIORITY beh7	0091cdc0	?IsRunnable@CAIStateGroup_MinionReactToNoise@@UAE_NXZ	no_binding	
+13923	PRIORITY beh7	0091cc90	?Initialise@CAIStateGroup_MinionReactToNoise@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	closed	
+13924	PRIORITY beh7	0091cdc0	?IsRunnable@CAIStateGroup_MinionReactToNoise@@UAE_NXZ	closed	
 13925	PRIORITY beh7	0091e4b0	?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ	no_binding	
 13926	PRIORITY beh7	0092bcb0	?IsRunnable@CAIStateGroup_AvoidRegionExit@@UAE_NXZ	closed	
 13927	PRIORITY beh7	0090cb80	?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ	closed	
-13928	PRIORITY beh7	00920710	?IsRunnable@CAIStateGroup_CreatureGoUnderground@@MAE_NXZ	open	?CAIStateGroup_CreatureGoUnderground_IsRunnable@@YIDPAURN@@@Z
+13928	PRIORITY beh7	00920710	?IsRunnable@CAIStateGroup_CreatureGoUnderground@@MAE_NXZ	closed	
 13929	PRIORITY beh7	009547d0	?OnActivate@CAIStateGroup_MazeShieldedChase@@UAEXXZ	closed	
 13930	PRIORITY beh7	00954e30	?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ	closed	
 13931	PRIORITY beh7	00954cd0	?IsRunnable@CAIStateGroup_MazeTutorialBattleUseShield@@UAE_NXZ	closed	
@@ -11042,18 +11042,18 @@ line	tag	address	correct_symbol	status	other_spellings
 13936	PRIORITY beh7	009003b6	??_GCAIStateGroup_EarthTroll@@UAEPAXI@Z	no_binding	
 13937	PRIORITY beh8	00911f20	?Initialise@CAIStateGroup_FireflyWander@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	closed	
 13938	PRIORITY beh8	00911f80	?Update@CAIStateGroup_FireflyWander@@UAEXXZ	closed	
-13939	PRIORITY beh8	008fd860	?Initialise@CAIStateGroup_BirdFlyToFood@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	no_binding	
+13939	PRIORITY beh8	008fd860	?Initialise@CAIStateGroup_BirdFlyToFood@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	closed	
 13940	PRIORITY beh8	00917110	?IsRunnable@CAIStateGroup_ThrowLogsOnFire@@UAE_NXZ	closed	
 13941	PRIORITY beh8	008fdb67	?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ	closed	
 13943	PRIORITY beh8	009174d0	?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	closed	
 13944	PRIORITY beh8	0092b3e0	?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ	closed	
-13945	PRIORITY beh8	00934100	?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ	no_binding	
+13945	PRIORITY beh8	00934100	?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ	closed	
 13946	PRIORITY beh8	009340f0	?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	closed	
-13947	PRIORITY beh8	00934920	?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ	open	?IsRunnable@CAIStateGroup_MinionKidGroupTag@@QAE_NXZ
+13947	PRIORITY beh8	00934920	?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ	closed	
 13948	PRIORITY beh8	00938ed0	?IsStateGroupStillValid@CAIStateGroup_MinionSitAtHome@@MBE_NXZ	closed	
 13949	PRIORITY beh8	0093d030	?Update@CAIStateGroup_ButterflyWander@@UAEXXZ	closed	
 13950	PRIORITY beh8	008ff9a0	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@XZ	open	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2_Methods@@QAEHXZ
-13951	PRIORITY beh8	009429c0	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	no_binding	
+13951	PRIORITY beh8	009429c0	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	closed	
 13952	PRIORITY beh8	009425e0	?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	closed	
 13954	PRIORITY beh8	0094c7b0	?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ	closed	
 13955	PRIORITY beh8	0094c850	?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ	closed	

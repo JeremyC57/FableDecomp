@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	note
+0054a480	??_GCActionParamFloat@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamFloat@NUISystem@@UAEPAXI@Z	respelt from the unscoped made-up ??_GCActionParam@@UAEPAXI@Z (FableWin one PDB)
+0054b4b0	?GetDataFromDef@CSlider@NUISystem@@QAEXXZ	RELOCATION_MATCH	?GetDataFromDef@CSlider@NUISystem@@QAEXXZ	self unchanged; FABLE_RETAIL_CACTIONPARAMFLOAT_INLINE_DTOR (its Float ??_G copy = retail 0x0054A480)

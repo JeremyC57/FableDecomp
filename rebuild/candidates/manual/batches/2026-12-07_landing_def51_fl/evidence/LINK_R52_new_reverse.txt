@@ -1,0 +1,9 @@
+0054a480.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in CActionParam_ScalarDeletingDestructor_0047cef3.obj
+0054b4b0.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NUISystem::CActionParamSLONG::~CActionParamSLONG(void)" (??1CActionParamSLONG@NUISystem@@UAE@XZ) referenced in function "public: virtual void * __thiscall NUISystem::CActionParamSLONG::`scalar deleting destructor'(unsigned int)" (??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z)
+0054b4b0.obj : error LNK2019: unresolved external symbol "public: void __thiscall NUISystem::CAction::AddParam(class NUISystem::CActionParam *,class CCountedPointer<class NUISystem::CAction> &)" (?AddParam@CAction@NUISystem@@QAEXPAVCActionParam@2@AAV?$CCountedPointer@VCAction@NUISystem@@@@@Z) referenced in function "public: void __thiscall NUISystem::CSlider::GetDataFromDef(void)" (?GetDataFromDef@CSlider@NUISystem@@QAEXXZ)
+0054b4b0.obj : error LNK2019: unresolved external symbol "public: class NUISystem::CComponent * __thiscall NUISystem::CManager::CreateComponent(long)" (?CreateComponent@CManager@NUISystem@@QAEPAVCComponent@2@J@Z) referenced in function "public: void __thiscall NUISystem::CSlider::GetDataFromDef(void)" (?GetDataFromDef@CSlider@NUISystem@@QAEXXZ)
+0054b4b0.obj : error LNK2019: unresolved external symbol "public: static class NUISystem::CManager * __fastcall NUISystem::CManager::GetInstance(void)" (?GetInstance@CManager@NUISystem@@SIPAV12@XZ) referenced in function "public: void __thiscall NUISystem::CSlider::GetDataFromDef(void)" (?GetDataFromDef@CSlider@NUISystem@@QAEXXZ)
+LIBC.lib(crt0.obj) : error LNK2019: unresolved external symbol _main referenced in function _mainCRTStartup
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w23\agentDEF51\x\tmpxbyqstkp\t.dll : fatal error LNK1169: one or more multiply defined symbols found
+
+

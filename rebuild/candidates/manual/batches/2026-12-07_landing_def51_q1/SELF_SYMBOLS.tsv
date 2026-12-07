@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given	note
+00682810	?InformOfDeed@CTCCreatureOpinionOfHero@@QAEXW4EOpinionDeedType@@JABVCOpinionDeedEffectsDef@@_N@Z	RELOCATION_MATCH	?InformOfDeed@CTCCreatureOpinionOfHero@@QAEXW4EOpinionDeedType@@JABVCOpinionDeedEffectsDef@@_N@Z	self unchanged; Q50-1 keep-declared opt-out (listed debt)
+00603000	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	RELOCATION_MATCH	?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z	self unchanged; Q50-1 keep-declared opt-out (listed debt)
+00680050	?Validate@CThingObjectDef@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z	RELOCATION_MATCH	?Validate@CThingObjectDef@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z	self unchanged; Q50-1 keep-declared opt-out (listed debt)
+007ccf50	?ApplyEffectOnWeapon@CTCMultiStrike@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	?ApplyEffectOnWeapon@CTCMultiStrike@@QAEXPAVCThing@@@Z	self unchanged; Q50-1 keep-declared opt-out (listed debt)

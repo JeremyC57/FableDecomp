@@ -1,0 +1,8 @@
+# one-path compare, the 4 opt-out rows, HEAD source + HEAD header v landed source + new header, at a clean HEAD worktree
+delta: 4 files
+SAME	rebuild/src/compiled/00/68/CThingObjectDef_Validate_00680050.cpp	OPTOUT
+SAME	rebuild/src/compiled/00/7c/CTCMultiStrike_ApplyEffectOnWeapon_007ccf50.cpp	OPTOUT
+SAME	rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_InformOfDeed_00682810.cpp	OPTOUT
+SAME	rebuild/src/compiled/00/60/CTCInventoryMap_CreateMiniMapMarkers_00603000.cpp	OPTOUT
+CENSUS_DONE 4
+# test 0x00934410 (the one DIFF, /Od, drops the out-of-line ??1CSubDefClassBase): behaviour HEAD=PASS NEW=PASS

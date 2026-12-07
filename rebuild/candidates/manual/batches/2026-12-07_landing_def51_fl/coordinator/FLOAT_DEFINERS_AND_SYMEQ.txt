@@ -1,0 +1,13 @@
+# coordinator flchk (2026-12-07): objects of every landed source naming CActionParamFloat, compiled at the landed state; pk_all rows for the Float / base ??_G
+0054c150 float_syms=0
+0054ac90 float_syms=0
+0054c140 float_syms=0
+0054b4b0 float_syms=2
+0054b360 float_syms=0
+0054c1b0 float_syms=0
+0054a480 float_syms=2
+0041e6d3 float_syms=0
+# 0054b4b0: ??_GCActionParamFloat EQ at 0054a480; 0054a480: SELF; no other object emits it
+# symeq ??_GCActionParam@NUISystem@@UAEPAXI@Z (relocations included):
+47f4026e5097 insns=11 0054a480.obj
+47f4026e5097 insns=11 0054b4b0.obj

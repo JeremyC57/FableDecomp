@@ -1,0 +1,34 @@
+# includers whose source or header changed since wt_DEF51 (26e7424c6a), HEAD header v new header, one path per pair, at a clean HEAD worktree
+delta: 31 files
+SAME	rebuild/src/compiled/00/90/CAIStateGroupCreatureFindCover_GetStateGroupType_009031f6.cpp
+SAME	rebuild/src/compiled/00/90/CAIStateGroupMinionSitAtInn_GetPOwnerObject_0090fae0.cpp
+SAME	rebuild/src/compiled/00/69/global_ISTHINGALIVE_006961f0.cpp
+SAME	rebuild/src/compiled/00/92/CAIStateGroupAvoidRegionExit_IsRunnable_0092bcb0.cpp
+SAME	rebuild/src/compiled/00/92/CAIStateGroupCreatureGoUnderground_IsRunnable_00920710.cpp
+SAME	rebuild/src/compiled/00/93/CAIStateGroupMinionKidGroupTag_TagTarget_009341c0.cpp
+SAME	rebuild/src/compiled/00/94/CAIStateGroupGameMaster_InitCreaturePosition_0094c850.cpp
+SAME	rebuild/src/compiled/00/93/CAIStateGroupMinionKidGroupTag_EvadeTarget_00934410.cpp
+SAME	rebuild/src/compiled/00/94/CAIStateGroupWorkAtSchool_MoveAndFace_009425f0.cpp
+SAME	rebuild/src/compiled/00/95/CAIStateGroupMazeTutorialBattleTeleport_IsRunnable_00954b50.cpp
+SAME	rebuild/src/compiled/00/95/CAIStateGroupMazeTutorialBattleTeleport_Update_00956060.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_GetCoverThingList_00978fd0.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_ProcessCoverThingList_00979260.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureAdvanceInCover_Update_009790f0.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureFindCover_Update_0097ccd0.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureTakeCover_IsRunnableLeaf_00979d80.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureTakeCover_AttackTargetThing_00979f70.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureTakeCover_ProcessCoverThingList_0097aae0.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureTakeCover_MoveFromCoverToFiringPosition_0097a1b0.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureTakeCover_Update_0097a630.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_CleanupLeaf_00970c10.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_ClearCoverThing_00970b60.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_GetHiddenCoverPosAndSetUpCoverThing_00970cd0.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_IsRunnableLeaf_00970f30.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_MoveIntoCover_009711d0.cpp
+SAME	rebuild/src/compiled/00/97/CAIStateGroupCreatureUseCoverBase_SetAtFailed_00970590.cpp
+SAME	rebuild/tests/00/94/CAIStateGroupWorkAtSchool_MoveAndFace_009425f0_test.cpp
+SAME	rebuild/tests/00/95/CAIStateGroupMazeTutorialBattleTeleport_IsRunnable_00954b50_test.cpp
+DIFF	rebuild/tests/00/93/CAIStateGroupMinionKidGroupTag_EvadeTarget_00934410_test.cpp	.text#1 ; ??1CSubDefClassBase@@UAE@XZ
+SAME	rebuild/src/compiled/01/21/CAIBrain_dynamicinitializerforStateGroupInfoobjectsymbolE_0121f86f.cpp
+SAME	rebuild/tests/00/97/CAIStateGroupCreatureTakeCover_MoveFromCoverToFiringPosition_0097a1b0_test.cpp
+CENSUS_DONE 31

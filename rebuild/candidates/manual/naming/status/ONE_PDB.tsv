@@ -3773,7 +3773,7 @@ address	set	witnessed_by_other_row	symbol
 008ff26b	fablewin	y	?IsStateGroupStillValid@CAIStateGroup_MinionSitOnSeatBase@@MBE_NXZ
 008ff28d	fablewin	n	??0CAIStateGroup_MinionSitAtWork@@QAE@XZ
 008ff2bb	fablewin	n	??0CAIStateGroup_MinionSitAtInn@@QAE@XZ
-008ff2cd	fablewin	n	?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitAtInn@@MBE_NXZ
+008ff2cd	fablewin	y	?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitAtInn@@MBE_NXZ
 008ff2ec	fablewin	n	??0CAIStateGroup_MinionSitAtSchool@@QAE@XZ
 008ff35a	fablewin	n	??0CAIStateGroup_MinionSitAtHome@@QAE@XZ
 008ff36c	fablewin	y	?AllowPriorityOverlap@CAIStateGroup_MinionSitAtHome@@UAE_NXZ
@@ -3866,7 +3866,7 @@ address	set	witnessed_by_other_row	symbol
 00901ea9	fablewin	n	?GetStateGroupType@CAIStateGroup_SummonerSummon@@UBE?AW4EAIStateGroupType@@XZ
 00902122	fablewin	n	??0CAIStateGroup_MinionSitOnSeat@@QAE@XZ
 009021c8	fablewin	n	??0CAIStateGroup_MinionSitOutside@@QAE@XZ
-009021da	fablewin	n	?AllowPriorityOverlap@CAIStateGroup_MinionSitOutside@@UAE_NXZ
+009021da	fablewin	y	?AllowPriorityOverlap@CAIStateGroup_MinionSitOutside@@UAE_NXZ
 0090233c	fablewin	n	??0CAIStateGroup_MeleeCombatNearby@@QAE@XZ
 0090234e	fablewin	n	?GetStateGroupType@CAIStateGroup_MeleeCombatNearby@@MBE?AW4EAIStateGroupType@@XZ
 009025ee	fablewin	n	??0CAIStateGroup_RockTroll@@QAE@XZ

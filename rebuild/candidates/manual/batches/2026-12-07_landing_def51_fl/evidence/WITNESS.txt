@@ -1,0 +1,12 @@
+{'table_lines': 2, 'reproduced': 2, 'reproduced_leaf': 2}
+rows by grade: {'RELOCATION_MATCH': 2}
+pairs by (table, self_check, sym_kind):
+  ('other_witness', 'no_self', 'vftable')	1
+  ('other_witness', 'self', 'c')	5
+  ('other_witness', 'self', 'func')	31
+  ('same_witness', 'self', 'vftable')	3
+R499-2 other-spelling pairs by (table, target status):
+rows with >= 1 missing pair: 0 of 2
+PAIRS.tsv
+SLOT_TABLE_CHANGES_1.tsv
+summary.txt

@@ -1,0 +1,11 @@
+one-path (HEAD source + HEAD header v DEF51 source + NEW header, same source path, coffeq labels normalised): SAME	rebuild/src/compiled/00/60/CTCInventoryMap_CreateMiniMapMarkers_00603000.cpp	OPTOUT
+one-path (HEAD source + HEAD header v DEF51 source + NEW header, same source path, coffeq labels normalised): SAME	rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_InformOfDeed_00682810.cpp	OPTOUT
+one-path (HEAD source + HEAD header v DEF51 source + NEW header, same source path, coffeq labels normalised): SAME	rebuild/src/compiled/00/68/CThingObjectDef_Validate_00680050.cpp	OPTOUT
+one-path (HEAD source + HEAD header v DEF51 source + NEW header, same source path, coffeq labels normalised): SAME	rebuild/src/compiled/00/7c/CTCMultiStrike_ApplyEffectOnWeapon_007ccf50.cpp	OPTOUT
+final-file rerun (runs/q1/rows + runs/q1/HEADERS, q1_delta.sh SWAP mode, one tree path per pair):
+SAME	rebuild/src/compiled/00/68/CThingObjectDef_Validate_00680050.cpp	OPTOUT
+SAME	rebuild/src/compiled/00/7c/CTCMultiStrike_ApplyEffectOnWeapon_007ccf50.cpp	OPTOUT
+SAME	rebuild/src/compiled/00/68/CTCCreatureOpinionOfHero_InformOfDeed_00682810.cpp	OPTOUT
+SAME	rebuild/src/compiled/00/60/CTCInventoryMap_CreateMiniMapMarkers_00603000.cpp	OPTOUT
+CENSUS_DONE 4
+q1_delta.sh closure mode on wt_DEF51: 0 delta files (self-check)

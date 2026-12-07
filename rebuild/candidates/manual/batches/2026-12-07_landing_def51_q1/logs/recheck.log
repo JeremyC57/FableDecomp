@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00603000   WARN RELOC_NAME: ?GetMiniMap@CPlayerGui@@QAEAAVCMiniMapDisplay@@XZ -> 00437ce0 labelled 'CVertexBufferWin32::DoSizeof'
+00603000   RELOCATION_MATCH PASS   CreateMiniMapMarkers
+00680050   RELOCATION_MATCH PASS   Validate
+00682810   RELOCATION_MATCH PASS   InformOfDeed
+007ccf50   RELOCATION_MATCH PASS   ApplyEffectOnWeapon
+
+WINS: 4
+  00603000 RELOCATION_MATCH CTCInventoryMap::?CreateMiniMapMarkers@CTCInventoryMap@@QAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
+  00680050 RELOCATION_MATCH CThingObjectDef::?Validate@CThingObjectDef@@UBEXABVCValidateDefinitionInitBase@@ABVCCharString@@@Z
+  00682810 RELOCATION_MATCH CTCCreatureOpinionOfHero::?InformOfDeed@CTCCreatureOpinionOfHero@@QAEXW4EOpinionDeedType@@JABVCOpinionDeedEffectsDef@@_N@Z
+  007ccf50 RELOCATION_MATCH CTCMultiStrike::?ApplyEffectOnWeapon@CTCMultiStrike@@QAEXPAVCThing@@@Z

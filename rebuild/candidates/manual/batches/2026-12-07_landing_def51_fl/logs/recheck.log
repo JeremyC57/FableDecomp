@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0054a480   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0054b4b0   RELOCATION_MATCH PASS   GetDataFromDef
+
+WINS: 2
+  0054a480 RELOCATION_MATCH NUISystem::CActionParamFloat::??_GCActionParamFloat@NUISystem@@UAEPAXI@Z
+  0054b4b0 RELOCATION_MATCH NUISystem::CSlider::?GetDataFromDef@CSlider@NUISystem@@QAEXXZ
