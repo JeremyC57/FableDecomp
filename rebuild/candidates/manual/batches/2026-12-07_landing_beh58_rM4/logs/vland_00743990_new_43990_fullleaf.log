@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00743990   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00743990   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00743990   RELOCATION_MATCH PASS   CModeDragonStrafeBurninate
+
+WINS: 1
+  00743990 RELOCATION_MATCH NCreatureMode::CModeDragonStrafeBurninate::??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@PAVCThing@@@Z

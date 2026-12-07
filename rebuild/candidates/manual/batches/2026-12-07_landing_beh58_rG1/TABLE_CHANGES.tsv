@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetPItem@CBaseIntelligentPointer@@QBEPAVCThing@@XZ	00a01b50	0090cb80	agent BEH58 rG1: made-up spelling (the PDB self of 0x00A01B50 is ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ, Ego_r + FableWin); the row emits its row-local ?GetPItem@CBaseIntelligentPointerCtor@@QBEPAVCThing@@XZ, at HEAD and after rG1, so the witness stage does not reproduce this line

@@ -1,5 +1,7 @@
 // NCreatureMode::CModeScorpionKingTailPlunge::CModeScorpionKingTailPlunge(CThing*) -- CModeStandBase(thing), the "TAIL_PLUNGE" group filter, empty target / tail / dust-trail pointers, PCreature = the owner
-// Leaf: ??0CModeScorpionKingTailPlunge
+// Leaf: ??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z
+// Naming (agent BEH58 rM4, 2026-12-07; R56-3): the constructor self respelt from the made-up `CThing*` form to the PDB ??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z
+//   (Ego_r + FableWin); signature only (R37-2 / R51-C), the same pointer passed on. Bytes unchanged.
 // Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D81F0, 180 bytes (`ret 4`). Vtable 0x01285860 = NCreatureMode::CModeScorpionKingTailPlunge
@@ -113,15 +115,15 @@ class CModeScorpionKingTailPlunge : public CModeStandBase { public:   // vtable 
     CIntelligentPointerThing     PTailEmitter;       // +0xa9
     CIntelligentPointerThing     PDustTrailEmitter;  // +0xb1
     virtual void v00();
-    CModeScorpionKingTailPlunge(CThing* thing);
+    CModeScorpionKingTailPlunge(CThing& thing);
 };
 #pragma pack(pop)
 
-CModeScorpionKingTailPlunge::CModeScorpionKingTailPlunge(CThing* thing)
-    : CModeStandBase(*thing)
+CModeScorpionKingTailPlunge::CModeScorpionKingTailPlunge(CThing& thing)
+    : CModeStandBase(thing)
     , Filter("TAIL_PLUNGE")
 {
-    PCreature = (CThingCreatureBase*)thing;
+    PCreature = (CThingCreatureBase*)&thing;
 }
 
 }

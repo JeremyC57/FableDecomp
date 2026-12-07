@@ -1,0 +1,2 @@
+nf317	0x0090CB80	port	?IsStillValid@CAIStateGroup_MinionGossip@@UAE_NXZ: the const body writes the member PTCGossip through GetTC(type, &PTCGossip): needs mutable (T3); not compiled
+nf321	0x0090CB80	port	0090cb80 skipped-port ?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ const self (PDB MBE) writes PTCGossip through GetTC(type, &PTCGossip); engine/CAIStateGroup_MinionGossip.h declares PTCGossip non-mutable: `mutable` e

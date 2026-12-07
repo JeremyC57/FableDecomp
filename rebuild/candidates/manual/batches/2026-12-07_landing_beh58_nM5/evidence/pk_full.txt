@@ -1,0 +1,4 @@
+== 00742430
+# leaf ?Alloc@CModeNull@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CModeNull@NCreatureMode@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCModeNull@NCreatureMode@@UAEPAXI@Z

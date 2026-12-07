@@ -1,0 +1,2 @@
+RELOCSYM 007427b0 OK relocs ['??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z', '??2@YAPAXI@Z', '??_7CModeBlock@NCreatureMode@@6B@']  unreferenced_copies 3 
+RELOCSYM_CHECK OK

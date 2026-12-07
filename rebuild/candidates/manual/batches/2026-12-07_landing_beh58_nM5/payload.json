@@ -1,0 +1,15 @@
+{
+ "result": {
+  "authored": [
+   {
+    "address": "00742430",
+    "module": "NCreatureMode::CModeNull",
+    "name": "Alloc",
+    "source_cpp": "// NCreatureMode::CModeNull::Alloc(CThing& thing) -- the creature-mode factory: a new CModeNull(thing) (operator new(0x1C) 0x00BFEA1A, null-checked) with its\n//   constructor inlined: CTCCreatureModeManager::CModeBase::CModeBase(CThing&) 0x0073EAC0, then the CModeNull vftable 0x01267588\n// Leaf: ?Alloc@CModeNull@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z\n// Retail: Fable.exe (TLC, VC7.1) @ 0x00742430, 44 bytes, static __fastcall (the thing in ecx).\n// Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CModeNull@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z (bound). FableWin: the user-declared\n//   ??0CModeNull@NCreatureMode@@QAE@AAVCThing@@@Z, ?GetType@CModeNull@NCreatureMode@@UBEKXZ (vftable slot 1, 0x0073EB60), ??_E / ??1. sizeof 0x1C = CModeBase.\n// Form: the landed CModeBasic::Alloc 0x00742460 (same shape: inline user-declared CThing& ctor over the out-of-line CModeBase ctor, own vftable); its preamble.\n#define FABLE_RETAIL_CCHARSTRING\n#define FABLE_RETAIL_CDEFSTRINGTABLE\n#define FABLE_RETAIL_CCLASS\n#define FABLE_RETAIL_BASE_OBJECT\n#define FABLE_RETAIL_CTHING\n#define FABLE_RETAIL_CINTELLIGENTPOINTER\n#define FABLE_RETAIL_CTCBASE\n#define FABLE_RETAIL_CMODEBASE_CTOR\n#define FABLE_RETAIL_CMODEBASE_VIRTUALS   // the 12-slot CModeBase virtual list (0x012673CC), so the emitted CModeNull table is retail's length\n#include \"fable_string.h\"\n#include \"engine/ETCInterfaceType.h\"\n#include \"engine/CThing.h\"\n#include \"engine/CTCCreatureModeManager.h\"\n\nnamespace NCreatureMode {\nclass CModeNull : public CTCCreatureModeManager::CModeBase {\npublic:\n    CModeNull(CThing& thing) : CTCCreatureModeManager::CModeBase(thing) { }\n    virtual unsigned long GetType() const;         // 0x0073EB60\n    static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& thing);\n};\nCTCCreatureModeManager::CModeBase* __fastcall CModeNull::Alloc(CThing& thing)\n{\n    return new CModeNull(thing);\n}\n}\n",
+    "test_cpp": "#include <cstdio>\nstatic int g_c = 0; struct Base { virtual void v00() {} unsigned char body[0x1c - 4]; Base() {} Base(const Base& o) { ++g_c; body[0] = o.body[0]; } };\nstruct X : Base { virtual void v00() {} Base* Clone() { return new X(*this); } };\nint main()\n{\n    X x; x.body[0] = 5; Base* c = x.Clone(); if (!c || g_c != 1 || c->body[0] != 5) { std::printf(\"00742430_TEST FAIL\\n\"); return 1; }\n    delete c;\n\n    std::printf(\"00742430_TEST PASS\\n\");\n    return 0;\n}",
+    "pass_pattern": "00742430_TEST PASS",
+    "leaf": "?Alloc@CModeNull@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z"
+   }
+  ]
+ }
+}

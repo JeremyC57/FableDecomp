@@ -6,7 +6,9 @@
 class CTCGossip;
 class CAIStateGroup_MinionGossip : public CAIStateGroupBase {
 public:
+#ifndef FABLE_RETAIL_CAISTATEGROUP_MINIONGOSSIP_R1_IMPLICIT_CTOR   // agent BEH58 (row 0x008FEE09 Alloc), R1: Ego_r + FableWin mark this ctor compiler-generated; the macro drops it
  CAIStateGroup_MinionGossip();
+#endif
  static CAIStateGroupBase* FABLE_FASTCALL Alloc();
  static CCharString FABLE_FASTCALL GetName();
  virtual bool IsTimingCritical()const;
@@ -25,7 +27,7 @@ protected:
  CTCGossip* PTCGossip;
  CTCGossip* PTCGossipOther;
 };
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionGossip)==0x24);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CAIStateGroup_MinionGossip)==0x24);
 #elif defined(FABLE_RETAIL_CAISTATEGROUP_MINIONGOSSIP)
 // Overlay opt-in (wfD4, row 0x0090D030 CAIStateGroup_MinionGossip::Update): the polymorphic retail class -- RTTI
 // .?AVCAIStateGroup_MinionGossip@@ : CAIStateGroupBase (ghidra_out/rtti_bases.tsv), Ego_r.pdb members (struct_layouts_egor.tsv,

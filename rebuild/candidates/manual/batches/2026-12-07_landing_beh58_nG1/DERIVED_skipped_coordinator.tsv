@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ	0090ca60	008fee09	HP26 slot witness: ??_7CAIStateGroup_MinionGossip@@6B@ slot 10 emitted by landed row 008fee09 (self; target split_fixable)
+add	?v00@CIntelligentPointerThing@@UAEXXZ	004a9710	008d81f0	HP26 slot witness: ??_7CIntelligentPointerThing@@6B@ slot 0 emitted by landed row 008d81f0 (other_spelling; target agree_pdb)
+add	?v00@CAnimFilterOfGroup@@UAEXXZ	0073e940	007437c0	HP26 slot witness: ??_7CAnimFilterOfGroup@@6B@ slot 0 emitted by landed row 007437c0 (other_spelling; target agree_pdb)
+add	?v00@CModeDragonFlying@NCreatureMode@@UAEXXZ	00743880	007437c0	HP26 slot witness: ??_7CModeDragonFlying@NCreatureMode@@6B@ slot 0 emitted by landed row 007437c0 (other_spelling; target agree_unverified)
+add	?v00@CModeDragonStrafeBurninate@NCreatureMode@@UAEXXZ	00743a40	00743990	HP26 slot witness: ??_7CModeDragonStrafeBurninate@NCreatureMode@@6B@ slot 0 emitted by landed row 00743990 (other_spelling; target standin)
+add	?v00@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEXXZ	00743fc0	00743be0	HP26 slot witness: ??_7CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@6B@ slot 0 emitted by landed row 00743be0 (other_spelling; target agree_unverified)
+add	?v00@CModeScorpionKingTailPlunge@NCreatureMode@@UAEXXZ	008e37a0	008d81f0	HP26 slot witness: ??_7CModeScorpionKingTailPlunge@NCreatureMode@@6B@ slot 0 emitted by landed row 008d81f0 (other_spelling; target agree_unverified)

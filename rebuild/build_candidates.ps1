@@ -411547,6 +411547,55 @@ $catalog = @(
         TestSource = '00/74/NCreatureModeCModeIntangible_Alloc_007430a0_test.cpp'
         PassPattern = '007430a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '008fee09'
+        Module = 'CAIStateGroup_MinionGossip'
+        Source = '00/8f/CAIStateGroupMinionGossip_Alloc_008fee09.cpp'
+        TestSource = '00/8f/CAIStateGroupMinionGossip_Alloc_008fee09_test.cpp'
+        PassPattern = '008fee09_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '008fee49'
+        Module = 'CAIStateGroup_BanditGossip'
+        Source = '00/8f/CAIStateGroupBanditGossip_Alloc_008fee49.cpp'
+        TestSource = '00/8f/CAIStateGroupBanditGossip_Alloc_008fee49_test.cpp'
+        PassPattern = '008fee49_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0073a250'
+        Module = 'NCreatureMode::CModeScorpionKingTailPlunge'
+        Source = '00/73/NCreatureModeCModeScorpionKingTailPlunge_Alloc_0073a250.cpp'
+        TestSource = '00/73/NCreatureModeCModeScorpionKingTailPlunge_Alloc_0073a250_test.cpp'
+        PassPattern = '0073a250_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00743cc0'
+        Module = 'NCreatureMode::CModeDragonFlying'
+        Source = '00/74/NCreatureModeCModeDragonFlying_Alloc_00743cc0.cpp'
+        TestSource = '00/74/NCreatureModeCModeDragonFlying_Alloc_00743cc0_test.cpp'
+        PassPattern = '00743cc0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00743f90'
+        Module = 'NCreatureMode::CModeIceTrollGroundSmashIcicleAssault'
+        Source = '00/74/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_Alloc_00743f90.cpp'
+        TestSource = '00/74/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_Alloc_00743f90_test.cpp'
+        PassPattern = '00743f90_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742430'
+        Module = 'NCreatureMode::CModeNull'
+        Source = '00/74/NCreatureModeCModeNull_Alloc_00742430.cpp'
+        TestSource = '00/74/NCreatureModeCModeNull_Alloc_00742430_test.cpp'
+        PassPattern = '00742430_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007427b0'
+        Module = 'NCreatureMode::CModeBlock'
+        Source = '00/74/NCreatureModeCModeBlock_Alloc_007427b0.cpp'
+        TestSource = '00/74/NCreatureModeCModeBlock_Alloc_007427b0_test.cpp'
+        PassPattern = '007427b0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

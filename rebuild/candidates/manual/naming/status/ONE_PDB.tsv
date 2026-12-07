@@ -5536,6 +5536,7 @@ address	set	witnessed_by_other_row	symbol
 00dc0130	fablewin	n	?GetParentScript@CM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@UBEPAVCScriptBase@@XZ
 00dc0140	fablewin	n	?Init@CM_RestartMarker@CQ_OakValeBanditRaidScript@NScript@@EAEXXZ
 00dc0280	fablewin	n	?SuspendableProcess@?$CActiveEntityScript@VCQ_OakValeBanditRaidScript@NScript@@@@UAEXXZ
+00dc2570	fablewin	y	??0CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00dc2740	fablewin	n	?SuspendableProcess@?$CSpawnedFunc@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@UAEXXZ
 00dc3ce0	fablewin	n	?GetEntityScriptName@?$CEntityScriptBinding@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@UBEABVCCharString@@XZ
 00dc3df0	fablewin	y	??0CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
@@ -6178,6 +6179,7 @@ address	set	witnessed_by_other_row	symbol
 00ea51f0	fablewin	n	?GetParentScript@CLostTraderBanditSpawn@CV_LostTraderScript@NScript@@UBEPAVCScriptBase@@XZ
 00ea5200	fablewin	n	?Init@CLostTraderBanditSpawn@CV_LostTraderScript@NScript@@EAEXXZ
 00ea5890	fablewin	n	?SuspendableProcess@?$CActiveEntityScript@VCV_LostTraderScript@NScript@@@@UAEXXZ
+00ea76e0	fablewin	y	??0CV_MazeResearchScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00ea7750	fablewin	n	?Init@CV_MazeResearchScript@NScript@@UAEXXZ
 00ea77f0	fablewin	n	?SuspendableProcess@?$CSpawnedFunc@VCV_MazeResearchScript@NScript@@@@UAEXXZ
 00ea7980	fablewin	n	?GetEntityScriptName@?$CEntityScriptBinding@VCV_MazeResearchScript@NScript@@@@UBEABVCCharString@@XZ

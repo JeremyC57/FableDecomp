@@ -1,0 +1,5 @@
+== ??_7CModeBlock@NCreatureMode@@6B@
+== ??_GCModeBlock@NCreatureMode@@UAEPAXI@Z
+b8fa32d766b7 insns=11 007427b0.obj
+== ??0CModeBlock@NCreatureMode@@QAE@AAVCThing@@@Z
+d434e5f9e0f1 insns=10 007427b0.obj

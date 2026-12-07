@@ -1,0 +1,3 @@
+address	module	name	length
+008fee09	CAIStateGroup_MinionGossip	Alloc	36
+008fee49	CAIStateGroup_BanditGossip	Alloc	36

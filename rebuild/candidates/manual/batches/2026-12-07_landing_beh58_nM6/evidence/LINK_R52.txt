@@ -1,0 +1,17 @@
+# link.exe VC7.1: the new Alloc object + every landed object naming CModeBlock (logs/census_sources.txt, 18 objects)
+== nM6 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+LNK2001 unresolved: 38
+# HEAD baseline: the 18 landed objects
+== nM6h (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+LNK2001 unresolved: 32
+# extension: the new Alloc object + the 10 further landed objects naming CModeBlock (logs/census_sources_full.txt)
+== nM6x (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+0040bca0.obj : error LNK2005: "private: void __thiscall CUserProfileManager::ClampRefreshRate(unsigned long &,long)" (?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z) already defined in 004093e0.obj
+0040bca0.obj : error LNK2005: "public: class CDefPointer<class CConfigOptionsDefaultsDef const> __thiscall CUserProfileManager::GetConfigOptionsDefaultsDef(void)const " (?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ) already defined in 004093e0.obj
+0040c790.obj : error LNK2005: "public: class std::vector<class CDisplayModeDesc,class std::allocator<class CDisplayModeDesc> > const & __thiscall CUserProfileManager::GetDisplayModes(void)const " (?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ) already defined in 004093e0.obj
+0040c790.obj : error LNK2005: "private: void __thiscall CUserProfileManager::ClampRefreshRate(unsigned long &,long)" (?ClampRefreshRate@CUserProfileManager@@AAEXAAKJ@Z) already defined in 004093e0.obj
+0040c790.obj : error LNK2005: "private: void __thiscall CUserProfileManager::ClampResolution(unsigned long &,long)" (?ClampResolution@CUserProfileManager@@AAEXAAKJ@Z) already defined in 004093e0.obj
+0040c790.obj : error LNK2005: "public: class CDefPointer<class CConfigOptionsDefaultsDef const> __thiscall CUserProfileManager::GetConfigOptionsDefaultsDef(void)const " (?GetConfigOptionsDefaultsDef@CUserProfileManager@@QBE?AV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@XZ) already defined in 004093e0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 79
+# note: every LNK2005 above is between landed HEAD objects (CUserProfileManager rows 0x004093E0 / 0x0040BCA0 / 0x0040C790), none names 007427b0.obj or a CModeBlock symbol: no pair with the new object fails

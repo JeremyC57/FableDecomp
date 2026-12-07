@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00742430	NCreatureMode::CModeNull	RELOCATION_MATCH	the landed CModeBasic::Alloc 0x00742460 form (inline user-declared CThing& ctor over the out-of-line CModeBase ctor, own vftable) + the CModeBase virtual list, so the emitted table is retail's 12 slots	-

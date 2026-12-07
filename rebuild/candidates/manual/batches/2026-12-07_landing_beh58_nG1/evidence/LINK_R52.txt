@@ -1,0 +1,10 @@
+# link.exe VC7.1: the 2 new Alloc objects + rG1's 0x0090CB80 + every landed object of the two classes (ctor COMDAT rows 0x008FD3C7 / 0x008FD3F8, ??_G stand-ins 0x008FEE2D / 0x008FEE6D, UseLineOfSight 0x008FD3D9 / 0x008FD40A)
+== nG1all (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+008fee09.obj : error LNK2005: "public: __thiscall CAIStateGroup_MinionGossip::CAIStateGroup_MinionGossip(void)" (??0CAIStateGroup_MinionGossip@@QAE@XZ) already defined in 008fd3c7.obj
+008fee49.obj : error LNK2005: "public: __thiscall CAIStateGroup_MinionGossip::CAIStateGroup_MinionGossip(void)" (??0CAIStateGroup_MinionGossip@@QAE@XZ) already defined in 008fd3c7.obj
+008fee49.obj : error LNK2005: "public: __thiscall CAIStateGroup_BanditGossip::CAIStateGroup_BanditGossip(void)" (??0CAIStateGroup_BanditGossip@@QAE@XZ) already defined in 008fd3f8.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 40
+# HEAD baseline: the 6 landed objects + HEAD 0x0090CB80
+== headall (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+LNK2001 unresolved: 2

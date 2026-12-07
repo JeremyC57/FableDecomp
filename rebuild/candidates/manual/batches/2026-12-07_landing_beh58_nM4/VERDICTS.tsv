@@ -1,0 +1,4 @@
+address	class	verdict	reason	headers
+0073a250	NCreatureMode::CModeScorpionKingTailPlunge	RELOCATION_MATCH	CModeSad / nM3 form: class declared in the row on CModeStandBase.h (no class header), out-of-line ctor (rM4 self)	-
+00743cc0	NCreatureMode::CModeDragonFlying	RELOCATION_MATCH	shared header (declares Alloc, ctor, GetType); preamble of the landed sibling 0x00743CF0	-
+00743f90	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault	RELOCATION_MATCH	shared PASS30 header + new add-only _ALLOC_DECLS opt-in; preamble of the landed includer 0x008E2E00	engine/NCreatureMode_CModeIceTrollGroundSmashIcicleAssault.h

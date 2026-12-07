@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??_7CModeNull@NCreatureMode@@6B@	01267588	00742430	agent BEH58 nM5: the CModeNull vftable the new Alloc stores (no RTTI; vtnortti OK, 12 slots); R41-1 census (logs/R41-1_census.txt): no landed object defines it, so the line exposes only this copy

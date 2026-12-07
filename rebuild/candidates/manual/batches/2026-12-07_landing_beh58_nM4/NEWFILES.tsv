@@ -1,0 +1,7 @@
+address	path
+0073a250	rebuild/src/compiled/00/73/NCreatureModeCModeScorpionKingTailPlunge_Alloc_0073a250.cpp
+0073a250_test	rebuild/tests/00/73/NCreatureModeCModeScorpionKingTailPlunge_Alloc_0073a250_test.cpp
+00743cc0	rebuild/src/compiled/00/74/NCreatureModeCModeDragonFlying_Alloc_00743cc0.cpp
+00743cc0_test	rebuild/tests/00/74/NCreatureModeCModeDragonFlying_Alloc_00743cc0_test.cpp
+00743f90	rebuild/src/compiled/00/74/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_Alloc_00743f90.cpp
+00743f90_test	rebuild/tests/00/74/NCreatureModeCModeIceTrollGroundSmashIcicleAssault_Alloc_00743f90_test.cpp

@@ -1,0 +1,4 @@
+post: 007437c0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00742fd0	c	pickany	15	42	n	n	??1CModeDragonFlyingBase@NCreatureMode@@QAE@XZ
+post: 00743990: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00743000	c	pickany	8	121	n	n	??1CModeDragonFlying@NCreatureMode@@QAE@XZ
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 6} misses 0
+multi-target before 22 after 22 new []

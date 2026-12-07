@@ -1,0 +1,3 @@
+Overlay header (NCreatureMode, BEH set; not in BRIEF_DEF50's set): add-only FABLE_RETAIL_ICICLE_ASSAULT_ALLOC_DECLS (ctor, GetType, Alloc declarations)
+CHANGED engine/NCreatureMode_CModeIceTrollGroundSmashIcicleAssault.h default=same[0] FABLE_RETAIL_ICICLE_ASSAULT_ALLOC_DECLS=same[0] FABLE_RETAIL_ICICLE_ASSAULT_DEACTIVATE=same[0] FABLE_RETAIL_ICICLE_ASSAULT_PASS30=same[338](cpp-err) FABLE_RETAIL_ICICLE_COPY_CTOR_DECL_PASS30=same[0]
+Includer proof: 5 includers: 5 SAME / 0 DIFF / 0 ERR (logs/incproof_*)

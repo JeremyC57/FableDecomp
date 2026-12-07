@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+add	?GetType@CModeBlock@NCreatureMode@@UBEKXZ	00740130	007427b0	HP26 slot witness: ??_7CModeBlock@NCreatureMode@@6B@ slot 1 emitted by landed row 007427b0 (self; target agree_pdb)
+add	?GetAnimFilter@CModeBlock@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	008d6610	007427b0	HP26 slot witness: ??_7CModeBlock@NCreatureMode@@6B@ slot 4 emitted by landed row 007427b0 (self; target agree_pdb)
+add	?OnDeactivate@CModeBlock@NCreatureMode@@UAEXXZ	008d6d70	007427b0	HP26 slot witness: ??_7CModeBlock@NCreatureMode@@6B@ slot 6 emitted by landed row 007427b0 (self; target agree_pdb)
+add	?OnActivate@CModeBlock@NCreatureMode@@UAEXXZ	008d8ce0	007427b0	HP26 slot witness: ??_7CModeBlock@NCreatureMode@@6B@ slot 5 emitted by landed row 007427b0 (self; target agree_pdb)
+add	?AnimUpdate@CModeBlock@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	008d8dd0	007427b0	HP26 slot witness: ??_7CModeBlock@NCreatureMode@@6B@ slot 2 emitted by landed row 007427b0 (self; target agree_pdb)
+add	?FrameUpdate@CModeBlock@NCreatureMode@@UAEXXZ	008d8ea0	007427b0	HP26 slot witness: ??_7CModeBlock@NCreatureMode@@6B@ slot 3 emitted by landed row 007427b0 (self; target agree_pdb)

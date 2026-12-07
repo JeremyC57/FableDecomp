@@ -1,0 +1,7 @@
+address	wrong_landed_spelling	right_spelling	sources	status
+0090cb80	?IsStillValid@CAIStateGroup_MinionGossip@@UAE_NXZ (self, made-up)	?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ	egor fablewin	fixed in rG1
+008d81f0	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@PAVCThing@@@Z (self, made-up signature)	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z	egor fablewin	fixed in rM4 (R56-3)
+007437c0	??0CModeDragonFlying@NCreatureMode@@QAE@PAVCThing@@@Z (self + binding line, witness 0x00743990)	??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@@Z	egor fablewin	fixed in rM4 (R56-3; caller 0x00743990 respelt, table delete + add)
+00743be0	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@PAVCThing@@@Z (self, made-up signature)	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z	egor fablewin	fixed in rM4 (R56-3)
+008d7e60	??0CModeJackOfBladesFlash@NCreatureMode@@QAE@PAVCThing@@@Z (self) and ??0CModeJackOfBladesFlash@@QAE@PAVCThing@@@Z (binding, witness 0x008C0C00)	??0CModeJackOfBladesFlash@NCreatureMode@@QAE@AAVCThing@@@Z	egor fablewin	open: 0x008C0C00's local class lacks the namespace; its CCountedPointer / SetTarget spellings move with it (SetTarget 0x008D7320 self made-up)
+00743990	??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@PAVCThing@@@Z (self, made-up signature)	??0CModeDragonStrafeBurninate@NCreatureMode@@QAE@AAVCThing@@@Z	egor fablewin	fixed in rM4 (R56-3); its caller 0x00743D10 still binds the made-up ??0CModeDragonStrafeBurninate@@QAE@ABU0@@Z (open, HEAD split)

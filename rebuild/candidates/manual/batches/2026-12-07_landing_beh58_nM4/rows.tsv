@@ -1,0 +1,4 @@
+address	module	name	length
+0073a250	NCreatureMode::CModeScorpionKingTailPlunge	Alloc	34
+00743cc0	NCreatureMode::CModeDragonFlying	Alloc	34
+00743f90	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault	Alloc	34

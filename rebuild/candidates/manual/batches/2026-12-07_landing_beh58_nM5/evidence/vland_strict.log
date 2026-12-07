@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00742430   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00742430 RELOCATION_MATCH NCreatureMode::CModeNull::?Alloc@CModeNull@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z

@@ -1,0 +1,3 @@
+RELOCSYM 008fee09 OK relocs ['??0CAIStateGroupBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_MinionGossip@@6B@']  unreferenced_copies 4 
+RELOCSYM 008fee49 OK relocs ['??0CAIStateGroupBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CAIStateGroup_BanditGossip@@6B@']  unreferenced_copies 8 
+RELOCSYM_CHECK OK

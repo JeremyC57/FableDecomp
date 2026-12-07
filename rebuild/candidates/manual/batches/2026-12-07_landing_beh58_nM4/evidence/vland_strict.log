@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0073a250   RELOCATION_MATCH PASS   Alloc
+00743cc0   RELOCATION_MATCH PASS   Alloc
+00743f90   RELOCATION_MATCH PASS   Alloc
+
+WINS: 3
+  0073a250 RELOCATION_MATCH NCreatureMode::CModeScorpionKingTailPlunge::?Alloc@CModeScorpionKingTailPlunge@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00743cc0 RELOCATION_MATCH NCreatureMode::CModeDragonFlying::?Alloc@CModeDragonFlying@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00743f90 RELOCATION_MATCH NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::?Alloc@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z

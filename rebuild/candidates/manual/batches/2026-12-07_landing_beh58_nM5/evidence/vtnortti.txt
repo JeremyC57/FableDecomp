@@ -1,0 +1,3 @@
+00742430.obj ??_7CModeNull@NCreatureMode@@6B@ retail 01267588 slots 12 OK notes 0
+  0 OK 0073eb70 ??_ECModeNull@NCreatureMode@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

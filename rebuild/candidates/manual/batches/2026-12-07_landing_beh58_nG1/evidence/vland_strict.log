@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008fee09   RELOCATION_MATCH PASS   Alloc
+008fee49   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  008fee09 RELOCATION_MATCH CAIStateGroup_MinionGossip::?Alloc@CAIStateGroup_MinionGossip@@SIPAVCAIStateGroupBase@@XZ
+  008fee49 RELOCATION_MATCH CAIStateGroup_BanditGossip::?Alloc@CAIStateGroup_BanditGossip@@SIPAVCAIStateGroupBase@@XZ

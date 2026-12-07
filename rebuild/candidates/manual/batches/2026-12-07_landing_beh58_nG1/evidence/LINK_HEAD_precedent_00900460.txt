@@ -1,0 +1,4 @@
+== ss (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00900460.obj : error LNK2005: "public: __thiscall CAIStateGroup_StandStill::CAIStateGroup_StandStill(void)" (??0CAIStateGroup_StandStill@@QAE@XZ) already defined in 008fde1b.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 26

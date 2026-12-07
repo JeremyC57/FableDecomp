@@ -1,0 +1,6 @@
+== 0073a250
+# leaf ?Alloc@CModeScorpionKingTailPlunge@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z  source_a=yes  
+== 00743cc0
+# leaf ?Alloc@CModeDragonFlying@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z  source_a=yes  
+== 00743f90
+# leaf ?Alloc@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z  source_a=yes  

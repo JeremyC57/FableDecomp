@@ -1,0 +1,7 @@
+008fee49.obj ??_7CAIStateGroup_BanditGossip@@6B@ retail 01288e94 slots 17 OK notes 0
+  0 OK 008fee6d ??_ECAIStateGroup_BanditGossip@@UAEPAXI@Z ??_G bytes EQ (28)
+008fee49.obj ??_7CAIStateGroup_MinionGossip@@6B@ retail 01288e34 slots 17 OK notes 0
+  0 OK 008fee2d ??_ECAIStateGroup_MinionGossip@@UAEPAXI@Z ??_G bytes EQ (28)
+008fee09.obj ??_7CAIStateGroup_MinionGossip@@6B@ retail 01288e34 slots 17 OK notes 0
+  0 OK 008fee2d ??_ECAIStateGroup_MinionGossip@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

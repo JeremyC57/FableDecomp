@@ -1,0 +1,13 @@
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_GetName_008fd3e5.cpp
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_UseLineOfSight_008fd40a.cpp
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/00/8f/CAIStateGroupMinionGossip_GetName_008fd3b4.cpp
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/00/8f/CAIStateGroupMinionGossip_IsTimingCritical_008fd3dc.cpp
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/00/8f/CAIStateGroupMinionGossip_UseLineOfSight_008fd3d9.cpp
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_GetTimeToInitiate_0090e5b0.cpp
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_GetTimeToRespond_0090e5c0.cpp
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_Update_0090e5d0.cpp
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_GetTimeToInitiate_0090c7e0.cpp
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_GetTimeToRespond_0090c7f0.cpp
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_IsRunnable_0090cc40.cpp
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/00/90/CAIStateGroupMinionGossip_Update_0090d030.cpp
+/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH58/rebuild/src/compiled/01/21/CAIBrain_dynamicinitializerforStateGroupInfoobjectsymbolE_0121f86f.cpp

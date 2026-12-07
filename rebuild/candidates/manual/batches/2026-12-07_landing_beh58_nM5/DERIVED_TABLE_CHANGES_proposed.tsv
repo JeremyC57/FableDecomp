@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?GetType@CModeNull@NCreatureMode@@UBEKXZ	0073eb60	00742430	HP26 slot witness: ??_7CModeNull@NCreatureMode@@6B@ slot 1 emitted by landed row 00742430 (self; target agree_pdb)

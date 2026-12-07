@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+008fee09	?Alloc@CAIStateGroup_MinionGossip@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionGossip@@SIPAVCAIStateGroupBase@@XZ
+008fee49	?Alloc@CAIStateGroup_BanditGossip@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_BanditGossip@@SIPAVCAIStateGroupBase@@XZ

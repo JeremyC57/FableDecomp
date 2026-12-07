@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0090cb80	ACCEPT	?IsStillValid@CAIStateGroup_MinionGossip@@UAE_NXZ	?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ	agent BEH58 rG1: vftable slot 5 of MinionGossip / BanditGossip respelt from the made-up UAE form to the PDB protected const form (Ego_r + FableWin); access + qualifiers only (R522-7, R57-3); RELOCATION_MATCH + PASS strict leaf; strict-header state as HEAD; no retail call site (2 vftable dwords)

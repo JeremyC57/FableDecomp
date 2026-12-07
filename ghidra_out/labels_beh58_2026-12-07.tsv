@@ -1,0 +1,13 @@
+address	name	evidence
+008fee09	CAIStateGroup_MinionGossip::Alloc	Landed self (PDB), landing_beh58_nG1 (new tier-1)
+008fee49	CAIStateGroup_BanditGossip::Alloc	Landed self (PDB), landing_beh58_nG1 (new tier-1)
+0073a250	NCreatureMode::CModeScorpionKingTailPlunge::Alloc	Landed self (PDB), landing_beh58_nM4 (new tier-1)
+00743cc0	NCreatureMode::CModeDragonFlying::Alloc	Landed self (PDB), landing_beh58_nM4 (new tier-1)
+00743f90	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::Alloc	Landed self (PDB), landing_beh58_nM4 (new tier-1)
+00742430	NCreatureMode::CModeNull::Alloc	Landed self (PDB), landing_beh58_nM5 (new tier-1)
+007427b0	NCreatureMode::CModeBlock::Alloc	Landed self (PDB), landing_beh58_nM6 (new tier-1)
+0090cb80	CAIStateGroup_MinionGossip::IsStillValid	Landed self (PDB), landing_beh58_rG1 (respell)
+008d81f0	NCreatureMode::CModeScorpionKingTailPlunge::CModeScorpionKingTailPlunge	Landed self (PDB), landing_beh58_rM4 (respell)
+007437c0	NCreatureMode::CModeDragonFlying::CModeDragonFlying	Landed self (PDB), landing_beh58_rM4 (respell)
+00743be0	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::CModeIceTrollGroundSmashIcicleAssault	Landed self (PDB), landing_beh58_rM4 (respell)
+00743990	NCreatureMode::CModeDragonStrafeBurninate::CModeDragonStrafeBurninate	Landed self (PDB), landing_beh58_rM4 (respell)

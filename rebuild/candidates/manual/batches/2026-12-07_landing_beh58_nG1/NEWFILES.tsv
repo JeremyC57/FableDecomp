@@ -1,0 +1,5 @@
+address	path
+008fee09	rebuild/src/compiled/00/8f/CAIStateGroupMinionGossip_Alloc_008fee09.cpp
+008fee09_test	rebuild/tests/00/8f/CAIStateGroupMinionGossip_Alloc_008fee09_test.cpp
+008fee49	rebuild/src/compiled/00/8f/CAIStateGroupBanditGossip_Alloc_008fee49.cpp
+008fee49_test	rebuild/tests/00/8f/CAIStateGroupBanditGossip_Alloc_008fee49_test.cpp

@@ -1,0 +1,20 @@
+addr       parity           behav  name
+008d81f0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+008d81f0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008d81f0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+008d81f0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+008d81f0   HEADER_POLICY    -      CModeScorpionKingTailPlunge
+007437c0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+007437c0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+007437c0   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+007437c0   HEADER_POLICY    -      CModeDragonFlying
+00743be0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00743be0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00743be0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00743be0   WARN SHARED_HEADER_AVAILABLE CModeStandBase (engine/CModeStandBase.h)
+00743be0   HEADER_POLICY    -      CModeIceTrollGroundSmashIcicleAssault
+00743990   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+00743990   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+00743990   HEADER_POLICY    -      CModeDragonStrafeBurninate
+
+WINS: 0

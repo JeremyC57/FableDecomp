@@ -1,0 +1,13 @@
+== 008fee09
+# leaf ?Alloc@CAIStateGroup_MinionGossip@@SIPAVCAIStateGroupBase@@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+EQ	EQ	008fd3c7	c	pickany	18	18	n	n	??0CAIStateGroup_MinionGossip@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCAIStateGroup_MinionGossip@@UAEPAXI@Z
+== 008fee49
+# leaf ?Alloc@CAIStateGroup_BanditGossip@@SIPAVCAIStateGroupBase@@XZ  source_a=yes  
+EQ	EQ	008fd288	b,c	pickany	19	19	n	n	??1CAIStateGroupBase@@UAE@XZ
+EQ	EQ	008fd3c7	c	pickany	18	18	n	n	??0CAIStateGroup_MinionGossip@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CAIStateGroup_MinionGossip@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCAIStateGroup_MinionGossip@@UAEPAXI@Z
+EQ	EQ	008fd3f8	c	pickany	18	18	n	n	??0CAIStateGroup_BanditGossip@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCAIStateGroup_BanditGossip@@UAEPAXI@Z

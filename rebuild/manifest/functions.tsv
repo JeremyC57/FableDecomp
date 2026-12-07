@@ -58538,3 +58538,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00742730	NCreatureMode::CModeCrouch::Alloc	NCreatureMode::CModeCrouch	unknown	undefined	0		0			discovered	function_partition							
 00742850	NCreatureMode::CModeJackOfBladesFloat::Alloc	NCreatureMode::CModeJackOfBladesFloat	unknown	undefined	0		0			discovered	function_partition							
 007430a0	NCreatureMode::CModeIntangible::Alloc	NCreatureMode::CModeIntangible	unknown	undefined	0		0			discovered	function_partition							
+008fee09	CAIStateGroup_MinionGossip::Alloc	CAIStateGroup_MinionGossip	unknown	undefined	0		0			discovered	function_partition							
+008fee49	CAIStateGroup_BanditGossip::Alloc	CAIStateGroup_BanditGossip	unknown	undefined	0		0			discovered	function_partition							
+0073a250	NCreatureMode::CModeScorpionKingTailPlunge::Alloc	NCreatureMode::CModeScorpionKingTailPlunge	unknown	undefined	0		0			discovered	function_partition							
+00743cc0	NCreatureMode::CModeDragonFlying::Alloc	NCreatureMode::CModeDragonFlying	unknown	undefined	0		0			discovered	function_partition							
+00743f90	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::Alloc	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault	unknown	undefined	0		0			discovered	function_partition							
+00742430	NCreatureMode::CModeNull::Alloc	NCreatureMode::CModeNull	unknown	undefined	0		0			discovered	function_partition							
+007427b0	NCreatureMode::CModeBlock::Alloc	NCreatureMode::CModeBlock	unknown	undefined	0		0			discovered	function_partition							

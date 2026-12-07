@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0090cb80   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0090cb80   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0090cb80   WARN SHARED_HEADER_AVAILABLE CTCGossip (engine/CTCGossip.h)
+0090cb80   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionGossip (engine/CAIStateGroup_MinionGossip.h)
+0090cb80   HEADER_POLICY    -      IsStillValid
+
+WINS: 0

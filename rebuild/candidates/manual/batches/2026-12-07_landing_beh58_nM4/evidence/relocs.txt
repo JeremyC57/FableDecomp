@@ -1,0 +1,4 @@
+RELOCSYM 0073a250 OK relocs ['??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z', '??2@YAPAXI@Z']  unreferenced_copies 0 
+RELOCSYM 00743cc0 OK relocs ['??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@@Z', '??2@YAPAXI@Z']  unreferenced_copies 0 
+RELOCSYM 00743f90 OK relocs ['??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z', '??2@YAPAXI@Z']  unreferenced_copies 0 
+RELOCSYM_CHECK OK

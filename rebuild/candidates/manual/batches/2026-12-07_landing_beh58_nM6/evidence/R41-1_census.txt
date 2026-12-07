@@ -1,0 +1,30 @@
+# R41-1 census: landed objects naming CModeBlock (logs/census_sources.txt), symbols ??_7 / ??_G / ??0 CModeBlock they define
+00740140.obj: 
+00740130.obj: 
+008d8ea0.obj: 
+008d6610.obj: 
+008da610.obj: 
+008d6d70.obj: 
+008d8ce0.obj: 
+008d88a0.obj: 
+008d8b00.obj: 
+008d6da0.obj: 
+008dbc80.obj: 
+008d8dd0.obj: 
+0081e960.obj: 
+0081e9f0.obj: 
+0073b130.obj: 
+00829d90.obj: 
+00820b80.obj: 
+00820c90.obj: 
+# extension (full rebuild/src/compiled grep -w CModeBlock, 28 sources; the 10 outside 00/7x-00/8x):
+00997da0.obj: 
+004fe5b0.obj: 
+004fe550.obj: 
+009b9880.obj: 
+009b9870.obj: 
+004093e0.obj: 
+00406880.obj: 
+0040bca0.obj: 
+0040c790.obj: 
+009eb2c0.obj: 

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??0CModeDragonFlying@NCreatureMode@@QAE@PAVCThing@@@Z	007437c0	00743990	agent BEH58 rM4: made-up CThing* spelling; its witness 0x00743990 now references the PDB form
+add	??0CModeDragonFlying@NCreatureMode@@QAE@AAVCThing@@@Z	007437c0	00743990	agent BEH58 rM4: the PDB ctor (Ego_r + FableWin) = 0x007437C0's new self, referenced by 0x00743990 (base-ctor call)

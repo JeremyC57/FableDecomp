@@ -26,6 +26,14 @@ public:
 #ifdef FABLE_RETAIL_ICICLE_ASSAULT_DEACTIVATE
     virtual void OnDeactivate();
 #endif
+#ifdef FABLE_RETAIL_ICICLE_ASSAULT_ALLOC_DECLS
+    // Opt-in (agent BEH58, 2026-12-07, row 0x00743F90 Alloc): declarations only, no layout change, in the PDB spelling (Ego_r + FableWin):
+    // ??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z (0x00743BE0), ?GetType@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UBEKXZ,
+    // ?Alloc@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z.
+    CModeIceTrollGroundSmashIcicleAssault(CThing& thing);
+    virtual unsigned long GetType() const;
+    static CTCCreatureModeManager::CModeBase* FABLE_FASTCALL Alloc(CThing& thing);
+#endif
 private:
     bool IsTimeToQuit() const {
         return Timer > CMainGameComponent::GetConstantFPS() * PDef->SecondsForIcicleAssault && Icicles.empty();

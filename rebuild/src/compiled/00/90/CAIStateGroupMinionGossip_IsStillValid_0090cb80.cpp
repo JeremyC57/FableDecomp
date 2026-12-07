@@ -1,5 +1,9 @@
 // CAIStateGroup_MinionGossip::IsStillValid() -- once relying on the gossipee, still valid only while the gossip partner
-// Leaf: ?IsStillValid@CAIStateGroup_MinionGossip@@UAE_NXZ
+// Leaf: ?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ
+// Naming (agent BEH58 rG1, 2026-12-07): respelt from the made-up ?IsStillValid@CAIStateGroup_MinionGossip@@UAE_NXZ to the PDB
+//   ?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ (Ego_r 0x00931F00 + FableWin 0x02B62330; base ?IsStillValid@CAIStateGroupBase@@UBE_NXZ, Ego_r):
+//   protected const, as the MinionGossip / BanditGossip vftables 0x01288E34 / 0x01288E94 slot 5 bind it. Access and qualifiers only (R522-7):
+//   the two GetTC out-pointers are `mutable` in this row-local model, so the const body writes them as retail does. Bytes unchanged.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // (our CTCGossip's target) is alive and the partner's CTCGossip targets us back.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0090CB80, length 185 bytes (+ int3 padding).
@@ -29,7 +33,7 @@ class CAIBrain { public:
 class CAIStateGroupBase { public:
     virtual ~CAIStateGroupBase();               // slot 0
     virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual bool IsStillValid();                // slot 5  (+0x14)
+    virtual bool IsStillValid() const;          // slot 5  (+0x14)
     virtual void v06(); virtual void v07(); virtual void v08();
     virtual void Cleanup();                     // slot 9  (+0x24)
     virtual void OnReplace();                   // slot 10 (+0x28)
@@ -69,12 +73,13 @@ struct CAIStateGroup_MinionGossip : CAIStateGroupBase {
     long FrameOfLastGossip;                     // +0x14
     bool Critical;                              // +0x18
     bool NowRelyingOnGossipee;                  // +0x19
-    CTCGossip* PTCGossip;                       // +0x1c
-    CTCGossip* PTCGossipOther;                  // +0x20
-    virtual bool IsStillValid();
+    mutable CTCGossip* PTCGossip;               // +0x1c
+    mutable CTCGossip* PTCGossipOther;          // +0x20
+protected:
+    virtual bool IsStillValid() const;
 };
 
-bool CAIStateGroup_MinionGossip::IsStillValid()
+bool CAIStateGroup_MinionGossip::IsStillValid() const
 {
     if (NowRelyingOnGossipee) {
         PBrain->PCreature->GetTC(TCI_GOSSIP, &PTCGossip);

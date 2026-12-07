@@ -1,0 +1,3 @@
+address	class	verdict	reason	headers
+008fee09	CAIStateGroup_MinionGossip	RELOCATION_MATCH	R1 implicit ctor (Ego_r + FableWin compiler-generated); BEH7 draft; vftable slot 5 bound by rG1	engine/CAIStateGroup_MinionGossip.h (_R1_IMPLICIT_CTOR)
+008fee49	CAIStateGroup_BanditGossip	RELOCATION_MATCH	R1 implicit ctor (both PDBs) for the class and its base MinionGossip; BEH7 draft + the base macro; slot 5 bound by rG1	engine/CAIStateGroup_BanditGossip.h (_R1_IMPLICIT_CTOR) + MinionGossip.h
