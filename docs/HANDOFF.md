@@ -12,7 +12,7 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 663 new tier-1 / 1b rows and 660 respells / ports (latest: DEF38's
+- **Landed so far (2026-12-06):** 663 new tier-1 / 1b rows and 658 respells / ports (latest: DEF38's
   R37-1 slot owners, the AddItemToInventory slot-order fix (F37-1), 0x008B3350 and the CTCInventoryExperience map chains
   (agree_pdb 33,805); BEH46's
   AddAction -> PushAction callers, the VillagerAttackKnockdown ctor + slots (`_NATURAL_TAIL`), the `?Dtor@` binders and a new
