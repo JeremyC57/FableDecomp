@@ -1,0 +1,8 @@
+005357e0	split_unknown	agree_std
+00535f38	split_unknown	agree_std
+0053c7b9	split_unknown	agree_std
+0053c8d0	split_unknown	agree_std
+0053cd46	split_unknown	agree_pdb
+012462b4	split_unknown	split_fixable
+012462bc	split_unknown	split_fixable
+012462e4	split_unknown	split_fixable

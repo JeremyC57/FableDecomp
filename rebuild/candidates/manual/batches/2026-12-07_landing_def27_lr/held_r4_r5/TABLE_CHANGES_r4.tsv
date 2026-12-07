@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?g_frontEndNodeList@@3UCNodeList@@A	013b8a98	0047e07f	made-up global on a row-local struct; its only emitter 0x0047E07F (census: no other landed source spells it in code) now reads ?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A (bound, witness 0x0054AC90)

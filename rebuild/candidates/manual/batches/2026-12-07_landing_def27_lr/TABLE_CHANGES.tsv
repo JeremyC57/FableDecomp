@@ -1,0 +1,16 @@
+action	symbol	target	witness	note
+delete	?g_ListRegistry@@3U?$list@PAVCList@NUISystem@@@@A	013b8a98	00536a30	made-up global (row-local list template); its two emitters 0x00536A30 / 0x0053B7F0 (census: no other landed source spells this form) now read ?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A (bound, witness 0x0054AC90)
+delete	?find@@YI?AU?$_List_iterator@PAVCList@NUISystem@@@@ABQAVCList@NUISystem@@U1@1@Z	0053c8d0	00536a30	made-up same-TU non-template find; emitters 0x00536A30 / 0x0053B7F0 only; both now call the STLport std::find (0x0053C8D0 self)
+delete	?erase@?$list@PAVCList@NUISystem@@@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@@@U2@@Z	0053c7b9	00536a30	made-up row-local list erase; emitters 0x00536A30 / 0x0053B7F0 only; both now call the STLport erase (bound, witness 0x0053C7D9; 0x0053C7B9 self)
+delete	?Construct@CVector_0053c8d0@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z	00535f38	0053c8d0	made-up; its only emitter 0x0053C8D0 now calls __find<list<CList*>::iterator, CList*> (0x00535F38 self)
+delete	??1CActionList@NUISystem@@QAE@XZ	005357e0	0053b7f0	made-up; its only emitter 0x0053B7F0 now calls the STLport ~_List_base (add below; 0x005357E0 self)
+delete	??1CStatesVector@NUISystem@@QAE@XZ	0053cd46	0053b7f0	made-up; its only emitter 0x0053B7F0 now calls the STLport ~vector<map<..> > (0x0053CD46 self)
+delete	?base_OnReadFinished@@YIXPAUCActiveFile@@@Z	005356a0	005357e0	made-up; its only emitter 0x005357E0 now calls ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@..@std@@QAEXXZ (bound, witness 0x005408F0)
+delete	?AutoTinyFinishRead_0053cc6a@@YIXPAX0PAD@Z	0053cc6a	0053cd46	made-up; its only emitter 0x0053CD46 now calls ??$__destroy_aux@PAV?$map@KVCUIState.. (bound, witness 0x0053CD69)
+delete	??_7CList@NUISystem@@6BCComponentRoot@1@@	012462e4	0053b7f0	made-up base name; only emitter 0x0053B7F0 (census), now ??_7CList@NUISystem@@6BCUIInterface@1@@ (add below)
+delete	??_7CList@NUISystem@@6BCInputListener@@@	012462bc	0053b7f0	made-up base name; only emitter 0x0053B7F0, now ??_7CList@NUISystem@@6BCObserver@1@@
+delete	??_7CList@NUISystem@@6BCThirdBase@1@@	012462b4	0053b7f0	made-up base name; only emitter 0x0053B7F0, now ??_7CList@NUISystem@@6BCActionParam@1@@
+add	??_7CList@NUISystem@@6BCUIInterface@1@@	012462e4	0053b7f0	CList primary vftable (CUIInterface path), stored at +0 by ~CList 0x0053B801; RTTI col of 0x012462E4 names CList
+add	??_7CList@NUISystem@@6BCObserver@1@@	012462bc	0053b7f0	CList CObserver-path vftable, stored at +4 by ~CList 0x0053B807
+add	??_7CList@NUISystem@@6BCActionParam@1@@	012462b4	0053b7f0	CList CActionParam-path vftable, stored at +0x18 by ~CList 0x0053B80D
+add	??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ	005357e0	0053b7f0	declared-only callee of ~CList (FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE); the 0x005357E0 self (relsym UNDEF otherwise)

@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0056be00	ACCEPT	?GlobalUpdate@CTCBoastUI@@QAEXJ@Z	?GlobalUpdate@CTCBoastUI@@QAEXJ@Z	R522-7 in place: row-local made-up ?g_BoastList@@3PAUSListNode@@A + hand-written node loop -> NUISystem::CList::GetPreviousSelected().clear() (STLport clear expanded, as retail); HEAD grade
+00625ed0	ACCEPT	?GlobalUpdate@CTCQuickAccessMenu@@QAEX_N@Z	?GlobalUpdate@CTCQuickAccessMenu@@QAEX_N@Z	R522-7 in place: row-local made-up ?g_QuickAccessList@@3UCNodeList@@A (struct CNodeList with a hand-written clear) -> NUISystem::CList::GetPreviousSelected().clear(); HEAD grade

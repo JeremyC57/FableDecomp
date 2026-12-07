@@ -1,0 +1,4 @@
+0053c8d0	std	find
+0053c7b9	std::list<NUISystem::CList*>	erase
+005357e0	std::_List_base<CCountedPointer<NUISystem::CAction> >	~_List_base
+0053cd46	std::vector<std::map<unsigned long,NUISystem::CUIState> >	~vector

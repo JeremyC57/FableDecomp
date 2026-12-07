@@ -1,0 +1,7 @@
+00536a30	before `NUISystem::CList::Die`: None	after `NUISystem::CList::Die`: None
+0053b7f0	before `NUISystem::CList::~CList`: None	after `NUISystem::CList::~CList`: None
+0053c8d0	before `_unattributed::CVector_0053c8d0`: None	after `std::find`: None
+0053c7b9	before `std_list_node_unlink`: STANDIN WARN	after `std::list<NUISystem::CList*>::erase`: None
+00535f38	before `std::__find`: None	after `std::__find`: None
+005357e0	before `_global::StdList_Dtor_005357e0`: None	after `std::_List_base<CCountedPointer<NUISystem::CAction> >::~_Lis`: None
+0053cd46	before `_global::StdList_Dtor_0053cd46`: None	after `std::vector<std::map<unsigned long,NUISystem::CUIState> >::~`: None

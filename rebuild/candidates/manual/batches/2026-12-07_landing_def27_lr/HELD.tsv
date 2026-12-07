@@ -1,0 +1,6 @@
+address	name	reason	next step
+0062a180	CWorld::EAControlledCreaturePlayerInteraction (1,492 B new row)	not attempted (context, after scopes 1-2)	next agent; engine/CWorld.h is the BEH lane's: HEADER_REQUESTS if an opt-in is needed
+0062d3d0 / 0062bb70 / 0062b8e0 / 0062ae50	CWorld EAControlledCreature* rows	not attempted (context)	as DEF12-DEF26 HELD: 0x0062BB70 / 0x0062B8E0 wait on the ??1CAggregate_005cc091 stand-in (T3 nf423); 0x0062AE50 register-allocation miss after two forms
+0053cfa6 / 0053ce87 / 0053ce8f	CList ??_G and its two ??_E adjustors (made-up selves)	not in this unit (vftable debt, NAME_FIXES)	respell: their bodies are emitted byte-equal to retail by run lr's ~CList TU; a row needs a TU that emits the CList vftable without redefining ~CList (e.g. the CList(long) ctor 0x0053B63E once ported onto the header, the 0x0054DA60 pattern)
+0053b63e	NUISystem::CList::CList(long) (row-local vtable-array model)	not in scope	port onto engine/NUISystem_CList.h: deletes the three made-up ?CList*VTable lines at 0x012462E4 / BC / B4 (run lr adds the real ??_7 names)
+0053852b / 00587a41 / 0053d200 / 0053ddd0	campaign run 3 rest (SaveState, DeleteMenuComponents, CMenuEntry x2)	not attempted (context)	as DEF25 HELD: each keeps its own made-up 0x013B8A98 spelling (g_ListRegistry std form, CListRegistry, g_PendingList, MenuStack_013b8a98)

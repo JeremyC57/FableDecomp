@@ -1,0 +1,31 @@
+address	from	to	why
+005357e0	split_unknown	agree_std	self respelt ?OnReadFinished@@YIXPAUCActiveFile@@@Z -> ??1?$_List_base<CCountedPointer<CAction> > (STLport; descriptive line); made-up binder ??1CActionList deleted
+00535f38	split_unknown	agree_std	self respelt from the CComponent* __find instantiation to the CList* one (NAME_FIXES DEF26); made-up binder ?Construct@CVector_0053c8d0 deleted
+005362f2	agree_unverified	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053633e	agree_unverified	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+00536b22	agree_unverified	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+00536c64	agree_unverified	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+005383a4	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053843b	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+00538465	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053c7b9	split_unknown	agree_std	self respelt ?std_list_node_unlink@@YG.. -> the already-bound STLport list<CList*>::erase (witness 0x0053C7D9); made-up binder deleted
+0053c8d0	split_unknown	agree_std	self respelt ??0CVector_0053c8d0@@.. -> STLport std::find<list<CList*>::iterator, CList*>; made-up binder ?find@@YI.. deleted
+0053cd46	split_unknown	agree_pdb	self respelt ?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z -> ??1?$vector<map<unsigned long,CUIState> > (FableWin name set: one PDB set); made-up binder ??1CStatesVector deleted
+0053cdc3	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053cde1	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053cde8	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053cdf2	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053ce17	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053ce24	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053ce2b	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053ce5f	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053ce66	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053ce6d	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053ce87	standin	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053ce8f	standin	split_unknown	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053ce97	agree_unverified	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053ced4	agree_unverified	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+0053cfa6	split_unknown	split_fixable	derived CONFLICT slot pair added (HAND_TABLE_CHANGES_DERIVED.tsv, witness 0x0053B7F0): the PDB spelling joins the landed made-up / wrong self (NAME_FIXES.tsv)
+012462b4	split_unknown	split_fixable	made-up ??_7CList..6BCThirdBase deleted, ??_7CList@NUISystem@@6BCActionParam@1@@ added (witness 0x0053B7F0); the CList ctor 0x0053B63E's made-up ?CListCountedObserverVTable remains (NAME_FIXES)
+012462bc	split_unknown	split_fixable	made-up ??_7CList..6BCInputListener deleted, ??_7CList@NUISystem@@6BCObserver@1@@ added; 0x0053B63E's ?CListObserverVTable remains
+012462e4	split_unknown	split_fixable	made-up ??_7CList..6BCComponentRoot deleted, ??_7CList@NUISystem@@6BCUIInterface@1@@ added; 0x0053B63E's ?CListPrimaryVTable remains

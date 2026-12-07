@@ -1,0 +1,18 @@
+addr       parity           behav  name
+005357e0   RELOCATION_MATCH PASS   ~_List_base
+00535f38   MATCH            PASS   __find
+00536a30   RELOCATION_MATCH PASS   Die
+0053b7f0   RELOCATION_MATCH PASS   ~CList
+0053c7b9   RELOCATION_MATCH PASS   erase
+0053c8d0   RELOCATION_MATCH PASS   find
+0053cd46   WARN RELOC_NAME: ??$__destroy_aux@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@YIXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@0ABU__false_type@0@@Z -> 0053cc6a labelled '_global::ForEachElem0xc_OnReadFinished_0053cc6a'
+0053cd46   RELOCATION_MATCH PASS   ~vector
+
+WINS: 7
+  005357e0 RELOCATION_MATCH std::_List_base<CCountedPointer<NUISystem::CAction> >::??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+  00535f38 MATCH std::??$__find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@ABUinput_iterator_tag@0@@Z
+  00536a30 RELOCATION_MATCH NUISystem::CList::?Die@CList@NUISystem@@UAEXXZ
+  0053b7f0 RELOCATION_MATCH NUISystem::CList::??1CList@NUISystem@@UAE@XZ
+  0053c7b9 RELOCATION_MATCH std::list<NUISystem::CList*>::?erase@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@2@U32@@Z
+  0053c8d0 RELOCATION_MATCH std::??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z
+  0053cd46 RELOCATION_MATCH std::vector<std::map<unsigned long,NUISystem::CUIState> >::??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@XZ

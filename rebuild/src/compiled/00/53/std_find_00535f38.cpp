@@ -1,46 +1,20 @@
-// std::__find(first, last, const T& val, const input_iterator_tag&) -- STLport linear search of a list<NUISystem::CComponent*> for a pointer value
-// Leaf: __find
-// Retail: Fable.exe @ 0x00535F38, 34 bytes, __fastcall (hidden return slot in ecx, val by reference in edx, first/last/tag on
-// the stack, `ret 0Ch`). STLport __find for input iterators: `while (first != last && !(*first == val)) ++first;` over list
-// nodes (_M_next +0, data +8). Only call site 0x0053C8EC, inside the STLport find(first, last, val) at 0x0053C8D0 (manifest
-// label CTCCameraPointScripted::GetLookDirection is propagated) that copies both iterators and passes the tag by reference.
-// Byte-identical to the landed 0x00429418 / 0x004294AC / 0x0042A77F (same source, reused verbatim); the catalog's
-// NUISystem::CComponent* element is kept.
-// Opt: size TU (`last` compared in memory, `cmp esi,[esp+0Ch]`).
+// std::__find(first, last, val, const input_iterator_tag&) for std::list<NUISystem::CList*>::iterator -- STLport 4.6 _algobase.c linear search
+// Leaf: ??$__find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@ABUinput_iterator_tag@0@@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00535F38, 34 bytes, __fastcall (hidden result in ecx, &val in edx, first / last / tag on the stack,
+//   `ret 0Ch`); size TU (`cmp esi,[esp+0Ch]`).
+// Identity (name fix): its only reference is the call at 0x0053C8EC inside std::find 0x0053C8D0, whose only callers are
+//   NUISystem::CList::Die 0x00536A8D and ~CList 0x0053B85E, both searching NUISystem::CList::GPreviousSelected
+//   (std::list<NUISystem::CList*>). Byte-identical bodies 0x00429418 / 0x004294AC / 0x0042A77F are other pointer-list instantiations
+//   at their own addresses (the list<CComponent*> one keeps the CComponent* spelling).
+// Was: the CComponent* instantiation (catalogued element type), the self of three other rows.
+// Model: the shared STLport __find (FABLE_RETAIL_STLP_FIND_INPUT) by explicit instantiation.
 #pragma optimize("s", on)
-namespace NUISystem { class CComponent; }
-namespace std {
-struct input_iterator_tag {};
-template <class T> struct _Nonconst_traits {};
-struct _List_node_base {
-    _List_node_base* _M_next;
-    _List_node_base* _M_prev;
-};
-template <class T> struct _List_node : _List_node_base {
-    T _M_data;
-};
-struct _List_iterator_base {
-    _List_node_base* _M_node;
-    _List_iterator_base(_List_node_base* x) : _M_node(x) {}
-    void _M_incr() { _M_node = _M_node->_M_next; }
-    bool operator==(const _List_iterator_base& y) const { return _M_node == y._M_node; }
-    bool operator!=(const _List_iterator_base& y) const { return _M_node != y._M_node; }
-};
-template <class T, class Traits> struct _List_iterator : _List_iterator_base {
-    typedef _List_iterator<T, _Nonconst_traits<T> > iterator;
-    _List_iterator(_List_node_base* x) : _List_iterator_base(x) {}
-    _List_iterator(const iterator& x) : _List_iterator_base(x._M_node) {}
-    T& operator*() const { return ((_List_node<T>*)_M_node)->_M_data; }
-    _List_iterator& operator++() { _M_incr(); return *this; }
-};
-template <class InputIter, class T>
-InputIter __fastcall __find(InputIter first, InputIter last, const T& val, const input_iterator_tag&)
-{
-    while (first != last && !(*first == val))
-        ++first;
-    return first;
-}
-typedef _List_iterator<NUISystem::CComponent*, _Nonconst_traits<NUISystem::CComponent*> > _ComponentListIter;
-template _ComponentListIter __fastcall __find(_ComponentListIter, _ComponentListIter, NUISystem::CComponent* const&,
-                                              const input_iterator_tag&);
-}
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_FIND_IF_INPUT
+#define FABLE_RETAIL_STLP_FIND_INPUT
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+namespace NUISystem { class CList; }
+template std::list<NUISystem::CList*>::iterator FABLE_FASTCALL std::__find(std::list<NUISystem::CList*>::iterator,
+    std::list<NUISystem::CList*>::iterator, NUISystem::CList* const&, const std::input_iterator_tag&);

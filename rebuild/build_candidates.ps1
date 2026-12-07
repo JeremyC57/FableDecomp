@@ -17645,9 +17645,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053cd46'
-        Module = '_global'
+        Module = 'std::vector<std::map<unsigned long,NUISystem::CUIState> >'
         Source = '00/53/CActiveFile_OnReadFinished_0053cd46.cpp'
         TestSource = '00/53/CActiveFile_OnReadFinished_0053cd46_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'AUTO_TINY_0053cd46_TEST PASS'
     }
     [pscustomobject]@{
@@ -44610,7 +44611,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005357e0'
-        Module = '_global'
+        Module = 'std::_List_base<CCountedPointer<NUISystem::CAction> >'
         Source = '00/53/CActiveFile_OnReadFinished_005357e0.cpp'
         TestSource = '00/53/CActiveFile_OnReadFinished_005357e0_test.cpp'
         PassPattern = '005357e0_TEST PASS'
@@ -125253,9 +125254,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053c7b9'
-        Module = '_global'
+        Module = 'std::list<NUISystem::CList*>'
         Source = '00/53/global_stdlistnodeunlink_0053c7b9.cpp'
         TestSource = '00/53/global_stdlistnodeunlink_0053c7b9_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = 'UNLINK_0053c7b9_PASS'
     }
     [pscustomobject]@{
@@ -179052,9 +179054,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053c8d0'
-        Module = '_unattributed'
+        Module = 'std'
         Source = '00/53/unattributed_CVector0053c8d0_0053c8d0.cpp'
         TestSource = '00/53/unattributed_CVector0053c8d0_0053c8d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0053c8d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -250294,6 +250297,7 @@ $catalog = @(
         Module = 'NUISystem::CList'
         Source = '00/53/NUISystemCList_Die_00536a30.cpp'
         TestSource = '00/53/NUISystemCList_Die_00536a30_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00536a30_TEST PASS'
     }
     [pscustomobject]@{
@@ -258398,6 +258402,7 @@ $catalog = @(
         Module = 'NUISystem::CList'
         Source = '00/53/NUISystemCList_CList_0053b7f0.cpp'
         TestSource = '00/53/NUISystemCList_CList_0053b7f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0053b7f0_TEST PASS'
     }
     [pscustomobject]@{
@@ -283770,6 +283775,7 @@ $catalog = @(
         Module = 'std'
         Source = '00/53/std_find_00535f38.cpp'
         TestSource = '00/53/std_find_00535f38_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00535f38_TEST PASS'
     }
     [pscustomobject]@{

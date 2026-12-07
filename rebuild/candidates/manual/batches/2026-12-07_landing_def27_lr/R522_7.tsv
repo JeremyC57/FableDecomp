@@ -1,0 +1,4 @@
+address	kind	note
+0047e07f	R522-7 (run r4)	row-local made-up global ?g_frontEndNodeList@@3UCNodeList@@A -> NUISystem::CList::GPreviousSelected (row-local declaration: protected static + FableWin public __fastcall GetPreviousSelected); STLport list clear out of line; HEAD grade (strict HEADER_POLICY as HEAD; non-strict RELOCATION_MATCH PASS)
+0056be00	R522-7 (run r5)	row-local made-up ?g_BoastList@@3PAUSListNode@@A + hand loop -> GetPreviousSelected().clear() (STLport clear expanded); HEAD grade
+00625ed0	R522-7 (run r5)	row-local made-up ?g_QuickAccessList@@3UCNodeList@@A -> GetPreviousSelected().clear(); HEAD grade

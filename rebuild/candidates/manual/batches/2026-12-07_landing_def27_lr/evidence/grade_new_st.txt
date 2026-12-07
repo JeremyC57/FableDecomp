@@ -1,0 +1,23 @@
+00536a30   WARN RELOC_NAME: ??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z -> 0053c8d0 labelled '_unattributed::CVector_0053c8d0'
+00536a30   WARN RELOC_NAME: ?erase@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@2@U32@@Z -> 0053c7b9 labelled 'std_list_node_unlink'
+00536a30   RELOCATION_MATCH PASS   Die
+0053b7f0   WARN RELOC_NAME: ??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z -> 0053c8d0 labelled '_unattributed::CVector_0053c8d0'
+0053b7f0   WARN RELOC_NAME: ?erase@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@2@U32@@Z -> 0053c7b9 labelled 'std_list_node_unlink'
+0053b7f0   WARN RELOC_NAME: ??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ -> 005357e0 labelled '_global::StdList_Dtor_005357e0'
+0053b7f0   WARN RELOC_NAME: ??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@XZ -> 0053cd46 labelled '_global::StdList_Dtor_0053cd46'
+0053b7f0   RELOCATION_MATCH PASS   ~CList
+0053c8d0   RELOCATION_MATCH PASS   CVector_0053c8d0
+0053c7b9   WARN STANDIN_LEAF ?erase@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@2@U32@@Z (catalog std_list_node_unlink; names another function)
+0053c7b9   RELOCATION_MATCH PASS   std_list_node_unlink
+00535f38   MATCH            PASS   __find
+005357e0   RELOCATION_MATCH PASS   StdList_Dtor_005357e0
+0053cd46   WARN RELOC_NAME: ??$__destroy_aux@PAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@std@@YIXPAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@0@0ABU__false_type@0@@Z -> 0053cc6a labelled '_global::ForEachElem0xc_OnReadFinished_0053cc6a'
+0053cd46   RELOCATION_MATCH PASS   StdList_Dtor_0053cd46
+  00536a30 RELOCATION_MATCH NUISystem::CList::?Die@CList@NUISystem@@UAEXXZ
+  0053b7f0 RELOCATION_MATCH NUISystem::CList::??1CList@NUISystem@@UAE@XZ
+  0053c8d0 RELOCATION_MATCH _unattributed::??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z
+  0053c7b9 RELOCATION_MATCH _global::?erase@?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@2@U32@@Z
+  00535f38 MATCH std::??$__find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@ABUinput_iterator_tag@0@@Z
+  005357e0 RELOCATION_MATCH _global::??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+  0053cd46 RELOCATION_MATCH _global::??1?$vector@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@V?$allocator@V?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@@2@@std@@QAE@XZ
+EXIT 0

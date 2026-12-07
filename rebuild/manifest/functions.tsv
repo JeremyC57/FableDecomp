@@ -9304,7 +9304,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00535710	push_back	std::list<CCountedPointer<NUISystem::CAction>, std::allocator<CCountedPointer<NUISystem::CAction>>>	__thiscall	_Node *	4	_List_val<CCountedPointer<CSpawnedFuncBase>,std::allocator<CCountedPointer<CSpawnedFuncBase>_>_> *,_Node *,_Node *,CCountedPointer<CSpawnedFuncBase> *	1	yes	accepted									
 00535750	set	std::set<NUISystem::CComponent*>	unknown	undefined	0		0	yes	accepted									
 00535790	~CRetailTree_erase00534c60	CRetailTree_erase00534c60	unknown	undefined	0		0	yes	accepted									
-005357e0	StdList_Dtor_005357e0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CActiveFile_OnReadFinished_005357e0.cpp
+005357e0	~_List_base	std::_List_base<CCountedPointer<NUISystem::CAction> >	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CActiveFile_OnReadFinished_005357e0.cpp
 00535800	operator=	std::list	unknown	undefined	0		0	yes	accepted									
 00535900	~vector	std::vector<CCountedPointer<NUISystem::CComponent>, std::allocator<CCountedPointer<NUISystem::CComponent>>>	__thiscall	void	1	CActiveFile *	1	yes	accepted									
 00535930	list	std::list<T_0x8_00535930>	unknown	undefined	0		0	yes	accepted									
@@ -9369,12 +9369,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0053beac	AddScrollingChildDynamically	NUISystem::CList	__thiscall	void	2	CList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 0053bf20	AddScrollingChildDynamicallyAndSetOffsets	NUISystem::CList	__thiscall	void	2	CList *,CCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
 0053c332	DoRecomputeOffsets	NUISystem::CList	__thiscall	void	1	CList *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CList_DoRecomputeOffsets_0053c332.cpp
-0053c7b9	std_list_node_unlink	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\global_stdlistnodeunlink_0053c7b9.cpp
+0053c7b9	erase	std::list<NUISystem::CList*>	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\global_stdlistnodeunlink_0053c7b9.cpp
 0053c7d9	pop_front	std::list<NUISystem::CList*,std::allocator<NUISystem::CList*>_>	__thiscall	void	1	list<NUISystem::CList*,std::allocator<NUISystem::CList*>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\listNUISystemCList_popfront_0053c7d9.cpp
 0053c7ef	erase	std::vector<unsigned char>	__thiscall	void *	1	CThreadedFile *	1	yes	accepted									
 0053c879	_M_create_node	std::list<NUISystem::CList*,std::allocator<NUISystem::CList*>>	unknown	undefined	0		0	yes	accepted									
 0053c8a9	StdList_Clear_0053c8a9	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CGuiControlTreePane_SortTreeRecursively_0053c8a9.cpp
-0053c8d0	CVector_0053c8d0	_unattributed	__thiscall	C3DVector	2	CTCCameraPointScripted *,CRightHandedSet *	1	yes	accepted									
+0053c8d0	find	std	__thiscall	C3DVector	2	CTCCameraPointScripted *,CRightHandedSet *	1	yes	accepted									
 0053c8f8	find<unsigned long const*, unsigned long>	std	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\vectorEWeaponClass_UmoveEWeaponClass_0053c8f8.cpp
 0053c91c	find<NUISystem::CComponent**, NUISystem::CComponent*>	std	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\vectorEWeaponClass_UmoveEWeaponClass_0053c91c.cpp
 0053c94a	List_Sentinel_Init	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\global_ListSentinelInit_0053c94a.cpp
@@ -9398,7 +9398,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0053cca5	__uninitialized_copy<std::map<unsigned long,NUISystem::CUIState> *,std::map<unsigned long,NUISystem::CUIState> *>	std	__fastcall	CArray<CRandomAppearanceMorph::CBodyPartMesh> *	5	CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,CArray<class_CRandomAppearanceMorph::CBodyPartMesh> *,allocator<CArray<CRandomAppearanceMorph::CBodyPartMesh>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0053ccd0	__uninitialized_fill_n<std::map<unsigned long,NUISystem::CUIState> *,unsigned int,std::map<unsigned long,NUISystem::CUIState> >	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 0053cd05	erase	std::vector<std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>, std::allocator<std::map<unsigned long, NUISystem::CUIState, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, NUISystem::CUIState>>>>>	unknown	undefined	0		0	yes	accepted									
-0053cd46	StdList_Dtor_0053cd46	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CActiveFile_OnReadFinished_0053cd46.cpp
+0053cd46	~vector	std::vector<std::map<unsigned long,NUISystem::CUIState> >	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CActiveFile_OnReadFinished_0053cd46.cpp
 0053cd69	erase	std::vector<std::map<unsigned long,NUISystem::CUIState> >	unknown	undefined	0		0	yes	accepted									
 0053cda0	StdList_Dtor_0053cda0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\53\CActiveFile_OnReadFinished_0053cda0.cpp
 0053cdc3	vfunc_142	NUISystem::CList	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

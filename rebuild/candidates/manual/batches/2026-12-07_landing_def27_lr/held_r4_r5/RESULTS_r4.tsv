@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0047e07f	ACCEPT	??1CTCInGameMenu@@UAE@XZ	??1CTCInGameMenu@@UAE@XZ	R522-7 in place: row-local made-up global ?g_frontEndNodeList@@3UCNodeList@@A (struct CNodeList) -> NUISystem::CList::GPreviousSelected through the FableWin accessor GetPreviousSelected(), clear = STLport _List_base<CList*>::clear (bound); HEAD grade

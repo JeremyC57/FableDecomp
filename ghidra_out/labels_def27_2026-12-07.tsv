@@ -1,0 +1,8 @@
+address	name	evidence
+00536a30	NUISystem::CList::Die	Landed self (PDB), landing_def27_lr
+0053b7f0	NUISystem::CList::~CList	Landed self (PDB), landing_def27_lr
+0053c8d0	std::find	Landed self (STLport, descriptive line), landing_def27_lr
+0053c7b9	std::list<NUISystem::CList*>::erase	Landed self (STLport, bound spelling), landing_def27_lr
+00535f38	std::__find	Landed self (STLport, descriptive line), landing_def27_lr
+005357e0	std::_List_base<CCountedPointer<NUISystem::CAction> >::~_List_base	Landed self (STLport, descriptive line), landing_def27_lr
+0053cd46	std::vector<std::map<unsigned long,NUISystem::CUIState> >::~vector	Landed self (FableWin, one PDB set), landing_def27_lr

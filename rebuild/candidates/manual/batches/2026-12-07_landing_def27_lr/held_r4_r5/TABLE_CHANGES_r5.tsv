@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?g_BoastList@@3PAUSListNode@@A	013b8a98	0056be00	made-up global (row-local SListNode* head); its only emitter 0x0056BE00 now reads ?GPreviousSelected@CList@NUISystem@@1V?$list@..@std@@A (bound, witness 0x0054AC90)
+delete	?g_QuickAccessList@@3UCNodeList@@A	013b8a98	00625ed0	made-up global (row-local struct CNodeList); its only emitter 0x00625ED0 now reads ?GPreviousSelected@CList@NUISystem@@1V?$list@..@std@@A

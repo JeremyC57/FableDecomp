@@ -1,0 +1,6 @@
+## ??_GCList@NUISystem@@UAEPAXI@Z v retail 0053cfa6 len 28 (strict object 0053b7f0.obj, normalized mnemonics; no diff lines = equal)
+new 11 ret 11
+## ??_ECList@NUISystem@@W3AEPAXI@Z v retail 0053ce87 len 8 (strict object 0053b7f0.obj, normalized mnemonics; no diff lines = equal)
+new 2 ret 2
+## ??_ECList@NUISystem@@WBI@AEPAXI@Z v retail 0053ce8f len 8 (strict object 0053b7f0.obj, normalized mnemonics; no diff lines = equal)
+new 2 ret 2

@@ -1,0 +1,11 @@
+00536a30   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00536a30   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00536a30   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0053b7f0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0053b7f0   WARN SHARED_HEADER_AVAILABLE CList (engine/CList.h)
+0053c8d0   LEAF_MISMATCH(??0CVector_0053c8d0@@QAE@USIterator@@0@Z) PASS   CVector_0053c8d0
+0053c7b9   LEAF_MISMATCH(?std_list_node_unlink@@YGXPAPAULinkedListNodeOverlay@@PAU1@@) PASS   std_list_node_unlink
+00535f38   LEAF_MISMATCH(??$__find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Non) PASS   __find
+005357e0   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+0053cd46   LEAF_MISMATCH(?OnReadFinished@@YIXPAUAutoTinyActiveFile@@@Z) PASS   StdList_Dtor_0053cd46
+EXIT 0

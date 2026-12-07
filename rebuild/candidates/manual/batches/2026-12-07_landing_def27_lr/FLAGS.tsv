@@ -1,0 +1,7 @@
+address	CompilerFlags	note
+00536a30	/O2 /Oy /W3 /Gr	set in build_candidates.ps1 BEFORE land_scripted (the row's // Flags: /Gr; 0x0053CD46 DIFFERs without it: __destroy_aux is __fastcall only under /Gr)
+0053b7f0	/O2 /Oy /W3 /Gr	set in build_candidates.ps1 BEFORE land_scripted (the row's // Flags: /Gr; 0x0053CD46 DIFFERs without it: __destroy_aux is __fastcall only under /Gr)
+0053c8d0	/O2 /Oy /W3 /Gr	set in build_candidates.ps1 BEFORE land_scripted (the row's // Flags: /Gr; 0x0053CD46 DIFFERs without it: __destroy_aux is __fastcall only under /Gr)
+0053c7b9	/O2 /Oy /W3 /Gr	set in build_candidates.ps1 BEFORE land_scripted (the row's // Flags: /Gr; 0x0053CD46 DIFFERs without it: __destroy_aux is __fastcall only under /Gr)
+00535f38	/O2 /Oy /W3 /Gr	set in build_candidates.ps1 BEFORE land_scripted (the row's // Flags: /Gr; 0x0053CD46 DIFFERs without it: __destroy_aux is __fastcall only under /Gr)
+0053cd46	/O2 /Oy /W3 /Gr	set in build_candidates.ps1 BEFORE land_scripted (the row's // Flags: /Gr; 0x0053CD46 DIFFERs without it: __destroy_aux is __fastcall only under /Gr)

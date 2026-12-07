@@ -1758,3 +1758,4 @@ date	account	item	kind	status	note
 2026-12-06	A	DEF26 runs ba (0x00531BA0 AddPositionChild, C2DVector.h arm) and rd (0x013B8AC4 PRedefinerList + CanAcceptChanges unit, 6 rows)	naming	done	agent finished; coordinator lands
 2026-12-07	A	BEH32 runs uUA uCM uSW (UpdateAction access unit, nf305 binders, CThingSwitch ports)	naming	done	agent finished; coordinator lands
 2026-12-07	A	BEH33 runs uMC uCG uSH uWB (nf305 last binder, CreatureGenerator, shop PerformAction, WorldUpdateBulletTime)	naming	done	agent finished; coordinator lands
+2026-12-07	A	DEF27 run lr (g_ListRegistry cascade: CList::Die, ~CList and five STLport respells)	naming	done	agent finished; coordinator lands

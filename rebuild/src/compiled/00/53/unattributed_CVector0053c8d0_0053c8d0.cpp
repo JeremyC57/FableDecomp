@@ -1,34 +1,22 @@
-// CVector_0053c8d0::CVector_0053c8d0(SIterator, SIterator) -- range constructor forwarding both by-value iterators and an input-iterator tag (by const reference, homed in the high byte of the dead second slot) to the __fastcall Construct @ 0x00535F38; frame-pointer size TU
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0053C8D0, oracle length 40 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebp ; mov ebp,esp ; push esi ; lea eax,[ebp+0Fh] ; push eax ; push ecx ; mov esi,ecx ; mov ecx,[last] ; mov eax,esp ; mov [eax],ecx ; push ecx ; mov ecx,[first] ; mov eax,esp ; mov [eax],ecx ; mov ecx,esi ; call Construct ; mov eax,esi ; pop esi ; pop ebp ; ret 8
-// Range constructor of a vector-like container: the two 4-byte iterator classes (user copy
-// constructor) are copied into reserved argument slots (`push reg ; mov eax,esp ; mov [eax],value`)
-// right to left, the category tag is an empty temporary with a user constructor passed by
-// const reference and homed in the high byte of the now-dead `last` slot (`lea eax,[ebp+0Fh]`),
-// and the out-of-line Construct @ 0x00535F38 does the work; the constructor returns `this`.
-// Size optimisation keeps the `first` load next to its copy (the speed TU hoists it to the
-// prologue); the frame pointer comes from the TU's pragma. The manifest label is a mangled
-// template-argument fragment and is not used; the element type is opaque. One of 11
-// bodies of this shape.
-#pragma optimize("y", off)              // frame pointer kept in this TU
+// std::find(first, last, val) for std::list<NUISystem::CList*>::iterator -- STLport 4.6 _algobase.h find, forwarding to the input-iterator
+// __find with the list iterator's category tag (by const reference)
+// Leaf: ??$find@U?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@std@@PAVCList@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCList@NUISystem@@U?$_Nonconst_traits@PAVCList@NUISystem@@@std@@@0@U10@0ABQAVCList@NUISystem@@@Z
+// Flags: /Gr
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0053C8D0, 40 bytes, __fastcall (hidden result in ecx, &val in edx, first / last by value, `ret 8`);
+//   size TU (the frame pointer is VC7.1's own /Os choice: the tag temporary is addressed `lea eax,[ebp+0Fh]`).
+// Identity: its only callers are NUISystem::CList::Die 0x00536A8D and ~CList 0x0053B85E, both `find(GPreviousSelected.begin(),
+//   GPreviousSelected.end(), this)` over NUISystem::CList::GPreviousSelected (0x013B8A98; Ego_r.pdb names its dynamic initializer,
+//   FableWin.pdb ?GetPreviousSelected@CList@NUISystem@@SIAAV?$list@PAVCList@NUISystem@@... its type, std::list<NUISystem::CList*>);
+//   its one callee is __find 0x00535F38 (call at 0x0053C8EC). STLport has no PDB copy (both PDBs are Dinkumware builds): the
+//   spelling is the instantiation the callers prove (descriptive-by-library, as stdlist_popfront_0053c7d9.cpp).
+// Was: the made-up range constructor ??0CVector_0053c8d0@@QAE@USIterator@@0@Z (catalog label CVector_0053c8d0, wrong module).
+// Model: the shared STLport find (FABLE_RETAIL_STLP_FIND_INPUT, the 0x00563920 / 0x00531B40 precedent) by explicit instantiation.
 #pragma optimize("s", on)
-
-struct SIterator {                         // 4-byte iterator class with a user copy constructor
-    void* m_pNode;
-    SIterator(const SIterator& other) : m_pNode(other.m_pNode) { }
-};
-
-struct SInputIteratorTag { SInputIteratorTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
-
-struct CVector_0053c8d0 {
-    void Construct(SIterator first, SIterator last, const SInputIteratorTag& tag);   // 0x00535F38
-    CVector_0053c8d0(SIterator first, SIterator last);
-};
-
-CVector_0053c8d0::CVector_0053c8d0(SIterator first, SIterator last)
-{
-    Construct(first, last, SInputIteratorTag());
-}
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_FIND_IF_INPUT
+#define FABLE_RETAIL_STLP_FIND_INPUT
+#include "stlport/fable_containers.h"
+#include "stlport/fable_algorithm.h"
+namespace NUISystem { class CList; }
+template std::list<NUISystem::CList*>::iterator FABLE_FASTCALL std::find(std::list<NUISystem::CList*>::iterator,
+                                                                         std::list<NUISystem::CList*>::iterator, NUISystem::CList* const&);
