@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00900b01	CAIStateGroup_MinionReactToNoise	RELOCATION_MATCH	strict headers + strict leaf, PASS, no WARN; R1 implicit ctor; slots 1 / 11 bound after rN1	none (existing VIRTUAL_MODEL)

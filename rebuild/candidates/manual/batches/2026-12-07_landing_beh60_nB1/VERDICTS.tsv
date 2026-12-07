@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+008ff88e	CAIStateGroup_BirdFlyToFood	RELOCATION_MATCH	strict headers + strict leaf, PASS, no WARN; R1 implicit ctor (FlyingThingBase ctor out of line); class declared in the row (no header; SmallBirdWander 0x008FF84E precedent); slot 1 bound after rB1	none

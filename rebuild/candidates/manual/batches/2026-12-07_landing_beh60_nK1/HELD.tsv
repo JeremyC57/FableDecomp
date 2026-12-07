@@ -1,0 +1,2 @@
+address	row	reason	what it needs
+009032bc	tier-1 CAIStateGroup_JackOfBladesStage3::Alloc	drafted (runs/HELD_nJ1): strict RELOCATION_MATCH + PASS, vtgate2 OK, objcheck9 0, header =same; pk_all NEQ 1: gained pick-any ~vector<CIntelligentPointer<CThing>> (retail 0x004406D0, 30 v 50 bytes) through the inline ~CAIStateGroup_JackOfBladesBase (NF532-4); 0x004406D0 is a landed row (stdvector_vector_004406d0.cpp), so the debt is the shared STLport vector dtor model	the STLport vector dtor model fixed, or a waiver (RULINGS_NEEDED 1); then land the draft as is

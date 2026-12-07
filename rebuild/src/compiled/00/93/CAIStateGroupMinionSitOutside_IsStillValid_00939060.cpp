@@ -1,5 +1,9 @@
 // CAIStateGroup_MinionSitOutside::IsStillValid() -- not during the village curfew, and only until FrameToStopSitting.
-// Leaf: ?IsStillValid@CAIStateGroup_MinionSitOutside@@UAEEXZ
+// Leaf: ?IsStillValid@CAIStateGroup_MinionSitOutside@@MBE_NXZ
+// Respell (agent BEH60, 2026-12-07): was ?IsStillValid@CAIStateGroup_MinionSitOutside@@UAEEXZ (made-up access, constness and unsigned char result); the PDB spelling
+//   (Ego_r + FableWin) ?IsStillValid@CAIStateGroup_MinionSitOutside@@MBE_NXZ at retail vftable 0x0128D00C slot 5. Narrow respell: the row-local class declares it
+//   protected virtual const bool (its row-local polymorphic base already has the vptr; no member moves).
+// Shape: the bool tail as `if (frame > stop) return false; return true;` gives retail's bare `setle al`; `return frame <= stop;` zero-extends through edx.
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00939060, length 114 bytes (+ int3 padding). Vtable slot 5.
 // Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface, type 0x23 = CTCVillager, bit 3 of the bitset
@@ -80,10 +84,11 @@ class CTCVillageMember { public: CTCVillage* GetPVillage() const; };   // 0x007E
 struct CAIStateGroup_MinionSitOutside : CAIStateGroupBase {
     unsigned char _seat[0x2c];                  // +0x14..+0x3f UsesSeat / SitOnSeatBase / SitOnSeat members
     long FrameToStopSitting;                    // +0x40
-    virtual unsigned char IsStillValid();       // `setle al` with no zero-extension: an unsigned char result
+protected:
+    virtual bool IsStillValid() const;          // slot 5 (Ego_r + FableWin MBE_N: protected virtual const bool); `setle al`
 };
 
-unsigned char CAIStateGroup_MinionSitOutside::IsStillValid()
+bool CAIStateGroup_MinionSitOutside::IsStillValid() const
 {
     CTCVillager* villager;
     if (PBrain->PCreature->GetTC(TCI_VILLAGE_MEMBER, &villager)) {
@@ -93,5 +98,7 @@ unsigned char CAIStateGroup_MinionSitOutside::IsStillValid()
         }
     }
     (&GetWorld());
-    return CWorld::GetFrame() <= FrameToStopSitting;
+    if (CWorld::GetFrame() > FrameToStopSitting)
+        return false;
+    return true;
 }

@@ -1,5 +1,8 @@
 //   (reads the Bind3, all three bound filters and the range filter), and the Bind2&&C operator builds the Bind3 straight from
-// Leaf: ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@QAE_NXZ
+// Leaf: ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ
+// Respell (agent BEH60, 2026-12-07): was ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@QAE_NXZ (made-up access); the PDB spelling (Ego_r + FableWin)
+//   ?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ at retail vftable 0x0128B35C slot 11. Narrow respell: the row-local class declares it virtual
+//   (its row-local polymorphic base already has the vptr, so no member moves).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
@@ -158,7 +161,7 @@ struct CAIStateGroup_MinionKidGroupTag : CAIStateGroupBase {
     C3DVector InitialTagPos;                    // +0x1c
     bool StandModeAddedToCreature;              // +0x28
     long FrameLastPlayedIn;                     // +0x2c
-    bool IsRunnable();
+    virtual bool IsRunnable();   // slot 11 (Ego_r + FableWin UAE)
 };
 
 // GetPBestThing stand-in: the nearest candidate passing the filters.

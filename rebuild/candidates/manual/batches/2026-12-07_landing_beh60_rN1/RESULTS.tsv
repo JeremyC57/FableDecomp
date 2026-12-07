@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0091cc90	ACCEPT	?Initialise@CAIStateGroup_MinionReactToNoise_Methods@@QAEXXZ	?Initialise@CAIStateGroup_MinionReactToNoise@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	agent BEH60 rN1: CAIStateGroup_MinionReactToNoise vftable 0x0128A104 slot respelt to its PDB spelling (Ego_r + FableWin) on the header VIRTUAL_MODEL; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0091cdc0	ACCEPT	?IsRunnable@CAIStateGroupMinionReactToNoiseMethods@@QAE_NXZ	?IsRunnable@CAIStateGroup_MinionReactToNoise@@UAE_NXZ	agent BEH60 rN1: CAIStateGroup_MinionReactToNoise vftable 0x0128A104 slot respelt to its PDB spelling (Ego_r + FableWin) on the header VIRTUAL_MODEL; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

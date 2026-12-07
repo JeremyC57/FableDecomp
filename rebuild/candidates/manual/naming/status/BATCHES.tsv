@@ -468,6 +468,7 @@ T1	other	C3DMeshObject	1	1	engine/C3DMeshObject.h	00a358f0
 T1	other	C3DMeshPartitionElement	1	1	engine/C3DMeshPartitionElement.h	00ac27a0
 T1	other	C3DVector	1	1	engine/C3DVector.h	00a13c60
 T1	other	CAIBrain	1	1	engine/CAIBrain.h	0088bcb0
+T1	other	CAIStateGroup_CreatureUseCoverBase	1	4	engine/CAIStateGroup_CreatureUseCoverBase.h	00902f71
 T1	other	CAIStateGroup_FlyingThingBase	1	2	engine/CAIStateGroup_FlyingThingBase.h	009130d0
 T1	other	CAIStateGroup_GoToPub	1	1	engine/CAIStateGroup_GoToPub.h	009498b0
 T1	other	CAIStateGroup_HoverMovementBase	1	7	engine/CAIStateGroup_HoverMovementBase.h	0128a1dc
@@ -4231,7 +4232,6 @@ T3	-	CAIStateGroup_BirdFlyToFood_00c484b0	1	2		00c484b0
 T3	-	CAIStateGroup_BirdFlyToFood_00c48560	1	2		00c48560
 T3	-	CAIStateGroup_BuyFromSeller	1	2	engine/CAIStateGroup_BuyFromSeller.h	007e5950
 T3	-	CAIStateGroup_CreatureGoUnderground	1	5		00c1bb20
-T3	-	CAIStateGroup_CreatureUseCoverBase	1	5	engine/CAIStateGroup_CreatureUseCoverBase.h	00902f71
 T3	-	CAIStateGroup_CreatureUseCoverBase_00c42d60	1	4		00c42d60
 T3	-	CAIStateGroup_Derived_00c44580	1	2		00c44580
 T3	-	CAIStateGroup_EnemyCreatureBase	1	2	engine/CAIStateGroup_EnemyCreatureBase.h	0091db50
@@ -6597,8 +6597,6 @@ T3	emit ??_EC3DOrientationInterpolator@@UAEPAXI@Z	C3DOrientationInterpolator	1	1
 T3	RTTI names ??_ECParticleEnvironmentInteraction@@UAEPAXI@Z	CAEnvironmentInteraction	1	1	engine/CAEnvironmentInteraction.h	00419300
 T3	emit ?SuspendableProcess@CAIBrain@@EAEXXZ	CAIBrain	1	1	engine/CAIBrain.h	0088b7a0
 T3	emit ?Initialise@CAIStateGroupBehaviourBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW	CAIStateGroupBehaviourBase	1	1	engine/CAIStateGroupBehaviourBase.h	00957940
-T3	emit ?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	CAIStateGroupCreatureUseCoverBaseMethods	1	1		00970610
-T3	emit ?IsRunnable@CAIStateGroup_MazeTutorialBattleUseShield@@UAE_NXZ	CAIStateGroupMazeTutorialBattleUseShieldMethods	1	1		00954cd0
 T3	emit ?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ	CAIStateGroupMinionGuardReactToBribeMethods	1	1		00933310
 T3	emit ?IsRunnable@CAIStateGroup_MinionReactToNoise@@UAE_NXZ	CAIStateGroupMinionReactToNoiseMethods	1	1		0091cdc0
 T3	emit ?IsRunnable@CAIStateGroup_SeekEnemy@@UAE_NXZ	CAIStateGroupSeekEnemyMethods	1	1		0093b740
@@ -6613,9 +6611,7 @@ T3	emit ?IsRunnable@CAIStateGroup_BriarRoseWillUse@@UAE_NXZ	CAIStateGroup_BriarR
 T3	emit ??_ECAIStateGroup_BuyFromSeller@@UAEPAXI@Z	CAIStateGroup_BuyFromSeller	1	1	engine/CAIStateGroup_BuyFromSeller.h	0091a570
 T3	emit ?GetStateGroupType@CAIStateGroup_CreatureRangedCombat2@@MBE?AW4EAIStateGroupType	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		00900e42
 T3	emit ?InitStateGroup@CAIStateGroup_CreatureRangedCombat2@@MAEXABVCWorld@@AAVCThingAIC	CAIStateGroup_CreatureRangedCombat2_Methods	1	1		0091e970
-T3	emit ?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ	CAIStateGroup_GameMaster	1	1	engine/CAIStateGroup_GameMaster.h	0094c850
 T3	emit ?InitCreaturePosition@CAIStateGroup_GazeAtWork@@MAE_NXZ	CAIStateGroup_GazeAtWork	1	1	engine/CAIStateGroup_GazeAtWork.h	00918b50
-T3	emit ?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	CAIStateGroup_HoverAttackUnlessTargetIsFleeing_Methods	1	1		0091e480
 T3	emit ?Update@CAIStateGroup_HoverHornetQueen@@UAEXXZ	CAIStateGroup_HoverHornetQueen	1	1	engine/CAIStateGroup_HoverHornetQueen.h	0095c1f0
 T3	emit ?GetStateGroupType@CAIStateGroup_HoverHornetQueen@@UBE?AW4EAIStateGroupType@@XZ	CAIStateGroup_HoverHornetQueen_Methods	1	1		00903137
 T3	emit ?OnReplace@CAIStateGroup_HoverHornetQueen@@UAEXXZ	CAIStateGroup_HoverHornetQueen_Methods	1	1		0095ab30
@@ -6623,7 +6619,6 @@ T3	emit ?Update@CAIStateGroup_IceTrollPoundGroundAttack@@MAEXXZ	CAIStateGroup_Ic
 T3	emit ?OnActivate@CAIStateGroup_KidPlayHopscotch@@MAEXXZ	CAIStateGroup_KidPlayHopscotch	1	1		00941550
 T3	emit ?OnActivate@CAIStateGroup_KidWatchHopscotch@@MAEXXZ	CAIStateGroup_KidWatchHopscotch	1	1	engine/CAIStateGroup_KidWatchHopscotch.h	00940bd0
 T3	emit ?IsRunnable@CAIStateGroup_KidWatchHopscotch@@MAE_NXZ	CAIStateGroup_KidWatchHopscotch	1	1	engine/CAIStateGroup_KidWatchHopscotch.h	00941210
-T3	emit ?Initialise@CAIStateGroup_MazeTutorialBattleTeleport@@UAEXAAVCAIBrain@@AAVCThing	CAIStateGroup_MazeTutorialBattleTeleport	1	1	engine/CAIStateGroup_MazeTutorialBattleTeleport.h	00953fe0
 T3	emit ?GetStateGroupType@CAIStateGroup_MeleeCombatNearby2@@MBE?AW4EAIStateGroupType@@X	CAIStateGroup_MeleeCombatNearby2_Methods	1	1		008ff9a0
 T3	emit ?OnReadyToAttack@CAIStateGroup_MeleeCombatNearbyBase@@MAEXXZ	CAIStateGroup_MeleeCombatNearbyBase	1	1	engine/CAIStateGroup_MeleeCombatNearbyBase.h	0093d720
 T3	emit ?Update@CAIStateGroup_MinionBehaviourGreetCreature@@UAEXXZ	CAIStateGroup_MinionBehaviourGreetCreature	1	1		009574d0
@@ -6650,7 +6645,6 @@ T3	emit ?InitStateGroup@CAIStateGroup_SitForMeal@@MAEXABVCWorld@@AAVCThingAICrea
 T3	emit ?Cleanup@CAIStateGroup_SitForMeal@@UAEXXZ	CAIStateGroup_SitForMeal	1	1	engine/CAIStateGroup_SitForMeal.h	00945620
 T3	emit ?InitCreaturePosition@CAIStateGroup_SitForMeal@@MAE_NXZ	CAIStateGroup_SitForMeal	1	1	engine/CAIStateGroup_SitForMeal.h	00945cb0
 T3	emit ?Update@CAIStateGroup_SitInPub@@MAEXXZ	CAIStateGroup_SitInPub	1	1	engine/CAIStateGroup_SitInPub.h	0094b740
-T3	emit ?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ	CAIStateGroup_SkillPractice	1	1		0092b3e0
 T3	emit ?IsStillValid@CAIStateGroup_StealStealableItem@@UBE_NXZ	CAIStateGroup_StealStealableItem_Adapter	1	1		009643d0
 T3	emit ?InitStateGroup@CAIStateGroup_TavernKeeper@@MAEXABVCWorld@@AAVCThingAICreature@@	CAIStateGroup_TavernKeeper_Methods	1	1		009685c0
 T3	emit ?InitCreaturePosition@CAIStateGroup_TavernServer@@MAE_NXZ	CAIStateGroup_TavernServer	1	1	engine/CAIStateGroup_TavernServer.h	00966a90
@@ -6674,7 +6668,6 @@ T3	emit ?Clone@CAnimFilterOf3Groups@@UBEPAVCAnimFilterBase@@XZ	CAnimFilterOf3Gro
 T3	emit ?Copy@CAnimatingObjectDef@@UAEXPBVCDefClassBase@@@Z	CAnimatingObjectDef	1	1	engine/CAnimatingObjectDef.h	004ebbf2
 T3	emit ??_ECAppearanceModifierDef@@UAEPAXI@Z	CAppearanceModifierDef	1	1	engine/CAppearanceModifierDef.h	004563fe
 T3	emit ??_GCAugmentationDef@@UAEPAXI@Z	CAugmentationDef	1	1	engine/CAugmentationDef.h	0044ff31
-T3	emit ?IsRunnable@CAIStateGroup_AvoidRegionExit@@UAE_NXZ	CAvoidStateView	1	1		0092bcb0
 T3	emit ?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	CBankFile	1	1	engine/CBankFile.h	009cbc50
 T3	emit ?PrepareDataForInclusion@CBankFile@@MAEXKABV?$CArray@VCCharString@@@@KV?$CCounte	CBankFile	1	1	engine/CBankFile.h	009cc9f0
 T3	emit ??_ECBankFileAsync@@UAEPAXI@Z	CBankFileAsync	1	1	engine/CBankFileAsync.h	009d81a0

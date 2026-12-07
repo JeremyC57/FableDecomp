@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00902c83	CAIStateGroup_EatAtTavern	RELOCATION_MATCH	strict headers + strict leaf, PASS, no WARN; R1 implicit ctor (EatAtTable ctor out of line, as EatAtHome 0x00902E99); class declared in the row (no header); every slot bound at HEAD	none

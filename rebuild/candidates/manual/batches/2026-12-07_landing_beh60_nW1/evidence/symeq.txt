@@ -1,0 +1,10 @@
+== ??0CAIStateGroup_WorkAtSchool@@QAE@XZ
+7a642d4053b0 insns=7 00902466.obj
+7a642d4053b0 insns=7 0090248a.obj
+7a642d4053b0 insns=7 008ffcc2.obj
+nosym        insns=0 008ffcf0.obj
+== ??0CAIStateGroup_TellStory@@QAE@XZ
+nosym        insns=0 00902466.obj
+76472368964f insns=7 0090248a.obj
+nosym        insns=0 008ffcc2.obj
+76472368964f insns=7 008ffcf0.obj

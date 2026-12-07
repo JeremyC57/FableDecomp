@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00900ffa	CAIStateGroup_CreatureGoUnderground	RELOCATION_MATCH	strict headers + strict leaf, PASS, no WARN; R1 implicit ctor; class declared in the row (no header; sibling 0x00920730 precedent); slot 11 bound after rG1	none

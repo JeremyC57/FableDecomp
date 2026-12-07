@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	?InitStateGroup@CAIStateGroup_MinionKidGroupTag@@UAEXABVCWorld@@AAVCThingAICreature@@@Z	00934090	00901ffd	HP26 slot witness: ??_7CAIStateGroup_MinionKidGroupTag@@6B@ slot 13 emitted by landed row 00901ffd (self; target agree_pdb)
+add	?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	009340f0	00901ffd	HP26 slot witness: ??_7CAIStateGroup_MinionKidGroupTag@@6B@ slot 10 emitted by landed row 00901ffd (self; target agree_pdb)
+add	?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ	00934100	00901ffd	HP26 slot witness: ??_7CAIStateGroup_MinionKidGroupTag@@6B@ slot 5 emitted by landed row 00901ffd (self; target agree_pdb)
+add	?OnActivate@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	00934120	00901ffd	HP26 slot witness: ??_7CAIStateGroup_MinionKidGroupTag@@6B@ slot 2 emitted by landed row 00901ffd (self; target agree_pdb)
+add	?Cleanup@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	009347b0	00901ffd	HP26 slot witness: ??_7CAIStateGroup_MinionKidGroupTag@@6B@ slot 9 emitted by landed row 00901ffd (self; target agree_pdb)
+add	?Update@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	00934870	00901ffd	HP26 slot witness: ??_7CAIStateGroup_MinionKidGroupTag@@6B@ slot 12 emitted by landed row 00901ffd (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ	00934920	00901ffd	HP26 slot witness: ??_7CAIStateGroup_MinionKidGroupTag@@6B@ slot 11 emitted by landed row 00901ffd (self; target agree_pdb)

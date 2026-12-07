@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	@FableReactBaseInit_91cc90@4	008fcec0	0091cc90	made-up stand-in for CAIStateGroupBase::Initialise; its only binder 0x0091CC90 now calls the landed self ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z (rN1)

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00939060	ACCEPT	?IsStillValid@CAIStateGroup_MinionSitOutside@@UAEEXZ	?IsStillValid@CAIStateGroup_MinionSitOutside@@MBE_NXZ	agent BEH60 rO1: CAIStateGroup_MinionSitOutside vftable 0x0128D00C slot 5 respelt to its PDB spelling (Ego_r + FableWin); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

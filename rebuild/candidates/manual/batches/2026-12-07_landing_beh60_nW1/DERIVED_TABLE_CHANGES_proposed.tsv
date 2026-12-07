@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	009429c0	00902466	HP26 slot witness: ??_7CAIStateGroup_WorkAtSchool@@6B@ slot 3 emitted by landed row 00902466 (self; target agree_pdb)
+add	?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	009425e0	00902466	HP26 slot witness: ??_7CAIStateGroup_WorkAtSchool@@6B@ slot 13 emitted by landed row 00902466 (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_TellStory@@MAE_NXZ	00942d40	0090248a	HP26 slot witness: ??_7CAIStateGroup_TellStory@@6B@ slot 11 emitted by landed row 0090248a (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_WorkAtSchool@@MAE_NXZ	00942a00	00902466	HP26 slot witness: ??_7CAIStateGroup_WorkAtSchool@@6B@ slot 11 emitted by landed row 00902466 (self; target agree_pdb)
+add	?OnReplace@CAIStateGroup_WorkAtSchool@@MAEXXZ	00942c10	00902466	HP26 slot witness: ??_7CAIStateGroup_WorkAtSchool@@6B@ slot 10 emitted by landed row 00902466 (self; target agree_pdb)
+add	?Update@CAIStateGroup_TellStory@@MAEXXZ	00942ee0	0090248a	HP26 slot witness: ??_7CAIStateGroup_TellStory@@6B@ slot 12 emitted by landed row 0090248a (self; target agree_pdb)
+add	?Update@CAIStateGroup_WorkAtSchool@@MAEXXZ	009432c0	00902466	HP26 slot witness: ??_7CAIStateGroup_WorkAtSchool@@6B@ slot 12 emitted by landed row 00902466 (self; target agree_pdb)

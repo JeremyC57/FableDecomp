@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00902d95   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00902d95 RELOCATION_MATCH CAIStateGroup_MinionSitOutside::?Alloc@CAIStateGroup_MinionSitOutside@@SIPAVCAIStateGroupBase@@XZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupMinionSitOutside_Alloc_00902d95

@@ -1,0 +1,9 @@
+address	change	note
+00934100	class key (stand-in _Methods -> real class) + int -> bool + const + virtual, on the header retail branch + new VIRTUAL_MODEL	rK1, object identical but the self
+00934920	access + virtual (row-local)	rK1, object identical but the self
+0091cc90	class key (stand-in _Methods -> real class) + parameters () -> PDB five, callee stand-in -> landed base self, on the header VIRTUAL_MODEL	rN1
+0091cdc0	class key (stand-in Methods over a row-local base -> real class), on the header VIRTUAL_MODEL	rN1, function identical but the self
+008fd860	class key (stand-in _Retail -> real class) + long -> EScriptAIPriority + virtual, class declared in the row (no header)	rB1
+00920710	class key (free-function stand-in -> real class member) + char -> bool + protected virtual, class declared in the row (no header)	rG1
+009429c0	access + long -> bool + virtual (row-local)	rW1, object identical but the self
+00939060	access + const + unsigned char -> bool + virtual (row-local)	rO1, object identical but the self

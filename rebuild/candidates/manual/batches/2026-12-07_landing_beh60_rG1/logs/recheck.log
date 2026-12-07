@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00920710   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 1
+  00920710 RELOCATION_MATCH CAIStateGroup_CreatureGoUnderground::?IsRunnable@CAIStateGroup_CreatureGoUnderground@@MAE_NXZ

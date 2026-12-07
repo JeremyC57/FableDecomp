@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00934100	ACCEPT	?IsStillValid@CAIStateGroup_MinionKidGroupTag_Methods@@QAEHXZ	?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ	agent BEH60 rK1: CAIStateGroup_MinionKidGroupTag vftable 0x0128B35C slot respelt to its PDB spelling (Ego_r + FableWin); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00934920	ACCEPT	?IsRunnable@CAIStateGroup_MinionKidGroupTag@@QAE_NXZ	?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ	agent BEH60 rK1: CAIStateGroup_MinionKidGroupTag vftable 0x0128B35C slot respelt to its PDB spelling (Ego_r + FableWin); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

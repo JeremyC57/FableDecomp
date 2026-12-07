@@ -10,6 +10,11 @@
 class CTCCreatureGroupTag;
 class CAIStateGroup_MinionKidGroupTag : public CAIStateGroupBase {
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
+    // Agent BEH60 (2026-12-07, row 0x00901FFD): the factory pair in the retail branch too (Ego_r + FableWin ?GetName@...@@SI?AVCCharString@@XZ 0x008FD433,
+    // ?Alloc@...@@SIPAVCAIStateGroupBase@@XZ 0x00901FFD); declarations only.
+    static CCharString FABLE_FASTCALL GetName(); static CAIStateGroupBase* FABLE_FASTCALL Alloc();
+#endif
     virtual void OnActivate();                                           // 0x00934120
     virtual void Cleanup();                                              // 0x009347B0
     virtual bool IsRunnable();                                           // 0x00934920
@@ -18,6 +23,15 @@ public:
     // Opt-in (agent BEH10, 2026-12-06, row 0x009340F0): declaration only, no layout change. Retail vftable 0x0128B35C slot 10 = 0x009340F0,
     // Ego_r.pdb + FableWin.pdb ?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ (public virtual; overrides CAIStateGroupBase slot 10).
     virtual void OnReplace();                                            // 0x009340F0
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG_VIRTUAL_MODEL
+    // Opt-in (agent BEH60, 2026-12-07, rows 0x00934100 IsStillValid / 0x00901FFD Alloc): declarations only, no layout change. Needs
+    // FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS (the base's virtual slots) and FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG_ONREPLACE. Retail vftable
+    // 0x0128B35C slot 5 = 0x00934100 ?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ and slot 13 = 0x00934090
+    // ?InitStateGroup@CAIStateGroup_MinionKidGroupTag@@UAEXABVCWorld@@AAVCThingAICreature@@@Z (Ego_r + FableWin, public virtual)
+    // (the factory pair GetName / Alloc is under FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC at the class top, as the AvoidRegionExit header).
+    virtual bool IsStillValid() const;                                   // 0x00934100
+    virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature);   // 0x00934090
+#endif
 #endif
 private:
 #ifdef FABLE_RETAIL_KID_EVADE_PASS23

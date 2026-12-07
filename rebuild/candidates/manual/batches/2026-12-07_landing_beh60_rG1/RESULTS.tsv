@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00920710	ACCEPT	?CAIStateGroup_CreatureGoUnderground_IsRunnable@@YIDPAURN@@@Z	?IsRunnable@CAIStateGroup_CreatureGoUnderground@@MAE_NXZ	agent BEH60 rG1: CAIStateGroup_CreatureGoUnderground vftable 0x0128A5D8 slot 11 respelt to its PDB spelling (Ego_r + FableWin); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

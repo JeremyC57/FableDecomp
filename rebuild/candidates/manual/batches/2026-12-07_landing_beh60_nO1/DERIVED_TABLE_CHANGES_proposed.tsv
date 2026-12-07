@@ -1,0 +1,10 @@
+action	symbol	target	witness	note
+add	?GetPOwnerObject@CAIStateGroup_MinionSitOnSeat@@MAE_NPAPAVCThing@@@Z	00902134	00902d95	HP26 slot witness: ??_7CAIStateGroup_MinionSitOnSeat@@6B@ slot 16 emitted by landed row 00902d95 (self; target agree_pdb)
+add	?AllowPriorityOverlap@CAIStateGroup_MinionSitOutside@@UAE_NXZ	009021da	00902d95	HP26 slot witness: ??_7CAIStateGroup_MinionSitOutside@@6B@ slot 4 emitted by landed row 00902d95 (self; target agree_pdb)
+add	?Initialise@CAIStateGroup_MinionSitOnSeat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	0090f690	00902d95	HP26 slot witness: ??_7CAIStateGroup_MinionSitOnSeat@@6B@ slot 1 emitted by landed row 00902d95 (self; target agree_pdb)
+add	?OnReplace@CAIStateGroup_MinionSitOnSeat@@UAEXXZ	0090f710	00902d95	HP26 slot witness: ??_7CAIStateGroup_MinionSitOnSeat@@6B@ slot 10 emitted by landed row 00902d95 (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_MinionSitOnSeat@@UAE_NXZ	009104a0	00902d95	HP26 slot witness: ??_7CAIStateGroup_MinionSitOnSeat@@6B@ slot 11 emitted by landed row 00902d95 (self; target agree_pdb)
+add	?InitStateGroup@CAIStateGroup_MinionSitOutside@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	00938f20	00902d95	HP26 slot witness: ??_7CAIStateGroup_MinionSitOutside@@6B@ slot 13 emitted by landed row 00902d95 (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_MinionSitOutside@@MAE_NXZ	00938f70	00902d95	HP26 slot witness: ??_7CAIStateGroup_MinionSitOutside@@6B@ slot 11 emitted by landed row 00902d95 (self; target agree_pdb)
+add	?IsStillValid@CAIStateGroup_MinionSitOutside@@MBE_NXZ	00939060	00902d95	HP26 slot witness: ??_7CAIStateGroup_MinionSitOutside@@6B@ slot 5 emitted by landed row 00902d95 (self; target agree_pdb)
+add	?OnReplace@CAIStateGroup_MinionSitOutside@@MAEXXZ	009390e0	00902d95	HP26 slot witness: ??_7CAIStateGroup_MinionSitOutside@@6B@ slot 10 emitted by landed row 00902d95 (self; target agree_pdb)

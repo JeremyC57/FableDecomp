@@ -1,0 +1,5 @@
+addr       parity           behav  name
+008fd860   RELOCATION_MATCH PASS   Initialise
+
+WINS: 1
+  008fd860 RELOCATION_MATCH CAIStateGroup_BirdFlyToFood::?Initialise@CAIStateGroup_BirdFlyToFood@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z

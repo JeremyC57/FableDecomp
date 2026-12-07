@@ -1,0 +1,18 @@
+addr       parity           behav  name
+0091cc90   RELOCATION_MATCH PASS   Initialise
+0091cdc0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0091cdc0   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+0091cdc0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0091cdc0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0091cdc0   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+0091cdc0   WARN SHARED_HEADER_AVAILABLE CMessageEventManager (engine/CMessageEventManager.h)
+0091cdc0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0091cdc0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0091cdc0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0091cdc0   WARN SHARED_HEADER_AVAILABLE CThingBuilding (engine/CThingBuilding.h)
+0091cdc0   WARN RELOC_NAME: ??0CMessageEventFilter_IsOriginatedByThing@@QAE@PBVCThing@@@Z -> 006af290 labelled 'CMessageEventFilter_IsTargettedAtThing::CMessageEventFilter_IsTargettedAtThing'
+0091cdc0   RELOCATION_MATCH PASS   IsRunnable
+
+WINS: 2
+  0091cc90 RELOCATION_MATCH CAIStateGroup_MinionReactToNoise::?Initialise@CAIStateGroup_MinionReactToNoise@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z
+  0091cdc0 RELOCATION_MATCH CAIStateGroupMinionReactToNoiseMethods::?IsRunnable@CAIStateGroup_MinionReactToNoise@@UAE_NXZ

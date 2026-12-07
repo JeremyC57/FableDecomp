@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	?InitStateGroup@CAIStateGroup_EatAtTable@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	0096c870	00902c83	HP26 slot witness: ??_7CAIStateGroup_EatAtTable@@6B@ slot 13 emitted by landed row 00902c83 (self; target agree_pdb)
+add	?Update@CAIStateGroup_EatAtTable@@MAEXXZ	0096cd70	00902c83	HP26 slot witness: ??_7CAIStateGroup_EatAtTable@@6B@ slot 12 emitted by landed row 00902c83 (self; target agree_pdb)
+add	?OnReplace@CAIStateGroup_EatAtTable@@MAEXXZ	0096cfc0	00902c83	HP26 slot witness: ??_7CAIStateGroup_EatAtTable@@6B@ slot 10 emitted by landed row 00902c83 (self; target agree_pdb)
+add	?IsStillValid@CAIStateGroup_EatAtTable@@MBE_NXZ	0096d190	00902c83	HP26 slot witness: ??_7CAIStateGroup_EatAtTable@@6B@ slot 5 emitted by landed row 00902c83 (self; target agree_pdb)
+add	?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ	0096d260	00902c83	HP26 slot witness: ??_7CAIStateGroup_EatAtTavern@@6B@ slot 14 emitted by landed row 00902c83 (self; target agree_pdb)
+add	?IsTime@CAIStateGroup_EatAtTavern@@MBE_NXZ	0096d380	00902c83	HP26 slot witness: ??_7CAIStateGroup_EatAtTavern@@6B@ slot 15 emitted by landed row 00902c83 (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_EatAtTable@@MAE_NXZ	0096d450	00902c83	HP26 slot witness: ??_7CAIStateGroup_EatAtTable@@6B@ slot 11 emitted by landed row 00902c83 (self; target agree_pdb)

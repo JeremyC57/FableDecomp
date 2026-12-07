@@ -1,0 +1,3 @@
+action	symbol	target	witness	note	reason
+add	??_ECAIStateGroup_TellStory@@UAEPAXI@Z	008ffd02	0090248a	HP26 slot witness: ??_7CAIStateGroup_TellStory@@6B@ slot 0 emitted by landed row 0090248a (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_WorkAtSchool@@UAEPAXI@Z	008ffcd4	00902466	HP26 slot witness: ??_7CAIStateGroup_WorkAtSchool@@6B@ slot 0 emitted by landed row 00902466 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed

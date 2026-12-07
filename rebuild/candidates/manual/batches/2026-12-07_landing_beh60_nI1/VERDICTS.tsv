@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00902180	CAIStateGroup_MinionSitAtInn	RELOCATION_MATCH	strict headers + strict leaf, PASS, no WARN; R1 implicit ctor (base ctor out of line via REAL_POWNER, as SitAtHome 0x009021F9); every slot bound at HEAD	engine/CAIStateGroup_MinionSitAtInn.h (overlay: new _VIRTUAL_MODEL guard)

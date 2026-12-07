@@ -1,0 +1,4 @@
+== L_00901ffd (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00901ffd.obj : error LNK2005: "public: __thiscall CAIStateGroup_MinionKidGroupTag::CAIStateGroup_MinionKidGroupTag(void)" (??0CAIStateGroup_MinionKidGroupTag@@QAE@XZ) already defined in 008fef1d.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 19

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note	reason
+add	??_ECAIStateGroup_MinionSitOnSeatBase@@UAEPAXI@Z	008ff271	00902d95	HP26 slot witness: ??_7CAIStateGroup_MinionSitOnSeatBase@@6B@ slot 0 emitted by landed row 00902d95 (self; target agree_pdb)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_MinionSitOnSeat@@UAEPAXI@Z	00902140	00902d95	HP26 slot witness: ??_7CAIStateGroup_MinionSitOnSeat@@6B@ slot 0 emitted by landed row 00902d95 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_MinionSitOutside@@UAEPAXI@Z	009021dd	00902d95	HP26 slot witness: ??_7CAIStateGroup_MinionSitOutside@@6B@ slot 0 emitted by landed row 00902d95 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed

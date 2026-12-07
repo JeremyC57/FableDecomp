@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?IsOwnerSubjectToRegulation@CAIStateGroup_MinionSitAtInn@@MBE_NXZ	008ff2cd	00902180	HP26 slot witness: ??_7CAIStateGroup_MinionSitAtInn@@6B@ slot 17 emitted by landed row 00902180 (self; target agree_pdb)
+add	?GetPOwnerObject@CAIStateGroup_MinionSitAtInn@@MAE_NPAPAVCThing@@@Z	0090fae0	00902180	HP26 slot witness: ??_7CAIStateGroup_MinionSitAtInn@@6B@ slot 16 emitted by landed row 00902180 (self; target agree_pdb)
+add	?GetSeat@CAIStateGroup_MinionSitAtInn@@MAEXPAVCThing@@@Z	0090fb60	00902180	HP26 slot witness: ??_7CAIStateGroup_MinionSitAtInn@@6B@ slot 18 emitted by landed row 00902180 (self; target agree_pdb)

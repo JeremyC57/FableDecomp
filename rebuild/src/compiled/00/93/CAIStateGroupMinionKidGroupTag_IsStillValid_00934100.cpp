@@ -1,22 +1,24 @@
-// CAIStateGroup_MinionKidGroupTag_Methods::IsStillValid  @ 0x00934100
+// CAIStateGroup_MinionKidGroupTag::IsStillValid() const  @ 0x00934100 -- the tag group still has a tagger
+// Leaf: ?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ
 // disasm:
 //   mov ecx,[ecx+0x18]; test ecx,ecx; je false; call 0x8138e0;
 //   test eax,eax; je false; mov eax,1; ret; false: xor eax,eax; ret
-
-#include "engine/CAIStateGroup_MinionKidGroupTag.h"  // retyped onto the PDB layout; byte parity re-verified
+// Respell (agent BEH60, 2026-12-07): was ?IsStillValid@CAIStateGroup_MinionKidGroupTag_Methods@@QAEHXZ (made-up stand-in class, int); the PDB spelling
+//   (Ego_r + FableWin) ?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ at retail vftable 0x0128B35C slot 5. The row moves from the flat header
+//   to its retail branch (FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG over the polymorphic CAIStateGroupBase with _MEMBERS) and the add-only opt-in
+//   FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG_VIRTUAL_MODEL (public virtual const IsStillValid).
+// Shape: the int-valued `&&` returned directly (mov eax,1 / xor eax,eax), as the landed 0x00931200 / 0x00692EC0; an if / return true form gives mov al,1.
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG_ONREPLACE
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG_VIRTUAL_MODEL
+#include "engine/CAIStateGroup_MinionKidGroupTag.h"
 class CTCCreatureGroupTag { public:
-    int CheckValid();    // __fastcall @ 0x8138e0, ecx=this
+    int CheckValid();    // __thiscall @ 0x8138e0, ecx=this
 };
 
-struct CAIStateGroup_MinionKidGroupTag_Methods : CAIStateGroup_MinionKidGroupTag {
-    // +0x18
-    int IsStillValid();
-};
-
-int CAIStateGroup_MinionKidGroupTag_Methods::IsStillValid()
+bool CAIStateGroup_MinionKidGroupTag::IsStillValid() const
 {
-    CTCCreatureGroupTag* p = this->PTCGroupTag;
-    if (p != 0 && p->CheckValid())
-        return 1;
-    return 0;
+    return PTCGroupTag && PTCGroupTag->CheckValid();
 }

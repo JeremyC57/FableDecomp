@@ -1,0 +1,2 @@
+post: 009429c0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00a01b50	b	pickany	5	54	n	n	?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ
+post: re-witness control: the table holds no line witnessed by these rows (nothing to reproduce)

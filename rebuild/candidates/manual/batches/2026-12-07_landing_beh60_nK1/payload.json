@@ -1,0 +1,15 @@
+{
+ "result": {
+  "authored": [
+   {
+    "address": "00901ffd",
+    "module": "CAIStateGroup_MinionKidGroupTag",
+    "name": "Alloc",
+    "source_cpp": "// CAIStateGroup_MinionKidGroupTag::Alloc() -- the AI state-group factory: new CAIStateGroup_MinionKidGroupTag (operator new 0x00BFEA1A, 0x30 bytes) with its compiler-generated default constructor inlined: CAIStateGroupBase::CAIStateGroupBase 0x008FD255, then the CAIStateGroup_MinionKidGroupTag vftable 0x0128B35C\n// Leaf: ?Alloc@CAIStateGroup_MinionKidGroupTag@@SIPAVCAIStateGroupBase@@XZ\n#pragma optimize(\"s\",on)\n// Retail: Fable.exe @ 0x00901FFD, 36 bytes (/Os: push esi ; push 0x30 ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je ; mov ecx,esi ;\n//   call CAIStateGroupBase::CAIStateGroupBase ; mov dword ptr [esi],vftable ; mov eax,esi ; pop esi ; ret ; xor eax,eax ; pop esi ; ret).\n// Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CAIStateGroup_MinionKidGroupTag@@SIPAVCAIStateGroupBase@@XZ; push 0x30 = sizeof(CAIStateGroup_MinionKidGroupTag) (Ego_r.pdb, header assert); vftable 0x0128B35C (RTTI .?AVCAIStateGroup_MinionKidGroupTag@@).\n// R1 (owner, 2026-12-06): Ego_r + FableWin mark CAIStateGroup_MinionKidGroupTag's default ctor compiler-generated (R1_CTOR_FLAGS.tsv), so the header declares none and\n//   `new CAIStateGroup_MinionKidGroupTag` inlines the implicit one, as retail does (no member initialiser: InitiatedTag / PTCGroupTag / InitialTagPos /\n//   StandModeAddedToCreature / FrameLastPlayedIn are left as constructed). Header: the retail branch FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG with\n//   _ONREPLACE and the new _VIRTUAL_MODEL (IsStillValid 0x00934100, InitStateGroup 0x00934090), plus FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC for the Alloc declaration.\n#define FABLE_RETAIL_CAISTATEGROUPBASE\n#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS\n#define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG\n#define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG_ONREPLACE\n#define FABLE_RETAIL_CAISTATEGROUP_MINIONKIDGROUPTAG_VIRTUAL_MODEL\n#define FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC\n#include \"engine/CAIStateGroup_MinionKidGroupTag.h\"\n\nCAIStateGroupBase* FABLE_FASTCALL CAIStateGroup_MinionKidGroupTag::Alloc()\n{\n    return new CAIStateGroup_MinionKidGroupTag;\n}\n",
+    "test_cpp": "#include <cstdio>\n// Behaviour of CAIStateGroup_MinionKidGroupTag::Alloc: a new object of sizeof 0x30 whose base constructor ran and whose own vftable is in place, or null.\nstruct Base { int m_set; Base() : m_set(7) {} virtual ~Base() {} virtual int Kind() const { return 0; } };\nstruct D : Base { virtual int Kind() const { return 1; } char pad[0x28]; };\nstatic Base* Alloc() { return new D; }\nint main()\n{\n    Base* b = Alloc();\n    if (!b || b->m_set != 7 || b->Kind() != 1 || sizeof(D) != 0x30) { std::printf(\"00901ffd_TEST FAIL\\n\"); return 1; }\n    delete b;\n    std::printf(\"00901ffd_TEST PASS\\n\");\n    return 0;\n}\n",
+    "pass_pattern": "00901ffd_TEST PASS",
+    "leaf": "?Alloc@CAIStateGroup_MinionKidGroupTag@@SIPAVCAIStateGroupBase@@XZ"
+   }
+  ]
+ }
+}

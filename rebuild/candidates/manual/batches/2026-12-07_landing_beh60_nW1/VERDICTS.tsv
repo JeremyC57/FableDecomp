@@ -1,0 +1,3 @@
+address	class	verdict	reason	headers
+00902466	CAIStateGroup_WorkAtSchool	RELOCATION_MATCH	strict headers + strict leaf, PASS, no WARN; R1 implicit ctor; slot 3 bound after rW1	engine/CAIStateGroup_WorkAtSchool.h (overlay: new _VIRTUAL_MODEL)
+0090248a	CAIStateGroup_TellStory	RELOCATION_MATCH	strict headers + strict leaf, PASS, no WARN; R1 implicit ctor (WorkAtSchool implicit ctor inlined); class declared in the row (no header); slot 3 bound after rW1	engine/CAIStateGroup_WorkAtSchool.h (overlay)

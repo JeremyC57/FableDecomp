@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Initialise@CAIStateGroupBase_Retail@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	008fcec0	008fd860	made-up stand-in class for CAIStateGroupBase::Initialise; its only binder 0x008FD860 now calls the landed self ?Initialise@CAIStateGroupBase@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z (rB1)

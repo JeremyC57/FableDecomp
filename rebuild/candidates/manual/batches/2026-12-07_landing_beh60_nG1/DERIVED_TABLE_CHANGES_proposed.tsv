@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?IsRunnable@CAIStateGroup_CreatureGoUnderground@@MAE_NXZ	00920710	00900ffa	HP26 slot witness: ??_7CAIStateGroup_CreatureGoUnderground@@6B@ slot 11 emitted by landed row 00900ffa (self; target agree_pdb)
+add	?Update@CAIStateGroup_CreatureGoUnderground@@MAEXXZ	00920730	00900ffa	HP26 slot witness: ??_7CAIStateGroup_CreatureGoUnderground@@6B@ slot 12 emitted by landed row 00900ffa (self; target agree_pdb)

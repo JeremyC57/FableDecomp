@@ -1,3 +1,9 @@
+// Leaf: ?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ
+// Respell (agent BEH60, 2026-12-07): was ?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@QAEJXZ (made-up access and long return); the PDB spelling (Ego_r +
+//   FableWin) ?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ (protected virtual bool) at retail vftables 0x0128BC08 / 0x0128BC44 (TellStory) slot 3.
+//   Narrow respell: the row-local class declares it protected virtual (its row-local polymorphic base already has the vptr; no member moves). The bool result
+//   is the int-valued `&&` returned directly (retail `mov eax,1` / shared `xor eax,eax`, as 0x00931200); the creature is read once after IsRunnable (the comma
+//   operand), as retail keeps it in esi.
 // CAIStateGroup_WorkAtSchool::InitCreaturePosition() -- place the teacher beside the school when the state is runnable
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009429C0, length 57 bytes (+ int3 padding).
 // Callees: virtual slot 11 (+0x2c, IsRunnable) on this, CBaseIntelligentPointer::GetPItem
@@ -52,19 +58,17 @@ class CAIStateGroupBase { public:
 };
 
 struct CAIStateGroup_WorkAtSchool : CAIStateGroupBase {
-    long InitCreaturePosition();
+protected:
+    virtual bool InitCreaturePosition();        // slot 3 (Ego_r + FableWin MAE_N: protected virtual bool)
 };
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
 //   0x00666EF0 ?AutoPlaceNearBuilding@CThingCreatureBase@@QAE_NPBVCThingBuilding@@M@Z (was ?AutoPlaceNearBuilding@CThingAICreature@@QAE_NPAVCThingBuilding@@M@Z)
 class CThingCreatureBase { public: bool AutoPlaceNearBuilding(CThingBuilding const*, float); };
-long CAIStateGroup_WorkAtSchool::InitCreaturePosition()
+bool CAIStateGroup_WorkAtSchool::InitCreaturePosition()
 {
-    if (IsRunnable()) {
-        CThingAICreature* creature = PBrain->Creature;
-        if (reinterpret_cast<CThingCreatureBase*>(creature)->AutoPlaceNearBuilding(creature->GetPWorkBuilding(), 5.0f))
-            return 1;
-    }
-    return 0;
+    CThingAICreature* creature;
+    return IsRunnable()
+        && (creature = PBrain->Creature, reinterpret_cast<CThingCreatureBase*>(creature)->AutoPlaceNearBuilding(creature->GetPWorkBuilding(), 5.0f));
 }

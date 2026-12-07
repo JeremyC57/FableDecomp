@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00902d95	CAIStateGroup_MinionSitOutside	RELOCATION_MATCH	strict headers + strict leaf, PASS, no WARN; R1 implicit ctor (SitOnSeat implicit ctor inlined, SitOnSeatBase ctor out of line); slot 5 bound after rO1	none (existing VIRTUAL_MODELs)

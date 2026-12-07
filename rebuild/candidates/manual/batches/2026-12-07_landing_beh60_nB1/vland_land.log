@@ -1,0 +1,8 @@
+addr       parity           behav  name
+008ff88e   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  008ff88e RELOCATION_MATCH CAIStateGroup_BirdFlyToFood::?Alloc@CAIStateGroup_BirdFlyToFood@@SIPAVCAIStateGroupBase@@XZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupBirdFlyToFood_Alloc_008ff88e

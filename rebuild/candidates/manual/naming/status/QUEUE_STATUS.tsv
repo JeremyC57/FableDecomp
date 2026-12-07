@@ -11029,12 +11029,12 @@ line	tag	address	correct_symbol	status	other_spellings
 13923	PRIORITY beh7	0091cc90	?Initialise@CAIStateGroup_MinionReactToNoise@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	no_binding	
 13924	PRIORITY beh7	0091cdc0	?IsRunnable@CAIStateGroup_MinionReactToNoise@@UAE_NXZ	no_binding	
 13925	PRIORITY beh7	0091e4b0	?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ	no_binding	
-13926	PRIORITY beh7	0092bcb0	?IsRunnable@CAIStateGroup_AvoidRegionExit@@UAE_NXZ	no_binding	
+13926	PRIORITY beh7	0092bcb0	?IsRunnable@CAIStateGroup_AvoidRegionExit@@UAE_NXZ	closed	
 13927	PRIORITY beh7	0090cb80	?IsStillValid@CAIStateGroup_MinionGossip@@MBE_NXZ	closed	
 13928	PRIORITY beh7	00920710	?IsRunnable@CAIStateGroup_CreatureGoUnderground@@MAE_NXZ	open	?CAIStateGroup_CreatureGoUnderground_IsRunnable@@YIDPAURN@@@Z
 13929	PRIORITY beh7	009547d0	?OnActivate@CAIStateGroup_MazeShieldedChase@@UAEXXZ	closed	
 13930	PRIORITY beh7	00954e30	?IsRunnable@CAIStateGroup_MazeTutorialBattleRespondToLightning@@UAE_NXZ	closed	
-13931	PRIORITY beh7	00954cd0	?IsRunnable@CAIStateGroup_MazeTutorialBattleUseShield@@UAE_NXZ	no_binding	
+13931	PRIORITY beh7	00954cd0	?IsRunnable@CAIStateGroup_MazeTutorialBattleUseShield@@UAE_NXZ	closed	
 13932	PRIORITY beh7	009092c0	?OnCreate@CCombatSequence_WillPhysicalShield@@UAEXXZ	closed	
 13933	PRIORITY beh7	008bb450	??0CCreatureAction_CastWillEnflameSpell@@QAE@AAVCThingCreatureBase@@J@Z	closed	
 13934	PRIORITY beh7	00900313	??_GCAIStateGroup_HandyMan@@UAEPAXI@Z	no_binding	
@@ -11046,7 +11046,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13940	PRIORITY beh8	00917110	?IsRunnable@CAIStateGroup_ThrowLogsOnFire@@UAE_NXZ	closed	
 13941	PRIORITY beh8	008fdb67	?AllowPriorityOverlap@CAIStateGroup_CleanHouse@@UAE_NXZ	closed	
 13943	PRIORITY beh8	009174d0	?InitStateGroup@CAIStateGroup_Clean@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	closed	
-13944	PRIORITY beh8	0092b3e0	?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ	no_binding	
+13944	PRIORITY beh8	0092b3e0	?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ	closed	
 13945	PRIORITY beh8	00934100	?IsStillValid@CAIStateGroup_MinionKidGroupTag@@UBE_NXZ	no_binding	
 13946	PRIORITY beh8	009340f0	?OnReplace@CAIStateGroup_MinionKidGroupTag@@UAEXXZ	closed	
 13947	PRIORITY beh8	00934920	?IsRunnable@CAIStateGroup_MinionKidGroupTag@@UAE_NXZ	open	?IsRunnable@CAIStateGroup_MinionKidGroupTag@@QAE_NXZ
@@ -11056,12 +11056,12 @@ line	tag	address	correct_symbol	status	other_spellings
 13951	PRIORITY beh8	009429c0	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	no_binding	
 13952	PRIORITY beh8	009425e0	?InitStateGroup@CAIStateGroup_WorkAtSchool@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	closed	
 13954	PRIORITY beh8	0094c7b0	?OnActivate@CAIStateGroup_GameMaster@@MAEXXZ	closed	
-13955	PRIORITY beh8	0094c850	?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ	open	?InitCreaturePosition@CAIStateGroup_GameMaster@@QAE_NXZ
+13955	PRIORITY beh8	0094c850	?InitCreaturePosition@CAIStateGroup_GameMaster@@MAE_NXZ	closed	
 13956	PRIORITY beh8	0094cb40	?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ	closed	
 13957	PRIORITY beh8	0094c7d0	?ChooseAction@CAIStateGroup_GameMaster@@MAE_NXZ	closed	
 13958	PRIORITY beh8	00954470	?IsRunnable@CAIStateGroup_MazeRangedCombat@@UAE_NXZ	closed	
 13959	PRIORITY beh8	00954b50	?IsRunnable@CAIStateGroup_MazeTutorialBattleTeleport@@UAE_NXZ	closed	
-13960	PRIORITY beh8	0091e480	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	no_binding	
+13960	PRIORITY beh8	0091e480	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	closed	
 13961	PRIORITY beh8	0095b280	?Update@CAIStateGroup_HoverHornetQueenTakeDamage@@UAEXXZ	closed	
 13962	PRIORITY beh8	0096c870	?InitStateGroup@CAIStateGroup_EatAtTable@@MAEXABVCWorld@@AAVCThingAICreature@@@Z	closed	
 13963	PRIORITY beh8	0096d260	?GetBuilding@CAIStateGroup_EatAtTavern@@MBEPAVCThingBuilding@@XZ	closed	
@@ -11069,7 +11069,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13965	PRIORITY beh8	0096f570	?UpdateLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	closed	
 13966	PRIORITY beh8	0096f490	?InitLeaf@CAIStateGroup_MinionBehaviourPodiumEmoteNeutral@@UAEXXZ	closed	
 13967	PRIORITY beh8	00962b80	?OnReplace@CAIStateGroup_VersusEnemyBase@@UAEXXZ	closed	
-13969	PRIORITY beh8	00970610	?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	no_binding	
+13969	PRIORITY beh8	00970610	?OnActivate@CAIStateGroup_CreatureUseCoverBase@@MAEXXZ	closed	
 13970	PRIORITY beh8	008ff932	??_GCAIStateGroup_BirdStartled@@UAEPAXI@Z	closed	
 13971	PRIORITY beh8	008ff872	??_GCAIStateGroup_SmallBirdWander@@UAEPAXI@Z	closed	
 13972	PRIORITY beh8	009011ca	??_GCAIStateGroup_DeedReactionRootFromSleep@@UAEPAXI@Z	no_binding	
@@ -11198,14 +11198,14 @@ line	tag	address	correct_symbol	status	other_spellings
 14161	PRIORITY beh32	008b0610	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?IsZoneValid@CCombatSequenceBase@@QBE_NXZ
 14162	PRIORITY beh33	0093e2d0	?GetCombatManager@CThingCreatureBase@@QAEAAVCCombatManager@@XZ	open	?Update@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MAEXXZ
 14163	PRIORITY beh32	006643c0	?UpdateAction@CThingCreatureBase@@IAEXXZ	closed	
-14164	PRIORITY beh59	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
+14164	PRIORITY beh60	013b86d5	?GCombatStressTestDebug@NGlobalConsole@@3_NA	open	?g_CombatStressTestEnabled@@3_NA
 14167	PRIORITY beh34	006621a0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	closed	
 14168	PRIORITY beh34	0084af30	??0CEventSoldItem@NEntityEvents@@QAE@AAVCThing@@0_N@Z	closed	
 14169	PRIORITY beh34	005d9050	?GetMaxNumberOfItems@CTCInventoryItem@@...	open	?GetMaxNumberOfItems@CTCInventoryItem@@QBEJXZ
 14170	PRIORITY beh35	0093e5e0	?IsAbleToStrafe@CThingCreatureBase@@QBE_NXZ	open	?Update@CAIStateGroup_MeleeCombatNearby2@@MAEXXZ
 14174	PRIORITY beh36	00858cc0	?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z	open	?OnBlowBlocked@CCombatActionBase@@UAEX_N@Z
-14176	PRIORITY beh59	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
-14177	PRIORITY beh59	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
+14176	PRIORITY beh60	00669230	?SetKiller@CThingDeadCreature@@...	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
+14177	PRIORITY beh60	008fd010	?IsStopping@CAIStateGroupBase@@IBE_NXZ	partial	?IsStopping@CAIStateGroup_StealthSeekEnemy_Adapter@@QAE_NXZ || ?IsStopping@DragonMethods@@QAE_NXZ
 14181	PRIORITY beh37	00669230	?SetKiller@CThingDeadCreature	open	?SetKiller@CThingDeadCreature@@QAEXPAVCThing@@@Z || AssignTarget_00669230
 14183	PRIORITY beh37	006e0de0	?Detach@CTCDParticleEmitter@@QAEXXZ	closed	
 14192	PRIORITY beh42	008cc0b0	??0CModeSummonerSummon@NCreatureMode@@QAE@AAVCThing@@0@Z	closed	

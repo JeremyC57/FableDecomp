@@ -1,3 +1,7 @@
+// Leaf: ?IsRunnable@CAIStateGroup_MinionReactToNoise@@UAE_NXZ
+// Respell (agent BEH60, 2026-12-07): was ?IsRunnable@CAIStateGroupMinionReactToNoiseMethods@@QAE_NXZ (made-up stand-in class over a row-local CAIStateGroupBase
+//   and the flat header); the PDB spelling (Ego_r + FableWin) at retail vftable 0x0128A104 slot 11, on the header's existing VIRTUAL_MODEL over the polymorphic
+//   CAIStateGroupBase (_MEMBERS, GetWorld from _GOTOBED_WORLD); the stand-in getters stay as a row-local view (BEH59 rS2 recipe).
 // CAIStateGroup_MinionReactToNoise::IsRunnable() -- within two minutes of the last interaction, when not already investigating: a perceived noise maker inside the creature's home with no earlier noise message from home starts an investigation (records the noise position and posts a 2-second noise message)
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
@@ -19,6 +23,10 @@
 // Name fix (agentNF5 2026-11-10): CMessageEventManager::AddMessage 0x00687540 is ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z (Ego_r.pdb / FableWin.pdb): EMessageEventType, a const C3DVector reference, CMessageEvent* result.
 enum EMessageEventType;                            // MS forward enum (CMessageEventManager::AddMessage 0x00687540 takes it)
 #include "fable_compiler.h"
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONREACTTONOISE_VIRTUAL_MODEL
 #include "engine/CAIStateGroup_MinionReactToNoise.h"
 
 class CTCBase;
@@ -129,14 +137,10 @@ class CAIBrain { public:
     CThingAICreature* PCreature;                // +0x18
 };
 
-class CAIStateGroupBase { protected:   // engine/CAIStateGroupBase.h flattens the vptr: the getter only
-    CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
-};
-struct CAIStateGroupMinionReactToNoiseMethods : public CAIStateGroupBase, CAIStateGroup_MinionReactToNoise {
-    CAIBrain* Brain() const { return *(CAIBrain* const*)_pad_0x04; }
-    CThingAICreature* GetCreature() const { return Brain()->PCreature; }
+// Row-local forceinline view (no symbol; BEH59 rS2 form): the stand-in getters over the header's flat NoisePosition_X/Y/Z and the base PBrain.
+struct CReactToNoiseView : CAIStateGroup_MinionReactToNoise {
+    CThingAICreature* GetCreature() const { return PBrain->PCreature; }
     C3DVector& NoisePosition() { return *(C3DVector*)&NoisePosition_X; }
-    bool IsRunnable();
 };
 
 extern "C" int StandInSink(int, int);
@@ -155,7 +159,7 @@ CMessageEvent* CMessageEventManager::FindMostRecentMessage(const CFilter_Bind2<C
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x0082D000 ?IsPointInside@CThingBuilding@@QBE_NABVC3DVector@@@Z (was ?IsPointInside@CThing@@QAE_NABVC3DVector@@@Z)
 class CThingBuilding { public: bool IsPointInside(C3DVector const&) const; };
-bool CAIStateGroupMinionReactToNoiseMethods::IsRunnable()
+bool CAIStateGroup_MinionReactToNoise::IsRunnable()
 {
     float u0 = 0.0f;   // E-19 symbol-count re-key (no bytes)
     float u1 = 0.0f;
@@ -164,20 +168,20 @@ bool CAIStateGroupMinionReactToNoiseMethods::IsRunnable()
         return false;
     if (!InvestigatingNoise) {
         CTCPerceiveThing* perceive;
-        GetCreature()->GetInterface(&perceive, 0x34);
+        ((CReactToNoiseView*)this)->GetCreature()->GetInterface(&perceive, 0x34);
         const CThing* noise = perceive->GetPerceivedThing();
         if (noise) {
             const C3DVector& noisePos = noise->GetPos();
-            CThing* home = GetCreature()->PHome.GetPItem();
+            CThing* home = ((CReactToNoiseView*)this)->GetCreature()->PHome.GetPItem();
             if (home) {
                 CMessageEventManager* messages = GetWorld().PMessageManager;
                 if (!messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x1f)
-                        && CMessageEventFilter_IsOriginatedByThing(GetCreature()->PHome.GetPItem()))
+                        && CMessageEventFilter_IsOriginatedByThing(((CReactToNoiseView*)this)->GetCreature()->PHome.GetPItem()))
                     && perceive->CanHear && reinterpret_cast<const CThingBuilding*>(home)->IsPointInside(noisePos)) {
-                    NoisePosition() = noisePos;
-                    CThingAICreature* creature = GetCreature();
+                    ((CReactToNoiseView*)this)->NoisePosition() = noisePos;
+                    CThingAICreature* creature = ((CReactToNoiseView*)this)->GetCreature();
                     long fps2 = CMainGameComponent::GetConstantFPS();
-                    messages->AddMessage((EMessageEventType)(0x1f), (unsigned long)((float)fps2 * 2.0f), NoisePosition(),
+                    messages->AddMessage((EMessageEventType)(0x1f), (unsigned long)((float)fps2 * 2.0f), ((CReactToNoiseView*)this)->NoisePosition(),
                         creature, creature->PHome.GetPItem(), 0.0f, 0.0f, 0);
                     InvestigatingNoise = true;
                     FoundNoiseMaker = false;

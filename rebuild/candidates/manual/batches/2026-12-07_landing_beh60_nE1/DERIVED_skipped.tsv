@@ -1,0 +1,3 @@
+action	symbol	target	witness	note	reason
+add	??_ECAIStateGroup_EatAtTable@@UAEPAXI@Z	009019ce	00902c83	HP26 slot witness: ??_7CAIStateGroup_EatAtTable@@6B@ slot 0 emitted by landed row 00902c83 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed
+add	??_ECAIStateGroup_EatAtTavern@@UAEPAXI@Z	009019fc	00902c83	HP26 slot witness: ??_7CAIStateGroup_EatAtTavern@@6B@ slot 0 emitted by landed row 00902c83 (other_spelling; target rtti_identified)	derived ??_E / ?v00@ line: not landed

@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00901ffd	CAIStateGroup_MinionKidGroupTag	RELOCATION_MATCH	strict headers + strict leaf, PASS, no WARN; R1 implicit ctor; slots 5 / 11 bound after rK1	engine/CAIStateGroup_MinionKidGroupTag.h (overlay, same file as rK1)

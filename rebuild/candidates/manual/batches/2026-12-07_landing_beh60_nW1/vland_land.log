@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00902466   RELOCATION_MATCH PASS   Alloc
+0090248a   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  00902466 RELOCATION_MATCH CAIStateGroup_WorkAtSchool::?Alloc@CAIStateGroup_WorkAtSchool@@SIPAVCAIStateGroupBase@@XZ
+  0090248a RELOCATION_MATCH CAIStateGroup_TellStory::?Alloc@CAIStateGroup_TellStory@@SIPAVCAIStateGroupBase@@XZ
+
+LANDED 2 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupWorkAtSchool_Alloc_00902466
+  CAIStateGroupTellStory_Alloc_0090248a

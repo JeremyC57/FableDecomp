@@ -1,0 +1,8 @@
+== ??0CAIStateGroup_MinionKidGroupTag@@QAE@XZ
+3539bd2d9666 insns=7 00901ffd.obj
+3539bd2d9666 insns=7 008fef1d.obj
+nosym        insns=0 008fd288.obj
+== ??1CAIStateGroupBase@@UAE@XZ
+47afe92e50c9 insns=7 00901ffd.obj
+nosym        insns=0 008fef1d.obj
+47afe92e50c9 insns=7 008fd288.obj

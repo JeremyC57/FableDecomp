@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?Initialise@CAIStateGroup_BirdFlyToFood@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	008fd860	008ff88e	HP26 slot witness: ??_7CAIStateGroup_BirdFlyToFood@@6B@ slot 1 emitted by landed row 008ff88e (self; target agree_pdb)
+add	?Update@CAIStateGroup_BirdFlyToFood@@UAEXXZ	00913f00	008ff88e	HP26 slot witness: ??_7CAIStateGroup_BirdFlyToFood@@6B@ slot 12 emitted by landed row 008ff88e (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_BirdFlyToFood@@UAE_NXZ	00913f30	008ff88e	HP26 slot witness: ??_7CAIStateGroup_BirdFlyToFood@@6B@ slot 11 emitted by landed row 008ff88e (self; target agree_pdb)

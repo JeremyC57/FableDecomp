@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+009429c0	ACCEPT	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@QAEJXZ	?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ	agent BEH60 rW1: CAIStateGroup_WorkAtSchool vftable slot 3 respelt to its PDB spelling (Ego_r + FableWin); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

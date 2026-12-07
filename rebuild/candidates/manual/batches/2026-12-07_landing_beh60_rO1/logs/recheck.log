@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00939060   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00939060   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00939060   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00939060   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+00939060   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+00939060   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionSitOutside (engine/CAIStateGroup_MinionSitOutside.h)
+00939060   RELOCATION_MATCH PASS   IsStillValid
+
+WINS: 1
+  00939060 RELOCATION_MATCH CAIStateGroup_MinionSitOutside::?IsStillValid@CAIStateGroup_MinionSitOutside@@MBE_NXZ

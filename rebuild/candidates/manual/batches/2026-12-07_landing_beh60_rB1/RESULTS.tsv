@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+008fd860	ACCEPT	?Initialise@CAIStateGroup_BirdFlyToFood_Retail@@QAEXAAVCAIBrain@@AAVCThingAICreature@@JJABVCCharString@@@Z	?Initialise@CAIStateGroup_BirdFlyToFood@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4EScriptAIPriority@@ABVCCharString@@@Z	agent BEH60 rB1: CAIStateGroup_BirdFlyToFood vftable 0x0128961C slot 1 respelt to its PDB spelling (Ego_r + FableWin); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

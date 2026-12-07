@@ -1,0 +1,6 @@
+== L_nW1 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00902466.obj : error LNK2005: "public: __thiscall CAIStateGroup_WorkAtSchool::CAIStateGroup_WorkAtSchool(void)" (??0CAIStateGroup_WorkAtSchool@@QAE@XZ) already defined in 008ffcc2.obj
+0090248a.obj : error LNK2005: "public: __thiscall CAIStateGroup_WorkAtSchool::CAIStateGroup_WorkAtSchool(void)" (??0CAIStateGroup_WorkAtSchool@@QAE@XZ) already defined in 008ffcc2.obj
+0090248a.obj : error LNK2005: "public: __thiscall CAIStateGroup_TellStory::CAIStateGroup_TellStory(void)" (??0CAIStateGroup_TellStory@@QAE@XZ) already defined in 008ffcf0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 34

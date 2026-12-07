@@ -58555,3 +58555,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009033e4	CAIStateGroup_CreatureTakeCover::Alloc	CAIStateGroup_CreatureTakeCover	unknown	undefined	0		0			discovered	function_partition							
 009034b5	CAIStateGroup_CreatureFindCover::Alloc	CAIStateGroup_CreatureFindCover	unknown	undefined	0		0			discovered	function_partition							
 009029a2	CAIStateGroup_HoverAttackUnlessTargetIsFleeing::Alloc	CAIStateGroup_HoverAttackUnlessTargetIsFleeing	unknown	undefined	0		0			discovered	function_partition							
+00901ffd	CAIStateGroup_MinionKidGroupTag::Alloc	CAIStateGroup_MinionKidGroupTag	unknown	undefined	0		0			discovered	function_partition							
+00900b01	CAIStateGroup_MinionReactToNoise::Alloc	CAIStateGroup_MinionReactToNoise	unknown	undefined	0		0			discovered	function_partition							
+008ff88e	CAIStateGroup_BirdFlyToFood::Alloc	CAIStateGroup_BirdFlyToFood	unknown	undefined	0		0			discovered	function_partition							
+00900ffa	CAIStateGroup_CreatureGoUnderground::Alloc	CAIStateGroup_CreatureGoUnderground	unknown	undefined	0		0			discovered	function_partition							
+00902466	CAIStateGroup_WorkAtSchool::Alloc	CAIStateGroup_WorkAtSchool	unknown	undefined	0		0			discovered	function_partition							
+0090248a	CAIStateGroup_TellStory::Alloc	CAIStateGroup_TellStory	unknown	undefined	0		0			discovered	function_partition							
+00902180	CAIStateGroup_MinionSitAtInn::Alloc	CAIStateGroup_MinionSitAtInn	unknown	undefined	0		0			discovered	function_partition							
+00902d95	CAIStateGroup_MinionSitOutside::Alloc	CAIStateGroup_MinionSitOutside	unknown	undefined	0		0			discovered	function_partition							
+00902c83	CAIStateGroup_EatAtTavern::Alloc	CAIStateGroup_EatAtTavern	unknown	undefined	0		0			discovered	function_partition							

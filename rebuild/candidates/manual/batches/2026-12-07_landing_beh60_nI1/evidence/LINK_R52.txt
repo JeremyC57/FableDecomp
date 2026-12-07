@@ -1,0 +1,5 @@
+== L_00902180 (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+008ff247.obj : error LNK2005: "public: __thiscall CAIStateGroup_MinionSitOnSeatBase::CAIStateGroup_MinionSitOnSeatBase(void)" (??0CAIStateGroup_MinionSitOnSeatBase@@QAE@XZ) already defined in 008fd56a.obj
+008ff271.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_MinionSitAtWork::Alloc(void)" (?Alloc@CAIStateGroup_MinionSitAtWork@@SIPAVCAIStateGroupBase@@XZ) already defined in 008fd56a.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 71

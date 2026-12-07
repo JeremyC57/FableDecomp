@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00900ffa   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00900ffa RELOCATION_MATCH CAIStateGroup_CreatureGoUnderground::?Alloc@CAIStateGroup_CreatureGoUnderground@@SIPAVCAIStateGroupBase@@XZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupCreatureGoUnderground_Alloc_00900ffa

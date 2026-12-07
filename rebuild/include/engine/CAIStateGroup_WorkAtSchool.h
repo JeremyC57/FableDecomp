@@ -24,6 +24,16 @@ protected:
     // (retail vftable slot 13 = 0x009425E0, `ret 8`; protected virtual). Needs FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS (the base declares the
     // slot). Declaration only; no layout or slot change.
     virtual void InitStateGroup(const CWorld& world, CThingAICreature& creature);   // slot 13 0x009425E0
+#ifdef FABLE_RETAIL_CAISTATEGROUP_WORKATSCHOOL_VIRTUAL_MODEL
+    // Opt-in (agent BEH60, 2026-12-07, rows 0x00902466 WorkAtSchool::Alloc / 0x0090248A TellStory::Alloc): declarations only, no layout change; needs
+    // FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS. The class's remaining overrides of retail vftable 0x0128BC08 (Ego_r.pdb + FableWin.pdb, protected virtual):
+    // slot 3 ?InitCreaturePosition@CAIStateGroup_WorkAtSchool@@MAE_NXZ 0x009429C0, slot 10 ?OnReplace@...@@MAEXXZ 0x00942C10, slot 11 ?IsRunnable@...@@MAE_NXZ
+    // 0x00942A00, slot 12 ?Update@...@@MAEXXZ 0x009432C0 (slot 13 InitStateGroup is the _INITSTATEGROUP opt-in above).
+    virtual bool InitCreaturePosition();                                 // slot 3  0x009429C0
+    virtual void OnReplace();                                            // slot 10 0x00942C10
+    virtual bool IsRunnable();                                           // slot 11 0x00942A00
+    virtual void Update();                                               // slot 12 0x009432C0
+#endif
 #endif
 };
 #else

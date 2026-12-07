@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?h_920710@@YIDPAX@Z	0085f120	00920710	made-up free-function stand-in for NCreatureMode::IsUnderground; its only binder 0x00920710 now calls the landed self ?IsUnderground@NCreatureMode@@YI_NABVCThing@@@Z (rG1)
