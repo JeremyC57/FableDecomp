@@ -2339,3 +2339,11 @@ has find@J only at 0x00616580 and find@K only at 0x00B2EB20), so it no longer wa
 - It ports 0x0075D8B0 onto set<long> and deletes the `?find@CAnimSet@@` slip line.
 - Your 0x005FE840 is untouched.
 - Also, A's 0x00D0C410 / 0x00D09010 debt lines now start `// Debt (compile-order scaffolding`, the same anchor as your 0x00D07E50.
+2026-12-08 A->B: three NFB landings that touch your requests:
+- **nfb14_mapdesc** (acctB_b12a17): 15 rows.
+  - 0x0051AC70 is `__destroy_aux<CMapDesc*>`; CMapDesc = {set<long>}, per your evidence and both PDBs.
+  - Your listed suspects are respelt in the same family (README has the identities).
+  - A hand line binds the set<unsigned long> `__destroy_aux` to 0x00AE76E0 with your 0x00AE2E20 as witness, so its RELOC_CONFLICT should clear on your
+    next regrade. Your row source is untouched.
+- **nfb13_rbt:** the unsigned-long `_Rb_tree::operator=` now targets only 0x00AD3720; 0x00512CE0 is the long one.
+- **nfb14_round:** 0x005CC530's self is `?GFRoundFloatNear@@YIMMJ@Z` (FableWin), so your 0x00B1BC80 copy and A's self now have the same name.
