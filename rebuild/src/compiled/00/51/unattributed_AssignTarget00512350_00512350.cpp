@@ -1,40 +1,39 @@
-// CClass_00512350::AssignTarget_00512350(CBaseObject*) -- routes the argument through a temporary CIntelligentPointer into the member pointer at +0x188
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00512350, oracle length 74 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  sub esp,8 ; push esi ; mov esi,ecx ; lea ecx,[esp+4] ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov eax,[esp+10h] ; push eax ; lea ecx,[esp+8] ; mov dword ptr [esp+8],offset CIntelligentPointer::`vftable' ; call SetPItem ; lea ecx,[esp+4] ; call GetPItem ; push eax ; lea ecx,[esi+0x188] ; call SetPItem ; lea ecx,[esp+4] ; call ~CBaseIntelligentPointer ; pop esi ; add esp,8 ; ret 4
-// A stack CIntelligentPointer (8 bytes: vtable 0x0123E7E0 from rtti-vtables.tsv + item; constructed by the
-// inlined default ctor over CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the argument
-// with SetPItem @ 0x00A01B90, read back with GetPItem @ 0x00A01B50 into the member pointer at
-// +0x188, and destroyed @ 0x00A01C10. The class comes from the manifest label when unique.
-// One of 13 bodies of this shape.
-class CBaseObject;
+// CThingAICreature::SetSpouseCreature(CThingAICreature*) -- assigns the SpouseCreature intelligent pointer from a CIntelligentPointer<CThingAICreature> temporary
+// Leaf: ?SetSpouseCreature@CThingAICreature@@QAEXPAV1@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00512350, 74 bytes, thiscall `ret 4` (out-of-line COMDAT of the inline member).
+// NFB11 run b12a12 (acctB_b12a12): name from Ego_r.pdb + FableWin.pdb (?AssignTarget_00512350@CClass_00512350... was a made-up AssignTarget class); B's 0x00502E90 already
+//   binds this spelling. The body is engine/CThingAICreature.h's FABLE_RETAIL_CTHINGAICREATURE_RELATIONS inline member (B's opt-in);
+//   retail keeps this out-of-line copy for the call sites it does not expand, so one member-pointer use makes VC7.1 emit it.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
+#define FABLE_RETAIL_CTHINGAICREATURE_WORKBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_RELATIONS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGBUILDING
+#include "fable_string.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingBuilding.h"
 
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
-    CBaseIntelligentPointer();             // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
-    void SetPItem(CBaseObject* item);      // 0x00A01B90
-public:
-    CBaseObject* GetPItem() const;   // 0x00A01B50
-};
-
-struct CIntelligentPointer : CBaseIntelligentPointer {
-    virtual void v00();
-    CIntelligentPointer() : CBaseIntelligentPointer() { }
-};
-
-struct CClass_00512350 {
-    unsigned char _pad[0x188];
-    CBaseIntelligentPointer m_target;      // +0x188
-    void AssignTarget_00512350(CBaseObject* thing);
-};
-
-void CClass_00512350::AssignTarget_00512350(CBaseObject* thing)
-{
-    CIntelligentPointer pointer;
-    pointer.SetPItem(thing);
-    m_target.SetPItem(pointer.GetPItem());
-}
+#ifdef _MSC_VER
+// As the landed 0x006C6990: the 18-byte CThingAICreature pointer constructor at 004d67e3 owns the 28-byte deleting destructor
+// ??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z at 004d6931 (vftable witness); both use the size profile, so the
+// default constructor is instantiated under optimize("s") before the setter first needs the vftable.
+#pragma optimize("s",on)
+#endif
+template<> inline CIntelligentPointer<CThingAICreature>::CIntelligentPointer() {}
+template CIntelligentPointer<CThingAICreature>::CIntelligentPointer();
+#ifdef _MSC_VER
+#pragma optimize("t",on)
+#endif
+// Emission helper: takes the member's address so the inline body is emitted out of line.
+void (CThingAICreature::*g_SetSpouseCreature)(CThingAICreature*) = &CThingAICreature::SetSpouseCreature;

@@ -1,0 +1,21 @@
+addr       parity           behav  name
+004ac4b0   RELOCATION_MATCH PASS   push_back
+00512210   RELOCATION_MATCH PASS   SetHomeBuilding
+00512260   RELOCATION_MATCH PASS   SetWorkBuilding
+005122b0   RELOCATION_MATCH PASS   SetFatherCreature
+00512300   RELOCATION_MATCH PASS   SetMotherCreature
+00512350   RELOCATION_MATCH PASS   SetSpouseCreature
+005131d0   RELOCATION_MATCH PASS   random_shuffle
+005143e0   MATCH            PASS   size
+0051b720   RELOCATION_MATCH PASS   ~map
+
+WINS: 9
+  004ac4b0 RELOCATION_MATCH std::list<CThingAICreature*, std::allocator<CThingAICreature*>>::?push_back@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXABQAVCThingAICreature@@@Z
+  00512210 RELOCATION_MATCH CThingAICreature::?SetHomeBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z
+  00512260 RELOCATION_MATCH CThingAICreature::?SetWorkBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z
+  005122b0 RELOCATION_MATCH CThingAICreature::?SetFatherCreature@CThingAICreature@@QAEXPAV1@@Z
+  00512300 RELOCATION_MATCH CThingAICreature::?SetMotherCreature@CThingAICreature@@QAEXPAV1@@Z
+  00512350 RELOCATION_MATCH CThingAICreature::?SetSpouseCreature@CThingAICreature@@QAEXPAV1@@Z
+  005131d0 RELOCATION_MATCH std::??$random_shuffle@PAPAVCThingAICreature@@@std@@YIXPAPAVCThingAICreature@@0@Z
+  005143e0 MATCH std::list<CThingAICreature*, std::allocator<CThingAICreature*>>::?size@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QBEIXZ
+  0051b720 RELOCATION_MATCH std::map<CThingBuilding*, std::list<CThingAICreature*>>::??1?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAE@XZ

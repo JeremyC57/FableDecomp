@@ -93293,7 +93293,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005143e0'
-        Module = 'CGuiControlTreePane'
+        Module = 'std::list<CThingAICreature*, std::allocator<CThingAICreature*>>'
         Source = '00/51/CGuiControlTreePane_SortTreeRecursively_005143e0.cpp'
         TestSource = '00/51/CGuiControlTreePane_SortTreeRecursively_005143e0_test.cpp'
         PassPattern = 'PASS_005143e0'
@@ -150837,7 +150837,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0051b720'
-        Module = 'CRetailTree_erase00519970'
+        Module = 'std::map<CThingBuilding*, std::list<CThingAICreature*>>'
         Source = '00/51/CRetailTreeerase00519970_CRetailTreeerase00519970_0051b720.cpp'
         TestSource = '00/51/CRetailTreeerase00519970_CRetailTreeerase00519970_0051b720_test.cpp'
         PassPattern = '0051b720_TEST PASS'
@@ -173974,35 +173974,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00512210'
-        Module = '_unattributed'
+        Module = 'CThingAICreature'
         Source = '00/51/unattributed_AssignTarget00512210_00512210.cpp'
         TestSource = '00/51/unattributed_AssignTarget00512210_00512210_test.cpp'
         PassPattern = '00512210_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00512260'
-        Module = '_unattributed'
+        Module = 'CThingAICreature'
         Source = '00/51/unattributed_AssignTarget00512260_00512260.cpp'
         TestSource = '00/51/unattributed_AssignTarget00512260_00512260_test.cpp'
         PassPattern = '00512260_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005122b0'
-        Module = '_unattributed'
+        Module = 'CThingAICreature'
         Source = '00/51/unattributed_AssignTarget005122b0_005122b0.cpp'
         TestSource = '00/51/unattributed_AssignTarget005122b0_005122b0_test.cpp'
         PassPattern = '005122b0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00512300'
-        Module = '_unattributed'
+        Module = 'CThingAICreature'
         Source = '00/51/unattributed_AssignTarget00512300_00512300.cpp'
         TestSource = '00/51/unattributed_AssignTarget00512300_00512300_test.cpp'
         PassPattern = '00512300_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00512350'
-        Module = '_unattributed'
+        Module = 'CThingAICreature'
         Source = '00/51/unattributed_AssignTarget00512350_00512350.cpp'
         TestSource = '00/51/unattributed_AssignTarget00512350_00512350_test.cpp'
         PassPattern = '00512350_TEST PASS'
@@ -334897,7 +334897,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ac4b0'
-        Module = 'std::list<CUnprovenElement_004ac4b0*>'
+        Module = 'std::list<CThingAICreature*, std::allocator<CThingAICreature*>>'
         Source = '00/4a/stdlistCUnprovenElement004ac4b0_pushback_004ac4b0.cpp'
         TestSource = '00/4a/stdlistCUnprovenElement004ac4b0_pushback_004ac4b0_test.cpp'
         PassPattern = '004ac4b0_TEST PASS'

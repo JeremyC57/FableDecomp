@@ -2021,3 +2021,5 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB11a12 run b12a12 (NFB11: account B acctB_b12a12)	naming	claimed	reverted before commit: post pk found NEQ gained copies of ??_G CIntelligentPointer<CThingAICreature> (speed form 30 B v retail size form 28 B at 0x004D6931) in 0x005122B0 / 0x00512300 / 0x00512350; back to NFB11 for the size-mode fix
 2026-12-08	A	NFB11b13 run b12b13 (NFB11: account B acctB_b12b13, 0x00B428E0 DisplayProgress binder port; rest held)	naming	done	agent NFB11 handed back run b12b13; coordinator lands it
 2026-12-08	B	0x00D24A40	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a13)
+2026-12-08	A	NFB11a12 run b12a12 (NFB11: account B acctB_b12a12, CThingAICreature setters + list / random_shuffle respells; size-form ??_G fix; R-NFB11-2)	naming	done	agent NFB11 handed back the fixed run b12a12; coordinator lands it
+2026-12-08	A	NFB11a12 run b12a12 (NFB11: account B acctB_b12a12)	naming	done	superseded by the fixed run b12a12 (next NFB11a12 line)

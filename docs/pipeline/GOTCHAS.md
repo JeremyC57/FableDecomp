@@ -735,3 +735,4 @@
   functions after their caller (templates are instantiated under the later pragma state).
   Tracer: pending/2026-12-08_b_authoring/00ee91e0/binl/tr.sh. It hooks c2.dll 13.10.3077 at 0x107284A3 / 0x107284BA (budget), 0x1078CFD5 (heuristic),
   0x1078D601 (accept), and 0x107284CC / 0x1078CFE2 (reject).
+- (coordinator, 2026-12-08) land_check's claim check keys "newest" by (account, full item text), not by tag: a status line for a claim (claimed again, reverted, done) must repeat the earlier line's item text exactly, or the older line stays open and pre FAILs `holds: claim X is still claimed`.

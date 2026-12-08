@@ -4629,7 +4629,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ac2c0	GetPBestThing	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,CFilter_Bind2<std::binary_compose<std::logical_or<bool>,CThingFilter_HasTC,CThingFilter_HasTC>,CThingFilter_In2DRange> *,CThingCompare_Nearest *,CThing * *	1	yes	accepted									
 004ac380	insert_unique	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
 004ac480	sub_004ac480	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-004ac4b0	LinkedList_AppendNode	_global	unknown	undefined	0		0	yes	accepted									
+004ac4b0	push_back	std::list<CThingAICreature*, std::allocator<CThingAICreature*>>	unknown	undefined	0		0	yes	accepted									
 004ac4e0	~CRetailTree_erase004aa650	CRetailTree_erase004aa650	unknown	undefined	0		0	yes	accepted									
 004ac530	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
 004ac610	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
@@ -8510,11 +8510,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005120c0	~CCountedPointer	CCountedPointer<CRegionConnectionNode>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_005120c0.cpp
 00512120	erase	std::list<C2DLineF,std::allocator<C2DLineF> >	unknown	undefined	0		0	yes	accepted									
 005121e0	GetTarget_005121e0	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-00512210	AssignTarget_00512210	_unattributed	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
-00512260	AssignTarget_00512260	_unattributed	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
-005122b0	AssignTarget_005122b0	_unattributed	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
-00512300	AssignTarget_00512300	_unattributed	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
-00512350	AssignTarget_00512350	_unattributed	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+00512210	SetHomeBuilding	CThingAICreature	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+00512260	SetWorkBuilding	CThingAICreature	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+005122b0	SetFatherCreature	CThingAICreature	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+00512300	SetMotherCreature	CThingAICreature	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+00512350	SetSpouseCreature	CThingAICreature	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 005123a0	uninitialized_fill_n<unsigned short *, unsigned int, unsigned short>	std	__thiscall	ushort *	4	vector<unsigned_short,std::allocator<unsigned_short>_> *,ushort *,uint,ushort *	1	yes	accepted									
 00512410	operator()	CIsHouseLargerThan	__thiscall	bool	3	CIsHouseLargerThan *,CThingBuilding *,CThingBuilding *	1	yes	accepted									
 00512630	vector	std::vector<long,std::allocator<long> >	unknown	undefined	0		0	yes	accepted									
@@ -8540,7 +8540,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00512fe0	GetSubDef<CVillagePeopleDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAICreatureWillPowerIndicatorDef_const_> *	1	yes	accepted									
 005130a0	GetSubDef<CShopDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAICreatureWillPowerIndicatorDef_const_> *	1	yes	accepted									
 00513160	GetDef<CThingCreatureDef>	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,long,CDefPointer<CThingPhysicalSwitchDef_const_> *	1	yes	accepted									
-005131d0	PopulateRegionWithVillagers_RandChance	_global	unknown	undefined	0		0	yes	accepted									
+005131d0	random_shuffle	std	unknown	undefined	0		0	yes	accepted									
 00513210	random_shuffle<CThingBuilding**,RandFunc>	std	unknown	undefined	0		0	yes	accepted									
 00513270	random_shuffle<CThingAICreature**,RandFunc>	std	unknown	undefined	0		0	yes	accepted									
 00513300	_M_copy	std::_Rb_tree<CCharString,CCharString,std::_Identity<CCharString>,std::less<CCharString>,std::allocator<CCharString> >	unknown	undefined	0		0	yes	accepted									
@@ -8575,7 +8575,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005142e0	StdList_Dtor_005142e0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CActiveFile_OnReadFinished_005142e0.cpp
 00514300	StdList_Ctor_00514300	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\global_DListInit0xc_00514300.cpp
 00514350	vector	std::vector	unknown	undefined	0		0	yes	accepted									
-005143e0	SortTreeRecursively	CGuiControlTreePane	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CGuiControlTreePane_SortTreeRecursively_005143e0.cpp
+005143e0	size	std::list<CThingAICreature*, std::allocator<CThingAICreature*>>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CGuiControlTreePane_SortTreeRecursively_005143e0.cpp
 00514400	set	std::set	unknown	undefined	0		0	yes	accepted									
 00514520	_Rb_tree	std::_Rb_tree<CUnprovenKey_00514520,CUnprovenValue_00514520,CUnprovenKeyOfValue_00514520,std::less<CUnprovenKey_00514520>,std::allocator<CUnprovenValue_00514520> >	unknown	undefined	0		0	yes	accepted									
 005145e0	_Rb_tree	std::_Rb_tree<CUnprovenKey_00510da0,CUnprovenValue_00510da0,CUnprovenKeyOfValue_00510da0,std::less<CUnprovenKey_00510da0>,std::allocator<CUnprovenValue_00510da0> >	unknown	undefined	0		0	yes	accepted									
@@ -8743,7 +8743,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0051b560	DeallocateUnusedMemory	CArray<CMapInfo>	__thiscall	void	1	CArray<std::pair<unsigned_long,CDefClassBase::CSubDefInfo>_> *	1	yes	accepted									
 0051b620	PushBackEmpty	std::vector<CLevelLoader::CObject::CLevelFiles,std::allocator<CLevelLoader::CObject::CLevelFiles> >	__thiscall	void	1	CTCActionUseBuyHouse *	1	yes	accepted									
 0051b6e0	map	std::map<long, long, std::less<long>, std::allocator<std::pair<long const, long>>>	unknown	undefined	0		0	yes	accepted									
-0051b720	~CRetailTree_erase00519970	CRetailTree_erase00519970	unknown	undefined	0		0	yes	accepted									
+0051b720	~map	std::map<CThingBuilding*, std::list<CThingAICreature*>>	unknown	undefined	0		0	yes	accepted									
 0051b770	resize	std::vector<CMapInfo, std::allocator<CMapInfo>>	__thiscall	void	3	vector<CTCInventoryMap::CUIMiniMapMarker,std::allocator<CTCInventoryMap::CUIMiniMapMarker>_> *,uint,CUIMiniMapMarker	1	yes	accepted									
 0051b880	erase	std::_Rb_tree<CThingBuilding *, std::pair<CThingBuilding *const, std::list<CThingAICreature *, std::allocator<CThingAICreature *>>>, std::_Select1st<std::pair<CThingBuilding *const, std::list<CThingAICreature *, std::allocator<CThingAICreature *>>>>, std::less<CThingBuilding *>, std::allocator<std::pair<CThingBuilding *const, std::list<CThingAICreature *, std::allocator<CThingAICreature *>>>>>	unknown	undefined	0		0			discovered	gapscan							
 0051b940	ConvertPreviousUnknownVersionUp	CReplaceSerialise	unknown	undefined	0		0	yes	accepted									
