@@ -117,6 +117,35 @@ private:
  long GetNodeMemSize(CNodeHeader* node);                                // 0x00BF2950
  long GetTreeMemSize(CNodeHeader* node);                                // 0x00BF2980
 #endif
+#ifdef FABLE_RETAIL_CENGINETREEFILER_KEYWALK
+ // Opt-in (B12B run 17, row 0x00BF32B0 ReleaseResources): FableWin.pdb ?NextKey@CEngineTreeFilerBase@@QAEKK@Z (0x02EEFFD0) and
+ // ?FirstKey@CEngineTreeFilerBase@@QAEKXZ (0x02EF0070), public. Retail keeps unreferenced out-of-line copies 0x00BF31D0 (NextKey) and
+ // 0x00BF3210 (FirstKey, the same walk started at BaseNode) and expands both in ReleaseResources: header inlines. NextKey steps to
+ // the first child, else the next sibling, else the parent's next sibling, until it reaches a leaf; 0 when the walk ends.
+public:
+ unsigned long NextKey(unsigned long id)
+ {
+  if (id == 0)
+   return 0;
+  CNodeHeader* node = (CNodeHeader*)id;
+  for (;;) {
+   if (node->ChildListHead)
+    node = node->ChildListHead;
+   else if (node->NextSibling)
+    node = node->NextSibling;
+   else if (node->Parent && node->Parent->NextSibling)
+    node = node->Parent->NextSibling;
+   else
+    return 0;
+   if (node->IsLeaf)
+    return (unsigned long)node;
+  }
+ }
+ unsigned long FirstKey()
+ {
+  return NextKey((unsigned long)BaseNode);
+ }
+#endif
 #endif
 };
 #ifdef FABLE_RETAIL_CENGINETREEFILER_INLINES
