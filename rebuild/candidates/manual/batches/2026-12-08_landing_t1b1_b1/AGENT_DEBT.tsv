@@ -1,0 +1,4 @@
+address	debt
+00f0b810	Inferred scaffolding: the leading `if (false) Game->IsRegionLoaded(QuestSucceeded ? CCharString("") : CCharString(""));` (the 0x00DA0230 dead conditional-temporary idiom) reproduces retail's dead entry flag store; the statement the optimiser removed is unknown -- redo when the retail spelling is found
+00d6c3a0	Inferred: the empty `if (CurrentBandits == 0) { if (IsActiveThreadTerminating()) return; }` arm -- only the terminate check survives in retail (0x00D6C3B9); the guarded statement is unknown
+00df4490	Inferred: `if (MissionFailed) { term } else { term }` -- both arms keep only their terminate checks; the original per-arm statements are unknown

@@ -1,0 +1,12 @@
+address	class	verdict	reason	headers
+00d0ebc0	NScript::CQ_BanditCampBossBattleScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+00d3c840	NScript::CQ_GuildTrainingScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+00df4490	NScript::CQ_TentacleKrakenBossFightScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/CQ_TentacleKrakenBossFightScript.h
+00e2b9d0	NScript::CV_AmbushScamScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+00e2e800	NScript::CV_AmbushScamScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf; plain-inline ~CScriptThing / MsgIsKilledBy after the header (0x00ED9790 recipe), no pragmas	-
+00e6a940	NScript::CV_ChapelOfEvilScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+00e7f140	NScript::CV_FishingCompetitionScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/NScript_CV_FishingCompetitionScript.h
+00ec4130	NScript::CV_RockTrollFirstEncounterScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+00edc5a0	NScript::CV_TempleOfLightScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf; identity FableWin.pdb only (one PDB, used as proven per the 2026-11-30 rule); bytes identical to 0x00E6A940	-
+00f0b810	NScript::CQ_AmbushTradersScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf; Inferred scaffolding: dead `if (false)` conditional-temporary statement (0x00DA0230 form) reproduces the entry flag store; callee 0x00F0B890 CheckForValidRegion not in reloc_bindings but bound as a landed self symbol (self_symbols.tsv)	engine/CQ_AmbushTradersScript.h
+00f0ba50	NScript::CQ_AmbushTradersScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/CQ_AmbushTradersScript.h

@@ -37,6 +37,10 @@ public:
     bool DoorManAttackedByHero;                                          // +0x99
     bool DoorManHasBribe;                                                // +0x9a
     bool DoorManComplete;                                                // +0x9b
+#ifdef FABLE_RETAIL_CV_SINGINGSTONESSCRIPT_WATCHFORSPOKENTODEMONDOORS
+    // Agent T1B1 (tier 1b): Ego_r.pdb + FableWin.pdb ?WatchForSpokenToDemonDoors@CV_SingingStonesScript@NScript@@QAEXXZ. Declaration only.
+    void WatchForSpokenToDemonDoors();                                   // 0x00ED13B0
+#endif
     class CSingingStone;                                                 // Alloc 0x00ED1420
     class CManWithDoorName : public CEntityScriptBase {
     public:

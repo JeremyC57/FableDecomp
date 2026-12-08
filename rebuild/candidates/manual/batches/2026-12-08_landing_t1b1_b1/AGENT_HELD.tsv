@@ -1,0 +1,4 @@
+address	class	name	status	reason
+00d720e0	NScript::CQ_HangingTreeGoodScript::CHTG_Audience	Alloc	HELD	needs the 0x00D72160 ctor respell (NAME_FIXES.tsv); the in-class form is otherwise the b1 Allocs' (header opt-in would be the CHTG_Executioner pattern)
+0052ad00	CThingMarker	Alloc	HELD	R1 inline ctor: vftable gate BAD in BEH8/BEH9 grades (header models 5 of the CThing slots); needs the full CThing virtual model (beh10_rsA b3 ruling 1). Not regraded
+00e200b0	NScript::CQR_EscortTraderScript	WatchForTraderDead	HELD	three attempts DIFFer only in the inline-~CScriptThing split: retail expands the dtor at the loop exit and the killed exits (zero in edi) and calls 0x004AA840 at the not-alive exit; plain inline = 185 bytes (never expanded), FABLE_FORCEINLINE = 320, FORCEINLINE + inline_depth(0) region = 350. Sources and diff: held/00e200b0_attempt*.cpp, held/00e200b0_attempt2.diff

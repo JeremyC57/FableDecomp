@@ -148,5 +148,34 @@ protected:
 };
 }
 #endif
+#ifdef FABLE_RETAIL_CQ_ENDGAMEFOCALSITESSCRIPT_CPERMANENTBARRIER_ALLOC_INCLASS
+// Opt-in (agent T1B1, 2026-12-08, row 0x00D2D730): the nested entity CPermanentBarrier (Ego_r.pdb CPermanentBarrier: CEntityScriptBase 0x14,
+// ParentClass +0x14 (CQ_EndGameFocalSitesScript*), PMasterData +0x18, particle_effectVector +0x1c, MyMarkerVector +0x28 (Dinkumware 16 bytes
+// there, STLport 12 here), retail 0x34 = the Alloc's push 34h). Alloc defined in the class (NESTED_ALLOC_FORM.md: FableWin.pdb marks every
+// nested entity-script Alloc inline), so a row taking its address emits it pick-any:
+// ?Alloc@CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+// (Ego_r.pdb + FableWin.pdb). The ctor is the landed row 0x00D2D7B0's
+// ??0CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z. Virtuals: FableWin.pdb
+// ?GetParentScript@..@@UBEPAVCScriptBase@@XZ (public), ?Init@..@@EAEXXZ and Ego_r.pdb + FableWin.pdb ?Main@..@@EAEXXZ (private).
+// Declarations and the in-class Alloc only.
+#include "stlport/fable_containers.h"
+namespace NScript {
+class CQ_EndGameFocalSitesScript::CPermanentBarrier : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_EndGameFocalSitesScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CPermanentBarrier(parent, data, me)); }
+    CPermanentBarrier(CQ_EndGameFocalSitesScript& parent, CScriptDataBase* data, const CScriptThing& me);   // 0x00D2D7B0
+    virtual CScriptBase* GetParentScript() const;
+private:
+    virtual void Main();
+    virtual void Init();
+protected:
+    CQ_EndGameFocalSitesScript* ParentClass;                             // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+    std::vector<CScriptThing> particle_effectVector;                     // +0x1c
+    std::vector<CScriptThing> MyMarkerVector;                            // +0x28
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_EndGameFocalSitesScript::CPermanentBarrier) == 0x34);
+#endif
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_ENDGAMEFOCALSITESSCRIPT_H

@@ -24,7 +24,17 @@ class CScriptDataBase;
 namespace NScript {
 class CV_FisticuffsClubScript::CFisticuffsMember : public CEntityScriptBase {
 public:
+#ifdef FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CFISTICUFFSMEMBER_ALLOC_INCLASS
+    // Opt-in (agent T1B1, 2026-12-08, row 0x00E838A0; NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested entity-script Alloc inline):
+    // ?Alloc@CFisticuffsMember@CV_FisticuffsClubScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+    // (Ego_r.pdb + FableWin.pdb) defined in the class, so a row taking its address emits it pick-any, and the ctor the landed row 0x00E83920
+    // defines, ??0CFisticuffsMember@CV_FisticuffsClubScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z (declaration). The #else
+    // line is the unchanged default. No layout change.
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CFisticuffsMember(parent, data, me)); }
+    CFisticuffsMember(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me);   // 0x00E83920
+#else
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FisticuffsClubScript&, CScriptDataBase*, const CScriptThing&);
+#endif
     virtual CScriptBase* GetParentScript() const;                        // 0x00E83980 (slot 3)
 protected:
     CV_FisticuffsClubScript* ParentClass;                                // +0x14
@@ -40,8 +50,8 @@ private:
     virtual void Main();                                                 // 0x00E84B80
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_FisticuffsClubScript) == 0xc8);
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_FisticuffsClubScript::CFisticuffsMember) == 0x30);
+FABLE_STATIC_ASSERT_AT(43, sizeof(NScript::CV_FisticuffsClubScript) == 0xc8);
+FABLE_STATIC_ASSERT_AT(44, sizeof(NScript::CV_FisticuffsClubScript::CFisticuffsMember) == 0x30);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CV_FISTICUFFSCLUBSCRIPT_H

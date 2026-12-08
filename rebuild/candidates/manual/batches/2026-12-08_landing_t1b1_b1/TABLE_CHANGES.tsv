@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?buttocks@?1??Bum@CEmptyScript@NScript@@QAEXXZ@4_NA	0143e960	00eee8b0	the function-local static bool `buttocks` of CEmptyScript::Bum (Ego_r.pdb + FableWin.pdb S_LDATA32 in Bum's S_GPROC32 scope); retail .bss 0x0143E960, read and cleared only by 0x00EEE8B0; no table line at this target

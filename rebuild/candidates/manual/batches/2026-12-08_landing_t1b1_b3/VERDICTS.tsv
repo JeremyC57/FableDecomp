@@ -1,0 +1,13 @@
+address	class	verdict	reason	headers
+00d013a0	NScript::CQ_BanditCampScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+00d16fd0	NScript::CQ_BountyHuntScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/CQ_BountyHuntScript.h
+00d26ba0	NScript::CQ_DragonBossFightScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf; store order (flag clears before the fly-by count) is the matching lever; callee 0x00D26CC0 SpawnMinions / 0x00D26E60 SpawnSummoners not in reloc_bindings but bound as a landed self symbol (self_symbols.tsv)	-
+00d6c3a0	NScript::CQ_HangingTreeEvilScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf; Inferred: empty `if (CurrentBandits == 0)` arm (only its terminate check survives)	engine/CQ_HangingTreeEvilScript.h
+00d74d30	NScript::CQ_HangingTreeGoodScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+00e39650	NScript::CV_AssassinAttacksScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf; QuestComplete assigned in the wait condition (retail stores before testing)	engine/CV_AssassinAttacksScript.h
+00e50150	NScript::CV_BeardyBaldyScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf; EClothingCoversArea enumerators in the Ego_r/FableWin spelling (see NAME_FIXES 0x00893C00)	-
+00e50210	NScript::CV_BeardyBaldyScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf; EClothingCoversArea enumerators in the Ego_r/FableWin spelling (see NAME_FIXES 0x00893C00)	-
+00e502e0	NScript::CV_BeardyBaldyScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf; EClothingCoversArea enumerators in the Ego_r/FableWin spelling (see NAME_FIXES 0x00893C00)	-
+00f03330	NScript::CQ_AmbushTradersScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+00f0ee90	NScript::CQ_AmbushTradersScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+00e200b0	NScript::CQR_EscortTraderScript	HELD	three attempts DIFFer on the inline ~CScriptThing split (see HELD.tsv, held/00e200b0_*)	-

@@ -1051,6 +1051,7 @@ T3	signature	CCombatActionBase	1	2	engine/CCombatActionBase.h	00857f30
 T3	signature	CCombatAction_GenericResponseToDrain	1	1	engine/CCombatAction_GenericResponseToDrain.h	0066a690
 T3	signature	CCombatAction_GenericResponseToExplosion	1	1	engine/CCombatAction_GenericResponseToExplosion.h	0066a5b0
 T3	signature	CCombatAction_GenericStrikeResponseBase	1	1	engine/CCombatAction_GenericStrikeResponseBase.h	008678b0
+T3	signature	CCombatAction_StabThing	1	1	engine/CCombatAction_StabThing.h	0087fdf0
 T3	signature	CCombatAction_WillEnflameInto	1	1	engine/CCombatAction_WillEnflameInto.h	009567f0
 T3	signature	CComponent	1	1		00530260
 T3	signature	CCompositeBlendDesc	1	1	engine/CCompositeBlendDesc.h	006caba0
@@ -1214,6 +1215,7 @@ T3	signature	CTCRegionDisplay	1	1	engine/CTCRegionDisplay.h	00639b70
 T3	signature	CTCScriptedControl	1	1	engine/CTCScriptedControl.h	00712c20
 T3	signature	CTCShapeManager	1	1	engine/CTCShapeManager.h	00760870
 T3	signature	CTCSpecialAbilities	1	1	engine/CTCSpecialAbilities.h	0072ac90
+T3	signature	CTCStealth	1	1	engine/CTCStealth.h	00747790
 T3	signature	CTCTalk	1	2	engine/CTCTalk.h	006e3180
 T3	signature	CTCTavernGameCoinBase	1	1	engine/CTCTavernGameCoinBase.h	008efa00
 T3	signature	CTCTextureDecal	1	1		0070a3e0

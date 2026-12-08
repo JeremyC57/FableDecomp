@@ -21,9 +21,13 @@ public:
     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game); // 0x00EEE940
     virtual void RegisterMain();                            // slot 1  0x00EEE760
     virtual void Main();                                    // slot 2  0x00EEE800
+#ifdef FABLE_RETAIL_CEMPTYSCRIPT_BUM
+    // Agent T1B1 (tier 1b): Ego_r.pdb + FableWin.pdb ?Bum@CEmptyScript@NScript@@QAEXXZ. Declaration only.
+    void Bum();                                             // 0x00EEE8B0
+#endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CEmptyScript) == 0x48);
+FABLE_STATIC_ASSERT_AT(26, sizeof(NScript::CEmptyScript) == 0x48);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CEMPTYSCRIPT_H

@@ -30,6 +30,10 @@ public:
     virtual void Init();                                                 // 0x00DF4130
     void DoMission();                                                    // 0x00DF4E00
     void WatchForLeaving();                                              // 0x00DF4F80
+#ifdef FABLE_RETAIL_CQ_TENTACLEKRAKENBOSSFIGHTSCRIPT_WATCHFORTERMINATION
+    // Agent T1B1 (tier 1b): Ego_r.pdb + FableWin.pdb ?WatchForTermination@CQ_TentacleKrakenBossFightScript@NScript@@QAEXXZ. Declaration only.
+    void WatchForTermination();                                           // 0x00DF4490
+#endif
 #ifdef FABLE_RETAIL_KRAKEN_PHASE_ONE_PASS31
     // Inferred: FableWin marks PhaseOne inline in register_scripts.obj.
     void PhaseOne()
@@ -118,6 +122,6 @@ public:
     class CM_Experience;                                                 // Alloc 0x00DF4820
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_TentacleKrakenBossFightScript) == 0x58);
+FABLE_STATIC_ASSERT_AT(121, sizeof(NScript::CQ_TentacleKrakenBossFightScript) == 0x58);
 #endif
 #endif

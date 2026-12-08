@@ -85,6 +85,54 @@ public:
         long MyHealthBarID;                                              // +0x38
     };
 #endif
+#ifdef FABLE_RETAIL_CV_BODYGUARDSCRIPT_HENCHMAN_ALLOC_INCLASS
+    // Opt-in (agent T1B1, 2026-12-08, rows 0x00E5F1C0 / 0x00E5F5C0 / 0x00E5F800): the three henchman-comment entity scripts (Ego_r.pdb, 44 bytes
+    // each: CEntityScriptBase 0x14, ParentClass +0x14 (CV_BodyGuardScript*), PMasterData +0x18, HenchmanVector +0x1c, Dinkumware's 16-byte vector
+    // there, STLport 12 here: retail 0x28, the Allocs' push 28h). Alloc defined in the class (NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested
+    // entity-script Alloc inline; Ego_r.pdb + FableWin.pdb ?Alloc@<C>@CV_BodyGuardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z),
+    // so a row taking its address emits it pick-any. Ctors: the landed rows' ??0<C>@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z.
+    // Virtuals: FableWin.pdb ?GetParentScript@<C>@..@@UBEPAVCScriptBase@@XZ (public), ?Init@<C>@..@@EAEXXZ, Ego_r.pdb + FableWin.pdb ?Main@<C>@..@@EAEXXZ
+    // (private). Declarations and the in-class Allocs only.
+    class CHenchmanComment : public CEntityScriptBase {
+    public:
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CHenchmanComment(parent, data, me)); } // 0x00E5F1C0
+        CHenchmanComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me); // 0x00E5F240
+        virtual CScriptBase* GetParentScript() const;
+    private:
+        virtual void Main();
+        virtual void Init();
+    protected:
+        CV_BodyGuardScript* ParentClass;                                 // +0x14
+        CQ_SunnyvaleMasterData* PMasterData;                             // +0x18
+        std::vector<CScriptThing> HenchmanVector;                        // +0x1c
+    };
+    class CHenchmanRegionEntranceComment : public CEntityScriptBase {
+    public:
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CHenchmanRegionEntranceComment(parent, data, me)); } // 0x00E5F5C0
+        CHenchmanRegionEntranceComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me); // 0x00E5F640
+        virtual CScriptBase* GetParentScript() const;
+    private:
+        virtual void Main();
+        virtual void Init();
+    protected:
+        CV_BodyGuardScript* ParentClass;                                 // +0x14
+        CQ_SunnyvaleMasterData* PMasterData;                             // +0x18
+        std::vector<CScriptThing> HenchmanVector;                        // +0x1c
+    };
+    class CHenchmanRegionExitComment : public CEntityScriptBase {
+    public:
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CHenchmanRegionExitComment(parent, data, me)); } // 0x00E5F800
+        CHenchmanRegionExitComment(CV_BodyGuardScript& parent, CScriptDataBase* data, const CScriptThing& me); // 0x00E5F880
+        virtual CScriptBase* GetParentScript() const;
+    private:
+        virtual void Main();
+        virtual void Init();
+    protected:
+        CV_BodyGuardScript* ParentClass;                                 // +0x14
+        CQ_SunnyvaleMasterData* PMasterData;                             // +0x18
+        std::vector<CScriptThing> HenchmanVector;                        // +0x1c
+    };
+#endif
 };
 }
 FABLE_STATIC_ASSERT_AT(82, sizeof(NScript::CV_BodyGuardScript)==0x94);

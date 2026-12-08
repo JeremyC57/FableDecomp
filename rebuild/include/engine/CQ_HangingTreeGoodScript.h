@@ -47,7 +47,11 @@ public:
     class CHTG_AmbushPointRear : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };    // 0x00D6FF30
     class CHTG_AmbushPointCond : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };    // 0x00D6FE50
     class CHTG_AmbushPointBackup : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };  // 0x00D70010
+#ifdef FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_EXECUTIONER_ALLOC_INCLASS
+    class CHTG_Executioner;                                              // defined below (agent T1B1 opt-in)
+#else
     class CHTG_Executioner : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };        // 0x00D731A0
+#endif
     class CHTG_Audience : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };           // 0x00D720E0
     class CHTG_Boss : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };               // 0x00D724D0
     class CHTG_FreedomFighter : public CEntityScriptBase { public: static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript&,CScriptDataBase*,const CScriptThing&); };     // 0x00D700E0
@@ -118,5 +122,31 @@ protected:
 };
 }
 FABLE_STATIC_ASSERT_AT(111, sizeof(NScript::CQ_HangingTreeGoodScript::CHTG_Guard)==0x1c);
+#endif
+#if defined(FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT) && defined(FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_EXECUTIONER_ALLOC_INCLASS)
+// Opt-in (agent T1B1, 2026-12-08, row 0x00D731A0): the full CHTG_Executioner entity (needs FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT). Ego_r.pdb
+// layout (struct_layouts_egor.tsv CHTG_Executioner, 44 bytes): CEntityScriptBase 0x14, ParentClass +0x14 (CQ_HangingTreeGoodScript*), PMasterData
+// +0x18, AudienceMembers +0x1c (Dinkumware 16-byte vector there, STLport 12 here: retail 0x28, the Alloc's push 28h). Alloc defined in the class
+// (NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested entity-script Alloc inline; Ego_r.pdb + FableWin.pdb
+// ?Alloc@CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z),
+// so a row taking its address emits it pick-any. Ctor: the landed row 0x00D73220's
+// ??0CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z. Virtuals: FableWin.pdb
+// ?GetParentScript@..@@UBEPAVCScriptBase@@XZ (public); Ego_r.pdb + FableWin.pdb ?Main / ?Init / ?OnPredicateFail@..@@EAEXXZ (private).
+namespace NScript {
+class CQ_HangingTreeGoodScript::CHTG_Executioner : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CHTG_Executioner(parent, data, me)); } // 0x00D731A0
+    CHTG_Executioner(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me); // 0x00D73220
+    virtual CScriptBase* GetParentScript() const;
+private:
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPredicateFail();
+protected:
+    CQ_HangingTreeGoodScript* ParentClass;                               // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+    std::vector<CScriptThing> AudienceMembers;                           // +0x1c
+};
+}
 #endif
 #endif

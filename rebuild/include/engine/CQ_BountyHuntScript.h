@@ -32,6 +32,10 @@ public:
     virtual void Init();
     virtual void OnPersist(CPersistContext&);
     void SpawnBanditGangGrunts(CCharString spawnName);
+#ifdef FABLE_RETAIL_CQ_BOUNTYHUNTSCRIPT_WATCHFORDECAPITATION
+    // Agent T1B1 (tier 1b): Ego_r.pdb + FableWin.pdb ?WatchForDecapitation@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z. Declaration only.
+    void WatchForDecapitation(CScriptThing);                              // 0x00D16FD0
+#endif
 #ifdef FABLE_RETAIL_CQ_BOUNTYHUNTSCRIPT_GANGDEPUTY2
     void WatchForDeputy2GruntsKilled();                                  // 0x00D19AF0
     class CBH_GangDeputy2;                                               // Alloc 0x00D161A0

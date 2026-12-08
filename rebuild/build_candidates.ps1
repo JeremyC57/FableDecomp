@@ -411899,6 +411899,251 @@ $catalog = @(
         TestSource = '00/6a/CThingPlayerCreature_SetPlayerCreatureActionForMelee_006aa720_test.cpp'
         PassPattern = '006aa720_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00ed13b0'
+        Module = 'NScript::CV_SingingStonesScript'
+        Source = '00/ed/NScriptCVSingingStonesScript_WatchForSpokenToDemonDoors_00ed13b0.cpp'
+        TestSource = '00/ed/NScriptCVSingingStonesScript_WatchForSpokenToDemonDoors_00ed13b0_test.cpp'
+        PassPattern = '00ed13b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e9c850'
+        Module = 'NScript::CV_IntroductionToTrophiesScript'
+        Source = '00/e9/NScriptCVIntroductionToTrophiesScript_WatchForQuestComplete_00e9c850.cpp'
+        TestSource = '00/e9/NScriptCVIntroductionToTrophiesScript_WatchForQuestComplete_00e9c850_test.cpp'
+        PassPattern = '00e9c850_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00eee8b0'
+        Module = 'NScript::CEmptyScript'
+        Source = '00/ee/NScriptCEmptyScript_Bum_00eee8b0.cpp'
+        TestSource = '00/ee/NScriptCEmptyScript_Bum_00eee8b0_test.cpp'
+        PassPattern = '00eee8b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f032c0'
+        Module = 'NScript::CQ_AmbushTradersScript'
+        Source = '00/f0/NScriptCQAmbushTradersScript_WatchForHeroDeath_00f032c0.cpp'
+        TestSource = '00/f0/NScriptCQAmbushTradersScript_WatchForHeroDeath_00f032c0_test.cpp'
+        PassPattern = '00f032c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d2d730'
+        Module = 'NScript::CQ_EndGameFocalSitesScript::CPermanentBarrier'
+        Source = '00/d2/NScriptCQEndGameFocalSitesScriptCPermanentBarrier_Alloc_00d2d730.cpp'
+        TestSource = '00/d2/NScriptCQEndGameFocalSitesScriptCPermanentBarrier_Alloc_00d2d730_test.cpp'
+        PassPattern = '00d2d730_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d731a0'
+        Module = 'NScript::CQ_HangingTreeGoodScript::CHTG_Executioner'
+        Source = '00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_Alloc_00d731a0.cpp'
+        TestSource = '00/d7/NScriptCQHangingTreeGoodScriptCHTGExecutioner_Alloc_00d731a0_test.cpp'
+        PassPattern = '00d731a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00def620'
+        Module = 'NScript::CQ_SecretPassageScript::CSP_UndeadTrigger'
+        Source = '00/de/NScriptCQSecretPassageScriptCSPUndeadTrigger_Alloc_00def620.cpp'
+        TestSource = '00/de/NScriptCQSecretPassageScriptCSPUndeadTrigger_Alloc_00def620_test.cpp'
+        PassPattern = '00def620_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e5f1c0'
+        Module = 'NScript::CV_BodyGuardScript::CHenchmanComment'
+        Source = '00/e5/NScriptCVBodyGuardScriptCHenchmanComment_Alloc_00e5f1c0.cpp'
+        TestSource = '00/e5/NScriptCVBodyGuardScriptCHenchmanComment_Alloc_00e5f1c0_test.cpp'
+        PassPattern = '00e5f1c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e5f5c0'
+        Module = 'NScript::CV_BodyGuardScript::CHenchmanRegionEntranceComment'
+        Source = '00/e5/NScriptCVBodyGuardScriptCHenchmanRegionEntranceComment_Alloc_00e5f5c0.cpp'
+        TestSource = '00/e5/NScriptCVBodyGuardScriptCHenchmanRegionEntranceComment_Alloc_00e5f5c0_test.cpp'
+        PassPattern = '00e5f5c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e5f800'
+        Module = 'NScript::CV_BodyGuardScript::CHenchmanRegionExitComment'
+        Source = '00/e5/NScriptCVBodyGuardScriptCHenchmanRegionExitComment_Alloc_00e5f800.cpp'
+        TestSource = '00/e5/NScriptCVBodyGuardScriptCHenchmanRegionExitComment_Alloc_00e5f800_test.cpp'
+        PassPattern = '00e5f800_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e7eef0'
+        Module = 'NScript::CV_FishingCompetitionScript::CFishCompOrganiser'
+        Source = '00/e7/NScriptCVFishingCompetitionScriptCFishCompOrganiser_Alloc_00e7eef0.cpp'
+        TestSource = '00/e7/NScriptCVFishingCompetitionScriptCFishCompOrganiser_Alloc_00e7eef0_test.cpp'
+        PassPattern = '00e7eef0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e838a0'
+        Module = 'NScript::CV_FisticuffsClubScript::CFisticuffsMember'
+        Source = '00/e8/NScriptCVFisticuffsClubScriptCFisticuffsMember_Alloc_00e838a0.cpp'
+        TestSource = '00/e8/NScriptCVFisticuffsClubScriptCFisticuffsMember_Alloc_00e838a0_test.cpp'
+        PassPattern = '00e838a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ed7cd0'
+        Module = 'NScript::CV_TalentlessBardScript::CTB_Bard'
+        Source = '00/ed/NScriptCVTalentlessBardScriptCTBBard_Alloc_00ed7cd0.cpp'
+        TestSource = '00/ed/NScriptCVTalentlessBardScriptCTBBard_Alloc_00ed7cd0_test.cpp'
+        PassPattern = '00ed7cd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d0ebc0'
+        Module = 'NScript::CQ_BanditCampBossBattleScript'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScript_OpenGate_00d0ebc0.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScript_OpenGate_00d0ebc0_test.cpp'
+        PassPattern = '00d0ebc0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d3c840'
+        Module = 'NScript::CQ_GuildTrainingScript'
+        Source = '00/d3/NScriptCQGuildTrainingScript_WatchForSparrowKilled_00d3c840.cpp'
+        TestSource = '00/d3/NScriptCQGuildTrainingScript_WatchForSparrowKilled_00d3c840_test.cpp'
+        PassPattern = '00d3c840_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00df4490'
+        Module = 'NScript::CQ_TentacleKrakenBossFightScript'
+        Source = '00/df/NScriptCQTentacleKrakenBossFightScript_WatchForTermination_00df4490.cpp'
+        TestSource = '00/df/NScriptCQTentacleKrakenBossFightScript_WatchForTermination_00df4490_test.cpp'
+        PassPattern = '00df4490_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e2b9d0'
+        Module = 'NScript::CV_AmbushScamScript'
+        Source = '00/e2/NScriptCVAmbushScamScript_WatchForRegionTransition_00e2b9d0.cpp'
+        TestSource = '00/e2/NScriptCVAmbushScamScript_WatchForRegionTransition_00e2b9d0_test.cpp'
+        PassPattern = '00e2b9d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e2e800'
+        Module = 'NScript::CV_AmbushScamScript'
+        Source = '00/e2/NScriptCVAmbushScamScript_WatchForTricksterKilledAfterBeingSpared_00e2e800.cpp'
+        TestSource = '00/e2/NScriptCVAmbushScamScript_WatchForTricksterKilledAfterBeingSpared_00e2e800_test.cpp'
+        PassPattern = '00e2e800_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e6a940'
+        Module = 'NScript::CV_ChapelOfEvilScript'
+        Source = '00/e6/NScriptCVChapelOfEvilScript_WatchForLeaving_00e6a940.cpp'
+        TestSource = '00/e6/NScriptCVChapelOfEvilScript_WatchForLeaving_00e6a940_test.cpp'
+        PassPattern = '00e6a940_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e7f140'
+        Module = 'NScript::CV_FishingCompetitionScript'
+        Source = '00/e7/NScriptCVFishingCompetitionScript_EndCompetition_00e7f140.cpp'
+        TestSource = '00/e7/NScriptCVFishingCompetitionScript_EndCompetition_00e7f140_test.cpp'
+        PassPattern = '00e7f140_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ec4130'
+        Module = 'NScript::CV_RockTrollFirstEncounterScript'
+        Source = '00/ec/NScriptCVRockTrollFirstEncounterScript_WatchForRegionExit_00ec4130.cpp'
+        TestSource = '00/ec/NScriptCVRockTrollFirstEncounterScript_WatchForRegionExit_00ec4130_test.cpp'
+        PassPattern = '00ec4130_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00edc5a0'
+        Module = 'NScript::CV_TempleOfLightScript'
+        Source = '00/ed/NScriptCVTempleOfLightScript_WatchForLeaving_00edc5a0.cpp'
+        TestSource = '00/ed/NScriptCVTempleOfLightScript_WatchForLeaving_00edc5a0_test.cpp'
+        PassPattern = '00edc5a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f0b810'
+        Module = 'NScript::CQ_AmbushTradersScript'
+        Source = '00/f0/NScriptCQAmbushTradersScript_WatchForRegionLeaving_00f0b810.cpp'
+        TestSource = '00/f0/NScriptCQAmbushTradersScript_WatchForRegionLeaving_00f0b810_test.cpp'
+        PassPattern = '00f0b810_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f0ba50'
+        Module = 'NScript::CQ_AmbushTradersScript'
+        Source = '00/f0/NScriptCQAmbushTradersScript_IntroPart2Checker_00f0ba50.cpp'
+        TestSource = '00/f0/NScriptCQAmbushTradersScript_IntroPart2Checker_00f0ba50_test.cpp'
+        PassPattern = '00f0ba50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d013a0'
+        Module = 'NScript::CQ_BanditCampScript'
+        Source = '00/d0/NScriptCQBanditCampScript_WatchForEndOfScript_00d013a0.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampScript_WatchForEndOfScript_00d013a0_test.cpp'
+        PassPattern = '00d013a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d16fd0'
+        Module = 'NScript::CQ_BountyHuntScript'
+        Source = '00/d1/NScriptCQBountyHuntScript_WatchForDecapitation_00d16fd0.cpp'
+        TestSource = '00/d1/NScriptCQBountyHuntScript_WatchForDecapitation_00d16fd0_test.cpp'
+        PassPattern = '00d16fd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d26ba0'
+        Module = 'NScript::CQ_DragonBossFightScript'
+        Source = '00/d2/NScriptCQDragonBossFightScript_RunEnemySpawning_00d26ba0.cpp'
+        TestSource = '00/d2/NScriptCQDragonBossFightScript_RunEnemySpawning_00d26ba0_test.cpp'
+        PassPattern = '00d26ba0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d6c3a0'
+        Module = 'NScript::CQ_HangingTreeEvilScript'
+        Source = '00/d6/NScriptCQHangingTreeEvilScript_WatchForMissionEnd_00d6c3a0.cpp'
+        TestSource = '00/d6/NScriptCQHangingTreeEvilScript_WatchForMissionEnd_00d6c3a0_test.cpp'
+        PassPattern = '00d6c3a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d74d30'
+        Module = 'NScript::CQ_HangingTreeGoodScript'
+        Source = '00/d7/NScriptCQHangingTreeGoodScript_MonitorHeroProximity_00d74d30.cpp'
+        TestSource = '00/d7/NScriptCQHangingTreeGoodScript_MonitorHeroProximity_00d74d30_test.cpp'
+        PassPattern = '00d74d30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e39650'
+        Module = 'NScript::CV_AssassinAttacksScript'
+        Source = '00/e3/NScriptCVAssassinAttacksScript_WatchForQuestComplete_00e39650.cpp'
+        TestSource = '00/e3/NScriptCVAssassinAttacksScript_WatchForQuestComplete_00e39650_test.cpp'
+        PassPattern = '00e39650_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e50150'
+        Module = 'NScript::CV_BeardyBaldyScript'
+        Source = '00/e5/NScriptCVBeardyBaldyScript_WatchForNewHairdo_00e50150.cpp'
+        TestSource = '00/e5/NScriptCVBeardyBaldyScript_WatchForNewHairdo_00e50150_test.cpp'
+        PassPattern = '00e50150_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e50210'
+        Module = 'NScript::CV_BeardyBaldyScript'
+        Source = '00/e5/NScriptCVBeardyBaldyScript_WatchForNewBeard_00e50210.cpp'
+        TestSource = '00/e5/NScriptCVBeardyBaldyScript_WatchForNewBeard_00e50210_test.cpp'
+        PassPattern = '00e50210_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e502e0'
+        Module = 'NScript::CV_BeardyBaldyScript'
+        Source = '00/e5/NScriptCVBeardyBaldyScript_WatchForNewTash_00e502e0.cpp'
+        TestSource = '00/e5/NScriptCVBeardyBaldyScript_WatchForNewTash_00e502e0_test.cpp'
+        PassPattern = '00e502e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f03330'
+        Module = 'NScript::CQ_AmbushTradersScript'
+        Source = '00/f0/NScriptCQAmbushTradersScript_WatchForAllTradersDead_00f03330.cpp'
+        TestSource = '00/f0/NScriptCQAmbushTradersScript_WatchForAllTradersDead_00f03330_test.cpp'
+        PassPattern = '00f03330_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f0ee90'
+        Module = 'NScript::CQ_AmbushTradersScript'
+        Source = '00/f0/NScriptCQAmbushTradersScript_WatchForHeroProximity_00f0ee90.cpp'
+        TestSource = '00/f0/NScriptCQAmbushTradersScript_WatchForHeroProximity_00f0ee90_test.cpp'
+        PassPattern = '00f0ee90_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

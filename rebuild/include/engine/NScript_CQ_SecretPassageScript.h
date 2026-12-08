@@ -82,7 +82,14 @@ FABLE_STATIC_ASSERT_AT(56, sizeof(NScript::CQ_SecretPassageScript)==0x12c);
 namespace NScript {
 class CQ_SecretPassageScript::CSP_UndeadTrigger : public CEntityScriptBase {
 public:
+#ifdef FABLE_RETAIL_CQ_SECRETPASSAGESCRIPT_UNDEADTRIGGER_ALLOC_INCLASS
+ // Opt-in (agent T1B1, 2026-12-08, row 0x00DEF620; NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested entity-script Alloc inline):
+ // ?Alloc@CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+ // (Ego_r.pdb + FableWin.pdb) defined in the class, so a row taking its address emits it pick-any. The #else line is the unchanged default.
+ static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_SecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CSP_UndeadTrigger(parent, data, me)); }
+#else
  static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_SecretPassageScript&, CScriptDataBase*, const CScriptThing&);
+#endif
  CSP_UndeadTrigger(CQ_SecretPassageScript& parent, CScriptDataBase* data, const CScriptThing& me);   // 0x00DEF6A0
  virtual CScriptBase* GetParentScript() const;                         // 0x00DEF700
 private:

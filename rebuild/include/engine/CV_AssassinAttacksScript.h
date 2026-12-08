@@ -24,6 +24,10 @@ public:
     virtual void Init();
     virtual void OnPersist(CPersistContext&);
     void InitialiseRegionSpecificInfo();
+#ifdef FABLE_RETAIL_CV_ASSASSINATTACKSSCRIPT_WATCHFORQUESTCOMPLETE
+    // Agent T1B1 (tier 1b): Ego_r.pdb + FableWin.pdb ?WatchForQuestComplete@CV_AssassinAttacksScript@NScript@@QAEXXZ. Declaration only.
+    void WatchForQuestComplete();                                         // 0x00E39650
+#endif
 #ifdef FABLE_RETAIL_CV_ASSASSINATTACKSSCRIPT_GETREGIONIDFORREGION
     // Opt-in (p25B, row 0x00E37E40): Ego_r.pdb ?GetRegionIdForRegion@CV_AssassinAttacksScript@NScript@@QAE?AW4AA_LocationIdentifier@12@VCCharString@@@Z
     // (by-value CCharString; Ego_d proc NScript::CV_AssassinAttacksScript::GetRegionIdForRegion), retail 0x00E38290 (landed).

@@ -140,6 +140,14 @@ public:
     class CAT_ConvoySpy;                                                 // Alloc 0x00F04360
     class CAT_Sentry;                                                    // Alloc 0x00F04510
 #endif
+#ifdef FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_T1B_MEMBERS
+    // Opt-in (agent T1B1, 2026-12-08, rows 0x00F0B810 / 0x00F0BA50): Ego_r.pdb + FableWin.pdb ?WatchForRegionLeaving@CQ_AmbushTradersScript@NScript@@QAEXXZ,
+    // ?IntroPart2Checker@CQ_AmbushTradersScript@NScript@@QAEXXZ and ?CheckForValidRegion@CQ_AmbushTradersScript@NScript@@QAE_NXZ (the landed row 0x00F0B890).
+    // Declarations only; no layout change.
+    void WatchForRegionLeaving();                                        // 0x00F0B810
+    void IntroPart2Checker();                                            // 0x00F0BA50
+    bool CheckForValidRegion();                                          // 0x00F0B890
+#endif
 #ifdef FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_PHASETWO
     // Retail opt-in (chunk 798): Ego_r.pdb ?PhaseTwo@CQ_AmbushTradersScript@NScript@@QAEXXZ (0x00F0C140), called by DoQuest at 0x00F0B691
     // after PhaseOne 0x00F0B780. Declarations only; no layout change.
@@ -187,7 +195,7 @@ protected:
     CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript::TeleportData)==0x1c);
+FABLE_STATIC_ASSERT_AT(190, sizeof(NScript::CQ_AmbushTradersScript::TeleportData)==0x1c);
 #endif
 #if defined(FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_BANDITALLY) && defined(FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_MAIN)
 // Retail opt-in (chunk 809): the nested entity script CAT_BanditAlly (Ego_r.pdb, 44 bytes: CEntityScriptBase 0x14, ParentClass +0x14,
@@ -222,7 +230,7 @@ protected:
     CTimer InvalidRegionTimer;                                           // +0x28
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript::CAT_BanditAlly)==0x2c);
+FABLE_STATIC_ASSERT_AT(225, sizeof(NScript::CQ_AmbushTradersScript::CAT_BanditAlly)==0x2c);
 #endif
 #if defined(FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_CONVOYSPY) && defined(FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_MAIN)
 // Retail opt-in (chunk 809): the nested entity script CAT_ConvoySpy (Ego_r.pdb, 28 bytes: CEntityScriptBase 0x14, ParentClass +0x14,
@@ -245,9 +253,9 @@ protected:
     CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript::CAT_ConvoySpy)==0x1c);
+FABLE_STATIC_ASSERT_AT(248, sizeof(NScript::CQ_AmbushTradersScript::CAT_ConvoySpy)==0x1c);
 #endif
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript)==0x1d0);
+FABLE_STATIC_ASSERT_AT(250, sizeof(NScript::CQ_AmbushTradersScript)==0x1d0);
 
 #ifdef FABLE_RETAIL_PHASE1_GUARD_PASS29
 #include "engine/CEntityScriptBase.h"

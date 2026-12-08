@@ -68,7 +68,17 @@ public:
     // Main 0x00ED8680 (EAE, vtable 0x012F3498 slot 1), GetRandomSpeech 0x00ED99D0 (AAE).
     class CTB_Bard : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CV_TALENTLESSBARDSCRIPT_CTB_BARD_ALLOC_INCLASS
+        // Opt-in (agent T1B1, 2026-12-08, row 0x00ED7CD0; NESTED_ALLOC_FORM.md: FableWin.pdb marks every nested entity-script Alloc inline):
+        // ?Alloc@CTB_Bard@CV_TalentlessBardScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+        // (Ego_r.pdb + FableWin.pdb) defined in the class, so a row taking its address emits it pick-any; and the slot-3 override
+        // ?GetParentScript@CTB_Bard@CV_TalentlessBardScript@NScript@@UBEPAVCScriptBase@@XZ (FableWin.pdb only: one PDB), declared so the class is
+        // not abstract. The #else line is the unchanged default declaration. No layout change.
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_TalentlessBardScript& parent, CScriptDataBase* data, const CScriptThing& me) { return CCountedPointer<CEntityScriptBase>(new CTB_Bard(parent, data, me)); }
+        virtual CScriptBase* GetParentScript() const;
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_TalentlessBardScript&, CScriptDataBase*, const CScriptThing&);
+#endif
         CTB_Bard(CV_TalentlessBardScript&, CScriptDataBase*, const CScriptThing&);
         virtual ~CTB_Bard();
     private:

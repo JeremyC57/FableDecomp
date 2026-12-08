@@ -30,6 +30,10 @@ public:
     void BanditYells();                                                  // 0x00D69CD0
     void CleanUp();                                                      // 0x00D6B720
     void DoMission();                                                    // 0x00D6BFA0
+#ifdef FABLE_RETAIL_CQ_HANGINGTREEEVIL_WATCHFORMISSIONEND
+    // Agent T1B1 (tier 1b): Ego_r.pdb + FableWin.pdb ?WatchForMissionEnd@CQ_HangingTreeEvilScript@NScript@@QAEXXZ. Declaration only.
+    void WatchForMissionEnd();                                            // 0x00D6C3A0
+#endif
 #ifdef FABLE_RETAIL_CQ_HANGINGTREEEVIL_CHECKBANDITFOLLOWSTATUS
     // Row 0x00D6C830 (hand3c2; Ego_r.pdb + FableWin.pdb ?CheckBanditFollowStatus@CQ_HangingTreeEvilScript@NScript@@QAEXXZ). Declaration only.
     void CheckBanditFollowStatus();                                      // 0x00D6C830

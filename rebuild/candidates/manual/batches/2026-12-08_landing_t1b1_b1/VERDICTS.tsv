@@ -1,0 +1,16 @@
+address	class	verdict	reason	headers
+00ed13b0	NScript::CV_SingingStonesScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/CV_SingingStonesScript.h
+00e9c850	NScript::CV_IntroductionToTrophiesScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+00eee8b0	NScript::CEmptyScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/CEmptyScript.h
+00f032c0	NScript::CQ_AmbushTradersScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+00d2d730	NScript::CQ_EndGameFocalSitesScript::CPermanentBarrier	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/CQ_EndGameFocalSitesScript.h
+00d731a0	NScript::CQ_HangingTreeGoodScript::CHTG_Executioner	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/CQ_HangingTreeGoodScript.h
+00def620	NScript::CQ_SecretPassageScript::CSP_UndeadTrigger	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/NScript_CQ_SecretPassageScript.h
+00e5f1c0	NScript::CV_BodyGuardScript::CHenchmanComment	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/CV_BodyGuardScript.h
+00e5f5c0	NScript::CV_BodyGuardScript::CHenchmanRegionEntranceComment	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/CV_BodyGuardScript.h
+00e5f800	NScript::CV_BodyGuardScript::CHenchmanRegionExitComment	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/CV_BodyGuardScript.h
+00e7eef0	NScript::CV_FishingCompetitionScript::CFishCompOrganiser	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/NScript_CV_FishingCompetitionScript.h
+00e838a0	NScript::CV_FisticuffsClubScript::CFisticuffsMember	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/CV_FisticuffsClubScript.h
+00ed7cd0	NScript::CV_TalentlessBardScript::CTB_Bard	RELOCATION_MATCH	test PASS, strict headers + strict leaf	engine/NScript_CV_TalentlessBardScript.h
+00d720e0	NScript::CQ_HangingTreeGoodScript::CHTG_Audience	HELD	callee ctor row 0x00D72160 still spells its leaf ??0CHTG_Audience (made-up stand-in; PDB ??0CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z); NAME_FIXES.tsv	-
+0052ad00	CThingMarker	HELD	not attempted: R1 inline-ctor Alloc whose earlier grades (BEH8 b2, RELOCATION_MATCH) fail the vftable gate (??_7CThingMarker / ??_7CThingGameObject: header models 5 slots); needs the full CThing virtual model (b3 ruling 1, beh10_rsA HELD)	-

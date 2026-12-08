@@ -1,0 +1,23 @@
+== b1
+keypayload: 0 texts changed
+vland rc=0
+WINS: 13
+LANDED 13 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?buttocks@?1??Bum@CEmptyScript@NScript@@QAEXXZ@4_NA	0143e960	00eee8b0	the function-local static bool `buttocks` of CEmptyScript::Bum (Ego_r.pdb + FableW multi-target before 21 after 21 new [] 
+objcheck bad 0 of 13
+== b2
+keypayload: 0 texts changed
+vland rc=0
+WINS: 11
+LANDED 11 wins into src/compiled + tests + catalog + oracle
+{} misses 0 multi-target before 21 after 21 new [] 
+objcheck bad 0 of 11
+== b3
+keypayload: 0 texts changed
+vland rc=0
+WINS: 11
+LANDED 11 wins into src/compiled + tests + catalog + oracle
+{} misses 0 multi-target before 21 after 21 new [] 
+objcheck bad 0 of 11
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

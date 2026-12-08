@@ -1,0 +1,38 @@
+addr       parity           behav  name
+00d013a0   RELOCATION_MATCH PASS   WatchForEndOfScript
+00d16fd0   RELOCATION_MATCH PASS   WatchForDecapitation
+00d26ba0   RELOCATION_MATCH PASS   RunEnemySpawning
+00d6c3a0   RELOCATION_MATCH PASS   WatchForMissionEnd
+00d74d30   RELOCATION_MATCH PASS   MonitorHeroProximity
+00e39650   RELOCATION_MATCH PASS   WatchForQuestComplete
+00e50150   RELOCATION_MATCH PASS   WatchForNewHairdo
+00e50210   RELOCATION_MATCH PASS   WatchForNewBeard
+00e502e0   RELOCATION_MATCH PASS   WatchForNewTash
+00f03330   RELOCATION_MATCH PASS   WatchForAllTradersDead
+00f0ee90   RELOCATION_MATCH PASS   WatchForHeroProximity
+
+WINS: 11
+  00d013a0 RELOCATION_MATCH NScript::CQ_BanditCampScript::?WatchForEndOfScript@CQ_BanditCampScript@NScript@@QAEXXZ
+  00d16fd0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::?WatchForDecapitation@CQ_BountyHuntScript@NScript@@QAEXVCScriptThing@@@Z
+  00d26ba0 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::?RunEnemySpawning@CQ_DragonBossFightScript@NScript@@QAEXXZ
+  00d6c3a0 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::?WatchForMissionEnd@CQ_HangingTreeEvilScript@NScript@@QAEXXZ
+  00d74d30 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::?MonitorHeroProximity@CQ_HangingTreeGoodScript@NScript@@QAEXXZ
+  00e39650 RELOCATION_MATCH NScript::CV_AssassinAttacksScript::?WatchForQuestComplete@CV_AssassinAttacksScript@NScript@@QAEXXZ
+  00e50150 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?WatchForNewHairdo@CV_BeardyBaldyScript@NScript@@QAEXXZ
+  00e50210 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?WatchForNewBeard@CV_BeardyBaldyScript@NScript@@QAEXXZ
+  00e502e0 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?WatchForNewTash@CV_BeardyBaldyScript@NScript@@QAEXXZ
+  00f03330 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?WatchForAllTradersDead@CQ_AmbushTradersScript@NScript@@QAEXXZ
+  00f0ee90 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?WatchForHeroProximity@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+
+LANDED 11 wins into src/compiled + tests + catalog + oracle
+  NScriptCQBanditCampScript_WatchForEndOfScript_00d013a0
+  NScriptCQBountyHuntScript_WatchForDecapitation_00d16fd0
+  NScriptCQDragonBossFightScript_RunEnemySpawning_00d26ba0
+  NScriptCQHangingTreeEvilScript_WatchForMissionEnd_00d6c3a0
+  NScriptCQHangingTreeGoodScript_MonitorHeroProximity_00d74d30
+  NScriptCVAssassinAttacksScript_WatchForQuestComplete_00e39650
+  NScriptCVBeardyBaldyScript_WatchForNewHairdo_00e50150
+  NScriptCVBeardyBaldyScript_WatchForNewBeard_00e50210
+  NScriptCVBeardyBaldyScript_WatchForNewTash_00e502e0
+  NScriptCQAmbushTradersScript_WatchForAllTradersDead_00f03330
+  NScriptCQAmbushTradersScript_WatchForHeroProximity_00f0ee90

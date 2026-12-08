@@ -42036,3 +42036,16 @@ _HEIGHT_OFFSET	012777f0	00879070
 ?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z	00747790	006aa720
 ?IsStabbableByHero@NCreatureMode@@YI_NABVCThing@@@Z	0085f070	006aa720
 ?IsThingInTargetingRangeForTargetType@NPlayerTargeting@@YI_NABVCThing@@0K@Z	00802d10	006aa720
+?buttocks@?1??Bum@CEmptyScript@NScript@@QAEXXZ@4_NA	0143e960	00eee8b0
+??0CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d2d7b0	00d2d730
+??0CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d73220	00d731a0
+??0CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00def6a0	00def620
+??0CHenchmanComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e5f240	00e5f1c0
+??0CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e5f640	00e5f5c0
+??0CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e5f880	00e5f800
+??0CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e7ef70	00e7eef0
+??0CFisticuffsMember@CV_FisticuffsClubScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00e83920	00e838a0
+??0CTB_Bard@CV_TalentlessBardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00ed7d50	00ed7cd0
+?CheckForValidRegion@CQ_AmbushTradersScript@NScript@@QAE_NXZ	00f0b890	00f0b810
+?SpawnMinions@CQ_DragonBossFightScript@NScript@@QAEXXZ	00d26cc0	00d26ba0
+?SpawnSummoners@CQ_DragonBossFightScript@NScript@@QAEXXZ	00d26e60	00d26ba0

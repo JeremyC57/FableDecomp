@@ -5361,7 +5361,7 @@ address	set	witnessed_by_other_row	symbol
 00d72570	fablewin	n	?GetParentScript@CHTG_Boss@CQ_HangingTreeGoodScript@NScript@@UBEPAVCScriptBase@@XZ
 00d72580	fablewin	n	?Init@CHTG_Boss@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
 00d72af0	fablewin	n	?SuspendableProcess@?$CActiveEntityScript@VCQ_HangingTreeGoodScript@NScript@@@@UAEXXZ
-00d73220	fablewin	n	??0CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00d73220	fablewin	y	??0CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 00d784d0	fablewin	n	??0CQ_HeroSoulsScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00d785b0	fablewin	n	?SuspendableProcess@?$CSpawnedFunc@VCQ_HeroSoulsScript@NScript@@@@UAEXXZ
 00d79b80	fablewin	n	?GetEntityScriptName@?$CEntityScriptBinding@VCQ_HeroSoulsScript@NScript@@@@UBEABVCCharString@@XZ
@@ -5709,7 +5709,7 @@ address	set	witnessed_by_other_row	symbol
 00def190	fablewin	n	?GetParentScript@CDoorToMothersTortureChamber@CQ_SecretPassageScript@NScript@@UBEPAVCScriptBase@@XZ
 00def1a0	fablewin	n	?Init@CDoorToMothersTortureChamber@CQ_SecretPassageScript@NScript@@EAEXXZ
 00def330	fablewin	n	?SuspendableProcess@?$CActiveEntityScript@VCQ_SecretPassageScript@NScript@@@@UAEXXZ
-00def6a0	fablewin	n	??0CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00def6a0	fablewin	y	??0CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 00def700	fablewin	n	?GetParentScript@CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@UBEPAVCScriptBase@@XZ
 00def710	fablewin	n	?Init@CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ
 00def720	fablewin	n	?OnPredicateFail@CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ
@@ -6032,11 +6032,11 @@ address	set	witnessed_by_other_row	symbol
 00e5dde0	fablewin	y	??0CBodyGuard@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 00e5e090	fablewin	n	?GetParentScript@CM_BodyGuardRespawn@CV_BodyGuardScript@NScript@@UBEPAVCScriptBase@@XZ
 00e5f110	fablewin	n	?SuspendableProcess@?$CActiveEntityScript@VCV_BodyGuardScript@NScript@@@@UAEXXZ
-00e5f240	fablewin	n	??0CHenchmanComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e5f240	fablewin	y	??0CHenchmanComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 00e5f2a0	fablewin	n	?Init@CHenchmanComment@CV_BodyGuardScript@NScript@@EAEXXZ
-00e5f640	fablewin	n	??0CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e5f640	fablewin	y	??0CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 00e5f6a0	fablewin	n	?Init@CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@EAEXXZ
-00e5f880	fablewin	n	??0CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e5f880	fablewin	y	??0CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 00e5f8e0	fablewin	n	?Init@CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@EAEXXZ
 00e5fc70	fablewin	y	?GetGoldCost@CBodyGuard@CV_BodyGuardScript@NScript@@AAEJXZ
 00e62970	fablewin	n	?SuspendableProcess@?$CSpawnedFunc@VCV_ChickenKickingScript@NScript@@@@UAEXXZ
@@ -6119,7 +6119,7 @@ address	set	witnessed_by_other_row	symbol
 00e83610	fablewin	n	?GetParentScript@CTyler@CV_FisticuffsClubScript@NScript@@UBEPAVCScriptBase@@XZ
 00e83820	fablewin	n	?GetParentScript@CRingFighter@CV_FisticuffsClubScript@NScript@@UBEPAVCScriptBase@@XZ
 00e83830	fablewin	n	?Init@CRingFighter@CV_FisticuffsClubScript@NScript@@EAEXXZ
-00e83920	fablewin	n	??0CFisticuffsMember@CV_FisticuffsClubScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00e83920	fablewin	y	??0CFisticuffsMember@CV_FisticuffsClubScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 00e839f0	fablewin	n	??1CFisticuffsMember@CV_FisticuffsClubScript@NScript@@UAE@XZ
 00e83cd0	fablewin	n	?SuspendableProcess@?$CActiveEntityScript@VCV_FisticuffsClubScript@NScript@@@@UAEXXZ
 00e8b850	fablewin	n	??0CV_GhostGrannyNecklaceScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
@@ -6330,7 +6330,7 @@ address	set	witnessed_by_other_row	symbol
 00ed7580	fablewin	n	?SuspendableProcess@?$CSpawnedFunc1@VCV_SwordInTheStoneScript@NScript@@VCScriptThing@@@@UAEXXZ
 00ed7820	fablewin	n	?SuspendableProcess@?$CSpawnedFunc@VCV_TalentlessBardScript@NScript@@@@UAEXXZ
 00ed7a30	fablewin	n	?GetEntityScriptName@?$CEntityScriptBinding@VCV_TalentlessBardScript@NScript@@@@UBEABVCCharString@@XZ
-00ed7d50	fablewin	n	??0CTB_Bard@CV_TalentlessBardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+00ed7d50	fablewin	y	??0CTB_Bard@CV_TalentlessBardScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 00ed7dd0	fablewin	y	??1CTB_Bard@CV_TalentlessBardScript@NScript@@UAE@XZ
 00ed80f0	fablewin	n	?GetParentScript@CTB_BardSpawnPoint@CV_TalentlessBardScript@NScript@@UBEPAVCScriptBase@@XZ
 00ed8320	fablewin	n	?SuspendableProcess@?$CActiveEntityScript@VCV_TalentlessBardScript@NScript@@@@UAEXXZ
@@ -9917,3 +9917,4 @@ address	set	witnessed_by_other_row	symbol
 0143e91c	egod	y	?GlobalConsoleCutsceneName@@3VCCharString@@A
 0143e928	egod	y	?NPCAttitudes@@3PAJA
 0143e934	egod	y	?NPCAttitudeStrings@@3PAVCCharString@@A
+0143e960	egod	y	?buttocks@?1??Bum@CEmptyScript@NScript@@QAEXXZ@4_NA
