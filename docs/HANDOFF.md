@@ -2,6 +2,11 @@
 
 **2026-12-08 (Account A): the two-lane run is STOPPED, tier 1 is finished. Resume point: the "STOPPED" bullet in the Account A 2026-12-06
 section below.**
+**2026-12-08 later (Account A, resumed; owner: "continue where the last worker left off"; B works the unmatched rows):** lane rebuilt on
+`S=/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad` (the old 5221bbec path is a symlink to it; smoke:
+0x00EE9450 / 0x00593AC7 RELOCATION_MATCH PASS, exe oracle = catalog). Agents BEH67 / DEF57 run on `PRIORITY beh67` / `def57`
+(`pending/2026-12-06_alloc_factories/BRIEF_BEH67.md`, `BRIEF_DEF57.md`); then tier 1b (owner: "A takes tier 1b"). A released its stale
+claims and the three A-held UNMATCHED rows so every unmatched row is free for B (COORDINATION_LOG 2026-12-08).
 
 **Overarching plan:** `docs/PLAN.md` (every known function by pool, the parked residue classes with their cheapest fixes, the
 naming debt, the order of work). This session's details: `docs/journal/2026-11/2026-11-03_SESSION.md` and the 2026-11-03 lines
