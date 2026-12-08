@@ -1,0 +1,11 @@
+00589c55   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00589c55   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00589c55   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00589c55   WARN RELOC_NAME: ??1CComponentByLongMap@@QAE@XZ -> 00593ac7 labelled 'std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,std::_Select1st<std::pair<long const,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >::~_Rb_tree'
+00589c55   WARN RELOC_NAME: ??1CRetailHandleVector@@QAE@XZ -> 00440c40 labelled 'std::vector<CConversation,std::allocator<CConversation>_>::~vector<CConversation,std::allocator<CConversation>_>'
+00589c55   WARN RELOC_NAME: ??1CEditBoxList@@QAE@XZ -> 005931f5 labelled 'std::list<T_005931f5>::~list'
+00589c55   RELOCATION_MATCH PASS   ~CTCInventory
+005931f5   WARN STANDIN_LEAF ??1list_T_005931f5@std@@QAE@XZ (catalog std::list<T_005931f5>::~list; address-only name)
+005931f5   RELOCATION_MATCH PASS   ~list
+WINS: 2
+EXIT 0

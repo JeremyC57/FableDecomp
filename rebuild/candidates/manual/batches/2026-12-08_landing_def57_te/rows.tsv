@@ -1,0 +1,3 @@
+address	module	name	length
+00593ee9	std::map<long,NUISystem::CComponent*,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >	~map	5
+00593a08	std::list<NUISystem::CEditBox*,std::allocator<NUISystem::CEditBox*> >	~list	5

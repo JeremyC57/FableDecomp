@@ -1,0 +1,6 @@
+00593ee9 new vtgate2: GATE2 OK vtmi: GATE2 OK
+find: '/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF57/runwork/te_work/lvw_head_ns': No such file or directory
+00593ee9 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00593a08 new vtgate2: GATE2 OK vtmi: GATE2 OK
+find: '/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentDEF57/runwork/te_work/lvw_head_ns': No such file or directory
+00593a08 head vtgate2: GATE2 OK vtmi: GATE2 OK

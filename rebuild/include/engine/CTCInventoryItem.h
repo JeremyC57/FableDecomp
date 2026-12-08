@@ -83,6 +83,12 @@ public:
     // CTCInventoryItem::IsHeroTitle). Declaration only: no layout change.
     static bool __fastcall IsHeroTitle(long defIndex);                                 // 0x005D98F0
 #endif
+#ifdef FABLE_RETAIL_CTCINVENTORYITEM_CLEARCACHEDDEFS
+    // DEF57 opt-in (row 0x00589C55 CTCInventory::~CTCInventory, its first call): Ego_r.pdb + FableWin.pdb ?ClearCachedDefs@CTCInventoryItem@@SIXXZ
+    // (public static `__fastcall`, no arguments), out of line at 0x005D9320 (the landed row; it clears the CacheDef 0x005D94B0 statics).
+    // Declaration only; no layout change (static).
+    static void __fastcall ClearCachedDefs();                                         // 0x005D9320
+#endif
 #ifdef FABLE_RETAIL_CTCINVENTORYITEM_CONNECTTOINVENTORY
     // Nested opt-in (row 0x005BE8F3 NInventory::CTCInventoryBase::CreateInventoryObject): Ego_r.pdb / FableWin.pdb
     // ?ConnectToInventory@CTCInventoryItem@@QAEXAAVCTCInventoryBase@NInventory@@@Z, out of line at 0x005D8E40 (16 bytes, stores the

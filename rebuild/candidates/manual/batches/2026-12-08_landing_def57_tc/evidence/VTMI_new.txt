@@ -1,0 +1,9 @@
+00589c55.obj ??_7CBase@NHeroInformationScreens@@6B@ retail 0123a3e0 slots 4 OK notes 0
+00589c55.obj ??_7CTCInventory@@6BCBase@NHeroInformationScreens@@@ retail 01250dd0 slots 4 OK notes 0
+00589c55.obj ??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@ retail 01250de4 slots 88 BAD notes 0
+  0 OK 00594cd2 ??_ECTCInventory@@UAEPAXI@Z ??_G bytes EQ (28)
+  4 BAD 00582944 ?OnCreate@CTCInventory@@UAEXXZ want ?OnCreate@CTCInventory@@QAEXXZ
+  26 BAD 00591e8c ?GlobalUpdate@CTCInventory@@UAEX_N@Z want ?GlobalUpdate@CTCInventory@@QAEX_N@Z;GlobalUpdate
+  77 BAD 005907a6 ?ConstructScreen@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z want _CTCInventory_ConstructScreen
+  87 BAD 00591e5e ?ConstructScreenPC@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z want ?ConstructScreenPC@CTCInventory@@QAEPAUCComponent@@PAU2@@Z
+GATE2 BAD

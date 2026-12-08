@@ -1,0 +1,4 @@
+address	from	to	why
+005931f5	split_unknown	agree_std	self respelt to the STLport ~_List_base<CEditBox*> (descriptive_names line) and the binder 0x00589C55's made-up ??1CEditBoxList@@QAE@XZ line replaced by that spelling [coordinator Q57-2: plain std:: spelling, no descriptive line (GOTCHAS beh34); 0x00593AC7 line removed]
+00593ac7	split_unknown	agree_std	the binder 0x00589C55's made-up ??1CComponentByLongMap@@QAE@XZ line replaced by the ~_Rb_tree spelling (DEF56 ta's self; DEF56 tb's expected move) [coordinator Q57-2: plain std:: spelling, no descriptive line (GOTCHAS beh34); 0x00593AC7 line removed]
+005d9320	split_fixable	agree_pdb	the binder 0x00589C55's made-up ?ClearCachedDefs_005d9320@CTCInventory@@QAEXXZ line replaced by the PDB ?ClearCachedDefs@CTCInventoryItem@@SIXXZ

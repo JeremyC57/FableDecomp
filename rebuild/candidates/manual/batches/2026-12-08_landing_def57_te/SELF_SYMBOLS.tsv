@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	note
+00593ee9	??1?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ	new row (no HEAD self); strict RELOCATION_MATCH PASS
+00593a08	??1?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ	new row (no HEAD self); strict RELOCATION_MATCH PASS

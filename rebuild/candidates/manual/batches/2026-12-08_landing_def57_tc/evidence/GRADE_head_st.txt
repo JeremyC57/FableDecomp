@@ -1,0 +1,7 @@
+00589c55   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00589c55   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00589c55   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00589c55   HEADER_POLICY    -      ~CTCInventory
+005931f5   LEAF_MISMATCH(??1list_T_005931f5@std@@QAE@XZ) PASS   ~list
+WINS: 0
+EXIT 0

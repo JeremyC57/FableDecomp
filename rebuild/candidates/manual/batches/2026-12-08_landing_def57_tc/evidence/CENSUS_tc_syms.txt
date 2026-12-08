@@ -1,0 +1,7 @@
+??1?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ
+??1?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ
+?ClearCachedDefs@CTCInventoryItem@@SIXXZ
+??_GCTCInventory@@UAEPAXI@Z
+??1CTCInventory@@UAE@XZ
+??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@
+?clear@?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAEXXZ

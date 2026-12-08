@@ -1,0 +1,7 @@
+00/58/CTCInventory_CTCInventory_00589c55.cpp	D:3,4	U:3
+00/58/CTCInventory_ClosePCInventory_00587847.cpp	D:	U:6
+00/58/CTCInventory_DeleteMenuComponents_00587a41.cpp	D:	U:6
+00/59/CTCInventory_CTCInventory_00590d32.cpp	D:3	U:3,4
+00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp	D:2	U:
+CENSUS_DONE 167
+CENSUS_DONE

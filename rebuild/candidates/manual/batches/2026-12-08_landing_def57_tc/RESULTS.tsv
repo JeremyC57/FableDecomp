@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00589c55	ACCEPT	??1CTCInventory@@UAE@XZ	??1CTCInventory@@UAE@XZ	T3 nf334 class port: engine/CTCInventory.h complete class (std members, CTCInventoryBase / CBase shared headers); callee respells to the STLport / PDB spellings; strict HEADER_POLICY -> RELOCATION_MATCH PASS; new model test
+005931f5	ACCEPT	??1list_T_005931f5@std@@QAE@XZ	??1?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ	self respell (descriptive): the STLport ~_List_base the ported 0x00589C55 calls and emits pk EQ here; strict LEAF_MISMATCH -> RELOCATION_MATCH PASS

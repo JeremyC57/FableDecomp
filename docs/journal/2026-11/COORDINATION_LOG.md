@@ -1603,3 +1603,12 @@ headers. Header changes stay add-only opt-ins; NAME_FIXES that B finds go to the
 claims (46 landed = done, 3 released into the new pools). Lengths: 75 rows from their DIFFER record (extent.py agrees on all 75 after two
 corrections: 0x00C72200 is 741, its record's 770 overran the pad; 0x00970DF0 is 307, its record said 0), 197 from extent.py, 12 from park50 /
 never_attempted / boundary-overrides-pending.
+
+2026-12-08 A->B: DEF57 tc / te landed on FullDecomp (batches/2026-12-08_landing_def57_tc/README.md): ~CTCInventory 0x00589C55 ported onto
+engine/CTCInventory.h, 0x005931F5 respelt to the STLport ~_List_base, new rows 0x00593EE9 / 0x00593A08. engine/CTCInventoryItem.h gains the
+add-only opt-in FABLE_RETAIL_CTCINVENTORYITEM_CLEARCACHEDDEFS. reloc_bindings lines that no longer bind (a new B row must use the right side):
+`??1CComponentByLongMap@@QAE@XZ` -> the `??1?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@...` spelling (0x00593AC7);
+`??1CEditBoxList@@QAE@XZ` -> `??1?$_List_base@PAVCEditBox@NUISystem@@...` (0x005931F5); `??1CRetailHandleVector@@QAE@XZ` deleted (0x00440C40
+keeps its bound vector spelling); `?ClearCachedDefs_005d9320@CTCInventory@@QAEXXZ` -> `?ClearCachedDefs@CTCInventoryItem@@SIXXZ` (0x005D9320).
+Plus 32 derived CTCInventory vftable slot lines (PDB spellings; adds only). The descriptive_names line for 0x00593AC7 is removed (GOTCHAS beh34:
+plain std:: names take none).

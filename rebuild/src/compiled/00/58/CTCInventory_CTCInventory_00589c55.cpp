@@ -1,106 +1,57 @@
 // CTCInventory::~CTCInventory() -- drop the cached defs and close the PC inventory screen, then destroy the members in reverse order and both bases
-// Leaf: ??1CTCInventory
-#include "fable_compiler.h"
+// Leaf: ??1CTCInventory@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00589C55, length 219 bytes; size TU (`pop ecx` after free). Called only by the deleting
+//   destructor 0x00594CD2 (slot 0 of CTCInventory's vftable 0x01250DE4). Stores the two vftables 0x01250DE4 / 0x01250DD0, calls
+//   CTCInventoryItem::ClearCachedDefs 0x005D9320 and ClosePCInventory(false) 0x00587847, then the members in reverse order: the map
+//   trees' ~_Rb_tree 0x00593AC7 (AssignedIcons +0x208, ItemsMenuEntries +0x1FC), the three opinion vector<long>s freed inline, the
+//   primitive-handle vectors' ~vector 0x00440C40 (+0x184 / +0x178 / +0x16C), ContextSensitiveFadeTimes / ContextSensitiveItems /
+//   QuickAccessItems freed inline, EditBoxes' ~_List_base 0x005931F5 (+0x144); restores CBase's table 0x0123A3E0 and tail-jumps to
+//   NInventory::CTCInventoryBase::~CTCInventoryBase 0x005C00A0.
+// Port (agent DEF57, 2026-12-08, T3 nf334 0x00589C55 class port; PRIORITY def57): onto engine/CTCInventory.h's complete class
+//   (FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22, Ego_r.pdb member types on stlport/fable_containers.h / fable_map.h), with
+//   NInventory_CTCInventoryBase.h (_VTABLE, _LIFETIMES: ~CTCInventoryBase out of line; _ONINITIALACTIVATE: the base's slot-6 override
+//   0x005BD1EB, so the emitted primary vftable 0x01250DE4 names it there) and NHeroInformationScreens_CBase.h (_PASS22_DTOR: the inline
+//   FableWin ~CBase; its 4-slot table 0x0123A3E0), the landed 0x005F3CFE / 0x005CD2FE destructor form. The member destructors are the compiler's: the maps'
+//   implicit ~map calls the out-of-line ~_Rb_tree (FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY), the list's ~list the out-of-line ~_List_base
+//   (clear 0x00592BA7 out of line, FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE), vector<long> / vector<CFadeInFadeOutBase> expand
+//   (`if (start) free(start)`), and vector<CEnginePrimitiveHandle>'s an explicit-specialization declaration (retail keeps that /O2 body
+//   out of line at 0x00440C40, so this TU emits no copy of it).
+// Names: Ego_r.pdb + FableWin.pdb ??1CTCInventory@@UAE@XZ (public virtual); ?ClearCachedDefs@CTCInventoryItem@@SIXXZ (both PDBs, public
+//   static __fastcall: no `this`, so the retail call follows the vftable stores with no ecx load; opt-in FABLE_RETAIL_CTCINVENTORYITEM_CLEARCACHEDDEFS).
+//   Was a row-local model binding the made-up ??1CComponentByLongMap@@QAE@XZ / ??1CEditBoxList@@QAE@XZ / ??1CRetailHandleVector@@QAE@XZ /
+//   ?ClearCachedDefs_005d9320@CTCInventory@@QAEXXZ.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
+#define FABLE_RETAIL_CTCINVENTORYBASE_LIFETIMES
+#define FABLE_RETAIL_CTCINVENTORYBASE_ONINITIALACTIVATE
+#define FABLE_RETAIL_CTCINVENTORY
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_PASS22_DTOR
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_IMPLICIT_GENERATED_SPECIALS_PASS22
+#define FABLE_RETAIL_CTCINVENTORYITEM
+#define FABLE_RETAIL_CTCINVENTORYITEM_CLEARCACHEDDEFS
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
 #pragma optimize("s", on)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00589C55, length 219 bytes. Called only by the deleting destructor 0x00594CD2
-// (slot 0 of CTCInventory's vtable 0x01250DE4); the catalog label "CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip"
-// is propagated. Size TU (`pop ecx` after free), as the landed CTCInventoryClothing destructor 0x005B7049.
-// Callees: the cached-def release @ 0x005D9320 (label "ClearCachedDefs"; called with `this` in ecx), ClosePCInventory(bool)
-//          @ 0x00587847, the map<long, CComponent*> destructor @ 0x00593AC7 (x2), the vector<CEnginePrimitiveHandle>
-//          destructor @ 0x00440C40 (x3), the list<CEditBox*> destructor @ 0x005931F5 (labels "CActiveFile::OnReadFinished",
-//          byte twins), free @ 0x00BFEA14 (x6), NInventory::CTCInventoryBase::~CTCInventoryBase @ 0x005C00A0 (tail jump).
-// Layout: Ego_r.pdb CTCInventory at retail offsets (base 0x130 bytes, NHeroInformationScreens::CBase vptr +0x130,
-// 12-byte vectors/maps, one-word list): ThingToAssign +0x134 .. ScreenToShortcut +0x140, EditBoxes +0x144,
-// QuickAccessItems +0x148, ContextSensitiveItems +0x154, ContextSensitiveFadeTimes +0x160, the three primitive-handle
-// vectors +0x16c/+0x178/+0x184, the RH sets and flash state +0x190..+0x1d4, the three opinion vectors +0x1d8/+0x1e4/+0x1f0,
-// ItemsMenuEntries +0x1fc, AssignedIcons +0x208, the menu pointers +0x214.. .
-// Shape: both vtables are stored first; the POD vectors free inline (`__forceinline`), the others are out-of-line
-// destructors; the inline empty CBase destructor re-stores 0x0123A3E0 before the tail jump into the primary base.
-extern "C" void __cdecl free(void* block);                    // 0x00BFEA14
-namespace NUISystem { class CComponent; }
-
-template<class T> struct CPODVector {              // STLport vector of a trivially destructible element (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    FABLE_FORCEINLINE ~CPODVector()
-    {
-        if (_M_start)
-            free(_M_start);
-    }
-};
-
-namespace NInventory {
-class CTCInventoryBase {                                      // vtable 0x01253DBC, retail sizeof 0x130
-public:
-    virtual ~CTCInventoryBase();                              // 0x005C00A0
-    unsigned char _body[0x12C];
-};
-}
-namespace NHeroInformationScreens {
-class CBase {                                                 // vtable 0x0123A3E0
-public:
-    virtual ~CBase() {}
-};
-}
-
-class CFadeInFadeOutBase { public: unsigned char _body[0x0c]; };
-class CRightHandedSet { public: float m[6]; };
-
-struct CEditBoxList {                                         // list<NUISystem::CEditBox*> (one word)
-    void* _M_node;
-    ~CEditBoxList();                                          // 0x005931F5
-};
-struct CRetailHandleVector {                                  // vector<CEnginePrimitiveHandle>
-    void* m_pFirst;
-    void* m_pLast;
-    void* m_pEnd;
-    ~CRetailHandleVector();                                   // 0x00440C40
-};
-struct CComponentByLongMap {                                  // map<long, NUISystem::CComponent*>
-    void* _M_header; unsigned long _M_node_count; long _M_key_compare;
-    ~CComponentByLongMap();                                   // 0x00593AC7
-};
-
-class CTCInventory : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {   // vtables 0x01250DE4 / 0x01250DD0
-public:
-    long                     ThingToAssign;                   // +0x134
-    long                     ThingSlotToSwap;                 // +0x138
-    NUISystem::CComponent*   PComponentSlotToSwap;            // +0x13c
-    long                     ScreenToShortcut;                // +0x140
-    CEditBoxList             EditBoxes;                       // +0x144
-    CPODVector<long>         QuickAccessItems;                // +0x148
-    CPODVector<long>         ContextSensitiveItems;           // +0x154
-    CPODVector<CFadeInFadeOutBase> ContextSensitiveFadeTimes; // +0x160
-    CRetailHandleVector      InventoryMainPrimitiveHandles;   // +0x16c
-    CRetailHandleVector      QuickAccessPrimitiveHandles;     // +0x178
-    CRetailHandleVector      QuickAccessUnusableIconPrimitiveHandles;   // +0x184
-    CRightHandedSet          OldObjectRHSet;                  // +0x190
-    float                    OldRotationAngle;                // +0x1a8
-    CRightHandedSet          CurrentObjectRHSet;              // +0x1ac
-    float                    CurrentRotationAngle;            // +0x1c4
-    long                     ItemRHSetsApplyTo;               // +0x1c8
-    bool                     EnableQuickAccessAssign;         // +0x1cc
-    bool                     EnableQuickAccessRemove;         // +0x1cd
-    bool                     QuickAccessFlashState;           // +0x1ce
-    long                     QuickAccessFlashTimer;           // +0x1d0
-    bool                     ContextSensitiveUpdate;          // +0x1d4
-    CPODVector<long>         NumberOfCSOpinionExpressions;    // +0x1d8
-    CPODVector<long>         LastCSOpinionExpression;         // +0x1e4
-    CPODVector<long>         LastButOneCSOpinionExpression;   // +0x1f0
-    CComponentByLongMap      ItemsMenuEntries;                // +0x1fc
-    CComponentByLongMap      AssignedIcons;                   // +0x208
-    NUISystem::CComponent*   PMouse_Pointer;                  // +0x214
-    NUISystem::CComponent*   PTop_Level_List;                 // +0x218
-    long                     CurrentOpenMenu;                 // +0x21c
-    float                    AccumFadeTime;                   // +0x220
-    void ClearCachedDefs_005d9320();                          // 0x005D9320
-    void ClosePCInventory(bool immediate);                    // 0x00587847
-    virtual ~CTCInventory();
-};
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCInventory.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/CFadeInFadeOutBase.h"
+#include "engine/CTCInventoryItem.h"
+template<> std::vector<CEnginePrimitiveHandle>::~vector();   // 0x00440C40
 
 CTCInventory::~CTCInventory()
 {
-    ClearCachedDefs_005d9320();
+    CTCInventoryItem::ClearCachedDefs();
     ClosePCInventory(false);
 }

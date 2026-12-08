@@ -1885,4 +1885,10 @@ date	account	item	kind	status	note
 2026-12-08	B	B12A pool: 142 parked rows (pending/2026-12-08_b_authoring/POOL_A.tsv)	author	claimed	owner 2026-12-08: two hand-authoring agents on the remaining unmatched rows; a row past 50 grades moves to the B12F queue
 2026-12-08	B	B12B pool: 142 parked rows (pending/2026-12-08_b_authoring/POOL_B.tsv)	author	claimed	same order; pools split by class / object family so the two agents share no header family
 2026-12-08	B	B12F queue: 0x00879070 0x009552C0 + every row B12A / B12B escalate at 50 grades (pending/2026-12-08_b_authoring/FABLE_QUEUE.tsv)	author	claimed	escalation agent; header overlays per row, add-only
+2026-12-08	A	engine/CTCInventoryItem.h	header	claimed	DEF57 run tc: add-only opt-in FABLE_RETAIL_CTCINVENTORYITEM_CLEARCACHEDDEFS (static ClearCachedDefs declaration; hdrcheck2 =same, 188 includers preprocess the same)
+2026-12-08	A	DEF57 runs tc te (td held, Q57-1)	naming	done	agent finished; coordinator lands
+2026-12-08	A	PRIORITY beh67 lines (naming/NAME_FIXES_QUEUE.tsv) and the older open beh60..beh66 lines	naming	claimed	agent BEH67 (restated without addresses so the lander does not hold the queue's own rows; the addresses are the PRIORITY beh6x lines)
+2026-12-08	A	PRIORITY def57 lines (naming/NAME_FIXES_QUEUE.tsv) and the older open def5x lines	naming	claimed	agent DEF57 (restated without addresses so the lander does not hold the queue's own rows; the addresses are the PRIORITY def5x lines)
+2026-12-08	A	engine/CTCInventoryItem.h	header	done	landed with DEF57 tc (add-only opt-in FABLE_RETAIL_CTCINVENTORYITEM_CLEARCACHEDDEFS)
 2026-12-08	B	B12B pool: 142 parked rows (pending/2026-12-08_b_authoring/POOL_B.tsv)	author	claimed	owner 2026-12-08: "only run two total agents, so one opus one fable": B12B stopped; its pool is worked by B12A (rows stay reserved acctB), B12F unchanged
+2026-12-08	A	PRIORITY def58 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	claimed	agent DEF58 (the addresses are the PRIORITY def58 lines; none is in UNMATCHED_ROWS.tsv)

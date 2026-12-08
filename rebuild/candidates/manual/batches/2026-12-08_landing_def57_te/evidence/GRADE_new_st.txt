@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00593ee9   RELOCATION_MATCH PASS   ~map
+00593a08   WARN RELOC_NAME: ??1?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ -> 005931f5 labelled 'std::list<T_005931f5>::~list'
+00593a08   RELOCATION_MATCH PASS   ~list
+
+WINS: 2
+  00593ee9 RELOCATION_MATCH std::map<long,NUISystem::CComponent*,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >::??1?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ
+  00593a08 RELOCATION_MATCH std::list<NUISystem::CEditBox*,std::allocator<NUISystem::CEditBox*> >::??1?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ
+EXIT 0

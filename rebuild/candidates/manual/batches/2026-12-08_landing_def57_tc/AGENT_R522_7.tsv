@@ -1,0 +1,6 @@
+address	symbol	note
+00582944	?OnCreate@CTCInventory@@QAEXXZ -> UAE	vftable slot 4 (0x01250DE4, run tc): the row's model class is not polymorphic; making it virtual is a port onto engine/CTCInventory.h, not a respell
+00591e8c	?GlobalUpdate@CTCInventory@@QAEX_N@Z -> UAE	slot 26; same: port
+00591e5e	?ConstructScreenPC@CTCInventory@@QAEPAUCComponent@@PAU2@@Z -> UAE NUISystem::CComponent	slot 87; port (also its parameter / return types)
+005907a6	_CTCInventory_ConstructScreen -> ?ConstructScreen@CTCInventory@@UAE...	slot 77; a flat C name becoming a virtual member: port (queued land1115gb)
+005be119	?GetInventoryShoppingValidity@CTCInventoryBase@@QAE_NXZ -> @NInventory@@UAE_NXZ	a slot of 0x01250DE4; namespace + virtual: port onto NInventory_CTCInventoryBase.h

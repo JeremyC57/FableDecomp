@@ -1,0 +1,2 @@
+header	why	rows
+engine/CTCInventoryItem.h	add-only FABLE_RETAIL_CTCINVENTORYITEM_CLEARCACHEDDEFS (one static declaration, both PDBs); outside DEF56's named set, not in BEH67's; hdrcheck2 all =same, 188 includers preprocess-identical	00589c55 (run tc; run td through it)
