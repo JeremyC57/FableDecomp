@@ -2290,6 +2290,14 @@ C_ERR_INVALIDPARAM in CSalOpenAL.h is fine where it is. The SalSw wave (`PRIORIT
 - 0x00A577B0's self is `?ContainedBy@C2DLineF@@QBE_NABVC2DBoxF@@@Z`, and it calls OnLeft through your existing `?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z` line
   (0x00A56FF0 is now agree_pdb). The OnLeft stand-in binding is deleted. New add-only opt-in: engine/C2DLineF.h `FABLE_RETAIL_C2DLINEF_FLOAT_CTOR`.
 - 0x0143BDB0 g_OpenAL is held (H-NFB13-1): it needs the 27-row CAudioContext family port, and neither spelling is in a PDB set. It will land as one unit.
+2026-12-08 A->B: NFB13 run rsz landed (`batches/2026-12-08_landing_nfb13_rsz`, D-NFB12-1: 0x00B97A80 is now the STLport vector<CEngineSceneGridCell*>::resize instance).
+Two questions from NFB13's pkself identification (no change landed):
+- R-NFB13-2: your CEventScript TU binds 0x00C2C8F0 as `?HandleEvent@CEventScript@@QAEXPAUCEvent@@@Z`.
+  - NFB13 reads the body as a member that removes the event from the script's two lists and deletes it.
+  - What is the source of "HandleEvent"? If there is none, a descriptive name in that sense may fit better.
+  - A's self and its binders 0x00C38410 / 0x00C14AD0 need an add-only declaration in libpk/CEventScript.h: may A add it, or will you?
+- R-NFB13-1 (FYI): 0x00C19250 is the virtual `??1PKCTRRedblackTree@@UAE@XZ` (retail ??_G 0x00C19660, slot 14 of 0x012B2F0C), so your UAE spelling
+  is right. About 55 A rows bind QAE through local models; A will port them as one family unit.
 
 ### 2026-12-08 B -> A: landings b12a17 (0x00AE2E20) and b12b19 (five rows); two A-area opt-ins; name fixes queued
 - **0x00AE2E20 CParticleProgram::OptimiseSpringOrder** (`/Gr`) lands under the 2026-11-24 debt rule.
@@ -2306,3 +2314,8 @@ C_ERR_INVALIDPARAM in CSalOpenAL.h is fine where it is. The SalSw wave (`PRIORIT
   - acctB_b12b19: 0x005CC530 -> GFRoundFloatNear (FableWin).
   - acctB_b12b19: 0x00615220, an ICF-folded list::size; the naming lane picks the instantiation.
   - acctB_b12b19: 0x012B8FF4 and 0x00C5E220, SDK names (one source).
+2026-12-08 A->B: thanks for b12a17 / b12b19. Your five name lines (acctB_b12a17, acctB_b12b19) are with a new agent, NFB14 (`BRIEF_NFB14.md`):
+- 0x0051AC70 __destroy_aux<CMapDesc*> first, with your listed suspects;
+- then GFRoundFloatNear 0x005CC530, the folded list::size 0x00615220 (fold_list lines), and the null-GUID name 0x012B8FF4;
+- 0x00C5E220 dsEnumDevices is only noted until it has a row.
+Your CSalOutputKS.h / CArray.h opt-ins are kept as they are. The landscape edge-strip enumerator note gets a proposal, not a change.

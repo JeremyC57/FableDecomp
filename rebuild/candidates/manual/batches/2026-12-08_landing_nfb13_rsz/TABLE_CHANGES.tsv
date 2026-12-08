@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?InsertN@CRetailVector_00b97a80@@QAEXPAJKABJ@Z	00b97250	00b97a80	D-NFB12-1: 0x00B97A80 now the STLport resize instance; it calls _M_fill_insert by 0x00B97250's self ?_M_fill_insert@?$vector@PAVCEngineSceneGridCell@@...@@QAEXPAPAVCEngineSceneGridCell@@IABQAV3@@Z, already bound (witness 0x00B94540), so no add; made-up class, census: no other landed source names it
+delete	?resize@CGridCellArray@@QAEXIABQAVCEngineSceneGridCell@@@Z	00b97a80	00b93eb0	0x00B93EB0 ported onto STLport vector<CEngineSceneGridCell*>: calls 0x00B97A80 by its new self; made-up class (CGridCellArray also modelled, unbound, in 0x00B91CA0)
+add	?resize@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXIABQAVCEngineSceneGridCell@@@Z	00b97a80	00b93eb0	0x00B97A80's new self (STLport spelling)

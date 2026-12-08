@@ -4581,7 +4581,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CEngineSceneMap@@6B@	012a3e60	00b94a40
 ?Erase@CRetailTree_erase00b95ee0@@QAEXPAUnode@1@@Z	00b95ee0	00b96b60
 ?Insert@CRetailTree_00b96e40@@QAEPAUSIterator@N_00b960c0@@PAU23@PAUSNode@@1ABUSValue@@1@Z	00b96d70	00b96e40
-?InsertN@CRetailVector_00b97a80@@QAEXPAJKABJ@Z	00b97250	00b97a80
 ?Erase@CRetailTree_erase00b97580@@QAEXPAUnode@1@@Z	00b97580	00b97d90
 ?EraseFrom@CRetailEntryList_00b98230@@QAEXPAUSEntryNode_00b98230@@@Z	00b97580	00b98230
 ?Erase@CRetailTree_erase00b98350@@QAEXPAUnode@1@@Z	00b98350	00b98800
@@ -14462,7 +14461,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Reset@CEnginePrimitiveOcclusionManagerMethods@@QAEXPAVCEnginePrimitiveOcclusionInfo@@@Z	00b2fa40	00b92450
 ?BuildCellBounds@CEngineSceneGrid@@QAE_NPAVC3DBoundingBox@@PAKKK@Z	00b919c0	00b92d10
 ?GetCellCreate@CEngineSceneGrid@@QAEPAVCEngineSceneGridCell@@KK@Z	00b937a0	00b937a0
-?resize@CGridCellArray@@QAEXIABQAVCEngineSceneGridCell@@@Z	00b97a80	00b93eb0
 ??0CEngineSceneGrid@@QAE@PAV0@@Z	00b93eb0	00b949a0
 ?Reset@?$CCountedPointer@VCEngineSceneGrid@@@@QAEXPAVCEngineSceneGrid@@@Z	00b95a30	00b949a0
 ?resize@?$CRetailArray@V?$CCountedPointer@VCEngineSceneGrid@@@@@@QAEXIABV?$CCountedPointer@VCEngineSceneGrid@@@@@Z	00b98170	00b949a0
@@ -42212,3 +42210,4 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ?Update@COrbitGame@NCameraModes@@UAEXXZ	0087c150	00699a50
 ?GetModeType@CStringAndCage@NCameraModes@@UBE?AW4EMode@2@XZ	0069dea0	0069e2e0
 ?Update@CStringAndCageBase@NCameraModes@@UAEXXZ	008728c0	0069e2e0
+?resize@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXIABQAVCEngineSceneGridCell@@@Z	00b97a80	00b93eb0

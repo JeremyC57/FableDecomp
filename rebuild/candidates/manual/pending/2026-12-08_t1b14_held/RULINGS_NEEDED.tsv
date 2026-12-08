@@ -1,0 +1,3 @@
+id	address	question	status
+R-T1B14-1	00986830	Can object mode (or a c2 mod/ref hook) test whether retail compiled LowerBound 0x0040F020 after BackAwayUpdate (no side-effect summary, hence the creature reload)? binl only hooks inline decisions	open (not blocking: row held undecided)
+R-T1B14-2	00eea240	The plain T1B3 v2/v4 forms reach retail (EQ 384) only with ~CScriptGameResourceObjectScriptedThingBase on the budget path at all sites AND ~CScriptThing on the budget path at one site (the follow exit); ~CScriptThing at all sites gives 395. Does a per-site set count as compile order (hold for object mode) or not?	open (row HELD as compile_order meanwhile)

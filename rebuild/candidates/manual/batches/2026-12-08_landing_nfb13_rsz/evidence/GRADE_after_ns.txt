@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00b97a80   RELOCATION_MATCH PASS   Resize_CRetailVector_00b97a80
+00b93eb0   RELOCATION_MATCH PASS   CEngineSceneGrid
+
+WINS: 2
+  00b97a80 RELOCATION_MATCH _global::?resize@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXIABQAVCEngineSceneGridCell@@@Z
+  00b93eb0 RELOCATION_MATCH CEngineSceneGrid::??0CEngineSceneGrid@@QAE@K@Z
+EXIT 0

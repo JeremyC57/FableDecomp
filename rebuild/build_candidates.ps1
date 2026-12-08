@@ -176414,7 +176414,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b97a80'
-        Module = '_global'
+        Module = 'std::vector<CEngineSceneGridCell*,std::allocator<CEngineSceneGridCell*> >'
         Source = '00/b9/global_ResizeCRetailVector00b97a80_00b97a80.cpp'
         TestSource = '00/b9/global_ResizeCRetailVector00b97a80_00b97a80_test.cpp'
         PassPattern = '00b97a80_TEST PASS'

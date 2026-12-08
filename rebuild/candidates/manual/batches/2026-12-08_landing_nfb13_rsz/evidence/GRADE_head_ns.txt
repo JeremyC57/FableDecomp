@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00b97a80   WARN RELOC_NAME: ?InsertN@CRetailVector_00b97a80@@QAEXPAJKABJ@Z -> 00b97250 labelled 'std::vector::_M_fill_insert'
+00b97a80   RELOCATION_MATCH PASS   Resize_CRetailVector_00b97a80
+00b93eb0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b93eb0   RELOCATION_MATCH PASS   CEngineSceneGrid
+
+WINS: 2
+  00b97a80 RELOCATION_MATCH _global::Resize_CRetailVector_00b97a80
+  00b93eb0 RELOCATION_MATCH CEngineSceneGrid::??0CEngineSceneGrid@
+EXIT 0

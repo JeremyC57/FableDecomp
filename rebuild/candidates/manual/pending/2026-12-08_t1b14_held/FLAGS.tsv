@@ -1,0 +1,3 @@
+item	note
+c2 budget limits are per function	c2 3077: the running total [0x10882B5C] is reset to the caller own IL size at each function (0x107724FC) and the share limit is max(1000, 2*own size) (0x10772501). A one-row TU therefore does not under-count TU-wide budget use. A small caller never runs its share below a 53-byte dtor over a handful of sites, so its budget path expands every exit (0x00E200B0, 0x00EEA240)
+binlf2 per-site ordinals	binl/binlf2.py adds cfg idx {prefix: [global ordinals]} (an.py prints F<ord>). A per-site set is an oracle beyond per-callee compile order (compile state is per callee); it is used only to show that no set reaches retail

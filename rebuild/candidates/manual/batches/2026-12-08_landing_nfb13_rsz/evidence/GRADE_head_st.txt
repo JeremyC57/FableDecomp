@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00b97a80   LEAF_MISMATCH(?Resize_CRetailVector_00b97a80@CRetailVector_00b97a80@@QAEXK) PASS   Resize_CRetailVector_00b97a80
+00b93eb0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00b93eb0   HEADER_POLICY    -      CEngineSceneGrid
+
+WINS: 0
+EXIT 0

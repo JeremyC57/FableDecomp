@@ -42301,7 +42301,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00b97940	RbTree_Clear_00b97940	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b9\CTCCarryable_OnKill_00b97940.cpp
 00b97980	_M_copy	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
 00b97a60	`scalar deleting destructor'	CEngineSceneGrid	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\b9\CLandscapeBackgroundPatch_vectordeletingdestructor_00b97a60.cpp
-00b97a80	Resize_CRetailVector_00b97a80	_global	__thiscall	void	3	vector<unsigned_int,std::allocator<unsigned_int>_> *,uint,uint	1	yes	accepted									
+00b97a80	resize	std::vector<CEngineSceneGridCell*,std::allocator<CEngineSceneGridCell*> >	__thiscall	void	3	vector<unsigned_int,std::allocator<unsigned_int>_> *,uint,uint	1	yes	accepted									
 00b97af0	~vector	std::vector<CCountedPointer<CEngineSceneGrid>, std::allocator<CCountedPointer<CEngineSceneGrid>>>	__thiscall	void	1	CActiveFile *	1	yes	accepted									
 00b97b60	operator[]	std::map	__thiscall	CShopItem *	2	map<long,CShopItem,std::less<long>,std::allocator<std::pair<long_const_,CShopItem>_>_> *,long *	1	yes	accepted									
 00b97c10	std_map_find_or_insert	_global	unknown	undefined	0		0	yes	accepted									

@@ -1,0 +1,18 @@
+?FollowThread@CExpression_FollowScript@NScript@@QAEXXZ 17 decisions
+  0 H r=1 sz=   - sh=    - cap=-   ?IsAlive@CScriptThing@@UBE_NXZ
+  1 H r=1 sz=   - sh=    - cap=-   ?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ
+  2 H r=1 sz=   - sh=    - cap=-   ??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+  3 H r=0 sz=   - sh=    - cap=-  1 ??1CScriptThing@@UAE@XZ
+  4 H r=1 sz=   - sh=    - cap=-   ??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+  5 H r=1 sz=   - sh=    - cap=-   ??0CScriptGameResourceObjectBase@@QAE@XZ
+  6 H r=1 sz=   - sh=    - cap=-   ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+  7 B r=1 sz=  47 sh=  883 cap=518 F1 ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+  8 H r=1 sz=   - sh=    - cap=-   ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+  9 H r=1 sz=   - sh=    - cap=-   ??1CScriptGameResourceObjectBase@@UAE@XZ
+ 10 B r=1 sz=  53 sh=  739 cap=797 F2 ??1CScriptThing@@UAE@XZ
+ 11 H r=1 sz=   - sh=    - cap=-   ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+ 12 B r=1 sz=  47 sh=  589 cap=1044 F2 ??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ
+ 13 H r=1 sz=   - sh=    - cap=-   ??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ
+ 14 H r=1 sz=   - sh=    - cap=-   ??1CScriptGameResourceObjectBase@@UAE@XZ
+ 15 H r=0 sz=   - sh=    - cap=-  3 ??1CScriptThing@@UAE@XZ
+ 16 H r=0 sz=   - sh=    - cap=-  4 ??1CScriptThing@@UAE@XZ

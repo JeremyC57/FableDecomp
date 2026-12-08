@@ -1,0 +1,3 @@
+address	from	to	why
+00b97250	split_unknown	agree_std	the made-up InsertN binding (witness 0x00B97A80) deleted; 0x00B97A80 binds _M_fill_insert by its self
+00b97a80	split_unknown	agree_std	self respelt to the STLport resize instance; the CGridCellArray stand-in binding replaced by the self spelling (witness 0x00B93EB0)

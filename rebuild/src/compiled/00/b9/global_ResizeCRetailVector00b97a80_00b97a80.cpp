@@ -1,36 +1,14 @@
-// CRetailVector_00b97a80::resize(unsigned long, const T&) -- 4-byte elements: shrinking copies the (empty) tail down with memmove through the inlined helper and moves `last`, growing calls InsertN @ 0x00B97250 at the end
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B97A80, oracle length 87 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov edx,[n] ; push esi ; push edi ; mov edi,ecx ; mov eax,[edi+4] ; mov esi,[edi] ; mov ecx,eax ; sub ecx,esi ; sar ecx,2 ; cmp edx,ecx ; jae G ; cmp eax,eax ; lea ecx,[esi+edx*4] ; jne M ; mov eax,ecx ; mov [edi+4],eax ; pop edi ; pop esi ; ret 8 ; M: mov esi,eax ; sub esi,eax ; push esi ; push eax ; push ecx ; call memmove ; add esp,0Ch ; add eax,esi ; mov [edi+4],eax ; pop edi ; pop esi ; ret 8 ; G: mov esi,[value] ; push esi ; sub edx,ecx ; push edx ; push eax ; mov ecx,edi ; call InsertN ; pop edi ; pop esi ; ret 8
-// Retail vector resize for 4-byte scalars: when the new size is smaller, `erase(begin() + n,
-// end())` is inlined as the copy-down helper -- `if (last != end)` is kept although both are
-// the end pointer (`cmp eax,eax`), the tail is moved with memmove (@ 0x00BFEAE6) and the new end
-// is the destination plus the byte count -- followed by the store of `last`; otherwise
-// InsertN @ 0x00B97250 appends `n - size()` copies of the value at the end. The manifest label
-// is propagated across element sizes; names are descriptive. One of 17 bodies of this shape.
-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);
+// std::vector<CEngineSceneGridCell*>::resize(size_type n, CEngineSceneGridCell* const& x) -- STLport 4.6 resize: erase(begin() + n, end())
+// when shrinking (the POD tail copied down with memmove, then the new finish), else _M_fill_insert(end(), n - size(), x) @ 0x00B97250.
+// Leaf: ?resize@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXIABQAVCEngineSceneGridCell@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B97A80, 87 bytes, `ret 8`.
+// Name (NFB13 run rsz, D-NFB12-1): was the made-up ?Resize_CRetailVector_00b97a80@CRetailVector_00b97a80@@QAEXKABJ@Z over a long-element
+//   model. Ego_r.pdb names ?resize@?$vector@PAVCEngineSceneGridCell@@...@@QAEXIPAVCEngineSceneGridCell@@@Z (its Dinkumware by-value form);
+//   the repo's STLport spelling takes the value by const reference (EXTRA_RULES 2026-11-20; as landed 0x004428F0 resize<long>). Only
+//   caller: CEngineSceneGrid::CEngineSceneGrid 0x00B93EB0 (GridCells.resize(Size * Size, 0)). _M_fill_insert is 0x00B97250's self.
+// Bytes: the STLport header's own resize body, explicitly instantiated (as 0x004428F0).
+#include "stlport/fable_containers.h"
 
-struct CRetailVector_00b97a80 {
-    long* first;                      // +0
-    long* last;                       // +4
-    long* end;                        // +8
-    void InsertN(long* where, unsigned long count, const long& value);   // 0x00B97250
-    static long* CopyDown(long* src, long* srcEnd, long* dest)
-    {
-        if (src == srcEnd)
-            return dest;
-        unsigned long bytes = (unsigned long)((char*)srcEnd - (char*)src);
-        return (long*)((char*)memmove(dest, src, bytes) + bytes);
-    }
-    void Resize_CRetailVector_00b97a80(unsigned long n, const long& value);
-};
+class CEngineSceneGridCell;
 
-void CRetailVector_00b97a80::Resize_CRetailVector_00b97a80(unsigned long n, const long& value)
-{
-    if (n < (unsigned long)(last - first))
-        last = CopyDown(last, last, first + n);   // erase(begin() + n, end())
-    else
-        InsertN(last, n - (last - first), value);
-}
+template void std::vector<CEngineSceneGridCell*>::resize(unsigned int, CEngineSceneGridCell* const&);

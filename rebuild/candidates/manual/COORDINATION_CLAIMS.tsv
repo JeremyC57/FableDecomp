@@ -2089,3 +2089,6 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB13cam2 run cam2 (NFB13: account B acctB_b12b14 leftovers, F-NFB12-1 camera binders + held 0x00697E20 / 0x0069C2F0)	naming	done	agent NFB13 handed back run cam2; coordinator lands it
 2026-12-08	A	NFB13b18 run b12b18 (NFB13: account B run 18, 0x0069E2E0 GETTERS_INLINE port + 0x00A577B0 ContainedBy / OnLeft binder)	naming	done	agent NFB13 handed back run b12b18; coordinator lands it
 2026-12-08	A	T1B14b1 batch b1 (T1B14: 0x0052AD00 CThingMarker::Alloc)	tier1b	done	agent T1B14 handed back batch b1; coordinator lands it
+2026-12-08	A	NFB13rsz run rsz (NFB13: D-NFB12-1, 0x00B97A80 STLport vector resize self + 0x00B93EB0 port)	naming	done	agent NFB13 handed back run rsz; coordinator lands it
+2026-12-08	A	T1B14 tier 1b triage (PRIORITY t1b14: T1B14_ROWS.tsv)	tier1b	released	agent finished: b1 0x0052AD00 landed; 9 held, classified in pending/2026-12-08_t1b14_held
+2026-12-08	A	NFB14 naming (PRIORITY nfb14: account B acctB_b12a17 / acctB_b12b19 name requests)	naming	claimed	agent NFB14 in wt_T1B2 / agentNFB14 (brief pending/2026-12-06_alloc_factories/BRIEF_NFB14.md)
