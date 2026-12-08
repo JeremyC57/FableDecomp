@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00e06440   RELOCATION_MATCH PASS   WatchForMissionRules
+
+WINS: 1
+  00e06440 RELOCATION_MATCH NScript::CQ_TraderEscortScript::?WatchForMissionRules@CQ_TraderEscortScript@NScript@@QAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NScriptCQTraderEscortScript_WatchForMissionRules_00e06440

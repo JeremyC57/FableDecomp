@@ -412520,6 +412520,13 @@ $catalog = @(
         TestSource = '00/69/CGameCameraManager_UpdateTransitions_0069a2a0_test.cpp'
         PassPattern = '0069a2a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00e06440'
+        Module = 'NScript::CQ_TraderEscortScript'
+        Source = '00/e0/NScriptCQTraderEscortScript_WatchForMissionRules_00e06440.cpp'
+        TestSource = '00/e0/NScriptCQTraderEscortScript_WatchForMissionRules_00e06440_test.cpp'
+        PassPattern = '00e06440_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

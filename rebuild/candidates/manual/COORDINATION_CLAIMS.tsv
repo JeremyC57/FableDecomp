@@ -2026,3 +2026,4 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB11b13b run b12b13b (NFB11: account B acctB_b12b13, 0x00991C10 DisplayProgress binder port; R-NFB11-3 strict unchanged from HEAD accepted)	naming	done	agent NFB11 handed back run b12b13b; coordinator lands it
 2026-12-08	A	NFB12 naming (PRIORITY nfb12: B leftovers acctB_b12b13 lines 3-4 + NFB11 open items; then def61, nfb9b)	naming	claimed	agent NFB12 in wt_BEH69 / agentNFB12 (brief pending/2026-12-06_alloc_factories/BRIEF_NFB12.md)
 2026-12-08	B	0x0069A2A0	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b14)
+2026-12-08	A	T1B11b1 batch b1 (T1B11: 0x00E06440 CQ_TraderEscortScript::WatchForMissionRules)	tier1b	done	agent T1B11 handed back batch b1; coordinator lands it
