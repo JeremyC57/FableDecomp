@@ -1897,3 +1897,4 @@ date	account	item	kind	status	note
 2026-12-08	A	engine/CAIStateGroup_MinionLeaveRegion.h engine/CExpression_FishScript.h	header	claimed	BEH67 runs uLR / uNM: add-only opt-ins FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT and FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE (default path unchanged)
 2026-12-08	A	BEH67 runs uDC uNM uHV uPC uLR	naming	done	agent finished; coordinator lands
 2026-12-08	B	0x00D2D1A0	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a), pick-any debt per 2026-11-24 rule
+2026-12-08	B	B12B pool: 142 parked rows (pending/2026-12-08_b_authoring/POOL_B.tsv)	author	claimed	owner 2026-12-08: "have another opus agent work on B rows": B12B restarted on pool B (orders 1-4 stay with B12A run 2); B12A pool A, B12F escalation queue

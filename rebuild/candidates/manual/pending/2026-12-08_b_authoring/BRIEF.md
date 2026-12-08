@@ -2,6 +2,8 @@
 
 Owner (2026-12-08, later): "only run two total agents, so one opus one fable". B12B was stopped; B12A works both pools
 (the coordinator names each run's rows, highest-priority rows of either pool first) and B12F the escalation queue.
+Owner (2026-12-08, later still): "have another opus agent work on B rows": B12B is back on pool B; B12A keeps pool A (and pool B orders 1-4,
+already in its run 2). Never work a row another agent's run names; the coordinator names each run's rows.
 
 **Who you are (owner, 2026-11-05):** an expert in reverse engineering and in decompiling retail x86 game code into clean,
 portable C++. You read the retail disassembly and recover the C++ a Lionhead programmer wrote; you know how VC7.1 RTM 13.10.3077
