@@ -412645,6 +412645,50 @@ $catalog = @(
         TestSource = '00/d0/NScriptCQBanditCampBossBattleScriptCCampHostage_Main_00d07e50_test.cpp'
         PassPattern = '00d07e50_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00bf32b0'
+        Module = 'CEngineDynamic3DResourceManager<CEngineDynamic3DResource<CVertexBufferWin32,3>>'
+        Source = '00/bf/CEngineDynamic3DResourceManagerCEngineDynamic3DResourceCVertexBufferWin323_ReleaseResources_00bf32b0.cpp'
+        TestSource = '00/bf/CEngineDynamic3DResourceManagerCEngineDynamic3DResourceCVertexBufferWin323_ReleaseResources_00bf32b0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlS48'
+        PassPattern = '00bf32b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a5a9d0'
+        Module = 'std'
+        Source = '00/a5/std_transform_00a5a9d0.cpp'
+        TestSource = '00/a5/std_transform_00a5a9d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00a5a9d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c75050'
+        Module = 'CFloatDiffuser'
+        Source = '00/c7/CFloatDiffuser_Create_00c75050.cpp'
+        TestSource = '00/c7/CFloatDiffuser_Create_00c75050_test.cpp'
+        PassPattern = '00c75050_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00b84b20'
+        Module = 'CEngineSubPrimitiveRenderer'
+        Source = '00/b8/CEngineSubPrimitiveRenderer_SortSingleRadix_00b84b20.cpp'
+        TestSource = '00/b8/CEngineSubPrimitiveRenderer_SortSingleRadix_00b84b20_test.cpp'
+        PassPattern = '00b84b20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '007eda90'
+        Module = 'CTCCarriedActionUseFood'
+        Source = '00/7e/CTCCarriedActionUseFood_OnActionUse_007eda90.cpp'
+        TestSource = '00/7e/CTCCarriedActionUseFood_OnActionUse_007eda90_test.cpp'
+        PassPattern = '007eda90_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a60410'
+        Module = '_global'
+        Source = '00/a6/global_GFRemoveComments_00a60410.cpp'
+        TestSource = '00/a6/global_GFRemoveComments_00a60410_test.cpp'
+        PassPattern = '00a60410_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

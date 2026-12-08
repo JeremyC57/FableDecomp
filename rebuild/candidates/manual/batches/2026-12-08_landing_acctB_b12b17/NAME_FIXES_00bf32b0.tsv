@@ -1,0 +1,2 @@
+address	landed_spelling	correct_symbol	sources
+00ac20d0	?func_00ac20d0@CSlot4Owner_Retail@@QAEXXZ (self_symbols.tsv; manifest func_00ac20d0 / CThingFilter_IsValid)	?Sizeof@CVertexBufferBase@@QBEKXZ	Ego_r.pdb 0x00BD6DB0 + FableWin.pdb 0x03315000 ?Sizeof@CVertexBufferBase@@QBEKXZ; body = slot-4 DoSizeof thunk of CVertexBufferWin32 (vtable 0x0129BA20 slot 4); callers 0x00BF32B0 / 0x00BCA950 bind this spelling (reloc_bindings.tsv). Possible identical-body sharing with other slot-4 thunks: check before renaming

@@ -2063,3 +2063,9 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB12pk run pkdtor (NFB12: acctB_b12b16, libpk event-script dtors, 7 rows)	naming	done	agent NFB12 handed back run pkdtor; coordinator lands it
 2026-12-08	A	NFB12pk run pkdtor (NFB12: acctB_b12b16, libpk event-script dtors, 7 rows)	naming	claimed	reverted before commit: post pk NF532-4, the thin rows 0x00C2C700 / 0x00C2CD90 / 0x00C147D0 / 0x00C2D0A0 emit a 25 B ~CEventContainer and 45 B ??_GCEventContainer (retail 73 / 30, at 0x00C2D030 / 0x00C2D080); back to the agent
 2026-12-08	A	NFB12nfb9b run nfb9b (NFB12: PRIORITY nfb9b, four CSymbolMap dtor binders onto UAE ~CSymbolMap)	naming	done	agent NFB12 re-handed run nfb9b (0x006FD400 ??_GCManager copy fixed); coordinator lands it
+2026-12-08	B	0x00BF32B0	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b17)
+2026-12-08	B	0x00A5A9D0	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b17)
+2026-12-08	B	0x00C75050	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b17)
+2026-12-08	B	0x00B84B20	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b17)
+2026-12-08	B	0x007EDA90	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b17)
+2026-12-08	B	0x00A60410	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b17)

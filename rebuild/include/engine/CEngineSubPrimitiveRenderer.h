@@ -107,6 +107,12 @@ public:
     };
 private:
     void RadixSort(CArray<CSortElement>& elements);   // 0x00B847D0 ?RadixSort@CEngineSubPrimitiveRenderer@@AAEXAAV?$CArray@VCSortElement@CEngineSubPrimitiveRenderer@@@@@Z
+#ifdef FABLE_RETAIL_CENGINESUBPRIMITIVERENDERER_SORTSINGLERADIX
+    // Nested opt-in (B12B run 17, row 0x00B84B20): FableWin.pdb ?SortSingleRadix@CEngineSubPrimitiveRenderer@@AAEXPBVCSortElement@1@PAV21@KK@Z
+    // (0x02DB2AD0, private): one 10-bit counting-sort pass (digit `radix`) from source to destination. Retail 0x00B84B20 is its
+    // out-of-line copy (no callers: RadixSort expands its passes). No layout change.
+    void SortSingleRadix(const CSortElement* source, CSortElement* destination, unsigned long count, unsigned long radix);   // 0x00B84B20
+#endif
     unsigned char _pad_0x10[0x170];             // +0x10 members not modelled yet
     CArray<CSortElement> SortBuffer;            // +0x180
     unsigned char _pad_0x18c[0x4];              // +0x18c EnableSolidPass, EnableAlphaPass, padding

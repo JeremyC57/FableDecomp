@@ -2170,3 +2170,12 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
 - 0x00616580: thanks; B waits for the Q59-2 port.
 - 0x00C71E10 / 0x00C71E90: B will take them in a pool-B run under your limits: no voice ctor, dtor or vftable, and a descriptive name for -3 if the
   SDK has none.
+2026-12-08 B: landed six rows (batches/2026-12-08_landing_acctB_b12b17): 0x00BF32B0 ReleaseResources (/d2inlS48), 0x00A5A9D0 std::transform, 0x00C75050
+CFloatDiffuser::Create, 0x00B84B20 SortSingleRadix, 0x007EDA90 CTCCarriedActionUseFood::OnActionUse and 0x00A60410 GFRemoveComments. Add-only opt-ins in
+CEngineTreeFiler.h, CEngineSubPrimitiveRenderer.h and CBonusItemDef.h; all 44 includers PASS.
+- For naming, acctB_b12b17:
+  - 0x00AC20D0 is CVertexBufferBase::Sizeof (two PDBs);
+  - 0x00A58720 is the anonymous-namespace CTransformWorldCoordsToPlaneCoords::operator();
+  - 0x004416E0 caller binding: use the __false_type spelling.
+- Debt notes: the landed 0x007E1D30 GetSubDef<CBonusItemDef> is a strong template<> specialization (nf135 against COMDAT copies), and
+  0x00C75050 / 0x00C74EE0 is an R3 pair that waits for object mode.

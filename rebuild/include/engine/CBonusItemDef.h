@@ -14,11 +14,20 @@
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF330 NOTES).
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_DEF_CLASS_BASE.
 #include "engine/CSubDefClassBase.h"
+#ifdef FABLE_RETAIL_CBONUSITEMDEF_STATGETTYPENAME
+#include "fable_string.h"
+#endif
 class CDefClassBase;
 class CPersistContext;
 #pragma pack(push, 1)
 class CBonusItemDef : public CSubDefClassBase {
 public:
+#ifdef FABLE_RETAIL_CBONUSITEMDEF_STATGETTYPENAME
+    // Opt-in (B12B run 17, row 0x007EDA90 CTCCarriedActionUseFood::OnActionUse): FableWin.pdb ?StatGetTypeName@CBonusItemDef@@SI?AVCCharString@@XZ,
+    // inline in the release build; the "CBonusItemDef" literal the landed GetSubDef<CBonusItemDef> 0x007E1D30 passes. Needs
+    // FABLE_RETAIL_CCHARSTRING. No layout change.
+    static CCharString __fastcall StatGetTypeName() { return CCharString("CBonusItemDef", -1); }
+#endif
 #ifdef FABLE_RETAIL_CBONUSITEMDEF_ALLOC
 // Opt-in (wfE11, 2026-11-15, row 0x0044C72B CGameDefinitionManager::InitAndCompile, which registers its address): the static allocator
 // ?Alloc@CBonusItemDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
@@ -55,31 +64,31 @@ public:
     float         AlcoholicStrength;                         // +0x70
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CBonusItemDef) == 0x74);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, HealthModifier) == 0x28);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, AddsFatness) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, _pad_0x2d) == 0x2d);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, StaminaModifier) == 0x30);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, SecondsToApplyHealthIncreaseOver) == 0x34);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, WillExperience) == 0x38);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, SkillExperience) == 0x3c);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, StrengthExperience) == 0x40);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, MoralityChange) == 0x44);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, AgreeablenessChange) == 0x48);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, AttractivenessChange) == 0x4c);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, ScarinessChange) == 0x50);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, MaxHealthIncrease) == 0x54);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, MaxStaminaIncrease) == 0x58);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, ChangeTimeOfDayToDay) == 0x5c);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, ChangeTimeOfDayToNight) == 0x5d);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, _pad_0x5e) == 0x5e);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, SpeedMultiplier) == 0x60);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, SecondsForSpeedMultiplierToLast) == 0x64);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, ParticleEffect) == 0x68);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, AddsDrunkenness) == 0x6c);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, _pad_0x6d) == 0x6d);
-FABLE_STATIC_ASSERT(offsetof(CBonusItemDef, AlcoholicStrength) == 0x70);
+FABLE_STATIC_ASSERT_AT(58, sizeof(CBonusItemDef) == 0x74);
+FABLE_STATIC_ASSERT_AT(59, offsetof(CBonusItemDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(60, offsetof(CBonusItemDef, HealthModifier) == 0x28);
+FABLE_STATIC_ASSERT_AT(61, offsetof(CBonusItemDef, AddsFatness) == 0x2c);
+FABLE_STATIC_ASSERT_AT(62, offsetof(CBonusItemDef, _pad_0x2d) == 0x2d);
+FABLE_STATIC_ASSERT_AT(63, offsetof(CBonusItemDef, StaminaModifier) == 0x30);
+FABLE_STATIC_ASSERT_AT(64, offsetof(CBonusItemDef, SecondsToApplyHealthIncreaseOver) == 0x34);
+FABLE_STATIC_ASSERT_AT(65, offsetof(CBonusItemDef, WillExperience) == 0x38);
+FABLE_STATIC_ASSERT_AT(66, offsetof(CBonusItemDef, SkillExperience) == 0x3c);
+FABLE_STATIC_ASSERT_AT(67, offsetof(CBonusItemDef, StrengthExperience) == 0x40);
+FABLE_STATIC_ASSERT_AT(68, offsetof(CBonusItemDef, MoralityChange) == 0x44);
+FABLE_STATIC_ASSERT_AT(69, offsetof(CBonusItemDef, AgreeablenessChange) == 0x48);
+FABLE_STATIC_ASSERT_AT(70, offsetof(CBonusItemDef, AttractivenessChange) == 0x4c);
+FABLE_STATIC_ASSERT_AT(71, offsetof(CBonusItemDef, ScarinessChange) == 0x50);
+FABLE_STATIC_ASSERT_AT(72, offsetof(CBonusItemDef, MaxHealthIncrease) == 0x54);
+FABLE_STATIC_ASSERT_AT(73, offsetof(CBonusItemDef, MaxStaminaIncrease) == 0x58);
+FABLE_STATIC_ASSERT_AT(74, offsetof(CBonusItemDef, ChangeTimeOfDayToDay) == 0x5c);
+FABLE_STATIC_ASSERT_AT(75, offsetof(CBonusItemDef, ChangeTimeOfDayToNight) == 0x5d);
+FABLE_STATIC_ASSERT_AT(76, offsetof(CBonusItemDef, _pad_0x5e) == 0x5e);
+FABLE_STATIC_ASSERT_AT(77, offsetof(CBonusItemDef, SpeedMultiplier) == 0x60);
+FABLE_STATIC_ASSERT_AT(78, offsetof(CBonusItemDef, SecondsForSpeedMultiplierToLast) == 0x64);
+FABLE_STATIC_ASSERT_AT(79, offsetof(CBonusItemDef, ParticleEffect) == 0x68);
+FABLE_STATIC_ASSERT_AT(80, offsetof(CBonusItemDef, AddsDrunkenness) == 0x6c);
+FABLE_STATIC_ASSERT_AT(81, offsetof(CBonusItemDef, _pad_0x6d) == 0x6d);
+FABLE_STATIC_ASSERT_AT(82, offsetof(CBonusItemDef, AlcoholicStrength) == 0x70);
 #else
 #pragma pack(push, 1)
 class CBonusItemDef {
