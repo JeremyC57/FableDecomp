@@ -2078,3 +2078,9 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00C71E90	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b18)
 2026-12-08	B	0x00A57030	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b18)
 2026-12-08	B	0x0069A2A0	port	done	R-NFB12-2: moved onto FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_GETTERS_INLINE (batches/2026-12-08_landing_acctB_b12b18); A ports 0x0069E2E0
+2026-12-08	B	0x00AE2E20	author	done	B12A: landed RELOCATION_MATCH /Gr as 2026-11-24 debt (leaf-called 0x00464ACE copy identical to landed 0x009CCEF0) (batches/2026-12-08_landing_acctB_b12a17)
+2026-12-08	B	0x00B1BC80	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b19)
+2026-12-08	B	0x00BE37E0	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b19)
+2026-12-08	B	0x0093AA40	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b19)
+2026-12-08	B	0x00A0C6F0	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b19)
+2026-12-08	B	0x00C5E4E0	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b19)

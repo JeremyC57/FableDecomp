@@ -17,9 +17,24 @@ extern "C" {
  __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);   // IAT 0x0143FE10
 }
 #endif
+#ifdef FABLE_RETAIL_CSALFILE_CREATE
+// Opt-in (b1208 run 19, row 0x00C5E4E0 ?Create@CSalOutputKS@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z): the Win32 import CSalFile::Create calls.
+extern "C" __declspec(dllimport) HANDLE __stdcall CreateFileA(const char*, DWORD, DWORD, SECURITY_ATTRIBUTES*, DWORD, DWORD, HANDLE);
+#endif
 // All class and member names and access levels from original GameCODA SDK COFF.
 class CSalFile {
 public:
+#ifdef FABLE_RETAIL_CSALFILE_CREATE
+ // Opt-in (b1208 run 19, row 0x00C5E4E0): GameCODA 2.10 CODAApi.lib Release/SalOutputKS.obj ?Create@CSalFile@@QAE_NPBDKKPAU_SECURITY_ATTRIBUTES@@KKPAX@Z
+ // (COMDAT: `m_hDevice = CreateFileA(...)`, then `!= -1`) and ?IsOpen@CSalFile@@QBE_NXZ; CODAApiDbg.lib's copy calls CreateFileA then IsOpen,
+ // parameter names pName..hTemplate from its CodeView. Inline in retail (0x00C5E606..0x00C5E61A in CSalOutputKS::Create). Public.
+ bool Create(const char* pName, DWORD dwAccess, DWORD dwShare, SECURITY_ATTRIBUTES* pSecurity, DWORD dwCreate, DWORD dwFlags, HANDLE hTemplate)
+ {
+  m_hDevice = CreateFileA(pName, dwAccess, dwShare, pSecurity, dwCreate, dwFlags, hTemplate);
+  return IsOpen();
+ }
+ bool IsOpen() const { return m_hDevice != (HANDLE)-1; }
+#endif
 #ifdef FABLE_RETAIL_CSALOUTPUTKS_INLINE_MEMBERS
  CSalFile():m_hDevice((HANDLE)-1){}
 #endif

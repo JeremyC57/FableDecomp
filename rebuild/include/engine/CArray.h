@@ -232,6 +232,12 @@ public:
     // Declaration only.
     void push_back();
 #endif
+#ifdef FABLE_RETAIL_CARRAY_PUSHBACK_FASTPATH
+    // Retail opt-in (chunk 849, row 0x00AE2E20 CParticleProgram::OptimiseSpringOrder; Codex pass 12 shape): Lionhead's CArray::push_back
+    // (Ego_r.pdb ?push_back@?$CArray@K@@QAEXABK@Z) tests the free slot itself and hands the full case to STLport's vector::push_back;
+    // VC7.1 then calls vector<unsigned long>::_M_insert_overflow 0x00464ACE at the seed site (0x00AE2F36) and expands the others.
+    void push_back(const T& x) { if(this->_M_finish!=this->_M_end_of_storage._M_data) { std::_Construct(this->_M_finish,x); ++this->_M_finish; } else std::vector<T>::push_back(x); }
+#endif
 #ifdef FABLE_RETAIL_CARRAY_PUSHBACK
     // Retail opt-in (chunk 785, rows 0x00BE4660 / 0x00BE4FE0 water tesselators): Lionhead's own push_back pair (Ego_r.pdb
     // ?push_back@?$CArray@VCTVertexWaterBackground@@@@QAEXABVCTVertexWaterBackground@@@Z and ...QAEXXZ, the Sea twins likewise).

@@ -62,6 +62,11 @@ public:
     // Retail opt-in (chunk 1021): Ego_r.pdb ?SetAngleXY@CCamera@@QAEXM@Z (0x00B4D1B0), out of line in retail at 0x00A0C570.
     void SetAngleXY(float angle);                                        // 0x00A0C570
 #endif
+#ifdef FABLE_RETAIL_CCAMERA_SETANGLEYZ
+    // Retail opt-in (b1208 run 19, row 0x00A0C6F0): Ego_r.pdb / FableWin.pdb ?SetAngleYZ@CCamera@@QAEXM@Z (FableWin 0x030F62E0), out of line in
+    // retail at 0x00A0C6F0 (the CCamera TU's PDB member order: SetAngleXY 0x00A0C570, SetAngleYZ, SetAngleXZ 0x00A0C830). Declaration only.
+    void SetAngleYZ(float angle);                                        // 0x00A0C6F0
+#endif
 #ifdef FABLE_RETAIL_CCAMERA_MOVESIDEWAYS
     // Retail opt-in (chunk Q14, row 0x00A0C1B0): Ego_r.pdb / FableWin.pdb ?MoveSideways@CCamera@@QAEXM@Z, out of line in retail at
     // 0x00A0C1B0 (the sibling of the landed ?MoveForward@CCamera@@QAEXM@Z 0x00A0C250). Declaration only.

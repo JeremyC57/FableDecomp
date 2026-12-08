@@ -13,6 +13,18 @@ class CMovableResource;
 class CPatchTesselationEdgeStrip;
 class CTesselationData;
 enum LANDSCAPE_EDGE_STRIP_SIDE;                                          // MS forward enum
+#ifdef FABLE_RETAIL_LANDSCAPE_EDGE_STRIP_SIDE_ENUMERATORS
+// Retail opt-in (row 0x00BE37E0): the enumerators of FableWin.pdb LF_ENUM W4LANDSCAPE_EDGE_STRIP_SIDE@@ (int); not for a TU that also
+// includes engine/CLandscapeBackgroundPatch.h (its empty stand-in definition).
+enum LANDSCAPE_EDGE_STRIP_SIDE {
+    LANDSCAPE_EDGE_STRIP_SIDE_START = 0,
+    LANDSCAPE_EDGE_STRIP_SIDE_LEFT = 0,
+    LANDSCAPE_EDGE_STRIP_SIDE_RIGHT = 1,
+    LANDSCAPE_EDGE_STRIP_SIDE_TOP = 2,
+    LANDSCAPE_EDGE_STRIP_SIDE_BOTTOM = 3,
+    LANDSCAPE_EDGE_STRIP_SIDE_COUNT = 4
+};
+#endif
 class CLandscapeTesselatorBase {
 public:
 #ifdef FABLE_RETAIL_CLANDSCAPETESSELATORBASE_INLINE_CTOR
@@ -52,6 +64,14 @@ FABLE_FORCEINLINE void CLandscapeTesselatorBase::AddPoly(long a, long b, long c)
     BridgeIndexBuffer.push_back((unsigned short)a);
     BridgeIndexBuffer.push_back((unsigned short)b);
     BridgeIndexBuffer.push_back((unsigned short)c);
+}
+#endif
+#ifdef FABLE_RETAIL_CLANDSCAPETESSELATORBASE_SETBRIDGEINDEXBUFFERSIZE_INLINE
+// Retail opt-in (row 0x00BE37E0): ?SetBridgeIndexBufferSize@CLandscapeTesselatorBase@@IAEXJ@Z (FableWin.pdb 0x02CBCBD0: `BridgeIndexBuffer`
+// (+4) resize(size)); inline in retail, no out-of-line copy (0x00BE38D1..0x00BE38E5 call vector<unsigned short>::resize 0x00517900 in place).
+inline void CLandscapeTesselatorBase::SetBridgeIndexBufferSize(long size)
+{
+    BridgeIndexBuffer.resize(size);
 }
 #endif
 

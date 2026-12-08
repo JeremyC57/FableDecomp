@@ -20,6 +20,13 @@ public:
 public:
  virtual void Initialise(CAIBrain& brain, CThingAICreature& creature, long priority, EScriptAIPriority scriptPriority, const CCharString& name);
 #endif
+#ifdef FABLE_RETAIL_CAISTATEGROUP_BANDITSITROUNDCAMPFIRE_INITCREATUREPOSITION
+ // Add-only opt-in (b1208 run 19, row 0x0093AA40): the slot-3 override, FableWin.pdb 0x02B7D360
+ // ?InitCreaturePosition@CAIStateGroup_BanditSitRoundCampfire@@UAE_NXZ (public virtual; the CAIStateGroupBase slot 3 0x008FD270).
+ // Declaration only (an override: no new slot); it changes the emitted ??_7 slot 3 of an includer that emits the table.
+public:
+ virtual bool InitCreaturePosition();
+#endif
 private:
  CThingObject* GetPNearCampfire()const;
  CIntelligentPointer<CThingObject> PCampfire;
