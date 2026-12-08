@@ -1,7 +1,7 @@
 # B12B run-18 landing, 2026-12-08 (Account B): three rows plus the R-NFB12-2 port of 0x0069A2A0
 
-The three new rows are RELOCATION_MATCH + test PASS under strict headers. The includer recheck (126 rows of the four changed headers) is
-recorded in the follow-up commit.
+The three new rows are RELOCATION_MATCH + test PASS under strict headers. All 129 includers of the four changed headers regrade PASS
+(23 MATCH, 106 RELOCATION_MATCH). Nine are HEADER_POLICY under strict only (pre-existing local models) and PASS non-strict.
 
 - **0x00C71E10 CSalOpenALVoice::EAXSet** (vtable 0x012BEE40 slot 15), 2 grades. The GameCODA SDK form: `GetOpenAL().EAXSet(...)` and then the
   0x00C564F0 switch.
