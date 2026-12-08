@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	006b9d90	007713c0	NF501 witness: leaf relocation of landed row 007713c0 (func, self; target agree_pdb)

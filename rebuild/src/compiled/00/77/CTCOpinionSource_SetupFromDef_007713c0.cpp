@@ -1,7 +1,7 @@
 // CTCOpinionSource::SetupFromDef(long defIndex) -- load the opinion-source def for the index and copy its reaction switches, faction restriction (fetched as a faction def when set), produced opinion set and the 79 reaction flags; false when the def does not exist
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x007713C0, 219 bytes (`ret 4`; PDB ?SetupFromDef@CTCOpinionSource@@AAE_NJ@Z).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007713C0, 219 bytes (`ret 4`; PDB ?SetupFromDef@CTCOpinionSource@@QAE_NJ@Z: Ego_r 0x005A5D20 + FableWin 0x01F3B340, public; NFB3 corrected the AAE here).
 // Callees: CTCBase::PeekWorld() const @ 0x00686A80 -> CWorld::DefinitionManager (+0x10), CGameDefinitionManager::GetDef<COpinionSourceDef>
 //   @ 0x007719C0 and GetDef<CFactionDef> @ 0x006B9D90 (both labelled GetDef<CThingPhysicalSwitchDef>), COpinionSet::operator=
 //   @ 0x0045EF2D (11 landed callers name it CFloatVector::operator=; the PDB type here is COpinionSet), CMainGameComponent::
@@ -15,6 +15,10 @@
 // NF48 (round 7): COpinionSet's one member is Ego_r.pdb's CArray<float> OpinionValues, from the shared engine/CArray.h (a public
 // STLport 4.6.2 std::vector<float>); FABLE_RETAIL_STLP_VECTOR_ASSIGN declares vector<float>::operator= (0x0045EF2D) out of line, which
 // COpinionSet's implicit operator= calls (was a local three-word stand-in with its own COpinionSet::operator=).
+// NFB3 (acctB_b12b6, 2026-12-08): the faction lookup 0x006B9D90 is FableWin's CDefinitionManager::GetDef<CFactionDef>(long,
+//   CDefPointer<const CFactionDef>*) const (0x01F3D3A0, one PDB set), not a CGameDefinitionManager member taking a reference: the local
+//   manager now derives from a CDefinitionManager that declares it, the call passes &RestrictToFactionAndAllies, and the same-TU stand-in
+//   body of that instance is gone (with the real spelling it would be a second, fake pick-any copy of 0x006B9D90's COMDAT).
 #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
 #include "engine/CArray.h"
 #include "fable_compiler.h"
@@ -64,9 +68,14 @@ class COpinionSourceDef : public CDefBase { public:                   // retail 
     bool        ReactionFlags[79];                      // +0x78
 };
 class CFactionDef : public CDefBase { public: };
-class CGameDefinitionManager { public:
+class CDefinitionManager { public:
+    // FableWin.pdb ??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z (0x01F3D3A0; one PDB set):
+    // the base-class member template with a pointer out parameter (engine/CDefinitionManager.h line 116), out of line at 0x006B9D90.
+    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;
+};
+class CGameDefinitionManager : public CDefinitionManager { public:
+    using CDefinitionManager::GetDef;
     template <class T> bool GetDef(long index, CDefSlot<T>& out) const;      // 0x007719C0 (T = const COpinionSourceDef)
-    template <class T> bool GetDef(long index, CDefPointer<T>& out) const;   // 0x006B9D90 (T = const CFactionDef)
 };
 void* FindDef_s7r_0();
 #pragma auto_inline(off)
@@ -75,24 +84,6 @@ void* FindDef_s7r_0();
 template <class T> __declspec(noinline) bool CGameDefinitionManager::GetDef(long p0, CDefSlot<T>& out) const
 {
     void* def = FindDef_s7r_0();
-    if (!def)
-        return false;
-    void* old = *(void**)&out;
-    if (old != def) {
-        if (old)
-            ReleaseDef_s7(old);
-        *(void**)&out = def;
-    }
-    return true;
-}
-#pragma auto_inline(on)
-void* FindDef_s7r_1();
-#pragma auto_inline(off)
-// Same-TU body of GetDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
-// CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
-template <class T> __declspec(noinline) bool CGameDefinitionManager::GetDef(long p0, CDefPointer<T>& out) const
-{
-    void* def = FindDef_s7r_1();
     if (!def)
         return false;
     void* old = *(void**)&out;
@@ -160,7 +151,7 @@ class CTCOpinionSource : public CTCBase { public:
         RelativeEffect = def->RelativeEffect;
         RestrictToFactionIsReversed = def->RestrictToFactionIsReversed;
         if (def->RestrictToFactionAndAllies)
-            CMainGameComponent::Get()->PeekDefinitionManager().GetDef(def->RestrictToFactionAndAllies, RestrictToFactionAndAllies);
+            CMainGameComponent::Get()->PeekDefinitionManager().GetDef(def->RestrictToFactionAndAllies, &RestrictToFactionAndAllies);
         const bool* flags = def->ReactionFlags;
         for (unsigned long i = 0; i < 79; ++i)
             ReactionFlags[i] = flags[i];

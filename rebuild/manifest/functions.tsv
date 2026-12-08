@@ -11290,7 +11290,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0059d65a	FinalConstructSubtitlesPC	CTCInventoryTrade	__thiscall	void	4	CTCInventoryTrade *,CComponent *,map<NUISystem::CComponent*,std::pair<CWideString,long>,std::less<NUISystem::CComponent*>,std::allocator<std::pair<NUISystem::CComponent*_const,std::pair<CWideString,long>_>_>_> *,CComponent *	1	yes	accepted									
 0059d761	FinalRefreshSubtitlesPC	CTCInventoryTrade	__thiscall	void	3	CTCInventoryTrade *,CComponent *,map<NUISystem::CComponent*,std::pair<CWideString,long>,std::less<NUISystem::CComponent*>,std::allocator<std::pair<NUISystem::CComponent*_const,std::pair<CWideString,long>_>_>_> *	1	yes	accepted									
 0059d820	InitialiseSellableItems	CTCInventoryTrade	__thiscall	void	1	CTCInventoryTrade *	1	yes	accepted									
-0059d9ad	ResetTradeLists	CTCInventoryTrade	__thiscall	void	1	CMemoryAllocator *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\59\CMemoryAllocator_ClearPerformanceStats_0059d9ad.cpp
+0059d9ad	ResetInventoryTradeItems	CTCInventoryTrade	__thiscall	void	1	CMemoryAllocator *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\59\CMemoryAllocator_ClearPerformanceStats_0059d9ad.cpp
 0059d9c2	ApplyHairCard	CTCInventoryTrade	__thiscall	void	2	CTCInventoryTrade *,CHairCardDef *	1	yes	accepted									
 0059da10	IsItemAffordable	CTCInventoryTrade	__thiscall	bool	3	CTCInventoryTrade *,long,long	1	yes	accepted									
 0059dabb	ShowWarningIfNeeded	CTCInventoryTrade	__thiscall	void	1	CTCInventoryTrade *	1	yes	accepted									
@@ -54372,7 +54372,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ee82a0	SuspendableProcess	CSpawnedFunc<NScript::CCS_OakValeRevisitedScript>	__thiscall	void	1	CSpawnedFunc<NScript::CQ_RansomVictimChiefsHouseScript> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ee\CSpawnedFuncNScriptCQRansomVictimChiefsHouseScript_SuspendableProcess_00ee82a0.cpp
 00ee82b0	`scalar deleting destructor'	CSpawnedFunc<NScript::CCS_OakValeRevisitedScript>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ee\CLandscapeBackgroundPatch_vectordeletingdestructor_00ee82b0.cpp
 00ee82d0	sub_00ee82d0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
-00ee8390	DoMission_OakValeRevisited	_global	unknown	undefined	0		0	yes	accepted									
+00ee8390	OakVale	NScript::CCS_OakValeRevisitedScript	unknown	undefined	0		0	yes	accepted									
 00ee8870	OakValeFire	NScript::CCS_OakValeRevisitedScript	__thiscall	void	1	CCS_OakValeRevisitedScript *	1	yes	accepted									
 00ee8c10	`scalar deleting destructor'	NScript::CCS_OakValeRevisitedScript	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ee\CLandscapeBackgroundPatch_vectordeletingdestructor_00ee8c10.cpp
 00ee8c30	~CCS_OakValeRevisitedScript	NScript::CCS_OakValeRevisitedScript	unknown	undefined	0		0	yes	accepted									

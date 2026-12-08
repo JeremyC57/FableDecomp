@@ -1,0 +1,24 @@
+addr       parity           behav  name
+0059d9ad   RELOCATION_MATCH PASS   ResetInventoryTradeItems
+0059e2c7   RELOCATION_MATCH PASS   CloseInventoryPC
+0059f304   RELOCATION_MATCH PASS   CloseInventory
+005a3436   WARN RELOC_NAME: ?BuyItem@CTCShop@@QAEXJ@Z -> 00774d20 labelled '_global::CTCShop_SellHighlightedItem'
+005a3436   RELOCATION_MATCH PASS   SellHighlightedItem
+005a3581   RELOCATION_MATCH PASS   BuyHighlightedItem
+005a4cdd   WARN RELOC_NAME: ??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ -> 004dd1c4 labelled '_global::StdList_Dtor_004dd1c4'
+005a4cdd   RELOCATION_MATCH PASS   ConstructActualSellInventoryPC
+005a5b31   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005a5b31   WARN RELOC_NAME: ??1?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@J@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@J@std@@@4@@std@@QAE@XZ -> 004dd1c4 labelled '_global::StdList_Dtor_004dd1c4'
+005a5b31   RELOCATION_MATCH PASS   ConstructActualWantedInventoryPC
+005a8c66   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+005a8c66   RELOCATION_MATCH PASS   ConstructActualSpecialInventoryPC
+
+WINS: 8
+  0059d9ad RELOCATION_MATCH CTCInventoryTrade::?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ
+  0059e2c7 RELOCATION_MATCH CTCInventoryTrade::?CloseInventoryPC@CTCInventoryTrade@@UAEXXZ
+  0059f304 RELOCATION_MATCH CTCInventoryTrade::?CloseInventory@CTCInventoryTrade@@UAEXXZ
+  005a3436 RELOCATION_MATCH CTCInventoryTrade::?SellHighlightedItem@CTCInventoryTrade@@QAEXXZ
+  005a3581 RELOCATION_MATCH CTCInventoryTrade::?BuyHighlightedItem@CTCInventoryTrade@@QAEXXZ
+  005a4cdd RELOCATION_MATCH CTCInventoryTrade::?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ
+  005a5b31 RELOCATION_MATCH CTCInventoryTrade::?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ
+  005a8c66 RELOCATION_MATCH CTCInventoryTrade::?ConstructActualSpecialInventoryPC@CTCInventoryTrade@@AAEXXZ

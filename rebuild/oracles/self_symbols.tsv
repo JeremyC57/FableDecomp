@@ -8337,7 +8337,7 @@ address	symbol	status	leaf_given
 006b8e20	??4?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@QAEAAU01@ABU01@@Z	RELOCATION_MATCH	??4?$pair@
 006b8f40	??$__unguarded_linear_insert@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@U10@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z	RELOCATION_MATCH	??$__unguarded_linear_insert@
 006b9000	??$PushHeap@U?$Pair_006b9000@IU?$CountedPointer_006b9000@UObject_006b9000@@@@@@UCompare_006b9000@@@@YIXPAU?$Pair_006b9000@IU?$CountedPointer_006b9000@UObject_006b9000@@@@@@HHU0@UCompare_006b9000@@@Z	RELOCATION_MATCH	PushHeap
-006b9d90	?GetDef_006b9d90@CDefinitionManager@@QAE_NJAAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef<CFactionDef>
+006b9d90	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	RELOCATION_MATCH	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z
 006b9ed0	??$__unguarded_insertion_sort_aux@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@00V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z	RELOCATION_MATCH	??$__unguarded_insertion_sort_aux@
 006b9f10	??$AdjustHeap@U?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@UCompare_006b9f10@@@@YIXPAU?$Pair_006b9f10@IU?$CountedPointer_006b9f10@UObject_006b9f10@@@@@@HHU0@UCompare_006b9f10@@@Z	RELOCATION_MATCH	AdjustHeap
 006ba030	?TransferBinaryOut@?$CPersistTraits@VCFaction@@@@QAEXAAVCDataOutputStream@@ABVCFaction@@@Z	RELOCATION_MATCH	TransferBinaryOut
@@ -10503,7 +10503,7 @@ address	symbol	status	leaf_given
 00771250	?ScalarDeletingDestructor@CTCDriverBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00771290	?FrameUpdate@CTCOpinionSource@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
 007712f0	?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z	RELOCATION_MATCH	?PostVirtualDeed@CTCOpinionSource@@QAEXW4EOpinionDeedType@@M@Z
-007713c0	?SetupFromDef@CTCOpinionSource@@QAE_NJ@Z	RELOCATION_MATCH	SetupFromDef
+007713c0	?SetupFromDef@CTCOpinionSource@@QAE_NJ@Z	RELOCATION_MATCH	?SetupFromDef@CTCOpinionSource@@QAE_NJ@Z
 007714b0	?PushNewSourceDef@CTCOpinionSource@@QAE_NJ@Z	RELOCATION_MATCH	PushNewSourceDef
 00771510	?PopState@CStateStackOwner_00771510@@QAE_NXZ	RELOCATION_MATCH	PopState
 00771540	?AppliesToWitness@CTCOpinionSource@@ABE_NPBVCThingAICreature@@@Z	RELOCATION_MATCH	?AppliesToWitness@CTCOpinionSource@@ABE_NPBVCThingAICreature@@@Z
@@ -29568,3 +29568,9 @@ address	symbol	status	leaf_given
 0062bb70	?EAControlledCreatureUnsheatheRangedWeapon@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	?EAControlledCreatureUnsheatheRangedWeapon@CWorld@@QAEXPBVCGameEvent@@@Z
 009856c0	?HeroTitleAtHeroIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	RELOCATION_MATCH	?HeroTitleAtHeroIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
 00985890	?HeroTitleToSelfIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ	RELOCATION_MATCH	?HeroTitleToSelfIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+0059d9ad	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	RELOCATION_MATCH	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ
+005a3436	?SellHighlightedItem@CTCInventoryTrade@@QAEXXZ	RELOCATION_MATCH	?SellHighlightedItem@CTCInventoryTrade@@QAEXXZ
+005a3581	?BuyHighlightedItem@CTCInventoryTrade@@QAEXXZ	RELOCATION_MATCH	?BuyHighlightedItem@CTCInventoryTrade@@QAEXXZ
+005a4cdd	?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ	RELOCATION_MATCH	?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ
+005a5b31	?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ	RELOCATION_MATCH	?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ
+005a8c66	?ConstructActualSpecialInventoryPC@CTCInventoryTrade@@AAEXXZ	RELOCATION_MATCH	?ConstructActualSpecialInventoryPC@CTCInventoryTrade@@AAEXXZ

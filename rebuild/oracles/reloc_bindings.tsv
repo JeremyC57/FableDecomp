@@ -30382,7 +30382,6 @@ _wcscpy	00bfed76	00999850
 ??0?$_List_base@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@V?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@@@@1@@Z	00655b33	0064f659
 ??_7CDrawQuestInfo@NPlayerGui@@6B@	0125a688	0064f659
 ?g_maxNumberOfAttackers@@3JA	01375728	00747890
-??$GetDef@$$CBVCFactionDef@@@CGameDefinitionManager@@QBE_NJAAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	006b9d90	007713c0
 ??$GetDef@$$CBVCOpinionSourceDef@@@CGameDefinitionManager@@QBE_NJAAU?$CDefSlot@$$CBVCOpinionSourceDef@@@@@Z	007719c0	007713c0
 ?GetAllActiveQuestInfo@CQuestManager@@QBEXAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@0@Z	004b2b70	00891530
 ?GetPerceivingThings@HeroPerceptionManager@@QBEXAAUThingVector@@@Z	00437910	008a8440
@@ -32199,7 +32198,6 @@ __wcsicmp	00f3fb84	00599e3f
 ?GetCurrentBuyPrice@CTCShop@@QBEJJJ@Z	007742c0	005a3436
 ?GetItemInSlotWithIndex@CCategory@NInventory@@QBEJJ@Z	005bc9b0	005a3436
 ?InitialiseSellableItems@CTCInventoryTrade@@QAEXXZ	0059d820	005a3436
-?ResetTradeLists@CTCInventoryTrade@@QAEXXZ	0059d9ad	005a3436
 ?HighlightNextItem@CCategory@NInventory@@QAEXXZ	005bd054	005bdcb4
 ?PlayInventoryMovementSound@CTCInventoryBase@NInventory@@ABEXXZ	005bd33c	005bdcb4
 ??$IS_THING_DEAD@V?$CIntelligentPointer@VCThing@@@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@@Z	005cc1b0	005cb780
@@ -42058,3 +42056,4 @@ _HEIGHT_OFFSET	012777f0	00879070
 ?push_back@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@QAEXABQBVCANavQuadTreeNode@@@Z	00a17400	00a15890
 _fopen	00bfedfa	00a15890
 _fprintf	00bfedf4	00a15890
+??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	006b9d90	007713c0

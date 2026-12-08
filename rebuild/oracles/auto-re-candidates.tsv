@@ -5790,7 +5790,7 @@ address	name	length	bytes
 004c7e30	CThing::IsLocal	21	0fb641108b0d1c8a3b018b51048d04808a448209c3
 004fcfe0	CEditWorldMap::SetMapAsChanged	21	8b4424048b49208a5424088d04c08854c127c20800
 00515700	std::map<CCharString, long>::find	21	8b44240850e85d5df1ff8b4c240489018bc1c20800
-0059d9ad	CTCInventoryTrade::ResetTradeLists	21	566a0c8bf1e892f5ffff6a0b8bcee889f5ffff5ec3
+0059d9ad	CTCInventoryTrade::ResetInventoryTradeItems	21	566a0c8bf1e892f5ffff6a0b8bcee889f5ffff5ec3
 005c05c0	IS_THING_ALIVE<CThingCreatureBase*>	21	8b0185c0740cf68091000000017503b001c332c0c3
 005c281c	CCountedPointer<std::vector<NInventory::CItem> >::DeleteData	21	568bf185f6740ce808f6ffff56e88ec16300595ec3
 005cbdbd	_global::IS_THING_DEAD<CThing*>	21	8b0185c0740cf6809100000001750332c0c3b001c3

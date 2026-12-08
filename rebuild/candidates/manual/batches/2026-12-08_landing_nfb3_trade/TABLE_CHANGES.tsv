@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?ResetTradeLists@CTCInventoryTrade@@QAEXXZ	0059d9ad	005a3436	the ported 0x005A3436 calls ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ, 0x0059D9AD's new self (this run); the deleted spelling is in no PDB set

@@ -1,0 +1,3 @@
+id	header	why
+H-NFB3-1	engine/CQ_FireHeartScript.h (+ stlport/fable_containers.h, include-only)	D-NFB3-2: port 0x00D347B0 / 0x00D3A050 off their row-local vector<STB> / vector<CScriptThing> models so the resize(n) COMDAT follows 0x00CD3DA4's size-mode form; the CQ_* headers are agent NFB2 / T1B3 lanes
+H-NFB3-2	engine/CTCOpinionSource.h, engine/CWorld.h (T1B3), engine/CMainGameComponent.h, engine/CTCBase.h (include-only; plus engine/CDefinitionManager.h, CFactionDef.h already in this set)	D-NFB3-1 / R-NFB3-1: full shared-header port of 0x007713C0 CTCOpinionSource::SetupFromDef off its 9 local class models (clears its strict HEADER_POLICY and the 0x007719C0 CDefSlot stand-in body); outside this agent's header set

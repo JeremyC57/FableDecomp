@@ -1,3 +1,5 @@
+// NFB3 (acctB_b12b6): the faction GetDef is now CDefinitionManager::GetDef<T>(long, CDefPointer<const T>*) const, as in the row; its
+// stand-in body moved into the stubs below (unchanged behaviour). The rest of the verbatim copy predates naming wave 18 / NF48 (as at HEAD).
 // Behaviour test for 007713c0: src/007713c0.cpp copied verbatim (the function body and its same-TU stand-ins), the remaining
 // declared callees stubbed below so calls and arguments are observable. CTCOpinionSource::SetupFromDef(long defIndex)
 #include "fable_compiler.h"
@@ -65,9 +67,12 @@ class COpinionSourceDef : public CDefBase { public:                   // retail 
     bool        ReactionFlags[79];                      // +0x78
 };
 class CFactionDef : public CDefBase { public: };
-class CGameDefinitionManager { public:
+class CDefinitionManager { public:
+    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x006B9D90 (FableWin ??$GetDef@VCFactionDef@@@CDefinitionManager@@...)
+};
+class CGameDefinitionManager : public CDefinitionManager { public:
+    using CDefinitionManager::GetDef;
     template <class T> bool GetDef(long index, CDefSlot<T>& out) const;      // 0x007719C0 (T = const COpinionSourceDef)
-    template <class T> bool GetDef(long index, CDefPointer<T>& out) const;   // 0x006B9D90 (T = const CFactionDef)
 };
 void* FindDef_s7r_0();
 #pragma auto_inline(off)
@@ -76,24 +81,6 @@ void* FindDef_s7r_0();
 template <class T> __declspec(noinline) bool CGameDefinitionManager::GetDef(long p0, CDefSlot<T>& out) const
 {
     void* def = FindDef_s7r_0();
-    if (!def)
-        return false;
-    void* old = *(void**)&out;
-    if (old != def) {
-        if (old)
-            ReleaseDef_s7(old);
-        *(void**)&out = def;
-    }
-    return true;
-}
-#pragma auto_inline(on)
-void* FindDef_s7r_1();
-#pragma auto_inline(off)
-// Same-TU body of GetDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
-// CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
-template <class T> __declspec(noinline) bool CGameDefinitionManager::GetDef(long p0, CDefPointer<T>& out) const
-{
-    void* def = FindDef_s7r_1();
     if (!def)
         return false;
     void* old = *(void**)&out;
@@ -151,7 +138,7 @@ class CTCOpinionSource { public:
         RelativeEffect = def->RelativeEffect;
         RestrictToFactionIsReversed = def->RestrictToFactionIsReversed;
         if (def->RestrictToFactionAndAllies)
-            g_pMainGameComponent->PeekDefinitionManager().GetDef(def->RestrictToFactionAndAllies, RestrictToFactionAndAllies);
+            g_pMainGameComponent->PeekDefinitionManager().GetDef(def->RestrictToFactionAndAllies, &RestrictToFactionAndAllies);
         const bool* flags = def->ReactionFlags;
         for (unsigned long i = 0; i < 79; ++i)
             ReactionFlags[i] = flags[i];
@@ -178,6 +165,20 @@ static CGameDefinitionManager g_manager, g_peekManager; static CWorld g_world;
 static CMainGameComponent g_main; CMainGameComponent* g_pMainGameComponent = &g_main;
 void* FindDef_s7r_0() { ++g_find0; return g_defs[0]; }
 void* FindDef_s7r_1() { ++g_find1; return g_defs[1]; }
+// Test stand-in for CDefinitionManager::GetDef<CFactionDef> (0x006B9D90, a separate row): fetch, then assign as CDefPointer::operator= does.
+template <class T> bool CDefinitionManager::GetDef(long, CDefPointer<const T>* out) const
+{
+    void* def = FindDef_s7r_1();
+    if (!def)
+        return false;
+    void* old = *(void**)out;
+    if (old != def) {
+        if (old)
+            ReleaseDef_s7(old);
+        *(void**)out = def;
+    }
+    return true;
+}
 void ReleaseDef_s7(void*) { ++g_release; }
 void CDefVirtual::v00() {}
 void CDefVirtual::Destroy() const { ++g_destroy; }

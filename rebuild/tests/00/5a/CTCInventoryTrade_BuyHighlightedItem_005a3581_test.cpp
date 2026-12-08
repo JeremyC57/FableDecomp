@@ -132,7 +132,7 @@ class CTCInventoryTrade : public CTCInventoryBase { public:
     long          ItemBuyCount;                             // +0x168
     long          ItemSellUniqueCount;                      // +0x16C
     long          CategoryIdent;                            // +0x170 EInventoryCategoryIdentifier
-    void ResetTradeLists();                                 // 0x0059D9AD
+    void ResetInventoryTradeItems();                                 // 0x0059D9AD
     void InitialiseBuyableItems(CPairVector& items);        // 0x005A30A1
     void InitialiseSellableItems();                         // 0x0059D820
     void BuyHighlightedItem();
@@ -158,7 +158,7 @@ void CTCInventoryTrade::BuyHighlightedItem()
                     shop->SellItem(item);
                     stats->AddMoney(-price, true);
                     inventory->AddItem(item, 1, false, true, price, false);
-                    ResetTradeLists();
+                    ResetInventoryTradeItems();
                     CPairVector buyable;
                     InitialiseBuyableItems(buyable);
                     InitialiseSellableItems();
@@ -278,7 +278,7 @@ static int g_anim; static long g_animItem; void CTCInventoryBase::ResetInventory
 static int g_owned; static long g_ownedItem; void CTCInventoryBase::SetNumberOfSelectedItemOwned(long item) { ++g_owned; g_ownedItem = item; }
 static bool g_canAdd; static long g_canAddItem; bool CTCInventoryBase::CanAddItem(long item) const { g_canAddItem = item; return g_canAdd; }
 static int g_reset, g_buyable, g_sellable;
-void CTCInventoryTrade::ResetTradeLists() { ++g_reset; }
+void CTCInventoryTrade::ResetInventoryTradeItems() { ++g_reset; }
 void CTCInventoryTrade::InitialiseBuyableItems(CPairVector& items)
 { ++g_buyable; items._M_start = items._M_finish = (NInventory::CItem*)malloc(16); items._M_end_of_storage = items._M_start + 2; }
 void CTCInventoryTrade::InitialiseSellableItems() { ++g_sellable; }

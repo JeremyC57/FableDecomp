@@ -1,4 +1,7 @@
 // CTCInventoryTrade::ConstructActualSellInventoryPC() -- builds the PC sell trade screen: collects the hero's sellable items (none for a barber, tattooist or title vendor), drops hair and tattoo cards from them and from the shop's buyable list, records the buyable list in ItemsToBuy keyed by its index, creates the goods list under the SELL menu entry with its frame, description viewport and title, adds one named sub list per menu branch holding a sell entry per item, appends the per-branch and per-category item counts to their labels, adds descriptions and subtitles to every menu entry, shows the hero's gold and, for an ordinary shop, refreshes the entry amounts
+// NFB3 trade (acctB_b12a4, 2026-12-08): 0x0059D9AD is ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r.pdb 0x0060C1A9, 21 bytes in
+//   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
+//   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
 // Escape facts (EVIDENCED, wfE9-8): the TU defines InitialiseBuyableItems 0x005A30A1 above this row (same-TU body below, the
 //   landed logic over the shared headers) and STLport's vector::push_back / erase bodies are visible but called (0x005947B6 /
 //   0x00593139: FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE + the new FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE); so VC7.1 knows no callee
@@ -69,6 +72,7 @@
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/CThingPlayerCreature.h"
+#define FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29   // NFB3: ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (0x0059D9AD)
 #include "engine/CTCInventoryTrade.h"
 #include "engine/CTCShop.h"
 #include "engine/CTCHeroStats.h"
@@ -165,7 +169,7 @@ void CTCInventoryTrade::InitialiseBuyableItems(std::vector<std::pair<long, long>
 void CTCInventoryTrade::ConstructActualSellInventoryPC()
 {
     ItemSellLists.clear();
-    ResetTradeLists();
+    ResetInventoryTradeItems();
     std::vector<std::pair<long, long> > allItems;
     std::vector<std::pair<long, long> > buyableItems;
     CTCShop* pShop = 0;

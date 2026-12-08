@@ -1,8 +1,11 @@
 // CTCInventoryTrade::ConstructActualWantedInventoryPC() -- builds the PC "wanted" trade screen: asks the shop for the items it wants, creates the goods list under the WANTED menu entry with its frame, description viewport and title, adds one sub list per menu branch (sized by the wanted items in it) holding an entry per wanted item, appends the per-branch and per-category (clothing / weapons / items) counts to their labels, adds descriptions and subtitles to every menu entry, shows the hero's gold and, for an ordinary shop, refreshes the entry amounts
+// NFB3 trade (acctB_b12a4, 2026-12-08): 0x0059D9AD is ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r.pdb 0x0060C1A9, 21 bytes in
+//   tc_inventory_trade.obj + FableWin.pdb 0x02314855); `ResetTradeLists` is in no PDB set. Declared through engine/CTCInventoryTrade.h's existing
+//   opt-in FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29 (as 0x005ACEDA).
 // Leaf: ?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x005A5B31, 3128 bytes, plain `ret` at 0x005A6768. Size TU: optimize("s",on) only (frame
 //   `push ebp ; lea ebp,[esp-78h]`; optimize("y",off) as in the sibling 0x005A8C66 gives `mov ebp,esp`).
-// Callees: map<CComponent*,CList*>::clear 0x005B1C41 (WantedListsByCategory), ResetTradeLists 0x0059D9AD, GetBuildingThing
+// Callees: map<CComponent*,CList*>::clear 0x005B1C41 (WantedListsByCategory), ResetInventoryTradeItems 0x0059D9AD, GetBuildingThing
 //   0x005BC4C4 + inline GetTC (bitset::test 0x00410DE0, CVectorMap::LowerBound 0x0040F020), CTCShop::GetWantedItemsList 0x00774100
 //   (vector<long> by value), CManager::GetInstance 0x0041E5F2 / CreateComponent 0x0041DB1D, AttachToFrame 0x0059BB1B,
 //   GetMenuBranchFromDefIndexPC 0x0059C0C6, AddWantedItemToListPC 0x0059D270, ConstructSubtitlesPC 0x0059E4D7,
@@ -53,6 +56,7 @@
 #pragma optimize("s", on)
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
+#define FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29   // NFB3: ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (0x0059D9AD)
 #include "engine/CTCInventoryTrade.h"
 #include "engine/CTCShop.h"
 #include "engine/CTCHeroStats.h"
@@ -86,7 +90,7 @@ namespace { extern CCharString ITEMS_SUBTITLE; }                                
 void CTCInventoryTrade::ConstructActualWantedInventoryPC()
 {
     WantedListsByCategory.clear();
-    ResetTradeLists();
+    ResetInventoryTradeItems();
     CTCShop* pShop = 0;
     GetBuildingThing()->GetTC(TCI_SHOP, &pShop);
     std::vector<long> wantedItems = pShop->GetWantedItemsList();
