@@ -11266,8 +11266,8 @@ line	tag	address	correct_symbol	status	other_spellings
 14420	acctB_b12b11	00762580	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z	partial	?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z
 14422	acctB_b12b12	0052c4b0	??1CEntityRuntimePersistence@NThingManager@@QAE@XZ	partial	??1CKeyedTablePair
 14424	acctB_b12a12	004ac4b0	?push_back@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXABQAVCThingAICreature@@@Z	closed	
-14425	acctB_b12a12	00512210	?SetHomeBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z	partial	?AssignHomeBuilding@CThing_Retail@@QAEXPAU1@@Z || ?SetHome@CThingAICreature@@QAEXPAVCThing@@@Z
-14426	acctB_b12a12	00512260	?SetWorkBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z	partial	?SetWorkplace@CThingAICreature@@QAEXPAVCThing@@@Z
+14425	acctB_b12a12	00512210	?SetHomeBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z	closed	
+14426	acctB_b12a12	00512260	?SetWorkBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z	closed	
 14427	acctB_b12a12	005143e0	?size@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QBEIXZ	closed	
 14428	acctB_b12a12	0051b720	??1?$map@PAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@U?$less@PAVCThingBuilding@@@3@V?$allocator@U?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@@std@@@3@@std@@QAE@XZ	closed	
 14429	acctB_b12a12	005131d0	??$random_shuffle@PAPAVCThingAICreature@@@std@@YIXPAPAVCThingAICreature@@0@Z	closed	

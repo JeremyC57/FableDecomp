@@ -412548,6 +412548,13 @@ $catalog = @(
         TestSource = '00/f1/NScriptCQArenaScript_CrowdChecker_00f1cce0_test.cpp'
         PassPattern = '00f1cce0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00ce1c90'
+        Module = 'NScript::CHeroBoastsScript'
+        Source = '00/ce/NScriptCHeroBoastsScript_ControlNewBoast_00ce1c90.cpp'
+        TestSource = '00/ce/NScriptCHeroBoastsScript_ControlNewBoast_00ce1c90_test.cpp'
+        PassPattern = '00ce1c90_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

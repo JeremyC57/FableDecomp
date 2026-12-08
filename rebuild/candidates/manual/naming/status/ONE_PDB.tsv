@@ -9049,6 +9049,7 @@ address	set	witnessed_by_other_row	symbol
 012c3688	egod	y	??_7CHeroBoastsScript@NScript@@6B@
 012c369c	egod	y	??_7?$CSpawnedFunc@VCHeroBoastsScript@NScript@@@@6B@
 012c36b8	egod	y	??_7?$CSpawnedFunc2@VCHeroBoastsScript@NScript@@JVCCharString@@@@6B@
+012c3b88	egod	y	??_7?$CSpawnedFunc1@VCHeroBoastsScript@NScript@@VCCharString@@@@6B@
 012c3fa4	egod	y	??_7CGameflowScript@NScript@@6B@
 012c44b4	egod	y	??_7?$CSpawnedFunc@VCGameflowScript@NScript@@@@6B@
 012c5de0	egod	y	??_7CGameflowAssistanceScript@NScript@@6B@

@@ -1,0 +1,2 @@
+none: no header changed (CHeroBoastsScript has no engine header; declared in the row over engine/CLevelScriptBase.h, as BRIEF_COMMON step 2 allows). Overlay $A/HEADERS empty.
+ppcheck same 00ce1c90.cpp / 00ce1c90_test.cpp against $W and the main checkout (logs/PPCHECK.txt).
