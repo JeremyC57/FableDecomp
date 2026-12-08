@@ -15,3 +15,12 @@ address	state	best_grade	grades	best_source	note
 0040a7f0	open	DIFFER(1925v1941) on record	0	-	run2: not graded; FableWin map (3 macro copies of one block) + header needs in NOTES.md
 00409730	blocked	RELOCATION_MATCH	3	/opt/fable_lane/w22/b1208/00409730/v/v6.cpp	run2: matches only with FableWin GUseSaveGameSignatures spelled as a release constant -- ruling needed (BLOCKED.md); payload/test/vland ready
 00816410	open	DIFFER(1174v1174)	5	/opt/fable_lane/w22/b1208/00816410/v/v3.cpp	run2: 1 real residue (mov edx,[esp+0x60] placement, 0x00816669); fg hunks=7 = 5 normalisation artifacts + insert/delete (NOTES.md)
+00816410	matched	RELOCATION_MATCH	11	/opt/fable_lane/w22/b1208/00816410/00816410.cpp	run3: one PAREN tuple moves the 81-tuple sched region cut (vec_y.Dot(vec_y)); vland strict PASS no warnings; vt PASS; 1 NEQ pick-any (_Vector_base ctor, same as landed 008185B0) booked
+0040a7f0	open	DIFFER(1939v1941)	2	/opt/fable_lane/w22/b1208/0040a7f0/v/v2.cpp	run3: on repo headers + 3 add-only opt-ins (hdr/README.md); residue = c2 register/frame (frame 0x7C v 0x78, refresh_rate reg v frame), see NOTES.md
+00f1eed0	escalated	DIFFER(9262v9262)	1	/opt/fable_lane/w22/b1208/00f1eed0/v/b0.cpp	owner 2026-12-08: routed to B12F
+00a15890	open	DIFFER(1983v1973)	2	/opt/fable_lane/w22/b1208/00a15890/v/b0.cpp	run3: FableWin map (switch + debug-only cost!=0x40 test keeps retail's 2nd virtual call); s1 FableWin form 2335 (no first-node cross-jump, inline push_back); see NOTES.md
+006b97e0	open	DIFFER(1450v1438) on record	0	/opt/fable_lane/w22/b1208/006b97e0/v/a1.cpp	run3: draft SRC_FAILs on today's headers; FableWin asserts mapped (SUCCESS_ASSERT GetDef, ASSERT Find!=end dead arm, error else-arms); name ??0CFactionManager@@QAE@ABVCWorld@@@Z (NAME_FIXES)
+00775350	open	SRC_FAIL (draft)	0	/opt/fable_lane/w22/b1208/00775350/v/b0.cpp	run3: draft fails on today headers (RANDOM_SHUFFLE_2ARG rename; binary_search no longer in headers); FableWin 0x0261c9d0 for assert map; see NOTES.md
+0048e0a2	not_started	-	0	-	run3: not reached (context)
+00645853	not_started	-	0	-	run3: not reached (context)
+00e5e5a0	not_started	-	0	-	run3: not reached (context)

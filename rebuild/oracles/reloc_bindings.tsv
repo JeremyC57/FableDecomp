@@ -42048,3 +42048,4 @@ _HEIGHT_OFFSET	012777f0	00879070
 ?SpawnMinions@CQ_DragonBossFightScript@NScript@@QAEXXZ	00d26cc0	00d26ba0
 ?SpawnSummoners@CQ_DragonBossFightScript@NScript@@QAEXXZ	00d26e60	00d26ba0
 ?OakValeFire@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	00ee8870	00ee8390
+??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x0a65de16@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x0a65de16@@JJ@Z	008185b0	00816410

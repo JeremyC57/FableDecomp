@@ -412180,6 +412180,14 @@ $catalog = @(
         TestSource = '00/d2/NScriptCQBreakSiegeScriptCImprisonedBanditLeader_Main_00d21040_test.cpp'
         PassPattern = '00d21040_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00816410'
+        Module = 'NHitLocations::CPhysicalPrimitiveCylinder'
+        Source = '00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410.cpp'
+        TestSource = '00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00816410_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -1,3 +1,18 @@
+# 0x0040A7F0 CUserProfileManager::ApplyVideoValues -- open (B12B run 3), best DIFFER(1939v1941), 3 grades
+
+## Run 3
+- v2 (best, v/v2.cpp, copied to differ/): FableWin-shaped rewrite on CURRENT repo headers + three add-only opt-ins (hdr/README.md).
+  Three pasted copies of one block with the FableWin.pdb block locals (modes, pdefaults, min_size, refresh_rate, it, mode,
+  anti_aliasing_modes); GetConfigOptionsDefaultsDef / GetDisplayModes / ConvertFloatToVideoOptionQuality bodies in the TU (siblings' forms).
+- v1 -> v2: GetDisplayModes body visible (retail reads DisplayModes +0x80 in place): 2029 -> 1939 bytes.
+- Residue (same family as hand733's): c2 register allocation / frame. Retail: frame 0x78, edi = 0 constant for the whole function,
+  pdefaults in ebx, refresh_rate in the frame, mode.BitsPerPixel loaded late (`mov eax,[ecx]` after the X / Y compares), block-3
+  pdefaults reloaded from memory at its destructor, and the block-3 cleanup placed at the end (jmp). Ours: frame 0x7C, refresh_rate in
+  ebx, pdefaults in ebp, edi reused for BitsPerPixel (re-zeroed later), cleanup tail order differs.
+- Next ideas (untested): the FableWin `xor ecx,ecx; je; jmp` before each mode loop (0x01883192) hints a macro wrapper round the loop;
+  c2prio (tools/decomp_pipeline/linux_lane/lane_tools/c2probe/c2prio.py) on v2 to see the zero-constant / pdefaults / refresh_rate
+  candidate priorities before trying spellings.
+
 # 0x0040A7F0 CUserProfileManager::ApplyVideoValues -- open, not graded this run (B12B run 2)
 
 Best on record: DIFFER(1925v1941) (hand733 v5), but that draft only compiles with hand733's non-additive overlays of

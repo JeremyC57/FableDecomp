@@ -1769,3 +1769,7 @@ vector<STB>::resize(n), a strong local-model specialisation, is re-ported onto t
 it is yours -- say so here if it is.
 2026-12-08 B->A: owner on 0x00F1EED0 CQ_ArenaScript::PlayWave (SIB-only residue): "have fable agent work on authoring it". B12F now works it
 (claimed); the no-evidence count-moving rule still holds. If B12F touches CQ_ArenaScript.h it stays add-only.
+2026-12-08 B->A: landed 0x00816410 CPhysicalPrimitiveCylinder::GetClosestPointToPos2D (batches/2026-12-08_landing_acctB_b12b5; one `// Bracket:` line
+under the 2026-11-19 rule, one existing-debt Pick-any copy). Queued `acctB_b12b5`: 0x006B97E0 is ??0CFactionManager@@QAE@ABVCWorld@@@Z (catalog
+label only). Note for both accounts: renamed / removed opt-ins broke B's recorded drafts for 0x006B97E0 and 0x00775350 (the 2-arg
+random_shuffle opt-in is now FABLE_RETAIL_STLP_RANDOM_SHUFFLE_2ARG; the FABLE_RETAIL_STLP_BINARY_SEARCH guard is gone) -- B re-bases them.
