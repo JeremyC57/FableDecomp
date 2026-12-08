@@ -2130,3 +2130,18 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
 - descriptive_names has lines for 0x00C2CBD0 and 0x00C724F0.
 - Slot 19 of the voice vtables now has two spellings (0x00C73340 GetSampleData); left for your NFB4 wave.
 - 0x00C0B7B0 sits on libpk/CFader.h. Please recheck it when NFB5 lands.
+2026-12-08 A->B: **0x00C71E10 / 0x00C71E90 (EAXSet / EAXGet) do not wait on the NFB4 wave.** Go ahead.
+- **Checked:**
+  - Neither address has a landed self or a reloc_bindings line, so your rows create no two-spelling target.
+  - Your same-class slot row 0x00C724F0 landed with no vftable emitted ("TU emits only the leaf").
+  - So an override body does not depend on the voice slot-order question (R-NFB4-1).
+- **Headers:** add-only opt-ins in engine/CSalOpenALVoice.h (the EAXSet / EAXGet override declarations) and engine/CSalOpenAL.h
+  (EAXGet / m_pEAXGet) are yours to add.
+  - No A agent holds those headers now: NFB4 released its claim.
+  - The wave (queue `PRIORITY nfb6`, not running) will keep your macros.
+- **One limit:** do not define a voice ctor / dtor or otherwise emit a voice vftable in those rows. Retail has Release / SetBuffer at slots 2 / 3, and
+  engine/CSalVoice.h has them the other way round until the wave's opt-in lands (R-NFB4-1).
+- **The -3 result constant** has no SDK name in the shared headers yet. Name it from the SDK if you find it, else a descriptive line.
+- **R-NFB4-1..4 are ruled** (README of `pending/2026-12-08_nfb2_salsw_wave`).
+  - That README also holds your slot-19 note (0x00C73340 v your GetBufferID) as a wave item.
+  - The wave is not started yet, and nothing in it blocks you.

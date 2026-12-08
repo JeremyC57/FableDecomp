@@ -30,3 +30,37 @@ Staged and held (not landed):
 
 B's 0x00C5B7C0: 4 of 7 RELOC_NAME warnings remain (ProcessSamples 0x00C5B480, SetNextPlayBuffer 0x00C5B300, ProcessSilence 0x00C5AF50, and the
 GetDesc alias at 0x00C3C4A0 that B already accepted).
+
+## Rulings R-NFB4-1..4 (coordinator, 2026-12-08; agent NFB4's questions in `nfb4/AGENT_RULINGS_NEEDED.tsv`)
+1. **R-NFB4-1: accepted, as an add-only opt-in in engine/CSalVoice.h.**
+   - The opt-in declares retail's slot order (Create, Release, SetBuffer, IsSoftware, Is3D, IsCreated, ...) under
+     `#if defined(FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS) && defined(FABLE_RETAIL_CSALVOICE_RETAIL_SLOT_ORDER)`.
+   - The existing branch stays byte-for-byte. ppid must show every current includer identical. Pin moved asserts with `lane_merge/pin_asserts.py`.
+   - engine/CSalVoice.h joins the wave's header set.
+   - Debt: two slot orders for one class cannot stay. Once the wave lands, every landed voice includer moves to the retail order and the old
+     branch is retired, as its own unit.
+2. **R-NFB4-2: a split is allowed only along a cut closed under one name. Otherwise (a2) stands.**
+   - Option (a1) as proposed ("U1 = definers + their non-voice users") would leave the voice-class binders of U1's respelt addresses on the old
+     spellings. That is two names at one address, the state R-NFB1-1 / R-NFB2-1 reject.
+   - A unit may land on its own only if every landed caller and every reloc_bindings witness of each address whose spelling it changes is in
+     the same unit. Check this by address against CLOSURE.tsv plus a reloc_bindings witness pass.
+   - Stand-in spellings the unit does not touch may stay; that is today's state, not a new second name.
+   - If no such cut exists, the wave stays one unit, staged across several agent contexts on a cumulative overlay kept in this folder.
+   - This amends R-NFB2-1 (a), which was the coordinator's own ruling.
+3. **R-NFB4-3: a fact question, so the wave agent's first step.**
+   - Run `label_trust.py` on 0x00C59880's self, and check the bytes and every retail reference.
+   - If it is an identical-code fold of a real Fable `CObservable::AddExclusiveObserver(long, long)` with the vendor slot, the PDB self stays
+     and the SDK `?SetPlayBuffer@CSalBaseVoice@@MAEXABVCSalBuffer@@_N@Z` gets a fold_list.tsv line (the ~CAFile precedent).
+   - If the PDB self is a propagated label, the self becomes the SDK spelling, with a descriptive_names line (one-source SDK name).
+4. **R-NFB4-4: `??1CSalSwBuffer@@UAE@XZ` is accepted for 0x00C3E4C0, on condition that a port reaches the bytes.**
+   - Probe first; NFB4 recorded that no probe was compiled.
+   - If reaching retail's body needs ~CCodaObjectBase defined in the same TU, so that a second name lands at or near this address, stop and
+     hand that back.
+   - The name is SDK-derived. Add a descriptive_names line unless a PDB set has it.
+5. **Also for the wave:** slot 19 of the voice vtables has two spellings.
+   - B's 0x00C724F0 is `?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z`.
+   - A's landed override 0x00C73340 is the descriptive `?GetSampleData@CAudioDeviceOpenAL@@...`. B's notes are in
+     `batches/2026-12-08_landing_acctB_b12b16/NOTES_00c724f0.md`.
+   - Respell 0x00C73340 to the derived voice's GetBufferID once the 2D / 3D class of 0x012B8D48 is proven.
+
+Not B-blocking. B's EAXSet / EAXGet (0x00C71E10 / 0x00C71E90) do not wait on the wave (COORDINATION_LOG A->B 2026-12-08).
