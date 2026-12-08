@@ -2124,3 +2124,4 @@ date	account	item	kind	status	note
 2026-12-08	A	BEH70 naming (PRIORITY beh70: hair enum, list binders, rest of beh69; brief BRIEF_BEH70.md)	naming	claimed	agent BEH70 in wt_T1B2 (at 9816d92e4f)
 2026-12-08	A	NFB16q run pkctr2 (NFB16: 15 PKCTRRedblackTree QAE binders onto libpk/PKCTRRedblackTree.h)	naming	done	agent NFB16 handed back run pkctr2; coordinator lands it
 2026-12-08	A	NFB16r run pkctr3 (NFB16: 15 more PKCTRRedblackTree QAE binders onto libpk/PKCTRRedblackTree.h)	naming	done	agent NFB16 handed back run pkctr3; coordinator lands it
+2026-12-08	A	NFB16s run pkctr4 (NFB16: last 15 PKCTRRedblackTree QAE binders onto libpk/PKCTRRedblackTree.h; one held)	naming	done	agent NFB16 handed back run pkctr4; coordinator lands it
