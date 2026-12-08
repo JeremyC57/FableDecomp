@@ -47,12 +47,23 @@ Tail block: textBank priority 56 beats const 0 (48). Retail's colouring is repro
 textBank declaration). The only constructs that give it are a real diagnostic branch or a try/catch (EH frame); neither is in
 FableWin's code and neither is acceptable.
 
+## Follow-up pass (coordinator request, same day): 14 more grades, nothing moves
+Byte comparison: the baseline and every variant were graded one at a time and the compiled function (the leaf's COMDAT section from
+the grader's object, relocation fields as emitted) was dumped and hashed after each grade. All 14 dumps are IDENTICAL (same 865
+instructions, same bytes): b0, f1, w1, x1, x2, x3, g1, g2 and the new d1, d2, m1, m2, m3, m4. So the earlier "same grade and hunk
+count" results were exact byte identity, and no colouring change is hidden. (Own dump tool; cmpcopy.py / copydiff.py exist only in
+other rows' folders and were not used.)
+- d1 / d2: FableWin's declaration order as text (pmanager, pframe, pmiscthingsdef, then the inventory pointer) on the draft / on w1.
+- m1 / m2: `#define for if (0) ; else for` above the function / before every include.
+- m3 / m4: `#define for if (false) {} else for` above the function / before every include.
+Line records: no Ego_d line-record tool is on the lane; FableWin.pdb's line table for this function (module 259, llvm-pdbutil -l,
+source lines 3044..3214 of tc_inventory_abilities.cpp, 108 records) was read instead. Tail: 3197 rTextBank, 3199 menuparam,
+3201/3202, 3204/3205, 3207/3208, 3210/3211 (assign + category call, one blank line between pairs), 3213 `return`, 3214 `}`. There
+is exactly one line (3212) between the 4th category call and the return, the same single-line gap as between the other pairs: no
+room for a hidden statement, scope or macro line at the place the colouring model needs a cut.
+
 ## Not tested (what is left for anyone who reopens it)
-- FableWin declaration ORDER as text (pmanager, pframe, pmiscthingsdef, then `CTCInventory* ptc_inventory;`; the draft declares the
-  inventory pointer first). Earlier agents measured that unused locals at the top do not move c2's priorities, so I expect nothing.
-- The other for-scope spellings (`if (0) ; else for`, `if (false) {} else for`); f1 / g1 / g2 used the most common landed one.
-- Compiling the row inside its real translation unit order (the draft carries same-TU bodies by hand); the object-order build mode
-  is closed (B24 brief), so this is not available to an agent.
-- Ego_d line records for this function (not read this run).
-Classification: compiler-internal colouring block structure with no source spelling known after ~310 recorded grades and a full FableWin
+- Ego_d's own line records (FableWin's were read; both are VC10 debug builds of the same source).
+- Compiling the row inside its real translation-unit order (not available to an agent; the object-order build mode is closed).
+Classification: compiler-internal colouring block structure with no source spelling known after ~325 recorded grades and a full FableWin
 statement-level comparison. No policy question, no other account's work involved.

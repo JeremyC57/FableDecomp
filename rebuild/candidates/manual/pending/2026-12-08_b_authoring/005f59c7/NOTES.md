@@ -32,3 +32,7 @@ f1 (for-scope macro above the function), w1 (FableWin statement list: tot_num_of
 null-initialised two-step sub list, assigned_things reference, two-step sprite test), x1 / x2 / x3 (FableWin's assert positions as dead
 release arms / empty if), g1 / g2 (for-scope macro before all includes, so the vector destructors' loop gets it): each
 DIFFER(2649v2652) hunks=174. differ/005f59c7.cpp unchanged. FableWin.pdb local names are listed in TERMINAL.md.
+## B12F follow-up: 14 more grades (21 of mine in all), every compiled function byte-identical to the baseline
+d1/d2 (FableWin declaration order), m1-m4 (the two other for-scope spellings, above the function and before all includes) and a
+re-grade of b0, f1, w1, x1, x2, x3, g1, g2: one hash for all 14 function dumps. FableWin line table read (3044..3214): one line
+between the 4th category call and `return`. TERMINAL.md updated.

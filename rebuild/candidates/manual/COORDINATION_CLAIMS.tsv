@@ -1921,3 +1921,4 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00F3EA50	author	done	B12B: landed RELOCATION_MATCH as an include-only row of the stripifier compiland (batches/2026-12-08_landing_acctB_b12b2); one-function compiland patch, all 11 includers rechecked PASS
 2026-12-08	B	0x006AA720	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a3)
 2026-12-08	A	Tier 1b round T1B1: the 71 unlanded POOL_T1B rows (pending/2026-12-06_alloc_factories/BRIEF_T1B1.md)	author	claimed	agent T1B1 (the addresses are the unlanded POOL_T1B.tsv rows; none is in UNMATCHED_ROWS.tsv); headers NScript / CQ_ / CV_ / CScript / CAIStateGroup_OpinionReactionRoot / CWorld.h add-only
+2026-12-08	B	0x005F59C7	author	released	B12F: terminal (compiler-internal colouring cut, TERMINAL.md); no further B work planned
