@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00d720e0	NScript::CQ_HangingTreeGoodScript::CHTG_Audience	RELOCATION_MATCH	strict headers + strict leaf, test PASS; first compile EQ 116/116 (in-class Alloc, the 0x00D731A0 form). LANDS AFTER run p0d72160 (header opt-in + ctor respell)	engine/CQ_HangingTreeGoodScript.h (p0d72160 opt-in FABLE_RETAIL_CQ_HANGINGTREEGOODSCRIPT_AUDIENCE_INCLASS)

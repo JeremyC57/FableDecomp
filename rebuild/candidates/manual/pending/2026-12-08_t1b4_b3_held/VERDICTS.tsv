@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00d32630	NScript::CQ_EndGameBossBattleScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS; EQ 656/656 in the 0x00D321C0 sibling form with the landed closing-return #pragma inline_depth(0) device (0x00D33280); independent of runs p4379a0 / p0d72160	(none; no header touched)

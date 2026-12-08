@@ -1,0 +1,2 @@
+address	wrong_landed_spelling	right_spelling	sources	note
+005cc091	??1CAggregate_005cc091@@QAE@XZ (self; binders also ??1CBase_005cc091@@QAE@XZ, ??1CCreatureAction_UnsheatheItemFromInventory@@QAE@XZ)	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ	Ego_r.pdb 0x0051C4F0 + FableWin.pdb 0x01D8BFA0; bound by landed 0x008BA140 and by b1 0x0062B8E0 / landed 0x0062BB70 through engine/CCreatureAction_UnsheatheItemFromInventory.h	already queued (NAME_FIXES_QUEUE land1011x / 525); not needed by any T1B4 row (bound spelling used)

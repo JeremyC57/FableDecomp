@@ -14,6 +14,12 @@ public:
     // (the CPlayerGui::OnEventAttack 0x004379B0 forward's callee). Declaration only.
     void OnEventAttack();                                                // 0x00644587
 #endif
+#ifdef FABLE_RETAIL_NPLAYERGUI_CDRAWTARGETINFO_UNSHEATHE_DECL
+    // T1B4 opt-in (2026-12-08, run p4379a0): add-only, non-virtual, Ego_r.pdb 0x006875D6 + FableWin.pdb 0x020FD5A7
+    // ?OnEventUnsheatheWeapon@CDrawTargetInfo@NPlayerGui@@QAEXXZ (the CPlayerGui::OnEventUnsheatheWeapon 0x004379A0 forward's callee;
+    // landed self of 0x00644526). Declaration only.
+    void OnEventUnsheatheWeapon();                                       // 0x00644526
+#endif
 private:
     CFadeInFadeOutBase AttackAlphaFade;
     CFadeInFadeOutBase BlockAlphaFade;

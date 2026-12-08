@@ -401,6 +401,12 @@ public:
     void OnEventAttack();                                                // 0x004379B0 ?OnEventAttack@CPlayerGui@@QAEXXZ (PDrawTargetInfo +0x1e8)
     void ToggleQuickAccessCharge(long, bool);                            // 0x00437A10 ?ToggleQuickAccessCharge@CPlayerGui@@QAEXJ_N@Z (PDrawQuickAccessIcons +0x1d8)
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUI_ONEVENTUNSHEATHEWEAPON_DECL
+    // T1B4 opt-in (2026-12-08, run p4379a0): add-only, non-virtual, Ego_r.pdb 0x0044A680 + FableWin.pdb 0x01A80740
+    // ?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ, out of line in retail at 0x004379A0 (`mov ecx,[ecx+1e8h] ; jmp 0x00644526`, PDrawTargetInfo
+    // +0x1e8, the OnEventAttack 0x004379B0 form). No other opt-in of this header declares it. Declaration only.
+    void OnEventUnsheatheWeapon();                                       // 0x004379A0
+#endif
 #ifdef FABLE_RETAIL_CPLAYERGUI_HP16_DECLS
     // HP16 opt-in (2026-11-29, HP14 item 3 sub-shapes; RHP15-6: a new opt-in, not HP13_DECLS): Ego_r.pdb 0x0044A5D0 / FableWin.pdb 0x01A80130
     // ?AddMoralityChange@CPlayerGui@@QAEXJ@Z (public, non-virtual), out of line in retail at 0x00437930 (`mov ecx,[ecx+1a8h]` PDrawStatUpdates,

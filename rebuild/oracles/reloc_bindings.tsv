@@ -5939,7 +5939,6 @@ _rand	00bfeb16	00d2c530
 ??0CElement12_004abe90@@QAE@ABU0@@Z	004abe90	00d34d10
 ?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	00cd2770	00d37330
 ??_7CIsThingConscious@NScript@@6B@	012c2fe8	00d408b0
-??_7CHTG_Audience@@6B@	012d292c	00d72160
 ??_7CEvent_00d97360@@6B@	01238c8c	00d97360
 ??_7CEvent_00d9d8f0@@6B@	01238c8c	00d9d8f0
 ?g_pScriptTimerManager@@3PAUCTimerManager@@A	0143e8f8	00d9e9e0
@@ -42062,3 +42061,7 @@ _fprintf	00bfedf4	00a15890
 ?Drift@@YIMMMM@Z	007720d0	00775350
 ?OnRegionLoaded@CQuestManager@@QAEXABVCCharString@@@Z	004afc00	00500540
 ?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z	006bb2f0	00500540
+?OnEventUnsheatheWeapon@CDrawTargetInfo@NPlayerGui@@QAEXXZ	00644526	004379a0
+??_7CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@6B@	012d292c	00d72160
+?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ	004379a0	0062b8e0
+??0CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d72160	00d720e0

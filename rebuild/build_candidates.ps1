@@ -74935,7 +74935,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004379a0'
-        Module = '_global'
+        Module = 'CPlayerGui'
         Source = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004379a0.cpp'
         TestSource = '00/43/ConsvalstdallocatorstdpairEHeroMorphTypeCParticleMorphsCEntrystdpairEHeroMorphTy_CEntryconst_004379a0_test.cpp'
         PassPattern = 'PASS_004379a0'
@@ -412283,6 +412283,21 @@ $catalog = @(
         Source = '00/50/CWorldMap_LoadRegion_00500540.cpp'
         TestSource = '00/50/CWorldMap_LoadRegion_00500540_test.cpp'
         PassPattern = '00500540_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062b8e0'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureUnsheatheMeleeWeapon_0062b8e0.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureUnsheatheMeleeWeapon_0062b8e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
+        PassPattern = '0062b8e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d720e0'
+        Module = 'NScript::CQ_HangingTreeGoodScript::CHTG_Audience'
+        Source = '00/d7/NScriptCQHangingTreeGoodScriptCHTGAudience_Alloc_00d720e0.cpp'
+        TestSource = '00/d7/NScriptCQHangingTreeGoodScriptCHTGAudience_Alloc_00d720e0_test.cpp'
+        PassPattern = '00d720e0_TEST PASS'
     }
 )
 

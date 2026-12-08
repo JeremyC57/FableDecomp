@@ -1,0 +1,2 @@
+question	rows_blocked
+R-T1B4-1: run p0d72160 keeps the ctor strong out of line (R57-1 Option S) and makes 0x00D728D0 / 0x00D728F0 thin #include rows, so three rows of the one compiland define the PDB ctor strongly (all EQ copies; LNK2005 set as at HEAD, which already had two strong definers). Accept, or prefer the uCT pick-any ctor form (in-class inline ctor + scaffolding emitter)?	none (run p0d72160 and b2 hand back on Option S)

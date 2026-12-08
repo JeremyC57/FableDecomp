@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0062b8e0   RELOCATION_MATCH PASS   EAControlledCreatureUnsheatheMeleeWeapon
+
+WINS: 1
+  0062b8e0 RELOCATION_MATCH CWorld::?EAControlledCreatureUnsheatheMeleeWeapon@CWorld@@QAEXPBVCGameEvent@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CWorld_EAControlledCreatureUnsheatheMeleeWeapon_0062b8e0

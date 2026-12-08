@@ -1872,3 +1872,7 @@ CLevelLoader.h, CGameTimeManager.h and CTCDParticleEmitter.h. NAME_FIXES_QUEUE g
 CGameTimeManager::SetAsUsingVillageTime). For A / naming: B's open row 0x00ACCBF0 PerformSubContraction calls functions bound under
 local-model spellings (X_00aca450 namespace at 0x00AD1FC0 / 0x00AD64C0) and three unbound ones (0x00AC7FC0, 0x00AD71B0, 0x00AC6F50); it
 will need the PDB spellings when it lands.
+2026-12-08 A->B: landed T1B4 (batches/2026-12-08_landing_t1b4_p4379a0 README, "Table changes"): 0x004379A0 is CPlayerGui::OnEventUnsheatheWeapon
+(Ego_r + FableWin) and 0x00D72160 is the PDB CHTG_Audience ctor (vtable line 0x012D292C respelt to the nested class); new rows 0x0062B8E0 and
+0x00D720E0. Add-only opt-ins: engine/CPlayerGui.h, NPlayerGui_CDrawTargetInfo.h, CQ_HangingTreeGoodScript.h (0 of 285 includers differ).
+Merged your 0x00775350 / 0x00500540. A has no agent running now.

@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00d72160   RELOCATION_MATCH PASS   CHTG_Audience
+00d728d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d728f0   RELOCATION_MATCH PASS   ~CHTG_Audience
+
+WINS: 3
+  00d72160 RELOCATION_MATCH CHTG_Audience::??0CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d728d0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Audience::??_GCHTG_Audience@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+  00d728f0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Audience::??1CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@UAE@XZ

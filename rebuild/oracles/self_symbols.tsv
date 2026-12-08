@@ -25357,7 +25357,7 @@ address	symbol	status	leaf_given
 00d6fd00	?RemoveDregs@CQ_HangingTreeGoodScript@NScript@@QAEXXZ	RELOCATION_MATCH	RemoveDregs
 00d706e0	?Main@CHTG_Guard@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CHTG_Guard@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
 00d71b30	?Main@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@EAEXXZ
-00d72160	??0CHTG_Audience@@QAE@PAUCQ_HangingTreeGoodScript@@PAUCQ_SunnyvaleMasterData@@ABVCScriptThing@@@Z	RELOCATION_MATCH	??0CHTG_Audience
+00d72160	??0CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	??0CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 00d721e0	?Get@T@@QAEHXZ	MATCH	GetParentScript
 00d729e0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HangingTreeGoodScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_HangingTreeGoodScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00d72b40	??_G?$CActiveEntityScript@VCQ_HangingTreeGoodScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCQ_HangingTreeGoodScript@NScript@@@@UAEPAXI@Z
@@ -29589,3 +29589,8 @@ address	symbol	status	leaf_given
 009cec60	?Update@CBankFile@@UAEXXZ	RELOCATION_MATCH	?Update@CBankFile@@UAEXXZ
 00af4900	?DatabaseSerialise@CParticleSystem@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z	RELOCATION_MATCH	?DatabaseSerialise@CParticleSystem@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
 00b21a50	?DatabaseSerialise@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z	RELOCATION_MATCH	?DatabaseSerialise@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z
+004379a0	?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ
+00d728d0	??_GCHTG_Audience@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCHTG_Audience@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+00d728f0	??1CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@UAE@XZ	RELOCATION_MATCH	??1CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@UAE@XZ
+0062b8e0	?EAControlledCreatureUnsheatheMeleeWeapon@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	?EAControlledCreatureUnsheatheMeleeWeapon@CWorld@@QAEXPBVCGameEvent@@@Z
+00d720e0	?Alloc@CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z	RELOCATION_MATCH	?Alloc@CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
