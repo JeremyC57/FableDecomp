@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??_7?$CSpawnedFunc1@VCHeroBoastsScript@NScript@@VCCharString@@@@6B@	012c3b88	00ce1c90	the row expands the CSpawnedFunc1 ctor and stores the vftable (retail 0x00CE1D5E mov [edi],0x012C3B88; slots 0 0x00CE6C10 ??_E, 4 0x00CE3D70 SuspendableProcess); not in reloc_bindings at HEAD (23 sibling CSpawnedFunc1 vftables are, e.g. CQ_BountyHuntScript 012ca5e0)

@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00ce1c90	NScript::CHeroBoastsScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS; plain C++ (no inline device, no flags, no pragma); class declared in the row over engine/CLevelScriptBase.h (no engine header); per-TU opt-in FABLE_RETAIL_CSPAWNEDFUNCBASE_DTOR_DECL_ONLY; pick-any 1 EQ / 0 NEQ / 2 NOADDR; ??_G?$CSpawnedFunc1<CHeroBoastsScript,CCharString> symeq bb36538a2f4e to the landed 0x00CE6C10 object; one TABLE_CHANGES add (the template vftable)	none
