@@ -843,10 +843,133 @@ public:
     //   ?<Name>@CCampHostage@CQ_BanditCampBossBattleScript@NScript@@ (Main / Init private EAEXXZ). Declarations only.
     class CCampHostage : public CEntityScriptBase {
     public:
+#if defined(FABLE_RETAIL_CQ_BANDITCAMPBOSSBATTLESCRIPT_HOSTAGE_INLINE) || defined(FABLE_RETAIL_CQ_BANDITCAMPBOSSBATTLESCRIPT_HOSTAGE_FACTORY)   // FACTORY: ctor + Alloc alone (for the Alloc row 0x00D07D20)
+        CCampHostage(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing)
+          : CEntityScriptBase(parent.Game, thing), ParentClass(parent), PMasterData(static_cast<CQ_SunnyvaleMasterData*>(data)) {}
+        static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript& parent, CScriptDataBase* data, const CScriptThing& thing) {
+            return CCountedPointer<CEntityScriptBase>(new CCampHostage(parent,data,thing));
+        }   // 0x00D07D20
+#else
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BanditCampBossBattleScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D07D20
+#endif
         virtual CScriptBase* GetParentScript() const;                    // slot 3 0x00D07DC0
     private:
+#ifdef FABLE_RETAIL_CQ_BANDITCAMPBOSSBATTLESCRIPT_HOSTAGE_INLINE
+        // Retail opt-in (B12A 2026-12-08, row 0x00D07E50): Main in class: FableWin.pdb register_scripts.obj line table puts
+        //   CCampHostage::Main at q_banditcampbossbattle.hpp lines 1437+ (0002:01F0CED0), i.e. the body is in the header (EXTRA_RULES
+        //   2026-11-27 R1; the CCampHostageGuard / CBanditForger form). Locals HelpTimer / HelpLevel / Conversation: FableWin.pdb S_BPREL32.
+        virtual void Main()
+        {
+            TRetVoid _Fail_Val;
+            SetPredicate(CIsThingAlive(Me));
+            Game.NewScriptFrame();
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            CScriptGameResourceObjectScriptedThingBase seh_me;
+            if (seh_me.IsValid())
+                seh_me.Release();
+            while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+            }
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            CTimer HelpTimer;
+            HelpTimer = 0;
+            long HelpLevel = 0;
+            while (!ParentClass.HostagesRescued && !ParentClass.HostageKilled) {
+                Game.NewScriptFrame();
+                if (IsActiveThreadTerminating())
+                    return _Fail_Val.Return();
+                if (HelpTimer.GetTime() <= 0 && IsDistanceBetweenThingsUnder(Me, Game.GetHero(), 8.0f)) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    Game.EntitySetFacingAngleTowardsThing(Me, Game.GetHero(), false);
+                    long Conversation = Game.AddNewConversation(Me, false, false);
+                    Game.AddPersonToConversation(Conversation, Game.GetHero());
+                    seh_me.PlayAnimation("CS_SHOUT_FOR_HELP", false, false, false, true, NGlobalConsole::GDefaultToUsingPhysicsInCutsceneAnimations, false, false);
+                    switch (HelpLevel) {
+                    case 0:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_SHOUT_FIRST", false, Me, Game.GetHero());
+                        HelpLevel = 1;
+                        break;
+                    case 1:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_SHOUT_SECOND", false, Me, Game.GetHero());
+                        HelpLevel = 2;
+                        break;
+                    case 2:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_SHOUT_THIRD", false, Me, Game.GetHero());
+                        HelpLevel = 3;
+                        break;
+                    case 3:
+                        Game.AddLineToConversation(Conversation, "TEXT_QST_009_HOSTAGE_SHOUT_FOURTH", false, Me, Game.GetHero());
+                        HelpLevel = 2;
+                        break;
+                    }
+                    HelpTimer = 10;
+                }
+                if (Me.MsgIsTalkedToBy("SCRIPT_NAME_HERO")) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    if (seh_me.IsValid())
+                        seh_me.Release();
+                    while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    CScriptGameResourceObjectMovieBase speech_movie;
+                    Game.StartMovieSequence("", speech_movie);
+                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                    if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                        seh_me.Speak(Game.GetHero(), "TEXT_QST_009_HOSTAGE_HELP", GROUP_SELECT_NONE, false, true, false);
+                        while (seh_me.IsPerformingScriptTask()) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                }
+                if (ParentClass.PlayGuardTooCloseCutscene) {
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    if (seh_me.IsValid())
+                        seh_me.Release();
+                    while (!Game.StartScriptingEntity(Me, seh_me, SCRIPT_AI_PRIORITY_HIGHEST)) {
+                        Game.NewScriptFrame();
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    if (IsActiveThreadTerminating())
+                        return _Fail_Val.Return();
+                    CScriptGameResourceObjectMovieBase speech_movie;
+                    Game.StartMovieSequence("", speech_movie);
+                    CWideScreenMagicPauseEntities PauseMyEntitiesPlease(Game);
+                    if (Game.GetHealth(seh_me.GetScriptThing()) > 0.0f) {
+                        seh_me.Speak(Game.GetHero(), "TEXT_QST_009_HOSTAGE_CLOSE", GROUP_SELECT_NONE, false, true, false);
+                        while (seh_me.IsPerformingScriptTask()) {
+                            Game.NewScriptFrame();
+                            if (IsActiveThreadTerminating())
+                                return _Fail_Val.Return();
+                        }
+                        if (IsActiveThreadTerminating())
+                            return _Fail_Val.Return();
+                    }
+                    ParentClass.PlayGuardTooCloseCutscene = false;
+                }
+            }
+            if (IsActiveThreadTerminating())
+                return _Fail_Val.Return();
+            seh_me.Release();
+        }
+#else
         virtual void Main();                                             // slot 1 0x00D07E50
+#endif
         virtual void Init();                                             // slot 2 0x00D07DD0
     protected:
         NScript::CQ_BanditCampBossBattleScript & ParentClass;            // +0x14

@@ -2145,3 +2145,7 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
 - **R-NFB4-1..4 are ruled** (README of `pending/2026-12-08_nfb2_salsw_wave`).
   - That README also holds your slot-19 note (0x00C73340 v your GetBufferID) as a wave item.
   - The wave is not started yet, and nothing in it blocks you.
+2026-12-08 B: landed 0x00D07E50 CCampHostage::Main (batches/2026-12-08_landing_acctB_b12a15).
+- **Touches A-area script header, add-only:** engine/CQ_BanditCampBossBattleScript.h gets HOSTAGE_FACTORY and HOSTAGE_INLINE.
+- B also ported the landed Alloc row 0x00D07D20 onto HOSTAGE_FACTORY, as the guard Alloc 0x00D08E50 was, so the inline Alloc COMDAT and the row
+  are one definition. Its regrade is RELOCATION_MATCH PASS, and all 26 includers of the header pass.
