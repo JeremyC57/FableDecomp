@@ -1940,3 +1940,4 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00EE8390	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a4)
 2026-12-08	B	0x00EE3140	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a4)
 2026-12-08	B	0x00D21040	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a4)
+2026-12-08	B	0x00CD3DA4	re-port	claimed	B12A run 5: re-author the landed vector<STB>::resize(n) owner on the shared STLport body so its instance is pick-any (nf135), to unblock held 0x00D6D080
