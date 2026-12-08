@@ -1,0 +1,19 @@
+# leaf ?CopyToMemory@CSurface@@QAEXPBVC2DBoxI@@PAX0J@Z  source_a=yes  
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C2DExtentsI@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0C2DExtentsI@@QAE@ABV0@@Z
+NOADDR    NOADDR                    - -        pickany     16 leaf=n reach=n ?Initialise@C2DExtentsI@@QAEXJJ@Z
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0C2DBoxI@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     30 leaf=n reach=n ?Initialise@C2DBoxI@@QAEXJJJJ@Z
+NOADDR    NOADDR                    - -        pickany      7 leaf=n reach=n ?GetHeight@C2DBoxI@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany      6 leaf=n reach=n ?GetWidth@C2DBoxI@@QBEJXZ
+NOADDR    NOADDR                    - -        pickany     19 leaf=n reach=n ??0CPixelFormat@@QAE@W4_D3DFORMAT@@@Z
+NOADDR    NOADDR                    - -        pickany     13 leaf=n reach=n ?IsLinear@CPixelFormat@@QBE_NXZ
+NOADDR    NOADDR                    - -        pickany      3 leaf=n reach=n ??0CSurfaceLockedRect@@QAE@XZ
+NOADDR    NOADDR                    - -        pickany     31 leaf=n reach=n ??0CSurfaceLockedRect@@QAE@ABV0@@Z
+EQ        EQ                 009f2f60 b,c      pickany     43 leaf=n reach=n ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ
+EQ        EQ                 009f2dc0 b,c      pickany     10 leaf=n reach=n ?Unlock@CSurface@@QBEXXZ
+NOADDR    NOADDR                    - -        pickany     18 leaf=n reach=n ??0C2DExtentsI@@QAE@JJ@Z
+EQ        EQ                 009f2f90 b        pickany     39 leaf=n reach=n ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ
+NEQ       NEQ                00415bd0 b        pickany     24 leaf=n reach=n ?GetWidth@CSurface@@QBEKXZ
+NEQ       NEQ                00415bf0 b        pickany     24 leaf=n reach=n ?GetHeight@CSurface@@QBEKXZ
+EQ        EQ                 009f33e0 a,b,c    pickany    141 leaf=y reach=y ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z

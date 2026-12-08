@@ -163,6 +163,12 @@ public:
   return GetPixelFormat().GetColourDepth()*desc.Width*desc.Height/8;
  }
 #endif
+#ifdef FABLE_RETAIL_CSURFACE_COPYTOMEMORY
+ // Add-only opt-in (w22 b1208 row 0x009F39A0): Ego_r.pdb / FableWin.pdb ?CopyToMemory@CSurface@@QAEXPBVC2DBoxI@@PAX0J@Z (Ego_r
+ // 0x00B476B0, between CopyFromSurface and CopyFromMemory; FableWin 0x030C7BC0 parameters dest_area, pdest, src_area, dest_pitch).
+ // Out of line in retail. Declaration only, no layout change.
+ void CopyToMemory(const class C2DBoxI* dest_area, void* pdest, const class C2DBoxI* src_area, long dest_pitch);   // 0x009F39A0
+#endif
 #ifdef FABLE_RETAIL_CSURFACE_LOCK
  // Retail opt-in (wf16, row 0x009F3B00 CSurface::CopyFromMemory 4-arg): Lock 0x009F33E0 + inline Unlock, GetByteLength 0x009F2FC0
  // called out of line (Ego_r.pdb ?GetByteLength@CSurface@@QBEKXZ). Declarations only (no inline GetByteLength body, unlike _CLEAR).

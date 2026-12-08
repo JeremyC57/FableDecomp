@@ -1,0 +1,77 @@
+// Leaf: ?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z
+// Flags: /O2 /Oy /W3
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_CONVERT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COMPONENT_CTOR
+#define FABLE_RETAIL_C3DVECTOR_ORIGINAL_COPY_FORMAL
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEOCCLUSIONBASE_RESETOCCLUSIONINFO
+#define FABLE_RETAIL_CMESHDATABANK_BASES
+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
+#define FABLE_RETAIL_CMESHDATABANKENTRY
+#define FABLE_RETAIL_CMESHDATABANK_GETANIMATIONMANAGER
+#define FABLE_RETAIL_C3DMESHINFO_GETMESHSTATS
+#define FABLE_RETAIL_C3DMESHINFO_LOADSTATS
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_C3DMESHSTATS_DUMMYOBJECTS
+#define FABLE_RETAIL_CMATRIX3X4
+#define FABLE_RETAIL_CMATRIX3X4_TRANSFORMPOINT_ZYX_SUMS
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_ORIGINAL_CACHE
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_TYPED_DATA
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SHAREDDATA
+#define FABLE_RETAIL_C3DANIMATIONBLENDSTATE_SKELETALMORPH
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_BONESCALINGS
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
+#define FABLE_RETAIL_C3DMESH2_BONES
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEANIMATEDMESH_GETBOUNDINGBOXWORLDSPACE
+#define FABLE_RETAIL_PASS22_ANIMATED_MESH_RENDER
+#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_CURRENTINTERPOLATE
+#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
+#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGSPHERE
+#define FABLE_RETAIL_C3DBOUNDINGSPHERE_CENTER_VALUE
+#define FABLE_RETAIL_C3DBOUNDINGSPHERE
+#define FABLE_RETAIL_C3DBOUNDINGBOX_SETCENTERDIAG
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERER
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_RENDERSETTINGS
+#define FABLE_RETAIL_CENGINEPRIMITIVERENDERERSHAREDDATA_SILHOUETTES
+#define FABLE_RETAIL_CENGINECOMPONENT
+#include "rebuild_abi.h"
+#include "engine/CIVCountedPointeeBase.h"
+#include "engine/CIVCountedPointer.h"
+#include "engine/CCountedPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/C3DAnimationBlendState.h"
+#include "engine/CEngineInternalPrimitiveAnimatedMesh.h"
+#include "engine/CMatrix3x4.h"
+#include "engine/C3DBoundingSphere.h"
+#include "engine/C3DBoundingBox.h"
+#include "engine/C3DMeshInfo.h"
+#include "engine/CEnginePrimitiveRenderer.h"
+
+namespace NEngineInternal {
+extern CEnginePrimitiveRenderer* GPPrimitiveRenderer;
+}
+
+// Original donor02E78480 evaluates the two by-value sphere expressions separately.
+inline float CEnginePrimitiveRenderer::GetBoundingRadiusAnimated(const C3DMeshInfo& mesh_info,float scale)const
+{ return (mesh_info.GetBoundingSphere().Radius+mesh_info.GetBoundingSphere().GetCenter().GetMagnitude())*scale+BoundingRadiusFix; }
+
+bool CEngineInternalPrimitiveAnimatedMesh::GetBoundingBoxWorldSpace(C3DBoundingBox& bbox)
+{
+    C3DVector center = MeshInfo->GetBoundingSphere().GetCenter();
+    CMatrix3x4 object_transform;
+    CalcInterpolatedObjectTransform(object_transform, GetCurrentInterpolate(), true);
+    object_transform.TransformPoint(center);
+    float radius = NEngineInternal::GPPrimitiveRenderer->GetBoundingRadiusAnimated(*MeshInfo, Scale);
+    bbox.SetCenterDiag(center, C3DVector(radius, radius, radius));
+    return true;
+}

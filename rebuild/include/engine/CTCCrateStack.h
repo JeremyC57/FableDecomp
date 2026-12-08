@@ -16,6 +16,9 @@
 #include "engine/C3DVector.h"
 #endif
 class CThing;
+#ifdef FABLE_RETAIL_CTCCRATESTACK_FILLSTACKS
+class CTCVillage;
+#endif
 class CTCCrateStack : public CTCBase {
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_CRATE_STACK; }
@@ -27,6 +30,11 @@ public:
 #endif                                           // 0x007B6660
     CThing* GetNextCrate() const;                                        // 0x007B6750
     CThing* RemoveNextCrate();                                           // 0x007B6790
+#ifdef FABLE_RETAIL_CTCCRATESTACK_FILLSTACKS
+    // Opt-in (b1208 run 20, row 0x007B6B10): Ego_r.pdb / FableWin.pdb ?FillStacks@CTCCrateStack@@SIXABVCTCVillage@@J@Z (public static,
+    // __fastcall; FableWin 0x026E8A00; Ego_d tc_crate_stack.obj locals tc_village, type). Declaration only; needs class CTCVillage declared.
+    static void FABLE_FASTCALL FillStacks(const CTCVillage& tc_village, long type);   // 0x007B6B10
+#endif
 #ifdef FABLE_RETAIL_CTCCRATESTACK_FILLSTACK
     // e05 opt-in (egod lane, row 0x007B6810): Ego_r.pdb ?FillStack@CTCCrateStack@@QAEXJABVC3DVector@@0@Z (public; Ego_d parameter names
     // height / marker_pos / marker_dir) and the three Ego_d / Ego_r data members (FirstCrate +0x0C, SecondCrate +0x14, CrateDefIndex

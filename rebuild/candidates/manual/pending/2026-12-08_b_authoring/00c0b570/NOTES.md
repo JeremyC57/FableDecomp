@@ -1,3 +1,10 @@
+# Run 18 (B12A) -- best still v/k17.cpp DIFFER(435v435) 15 hunks (regraded; 17 grades total). Probes only (r18/, fas.py + score.py):
+- m_target stored inside each arm (p1, 29 diffs), m_coef[0] before m_target (p2, 18 = k17), m_target = WrapAngle(target) (p3, 19): no gain.
+- Flags /G5 /G6 /GB /Ow /Ox /Ob1 /QIfist /Qpar = k17 (18); /G7 20; /Oa 136; /arch:SSE(2) 119+. Residue is one global pattern in BOTH
+  scheduled blocks: retail issues an x87 op before each ready integer op (incl. the tail: fstp [esp+0Ch]; fxch; mov eax,[esp+0Ch]),
+  ours issues the integer op first. No source position moves it (run 6/7 sweeps); looks like a scheduler tie-break/latency model
+  difference, not a spelling. Recommend the coordinator park it for B12F or object-mode/compiler-build questions.
+
 # Run 7 (B12A, 2026-12-08) -- best v/k17.cpp DIFFER(435v435) 15 hunks (same length); 16 grades total; left `working` (not escalated)
 - k17 = k15's member order (m_target, m_coef[0], m_coef[1], m_targetRate, m_time, m_duration) + final m_coef[4]=X, [3]=Y, [2]=Z:
   retail's byte count and its Z spill + fxch; only the scheduling of the int stores (middle block) and of `mov eax` / the Y store remain.

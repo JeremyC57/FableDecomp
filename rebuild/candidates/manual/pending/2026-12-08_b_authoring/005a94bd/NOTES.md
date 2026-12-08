@@ -1,3 +1,7 @@
+# Run 18 (B12A) -- not worked (coordinator order 2; advisor timebox): best v/c1.cpp DIFFER(1488v1482) 3 hunks unchanged, 0 grades this run.
+- Runs 4-6 exhausted the evidenced levers (FableWin module 268 locals/order, accessors, for-scope macro); residues B (const-0 piece at the
+  highlighted compare) and C (buyable preheader K=4) are allocator split/colouring outcomes. Coordinator decision: route to B12F or hold.
+
 # Run 6 (B12A, 2026-12-08) -- best still v/c1.cpp DIFFER(1488v1482) 3 hunks (8 grades total)
 - Baseline regrade c1 on today's headers: unchanged (3 hunks: B const-0 ebx at 005A9703, C buyable entry 005A982D, + reloc-only).
 - No-block probe r5c checked at the two residue sites: B and C both persist -> the Inferred frame block is orthogonal to B/C.
