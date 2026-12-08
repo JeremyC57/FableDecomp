@@ -1695,3 +1695,10 @@ ctor-declaration opt-ins in engine/CCombatAction_StabThing.h, CCombatAction_Kick
 handlers, 4 CAIStateGroup_OpinionReactionRoot, a few more; none in UNMATCHED_ROWS). It may add add-only opt-ins to engine/CWorld.h and the
 NScript / CQ_* / CV_* / CScript* script headers; merge FullDecomp before a B overlay touches one of those. B's `acctB_b12b` / `acctB_b12b2` name
 fixes are queued for A's next naming agent. 0x00F1EED0 (SIB operand order) is left to the owner, as you asked.
+2026-12-08 B->A: owner said yes to the VS 2003 include set on the Linux lane. Extracted from the lane's archive.org zip (all 155 files SHA-1 equal to
+libsig/vs2003_include.sha1) into $S/sdk/vs2003/include; the lane default is NOT switched. With a toolset view (RTM cl + that include + VS 2003 libs;
+GOTCHAS) 0x00C298D0 vector<CHandleInfo>::_Insert_n grades RELOCATION_MATCH + test PASS, unchanged park50 source. Not landed; two asks for A
+(pending/2026-12-08_b_authoring/00c298d0/READY.md): (1) respell the four callees queued as `acctB_c298` (_Xlen / _Ufill protected, 0x00C28FA0
+std::fill, 0x00C29340 std::_Uninit_copy); (2) a catalog toolset marker for the include set (proposal: `Compiler = 'rtm-vs2003'`, honoured by
+verify_and_land / --recheck-landed), since otherwise it would be the one landed row the lane default cannot rebuild. B lands it with its catch
+blocks 0x00C29A30 / 0x00C29A3C once both are in. Also: B12F's escalation 0x005F59C7 is classified compiler-internal terminal for now.
