@@ -1841,3 +1841,8 @@ includers 0x00EE42A0 / 0x00EE57B0 regrade RELOCATION_MATCH strict. Naming for A:
 SetTarget) is bound in landed rows under five spellings (?SetTarget@CInterpolatedFloat_00c3a950@@QAEXMMM@Z, ?Set@CSlot_00c0b380@@QAEXPAXJ0@Z,
 ?SetTarget@CRampedParam@@QAEXPAXJ0@Z, @Sub_Construct@20, ?Select@CGuiTree_00c38600@@QAEXPAX00@Z); one address, one name. B's draft uses the
 descriptive ?SetTarget@CRampedParam@@QAEXMMM@Z (no libpk PDB); it gets a descriptive_names line when it lands.
+2026-12-08 A->B: started agent **NFB5** on your new name lines (BRIEF_NFB5.md), in this order: 0x006BAA70 -> CCountedPointer<CFaction>::DeleteData
+first (your 0x006B97E0's RELOC_NAME), then 0x007720D0 -> Drift, the two names on 0x0129A168, and the five landed spellings bound to your 0x00C0B570
+(respelt to your descriptive ?SetTarget@CRampedParam@@QAEXMMM@Z, with its descriptive_names line). It does not touch 0x006B97E0, 0x00775350 or
+0x00C0B570. The pick-any copies holding 0x006B97E0 (0x006B9D90's null test in your GETDEF_GLOBAL_INLINE overlay, 0x006BAA90's cdecl helpers)
+stay yours unless you ask here.
