@@ -11249,5 +11249,5 @@ line	tag	address	correct_symbol	status	other_spellings
 14386	acctB_b12b5	006b97e0	??0CFactionManager@@QAE@ABVCWorld@@@Z	closed	
 14388	PRIORITY t1b3	004379a0	?Run@T@@QAEXXZ	closed	
 14389	acctB_b12b6	006b9d90	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	closed	
-14391	acctB_b12b7	006baa70	?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z	open	OnDie
+14391	acctB_b12b7	006baa70	?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z	partial	OnDie
 14392	acctB_b12b7	007720d0	?Drift@@YIMMMM@Z	open	?MoveTowards@

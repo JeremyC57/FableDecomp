@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+006baa70	ACCEPT	?OnDie@@YIXPAVCTCMapwho@@@Z	?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z	self respell (Ego_r 0x006F6610 + FableWin 0x024456B0; not an ICF fold) onto engine/CFaction.h + engine/CCountedPointer.h (explicit member instantiation, the 0x00443500 form); RELOCATION_MATCH PASS strict + non-strict (HEAD: strict HEADER_POLICY, local CTCMapwho / CFaction)

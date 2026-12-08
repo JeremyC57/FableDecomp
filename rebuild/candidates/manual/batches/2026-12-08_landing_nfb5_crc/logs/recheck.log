@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00409fd0   RELOCATION_MATCH PASS   SaveGameState
+006b9610   RELOCATION_MATCH PASS   LoadGameState
+0078ecd0   RELOCATION_MATCH PASS   CTCDivineWrath
+007a7d20   RELOCATION_MATCH PASS   CreateHitEffect
+008ddad0   RELOCATION_MATCH PASS   CreateLightningBeams
+008e18d0   RELOCATION_MATCH PASS   UpdateLightningBeams
+009ad410   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009ad410   RELOCATION_MATCH PASS   GetDefGlobalIndexFromName
+009cec60   RELOCATION_MATCH PASS   Update
+00af4900   RELOCATION_MATCH PASS   DatabaseSerialise
+00b21a50   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+00b21a50   WARN SHARED_HEADER_AVAILABLE CPSCSplineBase (engine/CPSCSplineBase.h)
+00b21a50   RELOCATION_MATCH PASS   DatabaseSerialise
+
+WINS: 10
+  00409fd0 RELOCATION_MATCH CUserProfileManager::?SaveGameState@CUserProfileManager@@IAEXAAVCAFile@@@Z
+  006b9610 RELOCATION_MATCH CFactionManager::?LoadGameState@CFactionManager@@QAEXAAVCPersistContext@@@Z
+  0078ecd0 RELOCATION_MATCH CTCDivineWrath::??0CTCDivineWrath@@QAE@AAVCThing@@@Z
+  007a7d20 RELOCATION_MATCH CTCBattleCharge::?CreateHitEffect@CTCBattleCharge@@AAEXXZ
+  008ddad0 RELOCATION_MATCH NCreatureMode::CModeThunderLightningStorm::?CreateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ
+  008e18d0 RELOCATION_MATCH NCreatureMode::CModeThunderLightningStorm::?UpdateLightningBeams@CModeThunderLightningStorm@NCreatureMode@@AAEXXZ
+  009ad410 RELOCATION_MATCH CDefinitionManager::?GetDefGlobalIndexFromName@CDefinitionManager@@QBEJABVCCharString@@@Z
+  009cec60 RELOCATION_MATCH CBankFile::?Update@CBankFile@@UAEXXZ
+  00af4900 RELOCATION_MATCH NParticleEngine::CParticleSystem::?DatabaseSerialise@CParticleSystem@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@2@@Z
+  00b21a50 RELOCATION_MATCH NParticleEngine::CPSCSplineBase::CSplinePosParamData::?DatabaseSerialise@CSplinePosParamData@CPSCSplineBase@NParticleEngine@@QAEXAAVCPersistContext@@ABVCEmitterDatabaseSerialiseInfo@3@@Z

@@ -4814,7 +4814,6 @@ __except_list	00000000	00c088d0
 ??_7CAbilitySoundComponent_00c0b200@@6B@	012b1e84	00c0b200
 ??_L@YGXPAXIHP6EX0@Z1@Z	00f3fb96	00c0b200
 ?Update@CAudioParamBlock@@QAEXXZ	00c0af20	00c0b200
-?Set@CSlot_00c0b380@@QAEXPAXJ0@Z	00c0b570	00c0b380
 ?FreeData@CString@@SIXPAUCStringData@@@Z	00c0b900	00c0ba40
 ?g_pfnAssertHook@@3P6IXPBD@ZA	0143bb2c	00c0ba40
 __imp__InterlockedDecrement@4	0143fd38	00c0ba40
@@ -5129,7 +5128,6 @@ _Flush_00c336a0	00c336a0	00c1c110
 ??_7CVtable_012b3f58@@6B@	012b3f58	00c25370
 ?g_vtbl_c25a20@@3HA	012b3fa0	00c25a20
 ?GetBlock@SEventKey@@QBEPAUSEventBlock@@XZ	00c25c60	00c25ce0
-@Sub_Construct@20	00c0b570	00c25ff0
 ?Compute@SubObjectAt360@@QAEHH@Z	00c28380	00c26240
 ?IsActive@CPooledResource@@QAEJXZ	00c265a0	00c265b0
 ??0CWorker_00c26c10@@QAE@PAUCLink_012b4018@@@Z	00c26c10	00c26a30
@@ -5408,7 +5406,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??_7CConstraintSlot_00c38470@@6B@	012b2828	00c38470
 ?g_const@@3MB	01252370	00c38550
 @SubPeek@8	00c0b7b0	00c38550
-?Select@CGuiTree_00c38600@@QAEXPAX00@Z	00c0b570	00c38600
 ?Add@SubListF2@@QAEXPAUSubObjA@@@Z	00c48430	00c38a20
 ?Get@CInner@@QAEPAUCUIState@@PAH@Z	00c399f0	00c38af0
 ??1CPart138_00c38b20@@QAE@XZ	00c3a7a0	00c38b20
@@ -8498,7 +8495,7 @@ __SEH_epilog	004013c7	00401312
 __SEH_prolog	0040138c	00401312
 ___rtc_taa	01369060	00401312
 ___rtc_tzz	01369160	00401312
-?g_CRCTable@@3PAKA	0129a168	00409fd0
+?g_CRCTable@@3PAKA	0129a168	006b97e0
 ?g_hConfigDetectionModule@@3PAUHINSTANCE__@@A	013b7c8c	00401b20
 ?FileInstallerSingletonRelease@@YIXXZ	00406df0	00401b80
 ?Uninitialise@CThreadedFileManager@@QAEXXZ	0098e0d0	00401b80
@@ -9964,7 +9961,6 @@ _CODA_SetSourceVolume@8	00c35af0	00c27620
 ?Add@CItemList_00c383d0@@QAEXPAUCRegisteredItem@@@Z	00c2c670	00c383d0
 ?Read@CFormatMailbox_00c38a40@@QAE?AUCFormatMessage_00c38a40@@XZ	00c394b0	00c38a40
 ?Read@CStreamMailbox_00c38a40@@QAE?AUCStreamMessage_00c38a40@@XZ	00c39830	00c38a40
-?SetTarget@CInterpolatedFloat_00c3a950@@QAEXMMM@Z	00c0b570	00c3a950
 ??ACAutoDeleteArray_00c3b7a0@@QAEAAKK@Z	00c2ebc0	00c3b7a0
 ?IsReading@CPKSerialiseParser_00c3b7a0@@QAE_NXZ	00c31960	00c3b7a0
 ?Resize@CAutoDeleteArray_00c3b7a0@@QAEXK@Z	00c31810	00c3b7a0
@@ -37642,7 +37638,6 @@ _Unlink_0042a34e	0042a34e	00519560
 ??FSIterator@N_00be0310@@QAEAAU01@XZ	00be0310	00be0bf0
 ?MY_00becba0@Sub@@QAEXPAX@Z	00becba0	00bd2b70
 ?MX_00becde0@Sub@@QAEXPAX@Z	00becde0	00bd2b70
-?SetTarget@CRampedParam@@QAEXPAXJ0@Z	00c0b570	00c0b380
 ?GetTarget_00c16800@CIntelligentPointer@@QAEPAVCThingCreatureBase@@XZ	00c16800	00c16950
 ?M_00c1ebf0@Sub@@QAEXPAX@Z	00c1ebf0	00c1eb10
 ?IsBusy@CSoundEventSet@@QAEJXZ	00c21df0	00c11f00
@@ -42061,3 +42056,5 @@ _fprintf	00bfedf4	00a15890
 ??0CFaction@@QAE@ABVCCharString@@@Z	006ba3b0	006b97e0
 ?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z	006baa70	006b97e0
 ??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	006b9d90	007713c0
+?OnCreate@CTCDivineWrath@@UAEXXZ	0078f4d0	0078ecd0
+?GetClassTypeName@CTCDivineWrath@@UBE?AVCCharString@@XZ	00793320	0078ecd0

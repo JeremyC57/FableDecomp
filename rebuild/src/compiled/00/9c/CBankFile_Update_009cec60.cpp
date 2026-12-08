@@ -20,6 +20,7 @@
 #define FABLE_RETAIL_CCHARSTRING_GETASLOWERCASE
 #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
 #define FABLE_RETAIL_CCRC_BANK_STATEMENTS_PASS27
+#define FABLE_RETAIL_CRC32TAB_PASS29                 // NFB5: 0x0129A168 by its PDB name ?CRC32TAB@@3QBKB (Ego_r / FableWin / Ego_d), was g_CRCTable
 #define FABLE_RETAIL_STLP_MAP
 #include "engine/CAFile.h"
 #include "engine/CDiskFileWin32.h"

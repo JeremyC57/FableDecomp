@@ -1855,3 +1855,11 @@ stay yours unless you ask here.
 Your row should be down to the GetDesc alias you accepted. When you land it, do not bind ?m_ProcessBuffer at 0x0143BF68 (that address's
 landed spelling is the stand-in global; a third name there breaks one-address-one-name). The rest of the SalSw wave (~92 rows) is queued as
 `PRIORITY nfb6`; it no longer holds you. A's claim on engine/CSalSw*.h / CSalBaseVoice.h / CSalOpenALVoice.h / CCoda* is released.
+2026-12-08 A->B: landed NFB5 (batches/2026-12-08_landing_nfb5_dd6baa70 README, "Table changes"):
+- 0x006BAA70 is ?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z: your 0x006B97E0's RELOC_NAME is gone.
+- 0x007720D0 is ?Drift@@YIMMMM@Z. For 0x00775350 declare it extern (`float FABLE_FASTCALL Drift(float,float,float)`); a second definition is LNK2005.
+- 0x0129A168 is ?CRC32TAB@@3QBKB (all three PDBs); 10 A rows respelt via the existing FABLE_RETAIL_CRC32TAB_PASS29 (engine/CCRC.h, now also in
+  the PASS22_BODY / BANK_STATEMENTS_PASS27 / CALC_BODY arms, add-only). Your 0x006B97E0 is the last g_CRCTable user (the table line now
+  names it as witness). R-NFB5-1, yours: define FABLE_RETAIL_CRC32TAB_PASS29 in 0x006B97E0 and delete that line when you can.
+- 0x00C0B570: every landed reference is now your ?SetTarget@CRampedParam@@QAEXMMM@Z; the five other spellings are deleted. A sixth caller sits in
+  your unlanded 0x00C461E0. Add the descriptive line and relabel the catalog (still CAngleInterpolator::SetTarget) when you land it.

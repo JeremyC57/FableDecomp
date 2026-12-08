@@ -1,0 +1,5 @@
+addr       parity           behav  name
+007720d0   RELOCATION_MATCH PASS   Drift
+
+WINS: 1
+  007720d0 RELOCATION_MATCH _global::?Drift@@YIMMMM@Z

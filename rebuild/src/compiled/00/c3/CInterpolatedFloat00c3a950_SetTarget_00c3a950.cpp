@@ -7,16 +7,17 @@
 // Callee: SetTarget(float target, float rate, float time) 0x00C0B570 (`ret 0Ch`; a non-positive time falls back to
 //   SetImmediate).
 // Shape: `this` stays in ecx (no adjustment); 0.0f is pushed as the integer immediate 0, the floats as dwords.
-struct CInterpolatedFloat_00c3a950 {
-    float m_current;                    // +0x00
-    float m_target;                     // +0x04
-    unsigned char _pad_0x08[0x28];      // +0x08 rates / time / duration / coefficients
-    bool m_isAngle;                     // +0x30 wrap into [-pi, pi)
+// NFB5 (2026-12-08): the 0x00C0B570 callee is the shared libpk/CFader.h CRampedParam::SetTarget(float target, float rate, float time)
+//   (FABLE_RETAIL_RAMPED_PARAM_SET_TARGET_PASS29; descriptive `?SetTarget@CRampedParam@@QAEXMMM@Z`, the spelling of the landed 0x00C0B880 /
+//   0x00C25FF0 and of account B's 0x00C0B570 draft; libpk has no PDB). Was its own three-argument member (`?SetTarget@CInterpolatedFloat_00c3a950@@QAEXMMM@Z`).
+#define FABLE_RETAIL_RAMPED_PARAM_SET_TARGET_PASS29
+#include "libpk/CFader.h"
+
+struct CInterpolatedFloat_00c3a950 : CRampedParam {   // the 0x34-byte ramped value (libpk/CFader.h layout), no members of its own
     void SetTarget(float target, float time);
-    void SetTarget(float target, float rate, float time);   // 0x00C0B570
 };
 
 void CInterpolatedFloat_00c3a950::SetTarget(float target, float time)
 {
-    SetTarget(target, 0.0f, time);
+    CRampedParam::SetTarget(target, 0.0f, time);
 }

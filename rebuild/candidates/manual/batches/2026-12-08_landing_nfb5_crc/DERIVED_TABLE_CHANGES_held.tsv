@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	??_ECStringParser@@UAEPAXI@Z	004047d0	00af4900	HP26 slot witness: ??_7CStringParser@@6B@ slot 0 emitted by landed row 00af4900 (other_spelling; target rtti_identified)
+add	??_E?$CParticleUpdateParameters@KK@NParticleEngine@@UAEPAXI@Z	006e2550	008e18d0	HP26 slot witness: ??_7?$CParticleUpdateParameters@KK@NParticleEngine@@6B@ slot 0 emitted by landed row 008e18d0 (other_spelling; target agree_unverified)
+add	?OnKill@CTCDivineWrath@@UAEXXZ	0078fd40	0078ecd0	HP26 slot witness: ??_7CTCDivineWrath@@6B@ slot 14 emitted by landed row 0078ecd0 (self; target agree_pdb)
+add	?OnRemove@CTCDivineWrath@@UAEXXZ	0078fd50	0078ecd0	HP26 slot witness: ??_7CTCDivineWrath@@6B@ slot 2 emitted by landed row 0078ecd0 (other_spelling; target agree_unverified)
+add	?FrameUpdate@CTCDivineWrath@@UAEXXZ	0078fd60	0078ecd0	HP26 slot witness: ??_7CTCDivineWrath@@6B@ slot 9 emitted by landed row 0078ecd0 (self; target agree_pdb)
+add	?GetInterfaceType@CTCDivineWrath@@UBE?AW4ETCInterfaceType@@XZ	00793310	0078ecd0	HP26 slot witness: ??_7CTCDivineWrath@@6B@ slot 21 emitted by landed row 0078ecd0 (self; target agree_pdb)
+add	?HasFrameUpdate@CTCDivineWrath@@UBE_NXZ	00793340	0078ecd0	HP26 slot witness: ??_7CTCDivineWrath@@6B@ slot 8 emitted by landed row 0078ecd0 (self; target agree_pdb)
+add	??_ECTCDivineWrath@@UAEPAXI@Z	007934d0	0078ecd0	HP26 slot witness: ??_7CTCDivineWrath@@6B@ slot 0 emitted by landed row 0078ecd0 (other_spelling; target agree_unverified)

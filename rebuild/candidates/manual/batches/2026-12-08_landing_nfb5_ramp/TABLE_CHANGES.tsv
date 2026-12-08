@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?Set@CSlot_00c0b380@@QAEXPAXJ0@Z	00c0b570	00c0b380	stale: no landed object defines or references it (compile census, 167 sources); 0x00C0B380 now references ?SetTarget@CRampedParam@@QAEXMMM@Z
+delete	@Sub_Construct@20	00c0b570	00c25ff0	stale: no landed object references it (census); 0x00C25FF0 already references ?SetTarget@CRampedParam@@QAEXMMM@Z at HEAD
+delete	?Select@CGuiTree_00c38600@@QAEXPAX00@Z	00c0b570	00c38600	respelt: 0x00C38600 now calls libpk/CFader.h CRampedParam::SetTarget (its +0xc member); census: no other object references it
+delete	?SetTarget@CInterpolatedFloat_00c3a950@@QAEXMMM@Z	00c0b570	00c3a950	respelt: 0x00C3A950 now derives from libpk/CFader.h CRampedParam and calls CRampedParam::SetTarget; census: no other object references it
+delete	?SetTarget@CRampedParam@@QAEXPAXJ0@Z	00c0b570	00c0b380	respelt: 0x00C0B380 dropped its local opaque CRampedParam (void*,long,void*) model for libpk/CFader.h; census: no other object references it

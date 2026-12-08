@@ -43152,7 +43152,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006baa70'
-        Module = '_global'
+        Module = 'CCountedPointer<CFaction>'
         Source = '00/6b/CTCMapwho_OnDie_006baa70.cpp'
         TestSource = '00/6b/CTCMapwho_OnDie_006baa70_test.cpp'
         PassPattern = 'OK_006baa70'

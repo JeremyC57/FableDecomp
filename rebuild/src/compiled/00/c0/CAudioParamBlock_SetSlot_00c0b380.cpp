@@ -13,14 +13,14 @@
 //   sit at +4 and the owner at +0x3c4, exactly as in the landed CAudioParamBlock::Update 0x00C0AF20, whose CSoundSystem /
 //   CLockedFlagOwner_00c11180 / CSprite / CRampedParam model (display +0x38, sprite +0x60, Refresh 0x00C11180, Update 0x00C15B90) this
 //   source now shares. The landed CRampedParam::SetImmediate 0x00C0B510 names 0x00C0B570 SetTarget.
+// NFB5 (2026-12-08): the 0x00C0B570 callee is the shared libpk/CFader.h CRampedParam::SetTarget(float target, float rate, float time)
+//   (FABLE_RETAIL_RAMPED_PARAM_SET_TARGET_PASS29; descriptive `?SetTarget@CRampedParam@@QAEXMMM@Z`, the spelling of the landed 0x00C0B880 /
+//   0x00C25FF0 and of account B's 0x00C0B570 draft; libpk has no PDB). Was a local opaque CRampedParam with SetTarget(void*, long, void*) (`?SetTarget@CRampedParam@@QAEXPAXJ0@Z`).
+#define FABLE_RETAIL_RAMPED_PARAM_SET_TARGET_PASS29
 #include "libpk/PKCProtectionInstance.h"
+#include "libpk/CFader.h"
 extern PKCCriticalSection g_lock_0143bb14;        // 0x0143BB14
 
-
-struct CRampedParam {                      // 0x34 bytes
-    unsigned char _body[0x34];
-    void SetTarget(void* a, long mode, void* b);   // 0x00C0B570
-};
 
 struct CLockedFlagOwner_00c11180 { void SetFlagBit1(); };       // 0x00C11180
 struct CSprite { void Update(); };         // 0x00C15B90
@@ -44,7 +44,7 @@ void CAudioParamBlock::SetSlot(unsigned long index, void* a, void* b)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);
     if (index < 16) {
-        m_gains[index].SetTarget(a, 0, b);
+        m_gains[index].SetTarget(*reinterpret_cast<float*>(&a), 0.0f, *reinterpret_cast<float*>(&b));   // the slot-0 signature keeps void* (libpk/CAudioParamBlock.h); the words are the floats
         m_pOwner->m_pDisplay->SetFlagBit1();
         if (m_pOwner->m_pSprite)
             m_pOwner->m_pSprite->Update();

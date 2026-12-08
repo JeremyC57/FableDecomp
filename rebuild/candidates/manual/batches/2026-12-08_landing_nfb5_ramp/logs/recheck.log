@@ -1,0 +1,26 @@
+addr       parity           behav  name
+00c0b380   WARN SHARED_HEADER_AVAILABLE CSprite (engine/CSprite.h)
+00c0b380   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00c0b380   WARN SHARED_HEADER_AVAILABLE CAudioParamBlock (libpk/CAudioParamBlock.h)
+00c0b380   WARN RELOC_NAME: ?Update@CSprite@@QAEXXZ -> 00c15b90 labelled 'insert<std::_Deque_const_iterator<NUISystem::CComponent*,std::allocator<NUISystem::insert<std::_Deque_const_iterator<NUISystem::CComponent*,std::allocator<NUISystem::CComponent*>_>_>'
+00c0b380   RELOCATION_MATCH PASS   SetSlot
+00c0b880   RELOCATION_MATCH PASS   SetTarget
+00c25ff0   WARN SHARED_HEADER_AVAILABLE CFader (libpk/CFader.h)
+00c25ff0   RELOCATION_MATCH PASS   SetValue
+00c38600   RELOCATION_MATCH PASS   SelectNextEntryByName
+00c3a950   RELOCATION_MATCH PASS   SetTarget
+
+WINS: 5
+  00c0b380 RELOCATION_MATCH CAudioParamBlock::?SetSlot@CAudioParamBlock@@QAEXKPAX0@Z
+  00c0b880 RELOCATION_MATCH CRampedParam::?SetTarget@CRampedParam@@QAEXMM@Z
+  00c25ff0 RELOCATION_MATCH CFader::?SetValue@CFader@@QAEXMM@Z
+  00c38600 RELOCATION_MATCH CGuiControlTree::SelectNextEntryByName
+  00c3a950 RELOCATION_MATCH CInterpolatedFloat_00c3a950::?SetTarget@CInterpolatedFloat_00c3a950@@QAEXMM@Z
+# ---- includers of the landed files
+addr       parity           behav  name
+01210f03   RELOCATION_MATCH PASS   Unwind@01210f03
+0121479c   RELOCATION_MATCH PASS   Unwind@0121479c
+
+WINS: 2
+  01210f03 RELOCATION_MATCH _global::Unwind@01210f03
+  0121479c RELOCATION_MATCH _global::Unwind@0121479c
