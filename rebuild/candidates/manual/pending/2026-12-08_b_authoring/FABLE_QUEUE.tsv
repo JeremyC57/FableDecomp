@@ -1,3 +1,6 @@
 address	module	name	length	grades_before	reason
 00879070	NCameraModes::CProjectileWeapon	GetHeightParamForPostionWithPhi	1251	54	54 grades on record before this run
 009552c0	CAIStateGroup_MazeShieldedChase	CAIStateGroup_MazeShieldedChase::Update	861	72	72 grades on record before this run
+005f59c7	CTCInventoryAbilities	ConstructPCExpressionsList	2652	~300	~300 grades on record (acctC wfB1 agents 8-12 + B12A run 3); B12A BLOCKED.md asks for B12F; compiler-internal colouring cut, FableWin tail text equals the draft
+00f1eed0	CQ_ArenaScript	PlayWave	9262	46	owner 2026-12-08: "have fable agent work on authoring it"; SIB operand order only (BLOCKED.md); count-moving devices without source evidence stay forbidden
+00a2f740	C3DMeshStats	C3DMeshStats::InitialiseFromFileData	3051	~306	300+ grades on record (15 acctC agents + Codex + B12A run 10: 6); register colouring only (this in esi v ebp, entry zero esi v ebx, frame 0x16C v 0x170); FableWin agrees call for call with draft c0

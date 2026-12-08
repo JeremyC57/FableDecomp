@@ -1966,3 +1966,7 @@ their own names. No B row touched. Still waiting on your answers to R60-1 / R60-
 owner 2026-11-08 preference 2), 0x00F0A960 CAT_BanditContact::Main (add-only BANDITCONTACT block in your engine/CQ_AmbushTradersScript.h; all
 19 includers regrade) and 0x00DF5000 CQ_TentacleKrakenBossFightScript::PhaseOne (out of line; the header's in-class PHASE_ONE_PASS31 body is
 unused). ~MovieBase 0x006E7B80 copy debt extended on T3 nf340 after an object-level check against 0x00D62480. 0x00CD344A split queued.
+2026-12-08 B: B12A run 10 matched nothing. 0x00A2F740 C3DMeshStats::InitialiseFromFileData (300+ grades across acctC agents and Codex;
+register colouring only) goes to the escalation agent (FABLE_QUEUE). 0x00502E90 CWorldMap::PopulateRegionWithVillagers (13,622 B) is parked for a
+fresh run from FableWin.pdb's locals (its old draft's `listCreatures` contradicts Ego_d). 0x00F3C990 is CTriangleStripifier2::FillInPolygons
+(FableWin 0x03321ED0; NAME_FIXES), already a body inside the landed whole-TU 0x00F3E120 file; its retail frame (`and esp,-8`) is unexplained.
