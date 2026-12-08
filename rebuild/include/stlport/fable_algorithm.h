@@ -249,6 +249,18 @@ inline _ForwardIter FABLE_FASTCALL lower_bound(_ForwardIter first,_ForwardIter l
     return __lower_bound(first,last,value,comp,(ptrdiff_t*)0);
 }
 #endif
+#if defined(FABLE_RETAIL_STLP_BINARY_SEARCH) && defined(FABLE_RETAIL_STLP_PASS22_LOWER_BOUND_COMPARE) && defined(FABLE_RETAIL_STLP_PASS22_LOWER_BOUND_BODY)
+// Add-only opt-in (B12B run 5, row 0x00775350 CTCShop::UpdateStock): STLport 4.6 _algo.h `binary_search(first, last, val)` and its
+// `__less(value_type*)` dispatch, over the PASS22 __lower_bound / distance / advance above (FableWin ?UpdateStock@CTCShop@@QAEXXZ calls
+// ??$binary_search@V?$_Vector_iterator@..J..; retail expands the whole chain in UpdateStock: no call to the front
+// or to __lower_bound 0x007771E0). Retail's out-of-line front calls 0x007771E0 at 0x00777716.
+template<class _Tp> inline less<_Tp> __less(_Tp*) { return less<_Tp>(); }
+template<class _ForwardIter,class _Tp>
+bool FABLE_FASTCALL binary_search(_ForwardIter __first,_ForwardIter __last,const _Tp& __val) {
+    _ForwardIter __i=__lower_bound(__first,__last,__val,__less((typename iterator_traits<_ForwardIter>::value_type*)0),(ptrdiff_t*)0);
+    return __i!=__last && !(__val<*__i);
+}
+#endif
 #ifdef FABLE_RETAIL_STLP_LOWER_BOUND
 // Retail opt-in (chunk 1021, row 0x006B3E60 CEnvironment::SetWeightedThemes): STLport 4.6 _algo.h `lower_bound(first, last, val)`,
 // a `__fastcall` COMDAT in retail (lower_bound<pair<long, float>*, pair<long, float> > 0x006B5A50, landed: first in ecx, last in

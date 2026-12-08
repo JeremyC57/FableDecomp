@@ -187,6 +187,11 @@ public:
     // Ego_r ?Create@CTCDParticleEmitter@@SIPAVCThing@@JABVC3DVector@@_N@Z (retail 0x006E0880, static __fastcall). Needs C3DVector.h.
     // (C3DVector is forward-declared above for rows that include this header first: chunk 2053 row 0x0087F3A0, w22 rows 0x007F26B0 / 0x007F2DC0.)
     static CThing* __fastcall Create(long effect, const C3DVector& pos, bool flag);
+#ifdef FABLE_RETAIL_CTCDPARTICLEEMITTER_ATTACHTOCAMERA
+    // Nested opt-in (B12A, row 0x00500540 CWorldMap::LoadRegion): Ego_r.pdb / FableWin.pdb ?AttachToCamera@CTCDParticleEmitter@@QAEXJM@Z
+    // (the FULL class above declares it), out of line in retail at 0x006E0DB0 (0x00500737; FableWin 0x01C86CF9). Declaration only.
+    void AttachToCamera(long priority, float time);                                                   // 0x006E0DB0
+#endif
 #ifdef FABLE_RETAIL_PHYSICAL_SHIELD_EFFECT_PASS26
     static CThing* FABLE_FASTCALL Create(long, long, float, const C3DVector&, bool);
 #endif

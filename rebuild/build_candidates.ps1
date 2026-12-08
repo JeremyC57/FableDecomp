@@ -412270,6 +412270,20 @@ $catalog = @(
         TestSource = '00/6b/CFactionManager_CFactionManager_006b97e0_test.cpp'
         PassPattern = '006b97e0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00775350'
+        Module = 'CTCShop'
+        Source = '00/77/CTCShop_UpdateStock_00775350.cpp'
+        TestSource = '00/77/CTCShop_UpdateStock_00775350_test.cpp'
+        PassPattern = '00775350_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00500540'
+        Module = 'CWorldMap'
+        Source = '00/50/CWorldMap_LoadRegion_00500540.cpp'
+        TestSource = '00/50/CWorldMap_LoadRegion_00500540_test.cpp'
+        PassPattern = '00500540_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

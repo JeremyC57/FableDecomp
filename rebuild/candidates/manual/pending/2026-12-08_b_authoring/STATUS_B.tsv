@@ -43,3 +43,11 @@ address	state	best_grade	grades	best_source	note
 00e5e5a0	not_started	-	0	-	run6: not reached (context spent on rows 1-2)
 0040a7f0	not_started	-	0	-	run6: not reached (context spent on rows 1-2)
 00775350	working	DIFFER(1959v1988)	12	/opt/fable_lane/w22/b1208/00775350/v/r11.cpp	run6: rebased (hdr SORT2_FASTCALL + RANDOM_SHUFFLE_2ARG_BODY); FableWin for macro on all 6 loops -> retail Drift split; ERASE_KEY_DISTANCE; visible noinline GetSubDef/GetDef -> in-place releases; call sequence = retail; pick-any of the two new copies pending (NOTES run 6)
+00775350	matched	RELOCATION_MATCH	20	/opt/fable_lane/w22/b1208/00775350/00775350.cpp	run7: r19 RELOCATION_MATCH; vt PASS; vland strict PASS (1 WARN RELOC_NAME Drift, NAME_FIXES); leaf-referenced pick-any copies all EQ; 3 unreferenced NEQ booked on Pick-any line; overlays CShopItem.h/CShopDef.h/fable_containers.h DISTANCE_CATEGORY_DISPATCH
+0048e0a2	working	DIFFER(1752v1772)	5	/opt/fable_lane/w22/b1208/0048e0a2/v/r7.cpp	run7: rebased onto shared headers (DrawButtonGraphics set + pragma s); residue frame 0x2b8 v 0x2c4 (3 dwords of temp/CSE slots), see NOTES; NAME_FIXES for landed caller 0x00643EB2 spelling
+0048e0a2	working	DIFFER(1752v1772)	7	/opt/fable_lane/w22/b1208/0048e0a2/v/r7.cpp	run7 end: 7 grades; frame residue 0x2b8 v 0x2c4 unresolved (EXTENT_NAMED, tl_pos named, decl order tried); NOTES has the slot map
+00775350	matched	RELOCATION_MATCH	21	/opt/fable_lane/w22/b1208/00775350/00775350.cpp	run7 final: RELOCATION_MATCH (regraded with binary_search fastcall overlay); vt PASS; vland strict PASS, 1 WARN RELOC_NAME Drift (NAME_FIXES); leaf-referenced copies EQ; Pick-any line lists CShopItem ctor (new, bound at HEAD, coordinator), _M_increment, push_back, binary_search 0x00777700 (unbound, dead)
+0048e0a2	working	DIFFER(1779v1772)	10	/opt/fable_lane/w22/b1208/0048e0a2/v/r11.cpp	run7 end: FableWin tl_pos local + three C2DVector operator+ positions -> frame/slots = retail, h72; residue text_box/uv temp slot order + TLY FPU form (NOTES); NAME_FIXES landed caller 0x00643EB2 spelling
+00645853	not_started	-	0	-	run7: not reached (context spent on rows 1-2)
+00e5e5a0	not_started	-	0	-	run7: not reached (context spent on rows 1-2)
+0040a7f0	not_started	-	0	-	run7: not reached (context spent on rows 1-2)
