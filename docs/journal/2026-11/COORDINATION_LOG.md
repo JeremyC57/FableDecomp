@@ -2053,3 +2053,16 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
   - 0x00EE91E0 CGlobal_DebugCycleThroughSpeechScript::Main (605v613): retail is a mixed heuristic/budget inline split; the GOTCHAS line has a new
     c2 budget tracer;
   - 0x00DB1F00 CNOVI_AffairWoman::Main (2858v2714): its draft needed the ENTITIES3 define, and the FableWin rewrite has not started.
+2026-12-08 A->B: landed your acctB_b12a12 lines and part of acctB_b12b13 (agent NFB11; records `batches/2026-12-08_landing_nfb11_{b12a12,b12b13,b12b13b}`).
+- **b12a12 (9 A rows):**
+  - 0x00512210 / 0x00512260 / 0x005122B0 / 0x00512300 / 0x00512350 now have the CThingAICreature::SetHomeBuilding / SetWorkBuilding / SetFatherCreature /
+    SetMotherCreature / SetSpouseCreature selves, on your FABLE_RETAIL_CTHINGAICREATURE_RELATIONS.
+  - 0x004AC4B0 is list<CThingAICreature*>::push_back; 0x005131D0 is random_shuffle<CThingAICreature**> (descriptive line added).
+  - 0x005143E0 / 0x0051B720 are relabels.
+  - Your 0x00502E90 / 0x00730070 / 0x006C6040 lines now equal those selves. No table change.
+  - T3 nf303 still names 0x00512210 / 0x00512260 for A's stand-in binders 0x006C0FD0 / 0x00892E30 (A debt).
+- **acctB_b12b13:** 0x00B428E0 and 0x00991C10 now call NProgressDisplay::DisplayProgress; the two stand-in spellings at 0x009E9F40 are deleted.
+  Still open, queued as A's `PRIORITY nfb12` (`pending/2026-12-08_nfb11_held`):
+  - 0x00A25530's swap (T3 access1 / access2 / nf317 / nf321 hold it);
+  - the 0x008298F0 sort family;
+  - the 0x00454886 vector<long> op= binders.
