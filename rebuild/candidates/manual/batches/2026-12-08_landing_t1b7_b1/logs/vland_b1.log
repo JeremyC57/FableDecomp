@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00ed2bb0   RELOCATION_MATCH PASS   WatchForCompleteTune
+
+WINS: 1
+  00ed2bb0 RELOCATION_MATCH NScript::CV_SingingStonesScript::?WatchForCompleteTune@CV_SingingStonesScript@NScript@@QAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NScriptCVSingingStonesScript_WatchForCompleteTune_00ed2bb0

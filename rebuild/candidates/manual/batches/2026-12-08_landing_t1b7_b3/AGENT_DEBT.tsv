@@ -1,0 +1,5 @@
+address	statement	reason
+00dc0ff0	local names GateWalkPlayed, seh_hero, cast, movie, game	descriptive locals (carried from T1B6 DEBT; the bytes fix the statements; no local names in the PDB sets; seh_ / cast / movie / game follow landed 0x00EBFD10 / 0x00D6D670)
+00ed2bb0	three #pragma inline_depth(0) regions (rude balverine-loop scope end, rude movie-body scope end, winner wait loop)	inline-budget scaffolding (landed 0x00D32630 device); not retail text
+00ed2bb0	local names RudeTunePlayed, winner, rude, speaker, conversation, spawn_points, balverine, text, movie, game	descriptive locals (bytes fix the statements; no local names in the PDB sets)
+00ed2bb0	inner scope braces in the two movie blocks; cached `game` pointer round PauseAllNonScriptedEntities	inferred from the destruction order and the ebp-held pointer (landed 0x00DC0FF0 / 0x00D6D670 form)

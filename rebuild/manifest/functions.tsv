@@ -58626,3 +58626,5 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ec29f0	NScript::CV_RandomPopulationSimScript::HighDetailPopulationSim	NScript::CV_RandomPopulationSimScript	unknown	undefined	0		0			discovered	function_partition							
 00ebf390	NScript::CV_ParanoidWhispersScript::WatchForAngryTraders	NScript::CV_ParanoidWhispersScript	unknown	undefined	0		0			discovered	function_partition							
 0062a180	CWorld::EAControlledCreaturePlayerInteraction	CWorld	unknown	undefined	0		0			discovered	function_partition							
+00ed2bb0	NScript::CV_SingingStonesScript::WatchForCompleteTune	NScript::CV_SingingStonesScript	unknown	undefined	0		0			discovered	function_partition							
+00dc0ff0	NScript::CQ_OakValeBanditRaidScript::WatchForLevelChanges	NScript::CQ_OakValeBanditRaidScript	unknown	undefined	0		0			discovered	function_partition							

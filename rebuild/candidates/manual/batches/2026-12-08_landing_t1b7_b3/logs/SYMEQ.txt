@@ -1,0 +1,60 @@
+# legend: g = the graded 0x00DC0FF0 object (lvw_b3, strict); emitters = landed HEAD sources compiled without overlay (00d321c0 00d32630 00d6d670 00d8bcd0 00d647f0 00d62480); base = T1B6's graded text (no RELEASEDATA / MERASE opt-ins)
+== ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+7e8ec4a9cd4b insns=8 g.obj
+7e8ec4a9cd4b insns=8 base.obj
+7e8ec4a9cd4b insns=8 00d321c0.obj
+7e8ec4a9cd4b insns=8 00d32630.obj
+7e8ec4a9cd4b insns=8 00d62480.obj
+nosym        insns=0 00d647f0.obj
+7e8ec4a9cd4b insns=8 00d6d670.obj
+7e8ec4a9cd4b insns=8 00d8bcd0.obj
+== ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAEXXZ
+2ee94e55a56a insns=19 g.obj
+2ee94e55a56a insns=19 base.obj
+2ee94e55a56a insns=19 00d321c0.obj
+2ee94e55a56a insns=19 00d32630.obj
+nosym        insns=0 00d62480.obj
+2ee94e55a56a insns=19 00d647f0.obj
+2ee94e55a56a insns=19 00d6d670.obj
+2ee94e55a56a insns=19 00d8bcd0.obj
+== ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ
+9f0e4646c426 insns=19 g.obj
+0cdfd1dc51da insns=19 base.obj
+nosym        insns=0 00d321c0.obj
+9f0e4646c426 insns=19 00d32630.obj
+nosym        insns=0 00d62480.obj
+nosym        insns=0 00d647f0.obj
+0cdfd1dc51da insns=19 00d6d670.obj
+0cdfd1dc51da insns=19 00d8bcd0.obj
+== ??1?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@QAE@XZ
+nosym        insns=0 g.obj
+b7e77f1529ba insns=26 base.obj
+b7e77f1529ba insns=26 00d321c0.obj
+nosym        insns=0 00d32630.obj
+nosym        insns=0 00d62480.obj
+65791e56b6ff insns=7 00d647f0.obj
+b7e77f1529ba insns=26 00d6d670.obj
+b7e77f1529ba insns=26 00d8bcd0.obj
+== ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z
+nosym        insns=0 g.obj
+afd2503ca258 insns=49 base.obj
+afd2503ca258 insns=49 00d321c0.obj
+nosym        insns=0 00d32630.obj
+nosym        insns=0 00d62480.obj
+92aea9114ea6 insns=30 00d647f0.obj
+afd2503ca258 insns=49 00d6d670.obj
+afd2503ca258 insns=49 00d8bcd0.obj
+== COMDAT selection
+g.obj ('Any', '25') ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+g.obj ('Any', '51') ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScript
+00d321c0.obj ('Any', '25') ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d321c0.obj ('Any', '51') ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScript
+00d32630.obj ('Any', '25') ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d32630.obj ('Any', '51') ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScript
+00d6d670.obj ('Any', '25') ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d6d670.obj ('Any', '51') ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScript
+00d8bcd0.obj ('Any', '25') ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d8bcd0.obj ('Any', '51') ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScript
+00d647f0.obj ('Any', '51') ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScript
+00d647f0.obj ('none', '?') ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+00d62480.obj ('Any', '25') ??1CScriptGameResourceObjectMovieBase@@UAE@XZ

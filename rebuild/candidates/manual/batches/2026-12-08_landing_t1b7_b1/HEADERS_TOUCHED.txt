@@ -1,0 +1,7 @@
+engine/CV_SingingStonesScript.h (overlay copy in HEADERS/engine/; add-only, 4 lines after the WATCHFORSPOKENTODEMONDOORS block, declaration only):
+CHANGED engine/CV_SingingStonesScript.h default=same[0] FABLE_RETAIL_CV_SINGINGSTONESSCRIPT_CSINGINGSTONE=same[0] FABLE_RETAIL_CV_SINGINGSTONESSCRIPT_MANWITHDOORNAME_CTOR=same[0] FABLE_RETAIL_CV_SINGINGSTONESSCRIPT_WATCHFORCOMPLETETUNE=same[0] FABLE_RETAIL_CV_SINGINGSTONESSCRIPT_WATCHFORSPOKENTODEMONDOORS=same[0] FABLE_RETAIL_NSCRIPT=same[826]
+ppid: 4 landed includers, 0 differ (overlay v worktree include, clang -E)
+static asserts already pinned (FABLE_STATIC_ASSERT_AT 54 / 55 / 75), their lines move by 4: unchanged arguments
+ppcheck same 00ed2bb0.cpp
+ppcheck same 00ed2bb0_test.cpp
+header base: worktree engine/CV_SingingStonesScript.h is identical to the main repo copy (diff -q); the overlay adds only the 4-line WATCHFORCOMPLETETUNE block.

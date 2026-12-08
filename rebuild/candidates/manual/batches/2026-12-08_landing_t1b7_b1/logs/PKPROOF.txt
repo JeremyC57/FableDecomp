@@ -1,0 +1,12 @@
+pk_all:       9 EQ       1 NEQ      15 NOADDR 
+pvr: EQ 6 NEQ 1
+  NEQ 006e7b80 25 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ [not referenced by the leaf]
+     7e8ec4a9cd4b insns=8 g_ed2bb0.obj
+     7e8ec4a9cd4b insns=8 00d321c0.obj
+     7e8ec4a9cd4b insns=8 00d32630.obj
+     7e8ec4a9cd4b insns=8 00d62480.obj
+     nosym        insns=0 00d647f0.obj
+     7e8ec4a9cd4b insns=8 00d6d670.obj
+     7e8ec4a9cd4b insns=8 00d8bcd0.obj
+  pk NEQ 006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+COMDAT selection (graded lvw_b1 object): ('Any', '25') ??1CScriptGameResourceObjectMovieBase@@UAE@XZ

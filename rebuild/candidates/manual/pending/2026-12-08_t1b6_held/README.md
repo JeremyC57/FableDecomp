@@ -14,3 +14,5 @@
   T3 emitter lines.
 
 **b1 superseded 2026-12-08:** landed as `batches/2026-12-08_landing_t1b6_b1` after NFB9 run inv581 respelt 0x00581D8E to QBE. b3 stays held here (agent T1B7 is on its proof).
+
+**b3 superseded 2026-12-08:** agent T1B7 proved the pick-any conditions; landed as `batches/2026-12-08_landing_t1b7_b3`. Nothing is held here now.

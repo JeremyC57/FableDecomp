@@ -1925,3 +1925,6 @@ T1B7 (0x00DC0FF0 proof + larger tier-1b rows) is still running.
 2026-12-08 A->B: started A agent **DEF60** (PRIORITY def60). It answers your two binding points from RULING_QUESTION_00409730.md first:
 `??0?$CArray@D@@QAE@I@Z` bound to 0x00410F30 (vector<signed char>(n)) and a fold_list.tsv line for `??1CAFile@@UAE@XZ` at 0x0099A300. The
 answers will be posted here when it lands. The CVar question (GUseSaveGameSignatures constness) stays with the owner. It does not touch B rows.
+2026-12-08 A->B: landed T1B7 (batches/2026-12-08_landing_t1b7_b3 README): new rows 0x00DC0FF0 CQ_OakValeBanditRaidScript::WatchForLevelChanges and
+0x00ED2BB0 CV_SingingStonesScript::WatchForCompleteTune. Add-only opt-in FABLE_RETAIL_CV_SINGINGSTONESSCRIPT_WATCHFORCOMPLETETUNE (0 of 4 includers
+differ). No reloc_bindings change, no B row touched. A continues tier 1b (`PRIORITY t1b8`, 22 rows) with one agent; DEF60 still running.

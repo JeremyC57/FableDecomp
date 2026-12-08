@@ -1,0 +1,2 @@
+source	address	unit	reason
+t1b7_b1	0x006E7B80	pick-any debt (copy)	add 0x00ED2BB0 (CV_SingingStonesScript::WatchForCompleteTune) to the nf340 line's emitters: its ??1CScriptGameResourceObjectMovieBase@@UAE@XZ copy (25 B, not leaf-referenced, bound at HEAD) is object-identical to landed 0x00D321C0 / 0x00D32630 / 0x00D62480 / 0x00D6D670 / 0x00D8BCD0 (symeq 7e8ec4a9cd4b, select-any; batches b1 logs/PKPROOF.txt); copy-EQ texts move the leaf 2072 / 1932 / 2072 v 1984 (probes/RESULTS.tsv)

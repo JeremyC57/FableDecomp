@@ -412328,6 +412328,20 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '0062a180_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00ed2bb0'
+        Module = 'NScript::CV_SingingStonesScript'
+        Source = '00/ed/NScriptCVSingingStonesScript_WatchForCompleteTune_00ed2bb0.cpp'
+        TestSource = '00/ed/NScriptCVSingingStonesScript_WatchForCompleteTune_00ed2bb0_test.cpp'
+        PassPattern = '00ed2bb0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00dc0ff0'
+        Module = 'NScript::CQ_OakValeBanditRaidScript'
+        Source = '00/dc/NScriptCQOakValeBanditRaidScript_WatchForLevelChanges_00dc0ff0.cpp'
+        TestSource = '00/dc/NScriptCQOakValeBanditRaidScript_WatchForLevelChanges_00dc0ff0_test.cpp'
+        PassPattern = '00dc0ff0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

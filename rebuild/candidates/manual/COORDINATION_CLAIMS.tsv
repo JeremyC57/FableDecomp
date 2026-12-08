@@ -1979,3 +1979,4 @@ date	account	item	kind	status	note
 2026-12-08	A	T1B7 batches (0x00DC0FF0 pick-any proof, then the larger tier-1b rows, T1B7_ROWS.tsv)	author	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_T1B7.md; NScript / CQ_* / CV_* / CScript* / CWorld / CThing* headers add-only
 2026-12-08	A	NFB9 runs ondiecd deletedata2 unsheathe2 (A naming debt after NFB7)	naming	done	agent finished; coordinator lands all 8 runs (incl. inv581)
 2026-12-08	A	DEF60 runs bq409 inv c298 idle (PRIORITY def60: B binding questions, A CTCInventory / c298 / CTCIdleScheduler debt)	naming	active	agent DEF60 in wt_T1B2; T1B7 still running
+2026-12-08	A	T1B7 batches (0x00DC0FF0 pick-any proof, then the larger tier-1b rows, T1B7_ROWS.tsv)	author	done	agent finished; coordinator landed b1 + b3; the rest is PRIORITY t1b8
