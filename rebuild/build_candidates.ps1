@@ -354215,7 +354215,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad6140'
-        Module = 'std::map'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>'
         Source = '00/ad/stdmap_operator_00ad6140.cpp'
         TestSource = '00/ad/stdmap_operator_00ad6140_test.cpp'
         PassPattern = '00ad6140_TEST PASS'

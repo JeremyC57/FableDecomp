@@ -6174,8 +6174,6 @@ __wcsupr	00f3fb8a	00557a10
 ?RemoveCombinationAnimsOfType@CAnimateThing@@QAEXJ@Z	0070d8c0	008d88a0
 ?ManualReset@CTCTrapBase@@QAEXXZ	00787c0c	008d9650
 ?PerformSubContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@ABVCVertexPairContraction@2@@Z	00accbf0	00acd840
-??4?$map@KMU?$less@K@std@@U?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAEAAU01@ABU01@@Z	00ad3e30	00ad7050
-??4?$set@KU?$less@K@std@@U?$allocator@K@2@@std@@QAEAAU01@ABU01@@Z	00ad3720	00ad7050
 ??0?$map@KMU?$less@K@std@@U?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@ABU01@@Z	00ad4210	00ad77f0
 ??0?$set@KU?$less@K@std@@U?$allocator@K@2@@std@@QAE@ABU01@@Z	00ad3a10	00ad77f0
 ?DeleteDecal@CParticleSystem@@QAE?AU?$_List_iterator@PAUCDecal@@@@AAU2@@Z	00af5690	00b1db00
@@ -14396,7 +14394,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CopyTo@COptimisedPrimitive@QuadricOptimiserInternals@@QAEXAAVC3DMeshFilePrimitiveChunk@@@Z	00acc490	00acd5a0
 ?DeleteData@?$CCountedPointer@VC3DMeshFilePrimitiveChunk@@@@SIXPAX@Z	00acf440	00acd5a0
 ?DetectFoldOver@COptimisedPrimitive@@QAE_NPAVCSubContraction@QuadricOptimiserInternals@@PAUC3DVector@3@@Z	00acd0e0	00acd900
-??4?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@U?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEAAU01@ABU01@@Z	00ad6140	00ad7050
 ?Erase@?$CRbTree@U?$CPair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@QAEXPAU?$CRbTreeNode@U?$CPair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@QuadricOptimiserInternals@@@2@@Z	00ad5240	00ad7400
 ??0?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@U?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAE@ABU01@@Z	00ad5920	00ad77f0
 ?AddGroupsFrom@CVertexGroupBlock@@QAEXABV1@@Z	00ad9260	00ad9380

@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf313	0x00AD6140	port	ENTRIES line 5: 0x00AD7050's local STLport map model is a struct with a struct allocator (U?$map / U?$allocator v the PDB V forms): a local STL model tag port (NF311 Q2 shape); 0x00ACA450 binds the made-up X_00aca450 scope

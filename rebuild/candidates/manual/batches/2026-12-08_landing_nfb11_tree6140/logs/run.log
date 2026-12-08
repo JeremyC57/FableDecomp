@@ -1,0 +1,15 @@
+pre tree6140
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/tree6140/lc_tree6140/REPORT_pre.md
+total 64351 {'agree_unverified': 3360, 'agree_std': 5560, 'a
+ok
+land tree6140
+OK   lander: 2 landed, 0 held; multi-target lines 21 -> 21
+3
+OK   tracker against base.json: exactly the 2 expected moves; agree_pdb 34230, agree_std 5562
+== tree6140
+OK   pk_all --leaf on all 2 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 2 rows): rows with a missing pair 1 of 2; control 1 of 1 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/tree6140/lc_tree6140/REPORT_post.md
+HAND_TABLE_CHANGES_1.tsv PAIRS.tsv summary.txt 
+DONE
