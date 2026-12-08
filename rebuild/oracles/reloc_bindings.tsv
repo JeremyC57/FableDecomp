@@ -100,7 +100,6 @@ __ftol2	00bfea70	00405f40
 _EraseTreeNode	0042a34e	0042adb6
 ?Construct@CVector_0042b2ea@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z	0042a77f	0042b2ea
 ?Helper592f92@@YGHH@Z	0042a82b	0042b402
-_helper_5b155a	0042a8bd	0042b44a
 ??_7CObservable@NUISystem@@6B@	01230044	0042be7b
 ?FindLessOrEqual_Copy@BinarySearchTreeOverlay@@QAEPAXPBK@Z	0042b4f3	0042cd3e
 ?Helper@CForwarder_0042cda6@@QAE?AUSResult@@USHandle@@PAX@Z	0042c940	0042cda6

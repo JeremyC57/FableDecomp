@@ -13251,7 +13251,7 @@ address	name	length	bytes
 004375e0	CPlayerGui::GetAbilityButtonScale	9	d98178020000d9e1c3
 00412c50	CPersistContext_TransferableVector<ETutorialCategory>::Resize	30	518b5424088b49048d04245052c744240800000000e8e6fdffff59c20400
 00429f43	CCountedPointer::DeleteData	21	568bf185f6740ce8b15d110056e8674a7d00595ec3
-0042b44a	CEngineSceneGrid::GetCellBoundingBox	24	558bec518d45ff50ff750cff7508e860f4ffff83c40cc9c3
+0042b44a	std::distance	24	558bec518d45ff50ff750cff7508e860f4ffff83c40cc9c3
 0042b707	std::list<NUISystem::CList*,std::allocator<NUISystem::CList*>_>::size	16	8b118b0a33c0eb038b09403bca75f9c3
 0042b8fc	std::_Rb_tree<CCharString,std::pair<CCharString const,CCountedPointer<NUISystem::CComponent> >,std::_Select1st<std::pair<CCharString const,CCountedPointer<NUISystem::CComponent> > >,std::less<CCharString>,std::allocator<std::pair<CCharString const,CCountedPointer<NUISystem::CComponent> > > >::_M_erase	53	53568b74240c85f68bd9742457ff760c8bcbe8e9ffffff8b7e088d4e10e8f8e4ffff56e8f0307d0085ff598bf775de5f5e5bc20400
 0043020a	std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, long>>>::_M_erase	53	53568b74240c85f68bd9742457ff760c8bcbe8e9ffffff8b7e088d4e10e8b4e8560056e8e2e77c0085ff598bf775de5f5e5bc20400
@@ -14071,7 +14071,7 @@ address	name	length	bytes
 00449960	CPlayerManager::GetMainPlayer	10	8b411c50e8a7ffffffc3
 00449970	CPlayerManager::GetMainPlayer	10	8b411c50e847ffffffc3
 00449980	CPlayerManager::GetMainPlayerJoystickDeviceNumber	16	8b411c50e887ffffff8bc8e980db0300
-0042a8bd	MemoryAllocator_CountAllocatedBlocks	35	8b4424048b4c24088b00568b315733ffeb0850e8ebe9ffff59473bc675f48bc75f5ec3
+0042a8bd	std::__distance	35	8b4424048b4c24088b00568b315733ffeb0850e8ebe9ffff59473bc675f48bc75f5ec3
 00443540	Catch@0047e8cc	63	538bd985db7436568b731c578b7b203bf7740f8b066a008bceff1083c6083bf775f18b431c85c05f5e740950e8a3b47b0083c40453e842b47b0083c4045bc3
 00443c10	NPlayerGui::CCrimeStatBar::`scalar deleting destructor'	59	568bf1578d7e648bcfe892cbffff8b3f85ff740957e8eaad7b0083c4048bcee84ce6fffff644240c01740956e87bad7b0083c4045f8bc65ec20400
 00444e10	CCountedPointer<NPlayerGui::CMultiStatBar>::DeleteData	60	568bf185f67433578d4e68e820afffff8d7e648bcfe886b9ffff8b3f85ff740957e8de9b7b0083c4048bcee840d4ffff56e8769b7b0083c4045f5ec3

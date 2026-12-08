@@ -93189,7 +93189,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042b44a'
-        Module = 'CEngineSceneGrid'
+        Module = 'std'
         Source = '00/42/CEngineSceneGrid_GetCellBoundingBox_0042b44a.cpp'
         TestSource = '00/42/CEngineSceneGrid_GetCellBoundingBox_0042b44a_test.cpp'
         PassPattern = 'PASS_0042b44a'
@@ -124018,7 +124018,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0042a8bd'
-        Module = '_global'
+        Module = 'std'
         Source = '00/42/global_MemoryAllocatorCountAllocatedBlocks_0042a8bd.cpp'
         TestSource = '00/42/global_MemoryAllocatorCountAllocatedBlocks_0042a8bd_test.cpp'
         PassPattern = 'ALLOCATOR_POOL_PAIR_PASS'

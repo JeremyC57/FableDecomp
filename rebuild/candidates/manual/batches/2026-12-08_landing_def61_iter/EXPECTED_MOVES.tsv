@@ -1,0 +1,3 @@
+address	from	to	why
+0042a8bd	split_unknown	agree_std	__distance self respelt from the made-up MemoryAllocator_CountAllocatedBlocks to the std::__distance spelling 0x0042CDE0 already binds
+0042b44a	standin	agree_std	distance self respelt from the propagated GetCellBoundingBox to std::distance; its made-up _helper_5b155a binding deleted (it now calls 0x0042A8BD by the bound __distance spelling)

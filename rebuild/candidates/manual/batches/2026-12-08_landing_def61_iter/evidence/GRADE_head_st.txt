@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0042a8bd   LEAF_MISMATCH(?MemoryAllocator_CountAllocatedBlocks@@YAHPAPAX0@Z) PASS   MemoryAllocator_CountAllocatedBlocks
+0042b44a   LEAF_MISMATCH(?GetCellBoundingBox@@YADKK@Z) PASS   GetCellBoundingBox
+004753b1   LEAF_MISMATCH(?Distance_004753b1@@YAJABUSIterator@@0@Z) PASS   Distance_004753b1
+0047536c   LEAF_MISMATCH(?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@) PASS   erase
+
+WINS: 0
+EXIT 0

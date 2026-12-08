@@ -1,0 +1,14 @@
+pre iter
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def61b/lc_iter/REPORT_pre.md
+total 64396 {'agree_unverified': 3346, 'agree_std': 5606, 'a
+ok
+land iter
+OK   lander: 2 landed, 0 held; multi-target lines 21 -> 21
+3
+OK   tracker against base.json: exactly the 2 expected moves; agree_pdb 34303, agree_std 5608
+== iter
+FAIL pk_all --leaf: 2 finding(s)
+      0042a8bd: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	0041c830	b	pickany	18	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+      0042b44a: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	0041c830	b	pickany	18	22	n	n	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z
+
+DONE

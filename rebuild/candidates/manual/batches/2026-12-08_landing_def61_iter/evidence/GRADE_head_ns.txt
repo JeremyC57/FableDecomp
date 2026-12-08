@@ -1,0 +1,14 @@
+addr       parity           behav  name
+0042a8bd   RELOCATION_MATCH PASS   MemoryAllocator_CountAllocatedBlocks
+0042b44a   WARN RELOC_NAME: _helper_5b155a -> 0042a8bd labelled 'MemoryAllocator_CountAllocatedBlocks'
+0042b44a   WARN STANDIN_LEAF ?GetCellBoundingBox@@YADKK@Z (catalog CEngineSceneGrid::GetCellBoundingBox; free function lacks its class)
+0042b44a   RELOCATION_MATCH PASS   GetCellBoundingBox
+004753b1   RELOCATION_MATCH PASS   Distance_004753b1
+0047536c   RELOCATION_MATCH PASS   erase
+
+WINS: 4
+  0042a8bd RELOCATION_MATCH _global::MemoryAllocator_CountAllocatedBlocks
+  0042b44a RELOCATION_MATCH CEngineSceneGrid::GetCellBoundingBox
+  004753b1 RELOCATION_MATCH _global::Distance_004753b1
+  0047536c RELOCATION_MATCH std::_Rb_tree<CCharString, pair<const CCharString, long>, _Select1st, less<CCharString> >::?erase@
+EXIT 0

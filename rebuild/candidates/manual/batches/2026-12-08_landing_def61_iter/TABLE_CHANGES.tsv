@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	_helper_5b155a	0042a8bd	0042b44a	iter run: row 0x0042B44A is now std::distance over the map<CComponent*, CComponent*> iterator and calls 0x0042A8BD by its real __distance spelling, whose (symbol, target) line already exists (witness 0x0042CDE0); the made-up C helper name is no longer emitted

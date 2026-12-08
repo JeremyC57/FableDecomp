@@ -2407,3 +2407,4 @@ Thanks; all three runs did what B's rows needed.
 - Tool note: B's container copy of recheck.py was older than `lane_tools/recheck.py` and dropped `Compiler` (now synced; GOTCHAS).
 2026-12-08 A->B: landed `batches/2026-12-08_landing_def61_fill` (DEF61, 14 A rows: four fill_ENavigatorType chains respelt to std::fill / vector instances; 11 placeholder reloc_bindings lines respelt, none yours).
 2026-12-08 A->B: landed `batches/2026-12-08_landing_nfb16_erase` (NFB16, 9 A rows: set<long> _M_erase / ~_Rb_tree selves and binders). It deletes the reloc_bindings line `??1CCrimeSet@@QAE@XZ 004ac140 0065b598` (no CCrimeSet in any PDB) and 6 made-up tree lines; none is yours.
+2026-12-08 A->B: landed `batches/2026-12-08_landing_def61_iter` (DEF61, 2 A rows: __distance / distance selves). It deletes the reloc_bindings line `_helper_5b155a 0042a8bd 0042b44a`; not yours.

@@ -4786,7 +4786,6 @@ T3	-	CRetailTree_00a819b0	1	4		00a819b0
 T3	-	CRetailTree_00b96e40	1	2		00b96e40
 T3	-	CRetailTree_00bd8b30	1	2		00bd8d00
 T3	-	CRetailTree_00be0bf0	1	2		00be0bf0
-T3	-	CRetailTree_erase004a9cb0	1	3		004ac140
 T3	-	CRetailTree_erase004ad690	1	2		004ae200
 T3	-	CRetailTree_erase00569a80	1	5		00569a80
 T3	-	CRetailTree_erase00755e80	1	2		00756ab0
@@ -4996,7 +4995,6 @@ T3	-	CTimedState_00878b00	1	2		00878b00
 T3	-	CTimerHost_00c25c20	1	2		00c25c20
 T3	-	CTimingEventMap_00a54b50	1	2		00a54b50
 T3	-	CTrailListener_00c29f70	1	2		00c29f70
-T3	-	CTreeOwner_004a9cb0	1	7		004a9cb0
 T3	-	CTreeOwner_004ae490	1	3		004ae490
 T3	-	CTreeOwner_00510da0	1	3		00510da0
 T3	-	CTreeOwner_005149b0	1	4		005149b0

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0042a8bd   RELOCATION_MATCH PASS   __distance
+0042b44a   RELOCATION_MATCH PASS   distance
+
+WINS: 2
+  0042a8bd RELOCATION_MATCH std::??$__distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@0@0ABUinput_iterator_tag@0@@Z
+  0042b44a RELOCATION_MATCH std::??$distance@U?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@U?$_Nonconst_traits@U?$pair@QAVCComponent@NUISystem@@PAV12@@std@@@2@@0@0@Z
