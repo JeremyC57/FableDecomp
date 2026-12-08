@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00592bce   RELOCATION_MATCH PASS   _M_erase
+00593235   RELOCATION_MATCH PASS   clear
+00625ed0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00625ed0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00625ed0   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00625ed0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00625ed0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00625ed0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00625ed0   WARN SHARED_HEADER_AVAILABLE CTCQuickAccessMenu (engine/CTCQuickAccessMenu.h)
+00625ed0   WARN RELOC_NAME: ?g_QuickAccessList@@3UCNodeList@@A -> 013b8a98 labelled 'std::list<NUISystem::CList *, std::allocator<NUISystem::CList *>> NUISystem::CList::GPreviousSelected'
+00625ed0   RELOCATION_MATCH PASS   GlobalUpdate
+
+WINS: 3
+  00592bce RELOCATION_MATCH std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,std::_Select1st<std::pair<long const,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >::?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@Z
+  00593235 RELOCATION_MATCH std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,std::_Select1st<std::pair<long const,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >::?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ
+  00625ed0 RELOCATION_MATCH CTCQuickAccessMenu::?GlobalUpdate@CTCQuickAccessMenu@@UAEX_N@Z

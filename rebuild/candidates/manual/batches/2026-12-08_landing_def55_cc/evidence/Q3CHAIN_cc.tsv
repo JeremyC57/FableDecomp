@@ -1,0 +1,3 @@
+object	symbol	bound_at	hash	verdict	chain
+00535ab0	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	REACH	??0CComponent@NUISystem@@QAE@J@Z(EQ@bound@0x005334a0; section holds 1 function symbol(s)) -> ??_7CActionParam -> slot ??_ECActionParam =weak=> ??_GCActionParam
+00535ac0	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	REACH	??0CComponent@NUISystem@@QAE@J@Z(EQ@bound@0x005334a0; section holds 1 function symbol(s)) -> ??_7CActionParam -> slot ??_ECActionParam =weak=> ??_GCActionParam

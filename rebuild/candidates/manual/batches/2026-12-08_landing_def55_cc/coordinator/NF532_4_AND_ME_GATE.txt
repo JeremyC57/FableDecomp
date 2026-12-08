@@ -1,0 +1,15 @@
+# coordinator: symeq (relocations included) of the 13 NEQ pick-any copies in cc's objects, against the landed 0x005334A0 object (count 3 = 00535ab0, 00535ac0, 005334a0)
+777278dea7ae:3	??0?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCComponent@NUISystem@@@1@@Z
+44b5fe8ec84a:3	??0?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@K@1@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z
+91be69a9a759:3	??0?$_Rb_tree_base@U?$pair@$$CBKVCUIState@NUISystem@@@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@1@@Z
+5ce49500316a:3	??0?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@QAE@XZ
+ad58903aaecb:3	??0CDeletion@NUISystem@@QAE@XZ
+9f0e4646c426:3	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+9f0e4646c426:3	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+482511f99526:3	??1?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+ac513172c8ce:3	??1?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAE@XZ
+47f4026e5097:3	??_GCActionParam@NUISystem@@UAEPAXI@Z
+4e268a88c180:3	?_M_erase@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@Z
+e7f53530cfa6:3	?clear@?$_List_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXXZ
+0b1cb586ea79:3	?clear@?$_Rb_tree@KU?$pair@$$CBKVCUIState@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@2@@std@@QAEXXZ
+# me: the new _M_erase binding at 0x00592BCE; landed definers 005f519f / 00628000 / 00627be0 compiled at the landed state: _M_erase EQ at 00592bce and clear EQ at 00593235 in all three

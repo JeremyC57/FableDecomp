@@ -1,39 +1,42 @@
+// Behaviour test for 0x00592bce: the STLport map<long, NUISystem::CComponent*> tree's _M_erase (through clear()). A three-node tree (root, left and
+// right child) seeded under the header is released: the header relinks to itself with no root and the count is zero; a second clear
+// of the empty tree changes nothing. The shared stlport/fable_map.h bodies, as the row.
 #include <cstdio>
-struct AutoTinyTreeNode
-{
-    char reserved[8];
-    AutoTinyTreeNode* next;
-    AutoTinyTreeNode* child;
-};
-struct AutoTinyTreeWalker { char unused; };
-struct AutoTinyTreeNodeArgument { AutoTinyTreeNode* node; };
-static int g_AutoTinyFreedTreeNodes = 0;
-extern "C" void __cdecl AutoTinyFreeTreeNode(AutoTinyTreeNode*)
-{
-    ++g_AutoTinyFreedTreeNodes;
-}
-void __fastcall BuildTreeArray(AutoTinyTreeWalker* self, AutoTinyTreeNodeArgument argument)
-{
-    AutoTinyTreeNode* node = argument.node;
-    while (node != 0)
+#include <stdlib.h>
+#include "stlport/fable_map.h"
+namespace NUISystem { class CComponent; }
+typedef std::pair<const long, NUISystem::CComponent*> Pair;
+typedef std::_Rb_tree<long, Pair, std::_Select1st<Pair>, std::less<long>, std::allocator<Pair> > Tree;
+typedef std::_Rb_tree_node<Pair> Node;
+struct Probe : Tree {
+    Probe() : Tree(std::less<long>(), std::allocator<Pair>()) { }
+    static Node* Make() { Node* n = (Node*)malloc(sizeof(Node)); n->_M_left = 0; n->_M_right = 0; n->_M_parent = 0; return n; }
+    void Seed()
     {
-        AutoTinyTreeNodeArgument child = {node->child};
-        BuildTreeArray(self, child);
-        AutoTinyTreeNode* next = node->next;
-        AutoTinyFreeTreeNode(node);
-        node = next;
+        Node* root = Make(); Node* left = Make(); Node* right = Make();
+        root->_M_left = left; root->_M_right = right; left->_M_parent = root; right->_M_parent = root;
+        root->_M_parent = this->_M_header._M_data;
+        this->_M_header._M_data->_M_parent = root;
+        this->_M_header._M_data->_M_left = left;
+        this->_M_header._M_data->_M_right = right;
+        _M_node_count = 3;
     }
-}
+    bool Empty() const
+    {
+        return _M_node_count == 0 && this->_M_header._M_data->_M_parent == 0 &&
+               this->_M_header._M_data->_M_left == this->_M_header._M_data &&
+               this->_M_header._M_data->_M_right == this->_M_header._M_data;
+    }
+};
 int main()
 {
-    AutoTinyTreeNode child = {{0}, 0, 0};
-    AutoTinyTreeNode sibling = {{0}, 0, 0};
-    AutoTinyTreeNode root = {{0}, &sibling, &child};
-    AutoTinyTreeWalker walker = {0};
-    AutoTinyTreeNodeArgument argument = {&root};
-    BuildTreeArray(&walker, argument);
-    if (g_AutoTinyFreedTreeNodes != 3)
-        return 1;
+    Probe* tree = new Probe;
+    tree->Seed();
+    if (tree->size() != 3) { std::printf("00592bce_TEST FAIL\n"); return 1; }
+    tree->clear();
+    if (!tree->Empty()) { std::printf("00592bce_TEST FAIL\n"); return 1; }
+    tree->clear();
+    if (!tree->Empty()) { std::printf("00592bce_TEST FAIL\n"); return 1; }
     std::printf("AUTO_TINY_00592bce_TEST PASS\n");
     return 0;
 }

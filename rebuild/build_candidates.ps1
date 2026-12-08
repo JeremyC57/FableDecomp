@@ -21037,7 +21037,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00593235'
-        Module = '_global'
+        Module = 'std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,std::_Select1st<std::pair<long const,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >'
         Source = '00/59/CTCCarryable_OnKill_00593235.cpp'
         TestSource = '00/59/CTCCarryable_OnKill_00593235_test.cpp'
         PassPattern = 'AUTO_TINY_00593235_TEST PASS'
@@ -21093,7 +21093,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00592bce'
-        Module = 'LTextTreeWalkThrough'
+        Module = 'std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,std::_Select1st<std::pair<long const,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >'
         Source = '00/59/LTextTreeWalkThrough_BuildTreeArray_00592bce.cpp'
         TestSource = '00/59/LTextTreeWalkThrough_BuildTreeArray_00592bce_test.cpp'
         PassPattern = 'AUTO_TINY_00592bce_TEST PASS'

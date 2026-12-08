@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00535ab0   WARN RELOC_NAME: ??_ECComponent@NUISystem@@UAEPAXI@Z -> 00535c10 labelled 'NUISystem::CComponent::`scalar_deleting_destructor''
+00535ab0   RELOCATION_MATCH PASS   `vector deleting destructor'
+00535ac0   WARN RELOC_NAME: ??_ECComponent@NUISystem@@UAEPAXI@Z -> 00535c10 labelled 'NUISystem::CComponent::`scalar_deleting_destructor''
+00535ac0   RELOCATION_MATCH PASS   `vector deleting destructor'
+
+WINS: 2
+  00535ab0 RELOCATION_MATCH NUISystem::CComponent::??_ECComponent@NUISystem@@W3AEPAXI@Z
+  00535ac0 RELOCATION_MATCH NUISystem::CComponent::??_ECComponent@NUISystem@@WBI@AEPAXI@Z

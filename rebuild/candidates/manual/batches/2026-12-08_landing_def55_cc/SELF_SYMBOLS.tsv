@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	note
+00535ab0	??_ECComponent@NUISystem@@W3AEPAXI@Z	RELOCATION_MATCH	??_ECComponent@NUISystem@@W3AEPAXI@Z	self unchanged; port onto the shared CComponent header
+00535ac0	??_ECComponent@NUISystem@@WBI@AEPAXI@Z	RELOCATION_MATCH	??_ECComponent@NUISystem@@WBI@AEPAXI@Z	self unchanged; port onto the shared CComponent header

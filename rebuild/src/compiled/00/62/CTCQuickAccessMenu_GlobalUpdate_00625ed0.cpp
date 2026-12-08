@@ -1,5 +1,5 @@
 // CTCQuickAccessMenu::GlobalUpdate(bool) -- tear the menu down once it is quitting, else arm Quitting when the game leaves the menu's mode
-// Leaf: GlobalUpdate
+// Leaf: ?GlobalUpdate@CTCQuickAccessMenu@@UAEX_N@Z
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
@@ -19,9 +19,17 @@
 // +0x10, Quitting +0x1c). The interface-0x11 component carries two STLport sets at +0x1fc / +0x208 ({header, count}).
 // Shape: Components.clear() as the STLport erase(begin(), end()) with a trivial pointer copy; the list clear and the two
 // set clears are the inlined STLport bodies; the front-end counted result is released with the DecRef/GetRefCount pair.
+// DEF55 (PRIORITY def53, 0x00592BCE): the two CTCInventory maps (Ego_r.pdb CTCInventory::ItemsMenuEntries / AssignedIcons,
+//   map<long,NUISystem::CComponent *>, retail +0x1fc / +0x208) are the shared stlport/fable_map.h std::map (was the row-local CRbTree /
+//   SRbNode with the made-up ?_M_erase@CRbTree@@QAEXPAUSRbNode@@@Z); FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY keeps _M_erase out of line,
+//   so the TU calls the STLport ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@... COMDAT at 0x00592BCE.
+//   GlobalUpdate is virtual (Ego_r + FableWin ?GlobalUpdate@CTCQuickAccessMenu@@UAEX_N@Z, the CTCBase slot 26): the self was the
+//   non-virtual made-up QAEX_N spelling, and the row-local __vftable member becomes the compiler's vfptr (same +0x00).
 // Name fix (agentNF5 2026-11-10): CPlayer::RemoveMode 0x00634190 takes EPlayerMode (?RemoveMode@CPlayer@@QAEXW4EPlayerMode@@@Z, Ego_r.pdb / FableWin.pdb), was long.
 enum EPlayerMode;                                  // MS forward enum (CPlayer::RemoveMode 0x00634190 takes it)
 #include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+#include "stlport/fable_map.h"
 #include <string.h>
 #include <stdlib.h>
 
@@ -58,28 +66,35 @@ namespace NUISystem {
 class CComponent { public: virtual ~CComponent(); };
 }
 
-struct SRbNode { long color; SRbNode* parent; SRbNode* left; SRbNode* right; };
-struct CRbTree {                                            // STLport _Rb_tree: header node pointer + count
-    SRbNode*      _M_header;
-    unsigned long _M_node_count;
-    struct SLess { } _M_key_compare;                        // empty less<> (pads the tree to 12 bytes)
-    void _M_erase(SRbNode* x);                              // 0x00592BCE
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase(_M_header->parent);
-            _M_header->left = _M_header;
-            _M_header->parent = 0;
-            _M_header->right = _M_header;
-            _M_node_count = 0;
-        }
+// The tree's clear: STLport 4.6.2 _tree.h clear(), specialised here in a size-optimised region as the landed CTCQuickAccessMenu::Activate
+// 0x00628000 does, so the TU's COMDAT copy is retail's /Os body at 0x00593235;
+// the /O2 leaf below still expands it inline (retail 0x00625FF0 / 0x0062601F call _M_erase 0x00592BCE directly).
+namespace std {
+typedef pair<const long, NUISystem::CComponent*> QuickAccessComponentPair;
+typedef _Rb_tree<long, QuickAccessComponentPair, _Select1st<QuickAccessComponentPair>,
+                 less<long>, allocator<QuickAccessComponentPair> > QuickAccessComponentTree;
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> inline void QuickAccessComponentTree::clear()
+{
+    if (_M_node_count != 0) {
+        _M_erase(static_cast<_Rb_tree_node<QuickAccessComponentPair>*>(this->_M_header._M_data->_M_parent));
+        this->_M_header._M_data->_M_left = this->_M_header._M_data;
+        this->_M_header._M_data->_M_parent = 0;
+        this->_M_header._M_data->_M_right = this->_M_header._M_data;
+        _M_node_count = 0;
     }
-};
+}
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
+}
 
-struct CTC11 {                                              // the interface-0x11 component (only its two sets are touched)
+struct CTC11 {                                              // the interface-0x11 component, CTCInventory (only its two maps are touched)
     unsigned char _pad0[0x1fc];
-    CRbTree       m_setA;                                   // +0x1fc
-    CRbTree       m_setB;                                   // +0x208
+    std::map<long, NUISystem::CComponent*> ItemsMenuEntries;   // +0x1fc
+    std::map<long, NUISystem::CComponent*> AssignedIcons;      // +0x208
 };
 
 struct CTCFC {                                              // the interface-0xfc component
@@ -185,12 +200,13 @@ struct CRetailVector_Component {                            // retail std::vecto
 
 class CTCBase
 {
+public:
+    virtual void GlobalUpdate(bool);                        // Ego_r / FableWin ?GlobalUpdate@CTCBase@@UAEX_N@Z (slot 26; the vfptr at +0x00)
 protected:
     CPlayerManager& GetPlayerManager();   // 0x00686D40
 };
 
 class CTCQuickAccessMenu : public CTCBase { public:                                 // vtable 0x01258B74
-    void*                   __vftable;                      // +0x00
     CThingIface*            ParentThing;                    // +0x04
     bool                    ToBeRemoved;                    // +0x08
     bool                    IsInGlobalUpdateTCs;            // +0x09
@@ -198,7 +214,7 @@ class CTCQuickAccessMenu : public CTCBase { public:                             
     bool                    Active;                         // +0x0c
     CRetailVector_Component Components;                     // +0x10
     bool                    Quitting;                       // +0x1c
-    void GlobalUpdate(bool);
+    virtual void GlobalUpdate(bool);                        // vfptr +0x00 (vtable 0x01258B74, slot 26)
 };
 
 void CTCQuickAccessMenu::GlobalUpdate(bool)
@@ -218,8 +234,8 @@ void CTCQuickAccessMenu::GlobalUpdate(bool)
         GetPlayerManager().GetMainPlayer().RemoveMode((EPlayerMode)(0x24));
         CTC11* tc = 0;
         ParentThing->GetInterface(0x11, &tc);
-        tc->m_setA.clear();
-        tc->m_setB.clear();
+        tc->ItemsMenuEntries.clear();
+        tc->AssignedIcons.clear();
         NUISystem::CManager* source = NUISystem::CManager::GetInstance();
         NUISystem::CManager* target = NUISystem::CManager::GetInstance();
         target->SetScreenData((char*)source->GetScreenData().Data + 0x1a8, true);

@@ -1,48 +1,42 @@
+// Behaviour test for 0x00593235: the STLport map<long, NUISystem::CComponent*> tree's clear(). A three-node tree (root, left and
+// right child) seeded under the header is released: the header relinks to itself with no root and the count is zero; a second clear
+// of the empty tree changes nothing. The shared stlport/fable_map.h bodies, as the row.
 #include <cstdio>
-struct AutoTinyListNode
-{
-    void* reserved;
-    void* allocation;
-    AutoTinyListNode* next;
-    AutoTinyListNode* previous;
-};
-struct AutoTinyOwnedList
-{
-    AutoTinyListNode* head;
-    long count;
-};
-static int g_AutoTinyFreeListCalls = 0;
-static void* g_AutoTinyFreedAllocation = 0;
-void __stdcall AutoTinyFreeListAllocation_00592bce(void* allocation)
-{
-    ++g_AutoTinyFreeListCalls;
-    g_AutoTinyFreedAllocation = allocation;
-}
-void __fastcall OnKill(AutoTinyOwnedList* self)
-{
-    if (self->count != 0)
+#include <stdlib.h>
+#include "stlport/fable_map.h"
+namespace NUISystem { class CComponent; }
+typedef std::pair<const long, NUISystem::CComponent*> Pair;
+typedef std::_Rb_tree<long, Pair, std::_Select1st<Pair>, std::less<long>, std::allocator<Pair> > Tree;
+typedef std::_Rb_tree_node<Pair> Node;
+struct Probe : Tree {
+    Probe() : Tree(std::less<long>(), std::allocator<Pair>()) { }
+    static Node* Make() { Node* n = (Node*)malloc(sizeof(Node)); n->_M_left = 0; n->_M_right = 0; n->_M_parent = 0; return n; }
+    void Seed()
     {
-        AutoTinyFreeListAllocation_00592bce(self->head->allocation);
-        self->head->next = self->head;
-        self->head->allocation = 0;
-        self->head->previous = self->head;
-        self->count = 0;
+        Node* root = Make(); Node* left = Make(); Node* right = Make();
+        root->_M_left = left; root->_M_right = right; left->_M_parent = root; right->_M_parent = root;
+        root->_M_parent = this->_M_header._M_data;
+        this->_M_header._M_data->_M_parent = root;
+        this->_M_header._M_data->_M_left = left;
+        this->_M_header._M_data->_M_right = right;
+        _M_node_count = 3;
     }
-}
+    bool Empty() const
+    {
+        return _M_node_count == 0 && this->_M_header._M_data->_M_parent == 0 &&
+               this->_M_header._M_data->_M_left == this->_M_header._M_data &&
+               this->_M_header._M_data->_M_right == this->_M_header._M_data;
+    }
+};
 int main()
 {
-    int allocation = 0;
-    AutoTinyListNode head = {0, &allocation, 0, 0};
-    AutoTinyOwnedList list = {&head, 1};
-    OnKill(&list);
-    if (g_AutoTinyFreeListCalls != 1 ||
-        g_AutoTinyFreedAllocation != &allocation ||
-        head.next != &head || head.previous != &head ||
-        head.allocation != 0 || list.count != 0)
-        return 1;
-    OnKill(&list);
-    if (g_AutoTinyFreeListCalls != 1)
-        return 1;
+    Probe* tree = new Probe;
+    tree->Seed();
+    if (tree->size() != 3) { std::printf("00593235_TEST FAIL\n"); return 1; }
+    tree->clear();
+    if (!tree->Empty()) { std::printf("00593235_TEST FAIL\n"); return 1; }
+    tree->clear();
+    if (!tree->Empty()) { std::printf("00593235_TEST FAIL\n"); return 1; }
     std::printf("AUTO_TINY_00593235_TEST PASS\n");
     return 0;
 }

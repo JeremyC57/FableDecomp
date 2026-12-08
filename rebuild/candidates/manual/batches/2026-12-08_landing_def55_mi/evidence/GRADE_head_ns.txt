@@ -1,0 +1,9 @@
+addr       parity           behav  name
+  WARN leaf '_M_increment' matches no symbol in 004292c0.obj; graded the largest function
+  WARN leaf '_M_increment' matches no symbol in 004292c0.obj; graded the largest function
+004292c0   WARN STANDIN_LEAF ?CMemoryAllocatorVariableSize_GetNoAllocatedAreas@@YAKPAUNode@@@Z (catalog std::_Rb_global<bool>::_M_increment; names another function)
+004292c0   MATCH            PASS   _M_increment
+
+WINS: 1
+  004292c0 MATCH std::_Rb_tree_base::_M_increment
+EXIT 0

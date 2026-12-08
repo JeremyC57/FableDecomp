@@ -297,7 +297,7 @@ address	symbol	status	leaf_given
 00428d80	?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z	RELOCATION_MATCH	allocate
 00428ef4	?Self@T@@QAEPAU1@H@Z	MATCH	sub_00428ef4
 0042913a	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
-004292c0	?CMemoryAllocatorVariableSize_GetNoAllocatedAreas@@YAKPAUNode@@@Z	MATCH	_M_increment
+004292c0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	MATCH	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
 00429418	??$__find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@ABUinput_iterator_tag@0@@Z	MATCH	__find
 0042943a	?ShareData@CCPtr@@QAEXPAXPAJ@Z	RELOCATION_MATCH	ShareData
 004294ac	??$__find@U?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@std@@PAVCComponent@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCComponent@NUISystem@@U?$_Nonconst_traits@PAVCComponent@NUISystem@@@std@@@0@U10@0ABQAVCComponent@NUISystem@@ABUinput_iterator_tag@0@@Z	MATCH	__find
@@ -5504,7 +5504,7 @@ address	symbol	status	leaf_given
 00592962	??0?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@QAE@ABJABV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@Z	MATCH	??0?$pair
 00592abf	?RBTree_GetMaxNode_6@@YIPAPAXPAPAX@Z	RELOCATION_MATCH	RBTree_GetMaxNode_6
 00592ad3	?Buynode@CRetailList_node0xc_dword@@QAEPAUSNode@1@ABJ@Z	RELOCATION_MATCH	Buynode
-00592bce	?BuildTreeArray@@YIXPAUAutoTinyTreeWalker@@UAutoTinyTreeNodeArgument@@@Z	RELOCATION_MATCH	BuildTreeArray
+00592bce	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@Z	RELOCATION_MATCH	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@Z
 00592d0a	?Forward_CForwarder_00592d0a@CForwarder_00592d0a@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_00592d0a
 00592d22	?Forward_CForwarder_00592d22@CForwarder_00592d22@@QAEPAXPAX0@Z	RELOCATION_MATCH	Forward_CForwarder_00592d22
 00592d37	??0CStringOwner_00592d37@@QAE@XZ	RELOCATION_MATCH	CStringOwner_00592d37
@@ -5518,7 +5518,7 @@ address	symbol	status	leaf_given
 005931b5	?DoublyLinkedList_Insert@@YGPAPAUInsertNode_005931b5@@PAPAU1@PAU1@K@Z	RELOCATION_MATCH	DoublyLinkedList_Insert
 005931da	?DoublyLinkedList_InitHead@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	DoublyLinkedList_InitHead
 005931f5	??1list_T_005931f5@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_005931f5@std@@
-00593235	?OnKill@@YIXPAUAutoTinyOwnedList@@@Z	RELOCATION_MATCH	OnKill
+00593235	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ
 0059326d	?ListHead_InitLarge@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListHead_InitLarge
 00593288	?ListHead_InitLarge@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListHead_InitLarge
 005932a3	??1list_T_005932a3@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_005932a3@std@@
@@ -6559,7 +6559,7 @@ address	symbol	status	leaf_given
 00625910	?OnCreate@CTCQuickAccessMenu@@UAEXXZ	MATCH	OnCreate
 00625950	?DrawPreparePrimitivesForRendering@CTCQuickAccessMenu@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	DrawPreparePrimitivesForRendering
 006259e0	??0CTCQuickAccessMenu@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCQuickAccessMenu
-00625ed0	?GlobalUpdate@CTCQuickAccessMenu@@QAEX_N@Z	RELOCATION_MATCH	GlobalUpdate
+00625ed0	?GlobalUpdate@CTCQuickAccessMenu@@UAEX_N@Z	RELOCATION_MATCH	?GlobalUpdate@CTCQuickAccessMenu@@UAEX_N@Z
 006285f0	?GetClassTypeName@CTCQuickAccessMenu@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCQuickAccessMenu@@UBE?AVCCharString@@XZ
 00628610	?ScalarDeletingDestructor@CTCQuickAccessMenu@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00628f30	?DestroyMembers@CCreatureAction_00628f30@@QAEXXZ	RELOCATION_MATCH	DestroyMembers

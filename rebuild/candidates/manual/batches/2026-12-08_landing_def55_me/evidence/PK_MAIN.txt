@@ -1,0 +1,3 @@
+00592bce main:       2 NOADDR  | worktree:       2 NOADDR 
+00593235 main:  | worktree: 
+00625ed0 main:       2 EQ      18 NOADDR  | worktree:       2 EQ      18 NOADDR 

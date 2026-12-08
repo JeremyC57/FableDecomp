@@ -1,0 +1,26 @@
+# vtmi per vftable, 00535ab0 HEAD v new (00535ac0 the same object shape)
+## HEAD
+00535ab0.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 BAD notes 1
+  0 BAD 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruli
+00535ab0.obj ??_7CComponent@NUISystem@@6BCActionParam@1@@ retail 0124605c slots 1 OK notes 0
+  0 OK 00535ac0 ??_ECComponent@NUISystem@@WBI@AEPAXI@Z external ??_G bound
+00535ab0.obj ??_7CComponent@NUISystem@@6BCObserver@1@@ retail 01246064 slots 1 BAD notes 0
+  0 OK 00535ab0 ??_ECComponent@NUISystem@@W3AEPAXI@Z external ??_G bound
+  RETAIL_LONGER next dword 0052e830 is a code address (function entry, or after CC / C3 / C2 xx 00)
+00535ab0.obj ??_7CComponent@NUISystem@@6BCUIInterface@1@@ retail 0124608c slots 1 BAD notes 0
+  0 OK 00535c10 ??_ECComponent@NUISystem@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00531ec0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+00535ab0.obj ??_7CUIInterface@NUISystem@@6B@ retail 01246044 slots 1 BAD notes 1
+  0 BAD 0052e360 ??_ECUIInterface@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruli
+## new
+00535ab0.obj ??_7CActionParam@NUISystem@@6B@ retail 0122f83c slots 1 BAD notes 1
+  0 BAD 0041c88f ??_ECActionParam@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruli
+00535ab0.obj ??_7CComponent@NUISystem@@6BCActionParam@1@@ retail 0124605c slots 1 OK notes 0
+  0 OK 00535ac0 ??_ECComponent@NUISystem@@WBI@AEPAXI@Z external ??_G bound
+00535ab0.obj ??_7CComponent@NUISystem@@6BCObserver@1@@ retail 01246064 slots 8 OK notes 0
+  0 OK 00535ab0 ??_ECComponent@NUISystem@@W3AEPAXI@Z external ??_G bound
+00535ab0.obj ??_7CComponent@NUISystem@@6BCUIInterface@1@@ retail 0124608c slots 134 OK notes 0
+  0 OK 00535c10 ??_ECComponent@NUISystem@@UAEPAXI@Z ??_G bytes EQ (30)
+00535ab0.obj ??_7CUIInterface@NUISystem@@6B@ retail 01246044 slots 3 OK notes 0
+  0 OK 0052e360 ??_ECUIInterface@NUISystem@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 BAD

@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	note
+004292c0	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	MATCH	?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z	respelt from the made-up free ?CMemoryAllocatorVariableSize_GetNoAllocatedAreas@@YAKPAUNode@@@Z to the STLport spelling the table already binds here (witness 00595222; descriptive_names line)

@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?_M_erase@CRbTree@@QAEXPAUSRbNode@@@Z	00592bce	00625ed0	the witness's old row-local CRbTree / SRbNode model; the port calls the STLport _M_erase spelling, bound at 00592bce by the self (run me)
+add	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@Z	00592bce	00593235	the binder 0x00593235 (run me, the STLport clear) calls _M_erase 0x00592BCE by this spelling (derived by the witness stage: NF501 leaf relocation, target self-bound by run me)

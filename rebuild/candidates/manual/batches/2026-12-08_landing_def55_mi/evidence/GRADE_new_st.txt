@@ -1,0 +1,6 @@
+addr       parity           behav  name
+004292c0   MATCH            PASS   _M_increment
+
+WINS: 1
+  004292c0 MATCH std::_Rb_tree_base::?_M_increment@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+EXIT 0

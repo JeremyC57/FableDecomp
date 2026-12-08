@@ -1,0 +1,2 @@
+id	question	rows blocked	evidence
+Q55-1	Confirmatory (Q52-1 parity): run me edits 0x00625ED0's row-local model (CRbTree -> the shared std::map; the row-local CTCBase gains the PDB virtual GlobalUpdate) while the row stays HEADER_POLICY under strict, with the same 7 SHARED_HEADER_AVAILABLE classes as HEAD. me lands as a unit: without 0x00625ED0 the made-up ?_M_erase@CRbTree@@ line cannot be deleted and 0x00592BCE does not move. Advisor view: same parity as Q52-1 (eb/oc landed under it)	00625ed0 (and so run me)	runs/me/evidence/GRADE_*_st.txt

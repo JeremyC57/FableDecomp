@@ -2983,7 +2983,7 @@ address	name	length	bytes
 005fa0e7	std::vector<pair<long,CDefPointer<const CHeroAbilityDef> > >::~vector	35	51568bf18b56048b0e8d44240750e883f9ffff8b3685f6740756e80e496000595e59c3
 0065605f	std::vector<CIntelligentPointer<NParticleEngine::CParticleEmitter> >::_M_clear	35	51568bf18b56048b0e8d44240750e8de97deff8b3685f6740756e896895a00595e59c3
 006568cf	_global::StdList_Dtor_006568cf	35	51568bf18b56048b0e8d44240750e8eea2deff8b3685f6740756e826815a00595e59c3
-00593235	_global::RbTree_Clear_00593235	41	568bf1837e0400741e8b06ff7004e886f9ffff8b068940088b06836004008b0689400c836604005ec3
+00593235	std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,std::_Select1st<std::pair<long const,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >::clear	41	568bf1837e0400741e8b06ff7004e886f9ffff8b068940088b06836004008b0689400c836604005ec3
 0059af2a	std::_Rb_tree<FRONTEND_SCREEN,std::pair<const FRONTEND_SCREEN,NUISystem::CComponent*>,std::_Select1st<std::pair<const FRONTEND_SCREEN,NUISystem::CComponent*> >,std::less<FRONTEND_SCREEN>,std::allocator<std::pair<const FRONTEND_SCREEN,NUISystem::CComponent*> > >::clear	41	568bf1837e0400741e8b06ff7004e827feffff8b068940088b06836004008b0689400c836604005ec3
 005b1c18	_global::RbTree_Clear_005b1c18	41	568bf1837e0400741e8b06ff7004e8d9fcffff8b068940088b06836004008b0689400c836604005ec3
 005b1c41	_global::RbTree_Clear_005b1c41	41	568bf1837e0400741e8b06ff7004e8ddfcffff8b068940088b06836004008b0689400c836604005ec3
@@ -2991,7 +2991,7 @@ address	name	length	bytes
 005babb8	std::_Rb_tree<EClothingSuitPart, EClothingSuitPart, std::_Identity<EClothingSuitPart>, std::less<EClothingSuitPart>, std::allocator<EClothingSuitPart>>::clear	41	568bf1837e0400741e8b06ff7004e8c0fbffff8b068940088b06836004008b0689400c836604005ec3
 005bac05	_global::RbTree_Clear_005bac05	41	568bf1837e0400741e8b06ff7004e8b4fbffff8b068940088b06836004008b0689400c836604005ec3
 005f8890	std::_Rb_tree<CTCInventoryAbilities::EUISpellCategory,std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*>,std::_Select1st<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> >,std::less<CTCInventoryAbilities::EUISpellCategory>,std::allocator<std::pair<const CTCInventoryAbilities::EUISpellCategory,NUISystem::CComponent*> > >::clear	41	568bf1837e0400741e8b06ff7004e851f8ffff8b068940088b06836004008b0689400c836604005ec3
-00592bce	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e826be660085ff598bf775e65f5e5bc20400
+00592bce	std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,std::_Select1st<std::pair<long const,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >::_M_erase	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e826be660085ff598bf775e65f5e5bc20400
 005b1904	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e8f0d0640085ff598bf775e65f5e5bc20400
 005b1931	LTextBinTree<LTextGroup*>::LTextTreeWalkThrough::BuildTreeArray	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e8c3d0640085ff598bf775e65f5e5bc20400
 005ba78b	std::_Rb_tree<EClothingSuitPart, EClothingSuitPart, std::_Identity<EClothingSuitPart>, std::less<EClothingSuitPart>, std::allocator<EClothingSuitPart>>::_M_erase	45	53568b74240c85f68bd9741c57ff760c8bcbe8e9ffffff8b7e0856e86942640085ff598bf775e65f5e5bc20400

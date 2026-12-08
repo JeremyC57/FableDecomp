@@ -1,0 +1,7 @@
+address	name	evidence
+00535ab0	NUISystem::CComponent::`vector deleting destructor' (adjustor thunk)	Landed self (PDB), landing_def55_cc (port)
+00535ac0	NUISystem::CComponent::`vector deleting destructor' (adjustor thunk)	Landed self (PDB), landing_def55_cc (port)
+00592bce	std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,...>::_M_erase	descriptive (STLport 4.6.2; template instance pk EQ), landing_def55_me
+00593235	std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,...>::clear	descriptive (STLport; caller binding), landing_def55_me
+00625ed0	CTCQuickAccessMenu::GlobalUpdate	Landed self (PDB: Ego_r + FableWin), landing_def55_me
+004292c0	std::_Rb_global<bool>::_M_increment	descriptive (STLport; caller binding), landing_def55_mi

@@ -1,0 +1,6 @@
+addr       parity           behav  name
+  WARN leaf '_M_increment' matches no symbol in 004292c0.obj; graded the largest function
+004292c0   LEAF_MISMATCH(?CMemoryAllocatorVariableSize_GetNoAllocatedAreas@@YAKPAUNod) PASS   _M_increment
+
+WINS: 0
+EXIT 0

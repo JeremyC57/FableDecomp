@@ -1,0 +1,8 @@
+# object-level gate: every landed definer of the _M_erase / clear spellings (census of 203 sources: CENSUS_me.txt), pk_all with the after tables (run me applied; FABLE_ROOT = the trkrun sandbox)
+005f519f	EQ	00592bce	45/45	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@
+005f519f	EQ	00593235	41/41	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@st
+00628000	EQ	00592bce	45/45	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@
+00628000	EQ	00593235	41/41	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@st
+00627be0	EQ	00592bce	45/45	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@
+00627be0	EQ	00593235	41/41	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@st
+00625ed0(new)	EQ	00593235	41/41	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@st

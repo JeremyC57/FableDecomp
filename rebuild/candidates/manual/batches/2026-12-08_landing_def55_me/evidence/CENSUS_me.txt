@@ -1,0 +1,12 @@
+00/58/CTCInventory_CloseInventory_00589d30.cpp	D:	U:1
+00/59/CTCInventory_GetItemsListUIComponent_00590235.cpp	D:	U:1
+00/5f/CTCInventoryAbilities_ConstructScreen_005f519f.cpp	D:0,1	U:
+00/5f/CTCInventoryAbilities_GetExpressionsListUIComponent_005f4c8f.cpp	D:	U:1
+00/62/CTCQuickAccessMenu_Activate_00628000.cpp	D:0,1	U:
+00/62/CTCQuickAccessMenu_GetExpressionsListUI_00627be0.cpp	D:0,1	U:
+CENSUS_DONE 199
+# closure extras (x/census2_extra.txt, 4 sources): no definer, no reference
+#   00/5c/CTCInventoryStats_ConvertMap_005cd6b7.cpp
+#   00/64/NPlayerGuiCDrawQuickAccessIcons_DrawEffectAtPos_0064546f.cpp
+#   00/64/NPlayerGuiCDrawQuickAccessIcons_DrawIcon_00645292.cpp
+#   00/64/NPlayerGui_GFAnchorToBottomLeft_00643cda.cpp

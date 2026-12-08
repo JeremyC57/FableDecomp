@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00535ab0	ACCEPT	??_ECComponent@NUISystem@@W3AEPAXI@Z	??_ECComponent@NUISystem@@W3AEPAXI@Z	port onto engine/NUISystem_CComponent.h (0x005334A0's opt-ins; Q52-1 / PRIORITY def53): row-local CComponent family model removed; leaf unchanged
+00535ac0	ACCEPT	??_ECComponent@NUISystem@@WBI@AEPAXI@Z	??_ECComponent@NUISystem@@WBI@AEPAXI@Z	port onto engine/NUISystem_CComponent.h (0x005334A0's opt-ins; Q52-1 / PRIORITY def53): row-local CComponent family model removed; leaf unchanged

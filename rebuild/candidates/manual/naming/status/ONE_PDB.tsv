@@ -3268,6 +3268,8 @@ address	set	witnessed_by_other_row	symbol
 008bffb0	fablewin	n	?GetActionSpeedParameter@CCreatureAction_BodgeSideStrike@@UBEMXZ
 008c0300	fablewin	n	??0CCreatureAction_Ambush@@QAE@ABV0@@Z
 008c2d60	fablewin	y	?DeleteData@?$CCountedPointer@VCModeJackOfBladesScream@NCreatureMode@@@@SIXPAX@Z
+008c2d70	fablewin	y	?DeleteData@?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@SIXPAX@Z
+008c3260	fablewin	y	??0?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@QAE@PAVCModeJackOfBladesFlash@NCreatureMode@@@Z
 008c3680	fablewin	n	?GetType@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBEKXZ
 008c3690	fablewin	n	?GetAnimFilter@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 008c36d0	fablewin	n	??1CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAE@XZ

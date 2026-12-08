@@ -1,0 +1,2 @@
+object	symbol	HEAD	new	retail	why
+00535ab0 / 00535ac0	??0CComponent@NUISystem@@QAE@J@Z	strong (row-local model)	strong (0x005334A0's source)	0x005334A0	D55-1: each thunk TU defines the ctor out of line to emit the CComponent vftables, so the two thunk objects and 0x005334A0's collide at link (2 LNK2005), the same at HEAD (R52-1 parity). Retail had one TU (~CComponent / the ctor); a shared single-TU form (one object for 0x005334A0 / 0x00535AB0 / 0x00535AC0) would remove it

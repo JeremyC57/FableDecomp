@@ -23641,7 +23641,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ??1?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAE@XZ	005f9f14	005f4b30
 ??4?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEAAV01@ABV01@@Z	005f9f5a	005f4b30
 ?push_back@?$vector@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@V?$allocator@V?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@@std@@QAEXABV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	005fa3a5	005f4b30
-?_M_erase@CRbTree@@QAEXPAUSRbNode@@@Z	00592bce	00625ed0
 ?g_QuickAccessList@@3UCNodeList@@A	013b8a98	00625ed0
 ?IsCutsceneSkippable@CSubtitleRenderer@@QBE_NXZ	0048de44	00629f50
 ?g_DebugPlayerModes@@3_NA	013b86d6	00634190
@@ -41951,3 +41950,4 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?GetAnimFilter@CModeJackOfBladesFlash@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	008e36f0	008d7e60
 ?IsRunnable@CAIStateGroup_MinionLeaveRegion@@MAE_NXZ	0091e4a0	00900d9e
 ?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ	0091e4b0	00900d9e
+?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@Z	00592bce	00593235
