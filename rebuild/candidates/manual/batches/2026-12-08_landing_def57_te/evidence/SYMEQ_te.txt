@@ -1,0 +1,5 @@
+# te objects v run tc's 0x00589C55 object (x/obj, cc1 catalog flags)
+7db31f6baabc insns=1 00593ee9.obj
+7db31f6baabc insns=1 00589c55.cpp.obj
+e779e71c2a5f insns=1 00593a08.obj
+e779e71c2a5f insns=1 00589c55.cpp.obj

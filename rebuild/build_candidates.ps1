@@ -84253,7 +84253,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005931f5'
-        Module = 'std'
+        Module = 'std::_List_base<NUISystem::CEditBox*,std::allocator<NUISystem::CEditBox*> >'
         Source = '00/59/std_list_T_005931f5_dtor_005931f5.cpp'
         TestSource = '00/59/std_list_T_005931f5_dtor_005931f5_test.cpp'
         PassPattern = '005931f5_TEST PASS'
@@ -411805,6 +411805,20 @@ $catalog = @(
         Source = '00/ee/NScriptCGlobalDebugCycleThroughSpeechScript_Alloc_00ee9450.cpp'
         TestSource = '00/ee/NScriptCGlobalDebugCycleThroughSpeechScript_Alloc_00ee9450_test.cpp'
         PassPattern = '00ee9450_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00593ee9'
+        Module = 'std::map<long,NUISystem::CComponent*,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >'
+        Source = '00/59/stdmaplongNUISystemCComponentstdlesslongstdallocatorstdpairlongconstNUISystemCCo_map_00593ee9.cpp'
+        TestSource = '00/59/stdmaplongNUISystemCComponentstdlesslongstdallocatorstdpairlongconstNUISystemCCo_map_00593ee9_test.cpp'
+        PassPattern = '00593ee9_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00593a08'
+        Module = 'std::list<NUISystem::CEditBox*,std::allocator<NUISystem::CEditBox*> >'
+        Source = '00/59/stdlistNUISystemCEditBoxstdallocatorNUISystemCEditBox_list_00593a08.cpp'
+        TestSource = '00/59/stdlistNUISystemCEditBoxstdallocatorNUISystemCEditBox_list_00593a08_test.cpp'
+        PassPattern = '00593a08_TEST PASS'
     }
 )
 

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00589c55   RELOCATION_MATCH PASS   ~CTCInventory
+005931f5   RELOCATION_MATCH PASS   ~_List_base
+
+WINS: 2
+  00589c55 RELOCATION_MATCH CTCInventory::??1CTCInventory@@UAE@XZ
+  005931f5 RELOCATION_MATCH std::_List_base<NUISystem::CEditBox*,std::allocator<NUISystem::CEditBox*> >::??1?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ

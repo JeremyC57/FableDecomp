@@ -5476,7 +5476,7 @@ address	symbol	status	leaf_given
 00587a41	?DeleteMenuComponents@CTCInventory@@QAEXXZ	RELOCATION_MATCH	?DeleteMenuComponents@CTCInventory@@QAEXXZ
 00587b93	?OpenPCScoreboard@CTCInventory@@QAEXXZ	RELOCATION_MATCH	OpenPCScoreboard
 0058807d	?OpenPCInventoryMenu@CTCInventory@@QAEXXZ	RELOCATION_MATCH	?OpenPCInventoryMenu@CTCInventory@@QAEXXZ
-00589c55	??1CTCInventory@@UAE@XZ	RELOCATION_MATCH	??1CTCInventory
+00589c55	??1CTCInventory@@UAE@XZ	RELOCATION_MATCH	??1CTCInventory@@UAE@XZ
 0058a724	_Forward	RELOCATION_MATCH	GetStyleCardsListUIComponent
 0058ef79	?ContructItemLists@CTCInventory@@QAEXAAV?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	ContructItemLists@CTCInventory
 00590198	?ContructItemListsPC@CTCInventory@@QAEXAAV?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	ContructItemListsPC@CTCInventory
@@ -5517,7 +5517,7 @@ address	symbol	status	leaf_given
 005931a4	?RBTree_GetMaxNode_7@@YIPAPAXPAPAX@Z	RELOCATION_MATCH	RBTree_GetMaxNode_7
 005931b5	?DoublyLinkedList_Insert@@YGPAPAUInsertNode_005931b5@@PAPAU1@PAU1@K@Z	RELOCATION_MATCH	DoublyLinkedList_Insert
 005931da	?DoublyLinkedList_InitHead@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	DoublyLinkedList_InitHead
-005931f5	??1list_T_005931f5@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_005931f5@std@@
+005931f5	??1?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ
 00593235	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ	RELOCATION_MATCH	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ
 0059326d	?ListHead_InitLarge@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListHead_InitLarge
 00593288	?ListHead_InitLarge@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	ListHead_InitLarge
@@ -29503,3 +29503,5 @@ address	symbol	status	leaf_given
 00578df1	?M@S@@QAEPAU1@XZ	RELOCATION_MATCH	?M@S@@QAEPAU1@XZ
 0045de67	?Transfer@COpinionReactionMaskDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?Transfer@COpinionReactionMaskDef@@UAEXAAVCPersistContext@@@Z
 005b406d	?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z
+00593ee9	??1?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ	new row (no HEAD self); strict RELOCATION_MATCH PASS
+00593a08	??1?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ	new row (no HEAD self); strict RELOCATION_MATCH PASS

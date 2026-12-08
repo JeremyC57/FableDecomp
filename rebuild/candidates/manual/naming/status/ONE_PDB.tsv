@@ -1601,10 +1601,12 @@ address	set	witnessed_by_other_row	symbol
 005814a8	fablewin	n	?GetInterfaceType@CTCHeroStats@@UBE?AW4ETCInterfaceType@@XZ
 005814c3	fablewin	n	?HasFrameUpdate@CTCHeroStats@@UBE_NXZ
 005814c6	fablewin	n	?IsComponentSerialisable@CTCHeroStats@@UBE_NXZ
+00593a08	fablewin	n	??1?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ
+00593ee9	fablewin	n	??1?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ
 005943a2	fablewin	n	??$GetTC@VCTCBase@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCBase@@@Z
 005949c3	fablewin	y	??A?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAEAAPAVCComponent@NUISystem@@ABJ@Z
-00594be4	fablewin	n	?IsComponentSerialisable@CTCInventory@@UBE_NXZ
-00594be7	fablewin	n	?OnChangeCategory@CTCInventory@@UAEXXZ
+00594be4	fablewin	y	?IsComponentSerialisable@CTCInventory@@UBE_NXZ
+00594be7	fablewin	y	?OnChangeCategory@CTCInventory@@UAEXXZ
 00594f78	fablewin	n	??_GCVirtualKeyboard@@QAEPAXI@Z
 0059a994	fablewin	y	?ReleaseData@?$CCountedPointer@VCScrollableList@NUISystem@@@@QAEXXZ
 0059aa86	fablewin	y	?ShareData@?$CCountedPointer@VCScrollableList@NUISystem@@@@QAEXPAVCScrollableList@NUISystem@@PAVCCPPointerInfo@@@Z

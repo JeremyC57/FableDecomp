@@ -1,0 +1,9 @@
+## ~_List_base<CEditBox*> (run tc objects)
+90516cba88c7 insns=11 00589c55.obj
+90516cba88c7 insns=11 005931f5.obj
+## ??_GCTCInventory (new 0x00589C55, HEAD 0x00589C55, HEAD ctor 0x00590D32)
+71c66fe2c933 insns=11 00589c55.obj
+71c66fe2c933 insns=11 CTCInventory_CTCInventory_00589c55.obj
+70dfd4f3b854 insns=14 CTCInventory_CTCInventory_00590d32.obj
+## ~list<CEditBox*>
+e779e71c2a5f insns=1 00589c55.obj

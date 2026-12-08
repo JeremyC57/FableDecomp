@@ -1,0 +1,16 @@
+pre tc
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def57/lc_tc/REPORT_pre.md
+total 64323 {'agree_unverified': 3387, 'agree_std': 5532, 'a
+ok
+land tc
+OK   lander: 2 landed, 0 held; multi-target lines 21 -> 21
+desc removed 1
+4
+OK   tracker against base.json: exactly the 3 expected moves; agree_pdb 34131, agree_std 5534
+== tc
+OK   pk_all --leaf on all 2 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 2 rows): rows with a missing pair 0 of 2; control 6 of 6 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 37} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def57/lc_tc/REPORT_post.md
+PAIRS.tsv SLOT_TABLE_CHANGES_1.tsv summary.txt 
+DONE

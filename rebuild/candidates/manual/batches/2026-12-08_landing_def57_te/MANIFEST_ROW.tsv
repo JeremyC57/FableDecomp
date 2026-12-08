@@ -1,0 +1,2 @@
+00593ee9	std::map<long,NUISystem::CComponent*,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >::~map	std::map<long,NUISystem::CComponent*,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >	unknown	undefined	0		0			discovered	function_partition							
+00593a08	std::list<NUISystem::CEditBox*,std::allocator<NUISystem::CEditBox*> >::~list	std::list<NUISystem::CEditBox*,std::allocator<NUISystem::CEditBox*> >	unknown	undefined	0		0			discovered	function_partition							

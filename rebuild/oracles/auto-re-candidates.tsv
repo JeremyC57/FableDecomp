@@ -11983,7 +11983,7 @@ address	name	length	bytes
 005792da	std::_List_base<CSliderAnimator, std::allocator<CSliderAnimator>>::~_List_base	23	568bf1e8ecfcffff8b3685f6740756e826576800595ec3
 005796ab	std::list<T_005796ab>::~list	23	568bf1e835fdffff8b3685f6740756e855536800595ec3
 0057fdbd	std::list<T_0057fdbd>::~list	23	568bf1e8c9f7ffff8b3685f6740756e843ec6700595ec3
-005931f5	std::list<T_005931f5>::~list	23	568bf1e8aaf9ffff8b3685f6740756e80bb86600595ec3
+005931f5	std::_List_base<NUISystem::CEditBox*,std::allocator<NUISystem::CEditBox*> >::~_List_base	23	568bf1e8aaf9ffff8b3685f6740756e80bb86600595ec3
 005932a3	std::list<T_005932a3>::~list	23	568bf1e822faffff8b3685f6740756e85db76600595ec3
 0059b098	std::_Rb_tree<FRONTEND_SCREEN,std::pair<const FRONTEND_SCREEN,NUISystem::CComponent*>,std::_Select1st<std::pair<const FRONTEND_SCREEN,NUISystem::CComponent*> >,std::less<FRONTEND_SCREEN>,std::allocator<std::pair<const FRONTEND_SCREEN,NUISystem::CComponent*> > >::~_Rb_tree	23	568bf1e88afeffff8b3685f6740756e868396600595ec3
 005b2847	std::list<T_005b2847>::~list	23	568bf1e852f9ffff8b3685f6740756e8b9c16400595ec3
@@ -58255,3 +58255,5 @@ address	name	length	bytes
 0073a2e0	NCreatureMode::CModeJackOfBladesFlash::Alloc	34	5668980000008bf1e82d474c0083c40485c0740a568bc8e864db19005ec333c05ec3
 00900d9e	CAIStateGroup_MinionLeaveRegion::Alloc	36	566a20e874dc2f008bf085f65974118bcee8a1c4ffffc70680a328018bc65ec333c05ec3
 00ee9450	NScript::CGlobal_DebugCycleThroughSpeechScript::Alloc	46	56576a448bfae8bf55d1ff8bf083c40485f674158bcee8a5ecdcff897e405fc706b4542f018bc65ec35f33c05ec3
+00593ee9	std::map<long,NUISystem::CComponent*,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >::~map	5	e9d9fbffff
+00593a08	std::list<NUISystem::CEditBox*,std::allocator<NUISystem::CEditBox*> >::~list	5	e9e8f7ffff

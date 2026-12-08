@@ -1,0 +1,6 @@
+00589c55   WARN RELOC_NAME: ??1?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ -> 005931f5 labelled 'std::list<T_005931f5>::~list'
+00589c55   RELOCATION_MATCH PASS   ~CTCInventory
+005931f5   WARN STANDIN_LEAF ??1?$_List_base@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ (catalog std::list<T_005931f5>::~list; names another function)
+005931f5   RELOCATION_MATCH PASS   ~list
+WINS: 2
+EXIT 0
