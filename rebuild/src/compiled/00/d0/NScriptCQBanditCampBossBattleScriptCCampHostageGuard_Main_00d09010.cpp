@@ -70,7 +70,7 @@ GateAllocator GetHostageAllocator() { return &GateQuest::CCampHostageGuard::Allo
 
 #define FABLE_RETAIL_SECRET_PASSAGE_PHASE_ONE_PASS31
 #include "engine/NScript_CQ_SecretPassageScript.h"
-// Fidelity: scaffolding, not retail. Keep the original inline owner as a selectable COMDAT.
+// Fidelity: scaffolding, not retail. Debt (compile-order scaffolding, advisor 2026-12-08, owner delegated): the PhaseOne helper keeps the original inline owner as a selectable COMDAT so the callee takes c2's heuristic path (0x00DDD430 traces). Object mode strips it and regrades.
 namespace {
 typedef NScript::CQ_SecretPassageScript Passage;
 typedef void (Passage::*PhaseMethod)();
@@ -79,7 +79,7 @@ PhaseMethod GetPhaseOne() { return &Passage::PhaseOne; }
 
 #define FABLE_RETAIL_PARANOID_CHECK_NECKLACE_PASS31
 #include "engine/CV_ParanoidWhispersScript.h"
-// Fidelity: scaffolding, not retail. The original quest spawns this member at 00EBEF80.
+// Fidelity: scaffolding, not retail. Debt (compile-order scaffolding, advisor 2026-12-08, owner delegated): the necklace helper (the original quest spawns this member at 00EBEF80) emulates retail's compile order. Object mode strips it and regrades.
 namespace {
 typedef NScript::CV_ParanoidWhispersScript WhisperQuest;
 typedef void (WhisperQuest::*NecklaceMethod)();

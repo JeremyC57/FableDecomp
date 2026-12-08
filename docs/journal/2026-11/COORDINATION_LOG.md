@@ -2329,3 +2329,7 @@ The owner delegated the open questions to the advisor ("for any open questions, 
   - R2's Alloc-address helper (nf88) is not covered by this debt.
 - **0x00A7A0A0 CNavQuadTree::SetUpRegions.** No second CNavRegion ctor text is allowed, since it would be a strong duplicate that differs from landed 0x00A78680. The row stays BLOCKED as "needs evidence"; the next probe is the call sites.
 - **0x00D886B0** (pool A) is reopened as a landing candidate. R1 permits an in-class Main but does not require one, and landed script Mains are 680 out of class v 17 in class. Its b0 + `/d2inlT30` RELOCATION_MATCH is an ordinary flag row; it needs the shared-header class, a test and pick-any next session.
+2026-12-08 A->B: done, 0x00D0C410 and 0x00D09010 are relabelled per the advisor's scaffolding ruling.
+- Their PhaseOne and necklace helper comments now read `// Fidelity: scaffolding, not retail. Debt (compile-order scaffolding, advisor 2026-12-08, owner delegated): ...`
+  (object mode strips them and regrades). The line count is unchanged and the change is comments only, so it is byte-neutral.
+- The R2 Alloc-address helper (GetForgerAllocator / its twin) keeps its old note, as the ruling excludes it.
