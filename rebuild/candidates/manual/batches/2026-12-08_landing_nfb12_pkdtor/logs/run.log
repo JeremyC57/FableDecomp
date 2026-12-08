@@ -1,0 +1,16 @@
+pre pkdtor
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb12pk/lc_pkdtor/REPORT_pre.md
+catalog ok
+total 64382 {'agree_unverified': 3354, 'agree_std': 5580, 'a
+ok
+land pkdtor
+OK   lander: 7 landed, 0 held; multi-target lines 21 -> 21
+desc added 7
+13
+OK   tracker against base.json: exactly the 12 expected moves; agree_pdb 34278, agree_std 5585
+== pkdtor
+FAIL pk_all --leaf: 2 finding(s)
+      00c2d030: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CEventContainer@@UAE@XZ
+      00c2cc60: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CEventScript@@UAE@XZ
+
+DONE

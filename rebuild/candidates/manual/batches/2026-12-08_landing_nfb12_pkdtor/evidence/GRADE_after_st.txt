@@ -1,0 +1,22 @@
+addr       parity           behav  name
+00c2cc60   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2cc60   WARN SHARED_HEADER_AVAILABLE CEventScript (libpk/CEventScript.h)
+00c2cc60   HEADER_POLICY    -      ~CEventScript
+00c2c700   RELOCATION_MATCH PASS   SetMemberConst_00c2c700
+00c2cd90   RELOCATION_MATCH PASS   SetMemberConst_00c2cd90
+00c2d030   WARN STANDIN_LEAF ??1CEventContainer@@UAE@XZ (catalog CVtable_012b46b8::~CVtable_012b46b8; names another function)
+00c2d030   RELOCATION_MATCH PASS   ~CVtable_012b46b8
+00c147d0   RELOCATION_MATCH PASS   SetMemberConst_00c147d0
+00c2d0a0   WARN STANDIN_LEAF ??_GCEventScript@@UAEPAXI@Z (catalog CVtable_012b46fc::`scalar deleting destructor'; names another function)
+00c2d0a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2d080   WARN STANDIN_LEAF ??_GCEventContainer@@UAEPAXI@Z (catalog CVtable_012b46b8::`scalar deleting destructor'; names another function)
+00c2d080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  00c2c700 RELOCATION_MATCH _global::??1CScriptRoot@@UAE@XZ
+  00c2cd90 RELOCATION_MATCH _global::??1?$PKCTRList@UCEvent@@@@UAE@XZ
+  00c2d030 RELOCATION_MATCH CVtable_012b46b8::??1CEventContainer@@UAE@XZ
+  00c147d0 RELOCATION_MATCH _global::??1CFlagOverride@@UAE@XZ
+  00c2d0a0 RELOCATION_MATCH CVtable_012b46fc::??_GCEventScript@@UAEPAXI@Z
+  00c2d080 RELOCATION_MATCH CVtable_012b46b8::??_GCEventContainer@@UAEPAXI@Z
+EXIT 0

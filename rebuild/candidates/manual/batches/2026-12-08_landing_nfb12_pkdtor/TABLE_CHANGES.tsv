@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	??1CEventScript@@UAE@XZ	00c2cc60	00c2d0a0	pkdtor: ??_GCEventScript (0x00C2D0A0, thin row of 0x00C2CBD0) calls the dtor 0x00C2CC60; no line for this pair exists (witness stage HAND_TABLE_CHANGES_1, witness in run)
+add	??1CEventContainer@@UAE@XZ	00c2d030	00c2d080	pkdtor re-hand: under the catalog /EHsc the ??_GCEventContainer thin row 0x00C2D080 calls ~CEventContainer 0x00C2D030 out of line (retail 0x00C2D080 does); witness stage HAND_TABLE_CHANGES_1, witness in run; no line for the pair exists

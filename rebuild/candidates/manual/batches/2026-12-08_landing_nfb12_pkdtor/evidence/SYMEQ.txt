@@ -1,0 +1,89 @@
+# pkdtor re-hand: symeq of every gained ??_G / ??_E / ??1 copy across the run's 7 objects (built with the catalog /EHsc of CATALOG_CHANGES.tsv). 0x00C2D030 / 0x00C2D080 are the EQ owners of ~CEventContainer / ??_GCEventContainer
+== ??1?$PKCTRList@UCEvent@@@@UAE@XZ
+nosym        insns=0 00c2cc60.obj
+703dea05a078 insns=2 00c2c700.obj
+703dea05a078 insns=2 00c2cd90.obj
+703dea05a078 insns=2 00c2d030.obj
+703dea05a078 insns=2 00c147d0.obj
+703dea05a078 insns=2 00c2d0a0.obj
+703dea05a078 insns=2 00c2d080.obj
+== ??1CEventContainer@@UAE@XZ
+nosym        insns=0 00c2cc60.obj
+0bcbd760f854 insns=19 00c2c700.obj
+0bcbd760f854 insns=19 00c2cd90.obj
+0bcbd760f854 insns=19 00c2d030.obj
+0bcbd760f854 insns=19 00c147d0.obj
+0bcbd760f854 insns=19 00c2d0a0.obj
+0bcbd760f854 insns=19 00c2d080.obj
+== ??1CFlagOverride@@UAE@XZ
+nosym        insns=0 00c2cc60.obj
+d2677cff437e insns=2 00c2c700.obj
+d2677cff437e insns=2 00c2cd90.obj
+d2677cff437e insns=2 00c2d030.obj
+d2677cff437e insns=2 00c147d0.obj
+d2677cff437e insns=2 00c2d0a0.obj
+d2677cff437e insns=2 00c2d080.obj
+== ??1CFlagOverrideBase@@UAE@XZ
+nosym        insns=0 00c2cc60.obj
+d2677cff437e insns=2 00c2c700.obj
+d2677cff437e insns=2 00c2cd90.obj
+d2677cff437e insns=2 00c2d030.obj
+d2677cff437e insns=2 00c147d0.obj
+d2677cff437e insns=2 00c2d0a0.obj
+d2677cff437e insns=2 00c2d080.obj
+== ??1CScriptRoot@@UAE@XZ
+75f3f983a73c insns=2 00c2cc60.obj
+75f3f983a73c insns=2 00c2c700.obj
+75f3f983a73c insns=2 00c2cd90.obj
+75f3f983a73c insns=2 00c2d030.obj
+75f3f983a73c insns=2 00c147d0.obj
+75f3f983a73c insns=2 00c2d0a0.obj
+75f3f983a73c insns=2 00c2d080.obj
+== ??1CTypedListBase@@UAE@XZ
+nosym        insns=0 00c2cc60.obj
+703dea05a078 insns=2 00c2c700.obj
+703dea05a078 insns=2 00c2cd90.obj
+703dea05a078 insns=2 00c2d030.obj
+703dea05a078 insns=2 00c147d0.obj
+703dea05a078 insns=2 00c2d0a0.obj
+703dea05a078 insns=2 00c2d080.obj
+== ??_G?$PKCTRList@UCEvent@@@@UAEPAXI@Z
+nosym        insns=0 00c2cc60.obj
+c68e5f803d67 insns=11 00c2c700.obj
+c68e5f803d67 insns=11 00c2cd90.obj
+c68e5f803d67 insns=11 00c2d030.obj
+c68e5f803d67 insns=11 00c147d0.obj
+c68e5f803d67 insns=11 00c2d0a0.obj
+c68e5f803d67 insns=11 00c2d080.obj
+== ??_GCEventContainer@@UAEPAXI@Z
+nosym        insns=0 00c2cc60.obj
+579c35f3f52c insns=11 00c2c700.obj
+579c35f3f52c insns=11 00c2cd90.obj
+579c35f3f52c insns=11 00c2d030.obj
+579c35f3f52c insns=11 00c147d0.obj
+579c35f3f52c insns=11 00c2d0a0.obj
+579c35f3f52c insns=11 00c2d080.obj
+== ??_GCEventScript@@UAEPAXI@Z
+959ce491c344 insns=11 00c2cc60.obj
+959ce491c344 insns=11 00c2c700.obj
+959ce491c344 insns=11 00c2cd90.obj
+959ce491c344 insns=11 00c2d030.obj
+959ce491c344 insns=11 00c147d0.obj
+959ce491c344 insns=11 00c2d0a0.obj
+959ce491c344 insns=11 00c2d080.obj
+== ??_GCFlagOverrideBase@@UAEPAXI@Z
+nosym        insns=0 00c2cc60.obj
+9d524588ef7c insns=11 00c2c700.obj
+9d524588ef7c insns=11 00c2cd90.obj
+9d524588ef7c insns=11 00c2d030.obj
+9d524588ef7c insns=11 00c147d0.obj
+9d524588ef7c insns=11 00c2d0a0.obj
+9d524588ef7c insns=11 00c2d080.obj
+== ??_GCScriptRoot@@UAEPAXI@Z
+a35c607730f9 insns=11 00c2cc60.obj
+a35c607730f9 insns=11 00c2c700.obj
+a35c607730f9 insns=11 00c2cd90.obj
+a35c607730f9 insns=11 00c2d030.obj
+a35c607730f9 insns=11 00c147d0.obj
+a35c607730f9 insns=11 00c2d0a0.obj
+a35c607730f9 insns=11 00c2d080.obj

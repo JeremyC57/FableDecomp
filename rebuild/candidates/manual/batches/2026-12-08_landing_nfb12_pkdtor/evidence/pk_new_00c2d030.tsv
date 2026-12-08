@@ -1,0 +1,26 @@
+# leaf ??1CEventContainer@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CTypedListBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCTypedListBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CScriptRoot@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCScriptRoot@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1?$PKCTRList@UCEvent@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFlagOverrideBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCFlagOverrideBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CScriptRoot@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CFlagOverride@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTypedListBase@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L842
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CEventContainer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCEventContainer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$PKCTRList@UCEvent@@@@QAE@PAVPKCContainer_00c17b70@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_G?$PKCTRList@UCEvent@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	74	-	n	n	??0CEventContainer@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L876
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CEventContainer@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	132	-	n	n	??0CEventScript@@QAE@PAUCScriptOwner@@@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L894
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L901
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L895
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L896
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0CEventScript@@QAE@PAUCScriptOwner@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCEventScript@@UAEPAXI@Z

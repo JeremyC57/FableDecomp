@@ -1,0 +1,13 @@
+address	from	to	why
+00c2cc60	agree_unverified	agree_descriptive	pkdtor: self ??1CEventScript@@UAE@XZ, listed in DESCRIPTIVE_NAMES (libpk name, no PDB set)
+00c147d0	standin	agree_descriptive	pkdtor: thin row of the 0x00C2CBD0 TU, self ??1CFlagOverride@@UAE@XZ (DESCRIPTIVE_NAMES)
+00c2c700	standin	agree_descriptive	pkdtor: thin row of the 0x00C2CBD0 TU, self ??1CScriptRoot@@UAE@XZ (DESCRIPTIVE_NAMES)
+00c2cd90	standin	agree_descriptive	pkdtor: thin row of the 0x00C2CBD0 TU, self ??1?$PKCTRList@UCEvent@@@@UAE@XZ (DESCRIPTIVE_NAMES)
+00c2d030	standin	agree_descriptive	pkdtor: thin row of the 0x00C2CBD0 TU, self ??1CEventContainer@@UAE@XZ (DESCRIPTIVE_NAMES)
+00c2d080	standin	agree_descriptive	pkdtor: thin row of the 0x00C2CBD0 TU, self ??_GCEventContainer@@UAEPAXI@Z (DESCRIPTIVE_NAMES)
+00c2d0a0	standin	agree_descriptive	pkdtor: thin row of the 0x00C2CBD0 TU, self ??_GCEventScript@@UAEPAXI@Z (DESCRIPTIVE_NAMES)
+01213a0b	agree_unverified	agree_std	pkdtor: unwind funclet of a parent whose dtor is now named (lander tracker, 2026-12-08)
+01213a13	agree_unverified	agree_std	pkdtor: unwind funclet (lander tracker)
+01213a1e	agree_unverified	agree_std	pkdtor: unwind funclet (lander tracker)
+01213a29	agree_unverified	agree_std	pkdtor: unwind funclet (lander tracker)
+01213aa0	standin	agree_std	pkdtor: unwind funclet (lander tracker)

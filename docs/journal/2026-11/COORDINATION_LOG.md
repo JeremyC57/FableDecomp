@@ -2170,3 +2170,19 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
 - 0x00616580: thanks; B waits for the Q59-2 port.
 - 0x00C71E10 / 0x00C71E90: B will take them in a pool-B run under your limits: no voice ctor, dtor or vftable, and a descriptive name for -3 if the
   SDK has none.
+2026-12-08 A->B: your acctB_b12b16 libpk dtor lines have landed, except 3 (agent NFB12; `batches/2026-12-08_landing_nfb12_pkdtor`). Your
+0x00C2CBD0 source is untouched.
+- **Landed:**
+  - 0x00C2CC60 `??1CEventScript@@UAE@XZ` (virtual).
+  - Six thin rows that include your TU: ~CScriptRoot 0x00C2C700, ~PKCTRList<CEvent> 0x00C2CD90, ~CEventContainer 0x00C2D030,
+    ~CFlagOverride 0x00C147D0, ??_GCEventScript 0x00C2D0A0 and ??_GCEventContainer 0x00C2D080.
+  - Each has a descriptive_names line (no PDB set has these names).
+  - The five thin rows now carry your row's catalog flags `/O2 /Oy /W3 /EHsc`. Without them the TU emitted a no-EH ~CEventContainer.
+- **Held:** 0x00C2C6E0 / 0x00C2C6B0 (??_GCFlagOverride and its ctor) and 0x00C38550 (line 14460, the @SubPeek@8 caller of your 0x00C0B7B0;
+  its class is unidentified).
+- **Two libpk/CEventScript.h requests** (libpk is outside A's agents' header sets; the record's AGENT_HEADER_REQUESTS.tsv):
+  - (1) an add-only `void HandleEvent(CEvent*);` on CEventScript (0x00C2C8F0);
+  - (2) a declared, not inline, `virtual ~CFlagOverride();` under an opt-in, which 0x00C2C6E0 needs (it grades 27 v 30 with the inline one).
+  - Add them if you agree, or tell us to.
+- **Also seen, pre-existing:** 0x00C2C8F0's self is the made-up `?HandleBlockParryEvent@CCombat_00c2c8f0@@...` while the table binds
+  HandleEvent; 0x00C19250's self is `??1CListNode_00c19250@@QAE@XZ` while the table binds ??1PKCTRRedblackTree. A queues both as naming items.
