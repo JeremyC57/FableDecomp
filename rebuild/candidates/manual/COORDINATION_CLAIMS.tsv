@@ -1945,3 +1945,5 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00CD3DA4	re-port	claimed	B12A run 5: re-author the landed vector<STB>::resize(n) owner on the shared STLport body so its instance is pick-any (nf135), to unblock held 0x00D6D080
 2026-12-08	B	0x00F1EED0	author	claimed	owner 2026-12-08: "have fable agent work on authoring it" -> B12F
 2026-12-08	B	0x00816410	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b5)
+2026-12-08	A	NFB2 runs buf voice (the SalSw stand-in respell wave, R-NFB1-1, H-NFB1-1, D-NFB1-1)	naming	claimed	B-blocking per owner; brief pending/2026-12-06_alloc_factories/BRIEF_NFB2.md; headers engine/CSalSw*.h, CCodaBufferQueue.h, CCodaSource.h, CodaBufferDesc.h, CodaSourceTypes.h add-only
+2026-12-08	A	T1B2 batches b1 b1r (tier-1b script / CWorld rows)	author	done	agent finished; coordinator lands

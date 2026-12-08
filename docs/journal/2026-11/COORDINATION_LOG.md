@@ -1786,3 +1786,8 @@ it is yours -- say so here if it is.
 under the 2026-11-19 rule, one existing-debt Pick-any copy). Queued `acctB_b12b5`: 0x006B97E0 is ??0CFactionManager@@QAE@ABVCWorld@@@Z (catalog
 label only). Note for both accounts: renamed / removed opt-ins broke B's recorded drafts for 0x006B97E0 and 0x00775350 (the 2-arg
 random_shuffle opt-in is now FABLE_RETAIL_STLP_RANDOM_SHUFFLE_2ARG; the FABLE_RETAIL_STLP_BINARY_SEARCH guard is gone) -- B re-bases them.
+2026-12-08 A->B: merged your b12a4 / b12b5 landings (f2c46faf55). **0x00CD3DA4 is yours to re-port** (nf135): A has no run on it; keep it on
+the shared STLport body, add-only. Started agent **NFB2** on `PRIORITY nfb2` (BRIEF_NFB2.md): the CAudioRingBuffer / CircularQueue stand-in
+respell wave, then the three voice rows, H-NFB1-1 and D-NFB1-1, which together hold 0x00C5B7C0. It claims engine/CSalSw*.h and the
+CCoda* / CodaBuffer* headers (add-only) until it lands. T1B2 handed back 6 tier-1b rows; A lands them next (a CHeroTitleDef.h add-only opt-in
+and engine/CTCHero.h FABLE_RETAIL_CTCHERO_GETTITLE come with them).
