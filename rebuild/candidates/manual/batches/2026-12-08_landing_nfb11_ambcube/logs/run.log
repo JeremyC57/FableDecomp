@@ -1,0 +1,15 @@
+pre ambcube
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/ambcube/lc_ambcube/REPORT_pre.md
+total 64351 {'agree_unverified': 3360, 'agree_std': 5560, 'a
+ok
+land ambcube
+OK   lander: 1 landed, 0 held; multi-target lines 21 -> 21
+desc added 1
+2
+OK   tracker against base.json: exactly the 1 expected moves; agree_pdb 34230, agree_std 5560
+== ambcube
+OK   pk_all --leaf on all 1 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 0 of 1; control 3 of 3 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/ambcube/lc_ambcube/REPORT_post.md
+PAIRS.tsv summary.txt 
+DONE

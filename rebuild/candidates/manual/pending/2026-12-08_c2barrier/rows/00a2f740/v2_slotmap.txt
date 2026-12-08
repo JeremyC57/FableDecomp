@@ -1,0 +1,75 @@
+retail esp+0x013  ours esp+0x013  same  uses 2  first 00a2fb21
+retail esp+0x014  ours esp+0x014  same  uses 8  first 00a2ff91
+retail esp+0x014  ours esp+0x028  DIFF +20  uses 2  first 00a2fcb9
+retail esp+0x017  ours esp+0x017  same  uses 2  first 00a30015
+retail esp+0x018  ours esp+0x018  same  uses 8  first 00a2ff95
+retail esp+0x018  ours esp+0x02c  DIFF +20  uses 19  first 00a2f96c
+retail esp+0x01b  ours esp+0x01b  same  uses 4  first 00a2f94a
+retail esp+0x01c  ours esp+0x01c  same  uses 8  first 00a2ff99
+retail esp+0x020  ours esp+0x020  same  uses 9  first 00a2f83e
+retail esp+0x024  ours esp+0x024  same  uses 8  first 00a2f99a
+retail esp+0x028  ours esp+0x034  DIFF +12  uses 7  first 00a2fa15
+retail esp+0x02c  ours esp+0x038  DIFF +12  uses 8  first 00a2fc51
+retail esp+0x030  ours esp+0x044  DIFF +20  uses 2  first 00a2fd41
+retail esp+0x030  ours esp+0x07c  DIFF +76  uses 3  first 00a2fad3
+retail esp+0x034  ours esp+0x018  DIFF -28  uses 3  first 00a2f866
+retail esp+0x034  ours esp+0x048  DIFF +20  uses 2  first 00a2fd87
+retail esp+0x038  ours esp+0x01c  DIFF -28  uses 3  first 00a2f86d
+retail esp+0x038  ours esp+0x04c  DIFF +20  uses 4  first 00a2fd4a
+retail esp+0x038  ours esp+0x084  DIFF +76  uses 1  first 00a2fa62
+retail esp+0x03c  ours esp+0x050  DIFF +20  uses 10  first 00a2fd61
+retail esp+0x040  ours esp+0x03c  DIFF -4  uses 7  first 00a2fccb
+retail esp+0x044  ours esp+0x040  DIFF -4  uses 8  first 00a2fe1d
+retail esp+0x048  ours esp+0x074  DIFF +44  uses 3  first 00a3018c
+retail esp+0x04c  ours esp+0x014  DIFF -56  uses 2  first 00a2fd45
+retail esp+0x04c  ours esp+0x044  DIFF -8  uses 3  first 00a2fa03
+retail esp+0x050  ours esp+0x018  DIFF -56  uses 2  first 00a2fd53
+retail esp+0x050  ours esp+0x048  DIFF -8  uses 5  first 00a2f98b
+retail esp+0x054  ours esp+0x01c  DIFF -56  uses 6  first 00a2fcec
+retail esp+0x058  ours esp+0x06c  DIFF +20  uses 4  first 00a2f832
+retail esp+0x05c  ours esp+0x02c  DIFF -48  uses 3  first 00a30186
+retail esp+0x05c  ours esp+0x070  DIFF +20  uses 6  first 00a2f843
+retail esp+0x060  ours esp+0x030  DIFF -48  uses 3  first 00a30190
+retail esp+0x064  ours esp+0x054  DIFF -16  uses 5  first 00a3028b
+retail esp+0x068  ours esp+0x058  DIFF -16  uses 9  first 00a2f7c7
+retail esp+0x06c  ours esp+0x05c  DIFF -16  uses 2  first 00a2f7d4
+retail esp+0x070  ours esp+0x060  DIFF -16  uses 6  first 00a2ff8d
+retail esp+0x074  ours esp+0x064  DIFF -16  uses 3  first 00a3023e
+retail esp+0x078  ours esp+0x068  DIFF -16  uses 6  first 00a2f7f1
+retail esp+0x07c  ours esp+0x06c  DIFF -16  uses 1  first 00a2f805
+retail esp+0x07c  ours esp+0x078  DIFF -4  uses 3  first 00a2f8c6
+retail esp+0x080  ours esp+0x07c  DIFF -4  uses 1  first 00a2f757
+retail esp+0x080  ours esp+0x080  same  uses 3  first 00a2ffe1
+retail esp+0x084  ours esp+0x084  same  uses 6  first 00a2f78f
+retail esp+0x088  ours esp+0x088  same  uses 2  first 00a2f796
+retail esp+0x08c  ours esp+0x08c  same  uses 2  first 00a2f79d
+retail esp+0x090  ours esp+0x090  same  uses 2  first 00a2ffaf
+retail esp+0x091  ours esp+0x091  same  uses 1  first 00a2f7a4
+retail esp+0x094  ours esp+0x094  same  uses 5  first 00a2f7ab
+retail esp+0x095  ours esp+0x095  same  uses 1  first 00a2f975
+retail esp+0x098  ours esp+0x098  same  uses 3  first 00a2f7b2
+retail esp+0x09c  ours esp+0x09c  same  uses 1  first 00a2f7b9
+retail esp+0x0a0  ours esp+0x0a0  same  uses 3  first 00a2fa7b
+retail esp+0x0a1  ours esp+0x0a1  same  uses 1  first 00a2f7c0
+retail esp+0x0a4  ours esp+0x0a4  same  uses 3  first 00a2fb0b
+retail esp+0x0a5  ours esp+0x0a5  same  uses 1  first 00a2fc2a
+retail esp+0x0a8  ours esp+0x0a8  same  uses 4  first 00a2f771
+retail esp+0x0ac  ours esp+0x0ac  same  uses 2  first 00a2faec
+retail esp+0x0b0  ours esp+0x0b0  same  uses 2  first 00a2f7fa
+retail esp+0x0b4  ours esp+0x0b4  same  uses 1  first 00a2f8d7
+retail esp+0x0b8  ours esp+0x0b8  same  uses 1  first 00a2f8ec
+retail esp+0x0bc  ours esp+0x0bc  same  uses 2  first 00a2f8de
+retail esp+0x0c0  ours esp+0x0c0  same  uses 1  first 00a2f8fc
+retail esp+0x0d0  ours esp+0x0d0  same  uses 2  first 00a2f871
+retail esp+0x0d4  ours esp+0x0d4  same  uses 4  first 00a2fa3e
+retail esp+0x108  ours esp+0x108  same  uses 3  first 00a2fa4c
+retail esp+0x13c  ours esp+0x13c  same  uses 1  first 00a2fb45
+retail esp+0x140  ours esp+0x140  same  uses 1  first 00a2fb15
+retail esp+0x144  ours esp+0x144  same  uses 1  first 00a2fb32
+retail esp+0x148  ours esp+0x148  same  uses 2  first 00a2fb39
+retail esp+0x14c  ours esp+0x14c  same  uses 1  first 00a2fbc2
+retail esp+0x154  ours esp+0x154  same  uses 1  first 00a2fc07
+retail esp+0x174  ours esp+0x174  same  uses 1  first 00a2f746
+retail esp+0x188  ours esp+0x188  same  uses 1  first 00a2f77b
+retail esp+0x18c  ours esp+0x18c  same  uses 1  first 00a2f763
+retail esp+0x190  ours esp+0x190  same  uses 2  first 00a2f76a

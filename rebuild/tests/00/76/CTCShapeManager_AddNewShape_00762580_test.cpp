@@ -1,113 +1,62 @@
-// Behaviour test for 00762580: src/00762580.cpp copied verbatim (the function body and its same-TU stand-ins), the remaining
-// declared callees stubbed below so calls and arguments are observable. CTCShapeManager::AddNewShape(CCountedPointer<NShape::CShape> shape)
-#include <cstdio>
-#include <cstring>
-static int fails = 0;
-#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
+// Behaviour test for 00762580: rows/00762580.cpp copied verbatim (shared headers, the STLport insert / overflow bodies the row's
+// opt-ins keep visible), the shape virtuals defined below. CTCShapeManager::AddNewShape(CCountedPointer<NShape::CShape> shape)
+// Pass: 00762580_TEST PASS
+#include <stdio.h>
+#include <string.h>
 // ---- source (verbatim) ----
-// CTCShapeManager::AddNewShape(CCountedPointer<NShape::CShape> shape) -- notify the shape (slot 5), then insert a type-1 shape at the front of PersistantShapes (selecting the first) or append any other (selecting the last); the by-value pointer is released on exit
-// Leaf: AddNewShape
-// Retail: Fable.exe 0x00762580, 148 bytes (`ret 8`).
-// Callees: NShape::CShape virtual slot 5 (+0x14, no arguments) and slot 1 (+0x04, shape type as a long),
-// vector<CCountedPointer<NShape::CShape>>::insert(iterator, const T&) @ 0x007658B0 (manifest
-// "Vector_Insert_CCountedPointer_MoveAndRealloc"), _M_insert_overflow(pos, x, __false_type, 1, true) @ 0x007656D0
-// (manifest "Vector_Reserve_AndCopy"), the count block's destroy member pointer, operator delete @ 0x00BFE9BC.
-// Layout: retail CTCShapeManager: PersistantShapes (STLport vector, 8-byte CCountedPointer elements) +0x0C,
-// SelectedShape +0x18. Count block {references +0, destroy +4, item +8}.
-// Shape: STLport push_back inline (placement copy with its null test, `add [ecx+4],8`); the overflow's
-// __false_type() temporary lands in the shape argument's own slot.
-struct __false_type { __false_type() {} };
-inline void* operator new(unsigned int, void* where) { return where; }
-void __cdecl operator delete(void* block);          // 0x00BFE9BC
+// CTCShapeManager::AddNewShape(CCountedPointer<NShape::CShape> shape) -- let the shape rebuild its subdivisions (slot 5), then insert a line shape at the front of PersistantShapes (selecting the first) or append any other shape (selecting the last); the by-value pointer is released on exit
+// Leaf: ?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z
+// Retail: Fable.exe 0x00762580, 148 bytes (`ret 8`: one by-value 8-byte counted pointer).
+// Names: Ego_r.pdb 0x00773620 + FableWin.pdb 0x025D7FD0 ?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z
+//   (engine/CTCShapeManager.h FABLE_RETAIL_CTCSHAPEMANAGER_ADDNEWSHAPE, B's b1208 opt-in). NShape::CShape slot 1 = GetType, slot 5 =
+//   UpdateSubdivisions (engine/NShape_CClosedShapeBase.h); EShape SHAPE_CLOSED = 0 / SHAPE_LINE = 1 (Ego_r.pdb TPI 0x299E2 / 0x299E3
+//   `NShape::EShape`; CTrack::GetType 0x007650C0 returns 1). PersistantShapes / SelectedShape: Ego_r.pdb members, typed by
+//   FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES.
+// NFB11 (acctB_b12b11): ported off the row-local CShape / CShapeVector / CShapePointer models onto the shared headers, so the callees
+//   bind their own selves: STLport vector<CCountedPointer<NShape::CShape> >::insert 0x007658B0 and _M_insert_overflow 0x007656D0,
+//   push_back expanded.
+// Shape: retail's TU (tc_geometric_shapes) holds both bodies, so VC7.1 knows neither call keeps the argument's address: the two
+//   counted-pointer words stay in esi / ebx across the shape's virtual calls and the push_back copy. Both bodies are visible here and
+//   still called: FABLE_RETAIL_STLP_VECTOR_INSERT_NOINLINE (new add-only opt-in, stlport/fable_containers.h) and
+//   FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE. Measured: both declaration-only 69 instructions (reloads after each virtual call,
+//   a 4-byte frame slot for the tag); overflow visible + insert declaration-only 67; both visible = retail's 62.
+// Pick-any (the COMDATs the visible bodies emit, each EQ at its retail address under pk_all): the fastcall noinline STLport helpers
+//   retail's overflow / insert call -- FABLE_STLP_OUTOFLINE_UNINIT_COPY (0x00763E70), FABLE_STLP_OUTOFLINE_UNINIT_FILL_N (0x00763EB0),
+//   FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL (0x00764C40), FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD +
+//   _COPY_BACKWARD_NOINLINE (0x00764640); with them _M_insert_overflow (0x007656D0), insert (0x007658B0), operator= (0x00764400) and
+//   ShareData (0x00763D30) are EQ too. Without them the leaf is unchanged but the overflow / insert copies are NEQ.
+// Callees: NShape::CShape slots 5 / 1, vector::insert 0x007658B0, vector::_M_insert_overflow 0x007656D0, the count block's
+//   `__fastcall` DeleteFunc, operator delete 0x00BFE9BC.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCSHAPEMANAGER
+#define FABLE_RETAIL_CTCSHAPEMANAGER_ADDNEWSHAPE
+#define FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES
+#define FABLE_RETAIL_STLP_VECTOR_INSERT_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+#define FABLE_STLP_OUTOFLINE_UNINIT_COPY
+#define FABLE_STLP_OUTOFLINE_UNINIT_FILL_N
+#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+#define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CTCBase.h"
+#include "engine/CTCShapeManager.h"
+#include "engine/NShape_CClosedShapeBase.h"
 
 namespace NShape {
-class CShape { public:
-    virtual void v00();
-    virtual long GetShapeType() const;              // slot 1 (+0x04)
-    virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void OnAddedToManager();                // slot 5 (+0x14)
-    void DeleteData();
-};
+enum EShape { SHAPE_CLOSED = 0, SHAPE_LINE = 1 };   // Ego_r.pdb TPI 0x299E2
 }
-template <class T> struct SCountBlock {
-    long m_references;                              // +0x00
-    void (T::*m_pfnDestroy)();                      // +0x04
-    T*   m_pItem;                                   // +0x08
-};
-template <class T> class CCountedPointer { public:
-    T* Data;                                        // +0x00
-    SCountBlock<T>* Info;                           // +0x04
-    CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
-    {
-        if (Info) ++Info->m_references;
-    }
-    ~CCountedPointer()
-    {
-        if (Info && --Info->m_references == 0) {
-            (Info->m_pItem->*Info->m_pfnDestroy)();
-            operator delete(Info);
-        }
-    }
-    T* operator->() const { return Data; }
-};
-typedef CCountedPointer<NShape::CShape> CShapePointer;
-struct CShapeVector {                               // STLport vector<CCountedPointer<NShape::CShape>>
-    CShapePointer* _M_start;
-    CShapePointer* _M_finish;
-    CShapePointer* _M_end_of_storage;
-    CShapePointer* begin() const { return _M_start; }
-    CShapePointer* end() const { return _M_finish; }
-    CShapePointer* insert(CShapePointer* pos, const CShapePointer& x);   // 0x007658B0
-    void _M_insert_overflow(CShapePointer* pos, const CShapePointer& x, const __false_type&,
-                            unsigned long fill_len, bool atend);         // 0x007656D0
-    void push_back(const CShapePointer& x)
-    {
-        if (_M_finish != _M_end_of_storage) {
-            new (_M_finish) CShapePointer(x);
-            ++_M_finish;
-        }
-        else
-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
-    }
-};
-void* GrowVectorStorage_s7(void* vector, unsigned long count);   // stand-in: the reallocation (returns the new end slot)
-#pragma auto_inline(off)
-// Same-TU body of the vector growth instantiation 0x007656D0: placement copy of the value read through its const reference
-// into the new storage; the empty tag is never touched.
-__declspec(noinline) void CShapeVector::_M_insert_overflow(CShapePointer* pos, const CShapePointer& x, const __false_type& p2, unsigned long fill_len, bool atend)
-{
-    CShapePointer* p = (CShapePointer*)GrowVectorStorage_s7(this, fill_len);
-    if (p)
-        new (p) CShapePointer(x);
-}
-#pragma auto_inline(on)
-void* OpenVectorSlot_s7(void* vector, long index);   // stand-in: makes room at the index (grows, moves the tail up)
-#pragma auto_inline(off)
-// Same-TU body of vector::insert 0x007658B0: open a slot at the position, copy-construct the value read through its const
-// reference into it, return the slot.
-__declspec(noinline) CShapePointer* CShapeVector::insert(CShapePointer* pos, const CShapePointer& x)
-{
-    long index = pos - _M_start;
-    CShapePointer* slot = (CShapePointer*)OpenVectorSlot_s7(this, index);
-    if (slot)
-        new (slot) CShapePointer(x);
-    return _M_start + index;
-}
-#pragma auto_inline(on)
-class CTCShapeManager { public:
-    virtual void v00();
-    void*          ParentThing;                     // +0x04 (CTCBase)
-    bool           ToBeRemoved;                     // +0x08
-    bool           IsInGlobalUpdateTCs;             // +0x09
-    CShapeVector   PersistantShapes;                // +0x0c
-    CShapePointer* SelectedShape;                   // +0x18
-    void AddNewShape(CShapePointer shape);
-};
 
-void CTCShapeManager::AddNewShape(CShapePointer shape)
+void CTCShapeManager::AddNewShape(CCountedPointer<NShape::CShape> shape)
 {
-    shape->OnAddedToManager();
-    if (shape->GetShapeType() == 1) {
+    shape->UpdateSubdivisions();
+    if (shape->GetType() == NShape::SHAPE_LINE) {
         PersistantShapes.insert(PersistantShapes.begin(), shape);
         SelectedShape = PersistantShapes.begin();
     } else {
@@ -115,40 +64,51 @@ void CTCShapeManager::AddNewShape(CShapePointer shape)
         SelectedShape = PersistantShapes.end() - 1;
     }
 }
-
-// ---- stubs and driver ----
-#include <cstdlib>
-using namespace NShape;
-static int g_added = 0, g_destroy = 0, g_grow = 0, g_open = 0; static long g_type = 0; static long g_openIndex = -1;
-void CShape::v00() {} void CShape::v02() {} void CShape::v03() {} void CShape::v04() {}
-long CShape::GetShapeType() const { return g_type; }
-void CShape::OnAddedToManager() { ++g_added; }
-void CShape::DeleteData() { ++g_destroy; }
-void CTCShapeManager::v00() {}
-void* GrowVectorStorage_s7(void* storage, unsigned long count)
-{ ++g_grow; CShapeVector* v = (CShapeVector*)storage; long n = v->_M_finish - v->_M_start;
-  CShapePointer* s = (CShapePointer*)malloc((n + count) * sizeof(CShapePointer)); if (n) memcpy(s, v->_M_start, n * sizeof(CShapePointer));
-  v->_M_start = s; v->_M_finish = s + n + count; v->_M_end_of_storage = v->_M_finish; return s + n; }
-void* OpenVectorSlot_s7(void* storage, long index)
-{ ++g_open; g_openIndex = index; CShapeVector* v = (CShapeVector*)storage; long n = v->_M_finish - v->_M_start;
-  CShapePointer* s = (CShapePointer*)malloc((n + 1) * sizeof(CShapePointer)); memcpy(s, v->_M_start, index * sizeof(CShapePointer)); memcpy(s + index + 1, v->_M_start + index, (n - index) * sizeof(CShapePointer));
-  v->_M_start = s; v->_M_finish = s + n + 1; v->_M_end_of_storage = v->_M_finish; return s + index; }
-static CShapePointer& make(CShape* shape, SCountBlock<CShape>* block)
-{ block->m_references = 1; block->m_pfnDestroy = &CShape::DeleteData; block->m_pItem = shape; CShapePointer* p = (CShapePointer*)malloc(sizeof(CShapePointer)); p->Data = shape; p->Info = block; return *p; }   // a never-destroyed holder: one reference
+// ---- test ----
+static int fails = 0;
+#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
+static int g_subdiv = 0, g_deleted = 0;
+namespace NShape {
+CShape::~CShape() { }
+void CShape::OnSerialise(CPersistContext&, long, const C2DCoordI&) { }
+void CShape::UpdateSubdivisions() { ++g_subdiv; }
+}
+class CTestShape : public NShape::CShape {
+public:
+    NShape::EShape m_type;
+    CTestShape(CTCShapeManager& owner, const std::vector<C3DVector>& points, NShape::EShape type) : CShape(owner, points), m_type(type) { }
+    virtual NShape::EShape GetType() const { return m_type; }
+    virtual void EditorDrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&, const CWorldMap&, const C3DVector&, const CRGBColour&) { }
+    virtual bool IsPosInShape(const C3DVector&) const { return false; }
+};
+NShape::CShape::CShape(CTCShapeManager& owner, const std::vector<C3DVector>& pnts) : Owner(owner), Points(pnts) { }
+static void __fastcall TestDelete(void* data) { ++g_deleted; (void)data; }
+struct SManagerImage { void* vtable; void* parent; unsigned char flags[4]; CCountedPointer<NShape::CShape>* start; CCountedPointer<NShape::CShape>* finish;
+                       CCountedPointer<NShape::CShape>* end_of_storage; CCountedPointer<NShape::CShape>* selected; unsigned char rest[0x14]; };
+static void Add(CTCShapeManager* m, NShape::CShape* s, CCPPointerInfo* info)
+{
+    CCountedPointer<NShape::CShape> p;
+    p.Data = s; p.Info = info; ++info->RefCount;   // the caller's reference
+    m->AddNewShape(p);                              // by value: copied (+1), released on exit (-1)
+    p.Data = 0; p.Info = 0;
+}
 int main()
 {
-    static CShape a, b, c; static SCountBlock<CShape> ba, bb, bc;
-    static unsigned char raw[sizeof(CTCShapeManager)]; CTCShapeManager& m = *(CTCShapeManager*)raw;
-    m.PersistantShapes._M_start = m.PersistantShapes._M_finish = m.PersistantShapes._M_end_of_storage = 0;
-    g_type = 0; m.AddNewShape(make(&a, &ba));
-    CHECK(g_added == 1 && g_grow == 1 && m.PersistantShapes._M_finish - m.PersistantShapes._M_start == 1 && m.SelectedShape == m.PersistantShapes._M_start);
-    CHECK(m.PersistantShapes._M_start[0].Data == &a && ba.m_references == 2);   // the holder and the stored copy; the by-value argument was released
-    g_type = 1; m.AddNewShape(make(&b, &bb));
-    CHECK(g_open == 1 && g_openIndex == 0 && m.PersistantShapes._M_start[0].Data == &b && m.PersistantShapes._M_start[1].Data == &a && m.SelectedShape == m.PersistantShapes._M_start);
-    CHECK(bb.m_references == 2);
-    g_type = 2; m.AddNewShape(make(&c, &bc));
-    CHECK(m.PersistantShapes._M_finish - m.PersistantShapes._M_start == 3 && m.SelectedShape == m.PersistantShapes._M_start + 2 && m.PersistantShapes._M_start[2].Data == &c);
-    CHECK(g_added == 3 && g_destroy == 0);
-    if (fails == 0) printf("00762580_TEST PASS\n"); else printf("00762580_TEST FAIL\n");
-    return fails;
+    SManagerImage img; memset(&img, 0, sizeof img);
+    CTCShapeManager* m = (CTCShapeManager*)&img;
+    std::vector<C3DVector> pts;
+    CTestShape closed1(*m, pts, NShape::SHAPE_CLOSED), line1(*m, pts, NShape::SHAPE_LINE), closed2(*m, pts, NShape::SHAPE_CLOSED);
+    CCPPointerInfo i1(0, TestDelete, &closed1), i2(0, TestDelete, &line1), i3(0, TestDelete, &closed2);
+    Add(m, &closed1, &i1);                                          // append (overflow path: empty vector)
+    CHECK(g_subdiv == 1 && img.finish - img.start == 1 && img.start[0].Data == &closed1 && img.selected == img.start);
+    CHECK(i1.RefCount == 2);                                         // caller's + the stored copy (argument released)
+    Add(m, &line1, &i2);                                             // line shape: inserted at the front, selected first
+    CHECK(img.finish - img.start == 2 && img.start[0].Data == &line1 && img.start[1].Data == &closed1 && img.selected == img.start);
+    CHECK(i2.RefCount == 2 && i1.RefCount == 2);
+    Add(m, &closed2, &i3);                                           // closed: appended, selected last
+    CHECK(img.finish - img.start == 3 && img.start[2].Data == &closed2 && img.selected == img.finish - 1);
+    CHECK(i3.RefCount == 2 && g_subdiv == 3 && g_deleted == 0);
+    if (fails) { printf("00762580_TEST FAIL\n"); return 1; }
+    printf("00762580_TEST PASS\n");
+    return 0;
 }

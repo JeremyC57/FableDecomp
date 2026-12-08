@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?insert@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV3@ABV3@@Z	007658b0	00762580	NF501 witness: leaf relocation of landed row 00762580 (func, self; target agree_std)

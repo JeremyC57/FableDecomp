@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Init@CParticleMorphs@@QAEXJPAX@Z	00c461e0	00c36430	0x00C461E0 takes (const C3DVector&, float), not (long, void*) (B draft body + this caller's pushes); stale propagated CParticleMorphs spelling, second name for one address
+delete	?Init@CAmbientCube@@QAEXJPAX@Z	00c461e0	00c36430	same: wrong parameter types; replaced by B's descriptive InterpolateLevel (acctB_b12b11)
+add	?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	00c461e0	00c36430	B's descriptive name for 0x00C461E0 (engine/CAmbientCube.h, B draft pending/2026-12-08_b_authoring/00c461e0); no original name in any name source; DESCRIPTIVE_NAMES line

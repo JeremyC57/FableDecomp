@@ -57201,7 +57201,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0121ee20	g_CStatic_01229ab0_01229ab0	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121ee30	CLOSED_STRING_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121ee50	LINE_STRING_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							
-0121ee70	g_CStatic_0099ec30_013bad94	_static_init	unknown	undefined	0		0			discovered	gapscan							
+0121ee70	LEGACY_SHAPE_TYPE	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121ee90	MISSING_AUGMENTATION_TEXT	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121eeb0	MISSING_EMPTY_TEXT	_static_init	unknown	undefined	0		0			discovered	gapscan							
 0121eed0	REACTION_MANAGER_DEF_INSTANTIATION_NAME	_static_init	unknown	undefined	0		0			discovered	gapscan							

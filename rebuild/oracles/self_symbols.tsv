@@ -10336,12 +10336,12 @@ address	symbol	status	leaf_given
 00762110	??1CTCShapeManager@@UAE@XZ	RELOCATION_MATCH	??1CTCShapeManager
 00762440	??0CBasicShape@NShape@@QAE@JABU?$CRetailVector@UC3DVector@NShape@@@@@Z	RELOCATION_MATCH	??0CBasicShape@
 00762480	??1CBasicShape@NShape@@QAE@XZ	RELOCATION_MATCH	??1CBasicShape@
-00762580	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z	RELOCATION_MATCH	AddNewShape
+00762580	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z	RELOCATION_MATCH	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z
 00762ab0	?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z	RELOCATION_MATCH	InitialiseFrom
-00762d80	?EditUpdateDelete@CTCShapeManager@@QAEXXZ	RELOCATION_MATCH	EditUpdateDelete
+00762d80	?EditUpdateDelete@CTCShapeManager@@QAEXXZ	RELOCATION_MATCH	?EditUpdateDelete@CTCShapeManager@@QAEXXZ
 00762e10	?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC2DVector@@@Z	RELOCATION_MATCH	EditUpdateDisplacement
-00762f50	?EditUpdateSplit@CTCShapeManager@@QAEXXZ	RELOCATION_MATCH	EditUpdateSplit
-00762fd0	?EditUpdateSnapPointToPos@CTCShapeManager@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	EditUpdateSnapPointToPos
+00762f50	?EditUpdateSplit@CTCShapeManager@@QAEXXZ	RELOCATION_MATCH	?EditUpdateSplit@CTCShapeManager@@QAEXXZ
+00762fd0	?EditUpdateSnapPointToPos@CTCShapeManager@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?EditUpdateSnapPointToPos@CTCShapeManager@@QAEXABVC3DVector@@@Z
 00763a20	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
 00763e70	?Uninit_copy@@YIPAUElem@@PAU1@00UTag@@@Z	MATCH	pair<unsigned___int64,CCountedPointer<CActiveEntityScriptBase>_>_>_>
 00763f50	??$__find_if@PAVC3DVector@@VCIsPointFinalLinkInTriangleWithMatchingCirculation@NShape@@@std@@YIPAVC3DVector@@PAV1@0VCIsPointFinalLinkInTriangleWithMatchingCirculation@NShape@@ABUrandom_access_iterator_tag@0@@Z	RELOCATION_MATCH	??$__find_if@
@@ -23601,7 +23601,7 @@ address	symbol	status	leaf_given
 00c362f0	?AllocateForAll@CResourceWorld@@QAEXXZ	RELOCATION_MATCH	AllocateForAll
 00c36340	?OnActivate@CActivator_00c36340@@QAEXXZ	RELOCATION_MATCH	OnActivate_00c36340
 00c36390	?OnActivate@CActivator_00c36390@@QAEXXZ	RELOCATION_MATCH	OnActivate_00c36390
-00c36430	?InitParticleMorphs@CActionSummonerLightningAttackTarget@@QAEXJ@Z	RELOCATION_MATCH	InitParticleMorphs
+00c36430	?InitParticleMorphs@CActionSummonerLightningAttackTarget@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?InitParticleMorphs@CActionSummonerLightningAttackTarget@@QAEXABVC3DVector@@@Z
 00c36480	_Forward	RELOCATION_MATCH	OnActivate
 00c36490	_Forward	RELOCATION_MATCH	SteeringAgentList_Constructor
 00c364a0	??0CResourceMapOwner_00c364a0@@QAE@PAUCOwner_00c364a0@@JJJMJJ@Z	RELOCATION_MATCH	PropertyContainerObject_Construct
@@ -27511,7 +27511,7 @@ address	symbol	status	leaf_given
 0121ed70	_$E1	RELOCATION_MATCH	g_CStatic_01229a20_01229a20
 0121ed80	_$E1	RELOCATION_MATCH	g_CStatic_01229a10_0122ffcc
 0121ee20	_$E1	RELOCATION_MATCH	g_CStatic_01229ab0_01229ab0
-0121ee70	_$E1	RELOCATION_MATCH	g_CStatic_0099ec30_013bad94
+0121ee70	_$E1	RELOCATION_MATCH	_$E1
 0121ef30	_$E1	RELOCATION_MATCH	g_CStatic_009e5200_013badb4
 0121f1a0	_$E1	RELOCATION_MATCH	g_tree_013bae50
 0121f1e0	_$E1	RELOCATION_MATCH	g_tree_013bae5c

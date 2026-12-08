@@ -1,0 +1,3 @@
+address	correct_symbol	evidence	wrong_spellings_seen
+00762e10	?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z	Ego_r + FableWin CTCShapeManager member list (C3DVector, not C2DVector)	?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC2DVector@@@Z (landed self)
+007624e0	EShape enumerators SHAPE_CLOSED / SHAPE_LINE	Ego_r TPI 0x299E2 (LF_ENUM NShape::EShape)	SHAPE_BASIC / SHAPE_TRACK in the landed row source

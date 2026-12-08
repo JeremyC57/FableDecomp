@@ -2310,11 +2310,11 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CShape@NShape@@6B@	0126a208	00761bd0
 ??0?$CRetailVector@UC3DVector@NShape@@@@QAE@ABU0@@Z	006f0810	00762440
 ??_7CBasicShape@NShape@@6B@	0126a31c	00762440
-??0CPointVector@@QAE@ABU0@@Z	006f0810	00762d80
-?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z	00762580	00762d80
-?CreateShape@CTCShapeManager@@QAE?AUCShapePointer@@JABUCPointVector@@@Z	007624e0	00762d80
+??0CPointVector@@QAE@ABU0@@Z	006f0810	00762e10
+?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z	00762580	00762e10
+?CreateShape@CTCShapeManager@@QAE?AUCShapePointer@@JABUCPointVector@@@Z	007624e0	00762e10
 ?UpdateDeletePoint@CShape@NShape@@QAE_NXZ	00762010	00762d80
-?erase@CShapeVector@@QAEPAUCShapePointer@@PAU2@@Z	00764d10	00762d80
+?erase@CShapeVector@@QAEPAUCShapePointer@@PAU2@@Z	00764d10	00762e10
 ?UpdateSplit@CShape@NShape@@QAE_NXZ	007622c0	00762f50
 ??4CElement12_0075b8d0@@QAEAAU0@ABU0@@Z	0075b8d0	00764e90
 ??1CShape@NShape@@UAE@XZ	00764f70	007650d0
@@ -5334,7 +5334,6 @@ __imp__CreateSemaphoreA@16	0143fea8	00c36120
 ??_7CVtable_012b50e4@@6B@	012b50e4	00c362d0
 ??_7CParam_012b50d4@@6B@	012b50d4	00c36340
 ??_7CParam_012b50dc@@6B@	012b50dc	00c36390
-?Init@CParticleMorphs@@QAEXJPAX@Z	00c461e0	00c36430
 ?OnActivate@CActionSummonerLightningAttackTarget@@QAEXXZ	00c36340	00c36430
 ??0CNode_00c364a0@@QAE@J@Z	00c194f0	00c364a0
 ??0CPair_00c364a0@@QAE@MM@Z	00c1bd20	00c364a0
@@ -5982,8 +5981,6 @@ _rand	00bfeb16	00d2c530
 ?g_list_013baba0@@3UCRetailList_node0x20@@A	013baba0	0121e3f0
 ?g_scaled_013bad24@@3JA	013bad24	0121ec90
 ?g_CCharString_013bad28@@3VCCharString@@A	013bad28	0121eca0
-??0CStatic_0099ec30@@QAE@K@Z	0099ec30	0121ee70
-?g_CStatic_0099ec30_013bad94@@3UCStatic_0099ec30@@A	013bad94	0121ee70
 ??0CStatic_009e5200@@QAE@XZ	009e5200	0121ef30
 ?g_CStatic_009e5200_013badb4@@3UCStatic_009e5200@@A	013badb4	0121ef30
 ?g_tree_013bae50@@3UCRetailTree_node0x20@@A	013bae50	0121f1a0
@@ -13628,8 +13625,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetMinDistanceToTrack@CTrack@NShape@@ABE_NABVC3DVector@@AAM@Z	00760e70	00761740
 ??$__find_if@PBV?$CCountedPointer@VCShape@NShape@@@@VCIsShapeTrack@NShape@@@std@@YIPBV?$CCountedPointer@VCShape@NShape@@@@PBV1@0VCIsShapeTrack@NShape@@ABUrandom_access_iterator_tag@0@@Z	007649d0	00761b50
 ?ErasePoint@CPointVector@@QAEXPAVC3DVector@@@Z	0075f4e0	00762010
-?_M_insert_overflow@CShapeVector@@QAEXPAV?$CCountedPointer@VCShape@NShape@@@@ABV2@ABU__false_type@@K_N@Z	007656d0	00762580
-?insert@CShapeVector@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV2@ABV2@@Z	007658b0	00762580
 ?UpdateDisplacePoints@CShape@NShape@@QAE_NABVC3DVector@@@Z	00761200	00762e10
 ??RCIsPointFinalLinkInTriangleWithMatchingCirculation@NShape@@QBE_NABVC3DVector@@@Z	0075fe30	00763f50
 ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@VCAugmentationDef@@@@@Z	0042b248	00766050
@@ -21404,7 +21399,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ??1CVtable_012b3a9c@@QAE@XZ	00c23fe0	00c22520
 ??1CVtable_012b3aa4@@QAE@XZ	00c24240	00c22520
 ?GetGroup@CSoundPlayParameters@@QBEGXZ	00c1bab0	00c27d80
-?Init@CAmbientCube@@QAEXJPAX@Z	00c461e0	00c36430
 ?StartEvent@CSoundEventManager@@QAEPAUCSoundEvent@@JPBUCSoundPlayParameters@@JPAUCDriver@@PBUCPKVoiceParams@@PAJ@Z	00c12940	00c12cd0
 ?StdcallForward_00c3cde0@@YGXPAX@Z	00c36090	00c27a60
 ?Update@CAmbientEmitter@@QAEXXZ	00c44e80	00c36230
@@ -42116,6 +42110,10 @@ _fprintf	00bfedf4	00a15890
 ?GetFighterName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	00e848e0	00e83d50
 ?GetLeaderName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	00e84980	00e83d50
 ?IsKnotholeGladeNotAPunchClub@CV_FisticuffsClubScript@NScript@@QAE_NXZ	00e84a20	00e83d50
+?erase@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV3@@Z	00764d10	00762d80
+?CLOSED_STRING_NAME@?A0x0168d899@@3VCCharString@@A	013bad8c	0121ee70
+?LEGACY_SHAPE_TYPE@?A0x0168d899@@3VCCharString@@A	013bad94	0121ee70
+?insert@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV3@ABV3@@Z	007658b0	00762580
 ??$__find@U?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@PAVCThingAICreature@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThingAICreature@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@0@U10@0ABQAVCThingAICreature@@ABUinput_iterator_tag@0@@Z	00511bf0	00502e90
 ??$random_shuffle@PAPAVCThingAICreature@@@std@@YIXPAPAVCThingAICreature@@0@Z	005131d0	00502e90
 ??$random_shuffle@PAPAVCThingAICreature@@URandFunc@?A0x538cb39c@@@std@@YIXPAPAVCThingAICreature@@0AAURandFunc@?A0x538cb39c@@@Z	00513270	00502e90
@@ -42142,3 +42140,4 @@ _fprintf	00bfedf4	00a15890
 ??$sort@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z	008298f0	00828710
 ?DeleteData@?$CCountedPointer@VCRegionConnectionNode@@@@SIXPAX@Z	00829160	00828710
 ?reserve@?$vector@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@2@@std@@QAEXI@Z	008292d0	00828710
+?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	00c461e0	00c36430

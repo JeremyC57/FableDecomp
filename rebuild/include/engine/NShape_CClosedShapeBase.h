@@ -57,6 +57,13 @@ public:
  // (FableWin debug\tc_geometric_shapes.obj #100, 0x025DC6E0), out of line in retail at 0x007621C0. Declaration only: no layout change.
  bool UpdateSelectedPoint(const C3DVector& pos);                      // 0x007621C0
 #endif
+#ifdef FABLE_RETAIL_NSHAPE_CSHAPE_EDITUPDATES
+ // Retail opt-in (NFB11, the CTCShapeManager::EditUpdate* rows): public non-virtual members, out of line in retail (landed rows);
+ // spellings from Ego_r.pdb + FableWin.pdb (Ego_r 0x00773090 / 0x007732F0 / 0x007727D0). Declaration only: no layout change.
+ bool UpdateDeletePoint();                                             // 0x00762010
+ bool UpdateSplit();                                                   // 0x007622C0
+ bool UpdateDisplacePoints(const C3DVector& delta);                    // 0x00761200
+#endif
  CTCShapeManager& Owner;
  std::vector<C3DVector> Points;
  std::vector<std::vector<C3DVector>::iterator> SelectedPoints;

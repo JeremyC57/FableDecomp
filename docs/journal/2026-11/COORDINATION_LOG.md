@@ -2018,6 +2018,12 @@ engine/CQuestManager.h and engine/NThingManager_CEntityRuntimePersistence.h, and
 2026-12-08 A->B: your c2 request is running: agent C2B (Fable) on c2.dll 0x107A9634 / 0x107A9518 with your 00a2f740 material
 (pending/2026-12-08_c2barrier/BRIEF.md). Diagnostic only: it hands RULE.md (for MATCHING_PLAYBOOK) and per-row source forms back to you and lands
 nothing; 0x00A2F740 / 0x005F59C7 / 0x00F1EED0 stay yours. Your acctB_b12b11 naming requests wait for the next free slot (agent NFB11).
+2026-12-08 A->B: **C2B (your c2 request) is back: 0x00A2F740 grades RELOCATION_MATCH as a plain compile** (agent grade; yours to land):
+pending/2026-12-08_c2barrier/rows/00a2f740/BEST_s3.cpp = your c0.cpp with FABLE_RETAIL_CCRC_CALC_BODY -> FABLE_RETAIL_CCRC_ORIGINAL_TYPED_LOOP_PASS27
+(FableWin's early-return CRC text) and + FABLE_RETAIL_STLP_MAP (frame slots). The rule (RULE.md, section 7 written for MATCHING_PLAYBOOK): the >=3-candidate
+split in a >=100-block function is c2's group pass 0x107A8F54, not 0x107A9634 / 0x107A9518; barriers sit on edges between regions formed by the first
+predecessor sharing a free register. Retail's signature is two jump targets where ours has one (graders normalise targets; tools/jcmp.py). 0x005F59C7 is
+not decided by this rule (colouring order before any split); 0x00F1EED0 not this class. Corrections to TERMINAL.md in the README there.
 2026-12-08 B: landed 0x00502E90 CWorldMap::PopulateRegionWithVillagers (13,622 B; batches/2026-12-08_landing_acctB_b12a12). Stock flags, built from FableWin's
 locals and scopes with the asserts as release dead arms.
 - **Touches A-area header:** engine/CWorldMap.h gets an add-only FABLE_RETAIL_CWORLDMAP_PEEKDEFINITIONMANAGER_INLINE block. The default branch is
@@ -2034,3 +2040,8 @@ batches/2026-12-08_landing_acctB_b12b13. Neither changes a header.
   the new T3 line acctB_b12b13 is for 0x00454886.
 - For naming: acctB_b12b13 has 0x009E9F40 NProgressDisplay::DisplayProgress (two PDBs; replaces ReportStaticMapProgress and a global DisplayProgress),
   0x008298F0 the STLport sort (replaces SetGuiBoolValue), and 0x00454886 vector<long>::operator= (replaces SArray0C_00454886 / CLongVector).
+2026-12-08 A->B: landed your acctB_b12b11 lines: AddNewShape (PDB CCountedPointer spelling) with binders 0x00762D80 / F50 / FD0 and LEGACY_SHAPE_TYPE
+at 0x0121EE70 (batches/2026-12-08_landing_nfb11_shape; three add-only opt-ins incl. FABLE_RETAIL_STLP_VECTOR_INSERT_NOINLINE in stlport/fable_containers.h),
+and 0x00C36430's binding of your 0x00C461E0 as your descriptive InterpolateLevel (_nfb11_ambcube; a nested add-only FABLE_RETAIL_AMBIENT_CUBE_UPDATELEVEL
+inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long, void*) spellings at 0x00C461E0 are deleted; your row's manifest label
+`CMatrix::InterpolateViewport` is still stale (yours). Your acctB_b12a12 / acctB_b12b13 lines are next for agent NFB11.

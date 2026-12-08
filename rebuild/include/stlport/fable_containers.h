@@ -1205,6 +1205,14 @@ public:
     // vector<pair<long, float> >::insert 0x006B5ED0 (landed; call at 0x006B3F4B). Declaration only here.
     iterator insert(iterator position,const _Tp& x);
 #else
+#if defined(FABLE_RETAIL_STLP_VECTOR_INSERT_NOINLINE) && defined(_MSC_VER)
+    // Per-TU opt-in (NFB11, row 0x00762580 CTCShapeManager::AddNewShape): the STLport insert(position, x) body below, visible but
+    // kept out of line, as the retail tc_geometric_shapes TU calls it (vector<CCountedPointer<NShape::CShape> >::insert 0x007658B0,
+    // call at 0x007625AE) yet keeps the by-value argument's two words in esi / ebx across the shape's virtual calls: c2 knows the
+    // call keeps no address of the value. Unlike the declaration-only FABLE_RETAIL_STLP_VECTOR_INSERT_OUTOFLINE. Mirror of
+    // FABLE_RETAIL_STLP_VECTOR_ERASE_NOINLINE.
+    __declspec(noinline)
+#endif
     iterator insert(iterator position,const _Tp& x) {
         size_type n=position-begin();
         if(this->_M_finish!=this->_M_end_of_storage._M_data) {

@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00762580   RELOCATION_MATCH PASS   AddNewShape
+00762d80   RELOCATION_MATCH PASS   EditUpdateDelete
+00762f50   RELOCATION_MATCH PASS   EditUpdateSplit
+00762fd0   RELOCATION_MATCH PASS   EditUpdateSnapPointToPos
+0121ee70   WARN RELOC_CONFLICT: _$E2 -> 01229aa0 here, 01228930 in landed 01219f00
+0121ee70   WARN RELOC_NAME: _$E2 -> 01229aa0 labelled '_global::AtexitDtor_CCharString_at_013bad94_01229aa0'
+0121ee70   RELOCATION_MATCH PASS   LEGACY_SHAPE_TYPE
+
+WINS: 5
+  00762580 RELOCATION_MATCH CTCShapeManager::?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z
+  00762d80 RELOCATION_MATCH CTCShapeManager::?EditUpdateDelete@CTCShapeManager@@QAEXXZ
+  00762f50 RELOCATION_MATCH CTCShapeManager::?EditUpdateSplit@CTCShapeManager@@QAEXXZ
+  00762fd0 RELOCATION_MATCH CTCShapeManager::?EditUpdateSnapPointToPos@CTCShapeManager@@QAEXABVC3DVector@@@Z
+  0121ee70 RELOCATION_MATCH _static_init::_$E1
