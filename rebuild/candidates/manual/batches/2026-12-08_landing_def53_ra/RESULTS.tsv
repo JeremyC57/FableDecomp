@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0056ad40	ACCEPT	?Activate@CTCBoastUI@@QAEXXZ	?Activate@CTCBoastUI@@QAEXXZ	port: FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY (nf383 n6, conditional on Q53-1) + the SLONG inline-dtor opt-in; leaf unchanged; the 3 local 53-byte ~CCountedPointer copies (NEQ) are no longer emitted; RELOCATION_MATCH PASS ns + strict

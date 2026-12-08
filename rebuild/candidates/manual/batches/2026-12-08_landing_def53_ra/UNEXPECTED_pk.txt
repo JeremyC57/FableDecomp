@@ -1,0 +1,11 @@
+post: 0056ad40: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00429288	b	pickany	53	44	n	n	?ReleaseData@?$CCountedPointer@VCList@NUISystem@@@@QAEXXZ
+post: 0056ad40: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004294e2	b	pickany	64	57	n	n	?_M_decrement@?$_Rb_global@_N@std@@SAPAU_Rb_tree_node_base@2@PAU32@@Z
+post: 0056ad40: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00429fbe	b	pickany	28	26	n	n	?_M_create_node@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@ABQAVCActionParam@NUISystem@@@Z
+post: 0056ad40: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00429486	b	pickany	67	38	n	n	?ShareData@?$CCountedPointer@VCList@NUISystem@@@@QAEXPAVCList@NUISystem@@PAVCCPPointerInfo@@@Z
+post: 0056ad40: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0042aadc	b	pickany	53	37	n	n	?insert@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@U32@ABQAVCActionParam@NUISystem@@@Z
+post: 0056ad40: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	0042a2db	a,b	pickany	70	17	y	y	??$SetStaticCast@VCComponent@NUISystem@@@?$CCountedPointer@VCList@NUISystem@@@@QAEXABV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+post: 0056ad40: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0042b646	b	pickany	45	26	n	n	?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z
+post: 0056ad40: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	00485dbc	a,b	pickany	216	137	y	y	?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z
+post: 0056ad40: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	00486024	b	pickany	50	49	n	n	?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 2} misses 0
+multi-target before 22 after 22 new []

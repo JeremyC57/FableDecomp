@@ -53,7 +53,9 @@
 #define FABLE_RETAIL_STLP_MAKE_PAIR_ARRAYS
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
 #define FABLE_RETAIL_CACTIONPARAMSLONG
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF53: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CACTIONPARAMULONG
+#define FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR   // DEF53: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CACTIONPARAMEBOOL
 #define FABLE_RETAIL_CACTIONPARAMEBOOL_INLINE_DTOR   // DEF51: the inline ~CActionParamEBOOL; this /Os TU's ??_GCActionParamEBOOL copy is retail's 0x0047CEF3 body
 #define FABLE_RETAIL_CREDEFINERLIST_SETACCEPTBUTTON

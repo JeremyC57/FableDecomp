@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0058578b	ACCEPT	?OpenInventory@CTCInventory@@UAEXXZ	?OpenInventory@CTCInventory@@UAEXXZ	port: the SLONG + State inline-dtor opt-ins (DEF52 od-built); leaf unchanged; 2 ??_G copies NEQ -> EQ under the simulated binding; nf391's list-iterator copies symeq-identical HEAD v new (pull and restore, Q52-4); RELOCATION_MATCH PASS ns + strict

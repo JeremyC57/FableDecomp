@@ -1,0 +1,24 @@
+# 0x0047E196 compiled at four flag sets (HEAD source); pk_all at 0x0047E196 with the simulated binding (x/addrs_bind.tsv). Columns: /O1 /Oy- (HEAD catalog), /O1, /O2, /O2 /Oy-
+EQ EQ EQ EQ  ??$fill_n@PAPAVCComponent@NUISystem@@IPAV12@@std@@YIPAPAVCComponent@NUISystem@@PAPAV12@IABQAV12@@Z
+NEQ EQ EQ NEQ  ??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+EQ EQ EQ EQ  ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+NEQ EQ EQ NEQ  ??2@YAPAXIPAX@Z
+NEQ EQ NEQ NEQ  ??_GCActionParam@NUISystem@@UAEPAXI@Z
+NEQ NEQ NEQ NEQ  ??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+EQ EQ EQ EQ  ?_M_create_node@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@IAEPAU?$_List_node@PAVCActionParam@NUISystem@@@2@ABQAVCActionParam@NUISystem@@@Z
+EQ EQ EQ NEQ  ?_M_insert_overflow@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAVCComponent@NUISystem@@ABQAV34@ABU__true_type@2@I_N@Z
+EQ EQ EQ EQ  ?insert@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCActionParam@NUISystem@@U?$_Nonconst_traits@PAVCActionParam@NUISystem@@@std@@@2@U32@ABQAVCActionParam@NUISystem@@@Z
+EQ EQ EQ EQ  ?push_back@?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAEXABQAVCActionParam@NUISystem@@@Z
+EQ EQ EQ EQ  ?push_back@?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z
+# probe TUs (shared headers only, /O1 /Oy-; q2class hashes): without the SLONG opt-in
+??_GCActionParam@NUISystem@@UAEPAXI@Z	d7f26ae05d81
+??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	6e2bea93edfa
+# with FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27
+??_GCActionParam@NUISystem@@UAEPAXI@Z	d7f26ae05d81
+??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	d7f26ae05d81
+# probe: run sg's flags without the SLONG opt-in (base fixed, SLONG still out of line)
+??_GCActionParam@NUISystem@@UAEPAXI@Z	b74d9e1c349c
+??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	fa28863bdc7e
+# run sg as handed back (Flags /O1, y off around SaveGame, y on after, + the SLONG opt-in)
+??_GCActionParam@NUISystem@@UAEPAXI@Z	b74d9e1c349c
+??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	b74d9e1c349c

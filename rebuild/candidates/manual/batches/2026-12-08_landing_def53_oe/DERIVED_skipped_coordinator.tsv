@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	??_ECActionParam@NUISystem@@UAEPAXI@Z	0041c88f	004804de	HP26 slot witness: ??_7CActionParam@NUISystem@@6B@ slot 0 emitted by landed row 004804de (other_spelling; target agree_std)
+add	??_ECActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	004804de	HP26 slot witness: ??_7CActionParamULONG@NUISystem@@6B@ slot 0 emitted by landed row 004804de (other_spelling; target agree_std)
+add	??_ECActionParamState@NUISystem@@UAEPAXI@Z	0047ce87	004830a1	HP26 slot witness: ??_7CActionParamState@NUISystem@@6B@ slot 0 emitted by landed row 004830a1 (other_spelling; target agree_std)
+add	??_ECActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	004804de	HP26 slot witness: ??_7CActionParamSLONG@NUISystem@@6B@ slot 0 emitted by landed row 004804de (other_spelling; target agree_std)
+add	??_ECActionParamEBOOL@NUISystem@@UAEPAXI@Z	0047cef3	004804de	HP26 slot witness: ??_7CActionParamEBOOL@NUISystem@@6B@ slot 0 emitted by landed row 004804de (self; target agree_pdb)

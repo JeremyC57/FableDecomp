@@ -1,0 +1,19 @@
+# coordinator object-level gate after pass 2 (2026-12-08): the 60 landed objects that define ??_GCActionParamState / ULONG / SLONG (DEF53 census COPIES_STACKED2, incl. runs oe rb sg ra), compiled by the catalog route (recheck), pk_all with the landed bindings
+State: EQ 7, NEQ 0. ULONG: EQ 18, NEQ 3. SLONG: EQ 38, NEQ 9. Every NEQ is a RETAIL_DISCARDED line; every RETAIL_DISCARDED line was seen NEQ.
+symeq of the 12 NEQ copies (relocations included):
+00544d20	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
+00549b20	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+0054b4b0	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+0056ad40	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+00577ac0	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+005a6ca1	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+00601310	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
+006096e0	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
+00626110	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+00626750	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+00627be0	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+00628000	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+-> all 47f4026e5097
+ra 0x0056AD40: ??1?$CCountedPointer<CList / CComponent / CAction> are undefined (sec 0) in the landed object
+0x00544D20: its leaf's section (35) carries 3 relocations to ??_7CActionParamULONG@NUISystem@@6B@ (llvm-readobj); DEF52's 'no vftable' was a tool artefact (F53-1)
+sg 0x0047E196: pk per symbol HEAD v new: EQ 7 -> 7, no HEAD-EQ copy lost; catalog CompilerFlags set to /O2 /Oy /W3 /O1 by the coordinator

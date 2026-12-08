@@ -3751,6 +3751,7 @@ address	set	witnessed_by_other_row	symbol
 008fe915	fablewin	y	?GetName@CAIStateGroup_SummonerCharge@@SI?AVCCharString@@XZ
 008fe928	fablewin	y	?GetName@CAIStateGroup_SummonerSummon@@SI?AVCCharString@@XZ
 008fe940	fablewin	y	??0CAIStateGroupInfo@@QAE@ABV0@@Z
+008fe95b	fablewin	y	??0?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE@XZ
 008fe971	fablewin	n	??0?$CIntelligentPointer@VCThingDeadCreature@@@@QAE@XZ
 008fe983	fablewin	n	??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@XZ
 008fe995	fablewin	n	??0?$CIntelligentPointer@VCVillageTaskTorch@@@@QAE@XZ
@@ -8273,6 +8274,7 @@ address	set	witnessed_by_other_row	symbol
 0128af1c	egod	y	??_7CAIStateGroup_SkillPractice@@6B@
 0128af6c	egod	y	??_7CAIStateGroup_OnHeroPush@@6B@
 0128afc0	egod	y	??_7CAIStateGroup_AvoidRegionExit@@6B@
+0128b044	egod	y	??_7?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@6B@
 0128b090	egod	y	??_7?$CIntelligentPointer@VCVillageTaskPatrol@@@@6B@
 0128b098	egod	y	??_7?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@6B@
 0128b0a0	egod	y	??_7?$CIntelligentPointer@VCVillageTaskPickCrops@@@@6B@

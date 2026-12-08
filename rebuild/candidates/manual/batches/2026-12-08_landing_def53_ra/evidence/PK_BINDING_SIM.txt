@@ -1,0 +1,4 @@
+0056ad40 NEQ->EQ 0 EQ->NEQ 0 other 3 | up: 
+   ??1?$CCountedPointer@VCList@NUISystem@@@@QAE@XZ NEQ->-
+   ??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ NEQ->-
+   ??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ NEQ->-

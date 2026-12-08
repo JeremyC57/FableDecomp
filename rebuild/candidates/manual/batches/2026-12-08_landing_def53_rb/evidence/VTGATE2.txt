@@ -1,0 +1,2 @@
+0058578b new vtgate2: GATE2 OK vtmi: GATE2 OK
+0058578b head vtgate2: GATE2 BAD vtmi: GATE2 BAD

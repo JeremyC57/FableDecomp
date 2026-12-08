@@ -1,0 +1,11 @@
+# Census validity at main HEAD (2026-12-08T00:01Z): /home/user/FableDecomp (read-only diff -rq / cmp) v wt_DEF53.
+# Delta: 2 headers (engine/CAIStateGroup_PerformAction.h, engine/CAIStateGroup_ScriptingBase.h), 11 sources (9 changed, 2 new) and 4 tests,
+# all BEH-lane CAIStateGroup / MicroThread rows; none names CActionParam / NUISystem_CComponent / NUISystem_CClickable, none includes a
+# header in the include closures of the 9 family headers, and neither changed header is in those closures. Table deltas
+# (self_symbols 18 lines, reloc_bindings 11, auto-re-candidates, descriptive_names; build_candidates.ps1 differs in line endings (CRLF v LF)
+#  and, parsed, in 4 BEH entries 008FE95B / 00902021 / 00935160 / 009D8690): 0 lines name a family symbol,
+# a family self address or a run row. T3_PORT_QUEUE.tsv identical. Every run row's source and test identical. So the 845-source census
+# and the simulated pk hold at main HEAD unchanged.
+# Q51-1 extension rule: a later landing extends this census by (1) recompiling every new catalog source whose closure reaches one of the 9
+# family headers or that names CActionParam (closure.py over the five trees, as here), and (2) recompiling every census source whose own
+# text or closure headers changed since wt_DEF53 / this delta, then rerunning q3chain.py + the simulated pk on the changed objects.

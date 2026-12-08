@@ -78,9 +78,11 @@
 #define FABLE_RETAIL_CMENUENTRY_UNSELECTED_VISIBLE
 #define FABLE_RETAIL_CCLICKABLE_SHARED_ACTION
 #define FABLE_RETAIL_CACTIONPARAMSLONG
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF53: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CACTIONPARAMEBOOL
 #define FABLE_RETAIL_CACTIONPARAMEBOOL_INLINE_DTOR   // DEF51: the inline ~CActionParamEBOOL; this /Os TU's ??_GCActionParamEBOOL copy is retail's 0x0047CEF3 body
 #define FABLE_RETAIL_CACTIONPARAMSTATE
+#define FABLE_RETAIL_CACTIONPARAMSTATE_INLINE_DTOR   // DEF53: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CACTIONPARAMCCOUNTEDPOINTER
 #include "stlport/fable_containers.h"
 #include "engine/ETCInterfaceType.h"

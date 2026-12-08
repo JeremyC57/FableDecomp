@@ -1,0 +1,1 @@
+nf383	0x0056AD40	port	NF383 n6: CTCBoastUI::Activate carries a local 53-byte ~CCountedPointer<CList> body; retail has the 5-byte thunk at 0x00429D8E: opt into FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY when next touched

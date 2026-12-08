@@ -1,0 +1,6 @@
+0047ce87 NEQ->EQ 0 EQ->NEQ 0 other 5 | up: 
+   ??0CActionParamState@NUISystem@@QAE@K@Z -->NOADDR
+   ??_GCActionParam@NUISystem@@UAEPAXI@Z -->EQ
+   ??1CActionParam@NUISystem@@UAE@XZ -->NOADDR
+   ??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z -->NOADDR
+   ??0CActionParam@@QAE@XZ NOADDR->-

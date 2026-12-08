@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0041c8c5	ACCEPT	??_GCActionParam@@UAEPAXI@Z	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	respell (FableWin, one PDB; RTTI slot 0 of ??_7CActionParamULONG@NUISystem@@6B@ 0x0122F844) + port onto engine/NUISystem_CActionParamULONG.h with the existing FABLE_RETAIL_CACTIONPARAMULONG_INLINE_DTOR; strict RELOCATION_MATCH PASS (HEAD LEAF_MISMATCH)

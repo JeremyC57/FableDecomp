@@ -1,0 +1,5 @@
+SAME 248
+LOST	34924609c4dc	-	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+LOST	34924609c4dc	-	??1?$CCountedPointer@VCComponent@NUISystem@@@@QAE@XZ
+LOST	34924609c4dc	-	??1?$CCountedPointer@VCList@NUISystem@@@@QAE@XZ
+DIFF	963d601d330e	98b323c06680	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z

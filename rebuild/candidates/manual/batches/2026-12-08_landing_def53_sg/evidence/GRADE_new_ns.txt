@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0047e196   RELOCATION_MATCH PASS   SaveGame
+
+WINS: 1
+  0047e196 RELOCATION_MATCH CTCInGameMenu::?SaveGame@CTCInGameMenu@@QAEXJ@Z
+EXIT 0

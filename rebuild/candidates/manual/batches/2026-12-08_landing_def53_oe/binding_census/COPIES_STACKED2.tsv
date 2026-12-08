@@ -1,0 +1,161 @@
+object	symbol	bound_at	hash	leaf	leaf_found	leaf_relocs_vtX	vtX_slot_to_GX	leaf_vftables
+0047cef3	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z	y	y	y	??_7CActionParam
+0047cef3	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z	0047cef3	b74d9e1c349c	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z	y	n	y	??_7CActionParam
+0054a480	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	??_GCActionParamFloat@NUISystem@@UAEPAXI@Z	y	y	y	??_7CActionParam
+0054a480	??_GCActionParamFloat@NUISystem@@UAEPAXI@Z	0054a480	47f4026e5097	??_GCActionParamFloat@NUISystem@@UAEPAXI@Z	y	n	y	??_7CActionParam
+0056ad40	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?Activate@CTCBoastUI@@QAEXXZ	y	n	y	??_7CActionParamSLONG
+0056ad40	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	47f4026e5097	?Activate@CTCBoastUI@@QAEXXZ	y	y	y	??_7CActionParamSLONG
+0055fec0	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ	y	n	y	??_7CActionParamString
+0055fec0	??_GCActionParamString@NUISystem@@UAEPAXI@Z	0054db10	2c549fd5cd4b	?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ	y	y	y	??_7CActionParamString
+004804de	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem	y	n	y	??_7CActionParamEBOOL ??_7CActionParamSLONG ??_7CActionParamULONG
+004804de	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG ??_7CActionParamULONG
+004804de	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG ??_7CActionParamULONG
+004804de	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z	0047cef3	b74d9e1c349c	?OpenInGameMenuPC@CTCInGameMenu@@QAEXPAVCComponent@NUISystem	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG ??_7CActionParamULONG
+004830a1	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?OpenInGameMenu@CTCInGameMenu@@QAEXXZ	y	n	y	??_7CActionParamEBOOL ??_7CActionParamSLONG ??_7CActionParamState
+004830a1	??_GCActionParamState@NUISystem@@UAEPAXI@Z	0047ce87	b74d9e1c349c	?OpenInGameMenu@CTCInGameMenu@@QAEXXZ	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG ??_7CActionParamState
+004830a1	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?OpenInGameMenu@CTCInGameMenu@@QAEXXZ	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG ??_7CActionParamState
+004830a1	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z	0047cef3	b74d9e1c349c	?OpenInGameMenu@CTCInGameMenu@@QAEXXZ	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG ??_7CActionParamState
+0047e196	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?SaveGame@CTCInGameMenu@@QAEXJ@Z	y	n	y	??_7CActionParamSLONG
+0047e196	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?SaveGame@CTCInGameMenu@@QAEXJ@Z	y	y	y	??_7CActionParamSLONG
+0047e651	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?VideoOptionsChanged@CTCInGameMenu@@QAEXXZ	y	n	y	??_7CActionParamSLONG
+0047e651	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?VideoOptionsChanged@CTCInGameMenu@@QAEXXZ	y	y	y	??_7CActionParamSLONG
+0047f30f	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?VideoOptionsNotAccepted@CTCInGameMenu@@QAEXXZ	y	n	y	??_7CActionParamSLONG
+0047f30f	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?VideoOptionsNotAccepted@CTCInGameMenu@@QAEXXZ	y	y	y	??_7CActionParamSLONG
+005f0dc5	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?AssignAbilityPC@CTCInventoryAbilities@@QAEXJKPAVCComponent@	y	n	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005f0dc5	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?AssignAbilityPC@CTCInventoryAbilities@@QAEXJKPAVCComponent@	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005f0dc5	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?AssignAbilityPC@CTCInventoryAbilities@@QAEXJKPAVCComponent@	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005f1526	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector	y	n	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005f1526	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005f1526	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005f1b10	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructPCMagicList@CTCInventoryAbilities@@QAEPAVCComponen	y	n	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005f1b10	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?ConstructPCMagicList@CTCInventoryAbilities@@QAEPAVCComponen	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005f1b10	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructPCMagicList@CTCInventoryAbilities@@QAEPAVCComponen	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005f519f	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructScreen@CTCInventoryAbilities@@UAEPAVCComponent@NUI	y	n	y	
+005f519f	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?ConstructScreen@CTCInventoryAbilities@@UAEPAVCComponent@NUI	y	n	y	
+005f519f	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructScreen@CTCInventoryAbilities@@UAEPAVCComponent@NUI	y	n	y	
+005eeff2	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?GetMagicListUIComponent@CTCInventoryAbilities@@QAEPAVCCompo	y	n	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005eeff2	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?GetMagicListUIComponent@CTCInventoryAbilities@@QAEPAVCCompo	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005eeff2	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?GetMagicListUIComponent@CTCInventoryAbilities@@QAEPAVCCompo	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005b6a66	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructClothingListPC@CTCInventoryClothing@@AAEPAVCCompon	y	n	y	??_7CActionParamSLONG
+005b6a66	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructClothingListPC@CTCInventoryClothing@@AAEPAVCCompon	y	y	y	??_7CActionParamSLONG
+005b70b8	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructClothingList@CTCInventoryClothing@@AAEPAVCComponen	y	n	y	??_7CActionParamSLONG
+005b70b8	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructClothingList@CTCInventoryClothing@@AAEPAVCComponen	y	y	y	??_7CActionParamSLONG
+005b8743	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructScreenPC@CTCInventoryClothing@@QAEPAVCComponent@NU	y	n	y	??_7CActionParamSLONG ??_7CActionParamState
+005b8743	??_GCActionParamState@NUISystem@@UAEPAXI@Z	0047ce87	b74d9e1c349c	?ConstructScreenPC@CTCInventoryClothing@@QAEPAVCComponent@NU	y	y	y	??_7CActionParamSLONG ??_7CActionParamState
+005b8743	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructScreenPC@CTCInventoryClothing@@QAEPAVCComponent@NU	y	y	y	??_7CActionParamSLONG ??_7CActionParamState
+005b76d1	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructScreen@CTCInventoryClothing@@UAEPAVCComponent@NUIS	y	n	y	??_7CActionParamSLONG ??_7CActionParamState
+005b76d1	??_GCActionParamState@NUISystem@@UAEPAXI@Z	0047ce87	b74d9e1c349c	?ConstructScreen@CTCInventoryClothing@@UAEPAVCComponent@NUIS	y	y	y	??_7CActionParamSLONG ??_7CActionParamState
+005b76d1	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructScreen@CTCInventoryClothing@@UAEPAVCComponent@NUIS	y	y	y	??_7CActionParamSLONG ??_7CActionParamState
+00571280	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?AddAbilityToListPC@CTCInventoryExperience@@AAEXPAVCComponen	y	n	y	??_7CActionParamSLONG
+00571280	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?AddAbilityToListPC@CTCInventoryExperience@@AAEXPAVCComponen	y	y	y	??_7CActionParamSLONG
+00570332	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?AddAbilityToList@CTCInventoryExperience@@AAEXW4EHeroAbility	y	n	y	??_7CActionParamSLONG
+00570332	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?AddAbilityToList@CTCInventoryExperience@@AAEXW4EHeroAbility	y	y	y	??_7CActionParamSLONG
+00573792	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?AddStatToListPC@CTCInventoryExperience@@AAEXPAVCComponent@N	y	n	y	??_7CActionParamSLONG
+00573792	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?AddStatToListPC@CTCInventoryExperience@@AAEXPAVCComponent@N	y	y	y	??_7CActionParamSLONG
+005729d8	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?AddStatToList@CTCInventoryExperience@@AAEXW4EHeroTrainableS	y	n	y	??_7CActionParamSLONG
+005729d8	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?AddStatToList@CTCInventoryExperience@@AAEXW4EHeroTrainableS	y	y	y	??_7CActionParamSLONG
+005759bf	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructCategoryStrengthPC@CTCInventoryExperience@@AAEXPAV	y	n	y	??_7CActionParamSLONG
+005759bf	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructCategoryStrengthPC@CTCInventoryExperience@@AAEXPAV	y	y	y	??_7CActionParamSLONG
+00574885	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructCategoryStrength@CTCInventoryExperience@@AAEXPAVCL	y	n	y	??_7CActionParamSLONG
+00574885	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructCategoryStrength@CTCInventoryExperience@@AAEXPAVCL	y	y	y	??_7CActionParamSLONG
+00577ac0	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?OpenInventoryInternalPC@CTCInventoryExperience@@UAEX_N@Z	y	n	y	??_7CActionParamSLONG
+00577ac0	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	47f4026e5097	?OpenInventoryInternalPC@CTCInventoryExperience@@UAEX_N@Z	y	y	y	??_7CActionParamSLONG
+006096e0	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?ConstructLogbookListPC@CTCInventoryMap@@QAEPAVCComponent@NU	y	n	y	??_7CActionParamULONG
+006096e0	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	47f4026e5097	?ConstructLogbookListPC@CTCInventoryMap@@QAEPAVCComponent@NU	y	y	y	??_7CActionParamULONG
+00601310	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?ConstructQuestsScreenPC@CTCInventoryMap@@QAEPAVCComponent@N	y	n	y	??_7CActionParamULONG
+00601310	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	47f4026e5097	?ConstructQuestsScreenPC@CTCInventoryMap@@QAEPAVCComponent@N	y	y	y	??_7CActionParamULONG
+005d7081	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructExperienceListPC@CTCInventoryStats@@UAEPAVCCompone	y	n	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005d7081	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?ConstructExperienceListPC@CTCInventoryStats@@UAEPAVCCompone	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005d7081	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructExperienceListPC@CTCInventoryStats@@UAEPAVCCompone	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005d6748	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructExperienceList@CTCInventoryStats@@UAEPAVCComponent	y	n	y	??_7CActionParamState
+005d6748	??_GCActionParamState@NUISystem@@UAEPAXI@Z	0047ce87	b74d9e1c349c	?ConstructExperienceList@CTCInventoryStats@@UAEPAVCComponent	y	y	y	??_7CActionParamState
+005d1f0c	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCCompon	y	n	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005d1f0c	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCCompon	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005d1f0c	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCCompon	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+005ce0e6	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponen	y	n	y	??_7CActionParamState
+005ce0e6	??_GCActionParamState@NUISystem@@UAEPAXI@Z	0047ce87	b74d9e1c349c	?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponen	y	y	y	??_7CActionParamState
+005cd6b7	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@	y	n	y	
+005cd6b7	??_GCActionParamState@NUISystem@@UAEPAXI@Z	0047ce87	b74d9e1c349c	?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@	y	n	y	
+005a6ca1	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?AddBuyItemToListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NU	y	n	y	??_7CActionParamSLONG
+005a6ca1	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	47f4026e5097	?AddBuyItemToListPC@CTCInventoryTrade@@QAE_NPAVCComponent@NU	y	y	y	??_7CActionParamSLONG
+0059fee3	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?AddBuyItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISyst	y	n	y	??_7CActionParamSLONG
+0059fee3	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?AddBuyItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISyst	y	y	y	??_7CActionParamSLONG
+0059f51e	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?AddSellItemToListPC@CTCInventoryTrade@@QAE_NPAVCComponent@N	y	n	y	??_7CActionParamSLONG
+0059f51e	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?AddSellItemToListPC@CTCInventoryTrade@@QAE_NPAVCComponent@N	y	y	y	??_7CActionParamSLONG
+0059ed42	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?AddSellItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISys	y	n	y	??_7CActionParamSLONG
+0059ed42	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?AddSellItemToList@CTCInventoryTrade@@QAE_NJJPAVCList@NUISys	y	y	y	??_7CActionParamSLONG
+0059d270	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?AddWantedItemToListPC@CTCInventoryTrade@@QAEXPAVCComponent@	y	n	y	??_7CActionParamSLONG
+0059d270	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?AddWantedItemToListPC@CTCInventoryTrade@@QAEXPAVCComponent@	y	y	y	??_7CActionParamSLONG
+0059cb90	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?AddWantedItemToList@CTCInventoryTrade@@QAEXJPAVCList@NUISys	y	n	y	??_7CActionParamSLONG
+0059cb90	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?AddWantedItemToList@CTCInventoryTrade@@QAEXJPAVCList@NUISys	y	y	y	??_7CActionParamSLONG
+005a79e6	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructBuyActionsListPC@CTCInventoryTrade@@QAE_NPAVCCompo	y	n	y	??_7CActionParamULONG
+005a79e6	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?ConstructBuyActionsListPC@CTCInventoryTrade@@QAE_NPAVCCompo	y	y	y	??_7CActionParamULONG
+005a3e47	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructBuyActionsList@CTCInventoryTrade@@QAE_NPAVCCompone	y	n	y	??_7CActionParamULONG
+005a3e47	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?ConstructBuyActionsList@CTCInventoryTrade@@QAE_NPAVCCompone	y	y	y	??_7CActionParamULONG
+005a731f	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructSellActionsListPC@CTCInventoryTrade@@QAE_NPAVCComp	y	n	y	??_7CActionParamULONG
+005a731f	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?ConstructSellActionsListPC@CTCInventoryTrade@@QAE_NPAVCComp	y	y	y	??_7CActionParamULONG
+005a45f6	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructSellActionsList@CTCInventoryTrade@@QAE_NPAVCCompon	y	n	y	??_7CActionParamULONG
+005a45f6	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?ConstructSellActionsList@CTCInventoryTrade@@QAE_NPAVCCompon	y	y	y	??_7CActionParamULONG
+005c5f11	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructAugEntryPC@CTCInventoryWeapons@@QAE?AV?$CCountedPo	y	n	y	??_7CActionParamULONG
+005c5f11	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?ConstructAugEntryPC@CTCInventoryWeapons@@QAE?AV?$CCountedPo	y	y	y	??_7CActionParamULONG
+005c574e	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructAugEntry@CTCInventoryWeapons@@QAE?AV?$CCountedPoin	y	n	y	??_7CActionParamULONG
+005c574e	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?ConstructAugEntry@CTCInventoryWeapons@@QAE?AV?$CCountedPoin	y	y	y	??_7CActionParamULONG
+005c47d5	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?FinalConstructWeaponItemEntriesPC@CTCInventoryWeapons@@AAEX	y	n	y	??_7CActionParamEBOOL ??_7CActionParamSLONG
+005c47d5	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?FinalConstructWeaponItemEntriesPC@CTCInventoryWeapons@@AAEX	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG
+005c47d5	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z	0047cef3	b74d9e1c349c	?FinalConstructWeaponItemEntriesPC@CTCInventoryWeapons@@AAEX	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG
+005c3e91	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?FinalConstructWeaponItemEntries@CTCInventoryWeapons@@AAEXAA	y	n	y	??_7CActionParamEBOOL ??_7CActionParamSLONG
+005c3e91	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?FinalConstructWeaponItemEntries@CTCInventoryWeapons@@AAEXAA	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG
+005c3e91	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z	0047cef3	b74d9e1c349c	?FinalConstructWeaponItemEntries@CTCInventoryWeapons@@AAEXAA	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG
+00584b86	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@	y	n	y	??_7CActionParamSLONG ??_7CActionParamULONG
+00584b86	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+00584b86	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?AssignThingPC@CTCInventory@@QAEXJKPAVCComponent@NUISystem@@	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+0058e208	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructItemEntryPC@CTCInventory@@QAEXJJPAVCList@NUISystem	y	n	y	??_7CActionParamSLONG ??_7CActionParamULONG
+0058e208	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?ConstructItemEntryPC@CTCInventory@@QAEXJJPAVCList@NUISystem	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+0058e208	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructItemEntryPC@CTCInventory@@QAEXJJPAVCList@NUISystem	y	y	y	??_7CActionParamSLONG ??_7CActionParamULONG
+0058a0c7	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructItemEntry@CTCInventory@@QAEXJJPAVCList@NUISystem@@	y	n	y	??_7CActionParamSLONG
+0058a0c7	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructItemEntry@CTCInventory@@QAEXJJPAVCList@NUISystem@@	y	y	y	??_7CActionParamSLONG
+0058315b	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISy	y	n	y	??_7CActionParamSLONG
+0058315b	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructStyleEntryPC@CTCInventory@@QAEXPAVCComponent@NUISy	y	y	y	??_7CActionParamSLONG
+00582ace	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?ConstructStyleEntry@CTCInventory@@QAEXPAVCComponent@NUISyst	y	n	y	??_7CActionParamSLONG
+00582ace	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?ConstructStyleEntry@CTCInventory@@QAEXPAVCComponent@NUISyst	y	y	y	??_7CActionParamSLONG
+0058578b	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?OpenInventory@CTCInventory@@UAEXXZ	y	n	y	??_7CActionParamSLONG ??_7CActionParamState
+0058578b	??_GCActionParamState@NUISystem@@UAEPAXI@Z	0047ce87	b74d9e1c349c	?OpenInventory@CTCInventory@@UAEXXZ	y	y	y	??_7CActionParamSLONG ??_7CActionParamState
+0058578b	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?OpenInventory@CTCInventory@@UAEXXZ	y	y	y	??_7CActionParamSLONG ??_7CActionParamState
+0058807d	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?OpenPCInventoryMenu@CTCInventory@@QAEXXZ	y	n	y	??_7CActionParamSLONG
+0058807d	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?OpenPCInventoryMenu@CTCInventory@@QAEXXZ	y	y	y	??_7CActionParamSLONG
+0058af10	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?OpenPCOptionsMenu@CTCInventory@@QAEXXZ	y	n	y	??_7CActionParamEBOOL ??_7CActionParamSLONG ??_7CActionParamULONG
+0058af10	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?OpenPCOptionsMenu@CTCInventory@@QAEXXZ	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG ??_7CActionParamULONG
+0058af10	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?OpenPCOptionsMenu@CTCInventory@@QAEXXZ	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG ??_7CActionParamULONG
+0058af10	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z	0047cef3	b74d9e1c349c	?OpenPCOptionsMenu@CTCInventory@@QAEXXZ	y	y	y	??_7CActionParamEBOOL ??_7CActionParamSLONG ??_7CActionParamULONG
+00628000	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?Activate@CTCQuickAccessMenu@@QAEXXZ	y	n	y	
+00628000	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	47f4026e5097	?Activate@CTCQuickAccessMenu@@QAEXXZ	y	n	y	
+00626110	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$map@JJU?$les	y	n	y	??_7CActionParamSLONG
+00626110	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	47f4026e5097	?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$map@JJU?$les	y	y	y	??_7CActionParamSLONG
+00626750	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$vector@U?$pa	y	n	y	??_7CActionParamSLONG
+00626750	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	47f4026e5097	?ContructItemLists@CTCQuickAccessMenu@@AAEXAAV?$vector@U?$pa	y	y	y	??_7CActionParamSLONG
+00627be0	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@N	y	n	y	
+00627be0	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	47f4026e5097	?GetExpressionsListUI@CTCQuickAccessMenu@@AAEPAVCComponent@N	y	n	y	
+00625af0	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?GetMagicListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISyst	y	n	y	??_7CActionParamSLONG
+00625af0	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	b74d9e1c349c	?GetMagicListUI@CTCQuickAccessMenu@@AAEPAVCComponent@NUISyst	y	y	y	??_7CActionParamSLONG
+00485524	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	??_G?$CActionParamCCountedPointer@VCComponent@NUISystem@@@NU	y	y	y	??_7?$CActionParamCCountedPointer@VCComponent@NUISystem@@ ??_7CActionParam
+004854df	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	??0?$CActionParamCCountedPointer@VCComponent@NUISystem@@@NUI	y	n	y	??_7?$CActionParamCCountedPointer@VCComponent@NUISystem@@
+0054db10	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	??_GCActionParamString@NUISystem@@UAEPAXI@Z	y	y	y	??_7CActionParam ??_7CActionParamString
+0054db10	??_GCActionParamString@NUISystem@@UAEPAXI@Z	0054db10	6e464762a740	??_GCActionParamString@NUISystem@@UAEPAXI@Z	y	y	y	??_7CActionParam ??_7CActionParamString
+0055b040	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?GetDataFromDef@CClickable@NUISystem@@QAEXXZ	y	n	y	??_7CActionParamString
+0055b040	??_GCActionParamString@NUISystem@@UAEPAXI@Z	0054db10	2c549fd5cd4b	?GetDataFromDef@CClickable@NUISystem@@QAEXXZ	y	y	y	??_7CActionParamString
+00532d90	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	??1CComponent@NUISystem@@UAE@XZ	y	y	y	??_7CActionParam ??_7CComponent@NUISystem@@6BCActionParam@1@@ ??_7CComponent@NUISystem@@6BCObserver@1@@ ??_7CComponent@NUISystem@@6BCUIInterface@1@@ ??_7CObserver ??_7CUIInterface
+005334a0	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	??0CComponent@NUISystem@@QAE@J@Z	y	y	y	??_7CActionParam ??_7CComponent@NUISystem@@6BCActionParam@1@@ ??_7CComponent@NUISystem@@6BCObserver@1@@ ??_7CComponent@NUISystem@@6BCUIInterface@1@@ ??_7CUIInterface
+00533720	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	??0CComponent@NUISystem@@QAE@ABV01@@Z	y	y	y	??_7CActionParam ??_7CComponent@NUISystem@@6BCActionParam@1@@ ??_7CComponent@NUISystem@@6BCObserver@1@@ ??_7CComponent@NUISystem@@6BCUIInterface@1@@ ??_7CUIInterface
+00535ab0	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	??_ECComponent@NUISystem@@W3AEPAXI@Z	y	n	y	
+00535ac0	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	??_ECComponent@NUISystem@@WBI@AEPAXI@Z	y	n	y	
+0054df50	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ	y	n	y	??_7CActionParamString
+0054df50	??_GCActionParamString@NUISystem@@UAEPAXI@Z	0054db10	f640192b8792	?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ	y	y	y	??_7CActionParamString
+0041dc9d	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	b74d9e1c349c	?AddActionsListenIgnoreOnList@CManager@NUISystem@@UAEXPAVCCo	y	n	y	??_7CActionParamULONG
+0041dc9d	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	b74d9e1c349c	?AddActionsListenIgnoreOnList@CManager@NUISystem@@UAEXPAVCCo	y	y	y	??_7CActionParamULONG
+0054b4b0	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?GetDataFromDef@CSlider@NUISystem@@QAEXXZ	y	n	y	??_7CActionParamFloat ??_7CActionParamSLONG
+0054b4b0	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	47f4026e5097	?GetDataFromDef@CSlider@NUISystem@@QAEXXZ	y	y	y	??_7CActionParamFloat ??_7CActionParamSLONG
+0054b4b0	??_GCActionParamFloat@NUISystem@@UAEPAXI@Z	0054a480	47f4026e5097	?GetDataFromDef@CSlider@NUISystem@@QAEXXZ	y	y	y	??_7CActionParamFloat ??_7CActionParamSLONG
+00544d20	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?ProcessEvent@CSpellContainerList@NUISystem@@UAEXW4EEvent@2@	y	n	y	
+00544d20	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	0041c8c5	47f4026e5097	?ProcessEvent@CSpellContainerList@NUISystem@@UAEXW4EEvent@2@	y	n	y	
+00549b20	??_GCActionParam@NUISystem@@UAEPAXI@Z	0041c88f	47f4026e5097	?GetDataFromDef@CTextSlider@NUISystem@@QAEXXZ	y	n	y	??_7CActionParamSLONG
+00549b20	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	0047cebd	47f4026e5097	?GetDataFromDef@CTextSlider@NUISystem@@QAEXXZ	y	y	y	??_7CActionParamSLONG

@@ -1,0 +1,9 @@
+0047ce87 SAME 0
+0047ce87 LOST	f028dbb9c91a	-	??0CActionParam@@QAE@XZ
+0047ce87 GAINED	-	dabd35602bc2	??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z
+0047ce87 GAINED	-	586a0f8a1765	??0CActionParamState@NUISystem@@QAE@K@Z
+0047ce87 GAINED	-	7a1848d9aabc	??1CActionParam@NUISystem@@UAE@XZ
+0047ce87 LOST	e889cb946d05	-	??_GCActionParam@@UAEPAXI@Z
+0047ce87 GAINED	-	b9fd5f6b4a9b	??_GCActionParam@NUISystem@@UAEPAXI@Z
+0047ce87 GAINED	-	b9fd5f6b4a9b	??_GCActionParamState@NUISystem@@UAEPAXI@Z
+0047ce87 DIFF	547f835843a4	9f28e9c5cff6	?MakeOne@@YAPAXXZ

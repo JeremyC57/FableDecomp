@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0047e196	ACCEPT	?SaveGame@CTCInGameMenu@@QAEXJ@Z	?SaveGame@CTCInGameMenu@@QAEXJ@Z	port (Q52-3): /O1 on the command line (was /O1 /Oy-), SaveGame keeps its frame pointer through the TU's own optimize("y", off), optimize("y", on) after it; + the SLONG inline-dtor opt-in; leaf unchanged; 4 NEQ -> EQ (both ??_G copies, ??0_List_iterator_base, placement new); RELOCATION_MATCH PASS ns + strict

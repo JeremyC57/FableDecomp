@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0047ce87	ACCEPT	??_GCActionParam@@UAEPAXI@Z	??_GCActionParamState@NUISystem@@UAEPAXI@Z	respell (Ego_d, one PDB; RTTI slot 0 of ??_7CActionParamState@NUISystem@@6B@ 0x012366EC) + port onto engine/NUISystem_CActionParamState.h with the existing FABLE_RETAIL_CACTIONPARAMSTATE_INLINE_DTOR; strict RELOCATION_MATCH PASS (HEAD LEAF_MISMATCH)

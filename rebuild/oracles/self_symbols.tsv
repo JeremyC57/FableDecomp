@@ -266,7 +266,7 @@ address	symbol	status	leaf_given
 0041c800	?_S_maximum@_Rb_tree_node_base@@SAPAU1@PAU1@@Z	MATCH	_S_maximum
 0041c820	?IsEquivalent@CP@@QBE_NPBU1@@Z	MATCH	IsEquivalent
 0041c830	?NotEqual@CP@@QBE_NPBU1@@Z	MATCH	??9?$pair@
-0041c8c5	??_GCActionParam@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+0041c8c5	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
 0041c965	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@HPAX@Z	MATCH	AddExclusiveObserver
 0041c972	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@HPAX@Z	MATCH	AddExclusiveObserver
 0041c994	?CObservable_AddExclusiveObserver@@YIXPAUCObservable@@PAX1@Z	MATCH	AddExclusiveObserver
@@ -1912,8 +1912,8 @@ address	symbol	status	leaf_given
 0047ccd0	?_M_insert_overflow@?$vector@VCQuestDesc@CHeroLogBook@@@std@@QAEXPAVCQuestDesc@CHeroLogBook@@ABV34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCQuestDesc@CHeroLogBook@@
 0047cde0	?push_back@?$vector@VCQuestDesc@CHeroLogBook@@@std@@QAEXABVCQuestDesc@CHeroLogBook@@@Z	RELOCATION_MATCH	push_back
 0047ce40	?fill@std@@YIXPAE0ABE@Z	MATCH	?fill@std@@
-0047ce87	??_GCActionParam@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-0047cebd	??_GCActionParam@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
+0047ce87	??_GCActionParamState@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamState@NUISystem@@UAEPAXI@Z
+0047cebd	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
 0047cef3	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamEBOOL@NUISystem@@UAEPAXI@Z
 0047cf3f	?TransferBinaryIn@?$CPersistTraits@VC3DVector@@@@QAEXPAVCMemoryDataInputStream@@PAVC3DVector@@@Z	RELOCATION_MATCH	TransferBinaryIn
 0047cfc2	?GetSoundVolume@CUserProfileManager@@QBEMXZ	MATCH	GetCameraSensitivity
@@ -29484,3 +29484,5 @@ address	symbol	status	leaf_given
 009d8690	?MicroThreadReturn@MicroThread@@YIXXZ	RELOCATION_MATCH	?MicroThreadReturn@MicroThread@@YIXXZ
 009352b0	?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ	RELOCATION_MATCH	?IsRunnable@CAIStateGroup_PerformAction@@UAE_NXZ
 00902021	?Alloc@CAIStateGroup_PerformAction@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_PerformAction@@SIPAVCAIStateGroupBase@@XZ
+0058578b	?OpenInventory@CTCInventory@@UAEXXZ	RELOCATION_MATCH	?OpenInventory@CTCInventory@@UAEXXZ
+0056ad40	?Activate@CTCBoastUI@@QAEXXZ	RELOCATION_MATCH	?Activate@CTCBoastUI@@QAEXXZ

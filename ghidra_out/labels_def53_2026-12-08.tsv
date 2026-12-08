@@ -1,0 +1,4 @@
+address	name	evidence
+0047ce87	NUISystem::CActionParamState::`scalar deleting destructor'	Landed self (one PDB: Ego_d), landing_def53_bs
+0041c8c5	NUISystem::CActionParamULONG::`scalar deleting destructor'	Landed self (one PDB: FableWin), landing_def53_bu
+0047cebd	NUISystem::CActionParamSLONG::`scalar deleting destructor'	Landed self (one PDB: FableWin), landing_def53_bl

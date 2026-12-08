@@ -1,0 +1,9 @@
+0047cebd SAME 0
+0047cebd LOST	f028dbb9c91a	-	??0CActionParam@@QAE@XZ
+0047cebd GAINED	-	dabd35602bc2	??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z
+0047cebd GAINED	-	9a76fbb7a23a	??0CActionParamSLONG@NUISystem@@QAE@J@Z
+0047cebd GAINED	-	7a1848d9aabc	??1CActionParam@NUISystem@@UAE@XZ
+0047cebd LOST	e889cb946d05	-	??_GCActionParam@@UAEPAXI@Z
+0047cebd GAINED	-	b9fd5f6b4a9b	??_GCActionParam@NUISystem@@UAEPAXI@Z
+0047cebd GAINED	-	b9fd5f6b4a9b	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+0047cebd DIFF	547f835843a4	a148df6af7e4	?MakeOne@@YAPAXXZ

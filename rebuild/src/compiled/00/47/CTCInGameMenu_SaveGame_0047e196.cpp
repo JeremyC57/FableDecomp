@@ -1,7 +1,10 @@
 // CTCInGameMenu::SaveGame -- manual save and confirmation UI.
 // Inline-budget: native00485DBC expands allocator::allocate; plain, /d2inlT80/100/120/180 and scoped inline_depth255 retain a call. Only this genuine primitive uses FABLE_FORCEINLINE; see ALLOCATOR_INLINE_LADDER.json.
 // Retail: 0x0047E196, full1211 bytes, thiscall, ret4; original locals/scopes from the actual donor procedure.
-// Flags: /O1 /Oy-
+// Flags: /O1
+// DEF53 (Q52-3): /Oy- left the command line; SaveGame keeps its frame pointer through the TU's own optimize("y", off) above it, and
+//   optimize("y", on) after it returns the TU to /O1, so the pick-any copies emitted at the end of the TU (??_GCActionParam /
+//   ??_GCActionParamSLONG, ??0_List_iterator_base, placement new) take retail's frame-omitted /Os form.
 // Worker validation: target plus seven called STLport bodies match independently; strict relocations audited.
 // Genuine helper profiles: frame-omitted fill_n/list insert/node creation precede (erase: owner row 0x00485468) the frame-pointer target.
 // No stand-in bodies or substitute method/class names. External engine/string/UI contracts remain declarations.
@@ -19,6 +22,7 @@
 #define FABLE_RETAIL_CYESNO
 #define FABLE_RETAIL_CYESNO_CALLBACKS
 #define FABLE_RETAIL_CACTIONPARAMSLONG
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF53: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCINGAMEMENU
 #define FABLE_RETAIL_CTCINGAMEMENU_SAVELOAD
@@ -190,3 +194,4 @@ void CTCInGameMenu::SaveGame(long index)
                                        CUIScreenUnitConverter::GetBackBufferHeight() * 0.5f - CManager::GetInstance()->GetUIScale().Y * 52.0f);
     m_pOKDialog->ChangePosition(pos, 0.0f, false);
 }
+#pragma optimize("y", on)   // DEF53 (Q52-3): back to the command line (/O1) for the copies emitted at the end of the TU

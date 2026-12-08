@@ -1,0 +1,2 @@
+0041c8c5 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0041c8c5 head vtgate2: GATE2 BAD vtmi: GATE2 BAD

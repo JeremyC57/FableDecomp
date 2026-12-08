@@ -1,0 +1,3 @@
+SAME 229
+DIFF	5fc065f7b528	b9fd5f6b4a9b	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+DIFF	f31ad8b74eb9	b9fd5f6b4a9b	??_GCActionParamState@NUISystem@@UAEPAXI@Z

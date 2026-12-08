@@ -1,0 +1,8 @@
+addr       parity           behav  name
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 0041c8c5.obj; graded the largest function
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 0041c8c5.obj; graded the largest function
+0041c8c5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  0041c8c5 RELOCATION_MATCH NUISystem::CActionParamULONG::ScalarDeletingDestructor
+EXIT 0

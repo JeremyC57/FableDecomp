@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0041c8c5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  0041c8c5 RELOCATION_MATCH NUISystem::CActionParamULONG::??_GCActionParamULONG@NUISystem@@UAEPAXI@Z

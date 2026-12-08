@@ -1,0 +1,6 @@
+addr       parity           behav  name
+0058578b   RELOCATION_MATCH PASS   OpenInventory
+
+WINS: 1
+  0058578b RELOCATION_MATCH CTCInventory::?OpenInventory@CTCInventory@@UAEXXZ
+EXIT 0

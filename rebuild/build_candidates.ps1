@@ -397393,7 +397393,7 @@ $catalog = @(
         Module = 'CTCInGameMenu'
         Source = '00/47/CTCInGameMenu_SaveGame_0047e196.cpp'
         TestSource = '00/47/CTCInGameMenu_SaveGame_0047e196_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /O1 /Oy-'
+        CompilerFlags = '/O2 /Oy /W3 /O1'
         PassPattern = '0047e196_TEST PASS'
     }
     [pscustomobject]@{

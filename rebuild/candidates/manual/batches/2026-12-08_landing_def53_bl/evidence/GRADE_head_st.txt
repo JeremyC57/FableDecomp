@@ -1,0 +1,6 @@
+addr       parity           behav  name
+  WARN leaf 'ScalarDeletingDestructor' matches no symbol in 0047cebd.obj; graded the largest function
+0047cebd   LEAF_MISMATCH(??_GCActionParam@@UAEPAXI@Z) PASS   `scalar deleting destructor'
+
+WINS: 0
+EXIT 0

@@ -1,0 +1,2 @@
+0047e196 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0047e196 head vtgate2: GATE2 BAD vtmi: GATE2 BAD

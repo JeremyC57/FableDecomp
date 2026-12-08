@@ -42,7 +42,9 @@
 #define FABLE_RETAIL_STLP_LIST
 #define FABLE_RETAIL_STLP_MAP
 #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY   // DEF53 (T3 nf383 n6, attempt 2): ~CCountedPointer declared only; the TU calls the COMDAT (retail 0x00429D8E for CList) and emits no local body
 #define FABLE_RETAIL_CACTIONPARAMSLONG
+#define FABLE_RETAIL_CACTIONPARAMSLONG_INLINE_DTOR_PASS27   // DEF53: the class's inline dtor (both PDBs: user-declared public virtual); this TU's ??_G copy expands it
 #define FABLE_RETAIL_CACTIONPARAMSTRING_CTOR
 #define FABLE_RETAIL_CMENUENTRY_ACTIONPARAMS
 #define FABLE_RETAIL_CTCQUICKACCESSMENU_DEACTIVATE

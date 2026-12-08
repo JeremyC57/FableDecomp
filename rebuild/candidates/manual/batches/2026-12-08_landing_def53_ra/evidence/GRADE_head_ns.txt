@@ -1,0 +1,14 @@
+addr       parity           behav  name
+0056ad40   WARN RELOC_NAME: ?ForceClearGui@CPlayerGui@@QAEXXZ -> 004382c0 labelled 'CPlayerGui::PrepareForLoad'
+0056ad40   WARN RELOC_NAME: ?size@?$list@VCBoast@CQuestManager@@V?$allocator@VCBoast@CQuestManager@@@std@@@std@@QBEIXZ -> 004b87d0 labelled 'CGuiControlTreePane::SortTreeRecursively'
+0056ad40   WARN RELOC_NAME: ??$?0PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@ABU?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@1@@Z -> 0056cb60 labelled '_unattributed::SPairLongCSecond_004b73a0'
+0056ad40   WARN RELOC_NAME: ??1?$pair@QAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@XZ -> 0056c840 labelled 'std::_Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap::CSymbolInfo>_>'
+0056ad40   WARN RELOC_NAME: ??1?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@XZ -> 0056c820 labelled 'std::_Dest_val<std::allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_>,std::pair<CCharString,CSymbolMap::CSymbolInfo>_>'
+0056ad40   WARN RELOC_NAME: ??$?0JV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@QAE@ABU?$pair@JV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@1@@Z -> 0056dab0 labelled '_unattributed::SPairLongCSecond_0056d490'
+0056ad40   WARN RELOC_NAME: ??1?$map@JV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$vector@PAVCMenuEntry@NUISystem@@V?$allocator@PAVCMenuEntry@NUISystem@@@std@@@std@@@std@@@2@@std@@QAE@XZ -> 0056e4e0 labelled 'CRetailTree_erase0056de50::~CRetailTree_erase0056de50'
+0056ad40   WARN RELOC_NAME: ?IsBlocking@CTCCombat@@QBE_NXZ -> 007331e0 labelled '_global::GetMember_byte0x63_007331e0'
+0056ad40   RELOCATION_MATCH PASS   Activate
+
+WINS: 1
+  0056ad40 RELOCATION_MATCH CTCBoastUI::?Activate@CTCBoastUI@@QAEXXZ
+EXIT 0
