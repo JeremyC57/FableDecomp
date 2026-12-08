@@ -4,7 +4,7 @@
 // Inferred: FableWin records all three quest functions inline in register_scripts.obj.
 // The original PhaseOne materializes the scripted handle. The necklace quest materializes CTimer.
 // Main is the in-class body of engine/CQ_BanditCampBossBattleScript.h (FABLE_RETAIL_CQ_BANDITCAMPBOSSBATTLESCRIPT_HOSTAGE_INLINE, EXTRA_RULES 2026-11-27 R1/R2: ctor + Alloc in the same opt-in, a helper takes Alloc's address).
-// Inferred: the PhaseOne / necklace scaffolding is byte-required as in the landed same-TU rows 0x00D0C410 / 0x00D09010 (without it: DIFFER(2168v2068), B12A run 15).
+// Debt (compile-order scaffolding, advisor 2026-12-08, owner delegated): the PhaseOne / necklace helpers (not the R2 Alloc-address helper) are as in the landed same-TU rows 0x00D0C410 / 0x00D09010; measured: without them DIFFER(2168v2068) (B12A run 15). Inferred from the 0x00DDD430 c2 traces, not traced on this row: they emulate retail's compile order (callees take the heuristic path); object mode strips them and regrades.
 #define FABLE_RETAIL_BANDIT_FORGER_TIMER_PASS31
 #define FABLE_RETAIL_EMPTY_SCRIPT_THING_CLEANUP_PASS31
 #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS

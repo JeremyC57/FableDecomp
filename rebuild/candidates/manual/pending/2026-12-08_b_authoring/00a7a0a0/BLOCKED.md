@@ -21,7 +21,7 @@ but the same TU (Ego_r lib_nav_quad_tree.obj: ctor index 92, SetUpRegions 104, L
   and the ctor text in the landed order (`: MostRecentSearchID(0)`, RegionID in the body).
 - Inert on the load placement (all 9 hunks): bracket `&(Regions.back())` (v5), literal `if (0) ; else for` (v6), CArray bounds
   dead arm (v8), ARM / no assert (v9 / v10), include orders (v11 / v12). List declared before pnode: worse (v7, 25).
-## Needs (coordinator / owner)
+## Needs (evidence; advisor 2026-12-08: no second ctor text, see EXTRA_RULES)
 Either an owner ruling on a different ctor text in this row (there is no evidenced one), or evidence that retail's SetUpRegions
 built its regions with a different inline (none in the Ego_r / FableWin / Ego_d name sets: the only CNavRegion ctor is ??0CNavRegion@@QAE@JJ@Z).
 If the row is ever reopened: check whether c2 can turn xor into or after CSE of the shifted map index (no probe here showed it).
