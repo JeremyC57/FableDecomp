@@ -1,0 +1,3 @@
+#!/bin/bash
+# cl1.sh <src> [overlay]: clang -fsyntax-only with the vc71 system headers
+clang++ -fsyntax-only -m32 -target i686-pc-windows-msvc -fms-extensions -fms-compatibility -fms-compatibility-version=13.10 -w -Wno-error=undefined-internal-type -isystem /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/wine/vc71rtm/include -I ${2:-/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentBEH66/emptyovl} -I /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_BEH66/rebuild/include "$1" 2>&1 | grep -E 'error:' | grep -v 'cannot be defined in any other translation unit' | head -${N:-6}

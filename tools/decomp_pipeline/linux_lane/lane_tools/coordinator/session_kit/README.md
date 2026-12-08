@@ -23,7 +23,8 @@ Run everything from the repo root (or set W=<repo>) after `source $S/wine/env.sh
 - `slotscreen.py SLOT_TABLE_CHANGES.tsv OUT_ok.tsv`: keeps a derived slot line only if its spelling has no other landed self / binding.
 - `ppid.py OVERLAY_DIR Header.h..`: preprocess identity of every landed includer (direct + one header level) with and without a header
   overlay: the Q53-3 includer proof for an add-only header opt-in.
-- `vtmi.py` / `vtnortti.py`: vtgate2 variants (MI vftable from its reloc_bindings line; no-RTTI fallback). Evidence only, never the gate.
+- `vtmi.py` / `vtnortti.py`: vtgate2 variants (MI vftable from its reloc_bindings line; no-RTTI fallback). vtgate2 stays the gate;
+  for a class with no RTTI (where vtgate2 reports BAD only for that reason) R56-1 accepts a clean vtnortti read instead (BEH66 nDC).
 - `t3_restore.py <L>`: puts back T3_PORT_QUEUE lines set aside in `<L>/aside.json` for a land (R47-2 / R58-2), byte-identical.
 - Known traps: land_check does not update catalog CompilerFlags (edit `rebuild/build_candidates.ps1` by hand, BOM kept); a full
   `build_data_vas.py` regen rewrites ~600 lines (apply only the landing's own); see `docs/pipeline/GOTCHAS.md`.

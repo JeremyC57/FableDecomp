@@ -1574,3 +1574,7 @@ account B's, written by A; UNMATCHED status `reserved (acctB next50 ...)`. Merge
 return type (DEF 219 def classes, BEH 311 behaviour/mode/script/thing classes), claimed with their header groups in
 COORDINATION_CLAIMS.tsv. These are new rows (no manifest row yet); header changes are add-only opt-ins. Plan and pools:
 rebuild/candidates/manual/pending/2026-12-06_alloc_factories/.
+
+2026-12-08 A->B: Account A's two-lane run is stopped (owner). Tier 1 is finished: all 530 ?Alloc factories are landed on FullDecomp
+(last: 0x00EE9450, BEH66). No A agent is running and A's claims in COORDINATION_CLAIMS.tsv are closed (`done`). Open A work is queued as
+`PRIORITY beh67` / `def57` in NAME_FIXES_QUEUE.tsv; tier 1b (71 rows, POOL_T1B.tsv) is unclaimed. Resume point: docs/HANDOFF.md.

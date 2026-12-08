@@ -7,6 +7,8 @@ Superseded inputs: `docs/journal/2026-09/{PLAN_pre-roadmap,BACKLOG_pre-roadmap,A
 
 ## Current focus (2026-09)
 
+- [x] 2026-12-08 Account A: tier 1 of the referenced queue is finished: all 530 `?Alloc` factories landed (BEH 311, DEF 219; plus 75 "other" rows), with 1,136 naming respells / ports along the way; agree_pdb 34,130. Journal `docs/journal/2026-12/2026-12-08_tier1_close_and_stop.md`.
+- [ ] 2026-12-08 Tier 1b: 71 of 183 rows unlanded (`pending/2026-12-06_alloc_factories/POOL_T1B.tsv`: quest scripts + 6 CWorld). Open naming lines `PRIORITY beh67` / `def57` (NAME_FIXES_QUEUE.tsv); held runs `held_beh66_uPS`, `held_def56_tb`.
 - [x] 2026-12-02 Account B graded the 50 closest parked rows and landed four. Forty-two additional primary bodies match and remain held. One address falls inside another function, and three still differ. [Results](../rebuild/candidates/manual/pending/2026-12-02_park50/RESULTS.tsv)
 
 - [x] 2026-11-03 Chunks 733-737 + landing rounds e-h + inline revisits 2-3: 46,554 / 49,564 (93.927%), 56.019% of function bytes; `// Revisit: inline-depth` rows 129 -> 65 (records `batches/2026-11-03_landing_e` .. `_landing_h`, `_inline_revisit2/3`; resume from `docs/HANDOFF.md`).

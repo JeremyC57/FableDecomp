@@ -1,5 +1,8 @@
 # Resume here (one page) — updated 2026-11-09 (lane path) / 2026-11-08 late (chunks 782-853 recorded; AUTHORING STOPPED by the user; chunk 854's four saved matches landed)
 
+**2026-12-08 (Account A): the two-lane run is STOPPED, tier 1 is finished. Resume point: the "STOPPED" bullet in the Account A 2026-12-06
+section below.**
+
 **Overarching plan:** `docs/PLAN.md` (every known function by pool, the parked residue classes with their cheapest fixes, the
 naming debt, the order of work). This session's details: `docs/journal/2026-11/2026-11-03_SESSION.md` and the 2026-11-03 lines
 of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the end of `docs/pipeline/GOTCHAS.md`. Agent rules:
@@ -11,6 +14,8 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 - **Round one landed:** BEH 50 + DEF 48 new rows, 77 add-only header opt-ins, 1,058 includers regraded PASS. Known functions 57,629 / 57,954;
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
+  If the container was reclaimed, that scratchpad is gone: rebuild the lane per `docs/BUILDING.md` ("Linux verification lane", "The RTM
+  compiler on the Linux lane"); the owner re-supplies the retail exe and the debug folder (PDBs). Agent tool kits: `lane_tools/agent_kits/`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
 - **Landed so far (2026-12-06):** 721 new tier-1 / 1b rows and 1,136 respells / ports (latest: DEF56's
   STLport tree destructor at 0x00593AC7 and the 20 made-up callers of 0x004292C0, tb held (agree_pdb 34,130); BEH66's last tier-1 row
@@ -121,7 +126,7 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   closed; BEH19's 0x00835AA0 CThingDeadCreature::CreateFromDef (rsC held for its
   binder cascade); DEF15's COpinionReactionManagerDef::Transfer
   nf311 binder port with its two TransferMap owners, six nf311 lines closed, `batches/2026-12-06_landing_def15_*`; before it BEH18's CThing
-  slot 15). Unlanded pool rows: BEH 57, tier-1b 71 (mostly quest scripts + 6 CWorld), other 1. Known functions 58,188 / 58,513; original catalog unchanged; agree_pdb 34,127. vtgate2 is `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
+  slot 15). Unlanded pool rows (2026-12-08): BEH 0, DEF 0, other 0, tier-1b 71 (mostly quest scripts + 6 CWorld). Known functions 58,251 / 58,576 genuine; original catalog unchanged (49,295 / 49,568); agree_pdb 34,130. vtgate2 is `coordinator/vtgate2.py`. Naming: today's new rows all track as agree_pdb; two descriptive names (0x013BAFF0 static,
   0x013B86E6 global). COMDAT identity proofs use `coordinator/symeq.py`.
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.

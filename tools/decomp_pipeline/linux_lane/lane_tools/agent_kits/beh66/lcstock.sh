@@ -1,0 +1,8 @@
+#!/bin/bash
+# lcstock.sh <run>: the stock land_check pre only (no git shim on PATH) -> <run>/logs/land_check_pre.log
+source /tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/agentBEH66/tools/env.sh
+export PATH=${PATH//$A\/nogit:/}
+R=$1; n=$(basename $R); cd $A; [ -d $R/HEADERS ] && export FABLE_HDR_OVERLAY=$R/HEADERS
+while [ -e $S/LANDING_IN_PROGRESS ]; do sleep 60; done
+rm -rf $A/lc/$n; timeout 1800 python3 -B $T/coordinator/land_check.py pre $R --claim BEH66 --work $A/lc/$n > $R/logs/land_check_pre.log 2>&1
+rm -rf $A/lc/$n/headwd; tail -1 $R/logs/land_check_pre.log | cut -c1-120

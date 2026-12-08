@@ -1,0 +1,8 @@
+#!/bin/sh
+# DEF56 shim (copied from DEF55): no git is run. Read-only answers from the worktree (clean at its HEAD, read-only):
+#   git show HEAD:<path>  -> the worktree file;  git ls-files <glob>  -> find -path <glob> (git pathspec `*` crosses `/`, as find's -path does).
+# Everything else exits 0 with no output.
+WT=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad/w23/wt_DEF56
+if [ "$1" = "show" ] && [ "${2#HEAD:}" != "$2" ]; then cat "$WT/${2#HEAD:}"; exit $?; fi
+if [ "$1" = "ls-files" ] && [ -n "$2" ]; then cd "$WT" && find "${2%%/*}" -path "$2" -type f | sort; exit 0; fi
+exit 0

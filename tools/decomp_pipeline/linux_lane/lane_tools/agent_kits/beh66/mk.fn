@@ -1,0 +1,13 @@
+mk () 
+{ 
+    python3 - $O $A/scratch/$1.cpp "$2" "$3" <<'E'
+import sys;o,d,a,b=sys.argv[1:5];s=open(o).read()
+i=s.index('void CThingManager::SaveThingsOnLevelReadyForUnloading'); j=s.index('void CThingManager::OnLevelsUnload')
+body=s[i:j]; assert a in body, a; body=body.replace(a,b); s=s[:i]+body+s[j:]; open(d,'w').write(s)
+E
+
+    ( cd $A
+    HOVL=$U/include bash tools/uprobe.sh $A/scratch/$1.cpp $A/scratch/$1.obj <(sed -n 2p $U/leaves.tsv) 2>&1 | tail -1;
+    source tools/env.sh;
+    echo "$1 outofline_push_refs=$(llvm-objdump -d -r scratch/$1.obj --disassemble-symbols='?SaveThingsOnLevelReadyForUnloading@CThingManager@@AAEXJ_NAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z' | grep -c 'push_back')" )
+}
