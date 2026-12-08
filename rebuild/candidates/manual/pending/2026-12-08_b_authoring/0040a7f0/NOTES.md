@@ -1,3 +1,18 @@
+# 0x0040A7F0 CUserProfileManager::ApplyVideoValues -- open (B12B run 9), best DIFFER(1939v1941), 4 grades total
+## Run 9 (2 grades)
+- v3 = v2 + FableWin's VC6 for-scope macro on all three mode loops (`if (0) ; else for`, FableWin xor ecx,ecx/je/jmp at 0x01883192 /
+  0x01883596 / 0x01883BD6): byte-identical to v2 (DIFFER(1939v1941) h115). Keep it (FableWin form) but it does not move c2 here.
+- v4 = v3 with `long refresh_rate;` declared right after `modes` (FableWin S_BPREL32 neighbours: modes -84, refresh_rate -88, min_size -96,
+  pdefaults -100, anti_aliasing_modes -120 in each of the three blocks; module 547 user_profile_manager.obj): identical h115. Negative.
+- Residue read (exp/v3.lst v dis_all.txt, tools/cmp.py): same statements, same calls. Retail frame 0x78 keeps refresh_rate in a frame
+  slot ([esp+14h]), pdefaults in ebx, edi = 0 for the whole function, mode.BitsPerPixel read late (`mov eax,[ecx]` after the X / Y
+  compares); retail's stack packing also overlaps block-2 temporaries (GetRenderTargetDimensions result, the 0xC6 key) with block-1
+  slots at [esp+18h]/[esp+1Ch]. Ours frame 0x7C: refresh_rate in ebx, pdefaults in ebp, edi reused for BitsPerPixel (re-zeroed after the
+  loop); options at +0x58 instead of +0x54. FableWin's loop body (0x01883228..0x01883296) is the same statement form as ours.
+- Untested next ideas: c2prio (lane_tools/c2probe/c2prio.py) on v3 for the zero-constant / refresh_rate / pdefaults priorities; a
+  CDisplayModeDesc copy that is not scalar-replaced (header copy-ctor form: FableWin calls ??0CDisplayModeDesc@@QAE@ABV0@@Z 0x0187A530);
+  whether `abs` should be FableWin's own `?abs@@YIJJ@Z` (FableWin 0x01882460, a fastcall wrapper of the CRT abs) as an inline overload.
+
 # 0x0040A7F0 CUserProfileManager::ApplyVideoValues -- open (B12B run 3), best DIFFER(1939v1941), 3 grades
 
 ## Run 3

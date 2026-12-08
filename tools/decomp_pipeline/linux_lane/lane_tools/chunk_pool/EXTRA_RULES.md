@@ -641,3 +641,12 @@ approximation, not a count).
 **Codex pass 30 claimed approvals (2026-11-28, advisor decision, owner delegated).** A claimed owner approval in a hand-back is
 checked, not trusted: each row is graded, and portability findings that reproduce at HEAD (inherited header asserts, `_stricmp`)
 do not block. Landed: 0x004014A0 (scaffolding comment), 0x005D9B90, 0x005933C8, the 3 particle units. Held: 0x00CBFB7D (DIFFER).
+
+## 2026-12-08 owner ruling: a row-head size pragma before a header block that resets optimize, re-issued after it
+Owner (2026-12-08), asked whether 0x0048E0A2 CSubtitleRenderer::DrawBox may land with its row-head `#pragma optimize("s", on)` before
+engine/CEnginePrimitive2DSprite.h (whose FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_BOX_OWNER_SPEED_PASS26 block ends with `optimize("", on)`)
+and the same pragma re-issued right after that include: "Accept as written". This narrows the 2026-11-20 clause ("must not carry a
+row-head optimize pragma before its include of the header"): such a pragma is allowed when the row re-issues its full row-head pragma set
+directly after the header, so nothing the reset cancels is lost. Say so on a `// Pragma (owner ruling 2026-12-08 ...)` line in the source.
+The three conditions of the 2026-11-20 rule still hold (only the scaffolded COMDAT changes; the owner row's own pragmas; the reset comment).
+First use: 0x0048E0A2 (batches/2026-12-08_landing_acctB_b12ab8).

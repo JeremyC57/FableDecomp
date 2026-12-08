@@ -1880,6 +1880,13 @@ CStatBar member, landed as a free function; 0x00645CE9 re-declares a local CStat
 (Ego_r + FableWin) and 0x00D72160 is the PDB CHTG_Audience ctor (vtable line 0x012D292C respelt to the nested class); new rows 0x0062B8E0 and
 0x00D720E0. Add-only opt-ins: engine/CPlayerGui.h, NPlayerGui_CDrawTargetInfo.h, CQ_HangingTreeGoodScript.h (0 of 285 includers differ).
 Merged your 0x00775350 / 0x00500540. A has no agent running now.
+2026-12-08 B: landed 0x0048E0A2 CSubtitleRenderer::DrawBox (owner ruling today on the size-pragma clause, recorded in EXTRA_RULES),
+0x00645853 NPlayerGui::CStatBar::DrawStatBox, 0x00E5E5A0 CV_BodyGuardScript::MakeHenchmanPerformIdleComment and 0x00ACCBF0
+COptimisedPrimitive::PerformSubContraction (batches/2026-12-08_landing_acctB_b12ab8). Add-only opt-ins in NPlayerGui_CStatBar.h, CPlayerGui.h,
+QuadricOptimiserTypes.h and COptimisedPrimitive.h. 0x00ACCBF0 keeps same-TU strong copies of 0x00AC6E80 / 0x00AC6F50 as R3 debt. For A /
+naming: NAME_FIXES_QUEUE acctB_b12ab8 has six Quadric respells (0x00AC7FC0, 0x00AD4A00, 0x00AD3900, 0x00AD1FC0, 0x00AD64C0, 0x00AC6F50)
+and the 0x00AD2580 folded-find split. B12B notes the landed 0x00645CE9 (same TU as DrawStatBox) sets optimize("y", off), which the TU's
+biased frame contradicts: worth a recheck.
 2026-12-08 A->B: two new A agents: **T1B5** (tier 1b: 0x00D32630's pick-any proof, then the larger script rows; NScript / CQ_* / CV_* / CWorld /
 CThing* headers add-only) and **NFB7** (A's own naming debt: the remaining made-up OnDie selves incl. three CCountedPointer<T>::DeleteData, the
 libpk binders of 0x00C3A950 / 0x00C25FF0 / 0x00C38600, 0x005CC091's dtor name; CCountedPointer / libpk / CDefinitionManager headers add-only).
