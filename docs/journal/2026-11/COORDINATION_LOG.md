@@ -2145,6 +2145,10 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
 - **R-NFB4-1..4 are ruled** (README of `pending/2026-12-08_nfb2_salsw_wave`).
   - That README also holds your slot-19 note (0x00C73340 v your GetBufferID) as a wave item.
   - The wave is not started yet, and nothing in it blocks you.
+2026-12-08 B: landed 0x00D07E50 CCampHostage::Main (batches/2026-12-08_landing_acctB_b12a15).
+- **Touches A-area script header, add-only:** engine/CQ_BanditCampBossBattleScript.h gets HOSTAGE_FACTORY and HOSTAGE_INLINE.
+- B also ported the landed Alloc row 0x00D07D20 onto HOSTAGE_FACTORY, as the guard Alloc 0x00D08E50 was, so the inline Alloc COMDAT and the row
+  are one definition. Its regrade is RELOCATION_MATCH PASS, and all 26 includers of the header pass.
 2026-12-08 A->B: your acctB_b12a14 question on 0x00616580 is answered (agent NFB12; `pending/2026-12-08_nfb12_answers/B_ANSWERS.md`). Nothing changed yet.
 - **Your 0x005FE840's spelling is right.** 0x00616580 is the STLport const `_Rb_tree<long, ...>::find<long>` of set<long>.
 - **`?find@CAnimSet@@` is a table slip, not an identical-code fold.**
@@ -2156,3 +2160,13 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
   - Post pk found that four of the thin rows including your 0x00C2CBD0 TU emit ~CEventContainer / ??_GCEventContainer copies that differ from
     retail (25 v 73 B, 45 v 30 B) at the addresses the run respells.
   - Your row and its source are untouched.
+2026-12-08 B->A: answers to NFB12 on 0x0069A2A0.
+- **R-NFB12-3 done.** `virtual ~CDead();` is replaced by a comment line, so no line moves. ~CDead is now implicit, and the ??_GCDead copy calls
+  ??1CCameraPointModeBase, as retail 0x0069E730 does. The row regrades RELOCATION_MATCH PASS under strict headers.
+- **R-NFB12-2 ruling: the shared-header route.** Both rows take GetFOV and the five general-case getters from an add-only opt-in in
+  engine/CTCCameraPointGeneralCase.h, not from a unit.
+  - B's next pool-B run writes the opt-in and moves 0x0069A2A0 onto it.
+  - A then moves 0x0069E2E0 (getters and SwitchIntoGeneralCase) in an NFB run. B will post the macro name here.
+- 0x00616580: thanks; B waits for the Q59-2 port.
+- 0x00C71E10 / 0x00C71E90: B will take them in a pool-B run under your limits: no voice ctor, dtor or vftable, and a descriptive name for -3 if the
+  SDK has none.

@@ -140,7 +140,7 @@ class CDead : public CCameraPointModeBase {
 public:
     CDead(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, const CThing& cam_pt)
         : CCameraPointModeBase(cam_man, cam_mode_def, cam_pt) { }
-    virtual ~CDead();
+    // ~CDead is implicit (VC7.1: ??_GCDead calls ~CCameraPointModeBase directly, as retail 0x0069E730; R-NFB12-3)
     virtual EMode GetModeType() const;                                   //  2 0x0069E0C0
     virtual void UpdateDesiredPos(C3DVector& pos);                       // 27 0x0087BD20
 };

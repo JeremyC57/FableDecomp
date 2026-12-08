@@ -412638,6 +412638,13 @@ $catalog = @(
         TestSource = '00/d4/NScriptCQGuildTrainingScript_RunTutorials_00d45dd0_test.cpp'
         PassPattern = '00d45dd0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d07e50'
+        Module = 'NScript::CQ_BanditCampBossBattleScript::CCampHostage'
+        Source = '00/d0/NScriptCQBanditCampBossBattleScriptCCampHostage_Main_00d07e50.cpp'
+        TestSource = '00/d0/NScriptCQBanditCampBossBattleScriptCCampHostage_Main_00d07e50_test.cpp'
+        PassPattern = '00d07e50_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
