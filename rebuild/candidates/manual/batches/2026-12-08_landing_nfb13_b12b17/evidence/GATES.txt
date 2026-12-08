@@ -1,0 +1,43 @@
+relsym: 5 objects, 0 problems, 0 vftables unbound at the retail address
+00ac20d0 new:  head: 
+00a90860 new:       7 NOADDR  head:       7 NOADDR 
+00a58720 new:       4 NOADDR  head:       4 NOADDR 
+  GAINED 00a58720 ??GC3DVector@@QBE?BV0@ABV0@@Z
+  GAINED 00a58720 ?Dot@C3DVector@@QBE?BMABV1@@Z
+00a5a910 new:       4 EQ      14 NOADDR  head:       2 EQ       3 NOADDR 
+  GAINED 00a5a910 ??$_Destroy@PAVC2DVector@@@std@@YAXPAVC2DVector@@0@Z
+  GAINED 00a5a910 ??$_Destroy@VC2DVector@@@std@@YAXPAVC2DVector@@@Z
+  GAINED 00a5a910 ??$__destroy@PAVC2DVector@@V1@@std@@YAXPAVC2DVector@@00@Z
+  GAINED 00a5a910 ??$__destroy_aux@PAVC2DVector@@@std@@YAXPAVC2DVector@@0ABU__false_type@0@@Z
+  GAINED 00a5a910 ??$__uninitialized_copy@PAVC2DVector@@PAV1@@std@@YAPAVC2DVector@@PAV1@00ABU__false_type@0@@Z
+  GAINED 00a5a910 ??$__uninitialized_fill_n@PAVC2DVector@@IV1@@std@@YAPAVC2DVector@@PAV1@IABV1@ABU__false_type@0@@Z
+  GAINED 00a5a910 ??$max@I@std@@YAABIABI0@Z
+  GAINED 00a5a910 ??0C2DVector@@QAE@ABV0@@Z
+  GAINED 00a5a910 ??0__false_type@std@@QAE@XZ
+  GAINED 00a5a910 ?_M_clear@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXXZ
+  GAINED 00a5a910 ?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@ABV3@ABU__false_type@2@I_N@Z
+  GAINED 00a5a910 ?_M_set@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@00@Z
+  GAINED 00a5a910 ?allocate@?$allocator@VC2DVector@@@std@@QAEPAVC2DVector@@IPBX@Z
+  GAINED 00a5a910 ?deallocate@?$allocator@VC2DVector@@@std@@QAEXPAVC2DVector@@I@Z
+  GAINED 00a5a910 ?size@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QBEIXZ
+0043a4d0 new:       5 EQ      22 NOADDR  head:       1 EQ       7 NOADDR 
+  GAINED 0043a4d0 ??$_Construct@VC2DVector@@V1@@std@@YAXPAVC2DVector@@ABV1@@Z
+  GAINED 0043a4d0 ??$_Destroy@PAVC2DVector@@@std@@YAXPAVC2DVector@@0@Z
+  GAINED 0043a4d0 ??$_Destroy@VC2DVector@@@std@@YAXPAVC2DVector@@@Z
+  GAINED 0043a4d0 ??$__copy@PAVC2DVector@@PAV1@H@std@@YIPAVC2DVector@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  GAINED 0043a4d0 ??$__copy_ptrs@PAVC2DVector@@PAV1@@std@@YAPAVC2DVector@@PAV1@00ABU__false_type@0@@Z
+  GAINED 0043a4d0 ??$__destroy@PAVC2DVector@@V1@@std@@YAXPAVC2DVector@@00@Z
+  GAINED 0043a4d0 ??$__destroy_aux@PAVC2DVector@@@std@@YAXPAVC2DVector@@0ABU__false_type@0@@Z
+  GAINED 0043a4d0 ??$__uninitialized_copy@PAVC2DVector@@PAV1@@std@@YAPAVC2DVector@@PAV1@00ABU__false_type@0@@Z
+  GAINED 0043a4d0 ??$__uninitialized_fill_n@PAVC2DVector@@IV1@@std@@YAPAVC2DVector@@PAV1@IABV1@ABU__false_type@0@@Z
+  GAINED 0043a4d0 ??$max@I@std@@YAABIABI0@Z
+  GAINED 0043a4d0 ??0C2DVector@@QAE@ABV0@@Z
+  GAINED 0043a4d0 ??0__false_type@std@@QAE@XZ
+  GAINED 0043a4d0 ??0bidirectional_iterator_tag@std@@QAE@XZ
+  GAINED 0043a4d0 ??0forward_iterator_tag@std@@QAE@XZ
+  GAINED 0043a4d0 ??0random_access_iterator_tag@std@@QAE@XZ
+  GAINED 0043a4d0 ?_M_clear@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXXZ
+  GAINED 0043a4d0 ?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@ABV3@ABU__false_type@2@I_N@Z
+  GAINED 0043a4d0 ?_M_set@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@00@Z
+  GAINED 0043a4d0 ?allocate@?$allocator@VC2DVector@@@std@@QAEPAVC2DVector@@IPBX@Z
+  GAINED 0043a4d0 ?begin@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEPAVC2DVector@@XZ

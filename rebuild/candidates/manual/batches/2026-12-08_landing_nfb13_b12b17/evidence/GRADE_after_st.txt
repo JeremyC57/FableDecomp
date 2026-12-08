@@ -1,0 +1,19 @@
+addr       parity           behav  name
+00ac20d0   MATCH            PASS   func_00ac20d0
+00a90860   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00a90860   WARN SHARED_HEADER_AVAILABLE C3DMeshPartitionElement (engine/C3DMeshPartitionElement.h)
+00a90860   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a90860   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00a90860   HEADER_POLICY    -      Sizeof
+00a58720   WARN STANDIN_LEAF ??RCTransformWorldCoordsToPlaneCoords@?A0x2e367d3d@@QBE?AVC2DVector@@ABVC3DVector@@@Z (catalog CProjectOntoPlane::operator(); names another function)
+00a58720   MATCH            PASS   operator()
+00a5a910   RELOCATION_MATCH PASS   operator=
+0043a4d0   WARN SHARED_HEADER_AVAILABLE CDrawGuildSeal (engine/NPlayerGui_CDrawGuildSeal.h)
+0043a4d0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0043a4d0   HEADER_POLICY    -      SetGuildSealLevelUpPos
+
+WINS: 3
+  00ac20d0 MATCH CThingFilter_IsValid::?Sizeof@CVertexBufferBase@@QBEKXZ
+  00a58720 MATCH CProjectOntoPlane::??RCTransformWorldCoordsToPlaneCoords@?A0x
+  00a5a910 RELOCATION_MATCH std::back_insert_iterator::??4?$back_insert_iterator@V?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@std@@QAEAAV01@ABVC2DVector@@@Z
+EXIT 0

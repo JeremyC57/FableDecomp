@@ -1,0 +1,2 @@
+source	address	unit	reason
+nf308	0x00AC20D0	port	binder 0x00a90860: Sizeof declared on the derived CVertexBufferWin32 for the CVertexBufferBase member: class port

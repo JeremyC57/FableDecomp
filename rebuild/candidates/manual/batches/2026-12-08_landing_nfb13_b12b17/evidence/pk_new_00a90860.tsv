@@ -1,0 +1,8 @@
+# leaf ?Sizeof@C3DPrimitive2@@QBEKXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetSizeof@@YAKABG@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$GetSizeof@VCDeviceIndependent@N3DPrimitive@@@@YAKABU?$scoped_ptr@VCDeviceIndependent@N3DPrimitive@@@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$GetSizeof@VCVertexBufferWin32@@@@YAKABU?$scoped_ptr@VCVertexBufferWin32@@@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$GetSizeof@VCIndexBuffer@@@@YAKABU?$scoped_ptr@VCIndexBuffer@@@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??$GetSizeof@VC3DMeshPartitionElement@@@@YAKABV?$CCountedPointer@VC3DMeshPartitionElement@@@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Size@?$CArray@G@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$GetSizeof@G@@YAKABV?$CArray@G@@@Z

@@ -1,0 +1,3 @@
+address	from	to	why
+00ac20d0	split_fixable	agree_pdb	self ?func_00ac20d0@CSlot4Owner_Retail -> ?Sizeof@CVertexBufferBase@@QBEKXZ (Ego_r + FableWin); the 0x00A90860 stand-in CVertexBufferWin32 line deleted
+004416e0	split_unknown	agree_std	0x00A5A910 / 0x0043A4D0 bind the owner STLport spelling; the two stand-in lines deleted

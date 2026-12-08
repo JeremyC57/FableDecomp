@@ -219297,7 +219297,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ac20d0'
-        Module = 'CThingFilter_IsValid'
+        Module = 'CVertexBufferBase'
         Source = '00/ac/CThingFilterIsValid_func00ac20d0_00ac20d0.cpp'
         TestSource = '00/ac/CThingFilterIsValid_func00ac20d0_00ac20d0_test.cpp'
         PassPattern = '00ac20d0_TEST PASS'
@@ -302025,7 +302025,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a58720'
-        Module = 'CProjectOntoPlane'
+        Module = '(anonymous namespace)::CTransformWorldCoordsToPlaneCoords'
         Source = '00/a5/CProjectOntoPlane_operator_00a58720.cpp'
         TestSource = '00/a5/CProjectOntoPlane_operator_00a58720_test.cpp'
         PassPattern = '00a58720_TEST PASS'

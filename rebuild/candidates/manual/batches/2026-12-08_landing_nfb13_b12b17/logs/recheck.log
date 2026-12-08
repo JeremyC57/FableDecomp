@@ -1,0 +1,19 @@
+addr       parity           behav  name
+0043a4d0   WARN SHARED_HEADER_AVAILABLE CDrawGuildSeal (engine/NPlayerGui_CDrawGuildSeal.h)
+0043a4d0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0043a4d0   RELOCATION_MATCH PASS   SetGuildSealLevelUpPos
+00a58720   MATCH            PASS   operator()
+00a5a910   RELOCATION_MATCH PASS   operator=
+00a90860   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00a90860   WARN SHARED_HEADER_AVAILABLE C3DMeshPartitionElement (engine/C3DMeshPartitionElement.h)
+00a90860   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a90860   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00a90860   RELOCATION_MATCH PASS   Sizeof
+00ac20d0   MATCH            PASS   Sizeof
+
+WINS: 5
+  0043a4d0 RELOCATION_MATCH CPlayerGui::SetGuildSealLevelUpPos
+  00a58720 MATCH (anonymous namespace)::CTransformWorldCoordsToPlaneCoords::??RCTransformWorldCoordsToPlaneCoords@?A0x
+  00a5a910 RELOCATION_MATCH std::back_insert_iterator::??4?$back_insert_iterator@V?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@std@@QAEAAV01@ABVC2DVector@@@Z
+  00a90860 RELOCATION_MATCH C3DPrimitive2::?Sizeof@C3DPrimitive2@@QBEKXZ
+  00ac20d0 MATCH CVertexBufferBase::?Sizeof@CVertexBufferBase@@QBEKXZ

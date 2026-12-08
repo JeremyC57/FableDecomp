@@ -563,7 +563,7 @@ address	symbol	status	leaf_given
 00439f20	?UpdateMorality@CPlayerGui@@AAEXXZ	RELOCATION_MATCH	?UpdateMorality@CPlayerGui@@AAEXXZ
 0043a080	?Update@CPlayerGui@@QAEX_N@Z	RELOCATION_MATCH	?Update@CPlayerGui@@QAEX_N@Z
 0043a380	?InitialActivate@CPlayerGui@@QAEXXZ	RELOCATION_MATCH	InitialActivate
-0043a4d0	?SetGuildSealLevelUpPos@CPlayerGui@@QAEXABVC2DVector@@@Z	RELOCATION_MATCH	SetGuildSealLevelUpPos
+0043a4d0	?SetGuildSealLevelUpPos@CPlayerGui@@QAEXABVC2DVector@@@Z	RELOCATION_MATCH	?SetGuildSealLevelUpPos@CPlayerGui@@QAEXABVC2DVector@@@Z
 0043b050	?DrawDebugSafeAreas@CPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@@Z	RELOCATION_MATCH	DrawDebugSafeAreas
 0043c3c0	?DestroyMembers@CObject_0043c3c0@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 0043c3f0	??0CStringOwner_0043c3f0@@QAE@XZ	RELOCATION_MATCH	CStringOwner_0043c3f0
@@ -19354,7 +19354,7 @@ address	symbol	status	leaf_given
 00a57bd0	?IntersectsWith@C2DLineF@@QAEHPBVC2DBoxF@@@Z	RELOCATION_MATCH	IntersectsWith
 00a57cc0	?GetDist@C2DLineF@@QBEMABVC2DBoxF@@PAM1PA_N@Z	RELOCATION_MATCH	GetDist
 00a586d0	?_Push_heap@@YIXPAMJJMUSFloatLess@@@Z	MATCH	_Push_heap
-00a58720	??RCProjectOntoPlane@@QBE?AVC2DVector@@ABVC3DVector@@@Z	MATCH	??RCProjectOntoPlane@@
+00a58720	??RCTransformWorldCoordsToPlaneCoords@?A0xe2c42d5f@@QBE?AVC2DVector@@ABVC3DVector@@@Z	MATCH	??RCTransformWorldCoordsToPlaneCoords@?A0x
 00a5a540	??$__unguarded_insertion_sort_aux@PAMMU?$less@M@std@@@std@@YIXPAM00U?$less@M@0@@Z	MATCH	??$__unguarded_insertion_sort_aux@PAMMU?$less@M@std@@@std@@
 00a5a580	?_Adjust_heap@@YIXPAMJJMUSFloatLess@@@Z	RELOCATION_MATCH	_Adjust_heap
 00a5a660	??$__make_heap@PAMU?$less@M@std@@MH@std@@YIXPAM0U?$less@M@0@0PAH@Z	RELOCATION_MATCH	??$__make_heap@
@@ -19362,7 +19362,7 @@ address	symbol	status	leaf_given
 00a5a7d0	??$sort_heap@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z	RELOCATION_MATCH	??$sort_heap@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z
 00a5a860	??$__insertion_sort@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z	RELOCATION_MATCH	??$__insertion_sort@PAMU?$less@M@std@@@std@@
 00a5a8a0	??$__partial_sort@PAMMU?$less@M@std@@@std@@YIXPAM000U?$less@M@0@@Z	RELOCATION_MATCH	??$__partial_sort@PAMMU?$less@M@std@@@std@@
-00a5a910	??4?$back_insert_iterator@V?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@std@@QAEAAV01@ABVC2DVector@@@Z	RELOCATION_MATCH	??4?$back_insert_iterator@
+00a5a910	??4?$back_insert_iterator@V?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@std@@QAEAAV01@ABVC2DVector@@@Z	RELOCATION_MATCH	??4?$back_insert_iterator@V?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@@std@@QAEAAV01@ABVC2DVector@@@Z
 00a5aaa0	??$__introsort_loop@PAMMHU?$less@M@std@@@std@@YIXPAM00HU?$less@M@0@@Z	RELOCATION_MATCH	??$__introsort_loop@PAMMHU?$less@M@std@@@std@@
 00a5aba0	?Sort_SElement4_00a5aba0@@YIXPAUSElement4@@0USCompare@@@Z	RELOCATION_MATCH	Sort_SElement4_00a5aba0
 00a5aca0	?InitialiseNavigationContainmentVolumes@CCachedVolumes@@QAEXABV?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@@Z	RELOCATION_MATCH	?InitialiseNavigationContainmentVolumes@CCachedVolumes@@QAEXABV?$CVectorMap@JV?$CCountedPointer@VCContainmentVolume@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCContainmentVolume@@@@@@@@@Z
@@ -20433,7 +20433,7 @@ address	symbol	status	leaf_given
 00ac1f60	?OnPostRelocation@CIndexBuffer@@QAEXXZ	MATCH	?OnPostRelocation@CIndexBuffer@@QAEXXZ
 00ac2010	??0CIndexBuffer@@QAE@KKW4EIndexBufferFormat@@W4EIndexBufferPool@@W4EPrimitiveType@@@Z	RELOCATION_MATCH	??0CIndexBuffer@@QAE@KKW4EIndexBufferFormat@@W4EIndexBufferPool@@W4EPrimitiveType@@@Z
 00ac20c0	?Run@T@@QAEXXZ	MATCH	??RCThingFilter_IsValid@
-00ac20d0	?func_00ac20d0@CSlot4Owner_Retail@@QAEXXZ	MATCH	func_00ac20d0
+00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	MATCH	?Sizeof@CVertexBufferBase@@QBEKXZ
 00ac20e0	?func_00ac20e0@CWordArrayOwner_Retail@@QBEJJ@Z	MATCH	func_00ac20e0
 00ac20f0	?func_00ac20f0@CDescriptorOwner_Retail@@QAEPAUSMprtDescriptor_Retail@@XZ	RELOCATION_MATCH	func_00ac20f0
 00ac2100	??1C3DMeshPartitionElement@@QAE@XZ	RELOCATION_MATCH	??1C3DMeshPartitionElement
@@ -29645,3 +29645,4 @@ address	symbol	status	leaf_given
 00c2cd90	??1?$PKCTRList@UCEvent@@@@UAE@XZ	RELOCATION_MATCH	??1?$PKCTRList@UCEvent@@@@UAE@XZ
 00c2d080	??_GCEventContainer@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventContainer@@UAEPAXI@Z
 00c2d0a0	??_GCEventScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventScript@@UAEPAXI@Z
+00a90860	?Sizeof@C3DPrimitive2@@QBEKXZ	RELOCATION_MATCH	?Sizeof@C3DPrimitive2@@QBEKXZ

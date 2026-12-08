@@ -1,0 +1,20 @@
+addr       parity           behav  name
+00ac20d0   LEAF_MISMATCH(?func_00ac20d0@CSlot4Owner_Retail@@QAEXXZ) PASS   func_00ac20d0
+00a90860   WARN SHARED_HEADER_AVAILABLE CVertexBufferWin32 (engine/CVertexBufferWin32.h)
+00a90860   WARN SHARED_HEADER_AVAILABLE CIndexBuffer (engine/CIndexBuffer.h)
+00a90860   WARN SHARED_HEADER_AVAILABLE C3DMeshPartitionElement (engine/C3DMeshPartitionElement.h)
+00a90860   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a90860   WARN SHARED_HEADER_AVAILABLE C3DPrimitive2 (engine/C3DPrimitive2.h)
+00a90860   HEADER_POLICY    -      Sizeof
+00a58720   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+00a58720   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a58720   HEADER_POLICY    -      operator()
+00a5a910   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00a5a910   HEADER_POLICY    -      operator=
+0043a4d0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0043a4d0   WARN SHARED_HEADER_AVAILABLE CDrawGuildSeal (engine/NPlayerGui_CDrawGuildSeal.h)
+0043a4d0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+0043a4d0   HEADER_POLICY    -      SetGuildSealLevelUpPos
+
+WINS: 0
+EXIT 0

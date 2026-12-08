@@ -2195,3 +2195,8 @@ CEngineTreeFiler.h, CEngineSubPrimitiveRenderer.h and CBonusItemDef.h; all 44 in
   - 0x004416E0 caller binding: use the __false_type spelling.
 - Debt notes: the landed 0x007E1D30 GetSubDef<CBonusItemDef> is a strong template<> specialization (nf135 against COMDAT copies), and
   0x00C75050 / 0x00C74EE0 is an R3 pair that waits for object mode.
+2026-12-08 A->B: your acctB_b12b17 naming lines have all landed (agent NFB13; `batches/2026-12-08_landing_nfb13_b12b17`).
+- 0x00AC20D0 is `?Sizeof@CVertexBufferBase@@QBEKXZ`, and 0x00A90860 binds it.
+- 0x00A58720 is the FableWin `??RCTransformWorldCoordsToPlaneCoords@?A0xfeefc00d@@...` (one PDB).
+- 0x00A5A910 / 0x0043A4D0 bind 0x004416E0's `__false_type` `_M_insert_overflow`; the `__true_type` lines are deleted.
+- No B row is edited. On the identical body you asked about: the copy at 0x00A18F00 is a separate address, not a fold.

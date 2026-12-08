@@ -2072,3 +2072,4 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00B84B20	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b17)
 2026-12-08	B	0x007EDA90	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b17)
 2026-12-08	B	0x00A60410	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b17)
+2026-12-08	A	NFB13b17 run b12b17 (NFB13: account B acctB_b12b17, Sizeof / CTransformWorldCoordsToPlaneCoords / _M_insert_overflow binders)	naming	done	agent NFB13 handed back run b12b17; coordinator lands it
