@@ -1,3 +1,19 @@
+# 0x00D886B0 CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath::Main -- next-session LANDING CANDIDATE (coordinator correction 2026-12-08)
+
+**Correction (advisor 2026-12-08, owner delegated).** R1 (2026-11-27) grants an in-class Main; it does not require one. Landed script
+Main rows are 680 out of class and 17 in class (source scan, 2026-12-08). So b0, an out-of-class Main with `/d2inlT30`, is an ordinary
+preference-2 flag row, not an object-mode hold.
+
+**Before landing:**
+- the class from the shared header engine/CQ_HeroSoulsNostroScript.h, through an add-only opt-in in place of b0's row-local re-declaration;
+- the smallest working T value (measured);
+- `// Flags:` and `// Inline-budget:` lines;
+- a self-contained test;
+- strict vland;
+- pick-any with both checkers.
+
+The text below is the run-17 hold, kept for its evidence.
+
 # 0x00D886B0 CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath::Main -- HELD (B12A run 17): compile-order residue; coordinator decision
 
 ## The match that exists, and why it is not landable as is

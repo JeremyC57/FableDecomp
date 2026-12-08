@@ -13,7 +13,9 @@ control: all 40 PASS (4 MATCH, 36 RELOCATION_MATCH; list in the commit record be
    finds the section identical: bytes, relocations (offset, type, symbol), characteristics 0x60501020, COMDAT selection 2. The agent's
    NOTES ("none found") predate this check.
 2. **No fix on record.** Every copy-EQ text moves the leaf: 1207, 1389, 1175 and 1477 bytes against 1293 (NOTES_00ae2e20.md).
-3. **Nothing else.** pk_all.py on the lander's object, with the leaf relocations mapped, finds no other leaf-referenced NEQ copy.
+3. **Nothing else.** Both checkers were run on the lander's object ($S/land/a17w/00/ae/00ae2e20/00ae2e20.obj, rerun 2026-12-08 at the advisor's
+   check): pk_all.py with the leaf relocations mapped, and pass26 pickany_vs_retail.py. Each finds exactly two NEQ copies, 0x00464ACE and
+   0x004292C0, and nothing else NEQ. pickany_vs_retail does not see the 0x00464ACE leaf reference that pk_all reports (leaf=y).
    `__destroy_aux<set<unsigned long>*>` is EQ at the grader's address 0x00AE76E0. Its ADDR_CONFLICT with the table's 0x0051AC70 is that
    address's wrong name, queued as a name fix.
 4. **Booked.** The source has the `// Pick-any:` line, and T3_PORT_QUEUE's nf340 0x00464ACE line now lists this row as an emitter.

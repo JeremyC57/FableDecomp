@@ -650,3 +650,24 @@ row-head optimize pragma before its include of the header"): such a pragma is al
 directly after the header, so nothing the reset cancels is lost. Say so on a `// Pragma (owner ruling 2026-12-08 ...)` line in the source.
 The three conditions of the 2026-11-20 rule still hold (only the scaffolded COMDAT changes; the owner row's own pragmas; the reset comment).
 First use: 0x0048E0A2 (batches/2026-12-08_landing_acctB_b12ab8).
+
+## 2026-12-08 advisor decisions (owner delegated: "for any open questions, ask fable advisor")
+**Compile-order scaffolding (PhaseOne / necklace helpers).** These are address-taking `Fidelity: scaffolding` helpers that make a one-row TU compile
+a quest callee before Main, so the callee takes c2's heuristic path as retail's did (B12A run 16 traces on 0x00DDD430).
+- **The rule.** The 2026-11-24 owner text ("not fixed with row devices") and R2's last sentence (a Main that matches only under the helper waits
+  for object mode) already cover them.
+- **New rows:** no new uses.
+- **The three landed rows** (0x00D07E50, 0x00D0C410, 0x00D09010) are debt at HEAD under the 2026-11-20 pattern, not backed out.
+  - Each carries a `// Debt (compile-order scaffolding ...)` line in place of its `byte-required` note (0x00D07E50 changed 2026-12-08,
+    regraded RELOCATION_MATCH).
+  - Object mode must strip these helpers and regrade: they perturb compile order inside a grouped register_scripts TU.
+  - Backing the rows out is the owner's choice.
+  - R2's Alloc-address helper (nf88 form) is not covered by this debt.
+
+**0x00A7A0A0 CNavQuadTree::SetUpRegions: no second CNavRegion ctor text.**
+- Retail ORs the region id at the three SetUpRegions expansions, while its out-of-line ctor 0x00A78680 and LoadFromFile's expansion XOR.
+- A row-local `|` ctor would give one address two bodies: a strong duplicate of landed 0x00A78680 that differs from it (R3, pick-any rule).
+- FableWin's `|` ctor is a later source.
+- The row stays BLOCKED, as "needs evidence" (not an owner ruling, not object mode).
+- The next probe is the call site: what feeds the ctor's two arguments at the three sites, against LoadFromFile's site, spelled with the landed
+  `^` text.
