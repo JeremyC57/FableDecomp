@@ -1,6 +1,6 @@
 # Full-decompilation coverage dashboard
 
-Generated: `2026-12-08T21:38:43+00:00`
+Generated: `2026-12-08T21:48:35+00:00`
 
 ## Landed reconstruction (live)
 
@@ -32,7 +32,7 @@ Every known function is placed by `docs/pipeline/LIBRARY_MAP.tsv` (its `category
 | Third-party vendor code | 817 | 818 | 99.878% | 184,137 | 99.878% |
 | VC7.1 toolchain (CRT, import thunks) | 440 | 443 | 99.323% | 6,374 | 98.531% |
 
-## Analysis and pipeline snapshot (`rebuild/manifest/status.json`, 2026-11-10)
+## Analysis and pipeline snapshot (`rebuild/manifest/status.json`, 2026-11-11)
 
 Written by `tools/bootstrap_rebuild_tree.py` (the Windows pipeline). The Linux lane does not refresh it, so the compile, parity and match rows below stop at that date; use the live table above for landing progress.
 
