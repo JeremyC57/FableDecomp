@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00616580   MATCH            PASS   find<long>
+0075d8b0   RELOCATION_MATCH PASS   IsCombatSplineValidForAnimAndThing
+0075c4f0   WARN STANDIN_LEAF ?IsCombatSpline@CTCCameraPointDefinitionBase@@QBE_NXZ (catalog CTCCameraPointScriptedSpline::IsCombatSpline; names another function)
+0075c4f0   RELOCATION_MATCH PASS   IsCombatSpline
+0085afd0   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+0085afd0   RELOCATION_MATCH PASS   operator()
+
+WINS: 4
+  00616580 MATCH CRetailTree_longkey::??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z
+  0075d8b0 RELOCATION_MATCH CTCCameraPointScriptedSpline::?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJABVCThing@@@Z
+  0075c4f0 RELOCATION_MATCH CTCCameraPointScriptedSpline::?IsCombatSpline@CTCCameraPointDefinitionBase@@QBE_NXZ
+  0085afd0 RELOCATION_MATCH CThingFilter_IsValidCombatSpline::??RCThingFilter_IsValidCombatSpline
+EXIT 0

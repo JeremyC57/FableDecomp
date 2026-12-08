@@ -153454,7 +153454,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00616580'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >'
         Source = '00/61/CRetailTreelongkey_find_00616580.cpp'
         TestSource = '00/61/CRetailTreelongkey_find_00616580_test.cpp'
         PassPattern = '00616580_TEST PASS'
@@ -218422,7 +218422,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0075c4f0'
-        Module = 'CTCCameraPointScriptedSpline'
+        Module = 'CTCCameraPointDefinitionBase'
         Source = '00/75/CTCCameraPointScriptedSpline_IsCombatSpline_0075c4f0.cpp'
         TestSource = '00/75/CTCCameraPointScriptedSpline_IsCombatSpline_0075c4f0_test.cpp'
         PassPattern = '0075c4f0_TEST PASS'

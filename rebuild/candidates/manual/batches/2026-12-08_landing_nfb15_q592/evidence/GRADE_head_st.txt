@@ -1,0 +1,14 @@
+addr       parity           behav  name
+  WARN leaf 'find<long>' matches no symbol in 00616580.obj; graded the largest function
+00616580   LEAF_MISMATCH(?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z) PASS   find<long>
+0075d8b0   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+0075d8b0   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+0075d8b0   HEADER_POLICY    -      IsCombatSplineValidForAnimAndThing
+0075c4f0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0075c4f0   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+0075c4f0   HEADER_POLICY    -      IsCombatSpline
+0085afd0   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+0085afd0   HEADER_POLICY    -      operator()
+
+WINS: 0
+EXIT 0

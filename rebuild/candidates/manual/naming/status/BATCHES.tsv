@@ -4053,7 +4053,7 @@ T3	-	CRetailVector_elem24	2	4		0046ffd0 005811f1
 T3	-	CRetailVector_poly0x34	2	4		00d34e80 00f273b0
 T3	-	CReverbProcessor	2	4		00c6a3d0 00c6a780
 T3	-	CSBAgents_00c62c70	2	3		00c62c70 012b938c
-T3	-	CSalSwBaseVoice	2	4	engine/CSalSwBaseVoice.h	00c5a9d0 00c5acb0
+T3	-	CSalSwBaseVoice	2	5	engine/CSalSwBaseVoice.h	00c5a9d0 00c5acb0
 T3	-	CScreenMessage	2	3		004380a0 004381b0
 T3	-	CScriptDefinitionManager	2	5	engine/CScriptDefinitionManager.h	00c331a0 00c3cec0
 T3	-	CScriptDefinitionManager_00c48220	2	3		00c48220 012b8034

@@ -11305,6 +11305,6 @@ line	tag	address	correct_symbol	status	other_spellings
 14466	acctB_b12b18	0143bdb0	?g_OpenAL@@3VCSalOpenAL@@A	partial	?g_AudioContext@@3UCAudioContext@@A
 14467	acctB_b12b18	00a56ff0	?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z	closed	
 14468	acctB_b12a17	0051ac70	??$__destroy_aux@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z	closed	
-14469	acctB_b12b19	005cc530	?GFRoundFloatNear@@YIMMJ@Z	open	RoundToDecimalPlaces
+14469	acctB_b12b19	005cc530	?GFRoundFloatNear@@YIMMJ@Z	closed	
 14470	acctB_b12b19	00615220	?size@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ	closed	
 14472	acctB_b12b19	00c5e220	?dsEnumDevices@@YGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	closed	

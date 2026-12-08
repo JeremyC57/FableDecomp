@@ -6441,7 +6441,7 @@ address	symbol	status	leaf_given
 00615750	??$GetPFirstThing@V?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@VCThing@@@CThingSearchToolsMethods@@QAE_NABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_InMap@@@@PAPAVCThing@@@Z	RELOCATION_MATCH	GetPFirstThing
 00615870	?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z	MATCH	find
 00615e10	?TransferIn@CPersistContext_TransferableVector@@UAEXPAVCPersistContext@@PAVCStringParser@@J@Z	RELOCATION_MATCH	TransferIn
-00616580	?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z	MATCH	find<long>
+00616580	??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z	MATCH	??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z
 006166e0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00616790	??0list_T_0x8_00616790@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_00616790@std@@
 006167f0	?StdList_InitEmpty_006167f0@@YIPAPAXPAPAXPAX1@Z	RELOCATION_MATCH	StdList_InitEmpty_006167f0
@@ -10275,7 +10275,7 @@ address	symbol	status	leaf_given
 0075bf20	?GetClassTypeName@CTCPhysicsRigidBody@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCPhysicsRigidBody@@UBE?AVCCharString@@XZ
 0075c020	?CTCPhysicsRigidBody_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsRigidBody@@HI@Z	RELOCATION_MATCH	`scalar deleting destructor'
 0075c210	?SetCoordSystem@CTCCameraPointDefinitionBase@@QAEXABVCThing@@@Z	RELOCATION_MATCH	SetCoordSystem
-0075c4f0	?IsCombatSpline@CTCCameraPointScriptedSpline@@QAE_NXZ	RELOCATION_MATCH	IsCombatSpline
+0075c4f0	?IsCombatSpline@CTCCameraPointDefinitionBase@@QBE_NXZ	RELOCATION_MATCH	?IsCombatSpline@CTCCameraPointDefinitionBase@@QBE_NXZ
 0075c530	?IsAngleValid@CTCCameraPointDefinitionBase@@ABE_NXZ	RELOCATION_MATCH	?IsAngleValid@CTCCameraPointDefinitionBase@@ABE_NXZ
 0075c670	?OnSerialise@CTCCameraPointDefinitionBase@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCCameraPointDefinitionBase@@UAEXAAVCPersistContext@@_N@Z
 0075c940	?IsLeafCriteriaMet@CTCCameraPointDefinitionBase@@UAE_NXZ	MATCH	IsLeafCriteriaMet
@@ -10290,7 +10290,7 @@ address	symbol	status	leaf_given
 0075d1c0	?OnSerialseLeaf@CTCCameraPointGeneralCase@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?OnSerialseLeaf@CTCCameraPointGeneralCase@@UAEXAAVCPersistContext@@@Z
 0075d2b0	?HasMessage@CTCCameraPointScriptedSpline@@QAE_NABVCCharString@@@Z	RELOCATION_MATCH	HasMessage
 0075d320	?OnSerialseLeaf@CTCCameraPointScripted@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	OnSerialseLeaf
-0075d8b0	?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QAE_NJPAVCThing@@@Z	RELOCATION_MATCH	IsCombatSplineValidForAnimAndThing
+0075d8b0	?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJABVCThing@@@Z	RELOCATION_MATCH	?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJABVCThing@@@Z
 0075d8f0	?IsLeafCriteriaMet@CTCCameraPointShapeActivationBase@@QAE_NXZ	RELOCATION_MATCH	IsLeafCriteriaMet
 0075daa0	?IsLeafCriteriaMet@CTCCameraPointBuilding@@UAE_NXZ	RELOCATION_MATCH	IsLeafCriteriaMet
 0075dc60	?GetActiveCameraPosition@CTCCameraPointTrack@@QBE?AVC3DVector@@XZ	RELOCATION_MATCH	?GetActiveCameraPosition@

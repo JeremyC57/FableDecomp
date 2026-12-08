@@ -1,0 +1,9 @@
+NOTE 00616580 named by this agent's own claim (NFB15 naming (PRIORITY nfb15: Q59-2 port...)
+NOTE 0075d8b0 named by this agent's own claim (NFB15 naming (PRIORITY nfb15: Q59-2 port...)
+NOTE 0075c4f0 named by this agent's own claim (NFB15 naming (PRIORITY nfb15: Q59-2 port...)
+NOTE 0085afd0 named by this agent's own claim (NFB15 naming (PRIORITY nfb15: Q59-2 port...)
+OK   holds(rows): no T3 line, live lock or open claim names any of the 4 rows (claim-line check left to the coordinator)
+OK   results: RESULTS.tsv has one header and one line per row (4)
+OK   stale: orig/ equals HEAD (8 files); head/payload.json equals a fresh payload for all 4 rows
+OK   stale: HEAD graded into headwd/ and pk_all run on all 4 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)

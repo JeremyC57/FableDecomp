@@ -1,0 +1,20 @@
+addr       parity           behav  name
+  WARN leaf 'find<long>' matches no symbol in 00616580.obj; graded the largest function
+  WARN leaf 'find<long>' matches no symbol in 00616580.obj; graded the largest function
+00616580   WARN STANDIN_LEAF ?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z (catalog std::_Rb_tree<long,long,std::_Identity<long>,std::less<long>,std::allocator<long> >::find<long>; names another function)
+00616580   MATCH            PASS   find<long>
+0075d8b0   WARN SHARED_HEADER_AVAILABLE CAnimSet (engine/CAnimSet.h)
+0075d8b0   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+0075d8b0   RELOCATION_MATCH PASS   IsCombatSplineValidForAnimAndThing
+0075c4f0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0075c4f0   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+0075c4f0   RELOCATION_MATCH PASS   IsCombatSpline
+0085afd0   WARN SHARED_HEADER_AVAILABLE CTCCameraPointScriptedSpline (engine/CTCCameraPointScriptedSpline.h)
+0085afd0   RELOCATION_MATCH PASS   operator()
+
+WINS: 4
+  00616580 MATCH CRetailTree_longkey::find<long>
+  0075d8b0 RELOCATION_MATCH CTCCameraPointScriptedSpline::IsCombatSplineValidForAnimAndThing
+  0075c4f0 RELOCATION_MATCH CTCCameraPointScriptedSpline::IsCombatSpline
+  0085afd0 RELOCATION_MATCH CThingFilter_IsValidCombatSpline::??RCThingFilter_IsValidCombatSpline
+EXIT 0

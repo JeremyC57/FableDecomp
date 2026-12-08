@@ -114,6 +114,12 @@ protected:
  class C3DVector TransformPosition(const class C3DVector&,const class C3DVector*,const class CRightHandedSet*)const;   // 0x0075C420
  class C3DVector TransformVector(const class C3DVector&,const class CRightHandedSet*)const;                            // 0x0075C280
 #endif // FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_TRANSFORM
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_ISCOMBATSPLINE
+// Add-only opt-in (NFB15, row 0x0075C4F0): Ego_r 0x0076AF40 / FableWin 0x024F4870 ?IsCombatSpline@CTCCameraPointDefinitionBase@@QBE_NXZ
+// (public const: the slot-28 GetCameraPointType compared with the scripted-spline type, then the parent thing's def name). Declaration only.
+public:
+ bool IsCombatSpline()const;                                          // 0x0075C4F0
+#endif // FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_ISCOMBATSPLINE
 };
 class CTCCameraPointShapeActivationBase:public CTCCameraPointDefinitionBase{};
 class CTCCameraPointGeneralCase:public CTCCameraPointShapeActivationBase {

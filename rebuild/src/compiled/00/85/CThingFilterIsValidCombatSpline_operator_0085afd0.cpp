@@ -7,6 +7,9 @@
 // Layout: PDB CThingFilter_IsValidCombatSpline { long AnimIndex; CThing* Thing; }; interface 0x3F -> bitset word 1 bit 31
 // (`test ecx,ecx ; jns`).
 // Shape: the inner call's bool is returned directly; the false tail is shared.
+// Binder (NFB15 q592, 2026-12-08): the callee 0x0075D8B0 takes the thing by const reference (Ego_r 0x0076CB80 / FableWin 0x025CB000
+//   ?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJABVCThing@@@Z), so the call passes *Thing (the same pushed
+//   pointer) and binds 0x0075D8B0 by its self. This row's own self (the anonymous-namespace filter, queue b1120p25E) is unchanged here.
 class CTCBase;
 
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
@@ -23,7 +26,7 @@ class CTCCameraPointScriptedSpline { public:
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual long GetCameraPointType() const;              // slot 28 (+0x70)
-    bool IsCombatSplineValidForAnimAndThing(long animIndex, CThing* thing) const;   // 0x0075D8B0
+    bool IsCombatSplineValidForAnimAndThing(long anim, const CThing& thing) const;   // 0x0075D8B0 (Ego_r + FableWin QBE_NJABVCThing@@@Z)
 };
 
 struct CThingFilter_IsValidCombatSpline {
@@ -36,6 +39,6 @@ bool CThingFilter_IsValidCombatSpline::operator()(CThing* thing) const
 {
     const CTCCameraPointScriptedSpline* spline;
     if (thing->PeekTC(TCI_CAMERA_POINT, &spline) && spline->GetCameraPointType() == 7)
-        return spline->IsCombatSplineValidForAnimAndThing(AnimIndex, Thing);
+        return spline->IsCombatSplineValidForAnimAndThing(AnimIndex, *Thing);
     return false;
 }

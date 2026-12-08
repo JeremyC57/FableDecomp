@@ -1,0 +1,2 @@
+00616580	std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >	find<long>
+0075c4f0	CTCCameraPointDefinitionBase	IsCombatSpline

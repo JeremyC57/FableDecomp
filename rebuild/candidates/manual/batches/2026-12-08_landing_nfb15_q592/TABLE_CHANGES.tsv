@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+delete	?find@CAnimSet@@QAE?AUCAnimSetIterator@@ABJ@Z	00616580	0075d8b0	Q59-2 slip line (B_ANSWERS NFB12: CAnimSet has no tree member and no find in Ego_r / FableWin / Ego_d): 0x0075D8B0 now calls the set<long> tree const find<long> on ValidAnimList and binds 0x00616580 by its new self (this run); no add
+delete	?IsCombatSpline@CTCCameraPointScriptedSpline@@QAE_NXZ	0075c4f0	0075d8b0	0x0075C4F0 self respelt to the Ego_r + FableWin ?IsCombatSpline@CTCCameraPointDefinitionBase@@QBE_NXZ (this run); the const 0x0075D8B0 binds it by that self; no add
+delete	?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJPAVCThing@@@Z	0075d8b0	0085afd0	0x0075D8B0 self respelt to the Ego_r + FableWin const-reference spelling ...@@QBE_NJABVCThing@@@Z (this run); binder 0x0085AFD0 now passes *Thing and binds it by that self; no add
+add	?IsCombatSpline@CTCCameraPointDefinitionBase@@QBE_NXZ	0075c4f0	0075d8b0	0x0075C4F0 new self (Ego_r + FableWin), witnessed by the ported 0x0075D8B0 (NF501 witness stage: missing pair)
+add	?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJABVCThing@@@Z	0075d8b0	0085afd0	0x0075D8B0 new self (Ego_r + FableWin), witnessed by the binder 0x0085AFD0 (NF501 witness stage: missing pair)

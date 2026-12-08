@@ -1,0 +1,2 @@
+address	symbol	basis
+0075c4f0	?IsCombatSpline@CTCCameraPointScriptedSpline@@QAE_NXZ	removed: the name is in Ego_r.pdb (0x0076AF40) and FableWin.pdb (0x024F4870) as ?IsCombatSpline@CTCCameraPointDefinitionBase@@QBE_NXZ, now the self (run q592)

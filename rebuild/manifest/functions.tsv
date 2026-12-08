@@ -13044,7 +13044,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006159a0	TransferIn	CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>	unknown	undefined	0		0	yes	accepted									
 00615e10	TransferIn	CPersistContext_TransferableVector<CTCInventoryMap::CUIRegionInfo>	__thiscall	void	4	CPersistContext_TransferableVector<long> *,CPersistContext *,CCharString *,long	1	yes	accepted									
 00615e70	TransferIn	CPersistTraits<CTCInventoryMap::CUIRegionInfo>	__thiscall	void	4	CPersistTraits<CTCInventoryMap::CUIRegionInfo> *,CPersistContext *,CStringParser *,CUIRegionInfo *	1	yes	accepted									
-00616580	find<long>	std::_Rb_tree<long,long,std::_Identity<long>,std::less<long>,std::allocator<long> >	unknown	undefined	0		0	yes	accepted									
+00616580	find<long>	std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >	unknown	undefined	0		0	yes	accepted									
 006166e0	RbTree_Clear_006166e0	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\61\CTCCarryable_OnKill_006166e0.cpp
 00616790	list	std::list<T_0x8_00616790>	unknown	undefined	0		0	yes	review-medium									
 006167f0	StdList_InitEmpty_006167f0	_global	unknown	undefined	0		0	yes	review-medium						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\61\global_StdListInitEmpty006167f0_006167f0.cpp
@@ -20434,7 +20434,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0075c210	SetCoordSystem	CTCCameraPointDefinitionBase	__thiscall	void	2	CTCCameraPointDefinitionBase *,CThing *	1	yes	accepted									
 0075c280	TransformVector	CTCCameraPointDefinitionBase	__thiscall	C3DVector	3	CTCCameraPointDefinitionBase *,C3DVector *,CRightHandedSet *	1	yes	accepted									
 0075c420	TransformPosition	CTCCameraPointDefinitionBase	__thiscall	C3DVector	4	CTCCameraPointDefinitionBase *,C3DVector *,C3DVector *,CRightHandedSet *	1	yes	accepted									
-0075c4f0	IsCombatSpline	CTCCameraPointScriptedSpline	__thiscall	bool	2	CThingFilter_IsSuspect *,CThingCreatureBase *	1	yes	accepted									
+0075c4f0	IsCombatSpline	CTCCameraPointDefinitionBase	__thiscall	bool	2	CThingFilter_IsSuspect *,CThingCreatureBase *	1	yes	accepted									
 0075c530	IsAngleValid	CTCCameraPointDefinitionBase	__thiscall	bool	1	CTCCameraPointDefinitionBase *	1	yes	accepted									
 0075c5f0	FrameUpdate	CTCCameraPointDefinitionBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0075c670	OnSerialise	CTCCameraPointDefinitionBase	__thiscall	void	3	CTCCameraPointDefinitionBase *,CPersistContext *,bool	1	yes	accepted									

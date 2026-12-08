@@ -1653,6 +1653,7 @@ address	set	witnessed_by_other_row	symbol
 005cbdfa	fablewin	y	??$?8VCThing@@@@YI_NPBVCBaseObject@@ABV?$CIntelligentPointer@VCThing@@@@@Z
 005cc300	fablewin	y	??$Transfer@VCDefIndex@@@CPersistContext@@QAEXPBDAAVCDefIndex@@@Z
 005cc4f8	fablewin	n	?OnChangeCategory@CTCInventoryWeapons@@UAEXXZ
+005cc530	fablewin	n	?GFRoundFloatNear@@YIMMJ@Z
 005d8135	fablewin	n	??_GCWideString@@QAEPAXI@Z
 005d8167	fablewin	y	?TransferIn@?$CPersistTraits@J@@QAEXAAVCPersistContext@@AAVCStringParser@@AAJ@Z
 005d8794	fablewin	y	?HasFrameUpdate@CTCInventoryStats@@UBE_NXZ

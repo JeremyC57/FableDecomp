@@ -15,6 +15,9 @@
 #include "engine/CCountedPointer.h"
 #include "engine/CCardinalSpline.h"
 #include "engine/CTCCameraPointGeneralCase.h"
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_VALIDANIMLIST
+#include "stlport/fable_map.h"
+#endif
 class CRightHandedSet;
 class CTCCameraPointScriptedSpline : public CTCCameraPointDefinitionBase {
 public:
@@ -82,10 +85,21 @@ public:
     long NodeToStartOn;                                      // +0xb4
     long NodeToEndOn;                                        // +0xb8
     float AnimationSpeed;                                    // +0xbc
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_VALIDANIMLIST
+    // Add-only opt-in (NFB15, row 0x0075D8B0): Ego_r.pdb `set<long,std::less<long>,std::allocator<long> > ValidAnimList` (Ego_r +0xCC;
+    // retail +0xC0, the 12-byte layout growth before it) on the shared STLport set (stlport/fable_map.h, included above under this macro),
+    // and Ego_r 0x0076CB80 / FableWin 0x025CB000 ?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJABVCThing@@@Z
+    // (public const; the thing by const reference). The retail size after +0xC0 is not proven: no sizeof assert.
+    bool IsCombatSplineValidForAnimAndThing(long anim, const CThing& thing) const;   // 0x0075D8B0
+    std::set<long> ValidAnimList;                            // +0xc0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(64, offsetof(CTCCameraPointScriptedSpline, PTimingSpline) == 0x60);
 FABLE_STATIC_ASSERT_AT(65, offsetof(CTCCameraPointScriptedSpline, PPositionSpline) == 0x78);
 FABLE_STATIC_ASSERT_AT(66, offsetof(CTCCameraPointScriptedSpline, MessageToBeSent) == 0x9c);
 FABLE_STATIC_ASSERT_AT(67, offsetof(CTCCameraPointScriptedSpline, AnimationSpeed) == 0xbc);
 FABLE_STATIC_ASSERT_AT(68, sizeof(CTCCameraPointScriptedSpline::CKeyCamera) == 0x38);
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_VALIDANIMLIST
+FABLE_STATIC_ASSERT_AT(103, offsetof(CTCCameraPointScriptedSpline, ValidAnimList) == 0xc0);
+#endif
 #endif // FABLE_ENGINE_CTCCAMERAPOINTSCRIPTEDSPLINE_H

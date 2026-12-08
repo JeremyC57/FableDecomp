@@ -1,35 +1,22 @@
-// CRetailTree_longkey::find(const long&) -- lower-bound walk, then end() unless the key matches
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00616580, oracle length 71 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov ecx,[ecx] ; mov eax,[ecx+4] ; test eax,eax ; push esi ; push edi ; mov edi,[esp+10h] ; mov edx,ecx ; je E ; mov esi,[edi] ; L: cmp [eax+10h],esi ; jl R ; mov edx,eax ; mov eax,[eax+8] ; jmp T ; R: mov eax,[eax+0Ch] ; T: test eax,eax ; jne L ; E: cmp edx,ecx ; je H ; mov eax,[edi] ; cmp eax,[edx+10h] ; jge F ; H: (result = head) ; ret 8 ; F: (result = node) ; ret 8
-// std::map/set::find on the retail tree with a signed 32-bit key at +0x10: lower_bound descends
-// from head->parent (right when node->key < key, else remember the node and go left), then the
-// result is end() (the head) when nothing was found or key < found->key. The iterator is returned
-// through the hidden pointer (`ret 8`: result pointer + key reference). One of 29 bodies.
-struct CRetailTree_longkey {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; long key; };
-    struct iterator { node* current; iterator(node* n) : current(n) { } };
-    node* head;
-    unsigned long size;
-    iterator find(const long& key);
-};
+// std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >::find<long>(long const &) const -- STLport 4.6.1 const find(const _KT&): _M_find inlined
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00616580, 71 bytes, `ret 8` (hidden const_iterator result + key reference).
+// Types (NFB15, 2026-12-08; DEF59 q_b0082afa0, NFB12 B_ANSWERS): set<long>'s tree, the const member-template find<long>. Sources: (1) every
+//   receiver of this address is a set<long> in Ego_r.pdb / FableWin.pdb (CThingMapManager::ActiveGameMaps, CTCWife::ThingsSeenThePlayerWear,
+//   CTCCameraPointScriptedSpline::ValidAnimList) and each caller passes a long key; (2) the genuine STLport 4.6.1 _tree.h 457-459 member-template
+//   find under _STLP_MEMBER_TEMPLATES (VC7.1: set), reached through _set.h 171-173's forwarding find<_KT> (FABLE_RETAIL_STLP_SET_FIND_TEMPLATE);
+//   the landed real-typed callers reference exactly this spelling (B's 0x005FE840, A's 0x006D1250 and 0x0075D8B0; retail's other site,
+//   IsGameMapActive 0x00637E40, has no row).
+//   (3) exclusion: retail keeps 56 byte-identical copies of this body (no ICF), so this address is one instantiation; the other set<long>
+//   copy 0x00B2EB20 is find<unsigned long> (NFB1). Neither PDB set lists the member template (inline there), so the spelling is the
+//   repo's STLport form (EXTRA_RULES 2026-11-20).
+// Was the made-up ?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z (a row-local VC6-style tree model; no Leaf line). The body is unchanged:
+//   VC7.1 emits the same 71 bytes for the STLport tree, as the landed 0x00B2EB20 row (same model) shows.
+// Model: the shared stlport/fable_map.h tree with FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY (the STLport 4.6.1 const member-template
+//   find, _M_find inlined); explicit instantiation emits the member as its own COMDAT, as retail kept every used inline member (no /OPT:REF).
+// Leaf: ??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CONSTFIND_TEMPLATE_BODY
+#include "stlport/fable_map.h"
 
-CRetailTree_longkey::iterator CRetailTree_longkey::find(const long& key)
-{
-    node* result = head;
-    node* n = head->parent;
-    while (n) {
-        if (!(n->key < key)) {            // Dinkumware _Lbound: `if (!comp(key(node), k))`
-            result = n;
-            n = n->left;
-        }
-        else
-            n = n->right;
-    }
-    node* found = result;
-    if (found == head || key < found->key)
-        found = head;                      // end(): a single return through one pointer keeps retail's block order
-    return iterator(found);
-}
+typedef std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> > CLongSetTree;
+template CLongSetTree::const_iterator CLongSetTree::find<long>(const long&) const;

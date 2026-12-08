@@ -1,4 +1,4 @@
-// Behaviour test for 0x0075C4F0 CTCCameraPointScriptedSpline::IsCombatSpline
+// Behaviour test for 0x0075C4F0 CTCCameraPointDefinitionBase::IsCombatSpline() const
 #include <cstdio>
 #include <cstring>
 class CDefString { public:
@@ -10,11 +10,11 @@ class CThing { public:
     const char* m_defName;
     CDefString GetDefName() const { CDefString s; s.m_name = m_defName; return s; }
 };
-class CTCCameraPointScriptedSpline { public:
+class CTCCameraPointDefinitionBase { public:
     long m_type;
     CThing* ParentThing;
-    virtual long GetCameraPointType() { return m_type; }
-    bool IsCombatSpline()
+    virtual long GetCameraPointType() const { return m_type; }
+    bool IsCombatSpline() const
     {
         if (GetCameraPointType() == 7) {
             CThing* parent = ParentThing;
@@ -27,7 +27,7 @@ class CTCCameraPointScriptedSpline { public:
 int main()
 {
     CThing t; t.m_defName = "CAMERA_POINT_COMBAT_SPLINE";
-    CTCCameraPointScriptedSpline s; s.m_type = 7; s.ParentThing = &t;
+    CTCCameraPointDefinitionBase s; s.m_type = 7; s.ParentThing = &t;
     bool ok = s.IsCombatSpline();
     s.m_type = 6; if (s.IsCombatSpline()) ok = false;
     s.m_type = 7; t.m_defName = "CAMERA_POINT_OTHER"; if (s.IsCombatSpline()) ok = false;

@@ -1,0 +1,46 @@
+# ppid: the 41 landed sources / tests that (transitively) include engine/CTCCameraPointGeneralCase.h engine/CTCCameraPointScriptedSpline.h, clang -E -P against the worktree include tree v a symlink copy (include/ beside links to tests/ src/ oracles/, so ../tests/ includes resolve) with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/4d/CTCCameraPointBuilding_GetCameraPointType_004d81c6.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointBuilding_GetClassTypeName_004d81b6.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointDead_GetCameraPointType_004d3bc7.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointDead_GetClassTypeName_004d3bb7.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointDefinitionBase_GetInterfaceType_004d3a1b.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointDefinitionBase_GetLeafDataFromWindow_004d3a2c.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointDefinitionBase_HasFrameUpdate_004d3a1f.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointDefinitionBase_IsComponentSerialisable_004d3a26.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointDefinitionBase_IsHeroTheSubject_004d3a22.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointDefinitionBase_OnSerialseLeaf_004d3a2f.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointDefinitionBase_SetLeafDataInWindow_004d3a29.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointDefinitionBase_UpdateActiveCameraPosition_004d3a32.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointFixedDolly_GetCameraPointType_004d3add.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointFixedDolly_GetClassTypeName_004d3acd.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointFixedPoint_GetClassTypeName_004d3a8f.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointGeneralCase_GetCameraPointType_004d3b88.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointGeneralCase_GetClassTypeName_004d3b78.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointTrack_GetCameraPointType_004d3b2a.cpp
+same rebuild/src/compiled/00/4d/CTCCameraPointTrack_GetClassTypeName_004d3b1a.cpp
+same rebuild/src/compiled/00/56/NCameraModesCSnapToPoint_CSnapToPoint_0056e330.cpp
+same rebuild/src/compiled/00/69/CCombatSequenceWillLightning_OnCreate_0069e3d0.cpp
+same rebuild/src/compiled/00/69/CGameCameraManager_SetSnapToFirstCamPointMode_0069e5d0.cpp
+same rebuild/src/compiled/00/69/CGameCameraManager_SetTrackFirstCamPointMode_0069e460.cpp
+same rebuild/src/compiled/00/69/CGameCameraManager_SwitchIntoGeneralCase_0069e2e0.cpp
+same rebuild/src/compiled/00/69/CGameCameraManager_UpdateTransitions_0069a2a0.cpp
+same rebuild/src/compiled/00/69/NCameraModesCDead_scalardeletingdestructor_0069e730.cpp
+same rebuild/src/compiled/00/69/NCameraModesCStringAndCage_GetModeType_0069dea0.cpp
+same rebuild/src/compiled/00/69/NCameraModesCTrack_CTrack_0069df80.cpp
+same rebuild/src/compiled/00/69/NCameraModesCTrack_scalardeletingdestructor_0069e6e0.cpp
+same rebuild/src/compiled/00/75/CTCCameraPointBuilding_OnSerialseLeaf_0075d0a0.cpp
+same rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_FrameUpdate_0075c5f0.cpp
+same rebuild/src/compiled/00/75/CTCCameraPointFixedPoint_OnSerialseLeaf_0075d140.cpp
+same rebuild/src/compiled/00/75/CTCCameraPointScriptedSplineCKeyCamera_GetEvent_0075c9b0.cpp
+same rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_GetClassTypeName_0075fbd0.cpp
+same rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_UpdateCameraParams_0075d580.cpp
+same rebuild/src/compiled/00/75/CTCCameraPointScriptedSpline_UpdateSplines_0075ddf0.cpp
+same rebuild/src/compiled/00/75/CTCCameraPointScripted_GetClassTypeName_0075edd0.cpp
+same rebuild/src/compiled/00/85/NCameraModesCScriptModuleBase_GetViewPosInFocalPlane_00853320.cpp
+same rebuild/src/compiled/00/87/NCameraModesCDead_UpdateDesiredPos_0087bd20.cpp
+same rebuild/tests/00/85/NCameraModesCScriptModuleBase_GetViewPosInFocalPlane_00853320_test.cpp
+same rebuild/tests/00/85/NCameraModesCScriptModuleSpline_Update_00854180_test.cpp
+control same 00616580.cpp
+control DIFF 0075c4f0.cpp
+control DIFF 0075d8b0.cpp
+control same 0085afd0.cpp

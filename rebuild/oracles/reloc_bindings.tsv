@@ -2288,8 +2288,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CTCCameraPointDefinitionBase@@6B@	01269b04	0075c180
 ??8CDefString@@QBE_NPBD@Z	005b3440	0075c4f0
 ??_7CTCCameraPointScripted@@6B@	01269c84	0075cc60
-?IsCombatSpline@CTCCameraPointScriptedSpline@@QAE_NXZ	0075c4f0	0075d8b0
-?find@CAnimSet@@QAE?AUCAnimSetIterator@@ABJ@Z	00616580	0075d8b0
 ?g_cameraPointsEnabled@@3_NA	013bad7c	0075d8f0
 ?Compute@SubObj@@QAE_NPAULoc@@PAUArg@@@Z	00512da0	0075dcf0
 ?UpdateSplines@CTCCameraPointScriptedSpline@@QAEXXZ	0075ddf0	0075e3f0
@@ -21419,7 +21417,6 @@ _New_c35b10@8	00c35b10	00c275e0
 ?IsPosNavLineOfSightTo@CTCCreatureNavigation@@QBE_NABVC3DVector@@@Z	006cba20	008b76b0
 ?GetObject@CTCInterface31@@QBEPAUCTypedObject@@XZ	0073a6e0	007892ea
 ?GetSightRadius@CTCPerceiveThing@@QBEMXZ	007448f0	009207a0
-?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJPAVCThing@@@Z	0075d8b0	0085afd0
 ?IsEnabled@CTCWanderControl@@QBE_NXZ	007f6150	00911a00
 ?HasMode_00811340@CTCCreatureModeManager@@QBE_NJ@Z	00811340	00938960
 ?HasEvent@CTCEntityEvents@@QBE_NABVCIsEventOfTypeCreatedAfter@NEntityEvents@@@Z	00956650	00954c60
@@ -42218,3 +42215,5 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	00c5af50	00c5b7c0
 ?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z	00c5b300	00c5b7c0
 ?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	00c5afc0	00c5b7c0
+?IsCombatSpline@CTCCameraPointDefinitionBase@@QBE_NXZ	0075c4f0	0075d8b0
+?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJABVCThing@@@Z	0075d8b0	0085afd0

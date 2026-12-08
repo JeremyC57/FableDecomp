@@ -1,0 +1,7 @@
+addr       parity           behav  name
+006d1250   RELOCATION_MATCH PASS   CheckAppearanceChanges
+005fe840   RELOCATION_MATCH PASS   ConstructRegionExitMarkers
+
+WINS: 2
+  006d1250 RELOCATION_MATCH CTCWife::?CheckAppearanceChanges@CTCWife@@AAEXAAVCThingPlayerCreature@@@Z
+  005fe840 RELOCATION_MATCH CTCInventoryMap::?ConstructRegionExitMarkers@CTCInventoryMap@@AAEXPAVCComponent@NUISystem@@AAVCRegion@@@Z
