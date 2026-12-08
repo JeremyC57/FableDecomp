@@ -447,7 +447,7 @@ T1	other	GetPBestThing	2	2		0065f744 009107b0
 T1	other	IS_THING_ALIVE	2	4		0040dce0 004cc340
 T1	other	LSocketServer	2	2		0090aa10 0090b160
 T1	other	NCreatureAI	2	2	engine/NCreatureAI.h	008648a0 00864cb0
-T1	other	NProgressDisplay	2	7	engine/NProgressDisplay.h	009e9f40 013caa38
+T1	other	NProgressDisplay	2	6	engine/NProgressDisplay.h	009e9f40 013caa38
 T1	other	NResourceDirectoryNames	2	2		0041a2b0 0041a5b0
 T1	other	NStreamingFontBankGlobals	2	1		013c5a74 013c5a78
 T1	other	NThingShot	2	4		007c0ad0 007c0e80

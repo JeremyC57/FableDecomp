@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00e06440	NScript::CQ_TraderEscortScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS; plain C++ (no inline device, no flags; generated FOR guard on the main loop); pick-any: leaf-referenced ~MovieBase 0x006E7B80 symeq to landed HEAD copies (2026-11-24, all four conditions); ??8?$CBasicString@D 0x004115A0 not leaf-referenced, bound at HEAD, identical to same-TU landed 0x00E07640 copy (2026-11-21 debt); 2 inferred statements (DEBT)	none

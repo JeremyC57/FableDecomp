@@ -58634,3 +58634,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00dfcc10	NScript::CQ_TraderConflictGoodScript::WatchForTradersFreed	NScript::CQ_TraderConflictGoodScript	unknown	undefined	0		0			discovered	function_partition							
 00e83d50	NScript::CV_FisticuffsClubScript::ActivateFisticuffsAtNight	NScript::CV_FisticuffsClubScript	unknown	undefined	0		0			discovered	function_partition							
 00e4e800	NScript::CV_BanditTollScript::CheckForBanditTollPaid	NScript::CV_BanditTollScript	unknown	undefined	0		0			discovered	function_partition							
+00e06440	NScript::CQ_TraderEscortScript::WatchForMissionRules	NScript::CQ_TraderEscortScript	unknown	undefined	0		0			discovered	function_partition							

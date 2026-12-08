@@ -1,0 +1,2 @@
+none: no header changed (WatchForMissionRules is declared in engine/CQ_TraderEscortScript.h at HEAD; overlay $A/HEADERS empty).
+ppcheck same 00e06440.cpp / 00e06440_test.cpp against $W and the main checkout (logs/PPCHECK.txt); engine/CQ_BowerstoneTownLifeIntroScript.h (acctB_b12a13 opt-in) is not in this row's include closure.
