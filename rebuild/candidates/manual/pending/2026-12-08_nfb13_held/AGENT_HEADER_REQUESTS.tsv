@@ -1,0 +1,2 @@
+header	what	why	rows
+libpk/CEventScript.h	add-only declaration of the 0x00C2C8F0 member (void <name>(CEvent*); non-virtual), as NFB12 request (1)	A's self 0x00C2C8F0 and binders 0x00C38410 / 0x00C14AD0 need it to bind one name	00c2c8f0 00c38410 00c14ad0
