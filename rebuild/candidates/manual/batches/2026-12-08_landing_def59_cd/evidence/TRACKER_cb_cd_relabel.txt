@@ -1,0 +1,13 @@
+004dbbed	split_unknown	agree_std
+004dbc16	split_unknown	agree_std
+004dbc3a	split_unknown	agree_std
+004dbc63	split_unknown	agree_std
+004dd501	standin	agree_std
+004dd52b	split_unknown	agree_std
+004dd542	standin	agree_std
+004dd56c	split_unknown	agree_std
+004dfa89	split_fixable	agree_pdb
+004dfaa7	split_unknown	agree_pdb
+004e3259	agree_unverified	agree_pdb
+004e3275	split_unknown	agree_pdb
+004e3f3f	rtti_identified	agree_pdb

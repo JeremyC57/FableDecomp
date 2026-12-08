@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GetInterfaceType@CTCIdleScheduler@@UBE?AW4ETCInterfaceType@@XZ	004e1566	004e1537	HP26 slot witness: ??_7CTCIdleScheduler@@6B@ slot 21 emitted by landed row 004e1537 (self; target agree_pdb)
+add	??_ECTCIdleScheduler@@UAEPAXI@Z	004e3259	004e1537	HP26 slot witness: ??_7CTCIdleScheduler@@6B@ slot 0 emitted by landed row 004e1537 (self; target agree_pdb)

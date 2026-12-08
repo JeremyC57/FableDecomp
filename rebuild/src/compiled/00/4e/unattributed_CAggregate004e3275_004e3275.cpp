@@ -1,36 +1,14 @@
-// CAggregate_004e3275::~CAggregate_004e3275() -- implicit destructor: members at +0x18, +0xc destroyed out of line, the +0 member by tail call
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E3275, oracle length 27 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x18] ; call CMember_004dd52b::~CMember_004dd52b ; lea ecx,[esi+0xc] ; call CMember_004dd56c::~CMember_004dd56c ; mov ecx,esi ; pop esi ; jmp CMember_00686830::~CMember_00686830
-// Implicit (compiler-generated) destructor of a non-polymorphic aggregate: members are destroyed
-// in reverse declaration order through their out-of-line destructors and the first member's
-// destructor (@ 0x00686830) is reached by tail call. Member types are named from the destructor
-// labels when unique, else by the destructor address. The manifest label (`_Dest_val<...>` /
-// `~CSymbolInfo>_>`) is propagated. One of 19 bodies of this shape.
-struct CMember_004dd52b {
-    unsigned char _body[0xc];
-    ~CMember_004dd52b();                            // 0x004DD52B
-};
-
-struct CMember_004dd56c {
-    unsigned char _body[0xc];
-    ~CMember_004dd56c();                            // 0x004DD56C
-};
-
-class CTCBase { public:
-    virtual ~CTCBase();                            // 0x00686830
-};
-
-struct CAggregate_004e3275 {
-    CTCBase m_first;            // +0 (its destructor is the tail call)
-    unsigned char _gap0[0x8];
-    CMember_004dd56c m_0c;            // +0xc
-    CMember_004dd52b m_18;            // +0x18
-    ~CAggregate_004e3275();
-};
-
-CAggregate_004e3275::~CAggregate_004e3275()
-{
-}
+// CTCIdleScheduler::~CTCIdleScheduler() -- the implicit (compiler-generated, virtual) destructor: IdleStatesWeight's tree (+0x18) and
+//   IdleStates' tree (+0x0C) destroyed out of line, then a tail jump to ~CTCBase
+// Leaf: ??1CTCIdleScheduler@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E3275, 27 bytes; no vtable store (an implicit destructor's). Only caller: the scalar deleting
+//   destructor 0x004E3259 (slot 0 of vtable 0x012426C4).
+// Name: Ego_r.pdb (0x005033CC, tc_register.obj) / FableWin.pdb ??1CTCIdleScheduler@@UAE@XZ; both PDBs' type records mark it `public
+//   virtual compiler-generated`. Was the made-up ??1CAggregate_004e3275@@QAE@XZ over a stand-in aggregate (binding the trees as
+//   ??1CMember_004dd52b@@QAE@XZ / ??1CMember_004dd56c@@QAE@XZ).
+// Callees: ~_Rb_tree<EIdleStateGroup,pair<const EIdleStateGroup,long>,...> 0x004DD52B, ~_Rb_tree<EIdleStateGroup,pair<const
+//   EIdleStateGroup,CAIStateGroupBase*>,...> 0x004DD56C (both respelt in this run), ??1CTCBase@@UAE@XZ 0x00686830 (tail).
+// TU: VC7.1 emits the implicit destructor as a pick-any COMDAT beside the vtable, in the TU that defines the constructor; the ctor row
+//   0x004E1537 (engine/CTCIdleScheduler.h, FABLE_RETAIL_CTCIDLESCHEDULER_IMPLICIT_DTOR) is that TU, included below with no code of its own
+//   (the 0x00594CD2 thin-row pattern). Retail's 0x004DD52B / 0x004DD56C calls are the maps' implicit destructors with the tree's inlined.
+#include "../src/compiled/00/4e/CTCIdleScheduler_CTCIdleScheduler_004e1537.cpp"

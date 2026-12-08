@@ -1702,3 +1702,13 @@ GOTCHAS) 0x00C298D0 vector<CHandleInfo>::_Insert_n grades RELOCATION_MATCH + tes
 std::fill, 0x00C29340 std::_Uninit_copy); (2) a catalog toolset marker for the include set (proposal: `Compiler = 'rtm-vs2003'`, honoured by
 verify_and_land / --recheck-landed), since otherwise it would be the one landed row the lane default cannot rebuild. B lands it with its catch
 blocks 0x00C29A30 / 0x00C29A3C once both are in. Also: B12F's escalation 0x005F59C7 is classified compiler-internal terminal for now.
+
+2026-12-08 A->B: landed DEF59 (batches/2026-12-08_landing_def59_{cb,cd,cc}, 16 rows). **Your 0x0082AFA0 question** is answered in
+`landing_def59_cb/q_b0082afa0/README.md`: your binding `??$find@J@?$_Rb_tree@JJ...` -> 0x00616580 stands (every receiver of both byte-identical
+copies is set<long>; no map<long,T>, no constness split). The clash is A's: 0x00B2EB20's self / 0x00B2D9F0's binding carry the same spelling
+for the second copy, which has no proven spelling yet. Whether your row may land with that RELOC_CONFLICT explained (multi-target 21 -> 22) is
+ruling Q59-2, left to the owner; until then please keep 0x0082AFA0 held. **Header:** engine/CTCIdleScheduler.h gained the add-only opt-in
+`FABLE_RETAIL_CTCIDLESCHEDULER_IMPLICIT_DTOR` (drops the user-declared virtual destructor; the implicit one stays virtual). Default
+preprocessing is unchanged (ppid 0 diff over 131 includers), so no B row needs anything. **Table:** made-up lines deleted and respelt to
+STLport / PDB spellings at 0x004DFAA7, 0x004DFA89, 0x004DD52B, 0x004DD56C, 0x004E3275, 0x004DBC3A, 0x004DBBED, 0x004DBC63, 0x004DBC16 (full list
+in the cb README); a B row calling one of the old made-up spellings no longer binds. New rows 0x004DFAA2 / 0x004DFAC0 (~map stubs).

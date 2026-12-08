@@ -1,0 +1,14 @@
+addr       parity           behav  name
+004dfa89   WARN RELOC_NAME: ??0?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@ABU?$less@W4EIdleStateGroup@@@1@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z -> 004dd501 labelled 'TextureFormat_Handler_16'
+004dfa89   RELOCATION_MATCH PASS   map
+004dd501   WARN RELOC_NAME: ??0?$_Rb_tree_base@U?$pair@$$CBW4EIdleStateGroup@@J@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z -> 004dbc16 labelled 'Alloc_24ByteStruct_12'
+004dd501   WARN STANDIN_LEAF ??0?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@ABU?$less@W4EIdleStateGroup@@@1@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z (catalog TextureFormat_Handler_16; names another function)
+004dd501   RELOCATION_MATCH PASS   TextureFormat_Handler_16
+004dbc16   WARN STANDIN_LEAF ??0?$_Rb_tree_base@U?$pair@$$CBW4EIdleStateGroup@@J@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z (catalog Alloc_24ByteStruct_12; names another function)
+004dbc16   RELOCATION_MATCH PASS   Alloc_24ByteStruct_12
+
+WINS: 3
+  004dfa89 RELOCATION_MATCH std::map<T_004dfa89>::??0?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@XZ
+  004dd501 RELOCATION_MATCH _global::??0?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@ABU?$less@W4EIdleStateGroup@@@1@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z
+  004dbc16 RELOCATION_MATCH _global::??0?$_Rb_tree_base@U?$pair@$$CBW4EIdleStateGroup@@J@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z
+EXIT 0

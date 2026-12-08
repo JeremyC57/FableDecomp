@@ -23,7 +23,9 @@ protected: std::map<enum EIdleStateGroup,CAIStateGroupBase *,std::less<enum EIdl
 protected: std::map<enum EIdleStateGroup,long,std::less<enum EIdleStateGroup>,std::allocator<std::pair<enum EIdleStateGroup const ,long> > > IdleStatesWeight;
 protected: EIdleStateGroup Preferred;
 protected: long FrameLastChecked;
-public: virtual ~CTCIdleScheduler();
+#ifndef FABLE_RETAIL_CTCIDLESCHEDULER_IMPLICIT_DTOR   // agent DEF59 (rows 0x004E1537 / 0x004E3275 / 0x004E3259): Ego_r + FableWin mark this dtor
+public: virtual ~CTCIdleScheduler();                    // `public virtual compiler-generated`; the macro drops the declaration, so the TU that
+#endif                                                  // defines the ctor emits the implicit (still virtual) ~CTCIdleScheduler COMDAT, no vptr store
 public: CTCIdleScheduler& operator=(const CTCIdleScheduler&);
 };
 #endif

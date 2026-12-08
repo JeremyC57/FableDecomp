@@ -1922,3 +1922,6 @@ date	account	item	kind	status	note
 2026-12-08	B	0x006AA720	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a3)
 2026-12-08	A	Tier 1b round T1B1: the 71 unlanded POOL_T1B rows (pending/2026-12-06_alloc_factories/BRIEF_T1B1.md)	author	claimed	agent T1B1 (the addresses are the unlanded POOL_T1B.tsv rows; none is in UNMATCHED_ROWS.tsv); headers NScript / CQ_ / CV_ / CScript / CAIStateGroup_OpinionReactionRoot / CWorld.h add-only
 2026-12-08	B	0x005F59C7	author	released	B12F: terminal (compiler-internal colouring cut, TERMINAL.md); no further B work planned
+2026-12-08	A	DEF59 runs cb cd cc	naming	done	agent finished; coordinator lands (Q59-1 accepted)
+2026-12-08	A	engine/CTCIdleScheduler.h	header	done	DEF59 landed: one add-only opt-in macro (FABLE_RETAIL_CTCIDLESCHEDULER_IMPLICIT_DTOR, ruling Q59-1); default preprocesses identically
+2026-12-08	A	PRIORITY def59 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	done	DEF59 landed runs cb cd cc; the unreached lines move to PRIORITY def60

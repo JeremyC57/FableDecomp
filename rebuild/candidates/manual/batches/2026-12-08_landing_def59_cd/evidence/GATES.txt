@@ -1,0 +1,34 @@
+relsym: 3 objects, 0 problems, 0 vftables unbound at the retail address
+004dfa89 new:       2 EQ      11 NOADDR  head: 
+  GAINED 004dfa89 ??0?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@ABU?$less@W4EIdleStateGroup@@@1@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z
+  GAINED 004dfa89 ??0?$_Rb_tree_base@U?$pair@$$CBW4EIdleStateGroup@@J@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z
+  GAINED 004dfa89 ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z
+  GAINED 004dfa89 ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAE@ABV01@@Z
+  GAINED 004dfa89 ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAE@XZ
+  GAINED 004dfa89 ??0?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@QAE@XZ
+  GAINED 004dfa89 ??1?$_Rb_tree_base@U?$pair@$$CBW4EIdleStateGroup@@J@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QAE@XZ
+  GAINED 004dfa89 ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@2@@std@@QAE@XZ
+  GAINED 004dfa89 ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAE@XZ
+  GAINED 004dfa89 ??1?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@QAE@XZ
+  GAINED 004dfa89 ?_M_empty_initialize@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@AAEXXZ
+  GAINED 004dfa89 ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@IPBX@Z
+  GAINED 004dfa89 ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@I@Z
+004dd501 new:       1 EQ       9 NOADDR  head: 
+  GAINED 004dd501 ??0?$_Rb_tree_base@U?$pair@$$CBW4EIdleStateGroup@@J@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z
+  GAINED 004dd501 ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z
+  GAINED 004dd501 ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAE@ABV01@@Z
+  GAINED 004dd501 ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAE@XZ
+  GAINED 004dd501 ??1?$_Rb_tree_base@U?$pair@$$CBW4EIdleStateGroup@@J@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QAE@XZ
+  GAINED 004dd501 ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@2@@std@@QAE@XZ
+  GAINED 004dd501 ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAE@XZ
+  GAINED 004dd501 ?_M_empty_initialize@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@AAEXXZ
+  GAINED 004dd501 ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@IPBX@Z
+  GAINED 004dd501 ?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@I@Z
+004dbc16 new:       6 NOADDR  head: 
+  GAINED 004dbc16 ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z
+  GAINED 004dbc16 ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAE@ABV01@@Z
+  GAINED 004dbc16 ??0?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAE@XZ
+  GAINED 004dbc16 ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@2@@std@@QAE@XZ
+  GAINED 004dbc16 ??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAE@XZ
+  GAINED 004dbc16 ?allocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@std@@@std@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@IPBX@Z
+GATES_DONE

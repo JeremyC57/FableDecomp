@@ -1,0 +1,21 @@
+addr       parity           behav  name
+004e1537   WARN SHARED_HEADER_AVAILABLE CTCIdleScheduler (engine/CTCIdleScheduler.h)
+004e1537   HEADER_POLICY    -      CTCIdleScheduler
+004e3275   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004e3275   HEADER_POLICY    -      ~CAggregate_004e3275
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 004e3259.obj; graded the largest function
+004e3259   LEAF_MISMATCH(?CTCIdleScheduler_ScalarDeletingDestructor@@YIPAXPAXHI@Z) PASS   `scalar_deleting_destructor'
+004dd56c   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+004dd56c   HEADER_POLICY    -      StdList_Dtor_004dd56c
+004dd52b   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+004dd52b   HEADER_POLICY    -      StdList_Dtor_004dd52b
+004dbc3a   LEAF_MISMATCH(?OnKill@@YIXPAUAutoTinyOwnedList@@@Z) PASS   RbTree_Clear_004dbc3a
+004dbbed   LEAF_MISMATCH(?OnKill@@YIXPAUAutoTinyOwnedList@@@Z) PASS   RbTree_Clear_004dbbed
+004dfaa7   LEAF_MISMATCH(?map@map_T_004dfaa7@std@@QAEPAU12@XZ) PASS   map
+004dd542   LEAF_MISMATCH(?TextureFormat_Handler_17@ListNodeOwner_004dd542@@QAEPAU1@KK) PASS   TextureFormat_Handler_17
+004dbc63   LEAF_MISMATCH(?Alloc_24ByteStruct_13@@YIPAPAXPAPAXPAX1@Z) PASS   Alloc_24ByteStruct_13
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 004e3f3f.obj; graded the largest function
+004e3f3f   LEAF_MISMATCH(?CIdleSchedulerDef_CompositeScalarDeletingDestructor@@YIPAXP) PASS   `scalar_deleting_destructor'
+
+WINS: 0
+EXIT 0

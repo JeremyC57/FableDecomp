@@ -1,0 +1,11 @@
+address	from	to	why
+004dbbed	split_unknown	agree_std	self respelt to STLport clear<EIdleStateGroup,long> (the spelling already bound here); binder 0x004DD52B's made-up @AF_helper@4 line deleted
+004dbc3a	split_unknown	agree_std	self respelt to STLport clear<EIdleStateGroup,CAIStateGroupBase*>; binder 0x004DD56C's made-up line replaced by it
+004dbc63	split_unknown	agree_std	self respelt to STLport _Rb_tree_base(const allocator&) of map<EIdle,CAI*>; binder 0x004DD542's made-up line replaced by it
+004dd52b	split_unknown	agree_std	self respelt to STLport ~_Rb_tree of map<EIdleStateGroup,long>; binders 0x004E3275 / 0x004E3F3F made-up lines replaced by it
+004dd542	standin	agree_std	self respelt to STLport _Rb_tree(const less&, const allocator&); new binding from 0x004DFAA7
+004dd56c	split_unknown	agree_std	self respelt to STLport ~_Rb_tree of map<EIdle,CAI*>; binder 0x004E3275's made-up line replaced by it
+004dfaa7	split_unknown	agree_pdb	self respelt to map<EIdle,CAI*>::map() (FableWin, one PDB set); binder 0x004E1537's made-up ??0CIdleStateMap line replaced; relabel.tsv
+004e3259	agree_unverified	agree_pdb	self respelt to ??_GCTCIdleScheduler (thin row of the ctor TU)
+004e3275	split_unknown	agree_pdb	self respelt to the implicit ~CTCIdleScheduler (both PDBs); binder 0x004E3259's made-up line replaced; relabel.tsv
+004e3f3f	rtti_identified	agree_pdb	self respelt to ??_GCIdleSchedulerDef (thin row of the 0x004E3F21 TU)

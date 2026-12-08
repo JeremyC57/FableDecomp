@@ -1,0 +1,13 @@
+OK   tracker against base.json: exactly the 13 expected moves; agree_pdb 34156, agree_std 5547
+== cb
+OK   pk_all --leaf on all 11 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 11 rows): rows with a missing pair 0 of 11; control 11 of 11 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {} misses 9
+  MISS dup add	?_M_erase@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStat
+  MISS dup add	?_M_e
+NOTE derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 3} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def59/lc_cb/REPORT_post.md
+== cd
+OK   pk_all --leaf on all 3 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 3 rows): rows with a missing pair 0 of 3; control 2 of 2 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def59/lc_cd/REPORT_post.md

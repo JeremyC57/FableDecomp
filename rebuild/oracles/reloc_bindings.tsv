@@ -872,9 +872,6 @@ _FreeThing@4	00451b82	00453630
 ?sub_4dbb20@@YIXPAUCActiveFile@@@Z	004dbb20	004dd470
 ?ListNode_AllocateNode_004dd487@@YGXK@Z	004dbb6d	004dd487
 ?ListNode_AllocateNode_004dd4b1@@YGXK@Z	004dbbba	004dd4b1
-?ListNode_AllocateNode_004dd501@@YGXK@Z	004dbc16	004dd501
-@AF_helper@4	004dbbed	004dd52b
-?ListNode_AllocateNode_004dd542@@YGXK@Z	004dbc63	004dd542
 ?ListNode_AllocateNode_004dd583@@YGXK@Z	004dbcb0	004dd583
 ?ListNode_AllocateNode_004dd5c4@@YGXK@Z	004dbcfd	004dd5c4
 ??1CValue_00a01c10@@QAE@XZ	00a01c10	004dd641
@@ -930,8 +927,6 @@ _FreeThing@4	00451b82	00453630
 ??_7CTavernGameDef@@6B@	012424bc	004e1049
 ??_7CExplosionDef@@6B@	012425f4	004e1341
 ??_7CMultiStaticMeshDef@@6B@	0124265c	004e1516
-??0CIdleStateMap@@QAE@XZ	004dfaa7	004e1537
-??0CIdleWeightMap@@QAE@XZ	004dfa89	004e1537
 ??_7CTCIdleScheduler@@6B@	012426c4	004e1537
 ??0CDefMember_004dfac5@@QAE@XZ	004dfac5	004e1722
 ??0CDefMember_004dfae3@@QAE@XZ	004dfae3	004e1722
@@ -953,8 +948,6 @@ _FreeThing@4	00451b82	00453630
 ??_7CTCDExplosion@@6B@	01242a54	004e30e7
 ??0CMultiStaticMeshDef@@QAE@XZ	004e1516	004e31fa
 ??0CTCIdleScheduler@@QAE@AAVCThing@@@Z	004e1537	004e323c
-??1CMember_004dd52b@@QAE@XZ	004dd52b	004e3275
-??1CMember_004dd56c@@QAE@XZ	004dd56c	004e3275
 ??0CTrapList@@QAE@ABUSTrapAllocator@@@Z	004db72d	004e3401
 ??_7CTCDExplosiveTrail@@6B@	01242b4c	004e3401
 ??1?$list@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@V?$allocator@VCWeaponTrailEntry@CEnginePrimitiveWeaponTrail@@@std@@@std@@QAE@XZ	004db5bb	004e366b
@@ -14928,7 +14921,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?DestructMember_004dd4db@@YIXPAX@Z	004dd4db	004e2b68
 ?CMember_dtor_004dfa66@@YIXPAUCMember@@@Z	004dfa66	004e3210
 ?CMember_dtor_00414ea0@@YIXPAUCMember@@@Z	00414ea0	004e32f9
-?DestructMember_004dd52b@@YIXPAX@Z	004dd52b	004e3f3f
 ?CMember_dtor@@YIXPAUCMember@@@Z	004302cd	004e4552
 ?DestructMember_004e1bbb@@YIXPAX@Z	004e1bbb	004e4913
 ??1?$vector@VCFlash@NCreatureHitNotification@@V?$allocator@VCFlash@NCreatureHitNotification@@@std@@@std@@QAE@XZ	004e76fd	004ea6b2
@@ -15036,7 +15028,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CShopDef_Destruct@@YIXPAX@Z	004e26f1	004e26d5
 ?CTCDHeroSuit_Destruct@@YIXPAX@Z	004e2763	004e2747
 ?CExperienceDef_Destruct@@YIXPAX@Z	004e27e0	004e27c4
-?CTCIdleScheduler_Destruct@@YIXPAX@Z	004e3275	004e3259
 ?CTCDExplosion_Destruct@@YIXPAX@Z	004e3ee1	004e3ec5
 ?CHeroMorphDef_Destruct@@YIXPAX@Z	004e424b	004e422f
 ?CTCSearchableContainer_Destruct@@YIXPAX@Z	004e3c6e	004e48da
@@ -15341,7 +15332,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?AutoTinyFinishRead_00450ab2@@YIXPAX0PAD@Z	00450ab2	00478469
 ?AutoTinyFinishRead_00450ace@@YIXPAX0PAD@Z	00450ace	004786ac
 ?AutoTinyFinishRead_00440ba0@@YIXPAX0PAD@Z	00440ba0	004940e3
-?CActiveFile_helper_004dbc3a@@YIXPAUCActiveFile@@@Z	004dbc3a	004dd56c
 ?AutoTinyFinishRead_004da5a1@@YIXPAX0PAD@Z	004da5a1	004df88a
 ?AutoTinyFinishRead@@YIXPAX0PAD@Z	004da5bd	004df907
 ?AutoTinyFinishRead_004da61a@@YIXPAX0PAD@Z	004da61a	004dfa12
@@ -42028,6 +42018,18 @@ _HEIGHT_OFFSET	012777f0	00879070
 ?FillInTriStrip@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV2@_NAA_N@Z	00f3bdd0	00f3ea50
 ?FindBestStartVertex@CTriangleStripifier2@@AAEJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@@Z	00f3e120	00f3ea50
 ?GetMeshIslandSubsection@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@_N@@ABV?$CArray@V?$CArray@J@@@@AAV2@AAV?$CArray@J@@@Z	00f3d320	00f3ea50
+??0?$_Rb_tree_base@U?$pair@$$CBW4EIdleStateGroup@@J@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z	004dbc16	004dd501
+??0?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@ABU?$less@W4EIdleStateGroup@@@1@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z	004dd501	004dfa89
+??0?$map@W4EIdleStateGroup@@PAVCAIStateGroupBase@@U?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@4@@std@@QAE@XZ	004dfaa7	004e1537
+??1?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@XZ	004dd52b	004e3275
+??1?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@QAE@XZ	004dd56c	004e3275
+??1CTCIdleScheduler@@UAE@XZ	004e3275	004e3259
+?clear@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@QAEXXZ	004dbc3a	004dd56c
+??0?$_Rb_tree_base@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@1@@Z	004dbc63	004dd542
+??0?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@QAE@ABU?$less@W4EIdleStateGroup@@@1@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@1@@Z	004dd542	004dfaa7
+?_M_erase@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@2@@Z	004da468	004dbc3a
+?_M_erase@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@Z	004da43b	004dbbed
+?GetClassTypeName@CTCIdleScheduler@@UBE?AVCCharString@@XZ	004e156c	004e1537
 ??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0087fdf0	006aa720
 ??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@AAVCThingCreatureBase@@AAVCThing@@PBV2@ABVC3DVector@@ABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	0087cdf0	006aa720
 ??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@ABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	0087cec0	006aa720
