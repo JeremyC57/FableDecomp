@@ -412716,6 +412716,50 @@ $catalog = @(
         PassPattern = '00a57030_TEST PASS'
     }
     [pscustomobject]@{
+        Address = '00ae2e20'
+        Module = 'CParticleProgram'
+        Source = '00/ae/CParticleProgram_OptimiseSpringOrder_00ae2e20.cpp'
+        TestSource = '00/ae/CParticleProgram_OptimiseSpringOrder_00ae2e20_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00ae2e20_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00b1bc80'
+        Module = 'NParticleEngine::CPSCDecalRenderer'
+        Source = '00/b1/NParticleEngineCPSCDecalRenderer_GetComponentCost_00b1bc80.cpp'
+        TestSource = '00/b1/NParticleEngineCPSCDecalRenderer_GetComponentCost_00b1bc80_test.cpp'
+        PassPattern = '00b1bc80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00be37e0'
+        Module = 'CLandscapeTesselatorBase'
+        Source = '00/be/CLandscapeTesselatorBase_TesselateEdgeGeneric_00be37e0.cpp'
+        TestSource = '00/be/CLandscapeTesselatorBase_TesselateEdgeGeneric_00be37e0_test.cpp'
+        PassPattern = '00be37e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0093aa40'
+        Module = 'CAIStateGroup_BanditSitRoundCampfire'
+        Source = '00/93/CAIStateGroupBanditSitRoundCampfire_InitCreaturePosition_0093aa40.cpp'
+        TestSource = '00/93/CAIStateGroupBanditSitRoundCampfire_InitCreaturePosition_0093aa40_test.cpp'
+        PassPattern = '0093aa40_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a0c6f0'
+        Module = 'CCamera'
+        Source = '00/a0/CCamera_SetAngleYZ_00a0c6f0.cpp'
+        TestSource = '00/a0/CCamera_SetAngleYZ_00a0c6f0_test.cpp'
+        PassPattern = '00a0c6f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c5e4e0'
+        Module = 'CSalOutputKS'
+        Source = '00/c5/CSalOutputKS_Create_00c5e4e0.cpp'
+        TestSource = '00/c5/CSalOutputKS_Create_00c5e4e0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
+        PassPattern = '00c5e4e0_TEST PASS'
+    }
+    [pscustomobject]@{
         Address = '0052ad00'
         Module = 'CThingMarker'
         Source = '00/52/CThingMarker_Alloc_0052ad00.cpp'

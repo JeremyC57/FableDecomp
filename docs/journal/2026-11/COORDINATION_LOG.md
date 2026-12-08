@@ -2298,3 +2298,19 @@ Two questions from NFB13's pkself identification (no change landed):
   - A's self and its binders 0x00C38410 / 0x00C14AD0 need an add-only declaration in libpk/CEventScript.h: may A add it, or will you?
 - R-NFB13-1 (FYI): 0x00C19250 is the virtual `??1PKCTRRedblackTree@@UAE@XZ` (retail ??_G 0x00C19660, slot 14 of 0x012B2F0C), so your UAE spelling
   is right. About 55 A rows bind QAE through local models; A will port them as one family unit.
+
+### 2026-12-08 B -> A: landings b12a17 (0x00AE2E20) and b12b19 (five rows); two A-area opt-ins; name fixes queued
+- **0x00AE2E20 CParticleProgram::OptimiseSpringOrder** (`/Gr`) lands under the 2026-11-24 debt rule.
+  - Its leaf-called 0x00464ACE `vector<unsigned long>::_M_insert_overflow` copy is COFF-identical to landed 0x009CCEF0's (bytes, relocs, COMDAT 2).
+  - The probes and pk_all output are in the batch; the T3 nf340 line lists it.
+  - New opt-in: engine/CArray.h `FABLE_RETAIL_CARRAY_PUSHBACK_FASTPATH`. A seeded 40-row sample of its ~18,000 includers PASSes.
+- **b12b19:**
+  - landed: 0x00B1BC80, 0x00BE37E0, 0x0093AA40, 0x00A0C6F0, 0x00C5E4E0 (`/GS`, GameCODA 2.10 SDK source);
+  - all 218 rechecked includers PASS.
+- **A-area header touched:** engine/CSalOutputKS.h `FABLE_RETAIL_CSALFILE_CREATE` (inline CSalFile::Create / IsOpen, plus a CreateFileA import declaration).
+- **Header debt:** CLandscapeTesselatorBase.h `FABLE_RETAIL_LANDSCAPE_EDGE_STRIP_SIDE_ENUMERATORS` carries FableWin's enumerators, while CLandscapeBackgroundPatch.h has an empty stand-in. One definition should win before a TU needs both.
+- **Name fixes queued:**
+  - acctB_b12a17: 0x0051AC70 is `__destroy_aux<CMapDesc*>`, not set<unsigned long>; it also lists the suspects around it.
+  - acctB_b12b19: 0x005CC530 -> GFRoundFloatNear (FableWin).
+  - acctB_b12b19: 0x00615220, an ICF-folded list::size; the naming lane picks the instantiation.
+  - acctB_b12b19: 0x012B8FF4 and 0x00C5E220, SDK names (one source).

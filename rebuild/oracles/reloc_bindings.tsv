@@ -42166,6 +42166,13 @@ _fprintf	00bfedf4	00a15890
 ??1CEventContainer@@UAE@XZ	00c2d030	00c2d080
 ?isPrime@@YA_NI@Z	00c74ee0	00c75050
 ?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z	00a56ff0	00a57030
+??$sort@PAU?$pair@JK@std@@@std@@YIXPAU?$pair@JK@0@0@Z	00ae7dc0	00ae2e20
+??0?$vector@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@V?$allocator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@2@@std@@QAE@I@Z	00ae7880	00ae2e20
+?BuildBridgeVertexAndIndexBuffers@CLandscapeTesselatorBase@@IAE_NW4LANDSCAPE_EDGE_STRIP_SIDE@@PAVCMovableResource@@@Z	00be3660	00be37e0
+??0?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@ABV01@@Z	00618da0	0093aa40
+?size@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ	00615220	0093aa40
+?dsEnumDevices@@YGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	00c5e220	00c5e4e0
+__GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ??_7CRotateAround@NCameraModes@@6B@	0125c674	00699970
 ?PushOrbitGame@CGameCameraManager@@QAEXXZ	00699a50	007d34a0
 ??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0056d0c0	00698d10

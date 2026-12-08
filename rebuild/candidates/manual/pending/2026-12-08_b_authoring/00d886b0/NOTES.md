@@ -18,3 +18,4 @@
 ## Next
 - Find why retail calls ~MovieBase / MovieBase() at most sites: compare with a landed register_scripts Main that has two movie blocks
   and out-of-line movie calls (grep rebuild/src/compiled for 0x006E7B80 callers), and with FableWin's marks for MovieBase ctor/dtor.
+run17: b0 + /d2inlT30 RELOCATION_MATCH (H path); in-class c1 S-sweep negative; FableWin S_FRAMEPROC marked inline -> HELD.md

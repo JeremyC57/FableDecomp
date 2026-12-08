@@ -1,0 +1,2 @@
+address	landed_spelling	correct_symbol	source1	source2
+005cc530	RoundToDecimalPlaces (rebuild/src/compiled/00/5c/global_RoundToDecimalPlaces_005cc530.cpp; manifest descriptive label)	?GFRoundFloatNear@@YIMMJ@Z (float __fastcall GFRoundFloatNear(float value, long numDecimalPlaces))	FableWin.pdb ?GFRoundFloatNear@@YIMMJ@Z @0x021BC850: same body (fld1 scale, x10 loop, GFFloatToLongNear, fild / fdiv by scale)	shared engine/GFPackFloat.h GFRoundFloatNear text compiles to a 59-byte COMDAT byte-identical (relocations masked) to retail 0x005CC530 (pk.py EQ, row 0x00B1BC80 object)

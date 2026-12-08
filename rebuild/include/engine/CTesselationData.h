@@ -22,6 +22,18 @@ public:
     long PeekWidth() { return Width; }
     long PeekHeight() { return Height; }
     const CEngineMap* PeekEngineMap() { return EngineMap; }
+#ifdef FABLE_RETAIL_CTESSELATIONDATA_BUFFER_ACCESSORS
+    // Retail opt-in (row 0x00BE37E0 CLandscapeTesselatorBase::TesselateEdgeGeneric): FableWin.pdb ?GetIndexBuffer@CTesselationData@@QAEPAVCIndexBuffer@@XZ
+    // (0x02CBC8D0), ?GetBridgeIndexBuffer@..@QAEPAVCIndexBuffer@@K@Z (0x02CBCA20), ?SetBridgeIndexBuffer@..@QAEXKPAVCIndexBuffer@@@Z (0x02CBC2E0),
+    // ?GetBridgeVertexBuffer@..@QAEPAVCVertexBufferWin32@@K@Z (0x02CBC8F0), ?SetBridgeVertexBuffer@..@QAEXKPAVCVertexBufferWin32@@@Z (0x02CBC410).
+    // Inline in retail (no out-of-line copy; 0x00BE37F0 / 0x00BE380F / 0x00BE3816 / 0x00BE3833 / 0x00BE388C read the members in place);
+    // FableWin's `index < 4` asserts are compiled out in retail.
+    CIndexBuffer* GetIndexBuffer() { return IndexBuffer; }
+    CIndexBuffer* GetBridgeIndexBuffer(unsigned long index) { return BridgeIndexBuffers[index]; }
+    void SetBridgeIndexBuffer(unsigned long index, CIndexBuffer* buffer) { BridgeIndexBuffers[index] = buffer; }
+    CVertexBufferWin32* GetBridgeVertexBuffer(unsigned long index) { return BridgeVertexBuffers[index]; }
+    void SetBridgeVertexBuffer(unsigned long index, CVertexBufferWin32* buffer) { BridgeVertexBuffers[index] = buffer; }
+#endif
 private:
     long                        PatchWorldX;                     // +0x04
     long                        PatchWorldY;                     // +0x08
@@ -34,6 +46,6 @@ private:
     CIndexBuffer*               BridgeIndexBuffers[4];           // +0x3C
     long                        BridgePolyCount[4];              // +0x4C
 };
-FABLE_STATIC_ASSERT(sizeof(CTesselationData) == 0x5C);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CTesselationData) == 0x5C);
 
 #endif // FABLE_ENGINE_CTESSELATIONDATA_H
