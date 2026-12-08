@@ -412461,6 +412461,13 @@ $catalog = @(
         TestSource = '00/9b/CPersistContext_TransferSubComponentLoadText_009bbcc0_test.cpp'
         PassPattern = '009bbcc0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00e83d50'
+        Module = 'NScript::CV_FisticuffsClubScript'
+        Source = '00/e8/NScriptCVFisticuffsClubScript_ActivateFisticuffsAtNight_00e83d50.cpp'
+        TestSource = '00/e8/NScriptCVFisticuffsClubScript_ActivateFisticuffsAtNight_00e83d50_test.cpp'
+        PassPattern = '00e83d50_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

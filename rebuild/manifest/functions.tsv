@@ -58632,3 +58632,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00dd03d0	NScript::CQ_OrchardFarmRaidScript::ProcessGameRulesEvil	NScript::CQ_OrchardFarmRaidScript	unknown	undefined	0		0			discovered	function_partition							
 00dd0f60	NScript::CQ_OrchardFarmRaidScript::ProcessGameRulesGood	NScript::CQ_OrchardFarmRaidScript	unknown	undefined	0		0			discovered	function_partition							
 00dfcc10	NScript::CQ_TraderConflictGoodScript::WatchForTradersFreed	NScript::CQ_TraderConflictGoodScript	unknown	undefined	0		0			discovered	function_partition							
+00e83d50	NScript::CV_FisticuffsClubScript::ActivateFisticuffsAtNight	NScript::CV_FisticuffsClubScript	unknown	undefined	0		0			discovered	function_partition							

@@ -1,0 +1,2 @@
+question	rows blocked
+Land b1 (0x00E83D50) with or after the respell of 0x00E84980 GetChampionName -> GetLeaderName (Ego_r + FableWin; NF538 REGISTERED_OVER_PDB already lists GetLeaderName as a PDB candidate): self_symbols, the row source/test file names and build_candidates.ps1 Source/TestSource, auto-re-candidates, and delete descriptive_names.tsv line 982. OK to land b1 in the same landing?	00e83d50

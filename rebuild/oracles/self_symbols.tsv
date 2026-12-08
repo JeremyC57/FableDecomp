@@ -29620,3 +29620,4 @@ address	symbol	status	leaf_given
 009a8840	?OpenRetailBank@CBankFileManager@@QAEXABVCWideString@@_N@Z	RELOCATION_MATCH	?OpenRetailBank@CBankFileManager@@QAEXABVCWideString@@_N@Z
 009ec890	?RunScript@CConsole@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	?RunScript@CConsole@@QAEXABVCWideString@@@Z
 00b41fa0	?LoadWaterData@CEngineWorldMap@@AAEXXZ	RELOCATION_MATCH	?LoadWaterData@CEngineWorldMap@@AAEXXZ
+00e83d50	?ActivateFisticuffsAtNight@CV_FisticuffsClubScript@NScript@@QAEXXZ	RELOCATION_MATCH	?ActivateFisticuffsAtNight@CV_FisticuffsClubScript@NScript@@QAEXXZ

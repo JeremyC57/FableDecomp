@@ -42107,3 +42107,6 @@ _fprintf	00bfedf4	00a15890
 ?ConstructScreenPC@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z	00591e5e	00590d32
 ??0?$CArray@D@@QAE@I@Z	00411910	009ec890
 ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z	00410f30	004a0d90
+?GetFighterName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	00e848e0	00e83d50
+?GetLeaderName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	00e84980	00e83d50
+?IsKnotholeGladeNotAPunchClub@CV_FisticuffsClubScript@NScript@@QAE_NXZ	00e84a20	00e83d50
