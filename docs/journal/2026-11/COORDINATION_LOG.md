@@ -1919,3 +1919,6 @@ C3DSkeletalMorphParameter::CShared, CHeroLogBook; CASoundManager descriptive), 0
 0x00581D8E is the const ?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QBE_NXZ, and 0x008CD820 / 0x008CDA30 / 0x00AF1600 call the UAE
 dtor spellings of 0x005CC091 / 0x006FD040. Add-only opt-ins: FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL, FABLE_RETAIL_CCREATUREINTERACTION_DTOR_DECL,
 FABLE_RETAIL_CHEROLOGBOOK_DTOR_DECL (0 of 67 includers differ). If a draft of yours calls one of these by an older spelling, regrade it. No B row touched.
+2026-12-08 A->B: landed T1B6 b1, new row 0x0062A180 CWorld::EAControlledCreaturePlayerInteraction (batches/2026-12-08_landing_t1b6_b1). It binds
+the six CCreatureAction_PlayerInteraction* / TavernGameMasterInteraction ctors and dtors and the const 0x00581D8E. No header changed. No B row touched.
+T1B7 (0x00DC0FF0 proof + larger tier-1b rows) is still running.

@@ -1735,12 +1735,12 @@ address	set	witnessed_by_other_row	symbol
 00625730	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EStateChangeType@NUISystem@@@@QAEXAAVCMemoryDataInputStream@@AAW4EStateChangeType@NUISystem@@@Z
 00628e80	fablewin	n	?GetUHUGE@CGameEventDataPackage@@QAE_KXZ
 00628ee0	fablewin	y	??1CCreatureAction_GiveItemToThing@@UAE@XZ
-00628f10	fablewin	n	??1CCreatureAction_PlayerInteractionGreet@@UAE@XZ
-00628f30	fablewin	n	??1CCreatureAction_PlayerInteractionInsult@@UAE@XZ
-00628f50	fablewin	n	??1CCreatureAction_PlayerInteractionThreaten@@UAE@XZ
-00628f70	fablewin	n	??1CCreatureAction_PlayerInteractionBribe@@UAE@XZ
-00628f90	fablewin	n	??1CCreatureAction_PlayerInteractionFlirt@@UAE@XZ
-00628fb0	fablewin	n	??1CCreatureAction_TavernGameMasterInteraction@@UAE@XZ
+00628f10	fablewin	y	??1CCreatureAction_PlayerInteractionGreet@@UAE@XZ
+00628f30	fablewin	y	??1CCreatureAction_PlayerInteractionInsult@@UAE@XZ
+00628f50	fablewin	y	??1CCreatureAction_PlayerInteractionThreaten@@UAE@XZ
+00628f70	fablewin	y	??1CCreatureAction_PlayerInteractionBribe@@UAE@XZ
+00628f90	fablewin	y	??1CCreatureAction_PlayerInteractionFlirt@@UAE@XZ
+00628fb0	fablewin	y	??1CCreatureAction_TavernGameMasterInteraction@@UAE@XZ
 006290e0	fablewin	y	??1CCreatureAction_UseObject@@UAE@XZ
 0062d7b0	fablewin	y	?PerformAction@CCreatureAction_StartSneaking@@UAEXXZ
 0062d7c0	fablewin	y	?IsPreventingNormalMovement@CCreatureAction_StartSneaking@@UBE_NXZ
@@ -1870,6 +1870,7 @@ address	set	witnessed_by_other_row	symbol
 00668a80	fablewin	y	?IsFinished@CAnimSet@@QBE_NXZ
 00668c30	fablewin	n	??0?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@QAE@PBVCThingCreatureBase@@@Z
 00668d90	fablewin	y	?Reset@?$CCountedPointer@VCCreatureActionBase@@@@QAEXPAVCCreatureActionBase@@@Z
+00668ed0	fablewin	n	??$checked_delete@VCThingBodyReorienter@@@boost@@YIXPAVCThingBodyReorienter@@@Z
 00669040	fablewin	n	??$?RVCThingPhysical@@@?$CFilter_Bind3@VCThingFilter_SolidToThing@@VCThingFilter_PhysicsFlagsSolidToThing@@VCThingFilter_OverlappingCircle@@@@QBE_NABVCThingPhysical@@@Z
 00669110	fablewin	n	??$?RVCThingBuilding@@@?$CFilter_Bind2@VCThingFilter_OverlappingSphere@@VCThingFilter_PosInContainmentVolume@@@@QBE_NABVCThingBuilding@@@Z
 00669640	fablewin	y	??$GetDef@VCCombatTypeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCombatTypeDef@@@@@Z
@@ -4553,6 +4554,7 @@ address	set	witnessed_by_other_row	symbol
 00aea6f0	fablewin	n	?Insert@?$CVectorMap@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@@QAEXABJABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z
 00aec780	fablewin	y	?push_back@?$list@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@Z
 00aec9f0	fablewin	n	??_GCParticleEmitterManager@NParticleEngine@@QAEPAXI@Z
+00aeca80	fablewin	n	??1?$vector@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@V?$allocator@U?$pair@VCCharString@@VCRegisteredPSCInfo@NParticleEngine@@@std@@@2@@std@@QAE@XZ
 00af0ef0	fablewin	y	?reserve@?$vector@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@V?$allocator@V?$CCountedPointer@VCParticleSystem@NParticleEngine@@@@@std@@@std@@QAEXI@Z
 00af1860	fablewin	y	?Reset@?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@QAEXPAVCParticleEmitter@NParticleEngine@@@Z
 00af29b0	fablewin	y	?OnCreate@CPSCBase@NParticleEngine@@UAEXXZ

@@ -12,3 +12,5 @@
   on record, nothing else is NEQ, and it is booked. "Landed precedents emit them too" is not that proof. Next agent: symeq each of the five
   against the landed emitters (0x00D321C0 / 0x00D32630 / 0x00D6D670 / 0x00D8BCD0 / 0x00D647F0), as T1B5 did for 0x00D32630; then book the
   T3 emitter lines.
+
+**b1 superseded 2026-12-08:** landed as `batches/2026-12-08_landing_t1b6_b1` after NFB9 run inv581 respelt 0x00581D8E to QBE. b3 stays held here (agent T1B7 is on its proof).

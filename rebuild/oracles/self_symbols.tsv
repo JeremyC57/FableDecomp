@@ -29602,3 +29602,4 @@ address	symbol	status	leaf_given
 00628f10	??1CCreatureAction_PlayerInteractionGreet@@UAE@XZ	RELOCATION_MATCH	??1CCreatureAction_PlayerInteractionGreet@@UAE@XZ
 00ebf390	?WatchForAngryTraders@CV_ParanoidWhispersScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForAngryTraders@CV_ParanoidWhispersScript@NScript@@QAEXXZ
 008631a0	??1CCreatureInteraction@@QAE@XZ	RELOCATION_MATCH	??1CCreatureInteraction@@QAE@XZ
+0062a180	?EAControlledCreaturePlayerInteraction@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	?EAControlledCreaturePlayerInteraction@CWorld@@QAEXPBVCGameEvent@@@Z

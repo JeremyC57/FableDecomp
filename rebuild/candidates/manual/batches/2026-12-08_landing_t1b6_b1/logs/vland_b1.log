@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0062a180   RELOCATION_MATCH PASS   EAControlledCreaturePlayerInteraction
+
+WINS: 1
+  0062a180 RELOCATION_MATCH CWorld::?EAControlledCreaturePlayerInteraction@CWorld@@QAEXPBVCGameEvent@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CWorld_EAControlledCreaturePlayerInteraction_0062a180

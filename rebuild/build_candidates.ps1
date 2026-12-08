@@ -412320,6 +412320,14 @@ $catalog = @(
         TestSource = '00/eb/NScriptCVParanoidWhispersScript_WatchForAngryTraders_00ebf390_test.cpp'
         PassPattern = '00ebf390_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0062a180'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreaturePlayerInteraction_0062a180.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreaturePlayerInteraction_0062a180_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
+        PassPattern = '0062a180_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
