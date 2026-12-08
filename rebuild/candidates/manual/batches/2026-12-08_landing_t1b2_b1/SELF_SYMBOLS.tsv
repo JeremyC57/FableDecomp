@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given
+00ea85e0	?UnLimboSword@CV_MazeResearchScript@NScript@@QAEXXZ	RELOCATION_MATCH	?UnLimboSword@CV_MazeResearchScript@NScript@@QAEXXZ
+00ddb2f0	?WatchForHeroWinOrLose@CQ_PrisonRaceScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForHeroWinOrLose@CQ_PrisonRaceScript@NScript@@QAEXXZ
+0062ae50	?EAControlledCreatureZTarget@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	?EAControlledCreatureZTarget@CWorld@@QAEXPBVCGameEvent@@@Z
+0062bb70	?EAControlledCreatureUnsheatheRangedWeapon@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	?EAControlledCreatureUnsheatheRangedWeapon@CWorld@@QAEXPBVCGameEvent@@@Z

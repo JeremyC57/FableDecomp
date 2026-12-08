@@ -1,0 +1,9 @@
+address	class	verdict	reason	headers
+00ea85e0	NScript::CV_MazeResearchScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	CV_MazeResearchScript.h
+00ddb2f0	NScript::CQ_PrisonRaceScript	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+0062ae50	CWorld	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+0062bb70	CWorld	RELOCATION_MATCH	test PASS, strict headers + strict leaf	-
+0052ad00	CThingMarker	HELD	not regraded: the inline-ctor Alloc needs the full CThing virtual model (T1B1 hold; CThing.h unchanged at HEAD)	-
+00d720e0	NScript::CQ_HangingTreeGoodScript::CHTG_Audience	HELD	the ctor 0x00D72160 still lands as `??0CHTG_Audience` (NAME_FIXES, PRIORITY beh70); not ported in this round	-
+0062d190	CWorld	HELD	calls ??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x13af75c9@@ (0x0062E9B0), an anonymous-namespace ctor of the CWorld TU: a row TU emits its own ?A0x hash, so the call cannot bind to retail (needs object mode / a ruling)	-
+0062b8e0	CWorld	HELD	callee 0x004379A0 is CPlayerGui::OnEventUnsheatheWeapon (Ego_r + FableWin ?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ) but lands as the made-up ?Run@T@@QAEXXZ (NAME_FIXES.tsv); not authored	-

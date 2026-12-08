@@ -58614,3 +58614,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e502e0	NScript::CV_BeardyBaldyScript::WatchForNewTash	NScript::CV_BeardyBaldyScript	unknown	undefined	0		0			discovered	function_partition							
 00f03330	NScript::CQ_AmbushTradersScript::WatchForAllTradersDead	NScript::CQ_AmbushTradersScript	unknown	undefined	0		0			discovered	function_partition							
 00f0ee90	NScript::CQ_AmbushTradersScript::WatchForHeroProximity	NScript::CQ_AmbushTradersScript	unknown	undefined	0		0			discovered	function_partition							
+00ea85e0	NScript::CV_MazeResearchScript::UnLimboSword	NScript::CV_MazeResearchScript	unknown	undefined	0		0			discovered	function_partition							
+00ddb2f0	NScript::CQ_PrisonRaceScript::WatchForHeroWinOrLose	NScript::CQ_PrisonRaceScript	unknown	undefined	0		0			discovered	function_partition							
+0062ae50	CWorld::EAControlledCreatureZTarget	CWorld	unknown	undefined	0		0			discovered	function_partition							
+0062bb70	CWorld::EAControlledCreatureUnsheatheRangedWeapon	CWorld	unknown	undefined	0		0			discovered	function_partition							
+009856c0	CAIStateGroup_OpinionReactionRoot::HeroTitleAtHeroIsRunnable	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							
+00985890	CAIStateGroup_OpinionReactionRoot::HeroTitleToSelfIsRunnable	CAIStateGroup_OpinionReactionRoot	unknown	undefined	0		0			discovered	function_partition							

@@ -1,0 +1,6 @@
+address	class	name	status	reason
+0052ad00	CThingMarker	-	HELD	not regraded: the inline-ctor Alloc needs the full CThing virtual model (T1B1 hold; CThing.h unchanged at HEAD)
+00d720e0	NScript::CQ_HangingTreeGoodScript::CHTG_Audience	-	HELD	the ctor 0x00D72160 still lands as `??0CHTG_Audience` (NAME_FIXES, PRIORITY beh70); not ported in this round
+0062d190	CWorld	-	HELD	calls ??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x13af75c9@@ (0x0062E9B0), an anonymous-namespace ctor of the CWorld TU: a row TU emits its own ?A0x hash, so the call cannot bind to retail (needs object mode / a ruling)
+0062b8e0	CWorld	-	HELD	callee 0x004379A0 is CPlayerGui::OnEventUnsheatheWeapon (Ego_r + FableWin ?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ) but lands as the made-up ?Run@T@@QAEXXZ (NAME_FIXES.tsv); not authored
+00985a60	CAIStateGroup_OpinionReactionRoot	MarriageCommentUpdate	HELD	3 attempts (scratch/00985a60_try1..3.cpp; shared headers CTCHeroStats_WIVES + CHEROMARRIAGEINFO_CTOR + OpinionReactionRoot). Best: try3 same length 752 but frame 0xf0 vs 0xec; this in ebp vs retail ebx; function-wide zero register ebx vs retail immediates in the wife scan with xor ebp,ebp only after the list dtor. Tail (bl result across the text dtor) close after try2. Next: vary the scan spelling/declaration order, not the tail.

@@ -1,0 +1,14 @@
+RAWDIFF rebuild/src/compiled/00/62/CWorld_EAOpenHeroInformationScreen_0062b070.cpp
+RAWDIFF rebuild/src/compiled/00/64/NPlayerGuiCDrawGuildSeal_DisplayNextMessage_0064a9c8.cpp
+RAWDIFF rebuild/src/compiled/00/6b/CTCBuyableHouse_HasFrameUpdate_006bf7a0.cpp
+RAWDIFF rebuild/src/compiled/00/6b/CTCBuyableHouse_IsComponentSerialisable_006bf7c0.cpp
+RAWDIFF rebuild/src/compiled/00/6c/CTCHeroOpinionDeedLog_PostDeed_006c6990.cpp
+RAWDIFF rebuild/src/compiled/00/75/CTCChest_BulletTimeFrameUpdate_00750960.cpp
+RAWDIFF rebuild/src/compiled/00/75/CTCChest_HasFrameUpdate_00750950.cpp
+RAWDIFF rebuild/src/compiled/00/75/CTCChest_IsComponentSerialisable_00750970.cpp
+RAWDIFF rebuild/src/compiled/00/75/CTCChest_OnInitialActivate_00750530.cpp
+RAWDIFF rebuild/src/compiled/00/7e/CTCActionUseSearch_OnActionUse_007eb6a0.cpp
+RAWDIFF rebuild/src/compiled/00/89/CGameScriptInterface_KickOffQuestStartScreen_00896b60.cpp
+RAWDIFF rebuild/src/compiled/00/89/CGameScriptInterface_OpenChest_00896390.cpp
+RAWDIFF rebuild/tests/00/64/NPlayerGuiCDrawGuildSeal_DisplayNextMessage_0064a9c8_test.cpp
+lvl1=0 files=60 differ_raw=13 differ_ignoring_blank_lines=0 overlay_pp_errors=0

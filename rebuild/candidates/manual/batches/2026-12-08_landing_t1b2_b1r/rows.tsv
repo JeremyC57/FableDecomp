@@ -1,0 +1,3 @@
+address	module	name	length
+009856c0	CAIStateGroup_OpinionReactionRoot	HeroTitleAtHeroIsRunnable	262
+00985890	CAIStateGroup_OpinionReactionRoot	HeroTitleToSelfIsRunnable	262
