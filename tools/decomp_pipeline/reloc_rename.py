@@ -103,8 +103,7 @@ def symtab(objpath):
 def compile_row(addr, src, work, e):
     """Compile `src` as row `addr` -> dict(st, leafsym, pairs, hard, defined)."""
     extra, comp = flags_of(addr)
-    if comp == "qfe4035": V.use_qfe()
-    else: V.use_default()
+    V.use_toolset(comp)   # qfe4035 / rtm-vs2003 / default
     retail = bytes.fromhex(oracle()[addr]["bytes"])
     leaf = leaf_of(src, addr)
     work.mkdir(parents=True, exist_ok=True)
@@ -597,8 +596,7 @@ def test_patch(test, renames, use_conv, cls_mode=False):
 
 def compile_errors(addr, src, work, e):
     extra, comp = flags_of(addr)
-    if comp == "qfe4035": V.use_qfe()
-    else: V.use_default()
+    V.use_toolset(comp)   # qfe4035 / rtm-vs2003 / default
     work.mkdir(parents=True, exist_ok=True)
     p = work / f"{addr}.err.cpp"; p.write_text(V.vc71(src), encoding="utf-8")
     cp = V.cl(["/nologo", "/c"] + V.BASE_FLAGS + extra + [f"/Fo{work / (addr + '.err.obj')}", str(p)], e)

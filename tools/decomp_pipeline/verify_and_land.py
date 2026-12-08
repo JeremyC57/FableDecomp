@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Verify authored candidates (byte-match + behaviour) and auto-land the wins.
 Usage: python verify_and_land.py <workflow_output.json> <oracle.tsv>
-       [--land] [--prune-outside-manifest] [--recheck-landed] [--qfe]
+       [--land] [--prune-outside-manifest] [--recheck-landed] [--qfe | --vs2003]
 Env:   FABLE_ROOT, FABLE_VC71, FABLE_OBJDUMP override the Windows paths; FABLE_WINE=wine runs the
        VC7.1 tools through Wine (FABLE_VC71_LIB adds library directories, os.pathsep-separated).
+       FABLE_VC71_VS2003: the genuine VS .NET 2003 toolset view (default FABLE_VC71) for `compiler: rtm-vs2003` rows.
+A payload entry's optional `compiler` (the catalog's Compiler value: 'qfe4035' or 'rtm-vs2003') selects that row's toolset;
+--qfe / --vs2003 force one toolset for every row and record it in the catalog entries --land writes.
        python verify_and_land.py --prune-fragment-report <report.md>
 Without --land: dry-run report only. With --land: writes src/tests/catalog/oracle for wins.
 A source graded toolchain_library (crawl/purity.py: a stub for VC7.1 library bytes, or for vendor code compiled from
@@ -27,8 +30,16 @@ WINE = os.environ.get("FABLE_WINE")
 # Alternate 13.10.4035 QFE toolset (WinDDK 3790.1830 c1xx.dll+c2.dll). --qfe swaps the
 # compiler binaries only; headers/libs stay RTM. See docs/pipeline/QFE4035_COMPILER_GATE.md.
 QFE = Path(os.environ.get("VC71_QFE", r"D:\Tools\vc71-qfe4035"))
-CL_EXE = VC / "bin" / "cl.exe"   # active compiler (reset by use_qfe()/use_default())
+# Genuine VS .NET 2003 toolset view (Compiler='rtm-vs2003'; 0x00C298D0 READY.md, 2026-12-08): the RTM 13.10.3077 binaries with
+# the VS .NET 2003 Vc7/include + lib (SHA-1 libsig/vs2003_include.sha1) for rows built on VC7.1's own Dinkumware headers (libpk).
+# The Windows default D:\Tools\vc71 already is that install, so the default is FABLE_VC71; the Linux lane (whose FABLE_VC71
+# includes the WinDDK 3790.1830 headers) sets FABLE_VC71_VS2003=$S/wine/vc71rtm_vs2003. Unlike --qfe, it swaps include and lib.
+# Off Windows (Wine) there is no safe default: the lane's FABLE_VC71 carries the WinDDK headers, so use_vs2003() refuses until it is set.
+VS2003 = Path(os.environ["FABLE_VC71_VS2003"]) if os.environ.get("FABLE_VC71_VS2003") else (None if WINE else VC)
+TOOLSETS = ("qfe4035", "rtm-vs2003")   # the catalog's Compiler values ('' = the default FABLE_VC71)
+CL_EXE = VC / "bin" / "cl.exe"   # active compiler (reset by use_qfe()/use_vs2003()/use_default())
 CC_BIN = VC / "bin"             # active compiler's bin dir (for PATH)
+INC_ROOT = VC                   # active toolset's include / lib root (VS2003 under use_vs2003(), else VC)
 SP = ROOT / "rebuild" / "build"
 WORK_ROOT = Path(os.environ.get("LANDVERIFY_WORK", SP / "landverify"))
 WORK_ROOT.mkdir(parents=True, exist_ok=True)
@@ -165,10 +176,39 @@ def use_qfe():
             f"See docs/pipeline/QFE4035_COMPILER_GATE.md")
     CL_EXE, CC_BIN = clexe, QFE / "bin"
 
+def use_vs2003():
+    """Switch to the genuine VS .NET 2003 toolset view: its cl.exe, include and lib. Fails loudly if absent."""
+    global CL_EXE, CC_BIN, INC_ROOT
+    if VS2003 is None:
+        raise FileNotFoundError("VS 2003 toolset view not set: export FABLE_VC71_VS2003 (the Wine lane's FABLE_VC71 has the WinDDK headers)")
+    clexe = VS2003 / "bin" / "cl.exe"
+    if not clexe.exists() or not (VS2003 / "include" / "vector").exists():
+        raise FileNotFoundError(
+            f"VS 2003 toolset view not found: {VS2003} (needs bin/cl.exe and include/vector)\nPoint $FABLE_VC71_VS2003 at RTM "
+            f"13.10.3077 bin + the VS .NET 2003 Vc7/include (SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1) + lib.")
+    CL_EXE, CC_BIN, INC_ROOT = clexe, VS2003 / "bin", VS2003
+
 def use_default():
     """Back to the default parity compiler (FABLE_VC71)."""
-    global CL_EXE, CC_BIN
-    CL_EXE, CC_BIN = VC / "bin" / "cl.exe", VC / "bin"
+    global CL_EXE, CC_BIN, INC_ROOT
+    CL_EXE, CC_BIN, INC_ROOT = VC / "bin" / "cl.exe", VC / "bin", VC
+
+def use_toolset(name):
+    """Select the parity toolset for a catalog `Compiler` value ('' or None = the default FABLE_VC71)."""
+    use_default()
+    if name == "qfe4035": use_qfe()
+    elif name == "rtm-vs2003": use_vs2003()
+    elif name: raise ValueError(f"unknown Compiler value {name!r} (known: {', '.join(TOOLSETS)})")
+
+def toolset_env(e):
+    """`e` for the active toolset (use_vs2003): its include directory in place of FABLE_VC71's, and its lib directory ahead of
+    FABLE_VC71's (the VS 2003 libs must come first, the lane's stay as a fallback). `e` itself for the default and QFE toolsets."""
+    if INC_ROOT == VC: return e
+    e2 = dict(e)
+    for k, sub, keep in (("INCLUDE", "include", False), ("LIB", "lib", True)):
+        old, new = wpath(VC / sub), wpath(INC_ROOT / sub)
+        e2[k] = ";".join((new + ";" + x if keep else new) if x == old else x for x in e2.get(k, "").split(";"))
+    return e2
 
 def wpath(p):
     """A path as the VC7.1 tools must see it: unchanged on Windows, Z:\\... under Wine."""
@@ -213,7 +253,7 @@ def env():
     e["PATH"]=str(CC_BIN)+";"+str(VC/"bin")+";"+e["PATH"]
     e["INCLUDE"]=";".join(str(x) for x in inc);e["LIB"]=";".join(str(x) for x in lib);return e
 
-def cl(args,e): return run_tool(CL_EXE, args, e)
+def cl(args,e): return run_tool(CL_EXE, args, toolset_env(e))
 
 # Shared-header policy (CLAUDE.md "Shared headers"; widened 2026-11-20 with the owner's approval): a row may not define its own
 # model of a class that has a shared header. A definition is `class|struct Name [: bases] {` in the row text with comments and
@@ -485,12 +525,12 @@ def behaviour_of(test_text, addr, patt, work, e, sobj=None):
     def _run_exe():
         rn=subprocess.run(([WINE] if WINE else [])+[str(exe)],capture_output=True,text=True,errors="replace",env=e)
         return "PASS" if (rn.returncode==0 and re.search(re.escape(patt),rn.stdout or "")) else "FAIL"
-    lk=run_tool(VC/"bin"/"link.exe",["/nologo",f"/out:{exe}",str(tobj)],e)
+    lk=run_tool(VC/"bin"/"link.exe",["/nologo",f"/out:{exe}",str(tobj)],toolset_env(e))
     if lk.returncode==0 and exe.exists():
         return _run_exe()
     if sobj is not None and Path(sobj).exists():
         exe.unlink(missing_ok=True)
-        lk2=run_tool(VC/"bin"/"link.exe",["/nologo",f"/out:{exe}",str(sobj),str(tobj)],e)
+        lk2=run_tool(VC/"bin"/"link.exe",["/nologo",f"/out:{exe}",str(sobj),str(tobj)],toolset_env(e))
         if lk2.returncode==0 and exe.exists():
             return _run_exe()
     return "LINK_FAIL"
@@ -508,9 +548,15 @@ def main():
     outf=Path(sys.argv[1]); oraclef=Path(sys.argv[2]); land="--land" in sys.argv
     prune="--prune-outside-manifest" in sys.argv
     qfe="--qfe" in sys.argv
+    vs2003="--vs2003" in sys.argv
+    if qfe and vs2003: raise SystemExit("--qfe and --vs2003 exclude each other")
+    forced="qfe4035" if qfe else ("rtm-vs2003" if vs2003 else None)   # one toolset for every row; else each entry's `compiler`
     recheck="--recheck-landed" in sys.argv   # dry-run already-landed rows again (lane control)
     if qfe:
         use_qfe(); print(f"[toolset] QFE-4035 compiler: {CL_EXE}")
+    if vs2003:
+        use_vs2003(); print(f"[toolset] VS 2003 view: {VS2003}")
+    active=forced or ""
     data=json.loads(outf.read_text(encoding="utf-8"))["result"]["authored"]
     oracle_rows=list(csv.DictReader(open(oraclef,encoding="utf-8-sig"),delimiter="\t"))
     required_oracle_fields={"address", "name", "length", "bytes"}
@@ -564,6 +610,13 @@ def main():
         if not o: print(f"{addr:10} {'NO_ORACLE':16} {'-':6} {name}"); continue
         work=shard_directory(WORK_ROOT, addr, leaf=True); work.mkdir(parents=True, exist_ok=True)
         src0=vc71(c["source_cpp"]); tst=vc71(c["test_cpp"]); patt=c["pass_pattern"]; mod=c.get("module","_global")
+        # Per-row toolset (the catalog's Compiler value, carried by recheck.py as `compiler`), unless --qfe / --vs2003 forces one.
+        want=forced or (c.get("compiler") or "")
+        if want!=active:
+            try: use_toolset(want)
+            except (FileNotFoundError, ValueError) as ex:
+                use_toolset(active); print(f"{addr:10} {'NO_TOOLSET':16} {'-':6} {name}  {str(ex).splitlines()[0]}"); continue
+            active=want
         # Grade toolchain_library: a documentation stub for bytes the linker copies from a VC7.1 library member
         # (no body to compile). Re-prove it from the library instead and never land it from a payload.
         if purity.classify(src0) == "toolchain_library":
@@ -669,7 +722,7 @@ def main():
         if st.startswith(("MATCH","RELOCATION_MATCH")) and beh=="PASS":
             base=make_base(mod, name.rsplit("::",1)[-1], addr)   # file names use the display leaf, not the symbol selector
             wins.append({"addr":addr,"name":name,"leaf":leaf,"module":mod,"status":st,"pass":patt,"base":base,
-                         "src":src,"test":tst,"oracle_row":o,"flags":list(winflags),"relocs":relpairs})
+                         "src":src,"test":tst,"oracle_row":o,"flags":list(winflags),"relocs":relpairs,"compiler":active})
     print(f"\nWINS: {len(wins)}")
     for w in wins: print(f"  {w['addr']} {w['status']} {w['module']}::{w['leaf']}")
     if land and wins:
@@ -686,8 +739,8 @@ def main():
             if w.get("flags"):
                 flagline=f"        CompilerFlags = '{' '.join(BASE_FLAGS+w['flags'])}'\n"
             # Record the toolset so the real build recompiles QFE wins with 13.10.4035
-            # (RTM cannot reproduce their bytes). See docs/pipeline/QFE4035_COMPILER_GATE.md.
-            compilerline="        Compiler = 'qfe4035'\n" if qfe else ""
+            # (RTM cannot reproduce their bytes; docs/pipeline/QFE4035_COMPILER_GATE.md) and VS 2003 wins on the genuine headers.
+            compilerline=f"        Compiler = '{w['compiler']}'\n" if w.get("compiler") else ""
             entries.append("    [pscustomobject]@{\n"
                 f"        Address = '{w['addr']}'\n        Module = '{w['module']}'\n"
                 f"        Source = '{source_rel}'\n        TestSource = '{test_rel}'\n"

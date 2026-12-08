@@ -24,6 +24,7 @@ for a in addrs:
     r={"address":a,"module":d.get('Module','m'),"name":cat[a].split('\t')[1],"source_cpp":s,"test_cpp":open(tp,encoding='utf-8',errors='surrogateescape').read(),"pass_pattern":d.get('PassPattern',a+'_TEST PASS'),"leaf":leaf[0].strip() if leaf else ""}
     fl=[t for t in d.get('CompilerFlags','').split() if t not in base]
     if fl: r["flags"]=fl
+    if d.get('Compiler'): r["compiler"]=d['Compiler']   # qfe4035 / rtm-vs2003 (verify_and_land per-row toolset)
     rows.append(r)
 json.dump({"result":{"authored":rows}},open(out+'_payload.json','w'))
 open(out+'_oracle.tsv','w').write('address\tname\tlength\tbytes\n'+''.join(cat[r['address']] for r in rows))

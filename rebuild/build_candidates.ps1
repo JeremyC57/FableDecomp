@@ -12,6 +12,10 @@ $vcRoot = 'D:\Tools\vc71'
 # (~11 retail objects RTM 3077 cannot reproduce) compile with this cl.exe; headers/libs stay
 # RTM. Override with $env:VC71_QFE. See docs/pipeline/QFE4035_COMPILER_GATE.md.
 $vcQfeRoot = if ($env:VC71_QFE) { $env:VC71_QFE } else { 'D:\Tools\vc71-qfe4035' }
+# Genuine VS .NET 2003 toolset. Entries tagged Compiler='rtm-vs2003' (rows built on VC7.1's own Dinkumware headers: libpk) compile,
+# test and link with its include + lib (SHA-1 tools/decomp_pipeline/libsig/vs2003_include.sha1). D:\Tools\vc71 is that install, so
+# the default is $vcRoot; override with $env:FABLE_VC71_VS2003 (verify_and_land.py reads the same variable).
+$vcVs2003Root = if ($env:FABLE_VC71_VS2003) { $env:FABLE_VC71_VS2003 } else { $vcRoot }
 $sourceRoot = Join-Path $rebuildRoot 'src\compiled'
 $outDir = Join-Path $rebuildRoot "build\candidates-$Configuration"
 $reportDir = Join-Path $rebuildRoot 'compile-gate'
@@ -412269,12 +412273,28 @@ try {
             $entry.CompilerFlags -split '\s+'
         } else { @('/O2','/Oy','/W3') }
         # Entries tagged Compiler='qfe4035' need the 13.10.4035 backend to reproduce their bytes.
-        $entryCompilerRoot = if ($entry.PSObject.Properties['Compiler'] -and $entry.Compiler -eq 'qfe4035') {
+        $entryCompiler = if ($entry.PSObject.Properties['Compiler']) { $entry.Compiler } else { '' }
+        $entryCompilerRoot = if ($entryCompiler -eq 'qfe4035') {
             if (-not (Test-Path -LiteralPath (Join-Path $vcQfeRoot 'bin\cl.exe'))) {
                 throw "Entry $($entry.Address) needs the QFE-4035 toolset but $vcQfeRoot\bin\cl.exe is missing (see docs/pipeline/QFE4035_COMPILER_GATE.md)"
             }
             $vcQfeRoot
+        } elseif ($entryCompiler -eq 'rtm-vs2003') {
+            if (-not (Test-Path -LiteralPath (Join-Path $vcVs2003Root 'bin\cl.exe')) -or -not (Test-Path -LiteralPath (Join-Path $vcVs2003Root 'include\vector'))) {
+                throw "Entry $($entry.Address) needs the VS 2003 toolset but $vcVs2003Root has no bin\cl.exe or include\vector (set FABLE_VC71_VS2003)"
+            }
+            $vcVs2003Root
+        } elseif ($entryCompiler) {
+            throw "Entry $($entry.Address) has an unknown Compiler '$entryCompiler' (known: qfe4035, rtm-vs2003)"
         } else { $vcRoot }
+        # rtm-vs2003 swaps the include set and puts its lib first for this entry's compile, test compile and link (QFE keeps RTM's);
+        # restored after the test run.
+        $entryInclude = $env:INCLUDE
+        $entryLib = $env:LIB
+        if ($entryCompiler -eq 'rtm-vs2003') {
+            $env:INCLUDE = "$(Join-Path $vcVs2003Root 'include');$(Join-Path $rebuildRoot 'include');$(Join-Path $rebuildRoot 'tests')"
+            $env:LIB = "$(Join-Path $vcVs2003Root 'lib');$entryLib"
+        }
         # Row objects define use_ansi.h's guard: no lane /DEFAULTLIB:"libcp" (retail was /MD). Same rule as verify_and_land.py
         # row_defines(): not for a /MD or /MT entry, and never for the test compile below (tests link libcp).
         $rowDefines = if ($entryFlags | Where-Object { $_ -in @('/MD','/MDd','/MT','/MTd') }) { @() } else { @('/D_USE_ANSI_CPP') }
@@ -412314,6 +412334,8 @@ try {
         }
         $runOutput = & $testExe 2>&1
         $runExit = $LASTEXITCODE
+        $env:INCLUDE = $entryInclude
+        $env:LIB = $entryLib
         $runOutput | Set-Content -LiteralPath $testRunLog -Encoding UTF8
         $behaviorPassed = $runExit -eq 0 -and ($runOutput -match $entry.PassPattern)
         $results += [pscustomobject]@{
