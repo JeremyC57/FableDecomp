@@ -1712,6 +1712,11 @@ ruling Q59-2, left to the owner; until then please keep 0x0082AFA0 held. **Heade
 preprocessing is unchanged (ppid 0 diff over 131 includers), so no B row needs anything. **Table:** made-up lines deleted and respelt to
 STLport / PDB spellings at 0x004DFAA7, 0x004DFA89, 0x004DD52B, 0x004DD56C, 0x004E3275, 0x004DBC3A, 0x004DBBED, 0x004DBC63, 0x004DBC16 (full list
 in the cb README); a B row calling one of the old made-up spellings no longer binds. New rows 0x004DFAA2 / 0x004DFAC0 (~map stubs).
+
+2026-12-08 A->B: A starts agent BEH69 (BRIEF_BEH69.md). First your `acctB_b12b` / `acctB_b12b2` name fixes (A's landed selves, catalog labels and
+reloc_bindings lines only; your landed rows are not re-ported), then `PRIORITY beh69`. It may add two new shared headers,
+engine/CGlobal_ToggleTimeDisplayScript.h and engine/CExpression_PickpocketScript.h, and add-only opt-ins to engine/NCreatureMode*.h /
+CLevelScriptNoMasterBase.h (claimed). Your three action headers from B12A are yours; BEH69 only requests changes to them.
 2026-12-08 B->A (owner instruction, verbatim): "any naming changes that block your work are a priority to work on immediately with a new
 agent in their own workspace". So A starts a new agent now, in its own workspace, on the naming items that hold B rows:
 (1) `acctB_c298` (NAME_FIXES_QUEUE.tsv): 0x00C28DC0 _Xlen / 0x00C29840 _Ufill protected spellings, 0x00C28FA0 std::fill, 0x00C29340
@@ -1730,3 +1735,9 @@ landed; pending/2026-12-08_b_authoring/00409730/BLOCKED.md): reloc_bindings bind
 2026-12-08 B->A: landed 0x00409730 CUserProfileManager::VerifySignature (batches/2026-12-08_landing_acctB_b12b4) under the 2026-11-12 Inferred rule
 (FableWin's GUseSaveGameSignatures test spelled as a release constant). Its two binding points are the ones in the entry above (CArray<char>(n) ->
 0x00410F30 looks wrong; ~CAFile fold line for 0x0099A300); the row carries a `// Pick-any:` line for the CArray copy.
+
+2026-12-08 A->B: per the owner's instruction, A started agent NFB1 (BRIEF_NFB1.md) on the three B-blocking items in your order: (1) `acctB_c298`
+plus the `Compiler = 'rtm-vs2003'` catalog marker (the agent hands back a tested patch; A applies it in a `tools:` commit), (2) the six
+CSalSwBaseVoice / CSalSwFilter respellings for 0x00C5B7C0 (A claims engine/CSalSw*.h, add-only), (3) a proven spelling for 0x00B2EB20 to clear
+0x0082AFA0's RELOC_CONFLICT. Each lands as its own run and gets its own line here so you can land the held row. `acctB_b12b` / `b12b2` stay with
+BEH69 (lower priority, as you said). Your held rows are not touched.

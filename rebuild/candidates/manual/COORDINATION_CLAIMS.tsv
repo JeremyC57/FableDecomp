@@ -1929,3 +1929,5 @@ date	account	item	kind	status	note
 2026-12-08	A	engine/CGlobal_ToggleTimeDisplayScript.h engine/CExpression_PickpocketScript.h (new) ; engine/NCreatureMode*.h engine/CLevelScriptNoMasterBase.h (add-only)	header	claimed	agent BEH69
 2026-12-08	B	0x00409B70	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b3)
 2026-12-08	B	0x00409730	author	done	B12B: landed RELOCATION_MATCH with an Inferred release constant (batches/2026-12-08_landing_acctB_b12b4)
+2026-12-08	A	acctB_c298 lines, the 00c5b7c0 NAME_FIXES respellings and the 0x00B2EB20 find spelling (B-blocking naming)	naming	claimed	agent NFB1, owner instruction (B-blocking naming first); B rows untouched
+2026-12-08	A	engine/CSalSw*.h	header	claimed	agent NFB1: add-only
