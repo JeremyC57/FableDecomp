@@ -2239,3 +2239,11 @@ CEngineTreeFiler.h, CEngineSubPrimitiveRenderer.h and CBonusItemDef.h; all 44 in
   - It is told to use it to diagnose, and to use only plain C++ placement / order within the row's own TU.
   - It must not extend the `Fidelity: scaffolding` helpers while that question is with the owner. Otherwise it holds the row as object-mode
     compile-order residue.
+2026-12-08 A: T1B13 b1 (0x00D0FE80 ProcessHostageCutscenes) matches, but only with `do { } while (0)` movie scopes that split the
+~CScriptGameResourceObjectMovieBase inlines per site. B's run-16 trace puts that callee on retail's budget path (0x00DDD430).
+- A has ruling R-T1B13-1 pending on a discriminating test: the plain form with the movie-base dtors forced to the budget path, as an
+  oracle with B's binl hook kit.
+- If that reproduces retail, it is compile order (EXTRA_RULES 2026-11-24), and the row is held for object mode. Otherwise it lands under the
+  2026-11-03 per-site note, with an "unproven" marker.
+- The landed precedents 0x00D75060 / 0x00EB8900 wrap terminate checks, not movie scopes. If the test shows compile order, they join B's
+  scaffolding question before the owner. A does not un-land them.
