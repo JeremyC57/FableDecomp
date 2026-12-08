@@ -17,6 +17,11 @@ protected:
     unsigned int m_ffStatus;
 };
 class CSalBuffer : public CSalBufferBase {
+#ifdef FABLE_RETAIL_CSALBUFFER_OPENALVOICE_FRIEND
+    // Inferred: the native voice reads the private m_OALBuffer directly (CSalOpenALVoice::GetBufferID 0x00C724F0:
+    // mov ecx,[eax+30h] on the buffer reference, no accessor call); friendship keeps the proven member access.
+    friend class CSalOpenALVoice;
+#endif
 #ifdef FABLE_RETAIL_CSALBUFFER_USE_PORT30
 public:
     int Use();

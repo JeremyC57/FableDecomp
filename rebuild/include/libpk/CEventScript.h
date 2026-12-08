@@ -18,8 +18,13 @@ public:
     virtual CFlagOverrideBase* GetFlagOverride()=0;
     virtual CEvent* CreateEventFromParameters(void*,void*,void*,void*,void*,void*)=0;
     virtual ~CScriptRoot(){}
+#ifdef FABLE_RETAIL_LIBPK_EVENT_SCRIPT_OWNER_MEMBER
+    // B12B run 16 (row 0x00C2CBD0): the root is a pure interface (vtable 0x012B463C: slots 0..6 _purecall + the
+    // destructor 0x00C2C700, vtable store only) with no data; the owner at +4 is CEventScript's first member (below).
+#else
     CScriptRoot(CScriptOwner* owner):m_pOwner(owner){}
     CScriptOwner* m_pOwner;
+#endif
 };
 // Concrete registry belongs to the existing shared PKCTRList family. The
 // original owner tail/registry implementation is not consumed by this constructor.
@@ -70,15 +75,23 @@ public:
     virtual CEvent* CreateEventFromParameters(void*,void*,void*,void*,void*,void*);
     virtual ~CEventScript();
     CEventScript(CScriptOwner*);
+#ifdef FABLE_RETAIL_LIBPK_EVENT_SCRIPT_OWNER_MEMBER
+    CScriptOwner* m_pOwner;
+#endif
     CEventContainer m_events;
     CFlagOverride m_flags;
 };
-FABLE_STATIC_ASSERT(sizeof(CScriptRoot)==8);
-FABLE_STATIC_ASSERT(offsetof(CScriptOwner,m_registry)==16);
-FABLE_STATIC_ASSERT(sizeof(CEventContainer)==48);
-FABLE_STATIC_ASSERT(sizeof(CFlagOverride)==12);
-FABLE_STATIC_ASSERT(offsetof(CEventScript,m_events)==8);
-FABLE_STATIC_ASSERT(offsetof(CEventScript,m_flags)==56);
-FABLE_STATIC_ASSERT(sizeof(CEventScript)==68);
+#ifdef FABLE_RETAIL_LIBPK_EVENT_SCRIPT_OWNER_MEMBER
+FABLE_STATIC_ASSERT(sizeof(CScriptRoot)==4);
+FABLE_STATIC_ASSERT(offsetof(CEventScript,m_pOwner)==4);
+#else
+FABLE_STATIC_ASSERT_AT(76, sizeof(CScriptRoot)==8);
+#endif
+FABLE_STATIC_ASSERT_AT(77, offsetof(CScriptOwner,m_registry)==16);
+FABLE_STATIC_ASSERT_AT(78, sizeof(CEventContainer)==48);
+FABLE_STATIC_ASSERT_AT(79, sizeof(CFlagOverride)==12);
+FABLE_STATIC_ASSERT_AT(80, offsetof(CEventScript,m_events)==8);
+FABLE_STATIC_ASSERT_AT(81, offsetof(CEventScript,m_flags)==56);
+FABLE_STATIC_ASSERT_AT(82, sizeof(CEventScript)==68);
 #endif
 #endif

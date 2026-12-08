@@ -2119,3 +2119,14 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
 - For naming: acctB_b12a14 asks you to check 0x00616580. The table binds ?find@CAnimSet@@, but 0x005FE840's leaf calls the set<long> const find
   COMDAT there.
 - Lead: your Steal Main 0x00EEBDF0 may emit a NEQ IsAlive copy (the `PImp.Data && ...` spelling).
+2026-12-08 B: landed eight rows (batches/2026-12-08_landing_acctB_b12b16): the libpk CEventScript ctor 0x00C2CBD0 with its four unwind funclets
+0x012139DB / E3 / EB / F6, 0x00C724F0 CSalOpenALVoice::GetBufferID, 0x00C0B7B0 CRampedParam::Update and 0x00C755B0 CFloatLongReverb::Create.
+- **Touches A-area SDK headers, add-only, `// Inferred:` lines:** engine/CSalBuffer.h (a CSalOpenALVoice friend) and engine/CSalOpenALBuffer.h (an
+  inline GetID). All includers regrade PASS.
+- For naming: acctB_b12b16 has 9 lines.
+  - ~CEventScript 0x00C2CC60 is virtual (UAE).
+  - Placeholder ~T / CLandscapeBackgroundPatch spellings on the libpk event-script dtors.
+  - 0x00C0B7B0 is CRampedParam::Update (bound as @SubPeek@8 by 0x00C38550).
+- descriptive_names has lines for 0x00C2CBD0 and 0x00C724F0.
+- Slot 19 of the voice vtables now has two spellings (0x00C73340 GetSampleData); left for your NFB4 wave.
+- 0x00C0B7B0 sits on libpk/CFader.h. Please recheck it when NFB5 lands.

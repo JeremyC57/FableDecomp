@@ -42176,3 +42176,4 @@ _fprintf	00bfedf4	00a15890
 ?BoastUseNoHealthPotions@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z	00ce4600	00ce1c90
 ?BoastUseNoWeapons@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z	00ce3d90	00ce1c90
 ?BoastUseOnlyFryingPan@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z	00ce40d0	00ce1c90
+?Create@CFloatLongReverbModule@@QAEXIAAPAXPAHH@Z	00c89110	00c755b0

@@ -1,3 +1,19 @@
+# 00c724f0 -- MATCHED under the SDK name (run 16, B12B): ?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z, MATCH, 1 grade
+- Source 00c724f0.cpp: `ruiID = rBuffer.m_OALBuffer.GetID(); return 0;` on the shared SDK headers (CSalOpenALVoice.h QUEUE_CORE_PASS31
+  declares slot 19 `virtual int GetBufferID(CSalBuffer&, unsigned int&);`, protected -> MAE). Opt-ins: CSalBuffer.h friend +
+  CSalOpenALBuffer.h inline GetID (hdr/README.md, both `// Inferred:`, A-area SDK headers, add-only).
+- fg MATCH; vt PASS (and FAIL with the store removed); vland strict MATCH PASS, no WARN/RELOC_; pick-any: pickany_vs_retail lists
+  nothing; the TU's only other COMDAT is ?GetID@CSalOpenALBuffer@@QBEIXZ (leaf does not reference it; no retail address known).
+- payload.json/oracle.tsv = this SDK-named row. payload.HOLD_name.json (GetSampleData) stays held, superseded; not for landing.
+- Name basis: one source (GameCODA SDK header as reconstructed by Codex pass 31) + vtable 0x012BEE40 = CSalOpenALVoice (common base of
+  0x012B8CC8 / 0x012B8D48, see run-15 notes) -> descriptive_names line needed (basis: SDK header, slot 19).
+- COORDINATOR: slot 19 now has two spellings: this row GetBufferID; the landed override 0x00C73340 is
+  ?GetSampleData@CAudioDeviceOpenAL@@UAEJPAUCAudioSample@@PAPAX@Z and its inline callee 0x00C732F0 ?GetPlaybackData@CSampleData@@QAEJPAPAX@Z
+  (the SDK's CSalOpenALBuffer::GetStereoID(unsigned int&) shape: m_uiBuffer[0] when 2 channels, else MakeStereoBuffer + m_uiBuffer[1]).
+  One slot = one name says 0x00C73340 should be ?GetBufferID@<derived voice>@@MAEHAAVCSalBuffer@@AAI@Z; the derived class (2D vs 3D for
+  0x012B8D48) is not proven here, so no NAME_FIXES line. The landed callers 0x00C72C40 / 0x00C72A40 call slot 19 as PrepareBuffer(CItem*,
+  unsigned long*) through the vtable (no relocation; bytes unaffected).
+
 # 00c724f0 CAudioSource::GetSampleData -- MATCH (run 15, B12B), 1 grade
 What made it match: nothing special -- plain C++ getter (`*data = sample->m_data.m_pSource; return 0;`), stock flags. A thiscall
 virtual that never reads `this` gives retail's [esp+4] / [esp+8] loads and `ret 8`.
