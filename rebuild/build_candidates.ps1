@@ -412461,6 +412461,14 @@ $catalog = @(
         TestSource = '00/9b/CPersistContext_TransferSubComponentLoadText_009bbcc0_test.cpp'
         PassPattern = '009bbcc0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00524290'
+        Module = 'CThingManager'
+        Source = '00/52/CThingManager_SaveGameState_00524290.cpp'
+        TestSource = '00/52/CThingManager_SaveGameState_00524290_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT105'
+        PassPattern = '00524290_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

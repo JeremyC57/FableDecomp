@@ -41,6 +41,12 @@ public:
     void SaveToGameStateScript(CCharString&);
 #endif
     void SaveToGameStateBinary(CPersistContext&);
+#ifdef FABLE_RETAIL_CENTITYRUNTIMEPERSISTENCE_DTOR_DECL
+    // Opt-in (B12B run 12, row 0x00524290 CThingManager::SaveGameState): Ego_r.pdb / FableWin.pdb ??1CEntityRuntimePersistence@NThingManager@@QAE@XZ
+    // (Ego_r thing_manager.obj, FableWin 0x01D312E0), out of line in retail at 0x0052C4B0 (SaveGameState destroys its old_persistence local with
+    // `call 0x0052C4B0` at 0x00524892; FableWin 0x01D3886E calls ??1 there). Declaration only: callers call it, the body is row 0x0052C4B0.
+    ~CEntityRuntimePersistence();                                                       // 0x0052C4B0
+#endif
 #ifdef FABLE_RETAIL_CENTITYRUNTIMEPERSISTENCE_CLEAR
     // Opt-in (chunk 765, row 0x00520C70 CThingManager::ClearPersistenceDataForSection): Ego_r.pdb / FableWin.pdb
     // ?ClearPersistenceDataForSection@CEntityRuntimePersistence@NThingManager@@QAEXABVCCharString@@@Z, out of line at 0x00520390.

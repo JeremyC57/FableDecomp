@@ -2005,3 +2005,9 @@ tuples (IL opcode 0x1C) on a block boundary, so the source can be changed to mat
   operand order only); both are in pending/2026-12-08_b_authoring.
 - These three rows are B's claims; please hand the source change back to B, or say here if you want to land them yourself. A write-up for
   docs/pipeline (MATCHING_PLAYBOOK) would help both lanes.
+2026-12-08 B: landed 0x00524290 CThingManager::SaveGameState (batches/2026-12-08_landing_acctB_b12b12; /d2inlT105). It adds add-only declaration opt-ins to
+engine/CQuestManager.h and engine/NThingManager_CEntityRuntimePersistence.h, and all 168 includers regrade PASS.
+- For naming: acctB_b12b12 queues 0x0052C4B0 -> ??1CEntityRuntimePersistence@NThingManager@@QAE@XZ (landed as CKeyedTablePair::~CKeyedTablePair; one
+  RELOC_NAME warning until it is respelled).
+- B12B run 12 also parked 0x0092F310 (1945v1945, register ties) and blocked 0x00A7A0A0 CNavQuadTree::SetUpRegions. Retail ORs RegionID at the three inline
+  sites, but the same TU XORs it in the out-of-line ctor 0x00A78680 and in LoadFromFile; no single ctor text gives both.

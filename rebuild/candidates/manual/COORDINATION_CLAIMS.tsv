@@ -2003,3 +2003,6 @@ date	account	item	kind	status	note
 2026-12-08	B	0x009BBCC0	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b11)
 2026-12-08	B	0x00C461E0	author	parked	B12B run 11: /Op v3 DIFFER(162v163); pending/2026-12-08_b_authoring/00c461e0
 2026-12-08	B	0x00A2F740	author	terminal	B12F: c2 barrier-rule residue (pending/2026-12-08_b_authoring/00a2f740/TERMINAL.md)
+2026-12-08	B	0x00524290	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b12)
+2026-12-08	B	0x00A7A0A0	author	blocked	B12B run 12: retail ORs RegionID at the 3 SetUpRegions sites, the same TU XORs in the ctor 0x00A78680 (pending/2026-12-08_b_authoring/00a7a0a0/BLOCKED.md)
+2026-12-08	B	0x0092F310	author	parked	B12B run 12: DIFFER(1945v1945), register ties only, 9 grades

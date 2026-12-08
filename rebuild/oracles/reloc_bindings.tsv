@@ -42107,3 +42107,9 @@ _fprintf	00bfedf4	00a15890
 ?StartLinearFade@CAudioSource@@QAEX_JM@Z	00c72130	00c72200
 ?exp@@YAMM@Z	00c595e0	00c72200
 ?g_AudioClockRate@@3_JA	0139ca20	00c72200
+??4?$_Rb_tree@_KU?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@U?$_Select1st@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@U?$less@_K@2@V?$allocator@U?$pair@$$CB_KVCPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	0052a070	00524290
+??4?$vector@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@V?$allocator@VCEntityScriptInfo@CEntityRuntimePersistence@NThingManager@@@std@@@std@@QAEAAV01@ABV01@@Z	0052bff0	00524290
+?RuntimeSaveGameHero@CThingManager@@AAEX_N@Z	00523b40	00524290
+?RuntimeSaveGamePersistentEntitiesInLoadedMaps@CThingManager@@AAEX_N@Z	00523cf0	00524290
+?SaveToGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z	00521620	00524290
+?SaveToGameStateScript@CEntityRuntimePersistence@NThingManager@@QAEXAAVCCharString@@@Z	0051eda0	00524290
