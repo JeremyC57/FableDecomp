@@ -412378,6 +412378,21 @@ $catalog = @(
         TestSource = '00/cf/NScriptCQAwakeningTheOracleScript_WatchForAliveTablets_00cff110_test.cpp'
         PassPattern = '00cff110_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '009a2000'
+        Module = 'CStreamingFontBank'
+        Source = '00/9a/CStreamingFontBank_Preload_009a2000.cpp'
+        TestSource = '00/9a/CStreamingFontBank_Preload_009a2000_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /O2 /Oy'
+        PassPattern = '009a2000_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0040a7f0'
+        Module = 'CUserProfileManager'
+        Source = '00/40/CUserProfileManager_ApplyVideoValues_0040a7f0.cpp'
+        TestSource = '00/40/CUserProfileManager_ApplyVideoValues_0040a7f0_test.cpp'
+        PassPattern = '0040a7f0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -75,5 +75,34 @@ inline void FABLE_FASTCALL UpdateUseStreamingFontCacheEntry(StreamingFontCacheBu
 }
 }
 #endif
+#ifdef FABLE_RETAIL_STREAMING_FONT_CACHE_PRELOAD
+// Retail opt-in (B12B, row 0x009A2000 CStreamingFontBank::Preload): the module's anonymous-namespace texture-cache statics and
+// cache helpers the row reads. Names: Ego_d.pdb PUB32 ?GFontTextureCacheUpdateFlag@?A0xfe46a155@@3_NA /
+// ?GFontTextureCacheUpdateMask@?A0xfe46a155@@3PAEA and FableWin.pdb module lib_streaming_font_bank.obj S_LDATA32 (same names; flag
+// 0x013C5A70 precedes the pending ring head / tail 0x013C5A74 / 0x013C5A78 as GFontTextureCacheUpdateFlag precedes
+// g_HeadPendingLoadedGlyphs / g_TailPendingLoadedGlyphs in FableWin; mask 0x013BD808 lies 0x21C before textureCacheMem 0x013BDA24 as in
+// FableWin); textureCacheMem / textureCacheMemOffset as the landed 0x009A3640 / 0x009A1660 bind them. Helpers: FableWin
+// ?GetCacheMemoryOffset@?A0xfe46a155@@YIPAEAAUStreamingFontCacheBufferData@1@G@Z (0x02FB4670: cacheIndex * entrySize + textureCacheMem),
+// ?GetCacheEntryCoordX@...@@YIKAAUStreamingFontCacheBufferData@1@G@Z (0x02FB83E0: cacheIndex % width) and ...CoordY (cacheIndex / width),
+// parameters `data`, `cacheIndex` (FableWin S_BPREL32); inline in retail (no out-of-line copy; Preload computes them in place).
+namespace {
+extern unsigned char* textureCacheMem;                                   // 0x013BDA24
+extern unsigned long textureCacheMemOffset;                              // 0x013BDA4C
+extern bool GFontTextureCacheUpdateFlag;                                 // 0x013C5A70
+extern unsigned char GFontTextureCacheUpdateMask[];                      // 0x013BD808
+inline unsigned char* FABLE_FASTCALL GetCacheMemoryOffset(StreamingFontCacheBufferData& data, unsigned short cacheIndex)
+{
+    return textureCacheMem + data.entrySize * cacheIndex;
+}
+inline unsigned long FABLE_FASTCALL GetCacheEntryCoordX(StreamingFontCacheBufferData& data, unsigned short cacheIndex)
+{
+    return cacheIndex % data.width;
+}
+inline unsigned long FABLE_FASTCALL GetCacheEntryCoordY(StreamingFontCacheBufferData& data, unsigned short cacheIndex)
+{
+    return cacheIndex / data.width;
+}
+}
+#endif
 #endif
 #endif

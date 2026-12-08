@@ -1987,3 +1987,5 @@ date	account	item	kind	status	note
 2026-12-08	A	T1B8 batches (tier 1b after T1B7, T1B8_ROWS.tsv, from 0x00CFF110)	author	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_T1B8.md; NScript / CQ_* / CV_* / CScript* / CWorld / CThing* headers add-only
 2026-12-08	A	T1B8 batches (tier 1b after T1B7, T1B8_ROWS.tsv, from 0x00CFF110)	author	done	agent finished; coordinator landed b1 (0x00CFF110); the rest is PRIORITY t1b9
 2026-12-08	A	T1B9 batches (tier 1b after T1B8, T1B9_ROWS.tsv, from 0x00DD03D0)	author	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_T1B9.md; NScript / CQ_* / CV_* / CScript* / CWorld / CThing* headers add-only
+2026-12-08	B	0x009A2000	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b10)
+2026-12-08	B	0x0040A7F0	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b10)

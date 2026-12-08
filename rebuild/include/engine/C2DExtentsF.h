@@ -10,5 +10,10 @@ public:
     C2DExtentsF() { }
     C2DExtentsF(float x, float y) : X(x), Y(y) { }
     C2DExtentsF(const C2DExtentsF& other) : X(other.X), Y(other.Y) { }
+#ifdef FABLE_RETAIL_C2DEXTENTSF_INITIALISE
+    // Retail opt-in (B12B, row 0x0040A7F0 CUserProfileManager::ApplyVideoValues): FableWin.pdb ?Initialise@C2DExtentsF@@QAEXMM@Z
+    // (FableWin 0x01813328, called 13 times there for the aspect ratio); inline in retail (two float stores).
+    void Initialise(float x, float y) { X = x; Y = y; }
+#endif
 };
 #endif

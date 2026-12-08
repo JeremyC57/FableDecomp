@@ -12,6 +12,13 @@ public:
     // Opt-in (chunk 2051, row 0x0042EC7C CNewFrontendGameComponent::Run): Ego_r.pdb ?ResetDimensions@CUIScreenUnitConverter@NUISystem@@SIXXZ, retail 0x0040F0E0 (landed). Declaration only.
     static void __fastcall ResetDimensions();                // 0x0040F0E0
 #endif
+#if defined(FABLE_RETAIL_CUISCREENUNITCONVERTER_RESETDIMENSIONS_INLINE) && !defined(FABLE_RETAIL_CUISCREENUNITCONVERTER_RESETDIMENSIONS)
+    // Retail opt-in (B12B, row 0x0040A7F0 CUserProfileManager::ApplyVideoValues): ?ResetDimensions@CUIScreenUnitConverter@NUISystem@@SIXXZ
+    // with its body visible: retail expands it twice in ApplyVideoValues (0x0040AC2E..0x0040AC50, 0x0040AEB2..) and keeps the out-of-line
+    // COMDAT 0x0040F0E0 in the same object. Body = the landed 0x0040F0E0 row's text. Needs FABLE_RETAIL_CUISCREENUNITCONVERTER_ORIGINAL_DIMENSIONS,
+    // engine/CSystemManager.h and engine/CDisplayManager.h included first.
+    static void __fastcall ResetDimensions();
+#endif
 #ifdef FABLE_RETAIL_CUISCREENUNITCONVERTER_SETISUSINGRELATIVECOORDS
     // NF228 opt-in (2026-11-22, row 0x0041E3F6 NUISystem::CManager::CManager): Ego_r.pdb 0x00438D8A / FableWin.pdb 0x01AE527F
     // ?SetIsUsingRelativeCoords@CUIScreenUnitConverter@NUISystem@@SIX_N@Z (public static __fastcall), retail 0x004299A8 (landed; the
@@ -157,5 +164,13 @@ public:
     static C2DVector __fastcall UnConvertVector(C2DVector v);      // 0x0052E530
 #endif
 };
+#ifdef FABLE_RETAIL_CUISCREENUNITCONVERTER_RESETDIMENSIONS_INLINE
+inline void __fastcall CUIScreenUnitConverter::ResetDimensions()
+{
+    C2DExtentsI dimensions = GFGetSystemManager()->GetDisplayManager()->GetRenderTargetDimensions();
+    BackBufferWidth = (float)dimensions.X;
+    BackBufferHeight = (float)dimensions.Y;
+}
+#endif
 }
 #endif

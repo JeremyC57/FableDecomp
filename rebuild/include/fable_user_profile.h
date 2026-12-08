@@ -28,6 +28,9 @@ enum ETutorialCategory { };
 #endif
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_VIDEODEFAULTS
 #include "engine/CDisplayModeDesc.h"
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_APPLYVIDEOVALUES
+#include "engine/EEngineVideoOptionQuality.h"
+#endif
 #include "stlport/fable_containers.h"
 #endif
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_PCLASS
@@ -111,6 +114,14 @@ protected:
     void SaveGameState(CAFile&); // Ego_r/FableWin IAEXAAVCAFile@@@Z,00409FD0
 #endif
     void ApplyVideoValues(); // Ego_r/FableWin IAEXXZ, retail0040A7F0
+public:
+#endif
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_APPLYVIDEOVALUES
+    // Retail opt-in (B12B, row 0x0040A7F0 ApplyVideoValues): Ego_r.pdb / FableWin.pdb
+    // ?ConvertFloatToVideoOptionQuality@CUserProfileManager@@AAE?AW4EEngineVideoOptionQuality@@M@Z (private), retail 0x00406820 (landed).
+    // Declaration only (the row defines the same-TU body).
+private:
+    EEngineVideoOptionQuality ConvertFloatToVideoOptionQuality(float value);   // 0x00406820
 public:
 #endif
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_RENDERUIBACKGROUND

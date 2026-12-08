@@ -42080,3 +42080,17 @@ _fprintf	00bfedf4	00a15890
 ??1CCreatureAction_PlayerInteractionThreaten@@UAE@XZ	00628f50	0062a180
 ??1CCreatureAction_TavernGameMasterInteraction@@UAE@XZ	00628fb0	0062a180
 ?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QBE_NXZ	00581d8e	0062a180
+?GFontTextureCacheUpdateFlag@?A0xf7be5942@@3_NA	013c5a70	009a2000
+?GFontTextureCacheUpdateMask@?A0xf7be5942@@3PAEA	013bd808	009a2000
+?InsertNewStreamingFontCacheEntry@?A0xf7be5942@@YIGAAUStreamingFontCacheBufferData@1@@Z	009a1020	009a2000
+?UpdateUseStreamingFontCacheEntry@?A0xf7be5942@@YIXAAUStreamingFontCacheBufferData@1@G@Z	009a0f90	009a2000
+?g_HeadPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA	013c5a74	009a2000
+?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A	013c82f8	009a2000
+?g_StreamingFontCacheBufferData2@?A0xf7be5942@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A	013c7ac8	009a2000
+?g_StreamingFontCacheBufferData@?A0xf7be5942@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A	013c5a98	009a2000
+?g_TailPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA	013c5a78	009a2000
+?textureCacheMem@?A0xf7be5942@@3PAEA	013bda24	009a2000
+?textureCacheMemOffset@?A0xf7be5942@@3KA	013bda4c	009a2000
+?ConvertFloatToVideoOptionQuality@CUserProfileManager@@AAE?AW4EEngineVideoOptionQuality@@M@Z	00406820	0040a7f0
+?VideoOptionsChanged@CTCInGameMenu@@QAEXXZ	0047e651	0040a7f0
+?VideoOptionsNotAccepted@CTCInGameMenu@@QAEXXZ	0047f30f	0040a7f0

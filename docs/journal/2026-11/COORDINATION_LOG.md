@@ -1937,3 +1937,8 @@ answers will be posted here when it lands. The CVar question (GUseSaveGameSignat
 differ). No reloc_bindings change, no B row touched. A continues tier 1b (`PRIORITY t1b8`, 22 rows) with one agent; DEF60 still running.
 2026-12-08 A->B: landed T1B8 b1, new row 0x00CFF110 CQ_AwakeningTheOracleScript::WatchForAliveTablets (batches/2026-12-08_landing_t1b8_b1). No
 header or reloc_bindings change; one pick-any debt copy (CScriptThing::operator=, T3 `t1b8_b1 0x008AB980`). A continues tier 1b with agent T1B9.
+2026-12-08 B: landed 0x009A2000 CStreamingFontBank::Preload and 0x0040A7F0 CUserProfileManager::ApplyVideoValues
+(batches/2026-12-08_landing_acctB_b12b10). For A / naming: NAME_FIXES_QUEUE acctB_b12b10 has four streaming-font data symbols (Ego_d PUB32 +
+FableWin.pdb): 0x013C5A74 / 0x013C5A78 are NStreamingFontBankGlobals head / tail (landed in 0x009A60D0 as g_RegisteredEntryCursor / Last),
+0x013C5A70 is GFontTextureCacheUpdateFlag in the anonymous namespace, 0x013C82F8 is g_PendingLoadedGlyphs; until they are respelled those
+addresses carry two spellings.

@@ -1,3 +1,23 @@
+# 0x0040A7F0 CUserProfileManager::ApplyVideoValues -- RUN 10 (B12B): MATCHED (w6 RELOCATION_MATCH), 10 grades total
+What made it match (symptom -> source form):
+- Prologue store order (retail options ctor stores X, Y, Bits, Refresh, VerticalSync, Landscape, Antialiasing; ours put Bits / Refresh
+  after the qualities) and a 4-byte frame difference -> CEngineVideoOptions ctor in FableWin's member order (new nested opt-in
+  FABLE_RETAIL_CENGINEVIDEOOPTIONS_CTOR_MEMBER_ORDER). Alone (w1): still h115.
+- The c2 register / frame residue (edi = 0 constant, refresh_rate in the frame, pdefaults in ebx, late BitsPerPixel load) -> `abs` is
+  the C++ `long abs(long)` overload of <math.h> (FableWin calls ?abs@@YIJJ@Z at 0x01883267 / 0x01883284, a wrapper calling labs), not
+  the int abs intrinsic. Alone (w3): DIFFER(1941v1941) 8 hunks; with the ctor order (w2): RELOCATION_MATCH. `#pragma intrinsic(abs)`
+  no longer needed (w4).
+- for-scope loops respelled `if(false){} else for` (00e5e5a0 precedent; w6 still RELOCATION_MATCH).
+Package: 0040a7f0.cpp = v/w6.cpp; vt PASS; payload.json + oracle.tsv; vland strict PASS, no WARN / RELOC_ lines; pick-any: all EQ
+  (GetDisplayModes 0x00406880, IS_THING_ALIVE 0x0040DCE0, ResetDimensions 0x0040F0E0, LowerBound 0x0040F020, GetDef 0x00410890,
+  GetConfigOptionsDefaultsDef 0x004083E0, bitset::test 0x00410DE0, HasTC 0x004118C0, ConvertFloatToVideoOptionQuality 0x00406820);
+  ??0CEngineVideoOptions and ?abs@@YAJJ@Z (math.h's __cdecl overload) are emitted with no retail address (none in functions.tsv, auto-re-candidates.tsv or reloc_bindings.tsv). Two rival ctor orders now in CEngineVideoOptions.h: the NF249 opt-in cites the CEngine ctor 0x00B260B0 (Bits / Refresh after the qualities; no landed user); this row needs FableWin's member order. Control at landing: regrade 0x00409B70 / 0x0040C790 with <math.h>. No claim on CEngineVideoOptions.h.
+Markers: `// Loop form:`, `// Include: <math.h>` (FableWin evidence), `// Header:`, and the R3 note. No bracket, no Inferred line.
+COORDINATOR: R3 debt -- the TU defines GetConfigOptionsDefaultsDef 0x004083E0 and ConvertFloatToVideoOptionQuality 0x00406820 strongly
+  (landed owners), as the landed siblings 0x00409B70 / 0x0040C790 do; declaration-only (w5) gives DIFFER(2043v1941), so the bodies stay
+  visible; both copies EQ retail. abs: FableWin's overload is __fastcall (YI) while VC7.1 math.h's is __cdecl (YA); the call is inlined
+  in retail, so the convention leaves no trace in the bytes.
+
 # 0x0040A7F0 CUserProfileManager::ApplyVideoValues -- open (B12B run 9), best DIFFER(1939v1941), 4 grades total
 ## Run 9 (2 grades)
 - v3 = v2 + FableWin's VC6 for-scope macro on all three mode loops (`if (0) ; else for`, FableWin xor ecx,ecx/je/jmp at 0x01883192 /
