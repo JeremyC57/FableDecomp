@@ -1,1 +1,2 @@
 006b97e0	??0CFactionManager@@QAE@ABVCWorld@@@Z	FableWin.pdb 0x02442B40 ??0CFactionManager@@QAE@ABVCWorld@@@Z (one PDB set) + recorded draft Leaf	catalog label CWorld_InitFactions is forge-autoname
+0x006b9d90	??$GetDef@$$CBVCFactionDef@@@CGameDefinitionManager@@QBE_NJAAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	FableWin.pdb 0x01F3D3A0 (one PDB set) + CGameDefinitionManager.h line-42 comment; landed binding has the wrong class and reference parameter

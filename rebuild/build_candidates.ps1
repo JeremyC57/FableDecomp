@@ -412207,6 +412207,13 @@ $catalog = @(
         TestSource = '00/d6/NScriptCQHangingTreeEvilScript_Introduction_00d6d080_test.cpp'
         PassPattern = '00d6d080_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a15890'
+        Module = 'CNavigatorManager'
+        Source = '00/a1/CNavigatorManager_OutputWorld_00a15890.cpp'
+        TestSource = '00/a1/CNavigatorManager_OutputWorld_00a15890_test.cpp'
+        PassPattern = '00a15890_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

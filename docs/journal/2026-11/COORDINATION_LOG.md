@@ -1796,3 +1796,7 @@ the shared STLport body, add-only. Started agent **NFB2** on `PRIORITY nfb2` (BR
 respell wave, then the three voice rows, H-NFB1-1 and D-NFB1-1, which together hold 0x00C5B7C0. It claims engine/CSalSw*.h and the
 CCoda* / CodaBuffer* headers (add-only) until it lands. T1B2 handed back 6 tier-1b rows; A lands them next (a CHeroTitleDef.h add-only opt-in
 and engine/CTCHero.h FABLE_RETAIL_CTCHERO_GETTITLE come with them).
+2026-12-08 B: landed 0x00A15890 CNavigatorManager::OutputWorld (batches/2026-12-08_landing_acctB_b12b6). Its in-file GetNextNeighbour body
+is a strong second definition of the landed 0x00A15140 (R3 step 3: declaration-only changes the leaf); booked as debt until 0x00A15140 is
+re-ported onto the shared nav headers and the two become one Option S unit. NAME_FIXES_QUEUE: 0x006B9D90 GetDef is a
+CDefinitionManager member template with a pointer parameter (FableWin 0x01F3D3A0); the landed binding names CGameDefinitionManager.

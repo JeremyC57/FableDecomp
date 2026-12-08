@@ -42048,3 +42048,11 @@ _HEIGHT_OFFSET	012777f0	00879070
 ??$find@K@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABK@Z	00b2eb20	00b2d9f0
 ?OakValeFire@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	00ee8870	00ee8390
 ??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x0a65de16@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x0a65de16@@JJ@Z	008185b0	00816410
+??$__find_if@PAPBVCANavQuadTreeNode@@VIsSameNavQuadTreeNode@@@std@@YIPAPBVCANavQuadTreeNode@@PAPBV1@0VIsSameNavQuadTreeNode@@ABUrandom_access_iterator_tag@0@@Z	00a16550	00a15890
+??0CNavBlockedQuadTreeNode@@QAE@ABV0@@Z	00a76900	00a15890
+?_M_insert_overflow@?$vector@PAVCNavBlockedQuadTreeNode@@V?$allocator@PAVCNavBlockedQuadTreeNode@@@std@@@std@@IAEXPAPAVCNavBlockedQuadTreeNode@@ABQAV3@ABU__true_type@2@I_N@Z	00a17270	00a15890
+?_M_insert_overflow@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@IAEXPAPBVCANavQuadTreeNode@@ABQBV3@ABU__true_type@2@I_N@Z	00a17190	00a15890
+?push_back@?$vector@PAVCNavBlockedQuadTreeNode@@V?$allocator@PAVCNavBlockedQuadTreeNode@@@std@@@std@@QAEXABQAVCNavBlockedQuadTreeNode@@@Z	00a17440	00a15890
+?push_back@?$vector@PBVCANavQuadTreeNode@@V?$allocator@PBVCANavQuadTreeNode@@@std@@@std@@QAEXABQBVCANavQuadTreeNode@@@Z	00a17400	00a15890
+_fopen	00bfedfa	00a15890
+_fprintf	00bfedf4	00a15890
