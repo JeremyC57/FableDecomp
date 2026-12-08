@@ -1,0 +1,2 @@
+address	landed_spelling	correct_symbol	evidence
+00a56ff0	?OnLeft@C2DLineF@X_00a577b0@@QBE_NABUC2DVector@2@@Z (reloc_bindings stand-in from row 0x00A577B0)	?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z	FableWin.pdb 0x0324CBE0 + landed 0x00A56FF0 row symbol / manifest OnLeft C2DLineF

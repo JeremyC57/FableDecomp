@@ -31,9 +31,8 @@
 // Classes: NCameraModes::CCameraPointModeBase / CSnapToPoint / CFixedDolly / CTrack / CDead have no shared header (members and
 //   ctor parameter names from FableWin.pdb types / Ego_d; sizes from retail's `new`: 0xC0 / 0xD0 / 0xCC / 0xCC / 0xC0; virtual slots
 //   mirror retail vtables 0x0124DDDC / 0x0125C48C / 0x0125C5F4 over the CYLINDER CBase, whose 24 slots are in retail order).
-// Debt (R3, EXTRA_RULES 2026-11-27 step 3; coordinator 2026-12-08): IsCameraAutoControl (retail 0x006976A0, no row yet), GetFOV and the
-//   five general-case getters are strong definitions here (all EQ); the landed 0x0069E2E0 defines the getters and SwitchIntoGeneralCase
-//   strongly too (here a FABLE_FORCEINLINE COMDAT). Resolved by a unit with 0x0069E2E0 or by moving the getters to the shared header.
+// Debt (R3, EXTRA_RULES 2026-11-27 step 3; R-NFB12-2): IsCameraAutoControl (retail 0x006976A0, no row yet) is strong here (EQ); GetFOV and
+//   the general-case getters come inline from engine/CTCCameraPointGeneralCase.h; SwitchIntoGeneralCase is strong in landed 0x0069E2E0.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_BASE_OBJECT
@@ -59,6 +58,7 @@
 #define FABLE_RETAIL_SCRIPT_MODULE_SPLINE_UPDATE
 #define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VTABLE
 #define FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_POINTTYPES
+#define FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_GETTERS_INLINE
 #define FABLE_RETAIL_NCAMERAMODES_CSCRIPTEDCONTROL_ONINITDIE
 #define FABLE_RETAIL_NCAMERAMODES_CSTRINGANDCAGEBASE_ONINITDIE
 #define FABLE_RETAIL_NCAMERAMODES_CSTRINGANDCAGE_CONSTRUCT
@@ -150,14 +150,6 @@ FABLE_STATIC_ASSERT(sizeof(CFixedDolly) == 0xcc);
 FABLE_STATIC_ASSERT(sizeof(CTrack) == 0xcc);
 FABLE_STATIC_ASSERT(sizeof(CDead) == 0xc0);
 }
-
-float CTCCameraPointDefinitionBase::GetFOV()const{return FOV/360.0f;}
-// Unary+ preserves each original float return while folding its scalar result into the constructor argument (landed 0x0069E2E0 text).
-float CTCCameraPointGeneralCase::GetStringLength()const{return +(CameraStringLength);}
-float CTCCameraPointGeneralCase::GetCageRadius()const{return +(CameraCageRadius);}
-float CTCCameraPointGeneralCase::GetHeightOffset()const{return +(CameraHeightOffset);}
-bool CTCCameraPointGeneralCase::IsAutoGoBehind()const{return AutoGoBehind;}
-float CTCCameraPointGeneralCase::GetAutoGoBehindTime()const{return +(AutoGoBehindTime);}
 
 bool CGameCameraManager::IsCameraAutoControl() const
 {

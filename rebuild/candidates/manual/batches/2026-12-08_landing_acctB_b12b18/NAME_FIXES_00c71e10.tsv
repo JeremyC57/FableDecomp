@@ -1,0 +1,2 @@
+address	landed_spelling	correct_symbol	evidence
+0143bdb0	g_AudioContext (?g_AudioContext@@3UCAudioContext@@A, landed row 0x00C72AF0 binding; chunk590 label)	?g_OpenAL@@3VCSalOpenAL@@A	GameCODA SDK global of engine/CSalOpenAL.h (extern CSalOpenAL g_OpenAL), already bound by landed 0x00C71870 / 0x00C4DE00; the object is the CSalOpenAL whose resolver 0x00C4D740 (?ALGetProcAddress@CSalOpenAL) and +0xF0 / +0xF4 EAX slots these rows use. One source (SDK) + the landed bindings; known open item since codex pass12 README.

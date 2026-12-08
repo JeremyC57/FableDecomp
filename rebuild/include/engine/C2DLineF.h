@@ -35,6 +35,13 @@ public:
     float GetLowestY() const { return (float)Min<double>(Point1.Y, Point2.Y); }
     float GetHighestY() const { return (float)Max<double>(Point1.Y, Point2.Y); }
     bool IntersectsWith(const C2DBoxF& box) const;                       // 0x00A57BD0
+#ifdef FABLE_RETAIL_C2DLINEF_INTERSECTS2D
+    // Opt-in (b1208 run 18, row 0x00A57030): FableWin.pdb ?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z (0x0324CBE0) and
+    // ?Intersects2D@C2DLineF@@QBE_NABV1@@Z (0x0324CC70), both public const and out of line (retail 0x00A56FF0 / 0x00A57030,
+    // lib_line.obj in that order). Declarations only.
+    bool OnLeft(const C2DVector& point) const;                           // 0x00A56FF0
+    bool Intersects2D(const C2DLineF& line) const;                       // 0x00A57030
+#endif
 #ifdef FABLE_RETAIL_C2DLINEF_FROM3D
     // Retail opt-in (p25J/p25L, row 0x00760020 NShape::IsLineIntersectingWithOthersInList): FableWin.pdb ??0C2DLineF@@QAE@ABVC3DVector@@0@Z, inline in retail (the
     // two end points' X / Y copied into the argument temporaries). Needs FABLE_RETAIL_C2DVECTOR_FROM3D. No layout change.

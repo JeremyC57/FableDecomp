@@ -6,6 +6,13 @@
 #include "engine/CodaPCM.h"
 #include "engine/KernelStreaming.h"
 #endif
+#ifdef FABLE_RETAIL_CSALOPENAL_EAX_ERRORS
+// Opt-in (b1208 run 18, rows 0x00C71E10 / 0x00C71E90, CSalOpenALVoice::EAXSet / EAXGet; needs FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26):
+// the OpenAL al.h error codes the voice EAX calls test (retail compares 0xA001 / 0xA003 / 0xA004) and the GameCODA result -3, named by
+// retail's own CodaGetErrorString (0x00C3CBD0: -3 -> "C_ERR_INVALIDPARAM").
+enum { AL_INVALID_NAME=0xA001, AL_INVALID_VALUE=0xA003, AL_INVALID_OPERATION=0xA004 };
+enum { C_ERR_INVALIDPARAM=-3 };
+#endif
 #ifdef FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31
 extern const GUID SAL_EAX30_BufferProperties;
 #endif
@@ -82,6 +89,13 @@ public:
   if(!m_pEAXSet)m_pEAXSet=(int(__cdecl*)(const GUID*,unsigned int,unsigned int,void*,unsigned int))ALGetProcAddress((unsigned char*)"EAXSet");
   return m_pEAXSet(guid,property,source,value,size);
  }
+#ifdef FABLE_RETAIL_CSALOPENAL_EAXGET
+ // Opt-in (b1208 run 18, row 0x00C71E90): the EAXGet twin of EAXSet (retail resolves "EAXGet" 0x012B8B88 into g_OpenAL+0xF4).
+ int EAXGet(const GUID* guid,unsigned int property,unsigned int source,void* value,unsigned int size){
+  if(!m_pEAXGet)m_pEAXGet=(int(__cdecl*)(const GUID*,unsigned int,unsigned int,void*,unsigned int))ALGetProcAddress((unsigned char*)"EAXGet");
+  return m_pEAXGet(guid,property,source,value,size);
+ }
+#endif
  int EAXSetGlobal(const GUID* guid,unsigned int property,void* value,unsigned int size){return EAXSet(guid,property,0,value,size);}
  int EAX3SetGlobal(unsigned int property,void* value,unsigned int size){return EAXSetGlobal(&SAL_EAX30_ListenerProperties,property,value,size);}
 private:
@@ -147,11 +161,20 @@ private:
  unsigned char Opaque0ec[4];
  int (__cdecl* m_pEAXSet)(const GUID*,unsigned int,unsigned int,void*,unsigned int);
 #ifdef FABLE_RETAIL_CSALOPENALVOICE_DIMENSION_PARAMS_PASS31
+#ifdef FABLE_RETAIL_CSALOPENAL_EAXGET
+ int (__cdecl* m_pEAXGet)(const GUID*,unsigned int,unsigned int,void*,unsigned int);
+#else
  unsigned char Opaque0f4[4];
+#endif
  float m_fHeadroomGain;
  unsigned char Opaque0fc[4];
 #else
+#ifdef FABLE_RETAIL_CSALOPENAL_EAXGET
+ int (__cdecl* m_pEAXGet)(const GUID*,unsigned int,unsigned int,void*,unsigned int);
+ unsigned char Opaque0f8[8];
+#else
  unsigned char Opaque0f4[0x0c];
+#endif
 #endif
  void* m_pContext;
  bool m_bRouter;
@@ -169,7 +192,12 @@ private:
  void* (__cdecl* m_pGetProcAddress)(unsigned char*);
  unsigned char Opaque0ec[4];
  int (__cdecl* m_pEAXSet)(const GUID*,unsigned int,unsigned int,void*,unsigned int);
+#ifdef FABLE_RETAIL_CSALOPENAL_EAXGET
+ int (__cdecl* m_pEAXGet)(const GUID*,unsigned int,unsigned int,void*,unsigned int);
+ unsigned char Opaque0f8[0xb8];
+#else
  unsigned char Opaque0f4[0xbc];
+#endif
 #endif
 };
 #ifdef FABLE_RETAIL_CSALOPENAL_QUEUE_API_PASS31

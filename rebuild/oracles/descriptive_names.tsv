@@ -2226,3 +2226,5 @@ address	symbol	basis	note
 00c147d0	??1CFlagOverride@@UAE@XZ	best-evidence:libpk-header+vtable	descriptive (NFB12 pkdtor, acctB_b12b16): no PDB set has it; unwind funclet 0x012139F6 state 3 (this+0x38 m_flags) calls it
 00c2d0a0	??_GCEventScript@@UAEPAXI@Z	best-evidence:libpk-header+vtable	descriptive (NFB12 pkdtor, acctB_b12b16): vtable 0x012B46FC slot 7; class name from libpk/CEventScript.h
 00c2d080	??_GCEventContainer@@UAEPAXI@Z	best-evidence:libpk-header+vtable	descriptive (NFB12 pkdtor, acctB_b12b16): vtable 0x012B46B8 deleting-dtor slot; class name from libpk/CEventScript.h
+00c71e10	?EAXSet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z	one-source:gamecoda-sdk	descriptive (B12B run 18, acctB_b12b18): vtable 0x012BEE40 (CSalOpenALVoice) slot 15 overrides CSalBaseVoice::EAXSet (GameCODA SDK)
+00c71e90	?EAXGet@CSalOpenALVoice@@UAEHPBU_GUID@@HPAXH@Z	one-source:gamecoda-sdk	descriptive (B12B run 18, acctB_b12b18): vtable 0x012BEE40 (CSalOpenALVoice) slot 16 overrides CSalBaseVoice::EAXGet (GameCODA SDK)

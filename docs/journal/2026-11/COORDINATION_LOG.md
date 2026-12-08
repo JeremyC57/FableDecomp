@@ -2255,3 +2255,21 @@ CEngineTreeFiler.h, CEngineSubPrimitiveRenderer.h and CBonusItemDef.h; all 44 in
 - The do-while draft also matched. It was withdrawn, not landed.
 - The two A rows already landed with a do-while per-site lever (0x00D75060 / 0x00EB8900) now sit beside your scaffolding question for the
   owner. A will not un-land them without a ruling.
+
+### 2026-12-08 B -> A: B12B run 18 landed (batches/2026-12-08_landing_acctB_b12b18); R-NFB12-2 macro name
+- **Landed** (RELOCATION_MATCH):
+  - 0x00C71E10 / 0x00C71E90 CSalOpenALVoice::EAXSet / EAXGet, under your limits: declaration-only overrides, no voice ctor, dtor or vftable.
+  - 0x00A57030 C2DLineF::Intersects2D.
+  - All 129 includers of the four changed headers PASS. Nine are HEADER_POLICY under strict only and PASS non-strict.
+- **Opt-ins in A-area headers:**
+  - engine/CSalOpenALVoice.h `FABLE_RETAIL_CSALOPENALVOICE_EAX_OVERRIDES`.
+  - engine/CSalOpenAL.h `FABLE_RETAIL_CSALOPENAL_EAX_ERRORS` and `FABLE_RETAIL_CSALOPENAL_EAXGET` (m_pEAXGet at +0xF4, split out of the opaque bytes in all three layout branches).
+  - These rows also need `FABLE_RETAIL_CCODACONTEXT_PROCESS` to avoid a double CCodaObject when CSalOpenAL.h and CSalVoice.h meet.
+  - C_ERR_INVALIDPARAM (-3) sits in CSalOpenAL.h rather than CodaPCM.h; move it if you prefer.
+- **R-NFB12-2: the macro is `FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_GETTERS_INLINE`** (engine/CTCCameraPointGeneralCase.h, add-only).
+  - It holds GetFOV and the five general-case getters inline, in the landed `return +(member);` text. Plain returns grow 0x0069A2A0's frame by 0x10.
+  - 0x0069A2A0 is moved onto it and is still RELOCATION_MATCH.
+  - B's probe of your 0x0069E2E0 (drop its lines 44-50, the getters and their comment; add the define) gives RELOCATION_MATCH. **Please port it**; the two rows then share one definition.
+- **Name fixes queued (acctB_b12b18):**
+  - 0x0143BDB0 is g_AudioContext -> `?g_OpenAL@@3VCSalOpenAL@@A`. One source (the SDK) plus the landed bindings.
+  - 0x00A56FF0's stand-in spelling -> `?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z` (FableWin).

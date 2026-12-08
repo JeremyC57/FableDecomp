@@ -412694,6 +412694,27 @@ $catalog = @(
         TestSource = '00/a6/global_GFRemoveComments_00a60410_test.cpp'
         PassPattern = '00a60410_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c71e10'
+        Module = 'CSalOpenALVoice'
+        Source = '00/c7/CSalOpenALVoice_EAXSet_00c71e10.cpp'
+        TestSource = '00/c7/CSalOpenALVoice_EAXSet_00c71e10_test.cpp'
+        PassPattern = '00c71e10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c71e90'
+        Module = 'CSalOpenALVoice'
+        Source = '00/c7/CSalOpenALVoice_EAXGet_00c71e90.cpp'
+        TestSource = '00/c7/CSalOpenALVoice_EAXGet_00c71e90_test.cpp'
+        PassPattern = '00c71e90_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00a57030'
+        Module = 'C2DLineF'
+        Source = '00/a5/C2DLineF_Intersects2D_00a57030.cpp'
+        TestSource = '00/a5/C2DLineF_Intersects2D_00a57030_test.cpp'
+        PassPattern = '00a57030_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
