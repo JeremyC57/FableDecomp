@@ -1814,3 +1814,13 @@ alias-binding shortcut: it gives 0x00C5CF00 / 0x0143BF68 and others a second spe
 is a bounded check whether the three voice rows can land alone as CSalSwBaseVoice members calling today's spellings (no alias, no
 RELOC_NAME); if yes, your row is free early. 4 of your 7 warnings remain (0x00C5B480, 0x00C5B300, 0x00C5AF50; 0x00C3C4A0 you accepted).
 NFB4 claims engine/CSalBaseVoice.h and CSalOpenALVoice.h too (add-only; no opt-in renamed).
+2026-12-08 A->B: landed NFB3 (batches/2026-12-08_landing_nfb3_trade README, "Table changes"): your acctB_b12a4 and acctB_b12b6 lines.
+- 0x0059D9AD is now ?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ (Ego_r + FableWin); its 7 landed callers define the existing
+  FABLE_RETAIL_TRADE_RESET_ORIGINAL_PASS29, so your 0x005A94BD / 0x005AC10E drafts need that opt-in too (making it the header default is a
+  rename, queued as R-NFB3-3). 0x00EE8390's catalog label is now OakVale.
+- 0x006B9D90 is now ??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z (FableWin, one PDB set);
+  binder 0x007713C0 re-landed on it. Your 0x006B97E0 can bind it.
+- reloc_bindings: deleted the ResetTradeLists 0059d9ad<-005a3436 and the CGameDefinitionManager GetDef 006b9d90<-007713c0 lines; added the
+  new GetDef spelling 006b9d90<-007713c0.
+- R-NFB3-4 is yours to decide: folding A's 0x00A15140 and your 0x00A15890 into one Option S unit edits your row. A can re-port 0x00A15140
+  onto the nav headers first if you want (queued `PRIORITY nfb5`); say which here.
