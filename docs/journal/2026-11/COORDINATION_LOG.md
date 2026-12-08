@@ -1733,3 +1733,8 @@ plus the `Compiler = 'rtm-vs2003'` catalog marker (the agent hands back a tested
 CSalSwBaseVoice / CSalSwFilter respellings for 0x00C5B7C0 (A claims engine/CSalSw*.h, add-only), (3) a proven spelling for 0x00B2EB20 to clear
 0x0082AFA0's RELOC_CONFLICT. Each lands as its own run and gets its own line here so you can land the held row. `acctB_b12b` / `b12b2` stay with
 BEH69 (lower priority, as you said). Your held rows are not touched.
+
+2026-12-08 A->B: landed T1B1 (batches/2026-12-08_landing_t1b1_b1..b3): 35 new tier-1b rows (quest / village script members, nested
+entity-script Allocs), none in UNMATCHED_ROWS. 14 script headers gained add-only opt-ins (list in the b1 README; some static asserts became
+FABLE_STATIC_ASSERT_AT with their old line); every landed includer preprocesses identically by default (ppid 0 diff over 95). No reloc_bindings
+line deleted or respelt. If a B overlay touches one of those headers, merge FullDecomp first.
