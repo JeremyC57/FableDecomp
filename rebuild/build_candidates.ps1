@@ -412514,6 +412514,13 @@ $catalog = @(
         PassPattern = '00d24a40_TEST PASS'
     }
     [pscustomobject]@{
+        Address = '0069a2a0'
+        Module = 'CGameCameraManager'
+        Source = '00/69/CGameCameraManager_UpdateTransitions_0069a2a0.cpp'
+        TestSource = '00/69/CGameCameraManager_UpdateTransitions_0069a2a0_test.cpp'
+        PassPattern = '0069a2a0_TEST PASS'
+    }
+    [pscustomobject]@{
         Address = '00e06440'
         Module = 'NScript::CQ_TraderEscortScript'
         Source = '00/e0/NScriptCQTraderEscortScript_WatchForMissionRules_00e06440.cpp'

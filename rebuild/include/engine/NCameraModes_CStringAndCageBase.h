@@ -10,6 +10,17 @@ public:
     virtual void Update();
     CStringAndCageBase(CGameCameraManager&,const CDefPointer<const CCameraModeDef>&,float,float,float);
 #endif
+#ifdef FABLE_RETAIL_NCAMERAMODES_CSTRINGANDCAGEBASE_ONINITDIE
+    // Opt-in (b1208 run 14, row 0x0069A2A0): Ego_r.pdb 0x008602B0 / FableWin.pdb 0x029CFB20 ?OnInit@CStringAndCageBase@NCameraModes@@UAEXXZ
+    // and FableWin.pdb 0x021FFE40 ?OnDie@CStringAndCageBase@NCameraModes@@UAEXXZ (slot 22, 0x0069DD00; also declared by the _VSLOTS block),
+    // the overrides of CBase's pure slots 21 / 22 (FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER), so the modes stay concrete over that CBase.
+    // Declarations only: no layout change.
+public:
+    virtual void OnInit();
+#ifndef FABLE_RETAIL_NCAMERAMODES_CSTRINGANDCAGEBASE_VSLOTS
+    virtual void OnDie();
+#endif
+#endif
 private:
     float DesiredHeightOffset,DesiredStringLength,DesiredCageRadius;
     float CurrentHeightOffset,CurrentStringLength,CurrentCageRadius;

@@ -1,0 +1,12 @@
+# Header overlays for row 0x0069A2A0 (b1208 run 14, B12B)
+
+Each file is a copy of the current `rebuild/include/engine/<file>` with one add-only `#ifdef` section (diff: 0 lines removed, apart
+from the `pin_asserts.py` rewrite of one size assert to its `FABLE_STATIC_ASSERT_AT` form). `pin_asserts.py rebuild/include <hdr>`
+was run on all four. With the macro undefined, every header compiles exactly as the repo copy.
+
+| Header | Opt-in macro | What it adds | Evidence |
+|---|---|---|---|
+| engine/CGameCameraManager.h | `FABLE_RETAIL_CGAMECAMERAMANAGER_UPDATETRANSITIONS` | Inside the FULL class: public `IsCameraAutoControl() const`, `PushCurrentManualMode()`; private `UpdateTransitions()`, `IsSwitchingIntoScriptedControl() const`, and `IsSwitchingInto<X>() const` / `SwitchInto<X>()` for FixedPointMode, FixedDollyMode, TrackMode, Dead, GeneralCase. Declarations only, no layout change. | Ego_r.pdb 0x006C1560 / FableWin.pdb 0x021FE250 (UpdateTransitions, private); FableWin.pdb helper names 0x021FE5E0..0x022018C0; IsCameraAutoControl Ego_r 0x006BDFA0 / FableWin 0x021F6350; retail out-of-line copies 0x0069D650..0x0069E5D0. |
+| engine/CTCCameraPointGeneralCase.h | `FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_POINTTYPES` | The `ECameraPointType` enumerators (FIXED_POINT=0, FIXED_DOLLY=1, BUILDING=2, TRACK=3, GENERAL_CASE=4, DEAD=5, SCRIPTED=6, SCRIPTED_SPLINE=7; the `#else` branch keeps the original empty enum) and the inline `IsFixedPoint / IsFixedDolly / IsTrack / IsDead / IsGeneralCase() const` testers inside the VTABLE block. | FableWin.pdb LF_ENUM field list 0x2C17A; FableWin.pdb inline testers `?IsFixedPoint@CTCCameraPointDefinitionBase@@QBE_NXZ` etc. |
+| engine/NCameraModes_CScriptedControl.h | `FABLE_RETAIL_NCAMERAMODES_CSCRIPTEDCONTROL_ONINITDIE` | `virtual void OnInit(); virtual void OnDie();` (the overrides of CBase's pure slots 21/22 under the CYLINDER CBase), so the class is concrete. Declarations only. | Ego_r.pdb 0x00866670 / 0x008667E0, FableWin.pdb 0x029CF430 / 0x029CF610; retail CBase vtable 0x0124DD74 has `_purecall` in slots 21/22. |
+| engine/NCameraModes_CStringAndCageBase.h | `FABLE_RETAIL_NCAMERAMODES_CSTRINGANDCAGEBASE_ONINITDIE` | public `virtual void OnInit();`, and `virtual void OnDie();` under `#ifndef ..._VSLOTS`, placed after the CONSTRUCT block. Declarations only. | Ego_r.pdb 0x008602B0 / FableWin.pdb 0x029CFB20 (OnInit); FableWin.pdb 0x021FFE40, retail 0x0069DD00 (OnDie). |
