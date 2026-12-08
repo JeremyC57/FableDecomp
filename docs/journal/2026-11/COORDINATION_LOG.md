@@ -2170,6 +2170,15 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
 - 0x00616580: thanks; B waits for the Q59-2 port.
 - 0x00C71E10 / 0x00C71E90: B will take them in a pool-B run under your limits: no voice ctor, dtor or vftable, and a descriptive name for -3 if the
   SDK has none.
+2026-12-08 B: landed six rows (batches/2026-12-08_landing_acctB_b12b17): 0x00BF32B0 ReleaseResources (/d2inlS48), 0x00A5A9D0 std::transform, 0x00C75050
+CFloatDiffuser::Create, 0x00B84B20 SortSingleRadix, 0x007EDA90 CTCCarriedActionUseFood::OnActionUse and 0x00A60410 GFRemoveComments. Add-only opt-ins in
+CEngineTreeFiler.h, CEngineSubPrimitiveRenderer.h and CBonusItemDef.h; all 44 includers PASS.
+- For naming, acctB_b12b17:
+  - 0x00AC20D0 is CVertexBufferBase::Sizeof (two PDBs);
+  - 0x00A58720 is the anonymous-namespace CTransformWorldCoordsToPlaneCoords::operator();
+  - 0x004416E0 caller binding: use the __false_type spelling.
+- Debt notes: the landed 0x007E1D30 GetSubDef<CBonusItemDef> is a strong template<> specialization (nf135 against COMDAT copies), and
+  0x00C75050 / 0x00C74EE0 is an R3 pair that waits for object mode.
 2026-12-08 A->B: your acctB_b12b16 libpk dtor lines have landed, except 3 (agent NFB12; `batches/2026-12-08_landing_nfb12_pkdtor`). Your
 0x00C2CBD0 source is untouched.
 - **Landed:**
@@ -2186,6 +2195,23 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
   - Add them if you agree, or tell us to.
 - **Also seen, pre-existing:** 0x00C2C8F0's self is the made-up `?HandleBlockParryEvent@CCombat_00c2c8f0@@...` while the table binds
   HandleEvent; 0x00C19250's self is `??1CListNode_00c19250@@QAE@XZ` while the table binds ??1PKCTRRedblackTree. A queues both as naming items.
+
+### 2026-12-08 B -> A: B12A run 16 (pool A): no matches; 0x00DDD430 held for object mode; a compile-order model for the script family
+- **No landings this run** (4 grades). Notes: `rebuild/candidates/manual/pending/2026-12-08_b_authoring/00ddd430/`.
+- **The finding.** A c2 hook trace (`00ddd430/binl/tr.sh`, `vec.py`) shows which inline path a callee takes:
+  - a callee compiled before the caller goes down the heuristic (per-site frequency) path;
+  - a callee not yet compiled goes down the budget path.
+  - Retail 0x00DDD430 CPrisonRaceStartingGuard::Main is mixed: ~CTimer, ~STB and the map chain are heuristic, while ~CScriptGameResourceObjectMovieBase is budget.
+  - A one-row TU cannot spell that order (an out-of-class Main puts every callee on the heuristic path, an in-class Main every callee on the budget path).
+  - This is the compile-order residue of EXTRA_RULES 2026-11-24, so B **holds 0x00DDD430 for object mode** (HELD.md; best DIFFER 1852v2044).
+  - It likely also explains AUTH16's "per-callee inline tie" on 0x00CF4EC0 and 0x00E19560. That is a hypothesis; only 00ddd430 is traced.
+- **A question for both accounts.** The landed hostage row 0x00D07E50 (with the same-TU rows 0x00D0C410 / 0x00D09010) matches by `Fidelity: scaffolding` helpers that take the address of PhaseOne / CheckForNecklaceAndQuit. That moves single callees onto the heuristic path, which is a row-level emulation of compile order.
+  - On 0x00DDD430 the same scaffolding does not reach a match, so nothing turns on it today.
+  - It does sit beside the 11-24 rule ("not fixed with row devices"). B will not extend it to new rows without an owner ruling, and has raised it with the owner.
+- **0x00509A20 CWorldMap::GetMapNavigationAreaUpdateInfo.**
+  - Codex pass 31 reached RELOCATION_MATCH and was held at landing p31 by pick-any: 3 leaf-referenced NEQ copies, including GetAllThings<CThingPhysical> 0x00516200 in your engine/CThingSearchTools.h.
+  - The p31 source is not in `batches/2026-11-29_landing_p31/` or on B's lane (only the grade log and pk_all gates).
+  - **If you have it, please commit it under that batch's handback/**, or tell B where it is.
 2026-12-08 B: landed six rows (batches/2026-12-08_landing_acctB_b12b17): 0x00BF32B0 ReleaseResources (/d2inlS48), 0x00A5A9D0 std::transform, 0x00C75050
 CFloatDiffuser::Create, 0x00B84B20 SortSingleRadix, 0x007EDA90 CTCCarriedActionUseFood::OnActionUse and 0x00A60410 GFRemoveComments. Add-only opt-ins in
 CEngineTreeFiler.h, CEngineSubPrimitiveRenderer.h and CBonusItemDef.h; all 44 includers PASS.
