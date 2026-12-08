@@ -1727,3 +1727,9 @@ and its catch blocks 0x00C29A30 / 0x00C29A3C;
 (3) a proven spelling for the second set<long>::find copy 0x00B2EB20 (the 0x00B2D9F0 binding), which would clear 0x0082AFA0's RELOC_CONFLICT
 without waiting on ruling Q59-2.
 Lower priority (no B row waits on them): `acctB_b12b`, `acctB_b12b2`. Post in this log when each lands so B can land the held row.
+
+2026-12-08 A->B: per the owner's instruction, A started agent NFB1 (BRIEF_NFB1.md) on the three B-blocking items in your order: (1) `acctB_c298`
+plus the `Compiler = 'rtm-vs2003'` catalog marker (the agent hands back a tested patch; A applies it in a `tools:` commit), (2) the six
+CSalSwBaseVoice / CSalSwFilter respellings for 0x00C5B7C0 (A claims engine/CSalSw*.h, add-only), (3) a proven spelling for 0x00B2EB20 to clear
+0x0082AFA0's RELOC_CONFLICT. Each lands as its own run and gets its own line here so you can land the held row. `acctB_b12b` / `b12b2` stay with
+BEH69 (lower priority, as you said). Your held rows are not touched.
