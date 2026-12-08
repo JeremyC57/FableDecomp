@@ -1,0 +1,2 @@
+- hand table lines: all 2 HAND_TABLE_CHANGES lines are in the table
+- re-witness (slot reader, 9 rows): rows with a missing pair 0 of 9; control 16 of 16 table lines reproduced (0 through a slot), 0 not

@@ -1,0 +1,71 @@
+addr       parity           behav  name
+0056be00   WARN SHARED_HEADER_AVAILABLE CThingFilter_HasScriptName (engine/CThingFilter_HasScriptName.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CThingSearchTools (engine/CThingSearchTools.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0056be00   WARN SHARED_HEADER_AVAILABLE CTCBoastUI (engine/CTCBoastUI.h)
+0056be00   WARN RELOC_NAME: ?g_BoastList@@3PAUSListNode@@A -> 013b8a98 labelled 'std::list<NUISystem::CList *, std::allocator<NUISystem::CList *>> NUISystem::CList::GPreviousSelected'
+0056be00   RELOCATION_MATCH PASS   GlobalUpdate
+00697e20   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00697e20   RELOCATION_MATCH PASS   SetCameraMode
+00698d10   WARN SHARED_HEADER_AVAILABLE CTCHeroRangedAttacks (engine/CTCHeroRangedAttacks.h)
+00698d10   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+00698d10   WARN SHARED_HEADER_AVAILABLE CCameraManagerDef (engine/CCameraManagerDef.h)
+00698d10   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00698d10   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00698d10   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00698d10   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00698d10   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00698d10   RELOCATION_MATCH PASS   PushProjectileWeaponMode
+00698f50   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CCameraManagerDef (engine/CCameraManagerDef.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00698f50   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00698f50   RELOCATION_MATCH PASS   PushSpecialCameraMode
+00699970   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00699970   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00699970   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00699970   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+00699970   WARN SHARED_HEADER_AVAILABLE CCameraManagerDef (engine/CCameraManagerDef.h)
+00699970   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00699970   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00699970   RELOCATION_MATCH PASS   PushLookAround
+00699a50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00699a50   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00699a50   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+00699a50   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+00699a50   WARN SHARED_HEADER_AVAILABLE CCameraManagerDef (engine/CCameraManagerDef.h)
+00699a50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00699a50   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+00699a50   RELOCATION_MATCH PASS   PushOrbitGame
+0069c2f0   RELOCATION_MATCH PASS   Reset
+0069e6e0   WARN STANDIN_LEAF ??_GCTrack@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CTrack::`scalar_deleting_destructor'; names another function)
+0069e6e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007d34a0   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+007d34a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007d34a0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007d34a0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+007d34a0   WARN SHARED_HEADER_AVAILABLE CTCTavernGameCoinBase (engine/CTCTavernGameCoinBase.h)
+007d34a0   WARN SHARED_HEADER_AVAILABLE CTCTavernGameCoinGolf (engine/CTCTavernGameCoinGolf.h)
+007d34a0   RELOCATION_MATCH PASS   EnterGame
+
+WINS: 9
+  0056be00 RELOCATION_MATCH CTCBoastUI::?GlobalUpdate@CTCBoastUI@@QAEXJ@Z
+  00697e20 RELOCATION_MATCH CGameCameraManager::?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z
+  00698d10 RELOCATION_MATCH CGameCameraManager::?PushProjectileWeaponMode@CGameCameraManager@@QAEXXZ
+  00698f50 RELOCATION_MATCH CGameCameraManager::?PushSpecialCameraMode@CGameCameraManager@@QAEXXZ
+  00699970 RELOCATION_MATCH CGameCameraManager::?PushLookAround@CGameCameraManager@@QAEXXZ
+  00699a50 RELOCATION_MATCH CGameCameraManager::?PushOrbitGame@CGameCameraManager@@QAEXXZ
+  0069c2f0 RELOCATION_MATCH CCountedPointer<NCameraModes::CBase>::?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z
+  0069e6e0 RELOCATION_MATCH NCameraModes::CTrack::??_GCTrack@NCameraModes@@UAEPAXI@Z
+  007d34a0 RELOCATION_MATCH CTCTavernGameCoinGolf::?EnterGame@CTCTavernGameCoinGolf

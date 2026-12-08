@@ -15881,7 +15881,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00699560	SetEarthquakeAt	_global	__thiscall	void	5	CGameCameraManager *,C3DVector *,float,float,bool	1	yes	accepted									
 00699670	UpdateHeightLimits	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
 00699970	PushLookAround	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
-00699a50	PushLookAround	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
+00699a50	PushOrbitGame	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
 00699b00	PreloadScriptedCamera	CGameCameraManager	__thiscall	void	2	CGameCameraManager *,CCountedPointer<NCameraModes::CScriptModuleBase>	1	yes	accepted									
 00699bf0	~CGameCameraManager	CGameCameraManager	unknown	undefined	0		0	yes	accepted									
 00699e60	SetScriptedCameraMode	CGameCameraManager	__thiscall	void	2	CGameCameraManager *,CCountedPointer<NCameraModes::CScriptModuleBase>	1	yes	accepted									

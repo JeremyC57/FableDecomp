@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given	note
+00697e20	?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	RELOCATION_MATCH	?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	was ?SetCameraMode@CGameCameraManager@@QAEXU?$CModePointer@VCBase@NCameraModes@@@@@Z
+00699a50	?PushOrbitGame@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	?PushOrbitGame@CGameCameraManager@@QAEXXZ	was ?PushLookAround@CGameCameraManager@@QAEXXZ
+0069c2f0	?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z	was ?Reset@CCountedPointer_0056c0f0@@QAEXPAX@Z
+0069e6e0	??_GCTrack@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTrack@NCameraModes@@UAEPAXI@Z	was ?CTrack_scalar_deleting_destructor@@YIPAXPAUCTrack@@HI@Z

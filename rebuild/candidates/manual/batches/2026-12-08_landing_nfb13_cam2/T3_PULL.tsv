@@ -1,0 +1,3 @@
+nf295	0x0069c2f0	entry 7 (ENTRIES line 8): NF294 entry 63: CCameraModePointer stand-in class (0x00698F50, test precheck fails only on _assert, not compiled) and CCountedPointer<CCameraModeBase> over a stand-in element (PDB NCameraModes::CBase): ports	NF295 skipped-port
+nf314	0x00697E20	port	0x00698D10 binds a stand-in parameter struct; 0x00699970 is an NF313 witness; 0x0069E3D0 the wrong class.
+nf345	0x00699970	identity research	two landed selves define one symbol (full symbols compared): 0x00699970 and 0x00699A50; held as one unit, route to the identity lane (pending/2026-11-24_nf345_handback NOTES D3)

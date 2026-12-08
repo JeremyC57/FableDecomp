@@ -5137,7 +5137,7 @@ address	symbol	status	leaf_given
 0056a930	?AllowUIToOpen@CTCBoastUI@@QAEX_N@Z	RELOCATION_MATCH	AllowUIToOpen
 0056a980	?BoastTaken@CTCBoastUI@@QAEXPBUCBoast@@@Z	RELOCATION_MATCH	BoastTaken
 0056ac10	??0CTCBoastUI@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	CTCBoastUI
-0056be00	?GlobalUpdate@CTCBoastUI@@QAEXJ@Z	RELOCATION_MATCH	GlobalUpdate
+0056be00	?GlobalUpdate@CTCBoastUI@@QAEXJ@Z	RELOCATION_MATCH	?GlobalUpdate@CTCBoastUI@@QAEXJ@Z
 0056c7a0	?Get@T@@QAE_NXZ	MATCH	sub_0056c7a0
 0056c820	??1SymPair@@QAE@XZ	RELOCATION_MATCH	CSymbolInfo>_>
 0056c840	?Dest_val_CSymbolInfo___@@YIXPAUSymbolPair@@H@Z	RELOCATION_MATCH	CSymbolInfo>_>
@@ -7953,7 +7953,7 @@ address	symbol	status	leaf_given
 00697ac0	?HasCameraMode@CGameCameraManager@@QAE_NH@Z	MATCH	HasCameraMode
 00697b70	?SetGameScriptedCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@_N@Z	RELOCATION_MATCH	SetGameScriptedCameraMode
 00697c10	?AssignTarget_00697c10@CGameCameraManager@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	AssignTarget_00697c10
-00697e20	?SetCameraMode@CGameCameraManager@@QAEXU?$CModePointer@VCBase@NCameraModes@@@@@Z	RELOCATION_MATCH	SetCameraMode
+00697e20	?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	RELOCATION_MATCH	?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z
 00698430	?IsLineOfSightToPos@CGameCameraManager@@QAE_NPBX@Z	RELOCATION_MATCH	IsLineOfSightToPos
 006987a0	?PushCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	RELOCATION_MATCH	PushCameraMode
 00698840	?PreparePendingMode@CGameCameraManager@@QAEXUCDefPointer_CCameraModeDef@@@Z	RELOCATION_MATCH	PreparePendingMode
@@ -7961,13 +7961,13 @@ address	symbol	status	leaf_given
 00698a30	?PlayCameraSoundThroughObservedThing@?A0x9d6051a8@@YIXPBVCThing@@ABVCCameraManagerDef@@ABVCCharString@@@Z	RELOCATION_MATCH	?PlayCameraSoundThroughObservedThing@?A0x
 00698b20	?PlayCameraSound@CGameCameraManager@@QAEXABVCCharString@@@Z	RELOCATION_MATCH	PlayCameraSound
 00698c30	?PushDownManualCameraList@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	PushDownManualCameraList
-00698d10	?PushProjectileWeaponMode@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	PushProjectileWeaponMode
+00698d10	?PushProjectileWeaponMode@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	?PushProjectileWeaponMode@CGameCameraManager@@QAEXXZ
 00698e40	?PushZTargetMode@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	PushZTargetMode
-00698f50	?PushSpecialCameraMode@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	PushSpecialCameraMode
+00698f50	?PushSpecialCameraMode@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	?PushSpecialCameraMode@CGameCameraManager@@QAEXXZ
 00699090	?SetAutomaticCameraControl@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	SetAutomaticCameraControl
 00699560	?SetEarthquakeAt@CGameCameraManager@@QAEXABUCQuakeVector@@MM_N@Z	RELOCATION_MATCH	SetEarthquakeAt
-00699970	?PushLookAround@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	PushLookAround
-00699a50	?PushLookAround@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	PushLookAround
+00699970	?PushLookAround@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	?PushLookAround@CGameCameraManager@@QAEXXZ
+00699a50	?PushOrbitGame@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	?PushOrbitGame@CGameCameraManager@@QAEXXZ
 0069a010	?InitManualCameraList@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?InitManualCameraList@CGameCameraManager@@AAEXXZ
 0069a1a0	?InitSpecialCameraList@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?InitSpecialCameraList@CGameCameraManager@@AAEXXZ
 0069a850	?SetCameraManagerDef@CGameCameraManager@@QAEXABUCDefPointer@@@Z	RELOCATION_MATCH	SetCameraManagerDef
@@ -7985,7 +7985,7 @@ address	symbol	status	leaf_given
 0069bf30	??$GetRollingAverage@VC2DVector@@@CTools@@QAE?AVC2DVector@@ABV1@0M@Z	RELOCATION_MATCH	GetRollingAverage
 0069c140	?Copy_SElement48_0069c140@@YIPAUSElement48@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement48_0069c140
 0069c1b0	?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ	MATCH	?PeekCurrentPos@CAIGameCameraBase@@UBE?BVC3DVector@@XZ
-0069c2f0	?Reset@CCountedPointer_0056c0f0@@QAEXPAX@Z	RELOCATION_MATCH	Reset
+0069c2f0	?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z	RELOCATION_MATCH	?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z
 0069c380	@CCountedPtr_assign@12	RELOCATION_MATCH	@CCountedPtr_assign@12
 0069c450	??0?$CIntelligentPointer@$$CBVCThingGameObject@@@@QAE@PBVCThingGameObject@@@Z	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0069c740	?LowerBound@?$CVectorMap@KVCDefString@@V?$CKeyPairCompareLess@KVCDefString@@@@@@QBEPAU?$pair@KVCDefString@@@@ABK@Z	MATCH	LowerBound
@@ -8019,7 +8019,7 @@ address	symbol	status	leaf_given
 0069e460	?SwitchIntoTrackMode@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?SwitchIntoTrackMode@CGameCameraManager@@AAEXXZ
 0069e5d0	?SwitchIntoFixedPointMode@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?SwitchIntoFixedPointMode@CGameCameraManager@@AAEXXZ
 0069e6b0	??_GCStringAndCageBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-0069e6e0	?CTrack_scalar_deleting_destructor@@YIPAXPAUCTrack@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0069e6e0	??_GCTrack@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTrack@NCameraModes@@UAEPAXI@Z
 0069e700	?CScriptedControl_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0069e730	??_GCDead@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDead@NCameraModes@@UAEPAXI@Z
 0069e750	?CRotateAround_scalar_deleting_destructor@@YIPAXPAUCRotateAround@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'

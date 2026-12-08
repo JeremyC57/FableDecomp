@@ -1537,7 +1537,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1664	c600	00cbb090	?clear@?$_List_base@V?$CCountedPointer@VCSpawnedFuncBase@@@@V?$allocator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEXXZ	partial	?clear@CEventList@@QAEXXZ
 1665	c600	00c783f0	?Configure@CEffectPart260@@QAEXPAUCVoiceEffect@@PAUSVoiceEffectParameters@@@Z	open	?Translate@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z
 1666	c600	00ac20c0	?IsBusy@CVertexBufferBase@@QBE_NXZ	partial	?IsInUse@SSimulationSlot_00bb6420@@QAE_NXZ
-1667	c600	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	partial	?Sizeof@CVertexBufferWin32@@QBEKXZ
+1667	c600	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	closed	
 1668	c600	00bf3380	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z	closed	
 1669	c600	00b321b0	?CollectPrimitiveStatsForArea@CEnginePrimitiveRenderer@@QBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z	closed	
 1678	c601	00caa3c0	?ReallyFree@CMemAllocator@@IAEXXZ	partial	?ReallyFree@CMemAllocator
@@ -8069,7 +8069,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10180	land1116gn	007db5c0	?Split@CTCTavernGameCardBlackjack@@QAEXXZ	closed	
 10181	land1116gn	0090df30	??$GetPOriginator@VCThingAICreature@@@CMessageEvent@@QBEPAVCThingAICreature@@XZ	closed	
 10182	land1116gn	008525f0	??0CScriptModuleFullTransition@NCameraModes@@QAE@ABVC3DVector@@000J@Z	partial	??0CScriptModuleFullTransition
-10183	land1116gn	00a58720	??RCTransformWorldCoordsToPlaneCoords@@QBE?AVC2DVector@@ABVC3DVector@@@Z	open	??RCProjectOntoPlane@@
+10183	land1116gn	00a58720	??RCTransformWorldCoordsToPlaneCoords@@QBE?AVC2DVector@@ABVC3DVector@@@Z	open	??RCTransformWorldCoordsToPlaneCoords@?A0x
 10184	land1116gn	00535000	??$__copy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	closed	
 10185	land1116gn	0049c9b0	?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z	partial	?CTCCoopSpirit_ApplyMovementVector@@YIXPAVCTCCoopSpirit@@HPBVC3DVector@@@Z
 10186	land1116gn	006aebf0	?IsCreatureAllowedInRegionAt@CTCRegionFollower@@QBE_NABVCThingAICreature@@ABVC3DVector@@@Z	closed	
@@ -11299,6 +11299,8 @@ line	tag	address	correct_symbol	status	other_spellings
 14458	acctB_b12b16	00c2d080	??_GCEventContainer@@UAEPAXI@Z	closed	
 14459	acctB_b12b16	00c2c6e0	??_GCFlagOverride@@UAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
 14460	acctB_b12b16	00c0b7b0	?Update@CRampedParam@@QAEXM@Z	partial	@SubPeek@8
-14463	acctB_b12b17	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	partial	?Sizeof@CVertexBufferWin32@@QBEKXZ
-14464	acctB_b12b17	00a58720	??RCTransformWorldCoordsToPlaneCoords@?A0xfeefc00d@@QBE?AVC2DVector@@ABVC3DVector@@@Z	open	??RCProjectOntoPlane@@
-14465	acctB_b12b17	004416e0	?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@ABV3@ABU__false_type@2@I_N@Z	partial	?_M_insert_overflow@?$vector@ || ?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXPAVC2DVector@@ABV3@ABU__true_type@2@I_N@Z || ?_M_insert_overflow@C2DVectorVector@@QAEXPAVC2DVector@@ABV2@ABU__true_type@@I_N@Z
+14463	acctB_b12b17	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	closed	
+14464	acctB_b12b17	00a58720	??RCTransformWorldCoordsToPlaneCoords@?A0xfeefc00d@@QBE?AVC2DVector@@ABVC3DVector@@@Z	open	??RCTransformWorldCoordsToPlaneCoords@?A0x
+14465	acctB_b12b17	004416e0	?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@ABV3@ABU__false_type@2@I_N@Z	partial	?_M_insert_overflow@?$vector@
+14466	acctB_b12b18	0143bdb0	?g_OpenAL@@3VCSalOpenAL@@A	partial	?g_AudioContext@@3UCAudioContext@@A
+14467	acctB_b12b18	00a56ff0	?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z	partial	?OnLeft@C2DLineF@X_00a577b0@@QBE_NABUC2DVector@2@@Z

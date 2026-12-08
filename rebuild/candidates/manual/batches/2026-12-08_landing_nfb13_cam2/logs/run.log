@@ -1,0 +1,17 @@
+pre cam2
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb13c/lc_cam2/REPORT_pre.md
+total 64387 {'agree_unverified': 3348, 'agree_std': 5586, 'a
+ok
+land cam2
+OK   lander: 9 landed, 0 held; multi-target lines 21 -> 21
+{'rewitness': 1, 'add': 1} misses 0
+multi-target before 21 after 21 new []
+8
+OK   hand table lines: all 2 HAND_TABLE_CHANGES lines are in the table
+OK   tracker against base.json: exactly the 7 expected moves; agree_pdb 34287, agree_std 5586
+== cam2
+OK   hand table lines: all 2 HAND_TABLE_CHANGES lines are in the table
+FAIL pk_all --leaf: 1 finding(s)
+      0056be00: leaf-referenced NEQ (not no self / table line in the run) NEQ	NEQ	0056c880	a,b	pickany	29	78	y	y	??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z
+
+DONE

@@ -1,0 +1,8 @@
+address	from	to	why
+0056d0c0	split_unknown	split_fixable	0x00698D10 / 0x0056BE00 bind FableWin.pdb's GetDef template spelling (the stand-in GetDef lines deleted); the self is still the made-up ?GetDef_0056d0c0 (F-NFB13-4)
+0056e330	split_fixable	agree_pdb	0x0056BE00 binds the CSnapToPoint ctor by its self; the pointer stand-in line deleted
+0069c2f0	split_fixable	agree_pdb	self ?Reset@CCountedPointer_0056c0f0 -> ?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z (Ego_r + FableWin); 0x00698F50's stand-in line deleted
+0069e6e0	agree_unverified	agree_pdb	self ?CTrack_scalar_deleting_destructor -> ??_GCTrack@NCameraModes@@UAEPAXI@Z (FableWin)
+0084d270	split_unknown	split_fixable	0x00698F50 binds the PDB AllocMain spelling (the CCameraBaseInit line deleted); the self is still the made-up ?AllocMain@CBaseInit@@ (F-NFB13-4)
+00879620	split_fixable	agree_pdb	0x00698D10 binds the CProjectileWeapon ctor by its self; the CCameraDefPointer stand-in line deleted
+0125c674	agree_descriptive	agree_pdb	the data stand-in ?g_RotateAroundVTable deleted; ??_7CRotateAround@NCameraModes@@6B@ (Ego_r PUB32) added, witness 0x00699970

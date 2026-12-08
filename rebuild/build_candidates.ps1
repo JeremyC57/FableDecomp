@@ -150120,7 +150120,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0069c2f0'
-        Module = 'CCountedPointer_0056c0f0'
+        Module = 'CCountedPointer<NCameraModes::CBase>'
         Source = '00/69/CCountedPointer0056c0f0_Reset_0069c2f0.cpp'
         TestSource = '00/69/CCountedPointer0056c0f0_Reset_0069c2f0_test.cpp'
         PassPattern = '0069c2f0_TEST PASS'

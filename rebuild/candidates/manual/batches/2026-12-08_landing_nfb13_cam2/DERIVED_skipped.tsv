@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	??_ECRotateAround@NCameraModes@@UAEPAXI@Z	0069e750	00699970	HP26 slot witness: ??_7CRotateAround@NCameraModes@@6B@ slot 0 emitted by landed row 00699970 (other_spelling; target agree_unverified)
+add	??_ECOrbitGame@NCameraModes@@UAEPAXI@Z	0069e770	00699a50	HP26 slot witness: ??_7COrbitGame@NCameraModes@@6B@ slot 0 emitted by landed row 00699a50 (other_spelling; target agree_unverified)
+add	?Update@CCameraPointModeBase@NCameraModes@@UAEXXZ	0084fdc0	0069e6e0	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 1 emitted by landed row 0069e6e0 (no_self; target untracked)
+add	?OnInit@CCameraPointModeBase@NCameraModes@@UAEXXZ	0084fea0	0069e6e0	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 21 emitted by landed row 0069e6e0 (no_self; target untracked)
+add	?GetPhysicsMode@CCameraPointModeBase@NCameraModes@@UAE?AV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@XZ	0084ff90	0069e6e0	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 26 emitted by landed row 0069e6e0 (no_self; target untracked)
