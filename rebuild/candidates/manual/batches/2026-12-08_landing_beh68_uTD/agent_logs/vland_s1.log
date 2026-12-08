@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00eed030   RELOCATION_MATCH PASS   OnPersist
+00eed060   RELOCATION_MATCH PASS   Alloc
+
+WINS: 2
+  00eed030 RELOCATION_MATCH NScript::CGlobal_ToggleTimeDisplayScript::?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00eed060 RELOCATION_MATCH NScript::CGlobal_ToggleTimeDisplayScript::?Alloc@CGlobal_ToggleTimeDisplayScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

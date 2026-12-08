@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00743d40   RELOCATION_MATCH PASS   ~CModeHoverBase
+00744040   RELOCATION_MATCH PASS   CModeHoverNormal
+00744130   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00744160   RELOCATION_MATCH PASS   Alloc
+007441a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008eac40   RELOCATION_MATCH PASS   CModeHoverBase
+008ec050   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00743d40 RELOCATION_MATCH NCreatureMode::CModeHoverBase::??1CModeHoverBase@NCreatureMode@@UAE@XZ
+  00744040 RELOCATION_MATCH NCreatureMode::CModeHoverNormal::??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z
+  00744130 RELOCATION_MATCH NCreatureMode::CModeHoverNormal::??_GCModeHoverNormal@NCreatureMode@@UAEPAXI@Z
+  00744160 RELOCATION_MATCH NCreatureMode::CModeWalkInAllDirections::?Alloc@CModeWalkInAllDirections@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007441a0 RELOCATION_MATCH NCreatureMode::CModeWalkInAllDirections::??_GCModeWalkInAllDirections@NCreatureMode@@UAEPAXI@Z
+  008eac40 RELOCATION_MATCH NCreatureMode::CModeHoverBase::??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z
+  008ec050 RELOCATION_MATCH NCreatureMode::CModeHoverBase::??_GCModeHoverBase@NCreatureMode@@UAEPAXI@Z

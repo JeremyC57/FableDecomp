@@ -1,26 +1,33 @@
-// CPersistable_00eed030::PersistTransfer_TimeDisplayActive_00eed030(CPersistContext* context) -- persists the "TimeDisplayActive" flag at +0x44
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00EED030, oracle length 33 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ecx ; lea eax,[esp+3] ; push eax ; add ecx,0x44 ; push ecx ; mov ecx,[esp+10h] ; push offset "TimeDisplayActive" ; mov byte ptr [esp+0Fh],0 ; call CPersistContext::Transfer<signed char> ; pop ecx ; ret 4
-// Virtual persist hook (slot 1 of this class's vtable): transfers the single byte member at
-// +0x44 through CPersistContext::Transfer<signed char>(name, value, default) @ 0x004045C0,
-// with a zero default built in a one-byte stack temporary. The member name is taken
-// from the persisted key. One of 44 bodies of this shape.
-class CPersistContext { public:
-    template <class T> void Transfer(const char* name, T& value, const T& defaultValue);   // 0x004045C0 = Transfer<bool> (agentNF19: Ego_r/FableWin ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z; CPersistTraits<bool> callee 0x00403EB0)
+// NScript::CGlobal_ToggleTimeDisplayScript::OnPersist(CPersistContext& context) -- persists the "TimeDisplayActive" flag (+0x44, default false)
+// Leaf: ?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00EED030, 33 bytes, thiscall, `ret 4`.
+// Identity: slot 4 (OnPersist) of the script vftable 0x012F57A0 that the Alloc 0x00EED060 stores (slot 0 ??_G 0x00EED090, slots 1..3
+//   RegisterMain 0x00EECF70 / Main 0x00EECF20 / Init 0x00EECF10). Ego_r.pdb and FableWin.pdb both hold
+//   ?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z; the literal "TimeDisplayActive" is the Ego_r member.
+// Callee: CPersistContext::Transfer<bool>(const char*, bool&, const bool&) 0x004045C0 (bound), the default a temporary in a dead stack slot.
+// Port (agent BEH68, run uTD; PRIORITY beh68): was the made-up ?PersistTransfer_TimeDisplayActive_00eed030@CPersistable_00eed030@@ on a
+//   pad-modelled local struct with its own CPersistContext stand-in. Now the script class on the shared engine/CLevelScriptNoMasterBase.h
+//   (the same row-local class model as the Alloc 0x00EED060; no engine header models CGlobal_ToggleTimeDisplayScript yet) and the shared
+//   engine/CPersistContext.h. Same bytes.
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE
+#include "engine/CLevelScriptNoMasterBase.h"
+#include "engine/CPersistContext.h"
+class CScriptDataBase;
+namespace NScript {
+class CGlobal_ToggleTimeDisplayScript : public CLevelScriptNoMasterBase {
+public:
+    CGlobal_ToggleTimeDisplayScript(CGameScriptInterfaceBase& game) : CLevelScriptNoMasterBase(game) {}
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);
+    bool TimeDisplayActive;                                              // +0x44
 };
-
-struct CPersistable_00eed030 {
-    unsigned char _pad[0x40];        // after the vptr; members not touched here
-    bool m_bTimeDisplayActive;                // +0x44
-    virtual void v00();
-    virtual void PersistTransfer_TimeDisplayActive_00eed030(CPersistContext* context);
-};
-
-void CPersistable_00eed030::PersistTransfer_TimeDisplayActive_00eed030(CPersistContext* context)
+void CGlobal_ToggleTimeDisplayScript::OnPersist(CPersistContext& context)
 {
-    bool defaultValue = false;
-    context->Transfer("TimeDisplayActive", m_bTimeDisplayActive, defaultValue);
+    context.Transfer("TimeDisplayActive", TimeDisplayActive, false);
 }
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CGlobal_ToggleTimeDisplayScript) == 0x48);

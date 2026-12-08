@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??_ECModeBase@CTCCreatureModeManager@@UAEPAXI@Z	00739ee0	00739e20	HP26 slot witness: ??_7CModeBase@CTCCreatureModeManager@@6B@ slot 0 emitted by landed row 00739e20 (self; target agree_pdb)

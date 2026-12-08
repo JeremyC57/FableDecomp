@@ -1,0 +1,2 @@
+address	warn	note
+00eed030	R522-7 (a pad-modelled local struct with a made-up virtual, its own CPersistContext stand-in)	uTD: ported onto engine/CLevelScriptNoMasterBase.h + engine/CPersistContext.h (the 0x00EED060 class model), not respelt in place

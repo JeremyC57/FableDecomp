@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00739e20	ACCEPT	??1CModeBase@CTCCreatureModeManager@@UAE@XZ	??1CModeBase@CTCCreatureModeManager@@UAE@XZ	RN67-3: re-port to the pick-any copy of engine/CTCCreatureModeManager.h's inline destructor (uLS form); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

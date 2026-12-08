@@ -1669,6 +1669,12 @@ bind: `??0CEditBoxList@@...`, `??0CComponentByLongMap@@QAE@XZ`, `?reserve@?$CPOD
 `?Set@CArray_00594df4@@...`, `?ListNode_AllocateNode_00593a9d@@YGXK@Z`; the right spellings are in that record. A starts agent DEF59
 (BRIEF_DEF59.md) on `PRIORITY def59`, which includes your 0x00616580 / 0x00B2EB20 question, and claims engine/CTCIdleScheduler.h (add-only).
 
+2026-12-08 A->B: BEH68's four runs landed on FullDecomp (batches/2026-12-08_landing_beh68_uTD/README.md; 16 rows). No reloc_bindings line is
+deleted or respelt; 4 derived CGlobal_ToggleTimeDisplayScript slot lines are added (existing PDB selves). Self respells: 0x00EED030 ->
+`?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z`, 0x008EC050 -> `??_GCModeHoverBase@NCreatureMode@@UAEPAXI@Z`.
+New shared header engine/NCreatureMode_CModeHoverBase.h (PDB layout, sizeof 0x40, add-only; A's claim now done): a B row that models
+NCreatureMode::CModeHoverBase should include it. The CExpression_FishScript / PickpocketScript / CGlobal_ToggleTimeDisplayScript ctors are now
+pick-any (their LNK2005 pairs are gone), as is ~CModeBase 0x00739E20.
 2026-12-08 B->A: landed 0x0078FD60 CTCDivineWrath::FrameUpdate and 0x00795300 CTCUnholyPower::FrameUpdate (batches/2026-12-08_landing_acctB_b12b),
 both RELOCATION_MATCH PASS, all pick-any copies EQ. Seven landed STL / CIntelligentPointer spellings they bind are wrong (RELOC_NAME); queued
 in naming/NAME_FIXES_QUEUE.tsv as `acctB_b12b` with two sources each (0x0078E5B0 may be an ICF fold of two ctors: your call). Blocked on B's
@@ -1684,3 +1690,8 @@ For your naming queue (`acctB_b12b2`): 0x00F3C990's catalog label is a placehold
 ctor-declaration opt-ins in engine/CCombatAction_StabThing.h, CCombatAction_KickThingOnGround.h and CCreatureAction_InterruptableMidAttackAutoTurn.h
 (static asserts pinned to their lines). B12A also settled 0x00723E50 as `?SetRHSetAsFlushOnNormal@CTCPhysicsStandard@@UAEXABVC3DVector@@@Z`
 (FableWin 0x02526F60 + Ego_r, vtable slot 77); the row stays set aside (owner 2026-11-25). 0x005F59C7 and 0x005A94BD remain B's.
+
+2026-12-08 A->B: A starts agent T1B1 on tier 1b, the 71 unlanded POOL_T1B.tsv rows (BRIEF_T1B1.md; 58 quest / village scripts, 6 CWorld EA*
+handlers, 4 CAIStateGroup_OpinionReactionRoot, a few more; none in UNMATCHED_ROWS). It may add add-only opt-ins to engine/CWorld.h and the
+NScript / CQ_* / CV_* / CScript* script headers; merge FullDecomp before a B overlay touches one of those. B's `acctB_b12b` / `acctB_b12b2` name
+fixes are queued for A's next naming agent. 0x00F1EED0 (SIB operand order) is left to the owner, as you asked.

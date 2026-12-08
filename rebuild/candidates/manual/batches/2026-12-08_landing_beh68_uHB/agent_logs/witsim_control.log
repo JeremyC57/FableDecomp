@@ -1,0 +1,16 @@
+REPRODUCED_SLOT 00744040 ?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z 008eac30
+REPRODUCED_SLOT 00744040 ?GetAnimFilter@CModeHoverNormal@NCreatureMode@@UBEABVCAnimFilterBase@@XZ 007440d0
+REPRODUCED_SLOT 00744040 ?GetAnimPrefix@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ 007440e0
+REPRODUCED_SLOT 00744040 ?GetAnimUpdateType@CModeHoverNormal@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ 00744100
+REPRODUCED_SLOT 00744040 ?GetEffectHelperPointName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ 00743df0
+REPRODUCED_SLOT 00744040 ?GetEffectName@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ 00744110
+REPRODUCED_SLOT 00744040 ?GetMovementSpeed@CModeHoverBase@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z 008ea8a0
+REPRODUCED_SLOT 00744040 ?GetType@CModeHoverNormal@NCreatureMode@@UBEKXZ 007440c0
+REPRODUCED_SLOT 00744040 ?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ 008eacb0
+REPRODUCED_SLOT 00744040 ?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ 008ea9b0
+REPRODUCED_SLOT 007441a0 ?GetAnimFilter@CModeWalkInAllDirections@NCreatureMode@@UBEABVCAnimFilterBase@@XZ 00743e20
+REPRODUCED_SLOT 007441a0 ?GetAnimPrefix@CModeWalkInAllDirections@NCreatureMode@@MBE?AVCCharString@@XZ 00743e30
+REPRODUCED_SLOT 007441a0 ?GetAnimUpdateType@CModeWalkInAllDirections@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ 00743e50
+REPRODUCED_SLOT 007441a0 ?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ 00743dd0
+REPRODUCED_SLOT 007441a0 ?GetType@CModeWalkInAllDirections@NCreatureMode@@UBEKXZ 00743e10
+{'reproduced': 21, 'reproduced_leaf': 6, 'table_lines': 21, 'reproduced_slot': 15}

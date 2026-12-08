@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00739e20   RELOCATION_MATCH PASS   ~CModeBase
+
+WINS: 1
+  00739e20 RELOCATION_MATCH CTCCreatureModeManager::CModeBase::??1CModeBase@CTCCreatureModeManager@@UAE@XZ

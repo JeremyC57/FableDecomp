@@ -1,0 +1,4 @@
+OK   owner 00744040 00/74/CModeHoverNormal_CModeHoverNormal_00744040.cpp members 00743d40 00744130 implicit 00743d40 00744130 (DEF ok) (objects: DEF checked)
+OK   owner 00744160 00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160.cpp members 007441a0 implicit 007441a0 (DEF ok) (objects: DEF checked)
+OK   owner 008eac40 00/8e/NCreatureModeCModeHoverBase_CModeHoverBase_008eac40.cpp members 008ec050 implicit 008ec050 (DEF ok) (objects: DEF checked)
+s units: 304 checked, 3 failed, 2 unchecked (inline members, no --objdir), 494 implicit members (4 verified)

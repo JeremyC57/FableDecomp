@@ -1,0 +1,9 @@
+== 00eed030
+  LIT ??_C@_0BC@HFEMAIBP@TimeDisplayActive?$AA@
+  OK  ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z pdb=egor,fabl 004045c0:DEF
+XCHECK 00eed030.obj OK
+== 00eed060
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CScriptBase@@QAE@XZ pdb=egor,fabl 00cb8110:DEF
+  ??  ??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ pdb=NONE 012f57a0:unlanded
+XCHECK 00eed060.obj 2 to review

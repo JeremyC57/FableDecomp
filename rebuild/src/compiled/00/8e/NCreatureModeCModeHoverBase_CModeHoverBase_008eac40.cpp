@@ -16,69 +16,32 @@
 // Shape: init-list members with inline ctors (the vector as the STLport _Vector_base + _STLP_alloc_proxy model, which puts
 // `mov ecx,edi` between its second and third zero store; zeros share ebx; list zeroes then mallocs its sentinel as in landed 0x0070A520),
 // then `CurrentName = ""` in the body.
-#include <stdlib.h>
-class CThing;
-class CCharString { public:
-    void* m_pData;
-    CCharString();                                  // 0x0099E4B0
-    const CCharString& operator=(const char* text);       // 0x0099EFE0
-};
-class CBaseObject;
-class CBaseObjectPointer;
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CMODEBASE_CTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_INLINE_DTOR
+#define FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
 #include "engine/CIntelligentPointer.h"
-struct CModeBase {
-    virtual void v00();
-    unsigned char _body[0x18];                      // ParentThing, WeaponBasedFilter, FramesBeforeRemovingSelf, Active
-    CModeBase(CThing* thing);                       // 0x0073EAC0
-};
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CAnimFilterOfGroup.h"
+#include "engine/EAnimUpdateMode.h"
+#include "engine/NCreatureMode_CModeHoverBase.h"
 namespace NCreatureMode {
-struct CHoverState;
-template <class T> struct CAllocator {              // STLport allocator<T>: empty
-    CAllocator() { }
-};
-template <class T> struct CAllocProxy : CAllocator<T> {    // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
-    T* m_data;
-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
-};
-template <class T> struct CVectorBase {             // STLport _Vector_base<T, allocator<T> >
-    T*             m_pStart;
-    T*             m_pFinish;
-    CAllocProxy<T> m_endOfStorage;
-    CVectorBase(const CAllocator<T>& alloc) : m_pStart(0), m_pFinish(0), m_endOfStorage(alloc, 0) { }
-};
-struct CHoverStateVector : CVectorBase<CHoverState> {   // retail vector<CModeHoverBase::CHoverState>: 12 bytes
-    CHoverStateVector() : CVectorBase<CHoverState>(CAllocator<CHoverState>()) { }
-};
-struct SHoverAnimNode {                             // STLport _List_node<CCountedPointer<CHoverAnim>>: 0x10 bytes
-    SHoverAnimNode* Next;
-    SHoverAnimNode* Prev;
-    void* Object;
-    void* Count;
-};
-struct CHoverAnimList {                             // STLport list: the sentinel pointer only
-    SHoverAnimNode* Node;
-    CHoverAnimList() : Node(0)
-    {
-        SHoverAnimNode* sentinel = static_cast<SHoverAnimNode*>(malloc(sizeof(SHoverAnimNode)));
-        sentinel->Next = sentinel;
-        sentinel->Prev = sentinel;
-        Node = sentinel;
-    }
-};
-struct CModeHoverBase : CModeBase {                 // vtable 0x01287D14
-    CHoverStateVector        HoverStates;           // +0x1c
-    CCharString              CurrentName;           // +0x28
-    void*                    PCurrentState;         // +0x2c
-    long                     CurrentMovementType;   // +0x30
-    CHoverAnimList           AnimQueue;             // +0x34
-    CIntelligentPointer<CThing> PParticleEffect;       // +0x38
-    virtual void v00();
-    CModeHoverBase(CThing& thing);
-};
-
 CModeHoverBase::CModeHoverBase(CThing& thing)
-    : CModeBase(&thing)
+    : CModeBase(thing)
 {
     CurrentName = "";
 }

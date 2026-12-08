@@ -142976,7 +142976,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00eed030'
-        Module = '_unattributed'
+        Module = 'NScript::CGlobal_ToggleTimeDisplayScript'
         Source = '00/ee/unattributed_PersistTransferTimeDisplayActive00eed030_00eed030.cpp'
         TestSource = '00/ee/unattributed_PersistTransferTimeDisplayActive00eed030_00eed030_test.cpp'
         PassPattern = '00eed030_TEST PASS'

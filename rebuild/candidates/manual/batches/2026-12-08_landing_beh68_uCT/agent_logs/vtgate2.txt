@@ -1,0 +1,24 @@
+== 00eecef0
+??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+GATE2 BAD
+== 00eeaec0
+??_7CExpression_PickpocketScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+GATE2 BAD
+== 00ee94a0
+??_7CExpression_FishScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+GATE2 BAD
+== 00eed090
+??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+GATE2 BAD
+== 00eeb760
+??_7CExpression_PickpocketScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+GATE2 BAD
+== 00ee9f30
+??_7CExpression_FishScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+GATE2 BAD

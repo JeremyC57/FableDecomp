@@ -1,0 +1,5 @@
+multi-target before 21 after 21 new []
+{'table_lines': 1, 'reproduced': 1, 'reproduced_leaf': 1}
+0
+PAIRS.tsv
+summary.txt
