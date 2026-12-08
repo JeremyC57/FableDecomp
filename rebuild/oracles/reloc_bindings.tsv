@@ -42133,3 +42133,4 @@ _fprintf	00bfedf4	00a15890
 ?UpdateSubComponents@CBase@NCameraModes@@UAEXXZ	0084d2c0	0056e330
 ?UpdateDesiredPos@CTrack@NCameraModes@@UAEXAAVC3DVector@@@Z	0087b910	0069df80
 ?UpdateDesiredPos@CDead@NCameraModes@@UAEXAAVC3DVector@@@Z	0087bd20	0069e730
+??_7CEnginePrimitiveOcclusionManager@@6B@	012a124c	00b2f760

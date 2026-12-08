@@ -412527,6 +412527,20 @@ $catalog = @(
         TestSource = '00/e0/NScriptCQTraderEscortScript_WatchForMissionRules_00e06440_test.cpp'
         PassPattern = '00e06440_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00a57140'
+        Module = 'C2DLineF'
+        Source = '00/a5/C2DLineF_GetPointOnInfiniteLine_00a57140.cpp'
+        TestSource = '00/a5/C2DLineF_GetPointOnInfiniteLine_00a57140_test.cpp'
+        PassPattern = '00a57140_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00b2f760'
+        Module = 'CEnginePrimitiveOcclusionManager'
+        Source = '00/b2/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00b2f760.cpp'
+        TestSource = '00/b2/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00b2f760_test.cpp'
+        PassPattern = '00b2f760_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
