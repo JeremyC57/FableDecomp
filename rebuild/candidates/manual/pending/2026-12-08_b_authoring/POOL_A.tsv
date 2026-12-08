@@ -1,0 +1,143 @@
+order	address	module	name	length	grades	family	best
+1	007d75a0	CTCTavernGameCardPairs	GetRandomCard	465	3	CTCTavernGame	2026-12-02 park50: RELOCATION_MATCH, held, 465 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match
+2	00d2d1a0	NScript::CQ_EndGameFocalSitesScript::CBattleMinion	Main	620	2	NScript	2026-12-02 park50: RELOCATION_MATCH, held, 620 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match
+3	00e0ca50	NScript::CQ_UndeadRisingScript::CUndeadRisingFirefly	Main	1223	1	NScript	2026-12-02 park50: RELOCATION_MATCH, held, 1223 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded matc
+4	0082afa0	CMiniMapDisplay	InitialiseRegionExitMarkers	1393	2	CMiniMapDisplay	2026-12-02 park50: RELOCATION_MATCH, held, 1393 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded matc
+5	00d67890	NScript::CQ_GuildTrainingWoodsWillScript	Main	3426	2	NScript	2026-12-02 park50: RELOCATION_MATCH, held, 3426 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded matc
+6	00db3fa0	NScript::CQ_NewOakValeIntroScript::CNOVI_BookTrader	Main	4042	5	NScript	2026-12-02 park50: RELOCATION_MATCH, held, 4042 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded matc
+7	005f59c7	CTCInventoryAbilities	ConstructPCExpressionsList	2652	9	CTCInventory	acctC round six: round 6 final (2026-11-16): DIFFER(2649v2652); BLOCKED (agents recommend no further passes); latest dra
+8	00723e50	_global	CCharacter_UpdateOrientation	310	2	R0072	DIFFER(306v310)
+9	006aa720	CThingPlayerCreature	SetPlayerCreatureActionForMelee	1212	1	CThingPlayerCreature	DIFFER(1218v1212)
+10	005a94bd	CTCInventoryTrade	OpenInventory	1482	2	CTCInventory	DIFFER(1488v1482)
+11	00cfbdf0	NScript::CQ_AwakeningTheOracleScript::CNecropolisGhost	Main	2317	8	NScript	DIFFER(2306v2317)
+12	00ee8390	_global	DoMission_OakValeRevisited	1240	2	R00ee	DIFFER(1224v1240)
+13	00ee3140	NScript::CV_TravellingHeroesScript::CTH_Whisper	Main	1366	2	NScript	DIFFER(1350v1366)
+14	00d6d080	NScript::CQ_HangingTreeEvilScript	Introduction	1516	2	NScript	DIFFER(1500v1516)
+15	00500540	CWorldMap	LoadRegion	2412	3	CWorldMap	DIFFER(2396v2412)
+16	00d21040	NScript::CQ_BreakSiegeScript::CImprisonedBanditLeader	Main	2758	6	NScript	DIFFER(2742v2758)
+17	00c0b570	CAngleInterpolator	SetTarget	435	3	CAngleInterpolator	DIFFER(417v435)
+18	00accbf0	QuadricOptimiserInternals::COptimisedPrimitive	PerformSubContraction	1264	2	QuadricOptimiserInternals	DIFFER(1282v1264)
+19	00ee4dd0	NScript::CV_TourGuideScript::CTourGuideFollower	Main	1946	2	NScript	DIFFER(1925v1946)
+20	00dc93f0	NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton	Main	4507	3	NScript	DIFFER(4485v4507)
+21	00f0a960	NScript::CQ_AmbushTradersScript::CAT_BanditContact	Main	1985	6	NScript	DIFFER(2015v1985)
+22	00df5000	NScript::CQ_TentacleKrakenBossFightScript	PhaseOne	3071	2	NScript	DIFFER(3039v3071)
+23	00a2f740	C3DMeshStats	InitialiseFromFileData	3051	3	C3D	acctC round six: round 6 final (2026-11-16): DIFFER(3017v3051); latest draft 00a2f740.cpp + NOTES.md in the folder (grep
+24	00502e90	CWorldMap	PopulateRegionWithVillagers	13622	1	CWorldMap	acctC round six: round 6 final (2026-11-16): DIFFER(13587v13622); latest draft 00502e90.cpp + NOTES.md in the folder (gr
+25	00f3c990	_global	CTriangleStripifier2_GenerateStrips_Part1	1463	1	R00f3	DIFFER(1427v1463)
+26	00d24a40	NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh	Main	2403	2	NScript	DIFFER(2440v2403)
+27	00ee91e0	NScript::CGlobal_DebugCycleThroughSpeechScript	Main	613	2	NScript	DIFFER(575v613)
+28	00db1f00	NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman	Main	2714	9	NScript	DIFFER(2752v2714)
+29	005fe840	CTCInventoryMap	ConstructRegionExitMarkers	2379	1	CTCInventory	DIFFER(2424v2379)
+30	00879900	NCameraModes::CProjectileWeapon	Update	3415	2	NCameraModes	acctC round six: round 6 final (2026-11-16): DIFFER(3370v3415); latest draft 00879900.cpp + NOTES.md in the folder (grep
+31	00eeaef0	NScript::CExpression_PickpocketScript	Main	1906	2	NScript	DIFFER(1860v1906)
+32	00d07e50	NScript::CQ_BanditCampBossBattleScript::CCampHostage	Main	2068	2	NScript	DIFFER(2016v2068)
+33	00590f0b	CTCInventory	GetItemsListUIComponentPC	2907	11	CTCInventory	DIFFER(2849v2907)
+34	00d886b0	NScript::CQ_HeroSoulsNostroScript::CGuardNearGraveyardPath	Main	2064	3	NScript	DIFFER(2128v2064)
+35	00cf0d20	NScript::CQ_ArenaHoldingScriptScript::CEntranceGuard2	Main	2755	9	NScript	DIFFER(2821v2755)
+36	00ddd430	NScript::CQ_PrisonRaceScript::CPrisonRaceStartingGuard	Main	2044	2	NScript	DIFFER(2112v2044)
+37	00509a20	CWorldMap	GetMapNavigationAreaUpdateInfo	3120	2	CWorldMap	DIFFER(3188v3120)
+38	00cf4ec0	NScript::CQ_ArenaHoldingScriptScript::CFanMarker	Main	6164	2	NScript	DIFFER(6244v6164)
+39	00e19560	NScript::CQ_WhiteBalverineWWScript	SpawnBalverines	2078	2	NScript	DIFFER(2159v2078)
+40	00ae2e20	CParticleProgram	OptimiseSpringOrder	1293	1	CParticleProgram	DIFFER(1389v1293)
+41	00da8bf0	NScript::CQ_MinionClifftopChaseScript::CMinionSpawnAdv	Main	1447	2	NScript	DIFFER(1546v1447)
+42	00daadd0	NScript::CQ_NewOakValeIntroScript	Init	3306	3	NScript	DIFFER(3406v3306)
+43	00e93eb0	NScript::CV_HauntedHouseScript	Main	5321	2	NScript	DIFFER(5173v5321)
+44	00507070	CWorldMap	BuildStaticMapGenerationVisibilityInfo	1432	4	CWorldMap	DIFFER(1628v1432)
+45	00e2ec30	CV_AmbushScamScript	GetTrickster	1336	1	CV_AmbushScamScript	DIFFER(1053v1336)
+46	00de4710	NScript::CQ_RansomVictimScript	DisappearFollowers	1428	4	NScript	DIFFER(1024v1428)
+47	00ef9280	NScript::Cjoss_test_scriptsScript	Main	3158	2	NScript	DIFFER(1972v3158)
+48	0122a2f0	_global	DynamicInit_013bb6a4	10	0	R0122	
+49	01223cb0	_gapscan	sub_01223cb0	11	0	R0122	
+50	00797750	_global	FUN_00797750	11	0	R0079	
+51	00797740	_global	FUN_00797740	14	0	R0079	
+52	009322b0	_global	operator!=<CThingBuilding>	19	0	R0093	
+53	00a43e30	_global	CVertexBufferWin32_SizeofElements	60	0	R00a4	
+54	00cb2590	_global	ImeUI_FormatCompStringDisplay	87	0	R00cb	
+55	01223f00	_gapscan	sub_01223f00	88	0	R0122	
+56	00c6ad10	_global	_Fill_n<unsigned_long*,unsigned_int,unsigned_long>	89	0	R00c6	
+57	01223f60	_gapscan	sub_01223f60	93	0	R0122	
+58	0099f600	_global	operator+	130	0	R0099	
+59	0084e810	NCameraModes::CBase	AddSubComponent	176	0	NCameraModes	
+60	0099e690	_global	GFCharStringToFloat	180	0	R0099	
+61	00ee82d0	_gapscan	sub_00ee82d0	181	0	R00ee	
+62	00d6bac0	NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint	Main	187	0	NScript	
+63	0090ebe0	_global	FindMessage	208	0	R0090	
+64	00c425e0	_global	Hero_ProcessExperienceBlockParry	217	1	R00c4	Codex pass 23 (whole parent in the 0x012152D0 draft): 221 v 217, extra receiver lea and scratch order
+65	00c35290	_gapscan	sub_00c35290	220	0	R00c3	
+66	007db5c0	CTCTavernGameCardBlackjack	Split	224	0	CTCTavernGame	
+67	00c69a70	NScript::CQ_GuildTrainingSkillScript	NScript::CQ_GuildTrainingSkillScript::AllocateMemory	236	0	NScript	
+68	00c371c0	_global	CTCTavernGame_OnStateUpdate	255	0	R00c3	
+69	00825e00	_global	CAFile_ReadPrimitive	263	0	R0082	
+70	00a43cd0	_global	Vector_InsertRange_CDataBankTextEntry	288	0	R00a4	
+71	00ae1a90	CParticleProgram	ExecuteProgram	292	0	CParticleProgram	
+72	00a77780	_global	NavigationGraph_BreadthFirstSearch	298	0	R00a7	
+73	00a64ef0	CMemoryAllocatorVariableSize	RemoveFromTree	305	0	CMemoryAllocatorVariableSize	
+74	009a01c0	CBasicString<char>	ExtendData	316	0	CBasicString<char>	
+75	00a357b0	C3DMeshObject	SetPositionMatrix	318	0	C3D	
+76	00c20580	CSoundPlayParameterOverride	ApplyTo	330	0	CSoundPlayParameterOverride	
+77	007aa880	_global	CTCVillage_FindValidTeleportPos	346	0	R007a	
+78	009c3fb0	CFileInstaller	ProcessActiveFileForWrite	359	0	CFileInstaller	
+79	007ff2f0	_global	CTCGraphicAppearance_InitDummyObjectsWithNames	360	0	R007f	
+80	00c6e050	_gapscan	sub_00c6e050	369	0	R00c6	
+81	00eb55d0	NScript::CV_MurderTwistFinalScript::CMurderTwistAssassinGuard	Main	370	0	NScript	
+82	008e28f0	NCreatureMode::CModeThunderLightningStorm	NCreatureMode::CModeThunderLightningStorm::vfunc_3	375	0	NCreatureMode	
+83	00a04200	_global	Math_NormalizeVector2D	382	0	R00a0	
+84	00bca510	_global	CEngineVertexBufferPool_AllocateBuffer	398	0	R00bc	
+85	008818a0	_global	CEnvironmentSpellEffectInterface_UpdateRadialBlurParams	410	0	R0088	
+86	0088ac90	_global	GFSaveSkeletalMorphTargetToFile	417	0	R0088	
+87	00a44420	_global	GFIsPointInTriangle	424	0	R00a4	
+88	0099fb60	_global	GFIntToCharString_JoinList	428	0	R0099	
+89	00a12d20	CPhysicsMeshObject	GetNavigationLineList	438	0	CPhysicsMeshObject	
+90	00a10390	_global	WordWrap_FindNextLineW	458	0	R00a1	
+91	00cbf7fe	_global	PlayCutsceneSound	465	0	R00cb	
+92	009c8c00	NGameText::CDataBank	NGameText::CDataBank::vfunc_12	469	0	NGameText	
+93	00ac8360	QuadricOptimiserInternals::CVertexPairContraction	IsIllegal	471	0	QuadricOptimiserInternals	
+94	00a74180	_global	NavMesh_ProcessLine_Indices	472	0	R00a7	
+95	009a23e0	?A0x	GFUpdateFontTextureCache	495	0	?A0x	
+96	0053e9a0	NUISystem::CScrollingViewport	NUISystem::CScrollingViewport::vfunc_1	578	0	NUISystem	
+97	009919c0	_global	RegisterSoundBanks	579	0	R0099	
+98	00c61d10	CAmbientEvent	Trigger	581	0	CAmbientEvent	
+99	00ab1cc0	_global	BuildEntityScriptBindings_FromVertexIndices	612	0	R00ab	
+100	0054e6f0	NUISystem::CScrollingViewport	NUISystem::CScrollingViewport::vfunc_2	644	0	NUISystem	
+101	008af990	CombatDialogueManager	GetBestSpeechForCreature	688	0	CombatDialogueManager	
+102	00c6dba0	CVtable_012bed90	Process	689	0	CVtable_012bed90	
+103	00837570	CThingTrackNode	Save	697	16	CThingTrackNode	codex pass24 PARKED: The entry cleanup-state store and last ScriptName temporary use different scheduling and stack plac
+104	007c5110	GetAllThingsInRoughArea<CThingCreatureBase,std::list<CIntelligentPointer<CThingCreatureBase>,std	GetAllThingsInRoughArea<CThingCreatureBase,std::list<CIntelligentPointer<CThingCreatureBas	697	0	GetAllThingsInRoughArea<CThingCreatureBase,std	
+105	0084ba50	CThingSearchTools	GetAllTCsInRoughArea<CTCPerceiveThing,CFilter_Bind2<CThingFilter_IsPerceivingThing,CThingF	702	0	CThingSearchTools	
+106	004199c0	_global	HeroAbility_StringToID	731	0	R0041	
+107	009f73c0	CVsyncCallbackTimer	OnPostSwapScreens	732	0	CVsyncCallbackTimer	
+108	00ac9a60	QuadricOptimiserInternals::COptimisedPrimitive	FindAdjacentFaces	745	16	QuadricOptimiserInternals	codex pass24 PARKED: The shared STLport and quadric types reproduce the extent closely, but the normal dot pair and the 
+109	007d00f0	CTCTavernGameShoveHaPenny	FrameUpdate	1016	4	CTCTavernGame	Codex pass 23: frame 0x28 instead of 0x2c; local-slot layout differs
+110	008f12d0	CTCTavernGameCardBase	ProcessInput	1095	0	CTCTavernGame	
+111	00621f70	CTCInventoryQuests	TakeQuest	1098	0	CTCInventory	
+112	007d3f80	CTCTavernGameCoinGolf	OnInitialActivate	1153	0	CTCTavernGame	
+113	00446ef0	CGamePlayerInterface	SetControlScheme	1174	0	CGamePlayerInterface	
+114	007d2ff0	CTCTavernGameCoinGolf	FrameUpdate	1192	0	CTCTavernGame	
+115	00605ce0	CTCInventoryMap	UpdateVisitedRegions	1226	0	CTCInventory	
+116	004a1cb0	CWorld	CWorld::PreparePrimitivesForEngine	1330	13	CWorld	codex pass24 PARKED: The remaining differences are the cross-product loads, inverse translation term order and bounding-
+117	006224c0	CTCInventoryQuests	OpenInventoryPC	1338	0	CTCInventory	
+118	00701010	COpinionReactionManager	GetAttitudeOrReactionType	1405	0	COpinionReactionManager	
+119	00671600	CThingCreatureDef	Transfer	1450	16	CThingCreatureDef	codex pass24 PARKED: At 00671B06 the byte temporary and flag storage enter AL and CL in the opposite order while updatin
+120	005b9641	CTCInventoryClothing	DrawPreparePrimitivesForRendering	1455	1	CTCInventory	Historical MATCH was for a helper; primary draft contains no definition (park50 source audit).
+121	00d9c680	NScript::CQ_HobbeToothContestScript::COrchardFarmFarmer	Main	2048	0	NScript	
+122	00ade080	C3DBoundingBox	InitialiseFromOBB	2735	12	C3D	codex pass24 PARKED: Portable SSE intrinsics and the scalar four-diagonal path produce different operand scheduling and 
+123	0099f7a0	_global	CWideString_AppendChar	130	20	R0099	codex pass24 PARKED: The shared copy operator leaves a four-byte deficit in the inline reference-count increment at 0x00
+124	00add690	C3DBoundingSphere	FastBuildFromPoints	648	20	C3D	codex pass24 PARKED: The unrolled radius scan remainder at 0x00ADD8C0 restores a distinct counter before looping. The co
+125	00d0ee70	NScript::CQ_BanditCampBossBattleScript	CheckForFirstAreaMassacre	1989	20	NScript	codex pass24 PARKED: The watcher still expands or calls different string and vector destructor sites and retains a diffe
+126	00837220	CThingTrackNode	UpdateFacingDirection	716	21	CThingTrackNode	codex pass24 PARKED: The third normalization setup and cross-product Z operand order differ at 0x008373EC and 0x00837419
+127	0068dd00	CInputProcessUseEnvironment	?ProcessInput@CInputProcessUseEnvironment@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	1471	21	CInputProcessUseEnvironment	codex pass24 PARKED: The shared input, event and component interfaces preserve the native SpellMode and UseInfoDisplay g
+128	00699670	CGameCameraManager	UpdateHeightLimits	761	22	CGameCameraManager	codex pass24 PARKED: The emitted vector growth and water-height path agree in meaning. Retail saves the observed positio
+129	008f18c0	CTCTavernGameCardBase	UpdateHighlightedCard	770	22	CTCTavernGame	codex pass24 PARKED: The region using the card-definition out-argument allocates different frame slots. The table-space 
+130	00698170	CGameCameraManager	?IsVolumeInViewingFrustrum@CGameCameraManager@@UBE_NABVC3DVector@@M@Z	693	23	CGameCameraManager	codex pass24 PARKED: The first CTools calculation schedules an origin reload across the x87 operation at 0x00698299.
+131	0059fc17	CTCInventoryTrade	AlreadyHaveSpecial	716	23	CTCInventory	codex pass24 PARKED: The tattoo card pointer, size home and loop coloring still differ.
+132	006a03a0	CCreatureAction_UseObject	CCreatureAction_UseObject::Initialise	825	23	CCreatureAction_UseObject	codex pass24 PARKED: The shared action and graphic classes use the original dummy lookup and bounding query. The animati
+133	00a36a80	C3DMeshObject	GetDummyObjectPositionAnimated	747	25	C3D	codex pass24 PARKED: Equal length. Stack allocation and x87 scheduling after constructing the animated dummy differ.
+134	00a3c3b0	C3DAnimationBlendState	SetInterpolate	777	25	C3D	codex pass24 PARKED: Grouping the slerp weight reduces the residue to three induction and reload hunks at 0x00A3C57A.
+135	00a3a410	CWADBank	AddFile	920	26	CWADBank	codex pass24 PARKED: The typed bank and stream hierarchy emit their original members. Counted allocation, creation and d
+136	00875fb0	NCameraModes	DrawSquare	1315	26	NCameraModes	codex pass24 PARKED: The loop initializer is scheduled after two float stores where retail places it between them at 0x0
+137	00e20600	NScript::CQR_EscortTraderScript::CTraderToEscort	Main	14510	27	NScript	DIFFER(14526v14510) (Codex pass 25)
+138	00a90260	C3DPrimitive2	CreateDegenerateTriangleIndexBuffer	496	28	C3D	Pass24 reported a two-byte length difference. The current 3077 comparison has 205 differing byte positions after masking
+139	00a18fc0	CNavigatorFlyer	?MoveToPosProximity@CNavigatorFlyer@@UAE?AW4ENavigatorReturn@@ABVC3DVector@@0MMAAV3@_N2222	1125	28	CNavigatorFlyer	codex pass24 PARKED: Frame and scratch-CPU operand assignment differ at entry. The normalisation and final altitude test
+140	005ac10e	CTCInventoryTrade	ConstructActualBuyInventoryPC	3532	29	CTCInventory	codex pass24 PARKED: Retail reloads the category children before the frame in the subtitle join. The rebuilt instruction
+141	008e9b70	NCreatureMode::CModeStrafe	AnimUpdate	1705	30	NCreatureMode	codex pass24 PARKED: The shared model keeps the animation decisions and targets. The prologue, construction order and fr
+142	00589402	CTCInventory	GetStyleCardsListUIComponent	1582	40	CTCInventory	codex pass24 PARKED: Donor card scopes improve the early register allocation and control flow. Card-release scheduling a

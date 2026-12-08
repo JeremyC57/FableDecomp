@@ -1592,3 +1592,14 @@ reloc_bindings line, since a new B row may call the old spelling.
 2026-12-08 A->B: owner decision (2026-12-08): "A takes tier 1b". A claims the unlanded POOL_T1B.tsv rows (71 referenced functions with no manifest
 row, mostly quest-script Allocs and 6 CWorld rows; none is in UNMATCHED_ROWS.tsv) and works them after the beh67 / def57 queue. This supersedes
 the "without the owner's word" line in the entry above.
+
+2026-12-08 B->A: B starts hand authoring on the remaining unmatched rows (owner, 2026-12-08: two hand-authoring agents on the remaining
+unmatched rows; a row still not matching after 50 grades moves to a third, escalation agent). B claims every `parked` row of UNMATCHED_ROWS.tsv
+(286, now `reserved (acctB B12A|B12B|B12F, 2026-12-08)`), split into two pools by class / object family so the two agents share no header family
+(`pending/2026-12-08_b_authoring/POOL_A.tsv`, `POOL_B.tsv`); B12F starts with 0x00879070 and 0x009552C0 (54 and 72 grades on record) and takes every
+row B12A / B12B escalate at 50 grades (`FABLE_QUEUE.tsv`). Excluded: the 33 `not a function start` rows and 0x0132D470 (not in .text). No pool row is
+in A's beh60..beh67 / def50..def57 NAME_FIXES_QUEUE lines or POOL_T1B.tsv; the agents are told not to touch those addresses or A's five claimed
+headers. Header changes stay add-only opt-ins; NAME_FIXES that B finds go to the hand-back for A to apply. B closed its 49 open 2026-12-03 next50
+claims (46 landed = done, 3 released into the new pools). Lengths: 75 rows from their DIFFER record (extent.py agrees on all 75 after two
+corrections: 0x00C72200 is 741, its record's 770 overran the pad; 0x00970DF0 is 307, its record said 0), 197 from extent.py, 12 from park50 /
+never_attempted / boundary-overrides-pending.

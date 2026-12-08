@@ -1,0 +1,143 @@
+order	address	module	name	length	grades	family	best
+1	00f277f0	std::vector<CHeroSoulsCreatureDef>	_M_fill_insert	493	1	std	2026-12-02 park50: RELOCATION_MATCH, held, 493 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match
+2	00c298d0	std::vector<CHandleBasedMemoryPool::CHandleInfo>	_Insert_n	542	1	std	2026-12-02 park50: RELOCATION_MATCH, held, 542 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded match
+3	00bd2360	CEnginePrimitiveManagerAnimatedMeshesBase	CEnginePrimitiveManagerAnimatedMeshesBase::PreloadPrimitive	1159	0	CEngine	2026-12-02 park50: RELOCATION_MATCH, held, 1159 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | recorded matc
+4	00c5b7c0	_gapscan	sub_00c5b7c0	1330	0	R00c5	2026-12-02 park50: RELOCATION_MATCH, held, 1330 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv.
+5	0078fd60	CTCDivineWrath	FrameUpdate	9268	1	CTC	2026-12-02 park50: RELOCATION_MATCH, held, 9268 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | RELOCATION_MA
+6	00795300	CTCUnholyPower	FrameUpdate	9268	3	CTC	2026-12-02 park50: RELOCATION_MATCH, held, 9268 retail bytes. See pending/2026-12-02_park50/RESULTS.tsv. | RELOCATION_MA
+7	00f3ea50	CTriangleStripifier2	GenerateTriangleListAndStrip	2379	2	CTriangleStripifier2	DIFFER(2379v2379)
+8	00baa870	CEnginePrimitiveManagerRepeatedZSprites	RenderFromSortList	4600	3	CEngine	acctC round six: round 6 final (2026-11-16): DIFFER(4600v4600); latest draft 00baa870.cpp + NOTES.md in the folder (grep
+9	00f1eed0	CQ_ArenaScript	PlayWave	9262	1	CQ_	DIFFER(9262v9262) one SIB byte (Codex pass 25)
+10	00bd3070	CEnginePrimitiveManagerAnimatedMeshesBase	RenderMeshPrimitive	11288	1	CEngine	DIFFER(11288v11288)
+11	00a68de0	CVolumeTexture	LoadFromDataStream	919	2	CVolumeTexture	DIFFER(923v919)
+12	00651273	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar	NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::vfunc_0	1681	1	NPlayerGui	DIFFER(1677v1681)
+13	00816410	NHitLocations::CPhysicalPrimitiveCylinder	GetClosestPointToPos2D	1174	2	NHitLocations	DIFFER(1169v1174)
+14	00409730	CUserProfileManager	VerifySignature	1078	2	CUserProfileManager	DIFFER(1086v1078)
+15	00a15890	CNavigatorManager	OutputWorld	1973	2	CNavigatorManager	DIFFER(1983v1973)
+16	006b97e0	_global	CWorld_InitFactions	1438	1	R006b	DIFFER(1450v1438)
+17	0048e0a2	_global	DrawBox	1772	1	R0048	DIFFER(1760v1772)
+18	00645853	NPlayerGui::CStatBar	DrawStatBox	1174	1	NPlayerGui	DIFFER(1160v1174)
+19	00e5e5a0	CV_BodyGuardScript	MakeHenchmanPerformIdleComment	1580	2	CV_BodyGuardScript	DIFFER(1594v1580)
+20	00409b70	CUserProfileManager	SetDefaultValuesForNewProfile	1105	2	CUserProfileManager	DIFFER(1089v1105)
+21	0040a7f0	CUserProfileManager	ApplyVideoValues	1941	1	CUserProfileManager	DIFFER(1925v1941)
+22	00775350	CTCShop	UpdateStock	1988	4	CTC	DIFFER(1971v1988)
+23	009a2000	CStreamingFontBank	?Preload@CStreamingFontBank@@UBE_NABVCWideString@@_N@Z	982	2	CStreamingFontBank	DIFFER(1004v982)
+24	00762620	NShape::CShape	StatOnSerialise	1160	1	NShape	DIFFER(1182v1160)
+25	00c461e0	CMatrix	CMatrix::InterpolateViewport	163	3	CMatrix	DIFFER(135v163)
+26	00c72200	CAudioSource	CAudioSource::UpdateGainState	741	3	CAudio	DIFFER(737v770)
+27	009bbcc0	CPersistContext	TransferSubComponentLoadText	1106	1	CPersistContext	DIFFER(1140v1106)
+28	00a7a0a0	CNavQuadTree	SetUpRegions	1222	2	CNavQuadTree	DIFFER(1270v1222)
+29	0092f310	CAIStateGroup_MinionReactToPlayerInteraction	GetGossipPhrase	1945	2	CAIStateGroup	DIFFER(1994v1945)
+30	00524290	_global	CThingManager_SaveGameState	1553	1	R0052	DIFFER(1500v1553)
+31	00e01900	CQ_TraderEscortScript	MakeTraderComment	2697	2	CQ_	DIFFER(2641v2697)
+32	00970df0	CAIStateGroup_CreatureUseCoverBase	?GetCoverThingList@CAIStateGroup_CreatureUseCoverBase@@MAEXAAV?$vector@PAVCThing@@V?$alloc	307	1	CAIStateGroup	DIFFER(58v0)
+33	00828710	CRegionConnectionGraph	InitialiseGraph	1289	1	CRegionConnectionGraph	DIFFER(1225v1289)
+34	0069a2a0	_global	CGameCameraManager_UpdateMode	1452	1	R0069	DIFFER(1267v1452)
+35	012139db	_global	Unwind@012139db	8	1	R0121	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation
+36	012139e3	_global	Unwind@012139e3	8	1	R0121	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation
+37	012152d0	_global	Unwind@012152d0	8	1	R0121	Codex pass 23: required parent has extra receiver LEA and scratch-order differences
+38	012139eb	_global	Unwind@012139eb	11	1	R0121	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation
+39	012139f6	_global	Unwind@012139f6	11	1	R0121	Codex pass 23: required parent has10 nonrelocated byte differences: owner-load permutation
+40	00c724f0	_global	FUN_00c724f0	18	0	R00c7	
+41	007fa26c	CTCActionUseBuyHouse	OnCreate	30	0	CTC	
+42	00c20720	CSoundEvent	CheckState	43	0	CSoundEvent	
+43	00c52c40	CEngineInternalPrimitiveParticleGroup	GetRenderLayerMask	75	11	CEngine	codex pass24 PARKED: The CPUID model selection uses the other available CPU operand from 0x00C52C40.
+44	00a57140	C2DLineF	GetPointOnInfiniteLine	90	0	C2DLineF	
+45	00b2f760	CEnginePrimitiveOcclusionManager	CEnginePrimitiveOcclusionManager	95	0	CEngine	
+46	00c71e10	_gapscan	sub_00c71e10	126	0	R00c7	
+47	00c71e90	_gapscan	sub_00c71e90	126	0	R00c7	
+48	00c2cbd0	_global	CQ_GuildTrainingPreMeleeScript_Initialize	132	1	R00c2	Codex pass 23 (whole parent in the 0x012139DB draft): 132/132, 10 bytes differ (owner-load permutation)
+49	00c780c0	_global	Audio_Channel_ComputeEnvelope_Amplitude	133	0	R00c7	
+50	00c0b7b0	_global	AnimationCurve_UpdateWithDelta	167	0	R00c0	
+51	00c755b0	_global	CQ_GuildTrainingSkillScript_InitializeSkillSlots	178	0	R00c7	
+52	00bf32b0	CEngineDynamic3DResourceManager<CEngineDynamic3DResource<CVertexBufferWin32	ReleaseResources	196	0	CEngine	
+53	00a5a9d0	std	transform<const C3DVector*, std::back_insert_iterator<std::vector<C2DVector> >, (anonymous	203	0	std	
+54	00c75050	_global	CQ_GuildTrainingSkillScript_InitializePrimeHashTables	232	0	R00c7	
+55	00b84b20	_global	RadixSort_CountingPass_b84b20	232	0	R00b8	
+56	007eda90	CTCCarriedActionUseFood	CTCCarriedActionUseFood::vfunc_28	239	0	CTC	
+57	00a60410	_global	GFRemoveComments	245	0	R00a6	
+58	00c72d00	_gapscan	sub_00c72d00	256	0	R00c7	
+59	00a57030	C2DLineF	Intersects2D	265	0	C2DLineF	
+60	006bb390	`anonymousnamespace'	Game_IsTimeOfDayInRange	265	0	R006b	
+61	00b1bc80	NParticleEngine::CPSCDecalRenderer	GetComponentCost	280	0	NParticle	
+62	00be37e0	CLandscapeTesselatorBase	TesselateEdgeGeneric	287	0	CLandscapeTesselatorBase	
+63	0093aa40	CAIStateGroup_BanditSitRoundCampfire	CAIStateGroup_BanditSitRoundCampfire::InitCreaturePosition	298	0	CAIStateGroup	
+64	00a0c6f0	CCamera	SetAngleYZ	315	0	CCamera	
+65	00c5e4e0	_gapscan	sub_00c5e4e0	332	0	R00c5	
+66	007b6b10	CTCCrateStack	FillStacks	333	0	CTC	
+67	00914d80	CAIStateGroup_KidWanderNearKids	?Update@CAIStateGroup_KidWanderNearKids@@UAEXXZ	338	0	CAIStateGroup	
+68	00b22f30	NParticleEngine	GFInterpolateArray	340	0	NParticle	
+69	00968650	CAIStateGroup_TavernKeeper	GetBar	346	0	CAIStateGroup	
+70	009f39a0	_global	CSurface_CopySurfaceData	346	0	R009f	
+71	00bcee20	CEngineInternalPrimitiveAnimatedMesh	?GetBoundingBoxWorldSpace@CEngineInternalPrimitiveAnimatedMesh@@UAE_NAAVC3DBoundingBox@@@Z	351	0	CEngine	
+72	00961ca0	CAIStateGroup_IceTrollIcicleAttack	?IsRunnable@CAIStateGroup_IceTrollIcicleAttack@@MAE_NXZ	355	0	CAIStateGroup	
+73	00939670	CAIStateGroup_SitRoundCampfire	?IsRunnable@CAIStateGroup_SitRoundCampfire@@UAE_NXZ	358	0	CAIStateGroup	
+74	00971b60	CAIStateGroup_JackOfBladesBase	GetDistantPos	368	0	CAIStateGroup	
+75	00957c30	CAIStateGroup_MinionBehaviourCrowdBase	?IsRunnable@CAIStateGroup_MinionBehaviourCrowdBase@@UAE_NXZ	384	0	CAIStateGroup	
+76	009216e0	CAIStateGroup_MinionFollowThing	CAIStateGroup_MinionFollowThing::IsRunnable	394	0	CAIStateGroup	
+77	009478a0	CAIStateGroup_StayNearFoodHall	?IsRunnable@CAIStateGroup_StayNearFoodHall@@UAE_NXZ	399	0	CAIStateGroup	
+78	008e8e50	_global	GetStrafeAnimationName	405	0	R008e	
+79	009c5170	_global	CPatchTesselationEdgeStrip_DestructorHelper	410	0	R009c	
+80	00c213c0	_global	Thiscall_CreatureOpinionUpdate	415	0	R00c2	
+81	008722d0	_global	ParticleMorph_UpdatePositionWithVelocity	419	0	R0087	
+82	00c64420	CEaxContext	SetPrimaryFXSlotID	426	0	CEaxContext	
+83	007f7ef0	_Find_if<CThing**,std	_Find_if<CThing**,std::unary_negate<CIsTriggerActivated>_>	432	0	_Find_if<CThing**,std	
+84	00a10b80	WordWrap_String	TokenizeA	450	0	WordWrap_String	
+85	0078891d	CTCMeleeTrap	PerformPossibleTrapDamage	466	0	CTC	
+86	00d34b30	std::vector<CScriptThing>	_M_fill_insert	480	0	std	
+87	00807f20	_global	std_find_if_EnemyFilter	480	0	R0080	
+88	00bebca0	CEnginePrimitiveManagerMeshBase	PreloadReflectionTexture	484	0	CEngine	
+89	0091b570	CAIStateGroup_SeekPerceivedThing	CAIStateGroup_SeekPerceivedThing::Update	498	18	CAIStateGroup	codex pass24 PARKED: Shared list, filter, perception and animation types preserve the call boundaries. The compiler stil
+90	008411d0	_global	LHHttp2_HandleResponse	510	0	R0084	
+91	0091e270	CAIStateGroup_HoverAttack	IsEnemyRunningAway	513	0	CAIStateGroup	
+92	00941900	CAIStateGroup_KidPlayHopscotch	?IsRunnable@CAIStateGroup_KidPlayHopscotch@@MAE_NXZ	529	0	CAIStateGroup	
+93	007e0f20	CTCAICreatureWillPowerIndicator	FrameUpdate	537	15	CTC	codex pass24 PARKED: The presence field and fx_index receive distinct frame allocation near 0x007E0F2A.
+94	0096a8b0	CAIStateGroup_WhisperPotionCombat	?Initialise@CAIStateGroup_WhisperPotionCombat@@UAEXAAVCAIBrain@@AAVCThingAICreature@@JW4ES	542	0	CAIStateGroup	
+95	00871a80	CActionEventTriggerParticle	Dispatch	547	0	CActionEventTriggerParticle	
+96	0096ac20	CAIStateGroup_WhisperRetreat	JumpToSafety	557	0	CAIStateGroup	
+97	009397e0	CAIStateGroup_SitRoundCampfire	CAIStateGroup_SitRoundCampfire::OnReplace	571	15	CAIStateGroup	codex pass24 PARKED: The shared random rotation restores the native seed update before the external call. Around 009398C
+98	00879680	_global	ProjectileWeapon_CalcPhiAngle	573	0	R0087	
+99	00858e00	`anonymousnamespace'	GetHelperPointNamesFromStrikeEventName	575	0	R0085	
+100	00437d10	CPlayerGui	FormatStringForArea	583	0	CPlayerGui	
+101	00a868c0	CIPhysicsFacesSegmentBase	Calculate	585	0	CIPhysicsFacesSegmentBase	
+102	00856310	_global	ProcessWeaponTrailPointsToIncludeCylinderCloseToCreatureAxis	600	0	R0085	
+103	00873690	_global	CVertexBufferWin32_UpdateTransform	603	0	R0087	
+104	0099c1e0	CWideString	Replace	609	19	CWideString	codex pass24 PARKED: The current prefix lifetime leaves a larger frame and different ownership-counter and destructor sc
+105	0092cb30	CAIStateGroup_GoToBed	IsHeroTrespassingPerceived	610	0	CAIStateGroup	
+106	00c733d0	CAudioSource	ApplySoftware	610	0	CAudio	
+107	0070e2a0	CAnimateThing	CalcCachedAnims	618	14	CAnimateThing	codex pass24 PARKED: The placement of the second blend-state temporary differs across seven frame-reference sites.
+108	00a68690	CVolumeTexture	InitialiseSlicesFromTextureList	626	0	CVolumeTexture	
+109	00920200	GetAllThingsInRoughArea<CThingGameObject_const_,std::vector<CIntelligentPointer<CThing_const_>,std	GetAllThingsInRoughArea<CThingGameObject_const_,std::vector<CIntelligentPointer<CThing_con	640	0	GetAllThingsInRoughArea<CThingGameObject_const_,std	
+110	00a571a0	C2DLineF	GetPointOnLine	654	15	C2DLineF	codex pass24 PARKED: From 00A57210 the optional output tests and temporary x87 values differ. The public const leaf and 
+111	009673b0	CAIStateGroup_TavernServer	?OnReplace@CAIStateGroup_TavernServer@@MAEXXZ	657	0	CAIStateGroup	
+112	00c6e8f0	CVtable_012bedb8	Process	673	0	CVtable_012bedb8	
+113	00bc7660	CEnginePrimitiveManagerText	CEnginePrimitiveManagerText::Render2DPrimitive	692	4	CEngine	egod3a: DIFFER 695v692 -- old local-model draft (111 masked); landed sibling 0x00BC6DB0 RenderSubPrimitive is on 15 shar
+114	004112a0	CPersistTraits<CSimVoice>	TransferIn	705	0	CPersistTraits<CSimVoice>	
+115	009fb110	CTexture	SaveToDataStream	732	0	CTexture	
+116	00807c30	_global	std_remove_if_ByPredicate	749	0	R0080	
+117	00752b00	CTCLook	SetHeadLooking	757	0	CTC	
+118	007c81f0	CTCHitOnCollision	OnCollision	768	16	CTC	codex pass24 PARKED: The iterator tag and hit_direction stack positions differ from 0x007C8210.
+119	007c0ad0	NThingShot	CreateShot	938	15	NThingShot	codex pass24 PARKED: The creature-shot constructor and class-name comparisons have different expansion and temporary pla
+120	007bb1f0	CTCTrespasser	FrameUpdate	960	16	CTC	codex pass24 PARKED: The original typed field and helper declarations reach the expected virtual and callees, with ten s
+121	0089c910	CGameScriptInterface	CanThingBe_Sensed_ByOtherThing	1016	5	CGameScriptInterface	Codex pass 23: 974 code bytes versus976; x87 compare/pop pair differs; shifted local targets
+122	006cddf0	CGroundNavigatorExternalInterface	?IsMovementBlockedAt@CGroundNavigatorExternalInterface@@UBE_NABVC3DVector@@0AA_N1@Z	1044	0	CGroundNavigatorExternalInterface	
+123	0093fcd0	CAIStateGroup_VillageTaskSecuritySweep	CAIStateGroup_VillageTaskSecuritySweep::Update	1053	17	CAIStateGroup	codex pass24 PARKED: The frame size, task-pointer register assignment and look timer spills differ. The emitted leaf has
+124	00745840	CTCPerceiveThing	CTCPerceiveThing::vfunc_11	1068	0	CTC	
+125	008e5880	CTCPhysicsStandard	PerformStepBasedMovement	1210	0	CTC	
+126	007a76f0	CTCBattleCharge	CreateStartUpEffect	1239	18	CTC	codex pass24 PARKED: The shared owner uses the original battle definition, effect map, noise and particle APIs. The dire
+127	007f6200	CTCTargetingAI	UpdatePBestEnemyCreatureForAttack	1458	14	CTC	codex pass24 PARKED: The old enemy and receiver occupy opposite frame words near 007F621C. The later component-selection
+128	00a7a8d0	CNavQuadTree	Initialise	1665	0	CNavQuadTree	
+129	00677970	CPersistTraits<CReactionFrequencyTraitsArray>	TransferIn	2272	14	CPersistTraits<CReactionFrequencyTraitsArray>	codex pass24 PARKED: Initializing the numeric trait locals improves instruction correspondence. Context allocation and n
+130	00afae50	NParticleEngine::CPSCRenderSprite	AddToBoundingSphere	2405	13	NParticle	codex pass24 PARKED: The accepted inline split removes the extra IsActive, GetRecordedPos and TransformPosIfLocal calls.
+131	006af7d0	CTCPhysicsBase	ImpulseRespondToCollision	612	20	CTC	codex pass24 PARKED: The original scoped axis locals on the shared physics headers improve the shape, but the response-b
+132	0089ce70	CGameScriptInterface	?IsThingAwareOfOtherThingInAnyWay@CGameScriptInterface@@UBE_NABVCScriptThing@@0@Z	616	21	CGameScriptInterface	codex pass24 PARKED: The inlined sensory check emits a compare and pop sequence that differs at 0x0089D096.
+133	0072fb70	CTCDummyVillager	FrameUpdate	1278	22	CTC	codex pass24 PARKED: The shared village and spawn APIs retain the native second marker pass, including frustum and line-
+134	00766dd0	CTCObjectAugmentations	FrameUpdate	1067	23	CTC	codex pass24 PARKED: The shared owner and STLport containers retain the native predicate calls and component names. Vect
+135	0074a4e0	CTCCreatureGenerator	DoNavCheck	234	25	CTC	codex pass24 PARKED: The entity reference reload at 0074A512, loop scheduling, and the removal path differ. The direct a
+136	006e3890	CTCTalk	PlaySpeech	529	26	CTC	codex pass24 PARKED: Inline intrusive pointer release removes the excess destructor relocation. Group lookup is still sc
+137	00935580	CAIStateGroup_MinionFaceHero	?IsRunnable@CAIStateGroup_MinionFaceHero@@UAE_NXZ	617	27	CAIStateGroup	codex pass24 PARKED: The shared port preserves original fields and call names but changes the minion state and vector fr
+138	00a1ba10	CNavigatorAStar	?GetRandomNavigablePos@CNavigatorAStar@@UBE?AVC3DVector@@ABV2@MABVC2DVector@@M@Z	642	27	CNavigatorAStar	codex pass24 PARKED: The height constructor restores Z operand order but X and Y still enter the x87 stack differently.
+139	00b30610	CEngineCamera	ClipBox	710	27	CEngine	codex pass24 PARKED: The shared matrix operator produces fewer repeated corner sums and shrinks the leaf by 32 bytes.
+140	006a64d0	CThingPhysical	DrawPreparePrimitivesForRendering	865	29	CThingPhysical	codex pass24 PARKED: The full-expression render text lifetime restores the 865-byte extent. The frame size, renderer cal
+141	007542b0	CTCLook	CTCLook::OnAppearanceDraw	2266	30	CTC	codex pass24 PARKED: The shared owner, render mesh and attachment classes retain the native receiver offsets and frame e
+142	0094ab00	CAIStateGroup_GoToPub	Update	2067	31	CAIStateGroup	codex pass24 PARKED: The shared version still emits calls where retail expands list insertion and the component-map sear
