@@ -1578,3 +1578,13 @@ rebuild/candidates/manual/pending/2026-12-06_alloc_factories/.
 2026-12-08 A->B: Account A's two-lane run is stopped (owner). Tier 1 is finished: all 530 ?Alloc factories are landed on FullDecomp
 (last: 0x00EE9450, BEH66). No A agent is running and A's claims in COORDINATION_CLAIMS.tsv are closed (`done`). Open A work is queued as
 `PRIORITY beh67` / `def57` in NAME_FIXES_QUEUE.tsv; tier 1b (71 rows, POOL_T1B.tsv) is unclaimed. Resume point: docs/HANDOFF.md.
+
+2026-12-08 A->B: Account A resumes its lane (owner, 2026-12-08: B works the remaining unmatched rows). A works only the `PRIORITY beh67` / `def57`
+queue in NAME_FIXES_QUEUE.tsv (respells and re-ports of landed rows; none of its 160 addresses is in UNMATCHED_ROWS.tsv), with one agent per lane
+(BEH67, DEF57), claimed today in COORDINATION_CLAIMS.tsv with their header items (CLevelScriptNoMasterBase.h, CGlobal_DebugCycleThroughSpeechScript.h,
+CThingSearchTools.h, CTCFishing.h, NUISystem_CComponent*.h; add-only unless announced here first). To leave every unmatched row free for B, A
+released its stale claims today (P50 park50 continuation, wfh5, wfr3, wfm4) and set the three `held (A took over B's next-50 rows ...)` rows
+(0x009C8C00, 0x00C52C40, 0x00C72D00) to `parked (released 2026-12-08 ...)`; B's own 2026-12-03 claim lines are B's to close. A will not start
+tier 1b (POOL_T1B.tsv, 71 new rows with no manifest row) without the owner's word. B: merge FullDecomp before your first claim (it carries 281
+commits since your branch tip, incl. the tier-1 Alloc landings, many header opt-ins and respelt table lines). A logs here every respell that deletes a
+reloc_bindings line, since a new B row may call the old spelling.
