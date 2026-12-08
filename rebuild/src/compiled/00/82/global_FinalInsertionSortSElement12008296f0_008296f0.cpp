@@ -1,32 +1,30 @@
-// SGI __final_insertion_sort<SElement12*, Compare>(12-byte elements) -- insertion sort of the first 16, unguarded insertion sort of the rest
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008296F0, oracle length 80 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,edx ; sub edx,ecx ; (divide by 12) ; cmp eax,10h ; jle S ; push ebx ; mov ebx,[comp] ; push edi ; lea edi,[ecx+0xc0] ; push ebx ; mov edx,edi ; call __insertion_sort ; push ebx ; push 0 ; mov edx,esi ; mov ecx,edi ; call __unguarded_insertion_sort_aux ; pop edi ; pop ebx ; pop esi ; ret 4 ; S: mov edx,[comp] ; push edx ; mov edx,esi ; call __insertion_sort ; pop esi ; ret 4
-// SGI-STL `__final_insertion_sort(first, last, comp)`: ranges longer than __stl_threshold (16)
-// get `__insertion_sort(first, first + 16, comp)` @ 0x008295E0 followed by
-// `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)` @ 0x00828D80; shorter
-// ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
-// (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
-// is propagated; the body is SGI's. One of 25 bodies of this shape.
-struct SElement12 {
-    unsigned char _body[0xc];
-};
-
-struct SCompare {                        // 4-byte comparison functor passed by value
-    void* m_context;
-};
-
-void __fastcall InsertionSort_008295e0(SElement12* first, SElement12* last, SCompare comp);   // 0x008295E0
-void __fastcall UnguardedInsertionSortAux_00828d80(SElement12* first, SElement12* last, SElement12* valueType, SCompare comp);   // 0x00828D80
-
-void __fastcall FinalInsertionSort_SElement12_008296f0(SElement12* first, SElement12* last, SCompare comp)
-{
-    if (last - first > 16) {
-        InsertionSort_008295e0(first, first + 16, comp);
-        UnguardedInsertionSortAux_00828d80(first + 16, last, (SElement12*)0, comp);
-    }
-    else
-        InsertionSort_008295e0(first, last, comp);
+// std::__final_insertion_sort(first, last, comp) -- (pair<long, CCountedPointer<CRegionConnectionNode> > elements, CKeyPairCompareLess<long, CCountedPointer<CRegionConnectionNode> >) STLport sort tail: insertion-sort the first 16 elements and run the unguarded insertion over the rest, or insertion-sort a short range whole
+// Leaf: ??$__final_insertion_sort@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008296F0, 80 bytes (+ int3 padding), __fastcall (first ecx, last edx), `ret 4` (the 4-byte
+//   comparator); speed TU (`imul` reciprocal 0x2AAAAAAB for the 12-byte count, threshold `lea edi,[ecx+0C0h]`).
+// Identity (proven): __final_insertion_sort<pair<long, CCountedPointer<CRegionConnectionNode> >*, CKeyPairCompareLess<..> >; evidence: its
+//   only caller is the sort 0x008298F0 (0x00829937) of CRegionConnectionGraph::GraphNodes; its callees are that element's landed
+//   __insertion_sort 0x008295E0 and __unguarded_insertion_sort_aux 0x00828D80 (both __fastcall, out of line); 12-byte stride (threshold 0xC0).
+// Naming (NFB12 sort829, account B's acctB_b12b13 line 3): was the free stand-in FinalInsertionSort_SElement12_008296f0 over 12-byte SElement12
+//   blobs (propagated `make_heap` label); now the STLport instance on the shared headers: stlport/fable_containers.h FABLE_RETAIL_STLP_SORT_FASTCALL_BODY (the
+//   out-of-line __insertion_sort / __unguarded_insertion_sort_aux declarations and the inline `__unguarded_insertion_sort` passing
+//   `_STLP_VALUE_TYPE` = `(_Tp*)0`, `push 0`) with the NF180 nested FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE declaration, defined
+//   here in the STLport 4.6 _algo.c text (the landed NF180 0x00CB70E0 body), so both callee relocations bind the self rows' spellings. Descriptive-by-library (STLport instances are in neither PDB).
+#define FABLE_RETAIL_STLP_SORT_FASTCALL
+#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
+#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CVectorMap.h"
+class CRegionConnectionNode;
+namespace std {
+template<class _RandomAccessIter,class _Compare>
+void __fastcall __final_insertion_sort(_RandomAccessIter __first,_RandomAccessIter __last,_Compare __comp) {
+    if(__last-__first>__stl_threshold) {
+        __insertion_sort(__first,__first+__stl_threshold,__comp);
+        __unguarded_insertion_sort(__first+__stl_threshold,__last,__comp);
+    } else
+        __insertion_sort(__first,__last,__comp);
+}
+template void __fastcall __final_insertion_sort(pair<long, CCountedPointer<CRegionConnectionNode> >*, pair<long, CCountedPointer<CRegionConnectionNode> >*, CKeyPairCompareLess<long, CCountedPointer<CRegionConnectionNode> >);
 }

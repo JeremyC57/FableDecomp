@@ -45513,7 +45513,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00829950'
-        Module = 'CVectorMap<T_12_00829950>'
+        Module = 'CVectorMap<long, CCountedPointer<CRegionConnectionNode>, CKeyPairCompareLess<long, CCountedPointer<CRegionConnectionNode>>>'
         Source = '00/82/CVectorMap_T_12_00829950_Sort_00829950.cpp'
         TestSource = '00/82/CVectorMap_T_12_00829950_Sort_00829950_test.cpp'
         PassPattern = '00829950_TEST PASS'
@@ -89678,7 +89678,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00829970'
-        Module = '_global'
+        Module = 'CVectorMap<long, CCountedPointer<CRegionConnectionNode>, CKeyPairCompareLess<long, CCountedPointer<CRegionConnectionNode>>>'
         Source = '00/82/CTCVillage_OnInitialActivate_00829970.cpp'
         TestSource = '00/82/CTCVillage_OnInitialActivate_00829970_test.cpp'
         PassPattern = 'PASS_00829970'
@@ -170592,7 +170592,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008298f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/82/global_SortSElement12008298f0_008298f0.cpp'
         TestSource = '00/82/global_SortSElement12008298f0_008298f0_test.cpp'
         PassPattern = '008298f0_TEST PASS'
@@ -170802,7 +170802,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008296f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/82/global_FinalInsertionSortSElement12008296f0_008296f0.cpp'
         TestSource = '00/82/global_FinalInsertionSortSElement12008296f0_008296f0_test.cpp'
         PassPattern = '008296f0_TEST PASS'
