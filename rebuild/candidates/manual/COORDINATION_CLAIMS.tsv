@@ -1894,3 +1894,6 @@ date	account	item	kind	status	note
 2026-12-08	A	PRIORITY def58 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	claimed	agent DEF58 (the addresses are the PRIORITY def58 lines; none is in UNMATCHED_ROWS.tsv)
 2026-12-08	A	engine/CAIStateGroup_MinionLeaveRegion.h engine/CExpression_FishScript.h	header	claimed	BEH67 runs uLR / uNM: add-only opt-ins FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT and FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE (default path unchanged)
 2026-12-08	A	BEH67 runs uDC uNM uHV uPC uLR	naming	done	agent finished; coordinator lands
+2026-12-08	A	engine/CAIStateGroup_MinionLeaveRegion.h engine/CExpression_FishScript.h	header	done	landed with BEH67 uLR / uNM (add-only opt-ins)
+2026-12-08	A	PRIORITY beh68 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	claimed	agent BEH68 (the addresses are the PRIORITY beh68 lines; none is in UNMATCHED_ROWS.tsv)
+2026-12-08	A	engine/NCreatureMode_CModeHoverBase.h	header	claimed	agent BEH68, RN67-4: new shared header (add-only, PDB layout)

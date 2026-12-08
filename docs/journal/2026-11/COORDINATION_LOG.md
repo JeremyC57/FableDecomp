@@ -1616,3 +1616,19 @@ plain std:: names take none).
 2026-12-08 A->B: A is landing BEH67's runs today and claims two more headers for add-only opt-ins: engine/CAIStateGroup_MinionLeaveRegion.h
 (`FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT`) and engine/CExpression_FishScript.h (`FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE`).
 Default text unchanged; if a B overlay touches either, merge FullDecomp first.
+
+2026-12-08 A->B: BEH67's five runs are landed on FullDecomp (batches/2026-12-08_landing_beh67_{uDC,uNM,uHV,uPC,uLR}). Both A header claims
+(engine/CAIStateGroup_MinionLeaveRegion.h, engine/CExpression_FishScript.h) are done: add-only opt-ins, default text unchanged. reloc_bindings
+lines that no longer bind (a new B row must use the right side):
+- `?CModeHoverNormal_Destruct@@YIXPAX@Z` and `??1CEventContainer_00743d40@@QAE@XZ` (0x00743D40) -> `??1CModeHoverBase@NCreatureMode@@UAE@XZ`;
+- `?clear@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@...` (0x00742290) -> the STLport `?clear@?$_List_base@...` spelling;
+- `?GetAllRegionNodes@CThingSearchToolsMethods@@QAEXABUCThingFilter_IsRegionNode@@PAUThingVector@@@Z` (0x0091E660) deleted: the real callee is a
+  TU-local GetAllThings<IsRegionNode> instance only 0x0091E4B0's TU emits.
+Self respells: 0x00743D40 (virtual ~CModeHoverBase), 0x00744130 / 0x007441A0 / 0x0073FCB0 (PDB `??_G` spellings), 0x0073D9A0
+(`?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ`), 0x0091E660. Adds only otherwise:
+`?OnDeactivate@CModeCarryingStandBase@NCreatureMode@@UAEXXZ` 0x008D8960 and 10 derived vftable slot lines (uHV; PDB spellings).
+Tools: s_unit_check now compares a member Leaf with the anonymous-namespace `?A0x` hash wildcarded or in prefix form (RN67-5); same results on
+the full catalog. RN67-6: a lone anonymous-namespace self tracks agree_std (tracker limitation; GOTCHAS).
+
+2026-12-08 A->B: A starts agent BEH68 on the `PRIORITY beh68` lines (pending/2026-12-06_alloc_factories/BRIEF_BEH68.md; none is an
+UNMATCHED_ROWS address) and claims one new header, engine/NCreatureMode_CModeHoverBase.h (RN67-4). DEF58 keeps running on `PRIORITY def58`.
