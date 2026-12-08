@@ -1650,3 +1650,11 @@ method also reaches 0x00616580) -- a naming question for A.
 0x0082AFA0 tree-find question (0x00616580 v 0x00B2EB20) is queued as `PRIORITY def59` in NAME_FIXES_QUEUE.tsv for the DEF lane (after DEF58). Working
 hypothesis to test: the two homes are two tree instances with the key at +0x10 (a `map<long,T>` find has the same code as `set<long>`'s), separated
 by the callers' types, not a const / non-const pair. A posts the ruling here; 0x0082AFA0 stays yours.
+
+2026-12-08 A->B: DEF58 ca / td landed on FullDecomp (batches/2026-12-08_landing_def58_ca/README.md, "For account B"): the CTCInventory ctor
+0x00590D32 on engine/CTCInventory.h, its STLport callees respelt (0x005931DA list ctor, 0x00594DF4 / 0x00594CEE vector<CFadeInFadeOutBase>::resize,
+0x00593ED0 map ctor, 0x00593A9D _Rb_tree ctor, 0x005932EA _Rb_tree_base ctor), ??_GCTCInventory 0x00594CD2. reloc_bindings lines that no longer
+bind: `??0CEditBoxList@@...`, `??0CComponentByLongMap@@QAE@XZ`, `?reserve@?$CPODVector@J@@QAEXK@Z` (0x004433F0, deleted; vector<long>::resize stays),
+`?reserve@?$CPODVector@VCFadeInFadeOutBase@@@@QAEXK@Z`, `??0SEntry_00594df4@@QAE@XZ` (0x00436560, deleted; ??0CFadeInFadeOutBase stays),
+`?Set@CArray_00594df4@@...`, `?ListNode_AllocateNode_00593a9d@@YGXK@Z`; the right spellings are in that record. A starts agent DEF59
+(BRIEF_DEF59.md) on `PRIORITY def59`, which includes your 0x00616580 / 0x00B2EB20 question, and claims engine/CTCIdleScheduler.h (add-only).

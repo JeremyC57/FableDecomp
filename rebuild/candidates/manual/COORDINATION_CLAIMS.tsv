@@ -1905,3 +1905,6 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00D67890	author	released	HELD by the owner until the object-grouping build mode exists (pending/2026-12-08_b_authoring/<addr>/HELD.md)
 2026-12-08	B	0x00E0CA50	author	released	HELD by the owner until the object-grouping build mode exists (pending/2026-12-08_b_authoring/<addr>/HELD.md)
 2026-12-08	A	DEF58 runs ca td (cb held, Q58-1)	naming	done	agent finished; coordinator lands
+2026-12-08	A	PRIORITY def58 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	done	agent DEF58 finished (ca / td landed; the rest moved to PRIORITY def59)
+2026-12-08	A	PRIORITY def59 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	claimed	agent DEF59 (the addresses are the PRIORITY def59 lines; none is in UNMATCHED_ROWS.tsv)
+2026-12-08	A	engine/CTCIdleScheduler.h	header	claimed	agent DEF59: add-only; a virtual-ness change goes to a ruling first
