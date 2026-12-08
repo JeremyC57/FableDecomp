@@ -22,6 +22,11 @@ class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCombatAction_StabThing : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCOMBATACTION_STABTHING_CTOR
+    // Opt-in (B12A, row 0x006AA720 CThingPlayerCreature::SetPlayerCreatureActionForMelee: new 0x120 + call 0x0087FDF0): Ego_r.pdb 0x00843680
+    // ??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z, out of line in retail at 0x0087FDF0. Declaration only.
+    CCombatAction_StabThing(CThingCreatureBase& creature, CThing& thing);   // 0x0087FDF0
+#endif
     virtual void PerformAction();                                         // slot 3 0x0087EE70 ?PerformAction@CCombatAction_StabThing@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00880190 ?Clone@CCombatAction_StabThing@@UBEPAVCCreatureActionBase@@XZ
     virtual void Initialise();                                            // slot 12 0x0087ECB0 ?Initialise@CCombatAction_StabThing@@UAEXXZ
@@ -36,10 +41,10 @@ public:
     float         StabPos_Z;                                 // +0x11c C3DVector::Z
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatAction_StabThing) == 0x120);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_StabThing, StabPos_X) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_StabThing, StabPos_Y) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_StabThing, StabPos_Z) == 0x11c);
+FABLE_STATIC_ASSERT_AT(39, sizeof(CCombatAction_StabThing) == 0x120);
+FABLE_STATIC_ASSERT_AT(40, offsetof(CCombatAction_StabThing, StabPos_X) == 0x114);
+FABLE_STATIC_ASSERT_AT(41, offsetof(CCombatAction_StabThing, StabPos_Y) == 0x118);
+FABLE_STATIC_ASSERT_AT(42, offsetof(CCombatAction_StabThing, StabPos_Z) == 0x11c);
 #else
 #pragma pack(push, 1)
 class CCombatAction_StabThing {

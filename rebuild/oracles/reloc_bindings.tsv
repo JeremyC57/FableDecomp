@@ -42030,3 +42030,9 @@ _HEIGHT_OFFSET	012777f0	00879070
 ?_M_erase@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@2@@Z	004da468	004dbc3a
 ?_M_erase@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@Z	004da43b	004dbbed
 ?GetClassTypeName@CTCIdleScheduler@@UBE?AVCCharString@@XZ	004e156c	004e1537
+??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0087fdf0	006aa720
+??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@AAVCThingCreatureBase@@AAVCThing@@PBV2@ABVC3DVector@@ABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	0087cdf0	006aa720
+??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@ABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	0087cec0	006aa720
+?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z	00747790	006aa720
+?IsStabbableByHero@NCreatureMode@@YI_NABVCThing@@@Z	0085f070	006aa720
+?IsThingInTargetingRangeForTargetType@NPlayerTargeting@@YI_NABVCThing@@0K@Z	00802d10	006aa720

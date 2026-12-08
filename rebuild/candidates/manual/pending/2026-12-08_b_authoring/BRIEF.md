@@ -2,6 +2,7 @@
 
 Owner (2026-12-08, later): "only run two total agents, so one opus one fable". B12B was stopped; B12A works both pools
 (the coordinator names each run's rows, highest-priority rows of either pool first) and B12F the escalation queue.
+Owner (2026-12-08, later): "fable should only work rows that are escalated" -> B12F takes only rows in FABLE_QUEUE.tsv (50+ grades without a match); with an empty queue it stops, never pool rows.
 Owner (2026-12-08, later still): "have another opus agent work on B rows": B12B is back on pool B; B12A keeps pool A (and pool B orders 1-4,
 already in its run 2). Never work a row another agent's run names; the coordinator names each run's rows.
 

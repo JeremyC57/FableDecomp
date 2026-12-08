@@ -42,6 +42,11 @@ class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCombatAction_KickThingOnGround : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCOMBATACTION_KICKTHINGONGROUND_CTOR
+    // Opt-in (B12A, row 0x006AA720 CThingPlayerCreature::SetPlayerCreatureActionForMelee: new 0x130 + call 0x0087FD20): Ego_r.pdb
+    // ??0CCombatAction_KickThingOnGround@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (the retail model above declares it too). Declaration only.
+    CCombatAction_KickThingOnGround(CThingCreatureBase& creature, CThing& thing);   // 0x0087FD20
+#endif
     virtual void PerformAction();                                         // slot 3 0x0087F3A0 ?PerformAction@CCombatAction_KickThingOnGround@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x0087EBD0 ?FinishAction@CCombatAction_KickThingOnGround@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008800F0 ?Clone@CCombatAction_KickThingOnGround@@UBEPAVCCreatureActionBase@@XZ
@@ -59,14 +64,14 @@ public:
     float         MaxRunningSpeed;                           // +0x12c
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCombatAction_KickThingOnGround) == 0x130);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_KickThingOnGround, MoveToPos_X) == 0x114);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_KickThingOnGround, MoveToPos_Y) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_KickThingOnGround, MoveToPos_Z) == 0x11c);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_KickThingOnGround, Movement_X) == 0x120);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_KickThingOnGround, Movement_Y) == 0x124);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_KickThingOnGround, Movement_Z) == 0x128);
-FABLE_STATIC_ASSERT(offsetof(CCombatAction_KickThingOnGround, MaxRunningSpeed) == 0x12c);
+FABLE_STATIC_ASSERT_AT(62, sizeof(CCombatAction_KickThingOnGround) == 0x130);
+FABLE_STATIC_ASSERT_AT(63, offsetof(CCombatAction_KickThingOnGround, MoveToPos_X) == 0x114);
+FABLE_STATIC_ASSERT_AT(64, offsetof(CCombatAction_KickThingOnGround, MoveToPos_Y) == 0x118);
+FABLE_STATIC_ASSERT_AT(65, offsetof(CCombatAction_KickThingOnGround, MoveToPos_Z) == 0x11c);
+FABLE_STATIC_ASSERT_AT(66, offsetof(CCombatAction_KickThingOnGround, Movement_X) == 0x120);
+FABLE_STATIC_ASSERT_AT(67, offsetof(CCombatAction_KickThingOnGround, Movement_Y) == 0x124);
+FABLE_STATIC_ASSERT_AT(68, offsetof(CCombatAction_KickThingOnGround, Movement_Z) == 0x128);
+FABLE_STATIC_ASSERT_AT(69, offsetof(CCombatAction_KickThingOnGround, MaxRunningSpeed) == 0x12c);
 #else
 #pragma pack(push, 1)
 class CCombatAction_KickThingOnGround {

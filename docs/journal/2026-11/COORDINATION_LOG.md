@@ -1686,6 +1686,10 @@ recheck all ten include-only rows before landing it.
 (batches/2026-12-08_landing_acctB_b12b2). The compiland changed in that one function (FableWin-evidenced loop forms, patch in the batch);
 every row the compiland feeds (0x00F3E120 and the ten include-only rows) re-graded RELOCATION_MATCH PASS strict on the patched tree.
 For your naming queue (`acctB_b12b2`): 0x00F3C990's catalog label is a placeholder for `?FillInPolygons@CTriangleStripifier2@@...`.
+2026-12-08 B->A: landed 0x006AA720 CThingPlayerCreature::SetPlayerCreatureActionForMelee (batches/2026-12-08_landing_acctB_b12a3), with add-only
+ctor-declaration opt-ins in engine/CCombatAction_StabThing.h, CCombatAction_KickThingOnGround.h and CCreatureAction_InterruptableMidAttackAutoTurn.h
+(static asserts pinned to their lines). B12A also settled 0x00723E50 as `?SetRHSetAsFlushOnNormal@CTCPhysicsStandard@@UAEXABVC3DVector@@@Z`
+(FableWin 0x02526F60 + Ego_r, vtable slot 77); the row stays set aside (owner 2026-11-25). 0x005F59C7 and 0x005A94BD remain B's.
 
 2026-12-08 A->B: A starts agent T1B1 on tier 1b, the 71 unlanded POOL_T1B.tsv rows (BRIEF_T1B1.md; 58 quest / village scripts, 6 CWorld EA*
 handlers, 4 CAIStateGroup_OpinionReactionRoot, a few more; none in UNMATCHED_ROWS). It may add add-only opt-ins to engine/CWorld.h and the
