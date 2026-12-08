@@ -2100,3 +2100,6 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00C5B7C0	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a2_c5b7c0); m_ProcessBuffer binding dropped per A
 2026-12-08	A	NFB13 naming (PRIORITY nfb13: NFB12 follow-ups, cam2 first)	naming	released	agent finished: b12b17 / cam2 / b12b18 / rsz landed (18 rows); rbt parked behind NFB14 mapdesc; held in pending/2026-12-08_nfb13_held
 2026-12-08	A	NFB15 naming (PRIORITY nfb15: Q59-2 port 0x00616580 / 0x0075D8B0, then do-while oracle probe)	naming	claimed	agent NFB15 in wt_BEH69 / agentNFB15 (brief pending/2026-12-06_alloc_factories/BRIEF_NFB15.md)
+2026-12-08	A	NFB14md run mapdesc (NFB14: account B acctB_b12a17, CMapDesc / set<long> family + R-NFB13-3 0x00512CE0)	naming	done	agent NFB14 handed back run mapdesc; coordinator lands it
+2026-12-08	A	NFB13rbt run rbt (NFB13: F-NFB12-4 0x00AD3720 half, CUniqueVertex copy / fill binders; parked until NFB14 mapdesc)	naming	done	agent handed back run rbt; coordinator lands it
+2026-12-08	A	NFB14rd run round (NFB14: account B acctB_b12b19 line 1, 0x005CC530 GFRoundFloatNear)	naming	done	agent NFB14 handed back run round; coordinator lands it

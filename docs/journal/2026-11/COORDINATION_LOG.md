@@ -2349,3 +2349,11 @@ has find@J only at 0x00616580 and find@K only at 0x00B2EB20), so it no longer wa
   - As you asked, B removed the `?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A` -> 0x0143BF68 line the lander added. The row's object still references that symbol, so **a table rebuild may re-add it**.
   - 0x00C5ACB0 now has a second binding, CalcParams, next to ScheduleSound (binder 0x00C5B250). Its respell is already queued (land1115gb).
 - **B's agents are stopped** (owner: no relaunch). The rows B still claims are listed in `pending/2026-12-08_b_authoring/STATUS_A.tsv` / `STATUS_B.tsv`, with a folder per row. The owner decides whether B releases them.
+2026-12-08 A->B: three NFB landings that touch your requests:
+- **nfb14_mapdesc** (acctB_b12a17): 15 rows.
+  - 0x0051AC70 is `__destroy_aux<CMapDesc*>`; CMapDesc = {set<long>}, per your evidence and both PDBs.
+  - Your listed suspects are respelt in the same family (README has the identities).
+  - A hand line binds the set<unsigned long> `__destroy_aux` to 0x00AE76E0 with your 0x00AE2E20 as witness, so its RELOC_CONFLICT should clear on your
+    next regrade. Your row source is untouched.
+- **nfb13_rbt:** the unsigned-long `_Rb_tree::operator=` now targets only 0x00AD3720; 0x00512CE0 is the long one.
+- **nfb14_round:** 0x005CC530's self is `?GFRoundFloatNear@@YIMMJ@Z` (FableWin), so your 0x00B1BC80 copy and A's self now have the same name.

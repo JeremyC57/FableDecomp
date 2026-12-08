@@ -1,6 +1,11 @@
-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, size_type fill_len, bool atend) -- (vector<set<unsigned long> >) STLport growth insert: allocate size + max(size, fill_len) elements, copy the head, x (once, or fill_len times) and the tail unless atend, destroy and free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@V?$allocator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@2@@std@@IAEXPAV?$set@KU?$less@K@std@@V?$allocator@K@2@@2@ABV32@ABU__false_type@2@I_N@Z
+// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __false_type&, size_type fill_len, bool atend) -- (vector<CStaticMapGenerationVisibiilityInfo::CMapDesc>) STLport growth insert: allocate size + max(size, fill_len) elements, copy the head, x (once, or fill_len times) and the tail unless atend, destroy and free the old block, adopt the new one
+// Leaf: ?_M_insert_overflow@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0051C470, 286 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
+// Identity (NFB14 mapdesc, acctB_b12a17 + R-NFB13-3): the element is CStaticMapGenerationVisibiilityInfo::CMapDesc = { set<long> VisibleMaps }
+//   (Ego_r.pdb layout; both PDB sets instantiate vector<CMapDesc> (Ego_r resize / reserve / _Destroy_range, FableWin resize / clear / ~vector) and
+//   no PDB set has a vector of set<long>; the only caller chain ends in CWorldMap::BuildStaticMapGenerationVisibilityInfo 0x00507070, whose
+//   info.Maps is CArray<CMapDesc>). The element's tree is the set<long> one: erase 0x004A9CB0, _M_copy 0x005114F0, operator= 0x00512CE0.
+//   Was the set<unsigned long> spelling (the set<unsigned long> vector is the particle family 0x00AE7880 / 0x00AE76E0).
 // Identity (proven): std::vector<set<unsigned long> >::_M_insert_overflow; evidence: its only caller is vector<set<unsigned long> >::_M_fill_insert 0x0051C920 (0x0051CA3F), the fill-insert of the landed vector<set<unsigned long> >::resize(n, x) 0x0051D030 / resize(n) 0x0051D240 chain; the element copy 0x00513700 is the set copy constructor (a 0x14-byte header node, _M_copy 0x005114F0) and 0x0051AC70 the 12-byte tree range destroy; both PDB name sets hold a vector of sets only as vector<set<unsigned long> > (FableWin.pdb ?resize@?$vector@V?$set@KU?$less@K@std@@...), never set<long>.
 // Label: the manifest's "std::list_Cons_node_ReallocateAndCopy" is propagated from a byte-identical body elsewhere (family J085: the 286-byte growth inserts
 //   of 12/20-byte class elements; retail has no identical-code folding, so each address is its own element type).
@@ -117,6 +122,12 @@ public:
     _Rb_tree<_Key, _Key, _Identity<_Key>, _Compare, _Alloc> _M_t;   // +0x00
 };
 }
-typedef std::set<unsigned long> TElement_0051c470;
+class CStaticMapGenerationVisibiilityInfo {                // Ego_r.pdb: Maps +0x00, SeaBodies +0x10, EstimatedMaxCameraHeightAboveLandscape +0x20
+public:
+    struct CMapDesc {                                      // Ego_r.pdb / FableWin.pdb: 12 bytes, one member (spelling `Visibiility`: both PDB sets)
+        std::set<long> VisibleMaps;                        // +0x00
+    };
+};
+typedef CStaticMapGenerationVisibiilityInfo::CMapDesc TElement_0051c470;
 template void std::vector<TElement_0051c470 >::_M_insert_overflow(TElement_0051c470*, const TElement_0051c470&, const std::__false_type&,
                                                                unsigned int, bool);

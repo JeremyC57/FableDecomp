@@ -1,0 +1,2 @@
+00512ce0 UNDEF not in PDB sets / bindings: ?_M_copy@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEPAU?$_Rb_tree_node@J@2@PAU32@0@Z
+relsym: 15 objects, 1 problems, 0 vftables unbound at the retail address

@@ -1,6 +1,11 @@
 // std::vector::resize(unsigned int new_size) -- STLport vector<set<unsigned long> >::resize(n): build an empty set, resize the vector with it as the fill value (or truncate), then destroy the temporary set
-// Leaf: ?resize@?$vector@V?$set@KV?$less@K@std@@V?$allocator@K@2@@std@@V?$allocator@V?$set@KV?$less@K@std@@V?$allocator@K@2@@std@@@2@@std@@QAEXI@Z
+// Leaf: ?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0051D240, 144 bytes, `ret 4` (__fastcall: this in ecx, new_size on the stack).
+// Identity (NFB14 mapdesc, acctB_b12a17 + R-NFB13-3): the element is CStaticMapGenerationVisibiilityInfo::CMapDesc = { set<long> VisibleMaps }
+//   (Ego_r.pdb layout; both PDB sets instantiate vector<CMapDesc> (Ego_r resize / reserve / _Destroy_range, FableWin resize / clear / ~vector) and
+//   no PDB set has a vector of set<long>; the only caller chain ends in CWorldMap::BuildStaticMapGenerationVisibilityInfo 0x00507070, whose
+//   info.Maps is CArray<CMapDesc>). The element's tree is the set<long> one: erase 0x004A9CB0, _M_copy 0x005114F0, operator= 0x00512CE0.
+//   Was the set<unsigned long> spelling (the set<unsigned long> vector is the particle family 0x00AE7880 / 0x00AE76E0).
 // Caller: 0x005073E2.
 // Callees: malloc 0x00BFEA0E (the temporary set's 20-byte header node), vector::resize(n, const set&) 0x0051D030 (the
 //   manifest's "vector<CUIMiniMapMarker>::resize" label there is propagated), _Rb_tree::_M_erase 0x004A9CB0 (the
@@ -23,7 +28,7 @@ public:
     T* allocate(unsigned int n) { return (T*)malloc(n * sizeof(T)); }
     void deallocate(T* p, unsigned int) { if (p != 0) free(p); }
 };
-template <class T> class less {
+template <class T> struct less {
 public:
     bool operator()(const T& a, const T& b) const { return a < b; }
 };
@@ -123,5 +128,12 @@ public:
     void resize(unsigned int __new_size) { resize(__new_size, _Tp()); }
 };
 
-template void vector<set<unsigned long> >::resize(unsigned int);
 } // namespace std
+class CStaticMapGenerationVisibiilityInfo {                // Ego_r.pdb: Maps +0x00, SeaBodies +0x10, EstimatedMaxCameraHeightAboveLandscape +0x20
+public:
+    struct CMapDesc {                                      // Ego_r.pdb / FableWin.pdb: 12 bytes, one member (spelling `Visibiility`: both PDB sets)
+        std::set<long> VisibleMaps;                        // +0x00
+    };
+};
+typedef CStaticMapGenerationVisibiilityInfo::CMapDesc TMapDesc_0051d240;
+template void std::vector<TMapDesc_0051d240>::resize(unsigned int);

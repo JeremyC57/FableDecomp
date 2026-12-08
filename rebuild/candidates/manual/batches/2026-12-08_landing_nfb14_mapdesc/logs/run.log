@@ -1,0 +1,18 @@
+pre mapdesc
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb14a/lc_mapdesc/REPORT_pre.md
+total 64393 {'agree_unverified': 3347, 'agree_std': 5587, 'a
+ok
+land mapdesc
+OK   lander: 15 landed, 0 held; multi-target lines 21 -> 21
+{'add': 1} misses 0
+multi-target before 21 after 21 new []
+10
+OK   hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+OK   tracker against base.json: exactly the 9 expected moves; agree_pdb 34296, agree_std 5592
+== mapdesc
+OK   hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+OK   pk_all --leaf on all 15 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 15 rows): rows with a missing pair 0 of 15; control 13 of 13 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb14a/lc_mapdesc/REPORT_post.md
+PAIRS.tsv summary.txt 
+DONE

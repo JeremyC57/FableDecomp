@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	??4STree_00ad3720@@QAEAAU0@ABU0@@Z	00ad3720	00ad6360	made-up 12-byte tree model; its only emitters were 0x00AD6360 and 0x00AD6FF0, both ported onto engine/QuadricOptimiserTypes.h
+delete	??4?$_Rb_tree@KKU?$less@K@std@@@std@@QAEAAV01@ABV01@@Z	00ad3720	00ad6b50	3-argument local _Rb_tree model; its only emitter was 0x00AD6B50, ported onto engine/QuadricOptimiserTypes.h
+add	??4?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEAAV01@ABV01@@Z	00ad3720	00ad6b50	0x00AD3720's self (its Leaf); the three run rows call it so; drop this line if the landing HEAD already carries the same pair (README)

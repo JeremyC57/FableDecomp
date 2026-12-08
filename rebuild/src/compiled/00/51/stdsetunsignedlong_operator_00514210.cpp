@@ -1,12 +1,10 @@
-// std::set<unsigned long>::operator=(const std::set<unsigned long>& x) -- STLport set assignment: assigns the underlying red-black tree and returns *this
-// Leaf: ??4?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAEAAV01@ABV01@@Z
+// std::set<long>::operator=(const std::set<long>& x) -- STLport set assignment: assigns the underlying red-black tree and returns *this
+// Leaf: ??4?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00514210, 19 bytes, thiscall `ret 4`, returns `this` (esi kept across the call).
+// Identity (NFB14 mapdesc, R-NFB13-3): set<long>::operator= -- its one callee 0x00512CE0 is the set<long> tree operator= (erase 0x004A9CB0, copy 0x005114F0);
+//   the byte-identical wrapper 0x00515660 (after ~CSeaBodyDesc 0x00515640, among the nested structs' members) is CMapDesc::operator=, and this one sits
+//   with set<long>::insert 0x00514230 (COMDAT adjacency, FLAGS). Was the set<unsigned long> spelling, which is 0x00AD3720's family.
 //   An out-of-line COMDAT with no direct caller (the xref.py hit 0x0047FA8C decodes to no instruction).
-// Identity (probable): the only callee 0x00512CE0 is STLport _Rb_tree<unsigned long, unsigned long, _Identity, less,
-//   allocator>::operator= (bound by the landed std::fill<set<unsigned long>*> 0x00517060: clear through _M_erase
-//   0x004A9CB0, copy through _M_copy 0x005114F0 of 0x14-byte one-dword nodes); the set keeps _M_t at +0, so
-//   set::operator= is `_M_t = x._M_t; return *this;`. The key's signedness is not visible (as in 0x00517060); the only
-//   Ego_r set-of-scalar in that family is set<unsigned long>.
 // Label: the catalog's sub_00514210 (gap scan); 0x00512CE0's "LTextTreeWalkThrough_Assign" is a forge autoname.
 namespace std {
 template <class _Tp> class allocator { public: allocator() { } };
@@ -41,5 +39,5 @@ class set {
 public:
     set<_Key, _Compare, _Alloc>& operator=(const set<_Key, _Compare, _Alloc>& __x) { _M_t = __x._M_t; return *this; }
 };
-template set<unsigned long>& set<unsigned long>::operator=(const set<unsigned long>&);
+template set<long>& set<long>::operator=(const set<long>&);
 }   // namespace std

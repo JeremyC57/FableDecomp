@@ -1405,7 +1405,8 @@ address	set	witnessed_by_other_row	symbol
 00512050	fablewin	n	??_GCMapInfo@@QAEPAXI@Z
 005129c0	fablewin	n	?GetMaxSize@?$CReplaceSerialise@VCOldFileFormatLevel3@@VCOldFileFormatLevel2@@@@SIJJJ@Z
 005136b0	fablewin	y	??0?$vector@EV?$allocator@E@std@@@std@@QAE@I@Z
-00514210	fablewin	n	??4?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAEAAV01@ABV01@@Z
+00513700	fablewin	y	??0?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@ABV01@@Z
+00514210	fablewin	n	??4?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
 005143e0	fablewin	y	?size@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QBEIXZ
 00514e20	fablewin	y	??0?$CArray@E@@QAE@I@Z
 005155f0	fablewin	n	??0CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ
@@ -1720,7 +1721,7 @@ address	set	witnessed_by_other_row	symbol
 00613290	fablewin	y	??$fill@PAW4ECategory@CHeroLogBookEntry@CHeroLogBook@@W4123@@std@@YIXPAW4ECategory@CHeroLogBookEntry@CHeroLogBook@@0ABW4123@@Z
 006144f0	fablewin	n	?TransferOut@?$CPersistContext_TransferableVector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@EAEXAAVCPersistContext@@AAVCCharString@@J@Z
 00614750	fablewin	n	??$GFSerialiseVectorBinaryOut@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@@YIXAAVCDataOutputStream@@AAV?$vector@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$allocator@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@@std@@@Z
-00615220	fablewin	n	?size@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ
+00615220	fablewin	y	?size@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ
 00617140	fablewin	n	??0?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@U?$less@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@@std@@V?$allocator@U?$pair@$$CBW4ECategory@CHeroLogBookEntry@CHeroLogBook@@PAVCComponent@NUISystem@@@std@@@7@@std@@QAE@XZ
 00617270	fablewin	n	??0?$map@JU?$pair@JJ@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@QAE@XZ
 006172b0	fablewin	n	??1?$map@JU?$pair@JJ@std@@U?$less@J@2@V?$allocator@U?$pair@$$CBJU?$pair@JJ@std@@@std@@@2@@std@@QAE@XZ

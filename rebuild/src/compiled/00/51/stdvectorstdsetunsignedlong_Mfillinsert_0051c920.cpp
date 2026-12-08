@@ -1,6 +1,11 @@
-// std::vector<std::set<unsigned long>>::_M_fill_insert(pointer position, size_type n, const value_type& x) -- STLport fill insert: with room, shift the tail by n (copy the last n into raw storage, copy_backward the rest, assign x) or fill the raw part first; without room, grow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@?$vector@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@V?$allocator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@2@@std@@QAEXPAV?$set@KU?$less@K@std@@V?$allocator@K@2@@2@IABV32@@Z
+// std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc>::_M_fill_insert(pointer position, size_type n, const value_type& x) -- STLport fill insert: with room, shift the tail by n (copy the last n into raw storage, copy_backward the rest, assign x) or fill the raw part first; without room, grow through _M_insert_overflow
+// Leaf: ?_M_fill_insert@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@IABU34@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0051c920, 300 bytes, thiscall, `ret 0Ch`.
+// Identity (NFB14 mapdesc, acctB_b12a17 + R-NFB13-3): the element is CStaticMapGenerationVisibiilityInfo::CMapDesc = { set<long> VisibleMaps }
+//   (Ego_r.pdb layout; both PDB sets instantiate vector<CMapDesc> (Ego_r resize / reserve / _Destroy_range, FableWin resize / clear / ~vector) and
+//   no PDB set has a vector of set<long>; the only caller chain ends in CWorldMap::BuildStaticMapGenerationVisibilityInfo 0x00507070, whose
+//   info.Maps is CArray<CMapDesc>). The element's tree is the set<long> one: erase 0x004A9CB0, _M_copy 0x005114F0, operator= 0x00512CE0.
+//   Was the set<unsigned long> spelling (the set<unsigned long> vector is the particle family 0x00AE7880 / 0x00AE76E0).
 // Identity (proven): bound ?_M_fill_insert@?$vector@V?$set@KU?$less@K@std@@...@Z in reloc_bindings; landed caller vector<set<unsigned long> >::resize(n, x) 0x0051D030; overflow callee the landed vector<set<unsigned long> >::_M_insert_overflow 0x0051C470.
 // Callees: set<unsigned long>::set(const set&) 0x00513700 (bound), _Rb_tree<unsigned long, ...>::~_Rb_tree 0x00517850 (the inline ~set's member destructor; landed under a CRetailTree stand-in), __uninitialized_copy 0x00518F30 (bound), __copy_backward 0x00517430, uninitialized_fill_n 0x00518F80, fill 0x00517060 (landed), _M_insert_overflow 0x0051C470 (landed).
 // Shape (family L004, representative 0x0051C920): STLport 4.6 vector.c `_M_fill_insert` verbatim; __x_copy lives in the
@@ -118,7 +123,7 @@ public:
     void* _M_header;                                      // +0x00
     unsigned int _M_node_count;                           // +0x04
     _Compare _M_key_compare;                              // +0x08
-    ~_Rb_tree();                                          // 0x00517850 (clear + free the header)
+    ~_Rb_tree();                                          // 0x004AC140 (not called here)
     _Rb_tree& operator=(const _Rb_tree& __x);             // 0x00512CE0
 };
 template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
@@ -128,4 +133,13 @@ public:
     set(const set& __x);                                  // 0x00513700
 };
 }
-template void std::vector<std::set<unsigned long> >::_M_fill_insert(std::set<unsigned long>*, unsigned int, const std::set<unsigned long>&);
+class CStaticMapGenerationVisibiilityInfo {                // Ego_r.pdb: Maps +0x00, SeaBodies +0x10, EstimatedMaxCameraHeightAboveLandscape +0x20
+public:
+    struct CMapDesc {                                      // Ego_r.pdb / FableWin.pdb: 12 bytes, one member (spelling `Visibiility`: both PDB sets)
+        std::set<long> VisibleMaps;                        // +0x00
+        ~CMapDesc();                                       // 0x00517850 (declared here: retail calls the implicit destructor out of line
+                                                           //   for __x_copy; its expansion is ~set -> ~_Rb_tree -> clear + free)
+    };
+};
+typedef CStaticMapGenerationVisibiilityInfo::CMapDesc TMapDesc_0051c920;
+template void std::vector<TMapDesc_0051c920>::_M_fill_insert(TMapDesc_0051c920*, unsigned int, const TMapDesc_0051c920&);

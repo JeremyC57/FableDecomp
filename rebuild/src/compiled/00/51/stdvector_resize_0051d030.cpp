@@ -1,6 +1,11 @@
 // std::vector::resize(size_type new_size, const value_type& x) -- (vector<set<unsigned long> >) STLport resize: shrink by erasing [begin() + new_size, end()) (copy down, destroy the stale tail), or grow by inserting new_size - size() copies of x at the end
-// Leaf: ?resize@?$vector@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@V?$allocator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@2@@std@@QAEXIABV?$set@KU?$less@K@std@@V?$allocator@K@2@@2@@Z
+// Leaf: ?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXIABUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0051D030, 104 bytes (+ int3 padding), thiscall, `ret 8`.
+// Identity (NFB14 mapdesc, acctB_b12a17 + R-NFB13-3): the element is CStaticMapGenerationVisibiilityInfo::CMapDesc = { set<long> VisibleMaps }
+//   (Ego_r.pdb layout; both PDB sets instantiate vector<CMapDesc> (Ego_r resize / reserve / _Destroy_range, FableWin resize / clear / ~vector) and
+//   no PDB set has a vector of set<long>; the only caller chain ends in CWorldMap::BuildStaticMapGenerationVisibilityInfo 0x00507070, whose
+//   info.Maps is CArray<CMapDesc>). The element's tree is the set<long> one: erase 0x004A9CB0, _M_copy 0x005114F0, operator= 0x00512CE0.
+//   Was the set<unsigned long> spelling (the set<unsigned long> vector is the particle family 0x00AE7880 / 0x00AE76E0).
 // Identity (proven): std::vector<set<unsigned long> >::resize(unsigned int, const set<unsigned long>&); evidence: its only caller is the landed vector<set<unsigned long> >::resize(n) 0x0051D240 (FableWin.pdb ?resize@?$vector@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@...@std@@QAEXI@Z), which builds an empty set and passes it as x; its fill-insert 0x0051C920 grows through J085's vector<set<unsigned long> >::_M_insert_overflow 0x0051C470.
 // Label: the manifest's "resize" is right in kind but propagated from a byte-identical body elsewhere (family J086: the
 //   104-byte resize(n, x) of 12-byte class elements; retail has no identical-code folding, so each address is its own element type).
@@ -87,5 +92,11 @@ public:
     _Rb_tree<_Key, _Key, _Identity<_Key>, _Compare, _Alloc> _M_t;   // +0x00
 };
 }
-typedef std::set<unsigned long> TElement_0051d030;
+class CStaticMapGenerationVisibiilityInfo {                // Ego_r.pdb: Maps +0x00, SeaBodies +0x10, EstimatedMaxCameraHeightAboveLandscape +0x20
+public:
+    struct CMapDesc {                                      // Ego_r.pdb / FableWin.pdb: 12 bytes, one member (spelling `Visibiility`: both PDB sets)
+        std::set<long> VisibleMaps;                        // +0x00
+    };
+};
+typedef CStaticMapGenerationVisibiilityInfo::CMapDesc TElement_0051d030;
 template void std::vector<TElement_0051d030 >::resize(unsigned int, const TElement_0051d030&);

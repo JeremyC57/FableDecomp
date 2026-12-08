@@ -1,12 +1,16 @@
-// std::__destroy_aux(std::set<long>* first, std::set<long>* last, const __false_type&) -- STLport range destroy for an array of index sets: run each set's destructor (erase every node, reset the header, free the header node)
-// Leaf: ??$__destroy_aux@
+// std::__destroy_aux(std::set<unsigned long>* first, std::set<unsigned long>* last, const __false_type&) -- STLport range destroy for an array of index sets: run each set's destructor (erase every node, reset the header, free the header node)
+// Leaf: ??$__destroy_aux@PAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@std@@YIXPAV?$set@KU?$less@K@std@@V?$allocator@K@2@@0@0ABU__false_type@0@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AE76E0, 114 bytes, `ret 4`. /Gr algorithm TU written as explicit __fastcall: first in
 //   ecx, last in edx (spilled to the pushed-ecx frame word and reloaded after the inner loop), the tag reference on the stack.
-// Callers: the particle-program adjacency builder 0x00AE2E20's vector<set<long> > teardown (0x00AE3311) and the vector's
+// Identity (NFB14, acctB_b12a17): the element is set<unsigned long> -- the body erases through the unsigned-long _M_erase 0x004CF810
+//   (bound ?_M_erase@?$_Rb_tree@KK... by 0x00AE67D0), and FableWin's CParticleProgram::OptimiseSpringOrder 0x03338010 uses
+//   CArray<set<unsigned long> > (FableWin 0x033457C0 / 0x03345840 vector<set<unsigned long> > ctor / dtor; Ego_r 0x00BF5A00 resize). Was the
+//   set<long> spelling, which belongs to no retail address (the set<long>-element range destroy is the CMapDesc one, 0x0051AC70).
+// Callers: the particle-program adjacency builder 0x00AE2E20's vector<set<unsigned long> > teardown (0x00AE3311) and the vector's
 //   _M_clear / erase paths (0x00AE7A66, 0x00AE7BD6, 0x00AE7D9E, 0x00AE7E9E).
 // Callees: the recursive _Rb_tree::_M_erase 0x004CF810 (landed as a descriptive "FreeTree"), free 0x00BFEA14.
 // Layout: STLport set = _Rb_tree {header-node proxy, _M_node_count, empty _M_key_compare} = 12 bytes; node = colour, parent,
-//   left, right + a 4-byte value (the vector<set<long> > of the sized constructor 0x00AE7880).
+//   left, right + a 4-byte value (the vector<set<unsigned long> > of the sized constructor 0x00AE7880).
 // Label: catalog "LTextTreeWalkThrough_DestroyRange_Range" is descriptive (0x004CF810 carries a propagated LTextTreeWalkThrough
 //   label).
 // Shape: STLport 4.6 `for (; first != last; ++first) _Destroy(&*first);` with `~_Rb_tree() { clear(); }` and
@@ -143,4 +147,4 @@ void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last,
 }
 }
 
-template void __fastcall std::__destroy_aux<std::set<long>*>(std::set<long>*, std::set<long>*, const std::__false_type&);
+template void __fastcall std::__destroy_aux<std::set<unsigned long>*>(std::set<unsigned long>*, std::set<unsigned long>*, const std::__false_type&);

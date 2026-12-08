@@ -150821,7 +150821,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00517850'
-        Module = 'CRetailTree_erase004a9cb0'
+        Module = 'CStaticMapGenerationVisibiilityInfo::CMapDesc'
         Source = '00/51/CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_00517850.cpp'
         TestSource = '00/51/CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_00517850_test.cpp'
         PassPattern = '00517850_TEST PASS'
@@ -172178,7 +172178,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00518f80'
-        Module = '_global'
+        Module = 'std'
         Source = '00/51/global_UninitFillNCElement120051370000518f80_00518f80.cpp'
         TestSource = '00/51/global_UninitFillNCElement120051370000518f80_00518f80_test.cpp'
         PassPattern = '00518f80_TEST PASS'
@@ -172796,7 +172796,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00518f30'
-        Module = '_global'
+        Module = 'std'
         Source = '00/51/global_UninitCopyCElement120051370000518f30_00518f30.cpp'
         TestSource = '00/51/global_UninitCopyCElement120051370000518f30_00518f30_test.cpp'
         PassPattern = '00518f30_TEST PASS'
@@ -173754,7 +173754,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00512ce0'
-        Module = 'CRetailTree_005114f0'
+        Module = 'std::_Rb_tree<long,long,std::_Identity<long>,std::less<long>,std::allocator<long> >'
         Source = '00/51/CRetailTree005114f0_operator_00512ce0.cpp'
         TestSource = '00/51/CRetailTree005114f0_operator_00512ce0_test.cpp'
         PassPattern = '00512ce0_TEST PASS'
@@ -279634,7 +279634,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0051ac70'
-        Module = '_global'
+        Module = 'std'
         Source = '00/51/global_DestroyRangeTree0051ac70_0051ac70.cpp'
         TestSource = '00/51/global_DestroyRangeTree0051ac70_0051ac70_test.cpp'
         PassPattern = '0051ac70_TEST PASS'
@@ -282251,14 +282251,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad6360'
-        Module = '_global'
+        Module = 'std'
         Source = '00/ad/global_CopyBackwardSFlaggedTreePair1C00ad6360_00ad6360.cpp'
         TestSource = '00/ad/global_CopyBackwardSFlaggedTreePair1C00ad6360_00ad6360_test.cpp'
         PassPattern = '00ad6360_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00ad6ff0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/ad/global_CopySFlaggedTreePair1C00ad6ff0_00ad6ff0.cpp'
         TestSource = '00/ad/global_CopySFlaggedTreePair1C00ad6ff0_00ad6ff0_test.cpp'
         PassPattern = '00ad6ff0_TEST PASS'
@@ -311749,7 +311749,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0051d240'
-        Module = 'std::vector'
+        Module = 'std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >'
         Source = '00/51/STLvector_resize_0051d240.cpp'
         TestSource = '00/51/STLvector_resize_0051d240_test.cpp'
         PassPattern = '0051d240_TEST PASS'
@@ -330731,14 +330731,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0051c470'
-        Module = 'std::vector'
+        Module = 'std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >'
         Source = '00/51/stdvector_Minsertoverflow_0051c470.cpp'
         TestSource = '00/51/stdvector_Minsertoverflow_0051c470_test.cpp'
         PassPattern = '0051c470_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0051d030'
-        Module = 'std::vector'
+        Module = 'std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >'
         Source = '00/51/stdvector_resize_0051d030.cpp'
         TestSource = '00/51/stdvector_resize_0051d030_test.cpp'
         PassPattern = '0051d030_TEST PASS'
@@ -338347,7 +338347,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0051c920'
-        Module = 'std::vector<std::set<unsigned long>>'
+        Module = 'std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >'
         Source = '00/51/stdvectorstdsetunsignedlong_Mfillinsert_0051c920.cpp'
         TestSource = '00/51/stdvectorstdsetunsignedlong_Mfillinsert_0051c920_test.cpp'
         PassPattern = '0051c920_TEST PASS'
@@ -346924,7 +346924,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00514210'
-        Module = 'std::set<unsigned long>'
+        Module = 'std::set<long,std::less<long>,std::allocator<long> >'
         Source = '00/51/stdsetunsignedlong_operator_00514210.cpp'
         TestSource = '00/51/stdsetunsignedlong_operator_00514210_test.cpp'
         PassPattern = '00514210_TEST PASS'

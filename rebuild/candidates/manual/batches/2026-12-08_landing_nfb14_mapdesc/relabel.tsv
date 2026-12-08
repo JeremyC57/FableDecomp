@@ -1,0 +1,15 @@
+0051ac70	std	__destroy_aux<CStaticMapGenerationVisibiilityInfo::CMapDesc*>
+0051c470	std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >	_M_insert_overflow
+0051c920	std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >	_M_fill_insert
+0051d030	std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >	resize
+0051d240	std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >	resize
+00517060	std	fill<CStaticMapGenerationVisibiilityInfo::CMapDesc*,CStaticMapGenerationVisibiilityInfo::CMapDesc>
+005171b0	std	__copy<CStaticMapGenerationVisibiilityInfo::CMapDesc*,CStaticMapGenerationVisibiilityInfo::CMapDesc*,int>
+00517430	std	__copy_backward<CStaticMapGenerationVisibiilityInfo::CMapDesc*,CStaticMapGenerationVisibiilityInfo::CMapDesc*,int>
+00518f60	std	__copy_backward_ptrs<CStaticMapGenerationVisibiilityInfo::CMapDesc>
+00518f30	std	__uninitialized_copy<CStaticMapGenerationVisibiilityInfo::CMapDesc*,CStaticMapGenerationVisibiilityInfo::CMapDesc*>
+00518f80	std	uninitialized_fill_n<CStaticMapGenerationVisibiilityInfo::CMapDesc*,unsigned int,CStaticMapGenerationVisibiilityInfo::CMapDesc>
+00514210	std::set<long,std::less<long>,std::allocator<long> >	operator=
+00512ce0	std::_Rb_tree<long,long,std::_Identity<long>,std::less<long>,std::allocator<long> >	operator=
+00517850	CStaticMapGenerationVisibiilityInfo::CMapDesc	~CMapDesc
+00ae76e0	std	__destroy_aux<std::set<unsigned long>*>
