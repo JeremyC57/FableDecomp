@@ -35,6 +35,28 @@ public:
     void SetAsNeutralToFaction(const CFaction& faction);                // 0x006B9510
     void SetAsEnemyOfFaction(const CFaction& faction);                  // 0x006B9530
 #endif
+#ifdef FABLE_RETAIL_CFACTION_CTOR_NAME
+    // Add-only opt-in (B12B run 4, row 0x006B97E0 CFactionManager::CFactionManager): FableWin.pdb ??0CFaction@@QAE@ABVCCharString@@@Z
+    // (FableWin 0x02442E5E call), out of line in retail at 0x006BA3B0 (landed row; `push <name> ; mov ecx,<new block> ; call 0x006BA3B0`
+    // at 0x006B98CC). Declaration only.
+    CFaction(const CCharString& name);                                 // 0x006BA3B0
+#endif
+#if defined(FABLE_RETAIL_CFACTION_SETRELATIONS_INLINE) && !defined(FABLE_RETAIL_CFACTION_SCRIPTRELATIONS)
+    // Add-only opt-in (B12B run 4, row 0x006B97E0 CFactionManager::CFactionManager): the bodies of the landed rows 0x006B94E0 /
+    // 0x006B9530 (Ego_r.pdb / FableWin.pdb ?SetAsAlliedWithFaction@ / ?SetAsEnemyOfFaction@CFaction@@QAEXABV1@@Z), plain inline: that
+    // TU expands them (set erase(key) = _M_upper_bound 0x004B9D50 / _M_lower_bound 0x004B9D00 / erase(first, last) 0x004B9C10, then
+    // insert_unique 0x004AC380, at 0x006B9BCA..0x006B9BFC) and never calls 0x006B94E0 / 0x006B9530.
+    void SetAsAlliedWithFaction(const CFaction& faction)
+    {
+        EnemyFactions.erase(faction.Name);
+        AlliedFactions.insert(faction.Name);
+    }
+    void SetAsEnemyOfFaction(const CFaction& faction)
+    {
+        AlliedFactions.erase(faction.Name);
+        EnemyFactions.insert(faction.Name);
+    }
+#endif
 #ifdef FABLE_RETAIL_CTCENEMY_ISENEMYOF_PASS30
     bool IsEnemyOfFaction(const CFaction&) const;
 #endif

@@ -1831,3 +1831,7 @@ includers 0x00EE42A0 / 0x00EE57B0 regrade RELOCATION_MATCH strict. Naming for A:
 SetTarget) is bound in landed rows under five spellings (?SetTarget@CInterpolatedFloat_00c3a950@@QAEXMMM@Z, ?Set@CSlot_00c0b380@@QAEXPAXJ0@Z,
 ?SetTarget@CRampedParam@@QAEXPAXJ0@Z, @Sub_Construct@20, ?Select@CGuiTree_00c38600@@QAEXPAX00@Z); one address, one name. B's draft uses the
 descriptive ?SetTarget@CRampedParam@@QAEXMMM@Z (no libpk PDB); it gets a descriptive_names line when it lands.
+2026-12-08 B: landed 0x006B97E0 CFactionManager::CFactionManager(const CWorld&) (batches/2026-12-08_landing_acctB_b12b7); the pick-any hold is
+cleared with existing defines (GetDef 0x006B9D90 and _M_insert_overflow 0x006BAA90 now equal retail). Add-only opt-ins in
+engine/CDefinitionManager.h, CFaction.h, CDefString.h and fable_definition_table.h; 26 sampled includers regrade. Still open for A /
+naming: 0x006BAA70 DeleteData respell (RELOC_NAME warning until then), 0x0129A168 double binding, and faction_manager's two CRC bodies.

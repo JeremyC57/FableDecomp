@@ -412263,6 +412263,13 @@ $catalog = @(
         TestSource = '00/ee/NScriptCVTourGuideScriptCTourGuideFollower_Main_00ee4dd0_test.cpp'
         PassPattern = '00ee4dd0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '006b97e0'
+        Module = 'CFactionManager'
+        Source = '00/6b/CFactionManager_CFactionManager_006b97e0.cpp'
+        TestSource = '00/6b/CFactionManager_CFactionManager_006b97e0_test.cpp'
+        PassPattern = '006b97e0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

@@ -36,3 +36,10 @@ address	state	best_grade	grades	best_source	note
 00645853	not_started	-	0	-	run5: not reached (context)
 00e5e5a0	not_started	-	0	-	run5: not reached (context)
 0040a7f0	not_started	-	0	-	run5: not reached (context)
+006b97e0	matched	RELOCATION_MATCH	41	/opt/fable_lane/w22/b1208/006b97e0/006b97e0.cpp	run6: pick-any hold cleared: GetDef 0x006B9D90 108 EQ (SETDYNAMICCAST_REREAD + FableWin for-scope on all 4 loops), _M_insert_overflow 240 EQ (OUTOFLINE_UNINIT_COPY/FILL_N + DESTROY_AUX_NOINLINE_FASTCALL); vland strict PASS (1 WARN RELOC_NAME DeleteData, NAME_FIXES), vt PASS
+00775350	open	DIFFER(2028v1988)	10	/opt/fable_lane/w22/b1208/00775350/v/r7.cpp	run6: rebased (hdr SORT2_FASTCALL + RANDOM_SHUFFLE_2ARG_BODY), FableWin for macro on all loops gives retail Drift split, ERASE_KEY_DISTANCE expands erase(key): call sequence = retail; residue = CDefPointer release form x3 + register assignment (NOTES run 6)
+0048e0a2	not_started	-	0	-	run6: not reached (context spent on rows 1-2)
+00645853	not_started	-	0	-	run6: not reached (context spent on rows 1-2)
+00e5e5a0	not_started	-	0	-	run6: not reached (context spent on rows 1-2)
+0040a7f0	not_started	-	0	-	run6: not reached (context spent on rows 1-2)
+00775350	working	DIFFER(1959v1988)	12	/opt/fable_lane/w22/b1208/00775350/v/r11.cpp	run6: rebased (hdr SORT2_FASTCALL + RANDOM_SHUFFLE_2ARG_BODY); FableWin for macro on all 6 loops -> retail Drift split; ERASE_KEY_DISTANCE; visible noinline GetSubDef/GetDef -> in-place releases; call sequence = retail; pick-any of the two new copies pending (NOTES run 6)
