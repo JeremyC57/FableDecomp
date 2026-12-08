@@ -13,13 +13,13 @@ line (0x00616580 / 0x0075D8B0 / 0x00B2EB20, owner) are not yours.
 ```
 export S=/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad
 source $S/wine/env.sh >/dev/null 2>&1
-A=$S/w23/agentNFB11; W=$S/w23/wt_T1B2; T=$W/tools/decomp_pipeline/linux_lane/lane_tools; cd $W
+A=$S/w23/agentNFB11; W=$S/w23/wt_BEH69; T=$W/tools/decomp_pipeline/linux_lane/lane_tools; cd $W
 ```
 - `$W` (FABLE_ROOT, at the commit that added this brief) is yours alone but strictly read-only: never write, build or run any git command
   inside it (not even read-only queries); export `PYTHONDONTWRITEBYTECODE=1`; every work directory under `$A`. The main checkout
   `/home/user/FableDecomp` is read-only for you; if a row's source there differs from `$W`'s when you hand back, port from the main checkout's.
   `$W`'s manifest carries uncommitted lines for unlanded tier-1b rows: leave them.
-- Agent T1B10 runs at the same time in `$S/w23/wt_BEH69` / `$S/w23/agentT1B10`: do not touch either.
+- Agent C2B (c2.dll research, Fable) runs at the same time in `$S/w23/wt_T1B2` / `$S/w23/agentC2B`: do not touch either. T1B10 has finished.
 - **Wine pipe trap:** if `pgrep -x wineserver32` finds nothing, run `wine cmd /c exit </dev/null >/dev/null 2>&1` once before grading.
 - **Landing marker:** every gated call waits while `$S/LANDING_IN_PROGRESS` exists. If it stays more than about 30 minutes with no
   land_check / run_template / cl process running, stop and hand back; never remove it yourself.
@@ -42,7 +42,7 @@ A=$S/w23/agentNFB11; W=$S/w23/wt_T1B2; T=$W/tools/decomp_pipeline/linux_lane/lan
   STL instances take the repo's STLport spelling (EXTRA_RULES 2026-11-20).
 - **Header set (add-only):** engine/CTCShapeManager.h / NShape_*.h (B added opt-ins there today: never rename or remove one), the CAmbientCube header, engine/QuadricOptimiserTypes.h, engine/COptimisedPrimitive.h (B's opt-ins there: never rename or remove one),
   engine/CSymbolMap.h, engine/CInventoryDef.h, engine/CTCInventory*.h, the navigator / fill headers your F60-4 rows need, and the headers of any
-  other A row your runs port. Not yours: NScript / CQ_* / CV_* / CScript* / CWorld / CThing* (agent T1B10), CCountedPointer.h, libpk/*,
+  other A row your runs port. Not yours: NScript / CQ_* / CV_* / CScript* / CWorld / CThing* (the tier-1b lane), CCountedPointer.h, libpk/*,
   engine/CCreatureAction_*.h / CCombatAction_*.h. Request those in HEADER_REQUESTS.tsv. A rename or a change to virtual-ness in a shared header
   goes to RULINGS_NEEDED.tsv first.
 - **fold_list.tsv** is the coordinator's: propose a line in FOLD_LIST_ADDS.tsv with its proof (bytes + both PDBs), never edit it.
