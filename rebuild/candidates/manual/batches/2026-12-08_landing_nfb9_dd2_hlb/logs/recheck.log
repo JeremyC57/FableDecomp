@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0048d890   WARN RELOC_NAME: ??1CHeroLogBook@@QAE@XZ -> 0048d7c0 labelled 'CKeyedDefStringTable::~CKeyedDefStringTable'
+0048d890   RELOCATION_MATCH PASS   DeleteData
+0048d8b0   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  0048d890 RELOCATION_MATCH CCountedPointer<CHeroLogBook>::?DeleteData@?$CCountedPointer@VCHeroLogBook@@@@SIXPAX@Z
+  0048d8b0 RELOCATION_MATCH CCountedPointer<CHeroLogBook>::?Reset@?$CCountedPointer@VCHeroLogBook@@@@QAEXPAVCHeroLogBook@@@Z

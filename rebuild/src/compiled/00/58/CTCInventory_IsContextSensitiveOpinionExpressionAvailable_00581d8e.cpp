@@ -1,42 +1,42 @@
 #pragma optimize("s", on)
-// CTCInventory::IsContextSensitiveOpinionExpressionAvailable() -- true when any context-sensitive slot holds an item of the opinion-expression type (6)
-// Retry (Fable landing session): matched once the vector subscript is the STLport form `*(begin() + n)` -- retail scales the index
-// on its own (`shl ecx,2 ; [ecx+eax]`) / re-reads the element for the call; a bare `first[n]` folds the address into one `lea`.
+// CTCInventory::IsContextSensitiveOpinionExpressionAvailable() const -- true when any context-sensitive slot holds an item of the opinion-expression type (6)
+// Leaf: ?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QBE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00581D8E, length 77 bytes; size-optimised TU ("s").
-// Callees: GetContextSensitiveType(long) 0x005D9B90 (__fastcall, item type in ecx; returns EContextSensitiveType).
-// Ego_r PDB: ?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QAE_NXZ.
-// Retail layout: engine/CTCInventory.h is the wider Ego_r.pdb layout (ContextSensitiveItems at PDB +0x178,
-// 16-byte vectors); the shipped object keeps ContextSensitiveItems as a 12-byte {first,last,end} vector<long>
-// at +0x154, so `this` is modelled locally.
-// Shape: counted loop over `size()` (re-evaluated), the element re-indexed for the call; the found exit is
-// placed after the `ret` (`mov al,1 ; jmp`). Enumerator 6 is EContextSensitiveType's opinion-expression value.
-enum EContextSensitiveType {
-    CONTEXT_SENSITIVE_TYPE_OPINION_EXPRESSION = 6
-};
-
-#define FABLE_RETAIL_CTCINVENTORYITEM_FLAT_GETCONTEXTSENSITIVETYPE   // NF302: ?GetContextSensitiveType@CTCInventoryItem@@SI?AW4EContextSensitiveType@@J@Z (both PDBs), was a free stand-in
+// Callees: CTCInventoryItem::GetContextSensitiveType(long) 0x005D9B90 (static __fastcall, item def index in ecx).
+// Name (NFB9 2026-12-08, run inv581; was ?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QAE_NXZ, non-const, on a local `this` model):
+//   Ego_r.pdb, FableWin.pdb and Ego_d.pdb all spell it ?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QBE_NXZ (const); engine/CTCInventory.h
+//   declares it const. Retail callers: none landed (agent T1B6's 0x0062A180 calls it const).
+// Shape: the shared header's complete class (FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22, the 0x00591B7F UpdateContextSensitiveItems recipe):
+//   ContextSensitiveItems is the STLport vector<long> at +0x154; size() is re-evaluated each pass and the element is re-indexed through
+//   `*(begin() + n)` (STLport operator[]), so retail scales the index on its own (`shl ecx,2 ; [ecx+eax]`) and re-reads it for the call.
+//   The found exit is placed after the `ret` (`mov al,1 ; jmp`). EContextSensitiveType from engine/CContextSensitiveItemDef.h (Ego_d.pdb enum 0x14CA0).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_IMPLICIT_GENERATED_SPECIALS_PASS22
+#define FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_CLASS
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCINVENTORYITEM_FLAT_GETCONTEXTSENSITIVETYPE   // NF302: ?GetContextSensitiveType@CTCInventoryItem@@SI?AW4EContextSensitiveType@@J@Z (both PDBs)
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CDefPointer.h"
+#include "engine/CContextSensitiveItemDef.h"
+#include "engine/CTCInventory.h"
 #include "engine/CTCInventoryItem.h"
 
-struct CLongVector {
-    long* first;                                     // +0x00
-    long* last;                                      // +0x04
-    long* end_of_storage;                            // +0x08
-    unsigned long size() const { return (unsigned long)(last - first); }
-    long* begin() const { return first; }
-    long& operator[](unsigned long n) { return *(begin() + n); }
-};
-
-class CTCInventory { public:
-    unsigned char _pad_0x000[0x154];
-    CLongVector   ContextSensitiveItems;             // +0x154 (PDB +0x178)
-    bool IsContextSensitiveOpinionExpressionAvailable();
-};
-
-bool CTCInventory::IsContextSensitiveOpinionExpressionAvailable()
+bool CTCInventory::IsContextSensitiveOpinionExpressionAvailable() const
 {
     for (unsigned long i = 0; i < ContextSensitiveItems.size(); ++i) {
         if (ContextSensitiveItems[i] > 0 &&
-            CTCInventoryItem::GetContextSensitiveType(ContextSensitiveItems[i]) == CONTEXT_SENSITIVE_TYPE_OPINION_EXPRESSION)
+            CTCInventoryItem::GetContextSensitiveType(ContextSensitiveItems[i]) == CONTEXT_SENSITIVE_OPINION_EXPRESSION)
             return true;
     }
     return false;

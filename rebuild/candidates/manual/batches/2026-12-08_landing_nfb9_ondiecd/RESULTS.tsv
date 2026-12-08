@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00668ed0	ACCEPT	?OnDie@@YIXPAVCTCMapwho@@@Z	??$checked_delete@VCThingBodyReorienter@@@boost@@YIXPAVCThingBodyReorienter@@@Z	self respell (FableWin 0x01DABC70: ONE PDB set, used as proven and noted) in the landed 0x004AE810 boost::checked_delete form, on engine/CThingBodyReorienter.h through the granted add-only FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL (H-NFB7-1 / RN-NFB7-2); RELOCATION_MATCH PASS non-strict and strict (HEAD strict was HEADER_POLICY on the local CTCMapwho stand-in); releases NFB7 held run ondiecd

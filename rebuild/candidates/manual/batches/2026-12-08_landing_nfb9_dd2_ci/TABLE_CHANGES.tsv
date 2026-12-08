@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?Destroy_00668e20@@YIXPAX@Z	00668e20	00669440	respelt: 0x00669440 now stores ?DeleteData@?$CCountedPointer@VCCreatureInteraction@@@@SIXPAX@Z = 0x00668E20's new self
+delete	?Reset@CInteractionPointer@@QAEXPAVCCreatureInteraction@@@Z	00669440	00662970	respelt: 0x00662970 now calls ?Reset@?$CCountedPointer@VCCreatureInteraction@@@@QAEXPAVCCreatureInteraction@@@Z = 0x00669440's new self

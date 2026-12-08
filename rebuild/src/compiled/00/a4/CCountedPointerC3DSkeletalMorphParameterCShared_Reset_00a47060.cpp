@@ -1,42 +1,20 @@
-// CCountedPointer_00a47040::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A47060, oracle length 103 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je A ; dec dword ptr [eax] ; mov eax,[esi+4] ; cmp dword ptr [eax],0 ; jne A ; mov ecx,[eax+8] ; call [eax+4] ; mov eax,[esi+4] ; push eax ; call operator delete ; add esp,4 ; A: mov eax,[esp+8] ; test eax,eax ; mov dword ptr [esi+4],0 ; mov [esi],eax ; je Z ; push 0Ch ; call operator new ; add esp,4 ; test eax,eax ; je N ; mov ecx,[esi] ; mov dword ptr [eax],1 ; mov dword ptr [eax+4],offset Destroy ; mov [eax+8],ecx ; mov [esi+4],eax ; pop esi ; ret 4 ; N: xor eax,eax ; mov [esi+4],eax ; Z: pop esi ; ret 4
-// Intrusive-count smart pointer {object, count block}: the 12-byte count block holds the
-// reference count, the per-type destroy function (0x00A47040, called with the object in ecx)
-// and the object. Reset() decrements the old block (re-reading it after the decrement: the count
-// is touched through a reference), destroys + frees it on zero, then adopts the new object by
-// allocating a fresh block (operator new @ 0x00BFEA1A, null-checked; delete @ 0x00BFE9BC). The
-// instantiation is named from the manifest label when unique, else from the destroy function.
-// One of 74 bodies of this shape.
-void __fastcall Destroy_00a47040(void* object);   // 0x00A47040: the per-type deleter stored in the block
+// CCountedPointer<C3DSkeletalMorphParameter::CShared>::Reset(CShared* data) -- drop the current share (destroying the shared targets on the last reference), then adopt data with a fresh count block
+// Leaf: ?Reset@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXPAVCShared@C3DSkeletalMorphParameter@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00A47060, 103 bytes, thiscall, `ret 4`. Stores DeleteData 0x00A47040.
+// Name (NFB9 2026-12-08, run dd2_shared; was the stand-in CCountedPointer_00a47040::Reset with a local count-block model): Ego_r.pdb 0x00BA18B0 and
+//   FableWin.pdb 0x0321E8D0 ?Reset@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXPAVCShared@C3DSkeletalMorphParameter@@@Z, the spelling its
+//   caller, the C3DSkeletalMorphParameter ctor 0x00A454F0, already binds (two calls, 0x00A45543 / 0x00A455F4); the body stores
+//   CCountedPointer<CShared>::DeleteData 0x00A47040 (Ego_r 0x00BA1870 + FableWin 0x0321F160) as the count block's DeleteFunc.
+// Shape: engine/CCountedPointer.h Reset (the 0x0069C3D0 / 0x009A7510 / 0x00AECCC0 recipe). The DeleteData COMDAT this TU instantiates is 0x00A47040's
+//   body: CShared declared as in that row (destructor 0x00A46D90 out of line).
+#include "engine/CCountedPointer.h"
 
-struct SCountBlock {
-    long m_references;                     // +0
-    void (__fastcall* m_pfnDestroy)(void*);// +4
-    void* m_pObject;                       // +8
-    SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_00a47040), m_pObject(object) { }
+class C3DSkeletalMorphParameter {
+public:
+    class CShared {
+    public:
+        ~CShared();                                // 0x00A46D90 (FableWin.pdb 0x0321F1F0 ??1CShared@C3DSkeletalMorphParameter@@QAE@XZ)
+    };
 };
 
-struct CCountedPointer_00a47040 {
-    void* m_pObject;                       // +0
-    SCountBlock* m_pCount;                 // +4
-    void Reset(void* object);
-};
-
-void CCountedPointer_00a47040::Reset(void* object)
-{
-    if (m_pCount) {
-        --m_pCount->m_references;
-        if (m_pCount->m_references == 0) {
-            m_pCount->m_pfnDestroy(m_pCount->m_pObject);
-            delete m_pCount;
-        }
-    }
-    m_pCount = 0;
-    m_pObject = object;
-    if (object)
-        m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
-}
+template void CCountedPointer<C3DSkeletalMorphParameter::CShared>::Reset(C3DSkeletalMorphParameter::CShared*);

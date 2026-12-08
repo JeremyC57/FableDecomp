@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00662970   WARN SHARED_HEADER_AVAILABLE CCreatureInteraction (engine/CCreatureInteraction.h)
+00662970   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00662970   RELOCATION_MATCH PASS   NewCreatureInteraction
+00668e20   RELOCATION_MATCH PASS   DeleteData
+00669440   RELOCATION_MATCH PASS   Reset
+008631a0   RELOCATION_MATCH PASS   ~CCreatureInteraction
+
+WINS: 4
+  00662970 RELOCATION_MATCH CThingCreatureBase::NewCreatureInteraction
+  00668e20 RELOCATION_MATCH CCountedPointer<CCreatureInteraction>::?DeleteData@?$CCountedPointer@VCCreatureInteraction@@@@SIXPAX@Z
+  00669440 RELOCATION_MATCH CCountedPointer<CCreatureInteraction>::?Reset@?$CCountedPointer@VCCreatureInteraction@@@@QAEXPAVCCreatureInteraction@@@Z
+  008631a0 RELOCATION_MATCH CCreatureInteraction::??1CCreatureInteraction@@QAE@XZ

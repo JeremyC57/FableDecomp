@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00581d8e   RELOCATION_MATCH PASS   IsContextSensitiveOpinionExpressionAvailable
+
+WINS: 1
+  00581d8e RELOCATION_MATCH CTCInventory::?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QBE_NXZ

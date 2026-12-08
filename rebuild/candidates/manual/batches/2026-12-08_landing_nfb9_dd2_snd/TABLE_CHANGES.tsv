@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?Destroy_009a6c00@@YIXPAX@Z	009a6c00	009a72d0	respelt: 0x009A72D0 now stores ?DeleteData@?$CCountedPointer@VCASoundManager@@@@SIXPAX@Z = 0x009A6C00's new self

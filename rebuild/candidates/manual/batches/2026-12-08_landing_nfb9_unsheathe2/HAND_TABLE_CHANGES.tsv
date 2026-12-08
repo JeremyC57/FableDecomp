@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??1CSymbolMap@@QAE@XZ	006fd040	00af1600 -> 006f9be0	0x00AF1600 now calls ??1CSymbolMap@@UAE@XZ = 0x006FD040's self (that line already present, witness 006fa4e0); the QAE spelling is still referenced by 0x006F9BE0 (NAnimationEvents::CManager::Save) / 0x006FD330 / 0x006FD400 / 0x00AF2160 (census), so the line stays, witnessed by 0x006F9BE0; it goes when those four are ported (NAME_FIXES)

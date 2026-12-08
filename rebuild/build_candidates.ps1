@@ -42802,7 +42802,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048d890'
-        Module = '_global'
+        Module = 'CCountedPointer<CHeroLogBook>'
         Source = '00/48/CTCMapwho_OnDie_0048d890.cpp'
         TestSource = '00/48/CTCMapwho_OnDie_0048d890_test.cpp'
         PassPattern = 'OK_0048d890'
@@ -43019,7 +43019,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00668ed0'
-        Module = '_global'
+        Module = 'boost'
         Source = '00/66/CTCMapwho_OnDie_00668ed0.cpp'
         TestSource = '00/66/CTCMapwho_OnDie_00668ed0_test.cpp'
         PassPattern = 'OK_00668ed0'
@@ -43432,7 +43432,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a47040'
-        Module = '_global'
+        Module = 'CCountedPointer<C3DSkeletalMorphParameter::CShared>'
         Source = '00/a4/CTCMapwho_OnDie_00a47040.cpp'
         TestSource = '00/a4/CTCMapwho_OnDie_00a47040_test.cpp'
         PassPattern = '00a47040_TEST PASS'
@@ -43446,7 +43446,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aecbf0'
-        Module = '_global'
+        Module = 'CCountedPointer<NParticleEngine::CPSCManager>'
         Source = '00/ae/CTCMapwho_OnDie_00aecbf0.cpp'
         TestSource = '00/ae/CTCMapwho_OnDie_00aecbf0_test.cpp'
         PassPattern = '00aecbf0_TEST PASS'
@@ -76139,7 +76139,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008631a0'
-        Module = '_global'
+        Module = 'CCreatureInteraction'
         Source = '00/86/CGuiControlTreePane_SortTreeRecursively_008631a0.cpp'
         TestSource = '00/86/CGuiControlTreePane_SortTreeRecursively_008631a0_test.cpp'
         PassPattern = 'PASS_008631a0'
@@ -93404,7 +93404,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00668e20'
-        Module = '_global'
+        Module = 'CCountedPointer<CCreatureInteraction>'
         Source = '00/66/CTCMapwho_OnDie_00668e20.cpp'
         TestSource = '00/66/CTCMapwho_OnDie_00668e20_test.cpp'
         PassPattern = 'PASS_00668e20'
@@ -105370,7 +105370,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a6c00'
-        Module = '_gapscan'
+        Module = 'CCountedPointer<CASoundManager>'
         Source = '00/9a/gapscan_sub009a6c00_009a6c00.cpp'
         TestSource = '00/9a/gapscan_sub009a6c00_009a6c00_test.cpp'
         PassPattern = 'PASS_009a6c00'
@@ -149568,7 +149568,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a72d0'
-        Module = 'CCountedPointer_009a6c00'
+        Module = 'CCountedPointer<CASoundManager>'
         Source = '00/9a/CCountedPointer009a6c00_Reset_009a72d0.cpp'
         TestSource = '00/9a/CCountedPointer009a6c00_Reset_009a72d0_test.cpp'
         PassPattern = '009a72d0_TEST PASS'
@@ -149722,7 +149722,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aecc30'
-        Module = 'CCountedPointer_00aecbf0'
+        Module = 'CCountedPointer<NParticleEngine::CPSCManager>'
         Source = '00/ae/CCountedPointer00aecbf0_Reset_00aecc30.cpp'
         TestSource = '00/ae/CCountedPointer00aecbf0_Reset_00aecc30_test.cpp'
         PassPattern = '00aecc30_TEST PASS'
@@ -149967,7 +149967,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048d8b0'
-        Module = 'CCountedPointer_0048d890'
+        Module = 'CCountedPointer<CHeroLogBook>'
         Source = '00/48/CCountedPointer0048d890_Reset_0048d8b0.cpp'
         TestSource = '00/48/CCountedPointer0048d890_Reset_0048d8b0_test.cpp'
         PassPattern = '0048d8b0_TEST PASS'
@@ -150065,7 +150065,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00669440'
-        Module = 'CCountedPointer_00668e20'
+        Module = 'CCountedPointer<CCreatureInteraction>'
         Source = '00/66/CCountedPointer00668e20_Reset_00669440.cpp'
         TestSource = '00/66/CCountedPointer00668e20_Reset_00669440_test.cpp'
         PassPattern = '00669440_TEST PASS'

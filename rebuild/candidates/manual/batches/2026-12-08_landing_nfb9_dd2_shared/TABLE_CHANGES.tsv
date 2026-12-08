@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?CTCMapwho_inner@@YIXPAVCTCMapwho@@@Z	00a46d90	00a47040	respelt to the FableWin spelling below
+add	??1CShared@C3DSkeletalMorphParameter@@QAE@XZ	00a46d90	00a47040	FableWin.pdb 0x0321F1F0 (one PDB set) ~CShared: 0x00A47040 now calls the destructor by its PDB spelling; 0x00A46D90's own self (?CMiniMapDisplay_ClearPrimitiveHandles@@YIXPAVCMiniMapDisplay@@@Z, made-up) is NAME_FIXES / T3 flatten1
+delete	?Destroy_00a47040@@YIXPAX@Z	00a47040	00a47060	respelt: 0x00A47060 now stores ?DeleteData@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@SIXPAX@Z = 0x00A47040's new self

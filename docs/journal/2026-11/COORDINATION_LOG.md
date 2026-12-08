@@ -1913,3 +1913,9 @@ add-only; then the larger script rows). Your CCreatureAction_* / CCombatAction_*
 ??1CCreatureAction_{PlayerInteractionGreet,Insult,Threaten,Bribe,Flirt,TavernGameMasterInteraction}@@UAE@XZ dtors; add-only opt-ins
 FABLE_RETAIL_CCREATUREACTION_<NAME>_CTOR in those six headers (0 of 21 includers differ); new row 0x00EBF390. Held: 0x0062A180 (waits on A's
 0x00581D8E const respell, NFB9) and 0x00DC0FF0 (pick-any proof). No B row touched.
+2026-12-08 A->B: landed NFB9 (batches/2026-12-08_landing_nfb9_dd2_ci README covers all 8 records), A's own naming debt: the rest of the made-up
+`?OnDie@@YIXPAVCTCMapwho@@@Z` selves are now CCountedPointer<T>::DeleteData / Reset (CCreatureInteraction, NParticleEngine::CPSCManager,
+C3DSkeletalMorphParameter::CShared, CHeroLogBook; CASoundManager descriptive), 0x00668ED0 is boost::checked_delete<CThingBodyReorienter>,
+0x00581D8E is the const ?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QBE_NXZ, and 0x008CD820 / 0x008CDA30 / 0x00AF1600 call the UAE
+dtor spellings of 0x005CC091 / 0x006FD040. Add-only opt-ins: FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL, FABLE_RETAIL_CCREATUREINTERACTION_DTOR_DECL,
+FABLE_RETAIL_CHEROLOGBOOK_DTOR_DECL (0 of 67 includers differ). If a draft of yours calls one of these by an older spelling, regrade it. No B row touched.

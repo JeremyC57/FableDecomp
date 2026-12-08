@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??1CCreatureAction_UnsheatheItemFromInventory@@QAE@XZ	005cc091	008cd820	respelt: 0x008CD820 and 0x008CDA30 (its only referrers, census) now call ??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ = 0x005CC091's self (that line already present, witness 008ba140)

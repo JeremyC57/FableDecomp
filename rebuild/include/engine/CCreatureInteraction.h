@@ -15,6 +15,11 @@ class CCreatureInteraction {
 public:
     const std::list<CThingCreatureBase*>& GetParticipants() const { return Participants; }
     ECreatureInteractionType GetType() const { return Type; }
+#ifdef FABLE_RETAIL_CCREATUREINTERACTION_DTOR_DECL
+    // NFB9 opt-in (rows 0x008631A0 / 0x00668E20 / 0x00669440): Ego_r.pdb 0x00831F10 / FableWin.pdb 0x02830940 ??1CCreatureInteraction@@QAE@XZ,
+    // out of line in retail at 0x008631A0 (`jmp` ~_List_base<CThingCreatureBase*> 0x006F09D0). Declaration only.
+    ~CCreatureInteraction();                                             // 0x008631A0
+#endif
 private:
     std::list<CThingCreatureBase*> Participants;                         // +0x00
     ECreatureInteractionType Type;                                       // +0x04

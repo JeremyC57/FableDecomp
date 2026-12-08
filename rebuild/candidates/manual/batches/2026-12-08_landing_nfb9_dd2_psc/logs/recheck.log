@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00aecbf0   RELOCATION_MATCH PASS   DeleteData
+00aecc30   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  00aecbf0 RELOCATION_MATCH CCountedPointer<NParticleEngine::CPSCManager>::?DeleteData@?$CCountedPointer@VCPSCManager@NParticleEngine@@@@SIXPAX@Z
+  00aecc30 RELOCATION_MATCH CCountedPointer<NParticleEngine::CPSCManager>::?Reset@?$CCountedPointer@VCPSCManager@NParticleEngine@@@@QAEXPAVCPSCManager@NParticleEngine@@@Z

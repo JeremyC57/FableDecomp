@@ -29,10 +29,9 @@ template<class T> class CArray { public:                              // retail 
             free(_M_start);
     }
 };
-class CSymbolMap { public:                                            // retail 36 bytes
-    unsigned char _body[0x24];
-    ~CSymbolMap();                                             // 0x006FD040
-};
+// CSymbolMap (NFB9 unsheathe2): the shared engine/CSymbolMap.h (CBaseClassNonCopyable base, virtual ~CSymbolMap 0x006FD040 =
+// ??1CSymbolMap@@UAE@XZ, sizeof 0x24); was a local 36-byte stand-in with a non-virtual destructor (binding ??1CSymbolMap@@QAE@XZ).
+#include "engine/CSymbolMap.h"
 namespace N_009d6490 { struct CBankFile {
     virtual ~CBankFile();                                      // 0x009D6490
     unsigned char _pad04[0x164 - 0x04];

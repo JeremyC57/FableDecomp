@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00a47040   WARN RELOC_NAME: ??1CShared@C3DSkeletalMorphParameter@@QAE@XZ -> 00a46d90 labelled 'CMiniMapDisplay::ClearPrimitiveHandles'
+00a47040   RELOCATION_MATCH PASS   DeleteData
+00a47060   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  00a47040 RELOCATION_MATCH CCountedPointer<C3DSkeletalMorphParameter::CShared>::?DeleteData@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@SIXPAX@Z
+  00a47060 RELOCATION_MATCH CCountedPointer<C3DSkeletalMorphParameter::CShared>::?Reset@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXPAVCShared@C3DSkeletalMorphParameter@@@Z

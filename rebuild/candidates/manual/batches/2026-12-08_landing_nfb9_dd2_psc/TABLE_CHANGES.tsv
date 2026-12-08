@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?CTCMapwho_Cleanup@@YIXPAVCTCMapwho@@@Z	00aeca80	00aecbf0	respelt: 0x00AECBF0 now calls the ~vector<pair<CCharString,CRegisteredPSCInfo> > Leaf of 0x00AECA80
+delete	?Destroy_00aecbf0@@YIXPAX@Z	00aecbf0	00aecc30	respelt: 0x00AECC30 now stores ?DeleteData@?$CCountedPointer@VCPSCManager@NParticleEngine@@@@SIXPAX@Z = 0x00AECBF0's new self

@@ -501,7 +501,6 @@ _FreeThing@4	00451b82	00453630
 ?Erase@CRetailTree_erase0047c6a0@@QAEXPAUnode@1@@Z	0047c6a0	0048d6e0
 ?DestroyRange@@YIXPAUSKeyedDefString@@0ABUSScalarTag@@@Z	0047c800	0048d7c0
 ?Erase@CRbTree_0048d7c0@@QAEXPAUSRbNodeBase@@@Z	0047c6a0	0048d7c0
-?Destroy_0048d890@@YIXPAX@Z	0048d890	0048d8b0
 ??9CWideString@@QBE_NPBG@Z	0099b150	0048db98
 ?GFVXToAX@@YIMM@Z	009e1e10	0048dbc3
 ?GFVYToAY@@YIMM@Z	009e1e40	0048dbc3
@@ -1751,8 +1750,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?UnsheatheWeapon@CThingCreatureBase@@IAEXJ_N@Z	006648d0	006649c0
 ?IsInMode@CTCCreatureModeQuery@@QBE_NJ@Z	00811340	00664c60
 ?GetPCombatTypeDef@CThingCreatureBase@@QBE?AV?$CDefPointer@$$CBVCCombatTypeDef@@@@XZ	00664d40	00666d10
-??1CTCMapwho@@QAE@XZ	00863790	00668ed0
-?Destroy_00668e20@@YIXPAX@Z	00668e20	00669440
 ?base_read@@YIXPAX@Z	00669b50	0066a1c0
 ??_7CCombatAction_GenericResponseToDrain@@6B@	0125b024	0066a690
 ?free_this@CThingCreatureBase@@QAEXXZ	004c73b0	0066a6f0
@@ -3690,7 +3687,6 @@ __imp__GetForegroundWindow@0	01440378	009a57b0
 ?NotifyFocus@FocusSink@@QAEX_N@Z	009f4e20	009a5a30
 ?UpdateActive@CSystemManager@@QAEXXZ	009a6370	009a6460
 ?Destroy_009a6b90@@YIXPAX@Z	009a6b90	009a6ee0
-?Destroy_009a6c00@@YIXPAX@Z	009a6c00	009a72d0
 ??_7CSystemManager@@6B@	0129affc	009a7440
 ?g_retailBankMagic@@3QBEB	0129b004	009a7720
 ?g_emptyString@@3QBDB	0129aaf4	009d4f90
@@ -4100,7 +4096,6 @@ __TI1?AUCFibreException@@	013692f8	00a44740
 ??_7C3DSkeletalMorphParameter@@6B@	0129d490	00a44d80
 ??_7C3DSkeletalMorph@@6B@	0129d498	00a44e80
 ??4CBoneMorphArray@@QAEAAU0@ABU0@@Z	00a46790	00a454f0
-?Destroy_00a47040@@YIXPAX@Z	00a47040	00a47060
 ??_7CNavigatorBase@@6B@	0129d4a4	00a47110
 ?DeleteData@?$CCountedPointer@VCSpeechFrame@@@@SIXPAX@Z	00a4a910	00a4ab60
 ?CalculateMemoryAllocatedByPool@CSimpleMemoryPool@@QBEKXZ	00a5c5e0	00a4c1c0
@@ -4403,7 +4398,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?GetParticleStats@CParticleEmitter@NParticleEngine@@QAEXPAUCParticleStats@@@Z	00aed290	00aeb000
 ?clear@list_T_00aec9d0@std@@QAEXXZ	00aec840	00aec9d0
 ?DeleteData@?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@SIXPAX@Z	00aeca50	00aecac0
-?Destroy_00aecbf0@@YIXPAX@Z	00aecbf0	00aecc30
 ?GetSystemCost@CParticleSystem@@QAEXPAUCParticleSystemCost@@@Z	00af3dc0	00aed020
 ?CSplineSeg_GetLen@@YIMPAUCSplineSeg@@@Z	00af3ee0	00aed050
 ?GetDecalCount@CDecalThing@@QAIHXZ	00af3f30	00aed1b0
@@ -4415,7 +4409,7 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??0CParticleEmitter@@QAE@XZ	00af0380	00af0650
 ?DatabaseCopy@CParticleEmitter@@QAEXABU1@@Z	00aeefe0	00af0650
 ??1CBankSecondaryBase@@UAE@XZ	009fc690	00af1600
-??1CSymbolMap@@QAE@XZ	006fd040	00af1600
+??1CSymbolMap@@QAE@XZ	006fd040	006f9be0
 ??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@	0129f380	00af1600
 ??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@	0129f380	00af1670
 ?SetMaximumMemory@CResourceList@@QAEXK@Z	009fc520	00af1670
@@ -6590,7 +6584,6 @@ _strncpy	00bfe9c2	00403b10
 ?__uninitialized_copy@@YIPAUSCameraTagEntry@@PAU1@00ABU__false_type@@@Z	004cfa10	004d1360
 ?__uninitialized_fill_n@@YIPAUSCameraTagEntry@@PAU1@KABU1@ABU__false_type@@@Z	004cfa70	004d1360
 ?erase@CChangeTextList@CStatBar@NPlayerGui@@QAE?AUiterator@23@U423@@Z	00655a52	00646b12
-??1CCreatureAction_UnsheatheItemFromInventory@@QAE@XZ	005cc091	008cd820
 ?CleanUpEffects@CTCBattleCharge@@QAEXXZ	007a74a0	007a7bf0
 ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ	007ee540	007eacb0
 __imp__GetCommandLineW@0	0143fd74	009a5340
@@ -12773,7 +12766,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Write3DVector@CDataOutputStream@@QAEXABVC3DVector@@@Z	00993fd0	004859ad
 ?GetDef@CGameDefinitionManager@@QAE_NJPAV?$CDefPointer@VCPlayerDef@@@@@Z	0044ba90	0048a210
 ??$?R$$CBVCThingVillage@@@CThingCompare_Nearest@@QBEPBVCThingVillage@@PBV1@0@Z	0048b220	0048cbd0
-?CTCMapwho_helper@@YIXPAVCTCMapwho@@@Z	0048d7c0	0048d890
 ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	00438010	0048f1f4
 ?_Push_heap@@YIXPAVCWideString@@JJV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497060	00497160
 ?__adjust_heap@@YIXPAVCWideString@@HHV1@VCCaseInsensitiveStringCompare@NGameComponentHelpers@@@Z	00497160	00497350
@@ -13314,7 +13306,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??RCOpinionDeedFilter_IsCrimeToRunAndFindAGuard@@QBE_NABVCOpinionDeed@@@Z	00681750	006610c7
 ?GetWorld@CThingCreatureBase@@QAEPAVCWorld@@XZ	004c7ab0	00693030
 ??0CCreatureInteraction@@QAE@W4ECreatureInteractionType@@AAVCThingCreatureBase@@@Z	00863200	00662970
-?Reset@CInteractionPointer@@QAEXPAVCCreatureInteraction@@@Z	00669440	00662970
 ?RemoveParticipant@CCreatureInteraction@@QAEXAAVCThingCreatureBase@@@Z	008631b0	006629b0
 ??0CThingBodyReorienter@@QAE@PAVCThingCreatureBase@@@Z	00863750	00663490
 ??$GetDef@VCHeroAbilityDef@@@CDefinitionManager@@QAE_NJPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@Z	0043ffa0	00665510
@@ -14308,7 +14299,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??$_Push_heap@VC3DSkeletalBoneMorph@@P6I_NABV1@0@Z@@YIXPAVC3DSkeletalBoneMorph@@HHV0@P6I_NABV0@2@Z@Z	00a45bc0	00a46040
 ?__adjust_heap@@YIXPAVC3DSkeletalBoneMorph@@JJV1@P6I_NABV1@2@Z@Z	00a46040	00a462a0
 ?__pop_heap@@YIXPAVC3DSkeletalBoneMorph@@00V1@P6I_NABV1@2@ZPAJ@Z	00a462a0	00a466f0
-?CTCMapwho_inner@@YIXPAVCTCMapwho@@@Z	00a46d90	00a47040
 ??0CClass@@QAE@AAVCClassFactory@@K_N@Z	00a372d0	00a47110
 ??0CSteeringAgent@@QAE@PBVCNavigatorExternalInterface@@_N@Z	00a1c700	00a47110
 ?_M_fill_insert@?$CArray@VCComplexNumber@@@@QAEXPAVCComplexNumber@@KABV2@@Z	00a4a3d0	00a49240
@@ -14448,7 +14438,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?IsVisible@CParticleEmitter@NParticleEngine@@QAE_NMPBVCEnginePrimitivePrepareInfo@@@Z	00aed2f0	00aeb2d0
 ?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z	00aee240	00aeb4a0
 ??$FindString@PAVCCharString@@V1@USRandomAccessIteratorTag@@@@YIPAVCCharString@@PAV0@0ABV0@ABUSRandomAccessIteratorTag@@@Z	004b8e40	00aebc90
-?CTCMapwho_Cleanup@@YIXPAVCTCMapwho@@@Z	00aeca80	00aecbf0
 ?ClearAllParticles@CParticleSystem@@QAEXABVCEnginePrimitiveHandle@@@Z	00af58a0	00aed140
 ?ClearAllDecals@CParticleSystem@@QAEXABVCEnginePrimitiveHandle@@@Z	00af58d0	00aed1e0
 ?GetBoundingSphereWorldSpace@CParticleSystem@NParticleEngine@@QAE_NPAVC3DBoundingSphere@@MPAUCParticleUpdateParameters@2@@Z	00af3fb0	00aed2f0
@@ -42054,3 +42043,12 @@ _fprintf	00bfedf4	00a15890
 ??1CParticleEmitterDatabase@NParticleEngine@@QAE@XZ	00aecb80	00aecca0
 ?DrawStatBox@CStatBar@NPlayerGui@@KIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N44@Z	00645853	00646a46
 ?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N@Z	00646a46	005ea400
+??1CHeroLogBook@@QAE@XZ	0048d7c0	0048d890
+??1CShared@C3DSkeletalMorphParameter@@QAE@XZ	00a46d90	00a47040
+?DeleteData@?$CCountedPointer@VCCreatureInteraction@@@@SIXPAX@Z	00668e20	00669440
+?Reset@?$CCountedPointer@VCCreatureInteraction@@@@QAEXPAVCCreatureInteraction@@@Z	00669440	00662970
+??1CCreatureInteraction@@QAE@XZ	008631a0	00668e20
+?DeleteData@?$CCountedPointer@VCHeroLogBook@@@@SIXPAX@Z	0048d890	0048d8b0
+?DeleteData@?$CCountedPointer@VCPSCManager@NParticleEngine@@@@SIXPAX@Z	00aecbf0	00aecc30
+?DeleteData@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@SIXPAX@Z	00a47040	00a47060
+?DeleteData@?$CCountedPointer@VCASoundManager@@@@SIXPAX@Z	009a6c00	009a72d0

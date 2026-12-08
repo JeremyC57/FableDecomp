@@ -1,0 +1,7 @@
+addr       parity           behav  name
+009a6c00   MATCH            PASS   DeleteData
+009a72d0   RELOCATION_MATCH PASS   Reset
+
+WINS: 2
+  009a6c00 MATCH CCountedPointer<CASoundManager>::?DeleteData@?$CCountedPointer@VCASoundManager@@@@SIXPAX@Z
+  009a72d0 RELOCATION_MATCH CCountedPointer<CASoundManager>::?Reset@?$CCountedPointer@VCASoundManager@@@@QAEXPAVCASoundManager@@@Z

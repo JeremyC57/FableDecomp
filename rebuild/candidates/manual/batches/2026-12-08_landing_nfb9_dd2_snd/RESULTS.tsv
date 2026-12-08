@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+009a6c00	ACCEPT	@DeleteIfSet@4	?DeleteData@?$CCountedPointer@VCASoundManager@@@@SIXPAX@Z	self respell (DESCRIPTIVE: no PDB; T proven polymorphic slot-0 delete, CASoundManager by retail RTTI + the landed CSystemManager +0x7C member; not an ICF fold: single reference, from 0x009A72D0) onto engine/CCountedPointer.h + engine/CASoundManager.h (no header change); HEAD test kept
+009a72d0	ACCEPT	?Reset@CCountedPointer_009a6c00@@QAEXPAX@Z	?Reset@?$CCountedPointer@VCASoundManager@@@@QAEXPAVCASoundManager@@@Z	binder of 0x009A6C00, self respell (DESCRIPTIVE) off the local count-block stand-in onto engine/CCountedPointer.h (Reset recipe); binder 0x009A6610 keeps its CPSound wrapper (HELD); HEAD test kept
