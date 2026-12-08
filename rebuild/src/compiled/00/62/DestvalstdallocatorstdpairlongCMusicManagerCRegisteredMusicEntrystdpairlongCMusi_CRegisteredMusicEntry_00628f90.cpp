@@ -1,31 +1,28 @@
-// Leaf: DestroyMembers
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00628F90, 22 bytes. Catalog name: std::_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>.
-// True shape: the body is a CCreatureActionBase-derived action's destructor, not a pair destroy --
-// it destroys the derived class's one CIntelligentPointer member at +0xa8
-// (CBaseIntelligentPointer::~CBaseIntelligentPointer @ 0x00A01C10), then tail-calls the base
-// CCreatureActionBase::~CCreatureActionBase @ 0x00693EF0 (that body stores vtable 0x01259D24, whose
-// RTTI is .?AVCCreatureActionBase@@). Retail CCreatureActionBase is 0xa8 bytes (PDB 0xb4, GOTCHAS
-// wave 25), so the engine header's PDB layout is not used for the base. __thiscall, this = ecx.
-#define CCreatureActionBase CCreatureActionBasePdb
-#include "engine/CCreatureActionBase.h"
-#undef CCreatureActionBase
-
-class CCreatureActionBase { public:                    // retail 0xa8 bytes
-    unsigned char _base[0xa8 - 4];
-    virtual ~CCreatureActionBase();                     // 0x00693EF0
-};
-class CBaseObject;
-class CBaseObjectPointer;
+// CCreatureAction_PlayerInteractionFlirt::~CCreatureAction_PlayerInteractionFlirt() -- compiler-generated destructor: PTarget (the CIntelligentPointer<CThing> at +0xA8, ~CBaseIntelligentPointer), then ~CCreatureActionBase by tail jump
+// Leaf: ??1CCreatureAction_PlayerInteractionFlirt@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00628F90, 22 bytes: `push esi ; mov esi,ecx ; lea ecx,[esi+0A8h] ; call 0x00A01C10 ; mov ecx,esi ;
+//   pop esi ; jmp 0x00693EF0`.
+// Identity: CWorld::EAControlledCreaturePlayerInteraction 0x0062A180 builds a CCreatureAction_PlayerInteractionFlirt temporary through its constructor 0x0062DE60
+//   (landed; Ego_r + FableWin ??0CCreatureAction_PlayerInteractionFlirt@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z; it stores the class's vftable 0x01259794),
+//   hands it to CThingCreatureBase::SetCurrentAction 0x006644F0 and then calls this body on the same object (call at 0x0062A720).
+//   FableWin.pdb names ??1CCreatureAction_PlayerInteractionFlirt@@UAE@XZ; Ego_r.pdb and FableWin.pdb type records both mark the destructor `public virtual compiler-generated`
+//   (one PDB name set, noted). Was ?DestroyMembers@CCreatureAction_00628f90@@QAEXXZ (made-up); the catalog label `_Dest_val<...CMusicManager::CRegisteredMusicEntry...>` is propagated across
+//   byte-identical action destructors.
+// Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10 (PTarget's implicit ~CIntelligentPointer<CThing> inlines to it),
+//   CCreatureActionBase::~CCreatureActionBase 0x00693EF0.
+// Layout: engine/CCreatureAction_PlayerInteractionFlirt.h FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONFLIRT_VIRTUAL_MODEL (retail CCreatureActionBase 0xA8, PTarget +0xA8, sizeof 0xB0), with the opt-in
+//   FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONFLIRT_CTOR (the user constructor; PTarget typed as its CIntelligentPointer<CThing>).
+// Emission: an implicit destructor is emitted where a translation unit destroys the object by name; the TU harness below destroys a local
+//   action by name as the retail caller does after SetCurrentAction (the landed 0x00628EE0 form). It is not a retail function.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-struct CCreatureAction_00628f90 : CCreatureActionBase {
-    CBaseIntelligentPointer Pointer;            // +0xa8
-    void DestroyMembers();
-};
+#define FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONFLIRT_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONFLIRT_CTOR
+#include "engine/CCreatureAction_PlayerInteractionFlirt.h"
 
-void CCreatureAction_00628f90::DestroyMembers()
+// TU harness (not a retail function): a local action destroyed by name, as the retail caller 0x0062A180 destroys its temporary.
+void TUHarness_PlayerInteractionFlirt(CThingCreatureBase& owner, CThing* target)
 {
-    Pointer.CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    this->CCreatureActionBase::~CCreatureActionBase();
+    CCreatureAction_PlayerInteractionFlirt action(owner, target);
 }

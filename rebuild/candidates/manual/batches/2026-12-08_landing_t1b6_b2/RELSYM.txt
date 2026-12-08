@@ -1,0 +1,18 @@
+00ebf390 STR ??_C@_0BG@ECKLAAPG@OakvaleMemorialGarden 012c4824
+00ebf390 0099ebf0 bound noleaf pdb=egor+fw ??0CCharString@@QAE@PBDJ@Z
+00ebf390 0099eae0 bound leaf pdb=egor+fw ??1CCharString@@QAE@XZ
+00ebf390 00cb7940 bound noleaf pdb=egor+fw ?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+00ebf390 STR ??_C@_0BE@LLFEOHNB@SecretWhisperingMan?$ 012f0fd0
+00ebf390 0143e8e0 bound noleaf pdb=NONE ?NullCoord@CScriptThing@@1VC3DVector@@A
+00ebf390 STR ??_C@_0BH@ILDHBIBN@SecretWhisperingFrien 012f0fb0
+00ebf390 0143e8f8 bound noleaf pdb=NONE ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+00ebf390 STR ??_C@_0BB@PABDMMLB@SCRIPT_NAME_HERO?$AA@ 0125d1c8
+00ebf390 004ab130 bound leaf pdb=egor+fw ?IsAlive@CScriptThing@@UBE_NXZ
+00ebf390 00cbe45c bound leaf pdb=egor+fw ?IsDistanceFromThingToPositionOver@@YI_NABVCScriptThing@@ABVC3DVector@@M@Z
+00ebf390 00cbe4b7 bound leaf pdb=egor+fw ?IsDistanceFromThingToPositionUnder@@YI_NABVCScriptThing@@ABVC3DVector@@M@Z
+00ebf390 01238c8c bound noleaf pdb=NONE ??_7CScriptThing@@6B@
+00ebf390 00bfe9bc bound noleaf pdb=NONE ??3@YAXPAX@Z
+00ebf390 0099a2e0 bound leaf pdb=egor+fw ??1CBaseClass@@UAE@XZ
+00ebf390 00cd4470 bound noleaf pdb=egor+fw ??1CTimer@@QAE@XZ
+00ebf390 004aa840 bound leaf pdb=egor+fw ??1CScriptThing@@UAE@XZ
+00ebf390 DEFINED_EXTRA 17 ??0C3DVector@@QAE@ABV0@@Z ??0CTimer@@QAE@XZ ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ ??1CScriptThing@@UAE@XZ ??1CTimer@@QAE@XZ ??4CTimer@@QAEAAV0@J@Z

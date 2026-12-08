@@ -11251,5 +11251,5 @@ line	tag	address	correct_symbol	status	other_spellings
 14389	acctB_b12b6	006b9d90	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	closed	
 14391	acctB_b12b7	006baa70	?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z	closed	
 14392	acctB_b12b7	007720d0	?Drift@@YIMMMM@Z	closed	
-14393	acctB_b12b8	0048e0a2	?DrawBox@CSubtitleRenderer@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z	partial	?DrawBox@@YIXPAVCEnginePrimitivePrepareInfo@@PAUCRetailHandleVector@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z
+14393	acctB_b12b8	0048e0a2	?DrawBox@CSubtitleRenderer@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z	closed	
 14396	acctB_b12a7	006bb2f0	?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z	closed	

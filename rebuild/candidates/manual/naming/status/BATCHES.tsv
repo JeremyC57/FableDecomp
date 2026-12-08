@@ -419,7 +419,6 @@ T1	other	CSpecialAbilitiesPhysicalShieldDef	2	2	engine/CSpecialAbilitiesPhysical
 T1	other	CSplinePosParamData	2	2		00b20ba0 00b20d30
 T1	other	CSplineRandomOffsetData	2	3		00b20630 00b206b0
 T1	other	CSprite	2	2	engine/CSprite.h	0041ab00 0041ab40
-T1	other	CStatBar	2	2		00646a46 0065431d
 T1	other	CSurface	2	2	engine/CSurface.h	009f32a0 0122f84c
 T1	other	CSuspendableProcessMicrothread	2	3	engine/CSuspendableProcessMicrothread.h	00a44620 00a446a0
 T1	other	CTBaseSingletonNoDefaultAlloc	2	18	engine/CTBaseSingletonNoDefaultAlloc.h	013b8790 013caa28
@@ -647,9 +646,9 @@ T1	other	CSpecialAbilitiesBulletTimeDef	1	1	engine/CSpecialAbilitiesBulletTimeDe
 T1	other	CSpecialAbilitiesDivineWrathDef	1	1	engine/CSpecialAbilitiesDivineWrathDef.h	00458111
 T1	other	CSphere	1	1	engine/CSphere.h	00a58b50
 T1	other	CStackEntry	1	1		01277ff0
+T1	other	CStatBar	1	1		0065431d
 T1	other	CStringParser	1	1	engine/CStringParser.h	009ba790
 T1	other	CSubComponentBase	1	1		012758f4
-T1	other	CSubtitleRenderer	1	1	engine/CSubtitleRenderer.h	0048e0a2
 T1	other	CSystemRegistry	1	2	engine/CSystemRegistry.h	013bca28
 T1	other	CTCAvoidRegionExit	1	1	engine/CTCAvoidRegionExit.h	007e9250
 T1	other	CTCBattleCharge	1	1	engine/CTCBattleCharge.h	007a73f0
@@ -1493,7 +1492,6 @@ T3	other	CFrontEndManager	1	1	engine/CFrontEndManager.h	00594fdb
 T3	other	CFrontEndScreen	1	2	engine/CFrontEndScreen.h	0054e580
 T3	other	CGameEvent	1	1	engine/CGameEvent.h	009f1870
 T3	other	CGameScriptThing	1	2	engine/CGameScriptThing.h	008cffe0
-T3	other	CGameTimeManager	1	1	engine/CGameTimeManager.h	006bb2f0
 T3	other	CGraphicHeader	1	1		009fd1e0
 T3	other	CHeroAbilityStatPackage	1	2	engine/CHeroAbilityStatPackage.h	00451763
 T3	other	CHeroMarriageInfo	1	1	engine/CHeroMarriageInfo.h	0057a3a2
@@ -2468,11 +2466,6 @@ T3	standin	CCountedRecord_00a170a0	1	1		00a170a0
 T3	standin	CCountedSection_00c5d700	1	1		00c5d700
 T3	standin	CCoverMember_00c42d60	1	2		00c44250
 T3	standin	CCreatureActionHeroJump_00c08a80	1	1		01210a36
-T3	standin	CCreatureAction_00628f30	1	1		00628f30
-T3	standin	CCreatureAction_00628f50	1	1		00628f50
-T3	standin	CCreatureAction_00628f70	1	1		00628f70
-T3	standin	CCreatureAction_00628f90	1	1		00628f90
-T3	standin	CCreatureAction_00628fb0	1	1		00628fb0
 T3	standin	CCreatureAction_00629000	1	1		00629000
 T3	standin	CCreatureAction_007e7fa0	1	1		007e7fa0
 T3	standin	CCreatureAction_007eaf00	1	1		007eaf00
@@ -4913,7 +4906,6 @@ T3	-	CSpellContainerList	1	2		01247598
 T3	-	CSplineData_00b20b60	1	2		00b20b60
 T3	-	CSpriteInitialiseView	1	5		0041a8d0
 T3	-	CStackOwner_00c287e0	1	2		012b4098
-T3	-	CStatBar	1	2		00645853
 T3	-	CStateStackOwner_00771510	1	2		00771510
 T3	-	CStereoWidener	1	2		00c547d0
 T3	-	CStreamCursor_00c62320	1	2		00c62320

@@ -1735,6 +1735,12 @@ address	set	witnessed_by_other_row	symbol
 00625730	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EStateChangeType@NUISystem@@@@QAEXAAVCMemoryDataInputStream@@AAW4EStateChangeType@NUISystem@@@Z
 00628e80	fablewin	n	?GetUHUGE@CGameEventDataPackage@@QAE_KXZ
 00628ee0	fablewin	y	??1CCreatureAction_GiveItemToThing@@UAE@XZ
+00628f10	fablewin	n	??1CCreatureAction_PlayerInteractionGreet@@UAE@XZ
+00628f30	fablewin	n	??1CCreatureAction_PlayerInteractionInsult@@UAE@XZ
+00628f50	fablewin	n	??1CCreatureAction_PlayerInteractionThreaten@@UAE@XZ
+00628f70	fablewin	n	??1CCreatureAction_PlayerInteractionBribe@@UAE@XZ
+00628f90	fablewin	n	??1CCreatureAction_PlayerInteractionFlirt@@UAE@XZ
+00628fb0	fablewin	n	??1CCreatureAction_TavernGameMasterInteraction@@UAE@XZ
 006290e0	fablewin	y	??1CCreatureAction_UseObject@@UAE@XZ
 0062d7b0	fablewin	y	?PerformAction@CCreatureAction_StartSneaking@@UAEXXZ
 0062d7c0	fablewin	y	?IsPreventingNormalMovement@CCreatureAction_StartSneaking@@UBE_NXZ

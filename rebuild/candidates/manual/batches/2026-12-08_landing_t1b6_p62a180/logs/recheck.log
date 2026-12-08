@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00628f10   RELOCATION_MATCH PASS   ~CCreatureAction_PlayerInteractionGreet
+00628f30   RELOCATION_MATCH PASS   ~CCreatureAction_PlayerInteractionInsult
+00628f50   RELOCATION_MATCH PASS   ~CCreatureAction_PlayerInteractionThreaten
+00628f70   RELOCATION_MATCH PASS   ~CCreatureAction_PlayerInteractionBribe
+00628f90   RELOCATION_MATCH PASS   ~CCreatureAction_PlayerInteractionFlirt
+00628fb0   RELOCATION_MATCH PASS   ~CCreatureAction_TavernGameMasterInteraction
+
+WINS: 6
+  00628f10 RELOCATION_MATCH CCreatureAction_PlayerInteractionGreet::??1CCreatureAction_PlayerInteractionGreet@@UAE@XZ
+  00628f30 RELOCATION_MATCH CCreatureAction_PlayerInteractionInsult::??1CCreatureAction_PlayerInteractionInsult@@UAE@XZ
+  00628f50 RELOCATION_MATCH CCreatureAction_PlayerInteractionThreaten::??1CCreatureAction_PlayerInteractionThreaten@@UAE@XZ
+  00628f70 RELOCATION_MATCH CCreatureAction_PlayerInteractionBribe::??1CCreatureAction_PlayerInteractionBribe@@UAE@XZ
+  00628f90 RELOCATION_MATCH CCreatureAction_PlayerInteractionFlirt::??1CCreatureAction_PlayerInteractionFlirt@@UAE@XZ
+  00628fb0 RELOCATION_MATCH CCreatureAction_TavernGameMasterInteraction::??1CCreatureAction_TavernGameMasterInteraction@@UAE@XZ

@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00ebf390	NScript::CV_ParanoidWhispersScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS, EQ 1902/1902, no WARN; pk_all 9 EQ / 7 NOADDR / 0 NEQ; relsym: every callee bound (0 table lines)	none changed (engine/CV_ParanoidWhispersScript.h, CGameScriptInterfaceBase.h, CTimer.h, EHeroAbility.h, TRetVoid.h as they are)

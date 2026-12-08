@@ -16,6 +16,16 @@
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_BASE_OBJECT, FABLE_RETAIL_CCREATUREACTIONBASE.
 #include "engine/CCreatureActionBase.h"
 class CCreatureActionBase;
+#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONFLIRT_CTOR
+// Opt-in (agent T1B6, 2026-12-08; ruling R-T1B5-1): the user constructor, Ego_r.pdb + FableWin.pdb
+// ??0CCreatureAction_PlayerInteractionFlirt@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z (public; landed 0x0062DE60), and PTarget typed as the
+// CIntelligentPointer<CThing> the flat line names (same offset and size), so that the destructor Ego_r.pdb and FableWin.pdb both
+// mark `public virtual compiler-generated` (none declared here) destroys it: FableWin ??1CCreatureAction_PlayerInteractionFlirt@@UAE@XZ, out of line at 0x00628F90.
+// Needs (defined by the including row, above its first #include): FABLE_RETAIL_CINTELLIGENTPOINTER.
+#include "engine/CIntelligentPointer.h"
+class CThing;
+class CThingCreatureBase;
+#endif
 #pragma pack(push, 1)
 class CCreatureAction_PlayerInteractionFlirt : public CCreatureActionBase {
 public:
@@ -24,11 +34,16 @@ public:
     virtual bool IsToHaveEmptyHands() const;                              // slot 36 0x0062DEF0 ?IsToHaveEmptyHands@CCreatureAction_PlayerInteractionFlirt@@UBE_NXZ
     virtual bool IsToReplaceItemIfRemoved() const;                        // slot 37 0x0062DF00 ?IsToReplaceItemIfRemoved@CCreatureAction_PlayerInteractionFlirt@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONFLIRT_CTOR
+    CCreatureAction_PlayerInteractionFlirt(CThingCreatureBase& owner, CThing* target); // 0x0062DE60
+    CIntelligentPointer<CThing> PTarget;                     // +0xa8
+#else
     unsigned char PTarget[0x8];                              // +0xa8 CIntelligentPointer<CThing>
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_PlayerInteractionFlirt) == 0xb0);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PlayerInteractionFlirt, PTarget) == 0xa8);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_PlayerInteractionFlirt) == 0xb0);
+FABLE_STATIC_ASSERT_AT(31, offsetof(CCreatureAction_PlayerInteractionFlirt, PTarget) == 0xa8);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_PlayerInteractionFlirt {

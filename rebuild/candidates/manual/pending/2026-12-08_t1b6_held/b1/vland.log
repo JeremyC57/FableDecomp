@@ -1,0 +1,11 @@
+addr       parity           behav  name
+0062a180   WARN RELOC_NAME: ??1CCreatureAction_TavernGameMasterInteraction@@UAE@XZ -> 00628fb0 labelled '_global::Dtor_CCreatureActionBaseBase_00628fb0'
+0062a180   WARN RELOC_NAME: ??1CCreatureAction_PlayerInteractionGreet@@UAE@XZ -> 00628f10 labelled '_global::Dtor_CCreatureActionBaseBase_00628f10'
+0062a180   WARN RELOC_NAME: ??1CCreatureAction_PlayerInteractionInsult@@UAE@XZ -> 00628f30 labelled '_global::Dtor_CCreatureActionBaseBase_00628f30'
+0062a180   WARN RELOC_NAME: ??1CCreatureAction_PlayerInteractionThreaten@@UAE@XZ -> 00628f50 labelled '_global::Dtor_CCreatureActionBaseBase_00628f50'
+0062a180   WARN RELOC_NAME: ??1CCreatureAction_PlayerInteractionBribe@@UAE@XZ -> 00628f70 labelled '_global::Dtor_CCreatureActionBaseBase_00628f70'
+0062a180   WARN RELOC_NAME: ??1CCreatureAction_PlayerInteractionFlirt@@UAE@XZ -> 00628f90 labelled '_global::Dtor_CCreatureActionBaseBase_00628f90'
+0062a180   RELOCATION_MATCH PASS   EAControlledCreaturePlayerInteraction
+
+WINS: 1
+  0062a180 RELOCATION_MATCH CWorld::?EAControlledCreaturePlayerInteraction@CWorld@@QAEXPBVCGameEvent@@@Z

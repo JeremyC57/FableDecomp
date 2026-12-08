@@ -6562,11 +6562,11 @@ address	symbol	status	leaf_given
 00625ed0	?GlobalUpdate@CTCQuickAccessMenu@@UAEX_N@Z	RELOCATION_MATCH	?GlobalUpdate@CTCQuickAccessMenu@@UAEX_N@Z
 006285f0	?GetClassTypeName@CTCQuickAccessMenu@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCQuickAccessMenu@@UBE?AVCCharString@@XZ
 00628610	?ScalarDeletingDestructor@CTCQuickAccessMenu@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00628f30	?DestroyMembers@CCreatureAction_00628f30@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
-00628f50	?DestroyMembers@CCreatureAction_00628f50@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
-00628f70	?DestroyMembers@CCreatureAction_00628f70@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
-00628f90	?DestroyMembers@CCreatureAction_00628f90@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
-00628fb0	?DestroyMembers@CCreatureAction_00628fb0@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
+00628f30	??1CCreatureAction_PlayerInteractionInsult@@UAE@XZ	RELOCATION_MATCH	??1CCreatureAction_PlayerInteractionInsult@@UAE@XZ
+00628f50	??1CCreatureAction_PlayerInteractionThreaten@@UAE@XZ	RELOCATION_MATCH	??1CCreatureAction_PlayerInteractionThreaten@@UAE@XZ
+00628f70	??1CCreatureAction_PlayerInteractionBribe@@UAE@XZ	RELOCATION_MATCH	??1CCreatureAction_PlayerInteractionBribe@@UAE@XZ
+00628f90	??1CCreatureAction_PlayerInteractionFlirt@@UAE@XZ	RELOCATION_MATCH	??1CCreatureAction_PlayerInteractionFlirt@@UAE@XZ
+00628fb0	??1CCreatureAction_TavernGameMasterInteraction@@UAE@XZ	RELOCATION_MATCH	??1CCreatureAction_TavernGameMasterInteraction@@UAE@XZ
 00629000	?DestroyMembers@CCreatureAction_00629000@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 00629020	??1CAggregate_00629020@@QAE@XZ	RELOCATION_MATCH	??1CAggregate_00629020@
 00629060	??1CAggregate_00629060@@QAE@XZ	RELOCATION_MATCH	??1CCreatureAction_ActivateQuest@
@@ -29599,3 +29599,5 @@ address	symbol	status	leaf_given
 007f2360	??1CLightningBranch@CTCLightningNode@@QAE@XZ	RELOCATION_MATCH	??1CLightningBranch@CTCLightningNode@@QAE@XZ
 00c2d5e0	?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z	RELOCATION_MATCH	?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z
 00646a46	?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N@Z	RELOCATION_MATCH	?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N@Z
+00628f10	??1CCreatureAction_PlayerInteractionGreet@@UAE@XZ	RELOCATION_MATCH	??1CCreatureAction_PlayerInteractionGreet@@UAE@XZ
+00ebf390	?WatchForAngryTraders@CV_ParanoidWhispersScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForAngryTraders@CV_ParanoidWhispersScript@NScript@@QAEXXZ

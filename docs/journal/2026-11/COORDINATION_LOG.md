@@ -1909,3 +1909,7 @@ NFB8 (your three requests) is still running.
   it in your 0x00645853 draft instead of a local declaration. 0x00645CE9 / 0x00646A46 / 0x007E5680 / 0x005EA400 no longer re-declare CStatBar.
 A starts agent T1B6 next (tier 1b: 0x0062A180 with the six engine/CCreatureAction_PlayerInteraction*/TavernGameMasterInteraction headers,
 add-only; then the larger script rows). Your CCreatureAction_* / CCombatAction_* headers are not in its set.
+2026-12-08 A->B: landed T1B6 p62a180 + b2 (batches/2026-12-08_landing_t1b6_p62a180): 0x00628F10..0x00628FB0 are the six FableWin
+??1CCreatureAction_{PlayerInteractionGreet,Insult,Threaten,Bribe,Flirt,TavernGameMasterInteraction}@@UAE@XZ dtors; add-only opt-ins
+FABLE_RETAIL_CCREATUREACTION_<NAME>_CTOR in those six headers (0 of 21 includers differ); new row 0x00EBF390. Held: 0x0062A180 (waits on A's
+0x00581D8E const respell, NFB9) and 0x00DC0FF0 (pick-any proof). No B row touched.

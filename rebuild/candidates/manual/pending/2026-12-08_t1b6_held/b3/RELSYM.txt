@@ -1,0 +1,35 @@
+00dc0ff0 00cb7940 bound noleaf pdb=egor+fw ?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+00dc0ff0 STR ??_C@_0BH@EPPPLDJO@BanditCampPathEntranc 012c83d0
+00dc0ff0 0099ebf0 bound noleaf pdb=egor+fw ??0CCharString@@QAE@PBDJ@Z
+00dc0ff0 0099eae0 bound leaf pdb=egor+fw ??1CCharString@@QAE@XZ
+00dc0ff0 STR ??_C@_0BG@FJCNFGIP@OakValeBanditRaidGate 012c9e28
+00dc0ff0 00cbe2ff bound leaf pdb=egor+fw ?IsDistanceBetweenThingsUnder@@YI_NABVCScriptThing@@0M@Z
+00dc0ff0 01238c8c bound noleaf pdb=NONE ??_7CScriptThing@@6B@
+00dc0ff0 00bfe9bc bound noleaf pdb=NONE ??3@YAXPAX@Z
+00dc0ff0 0099a2e0 bound leaf pdb=egor+fw ??1CBaseClass@@UAE@XZ
+00dc0ff0 0099a380 bound leaf pdb=egor+fw ??0CBaseObject@@IAE@XZ
+00dc0ff0 0127094c bound noleaf pdb=NONE ??_7CScriptGameResourceObjectScriptedThingBase@@6B@
+00dc0ff0 00cd23b9 bound leaf pdb=fw ?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
+00dc0ff0 00cd2770 bound leaf pdb=egor+fw ?Release@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+00dc0ff0 00bfea0e bound noleaf pdb=NONE _malloc
+00dc0ff0 STR ??_C@_04OFENBKHB@HERO?$AA@ 01255174
+00dc0ff0 00cd3d2e bound leaf pdb=egor+fw ??A?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@QAEAAVCScriptGameResourceObjectScriptedThingBase@@ABVCCharString@@@Z
+00dc0ff0 0099a3b0 bound leaf pdb=egor+fw ??4CBaseObject@@IAEAAV0@ABV0@@Z
+00dc0ff0 STR ??_C@_00CNPNBAHC@?$AA@ 0122d70e
+00dc0ff0 01260ef4 bound noleaf pdb=NONE ??_7CScriptGameResourceObjectMovieBase@@6B@
+00dc0ff0 STR ??_C@_0BH@HJBEEFPG@CS_BANDITRAID_GATEWAL 012da090
+00dc0ff0 00cbfb7d bound leaf pdb=egor+fw ?RunCutsceneMacro@@YIXABVCCharString@@AAV?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@4@@std@@PAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@3@PAV?$map@VCCharString@@V1@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V1@@std@@@3@@3@_N4@Z
+00dc0ff0 STR ??_C@_0BD@BBMGOPMC@BanditCampPath2HSP?$A 012da07c
+00dc0ff0 006e7ab0 bound leaf pdb=fw ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+00dc0ff0 0126008c bound noleaf pdb=NONE ??_7CScriptGameResourceObjectBase@@6B@
+00dc0ff0 0099a430 bound leaf pdb=egor+fw ??1CBaseObject@@MAE@XZ
+00dc0ff0 00cd344a bound noleaf pdb=NONE ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@Z
+00dc0ff0 00bfea14 bound noleaf pdb=NONE _free
+00dc0ff0 STR ??_C@_0BA@GGFIFEFP@BanditCampPath1?$AA@ 012c83ac
+00dc0ff0 STR ??_C@_0BD@HDMIEGNB@OAKVALE_BANDITRAID?$A 012d9e9c
+00dc0ff0 STR ??_C@_06HLGPEMKM@OakBay?$AA@ 012d31e4
+00dc0ff0 STR ??_C@_0CE@LBOJNKGE@TEXT_QUEST_BANDIT_CAM 012da058
+00dc0ff0 STR ??_C@_0N@GHBNHMHI@Q_BanditCamp?$AA@ 012c53ac
+00dc0ff0 STR ??_C@_0BB@LKBNIDGF@V_BanditCampPath?$AA@ 012da044
+00dc0ff0 STR ??_C@_0BK@CEGGFKLC@Q_BanditCampHoldingSc 012da028
+00dc0ff0 DEFINED_EXTRA 46 ??$_Destroy@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@YAXPAU?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@0@@Z ??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ ??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ ??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@1@@Z ??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@1@@Z ??0?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@std@@@1@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@1@@Z

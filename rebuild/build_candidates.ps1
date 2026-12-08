@@ -42360,7 +42360,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00628f10'
-        Module = '_global'
+        Module = 'CCreatureAction_PlayerInteractionGreet'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f10.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f10_test.cpp'
         PassPattern = 'OK_00628f10'
@@ -76783,28 +76783,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00628f30'
-        Module = '_global'
+        Module = 'CCreatureAction_PlayerInteractionInsult'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f30.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f30_test.cpp'
         PassPattern = 'PASS_00628f30'
     }
     [pscustomobject]@{
         Address = '00628f50'
-        Module = '_global'
+        Module = 'CCreatureAction_PlayerInteractionThreaten'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f50.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f50_test.cpp'
         PassPattern = 'PASS_00628f50'
     }
     [pscustomobject]@{
         Address = '00628f70'
-        Module = '_global'
+        Module = 'CCreatureAction_PlayerInteractionBribe'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f70.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f70_test.cpp'
         PassPattern = 'PASS_00628f70'
     }
     [pscustomobject]@{
         Address = '00628f90'
-        Module = '_global'
+        Module = 'CCreatureAction_PlayerInteractionFlirt'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f90.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f90_test.cpp'
         PassPattern = 'PASS_00628f90'
@@ -77308,7 +77308,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00628fb0'
-        Module = '_global'
+        Module = 'CCreatureAction_TavernGameMasterInteraction'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628fb0.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628fb0_test.cpp'
         PassPattern = 'PASS_00628fb0'
@@ -412312,6 +412312,13 @@ $catalog = @(
         Source = '00/ec/NScriptCVRandomPopulationSimScript_HighDetailPopulationSim_00ec29f0.cpp'
         TestSource = '00/ec/NScriptCVRandomPopulationSimScript_HighDetailPopulationSim_00ec29f0_test.cpp'
         PassPattern = '00ec29f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ebf390'
+        Module = 'NScript::CV_ParanoidWhispersScript'
+        Source = '00/eb/NScriptCVParanoidWhispersScript_WatchForAngryTraders_00ebf390.cpp'
+        TestSource = '00/eb/NScriptCVParanoidWhispersScript_WatchForAngryTraders_00ebf390_test.cpp'
+        PassPattern = '00ebf390_TEST PASS'
     }
 )
 

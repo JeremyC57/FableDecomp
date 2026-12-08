@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+0062a180	CWorld	RELOCATION_MATCH	strict headers + strict leaf, test PASS, EQ 1492/1492 (/GS); pk_all 5 EQ / 38 NOADDR / 0 NEQ; WARN RELOC_NAME x6 only because the worktree manifest still labels 0x00628F10..FB0 _global::Dtor_* (run p62a180 relabels them; lands first)	the six engine/CCreatureAction_*.h of run p62a180 (_VIRTUAL_MODEL + _CTOR)
