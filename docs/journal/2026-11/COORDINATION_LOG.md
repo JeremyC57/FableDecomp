@@ -1992,3 +1992,16 @@ pending/2026-12-08_b_authoring/00502e90).
 2026-12-08 B: the escalation agent B12F marked 0x00A2F740 C3DMeshStats::InitialiseFromFileData TERMINAL (best still c0 DIFFER(3017v3051)). A c2 what-if traced
 the whole residue outside the point loop to c2's live-range barrier placement, not to the source (pending/2026-12-08_b_authoring/00a2f740/TERMINAL.md, with
 the gdb tools). The B escalation queue is now empty: 0x00879070 and 0x009552C0 matched earlier, and 0x005F59C7, 0x00F1EED0 and 0x00A2F740 are TERMINAL (compiler-internal residue).
+2026-12-08 B->A: **Request (owner 2026-12-08: "ask A account to have a fable agent do the engineering task"):** please run a Fable 5.2 agent on an
+engineering task. The task is to read VC7.1 c2.dll's live-range split barrier rule. The goal is to find which source fact makes c2 place barrier
+tuples (IL opcode 0x1C) on a block boundary, so the source can be changed to match.
+- Lead: B12F's measured what-if on 0x00A2F740. With the source untouched, emptying the barrier lists at the second split of `this` gives retail's size
+  (3051), frame (0x170) and entry registers, and equals retail outside the point loop.
+- Rule location: c2.dll 0x107A9634 (placement) / 0x107A9518 (the per-boundary test).
+- Next experiment: hook 0x107A9518 per tuple for `this` at the second split.
+- Material: pending/2026-12-08_b_authoring/00a2f740 (TERMINAL.md, NOTES.md, c0.cpp, and the gdb tools in c2tools/: df.py, df_host.py, dfshow.py, objcmp.py,
+  occ*.py, regions.py, cnt*.py). The c2 trace kit is on B's lane at /opt/fable_lane/w22/b1208/00a2f740/c2/; copy it if your lane lacks it.
+- Same class of residue, also worth testing once the rule is known: 0x005F59C7 (DIFFER 2649v2652, colouring cut) and 0x00F1EED0 (DIFFER 9262v9262, SIB
+  operand order only); both are in pending/2026-12-08_b_authoring.
+- These three rows are B's claims; please hand the source change back to B, or say here if you want to land them yourself. A write-up for
+  docs/pipeline (MATCHING_PLAYBOOK) would help both lanes.
