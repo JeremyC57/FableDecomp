@@ -1989,3 +1989,6 @@ but the body is a trilinear InterpolateLevel(const C3DVector&, float) (descripti
 CreateRelevantPersonAndUpdateStats out of line only at the servant / apprentice sites because of VC7.1's caller-size penalty (growth > 9000), and the
 missing size is FableWin's 27 DoErrorMessage asserts as release dead arms (FABLE_RETAIL_ASSERT_DEAD_ARM). The re-authoring continues (notes in
 pending/2026-12-08_b_authoring/00502e90).
+2026-12-08 B: the escalation agent B12F marked 0x00A2F740 C3DMeshStats::InitialiseFromFileData TERMINAL (best still c0 DIFFER(3017v3051)). A c2 what-if traced
+the whole residue outside the point loop to c2's live-range barrier placement, not to the source (pending/2026-12-08_b_authoring/00a2f740/TERMINAL.md, with
+the gdb tools). The B escalation queue is now empty: 0x00879070 and 0x009552C0 matched earlier, and 0x005F59C7, 0x00F1EED0 and 0x00A2F740 are TERMINAL (compiler-internal residue).
