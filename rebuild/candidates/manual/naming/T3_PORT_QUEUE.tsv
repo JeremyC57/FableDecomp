@@ -2638,7 +2638,6 @@ nf374	0x006B0C10	standin_alias port	NF374 T1 binder respell skipped (skipped-por
 nf374	0x00773B20	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x00799120: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x00786670	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0071DE80: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x0065A852	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0065BFBC: stand-in class/namespace in the binder (NF299 Q4)
-nf374	0x0065B598	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x0066126B: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x00757B30	port	NF374 T1 binder respell skipped (skipped-port): binder 0x00757F90: batches/b1_hold (compiled, port): .drectve change: the only shared header carrying EBodyLocation (engine/CWoundMorphs.h) adds /DEFAULTLIB:"libcp"; needs an enum-only EBodyLocation header (QUEUE_PROPOSALS)
 nf374	0x004853BD	standin_alias port	NF374 T1 binder respell skipped (skipped-port): binder 0x00485A46: stand-in class/namespace in the binder (NF299 Q4)
 nf374	0x004C7AB0	port	NF374 T1 binder respell skipped (skipped-held): binder 0x00662820: stand-in class/namespace in the binder (NF299 Q4); binder 0x006619F0: PDB name at the target is protected CThing::PeekWorld() const returning const CWorld& (different member, return type)
