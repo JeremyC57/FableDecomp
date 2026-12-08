@@ -1,5 +1,5 @@
 // CObjectAugmentationsDef::operator=(const CObjectAugmentationsDef&) -- memberwise def copy: CDefClassBase::operator=, the slot counts, the particle map, EmptySlotName, two vector<long>, the two sound maps, six effect ids and the CCharString attachment point; returns *this
-// Leaf: ??4CObjectAugmentationsDef
+// Leaf: ??4CObjectAugmentationsDef@@QAEAAV0@ABV0@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004EC174, length 165 bytes.
 // Identity: the manifest label "CThingBuildingDef::operator=" is propagated. The body sits behind the
 //   5-byte `jmp` thunk at 0x004EC16F = slot 19 of vtable 0x01243974 = CObjectAugmentationsDef
@@ -13,54 +13,20 @@
 // Shape: compiler-generated memberwise assignment in declaration order, scalars through eax alone
 //   (size-optimised def module); the last member's address is formed with `add edi,88h` -- the natural
 //   `&other.WeaponTrailAttachmentPoint` of the final call.
-// No engine header exists for the class: modelled locally from struct_layouts_egor.tsv.
+// Header (NFB12 vlong, account B's acctB_b12b13 line 4): engine/CObjectAugmentationsDef.h's full Ego_r / FableWin member model
+//   (FABLE_RETAIL_AUGMENTATION_PARTICLES; it declares this operator=) replaces the local class and its CLongVector / CCharString stand-ins:
+//   InitialAugmentations / SlotUpgradeCosts are std::vector<long> (stlport/fable_containers.h with FABLE_RETAIL_STLP_VECTOR_ASSIGN, the
+//   out-of-line declaration), so both calls bind ??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z, the self of 0x00454886.
 #pragma optimize("s", on)
 
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
-// NF70 (round 7, land1117fu): the stand-in tree struct(s) CRetailTree_004ec3b1, CRetailTree_004ec28c are now the STLport std::map<EObjectAugmentationType, CObjectAugmentationParticleSet>, std::map<EObjectAugmentationType, CDefString> from stlport/fable_map.h; the implicit map/set operator= is inline and calls the instance's out-of-line _Rb_tree::operator=.
-#include "stlport/fable_map.h"
-#include "engine/EObjectAugmentationType.h"
-class CObjectAugmentationParticleSet;
-class CDefString;
-
-struct CLongVector {                                                      // retail std::vector<long> (12 bytes)
-    long* m_first;
-    long* m_last;
-    long* m_end;
-    CLongVector& operator=(const CLongVector& other);                     // 0x00454886
-};
-
-
-
-class CCharString { public:
-    void* m_pData;
-    const CCharString& operator=(const CCharString& other);                     // 0x0099EFB0
-};
-
-// def vtable 0x01243974: slot 0 0x004ECAE1 (implicit inline dtor); real overrides from the def vtable scan
-class CObjectAugmentationsDef : public CDefClassBase { public:                          // vtable 0x01243974
-    long                 NumberOfSlots;                                   // +0x28
-    long                 MaximumNumberOfSlots;                            // +0x2c
-    std::map<EObjectAugmentationType, CObjectAugmentationParticleSet> AugmentationParticles;                           // +0x30
-    unsigned long        EmptySlotName;                                   // +0x3c
-    CLongVector          InitialAugmentations;                            // +0x40
-    CLongVector          SlotUpgradeCosts;                                // +0x4c
-    std::map<EObjectAugmentationType, CDefString> InitSounds;                                      // +0x58
-    std::map<EObjectAugmentationType, CDefString> LoopingSounds;                                   // +0x64
-    long                 FireProjectileTrailEffect;                       // +0x70
-    long                 LightningProjectileTrailEffect;                  // +0x74
-    long                 FireAndLightningProjectileTrailEffect;           // +0x78
-    long                 FireProjectileOnHitEffect;                       // +0x7c
-    long                 LightningProjectileOnHitEffect;                  // +0x80
-    long                 FireAndLightningProjectileOnHitEffect;           // +0x84
-    CCharString          WeaponTrailAttachmentPoint;                      // +0x88
-    virtual void v00();
-    CObjectAugmentationsDef& operator=(const CObjectAugmentationsDef& other);
-    virtual void Transfer(CPersistContext& context);         // slot 18 0x004EC53F
-    virtual void Copy(const CDefClassBase* other);           // slot 19 0x004EC16F
-    virtual unsigned long GetSizeofClass();                  // slot 20 0x004EBBEC
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+#define FABLE_RETAIL_AUGMENTATION_PARTICLES
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CObjectAugmentationsDef.h"
 
 CObjectAugmentationsDef& CObjectAugmentationsDef::operator=(const CObjectAugmentationsDef& other)
 {

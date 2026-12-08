@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004ec174   RELOCATION_MATCH PASS   operator=
+00517200   RELOCATION_MATCH PASS   CSeaBodyDesc *, int>
+
+WINS: 2
+  004ec174 RELOCATION_MATCH CObjectAugmentationsDef::??4CObjectAugmentationsDef@@QAEAAV0@ABV0@@Z
+  00517200 RELOCATION_MATCH std::??$__copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@H@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z

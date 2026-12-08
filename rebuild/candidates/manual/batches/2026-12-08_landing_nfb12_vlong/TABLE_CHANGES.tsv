@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??4SArray0C_00454886@@QAEAAU0@ABU0@@Z	00454886	00517200	0x00517200 ported: the element copy calls vector<long>::operator= by 0x00454886's landed self (acctB_b12b13 line 4); made-up second name for the address
+delete	??4CLongVector@@QAEAAU0@ABU0@@Z	00454886	004ec174	0x004EC174 ported onto engine/CObjectAugmentationsDef.h: InitialAugmentations / SlotUpgradeCosts assign through vector<long>::operator= by 0x00454886's landed self (acctB_b12b13 line 4); local-model second name for the address

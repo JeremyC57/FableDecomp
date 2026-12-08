@@ -4079,7 +4079,7 @@ address	symbol	status	leaf_given
 004ec0f0	?CCardDef_Copy@@YIXPAVCCardDef@@HPBVCDefClassBase@@@Z	RELOCATION_MATCH	Copy
 004ec10f	?_M_allocate_and_copy@?$vector@VCCardDef@@@std@@QAEPAVCCardDef@@IPBV3@0@Z	RELOCATION_MATCH	_M_allocate_and_copy
 004ec16f	?Copy@CObjectAugmentationsDef@@UAEXPBVCDefClassBase@@@Z	MATCH	?Copy@CObjectAugmentationsDef@@UAEXPBVCDefClassBase@@@Z
-004ec174	??4CObjectAugmentationsDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CObjectAugmentationsDef
+004ec174	??4CObjectAugmentationsDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CObjectAugmentationsDef@@QAEAAV0@ABV0@@Z
 004ec46d	??0CObjectAugmentationParticleSet@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CObjectAugmentationParticleSet
 004ec4b0	??0?$vector@VCDefString@@@std@@QAE@ABU01@@Z	RELOCATION_MATCH	??0?$vector@
 004ec4f2	??0?$_Vector_base@VCDefString@@V?$allocator@VCDefString@@@std@@@std@@QAE@IABV?$allocator@VCDefString@@@1@@Z	RELOCATION_MATCH	??0?$_Vector_base@
@@ -4330,7 +4330,7 @@ address	symbol	status	leaf_given
 00516d90	??$ReadVar@H@CAFile@@QAEXPAHPAVCASuspendableProcess@@@Z	RELOCATION_MATCH	ReadVar
 00516f80	?_M_copy@CExitTextOffsetTree@@QAEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@VC2DVector@@@std@@@@PAU2@0@Z	RELOCATION_MATCH	?_M_copy@CExitTextOffsetTree@@
 00517130	??$_M_insert_dispatch@U_List_const_iterator@std@@@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAEXU_List_iterator@1@U_List_const_iterator@1@1ABU__false_type@1@@Z	RELOCATION_MATCH	??$_M_insert_dispatch@U_List_const_iterator
-00517200	?Copy_SNamedArray10_00517200@@YIPAUSNamedArray10@@PBU1@0PAU1@ABUrandom_access_iterator_tag@@PAH@Z	RELOCATION_MATCH	Copy_SNamedArray10_00517200
+00517200	??$__copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@H@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z	RELOCATION_MATCH	??$__copy@PAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@H@std@@YIPAUCSeaBodyDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
 00517370	??4CRetailTree_00516f80@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	??4CRetailTree_00516f80@
 00517500	??$__insertion_sort@PAPAVCThingBuilding@@VCIsHouseLargerThan@@@std@@YIXPAPAVCThingBuilding@@0VCIsHouseLargerThan@@@Z	RELOCATION_MATCH	??$__insertion_sort@PAPAVCThingBuilding@@
 00517590	??0?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@@std@@@std@@QAE@ABU01@@Z	RELOCATION_MATCH	??0?$pair@QAVCThingBuilding@@V?$list@PAVCThingAICreature@@

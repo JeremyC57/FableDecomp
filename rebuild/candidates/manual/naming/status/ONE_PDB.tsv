@@ -2852,6 +2852,8 @@ address	set	witnessed_by_other_row	symbol
 008292d0	fablewin	y	?reserve@?$vector@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@2@@std@@QAEXI@Z
 00829430	fablewin	y	??$sort_heap@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@0V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z
 00829760	fablewin	n	?Insert@?$CVectorMap@JV?$CCountedPointer@VCRegionConnectionNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@@QAEXABJABV?$CCountedPointer@VCRegionConnectionNode@@@@@Z
+00829950	fablewin	n	?Sort@?$CVectorMap@JV?$CCountedPointer@VCRegionConnectionNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@@QAEXXZ
+00829970	fablewin	n	?Update@?$CVectorMap@JV?$CCountedPointer@VCRegionConnectionNode@@@@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@@QAEXXZ
 0082c370	fablewin	n	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z
 0082c4c0	fablewin	n	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABVCThing@@J_N@Z
 0082c980	fablewin	y	??4?$vector@W4MinimapTheme@CMinimapData@@V?$allocator@W4MinimapTheme@CMinimapData@@@std@@@std@@QAEAAV01@ABV01@@Z
@@ -7499,6 +7501,7 @@ address	set	witnessed_by_other_row	symbol
 0125c48c	egod	y	??_7CFixedDolly@NCameraModes@@6B@
 0125c50c	egod	y	??_7CTrack@NCameraModes@@6B@
 0125c58c	egod	y	??_7CScriptedControl@NCameraModes@@6B@
+0125c5f4	egod	y	??_7CDead@NCameraModes@@6B@
 0125c6dc	egod	y	??_7COrbitGame@NCameraModes@@6B@
 0125c754	egod	y	??_7CGameCameraManager@@6B@
 0125c7e0	egod	y	??_7CView3DBase@NDisplayView@@6B@

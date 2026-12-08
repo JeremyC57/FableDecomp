@@ -8286,7 +8286,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ??4CRecordHead@@QAEAAV0@ABV0@@Z	00431f10	004ed2f1
 ??4SVector@@QAEAAU0@ABU0@@Z	00888ee0	008893d0
 ??4SRecord20@@QAEAAU0@ABU0@@Z	00992630	009929c0
-??4SArray0C_00454886@@QAEAAU0@ABU0@@Z	00454886	00517200
 ??4SArray0C_00515320@@QAEAAU0@ABU0@@Z	00515320	0051cae0
 ??4SArray0C_0051bcd0@@QAEAAU0@ABU0@@Z	0051bcd0	0051cae0
 ??4CKeyCamera@@QAEAAU0@ABU0@@Z	0075ef00	0075f130
@@ -31568,7 +31567,6 @@ __imp__GetAsyncKeyState@4	014402cc	00687fd0
 ??4?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAEAAV01@ABV01@@Z	004e610d	004e60ee
 ??4?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCDefString@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	004ec219	004ec174
 ??4?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@VCObjectAugmentationParticleSet@@@std@@@3@@std@@QAEAAV01@ABV01@@Z	004ec33e	004ec174
-??4CLongVector@@QAEAAU0@ABU0@@Z	00454886	004ec174
 ?_M_copy@?$_Rb_tree@JU?$pair@$$CBJVCComboMultiplierData@@@std@@U?$_Select1st@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBJVCComboMultiplierData@@@std@@@2@PAU32@0@Z	004f96d3	004f96d3
 ??$__find@PBKK@std@@YIPBKPBK0ABKABUrandom_access_iterator_tag@0@@Z	00535f5a	0053c8f8
 ?GetThemeSizeZAt@CMap@@IBEMABVC3DVector@@@Z	008200b0	0063a390

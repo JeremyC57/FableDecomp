@@ -822,7 +822,6 @@ nf303	0x00514400	port (census)	binder -: entry 732: every stand-in table line bi
 nf303	0x005157F0	port (census)	binder -: entry 733: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x00431F90	port (census)	binder -: entry 738: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 2, WRONGCLASS 3; tools/census303.py, evidence/census.tsv).
 nf303	0x004433F0	port (census)	binder -: entry 739: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
-nf303	0x00454886	port (census)	binder -: entry 740: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 2; tools/census303.py, evidence/census.tsv).
 nf303	0x00456263	port (census)	binder -: entry 741: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x00460C41	port (census)	binder -: entry 744: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
 nf303	0x004624C6	port (census)	binder -: entry 746: every stand-in table line binds through a made-up scope, a free function or another real class (STANDIN 1; tools/census303.py, evidence/census.tsv).
