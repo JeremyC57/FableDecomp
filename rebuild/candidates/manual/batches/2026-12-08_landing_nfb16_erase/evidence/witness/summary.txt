@@ -1,0 +1,22 @@
+rows by grade: {'RELOCATION_MATCH': 9}
+pairs by (table, self_check, sym_kind):
+  ('missing', 'other_spelling', 'func')	6
+  ('other_witness', 'no_self', 'data')	4
+  ('other_witness', 'self', 'c')	13
+  ('other_witness', 'self', 'func')	40
+  ('other_witness', 'self', 'vftable')	1
+  ('same_witness', 'other_spelling', 'func')	12
+  ('same_witness', 'self', 'func')	1
+  ('same_witness', 'self', 'vftable')	1
+  self_target	1
+R499-2 other-spelling pairs by (table, target status):
+  ('missing', 'agree_pdb')	6
+  ('same_witness', 'split_unknown')	12
+rows with >= 1 missing pair: 1 of 9
+add lines: 1 in 1 files
+slots (HP26): vftables by resolution {'single_line': 1, 'row_line': 1}
+slots (HP26): {'slot_missing': 4, 'slots_read': 4}
+slot pairs by (slot, table, self_check):
+  ('slot', 'missing', 'other_spelling')	4
+slot rows with >= 1 missing slot pair: 2 of 9
+slot add lines: 4 in 1 files (distinct folded (symbol, target), none already a leaf add)

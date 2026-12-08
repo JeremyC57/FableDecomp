@@ -5,8 +5,14 @@
 // matching PDB NThingMap::CThingMapManager::Clear. Shared donor fields reconcile16-byte
 // containers to retail12: ThingMaps8,ActiveThingMaps14,ActiveGameMaps20,NoThings2c,Dimensions30.
 //8-byte CThingMapInfo=(PThingMap,RefCount), actual virtual dtor slot0; set Erase004A9CB0.
+// Binder port (run erase, 2026-12-08): ActiveGameMaps (Ego_r set<long,std::less<long>,std::allocator<long> >, retail +0x20) is the shared
+//   STLport std::set<long> of stlport/fable_map.h, cleared through its inline clear(), so the erase call binds std::_Rb_tree<long,...>::_M_erase
+//   0x004A9CB0 by its STLport spelling (was the made-up ?Erase@CActiveGameMapsSet@NThingMap@@QAEXPAUNode@12@@Z). Self and view unchanged.
 #include <string.h>
 #include "engine/CThingMapManager.h"
+#define FABLE_RETAIL_STLP_TREE_ERASE   // STLport _set.h clear() (`_M_t.clear()`)
+#define FABLE_RETAIL_STLP_TREE_MERASE_NOINLINE   // retail calls _M_erase 0x004A9CB0 out of line (no recursion level in place)
+#include "stlport/fable_map.h"
 namespace NThingMap {
 class CThingMap { public:virtual ~CThingMap();};
 struct CThingMapInfo {CThingMap* PThingMap;long RefCount;};
@@ -30,20 +36,12 @@ struct CActiveThingMapsArray : CThingMapArray<CThingMapInfo*> {
     }
     void Clear() {Finish=Copy(Finish,Finish,Start);}
 };
-struct CActiveGameMapsSet {
-    struct Node {unsigned char Color;unsigned char Pad[3];Node* Parent;Node* Left;Node* Right;};
-    Node* Head;unsigned long Count;unsigned char Comparator;
-    void Erase(Node*); //004A9CB0
-    void Clear() {
-        if(Count) {Erase(Head->Parent);Head->Left=Head;Head->Parent=0;Head->Right=Head;Count=0;}
-    }
-};
 struct C2DExtentsI {long X,Y;C2DExtentsI() {} C2DExtentsI(long x,long y):X(x),Y(y) {} void Set(long x,long y) {X=x;Y=y;}};
 struct CThingMapManagerClearView {
     void* VTable;CWorld* PWorld;
     CThingMapInfoArray ThingMaps;
     CActiveThingMapsArray ActiveThingMaps;
-    CActiveGameMapsSet ActiveGameMaps;
+    std::set<long> ActiveGameMaps;
     long NoThings;C2DExtentsI Dimensions;
     void Clear();
 };
@@ -51,7 +49,7 @@ void CThingMapManagerClearView::Clear() {
     for(unsigned long i=0;i<ThingMaps.size();++i) {
         if(ThingMaps[i].PThingMap) {delete ThingMaps[i].PThingMap;ThingMaps[i].PThingMap=0;}
     }
-    ThingMaps.Clear();ActiveThingMaps.Clear();ActiveGameMaps.Clear();
+    ThingMaps.Clear();ActiveThingMaps.Clear();ActiveGameMaps.clear();
     NoThings=0;Dimensions.Set(0,0);
 }
 }

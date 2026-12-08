@@ -150744,7 +150744,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004ac140'
-        Module = 'CRetailTree_erase004a9cb0'
+        Module = 'std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >'
         Source = '00/4a/CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_004ac140.cpp'
         TestSource = '00/4a/CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_004ac140_test.cpp'
         PassPattern = '004ac140_TEST PASS'
@@ -166815,7 +166815,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004a9cb0'
-        Module = '_unattributed'
+        Module = 'std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >'
         Source = '00/4a/unattributed_FreeTreeCTreeOwner004a9cb0_004a9cb0.cpp'
         TestSource = '00/4a/unattributed_FreeTreeCTreeOwner004a9cb0_004a9cb0_test.cpp'
         PassPattern = '004a9cb0_TEST PASS'

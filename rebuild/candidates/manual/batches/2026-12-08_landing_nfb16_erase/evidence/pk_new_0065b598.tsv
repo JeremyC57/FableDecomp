@@ -1,0 +1,10 @@
+# leaf ??1CTCVillage@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefPointee@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??1CVillageDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NEQ	NEQ	0040f020	a,b	pickany	61	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCTCVillage@@UAEPAXI@Z

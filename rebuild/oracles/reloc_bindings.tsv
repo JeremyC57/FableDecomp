@@ -528,17 +528,14 @@ _FreeThing@4	00451b82	00453630
 ?IsCreatureGenerationEnabled@CQuestManager@@QBE_NXZ	004afc60	0049ea40
 ?IsBetweenQuestStartAndFinishScreens@CQuestManager@@QBE_NXZ	004af290	004a0850
 ?Compare@?$CBasicString@D@@KIJPBD0@Z	00411570	004a93c0
-?FreeTree_CTreeOwner_004a9cb0@CTreeOwner_004a9cb0@@QAEXPAUSNode@@@Z	004a9cb0	004a9cb0
 ?PeekAllThings@CThingSearchToolsMethods@@QAEPAUCThingList@@XZ	0049c770	004acf90
 ??_7CScriptThing@@6B@	01238c8c	004ab170
 ?Destroy_004a9b50@@YIXPAX@Z	004a9b50	004ab300
 ?Destroy_004a9b70@@YIXPAX@Z	004a9b70	004ab370
-?Erase@CRetailTree_erase004a9cb0@@QAEXPAUnode@1@@Z	004a9cb0	004ac140
 @base_helper@4	004a9cf0	004ac250
 ?Erase@CRetailTree_erase004aa650@@QAEXPAUnode@1@@Z	004aa650	004ac4e0
 ?CActiveFile_Base@@YIXPAUCActiveFile@@@Z	004ac270	004aca50
 ?clear@CPolymorphicList_004ad650@@QAEXXZ	004a9cf0	004ad650
-?EraseFrom@CRetailEntryList_004ad8d0@@QAEXPAUSEntryNode_004ad8d0@@@Z	004a9cb0	004ad8d0
 ?DeleteData@?$CCountedPointer@VCOpinionReactionManager@@@@SIXPAX@Z	004ad600	004adae0
 ??0CElement28_004a89d0@@QAE@ABU0@@Z	004a89d0	004adf40
 ?InsertGrow@CRetailVector_CElement28_004a89d0@@QAEXPAUCElement28_004a89d0@@ABU2@ABUSScalarTag@@K_N@Z	004adb50	004adf40
@@ -1549,7 +1546,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?Insert@CRetailVector_elem124@@QAEXPAUSElement124@@KABU2@@Z	00632ff0	00632f10
 ?RemoveMapwhoNodeFromCell@CThingMapManager@NThingMap@@QAEXPAUCThingMapCell@@PAUCMapwhoNode@@@Z	00637980	00637a10
 ?GetMemoryFootprint@CThingMapCalls@@QAEJXZ	0085cfe0	00637ae0
-?Erase@CActiveGameMapsSet@NThingMap@@QAEXPAUNode@12@@Z	004a9cb0	006380c0
 ?Sub_Compute@@YI_NPAUSub@@PAH11@Z	00512da0	00638180
 ?AddThingMap@CThingMapManager_Methods@@QAEXJPAUCGameMapRecord@@@Z	006381a0	00638310
 ?InsertN@CRetailVector_00639730@@QAEXPAJKABJ@Z	006392b0	00639730
@@ -7724,7 +7720,6 @@ _g_FableImeSymbolTranslucence_013B7CF1	013b7cf1	00405350
 ?CreatureCount_013bad54@@3HA	013bad54	0074ab00
 ?GeneratorVtable_01268c24@@3PAIA	01268c24	0074ab00
 ?Clear98@@YIXPAX@Z	0075f580	0075fc40
-?Erase@Tree@@QAEXPAUNode@@@Z	004a9cb0	0075fc40
 ??0Inner_0086e3b0@@QAE@ABU0@@Z	00673e10	0086e3b0
 ?Clear@?$Vector_0086e3b0@UElement_0086e3b0@@@@QAEXXZ	00675530	0086e3b0
 ?UninitializedCopy@@YIPAUElement_0086e3b0@@PBU1@0PAU1@ABUTag_0086e3b0@@@Z	0086d870	0086e3b0
@@ -24230,7 +24225,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ??1CBuildingPointerList@@QAE@XZ	0065f1c8	0065b598
 ??1CCrateTaskList@@QAE@XZ	0066066d	0065b598
 ??1CCreaturePointerList@@QAE@XZ	00512890	0065b598
-??1CCrimeSet@@QAE@XZ	004ac140	0065b598
 ??1CCropTaskList@@QAE@XZ	0066063f	0065b598
 ??1CHornTaskList@@QAE@XZ	00660611	0065b598
 ??1CMarkerPointerList@@QAE@XZ	0065f300	0065b598
@@ -33073,7 +33067,6 @@ _sc_fDefaultShortReverbCrossfeedGainMatrix	012bf088	00c75ce0
 ??4CRandomAppearanceMorph@@QAEAAV0@ABV0@@Z	00675b60	00675c00
 ??4CWoundMorphEntryVector@@QAEAAU0@ABU0@@Z	00674520	00675c00
 ?EndScreenFadeOut@CDisplayEngine@@QAEXXZ	00434c90	006cf1d0
-?_M_erase@CLongTree@@QAEXPAUSLongNode@@@Z	004a9cb0	006cf1d0
 ?PeekComponent@CTCBase@@IBEABVCMainGameComponent@@XZ	00686d60	0071ab20
 ?g_EmoteTextHeight@@3MA	01381044	0071ab20
 ?CreateBuilding@CTCMeshAutomaticEntityCreator@@AAEXABVCCharString@@0PAVCTCGraphicAppearance@NGraphicAppearance@@@Z	0072df50	0072e290

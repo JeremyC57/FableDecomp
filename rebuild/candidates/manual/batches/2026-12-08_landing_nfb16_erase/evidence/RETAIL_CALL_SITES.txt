@@ -1,0 +1,36 @@
+004a9cc6 call 004a9cb0 | 004a9cc6 in 004a9cb0 _M_erase | ?FreeTree_CTreeOwner_004a9cb0@CTreeOwner_004a9cb0@@QAEXPAUSNode@@@Z
+004ab582 call 004a9cb0 | 004ab582 in 004ab570 RbTree_Clear_004ab570 | ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z
+004ac152 call 004a9cb0 | 004ac152 in 004ac140 ~CRetailTree_erase004a9cb0 | ??1CRetailTree_erase004a9cb0@@QAE@XZ
+004ac8b2 call 004a9cb0 | 004ac8b2 in 004ac8a0 ~CRetailTree_erase004a9cb0 | ??1CRetailTree_erase004a9cb0@@QAE@XZ
+004ad393 call 004a9cb0 | 004ad393 in 004ad310 Dtor_CountedPtrAt0x8_004ad310 | -
+004ad8e6 call 004a9cb0 | 004ad8e6 in 004ad8d0 `scalar deleting destructor' | ??_GCEntryListOwner_004ad8d0@@QAEPAXI@Z
+004add4a call 004a9cb0 | 004add4a in 004add30 checked_delete<CGameTimeManager> | -
+00507579 call 004a9cb0 | 00507579 in 00507070 BuildStaticMapGenerationVisibilityInfo | -
+00512d02 call 004a9cb0 | 00512d02 in 00512ce0 operator= | ??4?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
+00517862 call 004a9cb0 | 00517862 in 00517850 ~CMapDesc | ??1CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ
+00519112 call 004a9cb0 | 00519112 in 00519100 `scalar deleting destructor' | -
+00519f62 call 004a9cb0 | 00519f62 in 00519f50 ~CRetailTree_erase004a9cb0 | ??1CRetailTree_erase004a9cb0@@QAE@XZ
+0051a0b6 call 004a9cb0 | 0051a0b6 in 0051a0a0 ~CThingMapManager | -
+0051ac97 call 004a9cb0 | 0051ac97 in 0051ac70 __destroy_aux<CStaticMapGenerationVisibiilityInfo::CMapDesc*> | ??$__destroy_aux@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CSt
+0051d299 call 004a9cb0 | 0051d299 in 0051d240 resize | ?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXI@Z
+005ad53e call 004ac140 | 005ad53e in 005ad305 ApplyTattooCard | -
+005ff0be call 004a9cb0 | 005ff0be in 005fe840 ConstructRegionExitMarkers | -
+005ff118 call 004a9cb0 | 005ff118 in 005fe840 ConstructRegionExitMarkers | -
+0060cac9 call 004a9cb0 | 0060cac9 in 0060c900 CTCInventoryMap::BuildMapTeleportUI | -
+0060ed1b call 004a9cb0 | 0060ed1b in 0060c900 CTCInventoryMap::BuildMapTeleportUI | -
+0060f08b call 004a9cb0 | 0060f08b in 0060eeb0 ConstructPCMapList | -
+0061157b call 004a9cb0 | 0061157b in 0060eeb0 ConstructPCMapList | -
+0061e45e call 004a9cb0 | 0061e45e in 0061b610 ConstructQuestList | -
+0062161f call 004a9cb0 | 0062161f in 0061e6d0 ConstructQuestListPC | -
+00638158 call 004a9cb0 | 00638158 in 006380c0 Clear | ?Clear@CThingMapManagerClearView@NThingMap@@QAEXXZ
+00638e62 call 004a9cb0 | 00638e62 in 00638e50 RbTree_Clear_00638e50 | ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z
+00638f09 call 004a9cb0 | 00638f09 in 00638ee0 erase | -
+0065b654 call 004ac140 | 0065b654 in 0065b598 ~CTCVillage | ??1CTCVillage@@UAE@XZ
+006cf31b call 004a9cb0 | 006cf31b in 006cf1d0 ~CTCWife | ??1CTCWife@@UAE@XZ
+0075fc5f call 004a9cb0 | 0075fc5f in 0075fc40 Destroy | -
+0082b46c call 004a9cb0 | 0082b46c in 0082afa0 InitialiseRegionExitMarkers | -
+0082b4c8 call 004a9cb0 | 0082b4c8 in 0082afa0 InitialiseRegionExitMarkers | -
+008346f8 call 004a9cb0 | 008346f8 in 00834530 CombatStressTestDebug | ?CombatStressTestDebug@?A0xb996a8a5@@YIXAAVCThingAICreature@@ABVCThingSearchTools@@PAK@Z
+00acbe0f call 004a9cb0 | 00acbe0f in 00aca830 Initialise | -
+00acbe69 call 004a9cb0 | 00acbe69 in 00aca830 Initialise | -
+00ad91b7 call 004a9cb0 | 00ad91b7 in 00ad9120 CountRemainingCurrentBlockSegments | ?CountRemainingCurrentBlockSegments@CVertexGroupBlockOptimiser@@ABEKXZ

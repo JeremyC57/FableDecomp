@@ -1,0 +1,13 @@
+# leaf ?Clear@CThingMapManagerClearView@NThingMap@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	?Copy@CThingMapInfoArray@NThingMap@@SAPAUCThingMapInfo@2@PAU32@00@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?Clear@CThingMapInfoArray@NThingMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?Copy@CActiveThingMapsArray@NThingMap@@SAPAPAUCThingMapInfo@2@PAPAU32@00@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?Clear@CActiveThingMapsArray@NThingMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?Set@C2DExtentsI@NThingMap@@QAEXJJ@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@?$CThingMapArray@UCThingMapInfo@NThingMap@@@NThingMap@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??A?$CThingMapArray@UCThingMapInfo@NThingMap@@@NThingMap@@QAEAAUCThingMapInfo@1@K@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@J@std@@YAXPAJ@Z
+EQ	EQ	004a9cb0	a,a2,b	pickany	51	51	y	y	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEXXZ

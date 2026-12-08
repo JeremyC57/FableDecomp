@@ -4421,6 +4421,7 @@ address	set	witnessed_by_other_row	symbol
 00a5a7d0	fablewin	y	??$sort_heap@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z
 00a5b760	fablewin	n	??0CCachedFile@@QAE@ABV0@@Z
 00a5b7d0	fablewin	n	?Interpolate@C4DVector@@QBE?BV1@ABV1@M@Z
+00a5db30	fablewin	y	??$fill@PAPAVCShaderBase@@PAV1@@std@@YIXPAPAVCShaderBase@@0ABQAV1@@Z
 00a5f6d0	fablewin	y	??4?$CCountedPointer@VCBankFileAsyncEntry@@@@QAEAAV0@ABV0@@Z
 00a606f0	fablewin	n	??_GCWideString@@QAEPAXI@Z
 00a628d0	fablewin	y	??1CShaderBankEntry@@UAE@XZ
@@ -4558,6 +4559,7 @@ address	set	witnessed_by_other_row	symbol
 00add020	fablewin	y	??4?$list@VCVertexGroupBlock@@V?$allocator@VCVertexGroupBlock@@@std@@@std@@QAEAAV01@ABV01@@Z
 00adefc0	fablewin	n	?AlignedPreMultiplyTransposed@CMatrix4x4@@QAEXABV1@@Z
 00ae4f60	fablewin	y	??$fill@PAVC3DQuad2@@V1@@std@@YIXPAVC3DQuad2@@0ABV1@@Z
+00ae4fc0	fablewin	y	??$fill@PAVC3DClothRenderVertex@@V1@@std@@YIXPAVC3DClothRenderVertex@@0ABV1@@Z
 00ae5820	fablewin	y	??$fill@PAU?$pair@VCCharString@@K@std@@U12@@std@@YIXPAU?$pair@VCCharString@@K@0@0ABU10@@Z
 00ae6690	fablewin	y	??4?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEAAV01@ABV01@@Z
 00ae67d0	fablewin	n	??_G?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAEPAXI@Z

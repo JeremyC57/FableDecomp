@@ -67,34 +67,13 @@ class CTCBase { public:
 protected:
     const CWorld& PeekWorld() const;   // 0x00686A80
 };
-struct SLongNode {                                 // set<long> node
-    unsigned char m_color;
-    SLongNode* m_pParent;
-    SLongNode* m_pLeft;
-    SLongNode* m_pRight;
-    long m_key;
-};
 // NF108 (2026-11-19, q4185): the local CLongLongTree / SLongLongNode stand-ins replaced by the shared STLport std::map<long, long>
 //   (stlport/fable_map.h): its inline clear() calls _M_erase 0x004DA2AC as
 //   ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@@Z
+// Binder port (run erase, 2026-12-08): ThingsSeenThePlayerWear (Ego_r set<long>) is the shared STLport std::set<long> (was the row-local
+//   CLongTree / SLongNode stand-in): its inline destructor calls _M_erase 0x004A9CB0 by its STLport spelling
+//   ?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z (was ?_M_erase@CLongTree@@QAEXPAUSLongNode@@@Z).
 #include "stlport/fable_map.h"
-struct CLongTree {                                 // set<long> (12 bytes)
-    SLongNode* m_pHeader;
-    unsigned long m_nodeCount;
-    unsigned long m_compare;
-    void _M_erase(SLongNode* node);                // 0x004A9CB0
-    void clear()
-    {
-        if (m_nodeCount != 0) {
-            _M_erase(m_pHeader->m_pParent);
-            m_pHeader->m_pLeft = m_pHeader;
-            m_pHeader->m_pParent = 0;
-            m_pHeader->m_pRight = m_pHeader;
-            m_nodeCount = 0;
-        }
-    }
-    ~CLongTree() { clear(); if (m_pHeader) free(m_pHeader); }
-};
 class CHeroMarriageDef { public:
     virtual void v00();
     virtual void DeleteThis();                     // slot 1
@@ -132,7 +111,7 @@ class CTCWife : public CTCBase { public:                         // vtable 0x012
     unsigned char _pad30[0x78 - 0x30];
     std::map<long, long> GiftsReceived;            // +0x78
     unsigned char _pad84[0x98 - 0x84];
-    CLongTree ThingsSeenThePlayerWear;             // +0x98
+    std::set<long> ThingsSeenThePlayerWear;        // +0x98
     unsigned char _padA4[0xec - 0xa4];
     virtual void v01();
     ~CTCWife();

@@ -1,0 +1,12 @@
+# CCrimeSet (no fold): name-set greps and the Ego_r layout of CTCVillage::PlayersCrimes
+ghidra_out/egor_pdb_names.tsv: CCrimeSet 0 / _Rb_tree 0
+ghidra_out/fablewin_pdb_names.tsv: CCrimeSet 0 / _Rb_tree 0
+ghidra_out/egod_carved_names.tsv: CCrimeSet 0 / _Rb_tree 0
+ghidra_out/egod_pdb_names.tsv: CCrimeSet 0 / _Rb_tree 0
+CTCVillage	372	220	set<long,std::less<long>,std::allocator<long>_>	PlayersCrimes
+CTCVillage	372	264	bool	IsEnemyBecauseOfCrime
+0
+# retail 0x004AC140 callers (erase_sites.txt):
+004ac152 call 004a9cb0 | 004ac152 in 004ac140 ~CRetailTree_erase004a9cb0 | ??1CRetailTree_erase004a9cb0@@QAE@XZ
+005ad53e call 004ac140 | 005ad53e in 005ad305 ApplyTattooCard | -
+0065b654 call 004ac140 | 0065b654 in 0065b598 ~CTCVillage | ??1CTCVillage@@UAE@XZ

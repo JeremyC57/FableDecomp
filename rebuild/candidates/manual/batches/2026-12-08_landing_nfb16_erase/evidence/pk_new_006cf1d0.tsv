@@ -1,0 +1,26 @@
+# leaf ??1CTCWife@@UAE@XZ  source_a=yes  
+EQ	EQ	004159b0	b	pickany	27	27	n	n	??0CGameEvent@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?AddBool@CGameEvent@@QAEX_N@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CHeroMarriageDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CDefPointerHeroMarriage@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	108	-	n	n	?SendUnpauseEvent@CTCWife@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@$$CBJJ@std@@@std@@YAXPAU?$pair@$$CBJJ@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@J@std@@YAXPAJ@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAE@XZ
+NEQ	NEQ	004da2ac	a,b	pickany	51	45	y	y	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@@Z
+EQ	EQ	004a9cb0	a,a2,b	pickany	51	51	y	y	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z
+NEQ	NEQ	004db91f	b	pickany	51	41	n	n	?clear@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@U?$pair@$$CBJJ@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@XZ
+NEQ	NEQ	004dd2b1	b	pickany	66	23	n	n	??1?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ
+EQ	EQ	004ac140	b	pickany	66	66	n	n	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ
+NEQ	NEQ	004df885	b	pickany	66	5	n	n	??1?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCTCWife@@UAEPAXI@Z

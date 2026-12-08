@@ -1,0 +1,63 @@
+# land_check post pk checks simulated on the run's new objects (lvw_new_ns) v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+004a9cb0 leaf-line OK
+004a9cb0 note gained NOADDR reach n ?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+004a9cb0 note gained NOADDR reach n ??$_Destroy@J@std@@YAXPAJ@Z
+004ac140 leaf-line OK
+004ac140 note gained NOADDR reach n ??1?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@XZ
+004ac140 note gained NOADDR reach n ?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+004ac140 note gained NOADDR reach n ??$_Destroy@J@std@@YAXPAJ@Z
+004ac140 note gained NOADDR reach n ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAE@XZ
+004ac140 note gained NOADDR reach n ?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ
+004ac140 note gained NOADDR reach n ??1?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@XZ
+0065b598 leaf-line OK
+0065b598 note gained NOADDR reach n ??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+0065b598 leafref NEQ, RN564-2 (symeq HEAD = new, not in run tables) 0040f020 ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+004ac8a0 leaf-line OK
+004ac8a0 note gained NOADDR reach n ??1?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@XZ
+004ac8a0 note gained NOADDR reach n ?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+004ac8a0 note gained NOADDR reach n ??$_Destroy@J@std@@YAXPAJ@Z
+004ac8a0 note gained NOADDR reach n ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAE@XZ
+004ac8a0 note gained NOADDR reach n ?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ
+004ac8a0 note gained NOADDR reach n ??1?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@XZ
+00519f50 leaf-line OK
+00519f50 note gained NOADDR reach n ??1?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@XZ
+00519f50 note gained NOADDR reach n ?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+00519f50 note gained NOADDR reach n ??$_Destroy@J@std@@YAXPAJ@Z
+00519f50 note gained NOADDR reach n ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAE@XZ
+00519f50 note gained NOADDR reach n ?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ
+00519f50 note gained NOADDR reach n ??1?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@XZ
+004ad8d0 leaf-line OK
+004ad8d0 note gained NOADDR reach n ??1?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@XZ
+004ad8d0 note gained NOADDR reach n ?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+004ad8d0 note gained NOADDR reach n ??$_Destroy@J@std@@YAXPAJ@Z
+004ad8d0 note gained NOADDR reach n ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAE@XZ
+004ad8d0 note gained NOADDR reach n ?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ
+004ad8d0 note gained NOADDR reach n ??1?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@XZ
+004ad8d0 note gained NOADDR reach n ??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+006380c0 leaf-line OK
+006380c0 note gained NOADDR reach n ?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+006380c0 note gained NOADDR reach n ??$_Destroy@J@std@@YAXPAJ@Z
+006380c0 note gained NOADDR reach n ?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ
+006380c0 note gained NOADDR reach n ?clear@?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEXXZ
+0075fc40 leaf-line OK
+0075fc40 note gained NOADDR reach n ??1?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@XZ
+0075fc40 note gained NOADDR reach n ?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+0075fc40 note gained NOADDR reach n ??$_Destroy@J@std@@YAXPAJ@Z
+0075fc40 note gained NOADDR reach n ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAE@XZ
+0075fc40 note gained NOADDR reach n ?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ
+0075fc40 note gained NOADDR reach n ??1?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@XZ
+0075fc40 note gained NOADDR reach n ??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+0075fc40 note gained NOADDR reach n ??_G?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEPAXI@Z
+006cf1d0 leaf-line OK
+006cf1d0 note gained NOADDR reach n ??1?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAE@XZ
+006cf1d0 note gained NOADDR reach n ?deallocate@?$allocator@U?$_Rb_tree_node@J@std@@@std@@QAEXPAU?$_Rb_tree_node@J@2@I@Z
+006cf1d0 note gained NOADDR reach n ??$_Destroy@J@std@@YAXPAJ@Z
+006cf1d0 note gained NOADDR reach n ??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@J@std@@U12@V?$allocator@U?$_Rb_tree_node@J@std@@@2@@std@@QAE@XZ
+006cf1d0 leafref NEQ, RN564-2 (symeq HEAD = new, not in run tables) 004da2ac ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJJ@std@@U?$_Select1st@U?$pair@$$CBJJ@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJJ@std@@@2@@Z
+006cf1d0 debt reach-only NEQ also in HEAD 004db91f
+006cf1d0 note gained NOADDR reach n ?clear@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEXXZ
+006cf1d0 note gained NOADDR reach n ??1?$_Rb_tree_base@JV?$allocator@J@std@@@std@@QAE@XZ
+006cf1d0 debt reach-only NEQ also in HEAD 004dd2b1
+006cf1d0 debt reach-only NEQ also in HEAD 004df885
+006cf1d0 note gained NOADDR reach n ??1?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAE@XZ
+holds: 0

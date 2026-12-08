@@ -4474,7 +4474,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004a9a80	Reset	CCountedPointer<CSkeletalMorphResourceManager>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 004a9b50	DeleteData	CCountedPointer<CAtmosProcess>	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CTCMapwho_OnDie_004a9b50.cpp
 004a9b70	DeleteObject_CActiveEntity_004a9b70	_global	__thiscall	void	1	CTCMapwho *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CTCMapwho_OnDie_004a9b70.cpp
-004a9cb0	_M_erase	std::_Rb_tree<long,long,_Identity<long>,...>	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
+004a9cb0	_M_erase	std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
 004a9cf0	clear	std::_List_base<CMessageEvent, std::allocator<CMessageEvent>>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted									
 004a9d30	StdList_Clear_004a9d30	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CGuiControlTreePane_SortTreeRecursively_004a9d30.cpp
 004a9da0	GetPBestThing<CFilter_Bind2<CThingFilter_HasTC, CThingFilter_In2DRange >, CThingCompare_Nearest, CThing>	CThingSearchTools	__thiscall	bool	4	CThingSearchTools *,CFilter_Bind2<CThingFilter_HasTC,CThingFilter_In2DRange> *,CThingCompare_Nearest *,CThing * *	1	yes	accepted									
@@ -4620,7 +4620,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004ac060	list	std::list<CThingAICreature*>	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\global_ListNodeAllocateSelfLinkedRegionLoad_004ac060.cpp
 004ac0b0	_Rb_tree	std::_Rb_tree<CUnprovenKey_004ac0b0,CUnprovenValue_004ac0b0,CUnprovenKeyOfValue_004ac0b0,std::less<CUnprovenKey_004ac0b0>,std::allocator<CUnprovenValue_004ac0b0> >	unknown	undefined	0		0	yes	accepted									
 004ac0f0	erase	std::vector	unknown	undefined	0		0	yes	accepted									
-004ac140	~CRetailTree_erase004a9cb0	CRetailTree_erase004a9cb0	unknown	undefined	0		0	yes	accepted									
+004ac140	~_Rb_tree	std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >	unknown	undefined	0		0	yes	accepted									
 004ac190	RbTree_Clear_004ac190	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\CTCCarryable_OnKill_004ac190.cpp
 004ac1d0	_M_clear	std::vector<CIntelligentPointer<CThing> >	__thiscall	void	1	vector<CConversation,std::allocator<CConversation>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4a\vectorCConversationstd_allocatorCConversation_004ac1d0.cpp
 004ac210	_Rb_tree	std::_Rb_tree<CUnprovenKey_004ac210,CUnprovenValue_004ac210,CUnprovenKeyOfValue_004ac210,std::less<CUnprovenKey_004ac210>,std::allocator<CUnprovenValue_004ac210> >	unknown	undefined	0		0	yes	accepted									

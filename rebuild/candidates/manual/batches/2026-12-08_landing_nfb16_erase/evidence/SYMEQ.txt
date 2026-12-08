@@ -1,0 +1,10 @@
+# erase: every ??_G / ??_E the run's new objects gain over their HEAD objects (pk_all GAINED, gates.sh).
+# Only one: ??_G of std::set<long> in 0x0075FC40 (pick-any, unreferenced by the leaf). pk_all --addrs at retail 0x00519100 (the landed
+# set<long> scalar deleting destructor row, 86 bytes; it has no self_symbols / reloc_bindings line, hence NOADDR in the plain run):
+EQ	EQ	00519100	o	pickany	86	86	n	n	??_G?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEPAXI@Z
+# symeq (coordinator/symeq.py) of that symbol across all new and HEAD objects of the run:
+3b88bda4e001 insns=31 0075fc40.obj (new)
+# 0x004AD8D0's ??_GCEntryListOwner_004ad8d0 is the row's own leaf (RELOCATION_MATCH), present at HEAD too. ??_GCCharString in 0x0075FC40 is in the HEAD object too (EQ_AMBIG, same 11 addresses).
+# symeq against the landed row 0x00519100 (its HEAD source compiled with its catalog flags /O2 /Oy /W3, x/s519):
+3b88bda4e001 insns=31 00519100.obj (landed row 0x00519100, HEAD)
+3b88bda4e001 insns=31 0075fc40.obj (new, run erase)

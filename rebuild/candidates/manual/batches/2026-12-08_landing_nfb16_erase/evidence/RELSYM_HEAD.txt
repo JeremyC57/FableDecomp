@@ -1,0 +1,4 @@
+0065b598 UNDEF not in PDB sets / bindings: ??1CThingPointerList@@QAE@XZ
+006cf1d0 UNDEF not in PDB sets / bindings: ?v00@CTCBase@@UAEXXZ
+006cf1d0 UNDEF not in PDB sets / bindings: ?v01@CTCWife@@UAEXXZ
+relsym: 9 objects, 3 problems, 0 vftables unbound at the retail address

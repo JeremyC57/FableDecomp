@@ -1,0 +1,51 @@
+addr       parity           behav  name
+004a9cb0   RELOCATION_MATCH PASS   _M_erase
+004ac140   RELOCATION_MATCH PASS   ~_Rb_tree
+004ac8a0   RELOCATION_MATCH PASS   ~CRetailTree_erase004a9cb0
+  WARN leaf "`scalar deleting destructor'" matches no symbol in 004ad8d0.obj; graded the largest function
+  WARN leaf "`scalar deleting destructor'" matches no symbol in 004ad8d0.obj; graded the largest function
+004ad8d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00519f50   RELOCATION_MATCH PASS   ~CRetailTree_erase004a9cb0
+006380c0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+006380c0   RELOCATION_MATCH PASS   Clear
+0065b598   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065b598   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0065b598   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+0065b598   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0065b598   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065b598   WARN RELOC_NAME: ??1CThingPointerList@@QAE@XZ -> 004b8940 labelled 'std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>::~list'
+0065b598   WARN RELOC_NAME: ??1CMarkerPointerList@@QAE@XZ -> 0065f300 labelled '_global::StdList_Dtor_0065f300'
+0065b598   WARN RELOC_NAME: ??1CCrateTaskList@@QAE@XZ -> 0066066d labelled '_global::StdList_Dtor_0066066d'
+0065b598   WARN RELOC_NAME: ??1CSecuritySweepTaskList@@QAE@XZ -> 00660656 labelled '_global::StdList_Dtor_00660656'
+0065b598   WARN RELOC_NAME: ??1CCropTaskList@@QAE@XZ -> 0066063f labelled '_global::StdList_Dtor_0066063f'
+0065b598   WARN RELOC_NAME: ??1CPatrolTaskList@@QAE@XZ -> 00660628 labelled '_global::StdList_Dtor_00660628'
+0065b598   WARN RELOC_NAME: ??1CHornTaskList@@QAE@XZ -> 00660611 labelled '_global::StdList_Dtor_00660611'
+0065b598   WARN RELOC_NAME: ??1CTorchTaskList@@QAE@XZ -> 006605fa labelled '_global::StdList_Dtor_006605fa'
+0065b598   WARN RELOC_NAME: ??1CTrackNodePointerList@@QAE@XZ -> 0065f22c labelled '_global::StdList_Dtor_0065f22c'
+0065b598   WARN RELOC_NAME: ??1CObjectPointerList@@QAE@XZ -> 0065f1fa labelled '_global::StdList_Dtor_0065f1fa'
+0065b598   WARN RELOC_NAME: ??1CCreaturePointerList@@QAE@XZ -> 00512890 labelled '_global::StdList_Dtor_00512890'
+0065b598   WARN RELOC_NAME: ??1CBuildingPointerList@@QAE@XZ -> 0065f1c8 labelled '_global::StdList_Dtor_0065f1c8'
+0065b598   RELOCATION_MATCH PASS   ~CTCVillage
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CHeroMarriageDef (engine/CHeroMarriageDef.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CTCWife (engine/CTCWife.h)
+006cf1d0   RELOCATION_MATCH PASS   ~CTCWife
+0075fc40   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0075fc40   WARN GENERIC_STRUCT module=CTCCameraPointScriptedSpline (use engine/CTCCameraPointScriptedSpline.h)
+0075fc40   RELOCATION_MATCH PASS   Destroy
+
+WINS: 9
+  004a9cb0 RELOCATION_MATCH std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >::?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z
+  004ac140 RELOCATION_MATCH std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >::??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ
+  004ac8a0 RELOCATION_MATCH CRetailTree_erase004a9cb0::??1CRetailTree_erase004a9cb0@
+  004ad8d0 RELOCATION_MATCH CEntryListOwner_004ad8d0::`scalar deleting destructor'
+  00519f50 RELOCATION_MATCH CRetailTree_erase004a9cb0::??1CRetailTree_erase004a9cb0@
+  006380c0 RELOCATION_MATCH NThingMap::CThingMapManager::Clear
+  0065b598 RELOCATION_MATCH CTCVillage::??1CTCVillage@
+  006cf1d0 RELOCATION_MATCH CTCWife::??1CTCWife
+  0075fc40 RELOCATION_MATCH CTCCameraPointScriptedSpline::?CTCCameraPointScriptedSpline_Destroy@@YIXPAVCTCCameraPointScriptedSpline@@@Z

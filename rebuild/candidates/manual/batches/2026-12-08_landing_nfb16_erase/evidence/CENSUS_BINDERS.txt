@@ -1,0 +1,65 @@
+CEntryListOwner004ad8d0_scalardeletingdestructor_004ad8d0.cpp	D	??1CRetailEntryList_004ad8d0@@QAE@XZ	UNBOUND
+CEntryListOwner004ad8d0_scalardeletingdestructor_004ad8d0.cpp	U	?EraseFrom@CRetailEntryList_004ad8d0@@QAEXPAUSEntryNode_004ad8d0@@@Z	004a9cb0
+CEntryListOwner004ad8d0_scalardeletingdestructor_004ad8d0.cpp	D	?clear@CRetailEntryList_004ad8d0@@QAEXXZ	UNBOUND
+NONE	00/4a/CTCCarryable_OnKill_004ab570.cpp
+CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_004ac140.cpp	D	??1CRetailTree_erase004a9cb0@@QAE@XZ	UNBOUND
+CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_004ac140.cpp	U	?Erase@CRetailTree_erase004a9cb0@@QAEXPAUnode@1@@Z	004a9cb0
+CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_004ac8a0.cpp	D	??1CRetailTree_erase004a9cb0@@QAE@XZ	UNBOUND
+CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_004ac8a0.cpp	U	?Erase@CRetailTree_erase004a9cb0@@QAEXPAUnode@1@@Z	004a9cb0
+NONE	00/4a/DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_004ad310.cpp
+unattributed_FreeTreeCTreeOwner004a9cb0_004a9cb0.cpp	D	?FreeTree_CTreeOwner_004a9cb0@CTreeOwner_004a9cb0@@QAEXPAUSNode@@@Z	004a9cb0
+CRetailTree005114f0_operator_00512ce0.cpp	U	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+NONE	00/4a/boost_checkeddeleteCGameTimeManager_004add30.cpp
+CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_00519f50.cpp	D	??1CRetailTree_erase004a9cb0@@QAE@XZ	UNBOUND
+CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_00519f50.cpp	U	?Erase@CRetailTree_erase004a9cb0@@QAEXPAUnode@1@@Z	004a9cb0
+CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_00517850.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+CRetailTreeerase004a9cb0_CRetailTreeerase004a9cb0_00517850.cpp	U	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+STLvector_resize_0051d240.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+STLvector_resize_0051d240.cpp	U	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+NThingMapCThingMapManager_CThingMapManager_0051a0a0.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+NThingMapCThingMapManager_CThingMapManager_0051a0a0.cpp	U	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+global_DestroyRangeTree0051ac70_0051ac70.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+global_DestroyRangeTree0051ac70_0051ac70.cpp	D	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+stdset_scalardeletingdestructor_00519100.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+stdset_scalardeletingdestructor_00519100.cpp	U	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+CTCInventoryTrade_ApplyTattooCard_005ad305.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+CTCInventoryTrade_ApplyTattooCard_005ad305.cpp	D	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp	D	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+CTCInventoryMap_ConstructMapList_0060c900.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+CTCInventoryMap_ConstructMapList_0060c900.cpp	D	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+CTCInventoryMap_ConstructPCMapList_0060eeb0.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+CTCInventoryMap_ConstructPCMapList_0060eeb0.cpp	D	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+NONE	00/63/CTCCarryable_OnKill_00638e50.cpp
+NThingMapCThingMapManager_Clear_006380c0.cpp	D	?Clear@CActiveGameMapsSet@NThingMap@@QAEXXZ	UNBOUND
+NThingMapCThingMapManager_Clear_006380c0.cpp	U	?Erase@CActiveGameMapsSet@NThingMap@@QAEXPAUNode@12@@Z	004a9cb0
+stdRbtree_erase_00638ee0.cpp	D	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+CTCVillage_CTCVillage_0065b598.cpp	U	??1CCrimeSet@@QAE@XZ	004ac140
+CTCVillage_RemoveApologiseableCrimes_0065ce56.cpp	D	?begin@CCrimeSet@@QBE?AUSCrimeIterator@@XZ	UNBOUND
+CTCVillage_RemoveApologiseableCrimes_0065ce56.cpp	D	?end@CCrimeSet@@QBE?AUSCrimeIterator@@XZ	UNBOUND
+CTCVillage_ClearCrimes_0065c2d0.cpp	D	??0CCrimeSetIterator@@QAE@PAU_Rb_tree_node_base@@@Z	UNBOUND
+CTCVillage_ClearCrimes_0065c2d0.cpp	D	??9CCrimeSetIterator@@QBE_NABU0@@Z	UNBOUND
+CTCVillage_ClearCrimes_0065c2d0.cpp	D	??DCCrimeSetIterator@@QBEJXZ	UNBOUND
+CTCVillage_ClearCrimes_0065c2d0.cpp	D	??ECCrimeSetIterator@@QAEAAU0@XZ	UNBOUND
+CTCVillage_ClearCrimes_0065c2d0.cpp	D	?begin@CCrimeSet@@QAE?AUCCrimeSetIterator@@XZ	UNBOUND
+CTCVillage_ClearCrimes_0065c2d0.cpp	D	?end@CCrimeSet@@QAE?AUCCrimeSetIterator@@XZ	UNBOUND
+CTCVillage_RemoveCrime_0065c146.cpp	D	?erase@CCrimeSet@@QAEKABJ@Z	00639590
+CTCVillage_RemoveCrime_0065c146.cpp	D	?size@CCrimeSet@@QBEKXZ	UNBOUND
+CTCVillage_RemoveTimedoutCrimes_0065a7a9.cpp	D	?begin@CCrimeSet@@QBE?AUSCrimeIterator@@XZ	UNBOUND
+CTCVillage_RemoveTimedoutCrimes_0065a7a9.cpp	D	?end@CCrimeSet@@QBE?AUSCrimeIterator@@XZ	UNBOUND
+CTCVillage_RemoveTimedoutCrimes_0065a7a9.cpp	U	?erase@CCrimeSet@@QAEXUSCrimeIterator@@@Z	00638d70
+CTCVillage_RemoveTimedoutCrimes_0065a7a9.cpp	D	?size@CCrimeSet@@QBEKXZ	UNBOUND
+CTCCameraPointScriptedSpline_Destroy_0075fc40.cpp	U	?Erase@Tree@@QAEXPAUNode@@@Z	004a9cb0
+CTCWife_CTCWife_006cf1d0.cpp	D	??1CLongTree@@QAE@XZ	UNBOUND
+CTCWife_CTCWife_006cf1d0.cpp	U	?_M_erase@CLongTree@@QAEXPAUSLongNode@@@Z	004a9cb0
+CTCWife_CTCWife_006cf1d0.cpp	D	?clear@CLongTree@@QAEXXZ	UNBOUND
+anonymousnamespace_CombatStressTestDebug_00834530.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+anonymousnamespace_CombatStressTestDebug_00834530.cpp	D	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+CTCInventoryQuests_ConstructQuestListPC_0061e6d0.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+CTCInventoryQuests_ConstructQuestListPC_0061e6d0.cpp	D	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+NONE	00/ad/CVertexGroupBlockOptimiser_CountRemainingCurrentBlockSegments_00ad9120.cpp
+QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+QuadricOptimiserInternalsCOptimisedPrimitive_Initialise_00aca830.cpp	D	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+CTCInventoryQuests_ConstructQuestList_0061b610.cpp	D	??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ	004ac140
+CTCInventoryQuests_ConstructQuestList_0061b610.cpp	D	?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z	004a9cb0
+CENSUS_DONE 33

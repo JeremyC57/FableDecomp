@@ -1,0 +1,33 @@
+addr       parity           behav  name
+004a9cb0   RELOCATION_MATCH PASS   _M_erase
+004ac140   WARN STANDIN_LEAF ??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ (catalog CRetailTree_erase004a9cb0::~CRetailTree_erase004a9cb0; names another function)
+004ac140   RELOCATION_MATCH PASS   ~CRetailTree_erase004a9cb0
+0065b598   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065b598   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0065b598   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+0065b598   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0065b598   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065b598   HEADER_POLICY    -      ~CTCVillage
+004ac8a0   LEAF_MISMATCH(??1CRetailTree_erase004a9cb0@@QAE@XZ) PASS   ~CRetailTree_erase004a9cb0
+00519f50   LEAF_MISMATCH(??1CRetailTree_erase004a9cb0@@QAE@XZ) PASS   ~CRetailTree_erase004a9cb0
+  WARN leaf "`scalar deleting destructor'" matches no symbol in 004ad8d0.obj; graded the largest function
+004ad8d0   LEAF_MISMATCH(??_GCEntryListOwner_004ad8d0@@QAEPAXI@Z) PASS   `scalar deleting destructor'
+006380c0   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+006380c0   HEADER_POLICY    -      Clear
+0075fc40   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0075fc40   WARN GENERIC_STRUCT module=CTCCameraPointScriptedSpline (use engine/CTCCameraPointScriptedSpline.h)
+0075fc40   HEADER_POLICY    -      Destroy
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CHeroMarriageDef (engine/CHeroMarriageDef.h)
+006cf1d0   WARN SHARED_HEADER_AVAILABLE CTCWife (engine/CTCWife.h)
+006cf1d0   HEADER_POLICY    -      ~CTCWife
+
+WINS: 2
+  004a9cb0 RELOCATION_MATCH _unattributed::?_M_erase@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEXPAU?$_Rb_tree_node@J@2@@Z
+  004ac140 RELOCATION_MATCH CRetailTree_erase004a9cb0::??1?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAE@XZ
+EXIT 0

@@ -1,33 +1,18 @@
-// CRetailTree_erase004a9cb0::~CRetailTree_erase004a9cb0() -- std::map/set destructor: erase all nodes through 0x004A9CB0, reset the head, free it
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AC8A0, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x004A9CB0 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
-extern "C" void __cdecl free(void* block);
+// CRetailTree_erase004a9cb0::~CRetailTree_erase004a9cb0() -- a byte-identical copy of the STLport set<long> tree destructor (clear() erases every node through _M_erase and re-links the header, then the base frees the header node)
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004AC8A0, oracle length 66 bytes, thiscall plain `ret`, /O2.
+// Identity: not proven. The body is byte-identical to the set<long> tree destructor 0x004AC140 (and to ~CMapDesc 0x00517850); retail has
+//   no ICF, so this is another instance (another class whose only member is a set<long>, or an implicit ~set<long>), but nothing in retail
+//   calls or references it (no E8/E9 site, no data reference), so the owner is not identified (FLAGS: the made-up self stays, shared with
+//   the other unreferenced copy 0x004AC8A0 / 0x00519F50).
+// Binder port (run erase, 2026-12-08): the tree is now the shared STLport set<long> tree of stlport/fable_map.h, so the erase call binds
+//   std::_Rb_tree<long,...>::_M_erase 0x004A9CB0 by its STLport spelling (was the made-up ?Erase@CRetailTree_erase004a9cb0@@QAEXPAUnode@1@@Z).
+// Callees: std::_Rb_tree<long,...>::_M_erase 0x004A9CB0, free 0x00BFEA14.
+#include "stlport/fable_map.h"
 
-struct CRetailTree_erase004a9cb0 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x004A9CB0
+struct CRetailTree_erase004a9cb0 : std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> > {
     ~CRetailTree_erase004a9cb0();
 };
 
 CRetailTree_erase004a9cb0::~CRetailTree_erase004a9cb0()
 {
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
 }

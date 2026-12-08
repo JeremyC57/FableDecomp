@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?FreeTree_CTreeOwner_004a9cb0@CTreeOwner_004a9cb0@@QAEXPAUSNode@@@Z	004a9cb0	004a9cb0	made-up self respelt to the STLport _M_erase (already bound to 0x004A9CB0)
+delete	?Erase@CRetailTree_erase004a9cb0@@QAEXPAUnode@1@@Z	004a9cb0	004ac140	0x004AC140 now calls the STLport _M_erase (already bound to 0x004A9CB0)
+delete	?EraseFrom@CRetailEntryList_004ad8d0@@QAEXPAUSEntryNode_004ad8d0@@@Z	004a9cb0	004ad8d0	0x004AD8D0 now calls the STLport _M_erase
+delete	?Erase@CActiveGameMapsSet@NThingMap@@QAEXPAUNode@12@@Z	004a9cb0	006380c0	0x006380C0 now calls the STLport _M_erase
+delete	?Erase@Tree@@QAEXPAUNode@@@Z	004a9cb0	0075fc40	0x0075FC40 now calls the STLport _M_erase
+delete	?_M_erase@CLongTree@@QAEXPAUSLongNode@@@Z	004a9cb0	006cf1d0	0x006CF1D0 now calls the STLport _M_erase
+delete	??1CCrimeSet@@QAE@XZ	004ac140	0065b598	wrong binding, no fold: 0x0065B598 now calls the STLport ~_Rb_tree (already bound to 0x004AC140); CCrimeSet in no PDB set, Ego_r CTCVillage::PlayersCrimes is std::set<long>

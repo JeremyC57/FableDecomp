@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??_ECTCVillage@@UAEPAXI@Z	0066126b	0065b598	HP26 slot witness: ??_7CTCVillage@@6B@ slot 0 emitted by landed row 0065b598 (other_spelling; target agree_unverified)
+add	?v01@CTCWife@@UAEXXZ	006867f0	006cf1d0	HP26 slot witness: ??_7CTCWife@@6B@ slot 2 emitted by landed row 006cf1d0 (other_spelling; target agree_pdb)
+add	??_ECTCWife@@UAEPAXI@Z	006d2bd0	006cf1d0	HP26 slot witness: ??_7CTCWife@@6B@ slot 1 emitted by landed row 006cf1d0 (other_spelling; target agree_pdb)
+add	?v00@CTCBase@@UAEXXZ	006d4730	006cf1d0	HP26 slot witness: ??_7CTCWife@@6B@ slot 0 emitted by landed row 006cf1d0 (other_spelling; target agree_unverified)

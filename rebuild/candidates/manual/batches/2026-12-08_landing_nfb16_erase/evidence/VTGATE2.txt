@@ -1,0 +1,19 @@
+004a9cb0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+004a9cb0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+004ac140 new vtgate2: GATE2 OK vtmi: GATE2 OK
+004ac140 head vtgate2: GATE2 OK vtmi: GATE2 OK
+0065b598 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+0065b598 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+004ac8a0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+004ac8a0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00519f50 new vtgate2: GATE2 OK vtmi: GATE2 OK
+00519f50 head vtgate2: GATE2 OK vtmi: GATE2 OK
+004ad8d0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+004ad8d0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+006380c0 new vtgate2: GATE2 OK vtmi: GATE2 OK
+006380c0 head vtgate2: GATE2 OK vtmi: GATE2 OK
+0075fc40 new vtgate2: GATE2 OK vtmi: GATE2 OK
+0075fc40 head vtgate2: GATE2 OK vtmi: GATE2 OK
+006cf1d0 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+006cf1d0 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+# 0x0065B598 / 0x006CF1D0 vtgate2 + vtmi BAD: output byte-identical new v HEAD (paths stripped); not this run's

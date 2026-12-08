@@ -8,7 +8,7 @@
 //   CTCBase*>::LowerBound 0x0040F020 (inlined GetTC, key homed in the IS_THING_ALIVE temporary's slot);
 //   CTCVillageMember::SetPVillage(CTCVillage*) 0x007EE270; ~CBaseIntelligentPointer 0x00A01C10; the member containers'
 //   destructors (catalog labels "CActiveFile::OnReadFinished" are propagated): list<CIntelligentPointer<CThing>> 0x004B8940,
-//   list<CIntelligentPointer<CThingMarker>> 0x0065F300, set<long> 0x004AC140, the six task lists 0x006605FA .. 0x0066066D,
+//   list<CIntelligentPointer<CThingMarker>> 0x0065F300, the set<long> tree destructor 0x004AC140, the six task lists 0x006605FA .. 0x0066066D,
 //   list<CIntelligentPointer<CThingTrackNode>> 0x0065F22C, list<CIntelligentPointer<CThingObject>> 0x0065F1FA,
 //   list<CIntelligentPointer<CThingAICreature>> 0x00512890, list<CIntelligentPointer<CThingBuilding>> 0x0065F1C8;
 //   CTCBase::~CTCBase 0x00686830 (manifest "~CChunkedFileChunk" is propagated).
@@ -19,6 +19,11 @@
 // Shape: the villager walk re-reads the list head for the end test; the member pointer is uninitialised when the
 //   interface is absent (retail calls SetPVillage on the stale [ebp-8]); the CDefPointer release is inline
 //   (`dec [ecx+4] ; jne ; call [eax+4]` then `and [edi],0`).
+// Run erase (2026-12-08): PlayersCrimes (Ego_r set<long,std::less<long>,std::allocator<long> >, retail +0x64) is the shared STLport
+//   std::set<long> of stlport/fable_map.h (was the row-local CCrimeSet stand-in): the implicit ~set calls the tree destructor, so the
+//   call at 0x0065B654 binds ??1?$_Rb_tree<long,...> 0x004AC140 by its STLport spelling (was the made-up ??1CCrimeSet@@QAE@XZ).
+//   FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY keeps the tree destructor declared only, so this /Os TU references the /O2 COMDAT 0x004AC140
+//   instead of emitting its own /Os copies of ~_Rb_tree / _M_erase (pick-any NEQ at 0x004AC140 / 0x004A9CB0 otherwise).
 #include "fable_compiler.h"
 #pragma optimize("s", on)
 class CTCBase;
@@ -27,6 +32,8 @@ class CTCVillage;
 
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
 #include "engine/CVectorMap.h"
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "stlport/fable_map.h"
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing {
@@ -64,7 +71,6 @@ struct SPersonNode {                            // STLport list node: next, prev
 
 struct CThingPointerList          { void* _M_node; ~CThingPointerList(); };          // 0x004B8940 list<CIntelligentPointer<CThing>>
 struct CMarkerPointerList         { void* _M_node; ~CMarkerPointerList(); };         // 0x0065F300 list<CIntelligentPointer<CThingMarker>>
-struct CCrimeSet                  { void* _M_header[3]; ~CCrimeSet(); };              // 0x004AC140 set<long>
 struct CCrateTaskList             { void* _M_node; ~CCrateTaskList(); };             // 0x0066066D list<CCountedPointer<CVillageTaskCarryCrate>>
 struct CSecuritySweepTaskList     { void* _M_node; ~CSecuritySweepTaskList(); };     // 0x00660656 list<CCountedPointer<CVillageTaskSecuritySweep>>
 struct CCropTaskList              { void* _M_node; ~CCropTaskList(); };              // 0x0066063F list<CCountedPointer<CVillageTaskPickCrops>>
@@ -128,7 +134,7 @@ class CTCVillage : public CTCBase { public:                   // vtable 0x0125A9
     CCropTaskList          CropTasks;           // +0x58
     CSecuritySweepTaskList SecuritySweepTasks;  // +0x5c
     CCrateTaskList         CrateTasks;          // +0x60
-    CCrimeSet              PlayersCrimes;       // +0x64
+    std::set<long>         PlayersCrimes;       // +0x64
     CMarkerPointerList     VillageMarkers;      // +0x70
     CThingPointerList      VillageDummies;      // +0x74
     unsigned char          _pad_0x78[0x1c];     // Initialised .. TimeIsPaused
