@@ -19348,7 +19348,7 @@ address	symbol	status	leaf_given
 00a56c80	?IntersectsWith@C2DLineF@@QBE_NABV1@AAVC2DVector@@M@Z	RELOCATION_MATCH	IntersectsWith
 00a56ff0	?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z	RELOCATION_MATCH	OnLeft
 00a57430	?GetDist@C2DLineF@@QBEMABV1@PAM1PA_N@Z	RELOCATION_MATCH	GetDist
-00a577b0	?IntersectsWith@C2DLineF@X_00a577b0@@QBE_NABUC2DBoxF@2@@Z	RELOCATION_MATCH	IntersectsWith
+00a577b0	?ContainedBy@C2DLineF@@QBE_NABVC2DBoxF@@@Z	RELOCATION_MATCH	?ContainedBy@C2DLineF@@QBE_NABVC2DBoxF@@@Z
 00a57a40	?IsWithinDist@C2DLineF@@QAE_NABVC2DVector@@M@Z	RELOCATION_MATCH	?IsWithinDist@C2DLineF@@QAE_NABVC2DVector@@M@Z
 00a57ad0	?IntersectsWith@C2DLineF@@QAEHPBVC2DBoxI@@@Z	RELOCATION_MATCH	IntersectsWith
 00a57bd0	?IntersectsWith@C2DLineF@@QAEHPBVC2DBoxF@@@Z	RELOCATION_MATCH	IntersectsWith
@@ -29646,3 +29646,4 @@ address	symbol	status	leaf_given
 00c2d080	??_GCEventContainer@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventContainer@@UAEPAXI@Z
 00c2d0a0	??_GCEventScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventScript@@UAEPAXI@Z
 00a90860	?Sizeof@C3DPrimitive2@@QBEKXZ	RELOCATION_MATCH	?Sizeof@C3DPrimitive2@@QBEKXZ
+0069e2e0	?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ

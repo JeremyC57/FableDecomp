@@ -7950,7 +7950,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?erase@CSectionIndexMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z	009f0e80	009f03b0
 ?erase@CStringSectionMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z	009f0e30	009f03b0
 ?find@CSectionIndexMap@CodeSections@@QAE?AU_Rb_tree_iterator@2@ABI@Z	009f0d90	009f03b0
-?OnLeft@C2DLineF@X_00a577b0@@QBE_NABUC2DVector@2@@Z	00a56ff0	00a577b0
 ?TransferFloat@CArchive@X_00c3b970@@QAE_NAAM@Z	00c31b80	00c3b970
 ?TransferInt@CArchive@X_00c3b970@@QAE_NAAJ@Z	00c31b60	00c3b970
 ?TransferShort@CArchive@X_00c3b970@@QAE_NAAG@Z	00c31b70	00c3b970
@@ -42204,3 +42203,5 @@ _fprintf	00bfedf4	00a15890
 ?OnInit@CRotateAround@NCameraModes@@MAEXXZ	0087bf40	00699970
 ?OnInit@COrbitGame@NCameraModes@@MAEXXZ	0087c070	00699a50
 ?Update@COrbitGame@NCameraModes@@UAEXXZ	0087c150	00699a50
+?GetModeType@CStringAndCage@NCameraModes@@UBE?AW4EMode@2@XZ	0069dea0	0069e2e0
+?Update@CStringAndCageBase@NCameraModes@@UAEXXZ	008728c0	0069e2e0

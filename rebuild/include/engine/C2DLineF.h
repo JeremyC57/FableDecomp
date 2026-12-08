@@ -52,6 +52,12 @@ public:
     // ?IntersectsWith@C2DLineF@@QBE_NABV1@AAVC2DVector@@M@Z, out of line in retail at 0x00A56C80 (landed). Declaration only.
     bool IntersectsWith(const C2DLineF& line, C2DVector& intersection, float tolerance) const;   // 0x00A56C80
 #endif
+#ifdef FABLE_RETAIL_C2DLINEF_FLOAT_CTOR
+    // Retail opt-in (NFB13 run b12b18, row 0x00A577B0 ContainedBy): FableWin.pdb ??0C2DLineF@@QAE@MMMM@Z (0x031E0AB0; one PDB set),
+    // inline in retail: the four box edges are built member-wise in ContainedBy's frame (0x00A577B0..). Needs FABLE_RETAIL_C2DVECTOR.
+    // An Initialise() spelling of the same stores schedules the second inlined OnLeft differently (fmul order at 0x00A57883).
+    C2DLineF(float x1, float y1, float x2, float y2) : Point1(x1, y1), Point2(x2, y2) { }
+#endif
 #ifdef FABLE_RETAIL_C2DLINEF_SQUAREDDIST
     // Retail opt-in (chunk 875, row 0x00A1E5C0 CNavigatorAStar::CalculateAndMoveToPosProximity): Ego_r.pdb / FableWin.pdb
     // ??0C2DLineF@@QAE@ABVC2DVector@@0@Z (inline in retail: the two end points copied member-wise into the frame, 0x00A1F330..

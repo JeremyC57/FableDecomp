@@ -19,6 +19,7 @@
 #define FABLE_RETAIL_NCAMERAMODES_CBASE_TYPED_COMPOSITES
 #define FABLE_RETAIL_NCAMERAMODES_CSTRINGANDCAGE_CONSTRUCT
 #define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_GETTERS_INLINE
 #include "fable_string.h"
 #include "engine/CThing.h"
 #include "engine/CGameCameraManager.h"
@@ -41,13 +42,6 @@ template<class T>void CCountedPointer<T>::Reset(T* data)
 #ifdef _MSC_VER
 #pragma auto_inline(on)
 #endif
-float CTCCameraPointDefinitionBase::GetFOV()const{return FOV/360.0f;}
-// Unary+ preserves each original float return while folding its scalar result into the constructor argument.
-float CTCCameraPointGeneralCase::GetStringLength()const{return +(CameraStringLength);}
-float CTCCameraPointGeneralCase::GetCageRadius()const{return +(CameraCageRadius);}
-float CTCCameraPointGeneralCase::GetHeightOffset()const{return +(CameraHeightOffset);}
-bool CTCCameraPointGeneralCase::IsAutoGoBehind()const{return AutoGoBehind;}
-float CTCCameraPointGeneralCase::GetAutoGoBehindTime()const{return +(AutoGoBehindTime);}
 void CGameCameraManager::SwitchIntoGeneralCase()
 {
  const CThing* cam_pt=AvailableCamPoints.front().Get();

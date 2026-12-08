@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GetModeType@CStringAndCage@NCameraModes@@UBE?AW4EMode@2@XZ	0069dea0	0069e2e0	HP26 slot witness: ??_7CStringAndCage@NCameraModes@@6B@ slot 2 emitted by landed row 0069e2e0 (self; target agree_pdb)
+add	?Update@CStringAndCageBase@NCameraModes@@UAEXXZ	008728c0	0069e2e0	HP26 slot witness: ??_7CStringAndCage@NCameraModes@@6B@ slot 1 emitted by landed row 0069e2e0 (self; target agree_pdb)

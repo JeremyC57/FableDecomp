@@ -169,8 +169,6 @@ symbol	target
 ?GetTargetPosition@CThingAICreature@@QBE?AVC3DVector@@XZ	0082fe60
 ?IsKeyHeld@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	0041e10d
 ?IsKeyHeld@CManager@NUISystem@@QAE_NW4EUsedKeys@12@@Z	0041e16e
-?PushLookAround@CGameCameraManager@@QAEXXZ	00699970
-?PushLookAround@CGameCameraManager@@QAEXXZ	00699a50
 ?RemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	00a0d530
 ?RemoveAllInputProcesses@CInputProcessManager@@QAEXXZ	00a0d5f0
 ?SetAsSubString@CCharString@@QAEXPBDJ@Z	0099ef40

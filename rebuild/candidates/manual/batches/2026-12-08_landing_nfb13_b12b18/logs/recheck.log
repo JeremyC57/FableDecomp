@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0069e2e0   RELOCATION_MATCH PASS   SwitchIntoGeneralCase
+00a577b0   RELOCATION_MATCH PASS   ContainedBy
+
+WINS: 2
+  0069e2e0 RELOCATION_MATCH CGameCameraManager::?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ
+  00a577b0 RELOCATION_MATCH C2DLineF::?ContainedBy@C2DLineF@@QBE_NABVC2DBoxF@@@Z
