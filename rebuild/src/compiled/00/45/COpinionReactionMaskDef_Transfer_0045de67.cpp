@@ -11,7 +11,11 @@
 // key test `< 18` signed (`jge`), and erase takes the iterator BY VALUE -- a 4-byte class with a user copy
 // constructor built in its argument slot (`push ecx ; mov eax,esp ; mov [eax],esi`).
 // Leaf: ?Transfer@COpinionReactionMaskDef@@UAEXAAVCPersistContext@@@Z
+// Callee (DEF56): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind that spelling, witness
+//   0x00595222); called through stlport/fable_map.h (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up ?Increment@SRbGlobal@@SAPAUSReactionNode@@PAU2@@Z.
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
 #pragma optimize("s", on)
+#include "stlport/fable_map.h"
 enum EOpinionReactionType { OPINION_REACTION_NONE = 0 };
 
 struct SReactionNode {                             // STLport red-black node: colour, parent, left, right, value
@@ -23,17 +27,13 @@ struct SReactionNode {                             // STLport red-black node: co
     bool                 second;                   // +0x14
 };
 
-struct SRbGlobal {
-    static SReactionNode* __cdecl Increment(SReactionNode* node);   // 0x004292C0 (_Rb_global<bool>::_M_increment)
-};
-
 class CReactionIterator {
 public:
     SReactionNode* m_pNode;
     CReactionIterator(SReactionNode* node) : m_pNode(node) {}
     CReactionIterator(const CReactionIterator& other) : m_pNode(other.m_pNode) {}
     SReactionNode* operator->() const { return m_pNode; }
-    CReactionIterator& operator++() { m_pNode = SRbGlobal::Increment(m_pNode); return *this; }
+    CReactionIterator& operator++() { m_pNode = (SReactionNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)m_pNode); return *this; }
     bool operator!=(const CReactionIterator& other) const { return m_pNode != other.m_pNode; }
 };
 

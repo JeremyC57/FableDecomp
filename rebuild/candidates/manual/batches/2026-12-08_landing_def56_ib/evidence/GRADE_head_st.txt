@@ -1,0 +1,33 @@
+addr       parity           behav  name
+004293db   WARN RELOC_NAME: _Helper -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+004293db   WARN STANDIN_LEAF ?Fixup@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_004293db; generic placeholder)
+004293db   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_004293db
+0042a0ce   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+0042a0ce   HEADER_POLICY    -      RbTreeIterator_PostIncrement_0042a0ce
+00578df1   WARN RELOC_NAME: _sub -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+00578df1   WARN STANDIN_LEAF ?M@S@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_00578df1; generic placeholder)
+00578df1   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_00578df1
+005ba222   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005ba222   HEADER_POLICY    -      RbTreeIterator_PreIncrement_005ba222
+00578e02   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+00578e02   HEADER_POLICY    -      RbTreeIterator_PostIncrement_00578e02
+0059ab5f   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+0059ab5f   HEADER_POLICY    -      RbTreeIterator_PreIncrement_0059ab5f
+005b1876   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005b1876   HEADER_POLICY    -      RbTreeIterator_PostIncrement_005b1876
+005b1890   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005b1890   HEADER_POLICY    -      RbTreeIterator_PostIncrement_005b1890
+005ba51f   LEAF_MISMATCH(?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAUCRegion_Mini) PASS   RbTreeIterator_PostIncrement_005ba51f
+005cbf58   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005cbf58   HEADER_POLICY    -      RbTreeIterator_PostIncrement_005cbf58
+005b1546   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005b1546   HEADER_POLICY    -      RbTreeIterator_PreIncrement_005b1546
+0042a8bd   LEAF_MISMATCH(?MemoryAllocator_CountAllocatedBlocks@@YAHPAPAX0@Z) PASS   MemoryAllocator_CountAllocatedBlocks
+004753b1   LEAF_MISMATCH(?Distance_004753b1@@YAJABUSIterator@@0@Z) PASS   Distance_004753b1
+00431277   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+00431277   HEADER_POLICY    -      less<unsigned long>>
+
+WINS: 2
+  004293db RELOCATION_MATCH _global::?Fixup@T@@QAEPAU1@XZ
+  00578df1 RELOCATION_MATCH _global::?M@S@@QAEPAU1@XZ
+EXIT 0

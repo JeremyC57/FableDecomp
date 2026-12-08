@@ -6,8 +6,11 @@
 //   edi = this->m0;
 //   this->m0 = helper(edi);
 //   *out = edi;
+// Callee (DEF56): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind that spelling, witness
+//   0x00595222); called through stlport/fable_map.h (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up ?RegionExitTextHelper@@YAHH@Z.
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
+#include "stlport/fable_map.h"
 
-int __cdecl RegionExitTextHelper(int p);  // 0x4292c0, cdecl, one arg, returns int
 
 struct CRegion_MiniMap {
     int m0;  // offset 0x00: pointer/handle that gets swapped
@@ -18,6 +21,6 @@ void __fastcall CRegion_SetMiniMapRegionExitTextOffsetX(
         CRegion_MiniMap* self, int /*edx*/, int* out, int /*ignored*/)
 {
     int old = self->m0;
-    self->m0 = RegionExitTextHelper(old);
+    self->m0 = (int)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)old);
     *out = old;
 }

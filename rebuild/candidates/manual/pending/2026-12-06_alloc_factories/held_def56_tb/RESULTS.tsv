@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00589c55	ACCEPT	??1CTCInventory@@UAE@XZ	??1CTCInventory@@UAE@XZ	binder: ItemsMenuEntries / AssignedIcons on stlport/fable_map.h std::map instead of the row-local CComponentByLongMap (made-up ??1CComponentByLongMap@@QAE@XZ); self unchanged; test reworked (tree destructor stub)

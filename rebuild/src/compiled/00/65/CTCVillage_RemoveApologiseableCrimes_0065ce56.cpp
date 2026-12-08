@@ -1,4 +1,8 @@
+// Callee (DEF56): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind that spelling, witness
+//   0x00595222); called through stlport/fable_map.h (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up _RbIncrement.
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
 #pragma optimize("s", on)
+#include "stlport/fable_map.h"
 // CTCVillage::RemoveApologiseableCrimes(long) -- walks the set of the player's crimes and removes each one that can be apologised for
 // Leaf: RemoveApologiseableCrimes
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065CE56, length 50 bytes (`ret 4`; the parameter is unused). The catalog
@@ -21,13 +25,12 @@ struct SRbNode {                            // STLport _Rb_tree_node<long>
     long     _M_value_field;                // +0x10
 };
 
-extern "C" SRbNode* __cdecl RbIncrement(SRbNode* node);   // 0x004292C0 _Rb_global<bool>::_M_increment
 
 struct SCrimeIterator {
     SRbNode* _M_node;
     SCrimeIterator(SRbNode* node) : _M_node(node) { }
     long operator*() const { return _M_node->_M_value_field; }
-    SCrimeIterator& operator++() { _M_node = RbIncrement(_M_node); return *this; }
+    SCrimeIterator& operator++() { _M_node = (SRbNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)_M_node); return *this; }
     bool operator!=(const SCrimeIterator& other) const { return _M_node != other._M_node; }
 };
 

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00593ac7	ACCEPT	?OnReadFinished_13@@YIXPAUCActiveFile@@@Z	??1?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@XZ	respell + port onto stlport/fable_map.h (explicit instantiation of the tree destructor, FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE, /Os); new test; relabel

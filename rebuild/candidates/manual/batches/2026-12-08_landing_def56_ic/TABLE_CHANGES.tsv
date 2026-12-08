@@ -1,0 +1,7 @@
+action	symbol	target	witness	note
+delete	?Increment@SRbGlobal@@SAPAUSReactionNode@@PAU2@@Z	004292c0	0045de67	the witness's made-up callee spelling; the row now calls 0x004292C0 as std::_Rb_global<bool>::_M_increment through stlport/fable_map.h (already bound there, witness 00595222; self of 0x004292C0)
+delete	?RbIncrement@@YAPAUSRbNode@@PAU1@@Z	004292c0	0045f178	the witness's made-up callee spelling; the row now calls 0x004292C0 as std::_Rb_global<bool>::_M_increment through stlport/fable_map.h (already bound there, witness 00595222; self of 0x004292C0)
+delete	?_M_increment@@YAPAUSMapNode@@PAU1@@Z	004292c0	00463334	the witness's made-up callee spelling; the row now calls 0x004292C0 as std::_Rb_global<bool>::_M_increment through stlport/fable_map.h (already bound there, witness 00595222; self of 0x004292C0)
+delete	?_M_increment@_Rb_global@@SAPAUSRbNode@@PAU2@@Z	004292c0	0065a1fd	the witness's made-up callee spelling; the row now calls 0x004292C0 as std::_Rb_global<bool>::_M_increment through stlport/fable_map.h (already bound there, witness 00595222; self of 0x004292C0)
+delete	_RbIncrement	004292c0	0065ce56	the witness's made-up callee spelling; the row now calls 0x004292C0 as std::_Rb_global<bool>::_M_increment through stlport/fable_map.h (already bound there, witness 00595222; self of 0x004292C0)
+delete	?_M_increment@@YAPAUSNode@@PAU1@@Z	004292c0	005b406d	the witness's made-up callee spelling; the row now calls 0x004292C0 as std::_Rb_global<bool>::_M_increment through stlport/fable_map.h (already bound there, witness 00595222; self of 0x004292C0)

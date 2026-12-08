@@ -1,0 +1,16 @@
+# leaf ??1CTCInventory@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CBase@NHeroInformationScreens@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??_GCBase@NHeroInformationScreens@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPODVector@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPODVector@VCFadeInFadeOutBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@std@@YAXPAU?$pair@$$CBJPAVCComponent@NUISystem@@@0@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	00592bce	a2,b,c	pickany	45	45	n	y	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@Z
+EQ	EQ	00593235	a2,b,c	pickany	41	41	n	y	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	00593ac7	a	pickany	23	23	y	y	??1?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??_ECTCInventory@@WBDA@AEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCTCInventory@@UAEPAXI@Z

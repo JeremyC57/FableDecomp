@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	??_ECTCInventory@@WBDA@AEPAXI@Z	00582073	00589c55	HP26 slot witness: ??_7CTCInventory@@6BCBase@NHeroInformationScreens@@@ slot 0 emitted by landed row 00589c55 (other_spelling; target agree_pdb)
+add	??_ECTCInventory@@UAEPAXI@Z	00594cd2	00589c55	HP26 slot witness: ??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@ slot 0 emitted by landed row 00589c55 (other_spelling; target agree_unverified)
+add	??_ECBase@NHeroInformationScreens@@UAEPAXI@Z	00bfea08	00589c55	HP26 slot witness: ??_7CBase@NHeroInformationScreens@@6B@ slot 0 emitted by landed row 00589c55 (other_spelling; target agree_std)

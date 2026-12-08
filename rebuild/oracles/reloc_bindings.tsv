@@ -89,15 +89,12 @@ __ftol2	00bfea70	00405f40
 ??0CInputEvent@@QAE@XZ	00a04410	0041e10d
 ??1CInputEvent@@QAE@XZ	00a03b30	0041e10d
 ??ACKeyMap@CManager@NUISystem@@QAEAAJABW4EUsedKeys@12@@Z	0042d201	0041e10d
-_Helper	004292c0	004293db
 ?Override_0042992b@CMulti_0042992b@@UAEXXZ	0042992b	0042982f
 ?Override_004298f3@CMulti_004298f3@@UAEXXZ	004298f3	0042983f
 ?Override_0042990f@CMulti_0042990f@@UAEXXZ	0042990f	0042984f
-_RegionExitTextHelper	004292c0	0042a0ce
 ?Construct@CVector_0042a291@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z	00429418	0042a291
 ?Construct@CVector_0042a2ec@@QAEXUSIterator@@0ABUSInputIteratorTag@@@Z	004294ac	0042a2ec
 ?RBTree__GetMaxNode@@YAPAXPAX@Z	004294e2	0042a58d
-?GetNoAllocatedAreas@@YAPAXPAX@Z	004292c0	0042a8bd
 ??0CSecond_00429e29@@QAE@ABU0@@Z	00429e29	0042a944
 ?LinkedList_AllocateNode@@YGPAULinkedListInsertNode@@K@Z	00429fe3	0042ab33
 _EraseTreeNode	0042a34e	0042adb6
@@ -116,7 +113,6 @@ _helper_5b155a	0042a8bd	0042b44a
 ?Queue_Initialize@@YGXK@Z	00430022	0043019f
 ?Stack_Initialize@@YGXK@Z	0043006f	004301c9
 ??_7CParentDefClassBase@@6B@	01230cbc	00430370
-?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z	004292c0	00431277
 ??0CDefinitionManager@@QAE@ABVCWideString@@P6IXABVCCharString@@@Z@Z	009b0470	00433693
 ??_7CStartupDefinitionManager@@6B@	0123117c	00433693
 ?ErrorCallback@CStartupDefinitionManager@@KIXABVCCharString@@@Z	0043368c	00433693
@@ -399,7 +395,6 @@ _FreeThing@4	00451b82	00453630
 ?HHQ_vtbl@@3HA	01230ba0	0045ce22
 @MemberA48_dtor@4	0099eae0	0045ce22
 @MemberB28_dtor@4	0045645d	0045ce22
-?Increment@SRbGlobal@@SAPAUSReactionNode@@PAU2@@Z	004292c0	0045de67
 ?Transfer@CPersistContext@@QAEXAAVCReactionEnabledMap@@@Z	0045dee9	0045de67
 ?erase@CReactionEnabledMap@@QAEXVCReactionIterator@@@Z	0045deba	0045de67
 ?XferB@CPersistContext@@QAEXPAUSubB@@@Z	0045e30a	0045e2e9
@@ -471,7 +466,6 @@ _FreeThing@4	00451b82	00453630
 ?WaypointDestroyVtbl_01230ba0@@3QBQAXB	01230ba0	00472b63
 ??0CDialogueLayerDef@@QAE@ABU0@@Z	004663e7	00472e58
 ??4CEnvironmentThemeDefArray@@QAEAAU0@ABU0@@Z	00472eda	00472e83
-?Successor@@YAPAUSNode@@PAU1@@Z	004292c0	004753b1
 ??4Elem@@QAEAAU0@K@Z	0046ee2d	00476505
 ?_Insert_n@CArrayPair196@@QAEXPAUPair196@@IABU2@@Z	00476ff7	00476f4f
 ?erase@CArrayPair196@@QAEXPAUPair196@@0@Z	00476f9b	00476f4f
@@ -1300,8 +1294,6 @@ _puts	00bfeaf2	00565360
 ?SpendExperienceOnAbility@CTCInventoryExperience@@QAEXW4EHeroAbility@@@Z	005747a3	00576c0b
 ?SpendExperienceOnStat@CTCInventoryExperience@@QAEXW4EHeroTrainableStatType@@@Z	005746f7	00576c0b
 ?UpdateExperienceSpendLevelUp@CTCInventoryExperience@@QAEXXZ	005721fa	00576c0b
-_sub	004292c0	00578df1
-?Helper@@YAHPAX@Z	004292c0	00578e02
 ?Helper@CForwarder_00579044@@QAEPAXPAXABUSScalarTag@@J@Z	00578c50	00579044
 ?Helper@CForwarder_005790e7@@QAEPAXPAXABUSScalarTag@@J@Z	00578cf7	005790e7
 ?AllocateInsertNode_0057929a@@YGPAUInsertNode_0057929a@@K@Z	00578f1a	0057929a
@@ -1368,7 +1360,6 @@ _helper@16	005810da	00581266
 ?Helper@CForwarder_005939c7@@QAEPAXPAXABUSScalarTag@@J@Z	005930c4	005939c7
 ?InsertBefore@ListWrapper_005939ee@@QAEXPAKUListIterator_005939ee@@K@Z	005931b5	005939ee
 ?ListNode_AllocateNode_00593a9d@@YGXK@Z	005932ea	00593a9d
-?helper13@@YIXPAUCActiveFile@@@Z	00593235	00593ac7
 ?AllocateInsertNode_00593ade@@YGPAUInsertNode_00593ade@@K@Z	0059330e	00593ade
 ?AllocateInsertNode_00593b1a@@YGPAUInsertNode_00593b1a@@K@Z	0059332f	00593b1a
 ?ListNode_AllocateNode_00593b3f@@YGXK@Z	00593351	00593b3f
@@ -1382,14 +1373,10 @@ _helper@16	005810da	00581266
 ??0SEntry_00594df4@@QAE@XZ	00436560	00594df4
 ?Set@CArray_00594df4@@QAEXKABUSEntry_00594df4@@@Z	00594cee	00594df4
 ?InsertGrow@CRetailVector_CElement8_00592dfb@@QAEXPAUCElement8_00592dfb@@ABU2@ABUSScalarTag@@K_N@Z	00594d36	00594e15
-?RegionHelper_4292c0@@YAHH@Z	004292c0	0059ab5f
 ?FreeElements@@YGXPAPAX0@Z	0059aa64	0059ac77
 ??0CMember_0059aaf9Member@@QAE@XZ	0059aaf9	0059adf0
 ?ListNode_AllocateNode_0059b06e@@YGXK@Z	0059af5f	0059b06e
 ?g_frontEndNodeList@@3UCNodeList@@A	013b8a98	0047e07f
-_FableRegionXform_5b1546	004292c0	005b1546
-_RegionXformPtr	004292c0	005b1876
-_SetMiniMapRegionExitTextOffsetX_helper	004292c0	005b1890
 ?ListNode_AllocateNode_005b20f5@@YGXK@Z	005b1c79	005b20f5
 @Helper_16@4	005b1c18	005b211f
 ?ListNode_AllocateNode_005b2136@@YGXK@Z	005b1c9d	005b2136
@@ -1398,7 +1385,6 @@ _SetMiniMapRegionExitTextOffsetX_helper	004292c0	005b1890
 ?ListNode_AllocateNode_005b21ca@@YGXK@Z	005b1ce5	005b21ca
 @CActiveFile_PreRead@4	0042ade5	005b21f4
 ?RemoveAllAppearanceModifiers@CTCHeroAttachableAppearanceModifiers@@QAEXJ@Z	00706640	005b406d
-?_M_increment@@YAPAUSNode@@PAU1@@Z	004292c0	005b406d
 ?push_back@CClothingMenuEntryVector@@QAEXABUSClothingMenuEntry@@@Z	005bba5b	005b4771
 ?h_005b4ea8@@YGHHH@Z	005b43a2	005b4ea8
 ?clear@CMorphPrimitiveHandleMap@@QAEXXZ	004e4108	005b6a2d
@@ -1410,9 +1396,7 @@ _SetMiniMapRegionExitTextOffsetX_helper	004292c0	005b1890
 ??_7CTCInventoryClothing@@6BCBase@NHeroInformationScreens@@@	01243558	005b7049
 ??_7CTCInventoryClothing@@6BCTCInventoryBase@NInventory@@@	0124356c	005b7049
 ?ClearClothingMenuEntries@CTCInventoryClothing@@QAEXXZ	005b432c	005b7049
-_helper_4292c0	004292c0	005ba222
 ?Alloc_destroy@@YIXPAUAlloc@@PAUCountedPtr@@@Z	005ba0f8	005ba4f1
-?RegionExitTextHelper@@YAHH@Z	004292c0	005ba51f
 ?FableUmove_construct_005ba765@@YGXPAUFableUmoveElem_005ba765@@PAD@Z	005ba23a	005ba765
 ?FableUmove_construct_005ba778@@YGXPAUFableUmoveElem_005ba778@@PAD@Z	005ba2a3	005ba778
 ?Helper@CForwarder_005ba81b@@QAEPAXPAXABUSScalarTag@@J@Z	005ba371	005ba81b
@@ -1463,7 +1447,6 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?OpenInventory@CTCInventoryBase_Weapons@@QAEXXZ	005bd4ea	005c2f27
 ?GetHighlightedItem@CTCInventoryBase_Retail@@QAEJXZ	005bcae3	005cbd12
 ?Apply@TransferHelper@@QAEXPAVCPersistContext@@PAVCStringParser@@I@Z	00a3e0d0	005cbe9d
-?Region_ExitTextOffsetX_Alloc@@YAPAXPAX@Z	004292c0	005cbf58
 ??1CMember_0048afb0@@QAE@XZ	0048afb0	005cc091
 ??0CBase@NHeroInformationScreens@@QAE@XZ	0066e734	005cd2a6
 ??_7CTCInventoryStats@@6BCBase@NHeroInformationScreens@@@	01254ac4	005cd2a6
@@ -1716,7 +1699,6 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?Release58@CGuiControlComboBox_0065be32@@QAEXPAUCMember_0065be32@@@Z	006610a3	0065be32
 ?Release5c@CGuiControlComboBox_0065be32@@QAEXPAUCMember_0065be32@@@Z	006610b5	0065be32
 ?RemoveCrimeIfApologisable@CTCVillage@@QAEXJ@Z	0065c1fc	0065ce56
-_RbIncrement	004292c0	0065ce56
 ?Destroy_0065d263@@YIXPAX@Z	0065d263	0065e1db
 ?Destroy_0065d290@@YIXPAX@Z	0065d290	0065e25a
 ?Destroy_0065d29b@@YIXPAX@Z	0065d29b	0065e29d
@@ -6856,7 +6838,6 @@ __CIasin	00bfedc4	009de2a0
 ?g_SteeringDisabled@@3_NA	013d2d55	00a87580
 ??1CMemoryFile@@QAE@XZ	00412020	00418c3b
 ??_7CBinaryFileDataWriter@@6B@	0122ed7c	00418c3b
-?RbIncrement@@YAPAUSRbNode@@PAU1@@Z	004292c0	0045f178
 ?Transfer@CPersistContext@@QAEXAAU?$CRetailMap@W4EOpinion@@M@@@Z	0045f2ea	0045f178
 ?Transfer@CPersistContext@@QAEXAAU?$CRetailMap@W4EOpinionReactionType@@_N@@@Z	0045dee9	0045f178
 ?pop_front@CUpdateList@CMultiStatBar@NPlayerGui@@QAEXXZ	00655a86	00646c44
@@ -24398,7 +24379,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?PeekGuiDef@@YIPBVCPlayerGuiDef@@XZ	00438570	0064fc23
 ??$GetSubDef@VCEntitySoundDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@VCEntitySoundDef@@@@@Z	0065f604	006594bb
 ?CanStartEvent@CTCCrowdEvents@@QAE_NJJ@Z	00811380	006594bb
-?_M_increment@_Rb_global@@SAPAUSRbNode@@PAU2@@Z	004292c0	0065a1fd
 ??1CBuildingPointerList@@QAE@XZ	0065f1c8	0065b598
 ??1CCrateTaskList@@QAE@XZ	0066066d	0065b598
 ??1CCreaturePointerList@@QAE@XZ	00512890	0065b598
@@ -37151,7 +37131,6 @@ __imp__ShellExecuteA@24	0144027c	0099d8c0
 ?TransferMapIn_00463732@@YIXPAVCMemoryDataInputStream@@AAUCStringLongMap@@@Z	00463732	00463334
 ?TransferMapOut_0046367a@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z	0046367a	00463334
 ?TransferOutLong_009e2560@@YIXPAVCPersistContext@@PAVCCharString@@PAJ@Z	009e2560	00463334
-?_M_increment@@YAPAUSMapNode@@PAU1@@Z	004292c0	00463334
 ?clear@CStringLongMap@@QAEXXZ	0043027a	00463334
 ?insert_equal@CStringLongMap@@QAE?AUCStringLongIterator@@ABUCStringLongPair@@@Z	004636cf	00463334
 ?ApplyScriptedMapBrush@CMap@@QAEXABVCCharString@@J@Z	00820b80	004fe510

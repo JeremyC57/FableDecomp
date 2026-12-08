@@ -1,0 +1,9 @@
+# leaf ?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??0CStringLongPair@@QAE@ABVCCharString@@ABJ@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??0?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CPersistTraits@VCCharString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CStringLongPair@@QAE@XZ
+NEQ	NEQ	004115a0	b	pickany	52	88	n	n	??8?$CBasicString@D@@QBE_NPBD@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@QAE@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@J@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?find@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z
+NEQ	NEQ	0042bef2	b	pickany	22	20	n	n	?find@?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Const_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@ABVCCharString@@@Z

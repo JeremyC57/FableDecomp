@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00589c55   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00589c55   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00589c55   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00589c55   HEADER_POLICY    -      ~CTCInventory
+
+WINS: 0
+EXIT 0

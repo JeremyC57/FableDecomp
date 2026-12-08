@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00589c55   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00589c55   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00589c55   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00589c55   WARN RELOC_NAME: ??1CComponentByLongMap@@QAE@XZ -> 00593ac7 labelled '_global::StdList_Dtor_00593ac7'
+00589c55   WARN RELOC_NAME: ??1CRetailHandleVector@@QAE@XZ -> 00440c40 labelled 'std::vector<CConversation,std::allocator<CConversation>_>::~vector<CConversation,std::allocator<CConversation>_>'
+00589c55   WARN RELOC_NAME: ??1CEditBoxList@@QAE@XZ -> 005931f5 labelled 'std::list<T_005931f5>::~list'
+00589c55   RELOCATION_MATCH PASS   ~CTCInventory
+
+WINS: 1
+  00589c55 RELOCATION_MATCH CTCInventory::??1CTCInventory
+EXIT 0

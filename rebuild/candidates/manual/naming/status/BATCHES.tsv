@@ -478,6 +478,7 @@ T1	other	CActionDropGenericBox	1	1		0128d7bc
 T1	other	CActiveEntityScriptBase	1	35	engine/CActiveEntityScriptBase.h	00ce1110
 T1	other	CAnimFilterAnyGroup	1	1	engine/CAnimFilterAnyGroup.h	0127261c
 T1	other	CAnimFilterBase	1	1	engine/CAnimFilterBase.h	0122ffcc
+T1	other	CAnimFilterOfGroup	1	2	engine/CAnimFilterOfGroup.h	00739db0
 T1	other	CAnimateThing	1	2	engine/CAnimateThing.h	0070e8b0
 T1	other	CAnimationData	1	1		00a24d70
 T1	other	CAnimationSet	1	1	engine/CAnimationSet.h	005dc340
@@ -1405,7 +1406,6 @@ T3	other	CAction	1	1		0053fd00
 T3	other	CActionFollowCreature	1	1		00905180
 T3	other	CActionPlayCombatAnimation	1	1		00903590
 T3	other	CActiveQuest	1	1		004b9b90
-T3	other	CAnimFilterOfGroup	1	3	engine/CAnimFilterOfGroup.h	00739db0
 T3	other	CAnimatedBlock	1	1		00a8eb10
 T3	other	CAnimationEntry	1	1	engine/CAnimationEntry.h	00471954
 T3	other	CAnimationSet	1	2	engine/CAnimationSet.h	00461f3b
@@ -3911,7 +3911,7 @@ T3	-	CStreamBuffer	5	12		00c26090 00c262e0 00c26390 00c26410 00c26480
 T3	-	CTCMapwho	5	10	engine/CTCMapwho.h	00656e3e 00656fe9 00657022 006e26f0 00c0eb20
 T3	-	CVoiceParams	5	10		00c34410 00c34440 00c344d0 00c34500 00c34580
 T3	-	Tree	5	11		0042fe07 005bac73 005bac98 00bf67f0 00bf6d50
-T3	-	_Rb_global	5	41		004292c0 004294e2 0042951b 0042955b 0042a34e
+T3	-	_Rb_global	5	24		004292c0 004294e2 0042951b 0042955b 0042a34e
 T3	-	copy	5	10		00a0eb40 00a39460 00a557e0 00a74840 00a759e0
 T3	-	copy_backward	5	10		00497460 00758c50 0081ba10 00c13d40 00c13d70
 T3	-	find_if	5	12		005c08d3 005c13e3 0065f943 0082c720 009465e0
@@ -6181,7 +6181,6 @@ T3	emit ??_ECAIStateGroup_HoverAttackUnlessTargetIsFleeing@@UAEPAXI@Z	(none)	1	1
 T3	emit ??_GCAIStateGroup_HoverKeepInArea@@UAEPAXI@Z	(none)	1	1		00900d06
 T3	emit ??_ECAIStateGroup_HoverAttackArea@@UAEPAXI@Z	(none)	1	1		00900d41
 T3	emit ??_ECAIStateGroup_HoverHornetQueenTakeDamage@@UAEPAXI@Z	(none)	1	1		00900d7c
-T3	emit ??_GCAIStateGroup_MinionLeaveRegion@@UAEPAXI@Z	(none)	1	1		00900dc2
 T3	emit ??_GCAIStateGroup_CreatureRangedCombat2@@UAEPAXI@Z	(none)	1	1		00900e46
 T3	emit ??_ECAIStateGroup_RangedCombatUsePreferredFirePoint@@UAEPAXI@Z	(none)	1	1		00900f27
 T3	emit ??_GCAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@UAEPAXI@Z	(none)	1	1		00900f86

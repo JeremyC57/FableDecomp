@@ -1,0 +1,14 @@
+46caf65696b7	00589c55.obj	??$_Destroy@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@std@@YAXPAU?$pair@$$CBJPAVCCompon
+584140ca7a45	00589c55.obj	??1?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVC
+584140ca7a45	00593ac7.obj	??1?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVC
+a684ca86c2ba	00589c55.obj	??1?$_Rb_tree_base@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBJP
+a684ca86c2ba	00593ac7.obj	??1?$_Rb_tree_base@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBJP
+46caf65696b7	00589c55.obj	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@std
+46caf65696b7	00593ac7.obj	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@std
+46caf65696b7	00589c55.obj	??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@std@@@std@@QA
+46caf65696b7	00593ac7.obj	??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@std@@@std@@QA
+1eaff2a5278e	00589c55.obj	??1?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@
+71421108d824	00589c55.obj	?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$
+826bb8037d18	00589c55.obj	?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJ
+7e86c6f1723e	00589c55.obj	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@std@
+7e86c6f1723e	00593ac7.obj	?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@std@

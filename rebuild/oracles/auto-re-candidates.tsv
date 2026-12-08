@@ -6091,7 +6091,7 @@ address	name	length	bytes
 004e6df5	_global::StdList_Dtor_004e6df5	23	568bf1e80bd3ffff8b3685f6740756e80b7c7100595ec3
 0051af00	CCountedPointer<CLevelLoader::CObject>::DeleteData	23	568bf185f6740ee8a4e6ffff56e8aa3a6e0083c4045ec3
 00580a64	_global::StdList_Dtor_00580a64	23	568bf1e8a1fbffff8b3685f6740756e89cdf6700595ec3
-00593ac7	_global::StdList_Dtor_00593ac7	23	568bf1e866f7ffff8b3685f6740756e839af6600595ec3
+00593ac7	std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,std::_Select1st<std::pair<long const,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >::~_Rb_tree	23	568bf1e866f7ffff8b3685f6740756e839af6600595ec3
 005940d5	_global::StdList_Dtor_005940d5	23	568bf1e8bcfaffff8b3685f6740756e82ba96600595ec3
 005b211f	_global::StdList_Dtor_005b211f	23	568bf1e8f1faffff8b3685f6740756e8e1c86400595ec3
 005b2160	_global::StdList_Dtor_005b2160	23	568bf1e8d9faffff8b3685f6740756e8a0c86400595ec3

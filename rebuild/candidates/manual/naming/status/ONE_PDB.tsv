@@ -3389,7 +3389,7 @@ address	set	witnessed_by_other_row	symbol
 008e35e0	fablewin	n	?GetAnimFilter@CModeCarryingWeaponStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 008e3640	fablewin	n	?GetType@CModeCreatureIsProjectile@NCreatureMode@@UBEKXZ
 008e3650	fablewin	n	?GetAnimFilter@CModeCreatureIsProjectile@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
-008e3720	fablewin	n	??1CModeJackOfBladesFlash@NCreatureMode@@UAE@XZ
+008e3720	fablewin	y	??1CModeJackOfBladesFlash@NCreatureMode@@UAE@XZ
 008e3790	fablewin	n	?GetAnimFilter@CModeScorpionKingTailPlunge@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 008e37c0	fablewin	n	??1CModeScorpionKingTailPlunge@NCreatureMode@@UAE@XZ
 008e3800	fablewin	n	?GetType@CModeScorpionKingExhausted@NCreatureMode@@UBEKXZ
@@ -4950,10 +4950,10 @@ address	set	witnessed_by_other_row	symbol
 00cb9200	fablewin	n	??_G?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@QAEPAXI@Z
 00cb9c50	fablewin	y	??0?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@QAE@ABU01@@Z
 00cba6c0	fablewin	n	??$_Destroy@U?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@std@@@std@@YIXPAU?$pair@VCCharString@@V?$CCountedPointer@VCEntityScriptBindingBase@@@@@0@@Z
-00cbd4b0	fablewin	n	?RegisterMain@CScriptBase@@MAEXXZ
-00cbd4c0	fablewin	n	?Main@CScriptBase@@MAEXXZ
-00cbd4d0	fablewin	n	?Init@CScriptBase@@MAEXXZ
-00cbd4e0	fablewin	n	?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z
+00cbd4b0	fablewin	y	?RegisterMain@CScriptBase@@MAEXXZ
+00cbd4c0	fablewin	y	?Main@CScriptBase@@MAEXXZ
+00cbd4d0	fablewin	y	?Init@CScriptBase@@MAEXXZ
+00cbd4e0	fablewin	y	?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z
 00cbd5b0	fablewin	n	?Sort@?$CVectorMap@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@@QAEXXZ
 00cd22a4	fablewin	n	??_GCCharString@@QAEPAXI@Z
 00cd23b9	fablewin	y	?IsValid@CScriptGameResourceObjectScriptedThingBase@@QBE_NXZ
@@ -6393,7 +6393,7 @@ address	set	witnessed_by_other_row	symbol
 00ee8ea0	fablewin	n	?Init@CGlobal_WatchForHeroDeathScript@NScript@@UAEXXZ
 00ee8f40	fablewin	n	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_WatchForHeroDeathScript@NScript@@@@UAEXXZ
 00ee90f0	fablewin	n	??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
-00ee9110	fablewin	n	?Init@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ
+00ee9110	fablewin	y	?Init@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ
 00ee91b0	fablewin	n	?SuspendableProcess@?$CSpawnedFunc@VCGlobal_DebugCycleThroughSpeechScript@NScript@@@@UAEXXZ
 00ee94a0	fablewin	n	??0CExpression_FishScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
 00ee9560	fablewin	n	?SuspendableProcess@?$CSpawnedFunc@VCExpression_FishScript@NScript@@@@UAEXXZ

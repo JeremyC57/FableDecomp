@@ -42973,10 +42973,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00593ac7'
-        Module = '_global'
+        Module = 'std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,std::_Select1st<std::pair<long const,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >'
         Source = '00/59/CActiveFile_OnReadFinished_00593ac7.cpp'
         TestSource = '00/59/CActiveFile_OnReadFinished_00593ac7_test.cpp'
-        PassPattern = 'OK_00593ac7'
+        PassPattern = '00593ac7_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005940d5'
@@ -47136,21 +47136,21 @@ $catalog = @(
         Module = '_global'
         Source = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b1876.cpp'
         TestSource = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b1876_test.cpp'
-        PassPattern = 'SETX_SWAP_OK'
+        PassPattern = '005b1876_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005b1890'
         Module = '_global'
         Source = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b1890.cpp'
         TestSource = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005b1890_test.cpp'
-        PassPattern = 'OFFSETX_SWAP_OK'
+        PassPattern = '005b1890_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005ba51f'
         Module = '_global'
         Source = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005ba51f.cpp'
         TestSource = '00/5b/CRegion_SetMiniMapRegionExitTextOffsetX_005ba51f_test.cpp'
-        PassPattern = 'OFFSETX_SWAP_OK'
+        PassPattern = '005ba51f_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005cbf58'

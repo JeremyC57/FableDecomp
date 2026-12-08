@@ -1,0 +1,60 @@
+addr       parity           behav  name
+004293db   WARN RELOC_NAME: _Helper -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+004293db   WARN STANDIN_LEAF ?Fixup@T@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_004293db; generic placeholder)
+004293db   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_004293db
+0042a0ce   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+0042a0ce   WARN RELOC_NAME: _RegionExitTextHelper -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+0042a0ce   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_0042a0ce
+00578df1   WARN RELOC_NAME: _sub -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+00578df1   WARN STANDIN_LEAF ?M@S@@QAEPAU1@XZ (catalog _global::RbTreeIterator_PreIncrement_00578df1; generic placeholder)
+00578df1   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_00578df1
+005ba222   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005ba222   WARN RELOC_NAME: _helper_4292c0 -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+005ba222   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005ba222
+00578e02   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+00578e02   WARN RELOC_NAME: ?Helper@@YAHPAX@Z -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+00578e02   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_00578e02
+0059ab5f   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+0059ab5f   WARN RELOC_NAME: ?RegionHelper_4292c0@@YAHH@Z -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+0059ab5f   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_0059ab5f
+005b1876   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005b1876   WARN RELOC_NAME: _RegionXformPtr -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+005b1876   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_005b1876
+005b1890   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005b1890   WARN RELOC_NAME: _SetMiniMapRegionExitTextOffsetX_helper -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+005b1890   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_005b1890
+005ba51f   WARN RELOC_NAME: ?RegionExitTextHelper@@YAHH@Z -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+005ba51f   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_005ba51f
+005cbf58   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005cbf58   WARN RELOC_NAME: ?Region_ExitTextOffsetX_Alloc@@YAPAXPAX@Z -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+005cbf58   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_005cbf58
+005b1546   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005b1546   WARN RELOC_NAME: _FableRegionXform_5b1546 -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+005b1546   RELOCATION_MATCH PASS   RbTreeIterator_PreIncrement_005b1546
+0042a8bd   WARN RELOC_NAME: ?GetNoAllocatedAreas@@YAPAXPAX@Z -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+0042a8bd   RELOCATION_MATCH PASS   MemoryAllocator_CountAllocatedBlocks
+004753b1   WARN RELOC_NAME: ?Successor@@YAPAUSNode@@PAU1@@Z -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+004753b1   RELOCATION_MATCH PASS   Distance_004753b1
+00431277   WARN SHARED_HEADER_AVAILABLE CDataOutputStream (engine/CDataOutputStream.h)
+  WARN leaf 'less<unsigned long>>' matches no symbol in 00431277.obj; graded the largest function
+  WARN leaf 'less<unsigned long>>' matches no symbol in 00431277.obj; graded the largest function
+00431277   WARN RELOC_NAME: ?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+00431277   WARN STANDIN_LEAF ?WriteState_00431277@@YIXPAVCDataOutputStream@@PAUSTree@@@Z (catalog _global::GFSerialiseMapBinaryOut<unsigned long,unsigned long,std::less<unsigned long>>; address-only name)
+00431277   RELOCATION_MATCH PASS   less<unsigned long>>
+
+WINS: 14
+  004293db RELOCATION_MATCH _global::?Fixup@T@@QAEPAU1@XZ
+  0042a0ce RELOCATION_MATCH _global::SetMiniMapRegionExitTextOffsetX
+  00578df1 RELOCATION_MATCH _global::?M@S@@QAEPAU1@XZ
+  005ba222 RELOCATION_MATCH _global::SetMiniMapRegionExitTextOffsetX
+  00578e02 RELOCATION_MATCH _global::SetMiniMapRegionExitTextOffsetX
+  0059ab5f RELOCATION_MATCH _global::SetMiniMapRegionExitTextOffsetX
+  005b1876 RELOCATION_MATCH _global::SetMiniMapRegionExitTextOffsetX
+  005b1890 RELOCATION_MATCH _global::SetMiniMapRegionExitTextOffsetX
+  005ba51f RELOCATION_MATCH _global::SetMiniMapRegionExitTextOffsetX
+  005cbf58 RELOCATION_MATCH _global::SetMiniMapRegionExitTextOffsetX
+  005b1546 RELOCATION_MATCH _global::SetMiniMapRegionExitTextOffsetX
+  0042a8bd RELOCATION_MATCH _global::MemoryAllocator_CountAllocatedBlocks
+  004753b1 RELOCATION_MATCH _global::Distance_004753b1
+  00431277 RELOCATION_MATCH _global::less<unsigned long>>
+EXIT 0

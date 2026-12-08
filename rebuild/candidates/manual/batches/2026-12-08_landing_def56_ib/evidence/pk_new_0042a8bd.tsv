@@ -1,0 +1,2 @@
+# leaf ?MemoryPool_AdvancePointer@@YIXPAUMemoryPoolState@@@Z  source_a=yes  
+SELF	SELF	-	-	strong	35	-	n	n	?MemoryAllocator_CountAllocatedBlocks@@YAHPAPAX0@Z

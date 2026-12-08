@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00593ac7   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+00593ac7   WARN RELOC_NAME: ?helper13@@YIXPAUCActiveFile@@@Z -> 00593235 labelled 'std::_Rb_tree<long,std::pair<long const,NUISystem::CComponent*>,std::_Select1st<std::pair<long const,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const,NUISystem::CComponent*> > >::clear'
+00593ac7   RELOCATION_MATCH PASS   StdList_Dtor_00593ac7
+
+WINS: 1
+  00593ac7 RELOCATION_MATCH _global::OnReadFinished
+EXIT 0

@@ -1,0 +1,37 @@
+addr       parity           behav  name
+0045de67   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045de67   WARN SHARED_HEADER_AVAILABLE COpinionReactionMaskDef (engine/COpinionReactionMaskDef.h)
+0045de67   RELOCATION_MATCH PASS   Transfer
+0045f178   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045f178   WARN RELOC_NAME: ?RbIncrement@@YAPAUSRbNode@@PAU1@@Z -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+0045f178   RELOCATION_MATCH PASS   Transfer
+00463334   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00463334   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00463334   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00463334   WARN RELOC_NAME: ?clear@CStringLongMap@@QAEXXZ -> 0043027a labelled 'CTCCarryable::OnKill'
+00463334   WARN RELOC_NAME: ?TransferMapOut_0046367a@@YIXPAVCDataOutputStream@@AAUCStringLongMap@@@Z -> 0046367a labelled 'GFSerialiseMultiMapBinaryOut<long, CCharString, std::less<CCharString>>'
+00463334   WARN RELOC_NAME: ?TransferMapIn_00463732@@YIXPAVCMemoryDataInputStream@@AAUCStringLongMap@@@Z -> 00463732 labelled '_global::GFSerialiseMultiMapBinaryIn'
+00463334   RELOCATION_MATCH PASS   TransferMap
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065a1fd   RELOCATION_MATCH PASS   IsHeroMurderer
+0065ce56   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065ce56   WARN RELOC_NAME: _RbIncrement -> 004292c0 labelled 'std::_Rb_global<bool>::_M_increment'
+0065ce56   RELOCATION_MATCH PASS   RemoveApologiseableCrimes
+005b406d   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+005b406d   RELOCATION_MATCH PASS   SetThingAsWearingSelectedClothes
+
+WINS: 6
+  0045de67 RELOCATION_MATCH COpinionReactionMaskDef::?Transfer@COpinionReactionMaskDef@@UAEXAAVCPersistContext@@@Z
+  0045f178 RELOCATION_MATCH COpinionSourceDef::Transfer
+  00463334 RELOCATION_MATCH CPersistContext::?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z
+  0065a1fd RELOCATION_MATCH CTCVillage::IsHeroMurderer
+  0065ce56 RELOCATION_MATCH CTCVillage::RemoveApologiseableCrimes
+  005b406d RELOCATION_MATCH CTCInventoryClothing::?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z
+EXIT 0

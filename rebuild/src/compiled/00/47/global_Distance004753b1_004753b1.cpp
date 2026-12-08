@@ -8,10 +8,13 @@
 // node cached, and the loop advances through the __cdecl successor helper @ 0x004292C0, counting
 // after each step; the size TU cleans the argument with `pop ecx`. The manifest label is
 // propagated; names are descriptive. One of 8 bodies of this shape.
+// Callee (DEF56): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind that spelling, witness
+//   0x00595222); called through stlport/fable_map.h (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up ?Successor@@YAPAUSNode@@PAU1@@Z.
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
+#include "stlport/fable_map.h"
 #pragma optimize("s", on)
 
 struct SNode;
-SNode* __cdecl Successor(SNode* node);      // 0x004292C0
 
 struct SIterator {
     SNode* m_node;
@@ -23,7 +26,7 @@ long __cdecl Distance_004753b1(const SIterator& first, const SIterator& last)
     SNode* end = last.m_node;
     long n = 0;
     while (node != end) {
-        node = Successor(node);
+        node = (SNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)node);
         ++n;
     }
     return n;

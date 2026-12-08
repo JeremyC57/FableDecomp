@@ -11,6 +11,10 @@
 // helper @ 0x004292C0 (its argument popped into ecx: a size TU) and the head is re-read from the
 // tree each iteration. Labels are propagated (`CDataOutputStream::WriteCBYTE`, `GetNoAllocatedAreas`);
 // names are descriptive. One of 12 bodies of this shape.
+// Callee (DEF56): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind that spelling, witness
+//   0x00595222); called through stlport/fable_map.h (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up ?TreeNext_004292c0@@YAPAUSNode@@PAU1@@Z.
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
+#include "stlport/fable_map.h"
 struct SNode {
     unsigned char _pad[0x10];
     long m_10;                             // +0x10
@@ -32,12 +36,11 @@ public:
     void WriteSLONG(long);   // 0x00993EB0
 };
 
-SNode* __cdecl TreeNext_004292c0(SNode* node);   // 0x004292C0
 
 void __fastcall WriteState_00431277(CDataOutputStream* out, STree* tree)
 {
     out->WriteSLONG(tree->m_count);
-    for (SNode* node = ((SHead*)tree->m_head)->m_leftmost; node != (SNode*)tree->m_head; node = TreeNext_004292c0(node)) {
+    for (SNode* node = ((SHead*)tree->m_head)->m_leftmost; node != (SNode*)tree->m_head; node = (SNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)node)) {
         out->WriteSLONG(node->m_10);
         out->WriteSLONG(node->m_14);
     }

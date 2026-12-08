@@ -1,0 +1,2 @@
+00589c55 UNDEF not in PDB sets / bindings: ??_GCBase@NHeroInformationScreens@@UAEPAXI@Z
+relsym: 1 objects, 1 problems, 0 vftables unbound at the retail address

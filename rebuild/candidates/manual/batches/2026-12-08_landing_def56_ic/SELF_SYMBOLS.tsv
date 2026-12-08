@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given	note
+0045f178	?Transfer@COpinionSourceDef@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	Transfer	self unchanged (binder edit only)
+00463334	?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z	RELOCATION_MATCH	?TransferMap@CPersistContext@@QAEXPBDAAUCStringLongMap@@ABJ@Z	self unchanged (binder edit only)
+0065a1fd	?IsHeroMurderer@CTCVillage@@QAE_NXZ	RELOCATION_MATCH	IsHeroMurderer	self unchanged (binder edit only)
+0065ce56	?RemoveApologiseableCrimes@CTCVillage@@QAEXJ@Z	RELOCATION_MATCH	RemoveApologiseableCrimes	self unchanged (binder edit only)

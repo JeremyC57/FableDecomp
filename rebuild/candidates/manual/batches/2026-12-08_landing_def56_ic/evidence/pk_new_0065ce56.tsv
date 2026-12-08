@@ -1,0 +1,7 @@
+# leaf ?RemoveApologiseableCrimes@CTCVillage@@QAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0SCrimeIterator@@QAE@PAUSRbNode@@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??DSCrimeIterator@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??ESCrimeIterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??9SCrimeIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CCrimeSet@@QBE?AUSCrimeIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CCrimeSet@@QBE?AUSCrimeIterator@@XZ

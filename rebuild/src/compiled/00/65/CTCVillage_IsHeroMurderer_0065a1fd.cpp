@@ -1,5 +1,10 @@
+// Callee (DEF56): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind that spelling, witness
+//   0x00595222); called through stlport/fable_map.h (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up ?_M_increment@_Rb_global@@SAPAUSRbNode@@PAU2@@Z.
+#define FABLE_RETAIL_STLP_BITSET_TEST_DECL        // DEF56: the shared bitset<274>, test() declared only (0x00410DE0), replaces the row-local stand-in
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
 #include "fable_compiler.h"
 #pragma optimize("s", on)
+#include "stlport/fable_map.h"
 // CTCVillage::IsHeroMurderer() -- true when the hero's deed log holds, for any of the village's recorded crime handles, a murder deed (type 9) with its flag at +0x23 set
 // Leaf: IsHeroMurderer
 // Naming wave 18: the interface-presence stand-in CBitset is std::bitset<274> (STLport 4.6); its test is ?test@?$bitset@$0BBC@@std@@QBE_NI@Z (name-only).
@@ -19,16 +24,9 @@
 class CTCBase;
 class CThing;
 
-namespace std {                                                       // STLport 4.6 <bitset>: _Base_bitset<9> words + bitset<274>
-template <unsigned int _Nb> class bitset { public:
-    // the row lays the 9 words (36 bytes) out itself: the stand-in was an empty class
-    bool test(unsigned int __pos) const;                            // 0x00410DE0 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
-};
-}
 // agentNF16: the stand-in CInterfaceMap struct is the explicit specialisation of CVectorMap<ETCInterfaceType, CTCBase*> (the landed
 //   0x0074EE90 idiom); 0x0040F020 is its LowerBound (NF14 / established spelling).
 enum ETCInterfaceType { };
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class C> class CVectorMap;
 template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
@@ -48,8 +46,7 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 class CThing {
 public:
     unsigned char _pad00[0x20];
-    std::bitset<274>       m_present;                    // +0x20
-    unsigned char _pad24[0x20];
+    std::bitset<274>       m_present;                    // +0x20 (the shared STLport bitset: 9 words, to +0x44)
     CInterfaceMap m_interfaces;                 // +0x44
     bool HasTC(long type) const { return m_present.test(type); }
     FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
@@ -93,9 +90,6 @@ struct SRbNode {                                // STLport _Rb_tree_node<long>
     SRbNode* _M_right;
     long     _M_value_field;                    // +0x10
 };
-struct _Rb_global {
-    static SRbNode* __cdecl _M_increment(SRbNode* node);   // 0x004292C0
-};
 
 class CTCVillage { public:
     unsigned char _pad_0x00[0x64];
@@ -109,7 +103,7 @@ bool CTCVillage::IsHeroMurderer()
     if (hero && hero->HasTC(81)) {
         CTCHeroOpinionDeedLog* log = (CTCHeroOpinionDeedLog*)hero->GetTC(81);
         SRbNode* end = PlayersCrimes;
-        for (SRbNode* it = end->_M_left; it != end; it = _Rb_global::_M_increment(it)) {
+        for (SRbNode* it = end->_M_left; it != end; it = (SRbNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)it)) {
             COpinionDeed* deed = ((COpinionDeed*)log->GetDeedFromHandle(it->_M_value_field));
             if (deed && deed->Type == 9 && deed->Flag23)
                 return true;

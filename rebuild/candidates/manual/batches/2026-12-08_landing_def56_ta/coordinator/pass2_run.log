@@ -1,0 +1,24 @@
+pre ta
+PASS pre: $S/w23/land_def56/lc_ta/REPORT_pre.md
+pre ib2
+PASS pre: $S/w23/land_def56/lc_ib2/REPORT_pre.md
+total 64323 {'agree_unverified': 3387, 'agree_std': 5532, 'a
+ok
+land ta
+OK   lander: 1 landed, 0 held; multi-target lines 21 -> 21
+land ib2
+OK   lander: 3 landed, 0 held; multi-target lines 21 -> 21
+3
+OK   tracker against base.json: exactly the 2 expected moves; agree_pdb 34130, agree_std 5532
+== ta
+OK   pk_all --leaf on all 1 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 0 of 1; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+PASS post: $S/w23/land_def56/lc_ta/REPORT_post.md
+PAIRS.tsv summary.txt 
+== ib2
+OK   pk_all --leaf on all 3 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 3 rows): rows with a missing pair 0 of 3; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+PASS post: $S/w23/land_def56/lc_ib2/REPORT_post.md
+PAIRS.tsv summary.txt 
+DONE
+ALLEND

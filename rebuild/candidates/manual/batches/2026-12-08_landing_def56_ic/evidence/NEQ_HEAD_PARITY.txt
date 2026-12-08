@@ -1,0 +1,8 @@
+3b7b6751ff16	00463334.obj	??8?$CBasicString@D@@QBE_NPBD@Z
+3b7b6751ff16	00463334.obj	??8?$CBasicString@D@@QBE_NPBD@Z
+25f6eeed70ef	00463334.obj	?find@?$map@VCCharString@@JU?$less
+25f6eeed70ef	00463334.obj	?find@?$map@VCCharString@@JU?$less
+07a1d4a50a07	005b406d.obj	?HasTC@CThing@@QBE_NW4ETCInterface
+07a1d4a50a07	005b406d.obj	?HasTC@CThing@@QBE_NW4ETCInterface
+feca62338ea8	005b406d.obj	?LowerBound@?$CVectorMap@W4ETCInte
+feca62338ea8	005b406d.obj	?LowerBound@?$CVectorMap@W4ETCInte

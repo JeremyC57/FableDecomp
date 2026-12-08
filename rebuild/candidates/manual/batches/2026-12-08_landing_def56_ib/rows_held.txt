@@ -1,0 +1,3 @@
+005b1876	landing recheck ('RELOCATION_MATCH', 'FAIL') symbol ?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAPAXPAX@Z
+005b1890	landing recheck ('RELOCATION_MATCH', 'FAIL') symbol ?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAVCCharString@@M@Z
+005ba51f	landing recheck ('RELOCATION_MATCH', 'FAIL') symbol ?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAUCRegion_MiniMap@@HPAHH@Z

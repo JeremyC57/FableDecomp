@@ -1,0 +1,5 @@
+# leaf ?IsHeroMurderer@CTCVillage@@QAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@J@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?GetTC@CThing@@QAEPAVCTCBase@@J@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ

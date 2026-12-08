@@ -13,6 +13,9 @@
 // 12-byte containers and a narrower base, so the map (header pointer first) sits at +0x140 and a local view carries the PDB name.
 // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
 //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+// Callee (DEF56): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind that spelling, witness
+//   0x00595222); called through stlport/fable_map.h (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up ?_M_increment@@YAPAUSNode@@PAU1@@Z.
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
 #pragma optimize("s", on)
 
 #define FABLE_RETAIL_STLP_BITSET_TEST_DECL
@@ -20,6 +23,7 @@
 class CTCBase;
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
+#include "stlport/fable_map.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 enum { APPEARANCE_MODIFIER_CLOTHING = 2 };
@@ -35,7 +39,6 @@ struct SNode {                                       // _Rb_tree_node<pair<const
     long   first;                                    // +0x10 EClothingSuitPart
     long   second;                                   // +0x14 item def index
 };
-SNode* __cdecl _M_increment(SNode* node);            // 0x004292C0 (_Rb_global<bool>::_M_increment)
 struct CSuitPartMap {                                // std::map<EClothingSuitPart, long> (12 bytes)
     SNode* _M_header;
     unsigned long _M_node_count;
@@ -54,7 +57,7 @@ void CTCInventoryClothing_Retail::SetThingAsWearingSelectedClothes(CThing* thing
     CTCHeroAttachableAppearanceModifiers* modifiers;
     if (thing->GetTC(TCI_HERO_ATTACHABLE_APPEARANCE_MODIFIERS, &modifiers)) {
         modifiers->RemoveAllAppearanceModifiers(APPEARANCE_MODIFIER_CLOTHING);
-        for (SNode* it = CurrentClothingSelected.begin(); it != CurrentClothingSelected.end(); it = _M_increment(it)) {
+        for (SNode* it = CurrentClothingSelected.begin(); it != CurrentClothingSelected.end(); it = (SNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)it)) {
             if (it->second > 0)
                 modifiers->AddAppearanceModifierWithReplace(it->second);
         }

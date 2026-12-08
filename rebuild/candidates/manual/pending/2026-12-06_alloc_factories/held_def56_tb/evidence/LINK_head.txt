@@ -1,0 +1,12 @@
+00593ac7.obj : error LNK2019: unresolved external symbol "void __fastcall helper13(struct CActiveFile *)" (?helper13@@YIXPAUCActiveFile@@@Z) referenced in function "void __fastcall OnReadFinished_13(struct CActiveFile *)" (?OnReadFinished_13@@YIXPAUCActiveFile@@@Z)
+00589c55.obj : error LNK2019: unresolved external symbol "public: virtual __thiscall NInventory::CTCInventoryBase::~CTCInventoryBase(void)" (??1CTCInventoryBase@NInventory@@UAE@XZ) referenced in function "public: virtual __thiscall CTCInventory::~CTCInventory(void)" (??1CTCInventory@@UAE@XZ)
+00589c55.obj : error LNK2019: unresolved external symbol "public: __thiscall CEditBoxList::~CEditBoxList(void)" (??1CEditBoxList@@QAE@XZ) referenced in function "public: virtual __thiscall CTCInventory::~CTCInventory(void)" (??1CTCInventory@@UAE@XZ)
+00589c55.obj : error LNK2019: unresolved external symbol "public: __thiscall CRetailHandleVector::~CRetailHandleVector(void)" (??1CRetailHandleVector@@QAE@XZ) referenced in function "public: virtual __thiscall CTCInventory::~CTCInventory(void)" (??1CTCInventory@@UAE@XZ)
+00589c55.obj : error LNK2019: unresolved external symbol "public: __thiscall CComponentByLongMap::~CComponentByLongMap(void)" (??1CComponentByLongMap@@QAE@XZ) referenced in function "public: virtual __thiscall CTCInventory::~CTCInventory(void)" (??1CTCInventory@@UAE@XZ)
+00589c55.obj : error LNK2019: unresolved external symbol "public: void __thiscall CTCInventory::ClosePCInventory(bool)" (?ClosePCInventory@CTCInventory@@QAEX_N@Z) referenced in function "public: virtual __thiscall CTCInventory::~CTCInventory(void)" (??1CTCInventory@@UAE@XZ)
+00589c55.obj : error LNK2019: unresolved external symbol "public: void __thiscall CTCInventory::ClearCachedDefs_005d9320(void)" (?ClearCachedDefs_005d9320@CTCInventory@@QAEXXZ) referenced in function "public: virtual __thiscall CTCInventory::~CTCInventory(void)" (??1CTCInventory@@UAE@XZ)
+Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w23\agentDEF56\x\tmphsbzo3xq\t.dll : warning LNK4088: image being generated due to /FORCE option; image may not run
+LINK : warning LNK4078: multiple '.rdata' sections found with different attributes (C0000040)
+LINK : warning LNK4089: all references to 'KERNEL32.dll' discarded by /OPT:REF
+
+

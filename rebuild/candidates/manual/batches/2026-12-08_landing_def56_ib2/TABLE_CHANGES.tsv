@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	_RegionXformPtr	004292c0	005b1876	the witness's made-up callee spelling; the row now calls 0x004292C0 as std::_Rb_global<bool>::_M_increment through stlport/fable_map.h (already bound there, witness 00595222; self of 0x004292C0)
+delete	_SetMiniMapRegionExitTextOffsetX_helper	004292c0	005b1890	the witness's made-up callee spelling; the row now calls 0x004292C0 as std::_Rb_global<bool>::_M_increment through stlport/fable_map.h (already bound there, witness 00595222; self of 0x004292C0)
+delete	?RegionExitTextHelper@@YAHH@Z	004292c0	005ba51f	the witness's made-up callee spelling; the row now calls 0x004292C0 as std::_Rb_global<bool>::_M_increment through stlport/fable_map.h (already bound there, witness 00595222; self of 0x004292C0)

@@ -5,15 +5,18 @@
 // Callees: CPersistContext::Transfer overloads -- map<EOpinion,float> 0x0045F2EA, bool 0x0043314A, map<EOpinionReactionType,bool> 0x0045DEE9, long 0x00431102, float 0x00431061 (all labelled CEngineLightingManager::UpdateShadowScene); STLport rb-tree increment 0x004292C0 (labelled GetNoAllocatedAreas); __security_check_cookie 0x00BFE9F9.
 // Layout: Ego_r.pdb COpinionSourceDef less 4 (retail CDefClassBase 0x3C) with 12-byte STLport maps: ProducedOpinion +0x3C, five bools +0x48, ReactionFlag +0x50, five bools +0x5C, RestrictToFactionAndAllies +0x64, RestrictToFactionIsReversed +0x68, OpinionProduced (float* first) +0x6C, ReactionFlags[79] +0x78; the context mode +0x18 (2/3 = saving/comparing).
 // Shape: the save test is a NAMED bool (`saving = mode == 2 || mode == 3`), which puts the save block first with `je`/`jne` (an inline `if`, an early return or an inverted test put the load block first; a switch gives jl/jg); the map ends are cached in locals before the loops; the opinion values are zeroed by memset (five `stosd` under /Os); the per-key "set" bool arrays are written but never read (kept: they size the frame).
+// Callee (DEF56): 0x004292C0 is std::_Rb_global<bool>::_M_increment (STLport _tree.c; the table and its self bind that spelling, witness
+//   0x00595222); called through stlport/fable_map.h (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up ?RbIncrement@@YAPAUSRbNode@@PAU1@@Z.
+#define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
 #pragma optimize("s", on)
 #include <string.h>
+#include "stlport/fable_map.h"
 struct SRbNode {
     long     Color;
     SRbNode* Parent;
     SRbNode* Left;
     SRbNode* Right;
 };
-SRbNode* __cdecl RbIncrement(SRbNode* node);   // 0x004292C0
 template <class K, class V> struct SMapNode : SRbNode {
     K first;                                    // +0x10
     V second;                                   // +0x14
@@ -26,7 +29,7 @@ template <class K, class V> struct CRetailMap {   // STLport map (12 bytes): hea
         SRbNode* Node;
         iterator(SRbNode* node) : Node(node) { }
         bool operator!=(const iterator& o) const { return Node != o.Node; }
-        void operator++() { Node = RbIncrement(Node); }
+        void operator++() { Node = (SRbNode*)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)Node); }
         SMapNode<K, V>* operator->() const { return (SMapNode<K, V>*)Node; }
     };
     iterator begin() const { return iterator(Header->Left); }

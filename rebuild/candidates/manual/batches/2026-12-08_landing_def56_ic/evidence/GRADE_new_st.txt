@@ -1,0 +1,26 @@
+addr       parity           behav  name
+0045de67   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045de67   WARN SHARED_HEADER_AVAILABLE COpinionReactionMaskDef (engine/COpinionReactionMaskDef.h)
+0045de67   HEADER_POLICY    -      Transfer
+0045f178   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+0045f178   HEADER_POLICY    -      Transfer
+00463334   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00463334   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00463334   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00463334   HEADER_POLICY    -      TransferMap
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CTCHeroOpinionDeedLog (engine/CTCHeroOpinionDeedLog.h)
+0065a1fd   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065a1fd   HEADER_POLICY    -      IsHeroMurderer
+0065ce56   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+0065ce56   HEADER_POLICY    -      RemoveApologiseableCrimes
+005b406d   WARN SHARED_HEADER_AVAILABLE CTCHeroAttachableAppearanceModifiers (engine/CTCHeroAttachableAppearanceModifiers.h)
+005b406d   HEADER_POLICY    -      SetThingAsWearingSelectedClothes
+
+WINS: 0
+EXIT 0

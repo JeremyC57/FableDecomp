@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	note
+005b1876	?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAPAXPAX@Z	RELOCATION_MATCH	SetMiniMapRegionExitTextOffsetX	self unchanged (binder edit only)
+005b1890	?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAVCRegion@@HPAVCCharString@@M@Z	RELOCATION_MATCH	SetMiniMapRegionExitTextOffsetX	self unchanged (binder edit only)
+005ba51f	?CRegion_SetMiniMapRegionExitTextOffsetX@@YIXPAUCRegion_MiniMap@@HPAHH@Z	RELOCATION_MATCH	SetMiniMapRegionExitTextOffsetX	self unchanged (binder edit only)

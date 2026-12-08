@@ -1,0 +1,11 @@
+addr       parity           behav  name
+005b1876   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005b1876   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_005b1876
+005b1890   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005b1890   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_005b1890
+005ba51f   RELOCATION_MATCH PASS   RbTreeIterator_PostIncrement_005ba51f
+
+WINS: 3
+  005b1876 RELOCATION_MATCH _global::SetMiniMapRegionExitTextOffsetX
+  005b1890 RELOCATION_MATCH _global::SetMiniMapRegionExitTextOffsetX
+  005ba51f RELOCATION_MATCH _global::SetMiniMapRegionExitTextOffsetX
