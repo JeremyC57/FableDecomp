@@ -14,6 +14,9 @@ earlier pass left unmatched, ONE AT A TIME, in your pool's order, until each gra
 **Owner order (2026-12-08):** two hand-authoring agents on the remaining unmatched rows; "if a function is still not matching after 50 or more
 grades, move it to" the escalation agent. That replaces every older rule about grade budgets, "no parking" and the 25-grade stall rule.
 
+**Step descriptions (owner, 2026-12-08):** the owner follows your work step by step. Every Bash call (and every tool call that has one) carries a
+`description`: one short plain-words line saying what the step does ("Grade the loop-hoist variant of 00879070"), no commands or paths.
+
 ## The 50-grade rule (mechanical)
 - A grade = one variant `fg.py` compiled and compared (MATCH / RELOCATION_MATCH / DIFFER line in `$W/ATTEMPTS.log`). SRC_FAIL, TIMEOUT and tool
   errors are not grades. A three-variant fg call is three grades. Grade ONLY through `fg.py` (never q.py directly) so every grade is logged.
