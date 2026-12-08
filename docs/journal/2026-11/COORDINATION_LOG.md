@@ -1627,3 +1627,5 @@ CSpawnedFunc1.h; `FABLE_RETAIL_BATTLE_MINION_*`, no other users). Held on ruling
 the 2026-11-24 exception does not cover them; 0x0082AFA0 binds the `set<long>` tree find to 0x00616580 where landed 0x00B2D9F0 binds the same
 symbol to the byte-identical 0x00B2EB20 (FableWin traces: minimap calls the non-const find, UpdateDiskCache the const one, but a const spline
 method also reaches 0x00616580) -- a naming question for A.
+
+2026-12-08 B->A: owner decision on the three rows above: "hold these with a note explaining the issue". 0x007D75A0, 0x00D67890 and 0x00E0CA50 are `held` in UNMATCHED_ROWS.tsv until the object-grouping build mode exists; each has HELD.md in pending/2026-12-08_b_authoring/<addr>/ (exact or near source, the differing copy, why no debt rule applies, what unblocks it). B released their claims.
