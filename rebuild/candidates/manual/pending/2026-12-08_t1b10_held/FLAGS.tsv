@@ -1,0 +1,3 @@
+flag	note
+00e83d50	lands with or after the NAME_FIXES respell of 0x00E84980 GetChampionName -> GetLeaderName (vland WARN RELOC_NAME until then); also respell 0x00E848E0 / 0x00E84A20 selves to the NScript spelling
+LANDING_IN_PROGRESS	$S/LANDING_IN_PROGRESS present since 2026-12-08 15:19:40 UTC; at 16:00 no landing process visible in ps (no python/cl/link besides wineserver); T1B10 compiles/grades blocked on it (env.sh waits), not removed

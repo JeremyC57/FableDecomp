@@ -1,0 +1,2 @@
+none: no header changed (ActivateFisticuffsAtNight, GetFighterName, GetLeaderName, IsKnotholeGladeNotAPunchClub, InitialiseVariables are declared in engine/NScript_CV_FisticuffsClubScript.h at HEAD; overlay $A/HEADERS empty).
+ppcheck same 00e83d50.cpp / 00e83d50_test.cpp (logs/PPCHECK.txt)

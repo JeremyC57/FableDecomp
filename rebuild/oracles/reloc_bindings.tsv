@@ -1337,7 +1337,6 @@ _helper@16	005810da	00581266
 ?SetHighlightedItemAsQuickAccessItem@CTCInventory@@QAEXJ@Z	005850df	00587749
 ?DeleteMenuComponents@CTCInventory@@QAEXXZ	00587a41	00587b93
 ?ShowScoreboard@CTCHeroOnlineScoreboard@@QAEXXZ	00563130	00587b93
-?GetItemsListUIComponentPC@CTCInventory@@QAEPAUCComponent@@PAU2@@Z	00590f0b	00591e5e
 ?GetContextSensitivePriority_00581bde@@YIJJ@Z	00581bde	005928a8
 ?Helper@CForwarder_00592d0a@@QAEPAXPAXABUSScalarTag@@J@Z	0059266b	00592d0a
 ?Helper@CForwarder_00592d22@@QAEPAXPAXABUSScalarTag@@J@Z	0059269b	00592d22
@@ -17765,7 +17764,6 @@ __imp__SetCursor@4	014402f4	0099d660
 ??F?$_Rb_tree_iterator@VCDisplayModeDesc@@U?$_Nonconst_traits@VCDisplayModeDesc@@@std@@@std@@QAEAAU01@XZ	009c1f70	009c2800
 ?_M_insert@?$_Rb_tree@VCDisplayModeDesc@@V1@U?$_Identity@VCDisplayModeDesc@@@std@@U?$less@VCDisplayModeDesc@@@3@V?$allocator@VCDisplayModeDesc@@@3@@std@@AAE?AU?$_Rb_tree_iterator@VCDisplayModeDesc@@U?$_Nonconst_traits@VCDisplayModeDesc@@@std@@@2@PAU_Rb_tree_node_base@2@0ABVCDisplayModeDesc@@0@Z	009c2350	009c2800
 ?SetInfo@CBankFileEntryUpdateData@@AAEXABV?$CArray@D@@@Z	009cc6f0	009cc8b0
-??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z	00411910	009ec890
 ??0CStringParser@@QAE@PBDP6IXABVCCharString@@@Z1J@Z	00414e30	009ec890
 ?RunTextCommand@CConsole@@QAEXABVCCharString@@@Z	009ec710	009ec890
 ??$__uninitialized_copy@PAVC3DMeshInfo@@PAV1@@std@@YIPAVC3DMeshInfo@@PAV1@00ABU__false_type@0@@Z	00a2ae20	00a2c7f0
@@ -24948,7 +24946,6 @@ _g_LookAtTurnSpeed	0138cba8	0092ace0
 ?ShowMoreWorlds@CFrontendGameComponent@@AAEXXZ	004946c0	004963a0
 ??0CStringParser@@QAE@ABVCCharString@@P6IX0@Z0J@Z	00404720	004b3760
 ?GetQuestMasterDataPersistScript@CRuntimeQuestPersistence@NQuestManager@@QBEPBVCCharString@@ABV3@@Z	004b27f0	004b3760
-??0CByteArray@N_00411910@@QAE@K@Z	00411910	004b6380
 ?LoadGameState@CQuestManager@@QAEXAAVCStringParser@@@Z	004b5500	004b6380
 ?LoadEntitiesFromScript@CThingManager@@QAEXABVCCharString@@JJABUCCharStringSet@@PAVCASuspendableProcess@@JAAUCThingVector@@@Z	00520d00	00521ae0
 ?ReadAsFloat@CStringParser@@QAEMXZ	009ba650	00521ae0
@@ -28731,7 +28728,6 @@ _mip	0139a838	00b70230
 ?LowerBound@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z	00b05890	00b10b10
 ??0?$CCountedPointer@VCScriptThing@@@@QAE@ABV0@@Z	00704430	00cf68c0
 ?Release@CScriptGameResourceObjectMovieBase@@QAEXXZ	00cf8850	00cf68c0
-??0?$CArray@D@@QAE@I@Z	00410f30	00507c30
 ??0CLevelLoader@@QAE@AAVCThingManager@@AAVCWorldMap@@AAVCWorld@@@Z	006c26b0	00507c30
 ?AddMap@CRegion@@QAEXJ@Z	006bc4a0	00507c30
 ?Cleanup@CEngineManager@@QAEXXZ	00640490	00507c30
@@ -42113,3 +42109,10 @@ _fprintf	00bfedf4	00a15890
 ?RuntimeSaveGamePersistentEntitiesInLoadedMaps@CThingManager@@AAEX_N@Z	00523cf0	00524290
 ?SaveToGameStateBinary@CEntityRuntimePersistence@NThingManager@@QAEXAAVCPersistContext@@@Z	00521620	00524290
 ?SaveToGameStateScript@CEntityRuntimePersistence@NThingManager@@QAEXAAVCCharString@@@Z	0051eda0	00524290
+?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z	00590f0b	00591e5e
+?ConstructScreenPC@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z	00591e5e	00590d32
+??0?$CArray@D@@QAE@I@Z	00411910	009ec890
+??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z	00410f30	004a0d90
+?GetFighterName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	00e848e0	00e83d50
+?GetLeaderName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	00e84980	00e83d50
+?IsKnotholeGladeNotAPunchClub@CV_FisticuffsClubScript@NScript@@QAE_NXZ	00e84a20	00e83d50

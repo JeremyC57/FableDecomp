@@ -7,13 +7,13 @@ class CCharString { public:
     char m[64];
     CCharString(const char* text, long) { std::strncpy(m, text, 63); m[63] = 0; }
 };
-namespace N_00411910 { struct CByteArray {
-    unsigned char* m_begin; unsigned char* m_end;
-    CByteArray(unsigned long n) { m_begin = (unsigned char*)std::calloc(n, 1); m_end = m_begin + n; }
-    ~CByteArray() { if (m_begin) std::free(m_begin); }
-    unsigned char* GetData() { return m_end - m_begin != 0 ? m_begin : (unsigned char*)this; }
-    unsigned char& operator[](long index) { return m_begin[index]; }
-}; } using N_00411910::CByteArray;
+template<class T> struct CArray {                       // CArray<char> (0x00411910): begin / end, GetAsCArray
+    T* m_begin; T* m_end;
+    explicit CArray(unsigned int n) { m_begin = (T*)std::calloc(n, 1); m_end = m_begin + n; }
+    ~CArray() { if (m_begin) std::free(m_begin); }
+    T* GetAsCArray() { return m_end - m_begin != 0 ? m_begin : (T*)this; }
+    T& operator[](unsigned int index) { return m_begin[index]; }
+};
 class CMemoryDataInputStream { public:
     const unsigned char* src; unsigned long StreamPos;
     void ReadBuffer(void* buffer, long size) { std::memcpy(buffer, src + StreamPos, size); StreamPos += size; }
@@ -37,10 +37,10 @@ void CQuestManager::LoadGameState(CPersistContext& context)
     if (binary) {
         CMemoryDataInputStream* stream = context.PLoadStream;
         long length = stream->ReadLong();
-        CByteArray buffer(length + 1);
-        stream->ReadBuffer(buffer.GetData(), length);
+        CArray<char> buffer(length + 1);
+        stream->ReadBuffer(buffer.GetAsCArray(), length);
         buffer[length] = 0;
-        CCharString text((const char*)buffer.GetData(), -1);
+        CCharString text(buffer.GetAsCArray(), -1);
         CStringParser parser(text, 0, CCharString(g_emptyString_0122d70e, -1), 0);
         LoadGameState(parser);
     } else

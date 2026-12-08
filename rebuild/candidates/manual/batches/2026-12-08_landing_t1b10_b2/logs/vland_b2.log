@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00e4e800   RELOCATION_MATCH PASS   CheckForBanditTollPaid
+
+WINS: 1
+  00e4e800 RELOCATION_MATCH NScript::CV_BanditTollScript::?CheckForBanditTollPaid@CV_BanditTollScript@NScript@@QAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NScriptCVBanditTollScript_CheckForBanditTollPaid_00e4e800

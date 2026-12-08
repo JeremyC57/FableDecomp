@@ -1,0 +1,1 @@
+nf291	0x00411910	entry 92: binder(s) opened: local N_00411910::CByteArray(unsigned long) for vector<char>(size_t). A respell needs the real class / parameter types (a new or renamed local model, or a port onto the shared header): T3	NF291 skipped-port

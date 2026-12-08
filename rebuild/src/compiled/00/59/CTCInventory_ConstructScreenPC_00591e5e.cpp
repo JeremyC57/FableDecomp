@@ -1,59 +1,40 @@
-// CTCInventory::ConstructScreenPC(CComponent*) -- PC inventory screen (virtual, vtable 0x01250F40): hands this inventory and its owning thing to the front-end manager, then builds the items list component
+// CTCInventory::ConstructScreenPC(NUISystem::CComponent*) -- the PC inventory screen (virtual, ??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@ slot 87): hands this inventory and its parent thing to the UI manager, then builds the PC items list component
+// Leaf: ?ConstructScreenPC@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z
 #pragma optimize("s", on)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00591E5E, length 46 bytes.
-// Callees: NUISystem::CFrontEndManager::GetInstance @ 0x0041E5F2 (called twice, once per virtual call),
-//          front-end manager virtual slots 21 (+0x54) and 26 (+0x68),
-//          CTCInventory::GetItemsListUIComponentPC(CComponent*) @ 0x00590F0B.
+// Callees: NUISystem::CManager::GetInstance @ 0x0041E5F2 (called twice, once per virtual call),
+//          NUISystem::CManager virtual slots 21 SetInventory (+0x54) and 26 SetPlayerThing (+0x68) (Ego_r.pdb vftable offsets 84 / 104),
+//          CTCInventory::GetItemsListUIComponentPC(NUISystem::CComponent*) @ 0x00590F0B.
 // Pragma: optimize("s", on) -- the argument is forwarded with a pass-through `push [esp+8]`.
-// Layout: only the CTCBase owner pointer at +0x04 is read (engine/CTCInventory.h pads it; the
-// shipped class is narrower than the PDB layout, so a local view names the one member).
-class CThing;
-struct CComponent;
-class CTCInventory;
+// Name (DEF60 2026-12-08, run inv; was ?ConstructScreenPC@CTCInventory@@QAEPAUCComponent@@PAU2@@Z on a local CTCInventory / CManager model):
+//   Ego_r.pdb and FableWin.pdb ?ConstructScreenPC@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z (public virtual); engine/CTCInventory.h
+//   declares it virtual. The landed constructor 0x00590D32 emits it in vftable slot 87.
+// Shape: FableWin's twin (0x02130B97) calls GetInstance, SetInventory(this), GetInstance, CTCBase::GetParentThing (inline in retail: the
+//   ParentThing +0x04 read), SetPlayerThing, then GetItemsListUIComponentPC. The shared header's complete class
+//   (FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22, the 0x00583A6D Copy recipe) and engine/NUISystem_CManager.h (FABLE_RETAIL_CMANAGER).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCINVENTORYBASE
+#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY
+#define FABLE_RETAIL_NHEROINFORMATIONSCREENS_CBASE_ORIGINAL_MEMBERS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22
+#define FABLE_RETAIL_CTCINVENTORY_IMPLICIT_GENERATED_SPECIALS_PASS22
+#define FABLE_RETAIL_CMANAGER
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_LIST
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CDefPointer.h"
+#include "engine/CTCInventory.h"
+#include "engine/NUISystem_CManager.h"
 
-// NUISystem::CFrontEndManager as this body sees it: two virtual setters (slots 21 and 26).
-namespace NUISystem { class CManager { public:
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void SetActiveInventory(CTCInventory* inventory);   // slot 21 (+0x54)
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void SetActiveThing(CThing* thing);                 // slot 26 (+0x68)
-    static CManager* __fastcall GetInstance();    // 0x0041E5F2
-}; }
-
-class CTCInventory { public:
-    void*   __vftable;                            // +0x00
-    CThing* PThing;                               // +0x04 CTCBase owner
-
-    CComponent* GetItemsListUIComponentPC(CComponent* parent);   // 0x00590F0B
-    CComponent* ConstructScreenPC(CComponent* parent);
-};
-
-CComponent* CTCInventory::ConstructScreenPC(CComponent* parent)
+NUISystem::CComponent* CTCInventory::ConstructScreenPC(NUISystem::CComponent* parent)
 {
-    NUISystem::CManager::GetInstance()->SetActiveInventory(this);
-    NUISystem::CManager::GetInstance()->SetActiveThing(PThing);
+    NUISystem::CManager::GetInstance()->SetInventory(this);
+    NUISystem::CManager::GetInstance()->SetPlayerThing(&GetParentThing());
     return GetItemsListUIComponentPC(parent);
 }

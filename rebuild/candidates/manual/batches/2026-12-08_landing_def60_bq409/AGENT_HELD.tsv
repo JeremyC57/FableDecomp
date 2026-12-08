@@ -1,0 +1,4 @@
+id	address	what	why
+H60-1	0x004293DB..0x005CBF58	def58 iterator selves (scope 5)	not reached: scope 5 ran only "if context remains"; left for the next DEF agent
+H60-2	0x0042A8BD / 0x004753B1	def58 distance selves (scope 5)	not reached (as H60-1)
+H60-3	0x00591E5E	run invpc (ConstructScreenPC self flip + its slot-87 line)	held on ruling R60-2 only: it respells the binding of its callee 0x00590F0B, account B's reserved row; the run is complete and gated

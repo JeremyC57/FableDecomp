@@ -1,0 +1,2 @@
+none: no header changed (CheckForBanditTollPaid and the flags are declared in engine/CV_BanditTollScript.h at HEAD; overlay $A/HEADERS empty; the row headers are identical on main and wt_BEH69).
+ppcheck same 00e4e800.cpp / 00e4e800_test.cpp (logs/PPCHECK.txt)

@@ -1,0 +1,4 @@
+address	item	note
+00e83d50	descriptive local names	ring, timer, spawn, fighter, tyler, members, fighters
+00e83d50	inferred shape	the endless loop and the fighter loop in the generated FOR form `if (false) {} else for (...)` (byte evidence: per-site inline split, 2964 v 2948 with plain or one guard); `long fighters` before `spawn` (edi zeroed before the ctor call 0x00E84001); the empty in-range arm `{ terminate check; }` (0x00E840BD)
+00e83d50	inferred shape	night-loop `reinterpret_cast<const CScriptThing&>(ring).IsAlive()`: retail 0x00E8435A calls slot 75 through ring's vptr; `(&ring)->` and `static_cast<const CScriptThing&>` are devirtualized (direct call); form of landed 0x00D6A560

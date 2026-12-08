@@ -4,7 +4,7 @@
 #define FABLE_RETAIL_CARRAY
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_STLP_VECTOR_N_OUTOFLINE
+#define FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE   // DEF60 bq409: retail calls CArray<char>(unsigned) 0x00411910 out of line (FableWin twin calls ??0?$CArray@D@@QAE@I@Z)
 #include "engine/CDataInputStream.h"
 #include "engine/CArray.h"
 #include "fable_string.h"

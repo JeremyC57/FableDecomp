@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00e4e800	NScript::CV_BanditTollScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS; plain C++ (no pragma, no flags); main loop `for (;;) { if (IsActiveThreadTerminating()) return; ... }` and the first bandit loop in the generated FOR form	none (existing opt-ins FABLE_RETAIL_CPREDICATE_AND_INLINE_DTOR, FABLE_RETAIL_CV_BANDITTOLLSCRIPT_TOLLBANDIT)

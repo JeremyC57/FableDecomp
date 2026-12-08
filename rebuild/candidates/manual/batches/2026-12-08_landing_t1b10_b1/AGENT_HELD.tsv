@@ -1,0 +1,2 @@
+address	name	reason
+00e8d2d0	CV_GhostGrannyNecklaceScript::GhostGrannyHints	frame_slot_residue	size EQ 3275, call sequence EQ (names only); 27 [esp+X] slot pairs differ in the 3 loop-body if-blocks + BanditKilled block (e.g. block1 movie ours 0xc8 v retail 0xbc, GetHealth GetScriptThing temp ours 0x94 v retail 0x108, block2 seh_bandit ours 0x104 v retail 0xe8). 13 variants tried (outer FOR guard, return/break, else-wrap, scope braces, FOR-guarded wait loops, decl order, tail at fn scope) all slots=27 or worse. Source kept at src/e8d2d0/body.inc+head.inc

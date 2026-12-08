@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z	00410f30	004a0d90	LoadQuestsFromFile's call 0x004A0DCF (and LoadFromFile's 0x00507DDE); = 0x00410F30's new self; regraded with run bq409 (GRADE_new_*_with_004a0d90.txt); witness outside the run

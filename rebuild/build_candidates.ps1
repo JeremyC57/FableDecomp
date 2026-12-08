@@ -234615,7 +234615,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e848e0'
-        Module = 'CV_FisticuffsClubScript'
+        Module = 'NScript::CV_FisticuffsClubScript'
         Source = '00/e8/CVFisticuffsClubScript_GetFighterName_00e848e0.cpp'
         TestSource = '00/e8/CVFisticuffsClubScript_GetFighterName_00e848e0_test.cpp'
         PassPattern = '00e848e0_TEST PASS'
@@ -251728,7 +251728,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e84a20'
-        Module = 'CV_FisticuffsClubScript'
+        Module = 'NScript::CV_FisticuffsClubScript'
         Source = '00/e8/CVFisticuffsClubScript_IsKnotholeGladeNotAPunchClub_00e84a20.cpp'
         TestSource = '00/e8/CVFisticuffsClubScript_IsKnotholeGladeNotAPunchClub_00e84a20_test.cpp'
         PassPattern = '00e84a20_TEST PASS'
@@ -342825,7 +342825,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00410f30'
-        Module = 'std::vector'
+        Module = 'std::vector<char, std::allocator<char>>'
         Source = '00/41/stdvector_vector_00410f30.cpp'
         TestSource = '00/41/stdvector_vector_00410f30_test.cpp'
         PassPattern = '00410f30_TEST PASS'
@@ -342839,7 +342839,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00411910'
-        Module = 'std::vector'
+        Module = 'CArray<char>'
         Source = '00/41/stdvector_vector_00411910.cpp'
         TestSource = '00/41/stdvector_vector_00411910_test.cpp'
         PassPattern = '00411910_TEST PASS'
@@ -412468,6 +412468,20 @@ $catalog = @(
         TestSource = '00/52/CThingManager_SaveGameState_00524290_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /d2inlT105'
         PassPattern = '00524290_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e83d50'
+        Module = 'NScript::CV_FisticuffsClubScript'
+        Source = '00/e8/NScriptCVFisticuffsClubScript_ActivateFisticuffsAtNight_00e83d50.cpp'
+        TestSource = '00/e8/NScriptCVFisticuffsClubScript_ActivateFisticuffsAtNight_00e83d50_test.cpp'
+        PassPattern = '00e83d50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e4e800'
+        Module = 'NScript::CV_BanditTollScript'
+        Source = '00/e4/NScriptCVBanditTollScript_CheckForBanditTollPaid_00e4e800.cpp'
+        TestSource = '00/e4/NScriptCVBanditTollScript_CheckForBanditTollPaid_00e4e800_test.cpp'
+        PassPattern = '00e4e800_TEST PASS'
     }
 )
 

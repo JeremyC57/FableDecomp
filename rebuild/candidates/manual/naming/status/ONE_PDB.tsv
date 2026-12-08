@@ -35,6 +35,8 @@ address	set	witnessed_by_other_row	symbol
 00410820	fablewin	y	??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCControlsDef@@@@@Z
 00410890	fablewin	y	??$GetDef@VCConfigOptionsDefaultsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@@Z
 00410ed0	fablewin	y	?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ
+00410f30	fablewin	y	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+00411910	fablewin	y	??0?$CArray@D@@QAE@I@Z
 00412210	fablewin	y	??1?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ
 00412c50	fablewin	y	?Resize@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXJ@Z
 00413200	fablewin	n	??0CGame@@QAE@XZ
@@ -4515,12 +4517,15 @@ address	set	witnessed_by_other_row	symbol
 00acf420	fablewin	y	?DeleteData@?$CCountedPointer@VC3DMeshFileVerticesChunk@@@@SIXPAX@Z
 00acf430	fablewin	y	?DeleteData@?$CCountedPointer@VC3DMeshFileTrianglesChunk@@@@SIXPAX@Z
 00ad1e80	fablewin	y	?GetRoot@C3DMeshFile@@QAE?AV?$CCountedPointer@VC3DMeshFileRootChunk@@@@XZ
+00ad1fc0	fablewin	y	??4CContractionReference@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z
 00ad26d0	fablewin	y	??0?$vector@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@V?$allocator@V?$CCountedPointer@VCOptimisedPrimitive@QuadricOptimiserInternals@@@@@std@@@std@@QAE@ABV01@@Z
+00ad3900	fablewin	y	?Clear@CIndexList@QuadricOptimiserInternals@@QAEXXZ
 00ad3960	fablewin	n	??0?$map@KMU?$less@K@std@@V?$allocator@U?$pair@$$CBKM@std@@@2@@std@@QAE@XZ
 00ad4010	fablewin	y	?reserve@?$vector@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@V?$allocator@VCGroup@COptimisedVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXI@Z
 00ad4810	fablewin	y	??4?$insert_iterator@V?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@std@@QAEAAV01@ABK@Z
 00ad4960	fablewin	y	??$sort_heap@PAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@P6I_NABV123@0@Z@std@@YIXPAVCGroup@COptimisedVertex@QuadricOptimiserInternals@@0P6I_NABV123@1@Z@Z
 00ad49c0	fablewin	n	??0?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@QAE@XZ
+00ad4a00	fablewin	y	??1CIndexList@QuadricOptimiserInternals@@QAE@XZ
 00ad5dc0	fablewin	n	??0?$map@U?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@V?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@2@@std@@QAE@XZ
 00ad5ed0	fablewin	y	?DeleteData@?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@SIXPAX@Z
 00ad6610	fablewin	n	??0?$multimap@MV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@M@std@@V?$allocator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@3@@std@@QAE@XZ

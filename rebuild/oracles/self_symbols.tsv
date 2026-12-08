@@ -5483,7 +5483,7 @@ address	symbol	status	leaf_given
 005907a6	?ConstructScreen@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z	RELOCATION_MATCH	?ConstructScreen@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z
 00590d32	??0CTCInventory@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCInventory@@QAE@AAVCThing@@@Z
 00591a66	?OnSerialise@CTCInventory@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCInventory@
-00591e5e	?ConstructScreenPC@CTCInventory@@QAEPAUCComponent@@PAU2@@Z	RELOCATION_MATCH	ConstructScreenPC
+00591e5e	?ConstructScreenPC@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z	RELOCATION_MATCH	?ConstructScreenPC@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z
 00591e8c	?GlobalUpdate@CTCInventory@@UAEX_N@Z	RELOCATION_MATCH	?GlobalUpdate@CTCInventory@@UAEX_N@Z
 005921a4	??0?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@QAE@ABVCDateAndTime@@ABVCWideString@@@Z	RELOCATION_MATCH	??0?$pair
 00592260	?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z	RELOCATION_MATCH	allocate
@@ -25744,9 +25744,9 @@ address	symbol	status	leaf_given
 00e83990	?OnPredicateFail_00e83990@CFisticuffsMember@@QAEXXZ	MATCH	OnPredicateFail
 00e83bc0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_FisticuffsClubScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_FisticuffsClubScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00e83d20	??_G?$CActiveEntityScript@VCV_FisticuffsClubScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_FisticuffsClubScript@NScript@@@@UAEPAXI@Z
-00e848e0	?GetFighterName@CV_FisticuffsClubScript@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetFighterName
-00e84980	?GetChampionName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetChampionName
-00e84a20	?IsKnotholeGladeNotAPunchClub@CV_FisticuffsClubScript@@QAE_NXZ	RELOCATION_MATCH	?IsKnotholeGladeNotAPunchClub@CV_FisticuffsClubScript@@
+00e848e0	?GetFighterName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	?GetFighterName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ
+00e84980	?GetLeaderName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	?GetLeaderName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ
+00e84a20	?IsKnotholeGladeNotAPunchClub@CV_FisticuffsClubScript@NScript@@QAE_NXZ	RELOCATION_MATCH	?IsKnotholeGladeNotAPunchClub@CV_FisticuffsClubScript@NScript@@QAE_NXZ
 00e8a140	?SetAllowedHits@CV_FisticuffsClubScript@NScript@@QAEXH@Z	RELOCATION_MATCH	?SetAllowedHits@CV_FisticuffsClubScript@NScript@@
 00e8a1d0	?GetCutsceneName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@V3@@Z	RELOCATION_MATCH	GetCutsceneName
 00e8af70	?AddQuestInfo@CV_FisticuffsClubScript@NScript@@QAEXXZ	RELOCATION_MATCH	AddQuestInfo
@@ -29613,3 +29613,12 @@ address	symbol	status	leaf_given
 00dd0f60	?ProcessGameRulesGood@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ	RELOCATION_MATCH	?ProcessGameRulesGood@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
 00dfcc10	?WatchForTradersFreed@CQ_TraderConflictGoodScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForTradersFreed@CQ_TraderConflictGoodScript@NScript@@QAEXXZ
 00ad2580	?find@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@2@ABK@Z	MATCH	?find@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@2@ABK@Z
+00409730	?VerifySignature@CUserProfileManager@@SI_NABVCWideString@@@Z	RELOCATION_MATCH	?VerifySignature@CUserProfileManager@@SI_NABVCWideString@@@Z
+00410f30	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+00411910	??0?$CArray@D@@QAE@I@Z	RELOCATION_MATCH	??0?$CArray@D@@QAE@I@Z
+004b6380	?LoadGameState@CQuestManager@@QAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?LoadGameState@CQuestManager@@QAEXAAVCPersistContext@@@Z
+009a8840	?OpenRetailBank@CBankFileManager@@QAEXABVCWideString@@_N@Z	RELOCATION_MATCH	?OpenRetailBank@CBankFileManager@@QAEXABVCWideString@@_N@Z
+009ec890	?RunScript@CConsole@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	?RunScript@CConsole@@QAEXABVCWideString@@@Z
+00b41fa0	?LoadWaterData@CEngineWorldMap@@AAEXXZ	RELOCATION_MATCH	?LoadWaterData@CEngineWorldMap@@AAEXXZ
+00e83d50	?ActivateFisticuffsAtNight@CV_FisticuffsClubScript@NScript@@QAEXXZ	RELOCATION_MATCH	?ActivateFisticuffsAtNight@CV_FisticuffsClubScript@NScript@@QAEXXZ
+00e4e800	?CheckForBanditTollPaid@CV_BanditTollScript@NScript@@QAEXXZ	RELOCATION_MATCH	?CheckForBanditTollPaid@CV_BanditTollScript@NScript@@QAEXXZ

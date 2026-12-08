@@ -13,6 +13,7 @@
 
 #ifndef FABLE_FIXTURE_EXTERNAL_BUFFER
 template std::vector<char>::vector(unsigned int);
+template CArray<char>::CArray(unsigned int);   // DEF60 bq409: the row calls CArray<char>(unsigned) out of line (0x00411910)
 #endif
 
 namespace {
