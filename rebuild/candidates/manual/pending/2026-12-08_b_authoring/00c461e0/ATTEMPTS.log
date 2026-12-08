@@ -1,0 +1,13 @@
+15:34 00c461e0 grade v1.cpp DIFFER(116v163) hunks=5 -- baseline on shared header; explicit locals
+15:34 00c461e0 grade v2.cpp DIFFER(126v163) hunks=6 -- baseline on shared header; explicit locals
+15:35 00c461e0 grade v3.cpp DIFFER(115v163) hunks=5 -- Lerp by-value params
+15:35 00c461e0 grade v4.cpp DIFFER(115v163) hunks=5 -- Lerp by-value params
+15:36 00c461e0 grade v5.cpp DIFFER(112v163) hunks=9 -- face locals
+15:36 00c461e0 grade v6.cpp DIFFER(116v163) hunks=7 -- face locals
+15:36 00c461e0 grade v3.cpp DIFFER(162v163) hunks=11 /Op -- /Op probe
+15:36 00c461e0 grade v2.cpp DIFFER(177v163) hunks=14 /Op -- /Op probe
+15:36 00c461e0 grade v3b.cpp DIFFER(162v163) hunks=11 /Op -- /Op v3 detail
+15:36 00c461e0 grade v1.cpp DIFFER(169v163) hunks=10 /Op -- /Op const-ref a,b
+15:36 00c461e0 grade v6.cpp DIFFER(166v163) hunks=10 /Op -- /Op const-ref a,b
+15:38 00c461e0 grade v7.cpp DIFFER(201v163) hunks=8 /Op -- /Op corner locals, Lerp by value
+15:39 00c461e0 grade v8.cpp DIFFER(199v163) hunks=6 /Op -- /Op Bilerp face helper: x by value used twice, corners const&

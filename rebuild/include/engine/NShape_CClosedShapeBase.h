@@ -45,6 +45,13 @@ public:
  // __fastcall), out of line in retail at 0x00762620. Declaration only: no layout change.
  static void FABLE_FASTCALL StatOnSerialise(CTCShapeManager&,CPersistContext&,long,const C2DCoordI&,class C2DBoxF&);   // 0x00762620
 #endif
+#ifdef FABLE_RETAIL_NSHAPE_CSHAPE_GETBOUNDS
+ // Retail opt-in (b1208, row 0x00762620 StatOnSerialise): Ego_r.pdb / FableWin.pdb ?GetBounds@CShape@NShape@@IBEXAAVC2DBoxF@@@Z
+ // (protected const), out of line in retail at 0x00760BC0 (landed). Declaration only: no layout change.
+protected:
+ void GetBounds(class C2DBoxF& bounds)const;                            // 0x00760BC0
+public:
+#endif
 #ifdef FABLE_RETAIL_NSHAPE_CSHAPE_UPDATESELECTEDPOINT
  // Retail opt-in (w24 hand3a, row 0x007621C0): Ego_r.pdb / FableWin.pdb ?UpdateSelectedPoint@CShape@NShape@@QAE_NABVC3DVector@@@Z
  // (FableWin debug\tc_geometric_shapes.obj #100, 0x025DC6E0), out of line in retail at 0x007621C0. Declaration only: no layout change.

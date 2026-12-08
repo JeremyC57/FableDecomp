@@ -1,0 +1,2 @@
+address	landed_spelling	correct_symbol	sources
+0x00F3C990	CTriangleStripifier2_GenerateStrips_Part1 (manifest autoname, _global)	?FillInPolygons@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV?$CArray@J@@AAV2@_N@Z	rebuild/oracles/reloc_bindings.tsv (callee of landed 0x00F3EA50); FableWin.pdb 0x03321ED0 + Ego_d locals record (same signature, 7 params incl. bool ignore_cache_checking)

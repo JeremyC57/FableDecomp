@@ -42099,3 +42099,11 @@ _fprintf	00bfedf4	00a15890
 ?find@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Const_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@2@ABK@Z	00ad25d0	00ac7fc0
 ??4?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	00ad6140	00aca450
 ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@2@@Z	00ad52a0	00ad64c0
+?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z	00762580	00762620
+?CLOSED_STRING_NAME@?A0xa370d781@@3VCCharString@@A	013bad8c	00762620
+?GetBounds@CShape@NShape@@IBEXAAVC2DBoxF@@@Z	00760bc0	00762620
+?LEGACY_SHAPE_TYPE@?A0xa370d781@@3VCCharString@@A	013bad94	00762620
+?LINE_STRING_NAME@?A0xa370d781@@3VCCharString@@A	013bad90	00762620
+?StartLinearFade@CAudioSource@@QAEX_JM@Z	00c72130	00c72200
+?exp@@YAMM@Z	00c595e0	00c72200
+?g_AudioClockRate@@3_JA	0139ca20	00c72200

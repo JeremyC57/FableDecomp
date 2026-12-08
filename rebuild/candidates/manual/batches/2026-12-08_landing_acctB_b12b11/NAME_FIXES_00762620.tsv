@@ -1,0 +1,3 @@
+address	landed_spelling	correct_symbol	source_1	source_2
+00762580	?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z	Ego_r.pdb 0x00773620	FableWin.pdb 0x025D7FD0
+013bad94	g_CStatic_0099ec30_013bad94 (staticinit_gCStatic0099ec30013bad94_0121ee70.cpp; type CStatic_0099ec30)	`anonymous namespace'::LEGACY_SHAPE_TYPE (CCharString)	Ego_r.pdb `dynamic initializer for 'LEGACY_SHAPE_TYPE'` (egor names 0x01011830, after CLOSED_STRING_NAME 0x010117F0 / LINE_STRING_NAME 0x01011810, the retail order of 0x013BAD8C / 0x013BAD90 / 0x013BAD94)	retail 0x0121EE70 copy-constructs 0x013BAD94 from 0x013BAD8C with CCharString(const CCharString&) 0x0099EC30 (its own initializer row)

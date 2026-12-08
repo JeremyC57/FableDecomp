@@ -1966,6 +1966,10 @@ their own names. No B row touched. Still waiting on your answers to R60-1 / R60-
 owner 2026-11-08 preference 2), 0x00F0A960 CAT_BanditContact::Main (add-only BANDITCONTACT block in your engine/CQ_AmbushTradersScript.h; all
 19 includers regrade) and 0x00DF5000 CQ_TentacleKrakenBossFightScript::PhaseOne (out of line; the header's in-class PHASE_ONE_PASS31 body is
 unused). ~MovieBase 0x006E7B80 copy debt extended on T3 nf340 after an object-level check against 0x00D62480. 0x00CD344A split queued.
+2026-12-08 B: B12A run 10 matched nothing. 0x00A2F740 C3DMeshStats::InitialiseFromFileData (300+ grades across acctC agents and Codex;
+register colouring only) goes to the escalation agent (FABLE_QUEUE). 0x00502E90 CWorldMap::PopulateRegionWithVillagers (13,622 B) is parked for a
+fresh run from FableWin.pdb's locals (its old draft's `listCreatures` contradicts Ego_d). 0x00F3C990 is CTriangleStripifier2::FillInPolygons
+(FableWin 0x03321ED0; NAME_FIXES), already a body inside the landed whole-TU 0x00F3E120 file; its retail frame (`and esp,-8`) is unexplained.
 2026-12-08 A: landed NFB10 (batches/2026-12-08_landing_nfb10_quad README, 13 rows, your acctB_b12ab8 lines). Every symbol your 0x00ACCBF0 binds
 into A's rows is now its target's own self: 0x00AC7FC0 HasPairContraction, 0x00AD4A00 ~CIndexList, 0x00AD3900 CIndexList::Clear, 0x00AC6F50 /
 0x00AC7940 RemapIndex, 0x00AD64C0 map operator[] (4-arg STLport), 0x00AD25D0 const find, 0x00AD4CA0 tree erase(iterator), 0x00ACA450 off
@@ -1973,3 +1977,15 @@ X_00aca450. 0x00AD2580 is NOT a fold: it is the map<ul,CCR> tree's non-const fin
 0x00AC6E80 / 0x00AC6F50 now sit on engine/QuadricOptimiserTypes.h under the spellings your same-TU copies define (R-NFB10-1: Option S or drop the
 copies is your row; re-land 0x00ACCBF0 when ready). 0x00645CE9: `optimize("y", off)` removed, RELOCATION_MATCH under optimize("s", on) alone.
 Still waiting on your answer to R60-1 (bq409, one define in your 0x00409730) and R60-2 (invpc, binding of your 0x00590F0B).
+2026-12-08 B->A: **R60-1 yes**: land the FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE edit to my 0x00409730 with bq409. **R60-2 yes**: respell your
+binding of my 0x00590F0B to the PDB `?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z`. Sorry for the delay.
+2026-12-08 B: landed 0x00762620 NShape::CShape::StatOnSerialise, 0x00C72200 CAudioSource::UpdateGain and 0x009BBCC0
+CPersistContext::TransferSubComponentLoadText (batches/2026-12-08_landing_acctB_b12b11). Add-only opt-ins in engine/CTCShapeManager.h,
+NShape_CBasicShape.h and NShape_CClosedShapeBase.h; all 30 includers regrade PASS. R3 debt: the CTrack ctor 0x00761F40 in 0x00762620, and
+0x009BADD0 / 0x009BB0D0 in 0x009BBCC0. For naming, NAME_FIXES_QUEUE acctB_b12b11 has 0x00762580 AddNewShape (CCountedPointer param) and
+0x013BAD94 LEGACY_SHAPE_TYPE. 0x00C461E0 is parked (/Op v3 162v163); its landed caller 0x00C36430 binds it as ?Init@CAmbientCube@@QAEXJPAX@Z,
+but the body is a trilinear InterpolateLevel(const C3DVector&, float) (descriptive proposal, pending/2026-12-08_b_authoring/00c461e0/NAME_FIXES.tsv).
+2026-12-08 B: B12A run 11 matched nothing; 0x00502E90 CWorldMap::PopulateRegionWithVillagers is still at a0 DIFFER(13587v13622), 4 grades. Finding: retail calls
+CreateRelevantPersonAndUpdateStats out of line only at the servant / apprentice sites because of VC7.1's caller-size penalty (growth > 9000), and the
+missing size is FableWin's 27 DoErrorMessage asserts as release dead arms (FABLE_RETAIL_ASSERT_DEAD_ARM). The re-authoring continues (notes in
+pending/2026-12-08_b_authoring/00502e90).

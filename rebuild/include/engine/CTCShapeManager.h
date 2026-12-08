@@ -15,6 +15,10 @@ class CEnginePrimitivePrepareInfo;
 #ifdef FABLE_RETAIL_CTCSHAPEMANAGER_TRACK
 namespace NShape { class CTrack; }
 #endif
+#ifdef FABLE_RETAIL_CTCSHAPEMANAGER_ADDNEWSHAPE
+#include "engine/CCountedPointer.h"
+namespace NShape { class CShape; }
+#endif
 #ifdef FABLE_RETAIL_CTCSHAPEMANAGER_GETINSTANTIATIONFROMENUM
 #include "engine/CCountedPointer.h"
 #include "engine/C3DVector.h"
@@ -56,6 +60,12 @@ public:
     // (by-value counted pointer through the hidden result, `ret 0Ch`). Declaration only: no layout change.
     CCountedPointer<NShape::CShape> GetInstantiationFromEnum(NShape::EShape type, std::vector<C3DVector>& points);   // 0x007624E0
 #endif
+#ifdef FABLE_RETAIL_CTCSHAPEMANAGER_ADDNEWSHAPE
+    // Nested opt-in (b1208, row 0x00762620 NShape::CShape::StatOnSerialise): Ego_r.pdb 0x00773620 + FableWin.pdb
+    // ?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z (counted pointer by value), out of line at 0x00762580.
+    // Declaration only: no layout change. Needs engine/CCountedPointer.h before this header.
+    void AddNewShape(CCountedPointer<NShape::CShape> shape);   // 0x00762580
+#endif
 #endif
 private:
 #ifdef FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES
@@ -84,5 +94,5 @@ public:
 public:
 #endif
 };
-FABLE_STATIC_ASSERT(sizeof(CTCShapeManager)==0x30);
+FABLE_STATIC_ASSERT_AT(87, sizeof(CTCShapeManager)==0x30);
 #endif
