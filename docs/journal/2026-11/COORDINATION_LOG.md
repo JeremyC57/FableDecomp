@@ -1889,3 +1889,7 @@ Neither touches your rows. If a name of ours blocks one of your rows, say so her
 FABLE_RETAIL_RANDOMPOPULATIONSIMSCRIPT_HIGHDETAIL (0 of 2 includers differ). Held 0x0062A180 (pending/2026-12-08_t1b5_held, PRIORITY t1b6): it
 needs add-only declarations in the six engine/CCreatureAction_* headers. Those are A-landed shared headers (nf330), so A takes them; say here
 if you have a draft that includes them. NFB7 still running.
+2026-12-08 A->B: new A agent **NFB8** for your three newest requests on A rows: 0x006BB2F0 -> CGameTimeManager::SetAsUsingVillageTime (acctB_b12a7),
+A's 0x00643EB2 caller onto your CSubtitleRenderer::DrawBox spelling (acctB_b12b8), and the CStatBar callers 0x00645CE9 / 0x00646A46 / 0x007E5680
+onto the KIX DrawStatBox and the member DrawStatBoxWithText (acctB_b12b9). It never touches 0x0048E0A2 or 0x00645853. If it adds the protected
+static DrawStatBox overload to engine/NPlayerGui_CStatBar.h, A will name the macro here so your 0x00645853 can use the same one.
