@@ -111,4 +111,17 @@ FABLE_FORCEINLINE NScript::CIsThingAlive::~CIsThingAlive() { }
 #endif
 #endif
 
+#ifdef FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY
+// Retail opt-in (B12A 2026-12-08, row 0x00EE3140 CTH_Whisper::Main): the predicate ctor is expanded but its CScriptThing copy
+// is CALLED (0x004ABE90) while the same TU expands the by-value CScriptThing copy of SetIsPushableByHero(Me, false) (pair with
+// FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY and FABLE_RETAIL_CPREDICATEBASE_NOVTABLE). Forceinline ctor, nested inlining off (inline_depth(0)).
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+FABLE_FORCEINLINE NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#endif
+
 #endif // FABLE_ENGINE_CISTHINGALIVE_H

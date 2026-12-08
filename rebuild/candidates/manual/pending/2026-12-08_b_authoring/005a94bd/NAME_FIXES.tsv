@@ -1,0 +1,1 @@
+0059d9ad	?ResetTradeLists@CTCInventoryTrade@@QAEXXZ (landed binding: row 005a3436 + manifest)	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	Ego_r.pdb (ghidra_out/egor_pdb_names.tsv 0060c1a9) + FableWin.pdb (02314855, called by FableWin OpenInventory at 0x023111D3); landed sibling 005aceda binds it already

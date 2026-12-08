@@ -42046,3 +42046,5 @@ _HEIGHT_OFFSET	012777f0	00879070
 ?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z	00c6b9d0	00c5afc0
 ?ProcessLP@CSalSwFilter@@QAEXPAFI@Z	00c6bae0	00c5afc0
 ??$find@K@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABK@Z	00b2eb20	00b2d9f0
+?OakValeFire@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	00ee8870	00ee8390
+??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x0a65de16@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x0a65de16@@JJ@Z	008185b0	00816410

@@ -412171,6 +412171,35 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00409730_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00ee8390'
+        Module = 'NScript::CCS_OakValeRevisitedScript'
+        Source = '00/ee/NScriptCCSOakValeRevisitedScript_OakVale_00ee8390.cpp'
+        TestSource = '00/ee/NScriptCCSOakValeRevisitedScript_OakVale_00ee8390_test.cpp'
+        PassPattern = '00ee8390_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ee3140'
+        Module = 'NScript::CV_TravellingHeroesScript::CTH_Whisper'
+        Source = '00/ee/NScriptCVTravellingHeroesScriptCTHWhisper_Main_00ee3140.cpp'
+        TestSource = '00/ee/NScriptCVTravellingHeroesScriptCTHWhisper_Main_00ee3140_test.cpp'
+        PassPattern = '00ee3140_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00d21040'
+        Module = 'NScript::CQ_BreakSiegeScript::CImprisonedBanditLeader'
+        Source = '00/d2/NScriptCQBreakSiegeScriptCImprisonedBanditLeader_Main_00d21040.cpp'
+        TestSource = '00/d2/NScriptCQBreakSiegeScriptCImprisonedBanditLeader_Main_00d21040_test.cpp'
+        PassPattern = '00d21040_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00816410'
+        Module = 'NHitLocations::CPhysicalPrimitiveCylinder'
+        Source = '00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410.cpp'
+        TestSource = '00/81/NHitLocationsCPhysicalPrimitiveCylinder_GetClosestPointToPos2D_00816410_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00816410_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

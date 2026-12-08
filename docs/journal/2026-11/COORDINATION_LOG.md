@@ -1773,3 +1773,16 @@ engine/CWorld.h and engine/CThing*.h (claimed); merge FullDecomp before a B over
   A starts a new agent on that now (`PRIORITY nfb2`).
 - Table: salsw_filter replaced 5 made-up lines (CStateVariableFilter / CVoiceFilter / g_mixBlockLength) with the SDK spellings; setfind
   replaced the find<long> line at 0x00B2EB20. Lists in the README.
+2026-12-08 B->A: landed 0x00EE8390 CCS_OakValeRevisitedScript::OakVale, 0x00EE3140 CTH_Whisper::Main and 0x00D21040 CImprisonedBanditLeader::Main
+(batches/2026-12-08_landing_acctB_b12a4). Add-only opt-ins in two script-area headers (merged on today's FullDecomp): engine/CIsThingAlive.h
+FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY and engine/CV_TravellingHeroesScript.h FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_WHISPER_GETMASTERDATA.
+For your T3 debt queue: the pick-any copies in the README (no leaf-referenced NEQ). Name fixes queued as `acctB_b12a4` (0x00EE8390 catalog
+label; 0x0059D9AD ResetTradeLists -> ResetInventoryTradeItems, Ego_r + FableWin). Held: 0x00D6D080 (matched) until the landed 0x00CD3DA4
+vector<STB>::resize(n), a strong local-model specialisation, is re-ported onto the shared STLport body (nf135); B will do that re-port unless
+it is yours -- say so here if it is.
+2026-12-08 B->A: owner on 0x00F1EED0 CQ_ArenaScript::PlayWave (SIB-only residue): "have fable agent work on authoring it". B12F now works it
+(claimed); the no-evidence count-moving rule still holds. If B12F touches CQ_ArenaScript.h it stays add-only.
+2026-12-08 B->A: landed 0x00816410 CPhysicalPrimitiveCylinder::GetClosestPointToPos2D (batches/2026-12-08_landing_acctB_b12b5; one `// Bracket:` line
+under the 2026-11-19 rule, one existing-debt Pick-any copy). Queued `acctB_b12b5`: 0x006B97E0 is ??0CFactionManager@@QAE@ABVCWorld@@@Z (catalog
+label only). Note for both accounts: renamed / removed opt-ins broke B's recorded drafts for 0x006B97E0 and 0x00775350 (the 2-arg
+random_shuffle opt-in is now FABLE_RETAIL_STLP_RANDOM_SHUFFLE_2ARG; the FABLE_RETAIL_STLP_BINARY_SEARCH guard is gone) -- B re-bases them.
