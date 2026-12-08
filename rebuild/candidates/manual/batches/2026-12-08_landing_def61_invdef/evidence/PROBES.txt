@@ -1,0 +1,8 @@
+# invdef probes (probe/, cl 13.10.3077 via cc1.py; landed row 0x00591E8C CTCInventory::GlobalUpdate's define set plus the probe lines)
+p1_head_pass22.cpp            HEAD headers, + FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+                              -> NInventory_CTCInventoryBase.h(176) : error C2011: 'NInventory::EInventoryIdentifier' : 'enum' type redefinition (NOOBJ)
+p2_new_pass22.cpp             run header, + PASS22 + FABLE_RETAIL_CINVENTORYDEF_BASE_ENUMS (CInventoryDef.h included before CTCInventory.h)
+                              -> OK; ?GlobalUpdate@CTCInventory@@UAEX_N@Z 214 bytes v retail 0x00591E8C: EQ (8 relocs masked)
+p3_new_pass22_basefirst.cpp   as p2 with CInventoryDef.h included after CTCInventory.h (the base header first)
+                              -> OK; 0x00591E8C EQ
+HEAD row (no probe lines)     -> 0x00591E8C EQ (control)

@@ -17,7 +17,18 @@
 #include "engine/CDefString.h"
 #include "engine/CEngineGraphic.h"
 class CPersistContext;
+#ifdef FABLE_RETAIL_CINVENTORYDEF_BASE_ENUMS
+// Add-only opt-in (agentDEF61 2026-12-08, D60-5): take the real NInventory::EInventoryIdentifier (Ego_r.pdb enumerators) from
+// engine/NInventory_CTCInventoryBase.h's FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22 block instead of the empty stub
+// below, so one TU can take this header's FULL / TRANSFER model and the base's PASS22 model together (the stub and the real enum are
+// otherwise C2011). Both are 4-byte enums, so InventoryIdentifier (+0x1F0) does not move. Without this macro nothing changes.
+#ifndef FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+#error FABLE_RETAIL_CINVENTORYDEF_BASE_ENUMS needs FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22 (the real enum lives in that block)
+#endif
+#include "engine/NInventory_CTCInventoryBase.h"
+#else
 namespace NInventory { enum EInventoryIdentifier { }; }
+#endif
 #endif
 
 class CInventoryDef : public CParentDefClassBase {
