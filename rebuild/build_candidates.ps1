@@ -412331,7 +412331,8 @@ $catalog = @(
         TestSource = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_PerformSubContraction_00accbf0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00accbf0_TEST PASS'
-=======
+    }
+    [pscustomobject]@{
         Address = '00d32630'
         Module = 'NScript::CQ_EndGameBossBattleScript'
         Source = '00/d3/NScriptCQEndGameBossBattleScript_JackOfBladesPhaseWatcher_00d32630.cpp'
