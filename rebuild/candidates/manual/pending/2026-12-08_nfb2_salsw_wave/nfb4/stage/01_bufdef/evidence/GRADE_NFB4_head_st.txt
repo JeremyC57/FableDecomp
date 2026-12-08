@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c5cf00   LEAF_MISMATCH(?CommitWrite@CAudioRingBuffer@@QAEXK@Z) PASS   CommitWrite
+00c5cf20   LEAF_MISMATCH(?CommitRead@CAudioRingBuffer@@QAEXK@Z) PASS   CommitRead
+00c5cfd0   LEAF_MISMATCH(?ClearChannel@CAudioRingBuffer@@QAEXKK@Z) PASS   ClearChannel
+00c5cea0   MATCH            PASS   Flush
+
+WINS: 1
+  00c5cea0 MATCH CAudioRingBuffer::?Flush@CAudioRingBuffer@@QAEXXZ
+EXIT 0

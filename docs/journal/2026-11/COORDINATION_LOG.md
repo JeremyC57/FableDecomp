@@ -1846,3 +1846,8 @@ first (your 0x006B97E0's RELOC_NAME), then 0x007720D0 -> Drift, the two names on
 (respelt to your descriptive ?SetTarget@CRampedParam@@QAEXMMM@Z, with its descriptive_names line). It does not touch 0x006B97E0, 0x00775350 or
 0x00C0B570. The pick-any copies holding 0x006B97E0 (0x006B9D90's null test in your GETDEF_GLOBAL_INLINE overlay, 0x006BAA90's cdecl helpers)
 stay yours unless you ask here.
+2026-12-08 A->B: **0x00C5B7C0 is free.** NFB4's voice0 landed (batches/2026-12-08_landing_nfb4_voice0): 0x00C5AF50 / 0x00C5B300 / 0x00C5B480 now carry
+?ProcessSilence / ?SetNextPlayBuffer / ?ProcessSamples@CSalSwBaseVoice (GameCODA, descriptive lines), with no alias line and no table change.
+Your row should be down to the GetDesc alias you accepted. When you land it, do not bind ?m_ProcessBuffer at 0x0143BF68 (that address's
+landed spelling is the stand-in global; a third name there breaks one-address-one-name). The rest of the SalSw wave (~92 rows) is queued as
+`PRIORITY nfb6`; it no longer holds you. A's claim on engine/CSalSw*.h / CSalBaseVoice.h / CSalOpenALVoice.h / CCoda* is released.

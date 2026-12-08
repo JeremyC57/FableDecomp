@@ -10981,7 +10981,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13874	nf478	0048d680	??_GCInputProcessCombat@@UAEPAXI@Z	open	?CInputProcessCombat_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
 13875	nf478	00687df0	??_GCInputProcessGameBase@@UAEPAXI@Z	no_binding	
 13876	nf478	006a91d0	??_GCInputProcessControlSpirit@@UAEPAXI@Z	no_binding	
-13878	p29	0059d9ad	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	partial	?ResetTradeLists@CTCInventoryTrade@@QAEXXZ
+13878	p29	0059d9ad	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	closed	
 13879	p29	006fd0b0	?DeallocateUnusedMemory@?$CArray@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@@QAEXXZ	partial	?DeallocateUnusedMemory@
 13880	p29	00781200	??0CFirePoint@NFire@@QAE@AAVCThing@@ABVCCharString@@JJJ@Z	closed	
 13881	p29	007e92d0	?UpdateMarkers@CTCAvoidRegionExit@@QAEXXZ	closed	
@@ -11245,7 +11245,9 @@ line	tag	address	correct_symbol	status	other_spellings
 14370	acctB_c298	00c28fa0	??$fill@PAVCHandleInfo@PKCHandleBasedMemoryPool@@V12@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@0ABV12@@Z	closed	
 14371	acctB_c298	00c29340	??$_Uninit_copy@PAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@00AAV?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z	closed	
 14384	acctB_b12a4	00ee8390	?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	closed	
-14385	acctB_b12a4	0059d9ad	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	partial	?ResetTradeLists@CTCInventoryTrade@@QAEXXZ
+14385	acctB_b12a4	0059d9ad	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	closed	
 14386	acctB_b12b5	006b97e0	??0CFactionManager@@QAE@ABVCWorld@@@Z	closed	
 14388	PRIORITY t1b3	004379a0	?Run@T@@QAEXXZ	closed	
-14389	acctB_b12b6	006b9d90	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	open	??$GetDef@$$CBVCFactionDef@@@CGameDefinitionManager@@QBE_NJAAV?$CDefPointer@$$CBVCFactionDef@@@@@Z
+14389	acctB_b12b6	006b9d90	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	closed	
+14391	acctB_b12b7	006baa70	?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z	open	OnDie
+14392	acctB_b12b7	007720d0	?Drift@@YIMMMM@Z	open	?MoveTowards@

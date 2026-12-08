@@ -1,0 +1,4 @@
+id	address	debt
+D-NFB4-1	(wave)	step 2 (stacked staged runs on a cumulative overlay) not started: held on R-NFB4-1 (any vftable emitter fails at slots 2/3) and the size question R-NFB4-2; held/bufstage (NFB2) is the first staged step, unchanged
+D-NFB4-2	00c5ca00	2D MixChannel slot (0x012B5D70 slot 26) has no landed row: the 2D ctor port's vftable needs it (new row or staged binding)
+D-NFB2-1..4	-	unchanged (00c3f600 ctor caller, H-NFB1-1 StereoFilter, D-NFB1-1 0x00C6B9A0)

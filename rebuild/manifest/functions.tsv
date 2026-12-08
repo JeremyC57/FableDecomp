@@ -47173,14 +47173,14 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c5a9d0	SetModulation	CCodaVoice	__thiscall	void	4	C3DMeshFileXBoundingBoxChunk *,CDataInputStream *,ulong,CChunkedFileLoader *	1	yes	accepted									
 00c5ab50	UpdateModulation	CCodaVoice	unknown	undefined	0		0	yes	accepted									
 00c5acb0	C3DMeshFileXBoundingBoxChunk::LoadData	C3DMeshFileXBoundingBoxChunk	unknown	undefined	0		0	yes	accepted									
-00c5af50	ClearMix	CSoftwareVoice	unknown	undefined	0		0	yes	accepted									
+00c5af50	ProcessSilence	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5afc0	StereoFilter	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5b030	Resample	CSoftwareVoice	unknown	undefined	0		0	yes	accepted									
 00c5b0f0	RenderBlock	CSoftwareVoice	unknown	undefined	0		0			discovered	gapscan							
 00c5b1a0	CSoftwareVoice	CSoftwareVoice	unknown	undefined	0		0	yes	accepted									
 00c5b250	StartSound	CSoftwareVoice	unknown	undefined	0		0			discovered	gapscan							
-00c5b300	AdvanceBuffer	CSoftwareVoice	unknown	undefined	0		0	yes	accepted									
-00c5b480	Audio_ProcessSampleBlock	_global	unknown	undefined	0		0	yes	accepted									
+00c5b300	SetNextPlayBuffer	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
+00c5b480	ProcessSamples	CSalSwBaseVoice	unknown	undefined	0		0	yes	accepted									
 00c5b7c0	sub_00c5b7c0	_gapscan	unknown	undefined	0		0			discovered	gapscan							
 00c5bd00	SetParameters	CSoftwareVoice	unknown	undefined	0		0	yes	accepted									
 00c5be20	ScaleAccumulate16MMX_00c5be20	_global	unknown	undefined	0		0	yes	accepted									

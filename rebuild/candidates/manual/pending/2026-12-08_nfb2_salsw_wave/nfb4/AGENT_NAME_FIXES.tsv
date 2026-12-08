@@ -1,0 +1,4 @@
+address	landed spellings (self; bindings as symbol target witness)	right spelling	sources
+00c5af50	self ?ClearMix@CSoftwareVoice@@QAEXK@Z	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	GameCODA SDK 2.10 (one source; descriptive line); runs/voice0
+00c5b300	self ?AdvanceBuffer@CSoftwareVoice@@QAEXPAVCAudioObject@@@Z	?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z	GameCODA SDK 2.10 (one source); runs/voice0
+00c5b480	self ?ProcessSampleBlock@CSoftwareVoice@@QAEKPAVCAudioObject@@_NK@Z	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z	GameCODA SDK 2.10 (one source); runs/voice0

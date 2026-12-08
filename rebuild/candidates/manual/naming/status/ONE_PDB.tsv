@@ -2070,6 +2070,7 @@ address	set	witnessed_by_other_row	symbol
 006b6af0	fablewin	n	??1?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@XZ
 006b6f10	fablewin	n	??_GCEnvironmentThemeSetDay@NEnvironmentInternal@@QAEPAXI@Z
 006b7d60	fablewin	y	??0?$vector@VCGameMapCell@@V?$allocator@VCGameMapCell@@@std@@@std@@QAE@I@Z
+006b9d90	fablewin	y	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z
 006ba6d0	fablewin	y	??1CFaction@@QAE@XZ
 006bafb0	fablewin	n	?Insert@?$CVectorMap@KV?$CCountedPointer@VCFaction@@@@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@@QAEXABKABV?$CCountedPointer@VCFaction@@@@@Z
 006bbed0	fablewin	n	?CallCommandFunction@?$CConsoleCommand@VCGameTimeManager@@@@UBEXABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z
