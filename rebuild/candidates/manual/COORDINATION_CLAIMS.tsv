@@ -1885,3 +1885,4 @@ date	account	item	kind	status	note
 2026-12-08	B	B12A pool: 142 parked rows (pending/2026-12-08_b_authoring/POOL_A.tsv)	author	claimed	owner 2026-12-08: two hand-authoring agents on the remaining unmatched rows; a row past 50 grades moves to the B12F queue
 2026-12-08	B	B12B pool: 142 parked rows (pending/2026-12-08_b_authoring/POOL_B.tsv)	author	claimed	same order; pools split by class / object family so the two agents share no header family
 2026-12-08	B	B12F queue: 0x00879070 0x009552C0 + every row B12A / B12B escalate at 50 grades (pending/2026-12-08_b_authoring/FABLE_QUEUE.tsv)	author	claimed	escalation agent; header overlays per row, add-only
+2026-12-08	B	B12B pool: 142 parked rows (pending/2026-12-08_b_authoring/POOL_B.tsv)	author	claimed	owner 2026-12-08: "only run two total agents, so one opus one fable": B12B stopped; its pool is worked by B12A (rows stay reserved acctB), B12F unchanged
