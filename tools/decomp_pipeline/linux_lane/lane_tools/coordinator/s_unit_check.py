@@ -20,6 +20,7 @@ A thin row is an S member when its text says `Option S`. Per unit (owner + membe
 A member the owner defines inline / FABLE_FORCEINLINE (R506-1) is implicit too; without --objdir its unit prints UNCHK, never OK.
 Exit status 1 when any unit FAILs (a gate), else 0. The summary line: `s units: N checked, M failed, U unchecked, I implicit members (V verified)`."""
 import os, re, sys, subprocess
+ANON_HASH = re.compile(r"\?A0x[0-9a-f]{8}")   # anonymous-namespace hash (verify_and_land.ANON_HASH)
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 root = args[0] if args else "."
 objdir = sys.argv[sys.argv.index("--objdir") + 1] if "--objdir" in sys.argv else None
@@ -127,7 +128,10 @@ for own, mem in sorted(units.items()):
         cdecl = bool(cname) and externc(cname.group(1), ot)
         if not (lf.startswith("?") or re.fullmatch(r"_\$E\d+", lf) or cdecl):
             why.append(f"{a} leaf {lf!r} is not a full symbol"); continue
-        if ds is not None and lf not in ds: why.append(f"{a} leaf not defined in the unit object")
+        # An anonymous namespace's `?A0x<8 hex>` hash depends on the build path, so compare with it wildcarded (as
+        # verify_and_land.anon_norm; EXTRA_RULES l.451; RN67-5, 2026-12-08). Any other difference still fails.
+        if ds is not None and lf not in ds and ANON_HASH.sub("?A0x", lf) not in {ANON_HASH.sub("?A0x", d) for d in ds}:
+            why.append(f"{a} leaf not defined in the unit object")
         sp = spelled(lf)
         m = re.search(sp[0], oc) if sp else None
         # R506-1 (NF506, 2026-11-29): a member the owner defines as an inline / FABLE_FORCEINLINE out-of-line copy is a pick-any COMDAT
