@@ -1962,3 +1962,7 @@ once it lands, re-land 0x00ACCBF0 yourself if its R3 strong copies (0x00AC6E80 /
 2026-12-08 A->B: landed T1B9 (batches/2026-12-08_landing_t1b9_b1 README): new rows 0x00DD03D0 / 0x00DD0F60 CQ_OrchardFarmRaidScript::ProcessGameRules{Evil,Good}
 and 0x00DFCC10 CQ_TraderConflictGoodScript::WatchForTradersFreed. No header change; vland added the callee bindings 0x00DD0EB0 / 0x00DFD600 under
 their own names. No B row touched. Still waiting on your answers to R60-1 / R60-2 (entry above).
+2026-12-08 B: landed three quest-script rows (batches/2026-12-08_landing_acctB_b12a9): 0x00DC93F0 CSecretPassageSkeleton::Main (/d2inlT75,
+owner 2026-11-08 preference 2), 0x00F0A960 CAT_BanditContact::Main (add-only BANDITCONTACT block in your engine/CQ_AmbushTradersScript.h; all
+19 includers regrade) and 0x00DF5000 CQ_TentacleKrakenBossFightScript::PhaseOne (out of line; the header's in-class PHASE_ONE_PASS31 body is
+unused). ~MovieBase 0x006E7B80 copy debt extended on T3 nf340 after an object-level check against 0x00D62480. 0x00CD344A split queued.

@@ -293,4 +293,27 @@ protected:
 }
 FABLE_STATIC_ASSERT_AT(920,sizeof(NScript::CQ_AmbushTradersScript::CAT_Phase1Archer)==0x1c);
 #endif
+#if defined(FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_BANDITCONTACT) && defined(FABLE_RETAIL_CQ_AMBUSHTRADERSSCRIPT_MAIN)
+// Retail opt-in (chunk 838; rebuilt on the current header by B12A 2026-12-08, row 0x00F0A960): the nested entity script CAT_BanditContact
+// (Ego_r.pdb, 28 bytes: CEntityScriptBase 0x14, ParentClass +0x14, PMasterData +0x18; the Alloc 0x00F057E0 news 0x1c). Main 0x00F0A960 is
+// slot 1 of the entity vtable 0x012F7EA0. Names: Ego_r.pdb / FableWin.pdb ?Main@ / ?Init@ / ?OnPersist@ / ?OnPredicateFail@
+// CAT_BanditContact@CQ_AmbushTradersScript@NScript@@ (private virtuals; landed rows 0x00F09640 / 0x00F05890 / 0x00F058A0).
+#include "engine/CEntityScriptBase.h"
+namespace NScript {
+class CQ_AmbushTradersScript::CAT_BanditContact : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_AmbushTradersScript&, CScriptDataBase*, const CScriptThing&); // 0x00F057E0
+    virtual CScriptBase* GetParentScript() const;                        // 0x00F05880
+private:
+    virtual void Main();                                                 // 0x00F0A960
+    virtual void Init();                                                 // 0x00F09640
+    virtual void OnPersist(CPersistContext&);                            // 0x00F05890
+    virtual void OnPredicateFail();                                      // 0x00F058A0
+protected:
+    CQ_AmbushTradersScript& ParentClass;                                 // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_AmbushTradersScript::CAT_BanditContact)==0x1c);
+#endif
 #endif

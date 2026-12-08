@@ -42100,3 +42100,5 @@ _fprintf	00bfedf4	00a15890
 ?GetItemsListUIComponent@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z	00590235	005907a6
 ?ReplaceQuestCards@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ	00dd0eb0	00dd03d0
 ?AttackPeople@CQ_TraderConflictGoodScript@NScript@@QAEXXZ	00dfd600	00dfcc10
+??_7?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@6B@	012dac78	00dc93f0
+?FadeObjectUp@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAEXVCScriptThing@@@Z	00dca590	00dc93f0

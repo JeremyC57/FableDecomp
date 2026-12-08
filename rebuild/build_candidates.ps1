@@ -412418,6 +412418,28 @@ $catalog = @(
         TestSource = '00/df/NScriptCQTraderConflictGoodScript_WatchForTradersFreed_00dfcc10_test.cpp'
         PassPattern = '00dfcc10_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00dc93f0'
+        Module = 'NScript::CQ_OpeningGraveyardSecretPassageScript::CSecretPassageSkeleton'
+        Source = '00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageSkeleton_Main_00dc93f0.cpp'
+        TestSource = '00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSecretPassageSkeleton_Main_00dc93f0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT75'
+        PassPattern = '00dc93f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f0a960'
+        Module = 'NScript::CQ_AmbushTradersScript::CAT_BanditContact'
+        Source = '00/f0/NScriptCQAmbushTradersScriptCATBanditContact_Main_00f0a960.cpp'
+        TestSource = '00/f0/NScriptCQAmbushTradersScriptCATBanditContact_Main_00f0a960_test.cpp'
+        PassPattern = '00f0a960_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00df5000'
+        Module = 'NScript::CQ_TentacleKrakenBossFightScript'
+        Source = '00/df/NScriptCQTentacleKrakenBossFightScript_PhaseOne_00df5000.cpp'
+        TestSource = '00/df/NScriptCQTentacleKrakenBossFightScript_PhaseOne_00df5000_test.cpp'
+        PassPattern = '00df5000_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
