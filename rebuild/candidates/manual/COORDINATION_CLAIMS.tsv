@@ -2042,3 +2042,4 @@ date	account	item	kind	status	note
 2026-12-08	A	T1B12b1 batch b1 (T1B12: 0x00F1CCE0 CQ_ArenaScript::CrowdChecker)	tier1b	done	agent T1B12 handed back batch b1; coordinator lands it
 2026-12-08	A	NFB12b303 run binders303 (NFB12: D-NFB11-2, 0x006C0FD0 / 0x00892E30 bind SetHomeBuilding / SetWorkBuilding; T3 nf303 x2 resolved)	naming	done	agent NFB12 handed back run binders303; coordinator lands it
 2026-12-08	A	T1B12b2 batch b2 (T1B12: 0x00CE1C90 CHeroBoastsScript::ControlNewBoast)	tier1b	done	agent T1B12 handed back batch b2; coordinator lands it
+2026-12-08	A	NFB12fill1 run fillnav1 (NFB12: def61 F60-4, four fill / _M_fill_insert / _M_insert_overflow chains, 12 rows)	naming	done	agent NFB12 handed back run fillnav1; coordinator lands it

@@ -1,7 +1,8 @@
-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_00a80aa0*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@PAVCUnprovenElement_00a80aa0@@V?$allocator@PAVCUnprovenElement_00a80aa0@@@std@@@std@@IAEX
+// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CANavQuadTreeNode*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+// Leaf: ?_M_insert_overflow@?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@IAEXPAPAVCANavQuadTreeNode@@ABQAV3@ABU__true_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A80AA0, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
-// Identity: element `CUnprovenElement_00a80aa0*` -- DESCRIPTIVE element type: `CUnprovenElement_00a80aa0*` is a placeholder for an unidentified 4-byte pointer element; evidence: its only caller is an unlabelled fill insert 0x00A81930; the element is not named.
+// Identity (agentNFB12 2026-12-08, run fillnav1): element `CANavQuadTreeNode*`, was the placeholder `CUnprovenElement_00a80aa0*`. Ego_r.pdb has
+//   vector<CANavQuadTreeNode*>; binder 0x00A7AF60 CNavQuadTree::LoadFromFile already binds 0x00A81890 as vector<CANavQuadTreeNode*>::_M_fill_insert; FableWin.pdb has fill<CANavQuadTreeNode**,CANavQuadTreeNode*>.
 //   Family F005 (40 byte-identical bodies, each its own COMDAT next to the TU that first instantiated it): the manifest
 //   label "Vector_InsertN" is propagated and behavioural. STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
 //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
@@ -14,7 +15,7 @@ extern "C" void* __cdecl malloc(unsigned int size);                             
 extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
 
-class CUnprovenElement_00a80aa0;
+class CANavQuadTreeNode;
 
 namespace std {
 
@@ -89,6 +90,6 @@ protected:
     }
 };
 
-template void vector<CUnprovenElement_00a80aa0* >::_M_insert_overflow(CUnprovenElement_00a80aa0**, CUnprovenElement_00a80aa0* const&, const __true_type&, unsigned int, bool);
+template void vector<CANavQuadTreeNode* >::_M_insert_overflow(CANavQuadTreeNode**, CANavQuadTreeNode* const&, const __true_type&, unsigned int, bool);
 
 } // namespace std

@@ -1,7 +1,8 @@
-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_009d2c10*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@PAVCUnprovenElement_009d2c10@@V?$allocator@PAVCUnprovenElement_009d2c10@@@std@@@std@@IAEX
+// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CBankFileEntryUpdateData*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+// Leaf: ?_M_insert_overflow@?$vector@PAVCBankFileEntryUpdateData@@V?$allocator@PAVCBankFileEntryUpdateData@@@std@@@std@@IAEXPAPAVCBankFileEntryUpdateData@@ABQAV3@ABU__true_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D2C10, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
-// Identity: element `CUnprovenElement_009d2c10*` -- DESCRIPTIVE element type: `CUnprovenElement_009d2c10*` is a placeholder for an unidentified 4-byte pointer element; evidence: its only caller is an unlabelled range insert 0x009D2C10 neighbour; the element is not named.
+// Identity (agentNFB12 2026-12-08, run fillnav1): element `CBankFileEntryUpdateData*`, was the placeholder `CUnprovenElement_009d2c10*`. Ego_r.pdb has
+//   vector<CBankFileEntryUpdateData*>; binder 0x009D3DF0 vector<CBankFileEntryUpdateData*>::resize already binds 0x009D3300 as vector<CBankFileEntryUpdateData*>::_M_fill_insert; FableWin.pdb has fill<CBankFileEntryUpdateData**,CBankFileEntryUpdateData*>.
 //   Family F007 (32 byte-identical bodies; the same STLport source as family F005, split from it only by the int3 padding):
 //   the manifest label "Std_Vector_Insert_Range" is propagated and wrong (no range is inserted). STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
 //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
@@ -14,7 +15,7 @@ extern "C" void* __cdecl malloc(unsigned int size);                             
 extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
 
-class CUnprovenElement_009d2c10;
+class CBankFileEntryUpdateData;
 
 namespace std {
 
@@ -89,6 +90,6 @@ protected:
     }
 };
 
-template void vector<CUnprovenElement_009d2c10* >::_M_insert_overflow(CUnprovenElement_009d2c10**, CUnprovenElement_009d2c10* const&, const __true_type&, unsigned int, bool);
+template void vector<CBankFileEntryUpdateData* >::_M_insert_overflow(CBankFileEntryUpdateData**, CBankFileEntryUpdateData* const&, const __true_type&, unsigned int, bool);
 
 } // namespace std

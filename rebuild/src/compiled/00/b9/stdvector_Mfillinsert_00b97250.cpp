@@ -1,18 +1,19 @@
-// std::vector::_M_fill_insert(pointer position, size_type n, const value_type& x) -- (vector<CUnprovenElement_00b96c60*>) STLport insert of n copies of a 4-byte POD: memmove the tail inside the spare capacity, else grow through the __true_type _M_insert_overflow
-// Leaf: ?_M_fill_insert@
+// std::vector::_M_fill_insert(pointer position, size_type n, const value_type& x) -- (vector<CEngineSceneGridCell*>) STLport insert of n copies of a 4-byte POD: memmove the tail inside the spare capacity, else grow through the __true_type _M_insert_overflow
+// Leaf: ?_M_fill_insert@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXPAPAVCEngineSceneGridCell@@IABQAV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B97250, 288 bytes (body 0x114 + int3 padding), thiscall `ret 0Ch`.
-// Identity: element `CUnprovenElement_00b96c60*` -- DESCRIPTIVE element type (a placeholder for an unidentified 4-byte pointer element, shared with family pass 1's name for the overflow callee); evidence: its _M_insert_overflow callee 0x00B96C60 is vector<CUnprovenElement_00b96c60*> per family pass 1 (agent950 F007: its only caller is an unlabelled fill insert; the element is not named)
+// Identity (agentNFB12 2026-12-08, run fillnav1): element `CEngineSceneGridCell*`, was the placeholder `CUnprovenElement_00b96c60*`. Ego_r.pdb has
+//   vector<CEngineSceneGridCell*>; binder 0x00B94540 CEngineSceneMap::ResizeGrid already binds 0x00B97250 as vector<CEngineSceneGridCell*>::_M_fill_insert; FableWin.pdb has fill<CEngineSceneGridCell**,CEngineSceneGridCell*>.
 //   Family G001 (12 byte-identical bodies, one COMDAT per element type: the binary keeps 12 identical copies, so the
 //   linker did not fold them and each address is exactly one instantiation). The manifest label "std_vector_insert_fill" is
 //   propagated/behavioural; the body is STLport 4.6 `vector<_Tp>::_M_fill_insert` verbatim.
 // Callees: memmove 0x00BFEAE6 (the __true_type __uninitialized_copy / __copy_backward_ptrs via __copy_trivial and
-//   __copy_trivial_backward), fill<CUnprovenElement_00b96c60**, CUnprovenElement_00b96c60*> 0x00B955F0 (`__fastcall`, `ret 4`), _M_insert_overflow(.., const __true_type&, ..)
+//   __copy_trivial_backward), fill<CEngineSceneGridCell**, CEngineSceneGridCell*> 0x00B955F0 (`__fastcall`, `ret 4`), _M_insert_overflow(.., const __true_type&, ..)
 //   0x00B96C60 (protected, as in STLport 4.6; atend defaulted false: `push 0`).
 // Shape: the inline uninitialized_fill_n -> __uninitialized_fill_n(__true_type) -> fill_n loop of a 4-byte value becomes
 //   `rep stosd`; fill is a same-TU noinline `__fastcall` body under auto_inline(off) (retail calls it out of line).
 //   VC7.1 homes x_copy in the dead `n` argument slot, elems_after in the dead `pos` slot and n * 4 in the dead `&x`
 //   slot; the overflow call's empty __true_type temporary reuses the `&x` slot after x is loaded.
-class CUnprovenElement_00b96c60;
+class CEngineSceneGridCell;
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);   // 0x00BFEAE6
 
 namespace std {
@@ -131,5 +132,5 @@ void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, size_type __n, cons
     }
 }
 
-template void vector<CUnprovenElement_00b96c60* >::_M_fill_insert(CUnprovenElement_00b96c60**, unsigned int, CUnprovenElement_00b96c60* const&);
+template void vector<CEngineSceneGridCell* >::_M_fill_insert(CEngineSceneGridCell**, unsigned int, CEngineSceneGridCell* const&);
 }

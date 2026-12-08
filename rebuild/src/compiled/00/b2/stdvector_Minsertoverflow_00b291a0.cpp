@@ -1,7 +1,8 @@
-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_00b291a0*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@PAVCUnprovenElement_00b291a0@@V?$allocator@PAVCUnprovenElement_00b291a0@@@std@@@std@@IAEX
+// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CSurface*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+// Leaf: ?_M_insert_overflow@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@IAEXPAPAVCSurface@@ABQAV3@ABU__true_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B291A0, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
-// Identity: element `CUnprovenElement_00b291a0*` -- DESCRIPTIVE element type: `CUnprovenElement_00b291a0*` is a placeholder for an unidentified 4-byte pointer element; evidence: its only caller is an unlabelled fill insert; the element is not named.
+// Identity (agentNFB12 2026-12-08, run fillnav1): element `CSurface*`, was the placeholder `CUnprovenElement_00b291a0*`. Ego_r.pdb has
+//   vector<CSurface*>; binder 0x00B2AAB0 vector<CSurface*>::resize already binds 0x00B29560 as vector<CSurface*>::_M_fill_insert (no PDB fill instance for this type: the fill spelling is the STLport template's).
 //   Family F007 (32 byte-identical bodies; the same STLport source as family F005, split from it only by the int3 padding):
 //   the manifest label "Std_Vector_Insert_Range" is propagated and wrong (no range is inserted). STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
 //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
@@ -14,7 +15,7 @@ extern "C" void* __cdecl malloc(unsigned int size);                             
 extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
 
-class CUnprovenElement_00b291a0;
+class CSurface;
 
 namespace std {
 
@@ -89,6 +90,6 @@ protected:
     }
 };
 
-template void vector<CUnprovenElement_00b291a0* >::_M_insert_overflow(CUnprovenElement_00b291a0**, CUnprovenElement_00b291a0* const&, const __true_type&, unsigned int, bool);
+template void vector<CSurface* >::_M_insert_overflow(CSurface**, CSurface* const&, const __true_type&, unsigned int, bool);
 
 } // namespace std

@@ -17971,7 +17971,7 @@ address	symbol	status	leaf_given
 009d3100	?CLandscapeBackgroundPatch_ClearTextures@CLandscapeBackgroundPatch@@QAEPAXH@Z	RELOCATION_MATCH	ClearTextures
 009d31b0	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 009d3210	??1CStringAndBuffer_009d3210@@QAE@XZ	RELOCATION_MATCH	??1CStringAndBuffer_009d3210@
-009d3300	?_M_fill_insert@?$vector@PAVCUnprovenElement_009d2c10@@V?$allocator@PAVCUnprovenElement_009d2c10@@@std@@@std@@QAEXPAPAVCUnprovenElement_009d2c10@@IABQAV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
+009d3300	?_M_fill_insert@?$vector@PAVCBankFileEntryUpdateData@@V?$allocator@PAVCBankFileEntryUpdateData@@@std@@@std@@QAEXPAPAVCBankFileEntryUpdateData@@IABQAV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@PAVCBankFileEntryUpdateData@@V?$allocator@PAVCBankFileEntryUpdateData@@@std@@@std@@QAEXPAPAVCBankFileEntryUpdateData@@IABQAV3@@Z
 009d3420	??4CRetailTree_009d2d00@@QAEAAU0@ABU0@@Z	RELOCATION_MATCH	??4CRetailTree_009d2d00@
 009d34e0	?insert_equal@CCharStringMultimap_009d34e0@@QAE?AUiterator@1@ABU?$pair@$$CBVCCharString@@J@std@@@Z	RELOCATION_MATCH	insert_equal
 009d3750	?_Adjust_heap@FableHeap_009d3750@@YIXPAKJJKUCompareDataOffset@1@@Z	RELOCATION_MATCH	_Adjust_heap
@@ -19844,7 +19844,7 @@ address	symbol	status	leaf_given
 00a80ee0	??4?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@PAVCANavQuadTreeNode@@
 00a80ff0	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCNavConnectorNode@@@@@0@00V?$CKeyPairCompareLess@JV?$CCountedPointer@VCNavConnectorNode@@@@@@@Z	RELOCATION_MATCH	??$__unguarded_insertion_sort_aux@
 00a81470	??1list_T_00a81470@std@@QAE@XZ	RELOCATION_MATCH	??1list_T_00a81470@std@@
-00a81890	?_M_fill_insert@?$vector@PAVCUnprovenElement_00a80aa0@@V?$allocator@PAVCUnprovenElement_00a80aa0@@@std@@@std@@QAEXPAPAVCUnprovenElement_00a80aa0@@IABQAV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
+00a81890	?_M_fill_insert@?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEXPAPAVCANavQuadTreeNode@@IABQAV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@QAEXPAPAVCANavQuadTreeNode@@IABQAV3@@Z
 00a819b0	?InsertUnique_CRetailTree_00a819b0@CRetailTree_00a819b0@@QAE?AUSPairIB@@ABUSValue@@@Z	RELOCATION_MATCH	InsertUnique_CRetailTree_00a819b0
 00a81c50	??$__linear_insert@PAV?$pair@_K_N@std@@V12@V?$CKeyPairCompareLess@_K_N@@@std@@YIXPAV?$pair@_K_N@0@0V10@V?$CKeyPairCompareLess@_K_N@@@Z	RELOCATION_MATCH	??$__linear_insert@
 00a81cc0	??$__linear_insert@PAV?$pair@_KPAVCANavQuadTreeNode@@@std@@V12@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@std@@YIXPAV?$pair@_KPAVCANavQuadTreeNode@@@0@0V10@V?$CKeyPairCompareLess@_KPAVCANavQuadTreeNode@@@@@Z	RELOCATION_MATCH	??$__linear_insert@
@@ -21132,7 +21132,7 @@ address	symbol	status	leaf_given
 00b28cf0	?ScalarDeletingDestructor@CEngineStateBlocks@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b28e40	?GetDef_00b28e40@CDefinitionManager@@QAE_NABVCCharString@@AAV?$CDefPointer@$$CBVCDefClassBase@@@@@Z	RELOCATION_MATCH	GetDef_00b28e40
 00b28f60	?__uninitialized_fill_n@std@@YIPAUSElem@@PAU2@KABU2@ABU__false_type@@@Z	MATCH	__uninitialized_fill_n
-00b29560	?_M_fill_insert@?$vector@PAVCUnprovenElement_00b291a0@@V?$allocator@PAVCUnprovenElement_00b291a0@@@std@@@std@@QAEXPAPAVCUnprovenElement_00b291a0@@IABQAV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
+00b29560	?_M_fill_insert@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@QAEXPAPAVCSurface@@IABQAV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@QAEXPAPAVCSurface@@IABQAV3@@Z
 00b29680	?DeleteAll@CEntryVector_00b29680@@QAEXXZ	RELOCATION_MATCH	DeleteAll
 00b29720	??0CEngineLayerRenderer@@QAE@PAX00@Z	RELOCATION_MATCH	??0CEngineLayerRenderer@
 00b29760	?CEngineLayerRenderer_scalar_deleting_destructor@@YIPAXPAVCEngineLayerRenderer@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -21679,7 +21679,7 @@ address	symbol	status	leaf_given
 00b96e40	?InsertUnique_CRetailTree_00b96e40@CRetailTree_00b96e40@@QAE?AUSPairIB@@ABUSValue@@@Z	RELOCATION_MATCH	InsertUnique_CRetailTree_00b96e40
 00b970f0	?ScalarDeletingDestructor@CEngineSceneGridCell@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00b97170	??1CRetailTree_erase00b95ee0@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase00b95ee0@
-00b97250	?_M_fill_insert@?$vector@PAVCUnprovenElement_00b96c60@@V?$allocator@PAVCUnprovenElement_00b96c60@@@std@@@std@@QAEXPAPAVCUnprovenElement_00b96c60@@IABQAV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
+00b97250	?_M_fill_insert@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXPAPAVCEngineSceneGridCell@@IABQAV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXPAPAVCEngineSceneGridCell@@IABQAV3@@Z
 00b975e0	?insert_unique@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@2@U32@ABU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@2@@Z	RELOCATION_MATCH	?insert_unique@?$_Rb_tree@
 00b97940	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 00b97980	?_M_copy@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@@std@@AAEPAU?$_Rb_tree_node@U?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@@@@std@@@2@PAU32@0@Z	RELOCATION_MATCH	?_M_copy@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCEngineSceneMap@@
@@ -29627,3 +29627,11 @@ address	symbol	status	leaf_given
 00e06440	?WatchForMissionRules@CQ_TraderEscortScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForMissionRules@CQ_TraderEscortScript@NScript@@QAEXXZ
 00f1cce0	?CrowdChecker@CQ_ArenaScript@NScript@@QAEXXZ	RELOCATION_MATCH	?CrowdChecker@CQ_ArenaScript@NScript@@QAEXXZ
 00ce1c90	?ControlNewBoast@CHeroBoastsScript@NScript@@QAEXJVCCharString@@@Z	RELOCATION_MATCH	?ControlNewBoast@CHeroBoastsScript@NScript@@QAEXJVCCharString@@@Z
+009d1c10	??$fill@PAPAVCBankFileEntryUpdateData@@PAV1@@std@@YIXPAPAVCBankFileEntryUpdateData@@0ABQAV1@@Z	MATCH	??$fill@PAPAVCBankFileEntryUpdateData@@PAV1@@std@@YIXPAPAVCBankFileEntryUpdateData@@0ABQAV1@@Z
+009d2c10	?_M_insert_overflow@?$vector@PAVCBankFileEntryUpdateData@@V?$allocator@PAVCBankFileEntryUpdateData@@@std@@@std@@IAEXPAPAVCBankFileEntryUpdateData@@ABQAV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCBankFileEntryUpdateData@@V?$allocator@PAVCBankFileEntryUpdateData@@@std@@@std@@IAEXPAPAVCBankFileEntryUpdateData@@ABQAV3@ABU__true_type@2@I_N@Z
+00a7d010	??$fill@PAPAVCANavQuadTreeNode@@PAV1@@std@@YIXPAPAVCANavQuadTreeNode@@0ABQAV1@@Z	MATCH	??$fill@PAPAVCANavQuadTreeNode@@PAV1@@std@@YIXPAPAVCANavQuadTreeNode@@0ABQAV1@@Z
+00a80aa0	?_M_insert_overflow@?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@IAEXPAPAVCANavQuadTreeNode@@ABQAV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@IAEXPAPAVCANavQuadTreeNode@@ABQAV3@ABU__true_type@2@I_N@Z
+00b283b0	??$fill@PAPAVCSurface@@PAV1@@std@@YIXPAPAVCSurface@@0ABQAV1@@Z	MATCH	??$fill@PAPAVCSurface@@PAV1@@std@@YIXPAPAVCSurface@@0ABQAV1@@Z
+00b291a0	?_M_insert_overflow@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@IAEXPAPAVCSurface@@ABQAV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@IAEXPAPAVCSurface@@ABQAV3@ABU__true_type@2@I_N@Z
+00b955f0	??$fill@PAPAVCEngineSceneGridCell@@PAV1@@std@@YIXPAPAVCEngineSceneGridCell@@0ABQAV1@@Z	MATCH	??$fill@PAPAVCEngineSceneGridCell@@PAV1@@std@@YIXPAPAVCEngineSceneGridCell@@0ABQAV1@@Z
+00b96c60	?_M_insert_overflow@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@IAEXPAPAVCEngineSceneGridCell@@ABQAV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@IAEXPAPAVCEngineSceneGridCell@@ABQAV3@ABU__true_type@2@I_N@Z

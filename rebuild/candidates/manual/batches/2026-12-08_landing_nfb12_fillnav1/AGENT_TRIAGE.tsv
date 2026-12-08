@@ -1,0 +1,12 @@
+fill	caller_M_fill_insert	overflow	placeholder	element (proposed)	evidence	ownership	decision
+009d1c10	009d3300	009d2c10	CUnprovenElement_009d2c10	CBankFileEntryUpdateData*	Ego_r vector<CBankFileEntryUpdateData*>; FableWin ??$fill@PAPAVCBankFileEntryUpdateData@@PAV1@@std@@YIX..; binder 0x009D3DF0 vector<..>::resize binds 0x009D3300 by that type; Ego_r/FableWin resize	A, free	port (fillnav1)
+00a7d010	00a81890	00a80aa0	CUnprovenElement_00a80aa0	CANavQuadTreeNode*	Ego_r vector<CANavQuadTreeNode*>; FableWin ??$fill@PAPAVCANavQuadTreeNode@@..; binder 0x00A7AF60 CNavQuadTree::LoadFromFile binds 0x00A81890 by that type	A, free	port (fillnav1)
+00b955f0	00b97250	00b96c60	CUnprovenElement_00b96c60	CEngineSceneGridCell*	Ego_r vector<CEngineSceneGridCell*>; FableWin ??$fill@PAPAVCEngineSceneGridCell@@..; binder 0x00B94540 CEngineSceneMap::ResizeGrid binds 0x00B97250 by that type	A, free	port (fillnav1); 0x00B97A80's stand-in InsertN line left (other binder)
+00b283b0	00b29560	00b291a0	CUnprovenElement_00b291a0	CSurface*	Ego_r vector<CSurface*>; binder 0x00B2AAB0 vector<CSurface*>::resize binds 0x00B29560 by that type (no PDB fill instance: one PDB set for the type, the fill spelling is the STLport template's)	A, free	port (fillnav1)
+0085d6c0	0085e6c0	-	CUnprovenEnum4_0085dc30	NThingMap::CThingMapCell (class, by value)?	binder 0x0085E8D0 binds vector<NThingMap::CThingMapCell>; Ego_r has the vector; the rows model a 4-byte enum, a class element may change codegen	A	hold: needs CThingMapCell modelled (layout / copy) first
+0098c120	0098d000	-	CUnprovenElement_0098cde0	unknown	only binder spelling is the made-up InsertN@CRetailVector_0098d870 (long)	A	hold: element type unidentified
+00a5db30	00a5e3b0	-	CUnprovenElement_00a5e1b0	unknown	made-up InsertN@CRetailVector_00a5e6a0	A	hold: element type unidentified
+00ae4fc0	00ae6f90	-	CUnprovenEnum4_00ae4fe0	unknown enum	no real binder spelling	A	hold: element type unidentified
+00bed0f0	00bedec0	-	CUnprovenElement_00bedbf0	unknown	made-up InsertN@CRetailVector_00bee5d0	A	hold: element type unidentified
+00c13a80	00c14080	-	CUnprovenQueueRequestOne	libpk PKCRequest stand-in	Dinkumware _Insert_n (libpk); one-template-argument bound form	libpk header not mine	hold: libpk (HEADER_REQUESTS if pursued)
+00c13aa0	00c14270	-	CUnprovenQueueRequestTwo	libpk PKCRequest stand-in	as 00c13a80	libpk header not mine	hold: libpk

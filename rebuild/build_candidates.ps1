@@ -63215,7 +63215,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009d1c10'
-        Module = '_global'
+        Module = 'std'
         Source = '00/9d/global_fillENavigatorTypeENavigatorType_009d1c10.cpp'
         TestSource = '00/9d/global_fillENavigatorTypeENavigatorType_009d1c10_test.cpp'
         PassPattern = 'FILL_OK'
@@ -90623,14 +90623,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a7d010'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a7/global_fillENavigatorTypeENavigatorType_00a7d010.cpp'
         TestSource = '00/a7/global_fillENavigatorTypeENavigatorType_00a7d010_test.cpp'
         PassPattern = 'PASS_00a7d010'
     }
     [pscustomobject]@{
         Address = '00b283b0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/b2/global_fillENavigatorTypeENavigatorType_00b283b0.cpp'
         TestSource = '00/b2/global_fillENavigatorTypeENavigatorType_00b283b0_test.cpp'
         PassPattern = 'PASS_00b283b0'
@@ -90645,7 +90645,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00b955f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/b9/global_fillENavigatorTypeENavigatorType_00b955f0.cpp'
         TestSource = '00/b9/global_fillENavigatorTypeENavigatorType_00b955f0_test.cpp'
         PassPattern = 'PASS_00b955f0'
