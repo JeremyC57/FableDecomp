@@ -412808,6 +412808,14 @@ $catalog = @(
         TestSource = '00/c5/CSalSwBaseVoice_Update_00c5b7c0_test.cpp'
         PassPattern = '00c5b7c0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0082afa0'
+        Module = 'CMiniMapDisplay'
+        Source = '00/82/CMiniMapDisplay_InitialiseRegionExitMarkers_0082afa0.cpp'
+        TestSource = '00/82/CMiniMapDisplay_InitialiseRegionExitMarkers_0082afa0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '0082afa0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

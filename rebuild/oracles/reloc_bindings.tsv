@@ -42216,3 +42216,4 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	00c5afc0	00c5b7c0
 ?IsCombatSpline@CTCCameraPointDefinitionBase@@QBE_NXZ	0075c4f0	0075d8b0
 ?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJABVCThing@@@Z	0075d8b0	0085afd0
+?insert@?$list@VCMarkerInfo@CMiniMapDisplay@@V?$allocator@VCMarkerInfo@CMiniMapDisplay@@@std@@@std@@QAE?AU?$_List_iterator@VCMarkerInfo@CMiniMapDisplay@@U?$_Nonconst_traits@VCMarkerInfo@CMiniMapDisplay@@@std@@@2@U32@ABVCMarkerInfo@CMiniMapDisplay@@@Z	0082c920	0082afa0

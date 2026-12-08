@@ -2108,3 +2108,4 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB14lg run lsize + guid (NFB14: account B acctB_b12b19 lines 14470 / 14471, 0x00615220 label, 0x012B8FF4 SDK GUID name)	naming	done	agent NFB14 handed back runs lsize / guid; coordinator lands them
 2026-12-08	A	NFB14 naming (PRIORITY nfb14: account B acctB_b12a17 / acctB_b12b19 name requests)	naming	released	agent finished: mapdesc / round landed, lsize / guid landing; no rows held
 2026-12-08	A	NFB15 naming (PRIORITY nfb15: Q59-2 port 0x00616580 / 0x0075D8B0, then do-while oracle probe)	naming	released	agent finished: q592 landed; probe recorded in pending/2026-12-08_nfb15_probe (both do-while rows stay landed)
+2026-12-08	B	0x0082AFA0	author	done	B12A: landed RELOCATION_MATCH /Gr after A's NFB1 setfind + NFB15 q592 (batches/2026-12-08_landing_acctB_b12a2_82afa0)
