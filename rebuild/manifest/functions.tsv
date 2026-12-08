@@ -12073,7 +12073,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005cc4e1	GetClassTypeName	CTCInventoryWeapons	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005cc4f8	OnChangeCategory	CTCInventoryWeapons	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005cc512	`scalar_deleting_destructor'	CTCInventoryWeapons	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5c\CLandscapeBackgroundPatch_vectordeletingdestructor_005cc512.cpp
-005cc530	RoundToDecimalPlaces	_global	unknown	undefined	0		0	yes	accepted									
+005cc530	GFRoundFloatNear	_global	unknown	undefined	0		0	yes	accepted									
 005cc5e8	sub_005cc5e8	_global	unknown	undefined	0		0			discovered	gapscan							
 005cc6c0	TransferOut	CPersistTraits<long>	__thiscall	void	4	CPersistTraits<long> *,CPersistContext *,CCharString *,long *	1	yes	accepted									
 005cc6eb	GetPlayerMode	CTCInventoryStats	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005cc530   RELOCATION_MATCH PASS   GFRoundFloatNear
+
+WINS: 1
+  005cc530 RELOCATION_MATCH _global::?GFRoundFloatNear@@YIMMJ@Z

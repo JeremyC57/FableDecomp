@@ -1,0 +1,7 @@
+addr       parity           behav  name
+005cc530   WARN STANDIN_LEAF ?GFRoundFloatNear@@YIMMJ@Z (catalog RoundToDecimalPlaces; names another function)
+005cc530   RELOCATION_MATCH PASS   RoundToDecimalPlaces
+
+WINS: 1
+  005cc530 RELOCATION_MATCH _global::?GFRoundFloatNear@@YIMMJ@Z
+EXIT 0

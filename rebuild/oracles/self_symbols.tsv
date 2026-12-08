@@ -5961,7 +5961,7 @@ address	symbol	status	leaf_given
 005cc492	?GetInterface_0x16@CThingComponents_005cc492@@QAE_NPAPAVCTCBase@@@Z	RELOCATION_MATCH	GetInterface_0x16
 005cc4e1	?GetClassTypeName@CTCInventoryWeapons@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCInventoryWeapons@@UBE?AVCCharString@@XZ
 005cc512	?CTCInventoryWeapons_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-005cc530	?RoundToDecimalPlaces@@YIMJM@Z	RELOCATION_MATCH	RoundToDecimalPlaces
+005cc530	?GFRoundFloatNear@@YIMMJ@Z	RELOCATION_MATCH	?GFRoundFloatNear@@YIMMJ@Z
 005cc5e8	?Get@T@@QAEHXZ	MATCH	sub_005cc5e8
 005cc6c0	?TransferOut@?$CPersistTraits@J@@QBEXAAVCPersistContext@@AAVCCharString@@PBJ@Z	RELOCATION_MATCH	TransferOut
 005cc862	?GetFatnessAsString@CTCInventoryStats@NInventory@@QAE?AVCWideString@@M@Z	RELOCATION_MATCH	GetFatnessAsString
