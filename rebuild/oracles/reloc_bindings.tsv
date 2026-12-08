@@ -2911,7 +2911,6 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?g_hud@@3PAUCHud@@A	013b8790	00892050
 ?g_cutscene@@3PAUInner@@A	013b8790	008922c0
 ?g_pQuestManager@@3PAUCQuestManager_Retail@@A	013b89fc	00892d80
-?AssignHomeBuilding@CThing_Retail@@QAEXPAU1@@Z	00512210	00892e30
 ?g_ActiveGossipCategoriesSize@@3HA	013bae30	00893040
 ?g_IsGossipForPlayerSize@@3HA	013bae3c	00893050
 ?AddBoast@CQuestManager@@QAEXABVCCharString@@0JJJ_NJ@Z	004b1720	00893060
@@ -23657,8 +23656,6 @@ __imp__VirtualQuery@12	0143fe80	00a65720
 ?g_bPlayerInvulnerable@@3_NA	013b86c7	006a62e0
 ?DetachFromDummyVillager@CTCVillage@@QAEXPAVCThing@@@Z	0065b2c4	006c0fd0
 ?DetachFromShop@CTCShopKeeper@@QAEXXZ	00799000	006c0fd0
-?SetHome@CThingAICreature@@QAEXPAVCThing@@@Z	00512210	006c0fd0
-?SetWorkplace@CThingAICreature@@QAEXPAVCThing@@@Z	00512260	006c0fd0
 ?clear@CCreatureList@@QAEXXZ	00510d40	006c0fd0
 ?copy_if@@YI?AUCBackInserter@@UCCreatureListIterator@@0U1@VHasBuildingAsHomeOrWork@@@Z	006c1ed0	006c0fd0
 ?Load@CLevelLoaderObject@@QAEXPAVCASuspendableProcess@@@Z	006c2170	006c2710

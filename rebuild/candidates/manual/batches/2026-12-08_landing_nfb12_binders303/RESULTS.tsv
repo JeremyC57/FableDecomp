@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+006c0fd0	ACCEPT	?Evict@CTCBuyableHouse@@AAEXXZ	?Evict@CTCBuyableHouse@@AAEXXZ	binder respell (D-NFB11-2 / T3 nf303): calls ?SetHomeBuilding@ / ?SetWorkBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z (Ego_r + FableWin), were SetHome / SetWorkplace(CThing*); members HomeBuilding / WorkBuilding (Ego_r)
+00892e30	ACCEPT	?SetThingHomeBuilding@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z	?SetThingHomeBuilding@CGameScriptInterface@@UBEXABVCScriptThing@@0@Z	binder respell (D-NFB11-2 / T3 nf303): calls ?SetHomeBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z through engine/CThingAICreature.h (existing opt-ins), was ?AssignHomeBuilding@CThing_Retail@@QAEXPAU1@@Z

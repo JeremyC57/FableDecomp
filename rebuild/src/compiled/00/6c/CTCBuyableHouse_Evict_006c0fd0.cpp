@@ -5,8 +5,8 @@
 // Callees: CTCBuyableHouse::DestroyMoneyBags(bool) 0x006C0580, CVectorMap::LowerBound 0x0040F020 (interfaces 0x23, 0x90),
 // the 0x23 component's village accessor 0x007EE540, malloc 0x00BFEA0E / free 0x00BFEA14 (the list sentinel),
 // copy_if<list iterator, back_insert_iterator<list<CIntelligentPointer<CThingAICreature>>>, HasBuildingAsHomeOrWork>
-// 0x006C1ED0 (`__fastcall`, hidden result in ecx), CBaseIntelligentPointer::GetPItem 0x00A01B50, the creature's SetHome
-// 0x00512210 / SetWorkplace 0x00512260 (CThing*), CThing::SetAsGameStatePersisted(bool) 0x004C7880,
+// 0x006C1ED0 (`__fastcall`, hidden result in ecx), CBaseIntelligentPointer::GetPItem 0x00A01B50, CThingAICreature::SetHomeBuilding
+// 0x00512210 / SetWorkBuilding 0x00512260 (CThingBuilding*), CThing::SetAsGameStatePersisted(bool) 0x004C7880,
 // CTCShopKeeper::DetachFromShop 0x00799000, CTCVillage::DetachFromDummyVillager(CThing*) 0x0065B2C4, list::clear 0x00510D40.
 // Layout: CTCBase ParentThing +4; the village's resident list (sentinel pointer) +0x2C; CThingAICreature home pointer
 // +0x168, work pointer +0x170, flag byte +0x92 (bit 4: persisted-by-house); CThing bitset +0x20, map +0x44.
@@ -15,12 +15,16 @@
 // through a hidden pointer); the 0x23 component is a named local (an unnamed GetTC result moves its key to a second slot);
 // the walk caches the end pointer in a frame local.
 // Name fix (agentNF6 2026-11-10): CTCVillageMember::GetPVillage 0x007EE540 is ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ (Ego_r.pdb / FableWin.pdb), was GetVillage.
+// Name fix (agentNFB12 2026-12-08, D-NFB11-2 / T3 nf303): the callees 0x00512210 / 0x00512260 bind their selves ?SetHomeBuilding@ /
+// ?SetWorkBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z (Ego_r.pdb + FableWin.pdb), were the stand-ins SetHome / SetWorkplace(CThing*);
+// the members are the PDB's HomeBuilding / WorkBuilding.
 #include "fable_compiler.h"
 extern "C" void* __cdecl malloc(unsigned int size);       // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
 class CTCBase;
 class CBaseObject;
 class CThing;
+class CThingBuilding;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
@@ -52,10 +56,10 @@ class CThingAICreature : public CThing { public:
     unsigned char           _pad4c[0x92 - 0x4c];
     unsigned char           m_flags92;                  // +0x92 (bit 4)
     unsigned char           _pad93[0x168 - 0x93];
-    CBaseIntelligentPointer Home;                       // +0x168
-    CBaseIntelligentPointer Workplace;                  // +0x170
-    void SetHome(CThing* home);                         // 0x00512210
-    void SetWorkplace(CThing* work);                    // 0x00512260
+    CBaseIntelligentPointer HomeBuilding;               // +0x168 (Ego_r.pdb: CIntelligentPointer<CThingBuilding>)
+    CBaseIntelligentPointer WorkBuilding;               // +0x170 (Ego_r.pdb: CIntelligentPointer<CThingBuilding>)
+    void SetHomeBuilding(CThingBuilding* building);     // 0x00512210 (out-of-line COMDAT)
+    void SetWorkBuilding(CThingBuilding* building);     // 0x00512260 (out-of-line COMDAT)
 };
 struct SCreatureNode {
     SCreatureNode*          _M_next;
@@ -132,13 +136,13 @@ void CTCBuyableHouse::Evict()
             for (SCreatureNode* node = end->_M_next; node != end; node = node->_M_next) {
                 CThingAICreature* creature = (CThingAICreature*)node->_M_data.GetPItem();
                 if (creature) {
-                    if (((CThing*)creature->Home.GetPItem()) == house) {
-                        creature->SetHome(0);
+                    if (((CThing*)creature->HomeBuilding.GetPItem()) == house) {
+                        creature->SetHomeBuilding(0);
                         creature->SetAsGameStatePersisted(false);
                         creature->m_flags92 &= ~0x10;
                     }
-                    if (((CThing*)creature->Workplace.GetPItem()) == house) {
-                        creature->SetWorkplace(0);
+                    if (((CThing*)creature->WorkBuilding.GetPItem()) == house) {
+                        creature->SetWorkBuilding(0);
                         creature->SetAsGameStatePersisted(false);
                         creature->m_flags92 &= ~0x10;
                     }

@@ -1,8 +1,10 @@
 // CGameScriptInterface::SetThingHomeBuilding(const CScriptThing& thing, const CScriptThing& building) const -- when both script things are valid, their things are fetched; when the first is the player creature (+0x10 == 1) and the second a building (+0x10 == 3), assign the building to the creature (0x00512210)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00892E30, length 79 bytes.
-// Callees: the two script things' virtual slots 75 (+0x12c) and 11 (+0x2c), the assignment @ 0x00512210 (landed as AssignTarget_00512210; the manifest label is propagated). Shape: the first script thing in edi then its thing, the second in esi, both things fetched before the type tests, `ret 8`.
+// Callees: the two script things' virtual slots 75 (+0x12c) and 11 (+0x2c), CThingAICreature::SetHomeBuilding 0x00512210. Shape: the first script thing in edi then its thing, the second in esi, both things fetched before the type tests, `ret 8`.
 // Leaf: SetThingHomeBuilding
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+// Name fix (agentNFB12 2026-12-08, D-NFB11-2 / T3 nf303): the callee 0x00512210 binds its self ?SetHomeBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z
+// (Ego_r.pdb + FableWin.pdb), was the stand-in ?AssignHomeBuilding@CThing_Retail@@QAEXPAU1@@Z.
 #include "fable_compiler.h"
 struct CDisplayEngine_Retail;
 struct CPlayerManager_Retail;
@@ -46,7 +48,6 @@ struct CThing_Retail {
     unsigned char         m_93_2 : 6;
     void Kill(bool flag);                           // 0x004C9B80 (CThing::Kill)
     CScriptThing GetScriptThing();                  // 0x004C7E50 (CThing::GetScriptThing, by value through the hidden result pointer)
-    void AssignHomeBuilding(CThing_Retail* building);   // 0x00512210 (landed as AssignTarget_00512210; the label "CVillageTaskCarryCrate::AssignCreatureToTask" is propagated)
     void SetNewBrain(CDefPointer_Retail brain);     // 0x00833010 (CThingAICreature::SetNewBrain, the counted def pointer by value)
     template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
     {
@@ -63,6 +64,26 @@ struct CThing_Retail {
     }
     unsigned long HasInterface(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }   // the masked word (a bool would narrow the test)
 };
+// CThingAICreature (the callee's class) from engine/CThingAICreature.h: the retail chain, with the HomeBuilding opt-in and the
+// declaration-only ?SetHomeBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z (FABLE_RETAIL_CTCWIFE_MARRY; out-of-line COMDAT 0x00512210).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTCWIFE_MARRY
+#define FABLE_RETAIL_CTHINGAICREATURE_SAVE
+#define FABLE_RETAIL_CTHINGBUILDING
+#include "engine/CThingAICreature.h"
+#include "engine/CThingBuilding.h"
 #include "engine/CCountedPointer.h"
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
 #define FABLE_RETAIL_NSCRIPT
@@ -79,7 +100,7 @@ void CGameScriptInterface::SetThingHomeBuilding(const CScriptThing& thing, const
             CThing_Retail* t = ((CThing_Retail*)thing.GetPThing());
             CThing_Retail* b = ((CThing_Retail*)building.GetPThing());
             if (t->m_type == 1 && b->m_type == 3)
-                t->AssignHomeBuilding(b);
+                ((CThingAICreature*)t)->SetHomeBuilding((CThingBuilding*)b);
         }
     }
 }

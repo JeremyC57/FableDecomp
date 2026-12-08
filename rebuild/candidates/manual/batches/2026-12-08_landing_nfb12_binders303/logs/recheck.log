@@ -1,0 +1,15 @@
+addr       parity           behav  name
+006c0fd0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+006c0fd0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+006c0fd0   WARN SHARED_HEADER_AVAILABLE HasBuildingAsHomeOrWork (engine/HasBuildingAsHomeOrWork.h)
+006c0fd0   WARN SHARED_HEADER_AVAILABLE CTCVillage (engine/CTCVillage.h)
+006c0fd0   WARN SHARED_HEADER_AVAILABLE CTCVillageMember (engine/CTCVillageMember.h)
+006c0fd0   WARN SHARED_HEADER_AVAILABLE CTCShopKeeper (engine/CTCShopKeeper.h)
+006c0fd0   WARN SHARED_HEADER_AVAILABLE CTCBuyableHouse (engine/CTCBuyableHouse.h)
+006c0fd0   WARN RELOC_NAME: ?copy_if@@YI?AUCBackInserter@@UCCreatureListIterator@@0U1@VHasBuildingAsHomeOrWork@@@Z -> 006c1ed0 labelled 'std::copy_if<std::_List_iterator<CIntelligentPointer<CThingAICreature>,std::_Const_traits<CIntelligentPointer<CThingAICreature> > >,std::back_insert_iterator<std::list<CIntelligentPointer<CThingAICreature> > >,HasBuildingAsHomeOrWork>'
+006c0fd0   RELOCATION_MATCH PASS   Evict
+00892e30   RELOCATION_MATCH PASS   SetThingHomeBuilding
+
+WINS: 2
+  006c0fd0 RELOCATION_MATCH CTCBuyableHouse::?Evict@CTCBuyableHouse@@AAEXXZ
+  00892e30 RELOCATION_MATCH CGameScriptInterface::SetThingHomeBuilding

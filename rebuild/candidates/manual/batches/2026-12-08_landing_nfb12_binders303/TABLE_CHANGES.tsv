@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?SetHome@CThingAICreature@@QAEXPAVCThing@@@Z	00512210	006c0fd0	0x006C0FD0 respelt: binds the self ?SetHomeBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z (Ego_r + FableWin; already in the table, witness 00730070); stand-in second name for the address
+delete	?SetWorkplace@CThingAICreature@@QAEXPAVCThing@@@Z	00512260	006c0fd0	0x006C0FD0 respelt: binds the self ?SetWorkBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z (Ego_r + FableWin; already in the table, witness 00730070); stand-in second name for the address
+delete	?AssignHomeBuilding@CThing_Retail@@QAEXPAU1@@Z	00512210	00892e30	0x00892E30 respelt: binds the self ?SetHomeBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z via engine/CThingAICreature.h; stand-in second name for the address
