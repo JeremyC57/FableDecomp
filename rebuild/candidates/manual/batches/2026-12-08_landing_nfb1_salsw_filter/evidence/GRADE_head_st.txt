@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00c6b7c0   LEAF_MISMATCH(?FilterRampedWithGain@CStateVariableFilter@@QAEXPAFK@Z) PASS   FilterRampedWithGain
+00c6b8c0   LEAF_MISMATCH(?FilterRamped@CStateVariableFilter@@QAEXPAFK@Z) PASS   FilterRamped
+00c6b9d0   LEAF_MISMATCH(?FilterWithGain@CStateVariableFilter@@QAEXPAFK@Z) PASS   FilterWithGain
+00c6bae0   LEAF_MISMATCH(?Filter@CStateVariableFilter@@QAEXPAFK@Z) PASS   Filter
+00c5afc0   LEAF_MISMATCH(?ApplyFilter@CSoftwareVoice@@QAEXPAFKK@Z) PASS   ApplyFilter
+
+WINS: 0
+EXIT 0

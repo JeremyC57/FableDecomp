@@ -1,0 +1,6 @@
+## B's 0x0082AFA0 (park50 research/0082afa0/continuation source + test, /Gr), HEAD v after (sandbox as above); payload built by NFB1, retail bytes not kept
+# HEAD
+0082afa0   WARN RELOC_CONFLICT: ??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z 
+0082afa0   RELOCATION_MATCH PASS   InitialiseRegionExitMarkers
+# AFTER
+0082afa0   RELOCATION_MATCH PASS   InitialiseRegionExitMarkers

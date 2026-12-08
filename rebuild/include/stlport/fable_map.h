@@ -1230,6 +1230,14 @@ public:
     pair<iterator,iterator> equal_range(const K& x) const { return _M_t.equal_range(x); }
     void erase(iterator first,iterator last){typedef typename _Rep_type::iterator RepIterator;_M_t.erase((RepIterator&)first,(RepIterator&)last);}
 #endif
+#ifdef FABLE_RETAIL_STLP_SET_FIND_TEMPLATE
+    // Retail opt-in (NFB1, row 0x00B2D9F0 CEngineSurfaceCompositionManager::UpdateDiskCache): STLport 4.6.1 _set.h 171-173, under
+    // _STLP_MEMBER_TEMPLATES && !_STLP_NO_EXTENSIONS (the condition _tree.h 457 uses for the tree's member-template find):
+    // `template <class _KT> iterator find(const _KT& __x) const { return _M_t.find(__x); }`. Inline: the caller calls the tree's
+    // const find<_KT> (0x00B2EB20 = find<unsigned long> for set<long>), and VC7.1 still emits this wrapper's COMDAT (retail keeps
+    // the uncalled 0x00B2EBF0 / 0x00616B70). Pair with FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE and FABLE_RETAIL_STLP_SET (end()).
+    template<class KT> iterator find(const KT& key) const { return _M_t.find(key); }
+#endif
 #ifdef FABLE_RETAIL_STLP_SET_FIND
     // Retail opt-in (chunk 848, row 0x00B2D9F0): STLport 4.6 _set.h `iterator find(const key_type& x) const { return _M_t.find(x); }`
     // (inline; the tree's const find stays the out-of-line call 0x00B2EB20). Pair with FABLE_RETAIL_STLP_SET for end().

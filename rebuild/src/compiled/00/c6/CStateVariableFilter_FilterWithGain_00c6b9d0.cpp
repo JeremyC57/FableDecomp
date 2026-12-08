@@ -1,17 +1,17 @@
-// CStateVariableFilter::FilterWithGain(short* samples, unsigned long count) -- the gain (peaking) form of the state-variable filter over a block of 16-bit samples in place: while the current coefficients differ from the targets the first samples run through FilterRampedWithGain until the ramp reaches the block length (then the targets are committed); the rest output in + gain * damping * high, clamped to 16 bits
-// Grade: RELOCATION_MATCH -- retail_asm through the shared helper libpk/FtoL.h (no inline asm in this row). w24A: the damping product's x87 operand order (retail `fld [esi+4] ; fmul [esi+18h]`) follows the spelling of the OTHER statements of the loop, not of the product: the state updates as `+=` with the high-pass value first and the output as `in + gain * damping * high` (the landed FilterRampedWithGain 0x00C6B7C0 spelling) give it.
-// Leaf: ?FilterWithGain@CStateVariableFilter
+// CSalSwFilter::ProcessEQ(short* psData, unsigned int nSamples) -- the EQ (peaking) form over a block of 16-bit samples in place: while the current parameters differ from the new ones the first samples run through ProcessEQFade until the fade reaches the frame step (then the new parameters are committed); the rest output in + G * Q * high, clamped to 16 bits
+// Grade: RELOCATION_MATCH -- retail_asm through the shared helper libpk/FtoL.h (2026-11-05 asm migration, docs/pipeline/ASM_RULES.md); no inline asm in this row
+// Leaf: ?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C6B9D0, 269 bytes, `ret 8` (thiscall).
-// Module: libpk's software mixer DSP; the twin of the landed CStateVariableFilter::Filter 0x00C6BAE0 (same local model,
-//   same object: the voice keeps two 0x24-byte filters at +0xdc / +0x100). Callers: 0x00C5B020 (voice +0xdc, flag 0x60000
-//   without 0xa0000) and 0x00C5BB01 (voice +0x100, flag 0x140000) -- the filters SetParametersWithGain 0x00C6BD00 sets up.
-// Callee: FilterRampedWithGain 0x00C6B7C0 (thiscall; the ramped twin of FilterRamped 0x00C6B8C0, interpolating f,
-//   damping and gain). Global: the mix block length 0x0139C9F0.
-// Name: descriptive (libpk has no PDB or RTTI); "WithGain" after the landed SetParametersWithGain / FilterRampedWithGain.
-// Model: the local CStateVariableFilter of the landed Filter 0x00C6BAE0 (libpk has no shared class header).
+// Name: GameCODA 2.10 SDK symbol (CODAApi.lib / CODAApiDbg.lib SalSwFilter.obj); one source (no Ego_r / FableWin / Ego_d entry),
+//   so rebuild/oracles/descriptive_names.tsv carries it (basis: GameCODA SDK symbol). Supersedes the descriptive CStateVariableFilter::FilterWithGain.
+// Callers: CSalSwBaseVoice::StereoFilter 0x00C5B020, CSalSwBaseVoice::Update 0x00C5BB01. Callee: ProcessEQFade 0x00C6B7C0
+//   (SDK release ProcessEQ: REL32 at +0x52 = retail call 0x00C6BA21). Global: g_SalCaps.SWMixer.nFrameStepSamples (0x0139C9F0).
 // Retail-asm: 0x00C6BAA7 `fistp dword ptr [esp+10h]` (after `fsub [0.5f] ; fstp [esp+14h] ; fld [esp+14h]`, then `test ; jge ; inc`) -- libpk's inline-assembly truncation helper FtoL (shared libpk/FtoL.h), as in the landed Filter 0x00C6BAE0. VC7.1 C++ `(long)x` calls __ftol2 and /QIfist emits `fistp qword` into an 8-byte slot, /arch:SSE2 a cvttss2si: no C/C++ form gives the bare dword fistp, so it is the original's inline assembly.
-// Shape: three coefficient tests (f, gain, damping: target loaded first, fucompp); the commit is the 12-byte struct copy
-//   through eax = this; the high-pass value stays on the x87 stack for both state updates and the output.
+// Source: park50 research/00c5b7c0/filters (B's shared-header reconstruction), regraded by NFB1 2026-12-08.
+#define FABLE_RETAIL_CSALSWFILTER_VOICE_PORT30
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#include "engine/CSalSwFilter.h"
+#include "engine/CodaCaps.h"
 #include "fable_compiler.h"
 #include "libpk/FtoL.h"
 // truncation toward zero on top of the rounding helper: round(x - 0.5) is floor(x), negatives step back up by one
@@ -23,42 +23,27 @@ FABLE_FORCEINLINE long FloatToLongTruncate(float value)
         ++result;
     return result;
 }
-extern unsigned long g_mixBlockLength;    // 0x0139C9F0 (128 samples)
-struct SFilterCoefficients {
-    float         f;                     // frequency coefficient
-    float         damping;               // damping (1/Q)
-    float         gain;                  // gain coefficient
-};
-struct CStateVariableFilter {
-    SFilterCoefficients m_current;       // +0x00
-    SFilterCoefficients m_target;        // +0x0c
-    float         m_band;                // +0x18 filter state
-    float         m_low;                 // +0x1c filter state
-    unsigned long m_rampPosition;        // +0x20 samples into the coefficient ramp
-    void FilterRampedWithGain(short* samples, unsigned long count);   // 0x00C6B7C0
-    void FilterWithGain(short* samples, unsigned long count);
-};
-void CStateVariableFilter::FilterWithGain(short* samples, unsigned long count)
+void CSalSwFilter::ProcessEQ(short* samples, unsigned int count)
 {
-    unsigned long i = 0;
-    if (m_current.f != m_target.f || m_current.gain != m_target.gain || m_current.damping != m_target.damping) {
-        unsigned long ramp = g_mixBlockLength - m_rampPosition;
+    unsigned int i = 0;
+    if (m_Params.fF != m_NewParams.fF || m_Params.fG != m_NewParams.fG || m_Params.fQ != m_NewParams.fQ) {
+        unsigned int ramp = g_SalCaps.SWMixer.nFrameStepSamples - m_nFadeSamples;
         if (ramp > count)
             ramp = count;
-        FilterRampedWithGain(samples, ramp);
-        m_rampPosition += ramp;
+        ProcessEQFade(samples, ramp);
+        m_nFadeSamples += ramp;
         i = ramp;
-        if (m_rampPosition == g_mixBlockLength) {
-            m_current = m_target;
-            m_rampPosition = 0;
+        if (m_nFadeSamples == g_SalCaps.SWMixer.nFrameStepSamples) {
+            m_Params = m_NewParams;
+            m_nFadeSamples = 0;
         }
     }
     for (; i < count; ++i) {
         float in = (float)samples[i];
-        float high = in - m_low - m_current.damping * m_band;
-        m_band += high * m_current.f;
-        m_low += m_band * m_current.f;
-        long out = FloatToLongTruncate(in + m_current.gain * m_current.damping * high);
+        float high = in - m_fZ1 - m_Params.fQ * m_fZ0;
+        m_fZ0 += high * m_Params.fF;
+        m_fZ1 += m_fZ0 * m_Params.fF;
+        long out = FloatToLongTruncate(in + m_Params.fG * m_Params.fQ * high);
         if (out > 0x7fff)
             out = 0x7fff;
         else if (out < -0x8000)

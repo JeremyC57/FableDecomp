@@ -1,0 +1,10 @@
+00c28dc0 UNDEF not in PDB sets / bindings: ??0exception@@QAE@ABV0@@Z
+00c28dc0 UNDEF not in PDB sets / bindings: ??_Glength_error@std@@UAEPAXI@Z
+00c28dc0 UNDEF not in PDB sets / bindings: ??_Glogic_error@std@@UAEPAXI@Z
+01213450 UNDEF not in PDB sets / bindings: ??0exception@@QAE@ABV0@@Z
+01213450 UNDEF not in PDB sets / bindings: ??_Glength_error@std@@UAEPAXI@Z
+01213450 UNDEF not in PDB sets / bindings: ??_Glogic_error@std@@UAEPAXI@Z
+01213459 UNDEF not in PDB sets / bindings: ??0exception@@QAE@ABV0@@Z
+01213459 UNDEF not in PDB sets / bindings: ??_Glength_error@std@@UAEPAXI@Z
+01213459 UNDEF not in PDB sets / bindings: ??_Glogic_error@std@@UAEPAXI@Z
+relsym: 6 objects, 9 problems, 0 vftables unbound at the retail address

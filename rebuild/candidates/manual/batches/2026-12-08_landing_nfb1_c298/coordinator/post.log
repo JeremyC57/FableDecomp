@@ -1,0 +1,17 @@
+FAIL tracker: 5 moves, 1 unexpected, 1 missing
+      0139c9f0 agree_unverified -> None (not expected)
+      0139c9f0 agree_unverified -> - (expected, not observed)
+== c298
+FAIL pk_all --leaf: 5 finding(s)
+      00c28dc0: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
+      01213450: `# leaf` line does not name Unwind@01213450
+      01213450: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
+      01213459: `# leaf` line does not name Unwind@01213459
+      01213459: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
+== salsw_filter
+OK   pk_all --leaf on all 5 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 5 rows): rows with a missing pair 3 of 5; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 4} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb1/lc_salsw_filter/REPORT_post.md
+OK   re-witness (slot reader, 6 rows): rows with a missing pair 0 of 6; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb1/lc_c298/REPORT_post.md

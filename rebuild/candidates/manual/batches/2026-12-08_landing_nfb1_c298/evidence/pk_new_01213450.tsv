@@ -1,0 +1,19 @@
+# leaf ?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	83	-	n	n	??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+NOADDR	NOADDR	-	-	static	9	-	n	n	$L6635
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+NOADDR	NOADDR	-	-	pickany	84	-	n	n	??1logic_error@std@@UAE@XZ
+NOADDR	NOADDR	-	-	static	9	-	n	n	$L6651
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1logic_error@std@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?what@logic_error@std@@UBEPBDXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_Glogic_error@std@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0length_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_Glength_error@std@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1length_error@std@@UAE@XZ
+NOADDR	NOADDR	-	-	static	9	-	n	n	$L6693
+NOADDR	NOADDR	-	-	static	9	-	n	n	$L6697
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
+NOADDR	NOADDR	-	-	pickany	89	-	n	n	??0logic_error@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	static	9	-	n	n	$L6714
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??0logic_error@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0length_error@std@@QAE@ABV01@@Z

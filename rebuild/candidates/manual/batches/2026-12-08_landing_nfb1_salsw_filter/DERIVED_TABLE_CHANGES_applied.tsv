@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z	00c6b7c0	00c6b9d0	NF501 witness: leaf relocation of landed row 00c6b9d0 (func, self; target agree_descriptive)
+add	?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z	00c6b8c0	00c6bae0	NF501 witness: leaf relocation of landed row 00c6bae0 (func, self; target agree_descriptive)
+add	?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z	00c6b9d0	00c5afc0	NF501 witness: leaf relocation of landed row 00c5afc0 (func, self; target agree_descriptive)
+add	?ProcessLP@CSalSwFilter@@QAEXPAFI@Z	00c6bae0	00c5afc0	NF501 witness: leaf relocation of landed row 00c5afc0 (func, self; target agree_descriptive)

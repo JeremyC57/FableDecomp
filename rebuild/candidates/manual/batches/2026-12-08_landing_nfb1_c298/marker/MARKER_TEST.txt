@@ -1,0 +1,135 @@
+# MARKER tests (NFB1, 2026-12-08). Sandbox = symlink copy of wt_BEH69 (fd4ade2476) with the patched tools; payload = c298's 6 rows (catalog marked Compiler='rtm-vs2003' on 00c28dc0/00c29840/00c29340/01213450/01213459) + qfe row 00c7b8f0 + default rows 00c28e50, 00c29250.
+# Script:
+#   #!/bin/bash
+#   export S=/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad; source $S/wine/env.sh >/dev/null 2>&1; export PYTHONDONTWRITEBYTECODE=1
+#   A=$S/w23/agentNFB1; T=$A/x/mtest; W=$S/w23/wt_BEH69; LT=tools/decomp_pipeline/linux_lane/lane_tools; ST="LANDVERIFY_STRICT_HEADERS=1 LANDVERIFY_STRICT_LEAF=1"
+#   w(){ while [ -e $S/LANDING_IN_PROGRESS ]; do sleep 30; done; }
+#   cd $T/sbx
+#   w; env FABLE_ROOT=$T/sbx FABLE_VC71_VS2003=$A/wine/vc71rtm_vs2003 LANDVERIFY_WORK=$T/w1 timeout 1200 python3 -u $LT/vland.py $T/rA/payload.json $T/rA/oracle.tsv --recheck-landed > $T/T1_patched_view_ns.txt 2>&1
+#   w; env FABLE_ROOT=$T/sbx FABLE_VC71_VS2003=$A/wine/vc71rtm_vs2003 $ST LANDVERIFY_WORK=$T/w1s timeout 1200 python3 -u $LT/vland.py $T/rA/payload.json $T/rA/oracle.tsv --recheck-landed > $T/T1_patched_view_st.txt 2>&1
+#   w; env FABLE_ROOT=$T/sbx LANDVERIFY_WORK=$T/w3 timeout 1200 python3 -u $LT/vland.py $T/rA/payload.json $T/rA/oracle.tsv --recheck-landed > $T/T3_patched_noview.txt 2>&1
+#   cd $W
+#   w; env FABLE_ROOT=$W LANDVERIFY_WORK=$T/w2 timeout 1200 python3 -u $LT/vland.py $T/rB/payload.json $T/rB/oracle.tsv --recheck-landed > $T/T2_orig_ns.txt 2>&1
+#   w; env FABLE_ROOT=$W $ST LANDVERIFY_WORK=$T/w2s timeout 1200 python3 -u $LT/vland.py $T/rB/payload.json $T/rB/oracle.tsv --recheck-landed > $T/T2_orig_st.txt 2>&1
+#   echo ALLDONE > $T/done
+
+=== T1_patched_view_ns
+addr       parity           behav  name
+00c28dc0   RELOCATION_MATCH PASS   _Xlen
+00c29840   RELOCATION_MATCH PASS   _Ufill
+00c28fa0   MATCH            PASS   Fill_Elem0x4_00c28fa0
+00c29340   MATCH            PASS   UninitCopy_Dword_00c29340
+01213450   RELOCATION_MATCH PASS   Unwind@01213450
+01213459   RELOCATION_MATCH PASS   Unwind@01213459
+00c7b8f0   WARN STANDIN_LEAF ??_2Is32vec4@@QAEAAV0@H@Z (catalog Is32vec4::operator>>=(int); names another function)
+00c7b8f0   RELOCATION_MATCH PASS   operator>>=(int)
+00c28e50   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c28e50   RELOCATION_MATCH PASS   _Xlen
+00c29250   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c29250   MATCH            PASS   copy_backward
+
+WINS: 9
+  00c28dc0 RELOCATION_MATCH std::vector::?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
+  00c29840 RELOCATION_MATCH std::vector::?_Ufill@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV34@IABV34@@Z
+  00c28fa0 MATCH _global::??$fill@PAVCHandleInfo@PKCHandleBasedMemoryPool@@V12@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@0ABV12@@Z
+  00c29340 MATCH _global::??$_Uninit_copy@PAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@00AAV?$allocator@V
+  01213450 RELOCATION_MATCH _global::Unwind@01213450
+  01213459 RELOCATION_MATCH _global::Unwind@01213459
+  00c7b8f0 RELOCATION_MATCH Is32vec4::??_2Is32vec4@@QAEAAV0@H@Z
+  00c28e50 RELOCATION_MATCH std::vector::?_Xlen@?$vector@
+  00c29250 MATCH std::??$copy_backward@
+
+=== T1_patched_view_st
+addr       parity           behav  name
+00c28dc0   RELOCATION_MATCH PASS   _Xlen
+00c29840   RELOCATION_MATCH PASS   _Ufill
+00c28fa0   MATCH            PASS   Fill_Elem0x4_00c28fa0
+00c29340   MATCH            PASS   UninitCopy_Dword_00c29340
+01213450   RELOCATION_MATCH PASS   Unwind@01213450
+01213459   RELOCATION_MATCH PASS   Unwind@01213459
+00c7b8f0   WARN STANDIN_LEAF ??_2Is32vec4@@QAEAAV0@H@Z (catalog Is32vec4::operator>>=(int); names another function)
+00c7b8f0   RELOCATION_MATCH PASS   operator>>=(int)
+00c28e50   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c28e50   HEADER_POLICY    -      _Xlen
+00c29250   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c29250   HEADER_POLICY    -      copy_backward
+
+WINS: 7
+  00c28dc0 RELOCATION_MATCH std::vector::?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
+  00c29840 RELOCATION_MATCH std::vector::?_Ufill@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV34@IABV34@@Z
+  00c28fa0 MATCH _global::??$fill@PAVCHandleInfo@PKCHandleBasedMemoryPool@@V12@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@0ABV12@@Z
+  00c29340 MATCH _global::??$_Uninit_copy@PAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@00AAV?$allocator@V
+  01213450 RELOCATION_MATCH _global::Unwind@01213450
+  01213459 RELOCATION_MATCH _global::Unwind@01213459
+  00c7b8f0 RELOCATION_MATCH Is32vec4::??_2Is32vec4@@QAEAAV0@H@Z
+
+=== T2_orig_ns
+addr       parity           behav  name
+00c7b8f0   WARN STANDIN_LEAF ??_2Is32vec4@@QAEAAV0@H@Z (catalog Is32vec4::operator>>=(int); names another function)
+00c7b8f0   RELOCATION_MATCH PASS   operator>>=(int)
+00c28e50   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c28e50   RELOCATION_MATCH PASS   _Xlen
+00c29250   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c29250   MATCH            PASS   copy_backward
+
+WINS: 3
+  00c7b8f0 RELOCATION_MATCH Is32vec4::??_2Is32vec4@@QAEAAV0@H@Z
+  00c28e50 RELOCATION_MATCH std::vector::?_Xlen@?$vector@
+  00c29250 MATCH std::??$copy_backward@
+
+=== T2_orig_st
+addr       parity           behav  name
+00c7b8f0   WARN STANDIN_LEAF ??_2Is32vec4@@QAEAAV0@H@Z (catalog Is32vec4::operator>>=(int); names another function)
+00c7b8f0   RELOCATION_MATCH PASS   operator>>=(int)
+00c28e50   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c28e50   HEADER_POLICY    -      _Xlen
+00c29250   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c29250   HEADER_POLICY    -      copy_backward
+
+WINS: 1
+  00c7b8f0 RELOCATION_MATCH Is32vec4::??_2Is32vec4@@QAEAAV0@H@Z
+
+=== T3_patched_noview
+addr       parity           behav  name
+00c28dc0   NO_TOOLSET       -      _Xlen  VS 2003 toolset view not set: export FABLE_VC71_VS2003 (the Wine lane's FABLE_VC71 has the WinDDK headers)
+00c29840   NO_TOOLSET       -      _Ufill  VS 2003 toolset view not set: export FABLE_VC71_VS2003 (the Wine lane's FABLE_VC71 has the WinDDK headers)
+00c28fa0   MATCH            PASS   Fill_Elem0x4_00c28fa0
+00c29340   NO_TOOLSET       -      UninitCopy_Dword_00c29340  VS 2003 toolset view not set: export FABLE_VC71_VS2003 (the Wine lane's FABLE_VC71 has the WinDDK headers)
+01213450   NO_TOOLSET       -      Unwind@01213450  VS 2003 toolset view not set: export FABLE_VC71_VS2003 (the Wine lane's FABLE_VC71 has the WinDDK headers)
+01213459   NO_TOOLSET       -      Unwind@01213459  VS 2003 toolset view not set: export FABLE_VC71_VS2003 (the Wine lane's FABLE_VC71 has the WinDDK headers)
+00c7b8f0   WARN STANDIN_LEAF ??_2Is32vec4@@QAEAAV0@H@Z (catalog Is32vec4::operator>>=(int); names another function)
+00c7b8f0   RELOCATION_MATCH PASS   operator>>=(int)
+00c28e50   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c28e50   RELOCATION_MATCH PASS   _Xlen
+00c29250   WARN SHARED_HEADER_AVAILABLE PKCHandleBasedMemoryPool (libpk/PKCHandleBasedMemoryPool.h)
+00c29250   MATCH            PASS   copy_backward
+
+WINS: 4
+  00c28fa0 MATCH _global::??$fill@PAVCHandleInfo@PKCHandleBasedMemoryPool@@V12@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@0ABV12@@Z
+  00c7b8f0 RELOCATION_MATCH Is32vec4::??_2Is32vec4@@QAEAAV0@H@Z
+  00c28e50 RELOCATION_MATCH std::vector::?_Xlen@?$vector@
+  00c29250 MATCH std::??$copy_backward@
+
+=== T4 reloc_audit (patched, private bindings copy; file unchanged after)
+00c28dc0 RELOCATION_MATCH 9 []
+00c29840 RELOCATION_MATCH 1 []
+00c29340 MATCH 0 []
+00c28fa0 MATCH 0 []
+00c28e50 RELOCATION_MATCH 9 []
+00c7b8f0 RELOCATION_MATCH 2 []
+
+=== T5 unit (use_toolset / toolset_env / retype_landed.catalog_block / imports)
+'' cl: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/wine/vc71rtm/bin/cl.exe | INCLUDE[0]: 32f095ec\scratchpad\wine\vc71rtm\include | LIB: ['ec\\scratchpad\\wine\\vc71rtm\\lib']
+'qfe4035' cl: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/wine/vc71/bin/cl.exe | INCLUDE[0]: 32f095ec\scratchpad\wine\vc71rtm\include | LIB: ['ec\\scratchpad\\wine\\vc71rtm\\lib']
+'rtm-vs2003' cl: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentNFB1/wine/vc71rtm_vs2003/bin/cl.exe | INCLUDE[0]: 23\agentNFB1\wine\vc71rtm_vs2003\include | LIB: ['ntNFB1\\wine\\vc71rtm_vs2003\\lib', 'ec\\scratchpad\\wine\\vc71rtm\\lib']
+'' cl: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/wine/vc71rtm/bin/cl.exe | INCLUDE[0]: 32f095ec\scratchpad\wine\vc71rtm\include | LIB: ['ec\\scratchpad\\wine\\vc71rtm\\lib']
+bogus -> unknown Compiler value 'bogus' (known: qfe4035, rtm-vs2003)
+00c28dc0 {'flags': ['/O2', '/Oy', '/W3', '/EHsc', '/Gr', '/MD'], 'qfe': False, 'compiler': 'rtm-vs2003', 'pattern': '00c28dc0_TEST PASS'}
+00c7b8f0 {'flags': ['/O2', '/Oy', '/W3', '/GS'], 'qfe': True, 'compiler': 'qfe4035', 'pattern': '00c7b8f0_TEST PASS'}
+00c29250 {'flags': None, 'qfe': False, 'compiler': '', 'pattern': '00c29250_TEST PASS'}
+import ok reloc_rename
+import ok reloc_audit
+
+=== patch dry-runs
+MARKER.patch -p1 on main checkout copies (LF ps1, 8 .py): all hunks apply (ps1 hunks 2,3 at offset 245)
+MARKER_ps1_crlf.patch -p1 --binary on wt_BEH69 ps1 (CRLF): applies

@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c5afc0   RELOCATION_MATCH PASS   StereoFilter
+00c6b7c0   RELOCATION_MATCH PASS   ProcessEQFade
+00c6b8c0   RELOCATION_MATCH PASS   ProcessLPFade
+00c6b9d0   RELOCATION_MATCH PASS   ProcessEQ
+00c6bae0   RELOCATION_MATCH PASS   ProcessLP
+
+WINS: 5
+  00c5afc0 RELOCATION_MATCH CSalSwBaseVoice::?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z
+  00c6b7c0 RELOCATION_MATCH CSalSwFilter::?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z
+  00c6b8c0 RELOCATION_MATCH CSalSwFilter::?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z
+  00c6b9d0 RELOCATION_MATCH CSalSwFilter::?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z
+  00c6bae0 RELOCATION_MATCH CSalSwFilter::?ProcessLP@CSalSwFilter@@QAEXPAFI@Z

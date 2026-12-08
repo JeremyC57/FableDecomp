@@ -1,0 +1,5 @@
+?ProcessEQFade@CSalSwFilter@@AAEXPAFI@Z	00c6b7c0
+?ProcessLPFade@CSalSwFilter@@AAEXPAFI@Z	00c6b8c0
+?ProcessEQ@CSalSwFilter@@QAEXPAFI@Z	00c6b9d0
+?ProcessLP@CSalSwFilter@@QAEXPAFI@Z	00c6bae0
+?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	00c5afc0

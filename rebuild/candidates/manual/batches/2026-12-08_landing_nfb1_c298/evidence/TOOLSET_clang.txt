@@ -1,0 +1,13 @@
+== -isystem /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/wine/vc71rtm/include
+00c28dc0: cwchar:9:13: error: expected unqualified-id
+00c28dc0.cpp:23:67: error: explicit instantiation of '_Xlen' does not refer to a function template, variable template, member function, member class, or static data member
+00c29840: cwchar:9:13: error: expected unqualified-id
+00c29840.cpp:18:101: error: explicit instantiation of '_Ufill' does not refer to a function template, variable template, member function, member class, or static data member
+00c28fa0: cwchar:9:13: error: expected unqualified-id
+00c29340: cwchar:9:13: error: expected unqualified-id
+00c29340.cpp:24:56: error: unknown type name '_Nonscalar_ptr_iterator_tag'
+== -isystem /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentNFB1/wine/vc71rtm_vs2003/include
+00c28dc0: xstring:1550:5: error: missing 'typename' prior to dependent type name 'basic_string<char, char_traits<char>, _Alloc>::size_type'
+00c29840: xstring:1550:5: error: missing 'typename' prior to dependent type name 'basic_string<char, char_traits<char>, _Alloc>::size_type'
+00c28fa0: xstring:1550:5: error: missing 'typename' prior to dependent type name 'basic_string<char, char_traits<char>, _Alloc>::size_type'
+00c29340: xstring:1550:5: error: missing 'typename' prior to dependent type name 'basic_string<char, char_traits<char>, _Alloc>::size_type'

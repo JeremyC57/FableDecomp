@@ -1,0 +1,14 @@
+## new 00c28dc0
+## new 00c29840
+EQ	??2@YAPAXIPAX@Z
+EQ	??$_Uninit_fill_n@PAVCHandleInfo@PKCHandleBasedMemoryPool@@IV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@IABV12@AAV?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z
+## new 00c28fa0
+## new 00c29340
+EQ	??2@YAPAXIPAX@Z
+## new 01213450
+## new 01213459
+## census stdvector_pushback_00c29c30
+EQ	?_Ufill@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV34@IABV34@@Z
+## census stdvector_Xlen_00c28e50
+## census global_Unwind01213470_01213470
+## census global_Unwind01213479_01213479

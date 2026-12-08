@@ -81,7 +81,7 @@ void CEngineSurfaceCompositionManager::UpdateDiskCache(const CArray<CEngineTextu
   CCompositeSurfaceCache surface_cache(*this);
   surface_cache.SetCurrentMorph(all_morphs[c_morph]);
   unsigned long graphic_index=surface_cache.GetCurrentMorph().OriginalTextureIndex;
-  const long filter_key=static_cast<long>(graphic_index);
+  const unsigned long filter_key=graphic_index;
   if(!limit_to_textures || limit_to_textures->find(filter_key)!=limit_to_textures->end()) {
   if(surface_cache.IsMultipleTextures()&&graphic_index) {
    const CGraphicInfo* graphic_info=NEngineInternal::GPResourceManager->GetGraphicBank(MAIN_GRAPHIC_BANK_NO)->PeekGraphic(graphic_index);

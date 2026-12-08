@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CGraphicInfo (engine/CGraphicInfo.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CCompositeBlendDesc (engine/CCompositeBlendDesc.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CEngineTextureMorph (engine/CEngineTextureMorph.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CManagedTexture (engine/CManagedTexture.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CCompositeSurfaceCache (engine/CCompositeSurfaceCache.h)
+00b2d9f0   WARN SHARED_HEADER_AVAILABLE CEngineSurfaceCompositionManager (engine/CEngineSurfaceCompositionManager.h)
+00b2d9f0   RELOCATION_MATCH PASS   UpdateDiskCache
+00b2eb20   MATCH            PASS   find<unsigned long>
+
+WINS: 2
+  00b2d9f0 RELOCATION_MATCH CEngineSurfaceCompositionManager::?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z
+  00b2eb20 MATCH std::_Rb_tree<long, long, std::_Identity<long>, std::less<long>, std::allocator<long> >::??$find@K@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABK@Z

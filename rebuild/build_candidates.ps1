@@ -63341,9 +63341,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c28fa0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/c2/global_fillENavigatorTypeENavigatorType_00c28fa0.cpp'
         TestSource = '00/c2/global_fillENavigatorTypeENavigatorType_00c28fa0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr'
         PassPattern = 'FILL_OK'
     }
     [pscustomobject]@{
@@ -287428,9 +287429,11 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c29340'
-        Module = '_global'
+        Module = 'std'
         Source = '00/c2/global_UninitCopyDword00c29340_00c29340.cpp'
         TestSource = '00/c2/global_UninitCopyDword00c29340_00c29340_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c29340_TEST PASS'
     }
     [pscustomobject]@{
@@ -305924,7 +305927,8 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/c2/stdvector_Xlen_00c28dc0.cpp'
         TestSource = '00/c2/stdvector_Xlen_00c28dc0_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c28dc0_TEST PASS'
     }
     [pscustomobject]@{
@@ -307758,7 +307762,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5afc0'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_ApplyFilter_00c5afc0.cpp'
         TestSource = '00/c5/CSoftwareVoice_ApplyFilter_00c5afc0_test.cpp'
         PassPattern = '00c5afc0_TEST PASS'
@@ -309565,14 +309569,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6b8c0'
-        Module = 'CStateVariableFilter'
+        Module = 'CSalSwFilter'
         Source = '00/c6/CStateVariableFilter_FilterRamped_00c6b8c0.cpp'
         TestSource = '00/c6/CStateVariableFilter_FilterRamped_00c6b8c0_test.cpp'
         PassPattern = '00c6b8c0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c6bae0'
-        Module = 'CStateVariableFilter'
+        Module = 'CSalSwFilter'
         Source = '00/c6/CStateVariableFilter_Filter_00c6bae0.cpp'
         TestSource = '00/c6/CStateVariableFilter_Filter_00c6bae0_test.cpp'
         PassPattern = '00c6bae0_TEST PASS'
@@ -313481,6 +313485,8 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/c2/stdvector_Ufill_00c29840.cpp'
         TestSource = '00/c2/stdvector_Ufill_00c29840_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c29840_TEST PASS'
     }
     [pscustomobject]@{
@@ -368477,7 +368483,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6b7c0'
-        Module = 'CStateVariableFilter'
+        Module = 'CSalSwFilter'
         Source = '00/c6/CStateVariableFilter_FilterRampedWithGain_00c6b7c0.cpp'
         TestSource = '00/c6/CStateVariableFilter_FilterRampedWithGain_00c6b7c0_test.cpp'
         PassPattern = '00c6b7c0_TEST PASS'
@@ -378051,7 +378057,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01213450_01213450.cpp'
         TestSource = '01/21/global_Unwind01213450_01213450_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '01213450_TEST PASS'
     }
     [pscustomobject]@{
@@ -378059,7 +378066,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01213459_01213459.cpp'
         TestSource = '01/21/global_Unwind01213459_01213459_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '01213459_TEST PASS'
     }
     [pscustomobject]@{
@@ -398088,7 +398096,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c6b9d0'
-        Module = 'CStateVariableFilter'
+        Module = 'CSalSwFilter'
         Source = '00/c6/CStateVariableFilter_FilterWithGain_00c6b9d0.cpp'
         TestSource = '00/c6/CStateVariableFilter_FilterWithGain_00c6b9d0_test.cpp'
         PassPattern = '00c6b9d0_TEST PASS'

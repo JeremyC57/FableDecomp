@@ -1,0 +1,46 @@
+## 0x00B2D9F0 caller-shape variants (VC7.1 RTM 3077, stock flags; cmpsym = relocation-masked compare with retail, 807 bytes; n = instructions, retail 216)
+## T = STLport 4.6.1 template set::find<_KT> (overlay); N = the landed non-template set::find(const key_type&); tree find template unless noted
+a   T, scoped `const unsigned long filter_key = graphic_index;` then if/find/end/continue      EQ, n=216, call ??$find@K@   <- this run
+HEAD N, scoped `const long filter_key = static_cast<long>(graphic_index);` (landed)          EQ, n=216, call ??$find@J@
+b   T, find(graphic_index) inside `if (limit_to_textures) {..}` in a scoped block          diff +0x0a, n=219
+u_T T, find(graphic_index) inside `if (limit_to_textures) {..}`                             diff +0x0a, n=219
+FI  T with __forceinline (experiment only)                                                  diff +0x0a, n=219
+c   T, `if (limit_to_textures && find(graphic_index) == end()) continue;`                  diff +0x02, n=220
+t1  N, find(graphic_index) (implicit long temporary)                                        diff +0x16e, n=216, call ??$find@J@
+t2  N, as t1 in a scoped block                                                              diff +0x16e, n=216
+n1  N, non-template tree find too (FABLE_RETAIL_STLP_TREE_FIND_TEMPLATE dropped)            diff +0x16e, n=216, call ?find@
+c1  N, `&&` form                                                                            diff +0x02, n=217
+tc1 T, find((long)graphic_index)                                                            diff +0x16e, n=216, call ??$find@J@
+nc1 N, find((long)graphic_index)                                                            diff +0x16e, n=216
+tc2 / nc2  `&&` form with the cast                                                          diff +0x02, n=217
+Reading: only a named, unconditionally stored key copy matches (retail stores the key before the null-test branch at +0x16e). The match
+is consistent with find<unsigned long> but does not discriminate it from find<long> (HEAD matches too): the name rests on the sources below.
+
+## Tiny TU probe (T + tree template; probe(const set<long>*, unsigned long k) { s->find(k) ... })
+probe calls ??$find@K@?$_Rb_tree...ABK@Z directly (set::find inlined) and the object ALSO defines the COMDAT ??$find@K@?$set@...ABK@Z
+(which calls the tree find): VC7.1 emits the member template's COMDAT even when every call is inlined -- the uncalled 0x00B2EBF0 / 0x00616B70.
+
+## FableWin.pdb (debug tlc) symbol names around ?UpdateDiskCache (raw string scan, the PDB is too large for llvm-pdbutil): parameters and
+## locals in record order: this all_morphs use_timeout timeout limit_to_textures old_texture_unload_delay graphic_bank update_count
+## old_texture_resize_delay finish_later start_t c_morph graphic_index surface_cache graphic_info elapsed delta_t
+## -> no separate key local: the debug build has graphic_index (unsigned long, DEF59's S_BPREL32 read) as the only key-like local.
+
+## Exclusion (DEF59 q_b0082afa0 points 3-4): retail keeps two physical byte-identical copies with no ICF, and the libraries share STLport
+## spellings, so the copies carry two different link names; 0x00616580's callers pass long (find<long>); so 0x00B2EB20 is not find<long>.
+
+## STLport 4.6.1 (STLport-4.6.1.tar.gz, SourceForge 'STLport archive', sha256 372a53f0579f313b05c52fda7c88cf36fdaaf02ed6c65e29211f96b8f9e47f03)
+# stlport/stl/_set.h 170-176
+  // set operations:
+# if defined(_STLP_MEMBER_TEMPLATES) && ! defined ( _STLP_NO_EXTENSIONS )
+  template <class _KT>
+  iterator find(const _KT& __x) const { return _M_t.find(__x); }
+# else
+  iterator find(const key_type& __x) const { return _M_t.find(__x); }
+# endif
+# stlport/stl/_tree.h 455-460
+public:
+                                // set operations:
+# if defined(_STLP_MEMBER_TEMPLATES) && ! defined ( _STLP_NO_EXTENSIONS ) && !defined(__MRC__) && !(defined(__SC__) && !defined(__DMC__))
+  template <class _KT> iterator find(const _KT& __x) { return iterator(_M_find(__x)); }
+  template <class _KT> const_iterator find(const _KT& __x) const { return const_iterator(_M_find(__x)); }
+private:

@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00c6b7c0   RELOCATION_MATCH PASS   FilterRampedWithGain
+00c6b8c0   RELOCATION_MATCH PASS   FilterRamped
+00c6b9d0   RELOCATION_MATCH PASS   FilterWithGain
+00c6bae0   RELOCATION_MATCH PASS   Filter
+00c5afc0   WARN RELOC_NAME: ?ProcessRamped@CVoiceFilter@@QAEXPAFK@Z -> 00c6bae0 labelled 'CStateVariableFilter::Filter'
+00c5afc0   WARN RELOC_NAME: ?Process@CVoiceFilter@@QAEXPAFK@Z -> 00c6b9d0 labelled 'CStateVariableFilter::FilterWithGain'
+00c5afc0   RELOCATION_MATCH PASS   ApplyFilter
+
+WINS: 5
+  00c6b7c0 RELOCATION_MATCH CStateVariableFilter::?FilterRampedWithGain@CStateVariableFilter
+  00c6b8c0 RELOCATION_MATCH CStateVariableFilter::?FilterRamped@CStateVariableFilter
+  00c6b9d0 RELOCATION_MATCH CStateVariableFilter::?FilterWithGain@CStateVariableFilter
+  00c6bae0 RELOCATION_MATCH CStateVariableFilter::?Filter@CStateVariableFilter
+  00c5afc0 RELOCATION_MATCH CSoftwareVoice::?ApplyFilter@CSoftwareVoice@@
+EXIT 0

@@ -1,0 +1,62 @@
+relsym: 6 objects, 9 problems, 0 vftables unbound at the retail address
+00c28dc0 new:      18 NOADDR  head:      16 NOADDR 
+  GAINED 00c28dc0 $L6634
+  GAINED 00c28dc0 $L6650
+  GAINED 00c28dc0 $L6692
+  GAINED 00c28dc0 $L6696
+  GAINED 00c28dc0 $L6713
+  GAINED 00c28dc0 __ehhandler$??1logic_error@std@@UAE@XZ
+  GAINED 00c28dc0 __ehhandler$?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
+00c29840 new:       2 EQ       6 NOADDR  head:       2 NOADDR 
+  GAINED 00c29840 ??$_Construct@VCHandleInfo@PKCHandleBasedMemoryPool@@V12@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@ABV12@@Z
+  GAINED 00c29840 ??$_Destroy@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@@Z
+  GAINED 00c29840 ??$_Ptr_cat@PAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@@std@@YI?AU_Nonscalar_ptr_iterator_tag@0@AAPAVCHandleInfo@PKCHandleBasedMemoryPool@@0@Z
+  GAINED 00c29840 ??$_Uninit_fill_n@PAVCHandleInfo@PKCHandleBasedMemoryPool@@IV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@IABV12@AAV?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@0@U_Nons
+  GAINED 00c29840 ??$_Uninitialized_fill_n@PAVCHandleInfo@PKCHandleBasedMemoryPool@@IV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@IABV12@AAV?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@0
+  GAINED 00c29840 ??2@YAPAXIPAX@Z
+  GAINED 00c29840 ?construct@?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@QAEXPAVCHandleInfo@PKCHandleBasedMemoryPool@@ABV34@@Z
+  GAINED 00c29840 ?destroy@?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@QAEXPAVCHandleInfo@PKCHandleBasedMemoryPool@@@Z
+00c28fa0 new:  head: 
+00c29340 new:       1 EQ       4 NOADDR  head:       1 EQ       1 NOADDR 
+  GAINED 00c29340 ??$_Construct@VCHandleInfo@PKCHandleBasedMemoryPool@@V12@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@ABV12@@Z
+  GAINED 00c29340 ??$_Destroy@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@@Z
+  GAINED 00c29340 ?construct@?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@QAEXPAVCHandleInfo@PKCHandleBasedMemoryPool@@ABV34@@Z
+  GAINED 00c29340 ?destroy@?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@QAEXPAVCHandleInfo@PKCHandleBasedMemoryPool@@@Z
+01213450 new:      18 NOADDR  head: 
+  GAINED 01213450 $L6635
+  GAINED 01213450 $L6651
+  GAINED 01213450 $L6693
+  GAINED 01213450 $L6697
+  GAINED 01213450 $L6714
+  GAINED 01213450 ??0length_error@std@@QAE@ABV01@@Z
+  GAINED 01213450 ??0length_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+  GAINED 01213450 ??0logic_error@std@@QAE@ABV01@@Z
+  GAINED 01213450 ??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+  GAINED 01213450 ??1length_error@std@@UAE@XZ
+  GAINED 01213450 ??1logic_error@std@@UAE@XZ
+  GAINED 01213450 ??_Glength_error@std@@UAEPAXI@Z
+  GAINED 01213450 ??_Glogic_error@std@@UAEPAXI@Z
+  GAINED 01213450 ?what@logic_error@std@@UBEPBDXZ
+  GAINED 01213450 __ehhandler$??0logic_error@std@@QAE@ABV01@@Z
+  GAINED 01213450 __ehhandler$??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+  GAINED 01213450 __ehhandler$??1logic_error@std@@UAE@XZ
+  GAINED 01213450 __ehhandler$?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
+01213459 new:      18 NOADDR  head: 
+  GAINED 01213459 $L6635
+  GAINED 01213459 $L6651
+  GAINED 01213459 $L6693
+  GAINED 01213459 $L6697
+  GAINED 01213459 $L6714
+  GAINED 01213459 ??0length_error@std@@QAE@ABV01@@Z
+  GAINED 01213459 ??0length_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+  GAINED 01213459 ??0logic_error@std@@QAE@ABV01@@Z
+  GAINED 01213459 ??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+  GAINED 01213459 ??1length_error@std@@UAE@XZ
+  GAINED 01213459 ??1logic_error@std@@UAE@XZ
+  GAINED 01213459 ??_Glength_error@std@@UAEPAXI@Z
+  GAINED 01213459 ??_Glogic_error@std@@UAEPAXI@Z
+  GAINED 01213459 ?what@logic_error@std@@UBEPBDXZ
+  GAINED 01213459 __ehhandler$??0logic_error@std@@QAE@ABV01@@Z
+  GAINED 01213459 __ehhandler$??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z
+  GAINED 01213459 __ehhandler$??1logic_error@std@@UAE@XZ
+  GAINED 01213459 __ehhandler$?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ

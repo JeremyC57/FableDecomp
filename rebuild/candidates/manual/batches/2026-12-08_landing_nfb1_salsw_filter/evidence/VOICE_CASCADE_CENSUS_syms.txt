@@ -1,0 +1,12 @@
+?ClearChannel@CAudioRingBuffer@@QAEXKK@Z
+?CommitRead@CAudioRingBuffer@@QAEXK@Z
+?CommitWrite@CAudioRingBuffer@@QAEXK@Z
+?DequeueNext@CircularQueue@@QAEKXZ
+?Flush@CAudioRingBuffer@@QAEXXZ
+?GetCurrentEntry@CircularQueue@@QBEPAVCSoundBuffer@@XZ
+?ReportQueueInfo@CAudioObject@@QAEXXZ
+?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z
+?g_CStatic_00c5d0a0_0143bf68@@3UCStatic_00c5d0a0@@A
+?g_CStatic_00c5d0a0_0143bf88@@3UCStatic_00c5d0a0@@A
+?g_mixRing@@3VCAudioRingBuffer@@A
+?g_monoRing@@3VCAudioRingBuffer@@A

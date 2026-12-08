@@ -1937,3 +1937,5 @@ date	account	item	kind	status	note
 2026-12-08	A	engine/CGlobal_ToggleTimeDisplayScript.h engine/CExpression_PickpocketScript.h (new) ; engine/NCreatureMode*.h engine/CLevelScriptNoMasterBase.h (add-only)	header	released	BEH69 made no header change
 2026-12-08	A	Tier 1b round T1B2: the last 36 unlanded tier-1b rows (pending/2026-12-06_alloc_factories/BRIEF_T1B2.md, T1B2_ROWS.tsv)	author	claimed	agent T1B2 (none of the rows is in UNMATCHED_ROWS.tsv)
 2026-12-08	A	engine/NScript*.h engine/CQ_*.h engine/CQR_*.h engine/CV_*.h engine/CScript*.h engine/CHeroBoastsScript.h engine/CExpression_FollowScript.h engine/CAIStateGroup_OpinionReactionRoot.h engine/CWorld.h engine/CThing*.h	header	claimed	agent T1B2: add-only opt-ins
+2026-12-08	A	NFB1 runs c298 salsw_filter setfind_b2eb20	naming	done	agent finished; coordinator lands (marker applied; R-NFB1-2 accepted, R-NFB1-1 ruled)
+2026-12-08	A	acctB_c298 lines, the 00c5b7c0 NAME_FIXES respellings and the 0x00B2EB20 find spelling (B-blocking naming)	naming	done	NFB1 landed (c298, salsw_filter, setfind); the three voice respellings are held (R-NFB1-1)
