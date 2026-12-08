@@ -412548,6 +412548,21 @@ $catalog = @(
         TestSource = '00/f1/NScriptCQArenaScript_CrowdChecker_00f1cce0_test.cpp'
         PassPattern = '00f1cce0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '005fe840'
+        Module = 'CTCInventoryMap'
+        Source = '00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp'
+        TestSource = '00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840_test.cpp'
+        PassPattern = '005fe840_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00eeaef0'
+        Module = 'NScript::CExpression_PickpocketScript'
+        Source = '00/ee/NScriptCExpressionPickpocketScript_Main_00eeaef0.cpp'
+        TestSource = '00/ee/NScriptCExpressionPickpocketScript_Main_00eeaef0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT58'
+        PassPattern = '00eeaef0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

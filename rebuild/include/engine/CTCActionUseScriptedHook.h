@@ -18,6 +18,12 @@ public:
     bool IsHiddenOnMiniMap() const { return HiddenOnMiniMap; }
 #endif
     CThing* GetPEntranceConnectedTo() const { return PEntranceConnectedTo.Get(); }
+#ifdef FABLE_RETAIL_CTCACTIONUSESCRIPTEDHOOK_ISREVERSEDONMINIMAP
+    // Retail opt-in (B12A run 14, row 0x005FE840 CTCInventoryMap::ConstructRegionExitMarkers): FableWin.pdb (one PDB set)
+    // ?IsReversedOnMiniMap@CTCActionUseScriptedHook@@QBE_NXZ (FableWin 0x020994D0), inline in retail (the row reads byte +0x4C in
+    // place, 0x005FEF6E). Body only; no layout change.
+    bool IsReversedOnMiniMap() const { return ReversedOnMiniMap; }
+#endif
     const CCharString& GetRegionEntranceName() const;                   // 0x00729C50
     const CCharString& GetRegionEntranceDisplayName() const;            // 0x00729CA0
 #ifdef FABLE_RETAIL_CTCACTIONUSESCRIPTEDHOOK_ISUSABLE

@@ -1,0 +1,13 @@
+EQ  00cbe09a 25 ??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z 
+EQ  00cbe0b3 13 ??1CWideScreenMagicPauseEntities@@QAE@XZ 
+EQ  006e7a60 18 ??0CScriptGameResourceObjectBase@@QAE@XZ 
+EQ  006e7ab0 53 ??1?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ 
+EQ  004ab130 28 ?IsAlive@CScriptThing@@UBE_NXZ 
+EQ  004aaa60 15 ?GetPThing@CScriptThing@@UBEPAVCThing@@XZ 
+EQ  004aa840 66 ??1CScriptThing@@UAE@XZ 
+EQ  006e7b60 26 ??0CScriptGameResourceObjectMovieBase@@QAE@XZ 
+EQ  006e7b80 66 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ 
+EQ  007044d0 67 ?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z 
+NEQ 00ef7ab0 25 ??1CIsThingConscious@NScript@@UAE@XZ not referenced by the leaf
+NEQ 00704580 27 ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z not referenced by the leaf
+NEQ 008ab980 29 ??4CScriptThing@@QAEAAV0@ABV0@@Z not referenced by the leaf

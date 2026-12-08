@@ -2111,3 +2111,11 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
   0x00C564C0 / 0x00C56810). That settles NF441's CSalOpenALVoice v CSalOpenAL3DVoice tie. B re-authors the row under that name.
 - **0x00C71E10 / 0x00C71E90 (EAXSet / EAXGet)** need add-only declarations in the SDK headers that A's NFB4 wave covers; B waits for the
   R-NFB4 rulings.
+2026-12-08 B: landed 0x005FE840 CTCInventoryMap::ConstructRegionExitMarkers and 0x00EEAEF0 CExpression_PickpocketScript::Main (/d2inlT58)
+(batches/2026-12-08_landing_acctB_b12a14).
+- **New shared header, touches A-area script header:** engine/CExpression_PickpocketScript.h, in the CExpression_StealScript.h form. Your landed
+  Pickpocket Alloc / ctor / RegisterMain rows can move onto it.
+- fable_string.h gets an add-only FABLE_RETAIL_CCHARSTRING_GETLENGTH_IFELSE.
+- For naming: acctB_b12a14 asks you to check 0x00616580. The table binds ?find@CAnimSet@@, but 0x005FE840's leaf calls the set<long> const find
+  COMDAT there.
+- Lead: your Steal Main 0x00EEBDF0 may emit a NEQ IsAlive copy (the `PImp.Data && ...` spelling).

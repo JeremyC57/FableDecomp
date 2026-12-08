@@ -37,6 +37,12 @@ public:
     float GetRadius() const {return Radius;}
 #endif
     const CCharString& GetRegionName() const;
+#ifdef FABLE_RETAIL_CTCDREGIONEXIT_ISREVERSEDONMINIMAP
+    // Retail opt-in (B12A run 14, row 0x005FE840 CTCInventoryMap::ConstructRegionExitMarkers): FableWin.pdb (one PDB set)
+    // ?IsReversedOnMiniMap@CTCDRegionExit@@QBE_NXZ (FableWin 0x02099490), inline in retail (the row reads byte +0x28 in place
+    // after the first SetAngle, 0x005FEBFF). Body only; no layout change.
+    bool IsReversedOnMiniMap() const { return ReversedOnMiniMap; }
+#endif
 private:
     bool             Active;                                             // +0x0c
     bool             InLetterBoxMode;                                    // +0x0d

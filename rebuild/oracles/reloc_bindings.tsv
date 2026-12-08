@@ -42131,3 +42131,6 @@ _fprintf	00bfedf4	00a15890
 ?UpdateDesiredPos@CTrack@NCameraModes@@UAEXAAVC3DVector@@@Z	0087b910	0069df80
 ?UpdateDesiredPos@CDead@NCameraModes@@UAEXAAVC3DVector@@@Z	0087bd20	0069e730
 ??_7CEnginePrimitiveOcclusionManager@@6B@	012a124c	00b2f760
+??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z	00616580	005fe840
+?IsRouteToAppearOnMinimap@CTCQuestCard@@QBE_NXZ	007022f0	005fe840
+?push_back@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXABVCUIMiniMapMarker@CTCInventoryMap@@@Z	00618ca0	005fe840
