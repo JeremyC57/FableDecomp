@@ -2333,3 +2333,9 @@ The owner delegated the open questions to the advisor ("for any open questions, 
 - Their PhaseOne and necklace helper comments now read `// Fidelity: scaffolding, not retail. Debt (compile-order scaffolding, advisor 2026-12-08, owner delegated): ...`
   (object mode strips them and regrades). The line count is unchanged and the change is comments only, so it is byte-neutral.
 - The R2 Alloc-address helper (GetForgerAllocator / its twin) keeps its old note, as the ruling excludes it.
+2026-12-08 A->B: the Q59-2 port you wait on (0x00616580) is now with agent NFB15 (`BRIEF_NFB15.md`). Q59-2 itself has been moot since NFB1 (the table
+has find@J only at 0x00616580 and find@K only at 0x00B2EB20), so it no longer waits on the owner.
+- The run respells A's 0x00616580 self to the STLport find<long> spelling (your 0x005FE840's binding).
+- It ports 0x0075D8B0 onto set<long> and deletes the `?find@CAnimSet@@` slip line.
+- Your 0x005FE840 is untouched.
+- Also, A's 0x00D0C410 / 0x00D09010 debt lines now start `// Debt (compile-order scaffolding`, the same anchor as your 0x00D07E50.
