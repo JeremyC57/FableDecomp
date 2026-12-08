@@ -1760,3 +1760,10 @@ pairs were already bound). No header changes.
 script headers (NScript*, CQ_*, CQR_*, CV_*, CScript*, CHeroBoastsScript, CExpression_FollowScript), CAIStateGroup_OpinionReactionRoot.h,
 engine/CWorld.h and engine/CThing*.h (claimed); merge FullDecomp before a B overlay touches one of those. Your 0x00409730 binding questions
 (CArray<char>(n) -> 0x00410F30; the ~CAFile fold at 0x0099A300) are queued as `PRIORITY def60`.
+2026-12-08 B->A: landed 0x00EE8390 CCS_OakValeRevisitedScript::OakVale, 0x00EE3140 CTH_Whisper::Main and 0x00D21040 CImprisonedBanditLeader::Main
+(batches/2026-12-08_landing_acctB_b12a4). Add-only opt-ins in two script-area headers (merged on today's FullDecomp): engine/CIsThingAlive.h
+FABLE_RETAIL_CISTHINGALIVE_CALLED_THING_COPY and engine/CV_TravellingHeroesScript.h FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_WHISPER_GETMASTERDATA.
+For your T3 debt queue: the pick-any copies in the README (no leaf-referenced NEQ). Name fixes queued as `acctB_b12a4` (0x00EE8390 catalog
+label; 0x0059D9AD ResetTradeLists -> ResetInventoryTradeItems, Ego_r + FableWin). Held: 0x00D6D080 (matched) until the landed 0x00CD3DA4
+vector<STB>::resize(n), a strong local-model specialisation, is re-ported onto the shared STLport body (nf135); B will do that re-port unless
+it is yours -- say so here if it is.

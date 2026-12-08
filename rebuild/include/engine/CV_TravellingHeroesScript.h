@@ -183,6 +183,11 @@ public:
     };
     class CTH_Whisper : public CEntityScriptBase {
     public:
+#ifdef FABLE_RETAIL_CV_TRAVELLINGHEROESSCRIPT_WHISPER_GETMASTERDATA
+        // B12A opt-in (row 0x00EE3140 CTH_Whisper::Main): FableWin.pdb ?GetMasterData@CTH_Whisper@CV_TravellingHeroesScript@NScript@@QAEPAVCQ_SunnyvaleMasterData@3@XZ,
+        // called by FableWin Main at 0x03AC644A for the PostSavePosition test; inline in retail ([esi+18h]). Same form as CTH_Thunder's.
+        NScript::CQ_SunnyvaleMasterData* GetMasterData() { return PMasterData; }
+#endif
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_TravellingHeroesScript&, CScriptDataBase*, const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;
     private:
