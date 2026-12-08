@@ -1,0 +1,2 @@
+ppcheck same 00dd03d0.cpp
+ppcheck same 00dd03d0_test.cpp

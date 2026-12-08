@@ -11253,3 +11253,9 @@ line	tag	address	correct_symbol	status	other_spellings
 14392	acctB_b12b7	007720d0	?Drift@@YIMMMM@Z	closed	
 14393	acctB_b12b8	0048e0a2	?DrawBox@CSubtitleRenderer@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z	closed	
 14396	acctB_b12a7	006bb2f0	?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z	closed	
+14399	acctB_b12ab8	00ac7fc0	?HasPairContraction@COptimisedVertex@QuadricOptimiserInternals@@QBE_NK@Z	closed	
+14400	acctB_b12ab8	00ad4a00	??1CIndexList@QuadricOptimiserInternals@@QAE@XZ	closed	
+14401	acctB_b12ab8	00ad3900	?Clear@CIndexList@QuadricOptimiserInternals@@QAEXXZ	partial	OnKill
+14402	acctB_b12ab8	00ad1fc0	??4CContractionReference@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z	partial	??4CContractionReference || ??4CContractionReference@QuadricOptimiserInternals@X_00aca450@@QAEAAU012@ABU012@@Z
+14403	acctB_b12ab8	00ad64c0	??A?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEAAVCContractionReference@QuadricOptimiserInternals@@ABK@Z	partial	??A?$map@IUCContractionReference@QuadricOptimiserInternals@X_00aca450@@@std@X_00aca450@@QAEAAUCContractionReference@QuadricOptimiserInternals@2@ABI@Z || ??A?$map@KVCContractionReference
+14404	acctB_b12ab8	00ac6f50	?RemapIndex@COptimisedFace@QuadricOptimiserInternals@@QAEXKK@Z	closed	

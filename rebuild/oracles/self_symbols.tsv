@@ -29609,3 +29609,6 @@ address	symbol	status	leaf_given
 00582944	?OnCreate@CTCInventory@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCInventory@@UAEXXZ
 004e1566	?GetInterfaceType@CTCIdleScheduler@@UBE?AW4ETCInterfaceType@@XZ	MATCH	?GetInterfaceType@CTCIdleScheduler@@UBE?AW4ETCInterfaceType@@XZ
 00c28fc0	??$fill@PAPAVCHeader@PKCHandleBasedMemoryPool@@PAV12@@std@@YIXPAPAVCHeader@PKCHandleBasedMemoryPool@@0ABQAV12@@Z	MATCH	??$fill@PAPAVCHeader@PKCHandleBasedMemoryPool@@PAV12@@std@@YIXPAPAVCHeader@PKCHandleBasedMemoryPool@@0ABQAV12@@Z
+00dd03d0	?ProcessGameRulesEvil@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ	RELOCATION_MATCH	?ProcessGameRulesEvil@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
+00dd0f60	?ProcessGameRulesGood@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ	RELOCATION_MATCH	?ProcessGameRulesGood@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
+00dfcc10	?WatchForTradersFreed@CQ_TraderConflictGoodScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForTradersFreed@CQ_TraderConflictGoodScript@NScript@@QAEXXZ

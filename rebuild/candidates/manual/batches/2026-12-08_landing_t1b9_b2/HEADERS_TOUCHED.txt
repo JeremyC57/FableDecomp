@@ -1,0 +1,2 @@
+none: no header changed (both methods already declared at HEAD; overlay $A/HEADERS empty).
+ppcheck same for both sources and tests (logs/PPCHECK.txt)

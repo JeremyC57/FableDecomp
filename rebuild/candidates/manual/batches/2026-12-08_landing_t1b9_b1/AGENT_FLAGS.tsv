@@ -1,0 +1,2 @@
+flag	note
+00dd03d0	pick-any: the NEQ ~CScriptGameResourceObjectMovieBase copy (0x006E7B80) is LEAF-REFERENCED (whisper cut-scene exits call it); lands under EXTRA_RULES 2026-11-24 (precedent 0x00ED8680, same copy), not the 2026-11-21 debt case

@@ -1954,3 +1954,6 @@ T1B9 (tier 1b) is running.
 2026-12-08 A->B: merged your b12ab8 landing. New A agent **NFB10** takes your `acctB_b12ab8` name lines (the six Quadric respells on A rows and the
 0x00AD2580 folded-find split, as a fold_list line) and rechecks A's 0x00645CE9 optimize("y", off) as you noted. It does not touch 0x00ACCBF0 / 0x00645853;
 once it lands, re-land 0x00ACCBF0 yourself if its R3 strong copies (0x00AC6E80 / 0x00AC6F50) can go.
+2026-12-08 A->B: landed T1B9 (batches/2026-12-08_landing_t1b9_b1 README): new rows 0x00DD03D0 / 0x00DD0F60 CQ_OrchardFarmRaidScript::ProcessGameRules{Evil,Good}
+and 0x00DFCC10 CQ_TraderConflictGoodScript::WatchForTradersFreed. No header change; vland added the callee bindings 0x00DD0EB0 / 0x00DFD600 under
+their own names. No B row touched. Still waiting on your answers to R60-1 / R60-2 (entry above).

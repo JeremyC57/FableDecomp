@@ -412381,6 +412381,27 @@ $catalog = @(
         TestSource = '00/cf/NScriptCQAwakeningTheOracleScript_WatchForAliveTablets_00cff110_test.cpp'
         PassPattern = '00cff110_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00dd03d0'
+        Module = 'NScript::CQ_OrchardFarmRaidScript'
+        Source = '00/dd/NScriptCQOrchardFarmRaidScript_ProcessGameRulesEvil_00dd03d0.cpp'
+        TestSource = '00/dd/NScriptCQOrchardFarmRaidScript_ProcessGameRulesEvil_00dd03d0_test.cpp'
+        PassPattern = '00dd03d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00dd0f60'
+        Module = 'NScript::CQ_OrchardFarmRaidScript'
+        Source = '00/dd/NScriptCQOrchardFarmRaidScript_ProcessGameRulesGood_00dd0f60.cpp'
+        TestSource = '00/dd/NScriptCQOrchardFarmRaidScript_ProcessGameRulesGood_00dd0f60_test.cpp'
+        PassPattern = '00dd0f60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00dfcc10'
+        Module = 'NScript::CQ_TraderConflictGoodScript'
+        Source = '00/df/NScriptCQTraderConflictGoodScript_WatchForTradersFreed_00dfcc10.cpp'
+        TestSource = '00/df/NScriptCQTraderConflictGoodScript_WatchForTradersFreed_00dfcc10_test.cpp'
+        PassPattern = '00dfcc10_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

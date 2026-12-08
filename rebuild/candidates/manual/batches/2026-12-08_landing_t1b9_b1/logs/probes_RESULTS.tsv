@@ -1,0 +1,27 @@
+probe	change	leaf (v 2777)	note
+v1	natural form: plain for(;;) with terminate checks before the loop and at its foot; implicit map ctor/dtor	2763 DIFF	map ctor expanded in the whisper block; outro SGRO ctors x2 / movie ctor / movie dtor called; whisper-block normal-exit ~MovieBase expanded
+v2/v5	v1 + map ctor / dtor declared only (template<> specialisations, as landed 0x00DCFA60)	2729 DIFF	map fixed; outro ctors / dtor still called; whisper normal-exit ~MovieBase expanded
+v3	v2 + outro moved after the loop (`if (MissionSucceeded) break;`)	2754 DIFF	same inline split, frame changes
+v4	v2 + inline_depth(0) at the whisper scope's closing brace	2729 DIFF	also calls ~CWideScreenMagicPauseEntities (retail expands it); outro still called
+v6	v5 + /Og- /d2vol10 + pragma optimize g (budget inliner)	3062 DIFF	wrong inliner: the sibling 0x00DCFA60 of the same retail TU matched under the heuristic one
+v7	v5 + generated loop `for (;; Game->NewScriptFrame()) { if (IsActiveThreadTerminating()) return; ... }`	2793 DIFF	outro now expanded as retail; only the whisper normal-exit ~MovieBase still expanded; flag stores swapped
+v8	v7 + WhisperInCutscene stored before WhisperSpawned	2793 DIFF	store order fixed
+v8a	v8 + tutorial wait loop in FOR form `if (false) {} else for (; !Msg...; )`	2793 DIFF	no change
+v8b	v8 + `if (false) {} else` before `if (!ShownCombatFlourishTutorial)`	2793 DIFF	no change
+v9	v8 + TRetVoid `return _Fail_Val.Return();` form	2793 DIFF	no change
+v10	v8 + tutorial wait as `for (;; NewScriptFrame()) { check; if (Msg) break; }`	2800 DIFF	worse
+v11	v8 + `else if (!fromFront)` complementary arm (bool local)	2793 DIFF	no change
+v12	v8 + pause object in a nested scope + inline_depth(0) at the whisper scope's closing brace	2777 EQ	inline device; not used (a plain shape below matches)
+v13	v12 without the pragma	2793 DIFF	the nested scope alone does nothing
+v14	v8 + endless loop in the generated FOR form `if (false) {} else for (;; Game->NewScriptFrame())`	2777 EQ	plain C++: the form landed
+v15	v8 + `if (CrateCount == 0) if (!WhisperSpawned)`	2793 DIFF	no change
+v16	v8 + `if (ShownCombatFlourishTutorial) {} else {`	2793 DIFF	no change
+v17	v14 + FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA + FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY	2777 EQ	pick-any NEQ 5 -> 2 (ReleaseData<STB>, _M_erase, ~pair now EQ / gone)
+p1	v17 + FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY	2777 EQ	clear copy gone but a NEQ ~map copy (0x00CDBFB0, 5 B) appears: not better
+p2	v17 + FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR	2761 DIFF	copy-free ~MovieBase moves the leaf (outro dtor called)
+p3	v17 without the declared-only ~CCountedPointer<MovieBase>	2761 DIFF	moves the leaf
+p4	v17 + FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE	2793 DIFF	moves the leaf, 3 NEQ copies
+p5	v17 without the cached `game` local for the distance test	2777 EQ	used (fewer inferred statements)
+p6	p5 with the comparison written `back < front`	2777 DIFF @0x46f	operand order: front first, as retail
+p7	v17/p5 + FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY + FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY (row-local ~map specialisation dropped)	2777 EQ	clear copy gone, no ~map copy: only ~MovieBase NEQ. ADOPTED (the graded row)
+p8	p7 + NF343's M (declared-only ~CCountedPointer<MovieBase> made inline + its body at row end)	2761 DIFF	~MovieBase copy EQ, leaf moves (outro expansion changes)

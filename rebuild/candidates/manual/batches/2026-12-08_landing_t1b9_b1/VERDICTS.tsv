@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00dd03d0	NScript::CQ_OrchardFarmRaidScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS; plain C++ (no inline device, no flags; generated FOR guard on the endless loop); one pick-any debt copy, leaf-referenced ~MovieBase 0x006E7B80, symeq to landed HEAD copies (2026-11-24, all four conditions)	none (method already declared in engine/CQ_OrchardFarmRaidScript.h)

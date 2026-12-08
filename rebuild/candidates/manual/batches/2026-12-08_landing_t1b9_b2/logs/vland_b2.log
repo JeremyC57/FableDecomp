@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00dd0f60   RELOCATION_MATCH PASS   ProcessGameRulesGood
+00dfcc10   RELOCATION_MATCH PASS   WatchForTradersFreed
+
+WINS: 2
+  00dd0f60 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::?ProcessGameRulesGood@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
+  00dfcc10 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::?WatchForTradersFreed@CQ_TraderConflictGoodScript@NScript@@QAEXXZ
+
+LANDED 2 wins into src/compiled + tests + catalog + oracle
+  NScriptCQOrchardFarmRaidScript_ProcessGameRulesGood_00dd0f60
+  NScriptCQTraderConflictGoodScript_WatchForTradersFreed_00dfcc10
