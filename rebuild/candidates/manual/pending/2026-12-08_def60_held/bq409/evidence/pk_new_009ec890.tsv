@@ -1,0 +1,20 @@
+# leaf ?RunScript@CConsole@@QAEXABVCWideString@@@Z  source_a=yes  
+EQ	EQ	00415c30	b,c	pickany	30	30	n	n	??0CDiskFileWin32@@QAE@XZ
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??_GCDiskFileWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?_Destroy@std@@YAXPAD0@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0CParsedItem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CParsedItem@@QAE@XZ
+NEQ	NEQ	004046b0	b	pickany	5	62	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$CArray@D@@QAEAADI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@D@@AAEPADXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@DV?$allocator@D@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@DV?$allocator@D@std@@@std@@QAEAADXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@D@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@D@std@@QAEXPADI@Z
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetAsCArray@?$CArray@D@@QAEPADXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@D@@QAE@XZ

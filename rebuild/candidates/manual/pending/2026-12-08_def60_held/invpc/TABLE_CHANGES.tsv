@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?GetItemsListUIComponentPC@CTCInventory@@QAEPAUCComponent@@PAU2@@Z	00590f0b	00591e5e	local-model spelling; 0x00591E5E now calls the PDB spelling (Ego_r.pdb + FableWin.pdb ?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z); its only witness
+add	?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z	00590f0b	00591e5e	the PDB spelling (Ego_r.pdb 0x005FEF40, FableWin.pdb 0x02142E25) of the 0x00591E5E callee; 0x00590F0B itself is account B's unlanded row (UNMATCHED_ROWS, untouched; R60-2)

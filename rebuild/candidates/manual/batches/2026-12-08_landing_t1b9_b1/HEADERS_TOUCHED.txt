@@ -1,0 +1,2 @@
+none: no header changed (ProcessGameRulesEvil is already declared in engine/CQ_OrchardFarmRaidScript.h at HEAD; overlay $A/HEADERS empty).
+ppcheck same 00dd03d0.cpp / 00dd03d0_test.cpp (logs/PPCHECK.txt)

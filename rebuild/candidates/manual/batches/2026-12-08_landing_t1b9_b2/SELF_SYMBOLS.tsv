@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+00dd0f60	?ProcessGameRulesGood@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ	RELOCATION_MATCH	?ProcessGameRulesGood@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
+00dfcc10	?WatchForTradersFreed@CQ_TraderConflictGoodScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForTradersFreed@CQ_TraderConflictGoodScript@NScript@@QAEXXZ

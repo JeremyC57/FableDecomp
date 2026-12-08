@@ -7,4 +7,8 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01213470, oracle length 9 bytes.
 // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
 //        behaviour test PASS under the Linux lane (Wine + cl 13.10.3077).
+// Flags: /EHsc /Gr /MD
+// Toolset: rtm-vs2003 (the parent's: the genuine VS .NET 2003 <vector>; the lane default's WinDDK <vector> has no _Xlen). DEF60 run c298: the
+//   parent moved onto libpk/PKCHandleBasedMemoryPool.h's Dinkumware view; this funclet row takes the parent's flags and toolset, as the twin
+//   0x01213450 / 0x01213459 rows of 0x00C28DC0 do.
 #include "../src/compiled/00/c2/stdvector_Xlen_00c28e50.cpp"

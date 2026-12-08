@@ -90674,9 +90674,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c28fc0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/c2/global_fillENavigatorTypeENavigatorType_00c28fc0.cpp'
         TestSource = '00/c2/global_fillENavigatorTypeENavigatorType_00c28fc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr'
         PassPattern = 'PASS_00c28fc0'
     }
     [pscustomobject]@{
@@ -305936,7 +305937,8 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/c2/stdvector_Xlen_00c28e50.cpp'
         TestSource = '00/c2/stdvector_Xlen_00c28e50_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c28e50_TEST PASS'
     }
     [pscustomobject]@{
@@ -378075,7 +378077,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01213470_01213470.cpp'
         TestSource = '01/21/global_Unwind01213470_01213470_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '01213470_TEST PASS'
     }
     [pscustomobject]@{
@@ -378083,7 +378086,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01213479_01213479.cpp'
         TestSource = '01/21/global_Unwind01213479_01213479_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '01213479_TEST PASS'
     }
     [pscustomobject]@{
@@ -412392,6 +412396,27 @@ $catalog = @(
         Source = '00/40/CUserProfileManager_ApplyVideoValues_0040a7f0.cpp'
         TestSource = '00/40/CUserProfileManager_ApplyVideoValues_0040a7f0_test.cpp'
         PassPattern = '0040a7f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00dd03d0'
+        Module = 'NScript::CQ_OrchardFarmRaidScript'
+        Source = '00/dd/NScriptCQOrchardFarmRaidScript_ProcessGameRulesEvil_00dd03d0.cpp'
+        TestSource = '00/dd/NScriptCQOrchardFarmRaidScript_ProcessGameRulesEvil_00dd03d0_test.cpp'
+        PassPattern = '00dd03d0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00dd0f60'
+        Module = 'NScript::CQ_OrchardFarmRaidScript'
+        Source = '00/dd/NScriptCQOrchardFarmRaidScript_ProcessGameRulesGood_00dd0f60.cpp'
+        TestSource = '00/dd/NScriptCQOrchardFarmRaidScript_ProcessGameRulesGood_00dd0f60_test.cpp'
+        PassPattern = '00dd0f60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00dfcc10'
+        Module = 'NScript::CQ_TraderConflictGoodScript'
+        Source = '00/df/NScriptCQTraderConflictGoodScript_WatchForTradersFreed_00dfcc10.cpp'
+        TestSource = '00/df/NScriptCQTraderConflictGoodScript_WatchForTradersFreed_00dfcc10_test.cpp'
+        PassPattern = '00dfcc10_TEST PASS'
     }
 )
 

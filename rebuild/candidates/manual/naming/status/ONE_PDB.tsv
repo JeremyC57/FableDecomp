@@ -4525,7 +4525,7 @@ address	set	witnessed_by_other_row	symbol
 00ad5ed0	fablewin	y	?DeleteData@?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@SIXPAX@Z
 00ad6610	fablewin	n	??0?$multimap@MV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@U?$less@M@std@@V?$allocator@U?$pair@$$CBMV?$CCountedPointer@VCVertexPairContraction@QuadricOptimiserInternals@@@@@std@@@3@@std@@QAE@XZ
 00ad7050	fablewin	y	??4COptimisedVertex@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z
-00ad71b0	fablewin	n	?Kill@COptimisedVertex@QuadricOptimiserInternals@@QAEXXZ
+00ad71b0	fablewin	y	?Kill@COptimisedVertex@QuadricOptimiserInternals@@QAEXXZ
 00ad72c0	fablewin	n	??0?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAE@XZ
 00ad79c0	fablewin	n	??_GCOptimisedVertex@QuadricOptimiserInternals@@QAEPAXI@Z
 00ad8720	fablewin	n	?push_back@?$CArray@VCOptimisedSubMesh@QuadricOptimiserInternals@@@@QAEXABVCOptimisedSubMesh@QuadricOptimiserInternals@@@Z

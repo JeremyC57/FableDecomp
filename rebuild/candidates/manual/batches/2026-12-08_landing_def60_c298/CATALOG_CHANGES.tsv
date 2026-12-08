@@ -1,0 +1,5 @@
+address	CompilerFlags	Compiler	Module	note
+00c28e50	/O2 /Oy /W3 /EHsc /Gr /MD	rtm-vs2003	(unchanged)	the twin 0x00C28DC0's entry; was '/O2 /Oy /W3 /EHsc', no Compiler
+00c28fc0	/O2 /Oy /W3 /EHsc /Gr	(none)	std	the twin 0x00C28FA0's entry; was no CompilerFlags, Module '_global'
+01213470	/O2 /Oy /W3 /EHsc /Gr /MD	rtm-vs2003	(unchanged)	funclet of 0x00C28E50: the parent's flags and toolset (the twin 0x01213450 / 0x01213459 entries); was '/O2 /Oy /W3 /EHsc'
+01213479	/O2 /Oy /W3 /EHsc /Gr /MD	rtm-vs2003	(unchanged)	funclet of 0x00C28E50: the parent's flags and toolset (the twin 0x01213450 / 0x01213459 entries); was '/O2 /Oy /W3 /EHsc'

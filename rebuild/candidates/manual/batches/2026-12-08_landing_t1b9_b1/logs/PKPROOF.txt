@@ -1,0 +1,11 @@
+pk_all:      13 EQ       1 NEQ      11 NOADDR 
+pvr: EQ 11 NEQ 1
+  NEQ 006e7b80 25 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ [LEAF-REFERENCED]
+     7e8ec4a9cd4b insns=8 00dd03d0.obj
+     7e8ec4a9cd4b insns=8 00d321c0.obj
+     7e8ec4a9cd4b insns=8 00d32630.obj
+     7e8ec4a9cd4b insns=8 00d62480.obj
+     nosym        insns=0 00d647f0.obj
+     7e8ec4a9cd4b insns=8 00d6d670.obj
+     7e8ec4a9cd4b insns=8 00d8bcd0.obj
+  pk NEQ 006e7b80	??1CScriptGameResourceObjectMovieBase@@UAE@XZ

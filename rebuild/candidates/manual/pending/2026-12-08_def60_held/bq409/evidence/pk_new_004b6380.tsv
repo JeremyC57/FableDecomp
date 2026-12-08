@@ -1,0 +1,18 @@
+# leaf ?LoadGameState@CQuestManager@@QAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	?IsValidPosition@CMemoryDataInputStream@@SA_N_J@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CMemoryDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadLong@CMemoryDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?_Destroy@std@@YAXPAD0@Z
+NEQ	NEQ	004046b0	b	pickany	5	62	n	n	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$CArray@D@@QAEAADI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@D@@AAEPADXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@DV?$allocator@D@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@DV?$allocator@D@std@@@std@@QAEAADXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@D@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@D@std@@QAEXPADI@Z
+EQ	EQ	004047a0	b	pickany	35	35	n	n	??1CStringParser@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetAsCArray@?$CArray@D@@QAEPADXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@D@@QAE@XZ

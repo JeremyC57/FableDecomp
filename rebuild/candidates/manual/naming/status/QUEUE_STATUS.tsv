@@ -5226,7 +5226,7 @@ line	tag	address	correct_symbol	status	other_spellings
 7154	land1011y	005bc6ed	?CaptureBackBufferToTexture@CTCInventoryBase@NInventory@@QAEXXZ	partial	?PrepareScreen@CTCInventoryExperience@@QAEXXZ || ?PrepareScreen@CTCInventoryTrade@@QAEXXZ || ?ResetOpenState@CTCInventoryBase@@QAEXXZ || @Dest_val_pair_music@8
 7155	land1011y	00589402	?GetStyleCardsListUIComponentPC@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z	closed	
 7156	land1011y	0058a724	?ConstructStyleCardsScreen@CTCInventory@@QAEXJJJPAVCComponent@NUISystem@@@Z	closed	
-7157	land1011z	005bdd39	?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z	partial	?GlobalUpdate@CTCInventoryBase@NInventory@@QAEX_N@Z || GlobalUpdate
+7157	land1011z	005bdd39	?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z	partial	GlobalUpdate
 7158	land1011z	0070e8b0	?Update@CAnimateThing@@QAEXABVCAnimateThingUpdate@@@Z	partial	?UpdateFrameLogic@CAnimateThing@@QAEXABUCAnimFrameTime@@@Z || ?UpdateFrameLogic@CAnimateThing@@QAEXABUCAnimFrameUpdate@@@Z
 7159	land1011z	0070c050	?Init@CAnimInit@@QAEXEKJW4EAnimUpdateMode@@_NKJ@Z	closed	
 7160	land1011z	005dc340	?GetAnim@CAnimationSet@@QBEABVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z	partial	?GetAnimation@CAnimationSet@@QBEPBVCAnimationEntry@@ABVCCharString@@JABVCAnimFilterBase@@@Z
@@ -7848,7 +7848,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9954	land1115gb	0050f410	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@ABV0@@Z	partial	??0?$CIntelligentPointer@
 9955	land1115gb	0054ef00	?Draw@CText@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z	closed	
 9956	land1115gb	0058771c	?ResetPrimitiveHandles@CTCInventory@@QAEXXZ	closed	
-9957	land1115gb	005907a6	?ConstructScreen@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z	no_binding	
+9957	land1115gb	005907a6	?ConstructScreen@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z	closed	
 9958	land1115gb	0059db82	?RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade@@AAE?AU?$pair@KK@std@@PAVCComponent@NUISystem@@AAV?$map@PAVCComponent@NUISystem@@PAVCList@2@U?$less@PAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@5@@3@@Z	partial	RefreshEntriesAmountsAndAvailabilities@CTCInventoryTrade
 9959	land1115gb	005b12f4	??0?$pair@VCWideString@@J@std@@QAE@ABU01@@Z	closed	
 9960	land1115gb	005b1a43	??$_M_find@PAVCComponent@NUISystem@@@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@1@ABQAVCComponent@NUISystem@@@Z	partial	?_M_find@?$_Rb_tree@PAVCComponent@NUISystem@@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@U?$_Select1st@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@U?$less@PAVCComponent@NUISystem@@@4@V?$allocator@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@4@@std@@ABEPAU?$_Rb_tree_node@U?$pair@QAVCComponent@NUISystem@@PAVCList@2@@std@@@2@ABQAVCComponent@NUISystem@@@Z
@@ -10483,7 +10483,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13319	land1123nf288	00582027	?GetQuickAccessNextFreeSlot@CTCInventory@@QBEJJ@Z	partial	?GetQuickAccessNextFreeSlot@CTCInventory@@QAEJJ@Z
 13320	land1123nf288	0055fb80	?UpdateTransaction@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@XZ	partial	?UpdateTransaction@CTCHeroOnlineScoreboard@@QAE?AW4ENetworkSuccess@1@XZ || UpdateTransaction
 13321	land1123nf288	005fbd20	?TeleportHeroToTeleporter@CTCInventoryMap@@QBEXAAVCThing@@@Z	partial	?TeleportHeroToTeleporter@CTCInventoryMap@@QAEXPAVCThing@@@Z
-13322	land1123nf288	005bdd39	?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z	partial	?GlobalUpdate@CTCInventoryBase@NInventory@@QAEX_N@Z || GlobalUpdate
+13322	land1123nf288	005bdd39	?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z	partial	GlobalUpdate
 13323	land1123nf288	006d5260	?CullNullFollowers@CTCFollowed@@IAEXXZ	closed	
 13324	land1123nf288	00744830	?IsPlayerExtendedLineOfSight@CTCPerceiveThing@@QBE_NXZ	closed	
 13325	land1123nf288	007280c0	?UpdateMorphSet@CTCRandomAppearanceMorph@@AAEXXZ	closed	
@@ -11253,3 +11253,9 @@ line	tag	address	correct_symbol	status	other_spellings
 14392	acctB_b12b7	007720d0	?Drift@@YIMMMM@Z	closed	
 14393	acctB_b12b8	0048e0a2	?DrawBox@CSubtitleRenderer@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z	closed	
 14396	acctB_b12a7	006bb2f0	?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z	closed	
+14399	acctB_b12ab8	00ac7fc0	?HasPairContraction@COptimisedVertex@QuadricOptimiserInternals@@QBE_NK@Z	closed	
+14400	acctB_b12ab8	00ad4a00	??1CIndexList@QuadricOptimiserInternals@@QAE@XZ	closed	
+14401	acctB_b12ab8	00ad3900	?Clear@CIndexList@QuadricOptimiserInternals@@QAEXXZ	partial	OnKill
+14402	acctB_b12ab8	00ad1fc0	??4CContractionReference@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z	partial	??4CContractionReference || ??4CContractionReference@QuadricOptimiserInternals@X_00aca450@@QAEAAU012@ABU012@@Z
+14403	acctB_b12ab8	00ad64c0	??A?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEAAVCContractionReference@QuadricOptimiserInternals@@ABK@Z	partial	??A?$map@IUCContractionReference@QuadricOptimiserInternals@X_00aca450@@@std@X_00aca450@@QAEAAUCContractionReference@QuadricOptimiserInternals@2@ABI@Z || ??A?$map@KVCContractionReference
+14404	acctB_b12ab8	00ac6f50	?RemapIndex@COptimisedFace@QuadricOptimiserInternals@@QAEXKK@Z	closed	

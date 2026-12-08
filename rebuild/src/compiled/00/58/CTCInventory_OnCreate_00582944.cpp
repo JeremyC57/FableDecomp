@@ -1,5 +1,10 @@
 // CTCInventory::OnCreate() -- registers the inventory screen with the GUI manager, resolves its inventory def from the thing's CInventory sub-def, runs the base OnCreate and leaves quick-access assignment off
-// Leaf: ?OnCreate@CTCInventory@@QAEXXZ
+// Leaf: ?OnCreate@CTCInventory@@UAEXXZ
+// Name (DEF60 2026-12-08, run inv; was ?OnCreate@CTCInventory@@QAEXXZ): Ego_r.pdb and FableWin.pdb ?OnCreate@CTCInventory@@UAEXXZ (public virtual, the
+//   CTCBase slot-4 override; the landed constructor 0x00590D32 emits it in vftable slot 4). Name-only: the local model's OnCreate is declared
+//   virtual; the bytes are unchanged. Not yet on engine/CTCInventory.h: retail's last sub-def release has no null test (`dec [edi+4] ; jne`
+//   0x005829BD), which no engine/CDefPointer.h release form gave in a synthetic probe
+//   (a local pointer class; the row itself was not compiled on the shared header, and 0x0066BC10's GETSUBDEF_NOINLINE device was not tried) (DEBT D60-6).
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
 //   CTBaseSingletonNoDefaultAlloc<CPlayerGui>::PClass, read through the inline static accessor Get() (name-only: the bytes are unchanged).
@@ -106,7 +111,7 @@ class CTCInventory : public CTCInventoryBase, public NHeroInformationScreens::CB
     bool          QuickAccessAssignPending;          // +0x1CE
 
     void SetQuickAccessAssign(bool assign);          // 0x00581A14
-    void OnCreate();
+    virtual void OnCreate();                         // slot 4 (CTCBase::OnCreate override)
 };
 
 void CTCInventory::OnCreate()

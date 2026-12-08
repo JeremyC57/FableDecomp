@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00dd03d0   RELOCATION_MATCH PASS   ProcessGameRulesEvil
+
+WINS: 1
+  00dd03d0 RELOCATION_MATCH NScript::CQ_OrchardFarmRaidScript::?ProcessGameRulesEvil@CQ_OrchardFarmRaidScript@NScript@@QAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NScriptCQOrchardFarmRaidScript_ProcessGameRulesEvil_00dd03d0

@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?ConstructScreen@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z	005907a6	00590d32	the def58_ca held derived slot line (HP26 slot witness: ??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@ slot 77 emitted by landed row 00590d32), now self after this run's respell; witness outside the run
+add	?GlobalUpdate@CTCInventory@@UAEX_N@Z	00591e8c	00590d32	the def58_ca held derived slot line (HP26 slot witness: ??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@ slot 26 emitted by landed row 00590d32), now self after this run's respell; witness outside the run
+add	?OnCreate@CTCInventory@@UAEXXZ	00582944	00590d32	the def58_ca held derived slot line (HP26 slot witness: ??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@ slot 4 emitted by landed row 00590d32), now self after this run's respell; witness outside the run. def57_tc's duplicate held line (same symbol and target, witness 00589c55) is not repeated: one line per (symbol, target)

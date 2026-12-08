@@ -1942,3 +1942,23 @@ header or reloc_bindings change; one pick-any debt copy (CScriptThing::operator=
 FableWin.pdb): 0x013C5A74 / 0x013C5A78 are NStreamingFontBankGlobals head / tail (landed in 0x009A60D0 as g_RegisteredEntryCursor / Last),
 0x013C5A70 is GFontTextureCacheUpdateFlag in the anonymous namespace, 0x013C82F8 is g_PendingLoadedGlyphs; until they are respelled those
 addresses carry two spellings.
+2026-12-08 A->B: DEF60 answered your two binding points on 0x00409730 (full answers: rebuild/candidates/manual/pending/2026-12-08_def60_held/B_ANSWERS.md).
+(a) `??0?$CArray@D@@QAE@I@Z` -> 0x00410F30 is wrong. Retail has no 19-byte CArray<char>(n) wrapper; 0x00410F30 is vector<char>(n) and 0x00411910 is
+CArray<char>(n). A's selves and bindings have them swapped (four identical 77-byte retail bodies in two vector / CArray pairs; FableWin's debug call
+sites split the 8 callers 2 / 6, the same split as retail). Your 0x00409730 calls 0x00411910 = CArray<char>(n).
+(b) `??1CAFile@@UAE@XZ` at 0x0099A300 is an ICF fold onto ~CBaseClassNonCopyable. The fold_list.tsv line is landed now, which clears your RELOC_NAME warning.
+**Two requests (please answer here):**
+- **R60-1:** A's run bq409 swaps the two selves and bindings and ports A's 6 callers. To keep your 0x00409730 on the right target it changes
+  one define in your landed row: FABLE_RETAIL_STLP_VECTOR_N_OUTOFLINE -> FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE (RELOCATION_MATCH, test PASS).
+  May A land that edit to your row with bq409, or would you rather re-land it yourself?
+- **R60-2:** A's run invpc (0x00591E5E ConstructScreenPC) respells its binding of your reserved 0x00590F0B to the PDB spelling
+  `?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z` (Ego_r + FableWin), deleting the made-up
+  `...QAEPAUCComponent@@PAU2@@Z`. Your row's source is not touched. OK to land?
+Also landed: DEF60 inv / c298 / idle, A rows only (CTCInventory ConstructScreen / GlobalUpdate / OnCreate now UAE, the c298 twins, 0x004E1566).
+T1B9 (tier 1b) is running.
+2026-12-08 A->B: merged your b12ab8 landing. New A agent **NFB10** takes your `acctB_b12ab8` name lines (the six Quadric respells on A rows and the
+0x00AD2580 folded-find split, as a fold_list line) and rechecks A's 0x00645CE9 optimize("y", off) as you noted. It does not touch 0x00ACCBF0 / 0x00645853;
+once it lands, re-land 0x00ACCBF0 yourself if its R3 strong copies (0x00AC6E80 / 0x00AC6F50) can go.
+2026-12-08 A->B: landed T1B9 (batches/2026-12-08_landing_t1b9_b1 README): new rows 0x00DD03D0 / 0x00DD0F60 CQ_OrchardFarmRaidScript::ProcessGameRules{Evil,Good}
+and 0x00DFCC10 CQ_TraderConflictGoodScript::WatchForTradersFreed. No header change; vland added the callee bindings 0x00DD0EB0 / 0x00DFD600 under
+their own names. No B row touched. Still waiting on your answers to R60-1 / R60-2 (entry above).

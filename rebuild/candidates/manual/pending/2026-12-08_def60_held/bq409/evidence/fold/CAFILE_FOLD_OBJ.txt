@@ -1,0 +1,10 @@
+  00000000 <??1CBaseClassNonCopyable@@MAE@XZ>:
+     0:	c7 01 00 00 00 00    	mov    DWORD PTR [ecx],0x0
+  			2: dir32	??_7CBaseClass@@6B@
+     6:	c3                   	ret
+  
+  00000000 <??1CAFile@@UAE@XZ>:
+     0:	c7 01 00 00 00 00    	mov    DWORD PTR [ecx],0x0
+  			2: dir32	??_7CBaseClass@@6B@
+     6:	c3                   	ret
+  

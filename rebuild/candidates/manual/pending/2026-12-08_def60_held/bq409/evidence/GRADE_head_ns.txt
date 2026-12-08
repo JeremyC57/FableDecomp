@@ -1,0 +1,41 @@
+addr       parity           behav  name
+00410f30   RELOCATION_MATCH PASS   vector
+00411910   RELOCATION_MATCH PASS   vector
+004a0d90   WARN RELOC_CONFLICT: ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z -> 00410f30 here, 00411910 in landed 009ec890
+004a0d90   RELOCATION_MATCH PASS   LoadQuestsFromFile
+00507c30   WARN RELOC_NAME: ??0?$CArray@D@@QAE@I@Z -> 00410f30 labelled 'std::vector<signed char, std::allocator<signed char>>::vector'
+00507c30   RELOCATION_MATCH PASS   LoadFromFile
+004b6380   WARN SHARED_HEADER_AVAILABLE CDataInputStream (engine/CDataInputStream.h)
+004b6380   WARN SHARED_HEADER_AVAILABLE CMemoryDataInputStream (engine/CMemoryDataInputStream.h)
+004b6380   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+004b6380   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004b6380   WARN SHARED_HEADER_AVAILABLE CQuestManager (engine/CQuestManager.h)
+004b6380   WARN RELOC_NAME: ??0CByteArray@N_00411910@@QAE@K@Z -> 00411910 labelled 'std::vector<char, std::allocator<char>>::vector'
+004b6380   RELOCATION_MATCH PASS   LoadGameState
+00996390   RELOCATION_MATCH PASS   ReadPresizedString
+009a8840   RELOCATION_MATCH PASS   OpenRetailBank
+009ec890   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+009ec890   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+009ec890   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+009ec890   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+009ec890   WARN SHARED_HEADER_AVAILABLE CParsedItem (engine/CParsedItem.h)
+009ec890   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+009ec890   WARN SHARED_HEADER_AVAILABLE CConsole (engine/CConsole.h)
+009ec890   RELOCATION_MATCH PASS   RunScript
+00b41fa0   WARN SHARED_HEADER_AVAILABLE CBankFileAsyncEntry (engine/CBankFileAsyncEntry.h)
+00b41fa0   RELOCATION_MATCH PASS   LoadWaterData
+00409730   WARN RELOC_NAME: ??1CAFile@@UAE@XZ -> 0099a300 labelled 'CBaseClassNonCopyable::~CBaseClassNonCopyable'
+00409730   RELOCATION_MATCH PASS   VerifySignature
+
+WINS: 10
+  00410f30 RELOCATION_MATCH std::vector::??0?$vector@CV?$allocator@C@std@@@std@@QAE@I@Z
+  00411910 RELOCATION_MATCH std::vector::??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+  004a0d90 RELOCATION_MATCH CWorld::?LoadQuestsFromFile@CWorld@@QAEXAAVCAFile@@_N@Z
+  00507c30 RELOCATION_MATCH CWorldMap::?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z
+  004b6380 RELOCATION_MATCH CQuestManager::?LoadGameState@CQuestManager@@QAEXAAVCPersistContext@@@Z
+  00996390 RELOCATION_MATCH CDataInputStream::?ReadPresizedString@CDataInputStream@@QAE?AVCCharString@@XZ
+  009a8840 RELOCATION_MATCH CBankFileManager::?OpenRetailBank@CBankFileManager@@QAEXABVCWideString@@_N@Z
+  009ec890 RELOCATION_MATCH CConsole::?RunScript@CConsole@@QAEXABVCWideString@@@Z
+  00b41fa0 RELOCATION_MATCH CEngineWorldMap::?LoadWaterData@CEngineWorldMap@@AAEXXZ
+  00409730 RELOCATION_MATCH CUserProfileManager::?VerifySignature@CUserProfileManager@@SI_NABVCWideString@@@Z
+EXIT 0

@@ -1,0 +1,7 @@
+address	item	note
+00dd03d0	descriptive local names	crateCounter, whisper, backMarker, frontMarker, seh_hero, seh_whisper, cast, movie (PauseMyEntitiesPlease from the landed 0x00D647F0 macro)
+00dd03d0	inferred shape	the endless loop in the generated FOR form `if (false) {} else for (;; Game->NewScriptFrame())` (byte evidence: per-site inline split, probes v8 / v14)
+00dd03d0	pick-any debt	~MovieBase 0x006E7B80 (leaf-referenced, 2026-11-24) copy symeq to landed (the clear copy removed by MAP/TREE_DTOR_DECL_ONLY); T3_PROPOSED
+00dd0f60	descriptive local names	as 00dd03d0 (crateCounter, whisper, backMarker, frontMarker, seh_hero, seh_whisper, cast, movie)
+00dd0f60	inferred shape	FOR form as b1; the second `if (CrateCount == 0) { if (IsActiveThreadTerminating()) return; }` (retail 0x00DD15D9, no store) and the repeated hero-death check written literally from the bytes
+00dfcc10	descriptive local names	objectiveUpdated, traders

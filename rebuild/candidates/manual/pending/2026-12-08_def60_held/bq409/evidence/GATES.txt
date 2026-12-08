@@ -1,0 +1,47 @@
+relsym: 9 objects, 0 problems, 0 vftables unbound at the retail address
+00410f30 new:       4 NOADDR  head:       4 NOADDR 
+  GAINED 00410f30 ??0?$_STLP_alloc_proxy@PADV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@PAD@Z
+  GAINED 00410f30 ??0?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@IABV?$allocator@D@1@@Z
+  GAINED 00410f30 ?allocate@?$allocator@D@std@@QAEPADI@Z
+  GAINED 00410f30 ?uninitialized_fill_n@std@@YAPADPADIABD@Z
+00411910 new:      16 NOADDR       1 SELF  head:       4 NOADDR 
+  GAINED 00411910 ??$__uninitialized_fill_n@PADID@std@@YAPADPADIABDABU__true_type@0@@Z
+  GAINED 00411910 ??$fill_n@I@std@@YAPADPADIABD@Z
+  GAINED 00411910 ??$uninitialized_fill_n@PADID@std@@YAPADPADIABD@Z
+  GAINED 00411910 ??0?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@PAD@Z
+  GAINED 00411910 ??0?$allocator@D@std@@QAE@ABV01@@Z
+  GAINED 00411910 ??0?$allocator@D@std@@QAE@XZ
+  GAINED 00411910 ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+  GAINED 00411910 ??0__true_type@std@@QAE@XZ
+  GAINED 00411910 ??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ
+  GAINED 00411910 ??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ
+  GAINED 00411910 ??1?$allocator@D@std@@QAE@XZ
+  GAINED 00411910 ??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+  GAINED 00411910 ?_Destroy@std@@YAXPAD0@Z
+  GAINED 00411910 ?allocate@?$allocator@D@std@@QAEPADIPBX@Z
+  GAINED 00411910 ?deallocate@?$allocator@D@std@@QAEXPADI@Z
+  GAINED 00411910 ?fill@std@@YAXPAD0ABD@Z
+00507c30 new:      27 EQ      11 EQ_AMBIG       9 NEQ     141 NOADDR  head:      27 EQ      11 EQ_AMBIG       9 NEQ     142 NOADDR 
+  NEW NEQ 00507c30 ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+  GAINED 00507c30 ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+  GAINED 00507c30 ??A?$vector@DV?$allocator@D@std@@@std@@QAEAADI@Z
+004b6380 new:       1 EQ       1 NEQ      15 NOADDR  head:       1 EQ       1 NEQ       6 NOADDR 
+  GAINED 004b6380 ??1?$CArray@D@@QAE@XZ
+  GAINED 004b6380 ??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ
+  GAINED 004b6380 ??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ
+  GAINED 004b6380 ??1?$allocator@D@std@@QAE@XZ
+  GAINED 004b6380 ??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+  GAINED 004b6380 ??A?$CArray@D@@QAEAADI@Z
+  GAINED 004b6380 ?GetAsCArray@?$CArray@D@@QAEPADXZ
+  GAINED 004b6380 ?GetZeroSizeArray@?$CArray@D@@AAEPADXZ
+  GAINED 004b6380 ?_Destroy@std@@YAXPAD0@Z
+  GAINED 004b6380 ?deallocate@?$allocator@D@std@@QAEXPADI@Z
+  GAINED 004b6380 ?front@?$vector@DV?$allocator@D@std@@@std@@QAEAADXZ
+  GAINED 004b6380 ?size@?$vector@DV?$allocator@D@std@@@std@@QBEIXZ
+00996390 new:      16 NOADDR  head:       1 NEQ      16 NOADDR 
+009a8840 new:      14 EQ       2 NEQ      32 NOADDR  head:      14 EQ       4 NEQ      41 NOADDR 
+009ec890 new:       3 EQ       1 NEQ      15 NOADDR  head:       3 EQ       2 NEQ      15 NOADDR 
+  GAINED 009ec890 ??A?$CArray@D@@QAEAADI@Z
+  GAINED 009ec890 ?front@?$vector@DV?$allocator@D@std@@@std@@QAEAADXZ
+00b41fa0 new:       1 EQ      33 NOADDR  head:       1 EQ       1 NEQ      33 NOADDR 
+00409730 new:       5 EQ      22 NOADDR  head:       5 EQ       1 NEQ      22 NOADDR 

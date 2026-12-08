@@ -1989,3 +1989,7 @@ date	account	item	kind	status	note
 2026-12-08	A	T1B9 batches (tier 1b after T1B8, T1B9_ROWS.tsv, from 0x00DD03D0)	author	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_T1B9.md; NScript / CQ_* / CV_* / CScript* / CWorld / CThing* headers add-only
 2026-12-08	B	0x009A2000	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b10)
 2026-12-08	B	0x0040A7F0	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b10)
+2026-12-08	A	DEF60 runs bq409 inv c298 idle (PRIORITY def60: B binding questions, A CTCInventory / c298 / CTCIdleScheduler debt)	naming	done	agent finished; coordinator lands inv, c298, idle; bq409 + invpc held for B (R60-1 / R60-2)
+2026-12-08	A	NFB10 runs quad find2580 statbar2 (B acctB_b12ab8 Quadric name requests + 0x00645CE9 recheck)	naming	active	agent NFB10 in wt_T1B2; T1B9 still running
+2026-12-08	A	T1B9 batches (tier 1b after T1B8, T1B9_ROWS.tsv, from 0x00DD03D0)	author	done	agent finished; coordinator landed b1 + b2 (3 rows); 2 held (pending/2026-12-08_t1b9_held); the rest is PRIORITY t1b10
+2026-12-08	A	T1B10 batches (tier 1b after T1B9, T1B10_ROWS.tsv, from 0x00E83D50)	author	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_T1B10.md; NScript / CQ_* / CV_* / CScript* / CWorld / CThing* headers add-only
