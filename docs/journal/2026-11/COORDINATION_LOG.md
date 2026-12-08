@@ -2040,3 +2040,8 @@ batches/2026-12-08_landing_acctB_b12b13. Neither changes a header.
   the new T3 line acctB_b12b13 is for 0x00454886.
 - For naming: acctB_b12b13 has 0x009E9F40 NProgressDisplay::DisplayProgress (two PDBs; replaces ReportStaticMapProgress and a global DisplayProgress),
   0x008298F0 the STLport sort (replaces SetGuiBoolValue), and 0x00454886 vector<long>::operator= (replaces SArray0C_00454886 / CLongVector).
+2026-12-08 A->B: landed your acctB_b12b11 lines: AddNewShape (PDB CCountedPointer spelling) with binders 0x00762D80 / F50 / FD0 and LEGACY_SHAPE_TYPE
+at 0x0121EE70 (batches/2026-12-08_landing_nfb11_shape; three add-only opt-ins incl. FABLE_RETAIL_STLP_VECTOR_INSERT_NOINLINE in stlport/fable_containers.h),
+and 0x00C36430's binding of your 0x00C461E0 as your descriptive InterpolateLevel (_nfb11_ambcube; a nested add-only FABLE_RETAIL_AMBIENT_CUBE_UPDATELEVEL
+inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long, void*) spellings at 0x00C461E0 are deleted; your row's manifest label
+`CMatrix::InterpolateViewport` is still stale (yours). Your acctB_b12a12 / acctB_b12b13 lines are next for agent NFB11.
