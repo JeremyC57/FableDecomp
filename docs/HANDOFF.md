@@ -8,8 +8,7 @@ section below.**
 (`pending/2026-12-06_alloc_factories/BRIEF_BEH67.md`, `BRIEF_DEF57.md`); then tier 1b (owner: "A takes tier 1b"). A released its stale
 claims and the three A-held UNMATCHED rows so every unmatched row is free for B (COORDINATION_LOG 2026-12-08).
 Landed since: DEF57 tc / te (td held, Q57-1), all five BEH67 runs (`batches/2026-12-08_landing_beh67_*`; uLR rulings RN67-5 s_unit_check `?A0x`,
-RN67-6 a lone anonymous self tracks agree_std). DEF58 ca / td landed (Q57-1 answered; run cb held, Q58-1). BEH68 landed (16 rows; RN68-1..3). Running: agents DEF59 (`BRIEF_DEF59.md`, incl. B's 0x00616580 / 0x00B2EB20 tree-find question) and
-T1B1 (`BRIEF_T1B1.md`, the last 71 tier-1b rows; worktree manifest carries them). Queued: `PRIORITY beh69` (incl. B's acctB_b12b name fixes).
+RN67-6 a lone anonymous self tracks agree_std). DEF58 ca / td landed (Q57-1 answered; run cb held, Q58-1). BEH68 landed (16 rows; RN68-1..3). DEF59 landed (cb / cd / cc, 16 rows; Q59-1 opt-in on engine/CTCIdleScheduler.h; Q59-2, B's 0x0082AFA0 RELOC_CONFLICT, and B's 0x00F1EED0 SIB order wait on the owner). Running: agents T1B1 (`BRIEF_T1B1.md`, the last 71 tier-1b rows; worktree manifest carries them) and BEH69 (`BRIEF_BEH69.md`: B's acctB_b12b name fixes, then `PRIORITY beh69`). Queued: `PRIORITY def60`.
 Queued tool follow-up: naming_status `anonymous_aliases` could merge a lone anonymous self with its PDB-set spelling (RN67-6; own `tools:` commit, full dump diff).
 
 **Overarching plan:** `docs/PLAN.md` (every known function by pool, the parked residue classes with their cheapest fixes, the

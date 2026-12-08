@@ -1925,3 +1925,5 @@ date	account	item	kind	status	note
 2026-12-08	A	DEF59 runs cb cd cc	naming	done	agent finished; coordinator lands (Q59-1 accepted)
 2026-12-08	A	engine/CTCIdleScheduler.h	header	done	DEF59 landed: one add-only opt-in macro (FABLE_RETAIL_CTCIDLESCHEDULER_IMPLICIT_DTOR, ruling Q59-1); default preprocesses identically
 2026-12-08	A	PRIORITY def59 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	done	DEF59 landed runs cb cd cc; the unreached lines move to PRIORITY def60
+2026-12-08	A	PRIORITY beh69 and acctB_b12b / acctB_b12b2 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	claimed	agent BEH69 (the addresses are those queue lines; none is in UNMATCHED_ROWS.tsv)
+2026-12-08	A	engine/CGlobal_ToggleTimeDisplayScript.h engine/CExpression_PickpocketScript.h (new) ; engine/NCreatureMode*.h engine/CLevelScriptNoMasterBase.h (add-only)	header	claimed	agent BEH69
