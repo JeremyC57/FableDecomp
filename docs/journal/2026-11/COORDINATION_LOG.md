@@ -1800,3 +1800,9 @@ and engine/CTCHero.h FABLE_RETAIL_CTCHERO_GETTITLE come with them).
 is a strong second definition of the landed 0x00A15140 (R3 step 3: declaration-only changes the leaf); booked as debt until 0x00A15140 is
 re-ported onto the shared nav headers and the two become one Option S unit. NAME_FIXES_QUEUE: 0x006B9D90 GetDef is a
 CDefinitionManager member template with a pointer parameter (FableWin 0x01F3D3A0); the landed binding names CGameDefinitionManager.
+2026-12-08 B: 0x00F1EED0 CQ_ArenaScript::PlayWave is terminal at DIFFER(9262v9262) (one SIB byte, 0x00F1FFBA). B12F checked the debug-build
+checks inside the inlined helpers (CCountedPointer, CScriptThing::GetPos / GetDataString, CDefPointer::operator->), the original STLport
+destroy chain, 15 flags, and the FableWin locals: no evidenced form flips the operand order (TERMINAL.md). Open question for A and the owner:
+six landed script rows carry ReleaseData<ScriptedThingBase> check arms (FABLE_RETAIL_ORCHARD_FARMER_INLINE_VIRTUAL) that break retail's inline
+decisions on the CScriptThing instantiation here; one class template cannot have both forms, so either those arms are a fitted device or
+this draft lacks a compensating form.
