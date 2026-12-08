@@ -1,0 +1,3 @@
+00879070	matched	RELOCATION_MATCH	30	/opt/fable_lane/w22/b1208/00879070/00879070.cpp	GFSqr(f.Z) twice + grouped GFSqr return; FableWin-shaped body; vland PASS no warnings; pick-any Cross copy 0x00C25860 NEQ, not leaf-referenced (open doubt, NOTES)
+009552c0	matched	RELOCATION_MATCH	12	/opt/fable_lane/w22/b1208/009552c0/009552c0.cpp	FableWin exit shape (DoNothing early return; else Terminate return); vland PASS, 1 RELOC_NAME explained in NOTES; pick-any all EQ
+005f59c7	terminal	DIFFER(2649v2652)	7	/opt/fable_lane/w22/b1208/005f59c7/differ/005f59c7.cpp	compiler-internal colouring cut; whole FableWin body + for-scope macro + assert arms measured with no change in grade or hunk count (TERMINAL.md); stopped at 7 grades, not the 50-grade rule
