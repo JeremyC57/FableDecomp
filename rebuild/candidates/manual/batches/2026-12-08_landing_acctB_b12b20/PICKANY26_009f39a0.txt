@@ -1,0 +1,6 @@
+EQ  009f2f60 43 ?GetPixelFormat@CSurface@@QBE?AVCPixelFormat@@XZ 
+EQ  009f2dc0 10 ?Unlock@CSurface@@QBEXXZ 
+EQ  009f2f90 39 ?GetDimensions@CSurface@@QBE?AVC2DExtentsI@@XZ 
+NEQ 00415bd0 24 ?GetWidth@CSurface@@QBEKXZ not referenced by the leaf
+NEQ 00415bf0 24 ?GetHeight@CSurface@@QBEKXZ not referenced by the leaf
+EQ  009f33e0 141 ?Lock@CSurface@@QAE?AVCSurfaceLockedRect@@K@Z 

@@ -197,6 +197,18 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   `rebuild/candidates/manual/batches/2026-12-03_rename_pkchandlebasedmemorypool/`. Next on this class: the 21 pool-range addresses still
   split on older local stand-ins (`CHandleBasedMemoryPool_Methods`, `CStackOwner_00c287e0`, ...; queue line 1710), then land 0x00C298D0.
 
+## Account B, 2026-12-08 (b1208 hand-authoring, finished)
+- **Result.** 70 rows matched and landed in 35 `batches/2026-12-08_landing_acctB_b12*` batches. The owner stopped the agents after the last
+  runs.
+- **Journal.** `docs/journal/2026-12/2026-12-08_b1208_hand_authoring.md`.
+- **Leftovers.** One folder per row (best source, overlay, notes) in `rebuild/candidates/manual/pending/2026-12-08_b_authoring/`, with last
+  states in STATUS_A / STATUS_B.tsv.
+- **Next, if work resumes:**
+  - land 0x00D886B0 (b0 + `/d2inlT30`; it needs the shared-header class, a test and pick-any);
+  - continue the near misses listed in ROADMAP;
+  - the object-mode holds (0x00DDD430, 0x00CF4EC0, 0x00DA8BF0, 0x00DAADD0) wait for that build mode.
+- **Rulings.** EXTRA_RULES "2026-12-08 advisor decisions" covers compile-order scaffolding and 0x00A7A0A0.
+
 ## Account B, 2026-12-02
 
 **Lane (2026-12-08, B):** `/opt/fable_lane` in this container (`source /opt/fable_lane/wine/env.sh; export S=/opt/fable_lane`); proven and gaps in the last GOTCHAS line.

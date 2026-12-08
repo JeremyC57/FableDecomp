@@ -42209,3 +42209,12 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ?_M_copy@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEPAU?$_Rb_tree_node@J@2@PAU32@0@Z	005114f0	00512ce0
 ??$__destroy_aux@PAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@std@@YIXPAV?$set@KU?$less@K@std@@V?$allocator@K@2@@0@0ABU__false_type@0@@Z	00ae76e0	00ae2e20
 ??4?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEAAV01@ABV01@@Z	00ad3720	00ad6b50
+??$copy_if@U?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@V?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@2@VIsCrateStackOfType@@@std@@YI?AV?$back_insert_iterator@V?$vector@V?$CIntelligentPointer@VCThingMarker@@@@V?$allocator@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@std@@@0@U?$_List_iterator@V?$CIntelligentPointer@VCThingMarker@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThingMarker@@@@@std@@@0@0V10@VIsCrateStackOfType@@@Z	007b7140	007b6b10
+?FillStack@CTCCrateStack@@QAEXJABVC3DVector@@0@Z	007b6810	007b6b10
+??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@VCThingCompare_Nearest@@VCThingAICreature@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_IsNot@@VCThingFilter_IsChild@@@@ABVCThingCompare_Nearest@@PAPAVCThingAICreature@@@Z	00914b20	00914d80
+?CalcParams@CSalSwBaseVoice@@AAEXPBVCCodaSource@@_J@Z	00c5acb0	00c5b7c0
+?CopyChannel@CSalSwBuffer@@QAEXII@Z	00c5cf90	00c5b7c0
+?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z	00c5b480	00c5b7c0
+?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	00c5af50	00c5b7c0
+?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z	00c5b300	00c5b7c0
+?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	00c5afc0	00c5b7c0

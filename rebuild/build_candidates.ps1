@@ -412766,6 +412766,48 @@ $catalog = @(
         TestSource = '00/52/CThingMarker_Alloc_0052ad00_test.cpp'
         PassPattern = '0052ad00_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '007b6b10'
+        Module = 'CTCCrateStack'
+        Source = '00/7b/CTCCrateStack_FillStacks_007b6b10.cpp'
+        TestSource = '00/7b/CTCCrateStack_FillStacks_007b6b10_test.cpp'
+        PassPattern = '007b6b10_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00914d80'
+        Module = 'CAIStateGroup_KidWanderNearKids'
+        Source = '00/91/CAIStateGroupKidWanderNearKids_Update_00914d80.cpp'
+        TestSource = '00/91/CAIStateGroupKidWanderNearKids_Update_00914d80_test.cpp'
+        PassPattern = '00914d80_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00b22f30'
+        Module = 'NParticleEngine'
+        Source = '00/b2/NParticleEngine_GFInterpolateArray_00b22f30.cpp'
+        TestSource = '00/b2/NParticleEngine_GFInterpolateArray_00b22f30_test.cpp'
+        PassPattern = '00b22f30_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00968650'
+        Module = 'CAIStateGroup_TavernKeeper'
+        Source = '00/96/CAIStateGroupTavernKeeper_GetBar_00968650.cpp'
+        TestSource = '00/96/CAIStateGroupTavernKeeper_GetBar_00968650_test.cpp'
+        PassPattern = '00968650_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009f39a0'
+        Module = 'CSurface'
+        Source = '00/9f/CSurface_CopyToMemory_009f39a0.cpp'
+        TestSource = '00/9f/CSurface_CopyToMemory_009f39a0_test.cpp'
+        PassPattern = '009f39a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c5b7c0'
+        Module = 'CSalSwBaseVoice'
+        Source = '00/c5/CSalSwBaseVoice_Update_00c5b7c0.cpp'
+        TestSource = '00/c5/CSalSwBaseVoice_Update_00c5b7c0_test.cpp'
+        PassPattern = '00c5b7c0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
