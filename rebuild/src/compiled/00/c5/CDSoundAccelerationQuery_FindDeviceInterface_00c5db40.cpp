@@ -7,8 +7,8 @@
 //   "DirectSound\Device Presence" "VxD"/"WDM") when the path stays empty.
 // Callees: LoadLibraryA (IAT 0x0143FE40), GetProcAddress (IAT 0x0143FE44), FreeLibrary (IAT 0x0143FE3C), the module's
 //   DllGetClassObject, IClassFactory::CreateInstance / Release, IKsPropertySet::Get / Release (COM slots 3 / 2).
-//   Data: CLSID_DirectSoundPrivate 0x012BEEC0, IID_IClassFactory 0x012C06A4, IID_IKsPropertySet 0x012A9714, the module's zero GUID
-//   0x012B8FF4 (also read by the callback; uuid.lib's GUID_NULL is 0x012C0694), DSPROPSETID_DirectSoundDevice 0x012BEEB0; the enumeration callback 0x00C5DAA0 (a render device whose id is
+//   Data: CLSID_DirectSoundPrivate 0x012BEEC0, IID_IClassFactory 0x012C06A4, IID_IKsPropertySet 0x012A9714, the null GUID
+//   __uuidof(0) 0x012B8FF4 (also read by the callback; uuid.lib's GUID_NULL is 0x012C0694), DSPROPSETID_DirectSoundDevice 0x012BEEB0; the enumeration callback 0x00C5DAA0 (a render device whose id is
 //   the requested one, or any when that is all zero: copy its id back and strncpy its Interface string, 0x103 chars + NUL).
 // Name: descriptive (libpk / GameCODA: no PDB or RTTI); the classic DirectSoundPrivate device-description recipe.
 // Shape: the failure arms only empty the path (no early return: retail carries on with the null handles); the enumeration
@@ -27,7 +27,11 @@ extern "C" __declspec(dllimport) int __stdcall FreeLibrary(void* module);       
 extern "C" const _GUID CLSID_DirectSoundPrivate;         // 0x012BEEC0 {11AB3EC0-25EC-11D1-A4D8-00C04FC28ACA}
 extern "C" const _GUID IID_IClassFactory;                // 0x012C06A4 {00000001-0000-0000-C000-000000000046}
 extern "C" const _GUID IID_IKsPropertySet;               // 0x012A9714 {31EFAC30-515C-11D0-A9AA-00AA0061BE93}
-extern const _GUID g_anyDeviceGuid;                      // 0x012B8FF4 an all-zero GUID in this module's .rdata ("any render device"; not uuid.lib's GUID_NULL 0x012C0694)
+// 0x012B8FF4: the null GUID as `__uuidof(0)`, whose compiler-generated selectany datum is __GUID_00000000_0000_0000_0000_000000000000
+//   (not uuid.lib's GUID_NULL 0x012C0694). GameCODA 2.10 CODAApi.lib SalOutputKS.obj defines that datum and references it from
+//   CSalOutputKS::Create (retail 0x00C5E4E0) and dsEnumDevices (0x00C5E220); retail 0x012B8FF4 sits in that object's .rdata run
+//   (its other __GUID_ data at 0x012B8DC0 / 0x012B90D8-0x012B9120, its "DllGetClassObject" string at 0x012B900C). One datum at one
+//   address: this row reads the same selectany datum (NFB14 guid run; was the descriptive ?g_anyDeviceGuid@@3U_GUID@@B).
 extern "C" const _GUID DSPROPSETID_DirectSoundDevice;    // 0x012BEEB0 {84624F82-25EC-11D1-A4D8-00C04FC28ACA}
 
 struct IUnknown {
@@ -87,7 +91,7 @@ void CDSoundAccelerationQuery::FindDeviceInterface(const _GUID* deviceGuid)
         m_interfacePath[0] = 0;
     }
     if (!deviceGuid)
-        deviceGuid = &g_anyDeviceGuid;
+        deviceGuid = &__uuidof(0);
     SEnumContext context;
     context.DeviceGuid = *deviceGuid;
     context.Owner = this;

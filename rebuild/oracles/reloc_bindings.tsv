@@ -18270,7 +18270,6 @@ _read_buf	00c00d50	00c01090
 ?g_soundLock@@3VPKCCriticalSection@@A	0143bafc	00c27890
 _CODA_IsSourcePlaying@4	00c35ca0	00c27890
 ?FindDeviceInterfaceCallback@CDSoundAccelerationQuery@@SGHPAUDSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z	00c5daa0	00c5db40
-?g_anyDeviceGuid@@3U_GUID@@B	012b8ff4	00c5db40
 _CLSID_DirectSoundPrivate	012beec0	00c5db40
 _DSPROPSETID_DirectSoundDevice	012beeb0	00c5db40
 _IID_IClassFactory	012c06a4	00c5db40

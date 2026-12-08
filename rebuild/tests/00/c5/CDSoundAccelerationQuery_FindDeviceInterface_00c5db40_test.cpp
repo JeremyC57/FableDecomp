@@ -5,7 +5,8 @@ struct _GUID { unsigned long Data1; unsigned short Data2; unsigned short Data3; 
 static const _GUID CLSID_DirectSoundPrivate = { 0x11AB3EC0, 0x25EC, 0x11D1, { 0xA4, 0xD8, 0x00, 0xC0, 0x4F, 0xC2, 0x8A, 0xCA } };
 static const _GUID IID_IClassFactory = { 1, 0, 0, { 0xC0, 0, 0, 0, 0, 0, 0, 0x46 } };
 static const _GUID IID_IKsPropertySet = { 0x31EFAC30, 0x515C, 0x11D0, { 0xA9, 0xAA, 0x00, 0xAA, 0x00, 0x61, 0xBE, 0x93 } };
-static const _GUID g_anyDeviceGuid = { 0, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } };
+// nullGuid stands in for the row's __uuidof(0) (retail __GUID_00000000_0000_0000_0000_000000000000 @0x012B8FF4; g++ has no __uuidof)
+static const _GUID nullGuid = { 0, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } };
 static const _GUID DSPROPSETID_DirectSoundDevice = { 0x84624F82, 0x25EC, 0x11D1, { 0xA4, 0xD8, 0x00, 0xC0, 0x4F, 0xC2, 0x8A, 0xCA } };
 static bool same(const _GUID& a, const _GUID& b) { return std::memcmp(&a, &b, sizeof(_GUID)) == 0; }
 
@@ -64,7 +65,7 @@ public:
 int CDSoundAccelerationQuery::FindDeviceInterfaceCallback(DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA* description, void* context)
 {
     SEnumContext* c = (SEnumContext*)context;
-    if (description->DataFlow == 0 && (same(c->DeviceGuid, g_anyDeviceGuid) || same(c->DeviceGuid, description->DeviceId))) {
+    if (description->DataFlow == 0 && (same(c->DeviceGuid, nullGuid) || same(c->DeviceGuid, description->DeviceId))) {
         c->DeviceGuid = description->DeviceId;
         std::strncpy(c->Owner->m_interfacePath, description->Interface, 0x103);
         c->Owner->m_interfacePath[0x103] = 0;
@@ -93,7 +94,7 @@ void CDSoundAccelerationQuery::FindDeviceInterface(const _GUID* deviceGuid)
         return;   // test-only: the retail body carries on with an unset pointer here
     }
     if (!deviceGuid)
-        deviceGuid = &g_anyDeviceGuid;
+        deviceGuid = &nullGuid;
     SEnumContext context;
     context.DeviceGuid = *deviceGuid;
     context.Owner = this;

@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00c5db40   WARN SHARED_HEADER_AVAILABLE CDSoundAccelerationQuery (engine/CDSoundAccelerationQuery.h)
+00c5db40   RELOCATION_MATCH PASS   FindDeviceInterface
+
+WINS: 1
+  00c5db40 RELOCATION_MATCH CDSoundAccelerationQuery::?FindDeviceInterface@CDSoundAccelerationQuery@@
+EXIT 0

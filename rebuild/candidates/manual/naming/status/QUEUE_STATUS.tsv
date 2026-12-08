@@ -4896,7 +4896,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6654	land0811b	00ac1fb0	?Lock@CSkyIndexBufferCalls@@QAEPAXIII@Z	open	?Lock@CIndexBuffer@@QAEPAEKKK@Z
 6655	land0811b	00ac1f00	?Unlock@CSkyIndexBufferCalls@@QAEXXZ	open	?Unlock@CIndexBuffer@@QAEXXZ
 6656	land0811b	009cc410	?LookupValue@CVectorMap_006e3ab0@@QAEPAXK@Z	open	?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z
-6657	land0811b	00616580	?find@CAnimSet@@QAE?AUCAnimSetIterator@@ABJ@Z	partial	??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z
+6657	land0811b	00616580	?find@CAnimSet@@QAE?AUCAnimSetIterator@@ABJ@Z	open	??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z
 6659	land0811d	0066b370	?UpdateSounds@CTCSoundPlayer@@QAEXXZ	open	?PlayAllSoundEvents@CTCSoundPlayer@@QAEXXZ
 6660	land0811d	0050a650	?GetMapNavigationAreaInit@CWorldMap@@QAEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaInit@@@Z	open	?GetMapNavigationAreaInit@CWorldMap@@IBEXJPBVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaInit@@@Z
 6661	land0811d	0063adf0	?GetStrongestEngineThemeAt@CWorldMap@@QAEJABVC3DVector@@PAJ@Z;	open	?GetStrongestEngineThemeAt@CWorldMap@@QBEJABVC3DVector@@AAJ@Z
@@ -7617,7 +7617,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9702	land1113fy	00429f43	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	closed	
 9703	land1113fy	006d8300	?AddTrainableStatExperience@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z	closed	
 9704	land1113fy	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
-9705	land1113fy	00616580	??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z	partial	?find@CAnimSet@@QAE?AUCAnimSetIterator@@ABJ@Z
+9705	land1113fy	00616580	??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z	closed	
 9706	land1113fy	005d96f0	?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z	closed	
 9707	land1113fy	0059b79a	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	closed	
 9708	land1113fy	0059c0c6	?GetMenuBranchFromDefIndexPC@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	closed	

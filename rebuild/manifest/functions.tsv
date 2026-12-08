@@ -13015,7 +13015,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00614a10	_M_find	std::_Rb_tree<long, long, _Identity<long>, less<long>, allocator<long> >	unknown	undefined	0		0	yes	accepted									
 00614af0	TransferBinaryIn	CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>	__thiscall	void	3	CPersistTraits<CTCInventoryMap::CUIMiniMapMarker> *,CMemoryDataInputStream *,CUIMiniMapMarker *	1	yes	accepted									
 00614da0	TransferBinaryIn	CPersistTraits<CTCInventoryMap::CUIRegionInfo>	__thiscall	void	3	CPersistTraits<CTCInventoryMap::CUIRegionInfo> *,CMemoryDataInputStream *,CUIRegionInfo *	1	yes	accepted									
-00615220	SortTreeRecursively	CGuiControlTreePane	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\61\CGuiControlTreePane_SortTreeRecursively_00615220.cpp
+00615220	size	std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\61\CGuiControlTreePane_SortTreeRecursively_00615220.cpp
 00615250	RbTree_Clear_00615250	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\61\CTCCarryable_OnKill_00615250.cpp
 006152c0	list	std::list<T_0x8_006152c0>	unknown	undefined	0		0	yes	review-medium									
 006152e0	StdList_Clear_006152e0	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\61\CGuiControlTreePane_SortTreeRecursively_006152e0.cpp
@@ -40089,7 +40089,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ae75b0	uninitialized_fill_n<C3DGroup2*,unsigned int,C3DGroup2>	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00ae7660	__copy<C3DGroup2 const *, C3DGroup2 *, int>	std	__fastcall	CSkeletalMorph *	4	CSkeletalMorph *,CSkeletalMorph *,CSkeletalMorph *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00ae76a0	__copy_backward<C3DGroup2 *, C3DGroup2 *, int>	std	__fastcall	pair<float,CCharString> *	4	pair<float,class_CCharString> *,pair<float,class_CCharString> *,pair<float,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00ae76e0	__destroy_aux<std::set<unsigned long>*>	std	unknown	undefined	0		0	yes	accepted									
+00ae76e0	__destroy_aux<std::set<unsigned long,std::less<unsigned long>,std::allocator<unsigned long> >*>	std	unknown	undefined	0		0	yes	accepted									
 00ae7760	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
 00ae7830	resize	std::vector<CUnprovenEnum4_00ae4fe0, std::allocator<CUnprovenEnum4_00ae4fe0>>	__thiscall	void	3	vector<unsigned_int,std::allocator<unsigned_int>_> *,uint,uint	1	yes	accepted									
 00ae7880	vector	std::vector	unknown	undefined	0		0	yes	accepted									

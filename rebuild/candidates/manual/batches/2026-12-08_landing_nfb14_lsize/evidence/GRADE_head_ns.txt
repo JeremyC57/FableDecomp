@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00615220   WARN STANDIN_LEAF ?size@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ (catalog CGuiControlTreePane::SortTreeRecursively; names another function)
+00615220   MATCH            PASS   SortTreeRecursively
+
+WINS: 1
+  00615220 MATCH CGuiControlTreePane::?size@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ
+EXIT 0

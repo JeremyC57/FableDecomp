@@ -1,0 +1,2 @@
+address	symbol	basis	note
+012b8ff4	?g_anyDeviceGuid@@3U_GUID@@B	style	replaced by the GameCODA SDK __uuidof(0) datum name (DESCRIPTIVE_NAMES.tsv); its only binder 0x00C5DB40 is respelt in this run

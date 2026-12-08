@@ -1,0 +1,26 @@
+pre lsize
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb14c/lc_lsize/REPORT_pre.md
+pre guid
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb14c/lc_guid/REPORT_pre.md
+total 64396 {'agree_unverified': 3346, 'agree_std': 5595, 'a
+ok
+land lsize
+OK   lander: 1 landed, 0 held; multi-target lines 21 -> 21
+ok
+land guid
+OK   lander: 1 landed, 0 held; multi-target lines 21 -> 21
+desc removed 1
+desc added 1
+2
+OK   tracker against base.json: exactly the 1 expected moves; agree_pdb 34301, agree_std 5595
+== lsize
+OK   pk_all --leaf on all 1 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 0 of 1; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb14c/lc_lsize/REPORT_post.md
+PAIRS.tsv summary.txt 
+== guid
+OK   pk_all --leaf on all 1 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 0 of 1; control 5 of 5 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb14c/lc_guid/REPORT_post.md
+PAIRS.tsv summary.txt 
+DONE

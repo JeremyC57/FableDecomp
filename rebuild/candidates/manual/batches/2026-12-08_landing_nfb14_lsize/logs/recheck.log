@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00615220   MATCH            PASS   size
+
+WINS: 1
+  00615220 MATCH std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>::?size@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QBEIXZ

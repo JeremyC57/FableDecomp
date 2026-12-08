@@ -91385,7 +91385,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00615220'
-        Module = 'CGuiControlTreePane'
+        Module = 'std::list<CIntelligentPointer<CThing>, std::allocator<CIntelligentPointer<CThing>>>'
         Source = '00/61/CGuiControlTreePane_SortTreeRecursively_00615220.cpp'
         TestSource = '00/61/CGuiControlTreePane_SortTreeRecursively_00615220_test.cpp'
         PassPattern = 'PASS_00615220'

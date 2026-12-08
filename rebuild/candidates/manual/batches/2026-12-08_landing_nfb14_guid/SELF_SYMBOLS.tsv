@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	note
+00c5db40	?FindDeviceInterface@CDSoundAccelerationQuery@@QAEXPBU_GUID@@@Z	RELOCATION_MATCH	?FindDeviceInterface@CDSoundAccelerationQuery@@QAEXPBU_GUID@@@Z	unchanged (reads __GUID_00000000_0000_0000_0000_000000000000 now)

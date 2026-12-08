@@ -1,0 +1,21 @@
+## llvm-nm over the GameCODA 2.10 SDK libs ($S/sdk/gamecoda/tree/CODA/lib/Win32): who defines the null __GUID_
+./CODA/lib/Win32/CODAApi.lib .\Release\SalOutputKS.obj: 00000000 R __GUID_00000000_0000_0000_0000_000000000000
+./CODA/lib/Win32/OpenAL32Dbg.lib .\Debug\SalOutputKS.obj: 00000000 R __GUID_00000000_0000_0000_0000_000000000000
+./CODA/lib/Win32/CODAApiDbg.lib .\Debug\SalOutputKS.obj: 00000000 R __GUID_00000000_0000_0000_0000_000000000000
+./CODA/lib/Win32/OpenAL32.lib .\Release\SalOutputKS.obj: 00000000 R __GUID_00000000_0000_0000_0000_000000000000
+
+## llvm-objdump -r, CODAApi.lib Release/SalOutputKS.obj: references
+00000000 <?dsEnumDevices@@YGHPAU_DSPROPERTY_DIRECTSOUNDDEVICE_DESCRIPTION_A_DATA@@PAX@Z>: :: 			00000018:  IMAGE_REL_I386_DIR32	__GUID_00000000_0000_0000_0000_000000000000
+00000000 <?Create@CSalOutputKS@@UAE_NPBU_GUID@@PAUHWND__@@_N@Z>: :: 			00000080:  IMAGE_REL_I386_DIR32	__GUID_00000000_0000_0000_0000_000000000000
+
+## llvm-readobj: COMDAT selection of the datum, SDK object v the new 0x00C5DB40 object: Any (0x2) both
+
+## retail .rdata around 0x012B8FF4 (Fable.exe)
+0x012B8FEC: b0d6c500 80d7c500 | 0x012B8FF4: 00 x16 (the null GUID) | 0x012B9004: ... 0x012B900C "DllGetClassObject" (SalOutputKS.obj's ??_C@_0BC@JDLGBILA@DllGetClassObject?$AA@)
+SalOutputKS.obj's other __GUID_ data located in retail .rdata (bytes_le search; the first hit of each pair is another module's copy):
+  00000001-0000-0010-8000-00aa00389b71 -> 0x012AB334, 0x012B8DC0 (0x012B8DC0 bound as __GUID_00000001_0000_0010_8000_00aa00389b71, witness 0x00C5E650)
+  05589f81-c356-11ce-bf01-00aa0055595a -> 0x012AAB94, 0x012B90F0
+  1a8766a0-62ce-11cf-a5d6-28db04c10000 -> 0x012AA454, 0x012B9120
+  1d58c920-ac9b-11cf-a5d6-28db04c10000 -> 0x012B90D8
+  4747b320-62ce-11cf-a5d6-28db04c10000 -> 0x012B9110
+  73647561-0000-0010-8000-00aa00389b71 -> 0x012AB874, 0x012B9100

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?g_anyDeviceGuid@@3U_GUID@@B	012b8ff4	00c5db40	guid: witness 00c5db40 now reads __uuidof(0) (__GUID_00000000_0000_0000_0000_000000000000, already bound to 012b8ff4 by witness 00c5e4e0: no add, one line per (symbol, target))

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c5db40	ACCEPT	?FindDeviceInterface@CDSoundAccelerationQuery@@QAEXPBU_GUID@@@Z	?FindDeviceInterface@CDSoundAccelerationQuery@@QAEXPBU_GUID@@@Z	acctB_b12b19 (queue line 14471): self unchanged; the null GUID 0x012B8FF4 it reads is respelt from the descriptive ?g_anyDeviceGuid@@3U_GUID@@B to __uuidof(0)'s __GUID_00000000_0000_0000_0000_000000000000 (GameCODA 2.10 SalOutputKS.obj selectany datum, already bound at 0x012B8FF4 by B's 0x00C5E4E0); one address, one name
