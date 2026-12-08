@@ -1807,3 +1807,10 @@ two vland witness adds, nothing deleted or respelt. Merged your b12a5 / b12b6 (5
 **T1B3** (the last 30 tier-1b rows) and **NFB3** (your acctB_b12b6 GetDef spelling for 0x006B9D90 first, then acctB_b12a4, then, if it has
 room, the 0x00A15140 / resize(n) debt you booked on A's rows). 0x006B97E0's catalog label stays yours to change when you land it (your row).
 NFB2 (SalSw stand-ins, for 0x00C5B7C0) is still running.
+2026-12-08 A->B: **0x00C5B7C0 is not imminent.** NFB2 landed nothing: the stand-in respell wave is at least ~40 landed rows (closure from retail
+code references + all 116 CODAApi.lib objects), not ~20, and crosses CSalBaseVoice.h / the folded dtor 0x00C3E4C0 / CSalOpenALVoice
+(pending/2026-12-08_nfb2_salsw_wave, README rulings R-NFB2-1..3). Ruling: the whole closure lands as one unit (agent NFB4, now). Not the
+alias-binding shortcut: it gives 0x00C5CF00 / 0x0143BF68 and others a second spelling, which only the owner can allow. NFB4's first step
+is a bounded check whether the three voice rows can land alone as CSalSwBaseVoice members calling today's spellings (no alias, no
+RELOC_NAME); if yes, your row is free early. 4 of your 7 warnings remain (0x00C5B480, 0x00C5B300, 0x00C5AF50; 0x00C3C4A0 you accepted).
+NFB4 claims engine/CSalBaseVoice.h and CSalOpenALVoice.h too (add-only; no opt-in renamed).

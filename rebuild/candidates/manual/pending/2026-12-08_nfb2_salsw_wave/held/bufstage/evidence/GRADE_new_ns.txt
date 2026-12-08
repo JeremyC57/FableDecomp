@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00c5cf00   WARN STANDIN_LEAF ?Add@CSalSwBuffer@@QAEXI@Z (catalog CAudioRingBuffer::CommitWrite; names another function)
+00c5cf00   MATCH            PASS   CommitWrite
+00c5cf20   WARN STANDIN_LEAF ?Remove@CSalSwBuffer@@QAEXI@Z (catalog CAudioRingBuffer::CommitRead; names another function)
+00c5cf20   MATCH            PASS   CommitRead
+00c5cfd0   WARN STANDIN_LEAF ?ZeroChannel@CSalSwBuffer@@QAEXII@Z (catalog CAudioRingBuffer::ClearChannel; names another function)
+00c5cfd0   MATCH            PASS   ClearChannel
+00c5cea0   WARN STANDIN_LEAF ?Invalidate@CSalSwBuffer@@QAEXXZ (catalog CAudioRingBuffer::Flush; names another function)
+00c5cea0   MATCH            PASS   Flush
+
+WINS: 4
+  00c5cf00 MATCH CAudioRingBuffer::?Add@CSalSwBuffer@@QAEXI@Z
+  00c5cf20 MATCH CAudioRingBuffer::?Remove@CSalSwBuffer@@QAEXI@Z
+  00c5cfd0 MATCH CAudioRingBuffer::?ZeroChannel@CSalSwBuffer@@QAEXII@Z
+  00c5cea0 MATCH CAudioRingBuffer::?Invalidate@CSalSwBuffer@@QAEXXZ
+EXIT 0

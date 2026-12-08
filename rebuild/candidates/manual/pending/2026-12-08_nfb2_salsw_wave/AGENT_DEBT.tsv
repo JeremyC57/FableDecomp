@@ -1,0 +1,5 @@
+id	address	debt
+D-NFB2-1	00c3f600	caller of the ctor 0x00C5B1A0 (binding ??0CSoftwareVoice <- 00c3f600): a derived voice ctor whose class is not pinned (C3DAnimationUtil is a propagated label); the wave must respell its call and name it
+D-NFB2-2	-	buf wave held whole (R-NFB2-1); staged proof held/bufstage (4 definers MATCH PASS strict)
+D-NFB2-3	00c5afc0	H-NFB1-1 (StereoFilter inline body -> declaration) not started: it belongs to the same landing unit as the voice rows / B's 0x00C5B7C0
+D-NFB2-4	00c6b9a0	D-NFB1-1 not started: its only caller is the ctor 0x00C5B1A0, a forced flip of the wave that crosses into engine/CSalBaseVoice.h

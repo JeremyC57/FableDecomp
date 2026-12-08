@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00c5af50	HELD_STAGED	?ClearMix@CSoftwareVoice@@QAEXK@Z	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	RELOCATION_MATCH PASS strict + non-strict on engine/CSalSwBaseVoice.h (existing opt-ins); held on R-NFB2-1 (RELOC_NAME ?Add@CSalSwBuffer -> 00c5cf00 until the wave or an alias ruling)

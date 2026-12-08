@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given	note
+00c5cf00	?Add@CSalSwBuffer@@QAEXI@Z	MATCH	?Add@CSalSwBuffer@@QAEXI@Z	NFB2 staged (buf wave)
+00c5cf20	?Remove@CSalSwBuffer@@QAEXI@Z	MATCH	?Remove@CSalSwBuffer@@QAEXI@Z	NFB2 staged (buf wave)
+00c5cfd0	?ZeroChannel@CSalSwBuffer@@QAEXII@Z	MATCH	?ZeroChannel@CSalSwBuffer@@QAEXII@Z	NFB2 staged (buf wave)
+00c5cea0	?Invalidate@CSalSwBuffer@@QAEXXZ	MATCH	?Invalidate@CSalSwBuffer@@QAEXXZ	NFB2 staged (buf wave)

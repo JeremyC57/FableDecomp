@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00c5af50   RELOCATION_MATCH PASS   ClearMix
+
+WINS: 1
+  00c5af50 RELOCATION_MATCH CSoftwareVoice::?ClearMix@CSoftwareVoice@@
+EXIT 0

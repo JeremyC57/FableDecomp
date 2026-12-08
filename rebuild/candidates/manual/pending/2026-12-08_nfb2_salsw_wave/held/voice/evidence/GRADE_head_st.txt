@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00c5af50   LEAF_MISMATCH(?ClearMix@CSoftwareVoice@@QAEXK@Z) PASS   ClearMix
+
+WINS: 0
+EXIT 0
