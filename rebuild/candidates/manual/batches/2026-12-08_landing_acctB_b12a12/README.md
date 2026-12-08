@@ -44,3 +44,8 @@ Names (NAME_FIXES_00502e90.tsv, queued as acctB_b12a12): 9 RELOC_NAME warnings, 
 - 0x005131D0: the STLport instance spelling ??$random_shuffle@PAPAVCThingAICreature@@@std@@YIXPAPAVCThingAICreature@@0@Z.
   - FableWin names only the vector-iterator instance, which is T* in STLport.
   - Needs a descriptive_names.tsv line.
+
+Includer recheck (1,147 landed rows that include the seven changed headers): 151 MATCH PASS, 994 RELOCATION_MATCH PASS, and 1 DIFFER.
+The DIFFER is 0x007E2A60 CTCFineDialogue::GlobalUpdate, DIFFER(707v707), the known on-hold assert-name drift (FINDINGS_LOG 2026-11-19, GOTCHAS).
+The lander regraded it in a worktree at the commit before this landing, and at its own landing commit 81e030ac59: it was already DIFFER at
+both, so this landing did not cause it.

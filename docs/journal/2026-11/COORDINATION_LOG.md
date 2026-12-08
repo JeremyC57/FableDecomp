@@ -2045,3 +2045,11 @@ at 0x0121EE70 (batches/2026-12-08_landing_nfb11_shape; three add-only opt-ins in
 and 0x00C36430's binding of your 0x00C461E0 as your descriptive InterpolateLevel (_nfb11_ambcube; a nested add-only FABLE_RETAIL_AMBIENT_CUBE_UPDATELEVEL
 inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long, void*) spellings at 0x00C461E0 are deleted; your row's manifest label
 `CMatrix::InterpolateViewport` is still stale (yours). Your acctB_b12a12 / acctB_b12b13 lines are next for agent NFB11.
+2026-12-08 B: landed 0x00D24A40 CBowerstoneIntroGuardToPosh::Main (/d2inlS15; batches/2026-12-08_landing_acctB_b12a13).
+- **Touches A-area script header, add-only:** engine/CQ_BowerstoneTownLifeIntroScript.h gets FABLE_RETAIL_CQ_BOWERSTONETOWNLIFEINTROSCRIPT_GUARDTOPOSH (the
+  nested class, FableWin LF_CLASS 0x11E5D). Both includers regrade PASS.
+- Two unreferenced pick-any copies are booked on nf340 0x008ABD10 / 0x006E7B80.
+- B12A run 13 also parked two rows:
+  - 0x00EE91E0 CGlobal_DebugCycleThroughSpeechScript::Main (605v613): retail is a mixed heuristic/budget inline split; the GOTCHAS line has a new
+    c2 budget tracer;
+  - 0x00DB1F00 CNOVI_AffairWoman::Main (2858v2714): its draft needed the ENTITIES3 define, and the FableWin rewrite has not started.

@@ -43,6 +43,27 @@ public:
 };
 }
 FABLE_STATIC_ASSERT_AT(37, sizeof(NScript::CQ_BowerstoneTownLifeIntroScript) == 0x4c);
+#ifdef FABLE_RETAIL_CQ_BOWERSTONETOWNLIFEINTROSCRIPT_GUARDTOPOSH
+// Retail opt-in (B12A 2026-12-08, row 0x00D24A40 Main): the nested entity script CBowerstoneIntroGuardToPosh (Ego_r.pdb, 28 bytes:
+// CEntityScriptBase 0x14, ParentClass +0x14, PMasterData +0x18; the landed Alloc 0x00D24330 news 0x1c). FableWin.pdb LF_CLASS 0x11E5D:
+// ParentClass is `CQ_BowerstoneTownLifeIntroScript&` (LF_POINTER mode ref) and both members are protected; Main and Init are private
+// virtuals, GetParentScript public virtual, Alloc public static (no inline attribute on Main: an out-of-line member). Main 0x00D24A40 is
+// slot 1 of the entity vtable 0x012CB5E0 (Init 0x00D243E0, GetParentScript 0x00D243D0 landed). Declarations only.
+namespace NScript {
+class CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_BowerstoneTownLifeIntroScript&, CScriptDataBase*, const CScriptThing&); // 0x00D24330
+    virtual CScriptBase* GetParentScript() const;                        // 0x00D243D0
+private:
+    virtual void Init();                                                 // 0x00D243E0
+    virtual void Main();                                                 // 0x00D24A40
+protected:
+    CQ_BowerstoneTownLifeIntroScript& ParentClass;                       // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh)==0x1c);
+#endif
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_BOWERSTONETOWNLIFEINTROSCRIPT_H

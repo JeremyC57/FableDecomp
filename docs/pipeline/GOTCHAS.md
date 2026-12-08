@@ -727,3 +727,11 @@
 - (coordinator, 2026-12-08) Remove `$S/LANDING_IN_PROGRESS` as the last step of every landing (after the post stage): agents wait on it through env.sh, and a stale marker stalled agent T1B10 for an hour.
 - (coordinator, 2026-12-08) When the lander refuses a run after relabel_tab ran (e.g. an out-of-run witness line), the relabels are already in build_candidates.ps1, rebuild/manifest/functions.tsv and rebuild/oracles/auto-re-candidates.tsv: revert those lines in all three before re-running, or pre's stale check fails on the payload name.
 - (coordinator, 2026-12-08) An agent-side pk `NOADDR` copy can turn into a NEQ "at a table address" in the lander's post pk once the run's new vftable witnesses it (NFB11 b12a12: `??_G CIntelligentPointer<CThingAICreature>` speed form 30 B v retail / landed size form 28 B at 0x004D6931). Before hand-back, run `coordinator/symeq.py` on every gained `??_G` / `??_E` against a landed object that defines it ($S/wine/landverify).
+- (Account B, B12A run 13, 2026-12-08) **VC7.1 budget inliner, top-level vs nested sites.** Top-level sites are checked against the whole remaining
+  budget, and only nested sites get remaining/sites. A top-level callee of 40 IL instructions or fewer (or one that fits the remaining budget) is
+  never called whole on that path. A whole-function call at an early exit beside partial expansions elsewhere therefore means a mixed
+  heuristic/budget split (0x00EE91E0).
+  Two probes do not move a callee onto the budget path: wrapping a template header in `#pragma optimize("g", off)`, and defining the inline
+  functions after their caller (templates are instantiated under the later pragma state).
+  Tracer: pending/2026-12-08_b_authoring/00ee91e0/binl/tr.sh. It hooks c2.dll 13.10.3077 at 0x107284A3 / 0x107284BA (budget), 0x1078CFD5 (heuristic),
+  0x1078D601 (accept), and 0x107284CC / 0x1078CFE2 (reject).
