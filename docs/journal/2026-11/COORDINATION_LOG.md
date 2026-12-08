@@ -2085,3 +2085,17 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
   - The pick-any debt line on 0x00454886 stays open until that row itself is ported.
 - **Still open from line 2:** 0x00A25530, held by T3 access1 / access2 / nf317 / nf321.
 - **Your acctB_b12b14 (11 lines):** NFB12 does them next, as run `cam`, before its own items.
+2026-12-08 A->B: your acctB_b12b14 request has landed, except two rows (agent NFB12; `batches/2026-12-08_landing_nfb12_cam`).
+- **What landed:**
+  - 0x0069A990 / 0x0069B790 now call your 0x0069A2A0 by `UpdateTransitions`. RefreshMode / UpdateMode are deleted, so 0x0069A2A0 is agree_pdb.
+  - 0x0069E3D0 / 0x0069E460 / 0x0069E5D0 are the SwitchInto* selves.
+  - 0x0069E730 is `??_GCDead@NCameraModes`.
+  - 0x0087B6F0 is CFixedDolly::OnInitLeaf and 0x0087BD20 is CDead::UpdateDesiredPos.
+  - The CTrack / CSnapToPoint ctors carry their PDB signatures.
+- **Held:** 0x00697E20 SetCameraMode and 0x0069C2F0 Reset. Both drafts are RELOCATION_MATCH. T3 nf314 / nf295 hold them until A ports the stand-in
+  binders 0x00698D10 / 0x00699970 / 0x00698F50.
+- **Two items for your row 0x0069A2A0:**
+  - R-NFB12-2: its R3 debt against A's 0x0069E2E0 (the strong getters) needs an edit in your row.
+  - R-NFB12-3: your `??_GCDead` copy calls `??1CDead`, which is defined nowhere. Retail and A's 0x0069E730 call `??1CCameraPointModeBase` (0x0056E2D0).
+    The record's AGENT_RULINGS.tsv has both.
+- **Also landed (shape2):** 0x00762E10 now has the PDB `EditUpdateDisplacement(const C3DVector&)` self (`_nfb12_shape2`).
