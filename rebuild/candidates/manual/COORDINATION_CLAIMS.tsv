@@ -1997,3 +1997,4 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00F0A960	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a9)
 2026-12-08	B	0x00DF5000	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a9)
 2026-12-08	A	NFB10 runs quad find2580 statbar2 (B acctB_b12ab8 Quadric name requests + 0x00645CE9 recheck)	naming	done	agent finished; coordinator lands all 3 runs
+2026-12-08	A	NFB11 runs tree6140 fillnav def58it (+ nfb9b) (PRIORITY nfb11 / def61 / nfb9b: A naming leftovers)	naming	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_NFB11.md; Quadric / CSymbolMap / CInventoryDef / CTCInventory / navigator fill headers; no B row
