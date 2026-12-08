@@ -17752,14 +17752,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dbbed'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, long>, std::_Select1st<std::pair<EIdleStateGroup const, long>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>'
         Source = '00/4d/CTCCarryable_OnKill_004dbbed.cpp'
         TestSource = '00/4d/CTCCarryable_OnKill_004dbbed_test.cpp'
         PassPattern = 'AUTO_TINY_004dbbed_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004dbc3a'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, CAIStateGroupBase *>, std::_Select1st<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>'
         Source = '00/4d/CTCCarryable_OnKill_004dbc3a.cpp'
         TestSource = '00/4d/CTCCarryable_OnKill_004dbc3a_test.cpp'
         PassPattern = 'AUTO_TINY_004dbc3a_TEST PASS'
@@ -42917,14 +42917,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd52b'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, long>, std::_Select1st<std::pair<EIdleStateGroup const, long>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>'
         Source = '00/4d/CActiveFile_OnReadFinished_004dd52b.cpp'
         TestSource = '00/4d/CActiveFile_OnReadFinished_004dd52b_test.cpp'
         PassPattern = 'OK_004dd52b'
     }
     [pscustomobject]@{
         Address = '004dd56c'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, CAIStateGroupBase *>, std::_Select1st<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>'
         Source = '00/4d/CActiveFile_OnReadFinished_004dd56c.cpp'
         TestSource = '00/4d/CActiveFile_OnReadFinished_004dd56c_test.cpp'
         PassPattern = 'OK_004dd56c'
@@ -94058,14 +94058,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dfa89'
-        Module = 'std::map<T_004dfa89>'
+        Module = 'std::map<EIdleStateGroup, long, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>'
         Source = '00/4d/std_map_T_004dfa89_map_004dfa89.cpp'
         TestSource = '00/4d/std_map_T_004dfa89_map_004dfa89_test.cpp'
         PassPattern = '004dfa89_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004dfaa7'
-        Module = 'std::map<T_004dfaa7>'
+        Module = 'std::map<EIdleStateGroup, CAIStateGroupBase *, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>'
         Source = '00/4d/std_map_T_004dfaa7_map_004dfaa7.cpp'
         TestSource = '00/4d/std_map_T_004dfaa7_map_004dfaa7_test.cpp'
         PassPattern = '004dfaa7_TEST PASS'
@@ -124605,14 +124605,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dbc16'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EIdleStateGroup const, long>, std::allocator<std::pair<EIdleStateGroup const, long>>>'
         Source = '00/4d/global_Alloc24ByteStruct12_004dbc16.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct12_004dbc16_test.cpp'
         PassPattern = 'ALLOC22_004dbc16_PASS'
     }
     [pscustomobject]@{
         Address = '004dbc63'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EIdleStateGroup const, CAIStateGroupBase *>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>'
         Source = '00/4d/global_Alloc24ByteStruct13_004dbc63.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct13_004dbc63_test.cpp'
         PassPattern = 'ALLOC22_004dbc63_PASS'
@@ -125102,14 +125102,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd501'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, long>, std::_Select1st<std::pair<EIdleStateGroup const, long>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>'
         Source = '00/4d/global_TextureFormatHandler16_004dd501.cpp'
         TestSource = '00/4d/global_TextureFormatHandler16_004dd501_test.cpp'
         PassPattern = 'LISTINIT_004dd501_PASS'
     }
     [pscustomobject]@{
         Address = '004dd542'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, CAIStateGroupBase *>, std::_Select1st<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>'
         Source = '00/4d/global_TextureFormatHandler17_004dd542.cpp'
         TestSource = '00/4d/global_TextureFormatHandler17_004dd542_test.cpp'
         PassPattern = 'LISTINIT_004dd542_PASS'
@@ -165682,7 +165682,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e3275'
-        Module = '_unattributed'
+        Module = 'CTCIdleScheduler'
         Source = '00/4e/unattributed_CAggregate004e3275_004e3275.cpp'
         TestSource = '00/4e/unattributed_CAggregate004e3275_004e3275_test.cpp'
         PassPattern = '004e3275_TEST PASS'
@@ -411877,6 +411877,20 @@ $catalog = @(
         TestSource = '00/f3/CTriangleStripifier2_GenerateTriangleListAndStrip_00f3ea50_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
         PassPattern = '00f3ea50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004dfaa2'
+        Module = 'std::map<EIdleStateGroup, long, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>'
+        Source = '00/4d/stdmapEIdleStateGrouplongstdlessEIdleStateGroupstdallocatorstdpairEIdleStateGrou_map_004dfaa2.cpp'
+        TestSource = '00/4d/stdmapEIdleStateGrouplongstdlessEIdleStateGroupstdallocatorstdpairEIdleStateGrou_map_004dfaa2_test.cpp'
+        PassPattern = '004dfaa2_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '004dfac0'
+        Module = 'std::map<EIdleStateGroup, CAIStateGroupBase *, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>'
+        Source = '00/4d/stdmapEIdleStateGroupCAIStateGroupBasestdlessEIdleStateGroupstdallocatorstdpairE_map_004dfac0.cpp'
+        TestSource = '00/4d/stdmapEIdleStateGroupCAIStateGroupBasestdlessEIdleStateGroupstdallocatorstdpairE_map_004dfac0_test.cpp'
+        PassPattern = '004dfac0_TEST PASS'
     }
 )
 

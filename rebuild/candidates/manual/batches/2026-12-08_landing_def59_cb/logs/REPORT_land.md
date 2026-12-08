@@ -1,0 +1,1 @@
+- FAIL: lander: table counts {'delete': 9, 'add': 9} differ from the TABLE_CHANGES lines {'delete': 9, 'add': 10}

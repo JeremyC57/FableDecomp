@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?ListNode_AllocateNode_004dd501@@YGXK@Z	004dbc16	004dd501	the witness's old made-up helper; the tree constructor calls _Rb_tree_base(const allocator&) of map<EIdleStateGroup,long>, 0x004DBC16's new self
+add	??0?$_Rb_tree_base@U?$pair@$$CBW4EIdleStateGroup@@J@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z	004dbc16	004dd501	the tree constructor's call (0x004DD508); = 0x004DBC16's new self
+add	??0?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@ABU?$less@W4EIdleStateGroup@@@1@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z	004dd501	004dfa89	the map constructor's call (0x004DFA98); = 0x004DD501's new self (HEAD's 0x004DFA89 called a made-up member with no table line)

@@ -1,0 +1,5 @@
+# leaf ??1CTCIdleScheduler@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$map@W4EIdleStateGroup@@PAVCAIStateGroupBase@@U?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@4@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@XZ
+EQ	EQ	004e1537	b	strong	47	47	n	n	??0CTCIdleScheduler@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??_GCTCIdleScheduler@@UAEPAXI@Z

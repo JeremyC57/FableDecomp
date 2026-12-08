@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+004dfaa2	ACCEPT	(new row)	??1?$map@W4EIdleStateGroup@@JU?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@XZ	new row: implicit ~map<EIdleStateGroup,long> (FableWin); strict + non-strict RELOCATION_MATCH PASS (sandbox FABLE_ROOT)
+004dfac0	ACCEPT	(new row)	??1?$map@W4EIdleStateGroup@@PAVCAIStateGroupBase@@U?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@4@@std@@QAE@XZ	new row: implicit ~map<EIdleStateGroup,CAIStateGroupBase*> (FableWin); strict + non-strict RELOCATION_MATCH PASS (sandbox FABLE_ROOT)

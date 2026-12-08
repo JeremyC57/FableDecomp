@@ -1,0 +1,12 @@
+0:      	push	esi
+1:      	mov	esi, ecx
+3:      	lea	ecx, [esi + 0x18]
+6:      	call	0xb <??1CTCIdleScheduler@@UAE@XZ+0xb>
+00000007:  IMAGE_REL_I386_REL32	??1?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@XZ
+b:      	lea	ecx, [esi + 0xc]
+e:      	call	0x13 <??1CTCIdleScheduler@@UAE@XZ+0x13>
+0000000f:  IMAGE_REL_I386_REL32	??1?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@QAE@XZ
+13:      	mov	ecx, esi
+15:      	pop	esi
+16:      	jmp	0x1b <??1CTCIdleScheduler@@UAE@XZ+0x1b>
+00000017:  IMAGE_REL_I386_REL32	??1CTCBase@@UAE@XZ

@@ -1,0 +1,47 @@
+addr       parity           behav  name
+004e1537   WARN SHARED_HEADER_AVAILABLE CTCIdleScheduler (engine/CTCIdleScheduler.h)
+004e1537   WARN RELOC_NAME: ??0CIdleStateMap@@QAE@XZ -> 004dfaa7 labelled 'std::map<T_004dfaa7>::map'
+004e1537   WARN RELOC_NAME: ??0CIdleWeightMap@@QAE@XZ -> 004dfa89 labelled 'std::map<T_004dfa89>::map'
+004e1537   RELOCATION_MATCH PASS   CTCIdleScheduler
+004e3275   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+004e3275   WARN RELOC_NAME: ??1CMember_004dd52b@@QAE@XZ -> 004dd52b labelled '_global::StdList_Dtor_004dd52b'
+004e3275   WARN RELOC_NAME: ??1CMember_004dd56c@@QAE@XZ -> 004dd56c labelled '_global::StdList_Dtor_004dd56c'
+004e3275   WARN STANDIN_LEAF ??1CAggregate_004e3275@@QAE@XZ (catalog _unattributed::~CAggregate_004e3275; address-only name)
+004e3275   RELOCATION_MATCH PASS   ~CAggregate_004e3275
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 004e3259.obj; graded the largest function
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 004e3259.obj; graded the largest function
+004e3259   WARN RELOC_NAME: ?CTCIdleScheduler_Destruct@@YIXPAX@Z -> 004e3275 labelled '_unattributed::~CAggregate_004e3275'
+004e3259   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dd56c   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+004dd56c   WARN RELOC_NAME: ?CActiveFile_helper_004dbc3a@@YIXPAUCActiveFile@@@Z -> 004dbc3a labelled '_global::RbTree_Clear_004dbc3a'
+004dd56c   RELOCATION_MATCH PASS   StdList_Dtor_004dd56c
+004dd52b   WARN SHARED_HEADER_AVAILABLE CActiveFile (engine/CActiveFile.h)
+004dd52b   RELOCATION_MATCH PASS   StdList_Dtor_004dd52b
+004dbc3a   WARN RELOC_NAME: ?AutoTinyFreeListAllocation_004da468@@YGXPAX@Z -> 004da468 labelled 'std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, CAIStateGroupBase *>, std::_Select1st<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>::_M_erase'
+004dbc3a   RELOCATION_MATCH PASS   RbTree_Clear_004dbc3a
+004dbbed   WARN RELOC_NAME: ?AutoTinyFreeListAllocation_004da43b@@YGXPAX@Z -> 004da43b labelled 'std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, long>, std::_Select1st<std::pair<EIdleStateGroup const, long>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>::_M_erase'
+004dbbed   RELOCATION_MATCH PASS   RbTree_Clear_004dbbed
+004dfaa7   WARN RELOC_NAME: ?_Rb_tree_004dd542@map_T_004dfaa7@std@@QAEXPAD0@Z -> 004dd542 labelled 'TextureFormat_Handler_17'
+004dfaa7   WARN STANDIN_LEAF ?map@map_T_004dfaa7@std@@QAEPAU12@XZ (catalog std::map<T_004dfaa7>::map; address-only name)
+004dfaa7   RELOCATION_MATCH PASS   map
+004dd542   WARN RELOC_NAME: ?ListNode_AllocateNode_004dd542@@YGXK@Z -> 004dbc63 labelled 'Alloc_24ByteStruct_13'
+004dd542   RELOCATION_MATCH PASS   TextureFormat_Handler_17
+004dbc63   RELOCATION_MATCH PASS   Alloc_24ByteStruct_13
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 004e3f3f.obj; graded the largest function
+  WARN leaf "`scalar_deleting_destructor'" matches no symbol in 004e3f3f.obj; graded the largest function
+004e3f3f   WARN RELOC_NAME: ?DestructMember_004dd52b@@YIXPAX@Z -> 004dd52b labelled '_global::StdList_Dtor_004dd52b'
+004e3f3f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 11
+  004e1537 RELOCATION_MATCH CTCIdleScheduler::??0CTCIdleScheduler@@QAE@AAVCThing@@@Z
+  004e3275 RELOCATION_MATCH _unattributed::??1CAggregate_004e3275@
+  004e3259 RELOCATION_MATCH CTCIdleScheduler::`scalar_deleting_destructor'
+  004dd56c RELOCATION_MATCH _global::OnReadFinished
+  004dd52b RELOCATION_MATCH _global::OnReadFinished
+  004dbc3a RELOCATION_MATCH _global::OnKill
+  004dbbed RELOCATION_MATCH _global::OnKill
+  004dfaa7 RELOCATION_MATCH std::map<T_004dfaa7>::?map@map_T_004dfaa7@std@@
+  004dd542 RELOCATION_MATCH _global::TextureFormat_Handler_17
+  004dbc63 RELOCATION_MATCH _global::Alloc_24ByteStruct_13
+  004e3f3f RELOCATION_MATCH CIdleSchedulerDef::`scalar_deleting_destructor'
+EXIT 0

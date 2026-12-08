@@ -1,0 +1,7 @@
+addr       parity           behav  name
+004dfa89   LEAF_MISMATCH(?map@map_T_004dfa89@std@@QAEPAU12@XZ) PASS   map
+004dd501   LEAF_MISMATCH(?TextureFormat_Handler_16@ListNodeOwner_004dd501@@QAEPAU1@KK) PASS   TextureFormat_Handler_16
+004dbc16   LEAF_MISMATCH(?Alloc_24ByteStruct_12@@YIPAPAXPAPAXPAX1@Z) PASS   Alloc_24ByteStruct_12
+
+WINS: 0
+EXIT 0

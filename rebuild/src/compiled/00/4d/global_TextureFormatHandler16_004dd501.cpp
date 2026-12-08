@@ -1,5 +1,19 @@
-#pragma optimize("s",on)
-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
-void __stdcall ListNode_AllocateNode_004dd501(unsigned long variant);
-struct ListNodeOwner_004dd501 { ListNodeEntry* node; unsigned long count; ListNodeOwner_004dd501* TextureFormat_Handler_16(unsigned long unused,unsigned long variant); };
-ListNodeOwner_004dd501* ListNodeOwner_004dd501::TextureFormat_Handler_16(unsigned long,unsigned long variant){ListNode_AllocateNode_004dd501(variant);count=0;node->state=0;node->payload=0;node->next=node;node->prev=node;return this;}
+// std::_Rb_tree<EIdleStateGroup, pair<const EIdleStateGroup, long>, ...>::_Rb_tree(const less&, const allocator_type&) -- STLport 4.6 tree
+//   constructor: _Rb_tree_base(alloc) allocates the header, then count 0, header red, parentless, self-linked
+// Leaf: ??0?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@ABU?$less@W4EIdleStateGroup@@@1@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@1@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD501, 42 bytes, thiscall `ret 8`, /Os.
+// Identity (agent DEF59, 2026-12-08): the only caller is map<EIdleStateGroup,long>::map() 0x004DFA89 (call at 0x004DFA98; respelt in this
+//   run). Was the made-up self TextureFormat_Handler_16; it called the base constructor 0x004DBC16 as the made-up
+//   ?ListNode_AllocateNode_004dd501@@YGXK@Z. The twin of run cb's 0x004DD542 (map<EIdleStateGroup,CAIStateGroupBase*>).
+// Name: STLport 4.6 _tree.h `_Rb_tree(const _Compare& __comp, const allocator_type& __a)`; a plain std:: spelling (agree_std, Q57-2).
+// Model: the landed 0x00593A9D form (FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE, explicit instantiation; the base constructor 0x004DBC16 is
+//   a call).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "stlport/fable_map.h"
+enum EIdleStateGroup;
+template std::_Rb_tree<EIdleStateGroup, std::pair<const EIdleStateGroup, long>, std::_Select1st<std::pair<const EIdleStateGroup, long> >,
+    std::less<EIdleStateGroup>, std::allocator<std::pair<const EIdleStateGroup, long> > >::_Rb_tree(const std::less<EIdleStateGroup>&,
+    const std::allocator<std::pair<const EIdleStateGroup, long> >&);

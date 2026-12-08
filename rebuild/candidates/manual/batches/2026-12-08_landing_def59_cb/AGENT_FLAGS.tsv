@@ -1,0 +1,6 @@
+id	address	flag	evidence
+F59-1	004e3275 004e3259 004e3f3f	thin rows (`#include "../src/compiled/..."`, the 0x00594CD2 pattern): 0x004E3275 / 0x004E3259 include run cb's own 0x004E1537 file (same landed path, new content), 0x004E3F3F the unchanged landed 0x004E3F21 file. Graded with FABLE_HDR_OVERLAY=$A/HEADERS so the include resolved to a byte-identical copy of the new 0x004E1537 source	runs/cb/README.md
+F59-2	004dfaa2 004dfac0	new rows graded in a sandbox FABLE_ROOT (functions.tsv + MANIFEST_ROW.tsv; DEF57 F57-5 method); no tool changed; nothing written through the symlinks (find -newer)	runs/cc/README.md
+F59-3	004dfaa2	added beyond the queue line (0x004DFAC0 only): the identical ~map<EIdleStateGroup,long> stub one map earlier, the same evidence (FableWin publics, 0x004E3F21 object EQ)	runs/cc/README.md
+F59-4	004dfa89 004dd501 004dbc16	run cd added beyond the brief: the <EIdleStateGroup,long> twins of cb's map ctor family, found EQ in the landed 0x004E3F21 object by cb's census	runs/cd/README.md
+F59-5	(census)	the first cb census returned 182 CLFAIL (wine pipe trap: no wineserver); rerun after `wine cmd /c exit`, 0 CLFAIL	runs/cb/evidence/CENSUS_cb.txt

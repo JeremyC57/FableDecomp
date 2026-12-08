@@ -1,0 +1,27 @@
+addr       parity           behav  name
+004dbbed   RELOCATION_MATCH PASS   clear
+004dbc3a   RELOCATION_MATCH PASS   clear
+004dbc63   RELOCATION_MATCH PASS   _Rb_tree_base
+004dd52b   RELOCATION_MATCH PASS   ~_Rb_tree
+004dd542   RELOCATION_MATCH PASS   _Rb_tree
+004dd56c   RELOCATION_MATCH PASS   ~_Rb_tree
+004dfaa7   RELOCATION_MATCH PASS   map
+004e1537   RELOCATION_MATCH PASS   CTCIdleScheduler
+004e3259   WARN STANDIN_LEAF ??_GCTCIdleScheduler@@UAEPAXI@Z (catalog CTCIdleScheduler::`scalar_deleting_destructor'; names another function)
+004e3259   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e3275   RELOCATION_MATCH PASS   ~CTCIdleScheduler
+004e3f3f   WARN STANDIN_LEAF ??_GCIdleSchedulerDef@@UAEPAXI@Z (catalog CIdleSchedulerDef::`scalar_deleting_destructor'; names another function)
+004e3f3f   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 11
+  004dbbed RELOCATION_MATCH std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, long>, std::_Select1st<std::pair<EIdleStateGroup const, long>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>::?clear@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAEXXZ
+  004dbc3a RELOCATION_MATCH std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, CAIStateGroupBase *>, std::_Select1st<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>::?clear@?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@QAEXXZ
+  004dbc63 RELOCATION_MATCH std::_Rb_tree_base<std::pair<EIdleStateGroup const, CAIStateGroupBase *>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@1@@Z
+  004dd52b RELOCATION_MATCH std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, long>, std::_Select1st<std::pair<EIdleStateGroup const, long>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>::??1?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@J@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@J@std@@@3@@std@@QAE@XZ
+  004dd542 RELOCATION_MATCH std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, CAIStateGroupBase *>, std::_Select1st<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>::??0?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@QAE@ABU?$less@W4EIdleStateGroup@@@1@ABV?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@1@@Z
+  004dd56c RELOCATION_MATCH std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, CAIStateGroupBase *>, std::_Select1st<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>::??1?$_Rb_tree@W4EIdleStateGroup@@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@U?$_Select1st@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@U?$less@W4EIdleStateGroup@@@3@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@3@@std@@QAE@XZ
+  004dfaa7 RELOCATION_MATCH std::map<EIdleStateGroup, CAIStateGroupBase *, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>::??0?$map@W4EIdleStateGroup@@PAVCAIStateGroupBase@@U?$less@W4EIdleStateGroup@@@std@@V?$allocator@U?$pair@$$CBW4EIdleStateGroup@@PAVCAIStateGroupBase@@@std@@@4@@std@@QAE@XZ
+  004e1537 RELOCATION_MATCH CTCIdleScheduler::??0CTCIdleScheduler@@QAE@AAVCThing@@@Z
+  004e3259 RELOCATION_MATCH CTCIdleScheduler::??_GCTCIdleScheduler@@UAEPAXI@Z
+  004e3275 RELOCATION_MATCH CTCIdleScheduler::??1CTCIdleScheduler@@UAE@XZ
+  004e3f3f RELOCATION_MATCH CIdleSchedulerDef::??_GCIdleSchedulerDef@@UAEPAXI@Z

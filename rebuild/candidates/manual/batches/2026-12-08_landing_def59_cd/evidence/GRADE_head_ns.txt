@@ -1,0 +1,13 @@
+addr       parity           behav  name
+004dfa89   WARN RELOC_NAME: ?_Rb_tree_004dd501@map_T_004dfa89@std@@QAEXPAD0@Z -> 004dd501 labelled 'TextureFormat_Handler_16'
+004dfa89   WARN STANDIN_LEAF ?map@map_T_004dfa89@std@@QAEPAU12@XZ (catalog std::map<T_004dfa89>::map; address-only name)
+004dfa89   RELOCATION_MATCH PASS   map
+004dd501   WARN RELOC_NAME: ?ListNode_AllocateNode_004dd501@@YGXK@Z -> 004dbc16 labelled 'Alloc_24ByteStruct_12'
+004dd501   RELOCATION_MATCH PASS   TextureFormat_Handler_16
+004dbc16   RELOCATION_MATCH PASS   Alloc_24ByteStruct_12
+
+WINS: 3
+  004dfa89 RELOCATION_MATCH std::map<T_004dfa89>::?map@map_T_004dfa89@std@@
+  004dd501 RELOCATION_MATCH _global::TextureFormat_Handler_16
+  004dbc16 RELOCATION_MATCH _global::Alloc_24ByteStruct_12
+EXIT 0
