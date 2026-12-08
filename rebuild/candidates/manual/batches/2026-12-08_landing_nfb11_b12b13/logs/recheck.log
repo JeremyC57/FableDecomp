@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00b428e0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00b428e0   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00b428e0   WARN SHARED_HEADER_AVAILABLE CEngineWorldMap (engine/CEngineWorldMap.h)
+00b428e0   RELOCATION_MATCH PASS   SetStaticMapFileForUse
+
+WINS: 1
+  00b428e0 RELOCATION_MATCH CEngineWorldMap::?SetStaticMapFileForUse@CEngineWorldMap@@QAEXABVCWideString@@@Z

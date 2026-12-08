@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?ReportStaticMapProgress@@YIXABVCCharString@@_NMI@Z	009e9f40	00b428e0	acctB_b12b13: 0x00B428E0 now calls NProgressDisplay::DisplayProgress (0x009E9F40's self, Ego_r 0x00B3BFE0 + FableWin 0x02FB35A0, already bound, witness 004350d0) through engine/NProgressDisplay.h; site-local stand-in spelling, a second name for the address

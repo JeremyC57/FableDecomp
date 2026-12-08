@@ -6,11 +6,13 @@
 // Retail00b428e0 length245. Actual donor engine/CEngineWorldMap.h differs:
 // filename+3c vs native+30; StaticMapOpenState+228 vs native+1b0 (smaller retail file object).
 // Uses actual fable_string.h; no local string replica. Strings copied from retail pools.
+// NFB11 run b12b13: the progress calls take the PDB DisplayProgress(text, progress, flag1, flag2) (__fastcall: text ecx, flag1 dl, progress and
+//   flag2 on the stack), the same registers / stack slots as the old (text, bool, float, unsigned) stand-in.
 #define CEngineWorldMap CEngineWorldMapDonorLayout
 #include "engine/CEngineWorldMap.h"
 #undef CEngineWorldMap
 #include "fable_string.h"
-void FABLE_FASTCALL ReportStaticMapProgress(const CCharString&,bool,float,unsigned); //009e9f40
+#include "engine/NProgressDisplay.h"   // NProgressDisplay::DisplayProgress 0x009E9F40 (Ego_r 0x00B3BFE0 + FableWin 0x02FB35A0; was the site-local ReportStaticMapProgress stand-in, acctB_b12b13)
 struct CEngineLandscapeMemoryManager {void EnablePoolAllocation(bool);}; //00bda070 ?EnablePoolAllocation@CEngineLandscapeMemoryManager@@QAEX_N@Z (Ego_r + FableWin; NF384, was the made-up CStaticMapPool)
 struct CStaticMapEngineState {unsigned char UnrelatedState[0x6b0];CEngineLandscapeMemoryManager* Pool;};
 extern CStaticMapEngineState* gStaticMapEngineState; //01436ea8
@@ -25,14 +27,14 @@ private:
  void LoadWaterData(); //00b41fa0
 };
 void CEngineWorldMap::SetStaticMapFileForUse(const CWideString& file){
- {CCharString m("SetStaticMapFileForUse: CloseStaticMapFile",-1);ReportStaticMapProgress(m,false,-1.0f,0);}
+ {CCharString m("SetStaticMapFileForUse: CloseStaticMapFile",-1);NProgressDisplay::DisplayProgress(m,-1.0f,false,false);}
  CloseStaticMapFile();
- {CCharString m("SetStaticMapFileForUse: EnablePoolAllocation",-1);ReportStaticMapProgress(m,false,-1.0f,0);}
+ {CCharString m("SetStaticMapFileForUse: EnablePoolAllocation",-1);NProgressDisplay::DisplayProgress(m,-1.0f,false,false);}
  gStaticMapEngineState->Pool->EnablePoolAllocation(true);
  StaticMapBankName=file; // the copy operator= 0x0099B7D0
- {CCharString m("SetStaticMapFileForUse: OpenStaticMaps",-1);ReportStaticMapProgress(m,false,-1.0f,0);}
+ {CCharString m("SetStaticMapFileForUse: OpenStaticMaps",-1);NProgressDisplay::DisplayProgress(m,-1.0f,false,false);}
  OpenStaticMaps((CEngineMap::STATIC_MAP_OPEN_STATE)1);
  StaticMapOpenState=3;
- {CCharString m("SetStaticMapFileForUse: LoadWaterData",-1);ReportStaticMapProgress(m,false,-1.0f,0);}
+ {CCharString m("SetStaticMapFileForUse: LoadWaterData",-1);NProgressDisplay::DisplayProgress(m,-1.0f,false,false);}
  LoadWaterData();
 }

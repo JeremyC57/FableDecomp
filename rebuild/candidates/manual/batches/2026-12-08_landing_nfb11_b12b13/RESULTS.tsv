@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00b428e0	ACCEPT	?SetStaticMapFileForUse@CEngineWorldMap@@QAEXABVCWideString@@@Z	?SetStaticMapFileForUse@CEngineWorldMap@@QAEXABVCWideString@@@Z	acctB_b12b13 line 1: binder respell ReportStaticMapProgress stand-in -> NProgressDisplay::DisplayProgress (engine/NProgressDisplay.h); non-strict RELOCATION_MATCH PASS; strict HEADER_POLICY unchanged from HEAD (local CEngineWorldMap layout: retail +0x3C / +0x228 v the shared header +0x30 / +0x1B0)

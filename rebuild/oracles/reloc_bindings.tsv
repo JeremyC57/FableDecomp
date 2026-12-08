@@ -4526,7 +4526,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?CloseStaticMap@CEngineWaterRenderer@@QAEXXZ	00b6db80	00b40000
 ?erase@CRetailBoxVector_00b424d0@@QAEXPAUC2DBoxI_00b424d0@@0@Z	00515bc0	00b424d0
 ?EnablePoolAllocation@CEngineLandscapeMemoryManager@@QAEX_N@Z	00bda070	00b428e0
-?ReportStaticMapProgress@@YIXABVCCharString@@_NMI@Z	009e9f40	00b428e0
 ?gStaticMapEngineState@@3PAUCStaticMapEngineState@@A	01436ea8	00b428e0
 ?DeleteMap@CEngineWorldMap@@QAEXJ@Z	00b42b10	00b42c70
 ?Destroy_009d6a60@@YIXPAX@Z	009d6a60	00b433c0
