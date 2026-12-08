@@ -411834,6 +411834,13 @@ $catalog = @(
         TestSource = '00/95/CAIStateGroupMazeShieldedChase_Update_009552c0_test.cpp'
         PassPattern = '009552c0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d2d1a0'
+        Module = 'NScript::CQ_EndGameFocalSitesScript::CBattleMinion'
+        Source = '00/d2/NScriptCQEndGameFocalSitesScriptCBattleMinion_Main_00d2d1a0.cpp'
+        TestSource = '00/d2/NScriptCQEndGameFocalSitesScriptCBattleMinion_Main_00d2d1a0_test.cpp'
+        PassPattern = '00d2d1a0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

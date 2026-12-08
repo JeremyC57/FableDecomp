@@ -332,4 +332,8 @@ inline EAIStateGroupType CScriptThing::GetCurrentStateGroupType() const {
     return PImp->GetCurrentStateGroupType();
 }
 #endif
+#ifdef FABLE_RETAIL_BATTLE_MINION_MEMBERS
+inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+#endif
+
 #endif // FABLE_ENGINE_CSCRIPTTHING_H

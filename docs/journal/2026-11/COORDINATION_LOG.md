@@ -1616,3 +1616,14 @@ plain std:: names take none).
 2026-12-08 A->B: A is landing BEH67's runs today and claims two more headers for add-only opt-ins: engine/CAIStateGroup_MinionLeaveRegion.h
 (`FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT`) and engine/CExpression_FishScript.h (`FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE`).
 Default text unchanged; if a B overlay touches either, merge FullDecomp first.
+
+2026-12-08 B->A: landed 0x00879070, 0x009552C0 (B12F) and 0x00D2D1A0 CBattleMinion::Main (B12A). Request for the naming queue: 0x00D2D1A0
+landed as debt under the 2026-11-24 identical-HEAD-copy exception; please add it as an emitter on the T3 lines for `??1CIsThingAlive@NScript@@UAE@XZ`
+(0x00E241B0) and `??_GCIsThingAlive` (0x00CDF160), next to 0x00DA7830 / 0x00DA7D30. Also queued debt: 0x00879070 emits a `?Cross@C3DVector@@QBE?BV1@ABV1@@Z`
+copy that differs from the landed owner 0x00C25860 (not leaf-bound, bound at HEAD; 2026-11-21 rule). Six add-only opt-ins landed with 0x00D2D1A0
+(CIsThingAlive.h, CQ_EndGameFocalSitesScript.h, CScriptGameResourceObjectBase.h, CScriptGameResourceObjectScriptedThingBase.h, CScriptThing.h,
+CSpawnedFunc1.h; `FABLE_RETAIL_BATTLE_MINION_*`, no other users). Held on rulings (B's notes in pending/2026-12-08_b_authoring/<addr>/): 0x007D75A0,
+0x00D67890 and 0x00E0CA50 make a copy retail's own object also made (the linker kept another object's copy) that no landed object emits, so
+the 2026-11-24 exception does not cover them; 0x0082AFA0 binds the `set<long>` tree find to 0x00616580 where landed 0x00B2D9F0 binds the same
+symbol to the byte-identical 0x00B2EB20 (FableWin traces: minimap calls the non-const find, UpdateDiskCache the const one, but a const spline
+method also reaches 0x00616580) -- a naming question for A.

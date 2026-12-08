@@ -27,11 +27,18 @@ namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_EndGameFocalSitesScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
+#ifdef FABLE_RETAIL_END_GAME_BATTLE_MINION_TEST_DECLS
+    // Test only: Ego_r / FableWin ??0CQ_EndGameFocalSitesScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z.
+    CQ_EndGameFocalSitesScript(CScriptDataBase*, CGameScriptInterfaceBase&);
+#endif
     virtual void RegisterMain();                                         // 0x00D2A950
     virtual void Main();
     virtual void Init();                                                 // 0x00D2A8A0
     virtual void OnPersist(CPersistContext&);                            // 0x00D2AA10
     class CEndGameFocalSite;                                             // Alloc 0x00D2C140
+#ifdef FABLE_RETAIL_END_GAME_BATTLE_MINION_PASS29
+    void FadeCreatureUp(CScriptThing);
+#endif
     class CBattleMinion;                                                 // Alloc 0x00D2C340
     class CBattleGuard;                                                  // Alloc 0x00D2C430
     class CEndGameJackOfBlades;                                          // Alloc 0x00D2C260
@@ -119,5 +126,27 @@ protected:
 }
 #endif
 
+#ifdef FABLE_RETAIL_END_GAME_BATTLE_MINION_PASS29
+namespace NScript {
+class CQ_EndGameFocalSitesScript::CBattleMinion : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_EndGameFocalSitesScript&, CScriptDataBase*, const CScriptThing&);
+#ifdef FABLE_RETAIL_END_GAME_BATTLE_MINION_TEST_DECLS
+    // Test only: the entity constructor the landed Alloc 0x00D2C340 expands, and the implicit virtual destructor.
+    CBattleMinion(CQ_EndGameFocalSitesScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent), PMasterData((CQ_SunnyvaleMasterData*)data) { }
+    virtual ~CBattleMinion();
+#endif
+    virtual CScriptBase* GetParentScript() const;
+private:
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPredicateFail();
+protected:
+    CQ_EndGameFocalSitesScript& ParentClass;
+    CQ_SunnyvaleMasterData* PMasterData;
+};
+}
+#endif
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_ENDGAMEFOCALSITESSCRIPT_H

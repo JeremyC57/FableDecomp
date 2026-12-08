@@ -1,0 +1,7 @@
+address	state	best_grade	grades	best_source	note
+007d75a0	blocked	RELOCATION_MATCH	5	/opt/fable_lane/w22/b1208/007d75a0/007d75a0.cpp	leaf exact, vland PASS, vt PASS; held only by ??_GCCardDef 54v28 (004ec0d4): retail own TU emits 54 too; needs ruling (BLOCKED.md)
+00d2d1a0	matched	RELOCATION_MATCH	9	/opt/fable_lane/w22/b1208/00d2d1a0/00d2d1a0.cpp	exact; debt copies with landed witness (00da7830/00da7d30), T3 booking is coordinator's; vland PASS; vt PASS + omission LINK_FAIL
+00e0ca50	working	DIFFER(1221v1223)	2	/opt/fable_lane/w22/b1208/00e0ca50/v/t85.cpp	c0 (row-text pragmas) exact but not landable; /d2inlT85 pragma-free 1221v1223 with copies EQ; next: in-place terminate exit + 12B stack (NOTES.md)
+0082afa0	blocked	RELOCATION_MATCH	1	/opt/fable_lane/w22/b1208/0082afa0/0082afa0.cpp	vland PASS + RELOC_CONFLICT (set<long> find: 00616580 v landed 00b2eb20); vt PASS; all copies EQ; needs naming ruling
+00d67890	blocked	RELOCATION_MATCH	1	/opt/fable_lane/w22/b1208/00d67890/v/b24.cpp	leaf exact (b24 full-replacement header); leaf-called ~vector/map::operator[] copies NEQ, no landed witness in 15 objects; needs ruling + NF436 port
+00db3fa0	working	RELOCATION_MATCH	2	/opt/fable_lane/w22/b1208/00db3fa0/00db3fa0.cpp	leaf exact, vland PASS, debt copies witnessed (00e799f0); behaviour test is a standalone model (omission control PASSes) -> needs a linked fixture
