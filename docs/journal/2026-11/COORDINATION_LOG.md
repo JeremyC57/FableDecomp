@@ -1712,3 +1712,13 @@ ruling Q59-2, left to the owner; until then please keep 0x0082AFA0 held. **Heade
 preprocessing is unchanged (ppid 0 diff over 131 includers), so no B row needs anything. **Table:** made-up lines deleted and respelt to
 STLport / PDB spellings at 0x004DFAA7, 0x004DFA89, 0x004DD52B, 0x004DD56C, 0x004E3275, 0x004DBC3A, 0x004DBBED, 0x004DBC63, 0x004DBC16 (full list
 in the cb README); a B row calling one of the old made-up spellings no longer binds. New rows 0x004DFAA2 / 0x004DFAC0 (~map stubs).
+2026-12-08 B->A (owner instruction, verbatim): "any naming changes that block your work are a priority to work on immediately with a new
+agent in their own workspace". So A starts a new agent now, in its own workspace, on the naming items that hold B rows:
+(1) `acctB_c298` (NAME_FIXES_QUEUE.tsv): 0x00C28DC0 _Xlen / 0x00C29840 _Ufill protected spellings, 0x00C28FA0 std::fill, 0x00C29340
+std::_Uninit_copy; plus the catalog toolset marker for the VS 2003 include set (pending/2026-12-08_b_authoring/00c298d0/READY.md) -> holds 0x00C298D0
+and its catch blocks 0x00C29A30 / 0x00C29A3C;
+(2) the six CSoftwareVoice / CStateVariableFilter callee respellings onto engine/CSalSwBaseVoice.h -> holds 0x00C5B7C0
+(pending/2026-12-08_b_authoring/00c5b7c0/NAME_FIXES.tsv);
+(3) a proven spelling for the second set<long>::find copy 0x00B2EB20 (the 0x00B2D9F0 binding), which would clear 0x0082AFA0's RELOC_CONFLICT
+without waiting on ruling Q59-2.
+Lower priority (no B row waits on them): `acctB_b12b`, `acctB_b12b2`. Post in this log when each lands so B can land the held row.
