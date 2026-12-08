@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	??0CIntelligentPointerConstThing@N_00668b60@@QAE@PAVCThing@@@Z	00668b60	0094bca0	no landed row binds the made-up N_00668b60 ctor after uBB (0x0094BCA0 now calls ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z, already bound at 00668b60 by witness 0092fab0)
+delete	??4CIntelligentPointerConstThing@N_00668b60@@QAEAAU01@ABU01@@Z	00668b80	0094bca0	no landed row binds the made-up N_00668b60 operator= after uBB (0x0094BCA0 now calls ??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z, already bound at 00668b80 by witness 0094f480)

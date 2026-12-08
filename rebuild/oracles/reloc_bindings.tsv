@@ -34449,8 +34449,6 @@ _ScaleGlobalIntToInt64_0066fab0_Scale	0137ea24	0066fab0
 ?SetTargetOverride@CTCWillLightning@@QAEXPAVCThing@@@Z	0079f910	008b9c90
 ?SetTimeToCastLightning@CTCWillLightning@@QAEXM@Z	0079f5f0	008b9c90
 ?ClearAllThingsToNotAttack@CTCTargetingAI@@QAEXXZ	007f6160	00911a90
-??0CIntelligentPointerConstThing@N_00668b60@@QAE@PAVCThing@@@Z	00668b60	0094bca0
-??4CIntelligentPointerConstThing@N_00668b60@@QAEAAU01@ABU01@@Z	00668b80	0094bca0
 ?GetCustomer@CTCShopKeeper@@QBEPAVCThingCreatureBase@@XZ	00798d80	0094bca0
 ?DeleteData@?$CCountedPointer@VCEngineSceneGrid@@@@SIXPAX@Z	00b94f90	00b94540
 ?MovePrimitivesDown@CEngineSceneGrid@@AAEXXZ	00b93860	00b94540

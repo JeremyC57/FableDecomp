@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00668b80   RELOCATION_MATCH PASS   operator=
+0094bca0   WARN SHARED_HEADER_AVAILABLE CTCShop (engine/CTCShop.h)
+0094bca0   WARN SHARED_HEADER_AVAILABLE COpinionReactionManager (engine/COpinionReactionManager.h)
+0094bca0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0094bca0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0094bca0   HEADER_POLICY    -      IsRunnable
+
+WINS: 1
+  00668b80 RELOCATION_MATCH CIntelligentPointer<CThingCreatureBase>::??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z

@@ -7,14 +7,21 @@
 // Callees: CAIStateGroupBase::GetPWorld @ 0x008FCFC0, CWorld::GetWorldFrame @ 0x0049D870 (static), CVectorMap::LowerBound
 //          @ 0x0040F020 (inlined GetInterface 0x90 = CTCShopKeeper, bit 16 of +0x30 tested in memory), IsSpeaking
 //          @ 0x008644E0 (__fastcall), CAIStateGroup_WorkBase::IsInWorkHours @ 0x0094BEF0, CTCShopKeeper::GetShopTC
-//          @ 0x00798F50 / GetShopThing @ 0x00798D80, CIntelligentPointer<const CThing>(CThing*) @ 0x00668B60 and
+//          @ 0x00798F50 / GetShopThing @ 0x00798D80, CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) @ 0x00668B60 and
 //          operator= @ 0x00668B80 (both out of line), ~CBaseIntelligentPointer @ 0x00A01C10, GetPItem @ 0x00A01B50,
 //          CAIStateGroupBase::GetPThingWorld @ 0x008FCFA0, COpinionReactionManager::GetThingAttitudeToPlayer @ 0x00701840.
-// Shape: HasTC + entry pick (keeper in edi); each PStall assignment is an implicit conversion (the frame temporary's
+// Shape: HasTC + entry pick (keeper in edi); each Customer assignment is an implicit conversion (the frame temporary's
 //          address is re-taken for the out-of-line operator=); the result is
-//          `PStall.GetPItem() != 0` (neg/sbb/neg).
+//          `Customer.GetPItem() != 0` (neg/sbb/neg).
 // Layout: no engine header for this class; modelled locally like the landed OnReplace / IsStillValid rows (next hawk
-//          frame +0x14, PStall +0x18); the shop's +0x50 flag is descriptive.
+//          frame +0x14, Customer +0x18: Ego_r.pdb NextHawkFrame / Customer); the shop's +0x50 flag is descriptive.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+// BEH69 uBB: Customer is CIntelligentPointer<CThingCreatureBase> (Ego_r.pdb CAIStateGroup_MinionHawkingFromStall +0x18 `Customer`;
+//   FableWin.pdb IsRunnable 0x02BC65B0 calls ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z and
+//   ??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z three times each): the (T*) ctor 0x00668B60 and operator= 0x00668B80
+//   are out of line, so the header's CTOR_OUTOFLINE / ASSIGN_OUTOFLINE declarations (was a row-local N_00668b60::CIntelligentPointerConstThing).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
 class CTCBase;
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
@@ -58,12 +65,6 @@ class CWorld { public:
 };
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-namespace N_00668b60 { struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>
-    CIntelligentPointerConstThing(CThing* item);    // 0x00668B60
-    CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other);   // 0x00668B80
-}; } using N_00668b60::CIntelligentPointerConstThing;
 class CAIBrain { public:
     unsigned char _pad[0x18];
     CThing* PCreature;                          // +0x18
@@ -85,7 +86,7 @@ class CAIBrain { public:
 struct CAIStateGroup_MinionHawkingFromStall : CAIStateGroup_WorkBase<CAIStateGroupBase> {
     CThing* GetCreature() const { return PBrain->PCreature; }   // (the row's helper, moved here from its local base model)
     long NextHawkFrame;                         // +0x14 (descriptive)
-    CIntelligentPointerConstThing PStall;       // +0x18
+    CIntelligentPointer<CThingCreatureBase> Customer;   // +0x18 (Ego_r.pdb)
     bool IsRunnable();
 };
 
@@ -99,15 +100,15 @@ bool CAIStateGroup_MinionHawkingFromStall::IsRunnable()
         if (!NCreatureAI::IsSpeaking(*(const CThingCreatureBase*)creature) && StayInShop()) {
             CTCShop* shop = keeper->GetShopTC();
             if (shop) {
-                PStall = keeper->GetCustomer();
-                if (!((CThing*)PStall.GetPItem()) && shop->OnTheSpot) {
-                    PStall = GetCreature();
+                Customer = keeper->GetCustomer();
+                if (!((CThing*)Customer.GetPItem()) && shop->OnTheSpot) {
+                    Customer = (CThingCreatureBase*)GetCreature();
                     CThing* self = GetCreature();
                     long attitude = PeekWorld().GetOpinionReactionManager()->GetThingAttitudeToPlayer(*self);
                     if (attitude == 3 || attitude == 4 || attitude == 8)
-                        PStall = (CThing*)0;
+                        Customer = (CThingCreatureBase*)0;
                 }
-                return ((CThing*)PStall.GetPItem()) != 0;
+                return ((CThing*)Customer.GetPItem()) != 0;
             }
         }
     }

@@ -1,0 +1,16 @@
+addr       parity           behav  name
+006f09d0   RELOCATION_MATCH PASS   ~_List_base
+0078e3f0   MATCH            PASS   operator++
+0078e5b0   WARN STANDIN_LEAF ??$?0VCThingCreatureBase@@@?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@AAV0@@Z (catalog CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer; names another function)
+0078e5b0   RELOCATION_MATCH PASS   CIntelligentPointer
+00792240   RELOCATION_MATCH PASS   ~_List_base
+007926c0   RELOCATION_MATCH PASS   list
+00793a00   MATCH            PASS   operator++
+
+WINS: 6
+  006f09d0 RELOCATION_MATCH std::_List_base<CThingCreatureBase*>::??1?$_List_base@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@XZ
+  0078e3f0 MATCH std::_Rb_tree_iterator<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo>, std::_Nonconst_traits<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo> > >::??E?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@2@@std@@QAEAAU01@XZ
+  0078e5b0 RELOCATION_MATCH CIntelligentPointer<CThingCreatureBase>::??$?0VCThingCreatureBase@@@?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@AAV0@@Z
+  00792240 RELOCATION_MATCH std::_List_base<CThingObject*>::??1?$_List_base@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ
+  007926c0 RELOCATION_MATCH std::list<CThingObject*,std::allocator<CThingObject*> >::??0?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@ABV?$allocator@PAVCThingObject@@@1@@Z
+  00793a00 MATCH std::_Rb_tree_iterator<std::pair<CThingCreatureBase* const, CTCUnholyPower::PerCreatureInfo>, std::_Nonconst_traits<std::pair<CThingCreatureBase* const, CTCUnholyPower::PerCreatureInfo> > >::??E?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCUnholyPower@@@std@@@2@@std@@QAEAAU01@XZ

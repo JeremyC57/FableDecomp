@@ -1,0 +1,2 @@
+address	symbol	debt	re-port
+0094bca0	?IsRunnable@CAIStateGroup_MinionHawkingFromStall@@UAE_NXZ	still models CTCShop / COpinionReactionManager / CWorld / CAIBrain locally (strict headers HEADER_POLICY, as at HEAD)	move them onto engine/CTCShop.h, COpinionReactionManager.h, CWorld.h (T1B1's header: include only), CAIBrain.h, census per row

@@ -1,35 +1,15 @@
-// CRetailTreeIterator::Increment() -- red-black tree iterator operator++: successor node
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0078E3F0, oracle length 62 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov eax,ecx ; mov edx,[eax] ; mov ecx,[edx+0Ch] ; test ecx,ecx ; je P ; (descend left from the right child) ; mov [eax],ecx ; ret ; P: push esi ; mov esi,[edx+4] ; (climb while node is its parent's right) ; cmp [edx+0Ch],esi ; je K ; mov [eax],esi ; pop esi ; ret ; K: mov [eax],edx ; pop esi ; ret
-// Dinkumware-shaped `_Inc` on the retail node {flag, parent, left, right, value}: a node with a
-// right child goes to the leftmost node of that subtree; otherwise it climbs while it is its
-// parent's right child and steps to that parent unless it already is the node's right child (the
-// end() case). Returns `*this`. Byte-identical per instantiation; this is the copy at this
-// address. One of 48 bodies of this shape.
-struct CRetailTreeIterator {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* current;
-    CRetailTreeIterator& Increment();
-};
-
-CRetailTreeIterator& CRetailTreeIterator::Increment()
-{
-    node* p = current;
-    if (p->right) {                       // descend: leftmost node of the right subtree (one variable, no helper)
-        p = p->right;
-        while (p->left)
-            p = p->left;
-    }
-    else {
-        node* q;
-        while (p == (q = p->parent)->right)
-            p = q;
-        if (p->right != q)
-            p = q;
-    }
-    current = p;
-    return *this;
-}
+// std::_Rb_tree_iterator<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo>, std::_Nonconst_traits<...> >::operator++() --
+// STLport _tree.h pre-increment: _M_node = _Rb_global<bool>::_M_increment(_M_node) (inlined); return *this.
+// Leaf: ??E?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@2@@std@@QAEAAU01@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0078E3F0, 62 bytes, thiscall: the iterator operator++ of CTCDivineWrath's
+//   map<CThingCreatureBase*, PerCreatureInfo> (LastFrameCreaturesHit), called out of line from CTCDivineWrath::FrameUpdate.
+// Name: STLport 4.6 _tree.h iterator operator++ spelling (library-descriptive); reloc_bindings binds it here (witness 0x00792C40
+//   insert_unique). Account B's name fix acctB_b12b. Respelt from the multi-address stand-in ?Increment@CRetailTreeIterator@@QAEAAU1@XZ
+//   onto stlport/fable_map.h's out-of-line operator++ (FABLE_RETAIL_STLP_TREE_INC_OUTOFLINE, NF58) and engine/CTCDivineWrath.h.
+#define FABLE_RETAIL_STLP_TREE_INC_OUTOFLINE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CThing.h"
+#include "engine/CTCDivineWrath.h"
+template std::_Rb_tree_iterator<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo>, std::_Nonconst_traits<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo> > >&
+    std::_Rb_tree_iterator<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo>, std::_Nonconst_traits<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo> > >::operator++();

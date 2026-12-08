@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+00668b80	ACCEPT	??4CIntelligentPointer@@QAEAAV0@AAV0@@Z	??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z	acctB_b12b name fix: port onto engine/CIntelligentPointer.h (ASSIGN_OUTOFLINE); RELOCATION_MATCH + PASS strict
+0094bca0	ACCEPT	?IsRunnable@CAIStateGroup_MinionHawkingFromStall@@UAE_NXZ	?IsRunnable@CAIStateGroup_MinionHawkingFromStall@@UAE_NXZ	binder port: Customer (Ego_r +0x18) is CIntelligentPointer<CThingCreatureBase> on engine/CIntelligentPointer.h (CTOR/ASSIGN_OUTOFLINE), replacing N_00668b60; RELOCATION_MATCH + PASS non-strict headers (HEAD parity: same 4 SHARED_HEADER_AVAILABLE local models, HEADER_POLICY at HEAD and new)

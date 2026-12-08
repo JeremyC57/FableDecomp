@@ -1,45 +1,11 @@
-#include "rebuild_abi.h"
-// Leaf: SortTreeRecursively
-
-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
-// __fastcall (modeled as __fastcall this-only), void return.
-//
-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
-// deleting every node until it loops back to the head, resets the head to
-// the empty (self-referential) state, then frees the head node itself.
-// Callee 0x7c8114 is operator delete.
-
-class TreeNode
-{ public:
-    TreeNode* next;   // +0x0
-    TreeNode* prev;   // +0x4
-};
-
-struct TreeList
-{
-    TreeNode* head;   // +0x0
-};
-
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void FABLE_FASTCALL SortTreeRecursively_00436900(TreeList* thisptr)
-{
-    TreeNode* head = thisptr->head;   // mov eax,[edi]
-    TreeNode* cur = head->next;       // mov esi,[eax]
-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
-    {
-        TreeNode* n = cur;            // mov eax,esi
-        cur = cur->next;              // mov esi,[esi]
-        free(n);    // push eax / call
-    }
-
-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
-
-    TreeNode* h = thisptr->head;      // mov edi,[edi]
-    if (h != 0)                       // test edi,edi / je
-    {
-        free(h);    // push edi / call
-    }
-}
+// std::_List_base<CThingCreatureBase*, std::allocator<CThingCreatureBase*> >::~_List_base() -- STLport list base destructor: clear() (free every node, relink
+// the sentinel to itself) then deallocate the sentinel.
+// Leaf: ??1?$_List_base@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006F09D0, 62 bytes, thiscall, plain `ret`, /O2 (`lea esp,[esp]` loop-head pad; the sentinel
+//   pointer is re-read from `this` after every free) -- the same 62 bytes as the landed ~_List_base<CReactionMatch*> 0x004AB420.
+// Name: STLport 4.6 header spelling (library-descriptive, EXTRA_RULES 2026-11-20), as 0x004AB420; reloc_bindings binds it here
+//   (witness 0x007C36A0 CTCDrainLife::FrameUpdate). Account B's name fix acctB_b12b: B12B 0x0078FD60's pick-any copy of this symbol is byte-EQ here.
+//   Respelt from the stand-in ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z (a 0x00436900 clone) onto stlport/fable_containers.h.
+#include "stlport/fable_containers.h"
+class CThingCreatureBase;
+template std::_List_base<CThingCreatureBase*, std::allocator<CThingCreatureBase*> >::~_List_base();

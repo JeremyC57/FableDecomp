@@ -1,0 +1,10 @@
+address	warn	note
+006f09d0	R522-7 (a made-up free function re-spelt as an STLport member)	uBN: ported onto stlport/fable_containers.h, not respelt in place
+00792240	R522-7 (a made-up free function re-spelt as an STLport member)	uBN: ported onto stlport/fable_containers.h
+0078e3f0	R522-7 (a local stand-in class re-spelt as the STLport iterator member)	uBN: ported onto stlport/fable_map.h + engine/CTCDivineWrath.h
+00793a00	R522-7 (a local stand-in class re-spelt as the STLport iterator member)	uBN: ported onto stlport/fable_map.h + engine/CTCUnholyPower.h
+007926c0	R522-7 (a made-up free function re-spelt as an STLport ctor)	uBN: ported onto stlport/fable_containers.h
+0078e5b0	R522-7 (a local polymorphic stand-in re-spelt as the member-template ctor)	uBN: ported onto engine/CIntelligentPointer.h
+00668b80	R522-7 (a local non-template class re-spelt as a template instance)	uBB: ported onto engine/CIntelligentPointer.h
+0094bca0	R522-7 (a row-local N_00668b60 class replaced by the shared template)	uBB: binder port onto engine/CIntelligentPointer.h
+00742290	R522-7 (a row-local list / CCountedPointer model re-spelt as the STLport member)	uCL: ported onto stlport/fable_containers.h + engine/NCreatureMode_CModeHoverBase.h

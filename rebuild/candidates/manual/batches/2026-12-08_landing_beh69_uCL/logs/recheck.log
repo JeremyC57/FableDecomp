@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00742290   RELOCATION_MATCH PASS   clear
+
+WINS: 1
+  00742290 RELOCATION_MATCH std::_List_base<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>,std::allocator<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim> > >::?clear@?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXXZ

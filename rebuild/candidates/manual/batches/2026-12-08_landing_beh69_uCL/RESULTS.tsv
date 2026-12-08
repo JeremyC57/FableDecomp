@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00742290	ACCEPT	?clear@CRetailList_CountedPointer@@QAEXXZ	?clear@?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXXZ	PRIORITY beh69: port + respell onto stlport/fable_containers.h default clear() and engine/NCreatureMode_CModeHoverBase.h (AnimQueue list); RELOCATION_MATCH + PASS strict

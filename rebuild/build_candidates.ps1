@@ -47190,7 +47190,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00668b80'
-        Module = '_global'
+        Module = 'CIntelligentPointer<CThingCreatureBase>'
         Source = '00/66/CIntelligentPointerCThingCreatureBase_operator_00668b80.cpp'
         TestSource = '00/66/CIntelligentPointerCThingCreatureBase_operator_00668b80_test.cpp'
         PassPattern = 'OPEQ_OK'
@@ -87677,7 +87677,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006f09d0'
-        Module = '_global'
+        Module = 'std::_List_base<CThingCreatureBase*>'
         Source = '00/6f/CGuiControlTreePane_SortTreeRecursively_006f09d0.cpp'
         TestSource = '00/6f/CGuiControlTreePane_SortTreeRecursively_006f09d0_test.cpp'
         PassPattern = 'PASS_006f09d0'
@@ -87733,7 +87733,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00792240'
-        Module = 'std::list'
+        Module = 'std::_List_base<CThingObject*>'
         Source = '00/79/stdlist_list_00792240.cpp'
         TestSource = '00/79/stdlist_list_00792240_test.cpp'
         PassPattern = 'PASS_00792240'
@@ -126433,7 +126433,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007926c0'
-        Module = '_global'
+        Module = 'std::list<CThingObject*,std::allocator<CThingObject*> >'
         Source = '00/79/global_RBTreeAllocateNode_007926c0.cpp'
         TestSource = '00/79/global_RBTreeAllocateNode_007926c0_test.cpp'
         PassPattern = 'LIST_SENTINEL_CTOR_007926c0_PASS'
@@ -153191,14 +153191,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0078e3f0'
-        Module = 'CRetailTreeIterator'
+        Module = 'std::_Rb_tree_iterator<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo>, std::_Nonconst_traits<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo> > >'
         Source = '00/78/CRetailTreeIterator_Increment_0078e3f0.cpp'
         TestSource = '00/78/CRetailTreeIterator_Increment_0078e3f0_test.cpp'
         PassPattern = '0078e3f0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00793a00'
-        Module = 'CRetailTreeIterator'
+        Module = 'std::_Rb_tree_iterator<std::pair<CThingCreatureBase* const, CTCUnholyPower::PerCreatureInfo>, std::_Nonconst_traits<std::pair<CThingCreatureBase* const, CTCUnholyPower::PerCreatureInfo> > >'
         Source = '00/79/CRetailTreeIterator_Increment_00793a00.cpp'
         TestSource = '00/79/CRetailTreeIterator_Increment_00793a00_test.cpp'
         PassPattern = '00793a00_TEST PASS'
@@ -168787,7 +168787,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00742290'
-        Module = 'CRetailList_CountedPointer'
+        Module = 'std::_List_base<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>,std::allocator<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim> > >'
         Source = '00/74/CRetailListCountedPointer_clear_00742290.cpp'
         TestSource = '00/74/CRetailListCountedPointer_clear_00742290_test.cpp'
         PassPattern = '00742290_TEST PASS'

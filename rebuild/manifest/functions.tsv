@@ -14727,7 +14727,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00668ab0	operator	CThingFindHeightZBelowAt	__thiscall	bool	2	CThingFindHeightZBelowAt *,CThing *	1	yes	accepted									
 00668b40	CIVCountedPointer_Release_00668b40	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00668b40.cpp
 00668b60	CIntelligentPointer	CIntelligentPointer<CThingCreatureBase>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CThing *	0	yes	accepted									
-00668b80	CIntelligentPointer_Assign_00668b80	_global	__thiscall	CIntelligentPointer<class_CThingCreatureBase> *	2	CIntelligentPointer<CThingCreatureBase> *,CIntelligentPointer<class_CThingCreatureBase> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CIntelligentPointerCThingCreatureBase_operator_00668b80.cpp
+00668b80	operator=	CIntelligentPointer<CThingCreatureBase>	__thiscall	CIntelligentPointer<class_CThingCreatureBase> *	2	CIntelligentPointer<CThingCreatureBase> *,CIntelligentPointer<class_CThingCreatureBase> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CIntelligentPointerCThingCreatureBase_operator_00668b80.cpp
 00668ba0	CCountedPointer_Release_00668ba0	_global	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_00668ba0.cpp
 00668c30	CIntelligentPointer	CIntelligentPointer<const CThingCreatureBase>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CThing *	0	yes	accepted									
 00668c50	`scalar_deleting_destructor'	CIntelligentPointer<CThingCreatureBase const>	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\66\CLandscapeBackgroundPatch_vectordeletingdestructor_00668c50.cpp
@@ -17761,7 +17761,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006f0810	vector	std::vector<C3DVector>	unknown	undefined	0		0	yes	accepted									
 006f0930	Remove_006f0930	_unattributed	unknown	undefined	0		0	yes	accepted									
 006f09b0	StdList_InitEmpty_006f09b0	_global	unknown	undefined	0		0	yes	review-medium						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\global_StdListInitEmpty006f09b0_006f09b0.cpp
-006f09d0	StdList_Clear_006f09d0	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\CGuiControlTreePane_SortTreeRecursively_006f09d0.cpp
+006f09d0	~_List_base	std::_List_base<CThingCreatureBase*>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\CGuiControlTreePane_SortTreeRecursively_006f09d0.cpp
 006f0a20	RbTree_Clear_006f0a20	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\CTCCarryable_OnKill_006f0a20.cpp
 006f0ab0	RbTree_Clear_006f0ab0	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6f\CTCCarryable_OnKill_006f0ab0.cpp
 006f0af0	_Rb_tree_base	std::_Rb_tree_base<node0x20_006f0af0>	unknown	undefined	0		0	yes	review-low									
@@ -19782,7 +19782,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007421c0	push_front	std::list<CCountedPointer<CModeBase> >	unknown	undefined	0		0	yes	accepted									
 00742210	~vector<CConversation,std::allocator<CConversation>_>	std::vector<CConversation,std::allocator<CConversation>_>	__thiscall	void	1	vector<CConversation,std::allocator<CConversation>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\vectorCConversationstd_allocatorCConversation_00742210.cpp
 00742260	~list	std::list<T_00742260>	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CActiveFile_OnReadFinished_00742260.cpp
-00742290	clear	CRetailList_CountedPointer	__thiscall	void	2	list<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_> *,CConvFilterToCP<NEntityEvents::CIsEventOfType>	1	yes	accepted									
+00742290	clear	std::_List_base<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim>,std::allocator<CCountedPointer<NCreatureMode::CModeHoverBase::CHoverAnim> > >	__thiscall	void	2	list<CCountedPointer<NEntityEvents::CEventBase>,std::allocator<CCountedPointer<NEntityEvents::CEventBase>_>_> *,CConvFilterToCP<NEntityEvents::CIsEventOfType>	1	yes	accepted									
 00742360	__linear_insert	std	unknown	undefined	0		0	yes	accepted									
 007423d0	SortHeap_007423d0	_global	__fastcall	void	2	pair<long,unsigned_long> *,pair<long,unsigned_long> *	1	yes	accepted									
 00742460	Alloc	NCreatureMode::CModeBasic	unknown	undefined	0		0			discovered	gapscan							
@@ -21574,7 +21574,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0078e370	`scalar deleting destructor'	CTCDivineWrath::PerEffectInfo	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
 0078e3a0	PerEffectInfo	CTCDivineWrath::PerEffectInfo	__thiscall	undefined	1	PerEffectInfo *	0	yes	accepted									
 0078e3c0	CIVCountedPointer_Release_0078e3c0	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\78\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0078e3c0.cpp
-0078e3f0	Increment	CRetailTreeIterator	unknown	undefined	0		0	yes	accepted									
+0078e3f0	operator++	std::_Rb_tree_iterator<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo>, std::_Nonconst_traits<std::pair<CThingCreatureBase* const, CTCDivineWrath::PerCreatureInfo> > >	unknown	undefined	0		0	yes	accepted									
 0078e4a0	SIcicleRecord_0078e4a0	SIcicleRecord_0078e4a0	__thiscall	undefined	2	CIcicleData *,CIcicleData *	0	yes	accepted									
 0078e580	StdList_Clear_0078e580	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\78\CGuiControlTreePane_SortTreeRecursively_0078e580.cpp
 0078e5b0	CIntelligentPointer	CIntelligentPointer<CThingCreatureBase>	__thiscall	undefined	2	CIntelligentPointer<CThing_const_> *,CIntelligentPointer<class_CThing_const_> *	0	yes	accepted									
@@ -21602,7 +21602,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007921b0	end	CUnprovenRbTree_007921A0	unknown	undefined	0		0			discovered	boundary							
 007921c0	Vector_Erase_TwoIntelligentPtr_v2	_global	unknown	undefined	0		0	yes	accepted									
 00792220	ListHead_InitCircular_0xc_00792220	_global	unknown	undefined	0		0	yes	review-medium						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\global_ListHeadInitCircular0xc00792220_00792220.cpp
-00792240	~list	std::list	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\CGuiControlTreePane_SortTreeRecursively_00792240.cpp
+00792240	~_List_base	std::_List_base<CThingObject*>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\CGuiControlTreePane_SortTreeRecursively_00792240.cpp
 007922a0	_Rb_tree_base	std::_Rb_tree_base<node0x2c_007922a0>	unknown	undefined	0		0	yes	review-low									
 00792300	_M_erase	std::_Rb_tree<CThingCreatureBase *, std::pair<CThingCreatureBase *const, CTCDivineWrath::PerCreatureInfo>, std::_Select1st<std::pair<CThingCreatureBase *const, CTCDivineWrath::PerCreatureInfo>>, std::less<CThingCreatureBase *>, std::allocator<std::pair<CThingCreatureBase *const, CTCDivineWrath::PerCreatureInfo>>>	__thiscall	void	2	LTextTreeWalkThrough *,LTextBinNode *	1	yes	accepted									
 00792350	GetDef<CHeroAbilityDef>	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,CCharString *,CDefPointer<CHeroPostcardGeneratorDef_const_> *	1	yes	accepted									
@@ -21612,7 +21612,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007924f0	__uninitialized_copy<CTCDivineWrath::PerEffectInfo *, CTCDivineWrath::PerEffectInfo *>	std	__fastcall	uint *	5	_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,_Vector_const_iterator<std::_Vector_val<unsigned_int,std::allocator<unsigned_int>_>_>,uint *,allocator<unsigned_int> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00792550	__uninitialized_fill_n<CTCDivineWrath::PerEffectInfo *, unsigned int, CTCDivineWrath::PerEffectInfo>	std	unknown	undefined	0		0	yes	accepted									
 00792640	CCreatureGroupCrowd_RemoveAt	_global	unknown	undefined	0		0	yes	accepted									
-007926c0	RBTree_AllocateNode	_global	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\global_RBTreeAllocateNode_007926c0.cpp
+007926c0	list	std::list<CThingObject*,std::allocator<CThingObject*> >	unknown	undefined	0		0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\global_RBTreeAllocateNode_007926c0.cpp
 007926f0	_Rb_tree	std::_Rb_tree<CUnprovenKey_007926f0,CUnprovenValue_007926f0,CUnprovenKeyOfValue_007926f0,std::less<CUnprovenKey_007926f0>,std::allocator<CUnprovenValue_007926f0> >	unknown	undefined	0		0	yes	review-medium									
 00792730	RbTree_Clear_00792730	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\79\CTCCarryable_OnKill_00792730.cpp
 00792830	~CWillButtonHelperTimer	CWillButtonHelperTimer	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
@@ -21636,7 +21636,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00793940	PerCreatureInfo	CTCUnholyPower::PerCreatureInfo	__thiscall	undefined	1	CAIStateGroup_OpinionReactionRoot *	0	yes	accepted									
 007939a0	`scalar deleting destructor'	CTCUnholyPower::PerEffectInfo	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
 007939d0	PerEffectInfo	CTCUnholyPower::PerEffectInfo	__thiscall	undefined	1	PerEffectInfo *	0	yes	accepted									
-00793a00	Increment	CRetailTreeIterator	unknown	undefined	0		0	yes	accepted									
+00793a00	operator++	std::_Rb_tree_iterator<std::pair<CThingCreatureBase* const, CTCUnholyPower::PerCreatureInfo>, std::_Nonconst_traits<std::pair<CThingCreatureBase* const, CTCUnholyPower::PerCreatureInfo> > >	unknown	undefined	0		0	yes	accepted									
 00793a80	PerCreatureInfo	CTCUnholyPower::PerCreatureInfo	__thiscall	undefined	2	CIcicleData *,CIcicleData *	0	yes	accepted									
 00793b60	PerEffectInfo	CTCUnholyPower::PerEffectInfo	__thiscall	undefined	2	pair<long,CIntelligentPointer<CThing>_> *,pair<long,class_CIntelligentPointer<class_CThing>_> *	0	yes	accepted									
 00793bb0	Decrement	CRetailTreeIterator	unknown	undefined	0		0	yes	accepted									

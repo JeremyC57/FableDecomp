@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00668b80   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00668b80   HEADER_POLICY    -      CIntelligentPointer_Assign_00668b80
+006f09d0   LEAF_MISMATCH(?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) PASS   StdList_Clear_006f09d0
+  WARN leaf '??1list@' matches no symbol in 00792240.obj; graded the largest function
+00792240   LEAF_MISMATCH(?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z) PASS   ~list
+0078e3f0   LEAF_MISMATCH(?Increment@CRetailTreeIterator@@QAEAAU1@XZ) PASS   Increment
+007926c0   LEAF_MISMATCH(?RBTree_AllocateNode@@YIPAPAXPAPAXPAX1@Z) PASS   RBTree_AllocateNode
+0078e5b0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0078e5b0   HEADER_POLICY    -      CIntelligentPointer
+00793a00   LEAF_MISMATCH(?Increment@CRetailTreeIterator@@QAEAAU1@XZ) PASS   Increment
+
+WINS: 0

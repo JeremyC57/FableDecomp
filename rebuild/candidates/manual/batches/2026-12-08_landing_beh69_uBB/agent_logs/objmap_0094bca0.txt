@@ -1,0 +1,2 @@
+# objmap.py HEAD v new 0x0094BCA0 (strict-leaf grades): 2 names -> MAP_DIFF only on the external ??1 dtor name (referenced from .debug$F only); with it mapped too -> MAP_EQUAL
+MAP_EQUAL

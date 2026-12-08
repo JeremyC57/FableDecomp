@@ -1930,3 +1930,6 @@ date	account	item	kind	status	note
 2026-12-08	A	acctB_c298 lines, the 00c5b7c0 NAME_FIXES respellings and the 0x00B2EB20 find spelling (B-blocking naming)	naming	claimed	agent NFB1, owner instruction (B-blocking naming first); B rows untouched
 2026-12-08	A	engine/CSalSw*.h	header	claimed	agent NFB1: add-only
 2026-12-08	A	Tier 1b round T1B1: the 71 unlanded POOL_T1B rows (pending/2026-12-06_alloc_factories/BRIEF_T1B1.md)	author	done	35 landed (batches/2026-12-08_landing_t1b1_b1..b3); the other 36 are queued as PRIORITY t1b2
+2026-12-08	A	BEH69 runs uBN uBB uCL	naming	done	agent finished; coordinator lands (RN69-1 / RN69-5 accepted)
+2026-12-08	A	PRIORITY beh69 and acctB_b12b / acctB_b12b2 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	done	BEH69 landed acctB_b12b and part of beh69; the rest moves to PRIORITY beh70; acctB_b12b2 (0x00F3C990) is a B row
+2026-12-08	A	engine/CGlobal_ToggleTimeDisplayScript.h engine/CExpression_PickpocketScript.h (new) ; engine/NCreatureMode*.h engine/CLevelScriptNoMasterBase.h (add-only)	header	released	BEH69 made no header change
