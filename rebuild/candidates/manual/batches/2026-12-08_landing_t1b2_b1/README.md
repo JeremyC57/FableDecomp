@@ -21,7 +21,9 @@ Every row: strict vland RELOCATION_MATCH, test PASS, no RELOC_IDENTITY; one PDB 
    FableWin.pdb 0x01A80740), queued under `PRIORITY t1b3`.
 
 ## Table changes
-- reloc_bindings: none added, deleted or respelt. self_symbols: the 6 new selves.
+- reloc_bindings: none deleted or respelt. vland --land added two witness lines for already-landed selves:
+  `?PlaceHeroBackInCells@CQ_PrisonRaceScript@NScript@@QAEXXZ` 0x00DDB450 (witness 0x00DDB2F0) and
+  `??0CCreatureAction_ActivateZTarget@@QAE@AAVCThingCreatureBase@@@Z` 0x00842460 (witness 0x0062AE50). self_symbols: the 6 new selves.
 
 ## Coordinator checks
 - `session_kit/batch_template.sh` (P=T1B2_, b1 b1r): manifest lines appended; vland --land strict 4 / 2 landed (`logs/vland_land.log`, exe
