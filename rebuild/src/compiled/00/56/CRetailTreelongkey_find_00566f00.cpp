@@ -1,35 +1,19 @@
-// CRetailTree_longkey::find(const long&) -- lower-bound walk, then end() unless the key matches
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00566F00, oracle length 71 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  mov ecx,[ecx] ; mov eax,[ecx+4] ; test eax,eax ; push esi ; push edi ; mov edi,[esp+10h] ; mov edx,ecx ; je E ; mov esi,[edi] ; L: cmp [eax+10h],esi ; jl R ; mov edx,eax ; mov eax,[eax+8] ; jmp T ; R: mov eax,[eax+0Ch] ; T: test eax,eax ; jne L ; E: cmp edx,ecx ; je H ; mov eax,[edi] ; cmp eax,[edx+10h] ; jge F ; H: (result = head) ; ret 8 ; F: (result = node) ; ret 8
-// std::map/set::find on the retail tree with a signed 32-bit key at +0x10: lower_bound descends
-// from head->parent (right when node->key < key, else remember the node and go left), then the
-// result is end() (the head) when nothing was found or key < found->key. The iterator is returned
-// through the hidden pointer (`ret 8`: result pointer + key reference). One of 27 bodies.
-struct CRetailTree_longkey {
-    struct node { unsigned char flag; unsigned char _pad[3]; node* parent; node* left; node* right; long key; };
-    struct iterator { node* current; iterator(node* n) : current(n) { } };
-    node* head;
-    unsigned long size;
-    iterator find(const long& key);
-};
+// std::map<long, CCountedPointer<CTexture> >'s tree find (STLport 4.6.1 _tree.h member-template find<_KT>, non-const) -- lower-bound walk, end() unless the key matches
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00566F00, 71 bytes, `ret 8` (hidden iterator result + key reference); keys compare signed (`jl` / `jge`).
+// Types (NFB16 longfind, 2026-12-08; F-NFB15-2): (1) the receiver is CTCHeroOnlineScoreboard::PictureCache (+0x10 in Ego_r.pdb and FableWin.pdb; engine/CTCHeroOnlineScoreboard.h +0x10);
+//   (2) retail caller(s): CTCHeroOnlineScoreboard::GetCachedImage 0x0055FC90 [QAE];
+//   (3) exclusion: retail keeps every byte-identical copy of this body (no ICF), so this address is one instantiation; the spelling
+//   is unique in self_symbols / Leaf lines / reloc_bindings. Neither PDB lists the inline member template, so the spelling is the repo's
+//   STLport form (owner D1 2026-11-03; EXTRA_RULES 2026-11-20), read from what VC7.1 emits for this instantiation.
+// Was the made-up ?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z (a row-local tree model; no Leaf line). The body is unchanged.
+// Model: the shared stlport/fable_map.h tree with the non-const member-template find (_M_find inlined); the explicit instantiation emits it
+//   as its own COMDAT, as q592's 0x00616580.
+// Leaf: ??$find@J@?$_Rb_tree@JU?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@U?$_Select1st@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJV?$CCountedPointer@VCTexture@@@@@std@@@2@@1@ABJ@Z
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_FIND_MEMBER_TEMPLATE
+#include "stlport/fable_map.h"
+#include "engine/CCountedPointer.h"
+class CTexture;
 
-CRetailTree_longkey::iterator CRetailTree_longkey::find(const long& key)
-{
-    node* result = head;
-    node* n = head->parent;
-    while (n) {
-        if (!(n->key < key)) {            // Dinkumware _Lbound: `if (!comp(key(node), k))`
-            result = n;
-            n = n->left;
-        }
-        else
-            n = n->right;
-    }
-    node* found = result;
-    if (found == head || key < found->key)
-        found = head;                      // end(): a single return through one pointer keeps retail's block order
-    return iterator(found);
-}
+typedef std::_Rb_tree<long, std::pair<const long, CCountedPointer<CTexture> >, std::_Select1st<std::pair<const long, CCountedPointer<CTexture> > >, std::less<long>, std::allocator<std::pair<const long, CCountedPointer<CTexture> > > > CTree_00566f00;
+template CTree_00566f00::iterator CTree_00566f00::find<long>(const long&);

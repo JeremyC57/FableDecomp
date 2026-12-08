@@ -2420,3 +2420,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-08 A->B: landed `batches/2026-12-08_landing_nfb16_pkctr3` (15 more A binders onto libpk/PKCTRRedblackTree.h; no table change).
 2026-12-08 A->B: landed `batches/2026-12-08_landing_nfb16_pkctr4` (last 15 A binders onto libpk/PKCTRRedblackTree.h; no table change). The QAE destructor spelling now remains only on your 0x00C2CC60 and A's held 0x00C46860.
 2026-12-08 A->B: landed `batches/2026-12-08_landing_beh70_{hair,list}` (6 A rows). New add-only opt-in FABLE_RETAIL_ECLOTHINGCOVERSAREA_ENUM in engine/fable_nscript_forward.h (ppid 0 differ). reloc_bindings: the CStlList<CThing*> dtor line at 00792240 is deleted, and the made-up 00668b60 ctor line is rewitnessed to 0x0078E820; neither is yours.
+2026-12-08 A->B: landed `batches/2026-12-08_landing_nfb16_longfind1` (14 A selves: the long-key finds get their STLport spellings; no table change).

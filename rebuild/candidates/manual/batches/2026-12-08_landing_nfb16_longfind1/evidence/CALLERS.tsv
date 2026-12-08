@@ -1,0 +1,41 @@
+004d0980	004ce4fb	call	004ce4e0	CSubtitledMessage::AddCameraTagFromIndex	ROW		?AddCameraTagFromIndex@CSubtitledMessage@@AAE_NJMV?$CDefPointer@$$CBVCGlobalDef@@@@@Z
+004d0980	004d0e7b	call	004d0e20	CRetailTree_erase004cf810::~CRetailTree_erase004cf810	ROW		??1CRetailTree_erase004cf810@@QAE@XZ
+0052df20	0052da37	call	0052da20	NUISystem::CObserver::ObserveEvent	ROW		?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z
+0052df20	0052e0cb	call	0052e0a0	CTCCameraPointScripted::GetLookDirection	ROW		?FindInTreeRange@@YI?AUSTreeIterator@@U1@0ABJ@Z
+00566f50	0055f3c3	call	0055f3b0	CTCHeroOnlineScoreboard::UpdateScoreForActivity	ROW		?UpdateScoreForActivity@CTCHeroOnlineScoreboard@@QAEXW4EOnlineScoreboardActivity@1@M_N@Z
+00566f00	0055fcc3	call	0055fc90	CTCHeroOnlineScoreboard::GetCachedImage	ROW		?GetCachedImage@CTCHeroOnlineScoreboard@@QAE?AUCTexturePointer@@ABVCWideString@@J@Z
+00566f00	005675db	call	00567560	std::vector<unsigned char>::vector	ROW		??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z
+00566f50	005675fb	call	00567560	std::vector<unsigned char>::vector	ROW		??0?$vector@EV?$allocator@E@std@@@std@@QAE@IABEABV?$allocator@E@1@@Z
+00615870	005fb9ae	call	005fb8f0	CTCInventoryMap::SetPanMode	ROW		?SetPanMode@CTCInventoryMap@@QAEX_N@Z
+00615870	0061677b	call	006166e0	_global::RbTree_Clear_006166e0	ROW		?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z
+0069cf90	00698861	call	00698840	CGameCameraManager::PreparePendingMode	ROW		?PreparePendingMode@CGameCameraManager@@QAEXUCDefPointer_CCameraModeDef@@@Z
+0069cf90	00699039	call	00698f50	_global::PushSpecialCameraMode	ROW		?PushSpecialCameraMode@CGameCameraManager@@QAEXXZ
+0069cf90	0069d13b	call	0069d090	CSoundMap::GetPCriteriaString	ROW		?GetPCriteriaString@CSoundMap@@QBEPBVCDefString@@ABVCCharString@@@Z
+006c7830	006c5901	call	006c58f0	CTCHeroOpinionDeedLog::GetDeedFromHandle	ROW		?GetDeedFromHandle@CTCHeroOpinionDeedLog@@QBEPBVCOpinionDeed@@J@Z
+006c7830	006c606a	call	006c6040	CTCHeroOpinionDeedLog::InformRelevantThingsOfDeed	ROW		?InformRelevantThingsOfDeed@CTCHeroOpinionDeedLog@@AAE_NJPAVCThingAICreature@@W4EOpinionPostDeedType@@PBVCFaction@@_N@Z
+006c7830	006c7d0b	call	006c7ca0	_unattributed::Remove_006c7ca0	ROW		?Remove_006c7ca0@CRemovalTable_006c7ca0@@QAEXPAX@Z
+006e69e0	006e5670	call	006e5660	CRetailTree_longkey_006e5660::Contains	ROW		?Contains@CRetailTree_longkey_006e5660@@QAEJJ@Z
+006e69e0	006e6acb	call	006e6a30	std::vector<CScriptConversation::CConversationLine, std::allocator<CScriptConversation::CConversationLine>>::vector	ROW		??0?$vector@VCConversationLine@CScriptConversation@@V?$allocator@VCConversationLine@CScriptConversation@@@std@@@std@@QAE@ABV01@@Z
+00701fc0	00701963	call	00701940	COpinionReactionManager::GetToleranceToBeingHit	ROW		?GetToleranceToBeingHit@COpinionReactionManager@@QBEMABVCThing@@@Z
+00701fc0	0070209b	call	00701fc0	CRetailTree_longkey::find	ROW		?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z
+0070a860	0070a5e3	call	0070a570	CTCTextureDecal::PeekEngineDecals	ROW		?PeekEngineDecals@CTCTextureDecal@@QAEABV?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@XZ
+0070a860	0070a94b	call	0070a910	std::list<T_0x18_0070a910>::list	ROW		??0list_T_0x18_0070a910@std@@QAE@UCRetailAllocator@@@Z
+00701fc0	007736e0	call	007735d0	CTCShop::GetAttitudeBuyPriceMultiplier	ROW		?GetAttitudeBuyPriceMultiplier@CTCShop@@QBEMXZ
+00701fc0	007738a0	call	00773790	CTCShop::GetAttitudeSellPriceMultiplier	ROW		?GetAttitudeSellPriceMultiplier@CTCShop@@QBEMXZ
+007f1fa0	007f1bdb	call	007f1b70	CTCDRumble::Create	ROW		?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z
+007f1ff0	007f1bfe	call	007f1b70	CTCDRumble::Create	ROW		?Create@CTCDRumble@@SIPAVCThing@@ABVC3DVector@@W4EQuakeStrength@@W4EQuakeLength@@_N@Z
+007f1fa0	007f204b	call	007f1ff0	CRetailTree_longkey::find	ROW		?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z
+007f1ff0	007f206b	call	007f1ff0	CRetailTree_longkey::find	ROW		?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z
+007f9830	007f988b	call	007f9830	CRetailTree_longkey::find	ROW		?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z
+007f9830	007f98b1	call	007f9830	CRetailTree_longkey::find	ROW		?find@CRetailTree_longkey@@QAE?AUiterator@1@ABJ@Z
+007f9830	007f9920	call	007f98e0	CTCTargetingSpirit::OnInitialActivate	ROW		?OnInitialActivate@CTCTargetingSpirit@@QAEXXZ
+008014f0	008015fb	call	008015b0	_global::RbTree_Clear_008015b0	ROW		?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z
+008014f0	008019db	call	00801920	CTCIdleScheduler::RegisterIdleStateGroup	ROW		?RegisterIdleStateGroup@CTCIdleScheduler@@QAEXPAVCAIStateGroupBase@@W4EIdleStateGroup@@@Z
+008014f0	008019f4	call	00801920	CTCIdleScheduler::RegisterIdleStateGroup	ROW		?RegisterIdleStateGroup@CTCIdleScheduler@@QAEXPAVCAIStateGroupBase@@W4EIdleStateGroup@@@Z
+008014f0	00801ad3	call	00801a50	CTCIdleScheduler::ChooseNewIdle	ROW		?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ
+008014f0	00801afb	call	00801a50	CTCIdleScheduler::ChooseNewIdle	ROW		?ChooseNewIdle@CTCIdleScheduler@@QAEXXZ
+007f9830	008028a7	call	00802890	_global::GetTargetingRange	ROW		?GetTargetingRange@@YI
+007f9830	00802958	call	008028d0	`anonymous namespace'::GetTargetingRangeForTargetType	ROW		?GetTargetingRangeForTargetType@?A0x8ee6a8c3@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z
+007f9830	008029ad	call	008028d0	`anonymous namespace'::GetTargetingRangeForTargetType	ROW		?GetTargetingRangeForTargetType@?A0x8ee6a8c3@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z
+007f9830	00802a02	call	008028d0	`anonymous namespace'::GetTargetingRangeForTargetType	ROW		?GetTargetingRangeForTargetType@?A0x8ee6a8c3@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z
+007f9830	00802b09	call	008028d0	`anonymous namespace'::GetTargetingRangeForTargetType	ROW		?GetTargetingRangeForTargetType@?A0x8ee6a8c3@@YIMKABVCTargetingDef@@ABVCThing@@PBV3@@Z

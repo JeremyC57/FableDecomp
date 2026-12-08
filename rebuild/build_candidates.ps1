@@ -153406,21 +153406,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004d0980'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString> >, std::less<long>, std::allocator<std::pair<long const, CCharString> > >'
         Source = '00/4d/CRetailTreelongkey_find_004d0980.cpp'
         TestSource = '00/4d/CRetailTreelongkey_find_004d0980_test.cpp'
         PassPattern = '004d0980_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0052df20'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<NUISystem::EEvent, NUISystem::EEvent, std::_Identity<NUISystem::EEvent>, std::less<NUISystem::EEvent>, std::allocator<NUISystem::EEvent> >'
         Source = '00/52/CRetailTreelongkey_find_0052df20.cpp'
         TestSource = '00/52/CRetailTreelongkey_find_0052df20_test.cpp'
         PassPattern = '0052df20_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00566f50'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float> >, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float> > >'
         Source = '00/56/CRetailTreelongkey_find_00566f50.cpp'
         TestSource = '00/56/CRetailTreelongkey_find_00566f50_test.cpp'
         PassPattern = '00566f50_TEST PASS'
@@ -153448,7 +153448,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00615870'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CRegion>, std::_Select1st<std::pair<long const, CRegion> >, std::less<long>, std::allocator<std::pair<long const, CRegion> > >'
         Source = '00/61/CRetailTreelongkey_find_00615870.cpp'
         TestSource = '00/61/CRetailTreelongkey_find_00615870_test.cpp'
         PassPattern = '00615870_TEST PASS'
@@ -153462,7 +153462,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0069cf90'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<NCameraModes::EMode, std::pair<NCameraModes::EMode const, CCountedPointer<NCameraModes::CBaseInit>>, std::_Select1st<std::pair<NCameraModes::EMode const, CCountedPointer<NCameraModes::CBaseInit>> >, std::less<NCameraModes::EMode>, std::allocator<std::pair<NCameraModes::EMode const, CCountedPointer<NCameraModes::CBaseInit>> > >'
         Source = '00/69/CRetailTreelongkey_find_0069cf90.cpp'
         TestSource = '00/69/CRetailTreelongkey_find_0069cf90_test.cpp'
         PassPattern = '0069cf90_TEST PASS'
@@ -153476,7 +153476,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006c7830'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<long, std::pair<long const, COpinionDeed *>, std::_Select1st<std::pair<long const, COpinionDeed *> >, std::less<long>, std::allocator<std::pair<long const, COpinionDeed *> > >'
         Source = '00/6c/CRetailTreelongkey_find_006c7830.cpp'
         TestSource = '00/6c/CRetailTreelongkey_find_006c7830_test.cpp'
         PassPattern = '006c7830_TEST PASS'
@@ -153490,14 +153490,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00701fc0'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, float>, std::_Select1st<std::pair<EOpinionAttitudeType const, float> >, std::less<EOpinionAttitudeType>, std::allocator<std::pair<EOpinionAttitudeType const, float> > >'
         Source = '00/70/CRetailTreelongkey_find_00701fc0.cpp'
         TestSource = '00/70/CRetailTreelongkey_find_00701fc0_test.cpp'
         PassPattern = '00701fc0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0070a860'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CEngineTextureDecal>, std::_Select1st<std::pair<long const, CEngineTextureDecal> >, std::less<long>, std::allocator<std::pair<long const, CEngineTextureDecal> > >'
         Source = '00/70/CRetailTreelongkey_find_0070a860.cpp'
         TestSource = '00/70/CRetailTreelongkey_find_0070a860_test.cpp'
         PassPattern = '0070a860_TEST PASS'
@@ -153525,14 +153525,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007f1ff0'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float> >, std::less<EQuakeLength>, std::allocator<std::pair<EQuakeLength const, float> > >'
         Source = '00/7f/CRetailTreelongkey_find_007f1ff0.cpp'
         TestSource = '00/7f/CRetailTreelongkey_find_007f1ff0_test.cpp'
         PassPattern = '007f1ff0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007f9830'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<ETargetingType, std::pair<ETargetingType const, float>, std::_Select1st<std::pair<ETargetingType const, float> >, std::less<ETargetingType>, std::allocator<std::pair<ETargetingType const, float> > >'
         Source = '00/7f/CRetailTreelongkey_find_007f9830.cpp'
         TestSource = '00/7f/CRetailTreelongkey_find_007f9830_test.cpp'
         PassPattern = '007f9830_TEST PASS'
@@ -153546,7 +153546,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008014f0'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, long>, std::_Select1st<std::pair<EIdleStateGroup const, long> >, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long> > >'
         Source = '00/80/CRetailTreelongkey_find_008014f0.cpp'
         TestSource = '00/80/CRetailTreelongkey_find_008014f0_test.cpp'
         PassPattern = '008014f0_TEST PASS'
@@ -153623,7 +153623,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00566f00'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CCountedPointer<CTexture>>, std::_Select1st<std::pair<long const, CCountedPointer<CTexture>> >, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CTexture>> > >'
         Source = '00/56/CRetailTreelongkey_find_00566f00.cpp'
         TestSource = '00/56/CRetailTreelongkey_find_00566f00_test.cpp'
         PassPattern = '00566f00_TEST PASS'
@@ -153686,7 +153686,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006e69e0'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation> >, std::less<long>, std::allocator<std::pair<long const, CScriptConversation> > >'
         Source = '00/6e/CRetailTreelongkey_find_006e69e0.cpp'
         TestSource = '00/6e/CRetailTreelongkey_find_006e69e0_test.cpp'
         PassPattern = '006e69e0_TEST PASS'
@@ -153749,7 +153749,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007f1fa0'
-        Module = 'CRetailTree_longkey'
+        Module = 'std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float> >, std::less<EQuakeStrength>, std::allocator<std::pair<EQuakeStrength const, float> > >'
         Source = '00/7f/CRetailTreelongkey_find_007f1fa0.cpp'
         TestSource = '00/7f/CRetailTreelongkey_find_007f1fa0_test.cpp'
         PassPattern = '007f1fa0_TEST PASS'

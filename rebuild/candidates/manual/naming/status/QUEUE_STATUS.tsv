@@ -11234,7 +11234,7 @@ line	tag	address	correct_symbol	status	other_spellings
 14338	PRIORITY def58	00594cd2	??_GCTCInventory@@UAEPAXI@Z	closed	
 14360	acctB_b12b	00668b80	??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z	closed	
 14361	acctB_b12b	006f09d0	??1?$_List_base@PAVCThingCreatureBase@@V?$allocator@PAVCThingCreatureBase@@@std@@@std@@QAE@XZ	closed	
-14362	acctB_b12b	00792240	??1?$_List_base@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ	partial	??1?$CStlList@PAVCThing@@@@QAE@XZ
+14362	acctB_b12b	00792240	??1?$_List_base@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ	closed	
 14363	acctB_b12b	0078e3f0	??E?$_Rb_tree_iterator@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@U?$_Nonconst_traits@U?$pair@QAVCThingCreatureBase@@UPerCreatureInfo@CTCDivineWrath@@@std@@@2@@std@@QAEAAU01@XZ	closed	
 14364	acctB_b12b	007926c0	??0?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@ABV?$allocator@PAVCThingObject@@@1@@Z	closed	
 14365	acctB_b12b	0078e5b0	??$?0VCThingCreatureBase@@@?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@AAV0@@Z	closed	

@@ -1,0 +1,32 @@
+addr       parity           behav  name
+004d0980   MATCH            PASS   find
+0052df20   MATCH            PASS   find
+00566f00   MATCH            PASS   find
+00566f50   MATCH            PASS   find
+00615870   MATCH            PASS   find
+0069cf90   MATCH            PASS   find
+006c7830   MATCH            PASS   find
+006e69e0   MATCH            PASS   find
+00701fc0   MATCH            PASS   find
+0070a860   MATCH            PASS   find
+007f1fa0   MATCH            PASS   find
+007f1ff0   MATCH            PASS   find
+007f9830   MATCH            PASS   find
+008014f0   MATCH            PASS   find
+
+WINS: 14
+  004d0980 MATCH CRetailTree_longkey::find
+  0052df20 MATCH CRetailTree_longkey::find
+  00566f00 MATCH CRetailTree_longkey::find
+  00566f50 MATCH CRetailTree_longkey::find
+  00615870 MATCH CRetailTree_longkey::find
+  0069cf90 MATCH CRetailTree_longkey::find
+  006c7830 MATCH CRetailTree_longkey::find
+  006e69e0 MATCH CRetailTree_longkey::find
+  00701fc0 MATCH CRetailTree_longkey::find
+  0070a860 MATCH CRetailTree_longkey::find
+  007f1fa0 MATCH CRetailTree_longkey::find
+  007f1ff0 MATCH CRetailTree_longkey::find
+  007f9830 MATCH CRetailTree_longkey::find
+  008014f0 MATCH CRetailTree_longkey::find
+EXIT 0

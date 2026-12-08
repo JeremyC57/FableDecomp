@@ -5434,7 +5434,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004d0830	vector	std::vector<std::pair<float, CCharString>, std::allocator<std::pair<float, CCharString>>>	__thiscall	void	1	std::vector<std::pair<float, CCharString>, std::allocator<std::pair<float, CCharString>>> const &	1	yes	accepted									
 004d08a0	vector	std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>>	__thiscall	void	1	std::vector<std::pair<float, CSubtitledMessage::CCameraTag>, std::allocator<std::pair<float, CSubtitledMessage::CCameraTag>>> const &	1	yes	accepted									
 004d0910	GetDef_004d0910	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,CCharString *,CDefPointer<CHeroPostcardGeneratorDef_const_> *	1	yes	accepted									
-004d0980	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
+004d0980	find<long>	std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString> >, std::less<long>, std::allocator<std::pair<long const, CCharString> > >	unknown	undefined	0		0	yes	accepted									
 004d0b50	__pop_heap	_global	__thiscall	undefined	3	_Pair_base<CDateAndTime_const_,CWideString> *,CDateAndTime *,CWideString *	0	yes	accepted									
 004d0bf0	__make_heap	std	unknown	undefined	0		0	yes	accepted									
 004d0c40	__make_heap	std	unknown	undefined	0		0	yes	accepted									
@@ -9138,7 +9138,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0052de50	RbTree_Clear_0052de50	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\52\CTCCarryable_OnKill_0052de50.cpp
 0052de90	_Rb_tree_base	std::_Rb_tree_base<node0x14_0052de90>	unknown	undefined	0		0	yes	accepted									
 0052dec0	__find	std	unknown	undefined	0		0	yes	accepted									
-0052df20	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
+0052df20	find<NUISystem::EEvent>	std::_Rb_tree<NUISystem::EEvent, NUISystem::EEvent, std::_Identity<NUISystem::EEvent>, std::less<NUISystem::EEvent>, std::allocator<NUISystem::EEvent> >	unknown	undefined	0		0	yes	accepted									
 0052df90	Remove_0052df90	_unattributed	unknown	undefined	0		0	yes	accepted									
 0052dfd0	RbTree_Clear_0052dfd0	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\52\CTCCarryable_OnKill_0052dfd0.cpp
 0052e010	_Rb_tree	std::_Rb_tree<NUISystem::EEvent, NUISystem::EEvent, std::_Identity<NUISystem::EEvent>, std::less<NUISystem::EEvent>, std::allocator<NUISystem::EEvent> >	unknown	undefined	0		0	yes	accepted									
@@ -10219,8 +10219,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00566e10	clear	std::_List_base<CTCHeroOnlineScoreboard::CClanMember, std::allocator<CTCHeroOnlineScoreboard::CClanMember>>	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted									
 00566e60	basic_string	std::basic_string	unknown	undefined	0		0	yes	accepted									
 00566ea0	operator!=	std	unknown	undefined	0		0	yes	accepted									
-00566f00	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
-00566f50	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
+00566f00	find<long>	std::_Rb_tree<long, std::pair<long const, CCountedPointer<CTexture>>, std::_Select1st<std::pair<long const, CCountedPointer<CTexture>> >, std::less<long>, std::allocator<std::pair<long const, CCountedPointer<CTexture>> > >	unknown	undefined	0		0	yes	accepted									
+00566f50	find<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>	std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float>, std::_Select1st<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float> >, std::less<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity>, std::allocator<std::pair<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity const, float> > >	unknown	undefined	0		0	yes	accepted									
 00566fe0	find	std::_Rb_tree<CTCHeroOnlineScoreboard::EOnlineScoreboardActivity, pair<const .., vector<pair<float, CWideString> > >, _Select1st<..>, less<..>, allocator<..> >	unknown	undefined	0		0	yes	accepted									
 005670e0	Dtor_CountedPtrAt0x8_005670e0	_global	__fastcall	void	2	allocator<std::pair<unsigned_long,CCountedPointer<CFaction>_>_> *,pair<unsigned_long,CCountedPointer<CFaction>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\56\DestvalstdallocatorstdpairunsignedlongCCountedPointerCFactionstd_pairunsignedlongCCountedPointerCFaction_005670e0.cpp
 00567120	search	std	unknown	undefined	0		0	yes	accepted									
@@ -13038,7 +13038,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006156e0	GetPFirstLeafThing<CThingFilter_HasTC,CThingMarker>	CThingSearchTools	__thiscall	bool	3	CThingSearchTools *,CThingFilter_AICreatureHasProperty *,CThingAICreature * *	1	yes	accepted									
 00615750	GetPFirstThing<CFilter_Bind2<CThingFilter_HasTC, CThingFilter_InMap >, CThing>	CThingSearchTools	__thiscall	bool	3	CThingSearchTools *,CFilter_Bind2<CThingFilter_HasTC,CThingFilter_InMap> *,CThing * *	1	yes	accepted									
 00615820	find	std::_Rb_tree<CUnprovenKey_00615820,CUnprovenValue_00615820,CUnprovenKeyOfValue_00615820,std::less<CUnprovenKey_00615820>,std::allocator<CUnprovenValue_00615820> >	unknown	undefined	0		0	yes	accepted									
-00615870	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
+00615870	find<long>	std::_Rb_tree<long, std::pair<long const, CRegion>, std::_Select1st<std::pair<long const, CRegion> >, std::less<long>, std::allocator<std::pair<long const, CRegion> > >	unknown	undefined	0		0	yes	accepted									
 006158d0	find	std::_Rb_tree<CUnprovenKey_006158d0,CUnprovenValue_006158d0,CUnprovenKeyOfValue_006158d0,std::less<CUnprovenKey_006158d0>,std::allocator<CUnprovenValue_006158d0> >	unknown	undefined	0		0			discovered	gapscan							
 00615920	TransferIn	CPersistContext_TransferableVector<CTCInventoryMap::CUIMiniMapMarker>	__thiscall	void	4	CPersistContext_TransferableVector<std::pair<CCharString,long>_> *,CPersistContext *,CCharString *,long	1	yes	accepted									
 006159a0	TransferIn	CPersistTraits<CTCInventoryMap::CUIMiniMapMarker>	unknown	undefined	0		0	yes	accepted									
@@ -15942,7 +15942,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0069ce50	IsThingAlive_0069ce50	_global	__fastcall	bool	1	CIntelligentPointer<CThingPhysical_const_> *	1	yes	accepted									
 0069ce80	GetDef_0069ce80	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,long,CDefPointer<CThingPhysicalSwitchDef_const_> *	1	yes	accepted									
 0069cef0	GetCurrentModeIfProjectileWeapon	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
-0069cf90	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
+0069cf90	find<NCameraModes::EMode>	std::_Rb_tree<NCameraModes::EMode, std::pair<NCameraModes::EMode const, CCountedPointer<NCameraModes::CBaseInit>>, std::_Select1st<std::pair<NCameraModes::EMode const, CCountedPointer<NCameraModes::CBaseInit>> >, std::less<NCameraModes::EMode>, std::allocator<std::pair<NCameraModes::EMode const, CCountedPointer<NCameraModes::CBaseInit>> > >	unknown	undefined	0		0	yes	accepted									
 0069d000	ScalarDeletingDestructor_CPairCounted_0069d000	_unattributed	__fastcall	void	2	allocator<std::pair<unsigned_long,CCountedPointer<CFaction>_>_> *,pair<unsigned_long,CCountedPointer<CFaction>_> *	1	yes	accepted									
 0069d070	CIVCountedPointer_Release_0069d070	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\69\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0069d070.cpp
 0069d090	GetPCriteriaString	CSoundMap	unknown	undefined	0		0	yes	accepted									
@@ -16929,7 +16929,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006c76b0	GetDef<COpinionDeedEffectsDef>	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,long,CDefPointer<CThingPhysicalSwitchDef_const_> *	1	yes	accepted									
 006c7720	GetSubDef<CEnemyDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAICreatureWillPowerIndicatorDef_const_> *	1	yes	accepted									
 006c77e0	find	std::_Rb_tree<long, std::pair<long const, COpinionDeed *>, std::_Select1st<std::pair<long const, COpinionDeed *>>, std::less<long>, std::allocator<std::pair<long const, COpinionDeed *>>>	unknown	undefined	0		0	yes	accepted									
-006c7830	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
+006c7830	find<long>	std::_Rb_tree<long, std::pair<long const, COpinionDeed *>, std::_Select1st<std::pair<long const, COpinionDeed *> >, std::less<long>, std::allocator<std::pair<long const, COpinionDeed *> > >	unknown	undefined	0		0	yes	accepted									
 006c78b0	TransferOut	CPersistContext_TransferableVector<std::pair<long, COpinionDeed*>>	__thiscall	void	4	CPersistContext_TransferableVector<long> *,CPersistContext *,CCharString *,long	1	yes	accepted									
 006c78f0	TransferOut	CPersistTraits<std::pair<long,COpinionDeed*> >	__thiscall	void	4	CPersistTraits<std::pair<long,long>_> *,CPersistContext *,CCharString *,pair<long,long> *	1	yes	accepted									
 006c7960	TransferOut	CPersistTraits<COpinionDeed*>	__thiscall	void	4	CPersistTraits<COpinionDeed*> *,CPersistContext *,CCharString *,COpinionDeed * *	1	yes	accepted									
@@ -17565,7 +17565,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006e6930	CRetailBlock0x40	CRetailBlock0x40	unknown	undefined	0		0	yes	review-low									
 006e6950	find<CIntelligentPointer<CThing> *, CThing *>	std	unknown	undefined	0		0			discovered	gapscan							
 006e6990	find<long>	std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation>>, std::less<long>, std::allocator<std::pair<long const, CScriptConversation>>>	unknown	undefined	0		0	yes	accepted									
-006e69e0	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
+006e69e0	find<long>	std::_Rb_tree<long, std::pair<long const, CScriptConversation>, std::_Select1st<std::pair<long const, CScriptConversation> >, std::less<long>, std::allocator<std::pair<long const, CScriptConversation> > >	unknown	undefined	0		0	yes	accepted									
 006e6a30	vector	std::vector<CScriptConversation::CConversationLine, std::allocator<CScriptConversation::CConversationLine>>	unknown	undefined	0		0	yes	accepted									
 006e6ae0	_Rb_tree	std::_Rb_tree<CUnprovenKey_006e6ae0,CUnprovenValue_006e6ae0,CUnprovenKeyOfValue_006e6ae0,std::less<CUnprovenKey_006e6ae0>,std::allocator<CUnprovenValue_006e6ae0> >	unknown	undefined	0		0	yes	review-medium									
 006e6b60	CScriptConversation	CScriptConversation	__thiscall	undefined	2	pair<long,CMusicManager::CRegisteredMusicEntry> *,pair<long,class_CMusicManager::CRegisteredMusicEntry> *	0	yes	accepted									
@@ -18169,7 +18169,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00701ed0	find	std::_Rb_tree<CUnprovenKey_00701ed0,CUnprovenValue_00701ed0,CUnprovenKeyOfValue_00701ed0,std::less<CUnprovenKey_00701ed0>,std::allocator<CUnprovenValue_00701ed0> >	unknown	undefined	0		0			discovered	gapscan							
 00701f20	find	std::_Rb_tree<CUnprovenKey_00701f20,CUnprovenValue_00701f20,CUnprovenKeyOfValue_00701f20,std::less<CUnprovenKey_00701f20>,std::allocator<CUnprovenValue_00701f20> >	unknown	undefined	0		0			discovered	gapscan							
 00701f70	find	std::_Rb_tree<CUnprovenKey_00701f70,CUnprovenValue_00701f70,CUnprovenKeyOfValue_00701f70,std::less<CUnprovenKey_00701f70>,std::allocator<CUnprovenValue_00701f70> >	unknown	undefined	0		0			discovered	gapscan							
-00701fc0	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
+00701fc0	find<EOpinionAttitudeType>	std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, float>, std::_Select1st<std::pair<EOpinionAttitudeType const, float> >, std::less<EOpinionAttitudeType>, std::allocator<std::pair<EOpinionAttitudeType const, float> > >	unknown	undefined	0		0	yes	accepted									
 007020d0	TransferBinaryIn	COpinionSet	__thiscall	void	4	C3DMeshFileXTriangleStripChunk *,CDataInputStream *,ulong,CChunkedFileLoader *	1	yes	accepted									
 007021e0	SetTeleporterRegionName	CTCQuestCard	__fastcall	void	3	allocator<std::pair<EHeroMorphType,CParticleMorphs::CEntry>_> *,pair<EHeroMorphType,CParticleMorphs::CEntry> *,pair<enum_EHeroMorphType,class_CParticleMorphs::CEntry> *	1	yes	accepted									
 007021f0	GetTeleporterRegionName	CTCQuestCard	unknown	undefined	0		0	yes	accepted									
@@ -18339,7 +18339,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0070a7d0	list	std::list<T_0x18_0070a7d0>	unknown	undefined	0		0	yes	accepted									
 0070a7f0	StdList_Clear_0070a7f0	_global	__thiscall	void	2	CGuiControlTreePane *,list<CGuiControlTreeNode,std::allocator<CGuiControlTreeNode>_> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\70\CGuiControlTreePane_SortTreeRecursively_0070a7f0.cpp
 0070a830	_Rb_tree_base	std::_Rb_tree_base<node0x28_0070a830>	unknown	undefined	0		0	yes	accepted									
-0070a860	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
+0070a860	find<long>	std::_Rb_tree<long, std::pair<long const, CEngineTextureDecal>, std::_Select1st<std::pair<long const, CEngineTextureDecal> >, std::less<long>, std::allocator<std::pair<long const, CEngineTextureDecal> > >	unknown	undefined	0		0	yes	accepted									
 0070a910	list	std::list<T_0x18_0070a910>	unknown	undefined	0		0	yes	accepted									
 0070a960	_Rb_tree	std::_Rb_tree<CUnprovenKey_0070a960,CUnprovenValue_0070a960,CUnprovenKeyOfValue_0070a960,std::less<CUnprovenKey_0070a960>,std::allocator<CUnprovenValue_0070a960> >	unknown	undefined	0		0	yes	accepted									
 0070aa50	__uninitialized_copy<CEngineTextureDecal *, CEngineTextureDecal *>	std	unknown	undefined	0		0	yes	accepted									
@@ -23481,8 +23481,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007f1ac0	Create	CTCDRumble	__fastcall	CThing *	4	C3DVector *,float,float,bool	1	yes	accepted									
 007f1b70	Create	CTCDRumble	__fastcall	CThing *	4	C3DVector *,EQuakeStrength,EQuakeLength,bool	1	yes	accepted									
 007f1ee0	GetSubDef<CRumbleDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAICreatureWillPowerIndicatorDef_const_> *	1	yes	accepted									
-007f1fa0	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
-007f1ff0	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
+007f1fa0	find<EQuakeStrength>	std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float> >, std::less<EQuakeStrength>, std::allocator<std::pair<EQuakeStrength const, float> > >	unknown	undefined	0		0	yes	accepted									
+007f1ff0	find<EQuakeLength>	std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float> >, std::less<EQuakeLength>, std::allocator<std::pair<EQuakeLength const, float> > >	unknown	undefined	0		0	yes	accepted									
 007f20c0	OnInitialActivate	CTCLightningNode	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007f20e0	OnKill	CTCLightningNode	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007f20f0	OnRemove	CTCLightningNode	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -23626,7 +23626,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007f9480	GetCompareValue	CVectorCompare_BestForTargeting	unknown	undefined	0		0	yes	accepted									
 007f9660	GetCompareValueForPoint	CVectorCompare_BestForTargeting	__thiscall	float	2	CVectorCompare_BestForTargeting *,C3DVector *	1	yes	accepted									
 007f9730	CThingCompare_BestForTargeting2	CThingCompare_BestForTargeting2	__thiscall	undefined	2	CThingCompare_BestForTargeting2 *,CThingCompare_BestForTargeting2 *	0	yes	accepted									
-007f9830	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
+007f9830	find<ETargetingType>	std::_Rb_tree<ETargetingType, std::pair<ETargetingType const, float>, std::_Select1st<std::pair<ETargetingType const, float> >, std::less<ETargetingType>, std::allocator<std::pair<ETargetingType const, float> > >	unknown	undefined	0		0	yes	accepted									
 007f98e0	OnInitialActivate	CTCTargetingSpirit	__thiscall	void	1	CTCTargetingSpirit *	1	yes	accepted									
 007f9960	UpdateTargetList	CTCTargetingSpirit	__thiscall	void	1	CTCTargetingSpirit *	1	yes	accepted									
 007f9b90	FrameUpdate	CTCTargetingSpirit	__thiscall	void	1	CTCTargetingSpirit *	1	yes	accepted									
@@ -23768,7 +23768,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008012f0	operator--	std::_Rb_tree_iterator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>, std::_Nonconst_traits<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>	unknown	undefined	0		0	yes	accepted									
 00801340	operator--	std::_Rb_tree_iterator<std::pair<EIdleStateGroup const, long>, std::_Nonconst_traits<std::pair<EIdleStateGroup const, long> > >	unknown	undefined	0		0	yes	accepted									
 00801460	CIVCountedPointer_Release_00801460	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\80\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_00801460.cpp
-008014f0	find	CRetailTree_longkey	unknown	undefined	0		0	yes	accepted									
+008014f0	find<EIdleStateGroup>	std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, long>, std::_Select1st<std::pair<EIdleStateGroup const, long> >, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long> > >	unknown	undefined	0		0	yes	accepted									
 00801570	RbTree_Clear_00801570	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\80\CTCCarryable_OnKill_00801570.cpp
 008015b0	RbTree_Clear_008015b0	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\80\CTCCarryable_OnKill_008015b0.cpp
 00801670	GetSubDef<CIdleSchedulerDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAICreatureWillPowerIndicatorDef_const_> *	1	yes	accepted									
