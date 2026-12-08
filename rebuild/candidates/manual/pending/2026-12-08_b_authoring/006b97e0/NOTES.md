@@ -1,3 +1,21 @@
+# 0x006B97E0 -- MATCHED (leaf RELOCATION_MATCH, vland strict PASS) -- PICK-ANY HOLD on _M_insert_overflow 0x006BAA90 (B12B run 5, 37 grades total)
+What made it match (symptom -> source form):
+- retail mov byte [ecx+0xd],al -> FABLE_RETAIL_CVECTORMAP_CTOR (Dirty(false)).
+- enemy-loop expanded lower_bound with inline CCharString compare + call 0x00429950 -> visible bounds (STLP_TREE_BOUNDS_BODY_PASS22) +
+  CCHARSTRING_LESS_INLINE + CBASICSTRING_LESS_BODY (exact define set of the landed 0x004B9D00 row).
+- allied lower_bound called / enemy expanded AND loop-1 GetDef called / loop-2 expanded -> if(false){} else for (FableWin for-scope
+  form) on loop 2 and both relation loops, loop 1 plain (c15; line-2 Inferred note: FableWin shows the form on all four loops).
+- 3 SIB swaps movzx [edx+edi] (index first) -> CCRC_ORIGINAL_TYPED_LOOP_PASS27 + CCHARSTRING_GETASCHARARRAY_NULLRETURN (c22).
+Source: 006b97e0.cpp (= v/c22.cpp + comments); test 006b97e0_test.cpp (vt PASS); payload.json / oracle.tsv; vland.log: RELOCATION_MATCH
+PASS, one WARN RELOC_NAME DeleteData -> 0x006BAA70 labelled _global::DeleteObject_006baa70: the LANDED label is wrong (NAME_FIXES.tsv line,
+Ego_r faction_manager.obj S_GPROC32 + FableWin 0x024456B0 both name ?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z).
+Pick-any (pickany.txt, final.obj): 21 EQ, 5 NEQ. Leaf-referenced NEQ: ?_M_insert_overflow@?$vector@U?$pair@KV?$CCountedPointer@VCFaction..
+(our 258 bytes v retail 240: the TU's STLport body calls the uninit/destroy helpers cdecl; retail fastcall, landed owner models them with
+noinline fastcall locals + auto_inline pragmas). Tried: STLP_VECTOR_OVERFLOW_DECL_ONLY (f1), UNINIT_FALSE_FASTCALL_DECL (+DESTROY_AUX_NOINLINE_FASTCALL)
+(f2/f3): each moves the LEAF to 1470 and the copy stays NEQ. Coordinator: hold or land with the copy as debt (owner row landed).
+Non-leaf NEQ (bound at HEAD by landed owners -> debt): _Rb_global _M_increment 0x004292C0 / _M_decrement 0x004294E2, ??MCCharString 0x009E6530,
+less<CCharString>::operator() 0x0042AAB3.
+
 # RUN 4 (B12B, 2026-12-08) -- open, best DIFFER(1372v1438) hunks=64 (v/r5.cpp), 3 grades (count_grades)
 
 - Rebase: the run-3 draft no longer compiled. v/r3.cpp rewrites the prelude onto today's shared headers and existing opt-ins
@@ -35,3 +53,23 @@ Name: ??0CFactionManager@@QAE@ABVCWorld@@@Z -- FableWin.pdb (0x02442B40) and the
 - v/b0.cpp (recorded draft) and v/a1.cpp no longer compile: CGameDefinitionManager.h static assert (line 115) under the draft's
   defines, CBasicString<char>::operator< / Compare specialisations and CDefinitionManager::GetDef template re-definitions clash with
   today's fable_string.h / CDefinitionManager.h. Needs a header-faithful rewrite (shared headers, existing opt-ins) before any grade.
+
+PICK-ANY (pk/pk.py, every emitted copy with a retail address): ALSO leaf-referenced NEQ ??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV..
+0x006B9D90 (116 bytes; the run-4 overlay GETDEF_GLOBAL_INLINE body null-tests the def pointer before the AddRef and keeps the out arg in edi;
+retail stores and `inc [eax+4]` with no test). DeleteData 0x006BAA70 EQ, LowerBound 0x006B8A80 EQ. Row is HELD under the 2026-11-20 rule
+(new differing copies of functions with landed owners) until both copies match. Next experiments: (a) GetDef overlay body spelled so the
+copy matches 0x006B9D90 (assignment without the null test), regrade the leaf; (b) _M_insert_overflow with the helpers VISIBLE, noinline and
+__fastcall (the landed owner's shape; fable_containers.h ~575-590 noinline fastcall __uninitialized_copy branch, fill_n twin ~640-660,
+DESTROY_AUX_NOINLINE_FASTCALL) -- f1/f2/f3 all made something decl-only and all moved the leaf to 1470 (one failure mode).
+Coordinator: same-TU sibling 0x006B9610 LoadGameState is landed on CCRC_PASS22_BODY, this row needs CCRC_ORIGINAL_TYPED_LOOP_PASS27 +
+GETASCHARARRAY_NULLRETURN (one TU has one Calc body); 0x0129A168 is bound as both g_CRCTable and CRC32TAB.
+
+# RUN 5 (B12B, 2026-12-08)
+- c1 = r5 + FABLE_RETAIL_CVECTORMAP_CTOR (retail `mov byte [ecx+0xd],al`, the Dirty byte): kept in every later variant.
+- c2 = + STLP_TREE_BOUNDS_BODY_PASS22 (visible bounds): all 4 bounds expanded, ??MCCharString called out of line. c3 = + CCHARSTRING_LESS_INLINE:
+  no bound expanded. c6 = + CBASICSTRING_LESS_BODY (the landed 0x004B9D00 row's exact define set): DIFFER(1518v1438) h38 = STRUCTURAL BEST:
+  upper called in both relation loops (= retail), lower expanded in BOTH (retail: enemy loop only), GetDef split loop1 call / loop2 expanded intact.
+- Measured negatives (no change from c6 unless noted): for-scope `if(false){} else for` on all 4 loops (c4/c5: loop-2 GetDef becomes a call,
+  1324) -- FableWin shows the macro on all four loops but retail's splits contradict it at /O2 here; for-scope on allied only (c7) / both relation
+  loops (c8); ASSERT as bare if(0) arm (c9); no assert (c10); FableWin error else-arms as dead ASSERT(false) (c11). Both sites are at f>=25,
+  so loop-shape / dead-arm nudges move the heuristic score by < 1 unit (advisor).

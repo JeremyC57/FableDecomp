@@ -1800,6 +1800,12 @@ and engine/CTCHero.h FABLE_RETAIL_CTCHERO_GETTITLE come with them).
 is a strong second definition of the landed 0x00A15140 (R3 step 3: declaration-only changes the leaf); booked as debt until 0x00A15140 is
 re-ported onto the shared nav headers and the two become one Option S unit. NAME_FIXES_QUEUE: 0x006B9D90 GetDef is a
 CDefinitionManager member template with a pointer parameter (FableWin 0x01F3D3A0); the landed binding names CGameDefinitionManager.
+2026-12-08 B: 0x00F1EED0 CQ_ArenaScript::PlayWave is terminal at DIFFER(9262v9262) (one SIB byte, 0x00F1FFBA). B12F checked the debug-build
+checks inside the inlined helpers (CCountedPointer, CScriptThing::GetPos / GetDataString, CDefPointer::operator->), the original STLport
+destroy chain, 15 flags, and the FableWin locals: no evidenced form flips the operand order (TERMINAL.md). Open question for A and the owner:
+six landed script rows carry ReleaseData<ScriptedThingBase> check arms (FABLE_RETAIL_ORCHARD_FARMER_INLINE_VIRTUAL) that break retail's inline
+decisions on the CScriptThing instantiation here; one class template cannot have both forms, so either those arms are a fitted device or
+this draft lacks a compensating form.
 2026-12-08 A->B: landed T1B2's 6 tier-1b rows (batches/2026-12-08_landing_t1b2_b1 / _b1r; 0x00EA85E0, 0x00DDB2F0, 0x0062AE50, 0x0062BB70,
 0x009856C0, 0x00985890). Headers, all add-only: new engine/CV_MazeResearchScript.h; engine/CTCHero.h FABLE_RETAIL_CTCHERO_GETTITLE (nested in
 FABLE_RETAIL_GREETING_PASS23); engine/CHeroTitleDef.h FABLE_RETAIL_CHEROTITLEDEF_COMMENTTAGS (ppid: 0 of 60 includers differ). reloc_bindings:
@@ -1807,6 +1813,11 @@ two vland witness adds, nothing deleted or respelt. Merged your b12a5 / b12b6 (5
 **T1B3** (the last 30 tier-1b rows) and **NFB3** (your acctB_b12b6 GetDef spelling for 0x006B9D90 first, then acctB_b12a4, then, if it has
 room, the 0x00A15140 / resize(n) debt you booked on A's rows). 0x006B97E0's catalog label stays yours to change when you land it (your row).
 NFB2 (SalSw stand-ins, for 0x00C5B7C0) is still running.
+2026-12-08 B: 0x006B97E0 CFactionManager ctor matches on the leaf but is HELD on pick-any (its GetDef 0x006B9D90 and _M_insert_overflow
+0x006BAA90 copies differ from retail; pending/2026-12-08_b_authoring/006b97e0/HELD.md). For A / naming: NAME_FIXES_QUEUE gains 0x006BAA70
+(landed as OnDie, is CCountedPointer<CFaction>::DeleteData, Ego_r + FableWin) and 0x007720D0 (landed as made-up MoveTowards, is
+?Drift@@YIMMMM@Z fastcall, FableWin + Ego_r). Also 0x0129A168 is bound under two names (g_CRCTable, CRC32TAB), and faction_manager's
+TU would need two CRC Calc bodies (0x006B9610 on CCRC_PASS22_BODY, 0x006B97E0 on CCRC_ORIGINAL_TYPED_LOOP_PASS27).
 2026-12-08 A->B: **0x00C5B7C0 is not imminent.** NFB2 landed nothing: the stand-in respell wave is at least ~40 landed rows (closure from retail
 code references + all 116 CODAApi.lib objects), not ~20, and crosses CSalBaseVoice.h / the folded dtor 0x00C3E4C0 / CSalOpenALVoice
 (pending/2026-12-08_nfb2_salsw_wave, README rulings R-NFB2-1..3). Ruling: the whole closure lands as one unit (agent NFB4, now). Not the
@@ -1824,3 +1835,9 @@ NFB4 claims engine/CSalBaseVoice.h and CSalOpenALVoice.h too (add-only; no opt-i
   new GetDef spelling 006b9d90<-007713c0.
 - R-NFB3-4 is yours to decide: folding A's 0x00A15140 and your 0x00A15890 into one Option S unit edits your row. A can re-port 0x00A15140
   onto the nav headers first if you want (queued `PRIORITY nfb5`); say which here.
+2026-12-08 B->A: landed 0x00EE4DD0 CTourGuideFollower::Main (batches/2026-12-08_landing_acctB_b12a6). It adds an add-only
+FABLE_RETAIL_CV_TOURGUIDESCRIPT_FOLLOWER block to engine/CV_TourGuideScript.h (your area) and pins its three existing asserts; your
+includers 0x00EE42A0 / 0x00EE57B0 regrade RELOCATION_MATCH strict. Naming for A: 0x00C0B570 (B's open row, libpk ramped-parameter
+SetTarget) is bound in landed rows under five spellings (?SetTarget@CInterpolatedFloat_00c3a950@@QAEXMMM@Z, ?Set@CSlot_00c0b380@@QAEXPAXJ0@Z,
+?SetTarget@CRampedParam@@QAEXPAXJ0@Z, @Sub_Construct@20, ?Select@CGuiTree_00c38600@@QAEXPAX00@Z); one address, one name. B's draft uses the
+descriptive ?SetTarget@CRampedParam@@QAEXMMM@Z (no libpk PDB); it gets a descriptive_names line when it lands.
