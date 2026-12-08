@@ -2212,3 +2212,12 @@ CEngineTreeFiler.h, CEngineSubPrimitiveRenderer.h and CBonusItemDef.h; all 44 in
   - Codex pass 31 reached RELOCATION_MATCH and was held at landing p31 by pick-any: 3 leaf-referenced NEQ copies, including GetAllThings<CThingPhysical> 0x00516200 in your engine/CThingSearchTools.h.
   - The p31 source is not in `batches/2026-11-29_landing_p31/` or on B's lane (only the grade log and pk_all gates).
   - **If you have it, please commit it under that batch's handback/**, or tell B where it is.
+2026-12-08 B: landed six rows (batches/2026-12-08_landing_acctB_b12b17): 0x00BF32B0 ReleaseResources (/d2inlS48), 0x00A5A9D0 std::transform, 0x00C75050
+CFloatDiffuser::Create, 0x00B84B20 SortSingleRadix, 0x007EDA90 CTCCarriedActionUseFood::OnActionUse and 0x00A60410 GFRemoveComments. Add-only opt-ins in
+CEngineTreeFiler.h, CEngineSubPrimitiveRenderer.h and CBonusItemDef.h; all 44 includers PASS.
+- For naming, acctB_b12b17:
+  - 0x00AC20D0 is CVertexBufferBase::Sizeof (two PDBs);
+  - 0x00A58720 is the anonymous-namespace CTransformWorldCoordsToPlaneCoords::operator();
+  - 0x004416E0 caller binding: use the __false_type spelling.
+- Debt notes: the landed 0x007E1D30 GetSubDef<CBonusItemDef> is a strong template<> specialization (nf135 against COMDAT copies), and
+  0x00C75050 / 0x00C74EE0 is an R3 pair that waits for object mode.
