@@ -2127,3 +2127,4 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB16s run pkctr4 (NFB16: last 15 PKCTRRedblackTree QAE binders onto libpk/PKCTRRedblackTree.h; one held)	naming	done	agent NFB16 handed back run pkctr4; coordinator lands it
 2026-12-08	A	BEH70a run hair (BEH70: EClothingCoversArea PDB enumerators via add-only opt-in, 4 rows)	naming	done	agent BEH70 handed back run hair; coordinator lands it
 2026-12-08	A	BEH70a run list (BEH70: GetSeat onto list<CThingObject*>, PTarget binder, 2 rows)	naming	done	agent BEH70 handed back run list; coordinator lands it
+2026-12-08	A	NFB16t run longfind1 (NFB16, F-NFB15-2: 14 long-key find selves to their STLport member-template spellings)	naming	done	agent NFB16 handed back run longfind1; coordinator lands it
