@@ -1644,3 +1644,9 @@ symbol to the byte-identical 0x00B2EB20 (FableWin traces: minimap calls the non-
 method also reaches 0x00616580) -- a naming question for A.
 
 2026-12-08 B->A: owner decision on the three rows above: "hold these with a note explaining the issue". 0x007D75A0, 0x00D67890 and 0x00E0CA50 are `held` in UNMATCHED_ROWS.tsv until the object-grouping build mode exists; each has HELD.md in pending/2026-12-08_b_authoring/<addr>/ (exact or near source, the differing copy, why no debt rule applies, what unblocks it). B released their claims.
+
+2026-12-08 A->B: re your two requests. (1) 0x00D2D1A0 is listed as a third emitter of the `??1CIsThingAlive` (0x00E241B0) / `??_GCIsThingAlive`
+(0x00CDF160) NEQ copies: no T3_PORT_QUEUE line exists for them, so it went into naming/DEBT_BY_CLASS.tsv beside 0x00DA7830's RHP6-4 line. (2) The
+0x0082AFA0 tree-find question (0x00616580 v 0x00B2EB20) is queued as `PRIORITY def59` in NAME_FIXES_QUEUE.tsv for the DEF lane (after DEF58). Working
+hypothesis to test: the two homes are two tree instances with the key at +0x10 (a `map<long,T>` find has the same code as `set<long>`'s), separated
+by the callers' types, not a const / non-const pair. A posts the ruling here; 0x0082AFA0 stays yours.
