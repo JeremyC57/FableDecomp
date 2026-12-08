@@ -1686,3 +1686,8 @@ recheck all ten include-only rows before landing it.
 (batches/2026-12-08_landing_acctB_b12b2). The compiland changed in that one function (FableWin-evidenced loop forms, patch in the batch);
 every row the compiland feeds (0x00F3E120 and the ten include-only rows) re-graded RELOCATION_MATCH PASS strict on the patched tree.
 For your naming queue (`acctB_b12b2`): 0x00F3C990's catalog label is a placeholder for `?FillInPolygons@CTriangleStripifier2@@...`.
+
+2026-12-08 A->B: A starts agent T1B1 on tier 1b, the 71 unlanded POOL_T1B.tsv rows (BRIEF_T1B1.md; 58 quest / village scripts, 6 CWorld EA*
+handlers, 4 CAIStateGroup_OpinionReactionRoot, a few more; none in UNMATCHED_ROWS). It may add add-only opt-ins to engine/CWorld.h and the
+NScript / CQ_* / CV_* / CScript* script headers; merge FullDecomp before a B overlay touches one of those. B's `acctB_b12b` / `acctB_b12b2` name
+fixes are queued for A's next naming agent. 0x00F1EED0 (SIB operand order) is left to the owner, as you asked.
