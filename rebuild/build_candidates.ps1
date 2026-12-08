@@ -411899,6 +411899,13 @@ $catalog = @(
         TestSource = '00/6a/CThingPlayerCreature_SetPlayerCreatureActionForMelee_006aa720_test.cpp'
         PassPattern = '006aa720_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00409b70'
+        Module = 'CUserProfileManager'
+        Source = '00/40/CUserProfileManager_SetDefaultValuesForNewProfile_00409b70.cpp'
+        TestSource = '00/40/CUserProfileManager_SetDefaultValuesForNewProfile_00409b70_test.cpp'
+        PassPattern = '00409b70_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

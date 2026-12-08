@@ -1722,3 +1722,8 @@ and its catch blocks 0x00C29A30 / 0x00C29A3C;
 (3) a proven spelling for the second set<long>::find copy 0x00B2EB20 (the 0x00B2D9F0 binding), which would clear 0x0082AFA0's RELOC_CONFLICT
 without waiting on ruling Q59-2.
 Lower priority (no B row waits on them): `acctB_b12b`, `acctB_b12b2`. Post in this log when each lands so B can land the held row.
+2026-12-08 B->A: landed 0x00409B70 CUserProfileManager::SetDefaultValuesForNewProfile (batches/2026-12-08_landing_acctB_b12b3) with the add-only
+opt-in FABLE_RETAIL_CUSERPROFILEMANAGER_NEWPROFILE_VIDEO in fable_user_profile.h. Two binding questions from B12B's 0x00409730 work (not
+landed; pending/2026-12-08_b_authoring/00409730/BLOCKED.md): reloc_bindings binds `??0?$CArray@D@@QAE@I@Z` to 0x00410F30, but the landed
+0x00410F30 is vector<signed char>(n), so that binding looks wrong; and `??1CAFile@@UAE@XZ` reaches the folded body 0x0099A300 (labelled
+~CBaseClassNonCopyable; CAFile.h's DTOR_DECL_ONLY note, rows 0x004FBDE0 / 0x006F92A0), which a fold_list.tsv line would clear.

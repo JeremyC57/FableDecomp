@@ -5,3 +5,13 @@ address	state	best_grade	grades	best_source	note
 00f1eed0	blocked	DIFFER(9262v9262)	1	/opt/fable_lane/w22/b1208/00f1eed0/v/b0.cpp	SIB-only residue at 0x00F1FFBA (c2 symbol order); owner ruling needed, see BLOCKED.md
 00a68de0	open (ended on context)	DIFFER(911v919)	1	/opt/fable_lane/w22/b1208/00a68de0/v/v1.cpp	p4 on landed Save PASS30 headers; residue = frame order (box v GetPixelFormat temps) + Z register CSE (AUTH23 items), see NOTES.md
 00651273	open (ended on context)	DIFFER(1681v1681)	1	/opt/fable_lane/w22/b1208/00651273/v/a2b.cpp	DrawAt, graded --flags /Os; single x87 fld/fadd operand order at 0x0065186A, source-insensitive; see NOTES.md
+00a68de0	working	DIFFER(911v919)	1	/opt/fable_lane/w22/b1208/00a68de0/v/v1.cpp	run2: root cause = c2 prio PMem(46) > Z piece(40); what-if PMem->30 gives 919B 2-line residue; hunting a source/header form
+00a68de0	open	DIFFER(911v919)	1	/opt/fable_lane/w22/b1208/00a68de0/v/v1.cpp	run2: left open after probe cap; cause = c2 prio PMem(46) vs Z piece(40), needs <=39; header-form lever suspected (NOTES.md)
+00651273	open	DIFFER(1681v1681)	1	/opt/fable_lane/w22/b1208/00651273/v/a2b.cpp	run2: x87 order = c2 operand keys: inner_pos.X field #524 v CSE temp #3; left open (NOTES.md)
+00816410	open	DIFFER(1180v1174)	3	/opt/fable_lane/w22/b1208/00816410/v/v2.cpp	run2: same 353 insns; frame 0x6c v 0x60 (base/top exposure), closest_pos copy order, IsNonZero Y/X order (NOTES.md)
+00816410	open	DIFFER(1174v1174)	4	/opt/fable_lane/w22/b1208/00816410/v/v3.cpp	run2: real 0x8158D0 body in TU (byte-identical) fixes frame; YXZ IsNonZero; 1-insn scheduling residue at 0x00816669 (NOTES.md)
+00409730	matched	RELOCATION_MATCH	2	/opt/fable_lane/w22/b1208/00409730/v/v5.cpp	run2: FableWin form + GUseSaveGameSignatures const flag (coordinator to rule: see NOTES.md); vland PASS; test PASS
+00409b70	matched	RELOCATION_MATCH	1	/opt/fable_lane/w22/b1208/00409b70/v/v1.cpp	run2: FableWin form on landed sibling prelude + hdr NEWPROFILE_VIDEO opt-in; vland PASS; test PASS
+0040a7f0	open	DIFFER(1925v1941) on record	0	-	run2: not graded; FableWin map (3 macro copies of one block) + header needs in NOTES.md
+00409730	blocked	RELOCATION_MATCH	3	/opt/fable_lane/w22/b1208/00409730/v/v6.cpp	run2: matches only with FableWin GUseSaveGameSignatures spelled as a release constant -- ruling needed (BLOCKED.md); payload/test/vland ready
+00816410	open	DIFFER(1174v1174)	5	/opt/fable_lane/w22/b1208/00816410/v/v3.cpp	run2: 1 real residue (mov edx,[esp+0x60] placement, 0x00816669); fg hunks=7 = 5 normalisation artifacts + insert/delete (NOTES.md)

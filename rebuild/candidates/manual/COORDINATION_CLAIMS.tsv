@@ -1927,3 +1927,4 @@ date	account	item	kind	status	note
 2026-12-08	A	PRIORITY def59 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	done	DEF59 landed runs cb cd cc; the unreached lines move to PRIORITY def60
 2026-12-08	A	PRIORITY beh69 and acctB_b12b / acctB_b12b2 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	claimed	agent BEH69 (the addresses are those queue lines; none is in UNMATCHED_ROWS.tsv)
 2026-12-08	A	engine/CGlobal_ToggleTimeDisplayScript.h engine/CExpression_PickpocketScript.h (new) ; engine/NCreatureMode*.h engine/CLevelScriptNoMasterBase.h (add-only)	header	claimed	agent BEH69
+2026-12-08	B	0x00409B70	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b3)
