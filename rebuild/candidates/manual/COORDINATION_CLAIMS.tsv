@@ -1910,3 +1910,5 @@ date	account	item	kind	status	note
 2026-12-08	A	PRIORITY def58 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	done	agent DEF58 finished (ca / td landed; the rest moved to PRIORITY def59)
 2026-12-08	A	PRIORITY def59 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	claimed	agent DEF59 (the addresses are the PRIORITY def59 lines; none is in UNMATCHED_ROWS.tsv)
 2026-12-08	A	engine/CTCIdleScheduler.h	header	claimed	agent DEF59: add-only; a virtual-ness change goes to a ruling first
+2026-12-08	B	0x0078FD60	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b); NAME_FIXES queued acctB_b12b
+2026-12-08	B	0x00795300	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b); NAME_FIXES queued acctB_b12b

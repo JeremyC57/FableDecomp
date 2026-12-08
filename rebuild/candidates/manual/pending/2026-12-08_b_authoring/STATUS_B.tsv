@@ -1,0 +1,7 @@
+address	state	best_grade	grades	best_source	note
+0078fd60	matched	RELOCATION_MATCH	11	/opt/fable_lane/w22/b1208/0078fd60/0078fd60.cpp	leaf exact + all copies EQ (pk_all 0 NEQ); vland PASS, 7 RELOC_NAME explained (NAME_FIXES 6 + 1 stale label); vt PASS
+00795300	matched	RELOCATION_MATCH	1	/opt/fable_lane/w22/b1208/00795300/00795300.cpp	leaf exact + all copies EQ; vland PASS, 6 RELOC_NAME in NAME_FIXES; vt PASS
+00f3ea50	matched	RELOCATION_MATCH	5	/opt/fable_lane/w22/b1208/00f3ea50/00f3ea50.cpp	include-only + compiland.patch (only this COMDAT changes); vland PASS, 1 RELOC_NAME (manifest placeholder 00f3c990); vt PASS
+00f1eed0	blocked	DIFFER(9262v9262)	1	/opt/fable_lane/w22/b1208/00f1eed0/v/b0.cpp	SIB-only residue at 0x00F1FFBA (c2 symbol order); owner ruling needed, see BLOCKED.md
+00a68de0	open (ended on context)	DIFFER(911v919)	1	/opt/fable_lane/w22/b1208/00a68de0/v/v1.cpp	p4 on landed Save PASS30 headers; residue = frame order (box v GetPixelFormat temps) + Z register CSE (AUTH23 items), see NOTES.md
+00651273	open (ended on context)	DIFFER(1681v1681)	1	/opt/fable_lane/w22/b1208/00651273/v/a2b.cpp	DrawAt, graded --flags /Os; single x87 fld/fadd operand order at 0x0065186A, source-insensitive; see NOTES.md

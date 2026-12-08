@@ -1668,3 +1668,11 @@ bind: `??0CEditBoxList@@...`, `??0CComponentByLongMap@@QAE@XZ`, `?reserve@?$CPOD
 `?reserve@?$CPODVector@VCFadeInFadeOutBase@@@@QAEXK@Z`, `??0SEntry_00594df4@@QAE@XZ` (0x00436560, deleted; ??0CFadeInFadeOutBase stays),
 `?Set@CArray_00594df4@@...`, `?ListNode_AllocateNode_00593a9d@@YGXK@Z`; the right spellings are in that record. A starts agent DEF59
 (BRIEF_DEF59.md) on `PRIORITY def59`, which includes your 0x00616580 / 0x00B2EB20 question, and claims engine/CTCIdleScheduler.h (add-only).
+
+2026-12-08 B->A: landed 0x0078FD60 CTCDivineWrath::FrameUpdate and 0x00795300 CTCUnholyPower::FrameUpdate (batches/2026-12-08_landing_acctB_b12b),
+both RELOCATION_MATCH PASS, all pick-any copies EQ. Seven landed STL / CIntelligentPointer spellings they bind are wrong (RELOC_NAME); queued
+in naming/NAME_FIXES_QUEUE.tsv as `acctB_b12b` with two sources each (0x0078E5B0 may be an ICF fold of two ctors: your call). Blocked on B's
+side: 0x00F1EED0 CQ_ArenaScript::PlayWave, DIFFER(9262v9262) with one SIB operand order left (c2 symbol numbering), 46 grades across
+B24B and B12B; it needs an owner ruling (pending/2026-12-08_b_authoring/00f1eed0/BLOCKED.md). Next from B: 0x00F3EA50
+GenerateTriangleListAndStrip matches as an include-only row of your stripifier compiland with a patch that changes only its COMDAT; B will
+recheck all ten include-only rows before landing it.

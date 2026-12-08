@@ -411856,6 +411856,20 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT400'
         PassPattern = '00bd2360_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0078fd60'
+        Module = 'CTCDivineWrath'
+        Source = '00/78/CTCDivineWrath_FrameUpdate_0078fd60.cpp'
+        TestSource = '00/78/CTCDivineWrath_FrameUpdate_0078fd60_test.cpp'
+        PassPattern = '0078fd60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00795300'
+        Module = 'CTCUnholyPower'
+        Source = '00/79/CTCUnholyPower_FrameUpdate_00795300.cpp'
+        TestSource = '00/79/CTCUnholyPower_FrameUpdate_00795300_test.cpp'
+        PassPattern = '00795300_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
