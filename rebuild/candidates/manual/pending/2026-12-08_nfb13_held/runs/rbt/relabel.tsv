@@ -1,0 +1,2 @@
+00ad6360	std	__copy_backward<QuadricOptimiserInternals::CUniqueVertex*,QuadricOptimiserInternals::CUniqueVertex*,int>
+00ad6ff0	std	__copy<QuadricOptimiserInternals::CUniqueVertex*,QuadricOptimiserInternals::CUniqueVertex*,int>

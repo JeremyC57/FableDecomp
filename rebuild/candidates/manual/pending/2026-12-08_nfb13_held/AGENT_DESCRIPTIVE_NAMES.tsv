@@ -1,0 +1,2 @@
+address	symbol	basis	note
+0143bdb0	?g_OpenAL@@3VCSalOpenAL@@A	GameCODA SDK engine/CSalOpenAL.h (extern CSalOpenAL g_OpenAL) + the landed binding ?g_OpenAL@@3VCSalOpenAL@@A 0143bdb0 (witness 0x00C71870) and B's rows 0x00C71E10 / 0x00C71E90 (its +0xF0 / +0xF4 EAX slots); no PDB set names it (Ego_r / FableWin / Ego_d carved: none)	one source (SDK): descriptive until a PDB-backed name; replaces the descriptive unified g_AudioContext (queue c675) when the family unit H-NFB13-1 lands

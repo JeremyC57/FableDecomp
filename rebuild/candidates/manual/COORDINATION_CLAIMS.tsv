@@ -2092,3 +2092,4 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB13rsz run rsz (NFB13: D-NFB12-1, 0x00B97A80 STLport vector resize self + 0x00B93EB0 port)	naming	done	agent NFB13 handed back run rsz; coordinator lands it
 2026-12-08	A	T1B14 tier 1b triage (PRIORITY t1b14: T1B14_ROWS.tsv)	tier1b	released	agent finished: b1 0x0052AD00 landed; 9 held, classified in pending/2026-12-08_t1b14_held
 2026-12-08	A	NFB14 naming (PRIORITY nfb14: account B acctB_b12a17 / acctB_b12b19 name requests)	naming	claimed	agent NFB14 in wt_T1B2 / agentNFB14 (brief pending/2026-12-06_alloc_factories/BRIEF_NFB14.md)
+2026-12-08	A	NFB13 naming (PRIORITY nfb13: NFB12 follow-ups, cam2 first)	naming	released	agent finished: b12b17 / cam2 / b12b18 / rsz landed (18 rows); rbt parked behind NFB14 mapdesc; held in pending/2026-12-08_nfb13_held
