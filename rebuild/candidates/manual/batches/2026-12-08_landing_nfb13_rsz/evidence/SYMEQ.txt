@@ -1,0 +1,6 @@
+# rsz: symeq of the gained ??_G / ??1 copies (0x00B93EB0 new v its HEAD object; ??_GCEngineSceneGrid also emitted at HEAD; vtgate2 slot 0 OK v retail)
+== ??_GCEngineSceneGrid@@UAEPAXI@Z
+ad214361c368 insns=11 00b93eb0.obj (new)
+ee403109325d insns=11 00b93eb0.obj (HEAD)
+== ??1?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAE@XZ
+918f28bc53e2 insns=7 00b93eb0.obj (new)

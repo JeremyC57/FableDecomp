@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given	note
+00b97a80	?resize@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXIABQAVCEngineSceneGridCell@@@Z	RELOCATION_MATCH	?resize@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@QAEXIABQAVCEngineSceneGridCell@@@Z	was ?Resize_CRetailVector_00b97a80@CRetailVector_00b97a80@@QAEXKABJ@Z (made-up); STLport spelling of Ego_r's vector<CEngineSceneGridCell*>::resize (EXTRA_RULES 2026-11-20)
+00b93eb0	??0CEngineSceneGrid@@QAE@K@Z	RELOCATION_MATCH	??0CEngineSceneGrid@@QAE@K@Z	leaf_given completed (was the truncated ??0CEngineSceneGrid@); symbol unchanged
