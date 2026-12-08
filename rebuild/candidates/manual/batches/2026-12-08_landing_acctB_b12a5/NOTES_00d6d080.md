@@ -29,3 +29,5 @@
   _Rb_tree::clear 0x00CD3699, CCountedPointer<STB>::ReleaseData 0x007E70E0 (+ 00ee8390: __copy<CScriptThing*> 0x008AC2A0,
   ~CSpawnedFuncBase 0x00CDD4C0; 00d6d080: ~vector<STB> 0x00CD319B and the resize(n) 0x00CD3DA4 copy described above).
 - R1 census not proven: no landed cast-map object exists on disk (searched $S/lv* and $S/land without a depth limit).
+- Run 5: owner 0x00CD3DA4 re-ported to a pick-any COMDAT on the shared header ($S/w22/b1208/00cd3da4/); this object links beside it with no
+  LNK2005 (both orders). This row's own resize(n) copy stays NEQ (121 bytes, unreferenced by the leaf); the linker keeps the first object's copy.

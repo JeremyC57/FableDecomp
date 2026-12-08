@@ -1,3 +1,14 @@
+# Run 5 (B12A, 2026-12-08) -- best v/c1.cpp DIFFER(1488v1482) 3 hunks (same residue; 7 grades total)
+- NEW evidence: FableWin.pdb module 268 (debug\tc_inventory_trade.obj; `llvm-pdbutil dump -symbols -modi 268` on the 4k repack, dump in
+  fw_mod268.txt) gives OpenInventory's locals: function scope `this`, thing_def_index (long, = highlighted), plist (CComponent*, = pMenu),
+  sellable, buyable, ptc_shop, all_items; barber block {name, {it, {phair_card_def}}}, tattoo block {name, {it, {ptattoo_def}}}, title
+  block {name}, two normal-arm {it} blocks, tail {plist_real (NUISystem::CList*)}. Construction order in FableWin's code = sellable,
+  buyable, all_items, ptc_shop (= the draft). c1 = b3 with these names: byte-neutral (graded).
+- The PDB has NO block around buyable / all_items / ptc_shop / thing_def_index / plist (the draft's frame block). Probe r5c (block
+  removed): 72 diff lines (frame 0x44). The block stays (needed for retail's frame; FableWin is a later build) -- doubt recorded.
+- Probes (c2prio, not grades): q2 (thing_def_index declared uninitialised beside ptc_shop) / q3 (const long): no change. q4 (`>= 1`,
+  not evidenced) fixes B only; C stays. The size gap (6 bytes) is all residue C (buyable loop entry pre-test 14 bytes v mov+jmp 8).
+
 # Run 4 (B12A, 2026-12-08) -- best v/b3.cpp DIFFER(1488v1482) 3 hunks (was 75)
 - **What moved it (75 -> 3 hunks):** FableWin.pdb's own OpenInventory (0x02310FF7; fwdis.py + the thunk-following namer fwname.py here)
   reads the hero through ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ: `GetParentThing().GetPlayer().GetPControlledCreature()` instead of

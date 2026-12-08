@@ -24,3 +24,7 @@ address	state	best_grade	grades	best_source	note
 0048e0a2	not_started	-	0	-	run3: not reached (context)
 00645853	not_started	-	0	-	run3: not reached (context)
 00e5e5a0	not_started	-	0	-	run3: not reached (context)
+00a15890	working	DIFFER(1973v1973)	4	/opt/fable_lane/w22/b1208/00a15890/v/f3.cpp	run4: FableWin form + PDB names + visible find bodies; 1 store-schedule residue at 0x00A15B8B
+00a15890	matched	RELOCATION_MATCH	9	/opt/fable_lane/w22/b1208/00a15890/00a15890.cpp	run4: FableWin form + PDB locals; visible find bodies (frame); in-TU GetNextNeighbour body (R3 duplicate: coordinator); vland strict PASS no warnings; vt PASS; pick-any all EQ
+00a15890	matched	RELOCATION_MATCH	11	/opt/fable_lane/w22/b1208/00a15890/00a15890.cpp	run4 (count_grades 11 incl. run 3): see NOTES.md; coordinator: R3 in-TU GetNextNeighbour + Inferred cost!=0x40 test
+006b97e0	open	DIFFER(1372v1438)	3	/opt/fable_lane/w22/b1208/006b97e0/v/r5.cpp	run4: rebased onto repo headers + 4 add-only overlays (hdr/README.md); residue frame 0x38v0x3c + enemy-loop erase lower_bound v out-of-line operator<; see NOTES.md

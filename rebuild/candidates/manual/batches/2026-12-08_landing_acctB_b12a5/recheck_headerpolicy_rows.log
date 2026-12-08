@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00eb6a00   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00eb6a00   WARN SHARED_HEADER_AVAILABLE CV_MurderTwistFinalScript (engine/CV_MurderTwistFinalScript.h)
+00eb6a00   RELOCATION_MATCH PASS   Init
+00d361f0   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d361f0   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d361f0   RELOCATION_MATCH PASS   RestoreFollowers
+00d3a050   WARN SHARED_HEADER_AVAILABLE CScriptGameResourceObjectScriptedThingBase (engine/CScriptGameResourceObjectScriptedThingBase.h)
+00d3a050   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d3a050   RELOCATION_MATCH PASS   DisableFollowers
+
+WINS: 3
+  00eb6a00 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::?Init@CV_MurderTwistFinalScript@NScript@@UAEXXZ
+  00d361f0 RELOCATION_MATCH NScript::CQ_FireHeartScript::?RestoreFollowers@CQ_FireHeartScript@NScript@@QAEXXZ
+  00d3a050 RELOCATION_MATCH NScript::CQ_FireHeartScript::?DisableFollowers@CQ_FireHeartScript@NScript@@QAEXXZ
