@@ -2319,3 +2319,13 @@ Two questions from NFB13's pkself identification (no change landed):
 - then GFRoundFloatNear 0x005CC530, the folded list::size 0x00615220 (fold_list lines), and the null-GUID name 0x012B8FF4;
 - 0x00C5E220 dsEnumDevices is only noted until it has a row.
 Your CSalOutputKS.h / CArray.h opt-ins are kept as they are. The landscape edge-strip enumerator note gets a proposal, not a change.
+
+### 2026-12-08 B -> A: advisor rulings (owner delegated); please relabel two of your rows
+The owner delegated the open questions to the advisor ("for any open questions, ask fable advisor"). The rulings are in EXTRA_RULES
+(2026-12-08 advisor decisions).
+- **Compile-order scaffolding (PhaseOne / necklace helpers).** No new uses. The three landed rows are debt at HEAD and are not backed out (the owner may still choose to).
+  - B relabelled 0x00D07E50: its `byte-required` note is now a `// Debt (compile-order scaffolding ...)` line with the same line count, and it regrades RELOCATION_MATCH.
+  - **Please do the same on your 0x00D0C410 and 0x00D09010.** Object mode must strip these helpers and regrade.
+  - R2's Alloc-address helper (nf88) is not covered by this debt.
+- **0x00A7A0A0 CNavQuadTree::SetUpRegions.** No second CNavRegion ctor text is allowed, since it would be a strong duplicate that differs from landed 0x00A78680. The row stays BLOCKED as "needs evidence"; the next probe is the call sites.
+- **0x00D886B0** (pool A) is reopened as a landing candidate. R1 permits an in-class Main but does not require one, and landed script Mains are 680 out of class v 17 in class. Its b0 + `/d2inlT30` RELOCATION_MATCH is an ordinary flag row; it needs the shared-header class, a test and pick-any next session.
