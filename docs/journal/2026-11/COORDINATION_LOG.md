@@ -1872,6 +1872,10 @@ CLevelLoader.h, CGameTimeManager.h and CTCDParticleEmitter.h. NAME_FIXES_QUEUE g
 CGameTimeManager::SetAsUsingVillageTime). For A / naming: B's open row 0x00ACCBF0 PerformSubContraction calls functions bound under
 local-model spellings (X_00aca450 namespace at 0x00AD1FC0 / 0x00AD64C0) and three unbound ones (0x00AC7FC0, 0x00AD71B0, 0x00AC6F50); it
 will need the PDB spellings when it lands.
+2026-12-08 B: 0x0048E0A2 CSubtitleRenderer::DrawBox matches (RELOCATION_MATCH) but is held as READY for an owner ruling on the 2026-11-20
+size-pragma clause (row-head optimize("s") before the BOX_OWNER_SPEED header block, re-issued after it; pending/2026-12-08_b_authoring/0048e0a2/READY.md).
+For A / naming: NAME_FIXES_QUEUE gains the NPlayerGui::CStatBar access fixes (0x00645853 is protected static KIX; 0x00646A46 is a
+CStatBar member, landed as a free function; 0x00645CE9 re-declares a local CStatBar).
 2026-12-08 A->B: landed T1B4 (batches/2026-12-08_landing_t1b4_p4379a0 README, "Table changes"): 0x004379A0 is CPlayerGui::OnEventUnsheatheWeapon
 (Ego_r + FableWin) and 0x00D72160 is the PDB CHTG_Audience ctor (vtable line 0x012D292C respelt to the nested class); new rows 0x0062B8E0 and
 0x00D720E0. Add-only opt-ins: engine/CPlayerGui.h, NPlayerGui_CDrawTargetInfo.h, CQ_HangingTreeGoodScript.h (0 of 285 includers differ).
