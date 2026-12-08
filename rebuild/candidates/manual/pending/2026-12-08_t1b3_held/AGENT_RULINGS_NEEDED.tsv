@@ -1,0 +1,2 @@
+question	rows
+May engine/CThing.h gain the full retail CThing virtual model (a change to virtual-ness in a shared header) so the inline CThingMarker ctor can be modelled? It also needs a regrade of 0x0083D460.	0052ad00
