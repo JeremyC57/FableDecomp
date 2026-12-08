@@ -1,7 +1,7 @@
-// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<CUnprovenElement_0098cde0*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
-// Leaf: ?_M_insert_overflow@?$vector@PAVCUnprovenElement_0098cde0@@V?$allocator@PAVCUnprovenElement_0098cde0@@@std@@@std@@IAEX
+// std::vector::_M_insert_overflow(pointer position, const value_type& x, const __true_type&, size_type fill_len, bool atend) -- (vector<const CVertexShaderConstantLayout*>) STLport POD growth insert: allocate size + max(size, fill_len) elements, memmove the head, write fill_len copies of x, memmove the tail unless atend, free the old block, adopt the new one
+// Leaf: ?_M_insert_overflow@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@IAEXPAPBVCVertexShaderConstantLayout@@ABQBV3@ABU__true_type@2@I_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0098CDE0, 216 bytes (+ int3 padding), thiscall, `ret 14h` (five arguments).
-// Identity: element `CUnprovenElement_0098cde0*` -- DESCRIPTIVE element type: `CUnprovenElement_0098cde0*` is a placeholder for an unidentified 4-byte pointer element; evidence: its only caller is an unlabelled resize 0x0098D0A0; the element is not named.
+// Identity (agentDEF61 2026-12-08, run fill): element `const CVertexShaderConstantLayout*`, was the placeholder `CUnprovenElement_0098cde0*`. Ego_r.pdb CShaderRenderManager +0x0C `CArray<const CVertexShaderConstantLayout*> VertexShaderConstantLayouts` (a vector<const CVertexShaderConstantLayout*>; Ego_r / FableWin list the vector's own members); every retail caller of its resize 0x0098D870 passes that member (`lea ecx,[esi+0Ch]` at 0x0098AD40 / 0x0098B258 / 0x0098B2A0) or is the resize(n) wrapper 0x0098DA70, and binder 0x0098ACF0 already binds 0x0098D870 as vector<const CVertexShaderConstantLayout*>::resize. No PDB set has the fill instance: its spelling is the template's (as fillnav1's CSurface).
 //   Family F005 (40 byte-identical bodies, each its own COMDAT next to the TU that first instantiated it): the manifest
 //   label "Vector_InsertN" is propagated and behavioural. STLport 4.6 `vector<_Tp>::_M_insert_overflow(pos, x,
 //   const __true_type&, fill_len, atend)` (the protected POD overload, defined in the class body) verbatim.
@@ -14,7 +14,7 @@ extern "C" void* __cdecl malloc(unsigned int size);                             
 extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
 
-class CUnprovenElement_0098cde0;
+class CVertexShaderConstantLayout;
 
 namespace std {
 
@@ -89,6 +89,6 @@ protected:
     }
 };
 
-template void vector<CUnprovenElement_0098cde0* >::_M_insert_overflow(CUnprovenElement_0098cde0**, CUnprovenElement_0098cde0* const&, const __true_type&, unsigned int, bool);
+template void vector<const CVertexShaderConstantLayout* >::_M_insert_overflow(const CVertexShaderConstantLayout**, const CVertexShaderConstantLayout* const&, const __true_type&, unsigned int, bool);
 
 } // namespace std

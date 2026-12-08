@@ -1,0 +1,10 @@
+# leaf ?_M_fill_insert@?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAEXPAPAVCShaderBase@@IABQAV3@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__uninitialized_copy@PAPAVCShaderBase@@PAPAV1@@std@@YAPAPAVCShaderBase@@PAPAV1@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__copy_backward_ptrs@PAPAVCShaderBase@@PAPAV1@@std@@YAPAPAVCShaderBase@@PAPAV1@00ABU__true_type@0@@Z
+EQ	EQ	00a5db30	a	pickany	31	31	y	y	??$fill@PAPAVCShaderBase@@PAV1@@std@@YIXPAPAVCShaderBase@@0ABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPAVCShaderBase@@IPAV1@@std@@YAPAPAVCShaderBase@@PAPAV1@IABQAV1@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$__uninitialized_fill_n@PAPAVCShaderBase@@IPAV1@@std@@YAPAPAVCShaderBase@@PAPAV1@IABQAV1@ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$uninitialized_fill_n@PAPAVCShaderBase@@IPAV1@@std@@YAPAPAVCShaderBase@@PAPAV1@IABQAV1@@Z

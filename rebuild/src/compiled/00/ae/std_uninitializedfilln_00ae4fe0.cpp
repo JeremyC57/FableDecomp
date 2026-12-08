@@ -1,12 +1,12 @@
-// std::uninitialized_fill_n(CUnprovenEnum4_00ae4fe0* first, unsigned int n, const CUnprovenEnum4_00ae4fe0& x) -- STLport placement fill of n raw 4-byte slots with x, returns the end
-// Leaf: ??$uninitialized_fill_n@
+// std::uninitialized_fill_n(C3DClothRenderVertex* first, unsigned int n, const C3DClothRenderVertex& x) -- STLport placement fill of n raw 4-byte slots with x, returns the end
+// Leaf: ??$uninitialized_fill_n@PAVC3DClothRenderVertex@@IV1@@std@@YIPAVC3DClothRenderVertex@@PAV1@IABV1@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AE4FE0, 34 bytes, /Gr `__fastcall` (first ecx, n edx, &x on the stack), `ret 4`.
-// Identity (descriptive): only caller the vector fill-insert 0x00AE6F90 (4-byte elements), element type not recoverable.
+// Identity (agentDEF61 2026-12-08, run fill): element `C3DClothRenderVertex` (by value), was the placeholder enum `CUnprovenEnum4_00ae4fe0`. Ego_r.pdb CParticleProgram +0xBC `CArray<C3DClothRenderVertex> RenderVertices` (C3DClothRenderVertex: class, 4 bytes, two unsigned short); CParticleProgram::ReadFromFile 0x00AE3C30 (`RenderVertices.resize(no_render_verts)`) already binds the resize 0x00AE7830 as vector<C3DClothRenderVertex>::resize(n, const T&), the only other caller 0x00AE7AFA is the unmanifested one-argument resize(n) 0x00AE7AF0 (passes its own stack word, the empty C3DClothRenderVertex() ctor), the landed overflow 0x00AE6B80's self is already vector<C3DClothRenderVertex>::_M_insert_overflow, and FableWin.pdb has ??$fill@PAVC3DClothRenderVertex@@V1@@std@@YIXPAVC3DClothRenderVertex@@0ABV1@@Z.
 // Shape (family K076, representative 0x0040EA70): STLport 4.6 `uninitialized_fill_n` dispatching to
 //   `__uninitialized_fill_n(first, n, x, __false_type())` (no __type_traits specialisation for the element), inlined:
 //   unsigned n (`test edx,edx ; jbe`), the placement new's null test, one dword copy per slot (the landed K022/H-family fill).
 inline void* operator new(unsigned int, void* where) { return where; }
-enum CUnprovenEnum4_00ae4fe0 { };          // a 4-byte element (enum or one-word class) of an unidentified vector
+#include "engine/C3DClothRenderVertex.h"            // Ego_r.pdb class C3DClothRenderVertex (4 bytes), the shared header
 
 namespace std {
 struct __false_type { __false_type() { } };
@@ -24,5 +24,5 @@ _ForwardIter __fastcall uninitialized_fill_n(_ForwardIter __first, _Size __n, co
 {
     return __uninitialized_fill_n(__first, __n, __x, __false_type());
 }
-template CUnprovenEnum4_00ae4fe0* __fastcall uninitialized_fill_n<CUnprovenEnum4_00ae4fe0*, unsigned int, CUnprovenEnum4_00ae4fe0>(CUnprovenEnum4_00ae4fe0*, unsigned int, const CUnprovenEnum4_00ae4fe0&);
+template C3DClothRenderVertex* __fastcall uninitialized_fill_n<C3DClothRenderVertex*, unsigned int, C3DClothRenderVertex>(C3DClothRenderVertex*, unsigned int, const C3DClothRenderVertex&);
 } // namespace std

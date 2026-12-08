@@ -1,0 +1,2 @@
+00ae6f90 UNDEF not in PDB sets / bindings: ?_M_insert_overflow@?$vector@VC3DClothRenderVertex@@V?$allocator@VC3DClothRenderVertex@@@std@@@std@@IAEXPAVC3DClothRenderVertex@@ABV3@ABU__false_type@2@I_N@Z
+relsym: 14 objects, 1 problems, 0 vftables unbound at the retail address

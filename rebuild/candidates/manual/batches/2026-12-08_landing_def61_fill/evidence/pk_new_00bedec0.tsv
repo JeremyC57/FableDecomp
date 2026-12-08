@@ -1,0 +1,10 @@
+# leaf ?_M_fill_insert@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXPAPBVCTexture@@IABQBV3@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__uninitialized_copy@PAPBVCTexture@@PAPBV1@@std@@YAPAPBVCTexture@@PAPBV1@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__copy_backward_ptrs@PAPBVCTexture@@PAPBV1@@std@@YAPAPBVCTexture@@PAPBV1@00ABU__true_type@0@@Z
+EQ	EQ	00bed0f0	a	pickany	31	31	y	y	??$fill@PAPBVCTexture@@PBV1@@std@@YIXPAPBVCTexture@@0ABQBV1@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPBVCTexture@@IPBV1@@std@@YAPAPBVCTexture@@PAPBV1@IABQBV1@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$__uninitialized_fill_n@PAPBVCTexture@@IPBV1@@std@@YAPAPBVCTexture@@PAPBV1@IABQBV1@ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$uninitialized_fill_n@PAPBVCTexture@@IPBV1@@std@@YAPAPBVCTexture@@PAPBV1@IABQBV1@@Z

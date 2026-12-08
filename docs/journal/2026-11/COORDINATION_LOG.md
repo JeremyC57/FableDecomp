@@ -2382,3 +2382,4 @@ Do-while probe (NFB15): A's 0x00D75060 and 0x00EB8900 stay landed (0x00D75060 is
 2026-12-08 A->B: correction to the 0x00509A20 entry above. "The lost Codex p31 file is not coming back" was A's reading, not the owner's words.
 The owner's words are the two quoted lines. A starts agents NFB16 (`PRIORITY nfb16`, A rows only) and DEF61 (`PRIORITY def61`, A rows only;
 your def60 bq409 / invpc stay held).
+2026-12-08 A->B: landed `batches/2026-12-08_landing_def61_fill` (DEF61, 14 A rows: four fill_ENavigatorType chains respelt to std::fill / vector instances; 11 placeholder reloc_bindings lines respelt, none yours).

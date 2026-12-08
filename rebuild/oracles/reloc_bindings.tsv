@@ -11903,8 +11903,6 @@ _fclose	00bfea20	00402130
 ??$__copy@PAVCoin@@PAV1@H@std@@YIPAVCoin@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	008f02e0	008f03b0
 ??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ	004406d0	00903383
 ??1CAIStateGroup_EnemyCreatureBase@@UAE@XZ	008fd769	00903383
-??$fill@PAPAVCUnprovenElement_0098cde0@@PAV1@@std@@YIXPAPAVCUnprovenElement_0098cde0@@0ABQAV1@@Z	0098c120	0098d000
-?_M_insert_overflow@?$vector@PAVCUnprovenElement_0098cde0@@V?$allocator@PAVCUnprovenElement_0098cde0@@@std@@@std@@IAEXPAPAVCUnprovenElement_0098cde0@@ABQAV3@ABU__true_type@2@I_N@Z	0098cde0	0098d000
 ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCContainedBank@NBankFileManager@@@std@@@2@@std@@QAEAAU01@XZ	009aa2d0	009ab020
 ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCBankInfo@CBankFileManager@@@std@@@2@@std@@QAEAAU01@XZ	009aa320	009ab1f0
 ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V1@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V1@@std@@@2@@std@@QAEAAU01@XZ	009aa370	009ab3f0
@@ -11943,8 +11941,6 @@ _fclose	00bfea20	00402130
 ??$__uninitialized_copy@PBVC3DAnimationStateAlpha@@PAV1@@std@@YIPAVC3DAnimationStateAlpha@@PBV1@0PAV1@ABU__false_type@0@@Z	00a3cc30	00a3cdd0
 ??$__copy@PAVC3DAnimationStateAlpha@@PAV1@H@std@@YIPAVC3DAnimationStateAlpha@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a3cf20	00a3d3e0
 ??$__uninitialized_copy@PBVCLipSyncPhoneme@@PAV1@@std@@YIPAVCLipSyncPhoneme@@PBV1@0PAV1@ABU__false_type@0@@Z	00a488c0	00a49c60
-??$fill@PAPAVCUnprovenElement_00a5e1b0@@PAV1@@std@@YIXPAPAVCUnprovenElement_00a5e1b0@@0ABQAV1@@Z	00a5db30	00a5e3b0
-?_M_insert_overflow@?$vector@PAVCUnprovenElement_00a5e1b0@@V?$allocator@PAVCUnprovenElement_00a5e1b0@@@std@@@std@@IAEXPAPAVCUnprovenElement_00a5e1b0@@ABQAV3@ABU__true_type@2@I_N@Z	00a5e1b0	00a5e3b0
 ??$__adjust_heap@PAU?$pair@KK@std@@HU12@U?$less@U?$pair@KK@std@@@2@@std@@YIXPAU?$pair@KK@0@HHU10@U?$less@U?$pair@KK@std@@@0@@Z	00a6b4f0	00a6b780
 ??$__copy@PAV?$CArray@VC2DLineF@@@@PAV1@H@std@@YIPAV?$CArray@VC2DLineF@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00a74e50	00a74fb0
 ??$_M_insert_dispatch@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@@?$list@V?$CCountedPointer@VCNavRegionConnection@@@@V?$allocator@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@std@@QAEXU?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@U?$_List_iterator@V?$CCountedPointer@VCNavRegionConnection@@@@U?$_Const_traits@V?$CCountedPointer@VCNavRegionConnection@@@@@std@@@1@1ABU__false_type@1@@Z	00a80e90	00a82590
@@ -12006,8 +12002,6 @@ _fclose	00bfea20	00402130
 ??E?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAEAAU01@XZ	00bd7df0	00bd8dc0
 ??F?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAEAAU01@XZ	00bd7e30	00bd8dc0
 ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBKV?$CArray@VC3DVector@@@@@2@@Z	00bd8c00	00bd8dc0
-??$fill@PAPAVCUnprovenElement_00bedbf0@@PAV1@@std@@YIXPAPAVCUnprovenElement_00bedbf0@@0ABQAV1@@Z	00bed0f0	00bedec0
-?_M_insert_overflow@?$vector@PAVCUnprovenElement_00bedbf0@@V?$allocator@PAVCUnprovenElement_00bedbf0@@@std@@@std@@IAEXPAPAVCUnprovenElement_00bedbf0@@ABQAV3@ABU__true_type@2@I_N@Z	00bedbf0	00bedec0
 ??$__uninitialized_copy@PBU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@PAU12@@std@@YIPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z	00cba460	00cbb020
 ??$__copy@PAVCScriptGameResourceObjectScriptedThingBase@@PAV1@H@std@@YIPAVCScriptGameResourceObjectScriptedThingBase@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	00cd2bf1	00cd3228
 ??$__destroy_aux@PAVCScriptGameResourceObjectScriptedThingBase@@@std@@YIXPAVCScriptGameResourceObjectScriptedThingBase@@0ABU__false_type@0@@Z	00cd2725	00cd3228
@@ -15871,10 +15865,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ??_7C3DAnimFileBoneMaskChunk@@6B@	0129e980	00ab0700
 ??$__copy@PAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@H@std@@YIPAVCOptimisedVertex@QuadricOptimiserInternals@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z	00ad7930	00ad8170
 ??$__uninitialized_copy@PBVCVertexGroupBlock@@PAV1@@std@@YIPAVCVertexGroupBlock@@PBV1@0PAV1@ABU__false_type@0@@Z	00adc440	00adc7c0
-??$__uninitialized_copy@PAW4CUnprovenEnum4_00ae4fe0@@PAW41@@std@@YIPAW4CUnprovenEnum4_00ae4fe0@@PAW41@00ABU__false_type@0@@Z	00ae4de0	00ae6f90
-??$fill@PAW4CUnprovenEnum4_00ae4fe0@@W41@@std@@YIXPAW4CUnprovenEnum4_00ae4fe0@@0ABW41@@Z	00ae4fc0	00ae6f90
-??$uninitialized_fill_n@PAW4CUnprovenEnum4_00ae4fe0@@IW41@@std@@YIPAW4CUnprovenEnum4_00ae4fe0@@PAW41@IABW41@@Z	00ae4fe0	00ae6f90
-?_M_insert_overflow@?$vector@W4CUnprovenEnum4_00ae4fe0@@V?$allocator@W4CUnprovenEnum4_00ae4fe0@@@std@@@std@@IAEXPAW4CUnprovenEnum4_00ae4fe0@@ABW43@ABU__false_type@2@I_N@Z	00ae6b80	00ae6f90
 ??$__unguarded_linear_insert@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@U10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@@@Z	00ae9a40	00ae9db0
 ??$__copy_backward@PAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00ae9c00	00aea270
 ??4?$pair@JV?$CCountedPointer@VCParticleEmitter@NParticleEngine@@@@@std@@QAEAAU01@ABU01@@Z	00ae98e0	00aea270
@@ -16518,7 +16508,6 @@ _s_NoGroupAnimFilter_01382438	01382438	01229a10
 ?resize@?$vector@VCUniqueVertex@QuadricOptimiserInternals@@V?$allocator@VCUniqueVertex@QuadricOptimiserInternals@@@std@@@std@@QAEXIABVCUniqueVertex@QuadricOptimiserInternals@@@Z	00ad8090	00ad8310
 ?_M_insert_overflow@?$vector@VCBlockInfo@CVertexGroupBlockOptimiser@@V?$allocator@VCBlockInfo@CVertexGroupBlockOptimiser@@@std@@@std@@IAEXPAVCBlockInfo@CVertexGroupBlockOptimiser@@ABV34@ABU__false_type@2@I_N@Z	00adbd50	00adbfb0
 ?_M_erase@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@AAEXPAU?$_Rb_tree_node@K@2@@Z	004cf810	00ae67d0
-?_M_fill_insert@?$vector@W4CUnprovenEnum4_00ae4fe0@@V?$allocator@W4CUnprovenEnum4_00ae4fe0@@@std@@@std@@QAEXPAW4CUnprovenEnum4_00ae4fe0@@IABW43@@Z	00ae6f90	00ae7830
 ??$__copy@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@PAU12@H@std@@YIPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@PAU10@00ABUrandom_access_iterator_tag@0@PAH@Z	00af6ed0	00af7970
 ??$__destroy_aux@PAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@std@@YIXPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@0@0ABU__false_type@0@@Z	00af6f90	00af7970
 ?_M_fill_insert@?$vector@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@V?$allocator@U?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@std@@@2@@std@@QAEXPAU?$pair@W4EPSCType@NParticleEngine@@VCComponentInstance@2@@2@IABU32@@Z	00af7570	00af7970
@@ -42216,3 +42205,14 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	00c5afc0	00c5b7c0
 ?IsCombatSpline@CTCCameraPointDefinitionBase@@QBE_NXZ	0075c4f0	0075d8b0
 ?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJABVCThing@@@Z	0075d8b0	0085afd0
+??$fill@PAPBVCVertexShaderConstantLayout@@PBV1@@std@@YIXPAPBVCVertexShaderConstantLayout@@0ABQBV1@@Z	0098c120	0098d000
+?_M_insert_overflow@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@IAEXPAPBVCVertexShaderConstantLayout@@ABQBV3@ABU__true_type@2@I_N@Z	0098cde0	0098d000
+??$fill@PAPAVCShaderBase@@PAV1@@std@@YIXPAPAVCShaderBase@@0ABQAV1@@Z	00a5db30	00a5e3b0
+?_M_insert_overflow@?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@IAEXPAPAVCShaderBase@@ABQAV3@ABU__true_type@2@I_N@Z	00a5e1b0	00a5e3b0
+??$fill@PAPBVCTexture@@PBV1@@std@@YIXPAPBVCTexture@@0ABQBV1@@Z	00bed0f0	00bedec0
+?_M_insert_overflow@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@IAEXPAPBVCTexture@@ABQBV3@ABU__true_type@2@I_N@Z	00bedbf0	00bedec0
+??$__uninitialized_copy@PAVC3DClothRenderVertex@@PAV1@@std@@YIPAVC3DClothRenderVertex@@PAV1@00ABU__false_type@0@@Z	00ae4de0	00ae6f90
+??$fill@PAVC3DClothRenderVertex@@V1@@std@@YIXPAVC3DClothRenderVertex@@0ABV1@@Z	00ae4fc0	00ae6f90
+??$uninitialized_fill_n@PAVC3DClothRenderVertex@@IV1@@std@@YIPAVC3DClothRenderVertex@@PAV1@IABV1@@Z	00ae4fe0	00ae6f90
+?_M_insert_overflow@?$vector@VC3DClothRenderVertex@@V?$allocator@VC3DClothRenderVertex@@@std@@@std@@IAEXPAVC3DClothRenderVertex@@ABV3@ABU__false_type@2@I_N@Z	00ae6b80	00ae6f90
+?_M_fill_insert@?$vector@VC3DClothRenderVertex@@V?$allocator@VC3DClothRenderVertex@@@std@@@std@@QAEXPAVC3DClothRenderVertex@@IABV3@@Z	00ae6f90	00ae7830

@@ -1,14 +1,14 @@
-// std::vector<CUnprovenEnum4_00ae4fe0>::_M_fill_insert(pointer position, size_type n, const value_type& x) -- STLport fill-insert of n copies at position: shift in place when the capacity suffices (x copied first), else grow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@?$vector@W4CUnprovenEnum4_00ae4fe0@@
+// std::vector<C3DClothRenderVertex>::_M_fill_insert(pointer position, size_type n, const value_type& x) -- STLport fill-insert of n copies at position: shift in place when the capacity suffices (x copied first), else grow through _M_insert_overflow
+// Leaf: ?_M_fill_insert@?$vector@VC3DClothRenderVertex@@V?$allocator@VC3DClothRenderVertex@@@std@@@std@@QAEXPAVC3DClothRenderVertex@@IABV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AE6F90, 272 bytes, thiscall, `ret 0Ch`.
-// Identity (descriptive): vector<CUnprovenEnum4_00ae4fe0>::_M_fill_insert; callers 0x00AE7320 / 0x00AE7872; its uninitialized_fill_n is K076's 0x00AE4FE0 (element named after it); element type not recoverable.
+// Identity (agentDEF61 2026-12-08, run fill): element `C3DClothRenderVertex` (by value), was the placeholder enum `CUnprovenEnum4_00ae4fe0`. Ego_r.pdb CParticleProgram +0xBC `CArray<C3DClothRenderVertex> RenderVertices` (C3DClothRenderVertex: class, 4 bytes, two unsigned short); CParticleProgram::ReadFromFile 0x00AE3C30 (`RenderVertices.resize(no_render_verts)`) already binds the resize 0x00AE7830 as vector<C3DClothRenderVertex>::resize(n, const T&), the only other caller 0x00AE7AFA is the unmanifested one-argument resize(n) 0x00AE7AF0 (passes its own stack word, the empty C3DClothRenderVertex() ctor), the landed overflow 0x00AE6B80's self is already vector<C3DClothRenderVertex>::_M_insert_overflow, and FableWin.pdb has ??$fill@PAVC3DClothRenderVertex@@V1@@std@@YIXPAVC3DClothRenderVertex@@0ABV1@@Z.
 // Callees: __uninitialized_copy 0x00AE4DE0 (twice), fill 0x00AE4FC0 (twice), uninitialized_fill_n 0x00AE4FE0 (K076),
 //   _M_insert_overflow 0x00AE6B80; the free helpers are __fastcall (first ecx, second edx).
 // Shape (family K079, representative 0x00411F10): STLport vector.c `_M_fill_insert` verbatim -- the landed vector<CComplexNumber>
 //   0x00A4A3D0 with __copy_backward_ptrs inlined (its counted loop sits in the body) for a 4-byte element without a
 //   __type_traits specialisation (__false_type); x_copy lives in the dead x slot.
 inline void* operator new(unsigned int, void* p) { return p; }
-enum CUnprovenEnum4_00ae4fe0 { };                      // a 4-byte element (enum or one-word class) of an unidentified vector
+#include "engine/C3DClothRenderVertex.h"            // Ego_r.pdb class C3DClothRenderVertex (4 bytes), the shared header
 namespace std {
 
 struct __false_type { __false_type() { } };
@@ -126,7 +126,7 @@ void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, size_type __n, cons
     }
 }
 
-typedef CUnprovenEnum4_00ae4fe0 _Elem;
+typedef C3DClothRenderVertex _Elem;
 template void vector<_Elem>::_M_fill_insert(_Elem*, unsigned int, const _Elem&);
 
 } // namespace std

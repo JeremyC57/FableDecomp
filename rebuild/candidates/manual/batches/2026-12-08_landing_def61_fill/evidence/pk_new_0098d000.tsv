@@ -1,0 +1,10 @@
+# leaf ?_M_fill_insert@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEXPAPBVCVertexShaderConstantLayout@@IABQBV3@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__true_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?__copy_trivial@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?__copy_trivial_backward@std@@YAPAXPBX0PAX@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??$__uninitialized_copy@PAPBVCVertexShaderConstantLayout@@PAPBV1@@std@@YAPAPBVCVertexShaderConstantLayout@@PAPBV1@00ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??$__copy_backward_ptrs@PAPBVCVertexShaderConstantLayout@@PAPBV1@@std@@YAPAPBVCVertexShaderConstantLayout@@PAPBV1@00ABU__true_type@0@@Z
+EQ	EQ	0098c120	a	pickany	31	31	y	y	??$fill@PAPBVCVertexShaderConstantLayout@@PBV1@@std@@YIXPAPBVCVertexShaderConstantLayout@@0ABQBV1@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$fill_n@PAPBVCVertexShaderConstantLayout@@IPBV1@@std@@YAPAPBVCVertexShaderConstantLayout@@PAPBV1@IABQBV1@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$__uninitialized_fill_n@PAPBVCVertexShaderConstantLayout@@IPBV1@@std@@YAPAPBVCVertexShaderConstantLayout@@PAPBV1@IABQBV1@ABU__true_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??$uninitialized_fill_n@PAPBVCVertexShaderConstantLayout@@IPBV1@@std@@YAPAPBVCVertexShaderConstantLayout@@PAPBV1@IABQBV1@@Z

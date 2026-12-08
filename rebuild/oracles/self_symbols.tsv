@@ -17265,7 +17265,7 @@ address	symbol	status	leaf_given
 0098ca70	??0_Rb_tree_base_node0x1c_0098ca70@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0_Rb_tree_base_node0x1c_0098ca70@std@@
 0098ccc0	??0?$vector@VCLightInfo@CShaderRenderManager@@V?$allocator@VCLightInfo@CShaderRenderManager@@@std@@@std@@QAE@I@Z	RELOCATION_MATCH	??0?$vector@VCLightInfo@CShaderRenderManager@@
 0098cf70	?erase@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEPAVC4DVector@@PAV3@0@Z	MATCH	?erase@?$vector@VC4DVector@@
-0098d000	?_M_fill_insert@?$vector@PAVCUnprovenElement_0098cde0@@V?$allocator@PAVCUnprovenElement_0098cde0@@@std@@@std@@QAEXPAPAVCUnprovenElement_0098cde0@@IABQAV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
+0098d000	?_M_fill_insert@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEXPAPBVCVertexShaderConstantLayout@@IABQBV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@QAEXPAPBVCVertexShaderConstantLayout@@IABQBV3@@Z
 0098d320	?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z	RELOCATION_MATCH	OnKill
 0098d360	?_M_fill_insert@?$vector@VC4DVector@@V?$allocator@VC4DVector@@@std@@@std@@QAEXPAVC4DVector@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
 0098d490	??0CVertexShaderConstantLayout@@QAE@XZ	RELOCATION_MATCH	??0CVertexShaderConstantLayout@
@@ -19395,7 +19395,7 @@ address	symbol	status	leaf_given
 00a5d8b0	?SetVertexShaderInput@CShaderResource@@QAEXABVCVertexShaderInput@@@Z	RELOCATION_MATCH	SetVertexShaderInput
 00a5dde0	?UninitCopy_SElement8_00a5dde0@@YIPAUSElement8@@PAU1@00ABU__false_type@@@Z	MATCH	UninitCopy_SElement8_00a5dde0
 00a5dff0	??$_M_allocate_and_copy@PBU_D3DVERTEXELEMENT9@@@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@IAEPAU_D3DVERTEXELEMENT9@@IPBU2@0@Z	RELOCATION_MATCH	??$_M_allocate_and_copy@
-00a5e3b0	?_M_fill_insert@?$vector@PAVCUnprovenElement_00a5e1b0@@V?$allocator@PAVCUnprovenElement_00a5e1b0@@@std@@@std@@QAEXPAPAVCUnprovenElement_00a5e1b0@@IABQAV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
+00a5e3b0	?_M_fill_insert@?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAEXPAPAVCShaderBase@@IABQAV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@QAEXPAPAVCShaderBase@@IABQAV3@@Z
 00a5e4d0	??4?$vector@USElement8@@V?$allocator@USElement8@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@
 00a5e650	?OnDie@CTCInventoryItem@@QAEXXZ	RELOCATION_MATCH	OnDie
 00a5e6a0	?Resize_CRetailVector_00a5e6a0@CRetailVector_00a5e6a0@@QAEXKABJ@Z	RELOCATION_MATCH	Resize_CRetailVector_00a5e6a0
@@ -20674,9 +20674,9 @@ address	symbol	status	leaf_given
 00ae3330	?ReserveBoth@CVectorPairOwner_00ae3330@@QAEXK@Z	RELOCATION_MATCH	ReserveBoth
 00ae3550	??0CParticleProgram@@QAE@XZ	RELOCATION_MATCH	??0CParticleProgram
 00ae37d0	?AddGroup@CParticleProgram@@QAEXABVC3DGroup2@@@Z	RELOCATION_MATCH	AddGroup
-00ae4de0	?UninitCopy_00ae4de0@@YIPAUSElement@@PBU1@0PAU1@UCRetailAllocator@@@Z	MATCH	UninitCopy_00ae4de0
+00ae4de0	??$__uninitialized_copy@PAVC3DClothRenderVertex@@PAV1@@std@@YIPAVC3DClothRenderVertex@@PAV1@00ABU__false_type@0@@Z	MATCH	??$__uninitialized_copy@PAVC3DClothRenderVertex@@PAV1@@std@@YIPAVC3DClothRenderVertex@@PAV1@00ABU__false_type@0@@Z
 00ae4ee0	?UninitFillN_00ae4ee0@@YIPAUSElement@@PAU1@KABU1@UCRetailAllocator@@@Z	MATCH	UninitFillN_00ae4ee0
-00ae4fe0	??$uninitialized_fill_n@PAW4CUnprovenEnum4_00ae4fe0@@IW41@@std@@YIPAW4CUnprovenEnum4_00ae4fe0@@PAW41@IABW41@@Z	MATCH	??$uninitialized_fill_n@
+00ae4fe0	??$uninitialized_fill_n@PAVC3DClothRenderVertex@@IV1@@std@@YIPAVC3DClothRenderVertex@@PAV1@IABV1@@Z	MATCH	??$uninitialized_fill_n@PAVC3DClothRenderVertex@@IV1@@std@@YIPAVC3DClothRenderVertex@@PAV1@IABV1@@Z
 00ae50e0	?Copy_SElement12_00ae50e0@@YIPAUSElement12@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement12_00ae50e0
 00ae5ab0	??$__unguarded_linear_insert@PAU?$pair@JK@std@@U12@U?$less@U?$pair@JK@std@@@2@@std@@YIXPAU?$pair@JK@0@U10@U?$less@U?$pair@JK@std@@@0@@Z	MATCH	??$__unguarded_linear_insert@
 00ae5af0	??$_Push_heap@PAU?$pair@JK@N00ae5af0@@HU12@U?$less@U?$pair@JK@N00ae5af0@@@2@@N00ae5af0@@YIXPAU?$pair@JK@0@HHU10@U?$less@U?$pair@JK@N00ae5af0@@@0@@Z	MATCH	_Push_heap
@@ -20689,7 +20689,7 @@ address	symbol	status	leaf_given
 00ae6760	??$__linear_insert@PAU?$pair@JK@std@@U12@U?$less@U?$pair@JK@std@@@2@@std@@YIXPAU?$pair@JK@0@0U10@U?$less@U?$pair@JK@std@@@0@@Z	RELOCATION_MATCH	??$__linear_insert@
 00ae6a70	?_M_insert_overflow@?$vector@VCUnprovenElement_00ae6a70@@V?$allocator@VCUnprovenElement_00ae6a70@@@std@@@std@@IAEXPAVCUnprovenElement_00ae6a70@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCUnprovenElement_00ae6a70@@V?$allocator@
 00ae6d50	?_M_insert_overflow@?$vector@VCUnprovenElement_00ae6d50@@V?$allocator@VCUnprovenElement_00ae6d50@@@std@@@std@@IAEXPAVCUnprovenElement_00ae6d50@@ABV3@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCUnprovenElement_00ae6d50@@V?$allocator@
-00ae6f90	?_M_fill_insert@?$vector@W4CUnprovenEnum4_00ae4fe0@@V?$allocator@W4CUnprovenEnum4_00ae4fe0@@@std@@@std@@QAEXPAW4CUnprovenEnum4_00ae4fe0@@IABW43@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@W4CUnprovenEnum4_00ae4fe0@@
+00ae6f90	?_M_fill_insert@?$vector@VC3DClothRenderVertex@@V?$allocator@VC3DClothRenderVertex@@@std@@@std@@QAEXPAVC3DClothRenderVertex@@IABV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@VC3DClothRenderVertex@@V?$allocator@VC3DClothRenderVertex@@@std@@@std@@QAEXPAVC3DClothRenderVertex@@IABV3@@Z
 00ae7110	?InsertionSort_SElement8_00ae7110@@YIXPAUSElement8@@0USCompare@@@Z	RELOCATION_MATCH	InsertionSort_SElement8_00ae7110
 00ae7150	??1CRetailTree_erase004cf810@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase004cf810@
 00ae76e0	??$__destroy_aux@PAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@std@@YIXPAV?$set@KU?$less@K@std@@V?$allocator@K@2@@0@0ABU__false_type@0@@Z	RELOCATION_MATCH	??$__destroy_aux@PAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@std@@YIXPAV?$set@KU?$less@K@std@@V?$allocator@K@2@@0@0ABU__false_type@0@@Z
@@ -22205,7 +22205,7 @@ address	symbol	status	leaf_given
 00beda90	?ScalarDeletingDestructor@CEnginePrimitiveManagerMeshBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00bedb60	?UninitCopy_PairLongCompositeSurfaceInfo_00bedb60@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@std@@PBU12@0PAU12@ABU__false_type@@@Z	RELOCATION_MATCH	UninitCopy_PairLongCompositeSurfaceInfo_00bedb60
 00bedd20	??$__unguarded_insertion_sort_aux@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@U12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@00V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	RELOCATION_MATCH	??$__unguarded_insertion_sort_aux@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@
-00bedec0	?_M_fill_insert@?$vector@PAVCUnprovenElement_00bedbf0@@V?$allocator@PAVCUnprovenElement_00bedbf0@@@std@@@std@@QAEXPAPAVCUnprovenElement_00bedbf0@@IABQAV3@@Z	RELOCATION_MATCH	?_M_fill_insert@
+00bedec0	?_M_fill_insert@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXPAPBVCTexture@@IABQBV3@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXPAPBVCTexture@@IABQBV3@@Z
 00bedfe0	??$__unguarded_partition@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@U12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z	RELOCATION_MATCH	??$__unguarded_partition@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@
 00bee140	??$__make_heap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@U12@H@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@0V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@0PAH@Z	RELOCATION_MATCH	??$__make_heap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@
 00bee280	??$iter_swap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@PAU12@@std@@YIXPAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@0@0@Z	RELOCATION_MATCH	??$iter_swap@PAU?$pair@U?$pair@JJ@std@@VCEngineTextureDecal@@@std@@
@@ -29657,3 +29657,11 @@ address	symbol	status	leaf_given
 0051c920	?_M_fill_insert@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@IABU34@@Z	RELOCATION_MATCH	?_M_fill_insert@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@IABU34@@Z
 0051d030	?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXIABUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z	RELOCATION_MATCH	?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXIABUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z
 0051d240	?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXI@Z	RELOCATION_MATCH	?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXI@Z
+0098c120	??$fill@PAPBVCVertexShaderConstantLayout@@PBV1@@std@@YIXPAPBVCVertexShaderConstantLayout@@0ABQBV1@@Z	MATCH	??$fill@PAPBVCVertexShaderConstantLayout@@PBV1@@std@@YIXPAPBVCVertexShaderConstantLayout@@0ABQBV1@@Z
+0098cde0	?_M_insert_overflow@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@IAEXPAPBVCVertexShaderConstantLayout@@ABQBV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PBVCVertexShaderConstantLayout@@V?$allocator@PBVCVertexShaderConstantLayout@@@std@@@std@@IAEXPAPBVCVertexShaderConstantLayout@@ABQBV3@ABU__true_type@2@I_N@Z
+00a5db30	??$fill@PAPAVCShaderBase@@PAV1@@std@@YIXPAPAVCShaderBase@@0ABQAV1@@Z	MATCH	??$fill@PAPAVCShaderBase@@PAV1@@std@@YIXPAPAVCShaderBase@@0ABQAV1@@Z
+00a5e1b0	?_M_insert_overflow@?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@IAEXPAPAVCShaderBase@@ABQAV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCShaderBase@@V?$allocator@PAVCShaderBase@@@std@@@std@@IAEXPAPAVCShaderBase@@ABQAV3@ABU__true_type@2@I_N@Z
+00ae4fc0	??$fill@PAVC3DClothRenderVertex@@V1@@std@@YIXPAVC3DClothRenderVertex@@0ABV1@@Z	MATCH	??$fill@PAVC3DClothRenderVertex@@V1@@std@@YIXPAVC3DClothRenderVertex@@0ABV1@@Z
+00ae7830	?resize@?$vector@VC3DClothRenderVertex@@V?$allocator@VC3DClothRenderVertex@@@std@@@std@@QAEXIABVC3DClothRenderVertex@@@Z	RELOCATION_MATCH	?resize@?$vector@VC3DClothRenderVertex@@V?$allocator@VC3DClothRenderVertex@@@std@@@std@@QAEXIABVC3DClothRenderVertex@@@Z
+00bed0f0	??$fill@PAPBVCTexture@@PBV1@@std@@YIXPAPBVCTexture@@0ABQBV1@@Z	MATCH	??$fill@PAPBVCTexture@@PBV1@@std@@YIXPAPBVCTexture@@0ABQBV1@@Z
+00bedbf0	?_M_insert_overflow@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@IAEXPAPBVCTexture@@ABQBV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@IAEXPAPBVCTexture@@ABQBV3@ABU__true_type@2@I_N@Z

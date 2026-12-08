@@ -1,18 +1,18 @@
-// std::vector::_M_fill_insert(pointer position, size_type n, const value_type& x) -- (vector<CUnprovenElement_00bedbf0*>) STLport insert of n copies of a 4-byte POD: memmove the tail inside the spare capacity, else grow through the __true_type _M_insert_overflow
-// Leaf: ?_M_fill_insert@
+// std::vector::_M_fill_insert(pointer position, size_type n, const value_type& x) -- (vector<const CTexture*>) STLport insert of n copies of a 4-byte POD: memmove the tail inside the spare capacity, else grow through the __true_type _M_insert_overflow
+// Leaf: ?_M_fill_insert@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@QAEXPAPBVCTexture@@IABQBV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEDEC0, 288 bytes (body 0x114 + int3 padding), thiscall `ret 0Ch`.
-// Identity: element `CUnprovenElement_00bedbf0*` -- DESCRIPTIVE element type (a placeholder for an unidentified 4-byte pointer element, shared with family pass 1's name for the overflow callee); evidence: its _M_insert_overflow callee 0x00BEDBF0 is vector<CUnprovenElement_00bedbf0*> per family pass 1 (agent950 F007: its callers are the composite-surface map helpers 0x00BEDCF9 / 0x00BEEBDF; the element is not named)
+// Identity (agentDEF61 2026-12-08, run fill): element `const CTexture*`, was the placeholder `CUnprovenElement_00bedbf0*`. its resize 0x00BEE5D0 is called by CEnginePrimitiveManagerMeshBase::GetOverlaidTextures 0x00BEC950 on its `CArray<const CTexture*>&` argument (edx -> ecx at 0x00BEC96C, PDB spelling AAV?$CArray@PBVCTexture@@@@) and by the resize(n) wrapper 0x00BEEB30; FableWin.pdb lists vector<const CTexture*>'s members. No PDB set has the fill instance: its spelling is the template's.
 //   Family G001 (12 byte-identical bodies, one COMDAT per element type: the binary keeps 12 identical copies, so the
 //   linker did not fold them and each address is exactly one instantiation). The manifest label "Std_Vector_Insert_Fill" is
 //   propagated/behavioural; the body is STLport 4.6 `vector<_Tp>::_M_fill_insert` verbatim.
 // Callees: memmove 0x00BFEAE6 (the __true_type __uninitialized_copy / __copy_backward_ptrs via __copy_trivial and
-//   __copy_trivial_backward), fill<CUnprovenElement_00bedbf0**, CUnprovenElement_00bedbf0*> 0x00BED0F0 (`__fastcall`, `ret 4`), _M_insert_overflow(.., const __true_type&, ..)
+//   __copy_trivial_backward), fill<const CTexture**, const CTexture*> 0x00BED0F0 (`__fastcall`, `ret 4`), _M_insert_overflow(.., const __true_type&, ..)
 //   0x00BEDBF0 (protected, as in STLport 4.6; atend defaulted false: `push 0`).
 // Shape: the inline uninitialized_fill_n -> __uninitialized_fill_n(__true_type) -> fill_n loop of a 4-byte value becomes
 //   `rep stosd`; fill is a same-TU noinline `__fastcall` body under auto_inline(off) (retail calls it out of line).
 //   VC7.1 homes x_copy in the dead `n` argument slot, elems_after in the dead `pos` slot and n * 4 in the dead `&x`
 //   slot; the overflow call's empty __true_type temporary reuses the `&x` slot after x is loaded.
-class CUnprovenElement_00bedbf0;
+class CTexture;
 extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);   // 0x00BFEAE6
 
 namespace std {
@@ -131,5 +131,5 @@ void vector<_Tp, _Alloc>::_M_fill_insert(pointer __position, size_type __n, cons
     }
 }
 
-template void vector<CUnprovenElement_00bedbf0* >::_M_fill_insert(CUnprovenElement_00bedbf0**, unsigned int, CUnprovenElement_00bedbf0* const&);
+template void vector<const CTexture* >::_M_fill_insert(const CTexture**, unsigned int, const CTexture* const&);
 }

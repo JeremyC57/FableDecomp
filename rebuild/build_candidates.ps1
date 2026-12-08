@@ -63182,7 +63182,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0098c120'
-        Module = '_global'
+        Module = 'std'
         Source = '00/98/global_fillENavigatorTypeENavigatorType_0098c120.cpp'
         TestSource = '00/98/global_fillENavigatorTypeENavigatorType_0098c120_test.cpp'
         PassPattern = 'FILL_OK'
@@ -63280,7 +63280,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae4fc0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/ae/global_fillENavigatorTypeENavigatorType_00ae4fc0.cpp'
         TestSource = '00/ae/global_fillENavigatorTypeENavigatorType_00ae4fc0_test.cpp'
         PassPattern = 'FILL_OK'
@@ -90618,7 +90618,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a5db30'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a5/global_fillENavigatorTypeENavigatorType_00a5db30.cpp'
         TestSource = '00/a5/global_fillENavigatorTypeENavigatorType_00a5db30_test.cpp'
         PassPattern = 'PASS_00a5db30'
@@ -90662,7 +90662,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bed0f0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/be/global_fillENavigatorTypeENavigatorType_00bed0f0.cpp'
         TestSource = '00/be/global_fillENavigatorTypeENavigatorType_00bed0f0_test.cpp'
         PassPattern = 'PASS_00bed0f0'
@@ -179622,7 +179622,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae4de0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/ae/global_UninitCopy00ae4de0_00ae4de0.cpp'
         TestSource = '00/ae/global_UninitCopy00ae4de0_00ae4de0_test.cpp'
         PassPattern = '00ae4de0_TEST PASS'
@@ -337439,7 +337439,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae6f90'
-        Module = 'std::vector<CUnprovenEnum4_00ae4fe0>'
+        Module = 'std::vector<C3DClothRenderVertex, std::allocator<C3DClothRenderVertex>>'
         Source = '00/ae/stdvectorCUnprovenEnum400ae4fe0_Mfillinsert_00ae6f90.cpp'
         TestSource = '00/ae/stdvectorCUnprovenEnum400ae4fe0_Mfillinsert_00ae6f90_test.cpp'
         PassPattern = '00ae6f90_TEST PASS'
@@ -346447,7 +346447,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ae7830'
-        Module = 'std::vector<CUnprovenEnum4_00ae4fe0>'
+        Module = 'std::vector<C3DClothRenderVertex, std::allocator<C3DClothRenderVertex>>'
         Source = '00/ae/stdvectorCUnprovenEnum400ae4fe0_resize_00ae7830.cpp'
         TestSource = '00/ae/stdvectorCUnprovenEnum400ae4fe0_resize_00ae7830_test.cpp'
         PassPattern = '00ae7830_TEST PASS'

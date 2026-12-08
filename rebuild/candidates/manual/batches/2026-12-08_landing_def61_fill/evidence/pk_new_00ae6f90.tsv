@@ -1,0 +1,14 @@
+# leaf ?_M_fill_insert@?$vector@VC3DClothRenderVertex@@V?$allocator@VC3DClothRenderVertex@@@std@@@std@@QAEXPAVC3DClothRenderVertex@@IABV3@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0input_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	00ae4fc0	a	pickany	31	31	y	y	??$fill@PAVC3DClothRenderVertex@@V1@@std@@YIXPAVC3DClothRenderVertex@@0ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$_Construct@VC3DClothRenderVertex@@V1@@std@@YAXPAVC3DClothRenderVertex@@ABV1@@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$__copy_backward@PAVC3DClothRenderVertex@@PAV1@H@std@@YIPAVC3DClothRenderVertex@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??$__uninitialized_fill_n@PAVC3DClothRenderVertex@@IV1@@std@@YAPAVC3DClothRenderVertex@@PAV1@IABV1@ABU__false_type@0@@Z
+EQ	EQ	00ae4de0	a	pickany	38	38	y	y	??$__uninitialized_copy@PAVC3DClothRenderVertex@@PAV1@@std@@YIPAVC3DClothRenderVertex@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$__copy_backward_ptrs@PAVC3DClothRenderVertex@@PAV1@@std@@YIPAVC3DClothRenderVertex@@PAV1@00ABU__false_type@0@@Z
+EQ	EQ	00ae4fe0	a	pickany	34	34	y	y	??$uninitialized_fill_n@PAVC3DClothRenderVertex@@IV1@@std@@YIPAVC3DClothRenderVertex@@PAV1@IABV1@@Z

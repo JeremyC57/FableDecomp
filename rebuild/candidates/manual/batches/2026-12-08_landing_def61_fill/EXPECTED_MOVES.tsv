@@ -1,0 +1,13 @@
+address	from	to	why
+0098c120	split_unknown	agree_std	fill self respelt from the made-up fill_ENavigatorType to std::fill<const CVertexShaderConstantLayout**>; the placeholder binding (witness 0x0098D000) respelt to it
+0098cde0	split_unknown	agree_std	_M_insert_overflow self and its binding (witness 0x0098D000) respelt from the placeholder element to const CVertexShaderConstantLayout*
+00a5db30	split_unknown	agree_pdb	fill self respelt to std::fill<CShaderBase**> (FableWin.pdb spelling); placeholder binding (witness 0x00A5E3B0) respelt
+00a5e1b0	split_unknown	agree_std	_M_insert_overflow self and binding (witness 0x00A5E3B0) respelt from the placeholder element to CShaderBase*
+00ae4de0	split_unknown	agree_std	self respelt from the made-up UninitCopy_00ae4de0 to STLport __uninitialized_copy<C3DClothRenderVertex*>; binding (witness 0x00AE6F90) respelt from the placeholder enum
+00ae4fc0	split_unknown	agree_pdb	fill self respelt to std::fill<C3DClothRenderVertex*> (FableWin.pdb spelling); placeholder binding (witness 0x00AE6F90) respelt
+00ae4fe0	standin	agree_std	uninitialized_fill_n self and binding (witness 0x00AE6F90) respelt from the placeholder enum to C3DClothRenderVertex; catalog relabelled from the _Fill_n stand-in
+00ae6b80	split_unknown	agree_std	not a run row: its landed self is already vector<C3DClothRenderVertex>::_M_insert_overflow; the placeholder binding (witness 0x00AE6F90) respelt to that self
+00ae6f90	standin	agree_std	_M_fill_insert self and binding (witness 0x00AE7830) respelt from the placeholder enum to C3DClothRenderVertex; catalog relabelled from Vector_Insert_ResizeLogic_Single
+00ae7830	split_unknown	agree_std	resize self respelt to vector<C3DClothRenderVertex>::resize, the spelling ReadFromFile 0x00AE3C30 already binds
+00bed0f0	split_unknown	agree_std	fill self respelt to std::fill<const CTexture**>; placeholder binding (witness 0x00BEDEC0) respelt
+00bedbf0	split_unknown	agree_std	_M_insert_overflow self and binding (witness 0x00BEDEC0) respelt from the placeholder element to const CTexture*
