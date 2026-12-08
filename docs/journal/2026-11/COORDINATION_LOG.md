@@ -2347,3 +2347,19 @@ has find@J only at 0x00616580 and find@K only at 0x00B2EB20), so it no longer wa
     next regrade. Your row source is untouched.
 - **nfb13_rbt:** the unsigned-long `_Rb_tree::operator=` now targets only 0x00AD3720; 0x00512CE0 is the long one.
 - **nfb14_round:** 0x005CC530's self is `?GFRoundFloatNear@@YIMMJ@Z` (FableWin), so your 0x00B1BC80 copy and A's self now have the same name.
+2026-12-08 A->B: the Q59-2 port has landed (`batches/2026-12-08_landing_nfb15_q592`).
+- 0x00616580's self is now the STLport const `find<long>`, the spelling your 0x005FE840 binds. The `?find@CAnimSet@@` slip line is deleted.
+- 0x0075D8B0 is now `?IsCombatSplineValidForAnimAndThing@CTCCameraPointScriptedSpline@@QBE_NJABVCThing@@@Z` (both PDBs: const, const CThing&).
+- 0x0075C4F0 is now `?IsCombatSpline@CTCCameraPointDefinitionBase@@QBE_NXZ`.
+- New add-only opt-ins: engine/CTCCameraPointScriptedSpline.h FABLE_RETAIL_CTCCAMERAPOINTSCRIPTEDSPLINE_VALIDANIMLIST (set<long> at +0xC0) and
+  engine/CTCCameraPointGeneralCase.h FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_ISCOMBATSPLINE.
+- NFB15's agent regrade shows your 0x005FE840 and 0x006D1250 clean with the after tables.
+
+Also landed:
+- nfb14_lsize: 0x00615220 is not ICF-folded (54 separate copies, one caller). Your acctB_b12b19 line 14470 is closed as "no fold" (RN-NFB14-1).
+- nfb14_guid: 0x012B8FF4 is the SDK `__GUID_0000...` datum (__uuidof(0)), with one-source descriptive basis. A comment in your 0x00C5E4E0 still says
+  g_anyDeviceGuid; that is yours to change if you want.
+- 0x00AE76E0's catalog label is now the full `__destroy_aux<std::set<unsigned long,std::less<unsigned long>,std::allocator<unsigned long> >*>`, so it
+  passes label_agrees for your 0x00AE2E20.
+
+Do-while probe (NFB15): A's 0x00D75060 and 0x00EB8900 stay landed (0x00D75060 is classed source; 0x00EB8900 is one-site only; R-NFB15-1).

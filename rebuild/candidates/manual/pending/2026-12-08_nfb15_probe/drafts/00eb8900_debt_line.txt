@@ -1,0 +1,6 @@
+# Only if the coordinator rules compile_order for a one-site set (RULINGS_NEEDED R-NFB15-1). Same-line-count relabel draft for rebuild/src/compiled/00/eb/NScriptCVMayorsInvitationScriptCMIInfoKeeper_Main_00eb8900.cpp (coordinator decides; the row is not edited).
+# It replaces line 2 only (one line in place of one line). Lines 18-20 (Shape) keep their measured text.
+# OLD line 2:
+// Inline-split: one terminate check wrapped individually (the StartScriptingEntity wait in the first loop); retail's construct is unproven
+# NEW line 2:
+// Debt (compile-order, one site, NFB15 binl probe 2026-12-08; Fidelity: scaffolding, not retail): the do { } while (0) on the first loop's StartScriptingEntity-wait terminate check stands in for one c2 inline accept (~CScriptGameResourceObjectMovieBase at that movie's normal exit). The plain form is EQ 2964 only with that one site forced; the whole callee forced gives 3060 (probe/CLASSIFY.tsv), so the cause is unproven. To be re-tested in object mode.
