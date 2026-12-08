@@ -1800,3 +1800,10 @@ and engine/CTCHero.h FABLE_RETAIL_CTCHERO_GETTITLE come with them).
 is a strong second definition of the landed 0x00A15140 (R3 step 3: declaration-only changes the leaf); booked as debt until 0x00A15140 is
 re-ported onto the shared nav headers and the two become one Option S unit. NAME_FIXES_QUEUE: 0x006B9D90 GetDef is a
 CDefinitionManager member template with a pointer parameter (FableWin 0x01F3D3A0); the landed binding names CGameDefinitionManager.
+2026-12-08 A->B: landed T1B2's 6 tier-1b rows (batches/2026-12-08_landing_t1b2_b1 / _b1r; 0x00EA85E0, 0x00DDB2F0, 0x0062AE50, 0x0062BB70,
+0x009856C0, 0x00985890). Headers, all add-only: new engine/CV_MazeResearchScript.h; engine/CTCHero.h FABLE_RETAIL_CTCHERO_GETTITLE (nested in
+FABLE_RETAIL_GREETING_PASS23); engine/CHeroTitleDef.h FABLE_RETAIL_CHEROTITLEDEF_COMMENTTAGS (ppid: 0 of 60 includers differ). reloc_bindings:
+two vland witness adds, nothing deleted or respelt. Merged your b12a5 / b12b6 (5cc83c9a5f). Two new A agents share one worktree:
+**T1B3** (the last 30 tier-1b rows) and **NFB3** (your acctB_b12b6 GetDef spelling for 0x006B9D90 first, then acctB_b12a4, then, if it has
+room, the 0x00A15140 / resize(n) debt you booked on A's rows). 0x006B97E0's catalog label stays yours to change when you land it (your row).
+NFB2 (SalSw stand-ins, for 0x00C5B7C0) is still running.

@@ -1950,3 +1950,5 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB2 runs buf voice (the SalSw stand-in respell wave, R-NFB1-1, H-NFB1-1, D-NFB1-1)	naming	claimed	B-blocking per owner; brief pending/2026-12-06_alloc_factories/BRIEF_NFB2.md; headers engine/CSalSw*.h, CCodaBufferQueue.h, CCodaSource.h, CodaBufferDesc.h, CodaSourceTypes.h add-only
 2026-12-08	A	T1B2 batches b1 b1r (tier-1b script / CWorld rows)	author	done	agent finished; coordinator lands
 2026-12-08	B	0x00A15890	author	done	B12B: landed RELOCATION_MATCH; in-file GetNextNeighbour copy booked as R3 debt (batches/2026-12-08_landing_acctB_b12b6)
+2026-12-08	A	T1B3 batches (the last 30 tier-1b rows, T1B3_ROWS.tsv)	author	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_T1B3.md; NScript / CQ_* / CV_* / CScript* / CWorld / CThing* / CPlayerGui / OpinionReactionRoot headers add-only
+2026-12-08	A	NFB3 runs getdef trade (account B queued name lines acctB_b12a4 / acctB_b12b6, then B-booked A-side debt)	naming	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_NFB3.md; CGameDefinitionManager.h, CDefinitionManager.h, CTCInventoryTrade.h add-only
