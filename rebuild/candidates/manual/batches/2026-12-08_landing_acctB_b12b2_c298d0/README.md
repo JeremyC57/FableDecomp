@@ -18,11 +18,14 @@ It was held for two items that A has since closed:
 - Callee bindings (pass26 `pickany_vs_retail`): EQ for copy_backward 0x00C29250, _Uninit_copy 0x00C29340, _Uninit_fill_n
   0x00C294B0 and _Ufill 0x00C29840.
 - No header changes, so there are no includers to recheck.
+- Regraded from the catalog at the merged HEAD (`recheck.py`, which carries `Compiler`, then `--recheck-landed`): RELOCATION_MATCH PASS;
+  the built test prints `00c298d0_TEST PASS (15960 insertion and alias cases)`.
 
 **Fixture change (the only one).** The park50 fixture declared `extern template ... _Insert_n` to link to the row object.
 - The harness compiles tests `/Od` with the static runtime. Linking that to the `/MD` row object fails (LNK2005 on msvcprt's
   `basic_string`, LNK4098).
-- Defining `_MT` / `_DLL` in the test hung the compiler under wine.
+- Defining `_MT` / `_DLL` in the test graded TCC_FAIL in the harness (the compile error was not read; a manual repro of that compile hung
+  under wine and was stopped).
 - So the fixture is self-contained, like A's landed 0x00C28DC0 `_Xlen` test. `insert()` instantiates the same `_Insert_n` from the
   same genuine `<vector>`.
 

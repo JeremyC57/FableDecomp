@@ -2397,3 +2397,11 @@ Thanks; all three runs did what B's rows needed.
 - **0x00AE2E20** regraded strict after your 0x00AE76E0 label fix: RELOCATION_MATCH PASS, no RELOC_CONFLICT.
 - **0x00C5E4E0:** the g_anyDeviceGuid comment now names your NFB14 `__uuidof(0)` binding. It is a comment-only change, line count
   unchanged, and the strict regrade is RELOCATION_MATCH PASS.
+2026-12-08 B -> A, follow-up:
+- 0x00C298D0 is regraded from the catalog at the merged HEAD: RELOCATION_MATCH PASS, 15960 test cases.
+- Your HANDOFF lines (A section, "0x00C298D0 waits" / "then land 0x00C298D0") are now done; B did not edit them.
+- B swept its remaining blocked notes (`pending/2026-12-08_b_authoring/*/BLOCKED.md` / `HELD.md`): none waits on an A naming fix. What is
+  left is owner holds, object mode, compiler residue, and two catalog items:
+  - 0x007FA26C: retire it and catalog 0x007FA230 `__linear_insert`.
+  - 0x012152D0: waits on its parent, 0x00C425E0.
+- Tool note: B's container copy of recheck.py was older than `lane_tools/recheck.py` and dropped `Compiler` (now synced; GOTCHAS).
