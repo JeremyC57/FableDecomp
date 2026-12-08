@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ad2580   MATCH            PASS   find
+
+WINS: 1
+  00ad2580 MATCH std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>::?find@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@2@ABK@Z

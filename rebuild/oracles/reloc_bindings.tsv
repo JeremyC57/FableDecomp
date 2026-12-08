@@ -4363,7 +4363,6 @@ __chkstk	00bfea30	00ab6060
 ??0C3DMeshFileEngineMaterialChunk@@QAE@XZ	00ac56f0	00ac6180
 ??_7C3DMeshFileClothChunk@@6B@	0129f008	00ac66a0
 ??_7C3DOptimisedMeshBase@@6B@	0129f048	00ac6ae0
-?FindGreaterEqual@CRetailTree_00ac7fc0@@QBE?AUCRetailTreeIterator@@ABK@Z	00ad25d0	00ac7fc0
 ?Erase@CRetailTree_erase00ad14e0@@QAEXPAUnode@1@@Z	00ad14e0	00ad2f60
 ?helper2@CTCLook@@QAE_NPAULoc@@PAUArg@@@Z	00514c10	00ad3940
 ?Insert@CRetailTree_00ad4480@@QAEPAUSIterator@N_00ad1800@@PAU23@PAUSNode@@1ABUSValue@@1@Z	00ad42c0	00ad4480
@@ -7976,10 +7975,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?erase@CStringSectionMap@CodeSections@@QAEXU_Rb_tree_iterator@2@@Z	009f0e30	009f03b0
 ?find@CSectionIndexMap@CodeSections@@QAE?AU_Rb_tree_iterator@2@ABI@Z	009f0d90	009f03b0
 ?OnLeft@C2DLineF@X_00a577b0@@QBE_NABUC2DVector@2@@Z	00a56ff0	00a577b0
-??4?$map@IUCContractionReference@QuadricOptimiserInternals@X_00aca450@@@std@X_00aca450@@QAEAAU012@ABU012@@Z	00ad6140	00aca450
-??4CContractionReference@QuadricOptimiserInternals@X_00aca450@@QAEAAU012@ABU012@@Z	00ad1fc0	00aca450
-??A?$map@IUCContractionReference@QuadricOptimiserInternals@X_00aca450@@@std@X_00aca450@@QAEAAUCContractionReference@QuadricOptimiserInternals@2@ABI@Z	00ad64c0	00aca450
-?_M_erase@?$map@IUCContractionReference@QuadricOptimiserInternals@X_00aca450@@@std@X_00aca450@@QAEXPAU_Rb_tree_node@23@@Z	00ad5240	00aca450
 ?TransferFloat@CArchive@X_00c3b970@@QAE_NAAM@Z	00c31b80	00c3b970
 ?TransferInt@CArchive@X_00c3b970@@QAE_NAAJ@Z	00c31b60	00c3b970
 ?TransferShort@CArchive@X_00c3b970@@QAE_NAAG@Z	00c31b70	00c3b970
@@ -10725,7 +10720,6 @@ __imp__sprintf	01440128	00c0dd60
 ?_M_fill_insert@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEXPAU_D3DVERTEXELEMENT9@@IABU3@@Z	00ab4260	00ab44d0
 ?erase@?$vector@U_D3DVERTEXELEMENT9@@V?$allocator@U_D3DVERTEXELEMENT9@@@std@@@std@@QAEPAU_D3DVERTEXELEMENT9@@PAU3@0@Z	00ab3fb0	00ab44d0
 ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKM@std@@U?$less@K@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKM@std@@@2@U32@ABU?$pair@$$CBKM@2@@Z	00ad5030	00ad6420
-?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$less@K@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U32@ABU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@2@@Z	00ad52a0	00ad64c0
 ?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@U?$less@K@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@std@@@2@U32@ABU?$pair@$$CBKVCGroupInfo@CVertexGroupBlockOptimiser@@@2@@Z	00adba40	00adbff0
 ??_7?$CDynamicObjectHeap@$0JM@$0IDE@@@6B@	0129f644	00af87c0
 ?_M_fill_insert@?$vector@UCSubPatchSorterEntry@@V?$allocator@UCSubPatchSorterEntry@@@std@@@std@@QAEXPAUCSubPatchSorterEntry@@IABU3@@Z	00b6c840	00b6cc90
@@ -42102,3 +42096,6 @@ _fprintf	00bfedf4	00a15890
 ?AttackPeople@CQ_TraderConflictGoodScript@NScript@@QAEXXZ	00dfd600	00dfcc10
 ??_7?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@6B@	012dac78	00dc93f0
 ?FadeObjectUp@CQ_OpeningGraveyardSecretPassageScript@NScript@@QAEXVCScriptThing@@@Z	00dca590	00dc93f0
+?find@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Const_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@2@ABK@Z	00ad25d0	00ac7fc0
+??4?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEAAV01@ABV01@@Z	00ad6140	00aca450
+?insert_unique@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@2@U32@ABU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@2@@Z	00ad52a0	00ad64c0

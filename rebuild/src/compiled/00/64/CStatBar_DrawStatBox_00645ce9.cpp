@@ -3,7 +3,10 @@
 // Naming (NF173, 2026-11-20): q11968: 0x00AED090 is Ego_r.pdb 0x00AB1EE0 / FableWin.pdb 0x02F072A0 ?Set2DPosition@CParticleEmitter@NParticleEngine@@QAEXABVC2DVector@@W4EEngine2DLayer@@@Z (position by const reference); respelled in place, bytes unchanged.
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00645CE9, 578 bytes, `ret 28h`, frame-pointer size TU (`leave`).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00645CE9, 578 bytes, `ret 28h`, unbiased ebp frame (push ebp / mov ebp,esp / sub esp,48h ... `leave`).
+// Pragma (NFB10 run statbar2, B's B12B note): the row-head optimize("s", on) is the TU's size setting (B's same-TU 0x00645853 sets the
+//   same); VC7.1 chooses this frame itself under it, so the former optimize("y", off) was redundant and is gone. No included block
+//   resets optimize (cl /E: the row-head pragma is the only optimize pragma in the TU). Strict + non-strict RELOCATION_MATCH as before.
 // Callees: the static DrawStatBox 0x00645853 (__fastcall: info in ecx, handles in edx), PeekGuiDef 0x00438570 (__fastcall),
 //   CDisplayManager::GetRenderTargetDimensions 0x009BEDC0 (display @ 0x013B8390), CFontBank::GetStringWidth 0x0048DA62
 //   (result unused), the bank's virtual slots +0x5c / +0x60, CBaseIntelligentPointer::GetPItem 0x00A01B50, CParticleEmitter
@@ -22,7 +25,6 @@
 //   StatBoxEndGraphic +0x2e4, StatUpdateEffectOffset +0x528), CGraphicDataBank (GetGraphicMaxWidth / GetGraphicMaxHeight, slots +0x5c /
 //   +0x60), CIntelligentPointer, CParticleEmitter, CParticleEmitterManager, CRightHandedSet, CFontBank and CDisplayManager. Parameter
 //   names as the landed CCrimeStatBar override 0x0064619F (Ego_r.pdb). Was a local CStatBar / CStatBarDef / CPlayerGuiDef model.
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_C3DVECTOR

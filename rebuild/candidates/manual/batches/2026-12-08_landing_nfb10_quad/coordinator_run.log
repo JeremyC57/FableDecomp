@@ -1,0 +1,33 @@
+pre quad
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb10/lc_quad/REPORT_pre.md
+pre find2580
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb10/lc_find2580/REPORT_pre.md
+pre statbar2
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb10/lc_statbar2/REPORT_pre.md
+total 64350 {'agree_unverified': 3364, 'agree_std': 5555, 'a
+ok
+land quad
+OK   lander: 11 landed, 0 held; multi-target lines 21 -> 21
+ok
+land find2580
+OK   lander: 1 landed, 0 held; multi-target lines 21 -> 21
+land statbar2
+OK   lander: 1 landed, 0 held; multi-target lines 21 -> 21
+13
+OK   tracker against base.json: exactly the 12 expected moves; agree_pdb 34225, agree_std 5559
+== quad
+OK   pk_all --leaf on all 11 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 11 rows): rows with a missing pair 0 of 11; control 3 of 3 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb10/lc_quad/REPORT_post.md
+PAIRS.tsv summary.txt 
+== find2580
+OK   pk_all --leaf on all 1 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 0 of 1; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb10/lc_find2580/REPORT_post.md
+PAIRS.tsv summary.txt 
+== statbar2
+OK   pk_all --leaf on all 1 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 0 of 1; control 1 of 1 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb10/lc_statbar2/REPORT_post.md
+PAIRS.tsv summary.txt 
+DONE

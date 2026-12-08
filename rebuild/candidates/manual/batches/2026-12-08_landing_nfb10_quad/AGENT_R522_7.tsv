@@ -1,0 +1,14 @@
+address	run	kind	note (orig/ v rows/ diffed per row)
+00ac7fc0	quad	port	the made-up CResourceIndex_00ac7fc0 / CRetailTree_00ac7fc0 / CRetailTreeIterator models dropped; COptimisedVertex::HasPairContraction on engine/QuadricOptimiserTypes.h (B's FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION) over stlport/fable_map.h; the found iterator is a named const_iterator (end() read after the call)
+00ad25d0	quad	port	the made-up CRetailTree_ulongkey model dropped; explicit instantiation of the STLport map<ul,CCR> tree's const find (FABLE_RETAIL_STLP_TREE_CONSTFIND) over the shared Quadric types
+00ad4a00	quad	port	the made-up CRetailTree_erase004cf810 model dropped; CIndexList::~CIndexList emitted by a qualified-destructor helper (precedent 0x006F2FD0) on the shared header
+00ad3900	quad	port	the made-up CTCCarryable_OnKill model (local CTCCarryable / CTCCarryableNode, Detach stand-in for the tree _M_erase 0x004CF810) dropped; CIndexList::Clear emitted by taking its address (inline member) on the shared header
+00ac6f50	quad	port	global-namespace local COptimisedFace (long params) dropped; QuadricOptimiserInternals::COptimisedFace::RemapIndex(unsigned long, unsigned long) on the shared header (FABLE_RETAIL_QUADRIC_COPTIMISEDFACE + PERFORMSUBCONTRACTION)
+00ad1fc0	quad	port	local CContractionReference model dropped; the shared class's implicit operator= emitted by an assignment helper (precedents 0x00AD7050 / 0x0075BA30); self unchanged
+00ad64c0	quad	port	local three-argument map model dropped; explicit instantiation of the STLport map::operator[] with B's same-TU opt-ins (TREE_INSERT_UNIQUE_HINT_BODY + MAP_ORIGINAL_INSERT_BODY) and the size-optimised _Rb_global owners (RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27 + RB_GLOBAL_DECREMENT_SIZE_BODY)
+00aca450	quad	port	the X_00aca450 namespace wrapper, its local map / CContractionReference models and the noinline operator= duplicate dropped; body on the shared header + stlport/fable_map.h with the same opt-ins as 0x00AD64C0 (pick-any copies EQ)
+00ac7940	quad	port	global-namespace local CVertexPairContraction dropped; QuadricOptimiserInternals::CVertexPairContraction::RemapIndex on the shared header
+00ad4ca0	quad	port	the float-multimap local tree model (wrong map) dropped; explicit instantiation of the STLport map<ul,CCR> tree erase(iterator) (FABLE_RETAIL_STLP_TREE_ERASE_BODY)
+00ac6e80	quad	port	the local CQuadric class dropped for the shared engine/QuadricOptimiserTypes.h CQuadric; body unchanged; Leaf widened to the full self
+00ad2580	find2580	port	the local set<unsigned long> const-find instantiation replaced by the STLport map<ul,CCR> tree's non-const find over the shared Quadric types
+00645ce9	statbar2	pragma	the row's #pragma optimize("y", off) removed (redundant); comment lines only otherwise

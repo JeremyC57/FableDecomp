@@ -1,37 +1,37 @@
-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
-// Leaf: OnKill
-// __fastcall, void, modeled as __fastcall(this in ecx).
-//
-// Retail idiom:
-//   esi = this
-//   if (this->m4 != 0) {
-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
-//       this->m0->f4 = 0;
-//       this->m0->fc = this->m0;
-//       this->m4 = 0;
-//   }
+// QuadricOptimiserInternals::CIndexList::Clear() -- empty the index set: when it holds nodes, erase them from the root (out of line), reset the header's links and zero the count
+// Leaf: ?Clear@CIndexList@QuadricOptimiserInternals@@QAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD3900, length 51 bytes.
+// Name: FableWin.pdb 0x034CA590 ?Clear@CIndexList@QuadricOptimiserInternals@@QAEXXZ (one PDB); was the made-up
+//   ?CTCCarryable_OnKill@@YIXPAVCTCCarryable@@@Z (account B's acctB_b12ab8 request, NFB10 run quad). Only caller: PerformSubContraction
+//   0x00ACCBF0 (0x00ACCCED = FableWin 0x034C9EBB vertex1.FaceList.Clear()).
+// Callee: _Rb_tree<unsigned long, unsigned long, _Identity, less, allocator>::_M_erase 0x004CF810 (set<unsigned long>::clear expanded).
+// Model: the shared engine/QuadricOptimiserTypes.h inline CIndexList::Clear() (B's FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION opt-in);
+//   retail keeps it out of line. The emission helper below takes its address, which makes VC7.1 emit the inline member's COMDAT.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
+#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+#include <new>
+#include "stlport/fable_map.h"
+#include "engine/CArray.h"
+#include "engine/CCountedPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/QuadricOptimiserTypes.h"
 
-struct CTCCarryableNode {
-    void*        f0;   /* +0x0 */
-    unsigned int f4;   /* +0x4 */
-    void*        f8;   /* +0x8 */
-    void*        fc;   /* +0xc */
-};
+namespace QuadricOptimiserInternals {
 
-class CTCCarryable { public:
-    CTCCarryableNode* m0;   /* +0x0 */
-    unsigned int      ParentThing;   /* +0x4 */
-    void Detach(unsigned int a);   /* masked __fastcall callee */
-};
-
-void __fastcall CTCCarryable_OnKill(CTCCarryable* self)
+// Emission helper (not a retail function): forces the out-of-line COMDAT of the inline CIndexList::Clear.
+typedef void (CIndexList::*CIndexListClear)();
+CIndexListClear IndexListClearAddress()
 {
-    if (self->ParentThing != 0) {
-        self->Detach(self->m0->f4);
-        self->m0->f8 = self->m0;
-        self->m0->f4 = 0;
-        self->m0->fc = self->m0;
-        self->ParentThing = 0;
-    }
+    return &CIndexList::Clear;
+}
+
 }

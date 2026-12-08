@@ -1,86 +1,38 @@
-// std::_Rb_tree::erase(iterator position) -- unlink one node of the optimiser's contraction multimap (multimap<float, CCountedPointer<CVertexPairContraction>>), release its counted pointer, free the node, drop the count
-// Leaf: ?erase@?$_Rb_tree@
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountInfo (= CCPPointerInfo) members unchanged are the header CCPPointerInfo's (same offsets).
+// std::_Rb_tree<unsigned long, pair<const unsigned long, QuadricOptimiserInternals::CContractionReference>, ...>::erase(iterator position) -- unlink one node of COptimisedVertex::PairContractions, destroy its CContractionReference (release the counted pointer), free the node, drop the count
+// Leaf: ?erase@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@2@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AD4CA0, 0x67 bytes (+ int3 padding), thiscall, `ret 4` (the iterator by value).
-// Identity: the 0x1C-byte node is { colour, parent, left, right } + pair<const float, CCountedPointer<
-// QuadricOptimiserInternals::CVertexPairContraction>> (float key +0x10, object +0x14, count block +0x18): the
-// COptimisedPrimitive::VertexPairContractions multimap (Ego_r.pdb; the float key is confirmed by the same tree's
-// insert_equal 0x00AD54B0). Callers: multimap::erase(iterator) 0x00AD5CA0 (iterator copied into the argument
-// slot) and three inlined erase calls in 0x00AC8xxx/0x00ACCxxx. The catalog's "CMemoryAllocator_Erase" comes from
-// the propagated label of the rebalance helper.
-// Callees: _Rb_global<bool>::_Rebalance_for_erase(z, root&, leftmost&, rightmost&) @ 0x0042A34E (__cdecl, manifest
-// "CMemoryAllocatorVariableSize::Erase" is a propagation), operator delete @ 0x00BFE9BC (the count block),
-// free @ 0x00BFEA14 (allocator<_Node>::deallocate, null-tested).
-// Shape: STLport 4.x `erase(iterator)`: rebalance with the addresses of the header's parent/left/right links
-// (pushed right to left), `_Destroy(&y->_M_value_field)` runs ~CCountedPointer (if a block: decrement, re-read
-// the block, at zero call its fastcall destroy routine on the object and delete the block; then null both
-// fields), `deallocate(y, 1)` frees behind a null test, `--_M_node_count`.
-extern "C" void __cdecl free(void* block);                       // 0x00BFEA14
-void __cdecl operator delete(void* block);                       // 0x00BFE9BC
-
+// Identity (NFB10 run quad): retail callers are COptimisedVertex::RemovePairContraction 0x00AC8A30 (0x00AC8A54; Ego_r.pdb 0x00C61670 +
+//   FableWin.pdb 0x034C0490, `lea esi,[ecx+0A8h]` = PairContractions, Ego_r.pdb map<unsigned long, CContractionReference>), its two
+//   expansions in PerformSubContraction 0x00ACCBF0 (0x00ACCD67 / 0x00ACCD92) and the map::erase(iterator) wrapper 0x00AD5CA0 (0x00AD5CA9).
+//   The byte-identical twin 0x00AD3C30 (callers 0x00AC8834 / 0x00AC8A7D / 0x00ACCE6B / 0x00ACDA83 / 0x00AD4B99) is the
+//   multimap<float, CCountedPointer<CVertexPairContraction> > erase this row was labelled as. stlport/fable_map.h's
+//   FABLE_RETAIL_STLP_TREE_ERASE comment already maps 0x00AD4CA0 to this map. FableWin.pdb carries the erase of this tree
+//   (Dinkumware _Tree spellings); the repo STLport spelling is used (EXTRA_RULES 2026-11-20), the one B's 0x00ACCBF0 binds.
+//   Was the local-model ?erase@?$_Rb_tree@MV?$pair@$$CBMV?$CCountedPointer@...@@QAEXU?$_Rb_tree_iterator@...@Z.
+// Callees: _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, the count block's DeleteFunc, operator delete 0x00BFE9BC, free 0x00BFEA14.
+// Model: stlport/fable_map.h erase(iterator) with its body (FABLE_RETAIL_STLP_TREE_ERASE + _BODY, as landed 0x00756420) over the shared
+//   Quadric value type; explicit instantiation of the member.
+#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
+#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+#include <new>
+#include "stlport/fable_map.h"
+#include "engine/CArray.h"
 #include "engine/CCountedPointer.h"
-
-
-namespace QuadricOptimiserInternals { class CVertexPairContraction; }
+#include "engine/C3DVector.h"
+#include "engine/QuadricOptimiserTypes.h"
 
 namespace std {
-template <class T> class allocator {
-public:
-    void deallocate(T* p, unsigned int) { if (p != 0) free(p); }
-};
-template <class T> class less { };
-template <class T1, class T2> class pair {
-public:
-    T1 first;
-    T2 second;
-};
-template <class P> struct _Select1st { };
-struct _Rb_tree_node_base {
-    bool                _M_color;                                // +0x00
-    _Rb_tree_node_base* _M_parent;                               // +0x04
-    _Rb_tree_node_base* _M_left;                                 // +0x08
-    _Rb_tree_node_base* _M_right;                                // +0x0C
-};
-template <class V> struct _Rb_tree_node : public _Rb_tree_node_base {
-    V _M_value_field;                                            // +0x10
-};
-template <class Dummy> class _Rb_global {
-public:
-    static _Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
-        _Rb_tree_node_base*& leftmost, _Rb_tree_node_base*& rightmost);   // 0x0042A34E
-};
-template <class T> inline void _Destroy(T* p) { p->~T(); }
-template <class V> struct _Rb_tree_iterator {
-    _Rb_tree_node_base* _M_node;
-};
-template <class V, class A> class _Rb_tree_base {
-public:
-    typedef _Rb_tree_node<V> _Node;
-    struct _Header_proxy : public allocator<_Node> {
-        _Node* _M_data;
-    } _M_header;
-};
-template <class K, class V, class KeyOfValue, class Compare, class A> class _Rb_tree : public _Rb_tree_base<V, A> {
-public:
-    typedef _Rb_tree_node<V>       _Node;
-    typedef _Rb_tree_iterator<V>   iterator;
-    unsigned int _M_node_count;
-    Compare      _M_key_compare;
-    void erase(iterator __position);
-};
-
-template <class K, class V, class KeyOfValue, class Compare, class A>
-void _Rb_tree<K, V, KeyOfValue, Compare, A>::erase(iterator __position)
-{
-    _Node* __y = (_Node*)_Rb_global<bool>::_Rebalance_for_erase(__position._M_node,
-                                                                this->_M_header._M_data->_M_parent,
-                                                                this->_M_header._M_data->_M_left,
-                                                                this->_M_header._M_data->_M_right);
-    _Destroy(&__y->_M_value_field);
-    this->_M_header.deallocate(__y, 1);
-    --_M_node_count;
+typedef pair<const unsigned long, QuadricOptimiserInternals::CContractionReference> _PairContractionValue;
+typedef _Rb_tree<unsigned long, _PairContractionValue, _Select1st<_PairContractionValue>, less<unsigned long>, allocator<_PairContractionValue> > _PairContractionTree;
+template void _PairContractionTree::erase(_PairContractionTree::iterator);
 }
-
-typedef pair<const float, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction> > SContractionEntry;
-template class _Rb_tree<float, SContractionEntry, _Select1st<SContractionEntry>, less<float>, allocator<SContractionEntry> >;
-} // namespace std

@@ -3671,7 +3671,7 @@ line	tag	address	correct_symbol	status	other_spellings
 4185	cx11	00567d00	??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@AAEXPAD0ABUforward_iterator_tag@1@@Z	partial	??$_M_range_initialize@PAD@?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXPAD0ABUforward_iterator_tag@1@@Z
 4186	cx11	00841fc0	?erase@?$vector@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEPAV?$basic_string@DV?$char_traits@D@std@@V?$allocator@D@2@@2@PAV32@0@Z	partial	?erase@
 4187	cx11	004046b0	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	partial	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
-4188	cx11	013bda24	?textureCacheMem@?A0xfe46a155@@3PAEA	open	?textureCacheMem@?A0x726eb32e@@3PAEA || ?textureCacheMem@?A0x837960d0@@3PAEA
+4188	cx11	013bda24	?textureCacheMem@?A0xfe46a155@@3PAEA	open	?textureCacheMem@?A0x726eb32e@@3PAEA || ?textureCacheMem@?A0x837960d0@@3PAEA || ?textureCacheMem@?A0xf7be5942@@3PAEA
 4189	cx11	013caa90	?PMemoryAllocator@CMemoryAllocator@@1PAV1@A	closed	
 4190	cx11	009f2000	?EnterSynchronisation@CMemoryAllocator@@KIXXZ	closed	
 4191	cx11	009f2010	?LeaveSynchronisation@CMemoryAllocator@@KIXXZ	closed	
@@ -7922,7 +7922,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10028	land1115gb	009a0f00	?InitializeStreamingFontCacheEntries@?A0xfe46a155@@YIXAAUStreamingFontCacheBufferData@1@@Z	open	?InitializeStreamingFontCacheEntries@ || ?InitializeStreamingFontCacheEntries@?A0x3f209476@@YIXAAUStreamingFontCacheBufferData@1@@Z
 10029	land1115gb	009a14e0	?GetStringExtents@CStreamingFontBank@@UBE?AVC2DExtentsF@@PB_W_N@Z	closed	
 10030	land1115gb	009a1720	?PrepareToRender@CStreamingFontBank@@UBEX_N@Z	closed	
-10031	land1115gb	009a2000	?Preload@CStreamingFontBank@@UBE_NABVCWideString@@_N@Z	no_binding	
+10031	land1115gb	009a2000	?Preload@CStreamingFontBank@@UBE_NABVCWideString@@_N@Z	closed	
 10032	land1115gb	009a25d0	?Render@CStreamingFontBank@@UBEXABVCWideString@@ABVC3DVector@@MABVCRGBColour@@KPBVCTexture@@@Z	closed	
 10033	land1115gb	009a3640	?InitializeStreamingFontTextureCache@?A0xfe46a155@@YIXPAVCStreamingFontDataBank@@@Z	partial	?InitializeStreamingFontTextureCache@?A0x3f209476@@YIXPAVCStreamingFontDataBank@@@Z
 10034	land1115gb	009a3c20	??0CStreamingFontBank@@QAE@PAVCStreamingFontDataBank@@K@Z	closed	
@@ -8009,8 +8009,8 @@ line	tag	address	correct_symbol	status	other_spellings
 10116	land1115gb	013b89b0	?SearchID@CThingSearchTools@@2KA	closed	
 10117	land1115gb	013bad58	?DrawCreatureGeneratorDebug@@3_NA	closed	
 10118	land1115gb	013c5a7c	?UseFixedFunction@CStreamingFontBank@@1_NA	closed	
-10119	land1115gb	013c5a98	?g_StreamingFontCacheBufferData@?A0xfe46a155@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A	open	?g_FontCacheLayout@@3UCFontCacheLayout@@A || ?g_StreamingFontCacheBufferData@?A0x3f209476@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A || ?g_StreamingFontCacheBufferData@?A0xb75a8b2d@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A
-10120	land1115gb	013c7ac8	?g_StreamingFontCacheBufferData2@?A0xfe46a155@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A	open	?g_FontCacheLayoutSecond@@3UCFontCacheLayout@@A || ?g_StreamingFontCacheBufferData2@?A0x3f209476@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A || ?g_StreamingFontCacheBufferData2@?A0xb75a8b2d@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A
+10119	land1115gb	013c5a98	?g_StreamingFontCacheBufferData@?A0xfe46a155@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A	open	?g_FontCacheLayout@@3UCFontCacheLayout@@A || ?g_StreamingFontCacheBufferData@?A0x3f209476@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A || ?g_StreamingFontCacheBufferData@?A0xb75a8b2d@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A || ?g_StreamingFontCacheBufferData@?A0xf7be5942@@3U?$StreamingFontCacheBufferData_static@$0CA@$0CA@@1@A
+10120	land1115gb	013c7ac8	?g_StreamingFontCacheBufferData2@?A0xfe46a155@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A	open	?g_FontCacheLayoutSecond@@3UCFontCacheLayout@@A || ?g_StreamingFontCacheBufferData2@?A0x3f209476@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A || ?g_StreamingFontCacheBufferData2@?A0xb75a8b2d@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A || ?g_StreamingFontCacheBufferData2@?A0xf7be5942@@3U?$StreamingFontCacheBufferData_static@$0EA@$0EA@@1@A
 10121	land1115gb	013d2880	?GEnableSIMD@@3_NA	partial	?g_SSEAvailable@@3_NA
 10122	land1115gb	01436e24	?GPEnvironmentDef@NEngineInternal@@3PBVCEnvironmentDef@@B	partial	?g_pEngineEnvironmentDef@@3PBVCEnvironmentDef@@B
 10123	land1115gb	01437864	?colour@?6??SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ@4VCRGBFloatColour@@A	closed	
@@ -9845,7 +9845,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12232	land1120nf191	00871d30	?GetZCoord@CStringAndCageBase@NCameraModes@@ABEMXZ	closed	
 12234	land1120nf191	0065f01d	?Evict@CTCDummyVillager@@QAEXXZ	closed	
 12237	land1120nf191	00957320	??_GCCreatureAction_BriarRoseShotFarInto@@UAEPAXI@Z	partial	??_ECCreatureAction_BriarRoseShotFarInto@@UAEPAXI@Z
-12238	land1120nf192	013bda24	?textureCacheMem@?A0x<tu>@@3PAEA	open	?textureCacheMem@?A0x726eb32e@@3PAEA || ?textureCacheMem@?A0x837960d0@@3PAEA
+12238	land1120nf192	013bda24	?textureCacheMem@?A0x<tu>@@3PAEA	open	?textureCacheMem@?A0x726eb32e@@3PAEA || ?textureCacheMem@?A0x837960d0@@3PAEA || ?textureCacheMem@?A0xf7be5942@@3PAEA
 12239	land1120nf192	00ac1460	?DeleteData@?$CCountedPointer@VC3DMeshFileMapChunk@@@@SIXPAX@Z	closed	
 12240	land1120nf192	00ac0c00	?CreateMap@C3DMeshFileMaterialChunk@@QAE?AV?$CCountedPointer@VC3DMeshFileMapChunk@@@@W4EMaterialMapType@@@Z	closed	
 12241	land1120nf192	013ca300	?AlphaMaskUVAdd@CStreamingFontBank@@2VC2DVector@@A	closed	
@@ -11259,3 +11259,7 @@ line	tag	address	correct_symbol	status	other_spellings
 14402	acctB_b12ab8	00ad1fc0	??4CContractionReference@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z	partial	??4CContractionReference || ??4CContractionReference@QuadricOptimiserInternals@X_00aca450@@QAEAAU012@ABU012@@Z
 14403	acctB_b12ab8	00ad64c0	??A?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEAAVCContractionReference@QuadricOptimiserInternals@@ABK@Z	partial	??A?$map@IUCContractionReference@QuadricOptimiserInternals@X_00aca450@@@std@X_00aca450@@QAEAAUCContractionReference@QuadricOptimiserInternals@2@ABI@Z || ??A?$map@KVCContractionReference
 14404	acctB_b12ab8	00ac6f50	?RemapIndex@COptimisedFace@QuadricOptimiserInternals@@QAEXKK@Z	closed	
+14412	acctB_b12b10	013c5a74	?g_HeadPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA	partial	?g_RegisteredEntryCursor@@3PAXA
+14413	acctB_b12b10	013c5a78	?g_TailPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA	partial	?g_RegisteredEntryLast@@3PAXA
+14414	acctB_b12b10	013c5a70	?GFontTextureCacheUpdateFlag@?A0xfe46a155@@3_NA	open	?GFontTextureCacheUpdateFlag@?A0xf7be5942@@3_NA || ?g_FontTextureCacheDirty@@3_NA
+14415	acctB_b12b10	013c82f8	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A	partial	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendingLoadedGlyph@1@A

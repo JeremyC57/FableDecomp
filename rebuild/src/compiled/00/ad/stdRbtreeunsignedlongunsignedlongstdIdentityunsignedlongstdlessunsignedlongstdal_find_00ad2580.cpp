@@ -1,93 +1,38 @@
-// std::_Rb_tree::find(const key_type& k) const -- set<unsigned long> lookup (STLport 4.6, const_iterator, the const overload): lower-bound walk from the root, end() unless the found node's key equals k
-// Leaf: ?find@?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QBE?AU?$_Rb_tree_iterator@KU?$_Const_traits@K@std@@@2@ABK@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00AD2580, 71 bytes, thiscall, `ret 8` (hidden iterator result + key reference); keys compare unsigned (`jb` / `jae`).
-// Identity (sweep2 1b, owner decision 1b): callers QuadricOptimiserInternals::CIndexList::GetIntersection 0xAC8960 [QBE, const] (+ 0xACCBF0, 0xAD2E80) (name-set constness in brackets); Ego_r.pdb CIndexList::Indices is set<unsigned long>
-//   The catalog name CRetailTree_ulongkey::find was a generated stand-in shared by every byte-identical body of this shape; retail has no
-//   identical-code folding, so each address is one instantiation (value type and constness).
-// Shape: STLport 4.6 `const_iterator find(const key_type& __x) const { return const_iterator(_M_find(__x)); }` with _M_find inlined: walk keeping the last node not
-//   less than k, then the header when nothing was found or k < key(y). Mapped types are opaque (find never reads them).
+// std::_Rb_tree<unsigned long, pair<const unsigned long, QuadricOptimiserInternals::CContractionReference>, ...>::find(const unsigned long& k) -- the non-const lookup of COptimisedVertex::PairContractions (STLport 4.6 map<unsigned long, CContractionReference>): lower-bound walk from the root, end() unless the found node's key equals k
+// Leaf: ?find@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@2@ABK@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00AD2580, 71 bytes, thiscall, `ret 8` (hidden iterator result + key reference); unsigned compares.
+// Identity (NFB10 run find2580, account B's acctB_b12ab8 SPLIT line): every retail caller passes COptimisedVertex::PairContractions
+//   (this+0xA8; Ego_r.pdb map<unsigned long, CContractionReference>) through a non-const path: RemovePairContraction 0x00AC8A30 (Ego_r.pdb
+//   0x00C61670 + FableWin.pdb 0x034C0490 ?RemovePairContraction@COptimisedVertex@QuadricOptimiserInternals@@QAEXK@Z: lea esi,[ecx+0A8h];
+//   find; erase(iterator) 0x00AD4CA0), its two expansions in PerformSubContraction 0x00ACCBF0 (0x00ACCD57 / 0x00ACCD82) and the non-const
+//   map::find wrapper 0x00AD2EE0. Its byte-identical twin 0x00AD25D0 is the const find of the same tree (HasPairContraction 0x00AC7FC0,
+//   QBE). FableWin.pdb carries both finds of this tree (0x034CD410 QAE, 0x034CD600 QBE; Dinkumware _Tree spellings); the repo STLport
+//   spelling is used (EXTRA_RULES 2026-11-20). Retail has no ICF (GOTCHAS nf380), so the address holds this one function. Was the
+//   set<unsigned long> const find, whose identity cited CIndexList::GetIntersection 0x00AC8960; that function ends at 0x00AC8A22 and the
+//   call at 0x00AC8A44 belongs to RemovePairContraction 0x00AC8A30. The set<unsigned long> const find is the landed 0x00AD2790 (CIndexList::
+//   HasIndex 0x00AC7F90, chunk c677), which keeps that spelling: the respell leaves it one name at one address.
+// Model: stlport/fable_map.h's default STLport 4.6 `iterator find(const key_type& __x) { return iterator(_M_find(__x)); }` (_M_find
+//   expanded), over the shared Quadric value type; explicit instantiation of the member.
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
+#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+#include <new>
+#include "stlport/fable_map.h"
+#include "engine/CArray.h"
+#include "engine/CCountedPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/QuadricOptimiserTypes.h"
 
 namespace std {
-template <class _Tp> struct less {
-    bool operator()(const _Tp& __x, const _Tp& __y) const { return __x < __y; }
-};
-template <class _Tp> class allocator { };
-template <class _T1, class _T2> struct pair {
-    typedef _T1 first_type;
-    _T1 first;
-    _T2 second;
-};
-template <class _Pair> struct _Select1st {
-    const typename _Pair::first_type& operator()(const _Pair& __x) const { return __x.first; }
-};
-template <class _Tp> struct _Identity {
-    const _Tp& operator()(const _Tp& __x) const { return __x; }
-};
-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
-public:
-    _Tp _M_data;
-};
-
-struct _Rb_tree_node_base {
-    typedef _Rb_tree_node_base* _Base_ptr;
-    bool      _M_color;                                     // +0x00
-    _Base_ptr _M_parent;                                    // +0x04
-    _Base_ptr _M_left;                                      // +0x08
-    _Base_ptr _M_right;                                     // +0x0C
-};
-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base {
-    _Value _M_value_field;                                  // +0x10
-};
-
-struct _Rb_tree_base_iterator {
-    _Rb_tree_node_base* _M_node;
-};
-template <class _Tp> struct _Nonconst_traits { };
-template <class _Tp> struct _Const_traits { };
-template <class _Value, class _Traits> struct _Rb_tree_iterator : public _Rb_tree_base_iterator {
-    _Rb_tree_iterator(_Rb_tree_node<_Value>* __x) { _M_node = __x; }
-};
-
-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-class _Rb_tree {
-public:
-    typedef _Rb_tree_node_base* _Base_ptr;
-    typedef _Rb_tree_node<_Value> _Node;
-    typedef _Node* _Link_type;
-    typedef _Key key_type;
-    typedef _Rb_tree_iterator<_Value, _Nonconst_traits<_Value> > iterator;
-    typedef _Rb_tree_iterator<_Value, _Const_traits<_Value> > const_iterator;
-
-    _STLP_alloc_proxy<_Link_type, allocator<_Node> > _M_header;   // +0x00
-    unsigned int _M_node_count;                                    // +0x04
-    _Compare     _M_key_compare;                                   // +0x08
-
-    _Link_type& _M_root() const { return (_Link_type&)_M_header._M_data->_M_parent; }
-    static _Link_type& _S_left(_Base_ptr __x) { return (_Link_type&)(__x->_M_left); }
-    static _Link_type& _S_right(_Base_ptr __x) { return (_Link_type&)(__x->_M_right); }
-    static const _Key& _S_key(_Base_ptr __x) { return _KeyOfValue()(((_Link_type)__x)->_M_value_field); }
-
-    _Link_type _M_find(const key_type& __k) const;
-    iterator find(const key_type& __x) { return iterator(_M_find(__x)); }
-    const_iterator find(const key_type& __x) const { return const_iterator(_M_find(__x)); }
-};
-
-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
-typename _Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Link_type
-_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_M_find(const key_type& __k) const
-{
-    _Link_type __y = _M_header._M_data;                 // last node which is not less than k
-    _Link_type __x = _M_root();                         // current node
-    while (__x != 0)
-        if (!_M_key_compare(_S_key(__x), __k))
-            __y = __x, __x = _S_left(__x);
-        else
-            __x = _S_right(__x);
-    if (__y == _M_header._M_data || _M_key_compare(__k, _S_key(__y)))
-        __y = _M_header._M_data;
-    return __y;
-}
-
-typedef _Rb_tree<unsigned long, unsigned long, _Identity<unsigned long >, less<unsigned long >, allocator<unsigned long > > _Tree;
-template _Tree::const_iterator _Tree::find(const _Tree::key_type&) const;
+typedef pair<const unsigned long, QuadricOptimiserInternals::CContractionReference> _PairContractionValue;
+typedef _Rb_tree<unsigned long, _PairContractionValue, _Select1st<_PairContractionValue>, less<unsigned long>, allocator<_PairContractionValue> > _PairContractionTree;
+template _PairContractionTree::iterator _PairContractionTree::find(const unsigned long&);
 }

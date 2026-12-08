@@ -1,0 +1,3 @@
+source	address	unit	reason
+nf291	0x00ad64c0	entry 73: binder(s) opened: PDB spelling is the self row 0x00aca830's. 0x00aca450 binds map operator[] over stand-in-namespace X_00aca450 types (unsigned int key) (NF289 objbind: live). A respell needs the real class / parameter types (a new or renamed local model, or a port onto the shared header):	NF291 skipped-port
+flatten2	0x00AD3900	shared-name cluster ?CTCCarryable_OnKill@@YIXPAUCTCCarryable@@@Z	the graded symbol ?CTCCarryable_OnKill@@YIXPAUCTCCarryable@@@Z is defined by 161 landed rows (one made-up name on many addresses); at most one is the PDB member, the rest need their own identity before any flatten conversion

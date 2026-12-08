@@ -1996,3 +1996,4 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00DC93F0	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a9)
 2026-12-08	B	0x00F0A960	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a9)
 2026-12-08	B	0x00DF5000	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a9)
+2026-12-08	A	NFB10 runs quad find2580 statbar2 (B acctB_b12ab8 Quadric name requests + 0x00645CE9 recheck)	naming	done	agent finished; coordinator lands all 3 runs
