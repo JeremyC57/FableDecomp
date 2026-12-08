@@ -412541,6 +412541,13 @@ $catalog = @(
         TestSource = '00/b2/CEnginePrimitiveOcclusionManager_CEnginePrimitiveOcclusionManager_00b2f760_test.cpp'
         PassPattern = '00b2f760_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00f1cce0'
+        Module = 'NScript::CQ_ArenaScript'
+        Source = '00/f1/NScriptCQArenaScript_CrowdChecker_00f1cce0.cpp'
+        TestSource = '00/f1/NScriptCQArenaScript_CrowdChecker_00f1cce0_test.cpp'
+        PassPattern = '00f1cce0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

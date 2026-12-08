@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00f1cce0	NScript::CQ_ArenaScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS; generated-script form with four generated FOR guards (endless loop + three for loops); CTimer::operator= FABLE_FORCEINLINE (Inline-budget marker, as landed 0x00E83D50); per-TU opt-in FABLE_RETAIL_STLP_VECTOR_N_OUTOFLINE; pick-any 7 EQ / 0 NEQ (??_GCScriptThing symeq c147841e7212 to landed 0x00D20A40 / 0x00E16E00 / 0x00DC4600); 4 inferred items (DEBT)	none

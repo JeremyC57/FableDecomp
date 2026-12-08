@@ -1,0 +1,2 @@
+none: no header changed (CrowdChecker is declared in engine/CQ_ArenaScript.h at HEAD; overlay $A/HEADERS empty).
+ppcheck same 00f1cce0.cpp / 00f1cce0_test.cpp against $W and the main checkout (logs/PPCHECK.txt).

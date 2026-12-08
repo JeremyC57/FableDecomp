@@ -8831,6 +8831,7 @@ address	set	witnessed_by_other_row	symbol
 012a116c	egod	y	??_7CCompositeSurfaceCache@@6B@
 012a1200	egod	y	??_7CEngineSurfaceCompositionManager@@6BCEngineComponent@@@
 012a1238	egod	y	??_7CEngineSurfaceCompositionManager@@6BCResourceBank@@@
+012a124c	egod	y	??_7CEnginePrimitiveOcclusionManager@@6B@
 012a1284	egod	y	??_7CEnginePrimitiveOcclusionInfo@@6B@
 012a12a4	egod	y	??_7CEngineCamera@@6B@
 012a12e8	egod	y	??_7CEngineSceneEnumerator@@6B@
