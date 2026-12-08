@@ -10,7 +10,7 @@ every table line).
 - 0x00512CE0 is the long `_Rb_tree::operator=` (R-NFB13-3). Its unsigned-long binding (witness 0x00517060) is deleted, so the symbol's only
   target is now 0x00AD3720, and NFB13's parked run rbt can land.
 - 0x00AE76E0 is the `set<unsigned long>*` `__destroy_aux` that B's 0x00AE2E20 references.
-  - HAND_TABLE_CHANGES.tsv adds that binding (witness B's row), which clears B's RELOC_CONFLICT.
+  - HAND_TABLE_CHANGES.tsv adds that binding (witness B's row), which should clear B's RELOC_CONFLICT on B's next regrade (A did not regrade B's row).
   - B's row source is untouched.
 - All 15 are RELOCATION_MATCH non-strict and strict (HEAD strict: 6 LEAF_MISMATCH). No header change; CMapDesc is modelled locally (no shared
   header exists; DEBT).

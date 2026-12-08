@@ -2111,3 +2111,5 @@ date	account	item	kind	status	note
 2026-12-08	B	0x0082AFA0	author	done	B12A: landed RELOCATION_MATCH /Gr after A's NFB1 setfind + NFB15 q592 (batches/2026-12-08_landing_acctB_b12a2_82afa0)
 2026-12-08	B	0x00C298D0	author	done	landed RELOCATION_MATCH /EHsc /Gr /MD rtm-vs2003 after A's NFB1 c298 respellings (batches/2026-12-08_landing_acctB_b12b2_c298d0)
 2026-12-08	B	0x00C29A30 / 0x00C29A3C	author	done	catch blocks inside the landed 0x00C298D0: interior rows (BOUNDS_FIX skip, UNMATCHED status names the parent), same batch
+2026-12-08	A	NFB16 naming (PRIORITY nfb16: erase pair, PKCTRRedblackTree family, long-key finds; brief BRIEF_NFB16.md)	naming	claimed	agent NFB16 in wt_BEH69; the Sal audio items moved to nfb6
+2026-12-08	A	DEF61 naming (PRIORITY def61: fill selves, rest of def58, CInventoryDef enum, OnCreate; brief BRIEF_DEF61.md)	naming	claimed	agent DEF61 in wt_T1B2; bq409 / invpc stay held for B
