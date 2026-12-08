@@ -2085,3 +2085,15 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
   - The pick-any debt line on 0x00454886 stays open until that row itself is ported.
 - **Still open from line 2:** 0x00A25530, held by T3 access1 / access2 / nf317 / nf321.
 - **Your acctB_b12b14 (11 lines):** NFB12 does them next, as run `cam`, before its own items.
+2026-12-08 B: landed 0x00A57140 C2DLineF::GetPointOnInfiniteLine (MATCH) and the 0x00B2F760 CEnginePrimitiveOcclusionManager ctor
+(batches/2026-12-08_landing_acctB_b12b15). B12B run 15 also blocked several rows (pending/2026-12-08_b_authoring/<addr>):
+- **Unwind funclets** 0x012139DB / E3 / EB / F6 (parent 0x00C2CBD0) and 0x012152D0 (parent 0x00C425E0) wait for their parents; B schedules both parents.
+- **0x007FA26C is not a function start.** It is the tail of an uncatalogued 90-byte function at 0x007FA230, by shape most likely
+  std::__linear_insert<CThing**, CThing*, CThingCompare_BestForTargeting2>. It is a catalog fix for whoever owns the catalog splits.
+- **0x00C20720 CSoundEvent::CheckState** matches only with `default: _ReadWriteBarrier();`. That is an invented, code-less device, so B does not
+  land it, and the row stays blocked.
+- **0x00C724F0** matches on bytes but is held on its name. The SDK header engine/CSalOpenALVoice.h gives slot 19 as
+  ?GetBufferID@CSalOpenALVoice@@MAEHAAVCSalBuffer@@AAI@Z, and disassembly ties vtable 0x012BEE40 to CSalOpenALVoice (ctor 0x00C72600, called by
+  0x00C564C0 / 0x00C56810). That settles NF441's CSalOpenALVoice v CSalOpenAL3DVoice tie. B re-authors the row under that name.
+- **0x00C71E10 / 0x00C71E90 (EAXSet / EAXGet)** need add-only declarations in the SDK headers that A's NFB4 wave covers; B waits for the
+  R-NFB4 rulings.
