@@ -1935,3 +1935,5 @@ date	account	item	kind	status	note
 2026-12-08	A	BEH69 runs uBN uBB uCL	naming	done	agent finished; coordinator lands (RN69-1 / RN69-5 accepted)
 2026-12-08	A	PRIORITY beh69 and acctB_b12b / acctB_b12b2 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	done	BEH69 landed acctB_b12b and part of beh69; the rest moves to PRIORITY beh70; acctB_b12b2 (0x00F3C990) is a B row
 2026-12-08	A	engine/CGlobal_ToggleTimeDisplayScript.h engine/CExpression_PickpocketScript.h (new) ; engine/NCreatureMode*.h engine/CLevelScriptNoMasterBase.h (add-only)	header	released	BEH69 made no header change
+2026-12-08	A	Tier 1b round T1B2: the last 36 unlanded tier-1b rows (pending/2026-12-06_alloc_factories/BRIEF_T1B2.md, T1B2_ROWS.tsv)	author	claimed	agent T1B2 (none of the rows is in UNMATCHED_ROWS.tsv)
+2026-12-08	A	engine/NScript*.h engine/CQ_*.h engine/CQR_*.h engine/CV_*.h engine/CScript*.h engine/CHeroBoastsScript.h engine/CExpression_FollowScript.h engine/CAIStateGroup_OpinionReactionRoot.h engine/CWorld.h engine/CThing*.h	header	claimed	agent T1B2: add-only opt-ins
