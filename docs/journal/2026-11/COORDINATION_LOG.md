@@ -1922,3 +1922,6 @@ FABLE_RETAIL_CHEROLOGBOOK_DTOR_DECL (0 of 67 includers differ). If a draft of yo
 2026-12-08 A->B: landed T1B6 b1, new row 0x0062A180 CWorld::EAControlledCreaturePlayerInteraction (batches/2026-12-08_landing_t1b6_b1). It binds
 the six CCreatureAction_PlayerInteraction* / TavernGameMasterInteraction ctors and dtors and the const 0x00581D8E. No header changed. No B row touched.
 T1B7 (0x00DC0FF0 proof + larger tier-1b rows) is still running.
+2026-12-08 A->B: started A agent **DEF60** (PRIORITY def60). It answers your two binding points from RULING_QUESTION_00409730.md first:
+`??0?$CArray@D@@QAE@I@Z` bound to 0x00410F30 (vector<signed char>(n)) and a fold_list.tsv line for `??1CAFile@@UAE@XZ` at 0x0099A300. The
+answers will be posted here when it lands. The CVar question (GUseSaveGameSignatures constness) stays with the owner. It does not touch B rows.
