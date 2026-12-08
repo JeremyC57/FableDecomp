@@ -1,0 +1,6 @@
+OK   owner 00cdd2f0 00/cd/CLevelScriptNoMasterBase_CLevelScriptNoMasterBase_00cdd2f0.cpp members 00cdd310 implicit 00cdd2f0 00cdd310 (DEF ok) (objects: DEF checked)
+OK   owner 00ee90f0 00/ee/NScriptCGlobalDebugCycleThroughSpeechScript_CGlobal_DebugCycleThroughSpeechScript_00ee90f0.cpp members 00ee9480 implicit 00ee90f0 00ee9480 (DEF ok) (objects: DEF checked)
+s units: 299 checked, 3 failed, 2 unchecked (inline members, no --objdir), 488 implicit members (4 verified)
+FAIL owner 008feb97 00/8f/CAIStateGroupGoToBed_scalardeletingdestructor_008feb97
+FAIL owner 008ff271 00/8f/CAIStateGroupMinionSitOnSeatBase_scalardeletingdestruc
+FAIL owner 00981410 00/98/CAIStateGroupBase_AIActionInteractWith_00981410.cpp me

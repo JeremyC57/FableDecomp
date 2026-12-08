@@ -1,20 +1,30 @@
-// NScript::CGlobal_DebugCycleThroughSpeechScript::CGlobal_DebugCycleThroughSpeechScript(CGameScriptInterfaceBase& game) -- CScriptBase(), Game = &game, then the script vtable 0x012F54B4
+// NScript::CGlobal_DebugCycleThroughSpeechScript::CGlobal_DebugCycleThroughSpeechScript(CGameScriptInterfaceBase& game) -- CLevelScriptNoMasterBase(game)
+//   inlined (CScriptBase(), Game = &game at +0x40), then the script vtable 0x012F54B4
 // Leaf: ??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00EE90F0, 27 bytes, thiscall, `ret 4`; calls CScriptBase::CScriptBase 0x00CB8110.
-// Identity: CScriptInfoManager::RegisterScripts 00cd52d0 stores Alloc 00ee9450 at 00cd9ae3 with name "Global_DebugCycleThroughSpeech"; Alloc news + stores script vtable 012f54b4; PDB ?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@; out-of-line copy of the ctor the Alloc inlines: base CScriptBase ctor 0x00CB8110 on ecx, stores the script vtable, ret 4 = PDB arity; PDB ??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z; was CVtable_012f54b4::CVtable_012f54b4 (wave3/labels_alloc.tsv); PDB ??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z in FableWin.pdb.
-// Naming wave 35: was landed as the stand-in `??0CVtable_012f54b4@@QAE@PAX@Z` (00/ee/CVtable012f54b4_CVtable012f54b4_00ee90f0.cpp) on a CBase_00cb8110 base; same bytes.
-// Model: engine/CScriptBase.h; a global script has no master data (PDB ctor takes only the interface): Game +0x40.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00EE90F0, 27 bytes, thiscall, `ret 4`; calls CScriptBase::CScriptBase 0x00CB8110; unreferenced (every caller, the
+//   Alloc 0x00EE9450, inlines it): an /OPT:NOREF-kept COMDAT, as the base's 0x00CDD2F0.
+// Identity: FableWin.pdb ??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z (the Alloc's inlined constructor; Alloc
+//   ?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z, Ego_r + FableWin, bound,
+//   witness 0x00CD52D0 RegisterScripts, name "Global_DebugCycleThroughSpeech"). Naming wave 35 respelt it from ??0CVtable_012f54b4@@QAE@PAX@Z.
+// Re-port (agent BEH67, run uDC; BEH66 DEBT): was a row-local class on CScriptBase with Game +0x40 and a user-declared virtual destructor, whose vtable
+//   COMDAT named CScriptBase's RegisterMain / Init in its slots (vtnortti BAD). Now engine/CGlobal_DebugCycleThroughSpeechScript.h (: CLevelScriptNoMasterBase,
+//   FableWin) with its add-only opt-ins FABLE_RETAIL_CGLOBAL_DEBUGCYCLETHROUGHSPEECHSCRIPT_ALLOC (the constructor in the class, as 0x00EE9450 uses it) and
+//   FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE (the base constructor inline, retail calls CScriptBase directly); the destructor is implicit (FableWin).
+// Shape: the NF542 pick-any emitter, 0x00CDD2F0's form: a placement new under inline_depth(0) keeps the constructor out of line; the user-defined
+//   inline constructors are compiled with their own inlining (the base CScriptBase call is direct, as retail). Unlike uHV's implicit destructor
+//   (RN67-1) no define-first use is needed: a probe with one gives the same 27 bytes.
+// Fidelity: scaffolding, not retail (the emitter helper; the constructor is the graded body).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
-class CGameScriptInterfaceBase;
-namespace NScript {
-class CGlobal_DebugCycleThroughSpeechScript : public CScriptBase {
-public:
-    CGlobal_DebugCycleThroughSpeechScript(CGameScriptInterfaceBase& game);
-    virtual ~CGlobal_DebugCycleThroughSpeechScript();    // ??1CGlobal_DebugCycleThroughSpeechScript@NScript@@UAE@XZ
-    CGameScriptInterfaceBase* Game;         // +0x40
-};
-CGlobal_DebugCycleThroughSpeechScript::CGlobal_DebugCycleThroughSpeechScript(CGameScriptInterfaceBase& game) : Game(&game)
+#define FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE
+#define FABLE_RETAIL_CGLOBAL_DEBUGCYCLETHROUGHSPEECHSCRIPT_ALLOC
+#include "engine/CGlobal_DebugCycleThroughSpeechScript.h"
+#include <new>                                         // placement new (the scaffolding use below)
+
+namespace {
+#pragma inline_depth(0)
+void EmitDebugCycleThroughSpeechScriptConstructor(void* where, CGameScriptInterfaceBase& game)
 {
+    new (where) NScript::CGlobal_DebugCycleThroughSpeechScript(game);
 }
+#pragma inline_depth()
 }

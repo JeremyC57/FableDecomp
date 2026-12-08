@@ -1,0 +1,17 @@
+== 00ee90f0 (vtnortti, evidence only)
+??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f54b4
+00ee90f0.obj ??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@ retail 012f54b4 slots 5 BAD notes 0
+  0 OK 00ee9480 ??_ECGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00ee91c0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CLevelScriptNoMasterBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c2f50
+00ee90f0.obj ??_7CLevelScriptNoMasterBase@@6B@ retail 012c2f50 slots 5 BAD notes 0
+  0 OK 00cdd310 ??_ECLevelScriptNoMasterBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd590 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD
+== 00cdd310 (vtnortti, evidence only)
+??_7CLevelScriptNoMasterBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c2f50
+00cdd310.obj ??_7CLevelScriptNoMasterBase@@6B@ retail 012c2f50 slots 5 BAD notes 0
+  0 OK 00cdd310 ??_ECLevelScriptNoMasterBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd590 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD
+Both RETAIL_LONGER notes are adjacent no-RTTI vftables, bound in reloc_bindings at the next dword: ??_7?$CSpawnedFunc@VCGlobal_DebugCycleThroughSpeechScript@NScript@@@@6B@ 012f54c8 and ??_7CQ_SunnyvaleMasterScript@NScript@@6B@ 012c2f64. Every modelled slot is OK.

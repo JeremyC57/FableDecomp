@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00cdd310   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ee90f0   RELOCATION_MATCH PASS   CGlobal_DebugCycleThroughSpeechScript
+00ee9480   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00cdd310 RELOCATION_MATCH CLevelScriptNoMasterBase::??_GCLevelScriptNoMasterBase@@UAEPAXI@Z
+  00ee90f0 RELOCATION_MATCH NScript::CGlobal_DebugCycleThroughSpeechScript::??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00ee9480 RELOCATION_MATCH NScript::CGlobal_DebugCycleThroughSpeechScript::??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z

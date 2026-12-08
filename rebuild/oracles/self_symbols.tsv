@@ -29505,3 +29505,6 @@ address	symbol	status	leaf_given
 005b406d	?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	?SetThingAsWearingSelectedClothes@CTCInventoryClothing_Retail@@QAEXPAVCThing@@@Z
 00593ee9	??1?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ	RELOCATION_MATCH	??1?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ	new row (no HEAD self); strict RELOCATION_MATCH PASS
 00593a08	??1?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ	RELOCATION_MATCH	??1?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@XZ	new row (no HEAD self); strict RELOCATION_MATCH PASS
+00cdd310	??_GCLevelScriptNoMasterBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCLevelScriptNoMasterBase@@UAEPAXI@Z
+00ee90f0	??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00ee9480	??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z

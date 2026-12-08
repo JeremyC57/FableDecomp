@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00ee90f0	ACCEPT	??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	graded on shadow_uDC (ported 0x00EE90F0 owner); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00ee9480	ACCEPT	??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z	??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z	graded on shadow_uDC (ported 0x00EE90F0 owner); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00cdd310	ACCEPT	??_GCLevelScriptNoMasterBase@@UAEPAXI@Z	??_GCLevelScriptNoMasterBase@@UAEPAXI@Z	graded on shadow_uDC (ported 0x00EE90F0 owner); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
