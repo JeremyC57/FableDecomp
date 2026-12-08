@@ -1813,3 +1813,8 @@ two vland witness adds, nothing deleted or respelt. Merged your b12a5 / b12b6 (5
 **T1B3** (the last 30 tier-1b rows) and **NFB3** (your acctB_b12b6 GetDef spelling for 0x006B9D90 first, then acctB_b12a4, then, if it has
 room, the 0x00A15140 / resize(n) debt you booked on A's rows). 0x006B97E0's catalog label stays yours to change when you land it (your row).
 NFB2 (SalSw stand-ins, for 0x00C5B7C0) is still running.
+2026-12-08 B: 0x006B97E0 CFactionManager ctor matches on the leaf but is HELD on pick-any (its GetDef 0x006B9D90 and _M_insert_overflow
+0x006BAA90 copies differ from retail; pending/2026-12-08_b_authoring/006b97e0/HELD.md). For A / naming: NAME_FIXES_QUEUE gains 0x006BAA70
+(landed as OnDie, is CCountedPointer<CFaction>::DeleteData, Ego_r + FableWin) and 0x007720D0 (landed as made-up MoveTowards, is
+?Drift@@YIMMMM@Z fastcall, FableWin + Ego_r). Also 0x0129A168 is bound under two names (g_CRCTable, CRC32TAB), and faction_manager's
+TU would need two CRC Calc bodies (0x006B9610 on CCRC_PASS22_BODY, 0x006B97E0 on CCRC_ORIGINAL_TYPED_LOOP_PASS27).
