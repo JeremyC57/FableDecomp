@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00582944   RELOCATION_MATCH PASS   OnCreate
+
+WINS: 1
+  00582944 RELOCATION_MATCH CTCInventory::?OnCreate@CTCInventory@@UAEXXZ
+EXIT 0

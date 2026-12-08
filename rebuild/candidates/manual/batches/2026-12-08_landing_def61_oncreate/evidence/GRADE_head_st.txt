@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00582944   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00582944   HEADER_POLICY    -      OnCreate
+
+WINS: 0
+EXIT 0

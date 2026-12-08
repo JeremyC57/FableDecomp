@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	note
+00582944	?OnCreate@CTCInventory@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCInventory@@UAEXXZ	unchanged self; run oncreate (D60-6) port onto the shared headers

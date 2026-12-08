@@ -1,0 +1,5 @@
+- screen (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def61c/oncreate): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+- holds: claim DEF61o done; no T3 line, live lock or open claim names any of the 1 rows
+- results: RESULTS.tsv has one header and one line per row (1)
+- stale: orig/ equals HEAD (2 files); head/payload.json equals a fresh payload for all 1 rows
+- stale: HEAD graded into headwd/ and pk_all run on all 1 HEAD objects (pk_head_<addr>.tsv)

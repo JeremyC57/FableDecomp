@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+delete	?OnCreate@CTCInventoryBase@@QAEXXZ	005c0121	00582944	oncreate run: row 0x00582944 now calls NInventory::CTCInventoryBase::OnCreate through engine/NInventory_CTCInventoryBase.h by its PDB spelling, whose (symbol, target) line already exists; the local stand-in spelling is no longer emitted
+delete	?SetPDef@CTCInventoryBase@@QAEXJ@Z	005bdb4d	00582944	oncreate run: as above for the protected NInventory::CTCInventoryBase::SetPDef(long) (PDB spelling already bound)

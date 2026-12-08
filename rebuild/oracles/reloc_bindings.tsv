@@ -31767,8 +31767,6 @@ __wcsicmp	00f3fb84	00599e3f
 ?ResetExperienceSpendValues@CTCInventoryExperience@@QAEXXZ	0056f03d	00574576
 ?ModifyTrainableStatLevel@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@J@Z	006d6810	0057770a
 ?UpgradeTrainableStat@CTCHeroExperience@@QAEXW4EHeroTrainableStatType@@@Z	006d8980	0057770a
-?OnCreate@CTCInventoryBase@@QAEXXZ	005c0121	00582944
-?SetPDef@CTCInventoryBase@@QAEXJ@Z	005bdb4d	00582944
 ?DeactivateAllEditBoxes@CFrontEndManager@NUISystem@@QAEXPAVCComponent@2@@Z	005952d8	005952d8
 ?push_back@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXABQAVCComponent@NUISystem@@@Z	0059b61c	00596763
 ?_M_pop_back_aux@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXXZ	0059ad35	0059aee5

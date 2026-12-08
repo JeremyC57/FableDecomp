@@ -1,0 +1,2 @@
+address	from	to	why
+005c0121	split_fixable	agree_pdb	the stand-in ?OnCreate@CTCInventoryBase@@QAEXXZ binding (witness 0x00582944) is deleted; the remaining binding is the PDB spelling ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ
