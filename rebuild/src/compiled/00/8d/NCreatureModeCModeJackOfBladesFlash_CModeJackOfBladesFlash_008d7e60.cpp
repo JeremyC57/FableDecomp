@@ -1,119 +1,53 @@
-// NCreatureMode::CModeJackOfBladesFlash::CModeJackOfBladesFlash(CThing*) -- CModeStandBase(thing), the "JACK_OF_BLADES_FLASH" group filter, empty target / emitter / spot-light pointers, PCreature = the owner
-// Leaf: ??0CModeJackOfBladesFlash
-// Naming (agent BEH standbase run, 2026-12-06; T3 nf314): the row-local model now spells CModeStandBase::CModeStandBase(CThing&) 0x00861E00 = ??0CModeStandBase@@QAE@AAVCThing@@@Z, as both PDB name sets do (was the `CThing*` / global-namespace spelling; NAME_FIXES). Rename only: the object equals HEAD's under that map.
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x008D7E60, 174 bytes (`ret 4`). Vtable 0x012857A8 (NCreatureMode::CModeJackOfBladesFlash).
-// Callees: CModeStandBase::CModeStandBase(CThing*) 0x00861E00; CCharString(const char*, long) 0x0099EBF0,
-// CCharString() 0x0099E4B0, operator= 0x0099EFB0, ~CCharString 0x0099EAE0; CRC 0x004014A0;
-// CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10.
-// Layout (PDB 0x98, matches retail): Timer +0x68, BurnCounter +0x6c (both left for OnActivate), Filter +0x70,
-// PCreature +0x7c, PTarget +0x80 (CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8), PEmitter +0x88,
-// PSpotLight +0x90 (CIntelligentPointer<CThing>, vtable 0x01238C6C).
-// Shape: the thing argument is held in ebx from entry; PCreature is stored after every member is built, so it
-// is a ctor-body assignment, not an initialiser.
-class CThing;
-class CThingCreatureBase;
-class CBaseObject;
-
-class CCharStringData { public:
-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
-    unsigned long m_length;                // +4  (StringLength)
-};
-
-class CCharString { public:
-    CCharStringData* m_pData;
-    CCharString();                         // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                        // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pData; }
-};
-
-class CCRC {
-public:
-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
-};   // 0x004014A0: CRC
-
-class CAnimFilterOfGroup { public:                // vtable 0x01267568
-    virtual void v00();
-    CCharString   Group;                   // +4
-    unsigned long GroupCRC;                // +8
-    CAnimFilterOfGroup(const CCharString& group)
-        : Group()
-    {
-        Group = group;
-        GroupCRC = CCRC::Calc(0, group.GetPString(), group.GetLength());
-    }
-};
-
-struct CBaseIntelligentPointer {           // 8 bytes: vptr + the pointed-to item
-    virtual void v00();
-    CBaseObject* PItem;                    // +4
-    CBaseIntelligentPointer();             // 0x00A01B10
-    void SetPItem(void* item);             // 0x00A01B90
-};
-
-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointerThing() { }
-    CIntelligentPointerThing(CThing* item) { SetPItem(item); }
-};
-
-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
-    virtual void v00();
-    CIntelligentPointerCreature() { }
-};
-
-template <class T> struct CAllocator {     // STLport allocator<T>: empty
-    CAllocator() { }
-};
-template <class T> struct CAllocProxy : CAllocator<T> {    // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
-    T* m_data;
-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
-};
-template <class T> struct CVectorBase {    // STLport _Vector_base<T, allocator<T> >
-    T*             _M_start;
-    T*             _M_finish;
-    CAllocProxy<T> _M_end_of_storage;
-    CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) { }
-};
-template <class T> struct CVector : CVectorBase<T> {   // STLport vector<T> (12 bytes)
-    CVector() : CVectorBase<T>(CAllocator<T>()) { }
-};
-
-#include "engine/C3DVector.h"
-
-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
-    virtual void v00();
-    unsigned char _body[0x64];
-    CModeStandBase(CThing& thing);         // 0x00861E00
-};
-
-template <class T> class CDefPointer { public:    // 4 bytes: the def object (add-ref'd by its owner)
-    T* Object;
-    CDefPointer() : Object(0) { }
-};
-
+// NCreatureMode::CModeJackOfBladesFlash::CModeJackOfBladesFlash(CThing& thing) -- the CModeStandBase base constructor with the owner, this mode's vtable,
+//   the CAnimFilterOfGroup member Filter (+0x70) built from "JACK_OF_BLADES_FLASH", the three empty intelligent pointers PTarget / PEmitter / PSpotLight,
+//   then PCreature = the owner (Timer / BurnCounter are left for OnActivate)
+// Leaf: ??0CModeJackOfBladesFlash@NCreatureMode@@QAE@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008D7E60, 174 bytes, thiscall, `ret 4`. Vtable 0x012857A8 (RTTI .?AVCModeJackOfBladesFlash@NCreatureMode@@).
+// Retail bytes:  push ebx ; mov ebx,[esp+8] ; push esi ; push edi ; push ebx ; mov esi,ecx ; call CModeStandBase::CModeStandBase ; push -1 ; push offset
+//   "JACK_OF_BLADES_FLASH" ; lea ecx,[esp+18h] ; mov dword ptr [esi],offset `vftable' ; call CCharString::CCharString(const char*, long) ; lea edi,[esi+74h] ;
+//   mov ecx,edi ; mov dword ptr [esi+70h],offset CAnimFilterOfGroup::`vftable' ; call CCharString::CCharString() ; ... operator= ; Calc ; mov [esi+78h],eax ;
+//   ~CCharString ; then three times: lea edi,[esi+80h/88h/90h] ; mov ecx,edi ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov dword ptr [edi],
+//   offset CIntelligentPointer<..>::`vftable' ; pop edi ; mov [esi+7Ch],ebx ; mov eax,esi ; pop esi ; pop ebx ; ret 4
+// Identity: Ego_r.pdb 0x008191C0 + FableWin.pdb 0x02849430 ??0CModeJackOfBladesFlash@NCreatureMode@@QAE@AAVCThing@@@Z (user-declared public ctor taking
+//   CThing&); callers NCreatureMode::CModeJackOfBladesFlash::Alloc 0x0073A2E0 and CCreatureAction_JackFlash::FinishAction 0x008C0C00.
+// Respell (agent BEH65, run uJF): was ??0CModeJackOfBladesFlash@NCreatureMode@@QAE@PAVCThing@@@Z (CThing*) on row-local CModeStandBase / CCharString /
+//   CAnimFilterOfGroup / CIntelligentPointer models; now the shared engine/NCreatureMode_CModeJackOfBladesFlash.h (Ego_r layout, sizeof 0x98) through its
+//   add-only opt-in FABLE_RETAIL_CMODEJACKOFBLADESFLASH_UNIT, over engine/CModeStandBase.h (??0CModeStandBase@@QAE@AAVCThing@@@Z 0x00861E00),
+//   engine/CAnimFilterOfGroup.h (inline ctor) and engine/CIntelligentPointer.h, the BEH64 uCG modeunits form (0x0073FCE0).
+// Vtable model: the typed CModeBase view (FABLE_RETAIL_CMODEBASE_VIRTUALS) with CModeStandBase's overrides (PASS22_VTABLE AnimUpdate / GetMovementSpeed /
+//   IsAllowingPlayerSpecialMovementMoves) and the class's own GetType / FrameUpdate (existing JACK_FLASH_FRAME_PASS29 opt-in) / GetAnimFilter / OnActivate /
+//   OnDeactivate and the implicit destructor (retail 0x008E3720, called by the slot-0 ??_G 0x008E3700; this object's ??1 COMDAT matches it), so ??_7CModeJackOfBladesFlash@NCreatureMode@@6B@ has
+//   retail's 12 slots.
+// Shape: PCreature is a ctor-body assignment (stored after every member is built, from ebx).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_JACK_FLASH_FRAME_PASS29
+#define FABLE_RETAIL_CMODEJACKOFBLADESFLASH_UNIT
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CAnimFilterOfGroup.h"
+#include "engine/CModeStandBase.h"
+#include "engine/NCreatureMode_CModeJackOfBladesFlash.h"
 namespace NCreatureMode {
-
-class CModeJackOfBladesFlash : public CModeStandBase { public:   // vtable 0x012857A8
-    long                         Timer;        // +0x68
-    long                         BurnCounter;  // +0x6c
-    CAnimFilterOfGroup           Filter;       // +0x70
-    CThingCreatureBase*          PCreature;    // +0x7c
-    CIntelligentPointerCreature  PTarget;      // +0x80
-    CIntelligentPointerThing     PEmitter;     // +0x88
-    CIntelligentPointerThing     PSpotLight;   // +0x90
-    virtual void v00();
-    CModeJackOfBladesFlash(CThing* thing);
-};
-
-CModeJackOfBladesFlash::CModeJackOfBladesFlash(CThing* thing)
-    : CModeStandBase(*thing)
-    , Filter("JACK_OF_BLADES_FLASH")
+CModeJackOfBladesFlash::CModeJackOfBladesFlash(CThing& thing)
+    : CModeStandBase(thing), Filter("JACK_OF_BLADES_FLASH")
 {
-    PCreature = (CThingCreatureBase*)thing;
+    PCreature = (CThingCreatureBase*)&thing;
 }
-
 }

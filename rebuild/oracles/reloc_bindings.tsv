@@ -3121,7 +3121,7 @@ __CxxThrowException@8	00bfeb84	0081e960
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	008c0730
 ??_7CCombatAction_StrikeResponseJackOfBladesIntoRush@@6B@	012808ec	008c2530
 ??_7CCreatureAction_BriarRoseConcentrateOutof@@6B@	01280bb4	008c2cb0
-?Destroy_008c2d70@@YIXPAX@Z	008c2d70	008c3260
+?DeleteData@?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@SIXPAX@Z	008c2d70	008c3260
 ??_7CModeBriarRoseTeleportIntangible@NCreatureMode@@6B@	0128026c	008c3700
 ??_7CCreatureAction_JackGetUp@@6B@	0128039c	008c3be0
 ??_7CCombatAction_WillForcePushInto@@6B@	012804fc	008c3c80
@@ -33719,7 +33719,7 @@ _time	00bfed22	008405f0
 ?FindThingsInRoughArea@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_HasTC@@VCThingFilter_In2DRange@@@@AAV?$list@PAVCThingCreatureBase@@@std@@@Z	0091a750	0091a9b0
 ?NewCreatureInteraction@CThingCreatureBase@@QAEXW4ECreatureInteractionType@@@Z	00662970	0091a9b0
 ?RemoveFromCreatureInteraction@CThingCreatureBase@@QAEXXZ	006629b0	0091a9b0
-?AIAction_DoNothing@CAIStateGroup_MinionLeaveRegion_Adapter@@QAEJXZ	0097e200	0091e4b0
+?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	0097e200	0091e4b0
 ?GetAllRegionNodes@CThingSearchToolsMethods@@QAEXABUCThingFilter_IsRegionNode@@PAUThingVector@@@Z	0091e660	0091e4b0
 ?Drink@CAIStateGroup_BanditSitRoundCampfire@@AAE_NXZ	0093a8c0	0093ad70
 ?Eat@CAIStateGroup_BanditSitRoundCampfire@@AAE_NXZ	0093a5c0	0093ad70
@@ -33971,9 +33971,9 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z	00868220	008676a0
 ??0CModeScreamerSuperAttack@NCreatureMode@@QAE@AAVCThing@@ABV2@@Z	008ac3f0	008a08a0
 ??_7CModeScripted@NCreatureMode@@6B@	01267670	008a1a10
-??0?$CCountedPointer@UCModeJackOfBladesFlash@@@@QAE@PAUCModeJackOfBladesFlash@@@Z	008c3260	008c0c00
-??0CModeJackOfBladesFlash@@QAE@PAVCThing@@@Z	008d7e60	008c0c00
-?SetTarget@CModeJackOfBladesFlash@@QAEXPAVCThing@@@Z	008d7320	008c0c00
+??0?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@QAE@PAVCModeJackOfBladesFlash@NCreatureMode@@@Z	008c3260	008c0c00
+??0CModeJackOfBladesFlash@NCreatureMode@@QAE@AAVCThing@@@Z	008d7e60	008c0c00
+?SetTarget@CModeJackOfBladesFlash@NCreatureMode@@QAEXAAVCThingCreatureBase@@@Z	008d7320	008c0c00
 ??$GetAllLeafThings@VCThingObject@@V?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@VCThingFilter_HasTC@@@CThingSearchTools@@QBEXABVCThingFilter_HasTC@@AAV?$vector@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z	0077ec20	0077d5b0
 ??0CNavConnectorNode@@QAE@PBVCANavQuadTreeNode@@0@Z	00a78a90	00a793d0
 ?DeleteData@?$CCountedPointer@VCNavConnectorNode@@@@SIXPAX@Z	00a82fa0	00a793d0
@@ -41944,3 +41944,10 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ	008eacb0	00744040
 ?GetAnimPrefix@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ	007440e0	00744040
 ?GetEffectName@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ	00744110	00744040
+?OnActivate@CModeJackOfBladesFlash@NCreatureMode@@UAEXXZ	008d7f10	008d7e60
+?FrameUpdate@CModeJackOfBladesFlash@NCreatureMode@@UAEXXZ	008dec80	008d7e60
+?OnDeactivate@CModeJackOfBladesFlash@NCreatureMode@@UAEXXZ	008df310	008d7e60
+?GetType@CModeJackOfBladesFlash@NCreatureMode@@UBEKXZ	008e36e0	008d7e60
+?GetAnimFilter@CModeJackOfBladesFlash@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	008e36f0	008d7e60
+?IsRunnable@CAIStateGroup_MinionLeaveRegion@@MAE_NXZ	0091e4a0	00900d9e
+?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ	0091e4b0	00900d9e

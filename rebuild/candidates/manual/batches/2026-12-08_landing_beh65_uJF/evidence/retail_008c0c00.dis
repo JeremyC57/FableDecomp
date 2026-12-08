@@ -1,0 +1,93 @@
+8c0c00:	sub    esp,0xc
+8c0c03:	push   ebx
+8c0c04:	push   ebp
+8c0c05:	push   esi
+8c0c06:	push   edi
+8c0c07:	mov    edi,ecx
+8c0c09:	lea    esi,[edi+0xa8]
+8c0c0f:	mov    ecx,esi
+8c0c11:	mov    DWORD PTR [esp+0x10],edi
+8c0c15:	call   0xa01b50
+8c0c1a:	test   BYTE PTR [eax+0x6c],0x8
+8c0c1e:	je     0x8c0cff
+8c0c24:	mov    ecx,esi
+8c0c26:	call   0xa01b50
+8c0c2b:	add    edi,0x8
+8c0c2e:	mov    ecx,edi
+8c0c30:	mov    ebx,eax
+8c0c32:	call   0xa01b50
+8c0c37:	test   DWORD PTR [eax+0x24],0x20000
+8c0c3e:	je     0x8c0c6a
+8c0c40:	lea    esi,[eax+0x44]
+8c0c43:	lea    eax,[esp+0x14]
+8c0c47:	push   eax
+8c0c48:	mov    ecx,esi
+8c0c4a:	mov    DWORD PTR [esp+0x18],0x31
+8c0c52:	call   0x40f020
+8c0c57:	mov    esi,DWORD PTR [esi+0x4]
+8c0c5a:	cmp    eax,esi
+8c0c5c:	je     0x8c0c63
+8c0c5e:	cmp    DWORD PTR [eax],0x31
+8c0c61:	jle    0x8c0c65
+8c0c63:	mov    eax,esi
+8c0c65:	mov    ebp,DWORD PTR [eax+0x4]
+8c0c68:	jmp    0x8c0c6e
+8c0c6a:	mov    ebp,DWORD PTR [esp+0x14]
+8c0c6e:	push   0x98
+8c0c73:	call   0xbfea1a
+8c0c78:	mov    esi,eax
+8c0c7a:	add    esp,0x4
+8c0c7d:	test   esi,esi
+8c0c7f:	je     0x8c0c92
+8c0c81:	mov    ecx,edi
+8c0c83:	call   0xa01b50
+8c0c88:	push   eax
+8c0c89:	mov    ecx,esi
+8c0c8b:	call   0x8d7e60
+8c0c90:	jmp    0x8c0c94
+8c0c92:	xor    eax,eax
+8c0c94:	push   eax
+8c0c95:	lea    ecx,[esp+0x18]
+8c0c99:	call   0x8c3260
+8c0c9e:	mov    esi,DWORD PTR [esp+0x14]
+8c0ca2:	push   ebx
+8c0ca3:	mov    ecx,esi
+8c0ca5:	call   0x8d7320
+8c0caa:	sub    esp,0x8
+8c0cad:	mov    eax,esp
+8c0caf:	mov    DWORD PTR [eax],esi
+8c0cb1:	mov    esi,DWORD PTR [esp+0x20]
+8c0cb5:	test   esi,esi
+8c0cb7:	mov    DWORD PTR [eax+0x4],esi
+8c0cba:	je     0x8c0cbe
+8c0cbc:	inc    DWORD PTR [esi]
+8c0cbe:	mov    ecx,ebp
+8c0cc0:	call   0x73acc0
+8c0cc5:	mov    ecx,edi
+8c0cc7:	call   0xa01b50
+8c0ccc:	cmp    BYTE PTR [eax+0x10],0x1
+8c0cd0:	jne    0x8c0ce4
+8c0cd2:	mov    ecx,edi
+8c0cd4:	call   0xa01b50
+8c0cd9:	push   0x0
+8c0cdb:	push   0x1
+8c0cdd:	mov    ecx,eax
+8c0cdf:	call   0x833a10
+8c0ce4:	test   esi,esi
+8c0ce6:	je     0x8c0cfb
+8c0ce8:	dec    DWORD PTR [esi]
+8c0cea:	jne    0x8c0cfb
+8c0cec:	mov    ecx,DWORD PTR [esi+0x8]
+8c0cef:	call   DWORD PTR [esi+0x4]
+8c0cf2:	push   esi
+8c0cf3:	call   0xbfe9bc
+8c0cf8:	add    esp,0x4
+8c0cfb:	mov    edi,DWORD PTR [esp+0x10]
+8c0cff:	mov    ecx,edi
+8c0d01:	call   0x859a20
+8c0d06:	pop    edi
+8c0d07:	pop    esi
+8c0d08:	pop    ebp
+8c0d09:	pop    ebx
+8c0d0a:	add    esp,0xc
+8c0d0d:	ret

@@ -14304,3 +14304,8 @@ PRIORITY beh65	0x007441A0	made-up ??_GCFilteredEventContainer_007441a0@@QAEPAXI@
 PRIORITY beh65	0x00743D40	??1CModeHoverBase@NCreatureMode@@QAE@XZ -> UAE (FableWin, virtual); the uHN / nWA ??_G copies call the PDB spelling	agent BEH64 2026-12-08
 PRIORITY beh65	0x00739DB0	catalog label CAnimFilterNamed_00739db0::~CAnimFilterNamed_00739db0 (stand-in); 0x0073FD80 now binds it as ??1CAnimFilterOfGroup@@UAE@XZ: check the PDB sets and relabel / respell	coordinator 2026-12-08 (landing_beh64_uCG)
 PRIORITY beh65	0x00743DB0	retail's out-of-line CModeWalkInAllDirections ctor: no manifest or catalog row; add the row (a third caller of 0x008EAC40)	agent BEH64 2026-12-08 (HELD)
+PRIORITY beh66	0x008E3700	made-up free self ?CModeJackOfBladesFlash_scalar_deleting_destructor@@ -> ??_GCModeJackOfBladesFlash@NCreatureMode@@UAEPAXI@Z (slot 0 of 0x012857A8); uJF's ctor object emits it EQ, so a thin row	agent BEH65 2026-12-08
+PRIORITY beh66	0x008E3720	??1CModeJackOfBladesFlash@NCreatureMode@@UAE@XZ (FableWin, one PDB; the implicit dtor, called by 0x008E3700): no row or binding yet	agent BEH65 2026-12-08
+PRIORITY beh66	0x00900DC2	made-up free self ?CAIStateGroup_MinionLeaveRegion_ScalarDeletingDestructor@@ -> ??_GCAIStateGroup_MinionLeaveRegion@@UAEPAXI@Z (slot 0 of 0x0128A380); nMR's object emits it EQ, so a thin row	agent BEH65 2026-12-08
+PRIORITY beh66	0x0091E660	the binding ?GetAllRegionNodes@CThingSearchToolsMethods@@ is a made-up class (catalog label CThingSearchTools::GetAllThings): respell to the PDB template spelling with its binders	agent BEH65 2026-12-08
+PRIORITY beh66	0x0091E4B0	DEBT: ExitPosition() reads the header's three ExitPoint floats as a C3DVector; re-port with the PDB member type (landing_beh65_uMR)	agent BEH65 + coordinator 2026-12-08

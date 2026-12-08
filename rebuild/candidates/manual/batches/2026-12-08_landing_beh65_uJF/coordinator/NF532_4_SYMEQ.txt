@@ -1,0 +1,10 @@
+# coordinator: symeq (relocations included) of uJF's gained pick-any copies (NF532-4) against landed objects compiled at HEAD
+== ??_GCAnimFilterBase@@UAEPAXI@Z
+2bac4ed7ec7e insns=11 008d7e60.obj
+2bac4ed7ec7e insns=11 0073fc10.obj
+== ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+03ac7e9d4ed9 insns=11 008d7e60.obj
+03ac7e9d4ed9 insns=11 008d7320.obj
+03ac7e9d4ed9 insns=11 008d7430.obj
+03ac7e9d4ed9 insns=11 008d73e0.obj
+# ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ: EQ_AMBIG, EQ at both bound addresses (0x004B6830, 0x006C4CE0)

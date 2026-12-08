@@ -1,0 +1,2 @@
+address	symbol	debt	re-port
+0091e4b0	?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ	the row-local view CMinionLeaveRegionView::ExitPosition() reads the header ExitPoint_X/_Y/_Z floats (+0x14) as a C3DVector: engine/CAIStateGroup_MinionLeaveRegion.h models Ego_r's C3DVector ExitPoint as three floats (R59-1 form; no header declaration added)	re-port: once the header types ExitPoint as C3DVector, pass ExitPoint directly and drop ExitPosition()

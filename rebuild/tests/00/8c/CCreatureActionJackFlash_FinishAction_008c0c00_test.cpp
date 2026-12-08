@@ -3,7 +3,7 @@
 #include <cstdio>
 class CThing;
 static int g_modes = 0;
-struct CMode { CThing* owner; CThing* target; int refs; CMode(CThing* o) : owner(o), target(0), refs(0) { ++g_modes; } ~CMode() { --g_modes; } void SetTarget(CThing* t) { target = t; } };
+struct CMode { CThing* owner; CThing* target; int refs; CMode(CThing& o) : owner(&o), target(0), refs(0) { ++g_modes; } ~CMode() { --g_modes; } void SetTarget(CThing& t) { target = &t; } };
 struct CModePtr {
     CMode* object;
     CModePtr(CMode* m) : object(m) { if (object) ++object->refs; }
@@ -25,8 +25,8 @@ struct CAction {
         if (PTarget.GetPItem()->flags & 8) {
             CThing* target = PTarget.GetPItem();
             CModes* modes; PCreature.GetPItem()->GetModes(&modes);
-            CModePtr mode(new CMode(PCreature.GetPItem()));
-            mode->SetTarget(target);
+            CModePtr mode(new CMode(*PCreature.GetPItem()));
+            mode->SetTarget(*target);
             modes->AddMode(mode);
             if (PCreature.GetPItem()->type == 1) { CThing* creature = PCreature.GetPItem(); creature->SetSuspendAnimation(true, 0); }
         }

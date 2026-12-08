@@ -1,0 +1,2 @@
+008d7320	NCreatureMode::CModeJackOfBladesFlash	SetTarget
+008c3260	CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>	CCountedPointer

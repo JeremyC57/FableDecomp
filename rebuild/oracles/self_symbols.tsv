@@ -14661,7 +14661,7 @@ address	symbol	status	leaf_given
 008c2cb0	??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@PAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	??0CCreatureAction_BriarRoseConcentrateOutof@
 008c2ed0	??$remove_copy_if@PAVC3DVector@@PAV1@UCIsOutsideRadius@@@std@@YIPAVC3DVector@@PAV1@00UCIsOutsideRadius@@@Z	MATCH	remove_copy_if
 008c2f70	??$__find_if@PAVC3DVector@@UCIsOutsideRadius@@@std@@YIPAVC3DVector@@PAV1@0UCIsOutsideRadius@@ABUrandom_access_iterator_tag@0@@Z	MATCH	??$__find_if@
-008c3260	??0CCountedPointer_008c2d70@@QAE@PAX@Z	RELOCATION_MATCH	??0CCountedPointer_008c2d70@
+008c3260	??0?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@QAE@PAVCModeJackOfBladesFlash@NCreatureMode@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@QAE@PAVCModeJackOfBladesFlash@NCreatureMode@@@Z
 008c34a0	??$remove_if@PAVC3DVector@@UCIsOutsideRadius@@@std@@YIPAVC3DVector@@PAV1@0UCIsOutsideRadius@@@Z	RELOCATION_MATCH	??$remove_if@
 008c35d0	??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@PAVCThing@@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CModeBriarRoseTeleportInvulnerable
 008c36a0	?Get@T@@QAE_NXZ	MATCH	vfunc_11
@@ -15119,7 +15119,7 @@ address	symbol	status	leaf_given
 008d6f20	?AnimUpdate@CModeRockTrollVulnerable@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	RELOCATION_MATCH	AnimUpdate
 008d6ff0	?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	RELOCATION_MATCH	?AnimUpdate@CModeDragonHover@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
 008d7270	?OnActivate@CModeOutOfActionBase@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnActivate
-008d7320	?AssignTarget_008d7320@CClass_008d7320@@QAEXPAVCBaseObject@@@Z	RELOCATION_MATCH	SetTarget
+008d7320	?SetTarget@CModeJackOfBladesFlash@NCreatureMode@@QAEXAAVCThingCreatureBase@@@Z	RELOCATION_MATCH	?SetTarget@CModeJackOfBladesFlash@NCreatureMode@@QAEXAAVCThingCreatureBase@@@Z
 008d7430	?SetTarget@CModeScorpionKingTailPlunge@NCreatureMode@@QAEXAAVCThingCreatureBase@@@Z	RELOCATION_MATCH	SetTarget
 008d74b0	?OnActivate@CModeDragonLanded@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnActivate
 008d7510	?OnActivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	OnActivate
@@ -15134,7 +15134,7 @@ address	symbol	status	leaf_given
 008d7cd0	??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeSleepBed
 008d7d60	??0CModeCreatureIsProjectile@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCreatureIsProjectile@
 008d7de0	??0CModeRockTrollVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	CModeRockTrollVulnerable
-008d7e60	??0CModeJackOfBladesFlash@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeJackOfBladesFlash
+008d7e60	??0CModeJackOfBladesFlash@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeJackOfBladesFlash@NCreatureMode@@QAE@AAVCThing@@@Z
 008d8120	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z
 008d81f0	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z
 008d82b0	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	CModeScorpionKingExhausted
@@ -16315,7 +16315,7 @@ address	symbol	status	leaf_given
 0091dd30	?IsRunnable@CAIStateGroup_EnemyCreatureBase@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
 0091e480	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	RELOCATION_MATCH	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ
 0091e4a0	?IsRunnable@CAIStateGroup_MinionLeaveRegion@@MAE_NXZ	MATCH	?IsRunnable@CAIStateGroup_MinionLeaveRegion@@MAE_NXZ
-0091e4b0	?Update@CAIStateGroup_MinionLeaveRegion_Adapter@@QAEXXZ	RELOCATION_MATCH	Update
+0091e4b0	?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ
 0091e660	??$GetAllThings@VCThing@@U?$CResultVector@PAVCThing@@@@UCThingFilter_HasEitherTC@@@CThingSearchToolsMethods@@QAEXABUCThingFilter_HasEitherTC@@AAU?$CResultVector@PAVCThing@@@@@Z	RELOCATION_MATCH	GetAllThings
 0091e700	?IsRunnable@CAIStateGroup_MinionMotherConsoleChild@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
 0091e750	?Update@CAIStateGroup_MinionMotherConsoleChild@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionMotherConsoleChild@@UAEXXZ
@@ -29493,3 +29493,6 @@ address	symbol	status	leaf_given
 0054db10	??_GCActionParamString@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamString@NUISystem@@UAEPAXI@Z
 0055b040	?GetDataFromDef@CClickable@NUISystem@@QAEXXZ	RELOCATION_MATCH	?GetDataFromDef@CClickable@NUISystem@@QAEXXZ
 0041c88f	??_GCActionParam@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParam@NUISystem@@UAEPAXI@Z
+008c0c00	?FinishAction@CCreatureAction_JackFlash@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_JackFlash@@UAEXXZ
+0073a2e0	?Alloc@CModeJackOfBladesFlash@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeJackOfBladesFlash@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+00900d9e	?Alloc@CAIStateGroup_MinionLeaveRegion@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionLeaveRegion@@SIPAVCAIStateGroupBase@@XZ

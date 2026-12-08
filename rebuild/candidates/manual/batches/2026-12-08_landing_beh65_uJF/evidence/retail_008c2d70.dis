@@ -1,0 +1,5 @@
+8c2d70:	test   ecx,ecx
+8c2d72:	je     0x8c2d7a
+8c2d74:	mov    eax,DWORD PTR [ecx]
+8c2d76:	push   0x1
+8c2d78:	.byte 0xff

@@ -1,0 +1,16 @@
+900d9e:	push   esi
+900d9f:	push   0x20
+900da1:	call   0xbfea1a
+900da6:	mov    esi,eax
+900da8:	test   esi,esi
+900daa:	pop    ecx
+900dab:	je     0x900dbe
+900dad:	mov    ecx,esi
+900daf:	call   0x8fd255
+900db4:	mov    DWORD PTR [esi],0x128a380
+900dba:	mov    eax,esi
+900dbc:	pop    esi
+900dbd:	ret
+900dbe:	xor    eax,eax
+900dc0:	pop    esi
+900dc1:	ret

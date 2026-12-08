@@ -1,0 +1,11 @@
+900dc2:	push   esi
+900dc3:	mov    esi,ecx
+900dc5:	call   0x8fd288
+900dca:	test   BYTE PTR [esp+0x8],0x1
+900dcf:	je     0x900dd8
+900dd1:	push   esi
+900dd2:	call   0xbfe9bc
+900dd7:	pop    ecx
+900dd8:	mov    eax,esi
+900dda:	pop    esi
+900ddb:	ret    0x4

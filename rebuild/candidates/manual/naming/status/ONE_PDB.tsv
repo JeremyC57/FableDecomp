@@ -6719,6 +6719,7 @@ address	set	witnessed_by_other_row	symbol
 0122f168	egod	y	??_7CFrameRateSmoother@@6B@
 0122f174	egod	y	??_7CMainGameComponent@@6BCDeviceResetCallback@@@
 0122f180	egod	y	??_7CMainGameComponent@@6BCBaseClassNonCopyable@@@
+0122f83c	egod	y	??_7CActionParam@NUISystem@@6B@
 0122f844	egod	y	??_7CActionParamULONG@NUISystem@@6B@
 0122ffdc	egod	y	??_7CAnimFilterNoGroup@@6B@
 01230044	egod	y	??_7CObservable@NUISystem@@6B@

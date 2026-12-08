@@ -1,0 +1,28 @@
+8c3260:	mov    eax,DWORD PTR [esp+0x4]
+8c3264:	test   eax,eax
+8c3266:	push   esi
+8c3267:	mov    esi,ecx
+8c3269:	mov    DWORD PTR [esi],eax
+8c326b:	je     0x8c32a1
+8c326d:	push   0xc
+8c326f:	call   0xbfea1a
+8c3274:	add    esp,0x4
+8c3277:	test   eax,eax
+8c3279:	je     0x8c3296
+8c327b:	mov    ecx,DWORD PTR [esi]
+8c327d:	mov    DWORD PTR [eax],0x1
+8c3283:	mov    DWORD PTR [eax+0x4],0x8c2d70
+8c328a:	mov    DWORD PTR [eax+0x8],ecx
+8c328d:	mov    DWORD PTR [esi+0x4],eax
+8c3290:	mov    eax,esi
+8c3292:	pop    esi
+8c3293:	ret    0x4
+8c3296:	xor    eax,eax
+8c3298:	mov    DWORD PTR [esi+0x4],eax
+8c329b:	mov    eax,esi
+8c329d:	pop    esi
+8c329e:	ret    0x4
+8c32a1:	mov    DWORD PTR [esi+0x4],0x0
+8c32a8:	mov    eax,esi
+8c32aa:	pop    esi
+8c32ab:	ret    0x4

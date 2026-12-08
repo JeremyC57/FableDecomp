@@ -1,0 +1,1 @@
+engine/NCreatureMode_CModeJackOfBladesFlash.h	CHANGED engine/NCreatureMode_CModeJackOfBladesFlash.h default=same[682] FABLE_RETAIL_CMODEJACKOFBLADESFLASH_UNIT=DIFF[682] FABLE_RETAIL_JACK_FLASH_FRAME_PASS29=same[686] (new add-only opt-in; the unpinned sizeof assert pinned at its old line 31)

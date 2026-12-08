@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	?OnActivate@CModeJackOfBladesFlash@NCreatureMode@@UAEXXZ	008d7f10	008d7e60	HP26 slot witness: ??_7CModeJackOfBladesFlash@NCreatureMode@@6B@ slot 5 emitted by landed row 008d7e60 (self; target agree_pdb)
+add	?FrameUpdate@CModeJackOfBladesFlash@NCreatureMode@@UAEXXZ	008dec80	008d7e60	HP26 slot witness: ??_7CModeJackOfBladesFlash@NCreatureMode@@6B@ slot 3 emitted by landed row 008d7e60 (self; target agree_pdb)
+add	?OnDeactivate@CModeJackOfBladesFlash@NCreatureMode@@UAEXXZ	008df310	008d7e60	HP26 slot witness: ??_7CModeJackOfBladesFlash@NCreatureMode@@6B@ slot 6 emitted by landed row 008d7e60 (self; target agree_pdb)
+add	?GetType@CModeJackOfBladesFlash@NCreatureMode@@UBEKXZ	008e36e0	008d7e60	HP26 slot witness: ??_7CModeJackOfBladesFlash@NCreatureMode@@6B@ slot 1 emitted by landed row 008d7e60 (self; target agree_pdb)
+add	?GetAnimFilter@CModeJackOfBladesFlash@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	008e36f0	008d7e60	HP26 slot witness: ??_7CModeJackOfBladesFlash@NCreatureMode@@6B@ slot 4 emitted by landed row 008d7e60 (self; target agree_pdb)
+add	?IsRunnable@CAIStateGroup_MinionLeaveRegion@@MAE_NXZ	0091e4a0	00900d9e	HP26 slot witness: ??_7CAIStateGroup_MinionLeaveRegion@@6B@ slot 11 emitted by landed row 00900d9e (self; target agree_pdb)
+add	?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ	0091e4b0	00900d9e	HP26 slot witness: ??_7CAIStateGroup_MinionLeaveRegion@@6B@ slot 12 emitted by landed row 00900d9e (self; target agree_pdb)

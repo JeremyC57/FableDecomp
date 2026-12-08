@@ -1,0 +1,1 @@
+none: existing opt-ins only (CAIStateGroup_MinionLeaveRegion.h VIRTUAL_MODEL, CAIStateGroupBase.h MEMBERS / MEALACTIONS / GOTOBED_WORLD, CThing.h, CTCPhysicsBase.h, CThingAICreature.h)

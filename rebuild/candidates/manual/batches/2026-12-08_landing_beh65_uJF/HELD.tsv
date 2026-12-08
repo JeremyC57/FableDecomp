@@ -1,0 +1,2 @@
+address	row	reason	what it needs
+00ee9450	tier-1 CGlobal_DebugCycleThroughSpeechScript::Alloc (R57-2)	not attempted (context)	R57-2: establish the CLevelScriptNoMasterBase ctor 0x00CDD2F0 retail form (landed strong; DebugCycle and 3 HEAD Allocs fail a link against it), re-land it, then the row

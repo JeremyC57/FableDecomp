@@ -1,0 +1,20 @@
+8d7320:	sub    esp,0x8
+8d7323:	push   esi
+8d7324:	mov    esi,ecx
+8d7326:	lea    ecx,[esp+0x4]
+8d732a:	call   0xa01b10
+8d732f:	mov    eax,DWORD PTR [esp+0x10]
+8d7333:	push   eax
+8d7334:	lea    ecx,[esp+0x8]
+8d7338:	mov    DWORD PTR [esp+0x8],0x123e7d8
+8d7340:	call   0xa01b90
+8d7345:	lea    ecx,[esp+0x4]
+8d7349:	call   0xa01b50
+8d734e:	push   eax
+8d734f:	lea    ecx,[esi+0x80]
+8d7355:	call   0xa01b90
+8d735a:	lea    ecx,[esp+0x4]
+8d735e:	call   0xa01c10
+8d7363:	pop    esi
+8d7364:	add    esp,0x8
+8d7367:	ret    0x4

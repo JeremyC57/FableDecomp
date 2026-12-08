@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00900d9e	CAIStateGroup_MinionLeaveRegion	RELOCATION_MATCH	strict headers + strict leaf, test PASS; lands after uMR (vtgate2 slot 12)	none (existing opt-ins)

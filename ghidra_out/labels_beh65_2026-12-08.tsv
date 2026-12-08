@@ -1,0 +1,8 @@
+address	name	evidence
+0073a2e0	NCreatureMode::CModeJackOfBladesFlash::Alloc	Landed self (PDB), landing_beh65_nJF (new tier-1)
+00900d9e	CAIStateGroup_MinionLeaveRegion::Alloc	Landed self (PDB), landing_beh65_nMR (new tier-1)
+008d7e60	NCreatureMode::CModeJackOfBladesFlash::CModeJackOfBladesFlash	Landed self (PDB), landing_beh65_uJF (respell)
+008d7320	NCreatureMode::CModeJackOfBladesFlash::SetTarget	Landed self (PDB), landing_beh65_uJF (respell)
+008c3260	CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>::CCountedPointer	Landed self (one PDB: FableWin), landing_beh65_uJF (respell)
+008c2d70	CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>::DeleteData	Binding (one PDB: FableWin), landing_beh65_uJF
+0091e4b0	CAIStateGroup_MinionLeaveRegion::Update	Landed self (PDB), landing_beh65_uMR (port)

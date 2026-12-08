@@ -1,6 +1,7 @@
 #include <cstdio>
-static void __fastcall Destroy(void*) { }
-struct B { long r; void (__fastcall* f)(void*); void* o; B(void* x) : r(1), f(Destroy), o(x) {} };
+// behaviour copy of CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>::CCountedPointer(T*): count block {1, DeleteData, object} for a non-null object
+static void __fastcall DeleteData(void*) { }
+struct B { long r; void (__fastcall* f)(void*); void* o; B(void* x) : r(1), f(DeleteData), o(x) {} };
 struct P { void* o; B* c; P(void* x) : o(x) { if (x) c = new B(o); else c = 0; } };
 int main()
 {

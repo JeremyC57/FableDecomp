@@ -1,0 +1,11 @@
+addr       parity           behav  name
+008c0c00   RELOCATION_MATCH PASS   FinishAction
+008c3260   RELOCATION_MATCH PASS   CCountedPointer
+008d7320   RELOCATION_MATCH PASS   SetTarget
+008d7e60   RELOCATION_MATCH PASS   CModeJackOfBladesFlash
+
+WINS: 4
+  008c0c00 RELOCATION_MATCH CCreatureAction_JackFlash::?FinishAction@CCreatureAction_JackFlash@@UAEXXZ
+  008c3260 RELOCATION_MATCH CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>::??0?$CCountedPointer@VCModeJackOfBladesFlash@NCreatureMode@@@@QAE@PAVCModeJackOfBladesFlash@NCreatureMode@@@Z
+  008d7320 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesFlash::?SetTarget@CModeJackOfBladesFlash@NCreatureMode@@QAEXAAVCThingCreatureBase@@@Z
+  008d7e60 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesFlash::??0CModeJackOfBladesFlash@NCreatureMode@@QAE@AAVCThing@@@Z

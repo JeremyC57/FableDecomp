@@ -1,0 +1,14 @@
+# agent BEH65 uJF: symeq (relocations included) of the pick-any copies vtgate2 notes on the new ctor object
+## ??_GCAnimFilterBase@@UAEPAXI@Z
+2bac4ed7ec7e insns=11 008d7e60.obj
+nosym        insns=0 008d7320.obj
+nosym        insns=0 008d73e0.obj
+nosym        insns=0 008d7430.obj
+## ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+03ac7e9d4ed9 insns=11 008d7e60.obj
+03ac7e9d4ed9 insns=11 008d7320.obj
+03ac7e9d4ed9 insns=11 008d73e0.obj
+03ac7e9d4ed9 insns=11 008d7430.obj
+# ??_GCAnimFilterBase 2bac4ed7ec7e = the copy landed 0x0073FC10 / 0x00830F20 objects emit (batches/2026-12-08_landing_beh64_uCG/coordinator/NF532_4_SYMEQ.txt, NF532-4 waiver)
+# ??_G?$CIntelligentPointer@VCThingCreatureBase 03ac7e9d4ed9 = the copy HEAD's landed 0x008D73E0 / 0x008D7430 sources emit (compiled here from wt_BEH65 HEAD, no overlay); retail's slot copy 0x004D6915 is a /Os pick (pop ecx for add esp,4): vtgate2 NOTE (template helper)
+2bac4ed7ec7e insns=11 0073fc10.obj

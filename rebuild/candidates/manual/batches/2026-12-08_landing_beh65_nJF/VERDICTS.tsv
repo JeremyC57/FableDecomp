@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+0073a2e0	NCreatureMode::CModeJackOfBladesFlash	RELOCATION_MATCH	strict headers + strict leaf, test PASS; lands after uJF	engine/NCreatureMode_CModeJackOfBladesFlash.h (uJF's opt-in FABLE_RETAIL_CMODEJACKOFBLADESFLASH_UNIT, same overlay file)

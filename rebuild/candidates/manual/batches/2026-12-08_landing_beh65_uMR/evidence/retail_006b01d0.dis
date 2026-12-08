@@ -1,0 +1,8 @@
+6b01d0:	push   esi
+6b01d1:	push   edi
+6b01d2:	mov    edi,DWORD PTR [esp+0xc]
+6b01d6:	mov    esi,ecx
+6b01d8:	mov    eax,DWORD PTR [esi]
+6b01da:	push   edi
+6b01db:	call   DWORD PTR [eax+0x78]
+6b01de:	mov    edx,DWORD PTR [edi]

@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00900d9e   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00900d9e RELOCATION_MATCH CAIStateGroup_MinionLeaveRegion::?Alloc@CAIStateGroup_MinionLeaveRegion@@SIPAVCAIStateGroupBase@@XZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupMinionLeaveRegion_Alloc_00900d9e

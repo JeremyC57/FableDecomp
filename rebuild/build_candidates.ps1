@@ -150544,7 +150544,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008c3260'
-        Module = 'CCountedPointer_008c2d70'
+        Module = 'CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>'
         Source = '00/8c/CCountedPointer008c2d70_CCountedPointer008c2d70_008c3260.cpp'
         TestSource = '00/8c/CCountedPointer008c2d70_CCountedPointer008c2d70_008c3260_test.cpp'
         PassPattern = '008c3260_TEST PASS'
@@ -174045,7 +174045,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008d7320'
-        Module = 'CMode'
+        Module = 'NCreatureMode::CModeJackOfBladesFlash'
         Source = '00/8d/CMode_SetTarget_008d7320.cpp'
         TestSource = '00/8d/CMode_SetTarget_008d7320_test.cpp'
         PassPattern = '008d7320_TEST PASS'
@@ -411784,6 +411784,20 @@ $catalog = @(
         Source = '00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160.cpp'
         TestSource = '00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160_test.cpp'
         PassPattern = '00744160_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0073a2e0'
+        Module = 'NCreatureMode::CModeJackOfBladesFlash'
+        Source = '00/73/NCreatureModeCModeJackOfBladesFlash_Alloc_0073a2e0.cpp'
+        TestSource = '00/73/NCreatureModeCModeJackOfBladesFlash_Alloc_0073a2e0_test.cpp'
+        PassPattern = '0073a2e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00900d9e'
+        Module = 'CAIStateGroup_MinionLeaveRegion'
+        Source = '00/90/CAIStateGroupMinionLeaveRegion_Alloc_00900d9e.cpp'
+        TestSource = '00/90/CAIStateGroupMinionLeaveRegion_Alloc_00900d9e_test.cpp'
+        PassPattern = '00900d9e_TEST PASS'
     }
 )
 

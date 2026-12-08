@@ -28557,7 +28557,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008c2ed0	remove_copy_if	std	unknown	undefined	0		0	yes	accepted									
 008c2f70	__find_if	std	unknown	undefined	0		0	yes	accepted									
 008c31d0	ReleaseData	CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8c\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_008c31d0.cpp
-008c3260	CCountedPointer_008c2d70	CCountedPointer_008c2d70	__thiscall	undefined	2	CCountedPointer<CFileInstaller::CFileInfo_const_> *,CFileInfo *	0	yes	accepted									
+008c3260	CCountedPointer	CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>	__thiscall	undefined	2	CCountedPointer<CFileInstaller::CFileInfo_const_> *,CFileInfo *	0	yes	accepted									
 008c32b0	~CCountedPointer	CCountedPointer<NCreatureMode::CModeJackOfBladesFlash>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8c\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_008c32b0.cpp
 008c32f0	CIVCountedPointer_Release_008c32f0	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8c\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008c32f0.cpp
 008c3310	CIVCountedPointer_Release_008c3310	_global	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8c\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_008c3310.cpp
@@ -29222,7 +29222,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008d7230	RemoveModeWithAction	NCreatureMode::CModeSitBase	__thiscall	void	2	CModeSitBase *,CCreatureActionBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8d\CModeSitBase_RemoveModeWithAction_008d7230.cpp
 008d7250	RemoveModeWithAction	NCreatureMode::CModeSleepBed	__thiscall	void	2	CModeSitBase *,CCreatureActionBase *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8d\CModeSitBase_RemoveModeWithAction_008d7250.cpp
 008d7270	OnActivate	NCreatureMode::CModeOutOfActionBase	__thiscall	void	1	CModeOutOfActionBase *	1	yes	accepted									
-008d7320	SetTarget	CMode	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
+008d7320	SetTarget	NCreatureMode::CModeJackOfBladesFlash	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 008d7370	SetSwordObject	NCreatureMode::CModeJackOfBladesScream	__thiscall	void	2	CModeJackOfBladesScream *,CThing *	1	yes	accepted									
 008d73e0	SetTarget	NCreatureMode::CModeScorpionKingVulnerable	__thiscall	void	2	CVillageTaskCarryCrate *,CThing *	1	yes	accepted									
 008d7430	SetTarget	NCreatureMode::CModeScorpionKingTailPlunge	__thiscall	void	2	CModeJackOfBladesScream *,CThing *	1	yes	accepted									
@@ -58572,3 +58572,5 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00742710	NCreatureMode::CModeCarryingGoodsStand::Alloc	NCreatureMode::CModeCarryingGoodsStand	unknown	undefined	0		0			discovered	function_partition							
 00744250	NCreatureMode::CModeHoverNormal::Alloc	NCreatureMode::CModeHoverNormal	unknown	undefined	0		0			discovered	function_partition							
 00744160	NCreatureMode::CModeWalkInAllDirections::Alloc	NCreatureMode::CModeWalkInAllDirections	unknown	undefined	0		0			discovered	function_partition							
+0073a2e0	NCreatureMode::CModeJackOfBladesFlash::Alloc	NCreatureMode::CModeJackOfBladesFlash	unknown	undefined	0		0			discovered	function_partition							
+00900d9e	CAIStateGroup_MinionLeaveRegion::Alloc	CAIStateGroup_MinionLeaveRegion	unknown	undefined	0		0			discovered	function_partition							

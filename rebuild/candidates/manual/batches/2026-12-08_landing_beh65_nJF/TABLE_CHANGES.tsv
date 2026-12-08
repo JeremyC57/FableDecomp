@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??0CModeJackOfBladesFlash@NCreatureMode@@QAE@AAVCThing@@@Z	008d7e60	0073a2e0	agent BEH65 nJF: the PDB ctor (Ego_r 0x008191C0 + FableWin 0x02849430) = 0x008D7E60's uJF self, called by the new Alloc 0x0073A2E0 (land uJF first)

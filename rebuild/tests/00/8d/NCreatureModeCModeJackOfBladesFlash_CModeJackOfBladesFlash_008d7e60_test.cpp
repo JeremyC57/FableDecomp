@@ -41,16 +41,16 @@ template <class T> class CDefPointer { public: T* Object; CDefPointer() : Object
 class C3DVector { public: float X, Y, Z; };
 struct CModeStandBase {
     CThing* ParentThing;
-    CModeStandBase(CThing* t) : ParentThing(t) { Log(1); }
+    CModeStandBase(CThing& t) : ParentThing(&t) { Log(1); }
 };
-// behaviour copy of NCreatureMode::CModeJackOfBladesFlash::CModeJackOfBladesFlash(CThing*)
+// behaviour copy of NCreatureMode::CModeJackOfBladesFlash::CModeJackOfBladesFlash(CThing&)
 struct CModeJackOfBladesFlash : CModeStandBase {
     long Timer; long BurnCounter; CAnimFilterOfGroup Filter; CThing* PCreature; CIP PTarget; CIP PEmitter; CIP PSpotLight;
-    CModeJackOfBladesFlash(CThing* thing) : CModeStandBase(thing), Filter("JACK_OF_BLADES_FLASH") { PCreature = thing; }
+    CModeJackOfBladesFlash(CThing& thing) : CModeStandBase(thing), Filter("JACK_OF_BLADES_FLASH") { PCreature = &thing; }
 };
 int main()
 {
-    CThing t; CModeJackOfBladesFlash m(&t);
+    CThing t; CModeJackOfBladesFlash m(t);
     if (g_n != 1 || !FilterIs(m.Filter, "JACK_OF_BLADES_FLASH") || m.PCreature != &t || m.PTarget.PItem || m.PEmitter.PItem || m.PSpotLight.PItem)
     { std::printf("008d7e60_TEST FAIL\n"); return 1; }
     std::printf("008d7e60_TEST PASS\n");

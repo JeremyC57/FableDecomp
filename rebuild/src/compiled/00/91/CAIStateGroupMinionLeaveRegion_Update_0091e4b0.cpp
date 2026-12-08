@@ -1,89 +1,67 @@
-// CAIStateGroup_MinionLeaveRegion::Update() -- leave through exit, suspend in limbo, then relocate to a random entrance
-// NF127 (2026-11-20, q5141): the stand-in GetPWorldSeed declaration moved onto the row-local CAIStateGroupBase model as the PDB protected const member ?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ (0x008FCFD0).
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail0x0091E4B0,273 bytes. Callees MoveToPos97EC00,SetInLimbo4C8CF0,DoNothing97E200,
-// GetPWorld8FCFC0,GetAllRegionNodes91E660,GetPWorldSeed8FCFD0,GFROR13497890,GetPosition4C73D0,Terminate8FCF40.
+// CAIStateGroup_MinionLeaveRegion::Update() -- leave through the exit point, suspend in limbo while idling, then relocate to a random region entrance
+// Leaf: ?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0091E4B0, 273 bytes, slot 12 of vftable 0x0128A380 (RTTI .?AVCAIStateGroup_MinionLeaveRegion@@).
+// Callees: AIAction_MoveToPos 0x0097EC00, CThing::SetInLimbo 0x004C8CF0, the brain's slot-2 virtual, AIAction_DoNothing 0x0097E200, GetWorld 0x008FCFC0,
+//   GetAllRegionNodes 0x0091E660, GetPWorldSeed 0x008FCFD0, GFROR13 0x00497890, CThing::GetPos 0x004C73D0, the physics component's slot 31, Terminate 0x008FCF40.
+// Identity: Ego_r.pdb 0x00941DE0 + FableWin.pdb 0x02C149D0 ?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ (protected virtual, slot 12).
+// Respell (agent BEH65, run uMR): was the made-up ?Update@CAIStateGroup_MinionLeaveRegion_Adapter@@QAEXXZ on a row-local non-polymorphic CAIStateGroupBase
+//   + the flat header layout (multiple inheritance) and row-local CThing / physics-body stand-ins; now the class header's
+//   FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_VIRTUAL_MODEL over the polymorphic retail CAIStateGroupBase (MEMBERS, MEALACTIONS, GOTOBED_WORLD), the
+//   BEH59 slot-row port recipe (a row-local view derived from the real class for the getters, no symbol), engine/CThing.h, engine/CTCPhysicsBase.h and
+//   engine/CThingAICreature.h. Byte-EQ 273 with no forceinline (BEH59's draft kept a one-register DIFF).
+// Name fix: the last call is the physics component's slot 31 = CTCPhysicsBase::ResetPosition (CTCPhysicsStandard vftable 0x01265F84: slot 30 SetPosition
+//   0x006B0C10, slot 31 ResetPosition 0x006B01D0; `call [reg+7Ch]`); HEAD's stand-in called it SetPosition. Virtual call: no relocation.
+// Kept from HEAD (same relocation spellings): the GetAllRegionNodes / ThingVector / CThingFilter_IsRegionNode / brain-slot views and GFROR13.
+// Debt (R59-1 form): ExitPosition() reads the header's three ExitPoint floats (+0x14) as the Ego_r C3DVector member ExitPoint (DEBT.tsv).
 #include "fable_compiler.h"
-#define CAIStateGroup_MinionLeaveRegion CAIStateGroup_MinionLeaveRegionLayout
-#include "engine/CAIStateGroup_MinionLeaveRegion.h"
-#undef CAIStateGroup_MinionLeaveRegion
-
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEALACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCPhysicsBase.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingAICreature.h"
 class CWorld;
-class C3DVector; class CThing;
-#include "engine/fable_ai_action_enums.h"   // NF295: EAIActionReturn / EAIActionRepeat / EMovementType (Ego_r enum records)
-class CAIStateGroupBase
-{
-protected:
-    unsigned long* GetPWorldSeed() const;   // 0x008FCFD0 Ego_r.pdb 0x00847E20 / FableWin.pdb 0x0288DA10 ?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ (protected const; NF127 q5141)
-public:
-    void Terminate();   // 0x008FCF40
-protected:
-    CWorld& GetWorld() const;   // 0x008FCFC0 (Ego_r.pdb ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ)
-    // NF295: Ego_r + FableWin ?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z (protected)
-    EAIActionReturn AIAction_MoveToPos(EAIActionRepeat, C3DVector, bool&, EMovementType, bool, bool, const CThing*, bool, float);   // 0x0097EC00
-};
-class CAIStateGroup_MinionLeaveRegion : public CAIStateGroupBase, public CAIStateGroup_MinionLeaveRegionLayout
-{
-};
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CAIStateGroup_MinionLeaveRegion.h"
 #include "engine/CAIBrain.h"
 #include "engine/CWorld.h"
 #include "engine/CThingSearchTools.h"
 #include <stdlib.h>
-#include "engine/C3DVector.h"
-struct CThingBody {
- virtual void v00();
- virtual void v01();
- virtual void v02();
- virtual void v03();
- virtual void v04();
- virtual void v05();
- virtual void v06();
- virtual void v07();
- virtual void v08();
- virtual void v09();
- virtual void v10();
- virtual void v11();
- virtual void v12();
- virtual void v13();
- virtual void v14();
- virtual void v15();
- virtual void v16();
- virtual void v17();
- virtual void v18();
- virtual void v19();
- virtual void v20();
- virtual void v21();
- virtual void v22();
- virtual void v23();
- virtual void v24();
- virtual void v25();
- virtual void v26();
- virtual void v27();
- virtual void v28();
- virtual void v29();
- virtual void v30();
- virtual void SetPosition(const C3DVector&); };
-class CThing { public: unsigned char prefix[0x60]; CThingBody* Body; void SetInLimbo(bool); const C3DVector& GetPos() const; /* 0x004C73D0 ?GetPos@CThing@@QBEABVC3DVector@@XZ (Ego_r.pdb) */ };
 struct CBrainVirtual { virtual void v0(); virtual void v1(); virtual bool SuspendSuspendableProcess(); };
 struct ThingVector { CThing** first; CThing** last; CThing** capacity; ThingVector():first(0),last(0),capacity(0){}  };
 struct CThingFilter_IsRegionNode { bool Exit; CThingFilter_IsRegionNode(bool exit):Exit(exit){} };
 struct CThingSearchToolsMethods : CThingSearchTools { void GetAllRegionNodes(const CThingFilter_IsRegionNode&,ThingVector*); };
-long __fastcall GFROR13(unsigned long);   // 0x00497890
-struct CAIStateGroup_MinionLeaveRegion_Adapter : CAIStateGroup_MinionLeaveRegion {
- CAIBrain* Brain() { return *(CAIBrain**)&_pad_0x04[0]; }
+long __fastcall GFROR13(unsigned long);
+struct CMinionLeaveRegionView : CAIStateGroup_MinionLeaveRegion {
+ CAIBrain* Brain() { return PBrain; }
  C3DVector& ExitPosition() { return *(C3DVector*)&ExitPoint_X; }
- long AIAction_DoNothing(); void Update();
- FABLE_FORCEINLINE void GetNodes(const CThingFilter_IsRegionNode& filter,ThingVector* nodes) { CWorld* world=&GetWorld(); ((CThingSearchToolsMethods*)world->PThingSearchTools_ptr)->GetAllRegionNodes(filter,nodes); }
+ void GetNodes(const CThingFilter_IsRegionNode& filter,ThingVector* nodes) { CWorld* world=&GetWorld(); ((CThingSearchToolsMethods*)world->PThingSearchTools_ptr)->GetAllRegionNodes(filter,nodes); }
 };
-void CAIStateGroup_MinionLeaveRegion_Adapter::Update() {
+void CAIStateGroup_MinionLeaveRegion::Update() {
+ CMinionLeaveRegionView* v=(CMinionLeaveRegionView*)this;
  bool reached;
- if(AIAction_MoveToPos(ACTION_REPEAT_UNTIL_FINISHED,ExitPosition(),reached,AI_MOVEMENT_WALKING,true,true,0,true,0.0f)!=2) { Terminate(); return; }
- ((CThing*)Brain()->Creature)->SetInLimbo(true);
- ((CBrainVirtual*)Brain())->SuspendSuspendableProcess();
+ if(AIAction_MoveToPos(ACTION_REPEAT_UNTIL_FINISHED,v->ExitPosition(),reached,AI_MOVEMENT_WALKING,true,true,0,true,0.0f)!=2) { Terminate(); return; }
+ v->Brain()->Creature->SetInLimbo(true);
+ ((CBrainVirtual*)v->Brain())->SuspendSuspendableProcess();
  while(AIAction_DoNothing()==4) {}
- ((CThing*)Brain()->Creature)->SetInLimbo(false);
+ v->Brain()->Creature->SetInLimbo(false);
  ThingVector nodes;
- GetNodes(CThingFilter_IsRegionNode(false),&nodes);
+ v->GetNodes(CThingFilter_IsRegionNode(false),&nodes);
  unsigned long count=nodes.last-nodes.first;
  CThing** first=nodes.first;
  unsigned long* seed=GetPWorldSeed();
@@ -91,7 +69,7 @@ void CAIStateGroup_MinionLeaveRegion_Adapter::Update() {
  *seed=GFROR13(*seed);
  unsigned long index=count?*seed%count:0;
  CThing* chosen=first[index];
- ((CThing*)Brain()->Creature)->Body->SetPosition(chosen->GetPos());
+ v->Brain()->Creature->GetPhysicsTC()->ResetPosition(chosen->GetPos());
  Terminate();
  if(first) free(first);
 }

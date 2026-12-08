@@ -475,7 +475,6 @@ T1	other	CAIStateGroup_HoverMovementBase	1	7	engine/CAIStateGroup_HoverMovementB
 T1	other	CAIStateGroup_MinionGossip	1	1	engine/CAIStateGroup_MinionGossip.h	0090ca60
 T1	other	CAIStateGroup_WorkBase	1	1	engine/CAIStateGroup_WorkBase.h	00916790
 T1	other	CActionDropGenericBox	1	1		0128d7bc
-T1	other	CActionParam	1	1		0122f83c
 T1	other	CActiveEntityScriptBase	1	35	engine/CActiveEntityScriptBase.h	00ce1110
 T1	other	CAnimFilterAnyGroup	1	1	engine/CAnimFilterAnyGroup.h	0127261c
 T1	other	CAnimFilterBase	1	1	engine/CAnimFilterBase.h	0122ffcc

@@ -1,0 +1,4 @@
+post: 0091e4b0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+post: 0091e4b0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Brain@CMinionLeaveRegionView@@QAEPAVCAIBrain@@XZ
+post: 0091e4b0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?ExitPosition@CMinionLeaveRegionView@@QAEAAVC3DVector@@XZ
+post: 0091e4b0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetNodes@CMinionLeaveRegionView@@QAEXABUCThingFilter_IsRegionNode@@PAUThingVector@@@Z

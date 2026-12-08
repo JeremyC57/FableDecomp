@@ -1,0 +1,2 @@
+address	note
+0091e4b0	vland WARN RELOC_NAME ?GetAllRegionNodes@CThingSearchToolsMethods@@QAEXABUCThingFilter_IsRegionNode@@PAUThingVector@@@Z -> 0x0091E660 labelled CThingSearchTools::GetAllThings (HEAD binding line, witness 0x0091E4B0, unchanged; HEAD source never reaches the check: LEAF_MISMATCH / HEADER_POLICY)
