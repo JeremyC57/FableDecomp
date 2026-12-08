@@ -1,0 +1,2 @@
+         U ??1CSoundEventManager@@QAE@XZ
+00000000 T ??_GCSoundEventManager@@QAEPAXI@Z

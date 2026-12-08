@@ -1,0 +1,99 @@
+# land_check post pk checks simulated on run pkctr2's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00c09380 leaf-line OK
+00c09380 note gained NOADDR reach n $L668
+00c09380 note gained NOADDR reach n $L723
+00c09380 note gained NOADDR reach n $L724
+00c09380 note gained NOADDR reach n $L725
+00c09380 note gained NOADDR reach n $L739
+00c0a160 leaf-line OK
+00c0a160 note gained NOADDR reach n $L495
+00c0ece0 leaf-line OK
+00c0ece0 note gained NOADDR reach n $L743
+00c0ece0 note gained NOADDR reach n $L760
+00c0ece0 note gained NOADDR reach n $L773
+00c0ece0 note gained NOADDR reach n $L786
+00c0ece0 note gained NOADDR reach n $L799
+00c0ece0 note gained NOADDR reach n $L800
+00c0ece0 note gained NOADDR reach n $L801
+00c0ece0 note gained NOADDR reach n $L802
+00c0ece0 note gained NOADDR reach n $L803
+00c0ece0 note gained NOADDR reach n $L804
+00c0ece0 note gained NOADDR reach n $L805
+00c0ece0 note gained NOADDR reach n $L807
+00c0ece0 note gained NOADDR reach n $L818
+00c0ece0 note gained NOADDR reach n $L829
+00c0ece0 note gained NOADDR reach n $L840
+00c0f980 leaf-line OK
+00c0f980 note gained NOADDR reach n $L495
+00c14f90 leaf-line OK
+00c14f90 note gained NOADDR reach n $L700
+00c14f90 note gained NOADDR reach n $L720
+00c14f90 note gained NOADDR reach n $L772
+00c14f90 note gained NOADDR reach n $L773
+00c14f90 note gained NOADDR reach n $L774
+00c14f90 note gained NOADDR reach n $L775
+00c14f90 note gained NOADDR reach n $L776
+00c14f90 note gained NOADDR reach n $L777
+00c14f90 note gained NOADDR reach n $L814
+00c14f90 note gained NOADDR reach n $L825
+00c154f0 leaf-line OK
+00c154f0 note gained NOADDR reach n $L495
+00c15950 leaf-line OK
+00c15950 note gained NOADDR reach n $L495
+00c22520 leaf-line OK
+00c22520 note gained NOADDR reach n $L870
+00c22520 note gained NOADDR reach n $L890
+00c22520 note gained NOADDR reach n $L922
+00c22520 note gained NOADDR reach n $L938
+00c22520 note gained NOADDR reach n $L954
+00c22520 note gained NOADDR reach n $L970
+00c22520 note gained NOADDR reach n $L986
+00c22520 note gained NOADDR reach n $L1002
+00c22520 note gained NOADDR reach n $L1034
+00c22520 note gained NOADDR reach n $L1035
+00c22520 note gained NOADDR reach n $L1036
+00c22520 note gained NOADDR reach n $L1037
+00c22520 note gained NOADDR reach n $L1038
+00c22520 note gained NOADDR reach n $L1039
+00c22520 note gained NOADDR reach n $L1041
+00c22520 note gained NOADDR reach n $L1042
+00c22520 note gained NOADDR reach n $L1043
+00c22520 note gained NOADDR reach n $L1044
+00c22520 note gained NOADDR reach n $L1045
+00c22520 note gained NOADDR reach n $L1046
+00c22520 note gained NOADDR reach n $L1047
+00c22520 note gained NOADDR reach n $L1048
+00c22520 note gained NOADDR reach n $L1049
+00c22520 note gained NOADDR reach n $L1050
+00c22520 note gained NOADDR reach n $L1051
+00c22520 note gained NOADDR reach n $L1052
+00c22520 note gained NOADDR reach n $L1053
+00c22520 note gained NOADDR reach n $L1054
+00c22520 note gained NOADDR reach n $L1055
+00c22520 note gained NOADDR reach n $L1058
+00c22520 note gained NOADDR reach n $L1069
+00c22520 note gained NOADDR reach n $L1080
+00c22520 note gained NOADDR reach n $L1091
+00c22520 note gained NOADDR reach n $L1102
+00c22520 note gained NOADDR reach n $L1113
+00c22520 note gained NOADDR reach n $L1124
+00c22520 note gained NOADDR reach n $L1135
+00c22520 note gained NOADDR reach n $L1146
+00c22520 note gained NOADDR reach n $L1157
+00c22520 note gained NOADDR reach n $L1168
+00c22520 note gained NOADDR reach n $L1179
+00c22ef0 leaf-line OK
+00c22ef0 note gained NOADDR reach n $L495
+00c23120 leaf-line OK
+00c23120 note gained NOADDR reach n $L495
+00c23280 leaf-line OK
+00c23280 note gained NOADDR reach n $L495
+00c24520 leaf-line OK
+00c24520 note gained NOADDR reach n $L495
+00c24680 leaf-line OK
+00c24680 note gained NOADDR reach n $L495
+00c247e0 leaf-line OK
+00c247e0 note gained NOADDR reach n $L495
+00c249e0 leaf-line OK
+00c249e0 note gained NOADDR reach n $L495
+holds: 0

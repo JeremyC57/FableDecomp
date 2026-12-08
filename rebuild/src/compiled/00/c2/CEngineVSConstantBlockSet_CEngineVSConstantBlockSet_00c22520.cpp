@@ -8,7 +8,11 @@
 // (0x00C23BA0 / 0x00C23FE0 / 0x00C24240 / 0x00C287E0); member names are placeholders.
 // Shape: retail writes no EH state before the bank arrays' destructor calls: that dtor is declared throw() (VC7.1 skips the
 // state store for a no-throw member destructor); every other member updates the state.
-struct PKCTRRedblackTree { unsigned char _b[0x28]; ~PKCTRRedblackTree(); };   // 0x00C19250
+// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#include "libpk/PKCTRRedblackTree.h"
 struct CBankArray { unsigned char _b[0x18]; ~CBankArray() throw(); };     // 0x00C22A00
 struct CVtable_012b3a94 { unsigned char _b[0x18]; ~CVtable_012b3a94(); };     // 0x00C23BA0
 struct CVtable_012b3a9c { unsigned char _b[0x18]; ~CVtable_012b3a9c(); };     // 0x00C23FE0

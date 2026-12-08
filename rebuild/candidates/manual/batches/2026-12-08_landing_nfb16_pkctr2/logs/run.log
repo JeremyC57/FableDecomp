@@ -1,0 +1,19 @@
+pre pkctr2
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb16c/lc_pkctr2/REPORT_pre.md
+total 64396 {'agree_unverified': 3348, 'agree_std': 5608, 'a
+ok
+land pkctr2
+OK   lander: 15 landed, 0 held; multi-target lines 21 -> 21
+multi-target before 21 after 21 new []
+1
+OK   hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+OK   tracker against base.json: exactly the 0 expected moves; agree_pdb 34304, agree_std 5608
+== pkctr2
+OK   hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+OK   pk_all --leaf on all 15 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 15 rows): rows with a missing pair 1 of 15; control 60 of 61 table lines reproduced (0 through a slot), 1 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+FAIL re-witness control: 1 table line(s) of the rows NOT_REPRODUCED
+      NOT_REPRODUCED 00c09380 ??1CSoundEventManager@@UAE@XZ 00c13470
+HAND_TABLE_CHANGES_1.tsv PAIRS.tsv summary.txt 
+DONE

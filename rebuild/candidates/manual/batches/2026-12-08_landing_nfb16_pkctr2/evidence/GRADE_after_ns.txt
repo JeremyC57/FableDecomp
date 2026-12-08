@@ -1,0 +1,51 @@
+addr       parity           behav  name
+00c09380   WARN SHARED_HEADER_AVAILABLE CAudioParamBlock (libpk/CAudioParamBlock.h)
+00c09380   WARN SHARED_HEADER_AVAILABLE CSoundEventManager (libpk/CSoundEventManager.h)
+00c09380   WARN SHARED_HEADER_AVAILABLE CSoundSystem (libpk/CSoundSystem.h)
+00c09380   WARN RELOC_NAME: ??1CHelper_00c09380@@QAE@XZ -> 00c16580 labelled 'CVtable_012b2ab0::CVtable_012b2ab0'
+00c09380   WARN RELOC_NAME: ?ProcessAll@CSoundSystem@@QAEXXZ -> 00c08a00 labelled '_global::EventQueue_ProcessBlockParrySuccesses'
+00c09380   WARN RELOC_NAME: ??1CPart3c_00c09380@@QAE@XZ -> 00c10320 labelled 'CNavButton::IsAcceptButton'
+00c09380   RELOCATION_MATCH PASS   ~CSoundSystem
+00c0a160   RELOCATION_MATCH PASS   ~CVtable_012b1c98
+00c0ece0   WARN RELOC_NAME: ?Stop1@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ -> 00c0eb40 labelled 'CScriptHost::DeleteAllWatchers'
+00c0ece0   WARN RELOC_NAME: ?Stop2@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ -> 00c0eaf0 labelled 'CScriptHost::DeleteAllScripts'
+00c0ece0   WARN RELOC_NAME: ?Stop3@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ -> 00c0ec60 labelled 'CQueueOwner_00c0ec60::ClearAll'
+00c0ece0   WARN RELOC_NAME: ?Stop4@CCombatAbilityStrafeDef_00c0ece0@@QAEXXZ -> 00c0ea10 labelled 'CScriptHost::ClearEvents'
+00c0ece0   WARN RELOC_NAME: ??1CSmallNode_00c0ece0@@QAE@XZ -> 00c17b10 labelled 'CMember_00c17b10::~CMember_00c17b10'
+00c0ece0   WARN RELOC_NAME: ??1CNavButton_00c0ece0@@QAE@XZ -> 00c10320 labelled 'CNavButton::IsAcceptButton'
+00c0ece0   WARN STANDIN_LEAF ??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ (catalog CVtable_012b221c::~CVtable_012b221c; address-only name)
+00c0ece0   RELOCATION_MATCH PASS   ~CVtable_012b221c
+00c0f980   RELOCATION_MATCH PASS   ~CVtable_012b23f0
+00c14f90   WARN RELOC_NAME: ??1CDiceController@@QAE@XZ -> 00c2be10 labelled 'CLineCountedMemoryDataOutputStream::Clear'
+00c14f90   WARN RELOC_NAME: ??1CDiceGameState@@QAE@XZ -> 00c2a9b0 labelled 'CVtable_012b1ab0::CVtable_012b1ab0'
+00c14f90   RELOCATION_MATCH PASS   ~PKCDeferredBank
+00c154f0   RELOCATION_MATCH PASS   ~CVtable_012b28d8
+00c15950   RELOCATION_MATCH PASS   ~CVtable_012b29b0
+00c22520   WARN SHARED_HEADER_AVAILABLE CSoundEventSet (libpk/CSoundEventSet.h)
+00c22520   WARN STANDIN_LEAF ??1CSoundEventSet@@QAE@XZ (catalog CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet; names another function)
+00c22520   RELOCATION_MATCH PASS   ~CEngineVSConstantBlockSet
+00c22ef0   RELOCATION_MATCH PASS   ~CVtable_012b3860
+00c23120   RELOCATION_MATCH PASS   ~CVtable_012b38a8
+00c23280   RELOCATION_MATCH PASS   ~CVtable_012b38f0
+00c24520   RELOCATION_MATCH PASS   ~CVtable_012b3ac8
+00c24680   RELOCATION_MATCH PASS   ~CVtable_012b3b10
+00c247e0   RELOCATION_MATCH PASS   ~CVtable_012b3b58
+00c249e0   RELOCATION_MATCH PASS   ~CVtable_012b3ba8
+
+WINS: 15
+  00c09380 RELOCATION_MATCH CSoundSystem::??1CSoundSystem@@UAE@XZ
+  00c0a160 RELOCATION_MATCH CVtable_012b1c98::??1CVtable_012b1c98@
+  00c0ece0 RELOCATION_MATCH CVtable_012b221c::??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ
+  00c0f980 RELOCATION_MATCH CVtable_012b23f0::??1CVtable_012b23f0@
+  00c14f90 RELOCATION_MATCH PKCDeferredBank::??1PKCDeferredBank@@UAE@XZ
+  00c154f0 RELOCATION_MATCH CVtable_012b28d8::??1CVtable_012b28d8@
+  00c15950 RELOCATION_MATCH CVtable_012b29b0::??1CVtable_012b29b0@
+  00c22520 RELOCATION_MATCH CEngineVSConstantBlockSet::??1CSoundEventSet@@QAE@XZ
+  00c22ef0 RELOCATION_MATCH CVtable_012b3860::??1CVtable_012b3860@
+  00c23120 RELOCATION_MATCH CVtable_012b38a8::??1CVtable_012b38a8@
+  00c23280 RELOCATION_MATCH CVtable_012b38f0::??1CVtable_012b38f0@
+  00c24520 RELOCATION_MATCH CVtable_012b3ac8::??1CVtable_012b3ac8@
+  00c24680 RELOCATION_MATCH CVtable_012b3b10::??1CVtable_012b3b10@
+  00c247e0 RELOCATION_MATCH CVtable_012b3b58::??1CVtable_012b3b58@
+  00c249e0 RELOCATION_MATCH CVtable_012b3ba8::??1CVtable_012b3ba8@
+EXIT 0

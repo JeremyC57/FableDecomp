@@ -15,11 +15,11 @@
 //   each owned pointer deleted then cleared; members die in reverse order with their own vtable resets.
 class CThing;
 class CData_00c14a50;                                        // landed DeleteData parameter type
-class PKCTRRedblackTree {                                    // 0x28 bytes
-public:
-    ~PKCTRRedblackTree();                                    // 0x00C19250
-    unsigned char _body[0x28];
-};
+// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#include "libpk/PKCTRRedblackTree.h"
 class CDiceRuleHolderBase {                                  // vtable 0x012B1AB0
 public:
     virtual ~CDiceRuleHolderBase() { }

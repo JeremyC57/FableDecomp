@@ -22515,7 +22515,7 @@ address	symbol	status	leaf_given
 00c0a0a0	?Call_00c0a0a0@CCaller_00c0a0a0@@QAEXPAX@Z	RELOCATION_MATCH	Call_00c0a0a0
 00c0a100	??_GCVtable_012b1c90@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00c0a120	?Do@T@@QAEXPAH@Z	MATCH	sub_00c0a120
-00c0a160	??1CVtable_012b1c98@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b1c98@
+00c0a160	??1CVtable_012b1c98@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b1c98@@QAE@XZ
 00c0a1b0	?TransferAllFrom_CItemCollectionOwner_00c0a1b0@CItemCollectionOwner_00c0a1b0@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c0a1b0
 00c0a220	_Compare@8	MATCH	sub_00c0a220
 00c0a240	_Compare@8	MATCH	sub_00c0a240
@@ -22621,7 +22621,7 @@ address	symbol	status	leaf_given
 00c0f8c0	_Compare@8	MATCH	sub_00c0f8c0
 00c0f8e0	?Call_00c0f8e0@CCaller_00c0f8e0@@QAEXPAX@Z	RELOCATION_MATCH	Call_00c0f8e0
 00c0f940	?Do@T@@QAEXPAH@Z	MATCH	sub_00c0f940
-00c0f980	??1CVtable_012b23f0@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b23f0@
+00c0f980	??1CVtable_012b23f0@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b23f0@@QAE@XZ
 00c0f9d0	?TransferAllFrom_CItemCollectionOwner_00c0f9d0@CItemCollectionOwner_00c0f9d0@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c0f9d0
 00c0fa60	_Compare@8	MATCH	sub_00c0fa60
 00c0fa80	_Compare@8	MATCH	sub_00c0fa80
@@ -22736,7 +22736,7 @@ address	symbol	status	leaf_given
 00c15400	?Do@T@@QAEXPAH@Z	MATCH	sub_00c15400
 00c15450	?Call_00c15450@CCaller_00c15450@@QAEXPAX@Z	RELOCATION_MATCH	Call_00c15450
 00c154b0	?Do@T@@QAEXPAH@Z	MATCH	sub_00c154b0
-00c154f0	??1CVtable_012b28d8@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b28d8@
+00c154f0	??1CVtable_012b28d8@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b28d8@@QAE@XZ
 00c15540	?TransferAllFrom_CItemCollectionOwner_00c15540@CItemCollectionOwner_00c15540@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c15540
 00c155d0	_Compare@8	MATCH	sub_00c155d0
 00c156a0	?TransferAllFrom_CItemCollectionOwner_00c156a0@CItemCollectionOwner_00c156a0@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c156a0
@@ -22745,7 +22745,7 @@ address	symbol	status	leaf_given
 00c15740	?NScript_CreatePredicateChain_00c15740@@YGJPAX0@Z	RELOCATION_MATCH	NScript_CreatePredicateChain_00c15740
 00c157f0	?NScript_BuildFilterPredicate_00c157f0@@YGJPAX0@Z	RELOCATION_MATCH	NScript_BuildFilterPredicate_00c157f0
 00c15900	??0CVtable_012b29b0@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b29b0@
-00c15950	??1CVtable_012b29b0@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b29b0@
+00c15950	??1CVtable_012b29b0@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b29b0@@QAE@XZ
 00c159a0	??0CVtable_012b28d8@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b28d8@
 00c15a50	??_GCVtable_012b2a40@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00c15a70	?ApplyScaledOwnerValue@CUnattributed_00c15a70@@QAEXXZ	RELOCATION_MATCH	ApplyScaledOwnerValue
@@ -23049,7 +23049,7 @@ address	symbol	status	leaf_given
 00c22b40	?Push@PKCFrallocStatic@@UAEXPAX@Z	RELOCATION_MATCH	Push
 00c22e00	??_GCVtable_012b3804@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 00c22e60	??_GCVtable_012b380c@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
-00c22ef0	??1CVtable_012b3860@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b3860@
+00c22ef0	??1CVtable_012b3860@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b3860@@QAE@XZ
 00c22f40	?Run@T@@QAEXXZ	MATCH	sub_00c22f40
 00c22f50	?Run@T@@QAEXXZ	MATCH	sub_00c22f50
 00c22f60	?IsNewDestinationGoingToResetNavigation@CTCCreatureNavigation@@QAE_NPAVC3DVector@@@Z	MATCH	IsNewDestinationGoingToResetNavigation
@@ -23059,13 +23059,13 @@ address	symbol	status	leaf_given
 00c230c0	_Compare@8	MATCH	sub_00c230c0
 00c230e0	_Compare@8	MATCH	sub_00c230e0
 00c23100	_Compare@8	MATCH	sub_00c23100
-00c23120	??1CVtable_012b38a8@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b38a8@
+00c23120	??1CVtable_012b38a8@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b38a8@@QAE@XZ
 00c23170	?TransferAllFrom_CItemCollectionOwner_00c23170@CItemCollectionOwner_00c23170@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c23170
 00c23200	_Compare@8	MATCH	sub_00c23200
 00c23220	?LessByKeyThenAddress_00c23220@@YG_NPBUSKeyed@@0@Z	MATCH	LessByKeyThenAddress_00c23220
 00c23240	_Compare@8	MATCH	sub_00c23240
 00c23260	_Compare@8	MATCH	sub_00c23260
-00c23280	??1CVtable_012b38f0@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b38f0@
+00c23280	??1CVtable_012b38f0@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b38f0@@QAE@XZ
 00c232d0	?TransferAllFrom_CItemCollectionOwner_00c232d0@CItemCollectionOwner_00c232d0@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c232d0
 00c23340	_Compare@8	MATCH	sub_00c23340
 00c23360	_Compare@8	MATCH	sub_00c23360
@@ -23108,15 +23108,15 @@ address	symbol	status	leaf_given
 00c24430	?Do@T@@QAEXPAH@Z	MATCH	sub_00c24430
 00c24480	?Call_00c24480@CCaller_00c24480@@QAEXPAX@Z	RELOCATION_MATCH	Call_00c24480
 00c244e0	?Do@T@@QAEXPAH@Z	MATCH	sub_00c244e0
-00c24520	??1CVtable_012b3ac8@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b3ac8@
+00c24520	??1CVtable_012b3ac8@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b3ac8@@QAE@XZ
 00c24570	?TransferAllFrom_CItemCollectionOwner_00c24570@CItemCollectionOwner_00c24570@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c24570
 00c24600	_Compare@8	MATCH	sub_00c24600
 00c24620	?LessByKeyThenAddress_00c24620@@YG_NPBUSKeyed@@0@Z	MATCH	LessByKeyThenAddress_00c24620
 00c24640	_Compare@8	MATCH	sub_00c24640
 00c24660	_Compare@8	MATCH	sub_00c24660
-00c24680	??1CVtable_012b3b10@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b3b10@
+00c24680	??1CVtable_012b3b10@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b3b10@@QAE@XZ
 00c246d0	?TransferAllFrom_CItemCollectionOwner_00c246d0@CItemCollectionOwner_00c246d0@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c246d0
-00c247e0	??1CVtable_012b3b58@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b3b58@
+00c247e0	??1CVtable_012b3b58@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b3b58@@QAE@XZ
 00c24830	?TransferAllFrom_CItemCollectionOwner_00c24830@CItemCollectionOwner_00c24830@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c24830
 00c248c0	_Compare@8	MATCH	sub_00c248c0
 00c248e0	?LessByKeyThenAddress_00c248e0@@YG_NPBUSKeyed@@0@Z	MATCH	LessByKeyThenAddress_00c248e0
@@ -23124,7 +23124,7 @@ address	symbol	status	leaf_given
 00c24920	_Compare@8	MATCH	sub_00c24920
 00c24940	?Call_00c24940@CCaller_00c24940@@QAEXPAX@Z	RELOCATION_MATCH	Call_00c24940
 00c249a0	?Do@T@@QAEXPAH@Z	MATCH	sub_00c249a0
-00c249e0	??1CVtable_012b3ba8@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b3ba8@
+00c249e0	??1CVtable_012b3ba8@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b3ba8@@QAE@XZ
 00c24a30	?TransferAllFrom_CItemCollectionOwner_00c24a30@CItemCollectionOwner_00c24a30@@QAEXPAUCItemSource@@@Z	MATCH	TransferAllFrom_CItemCollectionOwner_00c24a30
 00c24ac0	_Compare@8	MATCH	sub_00c24ac0
 00c24ae0	_Compare@8	MATCH	sub_00c24ae0
@@ -29667,3 +29667,7 @@ address	symbol	status	leaf_given
 00bedbf0	?_M_insert_overflow@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@IAEXPAPBVCTexture@@ABQBV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@IAEXPAPBVCTexture@@ABQBV3@ABU__true_type@2@I_N@Z
 0075fc40	?CTCCameraPointScriptedSpline_Destroy@@YIXPAVCTCCameraPointScriptedSpline@@@Z	RELOCATION_MATCH	?CTCCameraPointScriptedSpline_Destroy@@YIXPAVCTCCameraPointScriptedSpline@@@Z
 00c19660	??_GPKCTRRedblackTree@@UAEPAXI@Z	RELOCATION_MATCH	??_GPKCTRRedblackTree@@UAEPAXI@Z
+00c09380	??1CSoundSystem@@UAE@XZ	RELOCATION_MATCH	??1CSoundSystem@@UAE@XZ
+00c0ece0	??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ	RELOCATION_MATCH	??1CCombatAbilityStrafeDef_00c0ece0@@QAE@XZ
+00c14f90	??1PKCDeferredBank@@UAE@XZ	RELOCATION_MATCH	??1PKCDeferredBank@@UAE@XZ
+00c22520	??1CSoundEventSet@@QAE@XZ	RELOCATION_MATCH	??1CSoundEventSet@@QAE@XZ
