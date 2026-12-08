@@ -1,0 +1,10 @@
+st 0054db10 head:       1 BAD       1 OK  new:       1 BAD       1 OK 
+st 0055fec0 head:       2 BAD  new:       1 BAD       1 OK 
+   < BAD 0054db10 ??_ECActionParamString@NUISystem@@UAEPAXI@Z
+   > OK 0054db10 ??_ECActionParamString@NUISystem@@UAEPAXI@Z
+st 0055b040 head:       2 BAD  new:       1 BAD       1 OK 
+   < BAD 0054db10 ??_ECActionParamString@NUISystem@@UAEPAXI@Z
+   > OK 0054db10 ??_ECActionParamString@NUISystem@@UAEPAXI@Z
+st 0054df50 head:       2 BAD  new:       1 BAD       1 OK 
+   < BAD 0054db10 ??_ECActionParamString@NUISystem@@UAEPAXI@Z
+   > OK 0054db10 ??_ECActionParamString@NUISystem@@UAEPAXI@Z

@@ -1,0 +1,3 @@
+address	from	to	why
+0041c88f	agree_std	agree_pdb	self respelt from the unscoped made-up ??_GCActionParam@@UAEPAXI@Z to the Ego_d (egod_carved_names) ??_GCActionParam@NUISystem@@UAEPAXI@Z (one PDB); run bb
+0122f83c	split_fixable	agree_pdb	the ??_7CActionParam@@6B@ 0122f83c line (witness 0041c88f) deleted (TABLE_CHANGES): only the scoped ??_7CActionParam@NUISystem@@6B@ spelling is left at 0x0122F83C; run bb

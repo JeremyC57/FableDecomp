@@ -149,6 +149,8 @@ public:
 class CActionParamString : public CActionParam {            // vtable 0x01249520
 public:
     CActionParamString(const CWideString& value) : CActionParam((EActionParamType)4), Value(value) { }
+    virtual ~CActionParamString() { }    // DEF53: user-declared public virtual in both PDBs; this TU's ??_GCActionParamString copy then
+                                          //   keeps the own-vftable store (retail 0x0054DB10's /O2 body)
     CWideString Value;                                      // +0x08
 };
 class CUIInterface {

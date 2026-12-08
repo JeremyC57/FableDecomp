@@ -1,0 +1,9 @@
+SAME 0
+LOST	ae6d926f1407	-	??0CActionParam@@QAE@J@Z
+GAINED	-	dabd35602bc2	??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z
+LOST	d701ada78a00	-	??0CActionParamString@@QAE@ABVCWideString@@@Z
+GAINED	-	759f2add8cf7	??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z
+GAINED	-	7a1848d9aabc	??1CActionParam@NUISystem@@UAE@XZ
+GAINED	-	98b323c06680	??_GCActionParam@NUISystem@@UAEPAXI@Z
+GAINED	-	d309b8d9628c	??_GCActionParamString@NUISystem@@UAEPAXI@Z
+GAINED	-	95a71d464015	?NewActionParamString@@YAPAXAAVCWideString@@@Z

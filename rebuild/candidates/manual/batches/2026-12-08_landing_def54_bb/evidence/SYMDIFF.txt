@@ -1,0 +1,6 @@
+SAME 0
+LOST	f028dbb9c91a	-	??0CActionParam@@QAE@XZ
+GAINED	-	e26987eb5e92	??0CActionParam@NUISystem@@QAE@XZ
+LOST	e889cb946d05	-	??_GCActionParam@@UAEPAXI@Z
+GAINED	-	b9fd5f6b4a9b	??_GCActionParam@NUISystem@@UAEPAXI@Z
+DIFF	547f835843a4	933ef18a1cda	?MakeOne@@YAPAXXZ

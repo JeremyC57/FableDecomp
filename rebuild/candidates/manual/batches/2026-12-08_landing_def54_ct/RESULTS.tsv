@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0054dae0	ACCEPT	??0CActionParamString@@QAE@ABVCWideString@@@Z	??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z	respell (Ego_r.pdb + FableWin.pdb; reloc_bindings already binds it at 0x0054DAE0 from 0x00582ACE) + port onto engine/NUISystem_CActionParamString.h with FABLE_RETAIL_CACTIONPARAMSTRING_INLINE_CTOR + _INLINE_DTOR (in-class ctor emitted as a pick-any COMDAT through the helper NewActionParamString); strict RELOCATION_MATCH PASS (HEAD LEAF_MISMATCH)

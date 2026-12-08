@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0041c88f	ACCEPT	??_GCActionParam@@UAEPAXI@Z	??_GCActionParam@NUISystem@@UAEPAXI@Z	respell (Ego_d, one PDB; RTTI slot 0 of ??_7CActionParam@NUISystem@@6B@ 0x0122F83C) + port onto engine/NUISystem_CComponent.h; new test

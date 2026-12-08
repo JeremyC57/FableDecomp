@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??_7CActionParam@@6B@	0122f83c	0041c88f	the witness's old row-local unscoped `struct CActionParam`; the port references ??_7CActionParam@NUISystem@@6B@, already bound at 0122f83c (witness 005334a0). No other landed source models CActionParam outside namespace NUISystem (0x0054DAE0's, the other one, is ported by run ct)

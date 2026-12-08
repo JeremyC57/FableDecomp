@@ -1,0 +1,18 @@
+HEAD CActionParam_ScalarDeletingDestructor_0041c8c5.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+HEAD CActionParam_ScalarDeletingDestructor_0047ce87.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+HEAD CActionParam_ScalarDeletingDestructor_0047cebd.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+HEAD CActionParam_ScalarDeletingDestructor_0047cef3.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+HEAD CActionParam_ScalarDeletingDestructor_0054a480.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+HEAD Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w23\agentDEF54\x\tmpzubb5wk5\t.dll : fatal error LNK1169: one or more multiply defined symbols found
+NEW CActionParam_ScalarDeletingDestructor_0041c8c5.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+NEW CActionParam_ScalarDeletingDestructor_0047ce87.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+NEW CActionParam_ScalarDeletingDestructor_0047cebd.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+NEW CActionParam_ScalarDeletingDestructor_0047cef3.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+NEW CActionParam_ScalarDeletingDestructor_0054a480.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+NEW Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w23\agentDEF54\x\tmpmao_gjhx\t.dll : fatal error LNK1169: one or more multiply defined symbols found
+NEW_REV CActionParam_ScalarDeletingDestructor_0041c8c5.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+NEW_REV CActionParam_ScalarDeletingDestructor_0047ce87.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+NEW_REV CActionParam_ScalarDeletingDestructor_0047cebd.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+NEW_REV CActionParam_ScalarDeletingDestructor_0047cef3.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+NEW_REV CActionParam_ScalarDeletingDestructor_0054a480.obj : error LNK2005: "void * __cdecl MakeOne(void)" (?MakeOne@@YAPAXXZ) already defined in 0041c88f.obj
+NEW_REV Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\w23\agentDEF54\x\tmp1q71blt3\t.dll : fatal error LNK1169: one or more multiply defined symbols found

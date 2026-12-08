@@ -1,0 +1,3 @@
+address	wrong landed spelling	right spelling	sources
+0054dae0	??0CActionParamString@@QAE@ABVCWideString@@@Z (self; unscoped, const reference)	??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z	Ego_r.pdb + FableWin.pdb (two PDBs); reloc_bindings already binds it at 0x0054DAE0 (witness 0x00582ACE). Applied by run ct
+0041c88f	??_GCActionParam@@UAEPAXI@Z (self; unscoped)	??_GCActionParam@NUISystem@@UAEPAXI@Z	Ego_d (egod_carved_names, one PDB); RTTI .?AVCActionParam@NUISystem@@ vftable 0x0122F83C slot 0. Applied by run bb

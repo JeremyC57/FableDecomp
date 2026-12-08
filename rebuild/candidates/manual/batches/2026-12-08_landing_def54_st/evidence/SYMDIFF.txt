@@ -1,0 +1,16 @@
+== 0054db10
+SAME 3
+GAINED	-	dabd35602bc2	??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z
+LOST	8c81d2babc7f	-	??0CActionParam@NUISystem@@QAE@XZ
+DIFF	47094e5693bb	759f2add8cf7	??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z
+LOST	5d9c1abfe235	-	?MakeOne@@YAPAVCActionParamString@NUISystem@@AAVCWideString@@@Z
+GAINED	-	95a71d464015	?MakeOne@@YAPAXAAVCWideString@@@Z
+== 0055fec0
+SAME 69
+DIFF	41c5080b5772	d309b8d9628c	??_GCActionParamString@NUISystem@@UAEPAXI@Z
+== 0055b040
+SAME 24
+DIFF	41c5080b5772	d309b8d9628c	??_GCActionParamString@NUISystem@@UAEPAXI@Z
+== 0054df50
+SAME 24
+DIFF	fe294c1a0da2	d309b8d9628c	??_GCActionParamString@NUISystem@@UAEPAXI@Z

@@ -106,13 +106,19 @@ public:
     CActionParamString(CWideString& value)
         : CActionParam(UI_ACTION_PARAM_TYPE_STRING),Value(value) { }
 #endif
+#ifdef FABLE_RETAIL_CACTIONPARAMSTRING_INLINE_DTOR
+    // DEF53 request (HEADER_REQUESTS): the inline dtor (both PDBs: ~CActionParamString user-declared `public virtual`), the same
+    // macro as engine/NUISystem_CActionParamString.h, so a TU that constructs this copy emits retail's /O2 ??_G body (0x0054DB10).
+    virtual ~CActionParamString() { }
+#else
     virtual ~CActionParamString();
+#endif
     CWideString Value;
 };
 #endif
-FABLE_STATIC_ASSERT(sizeof(CHoverable)==0x16c);
-FABLE_STATIC_ASSERT(sizeof(CClickable)==0x194);
-FABLE_STATIC_ASSERT(sizeof(CAction)==0x10);
-FABLE_STATIC_ASSERT(sizeof(CActionParamString)==0xc);
+FABLE_STATIC_ASSERT_AT(113, sizeof(CHoverable)==0x16c);
+FABLE_STATIC_ASSERT_AT(114, sizeof(CClickable)==0x194);
+FABLE_STATIC_ASSERT_AT(115, sizeof(CAction)==0x10);
+FABLE_STATIC_ASSERT_AT(116, sizeof(CActionParamString)==0xc);
 }
 #endif

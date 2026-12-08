@@ -8,10 +8,23 @@
 namespace NUISystem {
 class CActionParamString : public CActionParam {
 public:
+#ifdef FABLE_RETAIL_CACTIONPARAMSTRING_INLINE_CTOR
+    // DEF53 opt-in (rows 0x0055FEC0 / 0x0055B040, which construct it inline, and 0x0054DB10): the in-class body (type 4 at +4, the value
+    // copied into Value +8), as engine/NUISystem_CClickable.h's own copy; retail's out-of-line instance is 0x0054DAE0.
+    CActionParamString(CWideString& value) : CActionParam(UI_ACTION_PARAM_TYPE_STRING), Value(value) { }
+#else
     CActionParamString(CWideString& value);
+#endif
+#ifdef FABLE_RETAIL_CACTIONPARAMSTRING_INLINE_DTOR
+    // DEF53 opt-in (0x0054DB10 ??_GCActionParamString@NUISystem@@UAEPAXI@Z): user-declared per both PDBs (Ego_r / FableWin LF_ONEMETHOD
+    // ~CActionParamString: `public virtual`, not compiler-generated), defined inline so a TU emits retail's inline ??_G body (/O2 at
+    // 0x0054DB10: own vftable 0x01249520, ~CWideString on Value, then CActionParam's vftable 0x0122F83C).
+    virtual ~CActionParamString() { }
+#else
     virtual ~CActionParamString();
+#endif
     CWideString Value;                                                // +0x08
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CActionParamString) == 0xc);
+FABLE_STATIC_ASSERT_AT(16, sizeof(NUISystem::CActionParamString) == 0xc);
 #endif

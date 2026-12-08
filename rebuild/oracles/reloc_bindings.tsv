@@ -75,7 +75,6 @@ __ftol2	00bfea70	00405f40
 ??_7CFrameRateSmoother@@6B@	0122f168	00419747
 ??H@YI?AVCWideString@@ABV0@PBG@Z	0099bf30	0041a4c0
 ?Uninitialise@CGraphicFrameData@@QAEXXZ	009fcba0	0041c0e0
-??_7CActionParam@@6B@	0122f83c	0041c88f
 ??0CChangingStateComponent@NUISystem@@QAE@J@Z	0052cc50	0041cadc
 ??_7CYesNo@NUISystem@@6BCComponentBase2_Retail@1@@	0122f85c	0041cadc
 ??_7CYesNo@NUISystem@@6BCComponentBase3_Retail@1@@	0122f854	0041cadc
@@ -1170,7 +1169,6 @@ __stricmp	00bfeba8	004fb880
 ??_7CMovie@NUISystem@@6BCDrawableInterface@1@@	012487f4	005482d0
 ?GetDataFromDef@CMovie@NUISystem@@QAEXXZ	00547c10	005482d0
 ?sub@@YIXPAUCListArrow@@@Z	0041a8d0	0054c250
-??_7CActionParamString@@6B@	01249520	0054dae0
 ??_7CFrontEndButton@NUISystem@@6BCComponentInterface@1@@	01249554	0054e0b0
 ??_7CFrontEndButton@NUISystem@@6BCEventSinkInterface@1@@	01249528	0054e0b0
 ??_7CFrontEndButton@NUISystem@@6BCObserver_Retail@1@@	01249530	0054e0b0

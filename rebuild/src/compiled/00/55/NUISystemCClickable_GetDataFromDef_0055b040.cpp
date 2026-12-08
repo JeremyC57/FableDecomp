@@ -4,6 +4,7 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CACTIONPARAMSTRING_INLINE_DTOR   // DEF53: the inline dtor (both PDBs: user-declared public virtual); this TU's ??_GCActionParamString copy expands it
 #include "engine/NUISystem_CClickable.h"
 #include "engine/NUISystem_CUIDef.h"
 #include "engine/CDefPointer.h"

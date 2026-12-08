@@ -1,0 +1,7 @@
+post: 0054dae0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z
+post: 0054dae0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionParam@NUISystem@@UAE@XZ
+post: 0054dae0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCActionParam@NUISystem@@UAEPAXI@Z
+post: 0054dae0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	51	-	n	n	?NewActionParamString@@YAPAXAAVCWideString@@@Z
+post: re-witness control: the table holds no line witnessed by these rows (nothing to reproduce)
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 2} misses 0
+multi-target before 21 after 21 new []

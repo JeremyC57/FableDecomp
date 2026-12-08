@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given	note
+0054db10	??_GCActionParamString@NUISystem@@UAEPAXI@Z	RELOCATION_MATCH	??_GCActionParamString@NUISystem@@UAEPAXI@Z	the binding: new self_symbols line (0x0054DB10 has none today); Ego_d (egod_carved_names) one PDB; RTTI .?AVCActionParamString@NUISystem@@ vftable 0x01249520 slot 0
+0055fec0	?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ	RELOCATION_MATCH	?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ	self unchanged
+0054df50	?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ	RELOCATION_MATCH	?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ	self unchanged

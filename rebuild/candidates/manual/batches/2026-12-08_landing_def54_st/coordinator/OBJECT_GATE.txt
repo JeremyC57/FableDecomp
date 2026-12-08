@@ -1,0 +1,38 @@
+# coordinator object-level gate after pass 2 (2026-12-08): the 78 landed objects that define a CActionParam-family ??_G or the String ctor (DEF54 census CHAINS_STACKED), catalog route, pk_all with the landed bindings
+base: EQ 54, NEQ 23 | String ??_G EQ 4 | String ctor EQ 3 | Float EQ 1 | State EQ 7 | EBOOL EQ 5 | ULONG EQ 18, NEQ 3 | SLONG EQ 38, NEQ 9
+Every NEQ is a RETAIL_DISCARDED line (DEF53's 12 + DEF54's 23) and every line was seen NEQ; symeq of all 35 = 47f4026e5097 (relocations included)
+00532d90	??_GCActionParam@NUISystem@@UAEPAXI@Z
+005334a0	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00533720	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00535ab0	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00535ac0	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00544d20	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00544d20	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
+00549b20	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00549b20	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+0054a480	??_GCActionParam@NUISystem@@UAEPAXI@Z
+0054b4b0	??_GCActionParam@NUISystem@@UAEPAXI@Z
+0054b4b0	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+0054dae0	??_GCActionParam@NUISystem@@UAEPAXI@Z
+0054db10	??_GCActionParam@NUISystem@@UAEPAXI@Z
+0054df50	??_GCActionParam@NUISystem@@UAEPAXI@Z
+0055b040	??_GCActionParam@NUISystem@@UAEPAXI@Z
+0055fec0	??_GCActionParam@NUISystem@@UAEPAXI@Z
+0056ad40	??_GCActionParam@NUISystem@@UAEPAXI@Z
+0056ad40	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+00577ac0	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00577ac0	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+005a6ca1	??_GCActionParam@NUISystem@@UAEPAXI@Z
+005a6ca1	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+00601310	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00601310	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
+006096e0	??_GCActionParam@NUISystem@@UAEPAXI@Z
+006096e0	??_GCActionParamULONG@NUISystem@@UAEPAXI@Z
+00626110	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00626110	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+00626750	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00626750	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+00627be0	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00627be0	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z
+00628000	??_GCActionParam@NUISystem@@UAEPAXI@Z
+00628000	??_GCActionParamSLONG@NUISystem@@UAEPAXI@Z

@@ -2357,8 +2357,8 @@ address	set	witnessed_by_other_row	symbol
 0073fbc0	fablewin	n	?GetAnimFilter@CModeCarryingGenericBox@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 0073fc90	fablewin	n	?GetType@CModeCarryingPlateStand@NCreatureMode@@UBEKXZ
 0073fca0	fablewin	n	?GetAnimFilter@CModeCarryingPlateStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
-0073fd60	fablewin	n	?GetType@CModeCarryingGoodsStand@NCreatureMode@@UBEKXZ
-0073fd70	fablewin	n	?GetAnimFilter@CModeCarryingGoodsStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+0073fd60	fablewin	y	?GetType@CModeCarryingGoodsStand@NCreatureMode@@UBEKXZ
+0073fd70	fablewin	y	?GetAnimFilter@CModeCarryingGoodsStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 0073fe40	fablewin	n	?GetType@CModeCrouch@NCreatureMode@@UBEKXZ
 0073fe50	fablewin	n	?GetAnimFilter@CModeCrouch@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 0073fe60	fablewin	n	?IsRemoveOnDeactivate@CModeCrouch@NCreatureMode@@UBE_NXZ
@@ -2434,10 +2434,11 @@ address	set	witnessed_by_other_row	symbol
 00743a90	fablewin	y	??1?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@QAE@XZ
 00743ca0	fablewin	n	?GetAnimFilter@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 00743cb0	fablewin	n	?IsRemoveOnDeactivate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UBE_NXZ
+00743dd0	fablewin	n	?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ
 00743e50	fablewin	n	?GetAnimUpdateType@CModeWalkInAllDirections@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ
 00743e60	fablewin	n	?Insert@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QAEXABKABVCRegisteredModeInfo@CTCCreatureModeManager@@@Z
-007440d0	fablewin	n	?GetAnimFilter@CModeHoverNormal@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
-00744100	fablewin	n	?GetAnimUpdateType@CModeHoverNormal@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ
+007440d0	fablewin	y	?GetAnimFilter@CModeHoverNormal@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+00744100	fablewin	y	?GetAnimUpdateType@CModeHoverNormal@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ
 00744270	fablewin	n	?GetInterfaceType@CTCCreatureModeManager@@UBE?AW4ETCInterfaceType@@XZ
 007442a0	fablewin	n	?HasFrameUpdate@CTCCreatureModeManager@@MBE_NXZ
 00745d70	fablewin	n	?Release@?$CDefPointer@$$CBVCPerceivedThingDef@@@@QAEXXZ
@@ -7302,6 +7303,7 @@ address	set	witnessed_by_other_row	symbol
 012491f4	egod	y	??_7CFrontEndList@NUISystem@@6BCActionParam@1@@
 012491fc	egod	y	??_7CFrontEndList@NUISystem@@6BCObserver@1@@
 01249224	egod	y	??_7CFrontEndList@NUISystem@@6BCUIInterface@1@@
+01249520	egod	y	??_7CActionParamString@NUISystem@@6B@
 012497b4	egod	y	??_7CFrontEndScreen@NUISystem@@6BCActionParam@1@@
 012497bc	egod	y	??_7CFrontEndScreen@NUISystem@@6BCObserver@1@@
 012497e4	egod	y	??_7CFrontEndScreen@NUISystem@@6BCUIInterface@1@@
@@ -7628,6 +7630,7 @@ address	set	witnessed_by_other_row	symbol
 012679d4	egod	y	??_7CModeVulnerable@NCreatureMode@@6B@
 01267a54	egod	y	??_7CModeCarryingGenericBox@NCreatureMode@@6B@
 01267aa0	egod	y	??_7CModeCarryingPlateStand@NCreatureMode@@6B@
+01267ae8	egod	y	??_7CModeCarryingGoodsStand@NCreatureMode@@6B@
 01267b34	egod	y	??_7CModeCrouch@NCreatureMode@@6B@
 01267b74	egod	y	??_7CModeSitChair@NCreatureMode@@6B@
 01267bfc	egod	y	??_7CModeSitBench@NCreatureMode@@6B@
@@ -7669,6 +7672,8 @@ address	set	witnessed_by_other_row	symbol
 012686c8	egod	y	??_7CModeDragonStrafe@NCreatureMode@@6B@
 01268718	egod	y	??_7CModeDragonStrafeBurninate@NCreatureMode@@6B@
 01268774	egod	y	??_7CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@6B@
+012687ac	egod	y	??_7CModeWalkInAllDirections@NCreatureMode@@6B@
+012687fc	egod	y	??_7CModeHoverNormal@NCreatureMode@@6B@
 01268854	egod	y	??_7CTCCreatureModeManager@@6B@
 012688cc	egod	y	??_7CTCPerceiveThing@@6B@
 01268964	egod	y	??_7CTCBed@@6B@

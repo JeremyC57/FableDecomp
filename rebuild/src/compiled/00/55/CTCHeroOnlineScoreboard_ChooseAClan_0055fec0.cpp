@@ -23,6 +23,7 @@
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CTEXT
+#define FABLE_RETAIL_CACTIONPARAMSTRING_INLINE_DTOR   // DEF53: the inline dtor (both PDBs: user-declared public virtual); this TU's ??_GCActionParamString copy expands it
 #include "fable_string.h"
 #include "engine/CThing.h"
 #include "engine/CTCBase.h"

@@ -1,0 +1,18 @@
+addr       parity           behav  name
+0054db10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0055fec0   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+0055fec0   WARN SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+0055fec0   RELOCATION_MATCH PASS   ChooseAClan
+0055b040   RELOCATION_MATCH PASS   GetDataFromDef
+0054df50   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+0054df50   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0054df50   WARN SHARED_HEADER_AVAILABLE CObserver (engine/CObserver.h)
+0054df50   WARN SHARED_HEADER_AVAILABLE CHoverable (engine/CHoverable.h)
+0054df50   RELOCATION_MATCH PASS   GetDataFromDef
+
+WINS: 4
+  0054db10 RELOCATION_MATCH NUISystem::CActionParamString::??_GCActionParamString@NUISystem@@UAEPAXI@Z
+  0055fec0 RELOCATION_MATCH CTCHeroOnlineScoreboard::?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ
+  0055b040 RELOCATION_MATCH NUISystem::CClickable::?GetDataFromDef@CClickable@NUISystem@@QAEXXZ
+  0054df50 RELOCATION_MATCH NUISystem::CFrontEndButton::?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ
+EXIT 0

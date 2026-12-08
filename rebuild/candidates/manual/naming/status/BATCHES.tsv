@@ -476,7 +476,6 @@ T1	other	CAIStateGroup_MinionGossip	1	1	engine/CAIStateGroup_MinionGossip.h	0090
 T1	other	CAIStateGroup_WorkBase	1	1	engine/CAIStateGroup_WorkBase.h	00916790
 T1	other	CActionDropGenericBox	1	1		0128d7bc
 T1	other	CActionParam	1	1		0122f83c
-T1	other	CActionParamString	1	1		01249520
 T1	other	CActiveEntityScriptBase	1	35	engine/CActiveEntityScriptBase.h	00ce1110
 T1	other	CAnimFilterAnyGroup	1	1	engine/CAnimFilterAnyGroup.h	0127261c
 T1	other	CAnimFilterBase	1	1	engine/CAnimFilterBase.h	0122ffcc
@@ -1405,7 +1404,6 @@ T3	other	CAIStateGroup_VersusScorpionKing	1	1	engine/CAIStateGroup_VersusScorpio
 T3	other	CAT_BanditAlly	1	1		00f079d0
 T3	other	CAction	1	1		0053fd00
 T3	other	CActionFollowCreature	1	1		00905180
-T3	other	CActionParamString	1	1		0054dae0
 T3	other	CActionPlayCombatAnimation	1	1		00903590
 T3	other	CActiveQuest	1	1		004b9b90
 T3	other	CAnimFilterOfGroup	1	3	engine/CAnimFilterOfGroup.h	00739db0
@@ -1740,7 +1738,6 @@ T3	standin	PKCAutoDelete	11	12		00c09920 00c099f0 00c2f030 00c2f150 00c2f270 012
 T3	standin	CVtable_012bedcc	10	10		00c70120 00c701d0 00c701e0 00c70480 00c705b0 00c70750 00c70840 00c708a0 00c70a30 012bedcc
 T3	standin	CVtable_012bede0	10	10		00c70b00 00c70bb0 00c70bc0 00c70e50 00c70f80 00c71120 00c71210 00c71270 00c71400 012bede0
 T3	standin	S	10	10		00578df1 005925ca 005925db 005929df 0059aa21 005ba50e 005ba539 00a0be10 00b9d650 00c49640
-T3	standin	global_Methods	10	10		006922e0 00743e30 007440e0 00987cf0 00afe480 00b0a110 00b0f8c0 00b15ad0 00b1ae40 00b1ff50
 T3	standin	CAsyncDecoder_00c48640	9	10		00c47f10 00c48640 01215910 01215918 01215920 0121592b 012159e1 012159e9 012159f4
 T3	standin	CMasterObject_00c4c8b0	9	10		00c4c330 01215fc3 01215fcb 01215fd3 01215fde 01215ff0 01215ff8 01216000 0121600b
 T3	standin	CMemberHandler_00c08940	9	10		00c104f0 012113b4 012113bc 012113c4 012113cc 012113d4 012113dc 012113e4 012113ec
@@ -1750,6 +1747,7 @@ T3	standin	CVtable_012b8ed4	8	9		00c57460 00c57490 00c57780 00c57800 00c579c0 00
 T3	standin	CVtable_012bf0c8	8	10		00c77410 00c77430 00c77440 00c77470 00c774a0 00c774f0 00c775a0 012bf0c8
 T3	standin	PKCStaticQueue	8	8		00c49e30 00c49f10 00c4bb20 00c4beb0 01215c30 01215c50 01215e50 01215ef0
 T3	standin	_Rb_tree_iterator	8	8		00685700 006da3b0 0083ada0 0083adc0 0083add0 0083ade0 009d1fe0 00ad0a30
+T3	standin	global_Methods	8	8		006922e0 00987cf0 00afe480 00b0a110 00b0f8c0 00b15ad0 00b1ae40 00b1ff50
 T3	standin	CMasterObject_00c4cd80	7	7		01215f5d 01215f65 01215f6d 01215f75 01215f7d 0121603a 01216042
 T3	standin	CTCDPhysicalObstruction_00c2a8c0	7	7		012135cf 012135d7 012135e2 012135ea 012135f5 012135fd 01213608
 T3	standin	CTCDPhysicalObstruction_00c2a9b0	7	7		0121361a 01213625 01213630 0121363b 01213643 0121364b 01213653
@@ -4042,7 +4040,6 @@ T3	-	CMasterObject_00c4cd80	2	4		00c4c440 00c4cd80
 T3	-	CMember_00c34dd0	2	4		00c34dd0 012b501c
 T3	-	CModeDragonFireBeam	2	4		008d8620 008db620
 T3	-	CModeDragonFlying	2	6		00743000 008e1150
-T3	-	CModeHoverBase	2	5		00743d40 008eac40
 T3	-	CNPCNameMapTree	2	4		00528610 005289c0
 T3	-	CNamedSet	2	5		00c10120 00c101d0
 T3	-	COpinionState_00c37c90	2	3		00c37c90 012b5370
@@ -4660,6 +4657,7 @@ T3	-	CModeDragonHover	1	3		00741b60
 T3	-	CModeDragonRearUp	1	2		008d84f0
 T3	-	CModeDragonStrafe	1	2		008ddfb0
 T3	-	CModeDragonStrafeBurninate	1	2		008e1580
+T3	-	CModeHoverBase	1	3		00743d40
 T3	-	CModeJackOfBladesFlash	1	2		008d7e60
 T3	-	CModeScorpionKingExhausted	1	2		008d82b0
 T3	-	CModeSitBase	1	2		00f35a10

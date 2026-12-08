@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+0054db10	ACCEPT	??_GCActionParamString@NUISystem@@UAEPAXI@Z	??_GCActionParamString@NUISystem@@UAEPAXI@Z	the String binding (new self_symbols line; Ego_d one PDB; RTTI slot 0) + port onto engine/NUISystem_CActionParamString.h (INLINE_CTOR + INLINE_DTOR opt-ins); leaf unchanged
+0055fec0	ACCEPT	?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ	?ChooseAClan@CTCHeroOnlineScoreboard@@AAEXXZ	defines FABLE_RETAIL_CACTIONPARAMSTRING_INLINE_DTOR (engine/NUISystem_CClickable.h add-only opt-in, Q53-3): its String ??_G copy becomes retail 0x0054DB10 /O2 body; leaf unchanged
+0055b040	ACCEPT	?GetDataFromDef@CClickable@NUISystem@@QAEXXZ	?GetDataFromDef@CClickable@NUISystem@@QAEXXZ	as 0x0055FEC0; leaf unchanged
+0054df50	ACCEPT	?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ	?GetDataFromDef@CFrontEndButton@NUISystem@@QAEXXZ	one line in its kept local model (virtual ~CActionParamString() { }, user-declared public virtual in both PDBs): String copy becomes the retail /O2 body; leaf unchanged

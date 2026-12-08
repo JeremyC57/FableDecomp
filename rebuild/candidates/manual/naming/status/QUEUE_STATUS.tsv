@@ -10496,7 +10496,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13332	land1123nf290	0049d8f0	?SetAsPaused@CWorld@@IAEX_N@Z	closed	
 13334	land1123nf290	004fb310	?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ	closed	
 13335	land1123nf290	00968230	?WalkToPoint@CAIStateGroup_TavernKeeper@@QAE_NABVC3DVector@@ABVCRightHandedSet@@@Z	partial	?WalkToPoint@CAIStateGroupTavernKeeperMethods@@QAE_NABVC3DVector@@ABVCRightHandedSet@@@Z
-13336	land1123nf290	0054dae0	??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z	partial	??0CActionParamString@
+13336	land1123nf290	0054dae0	??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z	closed	
 13337	land1123nf290	009cc530	?CreateSymbolMap@CBankFile@@QBEXAAVCSymbolMap@@_N@Z	closed	
 13338	land1123nf290	00a36df0	?GetEventTime@C3DAnimationStats@@QBEMABVCCharString@@@Z	no_binding	
 13339	land1123nf290	0093e760	?SetAsLookAtThing@CBrainOutput@@QAEXABVCThing@@J@Z	closed	
@@ -11221,4 +11221,5 @@ line	tag	address	correct_symbol	status	other_spellings
 14258	PRIORITY beh55	0099abd0	?GetPosition@CDiskFileWin32@@UBEJXZ	closed	
 14259	PRIORITY beh55	0099aa90	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	partial	?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z
 14263	PRIORITY beh56	013d27ec	?g_staticInflate@@3USStaticInflateState@@A	open	?InflateStream@CCompressorZlib@@0Uz_stream_s@@A
-14299	PRIORITY def54	0054dae0	??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z	partial	??0CActionParamString@
+14299	PRIORITY def54	0054dae0	??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z	closed	
+14304	PRIORITY beh65	00743d40	??1CModeHoverBase@NCreatureMode@@QAE@XZ	open	??1CEventContainer_00743d40@@QAE@XZ || ??1CModeHoverBase || ?CModeHoverNormal_Destruct@@YIXPAX@Z

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0054dae0   RELOCATION_MATCH PASS   CActionParamString
+
+WINS: 1
+  0054dae0 RELOCATION_MATCH NUISystem::CActionParamString::??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z

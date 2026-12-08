@@ -1,0 +1,3 @@
+address	from	to	why
+0054dae0	split_fixable	agree_pdb	self respelt from the unscoped const-reference ??0CActionParamString@@QAE@ABVCWideString@@@Z to the Ego_r + FableWin ??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z; run ct
+01249520	split_fixable	agree_pdb	the ??_7CActionParamString@@6B@ 01249520 line (witness 0054dae0) deleted (TABLE_CHANGES): only the scoped ??_7CActionParamString@NUISystem@@6B@ spelling is left at 0x01249520; run ct

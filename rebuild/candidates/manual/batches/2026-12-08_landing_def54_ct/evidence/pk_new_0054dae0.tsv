@@ -1,0 +1,6 @@
+# leaf ??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CActionParam@NUISystem@@QAE@W4EActionParamType@1@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CActionParam@NUISystem@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCActionParam@NUISystem@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	45	-	n	n	??_GCActionParamString@NUISystem@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	51	-	n	n	?NewActionParamString@@YAPAXAAVCWideString@@@Z

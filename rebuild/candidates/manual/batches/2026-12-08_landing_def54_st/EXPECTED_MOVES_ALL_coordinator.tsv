@@ -1,0 +1,5 @@
+address	from	to	why
+0054dae0	split_fixable	agree_pdb	self respelt from the unscoped const-reference ??0CActionParamString@@QAE@ABVCWideString@@@Z to the Ego_r + FableWin ??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z; run ct
+01249520	split_fixable	agree_pdb	the ??_7CActionParamString@@6B@ 01249520 line (witness 0054dae0) deleted (TABLE_CHANGES): only the scoped ??_7CActionParamString@NUISystem@@6B@ spelling is left at 0x01249520; run ct
+0041c88f	agree_std	agree_pdb	self respelt from the unscoped made-up ??_GCActionParam@@UAEPAXI@Z to the Ego_d (egod_carved_names) ??_GCActionParam@NUISystem@@UAEPAXI@Z (one PDB); run bb
+0122f83c	split_fixable	agree_pdb	the ??_7CActionParam@@6B@ 0122f83c line (witness 0041c88f) deleted (TABLE_CHANGES): only the scoped ??_7CActionParam@NUISystem@@6B@ spelling is left at 0x0122F83C; run bb
