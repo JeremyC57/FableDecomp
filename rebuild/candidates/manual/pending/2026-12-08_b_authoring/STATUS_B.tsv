@@ -51,3 +51,8 @@ address	state	best_grade	grades	best_source	note
 00645853	not_started	-	0	-	run7: not reached (context spent on rows 1-2)
 00e5e5a0	not_started	-	0	-	run7: not reached (context spent on rows 1-2)
 0040a7f0	not_started	-	0	-	run7: not reached (context spent on rows 1-2)
+0048e0a2	matched	RELOCATION_MATCH	24	/opt/fable_lane/w22/b1208/0048e0a2/0048e0a2.cpp	run8: FableWin statement forms ML..BR + brackets (GetWidth/GetHeight RHS, back extents products); vt PASS; vland strict PASS no WARN; pick-any 4/4 EQ with BOX_OWNER_SPEED_PASS26 + size pragma before and after includes (coordinator: scaffolding rule wording); NAME_FIXES caller 0x00643EB2
+00645853	not_started	-	0	-	run8: not reached (context spent on row 1 match + pick-any fix); 00645853 has FableWin structure notes in NOTES.md
+00e5e5a0	not_started	-	0	-	run8: not reached (context spent on row 1 match + pick-any fix); 00645853 has FableWin structure notes in NOTES.md
+0040a7f0	not_started	-	0	-	run8: not reached (context spent on row 1 match + pick-any fix); 00645853 has FableWin structure notes in NOTES.md
+0048e0a2	matched	RELOCATION_MATCH	25	/opt/fable_lane/w22/b1208/0048e0a2/0048e0a2.cpp	run8 final r28: vt PASS; vland strict PASS no WARN; pick-any 4/4 EQ (BOX_OWNER_SPEED_PASS26 + size pragma at row head and re-issued after the sprite header; only box ctor COMDAT changes v r23) -- coordinator ruling on size-pragma rule wording; fallback v/r23.cpp

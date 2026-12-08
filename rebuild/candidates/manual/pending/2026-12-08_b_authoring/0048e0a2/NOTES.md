@@ -1,3 +1,29 @@
+# 0048e0a2 CSubtitleRenderer::DrawBox -- RUN 8 (B12B): MATCHED, RELOCATION_MATCH (1772), 25 grades total (15 this run); final = v/r28.cpp body-equal; 0048e0a2.cpp
+What made it match (symptom -> source form):
+- ML/MR/BL/BM/BR forms -> FableWin statement order and spellings (h72 -> h38): ml_width read before ml_height/ml_pos; mr_coord_x =
+  tl_pos.X+width-mr_width and bm_coord_y = tl_pos.Y+height-bm_height as named locals (FableWin S_BPREL32 names, -0x160/-0x1E8); MR guarded by
+  ml_height (FableWin fld [ebp-1DCh] 0x01A65A26); bl_pos.Y = tl_pos.Y+tl_height+ml_height (retail CSEs TLY+tl_height into [ebp+34h]); br_pos inline.
+- back-section push/x87 interleave (0x0048E6F6..) -> bracketed products `w-(tl_width*2.0f)` / `h-(tl_height*2.0f)` (h38 -> h30).
+- TLY' kept on x87 (fst) v retail fstp + `fsub [ebp+3Ch]`, and the text_box / uv-temp slot swap (packer tie: both density 1375, traced
+  with pk/phook.py, pk/slots.py) -> `(text_box.GetWidth())` and `(text_box.GetHeight())` bracketed: RELOCATION_MATCH. GetHeight bracket
+  alone h2, offset product bracketed h30; tl_pos before the height (r14/r15) fixes TLY but spills BRY (and contradicts FableWin's order).
+- Pick-any: under the size pragma the box-sprite ctor copy 0x0041BEB0 differs (ebp frame, out-of-line C2DBoxF copy); BOX_OWNER_SPEED_PASS26
+  fixes it, but its optimize("", on) reset then needs the size pragma re-issued after the includes, and the in-class position ctor
+  0x00493AC2 (a size copy) needs the pragma before the includes too (r25: pragma after only -> 0x00493AC2 NEQ 171 v 153). r27: both, 4/4 EQ.
+Coordinator: the size-pragma scaffolding rule (2026-11-20) says a row using such a block "must not carry a row-head optimize pragma before
+  its include of the header"; this row carries one before AND one after (the row body compiles under the after one; the before one only
+  keeps the in-class position ctor a size copy). Decide whether that is acceptable. The landed sibling DrawButtonGraphics 0x0048E78E uses the
+  same BOX_CTOR_BODY under a row-head size pragma only, so its object likely carries the NEQ 0x0041BEB0 copy (not checked).
+- r28 (final): the re-issued size pragma sits directly after CEnginePrimitive2DSprite.h; object v r23 COMDAT by COMDAT: only the box-sprite
+  ctor differs (149 -> 171, now EQ) -- size-pragma condition 1 measured. Rule-clean alternative for the coordinator (not built): r25 shape
+  (no row-head pragma before the includes) plus an additive opt-in that size-wraps the position ctor 0x00493AC2 out of class. Fallback if
+  neither form is accepted: v/r23.cpp (row-head pragma only; RELOCATION_MATCH, but 0x0041BEB0 NEQ, leaf-referenced -> held).
+- Second pick-any checker: $S/w22/b24c/0070d940/c9/pk.py is hard-coded to row 0x0070D940's copies; substituted a reloc_bindings lookup of
+  every emitted COMDAT (emitted.txt): only the four bound ones above have retail addresses, all EQ.
+- EXTRA_RULES checked: no Inferred statement, no inline_depth (no Revisit line), no strong duplicate definition (R3), no header overlay.
+- NAME_FIXES.tsv (run 7): landed caller 0x00643EB2 binds 0x0048E0A2 as a made-up free function ?DrawBox@@YIX... over CRetailHandleVector.
+- Grade-log note: run-8 grades r13..r17 were first logged in v/ATTEMPTS.log (W not exported); moved into ATTEMPTS.log.
+
 # 0048e0a2 CSubtitleRenderer::DrawBox -- RUN 7 (B12B) END: working, best DIFFER(1779v1772) h72 (v/r11.cpp = differ/0048e0a2.cpp), 10 grades
 - r10/r11 (the move): FableWin's `C2DVector tl_pos = text_box.GetTLPos();` named local after GetWidth/GetHeight and its three
   C2DVector operator+ positions (tr_pos = tl_pos + C2DVector(tl_width+tm_width,0); ml_pos = tl_pos + C2DVector(0,tl_height); back TL =
