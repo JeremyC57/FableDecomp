@@ -196,6 +196,8 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
 
 ## Account B, 2026-12-02
 
+**Lane (2026-12-08, B):** `/opt/fable_lane` in this container (`source /opt/fable_lane/wine/env.sh; export S=/opt/fable_lane`); proven and gaps in the last GOTCHAS line.
+
 The closest-50 review landed the viewport destructor, keyframe interpolation, subtitle preparation and TGA writer. The remaining rows have been released. Each hold has a measured result and a source or patch path. [Per-row handoff](../rebuild/candidates/manual/pending/2026-12-02_park50/RESULTS.tsv)
 
 ## Account A, 2026-11-28 late (owner: naming resumed, two agents)
