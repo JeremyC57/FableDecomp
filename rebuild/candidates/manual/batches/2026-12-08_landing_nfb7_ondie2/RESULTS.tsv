@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00aecca0	ACCEPT	?OnDie@@YIXPAVCTCMapwho@@@Z	?DeleteData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@SIXPAX@Z	self respell (Ego_r 0x00AB0A00 + FableWin 0x02EF8C10; not an ICF fold) onto engine/CParticleEmitterDatabase.h DTOR_DECL; RELOCATION_MATCH PASS strict + non-strict (HEAD: strict LEAF_MISMATCH)

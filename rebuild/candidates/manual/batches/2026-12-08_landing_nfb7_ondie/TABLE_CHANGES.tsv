@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	?Destroy_00676720@@YIXPAX@Z	00676720	00676840	respelt: 0x00676840 is now CCountedPointer<CRandomAppearanceMorph>::Reset and stores DeleteData under its self ?DeleteData@?$CCountedPointer@VCRandomAppearanceMorph@@@@SIXPAX@Z
+delete	?Destroy_00aecca0@@YIXPAX@Z	00aecca0	00aeccc0	respelt: 0x00AECCC0 is now CCountedPointer<NParticleEngine::CParticleEmitterDatabase>::Reset and stores DeleteData under its self
+delete	@Mapwho_PreDie@4	00675b10	00676720	respelt: 0x00676720 now calls ??1CRandomAppearanceMorph@@QAE@XZ = 0x00675B10's new self
+delete	??1CStringKeyedTable_006fd040@@QAE@XZ	006fd040	00aecb80	respelt: 0x00AECB80 now calls ??1CSymbolMap@@UAE@XZ = 0x006FD040's self
+delete	?DestroyRange@@YIXPAUSNodeEntry@@0ABUSNonscalarPtrIteratorTag@@@Z	00ae9d50	00aecb80	respelt: 0x00AECB80 now calls 0x00AE9D50's self (std::__destroy_aux<pair<long,CCountedPointer<NParticleEngine::CParticleEmitter> >*>)
+delete	??1CMember_006753b0@@QAE@XZ	006753b0	00675b10	respelt: 0x00675B10 now calls ??1?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@...@std@@QAE@XZ, already bound to 0x006753B0 (witness 0x00676740)
+delete	?DestroyRange_00675850@@YIXPAUSEntry_00675b10@@0ABUSScalarTag@@@Z	00675850	00675b10	respelt: 0x00675B10 now calls ??$__destroy_aux@PAV?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@@std@@..., already bound to 0x00675850 (witness 0x00675980)

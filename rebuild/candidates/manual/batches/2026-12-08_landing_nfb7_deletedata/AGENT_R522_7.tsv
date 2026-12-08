@@ -1,0 +1,21 @@
+address	run	kind	note (orig/ v rows/ diffed per row)
+007f3f00	deletedata	port	local CTCMapwho + extern Mapwho_Cleanup stand-ins dropped; CCountedPointer<T>::DeleteData instantiated on engine/CCountedPointer.h + engine/CTCLightningNode.h (new add-only FABLE_RETAIL_CTCLIGHTNINGNODE_BRANCH_DTOR_DECL; PPID + HDRCHECK2 =same)
+007a4120	deletedata	port	the same on engine/CTCWillLightning.h (new add-only FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_DTOR_DECL)
+009a73b0	deletedata	port	DeleteData on engine/CCountedPointer.h; T = a local CProfileManager declaring only its destructor (no engine/CProfileManager.h exists; 0x009A6610 declares it locally too)
+009a7510	deletedata	port	the local SCountBlock / CCountedPointer_009a73b0 models dropped for engine/CCountedPointer.h's Reset (the 0x0069C3D0 recipe)
+009a6610	deletedata	port	the local CPProfile wrapper (a CCountedPointer<CProfileManager> subclass) dropped; member +0xF8 is engine/CCountedPointer.h's CCountedPointer<CProfileManager> (8 bytes, unchanged layout), its Reset declared by the existing FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+007f2360	deletedata	port	the row-local top-level struct CLightningBranch became engine/CTCLightningNode.h's nested class (BRANCH_DTOR_DECL)
+007f2dc0	deletedata	port	one #define FABLE_RETAIL_CTCLIGHTNINGNODE_BRANCH_DTOR_DECL (header opt-in)
+00aecb80	ondie	port	local stand-ins dropped; engine/CParticleEmitterDatabase.h (new add-only FABLE_RETAIL_CPARTICLEEMITTERDATABASE_DTOR_DECL) + fable_containers.h FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL
+00aecca0	ondie	port	DeleteData on engine/CCountedPointer.h + engine/CParticleEmitterDatabase.h
+00aeccc0	ondie	port	Reset recipe on the same headers
+00675b10	ondie	port	local stand-ins dropped; engine/CRandomAppearanceMorph.h (new add-only FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_DTOR_DECL) + stlport/fable_map.h + FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+00676720	ondie	port	DeleteData on engine/CCountedPointer.h + engine/CRandomAppearanceMorph.h
+00676840	ondie	port	Reset recipe on the same headers
+00668ed0	ondiecd	port needed (HELD)	the HEAD stand-in class CTCMapwho { int dummy; } became a member-less row-local CThingBodyReorienter while engine/CThingBodyReorienter.h exists: a layout change in a local model = a port onto that header (CThing*, not NFB7's): H-NFB7-1, HELD.tsv
+00c3a950	libpk	rename	self class CInterpolatedFloat_00c3a950 -> CInterpolatedFloat (same base CRampedParam, same members, same body)
+00c2d210	libpk	rename	local class CInterpolatedFloat_00c3a950 -> CInterpolatedFloat (same layout, same members)
+00c2d5e0	libpk	rename	the same rename
+00c38cd0	libpk	rename (flagged)	local empty struct CRange { Set(long,long) } -> empty CInterpolatedFloat { SetTarget(float,float) }: name and callee parameter types change, no layout change (member +0x138 stays empty; no shared CInterpolatedFloat header exists); the long words go by their float bits (F-NFB7-3)
+00c118e0	libpk	port	the local empty CTarget_00c118e0 (+0x7D8) became libpk/CFader.h's CFader (new add-only FABLE_RETAIL_CFADER_SETVALUE_DECL; PPID 57 includers same, HDRCHECK2 existing macros same)
+005cc091	unsheathe	port	the local CAggregate_005cc091 / CMember_0048afb0 / CCreatureActionBase models dropped; engine/CCreatureAction_UnsheatheItemFromInventory.h (new add-only FABLE_RETAIL_CCREATUREACTION_UNSHEATHE_IMPLICIT_DTOR) + engine/CCountedPointer.h FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY; closes T3 nf423 line 2904 on the shared header

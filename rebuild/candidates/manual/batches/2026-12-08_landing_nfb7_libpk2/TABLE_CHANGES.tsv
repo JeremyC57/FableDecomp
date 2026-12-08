@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?Set@CRange@@QAEXJJ@Z	00c3a950	00c38cd0	respelt: 0x00C38CD0 now calls ?SetTarget@CInterpolatedFloat@@QAEXMM@Z = 0x00C3A950's new self
+delete	?SetTarget@CInterpolatedFloat_00c3a950@@QAEXMM@Z	00c3a950	00c2d210	respelt: 0x00C2D210 / 0x00C2D5E0 now call ?SetTarget@CInterpolatedFloat@@QAEXMM@Z = 0x00C3A950's new self (the old spelling was its self)
+delete	?Transfer@CTarget_00c118e0@@QAEXPAX0@Z	00c25ff0	00c118e0	respelt: 0x00C118E0 now calls ?SetValue@CFader@@QAEXMM@Z = 0x00C25FF0's self (libpk/CFader.h FABLE_RETAIL_CFADER_SETVALUE_DECL)

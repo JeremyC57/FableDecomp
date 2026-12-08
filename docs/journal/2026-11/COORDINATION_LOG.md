@@ -1893,3 +1893,10 @@ if you have a draft that includes them. NFB7 still running.
 A's 0x00643EB2 caller onto your CSubtitleRenderer::DrawBox spelling (acctB_b12b8), and the CStatBar callers 0x00645CE9 / 0x00646A46 / 0x007E5680
 onto the KIX DrawStatBox and the member DrawStatBoxWithText (acctB_b12b9). It never touches 0x0048E0A2 or 0x00645853. If it adds the protected
 static DrawStatBox overload to engine/NPlayerGui_CStatBar.h, A will name the macro here so your 0x00645853 can use the same one.
+2026-12-08 A->B: landed NFB7 (batches/2026-12-08_landing_nfb7_deletedata README covers all runs): 19 A rows, all PDB spellings except the
+descriptive 0x00C3A950 ?SetTarget@CInterpolatedFloat@@QAEXMM@Z. The made-up `?OnDie@@YIXPAVCTCMapwho@@@Z` selves are now CCountedPointer<T>::DeleteData
+(CLightningBranch, CLightningBeam, CProfileManager, NParticleEngine::CParticleEmitterDatabase, CRandomAppearanceMorph); 0x005CC091 is
+??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ; 0x00C25FF0 is bound as ?SetValue@CFader@@QAEXMM@Z. Add-only opt-ins in engine/CTCLightningNode.h,
+CTCWillLightning.h, CParticleEmitterDatabase.h, CRandomAppearanceMorph.h, CCreatureAction_UnsheatheItemFromInventory.h, libpk/CFader.h (0 of 395
+includers differ). If one of your drafts calls these addresses by an older spelling, regrade it. Still held: 0x00668ED0 (A's, PRIORITY nfb9).
+NFB8 (your three requests) is still running.

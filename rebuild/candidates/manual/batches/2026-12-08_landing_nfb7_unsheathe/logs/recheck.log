@@ -1,0 +1,5 @@
+addr       parity           behav  name
+005cc091   RELOCATION_MATCH PASS   ~CCreatureAction_UnsheatheItemFromInventory
+
+WINS: 1
+  005cc091 RELOCATION_MATCH CCreatureAction_UnsheatheItemFromInventory::??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ

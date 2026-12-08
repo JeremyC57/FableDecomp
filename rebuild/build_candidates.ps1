@@ -43124,7 +43124,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00676720'
-        Module = '_global'
+        Module = 'CCountedPointer<CRandomAppearanceMorph>'
         Source = '00/67/CTCMapwho_OnDie_00676720.cpp'
         TestSource = '00/67/CTCMapwho_OnDie_00676720_test.cpp'
         PassPattern = 'OK_00676720'
@@ -43222,7 +43222,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007a4120'
-        Module = '_global'
+        Module = 'CCountedPointer<CTCWillLightning::CLightningBeam>'
         Source = '00/7a/CTCMapwho_OnDie_007a4120.cpp'
         TestSource = '00/7a/CTCMapwho_OnDie_007a4120_test.cpp'
         PassPattern = 'OK_007a4120'
@@ -43376,7 +43376,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a73b0'
-        Module = '_global'
+        Module = 'CCountedPointer<CProfileManager>'
         Source = '00/9a/CTCMapwho_OnDie_009a73b0.cpp'
         TestSource = '00/9a/CTCMapwho_OnDie_009a73b0_test.cpp'
         PassPattern = '009a73b0_TEST PASS'
@@ -43453,7 +43453,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aecca0'
-        Module = '_global'
+        Module = 'CCountedPointer<NParticleEngine::CParticleEmitterDatabase>'
         Source = '00/ae/CTCMapwho_OnDie_00aecca0.cpp'
         TestSource = '00/ae/CTCMapwho_OnDie_00aecca0_test.cpp'
         PassPattern = '00aecca0_TEST PASS'
@@ -150226,7 +150226,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a7510'
-        Module = 'CCountedPointer_009a73b0'
+        Module = 'CCountedPointer<CProfileManager>'
         Source = '00/9a/CCountedPointer009a73b0_Reset_009a7510.cpp'
         TestSource = '00/9a/CCountedPointer009a73b0_Reset_009a7510_test.cpp'
         PassPattern = '009a7510_TEST PASS'
@@ -200583,7 +200583,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00675b10'
-        Module = 'CVectorTriple_00675b10'
+        Module = 'CRandomAppearanceMorph'
         Source = '00/67/CVectorTriple00675b10_CVectorTriple00675b10_00675b10.cpp'
         TestSource = '00/67/CVectorTriple00675b10_CVectorTriple00675b10_00675b10_test.cpp'
         PassPattern = '00675b10_TEST PASS'
@@ -227715,7 +227715,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007f2360'
-        Module = 'CLightningBranch'
+        Module = 'CTCLightningNode::CLightningBranch'
         Source = '00/7f/CLightningBranch_CLightningBranch_007f2360.cpp'
         TestSource = '00/7f/CLightningBranch_CLightningBranch_007f2360_test.cpp'
         PassPattern = '007f2360_TEST PASS'
@@ -283728,7 +283728,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aecb80'
-        Module = 'CRegionConnectionRecord_00aecb80'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CRegionConnectionRecord00aecb80_CRegionConnectionRecord00aecb80_00aecb80.cpp'
         TestSource = '00/ae/CRegionConnectionRecord00aecb80_CRegionConnectionRecord00aecb80_00aecb80_test.cpp'
         PassPattern = '00aecb80_TEST PASS'
@@ -306287,7 +306287,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3a950'
-        Module = 'CInterpolatedFloat_00c3a950'
+        Module = 'CInterpolatedFloat'
         Source = '00/c3/CInterpolatedFloat00c3a950_SetTarget_00c3a950.cpp'
         TestSource = '00/c3/CInterpolatedFloat00c3a950_SetTarget_00c3a950_test.cpp'
         PassPattern = '00c3a950_TEST PASS'

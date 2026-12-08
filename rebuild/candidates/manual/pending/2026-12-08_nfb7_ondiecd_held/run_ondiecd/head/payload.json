@@ -1,0 +1,15 @@
+{
+ "result": {
+  "authored": [
+   {
+    "address": "00668ed0",
+    "module": "_global",
+    "name": "DeleteObject_00668ed0",
+    "source_cpp": "#include <new>\n// Leaf: OnDie\n\nextern void sink(void*);\n\nclass CTCMapwho { public:\n    int dummy;\n    __declspec(noinline) ~CTCMapwho();\n};\n\n__declspec(noinline) CTCMapwho::~CTCMapwho() { sink(this); }\n\nvoid __fastcall OnDie(CTCMapwho* self)\n{\n    if (self) {\n        self->~CTCMapwho();\n        ::operator delete(self);\n    }\n}",
+    "test_cpp": "#include <cstdio>\n\nstatic int g_dtor = 0;\nstatic int g_freed = 0;\n\nclass CTCMapwho { public:\n    int dummy;\n    void dtor() { dummy = 0; g_dtor++; }\n};\n\nstatic void my_delete(void* p) { if (p) g_freed++; }\n\nvoid OnDieModel(CTCMapwho* self)\n{\n    if (self) {\n        self->dtor();\n        my_delete(self);\n    }\n}\n\nint main()\n{\n    OnDieModel(0);\n    if (g_dtor != 0 || g_freed != 0) { printf(\"FAIL null\\n\"); return 1; }\n\n    CTCMapwho obj; obj.dummy = 5;\n    OnDieModel(&obj);\n    if (g_dtor != 1 || g_freed != 1) { printf(\"FAIL nonnull\\n\"); return 1; }\n\n    printf(\"OK_00668ed0\\n\");\n    return 0;\n}",
+    "pass_pattern": "OK_00668ed0",
+    "leaf": "OnDie"
+   }
+  ]
+ }
+}

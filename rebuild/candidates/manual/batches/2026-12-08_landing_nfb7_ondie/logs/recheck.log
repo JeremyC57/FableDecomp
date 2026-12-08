@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00675b10   RELOCATION_MATCH PASS   ~CRandomAppearanceMorph
+00676720   RELOCATION_MATCH PASS   DeleteData
+00676840   RELOCATION_MATCH PASS   Reset
+00aecb80   RELOCATION_MATCH PASS   ~CParticleEmitterDatabase
+00aecca0   RELOCATION_MATCH FAIL   DeleteData
+00aeccc0   RELOCATION_MATCH PASS   Reset
+
+WINS: 5
+  00675b10 RELOCATION_MATCH CRandomAppearanceMorph::??1CRandomAppearanceMorph@@QAE@XZ
+  00676720 RELOCATION_MATCH CCountedPointer<CRandomAppearanceMorph>::?DeleteData@?$CCountedPointer@VCRandomAppearanceMorph@@@@SIXPAX@Z
+  00676840 RELOCATION_MATCH CCountedPointer<CRandomAppearanceMorph>::?Reset@?$CCountedPointer@VCRandomAppearanceMorph@@@@QAEXPAVCRandomAppearanceMorph@@@Z
+  00aecb80 RELOCATION_MATCH NParticleEngine::CParticleEmitterDatabase::??1CParticleEmitterDatabase@NParticleEngine@@QAE@XZ
+  00aeccc0 RELOCATION_MATCH CCountedPointer<NParticleEngine::CParticleEmitterDatabase>::?Reset@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QAEXPAVCParticleEmitterDatabase@NParticleEngine@@@Z

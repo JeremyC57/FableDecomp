@@ -721,3 +721,4 @@
 - (T1B3, 2026-12-08) CTCPhysicsBase vtable +0x7C (slot 31) is ResetPosition, not SetPosition (+0x78).
 - (T1B3, 2026-12-08) Calling `DefinitionManager->GetDefGlobalIndexFromName` directly pushes the argument before loading ecx (retail order); `PeekDefinitionManager()` reverses it.
 - (T1B3, 2026-12-08) A vector in an `if (hero && !hero->IsDead()) { ... }` scope shares the earlier block's stack slot; an early `return` does not.
+- (landing nfb7, 2026-12-08) land_scripted compares RESULTS.tsv column 4 (new) with the object symbol; a caller row written `unchanged` is held although it grades PASS. Write the full symbol twice. A new test must print the catalog PassPattern (`<addr>_TEST PASS` for old rows), not the agent's own token.

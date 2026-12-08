@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c3a950	?SetTarget@CInterpolatedFloat@@QAEXMM@Z	style	libpk light descriptive name (owner 2026-11-04/11-12 vendor rule); class CInterpolatedFloat = the landed 0x00C3A970 constructor (descriptive line ??0CInterpolatedFloat@@QAE@MM@Z), which calls this; the 2026-10-24 hand438 notes name it CInterpolatedFloat::SetTarget(target, time); absent from Ego_r/FableWin/Ego_d name sets, FSE manifest and retail strings (libpk has no PDB); replaces the address-suffixed CInterpolatedFloat_00c3a950; run libpk

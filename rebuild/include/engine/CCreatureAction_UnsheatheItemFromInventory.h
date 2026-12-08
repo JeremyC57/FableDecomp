@@ -30,7 +30,15 @@ public:
     // public); out of line, called by the private Clone 0x006A0E50. Opt-in (NF273): declaration only, no slot, no layout change.
     CCreatureAction_UnsheatheItemFromInventory(const CCreatureAction_UnsheatheItemFromInventory& other);
 #endif
+#ifndef FABLE_RETAIL_CCREATUREACTION_UNSHEATHE_IMPLICIT_DTOR
     virtual ~CCreatureAction_UnsheatheItemFromInventory();                    // 0x005CC091
+#else
+    // Retail opt-in (NFB7, run unsheathe, row 0x005CC091): the destructor is the implicit one (virtual through CCreatureActionBase), as
+    // the sibling 0x0048C950 (FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_IMPLICIT_DTOR). Its retail COMDAT 0x005CC091 stores no vptr
+    // (push esi ; mov esi,ecx ; lea ecx,[esi+0xb0] ; call 0x0048AFB0 ; lea ecx,[esi+0xa8] ; call 0x00A01C10 ; mov ecx,esi ; pop esi ;
+    // jmp 0x00693EF0), which only the compiler-generated destructor gives: a user-declared one stores the vptr first (GOTCHAS 73).
+    // Name unchanged (??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ, Ego_r.pdb 0x0051C4F0 + FableWin.pdb 0x01D8BFA0).
+#endif
     virtual void Initialise();
     virtual void PerformAction();                                             // 0x0069F9E0
     virtual void FinishAction();

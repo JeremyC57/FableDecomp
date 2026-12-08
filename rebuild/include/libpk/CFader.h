@@ -70,6 +70,11 @@ struct CFader {
     float        m_fadeOutStep;                 // +0x48 level lost per update while fading out
     long         m_state;                       // +0x4C 0 fading out, 1 fading in, 2 silent, 3 full
     float GetOutput() const;                    // 0x00C25F00
+#ifdef FABLE_RETAIL_CFADER_SETVALUE_DECL
+    // NFB7 opt-in (run libpk, row 0x00C118E0): the landed 0x00C25FF0 ?SetValue@CFader@@QAEXMM@Z (descriptive; the body is m_param.SetTarget(value, 0, time)),
+    // which 0x00C118E0 calls on the sound-event manager's fader at +0x7D8. Declaration only.
+    void SetValue(float value, float time);     // 0x00C25FF0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(33, sizeof(CRampedParam) == 0x34);
 FABLE_STATIC_ASSERT_AT(34, offsetof(CFader, m_silentTime) == 0x3c);

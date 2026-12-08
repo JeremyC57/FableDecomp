@@ -1437,7 +1437,6 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?OpenInventory@CTCInventoryBase_Weapons@@QAEXXZ	005bd4ea	005c2f27
 ?GetHighlightedItem@CTCInventoryBase_Retail@@QAEJXZ	005bcae3	005cbd12
 ?Apply@TransferHelper@@QAEXPAVCPersistContext@@PAVCStringParser@@I@Z	00a3e0d0	005cbe9d
-??1CMember_0048afb0@@QAE@XZ	0048afb0	005cc091
 ??0CBase@NHeroInformationScreens@@QAE@XZ	0066e734	005cd2a6
 ??_7CTCInventoryStats@@6BCBase@NHeroInformationScreens@@@	01254ac4	005cd2a6
 ?insert@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@VCWideString@@J@std@@@2@U32@ABU?$pair@VCWideString@@J@2@@Z	005d8626	005d86b2
@@ -1771,10 +1770,7 @@ __imp__QueryPerformanceCounter@4	0143fe00	0062f790
 ?DeleteData@?$CCountedPointer@VCExpressionSet@@@@SIXPAX@Z	00674e80	006750d0
 ??4CElement12_006755e0@@QAEAAU0@ABU0@@Z	006755e0	00675790
 ??0CElement12_00675230@@QAE@ABU0@@Z	00675230	00675820
-??1CMember_006753b0@@QAE@XZ	006753b0	00675b10
-?DestroyRange_00675850@@YIXPAUSEntry_00675b10@@0ABUSScalarTag@@@Z	00675850	00675b10
 ??0CRandomAppearanceMorphMember@@QAE@XZ	0086c4d0	00675be0
-?Destroy_00676720@@YIXPAX@Z	00676720	00676840
 ??_7CReactionMatch@@6B@	0125b6d0	00677520
 ??_7CReactionMatch_SecondaryAxisMRShifted@@6B@	0125b6e8	00677540
 ??_7CReactionMatch_SecondaryAxisCentredMRShifted@@6B@	0125b700	006775b0
@@ -2426,7 +2422,6 @@ __CIfmod	00bfeb28	006f99b0
 ?FreeTree_CTreeOwner_0079eec0@CTreeOwner_0079eec0@@QAEXPAUSNode@@@Z	0079eec0	0079eec0
 ?Erase@CRetailTree_erase0079eec0@@QAEXPAUnode@1@@Z	0079eec0	0079f2e0
 ?Deactivate@CLightningBeam@@QAEXUCIntelligentPointer@@@Z	0079fe90	007a0310
-@Mapwho_Member@4	007a0770	007a4120
 ??_7CTCWillEnflame@@6B@	0126c824	007a50f0
 ?OnPropertyChanged@CBaseObject@@QAEXH@Z	004c9840	007cbee0
 ??_7CTCForcePushPower@@6B@	0126c9bc	007a62d0
@@ -2537,7 +2532,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ??_7CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@6B@	01271bac	007f06d0
 ??_7CCombatAction_GenericStrikeResponseKnockdownRecoverFromDeath@@6B@	01271a64	007f06d0
 ?ReturnToDesiredPos@CTCKrakenTentacle@@AAEX_N@Z	007f0f40	007f15d0
-@Mapwho_Cleanup@4	007f2360	007f3f00
 ?GetStockHolder@CTCStockItem_Methods@@QAEPAXXZ	007f4fc0	007f5070
 ?GetSubDef@CThingBaseDef@@QBE_NPAV?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@@Z	007f5560	007f53a0
 ??_7CTCTargetingBase@@6B@	01271e74	007f58e0
@@ -3698,7 +3692,6 @@ __imp__GetForegroundWindow@0	01440378	009a57b0
 ?Destroy_009a6b90@@YIXPAX@Z	009a6b90	009a6ee0
 ?Destroy_009a6c00@@YIXPAX@Z	009a6c00	009a72d0
 ??_7CSystemManager@@6B@	0129affc	009a7440
-?Destroy_009a73b0@@YIXPAX@Z	009a73b0	009a7510
 ?g_retailBankMagic@@3QBEB	0129b004	009a7720
 ?g_emptyString@@3QBDB	0129aaf4	009d4f90
 ?FreeTree_CTreeOwner_009aa880@CTreeOwner_009aa880@@QAEXPAUSNode@@@Z	009aa880	009aa880
@@ -4411,7 +4404,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?clear@list_T_00aec9d0@std@@QAEXXZ	00aec840	00aec9d0
 ?DeleteData@?$CCountedPointer@VCParticleEmitterManager@NParticleEngine@@@@SIXPAX@Z	00aeca50	00aecac0
 ?Destroy_00aecbf0@@YIXPAX@Z	00aecbf0	00aecc30
-?Destroy_00aecca0@@YIXPAX@Z	00aecca0	00aeccc0
 ?GetSystemCost@CParticleSystem@@QAEXPAUCParticleSystemCost@@@Z	00af3dc0	00aed020
 ?CSplineSeg_GetLen@@YIMPAUCSplineSeg@@@Z	00af3ee0	00aed050
 ?GetDecalCount@CDecalThing@@QAIHXZ	00af3f30	00aed1b0
@@ -4883,7 +4875,6 @@ __imp__memmove	01440144	00c0d970
 ?Find@CObservable_00c11650@@QAEPAUCObserver_00c11650@@PAX@Z	00c21e20	00c11650
 ?AddObserver_00c25e80@CObservable@@QAEXPAX@Z	00c25e80	00c11710
 ?Update@CView_00c11860@@QAEXXZ	00c25ea0	00c11860
-?Transfer@CTarget_00c118e0@@QAEXPAX0@Z	00c25ff0	00c118e0
 ?FindNext@CRegistry_00c11950@@QAEPAUCElement_00c11950@@PAX@Z	00c21ee0	00c11950
 ?Update@CElement_00c11950@@QAEXPAUCEditControlCentre_00c11950@@@Z	00c21a20	00c11950
 ?Find@CObservable_00c11c00@@QAEPAUCObserver_00c11c00@@PAX@Z	00c21e20	00c11c00
@@ -6062,7 +6053,6 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ??1CMap_004e34b2@@QAE@XZ	004e34b2	004e3c6e
 ?Transfer_004e59e1@CPersistContext@@QAEXPAX@Z	004e59e1	004e599d
 ?_M_erase@CExitTextOffsetMap@@QAEXPAUSExitTextNode@@@Z	005149b0	0051a110
-@Mapwho_PreDie@4	00675b10	00676720
 ?CSystemRegistry_vftable@@3QBQAXB	0125b6d0	0067c350
 ?Cleanup@Sub28@@QAEXXZ	006e2500	006e26f0
 ?Copy@CSmallVector_CEvent_32@@QAEXABU1@@Z	006fb5c0	006fb960
@@ -6075,7 +6065,6 @@ _g_Cleanup_LTextTreeWalker_6_0122a7c0	013ca86c	0122a7c0
 ??1CList_004406a0@@QAE@XZ	004406a0	0076d900
 ?clear@list_T_008502f0@std@@QAEXXZ	00850280	008502f0
 ??_7CBufferedFileDataOutputStream@@6B@	0129a710	009944a0
-_helper_9f9020	009f9020	009a73b0
 ?CInner_dtor@@YIXPAUCInner@@@Z	009d2110	009d3100
 ?clear@list_T_00a17510@std@@QAEXXZ	00a17390	00a17510
 ??1CList_00a376a0@@QAE@XZ	00a376a0	00a377a0
@@ -8155,7 +8144,6 @@ __imp__accept@12	01440524	008f8ea0
 ?SetNonBlocking@LSocket@@QAE_N_N@Z	008f8870	0090b080
 ?Think@LSocketServer@@SIX_N@Z	0090b160	0090b450
 ??1CEngineInternalPrimitiveMeshBase@@UAE@XZ	00bebc50	00bd9250
-?Set@CRange@@QAEXJJ@Z	00c3a950	00c38cd0
 ?StartFirst@CRequestPair@@QAEXJJJPAX@Z	00c484b0	00c38cd0
 ?StartSecond@CRequestPair@@QAEXJJJPAX@Z	00c48300	00c38cd0
 ?InitialiseSpline@CTCCameraPointScriptedSpline@@QAEXJJ@Z	0075d050	008540f0
@@ -8341,8 +8329,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?resize@CRecordVectorVector_0086ee50@@QAEXIABUCRecordVector_0086ee50@@@Z	0086ede0	0086ee50
 ??1CInterfaceList@@QAE@XZ	00a61d20	00a61b10
 ?ReleaseAll@CDirectInputDeviceLists_00a61b10@@QAEXXZ	00a61a80	00a61b10
-??1CStringKeyedTable_006fd040@@QAE@XZ	006fd040	00aecb80
-?DestroyRange@@YIXPAUSNodeEntry@@0ABUSNonscalarPtrIteratorTag@@@Z	00ae9d50	00aecb80
 ??4?$vector@W4EOpinionAttitudeType@@@std@@QAEAAU01@ABU01@@Z	00471e44	0067c720
 ??$__lower_bound@PBUTHitLocationIntersectionElement@?A0x48191a0b@@JUTHitLocationIntersectionElementPred@2@H@std@@YIPBUTHitLocationIntersectionElement@?A0x48191a0b@@PBU12@0ABJUTHitLocationIntersectionElementPred@2@PAH@Z	008174b0	00817e30
 ??$__upper_bound@PBUTHitLocationIntersectionElement@?A0x48191a0b@@JUTHitLocationIntersectionElementPred@2@H@std@@YIPBUTHitLocationIntersectionElement@?A0x48191a0b@@PBU12@0ABJUTHitLocationIntersectionElementPred@2@PAH@Z	008174f0	00817e30
@@ -14466,7 +14452,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Initialise@CParticleEmitter@NParticleEngine@@QAE_NPAVCIEngine@@@Z	00aee240	00aeb4a0
 ??$FindString@PAVCCharString@@V1@USRandomAccessIteratorTag@@@@YIPAVCCharString@@PAV0@0ABV0@ABUSRandomAccessIteratorTag@@@Z	004b8e40	00aebc90
 ?CTCMapwho_Cleanup@@YIXPAVCTCMapwho@@@Z	00aeca80	00aecbf0
-?CTCMapwho_Method@@YIXPAVCTCMapwho@@@Z	00aecb80	00aecca0
 ?ClearAllParticles@CParticleSystem@@QAEXABVCEnginePrimitiveHandle@@@Z	00af58a0	00aed140
 ?ClearAllDecals@CParticleSystem@@QAEXABVCEnginePrimitiveHandle@@@Z	00af58d0	00aed1e0
 ?GetBoundingSphereWorldSpace@CParticleSystem@NParticleEngine@@QAE_NPAVC3DBoundingSphere@@MPAUCParticleUpdateParameters@2@@Z	00af3fb0	00aed2f0
@@ -21353,7 +21338,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ?InsertFreeArea_00c27ef0@PKCHandleBasedMemoryPool@@QAEXPAUCHeader@@@Z	00c27ef0	00c27ef0
 ??0CVtable_012b4180@@QAE@PAX@Z	00c2a690	00c2a7f0
 ??0CVtable_012b4188@@QAE@PAX@Z	00c2a6b0	00c2a840
-?SetTarget@CInterpolatedFloat_00c3a950@@QAEXMM@Z	00c3a950	00c2d210
 ??0SPKVoiceSettings@@QAE@XZ	00c2d1a0	00c2d2f0
 ?Add@CRegistryLayer_00c2c7b0@@QAEPAUCRegisteredItem@@PAU2@_N1@Z	00c2c7b0	00c383d0
 ?SetImmediate@CRampedParam@@QAEXM@Z	00c0b510	00c38570
@@ -25928,7 +25912,6 @@ _NAV_QUAD_TREE_FILE_VERSION	0129dcc8	00a78b20
 ?Reset@?$CCountedPointer@VCGraphicBankManager@@@@QAEXPAVCGraphicBankManager@@@Z	009a71f0	009a6610
 ?Reset@?$CCountedPointer@VCInputManager@@@@QAEXPAVCInputManager@@@Z	009a7180	009a6610
 ?Reset@?$CCountedPointer@VCMeshBankManager@@@@QAEXPAVCMeshBankManager@@@Z	009a7260	009a6610
-?Reset@CPProfile@@QAEXPAVCProfileManager@@@Z	009a7510	009a6610
 ?Reset@CPSound@@QAEXPAUCSoundManager@@@Z	009a72d0	009a6610
 ?Uninitialise@CSystemManager@@QAEXXZ	009a60d0	009a6610
 __imp__ConvertThreadToFiber@4	0143fd68	009a6610
@@ -42069,3 +42052,7 @@ _fprintf	00bfedf4	00a15890
 ?ChooseRandomGuardFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ	00ec3230	00ec29f0
 ?ChooseRandomVillagerFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ	00ec3130	00ec29f0
 ?GetCurrentPopulationLevel@CV_RandomPopulationSimScript@NScript@@QAEJW4POPULATION_TYPES@12@@Z	00ec3270	00ec29f0
+??1CLightningBranch@CTCLightningNode@@QAE@XZ	007f2360	007f3f00
+?DeleteData@?$CCountedPointer@VCProfileManager@@@@SIXPAX@Z	009a73b0	009a7510
+?Reset@?$CCountedPointer@VCProfileManager@@@@QAEXPAVCProfileManager@@@Z	009a7510	009a6610
+??1CParticleEmitterDatabase@NParticleEngine@@QAE@XZ	00aecb80	00aecca0

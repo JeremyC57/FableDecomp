@@ -1,0 +1,87 @@
+pre deletedata
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb7/lc_deletedata/REPORT_pre.md
+pre ondie
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb7/lc_ondie/REPORT_pre.md
+pre libpk
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb7/lc_libpk/REPORT_pre.md
+pre unsheathe
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb7/lc_unsheathe/REPORT_pre.md
+total 64344 {'agree_unverified': 3371, 'agree_std': 5552, 'a
+ok
+land deletedata
+OK   lander: 7 landed, 0 held; multi-target lines 21 -> 21
+ok
+land ondie
+      {"accepted": 6, "landed": 5, "held": 1, "recheck_failed": 1, "rejects_queued": 0}
+ok
+land libpk
+      {"accepted": 5, "landed": 1, "held": 4, "recheck_failed": 4, "rejects_queued": 0, "s_members": 0, "includers": 2}
+ok
+land unsheathe
+OK   lander: 1 landed, 0 held; multi-target lines 21 -> 21
+desc added 1
+18
+STOP after land: the lander held rows (see each record's rows_held.txt)
+land ondie2
+      {"accepted": 1, "landed": 0, "held": 1, "recheck_failed": 1, "rejects_queued": 0}
+land libpk2
+OK   lander: 4 landed, 0 held; multi-target lines 21 -> 21
+FAIL tracker: 18 moves, 4 unexpected, 3 missing
+      00668ed0 agree_unverified -> standin (not expected)
+      00aecb80 split_unknown -> split_fixable (not expected)
+      00aecca0 split_unknown -> standin (not expected)
+      00c3a950 split_unknown -> agree_descriptive (not expected)
+      00aecb80 split_unknown -> agree_pdb (expected, not observed)
+      00aecca0 split_unknown -> agree_pdb (expected, not observed)
+      00c3a950 split_unknown -> agree_unverified (expected, not observed)
+== deletedata
+OK   pk_all --leaf on all 7 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 4 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 7 rows): rows with a missing pair 5 of 7; control 41 of 41 table lines reproduced (2 through a slot), 0 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 5} misses 0
+NOTE derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb7/lc_deletedata/REPORT_post.md
+HAND_TABLE_CHANGES_1.tsv PAIRS.tsv SLOT_TABLE_CHANGES_1.tsv summary.txt 
+== ondie
+FAIL pk_all --leaf: 1 finding(s)
+      00675b10: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	006755a0	b	pickany	5	58	n	n	??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ
+
+== libpk
+FAIL pk_all --leaf: 4 finding(s)
+      00c2d210: `# leaf` line does not name unchanged
+      00c2d5e0: `# leaf` line does not name unchanged
+      00c38cd0: `# leaf` line does not name unchanged
+      00c118e0: `# leaf` line does not name unchanged
+
+== unsheathe
+FAIL pk_all --leaf: 1 finding(s)
+      005cc091: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	0048c5c0	b	pickany	5	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+
+== ondie2
+FAIL pk_all --leaf: 1 finding(s)
+      00aecca0: no HEAD pk output (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb7/lc_ondie2/pk_head_00aecca0.tsv; run pre with this --work)
+
+== libpk2
+FAIL pk_all --leaf: 4 finding(s)
+      00c2d210: no HEAD pk output (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb7/lc_libpk2/pk_head_00c2d210.tsv; run pre with this --work)
+      00c2d5e0: no HEAD pk output (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb7/lc_libpk2/pk_head_00c2d5e0.tsv; run pre with this --work)
+      00c38cd0: no HEAD pk output (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb7/lc_libpk2/pk_head_00c38cd0.tsv; run pre with this --work)
+      00c118e0: no HEAD pk output (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb7/lc_libpk2/pk_head_00c118e0.tsv; run pre with this --work)
+
+ALLDONE
+OK   lander: 1 landed, 0 held; multi-target lines 21 -> 21
+total 64344 {'agree_unverified': 3372, '
+FAIL tracker: 17 moves, 1 unexpected, 1 missing
+      00c3a950 split_unknown -> agree_descriptive (not expected)
+      00c3a950 split_unknown -> agree_unverified (expected, not observed)
+== ondie2
+OK   pk_all --leaf on all 1 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 1 of 1; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb7/lc_ondie2/REPORT_post.md
+HAND_TABLE_CHANGES_1.tsv PAIRS.tsv summary.txt 
+== libpk2
+OK   pk_all --leaf on all 4 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 4 rows): rows with a missing pair 0 of 4; control 6 of 6 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb7/lc_libpk2/REPORT_post.md
+PAIRS.tsv summary.txt 
+ALLDONE

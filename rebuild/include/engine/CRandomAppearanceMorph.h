@@ -18,6 +18,11 @@ public:
  CRandomAppearanceMorph(); // Original ctor, native0086C4D0; initializes real arrays and resizes two to3.
  void TransferBinaryOut(CDataOutputStream&) const; // Original0086B6D0
 #endif
+#ifdef FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_DTOR_DECL
+ // NFB7 opt-in (row 0x00675B10): Ego_r.pdb 0x006A7B10 / FableWin.pdb 0x01FBFB20 ??1CRandomAppearanceMorph@@QAE@XZ, out of line in retail (callers:
+ // the ??_G and CCountedPointer<CRandomAppearanceMorph>::DeleteData 0x00676720). Declaration only; not with ..._FULL_TYPES_PASS22.
+ ~CRandomAppearanceMorph();                                       // 0x00675B10
+#endif
  class CTextureMorph { public: unsigned long NewTexture; unsigned long GroupID; };
  typedef CVectorMap<unsigned long,CTextureMorph> TTextureMorphMap;
  class CBodyPartMesh { public:

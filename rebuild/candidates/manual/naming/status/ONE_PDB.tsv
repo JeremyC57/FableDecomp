@@ -547,6 +547,7 @@ address	set	witnessed_by_other_row	symbol
 00486c30	fablewin	n	?ProcessWhilePaused@CInputProcessPhotojournalCapture@@UBE_NXZ
 0048a3d0	fablewin	n	??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@XZ
 0048a400	fablewin	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+0048afb0	fablewin	n	?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ
 0048b160	fablewin	y	??$?RVCThingVillage@@@CThingCompare_Nearest@@QBEPAVCThingVillage@@PAV1@0@Z
 0048b220	fablewin	y	??$?R$$CBVCThingVillage@@@CThingCompare_Nearest@@QBEPBVCThingVillage@@PBV1@0@Z
 0048b2f0	fablewin	n	??R?$const_mem_fun1_t@_NVCThing@@VCCharString@@@std@@QBE_NPBVCThing@@VCCharString@@@Z

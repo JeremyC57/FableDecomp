@@ -1,0 +1,3 @@
+address	source	why_held	evidence
+00668ed0	00/66/CTCMapwho_OnDie_00668ed0.cpp	R522-7: a member-less row-local CThingBodyReorienter replaces the HEAD stand-in CTCMapwho { int dummy; } while engine/CThingBodyReorienter.h (CThing*, not NFB7's) exists: a port onto the shared header. Waits for H-NFB7-1 (or a coordinator waiver)	runs/ondiecd/README.md, runs/ondiecd/evidence/H-NFB7-1/
+# Not rows: 0x00C38600 / 0x00C118E0 self / CAudioParamBlock SetSlot (RULINGS_NEEDED R-NFB7-1..3) not ported; item 5 (H-NFB3-2 0x007713C0, GetDef / PopCurrentSourceDef 0x007719C0 / 0x0056D0C0 / 0x00771510) not attempted (context).

@@ -15,6 +15,11 @@ public:long GetEmitterTemplateHandleFromName(const CCharString&)const;
  // QAEPAVCParticleEmitter@2@J_N@Z (retail 0x00AE89E0; the const overload QBEPBV..@J_N@Z also exists). Declaration only.
  CParticleEmitter* GetEmitterTemplate(long handle,bool start);   // 0x00AE89E0
 #endif
+#ifdef FABLE_RETAIL_CPARTICLEEMITTERDATABASE_DTOR_DECL
+ // NFB7 opt-in (row 0x00AECB80): Ego_r.pdb 0x00AB08C0 / FableWin.pdb 0x02EF8EB0 ??1CParticleEmitterDatabase@NParticleEngine@@QAE@XZ, out of line
+ // in retail (callers: ??_G 0x00AECC10 and CCountedPointer<CParticleEmitterDatabase>::DeleteData 0x00AECCA0). Declaration only.
+ ~CParticleEmitterDatabase();                                     // 0x00AECB80
+#endif
 protected:
  CSymbolMap SymbolMap;bool UsingSymbolMap;
  CVectorMap<long,CCountedPointer<CParticleEmitter>,CKeyPairCompareLess<long,CCountedPointer<CParticleEmitter> > > Emitters;

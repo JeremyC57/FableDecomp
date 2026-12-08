@@ -1971,3 +1971,4 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB7 runs deletedata ondie libpk unsheathe (A naming debt after NFB3 / NFB5)	naming	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_NFB7.md; CCountedPointer / libpk / CDefinitionManager / CGameDefinitionManager headers add-only
 2026-12-08	A	T1B5 batches (b3 pick-any proof, then the larger tier-1b rows, T1B5_ROWS.tsv)	author	done	agent finished; coordinator landed b1 + b2; one row held (PRIORITY t1b6)
 2026-12-08	A	NFB8 runs villagetime drawbox statbar (B name requests acctB_b12a7 / b12b8 / b12b9 on A rows)	naming	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_NFB8.md; CGameTimeManager / CSubtitleRenderer / NPlayerGui_CStatBar / NPlayerGui_CDrawQuestInfo / CTCBetting headers add-only
+2026-12-08	A	NFB7 runs deletedata ondie libpk unsheathe (A naming debt after NFB3 / NFB5)	naming	done	agent finished; coordinator lands deletedata / ondie / libpk / unsheathe; ondiecd held (H-NFB7-1)

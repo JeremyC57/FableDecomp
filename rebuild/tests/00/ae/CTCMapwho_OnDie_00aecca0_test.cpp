@@ -1,31 +1,29 @@
-#include <cstdio>
+// Pass: OK_00aecca0
+// Behaviour test for 0x00AECCA0 CCountedPointer<NParticleEngine::CParticleEmitterDatabase>::DeleteData: a null pointer does nothing; otherwise
+// ~CParticleEmitterDatabase then operator delete on the same pointer.
+#include <stdio.h>
 
-class CTCMapwho { public: int tag; };
-
-static int g_method = 0;
+static int g_dtor = 0;
 static int g_free = 0;
-static CTCMapwho* g_order[4];
-static int g_n = 0;
+static void* g_freed = 0;
 
-void __fastcall CTCMapwho_Method(CTCMapwho* self){ g_method++; g_order[g_n++]=self; }
-void __cdecl operator delete(void* p)
-{
-    CTCMapwho* p_c = (CTCMapwho*)p; (void)p_c; g_free++; g_order[g_n++]=p_c; }
+namespace NParticleEngine { class CParticleEmitterDatabase { public: ~CParticleEmitterDatabase(); }; }
+NParticleEngine::CParticleEmitterDatabase::~CParticleEmitterDatabase() { g_dtor++; }   // 0x00AECB80
+void operator delete(void* p) { if (g_dtor == 0) return; g_free++; g_freed = p; }
 
-void __fastcall OnDie(CTCMapwho* self);
+template <class T> class CCountedPointer {
+public:
+    static void __fastcall DeleteData(void* data);   // the row: ?DeleteData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@SIXPAX@Z
+};
 
 int main()
 {
-    // null: nothing happens
-    OnDie(0);
-    if (g_method!=0 || g_free!=0) { printf("FAIL null\n"); return 1; }
-
-    CTCMapwho obj; obj.tag=7;
-    OnDie(&obj);
-    if (g_method!=1 || g_free!=1) { printf("FAIL counts\n"); return 1; }
-    // method called before free, both with this
-    if (g_order[0]!=&obj || g_order[1]!=&obj) { printf("FAIL args/order\n"); return 1; }
-
+    int obj = 7;
+    CCountedPointer<NParticleEngine::CParticleEmitterDatabase>::DeleteData(&obj);
+    if (g_dtor != 1 || g_free != 1 || g_freed != &obj) { printf("FAIL a\n"); return 1; }
+    g_dtor = g_free = 0; g_freed = 0;
+    CCountedPointer<NParticleEngine::CParticleEmitterDatabase>::DeleteData(0);
+    if (g_dtor != 0 || g_free != 0) { printf("FAIL b\n"); return 1; }
     printf("00aecca0_TEST PASS\n");
     return 0;
 }

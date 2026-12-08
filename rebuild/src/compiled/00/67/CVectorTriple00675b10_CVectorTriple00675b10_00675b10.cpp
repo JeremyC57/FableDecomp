@@ -1,43 +1,28 @@
-// CVectorTriple_00675b10::~CVectorTriple_00675b10() -- free the POD vectors at +0x28 and +0x18, destroy the object at +0xc out of line, then destroy the object vector at +0 (its range destroy, then the block freed)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00675B10, length 77 bytes.
-// Callees: free @ 0x00BFEA14 three times, the member destructor @ 0x006753B0, the range destroy @ 0x00675850 (`__fastcall`: first, last, the allocator tag homed in a
-// dead frame byte). Shape: a one-word frame (`push ecx`) for the tag; members destroyed in reverse declaration order. The chunk label is propagated; the class is
-// named by address.
-extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+// CRandomAppearanceMorph::~CRandomAppearanceMorph() -- destroy a random-appearance morph table: its general texture-morph map, its skeletal-morph map, its per-body-part texture-morph maps, then its body-part mesh arrays
+// Leaf: ??1CRandomAppearanceMorph@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00675B10, length 77 bytes, plain `ret`.
+// Name (NFB7 2026-12-08, run ondie): Ego_r.pdb 0x006A7B10 + FableWin.pdb 0x01FBFB20 ??1CRandomAppearanceMorph@@QAE@XZ; was the made-up
+//   CVectorTriple_00675b10. Identity: its callers are the ??_G and CCountedPointer<CRandomAppearanceMorph>::DeleteData 0x00676720 (Ego_r 0x006A7C20 +
+//   FableWin 0x01FBEB40), whose Reset 0x00676840 is the one CCreatureDef ctor 0x006765A0 calls for member +0xFC (Ego_r CCreatureDef
+//   PRandomAppearanceMorph); the member destruction order is engine/CRandomAppearanceMorph.h's (Ego_r.pdb layout at the TLC 12-byte arrays):
+//   GeneralTextureMorphs +0x28 and SkeletalMorphs +0x18 (trivially destructible elements: the block freed), BodyPartTextureMorphs +0x0C (the
+//   out-of-line ~vector<CVectorMap<...CTextureMorph...> > 0x006753B0), BodyParts +0x00 (the range destroy 0x00675850, then the block freed).
+// Shape: the implicit member destruction of the shared class, written out of line (FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_DTOR_DECL); the /Gr
+//   range destroy (FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL: first/last in ecx/edx, the tag homed in the `push ecx` slot) vanishes for the
+//   trivially destructible map pairs and is called for the CArray<CBodyPartMesh> elements.
+// Pick-any: this object also emits ??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ (called by the EQ __destroy_aux COMDAT
+//   0x00675850) as a 5-byte jmp to ~vector<CBodyPartMesh> (EQ at 0x006755A0); retail's copy is folded into that 58-byte body. NEQ 5 v 58,
+//   not leaf-bound, bound at HEAD as a folded alias of 0x006755A0 (witness 0x0086C4D0); landed 0x00675980's HEAD copy is also NEQ (14 v 58).
+//   The one probe (FABLE_RETAIL_STLP_VECTOR_DTOR_FORCEINLINE) makes that copy EQ but moves this leaf's 0x006753B0 call onto the unbound
+//   ~CArray<CVectorMap<...> > spelling: debt, queued (EXTRA_RULES 2026-11-21).
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL
+#define FABLE_RETAIL_CRANDOMAPPEARANCEMORPH_DTOR_DECL
+#include "stlport/fable_map.h"
+#include "engine/CRandomAppearanceMorph.h"
 
-struct SScalarTag { SScalarTag() { } };
-
-struct SEntry_00675b10 { unsigned char _body[8]; };
-void __fastcall DestroyRange_00675850(SEntry_00675b10* first, SEntry_00675b10* last, const SScalarTag& tag);   // 0x00675850
-
-struct CRetailVector_00675b10 {                       // VC6 vector of objects: destroy the range, free the block
-    SEntry_00675b10* m_pFirst;
-    SEntry_00675b10* m_pLast;
-    SEntry_00675b10* m_pEnd;
-    ~CRetailVector_00675b10()
-    {
-        DestroyRange_00675850(m_pFirst, m_pLast, SScalarTag());
-        if (m_pFirst)
-            free(m_pFirst);
-    }
-};
-
-struct CRetailVector_pod { void* m_pFirst; void* m_pLast; void* m_pEnd; ~CRetailVector_pod() { if (m_pFirst) free(m_pFirst); } };
-
-struct CMember_006753b0 {
-    unsigned char _body[0xc];
-    ~CMember_006753b0();                           // 0x006753B0
-};
-
-struct CVectorTriple_00675b10 {
-    CRetailVector_00675b10 m_objects;              // +0x00
-    CMember_006753b0       m_member;               // +0x0c
-    CRetailVector_pod      m_a;                    // +0x18
-    unsigned char          _pad24[4];
-    CRetailVector_pod      m_b;                    // +0x28
-    ~CVectorTriple_00675b10();
-};
-
-CVectorTriple_00675b10::~CVectorTriple_00675b10()
+CRandomAppearanceMorph::~CRandomAppearanceMorph()
 {
 }
