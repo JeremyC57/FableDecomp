@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00ee9f00   RELOCATION_MATCH PASS   Alloc
+00eeb730   RELOCATION_MATCH PASS   Alloc
+00eed060   RELOCATION_MATCH PASS   Alloc
+
+WINS: 3
+  00ee9f00 RELOCATION_MATCH NScript::CExpression_FishScript::?Alloc@CExpression_FishScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eeb730 RELOCATION_MATCH NScript::CExpression_PickpocketScript::?Alloc@CExpression_PickpocketScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00eed060 RELOCATION_MATCH NScript::CGlobal_ToggleTimeDisplayScript::?Alloc@CGlobal_ToggleTimeDisplayScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

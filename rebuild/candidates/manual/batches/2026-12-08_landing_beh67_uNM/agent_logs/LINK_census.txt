@@ -1,0 +1,18 @@
+== HEAD (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00ee9f00.obj : error LNK2005: "public: __thiscall NScript::CExpression_FishScript::CExpression_FishScript(class CGameScriptInterfaceBase &)" (??0CExpression_FishScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in 00ee94a0.obj
+00ee9f30.obj : error LNK2005: "public: __thiscall NScript::CExpression_FishScript::CExpression_FishScript(class CGameScriptInterfaceBase &)" (??0CExpression_FishScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in 00ee94a0.obj
+00eeb730.obj : error LNK2005: "public: __thiscall NScript::CExpression_PickpocketScript::CExpression_PickpocketScript(class CGameScriptInterfaceBase &)" (??0CExpression_PickpocketScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in 00eeaec0.obj
+00eeb760.obj : error LNK2005: "public: __thiscall NScript::CExpression_PickpocketScript::CExpression_PickpocketScript(class CGameScriptInterfaceBase &)" (??0CExpression_PickpocketScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in 00eeaec0.obj
+00eed060.obj : error LNK2005: "public: __thiscall NScript::CGlobal_ToggleTimeDisplayScript::CGlobal_ToggleTimeDisplayScript(class CGameScriptInterfaceBase &)" (??0CGlobal_ToggleTimeDisplayScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in 00eecef0.obj
+00eed090.obj : error LNK2005: "public: __thiscall NScript::CGlobal_ToggleTimeDisplayScript::CGlobal_ToggleTimeDisplayScript(class CGameScriptInterfaceBase &)" (??0CGlobal_ToggleTimeDisplayScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in 00eecef0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 219
+== POST (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00ee9f00.obj : error LNK2005: "public: __thiscall NScript::CExpression_FishScript::CExpression_FishScript(class CGameScriptInterfaceBase &)" (??0CExpression_FishScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in 00ee94a0.obj
+00ee9f30.obj : error LNK2005: "public: __thiscall NScript::CExpression_FishScript::CExpression_FishScript(class CGameScriptInterfaceBase &)" (??0CExpression_FishScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in 00ee94a0.obj
+00eeb730.obj : error LNK2005: "public: __thiscall NScript::CExpression_PickpocketScript::CExpression_PickpocketScript(class CGameScriptInterfaceBase &)" (??0CExpression_PickpocketScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in 00eeaec0.obj
+00eeb760.obj : error LNK2005: "public: __thiscall NScript::CExpression_PickpocketScript::CExpression_PickpocketScript(class CGameScriptInterfaceBase &)" (??0CExpression_PickpocketScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in 00eeaec0.obj
+00eed060.obj : error LNK2005: "public: __thiscall NScript::CGlobal_ToggleTimeDisplayScript::CGlobal_ToggleTimeDisplayScript(class CGameScriptInterfaceBase &)" (??0CGlobal_ToggleTimeDisplayScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in 00eecef0.obj
+00eed090.obj : error LNK2005: "public: __thiscall NScript::CGlobal_ToggleTimeDisplayScript::CGlobal_ToggleTimeDisplayScript(class CGameScriptInterfaceBase &)" (??0CGlobal_ToggleTimeDisplayScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in 00eecef0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 221

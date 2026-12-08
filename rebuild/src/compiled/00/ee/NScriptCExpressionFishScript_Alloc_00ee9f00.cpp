@@ -1,43 +1,21 @@
 // NScript::CExpression_FishScript::Alloc(CScriptDataBase*,CGameScriptInterfaceBase&) -- allocate the original script with its game interface.
 // Leaf: ?Alloc@CExpression_FishScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+// Re-port (agent BEH67, run uNM; BEH66 DEBT): the row-local CLevelScriptNoMasterBase and CExpression_FishScript are replaced by the shared
+//   engine/CExpression_FishScript.h under its add-only opt-in FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE (the PDB base CLevelScriptNoMasterBase,
+//   the in-class ctor, Init, Alloc) on engine/CLevelScriptNoMasterBase.h FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE (R57-2).
 // Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
 // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
 // Identity: proven; own RegisterAllScripts registration00cd9b7c literalExpression_Fish ->factory00ee9f00 ->ownvtable012f54e4. Exact PDB Alloc/data pointer/Game reference and public constructor(Game&) namesets. Data argument ignored.
 // Model amendment: original protected CBaseClassNonCopyable ctor/dtor; genuine protected _List_base/rebound-node proxy and _Vector_base/end-storage proxy. Existing active vector APIs/bodies preserved verbatim; unused map/tree definitions removed.
 // Layout: original typed CScriptBase64 (Threads list, EntityScripts/Bindings maps, runtime persist map) ->CLevelScriptNoMasterBase68 (Game+64), original own fields and PCsize72. No MasterScriptData here. Accepted main N228 shared typed prefix reused read-only; available handle headers aliased. Counted-pointer special members explicitly non-POD, original base ctor00cb8110/dtor00cbd510 external declarations. No fake flat vptr, extra callbacks or invented owner arguments.
-#ifndef _MSC_VER
-#define __fastcall
-#define __forceinline inline
-typedef unsigned long RetailUID;
-#else
-typedef unsigned __int64 RetailUID;
-#endif
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CCharStringData;class CCharString{public:CCharStringData* PStringData;bool FastCompare(const CCharString&)const;};
-class CCPPointerInfo;
-#include "engine/CCountedPointer.h"
-
-class CEntityScriptBindingBase;class CActiveEntityScriptBase;class CSpawnedFuncBase;
-#include "engine/CArray.h"
-#include "engine/CVectorMap.h"
-template<class V>class CCompareString{public:bool operator()(const std::pair<CCharString,V>& a,const std::pair<CCharString,V>& b)const{return a.first.FastCompare(b.first);}};
-
-class CPersistContext;class CBaseObjectPointer;
-#define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
-#include "engine/CScriptGameResourceObjectBase.h"
 // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-namespace NScript{class CRuntimeScriptedEntityPersist{public:class CPersistInfo;CVectorMap<RetailUID,CPersistInfo> PersistScripts;};class CQ_SunnyvaleMasterData;}
 // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
 //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
-class CGameScriptInterfaceBase;
-
-class CScriptDataBase;class CLevelScriptNoMasterBase:public CScriptBase{public:CGameScriptInterfaceBase* Game;CLevelScriptNoMasterBase(CGameScriptInterfaceBase& game):Game(&game){}};
-namespace NScript{class CExpression_FishScript:public CLevelScriptNoMasterBase{public:long LastFishingLevel;CExpression_FishScript(CGameScriptInterfaceBase& game):CLevelScriptNoMasterBase(game){}virtual void RegisterMain();virtual void Main();virtual void Init();virtual void OnPersist(CPersistContext&);static CScriptBase* __fastcall Alloc(CScriptDataBase*,CGameScriptInterfaceBase&);};CScriptBase* __fastcall CExpression_FishScript::Alloc(CScriptDataBase*,CGameScriptInterfaceBase& game){return new CExpression_FishScript(game);}}
-#ifdef _MSC_VER
-typedef char BaseSize[sizeof(CScriptBase)==64?1:-1];typedef char OwnerSize[sizeof(NScript::CExpression_FishScript)==72?1:-1];
-#endif
+#define FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE
+#define FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE
+#include "engine/CExpression_FishScript.h"
+CScriptBase* FABLE_FASTCALL NScript::CExpression_FishScript::Alloc(CScriptDataBase*, CGameScriptInterfaceBase& game)
+{
+    return new CExpression_FishScript(game);
+}

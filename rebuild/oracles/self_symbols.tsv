@@ -29508,3 +29508,5 @@ address	symbol	status	leaf_given
 00cdd310	??_GCLevelScriptNoMasterBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCLevelScriptNoMasterBase@@UAEPAXI@Z
 00ee90f0	??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
 00ee9480	??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z
+00ee9f00	?Alloc@CExpression_FishScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CExpression_FishScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00eeb730	?Alloc@CExpression_PickpocketScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CExpression_PickpocketScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

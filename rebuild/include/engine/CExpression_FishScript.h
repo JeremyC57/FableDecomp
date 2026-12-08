@@ -17,6 +17,27 @@
 #include "engine/CScriptBase.h"
 class CGameScriptInterfaceBase;
 class CPersistContext;
+#ifdef FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE
+// Add-only opt-in (agent BEH67, run uNM, row 0x00EE9F00 Alloc): the class as both PDBs declare it, on CLevelScriptNoMasterBase (Game +0x40 is the
+// base's member; Ego_r / FableWin ??0CExpression_FishScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z), the constructor in the class as the Alloc
+// inlines it (needs FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE), the Init override (?Init@CExpression_FishScript@NScript@@UAEXXZ, vtable 0x012F54E4
+// slot 3 = 0x00EE94C0) and the factory ?Alloc@CExpression_FishScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z.
+// Same layout (asserted below). The default path is unchanged.
+#include "engine/CLevelScriptNoMasterBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CExpression_FishScript : public CLevelScriptNoMasterBase {
+public:
+    CExpression_FishScript(CGameScriptInterfaceBase& game) : CLevelScriptNoMasterBase(game) {}   // out-of-line copy 0x00EE94A0
+    virtual void RegisterMain();                                         // 0x00EE94D0 (slot 1)
+    virtual void Main();                                                 // 0x00EE95C0 (slot 2)
+    virtual void Init();                                                 // 0x00EE94C0 (slot 3)
+    virtual void OnPersist(CPersistContext&);                            // 0x00EE9590 (slot 4)
+    static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);   // 0x00EE9F00
+    long LastFishingLevel;                                               // +0x44
+};
+}
+#else
 namespace NScript {
 class CExpression_FishScript : public CScriptBase {
 public:
@@ -28,7 +49,8 @@ public:
     long LastFishingLevel;                                               // +0x44
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CExpression_FishScript) == 0x48);
+#endif
+FABLE_STATIC_ASSERT_AT(31, sizeof(NScript::CExpression_FishScript) == 0x48);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CEXPRESSION_FISHSCRIPT_H
