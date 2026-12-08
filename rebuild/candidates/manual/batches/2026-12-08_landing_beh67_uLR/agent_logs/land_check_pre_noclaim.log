@@ -1,0 +1,7 @@
+OK   screen (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentBEH67/runs/uLR): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+OK   holds: 0091e4b0 T3 nf322,nF325 skipped (T3PORT: a line this run ports)
+OK   holds: claim BEH67 done; no T3 line, live lock or open claim names any of the 2 rows
+OK   results: RESULTS.tsv has one header and one line per row (2)
+OK   stale: orig/ equals HEAD (2 files); head/payload.json equals a fresh payload for all 2 rows
+OK   stale: HEAD graded into headwd/ and pk_all run on all 2 HEAD objects (pk_head_<addr>.tsv)
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentBEH67/lc/uLR_nc/REPORT_pre.md

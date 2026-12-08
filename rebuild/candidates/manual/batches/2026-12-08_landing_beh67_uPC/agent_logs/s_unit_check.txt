@@ -1,0 +1,5 @@
+OK   owner 0073fc10 00/73/CModeCarryingPlateStand_CModeCarryingPlateStand_0073fc10.cpp members 0073fcb0 implicit 0073fcb0 (DEF ok) (objects: DEF checked)
+s units: 298 checked, 3 failed, 2 unchecked (inline members, no --objdir), 485 implicit members (1 verified)
+FAIL owner 008feb97 00/8f/CAIStateGroupGoToBed_scalardeletingdestructor_008feb97
+FAIL owner 008ff271 00/8f/CAIStateGroupMinionSitOnSeatBase_scalardeletingdestruc
+FAIL owner 00981410 00/98/CAIStateGroupBase_AIActionInteractWith_00981410.cpp me

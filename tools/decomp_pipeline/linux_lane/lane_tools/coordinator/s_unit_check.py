@@ -20,6 +20,7 @@ A thin row is an S member when its text says `Option S`. Per unit (owner + membe
 A member the owner defines inline / FABLE_FORCEINLINE (R506-1) is implicit too; without --objdir its unit prints UNCHK, never OK.
 Exit status 1 when any unit FAILs (a gate), else 0. The summary line: `s units: N checked, M failed, U unchecked, I implicit members (V verified)`."""
 import os, re, sys, subprocess
+ANON_HASH = re.compile(r"\?A0x[0-9a-f]{8}")   # anonymous-namespace hash (verify_and_land.ANON_HASH)
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 root = args[0] if args else "."
 objdir = sys.argv[sys.argv.index("--objdir") + 1] if "--objdir" in sys.argv else None
@@ -91,6 +92,13 @@ def defs(obj):
         m = re.search(r"\(sec\s+(-?\d+)\).*\(scl\s+(\d+)\)\s+\(nx\s+\d+\)\s+0x[0-9a-f]+\s+(\S+)$", l)
         if m and int(m.group(1)) > 0 and m.group(2) in ("2", "3"): s.add(m.group(3))
     return s
+def is_def(lf, ds):
+    """lf is a DEF symbol of the object: exactly; or with the anonymous-namespace `?A0x<8 hex>` hash wildcarded (it depends on the build
+    path; verify_and_land.anon_norm, EXTRA_RULES l.451, RN67-5); or, for a Leaf in the prefix form `...@?A0x` (GOTCHAS beh40), a DEF cut
+    at its first hash, as land_scripted's landing check."""
+    if lf in ds: return True
+    if ANON_HASH.sub("?A0x", lf) in {ANON_HASH.sub("?A0x", d) for d in ds}: return True
+    return lf.endswith("?A0x") and any(re.sub(r"(\?A0x)[0-9a-f]{8}.*", r"\1", d) == lf for d in ds)
 def unit_obj(rows):
     if not objdir: return None
     for a in rows:
@@ -127,7 +135,10 @@ for own, mem in sorted(units.items()):
         cdecl = bool(cname) and externc(cname.group(1), ot)
         if not (lf.startswith("?") or re.fullmatch(r"_\$E\d+", lf) or cdecl):
             why.append(f"{a} leaf {lf!r} is not a full symbol"); continue
-        if ds is not None and lf not in ds: why.append(f"{a} leaf not defined in the unit object")
+        # An anonymous namespace's `?A0x<8 hex>` hash depends on the build path: is_def wildcards it, or takes the `?A0x` prefix Leaf
+        # (RN67-5, 2026-12-08). Any other difference still fails.
+        if ds is not None and not is_def(lf, ds):
+            why.append(f"{a} leaf not defined in the unit object")
         sp = spelled(lf)
         m = re.search(sp[0], oc) if sp else None
         # R506-1 (NF506, 2026-11-29): a member the owner defines as an inline / FABLE_FORCEINLINE out-of-line copy is a pick-any COMDAT
@@ -136,7 +147,7 @@ for own, mem in sorted(units.items()):
             _ls = oc.rfind("\n", 0, m.start()) + 1
             if re.search(r"\b(?:FABLE_FORCEINLINE|__forceinline|inline|__inline)\b", oc[_ls:m.start()]): m = None; inl.append(a)
         if not m:
-            impl.append(a); n_impl += 1; n_ver += ds is not None and lf in ds
+            impl.append(a); n_impl += 1; n_ver += ds is not None and is_def(lf, ds)
             continue
         pos.append((int(a, 16), m.start(), a))
     if [p[2] for p in sorted(pos)] != [p[2] for p in sorted(pos, key=lambda p: p[1])]:

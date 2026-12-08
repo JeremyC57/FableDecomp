@@ -1,0 +1,9 @@
+address	from	to	why
+004433f0	split_fixable	agree_pdb	the binder 0x00590D32's made-up ?reserve@?$CPODVector@J@@QAEXK@Z line deleted; the port calls vector<long>::resize(n), 0x004433F0's own self [run ca]
+005931da	split_unknown	agree_std	self respelt to STLport list<NUISystem::CEditBox*>::list(const allocator&); the binder's made-up ??0CEditBoxList line replaced by it [run ca]
+005932ea	split_unknown	agree_std	self respelt to STLport _Rb_tree_base(const allocator&) of map<long,NUISystem::CComponent*>; binder 0x00593A9D's made-up line replaced by it [run ca]
+00593a9d	standin	agree_std	self respelt to STLport _Rb_tree(const less&, const allocator&); bound by the respelt 0x00593ED0 [run ca]
+00593ed0	split_unknown	agree_pdb	self respelt to FableWin.pdb ??0?$map@JPAVCComponent@NUISystem@@...@QAE@XZ; the binder's made-up ??0CComponentByLongMap line replaced by it [run ca]
+00594cee	split_unknown	agree_std	binder 0x00594DF4's made-up ?Set@CArray_00594df4 line replaced by 0x00594CEE's own self spelling (two-argument resize) [run ca]
+00594df4	split_unknown	agree_pdb	self respelt to Ego_r + FableWin ?resize@?$vector@VCFadeInFadeOutBase@@...@QAEXI@Z; the binder's made-up CPODVector reserve line replaced by it [run ca]
+00594cd2	agree_unverified	agree_pdb	self respelt from the made-up free function to ??_GCTCInventory@@UAEPAXI@Z (the tracker reads it against the PDB vftable spelling ??_E); stacked on tc [run td, after ca]

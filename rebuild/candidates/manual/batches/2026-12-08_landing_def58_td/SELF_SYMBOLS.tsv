@@ -1,0 +1,2 @@
+address	symbol	status	leaf_given	note
+00594cd2	??_GCTCInventory@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCInventory@@UAEPAXI@Z	respelt from the made-up free ?CTCInventory_ScalarDeletingDestructor@@YIPAXPAXHI@Z to the compiler's scalar deleting destructor, emitted by the ported destructor TU 0x00589C55 (thin row)

@@ -1,0 +1,9 @@
+??0?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCEditBox@NUISystem@@@1@@Z
+?resize@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXI@Z
+??0?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ
+??0?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z
+??0?$_Rb_tree_base@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z
+??_GCTCInventory@@UAEPAXI@Z
+??0CTCInventory@@QAE@AAVCThing@@@Z
+??0CFadeInFadeOutBase@@QAE@XZ
+?resize@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXIABVCFadeInFadeOutBase@@@Z

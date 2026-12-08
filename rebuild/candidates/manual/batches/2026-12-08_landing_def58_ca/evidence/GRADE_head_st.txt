@@ -1,0 +1,14 @@
+addr       parity           behav  name
+00590d32   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00590d32   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00590d32   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00590d32   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00590d32   HEADER_POLICY    -      CTCInventory
+005931da   LEAF_MISMATCH(?DoublyLinkedList_InitHead@@YIPAPAXPAPAXPAX1@Z) PASS   DoublyLinkedList_InitHead
+00594df4   LEAF_MISMATCH(?ResetEntry@CTimedEntryArray_00594df4@@QAEXK@Z) PASS   ResetEntry
+00593ed0   LEAF_MISMATCH(?map@map_T_00593ed0@std@@QAEPAU12@XZ) PASS   map
+00593a9d   LEAF_MISMATCH(?Queue_Init@ListNodeOwner_00593a9d@@QAEPAU1@KK@Z) PASS   Queue_Init
+005932ea   LEAF_MISMATCH(?Alloc_24ByteStruct_19@@YIPAPAXPAPAXPAX1@Z) PASS   Alloc_24ByteStruct_19
+
+WINS: 0
+EXIT 0

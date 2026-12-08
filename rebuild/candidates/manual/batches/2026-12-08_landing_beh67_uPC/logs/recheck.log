@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0073d9a0   MATCH            PASS   IsAllowingPlayerSpecialMovementMoves
+0073fc10   RELOCATION_MATCH PASS   CModeCarryingPlateStand
+0073fcb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  0073d9a0 MATCH NCreatureMode::CModeCarryingStandBase::?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ
+  0073fc10 RELOCATION_MATCH NCreatureMode::CModeCarryingPlateStand::??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z
+  0073fcb0 RELOCATION_MATCH NCreatureMode::CModeCarryingPlateStand::??_GCModeCarryingPlateStand@NCreatureMode@@UAEPAXI@Z

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GetAllRegionNodes@CThingSearchToolsMethods@@QAEXABUCThingFilter_IsRegionNode@@PAUThingVector@@@Z	0091e660	0091e4b0	agent BEH67 uLR: the made-up stand-in method; 0x0091E4B0 now calls the real instance ??$GetAllThings@$$CBVCThing@@...@VCThingFilter_IsRegionNode@?A0x..@@@CThingSearchTools@@QBEX... defined in its own TU (0x0091E660 self, thin row)

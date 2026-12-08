@@ -1,0 +1,8 @@
+004433f0	split_fixable	agree_pdb
+005931da	split_unknown	agree_std
+005932ea	split_unknown	agree_std
+00593a9d	standin	agree_std
+00593ed0	split_unknown	agree_pdb
+00594cd2	agree_unverified	agree_pdb
+00594cee	split_unknown	agree_std
+00594df4	split_unknown	agree_pdb

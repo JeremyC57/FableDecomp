@@ -1,0 +1,17 @@
+== HEAD (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00747c70.obj : error LNK2005: "private: long __thiscall CTCStealth::GetNumberOfAttackersOverMaximum(class std::vector<class CThing const *,class std::allocator<class CThing const *> > *)const " (?GetNumberOfAttackersOverMaximum@CTCStealth@@ABEJPAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z) already defined in 00747890.obj
+00900d9e.obj : error LNK2005: "public: __thiscall CAIStateGroup_MinionLeaveRegion::CAIStateGroup_MinionLeaveRegion(void)" (??0CAIStateGroup_MinionLeaveRegion@@QAE@XZ) already defined in 008fe202.obj
+00900dc2.obj : error LNK2005: "public: __thiscall CAIStateGroup_MinionLeaveRegion::CAIStateGroup_MinionLeaveRegion(void)" (??0CAIStateGroup_MinionLeaveRegion@@QAE@XZ) already defined in 008fe202.obj
+00900dc2.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_MinionLeaveRegion::Alloc(void)" (?Alloc@CAIStateGroup_MinionLeaveRegion@@SIPAVCAIStateGroupBase@@XZ) already defined in 00900d9e.obj
+0091c9c0.obj : error LNK2005: "protected: void __thiscall std::vector<class CThing const *,class std::allocator<class CThing const *> >::_M_insert_overflow(class CThing const * *,class CThing const * const &,struct std::__true_type const &,unsigned int,bool)" (?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z) already defined in 0049be90.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 473
+== POST (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+00747c70.obj : error LNK2005: "private: long __thiscall CTCStealth::GetNumberOfAttackersOverMaximum(class std::vector<class CThing const *,class std::allocator<class CThing const *> > *)const " (?GetNumberOfAttackersOverMaximum@CTCStealth@@ABEJPAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z) already defined in 00747890.obj
+00900d9e.obj : error LNK2005: "public: __thiscall CAIStateGroup_MinionLeaveRegion::CAIStateGroup_MinionLeaveRegion(void)" (??0CAIStateGroup_MinionLeaveRegion@@QAE@XZ) already defined in 008fe202.obj
+00900dc2.obj : error LNK2005: "public: __thiscall CAIStateGroup_MinionLeaveRegion::CAIStateGroup_MinionLeaveRegion(void)" (??0CAIStateGroup_MinionLeaveRegion@@QAE@XZ) already defined in 008fe202.obj
+00900dc2.obj : error LNK2005: "public: static class CAIStateGroupBase * __fastcall CAIStateGroup_MinionLeaveRegion::Alloc(void)" (?Alloc@CAIStateGroup_MinionLeaveRegion@@SIPAVCAIStateGroupBase@@XZ) already defined in 00900d9e.obj
+0091c9c0.obj : error LNK2005: "protected: void __thiscall std::vector<class CThing const *,class std::allocator<class CThing const *> >::_M_insert_overflow(class CThing const * *,class CThing const * const &,struct std::__true_type const &,unsigned int,bool)" (?_M_insert_overflow@?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@IAEXPAPBVCThing@@ABQBV3@ABU__true_type@2@I_N@Z) already defined in 0049be90.obj
+0091e660.obj : error LNK2005: "protected: virtual void __thiscall CAIStateGroup_MinionLeaveRegion::Update(void)" (?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ) already defined in 0091e4b0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 485

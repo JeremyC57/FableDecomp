@@ -1896,6 +1896,9 @@ date	account	item	kind	status	note
 2026-12-08	B	0x009552C0	author	done	B12F: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12f)
 2026-12-08	A	engine/CAIStateGroup_MinionLeaveRegion.h engine/CExpression_FishScript.h	header	claimed	BEH67 runs uLR / uNM: add-only opt-ins FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT and FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE (default path unchanged)
 2026-12-08	A	BEH67 runs uDC uNM uHV uPC uLR	naming	done	agent finished; coordinator lands
+2026-12-08	A	engine/CAIStateGroup_MinionLeaveRegion.h engine/CExpression_FishScript.h	header	done	landed with BEH67 uLR / uNM (add-only opt-ins)
+2026-12-08	A	PRIORITY beh68 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	claimed	agent BEH68 (the addresses are the PRIORITY beh68 lines; none is in UNMATCHED_ROWS.tsv)
+2026-12-08	A	engine/NCreatureMode_CModeHoverBase.h	header	claimed	agent BEH68, RN67-4: new shared header (add-only, PDB layout)
 2026-12-08	B	0x00D2D1A0	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a), pick-any debt per 2026-11-24 rule
 2026-12-08	B	B12B pool: 142 parked rows (pending/2026-12-08_b_authoring/POOL_B.tsv)	author	claimed	owner 2026-12-08: "have another opus agent work on B rows": B12B restarted on pool B (orders 1-4 stay with B12A run 2); B12A pool A, B12F escalation queue
 2026-12-08	B	0x007D75A0	author	released	HELD by the owner until the object-grouping build mode exists (pending/2026-12-08_b_authoring/<addr>/HELD.md)
@@ -1903,3 +1906,7 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00E0CA50	author	released	HELD by the owner until the object-grouping build mode exists (pending/2026-12-08_b_authoring/<addr>/HELD.md)
 2026-12-08	B	0x00DB3FA0	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a2), pick-any debt booked
 2026-12-08	B	0x00BD2360	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a2), pick-any debt booked
+2026-12-08	A	DEF58 runs ca td (cb held, Q58-1)	naming	done	agent finished; coordinator lands
+2026-12-08	A	PRIORITY def58 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	done	agent DEF58 finished (ca / td landed; the rest moved to PRIORITY def59)
+2026-12-08	A	PRIORITY def59 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	claimed	agent DEF59 (the addresses are the PRIORITY def59 lines; none is in UNMATCHED_ROWS.tsv)
+2026-12-08	A	engine/CTCIdleScheduler.h	header	claimed	agent DEF59: add-only; a virtual-ness change goes to a ruling first

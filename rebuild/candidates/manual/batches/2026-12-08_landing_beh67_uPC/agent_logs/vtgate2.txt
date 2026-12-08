@@ -1,0 +1,26 @@
+== 0073d9a0
+GATE2 OK
+== 0073fc10
+0073fc10.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 BAD notes 1
+  2 BAD 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0073fc10.obj ??_7CAnimFilterOfGroup@@6B@ retail 01267568 slots 3 OK notes 0
+  2 OK 0073e970 ??_ECAnimFilterOfGroup@@UAEPAXI@Z ??_G bytes EQ (39)
+0073fc10.obj ??_7CModeCarryingPlateStand@NCreatureMode@@6B@ retail 01267aa0 slots 13 BAD notes 0
+  0 OK 0073fcb0 ??_ECModeCarryingPlateStand@NCreatureMode@@UAEPAXI@Z ??_G bytes EQ (40)
+  9 BAD 0073d9a0 ?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ want ?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@@QAE_NXZ
+0073fc10.obj ??_7CModeCarryingStandBase@NCreatureMode@@6B@ retail 01267400 slots 13 BAD notes 0
+  0 OK 0073e5f0 ??_ECModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z ??_G bytes EQ (30)
+  9 BAD 0073d9a0 ?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ want ?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@@QAE_NXZ
+GATE2 BAD
+== 0073fcb0
+0073fcb0.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 BAD notes 1
+  2 BAD 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0073fcb0.obj ??_7CAnimFilterOfGroup@@6B@ retail 01267568 slots 3 OK notes 0
+  2 OK 0073e970 ??_ECAnimFilterOfGroup@@UAEPAXI@Z ??_G bytes EQ (39)
+0073fcb0.obj ??_7CModeCarryingPlateStand@NCreatureMode@@6B@ retail 01267aa0 slots 13 BAD notes 0
+  0 OK 0073fcb0 ??_ECModeCarryingPlateStand@NCreatureMode@@UAEPAXI@Z ??_G bytes EQ (40)
+  9 BAD 0073d9a0 ?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ want ?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@@QAE_NXZ
+0073fcb0.obj ??_7CModeCarryingStandBase@NCreatureMode@@6B@ retail 01267400 slots 13 BAD notes 0
+  0 OK 0073e5f0 ??_ECModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z ??_G bytes EQ (30)
+  9 BAD 0073d9a0 ?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ want ?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@@QAE_NXZ
+GATE2 BAD

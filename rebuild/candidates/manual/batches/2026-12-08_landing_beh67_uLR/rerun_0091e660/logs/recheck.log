@@ -1,0 +1,5 @@
+addr       parity           behav  name
+0091e660   RELOCATION_MATCH PASS   GetAllThings
+
+WINS: 1
+  0091e660 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsRegionNode@?A0x

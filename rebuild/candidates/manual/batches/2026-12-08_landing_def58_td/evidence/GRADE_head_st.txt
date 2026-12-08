@@ -1,0 +1,6 @@
+addr       parity           behav  name
+00594cd2   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00594cd2   HEADER_POLICY    -      `scalar_deleting_destructor'
+
+WINS: 0
+EXIT 0

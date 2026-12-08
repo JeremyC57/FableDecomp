@@ -94156,7 +94156,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00593ed0'
-        Module = 'std::map<T_00593ed0>'
+        Module = 'std::map<long,NUISystem::CComponent*,std::less<long>,std::allocator<std::pair<long const ,NUISystem::CComponent*> > >'
         Source = '00/59/std_map_T_00593ed0_map_00593ed0.cpp'
         TestSource = '00/59/std_map_T_00593ed0_map_00593ed0_test.cpp'
         PassPattern = '00593ed0_TEST PASS'
@@ -124675,7 +124675,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005932ea'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<long const ,NUISystem::CComponent*>,std::allocator<std::pair<long const ,NUISystem::CComponent*> > >'
         Source = '00/59/global_Alloc24ByteStruct19_005932ea.cpp'
         TestSource = '00/59/global_Alloc24ByteStruct19_005932ea_test.cpp'
         PassPattern = 'ALLOC22_005932ea_PASS'
@@ -125172,7 +125172,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00593a9d'
-        Module = '_global'
+        Module = 'std::_Rb_tree<long,std::pair<long const ,NUISystem::CComponent*>,std::_Select1st<std::pair<long const ,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const ,NUISystem::CComponent*> > >'
         Source = '00/59/global_QueueInit_00593a9d.cpp'
         TestSource = '00/59/global_QueueInit_00593a9d_test.cpp'
         PassPattern = 'LISTINIT_00593a9d_PASS'
@@ -125873,7 +125873,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '005931da'
-        Module = '_global'
+        Module = 'std::list<NUISystem::CEditBox*,std::allocator<NUISystem::CEditBox*> >'
         Source = '00/59/global_DoublyLinkedListInitHead_005931da.cpp'
         TestSource = '00/59/global_DoublyLinkedListInitHead_005931da_test.cpp'
         PassPattern = 'CIRCULARINIT_005931da_PASS'
@@ -204185,7 +204185,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00594df4'
-        Module = 'CTimedEntryArray_00594df4'
+        Module = 'std::vector<CFadeInFadeOutBase,std::allocator<CFadeInFadeOutBase> >'
         Source = '00/59/CTimedEntryArray00594df4_ResetEntry_00594df4.cpp'
         TestSource = '00/59/CTimedEntryArray00594df4_ResetEntry_00594df4_test.cpp'
         PassPattern = '00594df4_TEST PASS'

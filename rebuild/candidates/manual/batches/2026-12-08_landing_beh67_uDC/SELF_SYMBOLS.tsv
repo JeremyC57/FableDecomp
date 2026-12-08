@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+00ee90f0	??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00ee9480	??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z
+00cdd310	??_GCLevelScriptNoMasterBase@@UAEPAXI@Z	RELOCATION_MATCH	??_GCLevelScriptNoMasterBase@@UAEPAXI@Z

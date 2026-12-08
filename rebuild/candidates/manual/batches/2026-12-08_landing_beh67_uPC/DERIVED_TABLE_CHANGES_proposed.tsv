@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	?GetType@CModeCarryingPlateStand@NCreatureMode@@UBEKXZ	0073fc90	0073fc10	HP26 slot witness: ??_7CModeCarryingPlateStand@NCreatureMode@@6B@ slot 1 emitted by landed row 0073fc10 (self; target agree_pdb)
+add	?GetAnimFilter@CModeCarryingPlateStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	0073fca0	0073fc10	HP26 slot witness: ??_7CModeCarryingPlateStand@NCreatureMode@@6B@ slot 4 emitted by landed row 0073fc10 (self; target agree_pdb)
+add	?GetHoldingAnimIndex@CModeCarryingPlateStand@NCreatureMode@@MBEJXZ	008d6540	0073fc10	HP26 slot witness: ??_7CModeCarryingPlateStand@NCreatureMode@@6B@ slot 12 emitted by landed row 0073fc10 (self; target agree_pdb)
+add	?FrameUpdate@CModeCarryingStandBase@NCreatureMode@@UAEXXZ	008d88a0	0073fc10	HP26 slot witness: ??_7CModeCarryingPlateStand@NCreatureMode@@6B@ slot 3 emitted by landed row 0073fc10 (self; target agree_pdb)
+add	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ	0073d9a0	0073fc10	HP26 slot witness: ??_7CModeCarryingPlateStand@NCreatureMode@@6B@ slot 9 emitted by landed row 0073fc10 (self; target agree_pdb)

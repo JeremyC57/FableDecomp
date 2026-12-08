@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00590d32   WARN RELOC_NAME: ?resize@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXI@Z -> 00594df4 labelled 'CTimedEntryArray_00594df4::ResetEntry'
+00590d32   RELOCATION_MATCH PASS   CTCInventory
+005931da   WARN STANDIN_LEAF ??0?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCEditBox@NUISystem@@@1@@Z (catalog DoublyLinkedList_InitHead; names another function)
+005931da   RELOCATION_MATCH PASS   DoublyLinkedList_InitHead
+00594df4   WARN STANDIN_LEAF ?resize@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXI@Z (catalog CTimedEntryArray_00594df4::ResetEntry; names another function)
+00594df4   RELOCATION_MATCH PASS   ResetEntry
+00593ed0   WARN RELOC_NAME: ??0?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z -> 00593a9d labelled 'Queue_Init'
+00593ed0   RELOCATION_MATCH PASS   map
+00593a9d   WARN RELOC_NAME: ??0?$_Rb_tree_base@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z -> 005932ea labelled 'Alloc_24ByteStruct_19'
+00593a9d   WARN STANDIN_LEAF ??0?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z (catalog Queue_Init; names another function)
+00593a9d   RELOCATION_MATCH PASS   Queue_Init
+005932ea   WARN STANDIN_LEAF ??0?$_Rb_tree_base@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z (catalog Alloc_24ByteStruct_19; names another function)
+005932ea   RELOCATION_MATCH PASS   Alloc_24ByteStruct_19
+
+WINS: 6
+  00590d32 RELOCATION_MATCH CTCInventory::??0CTCInventory@@QAE@AAVCThing@@@Z
+  005931da RELOCATION_MATCH _global::??0?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCEditBox@NUISystem@@@1@@Z
+  00594df4 RELOCATION_MATCH CTimedEntryArray_00594df4::?resize@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXI@Z
+  00593ed0 RELOCATION_MATCH std::map<T_00593ed0>::??0?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ
+  00593a9d RELOCATION_MATCH _global::??0?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z
+  005932ea RELOCATION_MATCH _global::??0?$_Rb_tree_base@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z
+EXIT 0

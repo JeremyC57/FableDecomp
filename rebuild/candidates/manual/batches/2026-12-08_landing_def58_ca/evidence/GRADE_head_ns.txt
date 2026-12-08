@@ -1,0 +1,29 @@
+addr       parity           behav  name
+00590d32   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+00590d32   WARN SHARED_HEADER_AVAILABLE CFadeInFadeOutBase (engine/CFadeInFadeOutBase.h)
+00590d32   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+00590d32   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00590d32   WARN RELOC_NAME: ??0CEditBoxList@@QAE@ABU?$CAllocator@PAX@@@Z -> 005931da labelled 'DoublyLinkedList_InitHead'
+00590d32   WARN RELOC_NAME: ??0CComponentByLongMap@@QAE@XZ -> 00593ed0 labelled 'std::map<T_00593ed0>::map'
+00590d32   WARN RELOC_NAME: ?reserve@?$CPODVector@J@@QAEXK@Z -> 004433f0 labelled 'std::vector<long, std::allocator<long>>::resize'
+00590d32   WARN RELOC_NAME: ?reserve@?$CPODVector@VCFadeInFadeOutBase@@@@QAEXK@Z -> 00594df4 labelled 'CTimedEntryArray_00594df4::ResetEntry'
+00590d32   RELOCATION_MATCH PASS   CTCInventory
+005931da   RELOCATION_MATCH PASS   DoublyLinkedList_InitHead
+00594df4   WARN RELOC_NAME: ??0SEntry_00594df4@@QAE@XZ -> 00436560 labelled 'CFadeInFadeOutBase::CFadeInFadeOutBase'
+00594df4   WARN RELOC_NAME: ?Set@CArray_00594df4@@QAEXKABUSEntry_00594df4@@@Z -> 00594cee labelled 'std::vector<CFadeInFadeOutBase, std::allocator<CFadeInFadeOutBase>>::resize'
+00594df4   RELOCATION_MATCH PASS   ResetEntry
+00593ed0   WARN RELOC_NAME: ?_Rb_tree_00593a9d@map_T_00593ed0@std@@QAEXPAD0@Z -> 00593a9d labelled 'Queue_Init'
+00593ed0   WARN STANDIN_LEAF ?map@map_T_00593ed0@std@@QAEPAU12@XZ (catalog std::map<T_00593ed0>::map; address-only name)
+00593ed0   RELOCATION_MATCH PASS   map
+00593a9d   WARN RELOC_NAME: ?ListNode_AllocateNode_00593a9d@@YGXK@Z -> 005932ea labelled 'Alloc_24ByteStruct_19'
+00593a9d   RELOCATION_MATCH PASS   Queue_Init
+005932ea   RELOCATION_MATCH PASS   Alloc_24ByteStruct_19
+
+WINS: 6
+  00590d32 RELOCATION_MATCH CTCInventory::??0CTCInventory
+  005931da RELOCATION_MATCH _global::DoublyLinkedList_InitHead
+  00594df4 RELOCATION_MATCH CTimedEntryArray_00594df4::ResetEntry
+  00593ed0 RELOCATION_MATCH std::map<T_00593ed0>::?map@map_T_00593ed0@std@@
+  00593a9d RELOCATION_MATCH _global::Queue_Init
+  005932ea RELOCATION_MATCH _global::Alloc_24ByteStruct_19
+EXIT 0

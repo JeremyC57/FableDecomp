@@ -6,16 +6,8 @@
 //   ??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z; see engine/CLevelScriptNoMasterBase.h); it calls
 //   CScriptBase::~CScriptBase 0x00CBD510 with no vptr store of its own (the implicit destructor). FableWin.pdb spells the debug
 //   build's slot ??_E; the retail body tests bit 0 only (scalar form).
-// Shape: `new` of the class with the constructor defined inline is this TU's emitter of the vtable and so of ??_G (descriptive
-//   emitter name, not graded).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CLevelScriptNoMasterBase.h"
-
-inline CLevelScriptNoMasterBase::CLevelScriptNoMasterBase(CGameScriptInterfaceBase& game)
-    : Game(&game)
-{
-}
-CLevelScriptNoMasterBase* NewLevelScriptNoMasterBase(CGameScriptInterfaceBase& game)
-{
-    return new CLevelScriptNoMasterBase(game);
-}
+// Re-port (agent BEH67, run uDC; BEH66 DEBT): was a strong made-up extern helper NewLevelScriptNoMasterBase (no address, no PDB name) with an
+//   out-of-class `inline` constructor of its own. Now a thin row: the pick-any ??_G beside the vtable of the TU whose code stores the vptr, the
+//   constructor row 0x00CDD2F0 (engine/CLevelScriptNoMasterBase.h CTOR_INLINE + its NF542 emitter), included below with no code of its own
+//   (Option S: one retail compiland).
+#include "../src/compiled/00/cd/CLevelScriptNoMasterBase_CLevelScriptNoMasterBase_00cdd2f0.cpp"

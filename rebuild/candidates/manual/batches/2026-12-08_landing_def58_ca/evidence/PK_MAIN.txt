@@ -1,0 +1,6 @@
+00590d32 main:       5 EQ      45 NOADDR  | worktree:       5 EQ      45 NOADDR 
+005931da main:       2 EQ       8 NOADDR  | worktree:       2 EQ       8 NOADDR 
+00594df4 main:  | worktree: 
+00593ed0 main:       2 EQ      11 NOADDR  | worktree:       2 EQ      11 NOADDR 
+00593a9d main:       1 EQ       9 NOADDR  | worktree:       1 EQ       9 NOADDR 
+005932ea main:       6 NOADDR  | worktree:       6 NOADDR 

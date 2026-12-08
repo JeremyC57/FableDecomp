@@ -1,0 +1,7 @@
+addr       parity           behav  name
+0091e4b0   RELOCATION_MATCH PASS   Update
+0091e660   RELOCATION_MATCH PASS   GetAllThings
+
+WINS: 2
+  0091e4b0 RELOCATION_MATCH CAIStateGroup_MinionLeaveRegion::?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ
+  0091e660 RELOCATION_MATCH CThingSearchTools::??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsRegionNode@?A0x70b12cb6@@@CThingSearchTools@@QBEXABVCThingFilter_IsRegionNode@?A0x70b12cb6@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z

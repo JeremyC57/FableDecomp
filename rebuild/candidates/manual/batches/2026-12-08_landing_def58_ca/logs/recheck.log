@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00590d32   RELOCATION_MATCH PASS   CTCInventory
+005931da   RELOCATION_MATCH PASS   list
+005932ea   RELOCATION_MATCH PASS   _Rb_tree_base
+00593a9d   RELOCATION_MATCH PASS   _Rb_tree
+00593ed0   RELOCATION_MATCH PASS   map
+00594df4   RELOCATION_MATCH PASS   resize
+
+WINS: 6
+  00590d32 RELOCATION_MATCH CTCInventory::??0CTCInventory@@QAE@AAVCThing@@@Z
+  005931da RELOCATION_MATCH std::list<NUISystem::CEditBox*,std::allocator<NUISystem::CEditBox*> >::??0?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCEditBox@NUISystem@@@1@@Z
+  005932ea RELOCATION_MATCH std::_Rb_tree_base<std::pair<long const ,NUISystem::CComponent*>,std::allocator<std::pair<long const ,NUISystem::CComponent*> > >::??0?$_Rb_tree_base@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z
+  00593a9d RELOCATION_MATCH std::_Rb_tree<long,std::pair<long const ,NUISystem::CComponent*>,std::_Select1st<std::pair<long const ,NUISystem::CComponent*> >,std::less<long>,std::allocator<std::pair<long const ,NUISystem::CComponent*> > >::??0?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z
+  00593ed0 RELOCATION_MATCH std::map<long,NUISystem::CComponent*,std::less<long>,std::allocator<std::pair<long const ,NUISystem::CComponent*> > >::??0?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ
+  00594df4 RELOCATION_MATCH std::vector<CFadeInFadeOutBase,std::allocator<CFadeInFadeOutBase> >::?resize@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXI@Z

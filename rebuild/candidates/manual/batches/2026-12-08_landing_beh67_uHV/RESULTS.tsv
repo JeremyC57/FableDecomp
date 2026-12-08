@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+00743d40	ACCEPT	??1CModeHoverBase@NCreatureMode@@QAE@XZ	??1CModeHoverBase@NCreatureMode@@UAE@XZ	port + respell (agent BEH67 uHV, Hover chain); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00744130	ACCEPT	?CModeHoverNormal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeHoverNormal@NCreatureMode@@UAEPAXI@Z	port + respell (agent BEH67 uHV, Hover chain); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+007441a0	ACCEPT	??_GCFilteredEventContainer_007441a0@@QAEPAXI@Z	??_GCModeWalkInAllDirections@NCreatureMode@@UAEPAXI@Z	port + respell (agent BEH67 uHV, Hover chain); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

@@ -1,0 +1,16 @@
+# uHV 0x00743D40, the NF542 emitter without the define-first inline use (only the inline_depth(0) helper): DIFFER
+DIFF ours=43 retail=111 first=0x0
+# compiled leaf (address + mnemonic): the member destructors stay calls under an EH frame
+0:      	push	esi
+1:      	mov	esi, ecx
+3:      	lea	ecx, [esi + 0x38]
+6:      	call	0xb <??1CModeHoverBase@NCreatureMode@@UAE@XZ+0xb>
+b:      	lea	ecx, [esi + 0x34]
+e:      	call	0x13 <??1CModeHoverBase@NCreatureMode@@UAE@XZ+0x13>
+13:      	lea	ecx, [esi + 0x28]
+16:      	call	0x1b <??1CModeHoverBase@NCreatureMode@@UAE@XZ+0x1b>
+1b:      	lea	ecx, [esi + 0x1c]
+1e:      	call	0x23 <??1CModeHoverBase@NCreatureMode@@UAE@XZ+0x23>
+23:      	mov	ecx, esi
+25:      	pop	esi
+26:      	jmp	0x2b <??1CModeHoverBase@NCreatureMode@@UAE@XZ+0x2b>

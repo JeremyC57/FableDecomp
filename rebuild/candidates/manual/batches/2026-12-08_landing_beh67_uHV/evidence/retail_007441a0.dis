@@ -1,0 +1,12 @@
+7441a0:	push   esi
+7441a1:	mov    esi,ecx
+7441a3:	mov    DWORD PTR [esi+0x40],0x122ffcc
+7441aa:	call   0x743d40
+7441af:	test   BYTE PTR [esp+0x8],0x1
+7441b4:	je     0x7441bf
+7441b6:	push   esi
+7441b7:	call   0xbfe9bc
+7441bc:	add    esp,0x4
+7441bf:	mov    eax,esi
+7441c1:	pop    esi
+7441c2:	ret    0x4

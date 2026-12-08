@@ -1,0 +1,7 @@
+# s_unit_check full catalog (--objdir land/beh67/rcw, HEAD objects): original tool / first patch / this patch
+orig: s units: 303 checked, 3 failed, 2 unchecked (inline members, no --objdir), 492 implicit members (3 verified)
+head: s units: 303 checked, 3 failed, 2 unchecked (inline members, no --objdir), 492 implicit members (3 verified)
+new: s units: 303 checked, 3 failed, 2 unchecked (inline members, no --objdir), 492 implicit members (3 verified)
+# the uLR unit object (rerun wd): original and first patch FAIL (prefix Leaf), this patch OK
+FAIL owner 0091e4b0 00/91/CAIStateGroupMinionLeaveRegion_Update_0091e4b0.cpp members 0091e660 implicit 0091e660 (DEF ok)
+FAIL owner 0091e4b0 00/91/CAIStateGroupMinionLeaveRegion_Update_0091e4b0.cpp members 0091e660 implicit 0091e660 (DEF ok)

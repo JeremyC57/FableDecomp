@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00743d40   RELOCATION_MATCH PASS   ~CModeHoverBase
+00744130   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007441a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00743d40 RELOCATION_MATCH NCreatureMode::CModeHoverBase::??1CModeHoverBase@NCreatureMode@@UAE@XZ
+  00744130 RELOCATION_MATCH NCreatureMode::CModeHoverNormal::??_GCModeHoverNormal@NCreatureMode@@UAEPAXI@Z
+  007441a0 RELOCATION_MATCH NCreatureMode::CModeWalkInAllDirections::??_GCModeWalkInAllDirections@NCreatureMode@@UAEPAXI@Z

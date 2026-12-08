@@ -1,0 +1,32 @@
+pre uHV
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/beh67/lc_uHV/REPORT_pre.md
+pre uPC
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/beh67/lc_uPC/REPORT_pre.md
+total 64325 {'agree_unverified': 3387, 'agree_std': 5534, 'a
+ok
+land uHV
+OK   lander: 3 landed, 0 held; multi-target lines 21 -> 21
+ok
+land uPC
+OK   lander: 3 landed, 0 held; multi-target lines 21 -> 21
+6
+OK   tracker against base.json: exactly the 5 expected moves; agree_pdb 34138, agree_std 5534
+== uHV
+FAIL pk_all --leaf: 9 finding(s)
+      00743d40: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	0041cce4	bf	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+      00743d40: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	00429a45	c	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+      00743d40: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	00834cd0	c	pickany	31	31	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+      00744130: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	0041cce4	bf	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+      00744130: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	00429a45	c	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+      00744130: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	00834cd0	c	pickany	31	31	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+      007441a0: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	0041cce4	bf	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+      007441a0: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	00429a45	c	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+      007441a0: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	00834cd0	c	pickany	31	31	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+
+== uPC
+FAIL pk_all --leaf: 3 finding(s)
+      0073fcb0: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	0041cce4	bf	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+      0073fcb0: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	00429a45	c	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+      0073fcb0: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	00834cd0	c	pickany	31	31	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+
+DONE

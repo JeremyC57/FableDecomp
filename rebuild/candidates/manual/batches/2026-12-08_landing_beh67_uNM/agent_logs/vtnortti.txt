@@ -1,0 +1,32 @@
+== 00ee9f00 (vtnortti, evidence only)
+??_7CExpression_FishScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f54e4
+00ee9f00.obj ??_7CExpression_FishScript@NScript@@6B@ retail 012f54e4 slots 5 BAD notes 0
+  0 OK 00ee9f30 ??_ECExpression_FishScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00ee9570 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CLevelScriptNoMasterBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c2f50
+00ee9f00.obj ??_7CLevelScriptNoMasterBase@@6B@ retail 012c2f50 slots 5 BAD notes 0
+  0 OK 00cdd310 ??_ECLevelScriptNoMasterBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd590 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD
+== 00eeb730 (vtnortti, evidence only)
+??_7CExpression_PickpocketScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f56a0
+00eeb730.obj ??_7CExpression_PickpocketScript@NScript@@6B@ retail 012f56a0 slots 5 BAD notes 1
+  0 OK 00eeb760 ??_ECExpression_PickpocketScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 OK 00eeaef0 ?Main@CExpression_PickpocketScript@NScript@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+  RETAIL_LONGER next dword 00eeb710 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CLevelScriptNoMasterBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c2f50
+00eeb730.obj ??_7CLevelScriptNoMasterBase@@6B@ retail 012c2f50 slots 5 BAD notes 0
+  0 OK 00cdd310 ??_ECLevelScriptNoMasterBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd590 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD
+== 00eed060 (vtnortti, evidence only)
+??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f57a0
+00eed060.obj ??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ retail 012f57a0 slots 5 BAD notes 0
+  0 OK 00eed090 ??_ECGlobal_ToggleTimeDisplayScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  4 BAD 00eed030 ?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z want ?PersistTransfer_TimeDisplayActive_00eed030@CPersistable_00eed030@@UAEXPAVCPersistContext@@@Z
+  RETAIL_LONGER next dword 00eed010 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CLevelScriptNoMasterBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c2f50
+00eed060.obj ??_7CLevelScriptNoMasterBase@@6B@ retail 012c2f50 slots 5 BAD notes 0
+  0 OK 00cdd310 ??_ECLevelScriptNoMasterBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd590 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

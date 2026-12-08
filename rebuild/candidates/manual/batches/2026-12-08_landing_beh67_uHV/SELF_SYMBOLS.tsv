@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+00743d40	??1CModeHoverBase@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeHoverBase@NCreatureMode@@UAE@XZ
+00744130	??_GCModeHoverNormal@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeHoverNormal@NCreatureMode@@UAEPAXI@Z
+007441a0	??_GCModeWalkInAllDirections@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeWalkInAllDirections@NCreatureMode@@UAEPAXI@Z

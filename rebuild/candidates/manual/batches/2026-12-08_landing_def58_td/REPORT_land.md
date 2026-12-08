@@ -1,0 +1,1 @@
+- lander: 1 landed, 0 held; multi-target lines 21 -> 21

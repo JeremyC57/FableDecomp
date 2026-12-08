@@ -7,6 +7,9 @@ section below.**
 0x00EE9450 / 0x00593AC7 RELOCATION_MATCH PASS, exe oracle = catalog). Agents BEH67 / DEF57 run on `PRIORITY beh67` / `def57`
 (`pending/2026-12-06_alloc_factories/BRIEF_BEH67.md`, `BRIEF_DEF57.md`); then tier 1b (owner: "A takes tier 1b"). A released its stale
 claims and the three A-held UNMATCHED rows so every unmatched row is free for B (COORDINATION_LOG 2026-12-08).
+Landed since: DEF57 tc / te (td held, Q57-1), all five BEH67 runs (`batches/2026-12-08_landing_beh67_*`; uLR rulings RN67-5 s_unit_check `?A0x`,
+RN67-6 a lone anonymous self tracks agree_std). Running: agent DEF58 (`BRIEF_DEF58.md`). Next: agent BEH68 on `PRIORITY beh68`, then tier 1b.
+Queued tool follow-up: naming_status `anonymous_aliases` could merge a lone anonymous self with its PDB-set spelling (RN67-6; own `tools:` commit, full dump diff).
 
 **Overarching plan:** `docs/PLAN.md` (every known function by pool, the parked residue classes with their cheapest fixes, the
 naming debt, the order of work). This session's details: `docs/journal/2026-11/2026-11-03_SESSION.md` and the 2026-11-03 lines

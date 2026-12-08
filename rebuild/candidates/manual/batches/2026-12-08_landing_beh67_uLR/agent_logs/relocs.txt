@@ -1,0 +1,14 @@
+== 0091e4b0
+  OK  ?AIAction_MoveToPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@AA_NW4EMovementType@@_N4PBVCThing@@4M@Z pdb=egor,fabl 0097ec00:DEF
+  OK  ?Terminate@CAIStateGroupBase@@QAEXXZ pdb=egor,fabl 008fcf40:DEF
+  OK  ?SetInLimbo@CThing@@QAEX_N@Z pdb=egor,fabl 004c8cf0:DEF
+  OK  ?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ pdb=egor,fabl 0097e200:DEF
+  OK  ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ pdb=egor,fabl 008fcfc0:DEF
+  ??  ??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsRegionNode@?A0x6dfc5586@@@CThingSearchTools@@QBEXABVCThingFilter_IsRegionNode@?A0x6dfc5586@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z pdb=NONE NOBIND
+  OK  ?GetPWorldSeed@CAIStateGroupBase@@IBEPAKXZ pdb=egor,fabl 008fcfd0:DEF
+  OK  ?GFROR13@@YIJK@Z pdb=egor,fabl 00497890:DEF
+  OK  ?GetPos@CThing@@QBEABVC3DVector@@XZ pdb=egor,fabl 004c73d0:DEF
+  ??  _free pdb=NONE 00bfea14:landed
+XCHECK 0091e4b0.obj 2 to review
+== 0091e660
+XCHECK 0091e660.obj OK

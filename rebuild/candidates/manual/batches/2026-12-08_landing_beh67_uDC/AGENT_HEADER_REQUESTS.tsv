@@ -1,0 +1,3 @@
+header	owner	what	rows
+engine/CAIStateGroup_MinionLeaveRegion.h	uLR	add-only nested opt-in FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT in the VIRTUAL_MODEL branch: C3DVector ExitPoint (+0x14, Ego_r) for the three floats; assert on ExitPoint; default unchanged (runs/uLR/HEADERS)	0091e4b0
+engine/CExpression_FishScript.h	uNM	add-only opt-in FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE: the PDB base CLevelScriptNoMasterBase, in-class ctor, Init (slot 3), Alloc; default unchanged (runs/uNM/HEADERS)	00ee9f00

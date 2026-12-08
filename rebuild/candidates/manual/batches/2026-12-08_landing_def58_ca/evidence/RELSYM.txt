@@ -1,0 +1,2 @@
+00594df4 UNDEF not in PDB sets / bindings: ?resize@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXIABVCFadeInFadeOutBase@@@Z
+relsym: 6 objects, 1 problems, 0 vftables unbound at the retail address

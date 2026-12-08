@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0091e660	ACCEPT	??$GetAllThings@VCThing@@U?$CResultVector@PAVCThing@@@@UCThingFilter_HasEitherTC@@@CThingSearchToolsMethods@@QAEXABUCThingFilter_HasEitherTC@@AAU?$CResultVector@PAVCThing@@@@@Z	??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsRegionNode@?A0x	graded on shadow_uLR (ported 0x0091E4B0 owner) with the run's HEADERS overlay; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

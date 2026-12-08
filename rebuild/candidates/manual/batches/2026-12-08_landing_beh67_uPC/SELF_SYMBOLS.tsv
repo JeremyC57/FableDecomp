@@ -1,0 +1,4 @@
+address	symbol	status	leaf_given
+0073d9a0	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ	MATCH	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ
+0073fc10	??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z
+0073fcb0	??_GCModeCarryingPlateStand@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeCarryingPlateStand@NCreatureMode@@UAEPAXI@Z

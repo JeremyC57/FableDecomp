@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?OnDeactivate@CModeCarryingStandBase@NCreatureMode@@UAEXXZ	008d8960	0073fc10	agent BEH67 uPC: the typed view of 0x0073FC10 names CModeCarryingStandBase vftable slot 6 (retail 0x01267AA0 / 0x01267400 slot 6 = 0x008D8960, unlanded); FableWin + Ego_r publics spell it UAEXXZ

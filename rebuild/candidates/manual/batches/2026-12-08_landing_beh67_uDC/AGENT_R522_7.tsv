@@ -1,0 +1,2 @@
+address	warn	note
+0073d9a0	R522-7 (virtual on a non-polymorphic local struct)	uPC: ported onto the typed CModeBase / CModeStandBase view (0x0073FCE0 macro set), not respelt in place

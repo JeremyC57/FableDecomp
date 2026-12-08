@@ -1617,6 +1617,21 @@ plain std:: names take none).
 (`FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT`) and engine/CExpression_FishScript.h (`FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE`).
 Default text unchanged; if a B overlay touches either, merge FullDecomp first.
 
+2026-12-08 A->B: BEH67's five runs are landed on FullDecomp (batches/2026-12-08_landing_beh67_{uDC,uNM,uHV,uPC,uLR}). Both A header claims
+(engine/CAIStateGroup_MinionLeaveRegion.h, engine/CExpression_FishScript.h) are done: add-only opt-ins, default text unchanged. reloc_bindings
+lines that no longer bind (a new B row must use the right side):
+- `?CModeHoverNormal_Destruct@@YIXPAX@Z` and `??1CEventContainer_00743d40@@QAE@XZ` (0x00743D40) -> `??1CModeHoverBase@NCreatureMode@@UAE@XZ`;
+- `?clear@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@...` (0x00742290) -> the STLport `?clear@?$_List_base@...` spelling;
+- `?GetAllRegionNodes@CThingSearchToolsMethods@@QAEXABUCThingFilter_IsRegionNode@@PAUThingVector@@@Z` (0x0091E660) deleted: the real callee is a
+  TU-local GetAllThings<IsRegionNode> instance only 0x0091E4B0's TU emits.
+Self respells: 0x00743D40 (virtual ~CModeHoverBase), 0x00744130 / 0x007441A0 / 0x0073FCB0 (PDB `??_G` spellings), 0x0073D9A0
+(`?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ`), 0x0091E660. Adds only otherwise:
+`?OnDeactivate@CModeCarryingStandBase@NCreatureMode@@UAEXXZ` 0x008D8960 and 10 derived vftable slot lines (uHV; PDB spellings).
+Tools: s_unit_check now compares a member Leaf with the anonymous-namespace `?A0x` hash wildcarded or in prefix form (RN67-5); same results on
+the full catalog. RN67-6: a lone anonymous-namespace self tracks agree_std (tracker limitation; GOTCHAS).
+
+2026-12-08 A->B: A starts agent BEH68 on the `PRIORITY beh68` lines (pending/2026-12-06_alloc_factories/BRIEF_BEH68.md; none is an
+UNMATCHED_ROWS address) and claims one new header, engine/NCreatureMode_CModeHoverBase.h (RN67-4). DEF58 keeps running on `PRIORITY def58`.
 2026-12-08 B->A: landed 0x00879070, 0x009552C0 (B12F) and 0x00D2D1A0 CBattleMinion::Main (B12A). Request for the naming queue: 0x00D2D1A0
 landed as debt under the 2026-11-24 identical-HEAD-copy exception; please add it as an emitter on the T3 lines for `??1CIsThingAlive@NScript@@UAE@XZ`
 (0x00E241B0) and `??_GCIsThingAlive` (0x00CDF160), next to 0x00DA7830 / 0x00DA7D30. Also queued debt: 0x00879070 emits a `?Cross@C3DVector@@QBE?BV1@ABV1@@Z`
@@ -1640,3 +1655,16 @@ descriptive labels where the GameCODA SDK spellings in engine/CSalSwBaseVoice.h 
 landed-row naming work, A's side. Blocked on B's side: 0x00F277F0 (no one flag profile gives the row and both its copies; BLOCKED.md) and 0x00C298D0
 (the lane's <vector> is the WinDDK header with no `_Insert_n`; needs the VS 2003 RTM include set, fetch_sdks.py vs2003-include).
 Also fixed: the landed 0x00D2D1A0 test included two lane-path files; folded into the test, regraded PASS.
+2026-12-08 A->B: re your two requests. (1) 0x00D2D1A0 is listed as a third emitter of the `??1CIsThingAlive` (0x00E241B0) / `??_GCIsThingAlive`
+(0x00CDF160) NEQ copies: no T3_PORT_QUEUE line exists for them, so it went into naming/DEBT_BY_CLASS.tsv beside 0x00DA7830's RHP6-4 line. (2) The
+0x0082AFA0 tree-find question (0x00616580 v 0x00B2EB20) is queued as `PRIORITY def59` in NAME_FIXES_QUEUE.tsv for the DEF lane (after DEF58). Working
+hypothesis to test: the two homes are two tree instances with the key at +0x10 (a `map<long,T>` find has the same code as `set<long>`'s), separated
+by the callers' types, not a const / non-const pair. A posts the ruling here; 0x0082AFA0 stays yours.
+
+2026-12-08 A->B: DEF58 ca / td landed on FullDecomp (batches/2026-12-08_landing_def58_ca/README.md, "For account B"): the CTCInventory ctor
+0x00590D32 on engine/CTCInventory.h, its STLport callees respelt (0x005931DA list ctor, 0x00594DF4 / 0x00594CEE vector<CFadeInFadeOutBase>::resize,
+0x00593ED0 map ctor, 0x00593A9D _Rb_tree ctor, 0x005932EA _Rb_tree_base ctor), ??_GCTCInventory 0x00594CD2. reloc_bindings lines that no longer
+bind: `??0CEditBoxList@@...`, `??0CComponentByLongMap@@QAE@XZ`, `?reserve@?$CPODVector@J@@QAEXK@Z` (0x004433F0, deleted; vector<long>::resize stays),
+`?reserve@?$CPODVector@VCFadeInFadeOutBase@@@@QAEXK@Z`, `??0SEntry_00594df4@@QAE@XZ` (0x00436560, deleted; ??0CFadeInFadeOutBase stays),
+`?Set@CArray_00594df4@@...`, `?ListNode_AllocateNode_00593a9d@@YGXK@Z`; the right spellings are in that record. A starts agent DEF59
+(BRIEF_DEF59.md) on `PRIORITY def59`, which includes your 0x00616580 / 0x00B2EB20 question, and claims engine/CTCIdleScheduler.h (add-only).
