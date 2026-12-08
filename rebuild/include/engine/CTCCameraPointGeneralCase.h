@@ -9,7 +9,23 @@ enum ECameraPointType { };
 #ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VTABLE
 // agentFAM05 (2026-11-11): the camera-point type enum (as in the _VSLOTS3 block) for the ordered vtable block below, when that macro is not defined.
 #ifndef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VSLOTS3
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_POINTTYPES
+// Opt-in (b1208 run 14, row 0x0069A2A0): the enumerators of ECameraPointType from FableWin.pdb's LF_ENUM `ECameraPointType`
+// (W4ECameraPointType@@, int; field list 0x2C17A), values matching the leaves' GetCameraPointType returns (CTCCameraPointFixedDolly
+// 0x004D3ADD = 1) and the retail compares in 0x0069A2A0 (0, 1, 3, 5, 4).
+enum ECameraPointType {
+ CAMERA_POINT_TYPE_FIXED_POINT = 0,
+ CAMERA_POINT_TYPE_FIXED_DOLLY = 1,
+ CAMERA_POINT_TYPE_BUILDING = 2,
+ CAMERA_POINT_TYPE_TRACK = 3,
+ CAMERA_POINT_TYPE_GENERAL_CASE = 4,
+ CAMERA_POINT_TYPE_DEAD = 5,
+ CAMERA_POINT_TYPE_SCRIPTED = 6,
+ CAMERA_POINT_TYPE_SCRIPTED_SPLINE = 7
+};
+#else
 enum ECameraPointType { };
+#endif
 #endif
 #endif // FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VTABLE
 class CTCCameraPointDefinitionBase:public CTCBase {
@@ -77,6 +93,18 @@ protected:
  virtual void UpdateActiveCameraPosition();                           // 34 0x004D3A32
 private:
  bool IsAngleValid()const;                                            // 0x0075C530
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_POINTTYPES
+// Opt-in (b1208 run 14, row 0x0069A2A0): FableWin.pdb's public const type tests ?IsFixedPoint / ?IsFixedDolly / ?IsTrack / ?IsDead /
+// ?IsGeneralCase @CTCCameraPointDefinitionBase@@QBE_NXZ (0x02201890 / 0x02201030 / 0x02200820 / 0x021FEA20 / 0x021FF500: the slot-28
+// GetCameraPointType virtual compared with one enumerator); no out-of-line copy in Ego_r.pdb or Fable.exe (expanded at 0x0069A3FA ..).
+public:
+ bool IsFixedPoint()const { return GetCameraPointType()==CAMERA_POINT_TYPE_FIXED_POINT; }
+ bool IsFixedDolly()const { return GetCameraPointType()==CAMERA_POINT_TYPE_FIXED_DOLLY; }
+ bool IsTrack()const { return GetCameraPointType()==CAMERA_POINT_TYPE_TRACK; }
+ bool IsDead()const { return GetCameraPointType()==CAMERA_POINT_TYPE_DEAD; }
+ bool IsGeneralCase()const { return GetCameraPointType()==CAMERA_POINT_TYPE_GENERAL_CASE; }
+private:
+#endif // FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_POINTTYPES
 #endif // FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VTABLE
 #ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_TRANSFORM
 // agentC37 (row 0x0075D580): Ego_r 0x0076AE70 / FableWin 0x024F44E0 ?TransformPosition@CTCCameraPointDefinitionBase@@IBE?AVC3DVector@@ABV2@PBV2@PBVCRightHandedSet@@@Z

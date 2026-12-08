@@ -42136,3 +42136,8 @@ _fprintf	00bfedf4	00a15890
 ?DeleteData@?$CCountedPointer@VCRegionConnectionNode@@@@SIXPAX@Z	00829160	00828710
 ?reserve@?$vector@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@2@@std@@QAEXI@Z	008292d0	00828710
 ?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z	00c461e0	00c36430
+??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@ABV0@@Z	0056c050	0069a2a0
+??0CSnapToPoint@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	0056e330	0069a2a0
+??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	0069df80	0069a2a0
+??_7CDead@NCameraModes@@6B@	0125c5f4	0069a2a0
+?DEFAULT_CAMERA_MODE_DEF@?A0xf7720436@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A	013ba8d8	0069a2a0

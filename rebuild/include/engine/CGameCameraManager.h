@@ -172,6 +172,31 @@ private:
     void SwitchIntoScriptedControl();
     void UpdateCleanupFlags();                                                                // 0x00697C60
 #endif
+#ifdef FABLE_RETAIL_CGAMECAMERAMANAGER_UPDATETRANSITIONS
+    // Opt-in (b1208 run 14, row 0x0069A2A0): Ego_r.pdb 0x006C1560 / FableWin.pdb 0x021FE250 ?UpdateTransitions@CGameCameraManager@@AAEXXZ
+    // (private, retail 0x0069A2A0), Ego_r.pdb 0x006BDFA0 / FableWin.pdb 0x021F6350 ?IsCameraAutoControl@CGameCameraManager@@QBE_NXZ
+    // (public const), ?PushCurrentManualMode@CGameCameraManager@@QAEXXZ (public, 0x006988B0, landed) and FableWin.pdb's private
+    // transition helpers ?IsSwitchingInto<X>@CGameCameraManager@@ABE_NXZ / ?SwitchInto<X>@CGameCameraManager@@AAEXXZ (X = FixedPointMode
+    // 0x02201460 / 0x022018C0, FixedDollyMode 0x02200BF0 / 0x02201060, TrackMode 0x022003E0 / 0x02200850, Dead 0x021FE5E0 / 0x021FEA50,
+    // GeneralCase 0x021FF0C0 / 0x021FF530 (retail 0x0069E2E0), ScriptedControl 0x022002C0; its SwitchInto is in _SCRIPTEDCONTROL).
+    // Declarations only: no layout change.
+public:
+    bool IsCameraAutoControl() const;
+    void PushCurrentManualMode();                                                             // 0x006988B0
+private:
+    void UpdateTransitions();                                                                 // 0x0069A2A0
+    bool IsSwitchingIntoScriptedControl() const;
+    bool IsSwitchingIntoFixedPointMode() const;
+    void SwitchIntoFixedPointMode();
+    bool IsSwitchingIntoFixedDollyMode() const;
+    void SwitchIntoFixedDollyMode();
+    bool IsSwitchingIntoTrackMode() const;
+    void SwitchIntoTrackMode();
+    bool IsSwitchingIntoDead() const;
+    void SwitchIntoDead();
+    bool IsSwitchingIntoGeneralCase() const;
+    void SwitchIntoGeneralCase();                                                             // 0x0069E2E0
+#endif
 };
 FABLE_STATIC_ASSERT_AT(127, sizeof(CGameCameraManager) == 0x160);
 #elif defined(FABLE_RETAIL_CGAMECAMERAMANAGER_LOOKAROUND)

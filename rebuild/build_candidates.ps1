@@ -412513,6 +412513,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /d2inlS15'
         PassPattern = '00d24a40_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0069a2a0'
+        Module = 'CGameCameraManager'
+        Source = '00/69/CGameCameraManager_UpdateTransitions_0069a2a0.cpp'
+        TestSource = '00/69/CGameCameraManager_UpdateTransitions_0069a2a0_test.cpp'
+        PassPattern = '0069a2a0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

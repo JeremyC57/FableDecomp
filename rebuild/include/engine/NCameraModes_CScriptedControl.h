@@ -21,11 +21,19 @@ public:
                      CCountedPointer<CScriptModuleBase>& pbase);   // 0x0069DFE0 (Ego_d.pdb parameter names)
     virtual void Update();                                                  // slot 1 0x0087BBC0
     virtual EMode GetModeType() const;                                      // slot 2
+#ifdef FABLE_RETAIL_NCAMERAMODES_CSCRIPTEDCONTROL_ONINITDIE
+    // Opt-in (b1208 run 14, row 0x0069A2A0): Ego_r.pdb 0x00866670 / FableWin.pdb 0x029CF430 ?OnInit@CScriptedControl@NCameraModes@@UAEXXZ
+    // and Ego_r.pdb 0x008667E0 / FableWin.pdb 0x029CF610 ?OnDie@CScriptedControl@NCameraModes@@UAEXXZ, the overrides of CBase's pure
+    // slots 21 / 22 (retail CBase vtable 0x0124DD74 holds _purecall there, as the FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER CBase declares
+    // them), so the class stays concrete over that CBase. Declarations only: no layout change.
+    virtual void OnInit();
+    virtual void OnDie();
+#endif
 private:
     CCountedPointer<CScriptModuleBase> PScriptModule;                       // +0xa4
     float ObservedThingMeshHeightOnInit;                                    // +0xac
     CCamera InitCamera;                                                     // +0xb0
 };
-FABLE_STATIC_ASSERT(sizeof(CScriptedControl) == 0xe8);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CScriptedControl) == 0xe8);
 } // namespace NCameraModes
 #endif // FABLE_ENGINE_NCAMERAMODES_CSCRIPTEDCONTROL_H

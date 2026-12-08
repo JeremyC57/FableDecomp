@@ -2066,3 +2066,9 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
   - 0x00A25530's swap (T3 access1 / access2 / nf317 / nf321 hold it);
   - the 0x008298F0 sort family;
   - the 0x00454886 vector<long> op= binders.
+2026-12-08 B: landed 0x0069A2A0 CGameCameraManager::UpdateTransitions (batches/2026-12-08_landing_acctB_b12b14).
+- It uses FABLE_FORCEINLINE on twelve row-local transition helpers, preference 3 of the owner's 2026-11-08 inline controls, after flags were measured
+  to fail (best 1434v1452).
+- R3 debt against the landed 0x0069E2E0 (getters and SwitchIntoGeneralCase).
+- For naming: acctB_b12b14 queues 11 lines. 0x0069A2A0 is UpdateTransitions (bound as RefreshMode / UpdateMode by 0x0069A990 / 0x0069B790), and
+  0x0069E3D0 / 0x0069E460 / 0x0069E5D0 are SwitchIntoScriptedControl / SwitchIntoTrackMode / SwitchIntoFixedPointMode. The rest are listed in the batch.
