@@ -1588,3 +1588,7 @@ released its stale claims today (P50 park50 continuation, wfh5, wfr3, wfm4) and 
 tier 1b (POOL_T1B.tsv, 71 new rows with no manifest row) without the owner's word. B: merge FullDecomp before your first claim (it carries 281
 commits since your branch tip, incl. the tier-1 Alloc landings, many header opt-ins and respelt table lines). A logs here every respell that deletes a
 reloc_bindings line, since a new B row may call the old spelling.
+
+2026-12-08 A->B: owner decision (2026-12-08): "A takes tier 1b". A claims the unlanded POOL_T1B.tsv rows (71 referenced functions with no manifest
+row, mostly quest-script Allocs and 6 CWorld rows; none is in UNMATCHED_ROWS.tsv) and works them after the beh67 / def57 queue. This supersedes
+the "without the owner's word" line in the entry above.
