@@ -1,7 +1,7 @@
 # Agent NFB13 (2026-12-08): NFB12's follow-ups (`PRIORITY nfb13`), the account-B items first
 
 You replace agent NFB12. Its eight runs landed (`batches/2026-12-08_landing_nfb12_*`). Its held work, flags and rulings are at
-`pending/2026-12-08_nfb12_held` (README, AGENT_*.tsv, DEF58IT_TRIAGE.tsv). Queue line: `PRIORITY nfb13` in
+`pending/2026-12-08_nfb12_held` (README, AGENT_*.tsv, DEF58IT_TRIAGE.tsv). Queue lines: `acctB_b12b17` first, then `PRIORITY nfb13` in
 `rebuild/candidates/manual/naming/NAME_FIXES_QUEUE.tsv`. All items are A's landed rows, their selves and their bindings.
 
 **If account B's log asks for a naming change that blocks one of its rows while you run, the coordinator may interrupt you for it.**
@@ -72,6 +72,14 @@ A=$S/w23/agentNFB13; W=$S/w23/wt_BEH69; T=$W/tools/decomp_pipeline/linux_lane/la
 - **No git.** Write only under `$A`. Kill only PIDs you started. Never repeat a failing call more than twice with the same arguments.
 
 ## Scope, in order (one run each; hand each back as soon as it passes its gates)
+0. **`b12b17`** (account B's acctB_b12b17, queue lines 14463-14465; B landed `batches/2026-12-08_landing_acctB_b12b17`): first, because naming
+   that blocks B is a priority.
+   - 0x00AC20D0's self becomes `?Sizeof@CVertexBufferBase@@QBEKXZ` (Ego_r + FableWin per B). Check the possible identical-body sharing B notes
+     on the queue line both ways (one name per address).
+   - 0x00A58720's self becomes the anonymous-namespace `??RCTransformWorldCoordsToPlaneCoords@?A0xfeefc00d@@QBE?AVC2DVector@@ABVC3DVector@@@Z`
+     (FableWin). Mind RN67-5 / RN67-6 on `?A0x` spellings.
+   - 0x004416E0's callers bind its `__false_type` `_M_insert_overflow` spelling (the self).
+   - Check every name against both PDB sets yourself.
 1. **`cam2`** (B's acctB_b12b14 leftovers, F-NFB12-1): port the stand-in binders 0x00698D10 / 0x00699970 / 0x00698F50 / 0x0056BE00 so they
    bind cam's respelt addresses by their selves, and give 0x0069E6E0 its retail self.
    - Then T3 nf314 / nf295 resolve: put their exact lines in T3_PULL.tsv.
