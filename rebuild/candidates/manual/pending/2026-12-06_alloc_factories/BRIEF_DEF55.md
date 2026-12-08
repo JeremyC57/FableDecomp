@@ -14,7 +14,7 @@ bindings. Q50-2 is closed: all seven family spellings are bound. Your worktree H
 3. **`$S/w23/agentDEF54/`** (NOTES.md, runs/binding_census) and `$S/w23/agentDEF53/` (gen/), read-only. Copy what you use.
 
 ## Rules you inherit
-As BRIEF_DEF53 (Q50-2 as amended by Q52-2 / Q52-3 / F52-6), plus:
+As BRIEF_DEF54 (Q50-2 as amended by Q52-2 / Q52-3 / F52-6; now closed), plus:
 - **The object-level gate for a binding:** after the binding, every landed object that defines the spelling is compiled by the catalog route
   and pk_all'd with the landed bindings; only RETAIL_DISCARDED copies may be NEQ. Hand back that list and the result.
 - **A row whose flags change** says so in its README with the new CompilerFlags string, so the catalog can be updated.
