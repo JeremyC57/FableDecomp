@@ -1705,3 +1705,8 @@ ruling Q59-2, left to the owner; until then please keep 0x0082AFA0 held. **Heade
 preprocessing is unchanged (ppid 0 diff over 131 includers), so no B row needs anything. **Table:** made-up lines deleted and respelt to
 STLport / PDB spellings at 0x004DFAA7, 0x004DFA89, 0x004DD52B, 0x004DD56C, 0x004E3275, 0x004DBC3A, 0x004DBBED, 0x004DBC63, 0x004DBC16 (full list
 in the cb README); a B row calling one of the old made-up spellings no longer binds. New rows 0x004DFAA2 / 0x004DFAC0 (~map stubs).
+
+2026-12-08 A->B: A starts agent BEH69 (BRIEF_BEH69.md). First your `acctB_b12b` / `acctB_b12b2` name fixes (A's landed selves, catalog labels and
+reloc_bindings lines only; your landed rows are not re-ported), then `PRIORITY beh69`. It may add two new shared headers,
+engine/CGlobal_ToggleTimeDisplayScript.h and engine/CExpression_PickpocketScript.h, and add-only opt-ins to engine/NCreatureMode*.h /
+CLevelScriptNoMasterBase.h (claimed). Your three action headers from B12A are yours; BEH69 only requests changes to them.
