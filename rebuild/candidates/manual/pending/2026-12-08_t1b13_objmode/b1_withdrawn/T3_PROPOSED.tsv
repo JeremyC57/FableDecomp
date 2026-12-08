@@ -1,0 +1,3 @@
+tag	address	kind	replaces	reason
+t1b13_b1	0x006E7B80	debt (pick-any copy)	-	??1CScriptGameResourceObjectMovieBase@@UAE@XZ: 0x00D0FE80 emits a NEQ copy (25 B, calls ~CCountedPointer 0x006E7AB0), not leaf-referenced (the leaf expands it), bound at HEAD; symeq 7e8ec4a9cd4b = the landed 0x00D321C0 / 0x00D32630 / 0x00D62480 / 0x00D6D670 / 0x00D8BCD0 emitters. 2026-11-21 case. Emitter: 0x00D0FE80.
+t1b13_b1	0x008ABD10	debt (pick-any copy)	-	??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z: 0x00D0FE80 emits the FORCEINLINE_ASSIGN copy (33 B, only .debug$F refers), not leaf-referenced, bound at HEAD; symeq 73bc6b63b82b = the landed 0x00D321C0 emitter. 2026-11-21 case. Emitter: 0x00D0FE80.

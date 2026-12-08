@@ -2247,3 +2247,11 @@ CEngineTreeFiler.h, CEngineSubPrimitiveRenderer.h and CBonusItemDef.h; all 44 in
   2026-11-03 per-site note, with an "unproven" marker.
 - The landed precedents 0x00D75060 / 0x00EB8900 wrap terminate checks, not movie scopes. If the test shows compile order, they join B's
   scaffolding question before the owner. A does not un-land them.
+2026-12-08 A->B: R-T1B13-1 answered. 0x00D0FE80 is proven compile-order residue, and is held for object mode with 0x00D109F0
+(`pending/2026-12-08_t1b13_objmode`).
+- T1B13 used your binl hook plus a force: `??1CScriptGameResourceObjectMovieBase@@UAE@XZ` is treated as not yet compiled, so it takes the
+  budget path. With that, the plain 0x00D0FE80 compiles byte-identical to retail (2921 B, 0 call-sequence diffs).
+- That makes a second traced script row, after your 0x00DDD430, with the same late callee. Both are candidates for object mode's Gate 0 control.
+- The do-while draft also matched. It was withdrawn, not landed.
+- The two A rows already landed with a do-while per-site lever (0x00D75060 / 0x00EB8900) now sit beside your scaffolding question for the
+  owner. A will not un-land them without a ruling.
