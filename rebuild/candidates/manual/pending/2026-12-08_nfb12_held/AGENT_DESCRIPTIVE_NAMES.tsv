@@ -1,0 +1,8 @@
+address	symbol	basis	note
+00c2cc60	??1CEventScript@@UAE@XZ	best-evidence:libpk-header+vtable	descriptive (NFB12 pkdtor, acctB_b12b16): no PDB set has it; libpk/CEventScript.h class; ??_GCEventScript 0x00C2D0A0 (vtable 0x012B46FC slot 7) calls it
+00c2c700	??1CScriptRoot@@UAE@XZ	best-evidence:libpk-header+vtable	descriptive (NFB12 pkdtor, acctB_b12b16): no PDB set has it; unwind funclet 0x012139DB state 0 of the CEventScript ctor 0x00C2CBD0 calls it (B NAME_FIXES_00c2cbd0)
+00c2cd90	??1?$PKCTRList@UCEvent@@@@UAE@XZ	best-evidence:libpk-header+vtable	descriptive (NFB12 pkdtor, acctB_b12b16): no PDB set has it; unwind funclet 0x012139E3 state 1 (event container base) calls it
+00c2d030	??1CEventContainer@@UAE@XZ	best-evidence:libpk-header+vtable	descriptive (NFB12 pkdtor, acctB_b12b16): no PDB set has it; unwind funclet 0x012139EB state 2 (this+8 m_events) calls it; vtable 0x012B46B8
+00c147d0	??1CFlagOverride@@UAE@XZ	best-evidence:libpk-header+vtable	descriptive (NFB12 pkdtor, acctB_b12b16): no PDB set has it; unwind funclet 0x012139F6 state 3 (this+0x38 m_flags) calls it
+00c2d0a0	??_GCEventScript@@UAEPAXI@Z	best-evidence:libpk-header+vtable	descriptive (NFB12 pkdtor, acctB_b12b16): vtable 0x012B46FC slot 7; class name from libpk/CEventScript.h
+00c2d080	??_GCEventContainer@@UAEPAXI@Z	best-evidence:libpk-header+vtable	descriptive (NFB12 pkdtor, acctB_b12b16): vtable 0x012B46B8 deleting-dtor slot; class name from libpk/CEventScript.h

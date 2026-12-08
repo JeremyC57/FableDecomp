@@ -1,0 +1,2 @@
+id	address	kind	what
+D-NFB12-1	0x00B97250	two spellings	after fillnav1 the self is vector<CEngineSceneGridCell*>::_M_fill_insert (bound so by 0x00B94540), but binder 0x00B97A80 still binds it as the stand-in ?InsertN@CRetailVector_00b97a80@@QAEXPAJKABJ@Z (long element model); port 0x00B97A80

@@ -1,0 +1,5 @@
+id	address	what
+F-NFB12-1	0x00698D10 0x00699970 0x00698F50 0x0056BE00 0x0069E6E0	cam follow-ups: the stand-in binders still bind cam's respelt addresses under old spellings, and the 0x0069E6E0 self is the made-up ?CTrack_scalar_deleting_destructor@@.. (retail ??_GCTrack, FableWin). A port run (runs/cam/README.md)
+F-NFB12-2	0x00762E10	shape2 leftovers: stand-in bindings under witness 0x00762E10 (??0 / ??4CPointVector -> 0x006F0810 / 0x0075B8D0, ?erase@CShapeVector -> 0x00764D10, ?CreateShape@..CPointVector -> 0x007624E0, ?AddNewShape -> 0x00762580); port onto engine/CTCShapeManager.h (runs/shape2/README.md)
+F-NFB12-3	0x006F9BE0 0x006FD400	nfb9b: both keep a row-local CSymbolMap (virtual ~CSymbolMap, _body[0x20]); 0x006F9BE0 because its local CBaseClassNonCopyable / CCharString / CWideString clash with engine/CSymbolMap.h; 0x006FD400 kept the re-hand small (the fix was its STLport model, runs/nfb9b/README.md). A header port of both is a follow-up
+F-NFB12-4	0x00C36340 0x00AD3720	F-NFB11-4 / -5 carried over: need class / element-type identification (runs/binders303/README.md)

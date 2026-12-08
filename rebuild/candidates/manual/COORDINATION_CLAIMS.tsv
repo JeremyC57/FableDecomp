@@ -2064,3 +2064,5 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB12pk run pkdtor (NFB12: acctB_b12b16, libpk event-script dtors, 7 rows)	naming	claimed	reverted before commit: post pk NF532-4, the thin rows 0x00C2C700 / 0x00C2CD90 / 0x00C147D0 / 0x00C2D0A0 emit a 25 B ~CEventContainer and 45 B ??_GCEventContainer (retail 73 / 30, at 0x00C2D030 / 0x00C2D080); back to the agent
 2026-12-08	A	NFB12nfb9b run nfb9b (NFB12: PRIORITY nfb9b, four CSymbolMap dtor binders onto UAE ~CSymbolMap)	naming	done	agent NFB12 re-handed run nfb9b (0x006FD400 ??_GCManager copy fixed); coordinator lands it
 2026-12-08	A	NFB12pk run pkdtor (NFB12: acctB_b12b16, libpk event-script dtors, 7 rows)	naming	done	agent NFB12 re-handed run pkdtor (CATALOG_CHANGES /EHsc on the 5 thin rows); coordinator lands it
+2026-12-08	A	NFB12 B leftovers + naming (PRIORITY nfb12, then def61 / nfb9b)	naming	released	agent finished: 8 runs landed; held + follow-ups in pending/2026-12-08_nfb12_held
+2026-12-08	A	NFB13 naming (PRIORITY nfb13: NFB12 follow-ups, cam2 first)	naming	claimed	agent NFB13 in wt_BEH69 / agentNFB13 (brief pending/2026-12-06_alloc_factories/BRIEF_NFB13.md)
