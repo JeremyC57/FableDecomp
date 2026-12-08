@@ -1,0 +1,14 @@
+pre pkctr3
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb16d/lc_pkctr3/REPORT_pre.md
+total 64396 {'agree_unverified': 3348, 'agree_std': 5608, 'a
+ok
+land pkctr3
+OK   lander: 15 landed, 0 held; multi-target lines 21 -> 21
+1
+OK   tracker against base.json: exactly the 0 expected moves; agree_pdb 34304, agree_std 5608
+== pkctr3
+OK   pk_all --leaf on all 15 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 15 rows): rows with a missing pair 0 of 15; control 17 of 17 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb16d/lc_pkctr3/REPORT_post.md
+PAIRS.tsv summary.txt 
+DONE

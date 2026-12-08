@@ -1,0 +1,24 @@
+addr       parity           behav  name
+00c25280   LEAF_MISMATCH(??1CVtable_012b3ec8@@QAE@XZ) PASS   ~CVtable_012b3ec8
+00c25320   LEAF_MISMATCH(??1CVtable_012b3f10@@QAE@XZ) PASS   ~CVtable_012b3f10
+00c253c0   LEAF_MISMATCH(??1CVtable_012b3f58@@QAE@XZ) PASS   ~CVtable_012b3f58
+00c2a9b0   WARN STANDIN_LEAF ??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ (catalog CVtable_012b1ab0::CVtable_012b1ab0; address-only name)
+00c2a9b0   RELOCATION_MATCH PASS   CVtable_012b1ab0
+00c2b220   LEAF_MISMATCH(??1CVtable_012b4268@@QAE@XZ) PASS   ~CVtable_012b4268
+00c2b380   LEAF_MISMATCH(??1CVtable_012b42b0@@QAE@XZ) PASS   ~CVtable_012b42b0
+00c2b4e0   LEAF_MISMATCH(??1CVtable_012b42f8@@QAE@XZ) PASS   ~CVtable_012b42f8
+00c2b940   LEAF_MISMATCH(??1CVtable_012b4460@@QAE@XZ) PASS   ~CVtable_012b4460
+  WARN leaf 'Clear' matches no symbol in 00c2be10.obj; graded the largest function
+00c2be10   LEAF_MISMATCH(??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ) PASS   Clear
+00c2c170   LEAF_MISMATCH(??1CVtable_012b4510@@QAE@XZ) PASS   ~CVtable_012b4510
+00c2c4d0   LEAF_MISMATCH(??1CVtable_012b45e8@@QAE@XZ) PASS   ~CVtable_012b45e8
+00c30940   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c30940   HEADER_POLICY    -      Destructor_IterateDelete_Cleanup
+00c30e20   LEAF_MISMATCH(??1CVtable_012b4cc0@@QAE@XZ) PASS   ~CVtable_012b4cc0
+  WARN leaf 'Fastcall_ResourceMapClear' matches no symbol in 00c36590.obj; graded the largest function
+00c36590   LEAF_MISMATCH(??1CResourceMapOwner_00c36590@@QAE@XZ) PASS   Fastcall_ResourceMapClear
+00c36b00   LEAF_MISMATCH(??1CVtable_012b5180@@QAE@XZ) PASS   ~CVtable_012b5180
+
+WINS: 1
+  00c2a9b0 RELOCATION_MATCH CVtable_012b1ab0::??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ
+EXIT 0

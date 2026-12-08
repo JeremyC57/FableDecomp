@@ -1,0 +1,35 @@
+addr       parity           behav  name
+00c25280   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c25280   HEADER_POLICY    -      ~CVtable_012b3ec8
+00c25320   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c25320   HEADER_POLICY    -      ~CVtable_012b3f10
+00c253c0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c253c0   HEADER_POLICY    -      ~CVtable_012b3f58
+00c2a9b0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2a9b0   HEADER_POLICY    -      CVtable_012b1ab0
+00c2b220   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2b220   HEADER_POLICY    -      ~CVtable_012b4268
+00c2b380   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2b380   HEADER_POLICY    -      ~CVtable_012b42b0
+00c2b4e0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2b4e0   HEADER_POLICY    -      ~CVtable_012b42f8
+00c2b940   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2b940   HEADER_POLICY    -      ~CVtable_012b4460
+00c2be10   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2be10   HEADER_POLICY    -      Clear
+00c2c170   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2c170   HEADER_POLICY    -      ~CVtable_012b4510
+00c2c4d0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2c4d0   HEADER_POLICY    -      ~CVtable_012b45e8
+00c30940   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c30940   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c30940   HEADER_POLICY    -      Destructor_IterateDelete_Cleanup
+00c30e20   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c30e20   HEADER_POLICY    -      ~CVtable_012b4cc0
+00c36590   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c36590   HEADER_POLICY    -      Fastcall_ResourceMapClear
+00c36b00   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c36b00   HEADER_POLICY    -      ~CVtable_012b5180
+
+WINS: 0
+EXIT 0

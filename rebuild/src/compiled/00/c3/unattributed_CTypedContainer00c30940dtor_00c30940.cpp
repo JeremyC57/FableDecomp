@@ -28,10 +28,11 @@ struct CContainerBase_00c30940 {           // vtable 0x012B1AB0
     ~CContainerBase_00c30940() { }
 };
 
-struct PKCTRRedblackTree {
-    unsigned char _body[0x28];
-    ~PKCTRRedblackTree();                      // 0x00C19250
-};
+// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#include "libpk/PKCTRRedblackTree.h"
 
 struct CContainer_00c30940 : CContainerBase_00c30940 {   // vtable 0x012B4CC0
     PKCTRRedblackTree m_map;                   // +8

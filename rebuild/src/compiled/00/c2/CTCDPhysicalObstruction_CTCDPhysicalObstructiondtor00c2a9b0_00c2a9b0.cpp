@@ -5,10 +5,11 @@
 // Retail bytes:  ... mov [esp+8],esi ; mov dword ptr [esp+18h],0 ; lea edi,[esi+98h] ; mov [esp+0Ch],edi ; mov dword ptr [edi],012B42F8h ; lea ecx,[edi+8] ; mov byte ptr [esp+18h],3 ; call ~CNode ; mov dword ptr [edi],012B1AB0h ; lea edi,[esi+68h] ; mov [esp+0Ch],edi ; mov dword ptr [edi],012B42B0h ; lea ecx,[edi+8] ; mov byte ptr [esp+18h],4 ; call ~CNode ; mov dword ptr [edi],012B1AB0h ; lea edi,[esi+38h] ; mov [esp+0Ch],edi ; mov dword ptr [edi],012B4268h ; lea ecx,[edi+8] ; mov byte ptr [esp+18h],5 ; call ~CNode ; add esi,8 ; mov dword ptr [edi],012B1AB0h ; mov [esp+0Ch],esi ; mov dword ptr [esi],012B4460h ; lea ecx,[esi+8] ; mov dword ptr [esp+18h],6 ; call ~CNode ; mov ecx,[esp+10h] ; mov dword ptr [esi],012B1AB0h ; ...
 // The root/node container pattern of the 0x012B1AB0 family (the root owns the vptr and the node
 // pointer, the derived container embeds the node). Named from the manifest (PDB class).
-struct PKCTRRedblackTree {
-    unsigned char _body[0x28];
-    ~PKCTRRedblackTree();                     // 0x00C19250
-};
+// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#include "libpk/PKCTRRedblackTree.h"
 
 struct CRoot_00c2a9b0 {                    // vtable 0x012B1AB0
     virtual void v00();

@@ -1,0 +1,61 @@
+addr       parity           behav  name
+00c25280   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c25280   RELOCATION_MATCH PASS   ~CVtable_012b3ec8
+00c25320   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c25320   RELOCATION_MATCH PASS   ~CVtable_012b3f10
+00c253c0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c253c0   RELOCATION_MATCH PASS   ~CVtable_012b3f58
+00c2a9b0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2a9b0   WARN STANDIN_LEAF ??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ (catalog CVtable_012b1ab0::CVtable_012b1ab0; address-only name)
+00c2a9b0   RELOCATION_MATCH PASS   CVtable_012b1ab0
+00c2b220   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2b220   RELOCATION_MATCH PASS   ~CVtable_012b4268
+00c2b380   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2b380   RELOCATION_MATCH PASS   ~CVtable_012b42b0
+00c2b4e0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2b4e0   RELOCATION_MATCH PASS   ~CVtable_012b42f8
+00c2b940   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2b940   RELOCATION_MATCH PASS   ~CVtable_012b4460
+00c2be10   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+  WARN leaf 'Clear' matches no symbol in 00c2be10.obj; graded the largest function
+  WARN leaf 'Clear' matches no symbol in 00c2be10.obj; graded the largest function
+00c2be10   WARN STANDIN_LEAF ??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ (catalog CLineCountedMemoryDataOutputStream::Clear; address-only name)
+00c2be10   RELOCATION_MATCH PASS   Clear
+00c2c170   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2c170   RELOCATION_MATCH PASS   ~CVtable_012b4510
+00c2c4d0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2c4d0   RELOCATION_MATCH PASS   ~CVtable_012b45e8
+00c30940   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c30940   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+  WARN leaf 'Destructor_IterateDelete_Cleanup' matches no symbol in 00c30940.obj; graded the largest function
+  WARN leaf 'Destructor_IterateDelete_Cleanup' matches no symbol in 00c30940.obj; graded the largest function
+00c30940   WARN STANDIN_LEAF ??1CTypedContainer_00c30940@@QAE@XZ (catalog _global::Destructor_IterateDelete_Cleanup; address-only name)
+00c30940   RELOCATION_MATCH PASS   Destructor_IterateDelete_Cleanup
+00c30e20   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c30e20   RELOCATION_MATCH PASS   ~CVtable_012b4cc0
+00c36590   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+  WARN leaf 'Fastcall_ResourceMapClear' matches no symbol in 00c36590.obj; graded the largest function
+  WARN leaf 'Fastcall_ResourceMapClear' matches no symbol in 00c36590.obj; graded the largest function
+00c36590   WARN RELOC_NAME: ?Release@CResourceMapOwner_00c36590@@QAEXPAX@Z -> 00c36290 labelled 'CResourceWorld::FreeAllocation'
+00c36590   WARN STANDIN_LEAF ??1CResourceMapOwner_00c36590@@QAE@XZ (catalog _global::Fastcall_ResourceMapClear; address-only name)
+00c36590   RELOCATION_MATCH PASS   Fastcall_ResourceMapClear
+00c36b00   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c36b00   RELOCATION_MATCH PASS   ~CVtable_012b5180
+
+WINS: 15
+  00c25280 RELOCATION_MATCH CVtable_012b3ec8::??1CVtable_012b3ec8@
+  00c25320 RELOCATION_MATCH CVtable_012b3f10::??1CVtable_012b3f10@
+  00c253c0 RELOCATION_MATCH CVtable_012b3f58::??1CVtable_012b3f58@
+  00c2a9b0 RELOCATION_MATCH CVtable_012b1ab0::??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ
+  00c2b220 RELOCATION_MATCH CVtable_012b4268::??1CVtable_012b4268@
+  00c2b380 RELOCATION_MATCH CVtable_012b42b0::??1CVtable_012b42b0@
+  00c2b4e0 RELOCATION_MATCH CVtable_012b42f8::??1CVtable_012b42f8@
+  00c2b940 RELOCATION_MATCH CVtable_012b4460::??1CVtable_012b4460@
+  00c2be10 RELOCATION_MATCH _unattributed::Clear
+  00c2c170 RELOCATION_MATCH CVtable_012b4510::??1CVtable_012b4510@
+  00c2c4d0 RELOCATION_MATCH CVtable_012b45e8::??1CVtable_012b45e8@
+  00c30940 RELOCATION_MATCH _unattributed::Destructor_IterateDelete_Cleanup
+  00c30e20 RELOCATION_MATCH CVtable_012b4cc0::??1CVtable_012b4cc0@
+  00c36590 RELOCATION_MATCH _unattributed::Fastcall_ResourceMapClear
+  00c36b00 RELOCATION_MATCH CVtable_012b5180::??1CVtable_012b5180@
+EXIT 0

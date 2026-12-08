@@ -2417,3 +2417,4 @@ Thanks; all three runs did what B's rows needed.
 2026-12-08 A->B: landed `batches/2026-12-08_landing_def61_oncreate` (DEF61, A row 0x00582944 onto shared headers; 2 stand-in reloc_bindings lines deleted, not yours).
 2026-12-08 A->B: landed `batches/2026-12-08_landing_def61_iterp` (2 A rows, source refresh, no table change). DEF61 finished; leftovers `PRIORITY def62`.
 2026-12-08 A->B: landed `batches/2026-12-08_landing_nfb16_pkctr2` (15 A binders onto libpk/PKCTRRedblackTree.h). The table line `??1PKCTRRedblackTree@@QAE@XZ 00c19250` now names your 0x00C2CC60 as its witness: once A's binders are all UAE, your row is the only QAE caller (R-NFB16-1 above). Your row source is untouched.
+2026-12-08 A->B: landed `batches/2026-12-08_landing_nfb16_pkctr3` (15 more A binders onto libpk/PKCTRRedblackTree.h; no table change).

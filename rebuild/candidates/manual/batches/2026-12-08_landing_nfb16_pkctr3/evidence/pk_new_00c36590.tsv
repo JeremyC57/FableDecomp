@@ -1,0 +1,8 @@
+# leaf ??1CResourceMapOwner_00c36590@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CContainerRoot_00c36590@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainer_00c36590@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L582
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainer_00c36590@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L599
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L601
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CResourceMapOwner_00c36590@@QAE@XZ

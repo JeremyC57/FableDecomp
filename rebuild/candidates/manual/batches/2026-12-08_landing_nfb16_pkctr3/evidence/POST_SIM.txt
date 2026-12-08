@@ -1,0 +1,50 @@
+# land_check post pk checks simulated on run pkctr3's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00c25280 leaf-line OK
+00c25280 note gained NOADDR reach n $L495
+00c25320 leaf-line OK
+00c25320 note gained NOADDR reach n $L495
+00c253c0 leaf-line OK
+00c253c0 note gained NOADDR reach n $L495
+00c2a9b0 leaf-line OK
+00c2a9b0 note gained NOADDR reach n $L564
+00c2a9b0 note gained NOADDR reach n $L581
+00c2a9b0 note gained NOADDR reach n $L594
+00c2a9b0 note gained NOADDR reach n $L607
+00c2a9b0 note gained NOADDR reach n $L620
+00c2a9b0 note gained NOADDR reach n $L621
+00c2a9b0 note gained NOADDR reach n $L622
+00c2a9b0 note gained NOADDR reach n $L625
+00c2a9b0 note gained NOADDR reach n $L636
+00c2a9b0 note gained NOADDR reach n $L647
+00c2a9b0 note gained NOADDR reach n $L658
+00c2b220 leaf-line OK
+00c2b220 note gained NOADDR reach n $L495
+00c2b380 leaf-line OK
+00c2b380 note gained NOADDR reach n $L495
+00c2b4e0 leaf-line OK
+00c2b4e0 note gained NOADDR reach n $L495
+00c2b940 leaf-line OK
+00c2b940 note gained NOADDR reach n $L495
+00c2be10 leaf-line OK
+00c2be10 note gained NOADDR reach n $L546
+00c2be10 note gained NOADDR reach n $L563
+00c2be10 note gained NOADDR reach n $L576
+00c2be10 note gained NOADDR reach n $L579
+00c2be10 note gained NOADDR reach n $L590
+00c2c170 leaf-line OK
+00c2c170 note gained NOADDR reach n $L495
+00c2c4d0 leaf-line OK
+00c2c4d0 note gained NOADDR reach n $L495
+00c30940 leaf-line OK
+00c30940 note gained NOADDR reach n $L576
+00c30940 note gained NOADDR reach n $L603
+00c30940 note gained NOADDR reach n $L624
+00c30e20 leaf-line OK
+00c30e20 note gained NOADDR reach n $L495
+00c36590 leaf-line OK
+00c36590 note gained NOADDR reach n $L582
+00c36590 note gained NOADDR reach n $L599
+00c36590 note gained NOADDR reach n $L601
+00c36b00 leaf-line OK
+00c36b00 note gained NOADDR reach n $L495
+holds: 0
