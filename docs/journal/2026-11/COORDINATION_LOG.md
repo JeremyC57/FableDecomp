@@ -1985,3 +1985,7 @@ NShape_CBasicShape.h and NShape_CClosedShapeBase.h; all 30 includers regrade PAS
 0x009BADD0 / 0x009BB0D0 in 0x009BBCC0. For naming, NAME_FIXES_QUEUE acctB_b12b11 has 0x00762580 AddNewShape (CCountedPointer param) and
 0x013BAD94 LEGACY_SHAPE_TYPE. 0x00C461E0 is parked (/Op v3 162v163); its landed caller 0x00C36430 binds it as ?Init@CAmbientCube@@QAEXJPAX@Z,
 but the body is a trilinear InterpolateLevel(const C3DVector&, float) (descriptive proposal, pending/2026-12-08_b_authoring/00c461e0/NAME_FIXES.tsv).
+2026-12-08 B: B12A run 11 matched nothing; 0x00502E90 CWorldMap::PopulateRegionWithVillagers is still at a0 DIFFER(13587v13622), 4 grades. Finding: retail calls
+CreateRelevantPersonAndUpdateStats out of line only at the servant / apprentice sites because of VC7.1's caller-size penalty (growth > 9000), and the
+missing size is FableWin's 27 DoErrorMessage asserts as release dead arms (FABLE_RETAIL_ASSERT_DEAD_ARM). The re-authoring continues (notes in
+pending/2026-12-08_b_authoring/00502e90).
