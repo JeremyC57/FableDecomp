@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	??_ECAnimFilterNoGroup@@UAEPAXI@Z	00429a45	00744160	HP26 slot witness: ??_7CAnimFilterNoGroup@@6B@ slot 2 emitted by landed row 00744160 (other_spelling; target rtti_conflict)
+add	??_ECModeBase@CTCCreatureModeManager@@UAEPAXI@Z	00739ee0	00743d40	HP26 slot witness: ??_7CModeBase@CTCCreatureModeManager@@6B@ slot 0 emitted by landed row 00743d40 (self; target agree_pdb)
+add	??_ECModeHoverNormal@NCreatureMode@@UAEPAXI@Z	00744130	00743d40	HP26 slot witness: ??_7CModeHoverNormal@NCreatureMode@@6B@ slot 0 emitted by landed row 00743d40 (self; target agree_pdb)
+add	??_ECModeWalkInAllDirections@NCreatureMode@@UAEPAXI@Z	007441a0	00744160	HP26 slot witness: ??_7CModeWalkInAllDirections@NCreatureMode@@6B@ slot 0 emitted by landed row 00744160 (self; target agree_pdb)
+add	??_ECModeHoverBase@NCreatureMode@@UAEPAXI@Z	008ec050	008eac40	HP26 slot witness: ??_7CModeHoverBase@NCreatureMode@@6B@ slot 0 emitted by landed row 008eac40 (self; target agree_pdb)

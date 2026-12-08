@@ -1,0 +1,7 @@
+multi-target before 21 after 21 new []
+REPRODUCED_SLOT 007441a0 ?GetType@CModeWalkInAllDirections@NCreatureMode@@UBEKXZ 00743e10
+{'reproduced': 21, 'reproduced_leaf': 6, 'table_lines': 21, 'reproduced_slot': 15}
+0
+PAIRS.tsv
+SLOT_TABLE_CHANGES_1.tsv
+summary.txt

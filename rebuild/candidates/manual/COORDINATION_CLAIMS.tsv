@@ -1908,3 +1908,9 @@ date	account	item	kind	status	note
 2026-12-08	A	PRIORITY def58 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	done	agent DEF58 finished (ca / td landed; the rest moved to PRIORITY def59)
 2026-12-08	A	PRIORITY def59 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	claimed	agent DEF59 (the addresses are the PRIORITY def59 lines; none is in UNMATCHED_ROWS.tsv)
 2026-12-08	A	engine/CTCIdleScheduler.h	header	claimed	agent DEF59: add-only; a virtual-ness change goes to a ruling first
+2026-12-08	A	PRIORITY beh67 lines (naming/NAME_FIXES_QUEUE.tsv) and the older open beh60..beh66 lines	naming	done	agent finished; its runs landed (the queue continues as PRIORITY beh68 / def58+)
+2026-12-08	A	PRIORITY def57 lines (naming/NAME_FIXES_QUEUE.tsv) and the older open def5x lines	naming	done	agent finished; its runs landed (the queue continues as PRIORITY beh68 / def58+)
+2026-12-08	A	engine/CLevelScriptNoMasterBase.h engine/CGlobal_DebugCycleThroughSpeechScript.h engine/CThingSearchTools.h (BEH67) ; engine/CTCFishing.h engine/NUISystem_CComponent*.h (DEF57)	header	done	BEH67 / DEF57 finished; BEH68 / DEF59 hold these sets under their own briefs
+2026-12-08	A	BEH68 runs uTD uCT uMB uHB	naming	done	agent finished; coordinator lands
+2026-12-08	A	engine/NCreatureMode_CModeHoverBase.h	header	done	landed with BEH68 uHB (new shared header, add-only)
+2026-12-08	A	PRIORITY beh68 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	done	agent BEH68 finished (4 runs landed; the rest moved to PRIORITY beh69)

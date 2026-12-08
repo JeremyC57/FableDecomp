@@ -1,0 +1,15 @@
+addr       parity           behav  name
+00ee94a0   RELOCATION_MATCH PASS   CExpression_FishScript
+00ee9f30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eeaec0   RELOCATION_MATCH PASS   CExpression_PickpocketScript
+00eeb760   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eecef0   RELOCATION_MATCH PASS   CGlobal_ToggleTimeDisplayScript
+00eed090   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  00ee94a0 RELOCATION_MATCH NScript::CExpression_FishScript::??0CExpression_FishScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00ee9f30 RELOCATION_MATCH NScript::CExpression_FishScript::??_GCExpression_FishScript@NScript@@UAEPAXI@Z
+  00eeaec0 RELOCATION_MATCH NScript::CExpression_PickpocketScript::??0CExpression_PickpocketScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00eeb760 RELOCATION_MATCH NScript::CExpression_PickpocketScript::??_GCExpression_PickpocketScript@NScript@@UAEPAXI@Z
+  00eecef0 RELOCATION_MATCH NScript::CGlobal_ToggleTimeDisplayScript::??0CGlobal_ToggleTimeDisplayScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+  00eed090 RELOCATION_MATCH NScript::CGlobal_ToggleTimeDisplayScript::??_GCGlobal_ToggleTimeDisplayScript@NScript@@UAEPAXI@Z

@@ -1,0 +1,6 @@
+== 00eed030
+GATE2 OK
+== 00eed060
+??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+GATE2 BAD

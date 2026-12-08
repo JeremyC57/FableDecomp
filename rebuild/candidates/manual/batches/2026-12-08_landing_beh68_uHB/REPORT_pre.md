@@ -1,0 +1,5 @@
+- screen (/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/beh68/uHB): no oracle.tsv, no binaries, no file over 400 KB, no hex dumps
+- holds: claim BEH68 done; no T3 line, live lock or open claim names any of the 7 rows
+- results: RESULTS.tsv has one header and one line per row (7)
+- stale: orig/ equals HEAD (7 files); head/payload.json equals a fresh payload for all 7 rows
+- stale: HEAD graded into headwd/ and pk_all run on all 7 HEAD objects (pk_head_<addr>.tsv)

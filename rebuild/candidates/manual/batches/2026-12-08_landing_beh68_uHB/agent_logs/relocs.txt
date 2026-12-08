@@ -1,0 +1,50 @@
+== 00743d40
+  OK  ??1CBaseIntelligentPointer@@UAE@XZ pdb=egor,fabl 00a01c10:DEF
+  ??  ?clear@?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXXZ pdb=NONE 00742290:landed
+  ??  _free pdb=NONE 00bfea14:landed
+  OK  ??1CCharString@@QAE@XZ pdb=egor,fabl 0099eae0:DEF
+  ??  ??_7CModeBase@CTCCreatureModeManager@@6B@ pdb=NONE 012673cc:unlanded
+  ??  ??_7CAnimFilterBase@@6B@ pdb=NONE 0122ffcc:unlanded
+XCHECK 00743d40.obj 4 to review
+== 00744040
+  OK  ??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z pdb=egor,fabl 008eac40:DEF
+  LIT ??_C@_05GHCPDJEG@HOVER?$AA@
+  ??  ??_7CModeHoverNormal@NCreatureMode@@6B@ pdb=NONE 012687fc:unlanded
+  OK  ??0CCharString@@QAE@PBDJ@Z pdb=egor,fabl 0099ebf0:DEF
+  ??  ??_7CAnimFilterOfGroup@@6B@ pdb=NONE 01267568:unlanded
+  OK  ??0CCharString@@QAE@XZ pdb=egor,fabl 0099e4b0:DEF
+  OK  ??4CCharString@@QAEABV0@ABV0@@Z pdb=egor,fabl 0099efb0:DEF
+  ??  ?NullChar@CCharString@@1DB pdb=NONE 0129aaf4:unlanded
+  OK  ?Calc@CCRC@@SIKKPBXK@Z pdb=egor,fabl 004014a0:DEF
+  OK  ??1CCharString@@QAE@XZ pdb=egor,fabl 0099eae0:DEF
+XCHECK 00744040.obj 3 to review
+== 00744160
+  ??  ??2@YAPAXI@Z pdb=NONE 00bfea1a:landed
+  OK  ??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z pdb=egor,fabl 008eac40:DEF
+  ??  ??_7CModeWalkInAllDirections@NCreatureMode@@6B@ pdb=NONE 012687ac:unlanded
+  ??  ??_7CAnimFilterNoGroup@@6B@ pdb=NONE 0122ffdc:unlanded
+XCHECK 00744160.obj 3 to review
+== 008eac40
+  ??  ??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z pdb=egor,fabl 0073eac0:landed
+  ??  ??_7CModeHoverBase@NCreatureMode@@6B@ pdb=NONE 01287d14:unlanded
+  OK  ??0CCharString@@QAE@XZ pdb=egor,fabl 0099e4b0:DEF
+  ??  _malloc pdb=NONE 00bfea0e:landed
+  OK  ??0CBaseIntelligentPointer@@QAE@XZ pdb=egor,fabl 00a01b10:DEF
+  LIT ??_C@_00CNPNBAHC@?$AA@
+  ??  ??_7?$CIntelligentPointer@VCThing@@@@6B@ pdb=NONE 01238c6c:unlanded
+  OK  ??4CCharString@@QAEABV0@PBD@Z pdb=egor,fabl 0099efe0:DEF
+XCHECK 008eac40.obj 4 to review
+== 008ec050
+  OK  ??1CModeHoverBase@NCreatureMode@@UAE@XZ pdb=fabl 00743d40:DEF
+  ??  ??3@YAXPAX@Z pdb=NONE 00bfe9bc:landed
+XCHECK 008ec050.obj 1 to review
+== 00744130
+  OK  ??1CAnimFilterOfGroup@@UAE@XZ pdb=fabl 00739db0:DEF
+  OK  ??1CModeHoverBase@NCreatureMode@@UAE@XZ pdb=fabl 00743d40:DEF
+  ??  ??3@YAXPAX@Z pdb=NONE 00bfe9bc:landed
+XCHECK 00744130.obj 1 to review
+== 007441a0
+  ??  ??_7CAnimFilterBase@@6B@ pdb=NONE 0122ffcc:unlanded
+  OK  ??1CModeHoverBase@NCreatureMode@@UAE@XZ pdb=fabl 00743d40:DEF
+  ??  ??3@YAXPAX@Z pdb=NONE 00bfe9bc:landed
+XCHECK 007441a0.obj 2 to review

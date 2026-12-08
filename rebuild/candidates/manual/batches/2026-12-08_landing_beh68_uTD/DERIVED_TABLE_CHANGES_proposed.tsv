@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?RegisterMain@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ	00eecf70	00eed060	HP26 slot witness (no RTTI; vftable 0x012F57A0 from the ??_7 reloc_bindings line): ??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ slot 1 emitted by landed row 00eed060 (the target's own self)
+add	?Main@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ	00eecf20	00eed060	HP26 slot witness (no RTTI; vftable 0x012F57A0 from the ??_7 reloc_bindings line): ??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ slot 2 emitted by landed row 00eed060 (the target's own self)
+add	?Init@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXXZ	00eecf10	00eed060	HP26 slot witness (no RTTI; vftable 0x012F57A0 from the ??_7 reloc_bindings line): ??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ slot 3 emitted by landed row 00eed060 (the target's own self)
+add	?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z	00eed030	00eed060	HP26 slot witness (no RTTI; vftable 0x012F57A0 from the ??_7 reloc_bindings line): ??_7CGlobal_ToggleTimeDisplayScript@NScript@@6B@ slot 4 emitted by landed row 00eed060 (the target's own self after this run's respell)

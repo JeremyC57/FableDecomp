@@ -6,16 +6,7 @@
 //   Was:  (catalog stand-in CVtable_012f56a0, Leaf `vector_deleting_destructor').
 // Shape: the deleting destructor is emitted with the vtable, i.e. in the TU that constructs the object (wave 33 ctor): the class model and
 //   the PDB constructor ??0CExpression_PickpocketScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z of the landed row 0x00EEAEC0 (rebuild/src/compiled/00/ee/NScriptCExpressionPickpocketScript_CExpression_PickpocketScript_00eeaec0.cpp), its own source unchanged; its user-declared destructor dropped (retail expands the destructor into the ??_G). The constructor body is not part of this graded body.
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptBase.h"
-class CGameScriptInterfaceBase;
-namespace NScript {
-class CExpression_PickpocketScript : public CScriptBase {
-public:
-    CExpression_PickpocketScript(CGameScriptInterfaceBase& game);
-    CGameScriptInterfaceBase* Game;         // +0x40
-};
-CExpression_PickpocketScript::CExpression_PickpocketScript(CGameScriptInterfaceBase& game) : Game(&game)
-{
-}
-}
+// Re-port (agent BEH68, run uCT; BEH67 DEBT, the uDC 0x00EE9480 form): was a copy of the class with its own strong out-of-line constructor (an
+//   LNK2005 pair with 0x00EEAEC0). Now a thin row: VC7.1 emits ??_G as a pick-any COMDAT beside the vtable in a TU whose code stores the vptr, here the
+//   constructor row 0x00EEAEC0 (its pick-any emitter), included below with no code of its own (Option S: one retail compiland, FableWin register_scripts.obj).
+#include "../src/compiled/00/ee/NScriptCExpressionPickpocketScript_CExpression_PickpocketScript_00eeaec0.cpp"

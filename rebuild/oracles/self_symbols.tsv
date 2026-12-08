@@ -15328,7 +15328,7 @@ address	symbol	status	leaf_given
 008ebdd0	?DeleteObject@SCountedNamedRecord_008ebdd0@@SIXPAU1@@Z	RELOCATION_MATCH	DeleteObject
 008ebe80	?Init@T@@QAEPAU1@H@Z	MATCH	sub_008ebe80
 008ebff0	??0list_T_0x8_008ebff0@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_008ebff0@std@@
-008ec050	?CModeHoverBase_scalar_deleting_destructor@@YIPAXPAUCModeHoverBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008ec050	??_GCModeHoverBase@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeHoverBase@NCreatureMode@@UAEPAXI@Z
 008ec070	?_M_insert_overflow@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@V?$allocator@VCHoverState@CModeHoverBase@NCreatureMode@@@std@@@std@@IAEXPAVCHoverState@CModeHoverBase@NCreatureMode@@ABV345@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCHoverState@CModeHoverBase@NCreatureMode@@
 008ec210	_CCreatureAction_UndeadIdleUnderground_FinishAction	RELOCATION_MATCH	FinishAction
 008ec220	?Initialise@CCreatureAction_UndeadRiseUp@@UAEXXZ	RELOCATION_MATCH	Initialise
@@ -25928,7 +25928,7 @@ address	symbol	status	leaf_given
 00ee76c0	??_G?$CActiveEntityScript@VCV_TrophyDealerScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_TrophyDealerScript@NScript@@@@UAEPAXI@Z
 00ee8fe0	?WatchForHeroDeath@CGlobal_WatchForHeroDeathScript@@QAEXXZ	RELOCATION_MATCH	WatchForHeroDeath
 00ee95c0	?Main@CExpression_FishScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CExpression_FishScript@NScript@@UAEXXZ
-00eed030	?PersistTransfer_TimeDisplayActive_00eed030@CPersistable_00eed030@@UAEXPAVCPersistContext@@@Z	RELOCATION_MATCH	OnPersist
+00eed030	?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z	RELOCATION_MATCH	?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z
 00eeda40	?CreateActiveEntityScript@?$CEntityScriptBinding@VCPersonalScript_alextestScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCPersonalScript_alextestScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00eedbc0	??_G?$CActiveEntityScript@VCPersonalScript_alextestScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCPersonalScript_alextestScript@NScript@@@@UAEPAXI@Z
 00eeed20	?TestForLampOff@CTestTheInventoryScript@@QAEXXZ	RELOCATION_MATCH	?TestForLampOff@CTestTheInventoryScript
@@ -29511,3 +29511,11 @@ address	symbol	status	leaf_given
 00ee9f00	?Alloc@CExpression_FishScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CExpression_FishScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00eeb730	?Alloc@CExpression_PickpocketScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CExpression_PickpocketScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 007441a0	??_GCModeWalkInAllDirections@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeWalkInAllDirections@NCreatureMode@@UAEPAXI@Z
+00eed060	?Alloc@CGlobal_ToggleTimeDisplayScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CGlobal_ToggleTimeDisplayScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00ee94a0	??0CExpression_FishScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CExpression_FishScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00ee9f30	??_GCExpression_FishScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_FishScript@NScript@@UAEPAXI@Z
+00eeaec0	??0CExpression_PickpocketScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CExpression_PickpocketScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eeb760	??_GCExpression_PickpocketScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCExpression_PickpocketScript@NScript@@UAEPAXI@Z
+00eecef0	??0CGlobal_ToggleTimeDisplayScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CGlobal_ToggleTimeDisplayScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+00eed090	??_GCGlobal_ToggleTimeDisplayScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_ToggleTimeDisplayScript@NScript@@UAEPAXI@Z
+00739e20	??1CModeBase@CTCCreatureModeManager@@UAE@XZ	RELOCATION_MATCH	??1CModeBase@CTCCreatureModeManager@@UAE@XZ

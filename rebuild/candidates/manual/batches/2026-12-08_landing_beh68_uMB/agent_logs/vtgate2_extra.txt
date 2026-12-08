@@ -1,0 +1,6 @@
+== 00739e20
+00739e20.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 BAD notes 1
+  2 BAD 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00739e20.obj ??_7CModeBase@CTCCreatureModeManager@@6B@ retail 012673cc slots 12 OK notes 0
+  0 OK 00739ee0 ??_ECModeBase@CTCCreatureModeManager@@UAEPAXI@Z ??_G bytes EQ (46)
+GATE2 BAD

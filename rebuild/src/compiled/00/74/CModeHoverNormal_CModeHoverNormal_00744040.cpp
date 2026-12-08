@@ -28,6 +28,9 @@
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
 #define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_INLINE_DTOR
+#define FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
@@ -35,23 +38,8 @@
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/CAnimFilterOfGroup.h"
 #include "engine/EAnimUpdateMode.h"
+#include "engine/NCreatureMode_CModeHoverBase.h"
 namespace NCreatureMode {
-class CModeHoverBase : public CTCCreatureModeManager::CModeBase {
-public:
-    CModeHoverBase(CThing& thing);                                       // 0x008EAC40
-    virtual ~CModeHoverBase();                                           // 0x00743D40 (FableWin ??1CModeHoverBase@NCreatureMode@@UAE@XZ; the ??_G copy calls it)
-    virtual void AnimUpdate(CAnimateThing& animation);                   // slot 2, 0x008EAC30
-    virtual void OnActivate();                                           // slot 5, 0x008EACB0
-    virtual void OnDeactivate();                                         // slot 6, 0x008EA9B0
-    virtual float GetMovementSpeed(const C3DVector& direction, const C3DVector& facing, EMovementType type) const;   // slot 7, 0x008EA8A0
-protected:
-    virtual CCharString GetAnimPrefix() const = 0;                       // slot 12 (_purecall in 0x01287D14)
-    virtual EAnimUpdateMode GetAnimUpdateType() const = 0;               // slot 13 (_purecall)
-    virtual CCharString GetEffectName() const;                           // slot 14, 0x00743DD0
-    virtual CCharString GetEffectHelperPointName() const;                // slot 15, 0x00743DF0
-private:
-    unsigned char Members[0x40 - sizeof(CTCCreatureModeManager::CModeBase)];
-};
 class CModeHoverNormal : public CModeHoverBase {
 public:
     CModeHoverNormal(CThing& thing);
