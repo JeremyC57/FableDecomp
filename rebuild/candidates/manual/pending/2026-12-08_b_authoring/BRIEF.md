@@ -53,7 +53,8 @@ than 300 s. Fill the `description` of every Bash call with a short plain-words l
   note). Update it after every row and every ten grades: the container can restart without warning.
 - **Do not touch** any address in `$S/w22/b1208/DO_NOT_TOUCH.txt` (Account A's queue and tier 1b) or A's claimed headers
   `engine/CLevelScriptNoMasterBase.h engine/CGlobal_DebugCycleThroughSpeechScript.h engine/CThingSearchTools.h engine/CTCFishing.h
-  engine/NUISystem_CComponent*.h engine/CAIStateGroup_MinionLeaveRegion.h engine/CExpression_FishScript.h` (read them; never overlay them;
+  engine/NUISystem_CComponent*.h engine/CAIStateGroup_MinionLeaveRegion.h engine/CExpression_FishScript.h
+  engine/NCreatureMode_CModeHoverBase.h engine/CTCIdleScheduler.h` (read them; never overlay them;
   the newest A `header` claims in `rebuild/candidates/manual/COORDINATION_CLAIMS.tsv` count too). A row that needs one is `blocked`.
 
 ## Read first (once per run; grep, do not dump)
