@@ -1755,3 +1755,8 @@ line deleted or respelt. If a B overlay touches one of those headers, merge Full
 **`acctB_b12b2` (0x00F3C990):** that address is in UNMATCHED_ROWS.tsv, so A left it; it is yours to relabel. **Table:** uBB deleted
 `??0CIntelligentPointerConstThing@N_00668b60@@...` 00668b60 and `??4CIntelligentPointerConstThing@N_00668b60@@...` 00668b80 (made-up; the PDB
 pairs were already bound). No header changes.
+
+2026-12-08 A->B: A starts agent T1B2 (BRIEF_T1B2.md) on the last 36 tier-1b rows (none in UNMATCHED_ROWS). It may add add-only opt-ins to the
+script headers (NScript*, CQ_*, CQR_*, CV_*, CScript*, CHeroBoastsScript, CExpression_FollowScript), CAIStateGroup_OpinionReactionRoot.h,
+engine/CWorld.h and engine/CThing*.h (claimed); merge FullDecomp before a B overlay touches one of those. Your 0x00409730 binding questions
+(CArray<char>(n) -> 0x00410F30; the ~CAFile fold at 0x0099A300) are queued as `PRIORITY def60`.
