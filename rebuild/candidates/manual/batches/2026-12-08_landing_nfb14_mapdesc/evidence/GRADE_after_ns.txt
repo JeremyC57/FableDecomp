@@ -1,0 +1,42 @@
+addr       parity           behav  name
+0051ac70   RELOCATION_MATCH PASS   set<unsigned long>*>
+0051c470   WARN STANDIN_LEAF ?_M_insert_overflow@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z (catalog std::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, std::allocator<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>>>::_M_insert_overflow; names another function)
+0051c470   RELOCATION_MATCH PASS   _M_insert_overflow
+0051c920   WARN STANDIN_LEAF ?_M_fill_insert@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@IABU34@@Z (catalog std::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, std::allocator<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>>>::_M_fill_insert; names another function)
+0051c920   RELOCATION_MATCH PASS   _M_fill_insert
+0051d030   WARN STANDIN_LEAF ?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXIABUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z (catalog std::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, std::allocator<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>>>::resize; names another function)
+0051d030   RELOCATION_MATCH PASS   resize
+0051d240   WARN STANDIN_LEAF ?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXI@Z (catalog std::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, std::allocator<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>>>::resize; names another function)
+0051d240   RELOCATION_MATCH PASS   resize
+00517060   RELOCATION_MATCH PASS   allocator<unsigned long>>>
+005171b0   RELOCATION_MATCH PASS   allocator<unsigned long> >*,int>
+00517430   RELOCATION_MATCH PASS   allocator<unsigned long> >*,int>
+00518f60   RELOCATION_MATCH PASS   allocator<unsigned long>>>
+00518f30   RELOCATION_MATCH PASS   UninitCopy_CElement12_00513700_00518f30
+00518f80   RELOCATION_MATCH PASS   UninitFillN_CElement12_00513700_00518f80
+00514210   RELOCATION_MATCH PASS   operator=
+00512ce0   WARN STANDIN_LEAF ??4?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z (catalog CRetailTree_005114f0::operator=; names another function)
+00512ce0   RELOCATION_MATCH PASS   operator=
+00517850   WARN STANDIN_LEAF ??1CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ (catalog CRetailTree_erase004a9cb0::~CRetailTree_erase004a9cb0; names another function)
+00517850   RELOCATION_MATCH PASS   ~CRetailTree_erase004a9cb0
+00513700   RELOCATION_MATCH PASS   set
+00ae76e0   RELOCATION_MATCH PASS   __destroy_aux
+
+WINS: 16
+  0051ac70 RELOCATION_MATCH _global::??$__destroy_aux@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z
+  0051c470 RELOCATION_MATCH std::vector::?_M_insert_overflow@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z
+  0051c920 RELOCATION_MATCH std::vector<std::set<unsigned long>>::?_M_fill_insert@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@IABU34@@Z
+  0051d030 RELOCATION_MATCH std::vector::?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXIABUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z
+  0051d240 RELOCATION_MATCH std::vector::?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXI@Z
+  00517060 RELOCATION_MATCH std::??$fill@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0ABU12@@Z
+  005171b0 RELOCATION_MATCH std::??$__copy@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@H@std@@YIPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00517430 RELOCATION_MATCH std::??$__copy_backward@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@H@std@@YIPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00518f60 RELOCATION_MATCH std::??$__copy_backward_ptrs@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z
+  00518f30 RELOCATION_MATCH _global::??$__uninitialized_copy@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@@std@@YIPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z
+  00518f80 RELOCATION_MATCH _global::??$uninitialized_fill_n@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@IU12@@std@@YIPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@IABU12@@Z
+  00514210 RELOCATION_MATCH std::set<unsigned long>::??4?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
+  00512ce0 RELOCATION_MATCH CRetailTree_005114f0::??4?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
+  00517850 RELOCATION_MATCH CRetailTree_erase004a9cb0::??1CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ
+  00513700 RELOCATION_MATCH std::set::??0?$set@
+  00ae76e0 RELOCATION_MATCH std::??$__destroy_aux@PAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@std@@YIXPAV?$set@KU?$less@K@std@@V?$allocator@K@2@@0@0ABU__false_type@0@@Z
+EXIT 0

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??$__destroy_aux@PAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@std@@YIXPAV?$set@KU?$less@K@std@@V?$allocator@K@2@@0@0ABU__false_type@0@@Z	00ae76e0	00ae2e20	mapdesc: B row 0x00AE2E20 (acctB_b12a17) references the set<unsigned long> range destroy; its retail call 0x00AE3311 goes to 0x00AE76E0, whose self this run respells to this symbol. The table bound it to 0x0051AC70 (deleted in TABLE_CHANGES, witness 0x0051C470): this line gives the symbol its one target and clears B's RELOC_CONFLICT. Out-of-run witness (B row, not edited)

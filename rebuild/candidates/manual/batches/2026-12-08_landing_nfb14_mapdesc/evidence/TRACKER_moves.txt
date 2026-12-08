@@ -1,0 +1,9 @@
+005114f0	split_unknown	agree_std
+00512ce0	split_unknown	agree_std
+00513700	split_pdb_multi	agree_pdb
+00517850	split_unknown	agree_pdb
+00518f30	split_unknown	agree_std
+00518f80	split_unknown	agree_std
+0051ac70	split_unknown	agree_std
+0051d030	split_unknown	agree_std
+0051d240	agree_std	agree_pdb

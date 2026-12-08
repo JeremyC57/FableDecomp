@@ -1,27 +1,45 @@
-// _Uninit_copy<CElement12_00513700*> -- placement-copy [first, last) to dest (12-byte elements, copy ctor @ 0x00513700)
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00518F30, oracle length 46 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call CElement12_00513700::CElement12_00513700(const CElement12_00513700&) ; S: add esi,12 ; add edi,12 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
-// Retail std::vector helper (Dinkumware `_Uninit_copy`, __fastcall: first in ecx, last in edx,
-// dest on the stack): copy-constructs every element in place with placement new (hence the null
-// test on the destination) through the out-of-line copy constructor @ 0x00513700 and returns
-// the advanced destination. `ret 8` pops dest and the unused allocator argument. The element
-// type is named from the copy constructor's label when unique. One of 12 bodies.
+// std::__uninitialized_copy(CMapDesc* first, CMapDesc* last, CMapDesc* result, const __false_type&) -- STLport 4.6 __uninitialized_copy over the world map's CStaticMapGenerationVisibiilityInfo::CMapDesc (12-byte elements, placement copy through the out-of-line set<long> copy constructor 0x00513700)
+// Leaf: ??$__uninitialized_copy@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@@std@@YIPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00518F30, 46 bytes, __fastcall (first ecx, last edx, result and the tag reference on the stack), `ret 8`.
+//   Retail bytes (unchanged from the landed stand-in): push ebx ; push esi ; mov ebx,edx ; mov esi,ecx ; cmp esi,ebx ; push edi ; mov edi,[esp+10h] ; je E ; L: test edi,edi ; je S ; push esi ; mov ecx,edi ; call 0x00513700 ; S: add esi,12 ; add edi,12 ; cmp esi,ebx ; jne L ; E: mov eax,edi ; pop edi ; pop esi ; pop ebx ; ret 8
+// Identity (NFB14 mapdesc, acctB_b12a17 + R-NFB13-3): called only from vector<CMapDesc>'s _M_insert_overflow 0x0051C470 (head and tail copies) and _M_fill_insert 0x0051C920 (the raw-storage tail copy); the element is
+//   CStaticMapGenerationVisibiilityInfo::CMapDesc = { set<long> VisibleMaps } (Ego_r.pdb layout; both PDB sets instantiate vector<CMapDesc>, no PDB set has a
+//   vector of set<long>). Was the made-up UninitCopy_CElement12_00513700_00518f30.
+// Shape: placement new's null test on the destination; the implicit CMapDesc copy constructor expands to the out-of-line set copy 0x00513700.
 #include <new>
-
-struct CElement12_00513700 {
-    unsigned char _body[0xc];
-    CElement12_00513700(const CElement12_00513700& other);           // 0x00513700
+namespace std {
+struct __false_type { __false_type() { } };
+template <class _Tp> class allocator { };
+template <class _Tp> struct less { };
+template <class _Tp> struct _Identity { };
+template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
+class _Rb_tree {                                           // 12 bytes
+public:
+    void* _M_header;                                      // +0x00
+    unsigned int _M_node_count;                           // +0x04
+    _Compare _M_key_compare;                              // +0x08
 };
-
-struct CRetailAllocator { };
-
-CElement12_00513700* __fastcall UninitCopy_CElement12_00513700_00518f30(CElement12_00513700* first, CElement12_00513700* last, CElement12_00513700* dest, CRetailAllocator allocator)
+template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
+class set {
+public:
+    _Rb_tree<_Key, _Key, _Identity<_Key>, _Compare, _Alloc> _M_t;   // +0x00
+    set(const set& __x);                                  // 0x00513700
+};
+template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+template <class _InputIter, class _ForwardIter>
+_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, const __false_type&)
 {
-    CElement12_00513700* d = dest;                      // named local: retail loads dest before the loop test (GOTCHAS)
-    for (; first != last; ++first, ++d)   // increment order = retail `add esi ; add edi` under /O1-style "s"
-        new (d) CElement12_00513700(*first);
-    return d;
+    _ForwardIter __cur = __result;
+    for (; __first != __last; ++__first, ++__cur)
+        _Construct(&*__cur, *__first);
+    return __cur;
 }
+}
+class CStaticMapGenerationVisibiilityInfo {                // Ego_r.pdb: Maps +0x00, SeaBodies +0x10, EstimatedMaxCameraHeightAboveLandscape +0x20
+public:
+    struct CMapDesc {                                      // Ego_r.pdb / FableWin.pdb: 12 bytes, one member (spelling `Visibiility`: both PDB sets)
+        std::set<long> VisibleMaps;                        // +0x00
+    };
+};
+typedef CStaticMapGenerationVisibiilityInfo::CMapDesc TMapDesc_00518f30;
+template TMapDesc_00518f30* __fastcall std::__uninitialized_copy<TMapDesc_00518f30*, TMapDesc_00518f30*>(TMapDesc_00518f30*, TMapDesc_00518f30*, TMapDesc_00518f30*, const std::__false_type&);

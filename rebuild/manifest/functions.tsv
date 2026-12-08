@@ -8532,7 +8532,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00512b10	_Rb_tree_base	std::_Rb_tree_base<node0x18_00512b10>	unknown	undefined	0		0	yes	accepted									
 00512bc0	ConvertPreviousUnknownVersionUp	CBaseSerialise<COldFileFormatLevel1, 1>	__thiscall	ulong	2	CEngineWorldMap *,CCharString *	1	yes	accepted									
 00512c70	ConvertPreviousUnknownVersionUp	CBaseSerialise<COldFileFormatMapHeader1,1>	__thiscall	ulong	2	CEngineWorldMap *,CCharString *	1	yes	accepted									
-00512ce0	operator=	CRetailTree_005114f0	unknown	undefined	0		0	yes	accepted									
+00512ce0	operator=	std::_Rb_tree<long,long,std::_Identity<long>,std::less<long>,std::allocator<long> >	unknown	undefined	0		0	yes	accepted									
 00512da0	insert_unique	std::_Rb_tree<long,long,std::_Identity<long >,std::less<long >,std::allocator<long > >	unknown	undefined	0		0	yes	accepted									
 00512e60	GetDef_00512e60	CDefinitionManager	__thiscall	bool	3	CDefinitionManager *,long,CDefPointer<CThingPhysicalSwitchDef_const_> *	1	yes	accepted									
 00512ed0	GetPFirstThing<CFilter_Bind2<CThingFilter_InMap, CThingFilter_IsInQuest >, const CThingObject>	CThingSearchTools	__thiscall	bool	3	CThingSearchTools *,CFilter_Bind2<CThingFilter_InMap,CThingFilter_IsInQuest> *,CThingObject * *	1	yes	accepted									
@@ -8569,7 +8569,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005140a0	_Push_heap	_global	__fastcall	void	5	float *,int,int,float *,less<float>	1	yes	accepted									
 00514110	erase	std::_Rb_tree<CUnprovenKey_00514110,CUnprovenValue_00514110,CUnprovenKeyOfValue_00514110,std::less<CUnprovenKey_00514110>,std::allocator<CUnprovenValue_00514110> >	unknown	undefined	0		0	yes	accepted									
 00514160	vector	std::vector	unknown	undefined	0		0	yes	accepted									
-00514210	operator=	std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>	unknown	undefined	0		0			discovered	gapscan							
+00514210	operator=	std::set<long,std::less<long>,std::allocator<long> >	unknown	undefined	0		0			discovered	gapscan							
 00514230	insert	std::set	__thiscall	EWeaponClass *	4	vector<EWeaponClass,std::allocator<EWeaponClass>_> *,EWeaponClass *,EWeaponClass *,EWeaponClass *	1	yes	accepted									
 00514260	list	std::list<T_0x10_00514260>	unknown	undefined	0		0	yes	accepted									
 005142e0	StdList_Dtor_005142e0	_global	__thiscall	void	1	CActiveFile *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CActiveFile_OnReadFinished_005142e0.cpp
@@ -8637,12 +8637,12 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00516e80	list	std::list<CThingPhysical const *, std::allocator<CThingPhysical const *>>	unknown	undefined	0		0	yes	review-medium									
 00516f10	ScalarDeletingDtor_00516f10	_global	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CLandscapeBackgroundPatch_vectordeletingdestructor_00516f10.cpp
 00516f80	_M_copy	CExitTextOffsetTree	unknown	undefined	0		0	yes	accepted									
-00517060	fill<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>> *, std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>>	std	__fastcall	void	3	CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<unsigned_short> *	1	yes	accepted									
+00517060	fill<CStaticMapGenerationVisibiilityInfo::CMapDesc*,CStaticMapGenerationVisibiilityInfo::CMapDesc>	std	__fastcall	void	3	CArray<unsigned_short> *,CArray<unsigned_short> *,CArray<unsigned_short> *	1	yes	accepted									
 00517130	_M_insert_dispatch	list<CIntelligentPointer<CThingAICreature> >	unknown	undefined	0		0	yes	accepted									
-005171b0	__copy<std::set<unsigned long,std::less<unsigned long>,std::allocator<unsigned long> >*,std::set<unsigned long,std::less<unsigned long>,std::allocator<unsigned long> >*,int>	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+005171b0	__copy<CStaticMapGenerationVisibiilityInfo::CMapDesc*,CStaticMapGenerationVisibiilityInfo::CMapDesc*,int>	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00517200	__copy<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc *, CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc *, int>	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00517370	operator=	CRetailTree_00516f80	unknown	undefined	0		0	yes	accepted									
-00517430	__copy_backward<std::set<unsigned long,std::less<unsigned long>,std::allocator<unsigned long> >*,std::set<unsigned long,std::less<unsigned long>,std::allocator<unsigned long> >*,int>	std	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00517430	__copy_backward<CStaticMapGenerationVisibiilityInfo::CMapDesc*,CStaticMapGenerationVisibiilityInfo::CMapDesc*,int>	std	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00517480	__copy<C2DLineF*,std::back_insert_iterator<std::list<C2DLineF> >,int>	std	unknown	undefined	0		0	yes	accepted									
 00517500	__insertion_sort	_global	unknown	undefined	0		0	yes	accepted									
 00517590	pair	pair<CThingBuilding* const, list<CThingAICreature*> >	unknown	undefined	0		0	yes	accepted									
@@ -8653,7 +8653,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00517720	operator=	std::list	unknown	undefined	0		0	yes	accepted									
 005177e0	CMemoryFile	CMemoryFile	__thiscall	undefined	1	CEntitySoundDef *	0	yes	accepted									
 00517810	set	std::set<long,std::less<long>,std::allocator<long> >	unknown	undefined	0		0	yes	review-medium									
-00517850	~CRetailTree_erase004a9cb0	CRetailTree_erase004a9cb0	unknown	undefined	0		0	yes	accepted									
+00517850	~CMapDesc	CStaticMapGenerationVisibiilityInfo::CMapDesc	unknown	undefined	0		0	yes	accepted									
 005178a0	push_back	std::vector<unsigned long>	unknown	undefined	0		0	yes	accepted									
 00517900	resize	std::vector<unsigned short>	__thiscall	void	2	unsigned int,const unsigned short &	1	yes	accepted									
 005179c0	vector	vector<CRGBColour>	unknown	undefined	0		0	yes	accepted									
@@ -8677,9 +8677,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00518d80	list	std::list	unknown	undefined	0		0	yes	accepted									
 00518dc0	operator()	CThingFilter_HasTCOfLeafType<CTCActionUseScriptedHook>	unknown	undefined	0		0	yes	accepted									
 00518e80	map	std::map	unknown	undefined	0		0	yes	accepted									
-00518f30	UninitCopy_CElement12_00513700_00518f30	_global	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00518f60	__copy_backward_ptrs<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>>	std	unknown	undefined	0		0			discovered	gapscan							
-00518f80	UninitFillN_CElement12_00513700_00518f80	_global	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
+00518f30	__uninitialized_copy<CStaticMapGenerationVisibiilityInfo::CMapDesc*,CStaticMapGenerationVisibiilityInfo::CMapDesc*>	std	__fastcall	CFeatDef *	5	CFeatDef *,CFeatDef *,CFeatDef *,allocator<CFeatDef> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00518f60	__copy_backward_ptrs<CStaticMapGenerationVisibiilityInfo::CMapDesc>	std	unknown	undefined	0		0			discovered	gapscan							
+00518f80	uninitialized_fill_n<CStaticMapGenerationVisibiilityInfo::CMapDesc*,unsigned int,CStaticMapGenerationVisibiilityInfo::CMapDesc>	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00519050	__destroy_aux<std::pair<long, CCountedPointer<CRegionConnectionNode>> *>	std	__fastcall	void	4	pair<long,CCountedPointer<CRegionConnectionNode>_> *,pair<long,CCountedPointer<CRegionConnectionNode>_> *,allocator<std::pair<long,CCountedPointer<CRegionConnectionNode>_>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 005190b0	copy<CMapInfo const *, CMapInfo *>	std	unknown	undefined	0		0			discovered	gapscan							
 005190d0	~CStringAndBuffer_005190d0	_unattributed	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
@@ -8727,7 +8727,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0051aac0	insert_unique	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
 0051ab90	__copy<CRegion*,CRegion*,int>	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0051ac00	__uninitialized_copy<CNavigationAreaUpdate::CSwitchableBlockage const *, CNavigationAreaUpdate::CSwitchableBlockage *>	std	__fastcall	CMusicSetEntry *	4	CMusicSetEntry *,CMusicSetEntry *,CMusicSetEntry *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-0051ac70	__destroy_aux<std::set<unsigned long>*>	std	unknown	undefined	0		0	yes	accepted									
+0051ac70	__destroy_aux<CStaticMapGenerationVisibiilityInfo::CMapDesc*>	std	unknown	undefined	0		0	yes	accepted									
 0051acf0	__partial_sort	_global	unknown	undefined	0		0	yes	accepted									
 0051adc0	`scalar deleting destructor'	CRegion	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CLandscapeBackgroundPatch_vectordeletingdestructor_0051adc0.cpp
 0051adf0	GetMaxSize	CReplaceSerialise<CFileFormatMapHeader,COldFileFormatMapHeader8>	__fastcall	long	2	long,long	1	yes	accepted									
@@ -8759,7 +8759,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0051c1f0	_M_insert_overflow	std::vector<CNavigationAreaUpdate::CSwitchableBlockage, std::allocator<CNavigationAreaUpdate::CSwitchableBlockage>>	unknown	undefined	0		0	yes	accepted									
 0051c2f0	CRigidBody_CRigidBodyConfig_Constructor	_global	unknown	undefined	0		0	yes	accepted									
 0051c400	Sort_SElement4_0051c400	_global	unknown	undefined	0		0	yes	accepted									
-0051c470	_M_insert_overflow	std::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, std::allocator<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>>>	unknown	undefined	0		0	yes	accepted									
+0051c470	_M_insert_overflow	std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >	unknown	undefined	0		0	yes	accepted									
 0051c590	ContainerArray_CopyMultiDimensional	_global	unknown	undefined	0		0	yes	accepted									
 0051c710	CopyBackward_SVectorPair18_0051c710	_global	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0051c760	`scalar deleting destructor'	CNavigationAreaUpdate::CNavigationLayerUpdate	__thiscall	void *	2	CLandscapeBackgroundLoadTask *,uint	1	yes	accepted									
@@ -8767,7 +8767,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0051c850	push_back	std::vector<CNavigationAreaUpdate::CSwitchableBlockage, std::allocator<CNavigationAreaUpdate::CSwitchableBlockage>>	unknown	undefined	0		0	yes	accepted									
 0051c890	ConvertToThisVersion	CReplaceSerialise<CFileFormatMapHeader,COldFileFormatMapHeader8>	unknown	undefined	0		0	yes	accepted									
 0051c8e0	`scalar deleting destructor'	CRegionConnectionGraph	__thiscall	void *	2	CLandscapeBackgroundLoadTask *,uint	1	yes	accepted									
-0051c920	_M_fill_insert	std::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, std::allocator<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>>>	unknown	undefined	0		0	yes	accepted									
+0051c920	_M_fill_insert	std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >	unknown	undefined	0		0	yes	accepted									
 0051caa0	fill	std	__fastcall	void	3	pair<CCharString,CCharString> *,pair<CCharString,CCharString> *,pair<class_CCharString,class_CCharString> *	1	yes	accepted									
 0051cae0	__copy<CNavigationAreaUpdate::CNavigationLayerUpdate*,CNavigationAreaUpdate::CNavigationLayerUpdate*,int>	std	__fastcall	pair<CCharString,CCharString> *	4	pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,pair<class_CCharString,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 0051cbb0	ReadFromFile	CReplaceSerialise<CFileFormatMapHeader,COldFileFormatMapHeader8>	__thiscall	void	3	CReplaceSerialise<CFileFormatMapHeader,COldFileFormatMapHeader8> *,CAFile *,CASuspendableProcess *	1	yes	accepted									
@@ -8783,11 +8783,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0051ce60	DrawConvertWorldMapCoordsToLocalCoords	CWorldMap	__thiscall	C3DVector	3	CWorldMap *,long,C3DVector const &	1	yes	accepted									
 0051cea0	Reset	CCountedPointer<CRegionConnectionGraph>	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 0051cf10	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted									
-0051d030	resize	std::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, std::allocator<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>>>	__thiscall	void	3	vector<CTCInventoryMap::CUIMiniMapMarker,std::allocator<CTCInventoryMap::CUIMiniMapMarker>_> *,uint,CUIMiniMapMarker	1	yes	accepted									
+0051d030	resize	std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >	__thiscall	void	3	vector<CTCInventoryMap::CUIMiniMapMarker,std::allocator<CTCInventoryMap::CUIMiniMapMarker>_> *,uint,CUIMiniMapMarker	1	yes	accepted									
 0051d0a0	_M_fill_insert	std::vector<CRegion, std::allocator<CRegion>>	unknown	undefined	0		0	yes	accepted									
 0051d1e0	`scalar_deleting_destructor'	CWorldMap	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\51\CLandscapeBackgroundPatch_vectordeletingdestructor_0051d1e0.cpp
 0051d200	push_back	std::vector<CRegion,std::allocator<CRegion>>	unknown	undefined	0		0	yes	accepted									
-0051d240	resize	std::vector<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>, std::allocator<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>>>	unknown	undefined	0		0	yes	accepted									
+0051d240	resize	std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >	unknown	undefined	0		0	yes	accepted									
 0051d2d0	sub_0051d2d0	_global	unknown	undefined	0		0			discovered	gapscan							
 0051d350	resize	std::vector<CRegion>	__thiscall	void	2	vector<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>,std::allocator<CVectorMap<unsigned_long,CRandomAppearanceMorph::CTextureMorph,CKeyPairCompareLess<unsigned_long,CRandomAppearanceMorph::CTextureMorph>_>_>_> *,uint	1	yes	accepted									
 0051d400	InsertGrow_0051d400	STL::Vector24_two12	unknown	undefined	0		0	yes	accepted									
@@ -40089,7 +40089,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ae75b0	uninitialized_fill_n<C3DGroup2*,unsigned int,C3DGroup2>	std	__fastcall	void	3	ulong *,uint,ulong *	1	yes	accepted									
 00ae7660	__copy<C3DGroup2 const *, C3DGroup2 *, int>	std	__fastcall	CSkeletalMorph *	4	CSkeletalMorph *,CSkeletalMorph *,CSkeletalMorph *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00ae76a0	__copy_backward<C3DGroup2 *, C3DGroup2 *, int>	std	__fastcall	pair<float,CCharString> *	4	pair<float,class_CCharString> *,pair<float,class_CCharString> *,pair<float,class_CCharString> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00ae76e0	__destroy_aux	std	unknown	undefined	0		0	yes	accepted									
+00ae76e0	__destroy_aux<std::set<unsigned long>*>	std	unknown	undefined	0		0	yes	accepted									
 00ae7760	__partial_sort	std	unknown	undefined	0		0	yes	accepted									
 00ae7830	resize	std::vector<CUnprovenEnum4_00ae4fe0, std::allocator<CUnprovenEnum4_00ae4fe0>>	__thiscall	void	3	vector<unsigned_int,std::allocator<unsigned_int>_> *,uint,uint	1	yes	accepted									
 00ae7880	vector	std::vector	unknown	undefined	0		0	yes	accepted									

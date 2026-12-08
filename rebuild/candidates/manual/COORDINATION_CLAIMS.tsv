@@ -2094,3 +2094,4 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB14 naming (PRIORITY nfb14: account B acctB_b12a17 / acctB_b12b19 name requests)	naming	claimed	agent NFB14 in wt_T1B2 / agentNFB14 (brief pending/2026-12-06_alloc_factories/BRIEF_NFB14.md)
 2026-12-08	A	NFB13 naming (PRIORITY nfb13: NFB12 follow-ups, cam2 first)	naming	released	agent finished: b12b17 / cam2 / b12b18 / rsz landed (18 rows); rbt parked behind NFB14 mapdesc; held in pending/2026-12-08_nfb13_held
 2026-12-08	A	NFB15 naming (PRIORITY nfb15: Q59-2 port 0x00616580 / 0x0075D8B0, then do-while oracle probe)	naming	claimed	agent NFB15 in wt_BEH69 / agentNFB15 (brief pending/2026-12-06_alloc_factories/BRIEF_NFB15.md)
+2026-12-08	A	NFB14md run mapdesc (NFB14: account B acctB_b12a17, CMapDesc / set<long> family + R-NFB13-3 0x00512CE0)	naming	done	agent NFB14 handed back run mapdesc; coordinator lands it

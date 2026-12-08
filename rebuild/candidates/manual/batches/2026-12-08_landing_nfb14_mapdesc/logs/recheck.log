@@ -1,0 +1,33 @@
+addr       parity           behav  name
+00512ce0   RELOCATION_MATCH PASS   operator=
+00514210   RELOCATION_MATCH PASS   operator=
+00517060   RELOCATION_MATCH PASS   CMapDesc>
+005171b0   RELOCATION_MATCH PASS   CMapDesc*,int>
+00517430   RELOCATION_MATCH PASS   CMapDesc*,int>
+00517850   RELOCATION_MATCH PASS   ~CMapDesc
+00518f30   RELOCATION_MATCH PASS   CMapDesc*>
+00518f60   RELOCATION_MATCH PASS   CMapDesc>
+00518f80   RELOCATION_MATCH PASS   CMapDesc>
+0051ac70   RELOCATION_MATCH PASS   CMapDesc*>
+0051c470   RELOCATION_MATCH PASS   _M_insert_overflow
+0051c920   RELOCATION_MATCH PASS   _M_fill_insert
+0051d030   RELOCATION_MATCH PASS   resize
+0051d240   RELOCATION_MATCH PASS   resize
+00ae76e0   RELOCATION_MATCH PASS   set<unsigned long>*>
+
+WINS: 15
+  00512ce0 RELOCATION_MATCH std::_Rb_tree<long,long,std::_Identity<long>,std::less<long>,std::allocator<long> >::??4?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
+  00514210 RELOCATION_MATCH std::set<long,std::less<long>,std::allocator<long> >::??4?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z
+  00517060 RELOCATION_MATCH std::??$fill@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@U12@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0ABU12@@Z
+  005171b0 RELOCATION_MATCH std::??$__copy@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@H@std@@YIPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00517430 RELOCATION_MATCH std::??$__copy_backward@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@H@std@@YIPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00517850 RELOCATION_MATCH CStaticMapGenerationVisibiilityInfo::CMapDesc::??1CMapDesc@CStaticMapGenerationVisibiilityInfo@@QAE@XZ
+  00518f30 RELOCATION_MATCH std::??$__uninitialized_copy@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@@std@@YIPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z
+  00518f60 RELOCATION_MATCH std::??$__copy_backward_ptrs@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@00ABU__false_type@0@@Z
+  00518f80 RELOCATION_MATCH std::??$uninitialized_fill_n@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@IU12@@std@@YIPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@PAU12@IABU12@@Z
+  0051ac70 RELOCATION_MATCH std::??$__destroy_aux@PAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@YIXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@0ABU__false_type@0@@Z
+  0051c470 RELOCATION_MATCH std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >::?_M_insert_overflow@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@IAEXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@ABU34@ABU__false_type@2@I_N@Z
+  0051c920 RELOCATION_MATCH std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >::?_M_fill_insert@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXPAUCMapDesc@CStaticMapGenerationVisibiilityInfo@@IABU34@@Z
+  0051d030 RELOCATION_MATCH std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >::?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXIABUCMapDesc@CStaticMapGenerationVisibiilityInfo@@@Z
+  0051d240 RELOCATION_MATCH std::vector<CStaticMapGenerationVisibiilityInfo::CMapDesc,std::allocator<CStaticMapGenerationVisibiilityInfo::CMapDesc> >::?resize@?$vector@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@V?$allocator@UCMapDesc@CStaticMapGenerationVisibiilityInfo@@@std@@@std@@QAEXI@Z
+  00ae76e0 RELOCATION_MATCH std::??$__destroy_aux@PAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@std@@YIXPAV?$set@KU?$less@K@std@@V?$allocator@K@2@@0@0ABU__false_type@0@@Z
