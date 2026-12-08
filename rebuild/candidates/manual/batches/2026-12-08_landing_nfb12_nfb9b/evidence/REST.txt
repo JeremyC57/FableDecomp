@@ -1,0 +1,9 @@
+nfb9b: ppcheck 4 same / 0 DIFF
+006f9be0 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+006f9be0 head vtgate2: GATE2 BAD vtmi: GATE2 BAD
+006fd330 new vtgate2: GATE2 OK vtmi: GATE2 OK
+006fd330 head vtgate2: GATE2 OK vtmi: GATE2 OK
+006fd400 new vtgate2: GATE2 OK vtmi: GATE2 OK
+006fd400 head vtgate2: GATE2 OK vtmi: GATE2 OK
+00af2160 new vtgate2: GATE2 BAD vtmi: GATE2 BAD
+00af2160 head vtgate2: GATE2 BAD vtmi: GATE2 BAD

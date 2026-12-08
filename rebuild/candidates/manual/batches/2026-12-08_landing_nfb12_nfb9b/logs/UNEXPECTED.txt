@@ -1,0 +1,8 @@
+post: 006fd400: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	29	-	n	n	?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXXZ
+post: 006fd400: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	29	-	n	n	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ
+post: 006fd400: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@QAE@XZ
+post: 006fd400: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	46	-	n	n	??_G?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@QAEPAXI@Z
+post: 006fd400: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	27	-	n	n	??$_Destroy@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@std@@YAXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@@Z
+post: 006f9be0: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	0099a300	b	pickany	5	7	n	n	??1CAFile@@UAE@XZ
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+multi-target before 21 after 21 new []

@@ -27813,7 +27813,7 @@ address	symbol	status	leaf_given
 004336bc	?InitAndCompilePlatformSpecific@CStartupDefinitionManager@@QAEX_N@Z	RELOCATION_MATCH	
 0068f250	?Update@CInputProcessWatchForRangedWeaponThirdPersonModeTermination@@UAEXAAVCProcessedInput@@@Z	RELOCATION_MATCH	
 006a99d0	?GetMaxTurnSpeed@CThingPlayerCreature@@IBEMXZ	RELOCATION_MATCH	
-006f9be0	?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	
+006f9be0	?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z
 007122d0	?OnActivate@CActionLeadCreature@@QAEXXZ	RELOCATION_MATCH	
 0072c3c0	?OnSetInLimbo@CTCSpecialAbilities@@UAEX_N@Z	RELOCATION_MATCH	?OnSetInLimbo@CTCSpecialAbilities@@UAEX_N@Z
 00733ee0	?IsMeleeFlourishValid@CTCCombat@@QBE_NXZ	RELOCATION_MATCH	
@@ -29636,3 +29636,6 @@ address	symbol	status	leaf_given
 00b955f0	??$fill@PAPAVCEngineSceneGridCell@@PAV1@@std@@YIXPAPAVCEngineSceneGridCell@@0ABQAV1@@Z	MATCH	??$fill@PAPAVCEngineSceneGridCell@@PAV1@@std@@YIXPAPAVCEngineSceneGridCell@@0ABQAV1@@Z
 00b96c60	?_M_insert_overflow@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@IAEXPAPAVCEngineSceneGridCell@@ABQAV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@IAEXPAPAVCEngineSceneGridCell@@ABQAV3@ABU__true_type@2@I_N@Z
 00d45dd0	?RunTutorials@CQ_GuildTrainingScript@NScript@@QAEXXZ	RELOCATION_MATCH	?RunTutorials@CQ_GuildTrainingScript@NScript@@QAEXXZ
+006fd330	??_GCManager@NAnimationEvents@@QAEPAXI@Z	RELOCATION_MATCH	??_GCManager@NAnimationEvents@@QAEPAXI@Z
+006fd400	?DeleteData@?$CCountedPointer@VCManager@NAnimationEvents@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCManager@NAnimationEvents@@@@SIXPAX@Z
+00af2160	??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z	RELOCATION_MATCH	??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z

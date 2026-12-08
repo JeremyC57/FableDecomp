@@ -1,0 +1,23 @@
+addr       parity           behav  name
+006f9be0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+006f9be0   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+006f9be0   WARN SHARED_HEADER_AVAILABLE CDiskFileWin32 (engine/CDiskFileWin32.h)
+006f9be0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+006f9be0   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+006f9be0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006f9be0   HEADER_POLICY    -      Save
+006fd330   WARN SHARED_HEADER_AVAILABLE CSmallVector (engine/CSmallVector.h)
+006fd330   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+006fd330   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006fd330   HEADER_POLICY    -      `scalar deleting destructor'
+006fd400   WARN SHARED_HEADER_AVAILABLE CSmallVector (engine/CSmallVector.h)
+006fd400   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+006fd400   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+006fd400   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+006fd400   HEADER_POLICY    -      DeleteData
+00af2160   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00af2160   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00af2160   HEADER_POLICY    -      `vector deleting destructor'
+
+WINS: 0
+EXIT 0

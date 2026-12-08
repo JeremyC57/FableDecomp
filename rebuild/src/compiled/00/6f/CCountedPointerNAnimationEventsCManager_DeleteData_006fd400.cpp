@@ -1,5 +1,11 @@
 // CCountedPointer<NAnimationEvents::CManager>::DeleteData(void* data) -- the counted pointer's per-type deleter: destroy the animation-event manager (extra-events map, symbol map) and free it
 // Leaf: ?DeleteData@?$CCountedPointer@VCManager@NAnimationEvents@@@@SIXPAX@Z
+// Naming (agentNFB12 2026-12-08, run nfb9b): ~CSymbolMap 0x006FD040 binds its self ??1CSymbolMap@@UAE@XZ (Ego_r.pdb + FableWin.pdb: virtual,
+//   CSymbolMap : CBaseClassNonCopyable); was the stand-in ??1CSymbolMap@@QAE@XZ. Row-local like 0x006F9BE0: with engine/CSymbolMap.h
+//   the TU's reach-only ??_GCManager copy differed from the owner 0x006FD330 (lander post pk, 67 v 65). The NEQ was older than
+//   the respell (HEAD's copy had the same extra push ecx / pop ecx): the declared-only __destroy_aux made the __false_type
+//   temporary need its own slot. Its STLport model now follows the owner row: __destroy_aux defined (noinline), the vector dtor
+//   as one level, and pair / CSmallVector / CEvent complete, so ??_GCManager here is byte-equal to 0x006FD330.
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe @ 0x006FD400, 60 bytes, static __fastcall (data in ecx), `ret`.
 // Identity (probable): the CCountedPointer<T>::DeleteData shape (landed CCountedPointer<CCardinalSpline>::DeleteData
@@ -13,6 +19,7 @@
 #include "fable_compiler.h"
 extern "C" void __cdecl free(void*);                       // 0x00BFEA14
 void __cdecl operator delete(void* p);                     // 0x00BFE9BC
+void __cdecl operator delete[](void* p);                   // 0x00BFEB1C
 
 namespace std {
 struct __false_type { __false_type() {} };
@@ -26,38 +33,48 @@ class _STLP_alloc_proxy : public _MaybeReboundAlloc {
 public:
     _Value _M_data;
 };
+template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+#pragma auto_inline(off)
 template <class _ForwardIterator>
-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x006FB8A0
+__declspec(noinline) void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)   // 0x006FB8A0
+{
+    for (; __first != __last; ++__first)
+        _Destroy(&*__first);
+}
+#pragma auto_inline(on)
 template <class _Tp> inline void _Destroy(_Tp* __first, _Tp* __last) { __destroy_aux(__first, __last, __false_type()); }
-template <class _Tp, class _Alloc>
-class _Vector_base {
+template <class _Tp, class _Alloc = allocator<_Tp> >
+class vector {
 public:
     _Tp* _M_start;                                         // +0x00
     _Tp* _M_finish;                                        // +0x04
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;   // +0x08
-    FABLE_FORCEINLINE ~_Vector_base()
+    _Tp* _M_end_of_storage;                                // +0x08
+    ~vector()
     {
-        if (_M_start != 0)
-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+        _Destroy(this->_M_start, this->_M_finish);
+        if (this->_M_start)
+            free(this->_M_start);
     }
-};
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    FABLE_FORCEINLINE ~vector() { _Destroy(this->_M_start, this->_M_finish); }
 };
 template <class _T1, class _T2> struct pair {
     _T1 first;
     _T2 second;
-    ~pair();
 };
 }
 
 namespace NAnimationEvents {
-class CEvent;
+class CEvent { public: long m_a, m_b; };
 }
 template <class T, int N> class CSmallVector { public:
-    ~CSmallVector();
+    T* Start;                                              // +0x00
+    int Size;                                              // +0x04
+    void Clear()
+    {
+        delete[] Start;
+        Start = 0;
+        Size = 0;
+    }
+    ~CSmallVector() { Clear(); }
 };
 template <class K, class V> class CKeyPairCompareLess { };
 template <class K, class V, class C> class CVectorMap { public:
@@ -65,9 +82,9 @@ template <class K, class V, class C> class CVectorMap { public:
     C    Compare;                                          // +0x0C
     bool Dirty;                                            // +0x0D
 };
-class CSymbolMap { public:                                 // retail 0x24 (Ego_r 0x2C)
-    unsigned char _body[0x24];
-    ~CSymbolMap();                                         // 0x006FD040
+class CSymbolMap { public:                                 // retail 0x24 (Ego_r 0x2C); row-local, see Naming
+    virtual ~CSymbolMap();                                 // 0x006FD040 (virtual: CSymbolMap : CBaseClassNonCopyable)
+    unsigned char _body[0x20];                             // +0x04
 };
 class CMeshDataBank;
 

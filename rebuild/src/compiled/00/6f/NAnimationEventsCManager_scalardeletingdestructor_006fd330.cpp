@@ -1,5 +1,7 @@
 // NAnimationEvents::CManager::`scalar deleting destructor'(unsigned int flags) -- destroy the extra-events map vector and the event symbol map, then free
 // Leaf: ??_GCManager@NAnimationEvents@@QAEPAXI@Z
+// Naming (agentNFB12 2026-12-08, run nfb9b): ~CSymbolMap 0x006FD040 binds its self ??1CSymbolMap@@UAE@XZ (Ego_r.pdb + FableWin.pdb: virtual,
+//   CSymbolMap : CBaseClassNonCopyable); was the stand-in ??1CSymbolMap@@QAE@XZ.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x006FD330, 65 bytes, `ret 4`.
 // Label correction: catalog "CPatchTesselationEdgeStrip_dtor" is propagated; this is the scalar deleting destructor of
 //   NAnimationEvents::CManager.
@@ -84,11 +86,7 @@ public:
 };
 
 class CMeshDataBank;
-class CSymbolMap {                              // retail 0x24 bytes
-public:
-    unsigned char _body[0x24];
-    ~CSymbolMap();                              // 0x006FD040
-};
+#include "engine/CSymbolMap.h"                 // retail 0x24 bytes; virtual ~CSymbolMap 0x006FD040
 
 namespace NAnimationEvents {
 class CManager {

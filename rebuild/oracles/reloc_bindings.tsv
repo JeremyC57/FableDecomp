@@ -4399,7 +4399,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??0CParticleEmitter@@QAE@XZ	00af0380	00af0650
 ?DatabaseCopy@CParticleEmitter@@QAEXABU1@@Z	00aeefe0	00af0650
 ??1CBankSecondaryBase@@UAE@XZ	009fc690	00af1600
-??1CSymbolMap@@QAE@XZ	006fd040	006f9be0
 ??_7CParticleDataBank@NParticleEngine@@6BCBankSecondaryBase@@@	0129f380	00af1600
 ??_7CParticleDataBank@NParticleEngine@@6BCResourceBank@@@	0129f380	00af1670
 ?SetMaximumMemory@CResourceList@@QAEXK@Z	009fc520	00af1670

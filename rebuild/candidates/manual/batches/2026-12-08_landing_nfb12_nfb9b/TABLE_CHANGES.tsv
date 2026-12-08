@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??1CSymbolMap@@QAE@XZ	006fd040	006f9be0	nfb9b: all four QAE binders (0x006F9BE0 / 0x006FD330 / 0x006FD400 / 0x00AF2160) now call the self ??1CSymbolMap@@UAE@XZ (Ego_r + FableWin; pair already bound, witness 006fa4e0); stand-in second name for the address

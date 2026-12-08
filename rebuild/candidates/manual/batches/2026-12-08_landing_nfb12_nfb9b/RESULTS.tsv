@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+006f9be0	ACCEPT	?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z	?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z	nfb9b: callee ~CSymbolMap 0x006FD040 now binds its self ??1CSymbolMap@@UAE@XZ (Ego_r + FableWin), was the stand-in ??1CSymbolMap@@QAE@XZ
+006fd330	ACCEPT	??_GCManager@NAnimationEvents@@QAEPAXI@Z	??_GCManager@NAnimationEvents@@QAEPAXI@Z	nfb9b: callee ~CSymbolMap 0x006FD040 now binds its self ??1CSymbolMap@@UAE@XZ (Ego_r + FableWin), was the stand-in ??1CSymbolMap@@QAE@XZ
+006fd400	ACCEPT	?DeleteData@?$CCountedPointer@VCManager@NAnimationEvents@@@@SIXPAX@Z	?DeleteData@?$CCountedPointer@VCManager@NAnimationEvents@@@@SIXPAX@Z	nfb9b: callee ~CSymbolMap 0x006FD040 now binds its self ??1CSymbolMap@@UAE@XZ (Ego_r + FableWin), was the stand-in ??1CSymbolMap@@QAE@XZ
+00af2160	ACCEPT	??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z	??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z	nfb9b: callee ~CSymbolMap 0x006FD040 now binds its self ??1CSymbolMap@@UAE@XZ (Ego_r + FableWin), was the stand-in ??1CSymbolMap@@QAE@XZ

@@ -1,5 +1,7 @@
 // NParticleEngine::CParticleDataBank::`vector deleting destructor'(unsigned int) `adjustor{356}' -- CResourceBank-subobject vtable entry: this -= 0x164, jump to the deleting destructor 0x00AF21E0
 // Leaf: ??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z
+// Naming (agentNFB12 2026-12-08, run nfb9b): ~CSymbolMap 0x006FD040 binds its self ??1CSymbolMap@@UAE@XZ (Ego_r.pdb + FableWin.pdb: virtual,
+//   CSymbolMap : CBaseClassNonCopyable); was the stand-in ??1CSymbolMap@@QAE@XZ.
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00AF2160, 6+5 bytes: `sub ecx,0x164 ; jmp 0x00AF21E0`. Compiler-generated adjustor thunk.
 // Identity (two sources): (1) slot 0 of the CResourceBank (+0x164) vtable 0x0129F380 (RTTI complete-object locator offset 0x164, class
@@ -41,10 +43,7 @@ template<class T> class CArray { public:                              // retail 
             free(_M_start);
     }
 };
-class CSymbolMap { public:                                            // retail 36 bytes
-    unsigned char _body[0x24];
-    ~CSymbolMap();                                             // 0x006FD040
-};
+#include "engine/CSymbolMap.h"                                        // retail 36 bytes; virtual ~CSymbolMap 0x006FD040
 namespace N_009d6490 { struct CBankFile {
     virtual ~CBankFile();                                      // 0x009D6490
     unsigned char _pad04[0x164 - 0x04];

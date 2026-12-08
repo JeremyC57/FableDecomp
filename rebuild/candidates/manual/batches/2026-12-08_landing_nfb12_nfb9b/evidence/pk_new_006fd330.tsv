@@ -1,0 +1,13 @@
+# leaf ??_GCManager@NAnimationEvents@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??_G?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??$_Destroy@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@YAXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@Z
+EQ	EQ	006fb8a0	a,b	pickany	47	47	y	y	??$__destroy_aux@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@0ABU__false_type@@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@YAXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@0@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@V?$allocator@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CVectorMap@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@V?$CKeyPairCompareLess@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	??1CManager@NAnimationEvents@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	60	-	n	n	?DeleteManager@@YAXPAVCManager@NAnimationEvents@@@Z

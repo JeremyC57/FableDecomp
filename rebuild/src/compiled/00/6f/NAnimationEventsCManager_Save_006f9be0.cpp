@@ -4,6 +4,8 @@
 //   "<event name> <time> START|STOP" line per event (STOP when the packed word's top bit is set) and END_EVENTS, then
 //   END_ANIMATION_EVENTS; save the text to the file and clear the dirty flag
 // Leaf: ?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z
+// Naming (agentNFB12 2026-12-08, run nfb9b): ~CSymbolMap 0x006FD040 binds its self ??1CSymbolMap@@UAE@XZ (Ego_r.pdb + FableWin.pdb: virtual,
+//   CSymbolMap : CBaseClassNonCopyable); was the stand-in ??1CSymbolMap@@QAE@XZ.
 // Retail: Fable.exe @ 0x006F9BE0, 768 bytes, `ret 4`, 8-byte aligned frame, no EH frame.
 // Callees: CDiskFileWin32(const CWideString&, FileAccessType, unsigned long) 0x0099AD80 and its inlined dtor (vtable
 //   0x0122D06C, Close 0x0099A920, ~CWideString 0x0099B510, ~CBaseClassNonCopyable 0x0099A300), CCharString() 0x0099E4B0 /
@@ -68,9 +70,9 @@ class CSymbolMap { public:                                    // retail 0x24 byt
         CCharString EntryName;                             // +0x04
         long        Val;                                   // +0x08
     };
-    unsigned char _body[0x24];
     CSymbolMap();                                      // 0x009E5200
-    ~CSymbolMap();                                     // 0x006FD040
+    virtual ~CSymbolMap();                             // 0x006FD040 (Ego_r / FableWin: virtual, from CBaseClassNonCopyable)
+    unsigned char _body[0x20];                         // +0x04 after the vptr (retail 0x24 in all)
     // Naming (NF439 gen, 2026-11-25): callee 0x009E5C90 binds its PDB spelling ?LoadFromFile@CSymbolMap@@QAE_NABVCWideString@@@Z (T1 target; was ?LoadFromHeaderFile@CSymbolMap@@QAEXABVCWideString@@@Z).
     bool LoadFromFile(CWideString const& fileName);
     const CSymbolInfo* FindFirstSymbolWithVal(const CCharString& group, long value) const;   // 0x009E50C0

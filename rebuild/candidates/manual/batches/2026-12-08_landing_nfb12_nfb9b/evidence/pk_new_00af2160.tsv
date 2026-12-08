@@ -1,0 +1,5 @@
+# leaf ??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$CArray@VCParticleEmitterInfo@NParticleEngine@@@@QAE@XZ
+EQ	EQ	00af1600	c	strong	104	104	n	n	??1CParticleDataBank@NParticleEngine@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCParticleDataBank@NParticleEngine@@UAEPAXI@Z

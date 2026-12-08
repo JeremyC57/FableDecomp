@@ -1,0 +1,6 @@
+# leaf ?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z  source_a=yes  
+NEQ	NEQ	0099a300	b	pickany	5	7	n	n	??1CAFile@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@CEventList@NAnimationEvents@@QBEPAVCEvent@2@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?end@CEventList@NAnimationEvents@@QBEPAVCEvent@2@XZ
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??_GCDiskFileWin32@@UAEPAXI@Z

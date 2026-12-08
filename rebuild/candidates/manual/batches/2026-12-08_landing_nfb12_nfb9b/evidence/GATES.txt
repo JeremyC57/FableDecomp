@@ -1,0 +1,11 @@
+relsym: 4 objects, 0 problems, 0 vftables unbound at the retail address
+006f9be0 new:       1 EQ       1 NEQ       3 NOADDR  head:       1 EQ       1 NEQ       3 NOADDR 
+006fd330 new:       1 EQ      11 NOADDR  head:       1 EQ      11 NOADDR 
+006fd400 new:       2 EQ      26 NOADDR  head:       1 EQ      23 NOADDR 
+  GAINED 006fd400 ??$_Destroy@U?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@std@@YAXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@@Z
+  GAINED 006fd400 ??$__destroy_aux@PAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@@std@@YIXPAU?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@0@0ABU__false_type@0@@Z
+  GAINED 006fd400 ??1?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAE@XZ
+  GAINED 006fd400 ??1?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@QAE@XZ
+  GAINED 006fd400 ??_G?$pair@KV?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@@std@@QAEPAXI@Z
+  GAINED 006fd400 ?Clear@?$CSmallVector@VCEvent@NAnimationEvents@@$0CA@@@QAEXXZ
+00af2160 new:       1 EQ       3 NOADDR  head:       1 EQ       3 NOADDR 

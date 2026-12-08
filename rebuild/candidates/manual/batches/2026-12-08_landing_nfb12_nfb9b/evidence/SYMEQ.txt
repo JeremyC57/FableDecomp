@@ -1,0 +1,10 @@
+# nfb9b re-hand (2026-12-08): 0x006FD400's reach-only copies v the owner 0x006FD330 (new object, and HEAD's landed object)
+# symeq by name (relocation names included):
+6b81a17efee8 insns=23 006fd400.obj
+f7924b5abfc3 insns=23 006fd330.obj
+f27874577a1f insns=25 006fd400.obj
+# the hashes differ only in the relocation name of __destroy_aux (std:: here, global in the owner row; both spellings are bound to 0x006FB8A0).
+# bytes + relocation types, names masked: ??_GCManager 0x006FD400 new v 0x006FD330 new: EQUAL (27 lines; HEAD's 0x006FD400 copy had push ecx / pop ecx: 67 v 65 bytes)
+# gained ??_G?$pair<ulong,CSmallVector<CEvent,32>> (std::) v HEAD's landed 0x006FD330 global-namespace copy: bytes and relocations equal, only the self label in the disassembly differs
+#   differing lines (self labels only): 3
+# pk: ??$__destroy_aux<..std..> gained EQ at 0x006FB8A0 (47 v 47)
