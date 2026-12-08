@@ -1,0 +1,4 @@
+00c5cf00	CSalSwBuffer	Add
+00c5cf20	CSalSwBuffer	Remove
+00c5cfd0	CSalSwBuffer	ZeroChannel
+00c5cea0	CSalSwBuffer	Invalidate

@@ -1,0 +1,3 @@
+id	address	flag	evidence
+F-NFB2-1	-	The SDK 2.10 release layout differs from retail's (ctor builds m_PlayBuffer at +0xAC, retail at +0xB4; m_asFormatBuffer 0x200 bytes in the SDK, retail 0x600 apart): bodies are retail's, only names come from the SDK	sdkall/SalSwBaseVoice.obj ctor disassembly
+F-NFB2-2	-	No gate tool patched; NFB1's tools copied with the workspace path changed; PYTHONDONTWRITEBYTECODE=1 throughout	-

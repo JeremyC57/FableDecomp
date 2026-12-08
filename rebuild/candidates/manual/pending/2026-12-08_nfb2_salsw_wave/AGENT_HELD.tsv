@@ -1,0 +1,4 @@
+address	name	reason	next step
+00c5af50	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	the buf wave it needs (callee ?Add@CSalSwBuffer 0x00C5CF00, ?m_ProcessBuffer 0x0143BF68) is ~40 rows and crosses the header set (CLOSURE.tsv); not landable alone (one address one name)	R-NFB2-1
+00c5b300	?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z	same; callees ?Advance@CCodaBufferQueue 0x00C44320 (whose port pulls ?RemoveBuffer 0x00C44270 and its caller 0x00C35A10), ?GetPlayBuffer 0x00C35D10, ?QueueCallback@CCodaSource 0x00C432F0 (users 0x00C43A10, 0x00C73050 = CSalOpenALVoice::Update)	R-NFB2-1
+00c5b480	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z	same; plus ConvertSampleRate 0x00C5B030, ZeroChannel, Remove, Invalidate and both statics	R-NFB2-1

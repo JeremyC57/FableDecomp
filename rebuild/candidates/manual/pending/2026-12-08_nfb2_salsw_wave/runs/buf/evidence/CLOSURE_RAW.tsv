@@ -1,0 +1,53 @@
+00c5ce00	2		?Init@CAudioRingBuffer@@QAEXPAEKKKKK@Z	00/c5/CAudioRingBuffer_Init_00c5ce00.cpp	?Open@CAudioStream_00c5c290@@QAEXPAEKJKPAX1@Z<-00c5c290 ; ?Init@CAudioRingBuffer@@QAEXPAEKKKKK@Z<-00c556e0
+00c5ce40			?Release@CSalSwBuffer@@QAEXXZ	00/c5/CSalSwBuffer_Release_00c5ce40.cpp	?Release@CSalSwBuffer@@QAEXXZ<-00c54c10
+00c5ce60	54	?SetCapacity@CAudioRingBuffer@@QAEXK_N@Z	?SetCapacity@CAudioRingBuffer@@	00/c5/CAudioRingBuffer_SetCapacity_00c5ce60.cpp	?SetCapacity@CAudioRingBuffer@@QAEXK_N@Z<-00c5a3c0
+00c5cea0	12		?Flush@CAudioRingBuffer@@QAEXXZ	00/c5/CVMurderTwistScript_CVMurderTwistScriptInitb_00c5cea0.cpp	?Flush@CAudioRingBuffer@@QAEXXZ<-00c5a2a0
+00c5ceb0	15		?Reset@CAudioRingBuffer@@QAEXXZ	00/c5/CAudioRingBuffer_Reset_00c5ceb0.cpp	?Reset@CAudioRingBuffer@@QAEXXZ<-00c5a250
+00c5cf00	32	?CommitWrite@CAudioRingBuffer@@QAEXK@Z	?CommitWrite@CAudioRingBuffer@@	00/c5/CAudioRingBuffer_CommitWrite_00c5cf00.cpp	?CommitWrite@CAudioRingBuffer@@QAEXK@Z<-00c5a5b0
+00c5cf20	52	?CommitRead@CAudioRingBuffer@@QAEXK@Z	?CommitRead@CAudioRingBuffer@@	00/c5/CAudioRingBuffer_CommitRead_00c5cf20.cpp	?CommitRead@CAudioRingBuffer@@QAEXK@Z<-00c5b030
+00c5cf90		?CopyChannel@CSalSwBuffer@@QAEXII@Z	?CopyChannel@CSalSwBuffer@@QAEXII@Z	00/c5/CAudioRingBuffer_CopyChannel_00c5cf90.cpp	
+00c5cfd0	58	?ClearChannel@CAudioRingBuffer@@QAEXKK@Z	?ClearChannel@CAudioRingBuffer@@	00/c5/CAudioRingBuffer_ClearChannel_00c5cfd0.cpp	?ClearChannel@CAudioRingBuffer@@QAEXKK@Z<-00c5b480
+00c5d010	141	?CopyFrom@CAudioRingBuffer@@QAEXPBV1@K@Z	?CopyFrom@CAudioRingBuffer@@	00/c5/CAudioRingBuffer_CopyFrom_00c5d010.cpp	
+00c5d0a0	32		??0CAudioRingBuffer@@QAE@XZ	00/c5/CAudioRingBuffer_CAudioRingBuffer_00c5d0a0.cpp	??0CStatic_00c5d0a0@@QAE@XZ<-01224be0 ; ??0CAudioRingBuffer@@QAE@XZ<-00c3f760
+00c5d0c0			?VecDel@T@@QAEPAXI@Z	00/c5/CLandscapeBackgroundPatch_vectordeletingdestructor_00c5d0c0.cpp	
+00c3e4c0			??1T@@QAE@XZ	00/c3/CBase_CBase_00c3e4c0.cpp	
+00c3f3d0	91	??1CVtable_012B5C10@@UAE@XZ	??1CVtable_012B5C10@@UAE@XZ	00/c3/CVtable012B5C10_CVtable012B5C10_00c3f3d0.cpp	??1CVtable_012B5C10@@UAE@XZ<-00c3f490
+00c59ba0	25		??0CCodaVoice@@QAE@XZ	00/c5/CCodaVoice_CCodaVoice_00c59ba0.cpp	??0C3DAnimationBlendState@@QAE@XZ<-00c72600 ; ??0CCodaVoice@@QAE@XZ<-00c72600
+00c44320	50		?DequeueNext@CircularQueue@@QAEKXZ	00/c4/CircularQueue_DequeueNext_00c44320.cpp	?DequeueNext@CircularQueue@@QAEKXZ<-00c5b300
+00c35d10	19	?GetCurrentEntry@CEntryTable_00c35d10@@QBEPAUCEntry_00c35d10@@XZ	GetCurrentEntry	00/c3/CEntryTable00c35d10_GetCurrentEntry_00c35d10.cpp	?GetCurrentEntry@CircularQueue@@QBEPAVCSoundBuffer@@XZ<-00c5b300
+00c432f0	64		?ReportQueueInfo@CAudioObject@@QAEXXZ	00/c4/CAudioObject_ReportQueueInfo_00c432f0.cpp	?ReportQueueInfo@CAudioObject@@QAEXXZ<-00c43a10
+00c5b030	186	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z	?Resample@CSoftwareVoice@@	00/c5/CSoftwareVoice_Resample_00c5b030.cpp	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z<-00c5b480
+0143bf68				NOT_LANDED	?g_mixRing@@3VCAudioRingBuffer@@A<-00c5af50 ; ?g_CStatic_00c5d0a0_0143bf68@@3UCStatic_00c5d0a0@@A<-01224c00
+0143bf88				NOT_LANDED	?g_CStatic_00c5d0a0_0143bf88@@3UCStatic_00c5d0a0@@A<-01224be0 ; ?g_monoRing@@3VCAudioRingBuffer@@A<-00c5a5b0
+0143c5c0				NOT_LANDED	?g_mixRingData@@3PAEA<-00c5b1a0
+0143cbc0				NOT_LANDED	?g_monoRingData@@3PAEA<-00c5b1a0
+00c5a2a0	49		?Reset@CSoftwareVoice@@UAEXXZ	00/c5/CSoftwareVoice_Reset_00c5a2a0.cpp	?Prepare@CAudioDevice_00c5c290@@QAEXXZ<-00c5c290
+00c5a5b0	250		?ReadChannel@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@PBEKK@Z	00/c5/CSoftwareVoice_ReadChannel_00c5a5b0.cpp	
+00c5a250	72		?SeekBytes@CSoftwareVoice@@UAEXK@Z	00/c5/CSoftwareVoice_SeekBytes_00c5a250.cpp	
+00c5b0f0	116		?RenderBlock@CSoftwareVoice@@UAEXPAVCAudioRingBuffer@@K_N@Z	00/c5/CSoftwareVoice_RenderBlock_00c5b0f0.cpp	
+00c54f30	245		?MixBlock@CAudioSource@@QAEXPAVCAudioRingBuffer@@PAX_N@Z	00/c5/CAudioSource_MixBlock_00c54f30.cpp	
+00c5b1a0	2		??0CSoftwareVoice@@QAE@XZ	00/c5/CSoftwareVoice_CSoftwareVoice_00c5b1a0.cpp	??0CSoftwareVoice@@QAE@XZ<-00c3f600
+012162f0	8	??0CSoftwareVoice@@QAE@XZ		01/21/global_Unwind012162f0_012162f0.cpp	
+012162f8	14	??0CSoftwareVoice@@QAE@XZ		01/21/global_Unwind012162f8_012162f8.cpp	
+01224be0	22	_$E1		01/22/staticinit_gCStatic00c5d0a00143bf88_01224be0.cpp	
+01224c00	22	_$E1		01/22/staticinit_gCStatic00c5d0a00143bf68_01224c00.cpp	
+0122ae40			?GlobalMethodTailThunk_0122ae40@@YIXXZ	01/22/global_GlobalMethodTailThunk0122ae40_0122ae40.cpp	
+0122ae50			?GlobalMethodTailThunk_0122ae50@@YIXXZ	01/22/global_GlobalMethodTailThunk0122ae50_0122ae50.cpp	
+00c3f760	77	??0CAIStateGroupBase@@QAE@XZ	??0CAIStateGroupBase@	00/c3/CAIStateGroupBase_CAIStateGroupBase_00c3f760.cpp	??0CAIStateGroupBase_00c3f970@@QAE@XZ<-00c3f970 ; ??0CSalSw2DVoice@@QAE@XZ<-00c3f800
+00c555e0	114	??0CLandscapeBackgroundTreeNode_00c555e0@@QAE@XZ		00/c5/unattributed_CLandscapeBackgroundTreeNode00c555e0ctor_00c555e0.cpp	??0CObject_00c3ebb0_00c3ebb0@@QAE@XZ<-00c3ebb0 ; ??0CSalSw3DVoice@@QAE@XZ<-00c3f800
+00c556e0	99	?Create@CSalSw3DVoice@@UAEHPBVCCodaSource@@@Z	?Create@CSalSw3DVoice@@UAEHPBVCCodaSource@@@Z	00/c5/CAudioSource_Setup_00c556e0.cpp	
+00c5c290	80	?OpenScratchStream@CAudioDevice_00c5c290@@QAEXXZ		00/c5/CAudioDevice00c5c290_OpenScratchStream_00c5c290.cpp	
+00c5a2e0	222		?SetBuffer@CSoftwareVoice@@UAEXPAVCSoundBuffer@@_N@Z	00/c5/CSoftwareVoice_SetBuffer_00c5a2e0.cpp	
+00c5a3c0	187	?SizeRing@CSoftwareVoice@@QAEX_N@Z	?SizeRing@CSoftwareVoice@@	00/c5/CSoftwareVoice_SizeRing_00c5a3c0.cpp	?UpdatePlayBuffer@CSalSwBaseVoice@@IAEX_N@Z<-00c5acb0
+00c5a1f0	29		?Stop@CSoftwareVoice@@UAEXXZ	00/c5/CSoftwareVoice_Stop_00c5a1f0.cpp	?Stop@CVtable_012b5c60@@UAEXXZ<-00c3f490
+00c54bd0	23	?Reset@CVoice_00c54bd0@@QAEXXZ	Reset	00/c5/CVoice00c54bd0_Reset_00c54bd0.cpp	
+00c54c10	651		?CalcParams@CSalSw3DVoice@@QAEXPBVCCoda3DSource@@I@Z	00/c5/CSalSw3DVoice_CalcParams_00c54c10.cpp	?CalcParams@CSalSw3DVoice@@QAEXPBVCCoda3DSource@@I@Z<-00c5acb0
+00c5ca60		?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z	?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z	00/c5/CSalSw2DVoice_CalcParams_00c5ca60.cpp	?CalcParams@CSalSw2DVoice@@QAEXPBVCCoda2DSource@@I@Z<-00c5acb0
+00c43a10	274		?Update@CAudioObject@@QAEX_J@Z	00/c4/CAudioObject_Update_00c43a10.cpp	?Process@CCodaSource@@QAEX_J@Z<-00c3d470
+00c73050	672		?UpdateStream@CAudioSource@@UAEJPAVCAudioObject@@_J@Z	00/c7/CAudioSource_UpdateStream_00c73050.cpp	
+00c5af50	108	?ClearMix@CSoftwareVoice@@QAEXK@Z	?ClearMix@CSoftwareVoice@@	00/c5/CSoftwareVoice_ClearMix_00c5af50.cpp	
+00c5b300	307		?AdvanceBuffer@CSoftwareVoice@@QAEXPAVCAudioObject@@@Z	00/c5/CSoftwareVoice_AdvanceBuffer_00c5b300.cpp	
+00c5b480	831		?ProcessSampleBlock@CSoftwareVoice@@QAEKPAVCAudioObject@@_NK@Z	00/c5/CSoftwareVoice_ProcessSampleBlock_00c5b480.cpp	
+00c5b7c0				NOT_LANDED	
+00c6b9a0	37		??0CStateVariableFilter@@QAE@XZ	00/c6/CStateVariableFilter_CStateVariableFilter_00c6b9a0.cpp	??0CStateVariableFilter@@QAE@XZ<-00c5b1a0
+00c3f600	18	??0C3DAnimationUtil@@QAE@XZ	??0C3DAnimationUtil@	00/c3/C3DAnimationUtil_C3DAnimationUtil_00c3f600.cpp	

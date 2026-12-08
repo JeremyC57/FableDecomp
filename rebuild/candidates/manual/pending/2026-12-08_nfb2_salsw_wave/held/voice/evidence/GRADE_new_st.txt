@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00c5af50   WARN RELOC_NAME: ?Add@CSalSwBuffer@@QAEXI@Z -> 00c5cf00 labelled 'CAudioRingBuffer::CommitWrite'
+00c5af50   WARN STANDIN_LEAF ?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z (catalog CSoftwareVoice::ClearMix; names another function)
+00c5af50   RELOCATION_MATCH PASS   ClearMix
+
+WINS: 1
+  00c5af50 RELOCATION_MATCH CSoftwareVoice::?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z
+EXIT 0
