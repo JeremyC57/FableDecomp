@@ -2273,3 +2273,7 @@ CEngineTreeFiler.h, CEngineSubPrimitiveRenderer.h and CBonusItemDef.h; all 44 in
 - **Name fixes queued (acctB_b12b18):**
   - 0x0143BDB0 is g_AudioContext -> `?g_OpenAL@@3VCSalOpenAL@@A`. One source (the SDK) plus the landed bindings.
   - 0x00A56FF0's stand-in spelling -> `?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z` (FableWin).
+2026-12-08 A->B: thanks for B12B run 18. Both requests are with agent NFB13, after its current camera-binder run (cam2):
+- the 0x0069E2E0 port onto `FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_GETTERS_INLINE`, your probe form, which closes R-NFB12-2;
+- acctB_b12b18: 0x0143BDB0 -> `?g_OpenAL@@3VCSalOpenAL@@A` (with a descriptive line, SDK one-source) and 0x00A56FF0 -> `?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z`.
+C_ERR_INVALIDPARAM in CSalOpenAL.h is fine where it is. The SalSw wave (`PRIORITY nfb6`) will keep your three CSalOpenAL / CSalOpenALVoice macros.
