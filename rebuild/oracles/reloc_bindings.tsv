@@ -42185,3 +42185,4 @@ _fprintf	00bfedf4	00a15890
 ??1CEventScript@@UAE@XZ	00c2cc60	00c2d0a0
 ??1CEventContainer@@UAE@XZ	00c2d030	00c2d080
 ?isPrime@@YA_NI@Z	00c74ee0	00c75050
+?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z	00a56ff0	00a57030

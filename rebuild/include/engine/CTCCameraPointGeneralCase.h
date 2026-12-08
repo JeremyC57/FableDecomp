@@ -135,4 +135,19 @@ private:
 };
 FABLE_STATIC_ASSERT_AT(93, sizeof(CTCCameraPointDefinitionBase)==64);
 FABLE_STATIC_ASSERT_AT(94, sizeof(CTCCameraPointGeneralCase)==84);
+#ifdef FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_GETTERS_INLINE
+// Opt-in (b1208 run 18, coordinator R-NFB12-2; rows 0x0069A2A0 / 0x0069E2E0): inline bodies of the getters declared above, in place of
+// the rows' strong definitions. FableWin.pdb marks ?GetFOV@CTCCameraPointDefinitionBase@@QBEMXZ (0x022001F0) and
+// ?GetStringLength / ?GetCageRadius / ?GetHeightOffset / ?GetAutoGoBehindTime @CTCCameraPointGeneralCase@@QBEMXZ and
+// ?IsAutoGoBehind@CTCCameraPointGeneralCase@@QBE_NXZ (0x02200220 .. 0x022002A0) `marked inline` (S_FRAMEPROC) and emits them only in
+// game_camera_manager.obj, the TU that calls them; Ego_r.pdb names none of them (retail expands them, e.g. in 0x0069E2E0).
+// Unary+ preserves each original float return while folding its scalar result into the constructor argument (the landed rows' text;
+// plain `return X;` bodies give 0x0069A2A0 a 0x10-byte larger frame, DIFFER 1484v1452).
+inline float CTCCameraPointDefinitionBase::GetFOV()const{return FOV/360.0f;}
+inline float CTCCameraPointGeneralCase::GetStringLength()const{return +(CameraStringLength);}
+inline float CTCCameraPointGeneralCase::GetCageRadius()const{return +(CameraCageRadius);}
+inline float CTCCameraPointGeneralCase::GetHeightOffset()const{return +(CameraHeightOffset);}
+inline bool CTCCameraPointGeneralCase::IsAutoGoBehind()const{return AutoGoBehind;}
+inline float CTCCameraPointGeneralCase::GetAutoGoBehindTime()const{return +(AutoGoBehindTime);}
+#endif // FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_GETTERS_INLINE
 #endif

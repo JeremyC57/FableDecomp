@@ -8,6 +8,13 @@
 #include "engine/CSalOpenAL.h"
 #endif
 class CSalOpenALVoice : public CSalBaseVoice {
+#ifdef FABLE_RETAIL_CSALOPENALVOICE_EAX_OVERRIDES
+// Opt-in (b1208 run 18, rows 0x00C71E10 / 0x00C71E90): the OpenAL voice's overrides of CSalBaseVoice::EAXSet / EAXGet (slots 15 / 16 of
+// vtable 0x012BEE40, = CSalOpenALVoice per 0x00C724F0; base 0x00C597E0). Declarations only: no ctor, dtor or vftable is emitted.
+public:
+    virtual int EAXSet(const _GUID *,int ,void * ,int );
+    virtual int EAXGet(const _GUID *,int ,void * ,int );
+#endif
 protected:
 #ifdef FABLE_RETAIL_CSALOPENALVOICE_CALCPARAMS_PASS31
     CSalOpenAL& GetOpenAL() const { return g_OpenAL; }

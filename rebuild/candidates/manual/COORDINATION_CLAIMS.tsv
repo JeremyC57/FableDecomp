@@ -2073,3 +2073,7 @@ date	account	item	kind	status	note
 2026-12-08	B	0x007EDA90	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b17)
 2026-12-08	B	0x00A60410	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b17)
 2026-12-08	A	NFB12pk run pkdtor (NFB12: acctB_b12b16, libpk event-script dtors, 7 rows)	naming	done	agent NFB12 re-handed run pkdtor (CATALOG_CHANGES /EHsc on the 5 thin rows); coordinator lands it
+2026-12-08	B	0x00C71E10	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b18)
+2026-12-08	B	0x00C71E90	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b18)
+2026-12-08	B	0x00A57030	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b18)
+2026-12-08	B	0x0069A2A0	port	done	R-NFB12-2: moved onto FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_GETTERS_INLINE (batches/2026-12-08_landing_acctB_b12b18); A ports 0x0069E2E0
