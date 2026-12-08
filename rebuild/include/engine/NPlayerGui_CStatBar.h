@@ -29,6 +29,13 @@ public:
 #endif
 protected:
  virtual void DrawStatBox(const CEnginePrimitivePrepareInfo&,const CGraphicDataBank&,const C2DVector&,long,long,long,const CWideString&,unsigned char,bool,bool);
+#ifdef FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAWSTATBOX
+ // Retail opt-in (row 0x00645853): FableWin.pdb 0x02100D3B ?DrawStatBox@CStatBar@NPlayerGui@@KIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@
+ // VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N44@Z (protected static
+ // __fastcall, `ret 20h`; parameter names from its S_BPREL32 records). Declaration only: no layout change.
+ static void FABLE_FASTCALL DrawStatBox(const CEnginePrimitivePrepareInfo& info,std::vector<CEnginePrimitiveHandle>& handles,const C2DVector& tl_pos,
+  long icon_graphic,const CWideString& stat_text,long border_graphic,unsigned char alpha,bool mirror,bool centre,bool fudge);   // 0x00645853
+#endif
 #ifdef FABLE_RETAIL_NPLAYERGUI_CSTATBAR_DRAWCHANGETEXT
  // Opt-in (hand3c2, row 0x00646762 CStatBar::DrawStatBarOnLeft): Ego_r.pdb / Ego_d.pdb ?DrawChangeText@CStatBar@NPlayerGui@@IAEXABVC2DVector@@ABVCWideString@@ABVCRGBColour@@@Z
  // (protected; out of line in retail at 0x00645F2E, landed). Declaration only.

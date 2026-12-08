@@ -60,11 +60,26 @@ class CIndexList {public:
  CIndexList GetIntersection(const CIndexList& other) const;
 #endif
  void AddIndex(unsigned long index){Indices.insert(index);}
+#ifdef FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+ // Nested opt-in (row 0x00ACCBF0): Ego_r.pdb / FableWin.pdb ?GetUnion@CIndexList@QuadricOptimiserInternals@@QBE?AV12@ABV12@@Z (out of
+ // line 0x00ACA2B0, landed) and the inline ?Clear@CIndexList@QuadricOptimiserInternals@@QAEXXZ (FableWin 0x034C9C80 body calls it).
+ CIndexList GetUnion(const CIndexList& other) const;                                               // 0x00ACA2B0
+ void Clear(){Indices.clear();}
+#ifndef FABLE_RETAIL_QUADRIC_FACE_FOLD_PASS27
+ std::set<unsigned long>::iterator Begin() const { return Indices.begin(); }
+ std::set<unsigned long>::iterator End() const { return Indices.end(); }
+#endif
+#endif
 };
 class CUniqueVertex {public:
  bool Exists;CIndexList VertexIndices;CIndexList FaceList;
  ~CUniqueVertex();                                                                                  // 0x00AD4A70
 };
+#endif
+#ifdef FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+// Opt-in (B12A, row 0x00ACCBF0 COptimisedPrimitive::PerformSubContraction): forward declarations for the typed members and
+// methods below (Ego_r.pdb COptimisedVertex::PairContractions is map<unsigned long, CContractionReference>).
+class CContractionReference;class COptimisedPrimitive;
 #endif
 class COptimisedVertex {public:
  C3DVector Position,Normal,TextureCoord;CQuadric PositionError;float Cost;
@@ -72,7 +87,20 @@ class COptimisedVertex {public:
  // Retail opt-in (row 0x00ACDB80; needs FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX): Ego_r.pdb COptimisedVertex FaceList is a CIndexList and
  // Groups a map<unsigned long,float> (same 12-byte retail slots, +0x84 / +0x9C); FableWin.pdb ctor / copy ctor / dtor (retail
  // 0x00AD7A00 / - / 0x00AD7400, out of line) and the inline ?AddGroup@COptimisedVertex@QuadricOptimiserInternals@@QAEXKM@Z.
- CIndexList FaceList;bool Exists;unsigned long UniqueIndex,OutputIndex;std::map<unsigned long,float> Groups;unsigned char PairContractions[12];
+ CIndexList FaceList;bool Exists;unsigned long UniqueIndex,OutputIndex;std::map<unsigned long,float> Groups;
+#ifdef FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+ // Nested opt-in (row 0x00ACCBF0): Ego_r.pdb PairContractions = map<unsigned long, CContractionReference> (12-byte retail slot +0xA8);
+ // FableWin.pdb HasPairContraction (QBE_NK, out of line 0x00AC7FC0), RemovePairContraction (inline: find 0x00AD2580 + erase
+ // 0x00AD4CA0 at 0x00ACCD57 / 0x00ACCD82), Kill (0x00AD71B0), InterpolateGroups (0x00AC8720), UpdatePairContractions (0x00ACA450).
+ std::map<unsigned long,CContractionReference> PairContractions;
+ bool HasPairContraction(unsigned long index) const;                                              // 0x00AC7FC0
+ void RemovePairContraction(unsigned long index){PairContractions.erase(PairContractions.find(index));}
+ void Kill();                                                                                     // 0x00AD71B0
+ void InterpolateGroups(const COptimisedVertex& other,float weight);                              // 0x00AC8720
+ void UpdatePairContractions(unsigned long index,COptimisedPrimitive& primitive);                 // 0x00ACA450
+#else
+ unsigned char PairContractions[12];
+#endif
  COptimisedVertex();                                                                                // 0x00AD7A00
  COptimisedVertex(const COptimisedVertex& other);
  ~COptimisedVertex();                                                                               // 0x00AD7400
@@ -96,6 +124,10 @@ class CVertexPairContraction {public:
  bool Exists,Unsplit;CArray<CSubContraction> SubContractions;float Weight2,Cost;C3DVector ResultingPosition;
  std::multimap<float,CCountedPointer<CVertexPairContraction> >::iterator ListIterator;
  CVertexPairContraction():Exists(true),Unsplit(false),ListIterator(0){}
+#ifdef FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+ // Nested opt-in (row 0x00ACCBF0): ?RemapIndex@CVertexPairContraction@QuadricOptimiserInternals@@QAEXKK@Z, out of line 0x00AC7940.
+ void RemapIndex(unsigned long from,unsigned long to);                                            // 0x00AC7940
+#endif
 #ifdef FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION_ISILLEGAL
  // Retail opt-in (egod e02, row 0x00ACD960): Ego_r.pdb 0x00C61350 ?IsIllegal@CVertexPairContraction@QuadricOptimiserInternals@@QAE_NXZ
  // (right after CleanUp 0x00C61090; retail 0x00AC8360 calls CleanUp 0x00AC7B00 first). Out of line in retail; declaration only.
@@ -115,6 +147,12 @@ class CContractionReference {public:
 class COptimisedFace {public:
  unsigned long VertexIndices[3];unsigned long UniqueVertexIndices[3];long Edges[3];C3DVector UTangent,VTangent;bool Exists;
  unsigned long OutputIndex;long Segment;
+#ifdef FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+ // Nested opt-in (row 0x00ACCBF0): ?RemapIndex@COptimisedFace@...@QAEXKK@Z (0x00AC6F50) and ?IsDegenerate@COptimisedFace@...@QBE_NXZ
+ // (0x00AC7030), both out of line in retail (0x00ACCCAB / 0x00ACCCB0).
+ void RemapIndex(unsigned long from,unsigned long to);                                            // 0x00AC6F50
+ bool IsDegenerate()const;                                                                       // 0x00AC7030
+#endif
 #ifdef FABLE_RETAIL_QUADRIC_FACE_FOLD_PASS27
  unsigned long GetA() const { return VertexIndices[0]; }
  unsigned long GetB() const { return VertexIndices[1]; }

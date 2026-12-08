@@ -412299,6 +412299,35 @@ $catalog = @(
         TestSource = '00/d7/NScriptCQHangingTreeGoodScriptCHTGAudience_Alloc_00d720e0_test.cpp'
         PassPattern = '00d720e0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '0048e0a2'
+        Module = 'CSubtitleRenderer'
+        Source = '00/48/CSubtitleRenderer_DrawBox_0048e0a2.cpp'
+        TestSource = '00/48/CSubtitleRenderer_DrawBox_0048e0a2_test.cpp'
+        PassPattern = '0048e0a2_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00645853'
+        Module = 'NPlayerGui::CStatBar'
+        Source = '00/64/NPlayerGuiCStatBar_DrawStatBox_00645853.cpp'
+        TestSource = '00/64/NPlayerGuiCStatBar_DrawStatBox_00645853_test.cpp'
+        PassPattern = '00645853_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00e5e5a0'
+        Module = 'NScript::CV_BodyGuardScript'
+        Source = '00/e5/NScriptCVBodyGuardScript_MakeHenchmanPerformIdleComment_00e5e5a0.cpp'
+        TestSource = '00/e5/NScriptCVBodyGuardScript_MakeHenchmanPerformIdleComment_00e5e5a0_test.cpp'
+        PassPattern = '00e5e5a0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00accbf0'
+        Module = 'QuadricOptimiserInternals::COptimisedPrimitive'
+        Source = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_PerformSubContraction_00accbf0.cpp'
+        TestSource = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_PerformSubContraction_00accbf0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00accbf0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

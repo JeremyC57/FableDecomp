@@ -1967,3 +1967,7 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB5 runs dd6baa70 drift crc ramp (account B name lines acctB_b12b7 and the five-spelling ramped-parameter binders)	naming	done	agent finished; coordinator lands
 2026-12-08	B	0x00500540	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a7)
 2026-12-08	A	T1B4 runs p4379a0 p0d72160 and batches (tier 1b after T1B3)	author	done	agent finished; coordinator lands p4379a0 + b1, p0d72160 + b2; b3 held
+2026-12-08	B	0x0048E0A2	author	done	landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12ab8)
+2026-12-08	B	0x00645853	author	done	landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12ab8)
+2026-12-08	B	0x00E5E5A0	author	done	landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12ab8)
+2026-12-08	B	0x00ACCBF0	author	done	landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12ab8)

@@ -1,4 +1,4 @@
-# 00accbf0 header opt-ins (B12A run 7, 2026-12-08)
+# 00accbf0 header opt-ins (B12A run 7, 2026-12-08; run 8 update)
 
 One new opt-in family, `FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION`, added to copies of the current repo headers (additive; default
 branches token-identical; pin_asserts: pinned 0 for both).
@@ -13,7 +13,9 @@ branches token-identical; pin_asserts: pinned 0 for both).
   0x00AC7FC0), Kill (0x00AD71B0), InterpolateGroups (0x00AC8720), UpdatePairContractions (0x00ACA450), inline RemovePairContraction
   (find 0x00AD2580 + erase 0x00AD4CA0 expanded at 0x00ACCD57 / 0x00ACCD82); all FableWin 0x034C9C80 callees;
 - CVertexPairContraction: `RemapIndex(unsigned long, unsigned long)` declaration (0x00AC7940, called at 0x00ACCE3D);
-- CContractionReference: `operator=` declaration (0x00AD1FC0, called at 0x00ACCE49; FableWin ??4CContractionReference@...@QAEAAV01@ABV01@@Z);
+- (run 8) no CContractionReference `operator=` declaration: the class keeps its implicit copy assignment, which VC7.1 emits out of line
+  as ??4CContractionReference@...@QAEAAV01@ABV01@@Z (pick-any copy = retail 0x00AD1FC0, 80 bytes, EQ) and whose visible body tells c2
+  the call does not keep the address of the row's contr_pair (a declaration-only operator= cost 130 masked instructions);
 - COptimisedFace: `RemapIndex` / `IsDegenerate` declarations (0x00AC6F50 / 0x00AC7030, called at 0x00ACCCAB / 0x00ACCCB0).
 
 `engine/COptimisedPrimitive.h`

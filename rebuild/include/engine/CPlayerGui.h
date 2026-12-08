@@ -436,6 +436,11 @@ public:
     const CGraphicDataBank& PeekGraphicBank() const { return *Graphics; }
 #endif
 #endif
+#if defined(FABLE_RETAIL_CPLAYERGUI_PEEKFONTBANK) && defined(FABLE_RETAIL_CPLAYERGUI_MEMBERS)
+    // Retail opt-in (row 0x00645853 NPlayerGui::CStatBar::DrawStatBox): FableWin.pdb 0x02100D1F ?PeekFontBank@CPlayerGui@@QBEABVCFontBank@@XZ
+    // (body: operator* on PFont +0x138; inline in retail: the draw reads the PFont word in place, `mov esi,[eax+138h]` 0x00645876).
+    const CFontBank& PeekFontBank() const { return *PFont; }
+#endif
     // Chunk 735 (row 0x00577AC0 CTCInventoryExperience::OpenInventoryInternalPC): Ego_r.pdb / FableWin.pdb
     // ?GetPHeroInfoScreensManager@CPlayerGui@@QBEPAVCManager@NHeroInformationScreens@@XZ, out of line at 0x00437CD0 (it reads
     // PHeroInfoScreensManager's scoped_ptr word at +0x32C).

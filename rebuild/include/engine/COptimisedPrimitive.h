@@ -14,6 +14,9 @@ namespace QuadricOptimiserInternals {
 class CQuadric;
 #endif
 class CUniqueVertex;class COptimisedVertex;class COptimisedFace;class COptimisedEdge;class CVertexPairContraction;
+#ifdef FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+class CSubContraction;
+#endif
 class COptimisationParameters {public:float Scaling,EdgeWeight,EdgeCost,GroupWeight,TextureWeight,TexturePenalty,UnsplitTextureWeight,UnsplitNormalWeight,HighPenalty;unsigned long MaximumBonesPerVertex;};
 class COptimisedPrimitive {
 private:
@@ -34,6 +37,15 @@ private:
  float ComputeSubContractionCost(const CSubContraction&,const C3DVector&);
 #endif
  C3DVector MakeOrthogonal(const C3DVector& vect,const C3DVector& normal)const;
+#ifdef FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+ // Opt-in (B12A, row 0x00ACCBF0): Ego_r.pdb ?PerformSubContraction@COptimisedPrimitive@QuadricOptimiserInternals@@AAEXABVCSubContraction@2@
+ // ABVCVertexPairContraction@2@@Z (private), out of line at 0x00ACCBF0, and the out-of-line ComputeVertexCost it calls (0x00ACD098 -> 0x00AC8C80)
+ // when the INITIALISE opt-in is not taken. Declarations only.
+ void PerformSubContraction(const CSubContraction& sub_contraction,const CVertexPairContraction& contraction);   // 0x00ACCBF0
+#ifndef FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_INITIALISE
+ void ComputeVertexCost(COptimisedVertex& vertex);                                                  // 0x00AC8C80
+#endif
+#endif
 #ifdef FABLE_RETAIL_QUADRIC_COPTIMISEDPRIMITIVE_JOINADJACENTFACES
  // Retail opt-in (row 0x00AC8AE0): Ego_r.pdb 0x00C61CA0 / FableWin.pdb ?JoinAdjacentFaces@COptimisedPrimitive@QuadricOptimiserInternals@@AAE_NKK@Z
  // (private, non-const). Declaration only; no layout change.
