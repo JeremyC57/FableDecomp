@@ -412816,6 +412816,15 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '0082afa0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00c298d0'
+        Module = 'std::vector<PKCHandleBasedMemoryPool::CHandleInfo>'
+        Source = '00/c2/stdvectorPKCHandleBasedMemoryPoolCHandleInfo_Insertn_00c298d0.cpp'
+        TestSource = '00/c2/stdvectorPKCHandleBasedMemoryPoolCHandleInfo_Insertn_00c298d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
+        PassPattern = '00c298d0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
