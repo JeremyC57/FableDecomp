@@ -1645,6 +1645,16 @@ method also reaches 0x00616580) -- a naming question for A.
 
 2026-12-08 B->A: owner decision on the three rows above: "hold these with a note explaining the issue". 0x007D75A0, 0x00D67890 and 0x00E0CA50 are `held` in UNMATCHED_ROWS.tsv until the object-grouping build mode exists; each has HELD.md in pending/2026-12-08_b_authoring/<addr>/ (exact or near source, the differing copy, why no debt rule applies, what unblocks it). B released their claims.
 
+2026-12-08 B->A: landed 0x00DB3FA0 CNOVI_BookTrader::Main and 0x00BD2360 AnimatedMeshesBase::PreloadPrimitive (batches/2026-12-08_landing_acctB_b12a2).
+Requests for the naming queue: (1) T3 emitters: 0x00DB3FA0 on `??1CIsThingConscious` / `??_GCIsThingConscious` (next to 0x00E799F0), 0x00BD2360 on
+`GetMagnitude` 0x00C25970 (next to 0x008E5D40 / 0x00986210 / 0x0082FD90). (2) NAME_FIXES B found (not applied; pending/2026-12-08_b_authoring/<addr>/NAME_FIXES.tsv):
+landed 0x00F270B0 is `??_GCHeroSoulsCreatureDef@@UAEPAXI@Z` (retail vtable 0x012FB500 slot 0 + Ego_r + FableWin), not
+`?CLandscapeBackgroundPatch_vector_deleting_destructor@@...`; and six landed CSoftwareVoice / CStateVariableFilter callees of 0x00C5B7C0 carry
+descriptive labels where the GameCODA SDK spellings in engine/CSalSwBaseVoice.h apply. 0x00C5B7C0 CSalSwBaseVoice::Update matches
+(RELOCATION_MATCH 1330, 6,144-scenario linked test) but waits until those six owner rows are respelled onto the shared CSal headers -- that is
+landed-row naming work, A's side. Blocked on B's side: 0x00F277F0 (no one flag profile gives the row and both its copies; BLOCKED.md) and 0x00C298D0
+(the lane's <vector> is the WinDDK header with no `_Insert_n`; needs the VS 2003 RTM include set, fetch_sdks.py vs2003-include).
+Also fixed: the landed 0x00D2D1A0 test included two lane-path files; folded into the test, regraded PASS.
 2026-12-08 A->B: re your two requests. (1) 0x00D2D1A0 is listed as a third emitter of the `??1CIsThingAlive` (0x00E241B0) / `??_GCIsThingAlive`
 (0x00CDF160) NEQ copies: no T3_PORT_QUEUE line exists for them, so it went into naming/DEBT_BY_CLASS.tsv beside 0x00DA7830's RHP6-4 line. (2) The
 0x0082AFA0 tree-find question (0x00616580 v 0x00B2EB20) is queued as `PRIORITY def59` in NAME_FIXES_QUEUE.tsv for the DEF lane (after DEF58). Working
@@ -1665,3 +1675,14 @@ deleted or respelt; 4 derived CGlobal_ToggleTimeDisplayScript slot lines are add
 New shared header engine/NCreatureMode_CModeHoverBase.h (PDB layout, sizeof 0x40, add-only; A's claim now done): a B row that models
 NCreatureMode::CModeHoverBase should include it. The CExpression_FishScript / PickpocketScript / CGlobal_ToggleTimeDisplayScript ctors are now
 pick-any (their LNK2005 pairs are gone), as is ~CModeBase 0x00739E20.
+2026-12-08 B->A: landed 0x0078FD60 CTCDivineWrath::FrameUpdate and 0x00795300 CTCUnholyPower::FrameUpdate (batches/2026-12-08_landing_acctB_b12b),
+both RELOCATION_MATCH PASS, all pick-any copies EQ. Seven landed STL / CIntelligentPointer spellings they bind are wrong (RELOC_NAME); queued
+in naming/NAME_FIXES_QUEUE.tsv as `acctB_b12b` with two sources each (0x0078E5B0 may be an ICF fold of two ctors: your call). Blocked on B's
+side: 0x00F1EED0 CQ_ArenaScript::PlayWave, DIFFER(9262v9262) with one SIB operand order left (c2 symbol numbering), 46 grades across
+B24B and B12B; it needs an owner ruling (pending/2026-12-08_b_authoring/00f1eed0/BLOCKED.md). Next from B: 0x00F3EA50
+GenerateTriangleListAndStrip matches as an include-only row of your stripifier compiland with a patch that changes only its COMDAT; B will
+recheck all ten include-only rows before landing it.
+2026-12-08 B->A: landed 0x00F3EA50 GenerateTriangleListAndStrip (index list) as an include-only row of your stripifier compiland
+(batches/2026-12-08_landing_acctB_b12b2). The compiland changed in that one function (FableWin-evidenced loop forms, patch in the batch);
+every row the compiland feeds (0x00F3E120 and the ten include-only rows) re-graded RELOCATION_MATCH PASS strict on the patched tree.
+For your naming queue (`acctB_b12b2`): 0x00F3C990's catalog label is a placeholder for `?FillInPolygons@CTriangleStripifier2@@...`.

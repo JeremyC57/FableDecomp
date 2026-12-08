@@ -389,6 +389,13 @@ protected:
 class CQ_NewOakValeIntroScript::CNOVI_BookTrader : public CEntityScriptBase {
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_NewOakValeIntroScript&, CScriptDataBase*, const CScriptThing&); // 0x00DB3E30
+#ifdef FABLE_RETAIL_CQ_NEWOAKVALEINTROSCRIPT_BOOKTRADER_TEST_DECLS
+    // Test only: the entity constructor the landed Alloc 0x00DB3E30 expands (base and ParentClass in the init list, PMasterData
+    // assigned in the body, DoneIntro left as allocated), and the implicit virtual destructor (scalar deleting 0x00DB3EE0).
+    CNOVI_BookTrader(CQ_NewOakValeIntroScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+    virtual ~CNOVI_BookTrader();
+#endif
     virtual CScriptBase* GetParentScript() const;                        // 0x00DB3ED0
 private:
     virtual void Main();                                                 // 0x00DB3FA0

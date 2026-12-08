@@ -411841,6 +411841,43 @@ $catalog = @(
         TestSource = '00/d2/NScriptCQEndGameFocalSitesScriptCBattleMinion_Main_00d2d1a0_test.cpp'
         PassPattern = '00d2d1a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00db3fa0'
+        Module = 'NScript::CQ_NewOakValeIntroScript::CNOVI_BookTrader'
+        Source = '00/db/NScriptCQNewOakValeIntroScriptCNOVIBookTrader_Main_00db3fa0.cpp'
+        TestSource = '00/db/NScriptCQNewOakValeIntroScriptCNOVIBookTrader_Main_00db3fa0_test.cpp'
+        PassPattern = '00db3fa0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00bd2360'
+        Module = 'CEnginePrimitiveManagerAnimatedMeshesBase'
+        Source = '00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_PreloadPrimitive_00bd2360.cpp'
+        TestSource = '00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_PreloadPrimitive_00bd2360_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT400'
+        PassPattern = '00bd2360_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0078fd60'
+        Module = 'CTCDivineWrath'
+        Source = '00/78/CTCDivineWrath_FrameUpdate_0078fd60.cpp'
+        TestSource = '00/78/CTCDivineWrath_FrameUpdate_0078fd60_test.cpp'
+        PassPattern = '0078fd60_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00795300'
+        Module = 'CTCUnholyPower'
+        Source = '00/79/CTCUnholyPower_FrameUpdate_00795300.cpp'
+        TestSource = '00/79/CTCUnholyPower_FrameUpdate_00795300_test.cpp'
+        PassPattern = '00795300_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00f3ea50'
+        Module = 'CTriangleStripifier2'
+        Source = '00/f3/CTriangleStripifier2_GenerateTriangleListAndStrip_00f3ea50.cpp'
+        TestSource = '00/f3/CTriangleStripifier2_GenerateTriangleListAndStrip_00f3ea50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        PassPattern = '00f3ea50_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
