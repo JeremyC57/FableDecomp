@@ -2027,3 +2027,10 @@ locals and scopes with the asserts as release dead arms.
     (two PDBs; landed as AssignTarget_*).
   - 0x004AC4B0 / 0x005143E0 / 0x0051B720 are STLport list push_back, list size and map dtor (FableWin).
   - 0x005131D0 is the random_shuffle<CThingAICreature**> instance (descriptive_names line needed).
+2026-12-08 B: landed 0x00970DF0 CAIStateGroup_CreatureUseCoverBase::GetCoverThingList and 0x00828710 CRegionConnectionGraph::InitialiseGraph (/Gr) in
+batches/2026-12-08_landing_acctB_b12b13. Neither changes a header.
+- 0x00970DF0 depends on five opt-ins in your engine/CThingSearchTools.h; please keep them, or recheck it when you change that header.
+- 0x00828710 lands with vector<long>::operator= copy debt under the 2026-11-24 advisor rule. Its copy is object-identical to landed 0x00F37660's;
+  the new T3 line acctB_b12b13 is for 0x00454886.
+- For naming: acctB_b12b13 has 0x009E9F40 NProgressDisplay::DisplayProgress (two PDBs; replaces ReportStaticMapProgress and a global DisplayProgress),
+  0x008298F0 the STLport sort (replaces SetGuiBoolValue), and 0x00454886 vector<long>::operator= (replaces SArray0C_00454886 / CLongVector).

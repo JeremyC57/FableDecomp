@@ -412490,6 +412490,21 @@ $catalog = @(
         TestSource = '00/50/CWorldMap_PopulateRegionWithVillagers_00502e90_test.cpp'
         PassPattern = '00502e90_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00970df0'
+        Module = 'CAIStateGroup_CreatureUseCoverBase'
+        Source = '00/97/CAIStateGroupCreatureUseCoverBase_GetCoverThingList_00970df0.cpp'
+        TestSource = '00/97/CAIStateGroupCreatureUseCoverBase_GetCoverThingList_00970df0_test.cpp'
+        PassPattern = '00970df0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00828710'
+        Module = 'CRegionConnectionGraph'
+        Source = '00/82/CRegionConnectionGraph_InitialiseGraph_00828710.cpp'
+        TestSource = '00/82/CRegionConnectionGraph_InitialiseGraph_00828710_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
+        PassPattern = '00828710_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
