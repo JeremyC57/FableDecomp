@@ -1,3 +1,15 @@
+# Run 7 (B12A, 2026-12-08) -- best v/k17.cpp DIFFER(435v435) 15 hunks (same length); 16 grades total; left `working` (not escalated)
+- k17 = k15's member order (m_target, m_coef[0], m_coef[1], m_targetRate, m_time, m_duration) + final m_coef[4]=X, [3]=Y, [2]=Z:
+  retail's byte count and its Z spill + fxch; only the scheduling of the int stores (middle block) and of `mov eax` / the Y store remain.
+- Brief check done first: FableWin.pdb / Ego_r.pdb / Ego_d carved names have no CRampedParam or libpk symbol; a constant search
+  (0.001 with 1/3 and 1/6 as float or double, one function) finds this body only in Fable.exe, none in FableWin.exe / ego_r.exe /
+  Ego_d.exe. So no debug-build statement order exists for libpk; the landed SetImmediate order (m_target, m_value, m_coef[0], ...)
+  is the only sibling style, and it does not fix the order here.
+- Grades 14-15 (ten-grade note): best moved 427 -> 433v435 by the six-member-store sweep (m_time before m_duration fixes the rhs
+  operand order `fld [esi+20h] ; fmul [esi+18h]`) and the final Y, X, Z order. What did not move: any member / final order, local
+  copy of time, member-sourced time reads, 14 compiler flags. Residue unchanged in kind: the t2/t3/t4 block's integer stores sit
+  one x87 instruction early (identical instruction multiset and register use), and the last three stores lack retail's
+  `fxch st(1)` with X, Z (integer copy of the spilled coef.Z), Y. Pure list-scheduler outcome; no evidenced source form left to try.
 # 0x00C0B570 CRampedParam::SetTarget(float, float, float) -- B12A run 6 (2026-12-08)
 Lessons applied: shared headers over local structs (libpk/CFader.h FABLE_RETAIL_RAMPED_PARAM_SET_TARGET_PASS29, engine CMatrix3x4 /
 C3DVector); retail's double homes of a vector's components = an inline by-reference transform with xx/yy/zz copies (CMatrix3x4.h

@@ -109,6 +109,12 @@ public:
     // 0x006BB300; the body tests Time +0x08 against 0.3333 / 0.7083). Declaration only: no layout change.
     bool IsDay() const;                                             // 0x006BB2C0
 #endif
+#ifdef FABLE_RETAIL_CGAMETIMEMANAGER_SETASUSINGVILLAGETIME
+    // Opt-in (B12A, row 0x00500540 CWorldMap::LoadRegion): Ego_r.pdb / FableWin.pdb ?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z,
+    // out of line in retail at 0x006BB2F0 (0x00500876 / FableWin 0x01C86E5F call it on World.GetGameTimeManager()). Declaration only: no
+    // layout change.
+    void SetAsUsingVillageTime(bool value);                         // 0x006BB2F0
+#endif
 #ifdef FABLE_RETAIL_CGAMETIMEMANAGER_SETTIMEOFDAY
     // NF166 opt-in (round 10, q11765; rows 0x006BB810 and its caller 0x0088FDC0 CGameScriptInterface::SetTimeOfDay): Ego_r.pdb 0x006F70A0 /
     // FableWin.pdb 0x02461020 ?SetTimeOfDay@CGameTimeManager@@QAEXM@Z, out of line in retail at 0x006BB810 (stores Time +0x08, clamped to

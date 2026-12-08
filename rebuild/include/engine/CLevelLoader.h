@@ -21,7 +21,14 @@ public:
     public:
         class CLevelFiles {
         public:
+#ifdef FABLE_RETAIL_CLEVELFILES_IMPLICIT
+            // Nested opt-in (B12A, row 0x00500540 CWorldMap::LoadRegion; first found by hand850): Ego_r.pdb and FableWin.pdb mark the
+            // CLevelFiles ctor / dtor compiler-generated (0x103), so the destructor is left implicit. VC7.1 still calls it out of line
+            // (0x0050F980) and the default ctor's zero stores then reach the push_back copy (retail 0x00500B08: the copy stores the
+            // known nulls, no AddRef test).
+#else
             ~CLevelFiles();                                              // 0x0050F980
+#endif
             long                    LevelID;                             // +0x00
             CCountedPointer<CAFile> PTopologyFile;                       // +0x04
             CCountedPointer<CAFile> PNavigationFile;                     // +0x0c

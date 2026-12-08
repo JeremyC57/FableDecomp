@@ -412277,6 +412277,13 @@ $catalog = @(
         TestSource = '00/77/CTCShop_UpdateStock_00775350_test.cpp'
         PassPattern = '00775350_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00500540'
+        Module = 'CWorldMap'
+        Source = '00/50/CWorldMap_LoadRegion_00500540.cpp'
+        TestSource = '00/50/CWorldMap_LoadRegion_00500540_test.cpp'
+        PassPattern = '00500540_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

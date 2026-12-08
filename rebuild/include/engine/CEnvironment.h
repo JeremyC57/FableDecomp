@@ -120,6 +120,15 @@ public:
     void SetRegionTheme(long theme);
     void SetTheme(long channel, long priority, long theme);
 #endif
+#ifdef FABLE_RETAIL_CENVIRONMENT_SETREGIONTHEME_INLINE
+    // Retail opt-in (B12A 2026-12-08, row 0x00500540 CWorldMap::LoadRegion; pair with FABLE_RETAIL_CENVIRONMENT_SETTHEMEWEIGHT, instead of
+    // FABLE_RETAIL_CENVIRONMENT_SETREGIONTHEME): the two FableWin.pdb wrappers with their bodies, which retail expands (0x005005A7 stores
+    // RegionTheme then calls SetThemeWeight 0x006B3600 with (0, 0, theme, 1.0f); 0x005005CC..0x005005D5 SetThemeWeight(n + 1, 0, theme,
+    // 1.0f)). Bodies from FableWin 0x01C87BD0 ?SetRegionTheme@CEnvironment@@QAEXJ@Z (`mov [this+10h], theme`; fld1 weight; push theme,
+    // 0, 0) and 0x01C87C10 ?SetTheme@CEnvironment@@QAEXJJJ@Z (fld1 weight; push theme, priority, channel).
+    void SetRegionTheme(long theme) { RegionTheme = theme; SetThemeWeight(0, 0, theme, 1.0f); }
+    void SetTheme(long channel, long priority, long theme) { SetThemeWeight(channel, priority, theme, 1.0f); }
+#endif
 #ifdef FABLE_RETAIL_CENVIRONMENT_SETWEIGHTEDTHEMES
     // Retail opt-in (chunk 1021): Ego_r.pdb / FableWin.pdb ?SetWeightedThemes@CEnvironment@@QAEXJJPAJPAMJ@Z (Ego_r 0x006EFD20, FableWin
     // 0x02451D40), out of line in retail at 0x006B3E60 (`ret 14h`; caller CWorld::UpdateEnvironmentCameraPos 0x0049E57F).

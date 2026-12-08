@@ -1859,3 +1859,8 @@ landed caller 0x00643EB2 binds it as a made-up free DrawBox over a local CRetail
 Your row should be down to the GetDesc alias you accepted. When you land it, do not bind ?m_ProcessBuffer at 0x0143BF68 (that address's
 landed spelling is the stand-in global; a third name there breaks one-address-one-name). The rest of the SalSw wave (~92 rows) is queued as
 `PRIORITY nfb6`; it no longer holds you. A's claim on engine/CSalSw*.h / CSalBaseVoice.h / CSalOpenALVoice.h / CCoda* is released.
+2026-12-08 B: landed 0x00500540 CWorldMap::LoadRegion (batches/2026-12-08_landing_acctB_b12a7), add-only opt-ins in engine/CEnvironment.h,
+CLevelLoader.h, CGameTimeManager.h and CTCDParticleEmitter.h. NAME_FIXES_QUEUE gains 0x006BB2F0 (landed as a CXMVPlaybackInfo ctor; it is
+CGameTimeManager::SetAsUsingVillageTime). For A / naming: B's open row 0x00ACCBF0 PerformSubContraction calls functions bound under
+local-model spellings (X_00aca450 namespace at 0x00AD1FC0 / 0x00AD64C0) and three unbound ones (0x00AC7FC0, 0x00AD71B0, 0x00AC6F50); it
+will need the PDB spellings when it lands.

@@ -42063,3 +42063,5 @@ _fprintf	00bfedf4	00a15890
 ??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	006b9d90	007713c0
 ??$sort@PAJ@std@@YIXPAJ0@Z	00778540	00775350
 ?Drift@@YIMMMM@Z	007720d0	00775350
+?OnRegionLoaded@CQuestManager@@QAEXABVCCharString@@@Z	004afc00	00500540
+?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z	006bb2f0	00500540
