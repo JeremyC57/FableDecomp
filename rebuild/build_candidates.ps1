@@ -411906,6 +411906,14 @@ $catalog = @(
         TestSource = '00/40/CUserProfileManager_SetDefaultValuesForNewProfile_00409b70_test.cpp'
         PassPattern = '00409b70_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00409730'
+        Module = 'CUserProfileManager'
+        Source = '00/40/CUserProfileManager_VerifySignature_00409730.cpp'
+        TestSource = '00/40/CUserProfileManager_VerifySignature_00409730_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
+        PassPattern = '00409730_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

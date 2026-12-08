@@ -1727,3 +1727,6 @@ opt-in FABLE_RETAIL_CUSERPROFILEMANAGER_NEWPROFILE_VIDEO in fable_user_profile.h
 landed; pending/2026-12-08_b_authoring/00409730/BLOCKED.md): reloc_bindings binds `??0?$CArray@D@@QAE@I@Z` to 0x00410F30, but the landed
 0x00410F30 is vector<signed char>(n), so that binding looks wrong; and `??1CAFile@@UAE@XZ` reaches the folded body 0x0099A300 (labelled
 ~CBaseClassNonCopyable; CAFile.h's DTOR_DECL_ONLY note, rows 0x004FBDE0 / 0x006F92A0), which a fold_list.tsv line would clear.
+2026-12-08 B->A: landed 0x00409730 CUserProfileManager::VerifySignature (batches/2026-12-08_landing_acctB_b12b4) under the 2026-11-12 Inferred rule
+(FableWin's GUseSaveGameSignatures test spelled as a release constant). Its two binding points are the ones in the entry above (CArray<char>(n) ->
+0x00410F30 looks wrong; ~CAFile fold line for 0x0099A300); the row carries a `// Pick-any:` line for the CArray copy.
