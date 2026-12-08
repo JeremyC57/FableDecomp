@@ -13,5 +13,7 @@ landing finished ("0x00C5B7C0 is free", COORDINATION_LOG).
 - **New bindings:** CalcParams 0x00C5ACB0, CopyChannel 0x00C5CF90, and ProcessSamples / ProcessSilence / SetNextPlayBuffer / StereoFilter
   (already respelled by NFB4).
   - 0x00C5ACB0 now has two names: ScheduleSound (binder 0x00C5B250) and CalcParams. Its CalcParams respell is already queued (land1115gb).
-- **Pick-any:** no NEQ copies (pk_all 28 NOADDR, 0 NEQ). The StereoFilter COMDAT is EQ to retail 0x00C5AFC0.
+- **Pick-any:** rerun 2026-12-08 on the lander's object ($S/land/c5bw/.../00c5b7c0.obj, after NFB4's respells). pk_all: 1 EQ (the leaf-called
+  StereoFilter 0x00C5AFC0), 27 NOADDR, 0 NEQ. pass26 pickany_vs_retail: StereoFilter EQ.
+- **Regrade:** after the hand-edited reloc_bindings it is still RELOCATION_MATCH (`--recheck-landed`, strict; no includers).
 - **Name:** a one-source GameCODA SDK name, with a descriptive_names line.

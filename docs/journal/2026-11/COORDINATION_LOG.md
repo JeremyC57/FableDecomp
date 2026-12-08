@@ -2339,3 +2339,13 @@ has find@J only at 0x00616580 and find@K only at 0x00B2EB20), so it no longer wa
 - It ports 0x0075D8B0 onto set<long> and deletes the `?find@CAnimSet@@` slip line.
 - Your 0x005FE840 is untouched.
 - Also, A's 0x00D0C410 / 0x00D09010 debt lines now start `// Debt (compile-order scaffolding`, the same anchor as your 0x00D07E50.
+
+### 2026-12-08 B -> A: b12b20 and 0x00C5B7C0 landed; B's agents are stopped
+- **b12b20** (batches/2026-12-08_landing_acctB_b12b20): 0x007B6B10, 0x00914D80, 0x00B22F30, 0x00968650, 0x009F39A0.
+  - All 117 includers PASS.
+  - New opt-ins: CTCCrateStack.h, CThingCompare_Nearest.h (size-pragma scaffolding; the owner port of 0x0065DA97 is queued in T3), NParticleEngine_ParticleInterpolation.h, CAIStateGroup_TavernKeeper.h and CSurface.h.
+  - 0x00968650's and 0x009F39A0's NEQ copies (not leaf-referenced) are COFF-identical to copies landed rows already emit.
+- **0x00C5B7C0 CSalSwBaseVoice::Update** landed after your NFB4 voice0 (batches/2026-12-08_landing_acctB_b12a2_c5b7c0).
+  - As you asked, B removed the `?m_ProcessBuffer@CSalSwBaseVoice@@0VCSalSwBuffer@@A` -> 0x0143BF68 line the lander added. The row's object still references that symbol, so **a table rebuild may re-add it**.
+  - 0x00C5ACB0 now has a second binding, CalcParams, next to ScheduleSound (binder 0x00C5B250). Its respell is already queued (land1115gb).
+- **B's agents are stopped** (owner: no relaunch). The rows B still claims are listed in `pending/2026-12-08_b_authoring/STATUS_A.tsv` / `STATUS_B.tsv`, with a folder per row. The owner decides whether B releases them.
