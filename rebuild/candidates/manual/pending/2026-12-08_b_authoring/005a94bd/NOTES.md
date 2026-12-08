@@ -1,3 +1,12 @@
+# Run 6 (B12A, 2026-12-08) -- best still v/c1.cpp DIFFER(1488v1482) 3 hunks (8 grades total)
+- Baseline regrade c1 on today's headers: unchanged (3 hunks: B const-0 ebx at 005A9703, C buyable entry 005A982D, + reloc-only).
+- No-block probe r5c checked at the two residue sites: B and C both persist -> the Inferred frame block is orthogonal to B/C.
+- Residue B sibling evidence: xref 0x5BE284 / 0x5BCAE3 -> the PC sibling ConstructActualInventoryPC (landed, same spelling
+  `long thing_def_index = GetHighlightedItem(); if (thing_def_index > 0) ...`) shows retail `xor edi,edi; cmp eax,edi; jle` at
+  005AD026: the SAME spelling joins the zero web there. OpenInventory's retail keeps the compare out (test eax,eax). The only
+  source difference between the two near that point is the local `plist = 0` (+ push_back by reference -> [ebp-10h] home) v the
+  member PTop_Level_List. So B is an allocator split-piece boundary (c2prio --trace: const 0 split into ebx #79 / esi #63 / 6
+  immediates; probe/c1trace.txt), not a spelling of the test. No evidenced lever found; recommend B12F route.
 # Run 5 (B12A, 2026-12-08) -- best v/c1.cpp DIFFER(1488v1482) 3 hunks (same residue; 7 grades total)
 - NEW evidence: FableWin.pdb module 268 (debug\tc_inventory_trade.obj; `llvm-pdbutil dump -symbols -modi 268` on the 4k repack, dump in
   fw_mod268.txt) gives OpenInventory's locals: function scope `this`, thing_def_index (long, = highlighted), plist (CComponent*, = pMenu),

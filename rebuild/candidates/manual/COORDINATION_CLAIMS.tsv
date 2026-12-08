@@ -1955,3 +1955,4 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB3 runs getdef trade (account B queued name lines acctB_b12a4 / acctB_b12b6, then B-booked A-side debt)	naming	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_NFB3.md; CGameDefinitionManager.h, CDefinitionManager.h, CTCInventoryTrade.h add-only
 2026-12-08	A	NFB2 runs buf voice (the SalSw stand-in respell wave, R-NFB1-1, H-NFB1-1, D-NFB1-1)	naming	released	held whole (R-NFB2-1); hand-back pending/2026-12-08_nfb2_salsw_wave; continued by NFB4
 2026-12-08	A	NFB4 SalSw wave as one staged unit (R-NFB2-1 (a)), voice0 early-unblock check first	naming	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_NFB4.md; headers engine/CSalSw*.h, CSalBaseVoice.h, CSalOpenALVoice.h, CCodaBufferQueue.h, CCodaSource.h, CodaBufferDesc.h, CodaSourceTypes.h add-only
+2026-12-08	B	0x00EE4DD0	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a6)

@@ -412256,6 +412256,13 @@ $catalog = @(
         TestSource = '00/a1/CNavigatorManager_OutputWorld_00a15890_test.cpp'
         PassPattern = '00a15890_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00ee4dd0'
+        Module = 'NScript::CV_TourGuideScript::CTourGuideFollower'
+        Source = '00/ee/NScriptCVTourGuideScriptCTourGuideFollower_Main_00ee4dd0.cpp'
+        TestSource = '00/ee/NScriptCVTourGuideScriptCTourGuideFollower_Main_00ee4dd0_test.cpp'
+        PassPattern = '00ee4dd0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

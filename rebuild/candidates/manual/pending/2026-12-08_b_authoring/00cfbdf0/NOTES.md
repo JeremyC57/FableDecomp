@@ -1,3 +1,13 @@
+# Run 6 (B12A, 2026-12-08) -- best v/t7.cpp DIFFER(2306v2317) 7 hunks (16 grades total)
+- Overlay checked against today's repo headers: both overlay files are the current repo header + this row's add-only section
+  (diff shows additions only) -> no rebuild needed. Baseline regrade t7: unchanged.
+- Residue re-read (retail 0xCFBF90..0xCFC280): the ConvDelay test block (0xCFC07A) is a JOIN of the DiggingFlash arm fallthrough and
+  the `DiggingFlash != 0` jne at 0xCFBFB8. Retail: DiggingFlash ebx piece = loop head .. its test (push ebx 0xCFBFAF); the arm's
+  SetTimer(8) reads eax from memory; the join block starts a NEW ebx piece for ConvDelay (0xCFC080, refs: GetTimer push + exit copy
+  0xCFC613 `push ebx; Deregister; jmp 0xCFC637`); DiggingFlash reloaded into ebx in the loop-test block (0xCFC280). Ours: the arm's
+  SetTimer reloads DiggingFlash into ebx and that piece runs on through the join (ConvDelay read via edx), reload at the end of the
+  ConvDelay arm (before `xor ebp,ebp`). Pure split-piece choice; no source/FableWin difference left to test (run 5 matched FableWin's
+  statement, exit and local order). Recommend routing to B12F.
 # Run 5 (B12A, 2026-12-08) -- best v/t7.cpp DIFFER(2306v2317) 7 hunks (same residue); 14 grades total
 - Overlay rebuilt on the current repo CIsThingAlive.h (CALLED_THING_COPY present) + this row's NECROPOLIS section (plain inline ctor,
   forceinline depth-0 dtor). t6 = repo CALLED_THING_COPY + a depth-0 forceinline dtor: DIFFER(2322v2317) 16 hunks (worse): kept NECROPOLIS.

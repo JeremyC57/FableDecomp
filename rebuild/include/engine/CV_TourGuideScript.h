@@ -8,6 +8,9 @@
 #include "engine/CEntityScriptBase.h"
 class CScriptGameResourceObjectScriptedThingBase;
 #endif
+#ifdef FABLE_RETAIL_CV_TOURGUIDESCRIPT_FOLLOWER
+#include "engine/CEntityScriptBase.h"
+#endif
 // Retail opt-in (Codex pass12): original PDB full fields; retail base is14 bytes smaller than Ego_r.
 // Native ctor00ee41f0 and Alloc00ee6c00 prove size178, vtable012f46b8, Init slot3=00ee42a0.
 namespace NScript {
@@ -73,7 +76,7 @@ public:
 #endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_TourGuideScript)==0x178);
+FABLE_STATIC_ASSERT_AT(76, sizeof(NScript::CV_TourGuideScript)==0x178);
 #ifdef FABLE_RETAIL_CV_TOURGUIDESCRIPT_GUIDE
 // Retail opt-in (chunk 807): the guide entity script. Ego_r.pdb CTourGuideGuide (struct_layouts_egor.tsv, 36 bytes; entity offsets
 // equal retail's, CEntityScriptBase is 0x14 in both): ParentClass +0x14, PMasterData +0x18, saveWaypointIdx +0x1c,
@@ -96,7 +99,28 @@ protected:
     long lastRandomSpeechIdx;                                            // +0x20
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_TourGuideScript::CTourGuideGuide)==0x24);
+FABLE_STATIC_ASSERT_AT(99, sizeof(NScript::CV_TourGuideScript::CTourGuideGuide)==0x24);
 #endif
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_TourGuideScript::WaypointData)==0xc);
+#ifdef FABLE_RETAIL_CV_TOURGUIDESCRIPT_FOLLOWER
+// Retail opt-in (chunk 841): the follower entity script. Ego_r.pdb CTourGuideFollower (struct_layouts_egor.tsv, 32 bytes):
+// ParentClass +0x14 (a pointer, as the landed Alloc 0x00EE4CF0 stores it), PMasterData +0x18, FollowerSpokenToHeroThisWaypoint
+// +0x1c (the landed Init 0x00EE4DA0 clears it). Entity vtable 0x012F5160: slot 0 scalar deleting dtor 0x00EE4DB0, 1 Main
+// 0x00EE4DD0, 2 Init 0x00EE4DA0, 3 GetParentScript 0x00EE4D90. Main / Init are private (Ego_r.pdb + FableWin.pdb EAEXXZ).
+namespace NScript {
+class CV_TourGuideScript::CTourGuideFollower : public CEntityScriptBase {
+public:
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_TourGuideScript&, CScriptDataBase*, const CScriptThing&); // 0x00EE4CF0
+    virtual CScriptBase* GetParentScript() const;                        // 0x00EE4D90
+private:
+    virtual void Main();                                                 // 0x00EE4DD0
+    virtual void Init();                                                 // 0x00EE4DA0
+protected:
+    CV_TourGuideScript* ParentClass;                                     // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
+    bool FollowerSpokenToHeroThisWaypoint;                               // +0x1c
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NScript::CV_TourGuideScript::CTourGuideFollower)==0x20);
+#endif
+FABLE_STATIC_ASSERT_AT(101, sizeof(NScript::CV_TourGuideScript::WaypointData)==0xc);
 #endif

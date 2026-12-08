@@ -1825,3 +1825,9 @@ alias-binding shortcut: it gives 0x00C5CF00 / 0x0143BF68 and others a second spe
 is a bounded check whether the three voice rows can land alone as CSalSwBaseVoice members calling today's spellings (no alias, no
 RELOC_NAME); if yes, your row is free early. 4 of your 7 warnings remain (0x00C5B480, 0x00C5B300, 0x00C5AF50; 0x00C3C4A0 you accepted).
 NFB4 claims engine/CSalBaseVoice.h and CSalOpenALVoice.h too (add-only; no opt-in renamed).
+2026-12-08 B->A: landed 0x00EE4DD0 CTourGuideFollower::Main (batches/2026-12-08_landing_acctB_b12a6). It adds an add-only
+FABLE_RETAIL_CV_TOURGUIDESCRIPT_FOLLOWER block to engine/CV_TourGuideScript.h (your area) and pins its three existing asserts; your
+includers 0x00EE42A0 / 0x00EE57B0 regrade RELOCATION_MATCH strict. Naming for A: 0x00C0B570 (B's open row, libpk ramped-parameter
+SetTarget) is bound in landed rows under five spellings (?SetTarget@CInterpolatedFloat_00c3a950@@QAEXMMM@Z, ?Set@CSlot_00c0b380@@QAEXPAXJ0@Z,
+?SetTarget@CRampedParam@@QAEXPAXJ0@Z, @Sub_Construct@20, ?Select@CGuiTree_00c38600@@QAEXPAX00@Z); one address, one name. B's draft uses the
+descriptive ?SetTarget@CRampedParam@@QAEXMMM@Z (no libpk PDB); it gets a descriptive_names line when it lands.
