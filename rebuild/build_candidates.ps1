@@ -61873,7 +61873,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad3900'
-        Module = '_global'
+        Module = 'QuadricOptimiserInternals::CIndexList'
         Source = '00/ad/CTCCarryable_OnKill_00ad3900.cpp'
         TestSource = '00/ad/CTCCarryable_OnKill_00ad3900_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_00AD3900_TEST PASS'
@@ -152210,7 +152210,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad4a00'
-        Module = 'CRetailTree_erase004cf810'
+        Module = 'QuadricOptimiserInternals::CIndexList'
         Source = '00/ad/CRetailTreeerase004cf810_CRetailTreeerase004cf810_00ad4a00.cpp'
         TestSource = '00/ad/CRetailTreeerase004cf810_CRetailTreeerase004cf810_00ad4a00_test.cpp'
         PassPattern = '00ad4a00_TEST PASS'
@@ -168344,7 +168344,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad25d0'
-        Module = 'CRetailTree_ulongkey'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>'
         Source = '00/ad/CRetailTreeulongkey_find_00ad25d0.cpp'
         TestSource = '00/ad/CRetailTreeulongkey_find_00ad25d0_test.cpp'
         PassPattern = '00ad25d0_TEST PASS'
@@ -171878,7 +171878,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad2580'
-        Module = 'std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long >,std::less<unsigned long >,std::allocator<unsigned long > >'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>'
         Source = '00/ad/stdRbtreeunsignedlongunsignedlongstdIdentityunsignedlongstdlessunsignedlongstdal_find_00ad2580.cpp'
         TestSource = '00/ad/stdRbtreeunsignedlongunsignedlongstdIdentityunsignedlongstdlessunsignedlongstdal_find_00ad2580_test.cpp'
         PassPattern = '00ad2580_TEST PASS'
@@ -199019,7 +199019,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ac7fc0'
-        Module = 'CResourceIndex_00ac7fc0'
+        Module = 'QuadricOptimiserInternals::COptimisedVertex'
         Source = '00/ac/CResourceIndex00ac7fc0_Contains_00ac7fc0.cpp'
         TestSource = '00/ac/CResourceIndex00ac7fc0_Contains_00ac7fc0_test.cpp'
         PassPattern = '00ac7fc0_TEST PASS'
@@ -206985,7 +206985,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ac6f50'
-        Module = 'COptimisedFace'
+        Module = 'QuadricOptimiserInternals::COptimisedFace'
         Source = '00/ac/COptimisedFace_RemapIndex_00ac6f50.cpp'
         TestSource = '00/ac/COptimisedFace_RemapIndex_00ac6f50_test.cpp'
         PassPattern = '00ac6f50_TEST PASS'
@@ -257898,7 +257898,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ac7940'
-        Module = 'CVertexPairContraction'
+        Module = 'QuadricOptimiserInternals::CVertexPairContraction'
         Source = '00/ac/CVertexPairContraction_RemapIndex_00ac7940.cpp'
         TestSource = '00/ac/CVertexPairContraction_RemapIndex_00ac7940_test.cpp'
         PassPattern = '00ac7940_TEST PASS'
@@ -302775,7 +302775,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad4ca0'
-        Module = 'std::_Rb_tree'
+        Module = 'std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>'
         Source = '00/ad/STLRbtree_erase_00ad4ca0.cpp'
         TestSource = '00/ad/STLRbtree_erase_00ad4ca0_test.cpp'
         PassPattern = '00ad4ca0_TEST PASS'
@@ -314383,7 +314383,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad64c0'
-        Module = 'std::map'
+        Module = 'std::map<unsigned long, QuadricOptimiserInternals::CContractionReference, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>'
         Source = '00/ad/STLmap_operator_00ad64c0.cpp'
         TestSource = '00/ad/STLmap_operator_00ad64c0_test.cpp'
         PassPattern = '00ad64c0_TEST PASS'

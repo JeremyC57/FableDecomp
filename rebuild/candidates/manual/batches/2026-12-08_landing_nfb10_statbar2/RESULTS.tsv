@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00645ce9	ACCEPT	?DrawStatBox@CStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z	?DrawStatBox@CStatBar@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@JJJABVCWideString@@E_N4@Z	B's B12B note: the row's #pragma optimize("y", off) removed (redundant: retail's unbiased ebp frame is what VC7.1 emits under the row-head optimize("s", on) alone); self unchanged; strict + non-strict RELOCATION_MATCH PASS

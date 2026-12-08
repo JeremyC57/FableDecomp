@@ -39617,21 +39617,21 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ac6dc0	GetObjectTransform	CEngineInternalPrimitive2DStaticMesh	__thiscall	bool	2	CEngineInternalPrimitive2DStaticMesh *,CMatrix3x4 *	1	yes	accepted									
 00ac6e80	operator+=	QuadricOptimiserInternals::CQuadric	__thiscall	void	2	CQuadric *,CQuadric *	1	yes	accepted									
 00ac6ef0	operator*=	QuadricOptimiserInternals::CQuadric	__thiscall	void	2	CQuadric *,double	1	yes	accepted									
-00ac6f50	RemapIndex	COptimisedFace	__thiscall	void	3	COptimisedFace *,ulong,ulong	1	yes	accepted									
+00ac6f50	RemapIndex	QuadricOptimiserInternals::COptimisedFace	__thiscall	void	3	COptimisedFace *,ulong,ulong	1	yes	accepted									
 00ac7030	IsDegenerate	QuadricOptimiserInternals::COptimisedFace	__thiscall	bool	1	CTCTargeted *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ac\CTCTargeted_IsZTargetable_00ac7030.cpp
 00ac7050	Initialise	QuadricOptimiserInternals::CQuadric	__thiscall	void	4	CQuadric *,C3DVector *,C3DVector *,float	1	yes	accepted									
 00ac70f0	GetInverseMatrixPart	_global	__thiscall	CMatrix3x4	1	CQuadric *	1	yes	accepted									
 00ac7200	MakeOrthogonal	QuadricOptimiserInternals::COptimisedPrimitive	unknown	undefined	0		0	yes	accepted									
 00ac7300	FindTextureTangent	QuadricOptimiserInternals::COptimisedPrimitive	__thiscall	C3DVector	7	COptimisedPrimitive *,C3DVector *,C3DVector *,C3DVector *,float,float,float	1	yes	accepted									
 00ac7750	ComputeOptimalVertexPlacement	QuadricOptimiserInternals::COptimisedPrimitive	__thiscall	C3DVector	4	COptimisedPrimitive *,CQuadric *,C3DVector *,C3DVector *	1	yes	accepted									
-00ac7940	RemapIndex	CVertexPairContraction	__thiscall	void	3	CVertexPairContraction *,ulong,ulong	1	yes	accepted									
+00ac7940	RemapIndex	QuadricOptimiserInternals::CVertexPairContraction	__thiscall	void	3	CVertexPairContraction *,ulong,ulong	1	yes	accepted									
 00ac7990	HasVertex	QuadricOptimiserInternals::CVertexPairContraction	__thiscall	void	2	CList *,CComponent *	1	yes	accepted									
 00ac7a90	ContainsAllVertices	QuadricOptimiserInternals::CVertexPairContraction	unknown	undefined	0		0	yes	accepted									
 00ac7b00	CleanUp	QuadricOptimiserInternals::CVertexPairContraction	__thiscall	void	1	CVertexPairContraction *	1	yes	accepted									
 00ac7cb0	GetFaceNormal	QuadricOptimiserInternals::COptimisedPrimitive	__thiscall	C3DVector	2	COptimisedPrimitive *,COptimisedFace *	1	yes	accepted									
 00ac7e10	FindFaceTextureTangents	QuadricOptimiserInternals::COptimisedPrimitive	__thiscall	void	2	COptimisedPrimitive *,COptimisedFace *	1	yes	accepted									
 00ac7eb0	ComputeSelfContraction	QuadricOptimiserInternals::COptimisedPrimitive	__thiscall	void	2	COptimisedPrimitive *,CVertexPairContraction *	1	yes	accepted									
-00ac7fc0	Contains	CResourceIndex_00ac7fc0	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted									
+00ac7fc0	HasPairContraction	QuadricOptimiserInternals::COptimisedVertex	__thiscall	CTexture *	1	CDisplayManager *	1	yes	accepted									
 00ac7ff0	GetGroupDifference	QuadricOptimiserInternals::COptimisedVertex	unknown	undefined	0		0	yes	accepted									
 00ac8170	PaintSegment	QuadricOptimiserInternals::COptimisedPrimitive	unknown	undefined	0		0	yes	accepted									
 00ac82a0	ComputeSubContractionCost	QuadricOptimiserInternals::COptimisedPrimitive	__thiscall	float	3	COptimisedPrimitive *,CSubContraction *,C3DVector *	1	yes	accepted									
@@ -39732,8 +39732,8 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ad2450	_Rb_tree_base	std::_Rb_tree_base<node0x20_00ad2450>	unknown	undefined	0		0	yes	review-low									
 00ad24f0	_M_lower_bound	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
 00ad2530	find	std::_Rb_tree<CUnprovenKey_00ad2530,CUnprovenValue_00ad2530,CUnprovenKeyOfValue_00ad2530,std::less<CUnprovenKey_00ad2530>,std::allocator<CUnprovenValue_00ad2530> >	unknown	undefined	0		0			discovered	gapscan							
-00ad2580	find	std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long >,std::less<unsigned long >,std::allocator<unsigned long > >	unknown	undefined	0		0	yes	accepted									
-00ad25d0	find	CRetailTree_ulongkey	unknown	undefined	0		0	yes	accepted									
+00ad2580	find	std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>	unknown	undefined	0		0	yes	accepted									
+00ad25d0	find	std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>	unknown	undefined	0		0	yes	accepted									
 00ad2640	ScalarDeletingDestructor_CPairCounted_00ad2640	_unattributed	__fastcall	void	2	allocator<std::pair<unsigned_long,CCountedPointer<CFaction>_>_> *,pair<unsigned_long,CCountedPointer<CFaction>_> *	1	yes	accepted									
 00ad26d0	vector	std::vector<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>, std::allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>>>	unknown	undefined	0		0	yes	accepted									
 00ad2730	vector	std::vector	unknown	undefined	0		0	yes	accepted									
@@ -39761,7 +39761,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ad3720	operator=	std::_Rb_tree<unsigned long,unsigned long,std::_Identity<unsigned long>,std::less<unsigned long>,std::allocator<unsigned long> >	unknown	undefined	0		0	yes	accepted									
 00ad37e0	__destroy_aux<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *>	std	__fastcall	void	4	pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_> *,pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_> *,allocator<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00ad3830	DestroyRange_CountedPointer_00ad3830	_global	__fastcall	void	4	pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_> *,pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_> *,allocator<std::pair<CCharString,CCountedPointer<CEntityScriptBindingBase>_>_> *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
-00ad3900	RbTree_Clear_00ad3900	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ad\CTCCarryable_OnKill_00ad3900.cpp
+00ad3900	Clear	QuadricOptimiserInternals::CIndexList	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ad\CTCCarryable_OnKill_00ad3900.cpp
 00ad3940	IsTurningBody	CTCLook	__thiscall	bool	1	CTCLook *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ad\CTCLook_IsTurningBody_00ad3940.cpp
 00ad3960	map	std::map<unsigned long, float, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, float>>>	unknown	undefined	0		0	yes	accepted									
 00ad39a0	~CRetailTree_erase00ad14e0	CRetailTree_erase00ad14e0	unknown	undefined	0		0	yes	accepted									
@@ -39789,10 +39789,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ad48f0	__copy	std	unknown	undefined	0		0	yes	accepted									
 00ad4960	sort_heap	std	__fastcall	void	2	long *,long *	1	yes	accepted									
 00ad49c0	set	std::set<unsigned long,std::less<unsigned long>,std::allocator<unsigned long> >	unknown	undefined	0		0	yes	accepted									
-00ad4a00	~CRetailTree_erase004cf810	CRetailTree_erase004cf810	unknown	undefined	0		0	yes	accepted									
+00ad4a00	~CIndexList	QuadricOptimiserInternals::CIndexList	unknown	undefined	0		0	yes	accepted									
 00ad4a70	~CUniqueVertex	QuadricOptimiserInternals::CUniqueVertex	__thiscall	void	2	CWound *,CTCTextureDecal *	1	yes	accepted									
 00ad4c40	CUniqueVertex	QuadricOptimiserInternals::CUniqueVertex	unknown	undefined	0		0	yes	accepted									
-00ad4ca0	erase	std::_Rb_tree	unknown	undefined	0		0	yes	accepted									
+00ad4ca0	erase	std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>	unknown	undefined	0		0	yes	accepted									
 00ad4d10	_M_insert_overflow	std::vector<QuadricOptimiserInternals::COptimisedEdge, std::allocator<QuadricOptimiserInternals::COptimisedEdge>>	unknown	undefined	0		0	yes	accepted									
 00ad4e20	_M_insert_overflow	std::vector<QuadricOptimiserInternals::COptimisedVertex::CGroup,std::allocator<QuadricOptimiserInternals::COptimisedVertex::CGroup> >	unknown	undefined	0		0	yes	accepted									
 00ad4f30	~CRetailTree_erase00ad3300	CRetailTree_erase00ad3300	unknown	undefined	0		0	yes	accepted									
@@ -39821,7 +39821,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ad62e0	__uninitialized_fill_n	std	__thiscall	char *	4	vector<char,std::allocator<char>_> *,char *,uint,char *	1	yes	accepted									
 00ad6360	CopyBackward_SFlaggedTreePair1C_00ad6360	_global	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00ad6420	operator[]	std::map<unsigned long,float>	unknown	undefined	0		0	yes	accepted									
-00ad64c0	operator[]	std::map	unknown	undefined	0		0	yes	accepted									
+00ad64c0	operator[]	std::map<unsigned long, QuadricOptimiserInternals::CContractionReference, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>	unknown	undefined	0		0	yes	accepted									
 00ad6560	RbTree_Clear_00ad6560	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ad\CTCCarryable_OnKill_00ad6560.cpp
 00ad65a0	Reset	CCountedPointer_00ad5ed0	__thiscall	void	2	CCountedPointer<CIPhysicsFacesSegmentBase_const_> *,CIPhysicsFacesSegmentBase *	1	yes	accepted									
 00ad6610	multimap	std::multimap<float, CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction>>	unknown	undefined	0		0	yes	accepted									

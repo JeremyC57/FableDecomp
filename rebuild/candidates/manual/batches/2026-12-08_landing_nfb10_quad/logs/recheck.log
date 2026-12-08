@@ -1,0 +1,25 @@
+addr       parity           behav  name
+00ac6e80   MATCH            PASS   operator+=
+00ac6f50   MATCH            PASS   RemapIndex
+00ac7940   MATCH            PASS   RemapIndex
+00ac7fc0   RELOCATION_MATCH PASS   HasPairContraction
+00aca450   RELOCATION_MATCH PASS   UpdatePairContractions
+00ad1fc0   RELOCATION_MATCH PASS   operator=
+00ad25d0   MATCH            PASS   find
+00ad3900   RELOCATION_MATCH PASS   Clear
+00ad4a00   RELOCATION_MATCH PASS   ~CIndexList
+00ad4ca0   RELOCATION_MATCH PASS   erase
+00ad64c0   RELOCATION_MATCH PASS   operator[]
+
+WINS: 11
+  00ac6e80 MATCH QuadricOptimiserInternals::CQuadric::??YCQuadric@QuadricOptimiserInternals@@QAEXABV01@@Z
+  00ac6f50 MATCH QuadricOptimiserInternals::COptimisedFace::?RemapIndex@COptimisedFace@QuadricOptimiserInternals@@QAEXKK@Z
+  00ac7940 MATCH QuadricOptimiserInternals::CVertexPairContraction::?RemapIndex@CVertexPairContraction@QuadricOptimiserInternals@@QAEXKK@Z
+  00ac7fc0 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedVertex::?HasPairContraction@COptimisedVertex@QuadricOptimiserInternals@@QBE_NK@Z
+  00aca450 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedVertex::?UpdatePairContractions@COptimisedVertex@QuadricOptimiserInternals@@QAEXKAAVCOptimisedPrimitive@2@@Z
+  00ad1fc0 RELOCATION_MATCH QuadricOptimiserInternals::CContractionReference::??4CContractionReference@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z
+  00ad25d0 MATCH std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>::?find@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QBE?AU?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Const_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@2@ABK@Z
+  00ad3900 RELOCATION_MATCH QuadricOptimiserInternals::CIndexList::?Clear@CIndexList@QuadricOptimiserInternals@@QAEXXZ
+  00ad4a00 RELOCATION_MATCH QuadricOptimiserInternals::CIndexList::??1CIndexList@QuadricOptimiserInternals@@QAE@XZ
+  00ad4ca0 RELOCATION_MATCH std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>::?erase@?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Nonconst_traits@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@2@@Z
+  00ad64c0 RELOCATION_MATCH std::map<unsigned long, QuadricOptimiserInternals::CContractionReference, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>::??A?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEAAVCContractionReference@QuadricOptimiserInternals@@ABK@Z

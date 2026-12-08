@@ -9194,6 +9194,7 @@ address	set	witnessed_by_other_row	symbol
 012da140	egod	y	??_7?$CSpawnedFunc@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@6B@
 012da390	egod	y	??_7?$CEntityScriptBinding@VCQ_OpeningGraveyardSecretPassageScript@NScript@@@@6B@
 012da494	egod	y	??_7CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@
+012dac78	egod	y	??_7?$CSpawnedFunc1@VCQ_OpeningGraveyardSecretPassageScript@NScript@@VCScriptThing@@@@6B@
 012daf78	egod	y	??_7CQ_OrchardFarmRaidScript@NScript@@6B@
 012db13c	egod	y	??_7?$CSpawnedFunc@VCQ_OrchardFarmRaidScript@NScript@@@@6B@
 012db2bc	egod	y	??_7?$CEntityScriptBinding@VCQ_OrchardFarmRaidScript@NScript@@@@6B@

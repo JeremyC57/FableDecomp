@@ -1970,3 +1970,10 @@ unused). ~MovieBase 0x006E7B80 copy debt extended on T3 nf340 after an object-le
 register colouring only) goes to the escalation agent (FABLE_QUEUE). 0x00502E90 CWorldMap::PopulateRegionWithVillagers (13,622 B) is parked for a
 fresh run from FableWin.pdb's locals (its old draft's `listCreatures` contradicts Ego_d). 0x00F3C990 is CTriangleStripifier2::FillInPolygons
 (FableWin 0x03321ED0; NAME_FIXES), already a body inside the landed whole-TU 0x00F3E120 file; its retail frame (`and esp,-8`) is unexplained.
+2026-12-08 A: landed NFB10 (batches/2026-12-08_landing_nfb10_quad README, 13 rows, your acctB_b12ab8 lines). Every symbol your 0x00ACCBF0 binds
+into A's rows is now its target's own self: 0x00AC7FC0 HasPairContraction, 0x00AD4A00 ~CIndexList, 0x00AD3900 CIndexList::Clear, 0x00AC6F50 /
+0x00AC7940 RemapIndex, 0x00AD64C0 map operator[] (4-arg STLport), 0x00AD25D0 const find, 0x00AD4CA0 tree erase(iterator), 0x00ACA450 off
+X_00aca450. 0x00AD2580 is NOT a fold: it is the map<ul,CCR> tree's non-const find (your spelling), 0x00AD25D0 the const one; no fold_list line.
+0x00AC6E80 / 0x00AC6F50 now sit on engine/QuadricOptimiserTypes.h under the spellings your same-TU copies define (R-NFB10-1: Option S or drop the
+copies is your row; re-land 0x00ACCBF0 when ready). 0x00645CE9: `optimize("y", off)` removed, RELOCATION_MATCH under optimize("s", on) alone.
+Still waiting on your answer to R60-1 (bq409, one define in your 0x00409730) and R60-2 (invpc, binding of your 0x00590F0B).

@@ -1,33 +1,37 @@
-// CRetailTree_erase004cf810::~CRetailTree_erase004cf810() -- std::map/set destructor: erase all nodes through 0x004CF810, reset the head, free it
+// QuadricOptimiserInternals::CIndexList::~CIndexList() -- the compiler-generated destructor: the Indices set<unsigned long> is cleared (out-of-line _M_erase of the root, header reset) and its header node freed
+// Leaf: ??1CIndexList@QuadricOptimiserInternals@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD4A00, oracle length 66 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
-// erase @ 0x004CF810 (a __fastcall member taking the root, head->parent) frees them, then the
-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
-// distinguishes the instantiations, so the class is named by it. One of 108 bodies.
-extern "C" void __cdecl free(void* block);
+// Name: FableWin.pdb 0x034C00E0 ??1CIndexList@QuadricOptimiserInternals@@QAE@XZ (one PDB: Ego_r has no out-of-line copy); was the
+//   made-up ??1CRetailTree_erase004cf810@@QAE@XZ (account B's acctB_b12ab8 request, NFB10 run quad). Only caller:
+//   PerformSubContraction 0x00ACCBF0 (0x00ACD0D1, FableWin 0x034CA392 destroys the local facelist there).
+// Callees: _Rb_tree<unsigned long, unsigned long, _Identity, less, allocator>::_M_erase 0x004CF810, free 0x00BFEA14.
+// Model: the shared engine/QuadricOptimiserTypes.h CIndexList (Ego_r.pdb: one member, set<unsigned long> Indices) keeps its implicit
+//   destructor (none is user-declared in the PDB type records); the emission helper below destroys a CIndexList by its qualified
+//   destructor name, which makes VC7.1 emit the out-of-line implicit ??1 COMDAT (landed precedent 0x006F2FD0).
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_ERASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_QUADRIC_CUNIQUEVERTEX
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDVERTEX_GROUPS
+#define FABLE_RETAIL_QUADRIC_COPTIMISEDFACE
+#define FABLE_RETAIL_QUADRIC_CVERTEXPAIRCONTRACTION
+#define FABLE_RETAIL_QUADRIC_PERFORMSUBCONTRACTION
+#include <new>
+#include "stlport/fable_map.h"
+#include "engine/CArray.h"
+#include "engine/CCountedPointer.h"
+#include "engine/C3DVector.h"
+#include "engine/QuadricOptimiserTypes.h"
 
-struct CRetailTree_erase004cf810 {
-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
-    node* head;
-    unsigned long size;
-    void Erase(node* root);                // 0x004CF810
-    ~CRetailTree_erase004cf810();
-};
+namespace QuadricOptimiserInternals {
 
-CRetailTree_erase004cf810::~CRetailTree_erase004cf810()
+// Emission helper (not a retail function): forces the out-of-line implicit ~CIndexList.
+void DestroyIndexList(CIndexList* list)
 {
-    if (size) {
-        Erase(head->parent);
-        head->left = head;
-        head->parent = 0;
-        head->right = head;
-        size = 0;
-    }
-    if (head)
-        free(head);
+    list->CIndexList::~CIndexList();
+}
+
 }

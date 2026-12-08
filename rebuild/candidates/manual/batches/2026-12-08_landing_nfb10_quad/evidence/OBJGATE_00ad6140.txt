@@ -1,0 +1,6 @@
+# Object gate for the new binding ??4?$_Rb_tree@K... (map<ul,CCR> tree operator=) -> 00ad6140 (witness 00aca450)
+# HEAD source rebuild/src/compiled/00/ad/stdmap_operator_00ad6140.cpp, catalog flags (default /O2 /Oy /W3), VC7.1 RTM; pk_all on that object:
+# worktree table: 7 NOADDR. With the run's three adds (--addrs): 6 NOADDR + 1 SELF = the tree operator= COMDAT (178 bytes) now resolves only to the row's own address.
+SELF	SELF	-	-	pickany	178	-	n	n	??4?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+# That COMDAT is byte- and relocation-identical to the object's leaf map::operator= COMDAT (both 0xB2 bytes; relocs +35 _M_erase, +101 _M_copy), which grades RELOCATION_MATCH at 0x00AD6140 (self_symbols): so the copy equals retail; no NEQ is introduced.
+# R499-2 (defcheck: callee bound at an agree_pdb address with a spelling other than its self): 0x00AD6140 is split_fixable before and after the three runs (tracker rec.json), so the check does not apply; the witness stage counts the pair under ('same_witness', 'split_fixable'). NAME_FIXES.tsv carries the self respell that would make it agree.
