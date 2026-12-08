@@ -1,32 +1,9 @@
-// CVtable_012b46b8::~CVtable_012b46b8() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out of line, inlined empty CBase_012b1ab0 destructor
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2D030, oracle length 73 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b46b8::`vftable' ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call PKCTRRedblackTree::~PKCTRRedblackTree ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b1ab0::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
-// destructor: installs this class's vtable (0x012B46B8), destroys the member at +0x8 through
-// its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
-// stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
-// One of 42 bodies of this shape.
-class PKCTRRedblackTree { public:   // libpk red-black tree (".\PKCTRRedblackTree.cpp", vtable 0x012B2F0C)
-    void* m_data;
-    ~PKCTRRedblackTree();                             // 0x00C19250
-};
-
-struct CBase_012b1ab0 {
-    virtual void v00();
-    ~CBase_012b1ab0() { }
-};
-
-struct CVtable_012b46b8 : CBase_012b1ab0 {
-    unsigned char _pad[0x4];
-    PKCTRRedblackTree m_member;                       // +0x8
-    virtual void v00();
-    ~CVtable_012b46b8();
-};
-
-CVtable_012b46b8::~CVtable_012b46b8()
-{
-}
+// CEventContainer::~CEventContainer() -- own vtable 0x012B46B8, the PKCTRRedblackTree member (+0x8) out of line, then the list base
+// Leaf: ??1CEventContainer@@UAE@XZ
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2D030.
+// Identity (agentNFB12 2026-12-08, run pkdtor, for acctB_b12b16): unwind funclet 0x012139EB (state 2) calls it; vtable 0x012B46B8 (??_7CEventContainer@@6B@) slot 4 is the deleting dtor 0x00C2D080 calling it. libpk: no PDB set covers it (checked Ego_r, FableWin,
+//   Ego_d); the names follow the shared libpk/CEventScript.h classes and the bound vtables. Was (no Leaf line; self ??1CVtable_012b46b8@@QAE@XZ).
+// TU: a pick-any COMDAT of the translation unit of 0x00C2CBD0 CEventScript::CEventScript, included below with no code of its own
+//   (the nf251 0x00B2AB10 / 0x00BBBBA0 thin-row pattern).
+#include "../src/compiled/00/c2/CEventScript_CEventScript_00c2cbd0.cpp"

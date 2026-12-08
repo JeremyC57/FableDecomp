@@ -44158,7 +44158,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c14770	SetMemberConst_00c14770	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c14770.cpp
 00c14780	ScalarDeletingDestructor	CVtable_012b27e0	unknown	undefined	0		0			discovered	gapscan							
 00c147b0	ScalarDeletingDestructor	CVtable_012b2828	unknown	undefined	0		0			discovered	gapscan							
-00c147d0	SetMemberConst_00c147d0	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c147d0.cpp
+00c147d0	~CFlagOverride	CFlagOverride	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CBase_CBase_00c147d0.cpp
 00c147f0	sub_00c147f0	_global	unknown	undefined	0		0			discovered	gapscan							
 00c14800	sub_00c14800	_global	unknown	undefined	0		0			discovered	gapscan							
 00c14810	sub_00c14810	_global	unknown	undefined	0		0			discovered	gapscan							
@@ -45406,7 +45406,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c2c670	ApplyTo	CFlagOverride	unknown	undefined	0		0	yes	accepted									
 00c2c6b0	CFlagOverride	CFlagOverride	__thiscall	void	1	CQ_GuildTrainingPreMeleeScript *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\Init_Init_00c2c6b0.cpp
 00c2c6e0	`scalar deleting destructor'	CVtable_012b4630	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2c6e0.cpp
-00c2c700	SetMemberConst_00c2c700	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2c700.cpp
+00c2c700	~CScriptRoot	CScriptRoot	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2c700.cpp
 00c2c710	ScalarDeletingDestructor	CVtable_012b463c	unknown	undefined	0		0			discovered	gapscan							
 00c2c730	sub_00c2c730	_global	unknown	undefined	0		0			discovered	gapscan							
 00c2c740	sub_00c2c740	_unattributed	unknown	undefined	0		0			discovered	gapscan							
@@ -45424,7 +45424,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c2cd40	SetMemberConst_00c2cd40	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2cd40.cpp
 00c2cd50	`scalar deleting destructor'	CVtable_012b4664	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cd50.cpp
 00c2cd70	ScalarDeletingDestructor	CVtable_012b465c	unknown	undefined	0		0			discovered	gapscan							
-00c2cd90	SetMemberConst_00c2cd90	_global	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2cd90.cpp
+00c2cd90	~PKCTRList	PKCTRList<CEvent>	__thiscall	undefined	1	CBase *	0	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CBase_CBase_00c2cd90.cpp
 00c2cdc0	TransferAllFrom_CItemCollectionOwner_00c2cdc0	_unattributed	unknown	undefined	0		0	yes	accepted									
 00c2ce30	sub_00c2ce30	_global	unknown	undefined	0		0			discovered	gapscan							
 00c2ce50	sub_00c2ce50	_global	unknown	undefined	0		0			discovered	gapscan							
@@ -45432,9 +45432,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c2cf10	PKCTRList_KeyErrorHandler_00c2cf10	_global	unknown	undefined	0		0	yes	accepted									
 00c2cfc0	`scalar deleting destructor'	CVtable_012b4670	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2cfc0.cpp
 00c2cfe0	CVtable_012b46b8	CVtable_012b46b8	__thiscall	undefined	2	CActionParamString *,CWideString *	0	yes	accepted									
-00c2d030	~CVtable_012b46b8	CVtable_012b46b8	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
-00c2d080	`scalar deleting destructor'	CVtable_012b46b8	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080.cpp
-00c2d0a0	`scalar deleting destructor'	CVtable_012b46fc	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0.cpp
+00c2d030	~CEventContainer	CEventContainer	__thiscall	void	1	CActionParamCCountedPointer<NUISystem::CComponent> *	1	yes	accepted									
+00c2d080	`scalar deleting destructor'	CEventContainer	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080.cpp
+00c2d0a0	`scalar deleting destructor'	CEventScript	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0.cpp
 00c2d0c0	CDateAndTime	CDateAndTime	__thiscall	undefined	8	CDateAndTime *,long,ulong,ulong,ulong,ulong,ulong,ulong	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CDateAndTime_CDateAndTime_00c2d0c0.cpp
 00c2d0f0	GetMember_dword0x0_00c2d0f0	_global	__thiscall	EInputKey	1	CInputEvent *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c2\CInputEvent_GetKey_00c2d0f0.cpp
 00c2d100	PickDelay	CRandomDelay_00c2d100	__thiscall	void	1	CTCLook *	1	yes	accepted									

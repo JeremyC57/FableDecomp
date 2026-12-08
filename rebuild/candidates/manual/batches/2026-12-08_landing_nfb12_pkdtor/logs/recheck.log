@@ -1,0 +1,34 @@
+addr       parity           behav  name
+00c147d0   RELOCATION_MATCH PASS   ~CFlagOverride
+00c2c700   RELOCATION_MATCH PASS   ~CScriptRoot
+00c2cc60   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c2cc60   WARN SHARED_HEADER_AVAILABLE CEventScript (libpk/CEventScript.h)
+00c2cc60   WARN RELOC_NAME: ?HandleEvent@CEventScript@@QAEXPAUCEvent@@@Z -> 00c2c8f0 labelled '_global::Combat_HandleBlockParryEvent'
+00c2cc60   RELOCATION_MATCH PASS   ~CEventScript
+00c2cd90   RELOCATION_MATCH PASS   ~PKCTRList
+00c2d030   RELOCATION_MATCH PASS   ~CEventContainer
+00c2d080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2d0a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 7
+  00c147d0 RELOCATION_MATCH CFlagOverride::??1CFlagOverride@@UAE@XZ
+  00c2c700 RELOCATION_MATCH CScriptRoot::??1CScriptRoot@@UAE@XZ
+  00c2cc60 RELOCATION_MATCH CEventScript::??1CEventScript@@UAE@XZ
+  00c2cd90 RELOCATION_MATCH PKCTRList<CEvent>::??1?$PKCTRList@UCEvent@@@@UAE@XZ
+  00c2d030 RELOCATION_MATCH CEventContainer::??1CEventContainer@@UAE@XZ
+  00c2d080 RELOCATION_MATCH CEventContainer::??_GCEventContainer@@UAEPAXI@Z
+  00c2d0a0 RELOCATION_MATCH CEventScript::??_GCEventScript@@UAEPAXI@Z
+# ---- includers of the landed files
+addr       parity           behav  name
+01213a0b   RELOCATION_MATCH PASS   Unwind@01213a0b
+01213a13   RELOCATION_MATCH PASS   Unwind@01213a13
+01213a1e   RELOCATION_MATCH PASS   Unwind@01213a1e
+01213a29   RELOCATION_MATCH PASS   Unwind@01213a29
+01213aa0   RELOCATION_MATCH PASS   Unwind@01213aa0
+
+WINS: 5
+  01213a0b RELOCATION_MATCH _global::Unwind@01213a0b
+  01213a13 RELOCATION_MATCH _global::Unwind@01213a13
+  01213a1e RELOCATION_MATCH _global::Unwind@01213a1e
+  01213a29 RELOCATION_MATCH _global::Unwind@01213a29
+  01213aa0 RELOCATION_MATCH _global::Unwind@01213aa0

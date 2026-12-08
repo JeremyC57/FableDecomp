@@ -55466,16 +55466,18 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2d080'
-        Module = 'CVtable_012b46b8'
+        Module = 'CEventContainer'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d080_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2d080_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00c2d0a0'
-        Module = 'CVtable_012b46fc'
+        Module = 'CEventScript'
         Source = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0.cpp'
         TestSource = '00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2d0a0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c2d0a0_TEST PASS'
     }
     [pscustomobject]@{
@@ -121368,9 +121370,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c147d0'
-        Module = '_global'
+        Module = 'CFlagOverride'
         Source = '00/c1/CBase_CBase_00c147d0.cpp'
         TestSource = '00/c1/CBase_CBase_00c147d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c147d0'
     }
     [pscustomobject]@{
@@ -121872,9 +121875,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2c700'
-        Module = '_global'
+        Module = 'CScriptRoot'
         Source = '00/c2/CBase_CBase_00c2c700.cpp'
         TestSource = '00/c2/CBase_CBase_00c2c700_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2c700'
     }
     [pscustomobject]@{
@@ -121886,9 +121890,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2cd90'
-        Module = '_global'
+        Module = 'PKCTRList<CEvent>'
         Source = '00/c2/CBase_CBase_00c2cd90.cpp'
         TestSource = '00/c2/CBase_CBase_00c2cd90_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'PASS_00c2cd90'
     }
     [pscustomobject]@{
@@ -157276,7 +157281,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c2d030'
-        Module = 'CVtable_012b46b8'
+        Module = 'CEventContainer'
         Source = '00/c2/CVtable012b46b8_CVtable012b46b8_00c2d030.cpp'
         TestSource = '00/c2/CVtable012b46b8_CVtable012b46b8_00c2d030_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /EHsc'

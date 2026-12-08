@@ -223,7 +223,6 @@ T1	signature	CParticleSystem	2	2	engine/CParticleSystem.h	00af5330 00af59a0
 T1	signature	CQ_AmbushTradersScript	2	2	engine/CQ_AmbushTradersScript.h	00f07b80 00f09950
 T1	signature	CQ_BountyHuntScript	2	2	engine/CQ_BountyHuntScript.h	00d16920 00d16d00
 T1	signature	CScriptedMapBrush	2	2	engine/CScriptedMapBrush.h	0082e910 0082e9c0
-T1	signature	CSymbolMap	2	2	engine/CSymbolMap.h	006fd040 009e55a0
 T1	signature	CTCEnemy	2	1	engine/CTCEnemy.h	0076cc00 0076d1b0
 T1	signature	CTCInventoryMap	2	2	engine/CTCInventoryMap.h	005fb140 01257a9c
 T1	signature	CTCVillage	2	2	engine/CTCVillage.h	00658716 00659efc
@@ -286,6 +285,7 @@ T1	signature	CRedefinerList	1	1		00556980
 T1	signature	CShaderRenderManager	1	1	engine/CShaderRenderManager.h	0098b860
 T1	signature	CSnapToPoint	1	1		0056e330
 T1	signature	CSpellContainerList	1	1		012475a0
+T1	signature	CSymbolMap	1	1	engine/CSymbolMap.h	009e55a0
 T1	signature	CTCAISummon	1	1	engine/CTCAISummon.h	007fdeb0
 T1	signature	CTCFireheartMinigame	1	1	engine/CTCFireheartMinigame.h	007e79c0
 T1	signature	CTCHero	1	1	engine/CTCHero.h	006c9fa0

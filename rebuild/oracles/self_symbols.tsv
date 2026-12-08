@@ -23371,7 +23371,7 @@ address	symbol	status	leaf_given
 00c2ce60	?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z	RELOCATION_MATCH	PKCTRList_KeyErrorHandler_00c2ce60
 00c2cf10	?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z	RELOCATION_MATCH	PKCTRList_KeyErrorHandler_00c2cf10
 00c2cfe0	??0CVtable_012b46b8@@QAE@PAX@Z	RELOCATION_MATCH	??0CVtable_012b46b8@
-00c2d030	??1CVtable_012b46b8@@QAE@XZ	RELOCATION_MATCH	??1CVtable_012b46b8@
+00c2d030	??1CEventContainer@@UAE@XZ	RELOCATION_MATCH	??1CEventContainer@@UAE@XZ
 00c2d0c0	?Init@T@@QAEPAU1@HH@Z	MATCH	??0CDateAndTime@
 00c2d100	?PickDelay@CRandomDelay_00c2d100@@QAEJM@Z	RELOCATION_MATCH	PickDelay
 00c2d160	?StartIdleInstances@CInstanceManager@@QAE_NXZ	RELOCATION_MATCH	StartIdleInstances
@@ -29639,3 +29639,9 @@ address	symbol	status	leaf_given
 006fd330	??_GCManager@NAnimationEvents@@QAEPAXI@Z	RELOCATION_MATCH	??_GCManager@NAnimationEvents@@QAEPAXI@Z
 006fd400	?DeleteData@?$CCountedPointer@VCManager@NAnimationEvents@@@@SIXPAX@Z	RELOCATION_MATCH	?DeleteData@?$CCountedPointer@VCManager@NAnimationEvents@@@@SIXPAX@Z
 00af2160	??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z	RELOCATION_MATCH	??_ECParticleDataBank@NParticleEngine@@WBGE@AEPAXI@Z
+00c147d0	??1CFlagOverride@@UAE@XZ	RELOCATION_MATCH	??1CFlagOverride@@UAE@XZ
+00c2c700	??1CScriptRoot@@UAE@XZ	RELOCATION_MATCH	??1CScriptRoot@@UAE@XZ
+00c2cc60	??1CEventScript@@UAE@XZ	RELOCATION_MATCH	??1CEventScript@@UAE@XZ
+00c2cd90	??1?$PKCTRList@UCEvent@@@@UAE@XZ	RELOCATION_MATCH	??1?$PKCTRList@UCEvent@@@@UAE@XZ
+00c2d080	??_GCEventContainer@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventContainer@@UAEPAXI@Z
+00c2d0a0	??_GCEventScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEventScript@@UAEPAXI@Z
