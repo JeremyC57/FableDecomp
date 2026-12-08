@@ -1,0 +1,10 @@
+address	class	verdict	reason	headers
+00eea240	NScript::CExpression_FollowScript	HELD	inline split: retail expands ~CScriptGameResourceObjectScriptedThingBase + ~CScriptThing only at the follow-arm exit and calls ~CScriptThing 0x004AA840 at the o...	none
+00986830	CAIStateGroup_OpinionReactionRoot	HELD	best held/00986830_best.cpp: 730 v 733 B, one residue: retail reloads the creature from PBrain after the GetTC LowerBound call (mov ebx,[ebx+0x18]; ebx = PBrain...	none
+0062d190	CWorld	HELD	493 v 492, one register: retail loads the console flag 0x01375751 with `mov al,ds:` / eax for the AddMode mode (sbb/and 0xc/add 0x22), ours dl/edx (1 byte longe...	engine/NGlobalConsole.h (overlay, outside the set: HEADER_REQUESTS)
+0052ad00	CThingMarker	HELD	not attempted this round; the earlier hold stands (needs the full CThing virtual model in CThing.h, a virtual-ness change: RULINGS_NEEDED, plus a regrade of 0x0083D460)	none
+00d720e0	NScript::CQ_HangingTreeGoodScript::CHTG_Audience	HELD	re-held unchanged: needs the 0x00D72160 CHTG_Audience ctor ported onto CQ_HangingTreeGoodScript.h first (a separate port row); not attempted this round	none
+0062b8e0	CWorld	HELD	re-held unchanged: grades only on the 0x004379A0 port (respell ?Run@T@@QAEXXZ to ?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ, /GS); the optional port was not run...	none
+00e200b0	NScript::CQR_EscortTraderScript	HELD	not attempted this round; the earlier hold stands (T1B2/T1B1 held record: per-exit ~CScriptThing inline split, the same mechanism as 00eea240)	none
+0062cbb0	CWorld	HELD	671 v 673, one register: retail keeps the PhysicsTC pointer for the ResetPosition vcall (+0x7C) in esi and copies it to ecx after the argument push (`mov esi,[e...	none
+00985a60	CAIStateGroup_OpinionReactionRoot	HELD	752 v 752 length, 92 differing lines (register colouring + block order): retail keeps no zero register through the wives loop (`test eax,eax`, state in [esp+1Ch...	none

@@ -1,0 +1,1 @@
+013b83c4	GDummyBool	Ego_d carved ?GDummyBool@@3_NA (one PDB); address by layout: GDummyInt1 013b83b8 / GDummyInt2 013b83bc (landed), GDummyInt3 013b83c0, then the bool; 013b83c5 is the other candidate (row 0062cbb0, held)

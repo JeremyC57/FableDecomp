@@ -1,0 +1,2 @@
+header	request	rows
+engine/NGlobalConsole.h	FABLE_RETAIL_NGLOBALCONSOLE_USEPCPROJECTILEWEAPONTHIRDPERSONAIMINGMODE	add-only declaration namespace NGlobalConsole { extern bool GUsePCProjectileWeaponThirdPersonAimingMode; } (0x01375751, one PDB: Ego_d carved)	0062d190 (held; needed only if it is reopened)	held/NGlobalConsole.h.overlay

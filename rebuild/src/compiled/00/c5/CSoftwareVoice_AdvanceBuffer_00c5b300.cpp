@@ -1,26 +1,26 @@
-// CSoftwareVoice::AdvanceBuffer(CAudioSound* sound) -- once the source ring (+0xB4) has drained, move the voice on to the sound's next buffer: a single-buffer sound (+0x78) restarts when looping or stops the voice; a queued sound re-feeds a looping streamed slot, else dequeues the tail slot, reports the queue, and hands the voice the new slot at its due time, or clears the ring and the buffer when nothing is left
-// Leaf: ?AdvanceBuffer@CSoftwareVoice@@QAEXPAVCAudioObject@@@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5B300, 307 bytes, thiscall `ret 4`.
-// Identity (descriptive method name; GameCODA / libpk have no PDB or RTTI): called twice (0x00C5BA05, 0x00C5BC32) by slot 9
-//   of the CSoftwareVoice vtable 0x012B5C60 (0x00C5B7C0) with that slot's sound argument. The voice layout is the landed
-//   CSoftwareVoice::StartSound 0x00C5B250 / SetBuffer 0x00C5A2E0 model (+0x0C buffer, +0x10 64-bit clock, ring +0xB4 with
-//   data +0xB8 and queued frames +0xD0); the sound is the landed CAudioSound (flags +0x10 bit 8 loop, CircularQueue
-//   +0x54, single buffer +0x78) of CCodaVoice::Play 0x00C59720 / CAudioSource::BeginSound 0x00C59BC0.
-// Callees: CSalSwBuffer::Release 0x00C5CE40 (zeroes +4..+0x1C; NF99 q11406: was the stand-in CAudioRingBuffer::Clear), CSoundBuffer::GetDesc
-//   0x00C3C4A0, CircularQueue::DequeueNext 0x00C44320, CAudioObject::ReportQueueInfo 0x00C432F0, CircularQueue::
-//   GetCurrentEntry 0x00C35D10 (the second read only; the first is the inline capacity-checked read as in BeginSound),
-//   virtual slot 18 (+0x48) SetBuffer.
-// Shape: the loop bit is the byte `& 1` argument of CCodaVoice::Play (`shr ; and 0FFFFFF01h`); the ring test is an inline
-//   accessor (`lea ecx,[esi+0B4h]` before its second data test); the queue's IsEmpty is the CAudioObject::Update inline.
-//   CAudioSound (the voice rows' parameter spelling) and CAudioObject (the object's own rows, 0x00C43xxx) are one libpk
-//   object; ReportQueueInfo keeps its bound CAudioObject spelling through a cast, as StartSound casts to CAudioSource.
-// Ring (NF99, q11406): the ring at +0xB4 is GameCODA's CSalSwBuffer (engine/CSalSwBuffer.h; was a local CAudioRingBuffer model):
-//   the two data tests are the SDK inlines IsCreated() (m_pvBuffer != 0) and IsEmpty() (IsCreated() && m_nValid == 0; CODAApiDbg
-//   SalSwBaseVoice.obj out-of-line copy), the clear is ?Release@CSalSwBuffer@@QAEXXZ (CodeView, public non-virtual).
+// CSalSwBaseVoice::SetNextPlayBuffer(CCodaSource* pSource) -- once the play buffer (+0xB4) has drained, move the voice on to the source's
+//   next buffer: a single-buffer source (+0x78) restarts when looping or releases the play buffer; a queued source re-feeds a looping
+//   streamed slot, else advances the queue, reports it, and hands the voice the new slot at its due time, or releases the play buffer
+// Leaf: ?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5B300, thiscall, `ret 4`; called twice (0x00C5BA05, 0x00C5BC32) by B's 0x00C5B7C0 (Update).
+// Name: GameCODA 2.10 SDK symbol (CODAApi.lib Release SalSwBaseVoice.obj, private; SDK Update calls it). One source: descriptive_names
+//   basis one-source:gamecoda-sdk. Was the stand-in CSoftwareVoice::AdvanceBuffer (NFB4 voice0, 2026-12-08, ruling R-NFB2-1 check).
+// Model: `this` is engine/CSalSwBaseVoice.h (existing opt-ins; FABLE_RETAIL_CSALSW3D_CALCPARAMS declares CSalSwBuffer::Release, as in the landed row): m_pcBuffer +0x0C, m_rtBufferPlay +0x10, m_PlayBuffer +0xB4 (CSalSwBuffer:
+//   the two data tests are its SDK inlines IsCreated / IsEmpty, the clear is ?Release@CSalSwBuffer@@QAEXXZ 0x00C5CE40), and slot 18
+//   (+0x48) is the virtual SetPlayBuffer.
+// Callees kept on today's landed spellings (voice0: no alias line, no table change until the SalSw respell wave lands): the source is
+//   the landed stand-in CAudioObject (+0x10 flags, CircularQueue +0x54, single buffer +0x78; ReportQueueInfo 0x00C432F0), its queue the
+//   stand-in CircularQueue (DequeueNext 0x00C44320, GetCurrentEntry 0x00C35D10) and the buffer the stand-in CSoundBuffer (GetDesc
+//   0x00C3C4A0). These declarations are copied unchanged from the landed row 0x00C5B300 (CSoftwareVoice_AdvanceBuffer_00c5b300.cpp);
+//   they respell to the SDK spellings (CCodaSource / CCodaBufferQueue / CSalBuffer) with the wave (CLOSURE.tsv).
 #define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
 #define FABLE_RETAIL_CSALSW3D_CALCPARAMS
 #define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
-#include "engine/CSalSwBuffer.h"
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#include "engine/CSalSwBaseVoice.h"
+
 class CSoundBuffer;
 struct SBufferDesc {
     unsigned long  m_state;                             // +0x00
@@ -35,8 +35,7 @@ class CSoundBuffer {
 public:
     const SBufferDesc* GetDesc() const;                 // 0x00C3C4A0
 };
-
-class CircularQueue {                                   // the sound's buffer queue (+0x54)
+class CircularQueue {                                   // the source's buffer queue (+0x54)
 public:
     CSoundBuffer**    m_items;                          // +0x00
     unsigned __int64* m_times;                          // +0x04
@@ -49,8 +48,7 @@ public:
     unsigned long DequeueNext();                        // 0x00C44320
     CSoundBuffer* GetCurrentEntry() const;              // 0x00C35D10
 };
-
-class CAudioObject {                                    // the libpk audio object (vtable 0x012B5A88; the voice rows' CAudioSound)
+class CAudioObject {                                    // landed stand-in of CCodaSource
 public:
     unsigned char  _pad00[0x10];
     unsigned long  m_flags;                             // +0x10 (bit 8: loop)
@@ -61,51 +59,35 @@ public:
     void ReportQueueInfo();                             // 0x00C432F0
 };
 
-#pragma pack(push, 4)                                   // the 64-bit clock sits at +0x10 (4-byte packing)
-class CSoftwareVoice {                                  // vtable 0x012B5C60
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void SetBuffer(CSoundBuffer* buffer, unsigned char loop);   // slot 18 (+0x48): 0x00C5A2E0
-    unsigned char    _pad04[8];
-    CSoundBuffer*    m_pBuffer;                         // +0x0c
-    __int64          m_clock;                           // +0x10
-    unsigned char    _pad18[0xb4 - 0x18];
-    CSalSwBuffer     m_ring;                            // +0xb4
-    void AdvanceBuffer(CAudioObject* sound);
-};
-#pragma pack(pop)
-
-void CSoftwareVoice::AdvanceBuffer(CAudioObject* sound)
+void CSalSwBaseVoice::SetNextPlayBuffer(CCodaSource* pSource)
 {
-    if (!m_ring.IsCreated())
+    CAudioObject* sound = reinterpret_cast<CAudioObject*>(pSource);
+    if (!m_PlayBuffer.IsCreated())
         return;
-    if (!m_ring.IsEmpty())
+    if (!m_PlayBuffer.IsEmpty())
         return;
     if (sound->m_pBuffer != 0) {
         if (sound->IsLooping()) {
-            SetBuffer(sound->m_pBuffer, 1);
+            SetPlayBuffer(*reinterpret_cast<const CSalBuffer*>(sound->m_pBuffer), 1);
             return;
         }
-        m_ring.Release();
-        m_pBuffer = 0;
+        m_PlayBuffer.Release();
+        m_pcBuffer = 0;
         return;
     }
     CircularQueue& queue = sound->m_queue;
     CSoundBuffer* entry = queue.m_capacity ? queue.m_items[queue.m_tail] : 0;
     if (sound->IsLooping() && entry->GetDesc()->m_prefetchBytes != 0) {
-        SetBuffer(entry, (sound->m_flags >> 8) & 1);
+        SetPlayBuffer(*reinterpret_cast<const CSalBuffer*>(entry), (sound->m_flags >> 8) & 1);
         return;
     }
     queue.DequeueNext();
     sound->ReportQueueInfo();
     if (!queue.IsEmpty() && queue.m_items[queue.m_tail] != 0 && (queue.m_tail != 0 || sound->IsLooping())) {
-        m_clock = queue.m_times[queue.m_tail];
-        SetBuffer(queue.GetCurrentEntry(), (sound->m_flags >> 8) & 1);
+        m_rtBufferPlay = queue.m_times[queue.m_tail];
+        SetPlayBuffer(*reinterpret_cast<const CSalBuffer*>(queue.GetCurrentEntry()), (sound->m_flags >> 8) & 1);
         return;
     }
-    m_ring.Release();
-    m_pBuffer = 0;
+    m_PlayBuffer.Release();
+    m_pcBuffer = 0;
 }

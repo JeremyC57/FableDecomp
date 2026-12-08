@@ -1,0 +1,12 @@
+addr       parity           behav  name
+00c5cf00   MATCH            PASS   CommitWrite
+00c5cf20   MATCH            PASS   CommitRead
+00c5cfd0   MATCH            PASS   ClearChannel
+00c5cea0   MATCH            PASS   Flush
+
+WINS: 4
+  00c5cf00 MATCH CAudioRingBuffer::?CommitWrite@CAudioRingBuffer@@
+  00c5cf20 MATCH CAudioRingBuffer::?CommitRead@CAudioRingBuffer@@
+  00c5cfd0 MATCH CAudioRingBuffer::?ClearChannel@CAudioRingBuffer@@
+  00c5cea0 MATCH CAudioRingBuffer::?Flush@CAudioRingBuffer@@QAEXXZ
+EXIT 0

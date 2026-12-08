@@ -24197,7 +24197,7 @@ address	symbol	status	leaf_given
 00c5a480	?UpdateEnvelope@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z	RELOCATION_MATCH	?UpdateEnvelope@CCodaVoice@@
 00c5a6b0	?StoreConstant_00c5a6b0@CClass_00c5a6b0@@QAEXJJ@Z	MATCH	StoreConstant_00c5a6b0
 00c5ab50	?UpdateModulation@CCodaVoice@@QAEXPBUSModulationParams@@@Z	RELOCATION_MATCH	?UpdateModulation@CCodaVoice@@
-00c5af50	?ClearMix@CSoftwareVoice@@QAEXK@Z	RELOCATION_MATCH	?ClearMix@CSoftwareVoice@@
+00c5af50	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z	RELOCATION_MATCH	?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z
 00c5afc0	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z	RELOCATION_MATCH	?StereoFilter@CSalSwBaseVoice@@AAEXPAFII@Z
 00c5b030	?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z	RELOCATION_MATCH	?Resample@CSoftwareVoice@@
 00c5bd00	?SetParameters@CSoftwareVoice@@UAEKPAVCCodaBuffer@@PBUSVoiceDesc@@@Z	RELOCATION_MATCH	?SetParameters@CSoftwareVoice@@
@@ -29574,3 +29574,5 @@ address	symbol	status	leaf_given
 005a4cdd	?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ	RELOCATION_MATCH	?ConstructActualSellInventoryPC@CTCInventoryTrade@@AAEXXZ
 005a5b31	?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ	RELOCATION_MATCH	?ConstructActualWantedInventoryPC@CTCInventoryTrade@@AAEXXZ
 005a8c66	?ConstructActualSpecialInventoryPC@CTCInventoryTrade@@AAEXXZ	RELOCATION_MATCH	?ConstructActualSpecialInventoryPC@CTCInventoryTrade@@AAEXXZ
+00c5b300	?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z	RELOCATION_MATCH	?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z
+00c5b480	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z	RELOCATION_MATCH	?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z

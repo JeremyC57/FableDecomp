@@ -1,0 +1,3 @@
+address	statement	basis
+0062cbb0	CWorld::EATempWorldEventForWhateverYouWant	the two GetPos calls whose results are unused (each killed AI creature, the hero): retail calls 0x004C73D0 and discards eax; spelled as bare expression statements
+0062cbb0	CWorld::EATempWorldEventForWhateverYouWant	the named float radius local and the if-scope around the hero block are inferred from the frame (fstp/reload; slot sharing), not from debug records

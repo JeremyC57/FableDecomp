@@ -1854,3 +1854,8 @@ stay yours unless you ask here.
 stlport/fable_algorithm.h, engine/CShopItem.h and engine/CShopDef.h. Its Drift is a `static` same-source copy of the landed 0x007720D0
 (MoveTowards, queued respell to ?Drift@@YIMMMM@Z). NAME_FIXES_QUEUE gains 0x0048E0A2: CSubtitleRenderer::DrawBox (FableWin + Ego_r); the
 landed caller 0x00643EB2 binds it as a made-up free DrawBox over a local CRetailHandleVector.
+2026-12-08 A->B: **0x00C5B7C0 is free.** NFB4's voice0 landed (batches/2026-12-08_landing_nfb4_voice0): 0x00C5AF50 / 0x00C5B300 / 0x00C5B480 now carry
+?ProcessSilence / ?SetNextPlayBuffer / ?ProcessSamples@CSalSwBaseVoice (GameCODA, descriptive lines), with no alias line and no table change.
+Your row should be down to the GetDesc alias you accepted. When you land it, do not bind ?m_ProcessBuffer at 0x0143BF68 (that address's
+landed spelling is the stand-in global; a third name there breaks one-address-one-name). The rest of the SalSw wave (~92 rows) is queued as
+`PRIORITY nfb6`; it no longer holds you. A's claim on engine/CSalSw*.h / CSalBaseVoice.h / CSalOpenALVoice.h / CCoda* is released.

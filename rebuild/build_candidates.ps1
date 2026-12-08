@@ -365105,7 +365105,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5b300'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_AdvanceBuffer_00c5b300.cpp'
         TestSource = '00/c5/CSoftwareVoice_AdvanceBuffer_00c5b300_test.cpp'
         PassPattern = '00c5b300_TEST PASS'
@@ -370361,7 +370361,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5af50'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_ClearMix_00c5af50.cpp'
         TestSource = '00/c5/CSoftwareVoice_ClearMix_00c5af50_test.cpp'
         PassPattern = '00c5af50_TEST PASS'
@@ -386697,7 +386697,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c5b480'
-        Module = 'CSoftwareVoice'
+        Module = 'CSalSwBaseVoice'
         Source = '00/c5/CSoftwareVoice_ProcessSampleBlock_00c5b480.cpp'
         TestSource = '00/c5/CSoftwareVoice_ProcessSampleBlock_00c5b480_test.cpp'
         PassPattern = '00c5b480_TEST PASS'

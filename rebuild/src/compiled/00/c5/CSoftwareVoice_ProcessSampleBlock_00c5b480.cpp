@@ -1,19 +1,27 @@
-// CSoftwareVoice::ProcessSampleBlock(CAudioObject* sound, bool playing, unsigned long frames) -- render up to `frames` frames of every channel of the voice into the planar mix ring: per channel, prime the mono scratch ring with the frames carried over from the last block, read (playing) or zero-fill the rest, then resample (step/phase not unity) or copy into the mix ring; keep the scratch ring's leftover frames per channel for the next block; commit the frames written to the mix ring and return them
-// Leaf: ?ProcessSampleBlock@CSoftwareVoice@@QAEKPAVCAudioObject@@_NK@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5B480, 831 bytes, thiscall `ret 0Ch`.
-// Identity (descriptive; GameCODA has no PDB / RTTI): called once (0x00C5B9F7) by slot 9 of the CSoftwareVoice vtable
-//   0x012B5C60 (0x00C5B7C0) with that slot's sound argument and the frames still due in the 128-frame block, followed by the
-//   landed AdvanceBuffer 0x00C5B300 on the same sound; the method name keeps the catalog's "Audio_ProcessSampleBlock".
-// Callees: virtual slot 23 (+0x5C) ReadChannel 0x00C5A5B0, CAudioRingBuffer::CommitWrite 0x00C5CF00 / CommitRead
-//   0x00C5CF20 / ClearChannel 0x00C5CFD0 / Flush 0x00C5CEA0 on g_monoRing (0x0143BF88) and g_mixRing (0x0143BF68),
-//   CSoftwareVoice::Resample 0x00C5B030, and the sound's stdcall source hook (+0xE4).
-// Layout: the voice keeps per-channel carry-over histories of 16 samples at +0x124 (stride 0x20) and their frame count at
-//   +0x1E4; the 7-word buffer description +0x58 (SBufferDesc of ReadChannel / SetBuffer), the ring +0xB4, the resampler
-//   +0x1E8 / +0x1EC of the landed Resample model.
-// Shape (46 grades): the resampler is a two-word sub-object with an inline SourceFrames (retail reloads +0x1E8 / +0x1EC
-//   for it instead of reusing the saved step); `needed = frames; if (!playing) ...`; the ring's inline ReadPointer; the
-//   hook limit read into a local and the clamp written out twice (no `most` local); the restore is written m_phase first;
-//   the scratch ring's queued count captured once before the carry-over copy.
+// CSalSwBaseVoice::ProcessSamples(CCodaSource* pSource, bool bPlaying, unsigned int nSamples) -- produce one block of the voice into the
+//   shared planar process buffer: per channel, the carried-over history plus the frames read from the play buffer (through the source's
+//   read hook when it has one) or silence, then either the sample-rate converter or a straight copy; unread frames carry to the next block
+// Leaf: ?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z
+// Flags: none
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C5B480, thiscall, `ret 0Ch`; called by B's 0x00C5B7C0 (Update).
+// Name: GameCODA 2.10 SDK symbol (CODAApi.lib Release SalSwBaseVoice.obj, private; SDK Update calls it). One source: descriptive_names
+//   basis one-source:gamecoda-sdk. Was the stand-in CSoftwareVoice::ProcessSampleBlock (NFB4 voice0, 2026-12-08, ruling R-NFB2-1 check).
+// Model: `this` is engine/CSalSwBaseVoice.h (existing opt-ins; FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23 for the six-channel history):
+//   m_pcBuffer +0x0C, m_BufferDesc +0x58 (copied into the landed 7-word SBufferDesc the source hook takes), m_PlayBuffer +0xB4,
+//   m_asHistory +0x124, m_nHistorySamples +0x1E4, m_uiSrcRate +0x1E8, m_uiSrcCount +0x1EC (the source-frame count is read
+//   through the landed row's SResampler view so the step / count are reloaded as retail does); slot 23 (+0x5C) is the virtual ConvertFormat.
+// Callees / data kept on today's landed spellings (voice0: no alias line, no table change until the SalSw respell wave lands): the two
+//   statics 0x0143BF68 / 0x0143BF88 are the landed stand-in globals g_mixRing / g_monoRing (= SDK m_ProcessBuffer / m_FormatBuffer) with
+//   their stand-in CAudioRingBuffer methods (Flush 0x00C5CEA0, CommitWrite 0x00C5CF00, CommitRead 0x00C5CF20, ClearChannel 0x00C5CFD0),
+//   the converter is the landed stand-in self ?Resample@CSoftwareVoice@@QAEXPAVCAudioRingBuffer@@0KK@Z 0x00C5B030 (called on `this`
+//   through its landed CSoftwareVoice declaration), and the source is the landed stand-in CAudioObject (read hook +0xE4 / +0xE8). Every
+//   declaration below is copied unchanged from the landed row 0x00C5B480 (CSoftwareVoice_ProcessSampleBlock_00c5b480.cpp); they respell
+//   to the SDK spellings with the wave (CLOSURE.tsv).
+#define FABLE_RETAIL_PASS22_CSALSW_CALCPARAMS
+#define FABLE_RETAIL_CSALSWBUFFER_ISEMPTY
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CSALPLATFORM_CREATE_SW_PASS23
+#include "engine/CSalSwBaseVoice.h"
 #include <string.h>
 
 class CSoundBuffer;
@@ -54,92 +62,75 @@ public:
 extern CAudioRingBuffer g_mixRing;                      // 0x0143BF68 planar 16-bit mix ring
 extern CAudioRingBuffer g_monoRing;                     // 0x0143BF88 mono scratch ring
 
-struct SResampler {
+struct SResampler {                                     // landed row's view of the converter pair (m_uiSrcRate +0x1E8, m_uiSrcCount +0x1EC)
     unsigned long m_step;                               // +0x00 resampling step, 20.12 fixed point
     unsigned long m_phase;                              // +0x04 resampling phase (fraction)
     unsigned long SourceFrames(unsigned long frames) const { return ((m_step * frames + m_phase) >> 12) + 2; }
 };
-class CSoftwareVoice {                                  // vtable 0x012B5C60
+class CSoftwareVoice {                                  // landed stand-in self of this class (vtable 0x012B5C60), the converter only
 public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22();
-    virtual void ReadChannel(CAudioRingBuffer* source, const unsigned char* data, unsigned long frames,
-                             unsigned long channel);    // slot 23
-    unsigned char    _pad04[8];
-    CSoundBuffer*    m_pBuffer;                         // +0x0c
-    unsigned char    _pad10[0x48];
-    SBufferDesc      m_desc;                            // +0x58
-    unsigned char    _pad74[0x40];
-    CAudioRingBuffer m_ring;                            // +0xb4
-    unsigned char    _padd4[0x50];
-    short            m_carry[6][16];                    // +0x124 per-channel carry-over frames
-    unsigned long    m_carryFrames;                     // +0x1e4
-    SResampler       m_resampler;                       // +0x1e8
     void Resample(CAudioRingBuffer* out, CAudioRingBuffer* in, unsigned long frames, unsigned long channel);   // 0x00C5B030
-    unsigned long ProcessSampleBlock(CAudioObject* sound, bool playing, unsigned long frames);
 };
 
-unsigned long CSoftwareVoice::ProcessSampleBlock(CAudioObject* sound, bool playing, unsigned long frames)
+unsigned int CSalSwBaseVoice::ProcessSamples(CCodaSource* pSource, bool playing, unsigned int frames)
 {
-    unsigned long step = m_resampler.m_step;
-    bool resampling = step != 0x1000 || m_resampler.m_phase != 0;
-    unsigned long phase = m_resampler.m_phase;
+    CAudioObject* sound = reinterpret_cast<CAudioObject*>(pSource);
+    unsigned long step = m_uiSrcRate;
+    bool resampling = step != 0x1000 || m_uiSrcCount != 0;
+    unsigned long phase = m_uiSrcCount;
     unsigned long needed = frames;
     if (!playing)
-        needed = m_carryFrames;
+        needed = m_nHistorySamples;
     if (resampling) {
-        needed = m_resampler.SourceFrames(needed);
+        needed = reinterpret_cast<const SResampler*>(&m_uiSrcRate)->SourceFrames(needed);
         if (needed > g_monoRing.m_capacity)
             needed = g_monoRing.m_capacity;
     }
-    if (playing && needed > m_carryFrames + m_ring.m_queued)
-        needed = m_carryFrames + m_ring.m_queued;
+    if (playing && needed > m_nHistorySamples + m_PlayBuffer.GetNumValid())
+        needed = m_nHistorySamples + m_PlayBuffer.GetNumValid();
     unsigned long carried = 0;
     const unsigned char* data;
     if (playing) {
         PFN_SOURCEHOOK hook = sound->m_pfnSourceHook;
         if (hook) {
-            SBufferDesc desc = m_desc;
-            desc.m_pSource = m_ring.ReadPointer();
-            desc.m_dataBytes += m_desc.m_pSource - desc.m_pSource;
+            SBufferDesc desc = *reinterpret_cast<const SBufferDesc*>(&m_BufferDesc);
+            desc.m_pSource = (unsigned char*)m_PlayBuffer.GetReadBuffer();
+            desc.m_dataBytes += (unsigned char*)m_BufferDesc.pvData - desc.m_pSource;
             unsigned long limit = sound->m_sourceHookBytes;
             if (desc.m_dataBytes > limit) {
                 desc.m_dataBytes = limit;
-                if (needed > limit / m_ring.m_frameBytes + m_carryFrames)
-                    needed = limit / m_ring.m_frameBytes + m_carryFrames;
+                if (needed > limit / m_PlayBuffer.GetObjectSize() + m_nHistorySamples)
+                    needed = limit / m_PlayBuffer.GetObjectSize() + m_nHistorySamples;
             }
             const unsigned char* hooked;
-            hook(sound, m_pBuffer, &desc, &hooked);
+            hook(sound, (CSoundBuffer*)m_pcBuffer, &desc, &hooked);
             data = hooked;
         } else
-            data = m_ring.ReadPointer();
+            data = (unsigned char*)m_PlayBuffer.GetReadBuffer();
     } else
         data = 0;
-    for (unsigned long channel = 0; channel < m_desc.m_numChannels; ++channel) {
-        if (m_carryFrames) {
-            memcpy(g_monoRing.m_pData, m_carry[channel], m_carryFrames * 2);
-            g_monoRing.CommitWrite(m_carryFrames);
+    for (unsigned long channel = 0; channel < m_BufferDesc.nChannels; ++channel) {
+        if (m_nHistorySamples) {
+            memcpy(g_monoRing.m_pData, m_asHistory[channel], m_nHistorySamples * 2);
+            g_monoRing.CommitWrite(m_nHistorySamples);
         }
-        if (needed > m_carryFrames) {
+        if (needed > m_nHistorySamples) {
             if (playing)
-                ReadChannel(&m_ring, data, needed - m_carryFrames, channel);
+                ConvertFormat(m_PlayBuffer, data, needed - m_nHistorySamples, channel);
             else {
-                g_monoRing.ClearChannel(0, needed - m_carryFrames);
-                g_monoRing.CommitWrite(needed - m_carryFrames);
+                g_monoRing.ClearChannel(0, needed - m_nHistorySamples);
+                g_monoRing.CommitWrite(needed - m_nHistorySamples);
             }
         }
         if (needed > g_monoRing.m_queued)
             needed = g_monoRing.m_queued;
         if (resampling) {
-            m_resampler.m_phase = phase;
-            m_resampler.m_step = step;
+            m_uiSrcCount = phase;
+            m_uiSrcRate = step;
             unsigned long most = (((needed - 1) << 12) - phase) / step;
             if (most < frames)
                 frames = most;
-            Resample(&g_mixRing, &g_monoRing, frames, channel);
+            reinterpret_cast<CSoftwareVoice*>(this)->Resample(&g_mixRing, &g_monoRing, frames, channel);
         } else {
             unsigned char* dst = g_mixRing.m_pData + g_mixRing.m_writePos * g_mixRing.m_frameBytes
                                + g_mixRing.m_capacity * channel * 2;
@@ -151,13 +142,13 @@ unsigned long CSoftwareVoice::ProcessSampleBlock(CAudioObject* sound, bool playi
         unsigned long left = g_monoRing.m_queued;
         if (!g_monoRing.m_pData || left) {
             if (playing) {
-                memcpy(m_carry[channel], g_monoRing.ReadPointer(), left * 2);
+                memcpy(m_asHistory[channel], g_monoRing.ReadPointer(), left * 2);
                 carried = left;
             }
             g_monoRing.Flush();
         }
     }
-    m_carryFrames = carried;
+    m_nHistorySamples = carried;
     g_mixRing.CommitWrite(frames);
     return frames;
 }

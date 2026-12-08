@@ -1,0 +1,3 @@
+id	header	request	rows
+H-NFB4-1	engine/CSalVoice.h	R-NFB4-1: an add-only opt-in with retail's slot order (Create, Release, SetBuffer, IsSoftware, Is3D, IsCreated, ...) for the voice vftable emitters; outside the NFB4 header set	every wave vftable emitter
+H-NFB4-2	engine/CSalSwVoice.h / CSalSw2DVoice.h / CSalSw3DVoice.h	the 2D / 3D overrides (Create, InitPlay, InitParams, MixReverbInput, MixChannel; 3D also Is3D, Mix, StartRunOut) as add-only declarations, when the 0x00C3F760 / 0x00C555E0 ctor ports emit their vftables (in the set; recorded, not started)	00c3f760, 00c555e0, 00c55130 and their slot rows

@@ -1,0 +1,10 @@
+addr       parity           behav  name
+00c5af50   RELOCATION_MATCH PASS   ProcessSilence
+00c5b300   WARN RELOC_NAME: ?GetDesc@CSoundBuffer@@QBEPBUSBufferDesc@@XZ -> 00c3c4a0 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00c5b300   RELOCATION_MATCH PASS   SetNextPlayBuffer
+00c5b480   RELOCATION_MATCH PASS   ProcessSamples
+
+WINS: 3
+  00c5af50 RELOCATION_MATCH CSalSwBaseVoice::?ProcessSilence@CSalSwBaseVoice@@AAEXI@Z
+  00c5b300 RELOCATION_MATCH CSalSwBaseVoice::?SetNextPlayBuffer@CSalSwBaseVoice@@AAEXPAVCCodaSource@@@Z
+  00c5b480 RELOCATION_MATCH CSalSwBaseVoice::?ProcessSamples@CSalSwBaseVoice@@AAEIPAVCCodaSource@@_NI@Z

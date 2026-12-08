@@ -1,0 +1,2 @@
+address	name	reason	next step
+(wave)	CLOSURE.tsv (92 landed rows)	R-NFB2-1 (a): not landable until the closure is whole; the vftable emitters also wait on R-NFB4-1 (slot order) and R-NFB4-3	rulings R-NFB4-1..4, then stage in NFB2's order (NOTES.md)

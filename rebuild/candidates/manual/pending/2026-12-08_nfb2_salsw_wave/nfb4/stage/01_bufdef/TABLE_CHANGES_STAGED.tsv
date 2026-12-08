@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	?CommitWrite@CAudioRingBuffer@@QAEXK@Z	00c5cf00	00c5a5b0	WAVE-TIME ONLY: applies when 0x00C5A5B0 (ConvertFormat) is ported in the same landing unit
+delete	?CommitRead@CAudioRingBuffer@@QAEXK@Z	00c5cf20	00c5b030	WAVE-TIME ONLY: with 0x00C5B030, 00c5b480, 00c5b0f0, 00c5a250, 00c5a5b0, 00c54f30 ported
+delete	?ClearChannel@CAudioRingBuffer@@QAEXKK@Z	00c5cfd0	00c5b480	WAVE-TIME ONLY: with 0x00C5B480 ported
+delete	?Flush@CAudioRingBuffer@@QAEXXZ	00c5cea0	00c5a2a0	WAVE-TIME ONLY: with 0x00C5A2A0 (InitPlay) and 0x00C5B480 ported
