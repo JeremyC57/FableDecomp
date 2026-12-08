@@ -123,9 +123,15 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   0x013B86E6 global). COMDAT identity proofs use `coordinator/symeq.py`.
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
-- **Running:** DEF56 (brief `BRIEF_DEF56.md`, the naming lane): the `PRIORITY def56` lines (0x00593AC7, 0x004292C0's binders), then
-  0x0054DF50, the CTCFishing.h port, the Q50-1 opt-out re-ports, the 53 flattened sources, F49-5 and the rest.
-  BEH66 (brief `BRIEF_BEH66.md`): the last tier-1 row, 0x00EE9450 (R57-2), then the BEH-lane naming lines (`PRIORITY beh66` to `beh60`).
+- **STOPPED (owner, 2026-12-08): "as the next two agents finish save progress and dont launch any more".** DEF56 and BEH66 are the last
+  agents; no agent is launched after them. Their briefs: `pending/2026-12-06_alloc_factories/BRIEF_DEF56.md` (the `PRIORITY def56`
+  lines: 0x00593AC7, 0x004292C0's binders; then 0x0054DF50, the CTCFishing.h port, the Q50-1 opt-out re-ports, the 53 flattened sources,
+  F49-5 and the rest) and `BRIEF_BEH66.md` (the last tier-1 row, 0x00EE9450 (R57-2), then `PRIORITY beh66` to `beh60`).
+  **To resume:** land whatever they handed back (their output is in `$S/w23/agent<X>/`, worktrees `$S/w23/wt_<X>`; if the scratchpad
+  is gone, start from the BRIEFs). Then write BRIEF_BEH67 / BRIEF_DEF57 from the open `PRIORITY` lines in NAME_FIXES_QUEUE.tsv and
+  the latest landing README's Open / Queued list, and run one agent per lane in its own worktree. Landing kit (run / batch templates,
+  object gate, slot screen, includer proof, T3 restore, descriptive_names hooks): `lane_tools/coordinator/session_kit/README.md`
+  (section "Added 2026-12-08").
 - **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,
   relocations included, to one a landed object already carries (RN-DEF6-1, RN-DEF3-4, RN-DEF4-2); a leaf-referenced NEQ copy holds a row
   even for a spelling-only change (RN-W2B-1, RN-DEF3-1, RN-DEF4-1). land_check `land` writes rows before TABLE_CHANGES (GOTCHAS). Every `??_7` a row emits, base vftables
