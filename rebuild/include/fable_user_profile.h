@@ -254,6 +254,22 @@ private:
     float         TextureDetailNewProfile;                               // +0xF8
     float         ShadowDetailNewProfile;                                // +0xFC
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_PASS22_DEFAULTS
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_NEWPROFILE_VIDEO
+    // Opt-in (B12B, row 0x00409B70 SetDefaultValuesForNewProfile, which stores +0x100..+0x108 / +0x124..+0x134): Ego_r.pdb
+    // CUserProfileManager members at Ego_r offset - 4 (struct_layouts_egor.tsv), names and types as the PDB.
+    float         MeshDetailNewProfile;                                  // +0x100
+    unsigned long ResolutionNewProfile;                                  // +0x104
+    unsigned long RefreshRateNewProfile;                                 // +0x108
+    bool          VerticalSyncEnabledNewProfile;                         // +0x10c
+    bool          StereoReversedNewProfile;                              // +0x10d
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_PASS22_STATE
+    CWideString ScoreBoardUserName; //+110
+    CWideString ScoreBoardPassword; //+114
+    CWideString ScoreBoardProxyIp; //+118
+#else
+    unsigned char _pad_defaults_110[0x11c-0x110];
+#endif
+#else
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_PASS22_STATE
     unsigned char _pad_defaults_100[0x110-0x100];
     CWideString ScoreBoardUserName; //+110
@@ -262,8 +278,27 @@ private:
 #else
     unsigned char _pad_defaults_100[0x11c-0x100];
 #endif
+#endif
     long ScoreBoardProxyPort; // Ego_r+0x120 minus4, retail+0x11c
     long ScoreBoardServerPort; // retail+0x120
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_NEWPROFILE_VIDEO
+    float         EffectsDetailNewProfile;                               // +0x124 (same opt-in as +0x100 above)
+    unsigned long ScreenAspectRatioNewProfile;                           // +0x128
+    bool          CameraResettingNewProfile;                             // +0x12c
+    float         CameraSensitivityNewProfile;                           // +0x130
+    bool          ShowTargetingStatusNewProfile;                         // +0x134
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_RENDERUIBACKGROUND
+    CTexture*     PBackBufferTexture;                                    // +0x138
+#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_CTOR_PASS26
+    bool VideoChangesAccepted; // Ego_r +0x140; the retail constructor initializes +0x13c.
+    unsigned char _pad_defaults_13d[3];
+#else
+    unsigned char _pad_defaults_13c[0x140-0x13c];
+#endif
+#else
+    unsigned char _pad_defaults_138[0x140-0x138];
+#endif
+#else
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_RENDERUIBACKGROUND
     unsigned char _pad_defaults_124[0x138-0x124];
     CTexture*     PBackBufferTexture;                                    // +0x138
@@ -275,6 +310,7 @@ private:
 #endif
 #else
     unsigned char _pad_defaults_124[0x140-0x124];
+#endif
 #endif
 #else
 #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_RENDERUIBACKGROUND
