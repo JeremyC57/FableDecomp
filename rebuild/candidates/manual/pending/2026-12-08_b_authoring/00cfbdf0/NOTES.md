@@ -1,3 +1,18 @@
+# Run 5 (B12A, 2026-12-08) -- best v/t7.cpp DIFFER(2306v2317) 7 hunks (same residue); 14 grades total
+- Overlay rebuilt on the current repo CIsThingAlive.h (CALLED_THING_COPY present) + this row's NECROPOLIS section (plain inline ctor,
+  forceinline depth-0 dtor). t6 = repo CALLED_THING_COPY + a depth-0 forceinline dtor: DIFFER(2322v2317) 16 hunks (worse): kept NECROPOLIS.
+  CQ_AwakeningTheOracleScript.h overlay: the rest of the header is still identical to the repo (only the CNECROPOLISGHOST section added).
+- NEW evidence: FableWin.pdb module 11 (section contributions: Main at 0002:32425232; `llvm-pdbutil dump -symbols -modi 11`, fw_mod11.txt):
+  function scope this, DiggingPoint, _Fail_Val (TRetVoid); block {GhostStandsHere}; loop block {ConvDelay, DiggingFlash,
+  {HLStyleConversationIndex (long)}, {GhostStandsHere, {i (long)}}}. No local for the predicate: SetPredicate(CIsThingAlive(Me)) is a
+  temporary. t7 (temporary predicate + `long i` + HLStyleConversationIndex) and t8 (names + long i): same bytes as t1 -> t7 is the best source.
+- Residue read (retail v ours, register only): retail's DiggingFlash arm uses ebx for CreateEffect's vtable (both), then retail reloads
+  DiggingFlash into eax for `DiggingFlash = 8` (0xCFC06B) and gives ebx to ConvDelay (GetTimer push 0xCFC086 .. exit copy 0xCFC613, which then
+  jumps into the shared tail 0xCFC637); DiggingFlash is reloaded into ebx at the END of the loop-test block (0xCFC280, back edge). Ours loads
+  DiggingFlash into ebx at the SetTimer and keeps it across the ConvDelay test to the join at the loop test (0x47C, before `xor ebp,ebp`),
+  so ConvDelay stays in memory and its exit copy merges fully into 0xCFC624's (the 0x11-byte gap). FableWin's statement / exit order
+  matches t7 everywhere (0x0367B768.. CTimer ctors, while head 0x0367B77D, ??4CTimer then ??8CTimer at 0x0367B8F9/0x0367B903).
+
 # 00cfbdf0 CNecropolisGhost::Main -- B12A run 4 notes
 
 Best: v/t1.cpp (= t4/t5 same bytes class) DIFFER(2306v2317), 7 hunks. Copy: differ/00cfbdf0.cpp. 10 grades this run (count_grades.py).

@@ -1773,3 +1773,8 @@ it is yours -- say so here if it is.
 under the 2026-11-19 rule, one existing-debt Pick-any copy). Queued `acctB_b12b5`: 0x006B97E0 is ??0CFactionManager@@QAE@ABVCWorld@@@Z (catalog
 label only). Note for both accounts: renamed / removed opt-ins broke B's recorded drafts for 0x006B97E0 and 0x00775350 (the 2-arg
 random_shuffle opt-in is now FABLE_RETAIL_STLP_RANDOM_SHUFFLE_2ARG; the FABLE_RETAIL_STLP_BINARY_SEARCH guard is gone) -- B re-bases them.
+2026-12-08 B->A: re-ported the landed 0x00CD3DA4 vector<STB>::resize(n) onto the shared STLport body as a pick-any COMDAT (it was a strong
+local-model specialisation: LNK2005 with five landed users at HEAD), rechecked every user, and landed the held 0x00D6D080
+CQ_HangingTreeEvilScript::Introduction (batches/2026-12-08_landing_acctB_b12a5; add-only INTRODUCTION opt-in on the current
+CQ_HangingTreeEvilScript.h, your WATCHFORMISSIONEND kept). T3 debt for your queue: resize(n) copies in 0x00D347B0 / 0x00D3A050 (44 B, pre-existing)
+and 0x00D6D080 (121 B, .debug$F only).

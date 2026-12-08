@@ -42,6 +42,10 @@ public:
     // Row 0x00D6D670 (Ego_r.pdb + FableWin.pdb ?Conclusion@CQ_HangingTreeEvilScript@NScript@@QAEXXZ).
     void Conclusion();                                                   // 0x00D6D670
 #endif
+#ifdef FABLE_RETAIL_CQ_HANGINGTREEEVIL_INTRODUCTION
+    // Row 0x00D6D080 (B12A; Ego_r.pdb + FableWin.pdb ?Introduction@CQ_HangingTreeEvilScript@NScript@@QAEXXZ; only caller DoMission 0x00D6C1F8). Declaration only.
+    void Introduction();                                                 // 0x00D6D080
+#endif
     bool IntroCutscenePlayed;                                            // +0x48
     bool BanditsStarted;                                                 // +0x49
     bool BanditKilled;                                                   // +0x4a

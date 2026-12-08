@@ -412188,6 +412188,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00816410_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d6d080'
+        Module = 'NScript::CQ_HangingTreeEvilScript'
+        Source = '00/d6/NScriptCQHangingTreeEvilScript_Introduction_00d6d080.cpp'
+        TestSource = '00/d6/NScriptCQHangingTreeEvilScript_Introduction_00d6d080_test.cpp'
+        PassPattern = '00d6d080_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
