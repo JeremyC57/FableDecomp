@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??0CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	00d72160	00d720e0	the `call 0x00D72160` at +0x21 (Ego_r 0x00D8F9E0 + FableWin 0x03792790); 0x00D72160 self after run p0d72160; no HEAD line binds this symbol

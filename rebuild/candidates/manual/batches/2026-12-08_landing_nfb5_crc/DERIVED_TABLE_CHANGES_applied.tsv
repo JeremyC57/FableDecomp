@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?OnCreate@CTCDivineWrath@@UAEXXZ	0078f4d0	0078ecd0	HP26 slot witness: ??_7CTCDivineWrath@@6B@ slot 4 emitted by landed row 0078ecd0 (self; target agree_pdb)
+add	?GetClassTypeName@CTCDivineWrath@@UBE?AVCCharString@@XZ	00793320	0078ecd0	HP26 slot witness: ??_7CTCDivineWrath@@6B@ slot 22 emitted by landed row 0078ecd0 (self; target agree_pdb)

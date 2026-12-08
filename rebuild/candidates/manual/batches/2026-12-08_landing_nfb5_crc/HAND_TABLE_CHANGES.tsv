@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	?g_CRCTable@@3PAKA	0129a168	00409fd0 -> 006b97e0	the respelt 0x00409FD0 references ?CRC32TAB@@3QBKB (this run); the last object referencing the non-PDB g_CRCTable is account B's 0x006B97E0 (main, landed b12b7; CCRC_ORIGINAL_TYPED_LOOP_PASS27 without CRC32TAB_PASS29). Becomes a delete once B adds FABLE_RETAIL_CRC32TAB_PASS29 there (RULINGS_NEEDED R-NFB5-1). If B respells first, replace this line by: delete ?g_CRCTable@@3PAKA 0129a168 00409fd0

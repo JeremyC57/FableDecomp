@@ -1,0 +1,2 @@
+header	macro	why	status
+engine/NPlayerGui_CDrawTargetInfo.h	FABLE_RETAIL_NPLAYERGUI_CDRAWTARGETINFO_UNSHEATHE_DECL	run p4379a0 needs the callee declaration void OnEventUnsheatheWeapon(); (0x00644526, Ego_r 0x006875D6 + FableWin 0x020FD5A7); the brief grants only CPlayerGui.h for the port. Add-only declaration after HP15_DECLS, hdrcheck2 =same for every macro	added in run p4379a0 HEADERS (coordinator to confirm)

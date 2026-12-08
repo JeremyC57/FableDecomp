@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ	004379a0	0062b8e0	the `call 0x004379A0` at +0x254 (Ego_r 0x0044A680 + FableWin 0x01A80740); 0x004379A0 self after run p4379a0; no HEAD line binds 0x004379A0 or this symbol

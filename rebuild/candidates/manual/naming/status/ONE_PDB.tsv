@@ -9129,6 +9129,7 @@ address	set	witnessed_by_other_row	symbol
 012d22b8	egod	y	??_7?$CActiveEntityScript@VCQ_HangingTreeEvilScript@NScript@@@@6B@
 012d264c	egod	y	??_7?$CSpawnedFunc@VCQ_HangingTreeGoodScript@NScript@@@@6B@
 012d2704	egod	y	??_7?$CEntityScriptBinding@VCQ_HangingTreeGoodScript@NScript@@@@6B@
+012d292c	egod	y	??_7CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@6B@
 012d299c	egod	y	??_7?$CActiveEntityScript@VCQ_HangingTreeGoodScript@NScript@@@@6B@
 012d29b8	egod	y	??_7CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@6B@
 012d2f48	egod	y	??_7CQ_HeroSoulsScript@NScript@@6B@

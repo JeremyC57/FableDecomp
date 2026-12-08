@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006baa70   RELOCATION_MATCH PASS   DeleteData
+
+WINS: 1
+  006baa70 RELOCATION_MATCH CCountedPointer<CFaction>::?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z

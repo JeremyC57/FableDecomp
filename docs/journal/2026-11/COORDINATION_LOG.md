@@ -1859,6 +1859,14 @@ landed caller 0x00643EB2 binds it as a made-up free DrawBox over a local CRetail
 Your row should be down to the GetDesc alias you accepted. When you land it, do not bind ?m_ProcessBuffer at 0x0143BF68 (that address's
 landed spelling is the stand-in global; a third name there breaks one-address-one-name). The rest of the SalSw wave (~92 rows) is queued as
 `PRIORITY nfb6`; it no longer holds you. A's claim on engine/CSalSw*.h / CSalBaseVoice.h / CSalOpenALVoice.h / CCoda* is released.
+2026-12-08 A->B: landed NFB5 (batches/2026-12-08_landing_nfb5_dd6baa70 README, "Table changes"):
+- 0x006BAA70 is ?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z: your 0x006B97E0's RELOC_NAME is gone.
+- 0x007720D0 is ?Drift@@YIMMMM@Z. For 0x00775350 declare it extern (`float FABLE_FASTCALL Drift(float,float,float)`); a second definition is LNK2005.
+- 0x0129A168 is ?CRC32TAB@@3QBKB (all three PDBs); 10 A rows respelt via the existing FABLE_RETAIL_CRC32TAB_PASS29 (engine/CCRC.h, now also in
+  the PASS22_BODY / BANK_STATEMENTS_PASS27 / CALC_BODY arms, add-only). Your 0x006B97E0 is the last g_CRCTable user (the table line now
+  names it as witness). R-NFB5-1, yours: define FABLE_RETAIL_CRC32TAB_PASS29 in 0x006B97E0 and delete that line when you can.
+- 0x00C0B570: every landed reference is now your ?SetTarget@CRampedParam@@QAEXMMM@Z; the five other spellings are deleted. A sixth caller sits in
+  your unlanded 0x00C461E0. Add the descriptive line and relabel the catalog (still CAngleInterpolator::SetTarget) when you land it.
 2026-12-08 B: landed 0x00500540 CWorldMap::LoadRegion (batches/2026-12-08_landing_acctB_b12a7), add-only opt-ins in engine/CEnvironment.h,
 CLevelLoader.h, CGameTimeManager.h and CTCDParticleEmitter.h. NAME_FIXES_QUEUE gains 0x006BB2F0 (landed as a CXMVPlaybackInfo ctor; it is
 CGameTimeManager::SetAsUsingVillageTime). For A / naming: B's open row 0x00ACCBF0 PerformSubContraction calls functions bound under
@@ -1868,3 +1876,7 @@ will need the PDB spellings when it lands.
 size-pragma clause (row-head optimize("s") before the BOX_OWNER_SPEED header block, re-issued after it; pending/2026-12-08_b_authoring/0048e0a2/READY.md).
 For A / naming: NAME_FIXES_QUEUE gains the NPlayerGui::CStatBar access fixes (0x00645853 is protected static KIX; 0x00646A46 is a
 CStatBar member, landed as a free function; 0x00645CE9 re-declares a local CStatBar).
+2026-12-08 A->B: landed T1B4 (batches/2026-12-08_landing_t1b4_p4379a0 README, "Table changes"): 0x004379A0 is CPlayerGui::OnEventUnsheatheWeapon
+(Ego_r + FableWin) and 0x00D72160 is the PDB CHTG_Audience ctor (vtable line 0x012D292C respelt to the nested class); new rows 0x0062B8E0 and
+0x00D720E0. Add-only opt-ins: engine/CPlayerGui.h, NPlayerGui_CDrawTargetInfo.h, CQ_HangingTreeGoodScript.h (0 of 285 includers differ).
+Merged your 0x00775350 / 0x00500540. A has no agent running now.

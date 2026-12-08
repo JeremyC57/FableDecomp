@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+004379a0	ACCEPT	?Run@T@@QAEXXZ	?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ	self respell from the made-up flat stand-in T::Run (callee Sub::Run_00644526) to Ego_r 0x0044A680 + FableWin 0x01A80740 ?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ on engine/CPlayerGui.h (_MEMBERS PDrawTargetInfo +0x1e8; the OnEventAttack 0x004379B0 form); strict STANDIN_LEAF -> RELOCATION_MATCH PASS

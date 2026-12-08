@@ -10998,7 +10998,7 @@ line	tag	address	correct_symbol	status	other_spellings
 13892	PRIORITY def5	00843470	??0CCreatureAction_LearnExpression@@QAE@AAVCThingPlayerCreature@@AAVCThing@@@Z	closed	
 13893	PRIORITY def5	0059dabb	?ShowWarningIfNeeded@CTCInventoryTrade@@QAEXXZ	closed	
 13894	PRIORITY def5	0055ddf0	?OpenPhotojournalCapture@CTCPhotojournalCapture@@QAEXXZ	closed	
-13895	PRIORITY beh3	00d72160	??0CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	open	??0CHTG_Audience
+13895	PRIORITY beh3	00d72160	??0CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	closed	
 13896	PRIORITY def6	013b8a98	?GPreviousSelected@CList@NUISystem@@2V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	open	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A || ?g_BoastList@@3PAUSListNode@@A || ?g_QuickAccessList@@3UCNodeList@@A || ?g_frontEndNodeList@@3UCNodeList@@A
 13897	PRIORITY beh4	008545f0	?Initialise@CCreatureAction_SpiritAttack@@UAEXXZ	closed	
 13898	PRIORITY def7	013b8a98	?GPreviousSelected@CList@NUISystem@@1V?$list@PAVCList@NUISystem@@V?$allocator@PAVCList@NUISystem@@@std@@@std@@A	partial	?g_BoastList@@3PAUSListNode@@A || ?g_QuickAccessList@@3UCNodeList@@A || ?g_frontEndNodeList@@3UCNodeList@@A
@@ -11247,7 +11247,9 @@ line	tag	address	correct_symbol	status	other_spellings
 14384	acctB_b12a4	00ee8390	?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	closed	
 14385	acctB_b12a4	0059d9ad	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	closed	
 14386	acctB_b12b5	006b97e0	??0CFactionManager@@QAE@ABVCWorld@@@Z	closed	
-14388	PRIORITY t1b3	004379a0	?Run@T@@QAEXXZ	closed	
+14388	PRIORITY t1b3	004379a0	?Run@T@@QAEXXZ	open	?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ
 14389	acctB_b12b6	006b9d90	??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	closed	
-14391	acctB_b12b7	006baa70	?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z	open	OnDie
-14392	acctB_b12b7	007720d0	?Drift@@YIMMMM@Z	open	?MoveTowards@
+14391	acctB_b12b7	006baa70	?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z	closed	
+14392	acctB_b12b7	007720d0	?Drift@@YIMMMM@Z	closed	
+14393	acctB_b12b8	0048e0a2	?DrawBox@CSubtitleRenderer@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z	partial	?DrawBox@@YIXPAVCEnginePrimitivePrepareInfo@@PAUCRetailHandleVector@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z
+14396	acctB_b12a7	006bb2f0	?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z	closed	

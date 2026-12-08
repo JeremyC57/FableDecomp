@@ -1,0 +1,2 @@
+address	symbol	basis	note
+00c0b570	?SetTarget@CRampedParam@@QAEXMMM@Z	style	B's draft + libpk naming style (libpk/CFader.h FABLE_RETAIL_RAMPED_PARAM_SET_TARGET_PASS29 declares it; the 3-argument overload the landed 2-argument 0x00C0B880 ?SetTarget@CRampedParam@@QAEXMM@Z forwards to); absent from Ego_r / FableWin / Ego_d name sets, FSE manifest and retail strings (libpk has no PDB); 5 landed binders (00c0b380 00c0b880 00c25ff0 00c38600 00c3a950) now reference it, run ramp

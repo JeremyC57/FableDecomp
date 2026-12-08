@@ -28,8 +28,9 @@ class CCharString { public:
 // NF104 (q4973): Calc 0x004014A0 is CCRC::Calc (Ego_r.pdb ?Calc@CCRC@@SIKKPBXK@Z; engine/CCRC.h, the landed self row's spelling, bound by
 //   192 landed rows); the table 0x0129A168 is the self row's g_CRCTable. Was the free stand-in Calc_004014a0(unsigned long, const char*,
 //   unsigned long) over g_crcTable_0129a168.
+// NFB5 (2026-12-08): the table is respelt to its PDB name ?CRC32TAB@@3QBKB (Ego_r / FableWin / Ego_d: const unsigned long[256]); was g_CRCTable.
 #include "engine/CCRC.h"
-extern unsigned long g_CRCTable[256];                 // 0x0129A168: CRC-32 table (the 0x004014A0 self row's spelling)
+extern const unsigned long CRC32TAB[256];             // 0x0129A168: CRC-32 table (Ego_r / FableWin / Ego_d ?CRC32TAB@@3QBKB)
 // Fidelity: same-TU strong definition of 0x004014A0 (retail TU-mate)
 #pragma auto_inline(off)
 unsigned long FABLE_FASTCALL CCRC::Calc(unsigned long seed, const void* data, unsigned long byteCount)
@@ -38,7 +39,7 @@ unsigned long FABLE_FASTCALL CCRC::Calc(unsigned long seed, const void* data, un
     {
         const unsigned char* bytes = static_cast<const unsigned char*>(data);
         for (unsigned long index = 0; index < byteCount; ++index)
-            seed = g_CRCTable[bytes[index] ^ (seed & 0xFF)] ^ (seed >> 8);
+            seed = CRC32TAB[bytes[index] ^ (seed & 0xFF)] ^ (seed >> 8);
     }
     return seed;
 }

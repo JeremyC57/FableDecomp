@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+0062b8e0	CWorld	RELOCATION_MATCH	strict headers + strict leaf, /GS, test PASS; first compile EQ 642/642 masked. LANDS AFTER run p4379a0 (callee 0x004379A0 self ?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ; WARN RELOC_NAME until that run relabels the catalog)	engine/CPlayerGui.h (p4379a0 opt-in FABLE_RETAIL_CPLAYERGUI_ONEVENTUNSHEATHEWEAPON_DECL)

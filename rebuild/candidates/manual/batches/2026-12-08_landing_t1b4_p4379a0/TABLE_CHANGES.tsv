@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?OnEventUnsheatheWeapon@CDrawTargetInfo@NPlayerGui@@QAEXXZ	00644526	004379a0	the ported 0x004379A0 jmp target; 0x00644526 self (self_symbols.tsv, RELOCATION_MATCH); no line binds 0x00644526 at HEAD; the old callee spelling ?Run_00644526@Sub@@QAEXXZ had no line (nothing to delete)

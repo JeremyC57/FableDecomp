@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+007720d0	ACCEPT	?MoveTowards@@YGMMMM@Z	?Drift@@YIMMMM@Z	self respell (FableWin 0x0261C950 + Ego_r name set 0x0077F0D0); __stdcall -> __fastcall, same bytes (three float args stay on the stack); RELOCATION_MATCH PASS strict + non-strict (HEAD strict: LEAF_MISMATCH on the bare ?MoveTowards@ leaf); STANDIN_LEAF warn on the old catalog label clears with relabel.tsv

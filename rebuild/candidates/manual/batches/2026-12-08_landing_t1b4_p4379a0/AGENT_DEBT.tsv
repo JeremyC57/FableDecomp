@@ -1,0 +1,5 @@
+address	statement	kind	note
+00d720e0	anonymous-namespace GetAlloc() taking &CHTG_Audience::Alloc	scaffolding	makes the TU emit the in-class Alloc pick-any (the 0x00D731A0 form; Fidelity: scaffolding, not retail)
+0062b8e0	package.GetUBYTE() == 1	inferred reader	the FABLE_RETAIL_CGAMEEVENTDATAPACKAGE_TYPED_READERS inline GetUBYTE (header DEBT: inferred body); retail `cmp byte [esp+17h],1`
+00d32630	#pragma inline_depth(0) / inline_depth() round a closing `return;` block	scaffolding	compiler inline-budget control (the landed 0x00D73F40 / 0x00D33280 device): retail calls ~MovieBase 0x006E7B80 at the normal end and expands it at the exit pads
+00d32630	5 NEQ COMDAT copies emitted (MovieBase dtor 0x006E7B80, CCountedPointer<STB>::ReleaseData 0x007E70E0, pair dtor 0x00CD27B4, _Rb_tree::_M_erase 0x00CD344A, _Rb_tree::clear 0x00CD3699)	NEQ copies	4 shared with landed sibling 0x00D321C0; ReleaseData new; bodies must stay inline for the expanded first-exit pad

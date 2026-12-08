@@ -11,36 +11,7 @@
 //   PMasterData +0x18, ChopBlockMarker +0x1c, ExecutionerGuy +0x28, PrisonerGuy +0x34.
 // Callees: ~CScriptThing inline (vtable 0x01238C8C store, CCountedPointer<CScriptThing> release: DeleteFunc fastcall + operator
 //   delete 0x00BFE9BC, then ~CBaseClass 0x0099A2E0), ~CEntityScriptBase 0x00F35B40.
-// TU: the PDB ctor is defined (retail keeps it out of line at 0x00D72160), which emits the vtable, ??_G and this implicit dtor.
-void operator delete(void* p);                          // 0x00BFE9BC
-#include "engine/CCountedPointer.h"
-#include "engine/CBaseClass.h"
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-inline CScriptThing::~CScriptThing() {}
-#include "engine/CEntityScriptBase.h"
-#include "engine/CLevelScriptBase.h"
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_HangingTreeGoodScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CHTG_Audience : public CEntityScriptBase {
-    public:
-        CQ_HangingTreeGoodScript* ParentClass;          // +0x14
-        CQ_SunnyvaleMasterData*   PMasterData;          // +0x18
-        CScriptThing              ChopBlockMarker;      // +0x1c
-        CScriptThing              ExecutionerGuy;       // +0x28
-        CScriptThing              PrisonerGuy;          // +0x34
-        CHTG_Audience(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-        virtual void Main();
-    public:
-        virtual CScriptBase* GetParentScript() const;
-    };
-};
-CQ_HangingTreeGoodScript::CHTG_Audience::CHTG_Audience(CQ_HangingTreeGoodScript& parent, CScriptDataBase* data, const CScriptThing& me)   // 0x00D72160
-    : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-{
-    PMasterData = (CQ_SunnyvaleMasterData*)data;
-}
-}
+// Re-port (agent T1B4, run p0d72160; the BEH68 uCT / uDC 0x00EE9480 thin-row form): was a TU with a local nested-class model and its own strong copy
+//   of the PDB ctor (a NEQ copy of 0x00D72160 once that row defines the PDB spelling). Now a thin row: the implicit virtual destructor is emitted as a
+//   pick-any COMDAT (via ??_G and the vtable) in the constructor row 0x00D72160's TU, included below with no code of its own (Option S, R57-1).
+#include "../src/compiled/00/d7/CHTGAudience_CHTGAudience_00d72160.cpp"

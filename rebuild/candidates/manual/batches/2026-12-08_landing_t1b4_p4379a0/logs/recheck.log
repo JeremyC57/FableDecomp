@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004379a0   RELOCATION_MATCH PASS   OnEventUnsheatheWeapon
+
+WINS: 1
+  004379a0 RELOCATION_MATCH CPlayerGui::?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ

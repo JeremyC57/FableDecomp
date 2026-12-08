@@ -1964,4 +1964,6 @@ date	account	item	kind	status	note
 2026-12-08	A	T1B3 batches (the last 30 tier-1b rows, T1B3_ROWS.tsv)	author	released	agent finished: 0 matched, 9 held (pending/2026-12-08_t1b3_held)
 2026-12-08	A	NFB3 runs getdef trade (account B queued name lines acctB_b12a4 / acctB_b12b6, then B-booked A-side debt)	naming	done	landed (batches/2026-12-08_landing_nfb3_trade / _getdef)
 2026-12-08	A	T1B4 runs p4379a0 p0d72160 and batches (tier 1b after T1B3)	author	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_T1B4.md; NScript / CQ_* / CV_* / CScript* / CWorld / CThing* / CPlayerGui / OpinionReactionRoot headers add-only
+2026-12-08	A	NFB5 runs dd6baa70 drift crc ramp (account B name lines acctB_b12b7 and the five-spelling ramped-parameter binders)	naming	done	agent finished; coordinator lands
 2026-12-08	B	0x00500540	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a7)
+2026-12-08	A	T1B4 runs p4379a0 p0d72160 and batches (tier 1b after T1B3)	author	done	agent finished; coordinator lands p4379a0 + b1, p0d72160 + b2; b3 held
