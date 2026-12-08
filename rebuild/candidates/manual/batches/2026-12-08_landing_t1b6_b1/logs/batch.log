@@ -1,0 +1,9 @@
+== b1
+keypayload: 0 texts changed
+vland rc=0
+WINS: 1
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  MISS dup add	?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QBE_NXZ	00581d8e	0062a180	direct call from the leaf; Ego_r 0x005EEFF5 + FableWin 0x0211EE65  multi-target before 21 after 21 new [] 
+objcheck bad 0 of 1
+?Invoke@AutoTinyThunkTarget@@QAEXXZ ['0098eff0', '0099eae0']
+BATCHDONE

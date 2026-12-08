@@ -16,6 +16,16 @@
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_BASE_OBJECT, FABLE_RETAIL_CCREATUREACTIONBASE.
 #include "engine/CCreatureActionBase.h"
 class CCreatureActionBase;
+#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONGREET_CTOR
+// Opt-in (agent T1B6, 2026-12-08; ruling R-T1B5-1): the user constructor, Ego_r.pdb + FableWin.pdb
+// ??0CCreatureAction_PlayerInteractionGreet@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z (public; landed 0x0062DAD0), and PTarget typed as the
+// CIntelligentPointer<CThing> the flat line names (same offset and size), so that the destructor Ego_r.pdb and FableWin.pdb both
+// mark `public virtual compiler-generated` (none declared here) destroys it: FableWin ??1CCreatureAction_PlayerInteractionGreet@@UAE@XZ, out of line at 0x00628F10.
+// Needs (defined by the including row, above its first #include): FABLE_RETAIL_CINTELLIGENTPOINTER.
+#include "engine/CIntelligentPointer.h"
+class CThing;
+class CThingCreatureBase;
+#endif
 #pragma pack(push, 1)
 class CCreatureAction_PlayerInteractionGreet : public CCreatureActionBase {
 public:
@@ -25,11 +35,16 @@ public:
     virtual bool IsToReplaceItemIfRemoved() const;                        // slot 37 0x0062DB80 ?IsToReplaceItemIfRemoved@CCreatureAction_PlayerInteractionGreet@@UBE_NXZ
     virtual bool IsPreventingLookTurning() const;                         // slot 50 0x0062DB60 ?IsPreventingLookTurning@CCreatureAction_PlayerInteractionGreet@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONGREET_CTOR
+    CCreatureAction_PlayerInteractionGreet(CThingCreatureBase& owner, CThing* target); // 0x0062DAD0
+    CIntelligentPointer<CThing> PTarget;                     // +0xa8
+#else
     unsigned char PTarget[0x8];                              // +0xa8 CIntelligentPointer<CThing>
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_PlayerInteractionGreet) == 0xb0);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PlayerInteractionGreet, PTarget) == 0xa8);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CCreatureAction_PlayerInteractionGreet) == 0xb0);
+FABLE_STATIC_ASSERT_AT(32, offsetof(CCreatureAction_PlayerInteractionGreet, PTarget) == 0xa8);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_PlayerInteractionGreet {

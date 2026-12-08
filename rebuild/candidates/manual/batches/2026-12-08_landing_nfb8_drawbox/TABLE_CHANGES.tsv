@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?DrawBox@@YIXPAVCEnginePrimitivePrepareInfo@@PAUCRetailHandleVector@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z	0048e0a2	00643eb2	respelt: 0x00643EB2 and 0x005EC990 (its only two emitters, compile census of 240 sources) now call engine/CSubtitleRenderer.h CSubtitleRenderer::DrawBox; 0x0048E0A2 keeps the one PDB spelling ?DrawBox@CSubtitleRenderer@@SIX... (existing line, witness 0048faa0)

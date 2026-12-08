@@ -1,0 +1,27 @@
+addr       parity           behav  name
+007a4120   RELOCATION_MATCH PASS   DeleteData
+007f2360   RELOCATION_MATCH PASS   ~CLightningBranch
+007f2dc0   RELOCATION_MATCH PASS   FrameUpdate
+007f3f00   RELOCATION_MATCH PASS   DeleteData
+009a6610   WARN SHARED_HEADER_AVAILABLE CInputManagerInit (engine/CInputManagerInit.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDisplayManagerInit (engine/CDisplayManagerInit.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CSystemManagerInit (engine/CSystemManagerInit.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDeviceResetCallback (engine/CDeviceResetCallback.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CFontManager (engine/CFontManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CGraphicBankManager (engine/CGraphicBankManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CMeshBankManager (engine/CMeshBankManager.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CInitBaseClass (engine/CInitBaseClass.h)
+009a6610   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009a6610   RELOCATION_MATCH PASS   Initialise
+009a73b0   RELOCATION_MATCH PASS   DeleteData
+009a7510   RELOCATION_MATCH PASS   Reset
+
+WINS: 7
+  007a4120 RELOCATION_MATCH CCountedPointer<CTCWillLightning::CLightningBeam>::?DeleteData@?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@SIXPAX@Z
+  007f2360 RELOCATION_MATCH CTCLightningNode::CLightningBranch::??1CLightningBranch@CTCLightningNode@@QAE@XZ
+  007f2dc0 RELOCATION_MATCH CTCLightningNode::?FrameUpdate@CTCLightningNode@@UAEXXZ
+  007f3f00 RELOCATION_MATCH CCountedPointer<CTCLightningNode::CLightningBranch>::?DeleteData@?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@SIXPAX@Z
+  009a6610 RELOCATION_MATCH CSystemManager::?Initialise@CSystemManager@@QAEJABVCSystemManagerInit@@@Z
+  009a73b0 RELOCATION_MATCH CCountedPointer<CProfileManager>::?DeleteData@?$CCountedPointer@VCProfileManager@@@@SIXPAX@Z
+  009a7510 RELOCATION_MATCH CCountedPointer<CProfileManager>::?Reset@?$CCountedPointer@VCProfileManager@@@@QAEXPAVCProfileManager@@@Z

@@ -1,0 +1,3 @@
+address	from	to	why
+00668ed0	agree_unverified	agree_pdb	self = FableWin checked_delete<CThingBodyReorienter> (one PDB set; was the made-up OnDie)
+00863790	split_fixable	agree_pdb	the made-up ??1CTCMapwho@@QAE@XZ binding (witness 0x00668ED0) deleted; only ??1CThingBodyReorienter@@QAE@XZ remains

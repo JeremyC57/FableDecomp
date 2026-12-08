@@ -1,0 +1,5 @@
+# ppid: the 3 landed sources / tests that (transitively) include engine/CThingBodyReorienter.h, clang -E -P against the worktree include tree v a symlink copy with the run headers swapped in; positive control = the run rows
+same rebuild/src/compiled/00/86/CThingBodyReorienter_CheckForNewBodyReorientationAngle_008637d0.cpp
+same rebuild/src/compiled/00/86/CThingBodyReorienter_ReorientBodyYZForSlopes_008633b0.cpp
+same rebuild/tests/00/86/CThingBodyReorienter_CheckForNewBodyReorientationAngle_008637d0_test.cpp
+control DIFF 00668ed0.cpp

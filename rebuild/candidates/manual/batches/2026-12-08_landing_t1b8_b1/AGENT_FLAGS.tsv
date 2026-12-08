@@ -1,0 +1,4 @@
+id	flag
+F8-1	b1 0x00CFF110: pick-any 2026-11-21 case (??4CScriptThing 0x008AB980 copy 25 v 74, not leaf-referenced, bound at HEAD); booked in batches/b1/T3_PROPOSED.tsv.
+F8-2	The generated-script FOR form `if (false) {} else for (...)` lowered c2's static block frequency of the loop bodies enough to keep ~CScriptThing out of line at the GetNearestWithScriptName temporaries and the loops' terminate exits (as retail) with no pragma; a diagnostic `if` before one site had the same effect (probes/RESULTS.tsv). Worth trying on other inline-split script rows before an inline_depth device.
+F8-3	0x00DFCC10 CQ_TraderConflictGoodScript::WatchForTradersFreed (2541 B) is in T1B8_ROWS.tsv (and T1B6_ROWS.tsv) but not in BRIEF_T1B8's order list; not landed at HEAD, no held record found under pending/ or batches/. Not attempted; coordinator: confirm whether it is queued.

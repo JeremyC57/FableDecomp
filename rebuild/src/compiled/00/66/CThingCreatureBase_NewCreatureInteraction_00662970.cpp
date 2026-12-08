@@ -9,6 +9,13 @@
 // (engine/CThingCreatureBase.h has PCreatureInteraction at the PDB offset +0x150).
 // Shape: `Reset(new T(a, b))` -- the null test of operator new's result tail-duplicates the out-of-line Reset call
 // into both arms (`xor eax,eax ; push eax` for the failed allocation).
+// NFB9 (2026-12-08, run dd2_ci): the local CInteractionPointer / SCountBlock wrapper models dropped; member +0x12C is engine/CCountedPointer.h's
+//   CCountedPointer<CCreatureInteraction> (8 bytes, unchanged layout), its Reset declared only (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL), so the
+//   call binds Ego_r 0x00545640 + FableWin 0x01DA3F90 ?Reset@?$CCountedPointer@VCCreatureInteraction@@@@QAEXPAVCCreatureInteraction@@@Z = 0x00669440's self
+//   (was the made-up ?Reset@CInteractionPointer@@QAEXPAVCCreatureInteraction@@@Z). The 0x009A6610 / NFB7 precedent; the local CCreatureInteraction /
+//   CThingCreatureBase models are unchanged.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
+#include "engine/CCountedPointer.h"
 class CThingCreatureBase;
 enum ECreatureInteractionType { CREATURE_INTERACTION_NONE };
 
@@ -18,21 +25,10 @@ class CCreatureInteraction { public:
     CCreatureInteraction(ECreatureInteractionType type, CThingCreatureBase& first);   // 0x00863200
 };
 
-struct SCountBlock {
-    long m_references;                          // +0
-    void (__fastcall* m_pfnDestroy)(void*);     // +4
-    void* m_pObject;                            // +8
-};
-
-struct CInteractionPointer {                    // CCountedPointer<CCreatureInteraction>
-    CCreatureInteraction* m_pObject;            // +0
-    SCountBlock*          m_pCount;             // +4
-    void Reset(CCreatureInteraction* object);   // 0x00669440
-};
 
 class CThingCreatureBase { public:
     unsigned char       _pad00[0x12c];
-    CInteractionPointer m_creatureInteraction;  // +0x12c
+    CCountedPointer<CCreatureInteraction> m_creatureInteraction;  // +0x12c (8 bytes: Data, Info)
     void NewCreatureInteraction(ECreatureInteractionType type);
 };
 

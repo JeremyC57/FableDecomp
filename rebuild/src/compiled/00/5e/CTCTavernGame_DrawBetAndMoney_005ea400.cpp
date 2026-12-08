@@ -10,21 +10,12 @@
 // Shape: the landed CTCBetting::DrawPreparePrimitivesForRendering (0x007E5680) form -- a zeroed CDefPointer released by its
 // inline null-tested destructor, each box one call with a C2DVector temporary of `coordinate x screen size`; the money box
 // is an if/else of two full calls (tail-merged) and a same-TU stand-in GetSubDef body keeps the def pointer in ebx.
+// NFB8 (run statbar): the stat boxes are drawn by the shared NPlayerGui::CStatBar::DrawStatBoxWithText (engine/NPlayerGui_CStatBar.h opt-in
+//   FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW, Ego_r.pdb / FableWin.pdb ?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIX...) on the shared
+//   std::vector<CEnginePrimitiveHandle>, CPlayerGui::PeekGuiDef, CPlayerGuiDef (the width argument is the def's StatBoxGoldGraphic +0x2E8, both
+//   PDBs), C2DVector, C2DExtentsI and CDisplayManager; was a free DrawStatBoxWithText on a local handle vector.
 #include "fable_compiler.h"
 #include <stddef.h>
-class C2DVector { public:
-    float X, Y;
-    C2DVector(float x, float y) : X(x), Y(y) {}
-};
-class C2DExtentsI { public:
-    long X, Y;
-    C2DExtentsI() {}
-};
-class CDisplayManager { public:
-    const C2DExtentsI GetRenderTargetDimensions();   // 0x009BEDC0
-};
-extern CDisplayManager* GPDisplayManager;      // 0x013B8390
-
 // NF170 (q4278, 2026-11-20): the sub-def call 0x005ED4A0 is the shared CDefClassBase::GetSubDef<CTavernGameDef> template (Ego_r.pdb +
 //   FableWin.pdb ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z; the callee pushes the literal
 //   'CTavernGameDef'), its noinline body visible (engine/CDefClassBase_GetSubDef.h FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE), on the
@@ -38,26 +29,29 @@ extern CDisplayManager* GPDisplayManager;      // 0x013B8390
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_GUIMODE
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW
 #include "fable_string.h"
 #include "engine/CTavernGameDef.h"
 #include "engine/CDefClassBase_GetSubDef.h"
-class CEnginePrimitiveHandle { public: void* _vtable; void* Data; };
-struct CHandleVector {
-    CEnginePrimitiveHandle* _M_start;
-    CEnginePrimitiveHandle* _M_finish;
-    CEnginePrimitiveHandle* _M_end_of_storage;
-};
+#include "engine/C2DVector.h"
+#include "engine/C2DExtentsI.h"
+#include "engine/Win32Types.h"
+#include "engine/Direct3D9Types.h"
+#include "engine/CDisplayManager.h"
+#include "engine/CPlayerGui.h"
+#include "engine/CPlayerGuiDef.h"
+#include "engine/NPlayerGui_CStatBar.h"
+extern CDisplayManager* GPDisplayManager;      // 0x013B8390
 class CEnginePrimitivePrepareInfo;
-void __fastcall DrawStatBoxWithText(const CEnginePrimitivePrepareInfo& info, CHandleVector& handles, const C2DVector& pos,
-                                    long width, const CWideString& text, long value, unsigned char alpha, bool money);   // 0x00646A46
-class CPlayerGuiDef { public:
-    unsigned char _pad00[0x2e8];
-    long          StatBoxWidth;                 // +0x2e8
-};
-class CPlayerGui {
-public:
-    static const CPlayerGuiDef& __fastcall PeekGuiDef();   // 0x00438570
-};         // 0x00438570
 
 struct CThingWithDef {
     unsigned char  _pad00[0x70];
@@ -79,9 +73,9 @@ public:
     virtual CWideString GetThirdText();         // +0xc4
     CThingWithDef* ParentThing;                 // +0x04
     unsigned char  _pad08[0x5c - 0x08];
-    CHandleVector  BetHandles;                  // +0x5c
-    CHandleVector  MoneyHandles;                // +0x68
-    CHandleVector  ThirdHandles;                // +0x74
+    std::vector<CEnginePrimitiveHandle> BetHandles;   // +0x5c
+    std::vector<CEnginePrimitiveHandle> MoneyHandles; // +0x68
+    std::vector<CEnginePrimitiveHandle> ThirdHandles; // +0x74
     unsigned char  _pad80[0xa8 - 0x80];
     long           State;                       // +0xa8
     virtual void DrawBetAndMoney(const CEnginePrimitivePrepareInfo& info, float betX, float betY, float moneyX, float moneyY,
@@ -93,22 +87,22 @@ void CTCTavernGame::DrawBetAndMoney(const CEnginePrimitivePrepareInfo& info, flo
 {
     CDefPointer<const CTavernGameDef> def;
     ParentThing->PBaseDef->GetSubDef(&def);
-    DrawStatBoxWithText(info, BetHandles,
+    NPlayerGui::CStatBar::DrawStatBoxWithText(info, BetHandles,
                         C2DVector(betX * GPDisplayManager->GetRenderTargetDimensions().X,
                                   betY * GPDisplayManager->GetRenderTargetDimensions().Y),
-                        CPlayerGui::PeekGuiDef().StatBoxWidth, GetBetText(), 0, 0xff, false);
+                        CPlayerGui::PeekGuiDef().StatBoxGoldGraphic, GetBetText(), 0, 0xff, false);
     if (State == 5)
-        DrawStatBoxWithText(info, MoneyHandles,
+        NPlayerGui::CStatBar::DrawStatBoxWithText(info, MoneyHandles,
                             C2DVector(moneyX * GPDisplayManager->GetRenderTargetDimensions().X,
                                       moneyY * GPDisplayManager->GetRenderTargetDimensions().Y),
-                            CPlayerGui::PeekGuiDef().StatBoxWidth, GetMoneyText(), 0, 0xff, true);
+                            CPlayerGui::PeekGuiDef().StatBoxGoldGraphic, GetMoneyText(), 0, 0xff, true);
     else
-        DrawStatBoxWithText(info, MoneyHandles,
+        NPlayerGui::CStatBar::DrawStatBoxWithText(info, MoneyHandles,
                             C2DVector(moneyX * GPDisplayManager->GetRenderTargetDimensions().X,
                                       moneyY * GPDisplayManager->GetRenderTargetDimensions().Y),
-                            CPlayerGui::PeekGuiDef().StatBoxWidth, GetMoneyText(), 0, 0xff, false);
+                            CPlayerGui::PeekGuiDef().StatBoxGoldGraphic, GetMoneyText(), 0, 0xff, false);
     if (thirdX != 0.0f && thirdY != 0.0f)
-        DrawStatBoxWithText(info, ThirdHandles,
+        NPlayerGui::CStatBar::DrawStatBoxWithText(info, ThirdHandles,
                             C2DVector(thirdX * GPDisplayManager->GetRenderTargetDimensions().X,
                                       thirdY * GPDisplayManager->GetRenderTargetDimensions().Y),
                             def->MoneyBagGraphic, GetThirdText(), 0, 0xff, false);

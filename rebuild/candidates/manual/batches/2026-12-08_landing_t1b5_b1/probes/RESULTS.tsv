@@ -1,0 +1,9 @@
+probe	text change (from the graded row unless noted)	leaf (ours v retail 656)	copy result
+D_decl_dropped	drop `template <> CCountedPointer<MovieBase>::~CCountedPointer();` (declared-only 0x006E7AB0)	621 DIFF	~MovieBase EQ 66
+O_outofline_dtor	FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR	621 DIFF	~MovieBase not emitted
+M_inline_body_row_end	NF343's M: the declaration made `inline` + the 53-byte ~CCountedPointer<MovieBase> body at row end	621 DIFF	~MovieBase EQ 66, 0x006E7AB0 EQ 53
+C_clear_outofline	FABLE_RETAIL_STLP_TREE_CLEAR_OUTOFLINE	658 DIFF	_Rb_tree::clear not emitted
+A_ccp_assign_decl_only	(T1B4 form) declared-only CCountedPointer<STB>::operator= (as 0x00D321C0)	656 EQ	ReleaseData gone, but ??4STB 0x008ABD10 becomes NEQ 33 v 80 (rejected)
+graded	(T1B4 form) + FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA + FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY	656 EQ	ReleaseData EQ 53; _M_erase / ~pair / _Destroy / ??_G pair no longer emitted; NEQ left: ~MovieBase (leaf), clear (non-leaf)
+T_tree_dtor_decl_only	FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY (as the cast-map rows)	616 DIFF	clear not emitted
+P_map_dtor_decl_only	FABLE_RETAIL_STLP_MAP_DTOR_DECL_ONLY	592 DIFF	clear still emitted

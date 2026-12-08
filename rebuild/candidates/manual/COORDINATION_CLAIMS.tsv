@@ -1971,3 +1971,19 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00645853	author	done	landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12ab8)
 2026-12-08	B	0x00E5E5A0	author	done	landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12ab8)
 2026-12-08	B	0x00ACCBF0	author	done	landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12ab8)
+2026-12-08	A	T1B5 batches (b3 pick-any proof, then the larger tier-1b rows, T1B5_ROWS.tsv)	author	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_T1B5.md; NScript / CQ_* / CV_* / CScript* / CWorld / CThing* / CPlayerGui / OpinionReactionRoot headers add-only
+2026-12-08	A	NFB7 runs deletedata ondie libpk unsheathe (A naming debt after NFB3 / NFB5)	naming	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_NFB7.md; CCountedPointer / libpk / CDefinitionManager / CGameDefinitionManager headers add-only
+2026-12-08	A	T1B5 batches (b3 pick-any proof, then the larger tier-1b rows, T1B5_ROWS.tsv)	author	done	agent finished; coordinator landed b1 + b2; one row held (PRIORITY t1b6)
+2026-12-08	A	NFB8 runs villagetime drawbox statbar (B name requests acctB_b12a7 / b12b8 / b12b9 on A rows)	naming	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_NFB8.md; CGameTimeManager / CSubtitleRenderer / NPlayerGui_CStatBar / NPlayerGui_CDrawQuestInfo / CTCBetting headers add-only
+2026-12-08	A	NFB7 runs deletedata ondie libpk unsheathe (A naming debt after NFB3 / NFB5)	naming	done	agent finished; coordinator lands deletedata / ondie / libpk / unsheathe; ondiecd held (H-NFB7-1)
+2026-12-08	A	NFB8 runs villagetime drawbox statbar (B name requests acctB_b12a7 / b12b8 / b12b9 on A rows)	naming	done	agent finished; coordinator lands villagetime / drawbox / statbar
+2026-12-08	A	T1B6 runs (p62a180: CCreatureAction_* ctor / dtor unit, then 0x0062A180 and the larger tier-1b rows, T1B6_ROWS.tsv)	author	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_T1B6.md; NScript / CQ_* / CV_* / CScript* / CWorld / CThing* and six CCreatureAction_PlayerInteraction* / TavernGameMasterInteraction headers add-only
+2026-12-08	A	NFB9 runs ondiecd deletedata2 unsheathe2 (A naming debt after NFB7)	naming	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_NFB9.md; CThingBodyReorienter / CCountedPointer / T-class headers add-only
+2026-12-08	A	T1B6 runs (p62a180: CCreatureAction_* ctor / dtor unit, then 0x0062A180 and the larger tier-1b rows, T1B6_ROWS.tsv)	author	done	agent finished; coordinator lands p62a180 + b2; b1 held for 0x00581D8E (NFB9 run inv581), b3 held (R6-1)
+2026-12-08	A	T1B7 batches (0x00DC0FF0 pick-any proof, then the larger tier-1b rows, T1B7_ROWS.tsv)	author	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_T1B7.md; NScript / CQ_* / CV_* / CScript* / CWorld / CThing* headers add-only
+2026-12-08	A	NFB9 runs ondiecd deletedata2 unsheathe2 (A naming debt after NFB7)	naming	done	agent finished; coordinator lands all 8 runs (incl. inv581)
+2026-12-08	A	DEF60 runs bq409 inv c298 idle (PRIORITY def60: B binding questions, A CTCInventory / c298 / CTCIdleScheduler debt)	naming	active	agent DEF60 in wt_T1B2; T1B7 still running
+2026-12-08	A	T1B7 batches (0x00DC0FF0 pick-any proof, then the larger tier-1b rows, T1B7_ROWS.tsv)	author	done	agent finished; coordinator landed b1 + b3; the rest is PRIORITY t1b8
+2026-12-08	A	T1B8 batches (tier 1b after T1B7, T1B8_ROWS.tsv, from 0x00CFF110)	author	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_T1B8.md; NScript / CQ_* / CV_* / CScript* / CWorld / CThing* headers add-only
+2026-12-08	A	T1B8 batches (tier 1b after T1B7, T1B8_ROWS.tsv, from 0x00CFF110)	author	done	agent finished; coordinator landed b1 (0x00CFF110); the rest is PRIORITY t1b9
+2026-12-08	A	T1B9 batches (tier 1b after T1B8, T1B9_ROWS.tsv, from 0x00DD03D0)	author	claimed	brief pending/2026-12-06_alloc_factories/BRIEF_T1B9.md; NScript / CQ_* / CV_* / CScript* / CWorld / CThing* headers add-only

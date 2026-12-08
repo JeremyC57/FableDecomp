@@ -1,26 +1,29 @@
-#include <cstdio>
+// Pass: 009a73b0_TEST PASS
+// Behaviour test for 0x009A73B0 CCountedPointer<CProfileManager>::DeleteData: a null pointer does nothing; otherwise ~T then operator delete on the same
+// pointer.
+#include <stdio.h>
 
-class CTCMapwho { public: int x; };
+static int g_dtor = 0;
+static int g_free = 0;
+static void* g_freed = 0;
 
-static int g_helper = 0;
-static CTCMapwho* g_freed = 0;
+class CProfileManager { public: ~CProfileManager(); };
+CProfileManager::~CProfileManager() { g_dtor++; }   // 0x009F9020 (Ego_r.pdb ??1CProfileManager@@QAE@XZ)
+void operator delete(void* p) { g_free++; g_freed = p; }
 
-extern "C" void helper_9f9020(void) { g_helper++; }
-// spy on operator delete (MSVCR71 thunk 0x00BFE9BC) the source calls; it never releases (test objects live on the stack)
-void __cdecl operator delete(void* p_) { CTCMapwho* p = (CTCMapwho*)p_; g_freed = p; }
-
-void __fastcall OnDie(CTCMapwho* self);
+template <class T> class CCountedPointer {
+public:
+    static void __fastcall DeleteData(void* data);   // the row: ?DeleteData@?$CCountedPointer@VCProfileManager@@@@SIXPAX@Z
+};
 
 int main()
 {
-    OnDie(0);
-    if (g_helper != 0 || g_freed != 0) { printf("FAIL null path\n"); return 1; }
-
-    CTCMapwho obj; obj.x = 5;
-    OnDie(&obj);
-    if (g_helper != 1) { printf("FAIL helper\n"); return 1; }
-    if (g_freed != &obj) { printf("FAIL free\n"); return 1; }
-
+    int obj = 7;
+    CCountedPointer<CProfileManager>::DeleteData(&obj);
+    if (g_dtor != 1 || g_free != 1 || g_freed != &obj) { printf("FAIL a\n"); return 1; }
+    g_dtor = g_free = 0; g_freed = 0;
+    CCountedPointer<CProfileManager>::DeleteData(0);
+    if (g_dtor != 0 || g_free != 0) { printf("FAIL b\n"); return 1; }
     printf("009a73b0_TEST PASS\n");
     return 0;
 }

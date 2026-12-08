@@ -1,0 +1,2 @@
+question	rows blocked
+R-T1B5-1: grant a declaration-only add-only opt-in in the six account-B headers engine/CCreatureAction_{PlayerInteractionGreet,Insult,Threaten,Bribe,Flirt,TavernGameMasterInteraction}.h (ctor + virtual dtor; HEADER_REQUESTS.tsv), or have B add it. Note: these are global PDB classes, not CWorld anonymous-namespace symbols as the brief assumed, so the 0x00807520 -> 0x00806990 precedent does not apply.	0062a180

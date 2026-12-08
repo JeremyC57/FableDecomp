@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00dc0ff0	NScript::CQ_OakValeBanditRaidScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS, EQ 1915/1915, no WARN; relsym: every callee bound (0 table lines); pk_all 14 EQ / 23 NOADDR / 5 NEQ (FLAGS F6-4: the cut-scene COMDAT set every landed cast-map precedent checked also emits NEQ); ppcheck same	none changed

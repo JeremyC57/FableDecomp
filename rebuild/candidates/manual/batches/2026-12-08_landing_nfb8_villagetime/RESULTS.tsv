@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+006bb2f0	ACCEPT	?M@C006bb2f0@@QAEXH@Z	?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z	self respell (Ego_r 0x006F6A90 game_time_manager.obj + FableWin 0x024601F0) onto engine/CGameTimeManager.h FABLE_RETAIL_CGAMETIMEMANAGER_FULL (no header change); MATCH PASS strict + non-strict (HEAD strict: LEAF_MISMATCH on ??0CXMVPlaybackInfo@); STANDIN_LEAF warn on the old catalog label clears with relabel.tsv

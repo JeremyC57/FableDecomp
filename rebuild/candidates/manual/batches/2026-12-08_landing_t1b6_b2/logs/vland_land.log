@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00ebf390   RELOCATION_MATCH PASS   WatchForAngryTraders
+
+WINS: 1
+  00ebf390 RELOCATION_MATCH NScript::CV_ParanoidWhispersScript::?WatchForAngryTraders@CV_ParanoidWhispersScript@NScript@@QAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NScriptCVParanoidWhispersScript_WatchForAngryTraders_00ebf390

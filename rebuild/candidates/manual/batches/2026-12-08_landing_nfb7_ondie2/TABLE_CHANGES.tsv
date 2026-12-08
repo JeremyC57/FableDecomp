@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?CTCMapwho_Method@@YIXPAVCTCMapwho@@@Z	00aecb80	00aecca0	respelt: 0x00AECCA0 now calls ??1CParticleEmitterDatabase@NParticleEngine@@QAE@XZ = 0x00AECB80's new self

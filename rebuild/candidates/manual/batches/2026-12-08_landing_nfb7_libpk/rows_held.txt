@@ -1,0 +1,4 @@
+00c118e0	landing recheck ('RELOCATION_MATCH', 'PASS') symbol ?Transfer@CPersistContext_00c118e0@@QAEXPAX0@Z
+00c2d210	landing recheck ('RELOCATION_MATCH', 'PASS') symbol ?FadeOutAll@CInstanceManager@@QAEXM@Z
+00c2d5e0	landing recheck ('RELOCATION_MATCH', 'PASS') symbol ?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z
+00c38cd0	landing recheck ('RELOCATION_MATCH', 'PASS') symbol ?Setup@CSlotRequest_00c38cd0@@QAEXJJJJJJJJ@Z

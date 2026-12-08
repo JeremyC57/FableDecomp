@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00aecca0   RELOCATION_MATCH PASS   DeleteData
+
+WINS: 1
+  00aecca0 RELOCATION_MATCH CCountedPointer<NParticleEngine::CParticleEmitterDatabase>::?DeleteData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@SIXPAX@Z

@@ -23,6 +23,11 @@ public:
         CWideString Name,AbbreviatedName,Content;
     };
     void AddEntry(const CWideString&,const CWideString&,const CWideString&,CHeroLogBookEntry::ECategory,bool);
+#ifdef FABLE_RETAIL_CHEROLOGBOOK_DTOR_DECL
+    // NFB9 opt-in (rows 0x0048D890 / 0x0048D8B0): Ego_r.pdb 0x00496A20 / FableWin.pdb 0x01AD5F30 ??1CHeroLogBook@@QAE@XZ, out of line in retail at
+    // 0x0048D7C0 (called by DeleteData<CHeroLogBook> 0x0048D890 and the ??_G 0x0048D870). Declaration only.
+    ~CHeroLogBook();                                                     // 0x0048D7C0
+#endif
 #ifdef FABLE_RETAIL_CHEROLOGBOOKENTRY_ACCESSORS
     // FableWin.pdb ?GetLogEntries@CHeroLogBook@@QBE?BV?$map@W4ECategory@CHeroLogBookEntry@CHeroLogBook@@V?$vector@...@std@@XZ
     // (0x02088470 / 0x0183ADAB): `?BV` = returns a const map BY VALUE (a copy), not a reference. Inline in retail: 0x0060735B
@@ -34,6 +39,6 @@ private:
     long QuestBeingViewed;
     std::map<CHeroLogBookEntry::ECategory,std::vector<CHeroLogBookEntry> > LogEntries;
 };
-FABLE_STATIC_ASSERT(sizeof(CHeroLogBook)==28);
-FABLE_STATIC_ASSERT(sizeof(CHeroLogBook::CHeroLogBookEntry)==12);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CHeroLogBook)==28);   // pinned (NFB9): the line before the DTOR_DECL opt-in
+FABLE_STATIC_ASSERT_AT(38, sizeof(CHeroLogBook::CHeroLogBookEntry)==12);
 #endif

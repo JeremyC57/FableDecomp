@@ -1,0 +1,6 @@
+address	verdict	old	new	reason
+00c3a950	ACCEPT	?SetTarget@CInterpolatedFloat_00c3a950@@QAEXMM@Z	?SetTarget@CInterpolatedFloat@@QAEXMM@Z	self respell onto the landed 0x00C3A970 constructor class (descriptive line handed back); RELOCATION_MATCH PASS strict + non-strict, as HEAD
+00c2d210	ACCEPT	unchanged	unchanged	callee respell: local class CInterpolatedFloat_00c3a950 -> CInterpolatedFloat (0x00C3A950 new self); RELOCATION_MATCH PASS non-strict, strict LEAF_MISMATCH as HEAD (pre-existing Leaf line)
+00c2d5e0	ACCEPT	unchanged	unchanged	callee respell as 0x00C2D210; RELOCATION_MATCH PASS non-strict, strict HEADER_POLICY as HEAD (pre-existing local CString)
+00c38cd0	ACCEPT	unchanged	unchanged	callee respell ?Set@CRange@@QAEXJJ@Z -> ?SetTarget@CInterpolatedFloat@@QAEXMM@Z (the long words passed as their float bits; own signature kept); RELOCATION_MATCH PASS non-strict, strict LEAF_MISMATCH as HEAD
+00c118e0	ACCEPT	unchanged	unchanged	callee respell ?Transfer@CTarget_00c118e0@@QAEXPAX0@Z -> ?SetValue@CFader@@QAEXMM@Z via libpk/CFader.h (FABLE_RETAIL_CFADER_SETVALUE_DECL, add-only); own void* slot signature kept (R-NFB7-2); RELOCATION_MATCH PASS non-strict, strict LEAF_MISMATCH as HEAD

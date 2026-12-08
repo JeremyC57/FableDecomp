@@ -20,43 +20,38 @@
 // Tried: the def through operator-> at each use (0x24 frame, def copied to two registers), the named def local alone
 //   (0x24 frame), an out pointer plus a releasing holder (0x24 frame); the base def through the inline GetBaseDef()
 //   accessor fixes the last register rotation.
+// NFB8 (run statbar): the stat box is drawn by the shared NPlayerGui::CStatBar::DrawStatBoxWithText (engine/NPlayerGui_CStatBar.h opt-in
+//   FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW, Ego_r.pdb / FableWin.pdb ?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIX...) on the shared
+//   std::vector<CEnginePrimitiveHandle>, CPlayerGui::PeekGuiDef and CPlayerGuiDef (the width argument is the def's StatBoxGoldGraphic +0x2E8,
+//   both PDBs); was a free DrawStatBoxWithText on a local handle vector.
 #include "fable_compiler.h"
 #include <stddef.h>
-class C2DVector { public:
-    float X, Y;
-    C2DVector(float x, float y) : X(x), Y(y) {}
-};
-class C2DExtentsI { public:
-    long X, Y;
-    C2DExtentsI() {}
-};
-class CDisplayManager { public:
-    const C2DExtentsI GetRenderTargetDimensions();   // 0x009BEDC0
-};
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_GUIMODE
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW
+#include "fable_string.h"
+#include "engine/C2DVector.h"
+#include "engine/CPlayerGui.h"
+#include "engine/CPlayerGuiDef.h"
+#include "engine/NPlayerGui_CStatBar.h"
+#include "engine/Win32Types.h"
+#include "engine/Direct3D9Types.h"
+#include "engine/CDisplayManager.h"
 extern CDisplayManager* GPDisplayManager;      // 0x013B8390
 extern bool g_bBettingInputEnabled;             // 0x013BAE1D
 
-class CWideString { public:
-    void* PStringData;
-    ~CWideString();                             // 0x0099B510
-};
-class CEnginePrimitiveHandle { public: void* _vtable; void* Data; };
-struct CHandleVector {                          // STLport vector<CEnginePrimitiveHandle> (12 bytes)
-    CEnginePrimitiveHandle* _M_start;
-    CEnginePrimitiveHandle* _M_finish;
-    CEnginePrimitiveHandle* _M_end_of_storage;
-};
 class CEnginePrimitivePrepareInfo;
-void __fastcall DrawStatBoxWithText(const CEnginePrimitivePrepareInfo& info, CHandleVector& handles, const C2DVector& pos,
-                                    long width, const CWideString& text, long value, unsigned char alpha, bool money);   // 0x00646A46
-class CPlayerGuiDef { public:
-    unsigned char _pad00[0x2e8];
-    long          StatBoxWidth;                 // +0x2e8
-};
-class CPlayerGui {
-public:
-    static const CPlayerGuiDef& __fastcall PeekGuiDef();   // 0x00438570
-};         // 0x00438570
+
 
 class CBettingDef { public:
     virtual void v00();
@@ -110,8 +105,8 @@ public:
     void*          __vftable;                   // +0x00 (CTCBase)
     CThingWithDef* ParentThing;                 // +0x04
     unsigned char  _pad08[0x10 - 0x08];
-    CHandleVector  BetHandles;                  // +0x10
-    CHandleVector  MoneyHandles;                // +0x1c
+    std::vector<CEnginePrimitiveHandle> BetHandles;    // +0x10
+    std::vector<CEnginePrimitiveHandle> MoneyHandles;  // +0x1c
     CWideString GetBetText();                   // 0x007E50C0
     CWideString GetPlayersMoney();              // 0x007E5570
     void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo& info);
@@ -123,14 +118,14 @@ void CTCBetting::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepare
     if (g_bBettingInputEnabled) {
         if (ParentThing->GetBaseDef()->GetSubDef(&def)) {
             CBettingDef* bettingDef = def.Object;
-            DrawStatBoxWithText(info, BetHandles,
+            NPlayerGui::CStatBar::DrawStatBoxWithText(info, BetHandles,
                                 C2DVector(bettingDef->BetBoxX * GPDisplayManager->GetRenderTargetDimensions().X,
                                           bettingDef->BetBoxY * GPDisplayManager->GetRenderTargetDimensions().Y),
-                                CPlayerGui::PeekGuiDef().StatBoxWidth, GetBetText(), 0, 0xff, false);
-            DrawStatBoxWithText(info, MoneyHandles,
+                                CPlayerGui::PeekGuiDef().StatBoxGoldGraphic, GetBetText(), 0, 0xff, false);
+            NPlayerGui::CStatBar::DrawStatBoxWithText(info, MoneyHandles,
                                 C2DVector(bettingDef->MoneyBoxX * GPDisplayManager->GetRenderTargetDimensions().X,
                                           bettingDef->MoneyBoxY * GPDisplayManager->GetRenderTargetDimensions().Y),
-                                CPlayerGui::PeekGuiDef().StatBoxWidth, GetPlayersMoney(), 0, 0xff, true);
+                                CPlayerGui::PeekGuiDef().StatBoxGoldGraphic, GetPlayersMoney(), 0, 0xff, true);
         }
     }
 }

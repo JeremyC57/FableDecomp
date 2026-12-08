@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	??1CLightningBranch@CTCLightningNode@@QAE@XZ	007f2360	007f3f00	NF501 witness: leaf relocation of landed row 007f3f00 (func, self; target agree_pdb)
+add	?DeleteData@?$CCountedPointer@VCProfileManager@@@@SIXPAX@Z	009a73b0	009a7510	NF501 witness: leaf relocation of landed row 009a7510 (func, self; target agree_pdb)
+add	?Reset@?$CCountedPointer@VCProfileManager@@@@QAEXPAVCProfileManager@@@Z	009a7510	009a6610	NF501 witness: leaf relocation of landed row 009a6610 (func, self; target agree_pdb)
+add	??1CParticleEmitterDatabase@NParticleEngine@@QAE@XZ	00aecb80	00aecca0	NF501 witness: leaf relocation of landed row 00aecca0 (func, self; target agree_pdb)

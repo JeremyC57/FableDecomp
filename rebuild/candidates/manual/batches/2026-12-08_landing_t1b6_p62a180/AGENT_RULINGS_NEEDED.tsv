@@ -1,0 +1,2 @@
+question	rows blocked
+R6-1: b3 0x00DC0FF0 matches (RELOCATION_MATCH, test PASS) but pk_all shows 5 NEQ pick-any COMDATs that every landed cut-scene precedent also emits (FLAGS F6-4). Does a family-wide NEQ residue block landing a new row, or does it land as the precedents did?	00dc0ff0

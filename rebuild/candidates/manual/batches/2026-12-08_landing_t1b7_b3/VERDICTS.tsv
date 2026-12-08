@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00dc0ff0	NScript::CQ_OakValeBanditRaidScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS, EQ 1915/1915; pk_all 15 EQ / 2 NEQ / 22 NOADDR, pickany_vs_retail 12 EQ / 2 NEQ; both NEQ copies (~MovieBase 0x006E7B80, _Rb_tree<CCharString,STB>::clear 0x00CD3699) not leaf-referenced, bound at HEAD, object-identical to landed HEAD copies (logs/SYMEQ.txt); copy-EQ texts move the leaf (probes/RESULTS.tsv): pick-any debt, booked (T3_PROPOSED.tsv)	none changed

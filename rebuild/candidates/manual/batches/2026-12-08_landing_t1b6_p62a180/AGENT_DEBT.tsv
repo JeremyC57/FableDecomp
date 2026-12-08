@@ -1,0 +1,3 @@
+address	statement	reason
+00ebf390	local names Man, Friend, ManStartPos, FriendStartPos, AngryTimer, hit, hit_again	descriptive locals (the bytes fix the statements; no local names in the PDB sets for this function)
+00dc0ff0	local names GateWalkPlayed, seh_hero, cast, movie, game	descriptive locals (as above; seh_ / cast / movie / game follow the landed siblings 0x00EBFD10 and 0x00D6D670)

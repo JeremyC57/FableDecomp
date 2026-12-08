@@ -83,6 +83,11 @@
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
 #define FABLE_RETAIL_CTCLIGHTNINGNODE_FRAMEUPDATE
+// NFB7 (2026-12-08, run deletedata): ~CLightningBranch declared out of line (Ego_r.pdb 0x007EB810 / FableWin.pdb 0x027AE830
+//   ??1CLightningBranch@CTCLightningNode@@QAE@XZ = 0x007F2360, landed under that spelling in the same run). This TU's pick-any COMDATs
+//   CCountedPointer<CLightningBranch>::DeleteData (0x007F3F00) and the class's implicit destructor then follow retail: DeleteData calls the
+//   out-of-line copy (pk EQ at 0x007F3F00, was NEQ) and no inline ~CLightningBranch copy is emitted (it would be NEQ at 0x007F2360).
+#define FABLE_RETAIL_CTCLIGHTNINGNODE_BRANCH_DTOR_DECL
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CThing.h"

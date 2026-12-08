@@ -1,0 +1,14 @@
+action	symbol	target	witness	note
+add	??0CCreatureAction_PlayerInteractionGreet@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z	0062dad0	0062a180	direct call from the leaf; the landed ctor row's own leaf; Ego_r + FableWin
+add	??0CCreatureAction_PlayerInteractionInsult@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z	0062dbc0	0062a180	direct call from the leaf; the landed ctor row's own leaf; Ego_r + FableWin
+add	??0CCreatureAction_PlayerInteractionThreaten@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z	0062dca0	0062a180	direct call from the leaf; the landed ctor row's own leaf; Ego_r + FableWin
+add	??0CCreatureAction_PlayerInteractionBribe@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z	0062dd80	0062a180	direct call from the leaf; the landed ctor row's own leaf; Ego_r + FableWin
+add	??0CCreatureAction_PlayerInteractionFlirt@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z	0062de60	0062a180	direct call from the leaf; the landed ctor row's own leaf; Ego_r + FableWin
+add	??0CCreatureAction_TavernGameMasterInteraction@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z	0062df40	0062a180	direct call from the leaf; the landed ctor row's own leaf; Ego_r + FableWin
+add	??1CCreatureAction_PlayerInteractionGreet@@UAE@XZ	00628f10	0062a180	direct call from the leaf; the run p62a180 self (FableWin, one PDB)
+add	??1CCreatureAction_PlayerInteractionInsult@@UAE@XZ	00628f30	0062a180	direct call from the leaf; the run p62a180 self (FableWin, one PDB)
+add	??1CCreatureAction_PlayerInteractionThreaten@@UAE@XZ	00628f50	0062a180	direct call from the leaf; the run p62a180 self (FableWin, one PDB)
+add	??1CCreatureAction_PlayerInteractionBribe@@UAE@XZ	00628f70	0062a180	direct call from the leaf; the run p62a180 self (FableWin, one PDB)
+add	??1CCreatureAction_PlayerInteractionFlirt@@UAE@XZ	00628f90	0062a180	direct call from the leaf; the run p62a180 self (FableWin, one PDB)
+add	??1CCreatureAction_TavernGameMasterInteraction@@UAE@XZ	00628fb0	0062a180	direct call from the leaf; the run p62a180 self (FableWin, one PDB)
+add	?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QBE_NXZ	00581d8e	0062a180	direct call from the leaf; Ego_r 0x005EEFF5 + FableWin 0x0211EE65 spelling (const); the landed self is ?...@@QAE_NXZ (NAME_FIXES.tsv); no line binds 0x00581D8E at HEAD

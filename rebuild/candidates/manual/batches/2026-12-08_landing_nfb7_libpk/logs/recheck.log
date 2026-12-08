@@ -1,0 +1,30 @@
+addr       parity           behav  name
+  WARN leaf 'Transfer_00c118e0' matches no symbol in 00c118e0.obj; graded the largest function
+  WARN leaf 'Transfer_00c118e0' matches no symbol in 00c118e0.obj; graded the largest function
+00c118e0   WARN STANDIN_LEAF ?Transfer@CPersistContext_00c118e0@@QAEXPAX0@Z (catalog _unattributed::Transfer_00c118e0; address-only name)
+00c118e0   RELOCATION_MATCH PASS   Transfer_00c118e0
+00c2d210   WARN RELOC_NAME: ?IsIdle@CInstance@@QBE_NXZ -> 00c38840 labelled 'CAnimFilterNoGroup::operator()'
+00c2d210   RELOCATION_MATCH PASS   FadeOutAll
+00c2d5e0   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c2d5e0   WARN RELOC_NAME: ?IsIdle@CInstance@@QAE_NXZ -> 00c38840 labelled 'CAnimFilterNoGroup::operator()'
+00c2d5e0   WARN RELOC_NAME: ?StartInstance@CInstanceManager@@QAEXJPBUSThemeRequest@@@Z -> 00c2d260 labelled 'CInstanceManager::UseInstance'
+00c2d5e0   RELOCATION_MATCH PASS   Assign
+00c38cd0   WARN RELOC_NAME: ?StartFirst@CRequestPair@@QAEXJJJPAX@Z -> 00c484b0 labelled '_global::CModeBlock_ResetRequest'
+00c38cd0   WARN RELOC_NAME: ?StartSecond@CRequestPair@@QAEXJJJPAX@Z -> 00c48300 labelled 'CAIStateGroup_BirdFlyToFood::Update'
+00c38cd0   RELOCATION_MATCH PASS   Setup
+00c3a950   RELOCATION_MATCH PASS   SetTarget
+
+WINS: 5
+  00c118e0 RELOCATION_MATCH _unattributed::Transfer_00c118e0
+  00c2d210 RELOCATION_MATCH CInstanceManager::FadeOutAll
+  00c2d5e0 RELOCATION_MATCH CInstanceManager::?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z
+  00c38cd0 RELOCATION_MATCH CSlotRequest_00c38cd0::Setup
+  00c3a950 RELOCATION_MATCH CInterpolatedFloat::?SetTarget@CInterpolatedFloat@@QAEXMM@Z
+# ---- includers of the landed files
+addr       parity           behav  name
+012115cc   RELOCATION_MATCH PASS   Unwind@012115cc
+01213b22   RELOCATION_MATCH PASS   Unwind@01213b22
+
+WINS: 2
+  012115cc RELOCATION_MATCH _global::Unwind@012115cc
+  01213b22 RELOCATION_MATCH _global::Unwind@01213b22

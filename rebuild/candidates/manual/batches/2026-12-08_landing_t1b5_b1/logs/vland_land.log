@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00d32630   RELOCATION_MATCH PASS   JackOfBladesPhaseWatcher
+
+WINS: 1
+  00d32630 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::?JackOfBladesPhaseWatcher@CQ_EndGameBossBattleScript@NScript@@QAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NScriptCQEndGameBossBattleScript_JackOfBladesPhaseWatcher_00d32630

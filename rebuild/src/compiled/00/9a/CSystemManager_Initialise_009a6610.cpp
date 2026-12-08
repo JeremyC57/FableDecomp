@@ -94,6 +94,10 @@ class CDisplayManager { public:                       // 0x2c8 bytes
 //   each storing its DeleteData (FAM10), declared only (FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL); were the stand-in wrappers
 //   CPDisplay / CPInput / CPDrive / CPFont / CPGraphic / CPMesh and the global g_DriveManager. The sound and profile pointers keep
 //   their stand-in wrappers (CPSound 0x009A72D0, CPProfile 0x009A7510: T not proven, not in the FAM10 list).
+// NFB7 (2026-12-08): the profile pointer is the shared CCountedPointer<CProfileManager> too (Ego_r.pdb CSystemManager::ProfileManager): 0x009A7510
+//   stores DeleteData 0x009A73B0, whose callee 0x009F9020 is ??1CProfileManager@@QAE@XZ (Ego_r 0x00B4C2B0 + FableWin 0x030C0370; it destroys
+//   ProfileTree / both maps / ProfileList at the STLport offsets of Ego_r's member order), so 0x009A7510 is Ego_r 0x00AF4C90 + FableWin 0x02F8DEE0
+//   ?Reset@?$CCountedPointer@VCProfileManager@@@@QAEXPAVCProfileManager@@@Z (declared only, as the FAM10 six); the CPProfile wrapper is gone.
 // HP37 (F567-2, carries F559-5; unit 009a6610): the row-local CDriveManager (stand-in slot ?v00@CDriveManager@@UAEXXZ, callee
 //   ?Initialise@CDriveManager@@QAEJPAVCSystemManager@@@Z) dropped for engine/CDriveManager.h's PATH class (Ego_r complete type: the
 //   CTBaseSingletonNoDefaultAlloc<CDriveManager> base, SystemManager +4, virtual ~CDriveManager; 8 bytes asserted) with HP37's
@@ -118,7 +122,6 @@ class CGraphicBankManager { public: unsigned char _body[8]; CGraphicBankManager(
 class CMeshBankManager { public: void* Base0; CDeviceResetCallback ResetCallback; long Pad8; CMeshBankManager(); };   // 0x00A0A110
 class CProfileManager { public: unsigned char _body[0x78]; CProfileManager(); };   // 0x009F9160
 struct CPSound : CCountedPointer<CSoundManager> { void Reset(CSoundManager* p); };           // 0x009A72D0
-struct CPProfile : CCountedPointer<CProfileManager> { void Reset(CProfileManager* p); };     // 0x009A7510
 class CInitBaseClass { public:
     virtual void v00();
     bool Valid;                                    // +0x04
@@ -177,7 +180,7 @@ class CSystemManager : public CInitBaseClass { public:
     bool UsingAccurateTimer;                            // +0xee
     void* AppReinitFunc;                                // +0xf0
     void* AppReinitContext;                             // +0xf4
-    CPProfile ProfileManager;                           // +0xf8
+    CCountedPointer<CProfileManager> ProfileManager;    // +0xf8 (Reset 0x009A7510)
     unsigned char SystemColours[0x164 - 0x100];         // +0x100
     CWideString TempPath;                               // +0x164
     unsigned char _pad168[0x16c - 0x168];

@@ -1,0 +1,46 @@
+# census: 576 landed sources (wt_BEH69, HEAD) naming CRandomAppearanceMorph / CParticleEmitterDatabase / CBodyPartMesh / the old spellings / OnDie, or including the two headers, compiled by the catalog route (census2.py); symbols:
+     0	??1CParticleEmitterDatabase@NParticleEngine@@QAE@XZ
+     1	?DeleteData@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@SIXPAX@Z
+     2	?Reset@?$CCountedPointer@VCParticleEmitterDatabase@NParticleEngine@@@@QAEXPAVCParticleEmitterDatabase@NParticleEngine@@@Z
+     3	??1CRandomAppearanceMorph@@QAE@XZ
+     4	?DeleteData@?$CCountedPointer@VCRandomAppearanceMorph@@@@SIXPAX@Z
+     5	?Reset@?$CCountedPointer@VCRandomAppearanceMorph@@@@QAEXPAVCRandomAppearanceMorph@@@Z
+     6	??$checked_delete@VCThingBodyReorienter@@@boost@@YIXPAVCThingBodyReorienter@@@Z
+     7	??1?$CArray@VCBodyPartMesh@CRandomAppearanceMorph@@@@QAE@XZ
+     8	??1?$vector@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@V?$allocator@V?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@std@@@std@@QAE@XZ
+     9	?Destroy_00676720@@YIXPAX@Z
+    10	?Destroy_00aecca0@@YIXPAX@Z
+    11	@Mapwho_PreDie@4
+    12	?CTCMapwho_Method@@YIXPAVCTCMapwho@@@Z
+    13	??1CTCMapwho@@QAE@XZ
+    14	??1CStringKeyedTable_006fd040@@QAE@XZ
+    15	?DestroyRange@@YIXPAUSNodeEntry@@0ABUSNonscalarPtrIteratorTag@@@Z
+    16	??1CMember_006753b0@@QAE@XZ
+    17	?DestroyRange_00675850@@YIXPAUSEntry_00675b10@@0ABUSScalarTag@@@Z
+    18	?OnDie@@YIXPAVCTCMapwho@@@Z
+    19	?Reset@CCountedPointer_00aecca0@@QAEXPAX@Z
+    20	?Reset@CCountedPointer_00676720@@QAEXPAX@Z
+    21	??1CVectorTriple_00675b10@@QAE@XZ
+    22	??1CRegionConnectionRecord_00aecb80@@QAE@XZ
+    23	??1CThingBodyReorienter@@QAE@XZ
+# rel  D:<defines idx>  U:<references idx>
+00/66/CTCMapwho_OnDie_00668ed0.cpp	D:13,18	U:
+00/67/CCountedPointerCRandomAppearanceMorph_Reset_00676840.cpp	D:20	U:9
+00/67/CCreatureDef_CCreatureDef_006765a0.cpp	D:	U:5
+00/67/CPersistContext_Transfer_00676740.cpp	D:3	U:8
+00/67/CTCMapwho_OnDie_00676720.cpp	D:18	U:11
+00/67/CVectorTriple00675b10_CVectorTriple00675b10_00675b10.cpp	D:21	U:16,17
+00/67/stdvector_operator_00675980.cpp	D:7	U:
+00/7a/CTCMapwho_OnDie_007a4120.cpp	D:18	U:
+00/7f/CCountedPointerCTCLightningNodeCLightningBranch_DeleteData_007f3f00.cpp	D:18	U:
+00/83/CThingDeadCreature_OnCreate_00835fd0.cpp	D:	U:23
+00/86/CRandomAppearanceMorph_CRandomAppearanceMorph_0086c4d0.cpp	D:	U:7
+00/86/stdvectorCArrayCRandomAppearanceMorphCBodyPartMesh_Mfillinsert_0086eca0.cpp	D:	U:7
+00/9a/CTCMapwho_OnDie_009a73b0.cpp	D:18	U:
+00/ae/CCountedPointerNParticleEngineCParticleEmitterDatabase_Reset_00aeccc0.cpp	D:19	U:10
+00/ae/CRegionConnectionRecord00aecb80_CRegionConnectionRecord00aecb80_00aecb80.cpp	D:22	U:14,15
+00/ae/CTCMapwho_OnDie_00aecca0.cpp	D:18	U:12
+00/ae/NParticleEngine_Initialise_00aebe20.cpp	D:1,2	U:
+CENSUS_DONE 576
+# CLFAIL: 0
+# carriers pk'd HEAD v after root: see PK_AFTER.txt (00676740 ~CRandomAppearanceMorph NOADDR -> EQ at 0x00675B10; 00aebe20 DeleteData<CParticleEmitterDatabase> NEQ at both; 00675980 ~CArray<CBodyPartMesh> NEQ at both)

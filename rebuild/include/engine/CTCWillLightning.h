@@ -37,6 +37,11 @@ public:
     class CLightningBeam {
     public:
         CLightningBeam(CThing* home, CThing* target);                    // 0x007A0630
+#ifdef FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_DTOR_DECL
+        // NFB7 opt-in (row 0x007A4120 CCountedPointer<CLightningBeam>::DeleteData): the destructor declared only (Ego_r.pdb 0x007A5D60 /
+        // FableWin.pdb 0x026B0170 ??1CLightningBeam@CTCWillLightning@@QAE@XZ), so `delete` calls retail's out-of-line copy 0x007A0770.
+        ~CLightningBeam();                                               // 0x007A0770
+#endif
 #ifdef FABLE_RETAIL_CTCWILLLIGHTNING_BEAM_FRAMEUPDATE
         void Activate();                                                 // 0x007A1380 (Ego_r.pdb ?Activate@CLightningBeam@CTCWillLightning@@QAEXXZ)
         void Deactivate(CIntelligentPointer<CThingCreatureBase> player); // 0x0079FE90

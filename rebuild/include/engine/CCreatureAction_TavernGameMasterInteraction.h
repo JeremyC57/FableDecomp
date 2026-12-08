@@ -16,6 +16,16 @@
 // Needs (defined by the including row, above its first #include): FABLE_RETAIL_BASE_OBJECT, FABLE_RETAIL_CCREATUREACTIONBASE.
 #include "engine/CCreatureActionBase.h"
 class CCreatureActionBase;
+#ifdef FABLE_RETAIL_CCREATUREACTION_TAVERNGAMEMASTERINTERACTION_CTOR
+// Opt-in (agent T1B6, 2026-12-08; ruling R-T1B5-1): the user constructor, Ego_r.pdb + FableWin.pdb
+// ??0CCreatureAction_TavernGameMasterInteraction@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z (public; landed 0x0062DF40), and PTarget typed as the
+// CIntelligentPointer<CThing> the flat line names (same offset and size), so that the destructor Ego_r.pdb and FableWin.pdb both
+// mark `public virtual compiler-generated` (none declared here) destroys it: FableWin ??1CCreatureAction_TavernGameMasterInteraction@@UAE@XZ, out of line at 0x00628FB0.
+// Needs (defined by the including row, above its first #include): FABLE_RETAIL_CINTELLIGENTPOINTER.
+#include "engine/CIntelligentPointer.h"
+class CThing;
+class CThingCreatureBase;
+#endif
 #pragma pack(push, 1)
 class CCreatureAction_TavernGameMasterInteraction : public CCreatureActionBase {
 public:
@@ -24,11 +34,16 @@ public:
     virtual void Initialise();                                            // slot 12 0x00845B10 ?Initialise@CCreatureAction_TavernGameMasterInteraction@@UAEXXZ
     virtual bool IsToHaveEmptyHands() const;                              // slot 36 0x0062DFE0 ?IsToHaveEmptyHands@CCreatureAction_TavernGameMasterInteraction@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_TAVERNGAMEMASTERINTERACTION_CTOR
+    CCreatureAction_TavernGameMasterInteraction(CThingCreatureBase& owner, CThing* target); // 0x0062DF40
+    CIntelligentPointer<CThing> PTarget;                     // +0xa8
+#else
     unsigned char PTarget[0x8];                              // +0xa8 CIntelligentPointer<CThing>
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_TavernGameMasterInteraction) == 0xb0);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_TavernGameMasterInteraction, PTarget) == 0xa8);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_TavernGameMasterInteraction) == 0xb0);
+FABLE_STATIC_ASSERT_AT(31, offsetof(CCreatureAction_TavernGameMasterInteraction, PTarget) == 0xa8);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_TavernGameMasterInteraction {

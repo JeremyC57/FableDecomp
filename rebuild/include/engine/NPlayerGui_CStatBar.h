@@ -41,6 +41,17 @@ protected:
  // (protected; out of line in retail at 0x00645F2E, landed). Declaration only.
  void DrawChangeText(const C2DVector&,const CWideString&,const CRGBColour&);                    // 0x00645F2E
 #endif
+#ifdef FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW
+ // NFB8 opt-in (run statbar, rows 0x00645CE9 / 0x00646A46 / 0x007E5680 / 0x005EA400): the two static __fastcall box drawers, out of line in
+ // retail. Ego_r.pdb + FableWin.pdb (0x02100BC5) ?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@
+ // VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N@Z (public, 0x00646A46, `ret 18h`)
+ // and Ego_r.pdb + FableWin.pdb (0x02100D3B) ?DrawStatBox@CStatBar@NPlayerGui@@KIX...JE_N44@Z (protected, 0x00645853, the overload of the
+ // virtual above). Declarations only: no layout change. The block ends protected, as the members below it are.
+public:
+ static void FABLE_FASTCALL DrawStatBoxWithText(const CEnginePrimitivePrepareInfo&,std::vector<CEnginePrimitiveHandle>&,const C2DVector&,long,const CWideString&,long,unsigned char,bool);   // 0x00646A46
+protected:
+ static void FABLE_FASTCALL DrawStatBox(const CEnginePrimitivePrepareInfo&,std::vector<CEnginePrimitiveHandle>&,const C2DVector&,long,const CWideString&,long,unsigned char,bool,bool,bool);   // 0x00645853
+#endif
 #ifdef FABLE_RETAIL_NPLAYERGUI_CSTATBAR_CHANGE_TEXT_PASS23
  // Both original nested class records; native size36, needed for normal list lifetimes.
  class CChangeText {public:

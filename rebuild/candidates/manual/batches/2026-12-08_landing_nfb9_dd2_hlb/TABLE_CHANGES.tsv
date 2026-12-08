@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?CTCMapwho_helper@@YIXPAVCTCMapwho@@@Z	0048d7c0	0048d890	respelt to the PDB spelling below
+add	??1CHeroLogBook@@QAE@XZ	0048d7c0	0048d890	Ego_r.pdb 0x00496A20 + FableWin.pdb 0x01AD5F30 ~CHeroLogBook: 0x0048D890 now calls the destructor by its PDB spelling; 0x0048D7C0's own self (??1CKeyedDefStringTable@@QAE@XZ, made-up class) is NAME_FIXES
+delete	?Destroy_0048d890@@YIXPAX@Z	0048d890	0048d8b0	respelt: 0x0048D8B0 now stores ?DeleteData@?$CCountedPointer@VCHeroLogBook@@@@SIXPAX@Z = 0x0048D890's new self

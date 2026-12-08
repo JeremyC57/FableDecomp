@@ -1,0 +1,3 @@
+address	class	verdict	reason	headers
+00ec29f0	NScript::CV_RandomPopulationSimScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS, EQ 1849/1849; pick-any EQ 4 / NEQ 0 (both checkers); visible `__declspec(noinline) inline` ~CTimer (GOTCHAS 2026-11-24, landed 0x00E11670) + FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE	engine/NScript_CV_RandomPopulationSimScript.h (FABLE_RETAIL_RANDOMPOPULATIONSIMSCRIPT_HIGHDETAIL, new, add-only)
+0062a180	CWorld	HELD	not authored: six B-owned CCreatureAction_* headers need ctor (and, per R1, possibly dtor) declarations (HEADER_REQUESTS.tsv, R-T1B5-1) and five landed dtor rows carry made-up names (NAME_FIXES.tsv); see $A/HELD.tsv	(none)

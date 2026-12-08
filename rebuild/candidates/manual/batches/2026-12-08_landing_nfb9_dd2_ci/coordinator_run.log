@@ -1,0 +1,91 @@
+pre dd2_ci
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_dd2_ci/REPORT_pre.md
+pre dd2_hlb
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_dd2_hlb/REPORT_pre.md
+pre dd2_psc
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_dd2_psc/REPORT_pre.md
+pre dd2_shared
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_dd2_shared/REPORT_pre.md
+pre dd2_snd
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_dd2_snd/REPORT_pre.md
+pre inv581
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_inv581/REPORT_pre.md
+pre ondiecd
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_ondiecd/REPORT_pre.md
+pre unsheathe2
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_unsheathe2/REPORT_pre.md
+total 64344 {'agree_unverified': 3371, 'agree_std': 5553, 'a
+ok
+land dd2_ci
+OK   lander: 4 landed, 0 held; multi-target lines 21 -> 21
+ok
+land dd2_hlb
+OK   lander: 2 landed, 0 held; multi-target lines 21 -> 21
+ok
+land dd2_psc
+OK   lander: 2 landed, 0 held; multi-target lines 21 -> 21
+ok
+land dd2_shared
+OK   lander: 2 landed, 0 held; multi-target lines 21 -> 21
+ok
+land dd2_snd
+OK   lander: 2 landed, 0 held; multi-target lines 21 -> 21
+ok
+land inv581
+OK   lander: 1 landed, 0 held; multi-target lines 21 -> 21
+ok
+land ondiecd
+OK   lander: 1 landed, 0 held; multi-target lines 21 -> 21
+ok
+land unsheathe2
+      rewitness	??1CSymbolMap@@QAE@XZ	006fd040	00af1600 -> 006f9be0
+desc added 2
+17
+OK   tracker against base.json: exactly the 16 expected moves; agree_pdb 34209, agree_std 5553
+== dd2_ci
+OK   pk_all --leaf on all 4 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 4 rows): rows with a missing pair 3 of 4; control 1 of 1 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 3} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_dd2_ci/REPORT_post.md
+HAND_TABLE_CHANGES_1.tsv PAIRS.tsv summary.txt 
+== dd2_hlb
+OK   pk_all --leaf on all 2 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 2 rows): rows with a missing pair 1 of 2; control 1 of 1 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_dd2_hlb/REPORT_post.md
+HAND_TABLE_CHANGES_1.tsv PAIRS.tsv summary.txt 
+== dd2_psc
+OK   pk_all --leaf on all 2 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 2 rows): rows with a missing pair 2 of 2; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 2} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_dd2_psc/REPORT_post.md
+HAND_TABLE_CHANGES_1.tsv PAIRS.tsv summary.txt 
+== dd2_shared
+OK   pk_all --leaf on all 2 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 2 rows): rows with a missing pair 1 of 2; control 1 of 1 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_dd2_shared/REPORT_post.md
+HAND_TABLE_CHANGES_1.tsv PAIRS.tsv summary.txt 
+== dd2_snd
+OK   pk_all --leaf on all 2 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 2 rows): rows with a missing pair 1 of 2; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_dd2_snd/REPORT_post.md
+HAND_TABLE_CHANGES_1.tsv PAIRS.tsv summary.txt 
+== inv581
+OK   pk_all --leaf on all 1 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 0 of 1; control 1 of 1 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_inv581/REPORT_post.md
+PAIRS.tsv summary.txt 
+== ondiecd
+OK   pk_all --leaf on all 1 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 1 rows): rows with a missing pair 0 of 1; control 0 of 0 table lines reproduced (0 through a slot), 0 not
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb9/lc_ondiecd/REPORT_post.md
+PAIRS.tsv summary.txt 
+== unsheathe2
+FAIL pk_all --leaf: 3 finding(s)
+      008cd820: no landed object
+      008cda30: no landed object
+      00af1600: no landed object
+
+DONE

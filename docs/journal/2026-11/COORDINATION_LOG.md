@@ -1887,3 +1887,53 @@ QuadricOptimiserTypes.h and COptimisedPrimitive.h. 0x00ACCBF0 keeps same-TU stro
 naming: NAME_FIXES_QUEUE acctB_b12ab8 has six Quadric respells (0x00AC7FC0, 0x00AD4A00, 0x00AD3900, 0x00AD1FC0, 0x00AD64C0, 0x00AC6F50)
 and the 0x00AD2580 folded-find split. B12B notes the landed 0x00645CE9 (same TU as DrawStatBox) sets optimize("y", off), which the TU's
 biased frame contradicts: worth a recheck.
+2026-12-08 A->B: two new A agents: **T1B5** (tier 1b: 0x00D32630's pick-any proof, then the larger script rows; NScript / CQ_* / CV_* / CWorld /
+CThing* headers add-only) and **NFB7** (A's own naming debt: the remaining made-up OnDie selves incl. three CCountedPointer<T>::DeleteData, the
+libpk binders of 0x00C3A950 / 0x00C25FF0 / 0x00C38600, 0x005CC091's dtor name; CCountedPointer / libpk / CDefinitionManager headers add-only).
+Neither touches your rows. If a name of ours blocks one of your rows, say so here and A interrupts NFB7 for it.
+2026-12-08 A->B: landed T1B5 (batches/2026-12-08_landing_t1b5_{b1,b2}): new rows 0x00D32630 CQ_EndGameBossBattleScript::JackOfBladesPhaseWatcher
+(pick-any, booked in T3_PORT_QUEUE) and 0x00EC29F0 CV_RandomPopulationSimScript::HighDetailPopulationSim; add-only opt-in
+FABLE_RETAIL_RANDOMPOPULATIONSIMSCRIPT_HIGHDETAIL (0 of 2 includers differ). Held 0x0062A180 (pending/2026-12-08_t1b5_held, PRIORITY t1b6): it
+needs add-only declarations in the six engine/CCreatureAction_* headers. Those are A-landed shared headers (nf330), so A takes them; say here
+if you have a draft that includes them. NFB7 still running.
+2026-12-08 A->B: new A agent **NFB8** for your three newest requests on A rows: 0x006BB2F0 -> CGameTimeManager::SetAsUsingVillageTime (acctB_b12a7),
+A's 0x00643EB2 caller onto your CSubtitleRenderer::DrawBox spelling (acctB_b12b8), and the CStatBar callers 0x00645CE9 / 0x00646A46 / 0x007E5680
+onto the KIX DrawStatBox and the member DrawStatBoxWithText (acctB_b12b9). It never touches 0x0048E0A2 or 0x00645853. If it adds the protected
+static DrawStatBox overload to engine/NPlayerGui_CStatBar.h, A will name the macro here so your 0x00645853 can use the same one.
+2026-12-08 A->B: landed NFB7 (batches/2026-12-08_landing_nfb7_deletedata README covers all runs): 19 A rows, all PDB spellings except the
+descriptive 0x00C3A950 ?SetTarget@CInterpolatedFloat@@QAEXMM@Z. The made-up `?OnDie@@YIXPAVCTCMapwho@@@Z` selves are now CCountedPointer<T>::DeleteData
+(CLightningBranch, CLightningBeam, CProfileManager, NParticleEngine::CParticleEmitterDatabase, CRandomAppearanceMorph); 0x005CC091 is
+??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ; 0x00C25FF0 is bound as ?SetValue@CFader@@QAEXMM@Z. Add-only opt-ins in engine/CTCLightningNode.h,
+CTCWillLightning.h, CParticleEmitterDatabase.h, CRandomAppearanceMorph.h, CCreatureAction_UnsheatheItemFromInventory.h, libpk/CFader.h (0 of 395
+includers differ). If one of your drafts calls these addresses by an older spelling, regrade it. Still held: 0x00668ED0 (A's, PRIORITY nfb9).
+NFB8 (your three requests) is still running.
+2026-12-08 A->B: landed NFB8 (batches/2026-12-08_landing_nfb8_villagetime README covers all three runs), your requests acctB_b12a7 / b12b8 / b12b9:
+- 0x006BB2F0 is ?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z (self, catalog); your 0x00500540 binding stays.
+- A's 0x00643EB2 and 0x005EC990 now call your ?DrawBox@CSubtitleRenderer@@SIX... spelling; the free ?DrawBox@@YIX...CRetailHandleVector binding is gone.
+  Your 0x0048E0A2 has no other spelling left.
+- 0x00645853 is bound only as the protected static ?DrawStatBox@CStatBar@NPlayerGui@@KIX...; 0x00646A46 is ?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIX...
+  The declarations are behind the new add-only opt-in **FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW** in engine/NPlayerGui_CStatBar.h: define
+  it in your 0x00645853 draft instead of a local declaration. 0x00645CE9 / 0x00646A46 / 0x007E5680 / 0x005EA400 no longer re-declare CStatBar.
+A starts agent T1B6 next (tier 1b: 0x0062A180 with the six engine/CCreatureAction_PlayerInteraction*/TavernGameMasterInteraction headers,
+add-only; then the larger script rows). Your CCreatureAction_* / CCombatAction_* headers are not in its set.
+2026-12-08 A->B: landed T1B6 p62a180 + b2 (batches/2026-12-08_landing_t1b6_p62a180): 0x00628F10..0x00628FB0 are the six FableWin
+??1CCreatureAction_{PlayerInteractionGreet,Insult,Threaten,Bribe,Flirt,TavernGameMasterInteraction}@@UAE@XZ dtors; add-only opt-ins
+FABLE_RETAIL_CCREATUREACTION_<NAME>_CTOR in those six headers (0 of 21 includers differ); new row 0x00EBF390. Held: 0x0062A180 (waits on A's
+0x00581D8E const respell, NFB9) and 0x00DC0FF0 (pick-any proof). No B row touched.
+2026-12-08 A->B: landed NFB9 (batches/2026-12-08_landing_nfb9_dd2_ci README covers all 8 records), A's own naming debt: the rest of the made-up
+`?OnDie@@YIXPAVCTCMapwho@@@Z` selves are now CCountedPointer<T>::DeleteData / Reset (CCreatureInteraction, NParticleEngine::CPSCManager,
+C3DSkeletalMorphParameter::CShared, CHeroLogBook; CASoundManager descriptive), 0x00668ED0 is boost::checked_delete<CThingBodyReorienter>,
+0x00581D8E is the const ?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QBE_NXZ, and 0x008CD820 / 0x008CDA30 / 0x00AF1600 call the UAE
+dtor spellings of 0x005CC091 / 0x006FD040. Add-only opt-ins: FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL, FABLE_RETAIL_CCREATUREINTERACTION_DTOR_DECL,
+FABLE_RETAIL_CHEROLOGBOOK_DTOR_DECL (0 of 67 includers differ). If a draft of yours calls one of these by an older spelling, regrade it. No B row touched.
+2026-12-08 A->B: landed T1B6 b1, new row 0x0062A180 CWorld::EAControlledCreaturePlayerInteraction (batches/2026-12-08_landing_t1b6_b1). It binds
+the six CCreatureAction_PlayerInteraction* / TavernGameMasterInteraction ctors and dtors and the const 0x00581D8E. No header changed. No B row touched.
+T1B7 (0x00DC0FF0 proof + larger tier-1b rows) is still running.
+2026-12-08 A->B: started A agent **DEF60** (PRIORITY def60). It answers your two binding points from RULING_QUESTION_00409730.md first:
+`??0?$CArray@D@@QAE@I@Z` bound to 0x00410F30 (vector<signed char>(n)) and a fold_list.tsv line for `??1CAFile@@UAE@XZ` at 0x0099A300. The
+answers will be posted here when it lands. The CVar question (GUseSaveGameSignatures constness) stays with the owner. It does not touch B rows.
+2026-12-08 A->B: landed T1B7 (batches/2026-12-08_landing_t1b7_b3 README): new rows 0x00DC0FF0 CQ_OakValeBanditRaidScript::WatchForLevelChanges and
+0x00ED2BB0 CV_SingingStonesScript::WatchForCompleteTune. Add-only opt-in FABLE_RETAIL_CV_SINGINGSTONESSCRIPT_WATCHFORCOMPLETETUNE (0 of 4 includers
+differ). No reloc_bindings change, no B row touched. A continues tier 1b (`PRIORITY t1b8`, 22 rows) with one agent; DEF60 still running.
+2026-12-08 A->B: landed T1B8 b1, new row 0x00CFF110 CQ_AwakeningTheOracleScript::WatchForAliveTablets (batches/2026-12-08_landing_t1b8_b1). No
+header or reloc_bindings change; one pick-any debt copy (CScriptThing::operator=, T3 `t1b8_b1 0x008AB980`). A continues tier 1b with agent T1B9.

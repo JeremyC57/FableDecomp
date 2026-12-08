@@ -65,6 +65,11 @@ public:
 #else
     CLightningBranch(CThing& target) : PTarget(&target), Timer(0) { }
 #endif
+#ifdef FABLE_RETAIL_CTCLIGHTNINGNODE_BRANCH_DTOR_DECL
+    // NFB7 opt-in (row 0x007F3F00 CCountedPointer<CLightningBranch>::DeleteData): the destructor declared only (Ego_r.pdb 0x007EB810 /
+    // FableWin.pdb 0x027AE830 ??1CLightningBranch@CTCLightningNode@@QAE@XZ), so `delete` calls retail's out-of-line copy 0x007F2360.
+    ~CLightningBranch();                                                 // 0x007F2360
+#endif
     CIntelligentPointer<CThing> PTarget;                                 // +0x00 (descriptive)
     CIntelligentPointer<CThing> PEffect;                                 // +0x08 (descriptive)
     long                        Timer;                                   // +0x10 (descriptive)

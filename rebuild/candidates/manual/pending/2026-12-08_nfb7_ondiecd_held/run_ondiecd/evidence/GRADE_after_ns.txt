@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00668ed0   WARN SHARED_HEADER_AVAILABLE CThingBodyReorienter (engine/CThingBodyReorienter.h)
+00668ed0   RELOCATION_MATCH PASS   DeleteObject_00668ed0
+
+WINS: 1
+  00668ed0 RELOCATION_MATCH _global::??$checked_delete@VCThingBodyReorienter@@@boost@@YIXPAVCThingBodyReorienter@@@Z
+EXIT 0

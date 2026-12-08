@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+008cd820	ACCEPT	?FinishAction@CCreatureAction_BattleChargeImpact@@QAEXXZ	?FinishAction@CCreatureAction_BattleChargeImpact@@QAEXXZ	binder respell: the local CCreatureAction_UnsheatheItemFromInventory destructor declared virtual, so the call to 0x005CC091 spells ??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ (Ego_r + FableWin; RTTI-virtual); self unchanged; HEAD test kept
+008cda30	ACCEPT	?FinishAction@CCreatureAction_BattleChargeMiss@@QAEXXZ	?FinishAction@CCreatureAction_BattleChargeMiss@@QAEXXZ	binder respell, same edit as 0x008CD820; self unchanged; HEAD test kept
+00af1600	ACCEPT	??1CParticleDataBank@NParticleEngine@@UAE@XZ	??1CParticleDataBank@NParticleEngine@@UAE@XZ	binder respell: the local 36-byte CSymbolMap stand-in replaced by engine/CSymbolMap.h (virtual ~CSymbolMap), so both member destructor calls spell ??1CSymbolMap@@UAE@XZ = 0x006FD040's self; self unchanged; HEAD test kept

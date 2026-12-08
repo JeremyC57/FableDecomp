@@ -16,48 +16,42 @@
 // constructor as `offset + pos` per coordinate (Y first, right to left; a temporary would share the later dimensions
 // slot and the inline operator+ computes X first), converted into a second named local; the right-align arithmetic parks
 // a partial in the dead `rightAlign` slot, the white colour temporary reuses that slot.
+// NFB8 (run statbar): the class is the shared engine/NPlayerGui_CStatBar.h (opt-in FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW declares this
+//   member and the protected static DrawStatBox overload 0x00645853 under their Ego_r.pdb / FableWin.pdb spellings), on the shared
+//   CPlayerGuiDef / C2DVector / CRGBColour / CFontBank / CDisplayManager; was a local CStatBar with a local std::vector.
 #pragma optimize("s", on)
-class C2DVector { public:
-    float X;
-    float Y;
-    C2DVector() {}
-    C2DVector(float x, float y) : X(x), Y(y) {}
-};
-
-class CRGBColour { public:
-    unsigned char B, G, R, A;
-    CRGBColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) { R = r; G = g; B = b; A = a; }
-};
-
-class CWideString;
-class CEnginePrimitivePrepareInfo;
-class CEnginePrimitiveHandle { public: unsigned long m_handle; };
-
-namespace std {
-template <class T> class allocator {};
-template <class T, class A = allocator<T> > class vector {
-public:
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-};
-}
-
-class C2DExtentsI { public: long Width, Height; };
-class CDisplayManager { public: const C2DExtentsI GetRenderTargetDimensions(); };   // 0x009BEDC0
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPLAYERGUI
+#define FABLE_RETAIL_CPLAYERGUI_GUIMODE
+#define FABLE_RETAIL_CPLAYERGUI_PEEKGUIDEF
+#define FABLE_RETAIL_CPLAYERGUIDEF_CLASS
+#define FABLE_RETAIL_CFONTBANK
+#define FABLE_RETAIL_CFONTBANK_VSTRINGWIDTH
+#define FABLE_RETAIL_CDISPLAYMANAGER
+#define FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW
+#include "fable_string.h"
+#include "engine/C2DVector.h"
+#include "engine/CRGBColour.h"
+#include "engine/CFontBank.h"
+#include "engine/Win32Types.h"
+#include "engine/Direct3D9Types.h"
+#include "engine/CDisplayManager.h"
+#include "engine/NUISystem_CManager.h"
+#include "engine/CPlayerGui.h"
+#include "engine/CPlayerGuiDef.h"
+#include "engine/NPlayerGui_CStatBar.h"
 extern CDisplayManager* GPDisplayManager;                              // 0x013B8390
 
-void __fastcall GFACoordToVCoord(const C2DVector& in, C2DVector& out);  // 0x009E21D0
-float __fastcall GFAXToVX(float x);                                     // 0x009E1DA0
-
-class CFontBank {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual bool Preload(const CWideString& text, bool wait) const;     // slot 4 (+0x10)
-    float GetVStringWidth(const CWideString& text) const;               // 0x0043E4D0
-};
-
-enum EEngine2DLayer { ENGINE_2D_LAYER_TEXT = 0x43 };
+void FABLE_FASTCALL GFACoordToVCoord(const C2DVector& in, C2DVector& out);  // 0x009E21D0
+float FABLE_FASTCALL GFAXToVX(float x);                                     // 0x009E1DA0
 
 struct CGameUI {
     unsigned char _pad[0x138];
@@ -67,39 +61,19 @@ struct CGameUI {
 };
 extern CGameUI* g_pGameUI;                                              // 0x013B8790
 
-class CPlayerGuiDef { public:
-    unsigned char _pad[0x4ac];
-    C2DVector     MoneyTextOffset;                                      // +0x4AC (retail)
-};
-extern const CPlayerGuiDef* __fastcall PeekGuiDef();                    // 0x00438570
-
-namespace NPlayerGui {
-
-class CStatBar {
-public:
-    static void __fastcall DrawStatBox(const CEnginePrimitivePrepareInfo& info, std::vector<CEnginePrimitiveHandle>& handles,
-        const C2DVector& pos, long graphic, const CWideString& text, long value, unsigned char alpha, bool withText, bool flag,
-        bool extra);                                                    // 0x00645853
-    static void __fastcall DrawStatBoxWithText(const CEnginePrimitivePrepareInfo& info,
-        std::vector<CEnginePrimitiveHandle>& handles, const C2DVector& pos, long graphic, const CWideString& text, long value,
-        unsigned char alpha, bool rightAlign);
-};
-
-void __fastcall CStatBar::DrawStatBoxWithText(const CEnginePrimitivePrepareInfo& info,
+void FABLE_FASTCALL NPlayerGui::CStatBar::DrawStatBoxWithText(const CEnginePrimitivePrepareInfo& info,
     std::vector<CEnginePrimitiveHandle>& handles, const C2DVector& pos, long graphic, const CWideString& text, long value,
     unsigned char alpha, bool rightAlign)
 {
     DrawStatBox(info, handles, pos, graphic, text, value, alpha, rightAlign, false, true);
     CFontBank* font = g_pGameUI->Font;
-    const CPlayerGuiDef* def = PeekGuiDef();
-    C2DVector screenPos(def->MoneyTextOffset.X + pos.X, def->MoneyTextOffset.Y + pos.Y);
+    const CPlayerGuiDef& def = CPlayerGui::PeekGuiDef();
+    C2DVector screenPos(def.MoneyTextOffset.X + pos.X, def.MoneyTextOffset.Y + pos.Y);
     C2DVector textPos;
     GFACoordToVCoord(screenPos, textPos);
     if (rightAlign)
-        textPos.X = GFAXToVX((float)GPDisplayManager->GetRenderTargetDimensions().Width) - textPos.X
+        textPos.X = GFAXToVX((float)GPDisplayManager->GetRenderTargetDimensions().X) - textPos.X
                   - font->GetVStringWidth(text);
     font->Preload(text, false);
-    g_pGameUI->Draw2DText(textPos, text, font, CRGBColour(255, 255, 255, 255), 1.0f, ENGINE_2D_LAYER_TEXT, false);
-}
-
+    g_pGameUI->Draw2DText(textPos, text, font, CRGBColour(255, 255, 255, 255), 1.0f, ENGINE_2D_LAYER_0, false);
 }

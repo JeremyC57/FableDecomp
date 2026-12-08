@@ -41,6 +41,10 @@ public:
     // Agent T1B1 (tier 1b): Ego_r.pdb + FableWin.pdb ?WatchForSpokenToDemonDoors@CV_SingingStonesScript@NScript@@QAEXXZ. Declaration only.
     void WatchForSpokenToDemonDoors();                                   // 0x00ED13B0
 #endif
+#ifdef FABLE_RETAIL_CV_SINGINGSTONESSCRIPT_WATCHFORCOMPLETETUNE
+    // Agent T1B7 (tier 1b): Ego_r.pdb + FableWin.pdb ?WatchForCompleteTune@CV_SingingStonesScript@NScript@@QAEXXZ. Declaration only.
+    void WatchForCompleteTune();                                         // 0x00ED2BB0
+#endif
     class CSingingStone;                                                 // Alloc 0x00ED1420
     class CManWithDoorName : public CEntityScriptBase {
     public:

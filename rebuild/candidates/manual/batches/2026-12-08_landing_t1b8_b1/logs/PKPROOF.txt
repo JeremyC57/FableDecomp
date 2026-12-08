@@ -1,0 +1,11 @@
+pk_all:      11 EQ       1 NEQ      21 NOADDR 
+pvr: EQ 9 NEQ 1
+  NEQ 008ab980 25 ??4CScriptThing@@QAEAAV0@ABV0@@Z [not referenced by the leaf]
+     0e7fc470adef insns=10 00cff110.obj
+     nosym        insns=0 00d321c0.obj
+     nosym        insns=0 00d32630.obj
+     nosym        insns=0 00d62480.obj
+     nosym        insns=0 00d647f0.obj
+     9bf57d70384c insns=12 00d6d670.obj
+     nosym        insns=0 00d8bcd0.obj
+  pk NEQ 008ab980	??4CScriptThing@@QAEAAV0@ABV0@@Z

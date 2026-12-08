@@ -1,0 +1,5 @@
+addr       parity           behav  name
+006bb2f0   MATCH            PASS   SetAsUsingVillageTime
+
+WINS: 1
+  006bb2f0 MATCH CGameTimeManager::?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z

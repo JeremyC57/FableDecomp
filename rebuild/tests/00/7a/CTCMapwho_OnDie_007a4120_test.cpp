@@ -1,25 +1,29 @@
+// Pass: OK_007a4120
+// Behaviour test for 0x007A4120 CCountedPointer<CTCWillLightning::CLightningBeam>::DeleteData: a null pointer does nothing; otherwise ~T then operator delete on the same
+// pointer.
 #include <stdio.h>
 
-class CTCMapwho { public: int tag; };
+static int g_dtor = 0;
+static int g_free = 0;
+static void* g_freed = 0;
 
-static int g_member = 0;
-static int g_helper = 0;
-static CTCMapwho* g_last = 0;
+class CTCWillLightning { public: class CLightningBeam { public: ~CLightningBeam(); }; };
+CTCWillLightning::CLightningBeam::~CLightningBeam() { g_dtor++; }   // 0x007A0770 (Ego_r.pdb ??1CLightningBeam@CTCWillLightning@@QAE@XZ)
+void operator delete(void* p) { g_free++; g_freed = p; }
 
-extern "C" void __fastcall Mapwho_Member(CTCMapwho* self){ g_member++; g_last = self; }
-void __cdecl operator delete(void* self)
+template <class T> class CCountedPointer {
+public:
+    static void __fastcall DeleteData(void* data);   // the row: ?DeleteData@?$CCountedPointer@VCLightningBeam@CTCWillLightning@@@@SIXPAX@Z
+};
+
+int main()
 {
-    CTCMapwho* self_c = (CTCMapwho*)self; (void)self_c; g_helper++; g_last = self_c; return; }
-
-void __fastcall OnDie(CTCMapwho* self);
-
-int main(){
-    OnDie(0);
-    if (g_member != 0 || g_helper != 0) { printf("FAIL null\n"); return 1; }
-    CTCMapwho obj; obj.tag = 7;
-    OnDie(&obj);
-    if (g_member != 1 || g_helper != 1) { printf("FAIL count\n"); return 1; }
-    if (g_last != &obj) { printf("FAIL arg\n"); return 1; }
+    int obj = 7;
+    CCountedPointer<CTCWillLightning::CLightningBeam>::DeleteData(&obj);
+    if (g_dtor != 1 || g_free != 1 || g_freed != &obj) { printf("FAIL a\n"); return 1; }
+    g_dtor = g_free = 0; g_freed = 0;
+    CCountedPointer<CTCWillLightning::CLightningBeam>::DeleteData(0);
+    if (g_dtor != 0 || g_free != 0) { printf("FAIL b\n"); return 1; }
     printf("OK_007a4120\n");
     return 0;
 }

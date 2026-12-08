@@ -42360,7 +42360,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00628f10'
-        Module = '_global'
+        Module = 'CCreatureAction_PlayerInteractionGreet'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f10.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f10_test.cpp'
         PassPattern = 'OK_00628f10'
@@ -42802,7 +42802,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048d890'
-        Module = '_global'
+        Module = 'CCountedPointer<CHeroLogBook>'
         Source = '00/48/CTCMapwho_OnDie_0048d890.cpp'
         TestSource = '00/48/CTCMapwho_OnDie_0048d890_test.cpp'
         PassPattern = 'OK_0048d890'
@@ -43019,7 +43019,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00668ed0'
-        Module = '_global'
+        Module = 'boost'
         Source = '00/66/CTCMapwho_OnDie_00668ed0.cpp'
         TestSource = '00/66/CTCMapwho_OnDie_00668ed0_test.cpp'
         PassPattern = 'OK_00668ed0'
@@ -43124,7 +43124,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00676720'
-        Module = '_global'
+        Module = 'CCountedPointer<CRandomAppearanceMorph>'
         Source = '00/67/CTCMapwho_OnDie_00676720.cpp'
         TestSource = '00/67/CTCMapwho_OnDie_00676720_test.cpp'
         PassPattern = 'OK_00676720'
@@ -43222,7 +43222,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007a4120'
-        Module = '_global'
+        Module = 'CCountedPointer<CTCWillLightning::CLightningBeam>'
         Source = '00/7a/CTCMapwho_OnDie_007a4120.cpp'
         TestSource = '00/7a/CTCMapwho_OnDie_007a4120_test.cpp'
         PassPattern = 'OK_007a4120'
@@ -43376,7 +43376,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a73b0'
-        Module = '_global'
+        Module = 'CCountedPointer<CProfileManager>'
         Source = '00/9a/CTCMapwho_OnDie_009a73b0.cpp'
         TestSource = '00/9a/CTCMapwho_OnDie_009a73b0_test.cpp'
         PassPattern = '009a73b0_TEST PASS'
@@ -43432,7 +43432,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a47040'
-        Module = '_global'
+        Module = 'CCountedPointer<C3DSkeletalMorphParameter::CShared>'
         Source = '00/a4/CTCMapwho_OnDie_00a47040.cpp'
         TestSource = '00/a4/CTCMapwho_OnDie_00a47040_test.cpp'
         PassPattern = '00a47040_TEST PASS'
@@ -43446,14 +43446,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aecbf0'
-        Module = '_global'
+        Module = 'CCountedPointer<NParticleEngine::CPSCManager>'
         Source = '00/ae/CTCMapwho_OnDie_00aecbf0.cpp'
         TestSource = '00/ae/CTCMapwho_OnDie_00aecbf0_test.cpp'
         PassPattern = '00aecbf0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00aecca0'
-        Module = '_global'
+        Module = 'CCountedPointer<NParticleEngine::CParticleEmitterDatabase>'
         Source = '00/ae/CTCMapwho_OnDie_00aecca0.cpp'
         TestSource = '00/ae/CTCMapwho_OnDie_00aecca0_test.cpp'
         PassPattern = '00aecca0_TEST PASS'
@@ -68039,7 +68039,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006bb2f0'
-        Module = 'CXMVPlaybackInfo'
+        Module = 'CGameTimeManager'
         Source = '00/6b/CXMVPlaybackInfo_CXMVPlaybackInfo_006bb2f0.cpp'
         TestSource = '00/6b/CXMVPlaybackInfo_CXMVPlaybackInfo_006bb2f0_test.cpp'
         PassPattern = 'OK_006bb2f0'
@@ -76139,7 +76139,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '008631a0'
-        Module = '_global'
+        Module = 'CCreatureInteraction'
         Source = '00/86/CGuiControlTreePane_SortTreeRecursively_008631a0.cpp'
         TestSource = '00/86/CGuiControlTreePane_SortTreeRecursively_008631a0_test.cpp'
         PassPattern = 'PASS_008631a0'
@@ -76783,28 +76783,28 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00628f30'
-        Module = '_global'
+        Module = 'CCreatureAction_PlayerInteractionInsult'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f30.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f30_test.cpp'
         PassPattern = 'PASS_00628f30'
     }
     [pscustomobject]@{
         Address = '00628f50'
-        Module = '_global'
+        Module = 'CCreatureAction_PlayerInteractionThreaten'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f50.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f50_test.cpp'
         PassPattern = 'PASS_00628f50'
     }
     [pscustomobject]@{
         Address = '00628f70'
-        Module = '_global'
+        Module = 'CCreatureAction_PlayerInteractionBribe'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f70.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f70_test.cpp'
         PassPattern = 'PASS_00628f70'
     }
     [pscustomobject]@{
         Address = '00628f90'
-        Module = '_global'
+        Module = 'CCreatureAction_PlayerInteractionFlirt'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f90.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628f90_test.cpp'
         PassPattern = 'PASS_00628f90'
@@ -77308,7 +77308,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00628fb0'
-        Module = '_global'
+        Module = 'CCreatureAction_TavernGameMasterInteraction'
         Source = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628fb0.cpp'
         TestSource = '00/62/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00628fb0_test.cpp'
         PassPattern = 'PASS_00628fb0'
@@ -93404,7 +93404,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00668e20'
-        Module = '_global'
+        Module = 'CCountedPointer<CCreatureInteraction>'
         Source = '00/66/CTCMapwho_OnDie_00668e20.cpp'
         TestSource = '00/66/CTCMapwho_OnDie_00668e20_test.cpp'
         PassPattern = 'PASS_00668e20'
@@ -105370,7 +105370,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a6c00'
-        Module = '_gapscan'
+        Module = 'CCountedPointer<CASoundManager>'
         Source = '00/9a/gapscan_sub009a6c00_009a6c00.cpp'
         TestSource = '00/9a/gapscan_sub009a6c00_009a6c00_test.cpp'
         PassPattern = 'PASS_009a6c00'
@@ -149568,7 +149568,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a72d0'
-        Module = 'CCountedPointer_009a6c00'
+        Module = 'CCountedPointer<CASoundManager>'
         Source = '00/9a/CCountedPointer009a6c00_Reset_009a72d0.cpp'
         TestSource = '00/9a/CCountedPointer009a6c00_Reset_009a72d0_test.cpp'
         PassPattern = '009a72d0_TEST PASS'
@@ -149722,7 +149722,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aecc30'
-        Module = 'CCountedPointer_00aecbf0'
+        Module = 'CCountedPointer<NParticleEngine::CPSCManager>'
         Source = '00/ae/CCountedPointer00aecbf0_Reset_00aecc30.cpp'
         TestSource = '00/ae/CCountedPointer00aecbf0_Reset_00aecc30_test.cpp'
         PassPattern = '00aecc30_TEST PASS'
@@ -149967,7 +149967,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0048d8b0'
-        Module = 'CCountedPointer_0048d890'
+        Module = 'CCountedPointer<CHeroLogBook>'
         Source = '00/48/CCountedPointer0048d890_Reset_0048d8b0.cpp'
         TestSource = '00/48/CCountedPointer0048d890_Reset_0048d8b0_test.cpp'
         PassPattern = '0048d8b0_TEST PASS'
@@ -150065,7 +150065,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00669440'
-        Module = 'CCountedPointer_00668e20'
+        Module = 'CCountedPointer<CCreatureInteraction>'
         Source = '00/66/CCountedPointer00668e20_Reset_00669440.cpp'
         TestSource = '00/66/CCountedPointer00668e20_Reset_00669440_test.cpp'
         PassPattern = '00669440_TEST PASS'
@@ -150226,7 +150226,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '009a7510'
-        Module = 'CCountedPointer_009a73b0'
+        Module = 'CCountedPointer<CProfileManager>'
         Source = '00/9a/CCountedPointer009a73b0_Reset_009a7510.cpp'
         TestSource = '00/9a/CCountedPointer009a73b0_Reset_009a7510_test.cpp'
         PassPattern = '009a7510_TEST PASS'
@@ -200583,7 +200583,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00675b10'
-        Module = 'CVectorTriple_00675b10'
+        Module = 'CRandomAppearanceMorph'
         Source = '00/67/CVectorTriple00675b10_CVectorTriple00675b10_00675b10.cpp'
         TestSource = '00/67/CVectorTriple00675b10_CVectorTriple00675b10_00675b10_test.cpp'
         PassPattern = '00675b10_TEST PASS'
@@ -227715,7 +227715,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007f2360'
-        Module = 'CLightningBranch'
+        Module = 'CTCLightningNode::CLightningBranch'
         Source = '00/7f/CLightningBranch_CLightningBranch_007f2360.cpp'
         TestSource = '00/7f/CLightningBranch_CLightningBranch_007f2360_test.cpp'
         PassPattern = '007f2360_TEST PASS'
@@ -283728,7 +283728,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00aecb80'
-        Module = 'CRegionConnectionRecord_00aecb80'
+        Module = 'NParticleEngine::CParticleEmitterDatabase'
         Source = '00/ae/CRegionConnectionRecord00aecb80_CRegionConnectionRecord00aecb80_00aecb80.cpp'
         TestSource = '00/ae/CRegionConnectionRecord00aecb80_CRegionConnectionRecord00aecb80_00aecb80_test.cpp'
         PassPattern = '00aecb80_TEST PASS'
@@ -306287,7 +306287,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c3a950'
-        Module = 'CInterpolatedFloat_00c3a950'
+        Module = 'CInterpolatedFloat'
         Source = '00/c3/CInterpolatedFloat00c3a950_SetTarget_00c3a950.cpp'
         TestSource = '00/c3/CInterpolatedFloat00c3a950_SetTarget_00c3a950_test.cpp'
         PassPattern = '00c3a950_TEST PASS'
@@ -412327,6 +412327,55 @@ $catalog = @(
         TestSource = '00/ac/QuadricOptimiserInternalsCOptimisedPrimitive_PerformSubContraction_00accbf0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00accbf0_TEST PASS'
+=======
+        Address = '00d32630'
+        Module = 'NScript::CQ_EndGameBossBattleScript'
+        Source = '00/d3/NScriptCQEndGameBossBattleScript_JackOfBladesPhaseWatcher_00d32630.cpp'
+        TestSource = '00/d3/NScriptCQEndGameBossBattleScript_JackOfBladesPhaseWatcher_00d32630_test.cpp'
+        PassPattern = '00d32630_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ec29f0'
+        Module = 'NScript::CV_RandomPopulationSimScript'
+        Source = '00/ec/NScriptCVRandomPopulationSimScript_HighDetailPopulationSim_00ec29f0.cpp'
+        TestSource = '00/ec/NScriptCVRandomPopulationSimScript_HighDetailPopulationSim_00ec29f0_test.cpp'
+        PassPattern = '00ec29f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ebf390'
+        Module = 'NScript::CV_ParanoidWhispersScript'
+        Source = '00/eb/NScriptCVParanoidWhispersScript_WatchForAngryTraders_00ebf390.cpp'
+        TestSource = '00/eb/NScriptCVParanoidWhispersScript_WatchForAngryTraders_00ebf390_test.cpp'
+        PassPattern = '00ebf390_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062a180'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreaturePlayerInteraction_0062a180.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreaturePlayerInteraction_0062a180_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
+        PassPattern = '0062a180_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ed2bb0'
+        Module = 'NScript::CV_SingingStonesScript'
+        Source = '00/ed/NScriptCVSingingStonesScript_WatchForCompleteTune_00ed2bb0.cpp'
+        TestSource = '00/ed/NScriptCVSingingStonesScript_WatchForCompleteTune_00ed2bb0_test.cpp'
+        PassPattern = '00ed2bb0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00dc0ff0'
+        Module = 'NScript::CQ_OakValeBanditRaidScript'
+        Source = '00/dc/NScriptCQOakValeBanditRaidScript_WatchForLevelChanges_00dc0ff0.cpp'
+        TestSource = '00/dc/NScriptCQOakValeBanditRaidScript_WatchForLevelChanges_00dc0ff0_test.cpp'
+        PassPattern = '00dc0ff0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00cff110'
+        Module = 'NScript::CQ_AwakeningTheOracleScript'
+        Source = '00/cf/NScriptCQAwakeningTheOracleScript_WatchForAliveTablets_00cff110.cpp'
+        TestSource = '00/cf/NScriptCQAwakeningTheOracleScript_WatchForAliveTablets_00cff110_test.cpp'
+        PassPattern = '00cff110_TEST PASS'
     }
 )
 

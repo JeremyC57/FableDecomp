@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?GetCurrentPopulationLevel@CV_RandomPopulationSimScript@NScript@@QAEJW4POPULATION_TYPES@12@@Z	00ec3270	00ec29f0	direct call from the leaf; the landed target row self-binds this exact spelling (self_symbols); Ego_r + FableWin
+add	?ChooseRandomVillagerFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ	00ec3130	00ec29f0	direct call from the leaf; the landed target row self-binds this exact spelling (self_symbols); Ego_r + FableWin
+add	?ChooseRandomGuardFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ	00ec3230	00ec29f0	direct call from the leaf; the landed target row self-binds this exact spelling (self_symbols); Ego_r + FableWin
+add	?ChooseRandomBanditFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ	00ec32f0	00ec29f0	direct call from the leaf; the landed target row self-binds this exact spelling (self_symbols); Ego_r + FableWin

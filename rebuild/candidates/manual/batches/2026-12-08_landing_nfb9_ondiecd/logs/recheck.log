@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00668ed0   RELOCATION_MATCH PASS   checked_delete<CThingBodyReorienter>
+
+WINS: 1
+  00668ed0 RELOCATION_MATCH boost::??$checked_delete@VCThingBodyReorienter@@@boost@@YIXPAVCThingBodyReorienter@@@Z

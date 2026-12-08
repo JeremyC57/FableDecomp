@@ -1,0 +1,26 @@
+variant	change (from src/00cff110.cpp draft 1)	size (retail 2180)	inline ~CScriptThing sites ours/retail	note
+base	draft 1: for(;!false;NewScriptFrame) + TRetVoid, count==0 {check; break}, while(pass>0), switch, iterator find-erase	2415	6/2	loop1 temp OOL, loop2/3 temps inline, 3 inline exit copies
+a	no trailing check after the outer loop	2375	6/2
+b	count==0 path `return` instead of `break`	2519	9/2
+c	no TRetVoid (plain return)	2415	6/2
+d	no count local (tablets.size()==0 in place)	2415	6/2
+e	do { } while (--pass > 0)	2586	9/2
+g	GFIntToCharString(grave_number++) instead of ++grave_number statement	2399	6/2
+i	every terminate check as do { if (...) return; } while (0)	2586	9/2
+j	every terminate check braced	2415	6/2
+k	if/else-if chain instead of switch(pass)	2416	6/2
+h	/Og- /d2vol6..12 + #pragma optimize("g", on)	2072	0/2	no expansion at all
+T	/d2inlT40..72 scan	2195(T42)/2337(T48)/2041(T52)/2290(T58-68)/2415(T70+)	0,4,0,4,6	T42: frame + regs match retail, nd 80
+p1	inline_depth(0) round the grave = GetNearest... statement (loops 2,3)	2342	4/2	loop2 operator[] / CScriptThing::operator= called
+l	inline_depth(0) before the full-expression `;` (loops 1-3)	2370	4/2	CScriptThing::operator= called at all three
+m	l + FABLE_FORCEINLINE row operator=	2370	4/2	forceinline does not override inline_depth(0)
+final	v (EQ, plain C++: generated-script FOR form if (false) {} else for on loops 2 and 3; no pragma)	2180	2/2	MATCH
+base2	base + second wait as `while (!(!x))` (retail setne)	2418	6/2	starting point for the rows below
+r	base2 + inline_depth(0) round returns 8,9,10 (reward / cursed loop exits)	2324	4/2	exits fixed; reward / cursed temporaries still expanded
+s	r + `(grave = ...)` parenthesised, inline_depth(0) before `;` (sites 2,3)	2242	2/2	CScriptThing::operator= called
+s12	r + inline_depth(1) / (2) round the grave statement, plain or FORCEINLINE operator=	2324	4/2	no change
+t1	loops inside `if (count != 0) { ... } else { check; break; }`	2414	6/2
+u	r + diagnostic `if (rewards > 0)` before the reward-loop grave statement	2258	3/2	that site goes out of line: c2 static block frequency
+v	base2 + `if (false) {} else for` on the reward and cursed loops (no pragma)	2180	2/2	EQ
+y	v + guard on the endless loop and both find-and-erase loops	2047	-	DIFF
+y2	v + guard on both find-and-erase loops	2180	2/2	EQ: adopted (every inner for guarded)

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00581d8e	ACCEPT	?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QAE_NXZ	?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QBE_NXZ	self respell to the three-PDB const spelling, ported off the local CTCInventory / CLongVector model onto engine/CTCInventory.h (FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22, the 0x00591B7F recipe; no header change); no landed binder; HEAD test kept

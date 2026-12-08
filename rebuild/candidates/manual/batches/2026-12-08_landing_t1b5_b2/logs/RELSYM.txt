@@ -1,0 +1,19 @@
+00ec29f0 0099e4b0 bound leaf pdb=egor+fw ??0CCharString@@QAE@XZ
+00ec29f0 00cb7940 bound noleaf pdb=egor+fw ?IsActiveThreadTerminating@CScriptBase@@QAE_NXZ
+00ec29f0 STR ??_C@_0BF@BAKHMBPC@RandomPopulationExit? 012f13ac
+00ec29f0 0099ebf0 bound noleaf pdb=egor+fw ??0CCharString@@QAE@PBDJ@Z
+00ec29f0 0099eae0 bound leaf pdb=egor+fw ??1CCharString@@QAE@XZ
+00ec29f0 STR ??_C@_0BG@IKNAEOCJ@RandomPopulationSpawn 012f1410
+00ec29f0 00ec3270 unbound leaf pdb=egor+fw ?GetCurrentPopulationLevel@CV_RandomPopulationSimScript@NScript@@QAEJW4POPULATION_TYPES@12@@Z
+00ec29f0 STR ??_C@_0BJ@IJKEHLLJ@RandomPopulationVilla 012f1374
+00ec29f0 00bfeb16 bound noleaf pdb=NONE _rand
+00ec29f0 00ec3130 unbound noleaf pdb=egor+fw ?ChooseRandomVillagerFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ
+00ec29f0 004aa840 bound leaf pdb=egor+fw ??1CScriptThing@@UAE@XZ
+00ec29f0 STR ??_C@_0BG@CGFDKLLF@RandomPopulationGuard 012f1354
+00ec29f0 00ec3230 unbound noleaf pdb=egor+fw ?ChooseRandomGuardFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ
+00ec29f0 STR ??_C@_0BH@MFPLMLLB@RandomPopulationBandi 012f133c
+00ec29f0 00ec32f0 unbound leaf pdb=egor+fw ?ChooseRandomBanditFromDefs@CV_RandomPopulationSimScript@NScript@@QAE?AVCCharString@@XZ
+00ec29f0 0143e8f8 bound noleaf pdb=NONE ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A
+00ec29f0 00cd4470 bound noleaf pdb=egor+fw ??1CTimer@@QAE@XZ
+00ec29f0 008ac970 bound leaf pdb=egor+fw ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+00ec29f0 DEFINED_EXTRA 16 ??0?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@PAVCScriptThing@@@Z ??0?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z ??0?$allocator@VCScriptThing@@@std@@QAE@ABV01@@Z ??0?$allocator@VCScriptThing@@@std@@QAE@XZ ??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z ??0CTimer@@QAE@XZ

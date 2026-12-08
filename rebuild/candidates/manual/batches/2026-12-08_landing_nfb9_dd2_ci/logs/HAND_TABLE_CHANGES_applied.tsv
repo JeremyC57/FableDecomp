@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	?DeleteData@?$CCountedPointer@VCCreatureInteraction@@@@SIXPAX@Z	00668e20	00669440	NF501 witness: leaf relocation of landed row 00669440 (func, self; target agree_pdb)
+add	?Reset@?$CCountedPointer@VCCreatureInteraction@@@@QAEXPAVCCreatureInteraction@@@Z	00669440	00662970	NF501 witness: leaf relocation of landed row 00662970 (func, self; target agree_pdb)
+add	??1CCreatureInteraction@@QAE@XZ	008631a0	00668e20	NF501 witness: leaf relocation of landed row 00668e20 (func, self; target agree_pdb)
+add	?DeleteData@?$CCountedPointer@VCHeroLogBook@@@@SIXPAX@Z	0048d890	0048d8b0	NF501 witness: leaf relocation of landed row 0048d8b0 (func, self; target agree_pdb)
+add	?DeleteData@?$CCountedPointer@VCPSCManager@NParticleEngine@@@@SIXPAX@Z	00aecbf0	00aecc30	NF501 witness: leaf relocation of landed row 00aecc30 (func, self; target agree_pdb)
+add	?DeleteData@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@SIXPAX@Z	00a47040	00a47060	NF501 witness: leaf relocation of landed row 00a47060 (func, self; target agree_pdb)
+add	?DeleteData@?$CCountedPointer@VCASoundManager@@@@SIXPAX@Z	009a6c00	009a72d0	NF501 witness: leaf relocation of landed row 009a72d0 (func, self; target agree_descriptive)

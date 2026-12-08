@@ -1,14 +1,29 @@
+// Pass: OK_0048d890
+// Behaviour test for 0x0048D890 CCountedPointer<CHeroLogBook>::DeleteData: a null pointer does nothing; otherwise ~CHeroLogBook then operator delete on the
+// same pointer.
 #include <stdio.h>
-class CTCMapwho { public: int calls; int cdecls; };
-static void helper(CTCMapwho* self){ self->calls++; }
-static void ext(CTCMapwho* self){ self->cdecls++; }
-static void OnDie(CTCMapwho* self){ if(self){ helper(self); ext(self); } }
-int main(){
-    CTCMapwho o; o.calls=0; o.cdecls=0;
-    OnDie(&o);
-    if(o.calls!=1||o.cdecls!=1){ printf("FAIL\n"); return 1; }
-    OnDie(0); /* null path: no crash, no change */
-    if(o.calls!=1||o.cdecls!=1){ printf("FAIL\n"); return 1; }
+
+static int g_dtor = 0;
+static int g_free = 0;
+static void* g_freed = 0;
+
+class CHeroLogBook { public: ~CHeroLogBook(); };
+CHeroLogBook::~CHeroLogBook() { g_dtor++; }   // 0x0048D7C0 (Ego_r.pdb / FableWin.pdb ??1CHeroLogBook@@QAE@XZ)
+void operator delete(void* p) { g_free++; g_freed = p; }
+
+template <class T> class CCountedPointer {
+public:
+    static void __fastcall DeleteData(void* data);   // the row: ?DeleteData@?$CCountedPointer@VCHeroLogBook@@@@SIXPAX@Z
+};
+
+int main()
+{
+    int obj = 7;
+    CCountedPointer<CHeroLogBook>::DeleteData(&obj);
+    if (g_dtor != 1 || g_free != 1 || g_freed != &obj) { printf("FAIL a\n"); return 1; }
+    g_dtor = g_free = 0; g_freed = 0;
+    CCountedPointer<CHeroLogBook>::DeleteData(0);
+    if (g_dtor != 0 || g_free != 0) { printf("FAIL b\n"); return 1; }
     printf("OK_0048d890\n");
     return 0;
 }

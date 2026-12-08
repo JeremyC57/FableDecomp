@@ -1,0 +1,18 @@
+address	run	kind	note (orig/ v rows/ diffed per row)
+00668ed0	ondiecd	port	the HEAD row-local stand-in class CTCMapwho { int dummy; } dropped; CThingBodyReorienter now from engine/CThingBodyReorienter.h with the granted add-only FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL (H-NFB7-1; PPID 3 includers same, HDRCHECK2 default + existing macro same)
+00668e20	dd2_ci	port	made-up ?Destroy/CTCMapwho stand-in dropped; CCountedPointer<CCreatureInteraction>::DeleteData by explicit member instantiation on engine/CCountedPointer.h + engine/CCreatureInteraction.h (add-only FABLE_RETAIL_CCREATUREINTERACTION_DTOR_DECL)
+00669440	dd2_ci	port	local count-block Reset stand-in dropped; Reset<CCreatureInteraction> explicit instantiation (RELEASEDATA Data-first)
+008631a0	dd2_ci	port	stand-in dtor replaced by ~CCreatureInteraction on engine/CCreatureInteraction.h (STLP list base out of line)
+00662970	dd2_ci	port	local CInteractionPointer replaced by CCountedPointer<CCreatureInteraction> (RESET_CAMERA_DECL)
+00aecbf0	dd2_psc	port	made-up CTCMapwho_OnDie stand-in dropped; DeleteData<NParticleEngine::CPSCManager> on a row-local CPSCManager (CVectorMap member)
+00aecc30	dd2_psc	port	local Reset stand-in dropped; Reset<NParticleEngine::CPSCManager> explicit instantiation
+00a47040	dd2_shared	port	made-up CTCMapwho_OnDie stand-in dropped; DeleteData<C3DSkeletalMorphParameter::CShared> on a row-local nested CShared (~CShared declared)
+00a47060	dd2_shared	port	local Reset stand-in dropped; Reset<CShared> explicit instantiation
+0048d890	dd2_hlb	port	made-up CTCMapwho_OnDie stand-in dropped; DeleteData<CHeroLogBook> on engine/CHeroLogBook.h (add-only FABLE_RETAIL_CHEROLOGBOOK_DTOR_DECL, asserts pinned)
+0048d8b0	dd2_hlb	port	local count-block Reset stand-in dropped; Reset<CHeroLogBook> explicit instantiation (RELEASEDATA Data-first)
+009a6c00	dd2_snd	port	behavioural extern "C" DeleteIfSet (gapscan) replaced by CCountedPointer<CASoundManager>::DeleteData, explicit member instantiation on engine/CCountedPointer.h + engine/CASoundManager.h (no header change)
+009a72d0	dd2_snd	port	local count-block Reset stand-in dropped; Reset<CASoundManager> explicit instantiation
+00581d8e	inv581	port	local CTCInventory { pad; CLongVector } this-model dropped; engine/CTCInventory.h complete class (FABLE_RETAIL_CTCINVENTORY_ORIGINAL_COMPLETE_CLASS_PASS22, the 0x00591B7F recipe) with the STLport vector<long>; enum from engine/CContextSensitiveItemDef.h; no header change
+008cd820	unsheathe2	binder	local ~CCreatureAction_UnsheatheItemFromInventory declared virtual (UAE call spelling); rest of the local model unchanged
+008cda30	unsheathe2	binder	same edit as 0x008CD820
+00af1600	unsheathe2	binder	local 36-byte CSymbolMap stand-in replaced by engine/CSymbolMap.h

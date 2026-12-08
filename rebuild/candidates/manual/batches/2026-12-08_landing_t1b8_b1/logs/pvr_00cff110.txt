@@ -1,0 +1,10 @@
+EQ  00415d70 25 ?GetString@CDefString@@QBE?AVCCharString@@XZ 
+NEQ 008ab980 25 ??4CScriptThing@@QAEAAV0@ABV0@@Z not referenced by the leaf
+EQ  00cd1fb1 15 ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z 
+EQ  008ad5c0 13 ?clear@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ 
+EQ  00415dd0 25 ??BCDefString@@QBE?AVCCharString@@XZ 
+EQ  006e7b40 26 ??0CScriptThing@@QAE@XZ 
+EQ  004aa840 66 ??1CScriptThing@@UAE@XZ 
+EQ  008aae20 22 ??8CScriptThing@@QBE_NABV0@@Z 
+EQ  004aa930 15 ?SetDataString@CScriptThing@@UAEXABVCCharString@@@Z 
+EQ  008ac5a0 15 ??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z 

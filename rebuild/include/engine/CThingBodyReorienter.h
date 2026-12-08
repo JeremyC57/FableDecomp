@@ -6,6 +6,11 @@ class CThing;
 class CThingBodyReorienter {
 public:
     void ReorientBodyYZForSlopes();
+#ifdef FABLE_RETAIL_CTHINGBODYREORIENTER_DTOR_DECL
+    // NFB7 opt-in (row 0x00668ED0 boost::checked_delete<CThingBodyReorienter>): Ego_r.pdb 0x00832BB0 / FableWin.pdb 0x02834080 ??1CThingBodyReorienter@@QAE@XZ, out of
+    // line in retail at 0x00863790 (landed under that spelling). Declaration only.
+    ~CThingBodyReorienter();                                            // 0x00863790
+#endif
 #ifdef FABLE_RETAIL_CHECK_BODY_REORIENTATION_PASS30
     void UpdateBodyReorienation();                                      // 0x00863E10
 #endif

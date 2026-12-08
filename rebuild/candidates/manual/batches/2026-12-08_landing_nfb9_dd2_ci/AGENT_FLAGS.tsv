@@ -1,0 +1,3 @@
+id	address	what
+F-NFB9-1	00af1600	vtgate2 / vtmi GATE2 BAD on 0x00AF1600 at HEAD and after unsheathe2, identical (multiple-inheritance vftable form the tool does not handle + the local CBankFile model's short vftable, RETAIL_LONGER); not introduced by the run
+F-NFB9-2	009a6c00 / 009a72d0	dd2_snd names T = CASoundManager by style (retail RTTI + the landed CSystemManager.h member); CSoundManagerLH gives the same bytes; descriptive lines carry the basis

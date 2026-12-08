@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00d32630	NScript::CQ_EndGameBossBattleScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS, EQ 656/656. Supersedes pending/2026-12-08_t1b4_b3_held: + FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (ReleaseData<STB> copy now EQ 0x007E70E0) + FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY (no _M_erase / ~pair copies). Pick-any: lands as debt under EXTRA_RULES 2026-11-24 (~MovieBase, leaf-called, identical to landed 0x00D321C0 / 0x00D62480 copies); non-leaf clear copy identical to 0x00D321C0's, bound at HEAD	(none; no header touched)

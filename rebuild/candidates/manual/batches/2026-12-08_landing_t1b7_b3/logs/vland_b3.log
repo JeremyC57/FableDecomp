@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00dc0ff0   RELOCATION_MATCH PASS   WatchForLevelChanges
+
+WINS: 1
+  00dc0ff0 RELOCATION_MATCH NScript::CQ_OakValeBanditRaidScript::?WatchForLevelChanges@CQ_OakValeBanditRaidScript@NScript@@QAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NScriptCQOakValeBanditRaidScript_WatchForLevelChanges_00dc0ff0

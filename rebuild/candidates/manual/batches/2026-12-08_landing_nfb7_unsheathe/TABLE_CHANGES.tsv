@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??1CMember_0048afb0@@QAE@XZ	0048afb0	005cc091	respelt: 0x005CC091 now calls ?ReleaseData@?$CCountedPointer@VCCreatureActionBase@@@@QAEXXZ, the landed 0x0048AFB0 row's Leaf; no table line is needed for it (grades in the after root PASS strict + non-strict with no RELOC_NAME warning; the tracker moves 0x0048AFB0 to agree_pdb on the delete alone)

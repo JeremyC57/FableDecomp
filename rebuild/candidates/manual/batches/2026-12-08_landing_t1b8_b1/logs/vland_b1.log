@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00cff110   RELOCATION_MATCH PASS   WatchForAliveTablets
+
+WINS: 1
+  00cff110 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::?WatchForAliveTablets@CQ_AwakeningTheOracleScript@NScript@@QAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NScriptCQAwakeningTheOracleScript_WatchForAliveTablets_00cff110

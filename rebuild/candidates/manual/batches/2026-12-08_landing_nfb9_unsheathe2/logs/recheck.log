@@ -1,0 +1,29 @@
+addr       parity           behav  name
+008cd820   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008cd820   WARN SHARED_HEADER_AVAILABLE CCreatureAction_UnsheatheItemFromInventory (engine/CCreatureAction_UnsheatheItemFromInventory.h)
+008cd820   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008cd820   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008cd820   WARN SHARED_HEADER_AVAILABLE CTCSpecialAbilities (engine/CTCSpecialAbilities.h)
+008cd820   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008cd820   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008cd820   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BattleChargeImpact (engine/CCreatureAction_BattleChargeImpact.h)
+008cd820   RELOCATION_MATCH PASS   FinishAction
+008cda30   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008cda30   WARN SHARED_HEADER_AVAILABLE CCreatureAction_UnsheatheItemFromInventory (engine/CCreatureAction_UnsheatheItemFromInventory.h)
+008cda30   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008cda30   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+008cda30   WARN SHARED_HEADER_AVAILABLE CTCSpecialAbilities (engine/CTCSpecialAbilities.h)
+008cda30   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+008cda30   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008cda30   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BattleChargeMiss (engine/CCreatureAction_BattleChargeMiss.h)
+008cda30   RELOCATION_MATCH PASS   FinishAction
+00af1600   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00af1600   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00af1600   WARN RELOC_NAME: ?DestroyRange@@YIXPAVCParticleEmitterInfo@NParticleEngine@@0ABU__false_type@@@Z -> 00af1d90 labelled 'std::__destroy_aux'
+00af1600   WARN RELOC_NAME: ??1CBankSecondaryBase@@UAE@XZ -> 009fc690 labelled 'CResourceBank::~CResourceBank'
+00af1600   RELOCATION_MATCH PASS   ~CParticleDataBank
+
+WINS: 3
+  008cd820 RELOCATION_MATCH CCreatureAction_BattleChargeImpact::?FinishAction@CCreatureAction_BattleChargeImpact
+  008cda30 RELOCATION_MATCH CCreatureAction_BattleChargeMiss::?FinishAction@CCreatureAction_BattleChargeMiss
+  00af1600 RELOCATION_MATCH NParticleEngine::CParticleDataBank::??1CParticleDataBank
