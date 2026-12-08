@@ -712,7 +712,14 @@ public:
     // Retail opt-in (Codex pass 17): original public const GetChar(long), FableWin024b1fc0.
     char GetChar(long index)const{return GetAsCharArray()[index];}
 #endif
+#if defined(FABLE_RETAIL_CCHARSTRING_GETLENGTH_IFELSE)
+    // Nested opt-in (B12A run 14, row 0x005FE840 CTCInventoryMap::ConstructRegionExitMarkers): FableWin.pdb's own text of
+    // ?GetLength@CCharString@@QBEJXZ (FableWin 0x0186D390: null test, xor eax,eax, jmp, jmp = an if / else with two returns).
+    // Same result as the default spelling.
+    long GetLength() const { if (PStringData == 0) return 0; else return (long)PStringData->Data.GetLength(); }
+#else
     long GetLength() const { return PStringData==0 ? 0 : (long)PStringData->Data.GetLength(); }
+#endif
 #ifdef FABLE_RETAIL_CCHARSTRING_FORCEINLINE_ISEMPTY
     // Per-TU inline opt-in (p25O, row 0x00960120 CAIStateGroup_DeedReactionRoot::Update; like FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ):
     // that TU expands IsEmpty in place (0x00960376..0x00960381: the PStringData null test and the StringLength read, no call) where the plain

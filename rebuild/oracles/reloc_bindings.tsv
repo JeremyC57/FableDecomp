@@ -42123,6 +42123,9 @@ _fprintf	00bfedf4	00a15890
 ?UpdateDesiredPos@CTrack@NCameraModes@@UAEXAAVC3DVector@@@Z	0087b910	0069df80
 ?UpdateDesiredPos@CDead@NCameraModes@@UAEXAAVC3DVector@@@Z	0087bd20	0069e730
 ??_7CEnginePrimitiveOcclusionManager@@6B@	012a124c	00b2f760
+??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z	00616580	005fe840
+?IsRouteToAppearOnMinimap@CTCQuestCard@@QBE_NXZ	007022f0	005fe840
+?push_back@?$vector@VCUIMiniMapMarker@CTCInventoryMap@@V?$allocator@VCUIMiniMapMarker@CTCInventoryMap@@@std@@@std@@QAEXABVCUIMiniMapMarker@CTCInventoryMap@@@Z	00618ca0	005fe840
 ??_7?$CSpawnedFunc1@VCHeroBoastsScript@NScript@@VCCharString@@@@6B@	012c3b88	00ce1c90
 ?BoastAmbushTradersKillAllGuards@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z	00ce57a0	00ce1c90
 ?BoastAmbushTradersKillAllTraders@CHeroBoastsScript@NScript@@QAEXVCCharString@@@Z	00ce58e0	00ce1c90
@@ -42173,3 +42176,4 @@ _fprintf	00bfedf4	00a15890
 ?_M_insert_overflow@?$vector@PAVCEngineSceneGridCell@@V?$allocator@PAVCEngineSceneGridCell@@@std@@@std@@IAEXPAPAVCEngineSceneGridCell@@ABQAV3@ABU__true_type@2@I_N@Z	00b96c60	00b97250
 ??$fill@PAPAVCSurface@@PAV1@@std@@YIXPAPAVCSurface@@0ABQAV1@@Z	00b283b0	00b29560
 ?_M_insert_overflow@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@IAEXPAPAVCSurface@@ABQAV3@ABU__true_type@2@I_N@Z	00b291a0	00b29560
+?Create@CFloatLongReverbModule@@QAEXIAAPAXPAHH@Z	00c89110	00c755b0

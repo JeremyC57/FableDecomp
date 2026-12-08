@@ -2041,5 +2041,15 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00C20720	author	blocked	seven empty cases + a code-less default; only an invented no-code intrinsic matches (rejected by the coordinator)
 2026-12-08	A	T1B12b1 batch b1 (T1B12: 0x00F1CCE0 CQ_ArenaScript::CrowdChecker)	tier1b	done	agent T1B12 handed back batch b1; coordinator lands it
 2026-12-08	A	NFB12b303 run binders303 (NFB12: D-NFB11-2, 0x006C0FD0 / 0x00892E30 bind SetHomeBuilding / SetWorkBuilding; T3 nf303 x2 resolved)	naming	done	agent NFB12 handed back run binders303; coordinator lands it
+2026-12-08	B	0x005FE840	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a14)
+2026-12-08	B	0x00EEAEF0	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a14)
 2026-12-08	A	T1B12b2 batch b2 (T1B12: 0x00CE1C90 CHeroBoastsScript::ControlNewBoast)	tier1b	done	agent T1B12 handed back batch b2; coordinator lands it
 2026-12-08	A	NFB12fill1 run fillnav1 (NFB12: def61 F60-4, four fill / _M_fill_insert / _M_insert_overflow chains, 12 rows)	naming	done	agent NFB12 handed back run fillnav1; coordinator lands it
+2026-12-08	B	0x00C2CBD0	author	done	B12B: landed (batches/2026-12-08_landing_acctB_b12b16)
+2026-12-08	B	0x012139DB	author	done	B12B: landed (batches/2026-12-08_landing_acctB_b12b16)
+2026-12-08	B	0x012139E3	author	done	B12B: landed (batches/2026-12-08_landing_acctB_b12b16)
+2026-12-08	B	0x012139EB	author	done	B12B: landed (batches/2026-12-08_landing_acctB_b12b16)
+2026-12-08	B	0x012139F6	author	done	B12B: landed (batches/2026-12-08_landing_acctB_b12b16)
+2026-12-08	B	0x00C724F0	author	done	B12B: landed (batches/2026-12-08_landing_acctB_b12b16)
+2026-12-08	B	0x00C0B7B0	author	done	B12B: landed (batches/2026-12-08_landing_acctB_b12b16)
+2026-12-08	B	0x00C755B0	author	done	B12B: landed (batches/2026-12-08_landing_acctB_b12b16)

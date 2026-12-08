@@ -10,7 +10,13 @@ public:
     void Release();
     bool IsCreated() const;
     int SetLocalDesc(const _CBUFFERDESC&);
+#ifdef FABLE_RETAIL_CSALOPENALBUFFER_GETID_INLINE
+    // Inferred: inline in the SDK header -- CSalOpenALVoice::GetBufferID 0x00C724F0 reads m_uiBuffer[0] (+0x30 of the
+    // CSalBuffer) with no call.
+    unsigned int GetID() const { return m_uiBuffer[0]; }
+#else
     unsigned int GetID() const;
+#endif
     int GetStereoID(unsigned int&);
 private:
     int MakeStereoBuffer();

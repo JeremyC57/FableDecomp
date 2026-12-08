@@ -412549,11 +412549,87 @@ $catalog = @(
         PassPattern = '00f1cce0_TEST PASS'
     }
     [pscustomobject]@{
+        Address = '005fe840'
+        Module = 'CTCInventoryMap'
+        Source = '00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840.cpp'
+        TestSource = '00/5f/CTCInventoryMap_ConstructRegionExitMarkers_005fe840_test.cpp'
+        PassPattern = '005fe840_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00eeaef0'
+        Module = 'NScript::CExpression_PickpocketScript'
+        Source = '00/ee/NScriptCExpressionPickpocketScript_Main_00eeaef0.cpp'
+        TestSource = '00/ee/NScriptCExpressionPickpocketScript_Main_00eeaef0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT58'
+        PassPattern = '00eeaef0_TEST PASS'
+    }
+    [pscustomobject]@{
         Address = '00ce1c90'
         Module = 'NScript::CHeroBoastsScript'
         Source = '00/ce/NScriptCHeroBoastsScript_ControlNewBoast_00ce1c90.cpp'
         TestSource = '00/ce/NScriptCHeroBoastsScript_ControlNewBoast_00ce1c90_test.cpp'
         PassPattern = '00ce1c90_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c2cbd0'
+        Module = 'CEventScript'
+        Source = '00/c2/CEventScript_CEventScript_00c2cbd0.cpp'
+        TestSource = '00/c2/CEventScript_CEventScript_00c2cbd0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '00c2cbd0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c724f0'
+        Module = 'CSalOpenALVoice'
+        Source = '00/c7/CSalOpenALVoice_GetBufferID_00c724f0.cpp'
+        TestSource = '00/c7/CSalOpenALVoice_GetBufferID_00c724f0_test.cpp'
+        PassPattern = '00c724f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c0b7b0'
+        Module = 'CRampedParam'
+        Source = '00/c0/CRampedParam_Update_00c0b7b0.cpp'
+        TestSource = '00/c0/CRampedParam_Update_00c0b7b0_test.cpp'
+        PassPattern = '00c0b7b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c755b0'
+        Module = 'CFloatLongReverb'
+        Source = '00/c7/CFloatLongReverb_Create_00c755b0.cpp'
+        TestSource = '00/c7/CFloatLongReverb_Create_00c755b0_test.cpp'
+        PassPattern = '00c755b0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '012139db'
+        Module = '_global'
+        Source = '01/21/global_Unwind012139db_012139db.cpp'
+        TestSource = '01/21/global_Unwind012139db_012139db_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '012139db_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '012139e3'
+        Module = '_global'
+        Source = '01/21/global_Unwind012139e3_012139e3.cpp'
+        TestSource = '01/21/global_Unwind012139e3_012139e3_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '012139e3_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '012139eb'
+        Module = '_global'
+        Source = '01/21/global_Unwind012139eb_012139eb.cpp'
+        TestSource = '01/21/global_Unwind012139eb_012139eb_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '012139eb_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '012139f6'
+        Module = '_global'
+        Source = '01/21/global_Unwind012139f6_012139f6.cpp'
+        TestSource = '01/21/global_Unwind012139f6_012139f6_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        PassPattern = '012139f6_TEST PASS'
     }
 )
 

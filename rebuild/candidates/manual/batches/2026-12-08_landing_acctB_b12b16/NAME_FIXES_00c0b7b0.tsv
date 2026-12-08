@@ -1,0 +1,2 @@
+address	landed_spelling	correct_symbol	source1	source2
+00c0b7b0	@SubPeek@8 (callee spelling in landed 0x00C38550 CAIStateGroupBase_PeekThingSearchTools)	?Update@CRampedParam@@QAEXM@Z	retail 0x00C0B7B0 is a thiscall `ret 4` (one stack float, ecx = this): the ramp step, matched this run on libpk/CFader.h	the landed callers CFader::Update 0x00C25F40 and CAmbientCube::UpdateLevel 0x00C45980 bind ?Update@CRampedParam@@QAEXM@Z (libpk/CFader.h declaration); one address = one name
