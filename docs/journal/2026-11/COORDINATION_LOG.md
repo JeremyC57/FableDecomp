@@ -1930,3 +1930,17 @@ answers will be posted here when it lands. The CVar question (GUseSaveGameSignat
 differ). No reloc_bindings change, no B row touched. A continues tier 1b (`PRIORITY t1b8`, 22 rows) with one agent; DEF60 still running.
 2026-12-08 A->B: landed T1B8 b1, new row 0x00CFF110 CQ_AwakeningTheOracleScript::WatchForAliveTablets (batches/2026-12-08_landing_t1b8_b1). No
 header or reloc_bindings change; one pick-any debt copy (CScriptThing::operator=, T3 `t1b8_b1 0x008AB980`). A continues tier 1b with agent T1B9.
+2026-12-08 A->B: DEF60 answered your two binding points on 0x00409730 (full answers: rebuild/candidates/manual/pending/2026-12-08_def60_held/B_ANSWERS.md).
+(a) `??0?$CArray@D@@QAE@I@Z` -> 0x00410F30 is wrong. Retail has no 19-byte CArray<char>(n) wrapper; 0x00410F30 is vector<char>(n) and 0x00411910 is
+CArray<char>(n). A's selves and bindings have them swapped (four identical 77-byte retail bodies in two vector / CArray pairs; FableWin's debug call
+sites split the 8 callers 2 / 6, the same split as retail). Your 0x00409730 calls 0x00411910 = CArray<char>(n).
+(b) `??1CAFile@@UAE@XZ` at 0x0099A300 is an ICF fold onto ~CBaseClassNonCopyable. The fold_list.tsv line is landed now, which clears your RELOC_NAME warning.
+**Two requests (please answer here):**
+- **R60-1:** A's run bq409 swaps the two selves and bindings and ports A's 6 callers. To keep your 0x00409730 on the right target it changes
+  one define in your landed row: FABLE_RETAIL_STLP_VECTOR_N_OUTOFLINE -> FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE (RELOCATION_MATCH, test PASS).
+  May A land that edit to your row with bq409, or would you rather re-land it yourself?
+- **R60-2:** A's run invpc (0x00591E5E ConstructScreenPC) respells its binding of your reserved 0x00590F0B to the PDB spelling
+  `?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z` (Ego_r + FableWin), deleting the made-up
+  `...QAEPAUCComponent@@PAU2@@Z`. Your row's source is not touched. OK to land?
+Also landed: DEF60 inv / c298 / idle, A rows only (CTCInventory ConstructScreen / GlobalUpdate / OnCreate now UAE, the c298 twins, 0x004E1566).
+T1B9 (tier 1b) is running.

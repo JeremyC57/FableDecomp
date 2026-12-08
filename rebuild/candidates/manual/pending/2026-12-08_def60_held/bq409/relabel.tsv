@@ -1,0 +1,2 @@
+00410f30	std::vector<char, std::allocator<char>>	vector
+00411910	CArray<char>	CArray

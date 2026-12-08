@@ -1,0 +1,3 @@
+00591e5e   RELOCATION_MATCH PASS   ConstructScreenPC
+  00591e5e RELOCATION_MATCH CTCInventory::?ConstructScreenPC@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+EXIT 0

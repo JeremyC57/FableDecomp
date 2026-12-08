@@ -5480,11 +5480,11 @@ address	symbol	status	leaf_given
 0058a724	_Forward	RELOCATION_MATCH	GetStyleCardsListUIComponent
 0058ef79	?ContructItemLists@CTCInventory@@QAEXAAV?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	ContructItemLists@CTCInventory
 00590198	?ContructItemListsPC@CTCInventory@@QAEXAAV?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@PAVCList@NUISystem@@PAVCComponent@5@AAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	RELOCATION_MATCH	ContructItemListsPC@CTCInventory
-005907a6	_CTCInventory_ConstructScreen	RELOCATION_MATCH	ConstructScreen
+005907a6	?ConstructScreen@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z	RELOCATION_MATCH	?ConstructScreen@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z
 00590d32	??0CTCInventory@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CTCInventory@@QAE@AAVCThing@@@Z
 00591a66	?OnSerialise@CTCInventory@@UAEXAAVCPersistContext@@_N@Z	RELOCATION_MATCH	?OnSerialise@CTCInventory@
 00591e5e	?ConstructScreenPC@CTCInventory@@QAEPAUCComponent@@PAU2@@Z	RELOCATION_MATCH	ConstructScreenPC
-00591e8c	?GlobalUpdate@CTCInventory@@QAEX_N@Z	RELOCATION_MATCH	GlobalUpdate
+00591e8c	?GlobalUpdate@CTCInventory@@UAEX_N@Z	RELOCATION_MATCH	?GlobalUpdate@CTCInventory@@UAEX_N@Z
 005921a4	??0?$pair@$$CBVCDateAndTime@@VCWideString@@@std@@QAE@ABVCDateAndTime@@ABVCWideString@@@Z	RELOCATION_MATCH	??0?$pair
 00592260	?allocate@CRetailAllocator_12@@QAEPAUelement@1@KPBX@Z	RELOCATION_MATCH	allocate
 00592424	?Assign@T@@QAEAAU1@H@Z	MATCH	sub_00592424
@@ -23237,7 +23237,7 @@ address	symbol	status	leaf_given
 00c28ae0	??0PKCHandleBasedMemoryPool@@QAE@XZ	RELOCATION_MATCH	PKCHandleBasedMemoryPool
 00c28c20	?Allocate@PKCHandleBasedMemoryPool@@QAEHPAJJ@Z	RELOCATION_MATCH	Allocate
 00c28dc0	?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
-00c28e50	?_Xlen@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@
+00c28e50	?_Xlen@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
 00c29250	??$copy_backward@PAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@@std@@YIPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@00@Z	MATCH	??$copy_backward@
 00c29290	??$copy_backward@PAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV12@@std@@YIPAPAVCHeader@PKCHandleBasedMemoryPool@@PAPAV12@00@Z	RELOCATION_MATCH	??$copy_backward@
 00c29340	??$_Uninit_copy@PAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@00AAV?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z	MATCH	??$_Uninit_copy@PAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@00AAV?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z
@@ -26730,8 +26730,8 @@ address	symbol	status	leaf_given
 0121343b	?Rebind@CInventoryItem_00c27a60@@QAEXPAUCOwner_00c27a60@@@Z	RELOCATION_MATCH	Unwind@0121343b
 01213450	?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
 01213459	?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
-01213470	?_Xlen@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QBEXXZ	RELOCATION_MATCH	Unwind@01213470
-01213479	?_Xlen@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@QBEXXZ	RELOCATION_MATCH	Unwind@01213479
+01213470	?_Xlen@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
+01213479	?_Xlen@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ	RELOCATION_MATCH	?_Xlen@?$vector@PAVCHeader@PKCHandleBasedMemoryPool@@V?$allocator@PAVCHeader@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ
 012134a0	??1CStackOwner_00c287e0@@QAE@XZ	RELOCATION_MATCH	Unwind@012134a0
 012134ab	??1CStackOwner_00c287e0@@QAE@XZ	RELOCATION_MATCH	Unwind@012134ab
 012134b9	??1CStackOwner_00c287e0@@QAE@XZ	RELOCATION_MATCH	Unwind@012134b9
@@ -29606,3 +29606,6 @@ address	symbol	status	leaf_given
 00ed2bb0	?WatchForCompleteTune@CV_SingingStonesScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForCompleteTune@CV_SingingStonesScript@NScript@@QAEXXZ
 00dc0ff0	?WatchForLevelChanges@CQ_OakValeBanditRaidScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForLevelChanges@CQ_OakValeBanditRaidScript@NScript@@QAEXXZ
 00cff110	?WatchForAliveTablets@CQ_AwakeningTheOracleScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForAliveTablets@CQ_AwakeningTheOracleScript@NScript@@QAEXXZ
+00582944	?OnCreate@CTCInventory@@UAEXXZ	RELOCATION_MATCH	?OnCreate@CTCInventory@@UAEXXZ
+004e1566	?GetInterfaceType@CTCIdleScheduler@@UBE?AW4ETCInterfaceType@@XZ	MATCH	?GetInterfaceType@CTCIdleScheduler@@UBE?AW4ETCInterfaceType@@XZ
+00c28fc0	??$fill@PAPAVCHeader@PKCHandleBasedMemoryPool@@PAV12@@std@@YIXPAPAVCHeader@PKCHandleBasedMemoryPool@@0ABQAV12@@Z	MATCH	??$fill@PAPAVCHeader@PKCHandleBasedMemoryPool@@PAV12@@std@@YIXPAPAVCHeader@PKCHandleBasedMemoryPool@@0ABQAV12@@Z

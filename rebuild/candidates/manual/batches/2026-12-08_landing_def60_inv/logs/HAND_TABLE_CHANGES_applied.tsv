@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?GetItemsListUIComponent@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z	00590235	005907a6	NF501 witness: leaf relocation of landed row 005907a6 (func, self; target agree_pdb)

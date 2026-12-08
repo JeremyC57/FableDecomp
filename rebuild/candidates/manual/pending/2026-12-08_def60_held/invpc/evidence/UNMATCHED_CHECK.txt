@@ -1,0 +1,4 @@
+# UNMATCHED_ROWS.tsv check: run rows + every table target / witness
+00590d32 not listed
+00590f0b 00590f0b	reserved (acctB B12A, 2026-12-08; was: parked (rele
+00591e5e not listed

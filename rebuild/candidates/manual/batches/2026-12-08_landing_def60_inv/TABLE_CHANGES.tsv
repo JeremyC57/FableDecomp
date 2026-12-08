@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?GlobalUpdate@CTCInventoryBase@NInventory@@QAEX_N@Z	005bdd39	00591e8c	local-model spelling (non-virtual); 0x00591E8C now calls the virtual spelling ?GlobalUpdate@CTCInventoryBase@NInventory@@UAEX_N@Z, already bound to 005bdd39 (witness 005b3e4e); this was its only witness

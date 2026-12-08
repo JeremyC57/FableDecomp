@@ -1,0 +1,4 @@
+02130ba0 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+02130bb6 ?GetInstance@CManager@NUISystem@@SIPAV12@XZ
+02130bc1 ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+02130bd8 ?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z

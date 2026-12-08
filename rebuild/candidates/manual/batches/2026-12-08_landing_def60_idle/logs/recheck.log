@@ -1,0 +1,5 @@
+addr       parity           behav  name
+004e1566   MATCH            PASS   GetInterfaceType
+
+WINS: 1
+  004e1566 MATCH CTCIdleScheduler::?GetInterfaceType@CTCIdleScheduler@@UBE?AW4ETCInterfaceType@@XZ

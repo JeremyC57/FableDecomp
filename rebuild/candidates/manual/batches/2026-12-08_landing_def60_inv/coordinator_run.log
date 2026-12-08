@@ -1,0 +1,23 @@
+pre inv
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def60/lc_inv/REPORT_pre.md
+pre c298
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def60/lc_c298/REPORT_pre.md
+pre idle
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def60/lc_idle/REPORT_pre.md
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def60/catalog_def60.py", line 6, in <module>
+    m=re.search(r"        Address = '%s'\n(.*?)        PassPattern = "%a,t,re.S); assert m, a
+                                                                                         ^
+AssertionError: 00c28e50
+total 64344 {'agree_unverified': 3369, 'agree_std': 5553, 'a
+ok
+land inv
+OK   lander: 3 landed, 0 held; multi-target lines 21 -> 21
+ok
+land c298
+      {"accepted": 4, "landed": 0, "held": 4, "recheck_failed": 4, "rejects_queued": 0}
+ok
+land idle
+OK   lander: 1 landed, 0 held; multi-target lines 21 -> 21
+6
+STOP after land: the lander held rows (see each record's rows_held.txt)

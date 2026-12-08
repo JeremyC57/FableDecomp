@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+004e1566	ACCEPT	?GetInterfaceType@CTCIdleScheduler@@UBE?AW4ETCInterfaceType@@XZ	?GetInterfaceType@CTCIdleScheduler@@UBE?AW4ETCInterfaceType@@XZ	shared-header port (engine/CTCIdleScheduler.h, TCI_IDLE_SCHEDULER); MATCH PASS non-strict; strict MATCH PASS (HEAD strict HEADER_POLICY)

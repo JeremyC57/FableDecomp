@@ -90674,9 +90674,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c28fc0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/c2/global_fillENavigatorTypeENavigatorType_00c28fc0.cpp'
         TestSource = '00/c2/global_fillENavigatorTypeENavigatorType_00c28fc0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr'
         PassPattern = 'PASS_00c28fc0'
     }
     [pscustomobject]@{
@@ -305936,7 +305937,8 @@ $catalog = @(
         Module = 'std::vector'
         Source = '00/c2/stdvector_Xlen_00c28e50.cpp'
         TestSource = '00/c2/stdvector_Xlen_00c28e50_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '00c28e50_TEST PASS'
     }
     [pscustomobject]@{
@@ -378075,7 +378077,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01213470_01213470.cpp'
         TestSource = '01/21/global_Unwind01213470_01213470_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '01213470_TEST PASS'
     }
     [pscustomobject]@{
@@ -378083,7 +378086,8 @@ $catalog = @(
         Module = '_global'
         Source = '01/21/global_Unwind01213479_01213479.cpp'
         TestSource = '01/21/global_Unwind01213479_01213479_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /EHsc'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc /Gr /MD'
+        Compiler = 'rtm-vs2003'
         PassPattern = '01213479_TEST PASS'
     }
     [pscustomobject]@{

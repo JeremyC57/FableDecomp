@@ -1,0 +1,17 @@
+# leaf ?ReadPresizedString@CDataInputStream@@QAE?AVCCharString@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	?_Destroy@std@@YAXPAD0@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetZeroSizeArray@?$CArray@D@@AAEPADXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@DV?$allocator@D@std@@@std@@QAEPADXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?size@?$vector@DV?$allocator@D@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?front@?$vector@DV?$allocator@D@std@@@std@@QAEAADXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@D@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@D@std@@QAEXPADI@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@K@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadULONG@CDataInputStream@@QAEKXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??A?$CArray@D@@QAEAADI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?GetAsCArray@?$CArray@D@@QAEPADXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@DV?$allocator@D@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CArray@D@@QAE@XZ

@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?ConstructScreenPC@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z	00591e5e	00590d32	the def58_ca held derived slot line (HP26 slot witness: ??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@ slot 87 emitted by landed row 00590d32), now self after this run's respell; witness outside the run

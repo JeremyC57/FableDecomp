@@ -1,0 +1,8 @@
+== Ego_r
+             - LF_ONEMETHOD [name = `~CAFile`]
+               type = 0xAB81, vftable offset = -1, attrs = public virtual compiler-generated
+             - LF_ONEMETHOD [name = `operator=`]
+== FableWin
+             - LF_ONEMETHOD [name = `~CAFile`]
+               type = 0xA825, vftable offset = -1, attrs = public virtual compiler-generated
+             - LF_ONEMETHOD [name = `operator=`]

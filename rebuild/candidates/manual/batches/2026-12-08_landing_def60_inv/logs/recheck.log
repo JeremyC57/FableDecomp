@@ -1,0 +1,16 @@
+addr       parity           behav  name
+00582944   WARN SHARED_HEADER_AVAILABLE CCreatureDef (engine/CCreatureDef.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CTBaseSingletonNoDefaultAlloc (engine/CTBaseSingletonNoDefaultAlloc.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00582944   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00582944   RELOCATION_MATCH PASS   OnCreate
+005907a6   RELOCATION_MATCH PASS   ConstructScreen
+00591e8c   RELOCATION_MATCH PASS   GlobalUpdate
+
+WINS: 3
+  00582944 RELOCATION_MATCH CTCInventory::?OnCreate@CTCInventory@@UAEXXZ
+  005907a6 RELOCATION_MATCH CTCInventory::?ConstructScreen@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  00591e8c RELOCATION_MATCH CTCInventory::?GlobalUpdate@CTCInventory@@UAEX_N@Z

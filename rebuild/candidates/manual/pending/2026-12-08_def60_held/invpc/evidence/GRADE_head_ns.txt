@@ -1,0 +1,5 @@
+00591e5e   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00591e5e   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00591e5e   RELOCATION_MATCH PASS   ConstructScreenPC
+  00591e5e RELOCATION_MATCH CTCInventory::ConstructScreenPC
+EXIT 0

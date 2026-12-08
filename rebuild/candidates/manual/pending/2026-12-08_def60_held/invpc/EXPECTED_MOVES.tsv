@@ -1,0 +1,3 @@
+address	from	to	why
+00590f0b	agree_unverified	agree_pdb	its binding (witness 0x00591E5E) respelt to the PDB GetItemsListUIComponentPC spelling (row itself untouched: account B's)
+00591e5e	agree_unverified	agree_pdb	self respelt to the PDB virtual ConstructScreenPC

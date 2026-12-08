@@ -6389,7 +6389,6 @@ __imp__SleepEx@8	0143fddc	0098f1e0
 ??_7CQuestCardDef@@6B@	01241e44	004e00bc
 ??0CAttitudeMultiplierMap@@QAE@XZ	004df92a	004e06c3
 ??_7CShopDef@@6B@	01241f9c	004e06c3
-?GlobalUpdate@CTCInventoryBase@NInventory@@QAEX_N@Z	005bdd39	00591e8c
 ?UpdateContextSensitiveItems@CTCInventory@@QAEXXZ	00591b7f	00591e8c
 ??_7CDrawQuickAccessIcons@NPlayerGui@@6B@	0125a704	00652f0a
 ?Reset@CCountedPointerMeshMorphSet@@QAEXPAUCMeshMorphSet@@@Z	007222f0	0071e180
@@ -42065,3 +42064,8 @@ _fprintf	00bfedf4	00a15890
 ??1CCreatureAction_PlayerInteractionThreaten@@UAE@XZ	00628f50	0062a180
 ??1CCreatureAction_TavernGameMasterInteraction@@UAE@XZ	00628fb0	0062a180
 ?IsContextSensitiveOpinionExpressionAvailable@CTCInventory@@QBE_NXZ	00581d8e	0062a180
+?ConstructScreen@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z	005907a6	00590d32
+?GlobalUpdate@CTCInventory@@UAEX_N@Z	00591e8c	00590d32
+?OnCreate@CTCInventory@@UAEXXZ	00582944	00590d32
+?GetInterfaceType@CTCIdleScheduler@@UBE?AW4ETCInterfaceType@@XZ	004e1566	004e1537
+?GetItemsListUIComponent@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z	00590235	005907a6

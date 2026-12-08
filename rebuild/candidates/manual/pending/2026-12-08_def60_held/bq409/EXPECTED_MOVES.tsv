@@ -1,0 +1,3 @@
+address	from	to	why
+00410f30	split_fixable	agree_pdb	self respelt to vector<char>::vector(size_type) (FableWin), bound here after the swap (witness 0x004A0D90)
+00411910	split_fixable	agree_pdb	self respelt to CArray<char>::CArray(unsigned) (FableWin, one PDB set), bound here after the swap (witness 0x009EC890)
