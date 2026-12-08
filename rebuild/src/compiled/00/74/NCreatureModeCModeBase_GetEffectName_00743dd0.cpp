@@ -1,24 +1,17 @@
-// NCreatureMode::CModeBase::GetEffectName() -- the default effect name of a creature mode: the empty string
-// Leaf: ?GetEffectName@CModeBase@NCreatureMode@@
-// Renamed (fistp pass, 2026-10-24) from NTCScriptedControl::CActionDoCreatureAction::GetActionName @ 00/74/CActionDoCreatureAction_GetActionName_00743dd0.cpp: shared by several NCreatureMode classes at vtable slot 14 (CModeWalkInAllDirections, CModeHoverBase, ...) = the base default of the slot CModeHoverNormal::GetEffectName (0x00744110) overrides; returns ""; the declaring base is named from the shared vtable position, not from a PDB slot dump
-// (was: NCreatureMode::CModeBase::GetEffectName @ 0x00743dd0)
-// Real __fastcall member returning CCharString by value: this in ECX,
-// hidden struct-return pointer on the stack (ret 4). this is unused.
-
-class CCharString {
-public:
-    CCharString(const char* text, long length);
-    long storage_;
-};
-
+// NCreatureMode::CModeHoverBase::GetEffectName() const -- returns CCharString("")
+// Leaf: ?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00743DD0: push esi ; mov esi,[esp+8] ; push -1 ; push offset literal ; mov ecx,esi ; call CCharString::CCharString(const char*, long) ;
+//   mov eax,esi ; pop esi ; ret 4 (thiscall, hidden result pointer; `this` unused).
+// Identity: FableWin 0x024C08A0 (one PDB, used as proven) ?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ (protected const virtual); slot 14 of 0x01287D14 (CModeHoverBase), 0x012687AC (WalkInAllDirections) (rdata dwords; the uHN 0x00744040 / nWA 0x00744160 objects emit the slot by this spelling).
+// Respell (agent BEH64, run uHS): was ?GetEffectName@CModeBase@NCreatureMode@@QAE?AVCCharString@@XZ (a made-up NCreatureMode::CModeBase). Class declared in the row (no shared header models it), the one virtual only.
+#include "fable_string.h"
 namespace NCreatureMode {
-class CModeBase {
-public:
-    CCharString GetEffectName();
+class CModeHoverBase {
+protected:
+    virtual CCharString GetEffectName() const;
 };
-}
-
-CCharString NCreatureMode::CModeBase::GetEffectName()
+CCharString CModeHoverBase::GetEffectName() const
 {
     return CCharString("", -1);
+}
 }

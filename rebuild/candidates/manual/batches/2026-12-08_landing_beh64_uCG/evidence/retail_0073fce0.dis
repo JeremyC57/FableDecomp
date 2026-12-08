@@ -1,0 +1,38 @@
+73fce0:	mov    eax,DWORD PTR [esp+0x4]
+73fce4:	push   esi
+73fce5:	push   edi
+73fce6:	push   eax
+73fce7:	mov    esi,ecx
+73fce9:	call   0x861e00
+73fcee:	push   0xffffffff
+73fcf0:	push   0x1267b18
+73fcf5:	lea    ecx,[esp+0x14]
+73fcf9:	mov    DWORD PTR [esi],0x1267ae8
+73fcff:	call   0x99ebf0
+73fd04:	lea    edi,[esi+0x6c]
+73fd07:	mov    ecx,edi
+73fd09:	mov    DWORD PTR [esi+0x68],0x1267568
+73fd10:	call   0x99e4b0
+73fd15:	lea    ecx,[esp+0xc]
+73fd19:	push   ecx
+73fd1a:	mov    ecx,edi
+73fd1c:	call   0x99efb0
+73fd21:	mov    eax,DWORD PTR [esp+0xc]
+73fd25:	test   eax,eax
+73fd27:	jne    0x73fd32
+73fd29:	xor    ecx,ecx
+73fd2b:	mov    eax,0x129aaf4
+73fd30:	jmp    0x73fd37
+73fd32:	mov    ecx,DWORD PTR [eax+0x4]
+73fd35:	mov    eax,DWORD PTR [eax]
+73fd37:	push   ecx
+73fd38:	mov    edx,eax
+73fd3a:	xor    ecx,ecx
+73fd3c:	call   0x4014a0
+73fd41:	lea    ecx,[esp+0xc]
+73fd45:	mov    DWORD PTR [esi+0x70],eax
+73fd48:	call   0x99eae0
+73fd4d:	pop    edi
+73fd4e:	mov    eax,esi
+73fd50:	pop    esi
+73fd51:	ret    0x4

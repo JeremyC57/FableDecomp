@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00744160	NCreatureMode::CModeWalkInAllDirections	RELOCATION_MATCH	strict headers + strict leaf, test PASS; lands after uHN and uHS	none (existing opt-ins: CMODEBASE_VIRTUALS, CANIMFILTER)

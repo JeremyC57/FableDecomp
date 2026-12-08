@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+replace	??_7CModeCarryingGoodsStand@@6B@ -> ??_7CModeCarryingGoodsStand@NCreatureMode@@6B@	01267ae8	0073fce0	agent BEH64 uCG: retail vftable 0x01267AE8 RTTI .?AVCModeCarryingGoodsStand@NCreatureMode@@ (rtti_bases.tsv); Ego_d lists ??_7CModeCarryingGoodsStand@NCreatureMode@@6B@; the ctor 0x0073FCE0 (now in NCreatureMode) emits it; R58-3 census evidence/CENSUS_vftables.txt (only 0x0073FCE0 and its includer 0x0073FD80 emit either spelling)

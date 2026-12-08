@@ -1,0 +1,14 @@
+run	address	old	new
+uCG	0073fce0	agree_descriptive	split_fixable
+uCG	0073fd80	agree_unverified	agree_pdb
+uCG	01267ae8	agree_std	agree_pdb
+uHN	00744040	agree_descriptive	agree_pdb
+uHN	008eac40	split_unknown	agree_pdb
+uHN	012687fc	agree_std	agree_pdb
+uCG+u8G (combined)	0073fce0	agree_descriptive	agree_pdb
+uCG+u8G (combined)	0073fd80	agree_unverified	agree_pdb
+uCG+u8G (combined)	01267ae8	agree_std	agree_pdb
+uHS	00743dd0	agree_descriptive	agree_pdb
+uHS	00743e30	standin	agree_pdb
+uHS	007440e0	standin	agree_pdb
+uHS	00744110	agree_unverified	agree_pdb

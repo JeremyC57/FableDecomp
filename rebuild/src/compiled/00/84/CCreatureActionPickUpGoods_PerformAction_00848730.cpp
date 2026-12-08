@@ -7,7 +7,7 @@
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50 (PGoods +0xa8, PCreature +0x08), CVectorMap::LowerBound 0x0040F020
 //   (inlined GetInterface: 0x46 CTCCarrying, bit 6 of +0x28; 0x31 CTCCreatureModeManager, bit 17 of +0x24),
 //   CDefClassBase::GetSubDef<CCarryableDef> 0x005CC10E, CTCCarrying::PutThingInCarrySlot 0x006A1F80, operator new
-//   0x00BFEA1A (0x74 bytes), NCreatureMode::CModeCarryingGoodsStand(CThing*) 0x0073FCE0 (landed), CCountedPointer<CModeBase>
+//   0x00BFEA1A (0x74 bytes), NCreatureMode::CModeCarryingGoodsStand(CThing&) 0x0073FCE0 (landed), CCountedPointer<CModeBase>
 //   (CModeBase*) 0x00718A00 (built in the argument area), CTCCreatureModeManager::AddMode 0x0073ACC0.
 // Layout: retail CCreatureActionBase is 0xa8 bytes: the goods pointer is this class's first member (+0xa8); CThing +0x70
 //   the def, +0x91 dead bit; CCarryableDef +0x28 the carry slot.
@@ -21,6 +21,9 @@
 //   0x00718A00 the FableWin.pdb ??0?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@PAVCModeBase@CTCCreatureModeManager@@@Z (was
 //   ??0?$CCountedPointer@UCModeBase@@@@QAE@PAUCModeBase@@@Z). The header-less mode class keeps its token and its constructor spelling, now on
 //   the shared CModeBase (the landed 0x0096DBC0 shape), its pad resized so sizeof stays the retail allocation.
+// Respell (agent BEH64, run u8G, with uCG): the mode class moves into namespace NCreatureMode and its ctor takes CThing& (the PDB spelling
+//   ??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z, Ego_r 0x00526AD0 + FableWin 0x01DD6440 = 0x0073FCE0's uCG self; was the made-up
+//   ??0CModeCarryingGoodsStand@@QAE@PAVCThing@@@Z); the owner pointer is dereferenced at the call (same bytes: a reference passes the pointer).
 #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_ADDMODEPOINTER
 #include "fable_compiler.h"
 class CThing;
@@ -75,11 +78,13 @@ class CTCCarrying { public:
 };
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/CCountedPointer.h"
+namespace NCreatureMode {
 struct CModeCarryingGoodsStand : CTCCreatureModeManager::CModeBase {
     unsigned char _pad[0x74 - 0x1c];
-    CModeCarryingGoodsStand(CThing* owner);           // 0x0073FCE0
+    CModeCarryingGoodsStand(CThing& owner);           // 0x0073FCE0 ??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z (Ego_r + FableWin)
     virtual unsigned long GetType() const;
 };
+}
 class CCreatureActionBase { public:                          // retail sizeof 0xa8
     virtual void v00();
     unsigned char _pad04[4];
@@ -102,6 +107,6 @@ void CCreatureAction_PickUpGoods::PerformAction()
         carrying->PutThingInCarrySlot(*goods, carryDef->ActiveCarrySlot, true);
         CTCCreatureModeManager* modes;
         ((CThing*)PCreature.GetPItem())->GetInterface(&modes, 0x31);
-        modes->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new CModeCarryingGoodsStand(PCreature)));
+        modes->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new NCreatureMode::CModeCarryingGoodsStand(*(CThing*)PCreature)));
     }
 }

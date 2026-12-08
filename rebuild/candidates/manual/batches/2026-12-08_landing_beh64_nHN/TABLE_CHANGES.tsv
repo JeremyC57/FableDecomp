@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z	00744040	00744250	agent BEH64 nHN: the PDB ctor (Ego_r 0x00756C70 + FableWin 0x024C04B0) = 0x00744040's uHN self, called by the new Alloc 0x00744250 (land uHN first)

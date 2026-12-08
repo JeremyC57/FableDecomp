@@ -1,0 +1,12 @@
+address	name	evidence
+00742710	NCreatureMode::CModeCarryingGoodsStand::Alloc	Landed self (PDB), landing_beh64_nCG (new tier-1)
+00744250	NCreatureMode::CModeHoverNormal::Alloc	Landed self (PDB), landing_beh64_nHN (new tier-1)
+00744160	NCreatureMode::CModeWalkInAllDirections::Alloc	Landed self (PDB), landing_beh64_nWA (new tier-1)
+0073fce0	NCreatureMode::CModeCarryingGoodsStand::CModeCarryingGoodsStand	Landed self (PDB), landing_beh64_uCG (respell)
+0073fd80	NCreatureMode::CModeCarryingGoodsStand::`scalar deleting destructor'	Landed self (PDB), landing_beh64_uCG (respell)
+008eac40	NCreatureMode::CModeHoverBase::CModeHoverBase	Landed self (PDB), landing_beh64_uHN (respell)
+00744040	NCreatureMode::CModeHoverNormal::CModeHoverNormal	Landed self (PDB), landing_beh64_uHN (respell)
+00743e30	NCreatureMode::CModeWalkInAllDirections::GetAnimPrefix	Landed self (PDB), landing_beh64_uHS (respell)
+007440e0	NCreatureMode::CModeHoverNormal::GetAnimPrefix	Landed self (PDB), landing_beh64_uHS (respell)
+00744110	NCreatureMode::CModeHoverNormal::GetEffectName	Landed self (PDB), landing_beh64_uHS (respell)
+00743dd0	NCreatureMode::CModeHoverBase::GetEffectName	Landed self (PDB), landing_beh64_uHS (respell)

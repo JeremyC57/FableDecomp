@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+008eac40	ACCEPT	??0CModeHoverBase@NCreatureMode@@QAE@PAVCThing@@@Z	??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z	agent BEH64 uHN (HoverNormal unit): 0x008EAC40 CThing& (rM4 form), 0x00744040 into NCreatureMode on the PDB base ctor; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+00744040	ACCEPT	??0CModeHoverNormal@@QAE@PAVCThing@@@Z	??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z	agent BEH64 uHN (HoverNormal unit): 0x008EAC40 CThing& (rM4 form), 0x00744040 into NCreatureMode on the PDB base ctor; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

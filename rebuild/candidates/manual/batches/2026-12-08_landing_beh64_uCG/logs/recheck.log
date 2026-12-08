@@ -1,0 +1,8 @@
+addr       parity           behav  name
+0073fce0   RELOCATION_MATCH PASS   CModeCarryingGoodsStand
+0073fd80   WARN RELOC_NAME: ??1CAnimFilterOfGroup@@UAE@XZ -> 00739db0 labelled 'CAnimFilterNamed_00739db0::~CAnimFilterNamed_00739db0'
+0073fd80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  0073fce0 RELOCATION_MATCH NCreatureMode::CModeCarryingGoodsStand::??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z
+  0073fd80 RELOCATION_MATCH NCreatureMode::CModeCarryingGoodsStand::??_GCModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z

@@ -1,0 +1,1 @@
+none: no header changed (existing opt-ins only: CMODEBASE_VIRTUALS, CANIMFILTEROFGROUP_INLINE_CTOR, the SummonerSummon prelude)

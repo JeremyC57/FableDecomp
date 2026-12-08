@@ -1,0 +1,94 @@
+848730:	push   ecx
+848731:	push   ebx
+848732:	push   ebp
+848733:	push   esi
+848734:	mov    esi,ecx
+848736:	push   edi
+848737:	lea    ecx,[esi+0xa8]
+84873d:	call   0xa01b50
+848742:	mov    edi,eax
+848744:	test   edi,edi
+848746:	je     0x84883d
+84874c:	test   BYTE PTR [edi+0x91],0x1
+848753:	jne    0x84883d
+848759:	lea    ebp,[esi+0x8]
+84875c:	mov    ecx,ebp
+84875e:	call   0xa01b50
+848763:	test   BYTE PTR [eax+0x28],0x40
+848767:	je     0x848793
+848769:	lea    esi,[eax+0x44]
+84876c:	lea    eax,[esp+0x10]
+848770:	push   eax
+848771:	mov    ecx,esi
+848773:	mov    DWORD PTR [esp+0x14],0x46
+84877b:	call   0x40f020
+848780:	mov    esi,DWORD PTR [esi+0x4]
+848783:	cmp    eax,esi
+848785:	je     0x84878c
+848787:	cmp    DWORD PTR [eax],0x46
+84878a:	jle    0x84878e
+84878c:	mov    eax,esi
+84878e:	mov    esi,DWORD PTR [eax+0x4]
+848791:	jmp    0x848797
+848793:	mov    esi,DWORD PTR [esp+0x10]
+848797:	lea    ecx,[esp+0x10]
+84879b:	push   ecx
+84879c:	mov    ecx,DWORD PTR [edi+0x70]
+84879f:	mov    DWORD PTR [esp+0x14],0x0
+8487a7:	call   0x5cc10e
+8487ac:	mov    ebx,DWORD PTR [esp+0x10]
+8487b0:	mov    edx,DWORD PTR [ebx+0x28]
+8487b3:	push   0x1
+8487b5:	push   edx
+8487b6:	push   edi
+8487b7:	mov    ecx,esi
+8487b9:	call   0x6a1f80
+8487be:	mov    ecx,ebp
+8487c0:	call   0xa01b50
+8487c5:	test   DWORD PTR [eax+0x24],0x20000
+8487cc:	je     0x8487f8
+8487ce:	lea    esi,[eax+0x44]
+8487d1:	lea    eax,[esp+0x10]
+8487d5:	push   eax
+8487d6:	mov    ecx,esi
+8487d8:	mov    DWORD PTR [esp+0x14],0x31
+8487e0:	call   0x40f020
+8487e5:	mov    esi,DWORD PTR [esi+0x4]
+8487e8:	cmp    eax,esi
+8487ea:	je     0x8487f1
+8487ec:	cmp    DWORD PTR [eax],0x31
+8487ef:	jle    0x8487f3
+8487f1:	mov    eax,esi
+8487f3:	mov    edi,DWORD PTR [eax+0x4]
+8487f6:	jmp    0x8487fc
+8487f8:	mov    edi,DWORD PTR [esp+0x10]
+8487fc:	push   0x74
+8487fe:	call   0xbfea1a
+848803:	mov    esi,eax
+848805:	add    esp,0x4
+848808:	test   esi,esi
+84880a:	je     0x84881d
+84880c:	mov    ecx,ebp
+84880e:	call   0xa01b50
+848813:	push   eax
+848814:	mov    ecx,esi
+848816:	call   0x73fce0
+84881b:	jmp    0x84881f
+84881d:	xor    eax,eax
+84881f:	sub    esp,0x8
+848822:	mov    ecx,esp
+848824:	push   eax
+848825:	call   0x718a00
+84882a:	mov    ecx,edi
+84882c:	call   0x73acc0
+848831:	dec    DWORD PTR [ebx+0x4]
+848834:	jne    0x84883d
+848836:	mov    edx,DWORD PTR [ebx]
+848838:	mov    ecx,ebx
+84883a:	call   DWORD PTR [edx+0x4]
+84883d:	pop    edi
+84883e:	pop    esi
+84883f:	pop    ebp
+848840:	pop    ebx
+848841:	pop    ecx
+848842:	ret

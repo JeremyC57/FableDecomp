@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GetAnimPrefix@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ	007440e0	00744040	BEH64 uHS slot witness (land after uHS: its only conflict is the old self uHS replaces): ??_7CModeHoverNormal@NCreatureMode@@6B@ slot 12 emitted by landed row 00744040 (self; target agree_pdb)
+add	?GetEffectName@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ	00744110	00744040	BEH64 uHS slot witness (land after uHS: its only conflict is the old self uHS replaces): ??_7CModeHoverNormal@NCreatureMode@@6B@ slot 14 emitted by landed row 00744040 (self; target agree_pdb)

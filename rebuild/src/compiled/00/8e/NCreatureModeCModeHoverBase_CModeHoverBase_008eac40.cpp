@@ -1,5 +1,9 @@
-// NCreatureMode::CModeHoverBase::CModeHoverBase(CThing* thing) -- CModeBase(thing), own vtable, empty HoverStates vector, CurrentName set to "", an empty AnimQueue list (self-linked sentinel), a null PParticleEffect
-// Leaf: ??0CModeHoverBase
+// NCreatureMode::CModeHoverBase::CModeHoverBase(CThing& thing) -- CModeBase(thing), own vtable, empty HoverStates vector, CurrentName set to "", an empty AnimQueue list (self-linked sentinel), a null PParticleEffect
+// Leaf: ??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z
+// Respell (agent BEH64, run uHN; the BEH58 rM4 form): the ctor's parameter CThing* -> CThing& (Ego_r.pdb 0x009111A0 ??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z;
+//   was the made-up ??0CModeHoverBase@NCreatureMode@@QAE@PAVCThing@@@Z), the base given &thing (the same pointer); the row-local CModeBase stand-in keeps its
+//   CThing* ctor. Retail callers (calls to 0x008EAC40): 0x00744049 in CModeHoverNormal::CModeHoverNormal 0x00744040 (respelt in this run), 0x00744177 in
+//   CModeWalkInAllDirections::Alloc 0x00744160 (unlanded tier-1 row) and 0x00743DB8 in 0x00743DB0, retail's out-of-line CModeWalkInAllDirections ctor (no row).
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008EAC40, length 99 bytes (`ret 4`). Catalog label "CTCKrakenTentacle::CTCKrakenTentacle"
 // is a propagated label: the vtable store 0x01287D14 is RTTI .?AVCModeHoverBase@NCreatureMode@@ (base CTCCreatureModeManager::CModeBase);
@@ -70,11 +74,11 @@ struct CModeHoverBase : CModeBase {                 // vtable 0x01287D14
     CHoverAnimList           AnimQueue;             // +0x34
     CIntelligentPointer<CThing> PParticleEffect;       // +0x38
     virtual void v00();
-    CModeHoverBase(CThing* thing);
+    CModeHoverBase(CThing& thing);
 };
 
-CModeHoverBase::CModeHoverBase(CThing* thing)
-    : CModeBase(thing)
+CModeHoverBase::CModeHoverBase(CThing& thing)
+    : CModeBase(&thing)
 {
     CurrentName = "";
 }

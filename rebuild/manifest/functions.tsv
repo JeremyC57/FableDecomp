@@ -19609,10 +19609,10 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0073fc90	GetType	NCreatureMode::CModeCarryingPlateStand	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fca0	GetAnimFilter	NCreatureMode::CModeCarryingPlateStand	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fcb0	`scalar_deleting_destructor'	NCreatureMode::CModeCarryingPlateStand	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073fcb0.cpp
-0073fce0	CModeCarryingGoodsStand	CModeCarryingGoodsStand	unknown	undefined	0		0	yes	accepted									
+0073fce0	CModeCarryingGoodsStand	NCreatureMode::CModeCarryingGoodsStand	unknown	undefined	0		0	yes	accepted									
 0073fd60	GetType	NCreatureMode::CModeCarryingGoodsStand	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fd70	GetAnimFilter	NCreatureMode::CModeCarryingGoodsStand	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0073fd80	`scalar_deleting_destructor'	NCreatureMode::CModeCarryingGoodsStand	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073fd80.cpp
+0073fd80	`scalar deleting destructor'	NCreatureMode::CModeCarryingGoodsStand	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CEngineSubPrimitiveText_scalardeletingdestructor_0073fd80.cpp
 0073fdb0	CModeCrouch	NCreatureMode::CModeCrouch	__thiscall	undefined	2	CModeCrouch *,CThing *	0	yes	accepted									
 0073fe40	GetType	NCreatureMode::CModeCrouch	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0073fe50	GetAnimFilter	NCreatureMode::CModeCrouch	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -19851,20 +19851,20 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00743cb0	IsRemoveOnDeactivate	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00743d10	Alloc	NCreatureMode::CModeDragonStrafeBurninate	unknown	undefined	0		0			discovered	gapscan							
 00743d40	~CModeHoverBase	NCreatureMode::CModeHoverBase	unknown	undefined	0		0	yes	accepted									
-00743dd0	GetEffectName	NCreatureMode::CModeBase	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CActionDoCreatureAction_GetActionName_00743dd0.cpp
+00743dd0	GetEffectName	NCreatureMode::CModeHoverBase	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CActionDoCreatureAction_GetActionName_00743dd0.cpp
 00743df0	GetEffectHelperPointName	NCreatureMode::CModeHoverBase	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CActionDoCreatureAction_GetActionName_00743df0.cpp
 00743e10	GetType	NCreatureMode::CModeWalkInAllDirections	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00743e20	GetAnimFilter	NCreatureMode::CModeWalkInAllDirections	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00743e30	GetName_STWALK	_global	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
+00743e30	GetAnimPrefix	NCreatureMode::CModeWalkInAllDirections	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 00743e50	GetAnimUpdateType	NCreatureMode::CModeWalkInAllDirections	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00743e60	Insert	CVectorMap<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo, CKeyPairCompareLess<unsigned long, CTCCreatureModeManager::CRegisteredModeInfo>>	unknown	undefined	0		0	yes	accepted									
 00743ec0	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
 00743fc0	`scalar_deleting_destructor'	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CLandscapeBackgroundPatch_vectordeletingdestructor_00743fc0.cpp
 00743fe0	~CModeIceTrollGroundSmashIcicleAssault	NCreatureMode::CModeIceTrollGroundSmashIcicleAssault	__thiscall	void	1	CNewFrontendGameComponent *	1	yes	accepted									
-00744040	CModeHoverNormal	CModeHoverNormal	unknown	undefined	0		0	yes	accepted									
+00744040	CModeHoverNormal	NCreatureMode::CModeHoverNormal	unknown	undefined	0		0	yes	accepted									
 007440c0	GetType	NCreatureMode::CModeHoverNormal	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007440d0	GetAnimFilter	NCreatureMode::CModeHoverNormal	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007440e0	GetName_STHOVER	_global	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
+007440e0	GetAnimPrefix	NCreatureMode::CModeHoverNormal	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted									
 00744100	GetAnimUpdateType	NCreatureMode::CModeHoverNormal	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00744110	GetEffectName	NCreatureMode::CModeHoverNormal	__thiscall	CCharString	1	CActionDoCreatureAction *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CActionDoCreatureAction_GetActionName_00744110.cpp
 00744130	`scalar_deleting_destructor'	NCreatureMode::CModeHoverNormal	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\74\CEngineSubPrimitiveText_scalardeletingdestructor_00744130.cpp
@@ -58569,3 +58569,6 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 009032bc	CAIStateGroup_JackOfBladesStage3::Alloc	CAIStateGroup_JackOfBladesStage3	unknown	undefined	0		0			discovered	function_partition							
 009d8690	MicroThread::MicroThreadReturn	MicroThread	unknown	undefined	0		0			discovered	function_partition							
 00902021	CAIStateGroup_PerformAction::Alloc	CAIStateGroup_PerformAction	unknown	undefined	0		0			discovered	function_partition							
+00742710	NCreatureMode::CModeCarryingGoodsStand::Alloc	NCreatureMode::CModeCarryingGoodsStand	unknown	undefined	0		0			discovered	function_partition							
+00744250	NCreatureMode::CModeHoverNormal::Alloc	NCreatureMode::CModeHoverNormal	unknown	undefined	0		0			discovered	function_partition							
+00744160	NCreatureMode::CModeWalkInAllDirections::Alloc	NCreatureMode::CModeWalkInAllDirections	unknown	undefined	0		0			discovered	function_partition							

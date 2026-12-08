@@ -1,0 +1,34 @@
+8eac40:	mov    eax,DWORD PTR [esp+0x4]
+8eac44:	push   ebx
+8eac45:	push   esi
+8eac46:	push   edi
+8eac47:	push   eax
+8eac48:	mov    esi,ecx
+8eac4a:	call   0x73eac0
+8eac4f:	mov    DWORD PTR [esi],0x1287d14
+8eac55:	xor    ebx,ebx
+8eac57:	lea    edi,[esi+0x28]
+8eac5a:	mov    DWORD PTR [esi+0x1c],ebx
+8eac5d:	mov    DWORD PTR [esi+0x20],ebx
+8eac60:	mov    ecx,edi
+8eac62:	mov    DWORD PTR [esi+0x24],ebx
+8eac65:	call   0x99e4b0
+8eac6a:	push   0x10
+8eac6c:	mov    DWORD PTR [esi+0x34],ebx
+8eac6f:	call   0xbfea0e
+8eac74:	lea    ebx,[esi+0x38]
+8eac77:	mov    DWORD PTR [eax],eax
+8eac79:	mov    DWORD PTR [eax+0x4],eax
+8eac7c:	add    esp,0x4
+8eac7f:	mov    ecx,ebx
+8eac81:	mov    DWORD PTR [esi+0x34],eax
+8eac84:	call   0xa01b10
+8eac89:	push   0x122d70e
+8eac8e:	mov    ecx,edi
+8eac90:	mov    DWORD PTR [ebx],0x1238c6c
+8eac96:	call   0x99efe0
+8eac9b:	pop    edi
+8eac9c:	mov    eax,esi
+8eac9e:	pop    esi
+8eac9f:	pop    ebx
+8eaca0:	ret    0x4

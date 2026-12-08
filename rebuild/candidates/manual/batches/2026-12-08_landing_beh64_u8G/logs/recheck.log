@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00848730   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+00848730   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+00848730   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00848730   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PickUpGoods (engine/CCreatureAction_PickUpGoods.h)
+00848730   RELOCATION_MATCH PASS   PerformAction
+
+WINS: 1
+  00848730 RELOCATION_MATCH CCreatureAction_PickUpGoods::?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ

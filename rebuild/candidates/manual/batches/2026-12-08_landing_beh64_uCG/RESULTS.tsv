@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+0073fce0	ACCEPT	??0CModeCarryingGoodsStand@@QAE@PAVCThing@@@Z	??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z	agent BEH64 uCG (CarryingGoodsStand unit): ctor onto NCreatureMode / CModeStandBase.h (PDB CThing&), slot-0 ??_G thin row; RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0073fd80	ACCEPT	?CModeCarryingGoodsStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z	agent BEH64 uCG (CarryingGoodsStand unit): ctor onto NCreatureMode / CModeStandBase.h (PDB CThing&), slot-0 ??_G thin row; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

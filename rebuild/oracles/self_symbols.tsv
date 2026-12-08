@@ -9870,8 +9870,8 @@ address	symbol	status	leaf_given
 0073fbe0	?CModeCarryingGenericBox_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073fc10	??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z
 0073fcb0	?CModeCarryingPlateStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0073fce0	??0CModeCarryingGoodsStand@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingGoodsStand@
-0073fd80	?CModeCarryingGoodsStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0073fce0	??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z
+0073fd80	??_GCModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z
 0073fdb0	??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z
 0073fe70	?CModeCrouch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073ff40	?CModeSitChair_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -9994,13 +9994,13 @@ address	symbol	status	leaf_given
 00743be0	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z
 00743d10	?Alloc@CModeDragonStrafeBurninate@@QAEPAUundefined@@XZ	RELOCATION_MATCH	Alloc
 00743d40	??1CModeHoverBase@NCreatureMode@@QAE@XZ	RELOCATION_MATCH	??1CModeHoverBase
-00743dd0	?GetEffectName@CModeBase@NCreatureMode@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	?GetEffectName@CModeBase@NCreatureMode@@
-00743e30	?GetName_STWALK@global_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetName_STWALK
+00743dd0	?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ
+00743e30	?GetAnimPrefix@CModeWalkInAllDirections@NCreatureMode@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetAnimPrefix@CModeWalkInAllDirections@NCreatureMode@@MBE?AVCCharString@@XZ
 00743ec0	?__introsort_loop@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@00HV?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	RELOCATION_MATCH	__introsort_loop
 00743fc0	?CModeIceTrollGroundSmashIcicleAssault_scalar_deleting_destructor@@YIPAXPAUCModeIceTrollGroundSmashIcicleAssault@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-00744040	??0CModeHoverNormal@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeHoverNormal@
-007440e0	?GetName_STHOVER@global_Methods@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetName_STHOVER
-00744110	?GetEffectName@CModeHoverNormal@NCreatureMode@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	?GetEffectName@CModeHoverNormal@NCreatureMode@@
+00744040	??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z
+007440e0	?GetAnimPrefix@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetAnimPrefix@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ
+00744110	?GetEffectName@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetEffectName@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ
 00744130	?CModeHoverNormal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007441d0	?Sort_SElement8_007441d0@@YIXPAUSElement8@@0USCompare@@@Z	RELOCATION_MATCH	Sort_SElement8_007441d0
 00744280	?GetClassTypeName@CTCCreatureModeManager@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCreatureModeManager@@UBE?AVCCharString@@XZ
@@ -15318,7 +15318,7 @@ address	symbol	status	leaf_given
 008ea220	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CModeStrafe@NCreatureMode@@UAEXXZ
 008ea9f0	?UpdateHoverAnim@CModeHoverBase@NCreatureMode@@AAEXXZ	RELOCATION_MATCH	UpdateHoverAnim
 008eac30	?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	RELOCATION_MATCH	?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z
-008eac40	??0CModeHoverBase@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH	??0CModeHoverBase
+008eac40	??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z
 008eba50	?Construct_PairCharStringContainedBank_008eba50@@YIXPAUCCharStringBankPair@@ABU1@@Z	RELOCATION_MATCH	Construct_PairCharStringContainedBank_008eba50
 008eba90	??$__uninitialized_copy@PAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@@std@@YIPAVCHoverState@CModeHoverBase@NCreatureMode@@PAV123@00ABU__false_type@0@@Z	RELOCATION_MATCH	__uninitialized_copy
 008ebae0	??$__uninitialized_fill_n@PAUCHoverState@NCreatureMode@@IU12@@std@@YIPAUCHoverState@NCreatureMode@@PAU12@IABU12@ABU__false_type@@@Z	RELOCATION_MATCH	__uninitialized_fill_n
@@ -29486,3 +29486,7 @@ address	symbol	status	leaf_given
 00902021	?Alloc@CAIStateGroup_PerformAction@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_PerformAction@@SIPAVCAIStateGroupBase@@XZ
 0058578b	?OpenInventory@CTCInventory@@UAEXXZ	RELOCATION_MATCH	?OpenInventory@CTCInventory@@UAEXXZ
 0056ad40	?Activate@CTCBoastUI@@QAEXXZ	RELOCATION_MATCH	?Activate@CTCBoastUI@@QAEXXZ
+00848730	?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ	RELOCATION_MATCH	?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ
+00742710	?Alloc@CModeCarryingGoodsStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeCarryingGoodsStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+00744250	?Alloc@CModeHoverNormal@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeHoverNormal@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+00744160	?Alloc@CModeWalkInAllDirections@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeWalkInAllDirections@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z

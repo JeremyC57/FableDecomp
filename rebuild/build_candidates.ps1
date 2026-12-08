@@ -45046,7 +45046,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00743dd0'
-        Module = 'NCreatureMode::CModeBase'
+        Module = 'NCreatureMode::CModeHoverBase'
         Source = '00/74/NCreatureModeCModeBase_GetEffectName_00743dd0.cpp'
         TestSource = '00/74/NCreatureModeCModeBase_GetEffectName_00743dd0_test.cpp'
         PassPattern = '00743dd0_TEST PASS'
@@ -128604,14 +128604,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00743e30'
-        Module = '_global'
+        Module = 'NCreatureMode::CModeWalkInAllDirections'
         Source = '00/74/global_GetNameSTWALK_00743e30.cpp'
         TestSource = '00/74/global_GetNameSTWALK_00743e30_test.cpp'
         PassPattern = '00743e30_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007440e0'
-        Module = '_global'
+        Module = 'NCreatureMode::CModeHoverNormal'
         Source = '00/74/global_GetNameSTHOVER_007440e0.cpp'
         TestSource = '00/74/global_GetNameSTHOVER_007440e0_test.cpp'
         PassPattern = '007440e0_TEST PASS'
@@ -169479,7 +169479,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0073fce0'
-        Module = 'CModeCarryingGoodsStand'
+        Module = 'NCreatureMode::CModeCarryingGoodsStand'
         Source = '00/73/CModeCarryingGoodsStand_CModeCarryingGoodsStand_0073fce0.cpp'
         TestSource = '00/73/CModeCarryingGoodsStand_CModeCarryingGoodsStand_0073fce0_test.cpp'
         PassPattern = '0073fce0_TEST PASS'
@@ -169640,7 +169640,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00744040'
-        Module = 'CModeHoverNormal'
+        Module = 'NCreatureMode::CModeHoverNormal'
         Source = '00/74/CModeHoverNormal_CModeHoverNormal_00744040.cpp'
         TestSource = '00/74/CModeHoverNormal_CModeHoverNormal_00744040_test.cpp'
         PassPattern = '00744040_TEST PASS'
@@ -411763,6 +411763,27 @@ $catalog = @(
         Source = '00/90/CAIStateGroupPerformAction_Alloc_00902021.cpp'
         TestSource = '00/90/CAIStateGroupPerformAction_Alloc_00902021_test.cpp'
         PassPattern = '00902021_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00742710'
+        Module = 'NCreatureMode::CModeCarryingGoodsStand'
+        Source = '00/74/NCreatureModeCModeCarryingGoodsStand_Alloc_00742710.cpp'
+        TestSource = '00/74/NCreatureModeCModeCarryingGoodsStand_Alloc_00742710_test.cpp'
+        PassPattern = '00742710_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00744250'
+        Module = 'NCreatureMode::CModeHoverNormal'
+        Source = '00/74/NCreatureModeCModeHoverNormal_Alloc_00744250.cpp'
+        TestSource = '00/74/NCreatureModeCModeHoverNormal_Alloc_00744250_test.cpp'
+        PassPattern = '00744250_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00744160'
+        Module = 'NCreatureMode::CModeWalkInAllDirections'
+        Source = '00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160.cpp'
+        TestSource = '00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160_test.cpp'
+        PassPattern = '00744160_TEST PASS'
     }
 )
 

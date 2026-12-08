@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??_7CModeWalkInAllDirections@NCreatureMode@@6B@	012687ac	00744160	agent BEH64 nWA: retail vftable 0x012687AC RTTI .?AVCModeWalkInAllDirections@NCreatureMode@@ (Ego_d ??_7CModeWalkInAllDirections@NCreatureMode@@6B@); the new Alloc (inline ctor) stores and emits it, 16 / 16 slots OK with uHN + uHS applied; R58-3 census evidence/CENSUS_vftables.txt (no landed object names it)

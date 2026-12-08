@@ -1,0 +1,4 @@
+00743e30	NCreatureMode::CModeWalkInAllDirections	GetAnimPrefix
+007440e0	NCreatureMode::CModeHoverNormal	GetAnimPrefix
+00744110	NCreatureMode::CModeHoverNormal	GetEffectName
+00743dd0	NCreatureMode::CModeHoverBase	GetEffectName

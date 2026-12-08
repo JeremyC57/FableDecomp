@@ -11221,3 +11221,4 @@ line	tag	address	correct_symbol	status	other_spellings
 14258	PRIORITY beh55	0099abd0	?GetPosition@CDiskFileWin32@@UBEJXZ	closed	
 14259	PRIORITY beh55	0099aa90	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	partial	?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z
 14263	PRIORITY beh56	013d27ec	?g_staticInflate@@3USStaticInflateState@@A	open	?InflateStream@CCompressorZlib@@0Uz_stream_s@@A
+14299	PRIORITY def54	0054dae0	??0CActionParamString@NUISystem@@QAE@AAVCWideString@@@Z	partial	??0CActionParamString@

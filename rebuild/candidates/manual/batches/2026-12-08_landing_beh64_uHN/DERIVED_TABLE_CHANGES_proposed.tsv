@@ -1,0 +1,9 @@
+action	symbol	target	witness	note
+add	?GetEffectHelperPointName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	00743df0	00744040	BEH64 uHN slot witness: ??_7CModeHoverNormal@NCreatureMode@@6B@ slot 15 emitted by landed row 00744040 (self; target agree_pdb)
+add	?GetType@CModeHoverNormal@NCreatureMode@@UBEKXZ	007440c0	00744040	BEH64 uHN slot witness: ??_7CModeHoverNormal@NCreatureMode@@6B@ slot 1 emitted by landed row 00744040 (self; target agree_pdb)
+add	?GetAnimFilter@CModeHoverNormal@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	007440d0	00744040	BEH64 uHN slot witness: ??_7CModeHoverNormal@NCreatureMode@@6B@ slot 4 emitted by landed row 00744040 (self; target agree_pdb)
+add	?GetAnimUpdateType@CModeHoverNormal@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ	00744100	00744040	BEH64 uHN slot witness: ??_7CModeHoverNormal@NCreatureMode@@6B@ slot 13 emitted by landed row 00744040 (self; target agree_pdb)
+add	?GetMovementSpeed@CModeHoverBase@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z	008ea8a0	00744040	BEH64 uHN slot witness: ??_7CModeHoverNormal@NCreatureMode@@6B@ slot 7 emitted by landed row 00744040 (self; target agree_pdb)
+add	?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ	008ea9b0	00744040	BEH64 uHN slot witness: ??_7CModeHoverNormal@NCreatureMode@@6B@ slot 6 emitted by landed row 00744040 (self; target agree_pdb)
+add	?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	008eac30	00744040	BEH64 uHN slot witness: ??_7CModeHoverNormal@NCreatureMode@@6B@ slot 2 emitted by landed row 00744040 (self; target agree_pdb)
+add	?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ	008eacb0	00744040	BEH64 uHN slot witness: ??_7CModeHoverNormal@NCreatureMode@@6B@ slot 5 emitted by landed row 00744040 (self; target agree_pdb)

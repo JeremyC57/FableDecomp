@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00848730	ACCEPT	?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ	?PerformAction@CCreatureAction_PickUpGoods@@QAEXXZ	agent BEH64 u8G (binder of the uCG ctor): CModeCarryingGoodsStand in NCreatureMode, ctor CThing& (PDB); RELOCATION_MATCH + test PASS (strict leaf; strict headers HEADER_POLICY at HEAD and here alike, R57-3)

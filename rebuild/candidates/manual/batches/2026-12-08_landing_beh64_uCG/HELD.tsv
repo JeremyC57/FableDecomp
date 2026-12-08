@@ -1,0 +1,6 @@
+address	row	reason	what it needs
+0073a2e0	tier-1 CModeJackOfBladesFlash::Alloc	not attempted (context); BEH58 HELD line stands	the class-unit respell (0x008D7E60, 0x008D7320, 0x008C3260, 0x008C0C00), then the Alloc in the nM4 form; the uHN typed-view recipe (CMODEBASE_VIRTUALS + the class declared in the row) applies to the ctor
+00900d9e	tier-1 CAIStateGroup_MinionLeaveRegion::Alloc	not attempted (context); BEH59 HELD line stands	more source variants of the 0x0091E4B0 port
+00ee9450	tier-1 CGlobal_DebugCycleThroughSpeechScript::Alloc (R57-2)	not attempted (context)	R57-2: establish 0x00CDD2F0's retail form and re-land it
+00848730	u8G: binder respell of the uCG ctor	HELD: one leaf-referenced NEQ pick-any copy ??$GetSubDef@VCCarryableDef@@@CDefClassBase@@ (identical at HEAD; RN-W2B-1 / RHP18-4)	RN64-1 (RULINGS_NEEDED.tsv); draft graded RELOCATION_MATCH in runs/u8G
+00743db0	retail out-of-line CModeWalkInAllDirections(CThing&) ctor copy (FableWin ??0CModeWalkInAllDirections@NCreatureMode@@QAE@AAVCThing@@@Z)	not built: no manifest / catalog row (would grade OUTSIDE_MANIFEST); nWA inlines the same ctor	a manifest + catalog row, then the nWA model as a ctor row (and the 0x007441A0 thin ??_G row on it)

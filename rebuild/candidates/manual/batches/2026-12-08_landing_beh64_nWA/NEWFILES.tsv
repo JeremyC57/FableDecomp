@@ -1,0 +1,3 @@
+address	path
+00744160	rebuild/src/compiled/00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160.cpp
+00744160_test	rebuild/tests/00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160_test.cpp

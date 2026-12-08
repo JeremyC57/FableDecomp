@@ -1,0 +1,38 @@
+744040:	mov    eax,DWORD PTR [esp+0x4]
+744044:	push   esi
+744045:	push   edi
+744046:	push   eax
+744047:	mov    esi,ecx
+744049:	call   0x8eac40
+74404e:	push   0xffffffff
+744050:	push   0x126848c
+744055:	lea    ecx,[esp+0x14]
+744059:	mov    DWORD PTR [esi],0x12687fc
+74405f:	call   0x99ebf0
+744064:	lea    edi,[esi+0x44]
+744067:	mov    ecx,edi
+744069:	mov    DWORD PTR [esi+0x40],0x1267568
+744070:	call   0x99e4b0
+744075:	lea    ecx,[esp+0xc]
+744079:	push   ecx
+74407a:	mov    ecx,edi
+74407c:	call   0x99efb0
+744081:	mov    eax,DWORD PTR [esp+0xc]
+744085:	test   eax,eax
+744087:	jne    0x744092
+744089:	xor    ecx,ecx
+74408b:	mov    eax,0x129aaf4
+744090:	jmp    0x744097
+744092:	mov    ecx,DWORD PTR [eax+0x4]
+744095:	mov    eax,DWORD PTR [eax]
+744097:	push   ecx
+744098:	mov    edx,eax
+74409a:	xor    ecx,ecx
+74409c:	call   0x4014a0
+7440a1:	lea    ecx,[esp+0xc]
+7440a5:	mov    DWORD PTR [esi+0x48],eax
+7440a8:	call   0x99eae0
+7440ad:	pop    edi
+7440ae:	mov    eax,esi
+7440b0:	pop    esi
+7440b1:	ret    0x4

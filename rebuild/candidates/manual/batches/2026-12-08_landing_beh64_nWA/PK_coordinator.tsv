@@ -1,0 +1,11 @@
+# leaf ?Alloc@CModeWalkInAllDirections@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+EQ_AMBIG	NEQ	0041cce4	bf	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+EQ_AMBIG	NEQ	00429a45	c	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+EQ_AMBIG	EQ	00834cd0	c	pickany	31	31	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterNoGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterNoGroup@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??_GCAnimFilterNoGroup@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CModeWalkInAllDirections@NCreatureMode@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??_GCModeWalkInAllDirections@NCreatureMode@@UAEPAXI@Z

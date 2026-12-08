@@ -1,0 +1,1 @@
+none: no header changed (existing opt-ins FABLE_RETAIL_CMODEBASE_VIRTUALS / FABLE_RETAIL_CANIMFILTER)

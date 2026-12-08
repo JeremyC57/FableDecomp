@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GetType@CModeCarryingGoodsStand@NCreatureMode@@UBEKXZ	0073fd60	0073fce0	BEH64 uCG slot witness: ??_7CModeCarryingGoodsStand@NCreatureMode@@6B@ slot 1 emitted by landed row 0073fce0 (self; target agree_pdb)
+add	?GetAnimFilter@CModeCarryingGoodsStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	0073fd70	0073fce0	BEH64 uCG slot witness: ??_7CModeCarryingGoodsStand@NCreatureMode@@6B@ slot 4 emitted by landed row 0073fce0 (self; target agree_pdb)

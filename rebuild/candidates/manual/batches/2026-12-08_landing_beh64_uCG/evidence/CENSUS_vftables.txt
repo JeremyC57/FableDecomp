@@ -1,0 +1,41 @@
+# R58-3 census (agent BEH64 uCG): landed sources / tables naming CModeCarryingGoodsStand (retail vftable 0x01267AE8)
+## reloc_bindings.tsv
+2250:??_7CModeCarryingGoodsStand@@6B@	01267ae8	0073fce0
+26963:?Alloc@CModeCarryingGoodsStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00742710	0073b130
+34290:??0CModeCarryingGoodsStand@@QAE@PAVCThing@@@Z	0073fce0	00848730
+## self_symbols.tsv
+9873:0073fce0	??0CModeCarryingGoodsStand@@QAE@PAVCThing@@@Z
+9874:0073fd80	?CModeCarryingGoodsStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+## landed sources naming the class
+rebuild/src/compiled/00/73/CModeCarryingGoodsStand_CModeCarryingGoodsStand_0073fce0.cpp
+rebuild/src/compiled/00/73/CModeCarryingPlateStand_CModeCarryingPlateStand_0073fc10.cpp
+rebuild/src/compiled/00/73/CTCCreatureModeManager_RegisterModes_0073b130.cpp
+rebuild/src/compiled/00/73/NCreatureModeCModeCarryingGoodsStand_GetAnimFilter_0073fd70.cpp
+rebuild/src/compiled/00/73/NCreatureModeCModeCarryingGoodsStand_GetType_0073fd60.cpp
+rebuild/src/compiled/00/73/NCreatureModeCModeCarryingGoodsStand_scalardeletingdestructor_0073fd80.cpp
+rebuild/src/compiled/00/84/CCreatureActionPickUpGoods_PerformAction_00848730.cpp
+## objects of those rows at HEAD (census/cg, vland --recheck-landed non-strict): every ??_7 / ??_G / ??0 / slot symbol of the class (def = defined, ref = relocation)
+0073b130	ref	?Alloc@CModeCarryingGoodsStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+0073fce0	def	??0CModeCarryingGoodsStand@@QAE@PAVCThing@@@Z
+0073fce0	def	??_7CModeCarryingGoodsStand@@6B@
+0073fce0	ref	?v00@CModeCarryingGoodsStand@@UAEXXZ
+0073fd60	def	?GetType@CModeCarryingGoodsStand@NCreatureMode@@UBEKXZ
+0073fd70	def	?GetAnimFilter@CModeCarryingGoodsStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+0073fd80	def	?CModeCarryingGoodsStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+00848730	ref	??0CModeCarryingGoodsStand@@QAE@PAVCThing@@@Z
+## this run's objects (lvw_uCG_s3)
+0073fce0	def	??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z
+0073fce0	def	??_7CModeCarryingGoodsStand@NCreatureMode@@6B@
+0073fce0	ref	??_ECModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z
+0073fce0	def	??_GCModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z
+0073fce0	ref	?GetAnimFilter@CModeCarryingGoodsStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+0073fce0	ref	?GetType@CModeCarryingGoodsStand@NCreatureMode@@UBEKXZ
+0073fd80	def	??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z
+0073fd80	def	??_7CModeCarryingGoodsStand@NCreatureMode@@6B@
+0073fd80	ref	??_ECModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z
+0073fd80	def	??_GCModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z
+0073fd80	ref	?GetAnimFilter@CModeCarryingGoodsStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+0073fd80	ref	?GetType@CModeCarryingGoodsStand@NCreatureMode@@UBEKXZ
+## retail vftable 0x01267AE8 slots (rdata dwords)
+0=0073fd80 1=0073fd60 2=00862ec0 3=0073ac50 4=0073fd70 5=008621a0 6=00861d00 7=00861900 8=00739e80 9=0073da00 10=0073a9f0 11=00739ea0
+## result: only 0x0073FCE0 (and, through its include, the thin row 0x0073FD80) defines either ??_7 spelling; no other landed object names ??_7CModeCarryingGoodsStand

@@ -1,0 +1,9 @@
+744110:	push   esi
+744111:	mov    esi,DWORD PTR [esp+0x8]
+744115:	push   0xffffffff
+744117:	push   0x1268848
+74411c:	mov    ecx,esi
+74411e:	call   0x99ebf0
+744123:	mov    eax,esi
+744125:	pop    esi
+744126:	ret    0x4

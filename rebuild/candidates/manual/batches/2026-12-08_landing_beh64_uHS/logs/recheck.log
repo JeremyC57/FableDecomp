@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00743dd0   RELOCATION_MATCH PASS   GetEffectName
+00743e30   RELOCATION_MATCH PASS   GetAnimPrefix
+007440e0   RELOCATION_MATCH PASS   GetAnimPrefix
+00744110   RELOCATION_MATCH PASS   GetEffectName
+
+WINS: 4
+  00743dd0 RELOCATION_MATCH NCreatureMode::CModeHoverBase::?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ
+  00743e30 RELOCATION_MATCH NCreatureMode::CModeWalkInAllDirections::?GetAnimPrefix@CModeWalkInAllDirections@NCreatureMode@@MBE?AVCCharString@@XZ
+  007440e0 RELOCATION_MATCH NCreatureMode::CModeHoverNormal::?GetAnimPrefix@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ
+  00744110 RELOCATION_MATCH NCreatureMode::CModeHoverNormal::?GetEffectName@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ

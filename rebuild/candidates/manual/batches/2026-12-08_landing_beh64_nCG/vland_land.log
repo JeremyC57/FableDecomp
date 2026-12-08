@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00742710   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00742710 RELOCATION_MATCH NCreatureMode::CModeCarryingGoodsStand::?Alloc@CModeCarryingGoodsStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NCreatureModeCModeCarryingGoodsStand_Alloc_00742710

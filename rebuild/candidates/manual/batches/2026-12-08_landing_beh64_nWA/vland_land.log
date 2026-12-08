@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00744160   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00744160 RELOCATION_MATCH NCreatureMode::CModeWalkInAllDirections::?Alloc@CModeWalkInAllDirections@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NCreatureModeCModeWalkInAllDirections_Alloc_00744160

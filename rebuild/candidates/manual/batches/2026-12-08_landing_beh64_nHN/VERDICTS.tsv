@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00744250	NCreatureMode::CModeHoverNormal	RELOCATION_MATCH	strict headers + strict leaf, test PASS; lands after uHN	none (shared engine/CTCCreatureModeManager.h, existing opt-in)

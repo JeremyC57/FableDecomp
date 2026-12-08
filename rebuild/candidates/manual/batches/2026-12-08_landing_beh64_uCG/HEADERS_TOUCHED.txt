@@ -1,0 +1,1 @@
+none: no header changed; the ctor row uses existing opt-ins only (FABLE_RETAIL_CMODEBASE_VIRTUALS, CMODESTANDBASE_PASS22_VTABLE / _ACTIVATE / _DEACTIVATE, CANIMFILTEROFGROUP_INLINE_CTOR, the SummonerSummon 0x008CC0B0 prelude)

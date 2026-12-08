@@ -2247,7 +2247,7 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CModeUnderwater@@6B@	01267a14	0073fa60
 ??_7CModeCarryingGenericBox@NCreatureMode@@6B@	01267a54	0073fb30
 ??_7CModeCarryingPlateStand@NCreatureMode@@6B@	01267aa0	0073fc10
-??_7CModeCarryingGoodsStand@@6B@	01267ae8	0073fce0
+??_7CModeCarryingGoodsStand@NCreatureMode@@6B@	01267ae8	0073fce0
 ??_7CModeCrouch@NCreatureMode@@6B@	01267b34	0073fdb0
 ??_7CModeOutOfActionBase@NCreatureMode@@6B@	0126743c	00740160
 ??_7CModeStunned@NCreatureMode@@6B@	01267c74	00740160
@@ -2298,7 +2298,7 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CModeDragonStrafeBurninate@NCreatureMode@@6B@	01268718	00743990
 ??1CModeIntangible@@QAE@XZ	00743000	00743a40
 ??0CModeDragonStrafeBurninate@@QAE@ABU0@@Z	00743990	00743d10
-??_7CModeHoverNormal@@6B@	012687fc	00744040
+??_7CModeHoverNormal@NCreatureMode@@6B@	012687fc	00744040
 ??1CEventContainer_00743d40@@QAE@XZ	00743d40	007441a0
 ?InsertionSort_00743430@@YIXPAUSElement8@@0USCompare@@@Z	00743430	007441d0
 ?IntrosortLoop_00743ec0@@YIXPAUSElement8@@00JUSCompare@@@Z	00743ec0	007441d0
@@ -13666,7 +13666,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__introsort_loop@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@00HV?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	00743ec0	00743ec0
 ?__partial_sort@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@000V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	00743470	00743ec0
 ?__unguarded_partition@std@@YIPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@PAU21@0U21@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	0073de50	00743ec0
-??0CBase_008eac40@@QAE@PAVCThing@@@Z	008eac40	00744040
+??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z	008eac40	00744040
 ?Do_744730@@YIXPAVCTCPerceiveThing@@@Z	00744730	007449e0
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABU?$CFilter_Bind2T@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@@Z	00746260	00744d00
 ?GetPThing@CGameScriptThing@@QAEPAVCThing@@XZ	006af520	00744d00
@@ -34287,7 +34287,7 @@ _ONE_OVER_360	01238e00	00878b60
 ?PositionCover@CTCTavernGameSpotTheAddition@@AAEXM@Z	007d7f10	007d80c0
 ?GetPosition@CTCTavernGameCardBlackjack@@QAE?AVC3DVector@@JJ@Z	007da760	007da810
 ?Move@CCard@@QAEXABVC3DVector@@_N@Z	008f0660	007da810
-??0CModeCarryingGoodsStand@@QAE@PAVCThing@@@Z	0073fce0	00848730
+??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z	0073fce0	00848730
 ?DropWeapon@@YIXPAVCThing@@PAVCTCCarrying@@PAVCThingCreatureBase@@@Z	00845ce0	0084a5f0
 ?EnterGameBase@CTCTavernGame@@QAEXXZ	005ec0f0	008ef390
 ?GetDef@CThingDefHolder@@QAEXPAUCDefPointer@@@Z	008f00f0	008ef390
@@ -41932,3 +41932,17 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?OnActivate@CAIStateGroup_JackOfBladesStage3@@UAEXXZ	00972670	009032bc
 ?Update@CAIStateGroup_JackOfBladesStage3@@UAEXXZ	009756b0	009032bc
 ?CanFire@?$CAIStateGroup_ScriptingBase@VCAIStateGroupBase@@@@IAE_NXZ	00935160	009352b0
+??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z	00744040	00744250
+??_7CModeWalkInAllDirections@NCreatureMode@@6B@	012687ac	00744160
+?GetType@CModeCarryingGoodsStand@NCreatureMode@@UBEKXZ	0073fd60	0073fce0
+?GetAnimFilter@CModeCarryingGoodsStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	0073fd70	0073fce0
+?GetEffectHelperPointName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	00743df0	00744040
+?GetType@CModeHoverNormal@NCreatureMode@@UBEKXZ	007440c0	00744040
+?GetAnimFilter@CModeHoverNormal@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	007440d0	00744040
+?GetAnimUpdateType@CModeHoverNormal@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ	00744100	00744040
+?GetMovementSpeed@CModeHoverBase@NCreatureMode@@UBEMABVC3DVector@@0W4EMovementType@@@Z	008ea8a0	00744040
+?OnDeactivate@CModeHoverBase@NCreatureMode@@UAEXXZ	008ea9b0	00744040
+?AnimUpdate@CModeHoverBase@NCreatureMode@@UAEXAAVCAnimateThing@@@Z	008eac30	00744040
+?OnActivate@CModeHoverBase@NCreatureMode@@UAEXXZ	008eacb0	00744040
+?GetAnimPrefix@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ	007440e0	00744040
+?GetEffectName@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ	00744110	00744040

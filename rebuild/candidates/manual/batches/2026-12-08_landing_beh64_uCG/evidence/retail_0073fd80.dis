@@ -1,0 +1,14 @@
+73fd80:	push   esi
+73fd81:	mov    esi,ecx
+73fd83:	lea    ecx,[esi+0x68]
+73fd86:	call   0x739db0
+73fd8b:	mov    ecx,esi
+73fd8d:	call   0x73d860
+73fd92:	test   BYTE PTR [esp+0x8],0x1
+73fd97:	je     0x73fda2
+73fd99:	push   esi
+73fd9a:	call   0xbfe9bc
+73fd9f:	add    esp,0x4
+73fda2:	mov    eax,esi
+73fda4:	pop    esi
+73fda5:	ret    0x4

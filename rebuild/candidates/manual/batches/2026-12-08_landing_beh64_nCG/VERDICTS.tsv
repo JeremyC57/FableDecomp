@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00742710	NCreatureMode::CModeCarryingGoodsStand	RELOCATION_MATCH	strict headers + strict leaf, test PASS; lands after uCG	none (shared engine/CModeStandBase.h + CTCCreatureModeManager.h, existing opt-ins)

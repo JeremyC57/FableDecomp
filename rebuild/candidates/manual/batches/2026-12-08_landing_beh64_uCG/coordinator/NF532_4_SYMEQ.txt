@@ -1,0 +1,8 @@
+# coordinator: symeq (relocations included) of ??_GCAnimFilterBase@@UAEPAXI@Z, the gained pick-any copy NF532-4 flagged (bound at 0041cce4 / 00429a45 / 00834cd0; EQ at 00834cd0)
+2bac4ed7ec7e insns=11 00830f20.obj
+2bac4ed7ec7e insns=11 00744040.obj
+2bac4ed7ec7e insns=11 0073fce0.obj
+2bac4ed7ec7e insns=11 0073fd80.obj
+2bac4ed7ec7e insns=11 0073fc10.obj
+2bac4ed7ec7e insns=11 00744160.obj
+# 0073fc10 / 00830f20 are landed objects at HEAD: the copy is not a new shape

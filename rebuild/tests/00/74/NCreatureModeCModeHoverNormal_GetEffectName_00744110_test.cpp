@@ -4,13 +4,13 @@
 #include <cstdio>
 #include <cstring>
 class CCharString { public: char* p; CCharString(const char* s, long n); };
-namespace NCreatureMode { struct CModeHoverNormal { CCharString GetEffectName(); }; }
+namespace NCreatureMode { class CModeHoverNormal { protected: virtual CCharString GetEffectName() const; public: CCharString Call() const { return CModeHoverNormal::GetEffectName(); } }; }
+static char g_storage[64];
 static const char* g_s = 0; static long g_n = 0; static int g_calls = 0; static const void* g_this = 0;
 CCharString::CCharString(const char* s, long n) { g_s = s; g_n = n; ++g_calls; g_this = this; p = 0; }
 int main()
 {
-    NCreatureMode::CModeHoverNormal o;
-    CCharString r = o.GetEffectName();
+    CCharString r = ((const NCreatureMode::CModeHoverNormal*)g_storage)->Call();
     bool ok = g_calls == 1 && g_n == -1 && g_s != 0 && std::strcmp(g_s, "FLIGHT") == 0 && g_this == &r;
     std::printf(ok ? "00744110_TEST PASS\n" : "00744110_TEST FAIL\n");
     return ok ? 0 : 1;

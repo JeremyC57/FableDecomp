@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00744040   RELOCATION_MATCH PASS   CModeHoverNormal
+008eac40   RELOCATION_MATCH PASS   CModeHoverBase
+
+WINS: 2
+  00744040 RELOCATION_MATCH NCreatureMode::CModeHoverNormal::??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z
+  008eac40 RELOCATION_MATCH NCreatureMode::CModeHoverBase::??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z

@@ -1,0 +1,9 @@
+7440e0:	push   esi
+7440e1:	mov    esi,DWORD PTR [esp+0x8]
+7440e5:	push   0xffffffff
+7440e7:	push   0x126883c
+7440ec:	mov    ecx,esi
+7440ee:	call   0x99ebf0
+7440f3:	mov    eax,esi
+7440f5:	pop    esi
+7440f6:	ret    0x4

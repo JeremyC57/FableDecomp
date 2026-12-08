@@ -1,0 +1,2 @@
+address	note
+0073fd80	vland WARN RELOC_NAME ??1CAnimFilterOfGroup@@UAE@XZ -> 0x00739DB0 labelled CAnimFilterNamed_00739db0 (catalog stand-in label; T3 nf303 holds 0x00739DB0); the binding line (witness 0x008C37C0) already names the PDB spelling

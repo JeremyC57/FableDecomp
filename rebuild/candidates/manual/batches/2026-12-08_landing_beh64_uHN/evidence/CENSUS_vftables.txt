@@ -1,0 +1,58 @@
+# R58-3 census (agent BEH64 uHN): landed sources / tables naming CModeHoverNormal / the 0x008EAC40 base spellings (retail vftables 0x012687FC / 0x01287D14)
+## reloc_bindings.tsv / self_symbols.tsv
+rebuild/oracles/reloc_bindings.tsv:2301:??_7CModeHoverNormal@@6B@	012687fc	00744040
+rebuild/oracles/reloc_bindings.tsv:3215:??_7CModeHoverBase@NCreatureMode@@6B@	01287d14	008eac40
+rebuild/oracles/reloc_bindings.tsv:13669:??0CBase_008eac40@@QAE@PAVCThing@@@Z	008eac40	00744040
+rebuild/oracles/reloc_bindings.tsv:15096:?CModeHoverNormal_Destruct@@YIXPAX@Z	00743d40	00744130
+rebuild/oracles/reloc_bindings.tsv:26998:?Alloc@CModeHoverNormal@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	00744250	0073b130
+rebuild/oracles/self_symbols.tsv:9996:00743d40	??1CModeHoverBase@NCreatureMode@@QAE@XZ	RELOCATION_MATCH
+rebuild/oracles/self_symbols.tsv:10001:00744040	??0CModeHoverNormal@@QAE@PAVCThing@@@Z	RELOCATION_MATCH
+rebuild/oracles/self_symbols.tsv:10003:00744110	?GetEffectName@CModeHoverNormal@NCreatureMode@@QAE?AVCCharString@@XZ	RELOCATION_MATCH
+rebuild/oracles/self_symbols.tsv:10004:00744130	?CModeHoverNormal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH
+rebuild/oracles/self_symbols.tsv:15321:008eac40	??0CModeHoverBase@NCreatureMode@@QAE@PAVCThing@@@Z	RELOCATION_MATCH
+## landed sources naming the class (census list)
+rebuild/src/compiled/00/73/CTCCreatureModeManager_RegisterModes_0073b130.cpp
+rebuild/src/compiled/00/74/CModeHoverNormal_CModeHoverNormal_00744040.cpp
+rebuild/src/compiled/00/74/NCreatureModeCModeBase_GetEffectName_00743dd0.cpp
+rebuild/src/compiled/00/74/NCreatureModeCModeHoverBase_CModeHoverBase_00743d40.cpp
+rebuild/src/compiled/00/74/NCreatureModeCModeHoverNormal_GetAnimFilter_007440d0.cpp
+rebuild/src/compiled/00/74/NCreatureModeCModeHoverNormal_GetAnimUpdateType_00744100.cpp
+rebuild/src/compiled/00/74/NCreatureModeCModeHoverNormal_GetEffectName_00744110.cpp
+rebuild/src/compiled/00/74/NCreatureModeCModeHoverNormal_GetType_007440c0.cpp
+rebuild/src/compiled/00/74/NCreatureModeCModeHoverNormal_scalardeletingdestructor_00744130.cpp
+rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBase_CModeHoverBase_008eac40.cpp
+rebuild/src/compiled/00/8e/NCreatureModeCModeHoverBase_OnActivate_008eacb0.cpp
+## HEAD objects of those rows (census/hn): def / ref symbols
+0073b130	ref	?Alloc@CModeHoverNormal@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+00743d40	def	??1CHoverState@CModeHoverBase@NCreatureMode@@QAE@XZ
+00743d40	def	??1CModeHoverBase@NCreatureMode@@QAE@XZ
+00744040	ref	??0CBase_008eac40@@QAE@PAVCThing@@@Z
+00744040	def	??0CModeHoverNormal@@QAE@PAVCThing@@@Z
+00744040	def	??_7CModeHoverNormal@@6B@
+00744040	ref	?v00@CModeHoverNormal@@UAEXXZ
+007440c0	def	?GetType@CModeHoverNormal@NCreatureMode@@UBEKXZ
+007440d0	def	?GetAnimFilter@CModeHoverNormal@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+00744100	def	?GetAnimUpdateType@CModeHoverNormal@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ
+00744110	def	?GetEffectName@CModeHoverNormal@NCreatureMode@@QAE?AVCCharString@@XZ
+00744130	def	?CModeHoverNormal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+00744130	ref	?CModeHoverNormal_Destruct@@YIXPAX@Z
+008eac40	def	??0CModeHoverBase@NCreatureMode@@QAE@PAVCThing@@@Z
+008eac40	def	??_7CModeHoverBase@NCreatureMode@@6B@
+008eacb0	def	??0CHoverState@CModeHoverBase@NCreatureMode@@QAE@ABVCCharString@@ABVCRadialArea@12@W4EMovementType@@@Z
+008eacb0	def	??0CRadialArea@CModeHoverBase@NCreatureMode@@QAE@MM@Z
+008eacb0	def	??1CHoverState@CModeHoverBase@NCreatureMode@@QAE@XZ
+## this run's objects (lvw_uHN_s1)
+00744040	ref	??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z
+00744040	def	??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z
+00744040	def	??_7CModeHoverNormal@NCreatureMode@@6B@
+00744040	ref	??_ECModeHoverNormal@NCreatureMode@@UAEPAXI@Z
+00744040	def	??_GCModeHoverNormal@NCreatureMode@@UAEPAXI@Z
+00744040	ref	?GetAnimFilter@CModeHoverNormal@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+00744040	ref	?GetAnimPrefix@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ
+00744040	ref	?GetAnimUpdateType@CModeHoverNormal@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ
+00744040	ref	?GetEffectName@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ
+00744040	ref	?GetType@CModeHoverNormal@NCreatureMode@@UBEKXZ
+008eac40	def	??0CModeHoverBase@NCreatureMode@@QAE@AAVCThing@@@Z
+008eac40	def	??_7CModeHoverBase@NCreatureMode@@6B@
+## retail vftable 0x012687FC: 0=00744130 1=007440c0 2=008eac30 3=0073ac50 4=007440d0 5=008eacb0 6=008ea9b0 7=008ea8a0 8=00739e80 9=00739e90 10=0073a9f0 11=00739ea0 12=007440e0 13=00744100 14=00744110 15=00743df0
+## result: only 0x00744040 defines either ??_7CModeHoverNormal spelling; ??_7CModeHoverBase@NCreatureMode@@6B@ (0x008EAC40) is unchanged

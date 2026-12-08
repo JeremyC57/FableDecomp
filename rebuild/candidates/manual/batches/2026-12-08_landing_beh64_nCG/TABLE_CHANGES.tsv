@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z	0073fce0	00742710	agent BEH64 nCG: the PDB ctor (Ego_r 0x00526AD0 + FableWin 0x01DD6440) = 0x0073FCE0's uCG self, called by the new Alloc 0x00742710 (land uCG first; a duplicate of u8G's replace target when u8G lands too)
