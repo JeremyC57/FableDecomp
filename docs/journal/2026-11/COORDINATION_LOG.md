@@ -1612,3 +1612,7 @@ add-only opt-in FABLE_RETAIL_CTCINVENTORYITEM_CLEARCACHEDDEFS. reloc_bindings li
 keeps its bound vector spelling); `?ClearCachedDefs_005d9320@CTCInventory@@QAEXXZ` -> `?ClearCachedDefs@CTCInventoryItem@@SIXXZ` (0x005D9320).
 Plus 32 derived CTCInventory vftable slot lines (PDB spellings; adds only). The descriptive_names line for 0x00593AC7 is removed (GOTCHAS beh34:
 plain std:: names take none).
+
+2026-12-08 A->B: A is landing BEH67's runs today and claims two more headers for add-only opt-ins: engine/CAIStateGroup_MinionLeaveRegion.h
+(`FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT`) and engine/CExpression_FishScript.h (`FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE`).
+Default text unchanged; if a B overlay touches either, merge FullDecomp first.
