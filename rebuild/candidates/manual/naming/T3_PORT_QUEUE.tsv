@@ -947,7 +947,6 @@ nf308	0x00877720	port	binder 0x008faf70: global CTools (non-const) with the CThi
 nf308	0x00630350	port	binder 0x00632e00: 0x00632E00 is TransferVectorOfSubComponents<CUIStateDef>: re-scoping its local CUIStateDef into NUISystem renames the row's own template-instance definition (and its vector<CUIStateDef> COMDATs): NF300 Q2 excludes it, T3
 nf308	0x00407CD0	port	binder 0x00557d20: 0x00557D20 binds NUISystem::CUserProfileManager with struct-pointer parameters for the PDB global class taking const CActionInputControl&: scope + parameter port
 nf308	0x00E6AD20	port	binder 0x00e6aac0: CQ_AcolyteParentScript stand-in class with the CScriptThingRuntime parameter for the NScript::CV_ChapelOfEvilScript member: class + parameter port
-nf308	0x00AC20D0	port	binder 0x00a90860: Sizeof declared on the derived CVertexBufferWin32 for the CVertexBufferBase member: class port
 nf308	0x00A63150	port	binder 0x00bf3380: CVertexBufferWin32Native stand-in class with int parameters for the PDB enums: class + parameter port
 nf308	0x00A90630	port	binder 0x00a98680 / 0x00a90fc0: 0x00A98680 is CVertexShaderInputAnimated's own ctor (defines the global stand-in ctor and emits its vftable): re-scoping into N3DPrimitive renames its self and the table (T3 self port / vtable); 0x00A90FC0: ExternalRetry_00a90fc0 stand-in namespace with int parameters: port
 nf308	0x00A90560	port	binder 0x00a98710 / 0x00a91390: as entry 48 for CVertexShaderInputStatic (0x00A98710 own ctor + vftable; 0x00A91390 ExternalRetry namespace)

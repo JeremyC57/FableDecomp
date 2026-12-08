@@ -37358,7 +37358,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a580f0	AddControlPoint	NBBBMaths::CLinearSpline	unknown	undefined	0		0	yes	accepted									
 00a58130	ProcessPoints	NBBBMaths::CLinearSpline	unknown	undefined	0		0	yes	accepted									
 00a586d0	_Push_heap	_global	__fastcall	void	5	pair<float,CCharString> *,int,int,pair<float,class_CCharString> *,CKeyPairCompareLess<float,CCharString>	1	yes	accepted									
-00a58720	operator()	CProjectOntoPlane	unknown	undefined	0		0	yes	accepted									
+00a58720	operator()	(anonymous namespace)::CTransformWorldCoordsToPlaneCoords	unknown	undefined	0		0	yes	accepted									
 00a58790	GetFirstIntersectionWithFiniteLine	CSphere	__thiscall	bool	5	CSphere *,C3DVector *,C3DVector *,C3DVector *,C3DVector *	1	yes	accepted									
 00a58a60	IsPointInsideTriangleInThePlane	NBBBMaths	__fastcall	bool	2	vector<C2DVector,std::allocator<C2DVector>_> *,C2DVector *	1	yes	accepted									
 00a58b50	GetFirstIntersectionWithTriangle	NBBBMaths::CSphere	__thiscall	bool	4	CSphere *,vector<C3DVector,std::allocator<C3DVector>_> *,C3DVector *,C3DVector *	1	yes	accepted									
@@ -39531,7 +39531,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ac20a0	Lock	CVertexBufferBase	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ac\CThingFilterIsValid_operator_00ac20a0.cpp
 00ac20b0	Unlock	CVertexBufferBase	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ac\CThingFilterIsValid_operator_00ac20b0.cpp
 00ac20c0	operator()	CThingFilter_IsValid	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ac\CThingFilterIsValid_operator_00ac20c0.cpp
-00ac20d0	func_00ac20d0	CThingFilter_IsValid	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted									
+00ac20d0	Sizeof	CVertexBufferBase	__thiscall	bool	2	CThingFilter_IsValid *,CThing *	1	yes	accepted									
 00ac20e0	func_00ac20e0	CThingFilter_IsValid	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece)					
 00ac20f0	func_00ac20f0	CThingFilter_IsValid	unknown	undefined	0		0			discovered	gapscan		split_rows.py (skipped-ledger piece)					
 00ac2100	~C3DMeshPartitionElement	C3DMeshPartitionElement	__thiscall	void	1	CRenderTarget *	1	yes	accepted									

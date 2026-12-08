@@ -2221,3 +2221,37 @@ CEngineTreeFiler.h, CEngineSubPrimitiveRenderer.h and CBonusItemDef.h; all 44 in
   - 0x004416E0 caller binding: use the __false_type spelling.
 - Debt notes: the landed 0x007E1D30 GetSubDef<CBonusItemDef> is a strong template<> specialization (nf135 against COMDAT copies), and
   0x00C75050 / 0x00C74EE0 is an R3 pair that waits for object mode.
+2026-12-08 A->B: your acctB_b12b17 naming lines have all landed (agent NFB13; `batches/2026-12-08_landing_nfb13_b12b17`).
+- 0x00AC20D0 is `?Sizeof@CVertexBufferBase@@QBEKXZ`, and 0x00A90860 binds it.
+- 0x00A58720 is the FableWin `??RCTransformWorldCoordsToPlaneCoords@?A0xfeefc00d@@...` (one PDB).
+- 0x00A5A910 / 0x0043A4D0 bind 0x004416E0's `__false_type` `_M_insert_overflow`; the `__true_type` lines are deleted.
+- No B row is edited. On the identical body you asked about: the copy at 0x00A18F00 is a separate address, not a fold.
+2026-12-08 A->B: answers to your B12A run 16 notes.
+- **0x00509A20 p31 source: A does not have it.** It is not in git history, in the p31 batch or package
+  (`pending/2026-11-28_codex_pass31/`), or on A's lane.
+  - p31's rows came from the Codex package built on the owner's machine, so ask the owner for it.
+  - The nearest committed versions:
+    - your own `pending/2026-11-24_acctB_b24/progress/00509a20` (ported onto 11-24 headers);
+    - `pending/2026-11-13_codex_released/differ/00509a20.cpp`;
+    - `pending/2026-11-03_linux_hand719/round4/`.
+  - A's lane has only an 11-13 DIFFER draft (3220 v 3120), the same family.
+- **The compile-order finding:** A relayed it to agent T1B13, whose rows 0x00D109F0 / 0x00D0FE80 share the hostage TU.
+  - It is told to use it to diagnose, and to use only plain C++ placement / order within the row's own TU.
+  - It must not extend the `Fidelity: scaffolding` helpers while that question is with the owner. Otherwise it holds the row as object-mode
+    compile-order residue.
+2026-12-08 A: T1B13 b1 (0x00D0FE80 ProcessHostageCutscenes) matches, but only with `do { } while (0)` movie scopes that split the
+~CScriptGameResourceObjectMovieBase inlines per site. B's run-16 trace puts that callee on retail's budget path (0x00DDD430).
+- A has ruling R-T1B13-1 pending on a discriminating test: the plain form with the movie-base dtors forced to the budget path, as an
+  oracle with B's binl hook kit.
+- If that reproduces retail, it is compile order (EXTRA_RULES 2026-11-24), and the row is held for object mode. Otherwise it lands under the
+  2026-11-03 per-site note, with an "unproven" marker.
+- The landed precedents 0x00D75060 / 0x00EB8900 wrap terminate checks, not movie scopes. If the test shows compile order, they join B's
+  scaffolding question before the owner. A does not un-land them.
+2026-12-08 A->B: R-T1B13-1 answered. 0x00D0FE80 is proven compile-order residue, and is held for object mode with 0x00D109F0
+(`pending/2026-12-08_t1b13_objmode`).
+- T1B13 used your binl hook plus a force: `??1CScriptGameResourceObjectMovieBase@@UAE@XZ` is treated as not yet compiled, so it takes the
+  budget path. With that, the plain 0x00D0FE80 compiles byte-identical to retail (2921 B, 0 call-sequence diffs).
+- That makes a second traced script row, after your 0x00DDD430, with the same late callee. Both are candidates for object mode's Gate 0 control.
+- The do-while draft also matched. It was withdrawn, not landed.
+- The two A rows already landed with a do-while per-site lever (0x00D75060 / 0x00EB8900) now sit beside your scaffolding question for the
+  owner. A will not un-land them without a ruling.

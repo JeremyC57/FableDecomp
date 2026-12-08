@@ -1,0 +1,110 @@
+?ProcessHostageCutscenes@CQ_BanditCampBossBattleScript@NScript@@QAEXXZ 109 decisions
+  0 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+  1 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+  2 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+  3 H r=1 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+  4 H r=1 sz=   - sh=    - cap=- ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+  5 H r=1 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+  6 H r=1 sz=   - sh=    - cap=- ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+  7 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+  8 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+  9 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 10 H r=1 sz=   - sh=    - cap=- ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+ 11 H r=1 sz=   - sh=    - cap=- ??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+ 12 H r=1 sz=   - sh=    - cap=- ?MsgIsKilledBy@CScriptThing@@UBE_NABVCCharString@@@Z
+ 13 H r=1 sz=   - sh=    - cap=- ??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+ 14 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+ 15 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 16 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 17 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+ 18 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 19 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 20 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+ 21 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 22 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 23 H r=1 sz=   - sh=    - cap=- ??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+ 24 H r=1 sz=   - sh=    - cap=- ?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+ 25 H r=0 sz=   - sh=    - cap=- ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$C
+ 26 ? r=1 sz=   - sh=    - cap=- ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+ 27 ? r=1 sz=   - sh=    - cap=- ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+ 28 ? r=1 sz=   - sh=    - cap=- ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+ 29 ? r=1 sz=   - sh=    - cap=- ??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+ 30 H r=1 sz=   - sh=    - cap=- ??0CScriptGameResourceObjectBase@@QAE@XZ
+ 31 H r=1 sz=   - sh=    - cap=- ??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+ 32 ? r=1 sz=   - sh=    - cap=- ??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z
+ 33 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 34 H r=1 sz=   - sh=    - cap=- ??1CWideScreenMagicPauseEntities@@QAE@XZ
+ 35 B r=1 sz=  47 sh= 5002 cap=3569 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+ 36 H r=1 sz=   - sh=    - cap=- ??1CScriptGameResourceObjectBase@@UAE@XZ
+ 37 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+ 38 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 39 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 40 H r=1 sz=   - sh=    - cap=- ??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+ 41 H r=1 sz=   - sh=    - cap=- ?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+ 42 H r=0 sz=   - sh=    - cap=- ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$C
+ 43 ? r=1 sz=   - sh=    - cap=- ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+ 44 ? r=1 sz=   - sh=    - cap=- ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+ 45 ? r=1 sz=   - sh=    - cap=- ??4CScriptGameResourceObjectScriptedThingBase@@QAEAAV0@ABV0@@Z
+ 46 ? r=1 sz=   - sh=    - cap=- ??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+ 47 H r=1 sz=   - sh=    - cap=- ??0CScriptGameResourceObjectBase@@QAE@XZ
+ 48 H r=1 sz=   - sh=    - cap=- ??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+ 49 ? r=1 sz=   - sh=    - cap=- ??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z
+ 50 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 51 H r=1 sz=   - sh=    - cap=- ??1CWideScreenMagicPauseEntities@@QAE@XZ
+ 52 B r=1 sz=  47 sh= 4955 cap=3813 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+ 53 H r=1 sz=   - sh=    - cap=- ??1CScriptGameResourceObjectBase@@UAE@XZ
+ 54 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+ 55 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 56 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 57 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+ 58 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 59 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 60 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+ 61 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 62 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 63 H r=1 sz=   - sh=    - cap=- ??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+ 64 H r=1 sz=   - sh=    - cap=- ?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+ 65 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+ 66 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 67 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 68 H r=1 sz=   - sh=    - cap=- ??C?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+ 69 H r=1 sz=   - sh=    - cap=- ?Get@?$CDefPointer@$$CBVCScriptDef@@@@QBEPBVCScriptDef@@XZ
+ 70 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+ 71 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 72 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 73 ? r=1 sz=   - sh=    - cap=- ??0CScriptGameResourceObjectMovieBase@@QAE@XZ
+ 74 H r=1 sz=   - sh=    - cap=- ??0CScriptGameResourceObjectBase@@QAE@XZ
+ 75 H r=1 sz=   - sh=    - cap=- ??0?$CCountedPointer@VCScriptGameResourceObjectMovieBase@@@@QAE@XZ
+ 76 ? r=1 sz=   - sh=    - cap=- ??0CWideScreenMagicPauseEntities@@QAE@AAVCGameScriptInterfaceBase@@@Z
+ 77 H r=1 sz=   - sh=    - cap=- ??0CRGBColour@@QAE@EEEE@Z
+ 78 H r=0 sz=   - sh=    - cap=- ??0?$map@VCCharString@@VCScriptGameResourceObjectScriptedThingBase@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$C
+ 79 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 80 H r=1 sz=   - sh=    - cap=- ??1CWideScreenMagicPauseEntities@@QAE@XZ
+ 81 B r=1 sz=  47 sh= 4864 cap=4200 ??1CScriptGameResourceObjectMovieBase@@UAE@XZ
+ 82 H r=1 sz=   - sh=    - cap=- ??1CScriptGameResourceObjectBase@@UAE@XZ
+ 83 H r=1 sz=   - sh=    - cap=- ??0?$allocator@VCScriptThing@@@std@@QAE@XZ
+ 84 H r=1 sz=   - sh=    - cap=- ??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z
+ 85 H r=1 sz=   - sh=    - cap=- ??0?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z
+ 86 H r=1 sz=   - sh=    - cap=- ??0?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@
+ 87 H r=1 sz=   - sh=    - cap=- ??1?$allocator@VCScriptThing@@@std@@QAE@XZ
+ 88 H r=1 sz=   - sh=    - cap=- ?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ
+ 89 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+ 90 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 91 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 92 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 93 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 94 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 95 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+ 96 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 97 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 98 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 99 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+100 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+101 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+102 H r=1 sz=   - sh=    - cap=- ?Return@TRetVoid@@QAEXXZ
+103 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+104 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+105 H r=1 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+106 H r=1 sz=   - sh=    - cap=- ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+107 H r=1 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+108 H r=1 sz=   - sh=    - cap=- ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ

@@ -11290,12 +11290,15 @@ line	tag	address	correct_symbol	status	other_spellings
 14447	acctB_b12b14	0069c2f0	?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z	partial	?Reset@CCameraModePointer@@QAEXPAUCCameraMode@@@Z
 14448	acctB_b12b14	0069df80	??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	closed	
 14449	acctB_b12b14	0056e330	??0CSnapToPoint@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	partial	??0CSnapToPoint@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@VCCameraModeDef@@@@PAVCThing@@@Z
-14452	acctB_b12b16	00c2cc60	??1CEventScript@@UAE@XZ	open	??1CEventScript@@QAE@XZ
-14453	acctB_b12b16	00c2c700	??1CScriptRoot@@UAE@XZ	open	??1T@@QAE@XZ
-14454	acctB_b12b16	00c2cd90	??1?$PKCTRList@UCEvent@@@@UAE@XZ	open	??1T@@QAE@XZ
-14455	acctB_b12b16	00c2d030	??1CEventContainer@@UAE@XZ	no_binding	
-14456	acctB_b12b16	00c147d0	??1CFlagOverride@@UAE@XZ	open	??1T@@QAE@XZ
-14457	acctB_b12b16	00c2d0a0	??_GCEventScript@@UAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
-14458	acctB_b12b16	00c2d080	??_GCEventContainer@@UAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+14452	acctB_b12b16	00c2cc60	??1CEventScript@@UAE@XZ	closed	
+14453	acctB_b12b16	00c2c700	??1CScriptRoot@@UAE@XZ	closed	
+14454	acctB_b12b16	00c2cd90	??1?$PKCTRList@UCEvent@@@@UAE@XZ	closed	
+14455	acctB_b12b16	00c2d030	??1CEventContainer@@UAE@XZ	closed	
+14456	acctB_b12b16	00c147d0	??1CFlagOverride@@UAE@XZ	closed	
+14457	acctB_b12b16	00c2d0a0	??_GCEventScript@@UAEPAXI@Z	closed	
+14458	acctB_b12b16	00c2d080	??_GCEventContainer@@UAEPAXI@Z	closed	
 14459	acctB_b12b16	00c2c6e0	??_GCFlagOverride@@UAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
 14460	acctB_b12b16	00c0b7b0	?Update@CRampedParam@@QAEXM@Z	partial	@SubPeek@8
+14463	acctB_b12b17	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	partial	?Sizeof@CVertexBufferWin32@@QBEKXZ
+14464	acctB_b12b17	00a58720	??RCTransformWorldCoordsToPlaneCoords@?A0xfeefc00d@@QBE?AVC2DVector@@ABVC3DVector@@@Z	open	??RCProjectOntoPlane@@
+14465	acctB_b12b17	004416e0	?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@ABV3@ABU__false_type@2@I_N@Z	partial	?_M_insert_overflow@?$vector@ || ?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXPAVC2DVector@@ABV3@ABU__true_type@2@I_N@Z || ?_M_insert_overflow@C2DVectorVector@@QAEXPAVC2DVector@@ABV2@ABU__true_type@@I_N@Z

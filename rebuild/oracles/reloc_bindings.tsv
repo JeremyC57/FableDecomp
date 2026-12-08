@@ -4245,7 +4245,6 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?Sizeof@C3DMeshPartitionElement@@QBEKXZ	00ac2930	00a90860
 ?Sizeof@CDeviceIndependent@N3DPrimitive@@QBEKXZ	00a90450	00a90860
 ?Sizeof@CIndexBuffer@@QBEKXZ	00ac1f30	00a90860
-?Sizeof@CVertexBufferWin32@@QBEKXZ	00ac20d0	00a90860
 ?UploadToVertexBufferAnimated@C3DPrimitive2@@AAE_NK@Z	00a914b0	00a92870
 ?UploadToVertexBufferStatic@C3DPrimitive2@@AAE_NK@Z	00a931f0	00a932c0
 ?UploadAnimatedBuffers@C3DPrimitive2@@QAE_NK@Z	00a92870	00a93380
@@ -9504,7 +9503,6 @@ _D3DXVec3Hermite@24	00bfefda	00a565c0
 ??$__adjust_heap@PAMHMU?$less@M@std@@@std@@YIXPAMHHMU?$less@M@0@@Z	00a5a580	00a5a8a0
 ??$__make_heap@PAMU?$less@M@std@@MH@std@@YIXPAM0U?$less@M@0@0PAH@Z	00a5a660	00a5a8a0
 ??$sort_heap@PAMU?$less@M@std@@@std@@YIXPAM0U?$less@M@0@@Z	00a5a7d0	00a5a8a0
-?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXPAVC2DVector@@ABV3@ABU__true_type@2@I_N@Z	004416e0	00a5a910
 ?GetMaxEntryIndex@CBankFile@@QBEJXZ	009cc350	00a5d7c0
 ?resize@?$CArray@PAVCShaderBase@@@@QAEXKABQAVCShaderBase@@@Z	00a5e6a0	00a5d7c0
 ??$_M_allocate_and_copy@PBUSElement8@@@?$vector@USElement8@@V?$allocator@USElement8@@@std@@@std@@IAEPAUSElement8@@IPBU2@0@Z	00a5dee0	00a5e4d0
@@ -12563,7 +12561,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CScreenMessage@NPlayerGui@@QAE@ABVCWideString@@JJ@Z	00438020	00438aa0
 ?FormatStringForArea@CPlayerGui@@SIXABVC2DBoxF@@ABVCFontBank@@ABVCWideString@@AAV4@@Z	00437d10	00438aa0
 ?GetVVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	009bece0	00438aa0
-?_M_insert_overflow@C2DVectorVector@@QAEXPAVC2DVector@@ABV2@ABU__true_type@@I_N@Z	004416e0	0043a4d0
 ?clear@?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEXXZ	0043f230	00441c20
 ??1?$deque@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAE@XZ	004432b0	00444ed0
 ?GetGameEvent@CProcessedInput@@QBEABVCGameEvent@@K@Z	00a0d3c0	00446a30

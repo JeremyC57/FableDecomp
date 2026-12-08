@@ -1,18 +1,30 @@
-#include <cstdio>
-// Behaviour of func_00ac20d0 (0x00AC20D0): forwards to the object's virtual slot 4.
-static int g_hits = 0;
-struct CSlot4Owner_Retail {
-    virtual long v00() { return 0; }
-    virtual long v01() { return 1; }
-    virtual long v02() { return 2; }
-    virtual long v03() { return 3; }
-    virtual void vfunc_4() { ++g_hits; }
-    void func_00ac20d0();
+// 00ac20d0 test: CVertexBufferBase::Sizeof on the shared header, linked against the row object (the call reaches DoSizeof).
+#define FABLE_RETAIL_CVERTEXBUFFERBASE_ISBUSY_SIZEOF
+#include "engine/CVertexBufferBase.h"
+#include <stdio.h>
+// The out-of-line base members (0x0099A2D0 / 0x0099A2E0 / 0x0099A2F0 / 0x0099A300) are not in this test: inert definitions.
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+// A test double for the private virtuals: records what reached it.
+static int g_calls = 0;
+class CTestVertexBuffer : public CVertexBufferBase {
+public:
+    CTestVertexBuffer(unsigned long size) : m_size(size) { PVertexBuffer = 0; Stride = 0; }
+private:
+    unsigned char* DoLock(unsigned long, unsigned long, unsigned long) { g_calls += 100; return 0; }
+    void DoUnlock() { g_calls += 100; }
+    bool DoIsBusy() const { g_calls += 100; return false; }
+    unsigned long DoSizeof() const { g_calls += 1; return m_size; }
+    unsigned long m_size;
 };
-void CSlot4Owner_Retail::func_00ac20d0() { vfunc_4(); }
+
 int main()
 {
-    CSlot4Owner_Retail o; o.func_00ac20d0(); o.func_00ac20d0(); o.func_00ac20d0();
-    if (g_hits != 3) { std::printf("00ac20d0_TEST FAIL\n"); return 1; }
-    std::printf("00ac20d0_TEST PASS\n"); return 0;
+    CTestVertexBuffer a(0x1234), b(7);
+    const CVertexBufferBase& ra = a;
+    const CVertexBufferBase& rb = b;
+    if (ra.Sizeof() != 0x1234 || rb.Sizeof() != 7 || g_calls != 2) { printf("00ac20d0_TEST FAIL\n"); return 1; }
+    printf("00ac20d0_TEST PASS\n"); return 0;
 }

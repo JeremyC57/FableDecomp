@@ -1,6 +1,6 @@
 // C3DPrimitive2::Sizeof() const -- memory footprint: the object, its device-independent data, vertex and index buffers (pointer + pointee each), the partitioned source index buffer and the partition tree
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A90860, length 157 bytes.
-// Callees: 0x00A90450 N3DPrimitive::CDeviceIndependent::Sizeof, 0x00AC20D0 CVertexBufferWin32::Sizeof,
+// Callees: 0x00A90450 N3DPrimitive::CDeviceIndependent::Sizeof, 0x00AC20D0 CVertexBufferBase::Sizeof (inherited by CVertexBufferWin32),
 // 0x00AC1F30 CIndexBuffer::Sizeof (landed), 0x00AC2930 C3DMeshPartitionElement::Sizeof (landed).
 // Layout: retail C3DPrimitive2 (0xa0 bytes; PDB less 4 bytes per CArray): Data +0x2c, VertexBuffer +0x30,
 // IndexBuffer +0x34, PartitionedMeshSourceIndexBuffer +0x80 (CArray<unsigned short>), PartitionTree +0x8c
@@ -12,7 +12,13 @@
 // sum expression evaluates every term before adding and spills them).
 // Leaf: ?Sizeof@C3DPrimitive2@@QBEKXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-class CVertexBufferWin32 { public: unsigned long Sizeof() const; };        // 0x00AC20D0
+// NFB13 (acctB_b12b17, T3 nf308): the vertex buffer is the shared engine/CVertexBufferWin32.h class; Sizeof is CVertexBufferBase's
+// non-virtual member (Ego_r.pdb 0x00BD6DB0 / FableWin.pdb 0x03315000 ?Sizeof@CVertexBufferBase@@QBEKXZ, retail 0x00AC20D0), reached
+// through Ego_r's scoped_ptr<CVertexBufferWin32> VertexBuffer (+0x34 Ego_r, +0x30 retail). Was a local class binding the stand-in
+// ?Sizeof@CVertexBufferWin32@@QBEKXZ.
+#define FABLE_RETAIL_CVERTEXBUFFERBASE_ISBUSY_SIZEOF
+#define FABLE_RETAIL_CVERTEXBUFFERWIN32
+#include "engine/CVertexBufferWin32.h"
 class CIndexBuffer       { public: unsigned long Sizeof() const; };        // 0x00AC1F30
 class C3DMeshPartitionElement { public: unsigned long Sizeof() const; };   // 0x00AC2930
 namespace N3DPrimitive { class CDeviceIndependent { public: unsigned long Sizeof() const; }; }   // 0x00A90450

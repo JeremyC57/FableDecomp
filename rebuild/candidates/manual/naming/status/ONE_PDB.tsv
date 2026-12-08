@@ -4879,6 +4879,7 @@ address	set	witnessed_by_other_row	symbol
 00b83d10	fablewin	n	?PeekSceneFilterFlags@CEngineSimulationManager@@UBEKXZ
 00b83d20	egod	n	??_GCEngineSimulationManager@@W3AEPAXI@Z
 00b84030	fablewin	n	??1CEngineClothSimulation2DAnimatedMesh@@UAE@XZ
+00b84b20	fablewin	n	?SortSingleRadix@CEngineSubPrimitiveRenderer@@AAEXPBVCSortElement@1@PAV21@KK@Z
 00b84d60	fablewin	y	??$fill@PAVCSortElement@CEngineSubPrimitiveRenderer@@V12@@std@@YIXPAVCSortElement@CEngineSubPrimitiveRenderer@@0ABV12@@Z
 00b86500	fablewin	n	?PeekSceneFilterFlags@CEngineSubPrimitiveRenderer@@UBEKXZ
 00b88fa0	fablewin	n	?PeekSceneFilterFlags@CEngineScreenEffectDisplacementRenderer@@UBEKXZ
