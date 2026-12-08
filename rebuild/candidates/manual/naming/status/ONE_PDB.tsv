@@ -1576,7 +1576,7 @@ address	set	witnessed_by_other_row	symbol
 0056e1b0	fablewin	y	?IsFinished@CBase@NCameraModes@@UBE_NXZ
 0056e1c0	fablewin	y	?IsStringAndCage@CBase@NCameraModes@@UBE_NXZ
 0056e1d0	fablewin	y	?Recentre@CBase@NCameraModes@@UAEXXZ
-0056e1e0	fablewin	n	?OnReset@CBase@NCameraModes@@MAEXXZ
+0056e1e0	fablewin	y	?OnReset@CBase@NCameraModes@@MAEXXZ
 0056e260	fablewin	n	?IsUseRightStickLookAround@CCameraPointModeBase@NCameraModes@@UBE_NXZ
 0056e280	fablewin	n	?OnInitLeaf@CCameraPointModeBase@NCameraModes@@UAEXXZ
 0056e290	fablewin	n	?OnDieLeaf@CCameraPointModeBase@NCameraModes@@UAEXXZ
@@ -1984,7 +1984,9 @@ address	set	witnessed_by_other_row	symbol
 0069dde0	fablewin	n	?IsDriftToMaxStringLength@CStringAndCageBase@NCameraModes@@MBE_NXZ
 0069dea0	fablewin	n	?GetModeType@CStringAndCage@NCameraModes@@UBE?AW4EMode@2@XZ
 0069df40	fablewin	n	?OnDieLeaf@CFixedDolly@NCameraModes@@UAEXXZ
+0069df80	fablewin	y	??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
 0069dfd0	fablewin	n	?GetModeType@CTrack@NCameraModes@@UBE?AW4EMode@2@XZ
+0069dfe0	fablewin	y	??0CScriptedControl@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@AAV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z
 0069e040	fablewin	n	?GetModeType@CScriptedControl@NCameraModes@@UBE?AW4EMode@2@XZ
 0069e050	fablewin	n	?IsRaiseUpOnHeroNearby@CScriptedControl@NCameraModes@@UBE_NXZ
 0069e0c0	fablewin	n	?GetModeType@CDead@NCameraModes@@UBE?AW4EMode@2@XZ
@@ -1998,6 +2000,9 @@ address	set	witnessed_by_other_row	symbol
 0069e190	fablewin	n	?IsRaiseUpOnHeroNearby@COrbitGame@NCameraModes@@UBE_NXZ
 0069e1a0	fablewin	n	?OnDie@COrbitGame@NCameraModes@@MAEXXZ
 0069e2e0	fablewin	n	?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ
+0069e3d0	fablewin	n	?SwitchIntoScriptedControl@CGameCameraManager@@AAEXXZ
+0069e460	fablewin	n	?SwitchIntoTrackMode@CGameCameraManager@@AAEXXZ
+0069e5d0	fablewin	n	?SwitchIntoFixedPointMode@CGameCameraManager@@AAEXXZ
 0069e840	fablewin	n	?OnInit@CViewBase@NDisplayView@@UAEXXZ
 0069e850	fablewin	n	?SetVWindow@CViewBase@NDisplayView@@UAEXABVC2DBoxF@@@Z
 0069e860	fablewin	n	?Render@CViewBase@NDisplayView@@UAEXABVCInterpolationInfo@@_N@Z

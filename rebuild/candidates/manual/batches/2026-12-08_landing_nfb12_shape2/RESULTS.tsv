@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00762e10	ACCEPT	?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC2DVector@@@Z	?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z	self respell (F-NFB11-2): Ego_r.pdb + FableWin.pdb publics take const C3DVector&; row-local C2DVector stand-in dropped

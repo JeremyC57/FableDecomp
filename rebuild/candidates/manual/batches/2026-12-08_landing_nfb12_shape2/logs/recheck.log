@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00762e10   WARN SHARED_HEADER_AVAILABLE CTCShapeManager (engine/CTCShapeManager.h)
+00762e10   WARN RELOC_NAME: ??0CPointVector@@QAE@ABU0@@Z -> 006f0810 labelled 'std::vector<C3DVector>::vector'
+00762e10   WARN RELOC_NAME: ?CreateShape@CTCShapeManager@@QAE?AUCShapePointer@@JABUCPointVector@@@Z -> 007624e0 labelled 'CTCShapeManager::GetInstantiationFromEnum'
+00762e10   RELOCATION_MATCH PASS   EditUpdateDisplacement
+
+WINS: 1
+  00762e10 RELOCATION_MATCH CTCShapeManager::?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z

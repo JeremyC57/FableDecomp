@@ -1,5 +1,9 @@
-// CTCShapeManager::EditUpdateDisplacement(const C2DVector& delta) -- editor: move the selected shape's selected points by an XY delta (or, when none are selected, the whole shape) and rebuild the shape from the moved point list
-// Leaf: EditUpdateDisplacement
+// CTCShapeManager::EditUpdateDisplacement(const C3DVector& displacement) -- editor: move the selected shape's selected points by an XY delta (or, when none are selected, the whole shape) and rebuild the shape from the moved point list
+// Leaf: ?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z
+// Name (NFB12 shape2, account B's acctB_b12b11 leftover / F-NFB11-2): the self was ?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC2DVector@@@Z;
+//   Ego_r.pdb + FableWin.pdb declare ?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z (the run shape opt-in in engine/CTCShapeManager.h),
+//   so the parameter is a const C3DVector& whose X / Y are read (the same two loads). Self respell only: the port onto the shared headers is
+//   held (HELD.tsv: 300 v 311 bytes in NFB11's attempt), so the local models and their stand-in bindings stay (DEBT D-NFB11-1).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00762E10, 311 bytes, `ret 4`.
 // Callees: NShape::CShape::UpdateDisplacePoints(const C3DVector&) @ 0x00761200 (bool), vector<C3DVector> copy ctor @ 0x006F0810,
@@ -13,7 +17,6 @@
 //   EditUpdateDelete. Retail keeps the point list's _M_start in ebx across the calls and reuses delta's frame slot for the
 //   first arm's temporary: VC7.1 escape analysis is flow-insensitive, so the vector copy ctor, operator=, CreateShape and
 //   UpdateDisplacePoints (all instantiated or defined in retail's TU) are same-TU stand-ins taking the bounds / delta by value.
-class C2DVector { public: float X, Y; };
 #include "engine/C3DVector.h"
 extern "C" void __cdecl free(void* block);          // 0x00BFEA14
 struct CPointVector {                               // STLport vector<C3DVector>
@@ -79,7 +82,7 @@ class CTCShapeManager { public:
     CShapePointer* SelectedShape;                   // +0x18
     CShapePointer CreateShape(long type, const CPointVector& points);   // 0x007624E0
     void AddNewShape(CShapePointer shape);          // 0x00762580
-    void EditUpdateDisplacement(const C2DVector& delta);
+    void EditUpdateDisplacement(const C3DVector& displacement);
 };
 bool UpdateDisplacePoints_00761200(NShape::CShape* shape, float x, float y, float z);
 // Stand-in for NShape::CShape::UpdateDisplacePoints @ 0x00761200 (same TU): the delta passes by value.
@@ -94,9 +97,9 @@ __declspec(noinline) CShapePointer CTCShapeManager::CreateShape(long type, const
     return CreateShape_007624e0(this, type, points._M_start, points._M_finish);
 }
 
-void CTCShapeManager::EditUpdateDisplacement(const C2DVector& delta2D)
+void CTCShapeManager::EditUpdateDisplacement(const C3DVector& displacement)
 {
-    C3DVector delta(delta2D.X, delta2D.Y, 0.0f);
+    C3DVector delta(displacement.X, displacement.Y, 0.0f);
     if (SelectedShape != PersistantShapes.end()) {
         NShape::CShape* shape = SelectedShape->Data;
         CPointVector points;

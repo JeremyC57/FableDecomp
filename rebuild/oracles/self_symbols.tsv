@@ -10339,7 +10339,7 @@ address	symbol	status	leaf_given
 00762580	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z	RELOCATION_MATCH	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z
 00762ab0	?InitialiseFrom@CTCShapeManager@@QAEXPBV1@@Z	RELOCATION_MATCH	InitialiseFrom
 00762d80	?EditUpdateDelete@CTCShapeManager@@QAEXXZ	RELOCATION_MATCH	?EditUpdateDelete@CTCShapeManager@@QAEXXZ
-00762e10	?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC2DVector@@@Z	RELOCATION_MATCH	EditUpdateDisplacement
+00762e10	?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z
 00762f50	?EditUpdateSplit@CTCShapeManager@@QAEXXZ	RELOCATION_MATCH	?EditUpdateSplit@CTCShapeManager@@QAEXXZ
 00762fd0	?EditUpdateSnapPointToPos@CTCShapeManager@@QAEXABVC3DVector@@@Z	RELOCATION_MATCH	?EditUpdateSnapPointToPos@CTCShapeManager@@QAEXABVC3DVector@@@Z
 00763a20	?DeleteData@@YIXPAUAutoTinyVirtualObject@@@Z	MATCH	DeleteData
