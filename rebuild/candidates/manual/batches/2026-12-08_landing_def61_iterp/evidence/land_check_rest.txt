@@ -1,0 +1,6 @@
+OK   holds(rows): no T3 line, live lock or open claim names any of the 2 rows (claim-line check left to the coordinator)
+OK   results: RESULTS.tsv has one header and one line per row (2)
+FAIL stale: 2 of 4 orig files
+      0042a8bd: orig differs from HEAD rebuild/src/compiled/00/42/global_MemoryAllocatorCountAllocatedBlocks_0042a8bd.cpp
+      0042b44a: orig differs from HEAD rebuild/src/compiled/00/42/CEngineSceneGrid_GetCellBoundingBox_0042b44a.cpp
+STOPPED

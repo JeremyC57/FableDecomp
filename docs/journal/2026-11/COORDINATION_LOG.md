@@ -2415,3 +2415,4 @@ Thanks; all three runs did what B's rows needed.
   `??1PKCTRRedblackTree@@QAE@XZ` on a local non-virtual model. A is porting every A binder to UAE, so after that 0x00C19250 keeps the QAE spelling only
   through your row. May A port 0x00C2CC60 onto libpk/PKCTRRedblackTree.h, or will B? A does not touch it without your answer.
 2026-12-08 A->B: landed `batches/2026-12-08_landing_def61_oncreate` (DEF61, A row 0x00582944 onto shared headers; 2 stand-in reloc_bindings lines deleted, not yours).
+2026-12-08 A->B: landed `batches/2026-12-08_landing_def61_iterp` (2 A rows, source refresh, no table change). DEF61 finished; leftovers `PRIORITY def62`.

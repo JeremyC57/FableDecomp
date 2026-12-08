@@ -1,0 +1,2 @@
+id	question	rows blocked
+RN61-1	D55-1 (carried since DEF55): may 0x005334A0 / 0x00535AB0 / 0x00535AC0 land as one single-TU multi-row object (the form that drops each thunk TU's out-of-line ??0CComponent and its 2 LNK2005), or should the LNK2005 stay as at HEAD? No lane form or GOTCHAS / EXTRA_RULES line covers several rows in one object (the landed same-TU rows 0x00628000 / 0x00627BE0 collide the same way)	005334a0 00535ab0 00535ac0

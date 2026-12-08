@@ -1,0 +1,3 @@
+line
+def61_iter	0x0041C830	debt (pick-any copy)	-	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z: 0x0042A8BD emits a NEQ copy (18 v 22 bytes, not leaf-referenced, not reachable), bound at HEAD (witness 0x0041E6D3); symeq 032155c953b9 = the landed 0x005B1AFD copy (no new body in the link). 2026-11-21 case. Emitter: 0x0042A8BD.
+def61_iter	0x0041C830	debt (pick-any copy)	-	??9_Rb_tree_base_iterator@std@@QBE_NABU01@@Z: 0x0042B44A emits a NEQ copy (18 v 22 bytes, not leaf-referenced, not reachable), bound at HEAD (witness 0x0041E6D3); symeq 032155c953b9 = the landed 0x005B1AFD copy (no new body in the link). 2026-11-21 case. Emitter: 0x0042B44A.
