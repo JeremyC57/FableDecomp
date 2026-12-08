@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	??_ECAnimFilterNoGroup@@UAEPAXI@Z	00429a45	007441a0	HP26 slot witness: ??_7CAnimFilterNoGroup@@6B@ slot 2 emitted by landed row 007441a0 (other_spelling; target rtti_conflict)
+add	??_ECModeBase@CTCCreatureModeManager@@UAEPAXI@Z	00739ee0	00743d40	HP26 slot witness: ??_7CModeBase@CTCCreatureModeManager@@6B@ slot 0 emitted by landed row 00743d40 (self; target agree_pdb)
+add	?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	00743dd0	007441a0	HP26 slot witness: ??_7CModeWalkInAllDirections@NCreatureMode@@6B@ slot 14 emitted by landed row 007441a0 (self; target agree_pdb)
+add	?GetType@CModeWalkInAllDirections@NCreatureMode@@UBEKXZ	00743e10	007441a0	HP26 slot witness: ??_7CModeWalkInAllDirections@NCreatureMode@@6B@ slot 1 emitted by landed row 007441a0 (self; target agree_pdb)
+add	?GetAnimFilter@CModeWalkInAllDirections@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	00743e20	007441a0	HP26 slot witness: ??_7CModeWalkInAllDirections@NCreatureMode@@6B@ slot 4 emitted by landed row 007441a0 (self; target agree_pdb)
+add	?GetAnimPrefix@CModeWalkInAllDirections@NCreatureMode@@MBE?AVCCharString@@XZ	00743e30	007441a0	HP26 slot witness: ??_7CModeWalkInAllDirections@NCreatureMode@@6B@ slot 12 emitted by landed row 007441a0 (self; target agree_pdb)
+add	?GetAnimUpdateType@CModeWalkInAllDirections@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ	00743e50	007441a0	HP26 slot witness: ??_7CModeWalkInAllDirections@NCreatureMode@@6B@ slot 13 emitted by landed row 007441a0 (self; target agree_pdb)

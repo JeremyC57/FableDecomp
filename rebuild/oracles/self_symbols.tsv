@@ -9806,7 +9806,7 @@ address	symbol	status	leaf_given
 0073d7a0	??_GCCharString@@QAEPAXI@Z	RELOCATION_MATCH	`vector_deleting_destructor'
 0073d7c0	?_Adjust_heap@FableHeap_0073d7c0@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z	RELOCATION_MATCH	_Adjust_heap
 0073d860	??1CModeStandBase@@QAE@XZ	RELOCATION_MATCH	??1CModeStandBase
-0073d9a0	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@@QAE_NXZ	MATCH	IsAllowingPlayerSpecialMovementMoves
+0073d9a0	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ	MATCH	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ
 0073da30	?CModeOutOfActionBase_scalar_deleting_destructor@@YIPAXPAUCModeOutOfActionBase@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073da50	?Count@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QBEJABK@Z	RELOCATION_MATCH	?Count@
 0073db00	??0list_T_0x8_0073db00@std@@QAE@UCRetailAllocator@@@Z	RELOCATION_MATCH	??0list_T_0x8_0073db00@std@@
@@ -9869,7 +9869,7 @@ address	symbol	status	leaf_given
 0073fbd0	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingGenericBox@@QAE_NXZ	MATCH	IsAllowingPlayerSpecialMovementMoves
 0073fbe0	?CModeCarryingGenericBox_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0073fc10	??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z
-0073fcb0	?CModeCarryingPlateStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0073fcb0	??_GCModeCarryingPlateStand@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeCarryingPlateStand@NCreatureMode@@UAEPAXI@Z
 0073fce0	??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCarryingGoodsStand@NCreatureMode@@QAE@AAVCThing@@@Z
 0073fd80	??_GCModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeCarryingGoodsStand@NCreatureMode@@UAEPAXI@Z
 0073fdb0	??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeCrouch@NCreatureMode@@QAE@AAVCThing@@@Z
@@ -9993,7 +9993,7 @@ address	symbol	status	leaf_given
 00743b10	?CActiveFile_OnReadFinished@@YIXPAUCActiveFile@@@Z	RELOCATION_MATCH	OnReadFinished
 00743be0	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z
 00743d10	?Alloc@CModeDragonStrafeBurninate@@QAEPAUundefined@@XZ	RELOCATION_MATCH	Alloc
-00743d40	??1CModeHoverBase@NCreatureMode@@QAE@XZ	RELOCATION_MATCH	??1CModeHoverBase
+00743d40	??1CModeHoverBase@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeHoverBase@NCreatureMode@@UAE@XZ
 00743dd0	?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ
 00743e30	?GetAnimPrefix@CModeWalkInAllDirections@NCreatureMode@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetAnimPrefix@CModeWalkInAllDirections@NCreatureMode@@MBE?AVCCharString@@XZ
 00743ec0	?__introsort_loop@std@@YIXPAU?$pair@KVCRegisteredModeInfo@CTCCreatureModeManager@@@1@00HV?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@Z	RELOCATION_MATCH	__introsort_loop
@@ -10001,7 +10001,7 @@ address	symbol	status	leaf_given
 00744040	??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z	RELOCATION_MATCH	??0CModeHoverNormal@NCreatureMode@@QAE@AAVCThing@@@Z
 007440e0	?GetAnimPrefix@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetAnimPrefix@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ
 00744110	?GetEffectName@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetEffectName@CModeHoverNormal@NCreatureMode@@MBE?AVCCharString@@XZ
-00744130	?CModeHoverNormal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00744130	??_GCModeHoverNormal@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeHoverNormal@NCreatureMode@@UAEPAXI@Z
 007441d0	?Sort_SElement8_007441d0@@YIXPAUSElement8@@0USCompare@@@Z	RELOCATION_MATCH	Sort_SElement8_007441d0
 00744280	?GetClassTypeName@CTCCreatureModeManager@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCreatureModeManager@@UBE?AVCCharString@@XZ
 007442b0	?CTCCreatureModeManager_scalar_deleting_destructor@@YIPAXPAVCTCCreatureModeManager@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -29510,3 +29510,4 @@ address	symbol	status	leaf_given
 00ee9480	??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z	RELOCATION_MATCH	??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z
 00ee9f00	?Alloc@CExpression_FishScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CExpression_FishScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
 00eeb730	?Alloc@CExpression_PickpocketScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CExpression_PickpocketScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+007441a0	??_GCModeWalkInAllDirections@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeWalkInAllDirections@NCreatureMode@@UAEPAXI@Z

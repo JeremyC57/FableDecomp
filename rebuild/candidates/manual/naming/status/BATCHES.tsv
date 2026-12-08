@@ -2538,7 +2538,6 @@ T3	standin	CEvent_0084b690	1	1		0084b690
 T3	standin	CEvent_009825c0	1	1		009825c0
 T3	standin	CFactory_00c0e770	1	1		01211007
 T3	standin	CFactory_00c0e7e0	1	1		0121101c
-T3	standin	CFilteredEventContainer_007441a0	1	1		007441a0
 T3	standin	CFireballSpell_00c44dc0	1	1		01215345
 T3	standin	CFirstMemberOwner_0045019a	1	1		0045019a
 T3	standin	CFirstMemberOwner_004cffb0	1	1		004cffb0
@@ -4653,7 +4652,6 @@ T3	-	CModeDragonHover	1	3		00741b60
 T3	-	CModeDragonRearUp	1	2		008d84f0
 T3	-	CModeDragonStrafe	1	2		008ddfb0
 T3	-	CModeDragonStrafeBurninate	1	2		008e1580
-T3	-	CModeHoverBase	1	3		00743d40
 T3	-	CModeScorpionKingExhausted	1	2		008d82b0
 T3	-	CModeSitBase	1	2		00f35a10
 T3	-	CModeSummonerLightningOrb	1	2		008cc180

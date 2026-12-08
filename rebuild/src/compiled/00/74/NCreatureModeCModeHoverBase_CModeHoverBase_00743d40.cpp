@@ -1,133 +1,95 @@
-// NCreatureMode::CModeHoverBase::~CModeHoverBase() -- release the particle effect, empty and free the anim queue, destroy the current name and the hover-state table, then the inlined CModeBase destructor
-// Leaf: ??1CModeHoverBase
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00743D40, 111 bytes, `ret`.
-// Callees: ~CBaseIntelligentPointer @ 0x00A01C10 (PParticleEffect), the AnimQueue list's clear() @ 0x00742290 (landed;
-//   the CCountedPointer list clear shared by identical-COMDAT folding), free @ 0x00BFEA14 (the list sentinel, the
-//   hover-state storage), ~CCharString @ 0x0099EAE0 (CurrentName, each CHoverState::AnimName, the weapon filter's
-//   group); vtable stores 0x012673CC (CTCCreatureModeManager::CModeBase) and 0x0122FFCC (CAnimFilterBase at +8).
-// Callers: the scalar deleting destructors of CModeHoverBase 0x008EC050 (vtable 0x01287D14), CModeHoverNormal 0x00744130
-//   (after its own filter at +0x40) and CModeWalkInAllDirections 0x007441A0 (after its CAnimFilterNoGroup at +0x40).
-// Label: the manifest's "NEntityEvents_CEventContainer_Destructor" is a propagation; the vtable stores and the member
-//   walk pin NCreatureMode::CModeHoverBase (Ego_r.pdb: HoverStates, CurrentName, PCurrentState, CurrentMovementType,
-//   AnimQueue, PParticleEffect over the 0x1C-byte CModeBase; retail size 0x40 with the 12-byte STLport vector and the
-//   one-pointer STLport list).
-// Shape: an empty user destructor on a `__declspec(novtable)` class: members die in reverse order -- the intelligent
-//   pointer, the STLport list (`clear()` out of line, then the sentinel freed when non-null), the name, the vector
-//   (`_Destroy` of each 0x18-byte CHoverState = its AnimName, then the storage freed), then CModeBase's inline destructor.
-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
-
-class CThing;
-
+// NCreatureMode::CModeHoverBase::~CModeHoverBase() -- the compiler-generated destructor: release the particle effect, empty and free the anim queue,
+//   destroy the current name and the hover-state table, then the inline CModeBase destructor (its vptr, then the weapon filter's group and vptr)
+// Leaf: ??1CModeHoverBase@NCreatureMode@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00743D40, 111 bytes, thiscall, `ret`.
+// Identity (agent BEH67, run uHV; PRIORITY beh67 Hover chain): FableWin.pdb ??1CModeHoverBase@NCreatureMode@@UAE@XZ (0x024C06C0, in the
+//   tc_creature_mode_manager.obj run beside ??_GCModeHoverNormal 0x024C0680 and ??1CModeHoverNormal 0x024C0760; one PDB name set, used as proven,
+//   owner 2026-11-30). Ego_r.pdb / FableWin.pdb type records: `~CModeHoverBase` is `public virtual compiler-generated` (virtual through
+//   CModeBase's virtual destructor, hence UAE; R1: the class declares no destructor). Was ??1CModeHoverBase@NCreatureMode@@QAE@XZ on a row-local
+//   novtable model with v00 stand-ins.
+// Callers: the deleting destructors ??_GCModeHoverBase 0x008EC050, ??_GCModeHoverNormal 0x00744130 (after its Filter at +0x40) and
+//   ??_GCModeWalkInAllDirections 0x007441A0 (after its CAnimFilterNoGroup at +0x40); the landed 0x00744040 / 0x00744160 objects' ??_G copies call it by
+//   this spelling.
+// Body: no own vptr store (the implicit destructor of a class whose virtuals the destructor never calls); members in reverse order: PParticleEffect
+//   (~CBaseIntelligentPointer 0x00A01C10), AnimQueue (the STLport list: _List_base::clear out of line at 0x00742290, then the head node freed when
+//   non-null), CurrentName (~CCharString 0x0099EAE0), HoverStates (each 0x18-byte CHoverState's AnimName, then the storage freed when non-null),
+//   then CModeBase's inline destructor (FABLE_RETAIL_CMODEBASE_INLINE_DTOR: vptr 0x012673CC, ~Group, CAnimFilterBase vptr 0x0122FFCC).
+// Model: no engine header models CModeHoverBase (as the landed 0x00744040 / 0x00744160); declared here on the typed CModeBase view with its PDB
+//   members at retail offsets (Ego_r.pdb, retail STLport sizes: 12-byte vector, one-pointer list): HoverStates +0x1C, CurrentName +0x28,
+//   PCurrentState +0x2C, CurrentMovementType +0x30, AnimQueue +0x34, PParticleEffect +0x38; CHoverState (Ego_r: AnimName, Area, MovementType,
+//   MovementSpeed), CRadialArea (ThetaLow, ThetaHigh, RadHigh). The list's clear is declared only (FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE), as
+//   retail calls it.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODEBASE_INLINE_DTOR
+#define FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
 #include "engine/CIntelligentPointer.h"
-
-
-class CCharString {
-public:
-    void* PStringData;
-    ~CCharString();                                         // 0x0099EAE0
-};
-
-#include "engine/CCountedPointer.h"
-
-class CAnimFilterBase {                                     // vtable 0x0122FFCC
-public:
-    virtual void v00();
-    ~CAnimFilterBase() { }
-};
-
-class CAnimFilterOfGroup : public CAnimFilterBase {         // 12 bytes; its own vtable is not re-stored
-public:
-    CCharString   Group;                                    // +0x04
-    unsigned long GroupCRC;                                 // +0x08
-};
-
-class CTCCreatureModeManager {
-public:
-    class CModeBase {                                       // vtable 0x012673CC
-    public:
-        virtual void v00();
-        CThing*            ParentThing;                     // +0x04
-        CAnimFilterOfGroup WeaponBasedFilter;               // +0x08
-        long               FramesBeforeRemovingSelf;        // +0x14
-        bool               Active;                          // +0x18
-        ~CModeBase() { }
-    };
-};
-
-namespace std {
-template <class T> inline void _Destroy(T* p) { p->~T(); }
-
-template <class ForwardIter>
-inline void _Destroy(ForwardIter first, ForwardIter last)
-{
-    for (; first != last; ++first)
-        _Destroy(&*first);
-}
-
-template <class T> class vector {
-public:
-    T* _M_start;                                            // +0x00
-    T* _M_finish;                                           // +0x04
-    T* _M_end_of_storage;                                   // +0x08
-    ~vector()
-    {
-        _Destroy(_M_start, _M_finish);
-        if (_M_start)
-            free(_M_start);
-    }
-};
-
-struct _List_node_base {
-    _List_node_base* _M_next;
-    _List_node_base* _M_prev;
-};
-
-template <class T> class list {
-public:
-    _List_node_base* _M_node;                               // the sentinel (retail list = one pointer)
-    void clear();                                           // 0x00742290 (out of line)
-    ~list()
-    {
-        clear();
-        if (_M_node)
-            free(_M_node);
-    }
-};
-}
-
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CAnimFilterOfGroup.h"
+#include "engine/EAnimUpdateMode.h"
 namespace NCreatureMode {
-
-enum EMovementType { MOVEMENT_TYPE_NONE = 0 };
-
-class __declspec(novtable) CModeHoverBase : public CTCCreatureModeManager::CModeBase {   // vtable 0x01287D14
+class CModeHoverBase : public CTCCreatureModeManager::CModeBase {
 public:
-    class CRadialArea {                                     // 12 bytes
+    class CRadialArea {                                                  // 12 bytes
     public:
-        float Words[3];
+        float ThetaLow;                                                  // +0x00
+        float ThetaHigh;                                                 // +0x04
+        float RadHigh;                                                   // +0x08
     };
-    class CHoverState {                                     // 0x18 bytes
+    class CHoverState {                                                  // 0x18 bytes
     public:
-        CCharString   AnimName;                             // +0x00
-        CRadialArea   Area;                                 // +0x04
-        EMovementType MovementType;                         // +0x10
-        float         MovementSpeed;                        // +0x14
+        CCharString   AnimName;                                          // +0x00
+        CRadialArea   Area;                                              // +0x04
+        EMovementType MovementType;                                      // +0x10
+        float         MovementSpeed;                                     // +0x14
     };
     class CHoverAnim;
-
-    std::vector<CHoverState>                        HoverStates;           // +0x1C
-    CCharString                                      CurrentName;           // +0x28
-    CHoverState*                                     PCurrentState;         // +0x2C
-    EMovementType                                    CurrentMovementType;   // +0x30
-    std::list<CCountedPointer<CHoverAnim> >         AnimQueue;             // +0x34
-    CIntelligentPointer<CThing>                      PParticleEffect;       // +0x38
-    ~CModeHoverBase();
+    CModeHoverBase(CThing& thing);                                       // 0x008EAC40
+    virtual void AnimUpdate(CAnimateThing& animation);                   // slot 2, 0x008EAC30
+    virtual void OnActivate();                                           // slot 5, 0x008EACB0
+    virtual void OnDeactivate();                                         // slot 6, 0x008EA9B0
+    virtual float GetMovementSpeed(const C3DVector& direction, const C3DVector& facing, EMovementType type) const;   // slot 7, 0x008EA8A0
+protected:
+    virtual CCharString GetAnimPrefix() const = 0;                       // slot 12 (_purecall in 0x01287D14)
+    virtual EAnimUpdateMode GetAnimUpdateType() const = 0;               // slot 13 (_purecall)
+    virtual CCharString GetEffectName() const;                           // slot 14, 0x00743DD0
+    virtual CCharString GetEffectHelperPointName() const;                // slot 15, 0x00743DF0
+private:
+    std::vector<CHoverState>                    HoverStates;             // +0x1C
+    CCharString                                 CurrentName;             // +0x28
+    CHoverState*                                PCurrentState;           // +0x2C
+    EMovementType                               CurrentMovementType;     // +0x30
+    std::list<CCountedPointer<CHoverAnim> >     AnimQueue;               // +0x34
+    CIntelligentPointer<CThing>                 PParticleEffect;         // +0x38
 };
-
-CModeHoverBase::~CModeHoverBase()
-{
 }
 
+namespace {
+// Fidelity: scaffolding, not retail (the NF535-1 / NF542 form, as 0x00739DB0): the internal, never-called use below makes VC7.1 emit the implicit
+//   destructor as a pick-any COMDAT, the copy retail kept at 0x00743D40 (the qualified call names ??1, not ??_G: GOTCHAS NF423). VC7.1 defines an
+//   implicit member at its first use and compiles it under the inline_depth in force there, so this unreferenced inline use (it emits no code)
+//   comes first, outside the inline_depth(0) region: inside it the member destructors would not expand (a 43-byte call chain under an EH frame).
+inline void DefineModeHoverBaseDestructor(NCreatureMode::CModeHoverBase* mode)
+{
+    mode->NCreatureMode::CModeHoverBase::~CModeHoverBase();
+}
+#pragma inline_depth(0)
+void EmitModeHoverBaseDestructor(NCreatureMode::CModeHoverBase* mode)
+{
+    mode->NCreatureMode::CModeHoverBase::~CModeHoverBase();
+}
+#pragma inline_depth()
 }

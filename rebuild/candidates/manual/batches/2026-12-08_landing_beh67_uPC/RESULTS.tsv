@@ -1,0 +1,4 @@
+address	verdict	old	new	reason
+0073d9a0	ACCEPT	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@@QAE_NXZ	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ	regraded on shadow_uPC (ported 0x0073FC10 owner); MATCH + test PASS (strict leaf, strict headers)
+0073fc10	ACCEPT	??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z	regraded on shadow_uPC (ported 0x0073FC10 owner); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+0073fcb0	ACCEPT	?CModeCarryingPlateStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeCarryingPlateStand@NCreatureMode@@UAEPAXI@Z	regraded on shadow_uPC (ported 0x0073FC10 owner); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

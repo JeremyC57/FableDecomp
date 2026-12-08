@@ -1,0 +1,14 @@
+744130:	push   esi
+744131:	mov    esi,ecx
+744133:	lea    ecx,[esi+0x40]
+744136:	call   0x739db0
+74413b:	mov    ecx,esi
+74413d:	call   0x743d40
+744142:	test   BYTE PTR [esp+0x8],0x1
+744147:	je     0x744152
+744149:	push   esi
+74414a:	call   0xbfe9bc
+74414f:	add    esp,0x4
+744152:	mov    eax,esi
+744154:	pop    esi
+744155:	ret    0x4

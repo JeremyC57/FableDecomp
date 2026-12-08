@@ -1,0 +1,22 @@
+== 00743d40
+00743d40.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 BAD notes 1
+  2 BAD 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00743d40.obj ??_7CModeBase@CTCCreatureModeManager@@6B@ retail 012673cc slots 12 OK notes 0
+  0 OK 00739ee0 ??_ECModeBase@CTCCreatureModeManager@@UAEPAXI@Z ??_G bytes EQ (46)
+GATE2 BAD
+== 00744130
+00744130.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 BAD notes 1
+  2 BAD 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00744130.obj ??_7CAnimFilterOfGroup@@6B@ retail 01267568 slots 3 OK notes 0
+  2 OK 0073e970 ??_ECAnimFilterOfGroup@@UAEPAXI@Z ??_G bytes EQ (39)
+00744130.obj ??_7CModeHoverNormal@NCreatureMode@@6B@ retail 012687fc slots 16 OK notes 0
+  0 OK 00744130 ??_ECModeHoverNormal@NCreatureMode@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 BAD
+== 007441a0
+007441a0.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 BAD notes 1
+  2 BAD 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+007441a0.obj ??_7CAnimFilterNoGroup@@6B@ retail 0122ffdc slots 3 BAD notes 1
+  2 BAD 00429a45 ??_ECAnimFilterNoGroup@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+007441a0.obj ??_7CModeWalkInAllDirections@NCreatureMode@@6B@ retail 012687ac slots 16 OK notes 0
+  0 OK 007441a0 ??_ECModeWalkInAllDirections@NCreatureMode@@UAEPAXI@Z ??_G bytes EQ (37)
+GATE2 BAD

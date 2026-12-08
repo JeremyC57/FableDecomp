@@ -2305,6 +2305,7 @@ address	set	witnessed_by_other_row	symbol
 00739ea0	fablewin	y	?IsRemoveOnDeactivate@CModeBase@CTCCreatureModeManager@@UBE_NXZ
 0073d630	fablewin	y	??1?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@QAE@XZ
 0073d7a0	fablewin	n	??_GCCharString@@QAEPAXI@Z
+0073d9a0	fablewin	y	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ
 0073da00	fablewin	y	?IsAllowingPlayerSpecialMovementMoves@CModeStandBase@@UBE_NXZ
 0073da10	fablewin	n	?LeafInit@CModeOutOfActionBase@NCreatureMode@@EAEXXZ
 0073da20	fablewin	n	?GetParticleEffectIndex@CModeOutOfActionBase@NCreatureMode@@EBEJXZ
@@ -2357,8 +2358,8 @@ address	set	witnessed_by_other_row	symbol
 0073fa20	fablewin	n	?GetAnimFilter@CModeVulnerable@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 0073faf0	fablewin	n	?GetAnimFilter@CModeUnderwater@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 0073fbc0	fablewin	n	?GetAnimFilter@CModeCarryingGenericBox@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
-0073fc90	fablewin	n	?GetType@CModeCarryingPlateStand@NCreatureMode@@UBEKXZ
-0073fca0	fablewin	n	?GetAnimFilter@CModeCarryingPlateStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
+0073fc90	fablewin	y	?GetType@CModeCarryingPlateStand@NCreatureMode@@UBEKXZ
+0073fca0	fablewin	y	?GetAnimFilter@CModeCarryingPlateStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 0073fd60	fablewin	y	?GetType@CModeCarryingGoodsStand@NCreatureMode@@UBEKXZ
 0073fd70	fablewin	y	?GetAnimFilter@CModeCarryingGoodsStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 0073fe40	fablewin	n	?GetType@CModeCrouch@NCreatureMode@@UBEKXZ
@@ -2436,8 +2437,9 @@ address	set	witnessed_by_other_row	symbol
 00743a90	fablewin	y	??1?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@QAE@XZ
 00743ca0	fablewin	n	?GetAnimFilter@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 00743cb0	fablewin	n	?IsRemoveOnDeactivate@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UBE_NXZ
-00743dd0	fablewin	n	?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ
-00743e50	fablewin	n	?GetAnimUpdateType@CModeWalkInAllDirections@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ
+00743d40	fablewin	y	??1CModeHoverBase@NCreatureMode@@UAE@XZ
+00743dd0	fablewin	y	?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ
+00743e50	fablewin	y	?GetAnimUpdateType@CModeWalkInAllDirections@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ
 00743e60	fablewin	n	?Insert@?$CVectorMap@KVCRegisteredModeInfo@CTCCreatureModeManager@@V?$CKeyPairCompareLess@KVCRegisteredModeInfo@CTCCreatureModeManager@@@@@@QAEXABKABVCRegisteredModeInfo@CTCCreatureModeManager@@@Z
 007440d0	fablewin	y	?GetAnimFilter@CModeHoverNormal@NCreatureMode@@UBEABVCAnimFilterBase@@XZ
 00744100	fablewin	y	?GetAnimUpdateType@CModeHoverNormal@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ

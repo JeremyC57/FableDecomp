@@ -1,0 +1,5 @@
+# retail vftable slot 12 (data, names only; addresses from the retail image, names from FableWin / Ego_r publics)
+01267aa0 ??_7CModeCarryingPlateStand@NCreatureMode@@6B@ slot 12 -> 008d6540 ?GetHoldingAnimIndex@CModeCarryingPlateStand@NCreatureMode@@MBEJXZ (protected virtual const, returns long)
+01267400 ??_7CModeCarryingStandBase@NCreatureMode@@6B@  slot 12 -> 00bfea08 _purecall (pure in CModeCarryingStandBase)
+01267aa0 / 01267400 slot 6 -> 008d8960 ?OnDeactivate@CModeCarryingStandBase@NCreatureMode@@UAEXXZ (unlanded; FableWin + Ego_r publics)
+Before the fix vtgate2 reported RETAIL_LONGER (12 slots modelled, retail 13); after it, both vftables 13 / 13 OK.

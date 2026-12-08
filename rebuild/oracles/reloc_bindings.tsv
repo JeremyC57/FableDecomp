@@ -2279,7 +2279,6 @@ __CIfmod	00bfeb28	006f99b0
 ??1CModeIntangible@@QAE@XZ	00743000	00743a40
 ??0CModeDragonStrafeBurninate@@QAE@ABU0@@Z	00743990	00743d10
 ??_7CModeHoverNormal@NCreatureMode@@6B@	012687fc	00744040
-??1CEventContainer_00743d40@@QAE@XZ	00743d40	007441a0
 ?InsertionSort_00743430@@YIXPAUSElement8@@0USCompare@@@Z	00743430	007441d0
 ?IntrosortLoop_00743ec0@@YIXPAUSElement8@@00JUSCompare@@@Z	00743ec0	007441d0
 ?UnguardedInsertionSortAux_0073d720@@YIXPAUSElement8@@00USCompare@@@Z	0073d720	007441d0
@@ -9010,7 +9009,7 @@ __imp__OutputDebugStringW@4	0143fe14	005472a0
 ?Create@CThing@@SIPAV1@JJJ_N@Z	004ca1d0	00779e90
 ??_7CTCCreatureModeManager@@6B@	01268854	0073af00
 ??_7CAnimFilterOf3Groups@@6B@	01267480	0073e0d0
-?clear@?$list@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@QAEXXZ	00742290	00743d40
+?clear@?$_List_base@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@V?$allocator@V?$CCountedPointer@VCHoverAnim@CModeHoverBase@NCreatureMode@@@@@std@@@std@@QAEXXZ	00742290	00743d40
 ?SetPerceivedThing@CTCPerceiveThing@@QAEXPBVCThing@@@Z	007446b0	007447a0
 ?IsPosPassable@CWorldMap@@QBE_NABVC2DCoordI@@@Z	004fcbd0	00749d20
 ??$__find@PAV?$CIntelligentPointer@VCThingCreatureBase@@@@V1@@std@@YIPAV?$CIntelligentPointer@VCThingCreatureBase@@@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	0074cee0	0074ac80
@@ -15068,7 +15067,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?CModeForcePushed_Destruct@@YIXPAX@Z	00739e20	00740990
 ?CModeIntangible_Destruct@@YIXPAX@Z	0073a5d0	00741eb0
 ?CModeDragonStrafe_Destruct@@YIXPAX@Z	00742fd0	00743960
-?CModeHoverNormal_Destruct@@YIXPAX@Z	00743d40	00744130
 @InnerDtor_0048ca60@4	0048ca60	00850240
 ?DestructMember_00874cc0@@YIXPAX@Z	00874cc0	00874e70
 ?CModeRockTrollVulnerable_Destruct@@YIXPAX@Z	00739e20	008e36b0
@@ -41969,3 +41967,15 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?GetClassTypeName@CTCInventory@@UBE?AVCCharString@@XZ	00594bcd	00589c55
 ?IsComponentSerialisable@CTCInventory@@UBE_NXZ	00594be4	00589c55
 ?OnChangeCategory@CTCInventory@@UAEXXZ	00594be7	00589c55
+??1CModeHoverBase@NCreatureMode@@UAE@XZ	00743d40	00744130
+?OnDeactivate@CModeCarryingStandBase@NCreatureMode@@UAEXXZ	008d8960	0073fc10
+?GetEffectName@CModeHoverBase@NCreatureMode@@MBE?AVCCharString@@XZ	00743dd0	007441a0
+?GetType@CModeWalkInAllDirections@NCreatureMode@@UBEKXZ	00743e10	007441a0
+?GetAnimFilter@CModeWalkInAllDirections@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	00743e20	007441a0
+?GetAnimPrefix@CModeWalkInAllDirections@NCreatureMode@@MBE?AVCCharString@@XZ	00743e30	007441a0
+?GetAnimUpdateType@CModeWalkInAllDirections@NCreatureMode@@MBE?AW4EAnimUpdateMode@@XZ	00743e50	007441a0
+?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ	0073d9a0	0073fc10
+?GetType@CModeCarryingPlateStand@NCreatureMode@@UBEKXZ	0073fc90	0073fc10
+?GetAnimFilter@CModeCarryingPlateStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	0073fca0	0073fc10
+?GetHoldingAnimIndex@CModeCarryingPlateStand@NCreatureMode@@MBEJXZ	008d6540	0073fc10
+?FrameUpdate@CModeCarryingStandBase@NCreatureMode@@UAEXXZ	008d88a0	0073fc10

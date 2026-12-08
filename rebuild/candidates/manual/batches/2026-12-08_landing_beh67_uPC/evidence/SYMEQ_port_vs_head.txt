@@ -1,0 +1,16 @@
+EQ  ??0CAnimFilterBase@@QAE@XZ
+EQ  ??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+EQ  ??0CModeCarryingPlateStand@NCreatureMode@@QAE@AAVCThing@@@Z
+EQ  ??0CModeCarryingStandBase@NCreatureMode@@QAE@AAVCThing@@@Z
+EQ  ??1CAnimFilterBase@@UAE@XZ
+EQ  ??1CAnimFilterOfGroup@@UAE@XZ
+EQ  ??1CModeCarryingStandBase@NCreatureMode@@UAE@XZ
+EQ  ??_GCAnimFilterBase@@UAEPAXI@Z
+EQ  ??_GCAnimFilterOfGroup@@UAEPAXI@Z
+EQ  ??_GCModeCarryingPlateStand@NCreatureMode@@UAEPAXI@Z
+EQ  ??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z
+EQ  ?GetAsCharArray@CCharString@@QBEPBDXZ
+EQ  ?GetCRC@CCharString@@QBEKXZ
+EQ  ?GetLength@?$CBasicString@D@@QBEKXZ
+EQ  ?GetLength@CCharString@@QBEJXZ
+EQ  ?PeekData@?$CBasicString@D@@QBEPBDXZ

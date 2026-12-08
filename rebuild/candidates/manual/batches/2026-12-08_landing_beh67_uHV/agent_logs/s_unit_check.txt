@@ -1,0 +1,6 @@
+OK   owner 00744040 00/74/CModeHoverNormal_CModeHoverNormal_00744040.cpp members 00744130 implicit 00744130 (DEF ok) (objects: DEF checked)
+OK   owner 00744160 00/74/NCreatureModeCModeWalkInAllDirections_Alloc_00744160.cpp members 007441a0 implicit 007441a0 (DEF ok) (objects: DEF checked)
+s units: 299 checked, 3 failed, 2 unchecked (inline members, no --objdir), 486 implicit members (2 verified)
+FAIL owner 008feb97 00/8f/CAIStateGroupGoToBed_scalardeletingdestructor_008feb97.cpp members 008fd2ca implicit 008feb97 008fd2ca (not verified) (no object under --objdir: DEF not checked) :: owner is itself thin
+FAIL owner 008ff271 00/8f/CAIStateGroupMinionSitOnSeatBase_scalardeletingdestructor_008ff271.cpp members 008fd56a implicit 008ff271 008fd56a (not verified) (no object under --objdir: DEF not checked) :: owner is itself thin
+FAIL owner 00981410 00/98/CAIStateGroupBase_AIActionInteractWith_00981410.cpp members 0097e140 0097e270 0097e2d0 0097e380 0097e890 0097ec00 009804a0 implicit 00981410 0097e140 0097e380 009804a0 (not verified) (no object under --objdir: DEF not checked) :: owner text order 0097ec00 0097e890 0097e270 0097e2d0 is not retail address order

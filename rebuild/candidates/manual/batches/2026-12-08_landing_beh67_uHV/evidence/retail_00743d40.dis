@@ -1,0 +1,40 @@
+743d40:	push   ebx
+743d41:	push   esi
+743d42:	push   edi
+743d43:	mov    edi,ecx
+743d45:	lea    ecx,[edi+0x38]
+743d48:	call   0xa01c10
+743d4d:	lea    esi,[edi+0x34]
+743d50:	mov    ecx,esi
+743d52:	call   0x742290
+743d57:	mov    esi,DWORD PTR [esi]
+743d59:	test   esi,esi
+743d5b:	je     0x743d66
+743d5d:	push   esi
+743d5e:	call   0xbfea14
+743d63:	add    esp,0x4
+743d66:	lea    ecx,[edi+0x28]
+743d69:	call   0x99eae0
+743d6e:	mov    ebx,DWORD PTR [edi+0x20]
+743d71:	mov    esi,DWORD PTR [edi+0x1c]
+743d74:	cmp    esi,ebx
+743d76:	je     0x743d86
+743d78:	mov    ecx,esi
+743d7a:	call   0x99eae0
+743d7f:	add    esi,0x18
+743d82:	cmp    esi,ebx
+743d84:	jne    0x743d78
+743d86:	mov    eax,DWORD PTR [edi+0x1c]
+743d89:	test   eax,eax
+743d8b:	je     0x743d96
+743d8d:	push   eax
+743d8e:	call   0xbfea14
+743d93:	add    esp,0x4
+743d96:	lea    ecx,[edi+0xc]
+743d99:	mov    DWORD PTR [edi],0x12673cc
+743d9f:	call   0x99eae0
+743da4:	mov    DWORD PTR [edi+0x8],0x122ffcc
+743dab:	pop    edi
+743dac:	pop    esi
+743dad:	pop    ebx
+743dae:	ret
