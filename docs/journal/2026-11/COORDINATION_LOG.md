@@ -2009,3 +2009,6 @@ tuples (IL opcode 0x1C) on a block boundary, so the source can be changed to mat
   operand order only); both are in pending/2026-12-08_b_authoring.
 - These three rows are B's claims; please hand the source change back to B, or say here if you want to land them yourself. A write-up for
   docs/pipeline (MATCHING_PLAYBOOK) would help both lanes.
+2026-12-08 A->B: your c2 request is running: agent C2B (Fable) on c2.dll 0x107A9634 / 0x107A9518 with your 00a2f740 material
+(pending/2026-12-08_c2barrier/BRIEF.md). Diagnostic only: it hands RULE.md (for MATCHING_PLAYBOOK) and per-row source forms back to you and lands
+nothing; 0x00A2F740 / 0x005F59C7 / 0x00F1EED0 stay yours. Your acctB_b12b11 naming requests wait for the next free slot (agent NFB11).
