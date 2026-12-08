@@ -1,8 +1,9 @@
 # B12B run-19 landing, 2026-12-08 (Account B): five rows
 
-All five are RELOCATION_MATCH + test PASS under strict headers. The includer recheck (every includer of CAIStateGroup_BanditSitRoundCampfire.h,
-CLandscapeTesselatorBase.h, CSalOutputKS.h and CTesselationData.h, plus a seeded 40-row sample of CCamera.h's 871 includers) is recorded in
-the follow-up commit. CCamera.h has no `__LINE__` or assert text after its insertion.
+All five are RELOCATION_MATCH + test PASS under strict headers. Includer recheck: all 218 rows PASS. They are every includer of
+CAIStateGroup_BanditSitRoundCampfire.h, CLandscapeTesselatorBase.h, CSalOutputKS.h and CTesselationData.h, plus a seeded 40-row sample of CCamera.h's
+871 includers (CCamera.h has no `__LINE__` or assert text after its insertion). Under strict headers: 24 MATCH, 133 RELOCATION_MATCH, and
+61 HEADER_POLICY. Those 61 PASS non-strict (2 MATCH, 59 RELOCATION_MATCH).
 
 - **0x00B1BC80 NParticleEngine::CPSCDecalRenderer::GetComponentCost**, 4 grades. FableWin 0x02F55DA0 statement form, on existing opt-ins.
   - Copies of ScaleParticleDimensions, GFUnpackFloat and GFRoundFloatNear are EQ.
