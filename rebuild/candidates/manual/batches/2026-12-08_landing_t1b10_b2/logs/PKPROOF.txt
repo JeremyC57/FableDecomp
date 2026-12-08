@@ -1,0 +1,2 @@
+pk_all:      10 EQ      26 NOADDR 
+pvr: EQ 9 NEQ 0

@@ -29621,3 +29621,4 @@ address	symbol	status	leaf_given
 009ec890	?RunScript@CConsole@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	?RunScript@CConsole@@QAEXABVCWideString@@@Z
 00b41fa0	?LoadWaterData@CEngineWorldMap@@AAEXXZ	RELOCATION_MATCH	?LoadWaterData@CEngineWorldMap@@AAEXXZ
 00e83d50	?ActivateFisticuffsAtNight@CV_FisticuffsClubScript@NScript@@QAEXXZ	RELOCATION_MATCH	?ActivateFisticuffsAtNight@CV_FisticuffsClubScript@NScript@@QAEXXZ
+00e4e800	?CheckForBanditTollPaid@CV_BanditTollScript@NScript@@QAEXXZ	RELOCATION_MATCH	?CheckForBanditTollPaid@CV_BanditTollScript@NScript@@QAEXXZ

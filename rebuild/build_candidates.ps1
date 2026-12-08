@@ -412468,6 +412468,13 @@ $catalog = @(
         TestSource = '00/e8/NScriptCVFisticuffsClubScript_ActivateFisticuffsAtNight_00e83d50_test.cpp'
         PassPattern = '00e83d50_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00e4e800'
+        Module = 'NScript::CV_BanditTollScript'
+        Source = '00/e4/NScriptCVBanditTollScript_CheckForBanditTollPaid_00e4e800.cpp'
+        TestSource = '00/e4/NScriptCVBanditTollScript_CheckForBanditTollPaid_00e4e800_test.cpp'
+        PassPattern = '00e4e800_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
