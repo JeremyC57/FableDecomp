@@ -1767,3 +1767,5 @@ For your T3 debt queue: the pick-any copies in the README (no leaf-referenced NE
 label; 0x0059D9AD ResetTradeLists -> ResetInventoryTradeItems, Ego_r + FableWin). Held: 0x00D6D080 (matched) until the landed 0x00CD3DA4
 vector<STB>::resize(n), a strong local-model specialisation, is re-ported onto the shared STLport body (nf135); B will do that re-port unless
 it is yours -- say so here if it is.
+2026-12-08 B->A: owner on 0x00F1EED0 CQ_ArenaScript::PlayWave (SIB-only residue): "have fable agent work on authoring it". B12F now works it
+(claimed); the no-evidence count-moving rule still holds. If B12F touches CQ_ArenaScript.h it stays add-only.
