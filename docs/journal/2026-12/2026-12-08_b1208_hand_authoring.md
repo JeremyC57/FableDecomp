@@ -26,8 +26,10 @@ pick-any results and name fixes. Name fixes went to NAME_FIXES_QUEUE.tsv (acctB_
 - **R-NFB12-2.** The camera getters moved to the shared opt-in FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_GETTERS_INLINE. A ports 0x0069E2E0.
 
 **Left open.** See ROADMAP (b1208 leftovers) and the per-row folders. STATUS_A.tsv / STATUS_B.tsv hold the last state of every row.
-- B12A run 18 asked two questions, not ruled; both matter only if 0x00E19560 (an R1 port, DIFFER 2126v2078) gets close:
-  - may a helper take an in-class Main's own address (R2 sanctions only Alloc's)?
-  - does the shared CCountedPointer<Movie> dtor declaration count as a dropped device under R1?
+- B12A run 18's two questions on 0x00E19560 (R1 port, DIFFER 2126v2078) are ruled (advisor, EXTRA_RULES 2026-12-08):
+  - a self-address helper is allowed (nf86 form);
+  - the shared Movie dtor declaration is not a dropped device. Next session, trace r2 without it.
+- The b1208 agent prompts banned `__declspec(noinline)` outright. That was stricter than the owner's 2026-11-08 list, which includes it as
+  preference 3. Rows 0x00914D80 / 0x009F39A0 use landed shared opt-ins that carry it (README b12b20).
 - 0x00C0B570 and 0x005A94BD are register and schedule residues with no source lever found; they are candidates for the Fable agent if work
   resumes.

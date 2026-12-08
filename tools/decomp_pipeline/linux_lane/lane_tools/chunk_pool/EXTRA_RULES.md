@@ -671,3 +671,12 @@ a quest callee before Main, so the callee takes c2's heuristic path as retail's 
 - The row stays BLOCKED, as "needs evidence" (not an owner ruling, not object mode).
 - The next probe is the call site: what feeds the ctor's two arguments at the three sites, against LoadFromFile's site, spelled with the landed
   `^` text.
+
+**B12A run-18 questions (0x00E19560 R1 port), same delegation.**
+1. **Self-address helper.** A helper that takes the leaf's own address is allowed. It is the nf86 / nf387 form: the self is defined in the class
+   body, and an anonymous-namespace helper marked `Fidelity: scaffolding, not retail` takes its address, with the `?A0x` check. It may name
+   only the leaf. The compile-order ban covers helpers that name a different function.
+2. **Shared `CCountedPointer<Movie>` dtor declaration.** It does not count as a dropped device. A declaration-only specialisation forces the
+   call wherever it lives, and R1's clause is about that effect. Trace the R1 form without it:
+   - mixed or budget path: HELD for object mode;
+   - heuristic path: a flag question.

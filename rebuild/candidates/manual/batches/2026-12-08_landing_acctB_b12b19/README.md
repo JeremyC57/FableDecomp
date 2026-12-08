@@ -24,3 +24,5 @@ CAIStateGroup_BanditSitRoundCampfire.h, CLandscapeTesselatorBase.h, CSalOutputKS
     A-area header.
   - The COM interfaces and GUIDs are modelled locally, as in the landed 0x00C5DB40.
   - Name fixes queued (SDK only, one source): 0x012B8FF4 and 0x00C5E220.
+
+CCamera.h sample (seeded, 40 of 871): 00445bc0 00524290 00487120 00445960 0062b4d0 00441cb0 006c0970 0062aa70 00741460 00445bd0 004874a0 00446b40 00859ec0 00445ba0 00439bb0 0062ca20 008995d0 004473a0 00633b70 00876ca0 00633410 00bd2360 00afcc30 00446330 00b23990 004496b0 00636b00 0044a1a0 00bcf2e0 00446220 00774b40 006fda20 0064d92a 00761280 0069e2e0 0069ae80 006a9570 009582d0 00449a30 00b2b000 
