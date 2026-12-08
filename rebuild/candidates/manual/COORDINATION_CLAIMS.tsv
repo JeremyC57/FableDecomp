@@ -1894,3 +1894,5 @@ date	account	item	kind	status	note
 2026-12-08	A	PRIORITY def58 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	claimed	agent DEF58 (the addresses are the PRIORITY def58 lines; none is in UNMATCHED_ROWS.tsv)
 2026-12-08	B	0x00879070	author	done	B12F: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12f)
 2026-12-08	B	0x009552C0	author	done	B12F: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12f)
+2026-12-08	A	engine/CAIStateGroup_MinionLeaveRegion.h engine/CExpression_FishScript.h	header	claimed	BEH67 runs uLR / uNM: add-only opt-ins FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT and FABLE_RETAIL_CEXPRESSION_FISHSCRIPT_NOMASTERBASE (default path unchanged)
+2026-12-08	A	BEH67 runs uDC uNM uHV uPC uLR	naming	done	agent finished; coordinator lands
