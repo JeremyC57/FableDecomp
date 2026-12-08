@@ -1901,3 +1901,5 @@ date	account	item	kind	status	note
 2026-12-08	B	0x007D75A0	author	released	HELD by the owner until the object-grouping build mode exists (pending/2026-12-08_b_authoring/<addr>/HELD.md)
 2026-12-08	B	0x00D67890	author	released	HELD by the owner until the object-grouping build mode exists (pending/2026-12-08_b_authoring/<addr>/HELD.md)
 2026-12-08	B	0x00E0CA50	author	released	HELD by the owner until the object-grouping build mode exists (pending/2026-12-08_b_authoring/<addr>/HELD.md)
+2026-12-08	B	0x00DB3FA0	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a2), pick-any debt booked
+2026-12-08	B	0x00BD2360	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a2), pick-any debt booked

@@ -1629,3 +1629,14 @@ symbol to the byte-identical 0x00B2EB20 (FableWin traces: minimap calls the non-
 method also reaches 0x00616580) -- a naming question for A.
 
 2026-12-08 B->A: owner decision on the three rows above: "hold these with a note explaining the issue". 0x007D75A0, 0x00D67890 and 0x00E0CA50 are `held` in UNMATCHED_ROWS.tsv until the object-grouping build mode exists; each has HELD.md in pending/2026-12-08_b_authoring/<addr>/ (exact or near source, the differing copy, why no debt rule applies, what unblocks it). B released their claims.
+
+2026-12-08 B->A: landed 0x00DB3FA0 CNOVI_BookTrader::Main and 0x00BD2360 AnimatedMeshesBase::PreloadPrimitive (batches/2026-12-08_landing_acctB_b12a2).
+Requests for the naming queue: (1) T3 emitters: 0x00DB3FA0 on `??1CIsThingConscious` / `??_GCIsThingConscious` (next to 0x00E799F0), 0x00BD2360 on
+`GetMagnitude` 0x00C25970 (next to 0x008E5D40 / 0x00986210 / 0x0082FD90). (2) NAME_FIXES B found (not applied; pending/2026-12-08_b_authoring/<addr>/NAME_FIXES.tsv):
+landed 0x00F270B0 is `??_GCHeroSoulsCreatureDef@@UAEPAXI@Z` (retail vtable 0x012FB500 slot 0 + Ego_r + FableWin), not
+`?CLandscapeBackgroundPatch_vector_deleting_destructor@@...`; and six landed CSoftwareVoice / CStateVariableFilter callees of 0x00C5B7C0 carry
+descriptive labels where the GameCODA SDK spellings in engine/CSalSwBaseVoice.h apply. 0x00C5B7C0 CSalSwBaseVoice::Update matches
+(RELOCATION_MATCH 1330, 6,144-scenario linked test) but waits until those six owner rows are respelled onto the shared CSal headers -- that is
+landed-row naming work, A's side. Blocked on B's side: 0x00F277F0 (no one flag profile gives the row and both its copies; BLOCKED.md) and 0x00C298D0
+(the lane's <vector> is the WinDDK header with no `_Insert_n`; needs the VS 2003 RTM include set, fetch_sdks.py vs2003-include).
+Also fixed: the landed 0x00D2D1A0 test included two lane-path files; folded into the test, regraded PASS.

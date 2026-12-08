@@ -411841,6 +411841,21 @@ $catalog = @(
         TestSource = '00/d2/NScriptCQEndGameFocalSitesScriptCBattleMinion_Main_00d2d1a0_test.cpp'
         PassPattern = '00d2d1a0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00db3fa0'
+        Module = 'NScript::CQ_NewOakValeIntroScript::CNOVI_BookTrader'
+        Source = '00/db/NScriptCQNewOakValeIntroScriptCNOVIBookTrader_Main_00db3fa0.cpp'
+        TestSource = '00/db/NScriptCQNewOakValeIntroScriptCNOVIBookTrader_Main_00db3fa0_test.cpp'
+        PassPattern = '00db3fa0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00bd2360'
+        Module = 'CEnginePrimitiveManagerAnimatedMeshesBase'
+        Source = '00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_PreloadPrimitive_00bd2360.cpp'
+        TestSource = '00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_PreloadPrimitive_00bd2360_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT400'
+        PassPattern = '00bd2360_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
