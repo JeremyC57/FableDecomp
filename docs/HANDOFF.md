@@ -12,7 +12,9 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   original catalog unchanged (49,295 / 49,568). Journal: `docs/journal/2026-12/2026-12-06_alloc_factories.md`.
 - **Lane:** `export S=/tmp/claude-0/-home-user-FableDecomp/5221bbec-fb18-575f-8649-a32d96bb1c2d/scratchpad; source $S/wine/env.sh`.
   Agents grade in worktrees `$S/w23/wt_DEF` / `wt_BEH` (FABLE_ROOT, pool manifest rows), overlays `$S/w23/agent<X>/HEADERS`.
-- **Landed so far (2026-12-06):** 720 new tier-1 / 1b rows and 1,110 respells / ports (latest: DEF55's
+- **Landed so far (2026-12-06):** 721 new tier-1 / 1b rows and 1,136 respells / ports (latest: DEF56's
+  STLport tree destructor at 0x00593AC7 and the 20 made-up callers of 0x004292C0, tb held (agree_pdb 34,130); BEH66's last tier-1 row
+  0x00EE9450 with the CLevelScriptNoMasterBase ctor form and three naming runs: **tier 1 is finished, 0 rows left** (agree_pdb 34,130); DEF55's
   CComponent thunks onto the shared header, 0x00592BCE's tree unit and 0x004292C0 (agree_pdb 34,127); BEH65's
   JackOfBladesFlash / MinionLeaveRegion Allocs with their units; tier 1 has 1 row left, 0x00EE9450 (agree_pdb 34,126); DEF54's
   String and base CActionParam ??_G bindings, closing Q50-2 (agree_pdb 34,121); BEH64's
@@ -123,15 +125,19 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   0x013B86E6 global). COMDAT identity proofs use `coordinator/symeq.py`.
 - **R1 ruled (owner, 2026-12-06): "do them the way retail does if possible"**: default ctors follow the PDBs (compiler-generated where both
   mark it, declared where retail declares it); the R1 holds are released. Detail: `pending/2026-12-06_alloc_factories/README.md`.
-- **STOPPED (owner, 2026-12-08): "as the next two agents finish save progress and dont launch any more".** DEF56 and BEH66 are the last
-  agents; no agent is launched after them. Their briefs: `pending/2026-12-06_alloc_factories/BRIEF_DEF56.md` (the `PRIORITY def56`
-  lines: 0x00593AC7, 0x004292C0's binders; then 0x0054DF50, the CTCFishing.h port, the Q50-1 opt-out re-ports, the 53 flattened sources,
-  F49-5 and the rest) and `BRIEF_BEH66.md` (the last tier-1 row, 0x00EE9450 (R57-2), then `PRIORITY beh66` to `beh60`).
-  **To resume:** land whatever they handed back (their output is in `$S/w23/agent<X>/`, worktrees `$S/w23/wt_<X>`; if the scratchpad
-  is gone, start from the BRIEFs). Then write BRIEF_BEH67 / BRIEF_DEF57 from the open `PRIORITY` lines in NAME_FIXES_QUEUE.tsv and
-  the latest landing README's Open / Queued list, and run one agent per lane in its own worktree. Landing kit (run / batch templates,
-  object gate, slot screen, includer proof, T3 restore, descriptive_names hooks): `lane_tools/coordinator/session_kit/README.md`
-  (section "Added 2026-12-08").
+- **STOPPED (owner, 2026-12-08): "as the next two agents finish save progress and dont launch any more".** No agent is running. The last
+  two, BEH66 and DEF56, are landed (`batches/2026-12-08_landing_beh66_uLS/README.md`, `batches/2026-12-08_landing_def56_ta/README.md`).
+  - **Tier 1 (530 Alloc factories): finished** (POOL_BEH 311 / 311, POOL_DEF 219 / 219; POOL_T1_OTHER 75 / 75). **Tier 1b: 71 of 183
+    still unlanded** (POOL_T1B.tsv: mostly quest scripts, plus 6 CWorld rows), the next new-row work.
+  - **Open work, in the queue:** `PRIORITY beh67` (uPS 0x0073FCB0 built and held, the Hover `??_G` chain, 0x0091E660 + the 0x0091E4B0
+    ExitPoint debt, 0x00743DB0, the DebugCycle / nB1 script-Alloc re-ports) and `PRIORITY def57` (tb 0x00589C55 behind T3 nf334, the
+    0x00593ED0 / 0x00593EE9 / 0x004DD56C map unit, the ib / distance selves, D55-1, 0x0054DF50, CTCFishing.h, the Q50-1 re-ports, the 53
+    flattened sources, F49-5, the C-pragma probe), plus the older open `PRIORITY beh60`..`beh64` and `def5x` lines. Built-but-held runs:
+    `pending/2026-12-06_alloc_factories/held_beh66_uPS/`, `held_def56_tb/`.
+  - **To resume:** write BRIEF_BEH67 / BRIEF_DEF57 in `pending/2026-12-06_alloc_factories/` from those lines (copy BRIEF_BEH66 / BRIEF_DEF56
+    for the rules, worktree and hand-back format), make a worktree per lane (`$S/w23/wt_<X>` at HEAD), and run one agent per lane. Land
+    each hand-back with `lane_tools/coordinator/session_kit/` (README section "Added 2026-12-08": run / batch templates, object gate,
+    slot screen, includer proof, T3 restore, descriptive_names hooks), then refresh the dashboard as a separate `docs:` commit.
 - **Gate practice (2026-12-06):** NF532-4 (gained NEQ pick-any copy at a table address) is waived only when the copy is byte-identical,
   relocations included, to one a landed object already carries (RN-DEF6-1, RN-DEF3-4, RN-DEF4-2); a leaf-referenced NEQ copy holds a row
   even for a spelling-only change (RN-W2B-1, RN-DEF3-1, RN-DEF4-1). land_check `land` writes rows before TABLE_CHANGES (GOTCHAS). Every `??_7` a row emits, base vftables
