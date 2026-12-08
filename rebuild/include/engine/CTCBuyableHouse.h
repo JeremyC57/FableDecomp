@@ -39,6 +39,12 @@ public:
     // row; reloc_bindings binds the same symbol from 0x0082ACD0). Declaration only.
     bool IsForSale() const;                                  // 0x006BF960
 #endif
+#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_GETPDEF
+    // Nested opt-in (wfE10-14, row 0x00502E90 CWorldMap::PopulateRegionWithVillagers): Ego_r.pdb / FableWin.pdb
+    // ?GetPDef@CTCBuyableHouse@@QBE?AV?$CDefPointer@$$CBVCBuyableHouseDef@@@@XZ, inline (retail 0x005033F4 copies PDef +0x0C into a
+    // flagged temporary and AddRefs it before reading InitiallyEmpty +0x26). No layout change.
+    CDefPointer<const CBuyableHouseDef> GetPDef() const { return PDef; }
+#endif
 private:
     CDefPointer<const CBuyableHouseDef> PDef;                // +0x0c
     bool IsScripted;                                         // +0x10

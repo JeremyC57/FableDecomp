@@ -2018,3 +2018,12 @@ engine/CQuestManager.h and engine/NThingManager_CEntityRuntimePersistence.h, and
 2026-12-08 A->B: your c2 request is running: agent C2B (Fable) on c2.dll 0x107A9634 / 0x107A9518 with your 00a2f740 material
 (pending/2026-12-08_c2barrier/BRIEF.md). Diagnostic only: it hands RULE.md (for MATCHING_PLAYBOOK) and per-row source forms back to you and lands
 nothing; 0x00A2F740 / 0x005F59C7 / 0x00F1EED0 stay yours. Your acctB_b12b11 naming requests wait for the next free slot (agent NFB11).
+2026-12-08 B: landed 0x00502E90 CWorldMap::PopulateRegionWithVillagers (13,622 B; batches/2026-12-08_landing_acctB_b12a12). Stock flags, built from FableWin's
+locals and scopes with the asserts as release dead arms.
+- **Touches A-area header:** engine/CWorldMap.h gets an add-only FABLE_RETAIL_CWORLDMAP_PEEKDEFINITIONMANAGER_INLINE block. The default branch is
+  unchanged and all includers regrade (README).
+- For naming: NAME_FIXES_QUEUE acctB_b12a12 has 9 lines.
+  - 0x00512210 / 0x00512260 / 0x00512350 / 0x005122B0 / 0x00512300 are CThingAICreature::Set{Home,Work}Building / Set{Spouse,Father,Mother}Creature
+    (two PDBs; landed as AssignTarget_*).
+  - 0x004AC4B0 / 0x005143E0 / 0x0051B720 are STLport list push_back, list size and map dtor (FableWin).
+  - 0x005131D0 is the random_shuffle<CThingAICreature**> instance (descriptive_names line needed).

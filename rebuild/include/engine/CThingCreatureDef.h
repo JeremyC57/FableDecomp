@@ -3,6 +3,9 @@
 #include "engine/CThingBaseDef.h"
 #ifdef FABLE_RETAIL_CTHINGCREATUREDEF_MEMBERS
 #include <stddef.h>
+#ifdef FABLE_RETAIL_CTHINGCREATUREDEF_SEX_TYPED
+enum ESex; enum ECreatureType;
+#endif
 #include "engine/CEngineGraphic.h"
 #endif
 // Original TPI0x14ae8; complete native14c, original flags begin148.
@@ -95,8 +98,15 @@ public:
     float MaxAcceleration;                                  // +0xB4 (PDB +184)
     float HearingRadius;                                    // +0xB8 (PDB +188)
     float FOV;                                              // +0xBC (PDB +192)
+#ifdef FABLE_RETAIL_CTHINGCREATUREDEF_SEX_TYPED
+    // agent wfE10 (row 0x00502E90 CWorldMap::PopulateRegionWithVillagers, which compares the shopkeeper def's Sex in place): the same two
+    // words with their Ego_r.pdb types (ESex / ECreatureType, MS forward enums). Same offsets and sizes.
+    ESex Sex;                                               // +0xC0 (PDB +196)
+    ECreatureType CreatureType;                             // +0xC4 (PDB +200)
+#else
     unsigned char Sex[0x4];                                 // +0xC0 ESex (PDB +196)
     unsigned char CreatureType[0x4];                        // +0xC4 ECreatureType (PDB +200)
+#endif
     unsigned char NavigatorTypes[0xc];                      // +0xC8 vector<ENavigatorType> (PDB +204)
     long InitialWeaponDef;                                  // +0xD4 (PDB +220)
     long PrimaryMeleeWeaponDef;                             // +0xD8 (PDB +224)

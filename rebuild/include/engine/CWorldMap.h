@@ -261,6 +261,15 @@ protected:
     const CGameDefinitionManager& PeekDefinitionManager() const;                 // 0x004FB310
 public:
 #endif
+#if defined(FABLE_RETAIL_CWORLDMAP_PEEKDEFINITIONMANAGER_INLINE) && !defined(FABLE_RETAIL_CWORLDMAP_ISTHEMEDESTROYABLE)
+    // B12A run 12 (row 0x00502E90 CWorldMap::PopulateRegionWithVillagers): the same protected const accessor with its body in the class.
+    // FableWin.pdb calls ?PeekDefinitionManager@CWorldMap@@IBEABVCGameDefinitionManager@@XZ at the row's three AddToRelevantBuilding sites
+    // (FableWin +0x446A / +0x44B3 / +0x44FF); retail expands it there (`mov ecx,[esi+0Ch] ; call 0x00415FBC` before the World push,
+    // 0x00505791 / 0x005057C2 / 0x005057E5). Body = the out-of-line retail copy 0x004FB310 (`mov ecx,[ecx+0Ch] ; jmp 0x00415FBC`).
+protected:
+    const CGameDefinitionManager& PeekDefinitionManager() const { return Component.PeekDefinitionManager(); }
+public:
+#endif
 #ifdef FABLE_RETAIL_CWORLDMAP_MAPNUMBERFROMSCRIPTNAME
     // Chunk 1010 (row 0x008930F0 CGameScriptInterface::GetThingWithScriptName): Ego_r.pdb / FableWin.pdb
     // ?GetMapNumberFromScriptName@CWorldMap@@QBEJABVCCharString@@@Z, out of line in retail at 0x004FB880 (called on PeekWorldMap()).

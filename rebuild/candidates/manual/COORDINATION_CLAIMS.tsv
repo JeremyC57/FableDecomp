@@ -2009,3 +2009,4 @@ date	account	item	kind	status	note
 2026-12-08	A	T1B10fist run fist (T1B10: 0x00E848E0 / 0x00E84980 / 0x00E84A20 NScript respells, before T1B10 b1)	naming	done	agent T1B10 handed back run fist; coordinator lands it
 2026-12-08	A	C2B c2.dll live-range barrier rule (B request, owner: Fable agent engineering task; rows 0x00A2F740 / 0x005F59C7 / 0x00F1EED0 stay B's)	research	claimed	brief pending/2026-12-08_c2barrier/BRIEF.md; diagnostic only, hands source forms back to B; NFB11 deferred until a slot frees
 2026-12-08	A	T1B10 batches (tier 1b after T1B9, T1B10_ROWS.tsv, from 0x00E83D50)	author	done	agent finished (context); coordinator landed fist, b1, b2; held pending/2026-12-08_t1b10_held
+2026-12-08	B	0x00502E90	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a12)

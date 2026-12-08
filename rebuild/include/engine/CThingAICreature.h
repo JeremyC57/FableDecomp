@@ -231,6 +231,25 @@ public:
     void SetWorkBuilding(CThingBuilding* thing){WorkBuilding=thing;}
 #endif
     CThingBuilding* GetHomeBuilding() const;                            // body in the includer once CThingBuilding is complete
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_RELATIONS
+    // Retail opt-in (chunk 879, row 0x00502E90 CWorldMap::PopulateRegionWithVillagers; re-based by agent wfE10): Ego_r.pdb / FableWin.pdb
+    // ?SetHomeBuilding@CThingAICreature@@QAEXPAVCThingBuilding@@@Z, ?SetWorkBuilding@..QAEXPAVCThingBuilding@@@Z,
+    // ?SetFatherCreature@CThingAICreature@@QAEXPAV1@@Z, ?SetMotherCreature@..QAEXPAV1@@Z, ?SetSpouseCreature@..QAEXPAV1@@Z: inline bodies
+    // (the member assigned from a CIntelligentPointer temporary; retail expands SetHomeBuilding at 0x005052AC and keeps the out-of-line
+    // COMDATs 0x00512210 / 0x00512260 / 0x005122B0 / 0x00512300 / 0x00512350 for the other sites) and FableWin.pdb's inline
+    // ?GetSpouseCreature@ / ?GetFatherCreature@ / ?GetMotherCreature@CThingAICreature@@QBEPAV1@XZ. Needs FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+    // and FABLE_RETAIL_CTHINGAICREATURE_SAVE (the members). No layout change.
+#ifndef FABLE_RETAIL_CTCWIFE_MARRY
+    void SetHomeBuilding(CThingBuilding* building) { HomeBuilding = CIntelligentPointer<CThingBuilding>(building); }
+    void SetWorkBuilding(CThingBuilding* building) { WorkBuilding = CIntelligentPointer<CThingBuilding>(building); }
+#endif
+    void SetFatherCreature(CThingAICreature* creature) { FatherCreature = CIntelligentPointer<CThingAICreature>(creature); }
+    void SetMotherCreature(CThingAICreature* creature) { MotherCreature = CIntelligentPointer<CThingAICreature>(creature); }
+    void SetSpouseCreature(CThingAICreature* creature) { SpouseCreature = CIntelligentPointer<CThingAICreature>(creature); }
+    CThingAICreature* GetFatherCreature() const { return FatherCreature.Get(); }
+    CThingAICreature* GetMotherCreature() const { return MotherCreature.Get(); }
+    CThingAICreature* GetSpouseCreature() const { return SpouseCreature.Get(); }
+#endif
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_SAVE
     // Retail opt-in (chunk 794, row 0x008304A0 CThingAICreature::Save): Ego_r.pdb / FableWin.pdb ?Save@CThingAICreature@@UAEXAAVCCharString@@@Z
     // (public virtual; it calls ?Save@CThingCreatureBase@@UAEXAAVCCharString@@@Z 0x00661A60 by name). The Ego_r.pdb members after

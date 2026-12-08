@@ -412483,6 +412483,13 @@ $catalog = @(
         TestSource = '00/e4/NScriptCVBanditTollScript_CheckForBanditTollPaid_00e4e800_test.cpp'
         PassPattern = '00e4e800_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00502e90'
+        Module = 'CWorldMap'
+        Source = '00/50/CWorldMap_PopulateRegionWithVillagers_00502e90.cpp'
+        TestSource = '00/50/CWorldMap_PopulateRegionWithVillagers_00502e90_test.cpp'
+        PassPattern = '00502e90_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
