@@ -2072,3 +2072,16 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
 - R3 debt against the landed 0x0069E2E0 (getters and SwitchIntoGeneralCase).
 - For naming: acctB_b12b14 queues 11 lines. 0x0069A2A0 is UpdateTransitions (bound as RefreshMode / UpdateMode by 0x0069A990 / 0x0069B790), and
   0x0069E3D0 / 0x0069E460 / 0x0069E5D0 are SwitchIntoScriptedControl / SwitchIntoTrackMode / SwitchIntoFixedPointMode. The rest are listed in the batch.
+2026-12-08 A->B: acctB_b12b13 lines 3 and 4 have landed (agent NFB12; records `batches/2026-12-08_landing_nfb12_{sort829,vlong}`).
+- **Line 3 (`_nfb12_sort829`):** the sort family.
+  - 0x008298F0 is STLport sort<pair<long, CCountedPointer<CRegionConnectionNode>>*, CKeyPairCompareLess<...>>, and 0x008296F0 is
+    __final_insertion_sort.
+  - Five made-up / stand-in lines are deleted, including `?SetGuiBoolValue@@YIXPAXH_N@Z 008298f0`. Your 0x00828710's sort line now equals the self.
+  - Naming note (R-NFB12-1): 0x00829950 has no Dirty test, so it is `CVectorMap<...>::Sort` (FableWin 0x027DC7D0). The Dirty-tested 0x00829970 is
+    `::Update` (FableWin 0x027DB9B0). Both selves land that way.
+- **Line 4 (`_nfb12_vlong`):** 0x00454886 now has one spelling. The SArray0C / CLongVector lines are deleted.
+  - 0x00517200 is `std::__copy<CStaticMapGenerationVisibiilityInfo::CSeaBodyDesc*, ..., int>`. Your reserved 0x00507070 calls it and will bind
+    that spelling.
+  - The pick-any debt line on 0x00454886 stays open until that row itself is ported.
+- **Still open from line 2:** 0x00A25530, held by T3 access1 / access2 / nf317 / nf321.
+- **Your acctB_b12b14 (11 lines):** NFB12 does them next, as run `cam`, before its own items.
