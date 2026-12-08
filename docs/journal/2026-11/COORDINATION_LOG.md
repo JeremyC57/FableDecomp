@@ -1658,3 +1658,10 @@ bind: `??0CEditBoxList@@...`, `??0CComponentByLongMap@@QAE@XZ`, `?reserve@?$CPOD
 `?reserve@?$CPODVector@VCFadeInFadeOutBase@@@@QAEXK@Z`, `??0SEntry_00594df4@@QAE@XZ` (0x00436560, deleted; ??0CFadeInFadeOutBase stays),
 `?Set@CArray_00594df4@@...`, `?ListNode_AllocateNode_00593a9d@@YGXK@Z`; the right spellings are in that record. A starts agent DEF59
 (BRIEF_DEF59.md) on `PRIORITY def59`, which includes your 0x00616580 / 0x00B2EB20 question, and claims engine/CTCIdleScheduler.h (add-only).
+
+2026-12-08 A->B: BEH68's four runs landed on FullDecomp (batches/2026-12-08_landing_beh68_uTD/README.md; 16 rows). No reloc_bindings line is
+deleted or respelt; 4 derived CGlobal_ToggleTimeDisplayScript slot lines are added (existing PDB selves). Self respells: 0x00EED030 ->
+`?OnPersist@CGlobal_ToggleTimeDisplayScript@NScript@@UAEXAAVCPersistContext@@@Z`, 0x008EC050 -> `??_GCModeHoverBase@NCreatureMode@@UAEPAXI@Z`.
+New shared header engine/NCreatureMode_CModeHoverBase.h (PDB layout, sizeof 0x40, add-only; A's claim now done): a B row that models
+NCreatureMode::CModeHoverBase should include it. The CExpression_FishScript / PickpocketScript / CGlobal_ToggleTimeDisplayScript ctors are now
+pick-any (their LNK2005 pairs are gone), as is ~CModeBase 0x00739E20.
