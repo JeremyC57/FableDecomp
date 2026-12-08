@@ -68039,7 +68039,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006bb2f0'
-        Module = 'CXMVPlaybackInfo'
+        Module = 'CGameTimeManager'
         Source = '00/6b/CXMVPlaybackInfo_CXMVPlaybackInfo_006bb2f0.cpp'
         TestSource = '00/6b/CXMVPlaybackInfo_CXMVPlaybackInfo_006bb2f0_test.cpp'
         PassPattern = 'OK_006bb2f0'

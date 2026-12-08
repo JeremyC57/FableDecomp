@@ -13256,14 +13256,12 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?remove@TList@@QAEXABQAVCTCBase@@@Z	006405b0	006404b0
 ?_M_insert_overflow@?$vector@VC2DBoxI@@@std@@QAEXPAVC2DBoxI@@ABV3@ABU__true_type@2@I_N@Z	00640670	00640560
 ?Method_0082b7c0@CBaseIntelligentPointer@@QAEPAVCBaseObject@@XZ	0082b7c0	00643e9a
-?DrawBox@@YIXPAVCEnginePrimitivePrepareInfo@@PAUCRetailHandleVector@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z	0048e0a2	00643eb2
 ?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	00438010	00644424
 ?find@@YI?AUCThingListIterator@@U1@0ABQAVCThing@@@Z	00655cdc	0064639c
 ??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@PAVCThing@@@Z	00655145	006463ff
 ??4?$CIntelligentPointer@VCThingPhysical@@@@QAEAAV0@ABV0@@Z	00655180	006463ff
 ?IS_THING_ALIVE@@YI_NPBV?$CIntelligentPointer@VCThingPhysical@@@@@Z	00655d04	006463ff
 ?IS_THING_ALIVE_RAW@@YI_NPBQAVCThing@@@Z	0040dce0	006463ff
-?DrawStatBox@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N44@Z	00645853	00646a46
 ?GFACoordToVCoord@@YIXABVC2DVector@@AAV1@@Z	009e21d0	00646a46
 ?push_back@CUpdateList@CMultiStatBar@NPlayerGui@@QAEXABVCStatUpdate@23@@Z	00655f36	00647457
 ??0CIntelligentPointer_CThingPhysical@@QAE@PAVCThing@@@Z	00655145	0064a450
@@ -13740,7 +13738,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCBonusItemDef@@@@@Z	007e1d30	007e1eb0
 ??$GetSubDef@VCWillResponseDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCWillResponseDef@@@@@Z	007e47d0	007e3c70
 ?GetSubDef_007e5820@CDefClassBase@@QAE_NAAV?$CDefPointer@VCBettingDef@@@@@Z	007e5820	007e50c0
-?DrawStatBoxWithText@@YIXABVCEnginePrimitivePrepareInfo@@AAUCHandleVector@@ABVC2DVector@@JABVCWideString@@JE_N@Z	00646a46	007e5680
 ?GetBetText@CTCBetting@@QAE?AVCWideString@@XZ	007e50c0	007e5680
 ?GetPlayersMoney@CTCBetting@@QAE?AVCWideString@@XZ	007e5570	007e5680
 ?GetSubDef@CDefClassBase@@QAE_NPAV?$CDefPointer@VCBettingDef@@@@@Z	007e5820	007e5680
@@ -35203,7 +35200,6 @@ __imp__GetCurrentDirectoryA@8	0143fd78	0099e260
 ?SetMorality@CTCHeroMorph@@QAEXM@Z	0071c000	0057c2e6
 ?DeleteData@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@SIXPAX@Z	005ecf50	005ed270
 ??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z	00487050	00645ce9
-?DrawStatBox@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAU?$CRetailVector@VCEnginePrimitiveHandle@@@@ABVC2DVector@@JABVCWideString@@JE_N44@Z	00645853	00645ce9
 ??0CParticleCreationParameters@@QAE@JABVCRightHandedSet@@@Z	006e25c0	006e13e0
 ?Reset@CCreationParametersPointer@@QAEXPAUCParticleCreationParameters@@@Z	006e2710	006e13e0
 ?SetPEmitter@CTCDParticleEmitter@@AAEXPAVCParticleEmitter@NParticleEngine@@@Z	006e1080	006e13e0
@@ -42056,3 +42052,5 @@ _fprintf	00bfedf4	00a15890
 ?DeleteData@?$CCountedPointer@VCProfileManager@@@@SIXPAX@Z	009a73b0	009a7510
 ?Reset@?$CCountedPointer@VCProfileManager@@@@QAEXPAVCProfileManager@@@Z	009a7510	009a6610
 ??1CParticleEmitterDatabase@NParticleEngine@@QAE@XZ	00aecb80	00aecca0
+?DrawStatBox@CStatBar@NPlayerGui@@KIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N44@Z	00645853	00646a46
+?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N@Z	00646a46	005ea400

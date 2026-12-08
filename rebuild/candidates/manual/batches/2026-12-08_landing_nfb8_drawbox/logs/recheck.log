@@ -1,0 +1,11 @@
+addr       parity           behav  name
+005ec990   WARN SHARED_HEADER_AVAILABLE C2DExtentsI (engine/C2DExtentsI.h)
+005ec990   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+005ec990   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005ec990   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005ec990   RELOCATION_MATCH PASS   DrawBox
+00643eb2   RELOCATION_MATCH PASS   DrawBox
+
+WINS: 2
+  005ec990 RELOCATION_MATCH CTCTavernGame::?DrawBox@CTCTavernGame@@IAEXABVCEnginePrimitivePrepareInfo@@@Z
+  00643eb2 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::?DrawBox@CDrawQuestInfo@NPlayerGui@@QAEXABVCEnginePrimitivePrepareInfo@@ABVC2DBoxF@@@Z

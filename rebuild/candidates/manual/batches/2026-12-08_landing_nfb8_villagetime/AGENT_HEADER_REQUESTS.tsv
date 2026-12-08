@@ -1,0 +1,2 @@
+header	need	rows	note
+engine/CPlayerGui.h	inline `const CFontBank& PeekFontBank() const` (FableWin.pdb ?PeekFontBank@CPlayerGui@@QBEABVCFontBank@@XZ, player_gui_draw_modules.obj, 0x02100D1F / 0x0183FE2D; inline in retail: `mov eax,[013B8790h] ; mov eax,[eax+138h]`, PFont +0x138 a CCountedPointer<CFontBank>, NFB7's header), add-only opt-in	00645ce9,00646a46	retires the local CGameUI / g_pGameUI view in both rows (DEBT.tsv); not in NFB8's header set

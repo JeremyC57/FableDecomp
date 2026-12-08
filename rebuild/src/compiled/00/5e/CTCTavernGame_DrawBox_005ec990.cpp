@@ -6,10 +6,13 @@
 // Callees: CDefClassBase::GetSubDef<CTavernGameDef> 0x005ED4A0 (landed as GetSubDef_005ed4a0) through the inline
 //          CTCTavernGame::GetDef (out-of-line copy 0x005EA000); vector<CEnginePrimitiveHandle>::resize(size_type) 0x00443F90;
 //          CDisplayManager::GetRenderTargetDimensions() 0x009BEDC0 on g_pDisplayDevice 0x013B8390; the nine-patch box
-//          drawer 0x0048E0A2 (`__fastcall`: info in ecx, handles in edx, box and layer on the stack; declared as the landed
-//          caller 0x00643EB2 spells it -- Ego_r.pdb names it CSubtitleRenderer::DrawBox(const
-//          CEnginePrimitivePrepareInfo&, vector<CEnginePrimitiveHandle>&, const C2DBoxF&, EEngine2DLayer)); the def's
-//          slot 1 on release.
+//          drawer 0x0048E0A2 CSubtitleRenderer::DrawBox (public static `__fastcall`: info in ecx, handles in edx, box and layer
+//          on the stack; engine/CSubtitleRenderer.h SUBTITLE_DRAW_TEXT_BOX_PASS30); the def's slot 1 on release.
+// Callee name (NFB8, 2026-12-08, acctB_b12b8): FableWin.pdb 0x01A652F6 + Ego_r.pdb name set 0x0049713F
+//          ?DrawBox@CSubtitleRenderer@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DBoxF@@W4EEngine2DLayer@@@Z
+//          (bound from B's landed 0x0048FAA0). Was declared as the made-up free ?DrawBox@@YIX...PAUCRetailHandleVector@@... over a
+//          local handle-vector stand-in; C2DVector / C2DBoxF are now the shared headers (TLX/TLY/BRX/BRY; the 4-float ctor
+//          FABLE_RETAIL_C2DBOXF) and the layer 0x47 is ENGINE_2D_LAYER_4 (EEngine2DLayer, both PDB enumerator sets).
 // Layout: retail CTCTavernGame::BoxHandles +0x50 (local model; engine/CTCTavernGame.h carries PDB offsets); retail
 //         CTavernGameDef sits 4 below the PDB after its PrizeScores vector: MainGameScoreBoxX +0x188, MainGameScoreBoxY
 //         +0x18c, MainGameScoreBoxWidthPC +0x194, MainGameScoreBoxHeight +0x198.
@@ -23,15 +26,17 @@ class CEnginePrimitiveHandle;
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
 #include "stlport/fable_containers.h"
 
-class C2DVector { public:
-    float X, Y;
-    C2DVector(float x, float y) : X(x), Y(y) {}
-};
-class C2DBoxF { public:
-    C2DVector TopLeft;
-    C2DVector BottomRight;
-    C2DBoxF(float left, float top, float right, float bottom) : TopLeft(left, top), BottomRight(right, bottom) {}
-};
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CSUBTITLERENDERER_DRAWPREPAREPRIMITIVES
+#define FABLE_RETAIL_CSUBTITLERENDERER_EMBEDDED
+#define FABLE_RETAIL_SUBTITLE_TEXT_DRAW_PASS29
+#define FABLE_RETAIL_SUBTITLE_DRAW_PREPARE_PASS30
+#define FABLE_RETAIL_SUBTITLE_DRAW_TEXT_BOX_PASS30
+#include "engine/C2DVector.h"
+#include "engine/C2DBoxF.h"
 class C2DExtentsI { public:
     long X, Y;
     C2DExtentsI() {}
@@ -43,14 +48,7 @@ extern CDisplayManager* GPDisplayManager;      // 0x013B8390
 
 // Name fix (NF189, 2026-11-20, q4755): the handle vector's resize 0x00443F90 is the shared STLport
 //   vector<CEnginePrimitiveHandle>::resize(size_type) (stlport/fable_containers.h, declared only by
-//   FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL); the header-less local CRetailHandleVector keeps its token (the box drawer
-//   0x0048E0A2 is declared with it, as the landed caller 0x00643EB2 spells it) and sits on that shared base.
-struct CRetailHandleVector : std::vector<CEnginePrimitiveHandle> {   // STLport vector<CEnginePrimitiveHandle> (12 bytes)
-};
-class CEnginePrimitivePrepareInfo;
-enum EEngine2DLayer { ENGINE_2D_LAYER_TAVERN_SCORE_BOX = 0x47 };
-void __fastcall DrawBox(CEnginePrimitivePrepareInfo* info, CRetailHandleVector* handles, const C2DBoxF& box,
-                        EEngine2DLayer layer);   // 0x0048E0A2
+//   FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL). NFB8: the local CRetailHandleVector token is gone; BoxHandles is that vector.
 
 // NF170 (q4278, 2026-11-20): the sub-def call 0x005ED4A0 is the shared CDefClassBase::GetSubDef<CTavernGameDef> template (Ego_r.pdb +
 //   FableWin.pdb ??$GetSubDef@VCTavernGameDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z; the callee pushes the literal
@@ -68,6 +66,8 @@ void __fastcall DrawBox(CEnginePrimitivePrepareInfo* info, CRetailHandleVector* 
 #include "fable_string.h"
 #include "engine/CTavernGameDef.h"
 #include "engine/CDefClassBase_GetSubDef.h"
+#include "engine/NUISystem_CManager.h"
+#include "engine/CSubtitleRenderer.h"
 
 class CThing { public:
     unsigned char  _pad_0x00[0x70];
@@ -78,7 +78,7 @@ class CTCTavernGame { public:
     virtual void v00();
     CThing*       ParentThing;                  // +0x04 (CTCBase)
     unsigned char _pad_0x08[0x48];
-    CRetailHandleVector BoxHandles;             // +0x50
+    std::vector<CEnginePrimitiveHandle> BoxHandles;   // +0x50
     void GetDef(CDefPointer<const CTavernGameDef>* out) { ParentThing->PDef->GetSubDef(out); }   // out of line 0x005EA000
     protected:
     void DrawBox(const CEnginePrimitivePrepareInfo& info);
@@ -91,9 +91,9 @@ void CTCTavernGame::DrawBox(const CEnginePrimitivePrepareInfo& info)
     GetDef(&def);
     BoxHandles.resize(9);
     C2DExtentsI size = GPDisplayManager->GetRenderTargetDimensions();
-    ::DrawBox(const_cast<CEnginePrimitivePrepareInfo*>(&info), &BoxHandles,
+    CSubtitleRenderer::DrawBox(info, BoxHandles,
               C2DBoxF(def->MainGameScoreBoxX * (float)size.Y, def->MainGameScoreBoxY * (float)size.Y,
                       (def->MainGameScoreBoxX + def->MainGameScoreBoxWidthPC) * size.X,
                       (def->MainGameScoreBoxY + def->MainGameScoreBoxHeight) * (float)size.Y),
-              ENGINE_2D_LAYER_TAVERN_SCORE_BOX);
+              ENGINE_2D_LAYER_4);
 }

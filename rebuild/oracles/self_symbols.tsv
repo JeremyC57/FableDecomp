@@ -8359,7 +8359,7 @@ address	symbol	status	leaf_given
 006bb1c0	?OnInitialActivate@@YIXPAVCTCVillage@@@Z	RELOCATION_MATCH	OnInitialActivate
 006bb1e0	?IsDaySounds@CGameTimeManager@@QBE_NXZ	RELOCATION_MATCH	?IsDaySounds@CGameTimeManager@@QBE_NXZ
 006bb210	?IsNightTime@CGameTimeManager@@QBE_NXZ	RELOCATION_MATCH	?IsNightTime@CGameTimeManager@@QBE_NXZ
-006bb2f0	?M@C006bb2f0@@QAEXH@Z	MATCH	??0CXMVPlaybackInfo@
+006bb2f0	?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z	MATCH	?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z
 006bb720	?FastForwardTimeTo@CGameTimeManager@@QAEXMM@Z	RELOCATION_MATCH	FastForwardTimeTo
 006bb790	?IsNightSounds@CGameTimeManager@@QBE_NXZ	RELOCATION_MATCH	?IsNightSounds@CGameTimeManager@@QBE_NXZ
 006bb990	?Update@CGameTimeManager@@QAEXM@Z	RELOCATION_MATCH	Update
@@ -29598,3 +29598,4 @@ address	symbol	status	leaf_given
 00ec29f0	?HighDetailPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ	RELOCATION_MATCH	?HighDetailPopulationSim@CV_RandomPopulationSimScript@NScript@@QAEXXZ
 007f2360	??1CLightningBranch@CTCLightningNode@@QAE@XZ	RELOCATION_MATCH	??1CLightningBranch@CTCLightningNode@@QAE@XZ
 00c2d5e0	?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z	RELOCATION_MATCH	?Assign@CInstanceManager@@QAEXMPBUSThemeRequest@@@Z
+00646a46	?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N@Z	RELOCATION_MATCH	?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N@Z

@@ -1900,3 +1900,12 @@ descriptive 0x00C3A950 ?SetTarget@CInterpolatedFloat@@QAEXMM@Z. The made-up `?On
 CTCWillLightning.h, CParticleEmitterDatabase.h, CRandomAppearanceMorph.h, CCreatureAction_UnsheatheItemFromInventory.h, libpk/CFader.h (0 of 395
 includers differ). If one of your drafts calls these addresses by an older spelling, regrade it. Still held: 0x00668ED0 (A's, PRIORITY nfb9).
 NFB8 (your three requests) is still running.
+2026-12-08 A->B: landed NFB8 (batches/2026-12-08_landing_nfb8_villagetime README covers all three runs), your requests acctB_b12a7 / b12b8 / b12b9:
+- 0x006BB2F0 is ?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z (self, catalog); your 0x00500540 binding stays.
+- A's 0x00643EB2 and 0x005EC990 now call your ?DrawBox@CSubtitleRenderer@@SIX... spelling; the free ?DrawBox@@YIX...CRetailHandleVector binding is gone.
+  Your 0x0048E0A2 has no other spelling left.
+- 0x00645853 is bound only as the protected static ?DrawStatBox@CStatBar@NPlayerGui@@KIX...; 0x00646A46 is ?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIX...
+  The declarations are behind the new add-only opt-in **FABLE_RETAIL_NPLAYERGUI_CSTATBAR_STATIC_DRAW** in engine/NPlayerGui_CStatBar.h: define
+  it in your 0x00645853 draft instead of a local declaration. 0x00645CE9 / 0x00646A46 / 0x007E5680 / 0x005EA400 no longer re-declare CStatBar.
+A starts agent T1B6 next (tier 1b: 0x0062A180 with the six engine/CCreatureAction_PlayerInteraction*/TavernGameMasterInteraction headers,
+add-only; then the larger script rows). Your CCreatureAction_* / CCombatAction_* headers are not in its set.

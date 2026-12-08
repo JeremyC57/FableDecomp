@@ -9667,7 +9667,7 @@ address	name	length	bytes
 005fa900	_global::SetMember_dword0x1a4_005fa900	13	8b4424048981a4010000c20400
 0066e73d	NHeroInformationScreens::CManager::Close	5	c6413400c3
 006b8300	_global::SetMemberConst_006b8300	5	c6417800c3
-006bb2f0	CXMVPlaybackInfo::CXMVPlaybackInfo	7	c6411800c20400
+006bb2f0	CGameTimeManager::SetAsUsingVillageTime	7	c6411800c20400
 006ced30	CTCWife::OnHeroReturnToRegion	5	c6411500c3
 00765d40	_global::SetMemberConst_00765d40	5	c6416400c3
 00787c07	CTCTrapBase::ManualActivate	5	c6415801c3

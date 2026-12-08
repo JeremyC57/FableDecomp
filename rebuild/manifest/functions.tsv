@@ -16694,7 +16694,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006bb1e0	IsDaySounds	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
 006bb210	IsNightTime	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
 006bb2c0	IsDay	CGameTimeManager	__thiscall	bool	1	CGameTimeManager *	1	yes	accepted									
-006bb2f0	CXMVPlaybackInfo	CXMVPlaybackInfo	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CXMVPlaybackInfo_CXMVPlaybackInfo_006bb2f0.cpp
+006bb2f0	SetAsUsingVillageTime	CGameTimeManager	__thiscall	undefined	1	CXMVPlaybackInfo *	0	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CXMVPlaybackInfo_CXMVPlaybackInfo_006bb2f0.cpp
 006bb300	GetTimeAs24HourClock	CGameTimeManager	unknown	undefined	0		0	yes	accepted									
 006bb390	Game_IsTimeOfDayInRange	`anonymousnamespace'	unknown	undefined	0		0	yes	accepted									
 006bb5b0	IsTimeBetween	CGameTimeManager	__thiscall	bool	4	CGameTimeManager *,float,float,float	1	yes	accepted									

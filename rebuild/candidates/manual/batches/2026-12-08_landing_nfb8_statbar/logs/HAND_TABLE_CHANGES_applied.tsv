@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	?DrawStatBoxWithText@CStatBar@NPlayerGui@@SIXABVCEnginePrimitivePrepareInfo@@AAV?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@ABVC2DVector@@JABVCWideString@@JE_N@Z	00646a46	005ea400	NF501 witness: leaf relocation of landed row 005ea400 (func, self; target agree_pdb)
