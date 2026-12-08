@@ -42024,3 +42024,9 @@ _HEIGHT_OFFSET	012777f0	00879070
 ?FillInTriStrip@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV2@_NAA_N@Z	00f3bdd0	00f3ea50
 ?FindBestStartVertex@CTriangleStripifier2@@AAEJABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@ABV?$CArray@V?$CArray@G@@@@@Z	00f3e120	00f3ea50
 ?GetMeshIslandSubsection@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@_N@@ABV?$CArray@V?$CArray@J@@@@AAV2@AAV?$CArray@J@@@Z	00f3d320	00f3ea50
+??0CCombatAction_StabThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0087fdf0	006aa720
+??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@AAVCThingCreatureBase@@AAVCThing@@PBV2@ABVC3DVector@@ABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	0087cdf0	006aa720
+??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@ABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z	0087cec0	006aa720
+?IsAvailableToPerformStealthAttack@CTCStealth@@QBE_NABVCThing@@@Z	00747790	006aa720
+?IsStabbableByHero@NCreatureMode@@YI_NABVCThing@@@Z	0085f070	006aa720
+?IsThingInTargetingRangeForTargetType@NPlayerTargeting@@YI_NABVCThing@@0K@Z	00802d10	006aa720

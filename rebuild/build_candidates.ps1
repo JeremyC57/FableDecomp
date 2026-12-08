@@ -411878,6 +411878,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
         PassPattern = '00f3ea50_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '006aa720'
+        Module = 'CThingPlayerCreature'
+        Source = '00/6a/CThingPlayerCreature_SetPlayerCreatureActionForMelee_006aa720.cpp'
+        TestSource = '00/6a/CThingPlayerCreature_SetPlayerCreatureActionForMelee_006aa720_test.cpp'
+        PassPattern = '006aa720_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

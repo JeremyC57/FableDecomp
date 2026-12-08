@@ -21,6 +21,16 @@ class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_InterruptableMidAttackAutoTurn : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEMIDATTACKAUTOTURN_CTORS
+    // Opt-in (B12A, row 0x006AA720 CThingPlayerCreature::SetPlayerCreatureActionForMelee: new 0x12C + calls 0x0087CDF0 / 0x0087CEC0): Ego_r.pdb
+    // 0x008408E0 ??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@AAVCThingCreatureBase@@AAVCThing@@PBV2@ABVC3DVector@@ABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z
+    // and 0x008409C0 ??0CCreatureAction_InterruptableMidAttackAutoTurn@@QAE@AAVCThingCreatureBase@@PBVCThing@@ABVC3DVector@@ABV?$CDefPointer@$$CBVCMeleeCombatAbilityDef@@@@@Z,
+    // out of line in retail. Declarations only.
+    CCreatureAction_InterruptableMidAttackAutoTurn(CThingCreatureBase& creature, CThing& target, const CThing* weapon, const C3DVector& direction,
+                                                   const CDefPointer<const CMeleeCombatAbilityDef>& ability);   // 0x0087CDF0
+    CCreatureAction_InterruptableMidAttackAutoTurn(CThingCreatureBase& creature, const CThing* weapon, const C3DVector& direction,
+                                                   const CDefPointer<const CMeleeCombatAbilityDef>& ability);   // 0x0087CEC0
+#endif
     virtual void PerformAction();                                         // slot 3 0x0087CD50 ?PerformAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
     virtual void FinishAction();                                          // slot 4 0x0087C770 ?FinishAction@CCreatureAction_InterruptableMidAttackAutoTurn@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0087E660 ?Clone@CCreatureAction_InterruptableMidAttackAutoTurn@@UBEPAVCCreatureActionBase@@XZ
@@ -50,7 +60,7 @@ public:
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(43, sizeof(CCreatureAction_InterruptableMidAttackAutoTurn) == 0x12c);
 #ifdef FABLE_RETAIL_INTERRUPTABLE_AUTOTURN_PASS30
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_InterruptableMidAttackAutoTurn, RequiredFacing) == 0x114);
+FABLE_STATIC_ASSERT_AT(53, offsetof(CCreatureAction_InterruptableMidAttackAutoTurn, RequiredFacing) == 0x114);
 #else
 FABLE_STATIC_ASSERT_AT(44, offsetof(CCreatureAction_InterruptableMidAttackAutoTurn, RequiredFacing_X) == 0x114);
 FABLE_STATIC_ASSERT_AT(45, offsetof(CCreatureAction_InterruptableMidAttackAutoTurn, RequiredFacing_Y) == 0x118);

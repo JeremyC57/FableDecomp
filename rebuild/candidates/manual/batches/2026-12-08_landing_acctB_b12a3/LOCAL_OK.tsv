@@ -1,0 +1,1 @@
+CCreatureAbilityDef	quarantined class (rebuild/include/engine/_quarantine/CCreatureAbilityDef.h); EXTRA_RULES 2026-11-20 advisor decision: a quarantined class is header-less for the local-model rule; landed rows model it the same way (0x0045933D, 0x0046280E, 0x00462827: class CCreatureAbilityDef : public CParentDefClassBase); Type at +0x3C asserted

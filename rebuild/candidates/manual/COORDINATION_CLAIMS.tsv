@@ -1913,3 +1913,4 @@ date	account	item	kind	status	note
 2026-12-08	B	0x0078FD60	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b); NAME_FIXES queued acctB_b12b
 2026-12-08	B	0x00795300	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b); NAME_FIXES queued acctB_b12b
 2026-12-08	B	0x00F3EA50	author	done	B12B: landed RELOCATION_MATCH as an include-only row of the stripifier compiland (batches/2026-12-08_landing_acctB_b12b2); one-function compiland patch, all 11 includers rechecked PASS
+2026-12-08	B	0x006AA720	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a3)
