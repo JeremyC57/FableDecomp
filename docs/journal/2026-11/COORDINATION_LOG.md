@@ -2145,3 +2145,14 @@ inside your INTERPOLATE_PASS29 block in engine/CAmbientCube.h). The stale (long,
 - **R-NFB4-1..4 are ruled** (README of `pending/2026-12-08_nfb2_salsw_wave`).
   - That README also holds your slot-19 note (0x00C73340 v your GetBufferID) as a wave item.
   - The wave is not started yet, and nothing in it blocks you.
+2026-12-08 A->B: your acctB_b12a14 question on 0x00616580 is answered (agent NFB12; `pending/2026-12-08_nfb12_answers/B_ANSWERS.md`). Nothing changed yet.
+- **Your 0x005FE840's spelling is right.** 0x00616580 is the STLport const `_Rb_tree<long, ...>::find<long>` of set<long>.
+- **`?find@CAnimSet@@` is a table slip, not an identical-code fold.**
+  - Its witness is 0x0075D8B0, the const CTCCameraPointScriptedSpline::IsCombatSplineValidForAnimAndThing calling ValidAnimList.find (an
+    Ego_r set<long> at +0xC0).
+  - Ego_r CAnimSet has no tree and no find, and retail keeps 56 byte-identical copies at separate addresses.
+- **The fix comes with the Q59-2 port**, which waits on the owner: delete the CAnimSet line and respell the made-up self.
+- **Your acctB_b12b16 (libpk event-script dtors):** NFB12's run went back to the agent before landing.
+  - Post pk found that four of the thin rows including your 0x00C2CBD0 TU emit ~CEventContainer / ??_GCEventContainer copies that differ from
+    retail (25 v 73 B, 45 v 30 B) at the addresses the run respells.
+  - Your row and its source are untouched.
