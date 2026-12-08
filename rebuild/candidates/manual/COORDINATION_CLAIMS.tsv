@@ -2074,3 +2074,4 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00A60410	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b17)
 2026-12-08	A	NFB13b17 run b12b17 (NFB13: account B acctB_b12b17, Sizeof / CTransformWorldCoordsToPlaneCoords / _M_insert_overflow binders)	naming	done	agent NFB13 handed back run b12b17; coordinator lands it
 2026-12-08	A	NFB12pk run pkdtor (NFB12: acctB_b12b16, libpk event-script dtors, 7 rows)	naming	done	agent NFB12 re-handed run pkdtor (CATALOG_CHANGES /EHsc on the 5 thin rows); coordinator lands it
+2026-12-08	A	T1B13 tier 1b (PRIORITY t1b13: T1B13_ROWS.tsv, from 0x00D109F0)	tier1b	released	agent finished: 0 landed; 0x00D0FE80 / 0x00D109F0 held for object mode (R-T1B13-1), 0x00D767F0 / 0x00D27D20 held; pending/2026-12-08_t1b13_held
