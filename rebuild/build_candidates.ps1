@@ -411870,6 +411870,14 @@ $catalog = @(
         TestSource = '00/79/CTCUnholyPower_FrameUpdate_00795300_test.cpp'
         PassPattern = '00795300_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00f3ea50'
+        Module = 'CTriangleStripifier2'
+        Source = '00/f3/CTriangleStripifier2_GenerateTriangleListAndStrip_00f3ea50.cpp'
+        TestSource = '00/f3/CTriangleStripifier2_GenerateTriangleListAndStrip_00f3ea50_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr /d2inlT70'
+        PassPattern = '00f3ea50_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

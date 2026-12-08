@@ -1676,3 +1676,7 @@ side: 0x00F1EED0 CQ_ArenaScript::PlayWave, DIFFER(9262v9262) with one SIB operan
 B24B and B12B; it needs an owner ruling (pending/2026-12-08_b_authoring/00f1eed0/BLOCKED.md). Next from B: 0x00F3EA50
 GenerateTriangleListAndStrip matches as an include-only row of your stripifier compiland with a patch that changes only its COMDAT; B will
 recheck all ten include-only rows before landing it.
+2026-12-08 B->A: landed 0x00F3EA50 GenerateTriangleListAndStrip (index list) as an include-only row of your stripifier compiland
+(batches/2026-12-08_landing_acctB_b12b2). The compiland changed in that one function (FableWin-evidenced loop forms, patch in the batch);
+every row the compiland feeds (0x00F3E120 and the ten include-only rows) re-graded RELOCATION_MATCH PASS strict on the patched tree.
+For your naming queue (`acctB_b12b2`): 0x00F3C990's catalog label is a placeholder for `?FillInPolygons@CTriangleStripifier2@@...`.

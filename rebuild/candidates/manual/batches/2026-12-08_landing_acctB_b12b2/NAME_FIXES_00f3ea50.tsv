@@ -1,0 +1,2 @@
+address	manifest_label	correct_symbol	sources
+00f3c990	CTriangleStripifier2_GenerateStrips_Part1 (manifest placeholder, unlanded)	?FillInPolygons@CTriangleStripifier2@@AAEXABV?$CArray@G@@ABV?$CArray@V?$CArray@J@@@@0ABV?$CArray@_N@@AAV?$CArray@J@@AAV2@_N@Z	Ego_r.pdb + FableWin.pdb name sets; called at the FillInPolygons site of 0x00F3EA50 (RELOCATION_MATCH), and FableWin 0x03325190 (the same function) calls FillInPolygons there

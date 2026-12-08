@@ -6,10 +6,10 @@
 // Flags: /Gr /d2inlT70
 // Retail: 0x00F3E120, 1411 bytes.
 // The whole original stripifier compiland (Codex next-50 rank 7). Its other members land as include-only rows of this file
-// (0x00F3B970, 0x00F3BA70, 0x00F3CF50, 0x00F3D200, 0x00F3D830, 0x00F3D980, 0x00F3F3A0, 0x00F3F5A0, 0x00F3F820, 0x00F3F890).
+// (0x00F3B970, 0x00F3BA70, 0x00F3CF50, 0x00F3D200, 0x00F3D830, 0x00F3D980, 0x00F3EA50, 0x00F3F3A0, 0x00F3F5A0, 0x00F3F820, 0x00F3F890).
 // Not yet: FillInTriStrip 0x00F3BDD0, GetMeshIslandSubsection 0x00F3D320 and BuildVertexAndPolyMaps 0x00F3E6B0 keep their own
-// sources (the bodies or header switches here grade DIFFER), and the index-list GenerateTriangleListAndStrip 0x00F3EA50 is
-// DIFFER(2379v2379) (parked in pending/2026-12-04_stripifier_tu).
+// sources (the bodies or header switches here grade DIFFER). The index-list GenerateTriangleListAndStrip 0x00F3EA50 matched
+// (B12B 2026-12-08): polys_done counts per polygon inside the poly_order loop, and the vertex_used loop re-reads poly_buffer[i].
 #define FABLE_RETAIL_CBASECLASSNONCOPYABLE_ORIGINAL_ASSIGNMENT_RESULT_PASS22
 #define FABLE_RETAIL_PASS22_SCOREBOARD_ORIGINAL_OVERFLOW_SCOPE
 #define FABLE_RETAIL_STLP_VECTOR
@@ -828,21 +828,22 @@ void CTriangleStripifier2::GenerateTriangleListAndStrip(CArray<unsigned short>& 
         for (unsigned long i = 0; i < section_strip.size(); ++i)
             strip.push_back(section_strip[i]);
         last_vertex = strip.back();
-        polys_done += poly_order.size();
         for (unsigned long p = 0; p < poly_order.size(); ++p) {
+            ++polys_done;
             poly_mask[sub_section_to_global_poly_map[poly_order[p]]] = false;
             poly_list.push_back(section_polys[p * 3]);
             poly_list.push_back(section_polys[p * 3 + 1]);
             poly_list.push_back(section_polys[p * 3 + 2]);
         }
-            }
-    long num_indices = num_polys * 3;
+    }
     CArray<bool> vertex_used;
-    for (long i = 0; i < num_indices; ++i) {
-        unsigned short vert = poly_buffer[i];
-        if (vert >= vertex_used.size())
-            vertex_used.resize(vert + 1, false);
-        if (!vertex_used[vert])
-            vertex_used[vert] = true;
+    long vertex_count = 0;
+    for (long i = 0; i < num_polys * 3; ++i) {
+        if (vertex_used.size() <= poly_buffer[i])
+            vertex_used.resize(poly_buffer[i] + 1, false);
+        if (!vertex_used[poly_buffer[i]]) {
+            vertex_used[poly_buffer[i]] = true;
+            ++vertex_count;
+        }
     }
 }
