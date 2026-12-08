@@ -1,0 +1,3 @@
+address	class	verdict	reason	headers
+009856c0	CAIStateGroup_OpinionReactionRoot	RELOCATION_MATCH	test PASS, strict headers + strict leaf	CTCHero.h (opt-in FABLE_RETAIL_CTCHERO_GETTITLE), CHeroTitleDef.h (REQUESTED opt-in FABLE_RETAIL_CHEROTITLEDEF_COMMENTTAGS, HEADER_REQUESTS.tsv)
+00985890	CAIStateGroup_OpinionReactionRoot	RELOCATION_MATCH	test PASS, strict headers + strict leaf	CTCHero.h (opt-in FABLE_RETAIL_CTCHERO_GETTITLE), CHeroTitleDef.h (REQUESTED opt-in FABLE_RETAIL_CHEROTITLEDEF_COMMENTTAGS, HEADER_REQUESTS.tsv)

@@ -9526,7 +9526,7 @@ line	tag	address	correct_symbol	status	other_spellings
 11774	land1120nf137	00964230	??$GetPBestThing@V?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABV?$CFilter_Bind2@VCThingFilter_ObjectHasProperty@@VCThingFilter_HasFreeActionPoint@@@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	closed	
 11775	land1120nf137	0093dc10	?IsStillRunnable@CAIStateGroup_MeleeCombatNearbyAttackWhenVeryClose@@MBE_N_N@Z	closed	
 11777	land1120nf137	012944d4	??_7CCreatureAction_ThrowShotObject@@6B@	closed	
-11778	landB1120b9	008185b0	??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x...@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABV...@JJ@Z	open	??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x
+11778	landB1120b9	008185b0	??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x...@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABV...@JJ@Z	open	??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x || ??$GetRootsNumerically@VCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x0a65de16@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCVeryRandomFunctionToFindThePointOnAnElipseThatIsClosestToAPoint@?A0x0a65de16@@JJ@Z
 11779	land1120nf139	009bedc0	?GetRenderTargetDimensions@CDisplayManager@@QAE?BVC2DExtentsI@@XZ	closed	
 11780	land1120nf139	0040f0e0	?ResetDimensions@CUIScreenUnitConverter@NUISystem@@SIXXZ	closed	
 11781	land1120nf139	013b876c	?BackBufferWidth@CUIScreenUnitConverter@NUISystem@@0MA	closed	
@@ -9754,7 +9754,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12093	land1120nf173	005b33f4	??0CAnimInit	open	??0CAnimInit@@QAE@EKJW4EAnimUpdateMode@@_NKJ@Z
 12095	land1120nf174	00e37660	??_GCV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
 12096	land1120nf174	00e37680	??1CV_ArcheryCompetitionScript@NScript@@UAE@XZ	closed	
-12097	land1120nf174	00ee8390	?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	no_binding	
+12097	land1120nf174	00ee8390	?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	closed	
 12098	land1120nf174	00e200b0	?WatchForTraderDead@CQR_EscortTraderScript@NScript@@QAEXVCScriptThing@@@Z	closed	
 12099	land1120nf174	009c8340	?BeginLoading@CDataBankTextEntry@NGameText@@ABEXKAAVCDataBank@2@@Z	closed	
 12100	land1120nf174	0054eac0	??1CViewport@NUISystem@@UAE@XZ	closed	
@@ -11244,3 +11244,6 @@ line	tag	address	correct_symbol	status	other_spellings
 14369	acctB_c298	00c29840	?_Ufill@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV34@IABV34@@Z	closed	
 14370	acctB_c298	00c28fa0	??$fill@PAVCHandleInfo@PKCHandleBasedMemoryPool@@V12@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@0ABV12@@Z	closed	
 14371	acctB_c298	00c29340	??$_Uninit_copy@PAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@YIPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV12@00AAV?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z	closed	
+14384	acctB_b12a4	00ee8390	?OakVale@CCS_OakValeRevisitedScript@NScript@@QAEXXZ	closed	
+14385	acctB_b12a4	0059d9ad	?ResetInventoryTradeItems@CTCInventoryTrade@@QAEXXZ	partial	?ResetTradeLists@CTCInventoryTrade@@QAEXXZ
+14386	acctB_b12b5	006b97e0	??0CFactionManager@@QAE@ABVCWorld@@@Z	closed	

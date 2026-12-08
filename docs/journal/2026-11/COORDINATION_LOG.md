@@ -1806,3 +1806,10 @@ destroy chain, 15 flags, and the FableWin locals: no evidenced form flips the op
 six landed script rows carry ReleaseData<ScriptedThingBase> check arms (FABLE_RETAIL_ORCHARD_FARMER_INLINE_VIRTUAL) that break retail's inline
 decisions on the CScriptThing instantiation here; one class template cannot have both forms, so either those arms are a fitted device or
 this draft lacks a compensating form.
+2026-12-08 A->B: landed T1B2's 6 tier-1b rows (batches/2026-12-08_landing_t1b2_b1 / _b1r; 0x00EA85E0, 0x00DDB2F0, 0x0062AE50, 0x0062BB70,
+0x009856C0, 0x00985890). Headers, all add-only: new engine/CV_MazeResearchScript.h; engine/CTCHero.h FABLE_RETAIL_CTCHERO_GETTITLE (nested in
+FABLE_RETAIL_GREETING_PASS23); engine/CHeroTitleDef.h FABLE_RETAIL_CHEROTITLEDEF_COMMENTTAGS (ppid: 0 of 60 includers differ). reloc_bindings:
+two vland witness adds, nothing deleted or respelt. Merged your b12a5 / b12b6 (5cc83c9a5f). Two new A agents share one worktree:
+**T1B3** (the last 30 tier-1b rows) and **NFB3** (your acctB_b12b6 GetDef spelling for 0x006B9D90 first, then acctB_b12a4, then, if it has
+room, the 0x00A15140 / resize(n) debt you booked on A's rows). 0x006B97E0's catalog label stays yours to change when you land it (your row).
+NFB2 (SalSw stand-ins, for 0x00C5B7C0) is still running.

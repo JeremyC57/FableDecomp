@@ -28,7 +28,16 @@ public:
     // Both original PDBs and native00683e83: signed title-group tag at +30.
     unsigned char _before_greet[0x30-0x25];
     long HeroTitleGreetToHeroTag;
+#ifdef FABLE_RETAIL_CHEROTITLEDEF_COMMENTTAGS
+    // Nested opt-in (agent T1B2 request, 2026-12-08, rows 0x009856C0 / 0x00985890 CAIStateGroup_OpinionReactionRoot::HeroTitle*IsRunnable):
+    // Ego_r.pdb CHeroTitleDef HeroTitleCommentAtHeroTag +0x34 / HeroTitleCommentToSelfTag +0x38 (struct_layouts_egor.tsv), read at
+    // 0x00985712 `mov eax,[ecx+34h]` / 0x009858E2 `mov eax,[ecx+38h]`. Same layout.
+    long HeroTitleCommentAtHeroTag;                          // +0x34
+    long HeroTitleCommentToSelfTag;                          // +0x38
+    unsigned char _after_greet[0x50-0x3c];
+#else
     unsigned char _after_greet[0x50-0x34];
+#endif
 #else
     unsigned char _members[0x2b];                            // +0x25 .. +0x4f (Ego_r.pdb members, not modelled)
 #endif

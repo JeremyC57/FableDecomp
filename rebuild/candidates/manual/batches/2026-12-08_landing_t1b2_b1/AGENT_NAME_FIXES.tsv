@@ -1,0 +1,3 @@
+address	wrong_landed_spelling	right_spelling	sources
+004379a0	?Run@T@@QAEXXZ (row-local struct T / Sub, made-up)	?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ	Ego_r.pdb 0x0044A680 + FableWin.pdb 0x01A80740 ?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ; the body forwards to [this+0x1E8] -> 0x00644526 = ?OnEventUnsheatheWeapon@CDrawTargetInfo@NPlayerGui@@QAEXXZ (Ego_r + FableWin, the same member name one level down); called on g_pGameUI (the CPlayerGui singleton) by 0x0062B8E0 EAControlledCreatureUnsheatheMeleeWeapon. Blocks 0x0062B8E0
+00d72160	??0CHTG_Audience	??0CHTG_Audience@CQ_HangingTreeGoodScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z	carried from T1B1 (queued PRIORITY beh70); still unapplied at this worktree's HEAD. Blocks 0x00D720E0

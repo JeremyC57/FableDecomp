@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00ea85e0   RELOCATION_MATCH PASS   UnLimboSword
+00ddb2f0   RELOCATION_MATCH PASS   WatchForHeroWinOrLose
+0062ae50   RELOCATION_MATCH PASS   EAControlledCreatureZTarget
+0062bb70   RELOCATION_MATCH PASS   EAControlledCreatureUnsheatheRangedWeapon
+
+WINS: 4
+  00ea85e0 RELOCATION_MATCH NScript::CV_MazeResearchScript::?UnLimboSword@CV_MazeResearchScript@NScript@@QAEXXZ
+  00ddb2f0 RELOCATION_MATCH NScript::CQ_PrisonRaceScript::?WatchForHeroWinOrLose@CQ_PrisonRaceScript@NScript@@QAEXXZ
+  0062ae50 RELOCATION_MATCH CWorld::?EAControlledCreatureZTarget@CWorld@@QAEXPBVCGameEvent@@@Z
+  0062bb70 RELOCATION_MATCH CWorld::?EAControlledCreatureUnsheatheRangedWeapon@CWorld@@QAEXPBVCGameEvent@@@Z
+
+LANDED 4 wins into src/compiled + tests + catalog + oracle
+  NScriptCVMazeResearchScript_UnLimboSword_00ea85e0
+  NScriptCQPrisonRaceScript_WatchForHeroWinOrLose_00ddb2f0
+  CWorld_EAControlledCreatureZTarget_0062ae50
+  CWorld_EAControlledCreatureUnsheatheRangedWeapon_0062bb70

@@ -1,0 +1,3 @@
+address	class	name	status	blocks	needed
+0062d190	CWorld	EAUseProjectileWeaponThirdPerson	HELD	callee ??0CCreatureAction_HeroRangedWeaponUseDummy@?A0x13af75c9@@ (0x0062E9B0) lives in another TU anonymous namespace; a row cannot name or bind it	ruling: object-mode landing or an approved reloc_bindings spelling for an anonymous-namespace symbol
+0062b8e0	CWorld	EAControlledCreatureUnsheatheMeleeWeapon	HELD	callee 0x004379A0 lands as ?Run@T@@QAEXXZ; right name ?OnEventUnsheatheWeapon@CPlayerGui@@QAEXXZ (NAME_FIXES); body also carries a /GS cookie	coordinator respell of 0x004379A0 + confirmation the row may compile /GS

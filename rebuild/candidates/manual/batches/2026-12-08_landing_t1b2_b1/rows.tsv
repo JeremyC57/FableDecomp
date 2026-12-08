@@ -1,0 +1,5 @@
+address	module	name	length
+00ea85e0	NScript::CV_MazeResearchScript	UnLimboSword	175
+00ddb2f0	NScript::CQ_PrisonRaceScript	WatchForHeroWinOrLose	347
+0062ae50	CWorld	EAControlledCreatureZTarget	430
+0062bb70	CWorld	EAControlledCreatureUnsheatheRangedWeapon	519

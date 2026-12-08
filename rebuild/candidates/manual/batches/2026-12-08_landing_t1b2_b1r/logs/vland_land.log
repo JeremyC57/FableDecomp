@@ -1,0 +1,11 @@
+addr       parity           behav  name
+009856c0   RELOCATION_MATCH PASS   HeroTitleAtHeroIsRunnable
+00985890   RELOCATION_MATCH PASS   HeroTitleToSelfIsRunnable
+
+WINS: 2
+  009856c0 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?HeroTitleAtHeroIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+  00985890 RELOCATION_MATCH CAIStateGroup_OpinionReactionRoot::?HeroTitleToSelfIsRunnable@CAIStateGroup_OpinionReactionRoot@@AAE_NXZ
+
+LANDED 2 wins into src/compiled + tests + catalog + oracle
+  CAIStateGroupOpinionReactionRoot_HeroTitleAtHeroIsRunnable_009856c0
+  CAIStateGroupOpinionReactionRoot_HeroTitleToSelfIsRunnable_00985890

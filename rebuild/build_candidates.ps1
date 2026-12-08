@@ -412201,6 +412201,48 @@ $catalog = @(
         PassPattern = '00816410_TEST PASS'
     }
     [pscustomobject]@{
+        Address = '00ea85e0'
+        Module = 'NScript::CV_MazeResearchScript'
+        Source = '00/ea/NScriptCVMazeResearchScript_UnLimboSword_00ea85e0.cpp'
+        TestSource = '00/ea/NScriptCVMazeResearchScript_UnLimboSword_00ea85e0_test.cpp'
+        PassPattern = '00ea85e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ddb2f0'
+        Module = 'NScript::CQ_PrisonRaceScript'
+        Source = '00/dd/NScriptCQPrisonRaceScript_WatchForHeroWinOrLose_00ddb2f0.cpp'
+        TestSource = '00/dd/NScriptCQPrisonRaceScript_WatchForHeroWinOrLose_00ddb2f0_test.cpp'
+        PassPattern = '00ddb2f0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062ae50'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureZTarget_0062ae50.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureZTarget_0062ae50_test.cpp'
+        PassPattern = '0062ae50_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0062bb70'
+        Module = 'CWorld'
+        Source = '00/62/CWorld_EAControlledCreatureUnsheatheRangedWeapon_0062bb70.cpp'
+        TestSource = '00/62/CWorld_EAControlledCreatureUnsheatheRangedWeapon_0062bb70_test.cpp'
+        PassPattern = '0062bb70_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009856c0'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_HeroTitleAtHeroIsRunnable_009856c0.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_HeroTitleAtHeroIsRunnable_009856c0_test.cpp'
+        PassPattern = '009856c0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00985890'
+        Module = 'CAIStateGroup_OpinionReactionRoot'
+        Source = '00/98/CAIStateGroupOpinionReactionRoot_HeroTitleToSelfIsRunnable_00985890.cpp'
+        TestSource = '00/98/CAIStateGroupOpinionReactionRoot_HeroTitleToSelfIsRunnable_00985890_test.cpp'
+        PassPattern = '00985890_TEST PASS'
+    }
+    [pscustomobject]@{
         Address = '00d6d080'
         Module = 'NScript::CQ_HangingTreeEvilScript'
         Source = '00/d6/NScriptCQHangingTreeEvilScript_Introduction_00d6d080.cpp'

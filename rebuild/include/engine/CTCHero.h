@@ -17,6 +17,9 @@
 #ifdef FABLE_RETAIL_CTCHERO_TUTORIAL
 #include "engine/fable_nscript_forward.h"
 #endif
+#ifdef FABLE_RETAIL_CTCHERO_GETTITLE
+enum EHeroTitle;                                                         // MS forward enum (the row defines the enumerators it uses)
+#endif
 class CTCHero : public CTCBase {
 #ifdef FABLE_RETAIL_CDRAWABILITYBUTTONS_TEST_CTORS_PASS27
 public:
@@ -49,8 +52,20 @@ public:
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_HERO; }
     bool HasHeroTitleSubDef() const { return !PHeroTitleSubDef.IsNull(); }
     const CHeroTitleDef& PeekHeroTitleSubDef() const { return *PHeroTitleSubDef; }
+#ifdef FABLE_RETAIL_CTCHERO_GETTITLE
+    // Nested opt-in (agent T1B2, 2026-12-08, rows 0x009856C0 / 0x00985890 CAIStateGroup_OpinionReactionRoot::HeroTitle*IsRunnable; with
+    // FABLE_RETAIL_GREETING_PASS23): Ego_r.pdb + FableWin.pdb ?GetTitle@CTCHero@@QBE?AW4EHeroTitle@@XZ, inline in retail (0x009856D0
+    // `mov ecx,[eax+10h] ; test ecx,ecx`), over Ego_r.pdb Title +0x10 (EHeroTitle) and HeroTitleObjectDef +0x14 split out of the opaque
+    // bytes before PHeroTitleSubDef. Same layout.
+    EHeroTitle GetTitle() const { return Title; }
+private:
+    unsigned char _before_title[0x10-sizeof(CTCBase)];
+    EHeroTitle Title;                                                    // +0x10
+    long HeroTitleObjectDef;                                             // +0x14
+#else
 private:
     unsigned char _before_title[0x18-sizeof(CTCBase)];
+#endif
     CDefPointer<const CHeroTitleDef> PHeroTitleSubDef;
     unsigned char _after_title[0x38-0x1c];
 public:
