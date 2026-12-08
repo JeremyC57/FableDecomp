@@ -2060,3 +2060,5 @@ date	account	item	kind	status	note
 2026-12-08	A	T1B13 tier 1b (PRIORITY t1b13: T1B13_ROWS.tsv, from 0x00D109F0)	tier1b	claimed	agent T1B13 in wt_T1B2 / agentT1B13 (brief pending/2026-12-06_alloc_factories/BRIEF_T1B13.md)
 2026-12-08	B	0x00D07E50	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a15)
 2026-12-08	B	0x00D07D20	port	done	ported onto the HOSTAGE_FACTORY opt-in with 0x00D07E50, regrade RELOCATION_MATCH PASS
+2026-12-08	A	NFB12pk run pkdtor (NFB12: acctB_b12b16, libpk event-script dtors, 7 rows)	naming	done	agent NFB12 handed back run pkdtor; coordinator lands it
+2026-12-08	A	NFB12pk run pkdtor (NFB12: acctB_b12b16, libpk event-script dtors, 7 rows)	naming	claimed	reverted before commit: post pk NF532-4, the thin rows 0x00C2C700 / 0x00C2CD90 / 0x00C147D0 / 0x00C2D0A0 emit a 25 B ~CEventContainer and 45 B ??_GCEventContainer (retail 73 / 30, at 0x00C2D030 / 0x00C2D080); back to the agent
