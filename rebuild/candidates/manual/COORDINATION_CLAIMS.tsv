@@ -2015,3 +2015,4 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00970DF0	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b13)
 2026-12-08	B	0x00828710	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b13)
 2026-12-08	A	NFB11ambcube run ambcube (NFB11: B acctB_b12b11 line 3, 0x00C36430 binding of B's 0x00C461E0)	naming	done	agent NFB11 handed back run ambcube; coordinator lands it (R-NFB11-1: class stays)
+2026-12-08	A	NFB11tree run tree6140 (NFB11: PRIORITY nfb11, 0x00AD6140 tree operator= self, 0x00AD7050 port)	naming	done	agent NFB11 handed back run tree6140; coordinator lands it

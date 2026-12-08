@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00ad6140   RELOCATION_MATCH PASS   operator=
+00ad7050   WARN RELOC_CONFLICT: ??4?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEAAV01@ABV01@@Z -> 00ad3720 here, 00512ce0 in landed 00517060
+00ad7050   RELOCATION_MATCH PASS   operator=
+
+WINS: 2
+  00ad6140 RELOCATION_MATCH std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>::??4?$_Rb_tree@KU?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@U?$_Select1st@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@2@@std@@QAEAAV01@ABV01@@Z
+  00ad7050 RELOCATION_MATCH QuadricOptimiserInternals::COptimisedVertex::??4COptimisedVertex@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z

@@ -39816,7 +39816,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ad5ed0	DeleteData	CCountedPointer<QuadricOptimiserInternals::CVertexPairContraction>	__thiscall	void	1	CEngineWaterRenderer *	1	yes	accepted									
 00ad5f00	~CRetailTree_erase00ad3fb0	CRetailTree_erase00ad3fb0	unknown	undefined	0		0	yes	accepted									
 00ad5f80	InsertGrow_00ad5f80	STL::Vector16_string16	unknown	undefined	0		0	yes	accepted									
-00ad6140	operator=	std::map<unsigned long, QuadricOptimiserInternals::CContractionReference, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>	unknown	undefined	0		0	yes	accepted									
+00ad6140	operator=	std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>	unknown	undefined	0		0	yes	accepted									
 00ad62b0	_Construct	std	__fastcall	void	3	allocator<QuadricOptimiserInternals::CUniqueVertex> *,CUniqueVertex *,CUniqueVertex *	1	yes	accepted									
 00ad62e0	__uninitialized_fill_n	std	__thiscall	char *	4	vector<char,std::allocator<char>_> *,char *,uint,char *	1	yes	accepted									
 00ad6360	CopyBackward_SFlaggedTreePair1C_00ad6360	_global	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									

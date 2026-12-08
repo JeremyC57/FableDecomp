@@ -3908,7 +3908,6 @@ T3	-	Tree	5	11		0042fe07 005bac73 005bac98 00bf67f0 00bf6d50
 T3	-	copy	5	10		00a0eb40 00a39460 00a557e0 00a74840 00a759e0
 T3	-	copy_backward	5	10		00497460 00758c50 0081ba10 00c13d40 00c13d70
 T3	-	find_if	5	12		005c08d3 005c13e3 0065f943 0082c720 009465e0
-T3	-	CAmbientCube	4	8	engine/CAmbientCube.h	00c458d0 00c45940 00c45f30 00c461e0
 T3	-	CAudioPlatform	4	11		00c4d070 00c4d1f0 00c4d520 00c4d5f0
 T3	-	CBankFile_Retail	4	7		009cc300 009cc450 009d0ef0 009d0fc0
 T3	-	CBasePin	4	9	engine/CBasePin.h	00ca53c0 00ca53f0 00ca7c80 00cac070
@@ -3937,6 +3936,7 @@ T3	-	AdjustHeap	3	8		006b9f10 00a6fa20 00cb9fa0
 T3	-	CAIBrain	3	6	engine/CAIBrain.h	0088ba40 00c628a0 00c628d0
 T3	-	CActionTalkBase	3	4		01380c34 013bad00 013bad18
 T3	-	CActivationReceptor_00c38b20	3	6		00c38b10 00c38b20 00c39130
+T3	-	CAmbientCube	3	7	engine/CAmbientCube.h	00c458d0 00c45940 00c45f30
 T3	-	CAmbientSource	3	5		00c47050 00c470e0 00c47300
 T3	-	CAudioSystem	3	7		00c3d090 00c3d610 00c3dde0
 T3	-	CCodaContext	3	6	engine/CCodaContext.h	00c3da60 00c3db80 00c3dfd0
