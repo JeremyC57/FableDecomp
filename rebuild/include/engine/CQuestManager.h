@@ -167,6 +167,12 @@ public:
     bool ActivateFeatCard(CThing* pquest_card);                         // 0x004B1590
     bool ActivateQuestCard(CThing* pquest_card, bool load_res);         // 0x004B4AA0
 #endif
+#ifdef FABLE_RETAIL_CQUESTMANAGER_RESETPOSITIONOFALLQUESTCARDS
+    // Opt-in (B12B run 12, row 0x00524290 CThingManager::SaveGameState): Ego_r.pdb / FableWin.pdb ?ResetPositionOfAllQuestCards@CQuestManager@@QAEXXZ
+    // (FableWin 0x01C5E710), out of line in retail at 0x004AFCA0 (`mov ecx,[0x013B89FC] ; call`, 0x0052436F). Declaration only.
+public:
+    void ResetPositionOfAllQuestCards();                                // 0x004AFCA0
+#endif
 #ifdef FABLE_RETAIL_CQUESTMANAGER_LOADGAMESTATE_CONTEXT
     // Opt-in (chunk 2052, row 0x004A21F0): Ego_r.pdb ?LoadGameState@CQuestManager@@QAEXAAVCPersistContext@@@Z (0x004B6380) and
     // ?DeactivateAllQuests@CQuestManager@@QAEXXZ (0x004B4450), out of line. Declarations only.

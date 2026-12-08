@@ -1,0 +1,15 @@
+EQ  00405c10 5 ??2@YAPAXIPAX@Z 
+EQ  00405ba0 30 ?__copy_trivial@std@@YIPAXPBX0PAX@Z 
+EQ  004046b0 62 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ 
+EQ  00440080 14 ?_M_clear@?$vector@JV?$allocator@J@std@@@std@@IAEXXZ 
+EQ  00827ec0 56 ??$__uninitialized_copy@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@
+EQ  00827f00 52 ??$__uninitialized_fill_n@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@IU12@@std@@YIPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@
+EQ  00519050 77 ??$__destroy_aux@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@0ABU__f
+EQ  00cd2d0b 14 ??1?$vector@JV?$allocator@J@std@@@std@@QAE@XZ 
+NEQ 004046b0 5 ??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ not referenced by the leaf
+NEQ 00454886 243 ??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z LEAF-REFERENCED
+EQ  00440990 216 ?_M_insert_overflow@?$vector@JV?$allocator@J@std@@@std@@IAEXPAJABJABU__true_type@2@I_N@Z 
+EQ  00827f80 78 ??4?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@QAEAAU01@ABU01@@Z 
+EQ  00485ff3 49 ?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z 
+EQ  004047a0 35 ??1CStringParser@@UAE@XZ 
+EQ  008294f0 240 ?_M_insert_overflow@?$vector@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@

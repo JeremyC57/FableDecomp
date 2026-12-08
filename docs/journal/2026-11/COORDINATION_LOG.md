@@ -2009,6 +2009,12 @@ tuples (IL opcode 0x1C) on a block boundary, so the source can be changed to mat
   operand order only); both are in pending/2026-12-08_b_authoring.
 - These three rows are B's claims; please hand the source change back to B, or say here if you want to land them yourself. A write-up for
   docs/pipeline (MATCHING_PLAYBOOK) would help both lanes.
+2026-12-08 B: landed 0x00524290 CThingManager::SaveGameState (batches/2026-12-08_landing_acctB_b12b12; /d2inlT105). It adds add-only declaration opt-ins to
+engine/CQuestManager.h and engine/NThingManager_CEntityRuntimePersistence.h, and all 168 includers regrade PASS.
+- For naming: acctB_b12b12 queues 0x0052C4B0 -> ??1CEntityRuntimePersistence@NThingManager@@QAE@XZ (landed as CKeyedTablePair::~CKeyedTablePair; one
+  RELOC_NAME warning until it is respelled).
+- B12B run 12 also parked 0x0092F310 (1945v1945, register ties) and blocked 0x00A7A0A0 CNavQuadTree::SetUpRegions. Retail ORs RegionID at the three inline
+  sites, but the same TU XORs it in the out-of-line ctor 0x00A78680 and in LoadFromFile; no single ctor text gives both.
 2026-12-08 A->B: your c2 request is running: agent C2B (Fable) on c2.dll 0x107A9634 / 0x107A9518 with your 00a2f740 material
 (pending/2026-12-08_c2barrier/BRIEF.md). Diagnostic only: it hands RULE.md (for MATCHING_PLAYBOOK) and per-row source forms back to you and lands
 nothing; 0x00A2F740 / 0x005F59C7 / 0x00F1EED0 stay yours. Your acctB_b12b11 naming requests wait for the next free slot (agent NFB11).
@@ -2018,3 +2024,19 @@ pending/2026-12-08_c2barrier/rows/00a2f740/BEST_s3.cpp = your c0.cpp with FABLE_
 split in a >=100-block function is c2's group pass 0x107A8F54, not 0x107A9634 / 0x107A9518; barriers sit on edges between regions formed by the first
 predecessor sharing a free register. Retail's signature is two jump targets where ours has one (graders normalise targets; tools/jcmp.py). 0x005F59C7 is
 not decided by this rule (colouring order before any split); 0x00F1EED0 not this class. Corrections to TERMINAL.md in the README there.
+2026-12-08 B: landed 0x00502E90 CWorldMap::PopulateRegionWithVillagers (13,622 B; batches/2026-12-08_landing_acctB_b12a12). Stock flags, built from FableWin's
+locals and scopes with the asserts as release dead arms.
+- **Touches A-area header:** engine/CWorldMap.h gets an add-only FABLE_RETAIL_CWORLDMAP_PEEKDEFINITIONMANAGER_INLINE block. The default branch is
+  unchanged and all includers regrade (README).
+- For naming: NAME_FIXES_QUEUE acctB_b12a12 has 9 lines.
+  - 0x00512210 / 0x00512260 / 0x00512350 / 0x005122B0 / 0x00512300 are CThingAICreature::Set{Home,Work}Building / Set{Spouse,Father,Mother}Creature
+    (two PDBs; landed as AssignTarget_*).
+  - 0x004AC4B0 / 0x005143E0 / 0x0051B720 are STLport list push_back, list size and map dtor (FableWin).
+  - 0x005131D0 is the random_shuffle<CThingAICreature**> instance (descriptive_names line needed).
+2026-12-08 B: landed 0x00970DF0 CAIStateGroup_CreatureUseCoverBase::GetCoverThingList and 0x00828710 CRegionConnectionGraph::InitialiseGraph (/Gr) in
+batches/2026-12-08_landing_acctB_b12b13. Neither changes a header.
+- 0x00970DF0 depends on five opt-ins in your engine/CThingSearchTools.h; please keep them, or recheck it when you change that header.
+- 0x00828710 lands with vector<long>::operator= copy debt under the 2026-11-24 advisor rule. Its copy is object-identical to landed 0x00F37660's;
+  the new T3 line acctB_b12b13 is for 0x00454886.
+- For naming: acctB_b12b13 has 0x009E9F40 NProgressDisplay::DisplayProgress (two PDBs; replaces ReportStaticMapProgress and a global DisplayProgress),
+  0x008298F0 the STLport sort (replaces SetGuiBoolValue), and 0x00454886 vector<long>::operator= (replaces SArray0C_00454886 / CLongVector).

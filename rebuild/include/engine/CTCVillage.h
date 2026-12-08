@@ -68,6 +68,13 @@ public:long GetFrameBribeEnds()const{return FrameBribeEnds;}
 #ifdef FABLE_RETAIL_HORN_TASKS
 private:void UpdateHornTasks();void RemoveThingFromAllTasks(const CThing&);
 #endif
+#ifdef FABLE_RETAIL_CTCVILLAGE_GAYVILLAGERS
+public:
+    // Retail opt-in (chunk 879, row 0x00502E90; re-based by agent wfE10): Ego_r.pdb ?GetNumberOfGayVillagers@CTCVillage@@QBEJXZ,
+    // out of line in retail at 0x00658F41 (call 0x00505091). Declaration only.
+    long GetNumberOfGayVillagers() const;                    // 0x00658F41
+private:
+#endif
 public:
 #ifdef FABLE_RETAIL_SECURITY_SWEEP_LIFETIMES_PASS23
     // Both original CTCVillage TPI records: public CThing& ctor and virtual dtor.
@@ -187,6 +194,12 @@ public:
     // const iterator's copy is trivial, so the arguments are plain pushes; the non-const iterator's user copy constructor builds them
     // in their stack slots). No layout change.
     const std::list<CIntelligentPointer<CThingAICreature> >& PeekVillagePeople() const { return VillagePeople; }
+#endif
+#ifdef FABLE_RETAIL_CTCVILLAGE_PEEKVILLAGEBUILDINGS
+    // Retail opt-in (B12A run 11, row 0x00502E90 CWorldMap::PopulateRegionWithVillagers): FableWin.pdb
+    // ?PeekVillageBuildings@CTCVillage@@QBEABV?$list@V?$CIntelligentPointer@VCThingBuilding@@@@...@std@@XZ (FableWin 0x01C9F6F0; the
+    // row's buildings loop takes begin() / end() of it into const_iterators, FableWin +0xB19 / +0xB36). Inline; no layout change.
+    const std::list<CIntelligentPointer<CThingBuilding> >& PeekVillageBuildings() const { return VillageBuildings; }
 #endif
 #ifdef FABLE_RETAIL_CTCVILLAGE_BRIBE
     // Retail opt-in (chunk 795, row 0x0092FAB0): Ego_r.pdb ?GetCostToBribe@CTCVillage@@QAEJXZ, out of line in retail (0x006588CF:

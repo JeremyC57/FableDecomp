@@ -4,7 +4,14 @@
 #include "engine/CIntelligentPointer.h"
 class CTCVillage; class CThingBuilding; class CThingAICreature;
 class CTCDummyVillager : public CTCBase {
+#ifdef FABLE_RETAIL_CTCDUMMYVILLAGER_STAT_INLINE
+// B12A run 12 (row 0x00502E90 CWorldMap::PopulateRegionWithVillagers): the body is inline in the class. FableWin.pdb emits the
+// ?StatGetInterfaceType@CTCDummyVillager@@SI?AW4ETCInterfaceType@@XZ COMDAT inside debug\world_map.obj (0x01CCD970, the caller's
+// module), the mark of an inline member, and retail folds the constant 0xD6 into the GetTC<CTCDummyVillager> lookups (0x00505CA0).
+public: static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_DUMMY_VILLAGER; }
+#else
 public: static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType();
+#endif
 public: virtual ETCInterfaceType GetInterfaceType() const;
 public: static CTCBase* FABLE_FASTCALL Alloc(CThing&);
 public: static CCharString FABLE_FASTCALL StatGetClassTypeName();

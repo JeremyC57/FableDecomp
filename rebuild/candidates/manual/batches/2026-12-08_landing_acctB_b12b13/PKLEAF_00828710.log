@@ -1,0 +1,6 @@
+EQ  0x828cd0 145 ??$__copy@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@PAU12@H@std@@YIPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@PAU1
+EQ  0x519050 77 ??$__destroy_aux@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@0AB
+EQ  0x4046b0 62 ??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+NEQ 0x454886 243 ??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z
+EQ  0x829160 34 ?DeleteData@?$CCountedPointer@VCRegionConnectionNode@@@@SIXPAX@Z
+EQ  0x8294f0 240 ?_M_insert_overflow@?$vector@U?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@V?$allocator@U?$pair@JV?$CCountedPointer@VCRegionConnectionNo
