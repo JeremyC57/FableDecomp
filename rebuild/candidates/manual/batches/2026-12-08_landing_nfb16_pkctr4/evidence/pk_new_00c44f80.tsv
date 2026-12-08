@@ -1,0 +1,15 @@
+# leaf ??1CAmbientEmitter@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CRoot_00c44f80@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerA_00c44f80@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L585
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerA_00c44f80@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??1CContainerB_00c44f80@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L602
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$??1CContainerB_00c44f80@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L615
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L616
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L617
+NOADDR	NOADDR	-	-	static	14	-	n	n	$L618
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L620
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L631
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CAmbientEmitter@@QAE@XZ

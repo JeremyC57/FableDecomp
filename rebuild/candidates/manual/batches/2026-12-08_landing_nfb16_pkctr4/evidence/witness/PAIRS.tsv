@@ -1,0 +1,110 @@
+witness	off	kind	symbol	target	table	self_check	sym_kind	target_status	target_self	source	vftable_slot
+00c37130	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c37130	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c37130	48	DISP32	??1CVar_00c37050@@QAE@XZ	00c463a0	other_witness	other_spelling	func	split_unknown	?ReleaseMember_00c463a0@CClass_00c463a0@@QAEXXZ	leaf	-
+00c37130	54	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+00c37130	88	dir32	??_7CContainer_00c37130@@6B@	012b51f0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c37130	104	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c37130	114	dir32	??_7CRoot_00c37130@@6B@	012b1ab0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c37130	123	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c37470	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c37470	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c37470	31	dir32	??_7CVtable_012b51f0@@6B@	012b51f0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c37470	47	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c37470	57	dir32	??_7CBase_012b1ab0@@6B@	012b1ab0	other_witness	no_self	vftable	split_unknown		leaf	-
+00c37470	65	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c37da0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c37da0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c37da0	34	dir32	??_7CTCActivationTrigger_00c37da0@@6B@	012b5370	same_witness	no_self	vftable	split_unknown		leaf	-
+00c37da0	71	DISP32	?ReleasePredicate@CTCActivationTrigger_00c37da0@@QAEXPAX@Z	00c37b90	same_witness	other_spelling	func	split_unknown	?DestroyEntry@CEntryHost_00c37b90@@QAEXPAX@Z	leaf	-
+00c37da0	143	dir32	??_7CContainer_00c37da0@@6B@	012b5328	same_witness	no_self	vftable	split_unknown		leaf	-
+00c37da0	156	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c37da0	165	dir32	??_7CContainerRoot_00c37da0@@6B@	012b1ab0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c37da0	178	DISP32	??1CMember_00c37da0@@QAE@XZ	00c38350	same_witness	other_spelling	func	split_unknown	?M@C00c38350@@QAEXXZ	leaf	-
+00c37da0	191	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c382b0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c382b0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c382b0	31	dir32	??_7CVtable_012b5328@@6B@	012b5328	other_witness	no_self	vftable	split_unknown		leaf	-
+00c382b0	47	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c382b0	57	dir32	??_7CBase_012b1ab0@@6B@	012b1ab0	other_witness	no_self	vftable	split_unknown		leaf	-
+00c382b0	65	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3ac40	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3ac40	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3ac40	59	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+00c3ac40	81	dir32	??_7CContainer_00c3ac40@@6B@	012b5578	same_witness	no_self	vftable	split_unknown		leaf	-
+00c3ac40	97	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c3ac40	107	dir32	??_7CContainerBase_00c3ac40@@6B@	012b1ab0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c3ac40	116	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3b040	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3b040	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3b040	31	dir32	??_7CVtable_012b5578@@6B@	012b5578	other_witness	no_self	vftable	split_unknown		leaf	-
+00c3b040	47	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c3b040	57	dir32	??_7CBase_012b1ab0@@6B@	012b1ab0	other_witness	no_self	vftable	split_unknown		leaf	-
+00c3b040	65	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3b1d0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3b1d0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3b1d0	59	DISP32	??3@YAXPAX@Z	00bfe9bc	other_witness	self	func	agree_pdb	??3@YAXPAX@Z	leaf	-
+00c3b1d0	81	dir32	??_7CContainer_00c3b1d0@@6B@	012b5650	same_witness	no_self	vftable	split_unknown		leaf	-
+00c3b1d0	97	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c3b1d0	107	dir32	??_7CContainerBase_00c3b1d0@@6B@	012b1ab0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c3b1d0	116	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3b5d0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3b5d0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c3b5d0	31	dir32	??_7CVtable_012b5650@@6B@	012b5650	other_witness	no_self	vftable	split_unknown		leaf	-
+00c3b5d0	47	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c3b5d0	57	dir32	??_7CBase_012b1ab0@@6B@	012b1ab0	other_witness	no_self	vftable	split_unknown		leaf	-
+00c3b5d0	65	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c44f80	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c44f80	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c44f80	41	DISP32	?ReleaseSounds@CAmbientEmitter@@QAEXXZ	00c44b80	same_witness	self	func	agree_descriptive	?ReleaseSounds@CAmbientEmitter@@QAEXXZ	leaf	-
+00c44f80	48	DISP32	?ClearEvents@CAmbientEmitter@@QAEXXZ	00c44d30	same_witness	self	func	agree_descriptive	?ClearEvents@CAmbientEmitter@@QAEXXZ	leaf	-
+00c44f80	75	DISP32	??1CLast_00c44f80@@QAE@XZ	00c61bd0	same_witness	other_spelling	func	split_unknown	?ReleaseMember_00c61bd0@CClass_00c61bd0@@QAEXXZ	leaf	-
+00c44f80	88	dir32	??_7CContainerB_00c44f80@@6B@	012b7ce8	same_witness	no_self	vftable	split_unknown		leaf	-
+00c44f80	101	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c44f80	107	dir32	??_7CRoot_00c44f80@@6B@	012b1ab0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c44f80	120	dir32	??_7CContainerA_00c44f80@@6B@	012b7ca0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c44f80	133	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c44f80	142	dir32	??_7CRoot_00c44f80@@6B@	012b1ab0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c44f80	147	DISP32	??1CBankArray@@QAE@XZ	00c22a00	other_witness	other_spelling	func	split_unknown	?ChangeScene@@YIXPAVCGraphicDataBank@@@Z	leaf	-
+00c44f80	160	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c456b0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c456b0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c456b0	31	dir32	??_7CVtable_012b7ca0@@6B@	012b7ca0	other_witness	no_self	vftable	split_unknown		leaf	-
+00c456b0	47	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c456b0	57	dir32	??_7CBase_012b1ab0@@6B@	012b1ab0	other_witness	no_self	vftable	split_unknown		leaf	-
+00c456b0	65	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c45750	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c45750	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c45750	31	dir32	??_7CVtable_012b7ce8@@6B@	012b7ce8	other_witness	no_self	vftable	split_unknown		leaf	-
+00c45750	47	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c45750	57	dir32	??_7CBase_012b1ab0@@6B@	012b1ab0	other_witness	no_self	vftable	split_unknown		leaf	-
+00c45750	65	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c46d30	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c46d30	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c46d30	31	dir32	??_7CVtable_012b7df8@@6B@	012b7df8	other_witness	no_self	vftable	split_unknown		leaf	-
+00c46d30	47	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c46d30	57	dir32	??_7CBase_012b1ab0@@6B@	012b1ab0	other_witness	no_self	vftable	split_unknown		leaf	-
+00c46d30	65	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c473f0	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c473f0	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c473f0	41	DISP32	?Cleanup@CPredicateOwner_00c473f0@@QAEXXZ	00c471c0	same_witness	other_spelling	func	split_unknown	?ClearChannels@SContext_00c62500@@QAEXXZ	leaf	-
+00c473f0	48	DISP32	?Drain@CPredicateOwner_00c473f0@@QAEXXZ	00c47170	same_witness	other_spelling	func	split_unknown	?ClearTriggers@SContext_00c62500@@QAEXXZ	leaf	-
+00c473f0	72	dir32	??_7CContainerB_00c473f0@@6B@	012b7fd0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c473f0	85	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c473f0	94	dir32	??_7CRoot_00c473f0@@6B@	012b1ab0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c473f0	104	dir32	??_7CContainerA_00c473f0@@6B@	012b7f88	same_witness	no_self	vftable	split_unknown		leaf	-
+00c473f0	120	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c473f0	130	dir32	??_7CRoot_00c473f0@@6B@	012b1ab0	same_witness	no_self	vftable	split_unknown		leaf	-
+00c473f0	139	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c47d60	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c47d60	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c47d60	31	dir32	??_7CVtable_012b7f88@@6B@	012b7f88	other_witness	no_self	vftable	split_unknown		leaf	-
+00c47d60	47	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c47d60	57	dir32	??_7CBase_012b1ab0@@6B@	012b1ab0	other_witness	no_self	vftable	split_unknown		leaf	-
+00c47d60	65	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c47e00	9	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c47e00	17	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-
+00c47e00	31	dir32	??_7CVtable_012b7fd0@@6B@	012b7fd0	other_witness	no_self	vftable	split_unknown		leaf	-
+00c47e00	47	DISP32	??1PKCTRRedblackTree@@UAE@XZ	00c19250	other_witness	other_spelling	func	split_unknown	??1CListNode_00c19250@@QAE@XZ	leaf	-
+00c47e00	57	dir32	??_7CBase_012b1ab0@@6B@	012b1ab0	other_witness	no_self	vftable	split_unknown		leaf	-
+00c47e00	65	dir32	__except_list	00000000	other_witness	self	c	agree_unverified	__except_list	leaf	-

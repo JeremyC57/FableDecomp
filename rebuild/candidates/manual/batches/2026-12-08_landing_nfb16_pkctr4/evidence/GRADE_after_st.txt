@@ -1,0 +1,21 @@
+addr       parity           behav  name
+  WARN leaf 'Fastcall_ResourceMapDestructor' matches no symbol in 00c37130.obj; graded the largest function
+00c37130   LEAF_MISMATCH(??1CResourceMap_00c37130@@QAE@XZ) PASS   Fastcall_ResourceMapDestructor
+00c37470   LEAF_MISMATCH(??1CVtable_012b51f0@@QAE@XZ) PASS   ~CVtable_012b51f0
+  WARN leaf 'CTCActivationTrigger_DestroyPredicates' matches no symbol in 00c37da0.obj; graded the largest function
+00c37da0   LEAF_MISMATCH(??1CTCActivationTrigger_00c37da0@@QAE@XZ) PASS   CTCActivationTrigger_DestroyPredicates
+00c382b0   LEAF_MISMATCH(??1CVtable_012b5328@@QAE@XZ) PASS   ~CVtable_012b5328
+00c3ac40   LEAF_MISMATCH(??1CTypedContainer_00c3ac40@@QAE@XZ) PASS   ~CTypedContainer_00c3ac40
+00c3b040   LEAF_MISMATCH(??1CVtable_012b5578@@QAE@XZ) PASS   ~CVtable_012b5578
+00c3b1d0   LEAF_MISMATCH(??1CTypedContainer_00c3b1d0@@QAE@XZ) PASS   ~CTypedContainer_00c3b1d0
+00c3b5d0   LEAF_MISMATCH(??1CVtable_012b5650@@QAE@XZ) PASS   ~CVtable_012b5650
+00c44f80   LEAF_MISMATCH(??1CAmbientEmitter@@QAE@XZ) PASS   ~CAmbientEmitter
+00c456b0   LEAF_MISMATCH(??1CVtable_012b7ca0@@QAE@XZ) PASS   ~CVtable_012b7ca0
+00c45750   LEAF_MISMATCH(??1CVtable_012b7ce8@@QAE@XZ) PASS   ~CVtable_012b7ce8
+00c46d30   LEAF_MISMATCH(??1CVtable_012b7df8@@QAE@XZ) PASS   ~CVtable_012b7df8
+00c473f0   LEAF_MISMATCH(??1CPredicateOwner_00c473f0@@QAE@XZ) PASS   ~CPredicateOwner_00c473f0
+00c47d60   LEAF_MISMATCH(??1CVtable_012b7f88@@QAE@XZ) PASS   ~CVtable_012b7f88
+00c47e00   LEAF_MISMATCH(??1CVtable_012b7fd0@@QAE@XZ) PASS   ~CVtable_012b7fd0
+
+WINS: 0
+EXIT 0

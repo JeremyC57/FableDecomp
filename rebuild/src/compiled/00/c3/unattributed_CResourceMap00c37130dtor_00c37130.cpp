@@ -21,10 +21,11 @@ struct CVar_00c37050 {
     ~CVar_00c37050();                 // 0x00C463A0
 };
 
-struct PKCTRRedblackTree {
-    unsigned char _body[0x28];
-    ~PKCTRRedblackTree();                     // 0x00C19250
-};
+// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#include "libpk/PKCTRRedblackTree.h"
 
 struct CRoot_00c37130 {                    // vtable 0x012B1AB0: the root owns the vptr and the node pointer
     virtual void v00();

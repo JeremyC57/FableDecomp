@@ -10,10 +10,11 @@
 // its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
 // stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
 // One of 42 bodies of this shape.
-class PKCTRRedblackTree { public:   // libpk red-black tree (".\PKCTRRedblackTree.cpp", vtable 0x012B2F0C)
-    void* m_data;
-    ~PKCTRRedblackTree();                             // 0x00C19250
-};
+// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#include "libpk/PKCTRRedblackTree.h"
 
 struct CBase_012b1ab0 {
     virtual void v00();

@@ -1,0 +1,34 @@
+addr       parity           behav  name
+00c37130   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c37130   HEADER_POLICY    -      Fastcall_ResourceMapDestructor
+00c37470   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c37470   HEADER_POLICY    -      ~CVtable_012b51f0
+00c37da0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c37da0   HEADER_POLICY    -      CTCActivationTrigger_DestroyPredicates
+00c382b0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c382b0   HEADER_POLICY    -      ~CVtable_012b5328
+00c3ac40   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c3ac40   HEADER_POLICY    -      ~CTypedContainer_00c3ac40
+00c3b040   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c3b040   HEADER_POLICY    -      ~CVtable_012b5578
+00c3b1d0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c3b1d0   HEADER_POLICY    -      ~CTypedContainer_00c3b1d0
+00c3b5d0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c3b5d0   HEADER_POLICY    -      ~CVtable_012b5650
+00c44f80   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c44f80   HEADER_POLICY    -      ~CAmbientEmitter
+00c456b0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c456b0   HEADER_POLICY    -      ~CVtable_012b7ca0
+00c45750   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c45750   HEADER_POLICY    -      ~CVtable_012b7ce8
+00c46d30   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c46d30   HEADER_POLICY    -      ~CVtable_012b7df8
+00c473f0   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c473f0   HEADER_POLICY    -      ~CPredicateOwner_00c473f0
+00c47d60   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c47d60   HEADER_POLICY    -      ~CVtable_012b7f88
+00c47e00   WARN SHARED_HEADER_AVAILABLE PKCTRRedblackTree (libpk/PKCTRRedblackTree.h)
+00c47e00   HEADER_POLICY    -      ~CVtable_012b7fd0
+
+WINS: 0
+EXIT 0

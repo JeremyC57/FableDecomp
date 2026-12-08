@@ -1,0 +1,45 @@
+addr       parity           behav  name
+  WARN leaf 'Fastcall_ResourceMapDestructor' matches no symbol in 00c37130.obj; graded the largest function
+  WARN leaf 'Fastcall_ResourceMapDestructor' matches no symbol in 00c37130.obj; graded the largest function
+00c37130   WARN STANDIN_LEAF ??1CResourceMap_00c37130@@QAE@XZ (catalog _global::Fastcall_ResourceMapDestructor; address-only name)
+00c37130   RELOCATION_MATCH PASS   Fastcall_ResourceMapDestructor
+00c37470   RELOCATION_MATCH PASS   ~CVtable_012b51f0
+  WARN leaf 'CTCActivationTrigger_DestroyPredicates' matches no symbol in 00c37da0.obj; graded the largest function
+  WARN leaf 'CTCActivationTrigger_DestroyPredicates' matches no symbol in 00c37da0.obj; graded the largest function
+00c37da0   WARN RELOC_NAME: ?ReleasePredicate@CTCActivationTrigger_00c37da0@@QAEXPAX@Z -> 00c37b90 labelled 'CEntryHost_00c37b90::DestroyEntry'
+00c37da0   WARN RELOC_NAME: ??1CMember_00c37da0@@QAE@XZ -> 00c38350 labelled '_global::Nop_ret0_00c38350'
+00c37da0   WARN STANDIN_LEAF ??1CTCActivationTrigger_00c37da0@@QAE@XZ (catalog _global::CTCActivationTrigger_DestroyPredicates; address-only name)
+00c37da0   RELOCATION_MATCH PASS   CTCActivationTrigger_DestroyPredicates
+00c382b0   RELOCATION_MATCH PASS   ~CVtable_012b5328
+00c3ac40   RELOCATION_MATCH PASS   ~CTypedContainer_00c3ac40
+00c3b040   RELOCATION_MATCH PASS   ~CVtable_012b5578
+00c3b1d0   RELOCATION_MATCH PASS   ~CTypedContainer_00c3b1d0
+00c3b5d0   RELOCATION_MATCH PASS   ~CVtable_012b5650
+00c44f80   WARN RELOC_NAME: ??1CLast_00c44f80@@QAE@XZ -> 00c61bd0 labelled '_unattributed::ReleaseMember_00c61bd0'
+00c44f80   RELOCATION_MATCH PASS   ~CAmbientEmitter
+00c456b0   RELOCATION_MATCH PASS   ~CVtable_012b7ca0
+00c45750   RELOCATION_MATCH PASS   ~CVtable_012b7ce8
+00c46d30   RELOCATION_MATCH PASS   ~CVtable_012b7df8
+00c473f0   WARN RELOC_NAME: ?Cleanup@CPredicateOwner_00c473f0@@QAEXXZ -> 00c471c0 labelled 'SContext_00c62500::ClearChannels'
+00c473f0   WARN RELOC_NAME: ?Drain@CPredicateOwner_00c473f0@@QAEXXZ -> 00c47170 labelled 'SContext_00c62500::ClearTriggers'
+00c473f0   RELOCATION_MATCH PASS   ~CPredicateOwner_00c473f0
+00c47d60   RELOCATION_MATCH PASS   ~CVtable_012b7f88
+00c47e00   RELOCATION_MATCH PASS   ~CVtable_012b7fd0
+
+WINS: 15
+  00c37130 RELOCATION_MATCH _unattributed::Fastcall_ResourceMapDestructor
+  00c37470 RELOCATION_MATCH CVtable_012b51f0::??1CVtable_012b51f0@
+  00c37da0 RELOCATION_MATCH _unattributed::CTCActivationTrigger_DestroyPredicates
+  00c382b0 RELOCATION_MATCH CVtable_012b5328::??1CVtable_012b5328@
+  00c3ac40 RELOCATION_MATCH _unattributed::??1CTypedContainer_00c3ac40@
+  00c3b040 RELOCATION_MATCH CVtable_012b5578::??1CVtable_012b5578@
+  00c3b1d0 RELOCATION_MATCH _unattributed::??1CTypedContainer_00c3b1d0@
+  00c3b5d0 RELOCATION_MATCH CVtable_012b5650::??1CVtable_012b5650@
+  00c44f80 RELOCATION_MATCH CAmbientEmitter::??1CAmbientEmitter@
+  00c456b0 RELOCATION_MATCH CVtable_012b7ca0::??1CVtable_012b7ca0@
+  00c45750 RELOCATION_MATCH CVtable_012b7ce8::??1CVtable_012b7ce8@
+  00c46d30 RELOCATION_MATCH CVtable_012b7df8::??1CVtable_012b7df8@
+  00c473f0 RELOCATION_MATCH _unattributed::??1CPredicateOwner_00c473f0@
+  00c47d60 RELOCATION_MATCH CVtable_012b7f88::??1CVtable_012b7f88@
+  00c47e00 RELOCATION_MATCH CVtable_012b7fd0::??1CVtable_012b7fd0@
+EXIT 0

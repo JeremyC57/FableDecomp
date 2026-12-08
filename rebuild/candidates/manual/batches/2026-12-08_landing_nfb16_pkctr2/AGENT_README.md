@@ -28,4 +28,4 @@ and these rows do not use it); TABLE_CHANGES empty.
 - Witness: control 60/61. The one NOT_REPRODUCED line (`??1CSoundEventManager@@UAE@XZ 00c13470`, witness 0x00C09380) is pre-existing:
   HEAD's 0x00C09380 also calls ~CSoundEventManager through a local non-virtual model (QAE). Not this run's (FLAGS F-NFB16-8).
 - HAND_TABLE_CHANGES: `rewitness ??1PKCTRRedblackTree@@QAE@XZ 00c19250 00c0a160 -> 00c2cc60`. 0x00C0A160 (this run) was the QAE line's
-  witness; once pkctr2-4 land, B's 0x00C2CC60 is the only caller of the QAE spelling (R-NFB16-1).
+  witness; once pkctr2-4 land, B's 0x00C2CC60 (R-NFB16-1) and the held 0x00C46860 (H-NFB16-1) are the only callers of the QAE spelling.
