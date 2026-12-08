@@ -2079,3 +2079,4 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00C71E90	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b18)
 2026-12-08	B	0x00A57030	author	done	B12B: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12b18)
 2026-12-08	B	0x0069A2A0	port	done	R-NFB12-2: moved onto FABLE_RETAIL_CTCCAMERAPOINTGENERALCASE_GETTERS_INLINE (batches/2026-12-08_landing_acctB_b12b18); A ports 0x0069E2E0
+2026-12-08	A	T1B14 tier 1b triage (PRIORITY t1b14: T1B14_ROWS.tsv)	tier1b	claimed	agent T1B14 in wt_T1B2 / agentT1B14 (brief pending/2026-12-06_alloc_factories/BRIEF_T1B14.md)
