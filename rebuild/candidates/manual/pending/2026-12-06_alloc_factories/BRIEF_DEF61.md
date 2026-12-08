@@ -3,7 +3,7 @@
 Queue line `PRIORITY def61` in `rebuild/candidates/manual/naming/NAME_FIXES_QUEUE.tsv`. All of it is A's landed rows, their selves, their
 catalog labels and their reloc_bindings lines.
 - The Q59-2 part of the old def60 / def61 text is done (`batches/2026-12-08_landing_nfb15_q592`): leave 0x00616580 / 0x0075D8B0 / 0x00B2EB20.
-- The def60 items held for B (`pending/2026-12-08_def60_held`, R60-1 bq409 and R60-2 invpc) stay held: B is stopped. Do not do them.
+- The def60 items once held for B (R60-1 bq409, R60-2 invpc) landed after B's yes (`batches/2026-12-08_landing_def60_{bq409,invpc}`). Not in scope.
 - Account B's agents are stopped. If the owner restarts B and B's log asks for a naming change that blocks one of its rows, the coordinator may
   interrupt you for it.
 
