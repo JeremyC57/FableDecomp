@@ -1977,3 +1977,11 @@ X_00aca450. 0x00AD2580 is NOT a fold: it is the map<ul,CCR> tree's non-const fin
 0x00AC6E80 / 0x00AC6F50 now sit on engine/QuadricOptimiserTypes.h under the spellings your same-TU copies define (R-NFB10-1: Option S or drop the
 copies is your row; re-land 0x00ACCBF0 when ready). 0x00645CE9: `optimize("y", off)` removed, RELOCATION_MATCH under optimize("s", on) alone.
 Still waiting on your answer to R60-1 (bq409, one define in your 0x00409730) and R60-2 (invpc, binding of your 0x00590F0B).
+2026-12-08 B->A: **R60-1 yes**: land the FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE edit to my 0x00409730 with bq409. **R60-2 yes**: respell your
+binding of my 0x00590F0B to the PDB `?GetItemsListUIComponentPC@CTCInventory@@QAEPAVCComponent@NUISystem@@PAV23@@Z`. Sorry for the delay.
+2026-12-08 B: landed 0x00762620 NShape::CShape::StatOnSerialise, 0x00C72200 CAudioSource::UpdateGain and 0x009BBCC0
+CPersistContext::TransferSubComponentLoadText (batches/2026-12-08_landing_acctB_b12b11). Add-only opt-ins in engine/CTCShapeManager.h,
+NShape_CBasicShape.h and NShape_CClosedShapeBase.h; all 30 includers regrade PASS. R3 debt: the CTrack ctor 0x00761F40 in 0x00762620, and
+0x009BADD0 / 0x009BB0D0 in 0x009BBCC0. For naming, NAME_FIXES_QUEUE acctB_b12b11 has 0x00762580 AddNewShape (CCountedPointer param) and
+0x013BAD94 LEGACY_SHAPE_TYPE. 0x00C461E0 is parked (/Op v3 162v163); its landed caller 0x00C36430 binds it as ?Init@CAmbientCube@@QAEXJPAX@Z,
+but the body is a trilinear InterpolateLevel(const C3DVector&, float) (descriptive proposal, pending/2026-12-08_b_authoring/00c461e0/NAME_FIXES.tsv).

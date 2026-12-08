@@ -412440,6 +412440,27 @@ $catalog = @(
         TestSource = '00/df/NScriptCQTentacleKrakenBossFightScript_PhaseOne_00df5000_test.cpp'
         PassPattern = '00df5000_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00762620'
+        Module = 'NShape::CShape'
+        Source = '00/76/NShapeCShape_StatOnSerialise_00762620.cpp'
+        TestSource = '00/76/NShapeCShape_StatOnSerialise_00762620_test.cpp'
+        PassPattern = '00762620_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00c72200'
+        Module = 'CAudioSource'
+        Source = '00/c7/CAudioSource_UpdateGain_00c72200.cpp'
+        TestSource = '00/c7/CAudioSource_UpdateGain_00c72200_test.cpp'
+        PassPattern = '00c72200_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009bbcc0'
+        Module = 'CPersistContext'
+        Source = '00/9b/CPersistContext_TransferSubComponentLoadText_009bbcc0.cpp'
+        TestSource = '00/9b/CPersistContext_TransferSubComponentLoadText_009bbcc0_test.cpp'
+        PassPattern = '009bbcc0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
