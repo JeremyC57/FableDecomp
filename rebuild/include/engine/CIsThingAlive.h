@@ -93,4 +93,22 @@ inline NScript::CIsThingAlive::~CIsThingAlive() {}
 FABLE_STATIC_ASSERT_AT(30, sizeof(NScript::CIsThingAlive) == 0x10);
 
 #endif // FABLE_RETAIL_NSCRIPT
+#ifdef FABLE_RETAIL_BATTLE_MINION_MEMBERS
+// Inline-budget: the predicate temporary calls its thing copy during construction and its member destructor during cleanup.
+#ifdef _MSC_VER
+#pragma inline_depth(1)
+#endif
+FABLE_FORCEINLINE NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#ifdef _MSC_VER
+#pragma inline_depth(0)
+#endif
+FABLE_FORCEINLINE NScript::CIsThingAlive::~CIsThingAlive() { }
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#endif
+
 #endif // FABLE_ENGINE_CISTHINGALIVE_H

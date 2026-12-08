@@ -41978,3 +41978,11 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?GetAnimFilter@CModeCarryingPlateStand@NCreatureMode@@UBEABVCAnimFilterBase@@XZ	0073fca0	0073fc10
 ?GetHoldingAnimIndex@CModeCarryingPlateStand@NCreatureMode@@MBEJXZ	008d6540	0073fc10
 ?FrameUpdate@CModeCarryingStandBase@NCreatureMode@@UAEXXZ	008d88a0	0073fc10
+?GetLookDirectionFromParams@CProjectileWeapon@NCameraModes@@ABE?AVC3DVector@@MM@Z	00878db0	00879070
+_HEIGHT_MIN	012777f8	00879070
+_HEIGHT_OFFSET	012777f0	00879070
+??0CCombatAction_WillEnflameInto@@QAE@AAVCThingCreatureBase@@J@Z	009567f0	009552c0
+?HasEnemyBeenKnockedDown@CAIStateGroup_MazeBase@@IAE_NXZ	00954130	009552c0
+?IsStillRunnable@CAIStateGroup_MazeShieldedChase@@IAE_NXZ	00954740	009552c0
+??_7?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@6B@	012cc444	00d2d1a0
+?FadeCreatureUp@CQ_EndGameFocalSitesScript@NScript@@QAEXVCScriptThing@@@Z	00d2d410	00d2d1a0

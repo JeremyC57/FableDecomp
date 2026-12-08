@@ -1747,3 +1747,5 @@ against CODAApi.lib, or stay compiled C++?
 - 2026-12-06 (A): landed row 0x007E2A60 GlobalUpdate regrades DIFFER(707v707) under `--recheck-landed` with HEAD's headers and with the
   session-start (839c0050e6) include tree alike: a pre-existing regression or a grade input recheck.py does not carry. Found by the DEF
   round-three includer recheck (batches/2026-12-06_landing_def3). Not investigated further.
+
+2026-12-08 -- B12F (B escalation agent) landed 0x00879070 GetHeightParamForPostionWithPhi and 0x009552C0 CAIStateGroup_MazeShieldedChase::Update, both RELOCATION_MATCH after 54 / 72 earlier grades. Both closed by reading FableWin's /Od statement list: a missing inline GFSqr call (the frame slot was a CSE temporary, not a variable) and an early return that reorders the inline CDefPointer release copies. Batch batches/2026-12-08_landing_acctB_b12f; one pick-any Cross copy queued as debt.

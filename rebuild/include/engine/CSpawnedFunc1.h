@@ -45,4 +45,19 @@ template<> FABLE_FORCEINLINE CSpawnedFunc1<NScript::CQ_OpeningGraveyardSecretPas
 #endif
 #endif
 #endif // FABLE_RETAIL_SUSPENDABLE_PROCESS
+#ifdef FABLE_RETAIL_BATTLE_MINION_MEMBERS
+// Inline-budget: the constructor copies its script-thing argument at one level of expansion.
+#ifdef _MSC_VER
+#pragma inline_depth(1)
+#endif
+template<>
+FABLE_FORCEINLINE CSpawnedFunc1<NScript::CQ_EndGameFocalSitesScript,CScriptThing>::CSpawnedFunc1(
+    const CCharString& name, unsigned long id, NScript::CQ_EndGameFocalSitesScript* pclass,
+    void (NScript::CQ_EndGameFocalSitesScript::*func)(CScriptThing), CScriptThing par1)
+    : CSpawnedFuncBase(name,id), Func(func), PClass(pclass), Par1(par1) {}
+#ifdef _MSC_VER
+#pragma inline_depth()
+#endif
+#endif
+
 #endif // FABLE_ENGINE_CSPAWNEDFUNC1_H

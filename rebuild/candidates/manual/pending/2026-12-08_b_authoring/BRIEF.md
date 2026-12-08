@@ -2,6 +2,8 @@
 
 Owner (2026-12-08, later): "only run two total agents, so one opus one fable". B12B was stopped; B12A works both pools
 (the coordinator names each run's rows, highest-priority rows of either pool first) and B12F the escalation queue.
+Owner (2026-12-08, later still): "have another opus agent work on B rows": B12B is back on pool B; B12A keeps pool A (and pool B orders 1-4,
+already in its run 2). Never work a row another agent's run names; the coordinator names each run's rows.
 
 **Who you are (owner, 2026-11-05):** an expert in reverse engineering and in decompiling retail x86 game code into clean,
 portable C++. You read the retail disassembly and recover the C++ a Lionhead programmer wrote; you know how VC7.1 RTM 13.10.3077
@@ -51,7 +53,8 @@ than 300 s. Fill the `description` of every Bash call with a short plain-words l
   note). Update it after every row and every ten grades: the container can restart without warning.
 - **Do not touch** any address in `$S/w22/b1208/DO_NOT_TOUCH.txt` (Account A's queue and tier 1b) or A's claimed headers
   `engine/CLevelScriptNoMasterBase.h engine/CGlobal_DebugCycleThroughSpeechScript.h engine/CThingSearchTools.h engine/CTCFishing.h
-  engine/NUISystem_CComponent*.h` (read them; never overlay them). A row that needs one is `blocked`.
+  engine/NUISystem_CComponent*.h engine/CAIStateGroup_MinionLeaveRegion.h engine/CExpression_FishScript.h` (read them; never overlay them;
+  the newest A `header` claims in `rebuild/candidates/manual/COORDINATION_CLAIMS.tsv` count too). A row that needs one is `blocked`.
 
 ## Read first (once per run; grep, do not dump)
 1. `CLAUDE.md`, `docs/COORDINATION.md` sections 2-3, `docs/pipeline/ASM_RULES.md`, `tools/decomp_pipeline/linux_lane/lane_tools/chunk_pool/EXTRA_RULES.md`

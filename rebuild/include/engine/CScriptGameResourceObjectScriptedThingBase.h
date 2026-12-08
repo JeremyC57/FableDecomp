@@ -129,4 +129,8 @@ FABLE_STATIC_ASSERT(offsetof(CScriptGameResourceObjectScriptedThingBase, PImp_Da
 FABLE_STATIC_ASSERT(offsetof(CScriptGameResourceObjectScriptedThingBase, PImp_Info) == 0xc);
 
 #endif // FABLE_RETAIL_BASE_OBJECT
+#ifdef FABLE_RETAIL_BATTLE_MINION_MEMBERS
+FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase::CScriptGameResourceObjectScriptedThingBase() {}
+#endif
+
 #endif // FABLE_ENGINE_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_H
