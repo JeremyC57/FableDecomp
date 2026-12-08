@@ -1,28 +1,23 @@
-// CTimedEntryArray_00594df4::ResetEntry(unsigned long index) -- store a freshly constructed 0x1c-byte entry at the given index of the array that heads this object
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00594DF4, length 33 bytes. A frame-pointer size-optimised module (the 0x0059xx family).
-// Callees: SEntry_00594df4::SEntry_00594df4 @ 0x00436560 (the out-of-line default constructor of the 0x1c-byte element), CArray_00594df4::Set(unsigned long index, const SEntry_00594df4&)
-// @ 0x00594CEE (bounds-checks the index against (last - first) / 0x1c; the manifest label "CArray<pair<unsigned long,CSoundPair>>::push_back" is propagated).
-// The chunk label "CInputProcessGameBase::IsOtherQuickAccessItemButtonHeld" is propagated (the body never reads a game-base member).
-// Shape: `push ebp ; mov ebp,esp ; sub esp,1Ch` for the temporary, which is built in place and whose address (the constructor's eax)
-// is pushed straight after `push [ebp+8]`; `leave ; ret 4`. The frame pointer with free esi use is optimize("y",off) + ("s",on).
-#pragma optimize("y", off)
+// std::vector<CFadeInFadeOutBase, allocator<CFadeInFadeOutBase> >::resize(size_type n) -- STLport 4.6 one-argument resize: forward to
+//   resize(n, CFadeInFadeOutBase()) with a default-constructed 28-byte temporary
+// Leaf: ?resize@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00594DF4, 33 bytes, thiscall `ret 4`, /Os (`push ebp ; mov ebp,esp ; sub esp,1Ch` for the temporary,
+//   whose address the constructor returns in eax and which is pushed after `push [ebp+8]`; `leave`).
+// Identity: the constructor 0x00590D32 sizes CTCInventory::ContextSensitiveFadeTimes (+0x160; Ego_r.pdb vector<CFadeInFadeOutBase,
+//   std::allocator<CFadeInFadeOutBase> >) through it (0x00590EAF); ported onto engine/CTCInventory.h (agent DEF58 run ca), that row calls
+//   this spelling. Its two callees are the element's default constructor 0x00436560 (??0CFadeInFadeOutBase@@QAE@XZ, bound by the landed
+//   0x0078918D) and the landed two-argument resize 0x00594CEE (?resize@...@QAEXIABVCFadeInFadeOutBase@@@Z, its own self).
+// Name: Ego_r.pdb + FableWin.pdb ?resize@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXI@Z. Was the
+//   made-up ?ResetEntry@CTimedEntryArray_00594df4@@QAEXK@Z (catalog CTimedEntryArray_00594df4::ResetEntry) over the row-local stand-ins
+//   SEntry_00594df4 / CArray_00594df4 (bound as ??0SEntry_00594df4@@QAE@XZ 0x00436560 and ?Set@CArray_00594df4@@... 0x00594CEE); 0x00590D32
+//   bound it as the made-up ?reserve@?$CPODVector@VCFadeInFadeOutBase@@@@QAEXK@Z.
+// Model: the shared stlport/fable_containers.h vector, the one-argument resize visible but kept out of line
+//   (FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_OUTOFLINE) and the two-argument overload declared only (FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY:
+//   0x00594CEE is its own row); engine/CFadeInFadeOutBase.h's out-of-line default constructor (FABLE_RETAIL_CFADEINFADEOUTBASE_HP26_CTOR).
 #pragma optimize("s", on)
-struct SEntry_00594df4 {                              // 0x1c bytes
-    unsigned char _body[0x1c];
-    SEntry_00594df4();                                // 0x00436560
-};
-struct CArray_00594df4 {                              // {first, last, end} of 0x1c-byte entries
-    SEntry_00594df4* first;
-    SEntry_00594df4* last;
-    SEntry_00594df4* end;
-    void Set(unsigned long index, const SEntry_00594df4& entry);   // 0x00594CEE
-};
-struct CTimedEntryArray_00594df4 {
-    CArray_00594df4 m_entries;                        // +0x00
-    void ResetEntry(unsigned long index);
-};
-
-void CTimedEntryArray_00594df4::ResetEntry(unsigned long index)
-{
-    m_entries.Set(index, SEntry_00594df4());
-}
+#define FABLE_RETAIL_CFADEINFADEOUTBASE_HP26_CTOR
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_OUTOFLINE
+#include "stlport/fable_containers.h"
+#include "engine/CFadeInFadeOutBase.h"
+template void std::vector<CFadeInFadeOutBase>::resize(size_t);

@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00594cd2	ACCEPT	?CTCInventory_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCInventory@@UAEPAXI@Z	thin row including the ported 0x00589C55 TU (run tc), whose ??_GCTCInventory is retail's 28 bytes; strict HEADER_POLICY -> RELOCATION_MATCH PASS; test unchanged

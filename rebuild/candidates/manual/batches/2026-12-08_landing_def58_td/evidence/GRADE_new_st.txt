@@ -1,0 +1,7 @@
+addr       parity           behav  name
+00594cd2   WARN STANDIN_LEAF ??_GCTCInventory@@UAEPAXI@Z (catalog CTCInventory::`scalar_deleting_destructor'; names another function)
+00594cd2   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00594cd2 RELOCATION_MATCH CTCInventory::??_GCTCInventory@@UAEPAXI@Z
+EXIT 0

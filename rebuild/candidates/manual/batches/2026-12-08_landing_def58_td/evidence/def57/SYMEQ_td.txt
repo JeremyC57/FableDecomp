@@ -1,0 +1,4 @@
+## ??_GCTCInventory: td object, tc object, HEAD ctor 0x00590D32 object (catalog route)
+71c66fe2c933 insns=11 00594cd2.obj
+71c66fe2c933 insns=11 00589c55.obj
+70dfd4f3b854 insns=14 CTCInventory_CTCInventory_00590d32.obj

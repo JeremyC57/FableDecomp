@@ -1,31 +1,23 @@
-// std::map<T_00593ed0>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x00593A9D); kept as the landed by-value method shape returning this
-// Leaf: ?map@map_T_00593ed0@std@@
-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/59/CDisplayManager_CopyBackBufferToTexture_00593ed0.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x00593A9D (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
-#pragma optimize("s",on)
-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
-// __fastcall CTexture* (CDisplayManager*)
-//
-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
-// callee-saved register (esi) across the call, and returns `this` cast to
-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
-// are distinct source objects that happen to share the reused slot.
-
-
-namespace std {
-struct map_T_00593ed0 {
-    void _Rb_tree_00593a9d(char* a, char* b);
-    map_T_00593ed0* map();
-};
-}
-
-std::map_T_00593ed0* std::map_T_00593ed0::map()
-{
-    char* p;
-    char* q;
-    { char a; p = &a; }
-    { char b; q = &b; }
-    _Rb_tree_00593a9d(p, q);
-    return (map_T_00593ed0*)this;
-}
+// std::map<long, NUISystem::CComponent*>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator
+//   temporaries
+// Leaf: ??0?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00593ED0, 25 bytes, thiscall plain `ret`, /Os (frame; both empty temporaries packed into one
+//   `[ebp-1]` slot, `lea eax,[ebp-1]` twice; returns this).
+// Identity: the constructor 0x00590D32 builds CTCInventory::ItemsMenuEntries (+0x1FC) and AssignedIcons (+0x208) (Ego_r.pdb map<long,
+//   NUISystem::CComponent *,...>) through it (0x00590E26 / 0x00590E31); ported onto engine/CTCInventory.h (agent DEF58 run ca), that row calls
+//   this spelling. The same map's tree destructor is 0x00593AC7 and its ~map stub 0x00593EE9 (landed, FableWin.pdb), right after this body.
+// Name: FableWin.pdb 0x0214CFB4 ??0?$map@JPAVCComponent@NUISystem@@...@std@@QAE@XZ (one PDB set; no descriptive line). Was the made-up
+//   ?map@map_T_00593ed0@std@@QAEPAU12@XZ (catalog std::map<T_00593ed0>::map; key / value types now from the binder); 0x00590D32 bound it as
+//   the made-up ??0CComponentByLongMap@@QAE@XZ.
+// Callees: the tree constructor _Rb_tree(const less<long>&, const allocator&) 0x00593A9D (respelt in this run).
+// Model: the landed map<long,long> 0x004DF86C form: stlport/fable_map.h with the tree constructor's body visible but kept out of line
+//   (FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE: VC7.1 then knows it keeps no reference to the temporaries and packs them into one slot);
+//   the tree destructor declared only (FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY; 0x00593AC7 is its own row). The object's tree / tree-base
+//   constructor COMDATs are retail's 0x00593A9D / 0x005932EA bodies (pk EQ).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "stlport/fable_map.h"
+namespace NUISystem { class CComponent; }
+template std::map<long, NUISystem::CComponent*, std::less<long>, std::allocator<std::pair<const long, NUISystem::CComponent*> > >::map();

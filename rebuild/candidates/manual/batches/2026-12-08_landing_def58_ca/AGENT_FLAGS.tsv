@@ -1,0 +1,7 @@
+id	address	flag	evidence
+F58-1	00590d32	the ctor row drops its in-source `#pragma optimize("y", off)` (source text, not the catalog CompilerFlags: no `// Flags:` line, catalog flags stay /O2 /Oy /W3); the leaf keeps retail's frame under optimize("s", on) alone (GOTCHAS NF419)	runs/ca/README.md
+F58-2	00590d32	new model test (the shared-header class cannot link standalone); pass pattern unchanged	runs/ca/tests/00590d32_test.cpp
+F58-3	005931da 00594df4 00593ed0 00593a9d 005932ea	new behaviour tests on the shared headers; each prints its row's existing pass pattern (restated in a `// Pass:` line); 0x00594DF4's test stands in _M_fill_insert with a recording explicit specialisation (the header declares it out of line), 0x00593ED0's checks the empty map only (insert is out of line in the header)	runs/ca/tests/
+F58-4	-	process: no git (shim/git for land_check's stale stage); no pkill / kill; background jobs were my own gate / census / witness / land_check chains, all finished. Landing marker waited on (beh67 landing 06:06Z) by every gated script	-
+F58-5	00594cd2	run td is DEF57's held run, unchanged; re-graded and re-gated on this worktree (tc landed, no overlay); DEF57's evidence kept in evidence/def57/	runs/td/README.md
+F58-6	00436560	run ca deletes the made-up `??0SEntry_00594df4@@QAE@XZ 00436560` line (witness 0x00594DF4), one of the three stand-ins T3 nf295 (unit 0x00436560) names; the line is not closed by this run (the other two stand-ins remain)	runs/ca/TABLE_CHANGES.tsv

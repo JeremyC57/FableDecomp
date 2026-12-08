@@ -9073,6 +9073,7 @@ address	set	witnessed_by_other_row	symbol
 012cbcc8	egod	y	??_7?$CActiveEntityScript@VCQ_EndGameScript@NScript@@@@6B@
 012cbfbc	egod	y	??_7?$CSpawnedFunc@VCQ_EndGameFocalSitesScript@NScript@@@@6B@
 012cc260	egod	y	??_7?$CEntityScriptBinding@VCQ_EndGameFocalSitesScript@NScript@@@@6B@
+012cc444	egod	y	??_7?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@6B@
 012cc470	egod	y	??_7?$CActiveEntityScript@VCQ_EndGameFocalSitesScript@NScript@@@@6B@
 012cc48c	egod	y	??_7CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@6B@
 012cc60c	egod	y	??_7CQ_EndGameBossBattleScript@NScript@@6B@

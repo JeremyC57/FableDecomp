@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?OnCreate@CTCInventory@@UAEXXZ	00582944	00594cd2	HP26 slot witness: ??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@ slot 4 emitted by landed row 00594cd2 (other_spelling; target agree_unverified)
+add	?ConstructScreen@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z	005907a6	00594cd2	HP26 slot witness: ??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@ slot 77 emitted by landed row 00594cd2 (other_spelling; target agree_unverified)
+add	?ConstructScreenPC@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z	00591e5e	00594cd2	HP26 slot witness: ??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@ slot 87 emitted by landed row 00594cd2 (other_spelling; target agree_unverified)
+add	?GlobalUpdate@CTCInventory@@UAEX_N@Z	00591e8c	00594cd2	HP26 slot witness: ??_7CTCInventory@@6BCTCInventoryBase@NInventory@@@ slot 26 emitted by landed row 00594cd2 (other_spelling; target agree_unverified)

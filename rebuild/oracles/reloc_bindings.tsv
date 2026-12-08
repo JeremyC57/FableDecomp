@@ -1359,7 +1359,6 @@ _helper@16	005810da	00581266
 ??0value_type@CRetailList_node0x30@@QAE@ABU01@@Z	005927f4	005938b1
 ?Helper@CForwarder_005939c7@@QAEPAXPAXABUSScalarTag@@J@Z	005930c4	005939c7
 ?InsertBefore@ListWrapper_005939ee@@QAEXPAKUListIterator_005939ee@@K@Z	005931b5	005939ee
-?ListNode_AllocateNode_00593a9d@@YGXK@Z	005932ea	00593a9d
 ?AllocateInsertNode_00593ade@@YGPAUInsertNode_00593ade@@K@Z	0059330e	00593ade
 ?AllocateInsertNode_00593b1a@@YGPAUInsertNode_00593b1a@@K@Z	0059332f	00593b1a
 ?ListNode_AllocateNode_00593b3f@@YGXK@Z	00593351	00593b3f
@@ -1370,8 +1369,6 @@ _helper@16	005810da	00581266
 ?AnimPair_Destroy@@YIXPAUAnimPair@@@Z	005930f3	00594697
 ??0SAbilityEntry@@QAE@ABU0@@Z	00592dfb	0059474e
 ?__pop_heap@@YIXPAUSAbilityEntry@@00U1@USAbilityEntryLess@@PAJ@Z	005946b2	0059474e
-??0SEntry_00594df4@@QAE@XZ	00436560	00594df4
-?Set@CArray_00594df4@@QAEXKABUSEntry_00594df4@@@Z	00594cee	00594df4
 ?InsertGrow@CRetailVector_CElement8_00592dfb@@QAEXPAUCElement8_00592dfb@@ABU2@ABUSScalarTag@@K_N@Z	00594d36	00594e15
 ?FreeElements@@YGXPAPAX0@Z	0059aa64	0059ac77
 ??0CMember_0059aaf9Member@@QAE@XZ	0059aaf9	0059adf0
@@ -34189,11 +34186,7 @@ _ONE_OVER_360	01238e00	00878b60
 ??ACPictureMap@@QAEAAUCTexturePointer@@ABJ@Z	005698a0	0055fc90
 ?Reset@CTexturePointer@@QAEXPAVCTexture@@@Z	005669c0	0055fc90
 ?find@CPictureMap@@QAE?AUiterator@1@ABJ@Z	00566f00	0055fc90
-??0CComponentByLongMap@@QAE@XZ	00593ed0	00590d32
-??0CEditBoxList@@QAE@ABU?$CAllocator@PAX@@@Z	005931da	00590d32
 ?GetNumberOfContextSensitiveItemButtons@CGamePlayerInterface@@QBEJXZ	00445960	00590d32
-?reserve@?$CPODVector@J@@QAEXK@Z	004433f0	00590d32
-?reserve@?$CPODVector@VCFadeInFadeOutBase@@@@QAEXK@Z	00594df4	00590d32
 ??_7CTCTavernGame@@6B@	012560bc	005ec8a0
 ?push_front@?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAEXABVSDamageValue@CDrawDamage@NPlayerGui@@@Z	00655eb4	006472b2
 ??_7CDrawStamina@NPlayerGui@@6B@	0125a618	0064e24f
@@ -41986,3 +41979,9 @@ _HEIGHT_OFFSET	012777f0	00879070
 ?IsStillRunnable@CAIStateGroup_MazeShieldedChase@@IAE_NXZ	00954740	009552c0
 ??_7?$CSpawnedFunc1@VCQ_EndGameFocalSitesScript@NScript@@VCScriptThing@@@@6B@	012cc444	00d2d1a0
 ?FadeCreatureUp@CQ_EndGameFocalSitesScript@NScript@@QAEXVCScriptThing@@@Z	00d2d410	00d2d1a0
+??0?$list@PAVCEditBox@NUISystem@@V?$allocator@PAVCEditBox@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCEditBox@NUISystem@@@1@@Z	005931da	00590d32
+??0?$map@JPAVCComponent@NUISystem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@4@@std@@QAE@XZ	00593ed0	00590d32
+?resize@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXI@Z	00594df4	00590d32
+?resize@?$vector@VCFadeInFadeOutBase@@V?$allocator@VCFadeInFadeOutBase@@@std@@@std@@QAEXIABVCFadeInFadeOutBase@@@Z	00594cee	00594df4
+??0?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z	00593a9d	00593ed0
+??0?$_Rb_tree_base@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@1@@Z	005932ea	00593a9d
