@@ -13,6 +13,7 @@
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CV_BEARDYBALDYSCRIPT_MAIN_PASS27
+#define FABLE_RETAIL_ECLOTHINGCOVERSAREA_ENUM   // EClothingCoversArea with its PDB enumerators (Ego_r / FableWin / Ego_d), from engine/fable_nscript_forward.h
 #include "fable_string.h"
 #include "engine/CCountedPointer.h"
 #include "engine/C3DVector.h"
@@ -21,13 +22,6 @@
 #include "engine/CV_BeardyBaldyScript.h"
 #include "engine/CGameScriptInterface.h"
 
-// EClothingCoversArea: the enumerators as Ego_r.pdb spells them (LF_ENUM `EClothingCoversArea`, W4EClothingCoversArea@@); the shared
-//   fable_nscript_forward.h declares the enum and leaves the enumerators to the row.
-enum EClothingCoversArea {
-    COVERS_BODY_AREA_NULL = 0, COVERS_BODY_AREA_FEET = 1, COVERS_BODY_AREA_LEGS = 2, COVERS_BODY_AREA_ARSE = 4, COVERS_BODY_AREA_BODY = 8,
-    COVERS_BODY_AREA_HEAD = 16, COVERS_BODY_AREA_ARMS = 32, COVERS_BODY_AREA_HANDS = 64, COVERS_BODY_AREA_FACE = 128,
-    COVERS_BODY_AREA_MOUSTACHE = 256, COVERS_BODY_AREA_HORN = 512
-};
 
 void NScript::CV_BeardyBaldyScript::WatchForNewHairdo()
 {

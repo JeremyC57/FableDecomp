@@ -14042,7 +14042,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?WalkToPoint@CAIStateGroup_GoToPub@@QAE_NPAVC3DVector@@PAVCRightHandedSet@@@Z	0094a6d0	0094aac0
 ??$find_if@U?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@VCIsBenchWithOnePerson@@@std@@YI?AU?$_List_iterator@V?$CIntelligentPointer@VCThing@@@@U?$_Const_traits@V?$CIntelligentPointer@VCThing@@@@@std@@@0@U10@0VCIsBenchWithOnePerson@@@Z	0094ba90	0094b840
 ?AutoPlaceNear@CCreaturePlacementMethods@@QAE_NABVC3DVector@@M@Z	00665df0	0094c850
-??1?$CStlList@PAVCThing@@@@QAE@XZ	00792240	0094cb40
 ?GetSeat@CTCTavernTable@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ3PBVCCharString@@@Z	007b8840	0094cb40
 ?GetTankard@CTCTavernTable@@QAEPAVCThingObject@@J@Z	007b8590	0094cb40
 ?PeekPos@CThingPhysical@@QBEABVC3DVector@@XZ	006a4d00	0094dac0
@@ -24649,7 +24648,7 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?GetDefinitionManager@NFactory007f1b70@@YIPAUCGameDefinitionManager@1@XZ	0044c6b0	007f1b70
 ?GetSubDef@CThingBaseDef@NFactory007f1b70@@QAE_NAAPAUCRumbleDef@2@@Z	007f1ee0	007f1b70
 ?GetSubDef@CDefClassBase_Retail@@QBE_NPAV?$CDefPointer@UCSummonDef_Retail@@@@@Z	007fe5b0	007fde70
-??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z	00668b60	0080fad0
+??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z	00668b60	0078e820
 ?PickNewTargetPos@CTCNymph@@IAEXXZ	0080f270	0080fad0
 ?g_FramesPerSecondF@@3MA	013844f4	0080fad0
 ?resize@CVector3D@@QAEXIABVC3DVector@@@Z	0075c040	0080fd90

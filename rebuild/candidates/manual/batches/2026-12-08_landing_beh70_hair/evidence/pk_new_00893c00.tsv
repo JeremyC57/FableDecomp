@@ -1,0 +1,5 @@
+# leaf ?MsgOnHeroHairTypeChanged@CGameScriptInterface@@UBE_NW4EClothingCoversArea@@AAVCCharString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@J@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CMessageEventFilter_CanBeSeenOrHeard@@QAE@JJ@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_CanBeSeenOrHeard@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$?VVCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_CanBeSeenOrHeard@@@@ABVCMessageEventFilter_IsOfType@@ABVCMessageEventFilter_CanBeSeenOrHeard@@@Z

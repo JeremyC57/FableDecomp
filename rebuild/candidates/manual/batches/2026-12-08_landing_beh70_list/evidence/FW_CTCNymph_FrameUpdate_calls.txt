@@ -1,0 +1,60 @@
+279288c: 02190d40 ?GetWorld@CTCBase@@IBEAAVCWorld@@XZ
+2792891: 01b41bc0 ?GetFrame@CWorld@@SIJXZ
+27928d1: 018a9a90 ??0C3DVector@@QAE@XZ
+2792902: 0324b730 ?GetSplinePosition@CCardinalSpline@@QBEXAAVC3DVector@@M@Z
+279291c: 01aa5f60 ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+2792923: 018c0d30 ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+2792946: edx
+2792950: 02792290 ?PickNewTargetPos@CTCNymph@@IAEXXZ
+279295e: 01dbd600 ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@YI_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+2792981: 01db9890 ??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+2792988: 01cf3c00 ?GetPos@CThing@@QBEABVC3DVector@@XZ
+2792994: 027930e0 ?IsDecentAttackRange@CTCNymph@@QBE_NABVC3DVector@@@Z
+27929b8: 01aa5f60 ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+27929bf: 019016f0 ??$GetTC@VCTCTargetingBase@@@CThing@@QAE_NPAPAVCTCTargetingBase@@@Z
+27929d9: edx
+27929ed: eax
+27929f3: 01da3880 ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z
+2792a0c: 01da38f0 ??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z
+2792a1b: 018c29f0 ??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+2792a3d: 02f65650 ??0CWideString@@QAE@PB_W@Z
+2792a53: 02f60fa0 ??0CCharString@@QAE@PBDJ@Z
+2792a66: 02f60fa0 ??0CCharString@@QAE@PBDJ@Z
+2792a82: 02f89310 ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+2792a89: 02f8c400 ?GetDebugManager@CSystemManager@@QAEPAVCDebugManager@@XZ
+2792a90: 02f86100 ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+2792aac: 02f60f80 ??1CCharString@@QAE@XZ
+2792ab8: 02f60f80 ??1CCharString@@QAE@XZ
+2792ac7: 02f65630 ??1CWideString@@QAE@XZ
+2792ad4: DWORD
+2792af7: 02f65650 ??0CWideString@@QAE@PB_W@Z
+2792b0d: 02f60fa0 ??0CCharString@@QAE@PBDJ@Z
+2792b20: 02f60fa0 ??0CCharString@@QAE@PBDJ@Z
+2792b3c: 02f89310 ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+2792b43: 02f8c400 ?GetDebugManager@CSystemManager@@QAEPAVCDebugManager@@XZ
+2792b4a: 02f86100 ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+2792b66: 02f60f80 ??1CCharString@@QAE@XZ
+2792b72: 02f60f80 ??1CCharString@@QAE@XZ
+2792b81: 02f65630 ??1CWideString@@QAE@XZ
+2792b8e: DWORD
+2792c19: 01aa5f60 ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+2792c20: 01cf9280 ?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+2792c27: 01d09f90 ?SetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z
+2792c34: 02792290 ?PickNewTargetPos@CTCNymph@@IAEXXZ
+2792c3f: 01aa5f60 ?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+2792c5d: eax
+2792c8c: 02f65650 ??0CWideString@@QAE@PB_W@Z
+2792ca2: 02f60fa0 ??0CCharString@@QAE@PBDJ@Z
+2792cb8: 02f60fa0 ??0CCharString@@QAE@PBDJ@Z
+2792cd7: 02f89310 ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+2792cde: 02f8c400 ?GetDebugManager@CSystemManager@@QAEPAVCDebugManager@@XZ
+2792ce5: 02f86100 ?DoErrorMessage@CDebugManager@@QAE_NABVCCharString@@0ABVCWideString@@KW4EErrorType@NDebugManager@@@Z
+2792d04: 02f60f80 ??1CCharString@@QAE@XZ
+2792d10: 02f60f80 ??1CCharString@@QAE@XZ
+2792d1f: 02f65630 ??1CWideString@@QAE@XZ
+2792d2c: DWORD
+2792d52: 02f65650 ??0CWideString@@QAE@PB_W@Z
+2792d6b: 02f60fa0 ??0CCharString@@QAE@PBDJ@Z
+2792d81: 02f60fa0 ??0CCharString@@QAE@PBDJ@Z
+2792da6: 02f89310 ?GFGetSystemManager@@YIPAVCSystemManager@@XZ
+2792dad: 02f8c400 ?GetDebugManager@CSystemManager@@QAEPAVCDebugManager@@XZ

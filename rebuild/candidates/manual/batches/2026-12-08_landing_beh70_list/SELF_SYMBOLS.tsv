@@ -1,0 +1,3 @@
+address	symbol	status	leaf_given
+0094cb40	?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ	RELOCATION_MATCH	?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ
+0080fad0	?FrameUpdate@CTCNymph@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCNymph@@UAEXXZ

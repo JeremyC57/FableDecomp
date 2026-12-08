@@ -1,0 +1,14 @@
+0094cb40.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 3 BAD notes 0
+  0 BAD 004a9710 ?v00@CBaseIntelligentPointer@@UAEXXZ want ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+  1 BAD retail slot 013333b4 is not a code address in .text (our vftable longer than retail?)
+  2 BAD 004aa340 ?v01@?$CIntelligentPointer@VCThing@@@@UAEXXZ want ?TransferOut@?$CPersistContext_TransferableComponent@W4ESaveType@CWorld@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+  RETAIL_LONGER next dword 004aa320 is a code address (function entry, or after CC / C3 / C2 xx 00)
+0094cb40.obj ??_7?$CIntelligentPointer@VCThingObject@@@@6B@ retail 0125a858 slots 3 BAD notes 0
+  0 BAD 0065d7ba ?v00@CBaseIntelligentPointer@@UAEXXZ want ??_E?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
+  1 BAD retail slot 0133d820 is not a code address in .text (our vftable longer than retail?)
+  2 BAD 0065d863 ?v01@?$CIntelligentPointer@VCThingObject@@@@UAEXXZ want ??_E?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThingMarker@@@@UAEPAXI@Z
+0080fad0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 2 BAD notes 0
+  0 BAD 004a9710 ?v00@?$CIntelligentPointer@VCThing@@@@UAEXXZ want ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+  1 BAD retail slot 013333b4 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 004aa340 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

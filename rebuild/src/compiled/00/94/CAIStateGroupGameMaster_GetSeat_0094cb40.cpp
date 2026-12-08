@@ -5,9 +5,13 @@
 //   default branch flattens the vptr into data); members keep their offsets. Protected virtual.
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-// Grade: RELOCATION_MATCH (retry A 11b) -- the STLport list<CThing*> destructor (0x00792240) gets a same-TU auto_inline(off) body, so VC sees the local list's address never escapes and keeps its header node in esi for the whole function (this spilled to [esp+0x1c]); push_back links through STLport insert's n/prev locals; operator= reads the source item into a local before SetPItem
+// Grade: RELOCATION_MATCH (retry A 11b) -- the STLport _List_base<CThingObject*> destructor (0x00792240) gets a same-TU noinline body, so VC sees the local list's address never escapes and keeps its header node in esi for the whole function (this spilled to [esp+0x1c]); push_back links through STLport insert's n/prev locals; operator= reads the source item into a local before SetPItem
+// Port (agent BEH70, PRIORITY beh70, BEH69 NAME_FIXES): the row-local CStlList<CThing*> model (binder ??1?$CStlList@PAVCThing@@@@QAE@XZ -> 0x00792240) moved
+//   onto stlport/fable_containers.h list<CThingObject*> (FableWin.pdb GetSeat 0x02BCE4A0 constructs / destroys ?$list@PAVCThingObject@@ and calls its
+//   push_back / front / pop_front / size); ~list() { } is inline and calls ~_List_base out of line (FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE),
+//   ??1?$_List_base@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@QAE@XZ, 0x00792240's self (also bound by 0x0091B010).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0094CB40, 800 bytes (aligned frame, no EH frame).
-// Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (list nodes), ~list 0x00792240, CBaseIntelligentPointer GetPItem 0x00A01B50 /
+// Callees: malloc 0x00BFEA0E / free 0x00BFEA14 (list nodes), ~_List_base 0x00792240, CBaseIntelligentPointer GetPItem 0x00A01B50 /
 //   ctor 0x00A01B10 / SetPItem 0x00A01B90 / dtor 0x00A01C10 (CIntelligentPointer<CThingObject> vtable 0x0125A858,
 //   CIntelligentPointer<CThing> vtable 0x01238C6C), CVectorMap::LowerBound 0x0040F020 (inlined GetInterface 0x21, 0xB8,
 //   0xCF), CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CTCTavernTable::GetSeat 0x007B8840 /
@@ -16,6 +20,8 @@
 //   +0x4c, ActionPointIndex +0x64; CThing interface bitset +0x20, map +0x44, Dead +0x91 bit 0; table list component
 //   (interface 0x21) STLport list node at +0x0c.
 #include "fable_compiler.h"
+#define FABLE_RETAIL_STLP_LIST                              // list size / front / pop_front (stlport/fable_containers.h)
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE   // ~_List_base visible but out of line, as retail calls 0x00792240
 #include <stdlib.h>
 #include <new>
 #include "engine/CAIBrain.h"
@@ -53,50 +59,6 @@ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     return ((CThing*)p.GetPItem()) != 0 && !((CThing*)p.GetPItem())->IsDead();
 }
-template <class T> struct CListNode {
-    CListNode* _M_next;
-    CListNode* _M_prev;
-    T          _M_data;
-};
-template <class T> struct CStlList {               // STLport list<T> (node from malloc)
-    CListNode<T>* _M_node;
-    CStlList()
-    {
-        CListNode<T>* node = (CListNode<T>*)malloc(sizeof(CListNode<T>));
-        node->_M_next = node;
-        node->_M_prev = node;
-        _M_node = node;
-    }
-    ~CStlList();                                   // 0x00792240 (body below)
-    unsigned long size() const
-    {
-        unsigned long n = 0;
-        for (CListNode<T>* p = _M_node->_M_next; p != _M_node; p = p->_M_next)
-            ++n;
-        return n;
-    }
-    T& front() { return _M_node->_M_next->_M_data; }
-    void push_back(const T& x)
-    {
-        CListNode<T>* node = (CListNode<T>*)malloc(sizeof(CListNode<T>));
-        new (&node->_M_data) T(x);
-        CListNode<T>* n = _M_node;
-        CListNode<T>* prev = n->_M_prev;
-        node->_M_next = n;
-        node->_M_prev = prev;
-        prev->_M_next = node;
-        n->_M_prev = node;
-    }
-    void pop_front()
-    {
-        CListNode<T>* node = _M_node->_M_next;
-        CListNode<T>* next = node->_M_next;
-        CListNode<T>* prev = node->_M_prev;
-        prev->_M_next = next;
-        next->_M_prev = prev;
-        free(node);
-    }
-};
 struct CPointerListNode {
     CPointerListNode* _M_next;
     CPointerListNode* _M_prev;
@@ -129,20 +91,8 @@ struct CAIStateGroup_GameMaster : CAIStateGroup_GoToPub {
     protected: virtual bool GetSeat(); public:
 };
 
-// STLport list<CThing*>::~list() @ 0x00792240 (clear the nodes, free the header), compiled in this TU but kept
-// out of line as in retail.
-#pragma auto_inline(off)
-template <> CStlList<CThing*>::~CStlList()
-{
-    CListNode<CThing*>* node = _M_node->_M_next;
-    while (node != _M_node) {
-        CListNode<CThing*>* next = node->_M_next;
-        free(node);
-        node = next;
-    }
-    free(_M_node);
-}
-#pragma auto_inline(on)
+// ~_List_base<CThingObject*> @ 0x00792240: the stlport/fable_containers.h body, instantiated here as a noinline pick-any COMDAT
+//   (the landed 0x00792240 row's bytes); the TU calls it out of line, as retail does.
 
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
@@ -150,13 +100,13 @@ template <> CStlList<CThing*>::~CStlList()
 class CTCTavernGame { public: void RegisterGameMaster(CThingAICreature*); };
 bool CAIStateGroup_GameMaster::GetSeat()
 {
-    CStlList<CThing*> tables;
+    std::list<CThingObject*> tables;
     CTCTableList* tableList;
     if (!IS_THING_ALIVE(PPub) || !((CThing*)PPub.GetPItem())->GetTC(TCI_THING_OWNER, &tableList))
         return false;
     for (CPointerListNode* node = tableList->_M_node->_M_next; node != tableList->_M_node; node = node->_M_next) {
         if (IS_THING_ALIVE(node->_M_data) && ((CThing*)node->_M_data.GetPItem())->HasTC(TCI_TAVERN_TABLE))
-            tables.push_back(((CThing*)node->_M_data.GetPItem()));
+            tables.push_back((CThingObject*)node->_M_data.GetPItem());
     }
     if (tables.size() == 0)
         return false;

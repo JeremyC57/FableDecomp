@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00893c00   WARN SHARED_HEADER_AVAILABLE CFilter_Bind2 (engine/CFilter_Bind2.h)
+00893c00   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+00893c00   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+00893c00   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+00893c00   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00893c00   WARN SHARED_HEADER_AVAILABLE CGameScriptInterface (engine/CGameScriptInterface.h)
+00893c00   RELOCATION_MATCH PASS   MsgOnHeroHairTypeChanged
+00e50150   RELOCATION_MATCH PASS   WatchForNewHairdo
+00e50210   RELOCATION_MATCH PASS   WatchForNewBeard
+00e502e0   RELOCATION_MATCH PASS   WatchForNewTash
+
+WINS: 4
+  00893c00 RELOCATION_MATCH CGameScriptInterface::?MsgOnHeroHairTypeChanged@CGameScriptInterface@@UBE_NW4EClothingCoversArea@@AAVCCharString@@@Z
+  00e50150 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?WatchForNewHairdo@CV_BeardyBaldyScript@NScript@@QAEXXZ
+  00e50210 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?WatchForNewBeard@CV_BeardyBaldyScript@NScript@@QAEXXZ
+  00e502e0 RELOCATION_MATCH NScript::CV_BeardyBaldyScript::?WatchForNewTash@CV_BeardyBaldyScript@NScript@@QAEXXZ

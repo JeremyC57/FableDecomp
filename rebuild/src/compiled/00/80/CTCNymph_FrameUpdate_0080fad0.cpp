@@ -1,13 +1,13 @@
 // CTCNymph::FrameUpdate() -- while flying: once faded in, follow the flight spline for a second of world frames (then pick a new target position), keep ReadyToAttack from the live target's range or else adopt the owner's targeting target; while fading out after flying, fade the alpha down and hide the owner at zero; while fading in, fade the alpha up and kill the old effect at zero; then the base FrameUpdate
 // Naming wave 35c (queue land0411j 0x00A567A0): calls 0x00A567A0 as CCardinalSpline::GetSplinePosition(C3DVector&, float) const (Ego_r.pdb ?GetSplinePosition@CCardinalSpline@@QBEXAAVC3DVector@@M@Z; the out vector by reference).
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CTCNymph@@UAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0080FAD0, 593 bytes, plain `ret`.
 // Callees: CTCBase::GetWorld @ 0x00686A70, CWorld::GetWorldFrame @ 0x0049D870, CCardinalSpline::GetSplinePosition @ 0x00A567A0,
 //   the physics body's slot 30 (+0x78), CTCNymph::PickNewTargetPos @ 0x0080F270, IsDecentAttackRange @ 0x0080F190,
 //   CThing::GetPos @ 0x004C73D0, LowerBound @ 0x0040F020 (interface 8), the targeting component's slot 29 (+0x74),
-//   CIntelligentPointer<const CThing>(const CThing*) @ 0x00668B60 and operator= @ 0x00668B80 (both out of line),
+//   CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) @ 0x00668B60 and operator= @ 0x00668B80 (both out of line),
 //   CTCGraphicAppearance::SetAlpha @ 0x004BFAC0, __ftol2 @ 0x00BFEA70, the owner's slot 28, CThing::Kill @ 0x004C9B80,
 //   CBaseIntelligentPointer @ 0x00A01B10/0x00A01B50/0x00A01B90/0x00A01C10, CTCBase::FrameUpdate @ 0x006868A0.
 // Data: float frames per second 0x013844F4 (30.0), 1.0f/0.75f/0.25f/255.0f constants.
@@ -177,10 +177,15 @@ class CCardinalSpline { public:                                    // retail 0x1
     void GetSplinePosition(C3DVector& out, float t) const;  // 0x00A567A0
 };
 #pragma pack(push, 1)
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<const CThing>, vtable 0x0123E7D8
+// BEH70 port (PRIORITY beh70, BEH69 NAME_FIXES): PTarget is CIntelligentPointer<CThingCreatureBase> (Ego_r.pdb CTCNymph `PTarget`), whose
+//   (T*) ctor 0x00668B60 and operator= 0x00668B80 retail calls out of line (FableWin.pdb names them ??0 / ??4 ?$CIntelligentPointer@VCThingCreatureBase@@,
+//   the selves of the landed 0x00668B60 / 0x00668B80; BEH69 uBB's 0x0094BCA0 binds both): a declaration-only specialization of the row's local
+//   CIntelligentPointer (binder-only port, R-NFB11-3; was a made-up local pointer class with a const CThing* ctor).
+class CThingCreatureBase;
+template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8
     virtual void v00();
-    CIntelligentPointerConstThing(const CThing* item);              // 0x00668B60
-    CIntelligentPointerConstThing& operator=(const CIntelligentPointerConstThing& other);   // 0x00668B80
+    CIntelligentPointer(CThingCreatureBase* item);                                    // 0x00668B60
+    CIntelligentPointer& operator=(const CIntelligentPointer& other);                // 0x00668B80
     FABLE_FORCEINLINE bool IsAlive() const { return GetPItem() && !(((CThing*)GetPItem())->Flags91 & 1); }
 };
 #pragma pack(pop)
@@ -229,7 +234,7 @@ class CTCNymph : public CTCBase { public:
     unsigned char _pad5e[0x60 - 0x5e];
     long FadeCounter;                                       // +0x60
     long TotalFadeTime;                                     // +0x64
-    CIntelligentPointerConstThing PTarget;                  // +0x68
+    CIntelligentPointer<CThingCreatureBase> PTarget;        // +0x68 (Ego_r.pdb CTCNymph PTarget)
     bool IsDecentAttackRange(const C3DVector& target) const;      // 0x0080F190; NF236: Ego_r / FableWin spelling QBE (const)
     void FrameUpdate();
     protected:
@@ -258,7 +263,7 @@ void CTCNymph::FrameUpdate()
                 ReadyToAttack = false;
                 CTCTargeting* targeting;
                 if (ParentThing->GetInterface(&targeting, 8) && targeting->GetTarget()) {
-                    CIntelligentPointerConstThing target(targeting->GetTarget());
+                    CIntelligentPointer<CThingCreatureBase> target((CThingCreatureBase*)targeting->GetTarget());
                     PTarget = target;
                 }
             }

@@ -1,0 +1,9 @@
+# ppid: the 7259 landed sources / tests that (transitively) include engine/fable_nscript_forward.h, clang -E -P against the worktree include tree v a symlink copy with the run headers swapped in; positive control = the run rows
+# summary (the full per-file list, 7258 same lines, is kept outside the run, /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentBEH70/evidence_full/hair_PPID_includers_full.txt: 400 KB screen):  1 DIFF 4 control DIFF 1 global_RunCutsceneMacro_00cbfb7d: same 7258 same 
+# includers by top directory:  6924 rebuild/src 334 rebuild/tests 
+DIFF rebuild/src/compiled/00/cb/global_RunCutsceneMacro_00cbfb7d.cpp
+control DIFF 00893c00.cpp
+control DIFF 00e50150.cpp
+control DIFF 00e50210.cpp
+control DIFF 00e502e0.cpp
+global_RunCutsceneMacro_00cbfb7d: same after __FILE__ path normalisation (the only diff is fable_string.h's __FILE__ inside a dead if (0) assert: the symlink tree path)

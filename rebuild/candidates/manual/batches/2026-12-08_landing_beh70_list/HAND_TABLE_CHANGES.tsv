@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+rewitness	??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z	00668b60	0078e820	was witness 0080fad0, which no longer references it after this run; 0x0078E820 / 0x00793D20 / 0x0096C2E0 / 0x0091EB60 still call 0x00668B60 through this made-up spelling (NAME_FIXES.tsv)

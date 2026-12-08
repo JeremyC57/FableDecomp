@@ -6,6 +6,10 @@
 //   ~CCharString @ 0x0099EAE0.
 // Shape: the landed MsgOnExpressionPerformed 0x00893B00 body (same TU) once per area arm, each arm with its own success
 //   tail; the IsOfType filter is homed in the dead area slot.
+// EClothingCoversArea: the PDB enumerators (Ego_r.pdb / FableWin.pdb / Ego_d.pdb LF_ENUM W4EClothingCoversArea@@) from the shared
+//   fable_nscript_forward.h opt-in; the two tested areas are COVERS_BODY_AREA_HEAD (16) and COVERS_BODY_AREA_FACE (128).
+#define FABLE_RETAIL_ECLOTHINGCOVERSAREA_ENUM
+#include "engine/fable_nscript_forward.h"
 class CCharString { public:
     void* m_pData;
     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
@@ -63,7 +67,6 @@ class CWorld { public:
     unsigned char                _pad04[0x5c];
     CMessageEventManager_Retail* PMessageEventManager_Data;   // +0x60 (engine/CWorld.h)
 };
-enum EClothingCoversArea { CLOTHING_COVERS_HAIR = 0x10, CLOTHING_COVERS_FACIAL_HAIR = 0x80 };   // the two tested bits (names descriptive)
 class CGameScriptInterface { public:
     virtual void v000();
     CWorld* World;                                  // +0x04 (engine/CGameScriptInterface.h)
@@ -84,14 +87,14 @@ bool CGameScriptInterface::MsgOnHeroHairTypeChanged(EClothingCoversArea area, CC
     long frame = GetMinWorldFrameForMessages();
     long maxFrame = GetMaxWorldFrameForMessages();
     CMessageEventManager_Retail* messages = World->PMessageEventManager_Data;
-    if (area == CLOTHING_COVERS_HAIR) {
+    if (area == COVERS_BODY_AREA_HEAD) {
         CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x39) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
         if (message) {
             CCharString text = GDefStringTable.GetString(DefinitionManager->GetDefNameFromGlobalIndex(message->m_extraData).m_index);
             name = text;
             return true;
         }
-    } else if (area == CLOTHING_COVERS_FACIAL_HAIR) {
+    } else if (area == COVERS_BODY_AREA_FACE) {
         CMessageEvent_Retail* message = messages->FindMostRecentMessage(CMessageEventFilter_IsOfType(0x3a) && CMessageEventFilter_CanBeSeenOrHeard(frame, maxFrame));
         if (message) {
             CCharString text = GDefStringTable.GetString(DefinitionManager->GetDefNameFromGlobalIndex(message->m_extraData).m_index);

@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given
+00e50150	?WatchForNewHairdo@CV_BeardyBaldyScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForNewHairdo@CV_BeardyBaldyScript@NScript@@QAEXXZ
+00e50210	?WatchForNewBeard@CV_BeardyBaldyScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForNewBeard@CV_BeardyBaldyScript@NScript@@QAEXXZ
+00e502e0	?WatchForNewTash@CV_BeardyBaldyScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForNewTash@CV_BeardyBaldyScript@NScript@@QAEXXZ
+00893c00	?MsgOnHeroHairTypeChanged@CGameScriptInterface@@UBE_NW4EClothingCoversArea@@AAVCCharString@@@Z	RELOCATION_MATCH	?MsgOnHeroHairTypeChanged@CGameScriptInterface@@UBE_NW4EClothingCoversArea@@AAVCCharString@@@Z

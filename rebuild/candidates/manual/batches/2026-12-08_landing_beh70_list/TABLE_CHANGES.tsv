@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	??1?$CStlList@PAVCThing@@@@QAE@XZ	00792240	0094cb40	no landed row binds the row-local list model after this run (0x0094CB40 now calls the _List_base<CThingObject*> destructor, already bound at 00792240 by witness 0091b010)

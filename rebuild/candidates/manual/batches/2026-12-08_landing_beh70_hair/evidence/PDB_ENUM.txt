@@ -1,0 +1,38 @@
+== Ego_r.pdb (llvm-pdbutil dump -types after anniv/repack4k.py; Ego_d.pdb dumps directly: LF_ENUM 0xCE11, the same 11 enumerators)
+             class type = 0x2729, this type = 0x278C, this adjust = 0
+             calling conv = thiscall, options = None
+    0xD04E | LF_FIELDLIST [size = 324]
+             - LF_ENUMERATE [COVERS_BODY_AREA_NULL = 0]
+             - LF_ENUMERATE [COVERS_BODY_AREA_FEET = 1]
+             - LF_ENUMERATE [COVERS_BODY_AREA_LEGS = 2]
+             - LF_ENUMERATE [COVERS_BODY_AREA_ARSE = 4]
+             - LF_ENUMERATE [COVERS_BODY_AREA_BODY = 8]
+             - LF_ENUMERATE [COVERS_BODY_AREA_HEAD = 16]
+             - LF_ENUMERATE [COVERS_BODY_AREA_ARMS = 32]
+             - LF_ENUMERATE [COVERS_BODY_AREA_HANDS = 64]
+             - LF_ENUMERATE [COVERS_BODY_AREA_FACE = 128]
+             - LF_ENUMERATE [COVERS_BODY_AREA_MOUSTACHE = 256]
+             - LF_ENUMERATE [COVERS_BODY_AREA_HORN = 512]
+    0xD04F | LF_ENUM [size = 60] `EClothingCoversArea`
+             unique name: `W4EClothingCoversArea@@`
+             field list: 0xD04E, underlying type: 0x0074 (int)
+             options: has unique name
+== FableWin.pdb
+             class type = 0x23E2, this type = 0xCDF2, this adjust = 0
+             calling conv = thiscall, options = None
+    0xCE10 | LF_FIELDLIST [size = 324]
+             - LF_ENUMERATE [COVERS_BODY_AREA_NULL = 0]
+             - LF_ENUMERATE [COVERS_BODY_AREA_FEET = 1]
+             - LF_ENUMERATE [COVERS_BODY_AREA_LEGS = 2]
+             - LF_ENUMERATE [COVERS_BODY_AREA_ARSE = 4]
+             - LF_ENUMERATE [COVERS_BODY_AREA_BODY = 8]
+             - LF_ENUMERATE [COVERS_BODY_AREA_HEAD = 16]
+             - LF_ENUMERATE [COVERS_BODY_AREA_ARMS = 32]
+             - LF_ENUMERATE [COVERS_BODY_AREA_HANDS = 64]
+             - LF_ENUMERATE [COVERS_BODY_AREA_FACE = 128]
+             - LF_ENUMERATE [COVERS_BODY_AREA_MOUSTACHE = 256]
+             - LF_ENUMERATE [COVERS_BODY_AREA_HORN = 512]
+    0xCE11 | LF_ENUM [size = 60] `EClothingCoversArea`
+             unique name: `W4EClothingCoversArea@@`
+             field list: 0xCE10, underlying type: 0x0074 (int)
+             options: has unique name

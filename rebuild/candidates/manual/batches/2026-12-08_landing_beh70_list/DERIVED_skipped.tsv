@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+add	?v00@?$CIntelligentPointer@VCThing@@@@UAEXXZ	004a9710	0080fad0	HP26 slot witness: ??_7?$CIntelligentPointer@VCThing@@@@6B@ slot 0 emitted by landed row 0080fad0 (other_spelling; target agree_pdb)
+add	?v00@CBaseIntelligentPointer@@UAEXXZ	004a9710	0094cb40	HP26 slot witness: ??_7?$CIntelligentPointer@VCThing@@@@6B@ slot 0 emitted by landed row 0094cb40 (other_spelling; target agree_pdb)
+add	?v00@CBaseIntelligentPointer@@UAEXXZ	0065d7ba	0094cb40	HP26 slot witness: ??_7?$CIntelligentPointer@VCThingObject@@@@6B@ slot 0 emitted by landed row 0094cb40 (other_spelling; target agree_pdb)

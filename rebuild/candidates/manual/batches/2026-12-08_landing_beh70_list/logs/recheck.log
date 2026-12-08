@@ -1,0 +1,27 @@
+addr       parity           behav  name
+0080fad0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CSpecialEffectsDef (engine/CSpecialEffectsDef.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CTCDParticleEmitter (engine/CTCDParticleEmitter.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CCardinalSpline (engine/CCardinalSpline.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CNymphDef (engine/CNymphDef.h)
+0080fad0   WARN SHARED_HEADER_AVAILABLE CTCNymph (engine/CTCNymph.h)
+0080fad0   RELOCATION_MATCH PASS   FrameUpdate
+0094cb40   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CTCTavernTable (engine/CTCTavernTable.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CTCTavernGameCoinGolf (engine/CTCTavernGameCoinGolf.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_GoToPub (engine/CAIStateGroup_GoToPub.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_GameMaster (engine/CAIStateGroup_GameMaster.h)
+0094cb40   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+0094cb40   RELOCATION_MATCH PASS   GetSeat
+
+WINS: 2
+  0080fad0 RELOCATION_MATCH CTCNymph::?FrameUpdate@CTCNymph@@UAEXXZ
+  0094cb40 RELOCATION_MATCH CAIStateGroup_GameMaster::?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ

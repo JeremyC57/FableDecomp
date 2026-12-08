@@ -1,0 +1,3 @@
+- hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+- pk_all --leaf on all 2 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 1 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+- re-witness (slot reader, 2 rows): rows with a missing pair 0 of 2; control 4 of 4 table lines reproduced (0 through a slot), 0 not

@@ -1,0 +1,8 @@
+nonstrict 00893c00 EQUAL 6 sections, 13 symbols
+nonstrict 00e50150 EQUAL 2 sections, 4 symbols
+nonstrict 00e50210 EQUAL 2 sections, 4 symbols
+nonstrict 00e502e0 EQUAL 2 sections, 4 symbols
+strict 00e50150 EQUAL 2 sections, 4 symbols
+strict 00e50210 EQUAL 2 sections, 4 symbols
+strict 00e502e0 EQUAL 2 sections, 4 symbols
+control (00e50150 v 00e50210): DIFF section .text / .text differs (bytes False, relocs False, chars True); symbols differ: [('?WatchForNewBeard@CV_BeardyBaldyScript@NScript@@QAEXXZ', '.text', 0, 2), ('?WatchForNewHairdo@CV_BeardyBaldyScript@NScript@@QAEXXZ', '.text', 0, 2)]

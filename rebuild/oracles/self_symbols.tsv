@@ -11985,7 +11985,7 @@ address	symbol	status	leaf_given
 0080f270	?PickNewTargetPos@CTCNymph@@IAEXXZ	RELOCATION_MATCH	?PickNewTargetPos@CTCNymph@@IAEXXZ
 0080f5e0	?StartFlyingAround@CTCNymph@@QAEXJ@Z	RELOCATION_MATCH	StartFlyingAround
 0080f870	?StopFlyingAround@CTCNymph@@QAEXJ@Z	RELOCATION_MATCH	StopFlyingAround
-0080fad0	?FrameUpdate@CTCNymph@@UAEXXZ	RELOCATION_MATCH	FrameUpdate
+0080fad0	?FrameUpdate@CTCNymph@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCNymph@@UAEXXZ
 0080fd30	?GetShouldSummon@CTCNymph@@QAE_NXZ	RELOCATION_MATCH	GetShouldSummon
 0080fd90	?OnInitialActivate@CTCNymph@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
 008100a0	?OnInitialActivate@CTCDExplosiveTrail@@UAEXXZ	RELOCATION_MATCH	OnInitialActivate
@@ -29672,3 +29672,4 @@ address	symbol	status	leaf_given
 00c14f90	??1PKCDeferredBank@@UAE@XZ	RELOCATION_MATCH	??1PKCDeferredBank@@UAE@XZ
 00c22520	??1CSoundEventSet@@QAE@XZ	RELOCATION_MATCH	??1CSoundEventSet@@QAE@XZ
 00c2a9b0	??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ	RELOCATION_MATCH	??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ
+00893c00	?MsgOnHeroHairTypeChanged@CGameScriptInterface@@UBE_NW4EClothingCoversArea@@AAVCCharString@@@Z	RELOCATION_MATCH	?MsgOnHeroHairTypeChanged@CGameScriptInterface@@UBE_NW4EClothingCoversArea@@AAVCCharString@@@Z
