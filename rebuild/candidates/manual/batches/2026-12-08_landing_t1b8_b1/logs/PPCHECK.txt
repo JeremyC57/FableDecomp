@@ -1,0 +1,2 @@
+ppcheck same 00cff110.cpp
+ppcheck same 00cff110_test.cpp

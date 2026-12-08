@@ -412342,6 +412342,13 @@ $catalog = @(
         TestSource = '00/dc/NScriptCQOakValeBanditRaidScript_WatchForLevelChanges_00dc0ff0_test.cpp'
         PassPattern = '00dc0ff0_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00cff110'
+        Module = 'NScript::CQ_AwakeningTheOracleScript'
+        Source = '00/cf/NScriptCQAwakeningTheOracleScript_WatchForAliveTablets_00cff110.cpp'
+        TestSource = '00/cf/NScriptCQAwakeningTheOracleScript_WatchForAliveTablets_00cff110_test.cpp'
+        PassPattern = '00cff110_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

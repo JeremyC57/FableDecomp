@@ -29605,3 +29605,4 @@ address	symbol	status	leaf_given
 0062a180	?EAControlledCreaturePlayerInteraction@CWorld@@QAEXPBVCGameEvent@@@Z	RELOCATION_MATCH	?EAControlledCreaturePlayerInteraction@CWorld@@QAEXPBVCGameEvent@@@Z
 00ed2bb0	?WatchForCompleteTune@CV_SingingStonesScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForCompleteTune@CV_SingingStonesScript@NScript@@QAEXXZ
 00dc0ff0	?WatchForLevelChanges@CQ_OakValeBanditRaidScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForLevelChanges@CQ_OakValeBanditRaidScript@NScript@@QAEXXZ
+00cff110	?WatchForAliveTablets@CQ_AwakeningTheOracleScript@NScript@@QAEXXZ	RELOCATION_MATCH	?WatchForAliveTablets@CQ_AwakeningTheOracleScript@NScript@@QAEXXZ

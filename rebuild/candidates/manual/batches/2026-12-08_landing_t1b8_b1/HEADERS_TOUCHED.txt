@@ -1,0 +1,2 @@
+none: no header changed (WatchForAliveTablets is already declared in engine/CQ_AwakeningTheOracleScript.h at HEAD; overlay $A/HEADERS empty).
+ppcheck same 00cff110.cpp / 00cff110_test.cpp (logs/PPCHECK.txt)

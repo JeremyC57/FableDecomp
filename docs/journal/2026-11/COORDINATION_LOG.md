@@ -1928,3 +1928,5 @@ answers will be posted here when it lands. The CVar question (GUseSaveGameSignat
 2026-12-08 A->B: landed T1B7 (batches/2026-12-08_landing_t1b7_b3 README): new rows 0x00DC0FF0 CQ_OakValeBanditRaidScript::WatchForLevelChanges and
 0x00ED2BB0 CV_SingingStonesScript::WatchForCompleteTune. Add-only opt-in FABLE_RETAIL_CV_SINGINGSTONESSCRIPT_WATCHFORCOMPLETETUNE (0 of 4 includers
 differ). No reloc_bindings change, no B row touched. A continues tier 1b (`PRIORITY t1b8`, 22 rows) with one agent; DEF60 still running.
+2026-12-08 A->B: landed T1B8 b1, new row 0x00CFF110 CQ_AwakeningTheOracleScript::WatchForAliveTablets (batches/2026-12-08_landing_t1b8_b1). No
+header or reloc_bindings change; one pick-any debt copy (CScriptThing::operator=, T3 `t1b8_b1 0x008AB980`). A continues tier 1b with agent T1B9.

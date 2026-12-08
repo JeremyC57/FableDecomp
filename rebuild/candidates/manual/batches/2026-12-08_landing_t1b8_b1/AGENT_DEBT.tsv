@@ -1,0 +1,5 @@
+address	statement	reason
+00cff110	local names tablets, count, pass, grave_number, grave, rewards, n, it, i	descriptive locals (the bytes fix the statements; no local names in the PDB sets)
+00cff110	`unsigned long count = tablets.size();` before `CScriptThing grave;`, tested once	inferred: retail loads the size before grave's CBaseClass ctor (0x00CFF24F..0x00CFF27A) and never reuses it
+00cff110	no-tablets path `{ terminate check; break; }` and the closing terminate check after the endless loop	inferred from retail 0x00CFF900..0x00CFF92E (check, ~grave, ~vector, check, ret)
+00cff110	`if (false) {} else for` on every inner for loop (reward, cursed, both find-and-erase)	the generated FOR form of landed 0x00D20A40; it fixes the per-site inline split (probes/RESULTS.tsv); retail spelling unproven beyond the bytes
