@@ -10,7 +10,7 @@
 //   lines compile out of the release build.
 // Header opt-in (touches A-area header engine/CSalOutputKS.h): new add-only FABLE_RETAIL_CSALFILE_CREATE -- the SDK's inline
 //   CSalFile::Create / IsOpen and the CreateFileA import. Name note: the SDK binds 0x012B8FF4 as __uuidof(0)'s
-//   __GUID_00000000_0000_0000_0000_000000000000; the landed 0x00C5DB40 binds it as ?g_anyDeviceGuid@@3U_GUID@@B (NAME_FIXES.tsv).
+//   __GUID_00000000_0000_0000_0000_000000000000; the landed 0x00C5DB40 binds the same name since A's NFB14 guid (&__uuidof(0)).
 // Grade: RELOCATION_MATCH (b1208 run 19, first grade)
 #define FABLE_RETAIL_CSALFILE_CREATE
 #include "engine/CSalOutputKS.h"

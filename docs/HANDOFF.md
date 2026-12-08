@@ -208,6 +208,8 @@ of `docs/journal/FINDINGS_LOG.md`. Solved problems: the 2026-11-0x lines at the 
   - continue the near misses listed in ROADMAP;
   - the object-mode holds (0x00DDD430, 0x00CF4EC0, 0x00DA8BF0, 0x00DAADD0) wait for that build mode.
 - **Rulings.** EXTRA_RULES "2026-12-08 advisor decisions" covers compile-order scaffolding and 0x00A7A0A0.
+- **Freed by A's naming runs, landed after the stop.** 0x0082AFA0 (NFB1 setfind + NFB15 q592; `_acctB_b12a2_82afa0`) and 0x00C298D0
+  `_Insert_n` (NFB1 c298, `rtm-vs2003` /MD; catch blocks 0x00C29A30 / 0x00C29A3C kept as interior rows; `_acctB_b12b2_c298d0`).
 
 ## Account B, 2026-12-02
 

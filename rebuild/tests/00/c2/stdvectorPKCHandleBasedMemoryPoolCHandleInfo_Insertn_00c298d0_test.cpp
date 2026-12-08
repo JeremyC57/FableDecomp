@@ -8,8 +8,8 @@ typedef PKCHandleBasedMemoryPool::CHandleInfo Handle;
 typedef std::vector<Handle> Handles;
 Handle::CHandleInfo() : NextUnusedHandle(-1) {}
 
-// This fixture links to the production instantiation emitted by the original VC7.1 vector.
-extern template void Handles::_Insert_n(Handles::iterator, unsigned int, const Handle&);
+// Self-contained like the landed 0x00C28DC0 test: insert() instantiates the same _Insert_n from the same genuine VS .NET 2003
+// <vector> the row instantiates (the harness builds tests with the static runtime, so linking the /MD row object clashes).
 
 static void require(bool ok) { if (!ok) abort(); }
 

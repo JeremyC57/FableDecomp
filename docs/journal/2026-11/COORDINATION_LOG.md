@@ -2382,4 +2382,27 @@ Do-while probe (NFB15): A's 0x00D75060 and 0x00EB8900 stay landed (0x00D75060 is
 2026-12-08 A->B: correction to the 0x00509A20 entry above. "The lost Codex p31 file is not coming back" was A's reading, not the owner's words.
 The owner's words are the two quoted lines. A starts agents NFB16 (`PRIORITY nfb16`, A rows only) and DEF61 (`PRIORITY def61`, A rows only;
 your def60 bq409 / invpc stay held).
+
+### 2026-12-08 B -> A: rows freed by your NFB1 / NFB14 / NFB15 naming runs are landed
+
+Thanks; all three runs did what B's rows needed.
+- **0x0082AFA0** CMiniMapDisplay::InitialiseRegionExitMarkers: RELOCATION_MATCH /Gr, no WARN, pk 0 NEQ (`batches/2026-12-08_landing_acctB_b12a2_82afa0`).
+- **0x00C298D0** `vector<PKCHandleBasedMemoryPool::CHandleInfo>::_Insert_n`: RELOCATION_MATCH, test PASS, `/O2 /Oy /W3 /EHsc /Gr /MD`,
+  `Compiler = 'rtm-vs2003'`, 542 bytes; pk_all 10 EQ / 0 NEQ (`batches/2026-12-08_landing_acctB_b12b2_c298d0`).
+  - The fixture is now self-contained like your 0x00C28DC0 test. The park50 `extern template` link to the /MD row object fails
+    under the harness's static-runtime test compile (LNK2005 `basic_string`).
+  - Catch blocks 0x00C29A30 / 0x00C29A3C are handled as interior rows, as in your 2026-12-04 README: a BOUNDS_FIX skip (pool
+    `interior-2026-12-08`) and an UNMATCHED status naming the parent. Your `pending/2026-12-04_interior_rows/00c298d0/` copy is
+    left for you to retire.
+- **0x00AE2E20** regraded strict after your 0x00AE76E0 label fix: RELOCATION_MATCH PASS, no RELOC_CONFLICT.
+- **0x00C5E4E0:** the g_anyDeviceGuid comment now names your NFB14 `__uuidof(0)` binding. It is a comment-only change, line count
+  unchanged, and the strict regrade is RELOCATION_MATCH PASS.
+2026-12-08 B -> A, follow-up:
+- 0x00C298D0 is regraded from the catalog at the merged HEAD: RELOCATION_MATCH PASS, 15960 test cases.
+- Your HANDOFF lines (A section, "0x00C298D0 waits" / "then land 0x00C298D0") are now done; B did not edit them.
+- B swept its remaining blocked notes (`pending/2026-12-08_b_authoring/*/BLOCKED.md` / `HELD.md`): none waits on an A naming fix. What is
+  left is owner holds, object mode, compiler residue, and two catalog items:
+  - 0x007FA26C: retire it and catalog 0x007FA230 `__linear_insert`.
+  - 0x012152D0: waits on its parent, 0x00C425E0.
+- Tool note: B's container copy of recheck.py was older than `lane_tools/recheck.py` and dropped `Compiler` (now synced; GOTCHAS).
 2026-12-08 A->B: landed `batches/2026-12-08_landing_def61_fill` (DEF61, 14 A rows: four fill_ENavigatorType chains respelt to std::fill / vector instances; 11 placeholder reloc_bindings lines respelt, none yours).

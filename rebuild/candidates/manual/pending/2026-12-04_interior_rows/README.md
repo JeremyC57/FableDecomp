@@ -38,7 +38,10 @@ them too. The other eight `Catch@` catalog rows are not interior (a naming quest
 **Rows whose parent is not landed (outside this group):** 004199c0 and 005b9641 are not inside any catalog row.
 0x00C29A30 and 0x00C29A3C are the catch blocks of 0x00C298D0, below.
 
-## 0x00C298D0 std::vector<PKCHandleBasedMemoryPool::CHandleInfo>::_Insert_n (held)
+## 0x00C298D0 std::vector<PKCHandleBasedMemoryPool::CHandleInfo>::_Insert_n (landed by B; draft retired)
+
+**2026-12-08:** account B landed this row (`batches/2026-12-08_landing_acctB_b12b2_c298d0`), so the `00c298d0/` draft folder is removed.
+The text below is kept as history.
 
 `00c298d0/` holds the park50 primary and fixture, respelt onto `libpk/PKCHandleBasedMemoryPool.h` (owner naming
 2026-12-03). It is not registered. Blockers:
