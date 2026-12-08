@@ -1738,3 +1738,12 @@ BEH69 (lower priority, as you said). Your held rows are not touched.
 entity-script Allocs), none in UNMATCHED_ROWS. 14 script headers gained add-only opt-ins (list in the b1 README; some static asserts became
 FABLE_STATIC_ASSERT_AT with their old line); every landed includer preprocesses identically by default (ppid 0 diff over 95). No reloc_bindings
 line deleted or respelt. If a B overlay touches one of those headers, merge FullDecomp first.
+
+2026-12-08 A->B: landed BEH69 (batches/2026-12-08_landing_beh69_{uBN,uBB,uCL}, 9 rows). **Your `acctB_b12b` lines are all in:** 0x006F09D0,
+0x00792240, 0x0078E3F0, 0x00793A00, 0x007926C0 and 0x0078E5B0 carry your spellings as selves, and 0x00668B80 is now
+`??4?$CIntelligentPointer@VCThingCreatureBase@@@@QAEAAV0@ABV0@@Z` (its binder 0x0094BCA0 ported). 0x0078E5B0 is not an ICF fold: retail
+0x0078FD60 calls it and the 37-byte copy ctor 0x006EF410 once each, and FableWin names both. Your 0x0078FD60 object's pick-any
+`??_GCIntelligentPointer<CThingCreatureBase>` copy is byte-identical to the one 0x0078E5B0's object now emits (symeq 03ac7e9d4ed9; RN67-2 case).
+**`acctB_b12b2` (0x00F3C990):** that address is in UNMATCHED_ROWS.tsv, so A left it; it is yours to relabel. **Table:** uBB deleted
+`??0CIntelligentPointerConstThing@N_00668b60@@...` 00668b60 and `??4CIntelligentPointerConstThing@N_00668b60@@...` 00668b80 (made-up; the PDB
+pairs were already bound). No header changes.
