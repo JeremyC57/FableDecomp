@@ -4896,7 +4896,7 @@ line	tag	address	correct_symbol	status	other_spellings
 6654	land0811b	00ac1fb0	?Lock@CSkyIndexBufferCalls@@QAEPAXIII@Z	open	?Lock@CIndexBuffer@@QAEPAEKKK@Z
 6655	land0811b	00ac1f00	?Unlock@CSkyIndexBufferCalls@@QAEXXZ	open	?Unlock@CIndexBuffer@@QAEXXZ
 6656	land0811b	009cc410	?LookupValue@CVectorMap_006e3ab0@@QAEPAXK@Z	open	?FindIndexBySymbolCRC@CBankFile@@QBEKK@Z
-6657	land0811b	00616580	?find@CAnimSet@@QAE?AUCAnimSetIterator@@ABJ@Z	closed	
+6657	land0811b	00616580	?find@CAnimSet@@QAE?AUCAnimSetIterator@@ABJ@Z	partial	??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z
 6659	land0811d	0066b370	?UpdateSounds@CTCSoundPlayer@@QAEXXZ	open	?PlayAllSoundEvents@CTCSoundPlayer@@QAEXXZ
 6660	land0811d	0050a650	?GetMapNavigationAreaInit@CWorldMap@@QAEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaInit@@@Z	open	?GetMapNavigationAreaInit@CWorldMap@@IBEXJPBVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaInit@@@Z
 6661	land0811d	0063adf0	?GetStrongestEngineThemeAt@CWorldMap@@QAEJABVC3DVector@@PAJ@Z;	open	?GetStrongestEngineThemeAt@CWorldMap@@QBEJABVC3DVector@@AAJ@Z
@@ -7617,7 +7617,7 @@ line	tag	address	correct_symbol	status	other_spellings
 9702	land1113fy	00429f43	?DeleteData@?$CCountedPointer@VCAction@NUISystem@@@@SIXPAX@Z	closed	
 9703	land1113fy	006d8300	?AddTrainableStatExperience@CTCHeroExperience@@QAEXW4EHeroExperienceStatCategory@@J@Z	closed	
 9704	land1113fy	0129ba3c	?DELTA_NOTIONAL_ZERO@@3MB	closed	
-9705	land1113fy	00616580	??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z	open	?find@CAnimSet@@QAE?AUCAnimSetIterator@@ABJ@Z
+9705	land1113fy	00616580	??$find@J@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QBE?AU?$_Rb_tree_iterator@JU?$_Const_traits@J@std@@@1@ABJ@Z	partial	?find@CAnimSet@@QAE?AUCAnimSetIterator@@ABJ@Z
 9706	land1113fy	005d96f0	?GetUIInventoryCategory@CTCInventoryItem@@SI?AW4EUIInventoryCategory@@J@Z	closed	
 9707	land1113fy	0059b79a	?GetMenuBranchFromDefIndex@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	closed	
 9708	land1113fy	0059c0c6	?GetMenuBranchFromDefIndexPC@CTCInventoryTrade@@AAEPAVCComponent@NUISystem@@JPAV23@AAW4EItem_Menu_Type@1@@Z	closed	
@@ -8273,7 +8273,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10391	land1116p23	00550a70	??0CEnginePrimitive2DAnimatingMesh@@QAE@_KKABVC3DAnimationBlendState@@ABVC2DBoxF@@ABVC3DBoundingSphere@@ABVC3DOrientationInterpolator@@W4EEngineInterpolationSet@@EVCRGBColour@@@Z	closed	
 10392	land1116p23	004c2df0	??1C3DAnimationBlendState@@UAE@XZ	closed	
 10393	land1116p23	00c12e50	?PlayStreamed@CSoundEventManager@@UAEJPAVCStreamSoundBank@@JKPBUInput@@@Z	open	?PlayEvent@CSoundEventManager@@UAEHAAVCBank@LHA@@IIABVCEventPlayOptions@3@@Z
-10394	land1116p23	00c2cbd0	??0CEventScript@@QAE@PAUCScriptOwner@@@Z	no_binding	
+10394	land1116p23	00c2cbd0	??0CEventScript@@QAE@PAUCScriptOwner@@@Z	closed	
 10396	land1116fu	00657280	?ShowScreenshotMessage@CDrawNPCName@NPlayerGui@@QAEXXZ	closed	
 10397	land1116fu	00747330	?InitialiseSneakSpeed@CTCStealth@@AAEXXZ	closed	
 10401	land1116fu	0069d520	?_M_insert@?$_Rb_tree@W4EMode@NCameraModes@@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@U?$_Select1st@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@4@U?$less@W4EMode@NCameraModes@@@4@V?$allocator@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@4@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBW4EMode@NCameraModes@@V?$CCountedPointer@VCBaseInit@NCameraModes@@@@@2@0@Z	closed	
@@ -11290,3 +11290,12 @@ line	tag	address	correct_symbol	status	other_spellings
 14447	acctB_b12b14	0069c2f0	?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z	partial	?Reset@CCameraModePointer@@QAEXPAUCCameraMode@@@Z
 14448	acctB_b12b14	0069df80	??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	closed	
 14449	acctB_b12b14	0056e330	??0CSnapToPoint@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	partial	??0CSnapToPoint@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@VCCameraModeDef@@@@PAVCThing@@@Z
+14452	acctB_b12b16	00c2cc60	??1CEventScript@@UAE@XZ	open	??1CEventScript@@QAE@XZ
+14453	acctB_b12b16	00c2c700	??1CScriptRoot@@UAE@XZ	open	??1T@@QAE@XZ
+14454	acctB_b12b16	00c2cd90	??1?$PKCTRList@UCEvent@@@@UAE@XZ	open	??1T@@QAE@XZ
+14455	acctB_b12b16	00c2d030	??1CEventContainer@@UAE@XZ	no_binding	
+14456	acctB_b12b16	00c147d0	??1CFlagOverride@@UAE@XZ	open	??1T@@QAE@XZ
+14457	acctB_b12b16	00c2d0a0	??_GCEventScript@@UAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+14458	acctB_b12b16	00c2d080	??_GCEventContainer@@UAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+14459	acctB_b12b16	00c2c6e0	??_GCFlagOverride@@UAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+14460	acctB_b12b16	00c0b7b0	?Update@CRampedParam@@QAEXM@Z	partial	@SubPeek@8

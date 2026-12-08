@@ -1,0 +1,2 @@
+tag	address	kind	replaces	reason
+t1b12_b3	0x007E70E0	debt (pick-any copy)	-	?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ: 0x00D45DD0 emits a NEQ copy (pk_all 53 B retail), not leaf-referenced, bound at HEAD (reloc_bindings, witness 0x00CD2770); symeq 0cdfd1dc51da = the landed 0x00D6D670 / 0x00D8BCD0 emitters (0x00E16E00 9f0e4646c426, 0x00CBFB7D 08499d2ecb32 already differ). 2026-11-21 case. Emitter: 0x00D45DD0.

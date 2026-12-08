@@ -1,0 +1,3 @@
+RAWDIFF rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScript_RunTutorials_00d45dd0.cpp
+DIFF rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScript_RunTutorials_00d45dd0.cpp
+lvl1=0 files=18 differ_raw=1 differ_ignoring_blank_lines=1 overlay_pp_errors=0

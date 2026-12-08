@@ -1,0 +1,17 @@
+== ??_GCScriptGameResourceObjectScriptedThingBase@@UAEPAXI@Z
+77706180142a insns=28 cmp_00d45dd0.obj
+f69f6c9db895 insns=11 00cbfb7d.obj
+77706180142a insns=28 00e16e00.obj
+== ??_GCScriptGameResourceObjectMovieBase@@UAEPAXI@Z
+77706180142a insns=28 cmp_00d45dd0.obj
+c1df4bf7060e insns=15 00d49a20.obj
+== ??_GCScriptGameResourceObjectBase@@UAEPAXI@Z
+18d816331096 insns=12 cmp_00d45dd0.obj
+766470c3b0cd insns=12 00cbfb7d.obj
+== ??_GCScriptThing@@UAEPAXI@Z
+c147841e7212 insns=28 cmp_00d45dd0.obj
+c147841e7212 insns=28 00d20a40.obj
+== ReleaseData (NEQ pick-any copy 007e70e0)
+0cdfd1dc51da insns=19 cmp_00d45dd0.obj
+9f0e4646c426 insns=19 00e16e00.obj
+08499d2ecb32 insns=18 00cbfb7d.obj

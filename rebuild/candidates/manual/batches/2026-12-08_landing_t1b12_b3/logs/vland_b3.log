@@ -1,0 +1,8 @@
+addr       parity           behav  name
+00d45dd0   RELOCATION_MATCH PASS   RunTutorials
+
+WINS: 1
+  00d45dd0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::?RunTutorials@CQ_GuildTrainingScript@NScript@@QAEXXZ
+
+LANDED 1 wins into src/compiled + tests + catalog + oracle
+  NScriptCQGuildTrainingScript_RunTutorials_00d45dd0

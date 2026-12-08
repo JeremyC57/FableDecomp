@@ -4270,6 +4270,7 @@ address	set	witnessed_by_other_row	symbol
 009c9fc0	fablewin	y	??1?$CCountedPointer@VCBankFileAsyncEntry@@@@QAE@XZ
 009cb8f0	fablewin	y	??0CBankCreatorException@@QAE@ABVCCharString@@0@Z
 009cb930	fablewin	y	?GetText@CBankCreatorException@@QBE?AVCCharString@@XZ
+009d1c10	fablewin	y	??$fill@PAPAVCBankFileEntryUpdateData@@PAV1@@std@@YIXPAPAVCBankFileEntryUpdateData@@0ABQAV1@@Z
 009d1ee0	fablewin	y	?Reset@?$CCountedPointer@VCDiskFileWin32@@@@QAEXPAVCDiskFileWin32@@@Z
 009d3160	fablewin	n	?DeallocateMemory@?$CArray@PAVCBankFileEntryUpdateData@@@@QAEXXZ
 009d3670	fablewin	n	??_G?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@QAEPAXI@Z
@@ -4441,6 +4442,7 @@ address	set	witnessed_by_other_row	symbol
 00a7b930	fablewin	y	?HasNeighbours@CNavQuadTreeNode@@UBE_NXZ
 00a7b940	fablewin	y	?GetRegionID@CNavQuadTreeNode@@UBEJXZ
 00a7b950	fablewin	y	?GetNodeType@CNavQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
+00a7d010	fablewin	y	??$fill@PAPAVCANavQuadTreeNode@@PAV1@@std@@YIXPAPAVCANavQuadTreeNode@@0ABQAV1@@Z
 00a7d950	fablewin	n	?MakeRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
 00a7d960	fablewin	n	?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
 00a7dbf0	fablewin	y	?push_back@?$CSmallVector@PBVCANavQuadTreeNode@@$07@@QAEXABQBVCANavQuadTreeNode@@@Z
@@ -4892,6 +4894,7 @@ address	set	witnessed_by_other_row	symbol
 00b8fb40	fablewin	n	?PeekSceneFilterFlags@CEnginePrimitiveTypeInfo@@UBEKXZ
 00b8fb50	egod	n	??_GCEnginePrimitiveTypeInfo@@WM@AEPAXI@Z
 00b95000	fablewin	y	?DeleteData@?$CCountedPointer@VCEngineSceneMap@@@@SIXPAX@Z
+00b955f0	fablewin	y	??$fill@PAPAVCEngineSceneGridCell@@PAV1@@std@@YIXPAPAVCEngineSceneGridCell@@0ABQAV1@@Z
 00b95aa0	fablewin	y	?Reset@?$CCountedPointer@VCEngineSceneMap@@@@QAEXPAVCEngineSceneMap@@@Z
 00b96350	fablewin	n	?ClipSphere@CShadowClipVolume@@QBE_NABVC3DBoundingSphere@@@Z
 00b97130	fablewin	n	??0?$map@W4EEngineRenderLayer@@VCEngineSceneRenderStats@@U?$less@W4EEngineRenderLayer@@@std@@V?$allocator@U?$pair@$$CBW4EEngineRenderLayer@@VCEngineSceneRenderStats@@@std@@@4@@std@@QAE@XZ

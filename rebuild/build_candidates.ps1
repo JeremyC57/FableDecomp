@@ -412631,6 +412631,13 @@ $catalog = @(
         CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '012139f6_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00d45dd0'
+        Module = 'NScript::CQ_GuildTrainingScript'
+        Source = '00/d4/NScriptCQGuildTrainingScript_RunTutorials_00d45dd0.cpp'
+        TestSource = '00/d4/NScriptCQGuildTrainingScript_RunTutorials_00d45dd0_test.cpp'
+        PassPattern = '00d45dd0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(

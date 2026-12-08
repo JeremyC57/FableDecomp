@@ -1,0 +1,8 @@
+engine/CQ_GuildTrainingScript.h: add-only opt-in FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_RUNTUTORIALS (declarations of RunSaveXPCutscene 0x00D496F0,
+  RunSaveXPCutscene2 0x00D49A20, RunCeremonyCutscene 0x00D49D50: Ego_r.pdb + FableWin.pdb ?<Name>@CQ_GuildTrainingScript@NScript@@QAEXXZ,
+  public non-virtual; the three rows are landed with local class models). No layout change. Overlay copy: HEADERS/engine/CQ_GuildTrainingScript.h.
+hdrcheck2 (overlay $A/HEADERS): default and every existing FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_* opt-in =same; only the new macro DIFF.
+ppcheck same 00d45dd0.cpp / 00d45dd0_test.cpp (logs/PPCHECK.txt).
+
+Coordinator: lane_merge/pin_asserts.py pinned the 10 FABLE_STATIC_ASSERTs the 7 added lines moved (FABLE_STATIC_ASSERT_AT(<old line>, ...); GOTCHAS landing fz).
+ppid (old header in overlay, pinned new header installed): 17 landed includers, differ_raw=0, pp errors 0 (logs/PPID.txt).

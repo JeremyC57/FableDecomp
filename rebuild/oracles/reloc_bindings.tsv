@@ -42177,3 +42177,6 @@ _fprintf	00bfedf4	00a15890
 ??$fill@PAPAVCSurface@@PAV1@@std@@YIXPAPAVCSurface@@0ABQAV1@@Z	00b283b0	00b29560
 ?_M_insert_overflow@?$vector@PAVCSurface@@V?$allocator@PAVCSurface@@@std@@@std@@IAEXPAPAVCSurface@@ABQAV3@ABU__true_type@2@I_N@Z	00b291a0	00b29560
 ?Create@CFloatLongReverbModule@@QAEXIAAPAXPAHH@Z	00c89110	00c755b0
+?RunCeremonyCutscene@CQ_GuildTrainingScript@NScript@@QAEXXZ	00d49d50	00d45dd0
+?RunSaveXPCutscene2@CQ_GuildTrainingScript@NScript@@QAEXXZ	00d49a20	00d45dd0
+?RunSaveXPCutscene@CQ_GuildTrainingScript@NScript@@QAEXXZ	00d496f0	00d45dd0

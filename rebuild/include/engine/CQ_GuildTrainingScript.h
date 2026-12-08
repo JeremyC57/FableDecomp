@@ -52,6 +52,13 @@ public:
     class CKillBird;                                                     // Alloc 0x00D43040
     class CPreMeleeMaze;                                                 // Alloc 0x00D43CD0
 #endif
+#ifdef FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_RUNTUTORIALS
+    // Retail opt-in (T1B12): the cutscene members RunTutorials 0x00D45DD0 calls directly (mov ecx,esi; call; landed rows); Ego_r.pdb and
+    //   FableWin.pdb ?<Name>@CQ_GuildTrainingScript@NScript@@QAEXXZ (public, non-virtual); declarations only, no layout change.
+    void RunSaveXPCutscene();                                            // 0x00D496F0
+    void RunSaveXPCutscene2();                                           // 0x00D49A20
+    void RunCeremonyCutscene();                                          // 0x00D49D50
+#endif
     class CWillDummy : public CEntityScriptBase {
     public: virtual CScriptBase* GetParentScript() const;
 #ifdef FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN
@@ -62,8 +69,8 @@ public:
     };
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingScript)==0x68);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingScript::CWillDummy)==0x1c);
+FABLE_STATIC_ASSERT_AT(65, sizeof(NScript::CQ_GuildTrainingScript)==0x68);
+FABLE_STATIC_ASSERT_AT(66, sizeof(NScript::CQ_GuildTrainingScript::CWillDummy)==0x1c);
 #if defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_ENTITIES) && defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN)
 // Retail opt-in (chunk 805): two entity scripts (needs FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN for the nested declarations).
 // Ego_r.pdb layouts (struct_layouts_egor.tsv; entity offsets equal retail's, CEntityScriptBase 0x14 in both): CAppleGirl 40 bytes
@@ -103,8 +110,8 @@ protected:
     long DummyWorth;                                                     // +0x24
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingScript::CAppleGirl) == 0x28);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingScript::CSkillTarget) == 0x28);
+FABLE_STATIC_ASSERT_AT(106, sizeof(NScript::CQ_GuildTrainingScript::CAppleGirl) == 0x28);
+FABLE_STATIC_ASSERT_AT(107, sizeof(NScript::CQ_GuildTrainingScript::CSkillTarget) == 0x28);
 #endif
 #if defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MELEEAPPRENTICE) && defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN)
 // Retail opt-in (chunk 842): the melee apprentice entity script (needs FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN for the nested
@@ -128,7 +135,7 @@ protected:
     bool WillWoodsChatDone;                                              // +0x24
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingScript::CMeleeApprentice) == 0x28);
+FABLE_STATIC_ASSERT_AT(131, sizeof(NScript::CQ_GuildTrainingScript::CMeleeApprentice) == 0x28);
 #endif
 #if defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_KILLBIRD) && defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN)
 // Retail opt-in (chunk Q10, row 0x00D43190 CKillBird::Main): the kill-bird entity script (needs FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN for
@@ -147,7 +154,7 @@ protected:
     CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingScript::CKillBird) == 0x1c);
+FABLE_STATIC_ASSERT_AT(150, sizeof(NScript::CQ_GuildTrainingScript::CKillBird) == 0x1c);
 #endif
 #if defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_SPEEDTEST) && defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN)
 // Retail opt-in (chunk 816): CApprenticeSpeedTest, Ego_r.pdb layout (struct_layouts_egor.tsv, 32 bytes: ParentClass +0x14,
@@ -174,7 +181,7 @@ private:
     long RaceMode;                                                       // +0x1c
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingScript::CApprenticeSpeedTest) == 0x20);
+FABLE_STATIC_ASSERT_AT(177, sizeof(NScript::CQ_GuildTrainingScript::CApprenticeSpeedTest) == 0x20);
 #endif
 #if defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_COMBATAPPRENTICE) && defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN)
 // Retail opt-in (wfD3, row 0x00D4A270): the combat apprentice entity script (needs FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN for the
@@ -198,7 +205,7 @@ protected:
     long BadHit;                                                         // +0x20
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingScript::CCombatApprentice) == 0x24);
+FABLE_STATIC_ASSERT_AT(201, sizeof(NScript::CQ_GuildTrainingScript::CCombatApprentice) == 0x24);
 #endif
 #if defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_SPEEDFRIEND) && defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN)
 // NF186 opt-in (q4863, ??_G 0x00D40890): the speed-friend entity script (needs FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN for the nested
@@ -222,7 +229,7 @@ protected:
     CQ_SunnyvaleMasterData* PMasterData;                                 // +0x18
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingScript::CSpeedFriend) == 0x1c);
+FABLE_STATIC_ASSERT_AT(225, sizeof(NScript::CQ_GuildTrainingScript::CSpeedFriend) == 0x1c);
 #endif
 #if defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_PREMELEEMAZE) && defined(FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_MAIN)
 // Pass 28 0x00D43DB0. Ego_r and FableWin prove the private virtual Main and the two-member layout.
@@ -240,6 +247,6 @@ private:
     virtual void Init();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_GuildTrainingScript::CPreMeleeMaze) == 0x1c);
+FABLE_STATIC_ASSERT_AT(243, sizeof(NScript::CQ_GuildTrainingScript::CPreMeleeMaze) == 0x1c);
 #endif
 #endif
