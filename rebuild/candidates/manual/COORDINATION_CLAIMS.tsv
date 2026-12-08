@@ -1892,3 +1892,5 @@ date	account	item	kind	status	note
 2026-12-08	A	engine/CTCInventoryItem.h	header	done	landed with DEF57 tc (add-only opt-in FABLE_RETAIL_CTCINVENTORYITEM_CLEARCACHEDDEFS)
 2026-12-08	B	B12B pool: 142 parked rows (pending/2026-12-08_b_authoring/POOL_B.tsv)	author	claimed	owner 2026-12-08: "only run two total agents, so one opus one fable": B12B stopped; its pool is worked by B12A (rows stay reserved acctB), B12F unchanged
 2026-12-08	A	PRIORITY def58 lines (naming/NAME_FIXES_QUEUE.tsv)	naming	claimed	agent DEF58 (the addresses are the PRIORITY def58 lines; none is in UNMATCHED_ROWS.tsv)
+2026-12-08	B	0x00879070	author	done	B12F: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12f)
+2026-12-08	B	0x009552C0	author	done	B12F: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12f)

@@ -411820,6 +411820,20 @@ $catalog = @(
         TestSource = '00/59/stdlistNUISystemCEditBoxstdallocatorNUISystemCEditBox_list_00593a08_test.cpp'
         PassPattern = '00593a08_TEST PASS'
     }
+    [pscustomobject]@{
+        Address = '00879070'
+        Module = 'NCameraModes::CProjectileWeapon'
+        Source = '00/87/NCameraModesCProjectileWeapon_GetHeightParamForPostionWithPhi_00879070.cpp'
+        TestSource = '00/87/NCameraModesCProjectileWeapon_GetHeightParamForPostionWithPhi_00879070_test.cpp'
+        PassPattern = '00879070_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '009552c0'
+        Module = 'CAIStateGroup_MazeShieldedChase'
+        Source = '00/95/CAIStateGroupMazeShieldedChase_Update_009552c0.cpp'
+        TestSource = '00/95/CAIStateGroupMazeShieldedChase_Update_009552c0_test.cpp'
+        PassPattern = '009552c0_TEST PASS'
+    }
 )
 
 $requestedAddresses = @(
