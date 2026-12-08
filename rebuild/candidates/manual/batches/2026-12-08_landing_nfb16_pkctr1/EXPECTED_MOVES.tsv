@@ -1,0 +1,4 @@
+address	from	to	why
+00c19660	standin	agree_descriptive	self respelt from the free stand-in CLandscapeBackgroundPatch_vector_deleting_destructor to ??_GPKCTRRedblackTree@@UAEPAXI@Z (descriptive_names line); relabel.tsv
+012120ac	standin	agree_unverified	EH funclet of 0x00C19250: graded symbol follows the parent respell to ??1PKCTRRedblackTree@@UAE@XZ
+012120b4	standin	agree_unverified	EH funclet of 0x00C19250: graded symbol follows the parent respell to ??1PKCTRRedblackTree@@UAE@XZ

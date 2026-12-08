@@ -1,0 +1,30 @@
+# pkctr1: every gained ??_G / ??_E (pk_all --addrs at the retail address; symeq across the run's new objects and the landed 0x00C17AF0 row)
+00c19250: # leaf ??1PKCTRRedblackTree@@UAE@XZ  source_a=yes  
+00c19250: EQ	EQ	00c17af0	o	pickany	31	31	n	n	??_GPKCContainer_00c17b70@@UAEPAXI@Z
+00c19250: NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCTRRedblackTree@@UAE@XZ
+00c19250: EQ	EQ	00c19660	o	pickany	30	30	n	n	??_GPKCTRRedblackTree@@UAEPAXI@Z
+012120ac: # leaf ??1PKCTRRedblackTree@@UAE@XZ  source_a=yes  
+012120ac: EQ	EQ	00c17af0	o	pickany	31	31	n	n	??_GPKCContainer_00c17b70@@UAEPAXI@Z
+012120ac: NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCTRRedblackTree@@UAE@XZ
+012120ac: EQ	EQ	00c19660	o	pickany	30	30	n	n	??_GPKCTRRedblackTree@@UAEPAXI@Z
+012120b4: # leaf ??1PKCTRRedblackTree@@UAE@XZ  source_a=yes  
+012120b4: EQ	EQ	00c17af0	o	pickany	31	31	n	n	??_GPKCContainer_00c17b70@@UAEPAXI@Z
+012120b4: NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCTRRedblackTree@@UAE@XZ
+012120b4: EQ	EQ	00c19660	o	pickany	30	30	n	n	??_GPKCTRRedblackTree@@UAEPAXI@Z
+00c19660: # leaf ??_GPKCTRRedblackTree@@UAEPAXI@Z  source_a=yes  
+00c19660: EQ	EQ	00c17af0	o	pickany	31	31	n	n	??_GPKCContainer_00c17b70@@UAEPAXI@Z
+00c19660: EQ	EQ	00c19250	a,b,o	strong	227	227	y	y	??1PKCTRRedblackTree@@UAE@XZ
+00c19660: EQ	EQ	012120bc	a2	static	10	-	n	y	__ehhandler$??1PKCTRRedblackTree@@UAE@XZ
+# ??_E spellings are weak externals defaulting to the ??_G (llvm-nm 'w'); the vtables' slot 14 resolves to ??_G.
+== symeq ??_GPKCContainer_00c17b70@@UAEPAXI@Z
+fee59f428eff insns=11 00c19250.obj
+fee59f428eff insns=11 00c19660.obj
+fee59f428eff insns=11 012120ac.obj
+fee59f428eff insns=11 012120b4.obj
+== symeq ??_GPKCTRRedblackTree@@UAEPAXI@Z
+3c2b740e777b insns=11 00c19250.obj
+3c2b740e777b insns=11 00c19660.obj
+3c2b740e777b insns=11 012120ac.obj
+3c2b740e777b insns=11 012120b4.obj
+== symeq landed 0x00C17AF0 (??_GCVtable_012b2db0, HEAD source, catalog flags) for comparison:
+d19226615956 insns=11 00c17af0.obj

@@ -55046,9 +55046,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00c19660'
-        Module = 'CVtable_012b2f0c'
+        Module = 'PKCTRRedblackTree'
         Source = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c19660.cpp'
         TestSource = '00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c19660_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = 'CLandscapeBackgroundPatch_00c19660_TEST PASS'
     }
     [pscustomobject]@{

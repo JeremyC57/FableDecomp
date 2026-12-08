@@ -1,0 +1,2 @@
+id	question	rows_blocked
+R-NFB16-1	B's landed row 0x00C2CC60 (batches/2026-12-08_landing_acctB_b12b16) calls the tree destructor as ??1PKCTRRedblackTree@@QAE@XZ on a local non-virtual model; after pkctr1 the self is ??1PKCTRRedblackTree@@UAE@XZ and pkctr2+ port every other QAE binder, so 0x00C19250 keeps a second (QAE) spelling only through this B row (the QAE reloc_bindings line will be rewitnessed to it). Port 0x00C2CC60 onto libpk/PKCTRRedblackTree.h (B, or a ruling that lets NFB port it)?	00c2cc60

@@ -1,0 +1,2 @@
+address	CompilerFlags	Compiler	Module	note
+00c19660	/O2 /Oy /W3 /EHsc	(unchanged)	(unchanged)	pick-any row of the 0x00C19250 TU, whose entry is '/O2 /Oy /W3 /EHsc'; was no CompilerFlags (module was CVtable_012b2f0c). Without /EHsc the included destructor copy loses its EH frame (NEQ at 0x00C19250)

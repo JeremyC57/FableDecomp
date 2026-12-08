@@ -1,0 +1,13 @@
+addr       parity           behav  name
+00c19250   RELOCATION_MATCH PASS   ~PKCTRRedblackTree
+012120ac   RELOCATION_MATCH PASS   Unwind@012120ac
+012120b4   RELOCATION_MATCH PASS   Unwind@012120b4
+00c19660   WARN STANDIN_LEAF ??_GPKCTRRedblackTree@@UAEPAXI@Z (catalog CVtable_012b2f0c::`scalar deleting destructor'; names another function)
+00c19660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  00c19250 RELOCATION_MATCH _unattributed::??1PKCTRRedblackTree@@UAE@XZ
+  012120ac RELOCATION_MATCH _global::Unwind@012120ac
+  012120b4 RELOCATION_MATCH _global::Unwind@012120b4
+  00c19660 RELOCATION_MATCH CVtable_012b2f0c::??_GPKCTRRedblackTree@@UAEPAXI@Z
+EXIT 0

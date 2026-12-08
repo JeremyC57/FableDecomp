@@ -1,0 +1,16 @@
+slot	offset	retail_target	retail_manifest_label	retail_self	header_slot (libpk/PKCTRRedblackTree.h through PKCContainer_00c17b70)	compiled_vftable_symbol (probe: ??_7PKCTRRedblackTree@@6B@ under FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23)	agree
+0	+0x00	0x00C18A40	sub_00c18a40|_global	?Get@T@@QAEHXZ	IsArray	?IsArray@PKCTRRedblackTree@@UAEHXZ	yes
+1	+0x04	0x00C18A50	sub_00c18a50|_global	?Get@T@@QAEHXZ	IsTree	?IsTree@PKCTRRedblackTree@@UAEHXZ	yes
+2	+0x08	0x00C191B0	NScript_LogMorphabilityWarning|_global	?WarnNotMorphable_00c191b0@@YGXPAX@Z	MorphToArray(void*)	?MorphToArray@PKCTRRedblackTree@@UAEXPAX@Z	yes
+3	+0x0c	0x00C18A60	sub_00c18a60|_global	?Hook@T@@QAEXH@Z	MorphToTree(void*)	?MorphToTree@PKCTRRedblackTree@@UAEXPAX@Z	yes
+4	+0x10	0x00C18A70	sub_00c18a70|_global	?Hook@T@@QAEXH@Z	Reserve(long)	?Reserve@PKCTRRedblackTree@@UAEXJ@Z	yes
+5	+0x14	0x00C18E20	sub_00c18e20|_gapscan	-	Add(void*,void*)	?Add@PKCTRRedblackTree@@UAEXPAX0@Z	yes
+6	+0x18	0x00C19340	RedBlackTree_RemoveByKey|_global	-	Remove(void*,void*)	?Remove@PKCTRRedblackTree@@UAEXPAX0@Z	yes
+7	+0x1c	0x00C19080	Find|PKCTRRedblackTree_00c18b20	-	Find(void*,const void*)	?Find@PKCTRRedblackTree@@UAEPAXPAXPBX@Z	yes
+8	+0x20	0x00C19010	FindByKey|PKCTRRedblackTree_00c18b20	-	FindByKey(void*,const void*)	?FindByKey@PKCTRRedblackTree@@UAEPAXPAXPBX@Z	yes
+9	+0x24	0x00C190F0	GetItemByIndex|CVtable_012b2f0c	?GetItemByIndex@CVtable_012b2f0c@@QAEPAXJ@Z	GetItemByIndex(long)	?GetItemByIndex@PKCTRRedblackTree@@UAEPAXJ@Z	yes
+10	+0x28	0x00C19130	GetCount|PKCTRRedblackTree_00c18df0	-	GetCount()	?GetCount@PKCTRRedblackTree@@UAEJXZ	yes
+11	+0x2c	0x00C19150	GetFirst|PKCTRRedblackTree_00c18b20	-	GetFirst()	?GetFirst@PKCTRRedblackTree@@UAEPAXXZ	yes
+12	+0x30	0x00C19180	GetLast|PKCTRRedblackTree_00c18b20	-	GetLast()	?GetLast@PKCTRRedblackTree@@UAEPAXXZ	yes
+13	+0x34	0x00C19110	ForEach|PKCTRRedblackTree_00c18d50	-	ForEach(void*)	?ForEach@PKCTRRedblackTree@@UAEXPAX@Z	yes
+14	+0x38	0x00C19660	`scalar deleting destructor'|CVtable_012b2f0c	-	virtual ~PKCTRRedblackTree() (deleting dtor; base PKCContainer_00c17b70 declares ~ last, slot 14)	??_EPKCTRRedblackTree@@UAEPAXI@Z	yes

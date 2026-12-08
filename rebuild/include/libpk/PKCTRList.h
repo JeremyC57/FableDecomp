@@ -37,7 +37,13 @@ public:
     virtual void* GetFirst();                                   // slot 11 (+0x2c)
     virtual void* GetLast();                                    // slot 12 (+0x30)
     virtual void ForEach(void* visitor);                        // slot 13 (+0x34)
+#ifdef FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE
+    // NFB16 pkctr (add-only opt-in): retail inlines the interface destructor (the tree destructor 0x00C19250 stores the base vtable
+    // 0x012B2DB0 and returns; no out-of-line ~PKCContainer exists). Default spelling unchanged.
+    virtual ~PKCContainer_00c17b70() { }                       // slot 14
+#else
     virtual ~PKCContainer_00c17b70();                           // slot 14
+#endif
 };
 
 class CTypedListBase {                          // vtable 0x012B1AB0: the item comparators every list supplies

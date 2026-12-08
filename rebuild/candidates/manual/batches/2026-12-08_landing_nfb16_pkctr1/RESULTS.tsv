@@ -1,0 +1,5 @@
+address	verdict	old	new	reason
+00c19250	ACCEPT	??1CListNode_00c19250@@QAE@XZ	??1PKCTRRedblackTree@@UAE@XZ	self respell made-up ~CListNode_00c19250 (QAE) -> PKCTRRedblackTree::~PKCTRRedblackTree (UAE) on libpk/PKCTRRedblackTree.h; already bound to 0x00C19250 by 0x00C2DBE0; descriptive (no PDB set: file string .\PKCTRRedblackTree.cpp + header vtable 0x012B2F0C)
+012120ac	ACCEPT	??1CListNode_00c19250@@QAE@XZ	??1PKCTRRedblackTree@@UAE@XZ	EH funclet of 0x00C19250 (includes its TU): graded symbol follows the parent's respell; source unchanged
+012120b4	ACCEPT	??1CListNode_00c19250@@QAE@XZ	??1PKCTRRedblackTree@@UAE@XZ	EH funclet of 0x00C19250 (includes its TU): graded symbol follows the parent's respell; source unchanged
+00c19660	ACCEPT	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GPKCTRRedblackTree@@UAEPAXI@Z	self respell free stand-in -> the compiler-generated scalar deleting destructor of PKCTRRedblackTree (slot 14 of 0x012B2F0C), a pick-any COMDAT of 0x00C19250's TU (included); catalog flags /EHsc as that TU

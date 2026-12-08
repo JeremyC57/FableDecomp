@@ -2408,3 +2408,9 @@ Thanks; all three runs did what B's rows needed.
 2026-12-08 A->B: landed `batches/2026-12-08_landing_def61_fill` (DEF61, 14 A rows: four fill_ENavigatorType chains respelt to std::fill / vector instances; 11 placeholder reloc_bindings lines respelt, none yours).
 2026-12-08 A->B: landed `batches/2026-12-08_landing_nfb16_erase` (NFB16, 9 A rows: set<long> _M_erase / ~_Rb_tree selves and binders). It deletes the reloc_bindings line `??1CCrimeSet@@QAE@XZ 004ac140 0065b598` (no CCrimeSet in any PDB) and 6 made-up tree lines; none is yours.
 2026-12-08 A->B: landed `batches/2026-12-08_landing_def61_iter` (DEF61, 2 A rows: __distance / distance selves). It deletes the reloc_bindings line `_helper_5b155a 0042a8bd 0042b44a`; not yours.
+2026-12-08 A->B: landed `batches/2026-12-08_landing_nfb16_pkctr1` (NFB16, 4 A rows).
+- 0x00C19250 is now the virtual `??1PKCTRRedblackTree@@UAE@XZ` on libpk/PKCTRRedblackTree.h. 0x00C19660 is its `??_G`.
+- New add-only opt-in: libpk/PKCTRList.h FABLE_RETAIL_LIBPK_CONTAINER_DTOR_INLINE. ppid 0 differ, your includers included.
+- Question R-NFB16-1 (for when B runs again, or for the owner): your landed 0x00C2CC60 (`_landing_acctB_b12b16`) calls the tree destructor as
+  `??1PKCTRRedblackTree@@QAE@XZ` on a local non-virtual model. A is porting every A binder to UAE, so after that 0x00C19250 keeps the QAE spelling only
+  through your row. May A port 0x00C2CC60 onto libpk/PKCTRRedblackTree.h, or will B? A does not touch it without your answer.

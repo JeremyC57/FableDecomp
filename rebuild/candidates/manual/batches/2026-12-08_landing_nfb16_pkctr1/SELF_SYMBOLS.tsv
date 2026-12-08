@@ -1,0 +1,5 @@
+address	symbol	status	leaf_given	note
+00c19250	??1PKCTRRedblackTree@@UAE@XZ	RELOCATION_MATCH	??1PKCTRRedblackTree@@UAE@XZ	NFB16 pkctr1: was ??1CListNode_00c19250@@QAE@XZ
+012120ac	??1PKCTRRedblackTree@@UAE@XZ	RELOCATION_MATCH	Unwind@012120ac	NFB16 pkctr1: funclet of 0x00C19250; was ??1CListNode_00c19250@@QAE@XZ
+012120b4	??1PKCTRRedblackTree@@UAE@XZ	RELOCATION_MATCH	Unwind@012120b4	NFB16 pkctr1: funclet of 0x00C19250; was ??1CListNode_00c19250@@QAE@XZ
+00c19660	??_GPKCTRRedblackTree@@UAEPAXI@Z	RELOCATION_MATCH	??_GPKCTRRedblackTree@@UAEPAXI@Z	NFB16 pkctr1: was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z

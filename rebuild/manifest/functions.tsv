@@ -44360,7 +44360,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00c19610	GetNoLevels	CTexture	__thiscall	long	1	CTexture *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CTexture_GetNoLevels_00c19610.cpp
 00c19640	FreeBlock_00c19640	_global	unknown	undefined	0		0			discovered	gapscan							
 00c19650	AllocateConstant_00c19650	_unattributed	unknown	undefined	0		0			discovered	gapscan							
-00c19660	`scalar deleting destructor'	CVtable_012b2f0c	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c19660.cpp
+00c19660	`scalar deleting destructor'	PKCTRRedblackTree	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\CLandscapeBackgroundPatch_vectordeletingdestructor_00c19660.cpp
 00c19680	GetScope	CObjectMap	__fastcall	void	3	allocator<std::pair<EClothingSuitPart_const_,long>_> *,pair<EClothingSuitPart_const_,long> *,pair<EClothingSuitPart,long> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\c1\ConsvalstdallocatorstdpairEClothingSuitPartconstlongstdpairEClothingSuitPartcons_pairEClothingSuitPartlong_00c19680.cpp
 00c196a0	Find	CObjectMap_00c196a0	unknown	undefined	0		0	yes	accepted									
 00c19760	HeroExperience_QueryDamageWithRange	_global	unknown	undefined	0		0	yes	accepted									

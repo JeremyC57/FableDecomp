@@ -1,0 +1,17 @@
+pre pkctr1
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/nfb16b/lc_pkctr1/REPORT_pre.md
+catalog ok
+total 64396 {'agree_unverified': 3346, 'agree_std': 5608, 'a
+ok
+land pkctr1
+OK   lander: 4 landed, 0 held; multi-target lines 21 -> 21
+desc added 2
+4
+OK   tracker against base.json: exactly the 3 expected moves; agree_pdb 34303, agree_std 5608
+== pkctr1
+FAIL pk_all --leaf: 3 finding(s)
+      00c19250: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCTRRedblackTree@@UAE@XZ
+      012120ac: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCTRRedblackTree@@UAE@XZ
+      012120b4: gained copy, not EQ, reachable (R524-1): NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCTRRedblackTree@@UAE@XZ
+
+DONE

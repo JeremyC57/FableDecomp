@@ -1,0 +1,3 @@
+address	symbol	basis	note
+00c19250	??1PKCTRRedblackTree@@UAE@XZ	best-evidence:file-string+libpk-header	descriptive (NFB16 pkctr1): no PDB set names the class; the self logs `.\\PKCTRRedblackTree.cpp(79)` and stores vtable 0x012B2F0C whose 15 slots match libpk/PKCTRRedblackTree.h (runs/pkctr/evidence/VTABLE.tsv)
+00c19660	??_GPKCTRRedblackTree@@UAEPAXI@Z	best-evidence:file-string+libpk-header	descriptive (NFB16 pkctr1): compiler-generated scalar deleting destructor of the class named at 0x00C19250 (slot 14 of 0x012B2F0C)

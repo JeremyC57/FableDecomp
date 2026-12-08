@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??_7CListNode_00c19250@@6B@	012b2f0c	00c19250	made-up vtable spelling; the self now stores ??_7PKCTRRedblackTree@@6B@
+add	??_7PKCTRRedblackTree@@6B@	012b2f0c	00c19250	the tree vtable (15 slots, evidence/VTABLE.tsv) stored by the ported self
+delete	??_7CListBase_00c19250@@6B@	012b2db0	00c19250	made-up base vtable spelling; the inline interface destructor now stores ??_7PKCContainer_00c17b70@@6B@
+add	??_7PKCContainer_00c17b70@@6B@	012b2db0	00c19250	the libpk container interface vtable (libpk/PKCTRList.h spelling) stored by the inline base destructor

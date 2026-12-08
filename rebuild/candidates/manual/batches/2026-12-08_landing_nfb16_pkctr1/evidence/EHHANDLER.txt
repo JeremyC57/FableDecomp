@@ -1,0 +1,11 @@
+# R524-1 (rename-only, the def60_c298 / nfb12 pkdtor precedent): the reachable 10-byte __ehhandler$ static of the respelt self, new v HEAD
+== new __ehhandler$??1PKCTRRedblackTree@@UAE@XZ
+movl	$0x0, %eax
+IMAGE_REL_I386_DIR32	$T613
+jmp	0x1a <__ehhandler$??1PKCTRRedblackTree@@UAE@XZ+0xa>
+IMAGE_REL_I386_REL32	___CxxFrameHandler
+== head __ehhandler$??1CListNode_00c19250@@QAE@XZ
+movl	$0x0, %eax
+IMAGE_REL_I386_DIR32	$T381
+jmp	0x1a <__ehhandler$??1CListNode_00c19250@@QAE@XZ+0xa>
+IMAGE_REL_I386_REL32	___CxxFrameHandler

@@ -22806,7 +22806,7 @@ address	symbol	status	leaf_given
 00c18df0	?CountNodes@PKCTRRedblackTree_00c18df0@@QAEXPAUPKCTRRedblackNode_00c18df0@@PAJ@Z	RELOCATION_MATCH	CountNodes
 00c190f0	?GetItemByIndex@CVtable_012b2f0c@@QAEPAXJ@Z	RELOCATION_MATCH	GetItemByIndex
 00c191b0	?WarnNotMorphable_00c191b0@@YGXPAX@Z	RELOCATION_MATCH	NScript_LogMorphabilityWarning
-00c19250	??1CListNode_00c19250@@QAE@XZ	RELOCATION_MATCH	??1PKCTRRedblackTree@
+00c19250	??1PKCTRRedblackTree@@UAE@XZ	RELOCATION_MATCH	??1PKCTRRedblackTree@@UAE@XZ
 00c194f0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	RELOCATION_MATCH	??0PKCTRRedblackTree_00c18b20@@
 00c19610	?GetNoLevels@@YIJPAVCTexture@@HPAX@Z	MATCH	GetNoLevels
 00c19640	?FreeBlock_00c19640@@YGXPAX@Z	RELOCATION_MATCH	FreeBlock_00c19640
@@ -26465,8 +26465,8 @@ address	symbol	status	leaf_given
 01212080	?AddValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	RELOCATION_MATCH	Unwind@01212080
 01212088	?AddValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PAX@Z	RELOCATION_MATCH	Unwind@01212088
 0121209a	?WarnNotMorphable_00c191b0@@YGXPAX@Z	RELOCATION_MATCH	Unwind@0121209a
-012120ac	??1CListNode_00c19250@@QAE@XZ	RELOCATION_MATCH	Unwind@012120ac
-012120b4	??1CListNode_00c19250@@QAE@XZ	RELOCATION_MATCH	Unwind@012120b4
+012120ac	??1PKCTRRedblackTree@@UAE@XZ	RELOCATION_MATCH	??1PKCTRRedblackTree@@UAE@XZ
+012120b4	??1PKCTRRedblackTree@@UAE@XZ	RELOCATION_MATCH	??1PKCTRRedblackTree@@UAE@XZ
 012120c6	?RemoveValue@PKCTRRedblackTree@@UAEXPAVCUnprovenArrayComparator@@PBX@Z	RELOCATION_MATCH	Unwind@012120c6
 012120d8	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	RELOCATION_MATCH	Unwind@012120d8
 012120e0	??0PKCTRRedblackTree_00c18b20@@QAE@PAUPKCTRAllocator_00c18b20@@@Z	RELOCATION_MATCH	Unwind@012120e0
@@ -29666,3 +29666,4 @@ address	symbol	status	leaf_given
 00bed0f0	??$fill@PAPBVCTexture@@PBV1@@std@@YIXPAPBVCTexture@@0ABQBV1@@Z	MATCH	??$fill@PAPBVCTexture@@PBV1@@std@@YIXPAPBVCTexture@@0ABQBV1@@Z
 00bedbf0	?_M_insert_overflow@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@IAEXPAPBVCTexture@@ABQBV3@ABU__true_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@PBVCTexture@@V?$allocator@PBVCTexture@@@std@@@std@@IAEXPAPBVCTexture@@ABQBV3@ABU__true_type@2@I_N@Z
 0075fc40	?CTCCameraPointScriptedSpline_Destroy@@YIXPAVCTCCameraPointScriptedSpline@@@Z	RELOCATION_MATCH	?CTCCameraPointScriptedSpline_Destroy@@YIXPAVCTCCameraPointScriptedSpline@@@Z
+00c19660	??_GPKCTRRedblackTree@@UAEPAXI@Z	RELOCATION_MATCH	??_GPKCTRRedblackTree@@UAEPAXI@Z

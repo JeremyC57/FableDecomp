@@ -29714,8 +29714,6 @@ _s_CornerOrderNormal	0129b94c	009dca80
 ??_7CMorphableNode_00c185b0@@6B@	012b2dec	00c185b0
 ??0PKCTRArray@@QAE@I@Z	00c32ba0	00c18870
 ?InsertFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	00c18b20	00c18e20
-??_7CListBase_00c19250@@6B@	012b2db0	00c19250
-??_7CListNode_00c19250@@6B@	012b2f0c	00c19250
 ?DeleteFixup@PKCTRRedblackTree@@QAEXPAUPKCTRRedblackNode@@@Z	00c18c00	00c19340
 ?FreeAndClear@PKCTRAllocator@@QAEXPAPAUPKCTRRedblackNode@@@Z	00c19610	00c19340
 ??_7PKCTRAllocator_00c18b20@@6B@	012b2f60	00c194f0
@@ -42214,3 +42212,5 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ??$fill@PAVCHandleInfo@PKCHandleBasedMemoryPool@@V12@@std@@YIXPAVCHandleInfo@PKCHandleBasedMemoryPool@@0ABV12@@Z	00c28fa0	00c298d0
 ?_Ufill@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IAEPAVCHandleInfo@PKCHandleBasedMemoryPool@@PAV34@IABV34@@Z	00c29840	00c298d0
 ?_Xlen@?$vector@VCHandleInfo@PKCHandleBasedMemoryPool@@V?$allocator@VCHandleInfo@PKCHandleBasedMemoryPool@@@std@@@std@@IBEXXZ	00c28dc0	00c298d0
+??_7PKCTRRedblackTree@@6B@	012b2f0c	00c19250
+??_7PKCContainer_00c17b70@@6B@	012b2db0	00c19250

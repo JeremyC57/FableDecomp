@@ -1,0 +1,32 @@
+# land_check post pk checks simulated on run pkctr1's new objects v lcrest's pk_head_<addr>.tsv (--merge-anon --fold-eg)
+00c19250 leaf-line OK
+00c19250 note gained NOADDR reach n ??1PKCContainer_00c17b70@@UAE@XZ
+00c19250 note gained NOADDR reach n ??_GPKCContainer_00c17b70@@UAEPAXI@Z
+00c19250 note gained NOADDR reach n ?Init@CString@@QAEXXZ
+00c19250 note gained NOADDR reach n $L597
+00c19250 note gained NOADDR reach n $L598
+00c19250 R524-1 (ehhandler rename-only, EHHANDLER.txt) NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCTRRedblackTree@@UAE@XZ
+00c19250 note gained NOADDR reach n ??_GPKCTRRedblackTree@@UAEPAXI@Z
+012120ac leaf-line OK
+012120ac note gained NOADDR reach n ??1PKCContainer_00c17b70@@UAE@XZ
+012120ac note gained NOADDR reach n ??_GPKCContainer_00c17b70@@UAEPAXI@Z
+012120ac note gained NOADDR reach n ?Init@CString@@QAEXXZ
+012120ac note gained NOADDR reach n $L598
+012120ac note gained NOADDR reach n $L599
+012120ac R524-1 (ehhandler rename-only, EHHANDLER.txt) NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCTRRedblackTree@@UAE@XZ
+012120ac note gained NOADDR reach n ??_GPKCTRRedblackTree@@UAEPAXI@Z
+012120b4 leaf-line OK
+012120b4 note gained NOADDR reach n ??1PKCContainer_00c17b70@@UAE@XZ
+012120b4 note gained NOADDR reach n ??_GPKCContainer_00c17b70@@UAEPAXI@Z
+012120b4 note gained NOADDR reach n ?Init@CString@@QAEXXZ
+012120b4 note gained NOADDR reach n $L598
+012120b4 note gained NOADDR reach n $L599
+012120b4 R524-1 (ehhandler rename-only, EHHANDLER.txt) NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCTRRedblackTree@@UAE@XZ
+012120b4 note gained NOADDR reach n ??_GPKCTRRedblackTree@@UAEPAXI@Z
+00c19660 leaf-line OK
+00c19660 note gained NOADDR reach n ??1PKCContainer_00c17b70@@UAE@XZ
+00c19660 note gained NOADDR reach n ??_GPKCContainer_00c17b70@@UAEPAXI@Z
+00c19660 note gained NOADDR reach n ?Init@CString@@QAEXXZ
+00c19660 note gained NOADDR reach n $L598
+00c19660 note gained NOADDR reach n $L599
+holds: 0
