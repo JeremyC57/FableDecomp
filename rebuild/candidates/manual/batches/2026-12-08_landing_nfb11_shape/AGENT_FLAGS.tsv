@@ -1,0 +1,3 @@
+id	address	what
+F-NFB11-1	007624e0	the landed GetInstantiationFromEnum row spells the EShape enumerators SHAPE_BASIC / SHAPE_TRACK; the PDB (Ego_r TPI 0x299E2) has SHAPE_CLOSED = 0 / SHAPE_LINE = 1 (used by run shape). Not respelt here (not in the run); name fix in NAME_FIXES.tsv
+F-NFB11-2	00762e10	landed self ?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC2DVector@@@Z is wrong: Ego_r / FableWin have ?EditUpdateDisplacement@CTCShapeManager@@QAEXABVC3DVector@@@Z (declared in run shape's CTCShapeManager.h opt-in). Held: see HELD.tsv

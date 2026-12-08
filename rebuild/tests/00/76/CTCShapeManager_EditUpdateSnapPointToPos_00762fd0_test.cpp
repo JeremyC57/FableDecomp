@@ -1,25 +1,121 @@
-#include <cstdio>
-// Behaviour model of the CTCShapeManager editor rebuild (0x00762fd0): edit the selected shape, then replace its list entry by
-// a fresh shape of the same type built from a copy of its points (or drop it when the delete leaves nothing).
-struct Shape { int type; int npoints; float firstX; };
-struct Manager {
-    Shape list[4]; int count; int sel;
-    void Rebuild() { Shape s = list[sel]; for (int i = sel + 1; i < count; ++i) list[i - 1] = list[i]; --count; sel = 0; list[count++] = s; }
-    void Op(int which, float x) {
-        if (sel == count) return;
-        Shape& s = list[sel];
-        if (which == 0) { if (--s.npoints > 0) Rebuild(); else { for (int i = sel + 1; i < count; ++i) list[i - 1] = list[i]; --count; } }
-        else if (which == 1) { if (s.npoints > 2) { s.npoints++; Rebuild(); } }
-        else { s.firstX = x; Rebuild(); }
+// Behaviour test for 00762fd0: rows/00762fd0.cpp copied verbatim (shared headers), its out-of-line callees stubbed below so the calls
+// and arguments are observable. CTCShapeManager::EditUpdateSnapPointToPos(const C3DVector& pos)
+// Pass: 00762fd0_TEST PASS
+#include <stdio.h>
+#include <string.h>
+// ---- source (verbatim) ----
+// CTCShapeManager::EditUpdateSnapPointToPos(const C3DVector& pos) -- editor: with exactly one selected point, move it to `pos`, then rebuild the shape from a copy of its points (same type) and re-add
+// Leaf: ?EditUpdateSnapPointToPos@CTCShapeManager@@QAEXABVC3DVector@@@Z
+// Retail: Fable.exe 0x00762FD0, 141 bytes (`ret 4`); same rebuild tail as EditUpdateDelete 0x00762D80.
+// Names: Ego_r.pdb 0x00774130 + FableWin.pdb 0x025D7E30 ?EditUpdateSnapPointToPos@CTCShapeManager@@QAEXABVC3DVector@@@Z
+//   (engine/CTCShapeManager.h FABLE_RETAIL_CTCSHAPEMANAGER_EDITUPDATE, add-only); NShape::CShape::SelectedPoints (Ego_r member, +0x14);
+//   CShape slot 1 = GetType; GetInstantiationFromEnum 0x007624E0 and AddNewShape 0x00762580 as in 0x00762D80.
+// NFB11 (acctB_b12b11): ported off the row-local CPointVector / CShape / CShapePointer / CShapeVector models onto the shared headers
+//   (the same port as EditUpdateDelete 0x00762D80), so every callee binds its own self.
+// Callees: vector<C3DVector>::vector(const vector&) 0x006F0810, NShape::CShape slot 1 (+0x04), vector<CCountedPointer<NShape::CShape> >::
+//   erase(iterator) 0x00764D10, GetInstantiationFromEnum 0x007624E0, AddNewShape 0x00762580, free 0x00BFEA14.
+// `size() == 1` compiles to `(finish - start) & ~3 == 4`; the point is the implicit 12-byte assignment (the expanded body of
+//   Ego_r.pdb's NShape::CShape::UpdateSnapPointToPos, no out-of-line copy in retail).
+// Shape: GetInstantiationFromEnum's by-value result is built straight in AddNewShape's argument area (`sub esp,8 ; mov ecx,esp`);
+//   the erase result's store into SelectedShape is scheduled after the pushes.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCSHAPEMANAGER
+#define FABLE_RETAIL_CTCSHAPEMANAGER_ADDNEWSHAPE
+#define FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES
+#define FABLE_RETAIL_CTCSHAPEMANAGER_GETINSTANTIATIONFROMENUM
+#define FABLE_RETAIL_CTCSHAPEMANAGER_EDITUPDATE
+#define FABLE_RETAIL_NSHAPE_CSHAPE_EDITUPDATES
+#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_OUTOFLINE
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CTCBase.h"
+#include "engine/CTCShapeManager.h"
+#include "engine/NShape_CClosedShapeBase.h"
+
+void CTCShapeManager::EditUpdateSnapPointToPos(const C3DVector& pos)
+{
+    if (SelectedShape != PersistantShapes.end()) {
+        NShape::CShape* shape = SelectedShape->Data;
+        if (shape->SelectedPoints.size() == 1) {
+            *shape->SelectedPoints[0] = pos;
+            std::vector<C3DVector> points(shape->Points);
+            NShape::EShape type = shape->GetType();
+            SelectedShape = PersistantShapes.erase(SelectedShape);
+            AddNewShape(GetInstantiationFromEnum(type, points));
+        }
     }
+}
+// ---- test ----
+namespace NShape { enum EShape { SHAPE_CLOSED = 0, SHAPE_LINE = 1 }; }   // Ego_r.pdb TPI 0x299E2
+static int fails = 0;
+#define CHECK(c) do { if (!(c)) { ++fails; printf("FAIL %d: %s\n", __LINE__, #c); } } while (0)
+static bool g_survives = true;
+static int g_deletePoint = 0, g_inst = 0, g_add = 0, g_erase = 0;
+static NShape::EShape g_instType; static size_t g_instPoints = 0; static const C3DVector* g_instData = 0;
+static NShape::CShape* g_added = 0; static NShape::CShape* g_newShape = 0;
+namespace NShape {
+CShape::~CShape() { }
+void CShape::OnSerialise(CPersistContext&, long, const C2DCoordI&) { }
+void CShape::UpdateSubdivisions() { }
+}
+class CTestShape : public NShape::CShape {
+public:
+    NShape::EShape m_type;
+    CTestShape(CTCShapeManager& owner, const std::vector<C3DVector>& points, NShape::EShape type) : CShape(owner, points), m_type(type) { }
+    virtual NShape::EShape GetType() const { return m_type; }
+    virtual void EditorDrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&, const CWorldMap&, const C3DVector&, const CRGBColour&) { }
+    virtual bool IsPosInShape(const C3DVector&) const { return false; }
 };
+NShape::CShape::CShape(CTCShapeManager& owner, const std::vector<C3DVector>& pnts) : Owner(owner), Points(pnts) { }
+namespace std {
+template<class _Tp,class _Alloc> typename vector<_Tp,_Alloc>::iterator vector<_Tp,_Alloc>::erase(iterator position)
+{
+    ++g_erase;
+    for (iterator i = position; i + 1 != this->_M_finish; ++i) { i->Data = (i + 1)->Data; i->Info = (i + 1)->Info; }
+    --this->_M_finish;
+    this->_M_finish->Data = 0; this->_M_finish->Info = 0;   // the test's pointers carry no count block
+    return position;
+}
+}
+CCountedPointer<NShape::CShape> CTCShapeManager::GetInstantiationFromEnum(NShape::EShape type, std::vector<C3DVector>& points)
+{
+    ++g_inst; g_instType = type; g_instPoints = points.size(); g_instData = points.empty() ? 0 : &points[0];
+    CCountedPointer<NShape::CShape> r; r.Data = g_newShape; r.Info = 0;
+    return r;
+}
+void CTCShapeManager::AddNewShape(CCountedPointer<NShape::CShape> shape) { ++g_add; g_added = shape.Data; shape.Data = 0; }
+struct SManagerImage { void* vtable; void* parent; unsigned char flags[4]; CCountedPointer<NShape::CShape>* start; CCountedPointer<NShape::CShape>* finish;
+                       CCountedPointer<NShape::CShape>* end_of_storage; CCountedPointer<NShape::CShape>* selected; unsigned char rest[0x14]; };
 int main()
 {
-    Manager m = { { {0, 3, 1.0f}, {1, 1, 2.0f} }, 2, 1 };
-    int which = 2;
-    m.Op(which, 5.0f);
-    bool ok = which == 0 ? (m.count == 1) : which == 1 ? (m.count == 2 && m.list[1].npoints == 1) : (m.count == 2 && m.list[1].firstX == 5.0f && m.list[1].type == 1);
-    if (!ok) { std::printf("00762fd0_TEST FAIL\n"); return 1; }
-    std::printf("00762fd0_TEST PASS\n");
+    SManagerImage img; memset(&img, 0, sizeof img);
+    CTCShapeManager* m = (CTCShapeManager*)&img;
+    std::vector<C3DVector> pts; pts.push_back(C3DVector(1.0f, 2.0f, 3.0f)); pts.push_back(C3DVector(4.0f, 5.0f, 6.0f));
+    CTestShape a(*m, pts, NShape::SHAPE_LINE), fresh(*m, pts, NShape::SHAPE_LINE);
+    CCountedPointer<NShape::CShape> slots[2];
+    slots[0].Data = &a;
+    img.start = slots; img.finish = slots + 1; img.end_of_storage = slots + 2;
+    img.selected = img.finish;                                     // nothing selected: no call
+    m->EditUpdateSnapPointToPos(C3DVector(9.0f, 9.0f, 9.0f));
+    CHECK(g_erase == 0 && g_inst == 0 && g_add == 0);
+    img.selected = slots;                                          // no selected point: nothing happens
+    m->EditUpdateSnapPointToPos(C3DVector(9.0f, 9.0f, 9.0f));
+    CHECK(g_erase == 0 && g_inst == 0 && g_add == 0);
+    a.SelectedPoints.push_back(&a.Points[1]); a.SelectedPoints.push_back(&a.Points[0]);   // two selected: nothing happens
+    m->EditUpdateSnapPointToPos(C3DVector(9.0f, 9.0f, 9.0f));
+    CHECK(g_erase == 0 && g_inst == 0 && a.Points[1].X == 4.0f);
+    a.SelectedPoints.pop_back(); g_newShape = &fresh;              // exactly one: snap it, copy, erase, rebuild, re-add
+    m->EditUpdateSnapPointToPos(C3DVector(7.0f, 8.0f, 9.0f));
+    CHECK(a.Points[1].X == 7.0f && a.Points[1].Y == 8.0f && a.Points[1].Z == 9.0f && a.Points[0].X == 1.0f);
+    CHECK(g_erase == 1 && g_inst == 1 && g_add == 1 && g_added == &fresh && g_instType == NShape::SHAPE_LINE && g_instPoints == 2);
+    CHECK(g_instData != 0 && g_instData != &a.Points[0] && g_instData[1].X == 7.0f && img.finish == slots && img.selected == slots);
+    if (fails) { printf("00762fd0_TEST FAIL\n"); return 1; }
+    printf("00762fd0_TEST PASS\n");
     return 0;
 }

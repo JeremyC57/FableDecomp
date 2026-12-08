@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+add	?GetInstantiationFromEnum@CTCShapeManager@@QAE?AV?$CCountedPointer@VCShape@NShape@@@@W4EShape@NShape@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	007624e0	00762d80	NF501 witness: leaf relocation of landed row 00762d80 (func, self; target split_fixable)
+add	?insert@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV3@ABV3@@Z	007658b0	00762580	NF501 witness: leaf relocation of landed row 00762580 (func, self; target agree_std)

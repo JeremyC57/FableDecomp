@@ -1,0 +1,20 @@
+pre shape
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/shape/lc_shape/REPORT_pre.md
+total 64351 {'agree_unverified': 3360, 'agree_std': 5559, 'a
+ok
+land shape
+OK   lander: 5 landed, 0 held; multi-target lines 21 -> 21
+hand table shape
+{'rewitness': 4} misses 0
+multi-target before 21 after 21 new []
+4
+OK   hand table lines: all 4 HAND_TABLE_CHANGES lines are in the table
+OK   tracker against base.json: exactly the 3 expected moves; agree_pdb 34232, agree_std 5561
+== shape
+OK   hand table lines: all 4 HAND_TABLE_CHANGES lines are in the table
+OK   pk_all --leaf on all 5 landed objects: each `# leaf` line names the row's self; 0 leaf-referenced NEQ outside RN564-2; 0 NEQ debt line(s), each also NEQ in HEAD's object (listed in UNEXPECTED.txt)
+OK   re-witness (slot reader, 5 rows): rows with a missing pair 5 of 5; control 5 of 5 table lines reproduced (0 through a slot), 0 not
+NOTE derived add file (apply_table --dry): HAND_TABLE_CHANGES_1.tsv: {'add': 2} misses 0
+PASS post: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/shape/lc_shape/REPORT_post.md
+HAND_TABLE_CHANGES_1.tsv PAIRS.tsv summary.txt 
+DONE

@@ -1,0 +1,70 @@
+frame packer input of v1.cpp (= v2.cpp, same bytes), c2.dll 0x10790AD6, tools/phook.py: node, name, size, weight, final offset, conflicts (node indexes)
+   0 _local_origin          size   1 w   2 kind 4 off  -365 (esp+0x13 at push depth 0x10)  conflicts [0, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 23, 27, 28, 29, 39, 40, 43, 44, 45]
+   1 _animated              size   1 w   1 kind 5 off    16 (esp+0x190 at push depth 0x10)  conflicts [13, 14, 15]
+   2 temp                   size   1 w   1 kind 4 off  -365 (esp+0x13 at push depth 0x10)  conflicts []
+   3 temp                   size   1 w   1 kind 4 off  -365 (esp+0x13 at push depth 0x10)  conflicts []
+   4 temp                   size   1 w   1 kind 4 off  -365 (esp+0x13 at push depth 0x10)  conflicts []
+   5 temp                   size   1 w   1 kind 4 off  -365 (esp+0x13 at push depth 0x10)  conflicts []
+   6 temp                   size   1 w   1 kind 4 off  -365 (esp+0x13 at push depth 0x10)  conflicts []
+   7 temp                   size   1 w   1 kind 4 off  -365 (esp+0x13 at push depth 0x10)  conflicts []
+   8 _dummy_name            size   4 w   4 kind 4 off  -260 (esp+0x7c at push depth 0x10)  conflicts [8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 23, 27, 28, 29, 39, 40, 43, 44, 45]
+   9 _this                  size   4 w   4 kind 4 off  -264 (esp+0x78 at push depth 0x10)  conflicts [1, 9, 13, 14, 15]
+  10 temp                   size   4 w   3 kind 4 off  -224 (esp+0xa0 at push depth 0x10)  conflicts [0, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 23, 27, 28, 29, 39, 40, 43, 44, 45]
+  11 _objname               size   4 w   3 kind 4 off  -220 (esp+0xa4 at push depth 0x10)  conflicts [0, 9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 23, 27, 28, 29, 39, 40, 43, 44, 45]
+  12 temp                   size   4 w   2 kind 4 off  -316 (esp+0x44 at push depth 0x10)  conflicts [0, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 23, 27, 28, 29, 39, 40, 43, 44, 45]
+  13 _pool                  size   4 w   2 kind 5 off    20 (esp+0x194 at push depth 0x10)  conflicts [1, 14, 15]
+  14 _name                  size   4 w   1 kind 5 off     8 (esp+0x188 at push depth 0x10)  conflicts [1, 13, 15]
+  15 _file_data             size   4 w   1 kind 5 off    12 (esp+0x18c at push depth 0x10)  conflicts [1, 13, 14]
+  16 _point_data            size   8 w  19 kind 4 off  -352 (esp+0x20 at push depth 0x10)  conflicts [0, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 21, 22, 23, 26, 27, 28, 29, 30, 36, 38, 39, 40, 41, 42, 43, 44, 45]
+  17 _dummy_data            size   8 w  17 kind 4 off  -332 (esp+0x34 at push depth 0x10)  conflicts [0, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 21, 22, 23, 26, 27, 28, 29, 30, 36, 38, 39, 40, 41, 42, 43, 44, 45]
+  18 _volume_data           size   8 w  15 kind 4 off  -324 (esp+0x3c at push depth 0x10)  conflicts [0, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 21, 22, 23, 26, 27, 28, 29, 30, 36, 38, 39, 40, 41, 42, 43, 44, 45]
+  19 _helpers               size   8 w  10 kind 4 off  -276 (esp+0x6c at push depth 0x10)  conflicts [0, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 21, 22, 23, 26, 27, 28, 29, 30, 36, 38, 39, 40, 41, 42, 43, 44, 45]
+  20 temp                   size   8 w   6 kind 4 off  -316 (esp+0x44 at push depth 0x10)  conflicts [9, 13, 16, 17, 18, 19, 20, 23, 26, 28, 29, 36, 39, 40, 41, 42]
+  21 temp                   size   8 w   6 kind 4 off  -344 (esp+0x28 at push depth 0x10)  conflicts [9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 23, 27, 28, 29, 39, 40, 43, 44, 45]
+  22 temp                   size   8 w   6 kind 4 off  -344 (esp+0x28 at push depth 0x10)  conflicts [9, 13, 16, 17, 18, 19, 22, 23, 28, 29, 30, 38, 39, 40]
+  23 _root                  size   8 w   5 kind 4 off  -216 (esp+0xa8 at push depth 0x10)  conflicts [9, 13, 23, 28, 29]
+  24 temp                   size   8 w   4 kind 4 off  -344 (esp+0x28 at push depth 0x10)  conflicts [9, 23, 24, 28, 29, 39, 40]
+  25 temp                   size   8 w   4 kind 4 off  -344 (esp+0x28 at push depth 0x10)  conflicts [9, 23, 25, 28, 29, 39, 40]
+  26 _p                     size   8 w   1 kind 4 off  -344 (esp+0x28 at push depth 0x10)  conflicts [9, 13, 16, 17, 18, 19, 20, 23, 26, 28, 29, 36, 39, 40, 41, 42]
+  27 _p                     size   8 w   1 kind 4 off  -364 (esp+0x14 at push depth 0x10)  conflicts [9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 23, 27, 28, 29, 39, 40, 43, 44, 45]
+  28 _dummy_object_names    size  12 w  16 kind 4 off  -288 (esp+0x60 at push depth 0x10)  conflicts [0, 1, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 36, 38, 39, 40, 41, 42, 43, 44, 45]
+  29 _helper_point_names    size  12 w  16 kind 4 off  -300 (esp+0x54 at push depth 0x10)  conflicts [0, 1, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 36, 38, 39, 40, 41, 42, 43, 44, 45]
+  30 _mesh_volume           size  12 w  10 kind 4 off  -364 (esp+0x14 at push depth 0x10)  conflicts [9, 13, 16, 17, 18, 19, 22, 23, 28, 29, 30, 38, 39, 40]
+  31 _packed_names          size  12 w   6 kind 4 off  -364 (esp+0x14 at push depth 0x10)  conflicts [9, 23, 28, 29, 31, 39, 40]
+  32 temp                   size  12 w   6 kind 4 off  -364 (esp+0x14 at push depth 0x10)  conflicts [9, 23, 28, 29, 32, 39, 40]
+  33 temp                   size  12 w   6 kind 4 off  -364 (esp+0x14 at push depth 0x10)  conflicts [23, 28, 29, 33, 34, 37, 39, 40]
+  34 _diag                  size  12 w   6 kind 4 off  -344 (esp+0x28 at push depth 0x10)  conflicts [9, 23, 28, 29, 34, 37, 39, 40]
+  35 temp                   size  12 w   6 kind 4 off  -364 (esp+0x14 at push depth 0x10)  conflicts [23, 28, 29, 34, 35, 37, 39, 40]
+  36 temp                   size  12 w   5 kind 4 off  -364 (esp+0x14 at push depth 0x10)  conflicts [9, 13, 16, 17, 18, 19, 20, 23, 26, 28, 29, 36, 39, 40, 41, 42]
+  37 _center                size  12 w   3 kind 4 off  -276 (esp+0x6c at push depth 0x10)  conflicts [9, 23, 28, 29, 37, 39, 40]
+  38 temp                   size  16 w  18 kind 4 off  -316 (esp+0x44 at push depth 0x10)  conflicts [9, 13, 16, 17, 18, 19, 22, 23, 28, 29, 30, 38, 39, 40]
+  39 _helper_points         size  16 w  15 kind 4 off  -256 (esp+0x80 at push depth 0x10)  conflicts [9, 13, 16, 17, 18, 19, 20, 23, 26, 28, 29, 36, 39, 40, 41, 42]
+  40 _dummy_objects         size  16 w  14 kind 4 off  -240 (esp+0x90 at push depth 0x10)  conflicts [8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 23, 27, 28, 29, 39, 40, 43, 44, 45]
+  41 _helper_point          size  16 w   2 kind 4 off  -188 (esp+0xc4 at push depth 0x10)  conflicts [9, 13, 16, 17, 18, 19, 20, 23, 26, 28, 29, 36, 39, 40, 41, 42]
+  42 temp                   size  20 w   6 kind 4 off  -208 (esp+0xb0 at push depth 0x10)  conflicts [9, 13, 16, 17, 18, 19, 20, 23, 26, 28, 29, 36, 39, 40, 41, 42]
+  43 _dummy                 size  52 w   5 kind 4 off  -172 (esp+0xd4 at push depth 0x10)  conflicts [9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 23, 27, 28, 29, 39, 40, 43, 44, 45]
+  44 temp                   size  56 w   3 kind 4 off   -56 (esp+0x148 at push depth 0x10)  conflicts [8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 23, 27, 28, 29, 39, 40, 43, 44, 45]
+  45 _generator             size  64 w   6 kind 4 off  -120 (esp+0x108 at push depth 0x10)  conflicts [0, 9, 10, 11, 12, 13, 16, 17, 18, 19, 21, 23, 27, 28, 29, 39, 40, 43, 44, 45]
+final slots in frame order (index, members, size, weight): density = weight*1000/size, descending
+   0 [0, 2, 3, 4, 5, 6, 7] size 1 w 8 density 8000
+   1 [27, 30, 31, 32, 33, 35, 36] size 12 w 40 density 3333
+   2 [16] size 8 w 19 density 2375
+   3 [21, 22, 24, 25, 26, 34] size 12 w 27 density 2250
+   4 [17] size 8 w 17 density 2125
+   5 [18] size 8 w 15 density 1875
+   6 [12, 20, 38] size 16 w 26 density 1625
+   7 [29] size 12 w 16 density 1333
+   8 [28] size 12 w 16 density 1333
+   9 [19, 37] size 12 w 13 density 1083
+   10 [9] size 4 w 4 density 1000
+   11 [8] size 4 w 4 density 1000
+   12 [39] size 16 w 15 density 937
+   13 [40] size 16 w 14 density 875
+   14 [10] size 4 w 3 density 750
+   15 [11] size 4 w 3 density 750
+   16 [23] size 8 w 5 density 625
+   17 [42] size 20 w 6 density 300
+   18 [41] size 16 w 2 density 125
+   19 [43] size 52 w 5 density 96
+   20 [45] size 64 w 6 density 93
+   21 [44] size 56 w 3 density 53

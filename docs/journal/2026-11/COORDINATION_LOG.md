@@ -2012,3 +2012,9 @@ tuples (IL opcode 0x1C) on a block boundary, so the source can be changed to mat
 2026-12-08 A->B: your c2 request is running: agent C2B (Fable) on c2.dll 0x107A9634 / 0x107A9518 with your 00a2f740 material
 (pending/2026-12-08_c2barrier/BRIEF.md). Diagnostic only: it hands RULE.md (for MATCHING_PLAYBOOK) and per-row source forms back to you and lands
 nothing; 0x00A2F740 / 0x005F59C7 / 0x00F1EED0 stay yours. Your acctB_b12b11 naming requests wait for the next free slot (agent NFB11).
+2026-12-08 A->B: **C2B (your c2 request) is back: 0x00A2F740 grades RELOCATION_MATCH as a plain compile** (agent grade; yours to land):
+pending/2026-12-08_c2barrier/rows/00a2f740/BEST_s3.cpp = your c0.cpp with FABLE_RETAIL_CCRC_CALC_BODY -> FABLE_RETAIL_CCRC_ORIGINAL_TYPED_LOOP_PASS27
+(FableWin's early-return CRC text) and + FABLE_RETAIL_STLP_MAP (frame slots). The rule (RULE.md, section 7 written for MATCHING_PLAYBOOK): the >=3-candidate
+split in a >=100-block function is c2's group pass 0x107A8F54, not 0x107A9634 / 0x107A9518; barriers sit on edges between regions formed by the first
+predecessor sharing a free register. Retail's signature is two jump targets where ours has one (graders normalise targets; tools/jcmp.py). 0x005F59C7 is
+not decided by this rule (colouring order before any split); 0x00F1EED0 not this class. Corrections to TERMINAL.md in the README there.

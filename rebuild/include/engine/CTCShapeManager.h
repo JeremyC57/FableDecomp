@@ -66,6 +66,15 @@ public:
     // Declaration only: no layout change. Needs engine/CCountedPointer.h before this header.
     void AddNewShape(CCountedPointer<NShape::CShape> shape);   // 0x00762580
 #endif
+#ifdef FABLE_RETAIL_CTCSHAPEMANAGER_EDITUPDATE
+    // Nested opt-in (NFB11, rows 0x00762D80 / 0x00762F50 / 0x00762FD0): the editor members, public, out of line in retail; spellings
+    // from Ego_r.pdb + FableWin.pdb (Ego_r 0x00773E00 / 0x00774080 / 0x00774130 / 0x00773EF0 / 0x00773B30). Declaration only: no layout change.
+    void EditUpdateDelete();                                   // 0x00762D80
+    void EditUpdateSplit();                                    // 0x00762F50
+    void EditUpdateSnapPointToPos(const C3DVector& pos);       // 0x00762FD0
+    void EditUpdateDisplacement(const C3DVector& delta);       // 0x00762E10
+    void InitialiseFrom(CTCShapeManager& other);               // 0x00762AB0
+#endif
 #endif
 private:
 #ifdef FABLE_RETAIL_CTCSHAPEMANAGER_DRAWSHAPES
