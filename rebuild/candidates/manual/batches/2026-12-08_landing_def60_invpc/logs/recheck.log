@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00591e5e   RELOCATION_MATCH PASS   ConstructScreenPC
+
+WINS: 1
+  00591e5e RELOCATION_MATCH CTCInventory::?ConstructScreenPC@CTCInventory@@UAEPAVCComponent@NUISystem@@PAV23@@Z

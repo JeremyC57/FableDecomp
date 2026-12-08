@@ -354,7 +354,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00410d80	__destroy_aux<std::_Deque_iterator<ETutorialCategory, std::_Nonconst_traits<ETutorialCategory>>>	std	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00410D80_global_bitset_advance_iterator.cpp				
 00410de0	test	std::bitset<274>	unknown	undefined	0		0	yes	accepted									
 00410ed0	pop	std::queue<ETutorialCategory, std::deque<ETutorialCategory, std::allocator<ETutorialCategory>>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00410ED0_global_Std_Deque_PopFront_ChunkBased.cpp				
-00410f30	vector	std::vector<signed char, std::allocator<signed char>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00410F30_global_Buffer_AllocateAndZero.cpp				
+00410f30	vector	std::vector<char, std::allocator<char>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00410F30_global_Buffer_AllocateAndZero.cpp				
 00411010	Transfer	CPersistContext	__thiscall	void	3	CPersistContext *,char *,CCharString *	1	yes	accepted									
 00411060	Transfer<CWideString>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,CCharString *	1	yes	accepted									
 004110b0	Transfer<long>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CPersistContext_Transferlong_004110b0.cpp
@@ -365,7 +365,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004115a0	operator==	CBasicString<char>	__thiscall	bool	2	CBasicString<char> *,char *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CBasicStringchar_CBasicStringCharoperatorequals_004115a0.cpp
 00411630	_M_reallocate_map	std::deque<ETutorialCategory, std::allocator<ETutorialCategory>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00411630_global_Std_Deque_Resize_WithGap.cpp				
 004117c0	_M_insert_overflow	std::vector	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x004117C0_global_Std_Vector_Insert_Range.cpp				
-00411910	vector	std::vector<char, std::allocator<char>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00411910_global_Buffer_AllocateAndZero.cpp				
+00411910	CArray	CArray<char>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00411910_global_Buffer_AllocateAndZero.cpp				
 00411980	clear	std::vector<ETutorialCategory>	__thiscall	void	2	CComponent *,CRGBColour *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\CComponent_SetParentColour_00411980.cpp
 00411a10	_M_insert_overflow	std::vector<ETutorialCategory, std::allocator<ETutorialCategory>>	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00411A10_global_Std_Vector_Insert_Range_Copies_4byte.cpp				
 00411b00	vector_push_back_copy	_global	unknown	undefined	0		0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\41\0x00411B00_global_vector_push_back_copy.cpp	PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\41\global_vectorpushbackcopy_00411b00.cpp

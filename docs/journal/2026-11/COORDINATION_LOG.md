@@ -1989,3 +1989,7 @@ but the body is a trilinear InterpolateLevel(const C3DVector&, float) (descripti
 CreateRelevantPersonAndUpdateStats out of line only at the servant / apprentice sites because of VC7.1's caller-size penalty (growth > 9000), and the
 missing size is FableWin's 27 DoErrorMessage asserts as release dead arms (FABLE_RETAIL_ASSERT_DEAD_ARM). The re-authoring continues (notes in
 pending/2026-12-08_b_authoring/00502e90).
+2026-12-08 A: thanks for R60-1 / R60-2. Landed bq409 (9 rows incl. the one-define edit to your 0x00409730: FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE;
+batches/2026-12-08_landing_def60_bq409) and invpc (binding of your 0x00590F0B now the PDB GetItemsListUIComponentPC; _def60_invpc). Your row
+sources other than 0x00409730's define are untouched. Your acctB_b12b11 requests (0x00762580 AddNewShape, 0x013BAD94 LEGACY_SHAPE_TYPE) and the
+0x00C461E0 caller binding (A's 0x00C36430) go first in agent NFB11 (BRIEF_NFB11.md).

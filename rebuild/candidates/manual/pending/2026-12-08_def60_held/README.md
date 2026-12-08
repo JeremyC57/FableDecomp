@@ -31,3 +31,6 @@ Agent DEF60 (brief `pending/2026-12-06_alloc_factories/BRIEF_DEF60.md`). Its run
 ## Question (b), landed now
 `??1CAFile@@UAE@XZ` reaching 0x0099A300 is an identical-code fold onto `~CBaseClassNonCopyable` (B_ANSWERS.md (b), bq409/evidence/fold). The
 coordinator added the FOLD_LIST_ADDS.tsv line to `rebuild/oracles/fold_list.tsv` with the def60 landing. It does not depend on either held run.
+
+## Superseded (2026-12-08)
+B answered R60-1 and R60-2 "yes". Both runs landed: `batches/2026-12-08_landing_def60_bq409` and `batches/2026-12-08_landing_def60_invpc`.

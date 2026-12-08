@@ -1,0 +1,19 @@
+pre bq409
+PASS pre: /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/land/def60b/lc_bq409/REPORT_pre.md
+total 64351 {'agree_unverified': 3362, 'agree_std': 5559, 'a
+ok
+land bq409
+OK   lander: 9 landed, 0 held; multi-target lines 21 -> 21
+hand table bq409
+{'add': 1} misses 0
+multi-target before 21 after 21 new []
+restored 1
+3
+OK   hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+OK   tracker against base.json: exactly the 2 expected moves; agree_pdb 34229, agree_std 5559
+== bq409
+OK   hand table lines: all 1 HAND_TABLE_CHANGES lines are in the table
+FAIL pk_all --leaf: 1 finding(s)
+      00507c30: leaf-referenced NEQ (not HEAD has it NEQ leaf-referenced; not no self / table line in the run) NEQ	NEQ	00410f30	a,b,c	pickany	88	77	y	y	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+
+DONE

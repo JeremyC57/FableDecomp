@@ -4,7 +4,7 @@
 // NF76 port (2026-11-17): on the shared headers with the sibling 0x00B42750's macro block (engine/CEngineWorldMap.h STATICMAPFILE,
 //   CStaticMapBankFile.h CLASS on CBankFileAsync.h / CBankFile.h) plus CBankFile ADDENTRYMULTIPLEFILES (+ FILENAMEINDICES, the
 //   0x009CE5E0 set), CBankFileAsync GETASYNCENTRY, CBankFile ENTRYDATASIZE, CMemoryDataInputStream / CDataInputStream retail branches,
-//   CArray with STLP_VECTOR_N_OUTOFLINE (the 0x00BEAE50 set), and my overlay opt-ins: CENGINEWORLDMAP_LOADWATERDATA (the private
+//   CArray with SIZE_CTOR_OUTOFLINE (DEF60; was STLP_VECTOR_N_OUTOFLINE, the 0x00BEAE50 set), and my overlay opt-ins: CENGINEWORLDMAP_LOADWATERDATA (the private
 //   self), CBANKFILE_PEEKENTRYUPDATEDATA (FableWin.pdb inline), CBANKFILEENTRYUPDATEDATA_READINFO (GetInfoSize inline + ReadInfo),
 //   CENGINEWATERRENDERER_LOADNONPATCHDATA_DECL. The local CCharString / CByteBuffer / CDataBuffer / CBankFileEntryUpdateData /
 //   CMemoryDataInputStream / CBankFile / CBankFileAsync / CStaticMapBankFile / CEngineWaterRenderer / CEngineWorldMap models are gone;
@@ -17,7 +17,7 @@
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CARRAY
-#define FABLE_RETAIL_STLP_VECTOR_N_OUTOFLINE
+#define FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE   // DEF60 bq409: retail calls CArray<char>(unsigned) 0x00411910 out of line (FableWin twin calls ??0?$CArray@D@@QAE@I@Z) and CArray<unsigned char>(unsigned) 0x00514E20
 #define FABLE_RETAIL_STLP_TREE_MFIND_DECL
 #define FABLE_RETAIL_CDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
@@ -42,9 +42,9 @@
 #include "stlport/fable_map.h"
 #include "fable_string.h"
 #include "engine/CArray.h"
-// NF93 (q11297): retail calls the CArray<unsigned char> size constructor out of line (0x00514E20, FableWin ??0?$CArray@E@@QAE@I@Z);
-//   the char buffer keeps the vector<char>(n) call of FABLE_RETAIL_STLP_VECTOR_N_OUTOFLINE (0x00411910).
-template<> CArray<unsigned char>::CArray(unsigned int n);
+// NF93 (q11297) / DEF60 bq409: retail calls both CArray size constructors out of line, CArray<unsigned char> 0x00514E20 (FableWin
+//   ??0?$CArray@E@@QAE@I@Z) and CArray<char> 0x00411910 (FableWin ??0?$CArray@D@@QAE@I@Z, called by the FableWin twin 0x02D5FE6E):
+//   FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE declares the one-argument constructor only.
 #include "engine/CPackedUIntArray.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CMemoryDataInputStream.h"

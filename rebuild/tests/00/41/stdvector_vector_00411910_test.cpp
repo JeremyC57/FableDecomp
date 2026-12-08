@@ -1,4 +1,4 @@
-// behaviour test for 0x00411910: vector<char>(n) allocates n zeroed elements (begin/end/capacity)
+// behaviour test for 0x00411910: CArray<char>(n) allocates n zeroed elements (begin/end/capacity)
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>

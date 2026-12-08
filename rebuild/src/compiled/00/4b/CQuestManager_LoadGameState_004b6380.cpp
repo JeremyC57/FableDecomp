@@ -1,7 +1,7 @@
 // CQuestManager::LoadGameState(CPersistContext&) -- read the quest game-state text (length-prefixed in binary contexts, else from the context's parser), load it, then transfer the boasts
 // Leaf: ?LoadGameState@CQuestManager@@QAEXAAVCPersistContext@@@Z
 // Retail 0x004B6380, 346 bytes, ret 4 (the reader of the landed SaveGameState 0x004B64E0). Callees: the stream's inline
-// ReadLong (slow path CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0), vector<unsigned char>(n) 0x00411910, the
+// ReadLong (slow path CDataInputStream::ReadWithSrcChunkOverflow 0x00993CA0), CArray<char>(unsigned) 0x00411910, the
 // stream's virtual ReadBuffer (slot 4, +0x10), CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0,
 // CStringParser ctor 0x00404720 and its implicit inline dtor (~_List_base 0x004046B0, CBaseClass::~CBaseClass 0x0099A2E0),
 // free 0x00BFEA14, CQuestManager::LoadGameState(CStringParser&) 0x004B5500, TransferBoasts 0x004B05C0.
@@ -10,7 +10,9 @@
 // header carries the vptr as a plain data word).
 // Shape: the mode test is a named bool (`Mode == 2 || Mode == 3`, as in the landed SaveGameState) so the binary arm
 // comes first; the count read is the landed ReadPresizedString 0x00996390 inline ReadLong (value homed in the dead
-// context-argument slot); the byte array's GetData idiom; the parser's "" filename an unnamed temporary.
+// context-argument slot); the CArray<char> buffer's GetAsCArray idiom; the parser's "" filename an unnamed temporary.
+// DEF60 bq409: the buffer is engine/CArray.h's CArray<char> (the FableWin twin 0x01C4B631 calls ??0?$CArray@D@@QAE@I@Z; retail
+//   0x004B63F7 calls 0x00411910), its size constructor declared only; was the made-up N_00411910::CByteArray stand-in.
 #include "fable_compiler.h"
 extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
 #pragma intrinsic(memcpy)
@@ -20,13 +22,6 @@ class CCharString { public:
     CCharString(const char* text, long length);            // 0x0099EBF0
     ~CCharString();                                        // 0x0099EAE0
 };
-namespace N_00411910 { struct CByteArray {                                        // retail vector<unsigned char>: begin/end/capacity
-    unsigned char* m_begin; unsigned char* m_end; unsigned char* m_capacity;
-    CByteArray(unsigned long n);                           // 0x00411910
-    ~CByteArray() { if (m_begin) free(m_begin); }
-    unsigned char* GetData() { return m_end - m_begin != 0 ? m_begin : (unsigned char*)this; }
-    unsigned char& operator[](long index) { return m_begin[index]; }
-}; } using N_00411910::CByteArray;
 class CDataInputStream { friend class CMemoryDataInputStream;
     void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
 };
@@ -68,7 +63,9 @@ class CStringParserCommentBoundaries;
 //   shared STLport list (declaration-only _List_base ctor / dtor): the comment list's destructor call
 //   binds ??1?$_List_base@VCStringParserCommentBoundaries@@..@std@@QAE@XZ (0x004046B0; list's own ~list is the 5-byte jmp 0x00404710).
 #define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+#define FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE
 #include "stlport/fable_containers.h"
+#include "engine/CArray.h"
 class CStringParser : public CBaseClass { public:                // retail 0x28 bytes
     char*                    String;               // +0x04
     unsigned long            BaseLineOffset;       // +0x08
@@ -105,10 +102,10 @@ void CQuestManager::LoadGameState(CPersistContext& context)
     if (binary) {
         CMemoryDataInputStream* stream = context.PLoadStream;
         long length = stream->ReadLong();
-        CByteArray buffer(length + 1);
-        stream->ReadBuffer(buffer.GetData(), length);
+        CArray<char> buffer(length + 1);
+        stream->ReadBuffer(buffer.GetAsCArray(), length);
         buffer[length] = 0;
-        CCharString text((const char*)buffer.GetData(), -1);
+        CCharString text(buffer.GetAsCArray(), -1);
         CStringParser parser(text, 0, CCharString("", -1), 0);
         LoadGameState(parser);
     } else

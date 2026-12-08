@@ -1,46 +1,20 @@
-// std::vector::vector(unsigned int __n) -- (<char>) the zero-filled size constructor: allocate n elements, fill with char()
-// Leaf: ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+// CArray<char>::CArray(unsigned int n) -- the zero-filled size constructor: allocate n chars and zero them
+// Leaf: ??0?$CArray@D@@QAE@I@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00411910, 77 bytes, thiscall, `ret 4`.
-// Identity (probable): callers build text from the buffer: CDataInputStream::ReadPresizedString 0x00996390 returns CCharString(const char*, long) over it, and the console config-file reader 0x009EC890 / VerifySignature 0x00409730 read text files; the landed ReadPresizedString models it as an unsigned-char stand-in CByteArray, but a plain char buffer is what CCharString takes.
-// Callees: malloc 0x00BFEA0E (STLport __malloc_alloc through allocator<char>::allocate, skipped for n == 0).
-// Shape (family M016, representative 0x00410F30): `_Vector_base(n, a)` zeroes the three words, allocates, sets
-//   _M_end_of_storage = start + n; then `_M_finish = uninitialized_fill_n(_M_start, n, char())`, which STLport 4.6
-//   specialises for the char types as memset (inlined /Oi as rep stosd + rep stosb).
-extern "C" void* __cdecl malloc(unsigned int);
-extern "C" void* __cdecl memset(void*, int, unsigned int);
-namespace std {
-template <class _Tp> class allocator {
-public:
-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
-};
-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
-public:
-    _STLP_alloc_proxy(const _Alloc& __a, _Tp __p) : _Alloc(__a), _M_data(__p) { }
-    _Tp _M_data;
-};
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Vector_base(unsigned int __n, const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0)
-    {
-        _M_start = _M_end_of_storage.allocate(__n);
-        _M_finish = _M_start;
-        _M_end_of_storage._M_data = _M_start + __n;
-    }
-    _Tp* _M_start;                                        // +0x00
-    _Tp* _M_finish;                                       // +0x04
-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;    // +0x08
-};
-inline char* uninitialized_fill_n(char* __first, unsigned int __n, const char& __val)
-{
-    memset(__first, __val, __n);
-    return __first + __n;
-}
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    explicit vector(unsigned int __n) : _Vector_base<_Tp, _Alloc>(__n, _Alloc())
-    {
-        this->_M_finish = uninitialized_fill_n(this->_M_start, __n, _Tp());
-    }
-};
-template class vector<char>;
-}
+// Identity (DEF60 bq409): FableWin.pdb ??0?$CArray@D@@QAE@I@Z (0x0188ADB0; one PDB name set: Ego_r and Ego_d carry no such symbol). It
+//   also lists the separate ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z (0x0188E700), retail 0x00410F30, byte-identical: two
+//   COMDATs, two names (as the CArray<unsigned char> 0x00514E20 / vector<unsigned char> 0x005136B0 pair). Retail's six callers of this
+//   address are CUserProfileManager::VerifySignature 0x004098E7, CQuestManager::LoadGameState 0x004B63F7,
+//   CDataInputStream::ReadPresizedString 0x009963F7, CBankFileManager::OpenRetailBank 0x009A8ABE, CConsole::RunScript 0x009EC8E1 and
+//   CEngineWorldMap::LoadWaterData 0x00B41FD0; each one's FableWin twin calls CArray<char>(n) 0x0188ADB0 (and none calls vector<char>(n)
+//   0x0188E700). Was the vector<char>(n) self (the spelling of 0x00410F30).
+// Callees: malloc 0x00BFEA0E (STLport allocator<char>::allocate, skipped for n == 0).
+// Shape: engine/CArray.h's one-argument constructor forwards to STLport's vector(n) (FABLE_RETAIL_CARRAY; with the plain-char fill_n overload
+//   FABLE_RETAIL_STLP_FILL_CHAR, else the generic loop keeps vector(n) out of line, a 19-byte wrapper): _Vector_base(n, a) zeroes
+//   the three words, allocates, sets _M_end_of_storage = start + n; then _M_finish = uninitialized_fill_n(start, n, 0), a memset
+//   (inlined /Oi as rep stosd + rep stosb). Emitted through an explicit instantiation of the constructor (the 0x00514E20 form).
+#define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_STLP_FILL_CHAR   // STLport 4.6 _algobase.h plain-char fill / fill_n (memset): vector<char>(n) expands into the constructor as retail does
+#include "engine/CArray.h"
+
+template CArray<char>::CArray(unsigned int n);

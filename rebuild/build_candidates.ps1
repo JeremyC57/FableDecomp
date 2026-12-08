@@ -342825,7 +342825,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00410f30'
-        Module = 'std::vector'
+        Module = 'std::vector<char, std::allocator<char>>'
         Source = '00/41/stdvector_vector_00410f30.cpp'
         TestSource = '00/41/stdvector_vector_00410f30_test.cpp'
         PassPattern = '00410f30_TEST PASS'
@@ -342839,7 +342839,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00411910'
-        Module = 'std::vector'
+        Module = 'CArray<char>'
         Source = '00/41/stdvector_vector_00411910.cpp'
         TestSource = '00/41/stdvector_vector_00411910_test.cpp'
         PassPattern = '00411910_TEST PASS'

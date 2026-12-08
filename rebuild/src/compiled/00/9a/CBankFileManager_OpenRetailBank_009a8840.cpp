@@ -27,6 +27,7 @@
 #define FABLE_RETAIL_CFILEDATAINPUTSTREAM
 #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 #define FABLE_RETAIL_CARRAY
+#define FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE   // DEF60 bq409: retail calls CArray<char>(unsigned) 0x00411910 out of line (FableWin twin calls ??0?$CArray@D@@QAE@I@Z)
 #define FABLE_RETAIL_CTHREADEDFILE
 #define FABLE_RETAIL_CBANKFILEMANAGER
 #include "stlport/fable_containers.h"

@@ -1,4 +1,4 @@
-# Agent NFB11 (2026-12-08): A's naming leftovers `PRIORITY nfb11`, then `PRIORITY def61` (F60-4 first), then `PRIORITY nfb9b`
+# Agent NFB11 (2026-12-08): account B's acctB_b12b11 requests, then A's naming leftovers `PRIORITY nfb11`, then `PRIORITY def61` (F60-4 first), then `PRIORITY nfb9b`
 
 Queue lines `PRIORITY nfb11`, `PRIORITY def61`, `PRIORITY nfb9b` in `rebuild/candidates/manual/naming/NAME_FIXES_QUEUE.tsv`. All are A's landed rows,
 their selves and their bindings. **If account B's log asks for a naming change that blocks one of its rows while you run, the coordinator may
@@ -40,7 +40,7 @@ A=$S/w23/agentNFB11; W=$S/w23/wt_T1B2; T=$W/tools/decomp_pipeline/linux_lane/lan
 - Everything in BRIEF_DEF59's "Rules you inherit": byte purity, add-only opt-ins in shared headers (ppid proof per header), strict headers +
   strict leaf, exact PDB spellings (one PDB set used as proven, noted). One address, one name everywhere (self, bindings, callers, catalog).
   STL instances take the repo's STLport spelling (EXTRA_RULES 2026-11-20).
-- **Header set (add-only):** engine/QuadricOptimiserTypes.h, engine/COptimisedPrimitive.h (B's opt-ins there: never rename or remove one),
+- **Header set (add-only):** engine/CTCShapeManager.h / NShape_*.h (B added opt-ins there today: never rename or remove one), the CAmbientCube header, engine/QuadricOptimiserTypes.h, engine/COptimisedPrimitive.h (B's opt-ins there: never rename or remove one),
   engine/CSymbolMap.h, engine/CInventoryDef.h, engine/CTCInventory*.h, the navigator / fill headers your F60-4 rows need, and the headers of any
   other A row your runs port. Not yours: NScript / CQ_* / CV_* / CScript* / CWorld / CThing* (agent T1B10), CCountedPointer.h, libpk/*,
   engine/CCreatureAction_*.h / CCombatAction_*.h. Request those in HEADER_REQUESTS.tsv. A rename or a change to virtual-ness in a shared header
@@ -50,6 +50,17 @@ A=$S/w23/agentNFB11; W=$S/w23/wt_T1B2; T=$W/tools/decomp_pipeline/linux_lane/lan
 - **No git.** Write only under `$A`. Kill only PIDs you started. Never repeat a failing call more than twice with the same arguments.
 
 ## Scope, in order (one run each; hand each back as soon as it passes its gates)
+0. **`shape` first (account B's requests, owner: naming that blocks B is a priority):**
+   - queue lines `acctB_b12b11`: 0x00762580 self `?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z` -> the PDB
+     `?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z` (Ego_r 0x00773620 + FableWin 0x025D7FD0), ported with its binders;
+     0x013BAD94 `g_CStatic_0099ec30_013bad94` -> `` `anonymous namespace'::LEGACY_SHAPE_TYPE `` (CCharString; static-init row 0x0121EE70). B's
+     evidence is in `batches/2026-12-08_landing_acctB_b12b11` (README, NAME_FIXES_00762620.tsv). CCountedPointer.h is not yours: if the port
+     needs an opt-in there, request it in HEADER_REQUESTS.tsv and hand back what you can.
+   - 0x00C461E0 (B's parked row, `pending/2026-12-08_b_authoring/00c461e0/NAME_FIXES.tsv`): A's landed caller 0x00C36430 binds it as
+     `?Init@CAmbientCube@@QAEXJPAX@Z`, but the body is a trilinear interpolation over (const C3DVector&, float). Search every name source
+     (both PDBs, Ego_d carved names, FSE, EgoCore) for CAmbientCube's real member; respell 0x00C36430's call / binding to it, or to B's
+     descriptive `?InterpolateLevel@CAmbientCube@@QAEXABVC3DVector@@M@Z` if nothing is found (DESCRIPTIVE_NAMES.tsv line with its basis).
+     Never edit B's row or draft.
 1. **`tree6140`** (`PRIORITY nfb11`): 0x00AD6140's self -> the STLport map<ul,CCR> tree `??4?$_Rb_tree@K...QAEAAV01@ABV01@@Z` (map::operator= is
    the forwarder 0x00AD64A0; prove it both ways, both PDBs); port 0x00AD7050 COptimisedVertex::operator= onto stlport/fable_map.h so it binds
    that spelling (D-NFB10-3); delete the bindings that leave 0x00AD6140 with more than one spelling. List the self_symbols `leaf_given` widening

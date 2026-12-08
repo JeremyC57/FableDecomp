@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+delete	??0?$CArray@D@@QAE@I@Z	00410f30	00507c30	wrong address: 0x00410F30 is vector<char>(n) (FableWin twins of its two callers call vector<char>(n)); 0x00507C30 now calls vector<char>(n)
+delete	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z	00411910	009ec890	wrong address: 0x00411910 is CArray<char>(n) (FableWin twins of all six callers call CArray<char>(n)); 0x009EC890 now calls CArray<char>(n)
+delete	??0CByteArray@N_00411910@@QAE@K@Z	00411910	004b6380	made-up stand-in spelling; 0x004B6380 now calls CArray<char>(n)
+add	??0?$CArray@D@@QAE@I@Z	00411910	009ec890	RunScript's call 0x009EC8E1 (and 0x004098E7 / 0x004B63F7 / 0x009963F7 / 0x009A8ABE / 0x00B41FD0); = 0x00411910's new self

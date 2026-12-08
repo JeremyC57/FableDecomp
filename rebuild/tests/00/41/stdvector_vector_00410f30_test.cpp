@@ -1,9 +1,9 @@
-// behaviour test for 0x00410F30: vector<signed char>(n) allocates n zeroed elements (begin/end/capacity)
+// behaviour test for 0x00410F30: vector<char>(n) allocates n zeroed elements (begin/end/capacity)
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-struct V { signed char* s; signed char* f; signed char* e;
-    explicit V(unsigned int n) : s(0), f(0), e(0) { s = n ? (signed char*)std::malloc(n) : 0; f = s; e = s + n; std::memset(s, 0, n); f = s + n; } };
+struct V { char* s; char* f; char* e;
+    explicit V(unsigned int n) : s(0), f(0), e(0) { s = n ? (char*)std::malloc(n) : 0; f = s; e = s + n; std::memset(s, 0, n); f = s + n; } };
 int main()
 {
     V a(13); V b(0);

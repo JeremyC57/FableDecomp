@@ -2,13 +2,14 @@
 // Leaf: ?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00507C30, 7661 bytes (ends 0x00509A1D), thiscall, `ret 8`, frame 0x1BC, no EH frame.
 // Identity: Ego_r.pdb 0x004DC750 / FableWin.pdb 0x01C79720 ?LoadFromFile@CWorldMap@@UAEXAAVCAFile@@J@Z; vtable 0x01244AF8.
-// Inferred: 3 dead release asserts (FABLE_RETAIL_ASSERT, overlay fable_assert.h, device d) before the EndMap placement: they emit no
-//   bytes; their dead arms' IL records re-key c2's live-range split numbering so the parse-loop exit reloads come out file / buffer
-//   data / this (retail 0x00509395 ebp, 0x0050939C edi, 0x005093A3 ebx); without them the first two are swapped (the only residue,
-//   measured with c2prio: split pieces are numbered by a hash-order walk). Counts 0..7 measured at this site: only 3 matches.
+// Inferred: 3 release asserts (FABLE_RETAIL_ASSERT, fable_assert.h; DEF60 bq409: plain release form `((void)0)`, no longer the dead-arm
+//   device d) before the EndMap placement: they emit no bytes; their empty statements re-key c2's live-range split numbering so the
+//   parse-loop exit reloads come out file / buffer data / this (retail 0x00509395 ebp, 0x0050939C edi, 0x005093A3 ebx); with the buffer
+//   as FableWin types it (std::vector<char>) the dead-arm form swaps them (edi / ebx), and with no statements at all, ebx / edi.
 // FITTED: the three assert conditions (any condition grades the same; these are the map-placement preconditions the block relies on: index in range, MapX and MapY given).
-// EVIDENCED: the buffer is a CArray<char> named `text` (Xbox Anniversary PDB S_REGREL32 `text`, std::vector<char>; retail calls the
-//   out-of-line CArray<char>(unsigned) 0x00410F30); the unread CParsedItem (Xbox PDB `parsed_item`); ReadLineAsString 0x009BA390.
+// EVIDENCED: the buffer is a std::vector<char> named `text` (Xbox Anniversary PDB S_REGREL32 `text`, std::vector<char>; retail calls the
+//   out-of-line vector<char>(size_type) 0x00410F30, as the FableWin twin calls ??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z at
+//   0x01C79A1F (DEF60 bq409; was CArray<char>)); the unread CParsedItem (Xbox PDB `parsed_item`); ReadLineAsString 0x009BA390.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI
@@ -34,7 +35,7 @@
 #define FABLE_RETAIL_CMAPINFO_LOADBINARY
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CARRAY
-#define FABLE_RETAIL_CARRAY_SIZE_CTOR_VISIBLE_NOINLINE
+#define FABLE_RETAIL_STLP_VECTOR_SIZECTOR_VISIBLE_NOINLINE   // DEF60 bq409: vector<char>(size_type) 0x00410F30 called out of line, body visible
 #define FABLE_RETAIL_SCOPED_PTR
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CSTRINGPARSER
@@ -57,7 +58,6 @@
 #define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CTHINGMANAGER_WORLDLOAD
 #define FABLE_RETAIL_CTHINGMANAGER_SETCURRENTTHINGUID
-#define FABLE_RETAIL_ASSERT_DEAD_ARM
 #include "fable_assert.h"
 #include <string.h>
 #include "stlport/fable_containers.h"
@@ -130,7 +130,7 @@ void CWorldMap::LoadFromFile(CAFile& file, long length)
     } else {
         if (length == -1)
             length = file.GetLength();
-        CArray<char> text(file.GetLength() + 1);
+        std::vector<char> text(file.GetLength() + 1);
         file.Read(&text[0], length, 0);
         text[file.GetLength()] = 0;
 

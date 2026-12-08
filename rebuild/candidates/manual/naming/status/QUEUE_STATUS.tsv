@@ -2220,8 +2220,8 @@ line	tag	address	correct_symbol	status	other_spellings
 2592	c652	008113c0	?AddEvent@CTCEntityEvents@@QAEXPAVCEventBase@NEntityEvents@@@Z	partial	AddEvent
 2593	c652	00a01b50	?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ	partial	?GetHomeId@HomeObj@@QAEHXZ || ?GetId@Subobject@@QAEHXZ || ?GetPItem@?$CIntelligentPointer@VCThingAICreature@@@@QBEPAVCThingAICreature@@XZ || ?GetPItem@?$CIntelligentPointer@VCThingBuilding@@@@QBEPAVCThingBuilding@@XZ || ?GetPItem@CBaseIntelligentPointer@@QAEPAVCThing@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAUCreature@@XZ || ?GetPItem@CBaseIntelligentPointer@@QBEPAVCThingCreatureBase@@XZ || ?
 2594	c652	00485815	??$GetSubDef@VCCreatureDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCCreatureDef@@@@@Z	closed	
-2595	c652	013bad8c	?CLOSED_STRING_NAME@?A0x<retail	open	?CLOSED_STRING_NAME@?A0xd1d0d6e9@@3VCCharString@@A || ?CLOSED_STRING_NAME@?A0xf8ae7649@@3VCCharString@@A
-2596	c652	013bad90	?LINE_STRING_NAME@?A0x<retail	open	?LINE_STRING_NAME@?A0xc8ef2a97@@3VCCharString@@A || ?LINE_STRING_NAME@?A0xd1d0d6e9@@3VCCharString@@A
+2595	c652	013bad8c	?CLOSED_STRING_NAME@?A0x<retail	open	?CLOSED_STRING_NAME@?A0xa370d781@@3VCCharString@@A || ?CLOSED_STRING_NAME@?A0xd1d0d6e9@@3VCCharString@@A || ?CLOSED_STRING_NAME@?A0xf8ae7649@@3VCCharString@@A
+2596	c652	013bad90	?LINE_STRING_NAME@?A0x<retail	open	?LINE_STRING_NAME@?A0xa370d781@@3VCCharString@@A || ?LINE_STRING_NAME@?A0xc8ef2a97@@3VCCharString@@A || ?LINE_STRING_NAME@?A0xd1d0d6e9@@3VCCharString@@A
 2597	c652	0066bd00	?PlayAttachedCriteria@CTCSoundPlayer@@QAEKABVCCharString@@_N11J@Z	closed	
 2598	c652	00487dc0	?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	closed	
 2599	c652	004ab8b0	??$FindMostRecentMessage@VCMessageEventFilter_IsOfType@@@CMessageEventManager@@QBEPBVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z	partial	?Find@CMgr@@QAEPAXPAH@Z || ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABVCMessageEventFilter_IsOfType@@@Z || ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@PAVCMessageEventFilter_IsOfType@@@Z
@@ -11255,11 +11255,12 @@ line	tag	address	correct_symbol	status	other_spellings
 14396	acctB_b12a7	006bb2f0	?SetAsUsingVillageTime@CGameTimeManager@@QAEX_N@Z	closed	
 14399	acctB_b12ab8	00ac7fc0	?HasPairContraction@COptimisedVertex@QuadricOptimiserInternals@@QBE_NK@Z	closed	
 14400	acctB_b12ab8	00ad4a00	??1CIndexList@QuadricOptimiserInternals@@QAE@XZ	closed	
-14401	acctB_b12ab8	00ad3900	?Clear@CIndexList@QuadricOptimiserInternals@@QAEXXZ	partial	OnKill
-14402	acctB_b12ab8	00ad1fc0	??4CContractionReference@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z	partial	??4CContractionReference || ??4CContractionReference@QuadricOptimiserInternals@X_00aca450@@QAEAAU012@ABU012@@Z
-14403	acctB_b12ab8	00ad64c0	??A?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEAAVCContractionReference@QuadricOptimiserInternals@@ABK@Z	partial	??A?$map@IUCContractionReference@QuadricOptimiserInternals@X_00aca450@@@std@X_00aca450@@QAEAAUCContractionReference@QuadricOptimiserInternals@2@ABI@Z || ??A?$map@KVCContractionReference
+14401	acctB_b12ab8	00ad3900	?Clear@CIndexList@QuadricOptimiserInternals@@QAEXXZ	closed	
+14402	acctB_b12ab8	00ad1fc0	??4CContractionReference@QuadricOptimiserInternals@@QAEAAV01@ABV01@@Z	closed	
+14403	acctB_b12ab8	00ad64c0	??A?$map@KVCContractionReference@QuadricOptimiserInternals@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCContractionReference@QuadricOptimiserInternals@@@std@@@4@@std@@QAEAAVCContractionReference@QuadricOptimiserInternals@@ABK@Z	closed	
 14404	acctB_b12ab8	00ac6f50	?RemapIndex@COptimisedFace@QuadricOptimiserInternals@@QAEXKK@Z	closed	
 14412	acctB_b12b10	013c5a74	?g_HeadPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA	partial	?g_RegisteredEntryCursor@@3PAXA
 14413	acctB_b12b10	013c5a78	?g_TailPendingLoadedGlyphs@NStreamingFontBankGlobals@@3KA	partial	?g_RegisteredEntryLast@@3PAXA
 14414	acctB_b12b10	013c5a70	?GFontTextureCacheUpdateFlag@?A0xfe46a155@@3_NA	open	?GFontTextureCacheUpdateFlag@?A0xf7be5942@@3_NA || ?g_FontTextureCacheDirty@@3_NA
 14415	acctB_b12b10	013c82f8	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUPendingLoadedGlyph@@A	partial	?g_PendingLoadedGlyphs@NStreamingFontBankGlobals@@3PAUSPendingLoadedGlyph@1@A
+14420	acctB_b12b11	00762580	?AddNewShape@CTCShapeManager@@QAEXV?$CCountedPointer@VCShape@NShape@@@@@Z	partial	?AddNewShape@CTCShapeManager@@QAEXUCShapePointer@@@Z || AddNewShape
