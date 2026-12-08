@@ -1,4 +1,4 @@
-// Behaviour test for 0x00e84980: CV_FisticuffsClubScript::GetChampionName: the region champion definition, "An error" otherwise
+// Behaviour test for 0x00e84980: CV_FisticuffsClubScript::GetLeaderName: the region leader definition, "An error" otherwise
 // The reconstructed logic runs over a host model of the retail classes and callees.
 #include <cstdio>
 #include <cstring>

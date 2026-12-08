@@ -1,0 +1,9 @@
+addr       parity           behav  name
+00e848e0   RELOCATION_MATCH PASS   GetFighterName
+00e84980   RELOCATION_MATCH PASS   GetLeaderName
+00e84a20   RELOCATION_MATCH PASS   IsKnotholeGladeNotAPunchClub
+
+WINS: 3
+  00e848e0 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::?GetFighterName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ
+  00e84980 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::?GetLeaderName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ
+  00e84a20 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::?IsKnotholeGladeNotAPunchClub@CV_FisticuffsClubScript@NScript@@QAE_NXZ

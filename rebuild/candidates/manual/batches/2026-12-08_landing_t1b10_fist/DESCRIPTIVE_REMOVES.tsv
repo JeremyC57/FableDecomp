@@ -1,0 +1,2 @@
+address	symbol	reason
+00e84980	?GetChampionName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	descriptive_names.tsv line 982 removed: the self is respelt to the proven ?GetLeaderName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ (Ego_r.pdb 0x00EE2FF0 + FableWin.pdb 0x039F41B0, two PDB sets)

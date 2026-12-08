@@ -35,6 +35,8 @@ address	set	witnessed_by_other_row	symbol
 00410820	fablewin	y	??$GetDef@VCControlsDef@@@CDefinitionManager@@QBE_NABVCCharString@@PAV?$CDefPointer@$$CBVCControlsDef@@@@@Z
 00410890	fablewin	y	??$GetDef@VCConfigOptionsDefaultsDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCConfigOptionsDefaultsDef@@@@@Z
 00410ed0	fablewin	y	?pop@?$queue@W4ETutorialCategory@@V?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@@std@@QAEXXZ
+00410f30	fablewin	y	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+00411910	fablewin	y	??0?$CArray@D@@QAE@I@Z
 00412210	fablewin	y	??1?$deque@W4ETutorialCategory@@V?$allocator@W4ETutorialCategory@@@std@@@std@@QAE@XZ
 00412c50	fablewin	y	?Resize@?$CPersistContext_TransferableVector@W4ETutorialCategory@@@@EAEXJ@Z
 00413200	fablewin	n	??0CGame@@QAE@XZ

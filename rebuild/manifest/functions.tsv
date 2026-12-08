@@ -53365,9 +53365,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00e83bc0	CreateActiveEntityScript	CEntityScriptBinding<NScript::CV_FisticuffsClubScript>	unknown	undefined	0		0	yes	accepted									
 00e83cd0	SuspendableProcess	CActiveEntityScript<NScript::CV_FisticuffsClubScript>	__thiscall	void	1	CActiveEntityScript<NScript::CQ_HangingTreeEvilScript> *	1	yes	accepted									
 00e83d20	`scalar deleting destructor'	CActiveEntityScript<NScript::CV_FisticuffsClubScript>	__thiscall	void *	2	CThingSwitch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\e8\CThingSwitch_vectordeletingdestructor_00e83d20.cpp
-00e848e0	GetFighterName	CV_FisticuffsClubScript	__thiscall	CCharString	1	CV_FisticuffsClubScript *	1	yes	accepted									
-00e84980	GetChampionName	NScript::CV_FisticuffsClubScript	__thiscall	CCharString	1	CV_FisticuffsClubScript *	1	yes	accepted									
-00e84a20	IsKnotholeGladeNotAPunchClub	CV_FisticuffsClubScript	__thiscall	bool	1	CV_FisticuffsClubScript *	1	yes	accepted									
+00e848e0	GetFighterName	NScript::CV_FisticuffsClubScript	__thiscall	CCharString	1	CV_FisticuffsClubScript *	1	yes	accepted									
+00e84980	GetLeaderName	NScript::CV_FisticuffsClubScript	__thiscall	CCharString	1	CV_FisticuffsClubScript *	1	yes	accepted									
+00e84a20	IsKnotholeGladeNotAPunchClub	NScript::CV_FisticuffsClubScript	__thiscall	bool	1	CV_FisticuffsClubScript *	1	yes	accepted									
 00e84b50	OnPersist	NScript::CV_FisticuffsClubScript::CTyler	unknown	undefined	0		0			discovered	gapscan							
 00e84b80	Main	NScript::CV_FisticuffsClubScript::CFisticuffsMember	unknown	undefined	0		0			discovered	gapscan							
 00e86e10	BeenAttacked	NScript::CV_FisticuffsClubScript	__thiscall	void	1	CV_FisticuffsClubScript *	1	yes	accepted									

@@ -234615,7 +234615,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e848e0'
-        Module = 'CV_FisticuffsClubScript'
+        Module = 'NScript::CV_FisticuffsClubScript'
         Source = '00/e8/CVFisticuffsClubScript_GetFighterName_00e848e0.cpp'
         TestSource = '00/e8/CVFisticuffsClubScript_GetFighterName_00e848e0_test.cpp'
         PassPattern = '00e848e0_TEST PASS'
@@ -251728,7 +251728,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e84a20'
-        Module = 'CV_FisticuffsClubScript'
+        Module = 'NScript::CV_FisticuffsClubScript'
         Source = '00/e8/CVFisticuffsClubScript_IsKnotholeGladeNotAPunchClub_00e84a20.cpp'
         TestSource = '00/e8/CVFisticuffsClubScript_IsKnotholeGladeNotAPunchClub_00e84a20_test.cpp'
         PassPattern = '00e84a20_TEST PASS'

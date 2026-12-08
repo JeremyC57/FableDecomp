@@ -8051,8 +8051,8 @@ line	tag	address	correct_symbol	status	other_spellings
 10161	land1116gn	00bd5c90	?RenderPrimitiveToShadowBuffer@CEnginePrimitiveManagerAnimatedMeshesBase@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@@Z	closed	
 10162	land1116gn	00989ab0	?SetUserVertexShaderConstant@CShaderRenderManager@@QAEXKABVC4DVector@@@Z	closed	
 10163	land1116gn	0051e2f0	?ActivateThings@CThingManager@@QAEXABV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@@Z	closed	
-10164	land1116gn	00410f30	??0?$CArray@D@@QAE@I@Z	partial	??0?$vector@CV?$allocator@C@std@@@std@@QAE@I@Z
-10165	land1116gn	00410f30	??0?$CArray@D@@QAE@I@Z	partial	??0?$vector@CV?$allocator@C@std@@@std@@QAE@I@Z
+10164	land1116gn	00410f30	??0?$CArray@D@@QAE@I@Z	open	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
+10165	land1116gn	00410f30	??0?$CArray@D@@QAE@I@Z	open	??0?$vector@DV?$allocator@D@std@@@std@@QAE@I@Z
 10166	land1116gn	006bc4a0	?AddMap@CRegion@@QAEXJ@Z	closed	
 10167	land1116gn	0079f730	?AllChildrenInactive@CLightningBeam@CTCWillLightning@@QAE_NXZ	closed	
 10168	land1116gn	00e53670	?IsHeroWearingAnyBeard@CV_BeardyBaldyScript@NScript@@QAE_NXZ	closed	

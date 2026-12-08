@@ -25744,9 +25744,9 @@ address	symbol	status	leaf_given
 00e83990	?OnPredicateFail_00e83990@CFisticuffsMember@@QAEXXZ	MATCH	OnPredicateFail
 00e83bc0	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_FisticuffsClubScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCV_FisticuffsClubScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00e83d20	??_G?$CActiveEntityScript@VCV_FisticuffsClubScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCV_FisticuffsClubScript@NScript@@@@UAEPAXI@Z
-00e848e0	?GetFighterName@CV_FisticuffsClubScript@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetFighterName
-00e84980	?GetChampionName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	GetChampionName
-00e84a20	?IsKnotholeGladeNotAPunchClub@CV_FisticuffsClubScript@@QAE_NXZ	RELOCATION_MATCH	?IsKnotholeGladeNotAPunchClub@CV_FisticuffsClubScript@@
+00e848e0	?GetFighterName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	?GetFighterName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ
+00e84980	?GetLeaderName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ	RELOCATION_MATCH	?GetLeaderName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@XZ
+00e84a20	?IsKnotholeGladeNotAPunchClub@CV_FisticuffsClubScript@NScript@@QAE_NXZ	RELOCATION_MATCH	?IsKnotholeGladeNotAPunchClub@CV_FisticuffsClubScript@NScript@@QAE_NXZ
 00e8a140	?SetAllowedHits@CV_FisticuffsClubScript@NScript@@QAEXH@Z	RELOCATION_MATCH	?SetAllowedHits@CV_FisticuffsClubScript@NScript@@
 00e8a1d0	?GetCutsceneName@CV_FisticuffsClubScript@NScript@@QAE?AVCCharString@@V3@@Z	RELOCATION_MATCH	GetCutsceneName
 00e8af70	?AddQuestInfo@CV_FisticuffsClubScript@NScript@@QAEXXZ	RELOCATION_MATCH	AddQuestInfo
