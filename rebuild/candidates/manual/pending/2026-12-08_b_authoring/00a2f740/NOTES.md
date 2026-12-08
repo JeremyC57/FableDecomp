@@ -31,3 +31,28 @@
   extra instruction; forced what-if C2_FORCEPAIR="94:-347=-10" gives struct 44->20). No source lever found in FableWin text.
 - R3 note for whoever lands it: c0 defines strong same-TU copies of three landed rows (GetRoot 0x00A32620, AllocateBuffers 0x00A2E760,
   PackNames 0x00A2EEF0) plus a vector<char>::_M_fill_insert specialisation: an R3 / pick-any decision is needed at landing.
+
+# B12F (escalation) notes, 2026-12-08
+- Base v/c0.cpp DIFFER(3017v3051). B12A used 7 grades (ATTEMPTS.log) before my first.
+- (B12F) s1 = c0 + std::sort bodies visible (STLP_SORT_FASTCALL + _BODY): DIFFER(3017v3051) 150 hunks, byte-identical to c0. Not a body-visibility residue.
+- (B12F) FableWin S_BPREL32 / S_BLOCK32 list re-read from fw_mod1079.txt: same locals, same block nesting as c0 (no local missing or extra).
+- (B12F) IL size regime measured (c2/cnt_host.py, c2.dll 0x1077BE49 gate): 1556 tuples, 176 blocks -> regime 0 (limit 10000). Not a regime row.
+- (B12F) New measurement, never done on this row: the split-region dataflow sets of c2 (0x1078B346 builds per block GEN +0x30, KILL +0x34,
+  GEN2 +0x2C; 0x1078B51C solves; 0x1078B372 makes the pieces). Tools: c2/df.py + df_host.py + dfshow.py (gdb on the c2 copy; diagnostic only).
+  Second split of `this` (the one triggered when sphere Info #118 takes ebp): KILL(this) = blocks {1,2,4,10,11,14,15,32,34,132,133,134,
+  140,141,142,145}; the KILL blocks are those that hold an IL tuple of opcode 0x1C whose candidate list names the candidates being split.
+  At the first split (CRC text pointer -> esi) there are 3 such tuples (block 13, line 204); at the second there are 38, all with line 252
+  (`return true`) or 246. Retail's shape (one ebp piece from the entry to the memmove) needs blocks 1..34 and 132/133 NOT to be barriers.
+- (B12F) Barrier positions of the second split, from c2 itself: end of blocks 1, 2, 10, 11, 32, 133, 140; start of blocks 4, 14, 15, 34,
+  132, 134, 141. Edges 1->132, 2->34, 32->4, 32->34 are barriers in ours and cannot be in retail (one ebp piece entry..memmove).
+  c2's live sets show no register-occupancy reason at those edges. The rule in 0x107A9518 that places them is not read yet.
+- (B12F) STOP: 1 grade (s1), no movement, no evidenced form left -> TERMINAL.md. Tools kept in c2/ (df.py, df_host.py, dfshow.py,
+  regions.py, occ2.py, cnt.py, cnt_host.py) and traces c2/c0.trace, c0.blk, c0df5.json, c0df6.json.
+- (B12F) Correction: B12A used 6 grades (b0 was SRC_FAIL); B12F used 2 (s1, s2).
+- (B12F) s2 = c0 + STLP_DESTROY_AUX_FASTCALL_DECL (sibling opt-in of 0x00A91640 / 0x00A8B990): DIFFER(3055v3051) 152 hunks, worse.
+- (B12F) MEASURED what-if inside c2 (diagnostic, c2/wi1.obj): the boundary barriers of the second split emptied -> 3051 bytes, frame 0x170,
+  `this` ebp, zero ebx, root esi; only the point loop still differs. Keeping the CRC-hole barriers (wi2) loses the entry again. TERMINAL.md 5.
+- (B12F) Disclosures: the s1 fg.py call ran without PYTHONDONTWRITEBYTECODE=1 (fg.py and the verifier live outside the repo tree's
+  write path here; no file under /home/user/FableDecomp was created by me -- not re-checked with git, which I may not run). co.py (compile
+  only) compared c0's listing with retail without logging; it was run once, on the already graded c0, to read our tail.
+  differ/00a2f740.cpp is now the c0 text (the acctC draft that SRC_FAILs is kept as differ/00a2f740_acctC15_srcfail.cpp).
