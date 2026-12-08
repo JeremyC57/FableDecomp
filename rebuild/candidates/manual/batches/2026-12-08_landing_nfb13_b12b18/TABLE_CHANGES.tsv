@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?OnLeft@C2DLineF@X_00a577b0@@QBE_NABUC2DVector@2@@Z	00a56ff0	00a577b0	0x00A577B0 ported onto engine/C2DLineF.h: calls OnLeft by its PDB spelling ?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z (Ego_r 0x00BAED90 + FableWin 0x0324CBE0; 0x00A56FF0's self), which B's run 18 already binds (reloc_bindings line witness 0x00A57030), so no add; made-up namespace stand-in, census: no other landed source names it

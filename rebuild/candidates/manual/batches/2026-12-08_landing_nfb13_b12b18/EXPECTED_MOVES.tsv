@@ -1,0 +1,3 @@
+address	from	to	why
+00a56ff0	split_fixable	agree_pdb	the stand-in ?OnLeft@C2DLineF@X_00a577b0 binding deleted; the row binds 0x00A56FF0 by its self ?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z (the binding line B's run 18 added, witness 0x00A57030; measured with that line in the sandbox)
+00a577b0	split_fixable	agree_pdb	self respelt from the made-up X_00a577b0 IntersectsWith to ?ContainedBy@C2DLineF@@QBE_NABVC2DBoxF@@@Z (Ego_r + FableWin)

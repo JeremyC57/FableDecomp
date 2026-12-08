@@ -1,0 +1,4 @@
+0069e2e0.obj ??_7CStringAndCage@NCameraModes@@6B@ retail 0125c404 slots 3 BAD notes 1
+  0 BAD 0069e6b0 ??_ECStringAndCage@NCameraModes@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 0056e150 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

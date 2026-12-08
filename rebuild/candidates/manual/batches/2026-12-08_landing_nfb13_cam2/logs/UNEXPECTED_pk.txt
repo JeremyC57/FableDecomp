@@ -1,0 +1,34 @@
+post: 00698d10: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReleaseReference@CCameraNativeDef@@QBEXXZ
+post: 00698d10: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+post: 00698d10: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+post: 00698d10: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+post: 00699970: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+post: 00699970: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CRotateAround@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+post: 00699970: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+post: 00699970: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBEPAVCScriptModuleBase@NCameraModes@@XZ
+post: 00699970: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBE_NXZ
+post: 00699970: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+post: 00699970: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRotateAround@NCameraModes@@UAEPAXI@Z
+post: 00698f50: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddReference@CCameraNativeDef@@QBEXXZ
+post: 00698f50: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReleaseReference@CCameraNativeDef@@QBEXXZ
+post: 00698f50: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCCameraInitPointer@@QBEPAVCBaseInit@NCameraModes@@XZ
+post: 00698f50: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	20	-	n	n	??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@ABV0@@Z
+post: 00698f50: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+post: 0056be00: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReleaseTemporary@CCameraModeDef@@QBEXXZ
+post: 0056be00: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+post: 0056be00: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	17	-	n	n	??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+post: 0069e6e0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+post: 0069e6e0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+post: 0069e6e0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+post: 0069e6e0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	65	-	n	n	??0CCameraPointModeBase@NCameraModes@@IAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
+post: 0069e6e0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	43	-	n	n	?ReferenceTrackVtable@?A0xc7358af7@@YAPAVCBase@NCameraModes@@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
+post: 00697e20: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+post: 00697e20: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXXZ
+post: 00697e20: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@PAVCCPPointerInfo@@@Z
+post: 00697e20: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCBase@NCameraModes@@@@QAEAAV0@ABV0@@Z
+post: 0069c2f0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+post: 0069c2f0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXXZ
+post: 0056be00: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	0056d050	a,b	strong	34	99	y	y	??$GetPFirstThing@VCThingFilter_HasScriptName@@VCThing@@@CThingSearchTools@@QBE_NABVCThingFilter_HasScriptName@@PAPAVCThing@@@Z
+post: 0056be00: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	0056c8d0	a,b	pickany	16	53	y	y	??1?$CCountedPointer@VCBase@NCameraModes@@@@QAE@XZ
+post: pk_all --leaf: 1 finding(s)
+  0056be00: leaf-referenced NEQ (not no self / table line in the run) NEQ	NEQ	0056c880	a,b	pickany	29	78	y	y	??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z

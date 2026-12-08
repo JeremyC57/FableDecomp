@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+rewitness	?SetCameraMode@CGameCameraManager@@QAEXUCCameraModePointer@@@Z	00697e20	00698d10 -> 00698e40	rewitness: 0x00698D10 (run cam2) no longer emits it; the landed stand-in binder 0x00698E40 PushZTargetMode still calls it (FLAGS F-NFB13-3)
+add	?PushLookAround@CGameCameraManager@@QAEXXZ	00699970	0068d890	0x00699970's self (Ego_r 0x006C0880 + FableWin 0x021F6AA0); the landed CInputProcessControlCreatureRightStick::ProcessInput 0x0068D890 calls it (retail call to 0x00699970); the old line bound this name to 0x00699A50

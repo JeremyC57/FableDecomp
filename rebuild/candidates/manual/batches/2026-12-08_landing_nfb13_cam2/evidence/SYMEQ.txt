@@ -1,0 +1,45 @@
+# cam2: symeq (coordinator/symeq.py) of every gained ??_G / ??_E / ??1 copy across the run's 9 new objects, their HEAD objects (HEAD) and landed HEAD objects of the camera TU family (x/land: 0x0069E730, 0x0069DF80, 0x0087BF40, 0x0069A010, 0x0069A1A0, 0x00698E40, 0x00698C30, 0x0056E330, 0x00699E60, 0x0068D890, 0x00699BF0; catalog flags). Retail ??_GCRotateAround 0x0069E750 and ??_GCOrbitGame 0x0069E770 call ??1CBase@NCameraModes@@UAE@XZ 0x0056E0E0; vtgate2 compares the new copies' bytes with them (EQ 30).
+== ??_GCRotateAround@NCameraModes@@UAEPAXI@Z
+16ac8cfbfa8c insns=11 00699970.obj (new)
+== ??_GCOrbitGame@NCameraModes@@UAEPAXI@Z
+16ac8cfbfa8c insns=11 00699a50.obj (new)
+c40cddbe8244 insns=11 00699a50.obj (HEAD)
+== ??_GCTrack@NCameraModes@@UAEPAXI@Z
+b291e18922e0 insns=11 0069e6e0.obj (new)
+b291e18922e0 insns=11 0069df80.obj (landed HEAD)
+== ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z
+228a371163aa insns=15 0069e6e0.obj (new)
+228a371163aa insns=15 0056e330.obj (landed HEAD)
+228a371163aa insns=15 0069df80.obj (landed HEAD)
+228a371163aa insns=15 0069e730.obj (landed HEAD)
+== ??1CCameraPointModeBase@NCameraModes@@MAE@XZ
+b720f50a350d insns=8 0069e6e0.obj (new)
+b720f50a350d insns=8 0056e330.obj (landed HEAD)
+b720f50a350d insns=8 0069df80.obj (landed HEAD)
+b720f50a350d insns=8 0069e730.obj (landed HEAD)
+== ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+03ac7e9d4ed9 insns=11 0069e6e0.obj (new)
+03ac7e9d4ed9 insns=11 0056e330.obj (landed HEAD)
+03ac7e9d4ed9 insns=11 0069df80.obj (landed HEAD)
+03ac7e9d4ed9 insns=11 0069e730.obj (landed HEAD)
+== ??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+fa2659351e14 insns=1 0069e6e0.obj (new)
+fa2659351e14 insns=1 0056e330.obj (landed HEAD)
+fa2659351e14 insns=1 0069df80.obj (landed HEAD)
+fa2659351e14 insns=1 0069e730.obj (landed HEAD)
+== ??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+9a7458fd4b7e insns=8 0056be00.obj (new)
+9a7458fd4b7e insns=8 00698f50.obj (new)
+9a7458fd4b7e insns=8 00698d10.obj (new)
+ef0c13b903e7 insns=11 0069a010.obj (landed HEAD)
+9a7458fd4b7e insns=8 0069a1a0.obj (landed HEAD)
+== ??1?$CCountedPointer@VCBase@NCameraModes@@@@QAE@XZ
+632d59acdb24 insns=7 0056be00.obj (new)
+9f0e4646c426 insns=19 00698d10.obj (new)
+9f0e4646c426 insns=19 00699a50.obj (new)
+9f0e4646c426 insns=19 00697e20.obj (new)
+9f0e4646c426 insns=19 00699970.obj (new)
+632d59acdb24 insns=7 0056be00.obj (HEAD)
+9f0e4646c426 insns=19 00699a50.obj (HEAD)
+9f0e4646c426 insns=19 00699bf0.obj (landed HEAD)
+9f0e4646c426 insns=19 00699e60.obj (landed HEAD)

@@ -1,0 +1,7 @@
+post: 00a577b0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+post: 00a577b0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	26	-	n	n	??GC2DVector@@QBE?AV0@ABV0@@Z
+post: 00a577b0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	19	-	n	n	?Dot@C2DVector@@QBEMABV1@@Z
+post: 00a577b0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0C2DLineF@@QAE@MMMM@Z
+post: 0069e2e0: leaf-referenced NEQ, identical in HEAD's object (RN564-2 debt): NEQ	NEQ	0069de30	a,b,c	strong	74	104	y	y	??0CStringAndCage@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 3} misses 0
+multi-target before 21 after 21 new []

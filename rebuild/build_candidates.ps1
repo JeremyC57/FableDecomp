@@ -150120,7 +150120,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0069c2f0'
-        Module = 'CCountedPointer_0056c0f0'
+        Module = 'CCountedPointer<NCameraModes::CBase>'
         Source = '00/69/CCountedPointer0056c0f0_Reset_0069c2f0.cpp'
         TestSource = '00/69/CCountedPointer0056c0f0_Reset_0069c2f0_test.cpp'
         PassPattern = '0069c2f0_TEST PASS'
@@ -412758,6 +412758,13 @@ $catalog = @(
         TestSource = '00/c5/CSalOutputKS_Create_00c5e4e0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00c5e4e0_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '0052ad00'
+        Module = 'CThingMarker'
+        Source = '00/52/CThingMarker_Alloc_0052ad00.cpp'
+        TestSource = '00/52/CThingMarker_Alloc_0052ad00_test.cpp'
+        PassPattern = '0052ad00_TEST PASS'
     }
 )
 

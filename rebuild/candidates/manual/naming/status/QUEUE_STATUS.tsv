@@ -226,7 +226,7 @@ line	tag	address	correct_symbol	status	other_spellings
 228	525	006925d0	?GetFramesRemaining@CCreatureActionBase@@QBEJXZ	closed	
 229	525	00692910	?PeekDefinitionManager@CCreatureActionBase@@IBEABVCGameDefinitionManager@@XZ	closed	
 230	525	00692c10	?GetWorldMap@CCreatureActionBase@@IAEAAVCWorldMap@@XZ	closed	
-231	525	0084e420	??0CBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	partial	??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABUCCameraModeDefPointer@@@Z || ??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z || ??0CCameraModeBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+231	525	0084e420	??0CBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	partial	??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z || ??0CCameraModeBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
 232	525	008ab5d0	??$__find@PAVCScriptThing@@V1@@std@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@0@@Z	partial	?__find@@YIPAVCScriptThing@@PAV1@0ABV1@ABUrandom_access_iterator_tag@@@Z
 233	525	0057c4f1	?ApplyBonusItemEffects@CTCHeroStats@@QAEXABVCBonusItemDef@@@Z	closed	
 234	525	00703210	?Create@CThingObject@@SIPAV1@JABVC3DVector@@JPBVCRightHandedSet@@KABVCCharString@@@Z	closed	
@@ -1537,7 +1537,7 @@ line	tag	address	correct_symbol	status	other_spellings
 1664	c600	00cbb090	?clear@?$_List_base@V?$CCountedPointer@VCSpawnedFuncBase@@@@V?$allocator@V?$CCountedPointer@VCSpawnedFuncBase@@@@@std@@@std@@QAEXXZ	partial	?clear@CEventList@@QAEXXZ
 1665	c600	00c783f0	?Configure@CEffectPart260@@QAEXPAUCVoiceEffect@@PAUSVoiceEffectParameters@@@Z	open	?Translate@CFloatReverbParameterTranslator@@QAEXPAVCFloatReverbParameters@@PAVCHLRvbParams@@@Z
 1666	c600	00ac20c0	?IsBusy@CVertexBufferBase@@QBE_NXZ	partial	?IsInUse@SSimulationSlot_00bb6420@@QAE_NXZ
-1667	c600	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	partial	?Sizeof@CVertexBufferWin32@@QBEKXZ
+1667	c600	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	closed	
 1668	c600	00bf3380	?BuildNewBuffer@CEngineVertexBufferPool@@QAEPAV?$CEngineDynamic3DResource@VCVertexBufferWin32@@$02@@PAKW4EVertexType@@JJKW4EVertexBufferPool@@@Z	closed	
 1669	c600	00b321b0	?CollectPrimitiveStatsForArea@CEnginePrimitiveRenderer@@QBEXAAV?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@ABVC2DBoxF@@W4EEnginePrimitiveStatIndex@@K@Z	closed	
 1678	c601	00caa3c0	?ReallyFree@CMemAllocator@@IAEXXZ	partial	?ReallyFree@CMemAllocator
@@ -2759,7 +2759,7 @@ line	tag	address	correct_symbol	status	other_spellings
 3152	cg10	00686d90	?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ	closed	
 3153	cg10	00692940	?GetWorld@CCreatureActionBase@@IAEAAVCWorld@@XZ	closed	
 3154	cg10	00694020	?FrameUpdate@CCreatureActionBase@@MAEXXZ	closed	
-3155	cg10	0069c2f0	?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z	partial	?Reset@CCameraModePointer@@QAEXPAUCCameraMode@@@Z
+3155	cg10	0069c2f0	?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z	closed	
 3156	cg10	0069dfe0	??0CScriptedControl@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@AAV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z	partial	??0CScriptedControl
 3157	cg10	006a06e0	??0CTCParamsPhysicsBase@@QAE@ABVC3DVector@@ABVCRightHandedSet@@@Z	partial	??0CTCParamsPhysicsBase@NFactory006ac910@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z || ??0CTCParamsPhysicsBase@X_006e11f0@@QAE@ABUC3DVector@1@ABUCRightHandedSet@1@@Z
 3158	cg10	006a23e0	?ResetAllCarriedThingsAsBypassFilter@CTCCarrying@@QAEXXZ	partial	?ResetAllCarriedThingsAsBypassFilter@CTCCarrying@NRemap006a23e0@@QAEXXZ
@@ -8069,7 +8069,7 @@ line	tag	address	correct_symbol	status	other_spellings
 10180	land1116gn	007db5c0	?Split@CTCTavernGameCardBlackjack@@QAEXXZ	closed	
 10181	land1116gn	0090df30	??$GetPOriginator@VCThingAICreature@@@CMessageEvent@@QBEPAVCThingAICreature@@XZ	closed	
 10182	land1116gn	008525f0	??0CScriptModuleFullTransition@NCameraModes@@QAE@ABVC3DVector@@000J@Z	partial	??0CScriptModuleFullTransition
-10183	land1116gn	00a58720	??RCTransformWorldCoordsToPlaneCoords@@QBE?AVC2DVector@@ABVC3DVector@@@Z	open	??RCProjectOntoPlane@@
+10183	land1116gn	00a58720	??RCTransformWorldCoordsToPlaneCoords@@QBE?AVC2DVector@@ABVC3DVector@@@Z	open	??RCTransformWorldCoordsToPlaneCoords@?A0x
 10184	land1116gn	00535000	??$__copy@PAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@H@std@@YIPAV?$CCountedPointer@VCComponent@NUISystem@@@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	closed	
 10185	land1116gn	0049c9b0	?SetGuildSealRecallPos@CWorld@@QAEXABVC3DVector@@@Z	partial	?CTCCoopSpirit_ApplyMovementVector@@YIXPAVCTCCoopSpirit@@HPBVC3DVector@@@Z
 10186	land1116gn	006aebf0	?IsCreatureAllowedInRegionAt@CTCRegionFollower@@QBE_NABVCThingAICreature@@ABVC3DVector@@@Z	closed	
@@ -10154,7 +10154,7 @@ line	tag	address	correct_symbol	status	other_spellings
 12849	land1122nf236	013b8384	?GPRenderManager@@3PAVCRenderManager@@A	partial	?g_FableDisplayPrimitive_013B8384@@3PAUFableDisplayPrimitive@@A || ?g_RenderManagerCore_013b8384@@3PAUCRenderManagerCore@@A || ?g_pDisplayCaps@@3PAUCDisplayCaps@@A || ?g_pRenderManager2D@@3PAVCRenderManager2D@@A
 12850	land1122nf236	006a4d60	?ValidateInitialisation@CThingPhysical@@IAE_NXZ	closed	
 12851	land1122nf236	009ce370	?WriteFileInformation@CBankFile@@AAEX_N@Z	partial	?WriteFileInformation@CBankFile_Retail@@QAEX_N@Z
-12853	land1122nf236	00699970	?PushLookAround@CGameCameraManager@@QAEXXZ	no_binding	
+12853	land1122nf236	00699970	?PushLookAround@CGameCameraManager@@QAEXXZ	closed	
 12854	land1122nf236	00406690	?GetAutoSaveFileName@CUserProfileManager@@QBE?AVCWideString@@XZ	closed	
 12857	land1122nf236	00637e70	?GetThingLayerCellPositions@CThingMapManager@NThingMap@@IBEXMABVC2DVector@@JAAVCMapCellPosInfoGroup@2@@Z	closed	
 12859	land1122nf236	004c7e30	?IsLocal@CThing@@QBE_NXZ:	open	?IsLocal@CThing@@QBE_NXZ
@@ -11286,10 +11286,10 @@ line	tag	address	correct_symbol	status	other_spellings
 14443	acctB_b12b14	0069e730	??_GCDead@NCameraModes@@UAEPAXI@Z	closed	
 14444	acctB_b12b14	0087b6f0	?OnInitLeaf@CFixedDolly@NCameraModes@@UAEXXZ	closed	
 14445	acctB_b12b14	0087bd20	?UpdateDesiredPos@CDead@NCameraModes@@UAEXAAVC3DVector@@@Z	closed	
-14446	acctB_b12b14	00697e20	?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	partial	?SetCameraMode@CGameCameraManager@@QAEXUCCameraModePointer@@@Z || ?SetPendingMode@CGameCameraManager@@QAEXUCCountedCameraMode@@@Z
-14447	acctB_b12b14	0069c2f0	?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z	partial	?Reset@CCameraModePointer@@QAEXPAUCCameraMode@@@Z
+14446	acctB_b12b14	00697e20	?SetCameraMode@CGameCameraManager@@QAEXV?$CCountedPointer@VCBase@NCameraModes@@@@@Z	partial	?SetCameraMode@CGameCameraManager@@QAEXUCCameraModePointer@@@Z
+14447	acctB_b12b14	0069c2f0	?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z	closed	
 14448	acctB_b12b14	0069df80	??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	closed	
-14449	acctB_b12b14	0056e330	??0CSnapToPoint@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	partial	??0CSnapToPoint@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@VCCameraModeDef@@@@PAVCThing@@@Z
+14449	acctB_b12b14	0056e330	??0CSnapToPoint@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	closed	
 14452	acctB_b12b16	00c2cc60	??1CEventScript@@UAE@XZ	closed	
 14453	acctB_b12b16	00c2c700	??1CScriptRoot@@UAE@XZ	closed	
 14454	acctB_b12b16	00c2cd90	??1?$PKCTRList@UCEvent@@@@UAE@XZ	closed	
@@ -11299,6 +11299,8 @@ line	tag	address	correct_symbol	status	other_spellings
 14458	acctB_b12b16	00c2d080	??_GCEventContainer@@UAEPAXI@Z	closed	
 14459	acctB_b12b16	00c2c6e0	??_GCFlagOverride@@UAEPAXI@Z	open	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
 14460	acctB_b12b16	00c0b7b0	?Update@CRampedParam@@QAEXM@Z	partial	@SubPeek@8
-14463	acctB_b12b17	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	partial	?Sizeof@CVertexBufferWin32@@QBEKXZ
-14464	acctB_b12b17	00a58720	??RCTransformWorldCoordsToPlaneCoords@?A0xfeefc00d@@QBE?AVC2DVector@@ABVC3DVector@@@Z	open	??RCProjectOntoPlane@@
-14465	acctB_b12b17	004416e0	?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@ABV3@ABU__false_type@2@I_N@Z	partial	?_M_insert_overflow@?$vector@ || ?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAEXPAVC2DVector@@ABV3@ABU__true_type@2@I_N@Z || ?_M_insert_overflow@C2DVectorVector@@QAEXPAVC2DVector@@ABV2@ABU__true_type@@I_N@Z
+14463	acctB_b12b17	00ac20d0	?Sizeof@CVertexBufferBase@@QBEKXZ	closed	
+14464	acctB_b12b17	00a58720	??RCTransformWorldCoordsToPlaneCoords@?A0xfeefc00d@@QBE?AVC2DVector@@ABVC3DVector@@@Z	open	??RCTransformWorldCoordsToPlaneCoords@?A0x
+14465	acctB_b12b17	004416e0	?_M_insert_overflow@?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@IAEXPAVC2DVector@@ABV3@ABU__false_type@2@I_N@Z	partial	?_M_insert_overflow@?$vector@
+14466	acctB_b12b18	0143bdb0	?g_OpenAL@@3VCSalOpenAL@@A	partial	?g_AudioContext@@3UCAudioContext@@A
+14467	acctB_b12b18	00a56ff0	?OnLeft@C2DLineF@@QBE_NABVC2DVector@@@Z	closed	

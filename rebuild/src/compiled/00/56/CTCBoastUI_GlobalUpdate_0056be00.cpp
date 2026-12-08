@@ -1,3 +1,11 @@
+// Leaf: ?GlobalUpdate@CTCBoastUI@@QAEXJ@Z
+// Port (NFB13 run cam2, acctB_b12b14 / F-NFB12-1): the callees bind their selves' PDB spellings, the body unchanged: the CSnapToPoint ctor
+//   0x0056E330 ??0CSnapToPoint@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z (its self; was a
+//   pointer / non-const stand-in) and the definition lookup 0x0056D0C0 as FableWin.pdb's template
+//   ??$GetDef@VCCameraModeDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z (one PDB set).
+//   CDefPointer<const CCameraModeDef> is the PDB's const instance now, so its pick-any ~CDefPointer COMDAT shares a name with the camera
+//   TU-mates': ReleaseTemporary is written `if (--count == 0) Destroy()` so the copy is the 8-instruction form of 0x0069A1A0 / 0x00698D10
+//   (symeq, run cam2 evidence); the inline expansion in GlobalUpdate is unchanged.
 // CTCBoastUI::GlobalUpdate(long) -- per-frame update of the boast UI: a quitting UI deletes its menu components,
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local SCountInfo (= CCPPointerInfo) members Count->RefCount are the header CCPPointerInfo's (same offsets).
 // Naming wave 18: the global stand-in g_pEngine (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
@@ -47,7 +55,7 @@ struct CDefVirtual {
     virtual void Destroy();                            // slot 1
 };
 class CCameraModeDef : public CDefVirtual, public CRefCounted { public:
-    void ReleaseTemporary() { DecRef(); if (GetRefCount() == 0) Destroy(); }
+    void ReleaseTemporary() const { CCameraModeDef* t = const_cast<CCameraModeDef*>(this); if (--t->m_count == 0) t->Destroy(); }
 };
 template <class T> class CDefPointer { public:
     T* Data;
@@ -58,7 +66,7 @@ template <class T> class CDefPointer { public:
 class CDefinitionManager {
 public:
     long GetDefGlobalIndexFromName(const CCharString& name) const;                   // 0x009AD410
-    bool GetDef(long globalIndex, CDefPointer<CCameraModeDef>* out);         // 0x0056D0C0
+    template <class T> bool GetDef(long globalIndex, CDefPointer<const T>* out) const;   // 0x0056D0C0 (FableWin.pdb template spelling)
 };
 class CGameDefinitionManager : public CDefinitionManager {
 public:
@@ -74,7 +82,7 @@ namespace NCameraModes {
         virtual long GetModeType();                    // slot 2
     };
     struct CSnapToPoint : CBase {
-        CSnapToPoint(CGameCameraManager* manager, const CDefPointer<CCameraModeDef>& def, CThing* point);   // 0x0056E330
+        CSnapToPoint(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def, const CThing& point);   // 0x0056E330
         unsigned char _body[0xD0 - 4];
     };
 }
@@ -217,9 +225,9 @@ void CTCBoastUI::GlobalUpdate(long)
             if (camera->CurrentMode->GetModeType() != 2) {
                 CThing* point = 0;
                 if (CMainGameComponent::Get()->World->GetThingSearchTools().GetPFirstThing(CThingFilter_HasScriptName("BoastingCamera"), &point)) {
-                    CDefPointer<CCameraModeDef> def;
+                    CDefPointer<const CCameraModeDef> def;
                     CGameDefinitionManager::Get().GetDef(CGameDefinitionManager::Get().GetDefGlobalIndexFromName("CAMERA_MODE_MODE_NULL"), &def);
-                    CCountedPointer<NCameraModes::CBase> mode(new NCameraModes::CSnapToPoint(camera, def, point));
+                    CCountedPointer<NCameraModes::CBase> mode(new NCameraModes::CSnapToPoint(*camera, def, *point));
                     camera->PushCameraMode(mode);
                 }
             }

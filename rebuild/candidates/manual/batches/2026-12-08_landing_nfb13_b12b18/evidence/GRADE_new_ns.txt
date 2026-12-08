@@ -1,0 +1,9 @@
+addr       parity           behav  name
+0069e2e0   RELOCATION_MATCH PASS   SwitchIntoGeneralCase
+00a577b0   WARN STANDIN_LEAF ?ContainedBy@C2DLineF@@QBE_NABVC2DBoxF@@@Z (catalog C2DLineF::IntersectsWith; names another function)
+00a577b0   RELOCATION_MATCH PASS   IntersectsWith
+
+WINS: 2
+  0069e2e0 RELOCATION_MATCH CGameCameraManager::?SwitchIntoGeneralCase@CGameCameraManager@@AAEXXZ
+  00a577b0 RELOCATION_MATCH C2DLineF::?ContainedBy@C2DLineF@@QBE_NABVC2DBoxF@@@Z
+EXIT 0

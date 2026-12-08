@@ -1,0 +1,54 @@
+relsym: 9 objects, 1 problems, 0 vftables unbound at the retail address
+00698d10 new:       3 EQ       6 NOADDR  head:       5 NOADDR 
+  GAINED 00698d10 ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z
+  GAINED 00698d10 ??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+  GAINED 00698d10 ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+  GAINED 00698d10 ??1?$CCountedPointer@VCBase@NCameraModes@@@@QAE@XZ
+  GAINED 00698d10 ??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+  GAINED 00698d10 ?DeleteData@?$CCountedPointer@VCBase@NCameraModes@@@@SIXPAX@Z
+  GAINED 00698d10 ?ReleaseReference@CCameraNativeDef@@QBEXXZ
+00699970 new:       4 EQ       7 NOADDR  head:       3 NOADDR 
+  GAINED 00699970 ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z
+  GAINED 00699970 ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+  GAINED 00699970 ??0CRotateAround@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+  GAINED 00699970 ??1?$CCountedPointer@VCBase@NCameraModes@@@@QAE@XZ
+  GAINED 00699970 ??C?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBEPAVCScriptModuleBase@NCameraModes@@XZ
+  GAINED 00699970 ??_GCRotateAround@NCameraModes@@UAEPAXI@Z
+  GAINED 00699970 ?DeleteData@?$CCountedPointer@VCBase@NCameraModes@@@@SIXPAX@Z
+  GAINED 00699970 ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+  GAINED 00699970 ?IsDead@CThing@@QBE_NXZ
+  GAINED 00699970 ?IsNull@?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@QBE_NXZ
+  GAINED 00699970 ?IsUsingScriptedCameraMode@CGameCameraManager@@QBE_NXZ
+00698f50 new:       8 NOADDR  head:       7 NOADDR 
+  GAINED 00698f50 ??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@ABV0@@Z
+  GAINED 00698f50 ??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+  GAINED 00698f50 ??CCCameraInitPointer@@QBEPAVCBaseInit@NCameraModes@@XZ
+  GAINED 00698f50 ?AddReference@CCameraNativeDef@@QBEXXZ
+  GAINED 00698f50 ?ReleaseReference@CCameraNativeDef@@QBEXXZ
+0056be00 new:       1 EQ       3 NEQ      14 NOADDR  head:       1 EQ       3 NEQ      16 NOADDR 
+  GAINED 0056be00 ??0?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+  GAINED 0056be00 ??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+  GAINED 0056be00 ?ReleaseTemporary@CCameraModeDef@@QBEXXZ
+0069e6e0 new:       4 EQ       6 NOADDR  head: 
+  GAINED 0069e6e0 ??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z
+  GAINED 0069e6e0 ??0C3DVector@@QAE@XZ
+  GAINED 0069e6e0 ??0CCameraPointModeBase@NCameraModes@@IAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
+  GAINED 0069e6e0 ??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
+  GAINED 0069e6e0 ??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+  GAINED 0069e6e0 ??1CCameraPointModeBase@NCameraModes@@MAE@XZ
+  GAINED 0069e6e0 ??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+  GAINED 0069e6e0 ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z
+  GAINED 0069e6e0 ?ReferenceTrackVtable@?A0x132139b2@@YAPAVCBase@NCameraModes@@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
+  GAINED 0069e6e0 ?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+00699a50 new:       3 EQ       5 NOADDR  head:       3 EQ       5 NOADDR 
+007d34a0 new:       1 NOADDR  head:       1 NOADDR 
+00697e20 new:       2 EQ       7 NOADDR  head:       7 NOADDR 
+  GAINED 00697e20 ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+  GAINED 00697e20 ??1?$CCountedPointer@VCBase@NCameraModes@@@@QAE@XZ
+  GAINED 00697e20 ??4?$CCountedPointer@VCBase@NCameraModes@@@@QAEAAV0@ABV0@@Z
+  GAINED 00697e20 ?ReleaseData@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXXZ
+  GAINED 00697e20 ?Reset@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@@Z
+  GAINED 00697e20 ?ShareData@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXPAVCBase@NCameraModes@@PAVCCPPointerInfo@@@Z
+0069c2f0 new:       2 NOADDR  head:       1 NOADDR 
+  GAINED 0069c2f0 ??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+  GAINED 0069c2f0 ?ReleaseData@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXXZ

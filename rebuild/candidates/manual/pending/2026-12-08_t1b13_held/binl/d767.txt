@@ -1,0 +1,168 @@
+?DoConversations@CQ_HangingTreeGoodScript@NScript@@QAEXXZ 167 decisions
+  0 H r=1 sz=   - sh=    - cap=- ??0?$allocator@VCScriptThing@@@std@@QAE@XZ
+  1 H r=1 sz=   - sh=    - cap=- ??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z
+  2 H r=1 sz=   - sh=    - cap=- ??0?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z
+  3 H r=1 sz=   - sh=    - cap=- ??0?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@
+  4 H r=1 sz=   - sh=    - cap=- ??1?$allocator@VCScriptThing@@@std@@QAE@XZ
+  5 H r=1 sz=   - sh=    - cap=- ??0CScriptThing@@QAE@XZ
+  6 H r=1 sz=   - sh=    - cap=- ??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+  7 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+  8 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+  9 ? r=1 sz=   - sh=    - cap=- ??4CScriptThing@@QAEAAV0@ABV0@@Z
+ 10 H r=1 sz=   - sh=    - cap=- ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+ 11 H r=1 sz=   - sh=    - cap=- ?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z
+ 12 H r=1 sz=   - sh=    - cap=- ?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ
+ 13 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 14 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 15 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 16 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 17 H r=1 sz=   - sh=    - cap=- ?IsAlive@CScriptThing@@UBE_NXZ
+ 18 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 19 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 20 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 21 H r=1 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 22 H r=1 sz=   - sh=    - cap=- ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+ 23 H r=1 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 24 H r=1 sz=   - sh=    - cap=- ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+ 25 H r=1 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 26 H r=1 sz=   - sh=    - cap=- ??$_Destroy@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0@Z
+ 27 H r=1 sz=   - sh=    - cap=- ??$__destroy@PAVCScriptThing@@V1@@std@@YAXPAVCScriptThing@@00@Z
+ 28 H r=1 sz=   - sh=    - cap=- ??0__false_type@std@@QAE@XZ
+ 29 H r=1 sz=   - sh=    - cap=- ??$__destroy_aux@PAVCScriptThing@@@std@@YAXPAVCScriptThing@@0ABU__false_type@0@@Z
+ 30 H r=1 sz=   - sh=    - cap=- ??$_Destroy@VCScriptThing@@@std@@YAXPAVCScriptThing@@@Z
+ 31 H r=1 sz=   - sh=    - cap=- ??1?$_Vector_base@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 32 H r=1 sz=   - sh=    - cap=- ?deallocate@?$allocator@VCScriptThing@@@std@@QAEXPAVCScriptThing@@I@Z
+ 33 H r=0 sz=   - sh=    - cap=- ??1?$_STLP_alloc_proxy@PAVCScriptThing@@V1@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 34 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 35 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 36 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 37 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 38 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 39 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 40 H r=1 sz=   - sh=    - cap=- ?clear@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEXXZ
+ 41 H r=1 sz=   - sh=    - cap=- ?end@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 42 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 43 H r=1 sz=   - sh=    - cap=- ?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ
+ 44 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 45 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 46 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 47 H r=1 sz=   - sh=    - cap=- ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+ 48 H r=1 sz=   - sh=    - cap=- ?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ
+ 49 H r=1 sz=   - sh=    - cap=- ??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+ 50 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 51 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 52 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 53 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 54 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 55 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 56 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 57 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 58 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 59 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 60 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 61 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 62 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 63 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 64 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 65 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 66 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 67 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 68 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 69 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 70 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 71 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 72 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 73 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 74 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 75 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 76 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 77 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 78 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 79 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 80 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 81 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 82 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 83 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 84 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 85 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 86 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 87 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 88 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 89 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 90 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 91 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 92 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 93 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 94 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+ 95 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+ 96 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 97 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+ 98 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+ 99 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+100 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+101 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+102 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+103 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+104 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+105 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+106 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+107 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+108 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+109 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+110 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+111 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+112 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+113 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+114 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+115 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+116 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+117 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+118 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+119 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+120 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+121 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+122 H r=1 sz=   - sh=    - cap=- ?size@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QBEIXZ
+123 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+124 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+125 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+126 H r=1 sz=   - sh=    - cap=- ?GetDataString@CScriptThing@@UBE?AVCCharString@@XZ
+127 H r=1 sz=   - sh=    - cap=- ?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ
+128 H r=1 sz=   - sh=    - cap=- ??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ
+129 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+130 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+131 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+132 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+133 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+134 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+135 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+136 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+137 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+138 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+139 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+140 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+141 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+142 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+143 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+144 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+145 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+146 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+147 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+148 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+149 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+150 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+151 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+152 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+153 H r=1 sz=   - sh=    - cap=- ??A?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEAAVCScriptThing@@I@Z
+154 H r=1 sz=   - sh=    - cap=- ?begin@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAEPAVCScriptThing@@XZ
+155 ? r=1 sz=   - sh=    - cap=- ??4CScriptThing@@QAEAAV0@ABV0@@Z
+156 H r=1 sz=   - sh=    - cap=- ??4?$CCountedPointer@VCScriptThing@@@@QAEAAV0@ABV0@@Z
+157 H r=1 sz=   - sh=    - cap=- ?ShareData@?$CCountedPointer@VCScriptThing@@@@QAEXPAVCScriptThing@@PAVCCPPointerInfo@@@Z
+158 H r=1 sz=   - sh=    - cap=- ?ReleaseData@?$CCountedPointer@VCScriptThing@@@@QAEXXZ
+159 H r=1 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+160 H r=1 sz=   - sh=    - cap=- ??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+161 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+162 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+163 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+164 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+165 H r=0 sz=   - sh=    - cap=- ??1CScriptThing@@UAE@XZ
+166 H r=0 sz=   - sh=    - cap=- ??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ

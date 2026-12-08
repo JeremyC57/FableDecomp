@@ -1,0 +1,4 @@
+item	note
+ph frame-packer trace	pending/2026-12-08_c2barrier tools/phook.py on 0x00D109F0 (3890 B TU): run 1 timed out at 900 s with no output; run 2 stopped by me after ~5 min (row held). Needs a longer budget or a narrower hook on this TU.
+binl decision attribution	c2 logs inline decisions BEFORE their function pipe event (an.py groups pending decisions under the next pipe); a caller filter keyed on the current pipe name targets the previous function (my R-T1B13-1 try 1)
+forceinline v force hook	c2 accepts FABLE_FORCEINLINE callees at 0x1078CFC1 (flag test) before the path test at 0x1078CFCA, so binlf.py cannot move a forceinline callee to the budget path

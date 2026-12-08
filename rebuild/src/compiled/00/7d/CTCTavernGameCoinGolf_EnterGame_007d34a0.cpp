@@ -1,17 +1,18 @@
-// CTCTavernGameCoinGolf::EnterGame() -- coin-base EnterGame, score cleared, camera reset to distance 1 / pitch 0.1275 / yaw 0, the camera manager told to look around, then course 0 enabled
+// CTCTavernGameCoinGolf::EnterGame() -- coin-base EnterGame, score cleared, camera reset to distance 1 / pitch 0.1275 / yaw 0, the camera manager switched to the orbit-game mode, then course 0 enabled
 // Leaf: ?EnterGame@CTCTavernGameCoinGolf
 // Retail: Fable.exe @ 0x007D34A0, 99 bytes; CTCTavernGameCoinGolf vtable 0x0126F49C slot 29 (EnterGame; the catalog's
 //         "vfunc_29", cf. CTCTavernGameCardSorting slot 29 = EnterGame 0x007D4E30).
 // Callees: CTCTavernGameCoinBase::EnterGame() 0x008EF390 (non-virtual base call); CTCBase::GetWorld() 0x00686A70 (manifest
 //          "CViewBase::GetDisplayEngine" is propagated); the world's +0x34 object's virtual slot 9 (+0x24, bool
-//          GetCameraManager(CGameCameraManager**)); CGameCameraManager::PushLookAround() 0x00699A50;
+//          GetCameraManager(CGameCameraManager**)); CGameCameraManager::PushOrbitGame() 0x00699A50 (NFB13 run cam2: Ego_r + FableWin
+//          ?PushOrbitGame@CGameCameraManager@@QAEXXZ; was bound as PushLookAround, which is 0x00699970);
 //          CTCTavernGameCoinGolf::EnableCourse(long) 0x007D2CC0.
 // Layout: retail = Ego_r.pdb minus 0x18: ZAngle +0x148, XAngle +0x14c, CameraDistance +0x150; CTCTavernGame::Score +0x2c
 //         (PDB +0x34).
 // Shape: as CTCTavernGameCoinGolf::LeaveGame 0x007D4A90: the out pointer is zero-initialised and the getter's result tested;
 //        the world's +0x34 object comes through an inline accessor.
 class CGameCameraManager { public:
-    void PushLookAround();                          // 0x00699A50
+    void PushOrbitGame();                           // 0x00699A50
 };
 
 struct CCameraManagerSource {
@@ -65,6 +66,6 @@ void CTCTavernGameCoinGolf::EnterGame()
     ZAngle = 0.0f;
     CGameCameraManager* camera = 0;
     if (GetWorld().GetCameraSource()->GetCameraManager(&camera))
-        camera->PushLookAround();
+        camera->PushOrbitGame();
     EnableCourse(0);
 }

@@ -1,0 +1,9 @@
+NOTE 00699970 T3 nf345 (released by this run: --release-t3)
+NOTE 00698f50 T3 nf295 (released by this run: --release-t3)
+NOTE 00697e20 T3 nf314 (released by this run: --release-t3)
+NOTE 0069c2f0 T3 nf295 (released by this run: --release-t3)
+OK   holds(rows): no T3 line, live lock or open claim names any of the 9 rows (claim-line check left to the coordinator)
+OK   results: RESULTS.tsv has one header and one line per row (9)
+OK   stale: orig/ equals HEAD (18 files); head/payload.json equals a fresh payload for all 9 rows
+OK   stale: HEAD graded into headwd/ and pk_all run on all 9 HEAD objects (pk_head_<addr>.tsv)
+PASS (after the claim check)

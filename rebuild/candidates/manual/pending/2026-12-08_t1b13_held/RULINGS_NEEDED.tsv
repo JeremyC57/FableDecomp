@@ -1,0 +1,2 @@
+id	address	question	status
+R-T1B13-1	00d0fe80 / 00d109f0	Is the movie-dtor inline split compile order (hold for object mode) or a do-while(0) per-site split (land under the 2026-11-03 note)?	ANSWERED (coordinator test): forcing ~CScriptGameResourceObjectMovieBase onto c2 budget path (binlf.py, esi=0 at 0x1078CFCA) makes the plain 0x00D0FE80 form EQ 2921 -> compile order proven; both rows HELD for object mode (held/00d0fe80/README.md)

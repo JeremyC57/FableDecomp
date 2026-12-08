@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+0052ad00	CThingMarker	RELOCATION_MATCH	strict headers + strict leaf, test PASS; `return new (false) CThingMarker;` on the shared headers with the landed CThingMarker::Create 0x0083D460 opt-in set (CONSTRUCT / CTHINGGAMEOBJECT_CTOR) + FABLE_RETAIL_CTHINGMARKER; relsym 0 problems; pick-any 4 NEQ not leaf-referenced, bound at HEAD, symeq to the landed 0x0083D460 copies (2026-11-21 case, T3_PROPOSED)	none

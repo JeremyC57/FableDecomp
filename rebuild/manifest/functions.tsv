@@ -15881,7 +15881,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00699560	SetEarthquakeAt	_global	__thiscall	void	5	CGameCameraManager *,C3DVector *,float,float,bool	1	yes	accepted									
 00699670	UpdateHeightLimits	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
 00699970	PushLookAround	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
-00699a50	PushLookAround	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
+00699a50	PushOrbitGame	CGameCameraManager	__thiscall	void	1	CGameCameraManager *	1	yes	accepted									
 00699b00	PreloadScriptedCamera	CGameCameraManager	__thiscall	void	2	CGameCameraManager *,CCountedPointer<NCameraModes::CScriptModuleBase>	1	yes	accepted									
 00699bf0	~CGameCameraManager	CGameCameraManager	unknown	undefined	0		0	yes	accepted									
 00699e60	SetScriptedCameraMode	CGameCameraManager	__thiscall	void	2	CGameCameraManager *,CCountedPointer<NCameraModes::CScriptModuleBase>	1	yes	accepted									
@@ -37347,7 +37347,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00a57430	GetDist	C2DLineF	__thiscall	float	5	C2DLineF *,C2DLineF *,float *,float *,bool *	1	yes	accepted									
 00a57730	GetDist	C2DLineF	unknown	undefined	0		0	yes	accepted									
 00a57770	GetSquaredDist	C2DLineF	unknown	undefined	0		0	yes	accepted									
-00a577b0	IntersectsWith	C2DLineF	unknown	undefined	0		0	yes	accepted									
+00a577b0	ContainedBy	C2DLineF	unknown	undefined	0		0	yes	accepted									
 00a57960	GetInfiniteLineLineIntersection	C2DLineF	__thiscall	bool	3	C2DLineF *,C2DLineF *,C2DVector *	1	yes	accepted									
 00a57a40	IsWithinDist	C2DLineF	__thiscall	bool	3	C2DLineF *,C2DVector *,float	1	yes	accepted									
 00a57ad0	IntersectsWith	C2DLineF	__thiscall	bool	2	C2DLineF *,C2DBoxI *	1	yes	accepted									
@@ -58638,3 +58638,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00f1cce0	NScript::CQ_ArenaScript::CrowdChecker	NScript::CQ_ArenaScript	unknown	undefined	0		0			discovered	function_partition							
 00ce1c90	NScript::CHeroBoastsScript::ControlNewBoast	NScript::CHeroBoastsScript	unknown	undefined	0		0			discovered	function_partition							
 00d45dd0	NScript::CQ_GuildTrainingScript::RunTutorials	NScript::CQ_GuildTrainingScript	unknown	undefined	0		0			discovered	function_partition							
+0052ad00	CThingMarker::Alloc	CThingMarker	unknown	undefined	0		0			discovered	function_partition							
