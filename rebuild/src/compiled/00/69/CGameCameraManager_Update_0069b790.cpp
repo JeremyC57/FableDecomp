@@ -1,6 +1,9 @@
 // CGameCameraManager::Update() -- update camera state for a live observed thing, retaining current view on a single cut
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Naming (NFB12 run cam, 2026-12-08; acctB_b12b14, NAME_FIXES_QUEUE 14439): callee 0x0069A2A0 respelt from the stand-in
+//   ?UpdateMode@CGameCameraManager@@QAEXXZ to ?UpdateTransitions@CGameCameraManager@@AAEXXZ (Ego_r.pdb 0x006C1560 / FableWin.pdb 0x021FE250,
+//   private; B's landed self of 0x0069A2A0): a rename inside the row-local model, no layout or byte change.
 // Retail0069B790 184bytes. Actual donor manager header retained; native CTools shrinks4, lists shrink4 each.
 // Naming (NF157, 2026-11-20; PRIORITY q3987): the local stand-in `struct CCameraBase { void FrameUpdate(); }` removed; CurrentMode (+0x98, the
 //   CCountedPointer<NCameraModes::CBase> data pointer) now points at the shared engine/NCameraModes_CBase.h class, whose NF157 opt-in
@@ -32,7 +35,7 @@ class CGameCameraManager { public:
  void UpdatePrepareFlags();
  public:
  //0069B6F0
- void UpdateMode(); //0069A2A0
+ private: void UpdateTransitions(); public: //0069A2A0 ?UpdateTransitions@CGameCameraManager@@AAEXXZ (Ego_r 0x006C1560 / FableWin 0x021FE250; NFB12 run cam: was the stand-in UpdateMode)
 private:
  void UpdateCleanupFlags(); //00697C60 ?UpdateCleanupFlags@CGameCameraManager@@AAEXXZ (Ego_r / FableWin, private; NF93 q11378)
 public:
@@ -53,7 +56,7 @@ public:
 };
 void CGameCameraManager::Update(){
  if(((CThing*)((CBaseIntelligentPointer*)&PObservedThing)->GetPItem())&&!(((CThing*)((CBaseIntelligentPointer*)&PObservedThing)->GetPItem())->LifetimeFlags&1)) {
-  UpdatePrepareFlags();UpdateMode();UpdateCleanupFlags();OldCamera=Camera;
+  UpdatePrepareFlags();UpdateTransitions();UpdateCleanupFlags();OldCamera=Camera;
   UpdateHeightLimits();CamTools.FrameUpdate();CurrentMode->FrameUpdate();
   UpdateCreatureControlAngleXY();UpdateRightStickLookAround();UpdateEarthquake();CameraValidationCheck();
   if(SingleCut){OldCamera=Camera;SingleCut=false;}

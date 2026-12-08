@@ -4,11 +4,14 @@
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+// Naming (NFB12 run cam, 2026-12-08; acctB_b12b14, NAME_FIXES_QUEUE 14439): callee 0x0069A2A0 respelt from the stand-in
+//   ?RefreshMode@CGameCameraManager@@QAEXXZ to Ego_r.pdb 0x006C1560 / FableWin.pdb 0x021FE250 ?UpdateTransitions@CGameCameraManager@@AAEXXZ
+//   (private, B's landed self of 0x0069A2A0): a rename inside the row-local model, no layout or byte change.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0069A990, 488 bytes, `ret`.
 // Callees: CPlayerManager::GetMainPlayer 0x00449970, CPlayer::GetPControlledCreature 0x00487DC0, own virtual slots 27/28,
 //   CThing::GetPos 0x004C73D0, ResetFlags 0x00699130, the component-map LowerBound 0x0040F020 (TC 0x81),
 //   ResetProjectileWeaponMode 0x00789B30, operator delete 0x00BFE9BC, vector<CQuake>::erase 0x0069D180,
-//   PushCurrentManualMode 0x006988B0, the mode refresh 0x0069A2A0, CCharString(const char*, long) 0x0099EBF0 /
+//   PushCurrentManualMode 0x006988B0, UpdateTransitions 0x0069A2A0, CCharString(const char*, long) 0x0099EBF0 /
 //   operator+=(const char*) 0x0099F100 / dtor 0x0099EAE0; the renderer's virtual slots 56 and 58; 10.0f 0x01237F0C.
 // Layout: local projection with the retail packing of the PDB order (CamTools 0x20 bytes, one-word STLport lists):
 //   CurrentMode +0x98, SingleCut +0xb0, AngleChange +0xbc, PCurrentScriptModule +0xd4, PPendingScriptModule +0xdc,
@@ -139,7 +142,7 @@ class CGameCameraManager { public:
     float                               MaxWorldHeight;          // +0xfc
     private: void ResetFlags(); public:                                   // 0x00699130
     void PushCurrentManualMode();                        // 0x006988B0
-    void RefreshMode();                                  // 0x0069A2A0
+    private: void UpdateTransitions(); public:           // 0x0069A2A0
     void ResetCamera();
 };
 template <class T, long TYPE> FABLE_FORCEINLINE T* GetComponent(CThing* thing)
@@ -172,7 +175,7 @@ void CGameCameraManager::ResetCamera()
     SingleCut = true;
     AngleChange = true;
     PushCurrentManualMode();
-    RefreshMode();
+    UpdateTransitions();
     {
         bool fastMode = false;
         CMainGameComponent::Get()->DisplayEngine->Renderer->InvalidateCamera();

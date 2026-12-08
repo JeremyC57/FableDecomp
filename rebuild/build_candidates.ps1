@@ -223208,7 +223208,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0069e3d0'
-        Module = 'CCombatSequence_WillLightning'
+        Module = 'CGameCameraManager'
         Source = '00/69/CCombatSequenceWillLightning_OnCreate_0069e3d0.cpp'
         TestSource = '00/69/CCombatSequenceWillLightning_OnCreate_0069e3d0_test.cpp'
         PassPattern = '0069e3d0_TEST PASS'
@@ -226864,7 +226864,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0087b6f0'
-        Module = 'CFixedDolly'
+        Module = 'NCameraModes::CFixedDolly'
         Source = '00/87/CFixedDolly_OnInitLeaf_0087b6f0.cpp'
         TestSource = '00/87/CFixedDolly_OnInitLeaf_0087b6f0_test.cpp'
         PassPattern = '0087b6f0_TEST PASS'

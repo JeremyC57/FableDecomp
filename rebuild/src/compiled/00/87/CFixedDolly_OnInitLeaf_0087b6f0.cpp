@@ -1,4 +1,10 @@
-// CFixedDolly::OnInitLeaf() -- take the dolly's target thing (intelligent pointer at +0xa4), look up its interface type 0x3f component, and store that component's (or, for a kind other than 1, the fallback component's) centre into DollyVector (+0xc0)
+// NCameraModes::CFixedDolly::OnInitLeaf() -- take the dolly's target thing (intelligent pointer at +0xa4), look up its interface type 0x3f component, and store that component's (or, for a kind other than 1, the fallback component's) centre into DollyVector (+0xc0)
+// Leaf: ?OnInitLeaf@CFixedDolly@NCameraModes@@UAEXXZ
+// Name (NFB12 run cam, 2026-12-08; acctB_b12b14, NAME_FIXES_QUEUE): Ego_r.pdb 0x00866310 + FableWin.pdb 0x029D7CB0
+//   ?OnInitLeaf@CFixedDolly@NCameraModes@@UAEXXZ (virtual, slot 24 of the retail CFixedDolly vtable 0x0125C48C); was ?OnInitLeaf@CFixedDolly@@QAEXXZ.
+//   Self respell only: the row-local model moves into namespace NCameraModes and OnInitLeaf is declared virtual (a rename inside the
+//   row-local model: no layout change; the TU constructs nothing, so no vtable is emitted and the body is unchanged). Not ported:
+//   CFixedDolly has no shared header (the landed 0x0069A2A0 models it locally).
 // Plan phase 4 (2026-11-05), C3DVector wave (rows with a second value class, from their landed source): the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0087B6F0, length 127 bytes (+ int3 padding).
@@ -65,20 +71,22 @@ public:
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
 };
 
+namespace NCameraModes {
 struct CFixedDolly {
     virtual void v00();
     unsigned char           _pad04[0xa0];
     CIntelligentPointer<CThing> m_target;       // +0xa4
     unsigned char           _padac[0x14];
     C3DVector               DollyVector;    // +0xc0
-    void OnInitLeaf();
+    virtual void OnInitLeaf();              // slot 24 of the retail CFixedDolly vtable 0x0125C48C
 };
+}
 
 // Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
 //   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
 //   0x0075DB90 ?GetFixedDollyVector@CTCCameraPointFixedDolly@@QBE?AVC3DVector@@XZ (was ?GetCentre@CTCBase@@QAE?AVC3DVector@@XZ)
 class CTCCameraPointFixedDolly { public: C3DVector GetFixedDollyVector() const; };
-void CFixedDolly::OnInitLeaf()
+void NCameraModes::CFixedDolly::OnInitLeaf()
 {
     CTCBase* pComponent;
     m_target.GetPItem()->GetInterface(&pComponent, 0x3f);

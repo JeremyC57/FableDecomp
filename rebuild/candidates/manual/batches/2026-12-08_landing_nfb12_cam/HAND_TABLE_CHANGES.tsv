@@ -1,0 +1,3 @@
+action	symbol	target	witness	note
+rewitness	?Destroy_0056c0f0@@YIXPAX@Z	0056c0f0	0069e460 -> 00636e90	rewitness: 0x0069E460 (run cam) no longer emits it; the landed 0x00636E90 still calls it (was witness 0069e460)
+rewitness	?g_CameraModeDef@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A	013ba8d8	0069e460 -> 00699a50	rewitness: 0x0069E460 (run cam) no longer emits it; the landed 0x00699A50 still reads it (was witness 0069e460)

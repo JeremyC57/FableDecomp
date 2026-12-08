@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	?RefreshMode@CGameCameraManager@@QAEXXZ	0069a2a0	0069a990	0x0069A990 respelt: calls UpdateTransitions (B's landed self of 0x0069A2A0); stand-in second name for the address
+delete	?UpdateMode@CGameCameraManager@@QAEXXZ	0069a2a0	0069b790	0x0069B790 respelt: calls UpdateTransitions (B's landed self of 0x0069A2A0); stand-in second name for the address
+delete	?SetCameraMode@CCombatSequence_WillLightning@@QAEXV?$CCountedPointer@UCCameraModeBase@@@@@Z	00697e20	0069e3d0	0x0069E3D0 ported: calls SetCameraMode by its PDB spelling (0x00697E20's new self); made-up class
+delete	?Reset@?$CCountedPointer@UCCameraModeBase@@@@QAEXPAUCCameraModeBase@@@Z	0069c2f0	0069e3d0	0x0069E3D0 ported: calls Reset by its PDB spelling (0x0069C2F0's new self); stand-in type
+delete	??0CCameraMode_0069dfe0@@QAE@PAUCCombatSequence_WillLightning@@PBUSCameraDescriptor@@PBV?$CCountedPointer@VCThing@@@@@Z	0069dfe0	0069e3d0	0x0069E3D0 ported: constructs NCameraModes::CScriptedControl through the shared header (its PDB ctor spelling, already bound); made-up name
+delete	?g_cameraDescriptor@@3USCameraDescriptor@@B	013ba8d8	0069e3d0	0x0069E3D0 ported: reads the anonymous-namespace DEFAULT_CAMERA_MODE_DEF; made-up name
+delete	??0CTrack@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@PAVCThing@@@Z	0069df80	0069e460	0x0069E460 ported: calls the CTrack ctor by its PDB spelling (0x0069DF80's new self, already bound by 0x0069A2A0); stand-in signature
+delete	??0CSnapToPoint@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@PAVCThing@@@Z	0056e330	0069e5d0	0x0069E5D0 ported: calls the CSnapToPoint ctor by its PDB spelling (0x0056E330's new self, already bound by 0x0069A2A0); stand-in signature
+delete	??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@PBVCCameraModeDef@@@Z	0084e420	0056e330	0x0056E330 / 0x0069DF80 ported: call the CBase ctor by its PDB spelling (0x0084E420's landed self); stand-in signature, no other user
+add	?UpdateTransitions@CGameCameraManager@@AAEXXZ	0069a2a0	0069a990	Ego_r.pdb 0x006C1560 / FableWin.pdb 0x021FE250; B's landed self of 0x0069A2A0 (acctB_b12b14); retail 0x0069A990 and 0x0069B790 call 0x0069A2A0

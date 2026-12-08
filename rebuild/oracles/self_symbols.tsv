@@ -5171,7 +5171,7 @@ address	symbol	status	leaf_given
 0056e1e0	?OnReset@CBase@NCameraModes@@MAEXXZ	MATCH	?OnReset@CBase@NCameraModes@@MAEXXZ
 0056e1f0	?ScalarDeletingDestructor@CBase@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0056e2f0	??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z	RELOCATION_MATCH	??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z
-0056e330	??0CSnapToPoint@NCameraModes@@QAE@PAVCGameCameraManager@@PBVCCameraModeDef@@PBVCThing@@@Z	RELOCATION_MATCH	??0CSnapToPoint
+0056e330	??0CSnapToPoint@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	RELOCATION_MATCH	??0CSnapToPoint@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
 0056e3e0	??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z
 0056e410	?ScalarDeletingDestructor@CTCBoastUI@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0056e450	??1CRetailTree_erase0056de50@@QAE@XZ	RELOCATION_MATCH	??1CRetailTree_erase0056de50@
@@ -7980,7 +7980,7 @@ address	symbol	status	leaf_given
 0069b610	?RemoveBuildingCameraMode@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	RemoveBuildingCameraMode
 0069b650	?UpdateObservedThingInBuilding@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?UpdateObservedThingInBuilding@CGameCameraManager@@AAEXXZ
 0069b6f0	?UpdatePrepareFlags@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?UpdatePrepareFlags@CGameCameraManager@@AAEXXZ
-0069b790	?Update@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	Update
+0069b790	?Update@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	?Update@CGameCameraManager@@QAEXXZ
 0069b960	??0?$CIntelligentPointer@$$CBVCThingGameObject@@@@QAE@XZ	RELOCATION_MATCH	??0?$CIntelligentPointer@
 0069bf30	??$GetRollingAverage@VC2DVector@@@CTools@@QAE?AVC2DVector@@ABV1@0M@Z	RELOCATION_MATCH	GetRollingAverage
 0069c140	?Copy_SElement48_0069c140@@YIPAUSElement48@@PAU1@00USRandomAccessIteratorTag@@PAJ@Z	MATCH	Copy_SElement48_0069c140
@@ -8010,18 +8010,18 @@ address	symbol	status	leaf_given
 0069ddc0	?SetSACPosition@CStringAndCageBase@NCameraModes@@MAEXABVC3DVector@@@Z	MATCH	?SetSACPosition@CStringAndCageBase
 0069de30	??0CStringAndCage@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z	RELOCATION_MATCH	??0CStringAndCage
 0069df50	??_GCFixedDolly@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCFixedDolly@NCameraModes@@UAEPAXI@Z
-0069df80	??0CTrack@NCameraModes@@QAE@PAVCGameCameraManager@@PBVCCameraModeDef@@PBVCThing@@@Z	RELOCATION_MATCH	??0CTrack
+0069df80	??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	RELOCATION_MATCH	??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
 0069dfe0	??0CScriptedControl@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@AAV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z	RELOCATION_MATCH	??0CScriptedControl
 0069e060	?GetObservedThingCurrentMeshHeight@CScriptedControl@@QAEMXZ	MATCH	GetObservedThingCurrentMeshHeight
 0069e1d0	?GetCameraManager@CGameCameraManager@@QAE_NPAPAX@Z	MATCH	GetCameraManager
 0069e1e0	?GetCameraManager@CGameCameraManager@@QAE_NPAPAX@Z	MATCH	GetCameraManager
-0069e3d0	?OnCreate@CCombatSequence_WillLightning@@QAEXXZ	RELOCATION_MATCH	OnCreate
-0069e460	?SetTrackFirstCamPointMode@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	SetTrackFirstCamPointMode
-0069e5d0	?SetSnapToFirstCamPointMode@CGameCameraManager@@QAEXXZ	RELOCATION_MATCH	SetSnapToFirstCamPointMode
+0069e3d0	?SwitchIntoScriptedControl@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?SwitchIntoScriptedControl@CGameCameraManager@@AAEXXZ
+0069e460	?SwitchIntoTrackMode@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?SwitchIntoTrackMode@CGameCameraManager@@AAEXXZ
+0069e5d0	?SwitchIntoFixedPointMode@CGameCameraManager@@AAEXXZ	RELOCATION_MATCH	?SwitchIntoFixedPointMode@CGameCameraManager@@AAEXXZ
 0069e6b0	??_GCStringAndCageBase@@UAEPAXI@Z	RELOCATION_MATCH	ScalarDeletingDestructor
 0069e6e0	?CTrack_scalar_deleting_destructor@@YIPAXPAUCTrack@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0069e700	?CScriptedControl_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-0069e730	?CDead_scalar_deleting_destructor@@YIPAXPAUCDead@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+0069e730	??_GCDead@NCameraModes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCDead@NCameraModes@@UAEPAXI@Z
 0069e750	?CRotateAround_scalar_deleting_destructor@@YIPAXPAUCRotateAround@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0069e770	?COrbitGame_scalar_deleting_destructor@@YIPAXPAUCOrbitGame@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 0069e790	?ScalarDeletingDestructor@CGameCameraManager@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -13134,12 +13134,12 @@ address	symbol	status	leaf_given
 0087aa10	??$GetRootsNumerically@VCTanMethod@?A0xedabe112@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCTanMethod@?A0xedabe112@@JJ@Z	RELOCATION_MATCH	??$GetRootsNumerically@VCTanMethod@?A0x
 0087aff0	??$GetRootsNumerically@VCCotMethod@?A0x142e7368@@@NMaths@@YI?AV?$vector@MV?$allocator@M@std@@@std@@MMABVCCotMethod@?A0x142e7368@@JJ@Z	RELOCATION_MATCH	??$GetRootsNumerically@VCCotMethod@?A0x
 0087b640	?CProjectileWeapon_scalar_deleting_destructor@@YIPAXPAUCProjectileWeapon@@HI@Z	RELOCATION_MATCH	`scalar deleting destructor'
-0087b6f0	?OnInitLeaf@CFixedDolly@@QAEXXZ	RELOCATION_MATCH	OnInitLeaf
+0087b6f0	?OnInitLeaf@CFixedDolly@NCameraModes@@UAEXXZ	RELOCATION_MATCH	?OnInitLeaf@CFixedDolly@NCameraModes@@UAEXXZ
 0087b7e0	??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z	MATCH	GetPointType
 0087b910	?UpdateDesiredPos@CTrack@NCameraModes@@UAEXAAVC3DVector@@@Z	RELOCATION_MATCH	?UpdateDesiredPos@CTrack@NCameraModes@@UAEXAAVC3DVector@@@Z
 0087b9f0	??$GetPointType@VCTCCameraPointFixedPoint@@@CTCCameraPointDefinitionBase@@QAE_NPAPAVCTCCameraPointFixedPoint@@@Z	MATCH	GetPointType
 0087bbf0	?OnDie@CScriptedControl@NCameraModes@@UAEXXZ	RELOCATION_MATCH	?OnDie@CScriptedControl@NCameraModes@@UAEXXZ
-0087bd20	?UpdateDesiredPos@CDead@@QAEXH@Z	MATCH	UpdateDesiredPos
+0087bd20	?UpdateDesiredPos@CDead@NCameraModes@@UAEXAAVC3DVector@@@Z	MATCH	?UpdateDesiredPos@CDead@NCameraModes@@UAEXAAVC3DVector@@@Z
 0087c070	?OnInit@COrbitGame@NCameraModes@@MAEXXZ	RELOCATION_MATCH	?OnInit@COrbitGame
 0087c150	?Update@COrbitGame@NCameraModes@@UAEXXZ	RELOCATION_MATCH	Update
 0087c420	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z	RELOCATION_MATCH	?IsOfType@CTCSinglePersonOccupiable@@QBE_NW4EOccupyType@@@Z

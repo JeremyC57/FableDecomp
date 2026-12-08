@@ -1,0 +1,5 @@
+action	symbol	target	witness	note
+add	?OnReset@CBase@NCameraModes@@MAEXXZ	0056e1e0	0056e330	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 23 emitted by landed row 0056e330 (self; target agree_pdb)
+add	?UpdateSubComponents@CBase@NCameraModes@@UAEXXZ	0084d2c0	0056e330	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 17 emitted by landed row 0056e330 (self; target agree_pdb)
+add	?UpdateDesiredPos@CTrack@NCameraModes@@UAEXAAVC3DVector@@@Z	0087b910	0069df80	HP26 slot witness: ??_7CTrack@NCameraModes@@6B@ slot 27 emitted by landed row 0069df80 (self; target agree_pdb)
+add	?UpdateDesiredPos@CDead@NCameraModes@@UAEXAAVC3DVector@@@Z	0087bd20	0069e730	HP26 slot witness: ??_7CDead@NCameraModes@@6B@ slot 27 emitted by landed row 0069e730 (self; target agree_pdb)

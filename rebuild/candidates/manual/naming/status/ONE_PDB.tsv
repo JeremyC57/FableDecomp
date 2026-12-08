@@ -367,6 +367,7 @@ address	set	witnessed_by_other_row	symbol
 00454038	fablewin	n	?Copy@CDragonActionNapalmDef@@UAEXPBVCDefClassBase@@@Z
 00454643	fablewin	y	?GetSizeofClass@CSpecialEffectsDef@@UAEKXZ
 00454690	fablewin	y	?GetSizeofClass@CTextureReplacementDef@@UAEKXZ
+00454886	fablewin	y	??4?$vector@JV?$allocator@J@std@@@std@@QAEAAV01@ABV01@@Z
 00454b88	fablewin	n	?GetSizeofClass@CThingBuildingDef@@UAEKXZ
 00454d3b	fablewin	y	?TransferBinaryIn@?$CPersistTraits@W4EReverbEnvironmentType@@@@QAEXAAVCMemoryDataInputStream@@AAW4EReverbEnvironmentType@@@Z
 00454e1b	fablewin	n	?GetSizeofClass@CThingMarkerDef@@UAEKXZ

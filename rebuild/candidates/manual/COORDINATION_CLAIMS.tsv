@@ -2031,3 +2031,4 @@ date	account	item	kind	status	note
 2026-12-08	A	NFB12vlong run vlong (NFB12: account B acctB_b12b13 line 4, vector<long> op= binders 0x00517200 / 0x004EC174)	naming	done	agent NFB12 handed back run vlong; coordinator lands it
 2026-12-08	A	T1B11 tier 1b (PRIORITY t1b11: T1B11_ROWS.tsv, from 0x00E06440)	tier1b	done	agent T1B11 finished: b1 0x00E06440 landed; 0x00D27D20 / 0x00D109F0 held (pending/2026-12-08_t1b11_held); next PRIORITY t1b12
 2026-12-08	A	T1B12 tier 1b (PRIORITY t1b12: T1B12_ROWS.tsv, from 0x00F1CCE0)	tier1b	claimed	agent T1B12 in wt_T1B2 / agentT1B12 (brief pending/2026-12-06_alloc_factories/BRIEF_T1B12.md)
+2026-12-08	A	NFB12cam run cam (NFB12: account B acctB_b12b14, CGameCameraManager / NCameraModes respells and ports; SetCameraMode / Reset held)	naming	done	agent NFB12 handed back run cam; coordinator lands it

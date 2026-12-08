@@ -1,0 +1,24 @@
+action	symbol	target	witness	note	self
+add	?IsUseRightStickLookAround@CCameraPointModeBase@NCameraModes@@UBE_NXZ	0056e260	0056e330	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 4 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	?GetDefaultFOV@CCameraPointModeBase@NCameraModes@@UBEMXZ	0056e270	0056e330	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 18 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	?OnInitLeaf@CCameraPointModeBase@NCameraModes@@UAEXXZ	0056e280	0056e330	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 24 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	?OnDieLeaf@CCameraPointModeBase@NCameraModes@@UAEXXZ	0056e290	0056e330	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 25 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	?IsTrackObservedThing@CCameraPointModeBase@NCameraModes@@UBE_NXZ	0056e2a0	0056e330	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 28 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	?GetLookDirection@CCameraPointModeBase@NCameraModes@@UBE?AVC3DVector@@XZ	0056e2b0	0056e330	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 29 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	?GetModeType@CSnapToPoint@NCameraModes@@UBE?AW4EMode@2@XZ	0056e380	0056e330	HP26 slot witness: ??_7CSnapToPoint@NCameraModes@@6B@ slot 2 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	?OnDieLeaf@CSnapToPoint@NCameraModes@@UAEXXZ	0056e390	0056e330	HP26 slot witness: ??_7CSnapToPoint@NCameraModes@@6B@ slot 25 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	?IsTrackObservedThing@CSnapToPoint@NCameraModes@@UBE_NXZ	0056e3a0	0056e330	HP26 slot witness: ??_7CSnapToPoint@NCameraModes@@6B@ slot 28 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	?GetLookDirection@CSnapToPoint@NCameraModes@@UBE?AVC3DVector@@XZ	0056e3b0	0056e330	HP26 slot witness: ??_7CSnapToPoint@NCameraModes@@6B@ slot 29 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	??_ECSnapToPoint@NCameraModes@@UAEPAXI@Z	0056e3e0	0056e330	HP26 slot witness: ??_7CSnapToPoint@NCameraModes@@6B@ slot 0 emitted by landed row 0056e330 (self; target agree_pdb)	??_GCSnapToPoint@NCameraModes@@UAEPAXI@Z
+add	?GetModeType@CTrack@NCameraModes@@UBE?AW4EMode@2@XZ	0069dfd0	0069df80	HP26 slot witness: ??_7CTrack@NCameraModes@@6B@ slot 2 emitted by landed row 0069df80 (self; target agree_pdb)	None
+add	?GetModeType@CDead@NCameraModes@@UBE?AW4EMode@2@XZ	0069e0c0	0069e730	HP26 slot witness: ??_7CDead@NCameraModes@@6B@ slot 2 emitted by landed row 0069e730 (self; target agree_pdb)	None
+add	??_ECTrack@NCameraModes@@UAEPAXI@Z	0069e6e0	0069df80	HP26 slot witness: ??_7CTrack@NCameraModes@@6B@ slot 0 emitted by landed row 0069df80 (other_spelling; target agree_unverified)	?CTrack_scalar_deleting_destructor@@YIPAXPAUCTrack@@HI@Z
+add	?OnDie@CCameraPointModeBase@NCameraModes@@UAEXXZ	0084fdb0	0056e330	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 22 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	?Update@CCameraPointModeBase@NCameraModes@@UAEXXZ	0084fdc0	0056e330	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 1 emitted by landed row 0056e330 (no_self; target untracked)	None
+add	?OnInit@CCameraPointModeBase@NCameraModes@@UAEXXZ	0084fea0	0056e330	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 21 emitted by landed row 0056e330 (no_self; target untracked)	None
+add	?GetPhysicsMode@CCameraPointModeBase@NCameraModes@@UAE?AV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@XZ	0084ff90	0056e330	HP26 slot witness: ??_7CCameraPointModeBase@NCameraModes@@6B@ slot 26 emitted by landed row 0056e330 (no_self; target untracked)	None
+add	?UpdateDesiredPos@CSnapToPoint@NCameraModes@@UAEXAAVC3DVector@@@Z	008506e0	0056e330	HP26 slot witness: ??_7CSnapToPoint@NCameraModes@@6B@ slot 27 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	?OnInitLeaf@CSnapToPoint@NCameraModes@@UAEXXZ	00850700	0056e330	HP26 slot witness: ??_7CSnapToPoint@NCameraModes@@6B@ slot 24 emitted by landed row 0056e330 (self; target agree_pdb)	None
+add	?GoBehindPlayer@CTrack@NCameraModes@@UAEXM@Z	0087b820	0069df80	HP26 slot witness: ??_7CTrack@NCameraModes@@6B@ slot 30 emitted by landed row 0069df80 (self; target agree_pdb)	None
+add	?OnDieLeaf@CTrack@NCameraModes@@UAEXXZ	0087b830	0069df80	HP26 slot witness: ??_7CTrack@NCameraModes@@6B@ slot 25 emitted by landed row 0069df80 (self; target agree_pdb)	None
+add	?OnInitLeaf@CTrack@NCameraModes@@UAEXXZ	0087b840	0069df80	HP26 slot witness: ??_7CTrack@NCameraModes@@6B@ slot 24 emitted by landed row 0069df80 (self; target agree_pdb)	None

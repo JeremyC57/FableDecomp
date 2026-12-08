@@ -16004,9 +16004,9 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0069e1e0	GetCameraManager	CGameCameraManager	__thiscall	bool	2	CGameCameraManager *,CGameCameraManager * *	1	yes	accepted									
 0069e1f0	PeekCurrentPos	CGameCameraManager	__thiscall	C3DVector const	1	CGameCameraManager *	1	yes	accepted									
 0069e2e0	SwitchIntoGeneralCase	CGameCameraManager	unknown	undefined	0		0	yes	accepted									
-0069e3d0	OnCreate	CCombatSequence_WillLightning	__thiscall	void	1	CCombatSequence_WillLightning *	1	yes	accepted									
-0069e460	SetTrackFirstCamPointMode	CGameCameraManager	__thiscall	void	1	CSACCombat *	1	yes	accepted									
-0069e5d0	SetSnapToFirstCamPointMode	CGameCameraManager	__thiscall	void	1	CSACCombat *	1	yes	accepted									
+0069e3d0	SwitchIntoScriptedControl	CGameCameraManager	__thiscall	void	1	CCombatSequence_WillLightning *	1	yes	accepted									
+0069e460	SwitchIntoTrackMode	CGameCameraManager	__thiscall	void	1	CSACCombat *	1	yes	accepted									
+0069e5d0	SwitchIntoFixedPointMode	CGameCameraManager	__thiscall	void	1	CSACCombat *	1	yes	accepted									
 0069e6b0	`scalar deleting destructor'	NCameraModes::CStringAndCage	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted									
 0069e6e0	`scalar_deleting_destructor'	NCameraModes::CTrack	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\69\CLandscapeBackgroundPatch_vectordeletingdestructor_0069e6e0.cpp
 0069e700	`scalar_deleting_destructor'	NCameraModes::CScriptedControl	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\69\CEngineSubPrimitiveText_scalardeletingdestructor_0069e700.cpp
@@ -26217,7 +26217,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0087b640	`scalar deleting destructor'	NCameraModes::CProjectileWeapon	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\87\CLandscapeBackgroundPatch_vectordeletingdestructor_0087b640.cpp
 0087b660	~CProjectileWeapon	NCameraModes::CProjectileWeapon	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted									
 0087b690	UpdateDesiredPos	NCameraModes::CFixedDolly	__thiscall	void	2	CFixedDolly *,C3DVector *	1	yes	accepted									
-0087b6f0	OnInitLeaf	CFixedDolly	__thiscall	void	1	CFixedDolly *	1	yes	accepted									
+0087b6f0	OnInitLeaf	NCameraModes::CFixedDolly	__thiscall	void	1	CFixedDolly *	1	yes	accepted									
 0087b770	GetPhysicsMode	NCameraModes::CFixedDolly	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0087b7e0	GetPointType<CTCCameraPointFixedPoint>	CTCCameraPointDefinitionBase	__thiscall	bool	2	CTCCameraPointDefinitionBase *,CTCCameraPointFixedPoint * *	1	yes	accepted									
 0087b820	GoBehindPlayer	NCameraModes::CTrack	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

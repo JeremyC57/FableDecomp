@@ -1258,7 +1258,7 @@ _puts	00bfeaf2	00565360
 ?SetAutomaticCameraControl@CGameCameraManager@@QAEXXZ	00699090	0056a880
 ??_7CTCBoastUI@@6B@	0124dcfc	0056ac10
 ??1StrA@@QAE@XZ	0099eae0	0056c820
-?Destroy_0056c0f0@@YIXPAX@Z	0056c0f0	0069e460
+?Destroy_0056c0f0@@YIXPAX@Z	0056c0f0	00636e90
 ??0CSecond_004b73a0@@QAE@ABU0@@Z	004b73a0	0056cb60
 ?Insert@CRetailTree_0056d930@@QAEPAUSIterator@N_0056cc50@@PAU23@PAUSNode@@1ABUSValue@@1@Z	0056d4f0	0056d930
 ?Insert@CRetailTree_0056d9f0@@QAEPAUSIterator@N_0056ccc0@@PAU23@PAUSNode@@1ABUSValue@@1@Z	0056d5c0	0056d9f0
@@ -1852,8 +1852,6 @@ __isnan	00bfec26	0069ab80
 ??_7CStringAndCage@NCameraModes@@6B@	0125c404	0069de30
 ??_7CFixedDolly@NCameraModes@@6B@	0125c48c	0069df50
 ??_7CTrack@NCameraModes@@6B@	0125c50c	0069df80
-?Reset@?$CCountedPointer@UCCameraModeBase@@@@QAEXPAUCCameraModeBase@@@Z	0069c2f0	0069e3d0
-?g_cameraDescriptor@@3USCameraDescriptor@@B	013ba8d8	0069e3d0
 ??_7CView3DBase@NDisplayView@@6B@	0125c7e0	0069e940
 ??_7CView3DThirdPerson@NDisplayView@@6B@	0125c7f8	0069e940
 ?GetDisplayEngine@CView3DBase@NDisplayView@@QAEPAUCDisplayEngine@2@XZ	00640030	0069e940
@@ -6949,7 +6947,6 @@ __imp__PeekMessageW@20	01440370	009a4f20
 __imp__TranslateMessage@4	0144036c	009a4f20
 __TI2?AUCBBBFileException@@	01369380	0099abf0
 __TI1?AVCBBBFileException@@	01369380	009e90c0
-?RefreshMode@CGameCameraManager@@QAEXXZ	0069a2a0	0069a990
 ?ResetFlags@CGameCameraManager@@AAEXXZ	00699130	0069a990
 ?erase@CQuakeVector@@QAEPAUCQuake@@PAU2@0@Z	0069d180	0069a990
 ?AllowUIToOpen@CTCBoastUI@@QAEX_N@Z	0056a930	0089e540
@@ -13053,7 +13050,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetCachedMemberLogosAsString@CTCHeroOnlineScoreboard@@AAE?AVCCharString@@XZ	0055ea80	005621b0
 ?get@CHttpScopedPtr@@QBEPAVLHHttp2@LHNetworkLib@@XZ	00564b80	00563410
 ?FindInListRangeTagged@@YI?AUSListIterator@@U1@0ABQAVCWideString@@ABUSInputIteratorTag@@@Z	00567240	00567a40
-??0CBase@NCameraModes@@QAE@PAVCGameCameraManager@@PBVCCameraModeDef@@@Z	0084e420	0056e330
 ?find@@YIPAVCCharString@@PAV1@0ABV1@@Z	004b9e20	0057598a
 ??$__uninitialized_copy@PAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@00ABU__false_type@0@@Z	005790c3	00579a4b
 ??$__uninitialized_fill_n@PAUExperienceSpendInfo@CTCInventoryExperience@@IU12@@std@@YIPAUExperienceSpendInfo@CTCInventoryExperience@@PAU12@IABU12@ABU__false_type@0@@Z	00578c8d	00579a4b
@@ -13340,11 +13336,7 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCountedCameraMode@@QAE@PAVCBase@NCameraModes@@@Z	0056c880	00699970
 ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z	0056c880	00699a50
 ?LowerBound@?$CVectorMap@KVCDefString@@V?$CKeyPairCompareLess@KVCDefString@@@@@@QBEPBU?$pair@KVCDefString@@@@ABK@Z	0069c740	0069d090
-??0CCameraMode_0069dfe0@@QAE@PAUCCombatSequence_WillLightning@@PBUSCameraDescriptor@@PBV?$CCountedPointer@VCThing@@@@@Z	0069dfe0	0069e3d0
-?SetCameraMode@CCombatSequence_WillLightning@@QAEXV?$CCountedPointer@UCCameraModeBase@@@@@Z	00697e20	0069e3d0
-??0CTrack@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@PAVCThing@@@Z	0069df80	0069e460
-?g_CameraModeDef@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A	013ba8d8	0069e460
-??0CSnapToPoint@NCameraModes@@QAE@PAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@PAVCThing@@@Z	0056e330	0069e5d0
+?g_CameraModeDef@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A	013ba8d8	00699a50
 ??4CEngineInterpolationInfo@@QAEAAV0@ABVCInterpolationInfo@@@Z	0069ed40	0069ede0
 ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@PAVCThingCreatureBase@@ABVCCharString@@PAVCThing@@JJPAVCCreatureActionBase@@@Z	0069f0f0	0069f1f0
 ?GetAnimationToUse@CCreatureAction_SheatheItemToInventory@@CI?AVCCharString@@ABVCThing@@@Z	0069f3e0	0069ffd0
@@ -34052,7 +34044,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?FrameUpdate@CCameraTools@@QAEXXZ	00877d20	0069b790
 ?UpdateCreatureControlAngleXY@CGameCameraManager@@AAEXXZ	00697760	0069b790
 ?UpdateHeightLimits@CGameCameraManager@@AAEXXZ	00699670	0069b790
-?UpdateMode@CGameCameraManager@@QAEXXZ	0069a2a0	0069b790
 ?UpdatePrepareFlags@CGameCameraManager@@AAEXXZ	0069b6f0	0069b790
 ?UpdateRightStickLookAround@CGameCameraManager@@AAEXXZ	00697cc0	0069b790
 ??_7CModeJackOfBladesScream@NCreatureMode@@6B@	01267d5c	00740450
@@ -42137,3 +42128,8 @@ _fprintf	00bfedf4	00a15890
 ??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z	0069df80	0069a2a0
 ??_7CDead@NCameraModes@@6B@	0125c5f4	0069a2a0
 ?DEFAULT_CAMERA_MODE_DEF@?A0xf7720436@@3V?$CDefPointer@$$CBVCCameraModeDef@@@@A	013ba8d8	0069a2a0
+?UpdateTransitions@CGameCameraManager@@AAEXXZ	0069a2a0	0069a990
+?OnReset@CBase@NCameraModes@@MAEXXZ	0056e1e0	0056e330
+?UpdateSubComponents@CBase@NCameraModes@@UAEXXZ	0084d2c0	0056e330
+?UpdateDesiredPos@CTrack@NCameraModes@@UAEXAAVC3DVector@@@Z	0087b910	0069df80
+?UpdateDesiredPos@CDead@NCameraModes@@UAEXAAVC3DVector@@@Z	0087bd20	0069e730

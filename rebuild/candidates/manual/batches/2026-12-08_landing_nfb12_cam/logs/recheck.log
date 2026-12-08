@@ -1,0 +1,40 @@
+addr       parity           behav  name
+0056e330   RELOCATION_MATCH PASS   CSnapToPoint
+0069a990   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0069a990   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+0069a990   WARN SHARED_HEADER_AVAILABLE CTCHeroRangedAttacks (engine/CTCHeroRangedAttacks.h)
+0069a990   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+0069a990   WARN SHARED_HEADER_AVAILABLE CDisplayEngine (engine/CDisplayEngine.h)
+0069a990   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0069a990   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+0069a990   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0069a990   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0069a990   RELOCATION_MATCH PASS   ResetCamera
+0069b790   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0069b790   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0069b790   WARN SHARED_HEADER_AVAILABLE CCamera (engine/CCamera.h)
+0069b790   WARN SHARED_HEADER_AVAILABLE CGameCameraManager (engine/CGameCameraManager.h)
+0069b790   RELOCATION_MATCH PASS   Update
+0069df80   RELOCATION_MATCH PASS   CTrack
+0069e3d0   RELOCATION_MATCH PASS   SwitchIntoScriptedControl
+0069e460   RELOCATION_MATCH PASS   SwitchIntoTrackMode
+0069e5d0   RELOCATION_MATCH PASS   SwitchIntoFixedPointMode
+0069e730   WARN STANDIN_LEAF ??_GCDead@NCameraModes@@UAEPAXI@Z (catalog NCameraModes::CDead::`scalar_deleting_destructor'; names another function)
+0069e730   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0087b6f0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0087b6f0   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+0087b6f0   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0087b6f0   RELOCATION_MATCH PASS   OnInitLeaf
+0087bd20   MATCH            PASS   UpdateDesiredPos
+
+WINS: 10
+  0056e330 RELOCATION_MATCH NCameraModes::CSnapToPoint::??0CSnapToPoint@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
+  0069a990 RELOCATION_MATCH CGameCameraManager::ResetCamera
+  0069b790 RELOCATION_MATCH CGameCameraManager::Update
+  0069df80 RELOCATION_MATCH NCameraModes::CTrack::??0CTrack@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@ABVCThing@@@Z
+  0069e3d0 RELOCATION_MATCH CGameCameraManager::?SwitchIntoScriptedControl@CGameCameraManager@@AAEXXZ
+  0069e460 RELOCATION_MATCH CGameCameraManager::?SwitchIntoTrackMode@CGameCameraManager@@AAEXXZ
+  0069e5d0 RELOCATION_MATCH CGameCameraManager::?SwitchIntoFixedPointMode@CGameCameraManager@@AAEXXZ
+  0069e730 RELOCATION_MATCH NCameraModes::CDead::??_GCDead@NCameraModes@@UAEPAXI@Z
+  0087b6f0 RELOCATION_MATCH NCameraModes::CFixedDolly::?OnInitLeaf@CFixedDolly@NCameraModes@@UAEXXZ
+  0087bd20 MATCH NCameraModes::CDead::?UpdateDesiredPos@CDead@NCameraModes@@UAEXAAVC3DVector@@@Z
