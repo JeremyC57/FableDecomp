@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+delete	?DisplayProgress@@YIXABVCCharString@@M_N1@Z	009e9f40	00991c10	acctB_b12b13: 0x00991C10 calls NProgressDisplay::DisplayProgress (the self, Ego_r + FableWin) through engine/NProgressDisplay.h; global stand-in spelling

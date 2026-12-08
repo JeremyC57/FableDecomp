@@ -1,0 +1,3 @@
+id	address	kind	what
+D-NFB11-1	0x00762580 / 0x006F0810 / 0x007624E0 / 0x00764D10	two spellings	after shape, AddNewShape UCShapePointer, ??0CPointVector@@QAE@ABU0@@Z, CreateShape UCShapePointer and erase@CShapeVector still bind these targets beside their PDB / STLport selves, witnessed by the held 0x00762E10 / 0x00762AB0; delete the four lines when both rows are ported
+D-NFB11-2	0x00512210 / 0x00512260	two spellings	after b12a12 the selves are SetHomeBuilding / SetWorkBuilding (Ego_r + FableWin), but 0x006C0FD0 CTCBuyableHouse::Evict binds ?SetHome@ / ?SetWorkplace@CThingAICreature@@QAEXPAVCThing@@@Z and 0x00892E30 CGameScriptInterface::SetThingHomeBuilding binds ?AssignHomeBuilding@CThing_Retail@@QAEXPAU1@@Z (T3 nf303); port both binders

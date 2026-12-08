@@ -379,6 +379,7 @@ T1	other	CSpawnedFunc1	3	6	engine/CSpawnedFunc1.h	012ca5e0 012e0088 012f7ebc
 T1	other	CTCCombat	3	2	engine/CTCCombat.h	00734190 00734210 007352d0
 T1	other	CTCDExplosion	3	3	engine/CTCDExplosion.h	0080c460 0080c500 0080cbf0
 T1	other	CTCInventory	3	2	engine/CTCInventory.h	005829cd 00584157 0058502d
+T1	other	CThingAICreature	3	3	engine/CThingAICreature.h	00512210 00512260 006d5ab0
 T1	other	CThingManager	3	5	engine/CThingManager.h	0051ed80 005202b0 013b8a80
 T1	other	GetDef	3	3		00528760 00593666 0079bd80
 T1	other	GetPBestThingInRoughArea	3	3		00937420 00937690 0093cdb0
@@ -684,7 +685,6 @@ T1	other	CTCVillage	1	1	engine/CTCVillage.h	0065914b
 T1	other	CTestTheInventoryScript	1	1	engine/CTestTheInventoryScript.h	00eeec00
 T1	other	CTextureManager	1	1	engine/CTextureManager.h	013d28e8
 T1	other	CThemeChannel	1	1		006b6010
-T1	other	CThingAICreature	1	1	engine/CThingAICreature.h	006d5ab0
 T1	other	CThingBaseDef	1	2	engine/CThingBaseDef.h	00463950
 T1	other	CThingFilter_IsInFOV	1	1	engine/CThingFilter_IsInFOV.h	006a7380
 T1	other	CThingHolySite	1	1	engine/CThingHolySite.h	00529ad0
@@ -753,7 +753,7 @@ T3	standin_alias	GetDef	43	44		00415890 0042aeda 0042b144 004ab920 004ab990 004d
 T3	standin_alias	vector	26	27		004121d0 0041971e 00429a79 0045cfde 004942c3 004dcfbb 00514350 005156d0 0051d200 0052bff0 00543c90 0056d490 0056dce0 005e1eb0 0066c4d0 0074d120 0074fae0 00841a70 00a17400 00a17440 00a44c20 00cd2d0b 00cd3a79 00cdb960 00dfde30 00f26e60
 T3	standin_alias	GFSerialiseMapBinaryOut	19	19		00431277 0045da9a 0045f31f 00461695 004618c9 00463cdb 004645e0 00466848 0046fa57 004e507f 004e52b3 004e5636 004e5a39 004e628d 004e67c0 004e6a5b 004e7a62 004e9356 004ec62f
 T3	standin_alias	CTCHeroStats	17	17	engine/CTCHeroStats.h	0057a730 0057a774 0057a82a 0057a8af 0057a90b 0057a962 0057aa5b 0057aaa8 0057aad9 0057ab6a 0057ac4b 0057acc4 0057ad1d 0057adb8 0057adf7 0057b3e2 0057cb4b
-T3	standin_alias	list	17	17		0042ac25 004ac4b0 004cc220 005939ee 005f8f6f 00656197 00660505 00660fc9 0075f6c0 007e6dc0 0090b7d0 0091ad70 00936910 009c6730 009c67d0 00a16cb0 00a17570
+T3	standin_alias	list	16	16		0042ac25 004cc220 005939ee 005f8f6f 00656197 00660505 00660fc9 0075f6c0 007e6dc0 0090b7d0 0091ad70 00936910 009c6730 009c67d0 00a16cb0 00a17570
 T3	standin_alias	GetAllThings	15	18		004acd70 004acf90 00518850 005198b0 005ed860 00617b20 00617bb0 00617ca0 00618e60 0066e5a0 006c1dd0 008266e0 008ac5d0 008adba0 008adc30
 T3	standin_alias	map	14	14		0042d191 0045338b 00453447 00453465 004534c4 00453536 004dd5ad 004dd5ee 004df8ad 004ebab0 00594803 005bb3d1 00cd3640 00cd365e
 T3	standin_alias	CTCInventoryBase	11	11		005bc4b6 005bc4df 005bc505 005bc6b3 005bc9c8 005bca87 005bccf1 005bce49 005bd597 005bdd39 005c024a
@@ -762,7 +762,6 @@ T3	standin_alias	CPlayer	10	10	engine/CPlayer.h	00487180 00487b80 00487c20 00487
 T3	standin_alias	GetPFirstThing	10	10		00512ed0 00512f60 00615750 006d3fb0 00777000 00783090 00799c40 007ee660 008abdf0 00986e30
 T3	standin_alias	CWorldMap	7	7	engine/CWorldMap.h	004fb310 004fb330 004fb4d0 004fcbb0 004fcfc0 004fe630 004ff390
 T3	standin_alias	fill	7	7		00526d70 00819280 008192b0 0086a3f0 0086a4f0 0086ef60 009fff90
-T3	standin_alias	CThingAICreature	6	6	engine/CThingAICreature.h	005122b0 00512300 00512350 006d5ac0 008302d0 008302e0
 T3	standin_alias	GetAllLeafThings	6	6		00516830 00617970 006186f0 00618790 006d4600 00947780
 T3	standin_alias	GetEvent	6	6		006c7f30 0094f890 00953000 00953090 0095d920 0096bb70
 T3	standin_alias	CCategory	5	7	engine/CCategory.h	005bc934 005bcf61 005bdec1 005bf2c6 005bfcd9
@@ -790,6 +789,7 @@ T3	standin_alias	CTCShotDefinitionBase	3	3		007bed70 007bed80 007bed90
 T3	standin_alias	CTCTrapBase	3	3	engine/CTCTrapBase.h	00787c1b 00787c23 00788388
 T3	standin_alias	CTCTurncoat	3	4	engine/CTCTurncoat.h	007c76d0 007c7810 007c7890
 T3	standin_alias	CTCVillage	3	3	engine/CTCVillage.h	00658561 006588dc 00658ea0
+T3	standin_alias	CThingAICreature	3	3	engine/CThingAICreature.h	006d5ac0 008302d0 008302e0
 T3	standin_alias	GetDefaultVal	3	3		00cdca40 00cdca50 00cdca60
 T3	standin_alias	GetPFirstLeafThing	3	3		005800d6 006156e0 006698d0
 T3	standin_alias	(none)	2	2		00401377 00405c10
@@ -1280,7 +1280,6 @@ T3	other	CQuestManager	5	6	engine/CQuestManager.h	004af280 004af6d0 004b02f0 004
 T3	other	CScriptBase	5	23	engine/CScriptBase.h	00cb7900 00cb7920 00cb7940 00cb7d60 00cb7e50
 T3	other	CTCInventoryAbilities	5	6	engine/CTCInventoryAbilities.h	0041c965 0041c972 0041c994 005ede7f 005edeeb
 T3	other	CTCPerceiveThing	5	7	engine/CTCPerceiveThing.h	00661600 00744830 007449b0 007449e0 00744d00
-T3	other	CThingAICreature	5	9	engine/CThingAICreature.h	00512210 00512260 008300d0 008300e0 008300f0
 T3	other	TransferVector	5	5		0049b8d0 006192f0 00619710 006197d0 00619890
 T3	other	CAnimateThing	4	6	engine/CAnimateThing.h	0070d100 0070d8c0 0070d8e0 0070d900
 T3	other	CCharString	4	4		00403a00 00403a10 0099e500 0099f390
@@ -1311,6 +1310,7 @@ T3	other	CTCMultiStrike	3	3	engine/CTCMultiStrike.h	004d5896 007cc9b0 007cca80
 T3	other	CTCQuestCard	3	3	engine/CTCQuestCard.h	004d2e44 00702280 007022e0
 T3	other	CTCTargeted	3	3	engine/CTCTargeted.h	007ea280 007ea2b0 007ea2d0
 T3	other	CTextureMorphs	3	3		004e786c 004e787c 0081ace0
+T3	other	CThingAICreature	3	5	engine/CThingAICreature.h	008300d0 008300e0 008300f0
 T3	other	CThingManager	3	3	engine/CThingManager.h	0051df60 0051df70 0051dff0
 T3	other	CThingPhysical	3	4	engine/CThingPhysical.h	006a4b80 006a4cf0 006a4df0
 T3	other	CTools	3	3		008751d0 00875550 00877160
@@ -4133,7 +4133,6 @@ T3	-	__copy_aux	2	4		0058123a 007b51b0
 T3	-	__unguarded_insertion_sort	2	4		004972e0 005e19a0
 T3	-	count_if	2	4		006600ec 006c1c70
 T3	-	find	2	4		004b9e20 006c4fc0
-T3	-	random_shuffle	2	4		005131d0 00777080
 T3	-	remove_copy	2	5		00737ad0 0074ce40
 T3	-	sort_heap	2	4		007214a0 00749390
 T3	-	swap	2	4		005938f1 0071fdf0
@@ -5339,6 +5338,7 @@ T3	-	map_T_005b2706	1	2		005b2706
 T3	-	map_T_005b2724	1	2		005b2724
 T3	-	map_T_005b2747	1	2		005b2747
 T3	-	map_T_005b2e6c	1	2		005b2e6c
+T3	-	random_shuffle	1	2		00777080
 T3	-	remove_if	1	2		0080e2f0
 T3	-	search	1	3		00567120
 T3	-	set	1	3		00514230

@@ -2023,3 +2023,4 @@ date	account	item	kind	status	note
 2026-12-08	B	0x00D24A40	author	done	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a13)
 2026-12-08	A	NFB11a12 run b12a12 (NFB11: account B acctB_b12a12, CThingAICreature setters + list / random_shuffle respells; size-form ??_G fix; R-NFB11-2)	naming	done	agent NFB11 handed back the fixed run b12a12; coordinator lands it
 2026-12-08	A	NFB11a12 run b12a12 (NFB11: account B acctB_b12a12)	naming	done	superseded by the fixed run b12a12 (next NFB11a12 line)
+2026-12-08	A	NFB11b13b run b12b13b (NFB11: account B acctB_b12b13, 0x00991C10 DisplayProgress binder port; R-NFB11-3 strict unchanged from HEAD accepted)	naming	done	agent NFB11 handed back run b12b13b; coordinator lands it

@@ -46,7 +46,7 @@ public:
     bool operator!=(const wchar_t* other) const;                                    // 0x0099B150
 };
 
-void __fastcall DisplayProgress(const CCharString& text, float progress, bool a, bool b);   // 0x009E9F40
+#include "engine/NProgressDisplay.h"   // NProgressDisplay::DisplayProgress 0x009E9F40 (Ego_r 0x00B3BFE0 + FableWin 0x02FB35A0; NFB11 b12b13b: was a global stand-in of the same parameters, acctB_b12b13)
 
 class CCPPointerInfo
 {
@@ -196,7 +196,7 @@ void CASoundManager::RegisterAtmosSoundBank(unsigned long id, const CWideString&
 {
     CASoundBank* bank = CreateSoundBank(fileName);
     bank->SetAtmos();
-    DisplayProgress("Register Atmos Sound Bank", -1.0f, false, false);
+    NProgressDisplay::DisplayProgress("Register Atmos Sound Bank", -1.0f, false, false);
     CSoundBankRecord record;
     record.Name = name.ToCharString();
     record.FileName = fileName.ToCharString();

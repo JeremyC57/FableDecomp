@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00991c10	ACCEPT	?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z	?RegisterAtmosSoundBank@CASoundManager@@QAEXKABVCWideString@@0@Z	acctB_b12b13 line 2: binder respell global DisplayProgress stand-in -> NProgressDisplay::DisplayProgress (engine/NProgressDisplay.h); non-strict RELOCATION_MATCH PASS; strict HEADER_POLICY unchanged from HEAD

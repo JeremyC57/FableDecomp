@@ -582,6 +582,7 @@ address	set	witnessed_by_other_row	symbol
 004ab7f0	fablewin	n	??$Transfer@W4ESaveType@CWorld@@@CPersistContext@@QAEXPBDAAW4ESaveType@CWorld@@@Z
 004ab810	fablewin	n	??$Transfer@N@CPersistContext@@QAEXPBDAAN@Z
 004ab840	fablewin	y	??$GetDef@VCThingBuildingDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBuildingDef@@@@@Z
+004ac4b0	fablewin	y	?push_back@?$list@PAVCThingAICreature@@V?$allocator@PAVCThingAICreature@@@std@@@std@@QAEXABQAVCThingAICreature@@@Z
 004acab0	fablewin	n	??$GetTC@VCTCRegionDisplay@@@CThing@@QAE_NPAPAVCTCRegionDisplay@@@Z
 004ad220	fablewin	y	?push_back@?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@QAEXABQAVCThingBuilding@@@Z
 004ad810	fablewin	n	??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z

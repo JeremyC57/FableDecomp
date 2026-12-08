@@ -37319,7 +37319,6 @@ _COS_45	013bad6c	0121ee10
 ?SetLungedThisFrame@@YAMXZ	00c62350	00c62370
 ??$GetAllThings@VCThingObject@@V?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@VCThingFilter_HasScriptName@@@CThingSearchTools@@QBEXABVCThingFilter_HasScriptName@@AAV?$list@PAVCThingObject@@V?$allocator@PAVCThingObject@@@std@@@std@@@Z	0094b490	00947eb0
 ??$sort@PAU?$pair@JVCSoundBankRecord@@@std@@VCSoundBankEntryLess@@@std@@YIXPAU?$pair@JVCSoundBankRecord@@@0@0VCSoundBankEntryLess@@@Z	009939b0	00991c10
-?DisplayProgress@@YIXABVCCharString@@M_N1@Z	009e9f40	00991c10
 ?_M_insert_overflow@?$vector@U?$pair@JVCSoundBankRecord@@@std@@V?$allocator@U?$pair@JVCSoundBankRecord@@@std@@@2@@std@@QAEXPAU?$pair@JVCSoundBankRecord@@@2@ABU32@ABV__false_type@2@I_N@Z	00993310	00991c10
 ?GetFrequencyTableEntry@@YAKMM@Z	00c6bdc0	00c6be60
 ?g_directionGainsA@@3QAY0FA@$$CBMA	012b9d78	00c6be60

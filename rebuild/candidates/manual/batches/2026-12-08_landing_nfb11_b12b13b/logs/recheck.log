@@ -1,0 +1,11 @@
+addr       parity           behav  name
+00991c10   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00991c10   WARN SHARED_HEADER_AVAILABLE CASoundBank (engine/CASoundBank.h)
+00991c10   WARN SHARED_HEADER_AVAILABLE CLipSyncDataBank (engine/CLipSyncDataBank.h)
+00991c10   WARN SHARED_HEADER_AVAILABLE CVectorMap (engine/CVectorMap.h)
+00991c10   WARN SHARED_HEADER_AVAILABLE CASoundManager (engine/CASoundManager.h)
+00991c10   WARN RELOC_NAME: ??0CSoundBankRecord@@QAE@ABV0@@Z -> 009922f0 labelled 'SRecord::SRecord'
+00991c10   RELOCATION_MATCH PASS   RegisterAtmosSoundBank
+
+WINS: 1
+  00991c10 RELOCATION_MATCH CASoundManager::?RegisterAtmosSoundBank@CASoundManager@@
