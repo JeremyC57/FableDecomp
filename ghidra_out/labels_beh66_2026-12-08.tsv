@@ -1,0 +1,5 @@
+address	name	evidence
+00ee9450	NScript::CGlobal_DebugCycleThroughSpeechScript::Alloc	Landed self (PDB: Ego_r + FableWin), landing_beh66_nDC (new tier-1, the last)
+008e3700	NCreatureMode::CModeJackOfBladesFlash::`scalar deleting destructor'	Landed self ??_GCModeJackOfBladesFlash@NCreatureMode@@UAEPAXI@Z (Ego_d, one PDB), landing_beh66_uJB
+00900dc2	CAIStateGroup_MinionLeaveRegion::`scalar deleting destructor'	Landed self ??_GCAIStateGroup_MinionLeaveRegion@@UAEPAXI@Z (FableWin, one PDB), landing_beh66_uMG
+00739db0	CAnimFilterOfGroup::~CAnimFilterOfGroup	Landed self ??1CAnimFilterOfGroup@@UAE@XZ (FableWin, one PDB), landing_beh66_uAF

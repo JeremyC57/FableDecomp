@@ -1,0 +1,3 @@
+??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@ retail vftable not found
+??_7CLevelScriptNoMasterBase@@6B@ retail vftable not found
+GATE2 BAD

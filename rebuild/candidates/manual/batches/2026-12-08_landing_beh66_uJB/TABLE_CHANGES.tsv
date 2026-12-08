@@ -1,0 +1,2 @@
+action	symbol	target	witness	note
+add	??1CModeJackOfBladesFlash@NCreatureMode@@UAE@XZ	008e3720	008e3700	agent BEH66 uJB: the implicit destructor (FableWin 0x028496A0, one PDB) = 0x008E3720's self; 0x008E3700's ??_G calls it (retail 0x008E3703)

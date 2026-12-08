@@ -1,0 +1,3 @@
+address	verdict	old	new	reason
+008e3700	ACCEPT	?CModeJackOfBladesFlash_scalar_deleting_destructor@@YIPAXPAUCModeJackOfBladesFlash@@HI@Z	??_GCModeJackOfBladesFlash@NCreatureMode@@UAEPAXI@Z	respell (agent BEH66 uJB): thin ctor-owned row (includes 0x008D7E60), the compiler's ??_G; Ego_d (one PDB); RELOCATION_MATCH + test PASS (strict leaf, strict headers)
+008e3720	ACCEPT	??1CModeJackOfBladesFlash@NCreatureMode@@UAE@XZ	??1CModeJackOfBladesFlash@NCreatureMode@@UAE@XZ	port (agent BEH66 uJB): thin ctor-owned row (includes 0x008D7E60) emitting the implicit ??1; drops HEAD's row-local model and its strong made-up ctor body; RELOCATION_MATCH + test PASS (strict leaf, strict headers)

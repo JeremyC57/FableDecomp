@@ -186023,7 +186023,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00739db0'
-        Module = 'CAnimFilterNamed_00739db0'
+        Module = 'CAnimFilterOfGroup'
         Source = '00/73/CAnimFilterNamed00739db0_CAnimFilterNamed00739db0_00739db0.cpp'
         TestSource = '00/73/CAnimFilterNamed00739db0_CAnimFilterNamed00739db0_00739db0_test.cpp'
         PassPattern = '00739db0_TEST PASS'
@@ -411798,6 +411798,13 @@ $catalog = @(
         Source = '00/90/CAIStateGroupMinionLeaveRegion_Alloc_00900d9e.cpp'
         TestSource = '00/90/CAIStateGroupMinionLeaveRegion_Alloc_00900d9e_test.cpp'
         PassPattern = '00900d9e_TEST PASS'
+    }
+    [pscustomobject]@{
+        Address = '00ee9450'
+        Module = 'NScript::CGlobal_DebugCycleThroughSpeechScript'
+        Source = '00/ee/NScriptCGlobalDebugCycleThroughSpeechScript_Alloc_00ee9450.cpp'
+        TestSource = '00/ee/NScriptCGlobalDebugCycleThroughSpeechScript_Alloc_00ee9450_test.cpp'
+        PassPattern = '00ee9450_TEST PASS'
     }
 )
 

@@ -1,5 +1,5 @@
 # batch_template.sh: the R56-2 new-row recipe. Usage: S=... L=<landing dir> P=<oracle prefix> RUNS="nS1 nS2" bash batch_template.sh
-source $S/wine/env.sh >/dev/null 2>&1; cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"; T=tools/decomp_pipeline/linux_lane/lane_tools; AT=$T/naming_batch/apply_table.py; SS=rebuild/oracles/self_symbols.tsv
+source $S/wine/env.sh >/dev/null 2>&1; cd "${W:-$(git rev-parse --show-toplevel)}"; T=tools/decomp_pipeline/linux_lane/lane_tools; AT=$T/naming_batch/apply_table.py; SS=rebuild/oracles/self_symbols.tsv
 for r in $RUNS; do R=$L/$r; echo "== $r"
  tail -n +2 $R/rows.tsv | while IFS=$'\t' read a mod name len; do grep -qP "^$a\t" rebuild/manifest/functions.tsv || printf '%s\t%s::%s\t%s\tunknown\tundefined\t0\t\t0\t\t\tdiscovered\tfunction_partition\t\t\t\t\t\t\t\n' $a "$mod" "$name" "$mod" >> rebuild/manifest/functions.tsv; done
  PJ=$R/payload.json; python3 $T/chunk_pool/fixmove.py $PJ | tail -1; python3 $T/naming/keypayload.py $PJ | tail -1

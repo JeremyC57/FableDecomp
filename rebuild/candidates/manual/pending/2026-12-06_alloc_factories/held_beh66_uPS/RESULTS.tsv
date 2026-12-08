@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+0073fcb0	ACCEPT	?CModeCarryingPlateStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeCarryingPlateStand@NCreatureMode@@UAEPAXI@Z	respell (agent BEH66 uPS): thin ctor-owned row (includes 0x0073FC10), the compiler's ??_G; Ego_d (one PDB); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

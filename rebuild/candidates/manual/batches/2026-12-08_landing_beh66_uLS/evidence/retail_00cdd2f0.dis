@@ -1,0 +1,9 @@
+cdd2f0:	push   esi
+cdd2f1:	mov    esi,ecx
+cdd2f3:	call   0xcb8110
+cdd2f8:	mov    eax,DWORD PTR [esp+0x8]
+cdd2fc:	mov    DWORD PTR [esi+0x40],eax
+cdd2ff:	mov    DWORD PTR [esi],0x12c2f50
+cdd305:	mov    eax,esi
+cdd307:	pop    esi
+cdd308:	ret    0x4

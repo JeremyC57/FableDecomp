@@ -1,0 +1,7 @@
+== 00ee9450
+# leaf ?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z  source_a=no  row length unknown: source a unavailable
+EQ	EQ	00cdd2f0	c	pickany	27	27	n	n	??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CLevelScriptNoMasterBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCLevelScriptNoMasterBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z

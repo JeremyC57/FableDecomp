@@ -1,0 +1,19 @@
+post: 008e3700: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+post: 008e3700: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+post: 008e3700: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+post: 008e3700: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+post: 008e3700: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+post: 008e3700: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+post: 008e3720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+post: 008e3720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	3	-	n	n	?PeekData@?$CBasicString@D@@QBEPBDXZ
+post: 008e3720: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetLength@?$CBasicString@D@@QBEKXZ
+post: 008e3720: reach-only NEQ, also NEQ in HEAD (debt): NEQ	NEQ	004d6915	bf	pickany	30	28	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+post: pk_all --leaf: 6 finding(s)
+  008e3700: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	0041cce4	bf	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+  008e3700: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	00429a45	c	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+  008e3700: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	00834cd0	c	pickany	31	31	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+  008e3700: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+  008e3700: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+  008e3700: gained copy, not EQ, at a table address (NF532-4): NEQ	NEQ	004d6915	bf	pickany	30	28	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+post: derived add file (apply_table --dry): SLOT_TABLE_CHANGES_1.tsv: {'add': 1} misses 0
+multi-target before 21 after 21 new []

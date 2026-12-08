@@ -1,0 +1,5 @@
+## uMG 0x00900DC2 : gained function COMDATs vs HEAD object 4 ; symeq new v landed owner object 00900d9e.obj
+SAME 4da2c2a9e54c 4da2c2a9e54c  ??0CAIStateGroup_MinionLeaveRegion@@QAE@XZ
+SAME 47afe92e50c9 47afe92e50c9  ??1CAIStateGroupBase@@UAE@XZ
+SAME 51357e023736 51357e023736  ??_GCAIStateGroup_MinionLeaveRegion@@UAEPAXI@Z
+SAME 51503b5c5ef7 51503b5c5ef7  ?Alloc@CAIStateGroup_MinionLeaveRegion@@SIPAVCAIStateGroupBase@@XZ

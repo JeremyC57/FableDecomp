@@ -1,0 +1,19 @@
+# FableWin.pdb (repacked 4 KB, llvm-pdbutil dump -symbols -modi=11 = Debug\register_scripts.obj): S_GPROC32 name -> its S_FRAMEPROC flags
+LoadDataFromMarker | has eh
+ConsolePlayCutscene | has eh
+CScriptInfoManager::RegisterScripts | has eh
+NScript::CGlobal_WatchForHeroDeathScript::CGlobal_WatchForHeroDeathScript | marked inline
+CLevelScriptNoMasterBase::CLevelScriptNoMasterBase | marked inline
+CLevelScriptNoMasterBase:: | marked inline
+CLevelScriptNoMasterBase::~CLevelScriptNoMasterBase | marked inline
+NScript::CGlobal_DebugCycleThroughSpeechScript::Alloc | has eh | marked inline
+NScript::CGlobal_DebugCycleThroughSpeechScript::CGlobal_DebugCycleThroughSpeechScript | marked inline
+NScript::CGlobal_DebugCycleThroughSpeechScript::RegisterMain | has eh | marked inline
+NScript::CGlobal_DebugCycleThroughSpeechScript::Init | marked inline
+NScript::CGlobal_DebugCycleThroughSpeechScript::Main | has eh | marked inline
+NScript::CGlobal_DebugCycleThroughSpeechScript:: | marked inline
+NScript::CGlobal_DebugCycleThroughSpeechScript::~CGlobal_DebugCycleThroughSpeechScript | marked inline
+CSpawnedFunc<NScript::CGlobal_DebugCycleThroughSpeechScript>::CSpawnedFunc<NScript::CGlobal_DebugCycleThroughSpeechScript> | marked inline
+CSpawnedFunc<NScript::CGlobal_DebugCycleThroughSpeechScript>::SuspendableProcess | marked inline
+CSpawnedFunc<NScript::CGlobal_DebugCycleThroughSpeechScript>:: | marked inline
+CSpawnedFunc<NScript::CGlobal_DebugCycleThroughSpeechScript>::~CSpawnedFunc<NScript::CGlobal_DebugCycleThroughSpeechScript> | marked inline

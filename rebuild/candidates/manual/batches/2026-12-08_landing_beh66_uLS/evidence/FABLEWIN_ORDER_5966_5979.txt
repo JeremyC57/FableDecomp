@@ -1,0 +1,14 @@
+5966	NScript::CCS_OakValeRevisitedScript::~CCS_OakValeRevisitedScript
+5967	NScript::CGlobal_WatchForHeroDeathScript::Alloc
+5968	NScript::CGlobal_WatchForHeroDeathScript::CGlobal_WatchForHeroDeathScript
+5969	CLevelScriptNoMasterBase::CLevelScriptNoMasterBase
+5970	CLevelScriptNoMasterBase::`scalar deleting destructor'
+5971	CLevelScriptNoMasterBase::~CLevelScriptNoMasterBase
+5972	NScript::CGlobal_WatchForHeroDeathScript::RegisterMain
+5973	NScript::CGlobal_WatchForHeroDeathScript::Init
+5974	NScript::CGlobal_WatchForHeroDeathScript::Main
+5975	NScript::CGlobal_WatchForHeroDeathScript::WatchForHeroDeath
+5976	NScript::CGlobal_WatchForHeroDeathScript::`scalar deleting destructor'
+5977	NScript::CGlobal_WatchForHeroDeathScript::~CGlobal_WatchForHeroDeathScript
+5978	NScript::CGlobal_DebugCycleThroughSpeechScript::Alloc
+5979	NScript::CGlobal_DebugCycleThroughSpeechScript::CGlobal_DebugCycleThroughSpeechScript

@@ -41951,3 +41951,11 @@ __imp__SetTextColor@8	0143fc7c	0099d5b0
 ?IsRunnable@CAIStateGroup_MinionLeaveRegion@@MAE_NXZ	0091e4a0	00900d9e
 ?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ	0091e4b0	00900d9e
 ?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCComponent@NUISystem@@@std@@@2@@Z	00592bce	00593235
+??1CModeJackOfBladesFlash@NCreatureMode@@UAE@XZ	008e3720	008e3700
+?RegisterMain@CScriptBase@@MAEXXZ	00cbd4b0	00cdd2f0
+?Main@CScriptBase@@MAEXXZ	00cbd4c0	00cdd2f0
+?Init@CScriptBase@@MAEXXZ	00cbd4d0	00cdd2f0
+?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z	00cbd4e0	00cdd2f0
+?RegisterMain@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ	00ee9120	00ee9450
+?Main@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ	00ee91e0	00ee9450
+?Init@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ	00ee9110	00ee9450

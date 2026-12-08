@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ee9450   RELOCATION_MATCH PASS   Alloc
+
+WINS: 1
+  00ee9450 RELOCATION_MATCH NScript::CGlobal_DebugCycleThroughSpeechScript::?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

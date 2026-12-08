@@ -1,0 +1,7 @@
+addr       parity           behav  name
+008e3700   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008e3720   RELOCATION_MATCH PASS   ~CModeJackOfBladesFlash
+
+WINS: 2
+  008e3700 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesFlash::??_GCModeJackOfBladesFlash@NCreatureMode@@UAEPAXI@Z
+  008e3720 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesFlash::??1CModeJackOfBladesFlash@NCreatureMode@@UAE@XZ

@@ -1,0 +1,4 @@
+address	wrong landed spelling	right spelling	sources
+008e3720	(BEH65 NAME_FIXES said "no row / binding"): the row exists (landed, manifest accepted) on a row-local model with a strong made-up ctor body	??1CModeJackOfBladesFlash@NCreatureMode@@UAE@XZ (unchanged self); fixed by uJB (thin row + binding)	FableWin 0x028496A0; retail 0x008E3703 call
+0073d9a0	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@@QAE_NXZ	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingStandBase@NCreatureMode@@UBE_NXZ	FableWin 0x024B90E0 (one PDB); retail vftable 0x01267AA0 slot 9 (and CModeCarryingStandBase 0x01267400 slot 9). Not built (HELD uPS chain)
+00743d40	??1CModeHoverBase@NCreatureMode@@QAE@XZ	??1CModeHoverBase@NCreatureMode@@UAE@XZ	queue line beh65 (FableWin, virtual); not built

@@ -2,8 +2,8 @@
 # Usage: S=<scratch> L=<landing dir> R="run1 run2" CLAIM=BEH57 TAG=beh57 DATE=2026-12-07 bash run_template.sh 2>&1 | tee $L/run.log
 #   L/<run>/ holds each staged run; L/EXPECTED_ALL.tsv the expected tracker moves (columns: address old new run).
 #   The pre step stops the script when any run FAILs or would be held (it greps $L/run.log, so tee into exactly that file).
-#   Insert per-landing hooks (t3_restore.py, descriptive_names removes / adds) just before the `wc -l < $L/EXPECTED_ALL.tsv` line.
-source $S/wine/env.sh >/dev/null 2>&1; cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+#   Insert per-landing hooks (t3_restore.py, descriptive_names removes / adds) just before the line that counts EXPECTED_ALL.tsv (wc -l).
+source $S/wine/env.sh >/dev/null 2>&1; cd "${W:-$(git rev-parse --show-toplevel)}"
 LC=tools/decomp_pipeline/linux_lane/lane_tools/coordinator; AT=tools/decomp_pipeline/linux_lane/lane_tools/naming_batch/apply_table.py
 : "${L:?}" "${R:?}" "${CLAIM:?}" "${TAG:?}" "${DATE:?}"; R0=${R%% *}
 for r in $R; do echo "pre $r"; timeout 3000 python3 $LC/land_check.py pre $L/$r --claim $CLAIM --work $L/lc_$r 2>&1 | grep -E '^(PASS|FAIL)|would be held' | cut -c1-200; done

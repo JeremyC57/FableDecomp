@@ -1,0 +1,18 @@
+??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f54b4
+new_00ee9450.obj ??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@ retail 012f54b4 slots 5 BAD notes 1
+  0 OK 00ee9480 ??_ECGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 OK 00ee91e0 ?Main@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ NOTE unbound slot, PDB Ego_r+FableWin
+  RETAIL_LONGER next dword 00ee91c0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+??_7CLevelScriptNoMasterBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c2f50
+new_00ee9450.obj ??_7CLevelScriptNoMasterBase@@6B@ retail 012c2f50 slots 5 BAD notes 0
+  0 OK 00cdd310 ??_ECLevelScriptNoMasterBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd590 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD
+??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@ NO_RTTI: retail vftable from reloc_bindings 012f54b4
+head_00ee9480.obj ??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@ retail 012f54b4 slots 5 BAD notes 1
+  0 OK 00ee9480 ??_ECGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00ee9120 ?RegisterMain@CScriptBase@@MAEXXZ want ?RegisterMain@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ
+  2 OK 00ee91e0 ?Main@CScriptBase@@MAEXXZ NOTE unbound slot, PDB FableWin
+  3 BAD 00ee9110 ?Init@CScriptBase@@MAEXXZ want ?Init@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ
+  RETAIL_LONGER next dword 00ee91c0 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

@@ -10,7 +10,7 @@ Helpers the naming coordinator used around `land_all.sh`. Paths inside them may 
 
 ## Added 2026-12-08 (the BEH / DEF two-lane coordinator, w23)
 
-Run everything from the repo root after `source $S/wine/env.sh`. A landing lives in `$L` (scratch), one subdirectory per staged run.
+Run everything from the repo root (or set W=<repo>) after `source $S/wine/env.sh`. A landing lives in `$L` (scratch), one subdirectory per staged run.
 - `run_template.sh`: land_check for respell / port runs: pre (stops on FAIL or held), relabels, land, one tracker post against
   `$L/EXPECTED_ALL.tsv` (columns `address old new run`; a table line binding a vftable adds a None → agree_pdb move), then pk + witness
   per run. `S=.. L=.. R="u1 u2" CLAIM=BEH66 TAG=beh66 DATE=2026-12-08 bash run_template.sh 2>&1 | tee $L/run.log`.

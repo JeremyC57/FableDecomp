@@ -1,0 +1,11 @@
+cdd310:	push   esi
+cdd311:	mov    esi,ecx
+cdd313:	call   0xcbd510
+cdd318:	test   BYTE PTR [esp+0x8],0x1
+cdd31d:	je     0xcdd328
+cdd31f:	push   esi
+cdd320:	call   0xbfe9bc
+cdd325:	add    esp,0x4
+cdd328:	mov    eax,esi
+cdd32a:	pop    esi
+cdd32b:	ret    0x4

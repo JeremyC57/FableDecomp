@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00cdd2f0	ACCEPT	??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z	??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z	re-land (agent BEH66 uLS, R57-2): the strong out-of-line definition becomes the pick-any COMDAT of the header's inline ctor (FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE, NF542 inline_depth(0) helper); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

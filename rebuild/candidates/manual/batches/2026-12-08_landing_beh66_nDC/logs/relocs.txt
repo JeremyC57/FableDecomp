@@ -1,0 +1,2 @@
+RELOCSYM 00ee9450 OK relocs ['??0CScriptBase@@QAE@XZ', '??2@YAPAXI@Z', '??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@']  unreferenced_copies 7 
+RELOCSYM_CHECK OK

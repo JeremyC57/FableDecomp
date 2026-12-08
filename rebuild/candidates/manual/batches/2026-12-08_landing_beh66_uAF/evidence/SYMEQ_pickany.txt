@@ -1,0 +1,5 @@
+## uAF 0x00739DB0 : gained function COMDATs vs HEAD object 4 ; symeq new v landed owner object 0073fc10.obj
+SAME 05013f63ac1f 05013f63ac1f  ??1CAnimFilterBase@@UAE@XZ
+SAME 6bd437678d52 6bd437678d52  ??1CAnimFilterOfGroup@@UAE@XZ
+SAME 2bac4ed7ec7e 2bac4ed7ec7e  ??_GCAnimFilterBase@@UAEPAXI@Z
+DIFF 338bd4058523 nosym  ?EmitAnimFilterOfGroupDestructor@?A0x2aaa5baf@@YAXPAVCAnimFilterOfGroup@@@Z

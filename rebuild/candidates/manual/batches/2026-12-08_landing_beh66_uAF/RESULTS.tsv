@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00739db0	ACCEPT	??1CAnimFilterNamed_00739db0@@QAE@XZ	??1CAnimFilterOfGroup@@UAE@XZ	port+respell (agent BEH66 uAF): the implicit ~CAnimFilterOfGroup from engine/CAnimFilterOfGroup.h (INLINE_CTOR branch) emitted pick-any (NF542 helper); FableWin (one PDB); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

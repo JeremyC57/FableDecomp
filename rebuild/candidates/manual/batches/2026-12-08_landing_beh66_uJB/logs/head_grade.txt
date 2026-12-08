@@ -1,0 +1,5 @@
+008e3700   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e3720   WARN SHARED_HEADER_AVAILABLE CAnimFilterBase (engine/CAnimFilterBase.h)
+008e3720   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+008e3720   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+008e3720   RELOCATION_MATCH PASS   ~CModeJackOfBladesFlash

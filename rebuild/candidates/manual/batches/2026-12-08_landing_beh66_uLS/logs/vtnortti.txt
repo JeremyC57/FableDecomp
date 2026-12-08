@@ -1,0 +1,5 @@
+??_7CLevelScriptNoMasterBase@@6B@ NO_RTTI: retail vftable from reloc_bindings 012c2f50
+new_00cdd2f0.obj ??_7CLevelScriptNoMasterBase@@6B@ retail 012c2f50 slots 5 BAD notes 0
+  0 OK 00cdd310 ??_ECLevelScriptNoMasterBase@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00cdd590 is a code address (function entry, or after CC / C3 / C2 xx 00)
+GATE2 BAD

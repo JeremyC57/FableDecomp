@@ -1,0 +1,20 @@
+== HEAD_base_family (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+head_00cdd310.obj : error LNK2005: "public: __thiscall CLevelScriptNoMasterBase::CLevelScriptNoMasterBase(class CGameScriptInterfaceBase &)" (??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00cdd2f0.obj
+head_00ee9f00.obj : error LNK2005: "public: __thiscall CLevelScriptNoMasterBase::CLevelScriptNoMasterBase(class CGameScriptInterfaceBase &)" (??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00cdd2f0.obj
+head_00eeb730.obj : error LNK2005: "public: __thiscall CLevelScriptNoMasterBase::CLevelScriptNoMasterBase(class CGameScriptInterfaceBase &)" (??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00cdd2f0.obj
+head_00eed060.obj : error LNK2005: "public: __thiscall CLevelScriptNoMasterBase::CLevelScriptNoMasterBase(class CGameScriptInterfaceBase &)" (??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00cdd2f0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 39
+== POST_base_family_uLS (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+LNK2001 unresolved: 42
+== POST_base_family_uLS_nDC (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+LNK2001 unresolved: 53
+== HEAD_DebugCycle_compiland (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+head_00ee9480.obj : error LNK2005: "public: __thiscall NScript::CGlobal_DebugCycleThroughSpeechScript::CGlobal_DebugCycleThroughSpeechScript(class CGameScriptInterfaceBase &)" (??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00ee90f0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 9
+== POST_DebugCycle_compiland_OptionS (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+head_00ee9480.obj : error LNK2005: "public: __thiscall NScript::CGlobal_DebugCycleThroughSpeechScript::CGlobal_DebugCycleThroughSpeechScript(class CGameScriptInterfaceBase &)" (??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00ee90f0.obj
+new_00ee9450.obj : error LNK2005: "public: __thiscall NScript::CGlobal_DebugCycleThroughSpeechScript::CGlobal_DebugCycleThroughSpeechScript(class CGameScriptInterfaceBase &)" (??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00ee90f0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 33

@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00900dc2   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  00900dc2 RELOCATION_MATCH CAIStateGroup_MinionLeaveRegion::??_GCAIStateGroup_MinionLeaveRegion@@UAEPAXI@Z

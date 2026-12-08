@@ -1,0 +1,21 @@
+eed060:	push   esi
+eed061:	push   edi
+eed062:	push   0x48
+eed064:	mov    edi,edx
+eed066:	call   0xbfea1a
+eed06b:	mov    esi,eax
+eed06d:	add    esp,0x4
+eed070:	test   esi,esi
+eed072:	je     0xeed089
+eed074:	mov    ecx,esi
+eed076:	call   0xcb8110
+eed07b:	mov    DWORD PTR [esi+0x40],edi
+eed07e:	pop    edi
+eed07f:	mov    DWORD PTR [esi],0x12f57a0
+eed085:	mov    eax,esi
+eed087:	pop    esi
+eed088:	ret
+eed089:	pop    edi
+eed08a:	xor    eax,eax
+eed08c:	pop    esi
+eed08d:	ret

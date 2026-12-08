@@ -1,0 +1,2 @@
+address	class	verdict	reason	headers
+00ee9450	NScript::CGlobal_DebugCycleThroughSpeechScript	RELOCATION_MATCH	strict headers + strict leaf, test PASS; after uLS (R57-2)	engine/CGlobal_DebugCycleThroughSpeechScript.h, engine/CLevelScriptNoMasterBase.h

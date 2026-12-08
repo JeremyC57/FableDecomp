@@ -1,0 +1,2 @@
+00900dc2   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00900dc2   RELOCATION_MATCH PASS   `scalar_deleting_destructor'

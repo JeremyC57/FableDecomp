@@ -1,0 +1,2 @@
+address	verdict	old	new	reason
+00900dc2	ACCEPT	?CAIStateGroup_MinionLeaveRegion_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCAIStateGroup_MinionLeaveRegion@@UAEPAXI@Z	respell (agent BEH66 uMG): thin Alloc-owned row (includes 0x00900D9E), the compiler's ??_G; FableWin (one PDB); RELOCATION_MATCH + test PASS (strict leaf, strict headers)

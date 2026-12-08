@@ -1,0 +1,9 @@
+ONLY_OURS ??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z
+IDENTICAL ??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z 34c14c59ed3c
+IDENTICAL ??1CLevelScriptNoMasterBase@@UAE@XZ f02129a3f6b1
+ONLY_OURS ??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@
+IDENTICAL ??_7CLevelScriptNoMasterBase@@6B@ a59f0385f921
+ONLY_OURS ??_GCGlobal_DebugCycleThroughSpeechScript@NScript@@UAEPAXI@Z
+IDENTICAL ??_GCLevelScriptNoMasterBase@@UAEPAXI@Z a41750e577f4
+ONLY_OURS ?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+SUMMARY 8 comdats prefix='': identical 4 differ 0 only_ours 4

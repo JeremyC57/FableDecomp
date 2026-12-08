@@ -1,0 +1,7 @@
+post: 00739db0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+post: 00739db0: gained copy, not EQ, leafref n / reach n (R524-1, may land): NOADDR	NOADDR	-	-	strong	9	-	n	n	?EmitAnimFilterOfGroupDestructor@?A0x35ef0143@@YAXPAVCAnimFilterOfGroup@@@Z
+post: pk_all --leaf: 3 finding(s)
+  00739db0: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	0041cce4	bf	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+  00739db0: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	NEQ	00429a45	c	pickany	31	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+  00739db0: gained copy, not EQ, at a table address (NF532-4): EQ_AMBIG	EQ	00834cd0	c	pickany	31	31	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+post: re-witness control: the table holds no line witnessed by these rows (nothing to reproduce)

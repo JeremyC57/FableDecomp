@@ -1,0 +1,7 @@
+739db0:	push   esi
+739db1:	mov    esi,ecx
+739db3:	lea    ecx,[esi+0x4]
+739db6:	call   0x99eae0
+739dbb:	mov    DWORD PTR [esi],0x122ffcc
+739dc1:	pop    esi
+739dc2:	ret

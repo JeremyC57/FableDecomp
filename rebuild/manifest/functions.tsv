@@ -19405,7 +19405,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00739d10	HasFrameUpdate	CTCCombat	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00739d20	`scalar_deleting_destructor'	CTCCombat	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\CLandscapeBackgroundPatch_vectordeletingdestructor_00739d20.cpp
 00739d80	Clone	CCreatureAction_BlockBroken	__thiscall	CCreatureActionBase *	1	CCreatureAction_BlockBroken *	1	yes	accepted									
-00739db0	~CAnimFilterNamed_00739db0	CAnimFilterNamed_00739db0	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+00739db0	~CAnimFilterOfGroup	CAnimFilterOfGroup	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 00739dd0	~CAnimFilterOf2Groups	CAnimFilterOf2Groups	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\73\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00739dd0.cpp
 00739df0	~CAnimFilterOf3Groups	CAnimFilterOf3Groups	__fastcall	void	2	allocator<std::pair<CCharString,CSymbolMap::CSymbolInfo>_> *,pair<CCharString,CSymbolMap::CSymbolInfo> *	1	yes	accepted									
 00739e20	~CModeBase	CTCCreatureModeManager::CModeBase	__thiscall	undefined	1	pair<unsigned_long,C3DMeshVolume> *	0	yes	accepted									
@@ -29389,7 +29389,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 008e36b0	`scalar_deleting_destructor'	NCreatureMode::CModeRockTrollVulnerable	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8e\CEngineSubPrimitiveText_scalardeletingdestructor_008e36b0.cpp
 008e36e0	GetType	NCreatureMode::CModeJackOfBladesFlash	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 008e36f0	GetAnimFilter	NCreatureMode::CModeJackOfBladesFlash	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-008e3700	`scalar_deleting_destructor'	NCreatureMode::CModeJackOfBladesFlash	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8e\CLandscapeBackgroundPatch_vectordeletingdestructor_008e3700.cpp
+008e3700	`scalar deleting destructor'	NCreatureMode::CModeJackOfBladesFlash	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\8e\CLandscapeBackgroundPatch_vectordeletingdestructor_008e3700.cpp
 008e3720	~CModeJackOfBladesFlash	NCreatureMode::CModeJackOfBladesFlash	__thiscall	void	1	CAIStateGroup_CarryCrateAndFollow *	1	yes	accepted									
 008e3760	GetType	NCreatureMode::CModeScorpionKingVulnerable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 008e3770	GetAnimFilter	NCreatureMode::CModeScorpionKingVulnerable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -30577,7 +30577,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00900d75	IsCombatStateGroup	CAIStateGroup_HoverHornetQueenTakeDamage	__thiscall	bool	1	CAIStateGroup_HoverHornetQueenTakeDamage *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAIStateGroupHoverHornetQueenTakeDamage_IsCombatStateGroup_00900d75.cpp
 00900d78	GetStateGroupType	CAIStateGroup_HoverHornetQueenTakeDamage	__thiscall	EAIStateGroupType	1	CAIStateGroup_HoverHornetQueenTakeDamage *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAIStateGroupHoverHornetQueenTakeDamage_GetStateGroupType_00900d78.cpp
 00900d7c	`scalar_deleting_destructor'	CAIStateGroup_HoverHornetQueenTakeDamage	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CLandscapeBackgroundPatch_vectordeletingdestructor_00900d7c.cpp
-00900dc2	`scalar_deleting_destructor'	CAIStateGroup_MinionLeaveRegion	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAssoc_scalardeletingdestructor_00900dc2.cpp
+00900dc2	`scalar deleting destructor'	CAIStateGroup_MinionLeaveRegion	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAssoc_scalardeletingdestructor_00900dc2.cpp
 00900e02	`scalar deleting destructor'	CAIStateGroup_MinionMotherConsoleChild	__thiscall	void *	2	CAssoc *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAssoc_scalardeletingdestructor_00900e02.cpp
 00900e1e	CAIStateGroup_CreatureRangedCombat2	CAIStateGroup_CreatureRangedCombat2	__thiscall	undefined	1	CAIStateGroupBehaviourBase *	0	yes	accepted									
 00900e42	GetStateGroupType	CAIStateGroup_CreatureRangedCombat2	__thiscall	EAIStateGroupType	1	CAIStateGroup_CreatureRangedCombat2 *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\90\CAIStateGroupCreatureRangedCombat2_GetStateGroupType_00900e42.cpp
@@ -58574,3 +58574,4 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00744160	NCreatureMode::CModeWalkInAllDirections::Alloc	NCreatureMode::CModeWalkInAllDirections	unknown	undefined	0		0			discovered	function_partition							
 0073a2e0	NCreatureMode::CModeJackOfBladesFlash::Alloc	NCreatureMode::CModeJackOfBladesFlash	unknown	undefined	0		0			discovered	function_partition							
 00900d9e	CAIStateGroup_MinionLeaveRegion::Alloc	CAIStateGroup_MinionLeaveRegion	unknown	undefined	0		0			discovered	function_partition							
+00ee9450	NScript::CGlobal_DebugCycleThroughSpeechScript::Alloc	NScript::CGlobal_DebugCycleThroughSpeechScript	unknown	undefined	0		0			discovered	function_partition							

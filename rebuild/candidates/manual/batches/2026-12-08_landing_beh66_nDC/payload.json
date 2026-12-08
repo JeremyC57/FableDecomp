@@ -1,0 +1,15 @@
+{
+ "result": {
+  "authored": [
+   {
+    "address": "00ee9450",
+    "module": "NScript::CGlobal_DebugCycleThroughSpeechScript",
+    "name": "Alloc",
+    "source_cpp": "// NScript::CGlobal_DebugCycleThroughSpeechScript::Alloc(CScriptDataBase* data, CGameScriptInterfaceBase& game) -- the script-info factory: a new\n//   CGlobal_DebugCycleThroughSpeechScript(game) (operator new(0x44) 0x00BFEA1A, null-checked, the constructor inlined), returned as its CScriptBase\n// Leaf: ?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z\n// Retail: Fable.exe (TLC, VC7.1) @ 0x00EE9450, 46 bytes, static __fastcall (data in ecx, unused; the interface in edx): operator new,\n//   then CScriptBase::CScriptBase 0x00CB8110, Game (+0x40) = &game, vftable 0x012F54B4 (no RTTI; bound ??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@).\n// Identity: Ego_r.pdb + FableWin.pdb ?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z\n//   (bound, witness 0x00CD52D0 RegisterScripts, name \"Global_DebugCycleThroughSpeech\"). Out-of-line ctor copy 0x00EE90F0 (landed).\n// Model: engine/CGlobal_DebugCycleThroughSpeechScript.h (: CLevelScriptNoMasterBase, FableWin) with the add-only opt-ins\n//   FABLE_RETAIL_CGLOBAL_DEBUGCYCLETHROUGHSPEECHSCRIPT_ALLOC (ctor in the class + Alloc) and FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE\n//   (drafted by agent BEH57; landed by agent BEH66 after R57-2 re-landed the base ctor 0x00CDD2F0 as the pick-any COMDAT of that inline).\n// Link (Option S, R57-1): the in-class ctor's pick-any copy meets the landed strong ctor row 0x00EE90F0 of the same retail compiland\n//   (FableWin register_scripts.obj); the base ctor's copy is pick-any on both sides after R57-2.\n#define FABLE_RETAIL_NSCRIPT\n#define FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE\n#define FABLE_RETAIL_CGLOBAL_DEBUGCYCLETHROUGHSPEECHSCRIPT_ALLOC\n#include \"engine/CGlobal_DebugCycleThroughSpeechScript.h\"\nCScriptBase* FABLE_FASTCALL NScript::CGlobal_DebugCycleThroughSpeechScript::Alloc(CScriptDataBase*, CGameScriptInterfaceBase& game)\n{\n    return new CGlobal_DebugCycleThroughSpeechScript(game);\n}\n",
+    "test_cpp": "#include <cstdio>\nstruct Data { int id; };\nstruct Game { int id; };\nstruct Base { virtual ~Base() {} char body[0x3c]; };\nstruct Script : Base { Game* game; Script(Game& g) : game(&g) {} };\nstatic Base* Alloc(Data*, Game& g) { return new Script(g); }\nint main()\n{\n    Data d = { 1 }; Game g = { 2 };\n    Base* b = Alloc(&d, g);\n    if (!b || static_cast<Script*>(b)->game != &g || sizeof(Script) != 0x44) { std::printf(\"00ee9450_TEST FAIL\\n\"); return 1; }\n    delete b;\n    std::printf(\"00ee9450_TEST PASS\\n\");\n    return 0;\n}\n",
+    "pass_pattern": "00ee9450_TEST PASS",
+    "leaf": "?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z"
+   }
+  ]
+ }
+}

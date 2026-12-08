@@ -1,0 +1,13 @@
+3a4,6
+> #ifdef FABLE_RETAIL_CGLOBAL_DEBUGCYCLETHROUGHSPEECHSCRIPT_ALLOC
+> class CScriptDataBase;
+> #endif
+8a12,19
+> #endif
+> #ifdef FABLE_RETAIL_CGLOBAL_DEBUGCYCLETHROUGHSPEECHSCRIPT_ALLOC
+>     // Add-only opt-in (agent BEH57, 2026-12-07, row 0x00EE9450 Alloc): the constructor in the class, as retail inlines it in Alloc
+>     // (needs FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE), and the factory. Ego_r + FableWin
+>     // ?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z;
+>     // ctor ??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z (FableWin; out-of-line copy 0x00EE90F0).
+>     CGlobal_DebugCycleThroughSpeechScript(CGameScriptInterfaceBase& game) : CLevelScriptNoMasterBase(game) {}
+>     static CScriptBase* FABLE_FASTCALL Alloc(CScriptDataBase*, CGameScriptInterfaceBase&);

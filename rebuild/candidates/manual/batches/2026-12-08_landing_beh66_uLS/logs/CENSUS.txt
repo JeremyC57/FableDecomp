@@ -1,0 +1,21 @@
+head_00da2490 defines 0 CLevelScriptNoMasterBase symbols
+head_00eea740 defines 0 CLevelScriptNoMasterBase symbols
+head_00eeae70 defines 0 CLevelScriptNoMasterBase symbols
+head_00eea3e0 defines 0 CLevelScriptNoMasterBase symbols
+head_00ee90a0 defines 0 CLevelScriptNoMasterBase symbols
+head_00eec750 defines 0 CLevelScriptNoMasterBase symbols
+head_00eebd70 defines 0 CLevelScriptNoMasterBase symbols
+head_00eecea0 defines 0 CLevelScriptNoMasterBase symbols
+== CENSUS_HEAD (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+head_00cdd310.obj : error LNK2005: "public: __thiscall CLevelScriptNoMasterBase::CLevelScriptNoMasterBase(class CGameScriptInterfaceBase &)" (??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00cdd2f0.obj
+head_00ee9480.obj : error LNK2005: "public: __thiscall NScript::CGlobal_DebugCycleThroughSpeechScript::CGlobal_DebugCycleThroughSpeechScript(class CGameScriptInterfaceBase &)" (??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00ee90f0.obj
+head_00ee9f00.obj : error LNK2005: "public: __thiscall CLevelScriptNoMasterBase::CLevelScriptNoMasterBase(class CGameScriptInterfaceBase &)" (??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00cdd2f0.obj
+head_00eeb730.obj : error LNK2005: "public: __thiscall CLevelScriptNoMasterBase::CLevelScriptNoMasterBase(class CGameScriptInterfaceBase &)" (??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00cdd2f0.obj
+head_00eed060.obj : error LNK2005: "public: __thiscall CLevelScriptNoMasterBase::CLevelScriptNoMasterBase(class CGameScriptInterfaceBase &)" (??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00cdd2f0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 100
+== CENSUS_POST_uLS_nDC (link.exe VC7.1 3077 /dll /noentry /nodefaultlib /force:unresolved; LNK2001 lines counted, not listed)
+head_00ee9480.obj : error LNK2005: "public: __thiscall NScript::CGlobal_DebugCycleThroughSpeechScript::CGlobal_DebugCycleThroughSpeechScript(class CGameScriptInterfaceBase &)" (??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00ee90f0.obj
+new_00ee9450.obj : error LNK2005: "public: __thiscall NScript::CGlobal_DebugCycleThroughSpeechScript::CGlobal_DebugCycleThroughSpeechScript(class CGameScriptInterfaceBase &)" (??0CGlobal_DebugCycleThroughSpeechScript@NScript@@QAE@AAVCGameScriptInterfaceBase@@@Z) already defined in head_00ee90f0.obj
+t.dll : fatal error LNK1169: one or more multiply defined symbols found
+LNK2001 unresolved: 108

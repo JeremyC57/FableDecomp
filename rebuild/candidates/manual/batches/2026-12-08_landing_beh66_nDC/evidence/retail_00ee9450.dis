@@ -1,0 +1,21 @@
+ee9450:	push   esi
+ee9451:	push   edi
+ee9452:	push   0x44
+ee9454:	mov    edi,edx
+ee9456:	call   0xbfea1a
+ee945b:	mov    esi,eax
+ee945d:	add    esp,0x4
+ee9460:	test   esi,esi
+ee9462:	je     0xee9479
+ee9464:	mov    ecx,esi
+ee9466:	call   0xcb8110
+ee946b:	mov    DWORD PTR [esi+0x40],edi
+ee946e:	pop    edi
+ee946f:	mov    DWORD PTR [esi],0x12f54b4
+ee9475:	mov    eax,esi
+ee9477:	pop    esi
+ee9478:	ret
+ee9479:	pop    edi
+ee947a:	xor    eax,eax
+ee947c:	pop    esi
+ee947d:	ret

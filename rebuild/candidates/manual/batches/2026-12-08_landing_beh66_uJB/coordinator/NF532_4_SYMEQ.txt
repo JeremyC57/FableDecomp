@@ -1,0 +1,19 @@
+# NF532-4 waiver check (coordinator, 2026-12-08): symeq.py over the landed objects (recompiled by vland --recheck-landed) and the landed reference objects 0x0073FC10 / 0x008D73E0
+## ??_GCAnimFilterBase@@UAEPAXI@Z
+2bac4ed7ec7e insns=11 008e3700.obj
+2bac4ed7ec7e insns=11 008e3720.obj
+nosym        insns=0 008d73e0.obj
+2bac4ed7ec7e insns=11 00739db0.obj
+2bac4ed7ec7e insns=11 0073fc10.obj
+## ??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+03ac7e9d4ed9 insns=11 008e3700.obj
+03ac7e9d4ed9 insns=11 008e3720.obj
+03ac7e9d4ed9 insns=11 008d73e0.obj
+nosym        insns=0 00739db0.obj
+nosym        insns=0 0073fc10.obj
+## ??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+40a98036f7d7 insns=7 008e3700.obj
+40a98036f7d7 insns=7 008e3720.obj
+nosym        insns=0 008d73e0.obj
+nosym        insns=0 00739db0.obj
+nosym        insns=0 0073fc10.obj

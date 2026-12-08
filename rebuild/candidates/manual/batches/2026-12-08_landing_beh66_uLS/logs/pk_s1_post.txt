@@ -1,0 +1,5 @@
+== 00cdd2f0
+# leaf ??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z  source_a=yes  
+EQ	EQ	00405c10	b	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	strong	32	-	n	n	?EmitLevelScriptNoMasterBaseConstructor@?A0x034e5279@@YAXPAXAAVCGameScriptInterfaceBase@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCLevelScriptNoMasterBase@@UAEPAXI@Z

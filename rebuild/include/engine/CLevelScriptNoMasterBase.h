@@ -12,7 +12,15 @@
 class CGameScriptInterfaceBase;
 class CLevelScriptNoMasterBase : public CScriptBase {
 public:
+#ifdef FABLE_RETAIL_CLEVELSCRIPTNOMASTERBASE_CTOR_INLINE
+    // Add-only opt-in (agents BEH57 / BEH66, 2026-12-07 / 08, R57-2; the CGlobal_ / CExpression_ script Allocs 0x00EE90A0 ..): the
+    // constructor in the class, as retail inlines it in each derived Alloc (CScriptBase::CScriptBase 0x00CB8110, Game +0x40, then the
+    // derived vtable; no call to the out-of-line copy). Its unreferenced out-of-line copy 0x00CDD2F0 is a pick-any COMDAT: that row emits
+    // it from this definition. Same signature ??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z (FableWin).
+    CLevelScriptNoMasterBase(CGameScriptInterfaceBase& game) : Game(&game) {}
+#else
     CLevelScriptNoMasterBase(CGameScriptInterfaceBase& game);
+#endif
 #ifdef FABLE_RETAIL_LEVEL_NOMASTER_ORIGINAL_REFERENCE_PASS29
     CGameScriptInterfaceBase& Game;
 #else

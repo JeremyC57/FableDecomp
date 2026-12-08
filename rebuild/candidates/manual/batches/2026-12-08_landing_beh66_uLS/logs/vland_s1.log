@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00cdd2f0   RELOCATION_MATCH PASS   CLevelScriptNoMasterBase
+
+WINS: 1
+  00cdd2f0 RELOCATION_MATCH CLevelScriptNoMasterBase::??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z

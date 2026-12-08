@@ -1,0 +1,3 @@
+OK   owner 008d7e60 members 008e3700 008e3720 implicit 008e3700 008e3720 (DEF ok) (objects: DEF checked)
+OK   owner 00900d9e members 00900dc2 implicit 00900dc2 (DEF ok) (objects: DEF checked)
+whole catalog with the thin rows applied (shadow): s units: 297 checked, 3 failed; worktree HEAD: 295 checked, 3 failed (the same 3 HEAD failures, none of them these units)

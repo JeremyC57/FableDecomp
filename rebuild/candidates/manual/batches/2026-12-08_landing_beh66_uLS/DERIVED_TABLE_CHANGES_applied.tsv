@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+add	?RegisterMain@CScriptBase@@MAEXXZ	00cbd4b0	00cdd2f0	HP26 slot witness: ??_7CLevelScriptNoMasterBase@@6B@ slot 1 emitted by landed row 00cdd2f0
+add	?Main@CScriptBase@@MAEXXZ	00cbd4c0	00cdd2f0	HP26 slot witness: ??_7CLevelScriptNoMasterBase@@6B@ slot 2 emitted by landed row 00cdd2f0
+add	?Init@CScriptBase@@MAEXXZ	00cbd4d0	00cdd2f0	HP26 slot witness: ??_7CLevelScriptNoMasterBase@@6B@ slot 3 emitted by landed row 00cdd2f0
+add	?OnPersist@CScriptBase@@UAEXAAVCPersistContext@@@Z	00cbd4e0	00cdd2f0	HP26 slot witness: ??_7CLevelScriptNoMasterBase@@6B@ slot 4 emitted by landed row 00cdd2f0
+add	?RegisterMain@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ	00ee9120	00ee9450	HP26 slot witness: ??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@ slot 1 emitted by landed row 00ee9450
+add	?Main@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ	00ee91e0	00ee9450	HP26 slot witness: ??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@ slot 2 emitted by landed row 00ee9450
+add	?Init@CGlobal_DebugCycleThroughSpeechScript@NScript@@UAEXXZ	00ee9110	00ee9450	HP26 slot witness: ??_7CGlobal_DebugCycleThroughSpeechScript@NScript@@6B@ slot 3 emitted by landed row 00ee9450

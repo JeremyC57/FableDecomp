@@ -1,0 +1,14 @@
+8e3720:	push   esi
+8e3721:	mov    esi,ecx
+8e3723:	lea    ecx,[esi+0x90]
+8e3729:	call   0xa01c10
+8e372e:	lea    ecx,[esi+0x88]
+8e3734:	call   0xa01c10
+8e3739:	lea    ecx,[esi+0x80]
+8e373f:	call   0xa01c10
+8e3744:	lea    ecx,[esi+0x74]
+8e3747:	call   0x99eae0
+8e374c:	mov    DWORD PTR [esi+0x70],0x122ffcc
+8e3753:	mov    ecx,esi
+8e3755:	pop    esi
+8e3756:	jmp    0x73d860

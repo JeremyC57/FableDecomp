@@ -9785,7 +9785,7 @@ address	symbol	status	leaf_given
 00739cf0	?GetClassTypeName@CTCCombat@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCCombat@@UBE?AVCCharString@@XZ
 00739d20	?ScalarDeletingDestructor@CTCCombat@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00739d80	?Clone@CCreatureAction_BlockBroken@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
-00739db0	??1CAnimFilterNamed_00739db0@@QAE@XZ	RELOCATION_MATCH	??1CAnimFilterNamed_00739db0@
+00739db0	??1CAnimFilterOfGroup@@UAE@XZ	RELOCATION_MATCH	??1CAnimFilterOfGroup@@UAE@XZ
 00739df0	??1CAnimFilterOf3Groups@@UAE@XZ	RELOCATION_MATCH	??1CAnimFilterOf3Groups
 00739e40	?AnimUpdate@CModeBase@CTCCreatureModeManager@@UAEXAAVCAnimateThing@@@Z	MATCH	?AnimUpdate@CModeBase@CTCCreatureModeManager@@UAEXAAVCAnimateThing@@@Z
 0073a0a0	?CModeCarryingWeaponStand_Alloc@@YIPAUCModeCarryingWeaponStand@@PAVCThing@@@Z	RELOCATION_MATCH	Alloc
@@ -15206,7 +15206,7 @@ address	symbol	status	leaf_given
 008e3610	?CModeCarryingWeaponStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008e3660	?CModeCreatureIsProjectile_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008e36b0	?CModeRockTrollVulnerable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-008e3700	?CModeJackOfBladesFlash_scalar_deleting_destructor@@YIPAXPAUCModeJackOfBladesFlash@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+008e3700	??_GCModeJackOfBladesFlash@NCreatureMode@@UAEPAXI@Z	RELOCATION_MATCH	??_GCModeJackOfBladesFlash@NCreatureMode@@UAEPAXI@Z
 008e37a0	?CModeScorpionKingTailPlunge_scalar_deleting_destructor@@YIPAXPAUCModeScorpionKingTailPlunge@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008e3820	?CModeScorpionKingExhausted_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008e3890	?erase@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@QAEPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV345@@Z	RELOCATION_MATCH	?erase@?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@QAEPAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@PAV345@@Z
@@ -15841,7 +15841,7 @@ address	symbol	status	leaf_given
 00900d3d	?GetStateGroupType@CAIStateGroup_HoverAttackArea@@UBE?AW4EAIStateGroupType@@XZ	MATCH	?GetStateGroupType@CAIStateGroup_HoverAttackArea@@UBE?AW4EAIStateGroupType@@XZ
 00900d75	?IsCombatStateGroup@CAIStateGroup_HoverHornetQueenTakeDamage@@UBE_NXZ	MATCH	?IsCombatStateGroup@CAIStateGroup_HoverHornetQueenTakeDamage@@UBE_NXZ
 00900d78	?GetStateGroupType@CAIStateGroup_HoverHornetQueenTakeDamage@@UBE?AW4EAIStateGroupType@@XZ	MATCH	?GetStateGroupType@CAIStateGroup_HoverHornetQueenTakeDamage@@UBE?AW4EAIStateGroupType@@XZ
-00900dc2	?CAIStateGroup_MinionLeaveRegion_ScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00900dc2	??_GCAIStateGroup_MinionLeaveRegion@@UAEPAXI@Z	RELOCATION_MATCH	??_GCAIStateGroup_MinionLeaveRegion@@UAEPAXI@Z
 00900e02	??_GCAIStateGroup_MinionMotherConsoleChild@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00900e46	?CAIStateGroup_CreatureRangedCombat2_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 00900e90	??_GCAIStateGroup_CreatureRangedCombatUseWillShield@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -29496,3 +29496,6 @@ address	symbol	status	leaf_given
 008c0c00	?FinishAction@CCreatureAction_JackFlash@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_JackFlash@@UAEXXZ
 0073a2e0	?Alloc@CModeJackOfBladesFlash@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	RELOCATION_MATCH	?Alloc@CModeJackOfBladesFlash@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
 00900d9e	?Alloc@CAIStateGroup_MinionLeaveRegion@@SIPAVCAIStateGroupBase@@XZ	RELOCATION_MATCH	?Alloc@CAIStateGroup_MinionLeaveRegion@@SIPAVCAIStateGroupBase@@XZ
+00cdd2f0	??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	??0CLevelScriptNoMasterBase@@QAE@AAVCGameScriptInterfaceBase@@@Z
+008e3720	??1CModeJackOfBladesFlash@NCreatureMode@@UAE@XZ	RELOCATION_MATCH	??1CModeJackOfBladesFlash@NCreatureMode@@UAE@XZ
+00ee9450	?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	RELOCATION_MATCH	?Alloc@CGlobal_DebugCycleThroughSpeechScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z

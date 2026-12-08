@@ -1,0 +1,9 @@
+ee90f0:	push   esi
+ee90f1:	mov    esi,ecx
+ee90f3:	call   0xcb8110
+ee90f8:	mov    eax,DWORD PTR [esp+0x8]
+ee90fc:	mov    DWORD PTR [esi+0x40],eax
+ee90ff:	mov    DWORD PTR [esi],0x12f54b4
+ee9105:	mov    eax,esi
+ee9107:	pop    esi
+ee9108:	ret    0x4
