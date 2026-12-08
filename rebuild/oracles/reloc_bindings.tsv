@@ -8219,7 +8219,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ?g_ThreadedFileManager@@3VCThreadedFileManager@@A	013bc870	0098f350
 ??4SList_00a37940@@QAEAAU0@ABU0@@Z	00a37940	00a37a80
 ??4CElementC_00515320@@QAEAAU0@ABU0@@Z	00515320	00a74d90
-??4STree_00ad3720@@QAEAAU0@ABU0@@Z	00ad3720	00ad6360
 ??0CByteVector@@QAE@ABU0@@Z	00d34f00	00d34ec0
 ??_7CDefWithByteVector@@6B@	012ccc50	00d34ec0
 ?_Push_heap@FableHeap_004c2c70@@YIXPAUCMeshInfo@1@JJU21@UCSortPrimaryMeshesFirst@1@@Z	004c1f80	004c2c70
@@ -10329,7 +10328,6 @@ _ImmAssociateContext@8	00cb5564	00cb5130
 ??4?$CVector@U?$CKeyValuePair@KVCTextureMorph@CRandomAppearanceMorph@@@@@@QAEAAV0@ABV0@@Z	006741e0	0086d980
 ??4?$CList@PAVCClass@@@@QAEAAV0@ABV0@@Z	00a37940	00a37be0
 ??$__unguarded_linear_insert@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@U10@V?$CCompareString@VC3DDummyObject@@@@@Z	00a6f070	00a6f910
-??4?$_Rb_tree@KKU?$less@K@std@@@std@@QAEAAV01@ABV01@@Z	00ad3720	00ad6b50
 ?PlayPhysical@CSoundEvent@@QAEXPAUCSoundEventManager@@PAUCSoundChannel@@PAUCPhysicalPlayer@@@Z	00c20a20	00c21750
 ?StopWaitingForPhysicalPlayer@CSoundEvent@@QAEPAUCSoundChannel@@PAUCSoundEventManager@@@Z	00c209c0	00c21750
 ??_7?$CPredicate_And@VCIsThingAlive@NScript@@VCIsVariableFalse@2@@NScript@@6B@	012ea430	00e7e020
@@ -42210,3 +42208,4 @@ __GUID_00000000_0000_0000_0000_000000000000	012b8ff4	00c5e4e0
 ??4?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@QAEAAV01@ABV01@@Z	00512ce0	00517060
 ?_M_copy@?$_Rb_tree@JJU?$_Identity@J@std@@U?$less@J@2@V?$allocator@J@2@@std@@AAEPAU?$_Rb_tree_node@J@2@PAU32@0@Z	005114f0	00512ce0
 ??$__destroy_aux@PAV?$set@KU?$less@K@std@@V?$allocator@K@2@@std@@@std@@YIXPAV?$set@KU?$less@K@std@@V?$allocator@K@2@@0@0ABU__false_type@0@@Z	00ae76e0	00ae2e20
+??4?$_Rb_tree@KKU?$_Identity@K@std@@U?$less@K@2@V?$allocator@K@2@@std@@QAEAAV01@ABV01@@Z	00ad3720	00ad6b50

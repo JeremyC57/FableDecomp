@@ -282251,14 +282251,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00ad6360'
-        Module = '_global'
+        Module = 'std'
         Source = '00/ad/global_CopyBackwardSFlaggedTreePair1C00ad6360_00ad6360.cpp'
         TestSource = '00/ad/global_CopyBackwardSFlaggedTreePair1C00ad6360_00ad6360_test.cpp'
         PassPattern = '00ad6360_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00ad6ff0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/ad/global_CopySFlaggedTreePair1C00ad6ff0_00ad6ff0.cpp'
         TestSource = '00/ad/global_CopySFlaggedTreePair1C00ad6ff0_00ad6ff0_test.cpp'
         PassPattern = '00ad6ff0_TEST PASS'

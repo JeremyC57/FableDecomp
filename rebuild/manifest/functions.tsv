@@ -39819,7 +39819,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ad6140	operator=	std::_Rb_tree<unsigned long, std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>, std::_Select1st<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>	unknown	undefined	0		0	yes	accepted									
 00ad62b0	_Construct	std	__fastcall	void	3	allocator<QuadricOptimiserInternals::CUniqueVertex> *,CUniqueVertex *,CUniqueVertex *	1	yes	accepted									
 00ad62e0	__uninitialized_fill_n	std	__thiscall	char *	4	vector<char,std::allocator<char>_> *,char *,uint,char *	1	yes	accepted									
-00ad6360	CopyBackward_SFlaggedTreePair1C_00ad6360	_global	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00ad6360	__copy_backward<QuadricOptimiserInternals::CUniqueVertex*,QuadricOptimiserInternals::CUniqueVertex*,int>	std	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00ad6420	operator[]	std::map<unsigned long,float>	unknown	undefined	0		0	yes	accepted									
 00ad64c0	operator[]	std::map<unsigned long, QuadricOptimiserInternals::CContractionReference, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, QuadricOptimiserInternals::CContractionReference>>>	unknown	undefined	0		0	yes	accepted									
 00ad6560	RbTree_Clear_00ad6560	_global	__thiscall	void	1	CTCCarryable *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ad\CTCCarryable_OnKill_00ad6560.cpp
@@ -39837,7 +39837,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00ad6bc0	__set_union<std::_Rb_tree_iterator<unsigned long, std::_Const_traits<unsigned long>>, std::_Rb_tree_iterator<unsigned long, std::_Const_traits<unsigned long>>, std::insert_iterator<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>>, std::less<unsigned long>>	std	unknown	undefined	0		0	yes	accepted									
 00ad6d70	__set_symmetric_difference<std::_Rb_tree_iterator<unsigned long, std::_Const_traits<unsigned long>>, std::_Rb_tree_iterator<unsigned long, std::_Const_traits<unsigned long>>, std::insert_iterator<std::set<unsigned long, std::less<unsigned long>, std::allocator<unsigned long>>>, std::less<unsigned long>>	std	unknown	undefined	0		0	yes	accepted									
 00ad6f10	__introsort_loop	std	unknown	undefined	0		0	yes	accepted									
-00ad6ff0	Copy_SFlaggedTreePair1C_00ad6ff0	_global	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
+00ad6ff0	__copy<QuadricOptimiserInternals::CUniqueVertex*,QuadricOptimiserInternals::CUniqueVertex*,int>	std	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00ad7050	operator=	QuadricOptimiserInternals::COptimisedVertex	__thiscall	undefined	2	COptimisedVertex *,COptimisedVertex *	0	yes	accepted									
 00ad7120	__copy_backward<QuadricOptimiserInternals::COptimisedVertex*,QuadricOptimiserInternals::COptimisedVertex*,int>	std	__fastcall	CSeaBodyDesc *	4	CSeaBodyDesc *,CSeaBodyDesc *,CSeaBodyDesc *,_Nonscalar_ptr_iterator_tag	1	yes	accepted									
 00ad71b0	Kill	QuadricOptimiserInternals::COptimisedVertex	unknown	undefined	0		0	yes	accepted									
