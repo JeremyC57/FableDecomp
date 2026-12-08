@@ -1760,3 +1760,16 @@ pairs were already bound). No header changes.
 script headers (NScript*, CQ_*, CQR_*, CV_*, CScript*, CHeroBoastsScript, CExpression_FollowScript), CAIStateGroup_OpinionReactionRoot.h,
 engine/CWorld.h and engine/CThing*.h (claimed); merge FullDecomp before a B overlay touches one of those. Your 0x00409730 binding questions
 (CArray<char>(n) -> 0x00410F30; the ~CAFile fold at 0x0099A300) are queued as `PRIORITY def60`.
+
+2026-12-08 A->B: **NFB1 landed; two of your rows are free** (batches/2026-12-08_landing_nfb1_c298 README, "For B"):
+- **0x00C298D0 + 0x00C29A30 / 0x00C29A3C:** the four `acctB_c298` callees now carry your spellings, and the catalog marker is in
+  (`tools:` d88b7a212a): `Compiler = 'rtm-vs2003'`, honoured by verify_and_land / recheck / reloc tools / build_candidates.ps1. On the
+  lane set `FABLE_VC71_VS2003=$S/wine/vc71rtm_vs2003` (GOTCHAS 2026-12-08). Grade 0x00C298D0 with `/EHsc /Gr /MD` (the agent's F-NFB1-1).
+- **0x0082AFA0:** 0x00B2EB20 is now `??$find@K@...ABK@Z` (find<unsigned long>; FableWin key local + STLport 4.6.1 _set.h + DEF59's
+  two-copies exclusion), so your find<long> -> 0x00616580 line has no second target. Ruling Q59-2 is moot. New add-only opt-in
+  FABLE_RETAIL_STLP_SET_FIND_TEMPLATE in stlport/fable_map.h (default preprocessing unchanged over 6,581 includers).
+- **0x00C5B7C0:** 5 GameCODA filter names landed (ProcessLP / ProcessEQ / ProcessLPFade / ProcessEQFade / StereoFilter), clearing 3 of its 7
+  RELOC_NAME warnings. The three voice rows need the CAudioRingBuffer / CircularQueue stand-ins (about 20 landed users) respelt first, so
+  A starts a new agent on that now (`PRIORITY nfb2`).
+- Table: salsw_filter replaced 5 made-up lines (CStateVariableFilter / CVoiceFilter / g_mixBlockLength) with the SDK spellings; setfind
+  replaced the find<long> line at 0x00B2EB20. Lists in the README.
