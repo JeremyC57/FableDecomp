@@ -1851,9 +1851,21 @@ template<class _InputIterator,class _Distance> inline void advance(_InputIterato
 template<class _InputIterator> inline ptrdiff_t __distance(const _InputIterator& first,const _InputIterator& last,const input_iterator_tag&) {
     ptrdiff_t n=0; _InputIterator it(first); while(it!=last) { ++it; ++n; } return n;
 }
+#ifdef FABLE_RETAIL_STLP_DISTANCE_CATEGORY_DISPATCH
+// Add-only nested opt-in (B12B run 7, row 0x00775350 CTCShop::UpdateStock): STLport 4.6 _iterator_base.h distance() as STLport spells it,
+// dispatched on the iterator's category (_STLP_ITERATOR_CATEGORY = iterator_traits<_InputIterator>::iterator_category() under partial
+// specialisation), so a long* range takes the random-access __distance (`last - first`; the PASS22 body in stlport/fable_algorithm.h)
+// and a tree / list iterator the input loop above. Retail's binary_search in UpdateStock computes the length as `sub ; sar eax,2`
+// (0x0077572B..0x0077572F), not a counting loop. Needs FABLE_RETAIL_STLP_FIND_IF_INPUT (the primary iterator_traits) and, for a tree
+// iterator, FABLE_RETAIL_STLP_TREE_ITERATOR_TRAITS.
+template<class _InputIterator> inline ptrdiff_t distance(const _InputIterator& first,const _InputIterator& last) {
+    return __distance(first,last,typename iterator_traits<_InputIterator>::iterator_category());
+}
+#else
 template<class _InputIterator> inline ptrdiff_t distance(const _InputIterator& first,const _InputIterator& last) {
     return __distance(first,last,input_iterator_tag());
 }
+#endif
 #endif
 #if defined(FABLE_RETAIL_STLP_DISTANCE_INPUT_NOINLINE) && !defined(FABLE_RETAIL_STLP_LIST_SIZE_DISTANCE)
 // NF82 opt-in (row 0x004BB270, set<CCharString>'s _Rb_tree::erase(const key_type&)): the same STLport 4.6 _iterator_base.h distance() /
@@ -2647,6 +2659,33 @@ void __fastcall random_shuffle(_RandomAccessIter,_RandomAccessIter,_RandomNumber
 // Per-TU opt-in (wf4, row 0x008F10B0 CTCTavernGameCardBase::ShuffleCards): STLport 4.6 _algo.h two-argument random_shuffle, declared
 // only; retail calls the CCard** instantiation out of line as __fastcall (first ecx, last edx; 0x007D7860, landed with /Gr).
 template<class _RandomAccessIter> void __fastcall random_shuffle(_RandomAccessIter,_RandomAccessIter);
+#endif
+#ifdef FABLE_RETAIL_STLP_SORT2_FASTCALL
+// Add-only opt-in (B12B run 6, row 0x00775350 CTCShop::UpdateStock): STLport 4.6 _algo.h two-argument sort(first, last), the
+// FABLE_RETAIL_STLP_SORT2 declaration spelled __fastcall for a TU that is not /Gr: retail calls sort<long*> 0x00778540 (landed
+// ??$sort@PAJ@std@@YIXPAJ0@Z, first in ecx, last in edx) at 0x0077570D. A declaration only.
+template<class _RandomAccessIter> void __fastcall sort(_RandomAccessIter,_RandomAccessIter);
+#endif
+#if defined(FABLE_RETAIL_STLP_RANDOM_SHUFFLE_2ARG) && defined(FABLE_RETAIL_STLP_RANDOM_SHUFFLE_2ARG_BODY)
+// Add-only opt-in (B12B run 6, row 0x00775350 CTCShop::UpdateStock): the body of the two-argument random_shuffle declared above,
+// STLport 4.6 _algo.c (`if (first == last) return; for (i = first + 1; i != last; ++i) iter_swap(i, first + __random_number((i -
+// first) + 1));`, __random_number = `rand() % n`, _algobase.h __iter_swap through a value_type temporary): the text of the landed
+// out-of-line random_shuffle<long*> 0x00777080. Visible so VC7.1 can expand it per call site: retail expands it in UpdateStock (rand
+// at 0x00775A40) while the same TU's GetSaleItemsToPlace 0x00773EE0 calls 0x00777080.
+template<class _Distance> inline _Distance __random_number(_Distance __n) { return rand() % __n; }
+template<class _ForwardIter1,class _ForwardIter2,class _Tp> inline void __iter_swap(_ForwardIter1 __a,_ForwardIter2 __b,_Tp*) {
+    _Tp __tmp=*__a; *__a=*__b; *__b=__tmp;
+}
+#ifndef FABLE_RETAIL_STLP_SORT_INTERNALS
+template<class _ForwardIter1,class _ForwardIter2> inline void iter_swap(_ForwardIter1 __a,_ForwardIter2 __b) {
+    __iter_swap(__a,__b,(typename iterator_traits<_ForwardIter1>::value_type*)0);
+}
+#endif
+template<class _RandomAccessIter> void __fastcall random_shuffle(_RandomAccessIter __first,_RandomAccessIter __last) {
+    if(__first==__last) return;
+    for(_RandomAccessIter __i=__first+1;__i!=__last;++__i)
+        iter_swap(__i,__first+__random_number((__i-__first)+1));
+}
 #endif
 #ifdef FABLE_RETAIL_STLP_MEM_FUN
 // Per-TU opt-in (chunk 729): STLport 4.6 _function_base.h const_mem_fun_ref_t / mem_fun_ref (Ego_r.pdb

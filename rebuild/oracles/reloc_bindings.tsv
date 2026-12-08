@@ -42061,3 +42061,5 @@ _fprintf	00bfedf4	00a15890
 ??0CFaction@@QAE@ABVCCharString@@@Z	006ba3b0	006b97e0
 ?DeleteData@?$CCountedPointer@VCFaction@@@@SIXPAX@Z	006baa70	006b97e0
 ??$GetDef@VCFactionDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCFactionDef@@@@@Z	006b9d90	007713c0
+??$sort@PAJ@std@@YIXPAJ0@Z	00778540	00775350
+?Drift@@YIMMMM@Z	007720d0	00775350

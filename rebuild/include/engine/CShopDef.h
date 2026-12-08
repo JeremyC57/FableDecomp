@@ -11,7 +11,15 @@ public:
  virtual void Copy(const CDefClassBase*);
  virtual unsigned long GetSizeofClass();
  static CDefClassBase* FABLE_FASTCALL Alloc();
+#ifdef FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE
+ // Add-only opt-in (B12B run 7, row 0x00775350 CTCShop::UpdateStock): FableWin.pdb ?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ
+ // with its body in the class (as the landed GetSubDef<CShopDef> owner 0x005130A0 models it): retail's GetSubDef<CShopDef> 0x005130A0
+ // builds the name in place (push -1 ; push 'CShopDef' ; call CCharString ctor 0x0099EBF0 at 0x005130A4..0x005130B0), so the
+ // shared GetSubDef body's pick-any copy in a CTCShop TU equals retail only with the body visible.
+ static CCharString FABLE_FASTCALL StatGetTypeName(){return CCharString("CShopDef",-1);}
+#else
  static CCharString FABLE_FASTCALL StatGetTypeName();
+#endif
  unsigned long Name;
  unsigned long InitialHawkingPhrase;
  unsigned long ReplyToRequestPhrase;
@@ -56,6 +64,6 @@ public:
  virtual ~CShopDef();
  CShopDef& operator=(const CShopDef&);
 };
-FABLE_STATIC_ASSERT(sizeof(CShopDef)==0xd0);
-FABLE_STATIC_ASSERT(offsetof(CShopDef,IsStockDisplayPermanent)==0x98);
+FABLE_STATIC_ASSERT_AT(59, sizeof(CShopDef)==0xd0);
+FABLE_STATIC_ASSERT_AT(60, offsetof(CShopDef,IsStockDisplayPermanent)==0x98);
 #endif

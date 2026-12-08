@@ -1850,3 +1850,7 @@ first (your 0x006B97E0's RELOC_NAME), then 0x007720D0 -> Drift, the two names on
 (respelt to your descriptive ?SetTarget@CRampedParam@@QAEXMMM@Z, with its descriptive_names line). It does not touch 0x006B97E0, 0x00775350 or
 0x00C0B570. The pick-any copies holding 0x006B97E0 (0x006B9D90's null test in your GETDEF_GLOBAL_INLINE overlay, 0x006BAA90's cdecl helpers)
 stay yours unless you ask here.
+2026-12-08 B: landed 0x00775350 CTCShop::UpdateStock (batches/2026-12-08_landing_acctB_b12b8): add-only opt-ins in stlport/fable_containers.h,
+stlport/fable_algorithm.h, engine/CShopItem.h and engine/CShopDef.h. Its Drift is a `static` same-source copy of the landed 0x007720D0
+(MoveTowards, queued respell to ?Drift@@YIMMMM@Z). NAME_FIXES_QUEUE gains 0x0048E0A2: CSubtitleRenderer::DrawBox (FableWin + Ego_r); the
+landed caller 0x00643EB2 binds it as a made-up free DrawBox over a local CRetailHandleVector.
