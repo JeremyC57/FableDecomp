@@ -16316,7 +16316,7 @@ address	symbol	status	leaf_given
 0091e480	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ	RELOCATION_MATCH	?IsRunnableLeaf@CAIStateGroup_HoverAttackUnlessTargetIsFleeing@@MAE_NXZ
 0091e4a0	?IsRunnable@CAIStateGroup_MinionLeaveRegion@@MAE_NXZ	MATCH	?IsRunnable@CAIStateGroup_MinionLeaveRegion@@MAE_NXZ
 0091e4b0	?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ
-0091e660	??$GetAllThings@VCThing@@U?$CResultVector@PAVCThing@@@@UCThingFilter_HasEitherTC@@@CThingSearchToolsMethods@@QAEXABUCThingFilter_HasEitherTC@@AAU?$CResultVector@PAVCThing@@@@@Z	RELOCATION_MATCH	GetAllThings
+0091e660	??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsRegionNode@?A0xa68af73e@@@CThingSearchTools@@QBEXABVCThingFilter_IsRegionNode@?A0xa68af73e@@AAV?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@@Z	RELOCATION_MATCH	??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsRegionNode@?A0x
 0091e700	?IsRunnable@CAIStateGroup_MinionMotherConsoleChild@@UAE_NXZ	RELOCATION_MATCH	IsRunnable
 0091e750	?Update@CAIStateGroup_MinionMotherConsoleChild@@UAEXXZ	RELOCATION_MATCH	?Update@CAIStateGroup_MinionMotherConsoleChild@@UAEXXZ
 0091e970	?InitStateGroup@CAIStateGroup_CreatureRangedCombat2_Methods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	MATCH	InitStateGroup

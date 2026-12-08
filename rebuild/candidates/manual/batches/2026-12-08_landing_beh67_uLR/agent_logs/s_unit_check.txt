@@ -1,0 +1,7 @@
+FAIL owner 0091e4b0 00/91/CAIStateGroupMinionLeaveRegion_Update_0091e4b0.cpp members 0091e660 implicit 0091e660 (DEF ok) (objects: DEF checked) :: 0091e660 leaf not defined in the unit object
+s units: 298 checked, 4 failed, 2 unchecked (inline members, no --objdir), 485 implicit members (0 verified)
+FAIL owner 008feb97 00/8f/CAIStateGroupGoToBed_scalardeletingdestructor_008feb97
+FAIL owner 008ff271 00/8f/CAIStateGroupMinionSitOnSeatBase_scalardeletingdestruc
+FAIL owner 0091e4b0 00/91/CAIStateGroupMinionLeaveRegion_Update_0091e4b0.cpp mem
+FAIL owner 00981410 00/98/CAIStateGroupBase_AIActionInteractWith_00981410.cpp me
+NORMALISED (?A0x hash stripped, EXTRA_RULES l.451): 0091e660 leaf DEF ok

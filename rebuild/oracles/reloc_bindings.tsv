@@ -33693,7 +33693,6 @@ _time	00bfed22	008405f0
 ?NewCreatureInteraction@CThingCreatureBase@@QAEXW4ECreatureInteractionType@@@Z	00662970	0091a9b0
 ?RemoveFromCreatureInteraction@CThingCreatureBase@@QAEXXZ	006629b0	0091a9b0
 ?AIAction_DoNothing@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ	0097e200	0091e4b0
-?GetAllRegionNodes@CThingSearchToolsMethods@@QAEXABUCThingFilter_IsRegionNode@@PAUThingVector@@@Z	0091e660	0091e4b0
 ?Drink@CAIStateGroup_BanditSitRoundCampfire@@AAE_NXZ	0093a8c0	0093ad70
 ?Eat@CAIStateGroup_BanditSitRoundCampfire@@AAE_NXZ	0093a5c0	0093ad70
 ?Idle@CAIStateGroup_BanditSitRoundCampfire@@AAE_NXZ	0093a540	0093ad70

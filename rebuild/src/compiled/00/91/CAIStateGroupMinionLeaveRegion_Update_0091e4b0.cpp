@@ -11,14 +11,29 @@
 //   engine/CThingAICreature.h. Byte-EQ 273 with no forceinline (BEH59's draft kept a one-register DIFF).
 // Name fix: the last call is the physics component's slot 31 = CTCPhysicsBase::ResetPosition (CTCPhysicsStandard vftable 0x01265F84: slot 30 SetPosition
 //   0x006B0C10, slot 31 ResetPosition 0x006B01D0; `call [reg+7Ch]`); HEAD's stand-in called it SetPosition. Virtual call: no relocation.
-// Kept from HEAD (same relocation spellings): the GetAllRegionNodes / ThingVector / CThingFilter_IsRegionNode / brain-slot views and GFROR13.
-// Debt (R59-1 form): ExitPosition() reads the header's three ExitPoint floats (+0x14) as the Ego_r C3DVector member ExitPoint (DEBT.tsv).
+// Port (agent BEH67, run uLR): the region-node search is the real template call World.GetThingSearchTools().GetAllThings<const CThing>
+//   (CThingFilter_IsRegionNode(false), nodes) on a std::vector<const CThing*>, through engine/CThingSearchTools.h's ALLTHINGSBODY + _EGOD
+//   body, with the filter in this TU's anonymous namespace as both PDBs spell it (Ego_r 0x00941F10 / FableWin 0x02C14DA0
+//   ??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@...@VCThingFilter_IsRegionNode@?A0x70b12cb6@@@CThingSearchTools@@QBEX...;
+//   ??0 / ??R CThingFilter_IsRegionNode@?A0x70b12cb6@@ FableWin 0x02C14D80 / 0x02C14F00). This TU emits that instance (retail 0x0091E660,
+//   the thin row on this one). The filter body (an Exit flag picking TCI_REGION_EXIT or TCI_REGION_ENTRANCE) is the shape retail's
+//   147-byte instance takes (FableWin type record 0x5FC76: public ctor and operator(), private bool Exit at +0; the body is descriptive). The vector frees its storage at scope end
+//   (`test ebx,ebx ; je ; push ebx ; call free` at 0x0091E5AC). The ExitPoint debt is paid: the header's
+//   FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT spells the Ego_r C3DVector member (was a cast of the three floats).
+// Kept from HEAD (same relocation spellings): the brain-slot view and GFROR13.
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEALACTIONS
 #define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
 #define FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_VIRTUAL_MODEL
+#define FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY_EGOD
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
@@ -41,35 +56,45 @@ class CWorld;
 #include "engine/CAIBrain.h"
 #include "engine/CWorld.h"
 #include "engine/CThingSearchTools.h"
-#include <stdlib.h>
 struct CBrainVirtual { virtual void v0(); virtual void v1(); virtual bool SuspendSuspendableProcess(); };
-struct ThingVector { CThing** first; CThing** last; CThing** capacity; ThingVector():first(0),last(0),capacity(0){}  };
-struct CThingFilter_IsRegionNode { bool Exit; CThingFilter_IsRegionNode(bool exit):Exit(exit){} };
-struct CThingSearchToolsMethods : CThingSearchTools { void GetAllRegionNodes(const CThingFilter_IsRegionNode&,ThingVector*); };
 long __fastcall GFROR13(unsigned long);
+namespace {
+class CThingFilter_IsRegionNode {
+public:
+    CThingFilter_IsRegionNode(bool exit) : Exit(exit) {}
+    bool operator()(const CThing& thing) const
+    {
+        if (Exit) {
+            if (thing.HasTC(TCI_REGION_EXIT))
+                return true;
+        }
+        else if (thing.HasTC(TCI_REGION_ENTRANCE))
+            return true;
+        return false;
+    }
+private:
+    bool Exit;
+};
+}
 struct CMinionLeaveRegionView : CAIStateGroup_MinionLeaveRegion {
  CAIBrain* Brain() { return PBrain; }
- C3DVector& ExitPosition() { return *(C3DVector*)&ExitPoint_X; }
- void GetNodes(const CThingFilter_IsRegionNode& filter,ThingVector* nodes) { CWorld* world=&GetWorld(); ((CThingSearchToolsMethods*)world->PThingSearchTools_ptr)->GetAllRegionNodes(filter,nodes); }
 };
 void CAIStateGroup_MinionLeaveRegion::Update() {
  CMinionLeaveRegionView* v=(CMinionLeaveRegionView*)this;
  bool reached;
- if(AIAction_MoveToPos(ACTION_REPEAT_UNTIL_FINISHED,v->ExitPosition(),reached,AI_MOVEMENT_WALKING,true,true,0,true,0.0f)!=2) { Terminate(); return; }
+ if(AIAction_MoveToPos(ACTION_REPEAT_UNTIL_FINISHED,ExitPoint,reached,AI_MOVEMENT_WALKING,true,true,0,true,0.0f)!=2) { Terminate(); return; }
  v->Brain()->Creature->SetInLimbo(true);
  ((CBrainVirtual*)v->Brain())->SuspendSuspendableProcess();
  while(AIAction_DoNothing()==4) {}
  v->Brain()->Creature->SetInLimbo(false);
- ThingVector nodes;
- v->GetNodes(CThingFilter_IsRegionNode(false),&nodes);
- unsigned long count=nodes.last-nodes.first;
- CThing** first=nodes.first;
+ std::vector<const CThing*> nodes;
+ GetWorld().GetThingSearchTools().GetAllThings<const CThing>(CThingFilter_IsRegionNode(false),nodes);
+ unsigned long count=nodes.size();
  unsigned long* seed=GetPWorldSeed();
  *seed=*seed*0x24a1+0x24df;
  *seed=GFROR13(*seed);
  unsigned long index=count?*seed%count:0;
- CThing* chosen=first[index];
+ const CThing* chosen=nodes[index];
  v->Brain()->Creature->GetPhysicsTC()->ResetPosition(chosen->GetPos());
  Terminate();
- if(first) free(first);
 }

@@ -1,0 +1,15 @@
+2 ACCEPT of 2
+0091e4b0	EQ=9	NEQ=0	NOADDR=45
+0091e660	EQ=9	NEQ=0	NOADDR=45
+GATE2 (VTG_EXTRA) OK: 2/2
+GATE2 OK: 2/2
+  ??  ??$GetAllThings@$$CBVCThing@@V?$vector@PBVCThing@@V?$allocator@PBVCThing@@@std@@@std@@VCThingFilter_IsRegionNode@?A0x6dfc5586@@@CThingSearchTools@@QBEXABVCThingFilt
+  ??  _free pdb=NONE 00bfea14:landed
+XCHECK 0091e4b0.obj 2 to review
+XCHECK 0091e660.obj OK
+multi-target before 21 after 21 new []
+address	old	new
+0091e660	split_unknown	agree_pdb
+STOPPED at pre: see /tmp/claude-0/-home-user-FableDecomp/40effb6c-294b-5111-9a88-ca0c32f095ec/scratchpad/w23/agentBEH67/
+0091e4b0 witnessed 2 missing 0
+0091e660 witnessed 0 missing 0

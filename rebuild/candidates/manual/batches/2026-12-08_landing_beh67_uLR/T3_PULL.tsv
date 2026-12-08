@@ -1,0 +1,3 @@
+source	address	unit	reason
+nf322	0x0091E4B0	port	0091e4b0 skipped-port ?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ mvrow KEEP_ALIAS: CAIStateGroup_MinionLeaveRegion_Adapter alias with 7 members (body port)
+nF325	0x0091E4B0	port	0091e4b0 skipped-port ?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ NF325 order 9 (carry-over, untouched): a body / callee / other-class port that NF322 rulings Q1-Q3 do not cover; NF322 reason: mvrow KEEP_ALIAS: CAIStat

@@ -27,15 +27,25 @@ protected:
     virtual bool IsRunnable();                                            // slot 11 0x0091E4A0 ?IsRunnable@CAIStateGroup_MinionLeaveRegion@@MAE_NXZ
     virtual void Update();                                                // slot 12 0x0091E4B0 ?Update@CAIStateGroup_MinionLeaveRegion@@MAEXXZ
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT
+    // Nested opt-in (agent BEH67, run uLR, row 0x0091E4B0): the Ego_r member as declared, C3DVector ExitPoint at +0x14 (struct_layouts_egor.tsv).
+    // Needs engine/C3DVector.h (FABLE_RETAIL_C3DVECTOR) included first. Same offsets and size; the default path keeps the three floats.
+    C3DVector     ExitPoint;                                 // +0x14
+#else
     float         ExitPoint_X;                               // +0x14 C3DVector::X
     float         ExitPoint_Y;                               // +0x18 C3DVector::Y
     float         ExitPoint_Z;                               // +0x1c C3DVector::Z
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CAIStateGroup_MinionLeaveRegion) == 0x20);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionLeaveRegion, ExitPoint_X) == 0x14);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionLeaveRegion, ExitPoint_Y) == 0x18);
-FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionLeaveRegion, ExitPoint_Z) == 0x1c);
+FABLE_STATIC_ASSERT_AT(35, sizeof(CAIStateGroup_MinionLeaveRegion) == 0x20);
+#ifdef FABLE_RETAIL_CAISTATEGROUP_MINIONLEAVEREGION_EXITPOINT
+FABLE_STATIC_ASSERT(offsetof(CAIStateGroup_MinionLeaveRegion, ExitPoint) == 0x14);
+#else
+FABLE_STATIC_ASSERT_AT(36, offsetof(CAIStateGroup_MinionLeaveRegion, ExitPoint_X) == 0x14);
+FABLE_STATIC_ASSERT_AT(37, offsetof(CAIStateGroup_MinionLeaveRegion, ExitPoint_Y) == 0x18);
+FABLE_STATIC_ASSERT_AT(38, offsetof(CAIStateGroup_MinionLeaveRegion, ExitPoint_Z) == 0x1c);
+#endif
 #else
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_CAISTATEGROUP_GETNAME_ALLOC
